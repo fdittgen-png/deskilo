@@ -32,6 +32,9 @@ export function database(businesses: Record<string, Row>, now = "2026-12-20T00:0
   const states: Record<string, State> = {};
   const deliveries = new Map<string, Row>();
   const broken = new Set<string>(); // functions that fail when called
+  const deadly = new Set<string>(); // flows whose PDF stops the function while it is read
+  let stopped = () => {};
+  const opened: string[] = [];
   let leases = 0;
   const max = (...times: Array<string | null>) => times.filter((t): t is string => t !== null).sort().at(-1) ?? null;
   const answer = (data: unknown) => Promise.resolve({ data, error: null as unknown });
@@ -72,9 +75,19 @@ export function database(businesses: Record<string, Row>, now = "2026-12-20T00:0
         return answer(held ? (args.p_flow_ids as string[]).filter((f) => deliveries.has(key(ws, f))) : []);
       case "einvoice_receive_store_v1": {
         if (!held) return answer("lease_lost");
+        delete states[ws].undelivered[String(args.p_flow_id)];
         if (deliveries.has(key(ws, args.p_flow_id))) return answer("known");
         deliveries.set(key(ws, args.p_flow_id), args);
         return answer("stored");
+      }
+      case "einvoice_receive_opening_v1": {
+        if (!held) return answer(false);
+        const id = String(args.p_flow_id);
+        states[ws].undelivered = { ...states[ws].undelivered, [id]: (states[ws].undelivered[id] ?? 0) + 1 };
+        opened.push(id);
+        if (!deadly.has(id)) return answer(true);
+        stopped();
+        return new Promise<never>(() => {});
       }
       case "einvoice_receive_page_v1": {
         if (!held) return answer(false);
@@ -98,6 +111,10 @@ export function database(businesses: Record<string, Row>, now = "2026-12-20T00:0
     states,
     deliveries,
     broken,
+    deadly,
+    opened,
+    /** Settles when the function is stopped in the middle of a run: nothing of that run is written after it. */
+    stopped: () => new Promise<void>((done) => stopped = done),
     rpc,
     businesses,
     /** The flows of a business that stand in the table, sorted. */

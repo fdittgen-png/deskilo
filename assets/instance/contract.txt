@@ -5528,8 +5528,9 @@ routine public.einvoice_receive_finish_v1(p_workspace_id uuid, p_lease_token uui
 routine public.einvoice_receive_known_v1(p_workspace_id uuid, p_lease_token uuid, p_flow_ids text[]) -> text[] | function | definer | stable | exec:service_role | body:31b50fb09062
 routine public.einvoice_receive_leased(p_workspace_id uuid, p_lease_token uuid) -> boolean | function | definer | volatile | exec:service_role | body:407d79ac58fa
 routine public.einvoice_receive_obstacle(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:1c0b15f724c7
+routine public.einvoice_receive_opening_v1(p_workspace_id uuid, p_lease_token uuid, p_flow_id text) -> boolean | function | definer | volatile | exec:service_role | body:9bac3db1e8f4
 routine public.einvoice_receive_page_v1(p_workspace_id uuid, p_lease_token uuid, p_step text, p_cursor text, p_highest timestamp with time zone) -> boolean | function | definer | volatile | exec:service_role | body:40da1b4254f4
-routine public.einvoice_receive_store_v1(p_workspace_id uuid, p_lease_token uuid, p_flow_id text, p_file_name text, p_file_type text, p_content text, p_source_xml text, p_reason text, p_flow_updated_at timestamp with time zone) -> text | function | definer | volatile | exec:service_role | body:402d34fbee59
+routine public.einvoice_receive_store_v1(p_workspace_id uuid, p_lease_token uuid, p_flow_id text, p_file_name text, p_file_type text, p_content text, p_source_xml text, p_reason text, p_flow_updated_at timestamp with time zone) -> text | function | definer | volatile | exec:service_role | body:a4dcd12a6ac0
 routine public.einvoice_receive_tick() -> text | function | definer | volatile | exec:service_role | body:f798b91a45fd
 routine public.einvoice_receiving_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a8330cce5be9
 routine public.einvoice_scheme_pattern(p_scheme text) -> text | function | invoker | immutable | exec:service_role | body:ea9c1b256995

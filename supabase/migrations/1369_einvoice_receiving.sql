@@ -12,7 +12,7 @@
 --   * einvoice_receive_states: the job's state per business: the switch, the account it read, how far it has read, the
 --     search it has not finished, its lease, failures and next attempt. No client reads or writes it.
 --   * set_einvoice_receiving_v1 turns receiving on or off, einvoice_receiving_v1 says how it stands.
---   * einvoice_receive_claim_v1, _known_v1, _store_v1, _page_v1 and _finish_v1 serve the function receive-e-invoice (the
+--   * einvoice_receive_claim_v1, _known_v1, _opening_v1, _store_v1, _page_v1 and _finish_v1 serve the function receive-e-invoice (the
 --     service role only). Whatever is written needs the live lease.
 --   * einvoice_receive_tick is what the schedule runs, hourly at :13. While no business has receiving on it does nothing
 --     at all; without the functions URL or the shared secret it does nothing and says so.
@@ -101,7 +101,7 @@ comment on table public.einvoice_receive_states is
 comment on column public.einvoice_receive_states.account_hash is
   'SHA-256 of the base URL and the client id the position belongs to; another account starts from the beginning.';
 comment on column public.einvoice_receive_states.undelivered is
-  'Per flow id, in how many rounds the platform did not hand the document over.';
+  'Per flow id, in how many rounds the platform did not hand the document over, or its reading was begun and not ended.';
 
 -- ── who may receive ─────────────────────────────────────────────────────────────────────────────────────
 
@@ -268,6 +268,22 @@ end;
 $fn$;
 revoke execute on function public.einvoice_receive_leased(uuid, uuid) from public, anon, authenticated;
 
+-- One more reading of a PDF is about to begin. It is counted before, in the same place as the rounds in which a document
+-- was not handed over: a file that stops the function leaves nobody to count it afterwards. Storing the document clears
+-- the count, and the round's end sets it to what the round found. False, and nothing written, without the live lease.
+create or replace function public.einvoice_receive_opening_v1(p_workspace_id uuid, p_lease_token uuid, p_flow_id text)
+returns boolean language plpgsql volatile security definer set search_path = '' as $fn$
+begin
+  if not public.einvoice_receive_leased(p_workspace_id, p_lease_token) then return false; end if;
+  update public.einvoice_receive_states
+     set undelivered = undelivered || jsonb_build_object(p_flow_id, coalesce((undelivered ->> p_flow_id)::integer, 0) + 1)
+   where workspace_id = p_workspace_id;
+  return true;
+end;
+$fn$;
+revoke execute on function public.einvoice_receive_opening_v1(uuid, uuid, text) from public, anon, authenticated;
+grant execute on function public.einvoice_receive_opening_v1(uuid, uuid, text) to service_role;
+
 -- One document: 'stored', 'known' when its flow is stored already (the row stays as it is), or 'lease_lost' when nothing
 -- was written. p_content is the original in base64, null when nothing usable came; p_source_xml is the invoice's XML of a
 -- PDF; a reason makes it unreadable.
@@ -279,10 +295,13 @@ declare
   v_bytes bytea := decode(p_content, 'base64');
 begin
   if p_reason is not null
-     and p_reason not in ('too_large', 'empty', 'not_available', 'not_delivered', 'unknown_type', 'no_data') then
+     and p_reason not in ('too_large', 'empty', 'not_available', 'not_delivered', 'unknown_type', 'no_data',
+                          'not_processed') then
     raise exception 'unknown reason' using errcode = 'DK409';
   end if;
   if not public.einvoice_receive_leased(p_workspace_id, p_lease_token) then return 'lease_lost'; end if;
+  update public.einvoice_receive_states set undelivered = undelivered - p_flow_id
+   where workspace_id = p_workspace_id and undelivered ? p_flow_id;
   insert into public.einvoice_deliveries
     (workspace_id, provider, account_hash, flow_id, document_hash, file_name, file_type, source_bytes, source_xml,
      flow_updated_at, state, reason)

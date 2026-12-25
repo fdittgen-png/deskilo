@@ -192,14 +192,25 @@ export class Round {
 
   /** The document of [flow] as it is stored, why it was not handed over this time, or null when the round has no room to
    * settle it. The data of a PDF is what is attached to it; where nothing is, the platform is asked once for the XML it
-   * may have made of it. */
+   * may have made of it. Reading a file can stop the whole function (its memory, its processor time), and then nobody is
+   * left to count that: so the database counts the reading before it begins, and storing the document clears the count.
+   * A file that was begun as often as others are asked for is stored without being read. */
   async #document(flow: Flow): Promise<Received | { failed: Failure; came: Received | null } | null> {
     this.#fetched++;
     const original = await this.#platform.original(flow.id);
     if ("failed" in original) return { ...original, came: null };
     this.#handedOver++;
     if (original.type !== "pdf" || original.bytes === null) return original;
-    const attached = await embeddedInvoice(original.bytes);
+    if ((this.result.undelivered[flow.id] ?? 0) >= ROUNDS_UNTIL_GIVEN_UP) return { ...original, reason: "not_processed" };
+    const counted = await ask(this.#db, "einvoice_receive_opening_v1", {
+      p_workspace_id: this.#claim.workspace_id,
+      p_lease_token: this.#claim.lease_token,
+      p_flow_id: flow.id,
+    });
+    if (counted !== true) throw new ReadEnded({ kind: "record_failed" });
+    const attached = await embeddedInvoice(original.bytes, this.#spent);
+    // cut off by the round's time: no answer about the document, whose count the round's end sets back
+    if (attached === undefined) return null;
     if (attached !== null) return { ...original, xml: attached };
     if (!this.#hasRoom()) return null;
     const withoutData: Received = { ...original, reason: "no_data" };
@@ -217,7 +228,6 @@ export class Round {
       const rounds = (this.result.undelivered[flow.id] ?? 0) + (theirOwn ? 1 : 0);
       if (rounds >= ROUNDS_UNTIL_GIVEN_UP) {
         await this.#store(flow, came ?? unreadable("not_delivered"));
-        delete this.result.undelivered[flow.id];
         continue;
       }
       if (rounds > 0) this.result.undelivered[flow.id] = rounds;
@@ -240,6 +250,7 @@ export class Round {
       p_flow_updated_at: flow.updatedAt,
     });
     if (answer === "lease_lost") throw new ReadEnded({ kind: "record_failed" });
+    delete this.result.undelivered[flow.id];
     if (answer === "known") {
       this.result.known++;
       return;

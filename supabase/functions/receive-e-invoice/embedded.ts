@@ -102,9 +102,13 @@ async function* withHead(parts: AsyncIterable<Uint8Array>): AsyncGenerator<Uint8
   if (head !== null) yield head;
 }
 
-/** The invoice's XML that [parts] make together, or null: longer than [room] still takes, cut short, of another root or
- * unreadable. What begins like an invoice uses up the room. */
-async function xmlOf(parts: AsyncIterable<Uint8Array>, room = { chars: XML_CHARS_A_FILE }): Promise<string | null> {
+/** What a file inside another one is: the invoice's XML, an invoice nobody can use (too long, cut short, with bytes that
+ * are no text), something else, or not known because the time was over. */
+type Read = { xml: string } | "unusable" | "other" | "out_of_time";
+
+/** What [parts] make together. What begins like an invoice uses up the [room]; once [spent] says so, the parts stop
+ * coming, and only what is whole by then is an answer. */
+async function xmlOf(parts: AsyncIterable<Uint8Array>, room = { chars: XML_CHARS_A_FILE }, spent = () => false): Promise<Read> {
   const limit = Math.min(XML_CHARS, room.chars);
   let decoder: TextDecoder | null = null;
   let xml = "";
@@ -113,25 +117,27 @@ async function xmlOf(parts: AsyncIterable<Uint8Array>, room = { chars: XML_CHARS
     for await (const part of withHead(parts)) {
       decoder ??= decoderFor(part);
       xml += decoder.decode(part, { stream: true });
-      if (root === null && xml.length >= ROOT_CHARS && (root = invoiceRoot(xml)) === null) return null;
-      if (xml.length > limit) return null;
+      if (root === null && xml.length >= ROOT_CHARS && (root = invoiceRoot(xml)) === null) return "other";
+      if (xml.length > limit) return root === null ? "other" : "unusable";
     }
     xml += decoder?.decode() ?? "";
   } catch (error) {
-    // handled: an encoding nobody knows, or bytes that are no text in it, are no invoice
-    if (error instanceof TypeError || error instanceof RangeError) return null;
+    // handled: an encoding nobody knows, or bytes that are no text in it, make no invoice anybody can use
+    if (error instanceof TypeError || error instanceof RangeError) return (root ?? invoiceRoot(xml)) === null ? "other" : "unusable";
     throw error;
   } finally {
     if (root !== null) room.chars -= Math.min(xml.length, limit);
   }
   root ??= invoiceRoot(xml);
   // the database takes no NUL, and XML has none
-  return root !== null && isWhole(xml, root) && !xml.includes("\0") ? xml : null;
+  if (root !== null && isWhole(xml, root) && !xml.includes("\0")) return { xml };
+  return spent() ? "out_of_time" : root === null ? "other" : "unusable";
 }
 
 /** The [bytes] of a file that is the invoice's XML itself, or null. */
-export function invoiceXml(bytes: Uint8Array): Promise<string | null> {
-  return xmlOf(stored(bytes));
+export async function invoiceXml(bytes: Uint8Array): Promise<string | null> {
+  const read = await xmlOf(stored(bytes));
+  return typeof read === "object" ? read.xml : null;
 }
 
 /** [data] as it stands, part by part. */
@@ -139,12 +145,13 @@ async function* stored(data: Uint8Array): AsyncGenerator<Uint8Array> {
   for (let at = 0; at < data.length; at += ROOT_CHARS) yield data.subarray(at, at + ROOT_CHARS);
 }
 
-/** [data] unpacked, part by part; ends where the data ends, breaks or is followed by something else. */
-async function* inflated(data: Uint8Array): AsyncGenerator<Uint8Array> {
+/** [data] unpacked, part by part; ends where the data ends, breaks or is followed by something else, or when the time is
+ * [spent]: that is asked for every part given, as many of them can unpack to nothing. */
+async function* inflated(data: Uint8Array, spent: () => boolean): AsyncGenerator<Uint8Array> {
   let at = 0;
   const packed = new ReadableStream<BufferSource>({
     pull(parts) {
-      if (at >= data.length) return parts.close();
+      if (at >= data.length || spent()) return parts.close();
       const size = data.length - at > TAIL_BYTES ? Math.min(PART_BYTES, data.length - at - TAIL_BYTES) : 1;
       parts.enqueue(data.slice(at, at + size));
       at += size;
@@ -282,9 +289,9 @@ const isText = (v: Value | undefined): v is { text: string } => typeof v === "ob
 const isReference = (v: Value | undefined): v is { ref: number } => typeof v === "object" && v !== null && "ref" in v;
 
 /** Adds to [named] the objects that a file description in [value] calls by one of the standards' names. */
-function noteNames(value: Value, named: Set<number>): void {
-  if (Array.isArray(value)) return value.forEach((v) => noteNames(v, named));
-  if (!(value instanceof Map)) return;
+function namesIn(value: Value, named: number[] = []): number[] {
+  if (Array.isArray(value)) value.forEach((v) => namesIn(v, named));
+  if (!(value instanceof Map)) return named;
   const files = value.get("/EF");
   if (files instanceof Map) {
     for (const key of ["/UF", "/F"]) {
@@ -293,10 +300,11 @@ function noteNames(value: Value, named: Set<number>): void {
       if (!isText(name) || !isReference(target)) continue;
       // a name in UTF-16 begins with its mark; in these names every other byte is then a NUL
       const plain = name.text.startsWith("\u{fe}\u{ff}") ? name.text.slice(2).replaceAll("\0", "") : name.text;
-      if (DATA_NAMES.has(plain.toLowerCase())) named.add(target.ref);
+      if (DATA_NAMES.has(plain.toLowerCase())) named.push(target.ref);
     }
   }
-  for (const inner of value.values()) noteNames(inner, named);
+  for (const inner of value.values()) namesIn(inner, named);
+  return named;
 }
 
 /** How the stream [dictionary] describes is packed: true with Deflate, false not at all, null in a way not read here. */
@@ -318,12 +326,13 @@ function mayBeXml(dictionary: Dictionary): boolean {
 }
 
 /** What the reading of a PDF keeps of it: the attachments by object number, the numbers that stand alone (a length can
- * be one), and the objects called by one of the standards' names. */
-type Contents = { attachments: Map<number, Candidate>; numbers: Map<number, number>; named: Set<number> };
+ * be one), and by the object that says so the objects called by one of the standards' names. */
+type Contents = { attachments: Map<number, Candidate>; numbers: Map<number, number>; names: Map<number, number[]> };
 
-/** Reads [pdf] once from start to end; null when it is encrypted. An object written twice counts as it stands last. */
+/** Reads [pdf] once from start to end; null when it is encrypted. An object written twice counts as it stands last,
+ * and a name it gave before is gone. */
 function contentsOf(pdf: string): Contents | null {
-  const contents: Contents = { attachments: new Map(), numbers: new Map(), named: new Set() };
+  const contents: Contents = { attachments: new Map(), numbers: new Map(), names: new Map() };
   const word = /obj|trailer/g;
   let noMoreEnds = false;
   for (let found = word.exec(pdf); found !== null; found = word.exec(pdf)) {
@@ -336,9 +345,11 @@ function contentsOf(pdf: string): Contents | null {
     if (id === null) continue;
     contents.numbers.delete(id);
     contents.attachments.delete(id);
+    contents.names.delete(id);
     if (typeof value === "number") contents.numbers.set(id, value);
     if (value === undefined) continue;
-    noteNames(value, contents.named);
+    const named = namesIn(value);
+    if (named.length > 0) contents.names.set(id, named);
     if (!(value instanceof Map)) continue;
     const begin = streamStart(pdf, next);
     if (begin === null) continue;
@@ -369,30 +380,55 @@ function fits(pdf: string, begin: number, length: Value): boolean {
   return word.test(pdf);
 }
 
-/** The data of [candidate]: as long as it says, else up to the word that ends it, without the line's end before that. */
-function dataOf(bytes: Uint8Array, pdf: string, candidate: Candidate, numbers: Map<number, number>): Uint8Array | null {
+/** Where the data of [candidate] stands: as long as it says, else up to the word that ends it, without the line's end
+ * before that; null when nothing ends it. */
+function rangeOf(pdf: string, candidate: Candidate, numbers: Map<number, number>): { from: number; to: number } | null {
   const { at, end, length } = candidate;
   const stated = isReference(length) ? numbers.get(length.ref) ?? null : length;
-  if (fits(pdf, at, stated)) return bytes.subarray(at, at + (stated as number));
+  if (fits(pdf, at, stated)) return { from: at, to: at + (stated as number) };
   if (end < 0) return null;
   const line = pdf.startsWith("\r\n", end - 2) ? 2 : pdf[end - 1] === "\n" || pdf[end - 1] === "\r" ? 1 : 0;
-  return bytes.subarray(at, Math.max(at, end - line));
+  return { from: at, to: Math.max(at, end - line) };
 }
 
-/** The invoice's XML attached to the PDF [bytes], or null when none is found: the one a standard's name calls, else the
- * first one whose root is an invoice. */
-export async function embeddedInvoice(bytes: Uint8Array): Promise<string | null> {
+/** The invoice's XML attached to the PDF [bytes]: the only one, or among several the only one a standard's name calls;
+ * the same XML twice is one. Null when none is found, or the file does not say which one it is: an invoice that cannot be
+ * used, and an attachment that was not looked at, could be another one. Undefined when the time was [spent] before the
+ * answer: that says nothing about the file. */
+export async function embeddedInvoice(bytes: Uint8Array, spent = () => false): Promise<string | null | undefined> {
   // one character per byte, so that a place in the text is the place in the file
   const pdf = new TextDecoder("latin1").decode(bytes);
   const contents = contentsOf(pdf);
   if (contents === null) return null;
-  const { attachments, numbers, named } = contents;
+  const { attachments, numbers } = contents;
+  const named = new Set([...contents.names.values()].flat());
   const order = [...attachments].sort(([a, x], [b, y]) => Number(named.has(b)) - Number(named.has(a)) || x.at - y.at);
+  // the work of one file: what its attachments unpack to, and no more packed bytes than it has, each read once at most
   const room = { chars: XML_CHARS_A_FILE };
-  for (const [, candidate] of order.slice(0, CANDIDATES)) {
-    const data = dataOf(bytes, pdf, candidate, numbers);
-    const xml = data === null ? null : await xmlOf(candidate.packed ? inflated(data) : stored(data), room);
-    if (xml !== null) return xml;
+  let packedLeft = bytes.length;
+  const done: Array<{ from: number; to: number }> = [];
+  const invoices: Array<{ xml: string | null; named: boolean }> = [];
+  const passed = order.slice(CANDIDATES).map(([id]) => named.has(id));
+  for (const [id, candidate] of order.slice(0, CANDIDATES)) {
+    const range = rangeOf(pdf, candidate, numbers);
+    if (range === null) continue;
+    const { from, to } = range;
+    if (to - from > packedLeft || done.some((d) => from < d.to && d.from < to)) {
+      passed.push(named.has(id));
+      continue;
+    }
+    packedLeft -= to - from;
+    done.push(range);
+    const data = bytes.subarray(from, to);
+    const read = await xmlOf(candidate.packed ? inflated(data, spent) : stored(data), room, spent);
+    if (read === "out_of_time") return undefined;
+    if (read === "other") continue;
+    const xml = read === "unusable" ? null : read.xml;
+    const same = xml === null ? undefined : invoices.find((i) => i.xml === xml);
+    if (same === undefined) invoices.push({ xml, named: named.has(id) });
+    else same.named ||= named.has(id);
   }
-  return null;
+  if (invoices.length === 1 && passed.length === 0) return invoices[0].xml;
+  const called = invoices.filter((i) => i.named);
+  return called.length === 1 && !passed.includes(true) ? called[0].xml : null;
 }

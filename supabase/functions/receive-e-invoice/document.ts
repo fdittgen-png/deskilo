@@ -11,7 +11,7 @@ export type Received = {
   type: "xml" | "pdf" | null;
   bytes: Uint8Array<ArrayBuffer> | null;
   xml: string | null;
-  reason: "too_large" | "empty" | "not_available" | "not_delivered" | "unknown_type" | "no_data" | null;
+  reason: "too_large" | "empty" | "not_available" | "not_delivered" | "unknown_type" | "no_data" | "not_processed" | null;
 };
 
 /** A document of which nothing usable came, for [reason]. */

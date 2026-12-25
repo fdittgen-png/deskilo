@@ -45,10 +45,10 @@ Deno.test("the length: by reference, before or after the stream, wrong, or not t
   assertEquals(await found(new Pdf().stream(5, bytes(tricky), { filter: "", length: "6 0 R" }).object(6, String(bytes(tricky).length)).end()), tricky);
 });
 
-Deno.test("several attachments: the one with a standard's name, else the first invoice among them", async () => {
+Deno.test("several attachments: the only invoice among them, or the only one with a standard's name", async () => {
   const other = await deflated("<note>not an invoice</note>");
   const [one, two] = [await deflated(cii("one")), await deflated(ublInvoice("two"))];
-  assertEquals(await found(new Pdf().stream(5, other).stream(6, one).stream(7, two).end()), cii("one"));
+  assertEquals(await found(new Pdf().stream(5, other).stream(6, one).end()), cii("one"));
   for (const name of ["factur-x.xml", "ZUGFeRD-invoice.xml", "xrechnung.xml"]) {
     const file = new Pdf().stream(6, one).named(8, "order.xml", 6).stream(7, two).named(9, name, 7);
     assertEquals(await found(file.end()), ublInvoice("two"), name);
@@ -63,6 +63,66 @@ Deno.test("several attachments: the one with a standard's name, else the first i
   assertEquals(await found(named.end()), cii("one"), "a name alone makes no invoice");
 });
 
+Deno.test("two different invoices and no valid name for one of them: the file does not say which, so none is taken", async () => {
+  const [one, two] = [await deflated(cii("one")), await deflated(ublInvoice("two"))];
+  const pair = () => new Pdf().stream(6, one).stream(7, two);
+  assertEquals(await found(pair().end()), null, "no name");
+  assertEquals(await found(pair().named(8, "factur-x.xml", 6).named(9, "xrechnung.xml", 7).end()), null, "a name for each");
+  assertEquals(await found(pair().named(8, "factur-x.xml", 6).named(9, "xrechnung.xml", 6).end()), cii("one"), "two names for one");
+  assertEquals(await found(pair().stream(8, bytes(cii("one")), { filter: "" }).named(9, "factur-x.xml", 8).end()), cii("one"));
+  assertEquals(await found(new Pdf().stream(6, one).stream(7, bytes(cii("one")), { filter: "" }).end()), cii("one"), "the same invoice twice is one");
+  // a name goes with the object that gave it
+  assertEquals(await found(pair().named(9, "factur-x.xml", 6).named(9, "factur-x.xml", 7).end()), ublInvoice("two"));
+  assertEquals(await found(pair().named(9, "factur-x.xml", 6).object(9, "<< /Type /Page >>").end()), null);
+  // an invoice that cannot be read to its end is one all the same
+  const cut = await deflated(cii("three").slice(0, -9));
+  assertEquals(await found(new Pdf().stream(6, one).stream(7, cut).end()), null);
+  assertEquals(await found(new Pdf().stream(6, one).stream(7, cut).named(9, "factur-x.xml", 6).end()), cii("one"));
+  assertEquals(await found(new Pdf().stream(6, one).stream(7, cut).named(9, "factur-x.xml", 7).end()), null);
+});
+
+Deno.test("no part of a file is unpacked twice: twenty attachments over the same bytes cost what one does", async () => {
+  // blocks of Deflate that hold nothing: all of the work and no output
+  const blocks = new Uint8Array(9 * 1024 * 1024);
+  for (let i = 2; i + 5 <= blocks.length; i += 5) blocks.set([0, 0, 0, 0xff, 0xff], i);
+  blocks.set([0x78, 0x5e]); // the head of zlib that is text too: what holds it stays readable
+  const cost = async (times: number) => {
+    // each seems to end at once, but its length reaches over all that follow, whose first lines it holds as text
+    const file = new Pdf();
+    const close = "\nendstream\nendobj\n";
+    const head = (n: number) => n + " 0 obj\n<</Type/EmbeddedFile/Filter/FlateDecode/Length " + (100 + n) + " 0 R>>\nstream\n";
+    const inside = close.length + head(10).length + 2;
+    for (let n = 10; n < 10 + times; n++) {
+      if (n > 10) file.raw(new Uint8Array([0, inside, 0, 0xff - inside, 0xff])).raw(close);
+      file.raw(head(n)).raw(new Uint8Array([0x78, 0x5e]));
+    }
+    file.raw(blocks.subarray(2)).raw(close);
+    for (let n = 10; n < 10 + times; n++) file.object(100 + n, String(blocks.length + (9 + times - n) * (inside + 5)));
+    const pdf = file.end();
+    const started = performance.now();
+    assertEquals(await found(pdf), null);
+    return performance.now() - started;
+  };
+  await cost(1);
+  const [once, often] = [await cost(1), await cost(CANDIDATES)];
+  assert(often < 5 * once + 200, "one " + Math.round(once) + " ms, twenty " + Math.round(often) + " ms");
+  // an attachment inside another one's bytes is not looked at, so nothing is said about it
+  const inner = new Pdf().raw("5 0 obj\n<</Type/EmbeddedFile/Length 6 0 R>>\nstream\n<note/>\nendstream\n");
+  const invoice = bytes(cii("F-1"));
+  const before = "7 0 obj\n<</Type/EmbeddedFile/Length " + invoice.length + ">>\nstream\n";
+  inner.raw(before).raw(invoice).raw("\nendstream\nendobj\n").object(6, String("<note/>\nendstream\n".length + before.length + invoice.length));
+  assertEquals(await found(inner.end()), null);
+});
+
+Deno.test("the end of the round's time ends the unpacking, and is no answer about the file", async () => {
+  const file = new Pdf().stream(5, await deflated(cii("F-1"))).end();
+  assertEquals(await embeddedInvoice(file, () => true), undefined);
+  let asked = 0;
+  const long = await deflated(cii(Array.from({ length: 50_000 }, (_, i) => String((i * 7919) % 99_991)).join(" ")));
+  assertEquals(await embeddedInvoice(new Pdf().stream(5, long).end(), () => ++asked > 20), undefined);
+  assertEquals((await embeddedInvoice(file, () => false))?.length, cii("F-1").length);
+});
+
 Deno.test("only so many attachments are looked into; the one with a standard's name is among them", async () => {
   const other = await deflated("<note/>");
   const many = () => {
@@ -73,6 +133,7 @@ Deno.test("only so many attachments are looked into; the one with a standard's n
   const invoice = await deflated(cii("late"));
   assertEquals(await found(many().stream(99, invoice).end()), null);
   assertEquals(await found(many().stream(99, invoice).named(100, "factur-x.xml", 99).end()), cii("late"));
+  assertEquals(await found(new Pdf().raw(many().stream(99, invoice).end()).stream(5, invoice).end()), null, "what was not looked at could be another invoice");
 });
 
 Deno.test("an object written twice, and an update at the file's end: the later one counts", async () => {
@@ -100,7 +161,7 @@ Deno.test("what follows the data does no harm; data that is cut short or broken 
   assertEquals(await found(new Pdf().stream(5, bytes(xml.slice(0, -9)), { filter: "" }).end()), null, "cut short, not packed");
   const broken = whole.map((b, i) => (i > 900 && i < 950 ? b ^ 0xff : b));
   assertEquals(await found(new Pdf().stream(5, broken).end()), null, "broken in the middle");
-  assertEquals(await found(new Pdf().stream(5, broken).stream(6, packed).end()), xml, "and the next one is looked at");
+  assertEquals(await found(new Pdf().stream(5, bytes("no Deflate at all")).stream(6, packed).end()), xml, "and the next one is looked at");
   assertEquals(await found(new Pdf().stream(5, bytes("no Deflate at all")).end()), null);
 });
 
@@ -151,7 +212,7 @@ Deno.test("the encoding is the one the file names; what is no text in it is no i
   assertEquals(await invoiceXml(bytes(xml.replace("F-1", "F\x001"))), null, "a NUL, which the database would refuse for ever");
 });
 
-Deno.test("too long: the unpacking stops at the limit, and the next attachment is looked at", async () => {
+Deno.test("too long: the unpacking stops at the limit, and the other attachments are looked at", async () => {
   const padded = (size: number) => cii("F-1").replace("<ID>", "<ID>" + " ".repeat(size));
   const base = padded(0).length;
   assertEquals((await embeddedInvoice(new Pdf().stream(5, await deflated(padded(XML_CHARS - base))).end()))?.length, XML_CHARS);
@@ -161,11 +222,13 @@ Deno.test("too long: the unpacking stops at the limit, and the next attachment i
   const spaces = await deflated(new Uint8Array(100 * 1024 * 1024).fill(32));
   const begun = await deflated(cii("F-1").slice(0, 200) + repeated(" ", 100));
   const together = XML_CHARS_A_FILE / XML_CHARS;
-  for (const [bomb, times, xml] of [[spaces, CANDIDATES - 1, cii("F-2")], [begun, together - 1, cii("F-2")], [begun, together, null]] as const) {
+  for (const [bomb, times, name, xml] of [[spaces, CANDIDATES - 1, "", cii("F-2")], [begun, together, "factur-x.xml", cii("F-2")], [begun, 1, "", null]] as const) {
     const file = new Pdf();
     for (let i = 0; i < times; i++) file.stream(10 + i, bomb);
     const started = performance.now();
-    assertEquals(await found(file.stream(99, invoice).end()), xml);
+    file.stream(99, invoice);
+    if (name !== "") file.named(100, name, 99);
+    assertEquals(await found(file.end()), xml);
     const took = performance.now() - started;
     assert(took < 3000, times + " files that unpack to 100 MB each took " + Math.round(took) + " ms");
   }

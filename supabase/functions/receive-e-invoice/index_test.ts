@@ -294,6 +294,34 @@ Deno.test("while the platform does not say what it made of a PDF, the document i
   assertEquals([refused.deliveries.size, refused.states.ws1.undelivered], [0, {}]);
 });
 
+Deno.test("a PDF that stops the function every time is given up like one that is never handed over; the others are stored", async () => {
+  const db = database({ ws1: account("one") });
+  const pdf = new Pdf().stream(5, await deflated(cii("F-1"))).end();
+  const file = () => new Response(pdf);
+  db.deadly.add("flow-bad");
+  const p = platform({ "": { results: [flow("flow-bad", 1), flow("flow-2", 2), flow("flow-3", 3)] } }, { "flow-bad": file, "flow-2": file });
+  for (let round = 1; round <= ROUNDS_UNTIL_GIVEN_UP; round++) {
+    const stopped = db.stopped();
+    await Promise.race([run(db, p.fetchFn), stopped]);
+    assertEquals(db.states.ws1.undelivered, { "flow-bad": round }, "counted before it is read");
+    assertEquals(db.flows(), round === 1 ? [] : ["flow-2", "flow-3"], "those that failed before come last");
+    db.states.ws1.lease = null; // it runs out
+  }
+  const [read] = await run(db, p.fetchFn);
+  assertEquals([read.complete, read.unreadable, db.states.ws1.undelivered], [true, 1, {}]);
+  assertEquals([standing(db, ["flow-bad", "flow-2"]), db.opened.filter((id) => id === "flow-bad").length], [[["pdf", "not_processed", null], ["pdf", null, cii("F-1")]], ROUNDS_UNTIL_GIVEN_UP]);
+  assert(db.of("flow-bad").p_content !== null, "a person can still open it");
+});
+
+Deno.test("a PDF the round's time cut off is read again by the next round, and that is no failure of the document", async () => {
+  const db = database({ ws1: account("one") });
+  const pdf = new Pdf().stream(5, await deflated(cii("F-1"))).end();
+  const p = platform({ "": { results: [flow("flow-1", 1)] } }, { "flow-1": () => new Response(pdf) });
+  const [read] = await run(db, p.fetchFn, { now: () => (db.opened.length > 0 ? RUN_BUDGET_MS : 0) });
+  assertEquals([read.complete, read.failure, db.deliveries.size, db.states.ws1.undelivered, p.converted.length], [false, null, 0, {}, 0]);
+  assertEquals([(await run(db, p.fetchFn))[0].complete, standing(db, ["flow-1"])], [true, [["pdf", null, cii("F-1")]]]);
+});
+
 Deno.test("what was made of a PDF counts to the round's bytes: without room for it the PDF waits for the next round", async () => {
   const db = database({ ws1: account("one") });
   const large = () => new Response(new Pdf().raw(" ".repeat(9 * 1024 * 1024)).end());

@@ -3,7 +3,7 @@
 -- states that hold together, the lease that guards every write, how far an account is read, the switch and its refusals,
 -- the schedule's quiet cases, the export and the deletion of a business. Rolled back.
 begin;
-select plan(98);
+select plan(103);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select ('00000000-0000-4000-8000-0013690000' || lpad(n::text, 2, '0'))::uuid
@@ -75,6 +75,9 @@ create or replace function pg_temp.store(p_flow text, p_content text default 'PH
 $f$;
 create or replace function pg_temp.known(p_flows text[], p_ws int default 11) returns text[] language sql as $f$
   select public.einvoice_receive_known_v1(pg_temp.u(p_ws), current_setting('t.lease')::uuid, p_flows)
+$f$;
+create or replace function pg_temp.opening(p_flow text) returns boolean language sql as $f$
+  select public.einvoice_receive_opening_v1(pg_temp.u(11), current_setting('t.lease')::uuid, p_flow)
 $f$;
 create or replace function pg_temp.page(p_step text, p_cursor text, p_highest timestamptz) returns boolean language sql as $f$
   select public.einvoice_receive_page_v1(pg_temp.u(11), current_setting('t.lease')::uuid, p_step, p_cursor, p_highest)
@@ -165,6 +168,13 @@ select is(pg_temp.store('flow-bare', 'JVBERi0=', 'no_data', 'pdf', 'd.pdf'), 'st
 select throws_ok($$select pg_temp.store('flow-3', 'JVBERi0=', null, 'pdf', 'e.pdf')$$, '23514', NULL, 'it cannot wait without its data');
 select throws_ok($$select pg_temp.store('flow-3', p_xml => '<cii/>')$$, '23514', NULL, 'and an XML has no second one beside it');
 
+-- a file that stops the function while it is read: counted before, cleared by the storing
+select ok(pg_temp.opening('flow-7') and pg_temp.opening('flow-7') and pg_temp.opening('flow-8'), 'a PDF is counted before it is read');
+select is((pg_temp.state()).undelivered, '{"flow-7": 2, "flow-8": 1}'::jsonb, 'each time, beside the others');
+select is(pg_temp.store('flow-7', 'JVBERi0=', 'not_processed', 'pdf', 'f.pdf'), 'stored', 'given up, it keeps its bytes and says why');
+select is((pg_temp.state()).undelivered, '{"flow-8": 1}'::jsonb, 'and storing it clears its count, no other');
+delete from public.einvoice_deliveries where flow_id = 'flow-7';
+
 -- ── the states hold together ──
 select throws_ok($$update public.einvoice_deliveries set state = 'filed' where flow_id = 'flow-1'$$, '23514', NULL,
   'filed needs its place in the inbox');
@@ -191,6 +201,7 @@ select is(pg_temp.finish('{"pages": 1, "stored": 2, "complete": true, "failure":
 select ok((pg_temp.state()).lease_token is null and (pg_temp.state()).last_success_at = now()
           and not (pg_temp.state()).last_result ? 'words', 'the lease is free, the success noted, nothing else of the answer kept');
 select is(pg_temp.store('flow-4'), 'lease_lost', 'without the lease no document is stored');
+select ok(not pg_temp.opening('flow-4') and (pg_temp.state()).undelivered = '{}'::jsonb, 'nor a reading counted');
 select ok(not pg_temp.page('next', 'c9', now()) and not pg_temp.finish('{"complete": true}') and (pg_temp.state()).search_cursor is null
           and not exists (select 1 from public.einvoice_deliveries where flow_id = 'flow-4'), 'no page and no result is taken, nothing is written');
 select is(pg_temp.claim(current_setting('t.run')::uuid), 'none', 'the same run does not read it twice');
@@ -274,7 +285,7 @@ select is(pg_temp.read_as('anon', 'select count(*) from public.einvoice_deliveri
 select is((select string_agg(p.proname, ',' order by p.proname collate "C") from pg_proc p
             where p.pronamespace = 'public'::regnamespace and p.proname like '%einvoice\_rec%' or p.proname = 'einvoice_delivery_file_v1'
               and p.pronamespace = 'public'::regnamespace),
-  'einvoice_delivery_file_v1,einvoice_receive_claim_v1,einvoice_receive_finish_v1,einvoice_receive_known_v1,einvoice_receive_leased,einvoice_receive_obstacle,einvoice_receive_page_v1,einvoice_receive_store_v1,einvoice_receive_tick,einvoice_receiving_v1,set_einvoice_receiving_v1',
+  'einvoice_delivery_file_v1,einvoice_receive_claim_v1,einvoice_receive_finish_v1,einvoice_receive_known_v1,einvoice_receive_leased,einvoice_receive_obstacle,einvoice_receive_opening_v1,einvoice_receive_page_v1,einvoice_receive_store_v1,einvoice_receive_tick,einvoice_receiving_v1,set_einvoice_receiving_v1',
   'these are the functions of receiving');
 select is((select string_agg(p.proname, ',' order by p.proname collate "C") from pg_proc p
             where p.pronamespace = 'public'::regnamespace and (p.proname like '%einvoice\_rec%' or p.proname = 'einvoice_delivery_file_v1')

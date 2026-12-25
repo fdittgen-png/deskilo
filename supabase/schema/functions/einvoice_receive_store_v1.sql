@@ -10,10 +10,13 @@ declare
   v_bytes bytea := decode(p_content, 'base64');
 begin
   if p_reason is not null
-     and p_reason not in ('too_large', 'empty', 'not_available', 'not_delivered', 'unknown_type', 'no_data') then
+     and p_reason not in ('too_large', 'empty', 'not_available', 'not_delivered', 'unknown_type', 'no_data',
+                          'not_processed') then
     raise exception 'unknown reason' using errcode = 'DK409';
   end if;
   if not public.einvoice_receive_leased(p_workspace_id, p_lease_token) then return 'lease_lost'; end if;
+  update public.einvoice_receive_states set undelivered = undelivered - p_flow_id
+   where workspace_id = p_workspace_id and undelivered ? p_flow_id;
   insert into public.einvoice_deliveries
     (workspace_id, provider, account_hash, flow_id, document_hash, file_name, file_type, source_bytes, source_xml,
      flow_updated_at, state, reason)
