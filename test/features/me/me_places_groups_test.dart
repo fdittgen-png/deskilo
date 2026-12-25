@@ -201,6 +201,28 @@ void main() {
     );
   });
 
+  testWidgets('who chooses My order before moving a place starts from what the page shows, and the choice holds', (tester) async {
+    final store = await _pump(tester, _desk);
+    await _tap(tester, 'me-spaces-sort');
+    await _tap(tester, 'me-spaces-sort-alphabet');
+    List<String> shown() {
+      final cards = {for (final id in [_one, _two]) id: tester.getTopLeft(_key('my-space-$_home:$id'))};
+      return cards.keys.toList()
+        ..sort((a, b) {
+          final (p, q) = (cards[a]!, cards[b]!);
+          return p.dy == q.dy ? p.dx.compareTo(q.dx) : p.dy.compareTo(q.dy);
+        });
+    }
+
+    final before = shown();
+    await _tap(tester, 'me-spaces-sort');
+    await _tap(tester, 'me-spaces-sort-${SpaceSort.byHand.wire}');
+    expect(store.prefs.shownSort, SpaceSort.byHand);
+    expect(shown(), before);
+    await _tap(tester, 'me-spaces-sort');
+    expect(tester.getSemantics(_key('me-spaces-sort-${SpaceSort.byHand.wire}')), isSemantics(isChecked: true));
+  });
+
   testWidgets(
     'Move up and down stay within a group, and only where the own order is kept or starts',
     (tester) async {

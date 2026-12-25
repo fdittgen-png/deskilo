@@ -110,7 +110,7 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
             )
           : null,
       tools: _tools(l10n, loaded?.refs ?? const [], some: some),
-      narrowing: [if (some) _narrowing(l10n, prefs)],
+      narrowing: [if (some) _narrowing(l10n, prefs, personalSpaceRows(loaded, local, prefs: prefs))],
       said: [
         if (localFailure != null)
           ReadFailureBanner(
@@ -176,8 +176,9 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
 
   void _create() => unawaited(CreateHostSheet.start(context, ref));
 
-  /// The views of the places, and at the end of the line how they are ordered and laid out.
-  Widget _narrowing(AppLocalizations l10n, SpacePrefs prefs) => LayoutBuilder(
+  /// The views of the places, and at the end of the line how they are ordered and laid out. [all] is every place, before
+  /// anything narrows the page: the person's own order starts with it.
+  Widget _narrowing(AppLocalizations l10n, SpacePrefs prefs, List<PersonalSpaceRow> all) => LayoutBuilder(
     builder: (context, room) => MeNarrowing(
       choice: MeChoice<PersonalSpaceFilter>(
         views: [
@@ -201,7 +202,15 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
               MeSpacesSortMenu(
                 sort: prefs.shownSort,
                 named: named,
-                onSort: (sort) => unawaited(ref.read(spacePrefsProvider.notifier).setSort(sort)),
+                onSort: (sort) => unawaited(
+                  ref.read(spacePrefsProvider.notifier).setSort(
+                    sort,
+                    page: [
+                      for (final group in personalSpaceGroups(all, prefs, keepEmpty: false))
+                        for (final row in group.rows) row.key,
+                    ],
+                  ),
+                ),
               ),
               // beside each other or not is a question only where two have room
               if (MeColumns.fitting(context, room.maxWidth, least: MeColumns.wide) > 1) ...[
