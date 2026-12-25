@@ -1440,7 +1440,7 @@ If a step is refused because the engagement moved on meanwhile, it is read again
 
 You come from another program and want your customers, suppliers and goods here without typing them one by one.
 
-<!-- image: user-money-from-file -->
+<p><img src="images/user-money-from-file.en.jpg" width="280"></p>
 
 **Steps**
 
@@ -1452,9 +1452,9 @@ You come from another program and want your customers, suppliers and goods here 
 6. Read the result: what can be added, what is there already and which lines are refused. Nothing has been written yet.
 7. Tap the button that says how many records are added, for example **Add 6 customers** or **Put 5 items in stock**.
 
-<!-- image: user-money-from-file-checked -->
+<p><img src="images/user-money-from-file-checked.en.jpg" width="280"></p>
 
-<!-- image: user-money-from-file-checked--wide -->
+<p><img src="images/user-money-from-file-checked--wide.en.jpg" width="560"></p>
 
 **The order.** The page shows four kinds in the order in which you bring them: **Customers**, **Suppliers**, **Items**, **Opening stock**. The items come before the stock, because a line of stock names its item by its number in the old system.
 

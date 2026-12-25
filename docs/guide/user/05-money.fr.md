@@ -1440,7 +1440,7 @@ Si une étape est refusée parce que la prestation a évolué entre-temps, elle 
 
 Vous venez d’un autre logiciel et voulez retrouver ici vos clients, vos fournisseurs et vos marchandises sans les saisir un par un.
 
-<!-- image: user-money-from-file -->
+<p><img src="images/user-money-from-file.fr.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1452,9 +1452,9 @@ Vous venez d’un autre logiciel et voulez retrouver ici vos clients, vos fourni
 6. Lisez le résultat : ce qui peut être importé, ce qui existe déjà et les lignes refusées. Rien n’est encore écrit.
 7. Touchez le bouton qui dit combien de fiches sont importées, par exemple **Importer 6 clients** ou **Mettre 5 articles en stock**.
 
-<!-- image: user-money-from-file-checked -->
+<p><img src="images/user-money-from-file-checked.fr.jpg" width="280"></p>
 
-<!-- image: user-money-from-file-checked--wide -->
+<p><img src="images/user-money-from-file-checked--wide.fr.jpg" width="560"></p>
 
 **L’ordre.** La page montre quatre sortes de données dans l’ordre où vous les importez : **Clients**, **Fournisseurs**, **Articles**, **Stock initial**. Les articles viennent avant le stock, car une ligne de stock désigne son article par son numéro dans l’ancien système.
 

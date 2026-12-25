@@ -3914,7 +3914,7 @@ Se un passaggio viene rifiutato perché il servizio è cambiato nel frattempo, v
 
 Viene da un altro programma e vuole avere qui i Suoi clienti, i Suoi fornitori e le Sue merci senza scriverli uno a uno.
 
-<!-- image: user-money-from-file -->
+![](assets/help/images/user-money-from-file.it.b4b5360e5.jpg)
 
 **Passaggi**
 
@@ -3926,9 +3926,9 @@ Viene da un altro programma e vuole avere qui i Suoi clienti, i Suoi fornitori e
 6. Legga il risultato: che cosa si può importare, che cosa c’è già e quali righe sono rifiutate. Non è stato ancora scritto nulla.
 7. Tocchi il pulsante che dice quante voci si importano, per esempio **Importa 6 clienti** o **Metti 5 articoli in magazzino**.
 
-<!-- image: user-money-from-file-checked -->
+![](assets/help/images/user-money-from-file-checked.it.b4b5360e5.jpg)
 
-<!-- image: user-money-from-file-checked--wide -->
+![](assets/help/images/user-money-from-file-checked--wide.it.b4b5360e5.jpg)
 
 **L’ordine.** La pagina mostra quattro tipi di dati nell’ordine in cui si importano: **Clienti**, **Fornitori**, **Articoli**, **Giacenze iniziali**. Gli articoli vengono prima delle giacenze, perché una riga di giacenza indica il suo articolo con il numero nel vecchio sistema.
 

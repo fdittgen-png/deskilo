@@ -3914,7 +3914,7 @@ Wird ein Schritt abgelehnt, weil sich der Auftrag inzwischen geändert hat, wird
 
 Sie kommen von einem anderen Programm und möchten Kunden, Lieferanten und Waren hier haben, ohne sie einzeln einzutippen.
 
-<!-- image: user-money-from-file -->
+![](assets/help/images/user-money-from-file.de.b4b5360e5.jpg)
 
 **Schritte**
 
@@ -3926,9 +3926,9 @@ Sie kommen von einem anderen Programm und möchten Kunden, Lieferanten und Waren
 6. Lesen Sie das Ergebnis: was übernommen werden kann, was schon da ist und welche Zeilen abgelehnt sind. Geschrieben ist noch nichts.
 7. Tippen Sie auf die Schaltfläche, die sagt, wie viele Einträge übernommen werden, zum Beispiel **6 Kunden übernehmen** oder **5 Artikel in den Bestand übernehmen**.
 
-<!-- image: user-money-from-file-checked -->
+![](assets/help/images/user-money-from-file-checked.de.b4b5360e5.jpg)
 
-<!-- image: user-money-from-file-checked--wide -->
+![](assets/help/images/user-money-from-file-checked--wide.de.b4b5360e5.jpg)
 
 **Die Reihenfolge.** Die Seite zeigt vier Arten in der Reihenfolge, in der Sie sie übernehmen: **Kunden**, **Lieferanten**, **Artikel**, **Anfangsbestand**. Die Artikel kommen vor dem Bestand, weil eine Bestandszeile ihren Artikel mit seiner Nummer im alten System nennt.
 

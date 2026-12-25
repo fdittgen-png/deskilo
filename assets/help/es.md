@@ -3914,7 +3914,7 @@ Si un paso se rechaza porque el servicio ha cambiado entretanto, se vuelve a lee
 
 Viene de otro programa y quiere tener aquí sus clientes, sus proveedores y sus mercancías sin escribirlos uno a uno.
 
-<!-- image: user-money-from-file -->
+![](assets/help/images/user-money-from-file.es.b4b5360e5.jpg)
 
 **Pasos**
 
@@ -3926,9 +3926,9 @@ Viene de otro programa y quiere tener aquí sus clientes, sus proveedores y sus 
 6. Lea el resultado: lo que se puede importar, lo que ya existe y las líneas que se rechazan. Todavía no se ha escrito nada.
 7. Toque el botón que dice cuántas fichas se importan, por ejemplo **Importar 6 clientes** o **Pasar 5 artículos a existencias**.
 
-<!-- image: user-money-from-file-checked -->
+![](assets/help/images/user-money-from-file-checked.es.b4b5360e5.jpg)
 
-<!-- image: user-money-from-file-checked--wide -->
+![](assets/help/images/user-money-from-file-checked--wide.es.b4b5360e5.jpg)
 
 **El orden.** La página muestra cuatro clases de datos en el orden en que se importan: **Clientes**, **Proveedores**, **Artículos**, **Existencias iniciales**. Los artículos van antes que las existencias, porque una línea de existencias nombra su artículo por su número en el sistema anterior.
 
