@@ -14,6 +14,7 @@ import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/core/navigation/navigation_style.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/workspace/data/fan_out_batch_reader.dart';
+import 'package:deskilo/features/workspace/domain/bi_batch.dart';
 import 'package:deskilo/features/workspace/domain/bi_class_scope.dart';
 import 'package:deskilo/features/workspace/domain/bi_modules.dart';
 import 'package:deskilo/features/workspace/domain/bi_query.dart';
@@ -21,6 +22,7 @@ import 'package:deskilo/features/workspace/domain/bi_report_definition.dart';
 import 'package:deskilo/features/workspace/domain/bi_saved_view.dart';
 import 'package:deskilo/features/workspace/domain/kpi_classes.dart';
 import 'package:deskilo/features/workspace/domain/kpi_contract.dart';
+import 'package:deskilo/features/workspace/domain/kpi_session_sales.dart';
 import 'package:deskilo/features/workspace/domain/kpi_sessions.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/bi_class_names.dart';
@@ -65,11 +67,57 @@ Future<SessionsHeldKpi> _read(String _, {required DateTime from, required DateTi
   return demoSessionsHeld(_classes, from: from, to: to, query: query, now: _now, timezone: 'UTC');
 }
 
+/// The places and the amounts of the classes in one report: the places from the classes above, the amounts as
+/// `kpi_session_sales` writes them, a smaller one for what is narrowed. Every request for an amount is kept.
+class _WithAmounts implements KpiBatchReader {
+  final asked = <BiBatchRequest>[];
+  static const _places = FanOutBatchReader(UnavailableKpiRepository(), null, null, _read);
+
+  @override
+  Future<List<BiBatchEntry>> read(String workspaceId, List<BiBatchRequest> requests) async => [
+    for (final r in requests)
+      if (isSessionSalesKpi(r.metricId)) _amount(r) else ...await _places.read(workspaceId, [r]),
+  ];
+
+  /// The answer to [r]: 400.00 for the whole business, 150.00 for a part of it.
+  BiBatchEntry _amount(BiBatchRequest r) {
+    asked.add(r);
+    final minor = r.sessions!.filterBy == null ? 40000 : 15000;
+    return biBatchEntryFromJson(r, {
+      'ok': true,
+      'metric_version': 1,
+      'result': {
+        'kpi': 'sessions.sales',
+        'cut': r.sessions!.cut?.name,
+        'computed_at': '2026-07-10T12:00:00Z',
+        'currencies': [
+          {
+            'currency': 'GBP',
+            'invoiced_minor': minor,
+            'received_minor': minor,
+            'value_minor': minor,
+            'not_used_minor': 0,
+            'not_allocated_minor': 0,
+            'parts': <Object?>[],
+          },
+        ],
+        'parts_overlap': false,
+        'quality': <String>[],
+        'reasons': <String>[],
+      },
+    });
+  }
+}
+
 /// No amount is asked here.
 class _NoFinance extends Fake implements FinanceKpiRepository {}
 
-/// One page with the five cards for the month, narrowed by [filters]; the first card by [first] as well.
-BiReportDefinition _report({List<BiReportFilter> filters = const [], List<BiReportFilter> first = const []}) => BiReportDefinition(
+/// One page with the cards [ids] for the month, narrowed by [filters]; the first card by [first] as well.
+BiReportDefinition _report({
+  List<BiReportFilter> filters = const [],
+  List<BiReportFilter> first = const [],
+  Iterable<String> ids = heldKpiIds,
+}) => BiReportDefinition(
   period: const BiReportPeriod.relative(BiGrain.month, 0),
   filters: filters,
   pages: [
@@ -77,7 +125,7 @@ BiReportDefinition _report({List<BiReportFilter> filters = const [], List<BiRepo
       id: 'p1',
       title: 'Classes',
       visuals: [
-        for (final (i, id) in heldKpiIds.indexed)
+        for (final (i, id) in ids.indexed)
           BiReportVisual.kpi(id: 'v$i', metricId: id, layout: BiVisualLayout(order: i)).withFilters(i == 0 ? first : const []),
       ],
     ),
@@ -94,6 +142,7 @@ Future<(InMemoryBiViewRepository, String, List<List<int>>)> _open(
   double textScale = 1,
   Map<String, String> teachers = const {'ana': 'Ana Lopes', 'cho': 'Cho Min'},
   Set<WorkspacePermission> without = const {},
+  KpiBatchReader batch = const FanOutBatchReader(UnavailableKpiRepository(), null, null, _read),
 }) async {
   _asked.clear();
   tester.view
@@ -126,7 +175,7 @@ Future<(InMemoryBiViewRepository, String, List<List<int>>)> _open(
         if (without.isNotEmpty)
           myPermissionsProvider.overrideWithValue(WorkspacePermission.values.toSet().difference(without)),
         kpiRepositoryProvider.overrideWithValue(const UnavailableKpiRepository()),
-        biBatchReaderProvider.overrideWithValue(const FanOutBatchReader(UnavailableKpiRepository(), null, null, _read)),
+        biBatchReaderProvider.overrideWithValue(batch),
         biClassNamesReaderProvider.overrideWith(
           (ref, key) async => switch (key.of) {
             SessionKpiDimension.service => const {'yoga': 'Yoga'},
@@ -257,6 +306,57 @@ void main() {
     expect(find.byKey(const ValueKey('bi-scope-refused-v0')), findsOneWidget);
     expect(find.byKey(const ValueKey('bi-visual-value-v0')), findsNothing);
     expect(find.byKey(const ValueKey('bi-visual-value-v1')), findsOneWidget);
+  });
+
+  testWidgets('the three amounts take the filter of the sheet as the places do, and a filter taken off is off for all', (tester) async {
+    final batch = _WithAmounts();
+    final amounts = [for (final k in sessionSalesKpis) k.id];
+    await _open(tester, _report(ids: [fillRateKpiId, ...amounts]), batch: batch);
+    expect([for (var i = 1; i < 4; i++) _textOf(tester, 'bi-visual-value-v$i')], everyElement('£400.00'));
+    batch.asked.clear();
+    _asked.clear();
+    await _tap(tester, 'bi-filter-add');
+    await _pick(tester, 'bi-class-filter-by', 'Teacher');
+    await _pick(tester, 'bi-class-filter-of-practitioner', 'Ana Lopes');
+    await _tap(tester, 'bi-class-filter-apply');
+    expect(_textOf(tester, 'bi-visual-value-v0'), '87.5%');
+    for (var i = 1; i < 4; i++) {
+      expect(_textOf(tester, 'bi-visual-value-v$i'), '£150.00');
+      expect(_textOf(tester, 'bi-scope-v$i'), 'Teacher: Ana Lopes');
+    }
+    ({String? by, String? value}) of(SessionKpiQuery q) => (by: q.filterBy?.name, value: q.filterValue);
+    expect({for (final r in batch.asked) of(r.sessions!)}, {(by: 'practitioner', value: 'ana')});
+    expect({for (final q in _asked) of(q)}, {(by: 'practitioner', value: 'ana')});
+
+    // the filter of one amount alone, from its own properties, leaves the others whole
+    await _tap(tester, 'bi-editor-undo');
+    expect(_textOf(tester, 'bi-visual-value-v1'), '£400.00');
+    await _tap(tester, 'bi-visual-value-v2');
+    await _tap(tester, 'bi-prop-filter-add-v2');
+    await _pick(tester, 'bi-class-filter-of-service', 'Yoga');
+    await _tap(tester, 'bi-class-filter-apply');
+    expect([for (var i = 1; i < 4; i++) _textOf(tester, 'bi-visual-value-v$i')], ['£400.00', '£150.00', '£400.00']);
+    expect(_textOf(tester, 'bi-scope-v2'), 'Service: Yoga');
+  });
+
+  testWidgets('without the right to the finances an amount is refused in words, never asked, and the places stay', (tester) async {
+    final batch = _WithAmounts();
+    await _open(
+      tester,
+      _report(ids: const [fillRateKpiId, salesInvoicedKpiId]),
+      batch: batch,
+      without: {WorkspacePermission.viewFinances},
+    );
+    expect(find.byKey(const ValueKey('bi-visual-forbidden-v1')), findsOneWidget);
+    await _tap(tester, 'bi-filter-add');
+    await _pick(tester, 'bi-class-filter-of-service', 'Yoga');
+    await _tap(tester, 'bi-class-filter-apply');
+    expect(find.byKey(const ValueKey('bi-visual-forbidden-v1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('bi-visual-value-v1')), findsNothing);
+    expect(_textOf(tester, 'bi-scope-v0'), 'Service: Yoga');
+    expect(find.byKey(const ValueKey('bi-visual-value-v0')), findsOneWidget);
+    expect(batch.asked, isEmpty);
+    expect(find.textContaining('£'), findsNothing);
   });
 
   for (final width in [390.0, 768.0, 1440.0]) {
