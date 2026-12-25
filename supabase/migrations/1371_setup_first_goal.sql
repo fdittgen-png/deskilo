@@ -515,7 +515,7 @@ end;
 $function$;
 revoke execute on function public.mcp_op_get_setup_status(public.mcp_call_context, jsonb) from public, anon, authenticated;
 
--- restates 1368
+-- restates 1369
 create or replace function public.mcp_operation_catalogue()
 returns jsonb
 language sql
