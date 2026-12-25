@@ -3,9 +3,10 @@
 // #4690 -- what the sessions feature reads from the rest of the app: the places a class room may be, the same list (each
 // level, then its rooms, desks and seats, named by their path) a seat display chooses from. #5254 -- and who owns the
 // roster's queued commands.
-import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncData;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncData, Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../features/money/domain/service_item.dart' show ServiceSessionFacts;
 import '../features/money/providers/money_providers.dart' show allServicesProvider;
 import '../features/money/providers/service_room_kinds_provider.dart' show serviceRoomKindsProvider;
 import '../features/money/providers/till_providers.dart' show tillBoardPlacesProvider;
@@ -14,8 +15,11 @@ import '../features/reservations/providers/reservation_providers.dart' show plac
 import '../features/sessions/domain/roster_outbox.dart';
 import '../features/sessions/providers/session_providers.dart'
     show sessionPlanReaderProvider, sessionResourceRepositoryProvider, sessionRoomPlacesProvider, sessionRoomsProvider;
+import '../features/sessions/providers/session_resource_providers.dart' show sessionPractitionersProvider;
 import '../features/sessions/providers/session_room_reservation_providers.dart' show planClassInRoomProvider;
 import '../features/sessions/providers/session_roster_providers.dart' show rosterOutboxOwnerProvider;
+import '../features/workspace/domain/kpi_sessions.dart' show SessionKpiDimension;
+import '../features/workspace/providers/bi_class_names.dart';
 import '../features/workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../features/workspace/providers/service_deposits_provider.dart' show serviceDepositsProvider;
 import '../features/workspace/providers/workspace_providers.dart' show currentAccountIdProvider;
@@ -68,3 +72,31 @@ final Override rosterOutboxOwnerFromApp = rosterOutboxOwnerProvider.overrideWith
       ? null
       : RosterOutboxOwner(installation: installation, account: account, workspaceId: workspaceId);
 });
+
+/// The names a filter on the figures of the classes chooses from: the services given as sessions, the rooms and the
+/// practitioners there are now. People come from their own page's read, which shows invented ones while it is filmed.
+final Override classFilterNamesFromApp = biClassNamesReaderProvider.overrideWith(_classFilterNames);
+
+/// The same in the Demo, whose figures know a room by its name alone.
+final Override classFilterNamesFromDemo = biClassNamesReaderProvider.overrideWith((ref, key) async {
+  final names = await _classFilterNames(ref, key);
+  return key.of == SessionKpiDimension.room ? {for (final n in names.values) n: n} : names;
+});
+
+/// The services, rooms or practitioners of [key]'s business, by id.
+Future<Map<String, String>> _classFilterNames(Ref ref, BiClassNamesKey key) async => switch (key.of) {
+  SessionKpiDimension.service => {
+    for (final s in await ref.watch(allServicesProvider.future))
+      if (s.active && s.session != ServiceSessionFacts.none) s.id: s.name,
+  },
+  SessionKpiDimension.room => {
+    for (final r in await ref.watch(sessionRoomsProvider(key.workspaceId).future))
+      if (!r.retired) r.id: r.name,
+  },
+  SessionKpiDimension.practitioner => {
+    for (final p in await ref.watch(sessionPractitionersProvider(key.workspaceId).future))
+      if (!p.retired) p.id: p.displayName,
+  },
+  // a day and an hour have their words in the app
+  SessionKpiDimension.weekday || SessionKpiDimension.hour => const {},
+};

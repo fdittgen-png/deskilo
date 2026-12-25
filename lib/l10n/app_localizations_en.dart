@@ -6015,6 +6015,29 @@ class AppLocalizationsEn extends AppLocalizations {
       'The two periods do not offer the same base; the ratio accounts for it, the raw figures do not compare directly.';
 
   @override
+  String get biFilterApply => 'Apply the filter';
+
+  @override
+  String get biFilterBy => 'Filter by';
+
+  @override
+  String get biFilterChooseValue => 'Choose what the filter shows.';
+
+  @override
+  String get biFilterClasses => 'Filter the classes';
+
+  @override
+  String get biFilterNotReached =>
+      'A filter of the report does not narrow this figure.';
+
+  @override
+  String get biFilterOneAtATime =>
+      'Several filters on the classes meet here, and this figure answers one at a time. Remove one to see it.';
+
+  @override
+  String get biFilterWhere => 'Where it applies';
+
+  @override
   String get biFinanceCollected => 'Collected';
 
   @override

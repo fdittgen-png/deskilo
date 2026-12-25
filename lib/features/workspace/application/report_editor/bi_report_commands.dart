@@ -15,6 +15,7 @@
 // Pure Dart.
 library;
 
+import '../../domain/bi_class_scope.dart';
 import '../../domain/bi_report_definition.dart';
 import '../../domain/bi_report_edit.dart';
 import '../../domain/bi_report_limits.dart';
@@ -367,7 +368,7 @@ BiEdit biAddPageFilter(
 ) {
   final kept = [
     for (final f in report.pages[page].filters)
-      if (f.dimension != filter.dimension) f,
+      if (!biReplacesFilter(filter, f)) f,
   ];
   if (kept.length >= BiReportFilter.maxPerLevel) {
     return const BiEdit.refused(BiEditRefusal.limit);
@@ -381,7 +382,7 @@ BiEdit biAddPageFilter(
 BiEdit biAddReportFilter(BiReportDefinition report, BiReportFilter filter) {
   final kept = [
     for (final f in report.filters)
-      if (f.dimension != filter.dimension) f,
+      if (!biReplacesFilter(filter, f)) f,
   ];
   if (kept.length >= BiReportFilter.maxPerLevel) {
     return const BiEdit.refused(BiEditRefusal.limit);
@@ -416,7 +417,7 @@ BiEdit biAddVisualFilter(
   if (v == null) return const BiEdit.refused(BiEditRefusal.missing);
   final kept = [
     for (final f in v.filters)
-      if (f.dimension != filter.dimension) f,
+      if (!biReplacesFilter(filter, f)) f,
   ];
   if (kept.length >= BiReportFilter.maxPerLevel) {
     return const BiEdit.refused(BiEditRefusal.limit);

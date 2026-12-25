@@ -25,8 +25,10 @@ import '../../../../core/ui/kit/dashboard_grid.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/bi_class_scope.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
+import '../../domain/bi_report_definition.dart' show BiReportDefinition;
 import '../../domain/bi_saved_view.dart';
 import '../../domain/workspace_permission.dart';
 import '../../providers/bi_providers.dart';
@@ -108,6 +110,8 @@ class BiScreen extends ConsumerWidget {
     }
     final cards = query?.cards ?? const <String>[];
     final shown = _shownModules(cards, modules);
+    // each card under the filters of the open report, as its export has them
+    final pageCards = biPageCards(shown, _openReport(ref, workspaceId, saved));
     final unavailable = cards.where((c) => !visibleIds.contains(c)).length;
     return Scaffold(
       appBar: pageBar(context,
@@ -171,6 +175,7 @@ class BiScreen extends ConsumerWidget {
                       openId: saved,
                       query: query,
                       modules: shown,
+                      cards: pageCards,
                     ),
                 ],
               ),
@@ -181,11 +186,18 @@ class BiScreen extends ConsumerWidget {
         ),
         children: [
           if (query != null)
-            _Analyses(workspaceId: workspaceId, shown: shown, query: query, unavailable: unavailable),
+            _Analyses(workspaceId: workspaceId, shown: pageCards, query: query, unavailable: unavailable),
         ],
       ),
     );
   }
+}
+
+/// The open report of [workspaceId], by the id the address carries; null when it opens none.
+BiReportDefinition? _openReport(WidgetRef ref, String? workspaceId, String? saved) {
+  if (workspaceId == null || saved == null) return null;
+  final views = ref.watch(biViewsProvider(workspaceId)).value ?? const []; // empty-ok: the bar of the views says that they were not read
+  return views.where((v) => v.id == saved).firstOrNull?.definition?.report;
 }
 
 /// The analyses the page shows: the chosen ones in the chosen order, or every one by area.
@@ -245,7 +257,7 @@ class _Analyses extends StatelessWidget {
 
   /// Null until the business is known: no card reads before it either.
   final String? workspaceId;
-  final List<BiModule> shown;
+  final List<BiPageCard> shown;
   final BiQueryContext query;
   final int unavailable;
 
@@ -283,10 +295,10 @@ class _Analyses extends StatelessWidget {
             key: ValueKey(run == 1 ? 'bi-grid-${area.name}' : 'bi-grid-${area.name}-$run'),
             minTileWidth: biAnalysisMinWidth,
             children: [
-              for (final m in inArea)
+              for (final c in inArea)
                 DashboardTile(
                   span: span,
-                  child: BiModuleSection(module: m, query: query),
+                  child: BiModuleSection(module: c.module, query: query, card: c),
                 ),
             ],
           ),
@@ -295,8 +307,9 @@ class _Analyses extends StatelessWidget {
           BiHowCounted(
             key: const ValueKey('bi-how-counted-section'),
             workspaceId: id,
-            modules: shown,
+            modules: [for (final c in shown) if (!c.refused) c.module],
             query: query,
+            filters: {for (final c in shown) c.module.id: ?c.filter},
           ),
       ],
     );
@@ -307,16 +320,17 @@ class _Analyses extends StatelessWidget {
 /// starts a new run under its heading again. Each run says which run of its area it is (1, 2, ...):
 /// the headings and the grids are keyed by it, so an order that comes back to an area (dragged
 /// between two others) never repeats a key.
-List<(BiArea, List<BiModule>, int)> _byArea(List<BiModule> shown) {
-  final runs = <(BiArea, List<BiModule>, int)>[];
+List<(BiArea, List<BiPageCard>, int)> _byArea(List<BiPageCard> shown) {
+  final runs = <(BiArea, List<BiPageCard>, int)>[];
   final seen = <BiArea, int>{};
   for (final m in shown) {
-    if (runs.isNotEmpty && runs.last.$1 == m.area) {
+    if (runs.isNotEmpty && runs.last.$1 == m.module.area) {
       runs.last.$2.add(m);
     } else {
-      final run = (seen[m.area] ?? 0) + 1;
-      seen[m.area] = run;
-      runs.add((m.area, [m], run));
+      final area = m.module.area;
+      final run = (seen[area] ?? 0) + 1;
+      seen[area] = run;
+      runs.add((area, [m], run));
     }
   }
   return runs;

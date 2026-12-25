@@ -25,6 +25,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/bi_class_scope.dart';
 import '../../domain/bi_export_question.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
@@ -82,6 +83,7 @@ class BiExportActions extends ConsumerWidget {
     required this.openId,
     required this.query,
     required this.modules,
+    this.cards,
   });
 
   final String workspaceId;
@@ -92,6 +94,9 @@ class BiExportActions extends ConsumerWidget {
 
   /// The modules the page shows, in its order.
   final List<BiModule> modules;
+
+  /// The same cards with what the open report narrows them to; null without a report.
+  final List<BiPageCard>? cards;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -127,7 +132,7 @@ class BiExportActions extends ConsumerWidget {
               ref,
               workspaceId: workspaceId,
               workspaceName: ref.read(currentWorkspaceProvider).value?.name ?? 'DesKilo',
-              modules: modules,
+              cards: cards ?? biPageCards(modules, null),
               query: query,
             ),
           ),

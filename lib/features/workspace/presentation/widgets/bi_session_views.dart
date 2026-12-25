@@ -61,6 +61,16 @@ String? sessionPartName(SessionKpiDimension? cut, String key, AppLocalizations l
   };
 }
 
+/// Why the figure [moduleId] of the classes has no number in [m], as far as a reader may know it: a part too small to be
+/// shown, no class held, nobody marked.
+String sessionNoneText(AppLocalizations l10n, String moduleId, BiMeasure m) => _behind(m)?.figures == null && m.reasons.contains('group_too_small')
+    ? l10n.biSessionsFewCustomers
+    : m.reasons.contains('nothing_offered')
+    ? l10n.biSessionsNothingHeld
+    : moduleId == attendanceKpiId || moduleId == noShowsKpiId
+    ? l10n.biSessionsNothingMarked
+    : l10n.biPrintUnknown;
+
 /// The lines under a cut by teacher: that small groups are not shown one by one, and that a class of two stands twice.
 Widget _cutLines(BuildContext context, BiResult result) {
   final answer = _behind(result.total.current)?.answer;
@@ -69,9 +79,10 @@ Widget _cutLines(BuildContext context, BiResult result) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      if (answer != null && answer.reasons.contains('group_too_small'))
+      // an answer cut only for the name of its one teacher has no groups to explain
+      if (answer != null && (result.groups.isNotEmpty || answer.whole == null) && answer.reasons.contains('group_too_small'))
         Text(l10n.biSessionsFewCustomers, key: const ValueKey('bi-sessions-few'), style: small),
-      if (answer != null && answer.partsOverlap)
+      if (answer != null && result.groups.isNotEmpty && answer.partsOverlap)
         Text(l10n.biSessionsTwoTeachers, key: const ValueKey('bi-sessions-two'), style: small),
     ],
   );

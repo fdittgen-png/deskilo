@@ -18,14 +18,13 @@ import '../domain/bi_query.dart';
 import '../domain/bi_report_definition.dart';
 import '../domain/bi_report_print.dart';
 import '../domain/bi_report_snapshot.dart';
-import '../domain/kpi_classes.dart';
 import '../domain/kpi_contract.dart';
 import '../domain/kpi_sessions.dart';
 import '../domain/kpi_unit.dart';
 import '../providers/operation_context_providers.dart';
 import 'session_sales_words.dart';
 import 'widgets/bi_module_section.dart' show biModuleViews;
-import 'widgets/bi_session_views.dart' show sessionPartName;
+import 'widgets/bi_session_views.dart' show sessionNoneText, sessionPartName;
 import 'widgets/bi_toolbar.dart' show biDimensionName, biPeriodLabel;
 
 /// The words and formats of a printout for the reader of [context], times
@@ -110,13 +109,8 @@ String _filterValue(AppLocalizations l10n, String locale, BiReportFilter f, Stri
 }
 
 /// Why a figure of the classes has no number, as far as a reader may know it.
-String _noneText(AppLocalizations l10n, BiSnapshotFigure f) => f.withheld
-    ? l10n.biSessionsFewCustomers
-    : f.measure.reasons.contains('nothing_offered')
-    ? l10n.biSessionsNothingHeld
-    : f.metric.id == attendanceKpiId || f.metric.id == noShowsKpiId
-    ? l10n.biSessionsNothingMarked
-    : l10n.biPrintUnknown;
+String _noneText(AppLocalizations l10n, BiSnapshotFigure f) =>
+    f.withheld ? l10n.biSessionsFewCustomers : sessionNoneText(l10n, f.metric.id, f.measure);
 
 /// The period as a file name writes it: a week with its first and last day in the reader's words, everything else in its
 /// address form.

@@ -3343,6 +3343,13 @@
     "description": "#2581 analytical report print layout and exports"
   },
   "biExposureDiffers": "Los dos periodos no ofrecen la misma base; la tasa lo tiene en cuenta, las cifras brutas no se comparan directamente.",
+  "biFilterApply": "Aplicar el filtro",
+  "biFilterBy": "Filtrar por",
+  "biFilterChooseValue": "Elija lo que muestra el filtro.",
+  "biFilterClasses": "Filtrar las clases",
+  "biFilterNotReached": "Un filtro del informe no limita esta cifra.",
+  "biFilterOneAtATime": "Aquí coinciden varios filtros sobre las clases y esta cifra responde a uno cada vez. Quite uno para verla.",
+  "biFilterWhere": "Dónde se aplica",
   "biFinanceCollected": "Cobrado",
   "biFinanceCollectedBasis": "{count, plural, one{De 1 pago conciliado con facturas} other{De {count} pagos conciliados con facturas}}",
   "biFinanceCollectedDefinition": "Pagos conciliados con facturas, según el mes de la conciliación en la hora del espacio.",

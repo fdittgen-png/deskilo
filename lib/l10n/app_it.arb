@@ -3343,6 +3343,13 @@
     "description": "#2581 analytical report print layout and exports"
   },
   "biExposureDiffers": "I due periodi non hanno la stessa base; il tasso ne tiene conto, i valori grezzi non si confrontano direttamente.",
+  "biFilterApply": "Applica il filtro",
+  "biFilterBy": "Filtra per",
+  "biFilterChooseValue": "Scelga che cosa mostra il filtro.",
+  "biFilterClasses": "Filtra le lezioni",
+  "biFilterNotReached": "Un filtro del report non restringe questo dato.",
+  "biFilterOneAtATime": "Qui si incontrano più filtri sulle lezioni e questo dato risponde a uno alla volta. Ne tolga uno per vederlo.",
+  "biFilterWhere": "Dove si applica",
   "biFinanceCollected": "Incassato",
   "biFinanceCollectedBasis": "{count, plural, one{Da 1 pagamento abbinato a fatture} other{Da {count} pagamenti abbinati a fatture}}",
   "biFinanceCollectedDefinition": "Pagamenti abbinati a fatture, secondo il mese dell’abbinamento nell’ora dello spazio.",

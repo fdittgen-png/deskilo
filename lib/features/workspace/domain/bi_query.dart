@@ -203,6 +203,9 @@ class BiContextRefused implements Exception {
   String toString() => 'BiContextRefused($issues)';
 }
 
+/// The one part a figure is narrowed to: a grouping by its name, and the key of one of its groups.
+typedef BiFigureFilter = ({String by, String value});
+
 /// The query context. Immutable; equal contexts are the same query.
 class BiQueryContext {
   const BiQueryContext({
@@ -214,6 +217,7 @@ class BiQueryContext {
     this.sort = BiSort.natural,
     this.view = BiView.dashboard,
     this.cards = const [],
+    this.filter,
   });
 
   final BiGrain grain;
@@ -230,6 +234,9 @@ class BiQueryContext {
 
   /// #1923 C — the modules shown, in order; empty means every module.
   final List<String> cards;
+
+  /// What one card is narrowed to by the open report. It belongs to that card, never to the address.
+  final BiFigureFilter? filter;
 
   /// The product default: this month, nothing compared, not grouped.
   static const standard = BiQueryContext();
@@ -279,8 +286,21 @@ class BiQueryContext {
       sort: sort ?? this.sort,
       view: view ?? this.view,
       cards: cards ?? this.cards,
-    );
+    ).narrowedTo(filter);
   }
+
+  /// The same question, narrowed to [part]; null asks for the whole.
+  BiQueryContext narrowedTo(BiFigureFilter? part) => BiQueryContext(
+    grain: grain,
+    period: period,
+    comparison: comparison,
+    comparedWith: comparedWith,
+    groupBy: groupBy,
+    sort: sort,
+    view: view,
+    cards: cards,
+    filter: part,
+  );
 
   /// The address parameters. Defaults are left out.
   Map<String, String> toQuery() => {
@@ -402,6 +422,7 @@ class BiQueryContext {
       other.groupBy == groupBy &&
       other.sort == sort &&
       other.view == view &&
+      other.filter == filter &&
       _sameList(other.cards, cards);
 
   @override
@@ -413,6 +434,7 @@ class BiQueryContext {
     groupBy,
     sort,
     view,
+    filter,
     Object.hashAll(cards),
   );
 

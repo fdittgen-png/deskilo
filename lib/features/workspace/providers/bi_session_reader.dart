@@ -7,6 +7,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/data/retry.dart' show retryTransient;
 import '../domain/bi_batch.dart';
+import '../domain/bi_class_scope.dart';
 import '../domain/bi_query.dart';
 import '../domain/bi_result.dart';
 import '../domain/kpi_contract.dart';
@@ -20,29 +21,33 @@ import 'workspace_providers.dart';
 
 part 'bi_session_reader.g.dart';
 
-/// The answers for [period] and, when there is one, [compared], cut by [cut]: one read for the five cards. The cut by
-/// teacher is refused before anything is asked when the reader may not see people; the server refuses it again.
+/// Refuses what names a teacher to a reader who may not see people.
+void _mayAsk(Ref ref, SessionKpiDimension? cut, BiFigureFilter? filter) {
+  if (cut != SessionKpiDimension.practitioner && filter?.by != biTeacherDimension) return;
+  if (!ref.watch(myPermissionsProvider).contains(WorkspacePermission.viewPersonalData)) throw const KpiForbidden();
+}
+
+/// The answers for [period] and, when there is one, [compared], cut by [cut] and narrowed to [filter]: one read for
+/// the five cards. A cut by teacher and one teacher are refused before anything is asked when the reader may not see people; the server refuses it again.
 @Riverpod(retry: biRetry)
 Future<List<SessionsHeldKpi>> biSessionsHeld(
   Ref ref,
   String workspaceId,
   BiPeriod period,
   BiPeriod? compared,
-  SessionKpiDimension? cut,
-) async {
+  SessionKpiDimension? cut, [
+  BiFigureFilter? filter,
+]) async {
   watchReaderRights(ref);
   final batch = ref.watch(biBatchReaderProvider);
-  if (cut == SessionKpiDimension.practitioner &&
-      !ref.watch(myPermissionsProvider).contains(WorkspacePermission.viewPersonalData)) {
-    throw const KpiForbidden();
-  }
+  _mayAsk(ref, cut, filter);
   final asked = [
     for (final (i, p) in [period, ?compared].indexed)
       BiBatchRequest.sessions(
         key: '$i',
         from: biInterval(p).from,
         to: biInterval(p).to,
-        query: SessionKpiQuery(cut: cut),
+        query: biClassQuery(filter, cut: cut),
       ),
   ];
   final entries = await retryTransient('bi_query_batch_v1', () => batch.read(workspaceId, asked));
@@ -55,16 +60,29 @@ Future<List<SessionsHeldKpi>> biSessionsHeld(
   ];
 }
 
-/// The whole answers for the [count] periods ending at [end], oldest first: one read, shared by the five cards.
+/// The answers for the [count] periods ending at [end], narrowed to [filter], oldest first: one read, shared by the five
+/// cards.
 @Riverpod(retry: biRetry)
-Future<List<BiBatchEntry>> biSessionsSeries(Ref ref, String workspaceId, BiPeriod end, int count) {
+Future<List<BiBatchEntry>> biSessionsSeries(
+  Ref ref,
+  String workspaceId,
+  BiPeriod end,
+  int count, [
+  BiFigureFilter? filter,
+]) async {
   watchReaderRights(ref);
+  _mayAsk(ref, null, filter);
   return biReadSeries(
     ref,
     workspaceId,
     end,
     count,
-    (key, p) => BiBatchRequest.sessions(key: key, from: biInterval(p).from, to: biInterval(p).to),
+    (key, p) => BiBatchRequest.sessions(
+      key: key,
+      from: biInterval(p).from,
+      to: biInterval(p).to,
+      query: biClassQuery(filter),
+    ),
   );
 }
 
@@ -78,7 +96,7 @@ Future<BiResult> biSessionResult(
   BiPeriod? compared,
 ) async {
   final cut = SessionKpiDimension.values.asNameMap()[context.groupBy];
-  final read = biSessionsHeldProvider(workspaceId, period, compared, cut);
+  final read = biSessionsHeldProvider(workspaceId, period, compared, cut, context.filter);
   final answers = await biFreshRead(ref, read, read.future);
   final now = answers.first, then = compared == null ? null : answers.last;
   BiRow row(String key, String? label, SessionKpiFigures? current, SessionKpiFigures? before) => BiRow(
@@ -89,7 +107,8 @@ Future<BiResult> biSessionResult(
   );
   final parts = {for (final p in now.parts) p.key: p};
   final past = {for (final p in then?.parts ?? const <SessionKpiPart>[]) p.key: p};
-  final keys = [...parts.keys, ...past.keys.where((k) => !parts.containsKey(k))];
+  // cut only for the name of what it is narrowed to: the page asked for no groups
+  final keys = [if (cut != null) ...parts.keys, if (cut != null) ...past.keys.where((k) => !parts.containsKey(k))];
   if (cut == SessionKpiDimension.weekday || cut == SessionKpiDimension.hour) {
     keys.sort((a, b) => (int.tryParse(a) ?? 0).compareTo(int.tryParse(b) ?? 0));
   }
@@ -103,7 +122,7 @@ Future<BiResult> biSessionResult(
         context.sort,
         kpiDefinitionOf(moduleId)!.aggregation,
       ),
-      if (now.others != null || then?.others != null)
+      if (cut != null && (now.others != null || then?.others != null))
         row(SessionKpiQuery.others, null, now.others, then?.others),
     ],
     computedAt: now.computedAt,

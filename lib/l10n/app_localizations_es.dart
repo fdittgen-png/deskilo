@@ -6066,6 +6066,29 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los dos periodos no ofrecen la misma base; la tasa lo tiene en cuenta, las cifras brutas no se comparan directamente.';
 
   @override
+  String get biFilterApply => 'Aplicar el filtro';
+
+  @override
+  String get biFilterBy => 'Filtrar por';
+
+  @override
+  String get biFilterChooseValue => 'Elija lo que muestra el filtro.';
+
+  @override
+  String get biFilterClasses => 'Filtrar las clases';
+
+  @override
+  String get biFilterNotReached =>
+      'Un filtro del informe no limita esta cifra.';
+
+  @override
+  String get biFilterOneAtATime =>
+      'Aquí coinciden varios filtros sobre las clases y esta cifra responde a uno cada vez. Quite uno para verla.';
+
+  @override
+  String get biFilterWhere => 'Dónde se aplica';
+
+  @override
   String get biFinanceCollected => 'Cobrado';
 
   @override

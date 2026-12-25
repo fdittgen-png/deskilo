@@ -18,6 +18,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/bi_class_scope.dart' show BiPageCard;
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
 import '../../domain/bi_result.dart';
@@ -35,6 +36,7 @@ import 'bi_overview_views.dart';
 import 'bi_purchase_views.dart';
 import 'bi_result_views.dart';
 import 'bi_sales_views.dart';
+import 'bi_scope_line.dart';
 import 'bi_session_views.dart';
 import 'bi_tile_face.dart';
 import 'bi_toolbar.dart';
@@ -213,13 +215,18 @@ String biChangeLabel(
 }
 
 class BiModuleSection extends ConsumerWidget {
-  const BiModuleSection({super.key, required this.module, required this.query});
+  const BiModuleSection({super.key, required this.module, required this.query, this.card});
 
   final BiModule module;
   final BiQueryContext query;
 
+  /// What the open report narrows this card to; null without a report.
+  final BiPageCard? card;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final query = this.query.narrowedTo(card?.filter);
+    final several = card?.refused ?? false;
     final workspace = ref.watch(currentWorkspaceProvider).value;
     final view = biModuleViews[module.id];
     if (workspace == null || view == null) return const SizedBox.shrink();
@@ -228,7 +235,7 @@ class BiModuleSection extends ConsumerWidget {
     final unsupported = module.unsupported(query);
     final provider = biModuleResultProvider(workspace.id, module.id, query);
     // An unsupported context is refused HERE, before any read.
-    final result = unsupported.isEmpty ? ref.watch(provider) : null;
+    final result = unsupported.isEmpty && !several ? ref.watch(provider) : null;
     return Card(
       key: ValueKey('bi-module-${module.id}'),
       // The page's grid spaces the analyses.
@@ -240,7 +247,7 @@ class BiModuleSection extends ConsumerWidget {
           children: [
             Row(children: [
               Expanded(child: Text(view.title(l10n), style: theme.textTheme.titleMedium)),
-              if (unsupported.isEmpty)
+              if (unsupported.isEmpty && !several)
                 IconButton(
                   key: const ValueKey('bi-refresh'),
                   tooltip: l10n.biRefresh,
@@ -248,7 +255,16 @@ class BiModuleSection extends ConsumerWidget {
                   icon: const Icon(Icons.refresh),
                 ),
             ]),
+            if (card case final c?)
+              BiScopeLine(
+                workspaceId: workspace.id,
+                id: module.id,
+                filter: c.filter,
+                unapplied: c.unapplied,
+                refused: c.refused,
+              ),
             switch (result) {
+              null when several => const SizedBox.shrink(),
               null => _refusal(l10n, unsupported, false),
               AsyncData(:final value) => _Result(
                 module: module,

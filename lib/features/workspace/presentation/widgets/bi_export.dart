@@ -26,7 +26,7 @@ import '../../../../core/trace/timings/timing_hooks.dart' show traceTask;
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../money/presentation/money_letters.dart'; // #4766 money's printing door
-import '../../domain/bi_modules.dart';
+import '../../domain/bi_class_scope.dart' show BiPageCard;
 import '../../domain/bi_query.dart';
 import '../../domain/bi_report_pdf.dart';
 import '../../domain/bi_report_print.dart';
@@ -45,7 +45,7 @@ Future<void> exportBiPdf(
   WidgetRef ref, {
   required String workspaceId,
   required String workspaceName,
-  required List<BiModule> modules,
+  required List<BiPageCard> cards,
   required BiQueryContext query,
 }) async {
   final l10n = context.l10n;
@@ -56,22 +56,22 @@ Future<void> exportBiPdf(
     await readDocumentPolicies(ref); // #3742 — the owner's template texts
     final sections = <BiDashboardContent>[];
     var left = 0;
-    for (final m in modules) {
+    for (final (module: m, :filter, unapplied: _, :refused) in cards) {
       final view = biModuleViews[m.id];
-      if (view == null || m.unsupported(query).isNotEmpty) {
+      if (view == null || refused || m.unsupported(query).isNotEmpty) {
         left++;
         continue;
       }
       try {
         // The same reads the page makes (and shares), period by period.
-        final period = BiQueryContext(grain: query.grain, period: query.period);
+        final period = BiQueryContext(grain: query.grain, period: query.period, filter: filter);
         final result = await ref.read(
           biModuleResultProvider(workspaceId, m.id, period).future,
         );
         final grain = result.period.grain;
         final series = await ref.read(
-          biModuleSeriesProvider(workspaceId, m.id, grain, result.period,
-            biSeriesLength(grain, ref.read(activeSettingsProvider))).future,
+          biModuleSeriesProvider(workspaceId, m.id, result.period,
+            biSeriesLength(grain, ref.read(activeSettingsProvider)), filter).future,
         );
         BiResult? grouped;
         if (m.groupings.contains('level')) {

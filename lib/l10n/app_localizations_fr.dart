@@ -6086,6 +6086,29 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les deux périodes n’offrent pas la même base ; le taux en tient compte, les chiffres bruts ne se comparent pas directement.';
 
   @override
+  String get biFilterApply => 'Appliquer le filtre';
+
+  @override
+  String get biFilterBy => 'Filtrer par';
+
+  @override
+  String get biFilterChooseValue => 'Choisissez ce que le filtre montre.';
+
+  @override
+  String get biFilterClasses => 'Filtrer les cours';
+
+  @override
+  String get biFilterNotReached =>
+      'Un filtre du rapport ne restreint pas ce chiffre.';
+
+  @override
+  String get biFilterOneAtATime =>
+      'Plusieurs filtres sur les cours se rencontrent ici, et ce chiffre n’en suit qu’un à la fois. Retirez-en un pour le voir.';
+
+  @override
+  String get biFilterWhere => 'Où il s’applique';
+
+  @override
   String get biFinanceCollected => 'Encaissé';
 
   @override

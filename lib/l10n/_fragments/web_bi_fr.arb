@@ -123,5 +123,12 @@
   "biExportNotGrouped": "Pas dans cet export : le regroupement par « {dimension} ». Il ne contient que les totaux.",
   "biExportScopeUnnamed": "comme choisi dans le rapport",
   "biExportFailedWeek": "Une semaine ne peut pas être exportée. Choisissez un mois, un trimestre ou une année.",
-  "biReportWeekNotKept": "Un rapport couvre un mois, un trimestre ou une année, pas une semaine. Choisissez une autre durée ou enregistrez une vue."
+  "biReportWeekNotKept": "Un rapport couvre un mois, un trimestre ou une année, pas une semaine. Choisissez une autre durée ou enregistrez une vue.",
+  "biFilterClasses": "Filtrer les cours",
+  "biFilterApply": "Appliquer le filtre",
+  "biFilterChooseValue": "Choisissez ce que le filtre montre.",
+  "biFilterWhere": "Où il s’applique",
+  "biFilterBy": "Filtrer par",
+  "biFilterOneAtATime": "Plusieurs filtres sur les cours se rencontrent ici, et ce chiffre n’en suit qu’un à la fois. Retirez-en un pour le voir.",
+  "biFilterNotReached": "Un filtre du rapport ne restreint pas ce chiffre."
 }

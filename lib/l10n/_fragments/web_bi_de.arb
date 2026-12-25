@@ -123,5 +123,12 @@
   "biExportNotGrouped": "Nicht in diesem Export: die Gruppierung nach „{dimension}“. Er enthält nur die Gesamtwerte.",
   "biExportScopeUnnamed": "wie im Bericht gewählt",
   "biExportFailedWeek": "Eine Woche kann nicht exportiert werden. Wählen Sie einen Monat, ein Quartal oder ein Jahr.",
-  "biReportWeekNotKept": "Ein Bericht umfasst einen Monat, ein Quartal oder ein Jahr, keine Woche. Wählen Sie eine andere Zeitraumlänge oder speichern Sie eine Ansicht."
+  "biReportWeekNotKept": "Ein Bericht umfasst einen Monat, ein Quartal oder ein Jahr, keine Woche. Wählen Sie eine andere Zeitraumlänge oder speichern Sie eine Ansicht.",
+  "biFilterClasses": "Kurse filtern",
+  "biFilterApply": "Filter anwenden",
+  "biFilterChooseValue": "Wählen Sie, was der Filter zeigt.",
+  "biFilterWhere": "Wo er gilt",
+  "biFilterBy": "Filtern nach",
+  "biFilterOneAtATime": "Hier treffen mehrere Filter auf die Kurse zusammen, und diese Zahl beantwortet nur einen. Entfernen Sie einen, um sie zu sehen.",
+  "biFilterNotReached": "Ein Filter des Berichts grenzt diese Zahl nicht ein."
 }

@@ -7,12 +7,12 @@
 library;
 
 import 'bi_batch.dart';
+import 'bi_class_scope.dart';
 import 'bi_modules.dart';
 import 'bi_query.dart';
 import 'bi_report_definition.dart';
 import 'kpi_classes.dart';
 import 'kpi_contract.dart';
-import 'kpi_sessions.dart';
 import 'workspace_permission.dart';
 
 /// Why a visual of the report is not in an export.
@@ -63,14 +63,13 @@ bool _answers(String metricId, BiGrain grain) => biModules.any((m) => m.id == me
 /// dimension the figure has. The same filter on the report and on the visual is one.
 _FigureScope? _oneFilter(String metricId, List<BiReportFilter> filters) {
   if (filters.isEmpty) return (filter: null);
+  if (biIsHeldFigure(metricId)) {
+    final held = biClassScopeOf(filters);
+    return held.refused || held.unapplied.isNotEmpty ? null : (filter: held.filter);
+  }
   final one = filters.first;
-  final dimensions = metricId == _seatKpiId
-      ? const {'level'}
-      : biIsHeldFigure(metricId)
-      ? SessionKpiDimension.values.asNameMap().keys
-      : const <String>{};
   final same = filters.every((f) => f.operator == 'eq' && f.dimension == one.dimension && f.value == one.value);
-  return same && one.value.isNotEmpty && dimensions.contains(one.dimension) ? (filter: one) : null;
+  return same && one.value.isNotEmpty && metricId == _seatKpiId && one.dimension == 'level' ? (filter: one) : null;
 }
 
 /// The request of [metricId] over [p]. The places and the classes are asked over the exact interval, narrowed to
@@ -87,20 +86,11 @@ BiBatchRequest biExportRequest(String key, String metricId, BiPeriod p, BiReport
       metricId: metricId,
       from: w.from,
       to: w.to,
-      query: _heldQuery(filter),
+      query: biClassQuery(biFigureFilterOf(filter)),
     );
   }
   final months = biPeriodMonths(p);
   return BiBatchRequest.finance(key: key, metricId: metricId, fromMonth: months.from, toMonth: months.to);
-}
-
-/// The question on the classes [filter] admits. It is also cut by what has a name of its own (a service, a room, a
-/// teacher), because only a part of the answer carries that name: figure and name then come from one moment.
-SessionKpiQuery _heldQuery(BiReportFilter? filter) {
-  if (filter == null) return const SessionKpiQuery();
-  final by = SessionKpiDimension.values.asNameMap()[filter.dimension]!;
-  final numbered = by == SessionKpiDimension.weekday || by == SessionKpiDimension.hour;
-  return SessionKpiQuery(cut: numbered ? null : by, filterBy: by, filterValue: filter.value);
 }
 
 /// The whole months of [p], `YYYY-MM` first and last.

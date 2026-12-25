@@ -123,5 +123,12 @@
   "biExportNotGrouped": "No está en esta exportación: la agrupación por «{dimension}». Solo contiene los totales.",
   "biExportScopeUnnamed": "como se eligió en el informe",
   "biExportFailedWeek": "Una semana no se puede exportar. Elija un mes, un trimestre o un año.",
-  "biReportWeekNotKept": "Un informe abarca un mes, un trimestre o un año, no una semana. Elija otra duración o guarde una vista."
+  "biReportWeekNotKept": "Un informe abarca un mes, un trimestre o un año, no una semana. Elija otra duración o guarde una vista.",
+  "biFilterClasses": "Filtrar las clases",
+  "biFilterApply": "Aplicar el filtro",
+  "biFilterChooseValue": "Elija lo que muestra el filtro.",
+  "biFilterWhere": "Dónde se aplica",
+  "biFilterBy": "Filtrar por",
+  "biFilterOneAtATime": "Aquí coinciden varios filtros sobre las clases y esta cifra responde a uno cada vez. Quite uno para verla.",
+  "biFilterNotReached": "Un filtro del informe no limita esta cifra."
 }

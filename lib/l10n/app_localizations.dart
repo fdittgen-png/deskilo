@@ -9021,6 +9021,48 @@ abstract class AppLocalizations {
   /// **'The two periods do not offer the same base; the ratio accounts for it, the raw figures do not compare directly.'**
   String get biExposureDiffers;
 
+  /// Button that applies the chosen filter
+  ///
+  /// In en, this message translates to:
+  /// **'Apply the filter'**
+  String get biFilterApply;
+
+  /// Field: what the filter goes by, such as service or teacher
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by'**
+  String get biFilterBy;
+
+  /// Shown when the filter is applied without a value
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what the filter shows.'**
+  String get biFilterChooseValue;
+
+  /// Title and button of the form that narrows the figures of the classes in a report
+  ///
+  /// In en, this message translates to:
+  /// **'Filter the classes'**
+  String get biFilterClasses;
+
+  /// Under a figure that a filter of the report does not reach
+  ///
+  /// In en, this message translates to:
+  /// **'A filter of the report does not narrow this figure.'**
+  String get biFilterNotReached;
+
+  /// Under a figure of the classes that several filters reach, in place of its number
+  ///
+  /// In en, this message translates to:
+  /// **'Several filters on the classes meet here, and this figure answers one at a time. Remove one to see it.'**
+  String get biFilterOneAtATime;
+
+  /// Field: the filter stands on this page or on the whole report
+  ///
+  /// In en, this message translates to:
+  /// **'Where it applies'**
+  String get biFilterWhere;
+
   /// #1924 finance KPI / #1923 analyses picker
   ///
   /// In en, this message translates to:

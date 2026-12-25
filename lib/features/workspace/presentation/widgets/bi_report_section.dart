@@ -17,6 +17,7 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../domain/bi_class_scope.dart' show biPageShowing;
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
 import '../../domain/bi_report_definition.dart';
@@ -63,7 +64,7 @@ class BiReportSection extends ConsumerWidget {
     final editing = on && open != null && biReportEditable(open, canShare: canShare)
         ? open
         : null;
-    final page = report == null ? 0 : _pageOf(report);
+    final page = report == null ? 0 : biPageShowing(report, query.cards);
     void openPage(BiSavedView view, int index) {
       final q = view.definition?.report?.queryOfPage(index);
       if (q != null) onOpen(view, q);
@@ -112,18 +113,6 @@ class BiReportSection extends ConsumerWidget {
           ),
       ],
     );
-  }
-
-  /// The page the address shows: the first whose cards are the query's.
-  int _pageOf(BiReportDefinition report) {
-    for (final (i, p) in report.pages.indexed) {
-      final cards = BiReportDefinition.cardsOf(p);
-      if (cards.length == query.cards.length &&
-          cards.indexed.every((e) => query.cards[e.$1] == e.$2)) {
-        return i;
-      }
-    }
-    return 0;
   }
 
   /// A report copies as it is, as the reader's own private report (never a

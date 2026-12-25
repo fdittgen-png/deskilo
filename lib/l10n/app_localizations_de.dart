@@ -6081,6 +6081,29 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die beiden Zeiträume haben nicht dieselbe Basis; die Quote berücksichtigt das, die Rohwerte sind nicht direkt vergleichbar.';
 
   @override
+  String get biFilterApply => 'Filter anwenden';
+
+  @override
+  String get biFilterBy => 'Filtern nach';
+
+  @override
+  String get biFilterChooseValue => 'Wählen Sie, was der Filter zeigt.';
+
+  @override
+  String get biFilterClasses => 'Kurse filtern';
+
+  @override
+  String get biFilterNotReached =>
+      'Ein Filter des Berichts grenzt diese Zahl nicht ein.';
+
+  @override
+  String get biFilterOneAtATime =>
+      'Hier treffen mehrere Filter auf die Kurse zusammen, und diese Zahl beantwortet nur einen. Entfernen Sie einen, um sie zu sehen.';
+
+  @override
+  String get biFilterWhere => 'Wo er gilt';
+
+  @override
   String get biFinanceCollected => 'Eingenommen';
 
   @override

@@ -3343,6 +3343,13 @@
     "description": "#2581 analytical report print layout and exports"
   },
   "biExposureDiffers": "Die beiden Zeiträume haben nicht dieselbe Basis; die Quote berücksichtigt das, die Rohwerte sind nicht direkt vergleichbar.",
+  "biFilterApply": "Filter anwenden",
+  "biFilterBy": "Filtern nach",
+  "biFilterChooseValue": "Wählen Sie, was der Filter zeigt.",
+  "biFilterClasses": "Kurse filtern",
+  "biFilterNotReached": "Ein Filter des Berichts grenzt diese Zahl nicht ein.",
+  "biFilterOneAtATime": "Hier treffen mehrere Filter auf die Kurse zusammen, und diese Zahl beantwortet nur einen. Entfernen Sie einen, um sie zu sehen.",
+  "biFilterWhere": "Wo er gilt",
   "biFinanceCollected": "Eingenommen",
   "biFinanceCollectedBasis": "{count, plural, one{Aus 1 Zahlung, die Rechnungen zugeordnet ist} other{Aus {count} Zahlungen, die Rechnungen zugeordnet sind}}",
   "biFinanceCollectedDefinition": "Rechnungen zugeordnete Zahlungen, nach dem Monat der Zuordnung in der Zeit des Arbeitsbereichs.",

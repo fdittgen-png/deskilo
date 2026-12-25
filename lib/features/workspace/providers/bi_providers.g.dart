@@ -93,7 +93,8 @@ final class BiModuleResultFamily extends $Family
 /// [end], oldest first, in one read however many periods there are. A period
 /// the data does not know (before the history, one the server could not
 /// answer or did not reach in time) is a gap in the series, never a zero, and
-/// never fails the others.
+/// never fails the others. [filter] narrows a figure of the classes, as its own
+/// card is narrowed.
 
 @ProviderFor(biModuleSeries)
 final biModuleSeriesProvider = BiModuleSeriesFamily._();
@@ -102,7 +103,8 @@ final biModuleSeriesProvider = BiModuleSeriesFamily._();
 /// [end], oldest first, in one read however many periods there are. A period
 /// the data does not know (before the history, one the server could not
 /// answer or did not reach in time) is a gap in the series, never a zero, and
-/// never fails the others.
+/// never fails the others. [filter] narrows a figure of the classes, as its own
+/// card is narrowed.
 
 final class BiModuleSeriesProvider
     extends
@@ -112,10 +114,11 @@ final class BiModuleSeriesProvider
   /// [end], oldest first, in one read however many periods there are. A period
   /// the data does not know (before the history, one the server could not
   /// answer or did not reach in time) is a gap in the series, never a zero, and
-  /// never fails the others.
+  /// never fails the others. [filter] narrows a figure of the classes, as its own
+  /// card is narrowed.
   BiModuleSeriesProvider._({
     required BiModuleSeriesFamily super.from,
-    required (String, String, BiGrain, BiPeriod, int) super.argument,
+    required (String, String, BiPeriod, int, BiFigureFilter?) super.argument,
   }) : super(
          retry: biRetry,
          name: r'biModuleSeriesProvider',
@@ -141,7 +144,8 @@ final class BiModuleSeriesProvider
 
   @override
   FutureOr<BiSeries> create(Ref ref) {
-    final argument = this.argument as (String, String, BiGrain, BiPeriod, int);
+    final argument =
+        this.argument as (String, String, BiPeriod, int, BiFigureFilter?);
     return biModuleSeries(
       ref,
       argument.$1,
@@ -163,19 +167,20 @@ final class BiModuleSeriesProvider
   }
 }
 
-String _$biModuleSeriesHash() => r'8bd3edfcc605516ff9cc93291631b5249dc4431c';
+String _$biModuleSeriesHash() => r'91e63c6ac5abeba7539c04c7dff3a69fd86748e2';
 
 /// The module's own figure for each of the [count] periods ending at
 /// [end], oldest first, in one read however many periods there are. A period
 /// the data does not know (before the history, one the server could not
 /// answer or did not reach in time) is a gap in the series, never a zero, and
-/// never fails the others.
+/// never fails the others. [filter] narrows a figure of the classes, as its own
+/// card is narrowed.
 
 final class BiModuleSeriesFamily extends $Family
     with
         $FunctionalFamilyOverride<
           FutureOr<BiSeries>,
-          (String, String, BiGrain, BiPeriod, int)
+          (String, String, BiPeriod, int, BiFigureFilter?)
         > {
   BiModuleSeriesFamily._()
     : super(
@@ -190,16 +195,17 @@ final class BiModuleSeriesFamily extends $Family
   /// [end], oldest first, in one read however many periods there are. A period
   /// the data does not know (before the history, one the server could not
   /// answer or did not reach in time) is a gap in the series, never a zero, and
-  /// never fails the others.
+  /// never fails the others. [filter] narrows a figure of the classes, as its own
+  /// card is narrowed.
 
   BiModuleSeriesProvider call(
     String workspaceId,
     String moduleId,
-    BiGrain grain,
     BiPeriod end,
-    int count,
-  ) => BiModuleSeriesProvider._(
-    argument: (workspaceId, moduleId, grain, end, count),
+    int count, [
+    BiFigureFilter? filter,
+  ]) => BiModuleSeriesProvider._(
+    argument: (workspaceId, moduleId, end, count, filter),
     from: this,
   );
 

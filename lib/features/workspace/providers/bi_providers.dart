@@ -216,16 +216,17 @@ int biSeriesLength(BiGrain grain, SettingsSet? settings) {
 /// [end], oldest first, in one read however many periods there are. A period
 /// the data does not know (before the history, one the server could not
 /// answer or did not reach in time) is a gap in the series, never a zero, and
-/// never fails the others.
+/// never fails the others. [filter] narrows a figure of the classes, as its own
+/// card is narrowed.
 @Riverpod(retry: biRetry)
 Future<BiSeries> biModuleSeries(
   Ref ref,
   String workspaceId,
   String moduleId,
-  BiGrain grain,
   BiPeriod end,
-  int count,
-) async {
+  int count, [
+  BiFigureFilter? filter,
+]) async {
   final module = _readable(ref, moduleId);
   final now = ref.read(clockProvider).now();
   final figure = BiWindowedFigure.ofModule(moduleId);
@@ -239,7 +240,7 @@ Future<BiSeries> biModuleSeries(
           (key, p) => BiBatchRequest.capacity(key: key, from: biInterval(p).from, to: biInterval(p).to),
         )
       : (held
-                ? ref.watch(biSessionsSeriesProvider(workspaceId, end, count).future)
+                ? ref.watch(biSessionsSeriesProvider(workspaceId, end, count, filter).future)
                 : ref.watch(biWindowedSeriesProvider(workspaceId, figure!, end, count).future))
             // A read that failed as a whole is a gap in every period: the
             // page keeps the figure it already shows, with its details.

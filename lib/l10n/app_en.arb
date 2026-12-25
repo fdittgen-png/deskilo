@@ -7920,6 +7920,34 @@
   "@biExposureDiffers": {
     "description": "#1923 B Web-BI toolbar and module section"
   },
+  "biFilterApply": "Apply the filter",
+  "@biFilterApply": {
+    "description": "Button that applies the chosen filter"
+  },
+  "biFilterBy": "Filter by",
+  "@biFilterBy": {
+    "description": "Field: what the filter goes by, such as service or teacher"
+  },
+  "biFilterChooseValue": "Choose what the filter shows.",
+  "@biFilterChooseValue": {
+    "description": "Shown when the filter is applied without a value"
+  },
+  "biFilterClasses": "Filter the classes",
+  "@biFilterClasses": {
+    "description": "Title and button of the form that narrows the figures of the classes in a report"
+  },
+  "biFilterNotReached": "A filter of the report does not narrow this figure.",
+  "@biFilterNotReached": {
+    "description": "Under a figure that a filter of the report does not reach"
+  },
+  "biFilterOneAtATime": "Several filters on the classes meet here, and this figure answers one at a time. Remove one to see it.",
+  "@biFilterOneAtATime": {
+    "description": "Under a figure of the classes that several filters reach, in place of its number"
+  },
+  "biFilterWhere": "Where it applies",
+  "@biFilterWhere": {
+    "description": "Field: the filter stands on this page or on the whole report"
+  },
   "biFinanceCollected": "Collected",
   "@biFinanceCollected": {
     "description": "#1924 finance KPI / #1923 analyses picker"

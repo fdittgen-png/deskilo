@@ -49,9 +49,9 @@ class BiDashboard extends ConsumerWidget {
       biModuleSeriesProvider(
         workspace.id,
         module.id,
-        grain,
         result.period,
         biSeriesLength(grain, ref.watch(activeSettingsProvider)),
+        query.filter,
       ),
     );
     final grouped = module.groupings.contains('level')

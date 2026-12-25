@@ -123,5 +123,12 @@
   "biExportNotGrouped": "Non in questa esportazione: il raggruppamento per «{dimension}». Contiene solo i totali.",
   "biExportScopeUnnamed": "come scelto nel report",
   "biExportFailedWeek": "Una settimana non si può esportare. Scelga un mese, un trimestre o un anno.",
-  "biReportWeekNotKept": "Un report copre un mese, un trimestre o un anno, non una settimana. Scelga un’altra durata o salvi una vista."
+  "biReportWeekNotKept": "Un report copre un mese, un trimestre o un anno, non una settimana. Scelga un’altra durata o salvi una vista.",
+  "biFilterClasses": "Filtra le lezioni",
+  "biFilterApply": "Applica il filtro",
+  "biFilterChooseValue": "Scelga che cosa mostra il filtro.",
+  "biFilterWhere": "Dove si applica",
+  "biFilterBy": "Filtra per",
+  "biFilterOneAtATime": "Qui si incontrano più filtri sulle lezioni e questo dato risponde a uno alla volta. Ne tolga uno per vederlo.",
+  "biFilterNotReached": "Un filtro del report non restringe questo dato."
 }

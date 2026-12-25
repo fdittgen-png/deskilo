@@ -12,6 +12,7 @@ import '../../app/desk_members/demo_client_records.dart' show clientRecordsFromD
 import '../../app/desk_members/demo_employment.dart' show employmentFromDemo;
 import '../../app/session_wiring.dart'
     show
+        classFilterNamesFromDemo,
         placeClassSpansFromDemo,
         planClassInRoomFromApp,
         serviceDepositsFromApp,
@@ -44,6 +45,7 @@ import 'seed/demo_session_facts.dart' show demoStudioDaliaMemberId;
 /// this list in demo_space_routing.dart, whose imports already reach them.
 final List<Override> demoAppSeams = [
   serviceDepositsFromApp, // whether a service asks a deposit of its own
+  classFilterNamesFromDemo, // the names a filter on the figures of the classes chooses from
   serviceRoomKindsFromApp, // the kinds of rooms a service chooses from
   sessionRoomPlacesFromApp, // #4690 the places a class room may be
   // #4690 1b in place of placeClassSpansFromApp: the classes on placed rooms from the Demo's own timetable
