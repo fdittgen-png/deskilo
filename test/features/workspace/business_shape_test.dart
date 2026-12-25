@@ -84,14 +84,19 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    const places = 'Several rooms or a meeting room';
+    const addresses = 'You work at several addresses';
+
     testWidgets('a coworking space with places switched off by hand reads the no-places question', (tester) async {
       await pump(tester, {});
-      expect(find.text('Several sites or addresses'), findsOneWidget);
+      expect(find.text(addresses), findsOneWidget);
+      expect(find.text(places), findsNothing);
     });
 
     testWidgets('with places on it reads the place question', (tester) async {
       await pump(tester, {WorkspaceFeature.placeBooking});
-      expect(find.text('Several sites or addresses'), findsNothing);
+      expect(find.text(places), findsOneWidget);
+      expect(find.text(addresses), findsNothing);
     });
   });
 }
