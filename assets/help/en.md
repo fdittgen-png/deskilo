@@ -329,7 +329,7 @@ Read the name, the place, the kind, your answer about VAT, the plan, and what **
 
 You do not have a code but you would like to find a space near you. Spaces that publish a page appear in a public directory.
 
-![](assets/help/images/user-start-find.en.b8fa17aa9.jpg)
+![](assets/help/images/user-start-find.en.b52c27427.jpg)
 
 **Steps**
 
@@ -602,9 +602,9 @@ You open a space and are not sure what to do first. The **Get started** card nam
 
 The setup guide leads your business to its first goal: the first invoice, the first booking or the first membership fee. At most two steps stand before it. Everything else can wait.
 
-<!-- image: user-start-guide-goal -->
+![](assets/help/images/user-start-guide-goal.en.b52c27427.jpg)
 
-<!-- image: user-start-guide-goal--wide -->
+![](assets/help/images/user-start-guide-goal--wide.en.b52c27427.jpg)
 
 **Steps**
 
@@ -1726,7 +1726,7 @@ You want to know what alerts you, and to switch alerts off on this device if you
 
 You want to find workspaces that publish themselves, and write to their hosts.
 
-![](assets/help/images/user-collaborate-discover.en.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-discover.en.b52c27427.jpg)
 
 **Steps**
 

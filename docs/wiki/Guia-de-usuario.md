@@ -349,7 +349,7 @@ Lea el nombre, el lugar, la actividad, su respuesta sobre el IVA, el plano y las
 
 Usted no tiene ningún código pero quisiera encontrar un espacio cercano. Los espacios que publican una página aparecen en un directorio público.
 
-<p><img src="images/user-start-find.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-find.es.b52c27427.jpg" width="280"></p>
 
 **Pasos**
 
@@ -632,9 +632,9 @@ Usted abre un espacio y no sabe por dónde empezar. La tarjeta **Primeros pasos*
 
 La guía de configuración lleva su empresa a su primer objetivo: la primera factura, la primera reserva o la primera cuota de socio. Antes hay dos pasos como máximo. Todo lo demás puede esperar.
 
-<!-- image: user-start-guide-goal -->
+<p><img src="images/user-start-guide-goal.es.b52c27427.jpg" width="280"></p>
 
-<!-- image: user-start-guide-goal--wide -->
+<p><img src="images/user-start-guide-goal--wide.es.b52c27427.jpg" width="560"></p>
 
 **Pasos**
 
@@ -1803,7 +1803,7 @@ Usted quiere saber qué le avisa y, si lo prefiere, desactivar los avisos en est
 
 Usted quiere encontrar espacios que se publican a sí mismos y escribir a sus anfitriones.
 
-<p><img src="images/user-collaborate-discover.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-discover.es.b52c27427.jpg" width="280"></p>
 
 **Pasos**
 

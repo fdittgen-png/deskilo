@@ -11589,7 +11589,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get configurationRefusedTitle => 'Non appliqué';
 
   @override
-  String get configureWorkspaceTitle => 'Configurer l\'espace';
+  String get configureWorkspaceTitle => 'Configurer l’espace';
 
   @override
   String get connectionCancelled =>

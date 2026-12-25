@@ -571,9 +571,9 @@ Usted abre un espacio y no sabe por dónde empezar. La tarjeta **Primeros pasos*
 
 La guía de configuración lleva su empresa a su primer objetivo: la primera factura, la primera reserva o la primera cuota de socio. Antes hay dos pasos como máximo. Todo lo demás puede esperar.
 
-<!-- image: user-start-guide-goal -->
+<p><img src="images/user-start-guide-goal.es.jpg" width="280"></p>
 
-<!-- image: user-start-guide-goal--wide -->
+<p><img src="images/user-start-guide-goal--wide.es.jpg" width="560"></p>
 
 **Pasos**
 

@@ -571,9 +571,9 @@ Sie öffnen einen Space und wissen nicht, was Sie zuerst tun sollen. Die Karte *
 
 Der Einrichtungsassistent führt Ihr Unternehmen zu seinem ersten Ziel: der ersten Rechnung, der ersten Buchung oder dem ersten Mitgliedsbeitrag. Davor stehen höchstens zwei Schritte. Alles andere kann warten.
 
-<!-- image: user-start-guide-goal -->
+<p><img src="images/user-start-guide-goal.de.jpg" width="280"></p>
 
-<!-- image: user-start-guide-goal--wide -->
+<p><img src="images/user-start-guide-goal--wide.de.jpg" width="560"></p>
 
 **Schritte**
 

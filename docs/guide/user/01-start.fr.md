@@ -571,14 +571,14 @@ Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas
 
 Le guide de mise en place mène votre entreprise à son premier objectif : la première facture, la première réservation ou la première cotisation. Deux étapes au plus l’en séparent. Tout le reste peut attendre.
 
-<!-- image: user-start-guide-goal -->
+<p><img src="images/user-start-guide-goal.fr.jpg" width="280"></p>
 
-<!-- image: user-start-guide-goal--wide -->
+<p><img src="images/user-start-guide-goal--wide.fr.jpg" width="560"></p>
 
 **Étapes**
 
 1. Créez ou ouvrez votre entreprise dans l’application.
-2. Ouvrez **Configurer l’espace** > **Configurer l'espace**. Le titre nomme votre premier objectif et, dessous, une ligne dit où vous en êtes : « 0 sur 2 fait ».
+2. Ouvrez **Configurer l’espace** > **Configurer l’espace**. Le titre nomme votre premier objectif et, dessous, une ligne dit où vous en êtes : « 0 sur 2 fait ».
 3. La prochaine étape figure sur une carte. Touchez **Continuer**, remplissez la page et enregistrez.
 4. Quand la carte affiche **Valeurs habituelles**, l’application a choisi ce que prennent la plupart des entreprises de votre genre. Touchez **Garder** pour accepter, ou **Modifier** pour indiquer les vôtres.
 5. Faites l’autre étape de l’objectif. La ligne dit maintenant « 1 sur 2 fait ».

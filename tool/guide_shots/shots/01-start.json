@@ -499,45 +499,25 @@
   {
    "id": "user-start-guide-goal",
    "fresh": true,
+   "link": "space=practice&persona=owner&to=/setup",
    "persona": "owner",
    "view": "phone",
-   "shows": "the setup guide of a new freelancer: the first goal, its next step and the other one",
+   "shows": "the setup guide of a practice at its start: the first goal, its next step and the one after it",
    "full": false,
    "steps": [
-    {"hash": "#/onboarding?join=1"},
-    {"click": "@onboardingCreateTab"},
-    {"fill": ["@workspaceNameLabel", "Studio Lumen"]},
-    {"click": "@wizardNext", "wait": 1800},
-    {"fill": ["@workspaceCountryLabel", "@countryNameFR"], "wait": 900},
-    {"press": "Tab", "wait": 900},
-    {"click": "@wizardNext", "wait": 1800},
-    {"click": "@businessKindDescFreelancer", "wait": 900},
-    {"click": "@wizardNext", "wait": 1800},
-    {"click": "@wizardNext", "wait": 1800},
-    {"click": "@onboardingCreateButton", "wait": 6000},
-    {"hash": "#/setup", "wait": 4000}
+    {"wait": 3000}
    ]
   },
   {
    "id": "user-start-guide-goal--wide",
    "fresh": true,
+   "link": "space=practice&persona=owner&to=/setup/step/hours",
    "persona": "owner",
    "view": "desktop",
-   "shows": "the same guide in a wide window: the list beside the page of the step",
+   "shows": "the same guide in a wide window: the list beside the page of a step, here the opening hours",
    "full": false,
    "steps": [
-    {"hash": "#/onboarding?join=1"},
-    {"click": "@onboardingCreateTab"},
-    {"fill": ["@workspaceNameLabel", "Studio Lumen"]},
-    {"click": "@wizardNext", "wait": 1800},
-    {"fill": ["@workspaceCountryLabel", "@countryNameFR"], "wait": 900},
-    {"press": "Tab", "wait": 900},
-    {"click": "@wizardNext", "wait": 1800},
-    {"click": "@businessKindDescFreelancer", "wait": 900},
-    {"click": "@wizardNext", "wait": 1800},
-    {"click": "@wizardNext", "wait": 1800},
-    {"click": "@onboardingCreateButton", "wait": 6000},
-    {"hash": "#/setup", "wait": 4000}
+    {"wait": 3000}
    ]
   }
  ]

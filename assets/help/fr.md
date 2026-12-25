@@ -329,7 +329,7 @@ Lisez le nom, le lieu, l'activité, votre réponse sur la TVA, le plan, et les l
 
 Vous n'avez pas de code mais aimeriez trouver un espace près de chez vous. Les espaces qui publient une page figurent dans un annuaire public.
 
-![](assets/help/images/user-start-find.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-start-find.fr.b52c27427.jpg)
 
 **Étapes**
 
@@ -602,14 +602,14 @@ Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas
 
 Le guide de mise en place mène votre entreprise à son premier objectif : la première facture, la première réservation ou la première cotisation. Deux étapes au plus l’en séparent. Tout le reste peut attendre.
 
-<!-- image: user-start-guide-goal -->
+![](assets/help/images/user-start-guide-goal.fr.b52c27427.jpg)
 
-<!-- image: user-start-guide-goal--wide -->
+![](assets/help/images/user-start-guide-goal--wide.fr.b52c27427.jpg)
 
 **Étapes**
 
 1. Créez ou ouvrez votre entreprise dans l’application.
-2. Ouvrez **Configurer l’espace** > **Configurer l'espace**. Le titre nomme votre premier objectif et, dessous, une ligne dit où vous en êtes : « 0 sur 2 fait ».
+2. Ouvrez **Configurer l’espace** > **Configurer l’espace**. Le titre nomme votre premier objectif et, dessous, une ligne dit où vous en êtes : « 0 sur 2 fait ».
 3. La prochaine étape figure sur une carte. Touchez **Continuer**, remplissez la page et enregistrez.
 4. Quand la carte affiche **Valeurs habituelles**, l’application a choisi ce que prennent la plupart des entreprises de votre genre. Touchez **Garder** pour accepter, ou **Modifier** pour indiquer les vôtres.
 5. Faites l’autre étape de l’objectif. La ligne dit maintenant « 1 sur 2 fait ».
@@ -1726,7 +1726,7 @@ Vous voulez savoir ce qui vous alerte, et couper les alertes sur cet appareil si
 
 Vous voulez trouver des espaces qui se publient, et écrire à leurs hôtes.
 
-![](assets/help/images/user-collaborate-discover.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-discover.fr.b52c27427.jpg)
 
 **Étapes**
 
@@ -9738,7 +9738,7 @@ Vous voulez une vue d’ensemble avant de choisir quoi que ce soit. DesKilo regr
 
 **Public:** Propriétaire · Copropriétaire · Administrateur·rice
 
-Le guide de mise en place reste dans le menu, sous **Configurer l’espace** > **Configurer l'espace**. Il nomme le premier objectif de votre entreprise et les étapes qui le précèdent, deux au plus, avec une ligne comme « 1 sur 2 fait ». Elles seules sont nécessaires pour commencer. Ce qui peut attendre se trouve sous **Plus tard**, ce qui est terminé sous **Fait**. Une fois l’objectif atteint, son titre disparaît. **Vérifier et ouvrir** montre ce qui est prêt et ce qui reste à faire. Voir [le premier objectif de chaque genre d’activité](help:user.start.questionnaire).
+Le guide de mise en place reste dans le menu, sous **Configurer l’espace** > **Configurer l’espace**. Il nomme le premier objectif de votre entreprise et les étapes qui le précèdent, deux au plus, avec une ligne comme « 1 sur 2 fait ». Elles seules sont nécessaires pour commencer. Ce qui peut attendre se trouve sous **Plus tard**, ce qui est terminé sous **Fait**. Une fois l’objectif atteint, son titre disparaît. **Vérifier et ouvrir** montre ce qui est prêt et ce qui reste à faire. Voir [le premier objectif de chaque genre d’activité](help:user.start.questionnaire).
 
 Vous voulez connaître le chemin le plus court vers un espace que l’on peut réserver. L’application tient une liste de préparation, **Mise en place de cet espace**, et, sur l’écran Réserver, dit aux propriétaires ce qui manque : *Avant que quiconque puisse réserver ici*.
 

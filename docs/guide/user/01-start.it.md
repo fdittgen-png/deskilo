@@ -571,9 +571,9 @@ Apre uno spazio e non sa da dove cominciare. La scheda **Primi passi** le indica
 
 La guida alla configurazione porta la Sua attività al suo primo obiettivo: la prima fattura, la prima prenotazione o la prima quota associativa. Prima ci sono al massimo due passi. Tutto il resto può aspettare.
 
-<!-- image: user-start-guide-goal -->
+<p><img src="images/user-start-guide-goal.it.jpg" width="280"></p>
 
-<!-- image: user-start-guide-goal--wide -->
+<p><img src="images/user-start-guide-goal--wide.it.jpg" width="560"></p>
 
 **Passaggi**
 

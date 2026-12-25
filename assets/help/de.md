@@ -329,7 +329,7 @@ Lesen Sie den Namen, den Ort, die Art, Ihre Antwort zur Umsatzsteuer, den Plan u
 
 Sie haben keinen Code, möchten aber einen Space in Ihrer Nähe finden. Spaces, die eine Seite veröffentlichen, erscheinen in einem öffentlichen Verzeichnis.
 
-![](assets/help/images/user-start-find.de.b8fa17aa9.jpg)
+![](assets/help/images/user-start-find.de.b52c27427.jpg)
 
 **Schritte**
 
@@ -602,9 +602,9 @@ Sie öffnen einen Space und wissen nicht, was Sie zuerst tun sollen. Die Karte *
 
 Der Einrichtungsassistent führt Ihr Unternehmen zu seinem ersten Ziel: der ersten Rechnung, der ersten Buchung oder dem ersten Mitgliedsbeitrag. Davor stehen höchstens zwei Schritte. Alles andere kann warten.
 
-<!-- image: user-start-guide-goal -->
+![](assets/help/images/user-start-guide-goal.de.b52c27427.jpg)
 
-<!-- image: user-start-guide-goal--wide -->
+![](assets/help/images/user-start-guide-goal--wide.de.b52c27427.jpg)
 
 **Schritte**
 
@@ -1726,7 +1726,7 @@ Sie möchten wissen, was Sie alarmiert, und auf diesem Gerät Benachrichtigungen
 
 Sie möchten Workspaces finden, die sich selbst veröffentlichen, und deren Gastgebern schreiben.
 
-![](assets/help/images/user-collaborate-discover.de.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-discover.de.b52c27427.jpg)
 
 **Schritte**
 

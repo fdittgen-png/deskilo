@@ -571,9 +571,9 @@ You open a space and are not sure what to do first. The **Get started** card nam
 
 The setup guide leads your business to its first goal: the first invoice, the first booking or the first membership fee. At most two steps stand before it. Everything else can wait.
 
-<!-- image: user-start-guide-goal -->
+<p><img src="images/user-start-guide-goal.en.jpg" width="280"></p>
 
-<!-- image: user-start-guide-goal--wide -->
+<p><img src="images/user-start-guide-goal--wide.en.jpg" width="560"></p>
 
 **Steps**
 

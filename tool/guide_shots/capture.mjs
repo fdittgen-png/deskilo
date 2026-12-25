@@ -69,16 +69,17 @@ for (const lang of langs) {
     for (const pair of (args ?? '').split(';').filter(Boolean)) { const [k, v] = pair.split('='); out = out.split(`{${k}}`).join(v); }
     return out;
   };
-  let w = 0, h = 0, h0 = 0, ctx = null, page = null, persona = null;
+  let w = 0, h = 0, h0 = 0, ctx = null, page = null, persona = null, entered;
   const app = appDriver(() => page, { lang, txt });
   const { locate, click } = app;
 
-  async function boot(view) {
+  // [link] is the query of an address into the Demo (business, person, page): the door then leads there.
+  async function boot(view, link) {
     if (ctx) await ctx.close();
     [w, h] = VIEW[view]; h0 = h;
     ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: Number(opt('dpr', '1.2')), locale: LOCALE[lang] });
     page = await ctx.newPage();
-    await page.goto(`http://localhost:${port}/#/demo`);
+    await page.goto(`http://localhost:${port}/#/demo${link ? `?${link}` : ''}`);
     await sleep(page, 9000);
     await app.showWords();
     await sleep(page, 1200);
@@ -87,6 +88,7 @@ for (const lang of langs) {
     try { await click(t('demoEntryAction')); } catch { await click(t('demoEntryStart')); }
     await sleep(page, 4500);
     persona = 'owner';
+    entered = link;
   }
   // A static page of the web build (the setup wizard): no demo, plain DOM.
   async function bootPlain(view, url) {
@@ -232,7 +234,7 @@ for (const lang of langs) {
         view = sh.view ?? 'phone'; await bootPlain(view, sh.url);
         await run(sh.steps ?? []);
       } else {
-        if (sh.view !== view || sh.fresh) { view = sh.view ?? 'phone'; await boot(view); }
+        if (sh.view !== view || sh.fresh || sh.link !== entered) { view = sh.view ?? 'phone'; await boot(view, sh.link); }
         await setPersona(sh.persona ?? 'owner');
         await run(sh.steps ?? []);
         await settle(sh.keepTips);

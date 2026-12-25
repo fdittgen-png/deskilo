@@ -667,13 +667,13 @@
   {
    "id": "user-collaborate-discover",
    "lang": "it",
-   "file": "user-collaborate-discover.it.b8fa17aa9.jpg",
+   "file": "user-collaborate-discover.it.b52c27427.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "52c27427",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "Discover: map"
   },
   {
@@ -2567,13 +2567,13 @@
   {
    "id": "user-start-find",
    "lang": "it",
-   "file": "user-start-find.it.b8fa17aa9.jpg",
+   "file": "user-start-find.it.b52c27427.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "52c27427",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "Find a workspace"
   },
   {
@@ -2601,6 +2601,30 @@
    "version": "1.0.2+3",
    "taken": "2026-10-10",
    "shows": "the Get started card, reopened from the view menu"
+  },
+  {
+   "id": "user-start-guide-goal",
+   "lang": "it",
+   "file": "user-start-guide-goal.it.b52c27427.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "phone",
+   "build": "52c27427",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "the setup guide of a practice at its start: the first goal, its next step and the one after it"
+  },
+  {
+   "id": "user-start-guide-goal--wide",
+   "lang": "it",
+   "file": "user-start-guide-goal--wide.it.b52c27427.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "desktop",
+   "build": "52c27427",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "the same guide in a wide window: the list beside the page of a step, here the opening hours"
   },
   {
    "id": "user-start-join",
