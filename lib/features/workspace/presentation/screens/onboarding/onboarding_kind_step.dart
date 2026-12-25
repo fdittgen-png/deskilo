@@ -57,8 +57,14 @@ class OnboardingKindStep extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final known = [for (final k in kinds) ?KnownBusinessKind.fromCode(k.code)];
-    // recorder-key-exempt: a section, not a control; its field carries the key
-    final shopType = ShopTypeField(type: draft.shopType, onChanged: (type) => onDraft(draft.withShopType(type)));
+    final shopType = Column(
+      children: [
+        const FormGap.small(),
+        // recorder-key-exempt: a section, not a control; its field carries the key
+        ShopTypeField(type: draft.shopType, onChanged: (type) => onDraft(draft.withShopType(type))),
+        const FormGap.small(),
+      ],
+    );
     return Column(
       key: const ValueKey('onboarding-kind'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -79,7 +85,7 @@ class OnboardingKindStep extends StatelessWidget {
           onChosen: (code) {
             if (KnownBusinessKind.fromCode(code) case final kind?) onDraft(draft.withKind(kind));
           },
-          underChosen: draft.kind?.asksShopType ?? false ? Column(children: [shopType, const FormGap.small()]) : null,
+          underChosen: draft.kind?.asksShopType ?? false ? shopType : null,
         ),
         // a further kind goes with a first one
         if (draft.kind != null)
@@ -100,7 +106,7 @@ class OnboardingKindStep extends StatelessWidget {
                     title: Text(businessKindNameOrCode(l10n, k.code)),
                     onChanged: (_) => onDraft(draft.withMoreKind(k)),
                   ),
-                  if (k.asksShopType && draft.moreKinds.contains(k)) ...[shopType, const FormGap.small()],
+                  if (k.asksShopType && draft.moreKinds.contains(k)) shopType,
                 ],
             ],
           ),

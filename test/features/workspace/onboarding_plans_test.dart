@@ -214,17 +214,15 @@ void main() {
   testWidgets('the keyboard reaches every card and Space chooses it', (tester) async {
     final repo = FakeWorkspaceRepository()..templates.add(_plan('other'));
     final chosen = await _pump(tester, repo: repo);
-    // The empty plan, the built-in plan, its details, the other plan.
-    for (final expected in [
-      [null],
-      [null, 'tpl-tiny'],
-    ]) {
-      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-      await tester.pump();
-      await tester.sendKeyEvent(LogicalKeyboardKey.space);
-      await tester.pump();
-      expect(chosen, expected);
-    }
+    // The empty plan has the focus; then the built-in plan, its details, the other plan.
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    await tester.pump();
+    expect(chosen, [null]);
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    await tester.pump();
+    expect(chosen, [null, 'tpl-tiny']);
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.pump();

@@ -11,7 +11,7 @@ import 'template_plan_picture.dart';
 /// One plan a new business can start from, as a card of the creation wizard; without a [template] the empty plan, which
 /// the person draws or leaves for later.
 class StartPlanCard extends ConsumerWidget {
-  const StartPlanCard({super.key, this.template, required this.selected, required this.onChosen, this.onDetails});
+  const StartPlanCard({super.key, this.template, required this.selected, required this.onChosen, this.onDetails, this.autofocus = false});
 
   final WorkspaceTemplate? template;
 
@@ -19,6 +19,9 @@ class StartPlanCard extends ConsumerWidget {
   final bool selected;
 
   final VoidCallback onChosen;
+
+  /// Whether the card takes the focus when its screen opens.
+  final bool autofocus;
 
   /// Opens what the template holds; the empty plan has nothing to open.
   final VoidCallback? onDetails;
@@ -49,6 +52,7 @@ class StartPlanCard extends ConsumerWidget {
               checked: selected,
               child: InkWell(
                 key: ValueKey(template == null ? 'template-empty' : 'template-${template.key}'),
+                autofocus: autofocus,
                 onTap: onChosen,
                 child: Padding(padding: AppSpacing.mdAll, child: _content(context, ref)),
               ),

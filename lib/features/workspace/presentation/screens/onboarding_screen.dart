@@ -72,8 +72,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final _createFormKey = GlobalKey<FormState>();
   final _name = TextEditingController();
   final _nameFocus = FocusNode();
-  final _currencyFocus = FocusNode();
-  final _timezoneFocus = FocusNode();
+  final _countryFocus = FocusNode(), _currencyFocus = FocusNode(), _timezoneFocus = FocusNode();
   final _currency = TextEditingController();
   final _timezone = TextEditingController();
   // #917/#1636 — one test workspace until its owner chooses otherwise.
@@ -221,7 +220,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   @override
   void dispose() {
-    for (final owned in <ChangeNotifier>[_nameFocus, _currencyFocus, _timezoneFocus, _name, _currency, _timezone, _inviteCode]) {
+    for (final owned in <ChangeNotifier>[_nameFocus, _countryFocus, _currencyFocus, _timezoneFocus, _name, _currency, _timezone, _inviteCode]) {
       owned.dispose();
     }
     super.dispose();
@@ -294,11 +293,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     if (!_incomplete.contains(_way.current)) return _move(() => _way.next(_screens));
     if (_way.current == OnboardingScreenId.kind) return _move(() => _kindMissing = true);
     _createFormKey.currentState?.validate();
-    (_way.current == OnboardingScreenId.name ? _nameFocus : _currency.text.trim().length != 3
-        ? _currencyFocus : _timezoneFocus).requestFocus();
+    (_way.current == OnboardingScreenId.name ? _nameFocus : !CountryCatalog.isKnown(_countryCode) ? _countryFocus
+        : _currency.text.trim().length != 3 ? _currencyFocus : _timezoneFocus).requestFocus();
   }
 
-  /// Moves to another screen with [move], and the focus to its first field.
+  /// Moves to another screen with [move], to its top, and the focus to its first field.
   void _move(VoidCallback move) {
     if (_busy) return;
     FocusManager.instance.primaryFocus?.unfocus();
@@ -306,8 +305,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final shown = _way.current;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || _way.current != shown || _busy) return;
+      // the screens share one scroll view: each opens at its top
+      if (_createFormKey.currentContext case final form?) Scrollable.maybeOf(form)?.position.jumpTo(0);
       if (shown == OnboardingScreenId.name) _nameFocus.requestFocus();
-      if (shown == OnboardingScreenId.where) _currencyFocus.requestFocus();
+      if (shown == OnboardingScreenId.where) _countryFocus.requestFocus();
     });
   }
 
@@ -439,7 +440,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   Widget _whereStepBody() => OnboardingWhereStep(
         countryCode: _countryCode,
-        onCountry: _setCountry,
+        onCountry: _setCountry, countryFocus: _countryFocus,
         place: (currency: _currency, currencyFocus: _currencyFocus, timezone: _timezone, timezoneFocus: _timezoneFocus),
         shape: _shape,
         onShape: _busy ? null : (shape) => setState(() => _shape = shape),

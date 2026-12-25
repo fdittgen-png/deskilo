@@ -43,7 +43,8 @@ void main() {
       expect(find.byKey(const ValueKey('onboarding-name')), findsNothing);
       final currency = find.byKey(const ValueKey('onboarding-currency'));
       expect(currency, findsOneWidget);
-      expect(tester.widget<EditableText>(find.descendant(of: currency,
+      final country = find.byKey(const ValueKey('onboarding-workspace-country-label'));
+      expect(tester.widget<EditableText>(find.descendant(of: country,
         matching: find.byType(EditableText))).focusNode.hasFocus, isTrue);
       await tester.enterText(currency, 'CHF');
       await tester.tap(find.byKey(const ValueKey('wizard-back')));

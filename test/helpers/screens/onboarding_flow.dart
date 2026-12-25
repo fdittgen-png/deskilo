@@ -5,6 +5,7 @@
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/data/business_kind_profiles.g.dart';
+import 'package:deskilo/features/workspace/application/creation_intent.dart';
 import 'package:deskilo/features/workspace/domain/business_kind.dart';
 import 'package:deskilo/features/workspace/providers/business_kind_providers.dart';
 import 'package:flutter/material.dart';
@@ -20,14 +21,21 @@ final Override kindsOfServer = businessKindsProvider.overrideWith((ref) async =>
         BusinessKind(code: e.key, sortOrder: i, profile: e.value, profileVersion: 3, profileDigest: 'digest-${e.key}'),
     ]);
 
+/// Opens the creation for a person without a workspace, whose device speaks [deviceLocale]. [draft] is what the device
+/// kept of an earlier creation; [kinds] stands in for [kindsOfServer]. The server that gets what is created.
 Future<FakeWorkspaceRepository> pumpWithoutWorkspace(
   WidgetTester tester, {
   Locale? deviceLocale,
+  InMemoryCreationDraftStore? draft,
+  Override? kinds,
 }) async {
   final repo = FakeWorkspaceRepository();
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [...standardTestOverrides(workspace: repo, deviceLocale: deviceLocale), kindsOfServer],
+      overrides: [
+        ...standardTestOverrides(workspace: repo, deviceLocale: deviceLocale, creationDraft: draft),
+        kinds ?? kindsOfServer,
+      ],
       child: const DeskiloApp(),
     ),
   );
