@@ -152,11 +152,11 @@
   "projectsChoiceOnDraft": "{count, plural, one{Entre-temps, quelqu’un a mis {count} élément sur un brouillon.} other{Entre-temps, quelqu’un a mis {count} éléments sur un brouillon.}} Rien n’a été créé. Vérifiez les lignes, puis créez le brouillon.",
   "projectsChoiceNotReady": "{count, plural, one{{count} élément ne peut plus être facturé et n’est plus coché.} other{{count} éléments ne peuvent plus être facturés et ne sont plus cochés.}} Vérifiez les lignes.",
   "projectsChoiceRates": "Un autre taux de TVA s’applique à partir du {day}. Faites deux factures : une pour le travail avant ce jour, une pour le travail à partir de ce jour.",
-  "projectsClosedNow": "Ce projet est clos. Il n’accepte ni nouveau travail ni facture tant qu’il n’est pas rouvert.",
-  "projectsClose": "Clore le projet",
-  "projectsCloseTitle": "Clore ce projet ?",
+  "projectsClosedNow": "Ce projet est clôturé. Il n’accepte ni nouveau travail ni facture tant qu’il n’est pas rouvert.",
+  "projectsClose": "Clôturer le projet",
+  "projectsCloseTitle": "Clôturer ce projet ?",
   "projectsCloseBody": "Plus aucune entrée ne pourra être ajoutée et plus rien ne pourra être facturé. Tout reste lisible, et vous pouvez rouvrir le projet à tout moment.",
-  "projectsClosedOn": "Clos le {day}",
+  "projectsClosedOn": "Clôturé le {day}",
   "projectsStaysOpen": "Le projet reste ouvert",
   "projectsOpenWork": "{ready, plural, =0{} one{1 entrée est encore à facturer. } other{{ready} entrées sont encore à facturer. }}{inReview, plural, =0{} one{1 entrée est sur un brouillon ou en cours de vérification. } other{{inReview} entrées sont sur un brouillon ou en cours de vérification. }}Facturez ce travail ou marquez-le comme non facturable, puis clôturez le projet."
 }

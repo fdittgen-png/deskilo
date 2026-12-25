@@ -22,5 +22,5 @@
   "orderProjectProposed": "Le seul projet en cours de ce client. Choisissez « Pour aucun projet » si la commande n’en concerne aucun.",
   "orderProjectUnread": "Les projets n’ont pas pu être lus : aucun n’est proposé.",
   "orderMoreAbout": "Plus sur cette commande",
-  "orderProjectClosed": "Ce projet est clos. La commande le conserve."
+  "orderProjectClosed": "Ce projet est clôturé. La commande le conserve."
 }

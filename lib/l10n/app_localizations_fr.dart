@@ -37351,7 +37351,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get orderProjectClosed =>
-      'Ce projet est clos. La commande le conserve.';
+      'Ce projet est clôturé. La commande le conserve.';
 
   @override
   String orderProjectLine(String title) {
@@ -42180,22 +42180,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsChooseSupplier => 'Sélectionnez un fournisseur';
 
   @override
-  String get projectsClose => 'Clore le projet';
+  String get projectsClose => 'Clôturer le projet';
 
   @override
   String get projectsCloseBody =>
       'Plus aucune entrée ne pourra être ajoutée et plus rien ne pourra être facturé. Tout reste lisible, et vous pouvez rouvrir le projet à tout moment.';
 
   @override
-  String get projectsCloseTitle => 'Clore ce projet ?';
+  String get projectsCloseTitle => 'Clôturer ce projet ?';
 
   @override
   String get projectsClosedNow =>
-      'Ce projet est clos. Il n’accepte ni nouveau travail ni facture tant qu’il n’est pas rouvert.';
+      'Ce projet est clôturé. Il n’accepte ni nouveau travail ni facture tant qu’il n’est pas rouvert.';
 
   @override
   String projectsClosedOn(String day) {
-    return 'Clos le $day';
+    return 'Clôturé le $day';
   }
 
   @override
