@@ -24,6 +24,7 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../providers/purchase_providers.dart';
 import '../widgets/add_purchase_button.dart';
+import '../widgets/linked_invoice_open.dart';
 import 'accounting_status.dart';
 import 'money_action_set.dart';
 import 'money_view_data.dart';
@@ -32,7 +33,10 @@ import 'purchases_desk.dart';
 /// `/money/purchases` — the purchase side, for the person's own expenses
 /// and, for those who manage them, the space's.
 class PurchasesHubScreen extends ConsumerWidget {
-  const PurchasesHubScreen({super.key});
+  const PurchasesHubScreen({super.key, this.opensInvoice});
+
+  /// The delivered invoice to open over the page, for a person who came to take it over.
+  final String? opensInvoice;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -60,12 +64,27 @@ class PurchasesHubScreen extends ConsumerWidget {
               HelpDot(l10n.hubPurchasesTitle, anchor: MoneyHelpAnchor.moneyPurchases),
             ],
           ),
-          body: PurchasesDesk(
-            workspaceId: workspace.id,
-            held: MoneyViewData.purchasePermissionNames(ref),
-            doors: [
-              for (final d in doors)
-                if (d.key != const ValueKey('purchases-button')) d,
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // several of them scroll in their own part, so that the table keeps the page
+              ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height / 4),
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                  child: LinkedInvoicesWaiting(workspaceId: workspace.id, opens: opensInvoice),
+                ),
+              ),
+              Expanded(
+                child: PurchasesDesk(
+                  workspaceId: workspace.id,
+                  held: MoneyViewData.purchasePermissionNames(ref),
+                  doors: [
+                    for (final d in doors)
+                      if (d.key != const ValueKey('purchases-button')) d,
+                  ],
+                ),
+              ),
             ],
           ),
         ),
@@ -93,6 +112,8 @@ class PurchasesHubScreen extends ConsumerWidget {
               ),
               const SizedBox(height: AppSpacing.sm),
             ],
+          if (data.workspace case final workspace? when data.purchasesOn)
+            LinkedInvoicesWaiting(workspaceId: workspace.id, opens: opensInvoice),
           // A member's own outlay, whatever else they may manage.
           // #2577 C2 — one way in: who paid decides the form.
           add,

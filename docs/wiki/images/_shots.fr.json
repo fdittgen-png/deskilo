@@ -866,6 +866,42 @@
    "shows": "user-invoicing-new-invoice"
   },
   {
+   "id": "user-invoicing-project-desk",
+   "lang": "fr",
+   "file": "user-invoicing-project-desk.fr.b74cb7135.jpg",
+   "parts": [],
+   "persona": "member",
+   "view": "desktop",
+   "build": "74cb7135",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "the same project beside the list of projects in a wide window"
+  },
+  {
+   "id": "user-invoicing-project-more",
+   "lang": "fr",
+   "file": "user-invoicing-project-more.fr.b74cb7135.jpg",
+   "parts": [],
+   "persona": "member",
+   "view": "phone",
+   "build": "74cb7135",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "the form of the project with More open: category, lead, cost budget, kind of service and VAT rate"
+  },
+  {
+   "id": "user-invoicing-project-overview",
+   "lang": "fr",
+   "file": "user-invoicing-project-overview.fr.b74cb7135.jpg",
+   "parts": [],
+   "persona": "member",
+   "view": "phone",
+   "build": "74cb7135",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "the overview of a freelancer's project on a phone: customer, next event, the five figures and the sales by how far they are"
+  },
+  {
    "id": "user-invoicing-register",
    "lang": "fr",
    "file": "user-invoicing-register.fr.b8fa17aa9.jpg",

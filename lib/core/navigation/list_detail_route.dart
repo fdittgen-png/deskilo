@@ -18,6 +18,7 @@ import 'package:go_router/go_router.dart';
 
 import '../ui/adaptive/task_surface.dart' show taskOnScreen;
 import '../ui/adaptive/window_class.dart';
+import 'address_query.dart';
 
 /// Whether the window holds a record beside its list: a large window.
 bool recordBesideList(BuildContext context) =>
@@ -137,6 +138,24 @@ Future<void> visitRecordOver(BuildContext context, String address) => context.pu
 /// Shows [id] instead of the record open now (the arrow keys): no new entry.
 void moveToRecord(BuildContext context, String listPath, String id) =>
     context.replace('$listPath/${Uri.encodeComponent(id)}');
+
+/// The value of [key] in the address of the open record. A record drawn [beside] its list is built in the list's page,
+/// whose own address does not say it.
+String? recordQuery(BuildContext context, String key, {required bool beside}) =>
+    beside ? GoRouter.maybeOf(context)?.state.uri.queryParameters[key] : addressQuery(context, key);
+
+/// Writes [value] for [key] into the address of the open record without a new history entry, null removing it; [beside]
+/// as in [recordQuery].
+void setRecordQuery(BuildContext context, String key, String? value, {required bool beside}) {
+  if (!beside) {
+    setAddressQuery(context, {key: value});
+    return;
+  }
+  final state = GoRouter.maybeOf(context)?.state;
+  if (state == null) return;
+  final next = addressWith(state.uri, {key: value});
+  if (next != state.uri) context.replace(next.toString(), extra: state.extra);
+}
 
 /// Closes the record: the list's own address.
 void closeRecord(BuildContext context, String listPath) => context.go(listPath);

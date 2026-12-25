@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 467,
-            "columns": 7549,
+            "tables": 468,
+            "columns": 7564,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1290
+            "foreignKeys": 1291
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "fce8a70c0a3d6deea4b96d14ecbd716df0c00d4d944c8136d2bc5928f36359b7",
+        "checksum": "76a5b89384a2662620a6d22f840bdbcd2066c7a4c96ed9c6e415d9d40e8f457d",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1388,
+        "schemaMarker": 1389,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -107423,6 +107423,273 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "session_variants",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "code",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "family",
+                    "type": "text",
+                    "comment": "The kind of business this kind of activity works like: studio, practice or salon",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "usual_offer",
+                    "type": "text",
+                    "comment": "What it proposes first: a class or an appointment",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "person_word",
+                    "type": "text",
+                    "comment": "The key of the word for the person who gives a session; empty: the word of the product",
+                    "notNull": false,
+                    "position": 4
+                },
+                {
+                    "name": "session_word",
+                    "type": "text",
+                    "comment": "The key of the word for a session; empty: the word of the product",
+                    "notNull": false,
+                    "position": 5
+                },
+                {
+                    "name": "client_word",
+                    "type": "text",
+                    "comment": "The key of the word for a client; empty: the word of the product",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "starter_categories",
+                    "type": "text[]",
+                    "comment": "The keys of the categories of services it starts with, at most four",
+                    "default": "'{}'::text[]",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "sort_order",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "default": "true",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                }
+            ],
+            "comment": "The kinds of activity a business that gives sessions can have: the kind of business each works like, what it offers first, its words by key and the categories it starts with. Written by migrations only.",
+            "indexes": [
+                {
+                    "name": "session_variants_family",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX session_variants_family ON public.session_variants USING btree (family)"
+                },
+                {
+                    "name": "session_variants_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX session_variants_pkey ON public.session_variants USING btree (code)"
+                },
+                {
+                    "name": "session_variants_sort_order_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX session_variants_sort_order_key ON public.session_variants USING btree (sort_order)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "session_variants_client_word_check",
+                    "type": "check",
+                    "columns": [
+                        "client_word"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((client_word ~ '^[a-z][a-z_]{1,31}$'::text))"
+                },
+                {
+                    "name": "session_variants_code_check",
+                    "type": "check",
+                    "columns": [
+                        "code"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((code ~ '^[a-z][a-z_]{1,31}$'::text))"
+                },
+                {
+                    "name": "session_variants_family_check",
+                    "type": "check",
+                    "columns": [
+                        "family"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((family = ANY (ARRAY['studio'::text, 'practice'::text, 'salon'::text])))"
+                },
+                {
+                    "name": "session_variants_family_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "family"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (family) REFERENCES business_kinds(code)",
+                    "references": {
+                        "table": "business_kinds",
+                        "schema": "public",
+                        "columns": [
+                            "code"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_variants_person_word_check",
+                    "type": "check",
+                    "columns": [
+                        "person_word"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((person_word ~ '^[a-z][a-z_]{1,31}$'::text))"
+                },
+                {
+                    "name": "session_variants_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "code"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (code)"
+                },
+                {
+                    "name": "session_variants_session_word_check",
+                    "type": "check",
+                    "columns": [
+                        "session_word"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((session_word ~ '^[a-z][a-z_]{1,31}$'::text))"
+                },
+                {
+                    "name": "session_variants_sort_order_key",
+                    "type": "unique",
+                    "columns": [
+                        "sort_order"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (sort_order)"
+                },
+                {
+                    "name": "session_variants_starter_categories_check",
+                    "type": "check",
+                    "columns": [
+                        "starter_categories"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((cardinality(starter_categories) <= 4) AND (array_position(starter_categories, NULL::text) IS NULL) AND (array_to_string(starter_categories, ','::text) ~ '^([a-z][a-z_]{1,31}(,[a-z][a-z_]{1,31})*)?$'::text)))"
+                },
+                {
+                    "name": "session_variants_usual_offer_check",
+                    "type": "check",
+                    "columns": [
+                        "usual_offer"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((usual_offer = ANY (ARRAY['class'::text, 'appointment'::text])))"
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
                 }
             ]
         },

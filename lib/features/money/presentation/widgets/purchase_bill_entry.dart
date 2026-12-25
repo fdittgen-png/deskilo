@@ -14,6 +14,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/expected_bill_match.dart';
+import '../../application/linked_invoice_take_over.dart';
 import '../../application/saved_bill.dart';
 import '../../domain/bank/bank_expected.dart';
 import '../../domain/bank/bank_records.dart' show BankBillProposal;
@@ -34,7 +35,7 @@ import 'supplier_order_defaults.dart';
 class PurchaseBillEntry extends ChangeNotifier {
   /// An empty bill of today, one with what the bank line of [proposal] says, or the draft [saved] with everything it holds.
   /// [orderText] names an order, for a bill whose lines the order does not give.
-  PurchaseBillEntry(this._ref, this.workspaceId, {required this.orderText, this.proposal, this.saved}) {
+  PurchaseBillEntry(this._ref, this.workspaceId, {required this.orderText, this.proposal, this.saved, this.delivered}) {
     if (saved case (:final draft, :final orderId)) {
       supplierId = draft.supplierId;
       this.orderId = orderId;
@@ -46,6 +47,8 @@ class PurchaseBillEntry extends ChangeNotifier {
       _due = BillDue.typed(draft.dueOn);
       dueDate = (date: draft.dueOn, problem: null);
       if (draft.lines.isNotEmpty) _gone.addAll(lines.replaceUntouched([for (final l in draft.lines) BillLineEntry.ofSaved(l)]));
+    } else if (delivered case final d?) {
+      _takeDelivered(d);
     } else if (proposal case final p?) {
       lines.all.first.propose(cents: p.grossCents, text: p.description);
       // the bank's day is no date of the bill: a person states that one
@@ -56,6 +59,22 @@ class PurchaseBillEntry extends ChangeNotifier {
     }
   }
 
+  /// Fills the form with the invoice of [d], as its seller wrote it. The due day is proposed only where the invoice names none.
+  void _takeDelivered(LinkedInvoiceTakeOver d) {
+    final document = d.entry.document;
+    supplierId = document.supplierId;
+    orderId = d.orderId;
+    reference.text = d.shown.document.number;
+    final own = _ref.read(spaceCurrencyProvider);
+    money = (currency: document.currency.isEmpty || document.currency == own ? null : document.currency, rate: null);
+    invoiceDate = (date: DateTime.tryParse(document.issueDate), problem: null);
+    if (DateTime.tryParse(document.dueDate ?? '') case final due?) {
+      _due = BillDue.typed(due);
+      dueDate = (date: due, problem: null);
+    }
+    _gone.addAll(lines.replaceUntouched([for (final l in d.entry.purchaseLines) BillLineEntry.ofDelivered(l)]));
+  }
+
   final WidgetRef _ref;
   final String workspaceId;
   final String Function(PurchaseOrder order) orderText;
@@ -63,6 +82,9 @@ class PurchaseBillEntry extends ChangeNotifier {
 
   /// The draft being changed; null for a new bill.
   final SavedBill? saved;
+
+  /// The invoice of a linked business the form was filled from; null for any other bill.
+  final LinkedInvoiceTakeOver? delivered;
 
   /// The periods of a contract the bill is for: those of the debit's proposal, or the one the person named.
   late List<ExpectedOccurrence> periods = proposal?.expected ?? const [];
@@ -100,6 +122,7 @@ class PurchaseBillEntry extends ChangeNotifier {
     if (saved != null) return;
     if (order != null) takeOrder(order);
     follow();
+    if (delivered != null) reads(_proposeDue());
     if (proposal case final p?) reads(_takeNames(p));
   }
 
@@ -184,13 +207,20 @@ class PurchaseBillEntry extends ChangeNotifier {
     return [for (final l in lines.all) ?l.draft(format, currencyIn(format.currencyCode), withVat: withVat)];
   }
 
+  /// The number of the bill as it is saved. A delivered invoice keeps its seller's own where the page shows an invented one and
+  /// nobody typed another.
+  String get _savedReference {
+    final typed = reference.text.trim();
+    return delivered?.numberOf(typed) ?? typed;
+  }
+
   /// The bill as it is sent, once [problems] names nothing.
   PurchaseBillDraft draft(AppFormat format) => PurchaseBillDraft.withLines(
     lines: entered(format),
     purchaseId: saved?.draft.purchaseId,
     expectedRevision: saved?.draft.expectedRevision ?? 0,
     supplierId: supplierId,
-    reference: reference.text.trim(),
+    reference: _savedReference,
     originalDate: invoiceDate.date,
     receivedOn: asksReceived ? receivedOn.date : null,
     dueOn: dueDate.date,
@@ -283,9 +313,9 @@ class PurchaseBillEntry extends ChangeNotifier {
         final itemId = l.item.value.itemId;
         if (!l.purposeTouched) {
           final start = found.purposeOf(itemId);
-          l
-            ..purpose = start.purpose
-            ..isService = start.isService;
+          l.purpose = start.purpose;
+          // whether it is goods or a service the seller said
+          if (!l.isDelivered) l.isService = start.isService;
         }
         l.follow(found.vatOf(purpose: l.purpose, itemId: itemId, categoryId: categoryId, orderLine: l.orderLine));
       }
@@ -315,6 +345,8 @@ class PurchaseBillEntry extends ChangeNotifier {
   /// Takes the picked order's supplier and lines; the bill's own figures stay editable, as the supplier wrote them.
   void takeOrder(PurchaseOrder? order) {
     orderId = order?.id;
+    // the lines stay those of the invoice: the order's would charge them twice
+    if (delivered != null) return notifyListeners();
     if (order == null) {
       _replaceLines(const []);
       pickSupplier(supplierId);

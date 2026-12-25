@@ -6,6 +6,7 @@ import '../application/project_actions.dart';
 import '../data/project_command.dart';
 import '../data/project_repository.dart';
 import '../domain/project.dart';
+import '../domain/project_overview.dart';
 
 export '../data/project_command.dart' show ProjectCommand, ProjectRow;
 
@@ -29,6 +30,13 @@ final projectBookProvider = FutureProvider.autoDispose
       (ref, workspace) => ref.watch(_projectRepositoryProvider).book(workspace),
       name: 'projectBookProvider',
     );
+
+/// Where one project stands: a read of its own, so that its figures can fail and be asked for again beside the names and
+/// the entries.
+final projectOverviewProvider = FutureProvider.autoDispose.family<ProjectOverview, ({String workspaceId, String project})>(
+  (ref, key) => ref.watch(_projectRepositoryProvider).overview(key.workspaceId, key.project),
+  name: 'projectOverviewProvider',
+);
 
 /// What a person does with the projects.
 final projectActionsProvider = Provider<ProjectActions>(

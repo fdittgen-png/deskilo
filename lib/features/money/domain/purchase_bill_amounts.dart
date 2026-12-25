@@ -18,9 +18,12 @@ BillLineAmounts billLineAmounts({required int grossCents, required double percen
   return (
     netCents: grossCents - tax,
     taxCents: tax,
-    deductibleCents: (tax * deductiblePct.clamp(0, 100) / 100).round(),
+    deductibleCents: deductibleTaxOf(tax, deductiblePct),
   );
 }
+
+/// The part of the VAT [taxCents] that may be deducted when [deductiblePct] percent of it may, rounded as the server does.
+int deductibleTaxOf(int taxCents, double deductiblePct) => (taxCents * deductiblePct.clamp(0, 100) / 100).round();
 
 /// Whether [taxCents] may stand on a line of [grossCents] at [percent]: at most one cent off, as the server checks when the
 /// bill is sent.

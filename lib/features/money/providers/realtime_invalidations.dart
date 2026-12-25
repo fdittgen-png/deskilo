@@ -8,6 +8,7 @@ import 'bank_statement_providers.dart';
 import 'billing_customer_providers.dart';
 import 'customer_order_providers.dart';
 import 'customer_quote_providers.dart';
+import 'einvoice_inbox_providers.dart';
 import 'expense_schedule_providers.dart';
 import 'goods_delivery_providers.dart';
 import 'money_providers.dart';
@@ -34,6 +35,8 @@ final moneyInvalidations = [
     // somebody who joins, leaves or gets a right changes who decides
     purchaseDecisionProvider,
   ]),
+  // an invoice of the inbox says which purchase it is in
+  InvalidationContribution(const ['purchase_documents'], [eInvoiceInboxProvider]),
   // the VAT of a bill, stated afterwards: what the VAT return and the check of a period show
   InvalidationContribution(const ['purchase_documents'], [
     vatLeftOutProvider,
