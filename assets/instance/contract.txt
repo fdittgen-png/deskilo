@@ -1258,12 +1258,13 @@ constraint einvoice_deliveries.einvoice_deliveries_hash_of_bytes CHECK (((docume
 constraint einvoice_deliveries.einvoice_deliveries_inbox_id_fkey FOREIGN KEY (inbox_id) REFERENCES einvoice_inbox(id)
 constraint einvoice_deliveries.einvoice_deliveries_pdf_waits_with_data CHECK (((state <> 'waiting'::text) OR (file_type IS DISTINCT FROM 'pdf'::text) OR (source_xml IS NOT NULL)))
 constraint einvoice_deliveries.einvoice_deliveries_pkey PRIMARY KEY (id)
-constraint einvoice_deliveries.einvoice_deliveries_provider_check CHECK ((provider = 'fr_pa'::text))
+constraint einvoice_deliveries.einvoice_deliveries_provider_check CHECK ((provider = ANY (ARRAY['fr_pa'::text, 'upload'::text])))
 constraint einvoice_deliveries.einvoice_deliveries_reason_check CHECK ((reason ~ '^[a-z][a-z_]{0,39}$'::text))
 constraint einvoice_deliveries.einvoice_deliveries_reason_given CHECK (((state = ANY (ARRAY['set_aside'::text, 'unreadable'::text])) = (reason IS NOT NULL)))
 constraint einvoice_deliveries.einvoice_deliveries_source_bytes_check CHECK (((octet_length(source_bytes) >= 1) AND (octet_length(source_bytes) <= 10485760)))
 constraint einvoice_deliveries.einvoice_deliveries_source_xml_check CHECK (((char_length(source_xml) >= 1) AND (char_length(source_xml) <= 5000000)))
 constraint einvoice_deliveries.einvoice_deliveries_state_check CHECK ((state = ANY (ARRAY['waiting'::text, 'filed'::text, 'set_aside'::text, 'unreadable'::text])))
+constraint einvoice_deliveries.einvoice_deliveries_upload_by_hash CHECK (((provider <> 'upload'::text) OR ((account_hash = repeat('0'::text, 64)) AND (NOT (flow_id IS DISTINCT FROM document_hash)))))
 constraint einvoice_deliveries.einvoice_deliveries_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint einvoice_deliveries.einvoice_deliveries_workspace_id_provider_account_hash_flow_key UNIQUE (workspace_id, provider, account_hash, flow_id)
 constraint einvoice_deliveries.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -5643,6 +5644,7 @@ routine public.einvoice_test_pending(p_phase text, p_verdict jsonb) -> boolean |
 routine public.einvoice_transmission_handling_v1(p_workspace_id uuid, p_invoice_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:006f3f8b22cc
 routine public.einvoice_unknown_notice(p_transmission uuid) -> boolean | function | definer | volatile | exec:service_role | body:6003228d232e
 routine public.einvoice_unknown_notice_end(p_transmission uuid, p_phase text) -> void | function | definer | volatile | exec:service_role | body:db3d9af94a5e
+routine public.einvoice_upload_store_v1(p_workspace_id uuid, p_user_id uuid, p_file_name text, p_content text, p_source_xml text) -> jsonb | function | definer | volatile | exec:service_role | body:5da863d5e1e4
 routine public.employee_bank_erase(p_workspace_id uuid, p_member uuid) -> void | function | definer | volatile | exec:service_role | body:959b97e7def0
 routine public.employee_bank_save_v1(p_workspace_id uuid, p_request_id uuid, p_member_id uuid, p_follows integer, p_account_holder text, p_iban text, p_bic text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6a937e91e7b8
 routine public.employment_answer(p_workspace_id uuid, p_member uuid, p_terms boolean, p_account boolean, p_history boolean) -> jsonb | function | definer | stable | exec:service_role | body:9ea69412a219
