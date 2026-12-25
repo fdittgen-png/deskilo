@@ -7,7 +7,6 @@
 // delivered ([demoDeliveringCommands]).
 // #4623 SO5 -- an order delivers too: its lines in force come from the space's orders ([DemoGoodsDelivery.orderLines]),
 // and its goods leave the store on the delivery, before any invoice.
-import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
@@ -22,6 +21,7 @@ import '../demo_order_delivery.dart';
 import '../demo_orders_domain.dart' show DocumentHandover, HandoverAddress, OrderDelivery;
 import '../demo_stock_ledger.dart' show DemoPromisedLine;
 import '../fake_customer_orders.dart' show DemoOrderLines, DemoOrderedLines;
+import 'demo_deliveries_domain.dart';
 import 'demo_delivery_store.dart';
 import 'demo_frozen_terms.dart' show DemoNamedTerms;
 
@@ -311,7 +311,10 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
       if (_goods() case final goods?) await otherwise(goods);
       return;
     }
-    final sold = [for (final l in _stockLines(workspaceId, made.source, made.sourceId)) if (lines.containsKey(l.lineId)) l];
+    final sold = [
+      for (final l in _stockLines(workspaceId, made.source, made.sourceId))
+        if (lines.containsKey(l.lineId)) l,
+    ];
     final took = await stock.take(made.id, sold, lines, extras: extras, today: _today, causes: causes);
     final left = _left[made.sourceId] ??= {};
     for (final MapEntry(:key, :value) in took.entries) {
@@ -323,7 +326,8 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
   Future<DeliveryFacts> facts(String workspaceId, GoodsDeliverySource source, String sourceId) async {
     final (today, since) = (_today, _sinceOf(workspaceId, source, sourceId));
     final delivered = _left[sourceId] ?? const <String, List<DeliveredGoods>>{};
-    return await store?.facts(_stockLines(workspaceId, source, sourceId), today: today, since: since, delivered: delivered) ??
+    final lines = _stockLines(workspaceId, source, sourceId);
+    return await store?.facts(lines, today: today, since: since, delivered: delivered) ??
         DeliveryFacts(today: today, since: since);
   }
 

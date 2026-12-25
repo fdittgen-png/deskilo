@@ -31,7 +31,10 @@ class DemoStockCodeResolver implements StockCodeResolver {
     if (workspaceId != _workspaceId || typed.isEmpty) return StockCodeResolution.unknown(typed);
     final held = _tags?.ownerOf(DemoStockTags.normalise(typed));
     final places = await _config.places(_workspaceId);
-    return await _place(places, typed, held) ?? await _item(typed, held) ?? _lot(typed) ?? StockCodeResolution.unknown(typed);
+    return await _place(places, typed, held) ??
+        await _item(typed, held) ??
+        _lot(typed) ??
+        StockCodeResolution.unknown(typed);
   }
 
   /// A place by its tag, barcode or code.

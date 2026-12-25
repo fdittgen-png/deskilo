@@ -87,14 +87,23 @@ List<_Story> get _stories => <_Story>[
   (n: 11, item: _cable, stored: '25', enteredUnit: 'm', entered: '25', reason: 'sale', daysAgo: 1, to: DemoStockPlace.customer, from: DemoStockPlace.main),
   (n: 9, item: _mugs, stored: '2', enteredUnit: 'piece', entered: '2', reason: 'sale', daysAgo: 2, to: DemoStockPlace.customer, from: DemoStockPlace.shelf),
   // the goods that are followed: the gift baskets piece by piece, the crates of apples by their lot
-  (n: 14, item: _apples, stored: '1', enteredUnit: 'piece', entered: '1', reason: 'receipt', daysAgo: 2, to: DemoStockPlace.back, from: null),
+  (
+    n: 14, item: _apples, stored: '1', enteredUnit: 'piece', entered: '1', reason: 'receipt',
+    daysAgo: 2, to: DemoStockPlace.back, from: null,
+  ),
   (n: 7, item: _syrup, stored: '0.333333', enteredUnit: 'third', entered: '1', reason: 'receipt', daysAgo: 3, to: DemoStockPlace.main, from: null),
   (n: 6, item: _syrup, stored: '0.333333', enteredUnit: 'third', entered: '1', reason: 'receipt', daysAgo: 4, to: DemoStockPlace.main, from: null),
-  (n: 12, item: _basket, stored: '5', enteredUnit: 'piece', entered: '5', reason: 'receipt', daysAgo: 5, to: DemoStockPlace.main, from: null),
+  (
+    n: 12, item: _basket, stored: '5', enteredUnit: 'piece', entered: '5', reason: 'receipt',
+    daysAgo: 5, to: DemoStockPlace.main, from: null,
+  ),
   (n: 5, item: _syrup, stored: '0.333333', enteredUnit: 'third', entered: '1', reason: 'receipt', daysAgo: 5, to: DemoStockPlace.main, from: null),
   (n: 10, item: _cable, stored: '2000', enteredUnit: 'km', entered: '2', reason: 'receipt', daysAgo: 6, to: DemoStockPlace.main, from: null),
   (n: 4, item: _mugs, stored: '12', enteredUnit: 'piece', entered: '12', reason: 'transfer', daysAgo: 8, to: DemoStockPlace.shelf, from: DemoStockPlace.main),
-  (n: 13, item: _apples, stored: '1', enteredUnit: 'piece', entered: '1', reason: 'receipt', daysAgo: 10, to: DemoStockPlace.shelf, from: null),
+  (
+    n: 13, item: _apples, stored: '1', enteredUnit: 'piece', entered: '1', reason: 'receipt',
+    daysAgo: 10, to: DemoStockPlace.shelf, from: null,
+  ),
   (n: 3, item: _mugs, stored: '54', enteredUnit: 'piece', entered: '54', reason: 'receipt', daysAgo: 12, to: DemoStockPlace.main, from: null),
   (n: 2, item: _milk, stored: '24', enteredUnit: 'l', entered: '24', reason: 'receipt', daysAgo: 16, to: DemoStockPlace.main, from: null),
   (n: 1, item: _beans, stored: '12.5', enteredUnit: 'kg', entered: '12.5', reason: 'receipt', daysAgo: 20, to: DemoStockPlace.main, from: null),
@@ -253,7 +262,9 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
     for (final g in goods) {
       final total = (wanted[(g.itemId, g.lotId)] ?? ExactQuantity.zero) + g.quantity;
       wanted[(g.itemId, g.lotId)] = total;
-      if (itemOf(g.itemId) == null || balance(g.itemId, from, lotId: g.lotId) < total) throw StockNotEnough('line ${g.n}');
+      if (itemOf(g.itemId) == null || balance(g.itemId, from, lotId: g.lotId) < total) {
+        throw StockNotEnough('line ${g.n}');
+      }
     }
     for (final g in goods) {
       core.book(DemoStockPost(item: itemOf(g.itemId)!, quantity: g.quantity, from: from, to: DemoStockPlace.customer,

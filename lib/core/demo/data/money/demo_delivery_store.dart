@@ -4,8 +4,6 @@
 // that hold it, and the pieces and lots a person named -- refused, all of them, for the server's reasons.
 import 'dart:convert' show jsonEncode;
 
-import 'package:deskilo/features/money/domain/delivery_facts.dart';
-import 'package:deskilo/features/money/domain/delivery_picks.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
@@ -14,6 +12,7 @@ import '../demo_stock_expiry.dart';
 import '../demo_stock_ids.dart';
 import '../demo_stock_ledger.dart';
 import '../demo_stock_tags.dart';
+import 'demo_deliveries_domain.dart';
 
 /// A goods line of a document that sells an item: the item, the line's unit and variant, and the pieces it names itself.
 typedef DemoDeliveryLine = ({String lineId, String itemId, String unit, String? variantId, List<String> named});
@@ -41,11 +40,13 @@ class DemoDeliveryStore {
     required DateTime? since,
     required Map<String, List<DeliveredGoods>> delivered,
   }) async {
+    Set<String> heldAt(String place) => {
+      for (final l in lines)
+        if (_ledger.core.held(l.itemId, place) > ExactQuantity.zero) l.lineId,
+    };
     final places = [
       for (final p in _ledger.sellingPlaces)
-        if ({for (final l in lines) if (_ledger.core.held(l.itemId, p.id) > ExactQuantity.zero) l.lineId} case final held
-            when held.isNotEmpty || p.id == DemoStockPlace.main)
-          DeliveryPlace(id: p.id, code: p.code, name: p.name, lineIds: held),
+        DeliveryPlace(id: p.id, code: p.code, name: p.name, lineIds: heldAt(p.id)),
     ];
     final tracked = <String, LineTracking>{};
     for (final l in lines) {
@@ -102,7 +103,8 @@ class DemoDeliveryStore {
   }
 
   /// Whether every piece is named when it leaves.
-  static bool _byPiece(({String tracking, String tagMode}) how) => how.tracking == 'serial' && how.tagMode == 'per_unit';
+  static bool _byPiece(({String tracking, String tagMode}) how) =>
+      how.tracking == 'serial' && how.tagMode == 'per_unit';
 
   /// The day the lot [code] of [itemId] expires; null where the Demo knows none.
   DateTime? _expiryOf(String itemId, String? code) =>
@@ -129,7 +131,10 @@ class _Taking {
     final byPiece = how != null && DemoDeliveryStore._byPiece(how);
     if (picks.isNotEmpty && (how == null || how.tracking == 'none')) throw _no(line, 1, 'untracked');
     if (picks.isNotEmpty && line.named.isNotEmpty) throw _no(line, 1, 'names_its_own');
-    if (byPiece) return _pieces(n, line, asked, line.named.isEmpty ? [for (final p in picks) p.goods.code] : line.named, picks);
+    if (byPiece) {
+      final codes = line.named.isEmpty ? [for (final p in picks) p.goods.code] : line.named;
+      return _pieces(n, line, asked, codes, picks);
+    }
     if (picks.isEmpty) return _byExpiry(n, line, _inventory(line, asked));
     return _lots(n, line, asked, picks);
   }
@@ -146,11 +151,13 @@ class _Taking {
   bool _expired(DemoDeliveryLine line, String? code) => _store._expiryOf(line.itemId, code)?.isBefore(_today) ?? false;
 
   /// Lets [quantity] of [line] leave, of the lot [lot] and as the piece [tag] where they are said.
-  void _add(int n, DemoDeliveryLine line, ExactQuantity quantity, {({String id, String code})? lot, String? tag}) => parts.add((
-    lineId: line.lineId,
-    tag: tag,
-    goods: (n: n, itemId: line.itemId, quantity: quantity, lotId: lot?.id, lotCode: lot?.code),
-  ));
+  void _add(int n, DemoDeliveryLine line, ExactQuantity quantity, {({String id, String code})? lot, String? tag}) {
+    parts.add((
+      lineId: line.lineId,
+      tag: tag,
+      goods: (n: n, itemId: line.itemId, quantity: quantity, lotId: lot?.id, lotCode: lot?.code),
+    ));
+  }
 
   /// Refuses what was [named] for [line] when it does not come to what is [needed].
   static void _complete(DemoDeliveryLine line, ExactQuantity named, ExactQuantity needed) {
@@ -212,7 +219,8 @@ class _Taking {
   /// Nobody named a lot: those that expire first leave first, one past its day never, and loose goods after them.
   void _byExpiry(int n, DemoDeliveryLine line, ExactQuantity needed) {
     final last = DateTime(9999);
-    DateTime day(({String id, String code, ExactQuantity quantity}) lot) => _store._expiryOf(line.itemId, lot.code) ?? last;
+    DateTime day(({String id, String code, ExactQuantity quantity}) lot) =>
+        _store._expiryOf(line.itemId, lot.code) ?? last;
     final lots = [
       for (final lot in _store._ledger.core.lotsAt(line.itemId, _from))
         if (!_expired(line, lot.code)) lot,

@@ -91,6 +91,12 @@ class DemoStockWhereIs implements StockWhereIs {
 
   List<WhereIsPiece> _pieces(String itemId, Map<String, StockPlaceConfig> places) => [
     for (final p in _tags.pieceTags(itemId))
-      WhereIsPiece(pieceId: p.pieceId, state: _tags.hasLeft(p.pieceId) ? 'delivered' : 'in_stock', locationId: DemoStockPlace.main, locationCode: places[DemoStockPlace.main]?.code ?? 'MAIN', tags: [p.code]),
+      WhereIsPiece(
+        pieceId: p.pieceId,
+        state: _tags.hasLeft(p.pieceId) ? 'delivered' : 'in_stock',
+        locationId: DemoStockPlace.main,
+        locationCode: places[DemoStockPlace.main]?.code ?? 'MAIN',
+        tags: [p.code],
+      ),
   ];
 }
