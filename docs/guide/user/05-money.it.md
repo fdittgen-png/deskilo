@@ -1354,6 +1354,8 @@ Scegliere **Nuovo preventivo**, il cliente, le date e aggiungere le righe. **Sal
 
 **Le righe formano una tabella.** Su un computer o un tablet ogni riga sta su una linea: **Descrizione**, **Quantità**, **Unità**, **Prezzo unitario**, **Aliquota IVA** e **Totale**; **Desiderato entro il** è una colonna solo finché le righe hanno giorni propri. Su un telefono ogni riga è una scheda. Una riga non ancora iniziata offre subito il suo articolo e il suo servizio. Il resto che una riga può avere (l'articolo, il servizio e la variante, dove va la merce, **Il prezzo include l’imposta**, per quante unità vale il prezzo, da dove viene il prezzo) si apre sotto con il pulsante **Altro su questa riga**; un segno sul pulsante dice che lì è indicato qualcosa, e una riga a cui manca uno di questi dati si apre da sola. Sotto un prezzo unitario che include l’imposta si legge **IVA inclusa**. Il tasto Tab percorre la riga nell'ordine di lettura, e il tasto Invio nel prezzo unitario dell'ultima riga, o nel suo numero, inizia la successiva. Un ordine e una fattura senza mese si scrivono allo stesso modo.
 
+<p><img src="images/user-money-quotes.it.jpg" width="560"></p>
+
 **Una bozza può attendere incompleta.** **Salva bozza** conserva anche un preventivo alle cui righe manca ancora un testo, un articolo, una variante, una quantità, un prezzo o un'unità. Nulla viene inserito al Suo posto: un prezzo tralasciato resta vuoto, non è 0, e un articolo le cui varianti hanno prezzi propri non ha prezzo finché non si sceglie la variante. Al posto del totale il preventivo indica allora **Totale appena ogni riga ha un prezzo**. La pagina nomina la prima riga a cui manca qualcosa e dice che cosa fare; **Vai al campo** porta fin lì. **Invia** non invia nulla finché manca una parte, né nell'editor né nella pagina del preventivo, dove **Vai al campo** apre l'editor su quel campo.
 
 Se il cliente vuole gli articoli entro un certo giorno, indicare **Desiderato entro il**. Quel giorno vale allora per ogni riga: ciascuna lo mostra, bloccato, finché non lo si cancella per dare alle righe i loro giorni. Non può precedere la data del preventivo. Un ordine fatto dal preventivo riprende quel giorno, a meno che sia già passato.
@@ -2072,6 +2074,8 @@ Vuole leggere una cifra senza dubitare di che cosa comprenda.
 **Destinatari:** Membro
 
 Appartiene a più spazi e vuole tutte le Sue fatture, i Suoi pagamenti e i Suoi solleciti in un unico posto.
+
+<p><img src="images/user-money-finances.it.jpg" width="280"></p>
 
 **Passaggi**
 

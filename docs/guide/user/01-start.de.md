@@ -375,6 +375,8 @@ Ein Kalender vereint die Termine aller Unternehmen, mit denen Sie verbunden sind
 
 [Interaktives Beispiel auf Englisch](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=de-calendar) · Sam bucht um 9 Uhr einen Schreibtisch und gibt um 18 Uhr einen Yogakurs. Vergleichen Sie Sams Kalender mit der Buchung bei North Desk.
 
+<p><img src="images/user-me-calendar.de.jpg" width="280"></p>
+
 **Schritte**
 
 1. Öffnen Sie in Ich den [Kalender](app:/me/calendar).
@@ -394,6 +396,8 @@ Ein Kurs, den Sie leiten, steht einmal da, als **Kurs, den Sie geben** oder **Ku
 **Kurse.** In Ich › **Entdecken** zeigt **Kurse** die Kurse, die Sie buchen können, eine Woche nach der anderen, als **Liste** oder als **Kalender**. **Filter** grenzt sie auf einen Kurs, eine Fachkraft oder eine Stufe ein, wenn es eine Auswahl gibt. **Buchen** bucht Ihren Platz sofort; die Bestätigung nennt den Betrieb, die Uhrzeit in der Zeitzone dieses Betriebs und bis wann die Stornierung kostenlos ist, und **Zu meinem Kalender hinzufügen** speichert den Kurs als Kalenderdatei. Tippen Sie auf einen Kurs, um alles über ihn zu lesen und ihn erneut zu speichern. **Buchung stornieren** sagt zuerst, welcher Kurs, in welchem Betrieb und wann.
 
 **Ihre Kurse in Ihrer Liste.** In [Meine Daten](app:/me/data?view=reservations) › **Buchungen** stehen Ihre Kurse unter Ihren Platzbuchungen, in **Kurse**. **Anstehend**, **Vergangen** und **Storniert**, der Zeitraum und der Betrieb grenzen beides ein. Jeder Kurs zeigt Tag und Uhrzeit in der Zeitzone seines Betriebs, wer ihn gibt, wo, und wo Sie stehen: gebucht (mit dem Ende der kostenlosen Stornierung), Ihre Nummer auf der Warteliste, ein für Sie bis zu einer Uhrzeit gehaltener Platz, **Teilgenommen** oder **Verpasst**. Tippen Sie auf einen Kurs, um ihn zu lesen und um **Buchung stornieren** oder **Verzichten** zu wählen; **Platz nehmen** steht direkt beim Kurs. Jedes davon wirkt in dem Betrieb, aus dem der Kurs gelesen wurde, nachdem gesagt wurde, welcher Kurs, in welchem Betrieb und wann; **Platz behalten** ändert nichts. Lehnt der Betrieb ab, sagt der Kurs warum, mit **Erneut versuchen**; kam die Antwort nicht an, sendet **Erneut senden** dieselbe Anfrage, nie eine zweite Buchung. Ein Betrieb, dessen Kurse nicht gelesen werden konnten, sagt es mit **Erneut versuchen**. Mit einem Bildschirmleser nennt jede Schaltfläche ihren Kurs, Tag, Uhrzeit und Betrieb.
+
+<p><img src="images/user-me-reservations.de.jpg" width="280"></p>
 
 **Gut zu wissen**
 

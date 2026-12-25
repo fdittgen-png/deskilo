@@ -1354,6 +1354,8 @@ Elija **Nuevo presupuesto**, el cliente, las fechas y añada las líneas. **Guar
 
 **Las líneas forman una tabla.** En un ordenador o una tableta cada línea es una fila: **Descripción**, **Cantidad**, **Unidad**, **Precio unitario**, **Tipo de IVA** y **Total**; **Deseado para el** es una columna solo mientras las líneas tienen días propios. En un teléfono cada línea es una tarjeta. Una línea que aún no ha empezado ofrece enseguida su artículo y su servicio. Lo demás que puede tener una línea (su artículo, su servicio y su variante, adónde va la mercancía, **El precio incluye el impuesto**, para cuántas unidades es el precio, de dónde viene el precio) se abre debajo con el botón **Más sobre esta línea**; una marca en el botón dice que ahí hay algo indicado, y una línea a la que le falta algo de esto se abre sola. Debajo de un precio unitario que incluye el impuesto pone **IVA incluido**. El tabulador recorre la fila en el orden de lectura, y la tecla Intro en el precio unitario de la última línea, o en su número, empieza la siguiente. Un pedido y una factura sin mes se escriben igual.
 
+<p><img src="images/user-money-quotes.es.jpg" width="560"></p>
+
 **Un borrador puede esperar sin terminar.** **Guardar borrador** conserva también un presupuesto a cuyas líneas aún les falta un texto, un artículo, una variante, una cantidad, un precio o una unidad. Nada se rellena por usted: un precio que deja sin indicar queda vacío, no es 0, y un artículo cuyas variantes tienen precios propios no tiene precio hasta que elija la variante. En lugar del total, el presupuesto dice entonces **Total cuando cada línea tenga un precio**. La página nombra la primera línea en la que falta algo y dice qué hacer allí; **Ir al campo** le lleva hasta él. **Enviar** no envía nada mientras falte una parte, ni en el editor ni en la página del presupuesto, donde **Ir al campo** abre el editor en ese campo.
 
 Si el cliente quiere los artículos para un día concreto, indique **Deseado para el**. Ese día vale entonces para cada línea: todas lo muestran, bloqueado, hasta que usted lo borre y dé a las líneas sus propios días. No puede ser anterior a la fecha del presupuesto. Un pedido hecho a partir del presupuesto toma ese día, salvo que ya haya pasado.
@@ -2072,6 +2074,8 @@ Quiere leer una cifra sin dudar de lo que incluye.
 **Público:** Miembro
 
 Pertenece a varios espacios y quiere ver todas sus facturas, pagos y recordatorios en un solo lugar.
+
+<p><img src="images/user-money-finances.es.jpg" width="280"></p>
 
 **Pasos**
 

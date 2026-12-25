@@ -375,6 +375,8 @@ One calendar holds the dates of every business you are connected to: your bookin
 
 [Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-calendar) · Sam books a desk at 09:00 and teaches yoga at 18:00. Compare Sam’s calendar with the reservation North Desk sees.
 
+<p><img src="images/user-me-calendar.en.jpg" width="280"></p>
+
 **Steps**
 
 1. In Me, open [Calendar](app:/me/calendar).
@@ -394,6 +396,8 @@ A class you lead shows once, as **Class you teach** or **Class you organise**. I
 **Classes.** In Me › **Discover**, **Classes** shows the classes you may book, one week at a time, as a **List** or as a **Calendar**. **Filters** narrows them to a class, a practitioner or a level, when there is a choice. **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to my calendar** saves the class as a calendar file. Tap a class to read everything about it and to save it again. **Cancel booking** first says which class, in which business and when.
 
 **Your classes in your list.** In [My data](app:/me/data?view=reservations) › **Reservations**, your classes stand under your place bookings, in **Classes**. **Upcoming**, **Past** and **Cancelled**, the period and the business narrow both. Each class shows its day and hours in its business's time zone, who gives it, where, and where you stand: booked (with until when cancelling is free), your number on the waiting list, a place held for you until a time, **Attended** or **Missed**. Tap a class to read it and to use **Cancel booking** or **Give up**; **Take the place** stands at the class itself. Each acts in the business the class was read from, after saying which class, in which business and when; **Keep my place** changes nothing. If the business refuses, the class says why with **Try again**; if the answer did not arrive, **Send again** sends the same request, never a second booking. A business whose classes could not be read says so with **Try again**. With a screen reader, each button names its class, day, time and business.
+
+<p><img src="images/user-me-reservations.en.jpg" width="280"></p>
 
 **Good to know**
 

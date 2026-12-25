@@ -71,18 +71,17 @@
      "wait": 1500
     }
    ],
-   "clip": [
-    0,
-    120,
-    390,
-    85
-   ]
+   "full": false,
+   "cut": {
+    "from": "@profilePhotoSet",
+    "below": "@profilePhotoSet",
+    "pad": 6
+   }
   },
   {
    "id": "user-profile-settings-photo-sheet",
    "persona": "member",
    "view": "phone",
-   "full": false,
    "shows": "the photo chooser",
    "steps": [
     {
@@ -95,13 +94,17 @@
      "hash": "#/me/account"
     },
     {
-     "click": "@profilePhotoTitle"
+     "wait": 1500
+    },
+    {
+     "click": "@profilePhotoSet"
     },
     {
      "wait": 1500
     }
    ],
-   "fresh": true
+   "fresh": true,
+   "full": false
   },
   {
    "id": "user-profile-settings-whatsapp",
@@ -131,7 +134,6 @@
    "id": "user-profile-settings-language",
    "persona": "member",
    "view": "phone",
-   "full": false,
    "shows": "the language chooser",
    "steps": [
     {
@@ -144,19 +146,25 @@
      "hash": "#/me/account"
     },
     {
+     "wait": 1500
+    },
+    {
+     "show": "@languageTitle"
+    },
+    {
      "click": "@languageTitle"
     },
     {
      "wait": 1500
     }
    ],
-   "fresh": true
+   "fresh": true,
+   "full": false
   },
   {
    "id": "user-profile-settings-theme",
    "persona": "member",
    "view": "phone",
-   "full": false,
    "shows": "the theme chooser",
    "steps": [
     {
@@ -169,13 +177,20 @@
      "hash": "#/me/account"
     },
     {
+     "wait": 1500
+    },
+    {
+     "show": "@themeTitle"
+    },
+    {
      "click": "@themeTitle"
     },
     {
      "wait": 1500
     }
    ],
-   "fresh": true
+   "fresh": true,
+   "full": false
   },
   {
    "id": "user-profile-settings-personal-info",
@@ -371,14 +386,17 @@
     },
     {
      "wait": 1500
+    },
+    {
+     "show": "@helpHintRestoreTitle"
     }
    ],
-   "clip": [
-    0,
-    668,
-    390,
-    62
-   ]
+   "full": false,
+   "cut": {
+    "from": "@helpHintRestoreTitle",
+    "below": "@helpHintRestoreTitle",
+    "pad": 6
+   }
   },
   {
    "id": "user-profile-settings-regional-formats",
@@ -399,12 +417,12 @@
      "wait": 1500
     }
    ],
-   "clip": [
-    0,
-    135,
-    390,
-    175
-   ]
+   "cut": {
+    "from": "@regionalFormatLocale",
+    "below": "@regionalFormatLocale",
+    "pad": 70,
+    "padBelow": 6
+   }
   },
   {
    "id": "user-profile-settings-clock",
@@ -425,12 +443,12 @@
      "wait": 1500
     }
    ],
-   "clip": [
-    0,
-    310,
-    390,
-    100
-   ]
+   "cut": {
+    "from": "@regionalClock",
+    "to": "@regionalDeviceZone",
+    "pad": 4,
+    "padTo": 66
+   }
   },
   {
    "id": "user-profile-settings-device-zone",
@@ -451,12 +469,11 @@
      "wait": 1500
     }
    ],
-   "clip": [
-    0,
-    415,
-    390,
-    140
-   ]
+   "cut": {
+    "from": "@regionalDeviceZone",
+    "below": "@regionalDeviceZone",
+    "pad": 62
+   }
   },
   {
    "id": "user-profile-settings-front-camera",
@@ -577,12 +594,11 @@
      "wait": 1500
     }
    ],
-   "clip": [
-    0,
-    262,
-    390,
-    108
-   ]
+   "cut": {
+    "from": "@privacyExport",
+    "below": "@privacyExport",
+    "pad": 6
+   }
   },
   {
    "id": "user-privacy-erase",
@@ -603,12 +619,11 @@
      "wait": 1500
     }
    ],
-   "clip": [
-    0,
-    368,
-    390,
-    135
-   ]
+   "cut": {
+    "from": "@privacyErase",
+    "below": "@privacyErase",
+    "pad": 6
+   }
   },
   {
    "id": "user-privacy-requests",
@@ -657,12 +672,11 @@
      "wait": 1500
     }
    ],
-   "clip": [
-    0,
-    612,
-    390,
-    135
-   ]
+   "cut": {
+    "from": "@privacyPushOnDevice",
+    "below": "@privacyPushOnDevice",
+    "pad": 6
+   }
   },
   {
    "id": "user-privacy-consent",
@@ -707,16 +721,29 @@
     },
     {
      "wait": 1500
+    },
+    {
+     "viewport": [
+      390,
+      1500
+     ]
+    },
+    {
+     "show": "@visibilityIdentity"
     }
    ],
+   "clip": false,
+   "fresh": true,
+   "full": false,
    "parts": [
     {
      "id": "card",
-     "from": "@visibilityTitle",
-     "to": "@blockedPeopleTitle"
+     "from": "@visibilityIdentity",
+     "to": "@publicProfileTitle",
+     "pad": 94,
+     "padTo": 6
     }
-   ],
-   "clip": false
+   ]
   },
   {
    "id": "user-privacy-public-profile",
@@ -735,14 +762,18 @@
     },
     {
      "wait": 1500
+    },
+    {
+     "show": "@publicProfileTitle"
     }
    ],
-   "clip": [
-    0,
-    1665,
-    390,
-    92
-   ]
+   "fresh": true,
+   "full": false,
+   "cut": {
+    "from": "@publicProfileTitle",
+    "below": "@publicProfileTitle",
+    "pad": 6
+   }
   },
   {
    "id": "user-backend-server",

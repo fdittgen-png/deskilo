@@ -1354,6 +1354,8 @@ Choose **New quote**, pick the customer, set the dates and add the lines. **Save
 
 **The lines are a table.** On a computer or a tablet each line is one row: **Description**, **Quantity**, **Unit**, **Unit price**, **VAT rate** and **Total**; **Wanted by** is a column only while the lines have days of their own. On a phone each line is a card. A line you have not begun offers its item and its service at once. What else a line can have (its item, service and variant, where the goods go, **The price includes tax**, how many units the price is for, where the price comes from) opens under it with the button **More about this line**; a mark on the button says that something is set there, and a line that lacks one of these opens by itself. A unit price that has the VAT in it says **incl. VAT** under it. Tab goes through a row as you read it, and Enter in the unit price of the last line, or in its number, begins the next line. An order and an invoice without a month are written the same way.
 
+<p><img src="images/user-money-quotes.en.jpg" width="560"></p>
+
 **A draft may wait unfinished.** **Save draft** also keeps a quote whose lines still lack a text, an item, a variant, a quantity, a price or a unit. Nothing is filled in for you: a price you leave out stays empty, it is not 0, and an item whose variants have prices of their own has no price until you choose the variant. In place of the total the quote then reads **Total once every line has a price**. The page names the first line with something missing and says what to do there; **Go to the field** takes you to it. **Send** sends nothing while a part is missing, neither in the editor nor on the quote's own page, where **Go to the field** opens the editor at that field.
 
 When the customer wants the goods by a certain day, set **Wanted by**. That day then holds for every line: each line shows it, locked, until you clear it and give the lines days of their own. It cannot be before the quote's date. An order made from the quote takes the day over, unless it is already past.
@@ -2072,6 +2074,8 @@ You want to read a figure without second-guessing what it includes.
 **Audience:** Member
 
 You belong to several spaces and want all your invoices, payments and reminders in one place.
+
+<p><img src="images/user-money-finances.en.jpg" width="280"></p>
 
 **Steps**
 

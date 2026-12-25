@@ -321,6 +321,131 @@
    ]
   },
   {
+   "id": "user-money-quotes",
+   "persona": "owner",
+   "fresh": true,
+   "view": "desktop",
+   "shows": "the quote editor on a laptop: four lines, each on one row",
+   "full": false,
+   "steps": [
+    {
+     "hash": "#/money/quotes",
+     "wait": 5000
+    },
+    {
+     "click": "QUO-2026-0002"
+    },
+    {
+     "click": "@quoteEditDraft",
+     "wait": 3500
+    },
+    {
+     "viewport": [
+      1280,
+      1000
+     ]
+    },
+    {
+     "show": "@standaloneInvoiceAddLine"
+    },
+    {
+     "click": "@standaloneInvoiceAddLine"
+    },
+    {
+     "fill": [
+      "@standaloneInvoiceLineDescription",
+      "@reserveMeetingRoom"
+     ],
+     "nth": 1
+    },
+    {
+     "fill": [
+      "@standaloneInvoiceLineQuantity",
+      "1"
+     ],
+     "nth": 1
+    },
+    {
+     "fill": [
+      "@standaloneInvoiceLinePrice",
+      "120"
+     ],
+     "nth": 1
+    },
+    {
+     "show": "@standaloneInvoiceAddLine"
+    },
+    {
+     "click": "@standaloneInvoiceAddLine"
+    },
+    {
+     "fill": [
+      "@standaloneInvoiceLineDescription",
+      "@exportColumnNameChair"
+     ],
+     "nth": 2
+    },
+    {
+     "fill": [
+      "@standaloneInvoiceLineQuantity",
+      "12"
+     ],
+     "nth": 2
+    },
+    {
+     "fill": [
+      "@standaloneInvoiceLinePrice",
+      "4"
+     ],
+     "nth": 2
+    },
+    {
+     "show": "@standaloneInvoiceAddLine"
+    },
+    {
+     "click": "@standaloneInvoiceAddLine"
+    },
+    {
+     "fill": [
+      "@standaloneInvoiceLineDescription",
+      "@discoveryFacetAmenityPrinter"
+     ],
+     "nth": 3
+    },
+    {
+     "fill": [
+      "@standaloneInvoiceLineQuantity",
+      "1"
+     ],
+     "nth": 3
+    },
+    {
+     "fill": [
+      "@standaloneInvoiceLinePrice",
+      "30"
+     ],
+     "nth": 3
+    },
+    {
+     "scroll": -3000
+    }
+   ]
+  },
+  {
+   "id": "user-money-finances",
+   "persona": "owner",
+   "fresh": true,
+   "view": "phone",
+   "shows": "My finances: what is outstanding in every business, what is overdue first",
+   "full": false,
+   "steps": [
+    {
+     "hash": "#/me/data?view=finances",
+     "wait": 5000
+    }
+   ]
+  },
+  {
    "id": "user-money-invoicing",
    "persona": "owner",
    "view": "phone",
