@@ -2,6 +2,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart'
     show CommercialOutputBlocked;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../backend/sent_requests.dart';
@@ -11,6 +12,7 @@ import '../failure/app_failure.dart';
 import '../failure/problem_report.dart';
 import '../l10n/context_l10n.dart';
 import '../observe/task_observer.dart';
+import '../privacy/recording_providers.dart';
 import '../realtime/saved_to.dart';
 import '../ui/app_snack.dart';
 import '../validation/pending_validation.dart';
@@ -109,13 +111,25 @@ Future<bool> runGuarded(
         serverAnswerText(l10n, e) ??
             (isTransientNetworkFailure(e)
                 ? l10n.errorOffline
-                : knownRefusalText(l10n, e) ?? errorText),
+                : knownRefusalText(l10n, e, filming: _filmed(context)) ?? errorText),
         // a lost connection may read like a refusal: nothing was refused, so there is no way out to offer
         wayOut: isTransientNetworkFailure(e) ? null : refusalLinkOf(l10n, e),
       );
     }
     return false;
   }
+}
+
+/// Whether the page of [context] is filmed; a page without a scope, as a test shows one alone, is not.
+bool _filmed(BuildContext context) {
+  final ProviderContainer scope;
+  try {
+    scope = ProviderScope.containerOf(context, listen: false);
+  } on StateError catch (e, st) {
+    TraceLogger.instance.log(TraceLevel.debug, 'ui', 'guarded: no scope for the page', error: e, stackTrace: st);
+    return false;
+  }
+  return scope.read(recordingPrivacyProvider);
 }
 
 /// #5136 -- the sentence [runGuarded] shows for [error], for a place that says

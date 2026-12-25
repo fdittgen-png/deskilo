@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -143,7 +144,7 @@ class _PurchaseTaxSheetState extends ConsumerState<PurchaseTaxSheet> {
   String _refusal(AppLocalizations l10n, PurchaseTaxRefused e) => switch (e.why) {
     PurchaseTaxRefusal.noRight => l10n.purchaseTaxNoRight,
     PurchaseTaxRefusal.notApproved => l10n.purchaseTaxNotApproved,
-    PurchaseTaxRefusal.ownBill => ownDecisionRefusedText(l10n, e.waits),
+    PurchaseTaxRefusal.ownBill => ownDecisionRefusedText(l10n, e.waits, filming: ref.read(recordingPrivacyProvider)),
     PurchaseTaxRefusal.requestReused => l10n.purchaseTaxAlreadySent,
     PurchaseTaxRefusal.field when e.isAboutDate => l10n.purchaseTaxDateNeeded,
     PurchaseTaxRefusal.field || PurchaseTaxRefusal.badPeriod => l10n.purchaseTaxFieldRefused,
