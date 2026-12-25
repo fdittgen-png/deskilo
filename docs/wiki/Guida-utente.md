@@ -8788,7 +8788,7 @@ Fattura un mese a un membro.
 
 Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto rende e quanto costa.
 
-<!-- image: user-invoicing-project-desk -->
+<p><img src="images/user-invoicing-project-desk.it.b74cb7135.jpg" width="560"></p>
 
 **Passaggi**
 
@@ -8800,7 +8800,7 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 
 - **La pagina di un progetto ha tre schede.** **Panoramica**: a che punto è il progetto. **Lavoro**: tutto ciò che è stato registrato, con i pulsanti per aggiungere. **Team**: il cliente, chi guida il progetto e i partner. Su uno schermo ampio la pagina si apre accanto all'elenco.
 
-<!-- image: user-invoicing-project-overview -->
+<p><img src="images/user-invoicing-project-overview.it.b74cb7135.jpg" width="280"></p>
 
 - **Che cosa dicono le cinque cifre.** **Tempo**: lavorato fino a oggi, sulle **Ore previste**. **Budget**: pronto da fatturare, in una bozza o fatturato, sul **Budget IVA esclusa**. **Da fatturare**: ciò che può fatturare ora. **Non pagato**: fatturato e non pagato, con IVA; tutte le altre sono senza. **Margine**: le vendite meno i costi.
 - Costo e margine sono visibili solo a chi ha il permesso **Registrare le fatture dei fornitori**. Se un costo è stato inserito con l'IVA, al posto del margine c'è **Non noto**.
@@ -8814,7 +8814,7 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 - L'**Inizio** è oggi finché non lo si cambia. Indicare la **Fine** o una **Durata** in giorni, settimane o mesi: vale l'ultima inserita e calcola l'altra. Un nuovo inizio lascia la fine dov'è.
 - **Altro**, nel modulo, contiene la categoria, il **Responsabile** (un membro attivo, quando sono più di uno) e, con il permesso **Registrare le fatture dei fornitori**, il **Budget dei costi**. Se l'azienda applica l'IVA, ci sono altri due campi: il **Tipo di prestazione**, che determina l'IVA di quale Paese si applica ai clienti all'estero, e l'**Aliquota IVA** delle bozze di fattura.
 
-<!-- image: user-invoicing-project-more -->
+<p><img src="images/user-invoicing-project-more.it.b74cb7135.jpg" width="280"></p>
 
 - **Nuova categoria**, sotto **Altro**, crea una categoria, per chi può modificare le impostazioni dell'azienda. Per aggiungerne o rinominarne una più tardi, aprire **Impostazioni**, poi **Dati anagrafici**, poi **Categorie di servizi**. Un progetto precedente conserva le sue parole finché non si sceglie una categoria.
 - Per modificare un progetto, toccare **Modificare il progetto** nella panoramica. Se la modifica viene rifiutata, per esempio perché un nuovo periodo lascerebbe fuori lavoro registrato, il modulo dice perché e conserva quanto inserito.

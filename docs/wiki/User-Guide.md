@@ -8788,7 +8788,7 @@ You invoice a member for a month.
 
 You make a project for a customer, record the work done on it, and see what it sells for and what it costs.
 
-<!-- image: user-invoicing-project-desk -->
+<p><img src="images/user-invoicing-project-desk.en.b74cb7135.jpg" width="560"></p>
 
 **Steps**
 
@@ -8800,7 +8800,7 @@ You make a project for a customer, record the work done on it, and see what it s
 
 - **The page of a project has three tabs.** **Overview**: where the project stands. **Work**: everything recorded, with the buttons to add. **Team**: the customer, who leads the project and the partners. On a wide screen the page opens beside the list.
 
-<!-- image: user-invoicing-project-overview -->
+<p><img src="images/user-invoicing-project-overview.en.b74cb7135.jpg" width="280"></p>
 
 - **What the five figures mean.** **Time**: worked up to today, of the **Planned hours**. **Budget**: ready to invoice, on a draft or invoiced, of the **Budget before VAT**. **To invoice**: what can be invoiced now. **Unpaid**: invoiced and not paid, with VAT; all others are without. **Margin**: the sales less the costs.
 - Cost and margin are seen only with the right **Capture supplier bills**. When a cost was typed with VAT, **Not known** stands instead of the margin.
@@ -8814,7 +8814,7 @@ You make a project for a customer, record the work done on it, and see what it s
 - **Start** is today until you change it. Give the **End** or a **Duration** in days, weeks or months: the one you typed last counts and works out the other. A new start leaves the end where it is.
 - **More** in the form holds the category, the **Lead** (an active member, once there are several) and, with the right **Capture supplier bills**, the **Cost budget**. When the business charges VAT, two more stand there: the **Kind of service**, which decides which country's VAT applies for customers abroad, and the **VAT rate** of the invoice drafts.
 
-<!-- image: user-invoicing-project-more -->
+<p><img src="images/user-invoicing-project-more.en.b74cb7135.jpg" width="280"></p>
 
 - **New category** under **More** makes one, for whoever may change the settings of the business. To add or rename one later, open **Settings**, then **Master data**, then **Service categories**. A project from before keeps its own words until you pick a category.
 - To change a project, tap **Edit project** on the overview. If the change is refused, for example because a new period would leave recorded work outside it, the form says why and keeps what you typed.

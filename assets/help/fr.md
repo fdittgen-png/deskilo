@@ -8356,7 +8356,7 @@ Vous facturez un membre pour un mois.
 
 Vous créez un projet pour un client, vous saisissez le travail effectué et vous voyez ce qu'il rapporte et ce qu'il coûte.
 
-<!-- image: user-invoicing-project-desk -->
+![](assets/help/images/user-invoicing-project-desk.fr.b74cb7135.jpg)
 
 **Étapes**
 
@@ -8368,7 +8368,7 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 
 - **La page d'un projet a trois onglets.** **Aperçu** : où en est le projet. **Travail** : tout ce qui a été saisi, avec les boutons pour en ajouter. **Équipe** : le client, qui dirige le projet et les partenaires. Sur un grand écran, la page s'ouvre à côté de la liste.
 
-<!-- image: user-invoicing-project-overview -->
+![](assets/help/images/user-invoicing-project-overview.fr.b74cb7135.jpg)
 
 - **Ce que disent les cinq chiffres.** **Temps** : travaillé jusqu'à aujourd'hui, sur les **Heures prévues**. **Budget** : prêt à facturer, sur un brouillon ou facturé, sur le **Budget HT**. **À facturer** : ce que vous pouvez facturer maintenant. **Non réglé** : facturé et non payé, TVA comprise ; tous les autres sont hors TVA. **Marge** : les ventes moins les coûts.
 - Le coût et la marge ne sont visibles qu'avec le droit **Saisir les factures fournisseur**. Quand un coût a été saisi avec la TVA, **Inconnu** remplace la marge.
@@ -8382,7 +8382,7 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 - Le **Début** est aujourd'hui tant que vous ne le changez pas. Indiquez la **Fin** ou une **Durée** en jours, semaines ou mois : la dernière saisie compte et calcule l'autre. Un nouveau début laisse la fin où elle est.
 - **Plus**, dans le formulaire, contient la catégorie, le **Responsable** (un membre actif, dès qu'il y en a plusieurs) et, avec le droit **Saisir les factures fournisseur**, le **Budget de coûts**. Quand l'entreprise facture la TVA, deux champs s'y ajoutent : le **Type de prestation**, qui détermine la TVA de quel pays s'applique aux clients à l'étranger, et le **Taux de TVA** des brouillons de facture.
 
-<!-- image: user-invoicing-project-more -->
+![](assets/help/images/user-invoicing-project-more.fr.b74cb7135.jpg)
 
 - **Nouvelle catégorie**, sous **Plus**, crée une catégorie, pour qui peut modifier les paramètres de l'entreprise. Pour en ajouter ou en renommer une plus tard, ouvrez **Paramètres**, puis **Données de base**, puis **Catégories de services**. Un projet plus ancien garde ses propres mots jusqu'à ce que vous choisissiez une catégorie.
 - Pour modifier un projet, touchez **Modifier le projet** dans l'aperçu. Si la modification est refusée, par exemple parce qu'une nouvelle période laisserait du travail enregistré en dehors, le formulaire dit pourquoi et garde votre saisie.

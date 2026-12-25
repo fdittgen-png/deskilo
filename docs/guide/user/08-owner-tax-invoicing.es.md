@@ -1116,7 +1116,7 @@ Factura un mes a un miembro.
 
 Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que aporta y lo que cuesta.
 
-<!-- image: user-invoicing-project-desk -->
+<p><img src="images/user-invoicing-project-desk.es.jpg" width="560"></p>
 
 **Pasos**
 
@@ -1128,7 +1128,7 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 - **La página de un proyecto tiene tres pestañas.** **Resumen**: cómo va el proyecto. **Trabajo**: todo lo registrado, con los botones para añadir. **Equipo**: el cliente, quién dirige el proyecto y quién colabora en él. En una pantalla ancha, la página se abre junto a la lista.
 
-<!-- image: user-invoicing-project-overview -->
+<p><img src="images/user-invoicing-project-overview.es.jpg" width="280"></p>
 
 - **Qué significan las cinco cifras.** **Tiempo**: lo trabajado hasta hoy, de las **Horas previstas**. **Presupuesto**: listo para facturar, en un borrador o facturado, del **Presupuesto sin IVA**. **Por facturar**: lo que puede facturar ahora. **Sin pagar**: facturado y no pagado, con IVA; todas las demás van sin IVA. **Margen**: las ventas menos los costes.
 - El coste y el margen solo los ve quien tiene el permiso **Registrar facturas de proveedor**. Si un coste se escribió con IVA, en lugar del margen pone **Desconocido**.
@@ -1142,7 +1142,7 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 - El **Inicio** es hoy hasta que lo cambie. Indique el **Fin** o una **Duración** en días, semanas o meses: cuenta lo último que escribió y calcula lo otro. Un nuevo inicio deja el fin donde está.
 - **Más**, en el formulario, contiene la categoría, el **Responsable** (un miembro activo, cuando hay varios) y, con el permiso **Registrar facturas de proveedor**, el **Presupuesto de costes**. Si la empresa cobra IVA, hay dos campos más: el **Tipo de servicio**, que determina el IVA de qué país se aplica a los clientes en el extranjero, y el **Tipo de IVA** de los borradores de factura.
 
-<!-- image: user-invoicing-project-more -->
+<p><img src="images/user-invoicing-project-more.es.jpg" width="280"></p>
 
 - **Nueva categoría**, en **Más**, crea una categoría, para quien puede cambiar los ajustes de la empresa. Para añadir o renombrar una más tarde, abra **Ajustes**, luego **Datos maestros**, luego **Categorías de servicios**. Un proyecto anterior conserva sus propias palabras hasta que elija una categoría.
 - Para cambiar un proyecto, toque **Editar proyecto** en el resumen. Si el cambio se rechaza, por ejemplo porque un nuevo periodo dejaría trabajo registrado fuera, el formulario dice por qué y conserva lo que escribió.
