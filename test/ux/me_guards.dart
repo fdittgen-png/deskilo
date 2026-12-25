@@ -105,6 +105,9 @@ Iterable<Element> _visibleFilled(WidgetTester tester) => find
     .evaluate()
     .where((e) => _isFilled(tester, e));
 
+/// Whether [screen] is about my data or my account; the others are Today, the calendar, the places, the messages and Discover.
+bool isMineOrAccount(MeScreen screen) => ['data', 'account', 'formats'].any(screen.id.startsWith);
+
 /// Walks [screens] in every state through the rules above, a test for each state.
 void guardMeScreens(List<MeScreen> screens) {
   // every state starts the whole app twenty times: none of them waits for an answer of the device that never comes

@@ -282,9 +282,9 @@ MeScreen _old(String name, String route) =>
     MeScreen(id: 'old Me · $name', route: route, sources: const [], states: const {'populated': _oldMe}, inShell: false);
 
 /// Every row below, for the pictures.
-final List<MeScreen> meReachedScreens = [...meReachedPlaces, ...meReachedAccount, ...meOldScreens];
+final List<MeScreen> meReachedScreens = [...meReachedPlaces, ...meReachedCalendar, ...meReachedAccount, ...meOldScreens];
 
-/// The states of Today, My places and the calendar, one row for each page they stand on.
+/// The states of Today and My places, one row for each page they stand on.
 final List<MeScreen> meReachedPlaces = [
   const MeScreen(id: 'home · first visit', route: '/me', sources: [], states: {'no place yet': _firstVisit}),
   const MeScreen(
@@ -304,18 +304,6 @@ final List<MeScreen> meReachedPlaces = [
     },
   ),
   MeScreen(
-    id: 'calendar · elsewhere',
-    route: '/me/calendar',
-    sources: const [],
-    states: {
-      'no address': () => _feed(const []),
-      'an address': () => _feed(const [_make]),
-      'every date in full': () => _feed(const [_make], thenWords: 'Every date in full'),
-      'a new address': () => _feed(const [_make, 'me-calendar-feed-rotate']),
-      'remove it': () => _feed(const [_make, 'me-calendar-feed-revoke']),
-    },
-  ),
-  MeScreen(
     id: 'spaces · owners',
     route: '/me/spaces/manage',
     sources: const [],
@@ -325,6 +313,22 @@ final List<MeScreen> meReachedPlaces = [
         WorkspaceOwner(memberId: 'o-2', name: 'Praxedis Wintergarten-Oberhausen', email: 'p.wintergarten@example.org'),
       ]),
       'none': () => _owners(const []),
+    },
+  ),
+];
+
+/// The states of the calendar.
+final List<MeScreen> meReachedCalendar = [
+  MeScreen(
+    id: 'calendar · elsewhere',
+    route: '/me/calendar',
+    sources: const [],
+    states: {
+      'no address': () => _feed(const []),
+      'an address': () => _feed(const [_make]),
+      'every date in full': () => _feed(const [_make], thenWords: 'Every date in full'),
+      'a new address': () => _feed(const [_make, 'me-calendar-feed-rotate']),
+      'remove it': () => _feed(const [_make, 'me-calendar-feed-revoke']),
     },
   ),
 ];
