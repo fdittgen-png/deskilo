@@ -7,10 +7,10 @@ import 'package:flutter/material.dart';
 import '../../../core/calendar/calendar_item.dart' show CalendarGroup;
 import '../../../core/calendar/class_role.dart';
 import '../../../core/i18n/app_format.dart';
+import '../../../core/i18n/site_time_text.dart';
 import '../../../core/ui/calendar/calendar_group_style.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/me_calendar.dart';
-import '../domain/me_calendar_zone.dart';
 
 /// What the calendar is narrowed to beside a business: the three groups a business's calendar has, and the projects.
 enum MeCalendarFilter {
@@ -122,11 +122,7 @@ List<MeCalendarItem> meCalendarShown(
 /// when that business keeps the person's clock, and for an all-day item, which is no hour.
 String? meCalendarSiteTimeText(AppLocalizations l10n, AppFormat format, MeCalendarItem item, Map<String, String> zones) {
   if (item.allDay) return null;
-  final site = meSiteTime(item.at, item.until, zones[item.businessId]);
-  if (site == null) return null;
-  final until = site.until;
-  final times = until == null ? format.time(site.from) : '${format.time(site.from)} – ${format.time(until)}';
-  return l10n.meCalendarSiteTime(times, site.place);
+  return siteTimeText(l10n, format, item.at, item.until, zones[item.businessId]);
 }
 
 /// The number and the amount of a document the person received; null for any other date.

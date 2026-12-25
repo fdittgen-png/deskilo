@@ -78,6 +78,9 @@ class BusinessClassDesk implements ClassDesk {
   String? otherClockOf(BuildContext context, WidgetRef ref, ClassOffer offer) => null;
 
   @override
+  String? siteTimeOf(BuildContext context, WidgetRef ref, ClassOffer offer) => null;
+
+  @override
   String nothing(BuildContext context, WidgetRef ref) =>
       switch (ref.watch(sessionWeeksAheadProvider(owner.workspaceId)).settled) {
         final weeks? => context.l10n.sessionBookingNone(weeks),
