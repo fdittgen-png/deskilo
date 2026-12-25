@@ -70,6 +70,7 @@ Future<void> openInboxEntry(
         title: entry.title,
         subtitle: contextSubtitle(l10n, entry, servers),
         source: entry.source,
+        business: entry.workspaceId,
         peer: peer,
       ),
     );

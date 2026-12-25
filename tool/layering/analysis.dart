@@ -146,10 +146,11 @@ bool isGenerated(String path) =>
     path.endsWith('.freezed.dart') ||
     path.contains('lib/l10n/');
 
-/// Hand-written Dart files under [root].
+/// Hand-written Dart files under [root], their paths with `/` on every system.
 Iterable<File> handWrittenDartFiles(String root) => Directory(root)
     .listSync(recursive: true)
     .whereType<File>()
+    .map((f) => File(f.path.replaceAll(r'\', '/')))
     .where((f) => f.path.endsWith('.dart'))
     .where((f) => !isGenerated(f.path));
 

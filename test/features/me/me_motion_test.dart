@@ -3,8 +3,8 @@
 // #4921 S9 -- Me's motion (ME_DESIGN_LANGUAGE.md §5.5): every token's duration is 0 under reduced motion, and a
 // stream's first appearance staggers its first six items 30 ms apart, the seventh and later at once, and nothing under
 // reduced motion. That no Me presentation file writes a duration of its own is me_tokens_test's.
-import 'package:deskilo/features/me/presentation/kit/me_stagger.dart';
-import 'package:deskilo/features/me/presentation/kit/me_tokens.dart';
+import 'package:deskilo/core/ui/me_kit/me_stagger.dart';
+import 'package:deskilo/core/ui/me_kit/me_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -57,11 +57,8 @@ void main() {
       for (final reduced in [false, true]) {
         final at = await _pump(tester, reduced: reduced);
         for (final (of, token) in [
-          (MeMotion.tapOf, MeMotion.tap),
           (MeMotion.quickOf, MeMotion.quick),
           (MeMotion.standardOf, MeMotion.standard),
-          (MeMotion.emphasisOf, MeMotion.emphasis),
-          (MeMotion.celebrateOf, MeMotion.celebrate),
         ]) {
           expect(of(at), reduced ? Duration.zero : token);
         }

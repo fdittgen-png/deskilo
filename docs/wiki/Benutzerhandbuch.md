@@ -72,8 +72,8 @@ In diesem Kapitel:
 - [Einem Workspace beitreten](#einem-workspace-beitreten)
 - [Arbeitsbereich erstellen](#arbeitsbereich-erstellen)
 - [Einen Workspace finden](#einen-workspace-finden)
-- [Ich: Ihr Zuhause und Ihre Spaces](#ich-ihr-zuhause-und-ihre-spaces)
-- [Ihre Spaces ordnen](#ihre-spaces-ordnen)
+- [Ich: Ihr Tag und Ihre Orte](#ich-ihr-tag-und-ihre-orte)
+- [Ihre Orte ordnen](#ihre-orte-ordnen)
 - [Profile: ein Konto, mehrere Spaces](#profile-ein-konto-mehrere-spaces)
 - [Sich zurechtfinden](#sich-zurechtfinden)
 - [Die Karte „Erste Schritte“ und die Tipps](#die-karte-erste-schritte-und-die-tipps)
@@ -182,7 +182,7 @@ Sie möchten wissen, was Sie von einem Space zum nächsten begleitet und warum d
 - Ein Space auf einem anderen Server braucht ein Konto auf diesem Server. Ihn zu öffnen wechselt den Server und bittet Sie, sich dort anzumelden; Ihr Konto auf dem ersten Server bleibt, wie es ist.
 - Ein Serverwechsel meldet Sie ab, weil Ihr Konto auf dem Server liegt, den Sie verlassen.
 
-**Siehe auch:** [Konto erstellen oder anmelden](#konto-erstellen-oder-anmelden) · [Ich: Ihr Zuhause und Ihre Spaces](#ich-ihr-zuhause-und-ihre-spaces) · [Ihr eigener Server](#ihr-eigener-server)
+**Siehe auch:** [Konto erstellen oder anmelden](#konto-erstellen-oder-anmelden) · [Ich: Ihr Tag und Ihre Orte](#ich-ihr-tag-und-ihre-orte) · [Ihr eigener Server](#ihr-eigener-server)
 
 <!-- anchor: user.start.forgot-password -->
 ### Vergessenes Passwort zurücksetzen
@@ -247,7 +247,7 @@ Sie haben eine Workspace-ID, einen QR-Code oder eine Einladungsnachricht erhalte
 
 **Schritte**
 
-1. Melden Sie sich an und tippen Sie auf [Ich](https://fdittgen-png.github.io/deskilo/#/me) auf **Mit Code beitreten**. Vom Anmeldebildschirm bringt Sie **Mit Einladung beitreten** dorthin, sobald Sie ein Konto haben.
+1. Melden Sie sich an, öffnen Sie [Meine Orte](https://fdittgen-png.github.io/deskilo/#/me/spaces) und wählen Sie **Mit Code beitreten**. Mit einem neuen Konto finden Sie auf der ersten Seite **Ich habe einen Einladungscode**. Vom Anmeldebildschirm bringt Sie **Mit Einladung beitreten** dorthin, sobald Sie ein Konto haben.
 2. Lassen Sie auf **Willkommen bei DesKilo** die Auswahl **Workspace beitreten** stehen.
 3. Tragen Sie die Workspace-ID bei **Einladungscode** ein oder fügen Sie die ganze Einladungsnachricht ein: Die ID wird automatisch gefunden. **Einfügen** liest sie aus der Zwischenablage, und **QR-Code scannen** öffnet die Kamera für einen gedruckten Code.
 4. Tippen Sie auf **Einladung prüfen**. Die Karte **Vor dem Beitritt prüfen** nennt den Workspace, seinen Server, die angebotene Rolle und ob ein Administrator zustimmen muss.
@@ -261,7 +261,7 @@ Sie haben eine Workspace-ID, einen QR-Code oder eine Einladungsnachricht erhalte
 - Im Browser kann die Kamera nicht scannen: Tippen Sie die ID ein oder fügen Sie die Nachricht ein.
 - Nennt die Karte einen anderen Server, schaltet **Diesen Server verwenden** dieses Gerät darauf um.
 
-**Siehe auch:** [Die Workspace-ID](#die-workspace-id) · [Ich: Ihr Zuhause und Ihre Spaces](#ich-ihr-zuhause-und-ihre-spaces)
+**Siehe auch:** [Die Workspace-ID](#die-workspace-id) · [Ich: Ihr Tag und Ihre Orte](#ich-ihr-tag-und-ihre-orte)
 
 <!-- anchor: user.start.create -->
 ### Arbeitsbereich erstellen
@@ -274,7 +274,7 @@ Sie führen ein kleines Unternehmen oder leiten eine Gemeinschaft und möchten e
 
 **Schritte**
 
-1. Öffnen Sie [Arbeitsbereich erstellen](https://fdittgen-png.github.io/deskilo/#/onboarding) über **Betrieb gründen** auf [Ich](https://fdittgen-png.github.io/deskilo/#/me).
+1. Öffnen Sie [Arbeitsbereich erstellen](https://fdittgen-png.github.io/deskilo/#/onboarding) oder wählen Sie in [Meine Orte](https://fdittgen-png.github.io/deskilo/#/me/spaces) hinter den drei Punkten **Betrieb gründen**.
 2. Beantworten Sie jeden Bildschirm und tippen Sie auf **Weiter**. Die Teile unten sagen, was jeder fragt; **Zurück** behält Ihre Eingaben.
 3. Lesen Sie auf dem letzten Bildschirm, was erstellt wird, und tippen Sie auf **Arbeitsbereich erstellen**.
 
@@ -347,84 +347,83 @@ Lesen Sie den Namen, den Ort, die Art, Ihre Antwort zur Umsatzsteuer, den Plan u
 
 **Zielgruppe:** Alle
 
-Sie haben keinen Code, möchten aber einen Space in Ihrer Nähe finden. Spaces, die eine Seite veröffentlichen, erscheinen in einem öffentlichen Verzeichnis.
+Sie haben keinen Code, möchten aber einen Ort in Ihrer Nähe finden. Betriebe, die eine Seite veröffentlichen, erscheinen in einem öffentlichen Verzeichnis.
 
 <p><img src="images/user-start-find.de.b13625c10.jpg" width="280"></p>
 
 **Schritte**
 
-1. Tippen Sie auf dem Anmeldebildschirm auf **Arbeitsplatz finden** oder öffnen Sie auf [Ich](https://fdittgen-png.github.io/deskilo/#/me) **Entdecken**.
-2. Tragen Sie einen Namen oder einen Ort bei **Workspaces suchen** ein.
-3. Wechseln Sie mit der Schaltfläche oben zwischen **Karte** und **Liste**.
-4. Wählen Sie auf einer Karte **Ansehen**, um die öffentliche Seite zu lesen. Die angebotenen Aktionen hängen vom Betrieb ab; **Beitritt anfragen** beantragt eine Mitgliedschaft und **Eintreten** öffnet einen Betrieb, dem Sie bereits angehören.
+1. Tippen Sie auf dem Anmeldebildschirm auf **Ort finden** oder öffnen Sie in Ich [Entdecken](https://fdittgen-png.github.io/deskilo/#/me/discover).
+2. Geben Sie oben im Suchfeld eine Stadt, eine Leistung oder einen Namen ein.
+3. Wählen Sie in der Zeile darunter eine Art von Betrieb oder lassen Sie **Alle Arten** stehen. Am Ende der Zeile darüber zeigt **Gespeichert** nur die Orte, die Sie sich gemerkt haben, und **Filter** grenzt nach Ausstattung und Barrierefreiheit ein.
+4. Wechseln Sie zwischen **Liste** und **Karte**.
+5. Tippen Sie auf einen Ort, um seine öffentliche Seite zu lesen. Auf einem breiten Bildschirm öffnet sie sich neben der Liste. Die angebotenen Aktionen hängen vom Betrieb ab; **Beitritt anfragen** beantragt eine Mitgliedschaft und **Eintreten** öffnet einen Betrieb, dem Sie bereits angehören.
 
-Die Karten zeigen veröffentlichte Ausstattung, Barrierefreiheit und reguläre Zeiten neben Bild, Ort und Betriebsart. Die Seite gliedert dieselben Angaben, den Überblick, weitere Angaben und Kontaktmöglichkeiten. **Nicht veröffentlicht** bedeutet unbekannt: Es bedeutet weder, dass eine Ausstattung fehlt, noch dass der Ort nicht barrierefrei ist. Die Zeiten gelten in der Zeitzone des Betriebs und garantieren keine aktuelle Verfügbarkeit. Scheitert die Aktualisierung, kennzeichnet ein Hinweis die beibehaltenen Angaben; **Erneut versuchen** fragt dieselbe Quelle erneut ab.
+Ein Ort zeigt sein Bild, seine Lage und die Art des Betriebs. Seine Seite gliedert die veröffentlichten Angaben: Überblick, Ausstattung, Barrierefreiheit, reguläre Zeiten, weitere Angaben und Kontaktmöglichkeiten. **Nicht veröffentlicht** bedeutet unbekannt: Es bedeutet weder, dass eine Ausstattung fehlt, noch dass der Ort nicht barrierefrei ist. Die Zeiten gelten in der Zeitzone des Betriebs und garantieren keine aktuelle Verfügbarkeit. Scheitert die Aktualisierung, kennzeichnet ein Hinweis die beibehaltenen Angaben; **Erneut versuchen** fragt dieselbe Quelle erneut ab.
 
-**Filter** grenzt Discover nach dem ein, was Unternehmen veröffentlichen: Ausstattung und Barrierefreiheit, zusammen mit der Art des Unternehmens und den eingegebenen Wörtern. Wählen Sie die Angaben, die Sie brauchen; ein Unternehmen erscheint nur, wenn es alle veröffentlicht. Ein Unternehmen, das zu einer Angabe nichts veröffentlicht, erscheint dafür nicht, denn Unveröffentlichtes ist unbekannt. Kann ein Verzeichnis nicht nach diesen Angaben filtern, sagt ein Hinweis, dass es nicht gefragt wurde: Seine Unternehmen fehlen im Ergebnis, sie sind nicht abwesend. Suche, Filter und Auswahl bleiben erhalten, wenn Sie eine Seite öffnen und zurückgehen oder den Tab wechseln und zurückkehren.
+**Filter** grenzt Entdecken nach dem ein, was Betriebe veröffentlichen: Ausstattung und Barrierefreiheit, zusammen mit der Art des Betriebs und den eingegebenen Wörtern. Wählen Sie die Angaben, die Sie brauchen; ein Betrieb erscheint nur, wenn er alle veröffentlicht. Ein Betrieb, der zu einer Angabe nichts veröffentlicht, erscheint dafür nicht, denn Unveröffentlichtes ist unbekannt. Kann ein Verzeichnis nicht nach diesen Angaben filtern, sagt ein Hinweis, dass es nicht gefragt wurde: Seine Betriebe fehlen im Ergebnis, sie sind nicht abwesend. Suche, Filter und Auswahl bleiben erhalten, wenn Sie eine Seite öffnen und zurückgehen oder auf eine andere Seite von Ich wechseln und zurückkehren.
 
 **Gut zu wissen**
 
-- Nur Spaces, die sichtbar sein wollten, werden aufgelistet. In der Demo zeigt die Karte den Demo-Space und zwei erfundene Nachbarn; ihre Seiten, eine Aufnahmeanfrage und eine Nachricht an ihre Gastgeber bleiben in der Demo.
+- Nur Betriebe, die sichtbar sein wollten, werden aufgelistet. In der Demo zeigt die Karte den Demo-Space und zwei erfundene Nachbarn; ihre Seiten, eine Aufnahmeanfrage und eine Nachricht an ihre Gastgeber bleiben in der Demo.
 - Sie können ohne Konto stöbern; zum Beitreten brauchen Sie eines.
 
 **Siehe auch:** [Einem Workspace beitreten](#einem-workspace-beitreten)
 
 <!-- anchor: user.me.home -->
-### Ich: Ihr Zuhause und Ihre Spaces
+### Ich: Ihr Tag und Ihre Orte
 
 **Zielgruppe:** Alle
 
-Sie möchten einen Ort, der zeigt, wer Sie sind und welchen Spaces Sie angehören. **Ich** gehört Ihnen allein und übernimmt nie die Farben eines Spaces. Unter Ihrem Namen listet **Meine Spaces** jeden Space als eine Karte auf.
+Sie möchten an einer Stelle sehen, was als Nächstes kommt, was auf Sie wartet und was Sie schulden, über alle Betriebe hinweg, denen Sie angehören. **Ich** gehört Ihnen allein. Es übernimmt nie das Aussehen eines Betriebs; jeder Betrieb behält auf allen Seiten von Ich dieselbe Farbe.
 
 <p><img src="images/user-me-home.de.b8fa17aa9.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me). Schulden Sie irgendwo Geld, steht oben eine Karte mit **Zu zahlen**, die Ihre Finanzen öffnet.
-2. Suchen Sie Ihren Space unter **Meine Spaces**. Ein echter Space hat die Schaltfläche **Arbeitsbereich öffnen**; ein Space mit Testzwilling hat zusätzlich **Testbereich**.
-3. Tippen Sie auf die Schaltfläche, um einzutreten. Der Bildschirm füllt sich mit Farbe, Muster und Logo des Spaces, dann öffnet sich der Space.
-4. Tippen Sie unter der Liste auf **Mit Code beitreten** oder **Betrieb gründen**, um einen weiteren hinzuzufügen.
+1. Öffnen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me). Es beginnt mit **Heute**. **Als Nächstes** zeigt die Buchung oder den Kurs, der zuerst kommt, in der Farbe des Betriebs, und darunter die Kurse, für die Sie auf einer Warteliste stehen.
+2. Lesen Sie **Wartet auf Sie**: offene Rechnungen, wartende Anfragen und ungelesene Nachrichten, jeweils mit der Schaltfläche, die sie erledigt. **Geld** rechnet zusammen, was Sie zu zahlen haben, mit einer Summe je Währung; **Meine Finanzen** listet es auf.
+3. Öffnen Sie [Meine Orte](https://fdittgen-png.github.io/deskilo/#/me/spaces), um in einen Betrieb zu gehen. Tippen Sie auf **Öffnen** oder, für die Seite zum Üben, auf **Testbetrieb öffnen**. Der Bildschirm füllt sich mit Farbe, Muster und Logo des Betriebs, dann öffnet sich der Betrieb.
+4. Um einen Ort hinzuzufügen, wählen Sie oben **Mit Code beitreten** oder hinter den drei Punkten **Betrieb gründen**.
 
 <p><img src="images/user-me-home--card.de.b8fa17aa9.jpg" width="280"></p>
 
+**Ich** besteht aus fünf Seiten: **Heute**, **Kalender**, **Meine Orte**, **Nachrichten** und **Entdecken**. Was Sie als Person betrifft, steht hinter Ihrem Bild, unter **Ihr Konto**: **Meine Daten**, **Privatsphäre und Konto** und **Hilfe und Assistent**. Jede Seite ist gleich aufgebaut: oben ihr Name und ihre Schaltflächen, darunter ein oder zwei Zeilen, mit denen Sie eingrenzen, was Sie sehen, dann die Einträge. Tippen Sie auf einen Eintrag, um ihn zu lesen. Auf einem breiten Bildschirm öffnet er sich neben der Seite, auf einem Smartphone über ihr.
+
 **Gut zu wissen**
 
-- Die kleine Uhr auf einer Schaltfläche markiert die Seite, die Sie zuletzt benutzt haben.
-- Die kleine Zahl auf einer Schaltfläche zählt, was dort auf Sie wartet, getrennt für den echten Space und seinen Testzwilling. Halten Sie die Schaltfläche gedrückt, um den ganzen Satz zu lesen.
-- Das Muster am linken Rand der Karte ist die Identität des Spaces. Sind Animationen ausgeschaltet, öffnet sich der Space einfach.
-- Ein Space, der noch **Wartet auf Freigabe**, zeigt das statt Ihrer Rolle.
-- Ein Space auf einem anderen Server zeigt *Auf … öffnen* mit dem Namen dieses Servers; beim Öffnen wechselt die App den Server und bittet Sie, sich dort anzumelden.
-- **Als Nächstes** zeigt auch einen gebuchten Kurs, nicht nur einen Platz. Solange der Betrieb die Erfassung öffnet, erfasst **Einchecken** Sie dort für den Kurs; lehnt er ab (zu früh, oder das Team hat Sie als nicht erschienen vermerkt), nennt die Meldung den Grund.
+- Solange ein Betrieb das Einchecken geöffnet hat, finden Sie **Einchecken** bei der Buchung oder beim Kurs unter **Als Nächstes**. Lehnt der Betrieb ab (zu früh, oder das Team hat Sie als nicht erschienen vermerkt), nennt die Meldung den Grund.
 - Gehören Sie zu mehreren Betrieben, nennt **Wartet auf Sie** auch jeden Betrieb, in dem etwas auf Sie wartet: wie viel zu entscheiden ist und seit wann. **Öffnen** führt zur Liste dieses Betriebs. Ein Testbetrieb ist so benannt und steht zuletzt.
+- Die Zahl bei einem Ort zählt, was dort auf Sie wartet. Ein Ort, an dem Ihre Anfrage noch offen ist, zeigt **Anfrage gesendet · wartet auf eine Antwort** statt Ihrer Rolle.
+- Ein Ort auf einem anderen Server steht unter dem Namen dieses Servers und öffnet sich auf ihm, mit Ihrem dortigen Konto.
 
-**Siehe auch:** [Ihre Spaces ordnen](#ihre-spaces-ordnen) · [Profile: ein Konto, mehrere Spaces](#profile-ein-konto-mehrere-spaces)
+**Siehe auch:** [Ihre Orte ordnen](#ihre-orte-ordnen) · [Profile: ein Konto, mehrere Spaces](#profile-ein-konto-mehrere-spaces)
 
 <!-- anchor: user.me.organise -->
-### Ihre Spaces ordnen
+### Ihre Orte ordnen
 
 **Zielgruppe:** Alle
 
-Sie gehören mehreren Spaces an und möchten Ihre eigene Reihenfolge. Herzen, Gruppen, Sterne und die Reihenfolge gehören Ihnen und bleiben auf diesem Gerät.
+Sie gehören mehreren Betrieben an und möchten Ihre eigene Reihenfolge. Herzen, Gruppen, Sterne und die Reihenfolge gehören Ihnen allein: Kein Betrieb sieht sie.
 
 <p><img src="images/user-me-organise.de.b8fa17aa9.jpg" width="280"></p>
 
 **Schritte**
 
-1. Tippen Sie auf [Ich](https://fdittgen-png.github.io/deskilo/#/me) auf die drei Punkte an der Karte eines Spaces.
-2. Wählen Sie **Zu den Favoriten hinzufügen**: Der Space wandert zu **Favoriten** und zeigt ein Herz.
-3. Wählen Sie **In Gruppe verschieben…**, um ihn in eine andere Gruppe zu legen, oder tippen Sie auf die Ordner-Schaltfläche über der Liste für **Neue Gruppe**.
-4. Tippen Sie auf einen der fünf Sterne, um den Space zu bewerten, oder auf **Keine Bewertung**, um die Bewertung zu entfernen.
-5. Tragen Sie bei **Meine Spaces durchsuchen** etwas ein, um zu filtern, und wählen Sie mit der Sortier-Schaltfläche **Meine Reihenfolge**, **Zuletzt genutzt**, **Am besten bewertet** oder **A–Z**.
+1. Öffnen Sie [Meine Orte](https://fdittgen-png.github.io/deskilo/#/me/spaces) und tippen Sie bei einem Ort auf die drei Punkte.
+2. Wählen Sie **Zu den Favoriten hinzufügen**: Der Ort wandert zu **Favoriten**, ganz oben in der Liste.
+3. Wählen Sie **In Gruppe verschieben…**, um ihn in eine andere Gruppe zu legen. **Neue Gruppe** finden Sie dort ebenfalls, außerdem hinter den drei Punkten oben auf der Seite.
+4. Wählen Sie **Meine Bewertung** und vergeben Sie einen bis fünf Sterne, oder **Keine Bewertung**, um sie zu entfernen.
+5. Tragen Sie bei **Meine Orte durchsuchen** etwas ein, um einen Ort zu finden. Die Sortier-Schaltfläche bietet **Meine Reihenfolge**, **Zuletzt genutzt**, **Am besten bewertet** und **A–Z**; mit **Alle**, **Aktiv**, **Anfragen und Besuche** und **Vergangen** wählen Sie aus, welche Sie sehen.
 
 <p><img src="images/user-me-organise--favourite.de.b8fa17aa9.jpg" width="280"></p>
 
 **Gut zu wissen**
 
-- Solange Sie keine Karte selbst verschoben haben, stehen die zuletzt genutzten Spaces oben. Ihr erstes Verschieben behält die Reihenfolge, die Sie sehen, und macht sie zu **Meine Reihenfolge**.
-- Halten Sie in **Meine Reihenfolge** eine Karte eine Sekunde lang gedrückt, um sie zu ziehen, oder nutzen Sie **Nach oben** und **Nach unten**.
+- Solange Sie keinen Ort selbst verschoben haben, stehen die zuletzt genutzten Orte oben. Ihr erstes Verschieben behält die Reihenfolge, die Sie sehen, und macht sie zu **Meine Reihenfolge**.
+- Halten Sie in **Meine Reihenfolge** einen Ort eine Sekunde lang gedrückt, um ihn zu ziehen, oder nutzen Sie **Nach oben** und **Nach unten** in seinem Menü.
 - Tippen Sie auf den Namen einer Gruppe, um sie einzuklappen. Selbst angelegte Gruppen lassen sich über ihr Menü umbenennen oder löschen; **Favoriten** und **Andere** sind immer da.
-- **Diesen Space verlassen** steht im selben Menü. Sie sind dann kein Mitglied mehr; Buchungen, Rechnungen und Nachrichten bleiben beim Space. Inhaber übergeben den Space zuerst.
-- **Meine Spaces verwalten** ganz unten öffnet die Profilliste.
+- **Diesen Ort verlassen** steht im Menü eines Ortes ganz unten. Sie sind dann kein Mitglied mehr; Buchungen, Rechnungen und Nachrichten bleiben beim Betrieb. Inhaber übergeben den Betrieb zuerst.
 
 **Siehe auch:** [Profile: ein Konto, mehrere Spaces](#profile-ein-konto-mehrere-spaces) · [Meine Daten löschen](#meine-daten-löschen)
 
@@ -433,29 +432,29 @@ Sie gehören mehreren Spaces an und möchten Ihre eigene Reihenfolge. Herzen, Gr
 
 **Zielgruppe:** Alle
 
-Ein Kalender vereint die Termine aller Unternehmen, mit denen Sie verbunden sind: Ihre Buchungen und die Kurse, die Sie besuchen oder geben, Ihre wartenden Anträge und die getroffenen Entscheidungen sowie die Rechnungen und Mahnungen, die ein Unternehmen Ihnen geschickt hat, auch wenn Sie dort kein Mitglied sind. Er ist immer da. Wenn Sie ihn nicht nutzen, blenden Sie ihn für sich unter **Ich** → **Einstellungen** aus: Dort blenden Sie auch **Gemeinsame Besprechungen**, **Kalenderexport und Abonnement**, **Entdecken** und **Nachrichten** aus. Eine ausgeblendete Funktion verschwindet auf all Ihren Geräten aus Menü und Seiten und kommt unverändert zurück, wenn Sie sie wieder einblenden. **Start**, Ihre Bereiche und **Meine Daten**, wo die erhaltenen Rechnungen sind, bleiben immer da.
+Ein Kalender vereint die Termine aller Unternehmen, mit denen Sie verbunden sind: Ihre Buchungen und die Kurse, die Sie besuchen oder geben, Ihre wartenden Anträge und die getroffenen Entscheidungen sowie die Rechnungen und Mahnungen, die ein Unternehmen Ihnen geschickt hat, auch wenn Sie dort kein Mitglied sind. Er ist immer da. Wenn Sie ihn nicht nutzen, blenden Sie ihn für sich in [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account) unter **Was Ich zeigt** aus: Dort blenden Sie auch **Gemeinsame Besprechungen**, **Kalenderexport und Abonnement**, **Entdecken** und **Nachrichten** aus. Eine ausgeblendete Funktion verschwindet auf all Ihren Geräten aus Menü und Seiten und kommt unverändert zurück, wenn Sie sie wieder einblenden. **Heute**, **Meine Orte** und **Meine Daten**, wo die erhaltenen Rechnungen sind, bleiben immer da.
 
 [Interaktives Beispiel auf Englisch](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=de-calendar) · Sam bucht um 9 Uhr einen Schreibtisch und gibt um 18 Uhr einen Yogakurs. Vergleichen Sie Sams Kalender mit der Buchung bei North Desk.
 
 **Schritte**
 
-1. Öffnen Sie in Ich das Menü und wählen Sie **Kalender** (auch unter **Erweitert** in Ich › Ich).
+1. Öffnen Sie in Ich den [Kalender](https://fdittgen-png.github.io/deskilo/#/me/calendar).
 2. Wählen Sie **Tag**, **3 Tage**, **Woche** oder **Monat**, als **Kalender** oder als **Liste**, und blättern Sie mit den Pfeilen oder **Heute**.
 3. Jeder Termin nennt sein Unternehmen, in dessen Farbe. Eine Besprechung, auf die Sie noch nicht geantwortet haben, trägt **Noch nicht bestätigt**, eine abgesagte **Abgesagt**.
-4. Grenzen Sie mit **Unternehmen** (oder **Alle Unternehmen**) und mit **Buchungen & Anwesenheit**, **Hinweise & Nachrichten** oder **Finanzen** ein.
+4. Grenzen Sie die Termine auf einen Betrieb (oder **Alle Betriebe**) und mit **Buchungen & Anwesenheit**, **Hinweise & Nachrichten** oder **Finanzen** ein.
 5. Tippen Sie auf einen Termin, um sein Unternehmen, seine Uhrzeit und bei einem erhaltenen Dokument Nummer und Betrag zu lesen, und öffnen Sie ihn von dort: in seinem Unternehmen, oder in **Meine Finanzen**, wenn ein anderes Unternehmen ihn Ihnen gesendet hat.
 
 Ein Kurs, den Sie leiten, steht einmal da, als **Kurs, den Sie geben** oder **Kurs, den Sie organisieren**. In einem Unternehmen, dessen Projekte Sie lesen dürfen, stehen auch deren Termine: Arbeit mit Uhrzeit zu dieser Uhrzeit, andere Arbeit sowie der erste und der letzte Tag eines Projekts als **Ganztägig**, **Erster Tag** oder **Letzter Tag** oben am Tag. Jeder nennt den Titel und das Unternehmen, nie einen Betrag oder einen Kunden. **Projekte** grenzt den Kalender darauf ein, und ein geöffneter Termin führt zum Projekt in seinem Unternehmen. Ihre Kalenderadresse gibt solche Tage als Datum ohne Uhrzeit weiter und lässt sie weg, solange sie nur zeigt, wann Sie beschäftigt sind.
 
 **Eine Besprechung verschieben.** Ziehen Sie eine Besprechung, die Sie organisieren, auf ihre neue Zeit, oder ziehen Sie an ihrem Ende; jeder Gast wird erneut gefragt. Auf dem Smartphone halten Sie sie, bis sie sich löst, und bewegen sie dann. Jeder andere Termin wird in seinem Unternehmen verschoben. Mit der Tastatur geht T zu heute, D, W und M wählen Tag, Woche und Monat, A die Liste; die Pfeiltasten gehen von Termin zu Termin, und die Eingabetaste öffnet einen.
 
-**Ihr Kalender anderswo.** Die Download-Schaltfläche oben speichert die angezeigten Termine als Kalenderdatei (.ics), die Outlook, Apple Kalender oder Google Kalender importieren, jeden Termin vollständig. Um stattdessen einen anderen Kalender aktuell zu halten, tippen Sie auf **Aus einem anderen Kalender abonnieren** und **Meine Adresse erstellen**: Sie zeigt **Nur belegte Zeiten** (wann Sie belegt sind, als „Belegt“, und sonst nichts), außer Sie wählen **Jeder Termin vollständig**. Die Adresse wird nur einmal gezeigt: **Adresse kopieren** und als Abonnement in Ihrem anderen Kalender hinzufügen. Sie folgt dem, was sich hier ändert. **Neue Adresse** ersetzt sie (die aktuelle funktioniert nicht mehr), und **Adresse entfernen** beendet sie. Eine Adresse im Gebrauch auf alle Details umzustellen, eine neue Adresse zu erstellen oder sie zu entfernen, fragt jeweils zuerst nach und sagt, was sich ändert.
+**Ihr Kalender anderswo.** **Als Kalenderdatei speichern**, hinter den drei Punkten oben, speichert die angezeigten Termine als Kalenderdatei (.ics), die Outlook, Apple Kalender oder Google Kalender importieren, jeden Termin vollständig. Um stattdessen einen anderen Kalender aktuell zu halten, wählen Sie dort **Aus einem anderen Kalender abonnieren** und tippen Sie auf **Meine Adresse erstellen**: Sie zeigt **Nur belegte Zeiten** (wann Sie belegt sind, als „Belegt“, und sonst nichts), außer Sie wählen **Jeder Termin vollständig**. Die Adresse wird nur einmal gezeigt: **Adresse kopieren** und als Abonnement in Ihrem anderen Kalender hinzufügen. Sie folgt dem, was sich hier ändert. **Neue Adresse** ersetzt sie (die aktuelle funktioniert nicht mehr), und **Adresse entfernen** beendet sie. Eine Adresse im Gebrauch auf alle Details umzustellen, eine neue Adresse zu erstellen oder sie zu entfernen, fragt jeweils zuerst nach und sagt, was sich ändert.
 
-**Besprechungen.** Um Personen außerhalb eines Unternehmens zu treffen, tippen Sie auf **Neue Besprechung** (das Personensymbol oben): Geben Sie **Was**, den **Tag**, **Beginn** und **Ende**, **Wo** oder einen **Link zum Teilnehmen** (eine Adresse, die mit https:// beginnt), eine **Notiz** an und **Personen einladen**. Sie können die Personen einladen, mit denen Sie ein Unternehmen teilen und die es erlauben. Die Besprechung erscheint im Kalender jedes Gastes, der sie öffnet, um **Zusagen** oder **Ablehnen** zu wählen; eine abgelehnte Besprechung verlässt seinen Kalender. Öffnen Sie eine Besprechung, die Sie organisieren, um die Antwort jedes Gastes zu sehen, um die **Besprechung ändern** (eine neue Zeit fragt jeden Gast erneut) oder um **Absagen**: Sie bleibt im Kalender jedes Gastes, als **Abgesagt** markiert, bis der Gast sie ablehnt. Ein Gast sieht die anderen Gäste, deren Namen er sehen darf, und von den übrigen nur die Anzahl. Ihre Abonnement-Adresse enthält die Besprechungen, die Sie organisieren oder zugesagt haben. Eine Besprechung über Mitternacht oder mehrere Tage endet an dem Tag, den Sie unter **Endet am** wählen, höchstens eine Woche später.
+**Besprechungen.** Um Personen außerhalb eines Unternehmens zu treffen, tippen Sie oben auf **Neue Besprechung**: Geben Sie **Was**, den **Tag**, **Beginn** und **Ende**, **Wo** oder einen **Link zum Teilnehmen** (eine Adresse, die mit https:// beginnt), eine **Notiz** an und **Personen einladen**. Sie können die Personen einladen, mit denen Sie ein Unternehmen teilen und die es erlauben. Die Besprechung erscheint im Kalender jedes Gastes, der sie öffnet, um **Zusagen** oder **Ablehnen** zu wählen; eine abgelehnte Besprechung verlässt seinen Kalender. Öffnen Sie eine Besprechung, die Sie organisieren, um die Antwort jedes Gastes zu sehen, um die **Besprechung ändern** (eine neue Zeit fragt jeden Gast erneut) oder um **Absagen**: Sie bleibt im Kalender jedes Gastes, als **Abgesagt** markiert, bis der Gast sie ablehnt. Ein Gast sieht die anderen Gäste, deren Namen er sehen darf, und von den übrigen nur die Anzahl. Ihre Abonnement-Adresse enthält die Besprechungen, die Sie organisieren oder zugesagt haben. Eine Besprechung über Mitternacht oder mehrere Tage endet an dem Tag, den Sie unter **Endet am** wählen, höchstens eine Woche später.
 
 **Kurse.** In Ich › **Entdecken** zeigt **Kurse** die Kurse, die Sie buchen können, eine Woche nach der anderen, als **Liste** oder als **Kalender**. **Filter** grenzt sie auf einen Kurs, eine Fachkraft oder eine Stufe ein, wenn es eine Auswahl gibt. **Buchen** bucht Ihren Platz sofort; die Bestätigung nennt den Betrieb, die Uhrzeit in der Zeitzone dieses Betriebs und bis wann die Stornierung kostenlos ist, und **Zu meinem Kalender hinzufügen** speichert den Kurs als Kalenderdatei. Tippen Sie auf einen Kurs, um alles über ihn zu lesen und ihn erneut zu speichern. **Buchung stornieren** sagt zuerst, welcher Kurs, in welchem Betrieb und wann.
 
-**Ihre Kurse in Ihrer Liste.** Unter **Meine Daten** › **Buchungen** stehen Ihre Kurse unter Ihren Platzbuchungen, in **Kurse**, mit denselben Reitern **Anstehend**, **Vergangen** und **Storniert**, demselben Zeitraum und demselben Filter nach Betrieb. Jeder Kurs zeigt Tag und Uhrzeit in der Zeitzone seines Betriebs, wer ihn gibt, wo, und wo Sie stehen: gebucht (mit dem Ende der kostenlosen Stornierung), Ihre Nummer auf der Warteliste, ein für Sie bis zu einer Uhrzeit gehaltener Platz, **Teilgenommen** oder **Verpasst**. **Buchung stornieren**, **Verzichten** und **Platz nehmen** wirken in dem Betrieb, aus dem der Kurs gelesen wurde, nachdem gesagt wurde, welcher Kurs, in welchem Betrieb und wann; **Platz behalten** ändert nichts. Lehnt der Betrieb ab, sagt der Kurs warum, mit **Erneut versuchen**; kam die Antwort nicht an, sendet **Erneut senden** dieselbe Anfrage, nie eine zweite Buchung. Ein Betrieb, dessen Kurse nicht gelesen werden konnten, sagt es mit **Erneut versuchen**. Mit einem Bildschirmleser nennt jede Schaltfläche ihren Kurs, Tag, Uhrzeit und Betrieb.
+**Ihre Kurse in Ihrer Liste.** In [Meine Daten](https://fdittgen-png.github.io/deskilo/#/me/data?view=reservations) › **Buchungen** stehen Ihre Kurse unter Ihren Platzbuchungen, in **Kurse**. **Anstehend**, **Vergangen** und **Storniert**, der Zeitraum und der Betrieb grenzen beides ein. Jeder Kurs zeigt Tag und Uhrzeit in der Zeitzone seines Betriebs, wer ihn gibt, wo, und wo Sie stehen: gebucht (mit dem Ende der kostenlosen Stornierung), Ihre Nummer auf der Warteliste, ein für Sie bis zu einer Uhrzeit gehaltener Platz, **Teilgenommen** oder **Verpasst**. Tippen Sie auf einen Kurs, um ihn zu lesen und um **Buchung stornieren** oder **Verzichten** zu wählen; **Platz nehmen** steht direkt beim Kurs. Jedes davon wirkt in dem Betrieb, aus dem der Kurs gelesen wurde, nachdem gesagt wurde, welcher Kurs, in welchem Betrieb und wann; **Platz behalten** ändert nichts. Lehnt der Betrieb ab, sagt der Kurs warum, mit **Erneut versuchen**; kam die Antwort nicht an, sendet **Erneut senden** dieselbe Anfrage, nie eine zweite Buchung. Ein Betrieb, dessen Kurse nicht gelesen werden konnten, sagt es mit **Erneut versuchen**. Mit einem Bildschirmleser nennt jede Schaltfläche ihren Kurs, Tag, Uhrzeit und Betrieb.
 
 **Gut zu wissen**
 
@@ -464,7 +463,7 @@ Ein Kurs, den Sie leiten, steht einmal da, als **Kurs, den Sie geben** oder **Ku
 - Ein Assistent, der für Sie handelt, kann keine Besprechung anlegen, ändern oder beantworten.
 - Können die Termine nicht gelesen werden, sagt der Kalender es und bietet **Erneut versuchen** an.
 
-**Siehe auch:** [Ihre Spaces ordnen](#ihre-spaces-ordnen)
+**Siehe auch:** [Ihre Orte ordnen](#ihre-orte-ordnen)
 
 <!-- anchor: user.sessions.absences -->
 ### Abwesenheit
@@ -473,7 +472,7 @@ Ein Kurs, den Sie leiten, steht einmal da, als **Kurs, den Sie geben** oder **Ku
 
 **Schritte**
 
-1. Öffnen Sie in **Ich** den **Kalender** und tippen Sie oben auf **Abwesenheit**. Wer Kurse gibt, findet dasselbe in der Woche der Anwesenheitsseite.
+1. Öffnen Sie in **Ich** den [Kalender](https://fdittgen-png.github.io/deskilo/#/me/calendar), tippen Sie oben auf die drei Punkte und wählen Sie **Abwesenheit**. Wer Kurse gibt, findet dasselbe in der Woche der Anwesenheitsseite.
 2. Tippen Sie auf **Abwesenheit anfragen**, wählen Sie die Tage oder den Vormittag oder Nachmittag eines Tages und einen Grund. Senden Sie die Anfrage.
 3. Wenn Sie jetzt nicht kommen können, tippen Sie auf **Melden, dass ich ab jetzt fehle**. Das gilt sofort und hat kein Ende, bis Sie auf **Ich bin zurück** tippen.
 4. Lesen Sie, wo jede Anfrage steht. **Länger wegbleiben** fragt weitere Tage an, **Zurückziehen** nimmt zurück, was noch nicht begonnen hat.
@@ -494,7 +493,7 @@ Eine freie Lehrkraft liest hier, was ihre Stunden eines Monats eingebracht haben
 
 **Schritte**
 
-1. Öffnen Sie unter **Ich** den **Kalender** und tippen Sie oben auf **Meine Honorare**. Die Schaltfläche erscheint, sobald eine Abrechnung mit Ihren Stunden bestätigt ist.
+1. Öffnen Sie in **Ich** den [Kalender](https://fdittgen-png.github.io/deskilo/#/me/calendar), tippen Sie oben auf die drei Punkte und wählen Sie **Meine Honorare**. Der Eintrag erscheint, sobald eine Abrechnung mit Ihren Stunden bestätigt ist.
 2. Lesen Sie jeden Monat, den neuesten zuerst: jede Stunde mit Tag, Leistung, Minuten, Anwesenheit, Satz und Honorar, und die Summe. Eine ausgefallene Stunde steht mit 0 da. Bei Anpassungen und Korrekturen steht, wofür sie sind.
 
 **Gut zu wissen**
@@ -513,11 +512,11 @@ Ein Konto kann zu vielen Spaces gehören. Jeder Space gibt Ihnen dort ein Profil
 
 **Schritte**
 
-1. Öffnen Sie [Profile](https://fdittgen-png.github.io/deskilo/#/profiles) oder tippen Sie auf [Ich](https://fdittgen-png.github.io/deskilo/#/me) auf **Meine Spaces verwalten**.
+1. Öffnen Sie [Profile](https://fdittgen-png.github.io/deskilo/#/profiles) oder wählen Sie in [Meine Orte](https://fdittgen-png.github.io/deskilo/#/me/spaces) hinter den drei Punkten **Betriebe auf diesem Server verwalten**.
 2. Lesen Sie jede Zeile: den Namen des Spaces, Ihre Rolle dort und die Umgebung, in der er liegt.
 3. Tippen Sie auf eine Zeile, um zu diesem Profil zu wechseln. Das Häkchen steht für **Aktives Profil**. Die App öffnet sich beim nächsten Mal damit, auf jedem Gerät.
 4. Um ein Profil zum Standard zu machen, ohne zu ihm zu wechseln, tippen Sie auf den Stern (**Beim Start als Standard verwenden**); ein zweiter Tipp hebt es wieder auf.
-5. Tippen Sie auf **Profil hinzufügen**, um einem weiteren Space beizutreten oder einen zu gründen.
+5. Für ein weiteres Profil treten Sie in [Meine Orte](https://fdittgen-png.github.io/deskilo/#/me/spaces) einem Betrieb bei oder gründen Sie einen.
 
 **Gut zu wissen**
 
@@ -525,7 +524,7 @@ Ein Konto kann zu vielen Spaces gehören. Jeder Space gibt Ihnen dort ein Profil
 - Alles, was Sie in der App sehen, gehört zum aktiven Space.
 - Ihr Konto, Ihr Foto und Ihre Sprache gehören nicht zu einem Profil: Sie liegen in Ich und sind überall gleich.
 
-**Siehe auch:** [Ich: Ihr Zuhause und Ihre Spaces](#ich-ihr-zuhause-und-ihre-spaces) · [Einem Workspace beitreten](#einem-workspace-beitreten)
+**Siehe auch:** [Ich: Ihr Tag und Ihre Orte](#ich-ihr-tag-und-ihre-orte) · [Einem Workspace beitreten](#einem-workspace-beitreten)
 
 <!-- anchor: user.start.navigation -->
 ### Sich zurechtfinden
@@ -550,7 +549,7 @@ Sie sind in einem Space und möchten einen Bildschirm erreichen. Alles liegt in 
 
 - Die Ziele kommen und gehen mit den Funktionen, die der Inhaber eingeschaltet hat, und mit Ihrer Rolle. Ein einfaches Mitglied sieht keine der Verwaltungsgruppen.
 - Das Menü und die Leiste beginnen mit Ihren Hauptaktivitäten, in der Reihenfolge, in der Ihre Rolle arbeitet: ein Mitglied beginnt mit **Reservieren**, dann dem **Kalender** und den Kursen; das Team beginnt mit dem **Kalender**, dann **Reservieren**, den Kursen und der Kasse; die Inhaber beginnen mit der Übersicht. Wo das Menü auch **Kurse und Termine** zeigt, heißen die buchbaren Kurse **Kurs buchen**: Die Seite trägt diesen Namen und ist die erste Seite der Gruppe, ihr Pfad lautet also **Kurse und Termine › Kurs buchen**. Mit eingeschalteter **Hauptaktivität zuerst** wählt das Unternehmen in den Einstellungen, welche für sein Team und für seine Mitglieder zuerst kommt.
-- Ein Unternehmen öffnet mit der ersten dieser Aktivitäten, egal auf welchem Weg Sie hineingehen: von **Me**, von **Meine Unternehmen**, nachdem Sie es angelegt haben oder ihm beigetreten sind, oder beim Start der App. Wer ein Unternehmen mit eingeschalteter Übersicht führt, beginnt mit der Übersicht; ohne sie mit der nächsten Aktivität, die das Unternehmen hat. Ein Link, den Sie öffnen, geht vor, ebenso die Seite, die Sie auf diesem Gerät zuletzt verlassen haben.
+- Ein Unternehmen öffnet mit der ersten dieser Aktivitäten, egal auf welchem Weg Sie hineingehen: von **Ich**, von **Meine Unternehmen**, nachdem Sie es angelegt haben oder ihm beigetreten sind, oder beim Start der App. Wer ein Unternehmen mit eingeschalteter Übersicht führt, beginnt mit der Übersicht; ohne sie mit der nächsten Aktivität, die das Unternehmen hat. Ein Link, den Sie öffnen, geht vor, ebenso die Seite, die Sie auf diesem Gerät zuletzt verlassen haben.
 - Wenn Ihr Space Ereignisse eingeschaltet hat, sammelt **Ereignisse** oben rechts (das Ablagesymbol mit einer Zahl), was geschehen ist und was auf Ihre Entscheidung wartet; enthält der Kalender die Hinweise, nutzen Sie dessen Ansicht **Hinweise**. **Raumcode scannen** und **Workspace bearbeiten** erscheinen auf dem Reservieren-Bildschirm, wenn Sie sie nutzen dürfen.
 - In einem breiten Fenster bleibt das Menü als Seitenleiste offen. Ein schmales Fenster oder vergrößerte Schrift nutzt das Menü ☰.
 - In den Apps für Smartphones und Computer können Sie mit dem [Navigationsstil](#navigationsstil) in den Einstellungen die klassische untere Leiste mit der runden Schaltfläche **Reservieren** wählen. Wischen Sie diese Leiste nach unten für eine Vollbildansicht; wischen Sie nach oben oder drücken Sie lange auf die Schaltfläche **Reservieren**, um sie zurückzuholen. Ein Browser nutzt immer das Menü.
@@ -559,7 +558,7 @@ Sie sind in einem Space und möchten einen Bildschirm erreichen. Alles liegt in 
 
 <p><img src="images/user-start-navigation--sidebar.de.b5d6c3db6.jpg" width="560"></p>
 
-**Siehe auch:** [Navigationsstil](#navigationsstil) · [Ich: Ihr Zuhause und Ihre Spaces](#ich-ihr-zuhause-und-ihre-spaces)
+**Siehe auch:** [Navigationsstil](#navigationsstil) · [Ich: Ihr Tag und Ihre Orte](#ich-ihr-tag-und-ihre-orte)
 
 <!-- anchor: user.start.workspace-overview -->
 ### Der Überblick über den Raum
@@ -581,7 +580,7 @@ Sie öffnen den Raum und möchten zuerst sehen, was auf Sie wartet, dann die Zah
 
 **Gut zu wissen**
 
-- In einem Geschäft ohne Orte beginnt die Seite mit **Ihr Geschäft**: **Einem Kunden eine Rechnung stellen**, **Angebote**, **Kunden**, **Rechnungen** und **Me**, jeweils nur, wenn die Funktion eingeschaltet ist und Ihre Rolle sie nutzen darf.
+- In einem Geschäft ohne Orte beginnt die Seite mit **Ihr Geschäft**: **Einem Kunden eine Rechnung stellen**, **Angebote**, **Kunden**, **Rechnungen** und **Ich**, jeweils nur, wenn die Funktion eingeschaltet ist und Ihre Rolle sie nutzen darf.
 - Sie sehen nur die Zahlen, die Ihre Rolle lesen darf. Eine Zahl, die nicht gelesen werden konnte, sagt es und bietet **Erneut versuchen** an; eine, die der Raum nicht kennen kann, zeigt **Nicht verfügbar**. Keine davon ist je null.
 - Welche vier zuerst stehen, hängt von der gewählten Art des Geschäfts ab:
   - Studio: **Gebuchte Plätze der nächsten Tage**, **Bald endende Karten**, **Fakturiert**, **Noch zu bezahlen**.
@@ -1680,24 +1679,24 @@ Sie möchten, dass Administratoren ihre eigenen Buchungen ohne Warten löschen.
 
 **Zielgruppe:** Alle
 
-Sie möchten alle Ihre Unterhaltungen in einer Liste, gleich zu welchem Space oder Server sie gehören.
+Sie möchten alle Ihre Unterhaltungen in einer Liste, gleich zu welchem Betrieb oder Server sie gehören.
 
 <p><img src="images/user-collaborate-messages.de.b8fa17aa9.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie [Nachrichten](https://fdittgen-png.github.io/deskilo/#/me?tab=messages) in Ich.
-2. Lesen Sie jede Zeile: den Titel, den Zusammenhang (zum Beispiel „In“ einem Space, „Von Person zu Person“, „Gruppe“), die letzte Nachricht und die Zahl der ungelesenen.
-3. Filtern Sie mit **Alle**, **Ungelesen** oder **Archiviert**, öffnen Sie **Markiert** für die Nachrichten, die Sie markiert haben, oder tippen Sie auf die Lupe, um zu suchen.
-4. Halten Sie eine Zeile gedrückt, um sie mit **Oben anheften**, **Benachrichtigungen stumm**, **Als ungelesen markieren** oder **Archivieren** zu bearbeiten.
-5. Tippen Sie auf eine Zeile, um die Unterhaltung zu öffnen.
+1. Öffnen Sie [Nachrichten](https://fdittgen-png.github.io/deskilo/#/me/messages) in Ich.
+2. Lesen Sie jede Zeile: mit wem Sie schreiben, wohin die Unterhaltung gehört (ein Betrieb in seiner Farbe, „Von Person zu Person“ oder „Gruppe“), die letzte Nachricht und die Zahl der ungelesenen. Was Sie angeheftet haben, steht zuerst, dann folgen **Heute**, **Gestern** und **Früher**.
+3. Grenzen Sie die Liste ein: mit **Alle**, **Ungelesen** oder **Archiviert**, auf einen Betrieb oder auf **Von Person zu Person**. Tragen Sie bei **Suchen** etwas ein, um eine Unterhaltung oder Wörter in einer Nachricht zu finden.
+4. Halten Sie eine Zeile gedrückt oder klicken Sie mit der rechten Maustaste darauf, um sie mit **Oben anheften**, **Benachrichtigungen stumm**, **Als ungelesen markieren** oder **Archivieren** zu bearbeiten.
+5. Tippen Sie auf eine Zeile, um die Unterhaltung zu öffnen. Auf einem breiten Bildschirm öffnet sie sich neben der Liste. Halten Sie eine Nachricht gedrückt, um **Markieren** oder **Weiterleiten** zu wählen oder sie zu kopieren. Bei Ihren eigenen finden Sie dort auch **Bearbeiten** und das Löschen.
 
 **Gut zu wissen**
 
+- **Markiert**, hinter den drei Punkten oben, listet die Nachrichten auf, die Sie markiert haben.
 - Unterhaltungen von Ihren anderen verbundenen Servern erscheinen in derselben Liste, mit dem Namen des Servers.
-- Nur die Personen einer Unterhaltung können sie öffnen; Inhaber und Administratoren eines Space können sie nicht lesen. Nachrichten sind nicht Ende-zu-Ende-verschlüsselt: Wer den Server betreibt, auf dem eine Unterhaltung liegt, kann technisch darauf zugreifen. Siehe [Ihre Daten, Ihre Rechte](#ihre-daten-ihre-rechte).
-- Eine Nachricht, die Sie geschrieben haben, zeigt einen Haken, wenn sie zugestellt ist, und einen blauen Doppelhaken, sobald sie gelesen wurde.
-- Eine archivierte Unterhaltung behält ihren Verlauf. Eine stummgeschaltete bleibt still, wird aber weiter mitgezählt.
+- Nur die Personen einer Unterhaltung können sie öffnen; Inhaber und Administratoren eines Betriebs können sie nicht lesen. Nachrichten sind nicht Ende-zu-Ende-verschlüsselt: Wer den Server betreibt, auf dem eine Unterhaltung liegt, kann technisch darauf zugreifen. Siehe [Ihre Daten, Ihre Rechte](#ihre-daten-ihre-rechte).
+- Eine Nachricht, die Sie geschrieben haben, zeigt einen Haken, wenn sie zugestellt ist, und einen farbigen Doppelhaken, sobald sie gelesen wurde. Eine archivierte Unterhaltung behält ihren Verlauf. Eine stummgeschaltete bleibt still, wird aber weiter mitgezählt.
 - Aus dem Workspace führt **Meine Nachrichten öffnen** (in den Hinweisen) hierher.
 
 **Siehe auch:** [Einem Mitglied schreiben](#einem-mitglied-schreiben) · [Eine Unterhaltung oder eine Gruppe beginnen](#eine-unterhaltung-oder-eine-gruppe-beginnen)
@@ -1713,10 +1712,10 @@ Sie möchten jemandem Neuen schreiben oder mehreren Personen auf einmal.
 
 **Schritte**
 
-1. Tippen Sie in [Nachrichten](https://fdittgen-png.github.io/deskilo/#/me?tab=messages) auf **Neue Unterhaltung**.
-2. Geben Sie unter **Erreichbare Personen suchen** einen Namen ein und tippen Sie auf die Lupe.
-3. Tippen Sie auf die Person; der Chat öffnet sich.
-4. Für eine Gruppe tippen Sie stattdessen auf **Neue Gruppe**, geben ihr einen **Gruppenname**, wählen **Personen hinzufügen** und tippen auf **Gruppe erstellen**.
+1. Tippen Sie in [Nachrichten](https://fdittgen-png.github.io/deskilo/#/me/messages) auf **Neue Unterhaltung**.
+2. Geben Sie einen Namen ein: Schon ab dem ersten Buchstaben erscheinen Personen.
+3. Tippen Sie auf die Person; die Unterhaltung öffnet sich.
+4. Für eine Gruppe wählen Sie oben hinter den drei Punkten **Neue Gruppe**, geben ihr einen **Gruppenname**, wählen **Personen hinzufügen** und tippen auf **Gruppe erstellen**.
 
 <p><img src="images/user-collaborate-messages-group.de.b8fa17aa9.jpg" width="280"></p>
 
@@ -1739,14 +1738,14 @@ Jemand, von dem Sie nicht hören wollten, hat Ihnen geschrieben, und Sie entsche
 
 **Schritte**
 
-1. Öffnen Sie [Nachrichten](https://fdittgen-png.github.io/deskilo/#/me?tab=messages). Eine Karte **Nachrichtenanfragen** erscheint über Ihren Unterhaltungen, wenn es eine gibt.
+1. Öffnen Sie [Nachrichten](https://fdittgen-png.github.io/deskilo/#/me/messages). **Nachrichtenanfragen** steht über Ihren Unterhaltungen, wenn es eine gibt.
 2. Lesen Sie die erste Nachricht.
 3. Tippen Sie auf **Annehmen**, um daraus eine Unterhaltung zu machen, auf **Ignorieren**, um sie auszublenden, oder auf **Blockieren**, um jeden Kontakt zu beenden.
 
 **Gut zu wissen**
 
-- Die Karte sagt es deutlich: Diese Personen gehören nicht zu denen, von denen Sie sich ansprechen lassen wollten, und sie erfahren nicht, was Sie entscheiden.
-- Wer Ihnen zuerst schreiben darf, legen Sie in Ich unter **Wer ein Gespräch mit mir beginnen darf** fest.
+- Die Seite sagt es deutlich: Diese Personen gehören nicht zu denen, von denen Sie sich ansprechen lassen wollten, und sie erfahren nicht, was Sie entscheiden.
+- Wer Ihnen zuerst schreiben darf, legen Sie in [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account) bei **Wer ein Gespräch mit mir beginnen darf** fest.
 
 **Siehe auch:** [Jemanden blockieren](#jemanden-blockieren) · [Wer meine Daten sehen kann](#datenschutz-wer-meine-daten-sehen-kann)
 
@@ -1763,7 +1762,7 @@ Sie möchten, dass eine Person Sie nicht mehr sieht und Ihnen nicht mehr schreib
 
 1. Tippen Sie bei einer Nachrichtenanfrage auf **Blockieren** oder in einer Unterhaltung auf **Person blockieren**.
 2. Bestätigen Sie.
-3. Um es rückgängig zu machen, öffnen Sie Ich, dann **Blockierte Personen**, und tippen Sie neben dem Namen auf **Blockierung aufheben**.
+3. Um es rückgängig zu machen, öffnen Sie [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account), gehen Sie zu **Blockierte Personen** und tippen Sie neben dem Namen auf **Blockierung aufheben**.
 
 **Gut zu wissen**
 
@@ -1785,13 +1784,13 @@ Sie möchten wissen, was Sie alarmiert, und auf diesem Gerät Benachrichtigungen
 
 1. Öffnen Sie [Datenschutz & Daten](https://fdittgen-png.github.io/deskilo/#/privacy).
 2. Schalten Sie mit **Push-Benachrichtigungen auf diesem Gerät** Push ein oder aus.
-3. Um eine Unterhaltung stummzuschalten, halten Sie sie in [Nachrichten](https://fdittgen-png.github.io/deskilo/#/me?tab=messages) gedrückt und wählen **Benachrichtigungen stumm**.
+3. Um eine Unterhaltung stummzuschalten, halten Sie sie in [Nachrichten](https://fdittgen-png.github.io/deskilo/#/me/messages) gedrückt und wählen **Benachrichtigungen stumm**.
 
 **Gut zu wissen**
 
 - Sie werden über Anfragen benachrichtigt, die auf Ihre Bestätigung warten, und über Nachrichten: im Feed und an der Glocke, per Push, wenn Ihre Installation Push eingerichtet hat, und in der installierten App (nicht im Browser) mit einer Erinnerung auf Ihrem Gerät 15 Minuten vor einer Buchung, für die Sie noch nicht eingecheckt haben.
 - DesKilo versendet keine eigenen E-Mails: Die einzigen E-Mails sind die Ihres Kontos (Bestätigung der Anmeldung, Zurücksetzen des Passworts).
-- Die Glocke und das App-Symbol zeigen dieselbe Zahl: Ihre ausstehenden Bestätigungen, die Neuigkeiten, die Sie noch nicht geöffnet haben, und ungelesene Nachrichten an den ganzen Space. Direktnachrichten werden unter [Nachrichten](https://fdittgen-png.github.io/deskilo/#/me?tab=messages) gezählt.
+- Die Glocke und das App-Symbol zeigen dieselbe Zahl: Ihre ausstehenden Bestätigungen, die Neuigkeiten, die Sie noch nicht geöffnet haben, und ungelesene Nachrichten an den ganzen Space. Direktnachrichten werden unter [Nachrichten](https://fdittgen-png.github.io/deskilo/#/me/messages) gezählt.
 - Ist es aus, funktioniert die App weiter; an dieses Gerät wird nichts gesendet. Es gibt keine getrennten Schalter je Kategorie. Blockiert Ihr System die Benachrichtigungen der App, erlauben Sie sie in den Systemeinstellungen. Ein Browser, der ein Nein bekommen hat, fragt nicht noch einmal: Erlauben Sie sie in den Einstellungen der Seite, neben ihrer Adresse.
 
 **Siehe auch:** [Ereignisse und Bestätigungen](#ereignisse-und-bestätigungen) · [Ihre Daten, Ihre Rechte](#ihre-daten-ihre-rechte)
@@ -1801,27 +1800,26 @@ Sie möchten wissen, was Sie alarmiert, und auf diesem Gerät Benachrichtigungen
 
 **Zielgruppe:** Alle
 
-Sie möchten Workspaces finden, die sich selbst veröffentlichen, und deren Gastgebern schreiben.
+Sie möchten Betriebe finden, die sich selbst veröffentlichen, und deren Gastgebern schreiben.
 
 <p><img src="images/user-collaborate-discover.de.b52c27427.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie [Entdecken](https://fdittgen-png.github.io/deskilo/#/me?tab=discover) in Ich. Es öffnet sich auf der Karte.
-2. Tippen Sie bei **Workspaces suchen** etwas ein und tippen Sie auf die Lupe.
-3. Wischen Sie durch die Karten unter der Karte oder tippen Sie auf das Pin-Symbol einer Karte, um **Auf der Karte anzeigen** zu wählen.
-4. Tippen Sie auf die Listen-Schaltfläche, um zu **Liste** zu wechseln, und auf die Karten-Schaltfläche, um zu **Karte** zurückzukehren.
-5. Tippen Sie auf einen Workspace, um seine öffentliche Seite zu lesen: Beschreibung, Adresse, Kontakte, Website, öffentlicher Raumplan.
-6. Nutzen Sie **An die Gastgeber schreiben**, die Chat-Schaltfläche neben einem Gastgeber, **Eintreten** oder **Workspace-Profil beantragen**, je nachdem, was der Workspace anbietet.
+1. Öffnen Sie [Entdecken](https://fdittgen-png.github.io/deskilo/#/me/discover) in Ich.
+2. Geben Sie oben im Suchfeld eine Stadt, eine Leistung oder einen Namen ein oder wählen Sie in der Zeile darunter eine Art von Betrieb.
+3. Wechseln Sie zwischen **Liste** und **Karte**. Tippen Sie auf der Karte auf eine Stecknadel oder wischen Sie durch die Kärtchen, um von Ort zu Ort zu gehen.
+4. Tippen Sie auf einen Ort, um seine öffentliche Seite zu lesen: Beschreibung, Adresse, Kontakte, Website, öffentlicher Raumplan. Auf einem breiten Bildschirm öffnet sie sich neben der Liste.
+5. Nutzen Sie **Nachricht senden**, die Chat-Schaltfläche neben einem Gastgeber, **Beitritt anfragen** oder **Eintreten**, je nachdem, was der Betrieb anbietet. Mit dem Lesezeichen merken Sie sich einen Ort für später: **Gespeichert** zeigt nur diese Orte.
 
 **Gut zu wissen**
 
-- Es erscheinen nur Workspaces, deren Inhaber **Im öffentlichen Verzeichnis sichtbar** gewählt hat. Passt keiner, sagt der Bildschirm **Keine veröffentlichten Workspaces gefunden.**
-- Wenn Sie jemandem schreiben oder um Aufnahme bitten, verbindet Sie die App zuerst mit dem Server dieses Workspace und fragt Sie, bevor etwas gesendet wird.
-- Ihre Nachrichten mit Personen auf anderen Servern erscheinen in [Nachrichten](#nachrichten); verwalten Sie diese Server unter **Verbundene Server**.
+- Es erscheinen nur Betriebe, deren Inhaber **Im öffentlichen Verzeichnis sichtbar** gewählt hat. Passt keiner, sagt die Seite es und bietet den Weg zurück an.
+- Wenn Sie jemandem schreiben oder um Aufnahme bitten, verbindet Sie die App zuerst mit dem Server dieses Betriebs und fragt Sie, bevor etwas gesendet wird.
+- Ihre Nachrichten mit Personen auf anderen Servern erscheinen in [Nachrichten](#nachrichten); verwalten Sie diese Server in [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account) unter **Verbundene Server**.
 - Inhaber veröffentlichen ihre Seite in ihren Einstellungen.
 
-**Siehe auch:** [Eine Unterhaltung oder eine Gruppe beginnen](#eine-unterhaltung-oder-eine-gruppe-beginnen)
+**Siehe auch:** [Einen Workspace finden](#einen-workspace-finden) · [Eine Unterhaltung oder eine Gruppe beginnen](#eine-unterhaltung-oder-eine-gruppe-beginnen)
 
 <!-- anchor: user.collaborate.availability-search -->
 ### Verfügbarkeit suchen
@@ -1832,11 +1830,11 @@ Sie wollen wissen, welche der in Entdecken gelisteten Betriebe einen Arbeitsplat
 
 **Schritte**
 
-1. Suchen Sie in [Entdecken](https://fdittgen-png.github.io/deskilo/#/discover) die Betriebe, die Sie fragen wollen.
-2. Tippen Sie oben auf **Diese Betriebe nach Verfügbarkeit fragen**.
+1. Suchen Sie in [Entdecken](https://fdittgen-png.github.io/deskilo/#/me/discover) die Betriebe, die Sie fragen wollen.
+2. Tippen Sie oben auf die drei Punkte und wählen Sie **Diese Betriebe nach Verfügbarkeit fragen**.
 3. Wählen Sie **Was**, **Für wie viele Personen** und die Daten (morgen, wenn Sie sie nicht ändern), dann tippen Sie auf **Suchen**. Mit **Anhalten** behalten Sie nur, was bereits zurückkam.
 4. Lesen Sie die Antwort jedes Betriebs unter seinem Namen: **Verfügbar**, **Verfügbar, Listenpreis**, **Kein Platz an diesen Daten**, **Beantwortet diese Suche nicht**, **Hat nicht geantwortet** oder **Antwort abgelaufen: erneut suchen**.
-5. Tippen Sie neben einem Angebot auf **Öffnen**, um die Seite des Betriebs zu lesen und dort zu buchen.
+5. Tippen Sie neben einem Angebot auf **Öffnen**, um die Seite des Betriebs zu lesen und dort zu buchen. Die Antworten bleiben dahinter geöffnet.
 
 **Gut zu wissen**
 
@@ -1856,7 +1854,7 @@ Sie möchten, dass Menschen außerhalb Ihrer Spaces ein paar Worte über Sie les
 
 **Schritte**
 
-1. Öffnen Sie Ich, dann den Abschnitt **Datenschutz**.
+1. Öffnen Sie [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account) und gehen Sie zu **Wer mich sieht**.
 2. Schalten Sie **Öffentliches Profil** ein und bestätigen Sie **Veröffentlichen**.
 3. Tippen Sie auf **Link kopieren** und teilen Sie ihn.
 4. Schalten Sie es jederzeit aus, um es zurückzuziehen.
@@ -1878,9 +1876,9 @@ Sie haben darum gebeten, einen Space zu besuchen, ohne Mitglied zu werden, und m
 
 **Schritte**
 
-1. Öffnen Sie Ich, dann Home.
-2. Suchen Sie **Meine Besuche**: Jeder Besuch zeigt den Space, die Zeit und einen Status (**Angefragt**, **Bestätigt**, **Abgelehnt**, **Abgesagt** oder **Abgelaufen**).
-3. Um einen noch bevorstehenden zurückzuziehen, tippen Sie auf **Diesen Besuch absagen**.
+1. Öffnen Sie [Meine Orte](https://fdittgen-png.github.io/deskilo/#/me/spaces) und gehen Sie zu **Meine Besuche**. **Anfragen und Besuche** zeigt sie ohne die Orte.
+2. Lesen Sie jeden Besuch: den Betrieb, den Tag, die Uhrzeiten und seinen Stand (**Angefragt**, **Bestätigt**, **Abgelehnt**, **Abgesagt** oder **Abgelaufen**).
+3. Um einen noch bevorstehenden Besuch zurückzuziehen, tippen Sie ihn an, wählen Sie **Diesen Besuch absagen** und bestätigen Sie.
 
 **Gut zu wissen**
 
@@ -1892,7 +1890,7 @@ Sie haben darum gebeten, einen Space zu besuchen, ohne Mitglied zu werden, und m
 <!-- anchor: user.settings.overview -->
 ## Einstellungen & Profil und Ihre Daten
 
-Alles Persönliche an DesKilo liegt an zwei Orten: in **Ich**, das in jedem Workspace Ihnen gehört, und in den **Einstellungen**, wo ein einzelner Workspace aufbewahrt, was zu Ihrer Mitgliedschaft dort gehört. Dieses Kapitel führt durch beides, dann durch Ihre Datenschutzrechte und die Möglichkeit, einen eigenen Server zu betreiben.
+Alles Persönliche an DesKilo liegt an zwei Orten: in **Ich**, das in jedem Workspace Ihnen gehört, und in den **Einstellungen**, wo ein einzelner Workspace aufbewahrt, was zu Ihrer Mitgliedschaft dort gehört. Was Ihnen gehört, steht auf einer Seite von Ich: [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account), hinter Ihrem Bild. Dieses Kapitel führt durch beides, dann durch Ihre Datenschutzrechte und die Möglichkeit, einen eigenen Server zu betreiben.
 
 In diesem Kapitel:
 - [Wie die Einstellungen aufgebaut sind](#wie-die-einstellungen-aufgebaut-sind) und [der Schalter nur für diesen Workspace](#eine-einstellung-nur-für-diesen-workspace-wählen)
@@ -1963,7 +1961,7 @@ Sie möchten, dass Menschen Sie im Verzeichnis, auf dem Plan und in Nachrichten 
 
 **Schritte**
 
-1. Öffnen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me?tab=me). Ihr Konto sind die Blöcke **Profil**, **Einstellungen**, **Erweitert** und **Datenschutz** dieser Seite.
+1. Öffnen Sie in Ich [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account). Die Seite hat fünf Teile: **Profil**, **Wer mich sieht**, **Einstellungen**, **Verbindungen** und **Hilfe**. Die Zeile oben führt zu jedem davon.
 2. Tippen Sie auf **Foto**.
 3. Wählen Sie **Foto auswählen** und suchen Sie ein Bild aus, oder wählen Sie **Foto entfernen**.
 
@@ -1986,7 +1984,7 @@ Sie möchten, dass Ihre Rechnungen und Briefe Ihren Namen und Ihre Angaben richt
 
 **Schritte**
 
-1. Öffnen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me?tab=me) und tippen Sie auf **Persönliche Angaben**.
+1. Öffnen Sie [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account) und tippen Sie auf **Persönliche Angaben**.
 2. Wählen Sie eine **Anrede**, wenn Sie eine vor Ihrem Namen gedruckt haben möchten, und füllen Sie dann **Vorname**, **Nachname**, **Firma (optional)**, die Adresse, **Telefon** und **E-Mail für Dokumente** aus.
 3. Prüfen Sie **Auf Ihren Dokumenten**, das zeigt, wie es gedruckt wird.
 4. Beantworten Sie die Fragen, die Ihr Workspace unter einer eigenen Überschrift ergänzt, und tippen Sie dann auf **Speichern**.
@@ -2010,13 +2008,13 @@ Sie möchten, dass Rechnungen an die richtige Stelle gehen.
 
 **Schritte**
 
-1. Öffnen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me?tab=me) und tippen Sie auf **Persönliche Angaben**.
+1. Öffnen Sie [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account) und tippen Sie auf **Persönliche Angaben**.
 2. Füllen Sie **Straße und Hausnummer**, **Postleitzahl** und **Ort** aus.
 3. Wählen Sie Ihr **Land** und tippen Sie dann auf **Speichern**.
 
 **Gut zu wissen**
 
-- Nutzt Ihr Workspace das Formular für persönliche Angaben nicht, zeigt Ich stattdessen eine einfachere Zeile **Adresse** mit einer Auswahl **Land**.
+- Nutzt Ihr Workspace das Formular für persönliche Angaben nicht, zeigt die Seite stattdessen eine einfachere Zeile **Adresse** mit einer Auswahl **Land**.
 - Die Adresse wird auf Ihren Rechnungen gedruckt.
 
 **Siehe auch:** [Persönliche Angaben](#persönliche-angaben)
@@ -2032,7 +2030,7 @@ Sie werden als Unternehmen abgerechnet und möchten, dass die Rechnung Ihre Umsa
 
 **Schritte**
 
-1. Öffnen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me?tab=me) und tippen Sie auf **Persönliche Angaben**.
+1. Öffnen Sie [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account) und tippen Sie auf **Persönliche Angaben**.
 2. Tragen Sie Ihre Nummer bei **USt-IdNr. (optional)** ein.
 3. Ergänzen Sie Ihr **Handelsregister / Kennung (optional)**, falls Sie eines haben, und tippen Sie dann auf **Speichern**.
 
@@ -2076,7 +2074,7 @@ Sie möchten, dass Kolleginnen und Kollegen Sie auf WhatsApp erreichen, oder die
 
 **Schritte**
 
-1. Öffnen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me?tab=me) und tippen Sie auf **WhatsApp**.
+1. Öffnen Sie [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account) und tippen Sie auf **WhatsApp**.
 2. Tragen Sie Ihre Nummer bei **WhatsApp-Nummer** ein, mit der Landesvorwahl.
 3. Tippen Sie auf **Speichern**. Um nichts mehr zu teilen, leeren Sie das Feld und speichern.
 
@@ -2189,7 +2187,7 @@ Sie möchten die App in Ihrer eigenen Sprache.
 
 **Schritte**
 
-1. Öffnen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me?tab=me) und tippen Sie auf **Sprache**.
+1. Öffnen Sie [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account) und tippen Sie auf **Sprache**.
 2. Wählen Sie eine Sprache oder **Systemstandard**, um Ihrem Smartphone zu folgen.
 
 **Gut zu wissen**
@@ -2210,7 +2208,7 @@ Sie möchten die App heller oder dunkler.
 
 **Schritte**
 
-1. Öffnen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me?tab=me) und tippen Sie auf **Design**.
+1. Öffnen Sie [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account) und tippen Sie auf **Design**.
 2. Wählen Sie **Systemstandard**, **Hell** oder **Dunkel**.
 
 **Gut zu wissen**
@@ -2229,7 +2227,7 @@ Sie bevorzugen die untere Leiste oder das Menü, das Sie vom Web kennen.
 
 **Schritte**
 
-1. Öffnen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me?tab=me) und tippen Sie auf **Navigation**.
+1. Öffnen Sie [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account) und tippen Sie auf **Navigation**.
 2. Wählen Sie **Standard für dieses Gerät**, **Klassisch: die untere Leiste und der runde Knopf** oder **Menü: das Hamburger-Menü wie im Web**.
 
 **Gut zu wissen**
@@ -2317,7 +2315,7 @@ Sie haben die Hilfe-Hinweise ausgeblendet und möchten sie nun zurück.
 
 **Schritte**
 
-1. Öffnen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me?tab=me).
+1. Öffnen Sie [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account) und gehen Sie zu **Einstellungen**.
 2. Tippen Sie auf **Hilfe-Hinweise wieder anzeigen**.
 
 **Gut zu wissen**
@@ -2359,7 +2357,7 @@ Sie möchten sich außer mit Ihrer E-Mail auch mit einer anderen Identität anme
 
 **Schritte**
 
-1. Öffnen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me?tab=me) und tippen Sie auf **Verknüpfte Konten**.
+1. Öffnen Sie [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account) und tippen Sie auf **Verknüpfte Konten**.
 2. Tippen Sie neben einem Anbieter auf **Verknüpfen** und schließen Sie den Vorgang im Browser ab.
 3. Um eines zu entfernen, tippen Sie auf **Trennen**.
 
@@ -2403,17 +2401,17 @@ Sie möchten Punkt für Punkt entscheiden, wer Ihren Namen, Ihre Kurzbiografie, 
 
 **Schritte**
 
-1. Öffnen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me?tab=me) und scrollen Sie zu **Datenschutz**, zur Karte **Wer mich sieht**.
-2. Tippen Sie auf einen Punkt: **Über mich**, **Name und Foto**, **Beruf und Kurzprofil**, **WhatsApp und E-Mail**, **Heute im Space** oder **Wer ein Gespräch mit mir beginnen darf**.
-3. Wählen Sie ein Publikum, zum Beispiel **Niemand**, **Mitglieder meiner Spaces** oder **Mitglieder ausgewählter Spaces**, haken Sie Spaces an, wenn Sie welche gewählt haben, und tippen Sie auf **Speichern**.
-4. Prüfen Sie **Wie andere mich sehen** am Fuß der Karte.
+1. Öffnen Sie [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account) und gehen Sie zu **Wer mich sieht**.
+2. Tippen Sie auf einen Punkt: **Über mich**, **Name und Foto**, **Beruf und Kurzprofil**, **WhatsApp und E-Mail**, **Heute am Ort** oder **Wer ein Gespräch mit mir beginnen darf**.
+3. Wählen Sie ein Publikum, zum Beispiel **Niemand**, **Mitglieder meiner Orte** oder **Mitglieder ausgewählter Orte**, haken Sie Orte an, wenn Sie welche gewählt haben, und tippen Sie auf **Speichern**.
+4. Prüfen Sie **Wie andere mich sehen**: Dort steht Ihr Profil so, wie es jeder von ihnen liest.
 
 **Gut zu wissen**
 
 - Nichts ist öffentlich, es sei denn, Sie wählen es.
 - Wenn Sie ein Publikum erweitern, werden Sie zuerst um Bestätigung gebeten.
-- **Blockierte Personen** unter der Karte listet, wen Sie blockiert haben; diese Personen können Sie weder sehen noch erreichen, und Sie können sie nicht erreichen. Tippen Sie auf **Blockierung aufheben**, um es rückgängig zu machen.
-- **Alle Angemeldeten** wird nur für manche Einträge angeboten, etwa **Name und Foto** und **Beruf und Kurzprofil**. **WhatsApp und E-Mail** und **Heute im Space** gehen nie über Ihre eigenen Spaces hinaus.
+- **Blockierte Personen** unter diesen Einträgen listet, wen Sie blockiert haben; diese Personen können Sie weder sehen noch erreichen, und Sie können sie nicht erreichen. Tippen Sie auf **Blockierung aufheben**, um es rückgängig zu machen.
+- **Alle Angemeldeten** wird nur für manche Einträge angeboten, etwa **Name und Foto** und **Beruf und Kurzprofil**. **WhatsApp und E-Mail** und **Heute am Ort** gehen nie über Ihre eigenen Orte hinaus.
 
 **Siehe auch:** [Öffentliches Profil](#ein-öffentliches-profil-veröffentlichen) · [Wer meine Daten sehen kann](#datenschutz-wer-meine-daten-sehen-kann)
 
@@ -2426,7 +2424,7 @@ Sie möchten wissen, welche Betriebe Sie kennen, in welcher Eigenschaft und seit
 
 **Schritte**
 
-1. Öffnen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me?tab=me) und scrollen Sie zu **Datenschutz**.
+1. Öffnen Sie [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account) und gehen Sie zu **Wer mich sieht**.
 2. Gehen Sie zu **Betriebe, die mich kennen**. Jeder Betrieb steht dort einmal, mit dem, was Sie für ihn sind: **Mitglied**, **Beitritt angefragt**, **Fachkraft**, **Zugang zu Rechnungen** oder **Gast in einem Kurs**.
 3. Tippen Sie auf einen Betrieb. **Woher er Sie kennt** nennt die Tage jeder Eigenschaft, **Was ihn aus Ihrem Profil erreicht** die Teile, die er lesen kann.
 4. Beenden Sie, was Sie beenden können: **Diesen Ort verlassen** bei einer Mitgliedschaft, **Diesen Zugang beenden** bei einem Zugang zu Rechnungen, **Herausnehmen** bei einem Teil, für den Sie den Betrieb gewählt haben. Die Frage nennt Ihre dort gebuchten Plätze und die offenen Rechnungen oder sagt, dass sie nicht bekannt sind. Wenn Sie dort unterrichten, endet mit dem Verlassen auch die Verknüpfung mit Ihrem Lehrereintrag; der Eintrag bleibt beim Betrieb. Bestätigen Sie.
@@ -2458,7 +2456,7 @@ Sie möchten eine Seite mit Ihrem Namen und ein paar Worten, die Menschen ohne K
 
 **Schritte**
 
-1. Öffnen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me?tab=me) und suchen Sie **Öffentliches Profil** in der Karte **Wer mich sieht**.
+1. Öffnen Sie [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account), gehen Sie zu **Wer mich sieht** und suchen Sie **Öffentliches Profil**.
 2. Schalten Sie es ein und bestätigen Sie mit **Veröffentlichen**.
 3. Tippen Sie auf **Link kopieren**, um ihn zu teilen.
 
@@ -4686,13 +4684,14 @@ Sie gehören mehreren Spaces an und möchten alle Ihre Rechnungen, Zahlungen und
 
 **Schritte**
 
-1. Öffnen Sie [Meine Finanzen](https://fdittgen-png.github.io/deskilo/#/money), wählen Sie **Zahlungen** oder **Rechnungen** und tippen Sie bei Ihrem Space auf der Karte **Ihre Finanzen in allen Workspaces** auf *Für … öffnen*.
-2. Wählen Sie einen Reiter: **Ausstehend**, **Bezahlt**, **Zahlungen** oder **Erinnerungen**.
-3. Wenn Sie mehreren Spaces angehören, filtern Sie oben nach Space.
+1. Öffnen Sie in Ich [Meine Finanzen](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances); sie stehen in **Meine Daten**, hinter Ihrem Bild. Aus den Finanzen eines Spaces führt auch die Karte **Ihre Finanzen in allen Workspaces** dorthin.
+2. Wählen Sie **Ausstehend**, **Bezahlt**, **Zahlungen** oder **Erinnerungen**.
+3. Wenn Sie mehreren Betrieben angehören, tippen Sie in derselben Zeile auf einen, um nur seine Dokumente zu sehen. Der Zeitraum und die Art des Dokuments stehen darüber, am Ende der Zeile.
+4. Tippen Sie auf eine Rechnung, um sie in ihrem Betrieb zu öffnen. **Bezahlen** bezahlt sie online; mit **Ich habe bezahlt**, hinter ihren drei Punkten, sagen Sie, dass Sie sie anders bezahlt haben.
 
 **Gut zu wissen**
 
-- **Ausstehend** zeigt „Nichts zu zahlen – Sie sind auf dem aktuellen Stand“, wenn Sie nichts schulden.
+- **Ausstehend** zeigt zuerst, was überfällig ist, dann, was zu zahlen ist. Dort steht „Nichts zu zahlen — alles beglichen“, wenn Sie nichts schulden.
 - **Erinnerungen** listet die erhaltenen Erinnerungen mit ihrer Stufe auf.
 - Vollständiger Verlauf, Nutzung und andere Server sind von demselben Bildschirm aus erreichbar.
 - Eine noch zu zahlende Rechnung zeigt **Anzugebende Referenz**: die Referenz, die auf der Rechnung steht und bei ihrer Ausstellung festgelegt wurde. Kopieren Sie sie mit der Kopierschaltfläche und geben Sie sie bei Ihrer Überweisung an, damit das Unternehmen Ihre Zahlung auf seinem Kontoauszug findet. Eine ältere Rechnung oder eine von einem Server, der sie nicht nennt, zeigt keine.
@@ -4709,18 +4708,18 @@ Ein Betrieb, der Ihnen Rechnungen stellt, kann Ihnen einen Code geben, damit Sie
 
 **Schritte**
 
-1. Öffnen Sie [Meine Finanzen](https://fdittgen-png.github.io/deskilo/#/money) und wählen Sie unter **Ausstehend** **Rechnungscode verwenden**.
+1. Öffnen Sie [Meine Finanzen](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances), tippen Sie oben auf die drei Punkte und wählen Sie **Rechnungscode verwenden**.
 2. Geben Sie den Code ein und wählen Sie **Code prüfen**. Sie sehen, welcher Betrieb Sie einlädt und auf wen seine Rechnungen ausgestellt sind.
 3. Wählen Sie **Annehmen**. Die Rechnungen erscheinen unter **Als Kunde in Rechnung gestellt**.
 
 **Gut zu wissen**
 
-- Eine Karte pro Betrieb und pro Schuldner: Wer privat und für ein Unternehmen kauft, hat zwei Karten, und zwei Schuldner eines Betriebs werden nie addiert. Beträge verschiedener Währungen werden ebenfalls nie addiert.
+- Die Rechnungen sind nach Betrieb und nach Schuldner aufgeführt: Wer privat und für ein Unternehmen kauft, hat zwei Listen, und zwei Schuldner eines Betriebs werden nie addiert. Beträge verschiedener Währungen werden ebenfalls nie addiert.
 - Diese Rechnungen zählen nicht zu dem, was Sie als Mitglied schulden, und stehen weder in Ihren Mitgliederlisten noch in Ihren Exporten.
 - Ein Code, der nicht verwendet werden kann (falsch, abgelaufen, zurückgezogen oder schon von einem anderen Konto angenommen), bekommt immer dieselbe Antwort: Fragen Sie den Betrieb nach einem neuen.
 - Annehmen macht Sie nicht zum Mitglied des Betriebs. Der Betrieb kann den Zugang beenden, und Sie auch; beim Beenden wird nichts gelöscht.
-- Wenn Sie bezahlt haben, wählen Sie auf der Karte **Als bezahlt melden** und bestätigen Sie: Ihre offenen Rechnungen werden für diesen Schuldner als bezahlt gemeldet, und der Betrieb bestätigt die Zahlung. Lehnt der Betrieb ab, wird der Grund angezeigt und nichts gespeichert; geht die Antwort verloren, melden Sie erneut.
-- Um online zu bezahlen, wählen Sie auf der Karte **Bezahlen** und bestätigen Sie: Die Zahlung öffnet sich für diesen Schuldner über den Betrag, den seine offenen Rechnungen noch schulden, beim Zahlungsanbieter des Betriebs. Nimmt der Betrieb keine Online-Zahlungen an, wird Ihnen das gesagt; eine unterbrochene Zahlung kann von denselben Rechnungen aus fortgesetzt werden.
+- Wenn Sie bezahlt haben, wählen Sie beim Schuldner **Als bezahlt melden** und bestätigen Sie: Die offenen Rechnungen werden für diesen Schuldner als bezahlt gemeldet, und der Betrieb bestätigt die Zahlung. Lehnt der Betrieb ab, wird der Grund angezeigt und nichts gespeichert; geht die Antwort verloren, melden Sie erneut.
+- Um online zu bezahlen, wählen Sie beim Schuldner **Bezahlen** und bestätigen Sie: Die Zahlung öffnet sich für diesen Schuldner über den Betrag, den seine offenen Rechnungen noch schulden, beim Zahlungsanbieter des Betriebs. Nimmt der Betrieb keine Online-Zahlungen an, wird Ihnen das gesagt; eine unterbrochene Zahlung kann von denselben Rechnungen aus fortgesetzt werden.
 
 **Siehe auch:** [Ihre Finanzen in allen Workspaces](#ihre-finanzen-in-allen-workspaces)
 
@@ -4729,12 +4728,12 @@ Ein Betrieb, der Ihnen Rechnungen stellt, kann Ihnen einen Code geben, damit Sie
 
 **Zielgruppe:** Mitglied
 
-Ein Betrieb hat Ihnen Rechnungen ausgestellt, die zu keinem Monat gehören. Sie werden zusammen und für sich bezahlt.
+Ein Betrieb hat Ihnen Rechnungen ausgestellt, die zu keinem Monat gehören. Sie bezahlen jede für sich, mit ihrem eigenen **Bezahlen**, oder mehrere zusammen.
 
 **Schritte**
 
-1. Öffnen Sie [Meine Finanzen](https://fdittgen-png.github.io/deskilo/#/money) und haken Sie die Rechnungen ohne Monat an, die Sie bezahlen wollen. Sie gehören zu einem Betrieb und einer Währung.
-2. Eine Leiste zeigt, wie viele Sie angehakt haben, und ihre Summe. Wählen Sie **Bezahlen** für die Online-Zahlung oder **Ich habe bezahlt**, wenn Sie schon anders bezahlt haben.
+1. Öffnen Sie [Meine Finanzen](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances) und haken Sie die Rechnungen ohne Monat an, die Sie zusammen bezahlen wollen. Sie gehören zu einem Betrieb und einer Währung.
+2. Die Seite zeigt, wie viele Sie angehakt haben, und ihre Summe: auf einem breiten Bildschirm neben der Liste, auf einem Smartphone darunter. Wählen Sie **Bezahlen** für die Online-Zahlung oder **Ich habe bezahlt**, wenn Sie schon anders bezahlt haben.
 3. Die Bestätigung listet die Rechnungen und eine Summe. Bestätigen Sie: Es öffnet sich eine Zahlung, oder es wird eine Meldung gesendet.
 
 **Gut zu wissen**
@@ -4748,25 +4747,25 @@ Ein Betrieb hat Ihnen Rechnungen ausgestellt, die zu keinem Monat gehören. Sie 
 **Siehe auch:** [Ihre Finanzen über Spaces hinweg](#ihre-finanzen-in-allen-workspaces)
 
 <!-- anchor: user.money.businesses -->
-### Ihre Unternehmen auf einen Blick
+### Ihre Betriebe auf einen Blick
 
 **Zielgruppe:** Administrator:in · Inhaber
 
-Sie führen oder verwalten ein oder mehrere Unternehmen und möchten von Ich aus sehen, was jedem noch zusteht und was jedes zu zahlen hat.
+Sie führen oder verwalten einen oder mehrere Betriebe und möchten von Ich aus sehen, was jedem noch zusteht und was jeder zu zahlen hat.
 
 **Schritte**
 
-1. Öffnen Sie [Meine Finanzen](https://fdittgen-png.github.io/deskilo/#/money). Wenn Sie die Finanzen eines Unternehmens lesen dürfen, bietet ein Umschalter oben **Persönlich** und **Meine Unternehmen** an.
-2. Wählen Sie **Meine Unternehmen**. Jedes Unternehmen hat eine Karte mit einem Block je Währung: **Einzuziehen**, **Gemeldet, wartet auf Bestätigung**, **Eingegangen, noch nicht zugeordnet** und **Wartet auf Freigabe**.
-3. Tippen Sie auf einen Betrag, um die Rechnungen dahinter zu sehen, **Mehr anzeigen**, wenn es mehr gibt, und tippen Sie auf eine Rechnung, um sie im jeweiligen Unternehmen zu öffnen.
+1. Öffnen Sie in Ich [Meine Finanzen](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances).
+2. Wählen Sie **Meine Betriebe**, neben **Erinnerungen**. Diese Auswahl erscheint, wenn Sie die Finanzen eines Betriebs lesen dürfen. Jeder Betrieb hat eine Karte mit einem Block je Währung: **Einzuziehen**, **Gemeldet, wartet auf Bestätigung**, **Eingegangen, noch nicht zugeordnet** und **Wartet auf Freigabe**.
+3. Tippen Sie auf einen Betrag, um die Rechnungen dahinter zu sehen, **Mehr anzeigen**, wenn es mehr gibt, und tippen Sie auf eine Rechnung, um sie im jeweiligen Betrieb zu öffnen.
 4. Unter **Zu zahlen** stehen **Lieferanten** und **Ausgaben, die Mitgliedern zustehen** getrennt; tippen Sie auf eine davon, um die Verpflichtungen dahinter zu sehen.
 
 **Gut zu wissen**
 
-- Währungen werden nie zusammengezählt, und nichts wird gegen das aufgerechnet, was das Unternehmen schuldet. Eine Rückerstattung an Kunden (**Rückerstattungen an Kunden**) ist eine eigene Zeile.
+- Währungen werden nie zusammengezählt, und nichts wird gegen das aufgerechnet, was der Betrieb schuldet. Eine Rückerstattung an Kunden (**Rückerstattungen an Kunden**) ist eine eigene Zeile.
 - Ein zurückgehaltener Betrag ist Teil dessen, was bleibt, kein Zuschlag.
-- Ein Unternehmen, das nicht gelesen werden konnte, sagt das, mit **Erneut versuchen**; das heißt nicht, dass nichts geschuldet wird. Ein Unternehmen, dessen Finanzen Sie nicht lesen dürfen, erscheint nicht.
-- Kunde eines Unternehmens zu sein, gibt keinen Zugang zu dessen Zahlen. Eine Zeile zu öffnen führt Sie nur zum Unternehmen: Was Sie dort tun dürfen, entscheidet Ihre Rolle.
+- Ein Betrieb, der nicht gelesen werden konnte, sagt das, mit **Erneut versuchen**; das heißt nicht, dass nichts geschuldet wird. Ein Betrieb, dessen Finanzen Sie nicht lesen dürfen, erscheint nicht.
+- Kunde eines Betriebs zu sein, gibt keinen Zugang zu dessen Zahlen. Eine Zeile zu öffnen führt Sie nur zum Betrieb: Was Sie dort tun dürfen, entscheidet Ihre Rolle.
 
 **Siehe auch:** [Ihre Finanzen über alle Bereiche](#ihre-finanzen-in-allen-workspaces)
 
@@ -5758,7 +5757,7 @@ Ihre Karten, Probestunden, Einzelstunden und Mitgliedschaften im Betrieb, in dem
 
 **Schritte**
 
-1. Öffnen Sie **Kurse** und tippen Sie auf **Meine Karten und Mitgliedschaften**, oder tippen Sie es in **Meine Finanzen** an.
+1. Öffnen Sie **Kurse** und tippen Sie auf **Meine Karten und Mitgliedschaften** oder wählen Sie es in [Meine Finanzen](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances) hinter den drei Punkten.
 2. Jede Karte zeigt die übrigen von den verkauften Einheiten und den Tag, bis zu dem sie gilt; eine Mitgliedschaft mit Kontingent zeigt die in dieser Woche oder diesem Monat genutzten Einheiten.
 3. Unter **Monatliche Abonnements** zeigt jedes seinen Preis pro Monat, den nächsten abgerechneten Monat und den Tag, an dem eine Pause, eine Kündigung oder ein Ende wirkt.
 
@@ -6293,8 +6292,8 @@ Ihr Unternehmen hat Standorte im Ausland, in einem anderen Land oder einer ander
 **Gut zu wissen**
 
 - Jedes Haus zeigt sein Land, seine Währung und Ihre eigene Rolle dort. Wer ein Haus sonst noch besitzt, steht im Haus selbst.
-- Ein Mitglied eines Hauses sieht die anderen Häuser der Organisation auf Ich unter **Weitere Häuser von** der Organisation und tippt auf **Um Aufnahme bitten**. Eine Frage sagt zuerst, was das bedeutet: Sein Profil wird für dieses Haus sichtbar, ein eigenes Unternehmen mit eigenen Bedingungen, Preisen und eigener Währung.
-- Unter Ich stehen die Häuser zusammen unter dem Namen der Organisation: zuerst der Hauptsitz, dann nach Land.
+- Ein Mitglied eines Hauses sieht die anderen Häuser der Organisation in [Meine Orte](https://fdittgen-png.github.io/deskilo/#/me/spaces) unter **Weitere Häuser von** der Organisation und tippt auf **Um Aufnahme bitten**. Eine Frage sagt zuerst, was das bedeutet: Sein Profil wird für dieses Haus sichtbar, ein eigenes Unternehmen mit eigenen Bedingungen, Preisen und eigener Währung.
+- In Meine Orte stehen die Häuser zusammen unter dem Namen der Organisation: zuerst der Hauptsitz, dann nach Land.
 - In einem Haus tippen Sie oben auf den Namen des Unternehmens, um in ein anderes Haus der Organisation zu wechseln.
 - Beträge in verschiedenen Währungen stehen nebeneinander und werden nie addiert.
 - Der Hauptsitz geht zuletzt: Nehmen Sie zuerst die anderen Häuser heraus.
@@ -6503,7 +6502,7 @@ Sie möchten, dass sich Ihr Space leicht von den anderen unterscheiden lässt, d
 
 **Gut zu wissen**
 
-- Das Muster zeichnet Ihre Farbe auf die Karte dieses Spaces in Ich, auf seinen Chip und während der Space sich öffnet.
+- Das Muster zeichnet Ihre Farbe auf den Chip dieses Spaces und während der Space sich öffnet. In Ich steht jeder Betrieb stattdessen in einer von wenigen festen Farben, damit eine Person ihre Termine auseinanderhalten kann.
 - Es wird gespeichert, sobald Sie es antippen.
 
 **Siehe auch:** [Farben](#farben)
@@ -8346,7 +8345,7 @@ Sie sagen DesKilo, wohin es Ihre Rechnungen als maschinenlesbare Dateien senden 
 - Der Token wird auf dem Server gespeichert und nie wieder angezeigt.
 - Die gültige Datei ist eine Rechnung nach EN 16931. Ob Ihr Land eine Plattform verlangt und welche, klären Sie mit Ihrer Buchhaltung.
 - Die Datei zu übermitteln ist der zweite von drei Schritten: siehe [Was die App ausstellt und was bei Ihrer Steuerberatung bleibt](#was-die-app-ausstellt-und-was-bei-ihrer-steuerberatung-bleibt).
-- In Italien, Spanien, Polen und Rumänien wird keine echte Rechnung ausgestellt, bevor der Betreiber der Installation die Produktivzulassung der nationalen Plattform (in Italien das SdI) erfasst hat: ihre Referenz und ihren Tag, unter **Nationale E-Rechnungskanäle** auf seiner Seite **Meine Bereiche**. Prüfen Sie zuerst die Verbindung: **Testdokument senden** im Schritt E-Rechnung des Einrichtungsleitfadens: Die Proforma des laufenden Monats eines Mitglieds geht mit einer Testnummer an die Testumgebung der Plattform, mit deren Test-Zugangsdaten. Nichts wird ausgestellt, nummeriert oder gebucht. Sobald die Plattform es annimmt, sagt der Schritt, dass der Test angenommen ist; die echte Ausstellung öffnet er nicht. Neue Zugangsdaten oder eine andere Identität des Verkäufers verlangen einen neuen Test und eine neue Erfassung. Ein Bereich, der schon auf einen Test hin ausstellte, stellt weiter aus, bis der Betreiber seine Zulassung erfasst.
+- In Italien, Spanien, Polen und Rumänien wird keine echte Rechnung ausgestellt, bevor der Betreiber der Installation die Produktivzulassung der nationalen Plattform (in Italien das SdI) erfasst hat: ihre Referenz und ihren Tag, unter **Nationale E-Rechnungskanäle**, die der Betreiber hinter den drei Punkten von [Meine Orte](https://fdittgen-png.github.io/deskilo/#/me/spaces) findet. Prüfen Sie zuerst die Verbindung: **Testdokument senden** im Schritt E-Rechnung des Einrichtungsleitfadens: Die Proforma des laufenden Monats eines Mitglieds geht mit einer Testnummer an die Testumgebung der Plattform, mit deren Test-Zugangsdaten. Nichts wird ausgestellt, nummeriert oder gebucht. Sobald die Plattform es annimmt, sagt der Schritt, dass der Test angenommen ist; die echte Ausstellung öffnet er nicht. Neue Zugangsdaten oder eine andere Identität des Verkäufers verlangen einen neuen Test und eine neue Erfassung. Ein Bereich, der schon auf einen Test hin ausstellte, stellt weiter aus, bis der Betreiber seine Zulassung erfasst.
 
 **Siehe auch:** [Eine E-Rechnung senden](#eine-e-rechnung-senden) · [E-Rechnungen Ihrer Lieferanten empfangen](#e-rechnungen-ihrer-lieferanten-empfangen) · [Rechtliche Identität](#ihre-rechtliche-identität)
 
@@ -8790,8 +8789,8 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 - Die Lieferantenrechnung, die aus einem Eintrag entsteht, rechnet die MwSt. hinzu, zum Satz der letzten Rechnung dieses Lieferanten, sonst zu Ihrem eigenen Regelsatz. Vergleichen Sie sie mit dem Beleg, bevor Sie sie einreichen. Ein früherer Eintrag mit „inkl. MwSt.“ behält seinen Betrag.
 - Die Liste ist Ihre eigene: Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Leistungskategorien**, um eine hinzuzufügen oder umzubenennen. Ein neuer Name erscheint bei jedem Projekt, das ihr zugeordnet ist.
 - Eine stillgelegte Kategorie wird für ein neues Projekt nicht angeboten.
-- Ein Projekt, das angelegt wurde, bevor Kategorien gewählt wurden, behält die Worte, die es erhalten hat. Sind diese Worte der Name einer Ihrer Kategorien, wird das Projekt ihr zugeordnet; sonst zeigt es seine Worte, gefolgt von „keine Kategorie“.
-- Um ein Projekt zu ändern, öffnen Sie es und tippen Sie auf **Projekt bearbeiten**: Das Formular, mit dem es angelegt wurde, öffnet sich mit Name, Kunde, Kategorie, Daten und Grenzen. Worte, die keine Kategorie sind, stehen unter der Auswahl, gefolgt von „keine Kategorie“, bis Sie eine wählen; ohne Auswahl gespeichert, behält das Projekt seine Worte.
+- Ein Projekt, das angelegt wurde, bevor Kategorien gewählt wurden, behält die Worte, die es erhalten hat. Sind diese Worte der Name einer Ihrer Kategorien, wird das Projekt ihr zugeordnet; sonst zeigt es seine eigenen Worte.
+- Um ein Projekt zu ändern, öffnen Sie es und tippen Sie auf **Projekt bearbeiten**: Das Formular, mit dem es angelegt wurde, öffnet sich mit Name, Kunde, Kategorie, Daten und Grenzen. Worte, die keine Ihrer Kategorien sind, stehen im Feld, darunter „Wählen Sie eine Kategorie“, bis Sie eine wählen; ohne Auswahl gespeichert, behält das Projekt seine Worte.
 - Wird die Änderung abgelehnt, etwa weil ein neuer Zeitraum erfasste Arbeit außerhalb ließe, bleibt das Formular mit Ihren Eingaben offen und sagt es.
 - Können die Kategorien, die Kunden oder die Lieferanten nicht gelesen werden, nennt das Formular den Grund und bietet **Erneut versuchen** an; Ihre Eingaben bleiben stehen.
 - Projekte stehen unter **Verkauf & Zahlungseingang**, neben den Angeboten und den Aufträgen. Auf einem breiten Bildschirm öffnet sich ein Projekt neben der Liste.
@@ -9458,15 +9457,15 @@ Sie möchten einen Space auf der Seite öffnen, die Sie brauchen. Ihr Konto sieh
 
 **Schritte**
 
-1. Öffnen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me) und suchen Sie den Space unter **Meine Spaces**.
-2. Tippen Sie auf **Arbeitsbereich öffnen** für die echte Seite oder auf **Testbereich** für die Seite zum Üben.
+1. Öffnen Sie [Meine Orte](https://fdittgen-png.github.io/deskilo/#/me/spaces) und suchen Sie den Betrieb.
+2. Tippen Sie auf **Öffnen** für die echte Seite oder auf **Testbetrieb öffnen** für die Seite zum Üben.
 3. Oder öffnen Sie die [Profile](https://fdittgen-png.github.io/deskilo/#/profiles): Das Paar ist eine Karte. Tippen Sie darauf, dann auf **Umgebung wählen** zwischen **DEV** und **PROD**.
 
 **Gut zu wissen**
 
 - Eine Seite, die Sie nicht betreten dürfen, ist ausgegraut und tut nichts.
 - Wer Mitglied der echten Seite ist, ist immer auch Mitglied der Testseite.
-- Die Test-Schaltfläche trägt den Hinweis „Testbereich: Übungsbuchungen und -rechnungen“; die echte „Echte Buchungen und Rechnungen“.
+- Buchungen und Rechnungen auf der Testseite sind zum Ausprobieren. **Ich** kennzeichnet jeden Betrieb mit Testdaten und zählt dessen Rechnungen nie zu dem, was Sie schulden.
 
 **Siehe auch:** [Wer ausrollen darf](#wer-ausrollen-und-in-die-produktion-darf)
 
@@ -9479,7 +9478,7 @@ Sie wollen Preise, Regeln oder den Plan ändern und zuerst die Wirkung sehen. Tu
 
 **Schritte**
 
-1. Betreten Sie die Testseite mit **Testbereich**.
+1. Betreten Sie die Testseite mit **Testbetrieb öffnen**, unter [Meine Orte](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 2. Konfigurieren Sie, importieren Sie eine Space-Datei, laden Sie eine Kollegin oder einen Kollegen ein, stellen Sie eine Probe-Rechnung aus, verschieben Sie Plätze, drucken Sie.
 3. Wenn alles stimmt, [rollen Sie es auf die echte Seite aus](#zwischen-den-beiden-seiten-ausrollen).
 
@@ -9573,11 +9572,11 @@ Sie möchten die Daten Ihrer Gemeinschaft auf einem Server, den Sie kontrolliere
 
 1. Lesen Sie unter [So betreiben Sie Ihren eigenen](#so-betreiben-sie-einen-eigenen), wie ein Server eingerichtet wird.
 2. Richten Sie die App auf jedem Gerät darauf aus: [Ihr eigener Server](#ihr-eigener-server).
-3. Prüfen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me) → **Wo meine Spaces liegen**: Dort stehen die Server, die dieses Konto nutzt.
+3. Prüfen Sie [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account) → **Verbundene Server**: Dort stehen die Server, die dieses Konto nutzt.
 
 **Gut zu wissen**
 
-- Die App zeigt für die Anmeldung auf einen Server; **Dieses Gerät nutzt** zeigt, auf welchen. Die weiteren Server, denen Sie angehören, erscheinen unter **Wo meine Spaces liegen**.
+- Die App zeigt für die Anmeldung auf einen Server; **Dieses Gerät nutzt** zeigt, auf welchen. Die weiteren Server, denen Sie angehören, erscheinen unter **Verbundene Server**.
 - Eine Einladung wird nur auf ihrem eigenen Server geprüft, treten Sie einem Space also bei, während die App auf den Server zeigt, der sie ausgestellt hat.
 - Ein Betreiber kann Assistenten für die ganze Installation einschalten — siehe [Freigaben](#freigaben-und-bestätigungen-für-assistenten).
 
@@ -9807,7 +9806,7 @@ Sie möchten jemandem zeigen, wie eine Aufgabe geht, oder es selbst gezeigt beko
 
 **Schritte**
 
-1. Öffnen Sie den [Aufgaben-Assistenten](https://fdittgen-png.github.io/deskilo/#/task-wizard): im Menü auf einem breiten Bildschirm oder unter **Erweitert** in [Ich](https://fdittgen-png.github.io/deskilo/#/me).
+1. Öffnen Sie den [Aufgaben-Assistenten](https://fdittgen-png.github.io/deskilo/#/task-wizard): im Menü auf einem breiten Bildschirm oder unter **Hilfe** in [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account).
 2. **Anleitungen** enthält Ihre eigenen Anleitungen und die mitgelieferten, etwa **Einen Platz buchen**.
 3. **Aufzeichnungen** listet die Aufgaben, die Sie aufgezeichnet haben, und **Eine Aufgabe aufzeichnen** startet eine neue.
 4. **Werkzeuge** öffnet eine Aufgabendatei ohne Konto.
@@ -10093,7 +10092,7 @@ Etwas sieht falsch aus. Versuchen Sie dies, der Reihe nach.
 **Schritte**
 
 1. Suchen Sie eine Meldung auf dem Bildschirm; die meisten sagen, was zu tun ist. „Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.“ ist einen neuen Versuch wert.
-2. Prüfen Sie, ob Sie auf der Seite sind, auf der Sie sich glauben: **Testbereich** oder **Arbeitsbereich öffnen** in [Ich](https://fdittgen-png.github.io/deskilo/#/me).
+2. Prüfen Sie, ob Sie auf der Seite sind, auf der Sie sich glauben: **Öffnen** oder **Testbetrieb öffnen** in [Meine Orte](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 3. Prüfen Sie die [Funktionen](https://fdittgen-png.github.io/deskilo/#/features): Eine im Menü fehlende Funktion ist meist eine ausgeschaltete. Nur ein Inhaber kann das ändern.
 4. Prüfen Sie den Server unter [Ihr eigener Server](#ihr-eigener-server): **Dieses Gerät nutzt** nennt ihn.
 5. Bereiten Sie die [Supportdetails](#supportdetails) vor und senden Sie sie.

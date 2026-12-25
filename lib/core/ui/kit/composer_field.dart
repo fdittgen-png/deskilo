@@ -45,7 +45,8 @@ class AppComposerField extends StatelessWidget {
       onChanged: onChanged,
       decoration: InputDecoration(
         labelText: label,
-        border: const OutlineInputBorder(),
+        // a line to write in, not a form: its name gives way to the words
+        floatingLabelBehavior: FloatingLabelBehavior.never,
         counterText: counter,
       ),
     );

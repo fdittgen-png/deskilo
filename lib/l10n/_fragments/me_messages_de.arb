@@ -1,4 +1,6 @@
 {
   "@@locale": "de",
-  "meThreadShared": "Gemeinsam"
+  "meThreadShared": "Gemeinsam",
+  "inboxPinned": "Angeheftet",
+  "inboxEarlier": "Früher"
 }

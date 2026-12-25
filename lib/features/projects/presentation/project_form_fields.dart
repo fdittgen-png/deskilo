@@ -198,12 +198,11 @@ class _More extends ConsumerWidget {
           workspaceId: editor.request.workspaceId,
           value: editor.category?.id,
           held: editor.request.project?.categoryId,
-          noneLabel: l10n.servicesCategoryNone,
-          helper: switch ((editor.category, editor.unlinked)) {
-            (null, final text?) => l10n.projectsCategoryNotListed(text),
-            _ => null,
-          },
+          // a name from before stands in the field until a category is chosen; it is no choice of its own
+          noneLabel: editor.unlinked ?? l10n.servicesCategoryNone,
+          helper: editor.unlinked == null ? null : l10n.projectsChooseCategory,
           onChanged: (c) {
+            if (c == null && editor.unlinked != null) return;
             editor
               ..category = c == null ? null : (id: c.id, label: c.label)
               ..unlinked = null;

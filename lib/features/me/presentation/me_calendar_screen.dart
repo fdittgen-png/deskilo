@@ -18,16 +18,18 @@ import '../../../core/time/clock.dart';
 import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/board/app_board.dart';
 import '../../../core/ui/board/board_file.dart';
+import '../../../core/ui/board/board_tools.dart';
 import '../../../core/ui/board/board_words.dart';
 import '../../../core/ui/board/board_zones.dart';
-import '../../../core/ui/kit/page_back_button.dart';
+import '../../../core/ui/me_kit/me_page.dart';
+import '../../../core/ui/me_kit/me_peek.dart';
 import '../../sessions/presentation/class_directory_panel.dart';
+import '../../workspace/providers/workspace_directory_providers.dart';
 import '../application/me_meeting_commands.dart';
 import '../domain/me_calendar.dart';
 import '../domain/me_calendar_feed.dart';
 import '../domain/me_functions.dart';
 import '../providers/me_calendar_providers.dart';
-import 'kit/me_peek.dart';
 import 'me_calendar_board.dart';
 import 'me_calendar_feed_sheet.dart';
 import 'me_calendar_filters.dart';
@@ -106,36 +108,35 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
             for (final item in meCalendarShown(known, _business, _kinds))
               if (meetings || item.kind != MeCalendarKind.meeting) meBoardItem(l10n, format, item, zones: zones),
           ];
-    return Scaffold(
-      appBar: AppBar(
-        leading: PageBackButton.fallback(context),
-        title: Text(l10n.meCalendarTitle),
-        actions: [
-          if (meetings)
-            IconButton(
-              key: const ValueKey('me-calendar-new-meeting'),
-              tooltip: l10n.meMeetingNew,
-              icon: const Icon(Icons.group_add_outlined),
-              onPressed: _newMeeting,
-            ),
-          const MeCalendarTeaching(),
-          if (feed)
-            IconButton(
-              key: const ValueKey('me-calendar-download'),
-              tooltip: l10n.meCalendarDownload,
-              icon: const Icon(Icons.download_outlined),
-              onPressed: items == null ? null : () => unawaited(_save(items)),
-            ),
-          if (feed)
-            IconButton(
-              key: const ValueKey('me-calendar-subscribe'),
-              tooltip: l10n.meCalendarSubscribe,
-              icon: const Icon(Icons.event_repeat_outlined),
-              onPressed: () => showMeCalendarFeedSheet(context),
-            ),
+    return MePage(
+      title: l10n.meCalendarTitle,
+      moreKey: const ValueKey('me-calendar-more'),
+      tools: [
+        if (meetings)
+          BoardTool.keyed(
+            key: const ValueKey('me-calendar-new-meeting'),
+            icon: Icons.group_add_outlined,
+            label: l10n.meMeetingNew,
+            onPressed: _newMeeting,
+            place: BoardToolPlace.primary,
+          ),
+        ...meTeachingTools(context, ref),
+        if (feed) ...[
+          BoardTool.keyed(
+            key: const ValueKey('me-calendar-download'),
+            icon: Icons.download_outlined,
+            label: l10n.meCalendarDownload,
+            onPressed: items == null ? null : () => unawaited(_save(items)),
+          ),
+          BoardTool.keyed(
+            key: const ValueKey('me-calendar-subscribe'),
+            icon: Icons.event_repeat_outlined,
+            label: l10n.meCalendarSubscribe,
+            onPressed: () => showMeCalendarFeedSheet(context),
+          ),
         ],
-      ),
-      body: AppBoard<MeCalendarItem>(
+      ],
+      child: AppBoard<MeCalendarItem>(
         key: const ValueKey('me-calendar'),
         controller: board,
         read: read,
@@ -151,6 +152,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
         onNew: meetings ? _newMeeting : null,
         filters: MeCalendarFilters(
           businesses: _businesses,
+          tests: ref.watch(myDevelopmentWorkspaceIdsProvider),
           offered: MeCalendarFilter.offered(known ?? const [], _kinds),
           business: _business,
           kinds: _kinds,

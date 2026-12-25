@@ -6,8 +6,8 @@
 // time in its zone and until when he cancels free; he adds it to his calendar, and its details still offer that later; he
 // cancels after being shown what he cancels, and the place is given back. A full class and his place on a waiting list
 // have no button. In Me's own list his classes stand under
-// his place bookings: the booked one with its free cancellation, the waiting place with its rank; cancelling it there
-// moves it to Cancelled.
+// his place bookings: the booked one with its free cancellation, the waiting place with its rank; a tap opens a class
+// with what can be done about it, and cancelling it there moves it to Cancelled.
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/data/host_read.dart' show PersonalSource;
 import 'package:deskilo/core/demo/data/demo_sessions.dart' show DemoSessionBooking;
@@ -15,6 +15,7 @@ import 'package:deskilo/core/demo/data/my_reservations_repository.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/seed/demo_course_features.dart';
+import 'package:deskilo/core/ui/app_durations.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:deskilo/features/sessions/providers/my_sessions_providers.dart';
@@ -53,6 +54,11 @@ void main() {
       final (:fixture, :saved) = await pumpStudioInMe(tester, size: size);
       final business = fixture.workspaces.workspaces.firstWhere((w) => w.id == demoFirstSpaceId);
 
+      // on the smallest phone the page's main act stands behind the dots with the others
+      if (_key('me-discover-classes').evaluate().isEmpty) {
+        await tester.tap(_key('directory-advanced'));
+        await tester.pumpAndSettle();
+      }
       await tester.tap(_key('me-discover-classes'));
       await tester.pumpAndSettle();
       for (final (id, why) in [(demoFullClass, 'it is full'), (demoWaitedClass, 'he waits for a place in it')]) {
@@ -87,6 +93,9 @@ void main() {
       expect(saved.values.single, contains('LOCATION:${business.name}'));
       expect(saved.values.single, contains('SUMMARY:Barre'));
       expect(_key('class-booked'), findsNothing);
+      // the notice that it was saved stands over the last class of the list for a moment
+      await tester.pump(AppDurations.notice);
+      await tester.pumpAndSettle();
 
       await _tap(tester, _key(demoFreeClass));
       expect(_key('class-offer-calendar'), findsOneWidget, reason: 'a booked class can still be added to a calendar');
@@ -123,14 +132,27 @@ void main() {
         of: list,
         matching: find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith(prefix)),
       );
-      expect(rowOf('my-session-cancel-by-'), findsWidgets, reason: 'a booked class says until when it is cancelled free');
-      expect(rowOf('my-session-giveUp-'), findsWidgets, reason: 'a waiting place is given up from the list');
-      // the act, not the line that says until when it is free
-      final cancel = find.descendant(of: rowOf('my-session-cancel-'), matching: find.byType(TextButton), matchRoot: true).first;
-      final row = (tester.widget(cancel).key! as ValueKey<String>).value.replaceFirst('my-session-cancel-', '');
-      await _tap(tester, cancel);
+      String rowIn(String prefix, Finder part) =>
+          (tester.widget(part.first).key! as ValueKey<String>).value.replaceFirst(prefix, '');
+      Future<void> press(String key) async {
+        await tester.tap(_key(key));
+        await tester.pumpAndSettle();
+      }
+
+      final waits = find.ancestor(of: find.textContaining('On the waiting list'), matching: rowOf('my-session-state-'));
+      expect(waits, findsWidgets, reason: 'a waiting place says its rank');
+      final waiting = rowIn('my-session-state-', waits);
+      await _tap(tester, _key('my-session-card-$waiting'));
+      expect(_key('my-session-giveUp-$waiting'), findsOneWidget, reason: 'a waiting place is given up in its details');
+      await press('my-session-sheet-close');
+
+      final free = rowOf('my-session-cancel-by-');
+      expect(free, findsWidgets, reason: 'a booked class says until when it is cancelled free');
+      final row = rowIn('my-session-cancel-by-', free);
+      await _tap(tester, _key('my-session-card-$row'));
+      await press('my-session-cancel-$row');
       expect(tester.widget<Text>(_key('my-session-question')).data, contains(business.name));
-      await _tap(tester, _key('my-session-confirm'));
+      await press('my-session-confirm');
       expect(_key('my-session-card-$row'), findsNothing, reason: 'a cancelled class leaves Upcoming');
       await _tap(tester, _key('my-reservations-tab-cancelled'));
       expect(_key('my-session-card-$row'), findsOneWidget);

@@ -3,7 +3,7 @@
 // #4618 -- every page shows, at its top left, the menu or a way back. On the desk the sidebar is the menu; in the shell's
 // tabs the bottom bar is; a pushed page has the back its route implies. A page reached by a link, with nothing below it to
 // go back to, had neither: [PageBackButton] is its back -- it pops when there is a page below, and otherwise goes to the
-// nearest address above this one that the router knows (the home at worst).
+// nearest address above this one that the router knows (the home at worst, which for a page of Me is Me).
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -11,22 +11,25 @@ import 'page_title.dart';
 
 /// The back of a page that may have nothing below it.
 class PageBackButton extends StatelessWidget {
-  const PageBackButton({super.key});
+  const PageBackButton({super.key, this.home = '/'});
+
+  /// Where it leads when no address above the page is known. The bare address may open a business.
+  final String home;
 
   /// The leading a page's own bar needs, or null where it has one already: on the desk (the sidebar is the menu), in the
-  /// shell's tabs (the bottom bar is), and where the route implies its back.
-  static Widget? fallback(BuildContext context) {
+  /// shell's tabs (the bottom bar is), and where the route implies its back. It leads to [home] at worst.
+  static Widget? fallback(BuildContext context, {String home = '/'}) {
     if (context.getInheritedWidgetOfExactType<DeskPlaceLabel>() != null) return null;
     if (context.findAncestorWidgetOfExactType<StatefulNavigationShell>() != null) return null;
     final route = ModalRoute.of(context);
     // only the page on top needs one; a page under another (a step over its guide) has its own
     if (route != null && (!route.isCurrent || route.impliesAppBarDismissal)) return null;
     if (GoRouter.maybeOf(context) == null) return null;
-    return const PageBackButton(key: ValueKey('page-back'));
+    return PageBackButton(key: const ValueKey('page-back'), home: home);
   }
 
-  /// The nearest address above [uri] that [router] knows; the home when none is.
-  static String parentOf(GoRouter router, Uri uri) {
+  /// The nearest address above [uri] that [router] knows; [home] when none is.
+  static String parentOf(GoRouter router, Uri uri, {String home = '/'}) {
     final segments = [...uri.pathSegments];
     while (segments.isNotEmpty) {
       segments.removeLast();
@@ -34,9 +37,10 @@ class PageBackButton extends StatelessWidget {
       final candidate = '/${segments.join('/')}';
       if (router.configuration.findMatch(Uri.parse(candidate)).isNotEmpty) return candidate;
     }
-    return '/';
+    return home;
   }
 
+  /// Pops to the page below, or goes to the address above this one.
   @override
   Widget build(BuildContext context) => IconButton(
     icon: const BackButtonIcon(),
@@ -48,7 +52,7 @@ class PageBackButton extends StatelessWidget {
         return;
       }
       final router = GoRouter.of(context);
-      router.go(parentOf(router, router.routeInformationProvider.value.uri));
+      router.go(parentOf(router, router.routeInformationProvider.value.uri, home: home));
     },
   );
 }

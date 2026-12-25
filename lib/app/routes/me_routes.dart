@@ -17,6 +17,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/routes.dart';
+import '../../features/auth/presentation/screens/linked_accounts_screen.dart';
 import '../../features/auth/providers/auth_providers.dart';
 import '../../features/directory/domain/conversation_link.dart';
 import '../../features/directory/presentation/account_messenger_screen.dart';
@@ -24,6 +25,7 @@ import '../../features/directory/presentation/connections_screen.dart';
 import '../../features/directory/presentation/directory_pages.dart';
 import '../../features/me/domain/me_calendar.dart';
 import '../../features/me/domain/me_typed_day.dart';
+import '../../features/me/presentation/me_account_page.dart';
 import '../../features/me/presentation/me_calendar_entry.dart';
 import '../../features/me/presentation/me_calendar_screen.dart';
 import '../../features/me/presentation/me_data_tab.dart';
@@ -39,10 +41,15 @@ import '../../features/me/providers/me_calendar_providers.dart';
 import '../../features/me/providers/personal_return_providers.dart';
 import '../../features/me/providers/personal_shell_providers.dart';
 import '../../features/money/presentation/screens/my_finances_screen.dart';
+import '../../features/profile/presentation/screens/personal_info_screen.dart';
+import '../../features/profile/presentation/screens/privacy_screen.dart';
 import '../../features/profile/presentation/screens/profiles_screen.dart';
+import '../../features/profile/presentation/widgets/regional_formats_section.dart';
+import '../../features/reservations/domain/my_reservations_composition.dart';
 import '../../features/reservations/presentation/widgets/my_reservations_body.dart';
 import '../../features/sessions/domain/my_sessions_list.dart';
 import '../../features/sessions/presentation/my_sessions_list_section.dart';
+import '../../features/sessions/providers/my_sessions_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../route_env.dart';
 import '../shell/space_entry.dart';
@@ -141,9 +148,17 @@ List<RouteBase> _legacyMe() => [
             '/account-activity', pickQuery(state.uri, const ['workspace'])),
       ),
       GoRoute(path: MeTab.me.path, redirect: (context, state) => '/me?tab=me'),
+      for (final (page, before) in const [
+        ('connections', '/connections'),
+        ('linked', Routes.linkedAccounts),
+        ('privacy', Routes.privacy),
+        ('personal', Routes.settingsPersonalInfo),
+      ])
+        GoRoute(path: '${MeTab.me.path}/$page', redirect: (context, state) => before),
+      // #3697 — the person's own Region & formats: no business and no feature needed (they apply on every personal page)
       GoRoute(
-        path: '${MeTab.me.path}/connections',
-        redirect: (context, state) => '/connections',
+        path: Routes.meFormats,
+        builder: (context, state) => const RegionalFormatsScreen(mine: true),
       ),
     ];
 
@@ -203,7 +218,25 @@ StatefulShellRoute _personalShell(RouteEnv env) =>
                       path: 'connections',
                       builder: (context, state) => const ConnectionsScreen(),
                     ),
+                    GoRoute(
+                      path: 'linked',
+                      builder: (context, state) => const LinkedAccountsScreen(),
+                    ),
+                    // `/privacy` stays the page for whoever is not signed in, and a step of the consent
+                    GoRoute(
+                      path: 'privacy',
+                      builder: (context, state) =>
+                          PrivacyScreen(myDataPath: meDataRoute(view: MeDataView.profile)),
+                    ),
+                    GoRoute(
+                      path: 'personal',
+                      builder: (context, state) => const PersonalInfoScreen(mine: true),
+                    ),
                   ],
+                ),
+                GoRoute(
+                  path: 'formats',
+                  builder: (context, state) => const RegionalFormatsScreen(mine: true),
                 ),
               ],
             ),
@@ -288,26 +321,44 @@ StatefulShellRoute _personalShell(RouteEnv env) =>
             ),
           ],
         ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: MeTab.data.path,
-              builder: (context, state) => _kept(
-                MeTab.data,
-                MeDataTab(
-                  view: MeDataView.fromQuery(state.uri.queryParameters['view']),
-                  workspaceId: state.uri.queryParameters['workspace'],
-                  finances: MyFinancesScreen(
-                      workspaceId: state.uri.queryParameters['workspace']),
-                  // #3634 -- the person's classes under the place bookings of each tab
-                  reservations: MyReservationsBody(
-                    beside: (query, tab, source, orElse) => MySessionsListSection(
-                        query: query, tab: MySessionsTab.values.byName(tab.name), source: source, orElse: orElse),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
+        _dataBranch(),
       ],
     );
+
+/// My data: the finances, the reservations with the classes, and what each business keeps about the person.
+StatefulShellBranch _dataBranch() => StatefulShellBranch(
+  routes: [
+    GoRoute(
+      path: MeTab.data.path,
+      builder: (context, state) => _kept(
+        MeTab.data,
+        MeDataTab(
+          view: MeDataView.fromQuery(state.uri.queryParameters['view']),
+          workspaceId: state.uri.queryParameters['workspace'],
+          finances: (viewOf) => MyFinancesScreen(
+            workspaceId: state.uri.queryParameters['workspace'],
+            viewOf: viewOf,
+          ),
+          // #3634 -- the person's classes under the place bookings of each tab
+          reservations: (viewOf) => MyReservationsBody(
+            viewOf: viewOf,
+            tests: (ref) => ref.watch(myDevelopmentWorkspaceIdsProvider),
+            beside: (
+              businesses: (ref, query) => switch (ref.watch(shownMySessionsProvider(query))) {
+                final read? => myReservationsBusinesses(read, nameOf: (row) => row.workspaceName),
+                _ => const {},
+              },
+              list: (query, filter, orElse) => MySessionsListSection(
+                query: query,
+                tab: MySessionsTab.values.byName(filter.tab.name),
+                source: filter.business?.source,
+                workspaceId: filter.business?.id,
+                orElse: orElse,
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  ],
+);

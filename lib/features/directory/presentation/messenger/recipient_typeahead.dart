@@ -6,12 +6,14 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/me_kit/me_entry.dart';
+import '../../../../core/ui/me_kit/me_face.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../domain/messenger.dart';
 import '../../domain/recipient_search.dart';
 import '../../providers/directory_providers.dart';
 import '../../providers/messenger_providers.dart';
 import '../../providers/personal_directory_providers.dart';
-import '../reachable_directory.dart';
 import 'open_inbox_entry.dart';
 
 /// #2472 — the new-discussion search suggests as I type, from the first
@@ -154,16 +156,22 @@ class _Suggestions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final highlighted = AutocompleteHighlightedOption.of(context);
+    final highlighted = AutocompleteHighlightedOption.of(context), t = MeTokens.of(context);
     return Align(
-      alignment: Alignment.topLeft,
+      alignment: AlignmentDirectional.topStart,
       child: Material(
         key: const ValueKey('recipient-suggestions'),
         elevation: 4,
+        color: t.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: MeRadius.controlAll,
+          side: BorderSide(color: t.decorativeBorder),
+        ),
+        clipBehavior: Clip.antiAlias,
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxHeight: 320),
           child: ListView.builder(
-            padding: EdgeInsets.zero,
+            padding: const EdgeInsets.symmetric(vertical: MeSpace.s1),
             shrinkWrap: true,
             itemCount: options.length,
             itemBuilder: (context, i) => Builder(
@@ -186,19 +194,18 @@ class _Suggestions extends StatelessWidget {
 
   Widget _row(BuildContext context, Recipient r, bool selected) {
     final l = context.l10n;
-    final detail = r.isGroup
-        ? l.taxRefGroup
-        : r.workspaces.join(', ');
-    return Semantics(
-      button: true,
-      label: l.portalWriteTo(r.name),
-      child: ListTile(
-        key: ValueKey('recipient-suggestion-${r.key}'),
-        selected: selected,
-        leading: RecipientAvatar(name: r.name, group: r.isGroup),
-        title: Text(r.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-        subtitle: Text(detail, maxLines: 1, overflow: TextOverflow.ellipsis),
-        onTap: () => onSelected(r),
+    final detail = r.isGroup ? l.taxRefGroup : r.workspaces.join(', ');
+    return MergeSemantics(
+      child: Semantics(
+        label: l.portalWriteTo(r.name),
+        child: MeEntry(
+          key: ValueKey('recipient-suggestion-${r.key}'),
+          open: selected,
+          face: r.isGroup ? const MeFace.group() : MeFace.person(r.name),
+          title: r.name,
+          lines: [if (detail.isNotEmpty) Text(detail, maxLines: 1, overflow: TextOverflow.ellipsis)],
+          onTap: () => onSelected(r),
+        ),
       ),
     );
   }

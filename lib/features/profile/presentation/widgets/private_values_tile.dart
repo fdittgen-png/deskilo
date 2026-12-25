@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/privacy/private_values.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/row_sign.dart';
 import '../../domain/personal_preferences.dart';
 import '../../providers/personal_preferences_providers.dart';
 import '../../providers/profile_providers.dart';
@@ -38,7 +39,7 @@ class PrivateValuesTile extends ConsumerWidget {
     final l10n = context.l10n;
     return SwitchListTile(
       key: const ValueKey('settings-private-values'),
-      secondary: const Icon(Icons.visibility_off_outlined),
+      secondary: const RowSign(Icons.visibility_off_outlined),
       title: Text(l10n.privateValuesTitle),
       subtitle: Text(l10n.privateValuesHint),
       value: ref.watch(privateValuesMaskedProvider),

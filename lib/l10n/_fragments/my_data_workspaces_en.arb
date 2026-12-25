@@ -4,7 +4,7 @@
   "@meDataWorkspacesTitle": {
     "description": "#2557 C3 the per-workspace export card title."
   },
-  "meDataWorkspacesScope": "Each business exports what it holds about you — membership, reservations, ledger and invoices — from its own server, one file per business. Your personal account's part is the card above.",
+  "meDataWorkspacesScope": "Each business exports what it holds about you — membership, reservations, ledger and invoices — from its own server, one file per business. Your personal account's part is above.",
   "@meDataWorkspacesScope": {
     "description": "#2557 C3 what each workspace's export covers."
   },

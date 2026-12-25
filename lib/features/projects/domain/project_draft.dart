@@ -3,8 +3,8 @@
 // What the projects editor files. Amounts stay the decimal text the person
 // typed (point-separated); the server reads them as numbers.
 import 'project.dart';
+import 'project_amount.dart' show projectAmountText;
 import 'project_dates.dart' show projectDay;
-import 'project_rules.dart' show projectNumberInput;
 
 /// A project as the form files it: a new one, or the change of one.
 class ProjectDraft {
@@ -49,7 +49,7 @@ class ProjectDraft {
     },
     hours: p.hours,
     budget: switch (p.budget) {
-      final b? => projectNumberInput(b),
+      final b? => projectAmountText(b),
       null => null,
     },
   );
@@ -104,6 +104,20 @@ class ProjectEntryDraft {
 
   /// What the supplier asks before VAT.
   final String? costNet;
+
+  /// The same entry filed under [id].
+  ProjectEntryDraft under(String id) => ProjectEntryDraft(
+    id: id,
+    kind: kind,
+    project: project,
+    label: label,
+    day: day,
+    minutes: minutes,
+    atTime: atTime,
+    supplier: supplier,
+    sell: sell,
+    costNet: costNet,
+  );
 }
 
 /// The sales draft of an entry: [issued] is its invoice once it was issued;

@@ -7,7 +7,9 @@
 import 'package:deskilo/features/directory/domain/discovery_paging.dart';
 import 'package:deskilo/features/directory/domain/place_summary.dart';
 import 'package:deskilo/features/directory/domain/public_workspace.dart';
+import 'package:deskilo/features/directory/presentation/directory_screen.dart';
 import 'package:deskilo/features/directory/presentation/discovery_list_view.dart';
+import 'package:deskilo/features/directory/providers/discovery_listing_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -37,6 +39,19 @@ DiscoveryResults _results({List<String> refused = const []}) =>
       refused: refused,
     );
 
+/// The two places, and a directory that did not answer; [asked] each time the directories are read.
+class _PartlyAnswered extends DiscoveryListing {
+  _PartlyAnswered(this.asked);
+
+  final VoidCallback asked;
+
+  @override
+  Future<DiscoveryResults> build(DiscoveryFilter filter) async {
+    asked();
+    return _results(refused: const ['https://dead.example']);
+  }
+}
+
 Future<void> _pump(WidgetTester tester, DiscoveryResults results) async {
   await pumpApp(
     tester,
@@ -47,9 +62,7 @@ Future<void> _pump(WidgetTester tester, DiscoveryResults results) async {
         selected: null,
         onView: (_) {},
         onLocate: (_) {},
-        onClear: () {},
-        onAllKinds: () {},
-        onClearFacets: () {},
+        nothing: const SizedBox.shrink(),
       ),
     ),
     size: const Size(390, 1200),
@@ -94,7 +107,17 @@ void main() {
     'one directory failed, two places loaded: a notice with Try again, '
     'and Details at the end',
     (tester) async {
-      await _pump(tester, _results(refused: const ['https://dead.example']));
+      var asked = 0;
+      await pumpApp(
+        tester,
+        const DirectoryScreen(),
+        size: const Size(390, 1200),
+        overrides: [
+          ...standardTestOverrides(auth: FakeAuthRepository.signedIn()),
+          discoveryListingProvider.overrideWith2((_) => _PartlyAnswered(() => asked++)),
+        ],
+      );
+      await tester.pumpAndSettle();
       final notice = find.byKey(
         const ValueKey('directory-portal-directory-unavailable'),
       );
@@ -110,6 +133,10 @@ void main() {
         greaterThan(tester.getTopLeft(find.text('Studio Sud')).dy),
         reason: 'Details closes the list',
       );
+      expect(asked, 1);
+      await tester.tap(find.descendant(of: notice, matching: find.text('Try again')));
+      await tester.pumpAndSettle();
+      expect(asked, 2);
     },
   );
 }

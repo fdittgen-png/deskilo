@@ -27,6 +27,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:schedule_board/schedule_board.dart';
 
+import '../../helpers/board_finders.dart';
 import '../../helpers/pump_app.dart';
 
 final _now = DateTime(2026, 5, 13, 8);
@@ -306,15 +307,16 @@ void main() {
         ],
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('me-calendar-download')));
-      await tester.pumpAndSettle();
+      // the file and the address stand behind the three dots of the page
+      await press(tester, find.byKey(const ValueKey('me-calendar-more')));
+      await press(tester, find.byKey(const ValueKey('me-calendar-download')));
       expect(saved.keys, ['calendar-2026-05-13.ics']);
       expect(
         utf8.decode(saved.values.single).replaceAll('\r\n ', ''),
         contains('UID:${meCalendarUid(_items.first)}'),
       );
-      await tester.tap(find.byKey(const ValueKey('me-calendar-subscribe')));
-      await tester.pumpAndSettle();
+      await press(tester, find.byKey(const ValueKey('me-calendar-more')));
+      await press(tester, find.byKey(const ValueKey('me-calendar-subscribe')));
       expect(find.byKey(const ValueKey('me-calendar-feed')), findsOneWidget);
     },
   );

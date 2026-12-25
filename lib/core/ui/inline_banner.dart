@@ -5,6 +5,8 @@ import '../data/unreadable_rows.dart';
 import '../l10n/context_l10n.dart';
 import '../theme/app_radius.dart';
 import '../theme/app_spacing.dart';
+import 'me_kit/me_says.dart';
+import 'me_kit/me_tokens.dart';
 
 /// Visual weight of an [InlineBanner].
 enum InlineBannerSeverity {
@@ -61,6 +63,17 @@ class InlineBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final me = Theme.of(context).extension<MeTokens>();
+    if (me != null) {
+      return MeNotice(
+        text: text,
+        icon: icon,
+        color: severity == InlineBannerSeverity.info ? me.interactiveBorder : null,
+        action: actionLabel,
+        actionKey: actionKey,
+        onAction: onAction,
+      );
+    }
     final scheme = Theme.of(context).colorScheme;
     final (Color background, Color foreground) = switch (severity) {
       InlineBannerSeverity.error => (

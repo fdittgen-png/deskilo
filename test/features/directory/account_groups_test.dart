@@ -104,6 +104,8 @@ void main() {
     final r = await pump(tester);
     await tester.tap(find.byKey(const ValueKey('inbox-entry-g1')));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('context-thread-more')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('agroup-info')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('agroup-rename')));
@@ -128,7 +130,8 @@ void main() {
     await pump(tester, admin: false);
     await tester.tap(find.byKey(const ValueKey('inbox-entry-g1')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('agroup-info')));
+    // the name of the group opens the same sheet as its three dots
+    await tester.tap(find.byKey(const ValueKey('agroup-title')));
     await tester.pumpAndSettle();
     for (final k in [
       'agroup-rename',

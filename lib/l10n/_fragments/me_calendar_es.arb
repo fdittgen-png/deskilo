@@ -11,11 +11,11 @@
   "@meCalendarTitle": {
     "description": "#4735 the Me calendar's page and menu entry"
   },
-  "meCalendarAllBusinesses": "Todas las empresas",
+  "meCalendarAllBusinesses": "Todos los negocios",
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
   },
-  "meCalendarBusinessFilter": "Empresa",
+  "meCalendarBusinessFilter": "Negocio",
   "@meCalendarBusinessFilter": {
     "description": "#4735 the business filter's label"
   },

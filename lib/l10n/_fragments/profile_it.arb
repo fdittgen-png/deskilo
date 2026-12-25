@@ -4,7 +4,7 @@
   "whatsappNotShared": "Non condiviso",
   "whatsappFieldLabel": "Numero WhatsApp",
   "whatsappHint": "+39 333 123 4567",
-  "whatsappHelper": "Facoltativo. Visibile ai membri dei suoi spazi per contattarla su WhatsApp. Lasci vuoto per smettere di condividerlo.",
+  "whatsappHelper": "Facoltativo. Visibile ai membri dei suoi posti per contattarla su WhatsApp. Lasci vuoto per smettere di condividerlo.",
   "whatsappSaved": "Numero WhatsApp salvato",
   "whatsappSaveFailed": "Impossibile salvare il numero WhatsApp",
   "profileStatusTitle": "Stato",
@@ -54,7 +54,7 @@
   "@privacyExportShareText": {
     "description": "#719 - privacy & data"
   },
-  "privacyErase": "Lasciare questo spazio e cancellare i miei dati",
+  "privacyErase": "Lasciare questa attività e cancellare i miei dati",
   "@privacyErase": {
     "description": "#719 - privacy & data"
   },
@@ -62,7 +62,7 @@
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
-  "privacyEraseOwner": "Un proprietario prima cede lo spazio (Membri e piani → Comproprietà).",
+  "privacyEraseOwner": "Un proprietario prima cede l'attività (Membri e piani → Comproprietà).",
   "@privacyEraseOwner": {
     "description": "#719 - privacy & data"
   },
@@ -188,7 +188,7 @@
   "backendPendingBody": "Questa sessione gira ancora su {active}. {saved} subentrerà quando chiude e riapre l'app.",
   "backendPendingUndo": "Annulla",
   "backendPendingUndone": "Annullato — il server precedente è tornato.",
-  "privacyEraseTarget": "Questo cancella i Suoi dati solo in {space}. I Suoi altri spazi e le altre installazioni conservano i propri dati.",
+  "privacyEraseTarget": "Questo cancella i Suoi dati solo in {space}. Le altre attività e le altre installazioni conservano i propri dati.",
   "@privacyEraseTarget": {
     "description": "#2558 account rights: exact target and retention honesty",
     "placeholders": {
@@ -197,7 +197,7 @@
       }
     }
   },
-  "privacyErasedIn": "I Suoi dati in {space} sono cancellati. Ciò che lo spazio deve conservare resta per il suo periodo di conservazione; le altre installazioni non sono interessate.",
+  "privacyErasedIn": "I Suoi dati in {space} sono cancellati. Ciò che l'attività deve conservare resta per il suo periodo di conservazione; le altre installazioni non sono interessate.",
   "@privacyErasedIn": {
     "description": "#2558 account rights: exact target and retention honesty",
     "placeholders": {

@@ -3,6 +3,10 @@
   "@discoveryKindAll": {
     "description": "#3554 Discover: the chip that shows businesses of every kind; also the way back from a kind with no result"
   },
+  "discoveryKindsLabel": "Kind of business",
+  "@discoveryKindsLabel": {
+    "description": "What the line of kinds in Discover is, for a screen reader."
+  },
   "discoveryKindCoworking": "Coworking",
   "@discoveryKindCoworking": {
     "description": "#3554 Discover: chip narrowing the search to coworking spaces (plural sense)"

@@ -12,7 +12,5 @@
   "conversationSendUnconfirmed": "Remise non confirmée : le message est peut-être arrivé, peut-être pas. Relisez la conversation avant de le renvoyer.",
   "conversationSendReview": "Relire",
   "conversationLinkRefused": "Cette conversation ne vous est pas accessible. Rien n’a été ouvert.",
-  "conversationLinkUnreachable": "Cette conversation n’a pas pu être vérifiée, car son serveur n’a pas répondu. Rien n’a été ouvert.",
-  "inboxMoreActions": "Plus d’actions",
-  "inboxRequestsCount": "Demandes : {count}"
+  "conversationLinkUnreachable": "Cette conversation n’a pas pu être vérifiée, car son serveur n’a pas répondu. Rien n’a été ouvert."
 }

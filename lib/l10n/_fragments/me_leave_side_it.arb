@@ -6,5 +6,27 @@
         "type": "String"
       }
     }
+  },
+  "meLeavePlace": "{sides, plural, one{Lascia questo posto} other{Esci da {name}}}",
+  "@meLeavePlace": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meLeaveTestPlace": "{sides, plural, one{Lascia questo posto} other{Esci da {name} (Attività di prova)}}",
+  "@meLeaveTestPlace": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

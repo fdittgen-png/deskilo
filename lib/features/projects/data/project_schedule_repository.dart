@@ -4,6 +4,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:schedule_board_core/schedule_board_core.dart';
 
+import '../../../core/trace/trace_logger.dart';
 import '../domain/project_schedule.dart';
 import 'project_command.dart';
 
@@ -26,12 +27,14 @@ class ProjectScheduleRepository {
   /// The schedule of [project] of [workspace], read strictly.
   Future<ProjectSchedule> read(String workspace, String project) async {
     final r = JsonReader.of(await _run(workspace, 'read', {'project': project}), context: _context);
+    final links = r.objects('links', _link);
     return ProjectSchedule(
       title: r.string('title'),
       starts: _day(r, 'starts')!,
       ends: _day(r, 'ends'),
       tasks: r.objects('tasks', _task),
-      links: r.objects('links', _link),
+      links: links.nonNulls.toList(),
+      linksUnread: links.contains(null),
     );
   }
 
@@ -88,14 +91,14 @@ class ProjectScheduleRepository {
     revision: r.intOrNull('revision'),
   );
 
-  /// One link as the door answers it. A kind this app does not know is an error: the plan would be wrong without it.
-  static TaskLink _link(JsonReader r) {
-    final wire = r.string('kind');
-    return TaskLink(
-      r.string('from'),
-      r.string('to'),
-      kind: _kinds[wire] ?? (throw FormatException('$_context: unknown link kind', wire)),
-      lag: r.intOrNull('lag') ?? 0,
-    );
+  /// One link as the door answers it; null for one of a kind this app does not know, which [ProjectSchedule.linksUnread]
+  /// tells of.
+  static TaskLink? _link(JsonReader r) {
+    final wire = r.string('kind'), kind = _kinds[wire];
+    if (kind == null) {
+      TraceLogger.instance.warn('projects', 'unknown kind of link on the wire: $wire');
+      return null;
+    }
+    return TaskLink(r.string('from'), r.string('to'), kind: kind, lag: r.intOrNull('lag') ?? 0);
   }
 }

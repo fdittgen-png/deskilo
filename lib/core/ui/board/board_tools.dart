@@ -28,10 +28,20 @@ class BoardTool {
     required this.label,
     required this.onPressed,
     this.place = BoardToolPlace.menu,
-  });
+  }) : _key = null;
+
+  /// A tool known by [key], which it had before it stood among the tools.
+  const BoardTool.keyed({
+    required Key this._key,
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+    this.place = BoardToolPlace.menu,
+  }) : toolKey = '';
 
   /// What it is called in the key of its control.
   final String toolKey;
+  final Key? _key;
   final IconData icon;
   final String label;
 
@@ -39,14 +49,22 @@ class BoardTool {
   final VoidCallback? onPressed;
   final BoardToolPlace place;
 
-  Key get key => ValueKey('board-tool-$toolKey');
+  Key get key => _key ?? ValueKey('board-tool-$toolKey');
 }
 
 class BoardTools extends StatelessWidget {
-  const BoardTools({required this.tools, required this.room, super.key});
+  const BoardTools({
+    required this.tools,
+    required this.room,
+    this.moreKey = const ValueKey('board-tools-more'),
+    super.key,
+  });
 
   final List<BoardTool> tools;
   final ToolbarRoom room;
+
+  /// The key of the three dots.
+  final Key moreKey;
 
   @override
   Widget build(BuildContext context) {
@@ -73,17 +91,21 @@ class BoardTools extends StatelessWidget {
           ),
         if (behind.isNotEmpty)
           MenuAnchor(
+            // no wider than the window: a long name goes on in a second line
+            crossAxisUnconstrained: false,
             menuChildren: [
-              for (final tool in behind)
+              for (final (i, tool) in behind.indexed)
                 MenuItemButton(
                   key: tool.key,
+                  // the keys reach the menu from here: the arrows walk it, Esc closes it
+                  autofocus: i == 0,
                   onPressed: tool.onPressed,
                   leadingIcon: Icon(tool.icon),
                   child: Text(tool.label),
                 ),
             ],
             builder: (context, menu, _) => IconButton(
-              key: const ValueKey('board-tools-more'),
+              key: moreKey,
               tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
               icon: const Icon(Icons.more_vert),
               onPressed: () => menu.isOpen ? menu.close() : menu.open(),

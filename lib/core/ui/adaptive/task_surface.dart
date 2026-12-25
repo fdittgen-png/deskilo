@@ -34,6 +34,8 @@ import 'package:flutter/material.dart';
 
 import '../app_dialog.dart';
 import '../kit/kit_metrics.dart';
+import '../me_kit/me_side_panel.dart';
+import '../me_kit/me_tokens.dart';
 import '../open_modal.dart';
 import 'task_session.dart';
 import 'window_class.dart';
@@ -75,7 +77,7 @@ abstract final class TaskSurfaceMetrics {
 
   /// The scrim over the page beside a side panel: light, the page stays
   /// readable.
-  static const Color sidePanelScrim = Color(0x1F000000);
+  static const Color sidePanelScrim = MeTokens.veil;
 
   /// The scrim under a sheet or a dialog (the framework's own).
   static const Color modalScrim = Colors.black54;
@@ -88,13 +90,16 @@ abstract final class TaskSurfaceMetrics {
   static const Duration exit = Duration(milliseconds: 200);
 }
 
-/// The container a task of [size] takes in a window of [windowClass].
-_TaskContainer _containerFor(TaskSize size, WindowClass windowClass) =>
-    switch (windowClass) {
+/// The container a task of [size] takes in the window of [context]. In Me a task comes from below wherever there is no room
+/// for the panel at the side, as everything does that opens there.
+_TaskContainer _containerFor(TaskSize size, BuildContext context) =>
+    switch (WindowClass.of(context)) {
       WindowClass.compact when size == TaskSize.review || size == TaskSize.question => _TaskContainer.page,
       _ when size == TaskSize.review => _TaskContainer.widePanel,
       WindowClass.compact => _TaskContainer.sheet,
       WindowClass.medium when size == TaskSize.beside => _TaskContainer.halfPanel,
+      WindowClass.medium when size == TaskSize.standard && Theme.of(context).extension<MeTokens>() != null =>
+        _TaskContainer.sheet,
       WindowClass.medium => _TaskContainer.dialog,
       _ => switch (size) {
         TaskSize.short || TaskSize.wide || TaskSize.question => _TaskContainer.dialog,
@@ -177,7 +182,7 @@ Future<T?> _pushTask<T>(
     builder: builder,
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
     themes: InheritedTheme.capture(from: context, to: navigator.context),
-    container: _containerFor(size, WindowClass.of(context)),
+    container: _containerFor(size, context),
   );
   if (sessionKey != null) {
     _openTasks[sessionKey] = route;
@@ -318,7 +323,7 @@ class _TaskPresenterState extends State<_TaskPresenter> {
 
   @override
   Widget build(BuildContext context) {
-    final container = _containerFor(_route.size, WindowClass.of(context));
+    final container = _containerFor(_route.size, context);
     _follow(container);
     final body = KeyedSubtree(
       key: _bodyKey,
@@ -405,6 +410,12 @@ class _TaskPresenterState extends State<_TaskPresenter> {
     ),
   );
 
+  Widget _atTop(Widget body) => SafeArea(
+    left: false,
+    right: false,
+    child: Align(alignment: Alignment.topCenter, child: body),
+  );
+
   Widget _sidePanel(Widget body, {required double width}) {
     final from = Directionality.of(context) == TextDirection.rtl ? -1.0 : 1.0;
     return Align(
@@ -414,21 +425,20 @@ class _TaskPresenterState extends State<_TaskPresenter> {
           begin: Offset(from, 0),
           end: Offset.zero,
         ).animate(_curve),
-        child: SizedBox(
-          width: width,
-          height: double.infinity,
-          child: _heard(
-            Material(
-              key: const ValueKey('task-side-panel'),
-              elevation: TaskSurfaceMetrics.sidePanelElevation,
-              child: SafeArea(
-                left: false,
-                right: false,
-                child: Align(alignment: Alignment.topCenter, child: body),
+        // a task of Me stands in the panel every other thing of Me opens in
+        child: Theme.of(context).extension<MeTokens>() != null
+            ? _heard(MeSidePanel(key: const ValueKey('task-side-panel'), width: width, child: _atTop(body)))
+            : SizedBox(
+                width: width,
+                height: double.infinity,
+                child: _heard(
+                  Material(
+                    key: const ValueKey('task-side-panel'),
+                    elevation: TaskSurfaceMetrics.sidePanelElevation,
+                    child: _atTop(body),
+                  ),
+                ),
               ),
-            ),
-          ),
-        ),
       ),
     );
   }

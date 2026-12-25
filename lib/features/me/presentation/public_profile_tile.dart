@@ -14,6 +14,7 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/open_modal.dart';
+import '../../../core/ui/row_sign.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../providers/me_providers.dart';
 import '../providers/public_profile_providers.dart';
@@ -72,7 +73,7 @@ class PublicProfileTile extends ConsumerWidget {
       children: [
         SwitchListTile(
           key: const ValueKey('visibility-public-profile'),
-          secondary: const Icon(Icons.public),
+          secondary: const RowSign(Icons.public),
           title: Text(l10n.publicProfileTitle),
           subtitle: read.hasValue
               ? Text(published ? l10n.publicProfileOn : l10n.publicProfileOff)

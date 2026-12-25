@@ -7,6 +7,7 @@
 // unavailable unless its membership fact is in force (#2558 C2: the
 // checked writer takes network references). Widening lists the spaces
 // added and removed.
+import 'package:deskilo/core/ui/me_kit/me_face.dart';
 import 'package:deskilo/features/me/application/me_actions.dart';
 import 'package:deskilo/features/me/domain/audience_space.dart';
 import 'package:deskilo/features/me/domain/personal_workspace_refs.dart';
@@ -49,10 +50,14 @@ PersonalWorkspaceRef _elsewhere(
   label: label,
 );
 
-Future<void> _account(WidgetTester tester, FakeMeRepository me) async {
+Future<void> _account(
+  WidgetTester tester,
+  FakeMeRepository me, {
+  FakeWorkspaceRepository? workspace,
+}) async {
   final router = await pumpMeApp(
     tester,
-    workspace: FakeWorkspaceRepository(workspaces: []),
+    workspace: workspace ?? FakeWorkspaceRepository(workspaces: []),
     me: me,
     extraOverrides: [personalShellEnabledProvider.overrideWithValue(true)],
   );
@@ -241,14 +246,15 @@ void main() {
   });
 
   group('the privacy card', () {
-    testWidgets('names the personal home, asks the three questions first and '
-        'shows every part with its dial (#4921 S5)', (tester) async {
+    testWidgets('names the personal home, asks who reaches me in my own words, '
+        'says whether the public profile is published and shows every part '
+        'with its dial (#4921 S5)', (tester) async {
       await _account(tester, me);
       expect(_key('visibility-home'), findsOneWidget);
       // #3281: words first; the server address is behind a details tile.
       expect(find.text('Your personal home'), findsOneWidget);
       expect(find.textContaining('Personal home: '), findsNothing);
-      // #4758: the Preferences above it are taller (what Me shows), so the tile is brought into view first
+      // the tile stands under every part of the profile, so it is brought into view first
       await tester.ensureVisible(find.text('Your personal home'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Your personal home'));
@@ -257,7 +263,12 @@ void main() {
       expect(find.textContaining('Personal home: '), findsOneWidget);
       expect(find.text('Who can see my contact details?'), findsOneWidget);
       expect(find.text('Who can write to me?'), findsOneWidget);
-      expect(find.text('Is my public profile published?'), findsOneWidget);
+      // Whether my public profile is published is asked by its own switch, which answers in the same line.
+      final published = _key('visibility-public-profile');
+      expect(tester.widget<SwitchListTile>(published).value, isFalse);
+      for (final words in ['Public profile', 'Off: people who are not signed in see nothing of you.']) {
+        expect(find.descendant(of: published, matching: find.text(words)), findsOneWidget, reason: words);
+      }
       expect(_key('visibility-field-identity'), findsOneWidget);
       expect(_key('visibility-field-about'), findsOneWidget);
       expect(_key('visibility-field-presence'), findsOneWidget);
@@ -338,6 +349,35 @@ void main() {
         me.accounts['user-1']!.visibility.of(VisibilityField.contactChannels),
         FieldAudience(VisibilityAudience.chosenSpaces, {me.refOf('ws-1')}),
         reason: 'cancelling writes nothing',
+      );
+    });
+
+    testWidgets('a business and its side for test data share a name: the '
+        'sign and the word of the test side tell them apart', (tester) async {
+      me.workspaceRefs = PersonalWorkspaceRefs(
+        homeInstallationId: me.homeInstallationId,
+        refs: [_here(me, 'ws-1', 'Atelier'), _here(me, 'ws-2', 'Atelier')],
+      );
+      // ws-2 is the one kept for test data
+      await _account(tester, me, workspace: twoSpaces());
+      await _openContact(tester);
+
+      Finder inRow(String id, Finder f) => find.descendant(
+        of: _key('visibility-space-${me.refOf(id)}'),
+        matching: f,
+      );
+      for (final id in ['ws-1', 'ws-2']) {
+        expect(inRow(id, find.text('Atelier')), findsOneWidget);
+        expect(inRow(id, find.byType(MeFace)), findsOneWidget);
+      }
+      expect(inRow('ws-2', find.text('Test business')), findsOneWidget);
+      expect(inRow('ws-2', find.byIcon(Icons.science_outlined)), findsOneWidget);
+      expect(inRow('ws-1', find.text('Test business')), findsNothing);
+      expect(inRow('ws-1', find.byIcon(Icons.science_outlined)), findsNothing);
+      expect(
+        find.textContaining('Same name as another place'),
+        findsNothing,
+        reason: 'where they live tells nothing apart, they live on one home',
       );
     });
 

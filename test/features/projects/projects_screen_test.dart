@@ -32,17 +32,15 @@ void main() {
     );
     await pumpProjects(tester, door);
 
-    expect(find.text(en.projectsTitle('EUR')), findsOneWidget);
+    expect(find.text('Projects'), findsOneWidget, reason: 'the name of the menu, without the currency');
     expect(find.text('Website'), findsOneWidget);
     expect(find.text('Atelier Lumi'), findsOneWidget);
     expect(find.text('Design'), findsOneWidget);
-    expect(find.text('2026-11-01 → …'), findsOneWidget);
+    expect(find.text('Nov 1, 2026, open end'), findsOneWidget);
 
     await _openProject(tester);
-    expect(
-      find.text(en.projectsProgress('1.50', '10', '170.00', '1000')),
-      findsOneWidget,
-    );
+    expect(find.text('Time: 1 h 30 min of 10 h'), findsOneWidget);
+    expect(find.text('Sales before VAT: €170.00 of €1,000.00'), findsOneWidget);
     expect(find.text(en.projectsEntryTitle('Time', 'Design')), findsOneWidget);
     expect(
       find.text(en.projectsAddKind(en.refFacetPerson)),
@@ -105,9 +103,9 @@ void main() {
       at: '/money/projects/p-1',
     );
     Finder on(String id, String text) => find.descendant(of: _card(id), matching: find.text(text));
-    expect(on('t-1', '2026-12-12 · 16 h × €80.00 = €1,280.00 · cost €840.00 (Studio Nord)'), findsOneWidget);
-    expect(on('t-2', '2026-12-12 · 16 h × €80.00 = €1,280.00 · cost €640.00 incl. VAT (Studio Nord)'), findsOneWidget);
-    expect(on('b-1', '2026-12-12 · cost €30.00 (Studio Nord)'), findsOneWidget);
+    expect(on('t-1', 'Dec 12, 2026 · 16 h × €80.00 = €1,280.00 · cost €840.00 (Studio Nord)'), findsOneWidget);
+    expect(on('t-2', 'Dec 12, 2026 · 16 h × €80.00 = €1,280.00 · cost €640.00 incl. VAT (Studio Nord)'), findsOneWidget);
+    expect(on('b-1', 'Dec 12, 2026 · cost €30.00 (Studio Nord)'), findsOneWidget);
     // a person on the team: the name and the role, nothing else
     final said = tester.widgetList<Text>(find.descendant(of: _card('w-1'), matching: find.byType(Text)));
     expect(said.map((t) => t.data), ['Studio Nord', 'Architect']);
@@ -116,7 +114,7 @@ void main() {
   testWidgets('on a phone each project is a card with its line', (tester) async {
     await pumpProjects(tester, FakeProjectDoor(), size: const Size(390, 844));
     expect(
-      find.text('Atelier Lumi · Design · 2026-11-01 → …'),
+      find.text('Atelier Lumi · Design · Nov 1, 2026, open end'),
       findsOneWidget,
     );
     await tester.tap(find.byKey(const ValueKey('project-p-1')));
@@ -141,22 +139,57 @@ void main() {
     expect(find.byKey(const ValueKey('project-gone')), findsOneWidget);
   });
 
+  for (final size in const [Size(390, 844), Size(1440, 900)]) {
+    testWidgets('the name of the open project stands once in its panel at ${size.width.round()} px', (tester) async {
+      await pumpProjects(tester, FakeProjectDoor(), at: '/money/projects/p-1', size: size);
+      expect(
+        find.descendant(of: find.byType(ProjectRecordScreen), matching: find.text('Website')),
+        findsOneWidget,
+      );
+    });
+  }
+
+  testWidgets('an entry of a kind this app does not know shows its name, its day and its text, and offers nothing', (
+    tester,
+  ) async {
+    final door = FakeProjectDoor(
+      entries: [
+        entry('x-1', 'Mileage', label: 'Drive to Lyon', sell: 999, atTime: '2026-12-12T09:00:00Z'),
+        entry('x-2', 'Mileage', label: 'Drive back', sell: 999, invoice: 'd-1', bill: 'b-1', supplier: 's-1'),
+        entry('t-1', 'Time'),
+      ],
+    );
+    await pumpProjects(tester, door, at: '/money/projects/p-1');
+
+    for (final (id, text) in [('x-1', 'Drive to Lyon'), ('x-2', 'Drive back')]) {
+      final said = tester.widgetList<Text>(find.descendant(of: _card(id), matching: find.byType(Text)));
+      expect(said.map((t) => t.data), ['Mileage · $text', 'Dec 12, 2026']);
+      expect(
+        find.descendant(of: _card(id), matching: find.bySubtype<ButtonStyleButton>()),
+        findsNothing,
+      );
+      expect(find.descendant(of: _card(id), matching: find.byType(IconButton)), findsNothing);
+    }
+    // it counts in no total, and the entries beside it keep what they offer
+    expect(find.text('Time: 1 h 30 min of 10 h'), findsOneWidget);
+    expect(find.text('Sales before VAT: €120.00 of €1,000.00'), findsOneWidget);
+    expect(find.byKey(const ValueKey('project-entry-draft-t-1')), findsOneWidget);
+  });
+
   testWidgets('no project yet is said', (tester) async {
     await pumpProjects(tester, FakeProjectDoor(projects: []));
     expect(find.text(en.projectsEmpty), findsOneWidget);
   });
 
-  testWidgets('a category kept from before that names no service category '
-      'shows as not a category', (tester) async {
+  testWidgets('a category the business has not listed shows its name and nothing else', (tester) async {
     final door = FakeProjectDoor(
       projects: [project(category: 'Mentoring', categoryId: null)],
     );
     await pumpProjects(tester, door);
-    final shown = en.projectsCategoryNotListed('Mentoring');
-    expect(find.text(shown), findsOneWidget);
+    expect(find.text('Mentoring'), findsOneWidget);
     await _openProject(tester);
     expect(
-      find.text('Atelier Lumi · $shown · 2026-11-01 → …'),
+      find.text('Atelier Lumi · Mentoring · Nov 1, 2026, open end'),
       findsOneWidget,
     );
   });

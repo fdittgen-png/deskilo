@@ -7,6 +7,7 @@
 // both directions: a route without a class is refused by the policy, a
 // class without a route is a boundary kept alive for nothing.
 import 'package:meta/meta.dart';
+
 import '../core/ui/adaptive/page_measures.dart';
 import 'schema_gate.dart';
 import 'shell/shell_branch.dart';
@@ -132,6 +133,9 @@ const List<RouteRule> routeRules = [
   RouteRule('/me/formats', RouteClass.nativeAccount, measure: PageMeasure.shell),
   RouteRule('/me/account', RouteClass.nativeAccount, measure: PageMeasure.shell),
   RouteRule('/me/account/connections', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/account/linked', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/account/privacy', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/account/personal', RouteClass.nativeAccount, measure: PageMeasure.shell),
   RouteRule('/discover', RouteClass.publicEntry),
   // #2833 — the availability search over the businesses Discover lists; opened from Discover.
   RouteRule('/discover-availability', RouteClass.publicEntry, openedFrom: '/discover', measure: PageMeasure.form),

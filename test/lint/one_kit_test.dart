@@ -28,7 +28,7 @@ List<String> rawCards(Map<String, String> sources) => [
       e.key,
 ];
 
-const _meKit = 'lib/features/me/presentation/kit';
+const _meKit = 'lib/core/ui/me_kit';
 
 final _widget = RegExp(
   r'^class (\w+) extends (?:StatelessWidget|StatefulWidget|ConsumerWidget|'
@@ -64,7 +64,7 @@ void main() {
           dir,
     };
     // #4921 -- the owner's decision (11 Dec 2026): Me, the person's own space, has its own design language. Its
-    // tokens and its dock live in one Me directory, and no screen outside Me may read them (me_kit_only_test).
+    // tokens and its parts live in one directory; which screens may read them is held by me_kit_only_test.
     expect(kits, {_kit, _meKit}, reason: 'a second kit is a second look');
   });
 

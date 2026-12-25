@@ -51,6 +51,7 @@ class AppSearchField extends StatefulWidget {
   const AppSearchField({
     super.key,
     required this.onChanged,
+    this.onSubmitted,
     this.controller,
     this.focusNode,
     this.fieldKey,
@@ -67,6 +68,9 @@ class AppSearchField extends StatefulWidget {
   });
 
   final ValueChanged<String> onChanged;
+
+  /// With Enter, for a search that is sent and does not follow the letters.
+  final ValueChanged<String>? onSubmitted;
 
   /// The page's own text, where it reads or sets it; the field's otherwise.
   final TextEditingController? controller;
@@ -129,6 +133,7 @@ class _AppSearchFieldState extends State<AppSearchField> {
             focusNode: widget.focusNode,
             autofocus: widget.autofocus,
             onChanged: widget.onChanged,
+            onSubmitted: widget.onSubmitted,
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
               isDense: widget.dense ? true : null,

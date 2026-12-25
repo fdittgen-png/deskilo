@@ -1,103 +1,93 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #937 — who owns a workspace the platform owner is not in: name and
+// #937 — who owns a business the platform owner is not in: name and
 // e-mail, with a copy action. The read is logged server-side.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/me_kit/me_face.dart';
+import '../../../../core/ui/me_kit/me_peek.dart';
+import '../../../../core/ui/me_kit/me_says.dart';
 import '../../../workspace/domain/workspace_overview.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 
-Future<void> showWorkspaceOwnersSheet(
-  BuildContext context,
-  WidgetRef ref,
-  WorkspaceOverview workspace,
-) {
-  Future<List<WorkspaceOwner>> fetch() => ref
-      .read(workspaceRepositoryProvider)
-      .fetchWorkspaceOwners(workspace.id)
-      .then((list) {
-    // #970 — demo mode blurs the owners' names and addresses.
-    return list;
-  });
+Future<void> showWorkspaceOwnersSheet(BuildContext context, WorkspaceOverview workspace) => showAppSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  showDragHandle: true,
+  builder: (_) => _OwnersSheet(workspace: workspace),
+);
+
+class _OwnersSheet extends ConsumerStatefulWidget {
+  const _OwnersSheet({required this.workspace});
+
+  final WorkspaceOverview workspace;
+
+  @override
+  ConsumerState<_OwnersSheet> createState() => _OwnersSheetState();
+}
+
+class _OwnersSheetState extends ConsumerState<_OwnersSheet> {
   // The sheet's own read: Try again asks again, nothing outside it changes.
-  var owners = fetch();
-  return showAppSheet<void>(
-    context: context,
-    showDragHandle: true,
-    builder: (context) {
-      final l10n = context.l10n;
-      final theme = Theme.of(context);
-      return SafeArea(
-        child: Padding(
-          padding: AppSpacing.lgAll,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+  late Future<List<WorkspaceOwner>> _owners = _fetch();
+
+  Future<List<WorkspaceOwner>> _fetch() =>
+      ref.read(workspaceRepositoryProvider).fetchWorkspaceOwners(widget.workspace.id);
+
+  Future<void> _copy(WorkspaceOwner owner) async {
+    await Clipboard.setData(ClipboardData(text: owner.email));
+    if (mounted) AppSnack.success(context, context.l10n.profilesEmailCopied);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return MeSheet(
+      title: l10n.profilesOwnersOf(widget.workspace.name),
+      closeKey: const ValueKey('workspace-owners-close'),
+      child: FutureBuilder<List<WorkspaceOwner>>(
+        future: _owners,
+        builder: (context, read) {
+          if (read.error case final error?) {
+            return ReadFailureBanner(
+              error: error,
+              onRetry: () {
+                final again = _fetch();
+                setState(() {
+                  _owners = again;
+                });
+              },
+            );
+          }
+          final owners = read.data;
+          if (owners == null) return const LoadingView();
+          if (owners.isEmpty) return MeNothing(icon: Icons.person_off_outlined, text: l10n.profilesOwnersNone);
+          return ListView(
+            shrinkWrap: true,
             children: [
-              Text(
-                l10n.profilesOwnersOf(workspace.name),
-                style: theme.textTheme.titleMedium,
-              ),
-              const SizedBox(height: AppSpacing.md),
-              StatefulBuilder(builder: (context, setSheetState) =>
-              FutureBuilder<List<WorkspaceOwner>>(
-                future: owners,
-                builder: (context, snapshot) {
-                  if (snapshot.hasError) {
-                    return ReadFailureBanner(
-                      error: snapshot.error!,
-                      onRetry: () => setSheetState(() => owners = fetch()),
-                    );
-                  }
-                  if (!snapshot.hasData) {
-                    return const LoadingView();
-                  }
-                  final rows = snapshot.data!;
-                  if (rows.isEmpty) {
-                    return Text(l10n.profilesOwnersNone);
-                  }
-                  return Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      for (final owner in rows)
-                        ListTile(
-                          key: ValueKey('workspace-owner-${owner.memberId}'),
-                          leading: const Icon(Icons.person_outline),
-                          title: Text(owner.name),
-                          subtitle: Text(owner.email),
-                          trailing: IconButton(
-                            key: ValueKey('workspace-owner-copy-email-${owner.memberId}'),
-                            tooltip: l10n.profilesCopyEmail,
-                            icon: const Icon(Icons.copy_outlined),
-                            onPressed: () async {
-                              await Clipboard.setData(
-                                ClipboardData(text: owner.email),
-                              );
-                              if (context.mounted) {
-                                AppSnack.success(
-                                  context,
-                                  l10n.profilesEmailCopied,
-                                );
-                              }
-                            },
-                          ),
-                        ),
-                    ],
-                  );
-                },
-              )),
+              for (final owner in owners)
+                ListTile(
+                  key: ValueKey('workspace-owner-${owner.memberId}'),
+                  leading: MeFace.person(owner.name),
+                  title: Text(owner.name),
+                  subtitle: Text(owner.email),
+                  trailing: IconButton(
+                    key: ValueKey('workspace-owner-copy-email-${owner.memberId}'),
+                    tooltip: l10n.profilesCopyEmail,
+                    icon: const Icon(Icons.copy_outlined),
+                    onPressed: () => _copy(owner),
+                  ),
+                ),
             ],
-          ),
-        ),
-      );
-    },
-  );
+          );
+        },
+      ),
+    );
+  }
 }

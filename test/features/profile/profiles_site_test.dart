@@ -3,16 +3,17 @@
 // #974 — the profiles list names the home site on a multi-site
 // workspace and lets the person switch it; a single site is no line.
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/ui/me_kit/me_side_panel.dart';
+import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
-import '../me/me_app.dart' show tapIn;
+import '../me/me_app.dart' show goTo, pumpMeApp, tapIn;
 
-Future<FakeWorkspaceRepository> _pump(WidgetTester tester,
-    {required int sites}) async {
+FakeWorkspaceRepository _withSites(int sites) {
   final workspace = FakeWorkspaceRepository.withWorkspace();
   workspace.workspaces[0] = workspace.workspaces[0]
       .copyWith(featureFlags: const {'multiSite': true});
@@ -21,6 +22,12 @@ Future<FakeWorkspaceRepository> _pump(WidgetTester tester,
     if (sites > 1)
       const Site(id: 'site-b', workspaceId: 'ws-1', name: 'Béziers'),
   ]);
+  return workspace;
+}
+
+Future<FakeWorkspaceRepository> _pump(WidgetTester tester,
+    {required int sites}) async {
+  final workspace = _withSites(sites);
   await tester.pumpWidget(
     ProviderScope(
       overrides: standardTestOverrides(workspace: workspace),
@@ -51,6 +58,28 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('home-site-site-b')));
     await tester.pumpAndSettle();
     expect(workspace.homeSites['member-1'], 'site-b');
+  });
+
+  testWidgets('in Me the sites open in the panel beside the page, and the line '
+      'is large enough to be hit', (tester) async {
+    final workspace = _withSites(2);
+    final router = await pumpMeApp(
+      tester,
+      workspace: workspace,
+      size: const Size(1440, 1000),
+      extraOverrides: [personalShellEnabledProvider.overrideWithValue(true)],
+    );
+    await goTo(tester, router, '/me/spaces/manage');
+    final chip = find.byKey(const ValueKey('profile-site-ws-1'));
+    expect(tester.getSize(chip).height, greaterThanOrEqualTo(48));
+    await tester.tap(chip);
+    await tester.pumpAndSettle();
+    expect(find.byType(MeSidePanel), findsOneWidget);
+    expect(find.byType(Dialog), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('home-site-site-b')));
+    await tester.pumpAndSettle();
+    expect(workspace.homeSites['member-1'], 'site-b');
+    expect(find.byType(MeSidePanel), findsNothing);
   });
 
   testWidgets('one site: no line at all', (tester) async {

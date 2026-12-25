@@ -55,7 +55,7 @@ final meWalks = [
   ),
   const SurfaceWalk(
     'the guests of a new meeting',
-    row: 'lib/features/me/presentation/me_meeting_guests.dart::MeMeetingGuests.build::showAppDialog>MeMeetingGuestSearch',
+    row: 'lib/features/me/presentation/me_meeting_guests.dart::MeMeetingGuests.build::showTask>MeMeetingGuestSearch',
     page: '/me/calendar',
     taps: ['me-calendar-new-meeting', 'me-meeting-add-guests'],
     facts: _invitable,
@@ -85,12 +85,12 @@ final meWalks = [
   ),
   SurfaceWalk(
     'the telephone number',
-    row: 'lib/features/profile/presentation/widgets/account_settings_tiles.dart::accountSettingsTiles::showAppDialog>WhatsappDialog',
+    row: 'lib/features/profile/presentation/widgets/account_settings_tiles.dart::accountSettingsTiles::showSettingsDialog>WhatsappDialog',
     page: '/me?tab=me',
     taps: const ['account-settings-tiles-whatsapp-title-profile'],
     facts: (app) async => [(await app.fixture.profiles.fetchMyProfile())!.whatsapp.substring(3)],
     last: 'text:Save',
-    leave: 'text:Cancel',
+    leave: 'whatsapp-dialog-cancel',
     store: _profile,
   ),
 ];

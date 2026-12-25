@@ -4,10 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/me_kit/me_peek.dart';
+import '../../../../core/ui/me_kit/me_says.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/message_event_kind.dart';
 import '../../domain/messenger.dart';
@@ -70,57 +72,39 @@ class _MessageHistorySheet extends ConsumerWidget {
     final format = ref.watch(appFormatProvider);
     final provider = messageHistoryProvider(kind, messageId, source: source);
     final events = ref.watch(provider);
-    return SafeArea(
+    return MeSheet(
       key: const ValueKey('message-history-sheet'),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxHeight: MediaQuery.of(context).size.height * .85,
+      title: l10n.messengerHistory,
+      child: switch (events) {
+        AsyncData(value: final list) when list.isEmpty => MeNothing(
+          key: const ValueKey('message-history-empty'),
+          icon: Icons.history_rounded,
+          text: l10n.messengerHistoryEmpty,
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+        AsyncData(value: final list) => ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.only(bottom: MeSpace.s4),
           children: [
-            Padding(
-              padding: AppSpacing.lgAll,
-              child: Text(
-                l10n.messengerHistory,
-                style: Theme.of(context).textTheme.titleMedium,
+            for (final (i, e) in list.indexed)
+              ListTile(
+                key: ValueKey('message-history-$i'),
+                leading: Icon(icon(e)),
+                title: Text(line(l10n, e)),
+                subtitle: Text(format.dateTime(e.at)),
               ),
-            ),
-            Flexible(
-              child: switch (events) {
-                AsyncData(value: final list) when list.isEmpty => Padding(
-                  padding: AppSpacing.lgAll,
-                  child: Text(
-                    l10n.messengerHistoryEmpty,
-                    key: const ValueKey('message-history-empty'),
-                  ),
-                ),
-                AsyncData(value: final list) => ListView(
-                  shrinkWrap: true,
-                  children: [
-                    for (final (i, e) in list.indexed)
-                      ListTile(
-                        key: ValueKey('message-history-$i'),
-                        leading: Icon(icon(e)),
-                        title: Text(line(l10n, e)),
-                        subtitle: Text(format.dateTime(e.at)),
-                      ),
-                  ],
-                ),
-                AsyncError(:final error) => Center(
-                  child: ReadFailureBanner(
-                    error: error,
-                    retryKey: const ValueKey('message-history-retry'),
-                    onRetry: () => ref.invalidate(provider),
-                  ),
-                ),
-                _ => const LoadingView(),
-              },
-            ),
           ],
         ),
-      ),
+        AsyncError(:final error) => Align(
+          alignment: Alignment.topCenter,
+          heightFactor: 1,
+          child: ReadFailureBanner(
+            error: error,
+            retryKey: const ValueKey('message-history-retry'),
+            onRetry: () => ref.invalidate(provider),
+          ),
+        ),
+        _ => const LoadingView(),
+      },
     );
   }
 }

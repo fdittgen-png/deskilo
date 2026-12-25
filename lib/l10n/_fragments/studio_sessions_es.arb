@@ -328,7 +328,7 @@
   "@sessionBookingLateTitle": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingLateBody": "Ha pasado el plazo para cancelar a tiempo. Según la regla de la empresa, la sesión que usó esta reserva puede quedar gastada.",
+  "sessionBookingLateBody": "Ha pasado el plazo para cancelar a tiempo. Según la regla del negocio, la sesión que usó esta reserva puede quedar gastada.",
   "@sessionBookingLateBody": {
     "description": "#3632 the booking page"
   },

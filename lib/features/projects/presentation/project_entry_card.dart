@@ -12,7 +12,7 @@ import 'project_words.dart';
 
 /// One entry of the open project: what it is, when and what it comes to (a
 /// person on the team: the name and the role), and what can be done with it — review the documents made from it, or, while none
-/// was made, log it as time, make its drafts or remove it.
+/// was made, log it as time, make its drafts or remove it. An entry of a kind this app does not know offers nothing.
 class ProjectEntryCard extends ConsumerWidget {
   const ProjectEntryCard({
     super.key,
@@ -37,7 +37,9 @@ class ProjectEntryCard extends ConsumerWidget {
         children: [
           ListTile(
             title: Text(
-              e.kind == ProjectKind.partner ? supplier ?? projectKindName(l10n, e.kind) : l10n.projectsEntryTitle(projectKindName(l10n, e.kind), e.label),
+              e.kind == ProjectKind.partner
+                  ? supplier ?? projectKindName(l10n, e.kind)
+                  : l10n.projectsEntryTitle(projectKindName(l10n, e.kind, given: e.kindName), e.label),
             ),
             subtitle: Text(
               e.kind == ProjectKind.partner
@@ -45,7 +47,8 @@ class ProjectEntryCard extends ConsumerWidget {
                   : projectEntryLine(l10n, appFormatOf(context), ref.watch(businessCalendarProvider), e, supplier),
             ),
           ),
-          Wrap(
+          // of an entry this app does not know nobody can say what an action would do
+          if (e.kind != ProjectKind.unknown) Wrap(
             children: [
               if (e.invoice != null)
                 TextButton(
@@ -75,7 +78,7 @@ class ProjectEntryCard extends ConsumerWidget {
                         : l10n.projectsCreateDraft,
                   ),
                 ),
-              if (e.open)
+              if (e.removable)
                 IconButton(
                   key: ValueKey('project-entry-remove-${e.id}'),
                   tooltip: l10n.projectsRemoveEntry,

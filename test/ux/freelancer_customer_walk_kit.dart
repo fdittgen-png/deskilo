@@ -51,9 +51,14 @@ Future<void> walkLindnerReads(WidgetTester tester, Size size) async {
   expect(card, findsOneWidget, reason: 'read through her grant');
   await tester.ensureVisible(card);
   await tester.pump();
+  // On My data what is open stands on a line of its own beside the buttons, so the key is on the line around the words.
   expect(
-    tester.widget<Text>(card).data,
-    AppLocalizationsEn().billingAccessGroupSettled,
+    find.descendant(
+      of: card,
+      matching: find.text(AppLocalizationsEn().billingAccessGroupSettled, skipOffstage: false),
+      skipOffstage: false,
+    ),
+    findsOneWidget,
     reason: 'the EUR 108.00 is paid: nothing of it is open',
   );
   expect(

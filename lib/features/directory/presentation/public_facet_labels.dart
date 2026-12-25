@@ -20,6 +20,19 @@ String publicFacetLabel(AppLocalizations l, String id) => switch (PublicFacet.fr
   PublicFacet.unknown => l.discoveryFieldNotPublished,
 };
 
+/// The days of [weekdays] (1 is Monday), each run of three and more by its two ends: "Mon–Fri", "Mon, Tue, Thu–Sat".
+@visibleForTesting
+String weekdayRuns(List<int> weekdays, String Function(int day) name) {
+  final runs = <List<int>>[];
+  for (final day in {...weekdays}.toList()..sort()) {
+    runs.isNotEmpty && runs.last.last == day - 1 ? runs.last.add(day) : runs.add([day]);
+  }
+  return [
+    for (final run in runs)
+      if (run.length > 2) '${name(run.first)}–${name(run.last)}' else ...run.map(name),
+  ].join(', ');
+}
+
 String publicOpeningHoursLine(BuildContext context, PublicOpeningHours? hours) {
   final l = context.l10n;
   if (hours == null) return l.discoveryFieldNotPublished;
@@ -29,13 +42,12 @@ String publicOpeningHoursLine(BuildContext context, PublicOpeningHours? hours) {
   if (weekdays.isEmpty) return l.discoveryHoursClosed;
   final format = appFormatOf(context);
   final names = format.dates(DateShape.weekday).dateSymbols.SHORTWEEKDAYS;
-  final days = [...weekdays]..sort();
   String time(int minutes) => format.wallTime(
     DateTime.fromMillisecondsSinceEpoch(
       minutes * Duration.millisecondsPerMinute,
       isUtc: true,
     ),
   );
-  return '${days.map((d) => names[d % DateTime.daysPerWeek]).join(', ')} · '
+  return '${weekdayRuns(weekdays, (day) => names[day % DateTime.daysPerWeek])} · '
       '${time(hours.startMinutes!)}–${time(hours.endMinutes!)} (${hours.timezone})';
 }

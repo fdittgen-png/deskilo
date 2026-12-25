@@ -6,10 +6,14 @@
 // since a section is the same widgets in both.
 import 'package:deskilo/core/ui/adaptive/page_measures.dart';
 import 'package:deskilo/core/ui/kit/sectioned_page.dart';
+import 'package:deskilo/core/ui/me_kit/me_says.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Widget _app() => MaterialApp(
+import '../me_kit/me_host.dart';
+
+Widget _app({ThemeData? theme}) => MaterialApp(
+  theme: theme,
   home: Scaffold(
     body: SectionedPage(
       id: 't',
@@ -61,11 +65,11 @@ Widget _app() => MaterialApp(
   ),
 );
 
-Future<void> _pump(WidgetTester tester, Size size) async {
+Future<void> _pump(WidgetTester tester, Size size, {ThemeData? theme}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(_app());
+  await tester.pumpWidget(_app(theme: theme));
   await tester.pumpAndSettle();
 }
 
@@ -108,6 +112,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(_rect(tester, 't-section-a').width, kFormColumnWidth);
     await tester.binding.setSurfaceSize(null);
+  });
+
+  testWidgets('in Me the sections are headings on the page, at every width, with everything they hold', (tester) async {
+    for (final (size, wide) in [(const Size(390, 844), 390.0), (const Size(1440, 900), kReadingColumnWidth)]) {
+      await _pump(tester, size, theme: meTheme());
+      expect(tester.widgetList<MeHeading>(find.byType(MeHeading)).map((heading) => heading.text), [
+        'Section a',
+        'Section b',
+      ]);
+      expect(find.byType(Card), findsNothing);
+      final name = tester.getRect(find.text('Section a')), words = tester.getRect(find.text('What section a is for.'));
+      expect(name.bottom, lessThanOrEqualTo(words.top));
+      expect(words.bottom, lessThanOrEqualTo(tester.getRect(find.byKey(const ValueKey('field-a'))).top));
+      expect(_rect(tester, 't-section-a').width, wide);
+      for (final key in ['notice', 'add-a', 'field-a', 'switch-b', 'other', 'save']) {
+        expect(find.byKey(ValueKey(key)), findsOneWidget, reason: key);
+      }
+      expect(tester.takeException(), isNull);
+    }
   });
 
   testWidgets('a resize keeps what was typed and the focus', (tester) async {

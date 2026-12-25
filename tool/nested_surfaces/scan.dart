@@ -19,6 +19,7 @@ const surfaceLaunchers = {
   'showScopedFormSheet',
   'showAppSheet',
   'showAppDialog',
+  'showSettingsDialog',
   'showChoiceMenu',
   'showMenu',
   'showAppDatePicker',

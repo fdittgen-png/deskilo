@@ -16,18 +16,6 @@
   "@financesPeriodAll": {
     "description": "#2557 C4 Me › Finances: the period filter, every year."
   },
-  "financesColumnDocument": "Document and period",
-  "@financesColumnDocument": {
-    "description": "#2557 C4 Me › Finances: the rows header, document and period."
-  },
-  "financesColumnWorkspace": "Issued by",
-  "@financesColumnWorkspace": {
-    "description": "#2557 C4 Me › Finances: the rows header, the issuing workspace."
-  },
-  "financesColumnState": "Document and payment",
-  "@financesColumnState": {
-    "description": "#2557 C4 Me › Finances: the rows header, document and payment state."
-  },
   "financesColumnAmount": "Amount",
   "@financesColumnAmount": {
     "description": "#2557 C4 Me › Finances: the rows header, the amount in its own currency."

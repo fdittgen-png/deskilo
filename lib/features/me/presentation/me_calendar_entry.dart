@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/ui/row_sign.dart';
 import '../providers/me_calendar_providers.dart';
 
 /// #4735 — the way to the person's own calendar, from the Me layer's menu and from Me › Me; nothing while the
@@ -30,7 +31,7 @@ class MeCalendarEntry extends ConsumerWidget {
     if (!ref.watch(meCalendarEnabledProvider)) return const SizedBox.shrink();
     return ListTile(
       key: ValueKey(entryKey),
-      leading: const Icon(Icons.calendar_month_outlined),
+      leading: const RowSign(Icons.calendar_month_outlined),
       title: Text(context.l10n.meCalendarTitle),
       trailing: chevron ? const Icon(Icons.chevron_right) : null,
       onTap: () {

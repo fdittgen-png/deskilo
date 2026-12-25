@@ -188,6 +188,7 @@ class PersonalTheme extends ThemeExtension<PersonalTheme> {
 
 /// The logical dimensions of the personal shell. Existing tokens
 /// (AppSpacing, AppRadius) keep their values; these are the shell's own.
+@visibleForTesting
 abstract final class PersonalShellMetrics {
   /// A window at least this wide keeps the destinations in a sidebar.
   static const double sidebarMinWidth = WindowClass.largeMinWidth;
@@ -301,10 +302,12 @@ PersonalLayout personalLayoutOf({
 /// section 20/28/600, card 18/26/600, body 16/24/400, supporting 14/20/400,
 /// metadata 13/18/400, action 14/20/600, navigation 15/22 (labelMedium) and
 /// compact navigation 12/16 (labelSmall). Heights are line / size, so the
-/// reader's text scale grows them together.
+/// reader's text scale grows them together. Material's extra room between the
+/// letters is taken out, as on the entries of the calendar: short lines read as
+/// words, not as letters.
 TextTheme _personalTextTheme(TextTheme base) {
   TextStyle? role(TextStyle? style, double size, double line, FontWeight weight) =>
-      style?.copyWith(fontSize: size, height: line / size, fontWeight: weight);
+      style?.copyWith(fontSize: size, height: line / size, fontWeight: weight, letterSpacing: size < 20 ? 0 : -0.4);
   return base.copyWith(
     displaySmall: role(base.displaySmall, 32, 40, FontWeight.w700),
     headlineSmall: role(base.headlineSmall, 26, 34, FontWeight.w700),

@@ -10,8 +10,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/privacy/private_values.dart';
-import '../../../core/theme/personal_theme.dart';
-import 'kit/me_tokens.dart';
+import '../../../core/ui/me_kit/me_card.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
+import '../../../l10n/app_localizations.dart';
 import 'personal_overview_sections.dart';
 
 /// What the Money card shows, read by its caller from the person's documents.
@@ -26,14 +28,12 @@ typedef MeMoneyRead = ({
 class MeMoneyView extends ConsumerStatefulWidget {
   const MeMoneyView({
     super.key,
-    required this.expanded,
     required this.read,
     required this.failed,
     required this.onRetry,
     required this.onOpen,
   });
 
-  final bool expanded;
   final MeMoneyRead? read;
   final bool failed;
   final VoidCallback onRetry;
@@ -49,15 +49,34 @@ class _MeMoneyViewState extends ConsumerState<MeMoneyView> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final read = widget.read;
+    final l10n = context.l10n, read = widget.read;
+    final shown = _shown ?? !ref.watch(privateValuesMaskedProvider);
+    final hasAmounts = read != null && (read.pay.isNotEmpty || read.receive.isNotEmpty);
     return OverviewSection(
       sectionKey: 'me-money',
       title: l10n.meMoneyTitle,
-      expanded: widget.expanded,
+      end: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        alignment: WrapAlignment.end,
+        children: [
+          if (hasAmounts)
+            IconButton(
+              key: const ValueKey('me-money-eye'),
+              tooltip: shown ? l10n.meMoneyHideAll : l10n.meMoneyShowAll,
+              icon: Icon(shown ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+              onPressed: () => setState(() => _shown = !shown),
+            ),
+          if (read != null)
+            TextButton(
+              key: const ValueKey('me-money-open'),
+              onPressed: widget.onOpen,
+              child: Text(l10n.meMoneyOpen),
+            ),
+        ],
+      ),
       children: [
         if (read != null)
-          ..._body(context, read, _shown ?? !ref.watch(privateValuesMaskedProvider))
+          ..._body(l10n, read, hasAmounts: hasAmounts, shown: shown)
         else if (widget.failed)
           SourceUnavailable(
             key: const ValueKey('me-money-unavailable'),
@@ -70,59 +89,32 @@ class _MeMoneyViewState extends ConsumerState<MeMoneyView> {
     );
   }
 
-  List<Widget> _body(BuildContext context, MeMoneyRead read, bool shown) {
-    final l10n = context.l10n;
-    final hasAmounts = read.pay.isNotEmpty || read.receive.isNotEmpty;
-    return [
-      if (hasAmounts)
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: IconButton(
-            key: const ValueKey('me-money-eye'),
-            tooltip: shown ? l10n.meMoneyHideAll : l10n.meMoneyShowAll,
-            icon: Icon(shown ? Icons.visibility_off_outlined : Icons.visibility_outlined),
-            onPressed: () => setState(() => _shown = !shown),
-          ),
-        ),
-      Wrap(
-        spacing: MeSpace.s3,
-        runSpacing: MeSpace.s3,
-        children: [
-          for (final e in read.pay.entries)
-            _Pill(key: ValueKey('me-money-pay-${e.key}'), pay: true, currency: e.key, cents: e.value, shown: shown),
-          for (final e in read.receive.entries)
-            _Pill(key: ValueKey('me-money-receive-${e.key}'), pay: false, currency: e.key, cents: e.value, shown: shown),
-        ],
-      ),
-      // A business that did not answer is named; never a zero, never "Nothing due".
-      if (read.missing.isNotEmpty)
-        Padding(
-          padding: const EdgeInsets.only(top: MeSpace.s2),
-          child: Text(
-            l10n.meMoneyUnavailable(read.missing.join(', ')),
-            key: const ValueKey('me-money-missing'),
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: PersonalTheme.of(context).secondaryText),
-          ),
-        )
-      else if (!hasAmounts && !read.stillReading)
-        Text(l10n.meMoneyNothingDue, key: const ValueKey('me-money-nothing-due')),
-      Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: TextButton.icon(
-          key: const ValueKey('me-money-open'),
-          style: TextButton.styleFrom(minimumSize: const Size(0, MeLayout.minTarget)),
-          icon: const Icon(Icons.arrow_forward),
-          label: Text(l10n.meMoneyOpen),
-          onPressed: widget.onOpen,
+  List<Widget> _body(AppLocalizations l10n, MeMoneyRead read, {required bool hasAmounts, required bool shown}) => [
+    if (hasAmounts)
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: MeSpace.s2),
+        child: Wrap(
+          spacing: MeSpace.s2,
+          runSpacing: MeSpace.s2,
+          children: [
+            for (final e in read.pay.entries)
+              _Sum(key: ValueKey('me-money-pay-${e.key}'), pay: true, currency: e.key, cents: e.value, shown: shown),
+            for (final e in read.receive.entries)
+              _Sum(key: ValueKey('me-money-receive-${e.key}'), pay: false, currency: e.key, cents: e.value, shown: shown),
+          ],
         ),
       ),
-    ];
-  }
+    // A business that did not answer is named; never a zero, never "Nothing due".
+    if (read.missing.isNotEmpty)
+      MeNotice(key: const ValueKey('me-money-missing'), text: l10n.meMoneyUnavailable(read.missing.join(', ')))
+    else if (!hasAmounts && !read.stillReading)
+      OverviewWords(child: MeAllClear(l10n.meMoneyNothingDue, key: const ValueKey('me-money-nothing-due'))),
+  ];
 }
 
-/// One currency's amount, to pay or to receive: its own tint, a direction arrow and a word, never colour alone.
-class _Pill extends ConsumerWidget {
-  const _Pill({super.key, required this.pay, required this.currency, required this.cents, required this.shown});
+/// One currency's amount, to pay or to receive, hidden until it is shown.
+class _Sum extends ConsumerWidget {
+  const _Sum({super.key, required this.pay, required this.currency, required this.cents, required this.shown});
 
   final bool pay;
   final String currency;
@@ -131,43 +123,15 @@ class _Pill extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final states = MeTokens.of(context).states;
-    final ink = pay ? states.warning : states.success;
-    final text = Theme.of(context).textTheme;
-    final amount = shown
-        ? ref.watch(personalFormatProvider).moneyNamed(currency).formatMinor(cents)
-        : '$currency $privateValueMask';
-    final word = pay ? l10n.meOverviewAttentionToPay : l10n.meMoneyToReceive;
-    return Semantics(
-      label: l10n.labelWithValue(word, shown ? amount : l10n.financesAmountHidden),
-      excludeSemantics: true,
-      child: Container(
-        constraints: const BoxConstraints(minWidth: MeLayout.pillMinWidth),
-        padding: const EdgeInsets.all(MeSpace.s4),
-        decoration: BoxDecoration(
-          color: pay ? states.warningTint : states.successTint,
-          borderRadius: MeRadius.cardAll,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(pay ? Icons.south_east : Icons.north_west, size: MeSpace.s4, color: ink),
-              const SizedBox(width: MeSpace.s1),
-              Text(word, style: text.labelLarge?.copyWith(color: ink).meSelected),
-            ]),
-            const SizedBox(height: MeSpace.s1),
-            Text(
-              amount,
-              style: text.headlineSmall
-                  ?.copyWith(color: ink, fontFeatures: const [FontFeature.tabularFigures()])
-                  .meDisplay,
-            ),
-          ],
-        ),
-      ),
+    final l10n = context.l10n, states = MeTokens.of(context).states;
+    return MeSum(
+      word: pay ? l10n.meOverviewAttentionToPay : l10n.meMoneyToReceive,
+      sign: pay ? Icons.south_east_rounded : Icons.north_west_rounded,
+      color: pay ? states.warning : states.success,
+      amount: shown
+          ? ref.watch(personalFormatProvider).moneyNamed(currency).formatMinor(cents)
+          : l10n.financesAmountMasked(currency),
+      said: shown ? null : l10n.financesAmountHidden,
     );
   }
 }

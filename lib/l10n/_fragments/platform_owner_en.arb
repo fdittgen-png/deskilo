@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "profilesSectionMine": "Your workspaces",
+  "profilesSectionMine": "Your places",
   "@profilesSectionMine": {
     "description": "The name of the profiles page's section listing the workspaces the person belongs to (#4795)."
   },
@@ -8,7 +8,7 @@
   "@profilesSectionPlatform": {
     "description": "The name of the profiles page's section with the platform owner's tools and every workspace (#4795)."
   },
-  "profilesAllWorkspaces": "Every workspace (platform owner)",
+  "profilesAllWorkspaces": "Every business (platform owner)",
   "@profilesAllWorkspaces": {
     "description": "#937 platform owner: profilesAllWorkspaces"
   },

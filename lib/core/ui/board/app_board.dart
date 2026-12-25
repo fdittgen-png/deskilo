@@ -5,7 +5,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:schedule_board/schedule_board.dart';
 
@@ -16,6 +15,7 @@ import '../../theme/app_spacing.dart';
 import '../../time/clock.dart';
 import '../async_read_body.dart';
 import '../loading_view.dart';
+import '../under_tools.dart';
 import 'app_board_scope.dart';
 import 'board_tools.dart';
 import 'board_words.dart';
@@ -139,7 +139,7 @@ class _AppBoardState<T> extends ConsumerState<AppBoard<T>> {
         words: widget.words,
         zone: widget.zone,
         compact: widget.compact,
-        child: _UnderTools(
+        child: UnderTools(
           // that a read failed is never scrolled away
           stays: read.hasError,
           tools: Padding(
@@ -157,16 +157,9 @@ class _AppBoardState<T> extends ConsumerState<AppBoard<T>> {
           said: [
             ?widget.filters,
             if (read.hasError && !read.isLoading) ReadFailureBanner(error: read.error!, onRetry: widget.onRetry),
-            SizedBox(
-              height: AppSpacing.xxs,
-              child: read.isLoading && _pulled == null
-                  ? LinearProgressIndicator(
-                      semanticsLabel: MaterialLocalizations.of(context).refreshIndicatorSemanticLabel,
-                    )
-                  : null,
-            ),
           ],
-          board: RefreshIndicator(onRefresh: _pull, child: _board()),
+          reading: read.isLoading && _pulled == null,
+          child: RefreshIndicator(onRefresh: _pull, child: _board()),
         ),
       ),
     );
@@ -196,77 +189,6 @@ class _AppBoardState<T> extends ConsumerState<AppBoard<T>> {
             sign: widget.sign,
           ),
           if (unknown && asList && widget.read.isLoading) const LoadingView(),
-        ],
-      );
-    },
-  );
-}
-
-/// A board under its tools. These never take more than their share of the height and are scrolled where they are longer: a
-/// message, a list of decisions. In a short window, a phone held sideways or one with its keyboard open, they make room
-/// while the days are scrolled down and come back on the way up.
-class _UnderTools extends StatefulWidget {
-  const _UnderTools({
-    required this.tools,
-    required this.tip,
-    required this.said,
-    required this.stays,
-    required this.board,
-  });
-
-  final Widget tools;
-  final Widget? tip;
-
-  /// What stands under the tools.
-  final List<Widget> said;
-
-  /// Whether something is said that has to be seen.
-  final bool stays;
-  final Widget board;
-
-  @override
-  State<_UnderTools> createState() => _UnderToolsState();
-}
-
-class _UnderToolsState extends State<_UnderTools> {
-  static const double _short = 360;
-  static const double _share = 0.6;
-
-  bool _scrolledDown = false;
-
-  bool _follow(UserScrollNotification scroll) {
-    if (scroll.metrics.axis == Axis.vertical && scroll.direction != ScrollDirection.idle) {
-      final down = scroll.direction == ScrollDirection.reverse;
-      if (down != _scrolledDown) setState(() => _scrolledDown = down);
-    }
-    return false;
-  }
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, room) {
-      final short = room.maxHeight < _short, aside = short && _scrolledDown && !widget.stays;
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ConstrainedBox(
-            // outside the motion, which holds an earlier height for a moment: a phone that is turned
-            constraints: BoxConstraints(maxHeight: room.maxHeight * _share),
-            child: Growing(
-              child: aside
-                  ? const SizedBox(width: double.infinity)
-                  : SingleChildScrollView(
-                      primary: false,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [widget.tools, if (!short) ?widget.tip, ...widget.said],
-                      ),
-                    ),
-            ),
-          ),
-          Expanded(
-            child: NotificationListener<UserScrollNotification>(onNotification: _follow, child: widget.board),
-          ),
         ],
       );
     },
