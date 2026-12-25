@@ -42,11 +42,24 @@ void main() {
     expect(over.parts.every((p) => p.error == null), isTrue);
   });
 
-  test('another customer, another currency and the same invoice again do not join', () {
+  test('an invoice of another customer joins, and the rest is then nobody\'s credit', () {
     final plan = empty.add(_inv('A', 10000));
-    final other = _inv('B', 100, customer: 'm2');
-    expect(plan.refusalOf(other), BankPlanRefusal.otherCustomer);
-    expect(plan.add(other), same(plan));
+    expect((plan.hasSeveralCustomers, plan.restStaysFree), (false, false));
+    final both = plan.add(_inv('B', 100, customer: 'm2')).add(_inv('C', 200));
+    expect((both.hasSeveralCustomers, both.restStaysFree, both.unallocatedCents), (true, true, 4700));
+    expect([for (final p in both.byCustomer) p.number], ['A', 'C', 'B']);
+    expect(both.isReady, isTrue);
+  });
+
+  test('a movement that is the payment of one customer takes no invoice of another', () {
+    const owned = BankSplitPlan(currency: 'EUR', freeCents: 5000, ownerId: 'm1');
+    final other = owned.add(_inv('B', 100, customer: 'm2'));
+    expect((other.isOfAnother, other.isReady), (true, false));
+    expect((owned.add(_inv('A', 100)).isOfAnother, owned.add(_inv('A', 100)).isReady), (false, true));
+  });
+
+  test('another currency and the same invoice again do not join', () {
+    final plan = empty.add(_inv('A', 10000));
     expect(plan.refusalOf(_inv('C', 100, currency: 'CHF')), BankPlanRefusal.otherCurrency);
     expect(plan.refusalOf(_inv('A', 10000)), BankPlanRefusal.alreadyChosen);
     expect(plan.parts.single.customerId, 'm1');

@@ -332,8 +332,8 @@ class _BasicsForm extends StatelessWidget {
             onPicked: onCountry,
           ),
         ),
-        // What the chosen country's filing and e-invoicing can do in this build, before the owner saves it: the
-        // choice is the moment the reason matters, and a later screen would show it after the country is fixed.
+        // One sentence on what works in the chosen country, before the owner saves it: the choice is the moment the
+        // reason matters, and a later screen would show it after the country is fixed.
         Consumer(
           builder: (context, ref, _) => switch (ref.watch(countryChoiceNoticeProvider)) {
             final notice? => ValueListenableBuilder<String>(

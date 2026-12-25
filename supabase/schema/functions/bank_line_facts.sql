@@ -10,11 +10,11 @@ AS $function$
     select l.value_date, l.reference
       from public.bank_statement_lines l
      where l.workspace_id = p_workspace_id
-       and ((l.payment_ledger_id is not null
-             and l.payment_ledger_id in (
-                   select pay.payment_ledger_id
-                     from public.invoice_match_payments pay
-                    where pay.workspace_id = p_workspace_id and pay.invoice_id = p_invoice_id))
+       and (exists (select 1 from public.invoice_match_payments pay
+                    where pay.workspace_id = p_workspace_id and pay.invoice_id = p_invoice_id
+                      and (pay.payment_ledger_id = l.payment_ledger_id
+                           or exists (select 1 from public.bank_line_receipts r
+                                       where r.line_id = l.id and r.payment_ledger_id = pay.payment_ledger_id)))
             -- a movement that paid one part of several says nothing about the credit note as a whole
             or (l.amount_cents < 0 and l.invoice_id = p_invoice_id
                 and (l.refund_id is null

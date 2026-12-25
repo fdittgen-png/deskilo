@@ -11,6 +11,7 @@ import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo/features/money/domain/einvoice_providers.dart';
 import 'package:deskilo/features/money/presentation/counter_readiness_panel.dart';
 import 'package:deskilo/features/money/presentation/widgets/country_coverage_notice.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart'
     show TaxReferenceSet;
@@ -54,6 +55,15 @@ String _bannerText(WidgetTester tester, Finder banner) => tester
     .widgetList<Text>(find.descendant(of: banner, matching: find.byType(Text)))
     .map((t) => t.data ?? '')
     .join(' ');
+
+/// Words of this project's own workshop, by language: nobody who runs a business reads them.
+const _workshopWords = {
+  'en': ['return file', 'invoice file', 'the file', 'catalogue', 'module', 'installed', 'tax reference', 'qualified', 'stale', 'test only', 'authority'],
+  'de': ['Datei', 'Katalog', 'Modul', 'installiert', 'Steuerreferenz', 'qualifiziert', 'veraltet', 'nur getestet', 'Behörde'],
+  'fr': ['fichier', 'catalogue', 'module', 'installé', 'référence fiscale', 'qualifié', 'périmé', 'en test'],
+  'es': ['fichero', 'catálogo', 'módulo', 'instalado', 'referencia fiscal', 'cualificado', 'desactualizado', 'en pruebas'],
+  'it': ['file', 'catalogo', 'modulo', 'installato', 'riferimento fiscale', 'qualificato', 'superato', 'in prova'],
+};
 
 Finder _keyPrefix(String prefix) => find.byWidgetPredicate(
   (w) =>
@@ -100,9 +110,50 @@ void main() {
         text,
         allOf(
           startsWith(_en.coverageOpEinvoiceTransmission),
-          contains('not make it optional'),
+          contains('do not take it as optional'),
         ),
       );
+    });
+
+    for (final MapEntry(key: language, value: words) in _workshopWords.entries) {
+      test('every status of every operation is told without a word of the workshop: $language', () async {
+        final l10n = await AppLocalizations.delegate.load(Locale(language));
+        const details = {
+          CoverageOperation.einvoiceGeneration: 'en16931Ubl',
+          CoverageOperation.einvoiceTransmission: 'peppol, mandate from 2027-01-01',
+        };
+        for (final op in [
+          ...setupCoverageOperations,
+          CoverageOperation.counterSale,
+          CoverageOperation.fiscalCounterSale,
+        ]) {
+          for (final status in CoverageStatus.values) {
+            final text = coverageText(l10n, _with(op, CoverageCell(status, details[op] ?? '')), op);
+            for (final word in [...words, 'en16931Ubl', 'mandate from', '()']) {
+              expect(text.toLowerCase(), isNot(contains(word.toLowerCase())), reason: '${op.name}, ${status.name}');
+            }
+          }
+        }
+      });
+    }
+
+    test('the format of an e-invoice is named as its trade names it', () {
+      String text(String detail) => coverageText(
+        _en,
+        _with(CoverageOperation.einvoiceGeneration, CoverageCell(CoverageStatus.testOnly, detail)),
+        CoverageOperation.einvoiceGeneration,
+      );
+      expect(text('fatturaPa'), contains('(FatturaPA)'));
+      expect(text('en16931Ubl'), contains('(EN 16931, UBL)'));
+    });
+
+    test('the VAT return names the country, not its code', () {
+      final text = coverageText(
+        _en,
+        _with(CoverageOperation.vatFiling, const CoverageCell(CoverageStatus.unavailable), country: 'IE'),
+        CoverageOperation.vatFiling,
+      );
+      expect(text, _en.coverageVatFilingUnavailable('Ireland'));
     });
 
     test('a connector is named in words; the English detail of a mandate never reaches the sentence', () {

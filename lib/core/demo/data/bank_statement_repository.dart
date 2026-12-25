@@ -7,8 +7,11 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../features/money/domain/bank/bank_records.dart';
 import '../../../features/money/domain/bank/bank_statement.dart';
+import '../../codes/dk_code.dart';
 import 'bank_accounts_and_returns.dart';
 import 'bank_line_ends.dart';
+import 'bank_line_receipts.dart';
+import 'bank_line_split.dart';
 import 'bank_statement_demo_seed.dart' show DemoBankLinePairs;
 import 'bank_supplier_refunds.dart';
 import 'bank_unmatch_in.dart';
@@ -27,9 +30,11 @@ export 'bank_accounts_and_returns.dart' show FakeBankAccountRepository, demoBank
 /// once, with a reason, giving the payment back to the candidates.
 class FakeBankStatementRepository
     with DemoBankLineParts, DemoBankLineEnds, DemoBankLineCloses, DemoBankLineLinks, DemoBankLinePairs,
-        DemoBankLineReturns, DemoBankLineExpected, DemoBankLineSplit, DemoBankSupplierRefunds
+        DemoBankLineReturns, DemoBankLineExpected, DemoBankLineReceipts, DemoBankLineSplit, DemoBankSupplierRefunds
     implements BankStatementRepository {
-  FakeBankStatementRepository({required this.money, required this.today});
+  FakeBankStatementRepository({required this.money, required this.today}) {
+    money.onPartNotApproved = partNotApproved;
+  }
 
   @override
   final DemoMoney money;
@@ -42,8 +47,6 @@ class FakeBankStatementRepository
   final statements = <StoredBankStatement>[];
   final _lines = <String, List<StoredBankLine>>{};
   final _sources = <String, String>{};
-  @override
-  final paymentsByLine = <String, String>{};
   var _next = 1;
 
   @override
@@ -78,7 +81,8 @@ class FakeBankStatementRepository
         from: s.from,
         to: s.to,
         lineCount: _lines[s.id]!.length,
-        openCount: _lines[s.id]!.where((l) => l.status.isOpen).length,
+        // what several customers left over of a movement is nobody's: it is still to do
+        openCount: _lines[s.id]!.map(withStanding).map(withAllocations).where((l) => l.isToDo).length,
         statementRef: s.statementRef,
         fileName: s.fileName,
         sourceSha256: s.sourceSha256,
@@ -91,12 +95,13 @@ class FakeBankStatementRepository
   Future<List<StoredBankLine>> fetchLines(String statementId) async => [
     // #5201, #5285, #5286, #5203
     for (final l in (_lines[statementId] ?? const <StoredBankLine>[])
+        .map(withStanding)
         .map(withLineBill)
         .map(withPairCandidates)
         .map(withReturnCandidates)
         .map(withExpectedCandidates)
         .map(withSupplierMoney)
-        .map((l) => demoWithAllocations(money, l, paymentsByLine[l.id] ?? l.declaredPayment?.id)))
+        .map(withAllocations))
       if (l.status != BankLineStatus.open)
         withRefundLeft(l)
       else if (l.isMoneyIn)
@@ -108,7 +113,7 @@ class FakeBankStatementRepository
   ];
 
   @override
-  Iterable<StoredBankLine> get allLines => _lines.values.expand((l) => l);
+  Iterable<StoredBankLine> get allLines => _lines.values.expand((l) => l).map(withStanding);
 
   /// #5202 -- the payments up to what is left of [l], and every open bill of its currency.
   StoredBankLine _withCandidates(StoredBankLine l) => l.copyWith(
@@ -316,7 +321,7 @@ class FakeBankStatementRepository
   @override
   StoredBankLine lineOf(String lineId) {
     final (statement, i) = _find(lineId);
-    return _lines[statement]![i];
+    return withStanding(_lines[statement]![i]);
   }
 
   @override
@@ -348,31 +353,19 @@ class FakeBankStatementRepository
     if (invoice.currency != line.currency) {
       throw StateError('the invoice is in another currency');
     }
-    final payment = bookReceipt(line, invoice.memberId);
-    final before = money.invoiceMatchesStore[invoiceId];
-    await money.invoiceCommands.matchInvoice(
-      invoiceId: invoiceId,
-      paymentLedgerId: payment,
-      resolution: resolution,
-      note: note,
-    );
-    demoRecordMatchPayment(money, invoiceId, before);
-    final pending = [
-      ?money.invoiceMatchesStore[invoiceId],
-      ...?money.invoiceMatchPaymentsStore[invoiceId],
-    ].any((p) => p.pending && p.paymentLedgerId == payment);
-    // As `bank_line_status`: pending while a part waits, matched once the
-    // parts add up to the line, recorded while part of it is still free.
-    final used = money.usedPaymentCents[payment] ?? 0;
-    return setLine(
-      lineId,
-      pending
-          ? BankLineStatus.pending
-          : used >= line.amountCents
-          ? BankLineStatus.matched
-          : BankLineStatus.recorded,
-      invoice: (id: invoiceId, number: invoice.number),
-    );
+    // A match that is refused leaves no payment behind.
+    await allOrNone(lineId, () async {
+      final payment = bookReceipt(line, invoice.memberId);
+      final before = money.invoiceMatchesStore[invoiceId];
+      await money.invoiceCommands.matchInvoice(
+        invoiceId: invoiceId,
+        paymentLedgerId: payment,
+        resolution: resolution,
+        note: note,
+      );
+      demoRecordMatchPayment(money, invoiceId, before);
+    });
+    return setLine(lineId, standingOf(line), invoice: (id: invoiceId, number: invoice.number));
   }
 
   @override
@@ -462,6 +455,7 @@ class FakeBankStatementRepository
 
   /// #4053 — whether [lineId] may be matched now: another hand may have
   /// settled it since the list was read.
+  @override
   bool Function(String lineId) mayMatch = (_) => true;
 
   @override
@@ -471,19 +465,31 @@ class FakeBankStatementRepository
     required String requestId,
   }) async {
     final why = reason.trim();
-    demoRequireIssueRight(allowed: mayUnmatch());
-    if (demoUnmatchIsReplay(unmatches, requestId, lineId, why)) {
-      return lineOf(lineId).status;
+    demoRequireIssueRight(allowed: mayUnmatch() && knowsLine(lineId));
+    final line = lineOf(lineId);
+    if (demoUnmatchIsReplay(unmatches[requestId]?.lineId, lineId) ||
+        demoUnmatchIsReplay(takenBack[requestId]?.lineId, lineId)) {
+      return line.status;
     }
-    if (lineOf(lineId).isCustomerPayment) return takeBack(lineId, why, requestId); // #5136 L3
-    if (lineOf(lineId).declaredPayment != null || unlinks.containsKey(requestId)) {
+    if (line.declaredPayment != null || unlinks.containsKey(requestId)) {
       return detach(lineId, why, requestId); // BK1 (#5213)
     }
-    final target = demoUnmatchTarget(money: money, line: lineOf(lineId),
-        paymentId: paymentsByLine[lineId], closedThrough: booksClosedThrough);
-    demoApplyUnmatch(money, target, actingMemberId(), today, reason: why);
+    if (why.isEmpty) demoBankRefuse(DkCode.dkb02, 'state why the match is undone');
+    final first = receiptsOf(line).firstOrNull;
+    // A payment that pays no invoice is taken back whole, whoever made it.
+    if (first != null && (line.invoiceId == null || demoPartsOf(money, first).isEmpty)) {
+      return takeBack(lineId, first, why, requestId);
+    }
+    final target = demoUnmatchTarget(money: money, line: line,
+        paymentId: first, closedThrough: booksClosedThrough);
+    await allOrNone(lineId, () async {
+      demoApplyUnmatch(money, target, actingMemberId(), today, reason: why);
+      nameLatest(lineId);
+      // Of a spread movement the payment that pays nothing any more goes, and its amount is free on the movement.
+      takeBackIdle(lineId, [target.payment.id], why, requestId);
+    });
     unmatches[requestId] = (lineId: lineId, invoiceId: target.invoice.id,
         paymentId: target.payment.id, reason: why);
-    return lineAfterUndo(lineId, target.invoice.id);
+    return lineOf(lineId).status;
   }
 }

@@ -248,7 +248,7 @@ select is(pg_temp.as_role('customer', 'select count(*) from public.bank_line_cus
 
 -- ── L3 undo ─────────────────────────────────────────────────────────────────
 select is(pg_temp.undo_in('biller', pg_temp.v('l1'), '  ', '00000000-0000-4000-8000-0000085302a1') ->> 'refused',
-          '22023', 'the undo needs a reason');
+          'DKB02', 'the undo needs a reason');
 select is(pg_temp.undo_in('biller', pg_temp.v('l1'), 'not this customer', '00000000-0000-4000-8000-0000085302a1') ->> 'status',
           'open', 'the payment is taken back: the line is open again');
 select is((select count(*)::int from public.ledger_entries

@@ -310,6 +310,10 @@ class PurchaseBillDraft implements PurchaseDraft {
   final String? purchaseId;
   @override
   final int expectedRevision;
+
+  /// The revision the bill has once this draft is saved: 1 for a new one, else the next after [expectedRevision], over
+  /// which alone the server saves it.
+  int get savedRevision => expectedRevision + 1;
   final String? supplierId;
 
   /// #5201 -- the bank debit a new bill is recorded from; null for none.

@@ -9,6 +9,7 @@ import 'package:meta/meta.dart';
 import '../domain/bank/bank_match.dart';
 import '../domain/bank/bank_records.dart';
 import '../domain/bank/bank_statement.dart';
+import '../domain/bank/bank_statement_check.dart';
 
 /// One movement of the file as the preview shows it.
 @immutable
@@ -35,6 +36,7 @@ class BankImportPreview {
     required this.statement,
     required this.account,
     required this.lines,
+    required this.check,
   });
 
   final BankStatement statement;
@@ -43,9 +45,26 @@ class BankImportPreview {
   final BankAccount? account;
   final List<BankPreviewLine> lines;
 
+  /// Whether the file adds up and follows the last statement of its account.
+  final BankStatementCheck check;
+
   /// How many movements the import will add.
   int get newLines => lines.where((l) => !l.alreadyImported).length;
 }
+
+/// The file as the statement it becomes, so that it is checked as the page checks it.
+StoredBankStatement _asStored(BankStatement s) => StoredBankStatement(
+  id: '',
+  format: s.format,
+  account: s.account,
+  currency: s.currency,
+  from: s.from,
+  to: s.to,
+  lineCount: s.lines.length,
+  openCount: s.lines.length,
+  openingCents: s.openingCents,
+  closingCents: s.closingCents,
+);
 
 /// The preview of [statement] for a business whose active [accounts] it may land on, whose earlier statements'
 /// movements of the matched account are [earlier], and whose [open] invoices a movement may settle within
@@ -54,6 +73,7 @@ BankImportPreview _previewBankImport(
   BankStatement statement, {
   required List<BankAccount> accounts,
   required List<StoredBankLine> earlier,
+  required List<StoredBankStatement> statements,
   required List<OpenInvoice> open,
   required int windowDays,
 }) {
@@ -87,6 +107,12 @@ BankImportPreview _previewBankImport(
   return BankImportPreview(
     statement: statement,
     account: account,
+    check: BankStatementCheck.of(
+      _asStored(statement),
+      stored,
+      statements,
+      sameAccount: account?.knownBy,
+    ),
     lines: [
       for (final (i, l) in statement.lines.indexed)
         BankPreviewLine(
@@ -157,8 +183,9 @@ class BankImportPreviewCommands {
         .where((a) => !a.archived && a.knownBy(statement.account))
         .firstOrNull;
     final earlier = <StoredBankLine>[];
+    final statements = await _statements.fetchStatements(workspaceId);
     if (account != null) {
-      for (final s in await _statements.fetchStatements(workspaceId)) {
+      for (final s in statements) {
         if (!account.knownBy(s.account) ||
             s.to.isBefore(statement.from) ||
             s.from.isAfter(statement.to)) {
@@ -171,6 +198,7 @@ class BankImportPreviewCommands {
       statement,
       accounts: accounts,
       earlier: earlier,
+      statements: statements,
       open: open,
       windowDays: windowDays,
     );

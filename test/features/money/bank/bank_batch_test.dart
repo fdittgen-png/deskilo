@@ -68,7 +68,7 @@ void main() {
             (w.key! as ValueKey<String>).value.startsWith('bank-batch-line-'),
       ),
     );
-    expect(listed, findsNWidgets(2));
+    expect(listed, findsNWidgets(3));
     expect(
       find.descendant(
         of: dialog,
@@ -98,23 +98,44 @@ void main() {
     );
   });
 
-  testWidgets('a movement refused meanwhile is said per line', (tester) async {
+  testWidgets('one that fails is named with its reason, the others stay done, and Try again sends only it', (tester) async {
     final (bank, statement) = await _open(tester);
     await tester.tap(find.byKey(const ValueKey('bank-confirm-references')));
     await _settle(tester);
-    final refused = (await bank.fetchLines(statement.id))
-        .firstWhere((l) => l.isMoneyIn && l.status.isOpen);
+    final refused = (await bank.fetchLines(statement.id)).firstWhere((l) => l.isMoneyIn && l.status.isOpen);
     bank.mayMatch = (id) => id != refused.id;
     await tester.tap(find.byKey(const ValueKey('bank-batch-confirm')));
     await _settle(tester);
 
-    expect(find.byKey(const ValueKey('bank-batch-result')), findsOneWidget);
-    expect(find.text('1 match was confirmed'), findsOneWidget);
+    expect(find.text('2 matches were confirmed'), findsOneWidget);
     final line = find.byKey(ValueKey('bank-batch-result-${refused.id}'));
-    expect(
-      find.descendant(of: line, matching: find.textContaining('not confirmed')),
-      findsOneWidget,
-    );
-    expect(await _matched(bank, statement), hasLength(1));
+    expect(find.descendant(of: line, matching: find.textContaining('not confirmed. ')), findsOneWidget);
+    final done = await _matched(bank, statement);
+    expect(done, hasLength(2));
+
+    final sent = <String>[];
+    bank.mayMatch = (id) {
+      sent.add(id);
+      return true;
+    };
+    await tester.tap(find.byKey(const ValueKey('bank-batch-retry')));
+    await _settle(tester);
+    expect(sent, [refused.id]);
+    expect(find.byKey(const ValueKey('bank-batch-result')), findsNothing, reason: 'nothing is left to say');
+    expect(await _matched(bank, statement), hasLength(3));
+  });
+
+  testWidgets('a movement whose tick is taken off is not sent', (tester) async {
+    final (bank, statement) = await _open(tester);
+    await tester.tap(find.byKey(const ValueKey('bank-confirm-references')));
+    await _settle(tester);
+    final kept = (await bank.fetchLines(statement.id)).firstWhere((l) => l.isMoneyIn && l.status.isOpen);
+    await tester.tap(find.byKey(ValueKey('bank-batch-line-${kept.id}')));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('bank-batch-confirm')));
+    await _settle(tester);
+    final done = await _matched(bank, statement);
+    expect(done, hasLength(2));
+    expect(done.map((l) => l.id), isNot(contains(kept.id)));
   });
 }

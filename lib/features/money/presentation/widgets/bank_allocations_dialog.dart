@@ -12,6 +12,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/bank/bank_records.dart';
+import 'bank_spread_parts.dart' show bankPartName;
 
 /// What the person does next: opens an invoice, undoes the match of the whole
 /// movement or what it paid on one invoice, or matches what is still free.
@@ -84,7 +85,7 @@ class _BankAllocationsDialog extends StatelessWidget {
                 key: ValueKey('bank-allocation-$i-${a.invoiceId}'),
                 contentPadding: EdgeInsets.zero,
                 leading: const Icon(Icons.receipt_long_outlined),
-                title: Text('${a.number} · ${money.formatMinor(a.amountCents)}'),
+                title: Text('${line.isSpread ? bankPartName(a.customer, a.number) : a.number} · ${money.formatMinor(a.amountCents)}'),
                 subtitle: Text(about(a)),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -103,7 +104,9 @@ class _BankAllocationsDialog extends StatelessWidget {
               ),
             const FormGap.small(),
             Text(
-              credit > 0 ? l10n.assignPaymentStays(money.formatMinor(credit)) : l10n.assignPaymentStaysNone,
+              line.leftOnLineCents > 0
+                  ? l10n.bankSpreadRestFree(money.formatMinor(line.leftOnLineCents))
+                  : credit > 0 ? l10n.assignPaymentStays(money.formatMinor(credit)) : l10n.assignPaymentStaysNone,
               key: const ValueKey('bank-allocations-credit'),
             ),
             if (line.spentElsewhereCents > 0)
@@ -119,7 +122,7 @@ class _BankAllocationsDialog extends StatelessWidget {
           TextButton(
             key: const ValueKey('bank-allocations-match'),
             onPressed: () => next(BankAllocationsStep.matchRest),
-            child: Text(l10n.bankReviewRemaining(money.formatMinor(credit))),
+            child: Text(line.isSpread ? l10n.bankReviewAdd : l10n.bankReviewRemaining(money.formatMinor(credit))),
           ),
         if (canUndo && !_undoesParts)
           TextButton(

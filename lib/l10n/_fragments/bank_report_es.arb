@@ -1,0 +1,5 @@
+{
+  "bankReportMatched": "Conciliados ({count, plural, one{{count}} other{{count}}})",
+  "bankReportSetAside": "Apartados ({count, plural, one{{count}} other{{count}}})",
+  "bankReportOpen": "Abiertos ({count, plural, one{{count}} other{{count}}})"
+}

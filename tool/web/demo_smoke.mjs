@@ -21,6 +21,10 @@
 // the next publication, where this build is left only in b/<commit>/. The
 // search then fetches the guide's text and the help fetches its program, both
 // for the first time: they have to come from that folder.
+//
+// The languages: English is part of the program, every other one is a file of
+// its own. The Demo's question is opened once in English and once in French:
+// the French visit has to fetch the file of French, and neither any other.
 import {createReadStream} from 'node:fs';
 import {createServer} from 'node:http';
 import {readFile, stat} from 'node:fs/promises';
@@ -138,6 +142,31 @@ export function wordsFrom(arb) {
   };
 }
 
+/// The files that hold a language, by its code, as [program] (the text of
+/// main.dart.js) lists them: the app imports French as in_fr. A program in
+/// which they cannot be found stops the run, for nothing would be checked.
+export function languageFiles(program) {
+  const parts = /deferredLibraryParts:\{([^}]*)\}/.exec(program)?.[1] ?? '';
+  const names = [...(/deferredPartUris:\[([^\]]*)\]/.exec(program)?.[1] ?? '').matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  const files = Object.fromEntries([...parts.matchAll(/\bin_([a-z]{2}):\[([\d,]*)\]/g)]
+    .map(([, language, numbers]) => [language, numbers.split(',').filter(Boolean).map((n) => names[Number(n)])]));
+  if (!files.fr?.length || Object.values(files).flat().includes(undefined)) throw new Error('the program does not list the files of its languages');
+  return files;
+}
+
+/// What is wrong with the files a visit in [language] fetched ([urls]), or
+/// null: a file of that language that did not arrive, or one of another
+/// language, by its name.
+export function languageFault(language, files, urls) {
+  const came = (name) => urls.some((url) => new URL(url).pathname.endsWith('/' + name));
+  const own = files[language] ?? [];
+  const missing = own.filter((name) => !came(name));
+  if (missing.length) return `the file of the language '${language}' did not arrive: ${missing.join(', ')}`;
+  const others = Object.entries(files).filter(([other]) => other !== language)
+    .flatMap(([other, names]) => names.filter((name) => came(name) && !own.includes(name)).map((name) => `${name} (${other})`));
+  return others.length ? `a visit in '${language}' fetched another language: ${others.join(', ')}` : null;
+}
+
 /// Serves the build in [dir] as the public host does, below the address its
 /// page names; publishNext() changes it to the site after a publication.
 async function serveBuild(dir, folder) {
@@ -167,9 +196,10 @@ async function serveBuild(dir, folder) {
 
 /// Opens a fresh window of [size] and hears what goes wrong in it: errors of
 /// the page, failed requests of the site's own address and refused loads. [own]
-/// holds the site's own requests that were answered.
-async function openWindow(browser, site, size) {
-  const context = await browser.newContext({viewport: size, locale: 'en-US', serviceWorkers: 'block'});
+/// holds the site's own requests that were answered. The browser asks for the
+/// language of [locale].
+async function openWindow(browser, site, size, locale) {
+  const context = await browser.newContext({viewport: size, locale, serviceWorkers: 'block'});
   const page = await context.newPage();
   const [faults, own] = [[], []];
   page.on('pageerror', (error) => faults.push('error of the page: ' + (error?.message ?? error)));
@@ -208,9 +238,9 @@ async function follow(w, site, link, word) {
 
 /// Does [steps] in a fresh window and answers its seconds and the reason of a
 /// fault. A page that hangs cannot hold the run: after [limit] it is a fault.
-async function attempt(browser, site, size, limit, steps) {
+async function attempt(browser, site, size, limit, steps, locale = 'en-US') {
   const from = Date.now();
-  const w = await openWindow(browser, site, size);
+  const w = await openWindow(browser, site, size, locale);
   let timer;
   let missing = null;
   const late = new Promise((_, stop) => { timer = setTimeout(() => stop(new Error(`no answer after ${limit / 1000} s`)), limit); });
@@ -257,6 +287,23 @@ async function useOldTab(w, site, link, word, folder, publishNext) {
   if (!await w.page.evaluate(() => window.__sameTab === true)) throw new Error('the old tab was loaded again');
 }
 
+/// Opens the Demo's question of [link] in [language] and waits for [text], a
+/// sentence only that language has; then looks at the files that were fetched.
+async function seeLanguage(w, site, link, language, text) {
+  await w.page.goto(site + linkAddress(link), {waitUntil: 'commit', timeout: patience});
+  await w.page.waitForSelector('flt-semantics-placeholder', {state: 'attached', timeout: patience});
+  const program = w.own.find((url) => new URL(url).pathname.endsWith('/main.dart.js'));
+  if (!program) throw new Error('the program was not fetched from the site');
+  const files = languageFiles(await fetch(program).then((answer) => answer.text()));
+  await w.app.showWords();
+  let unseen = null;
+  await w.app.see(text, {timeout: patience / 2}).catch((error) => { unseen = error; });
+  // The file says more than the sentence that is missing without it.
+  const fault = languageFault(language, files, w.own);
+  if (fault) throw new Error(fault);
+  if (unseen) throw unseen;
+}
+
 /// The commit of the newest build on the live [site], or its host.
 async function liveBuild(site) {
   const commit = await fetch(site + 'builds.json').then((r) => r.json()).then((list) => list?.builds?.[0]?.commit, () => null);
@@ -292,6 +339,11 @@ async function main(args) {
   try {
     await atOnce(many, loadsOf(links), async ({link, size}) =>
       say(link, size.width, await attempt(browser, site, size, patience + 15000, (w) => follow(w, site, link, word))));
+    for (const [language, locale] of [['en', 'en-US'], ['fr', 'fr-FR']]) {
+      const text = wordsFrom(JSON.parse(await readFile(here(`../../lib/l10n/app_${language}.arb`), 'utf8')))('demoEntryAction');
+      say({...links[0], to: `/demo (in '${language}')`}, sizes[0].width, await attempt(browser, site, sizes[0], 2 * patience,
+        (w) => seeLanguage(w, site, links[0], language, text), locale));
+    }
     if (host) {
       const size = sizes[1];
       say({...oldTab, to: oldTab.to + ' (old tab)'}, size.width, await attempt(browser, site, size, 3 * patience,

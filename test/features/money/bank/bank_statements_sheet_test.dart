@@ -140,7 +140,9 @@ void main() {
       canMatch: true,
       canReconcile: true,
     ));
-    expect(find.text('Confirm 2 matches by reference'), findsOneWidget);
+    expect(find.textContaining('Confirm the 2 sure matches · '), findsOneWidget);
+    expect(find.text('0 of 3 explained'), findsOneWidget);
+    expect(find.text('The first statement of this account'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('bank-confirm-references')));
     await tester.pumpAndSettle();
     // #4053 — the matches are shown first, then confirmed.
@@ -149,6 +151,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(find.text('2 payments matched.'), findsOneWidget);
+    expect(find.text('2 of 3 explained'), findsOneWidget);
     expect(find.textContaining('Settles 21000000000313947143000901'), findsOneWidget);
     expect(find.textContaining('Settles 539007547034'), findsOneWidget);
     expect(find.textContaining('To match'), findsOneWidget);
