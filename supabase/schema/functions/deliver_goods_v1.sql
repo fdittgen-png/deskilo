@@ -150,6 +150,11 @@ begin
     v_picked := null;
     if coalesce(jsonb_typeof(r -> 'picks'), 'null') <> 'null' and r -> 'picks' <> '[]'::jsonb then
       v_picked := public.goods_delivery_pick_parts(p_workspace_id, v_item, v_var, v_from, v_unit, v_qty, r -> 'picks', v_line_id);
+      -- what was named never turns into the choice by expiry
+      if coalesce(jsonb_array_length(v_picked), 0) = 0 then
+        perform public.refuse('DKJ10', jsonb_build_object('line_id', v_line_id, 'pick', 1, 'reason', 'malformed'),
+          'these picks name nothing that can leave');
+      end if;
       -- what the document itself names stays: a pick may only say the same
       if v_named and v_picked is distinct from public.goods_delivery_pick_parts(p_workspace_id, v_item, v_var, v_from, v_unit, v_qty,
            case when jsonb_typeof(v_units) = 'array' then
@@ -239,6 +244,14 @@ begin
     perform set_config('deskilo.delivery_links', 'off', true);
     insert into public.goods_delivery_movements (workspace_id, delivery_line_id, movement_id)
     select p_workspace_id, v_dl, (mv ->> 'id')::uuid from jsonb_array_elements(v_moved) mv;
+    -- What moved is what the line says, however its parts were made; else nothing of the delivery stays. Six decimals, the
+    -- finest a quantity is written in: a unit of three pieces does not divide exactly.
+    select coalesce(sum((mv ->> 'quantity')::numeric), 0) into v_taken from jsonb_array_elements(v_moved) mv;
+    if round(v_taken, 6) <> round(public.stock_to_inventory(v_item.id, v_unit, v_qty), 6) then
+      perform public.refuse('DKJ11', jsonb_build_object('line_id', v_line_id, 'named', trim_scale(round(v_taken, 6))::text,
+        'needed', trim_scale(round(public.stock_to_inventory(v_item.id, v_unit, v_qty), 6))::text),
+        'another quantity would leave than the line delivers');
+    end if;
     v_out := v_out || jsonb_build_array(jsonb_build_object(
       'line_id', v_line_id, 'quantity', trim_scale(v_qty)::text, 'left', trim_scale(v_left - v_qty)::text));
   end loop;

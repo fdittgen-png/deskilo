@@ -62,6 +62,8 @@ begin
         select sl.code into v_place from public.stock_locations sl where sl.id = u.location_id and u.state = 'in_stock';
         v_reason := case when u.id is null then 'unknown'
                          when u.item_id <> p_item.id or u.variant_id is distinct from p_variant then 'other_item'
+                         -- a piece only leaves an item that is kept piece by piece; else its lot is named
+                         when not v_by_piece then 'no_pieces'
                          when u.state = 'retired' then 'retired'
                          when u.state <> 'in_stock' then 'gone'
                          when u.location_id <> p_from then 'elsewhere'

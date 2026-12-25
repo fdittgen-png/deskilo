@@ -9,14 +9,10 @@ AS $function$
 declare
   v_lines jsonb;
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
-     or not exists (select 1 from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active')
-     or not (public.has_permission(p_workspace_id, 'issueInvoices') or public.has_permission(p_workspace_id, 'viewFinances')) then
-    raise exception 'not allowed to read the deliveries' using errcode = 'DKN01';
-  end if;
-  if public.feature_effective(p_workspace_id, 'goodsDelivery') is not true then
-    raise exception 'goods deliveries are not switched on in this business' using errcode = 'DKJ01';
-  end if;
+  -- one of the two rights is enough, as for the deliveries' own tables
+  perform public.command_actor(p_workspace_id,
+    case when public.has_permission(p_workspace_id, 'issueInvoices') then 'issueInvoices' else 'viewFinances' end,
+    'goodsDelivery', 'not allowed to read the deliveries', 'goods deliveries are not switched on in this business', 'DKJ01');
   v_lines := coalesce((select jsonb_agg(x) from jsonb_array_elements(
                          public.goods_delivery_source_lines(p_workspace_id, p_source_kind, p_source_id)) x
                         where x ->> 'supply' = 'goods'), '[]'::jsonb);

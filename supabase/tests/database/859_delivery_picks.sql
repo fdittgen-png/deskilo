@@ -3,7 +3,7 @@
 -- cannot leave is refused with its line and number. The day and the place can be said. An order freezes how its lines are
 -- tracked and tells which lots and pieces left, read from the movements. Rolled back.
 begin;
-select plan(55);
+select plan(63);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00008592' || lpad(n::text, 4, '0'))::uuid;
@@ -324,6 +324,47 @@ select is(pg_temp.told(pg_temp.from_source('invoice', current_setting('i.a'), pg
   jsonb_build_array(pg_temp.lot('T-LATE', '1')), 1055)), 'DKJ10 {"pick": 1, "reason": "names_its_own"}', 'another lot than the line names is refused');
 select is(pg_temp.told(pg_temp.from_source('invoice', current_setting('i.a'), pg_temp.line(current_setting('o.i'), 'Teas'), '1',
   jsonb_build_array(pg_temp.lot('T-EARLY', '1')), 1056)), 'ok', 'the same lot is taken');
+
+-- ── an item that is not kept piece by piece any more takes no piece, and what is named never turns into something else ──
+do $f$ begin
+  perform pg_temp.receive(908, 402, '4', 'MAIN', 'B3', null, array['E280689400000011', 'E280689400000012', 'E280689400000013', 'E280689400000014']);
+  perform set_config('o.p', pg_temp.order_of(jsonb_build_array(pg_temp.goods('Baskets', 402, '3'), pg_temp.goods('Teas', 403, '2'))), false);
+end $f$;
+-- the piece of a tag, named by its id
+create function pg_temp.piece(p_tag text) returns jsonb language sql stable as $$
+  select jsonb_build_object('piece_id', piece_id) from public.stock_tags where code = p_tag and workspace_id = pg_temp.u(101)
+$$;
+-- what is recorded of the order: its delivered lines and all sales of the two items
+create function pg_temp.recorded() returns text language sql stable as $$
+  select (select count(*) from public.goods_delivery_lines gl join public.goods_deliveries d on d.id = gl.delivery_id
+           where d.source_id = current_setting('o.p')::uuid) || '/' ||
+         (select count(*) from public.stock_movements where item_id in (pg_temp.u(402), pg_temp.u(403)) and reason = 'sale')
+$$;
+do $f$ begin perform set_config('n.before', pg_temp.recorded(), false); end $f$;
+update public.workspaces set feature_flags = feature_flags || '{"stockTags": false}' where id = pg_temp.u(101);
+select is(pg_temp.told(pg_temp.deliver(current_setting('o.p'), pg_temp.part('Baskets', '3',
+    jsonb_build_array(pg_temp.piece('E280689400000011'), pg_temp.lot('B3', '2'))), 1060)),
+  'DKJ10 {"pick": 1, "reason": "no_pieces"}', 'tags switched off: a piece beside a lot is refused');
+select is(pg_temp.told(pg_temp.deliver(current_setting('o.p'), pg_temp.part('Baskets', '2',
+    jsonb_build_array(pg_temp.piece('E280689400000011'), pg_temp.piece('E280689400000012'))), 1061)),
+  'DKJ10 {"pick": 1, "reason": "no_pieces"}', 'and pieces alone');
+select is(pg_temp.told(pg_temp.deliver(current_setting('o.p'), pg_temp.part('Baskets', '1', '[{"tag": "E280689400000011"}]'), 1062)),
+  'DKJ10 {"pick": 1, "reason": "unknown"}', 'a tag names nothing while tags are switched off');
+update public.workspaces set feature_flags = feature_flags || '{"stockTags": true}' where id = pg_temp.u(101);
+update public.services set tag_mode = null where id = pg_temp.u(402);
+select is(pg_temp.told(pg_temp.deliver(current_setting('o.p'), pg_temp.part('Baskets', '1', '[{"tag": "E280689400000011"}]'), 1063)),
+  'DKJ10 {"pick": 1, "reason": "no_pieces"}', 'the tag of a piece, once the item is not tagged by the piece');
+select is(pg_temp.recorded(), current_setting('n.before'), 'no line and no movement is recorded');
+-- the command holds by itself, whatever the reading of the picks answers
+create or replace function public.goods_delivery_pick_parts(p_workspace_id uuid, p_item public.services, p_variant uuid, p_from uuid,
+  p_unit text, p_quantity numeric, p_picks jsonb, p_line_id uuid) returns jsonb language sql stable as $$
+  select case when p_quantity = 2 then jsonb_build_array(jsonb_build_object('lot_id', p_picks #>> '{0,lot_id}', 'quantity', '1', 'unit', p_unit)) end
+$$;
+select is(pg_temp.told(pg_temp.deliver(current_setting('o.p'), pg_temp.part('Teas', '2', jsonb_build_array(pg_temp.lot('T-EARLY', '2'))), 1064)),
+  'DKJ11 {"named": "1", "needed": "2"}', 'less moved than the line says: the delivery is refused');
+select is(pg_temp.told(pg_temp.deliver(current_setting('o.p'), pg_temp.part('Teas', '1', jsonb_build_array(pg_temp.lot('T-EARLY', '1'))), 1065)),
+  'DKJ10 {"pick": 1, "reason": "malformed"}', 'picks that lead to nothing are refused, and the first lot to expire stays');
+select is(pg_temp.recorded(), current_setting('n.before'), 'again nothing is recorded');
 
 -- ── with deliveries switched off nothing new is said ──
 update public.workspaces set feature_flags = feature_flags || '{"goodsDelivery": false}' where id = pg_temp.u(101);

@@ -11,6 +11,7 @@
 --   * The day and the place of a delivery can be said; the movement keeps the moment it was entered.
 --   * What left is read from the movements, per line and delivery.
 
+-- audience: all row readers
 alter table public.goods_deliveries
   add column delivered_on date,
   add column request_digest text;
@@ -35,6 +36,7 @@ $fn$;
 revoke execute on function public.goods_delivery_chain(uuid, text, uuid) from public, anon, authenticated;
 
 -- what the deliveries of a document's chain took of each line
+-- restates 1125
 create or replace function public.goods_delivered(p_workspace_id uuid, p_source_kind text, p_source_id uuid)
 returns table (line_id uuid, delivered numeric) language sql stable security definer set search_path = public as $fn$
   select gl.line_id, sum(gl.quantity)
@@ -43,6 +45,7 @@ returns table (line_id uuid, delivered numeric) language sql stable security def
     join public.goods_delivery_lines gl on gl.workspace_id = d.workspace_id and gl.delivery_id = d.id
    group by gl.line_id
 $fn$;
+revoke execute on function public.goods_delivered(uuid, text, uuid) from public, anon;
 
 -- the goods lines a document can deliver, in the shape an invoice keeps its lines in; null when it delivers nothing
 create function public.goods_delivery_source_lines(p_workspace_id uuid, p_source_kind text, p_source_id uuid)
@@ -187,6 +190,8 @@ begin
         select sl.code into v_place from public.stock_locations sl where sl.id = u.location_id and u.state = 'in_stock';
         v_reason := case when u.id is null then 'unknown'
                          when u.item_id <> p_item.id or u.variant_id is distinct from p_variant then 'other_item'
+                         -- a piece only leaves an item that is kept piece by piece; else its lot is named
+                         when not v_by_piece then 'no_pieces'
                          when u.state = 'retired' then 'retired'
                          when u.state <> 'in_stock' then 'gone'
                          when u.location_id <> p_from then 'elsewhere'
@@ -383,6 +388,11 @@ begin
     v_picked := null;
     if coalesce(jsonb_typeof(r -> 'picks'), 'null') <> 'null' and r -> 'picks' <> '[]'::jsonb then
       v_picked := public.goods_delivery_pick_parts(p_workspace_id, v_item, v_var, v_from, v_unit, v_qty, r -> 'picks', v_line_id);
+      -- what was named never turns into the choice by expiry
+      if coalesce(jsonb_array_length(v_picked), 0) = 0 then
+        perform public.refuse('DKJ10', jsonb_build_object('line_id', v_line_id, 'pick', 1, 'reason', 'malformed'),
+          'these picks name nothing that can leave');
+      end if;
       -- what the document itself names stays: a pick may only say the same
       if v_named and v_picked is distinct from public.goods_delivery_pick_parts(p_workspace_id, v_item, v_var, v_from, v_unit, v_qty,
            case when jsonb_typeof(v_units) = 'array' then
@@ -472,6 +482,14 @@ begin
     perform set_config('deskilo.delivery_links', 'off', true);
     insert into public.goods_delivery_movements (workspace_id, delivery_line_id, movement_id)
     select p_workspace_id, v_dl, (mv ->> 'id')::uuid from jsonb_array_elements(v_moved) mv;
+    -- What moved is what the line says, however its parts were made; else nothing of the delivery stays. Six decimals, the
+    -- finest a quantity is written in: a unit of three pieces does not divide exactly.
+    select coalesce(sum((mv ->> 'quantity')::numeric), 0) into v_taken from jsonb_array_elements(v_moved) mv;
+    if round(v_taken, 6) <> round(public.stock_to_inventory(v_item.id, v_unit, v_qty), 6) then
+      perform public.refuse('DKJ11', jsonb_build_object('line_id', v_line_id, 'named', trim_scale(round(v_taken, 6))::text,
+        'needed', trim_scale(round(public.stock_to_inventory(v_item.id, v_unit, v_qty), 6))::text),
+        'another quantity would leave than the line delivers');
+    end if;
     v_out := v_out || jsonb_build_array(jsonb_build_object(
       'line_id', v_line_id, 'quantity', trim_scale(v_qty)::text, 'left', trim_scale(v_left - v_qty)::text));
   end loop;
@@ -546,14 +564,10 @@ returns jsonb language plpgsql stable security definer set search_path = public 
 declare
   v_lines jsonb;
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
-     or not exists (select 1 from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active')
-     or not (public.has_permission(p_workspace_id, 'issueInvoices') or public.has_permission(p_workspace_id, 'viewFinances')) then
-    raise exception 'not allowed to read the deliveries' using errcode = 'DKN01';
-  end if;
-  if public.feature_effective(p_workspace_id, 'goodsDelivery') is not true then
-    raise exception 'goods deliveries are not switched on in this business' using errcode = 'DKJ01';
-  end if;
+  -- one of the two rights is enough, as for the deliveries' own tables
+  perform public.command_actor(p_workspace_id,
+    case when public.has_permission(p_workspace_id, 'issueInvoices') then 'issueInvoices' else 'viewFinances' end,
+    'goodsDelivery', 'not allowed to read the deliveries', 'goods deliveries are not switched on in this business', 'DKJ01');
   v_lines := coalesce((select jsonb_agg(x) from jsonb_array_elements(
                          public.goods_delivery_source_lines(p_workspace_id, p_source_kind, p_source_id)) x
                         where x ->> 'supply' = 'goods'), '[]'::jsonb);
@@ -619,25 +633,106 @@ begin
 end
 $patch$;
 
--- confirm_customer_order_v1: how the lines are tracked becomes part of what is frozen
-do $patch$
+-- confirm_customer_order_v1: how the lines are tracked becomes part of what is frozen. Stated whole from its live
+-- definition, which carries what was patched into it since.
+-- restates 1271: 4 of 97 lines change
+CREATE OR REPLACE FUNCTION public.confirm_customer_order_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_expected_version integer)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
 declare
-  v_def text;
+  v_actor public.members;
+  v_o public.customer_orders;
+  v_rev public.customer_order_revisions;
+  v_dry jsonb;
+  v_frozen jsonb;
+  v_currency text;
 begin
-  v_def := pg_temp.anchor_replace(
-    pg_get_functiondef('public.confirm_customer_order_v1(uuid, uuid, integer, integer)'::regprocedure),
-    $o$                                 'vat_totals', v_dry #> '{result,vat_totals}'));
-$o$,
-    $n$                                 'vat_totals', v_dry #> '{result,vat_totals}'))
+  v_actor := public.customer_order_actor(p_workspace_id);
+  select * into v_o from public.customer_orders
+   where id = p_order_id and workspace_id = p_workspace_id for update;
+  if v_o.id is null then raise exception 'unknown order' using errcode = 'DKQ01'; end if;
+  select * into v_rev from public.customer_order_revisions r
+   where r.order_id = v_o.id and r.revision = p_revision for update;
+  if v_rev.id is null then raise exception 'unknown revision' using errcode = 'DKQ01'; end if;
+  if v_rev.status = 'confirmed' then
+    return jsonb_build_object('order_id', v_o.id, 'reference', v_o.reference,
+                              'revision', v_rev.revision, 'replayed', true);
+  end if;
+  if v_o.status not in ('draft', 'confirmed') then
+    raise exception 'this order can no longer be confirmed' using errcode = 'DKQ03';
+  end if;
+  if v_rev.draft_version is distinct from p_expected_version then
+    raise exception 'the draft changed since it was read' using errcode = 'DKQ02';
+  end if;
+  perform public.document_lines_complete(p_workspace_id, v_rev.lines);
+  if v_o.order_type = 'return' then
+    perform public.customer_order_return_check(p_workspace_id, v_o, v_rev.lines);
+  end if;
+  perform public.customer_order_discount_check(p_workspace_id, v_o.id, v_rev.header);
+  perform public.document_prices_current(p_workspace_id, v_o.subject_member_id, v_rev.lines, v_rev.ordered_on,
+                                         v_rev.header ->> 'currency', v_o.returns_order_id::text, v_o.id,
+                                         (v_rev.header ->> 'discount_percent')::numeric);
+  v_dry := public.customer_quote_dry_run(p_workspace_id, v_actor, v_o.subject_member_id,
+                                         v_rev.lines, v_rev.ordered_on);
+  if jsonb_array_length(v_dry -> 'missing') > 0 then
+    raise exception 'the order is not complete' using errcode = 'DKQ06',
+      detail = array_to_string(array(select jsonb_array_elements_text(v_dry -> 'missing')), ',');
+  end if;
+  if v_o.order_type <> 'return' and public.document_delivery_address_missing(v_rev.header, v_rev.lines)
+     and public.feature_effective(p_workspace_id, 'goodsDelivery') is true then
+    raise exception 'the goods are delivered and the order says no address' using errcode = 'DKQ15',
+      detail = 'delivery_address';
+  end if;
+  if v_o.reference is null then
+    update public.customer_orders
+       set reference = public.next_document_number(p_workspace_id, 'order')
+     where id = v_o.id returning * into v_o;
+  end if;
+  -- the totals are priced in the business's currency: an order stated in another one is not confirmed, so the
+  -- frozen totals are always in the order's currency. A draft saved before the currency was stated is in the one the
+  -- order was confirmed in, else the business's.
+  v_currency := coalesce(v_rev.header ->> 'currency',
+    (select public.customer_order_revision_currency(r) from public.customer_order_revisions r
+      where r.order_id = v_o.id and r.status = 'confirmed' order by r.revision desc limit 1),
+    (select w.currency_code from public.workspaces w where w.id = p_workspace_id));
+  if v_currency is distinct from (v_dry #>> '{result,currency}') then
+    raise exception 'the order is in another currency than the business prices in' using errcode = 'DKQ06',
+      detail = 'currency';
+  end if;
+  v_rev.header := v_rev.header || jsonb_build_object('currency', v_currency);
+  v_frozen := jsonb_build_object(
+    'reference', v_o.reference, 'revision', v_rev.revision, 'subject_id', v_o.subject_member_id,
+    'ordered_on', v_rev.ordered_on, 'requested_on', v_rev.requested_on,
+    'buyer_reference', v_rev.buyer_reference, 'notes', v_rev.notes,
+    'lines_input', v_rev.lines,
+    'header', v_rev.header,
+    'lines', v_dry #> '{result,lines}',
+    'totals', jsonb_build_object('total_cents', v_dry #> '{result,total_cents}',
+                                 'currency', v_dry #> '{result,currency}',
+                                 'vat_totals', v_dry #> '{result,vat_totals}'))
     || case when public.feature_effective(p_workspace_id, 'goodsDelivery') is true and v_o.order_type <> 'return'
             then jsonb_build_object('line_tracking', public.document_lines_tracking(p_workspace_id, v_rev.lines))
             else '{}'::jsonb end;
-$n$);
-  if v_def is null then
-    raise exception '1398: the confirm_customer_order_v1 anchor is not found exactly once' using errcode = 'P0001';
-  end if;
-  execute v_def;
-end
-$patch$;
+  update public.customer_order_revisions r
+     set superseded_at = now()
+   where r.order_id = v_o.id and r.status = 'confirmed' and r.superseded_at is null;
+  update public.customer_order_revisions set
+    status = 'confirmed', frozen = v_frozen, header = v_rev.header,
+    confirmed_at = now(), confirmed_by_member_id = v_actor.id,
+    content_digest = encode(sha256(convert_to(v_frozen::text, 'UTF8')), 'hex')
+   where id = v_rev.id returning * into v_rev;
+  update public.customer_orders set status = 'confirmed' where id = v_o.id;
+  -- the ship days of lines the confirmed revision no longer has are gone; the order's own day stays
+  delete from public.customer_order_ship_dates s
+   where s.order_id = v_o.id and s.line_id <> ''
+     and not exists (select 1 from jsonb_array_elements(v_rev.lines) e where e ->> 'line_id' = s.line_id);
+  return jsonb_build_object('order_id', v_o.id, 'reference', v_o.reference,
+                            'revision', v_rev.revision, 'digest', v_rev.content_digest, 'replayed', false);
+end;
+$function$;
+revoke execute on function public.confirm_customer_order_v1(uuid, uuid, integer, integer) from public, anon;
 
 select public.set_deskilo_schema_version(1398);
