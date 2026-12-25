@@ -90,7 +90,9 @@ class CreationSummary extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final host = ref.watch(activeBackendProvider).value?.host;
+    // the usual server says nothing; one the person chose is named
+    final backend = ref.watch(activeBackendProvider).value;
+    final host = backend == null || ActiveBackend.isDefault(backend) ? null : backend.host;
     final count = shape.workspaceCount;
     return Column(
       key: const ValueKey('onboarding-summary'),

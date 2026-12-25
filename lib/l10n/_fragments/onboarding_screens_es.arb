@@ -1,0 +1,23 @@
+{
+  "wizardStepNumber": "Paso {number}",
+  "wizardStepNumberOf": "Paso {number} de {total}",
+  "wizardStepPlaceSoFar": "{step}, paso {number}",
+  "onboardingStepKind": "¿A qué se dedica?",
+  "onboardingStepWork": "¿Cómo trabaja?",
+  "onboardingStepPlan": "Su plano",
+  "onboardingKindMissing": "Elija a qué se dedica para continuar.",
+  "onboardingMoreKinds": "También hacemos …",
+  "onboardingKindsUnread": "No se pudieron leer los tipos de negocio.",
+  "onboardingKindsChanged": "Los tipos de negocio se actualizaron entretanto y se han vuelto a leer. Compruebe lo que se activa y cree después el espacio.",
+  "onboardingWorkIntro": "Rellenado como es habitual. Cambie lo que sea diferente.",
+  "onboardingUsualFor": "{kind, select, coworking{habitual en un espacio de coworking} studio{habitual en un estudio} practice{habitual en una consulta} salon{habitual en un salón} freelancer{habitual para un autónomo} shop{habitual en una tienda} service{habitual en una empresa de servicios} association{habitual en una asociación} other{habitual en su negocio}}",
+  "onboardingWhoBuys": "Quién le compra",
+  "onboardingOrdersProjects": "Presupuestos, pedidos, proyectos",
+  "onboardingRateBecomesUsual": "{rate} pasa a ser su tipo habitual.",
+  "onboardingUsualVatRate": "Su tipo de IVA habitual: {rate}",
+  "onboardingNoVat": "Sin registro de IVA",
+  "onboardingStaysOff": "Sigue desactivado",
+  "onboardingShowAllFunctions": "{count, plural, one{Mostrar todo (1)} other{Mostrar todo ({count})}}",
+  "onboardingChange": "Cambiar",
+  "onboardingChangeNamed": "Cambiar: {what}"
+}

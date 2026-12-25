@@ -1,0 +1,132 @@
+{
+  "wizardStepNumber": "Step {number}",
+  "@wizardStepNumber": {
+    "description": "The place in a flow whose number of steps is not known yet. The number arrives formatted: a place in the row, not a count.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardStepNumberOf": "Step {number} of {total}",
+  "@wizardStepNumberOf": {
+    "description": "The place in a flow of several steps. Both numbers arrive formatted: places in the row, not counts.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardStepPlaceSoFar": "{step}, step {number}",
+  "@wizardStepPlaceSoFar": {
+    "description": "What a screen reader says of a step while the number of steps is not known yet. The number arrives formatted: a place in the row, not a count.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingStepKind": "What do you do?",
+  "@onboardingStepKind": {
+    "description": "The screen of the kinds of business in the creation"
+  },
+  "onboardingStepWork": "How do you work?",
+  "@onboardingStepWork": {
+    "description": "The screen of the questions about the way of working in the creation"
+  },
+  "onboardingStepPlan": "Your plan",
+  "@onboardingStepPlan": {
+    "description": "The screen of the floor plans in the creation"
+  },
+  "onboardingKindMissing": "Choose what you do to go on.",
+  "@onboardingKindMissing": {
+    "description": "Next was pressed without a kind of business"
+  },
+  "onboardingMoreKinds": "We also do …",
+  "@onboardingMoreKinds": {
+    "description": "Opens the further kinds of a new business"
+  },
+  "onboardingKindsUnread": "The kinds of business could not be read.",
+  "@onboardingKindsUnread": {
+    "description": "The kinds of business did not load; a button reads them again"
+  },
+  "onboardingKindsChanged": "The kinds of business were updated meanwhile and have been read again. Check what comes on, then create the workspace.",
+  "@onboardingKindsChanged": {
+    "description": "The creation was refused because a kind changed on the server; nothing was made"
+  },
+  "onboardingWorkIntro": "Filled in as usual for you. Change what is different.",
+  "@onboardingWorkIntro": {
+    "description": "Above the questions about the way of working"
+  },
+  "onboardingUsualFor": "{kind, select, coworking{usual for a coworking space} studio{usual for a studio} practice{usual for a practice} salon{usual for a salon} freelancer{usual for a freelancer} shop{usual for a shop} service{usual for a service business} association{usual for an association} other{usual for your business}}",
+  "@onboardingUsualFor": {
+    "description": "Under an answer the person has not changed",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingWhoBuys": "Who buys from you",
+  "@onboardingWhoBuys": {
+    "description": "Heading over the boxes for members, invoices and the counter"
+  },
+  "onboardingOrdersProjects": "Quotes, orders, projects",
+  "@onboardingOrdersProjects": {
+    "description": "Heading over the boxes for quotes, orders and projects"
+  },
+  "onboardingRateBecomesUsual": "{rate} becomes your usual rate.",
+  "@onboardingRateBecomesUsual": {
+    "description": "Under a yes to being registered for VAT; rate is written with its percent sign",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingUsualVatRate": "Your usual VAT rate: {rate}",
+  "@onboardingUsualVatRate": {
+    "description": "On the last screen of the creation; rate is written with its percent sign",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingNoVat": "Not registered for VAT",
+  "@onboardingNoVat": {
+    "description": "On the last screen of the creation"
+  },
+  "onboardingStaysOff": "Stays off",
+  "@onboardingStaysOff": {
+    "description": "The functions a new business goes without"
+  },
+  "onboardingShowAllFunctions": "{count, plural, one{Show all (1)} other{Show all ({count})}}",
+  "@onboardingShowAllFunctions": {
+    "description": "Shows every function of a list",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingChange": "Change",
+  "@onboardingChange": {
+    "description": "Leads back to the screen of a row on the last screen"
+  },
+  "onboardingChangeNamed": "Change: {what}",
+  "@onboardingChangeNamed": {
+    "description": "What a screen reader says of Change; what is the name of the screen",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  }
+}

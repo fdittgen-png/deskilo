@@ -19,6 +19,7 @@ import 'package:go_router/go_router.dart';
 
 import '../features/me/me_app.dart';
 import '../helpers/mock_providers.dart';
+import '../helpers/screens/onboarding_flow.dart';
 
 Finder _k(String key) => find.byKey(ValueKey(key));
 
@@ -200,19 +201,20 @@ void main() {
 
   testWidgets('a business just created opens on its start page, below its setup guide', (tester) async {
     final repo = FakeWorkspaceRepository.withWorkspace();
-    final router = await pumpMeApp(tester, workspace: repo, opensOnPlan: false);
+    final router = await pumpMeApp(tester, workspace: repo, opensOnPlan: false, extraOverrides: [kindsOfServer]);
     await pushTo(tester, router, '/onboarding');
     await tester.enterText(_k('onboarding-name'), 'Corner shop');
     await tester.pump();
     await tester.tap(_k('onboarding-use-suggested'));
     await tester.pumpAndSettle();
+    await goToConfirm(tester);
     await tester.ensureVisible(_k('onboarding-create'));
     await tester.tap(_k('onboarding-create'));
     await tester.pumpAndSettle();
     expect(_at(router), '/setup');
     router.pop();
     await tester.pumpAndSettle();
-    expect(_at(router), '/calendar', reason: 'an owner without the overview starts from the calendar');
+    expect(_at(router), '/workspace-overview', reason: 'the kind chosen brings the overview, where its owner starts');
   });
 
   testWidgets('the way back from an unknown address leads to the start page', (tester) async {

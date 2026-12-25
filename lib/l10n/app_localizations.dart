@@ -54704,6 +54704,18 @@ abstract class AppLocalizations {
   /// **'Office reservations'**
   String get officeSupplementLabel;
 
+  /// Leads back to the screen of a row on the last screen
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get onboardingChange;
+
+  /// What a screen reader says of Change; what is the name of the screen
+  ///
+  /// In en, this message translates to:
+  /// **'Change: {what}'**
+  String onboardingChangeNamed(String what);
+
   /// #1303 staged onboarding: onboardingConfirmIntro
   ///
   /// In en, this message translates to:
@@ -54764,11 +54776,53 @@ abstract class AppLocalizations {
   /// **'Join a workspace'**
   String get onboardingJoinTab;
 
+  /// Next was pressed without a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what you do to go on.'**
+  String get onboardingKindMissing;
+
+  /// The creation was refused because a kind changed on the server; nothing was made
+  ///
+  /// In en, this message translates to:
+  /// **'The kinds of business were updated meanwhile and have been read again. Check what comes on, then create the workspace.'**
+  String get onboardingKindsChanged;
+
+  /// The kinds of business did not load; a button reads them again
+  ///
+  /// In en, this message translates to:
+  /// **'The kinds of business could not be read.'**
+  String get onboardingKindsUnread;
+
+  /// Opens the further kinds of a new business
+  ///
+  /// In en, this message translates to:
+  /// **'We also do …'**
+  String get onboardingMoreKinds;
+
+  /// On the last screen of the creation
+  ///
+  /// In en, this message translates to:
+  /// **'Not registered for VAT'**
+  String get onboardingNoVat;
+
+  /// Heading over the boxes for quotes, orders and projects
+  ///
+  /// In en, this message translates to:
+  /// **'Quotes, orders, projects'**
+  String get onboardingOrdersProjects;
+
   /// Spoken while the plans of the creation wizard load
   ///
   /// In en, this message translates to:
   /// **'Loading the plans…'**
   String get onboardingPlansLoading;
+
+  /// Under a yes to being registered for VAT; rate is written with its percent sign
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} becomes your usual rate.'**
+  String onboardingRateBecomesUsual(String rate);
 
   /// #1636 onboarding_creation
   ///
@@ -54818,6 +54872,12 @@ abstract class AppLocalizations {
   /// **'Safe for trying things out: every screen and document says it is a test. No real billing.'**
   String get onboardingShapeTestHint;
 
+  /// Shows every function of a list
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Show all (1)} other{Show all ({count})}}'**
+  String onboardingShowAllFunctions(int count);
+
   /// Button under the first nine plans of the creation wizard; opens the rest in place
   ///
   /// In en, this message translates to:
@@ -54842,11 +54902,23 @@ abstract class AppLocalizations {
   /// **'Start from'**
   String get onboardingStartFrom;
 
+  /// The functions a new business goes without
+  ///
+  /// In en, this message translates to:
+  /// **'Stays off'**
+  String get onboardingStaysOff;
+
   /// #1303 staged onboarding: onboardingStepConfirm
   ///
   /// In en, this message translates to:
   /// **'Confirm'**
   String get onboardingStepConfirm;
+
+  /// The screen of the kinds of business in the creation
+  ///
+  /// In en, this message translates to:
+  /// **'What do you do?'**
+  String get onboardingStepKind;
 
   /// #1303 staged onboarding: onboardingStepName
   ///
@@ -54854,11 +54926,23 @@ abstract class AppLocalizations {
   /// **'Name'**
   String get onboardingStepName;
 
+  /// The screen of the floor plans in the creation
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get onboardingStepPlan;
+
   /// #1303 staged onboarding: onboardingStepWhere
   ///
   /// In en, this message translates to:
   /// **'Where'**
   String get onboardingStepWhere;
+
+  /// The screen of the questions about the way of working in the creation
+  ///
+  /// In en, this message translates to:
+  /// **'How do you work?'**
+  String get onboardingStepWork;
 
   /// #1636 onboarding_creation
   ///
@@ -54908,6 +54992,24 @@ abstract class AppLocalizations {
   /// **'Use the suggested settings'**
   String get onboardingUseSuggested;
 
+  /// Under an answer the person has not changed
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, coworking{usual for a coworking space} studio{usual for a studio} practice{usual for a practice} salon{usual for a salon} freelancer{usual for a freelancer} shop{usual for a shop} service{usual for a service business} association{usual for an association} other{usual for your business}}'**
+  String onboardingUsualFor(String kind);
+
+  /// On the last screen of the creation; rate is written with its percent sign
+  ///
+  /// In en, this message translates to:
+  /// **'Your usual VAT rate: {rate}'**
+  String onboardingUsualVatRate(String rate);
+
+  /// Heading over the boxes for members, invoices and the counter
+  ///
+  /// In en, this message translates to:
+  /// **'Who buys from you'**
+  String get onboardingWhoBuys;
+
   /// #987/#989 environment pairs: onboardingWithTwin
   ///
   /// In en, this message translates to:
@@ -54919,6 +55021,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Two workspaces with the same name: one to try things out, one that is real. You own both.'**
   String get onboardingWithTwinHint;
+
+  /// Above the questions about the way of working
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in as usual for you. Change what is different.'**
+  String get onboardingWorkIntro;
 
   /// The confirmation of an order was refused: its goods are delivered and it has no address.
   ///
@@ -106330,6 +106438,18 @@ abstract class AppLocalizations {
   /// **'Issue'**
   String get wizardStepIssue;
 
+  /// The place in a flow whose number of steps is not known yet. The number arrives formatted: a place in the row, not a count.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number}'**
+  String wizardStepNumber(String number);
+
+  /// The place in a flow of several steps. Both numbers arrive formatted: places in the row, not counts.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number} of {total}'**
+  String wizardStepNumberOf(String number, String total);
+
   /// Said by a screen reader after the name and the place of the step of a wizard that is on the screen.
   ///
   /// In en, this message translates to:
@@ -106347,6 +106467,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{step}, step {number} of {total}'**
   String wizardStepPlace(String step, String number, String total);
+
+  /// What a screen reader says of a step while the number of steps is not known yet. The number arrives formatted: a place in the row, not a count.
+  ///
+  /// In en, this message translates to:
+  /// **'{step}, step {number}'**
+  String wizardStepPlaceSoFar(String step, String number);
 
   /// Shown as a text in wizard context (money).
   ///

@@ -35497,6 +35497,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get officeSupplementLabel => 'Prenotazioni di ufficio';
 
   @override
+  String get onboardingChange => 'Modifica';
+
+  @override
+  String onboardingChangeNamed(String what) {
+    return 'Modifica: $what';
+  }
+
+  @override
   String get onboardingConfirmIntro => 'Ecco cosa verrà creato:';
 
   @override
@@ -35531,7 +35539,33 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onboardingJoinTab => 'Unirsi a uno spazio';
 
   @override
+  String get onboardingKindMissing =>
+      'Scelga di cosa si occupa per continuare.';
+
+  @override
+  String get onboardingKindsChanged =>
+      'I tipi di attività sono stati aggiornati nel frattempo e riletti. Controlli che cosa si attiva, poi crei lo spazio.';
+
+  @override
+  String get onboardingKindsUnread =>
+      'Non è stato possibile leggere i tipi di attività.';
+
+  @override
+  String get onboardingMoreKinds => 'Facciamo anche …';
+
+  @override
+  String get onboardingNoVat => 'Non registrata ai fini IVA';
+
+  @override
+  String get onboardingOrdersProjects => 'Preventivi, ordini, progetti';
+
+  @override
   String get onboardingPlansLoading => 'Caricamento delle piante…';
+
+  @override
+  String onboardingRateBecomesUsual(String rate) {
+    return '$rate diventa la Sua aliquota abituale.';
+  }
 
   @override
   String get onboardingRetryAsSent => 'Riprova com\'era';
@@ -35560,6 +35594,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'Sicuro per provare: ogni schermata e documento indica che è una prova. Nessuna fatturazione reale.';
 
   @override
+  String onboardingShowAllFunctions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostra tutto ($count)',
+      one: 'Mostra tutto (1)',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String onboardingShowAllPlans(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -35581,13 +35626,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onboardingStartFrom => 'Partire da';
 
   @override
+  String get onboardingStaysOff => 'Resta disattivato';
+
+  @override
   String get onboardingStepConfirm => 'Conferma';
+
+  @override
+  String get onboardingStepKind => 'Di cosa si occupa?';
 
   @override
   String get onboardingStepName => 'Nome';
 
   @override
+  String get onboardingStepPlan => 'La Sua planimetria';
+
+  @override
   String get onboardingStepWhere => 'Dove';
+
+  @override
+  String get onboardingStepWork => 'Come lavora?';
 
   @override
   String get onboardingSummaryBillingOff =>
@@ -35629,11 +35686,39 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onboardingUseSuggested => 'Usa le impostazioni proposte';
 
   @override
+  String onboardingUsualFor(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'coworking': 'consueto per uno spazio di coworking',
+      'studio': 'consueto per uno studio',
+      'practice': 'consueto per uno studio professionale',
+      'salon': 'consueto per un salone',
+      'freelancer': 'consueto per un libero professionista',
+      'shop': 'consueto per un negozio',
+      'service': 'consueto per un’impresa di servizi',
+      'association': 'consueto per un’associazione',
+      'other': 'consueto per la Sua attività',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String onboardingUsualVatRate(String rate) {
+    return 'La Sua aliquota IVA abituale: $rate';
+  }
+
+  @override
+  String get onboardingWhoBuys => 'Chi acquista da Lei';
+
+  @override
   String get onboardingWithTwin => 'Crea la coppia sviluppo e produzione';
 
   @override
   String get onboardingWithTwinHint =>
       'Due spazi con lo stesso nome: uno per provare, uno reale. Entrambi appartengono a Lei.';
+
+  @override
+  String get onboardingWorkIntro =>
+      'Compilato come di consueto. Modifichi ciò che per Lei è diverso.';
 
   @override
   String get orderAddressRefused =>
@@ -69223,6 +69308,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get wizardStepIssue => 'Emetti';
 
   @override
+  String wizardStepNumber(String number) {
+    return 'Passaggio $number';
+  }
+
+  @override
+  String wizardStepNumberOf(String number, String total) {
+    return 'Passaggio $number di $total';
+  }
+
+  @override
   String get wizardStepOpen => 'aperto ora';
 
   @override
@@ -69233,6 +69328,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String wizardStepPlace(String step, String number, String total) {
     return '$step, passaggio $number di $total';
+  }
+
+  @override
+  String wizardStepPlaceSoFar(String step, String number) {
+    return '$step, passaggio $number';
   }
 
   @override

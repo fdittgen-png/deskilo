@@ -25,7 +25,9 @@ import '../../../core/time/clock.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../auth/providers/auth_providers.dart';
+import '../domain/business_start.dart';
 import '../domain/business_start_draft.dart';
+import '../domain/new_workspace.dart';
 import '../domain/workspace.dart';
 import '../providers/workspace_host_providers.dart';
 
@@ -79,6 +81,19 @@ class CreationIntent {
   /// What the person said the business is and does; without a kind on an enrolled host, and in a draft kept before the
   /// kind was asked.
   final BusinessStartDraft start;
+
+  /// The one object the server is sent, with [start], what the draft comes to by the kinds read now.
+  NewWorkspace toCreate(BusinessStart? start) => NewWorkspace(
+        name: name,
+        countryCode: countryCode,
+        currencyCode: currencyCode,
+        timezone: timezone,
+        requestId: requestId,
+        environment: shape.environment,
+        withTwin: shape.withTwin,
+        templateId: templateId,
+        start: start,
+      );
 
   /// Same material payload — the fields the server would create from.
   /// The request id is not material: it is what the payload is known by.

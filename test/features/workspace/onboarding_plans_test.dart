@@ -64,7 +64,7 @@ Future<List<String?>> _pump(
   await tester.pumpWidget(
     ProviderScope(
       retry: (_, _) => null,
-      overrides: standardTestOverrides(workspace: repo ?? FakeWorkspaceRepository()),
+      overrides: [...standardTestOverrides(workspace: repo ?? FakeWorkspaceRepository()), kindsOfServer],
       child: MaterialApp(
         locale: Locale(locale),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -103,6 +103,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
+    await pressKey(tester, 'business-kind-coworking');
+    await pressKey(tester, 'wizard-next');
+    await pressKey(tester, 'wizard-next');
 
     expect(_offered(tester), ['', 'tiny']);
     final cards = tester.widgetList<StartPlanCard>(find.byType(StartPlanCard)).toList();
@@ -113,7 +116,7 @@ void main() {
 
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
-    expect(find.text('Empty plan'), findsOneWidget, reason: 'the confirmation says it, too');
+    expect(find.byKey(const ValueKey('onboarding-confirm-template')), findsNothing, reason: 'no plan was chosen');
     await tester.tap(find.text('Create workspace'));
     await tester.pumpAndSettle();
     expect(repo.createRequests.single.templateId, isNull, reason: 'nobody gets desks they did not ask for');
