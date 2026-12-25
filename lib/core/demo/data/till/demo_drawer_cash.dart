@@ -8,6 +8,7 @@ import '../../../codes/pg_code.dart';
 import 'demo_drawer_rules.dart';
 import 'demo_drawer_setup.dart';
 import 'demo_drawer_store.dart';
+import 'demo_second_person.dart';
 import 'demo_till_domain.dart';
 import 'demo_till_setup.dart';
 
@@ -267,6 +268,7 @@ class DemoDrawerCash {
     required String requestId,
     required String sessionId,
     required DrawerCount count,
+    String? approvalId,
   }) async {
     final (countedMinor, bankedMinor, denominations, differenceReason) = (
       count.countedMinor,
@@ -305,7 +307,24 @@ class DemoDrawerCash {
     if ((differenceReason ?? '').trim().isNotEmpty) {
       _reasonOnList(differenceReason!, CashReasonProcess.countDifference);
     }
+    // waited for only when somebody is asked: an ordinary close stays one step
+    final second = !_t.second.wanted(TillSecondPersonAction.cashDifference, difference)
+        ? DemoSecondPerson.nobody
+        : await _t.second.check(
+            workspaceId,
+            TillSecondPersonAsk(
+              requestId: requestId,
+              action: TillSecondPersonAction.cashDifference,
+              subjectId: s.id,
+              amountMinor: countedMinor,
+            ),
+            measuredMinor: difference,
+            currency: _t.currency,
+            reference: _s.till(s.tillId)?.name ?? '',
+            approvalId: approvalId,
+          );
     s
+      ..second = second
       ..closed = true
       ..counted = countedMinor
       ..banked = bankedMinor
@@ -318,6 +337,8 @@ class DemoDrawerCash {
       differenceMinor: difference,
       bankedMinor: bankedMinor,
       unresolvedCardMinor: 0,
+      approvedBy: second.approvedBy,
+      decidedAlone: second.decidedAlone,
     );
   }
 

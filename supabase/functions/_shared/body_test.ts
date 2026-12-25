@@ -51,3 +51,12 @@ Deno.test("an aborted read cancels the stream and throws; the next request reads
     "ok",
   );
 });
+
+Deno.test("a response is measured by the bytes that arrive, never by the length it declares", async () => {
+  const answer = (text: string, declared: string) =>
+    new Response(chunked(text, 10).body, { headers: { "content-length": declared } });
+  // declares little, sends much
+  assertEquals(await readBoundedBytes(answer("x".repeat(100), "5"), 50), null);
+  // declares much, sends little
+  assertEquals((await readBoundedBytes(answer("x".repeat(20), "9000"), 50))?.byteLength, 20);
+});

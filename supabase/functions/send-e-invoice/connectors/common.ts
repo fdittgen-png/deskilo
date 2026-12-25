@@ -5,8 +5,10 @@
 // connector is pure and takes its `fetch` as a parameter, so the tests
 // answer for the provider and no request ever leaves a test run.
 
-export type Config = Record<string, string>;
-export type Fetch = typeof fetch;
+import type { Config, Fetch } from "../../_shared/platform_client.ts";
+
+export type { Config, Fetch };
+export { join, parseJson, toBase64 } from "../../_shared/platform_client.ts";
 
 export interface Submission {
   /** accepted = the platform took the upload; rejected = it affirmatively
@@ -145,30 +147,6 @@ export const noVerdictYet = (
   receipt: Record<string, unknown> = {},
 ): Submission => ({ ...accepted(externalId, detail, receipt), pending: true });
 
-export function toBase64(bytes: Uint8Array): string {
-  let binary = "";
-  for (let i = 0; i < bytes.length; i += 0x8000) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  }
-  return btoa(binary);
-}
-
 export function fromBase64(text: string): Uint8Array<ArrayBuffer> {
   return Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
-}
-
-/** Joins a configured base URL and a path without doubling the slash. */
-export const join = (base: string, path: string): string =>
-  `${base.replace(/\/+$/, "")}/${path.replace(/^\/+/, "")}`;
-
-/** Parses JSON when there is some; an empty or non-JSON body is `{}`. */
-export function parseJson(text: string): Record<string, unknown> {
-  try {
-    const value = JSON.parse(text);
-    return value && typeof value === "object"
-      ? value as Record<string, unknown>
-      : {};
-  } catch {
-    return {};
-  }
 }

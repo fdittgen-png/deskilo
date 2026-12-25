@@ -101,8 +101,8 @@ class FakeEventRepository implements EventRepository {
   bool Function() practises = () => false;
 
   /// Files the entry of a decision [actorId] took alone on what is their own, decided when it is written, as the server
-  /// records it (record_sole_decision).
-  void recordSoleDecision(String actorId, Map<String, Object?> payload) => events.add(
+  /// records it (record_sole_decision); [at] is another moment for the Demo's history.
+  void recordSoleDecision(String actorId, Map<String, Object?> payload, {DateTime? at}) => events.add(
     WorkspaceEvent(
       id: 'sole-${events.length + 1}',
       workspaceId: workspaceId,
@@ -112,7 +112,7 @@ class FakeEventRepository implements EventRepository {
       subjectMemberId: actorId,
       payload: {...payload, if (testSide()) 'test_side': true},
       status: EventStatus.applied,
-      createdAt: now(),
+      createdAt: at ?? now(),
     ),
   );
 

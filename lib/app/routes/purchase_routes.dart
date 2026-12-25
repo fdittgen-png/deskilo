@@ -20,6 +20,7 @@ import '../../features/money/presentation/screens/purchase_approvals_screen.dart
 import '../../features/money/presentation/screens/purchase_order_page.dart';
 import '../../features/money/presentation/screens/purchase_orders_screen.dart';
 import '../../features/money/presentation/screens/recorded_payments_screen.dart';
+import '../../features/money/presentation/screens/recurring_costs_screen.dart';
 import '../../features/money/presentation/screens/service_categories_screen.dart';
 import '../../features/money/presentation/screens/supplier_contact_roles_screen.dart';
 import '../../features/money/presentation/screens/suppliers_desk.dart';
@@ -27,6 +28,7 @@ import '../../features/money/presentation/screens/suppliers_screen.dart';
 import '../../features/money/presentation/screens/use_catalogue_screen.dart';
 import '../../features/money/presentation/widgets/purchase_order_record.dart';
 import '../../features/money/presentation/widgets/purchases_sheet.dart';
+import '../../features/money/presentation/widgets/recurring_cost_record.dart';
 import '../../features/sessions/domain/studio_pages.dart' show feePageFeatures, mayManageFees;
 import '../../features/sessions/presentation/session_fee_statement_screen.dart';
 import '../../features/sessions/presentation/session_fee_statements_screen.dart';
@@ -43,6 +45,26 @@ const _orderWriteAccess = RouteAccess(
   permission: WorkspacePermission.managePurchases,
   features: [WorkspaceFeature.purchases, WorkspaceFeature.purchaseOrders],
   to: '/money/purchase-orders',
+);
+
+/// What the business pays its suppliers again and again, each cost at its own address.
+GoRoute _recurringCostRoute(RouteEnv env) => GoRoute(
+  path: Routes.moneyRecurringCosts,
+  redirect: env.guard(_recurringCostAccess),
+  builder: (context, state) => const RecurringCostsScreen(),
+  routes: [
+    GoRoute(
+      path: ':id',
+      pageBuilder: (context, state) => recordPage(context, state, (id) => RecurringCostRecord(costId: id)),
+    ),
+  ],
+);
+
+/// Who sees what the business pays regularly: whoever manages the purchases, with both functions on.
+const _recurringCostAccess = RouteAccess(
+  permission: WorkspacePermission.managePurchases,
+  features: [WorkspaceFeature.purchases, WorkspaceFeature.scheduledExpenses],
+  to: '/money',
 );
 
 List<RouteBase> purchaseRoutes(RouteEnv env) {
@@ -142,6 +164,7 @@ List<RouteBase> purchaseRoutes(RouteEnv env) {
         ),
       ],
     ),
+    _recurringCostRoute(env),
     // #3307 — the space's orders to its suppliers.
     GoRoute(
       path: '/money/purchase-orders',

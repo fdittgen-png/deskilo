@@ -20,10 +20,10 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <table><tbody>
 <tr><th>Source</th><td>PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay</td></tr>
 <tr><th>Application schema</th><td>public</td></tr>
-<tr><th>Schema marker (last migration)</th><td>1364</td></tr>
+<tr><th>Schema marker (last migration)</th><td>1365</td></tr>
 <tr><th>PostgreSQL major version</th><td>17</td></tr>
-<tr><th>Counts</th><td>0 enums, 0 views, 456 tables, 7327 columns, 0 domains, 0 partitions, 1250 foreignKeys</td></tr>
-<tr><th>Catalogue checksum (sha-256)</th><td>653ac6b28e316f91ebef5ffdd8bcfd0f453ee48cdbf504dc761425630ad083ff</td></tr>
+<tr><th>Counts</th><td>0 enums, 0 views, 456 tables, 7330 columns, 0 domains, 0 partitions, 1251 foreignKeys</td></tr>
+<tr><th>Catalogue checksum (sha-256)</th><td>c9ce222b8895172721c8d2117dfa5bbd8fa85b63afb21709a55dcdeb9b660cf4</td></tr>
 <tr><th>Not in this document</th><td>pg_catalog; information_schema; pg_toast; objects owned by an extension; managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations; row values, function bodies, view definitions</td></tr>
 </tbody></table>
 <input id="q" type="search" placeholder="Search tables and columns" aria-label="Search tables and columns"></header><main>
@@ -6310,7 +6310,7 @@ END)</code></td></tr>
 </tbody></table>
 <p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="124" viewBox="0 0 720 124" aria-label="Relations of public.expense_repartitions"><rect x="245.0" y="50.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="67.0" font-size="12" fill="currentColor">public.expense_repartitions</text><a href="#t-public__events"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.events</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__members"><rect x="485.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="65.0" font-size="12" fill="currentColor">public.members</text></a><line x1="485.0" y1="60.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__workspaces"><rect x="485.0" y="76.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="93.0" font-size="12" fill="currentColor">public.workspaces</text></a><line x1="485.0" y1="88.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
-<section class="obj" id="t-public__expense_schedules" data-s="public.expense_schedules table  id uuid workspace_id uuid member_id uuid title text description text amount_cents integer starts_on date ends_on date unit text every integer repeat_count integer status text occurrences_done integer next_due date event_id uuid created_at timestamp with time zone created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid vat jsonb supplier_id uuid origin text contract_id uuid text_facts jsonb">
+<section class="obj" id="t-public__expense_schedules" data-s="public.expense_schedules table  id uuid workspace_id uuid member_id uuid title text description text amount_cents integer starts_on date ends_on date unit text every integer repeat_count integer status text occurrences_done integer next_due date event_id uuid created_at timestamp with time zone created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid vat jsonb supplier_id uuid origin text contract_id uuid text_facts jsonb anchor_on date end_reason text ended_by_member_id uuid">
 <h2>public.expense_schedules <span class="kind">table</span></h2>
 <table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
 <tr id="c-public__expense_schedules__id"><td>1</td><td><code>id</code></td><td>uuid</td><td>NOT NULL</td><td><code>gen_random_uuid()</code></td><td></td></tr>
@@ -6340,10 +6340,15 @@ END)</code></td></tr>
 <tr id="c-public__expense_schedules__origin"><td>25</td><td><code>origin</code></td><td>text</td><td>NOT NULL</td><td><code>'member_outlay'::text</code></td><td></td></tr>
 <tr id="c-public__expense_schedules__contract_id"><td>26</td><td><code>contract_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__expense_schedules__text_facts"><td>27</td><td><code>text_facts</code></td><td>jsonb</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__expense_schedules__anchor_on"><td>28</td><td><code>anchor_on</code></td><td>date</td><td>null</td><td><code></code></td><td>The day the due dates are counted from; null: starts_on. Set where a schedule continues another at a new price.</td></tr>
+<tr id="c-public__expense_schedules__end_reason"><td>29</td><td><code>end_reason</code></td><td>text</td><td>NOT NULL</td><td><code>''::text</code></td><td>Why a contract of the business was ended, as typed; may be empty.</td></tr>
+<tr id="c-public__expense_schedules__ended_by_member_id"><td>30</td><td><code>ended_by_member_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td>Who ended a contract of the business.</td></tr>
 </tbody></table>
 <h3>Constraints</h3><table><tbody>
 <tr><td><code>expense_schedules_amount_cents_check</code></td><td>check</td><td><code>CHECK ((amount_cents &gt; 0))</code></td></tr>
 <tr><td><code>expense_schedules_check</code></td><td>check</td><td><code>CHECK (((ends_on IS NULL) OR (ends_on &gt;= starts_on)))</code></td></tr>
+<tr><td><code>expense_schedules_end_reason_check</code></td><td>check</td><td><code>CHECK ((char_length(end_reason) &lt;= 300))</code></td></tr>
+<tr><td><code>expense_schedules_ended_by_same_workspace</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id, ended_by_member_id) REFERENCES members(workspace_id, id) ON DELETE SET NULL (ended_by_member_id)</code></td></tr>
 <tr><td><code>expense_schedules_event_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (event_id) REFERENCES events(id)</code></td></tr>
 <tr><td><code>expense_schedules_every_check</code></td><td>check</td><td><code>CHECK (((every &gt;= 1) AND (every &lt;= 365)))</code></td></tr>
 <tr><td><code>expense_schedules_member_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE</code></td></tr>
@@ -6367,6 +6372,7 @@ END)</code></td></tr>
 <tr><td><code>expense_schedules_workspace_id_id_key</code></td><td><code>CREATE UNIQUE INDEX expense_schedules_workspace_id_id_key ON public.expense_schedules USING btree (workspace_id, id)</code></td></tr>
 </tbody></table>
 <h3>Relationships</h3><table><thead><tr><th>Kind</th><th>From</th><th>To</th><th>On delete</th></tr></thead><tbody>
+<tr class="defined"><td>foreign key</td><td><a href="#t-public__expense_schedules">public.expense_schedules</a> (workspace_id, ended_by_member_id)</td><td><a href="#t-public__members">public.members</a> (workspace_id, id)</td><td>SET NULL (ended_by_member_id)</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__expense_schedules">public.expense_schedules</a> (event_id)</td><td><a href="#t-public__events">public.events</a> (id)</td><td>NO ACTION</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__expense_schedules">public.expense_schedules</a> (member_id)</td><td><a href="#t-public__members">public.members</a> (id)</td><td>CASCADE</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__expense_schedules">public.expense_schedules</a> (workspace_id, member_id)</td><td><a href="#t-public__members">public.members</a> (workspace_id, id)</td><td>CASCADE</td></tr>
@@ -10167,6 +10173,7 @@ END)</code></td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__expense_occurrences">public.expense_occurrences</a> (workspace_id, member_id)</td><td><a href="#t-public__members">public.members</a> (workspace_id, id)</td><td>CASCADE</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__expense_repartitions">public.expense_repartitions</a> (created_by)</td><td><a href="#t-public__members">public.members</a> (id)</td><td>SET NULL</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__expense_repartitions">public.expense_repartitions</a> (workspace_id, created_by)</td><td><a href="#t-public__members">public.members</a> (workspace_id, id)</td><td>SET NULL (created_by)</td></tr>
+<tr class="defined"><td>foreign key</td><td><a href="#t-public__expense_schedules">public.expense_schedules</a> (workspace_id, ended_by_member_id)</td><td><a href="#t-public__members">public.members</a> (workspace_id, id)</td><td>SET NULL (ended_by_member_id)</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__expense_schedules">public.expense_schedules</a> (member_id)</td><td><a href="#t-public__members">public.members</a> (id)</td><td>CASCADE</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__expense_schedules">public.expense_schedules</a> (workspace_id, member_id)</td><td><a href="#t-public__members">public.members</a> (workspace_id, id)</td><td>CASCADE</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__financial_command_receipts">public.financial_command_receipts</a> (actor_member_id)</td><td><a href="#t-public__members">public.members</a> (id)</td><td>CASCADE</td></tr>

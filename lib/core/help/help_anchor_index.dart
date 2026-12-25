@@ -17,6 +17,7 @@ const helpAnchorIndex = <String>{
   MoneyHelpAnchor.moneySales,
   MoneyHelpAnchor.moneyPurchases,
   MoneyHelpAnchor.moneyPurchasesDelivery,
+  MoneyHelpAnchor.moneyPurchasesRecurring,
   MoneyHelpAnchor.moneyCash,
   MoneyHelpAnchor.moneyPeriodCheck,
   MoneyHelpAnchor.moneyAccountingJournals,

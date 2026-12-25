@@ -284,7 +284,15 @@ class DrawerClosed {
     required this.differenceMinor,
     required this.bankedMinor,
     required this.unresolvedCardMinor,
+    this.approvedBy,
+    this.decidedAlone = false,
   });
+
+  /// The second person who agreed to the difference, by name; null when nobody was asked.
+  final String? approvedBy;
+
+  /// Whether the difference was closed by the only person who may approve one.
+  final bool decidedAlone;
 
   final String sessionId;
   final int expectedMinor;
@@ -304,6 +312,8 @@ class DrawerClosed {
       differenceMinor: _minor(r, 'difference_minor'),
       bankedMinor: _minor(r, 'banked_minor'),
       unresolvedCardMinor: _minor(r, 'unresolved_card_minor'),
+      approvedBy: r.textOrAbsent('approved_by'),
+      decidedAlone: r.isTrue('decided_alone'),
     );
   }
 }
@@ -403,7 +413,7 @@ abstract interface class TillDrawerPort {
   Future<DrawerCash> expected(String workspaceId, {required String sessionId});
 
   /// Counts and closes [sessionId]: the count, what was banked and, when the count differs, its reason.
-  Future<DrawerClosed> closeSession(String workspaceId, {required String requestId, required String sessionId, required DrawerCount count});
+  Future<DrawerClosed> closeSession(String workspaceId, {required String requestId, required String sessionId, required DrawerCount count, String? approvalId});
 
   /// The days closed so far, the latest first (the finances read them).
   Future<List<DayCloseRow>> dayCloses(String workspaceId);

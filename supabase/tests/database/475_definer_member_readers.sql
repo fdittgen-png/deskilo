@@ -52,8 +52,6 @@ insert into listed (sig, reason) values
    'the passes the caller bought online: members are read only for the caller''s own rows, beside the guest record keyed to their account (class_guest_keys); no other person''s purchase is returned'),
   ('class_reserve_v1(uuid,uuid,uuid)',
    'the caller''s own member row, or the guest record keyed to their account (class_guest_keys), to book one place; returns the booking state only (#4993)'),
-  ('counter_discount_approve_v1(uuid,uuid,integer,uuid,text,uuid,text)',
-   'a cashier of the business (counter_actor) names an active approver of the same business holding approveCounterDiscounts; the approver''s memberships elsewhere are joined only to count their wrong PINs for the lockout'),
   ('my_finance_overview_v2()',
    'the caller''s own financial subjects only: their member rows and the subjects of their live billing grants (my_finance_subjects)'),
   ('my_financial_activity_v2(text,timestamp with time zone,uuid)',
@@ -303,7 +301,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 101, 'the list holds 101 reasoned exceptions');
+select ok((select count(*) from listed) = 100, 'the list holds 100 reasoned exceptions');
 
 select * from finish();
 rollback;

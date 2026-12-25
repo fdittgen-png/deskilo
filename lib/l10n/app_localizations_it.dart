@@ -18846,6 +18846,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get exportSheetNameDesks => 'Scrivanie';
 
   @override
+  String get exportSheetNameEinvoiceDeliveries => 'Consegne della piattaforma';
+
+  @override
   String get exportSheetNameEinvoiceInbox => 'Fatture elettroniche ricevute';
 
   @override
@@ -22706,6 +22709,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'project': 'Apra il progetto desiderato.',
       'purchaseOrder': 'Apra l’ordine di acquisto desiderato.',
       'quote': 'Apra il preventivo desiderato.',
+      'recurringCost': 'Apra il costo ricorrente desiderato.',
       'report': 'Apra il rapporto desiderato.',
       'request': 'Apra la richiesta desiderata.',
       'session': 'Apra la sessione desiderata.',
@@ -22837,6 +22841,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'project': 'Progetto',
       'purchaseOrder': 'Ordine di acquisto',
       'quote': 'Preventivo',
+      'recurringCost': 'Costo ricorrente',
       'report': 'Rapporto',
       'request': 'Richiesta',
       'session': 'Sessione',
@@ -41152,6 +41157,18 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String purchaseBillForPeriod(String period, String day) {
+    return 'Per $period, previsto il $day';
+  }
+
+  @override
+  String get purchaseBillForPeriodDrop => 'Non abbinare a questa scadenza';
+
+  @override
+  String get purchaseBillForPeriodHint =>
+      'Dopo il salvataggio la fattura passa all’approvazione e viene abbinata a questa scadenza.';
+
+  @override
   String get purchaseBillLinesKept =>
       'Le righe inserite da Lei restano accanto a quelle dell’ordine. Rimuova ciò che sarebbe addebitato due volte.';
 
@@ -41172,6 +41189,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchaseBillNoOrder => 'Nessun ordine';
 
   @override
+  String get purchaseBillNotMatched =>
+      'La fattura è salvata, ma non è stata abbinata alla sua scadenza: solo una fattura con una riga, del fornitore del contratto, viene abbinata da sola. Se la fattura è ancora una bozza, la invii in approvazione. Poi apra il contratto e scelga la fattura alla sua scadenza.';
+
+  @override
   String purchaseBillOptional(String label) {
     return '$label (facoltativo)';
   }
@@ -41184,8 +41205,19 @@ class AppLocalizationsIt extends AppLocalizations {
       'L’ordine che questa fattura addebita: i suoi importi vengono ripresi e restano modificabili';
 
   @override
+  String purchaseBillPaidByBank(String day) {
+    return 'Pagata il $day, dalla banca';
+  }
+
+  @override
   String get purchaseBillReadFailed =>
       'Non è stato possibile leggere la bozza. Non è stato modificato nulla; riprovi.';
+
+  @override
+  String get purchaseBillReceivedOn => 'Ricevuta il';
+
+  @override
+  String get purchaseBillSameDate => 'La fattura ha la stessa data';
 
   @override
   String get purchaseBillSectionAccounting => 'Contabilità';
@@ -41207,6 +41239,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String purchaseBillTaxRange(String low, String high) {
     return 'Con questa aliquota l’IVA è compresa tra $low e $high.';
   }
+
+  @override
+  String get purchaseBillUndatedHint =>
+      'Senza la sua data la fattura resta una bozza. Le serve la data prima dell’invio.';
 
   @override
   String purchaseBillVatLine(String rate, String tax, String deductible) {
@@ -41393,6 +41429,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get purchaseOrderColumnPrice => 'Prezzo senza IVA';
+
+  @override
+  String get purchaseOrderColumnPriceWithTax => 'Prezzo imposte incluse';
 
   @override
   String get purchaseOrderColumnReceived => 'Ricevuto';
@@ -43727,6 +43766,191 @@ class AppLocalizationsIt extends AppLocalizations {
   String get recordsTryAgain => 'Riprova';
 
   @override
+  String recurringCostAllMatched(String title) {
+    return 'Ogni scadenza di $title finora ha già la sua fattura.';
+  }
+
+  @override
+  String get recurringCostAmountRefused =>
+      'Inserisca un importo maggiore di zero e diverso dal prezzo attuale.';
+
+  @override
+  String get recurringCostAnotherOne => 'Un altro';
+
+  @override
+  String get recurringCostColNext => 'Prossima scadenza';
+
+  @override
+  String get recurringCostColWhat => 'Per che cosa';
+
+  @override
+  String get recurringCostComesBack => 'Questo si ripete regolarmente';
+
+  @override
+  String get recurringCostEnd => 'Termina';
+
+  @override
+  String get recurringCostEndHint =>
+      'Ciò che è atteso dopo l’ultimo giorno scompare. Le scadenze abbinate a una fattura restano.';
+
+  @override
+  String get recurringCostEndReason => 'Motivo (facoltativo)';
+
+  @override
+  String get recurringCostEndSaved => 'L’ultimo giorno è salvato.';
+
+  @override
+  String get recurringCostEndTitle => 'Termina questo costo ricorrente';
+
+  @override
+  String get recurringCostEndedChip => 'Terminati';
+
+  @override
+  String recurringCostEndedOn(String day) {
+    return 'Terminato il $day';
+  }
+
+  @override
+  String get recurringCostEndsDay => 'In un giorno';
+
+  @override
+  String get recurringCostEndsLabel => 'Fine';
+
+  @override
+  String get recurringCostEndsNever => 'Quando lo termina';
+
+  @override
+  String recurringCostEndsOn(String day) {
+    return 'Termina il $day';
+  }
+
+  @override
+  String get recurringCostEndsTimes => 'Dopo un numero di volte';
+
+  @override
+  String get recurringCostFromRefused =>
+      'Una scadenza in questo giorno o dopo è già abbinata a una fattura o ha un proprio prezzo. Scelga un giorno successivo.';
+
+  @override
+  String get recurringCostMatchFirst =>
+      'Questo fornitore ha già un contratto in corso. Ne fa parte?';
+
+  @override
+  String recurringCostMatchTo(String title, String amount) {
+    return 'Abbina a $title, $amount';
+  }
+
+  @override
+  String get recurringCostNew => 'Nuovo costo ricorrente';
+
+  @override
+  String get recurringCostNewPrice => 'Nuovo prezzo';
+
+  @override
+  String recurringCostNewPriceCounts(String day) {
+    return 'Il nuovo prezzo vale dalla scadenza del $day.';
+  }
+
+  @override
+  String get recurringCostNewPriceFrom => 'Valido dal';
+
+  @override
+  String recurringCostNext(String day) {
+    return 'Prossima scadenza il $day';
+  }
+
+  @override
+  String get recurringCostNoPeriodLeft =>
+      'Da questo giorno non è più atteso nulla.';
+
+  @override
+  String get recurringCostNotSaved =>
+      'Non è stato possibile salvare. I dati inseriti sono ancora qui: riprovi.';
+
+  @override
+  String recurringCostPastPeriods(int count, String first, String last) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Dopo il salvataggio saranno attese $count scadenze passate: dal $first al $last.',
+      one: 'Dopo il salvataggio sarà attesa una scadenza passata: $first.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurringCostPeriodsUnread =>
+      'Non è stato possibile leggere le scadenze di questo contratto. Riprovi.';
+
+  @override
+  String recurringCostPriceFrom(String amount, String day) {
+    return '$amount dal $day';
+  }
+
+  @override
+  String get recurringCostPriceSave => 'Salva il nuovo prezzo';
+
+  @override
+  String recurringCostPriceSaved(String day) {
+    return 'Il nuovo prezzo vale dal $day.';
+  }
+
+  @override
+  String get recurringCostPrices => 'Prezzi';
+
+  @override
+  String recurringCostReasonTooLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Al massimo $max caratteri.',
+      one: 'Al massimo un carattere.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurringCostRefused =>
+      'Questo contratto non può essere modificato qui. Non è stato cambiato nulla.';
+
+  @override
+  String get recurringCostRunning => 'In corso';
+
+  @override
+  String get recurringCostRunningUnread =>
+      'Non è stato possibile leggere i contratti in corso. Riprovi.';
+
+  @override
+  String get recurringCostSamePriceLive =>
+      'Un altro contratto in corso di questo fornitore ha già questo importo e questa frequenza.';
+
+  @override
+  String recurringCostSince(String day) {
+    return 'Dal $day';
+  }
+
+  @override
+  String get recurringCostTimesLabel => 'Numero di volte';
+
+  @override
+  String get recurringCostsIntro =>
+      'Inserisca qui ciò che l’azienda paga regolarmente ai suoi fornitori, come internet o un’assicurazione, e veda che cosa è atteso in ogni periodo.';
+
+  @override
+  String recurringCostsOff(String feature) {
+    return 'Per inserire ciò che l’azienda paga regolarmente, attivi «$feature».';
+  }
+
+  @override
+  String recurringCostsRentElsewhere(String lease) {
+    return 'Gli affitti non sono elencati qui. Li trova in «$lease» e tra le stanze affittate.';
+  }
+
+  @override
+  String get recurringCostsTitle => 'Costi ricorrenti';
+
+  @override
   String get refFacetPerson => 'Persona';
 
   @override
@@ -44028,6 +44252,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo pagamento non può essere stornato qui: non è il pagamento di una fattura, è già stornato, attende la sua convalida, è seguito da un pagamento successivo della fattura, oppure è datato in un periodo contabile chiuso. Non è stato restituito nulla.';
 
   @override
+  String get refusalCounterSecondPerson =>
+      'Una seconda persona deve approvarlo con il proprio PIN.';
+
+  @override
   String get refusalCounterTenderState =>
       'Questa autorizzazione della carta è ancora aperta, sconosciuta o già conclusa: chieda al fornitore invece di richiederla di nuovo.';
 
@@ -44153,6 +44381,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String refusalDecideOwnWho(String who) {
     return 'Deve farlo un\'altra persona: il documento o il rimborso è Suo, oppure lo ha approvato Lei. Chi può: $who.';
   }
+
+  @override
+  String get refusalEinvoiceAccountTaken =>
+      'Un\'altra azienda di questa installazione è già collegata a questo account. Un account serve una sola azienda: lo scolleghi prima lì, oppure inserisca l\'account di questa azienda.';
 
   @override
   String get refusalExpenseCategory =>
@@ -48848,6 +49080,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get searchWordsActionNewQuote => 'offerta, stima, proposta';
 
   @override
+  String get searchWordsActionNewRecurringCost =>
+      'abbonamento, internet, telefono, assicurazione, contratto';
+
+  @override
   String get searchWordsActionNewSupplier =>
       'venditore, creditore, distributore';
 
@@ -48945,6 +49181,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get searchWordsFunctionSalesOrders => 'ordinazione, prenotare merce';
 
   @override
+  String get searchWordsFunctionScheduledExpenses =>
+      'abbonamento, internet, telefono, assicurazione, bolletta ricorrente';
+
+  @override
   String get searchWordsFunctionSessionAppointments =>
       'consulenza, trattamento, visita';
 
@@ -49012,6 +49252,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'cliente di passaggio, anonimo, vendita al banco';
 
   @override
+  String get searchWordsSettingCounterDifferenceSecondPerson =>
+      'quattro occhi, responsabile, pin, conteggio di cassa';
+
+  @override
   String get searchWordsSettingCounterFiscalYearStartMonth =>
       'anno fiscale, anno contabile';
 
@@ -49022,6 +49266,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get searchWordsSettingCounterPaidOutLimitMinor =>
       'piccola cassa, uscita di cassa, contanti';
+
+  @override
+  String get searchWordsSettingCounterRefundSecondPerson =>
+      'quattro occhi, responsabile, pin, restituire denaro';
 
   @override
   String get searchWordsSettingDunningFirstAfterDays =>
@@ -52390,6 +52638,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Registratore fiscale obbligatorio';
 
   @override
+  String get settingChoiceCounterSecondPersonAbove => 'Oltre il limite';
+
+  @override
   String get settingChoicePurchaseItemCostMethodAverage =>
       'La media dei suoi acquisti';
 
@@ -52720,6 +52971,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Consentite: si può vendere senza indicare un cliente. Rifiutate: ogni vendita ne indica uno. Una vendita senza cliente non crea mai un account, un socio o un abbonamento.';
 
   @override
+  String get settingHintCounterDifferenceSecondPerson =>
+      'Se la chiusura di una cassa con una differenza richiede una seconda persona che inserisce il proprio PIN: mai, sempre, o quando la differenza supera il limite, in più o in meno. La seconda persona può vedere le finanze.';
+
+  @override
+  String get settingHintCounterDifferenceSecondPersonLimit =>
+      'In unità minori della valuta dell’azienda (centesimi). Vale quando si richiede una seconda persona oltre il limite: una differenza di esattamente questo importo non la richiede.';
+
+  @override
   String get settingHintCounterDocumentChannel =>
       'Condiviso (messaggio o posta), stampato o entrambi. Lo scontrino è lo stesso documento immutabile in ogni caso.';
 
@@ -52758,6 +53017,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingHintCounterPaidOutLimit =>
       'L\'importo massimo, in unità minori della valuta dell\'attività (centesimi), di un prelievo dal cassetto senza qualcuno che possa registrare pagamenti in uscita. 0 significa nessun limite.';
+
+  @override
+  String get settingHintCounterRefundSecondPerson =>
+      'Se un rimborso alla cassa richiede una seconda persona che inserisce il proprio PIN: mai, sempre, o quando si restituisce più del limite per una vendita, contando tutte le correzioni. Vale anche per il pagamento di una fattura restituito alla cassa. La seconda persona può registrare pagamenti in uscita.';
+
+  @override
+  String get settingHintCounterRefundSecondPersonLimit =>
+      'In unità minori della valuta dell’azienda (centesimi). Vale quando si richiede una seconda persona oltre il limite: un rimborso di esattamente questo importo non la richiede.';
 
   @override
   String get settingHintCounterSellingPlace =>
@@ -53062,6 +53329,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingHintSecurityInvitationExpiryDays =>
       'Giorni in cui un invito personale può essere utilizzato dopo la creazione. Gli inviti già inviati mantengono la loro data. Può solo essere accorciata.';
+
+  @override
+  String get settingHintSecurityTillApprovalMinutes =>
+      'Per quanti minuti si può usare l’approvazione di una seconda persona per un rimborso o una differenza di cassa.';
 
   @override
   String get settingHintSessionsAppointmentBufferAfterMinutes =>
@@ -53507,6 +53778,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Vendite senza cliente indicato';
 
   @override
+  String get settingLabelCounterDifferenceSecondPerson =>
+      'Seconda persona per una differenza di cassa';
+
+  @override
+  String get settingLabelCounterDifferenceSecondPersonLimit =>
+      'Limite di differenza di cassa senza seconda persona';
+
+  @override
   String get settingLabelCounterDocumentChannel =>
       'Come lo scontrino lascia il banco';
 
@@ -53544,6 +53823,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelCounterPaidOutLimit =>
       'Prelievo massimo senza autorizzazione';
+
+  @override
+  String get settingLabelCounterRefundSecondPerson =>
+      'Seconda persona per un rimborso';
+
+  @override
+  String get settingLabelCounterRefundSecondPersonLimit =>
+      'Limite di rimborso senza seconda persona';
 
   @override
   String get settingLabelCounterSellingPlace => 'Luogo da cui vende la cassa';
@@ -53841,6 +54128,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelSecurityInvitationExpiryDays =>
       'Un invito è valido per';
+
+  @override
+  String get settingLabelSecurityTillApprovalMinutes =>
+      'Minuti di validità di un’approvazione alla cassa';
 
   @override
   String get settingLabelSessionsAppointmentBufferAfterMinutes =>
@@ -56936,6 +57227,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'billTaxStated': 'IVA della fattura indicata',
       'requestAccepted': 'Propria richiesta accettata',
       'requestDeclined': 'Propria richiesta rifiutata',
+      'tillRefund': 'Denaro restituito alla cassa',
+      'cashDifference': 'Cassa chiusa con una differenza',
       'other': 'Deciso',
     });
     return '$_temp0';
@@ -59171,6 +59464,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String stockMappingPriceOf(String price, String unit) {
     return '$price per $unit';
+  }
+
+  @override
+  String stockMappingPriceWithTax(String unit) {
+    return 'Prezzo imposte incluse per $unit';
   }
 
   @override
@@ -66140,6 +66438,51 @@ class AppLocalizationsIt extends AppLocalizations {
   String tillScanUnknown(String code) {
     return 'Il codice $code non indica alcun articolo. Non è stato aggiunto nulla.';
   }
+
+  @override
+  String get tillSecondPersonAlone =>
+      'Deciso da solo, perché nessun altro può approvarlo';
+
+  @override
+  String tillSecondPersonApprovedBy(String name) {
+    return 'Approvato da $name';
+  }
+
+  @override
+  String get tillSecondPersonDifferenceTitle =>
+      'Una seconda persona approva la chiusura di questa cassa';
+
+  @override
+  String tillSecondPersonDifferenceWhy(String amount) {
+    return 'Il contante contato, $amount, è diverso da quello atteso. Questa azienda chiede una seconda persona.';
+  }
+
+  @override
+  String get tillSecondPersonLocked =>
+      'Troppi PIN errati per questa persona: riprovi più tardi. Non è stato registrato nulla.';
+
+  @override
+  String get tillSecondPersonNobody => 'Nessun altro qui può approvarlo.';
+
+  @override
+  String get tillSecondPersonNotAllowed =>
+      'Questa persona non può approvarlo. Non è stato registrato nulla.';
+
+  @override
+  String tillSecondPersonRefundTitle(String amount) {
+    return 'Una seconda persona approva il rimborso di $amount';
+  }
+
+  @override
+  String get tillSecondPersonRefundWhy =>
+      'Questa azienda chiede una seconda persona prima di restituire così tanto per una vendita.';
+
+  @override
+  String get tillSecondPersonWho => 'Seconda persona';
+
+  @override
+  String get tillSecondPersonWrongPin =>
+      'Questo PIN non è quello di questa persona. Non è stato registrato nulla.';
 
   @override
   String get tillSoldTitle => 'Venduto';

@@ -11,3 +11,4 @@ export 'package:deskilo/features/money/domain/till_day.dart';
 export 'package:deskilo/features/money/domain/till_drawer.dart';
 export 'package:deskilo/features/money/domain/till_drawer_rules.dart';
 export 'package:deskilo/features/money/domain/till_offline.dart';
+export 'package:deskilo/features/money/domain/till_second_person.dart';

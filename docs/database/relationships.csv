@@ -360,6 +360,7 @@ defined,public.expense_schedules,event_id,public.events,id,expense_schedules_eve
 defined,public.expense_schedules,member_id,public.members,id,expense_schedules_member_id_fkey,CASCADE,NO ACTION,true
 defined,public.expense_schedules,supplier_id,public.suppliers,id,expense_schedules_supplier_id_fkey,NO ACTION,NO ACTION,true
 defined,public.expense_schedules,workspace_id,public.workspaces,id,expense_schedules_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.expense_schedules,workspace_id ended_by_member_id,public.members,workspace_id id,expense_schedules_ended_by_same_workspace,SET NULL (ended_by_member_id),NO ACTION,true
 defined,public.expense_schedules,workspace_id member_id,public.members,workspace_id id,expense_schedules_member_id_same_workspace,CASCADE,NO ACTION,true
 defined,public.fee_bands,workspace_id,public.workspaces,id,fee_bands_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.financial_command_receipts,actor_member_id,public.members,id,financial_command_receipts_actor_member_id_fkey,CASCADE,NO ACTION,true

@@ -2046,7 +2046,7 @@ public,expense_repartitions,table,18,site_id,uuid,false,,,,false,,
 public,expense_repartitions,table,19,created_by_user,uuid,false,,,,false,,
 public,expense_repartitions,table,20,modified_by_user,uuid,false,,,,false,,
 public,expense_schedules,table,1,id,uuid,true,gen_random_uuid(),,,true,,
-public,expense_schedules,table,2,workspace_id,uuid,true,,,,false,public.members.workspace_id; public.workspaces.id,
+public,expense_schedules,table,2,workspace_id,uuid,true,,,,false,public.members.workspace_id; public.members.workspace_id; public.workspaces.id,
 public,expense_schedules,table,3,member_id,uuid,true,,,,false,public.members.id; public.members.id,
 public,expense_schedules,table,4,title,text,true,,,,false,,
 public,expense_schedules,table,5,description,text,true,''::text,,,false,,
@@ -2072,6 +2072,9 @@ public,expense_schedules,table,24,supplier_id,uuid,false,,,,false,public.supplie
 public,expense_schedules,table,25,origin,text,true,'member_outlay'::text,,,false,,
 public,expense_schedules,table,26,contract_id,uuid,false,,,,false,,
 public,expense_schedules,table,27,text_facts,jsonb,false,,,,false,,
+public,expense_schedules,table,28,anchor_on,date,false,,,,false,,The day the due dates are counted from; null: starts_on. Set where a schedule continues another at a new price.
+public,expense_schedules,table,29,end_reason,text,true,''::text,,,false,,"Why a contract of the business was ended, as typed; may be empty."
+public,expense_schedules,table,30,ended_by_member_id,uuid,false,,,,false,public.members.id,Who ended a contract of the business.
 public,export_tables,table,1,table_name,text,true,,,,true,,
 public,export_tables,table,2,required_permission,text,false,,,,false,,
 public,export_tables,table,3,ord,bigint,true,,a,,false,,

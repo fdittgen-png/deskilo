@@ -7,7 +7,7 @@
   "decideAllowLimit": "Vous l'autoriser jusqu'à un montant",
   "decideHistoryTitle": "Décidé par la seule personne qui le pouvait",
   "decideHistoryLine": "{what} · {amount}",
-  "soleDecisionWhat": "{what, select, billApproved{Facture approuvée} billRejected{Facture refusée} holdReleased{Facture débloquée} creditApplied{Avoir appliqué} claimOffset{Propre remboursement compensé} claimPaid{Propre remboursement payé} paymentReversed{Paiement de son propre remboursement annulé} billPaid{Facture payée} billTaxStated{TVA de la facture indiquée} requestAccepted{Propre demande acceptée} requestDeclined{Propre demande refusée} other{Décidé}}",
+  "soleDecisionWhat": "{what, select, billApproved{Facture approuvée} billRejected{Facture refusée} holdReleased{Facture débloquée} creditApplied{Avoir appliqué} claimOffset{Propre remboursement compensé} claimPaid{Propre remboursement payé} paymentReversed{Paiement de son propre remboursement annulé} billPaid{Facture payée} billTaxStated{TVA de la facture indiquée} requestAccepted{Propre demande acceptée} requestDeclined{Propre demande refusée} tillRefund{Argent rendu à la caisse} cashDifference{Caisse clôturée avec un écart} other{Décidé}}",
   "eventTypeSoleDecision": "Décidé seul",
   "eventTypePurchaseHoldEnded": "Blocage d’une facture levé",
   "eventPurchaseHoldEnded": "L’avoir {credit} a levé le blocage de la facture {bill}.",
