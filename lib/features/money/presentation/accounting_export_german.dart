@@ -25,6 +25,7 @@ import '../domain/seller_address.dart';
 import '../providers/accounting_export_profile_providers.dart';
 import '../providers/book_period_providers.dart';
 import '../providers/book_profile_providers.dart' show accountingSystemsScopeProvider;
+import '../providers/till_second_person_providers.dart';
 import 'accounting_export_journal.dart' show refuseUnreadableBooks;
 import 'accounting_export_refusals.dart';
 import 'accounting_export_run.dart';
@@ -207,6 +208,7 @@ extension GermanAccountingExports on AccountingExportRun {
               'belege/${i.id}.pdf': filed[i.id]!.bytes,
             },
         };
+        final alone = await tillDecidedAloneIn(ref, workspace.id, year);
         final from = DateTime(year);
         final to = DateTime(year, 12, 31);
         final files = buildGobdPackage(
@@ -229,6 +231,8 @@ extension GermanAccountingExports on AccountingExportRun {
               invoices: exported,
               matches: matches,
               ledger: ledger,
+              decidedAlone: alone,
+              memberNames: memberNames,
             ),
             taxRates: [
               for (final row in reference.where(TaxDomain.rate))

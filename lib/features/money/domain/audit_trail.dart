@@ -35,6 +35,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/text/csv.dart';
 import 'accounting_source_snapshot.dart';
+import 'till_second_person.dart';
 
 /// The export log's format id of the fiscal-year archive.
 const String _archiveFormatId = 'bundle';
@@ -63,7 +64,8 @@ class AuditEvent {
   final DateTime at;
 
   /// 'invoice', 'void', 'payment', 'credit', 'writeoff'; #2377 'export'
-  /// and 'archive' for a file handed out.
+  /// and 'archive' for a file handed out; 'decided_alone' for a refund or a cash difference at the till that nobody else
+  /// could approve.
   final String kind;
 
   /// The document number — how a row ties back to something physical.
@@ -120,6 +122,24 @@ List<AuditEvent> _paymentEvents(Invoice invoice, InvoiceMatch match) {
   return [for (final r in parts) event(r.paidAt, r.amountCents, r.keptAsCredit ? 'Kept as credit' : text)];
 }
 
+/// A refund or a cash difference at the till that the only holder of the right decided alone: who, how much and above
+/// which limit. Money given back is negative; a difference keeps its sign.
+AuditEvent _decidedAloneEvent(TillDecidedAlone d, Map<String, String> memberNames) {
+  final refund = d.action == TillSecondPersonAction.refund;
+  final limit = d.limitMinor;
+  return AuditEvent(
+    at: d.at,
+    kind: 'decided_alone',
+    reference: d.reference,
+    relatesTo: d.reference,
+    description: '${refund ? 'Till refund' : 'Cash difference'} without a second person'
+        '${limit == null ? '' : ', limit ${minorToText(limit, d.currency)}'}',
+    amountCents: refund ? -d.amountMinor : d.amountMinor,
+    actor: memberNames[d.memberId] ?? d.memberId,
+    status: 'applied',
+  );
+}
+
 /// Flattens invoices, settlements and ledger movements into one ordered
 /// trail.
 List<AuditEvent> buildAuditEvents({
@@ -127,6 +147,7 @@ List<AuditEvent> buildAuditEvents({
   required Map<String, InvoiceMatch> matches,
   List<LedgerEntry> ledger = const [],
   List<BookExport> exports = const [],
+  List<TillDecidedAlone> decidedAlone = const [],
   Map<String, String> memberNames = const {},
 }) {
   final events = <AuditEvent>[];
@@ -145,6 +166,8 @@ List<AuditEvent> buildAuditEvents({
       status: e.closedPeriod ? 'closed' : 'open',
     ));
   }
+
+  events.addAll(decidedAlone.map((d) => _decidedAloneEvent(d, memberNames)));
 
   for (final invoice in invoices) {
     // #2365 — a credit note charges nothing (`chargesCents` is the

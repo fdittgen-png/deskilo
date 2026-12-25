@@ -30123,7 +30123,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Fattura approvata} billRejected{Fattura respinta} holdReleased{Fattura bloccata sbloccata} creditApplied{Nota di credito applicata} claimOffset{Proprio rimborso compensato} claimPaid{Proprio rimborso pagato} paymentReversed{Pagamento del proprio rimborso annullato} billPaid{Fattura pagata} billTaxStated{IVA della fattura indicata} requestAccepted{Propria richiesta accettata} requestDeclined{Propria richiesta rifiutata} other{Deciso}}",
+  "soleDecisionWhat": "{what, select, billApproved{Fattura approvata} billRejected{Fattura respinta} holdReleased{Fattura bloccata sbloccata} creditApplied{Nota di credito applicata} claimOffset{Proprio rimborso compensato} claimPaid{Proprio rimborso pagato} paymentReversed{Pagamento del proprio rimborso annullato} billPaid{Fattura pagata} billTaxStated{IVA della fattura indicata} requestAccepted{Propria richiesta accettata} requestDeclined{Propria richiesta rifiutata} tillRefund{Denaro restituito alla cassa} cashDifference{Cassa chiusa con una differenza} other{Deciso}}",
   "spaceAlreadyCheckedInHere": "È già registrato qui. Scelga « Registra l'uscita » per liberare il posto.",
   "spaceBackToMe": "Torna a Io",
   "spaceBlockedByYou": "Ha già questo spazio per quel periodo.",

@@ -30123,7 +30123,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Facture approuvée} billRejected{Facture refusée} holdReleased{Facture débloquée} creditApplied{Avoir appliqué} claimOffset{Propre remboursement compensé} claimPaid{Propre remboursement payé} paymentReversed{Paiement de son propre remboursement annulé} billPaid{Facture payée} billTaxStated{TVA de la facture indiquée} requestAccepted{Propre demande acceptée} requestDeclined{Propre demande refusée} other{Décidé}}",
+  "soleDecisionWhat": "{what, select, billApproved{Facture approuvée} billRejected{Facture refusée} holdReleased{Facture débloquée} creditApplied{Avoir appliqué} claimOffset{Propre remboursement compensé} claimPaid{Propre remboursement payé} paymentReversed{Paiement de son propre remboursement annulé} billPaid{Facture payée} billTaxStated{TVA de la facture indiquée} requestAccepted{Propre demande acceptée} requestDeclined{Propre demande refusée} tillRefund{Argent rendu à la caisse} cashDifference{Caisse clôturée avec un écart} other{Décidé}}",
   "spaceAlreadyCheckedInHere": "Vous êtes déjà pointé ici. Choisissez « Pointer la sortie » pour libérer la place.",
   "spaceBackToMe": "Retour à Moi",
   "spaceBlockedByYou": "Vous détenez déjà cet espace pour cette période.",

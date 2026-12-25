@@ -129,8 +129,8 @@ class DemoTillDrawer implements TillDrawerPort {
 
   @override
   Future<DrawerClosed> closeSession(String workspaceId, {required String requestId, required String sessionId,
-      required DrawerCount count}) =>
-      _cash.closeSession(workspaceId, requestId: requestId, sessionId: sessionId, count: count);
+      required DrawerCount count, String? approvalId}) =>
+      _cash.closeSession(workspaceId, requestId: requestId, sessionId: sessionId, count: count, approvalId: approvalId);
 
   /// #4614 -- the Leipzig till's morning: the front counter opened with its float, and change paid in, signed by its TSE.
   Future<void> seedSignedFloat(String workspaceId) => _cash.seedSignedFloat(workspaceId);

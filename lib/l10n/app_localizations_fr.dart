@@ -56893,6 +56893,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'billTaxStated': 'TVA de la facture indiquée',
       'requestAccepted': 'Propre demande acceptée',
       'requestDeclined': 'Propre demande refusée',
+      'tillRefund': 'Argent rendu à la caisse',
+      'cashDifference': 'Caisse clôturée avec un écart',
       'other': 'Décidé',
     });
     return '$_temp0';

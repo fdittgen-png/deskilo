@@ -56715,6 +56715,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'billTaxStated': 'IVA della fattura indicata',
       'requestAccepted': 'Propria richiesta accettata',
       'requestDeclined': 'Propria richiesta rifiutata',
+      'tillRefund': 'Denaro restituito alla cassa',
+      'cashDifference': 'Cassa chiusa con una differenza',
       'other': 'Deciso',
     });
     return '$_temp0';

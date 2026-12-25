@@ -56632,6 +56632,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'billTaxStated': 'IVA de una factura indicado',
       'requestAccepted': 'Solicitud propia aceptada',
       'requestDeclined': 'Solicitud propia rechazada',
+      'tillRefund': 'Dinero devuelto en la caja',
+      'cashDifference': 'Caja cerrada con una diferencia',
       'other': 'Decidido',
     });
     return '$_temp0';

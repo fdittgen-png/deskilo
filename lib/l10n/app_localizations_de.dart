@@ -56797,6 +56797,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'billTaxStated': 'Umsatzsteuer einer Rechnung angegeben',
       'requestAccepted': 'Eigene Anfrage angenommen',
       'requestDeclined': 'Eigene Anfrage abgelehnt',
+      'tillRefund': 'Geld an der Kasse zurückgezahlt',
+      'cashDifference': 'Kasse mit Differenz geschlossen',
       'other': 'Entschieden',
     });
     return '$_temp0';

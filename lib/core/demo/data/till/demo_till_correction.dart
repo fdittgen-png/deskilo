@@ -131,6 +131,7 @@ class DemoTillCorrection {
     required String requestId,
     required String correctionId,
     required List<CounterRefundPart> parts,
+    String? approvalId,
   }) async {
     if (_s.replayed.containsKey(requestId)) return;
     final rec = _s.correction(correctionId);

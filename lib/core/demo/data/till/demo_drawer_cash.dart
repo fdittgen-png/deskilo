@@ -267,6 +267,7 @@ class DemoDrawerCash {
     required String requestId,
     required String sessionId,
     required DrawerCount count,
+    String? approvalId,
   }) async {
     final (countedMinor, bankedMinor, denominations, differenceReason) = (
       count.countedMinor,

@@ -56195,6 +56195,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'billTaxStated': 'VAT of a bill stated',
       'requestAccepted': 'Own request accepted',
       'requestDeclined': 'Own request declined',
+      'tillRefund': 'Money given back at the till',
+      'cashDifference': 'Till closed with a difference',
       'other': 'Decided',
     });
     return '$_temp0';
