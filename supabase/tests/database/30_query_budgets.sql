@@ -634,7 +634,9 @@ select is(concat_ws(', ', current_setting('deskilo.scale.equal_out'), current_se
 select cmp_ok(current_setting('deskilo.scale.equal_out_ms')::int, '<', 1000,
   'a statement of 200 open movements out opens beside 10 000 older ones as in the first month');
 select cmp_ok(current_setting('deskilo.scale.equal_in_ms')::int, '<', 1000, 'and one of 200 open movements in');
-select cmp_ok(current_setting('deskilo.scale.equal_same_ms')::int, '<', 1000,
+-- Its answer names 96 000 debits. Building that takes most of the time, 0.8 seconds on a machine of ours, so its ceiling
+-- leaves a slower one room; looked for one movement after the other it took seven seconds.
+select cmp_ok(current_setting('deskilo.scale.equal_same_ms')::int, '<', 2500,
   'and one of 40 movements in beside 2 400 debits of the very same amount');
 
 -- ------------------------------------------- a period of 2 000 customers
