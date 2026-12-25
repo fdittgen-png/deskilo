@@ -85,6 +85,12 @@ class BusinessProfile {
   bool isA(String code) => kinds.contains(code);
 }
 
+/// The code of the main kind the business itself said it is; null while it never said one.
+String? saidMainKind(SettingsSet? settings) =>
+    settings == null || settings.origins[businessKindKey] != SettingOrigin.workspace
+    ? null
+    : BusinessProfile.fromSettings(settings).kind;
+
 /// The kinds the business itself said it is, the further ones included; null while it never said one, so its settings
 /// still hold the kind every new business starts from, or when it named one this app does not know yet.
 Set<KnownBusinessKind>? saidBusinessKinds(SettingsSet? settings) {

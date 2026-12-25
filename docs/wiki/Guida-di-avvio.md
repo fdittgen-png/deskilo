@@ -35,7 +35,7 @@ Per cominciare è richiesto solo **Aprire**. Può fermarsi dopo qualsiasi livell
 
 *Due compagni di viaggio*
 
-- **La configurazione guidata dell'app** Le permette di configurare la Sua attività direttamente in DesKilo. Segua le attività consigliate e verifichi lo stato di preparazione dalle impostazioni salvate. Veda [Configurare un'attività con la configurazione guidata dell'app](Guida-utente#configurare-unattività-con-la-configurazione-guidata-dellapp).
+- **La guida alla configurazione dell'app** porta la Sua attività al suo primo obiettivo in due passi al massimo e tiene il resto per dopo. Veda [Configurare un'attività con la configurazione guidata dell'app](Guida-utente#configurare-unattività-con-la-configurazione-guidata-dellapp).
 
 - **Lo spazio dimostrativo** permette di fare pratica prima, senza rischi. Veda [Lo spazio dimostrativo](Guida-utente#lo-spazio-dimostrativo).
 
@@ -60,7 +60,7 @@ In questo capitolo:
 
 **Destinatari:** Proprietario · Comproprietario
 
-Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi cosa. Il primo passo della guida nell’app, **Nome, paese e fuso orario**, si apre con questa domanda.
+Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi cosa. L’app pone questa domanda quando crea l’attività. In seguito si trova nel passo **Nome, paese e fuso orario** della guida alla configurazione. La risposta decide anche il Suo [primo obiettivo](Guida-utente#configurare-unattività-con-la-configurazione-guidata-dellapp).
 
 <!-- image: setup-kind-choose -->
 
@@ -79,7 +79,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), oppure faccia il primo passo della guida alla configurazione.
+1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business) oppure il passo **Nome, paese e fuso orario** della guida alla configurazione.
 2. Tocchi **Che tipo di attività è?** e scelga un tipo. Se l’attività è più cose insieme, spunti altri tipi sotto **È anche… (facoltativo)**.
 3. Legga i due elenchi, **Si attiva** e **Si disattiva**. Ogni riga è spuntata: tolga la spunta a ciò che non vuole. Ciò di cui una riga ha bisogno, o ciò che cade con essa, è indicato sotto. Un **Negozio** sceglie qui anche il suo tipo. Poi tocchi **Usa questo**.
 
@@ -109,7 +109,7 @@ Gestisce un ambulatorio, uno studio, un salone, un’attività da libero profess
 | Passo | Perché non c’è |
 |---|---|
 | **Posti sulla pianta** | Non ci sono sale, scrivanie o sedute da disegnare. |
-| **Prezzi e piani** | Fissano il prezzo della presenza in un luogo, quindi servono i posti oltre alla fatturazione. |
+| **Prezzi e piani** | Senza posti non c’è una presenza a cui dare un prezzo. Il passo resta solo dove i membri pagano una quota, come in un’**Associazione**: chiede quell’unico importo. |
 | **Limiti di prenotazione** | Limitano con quanto anticipo, per quanto tempo e quanti posti alla volta i membri prenotano. |
 | **Chiosco e badge** | Un tablet all’ingresso e i badge dei membri appartengono a un luogo. |
 | **Una prima prenotazione** | Non c’è nessun posto da prenotare. |
@@ -119,7 +119,7 @@ Gestisce un ambulatorio, uno studio, un salone, un’attività da libero profess
 *I passi che non riguardano i posti restano, per esempio*
 
 - **Nome, paese e fuso orario**, **Orari di apertura** e **Cosa possono fare i membri**.
-- **Invitare membri**, **Servizi**, **Come pagano i membri** e **Pagamenti online**.
+- **Invitare membri**, **Servizi**, **Come riceve i pagamenti** e **Pagamenti online**.
 - I passi della fatturazione: **Identità legale**, **IVA**, **Numerazione delle fatture**, **Aspetto delle fatture**, **Fatturazione elettronica**, **Contabilità** e **Solleciti di pagamento**.
 
 **Da sapere**
@@ -204,7 +204,7 @@ Vuole avere un quadro d’insieme prima di scegliere qualsiasi cosa. DesKilo rag
 
 **Destinatari:** Proprietario · Comproprietario · Amministratore
 
-La guida alla configurazione resta disponibile nel menu dello spazio anche dopo la configurazione. Il riepilogo indica lo spazio, l’obiettivo scelto e il numero di attività obbligatorie ancora da completare. Apra i dettagli dei risultati per vedere ogni traguardo. L’azione consigliata porta a un’attività che può svolgere ora; quelle in attesa di un altro passaggio o dell’operatore lo indicano. Una verifica non disponibile non significa che l’attività sia conclusa. Il progresso dipende dalle impostazioni salvate: aprire un’attività non la completa. Ogni attività mantiene visibili spazio, obiettivo e stato, e indica la destinazione successiva.
+La guida alla configurazione resta nel menu, sotto **Configurare lo spazio** > **Configurare lo spazio**. Indica il primo obiettivo della Sua attività e i passi che lo precedono, al massimo due, con una riga come «1 di 2 fatti». Solo questi servono per cominciare. Ciò che può aspettare si trova sotto **Più tardi**, ciò che è concluso sotto **Fatto**. Raggiunto l’obiettivo, il suo titolo scompare. **Verifichi e apra** mostra che cosa è pronto e che cosa resta da fare. Veda [il primo obiettivo di ogni tipo di attività](Guida-utente#configurare-unattività-con-la-configurazione-guidata-dellapp).
 
 Vuole conoscere la strada più breve verso uno spazio prenotabile. L’app tiene un elenco di preparazione chiamato **Configurazione di questo spazio** e, nella schermata Prenota, indica ai proprietari che cosa manca con «Prima che qualcuno possa prenotare qui».
 
@@ -1688,6 +1688,8 @@ La schermata è [Identità legale e fatturazione elettronica](https://fdittgen-p
 **Destinatari:** Proprietario
 
 Da settembre 2026 un'azienda in Francia deve poter ricevere fatture elettroniche. Sceglie una piattaforma una sola volta, e le fatture arrivano da sole in DesKilo.
+
+<p><img src="images/setup-money-einvoice-receive--f.it.bf4131303.jpg" width="280"></p>
 
 **Prima di iniziare**
 

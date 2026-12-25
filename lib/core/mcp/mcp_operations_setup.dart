@@ -13,7 +13,7 @@ const McpOperationSpec mcpOpGetSetupStatus = McpOperationSpec(
   fields: {
     'workspace_id': McpField(McpFieldType.uuid, required: true, param: 'p_workspace_id'),
   },
-  output: ['steps', 'step', 'group', 'milestone', 'required', 'state', 'reason', 'blocked_by', 'route', 'actor', 'manual', 'estimate_minutes', 'assistant', 'milestones', 'applies', 'ready', 'reached', 'next_milestone', 'next_step', 'levels', 'process', 'level'], group: 'setup',
+  output: ['steps', 'step', 'group', 'milestone', 'required', 'state', 'value', 'reason', 'blocked_by', 'route', 'actor', 'manual', 'estimate_minutes', 'assistant', 'milestones', 'applies', 'ready', 'reached', 'first_goal', 'goal', 'done', 'next_milestone', 'next_step', 'levels', 'process', 'level'], group: 'setup',
 );
 
 const McpOperationSpec mcpOpListSetupLevels = McpOperationSpec(

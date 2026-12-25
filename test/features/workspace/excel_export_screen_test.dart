@@ -11,7 +11,9 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/demo/data/einvoice_inbox_repository.dart';
 import 'package:deskilo/core/files/file_saver.dart';
+import 'package:deskilo/features/money/providers/einvoice_inbox_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -63,6 +65,7 @@ Future<List<({String name, Uint8List bytes})>> _pump(
                 'level-1/background.png': [0x89, 0x50, 0x4E, 0x47],
               }),
         ),
+        eInvoiceInboxRepositoryProvider.overrideWithValue(FakeEInvoiceInboxRepository()),
         fileSaverProvider.overrideWithValue(
           ({required bytes, required fileName}) async {
             saved.add((name: fileName, bytes: bytes));

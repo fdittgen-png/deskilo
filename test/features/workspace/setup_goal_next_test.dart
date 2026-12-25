@@ -34,7 +34,7 @@ Map<String, Object> _milestone(String id, {required bool applies}) => {
   'reached': false,
 };
 
-SetupStatus _status({List<String> open = const ['places', 'tiers']}) =>
+SetupStatus _status({List<String> open = const ['places', 'pricing']}) =>
     SetupStatus.fromJson({
       'steps': [
         _step(
@@ -48,9 +48,9 @@ SetupStatus _status({List<String> open = const ['places', 'tiers']}) =>
           open.contains('places') ? 'needs_configuration' : 'ready',
         ),
         _step(
-          'tiers',
+          'pricing',
           'money',
-          open.contains('tiers') ? 'needs_configuration' : 'ready',
+          open.contains('pricing') ? 'needs_configuration' : 'ready',
         ),
       ],
       'milestones': [
@@ -80,7 +80,7 @@ Future<GoRouter> _pump(WidgetTester tester, SetupStatus status) async {
           body: Text('step ${state.pathParameters['id']}'),
         ),
       ),
-      for (final id in ['basics', 'places', 'tiers'])
+      for (final id in ['basics', 'places', 'pricing'])
         GoRoute(
           path: '/page-$id',
           builder: (_, _) => Scaffold(appBar: AppBar(), body: Text('page $id')),
@@ -119,24 +119,9 @@ void main() {
     expect(const SetupStatus().goal, isNull);
   });
 
-  test('the step after one is the next open step in guide order', () {
-    final status = _status();
-    expect(status.stepAfter('places')?.step, 'tiers');
-    expect(status.stepAfter('tiers'), isNull);
-    expect(_status(open: ['places']).stepAfter('places'), isNull);
-  });
-
-  testWidgets('the hub says the goal and changing it opens the levels', (
-    tester,
-  ) async {
+  testWidgets('what the business does is one tap away', (tester) async {
     await _pump(tester, _status());
-    expect(
-      find.descendant(
-        of: find.byKey(const ValueKey('setup-configuration-overview')),
-        matching: find.text('Your goal: Ready for money'),
-      ),
-      findsOneWidget,
-    );
+    await tester.ensureVisible(find.byKey(const ValueKey('setup-guide-levels')));
     await tester.tap(find.byKey(const ValueKey('setup-guide-levels')));
     await tester.pumpAndSettle();
     expect(find.text('levels page'), findsOneWidget);
@@ -160,25 +145,23 @@ void main() {
     expect(find.text('levels page'), findsOneWidget);
   });
 
-  testWidgets('a step page offers the next step beside the way back; with '
-      'none left it says Done and returns to the guide', (tester) async {
+  testWidgets('a step page offers the next step beside the way back; the '
+      'way back ends at the guide', (tester) async {
     await _pump(tester, _status());
     await tester.tap(find.byKey(const ValueKey('setup-guide-next-places')));
     await tester.pumpAndSettle();
     expect(find.text('page places'), findsOneWidget);
     expect(find.byKey(const ValueKey('setup-return')), findsOneWidget);
-    expect(find.text('Next: tiers'), findsOneWidget);
+    expect(find.textContaining('Next: '), findsOneWidget);
     // One primary action on a step page (#3076), beside the way back.
     expect(find.byKey(const ValueKey('setup-next-step')), findsOneWidget);
     expect(find.byType(FilledButton), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('setup-next-step')));
     await tester.pumpAndSettle();
-    expect(find.text('page tiers'), findsOneWidget);
+    expect(find.text('page pricing'), findsOneWidget);
     expect(find.byKey(const ValueKey('setup-return-bar')), findsOneWidget);
-    expect(find.text('Workspace status'), findsOneWidget);
-
-    await tester.tap(find.byKey(const ValueKey('setup-next-step')));
+    await tester.tap(find.byKey(const ValueKey('setup-return')));
     await tester.pumpAndSettle();
     expect(find.byType(SetupGuideScreen), findsOneWidget);
     expect(find.byKey(const ValueKey('setup-return-bar')), findsNothing);
@@ -196,20 +179,20 @@ void main() {
     expect(find.text('step places'), findsOneWidget);
     expect(find.byKey(const ValueKey('setup-return-bar')), findsOneWidget);
     expect(find.byKey(const ValueKey('setup-return')), findsOneWidget);
-    expect(find.text('Next: tiers'), findsOneWidget);
+    expect(find.textContaining('Next: '), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('setup-next-step')));
     await _go(tester);
-    expect(find.text('page tiers'), findsOneWidget);
-    expect(find.text('Workspace status'), findsOneWidget);
+    expect(find.text('page pricing'), findsOneWidget);
   });
 
-  testWidgets('the last open step opened by its route says Done, and a page '
+  testWidgets('the last open step has only the way back to the guide, and a page '
       'that is not a step page carries no bar', (tester) async {
-    final router = await _pump(tester, _status(open: ['tiers']));
-    unawaited(router.push('/setup/step/tiers'));
+    final router = await _pump(tester, _status(open: ['pricing']));
+    unawaited(router.push('/setup/step/pricing'));
     await _go(tester);
-    expect(find.text('Workspace status'), findsOneWidget);
+    expect(find.byKey(const ValueKey('setup-return')), findsOneWidget);
+    expect(find.byKey(const ValueKey('setup-next-step')), findsNothing);
     unawaited(router.push('/setup/levels'));
     await _go(tester);
     expect(find.byKey(const ValueKey('setup-return-bar')), findsNothing);

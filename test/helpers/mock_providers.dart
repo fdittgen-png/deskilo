@@ -11,6 +11,7 @@ import 'package:deskilo/app/overview_today_wiring.dart';
 import 'package:deskilo/app/realtime_invalidations.dart';
 import 'package:deskilo/app/recorder_target_wiring.dart';
 import 'package:deskilo/app/route_classes.dart' show kDefaultHome;
+import 'package:deskilo/app/setup_step_values_wiring.dart';
 import 'package:deskilo/app/shell/desk_navigation.dart';
 import 'package:deskilo/app/shell/main_activity_device.dart';
 import 'package:deskilo/app/shell/shell_bar_visibility.dart';
@@ -855,7 +856,7 @@ List<Override> standardTestOverrides({
               FileShareOutcome.sent,
     ),
     ...memberRolesFromFeatures, // #4690
-    countryChoiceNoticeFromMoney, usualVatRatesFromMoney, // the coverage beside a country choice, a new business's rates
+    countryChoiceNoticeFromMoney, usualVatRatesFromMoney, setupStepValuesFromFeatures, // the coverage beside a country choice, a new business's rates
     ...overviewTodayFromFeatures, // #4935
     ...attentionFromFeatures, // what needs you, from the features that own the work
     // #4690 step 3 -- the teachers' and suppliers' business links, none asked

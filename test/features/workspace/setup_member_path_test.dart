@@ -250,31 +250,22 @@ Offset _seat(WidgetTester tester) {
           scale;
 }
 
-/// Opens [step] from the guide: its Next card when it is the next step,
-/// its row in the to-do list, else its row in the folded section that
-/// holds it ([status] is what the guide shows).
+/// Opens [step] from the guide: its card when it is the step to do now, its
+/// row under the goal, else its row under Later or Done ([status] is what the
+/// guide shows).
 Future<void> _openFromGuide(
   WidgetTester tester,
   String step,
   SetupStatus status,
 ) async {
   await _still(tester, _key('setup-guide-list'));
-  if (status.nextStep?.step == step) {
-    return _tap(tester, _key('setup-guide-next-$step'));
+  // the app names the goal where this server's answer has none
+  final id = _key('setup-guide-next-$step');
+  if (id.evaluate().isNotEmpty) return _tap(tester, id);
+  final settled = status.steps.any((s) => s.step == step && s.settled);
+  if (_key('setup-step-$step').evaluate().isEmpty) {
+    await _tap(tester, _key('setup-guide-${settled ? 'done' : 'later'}'));
   }
-  bool holds(List<SetupStepStatus> steps) => steps.any((s) => s.step == step);
-  final section = holds(status.toDo)
-      ? null
-      : holds(status.waiting)
-      ? 'waiting'
-      : holds(status.later)
-      ? 'later'
-      : holds(status.optional)
-      ? 'optional'
-      : holds(status.deferred)
-      ? 'deferred'
-      : 'done';
-  if (section != null) await _tap(tester, _key('setup-guide-$section'));
   await _tap(tester, _key('setup-step-$step'));
 }
 

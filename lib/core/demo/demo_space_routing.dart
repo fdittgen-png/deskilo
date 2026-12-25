@@ -23,6 +23,7 @@ import '../../app/me_money_wiring.dart';
 import '../../app/member_roles_wiring.dart';
 import '../../app/overview_today_wiring.dart';
 import '../../app/private_values_wiring.dart';
+import '../../app/setup_step_values_wiring.dart';
 import '../storage/resume_place_store.dart';
 import 'data/bank_statement_repository.dart';
 import 'data/demo_booking_prices.dart';
@@ -179,7 +180,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     financeHostsFromMe, financeHomeFromMe, demoFinanceCommands(fixture), demoBilledFinanceCommands(fixture),
     ...memberRolesFromFeatures, ...overviewTodayFromFeatures, // #4690 #4935
     ...attentionFromFeatures, // what needs you, from the features that own the work
-    countryChoiceNoticeFromMoney, usualVatRatesFromMoney, // the coverage beside a country choice, and its rates
+    countryChoiceNoticeFromMoney, usualVatRatesFromMoney, setupStepValuesFromFeatures, // the guide's values
     // #4167 — My businesses names the person's production spaces.
     businessWorkspacesFromApp,
     // #4426 — the money screens offer the business's day.

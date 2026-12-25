@@ -2132,6 +2132,7 @@ Sie möchten Ihre Zahlen für eigene Auswertungen in einer Tabelle.
 **Gut zu wissen**
 
 - Sie kommt als eine ZIP-Datei: eine Arbeitsmappe mit einem Tab für Buchungen, Zahlungen, Rechnungen, Mitglieder und Etagenplan, ein Verzeichnis, das die Zeilen zählt, und die gespeicherten Dateien des Spaces.
+- Das Original jeder empfangenen E-Rechnung liegt unverändert als XML oder PDF im Ordner **e-invoices-received** der ZIP-Datei. Konnte eines nicht gelesen werden, nennt die Datei **manifest.json** es mit dem Grund.
 - Es braucht die Funktion **Datenexport (Excel)** und die Berechtigung, Daten zu exportieren. Es ist nur ein Export: Nichts liest ihn wieder ein.
 
 **Siehe auch:** [Den Space exportieren (XML)](help:user.workspace.export.space-xml)

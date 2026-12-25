@@ -871,6 +871,8 @@ Quiere entregar una factura emitida en su forma legible por máquina.
 
 Conecta su plataforma francesa una sola vez. A partir de ahí, las facturas electrónicas de sus proveedores llegan solas a DesKilo.
 
+<p><img src="images/user-money-einvoice-receive--f.es.jpg" width="280"></p>
+
 **Pasos**
 
 1. Abra [Plataforma de facturación electrónica](app:/einvoice-config) y elija **Plataforma acreditada francesa (PA)** en **Canal**.
@@ -894,17 +896,21 @@ Conecta su plataforma francesa una sola vez. A partir de ahí, las facturas elec
 
 Encuentra las facturas electrónicas de sus proveedores en un solo lugar y decide sobre cada una.
 
+<p><img src="images/user-money-einvoice-received--f.es.jpg" width="280"></p>
+
 **Pasos**
 
 1. Abra **Facturas electrónicas recibidas** desde [Contabilidad e IVA](app:/money/accounting), o pulse la línea sobre las facturas electrónicas de proveedores en **Lo que le espera**. Si también se ocupa de las conexiones, la página se llama **Plataforma de facturación electrónica** y las facturas están debajo de los ajustes.
 2. Mire en **Facturas de proveedores**. Lo que su plataforma ha entregado se lee al abrir la página y aparece ahí como **Por decidir**. Con eso no se aprueba ni se paga nada.
-3. Pulse **Conciliar con un gasto** si el gasto ya se presentó, o **Rechazar** e indique un motivo.
-4. Mire también en **Llegadas de su plataforma**: lo que hay ahí aún no está entre sus facturas, y dice por qué. Pulse **Guardar el archivo** para verlo, y **Archivar de todos modos** si la factura es para usted.
+3. Para añadir una factura que ha recibido usted, pulse **Añadir una factura de proveedor (XML o PDF)** o suelte el archivo sobre la página. DesKilo lee un archivo XML al momento; en un PDF busca los datos de factura que lleva dentro. Después dice si la factura está en su bandeja, si ya estaba o si se ha apartado.
+4. Pulse **Conciliar con un gasto** si el gasto ya se presentó, o **Rechazar** e indique un motivo.
+5. Mire también en **Llegadas, fuera de su bandeja**: lo que hay ahí aún no está entre sus facturas, y dice por qué. Pulse **Guardar el archivo** para verlo, y **Archivar de todos modos** si la factura es para usted.
 
 **Conviene saber**
 
 - Una factura dirigida a otra empresa se aparta, igual que una que ya está aquí: el mismo proveedor, el mismo número. Espera ahí hasta que una persona decida.
 - Un archivo que no se puede leer se queda ahí con su motivo: un PDF sin datos de factura, un archivo dañado, totales que no cuadran. Guarde el archivo e introduzca la factura a mano.
+- Un PDF puede ocupar 10 MB como máximo. Si añade otra vez el mismo PDF, no se guarda dos veces.
 - Su proveedor no sabe por DesKilo que usted ha rechazado una factura. Rechácela también en su plataforma.
 - Quien ve las finanzas puede leer esta página sin ocuparse de las conexiones. Para archivar, conciliar y rechazar hace falta también el permiso **Aprobar gastos**: lo que ha llegado espera hasta que alguien con los dos abra la página.
 

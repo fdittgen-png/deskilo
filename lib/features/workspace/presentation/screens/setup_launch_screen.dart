@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #2876 — check the answers and go live. The milestones the space chose,
-// each with the steps that are its evidence; every answer by group with a
-// Change link; what is public; what only the operator can do, to forward;
-// and going live: possible only when every milestone is reached, named
-// step by step when it is not, and confirmed with its consequences before
-// the deployment screen copies anything to the real twin.
+// Check the answers and go live. What is ready, each with the steps that are
+// its evidence; every answer by group with a Change link; what is public; what
+// only the operator can do, to forward; and going live: a real business is live
+// and reads what is still open, a test one goes live only when everything is
+// ready, the steps that stop it named, and confirmed with its consequences
+// before the deployment screen copies anything to the real business.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -27,9 +27,11 @@ import '../../domain/launch_review.dart';
 import '../../domain/setup_status.dart';
 import '../../domain/setup_step_id.dart';
 import '../../domain/workspace.dart';
+import '../../providers/business_kind_providers.dart';
 import '../../providers/local_setup_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../launch_report.dart';
+import '../setup_step_values.dart';
 import '../setup_step_words.dart';
 
 class SetupLaunchScreen extends ConsumerWidget {
@@ -195,7 +197,8 @@ class _GoalBecause extends StatelessWidget {
   }
 }
 
-/// Going live: the blockers when it cannot, the button when it can.
+/// Going live: the open steps when some are left, the button when a test
+/// business can go live, and for a real business that it is live.
 class _GoLive extends StatelessWidget {
   const _GoLive({
     required this.workspace,
@@ -207,6 +210,16 @@ class _GoLive extends StatelessWidget {
   final LaunchReview review;
   final Future<void> Function(String) open;
 
+  /// Where a business with something left stands. A real one takes bookings and
+  /// invoices from its first day, so only a test one reads that it cannot go
+  /// live yet.
+  String _standing(AppLocalizations l10n) {
+    final nothingToName = review.blockers.isEmpty;
+    if (workspace.isDevelopment) return nothingToName ? l10n.setupLaunchCannot : l10n.setupLaunchBlockers;
+    return nothingToName ? l10n.setupLaunchIsLive : l10n.setupLaunchLiveOpen;
+  }
+
+  /// The banner with the open steps and their way to fix them, or the button.
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -216,11 +229,9 @@ class _GoLive extends StatelessWidget {
         children: [
           InlineBanner(
             key: const ValueKey('setup-launch-blocked'),
-            icon: Icons.block,
+            icon: workspace.isDevelopment ? Icons.block : Icons.info_outline,
             severity: InlineBannerSeverity.info,
-            text: review.blockers.isEmpty
-                ? l10n.setupLaunchCannot
-                : l10n.setupLaunchBlockers,
+            text: _standing(l10n),
           ),
           for (final s in review.blockers)
             _AnswerTile(
@@ -254,7 +265,7 @@ class _GoLive extends StatelessWidget {
         ],
       );
     }
-    // A real space that reached every milestone is live already.
+    // A real business with nothing left is live already.
     if (!workspace.isDevelopment) {
       return Text(
         l10n.setupLaunchIsLive,
@@ -316,7 +327,7 @@ class _MilestoneTile extends StatelessWidget {
         l10n.titleDashDetail(
           l10n.setupMilestoneName(m.milestone),
           m.reached
-              ? l10n.setupLaunchReached
+              ? l10n.readinessStateReady
               : l10n.setupGuideProgress(m.ready, m.required),
         ),
       ),
@@ -335,7 +346,8 @@ class _MilestoneTile extends StatelessWidget {
   }
 }
 
-class _AnswerTile extends StatelessWidget {
+/// One step the check names: where it stands in the guide's words, and the way to it.
+class _AnswerTile extends ConsumerWidget {
   const _AnswerTile({
     required this.step,
     required this.actionLabel,
@@ -349,11 +361,18 @@ class _AnswerTile extends StatelessWidget {
   final Future<void> Function(String) open;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     return ListTile(
       title: Text(l10n.setupStepTitle(step.step)),
-      subtitle: Text(setupStepWord(l10n, step)),
+      subtitle: Text(
+        setupStepWord(
+          l10n,
+          step,
+          hasPlaces: ref.watch(businessShapeProvider).places,
+          value: setupStepValueOf(context, ref, step),
+        ),
+      ),
       trailing: TextButton(
         key: ValueKey('$keyPrefix-${step.step}'),
         onPressed: () => open(step.route),

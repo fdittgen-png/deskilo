@@ -14,7 +14,9 @@ begin
   end if;
   delete from public.readiness_acknowledgements
    where installation_id = public.installation_id() and workspace_id = p_workspace_id
-     and user_id = auth.uid() and section = p_step;
+     and section = p_step
+     -- a kept value counts for everybody, so everybody who may keep it may take it back
+     and (user_id = auth.uid() or material_revision = public.setup_step_kept_revision(p_step));
   return found;
 end;
 $function$

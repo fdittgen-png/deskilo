@@ -35,7 +35,7 @@ Seul le niveau *Ouvrir* est indispensable pour démarrer. Arrêtez-vous après n
 
 *Deux compagnons*
 
-- **Le guide de configuration de l'application** vous permet de configurer votre entreprise directement dans DesKilo. Suivez les tâches recommandées et vérifiez l'état de préparation à partir des réglages enregistrés. Voir [Configurer une entreprise avec le guide de configuration de l'application](Guide-utilisateur#configurer-une-entreprise-avec-le-guide-de-configuration-de-lapplication).
+- **Le guide de mise en place de l’application** mène votre entreprise à son premier objectif en deux étapes au plus et garde le reste pour plus tard. Voir [Configurer une entreprise avec le guide de configuration de l'application](Guide-utilisateur#configurer-une-entreprise-avec-le-guide-de-configuration-de-lapplication).
 
 - L’**espace de démonstration** vous laisse vous exercer d’abord, sans rien risquer de réel. Voir [L’espace de démonstration](Guide-utilisateur#lespace-de-démonstration).
 
@@ -60,7 +60,7 @@ Dans ce chapitre :
 
 **Public:** Propriétaire · Copropriétaire
 
-Vous voulez que l’application corresponde à votre activité avant de configurer quoi que ce soit. La première étape du guide dans l’application, **Nom, pays et fuseau horaire**, s’ouvre sur cette question.
+Vous voulez que l’application corresponde à votre activité avant de configurer quoi que ce soit. L’application pose cette question quand vous créez l’entreprise. Ensuite, elle se trouve dans l’étape **Nom, pays et fuseau horaire** du guide de mise en place. La réponse décide aussi de votre [premier objectif](Guide-utilisateur#configurer-une-entreprise-avec-le-guide-de-configuration-de-lapplication).
 
 <!-- image: setup-kind-choose -->
 
@@ -79,7 +79,7 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 
 **Étapes**
 
-1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), ou suivez la première étape du guide de configuration.
+1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), ou l’étape **Nom, pays et fuseau horaire** du guide de mise en place.
 2. Touchez **Quel genre d’activité est-ce ?** et choisissez un genre. Si l’activité est plusieurs choses à la fois, cochez d’autres genres sous **C’est aussi… (facultatif)**.
 3. Lisez les deux listes, **S’active** et **Se désactive**. Chaque ligne est cochée : décochez ce que vous ne voulez pas. Ce dont une ligne a besoin, ou ce qui part avec elle, est indiqué dessous. Un **Commerce** choisit aussi son type ici. Touchez ensuite **Utiliser cela**.
 
@@ -109,7 +109,7 @@ Vous tenez un cabinet, un studio, un salon, une activité d’indépendant·e ou
 | Étape | Pourquoi elle n’y est pas |
 |---|---|
 | **Places sur le plan** | Il n’y a ni salles, ni bureaux, ni sièges à dessiner. |
-| **Tarifs et formules** | Ils tarifent la présence dans un lieu : il leur faut les places autant que la facturation. |
+| **Tarifs et formules** | Sans places, il n’y a pas de présence à tarifer. L’étape ne reste que là où les membres paient une cotisation, comme dans une **Association** : elle demande ce seul montant. |
 | **Limites de réservation** | Elles bornent à quelle distance, combien de temps et combien de places à la fois les membres réservent. |
 | **Borne et badges** | Une tablette à l’entrée et des badges de membre relèvent d’un lieu. |
 | **Une première réservation** | Il n’y a pas de place à réserver. |
@@ -119,7 +119,7 @@ Vous tenez un cabinet, un studio, un salon, une activité d’indépendant·e ou
 *Les étapes qui ne concernent pas les places restent, par exemple*
 
 - **Nom, pays et fuseau horaire**, **Horaires d’ouverture** et **Ce que les membres peuvent faire**.
-- **Inviter des membres**, **Services**, **Comment les membres paient** et **Paiement en ligne**.
+- **Inviter des membres**, **Services**, **Comment recevoir vos paiements** et **Paiement en ligne**.
 - Les étapes de facturation : **Identité légale**, **TVA**, **Numérotation des factures**, **Présentation des factures**, **Facturation électronique**, **Comptabilité** et **Relances**.
 
 **Bon à savoir**
@@ -204,7 +204,7 @@ Vous voulez une vue d’ensemble avant de choisir quoi que ce soit. DesKilo regr
 
 **Public:** Propriétaire · Copropriétaire · Administrateur·rice
 
-Le guide de mise en place reste accessible dans le menu de l’espace après la configuration. Son récapitulatif indique l’espace, l’objectif choisi et le nombre de tâches obligatoires restantes. Ouvrez le détail des résultats pour voir chaque jalon. L’action conseillée mène à une tâche réalisable maintenant ; les tâches en attente d’une autre étape ou de l’opérateur le précisent. Une vérification indisponible ne signifie pas que la tâche est terminée. La progression dépend des réglages enregistrés : ouvrir une tâche ne la termine pas. Chaque tâche garde l’espace, l’objectif et son état visibles, et nomme la destination suivante.
+Le guide de mise en place reste dans le menu, sous **Configurer l’espace** > **Configurer l’espace**. Il nomme le premier objectif de votre entreprise et les étapes qui le précèdent, deux au plus, avec une ligne comme « 1 sur 2 fait ». Elles seules sont nécessaires pour commencer. Ce qui peut attendre se trouve sous **Plus tard**, ce qui est terminé sous **Fait**. Une fois l’objectif atteint, son titre disparaît. **Vérifier et ouvrir** montre ce qui est prêt et ce qui reste à faire. Voir [le premier objectif de chaque genre d’activité](Guide-utilisateur#configurer-une-entreprise-avec-le-guide-de-configuration-de-lapplication).
 
 Vous voulez connaître le chemin le plus court vers un espace que l’on peut réserver. L’application tient une liste de préparation, **Mise en place de cet espace**, et, sur l’écran Réserver, dit aux propriétaires ce qui manque : *Avant que quiconque puisse réserver ici*.
 
@@ -1688,6 +1688,8 @@ L'écran est [Identité légale et facturation électronique](https://fdittgen-p
 **Public:** Propriétaire
 
 Depuis septembre 2026, une entreprise en France doit pouvoir recevoir des factures électroniques. Vous choisissez une plateforme une seule fois, et les factures arrivent d'elles-mêmes dans DesKilo.
+
+<p><img src="images/setup-money-einvoice-receive--f.fr.bf4131303.jpg" width="280"></p>
 
 **Avant de commencer**
 

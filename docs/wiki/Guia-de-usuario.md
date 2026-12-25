@@ -349,7 +349,7 @@ Lea el nombre, el lugar, la actividad, su respuesta sobre el IVA, el plano y las
 
 Usted no tiene ningún código pero quisiera encontrar un espacio cercano. Los espacios que publican una página aparecen en un directorio público.
 
-<p><img src="images/user-start-find.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-find.es.b13625c10.jpg" width="280"></p>
 
 **Pasos**
 
@@ -630,20 +630,41 @@ Usted abre un espacio y no sabe por dónde empezar. La tarjeta **Primeros pasos*
 
 **Público:** Propietario
 
-Configure su negocio directamente en DesKilo. La guía de configuración se adapta al tipo de negocio, a las funciones elegidas y a los ajustes guardados.
+La guía de configuración lleva su empresa a su primer objetivo: la primera factura, la primera reserva o la primera cuota de socio. Antes hay dos pasos como máximo. Todo lo demás puede esperar.
+
+<p><img src="images/user-start-guide-goal.es.b52c27427.jpg" width="280"></p>
+
+<p><img src="images/user-start-guide-goal--wide.es.b52c27427.jpg" width="560"></p>
 
 **Pasos**
 
-1. Cree o abra su espacio en la aplicación.
-2. Abra la guía de configuración desde el menú del espacio.
-3. Elija el objetivo que le corresponde y revise las tareas necesarias.
-4. Siga la acción recomendada para configurar los ajustes correspondientes y guárdelos.
-5. Revise el estado de preparación y resuelva las tareas bloqueadas o sin verificar antes de empezar a operar de verdad.
+1. Cree o abra su empresa en la aplicación.
+2. Abra **Configurar el espacio** > **Configurar el espacio**. El título nombra su primer objetivo y debajo se lee hasta dónde ha llegado: «0 de 2 hechos».
+3. El siguiente paso está en una tarjeta. Toque **Continuar**, rellene la página y guarde.
+4. Donde la tarjeta muestra **Valores habituales**, la aplicación ha elegido lo que toma la mayoría de las empresas de su tipo. Toque **Conservar** para aceptar o **Cambiar** para poner los suyos.
+5. Haga el otro paso del objetivo. La línea dice ahora «1 de 2 hechos».
+6. Cuando la tarjeta diga **Todo está listo**, toque su botón: abre una factura nueva, el calendario, el plano o las cuotas.
+
+*El primer objetivo de cada tipo de negocio*
+
+| Tipo de negocio | Primer objetivo | Sus pasos |
+|---|---|---|
+| **Espacio de coworking** | Reciba la primera reserva | **Puestos en el plano** · **Precios y planes** |
+| **Estudio** | Reciba la primera reserva | **Clases y citas** · **Horario semanal** |
+| **Consulta** · **Salón** | Reciba la primera reserva | **Clases y citas** · **Profesores y horarios** |
+| **Tienda** · **Profesional independiente** · **Empresa de servicios** | Envíe su primera factura | **Identidad legal** · **Cómo le pagan** |
+| **Asociación** | Cobre la primera cuota de socio | **Precios y planes** · **Invitar a miembros** |
 
 **Conviene saber**
 
-- El progreso refleja la configuración guardada, no la simple visita a una tarea.
-- Las tareas dependen del tipo de negocio, los procesos activados y los permisos.
+- Un paso que espera a otro dice a cuál. Si una función está desactivada, sus pasos desaparecen y ocupa su lugar el siguiente objetivo que encaja con su empresa.
+- **Más tarde** contiene los pasos que pueden esperar y **Hecho**, los terminados. Ambos están plegados; el número tras el nombre dice cuántos hay.
+- Después de **Conservar**, **Deshacer** retira su sí hasta que cierre la aplicación.
+- Una vez alcanzado el objetivo, el título desaparece. Los pasos de **Más tarde** siguen ahí para cuando los necesite.
+- Abrir un paso no lo termina. Lo que usted guarda, sí.
+- Debajo de la lista, **Lo que hace su empresa** cambia las funciones que usa, y **Revisar y abrir** muestra qué está listo, qué queda por hacer y qué es público. **Ajustes avanzados** está plegado debajo.
+- En un teléfono, una barra al pie lleva de vuelta a la guía y al paso siguiente. En una ventana ancha, la lista permanece junto a la página del paso.
+- Cuando elige el país, en **Nombre, país y zona horaria** o para otra empresa, una frase dice si las facturas, las facturas electrónicas y la declaración de IVA están listas allí. **Más** abre los detalles.
 - La guía de puesta en marcha en línea es documentación, no un formulario de configuración aparte.
 
 **Véase también:** [Crear un espacio](#crear-un-espacio) · [Importar el espacio (XML)](#importar-el-espacio-xml)
@@ -1782,7 +1803,7 @@ Usted quiere saber qué le avisa y, si lo prefiere, desactivar los avisos en est
 
 Usted quiere encontrar espacios que se publican a sí mismos y escribir a sus anfitriones.
 
-<p><img src="images/user-collaborate-discover.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-discover.es.b52c27427.jpg" width="280"></p>
 
 **Pasos**
 
@@ -6890,6 +6911,7 @@ Usted quiere sus cifras en una hoja de cálculo para su propio análisis.
 **Conviene saber**
 
 - Llega como un único ZIP: un libro con una pestaña para reservas, pagos, facturas, miembros y el plano, un manifiesto que cuenta las filas y los archivos guardados del espacio.
+- El original de cada factura electrónica recibida está sin cambios, como XML o PDF, en la carpeta **e-invoices-received** del ZIP. Si alguno no se pudo leer, el archivo **manifest.json** lo nombra y dice por qué.
 - Necesita la función **Exportación de datos (Excel)** y el permiso de exportar datos. Es solo una exportación: nada la vuelve a leer.
 
 **Véase también:** [Exportar el espacio (XML)](#exportar-el-espacio-xml)
@@ -8285,7 +8307,7 @@ Quiere que cada factura de proveedor aprobada cuente en la declaración de IVA. 
 
 Indica a DesKilo dónde enviar sus facturas como archivos legibles por máquina.
 
-<p><img src="images/user-money-einvoice-overview--f.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-overview--f.es.bf4131303.jpg" width="280"></p>
 
 **Pasos**
 
@@ -8310,7 +8332,7 @@ Indica a DesKilo dónde enviar sus facturas como archivos legibles por máquina.
 
 La dirección en la que su plataforma recibe las facturas.
 
-<p><img src="images/user-money-einvoice-endpoint--f.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-endpoint--f.es.bf4131303.jpg" width="280"></p>
 
 **Pasos**
 
@@ -8331,7 +8353,7 @@ La dirección en la que su plataforma recibe las facturas.
 
 El secreto que demuestra a la plataforma que la subida es suya.
 
-<p><img src="images/user-money-einvoice-token--f.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-token--f.es.bf4131303.jpg" width="280"></p>
 
 **Pasos**
 
@@ -8353,7 +8375,7 @@ El secreto que demuestra a la plataforma que la subida es suya.
 
 El nombre de la cabecera que lleva el token.
 
-<p><img src="images/user-money-einvoice-auth-header--f.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-auth-header--f.es.bf4131303.jpg" width="280"></p>
 
 **Pasos**
 
@@ -8374,7 +8396,7 @@ El nombre de la cabecera que lleva el token.
 
 El nombre del campo del formulario que lleva el archivo de la factura.
 
-<p><img src="images/user-money-einvoice-file-field--f.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-file-field--f.es.bf4131303.jpg" width="280"></p>
 
 **Pasos**
 
@@ -8395,7 +8417,7 @@ El nombre del campo del formulario que lleva el archivo de la factura.
 
 Es posible que su cliente reciba sus facturas en otro lugar que no sea una plataforma gubernamental: su propio punto de acceso Peppol, un portal o un servicio de subida acordado.
 
-<p><img src="images/user-money-einvoice-customer-delivery--f.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-customer-delivery--f.es.bf4131303.jpg" width="280"></p>
 
 **Pasos**
 
@@ -8416,7 +8438,7 @@ Es posible que su cliente reciba sus facturas en otro lugar que no sea una plata
 
 Quiere hacer un ensayo antes de enviar facturas reales.
 
-<p><img src="images/user-money-einvoice-uat--f.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-uat--f.es.bf4131303.jpg" width="280"></p>
 
 **Pasos**
 
@@ -8438,7 +8460,7 @@ Quiere hacer un ensayo antes de enviar facturas reales.
 
 Un segundo endpoint de prueba, para desarrollo.
 
-<p><img src="images/user-money-einvoice-dev--f.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-dev--f.es.bf4131303.jpg" width="280"></p>
 
 **Pasos**
 
@@ -8481,6 +8503,8 @@ Quiere entregar una factura emitida en su forma legible por máquina.
 
 Conecta su plataforma francesa una sola vez. A partir de ahí, las facturas electrónicas de sus proveedores llegan solas a DesKilo.
 
+<p><img src="images/user-money-einvoice-receive--f.es.bf4131303.jpg" width="280"></p>
+
 **Pasos**
 
 1. Abra [Plataforma de facturación electrónica](https://fdittgen-png.github.io/deskilo/#/einvoice-config) y elija **Plataforma acreditada francesa (PA)** en **Canal**.
@@ -8504,17 +8528,21 @@ Conecta su plataforma francesa una sola vez. A partir de ahí, las facturas elec
 
 Encuentra las facturas electrónicas de sus proveedores en un solo lugar y decide sobre cada una.
 
+<p><img src="images/user-money-einvoice-received--f.es.bf4131303.jpg" width="280"></p>
+
 **Pasos**
 
 1. Abra **Facturas electrónicas recibidas** desde [Contabilidad e IVA](https://fdittgen-png.github.io/deskilo/#/money/accounting), o pulse la línea sobre las facturas electrónicas de proveedores en **Lo que le espera**. Si también se ocupa de las conexiones, la página se llama **Plataforma de facturación electrónica** y las facturas están debajo de los ajustes.
 2. Mire en **Facturas de proveedores**. Lo que su plataforma ha entregado se lee al abrir la página y aparece ahí como **Por decidir**. Con eso no se aprueba ni se paga nada.
-3. Pulse **Conciliar con un gasto** si el gasto ya se presentó, o **Rechazar** e indique un motivo.
-4. Mire también en **Llegadas de su plataforma**: lo que hay ahí aún no está entre sus facturas, y dice por qué. Pulse **Guardar el archivo** para verlo, y **Archivar de todos modos** si la factura es para usted.
+3. Para añadir una factura que ha recibido usted, pulse **Añadir una factura de proveedor (XML o PDF)** o suelte el archivo sobre la página. DesKilo lee un archivo XML al momento; en un PDF busca los datos de factura que lleva dentro. Después dice si la factura está en su bandeja, si ya estaba o si se ha apartado.
+4. Pulse **Conciliar con un gasto** si el gasto ya se presentó, o **Rechazar** e indique un motivo.
+5. Mire también en **Llegadas, fuera de su bandeja**: lo que hay ahí aún no está entre sus facturas, y dice por qué. Pulse **Guardar el archivo** para verlo, y **Archivar de todos modos** si la factura es para usted.
 
 **Conviene saber**
 
 - Una factura dirigida a otra empresa se aparta, igual que una que ya está aquí: el mismo proveedor, el mismo número. Espera ahí hasta que una persona decida.
 - Un archivo que no se puede leer se queda ahí con su motivo: un PDF sin datos de factura, un archivo dañado, totales que no cuadran. Guarde el archivo e introduzca la factura a mano.
+- Un PDF puede ocupar 10 MB como máximo. Si añade otra vez el mismo PDF, no se guarda dos veces.
 - Su proveedor no sabe por DesKilo que usted ha rechazado una factura. Rechácela también en su plataforma.
 - Quien ve las finanzas puede leer esta página sin ocuparse de las conexiones. Para archivar, conciliar y rechazar hace falta también el permiso **Aprobar gastos**: lo que ha llegado espera hasta que alguien con los dos abra la página.
 

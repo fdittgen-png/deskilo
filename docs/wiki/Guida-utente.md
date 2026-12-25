@@ -349,7 +349,7 @@ Legga il nome, il luogo, l'attività, la Sua risposta sull'IVA, la pianta e gli 
 
 Non ha un codice ma vorrebbe trovare uno spazio vicino a Lei. Gli spazi che pubblicano una pagina compaiono in un elenco pubblico.
 
-<p><img src="images/user-start-find.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-find.it.b13625c10.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -630,20 +630,41 @@ Apre uno spazio e non sa da dove cominciare. La scheda **Primi passi** le indica
 
 **Destinatari:** Proprietario
 
-Configuri la Sua attività direttamente in DesKilo. La configurazione guidata si adatta al tipo di attività, alle funzioni scelte e alle impostazioni salvate.
+La guida alla configurazione porta la Sua attività al suo primo obiettivo: la prima fattura, la prima prenotazione o la prima quota associativa. Prima ci sono al massimo due passi. Tutto il resto può aspettare.
+
+<p><img src="images/user-start-guide-goal.it.b52c27427.jpg" width="280"></p>
+
+<p><img src="images/user-start-guide-goal--wide.it.b52c27427.jpg" width="560"></p>
 
 **Passaggi**
 
-1. Crei o apra il Suo spazio nell'app.
-2. Apra la configurazione guidata dal menu dello spazio.
-3. Scelga l'obiettivo pertinente ed esamini le attività richieste.
-4. Segua l'azione consigliata per configurare le impostazioni pertinenti e le salvi.
-5. Verifichi lo stato di preparazione e risolva le attività bloccate o non verificate prima di iniziare a operare davvero.
+1. Crei o apra la Sua attività nell'app.
+2. Apra **Configurare lo spazio** > **Configurare lo spazio**. Il titolo indica il Suo primo obiettivo e sotto si legge a che punto è: «0 di 2 fatti».
+3. Il passo successivo si trova su una scheda. Tocchi **Continua**, compili la pagina e salvi.
+4. Dove la scheda mostra **Valori abituali**, l'app ha scelto ciò che prende la maggior parte delle attività del Suo tipo. Tocchi **Mantieni** per accettare o **Modifica** per indicare i Suoi.
+5. Faccia l'altro passo dell'obiettivo. Ora la riga dice «1 di 2 fatti».
+6. Quando la scheda dice **È tutto pronto**, tocchi il suo pulsante: apre una nuova fattura, il calendario, la pianta o le quote.
+
+*Il primo obiettivo di ogni tipo di attività*
+
+| Tipo di attività | Primo obiettivo | I suoi passi |
+|---|---|---|
+| **Spazio di coworking** | Riceva la prima prenotazione | **Posti sulla pianta** · **Prezzi e piani** |
+| **Studio** | Riceva la prima prenotazione | **Lezioni e appuntamenti** · **Orario settimanale** |
+| **Ambulatorio** · **Salone** | Riceva la prima prenotazione | **Lezioni e appuntamenti** · **Insegnanti e orari** |
+| **Negozio** · **Libero professionista** · **Impresa di servizi** | Invii la Sua prima fattura | **Identità legale** · **Come riceve i pagamenti** |
+| **Associazione** | Addebiti la prima quota associativa | **Prezzi e piani** · **Invitare membri** |
 
 **Da sapere**
 
-- L'avanzamento riflette la configurazione salvata, non la semplice visita a un'attività.
-- Le attività dipendono dal tipo di attività, dai processi attivati e dai permessi.
+- Un passo che ne aspetta un altro dice quale. Se una funzione è disattivata, i suoi passi scompaiono e subentra l'obiettivo successivo adatto alla Sua attività.
+- **Più tardi** contiene i passi che possono aspettare, **Fatto** quelli conclusi. Entrambi sono chiusi; il numero dopo il nome dice quanti sono.
+- Dopo **Mantieni**, **Annulla** ritira il Suo sì finché non chiude l'app.
+- Raggiunto l'obiettivo, il titolo scompare. I passi sotto **Più tardi** restano per quando Le serviranno.
+- Aprire un passo non lo conclude. Lo conclude ciò che salva.
+- Sotto l'elenco, **Che cosa fa la Sua attività** cambia le funzioni che usa e **Verifichi e apra** mostra che cosa è pronto, che cosa resta da fare e che cosa è pubblico. **Impostazioni avanzate** è chiuso più in basso.
+- Su un telefono, una barra in basso riporta alla guida e porta al passo successivo. In una finestra larga, l'elenco resta accanto alla pagina del passo.
+- Quando sceglie il paese, in **Nome, paese e fuso orario** o per un'altra attività, una frase dice se le fatture, le fatture elettroniche e la dichiarazione IVA sono pronte lì. **Altro** apre i dettagli.
 - La guida di avvio online è documentazione, non un modulo di configurazione separato.
 
 **Vedi anche:** [Creare uno spazio](#creare-uno-spazio) · [Importare lo spazio (XML)](#importare-lo-spazio-xml)
@@ -1782,7 +1803,7 @@ Vuole sapere che cosa la avvisa e, se preferisce, disattivare gli avvisi su ques
 
 Vuole trovare gli spazi di lavoro che si pubblicano e scrivere ai loro gestori.
 
-<p><img src="images/user-collaborate-discover.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-discover.it.b52c27427.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -6890,6 +6911,7 @@ Vuole i suoi numeri in un foglio di calcolo per le sue analisi.
 **Da sapere**
 
 - Arriva come un unico ZIP: una cartella di lavoro con una scheda per prenotazioni, pagamenti, fatture, membri e piantina, un manifesto che conta le righe e i file conservati dello spazio.
+- L'originale di ogni fattura elettronica ricevuta è, invariato, come XML o PDF, nella cartella **e-invoices-received** dello ZIP. Se uno non si è potuto leggere, il file **manifest.json** lo nomina e dice perché.
 - Richiede la funzionalità **Esportazione dati (Excel)** e il permesso di esportare i dati. È solo un'esportazione: nulla la rilegge.
 
 **Vedi anche:** [Esportare lo spazio (XML)](#esportare-lo-spazio-xml)
@@ -8285,7 +8307,7 @@ Vuole che ogni fattura fornitore approvata conti nella dichiarazione IVA. DesKil
 
 Indica a DesKilo dove inviare le Sue fatture come file leggibili dalle macchine.
 
-<p><img src="images/user-money-einvoice-overview--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-overview--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8310,7 +8332,7 @@ Indica a DesKilo dove inviare le Sue fatture come file leggibili dalle macchine.
 
 L'indirizzo al quale la Sua piattaforma riceve le fatture.
 
-<p><img src="images/user-money-einvoice-endpoint--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-endpoint--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8331,7 +8353,7 @@ L'indirizzo al quale la Sua piattaforma riceve le fatture.
 
 Il segreto che dimostra alla piattaforma che il caricamento è Suo.
 
-<p><img src="images/user-money-einvoice-token--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-token--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8353,7 +8375,7 @@ Il segreto che dimostra alla piattaforma che il caricamento è Suo.
 
 Il nome dell'header che trasporta il token.
 
-<p><img src="images/user-money-einvoice-auth-header--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-auth-header--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8374,7 +8396,7 @@ Il nome dell'header che trasporta il token.
 
 Il nome del campo del modulo che trasporta il file della fattura.
 
-<p><img src="images/user-money-einvoice-file-field--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-file-field--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8395,7 +8417,7 @@ Il nome del campo del modulo che trasporta il file della fattura.
 
 Il Suo cliente può ricevere le fatture altrove che su una piattaforma governativa: il proprio punto di accesso Peppol, un portale o un servizio di caricamento concordato.
 
-<p><img src="images/user-money-einvoice-customer-delivery--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-customer-delivery--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8416,7 +8438,7 @@ Il Suo cliente può ricevere le fatture altrove che su una piattaforma governati
 
 Vuole fare una prova prima di inviare fatture reali.
 
-<p><img src="images/user-money-einvoice-uat--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-uat--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8438,7 +8460,7 @@ Vuole fare una prova prima di inviare fatture reali.
 
 Un secondo endpoint di prova, per lo sviluppo.
 
-<p><img src="images/user-money-einvoice-dev--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-dev--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8481,6 +8503,8 @@ Vuole consegnare una fattura emessa nella sua forma leggibile dalle macchine.
 
 Collega la Sua piattaforma francese una sola volta. Da quel momento le fatture elettroniche dei Suoi fornitori arrivano da sole in DesKilo.
 
+<p><img src="images/user-money-einvoice-receive--f.it.bf4131303.jpg" width="280"></p>
+
 **Passaggi**
 
 1. Apra [Piattaforma di fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/einvoice-config) e scelga **Piattaforma accreditata francese (PA)** in **Canale**.
@@ -8504,17 +8528,21 @@ Collega la Sua piattaforma francese una sola volta. Da quel momento le fatture e
 
 Trova le fatture elettroniche dei Suoi fornitori in un solo posto e decide su ognuna.
 
+<p><img src="images/user-money-einvoice-received--f.it.bf4131303.jpg" width="280"></p>
+
 **Passaggi**
 
 1. Apra **Fatture elettroniche ricevute** da [Contabilità e IVA](https://fdittgen-png.github.io/deskilo/#/money/accounting), o tocchi la riga sulle fatture elettroniche dei fornitori in **Cosa la aspetta**. Se si occupa anche delle connessioni, la pagina si chiama **Piattaforma di fatturazione elettronica** e le fatture stanno sotto le impostazioni.
 2. Guardi sotto **Fatture dei fornitori**. Ciò che la Sua piattaforma ha consegnato viene letto all'apertura della pagina e sta lì come **Da decidere**. Con questo nulla viene approvato o pagato.
-3. Tocchi **Abbina a una spesa** se la spesa è già stata presentata, oppure **Respingi** e indichi un motivo.
-4. Guardi anche sotto **Arrivate dalla sua piattaforma**: ciò che sta lì non è ancora tra le Sue fatture, e dice perché. Tocchi **Salva il file** per guardarlo, e **Archivia comunque** se la fattura è davvero per Lei.
+3. Per aggiungere una fattura che ha ricevuto Lei, tocchi **Aggiungi una fattura fornitore (XML o PDF)** o trascini il file sulla pagina. DesKilo legge subito un file XML; in un PDF cerca i dati di fattura che contiene. Poi dice se la fattura è nella Sua casella, se c'era già o se è stata messa da parte.
+4. Tocchi **Abbina a una spesa** se la spesa è già stata presentata, oppure **Respingi** e indichi un motivo.
+5. Guardi anche sotto **Arrivate, non nella sua casella**: ciò che sta lì non è ancora tra le Sue fatture, e dice perché. Tocchi **Salva il file** per guardarlo, e **Archivia comunque** se la fattura è davvero per Lei.
 
 **Da sapere**
 
 - Una fattura indirizzata a un'altra azienda viene messa da parte, come una già presente: lo stesso fornitore, lo stesso numero. Aspetta lì finché una persona non decide.
 - Un file che non si può leggere resta lì con il suo motivo: un PDF senza dati di fattura, un file danneggiato, totali che non tornano. Salvi il file e inserisca la fattura a mano.
+- Un PDF può occupare al massimo 10 MB. Se aggiunge di nuovo lo stesso PDF, non viene salvato due volte.
 - Il Suo fornitore non viene a sapere da DesKilo che ha respinto una fattura. La rifiuti anche sulla Sua piattaforma.
 - Chi vede le finanze può leggere questa pagina senza occuparsi delle connessioni. Per archiviare, abbinare e respingere serve anche il permesso **Approvare le spese**: ciò che è arrivato aspetta finché qualcuno con entrambi non apre la pagina.
 

@@ -6,12 +6,15 @@
 // designer one tap away. The preview is a sample invoice rendered through
 // the report engine with the workspace's own design and letterhead (or the
 // look being tried), marked as a sample and never numbered.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -94,6 +97,7 @@ class _DocumentsPageState extends ConsumerState<_DocumentsPage> {
     if (!mounted) return;
     final l10n = context.l10n;
     _busy.value = true;
+    final saves = SavedTables(ref, const ['workspaces']);
     final ok = await runGuarded(
       context,
       domain: 'money',
@@ -103,7 +107,7 @@ class _DocumentsPageState extends ConsumerState<_DocumentsPage> {
           .read(saveInvoiceLookProvider)
           .apply(widget.workspaceId, look.bands),
     );
-    ref.invalidate(invoicePdfTemplateProvider);
+    unawaited(saves.refresh());
     if (!mounted) return;
     _busy.value = false;
     if (!ok) return;

@@ -1,0 +1,14 @@
+{
+  "@@locale": "de",
+  "eInvoiceUploadFileTypes": "E-Rechnung (XML oder PDF)",
+  "eInvoiceUploadReading": "Das PDF wird gelesen…",
+  "eInvoiceUploadToDecide": "Die Rechnung ist in Ihrem Eingang: zu entscheiden.",
+  "eInvoiceUploadNotAPdf": "Diese Datei ist kein PDF. Es wurde nichts hinzugefügt.",
+  "eInvoiceUploadTooLarge": "Dieses PDF ist größer als {megabytes} MB. Es wurde nichts hinzugefügt.",
+  "eInvoiceUploadNotProcessed": "Das Lesen dieses PDFs hat zu lange gedauert. Es wurde nichts hinzugefügt, und Sie können es noch einmal senden.",
+  "eInvoiceUploadSendAgain": "Noch einmal senden",
+  "eInvoiceUploadNotAllowed": "Sie dürfen hier keine Lieferantenrechnungen hinzufügen. Das kann, wer Ausgaben genehmigt und die Finanzen sieht.",
+  "eInvoiceUploadFeatureOff": "E-Rechnungen sind hier ausgeschaltet. Es wurde nichts hinzugefügt.",
+  "eInvoiceUploadFailed": "Das PDF konnte nicht hinzugefügt werden. Versuchen Sie es noch einmal.",
+  "eInvoiceUploadNotYet": "Ein PDF kann hier noch nicht hinzugefügt werden. Es wurde nichts hinzugefügt; eine XML-Datei geht."
+}

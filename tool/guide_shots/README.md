@@ -22,6 +22,8 @@ dart run tool/build_user_guide.dart && dart run tool/build_help.dart && dart run
 - Steps: `hash`, `click` (text, `@arbKey`, `@arbKey|name=value`, where a value may be another `@arbKey`, or a list of alternatives; `via` for a tab behind the
   overflow button), `at`, `viewport` (`[width, height]`), `type`, `fill`, `scroll`, `press`, `css`, `eval`, `wait`. A `url` shot photographs a static
   page of the build (the setup wizard) without entering the demo.
+- A shot starts in the coworking space of the Demo. One that needs another business names it: `link` is the query of an
+  address into the Demo, such as `space=practice&persona=owner&to=/setup`.
 - A tip is clicked away by its own button, the smallest control that says it: at the desk the first control that
   holds the words is the whole frame, and a click in its middle once left the business for Me (#4836).
 - On a failure the runner leaves a screenshot of the screen it was stuck on in `$TMPDIR/guide-shots-fail-*.png`.

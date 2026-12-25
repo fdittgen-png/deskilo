@@ -153,7 +153,7 @@ void main() {
                 schemaVersion: requiredSchemaVersion,
                 createdAt: captured,
                 sheets: const [],
-                files: exported,
+                files: ExportedFiles(stored: exported),
               ),
             );
           } else {
