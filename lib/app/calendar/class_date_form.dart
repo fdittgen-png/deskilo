@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/l10n/context_l10n.dart';
+import '../../core/l10n/lexicon.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/state/keeps_shown_people.dart';
 import '../../core/state/settled_value.dart';
@@ -17,6 +18,7 @@ import '../../core/ui/async_read_body.dart';
 import '../../core/ui/form_choice_controls.dart';
 import '../../core/ui/form_kit.dart';
 import '../../core/ui/open_modal.dart';
+import '../../features/money/providers/activity_words_provider.dart';
 import '../../features/sessions/domain/class_in_hand.dart';
 import '../../features/sessions/domain/class_plan.dart' show samePlan;
 import '../../features/sessions/domain/session_change_set.dart';
@@ -261,16 +263,22 @@ class _DateLeaders extends ConsumerWidget {
       data: (_) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ..._leaders(context),
+          ..._leaders(context, ref.watch(serviceActivityWordsProvider(workspaceId)).of(hand.session.serviceId)),
           if (draft.knowsOwn) ...[const FormGap(), ..._places(context)],
         ],
       ),
     );
   }
 
-  /// The list of those who lead it, or one teacher where one alone gives a class.
-  List<Widget> _leaders(BuildContext context) {
+  /// The list of those who lead it, or one teacher where one alone gives a class, in the words of its [activity].
+  List<Widget> _leaders(BuildContext context, ActivityWords? activity) {
     final l10n = context.l10n, session = draft.hand.session;
+    final teacher = lexiconText(
+      context,
+      key: 'sessionTimetablePractitioner',
+      fallback: l10n.sessionTimetablePractitioner,
+      activity: activity,
+    );
     return [
       if (draft.severalLead)
         SessionLeadersField(
@@ -278,13 +286,14 @@ class _DateLeaders extends ConsumerWidget {
           leaders: draft.leaders,
           practitioners: practitioners,
           serviceId: session.serviceId,
+          teacherWord: activity == null ? null : teacher,
           max: draft.maxLeaders,
           fieldKey: classDateLeaders,
           keyPrefix: 'planner-session',
           onChanged: (next) => change(() => draft.name(next)),
         )
       else ...[
-        Text(l10n.sessionTimetablePractitioner, style: Theme.of(context).textTheme.titleSmall),
+        Text(teacher, key: const ValueKey('planner-session-practitioner-title'), style: Theme.of(context).textTheme.titleSmall),
         AppChoiceChips<String>(
           key: const ValueKey('planner-session-practitioners'),
           choices: [

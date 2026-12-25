@@ -2297,6 +2297,10 @@
       }
     }
   },
+  "appointmentReassignMissingActivity": "Choose who gives it.",
+  "@appointmentReassignMissingActivity": {
+    "description": "Nobody chosen yet, same case"
+  },
   "appointmentReassignNoRoom": "No room is free at {time}",
   "@appointmentReassignNoRoom": {
     "description": "the desk's reassignment refused: no room is free at the appointment's time; time its start",
@@ -2337,6 +2341,21 @@
   "appointmentReassignNote": "{service} on {day} at {time} goes to another practitioner, at the same time. The client keeps their booking.",
   "@appointmentReassignNote": {
     "description": "the desk's reassignment form: what it does; service is the service's name, day the appointment's day, time its start",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignNoteActivity": "{service} on {day} at {time} goes to somebody else, at the same time. The booking stays.",
+  "@appointmentReassignNoteActivity": {
+    "description": "Handing an appointment to somebody else, same case",
     "placeholders": {
       "service": {
         "type": "String"
@@ -68328,6 +68347,27 @@
   "@sessionJoinModeSession": {
     "description": "label of a session's own way to join"
   },
+  "sessionLeaderNotNamed": "{role}: name not given",
+  "@sessionLeaderNotNamed": {
+    "description": "In place of a name nobody agreed to show, after the activity's word for who leads",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeaderSaid": "{role}: {names}",
+  "@sessionLeaderSaid": {
+    "description": "Who leads a class, after the word of its activity for them: Tutor: Ana",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "sessionLeadersAsOrganiser": "{name} as organiser",
   "@sessionLeadersAsOrganiser": {
     "description": "Choice to add somebody who does not give this class: they join as an organiser.",
@@ -70322,6 +70362,18 @@
       }
     }
   },
+  "sessionSubstituteLeadActivity": "Those who plan sessions receive your request for {service} on {when} and decide on it. Until a planner changes it, the session stays with you.",
+  "@sessionSubstituteLeadActivity": {
+    "description": "Substitute request, where the activity has its own word for who leads",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "sessionSubstituteLost": "The answer did not arrive. Sending it again is safe: the request is sent only once.",
   "@sessionSubstituteLost": {
     "description": "#5255 the substitute request's answer was lost; sending again uses the same request"
@@ -70341,6 +70393,10 @@
   "sessionSubstituteSent": "Your request for a substitute was sent. You remain the practitioner of this session until a planner changes it.",
   "@sessionSubstituteSent": {
     "description": "#5255 after the substitute request was sent"
+  },
+  "sessionSubstituteSentActivity": "Your request for a substitute was sent. The session stays with you until a planner changes it.",
+  "@sessionSubstituteSentActivity": {
+    "description": "Said once the substitute request was sent, same case"
   },
   "sessionTeacherAccount": "Account",
   "@sessionTeacherAccount": {

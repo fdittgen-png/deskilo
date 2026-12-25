@@ -1702,6 +1702,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get appointmentReassignMissingActivity =>
+      'Wählen Sie, wer den Termin übernimmt.';
+
+  @override
   String appointmentReassignNoRoom(String time) {
     return 'Um $time ist kein Raum frei';
   }
@@ -1723,6 +1727,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String appointmentReassignNote(String service, String day, String time) {
     return '$service am $day um $time geht an einen anderen Behandler, zur selben Zeit. Der Kunde behält seine Buchung.';
+  }
+
+  @override
+  String appointmentReassignNoteActivity(
+    String service,
+    String day,
+    String time,
+  ) {
+    return '$service am $day um $time geht an jemand anderen, zur gleichen Zeit. Die Buchung bleibt bestehen.';
   }
 
   @override
@@ -52372,6 +52385,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionJoinModeSession => 'Art der Teilnahme an dieser Einheit';
 
   @override
+  String sessionLeaderNotNamed(String role) {
+    return '$role: Name nicht angegeben';
+  }
+
+  @override
+  String sessionLeaderSaid(String role, String names) {
+    return '$role: $names';
+  }
+
+  @override
   String sessionLeadersAsOrganiser(String name) {
     return '$name für die Organisation';
   }
@@ -53823,6 +53846,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String sessionSubstituteLeadActivity(String service, String when) {
+    return 'Wer die Termine plant, erhält Ihre Anfrage für $service am $when und entscheidet darüber. Bis die Planung geändert wird, bleibt der Termin bei Ihnen.';
+  }
+
+  @override
   String get sessionSubstituteLost =>
       'Die Antwort ist nicht angekommen. Erneut senden ist sicher: die Anfrage wird nur einmal gesendet.';
 
@@ -53839,6 +53867,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get sessionSubstituteSent =>
       'Ihre Anfrage nach einer Vertretung wurde gesendet. Sie bleiben die leitende Person dieser Einheit, bis die Planung dies ändert.';
+
+  @override
+  String get sessionSubstituteSentActivity =>
+      'Ihre Anfrage für eine Vertretung wurde gesendet. Der Termin bleibt bei Ihnen, bis die Planung geändert wird.';
 
   @override
   String get sessionTeacherAccount => 'Konto';

@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:schedule_board/schedule_board.dart';
 
 import '../../../core/i18n/app_format.dart';
+import '../../../core/l10n/lexicon.dart';
 import '../../../core/ui/board/board_preferences.dart';
 import '../domain/class_offer.dart';
 import '../providers/class_offer_providers.dart' show ClassOffers;
@@ -39,6 +40,10 @@ abstract interface class ClassDesk {
 
   /// The time on the clock of the business of [offer] where the reader's own shows another; null where they agree.
   String? otherClockOf(BuildContext context, WidgetRef ref, ClassOffer offer);
+
+  /// The activity the class of [offer] belongs to, for the words said of it; null for none, and where the desk's reader
+  /// is told of none.
+  ActivityWords? activityOf(WidgetRef ref, ClassOffer offer);
 
   /// Said in place of a board while there is no class to come.
   String nothing(BuildContext context, WidgetRef ref);

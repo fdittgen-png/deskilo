@@ -2821,6 +2821,12 @@ abstract class AppLocalizations {
   /// **'Keep {room}'**
   String appointmentReassignKeepRoom(String room);
 
+  /// Nobody chosen yet, same case
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who gives it.'**
+  String get appointmentReassignMissingActivity;
+
   /// the desk's reassignment refused: no room is free at the appointment's time; time its start
   ///
   /// In en, this message translates to:
@@ -2850,6 +2856,16 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{service} on {day} at {time} goes to another practitioner, at the same time. The client keeps their booking.'**
   String appointmentReassignNote(String service, String day, String time);
+
+  /// Handing an appointment to somebody else, same case
+  ///
+  /// In en, this message translates to:
+  /// **'{service} on {day} at {time} goes to somebody else, at the same time. The booking stays.'**
+  String appointmentReassignNoteActivity(
+    String service,
+    String day,
+    String time,
+  );
 
   /// the desk's reassignment form: no practitioner chosen yet
   ///
@@ -79894,6 +79910,18 @@ abstract class AppLocalizations {
   /// **'Way to join this class'**
   String get sessionJoinModeSession;
 
+  /// In place of a name nobody agreed to show, after the activity's word for who leads
+  ///
+  /// In en, this message translates to:
+  /// **'{role}: name not given'**
+  String sessionLeaderNotNamed(String role);
+
+  /// Who leads a class, after the word of its activity for them: Tutor: Ana
+  ///
+  /// In en, this message translates to:
+  /// **'{role}: {names}'**
+  String sessionLeaderSaid(String role, String names);
+
   /// Choice to add somebody who does not give this class: they join as an organiser.
   ///
   /// In en, this message translates to:
@@ -81980,6 +82008,12 @@ abstract class AppLocalizations {
   /// **'Those who plan sessions receive your request for {service} on {when} and decide on it. You remain its practitioner until they change it.'**
   String sessionSubstituteLead(String service, String when);
 
+  /// Substitute request, where the activity has its own word for who leads
+  ///
+  /// In en, this message translates to:
+  /// **'Those who plan sessions receive your request for {service} on {when} and decide on it. Until a planner changes it, the session stays with you.'**
+  String sessionSubstituteLeadActivity(String service, String when);
+
   /// #5255 the substitute request's answer was lost; sending again uses the same request
   ///
   /// In en, this message translates to:
@@ -82009,6 +82043,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your request for a substitute was sent. You remain the practitioner of this session until a planner changes it.'**
   String get sessionSubstituteSent;
+
+  /// Said once the substitute request was sent, same case
+  ///
+  /// In en, this message translates to:
+  /// **'Your request for a substitute was sent. The session stays with you until a planner changes it.'**
+  String get sessionSubstituteSentActivity;
 
   /// label: the member account a practitioner is linked to
   ///

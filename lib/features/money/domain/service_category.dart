@@ -46,6 +46,9 @@ class ServiceCategory {
   /// What makes it an activity: its kind, words, booking rules, rooms and teachers.
   final ServiceActivity activity;
 
+  /// Whether it is an activity: it names a kind, or has words of its own.
+  bool get isActivity => activity.variant != null || activity.words.values.any((words) => words.isNotEmpty);
+
   /// The same category with what is given changed.
   ServiceCategory copyWith({String? label, int? sortOrder, bool? retired, ServiceActivity? activity}) => ServiceCategory(
     id: id,

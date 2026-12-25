@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/i18n/app_format.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/l10n/lexicon.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/class_offer.dart';
 import '../domain/session_booking.dart';
@@ -20,9 +21,10 @@ String sessionWhenText(AppFormat format, BookableSession session, {DateShape day
     '${format.dates(day).format(format.wall(session.startsAt))}, '
     '${format.time(session.startsAt)}–${format.time(session.endsAt)}';
 
-/// Who leads the class of [offer], or that nobody of them agreed to be named.
-String classLeadersText(AppLocalizations l10n, ClassOffer offer) =>
-    offer.leaders.isEmpty ? l10n.sessionBookingTeacherNotNamed : leaderNamesJoined(l10n, offer.leaders);
+/// Who leads the class of [offer], or that nobody of them agreed to be named; in the words of its [activity], if any.
+String classLeadersText(AppLocalizations l10n, ClassOffer offer, {ActivityWords? activity}) =>
+    activityLeaderText(l10n, activity, offer.leaders) ??
+    (offer.leaders.isEmpty ? l10n.sessionBookingTeacherNotNamed : leaderNamesJoined(l10n, offer.leaders));
 
 /// The class of [offer] in words a screen reader says with each act: its name, day, time, room and who leads it.
 String classSpokenName(AppLocalizations l10n, AppFormat format, ClassOffer offer) => [

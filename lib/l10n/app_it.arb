@@ -820,6 +820,7 @@
       }
     }
   },
+  "appointmentReassignMissingActivity": "Scelga chi se ne occupa.",
   "appointmentReassignNoRoom": "Nessuna sala è libera alle {time}",
   "@appointmentReassignNoRoom": {
     "description": "the desk's reassignment refused: no room is free at the appointment's time; time its start",
@@ -872,6 +873,7 @@
       }
     }
   },
+  "appointmentReassignNoteActivity": "{service} del {day} alle {time} passa a un’altra persona, alla stessa ora. La prenotazione resta.",
   "appointmentReassignPractitionerMissing": "Scelga il professionista.",
   "@appointmentReassignPractitionerMissing": {
     "description": "the desk's reassignment form: no practitioner chosen yet"
@@ -27895,6 +27897,8 @@
   "sessionJoinModeFollows": "Come lo imposta il suo servizio ({mode})",
   "sessionJoinModeSaved": "Modo di partecipare: {mode}",
   "sessionJoinModeSession": "Modo di partecipare a questa sessione",
+  "sessionLeaderNotNamed": "{role}: nome non indicato",
+  "sessionLeaderSaid": "{role}: {names}",
   "sessionLeadersAsOrganiser": "{name} come organizzatore",
   "sessionLeadersAsTimetable": "Usa gli insegnanti e gli organizzatori dell’orario",
   "sessionLeadersLast": "{before} e {last}",
@@ -28611,11 +28615,13 @@
   },
   "sessionSubstituteAsk": "Chiedere un sostituto",
   "sessionSubstituteLead": "Le persone che pianificano le sessioni ricevono la Sua richiesta per {service} il {when} e decidono. Lei ne resta l'insegnante finché non lo cambiano.",
+  "sessionSubstituteLeadActivity": "Chi pianifica le sessioni riceve la Sua richiesta per {service} del {when} e decide. Finché la pianificazione non cambia, la sessione resta a Lei.",
   "sessionSubstituteLost": "La risposta non è arrivata. Reinviare è sicuro: la richiesta viene inviata una sola volta.",
   "sessionSubstituteNote": "Nota per la pianificazione",
   "sessionSubstituteNoteHelper": "Facoltativo: ciò che le persone che pianificano le sessioni devono sapere.",
   "sessionSubstituteSend": "Inviare la richiesta",
   "sessionSubstituteSent": "La Sua richiesta di un sostituto è stata inviata. Lei resta l'insegnante di questa sessione finché la pianificazione non lo cambia.",
+  "sessionSubstituteSentActivity": "La Sua richiesta di sostituzione è stata inviata. La sessione resta a Lei finché la pianificazione non cambia.",
   "sessionTeacherAccount": "Account del membro",
   "sessionTeacherAccountChange": "Cambia",
   "sessionTeacherAccountChoose": "Scegli un membro",

@@ -1699,6 +1699,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get appointmentReassignMissingActivity => 'Scelga chi se ne occupa.';
+
+  @override
   String appointmentReassignNoRoom(String time) {
     return 'Nessuna sala è libera alle $time';
   }
@@ -1719,6 +1722,15 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String appointmentReassignNote(String service, String day, String time) {
     return '$service del $day alle $time passa a un altro professionista, alla stessa ora. Il cliente mantiene la sua prenotazione.';
+  }
+
+  @override
+  String appointmentReassignNoteActivity(
+    String service,
+    String day,
+    String time,
+  ) {
+    return '$service del $day alle $time passa a un’altra persona, alla stessa ora. La prenotazione resta.';
   }
 
   @override
@@ -52285,6 +52297,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionJoinModeSession => 'Modo di partecipare a questa sessione';
 
   @override
+  String sessionLeaderNotNamed(String role) {
+    return '$role: nome non indicato';
+  }
+
+  @override
+  String sessionLeaderSaid(String role, String names) {
+    return '$role: $names';
+  }
+
+  @override
   String sessionLeadersAsOrganiser(String name) {
     return '$name come organizzatore';
   }
@@ -53737,6 +53759,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String sessionSubstituteLeadActivity(String service, String when) {
+    return 'Chi pianifica le sessioni riceve la Sua richiesta per $service del $when e decide. Finché la pianificazione non cambia, la sessione resta a Lei.';
+  }
+
+  @override
   String get sessionSubstituteLost =>
       'La risposta non è arrivata. Reinviare è sicuro: la richiesta viene inviata una sola volta.';
 
@@ -53753,6 +53780,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get sessionSubstituteSent =>
       'La Sua richiesta di un sostituto è stata inviata. Lei resta l\'insegnante di questa sessione finché la pianificazione non lo cambia.';
+
+  @override
+  String get sessionSubstituteSentActivity =>
+      'La Sua richiesta di sostituzione è stata inviata. La sessione resta a Lei finché la pianificazione non cambia.';
 
   @override
   String get sessionTeacherAccount => 'Account del membro';

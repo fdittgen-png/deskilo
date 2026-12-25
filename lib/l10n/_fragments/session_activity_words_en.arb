@@ -1,0 +1,59 @@
+{
+  "@@locale": "en",
+  "sessionLeaderSaid": "{role}: {names}",
+  "@sessionLeaderSaid": {
+    "description": "Who leads a class, after the word of its activity for them: Tutor: Ana",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeaderNotNamed": "{role}: name not given",
+  "@sessionLeaderNotNamed": {
+    "description": "In place of a name nobody agreed to show, after the activity's word for who leads",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubstituteLeadActivity": "Those who plan sessions receive your request for {service} on {when} and decide on it. Until a planner changes it, the session stays with you.",
+  "@sessionSubstituteLeadActivity": {
+    "description": "Substitute request, where the activity has its own word for who leads",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubstituteSentActivity": "Your request for a substitute was sent. The session stays with you until a planner changes it.",
+  "@sessionSubstituteSentActivity": {
+    "description": "Said once the substitute request was sent, same case"
+  },
+  "appointmentReassignNoteActivity": "{service} on {day} at {time} goes to somebody else, at the same time. The booking stays.",
+  "@appointmentReassignNoteActivity": {
+    "description": "Handing an appointment to somebody else, same case",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignMissingActivity": "Choose who gives it.",
+  "@appointmentReassignMissingActivity": {
+    "description": "Nobody chosen yet, same case"
+  }
+}

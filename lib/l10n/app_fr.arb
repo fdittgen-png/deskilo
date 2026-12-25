@@ -820,6 +820,7 @@
       }
     }
   },
+  "appointmentReassignMissingActivity": "Choisissez qui s’en charge.",
   "appointmentReassignNoRoom": "Aucune salle n’est libre à {time}",
   "@appointmentReassignNoRoom": {
     "description": "the desk's reassignment refused: no room is free at the appointment's time; time its start",
@@ -872,6 +873,7 @@
       }
     }
   },
+  "appointmentReassignNoteActivity": "{service} le {day} à {time} passe à quelqu’un d’autre, à la même heure. La réservation est conservée.",
   "appointmentReassignPractitionerMissing": "Choisissez le praticien.",
   "@appointmentReassignPractitionerMissing": {
     "description": "the desk's reassignment form: no practitioner chosen yet"
@@ -27895,6 +27897,8 @@
   "sessionJoinModeFollows": "Comme le prévoit sa prestation ({mode})",
   "sessionJoinModeSaved": "Manière de participer : {mode}",
   "sessionJoinModeSession": "Manière de participer à cette séance",
+  "sessionLeaderNotNamed": "{role} : nom non communiqué",
+  "sessionLeaderSaid": "{role} : {names}",
   "sessionLeadersAsOrganiser": "{name} comme organisateur",
   "sessionLeadersAsTimetable": "Reprendre les enseignants et organisateurs du planning",
   "sessionLeadersLast": "{before} et {last}",
@@ -28611,11 +28615,13 @@
   },
   "sessionSubstituteAsk": "Demander un remplaçant",
   "sessionSubstituteLead": "Les personnes qui planifient les séances reçoivent votre demande pour {service} le {when} et en décident. Vous en restez l'intervenant jusqu'à ce qu'elles le changent.",
+  "sessionSubstituteLeadActivity": "Les personnes qui planifient les séances reçoivent votre demande pour {service} le {when} et en décident. Tant que le planning ne change pas, la séance reste la vôtre.",
   "sessionSubstituteLost": "La réponse n'est pas arrivée. Renvoyer est sans risque : la demande n'est envoyée qu'une fois.",
   "sessionSubstituteNote": "Note pour la planification",
   "sessionSubstituteNoteHelper": "Facultatif : ce que les personnes qui planifient les séances doivent savoir.",
   "sessionSubstituteSend": "Envoyer la demande",
   "sessionSubstituteSent": "Votre demande de remplaçant a été envoyée. Vous restez l'intervenant de cette séance jusqu'à ce que la planification le change.",
+  "sessionSubstituteSentActivity": "Votre demande de remplacement a été envoyée. La séance reste la vôtre tant que le planning ne change pas.",
   "sessionTeacherAccount": "Compte",
   "sessionTeacherAccountChange": "Modifier",
   "sessionTeacherAccountChoose": "Choisir un membre",

@@ -820,6 +820,7 @@
       }
     }
   },
+  "appointmentReassignMissingActivity": "Wählen Sie, wer den Termin übernimmt.",
   "appointmentReassignNoRoom": "Um {time} ist kein Raum frei",
   "@appointmentReassignNoRoom": {
     "description": "the desk's reassignment refused: no room is free at the appointment's time; time its start",
@@ -872,6 +873,7 @@
       }
     }
   },
+  "appointmentReassignNoteActivity": "{service} am {day} um {time} geht an jemand anderen, zur gleichen Zeit. Die Buchung bleibt bestehen.",
   "appointmentReassignPractitionerMissing": "Wählen Sie den Behandler.",
   "@appointmentReassignPractitionerMissing": {
     "description": "the desk's reassignment form: no practitioner chosen yet"
@@ -27895,6 +27897,8 @@
   "sessionJoinModeFollows": "Wie in der Leistung eingestellt ({mode})",
   "sessionJoinModeSaved": "Art der Teilnahme: {mode}",
   "sessionJoinModeSession": "Art der Teilnahme an dieser Einheit",
+  "sessionLeaderNotNamed": "{role}: Name nicht angegeben",
+  "sessionLeaderSaid": "{role}: {names}",
   "sessionLeadersAsOrganiser": "{name} für die Organisation",
   "sessionLeadersAsTimetable": "Lehrende und Organisierende des Stundenplans übernehmen",
   "sessionLeadersLast": "{before} und {last}",
@@ -28611,11 +28615,13 @@
   },
   "sessionSubstituteAsk": "Vertretung anfragen",
   "sessionSubstituteLead": "Die Personen, die die Einheiten planen, erhalten Ihre Anfrage für {service} am {when} und entscheiden darüber. Sie bleiben die leitende Person, bis die Planung dies ändert.",
+  "sessionSubstituteLeadActivity": "Wer die Termine plant, erhält Ihre Anfrage für {service} am {when} und entscheidet darüber. Bis die Planung geändert wird, bleibt der Termin bei Ihnen.",
   "sessionSubstituteLost": "Die Antwort ist nicht angekommen. Erneut senden ist sicher: die Anfrage wird nur einmal gesendet.",
   "sessionSubstituteNote": "Hinweis für die Planung",
   "sessionSubstituteNoteHelper": "Optional: was die Planung wissen sollte.",
   "sessionSubstituteSend": "Anfrage senden",
   "sessionSubstituteSent": "Ihre Anfrage nach einer Vertretung wurde gesendet. Sie bleiben die leitende Person dieser Einheit, bis die Planung dies ändert.",
+  "sessionSubstituteSentActivity": "Ihre Anfrage für eine Vertretung wurde gesendet. Der Termin bleibt bei Ihnen, bis die Planung geändert wird.",
   "sessionTeacherAccount": "Konto",
   "sessionTeacherAccountChange": "Ändern",
   "sessionTeacherAccountChoose": "Mitglied wählen",

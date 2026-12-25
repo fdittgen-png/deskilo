@@ -15,6 +15,7 @@ import 'package:schedule_board/schedule_board.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/l10n/lexicon.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/refusal_text.dart';
@@ -71,6 +72,10 @@ class DirectoryClassDesk implements ClassDesk {
   /// The class [id] as the server last answered it.
   ClassListing? _row(WidgetRef ref, String id) =>
       ref.read(directoryClassesProvider(booking)).classes?.where((row) => row.id == id).firstOrNull;
+
+  /// The directory tells nobody which activity a business keeps a service in.
+  @override
+  ActivityWords? activityOf(WidgetRef ref, ClassOffer offer) => null;
 
   @override
   void readAgain(WidgetRef ref) {

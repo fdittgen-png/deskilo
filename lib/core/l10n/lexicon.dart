@@ -171,8 +171,50 @@ abstract final class Lexicon {
   static String? term(String locale, String key) => _current[locale]?[key];
 }
 
+/// The words of the activity a service belongs to: a language school beside a
+/// yoga studio says tutor where the studio says teacher. Its [own] words come
+/// first, by language and key, then those of its [kind].
+class ActivityWords {
+  const ActivityWords({this.own = const {}, this.kind});
+
+  final Map<String, Map<String, String>> own;
+
+  /// The word the activity's kind has for a key; null for an activity without a
+  /// kind, or with one this app does not know.
+  final String? Function(AppLocalizations l10n, String key)? kind;
+}
+
+/// The word for [key] where no [BuildContext] is at hand, in the language of
+/// [l10n]: what [lexiconText] says there.
+String lexiconWord(
+  AppLocalizations l10n, {
+  required String key,
+  required String fallback,
+  ActivityWords? activity,
+}) => _resolved(l10n, l10n.localeName.split('_').first, key, activity) ?? fallback;
+
+/// The one order of the words, null where only the product's is left: the
+/// activity's own, its kind's, the business's own, the kind of business's.
+String? _resolved(
+  AppLocalizations l10n,
+  String language,
+  String key,
+  ActivityWords? activity,
+) {
+  final own = activity?.own[language]?[key];
+  // an empty word would leave a blank label, as in the business's own words
+  if (own != null && own.isNotEmpty) return own;
+  return activity?.kind?.call(l10n, key) ??
+      Lexicon.term(language, key) ??
+      Lexicon.kindWord(l10n, key);
+}
+
 /// The workspace's word for [key], or [fallback] — which is the
 /// product's own localized string.
+///
+/// Where one service is in view, [activity] is the activity it belongs to,
+/// whose words come before the business's; null for none, or while it is not
+/// known.
 ///
 /// Call sites read:
 ///
@@ -205,9 +247,9 @@ String lexiconText(
   BuildContext? context, {
   required String key,
   required String fallback,
+  ActivityWords? activity,
 }) {
   if (context == null) return fallback;
-  return Lexicon.term(Localizations.localeOf(context).languageCode, key) ??
-      Lexicon.kindWord(context.l10n, key) ??
-      fallback;
+  final language = Localizations.localeOf(context).languageCode;
+  return _resolved(context.l10n, language, key, activity) ?? fallback;
 }

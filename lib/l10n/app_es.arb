@@ -820,6 +820,7 @@
       }
     }
   },
+  "appointmentReassignMissingActivity": "Elija quién se encarga.",
   "appointmentReassignNoRoom": "No hay ninguna sala libre a las {time}",
   "@appointmentReassignNoRoom": {
     "description": "the desk's reassignment refused: no room is free at the appointment's time; time its start",
@@ -872,6 +873,7 @@
       }
     }
   },
+  "appointmentReassignNoteActivity": "{service} el {day} a las {time} pasa a otra persona, a la misma hora. La reserva se mantiene.",
   "appointmentReassignPractitionerMissing": "Elija el profesional.",
   "@appointmentReassignPractitionerMissing": {
     "description": "the desk's reassignment form: no practitioner chosen yet"
@@ -27895,6 +27897,8 @@
   "sessionJoinModeFollows": "Como lo fija su servicio ({mode})",
   "sessionJoinModeSaved": "Forma de participar: {mode}",
   "sessionJoinModeSession": "Forma de participar en esta sesión",
+  "sessionLeaderNotNamed": "{role}: nombre no indicado",
+  "sessionLeaderSaid": "{role}: {names}",
   "sessionLeadersAsOrganiser": "{name} como organizador",
   "sessionLeadersAsTimetable": "Usar los docentes y organizadores del horario",
   "sessionLeadersLast": "{before} y {last}",
@@ -28611,11 +28615,13 @@
   },
   "sessionSubstituteAsk": "Pedir un sustituto",
   "sessionSubstituteLead": "Las personas que planifican las sesiones reciben su solicitud para {service} el {when} y deciden sobre ella. Usted sigue siendo quien la imparte hasta que lo cambien.",
+  "sessionSubstituteLeadActivity": "Quienes planifican las sesiones reciben su solicitud para {service} el {when} y deciden. Mientras no cambie la planificación, la sesión sigue a su cargo.",
   "sessionSubstituteLost": "La respuesta no llegó. Volver a enviarla es seguro: la solicitud se envía una sola vez.",
   "sessionSubstituteNote": "Nota para la planificación",
   "sessionSubstituteNoteHelper": "Opcional: lo que deben saber las personas que planifican las sesiones.",
   "sessionSubstituteSend": "Enviar la solicitud",
   "sessionSubstituteSent": "Su solicitud de un sustituto se ha enviado. Usted sigue siendo quien imparte esta sesión hasta que la planificación lo cambie.",
+  "sessionSubstituteSentActivity": "Su solicitud de sustitución se ha enviado. La sesión sigue a su cargo mientras no cambie la planificación.",
   "sessionTeacherAccount": "Cuenta",
   "sessionTeacherAccountChange": "Cambiar",
   "sessionTeacherAccountChoose": "Elegir un miembro",

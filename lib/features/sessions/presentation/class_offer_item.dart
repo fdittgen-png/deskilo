@@ -7,6 +7,7 @@ import 'package:schedule_board/schedule_board.dart';
 
 import '../../../core/i18n/app_format.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/l10n/lexicon.dart';
 import '../../../core/ui/board/board_file.dart';
 import '../../../core/ui/board/board_filters.dart';
 import '../../../core/ui/board/board_preferences.dart';
@@ -19,12 +20,13 @@ import 'session_booking_act.dart';
 import 'session_leader_words.dart';
 
 /// What [offer] is on a board: who leads it and where, its course, for whom and how many places it has, and then the place
-/// the person has in it, or what it costs them.
+/// the person has in it, or what it costs them. Who leads it is said in the words of its [activity].
 BoardItem<ClassOffer> classOfferItem(
   AppLocalizations l10n,
   AppFormat format,
   ClassOffer offer, {
   CalendarColour colour = CalendarColour.what,
+  ActivityWords? activity,
 }) {
   final ClassOffer(:session, :business) = offer;
   final mine = sessionMineText(l10n, format, offer), waits = _waits(offer);
@@ -32,7 +34,7 @@ BoardItem<ClassOffer> classOfferItem(
   return _entry(
     offer,
     detail: [
-      said([classLeadersText(l10n, offer), session.roomName, business?.name]),
+      said([classLeadersText(l10n, offer, activity: activity), session.roomName, business?.name]),
       said([
         offer.course?.title,
         session.level,
