@@ -45,14 +45,15 @@ const _seatKpiId = 'capacity.seat_utilisation';
 /// Whether [metricId] is one of the five figures of the classes held, which one answer holds together.
 bool biIsHeldFigure(String metricId) => heldKpiIds.contains(metricId);
 
+/// Whether [metricId] is of the classes, one of the five figures or of the three amounts: they take the same filters.
+bool _ofClasses(String metricId) => biIsHeldFigure(metricId) || isSessionSalesKpi(metricId);
+
 /// Why [visual] is not asked in [period], or the scope its figure is asked in: a [BiLeftOutReason] or a [_FigureScope].
 Object biExportScopeOf(BiReportDefinition report, BiReportPage page, BiReportVisual visual, BiPeriod period) {
   final metricId = visual.metricId!;
   // Which figures an export answers is the server's to say (per figure);
   // a metric this client does not know cannot even be typed.
   if (kpiDefinitionOf(metricId) == null) return BiLeftOutReason.notExportable;
-  // the export does not ask the amounts of the classes yet: they are named as left out
-  if (isSessionSalesKpi(metricId)) return BiLeftOutReason.notExportable;
   if (!period.grain.wholeMonths && !_answers(metricId, period.grain)) return BiLeftOutReason.notInWeeks;
   if (visual.dimension != null) return BiLeftOutReason.grouped;
   final scope = report.scopeOf(page, visual);
@@ -72,7 +73,7 @@ bool _answers(String metricId, BiGrain grain) => biModules.any((m) => m.id == me
 /// dimension the figure has. The same filter on the report and on the visual is one.
 _FigureScope? _oneFilter(String metricId, List<BiReportFilter> filters) {
   if (filters.isEmpty) return (filter: null);
-  if (biIsHeldFigure(metricId)) {
+  if (_ofClasses(metricId)) {
     final held = biClassScopeOf(filters);
     return held.refused || held.unapplied.isNotEmpty ? null : (filter: held.filter);
   }
@@ -98,6 +99,16 @@ BiBatchRequest biExportRequest(String key, String metricId, BiPeriod p, BiReport
       query: biClassQuery(biFigureFilterOf(filter)),
     );
   }
+  if (isSessionSalesKpi(metricId)) {
+    final w = window(p);
+    return BiBatchRequest.sessionSales(
+      key: key,
+      metricId: metricId,
+      from: w.from,
+      to: w.to,
+      query: biClassQuery(biFigureFilterOf(filter)),
+    );
+  }
   final months = biPeriodMonths(p);
   return BiBatchRequest.finance(key: key, metricId: metricId, fromMonth: months.from, toMonth: months.to);
 }
@@ -113,7 +124,7 @@ BiBatchRequest biExportRequest(String key, String metricId, BiPeriod p, BiReport
 /// other figure is the server's alone to refuse.
 bool biMayExport(Iterable<({String metricId, BiReportFilter? filter})> asked, Set<WorkspacePermission> mine) =>
     mine.contains(WorkspacePermission.exportData) &&
-    asked.where((a) => biIsHeldFigure(a.metricId)).every(
+    asked.where((a) => _ofClasses(a.metricId)).every(
       (a) =>
           biModules.any((m) => m.id == a.metricId && mine.containsAll(m.permissions)) &&
           (a.filter?.dimension != biTeacherDimension || mine.contains(WorkspacePermission.viewPersonalData)),

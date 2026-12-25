@@ -70,14 +70,14 @@ class BiBatchRequest {
        fromMonth = null,
        toMonth = null;
 
-  /// The three amounts of the classes in `[from, to)`, in one answer per currency.
+  /// The three amounts of the classes in `[from, to)`, in one answer per currency, asked under any one of them.
   const BiBatchRequest.sessionSales({
     required this.key,
     required DateTime this.from,
     required DateTime this.to,
+    this.metricId = sessionsValueKpiId,
     SessionKpiQuery query = const SessionKpiQuery(),
-  }) : metricId = sessionsValueKpiId,
-       sessions = query,
+  }) : sessions = query,
        figure = null,
        levelId = null,
        fromMonth = null,

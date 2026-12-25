@@ -96,6 +96,7 @@ class BiPrintFormats {
     required this.coverage,
     required this.filter,
     required this.none,
+    required this.beside,
   });
 
   /// A figure's value in its unit (a share as a percentage, an amount in
@@ -113,6 +114,10 @@ class BiPrintFormats {
 
   /// What stands beside a figure of the classes that has no number.
   final String Function(BiSnapshotFigure figure) none;
+
+  /// What of an invoiced amount is not used yet and what is for memberships,
+  /// in its currency; empty for every other figure.
+  final List<String> Function(BiSnapshotFigure figure) beside;
 }
 
 class BiPrintLine {
@@ -314,7 +319,7 @@ List<BiPrintBlock> _blocks(
   return [
     for (final visual in biVisualsInOrder(page.visuals))
       if (byId[visual.id] case final v?)
-        _visualBlock(v, w)
+        ..._visualBlocks(v, w)
       else if (left[visual.id] != null)
         BiPrintFigure(
           title: f.metricTitle(visual.metricId ?? visual.id),
@@ -326,24 +331,28 @@ List<BiPrintBlock> _blocks(
   ];
 }
 
-BiPrintBlock _visualBlock(BiSnapshotVisual v, BiPrintStrings w) {
+/// What is printed of [v]: a card for its figure and for each further currency
+/// of it, or one table.
+List<BiPrintBlock> _visualBlocks(BiSnapshotVisual v, BiPrintStrings w) {
   final f = w.formats;
   final title = [
     f.metricTitle(v.item.visual.metricId!),
     ?biScopeInWords(v, w),
   ].join(' · ');
   if (v.item.visual.type == BiVisualType.kpi) {
-    final figure = v.figures.single;
-    return BiPrintFigure(
-      title: title,
-      value: _value(figure, w),
-      note: [
-        f.periodName(figure.period),
-        _status(figure, w),
-      ].where((x) => x.isNotEmpty).join(' · '),
-    );
+    return [
+      for (final figure in v.figures)
+        BiPrintFigure(
+          title: title,
+          value: _value(figure, w),
+          note: [
+            f.periodName(figure.period),
+            _status(figure, w),
+          ].where((x) => x.isNotEmpty).join(' · '),
+        ),
+    ];
   }
-  return BiPrintTable(
+  return [BiPrintTable(
     title: title,
     headings: w.columns,
     rows: [
@@ -355,7 +364,7 @@ BiPrintBlock _visualBlock(BiSnapshotVisual v, BiPrintStrings w) {
           _status(figure, w),
         ],
     ],
-  );
+  )];
 }
 
 String _value(BiSnapshotFigure figure, BiPrintStrings w) => figure.none
@@ -374,7 +383,12 @@ String _basis(BiSnapshotFigure figure, BiPrintStrings w) {
   return '${w.formats.number(figure.measure.numerator)} / ${w.formats.number(d)}';
 }
 
-String _status(BiSnapshotFigure figure, BiPrintStrings w) => switch (figure) {
+/// What qualifies [figure], and what stands beside its amount.
+String _status(BiSnapshotFigure figure, BiPrintStrings w) =>
+    [_mark(figure, w), ...w.formats.beside(figure)].where((x) => x.isNotEmpty).join(' · ');
+
+/// The word for a figure that failed, is missing, unknown or not whole.
+String _mark(BiSnapshotFigure figure, BiPrintStrings w) => switch (figure) {
   BiSnapshotFigure(failure: _?) => w.failedMark,
   BiSnapshotFigure(none: true) => w.formats.none(figure),
   BiSnapshotFigure(value: null) => w.unknown,

@@ -52,6 +52,8 @@ const biExportColumns = [
   'period_name',
   'scope',
   'note',
+  'not_used',
+  'not_allocated',
 ];
 
 /// One row per figure, in the report's order; [metricTitle] names a metric
@@ -85,13 +87,17 @@ List<List<Object?>> _rows(
         (f.measure.quality.map((q) => q.name).toList()..sort()).join(' '),
         _status(f),
         ..._inWords(v, f, words),
+        f.beside?.notUsed,
+        f.beside?.notAllocated,
       ],
 ];
 
-/// The period, the scope and what stands for a missing number, in [words]; empty cells without them.
-List<String?> _inWords(BiSnapshotVisual v, BiSnapshotFigure f, BiPrintStrings? words) => words == null
-    ? const [null, null, null]
-    : [words.formats.periodName(f.period), biScopeInWords(v, words), if (f.none) words.formats.none(f) else null];
+/// The period, the scope and what stands for a missing number or beside an amount, in [words]; empty cells without them.
+List<String?> _inWords(BiSnapshotVisual v, BiSnapshotFigure f, BiPrintStrings? words) {
+  if (words == null) return const [null, null, null];
+  final notes = f.none ? [words.formats.none(f)] : words.formats.beside(f);
+  return [words.formats.periodName(f.period), biScopeInWords(v, words), if (notes.isEmpty) null else notes.join(' · ')];
+}
 
 /// The first and the last month of [p], or the first and the last day of a week; both inclusive.
 ({String from, String to}) _bounds(BiPeriod p) {

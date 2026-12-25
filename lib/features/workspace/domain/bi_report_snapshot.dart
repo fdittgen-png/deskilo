@@ -22,12 +22,13 @@ import 'bi_export_question.dart';
 import 'bi_query.dart';
 import 'bi_report_definition.dart';
 import 'bi_report_edit.dart';
-import 'bi_result.dart';
+import 'bi_snapshot_figure.dart';
 import 'kpi_contract.dart';
+import 'kpi_session_sales.dart';
 import 'kpi_sessions.dart';
-import 'session_measure.dart';
 
 export 'bi_export_question.dart' show BiLeftOutReason, BiWindow, biPeriodMonths;
+export 'bi_snapshot_figure.dart' show BiSnapshotFigure;
 
 /// The files a snapshot may become.
 enum BiExportFormat {
@@ -139,8 +140,8 @@ class BiSnapshotPlan {
 /// week by name; when that leaves nothing, the week is refused
 /// ([BiExportFailure.week]).
 ///
-/// The five figures of the classes are asked once per period and scope,
-/// under the name of the first the report holds: the server lets the export
+/// The five figures of the classes are asked once per period and scope, and
+/// so are their three amounts, each under the name of the first the report holds: the server lets the export
 /// of a saved report name that report's figures only.
 BiSnapshotPlan biSnapshotPlan(
   BiReportDefinition report, {
@@ -206,63 +207,22 @@ class _Asked {
   final requests = <BiBatchRequest>[];
   final _keyOf = <String, String>{};
 
-  /// The figure of the classes their one answer is asked under.
-  String? _held;
+  /// The figure, and the amount, of the classes their one answer is asked under.
+  String? _held, _sales;
 
   /// The key of the request for [metricId] over [p] under [filter], new or already asked.
   String ask(String metricId, BiPeriod p, BiReportFilter? filter) {
-    final name = biIsHeldFigure(metricId) ? _held ??= metricId : metricId;
+    final name = biIsHeldFigure(metricId)
+        ? _held ??= metricId
+        : isSessionSalesKpi(metricId)
+        ? _sales ??= metricId
+        : metricId;
     final r = biExportRequest('r${requests.length}', name, p, filter, _window);
     final known = _keyOf[r.identity];
     if (known != null) return known;
     requests.add(r);
     return _keyOf[r.identity] = r.key;
   }
-}
-
-/// One figure of the snapshot, exactly as the server gave it.
-class BiSnapshotFigure {
-  const BiSnapshotFigure({
-    required this.metric,
-    required this.period,
-    required this.measure,
-    this.currency = '',
-    this.failure,
-    this.withheld = false,
-  });
-
-  final KpiDefinition metric;
-  final BiPeriod period;
-
-  /// Numerator, denominator, quality and reasons; [value] derives from it
-  /// by the metric's own aggregation, exactly as the dashboard does.
-  final BiMeasure measure;
-
-  /// The currency of an amount ('' for a ratio).
-  final String currency;
-
-  /// The SQLSTATE (or `incompatible`) of a figure the server could not
-  /// give; its value is null, never 0.
-  final String? failure;
-
-  /// The server gives no figure of so few customers: there is no number, only
-  /// the public words for it.
-  final bool withheld;
-
-  /// What the value is made of, for a copy to write: null for a failed and a
-  /// withheld figure, and for one of the classes where there is none.
-  BiMeasure? get basis => failure != null || none ? null : measure;
-
-  /// The classes have no such figure here, or it is withheld: a dash and the
-  /// reason a reader may know, which is not "unknown" and never 0.
-  bool get none => withheld || (failure == null && value == null && measure.detail is SessionMeasure);
-
-  num? get value => failure != null ? null : measure.value(metric.aggregation);
-
-  /// Measured but qualified: part of the period not covered, or stale.
-  bool get qualified =>
-      measure.quality.contains(KpiQuality.partial) ||
-      measure.quality.contains(KpiQuality.stale);
 }
 
 /// A visual with its figures, in its report's order.
@@ -274,7 +234,8 @@ class BiSnapshotVisual {
   /// a service, a room), as the answer tells it; null when it tells none.
   final String? scopeName;
 
-  /// One per period of [item], oldest first.
+  /// One per period of [item], oldest first; an amount in several currencies
+  /// has one for each of them.
   final List<BiSnapshotFigure> figures;
 }
 
@@ -389,7 +350,7 @@ BiReportSnapshot biReportSnapshotOf(
   for (final item in plan.items) {
     final figures = [
       for (final (i, p) in item.periods.indexed)
-        _figure(entries[item.keys[i]]!, item.visual.metricId!, p),
+        ...biSnapshotFigures(entries[item.keys[i]]!, item.visual.metricId!, p),
     ];
     if (figures.every((f) => f.failure == _notAnswered)) {
       leftOut.add(
@@ -434,49 +395,16 @@ BiReportSnapshot biReportSnapshotOf(
 /// cut into, the newest first.
 String? _scopeName(BiSnapshotItem item, Map<String, BiBatchEntry> entries) {
   for (final key in item.keys.reversed) {
-    if (entries[key]!.figure case SessionsHeldKpi(:final parts)) {
-      for (final part in parts) {
-        if (part.key == item.filter?.value && part.name.isNotEmpty) return part.name;
-      }
+    final parts = switch (entries[key]!.figure) {
+      final SessionsHeldKpi held => [for (final p in held.parts) (p.key, p.name)],
+      final SessionSalesKpi sales => [for (final c in sales.currencies) for (final p in c.parts) (p.key, p.name)],
+      _ => const <(String, String)>[],
+    };
+    for (final (key, name) in parts) {
+      if (key == item.filter?.value && name.isNotEmpty) return name;
     }
   }
   return null;
-}
-
-/// The figure [metricId] over [p] in the answer [e].
-BiSnapshotFigure _figure(BiBatchEntry e, String metricId, BiPeriod p) {
-  final metric = kpiDefinitionOf(metricId)!;
-  if (e.figure case final SessionsHeldKpi held) {
-    return BiSnapshotFigure(
-      metric: metric,
-      period: p,
-      measure: sessionMeasure(held, held.whole, metricId),
-      withheld: held.whole == null,
-    );
-  }
-  final seat = e.seatCapacity;
-  final money = e.financeSummary;
-  if (seat != null) {
-    return BiSnapshotFigure(
-      metric: metric,
-      period: p,
-      measure: biSeatMeasure(seat),
-    );
-  }
-  if (money != null) {
-    return BiSnapshotFigure(
-      metric: metric,
-      period: p,
-      measure: biFinanceMeasure(money, metricId),
-      currency: money.currency,
-    );
-  }
-  return BiSnapshotFigure(
-    metric: metric,
-    period: p,
-    measure: const BiMeasure(numerator: 0, quality: {KpiQuality.unavailable}),
-    failure: e.code ?? 'unavailable',
-  );
 }
 
 /// The export read (`bi_export_snapshot_v1`): the server checks the right

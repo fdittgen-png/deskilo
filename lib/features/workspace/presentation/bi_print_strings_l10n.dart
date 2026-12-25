@@ -100,6 +100,7 @@ BiPrintStrings biPrintStringsOf(
             '${biDimensionName(l10n, f.dimension)} '
             '${f.positive ? '=' : '≠'} ${_filterValue(l10n, locale, f, name, levels)}',
         none: (f) => _noneText(l10n, f),
+        beside: (f) => _besideText(l10n, locale, f),
       ),
     );
 
@@ -114,6 +115,17 @@ String _filterValue(AppLocalizations l10n, String locale, BiReportFilter f, Stri
 /// Why a figure of the classes has no number, as far as a reader may know it.
 String _noneText(AppLocalizations l10n, BiSnapshotFigure f) =>
     f.withheld ? l10n.biSessionsFewCustomers : sessionNoneText(l10n, f.metric.id, f.measure);
+
+/// What of an invoiced amount no class has used, as the card of the page says it: each only where there is some.
+List<String> _besideText(AppLocalizations l10n, String locale, BiSnapshotFigure f) {
+  final beside = f.beside;
+  if (beside == null) return const [];
+  String amount(int minor) => MoneyFormat(f.currency, locale: locale).formatMinor(minor);
+  return [
+    if (beside.notUsed != 0) l10n.sessionSalesNotUsed(amount(beside.notUsed)),
+    if (beside.notAllocated != 0) l10n.sessionSalesMembership(amount(beside.notAllocated)),
+  ];
+}
 
 /// The period as a file name writes it: a week with its first and last day in the reader's words, everything else in its
 /// address form.
