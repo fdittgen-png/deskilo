@@ -61611,6 +61611,148 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabPlan => 'Plan';
 
   @override
+  String get takeOnColumnKey => 'Number in the old system';
+
+  @override
+  String get takeOnColumnNewNumber => 'Number now';
+
+  @override
+  String get takeOnColumnReason => 'Why it was not added';
+
+  @override
+  String get takeOnColumnRemark => 'Remark';
+
+  @override
+  String get takeOnColumnRow => 'Row in your file';
+
+  @override
+  String get takeOnColumnSubdivision => 'State or province';
+
+  @override
+  String get takeOnColumnUnitCost => 'Cost per piece before VAT';
+
+  @override
+  String get takeOnExampleItem => 'Chair';
+
+  @override
+  String get takeOnFileEmpty => 'The file has no lines.';
+
+  @override
+  String get takeOnFileFingerprint =>
+      'The file could not be identified. Choose it again.';
+
+  @override
+  String get takeOnFileKindUnknown =>
+      'A file brings customers, suppliers, items or opening stock.';
+
+  @override
+  String get takeOnFileLinesMalformed =>
+      'The lines of this file could not be taken in. Save it again and bring it once more.';
+
+  @override
+  String get takeOnFileName =>
+      'The file needs a name of at most 255 characters.';
+
+  @override
+  String get takeOnFileNothingWritten =>
+      'Nothing of this file was added, so there is nothing to take back.';
+
+  @override
+  String get takeOnFileOther =>
+      'This file was brought before with other lines. Save your table as a new file and bring that one.';
+
+  @override
+  String get takeOnFileTooMany =>
+      'The file has more lines than are taken at once. Split it.';
+
+  @override
+  String get takeOnFileUnchecked =>
+      'Some lines of this file are not checked yet.';
+
+  @override
+  String get takeOnFileUndone =>
+      'This file was taken back. Bring it again to go on.';
+
+  @override
+  String get takeOnFileUnknown => 'This file is not known here.';
+
+  @override
+  String get takeOnFileUnknownColumns =>
+      'The file has columns that are not known here. Use the template.';
+
+  @override
+  String get takeOnFileValuesGone =>
+      'The values of this file are not kept any more. Bring the file again.';
+
+  @override
+  String get takeOnKindItems => 'Items';
+
+  @override
+  String get takeOnKindStock => 'Opening stock';
+
+  @override
+  String get takeOnReasonItemUnknown =>
+      'No item has this number. Bring the items first.';
+
+  @override
+  String takeOnReasonMissing(String column) {
+    return '“$column” is empty.';
+  }
+
+  @override
+  String takeOnReasonNotANumber(String column) {
+    return '“$column” is not a number the app can take, or it has too many decimals.';
+  }
+
+  @override
+  String get takeOnReasonOpeningExists =>
+      'This item already has its opening stock at this place.';
+
+  @override
+  String takeOnReasonOtherColumn(String column) {
+    return '“$column” was refused, and this version of the app cannot say why.';
+  }
+
+  @override
+  String get takeOnReasonOtherLine =>
+      'This line was refused, and this version of the app cannot say why.';
+
+  @override
+  String takeOnReasonPlaceAmbiguous(String column) {
+    return '“$column”: several places have this code. Write the whole path.';
+  }
+
+  @override
+  String takeOnReasonPlaceUnknown(String column) {
+    return '“$column”: no place has this code.';
+  }
+
+  @override
+  String get takeOnReasonRateAmbiguous =>
+      'The business has several active VAT rates of this percentage. Leave it empty and choose the rate on the item.';
+
+  @override
+  String get takeOnReasonRateUnknown =>
+      'The business has no active VAT rate of this percentage.';
+
+  @override
+  String takeOnReasonRepeated(String column, String line) {
+    return '“$column” is already in row $line.';
+  }
+
+  @override
+  String takeOnReasonTooLong(String column) {
+    return '“$column” is too long.';
+  }
+
+  @override
+  String get takeOnValuesGoneNote =>
+      'The values of these lines are not kept any more. Take them from your own file by the row and the number.';
+
+  @override
+  String get takeOnWasThere => 'Was there before';
+
+  @override
   String get taskExportActionBack => 'Go back.';
 
   @override

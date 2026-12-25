@@ -32,6 +32,21 @@ enum TakeOnKind {
   /// The columns that hold a number.
   static const numbers = {'price', 'vat_rate', 'quantity', 'unit_cost'};
 
+  /// The columns that keep what is typed, a zero in front or a plus among it. A template says so of them.
+  static const texts = {
+    'key', 'item', 'postal_code', 'phone', 'barcode', 'vat_id', 'legal_id', 'number', 'lot', 'place', 'home_place', //
+  };
+
+  /// The column of a file of refused lines that names the row in the person's own table.
+  static const refusedRow = 'refused_row';
+
+  /// The column of a file of refused lines that says why.
+  static const refusedReason = 'refused_reason';
+
+  /// The columns the app adds to a file of refused lines. They are for the person: a file that is brought again is read
+  /// without them.
+  static const passedOver = [refusedRow, refusedReason];
+
   /// The one number that is a percentage.
   static const percentage = 'vat_rate';
 }

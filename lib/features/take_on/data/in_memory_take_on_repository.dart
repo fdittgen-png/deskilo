@@ -4,6 +4,7 @@
 // one: the counts, 200 lines a call, a key brought before is known, a line repeated in the file is refused with the
 // number of the other line, a line without its key is refused, and a second opening for an item in a place is refused.
 // Whether a value is right, whether a record resembles another and who may bring what is the server's to say.
+import '../../../core/codes/dk_code.dart';
 import '../domain/take_on_batch.dart';
 import '../domain/take_on_failure.dart';
 import '../domain/take_on_file.dart';
@@ -184,7 +185,7 @@ class InMemoryTakeOnRepository implements TakeOnRepository {
   }
 
   static TakeOnLineRefusal _refusal(String field, String reason, {int? otherLine}) =>
-      TakeOnLineRefusal(code: 'DKG11', field: field, reason: reason, otherLine: otherLine);
+      TakeOnLineRefusal(code: DkCode.dkg11, field: field, reason: reason, otherLine: otherLine);
 
   static TakeOnRow _with(
     TakeOnRow row, {

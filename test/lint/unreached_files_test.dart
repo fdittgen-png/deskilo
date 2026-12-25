@@ -44,6 +44,10 @@ const Map<String, String> _reviewed = {
       'its tests; #4492 wires in the page that brings a file',
   'lib/features/take_on/domain/take_on_repository.dart':
       'its tests; #4492 wires in the page that brings a file',
+  'lib/features/take_on/domain/take_on_workbook.dart':
+      'its tests; #4492 wires in the page that brings a file',
+  'lib/features/take_on/presentation/take_on_texts.dart':
+      'its tests; #4492 wires in the page that brings a file',
   'lib/features/take_on/providers/take_on_providers.dart':
       'its tests; #4492 wires in the page that brings a file',
   'lib/features/take_on/domain/read_take_on_file.dart':

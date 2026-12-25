@@ -23,6 +23,18 @@ const Map<String, String> _allowed = {
       '#4492 — the page that brings a file from another system calls it',
   'lib/features/take_on/data/in_memory_take_on_repository.dart::InMemoryTakeOnRepository':
       '#4492 — the Demo of the page that brings a file from another system reads it',
+  'lib/features/take_on/domain/take_on_workbook.dart::takeOnTemplate':
+      '#4492 — the page that brings a file from another system calls it',
+  'lib/features/take_on/domain/take_on_workbook.dart::takeOnRefusedFile':
+      '#4492 — the page that brings a file from another system calls it',
+  'lib/features/take_on/domain/take_on_workbook.dart::takeOnNumbersFile':
+      '#4492 — the page that brings a file from another system calls it',
+  'lib/features/take_on/presentation/take_on_texts.dart::takeOnWords':
+      '#4492 — the page that brings a file from another system calls it',
+  'lib/features/take_on/presentation/take_on_texts.dart::takeOnFileWords':
+      '#4492 — the page that brings a file from another system calls it',
+  'lib/features/take_on/presentation/take_on_texts.dart::takeOnReasonText':
+      '#4492 — the page that brings a file from another system calls it',
   'lib/features/take_on/providers/take_on_providers.dart::takeOnRunProvider':
       '#4492 — the page that brings a file from another system calls it',
   // The registry as JSON and the keys a rows block writes: the generator's own checks read them (feature_registry_sql,

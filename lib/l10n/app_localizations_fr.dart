@@ -62372,6 +62372,148 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tabPlan => 'Plan';
 
   @override
+  String get takeOnColumnKey => 'Numéro dans l\'ancien système';
+
+  @override
+  String get takeOnColumnNewNumber => 'Numéro actuel';
+
+  @override
+  String get takeOnColumnReason => 'Pourquoi elle n\'a pas été ajoutée';
+
+  @override
+  String get takeOnColumnRemark => 'Remarque';
+
+  @override
+  String get takeOnColumnRow => 'Ligne dans votre fichier';
+
+  @override
+  String get takeOnColumnSubdivision => 'État ou province';
+
+  @override
+  String get takeOnColumnUnitCost => 'Coût unitaire hors TVA';
+
+  @override
+  String get takeOnExampleItem => 'Chaise';
+
+  @override
+  String get takeOnFileEmpty => 'Le fichier ne contient aucune ligne.';
+
+  @override
+  String get takeOnFileFingerprint =>
+      'Le fichier n\'a pas pu être identifié. Choisissez-le à nouveau.';
+
+  @override
+  String get takeOnFileKindUnknown =>
+      'Un fichier apporte des clients, des fournisseurs, des articles ou le stock initial.';
+
+  @override
+  String get takeOnFileLinesMalformed =>
+      'Les lignes de ce fichier n\'ont pas pu être reprises. Enregistrez-le à nouveau et importez-le encore une fois.';
+
+  @override
+  String get takeOnFileName =>
+      'Le fichier doit avoir un nom de 255 caractères au plus.';
+
+  @override
+  String get takeOnFileNothingWritten =>
+      'Rien de ce fichier n\'a été ajouté : il n\'y a rien à reprendre.';
+
+  @override
+  String get takeOnFileOther =>
+      'Ce fichier a déjà été importé avec d\'autres lignes. Enregistrez votre tableau dans un nouveau fichier et importez celui-ci.';
+
+  @override
+  String get takeOnFileTooMany =>
+      'Le fichier a plus de lignes qu\'il n\'en est accepté en une fois. Divisez-le.';
+
+  @override
+  String get takeOnFileUnchecked =>
+      'Certaines lignes de ce fichier ne sont pas encore vérifiées.';
+
+  @override
+  String get takeOnFileUndone =>
+      'Ce fichier a été repris. Importez-le à nouveau pour continuer.';
+
+  @override
+  String get takeOnFileUnknown => 'Ce fichier n\'est pas connu ici.';
+
+  @override
+  String get takeOnFileUnknownColumns =>
+      'Le fichier a des colonnes inconnues ici. Utilisez le modèle.';
+
+  @override
+  String get takeOnFileValuesGone =>
+      'Les valeurs de ce fichier ne sont plus conservées. Importez à nouveau le fichier.';
+
+  @override
+  String get takeOnKindItems => 'Articles';
+
+  @override
+  String get takeOnKindStock => 'Stock initial';
+
+  @override
+  String get takeOnReasonItemUnknown =>
+      'Aucun article n\'a ce numéro. Importez d\'abord les articles.';
+
+  @override
+  String takeOnReasonMissing(String column) {
+    return '« $column » est vide.';
+  }
+
+  @override
+  String takeOnReasonNotANumber(String column) {
+    return '« $column » n\'est pas un nombre accepté, ou il a trop de décimales.';
+  }
+
+  @override
+  String get takeOnReasonOpeningExists =>
+      'Cet article a déjà son stock initial à cet emplacement.';
+
+  @override
+  String takeOnReasonOtherColumn(String column) {
+    return '« $column » a été refusé, et cette version de l\'application ne peut pas dire pourquoi.';
+  }
+
+  @override
+  String get takeOnReasonOtherLine =>
+      'Cette ligne a été refusée, et cette version de l\'application ne peut pas dire pourquoi.';
+
+  @override
+  String takeOnReasonPlaceAmbiguous(String column) {
+    return '« $column » : plusieurs emplacements ont ce code. Indiquez le chemin complet.';
+  }
+
+  @override
+  String takeOnReasonPlaceUnknown(String column) {
+    return '« $column » : aucun emplacement n\'a ce code.';
+  }
+
+  @override
+  String get takeOnReasonRateAmbiguous =>
+      'L\'entreprise a plusieurs taux de TVA actifs de ce pourcentage. Laissez le champ vide et choisissez le taux sur l\'article.';
+
+  @override
+  String get takeOnReasonRateUnknown =>
+      'L\'entreprise n\'a aucun taux de TVA actif de ce pourcentage.';
+
+  @override
+  String takeOnReasonRepeated(String column, String line) {
+    return '« $column » figure déjà à la ligne $line.';
+  }
+
+  @override
+  String takeOnReasonTooLong(String column) {
+    return '« $column » est trop long.';
+  }
+
+  @override
+  String get takeOnValuesGoneNote =>
+      'Les valeurs de ces lignes ne sont plus conservées. Reprenez-les dans votre propre fichier d\'après la ligne et le numéro.';
+
+  @override
+  String get takeOnWasThere => 'Existait déjà';
+
+  @override
   String get taskExportActionBack => 'Revenez en arrière.';
 
   @override

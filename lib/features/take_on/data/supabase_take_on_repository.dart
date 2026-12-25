@@ -66,9 +66,8 @@ class SupabaseTakeOnRepository implements TakeOnRepository {
     int limit = TakeOnRepository.pageSize,
   }) => _guard('take_on_rows', () async {
     // one line more than asked for tells whether another page follows
-    final rows = await _rows(
-      workspaceId,
-      batchId,
+    final rows = await _filtered(
+      _client.from('take_on_rows').select(_rowColumns).eq('workspace_id', workspaceId).eq('batch_id', batchId),
       filter,
     ).gt('line', after).order('line', ascending: true).limit(limit + 1);
     return TakeOnPage([for (final row in rows.take(limit)) _row(row)], more: rows.length > limit);
@@ -79,18 +78,19 @@ class SupabaseTakeOnRepository implements TakeOnRepository {
       _guard('take_on_rows', () async {
         final rows = await fetchAllPages(
           table: 'take_on_rows',
-          build: () => _rows(workspaceId, batchId, filter).order('line', ascending: true),
+          build: () => _filtered(
+            _client.from('take_on_rows').select(_rowColumns).eq('workspace_id', workspaceId).eq('batch_id', batchId),
+            filter,
+          ).order('line', ascending: true),
         );
         return [for (final row in rows) _row(row)];
       });
 
-  /// The lines of one file that pass [filter], in no order yet.
-  PostgrestFilterBuilder<PostgrestList> _rows(String workspaceId, String batchId, TakeOnFilter filter) {
-    final rows = _client
-        .from('take_on_rows')
-        .select(_rowColumns)
-        .eq('workspace_id', workspaceId)
-        .eq('batch_id', batchId);
+  /// The ones of [rows] that pass [filter]. Each read bounds itself.
+  static PostgrestFilterBuilder<PostgrestList> _filtered(
+    PostgrestFilterBuilder<PostgrestList> rows,
+    TakeOnFilter filter,
+  ) {
     return switch (filter) {
       TakeOnFilter.all => rows,
       TakeOnFilter.remarked => rows.neq('remarks', '[]'),

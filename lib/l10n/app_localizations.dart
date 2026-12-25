@@ -95188,6 +95188,228 @@ abstract class AppLocalizations {
   /// **'Plan'**
   String get tabPlan;
 
+  /// title of the column with the number a record had in the software used before
+  ///
+  /// In en, this message translates to:
+  /// **'Number in the old system'**
+  String get takeOnColumnKey;
+
+  /// title of the column with the number the business gives the record now
+  ///
+  /// In en, this message translates to:
+  /// **'Number now'**
+  String get takeOnColumnNewNumber;
+
+  /// title of the column that says why a line of the file was not added
+  ///
+  /// In en, this message translates to:
+  /// **'Why it was not added'**
+  String get takeOnColumnReason;
+
+  /// title of the column with a remark about a line
+  ///
+  /// In en, this message translates to:
+  /// **'Remark'**
+  String get takeOnColumnRemark;
+
+  /// title of the column that names the row in the file the person brought
+  ///
+  /// In en, this message translates to:
+  /// **'Row in your file'**
+  String get takeOnColumnRow;
+
+  /// title of the column with the state or province of an address
+  ///
+  /// In en, this message translates to:
+  /// **'State or province'**
+  String get takeOnColumnSubdivision;
+
+  /// title of the column with what one piece cost, before VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Cost per piece before VAT'**
+  String get takeOnColumnUnitCost;
+
+  /// the name of an item in the example line of a template
+  ///
+  /// In en, this message translates to:
+  /// **'Chair'**
+  String get takeOnExampleItem;
+
+  /// why a file is refused: no line
+  ///
+  /// In en, this message translates to:
+  /// **'The file has no lines.'**
+  String get takeOnFileEmpty;
+
+  /// why a file is refused: its fingerprint is not valid
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be identified. Choose it again.'**
+  String get takeOnFileFingerprint;
+
+  /// why a file is refused: it is of no known kind
+  ///
+  /// In en, this message translates to:
+  /// **'A file brings customers, suppliers, items or opening stock.'**
+  String get takeOnFileKindUnknown;
+
+  /// why a file is refused: its lines are not well formed
+  ///
+  /// In en, this message translates to:
+  /// **'The lines of this file could not be taken in. Save it again and bring it once more.'**
+  String get takeOnFileLinesMalformed;
+
+  /// why a file is refused: no name or one too long
+  ///
+  /// In en, this message translates to:
+  /// **'The file needs a name of at most 255 characters.'**
+  String get takeOnFileName;
+
+  /// why taking a file back is refused: nothing of it was added
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing of this file was added, so there is nothing to take back.'**
+  String get takeOnFileNothingWritten;
+
+  /// why a file is refused: same fingerprint, other lines
+  ///
+  /// In en, this message translates to:
+  /// **'This file was brought before with other lines. Save your table as a new file and bring that one.'**
+  String get takeOnFileOther;
+
+  /// why a file is refused: too many lines
+  ///
+  /// In en, this message translates to:
+  /// **'The file has more lines than are taken at once. Split it.'**
+  String get takeOnFileTooMany;
+
+  /// why a call is refused: adding before every line is checked
+  ///
+  /// In en, this message translates to:
+  /// **'Some lines of this file are not checked yet.'**
+  String get takeOnFileUnchecked;
+
+  /// why a call is refused: the file was taken back
+  ///
+  /// In en, this message translates to:
+  /// **'This file was taken back. Bring it again to go on.'**
+  String get takeOnFileUndone;
+
+  /// why a call is refused: the business has no such file
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not known here.'**
+  String get takeOnFileUnknown;
+
+  /// why a file is refused: unknown columns
+  ///
+  /// In en, this message translates to:
+  /// **'The file has columns that are not known here. Use the template.'**
+  String get takeOnFileUnknownColumns;
+
+  /// why a call is refused: the values were deleted after the days they are kept
+  ///
+  /// In en, this message translates to:
+  /// **'The values of this file are not kept any more. Bring the file again.'**
+  String get takeOnFileValuesGone;
+
+  /// name of the sheet and of the kind of file: items
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get takeOnKindItems;
+
+  /// name of the sheet and of the kind of file: what stands on the shelves on the first day
+  ///
+  /// In en, this message translates to:
+  /// **'Opening stock'**
+  String get takeOnKindStock;
+
+  /// why a line of stock is refused: its item is not known
+  ///
+  /// In en, this message translates to:
+  /// **'No item has this number. Bring the items first.'**
+  String get takeOnReasonItemUnknown;
+
+  /// why a line is refused: the column has no value
+  ///
+  /// In en, this message translates to:
+  /// **'“{column}” is empty.'**
+  String takeOnReasonMissing(String column);
+
+  /// why a line is refused: the value is not a number or has too many decimals
+  ///
+  /// In en, this message translates to:
+  /// **'“{column}” is not a number the app can take, or it has too many decimals.'**
+  String takeOnReasonNotANumber(String column);
+
+  /// why a line of stock is refused: a second opening for the same item and place
+  ///
+  /// In en, this message translates to:
+  /// **'This item already has its opening stock at this place.'**
+  String get takeOnReasonOpeningExists;
+
+  /// why a line is refused when the reason is not known to this version; names the column
+  ///
+  /// In en, this message translates to:
+  /// **'“{column}” was refused, and this version of the app cannot say why.'**
+  String takeOnReasonOtherColumn(String column);
+
+  /// why a line is refused when neither the reason nor the column is known
+  ///
+  /// In en, this message translates to:
+  /// **'This line was refused, and this version of the app cannot say why.'**
+  String get takeOnReasonOtherLine;
+
+  /// why a line is refused: the code names several places
+  ///
+  /// In en, this message translates to:
+  /// **'“{column}”: several places have this code. Write the whole path.'**
+  String takeOnReasonPlaceAmbiguous(String column);
+
+  /// why a line is refused: the code of the place is not known
+  ///
+  /// In en, this message translates to:
+  /// **'“{column}”: no place has this code.'**
+  String takeOnReasonPlaceUnknown(String column);
+
+  /// why a line is refused: several VAT rates have this percentage
+  ///
+  /// In en, this message translates to:
+  /// **'The business has several active VAT rates of this percentage. Leave it empty and choose the rate on the item.'**
+  String get takeOnReasonRateAmbiguous;
+
+  /// why a line is refused: no VAT rate has this percentage
+  ///
+  /// In en, this message translates to:
+  /// **'The business has no active VAT rate of this percentage.'**
+  String get takeOnReasonRateUnknown;
+
+  /// why a line is refused: another row of the file has the same value
+  ///
+  /// In en, this message translates to:
+  /// **'“{column}” is already in row {line}.'**
+  String takeOnReasonRepeated(String column, String line);
+
+  /// why a line is refused: the value of the column is too long
+  ///
+  /// In en, this message translates to:
+  /// **'“{column}” is too long.'**
+  String takeOnReasonTooLong(String column);
+
+  /// a note in the file of refused lines when the values were deleted after the days they are kept
+  ///
+  /// In en, this message translates to:
+  /// **'The values of these lines are not kept any more. Take them from your own file by the row and the number.'**
+  String get takeOnValuesGoneNote;
+
+  /// said of a line whose record was in the app before the file was brought
+  ///
+  /// In en, this message translates to:
+  /// **'Was there before'**
+  String get takeOnWasThere;
+
   /// #1866 task export (Word document): ActionBack
   ///
   /// In en, this message translates to:

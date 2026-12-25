@@ -55,7 +55,7 @@ class _Reader {
   /// How many cells of [row] name a column of the kind.
   int known(XlsxRow row) => row.cells.values.where((cell) => _columnOf(cell) != null).length;
 
-  String? _columnOf(XlsxCell cell) => words.columnOf(cell.text, kind.columns);
+  String? _columnOf(XlsxCell cell) => words.columnOf(cell.text, [...kind.columns, ...TakeOnKind.passedOver]);
 
   /// The lines of [table].
   List<TakeOnLine> read(TakeOnTable table) {
@@ -104,6 +104,8 @@ class _Reader {
       final column = _columnOf(cell);
       if (column == null) {
         unknown.add(place);
+      } else if (TakeOnKind.passedOver.contains(column)) {
+        continue;
       } else if (columns.containsValue(column)) {
         repeated.add(place);
       } else {

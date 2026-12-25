@@ -7,6 +7,7 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/take_on_failure.dart';
 
 /// The typed failure [error] stands for, whatever a call about a file met.
@@ -25,8 +26,8 @@ TakeOnRefused? _refused(String? details) {
   final Object? decoded;
   try {
     decoded = jsonDecode(details ?? 'null');
-  } on FormatException {
-    // the caller keeps the refusal as it came, with its details, so nothing is lost here
+  } on FormatException catch (error, stack) {
+    TraceLogger.instance.warn('take_on', 'the detail of a refusal was not JSON', error: error, stackTrace: stack);
     return null;
   }
   if (decoded is! Map<String, Object?>) return null;

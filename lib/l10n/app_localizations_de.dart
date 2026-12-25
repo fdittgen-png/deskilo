@@ -62288,6 +62288,148 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tabPlan => 'Plan';
 
   @override
+  String get takeOnColumnKey => 'Nummer im alten System';
+
+  @override
+  String get takeOnColumnNewNumber => 'Nummer jetzt';
+
+  @override
+  String get takeOnColumnReason => 'Warum sie nicht übernommen wurde';
+
+  @override
+  String get takeOnColumnRemark => 'Bemerkung';
+
+  @override
+  String get takeOnColumnRow => 'Zeile in Ihrer Datei';
+
+  @override
+  String get takeOnColumnSubdivision => 'Bundesland oder Provinz';
+
+  @override
+  String get takeOnColumnUnitCost => 'Kosten je Stück ohne MwSt.';
+
+  @override
+  String get takeOnExampleItem => 'Stuhl';
+
+  @override
+  String get takeOnFileEmpty => 'Die Datei hat keine Zeilen.';
+
+  @override
+  String get takeOnFileFingerprint =>
+      'Die Datei konnte nicht erkannt werden. Wählen Sie sie noch einmal.';
+
+  @override
+  String get takeOnFileKindUnknown =>
+      'Eine Datei bringt Kunden, Lieferanten, Artikel oder den Anfangsbestand.';
+
+  @override
+  String get takeOnFileLinesMalformed =>
+      'Die Zeilen dieser Datei konnten nicht übernommen werden. Speichern Sie sie neu und bringen Sie sie noch einmal.';
+
+  @override
+  String get takeOnFileName =>
+      'Die Datei braucht einen Namen mit höchstens 255 Zeichen.';
+
+  @override
+  String get takeOnFileNothingWritten =>
+      'Aus dieser Datei wurde nichts übernommen, es gibt also nichts zurückzunehmen.';
+
+  @override
+  String get takeOnFileOther =>
+      'Diese Datei wurde schon mit anderen Zeilen gebracht. Speichern Sie Ihre Tabelle als neue Datei und bringen Sie diese.';
+
+  @override
+  String get takeOnFileTooMany =>
+      'Die Datei hat mehr Zeilen, als auf einmal angenommen werden. Teilen Sie sie auf.';
+
+  @override
+  String get takeOnFileUnchecked =>
+      'Einige Zeilen dieser Datei sind noch nicht geprüft.';
+
+  @override
+  String get takeOnFileUndone =>
+      'Diese Datei wurde zurückgenommen. Bringen Sie sie noch einmal, um fortzufahren.';
+
+  @override
+  String get takeOnFileUnknown => 'Diese Datei ist hier nicht bekannt.';
+
+  @override
+  String get takeOnFileUnknownColumns =>
+      'Die Datei hat Spalten, die hier nicht bekannt sind. Verwenden Sie die Vorlage.';
+
+  @override
+  String get takeOnFileValuesGone =>
+      'Die Werte dieser Datei werden nicht mehr aufbewahrt. Bringen Sie die Datei noch einmal.';
+
+  @override
+  String get takeOnKindItems => 'Artikel';
+
+  @override
+  String get takeOnKindStock => 'Anfangsbestand';
+
+  @override
+  String get takeOnReasonItemUnknown =>
+      'Kein Artikel hat diese Nummer. Bringen Sie zuerst die Artikel ein.';
+
+  @override
+  String takeOnReasonMissing(String column) {
+    return '„$column“ ist leer.';
+  }
+
+  @override
+  String takeOnReasonNotANumber(String column) {
+    return '„$column“ ist keine gültige Zahl oder hat zu viele Nachkommastellen.';
+  }
+
+  @override
+  String get takeOnReasonOpeningExists =>
+      'Dieser Artikel hat an diesem Lagerplatz schon seinen Anfangsbestand.';
+
+  @override
+  String takeOnReasonOtherColumn(String column) {
+    return '„$column“ wurde abgelehnt; diese Version der App kann den Grund nicht nennen.';
+  }
+
+  @override
+  String get takeOnReasonOtherLine =>
+      'Diese Zeile wurde abgelehnt; diese Version der App kann den Grund nicht nennen.';
+
+  @override
+  String takeOnReasonPlaceAmbiguous(String column) {
+    return '„$column“: Mehrere Lagerplätze haben diesen Code. Geben Sie den ganzen Pfad an.';
+  }
+
+  @override
+  String takeOnReasonPlaceUnknown(String column) {
+    return '„$column“: Kein Lagerplatz hat diesen Code.';
+  }
+
+  @override
+  String get takeOnReasonRateAmbiguous =>
+      'Das Unternehmen hat mehrere aktive MwSt.-Sätze mit diesem Prozentwert. Lassen Sie das Feld leer und wählen Sie den Satz am Artikel.';
+
+  @override
+  String get takeOnReasonRateUnknown =>
+      'Das Unternehmen hat keinen aktiven MwSt.-Satz mit diesem Prozentwert.';
+
+  @override
+  String takeOnReasonRepeated(String column, String line) {
+    return '„$column“ steht schon in Zeile $line.';
+  }
+
+  @override
+  String takeOnReasonTooLong(String column) {
+    return '„$column“ ist zu lang.';
+  }
+
+  @override
+  String get takeOnValuesGoneNote =>
+      'Die Werte dieser Zeilen werden nicht mehr aufbewahrt. Übernehmen Sie sie anhand der Zeile und der Nummer aus Ihrer eigenen Datei.';
+
+  @override
+  String get takeOnWasThere => 'War schon da';
+
+  @override
   String get taskExportActionBack => 'Gehen Sie zurück.';
 
   @override

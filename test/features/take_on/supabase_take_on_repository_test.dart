@@ -3,6 +3,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/take_on/data/supabase_take_on_repository.dart';
 import 'package:deskilo/features/take_on/domain/take_on_batch.dart';
 import 'package:deskilo/features/take_on/domain/take_on_failure.dart';
@@ -149,31 +151,31 @@ void main() {
     }.where((r) => const {'kind', 'rows', 'sha256', 'file_name', 'batch'}.contains(r.$1)).toSet();
     expect({for (final r in TakeOnRefusal.values) (r.field, r.reason)}, named);
     for (final why in TakeOnRefusal.values) {
-      final failure = await refusal('DKG11', {'field': why.field, 'reason': why.reason});
+      final failure = await refusal(DkCode.dkg11, {'field': why.field, 'reason': why.reason});
       expect(failure, isA<TakeOnRefused>().having((f) => f.why, 'why', why));
     }
   });
 
   test('a refusal carries what the server named beside it', () async {
-    final columns = await refusal('DKG11', {
+    final columns = await refusal(DkCode.dkg11, {
       'field': 'rows',
       'reason': 'unknown_columns',
       'columns': ['colour', 'size'],
     });
     expect((columns as TakeOnRefused).columns, ['colour', 'size']);
-    final many = await refusal('DKG11', {'field': 'rows', 'reason': 'too_many', 'rows': 12000, 'max': 10000});
+    final many = await refusal(DkCode.dkg11, {'field': 'rows', 'reason': 'too_many', 'rows': 12000, 'max': 10000});
     expect(((many as TakeOnRefused).rows, many.max), (12000, 10000));
-    final line = await refusal('DKG11', {'field': 'rows', 'reason': 'malformed', 'line': 4});
+    final line = await refusal(DkCode.dkg11, {'field': 'rows', 'reason': 'malformed', 'line': 4});
     expect((line as TakeOnRefused).line, 4);
   });
 
   test('no right, no connection and anything else are told apart', () async {
-    expect(await refusal('DKN01'), isA<TakeOnNotAllowed>());
-    expect(await refusal('42501'), isA<TakeOnNotAllowed>());
-    expect(await refusal('57014'), isA<TakeOnNotReached>());
-    expect(await refusal('DKG30'), isA<TakeOnFailed>());
-    expect(await refusal('DKG11', {'field': 'moon', 'reason': 'full'}), isA<TakeOnFailed>());
-    expect(await refusal('DKG11'), isA<TakeOnFailed>());
+    expect(await refusal(DkCode.dkn01), isA<TakeOnNotAllowed>());
+    expect(await refusal(PgCode.insufficientPrivilege), isA<TakeOnNotAllowed>());
+    expect(await refusal(PgCode.queryCanceled), isA<TakeOnNotReached>());
+    expect(await refusal(DkCode.dkg30), isA<TakeOnFailed>());
+    expect(await refusal(DkCode.dkg11, {'field': 'moon', 'reason': 'full'}), isA<TakeOnFailed>());
+    expect(await refusal(DkCode.dkg11), isA<TakeOnFailed>());
     final client = SupabaseClient(
       'http://localhost:54321',
       'anon',
@@ -213,7 +215,7 @@ void main() {
       'verdict': line == 4 ? null : 'refused',
       'refusal': line == 4
           ? null
-          : {'code': 'DKG11', 'field': 'key', 'reason': 'repeated', 'line': 1, 'message': 'words'},
+          : {'code': DkCode.dkg11, 'field': 'key', 'reason': 'repeated', 'line': 1, 'message': 'words'},
       'remarks': [
         {'alike': 'name', 'record_id': 'r'},
       ],
@@ -223,10 +225,13 @@ void main() {
     final repository = answering([row(2), row(3), row(4)]);
     final page = await repository.lines('ws', 'b', filter: TakeOnFilter.remarked, after: 1, limit: 2);
     expect((page.rows.length, page.more), (2, true));
-    expect([for (final row in page.rows) row.values], [
-      null,
-      {'key': 'K3', 'name': 'Chair'},
-    ]);
+    expect(
+      [for (final row in page.rows) row.values],
+      [
+        null,
+        {'key': 'K3', 'name': 'Chair'},
+      ],
+    );
     expect((page.rows.first.refusal!.reason, page.rows.first.refusal!.otherLine), ('repeated', 1));
     expect(page.rows.first.remarks.single, (alike: TakeOnAlike.name, recordId: 'r'));
     final asked = sent.single.url.queryParameters;

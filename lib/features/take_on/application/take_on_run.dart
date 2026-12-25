@@ -2,6 +2,7 @@
 import 'dart:async';
 
 import '../../../core/ids/request_id.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/take_on_batch.dart';
 import '../domain/take_on_failure.dart';
 import '../domain/take_on_file.dart';
@@ -143,9 +144,15 @@ class TakeOnRun {
   Future<TakeOnStanding> _withValues(Future<TakeOnStanding> Function() call) async {
     try {
       return await call();
-    } on TakeOnRefused catch (refused) {
+    } on TakeOnRefused catch (refused, stack) {
       final file = _file;
       if (refused.why != TakeOnRefusal.batchValuesGone || file == null) rethrow;
+      TraceLogger.instance.warn(
+        'take_on',
+        'the values were emptied: the file is handed over again',
+        error: refused,
+        stackTrace: stack,
+      );
       await _stageAgain(file);
       return call();
     }
@@ -164,7 +171,13 @@ class TakeOnRun {
     try {
       await work();
       _tell(_progress._stopped());
-    } on TakeOnFailure catch (failure) {
+    } on TakeOnFailure catch (failure, stack) {
+      TraceLogger.instance.warn(
+        'take_on',
+        'the run stopped at ${_progress.step.name}',
+        error: failure,
+        stackTrace: stack,
+      );
       _tell(_progress._stopped(failure));
     } finally {
       ended.complete();
