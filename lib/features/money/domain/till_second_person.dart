@@ -7,6 +7,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 import 'till_discount_approval.dart';
 
+export 'till_discount_approval.dart' show TillApproval, TillApprovalRefusal, TillApprovalRefused, TillApproved, TillApprover;
+
 /// What a second person approves.
 enum TillSecondPersonAction {
   /// Money given back: on a correction, or a payment of an invoice taken back.

@@ -16,6 +16,7 @@ import 'till/demo_drawer_lists.dart';
 import 'till/demo_drawer_setup.dart';
 import 'till/demo_drawer_store.dart';
 import 'till/demo_drawer_tills.dart';
+import 'till/demo_second_person.dart';
 import 'till/demo_till_domain.dart';
 
 /// The settings the drawer's rules read, as the business set them.
@@ -58,6 +59,9 @@ class DemoTillDrawer implements TillDrawerPort {
   /// Whether the signed-in person may record outgoing payments (a paid-out above the limit).
   bool Function() get canRecordOutgoing => _t.canRecordOutgoing;
   set canRecordOutgoing(bool Function() read) => _t.canRecordOutgoing = read;
+
+  /// The second person this business's till and drawer ask.
+  DemoSecondPerson get second => _t.second;
 
   /// The signed-in member.
   String Function() get me => _t.me;
@@ -170,13 +174,14 @@ class DemoTillDrawer implements TillDrawerPort {
   /// #4367 -- the Demo's closed day, as the server keeps one (demo_drawer_day.dart).
   void seedClosedDay(
     String sessionId, {
-    required ({int minor, String purchaseId}) paidOut,
+    ({int minor, String purchaseId})? paidOut,
     required int countedMinor,
     required ({String code, String name}) reason,
     required String businessDate,
+    bool decidedAlone = false,
   }) =>
       _day.seedClosedDay(sessionId, paidOut: paidOut, countedMinor: countedMinor, reason: reason,
-          businessDate: businessDate);
+          businessDate: businessDate, decidedAlone: decidedAlone);
 
   @override
   Future<DayReport> dayReport(String workspaceId, {required String dayCloseId}) =>

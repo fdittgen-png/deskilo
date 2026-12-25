@@ -11,12 +11,15 @@ import '../../settings/settings.dart' show SettingScope, SettingVersion;
 import '../data/demo_till.dart';
 import '../data/demo_till_drawer.dart';
 import '../data/demo_till_saturday.dart' show seedDemoSaturday;
+import '../data/demo_till_second_person.dart';
 import '../data/demo_tse_connection.dart';
 import '../data/demo_tse_counter.dart';
 import '../data/demo_tse_signer.dart';
+import '../data/event_repository.dart' show FakeEventRepository;
 import '../data/till/demo_till_commissioning.dart';
 import '../demo_fixture.dart';
 import '../demo_space_pick.dart';
+import 'demo_decision_facts.dart' show demoDecisionFacts;
 import 'demo_routing_features.dart';
 import 'demo_space_routing_rules.dart';
 import 'demo_space_stock_kit.dart' show DemoStocks;
@@ -37,6 +40,16 @@ final List<SettingVersion> demoTillDeclarationSeed = [
       value: 'none',
       validFrom: 'v1',
     ),
+];
+
+/// Three businesses of the Demo want a second person at the till: above a difference of 10.00, and above 50.00 given
+/// back, 5.00 in Leipzig, whose till sells mugs.
+final List<SettingVersion> demoTillSecondPersonSeed = [
+  for (final (key, refundMinor) in const [(DemoSpaceKey.home, 5000), (DemoSpaceKey.leipzig, 500), (DemoSpaceKey.shop, 5000)])
+    for (final (name, limitMinor) in [('counter.refund_second_person', refundMinor), ('counter.difference_second_person', 1000)]) ...[
+      SettingVersion(scope: SettingScope.workspace, workspaceId: key.id, key: name, value: 'above', validFrom: 'v1'),
+      SettingVersion(scope: SettingScope.workspace, workspaceId: key.id, key: '${name}_limit_minor', value: limitMinor, validFrom: 'v1'),
+    ],
 ];
 
 /// The tills of a Demo session, one per business, each over its own drawer. They belong to the session's fixture, so an
@@ -70,9 +83,28 @@ class DemoTills {
       })
       ..canSeeFinances = (() => viewer.permissions.contains(WorkspacePermission.viewFinances))
       ..canRecordOutgoing = (() => viewer.permissions.contains(WorkspacePermission.recordOutgoingPayments))
-      ..me = (() => viewer.memberId ?? 'demo-member');
+      ..me = (() => viewer.memberId ?? 'demo-member')
+      ..second.me = (() => viewer.memberId ?? 'demo-member')
+      ..second.countPin = till.demoCountPin
+      ..second.facts = ((ws) => demoDecisionFacts(ref, ws))
+      ..second.rule = ((action) => switch (viewer.settings) {
+        final settings? => demoSecondPersonRuleOf(settings, action),
+        null => (mode: 'off', limitMinor: 0),
+      })
+      ..second.record = ((actor, payload) => _activityLog(ref)?.recordSoleDecision(actor, payload))
+      ..second.log = (() => switch (_activityLog(ref)) {
+        final log? => demoDecidedAloneAtTill(log),
+        null => const [],
+      });
     return till;
   }
+
+  /// The activity log of the open business, read when an entry is written or looked for and not with the till; null once
+  /// the container is gone.
+  static FakeEventRepository? _activityLog(Ref ref) => switch (ref.mounted ? ref.read(eventRepositoryProvider) : null) {
+    final FakeEventRepository log => log,
+    _ => null,
+  };
 }
 
 /// The till ports of the space being looked at.
@@ -84,6 +116,7 @@ List<Override> demoTillOverrides(DemoTills tills, DemoStocks stocks) => [
   }),
   counterBookPortProvider.overrideWith((ref) => tills.of(ref)),
   tillDrawerPortProvider.overrideWith((ref) => tills.of(ref).drawer!),
+  tillSecondPersonPortProvider.overrideWith((ref) => tills.of(ref).drawer!.second),
   tillOfflinePortProvider.overrideWith((ref) => tills.of(ref)),
   // #4369 -- the German TSE, kept in memory
   tseConnectionPortProvider.overrideWithValue(DemoTseConnection()),
@@ -126,6 +159,7 @@ DemoSpaces<DemoTill> demoTills(
         ..seed()
         ..seedGiftBaskets(),
     ), // #4367, #4372
+    DemoSpaceKey.shop => seedDemoShopClosedAlone(till),
     DemoSpaceKey.leipzig => seedDemoTseCounter(
       till,
     ), // #4369 -- a sale signed, one during an outage

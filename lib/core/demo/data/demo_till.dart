@@ -133,6 +133,9 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
   @override
   Future<CounterBookReceipt?> openDraft(String workspaceId) => _sale.openDraft(workspaceId);
 
+  /// The receipt this till made last, as the book reads it.
+  CounterBookReceipt get lastReceipt => _s.book.values.last.read();
+
   @override
   Future<CounterBook> book(String workspaceId) => _sale.book(workspaceId);
 

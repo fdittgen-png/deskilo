@@ -144,6 +144,25 @@ class DemoTillCorrection {
     if (rec.refunded + sum > rec.totals.grossMinor) {
       throw demoTillRefused(DkCode.dkl08, '{"reason":"refund_beyond"}');
     }
+    final second = _t.drawer?.second;
+    final givenBack = _s.book.values
+        .where((r) => r.correctsId == rec.correctsId)
+        .fold(sum, (a, r) => a + r.refunded);
+    if (second != null && second.wanted(TillSecondPersonAction.refund, givenBack)) {
+      await second.check(
+        workspaceId,
+        TillSecondPersonAsk(
+          requestId: requestId,
+          action: TillSecondPersonAction.refund,
+          subjectId: rec.id,
+          amountMinor: sum,
+        ),
+        measuredMinor: givenBack,
+        currency: _t.currency,
+        reference: rec.number,
+        approvalId: approvalId,
+      );
+    }
     rec.refunded += sum;
     // #4868 -- the money given back leaves that till: cash out of its drawer
     if (_s.soldOn[rec.id] case final till?) {
