@@ -31,6 +31,8 @@ import '../../core/ui/form_kit.dart';
 import '../../core/ui/master_data_field.dart';
 import '../../features/money/domain/house_prices.dart';
 import '../../features/money/domain/service_item.dart';
+import '../../features/money/providers/credit_providers.dart'
+    show businessChargesVatProvider;
 import '../../features/money/providers/money_providers.dart';
 import '../../features/workspace/domain/organisation.dart';
 import '../../features/workspace/domain/workspace.dart';
@@ -174,6 +176,21 @@ class _HousePricesPageState extends ConsumerState<HousePricesPage> {
     ),
   );
 
+  /// The rate being chosen for [row]: the one stored on it while the house
+  /// still has it among [rates], else the one its hint proposes.
+  TextEditingController _rate(HouseRow row, List<VatRate> rates) =>
+      _rates.putIfAbsent(
+        row.id,
+        () => TextEditingController(
+          text: rates.any((r) => r.id == row.vatRateId)
+              ? row.vatRateId
+              : proposedHouseRate(row, widget.birth.rateHints, rates)?.id ?? '',
+        ),
+      );
+
+  /// Saves the price and the rate named for [row] and offers it for sale, or
+  /// says what is missing. With no [rates] to choose from, no rate is sent:
+  /// the one stored on the row stays.
   Future<void> _activate(HouseRow row, List<VatRate> rates) async {
     final l10n = context.l10n;
     final read = readAmountInput(
@@ -206,7 +223,7 @@ class _HousePricesPageState extends ConsumerState<HousePricesPage> {
           row.id,
           ServiceChange(
             priceCents: read.minor,
-            vatRateId: rate ?? '',
+            vatRateId: rate,
             active: true,
           ),
         );
@@ -217,7 +234,7 @@ class _HousePricesPageState extends ConsumerState<HousePricesPage> {
         await terms.updatePackage(
           row.id,
           priceCents: read.minor,
-          vatRateId: rate ?? '',
+          vatRateId: rate,
           active: true,
         );
         ref
@@ -242,21 +259,14 @@ class _HousePricesPageState extends ConsumerState<HousePricesPage> {
     final packages =
         ref.watch(allPackagesProvider).value ??
         const []; // empty-ok: rows appear once read
+    final chargesVat = ref.watch(businessChargesVatProvider);
     final rates = [
       for (final r
           in ref.watch(vatRatesProvider).value ??
               const <VatRate>[]) // empty-ok: no rate offered until read
-        if (r.active) r,
+        if (chargesVat && r.active) r,
     ];
     final rows = houseRowsToName(services: services, packages: packages);
-    for (final row in rows) {
-      _rates.putIfAbsent(
-        row.id,
-        () => TextEditingController(
-          text: proposedHouseRate(row, widget.birth.rateHints, rates)?.id ?? '',
-        ),
-      );
-    }
     // Watched here because pageOpens only reads them: the lines appear and go
     // when a right or a function changes under the open page.
     ref
@@ -287,7 +297,7 @@ class _HousePricesPageState extends ConsumerState<HousePricesPage> {
               currency: widget.workspace.currencyCode,
               price: _price(row),
               rates: rates,
-              rate: _rates[row.id]!,
+              rate: rates.isEmpty ? null : _rate(row, rates),
               problem: _problems[row.id],
               onActivate: () => _activate(row, rates),
             ),
@@ -330,7 +340,8 @@ class _HousePricesPageState extends ConsumerState<HousePricesPage> {
   }
 }
 
-/// One row to name: its kind and name, its price, its rate and Activate.
+/// One row to name: its kind and name, its price, its rate (none in a house
+/// that charges no VAT) and Activate.
 class _HouseRowEditor extends StatelessWidget {
   const _HouseRowEditor({
     required this.row,
@@ -346,7 +357,7 @@ class _HouseRowEditor extends StatelessWidget {
   final String currency;
   final TextEditingController price;
   final List<VatRate> rates;
-  final TextEditingController rate;
+  final TextEditingController? rate;
   final String? problem;
   final VoidCallback onActivate;
 
@@ -371,7 +382,7 @@ class _HouseRowEditor extends StatelessWidget {
           helper: price.text.trim() == '0' ? l10n.houseFree : null,
           error: problem,
         ),
-        if (rates.isNotEmpty) ...[
+        if (rate case final rate?) ...[
           const FormGap.small(),
           MasterDataField(
             controller: rate,

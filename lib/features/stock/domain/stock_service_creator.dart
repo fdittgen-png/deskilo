@@ -48,3 +48,8 @@ abstract interface class StockServiceCreator {
   /// Changes the service of [itemId]: only what [change] names is sent.
   Future<void> change(String itemId, StockServiceChange change);
 }
+
+/// The VAT rates a group or an item may choose from in the business [workspaceId]: none while it is not registered for
+/// VAT. The rates stored before stay stored and are offered again once it registers.
+Future<List<StockVatChoice>> offeredVatChoices(StockServiceCreator? services, String workspaceId) async =>
+    services != null && await services.chargesVat(workspaceId) ? await services.vatChoices(workspaceId) : const [];
