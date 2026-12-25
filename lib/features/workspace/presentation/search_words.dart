@@ -42,6 +42,8 @@ String? _settingWordsFromS(AppLocalizations l10n, String key) => switch (key) {
   'sessions.booking_opens_days' => l10n.searchWordsSettingSessionsBookingOpensDays,
   'sessions.cancel_deadline_hours' => l10n.searchWordsSettingSessionsCancelDeadlineHours,
   'sessions.fee_period' => l10n.searchWordsSettingSessionsFeePeriod,
+  // the title of the card on which it is chosen
+  'sessions.kept_deposit_treatment' => l10n.keptDepositTitle,
   'sessions.late_cancel_cost' => l10n.searchWordsSettingSessionsLateCancelCost,
   'sessions.no_show_cost' => l10n.searchWordsSettingSessionsNoShowCost,
   'sessions.reminder_lead_minutes' => l10n.searchWordsSettingSessionsReminderLeadMinutes,
