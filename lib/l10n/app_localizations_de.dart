@@ -2891,6 +2891,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Betriebe nach Verfügbarkeit fragen';
 
   @override
+  String get availabilitySearchAnswers =>
+      'Was jedes Unternehmen geantwortet hat';
+
+  @override
   String get availabilitySearchCheapest => 'Am günstigsten';
 
   @override
@@ -15250,6 +15254,9 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get discoveryKindsLabel => 'Art des Unternehmens';
 
   @override
   String discoveryLoadedCount(

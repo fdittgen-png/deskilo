@@ -25,6 +25,9 @@ class MeFace extends StatelessWidget {
   const MeFace.business(String this.name, {super.key, required Color this.hue, this.size = MeLayout.faceSize})
     : icon = null;
 
+  /// How tall its letters are, as a share of it.
+  static const double _letters = 0.35;
+
   /// How much of its colour the ground of a sign takes.
   static const double _signGround = 0.14;
 
@@ -53,7 +56,10 @@ class MeFace extends StatelessWidget {
             : Text(
                 initialsOf(name!),
                 textScaler: TextScaler.noScaling,
-                style: Theme.of(context).textTheme.labelLarge?.meSelected.copyWith(color: hue == null ? t.accent : t.surface),
+                style: Theme.of(context).textTheme.labelLarge?.meSelected.copyWith(
+                  color: hue == null ? t.accent : t.surface,
+                  fontSize: size * _letters,
+                ),
               ),
       ),
     );

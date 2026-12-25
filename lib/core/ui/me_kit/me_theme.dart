@@ -100,6 +100,7 @@ ThemeData meThemeFrom(ThemeData base) {
       circularTrackColor: MeTokens.none,
     ),
     dialogTheme: derived.dialogTheme.copyWith(
+      constraints: const BoxConstraints(minWidth: MeLayout.searchWidth, maxWidth: MeLayout.dialogWidth),
       backgroundColor: t.surface,
       shape: const RoundedRectangleBorder(borderRadius: MeRadius.panelAll),
     ),

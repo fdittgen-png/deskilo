@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/ui/me_kit/me_peek.dart';
 import '../../../core/ui/scoped_messenger.dart';
 import 'class_offer_details.dart';
 import 'class_offers_board.dart';
@@ -26,18 +27,12 @@ class ClassDirectoryPanel extends StatelessWidget {
       child: booking != null
           ? ClassOfferDetails(desk: desk, classId: booking)
           : Scaffold(
-              body: SafeArea(
-                child: Column(
-                  children: [
-                    ListTile(
-                      leading: const CloseButton(),
-                      title: Text(title, style: Theme.of(context).textTheme.titleLarge),
-                    ),
-                    Expanded(
-                      child: ClassOffersBoard(desk: desk, name: title),
-                    ),
-                  ],
-                ),
+              backgroundColor: Colors.transparent,
+              body: MeSheet(
+                title: title,
+                closeKey: const ValueKey('class-directory-close'),
+                fills: true,
+                child: ClassOffersBoard(desk: desk, name: title),
               ),
             ),
     );

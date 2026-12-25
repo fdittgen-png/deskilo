@@ -265,6 +265,12 @@ abstract final class MeLayout {
   /// What a page is searched with, where it stands open beside the page's name.
   static const double searchWidth = 280;
 
+  /// The same on a page that is there to look for something.
+  static const double leadingSearchWidth = 400;
+
+  /// A question in the middle of the window: no wider than its words are read easily.
+  static const double dialogWidth = 480;
+
   /// An entry of a list is at least this tall.
   static const double entryHeight = 56;
 

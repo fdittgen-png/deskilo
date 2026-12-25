@@ -3609,6 +3609,10 @@
   "@availabilitySearchAction": {
     "description": "#2833 Discover action that opens the availability search over the listed businesses."
   },
+  "availabilitySearchAnswers": "What each business answered",
+  "@availabilitySearchAnswers": {
+    "description": "Heading over what each business that was asked answered."
+  },
   "availabilitySearchCheapest": "Cheapest",
   "@availabilitySearchCheapest": {
     "description": "#2833 marks the cheapest quoted current offer of a comparable group."
@@ -20114,6 +20118,10 @@
         "type": "int"
       }
     }
+  },
+  "discoveryKindsLabel": "Kind of business",
+  "@discoveryKindsLabel": {
+    "description": "What the line of kinds in Discover is, for a screen reader."
   },
   "discoveryLoadedCount": "Places loaded: {loaded} · shown: {shown} · directories answering: {answered} of {sources}",
   "@discoveryLoadedCount": {

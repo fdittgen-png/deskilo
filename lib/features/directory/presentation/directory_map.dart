@@ -17,6 +17,7 @@ import '../providers/directory_location_providers.dart';
 import '../providers/discovery_view_providers.dart';
 import 'directory_map_notices.dart';
 import 'directory_map_pins.dart';
+import 'place_look.dart';
 
 typedef _Point = ({PublicWorkspace workspace, DirectoryLocation location});
 
@@ -67,6 +68,13 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
   /// A line over the map keeps clear of the camera buttons on its right:
   /// their 48 dp column and its margins.
   static const _clearOfControls = 64.0;
+
+  /// How wide a place is on the map, and the selected one.
+  static const _pinWidth = 132.0, _targetWidth = 168.0;
+
+  /// Room around all the places in view: a pin stands over its place with
+  /// half of its width on either side.
+  static const _around = EdgeInsets.fromLTRB(_pinWidth / 2, 64, _pinWidth / 2, 32);
 
   int _tileFailures = 0;
   bool _tilesFailed = false;
@@ -158,7 +166,7 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
       final fit = CameraFit.bounds(
         bounds: LatLngBounds.fromPoints([
           for (final p in points) LatLng(p.location.latitude, p.location.longitude),
-        ]), padding: const EdgeInsets.all(64), maxZoom: _detailZoom,
+        ]), padding: _around, maxZoom: _detailZoom,
       );
       if (animate) {
         final next = fit.fit(_controller.camera);
@@ -328,7 +336,7 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
                   for (final p in located)
                     LatLng(p.location.latitude, p.location.longitude),
                 ]),
-                padding: const EdgeInsets.all(64),
+                padding: _around,
                 maxZoom: _detailZoom,
               ),
       );
@@ -426,12 +434,13 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
               for (final p in located)
                 Marker(
                   point: LatLng(p.location.latitude, p.location.longitude),
-                  width: p.workspace == target ? 168 : 132,
+                  width: p.workspace == target ? _targetWidth : _pinWidth,
                   height: p.workspace == target ? 66 : 56,
                   alignment: Alignment.topCenter,
                   child: DirectoryMapPin(
                     key: ValueKey('directory-pin-${p.workspace.source}/${p.workspace.id}'),
                     name: p.workspace.name,
+                    hue: placeHueOf(context, p.workspace),
                     selected: p.workspace == target,
                     onTap: () => widget.onSelect(p.workspace),
                   ),

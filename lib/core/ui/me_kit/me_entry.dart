@@ -40,6 +40,7 @@ class MeEntry extends StatelessWidget {
     this.lines = const [],
     this.corner,
     this.button,
+    this.buttonOpens = false,
     this.open = false,
     this.strong = false,
     this.said,
@@ -68,6 +69,10 @@ class MeEntry extends StatelessWidget {
   /// The one thing most people come for; it stands under the words where the line has no room for it.
   final Widget? button;
 
+  /// Whether a tap on the words does what the [button] does. It is then for a finger and a mouse: the keyboard and a screen
+  /// reader have the button, and do not meet the same thing twice.
+  final bool buttonOpens;
+
   /// Whether it is drawn as a block: the conversation being read, the next date of the day.
   final bool open;
 
@@ -84,39 +89,38 @@ class MeEntry extends StatelessWidget {
     final button = this.button;
     final words = Semantics(
       container: true,
-      button: onTap == null ? null : true,
+      button: onTap == null || buttonOpens ? null : true,
       selected: open ? true : null,
       label: said,
       child: InkWell(
-      onTap: onTap,
-      borderRadius: MeRadius.entryAll,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: MeLayout.entryHeight),
+        onTap: onTap,
+        canRequestFocus: !buttonOpens,
+        excludeFromSemantics: buttonOpens,
+        borderRadius: MeRadius.entryAll,
         child: Padding(
           padding: const EdgeInsets.all(MeSpace.s2),
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (from case final from?) ...[_When(from: from, to: to), const SizedBox(width: MeSpace.s2)],
-              // the block has the colour along its edge
-              MeBar(color: open ? MeTokens.none : (settled ? color : t.interactiveBorder)),
-              const SizedBox(width: MeSpace.s3),
+              const SizedBox(width: MeSpace.s1 + MeSpace.s3),
               if (face case final face?) ...[face, const SizedBox(width: MeSpace.s3)],
               Expanded(child: _words(context)),
             ],
           ),
         ),
       ),
-      ),
     );
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: MeSpace.s2, vertical: MeSpace.hair / 2),
       child: _Ground(
-        color: color,
-        stands: settled,
-        shown: open,
+        color: settled ? color : t.interactiveBorder,
+        bar: open ? null : MeSpace.s2 + (from == null ? 0 : _When.widthIn(context) + MeSpace.s2),
+        block: open ? TileShape(color: color, stands: settled) : null,
         child: button == null
             ? words
             : WordsAndButton(
+                first: MeLayout.entryHeight,
                 words: words,
                 button: Padding(padding: const EdgeInsetsDirectional.only(end: MeSpace.s2), child: button),
               ),
@@ -130,50 +134,40 @@ class MeEntry extends StatelessWidget {
       color: standing == MeStanding.past ? t.secondaryText : t.text,
       decoration: standing == MeStanding.over ? TextDecoration.lineThrough : null,
     );
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: ExcludeSemantics(
-                excluding: said != null,
-                child: Text(title, style: strong ? name?.meSelected : name),
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: _least),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: ExcludeSemantics(
+                  excluding: said != null,
+                  child: Text(title, style: strong ? name?.meSelected : name),
+                ),
               ),
-            ),
-            if (corner != null) ...[const SizedBox(width: MeSpace.s2), corner],
-          ],
-        ),
-        for (final line in lines)
-          ExcludeSemantics(
-            excluding: said != null && line is! MeEntryControl,
-            child: DefaultTextStyle.merge(style: text.bodySmall?.copyWith(color: t.secondaryText), child: line),
+              if (corner != null) ...[const SizedBox(width: MeSpace.s2), corner],
+            ],
           ),
-      ],
+          for (final line in lines)
+            ExcludeSemantics(
+              excluding: said != null && line is! MeEntryControl,
+              child: DefaultTextStyle.merge(style: text.bodySmall?.copyWith(color: t.secondaryText), child: line),
+            ),
+        ],
+      ),
     );
   }
+
+  /// What the words of an entry of one line are centred in, so that they stand beside the middle of its face.
+  static const double _least = MeLayout.entryHeight - 2 * MeSpace.s2;
 }
 
 /// A line of an entry that is a control: it says itself, also where the words of the entry are said in another way.
 abstract interface class MeEntryControl implements Widget {}
-
-/// The bar before an entry: the colour of its business, as in the calendar's list.
-class MeBar extends StatelessWidget {
-  const MeBar({super.key, required this.color});
-
-  final Color color;
-
-  /// As tall as the title and one line under it.
-  static const double _height = 36;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: MeSpace.s1,
-    height: _height,
-    decoration: ShapeDecoration(color: color, shape: const StadiumBorder()),
-  );
-}
 
 /// The words of an entry's state, with its sign: an hourglass while it waits.
 class MeStandingWords extends StatelessWidget {
@@ -199,13 +193,18 @@ class _When extends StatelessWidget {
   final String from;
   final String? to;
 
+  /// The room it takes, grown with the reader's letters.
+  static double widthIn(BuildContext context) => MediaQuery.textScalerOf(context).scale(MeLayout.timeWidth);
+
   @override
   Widget build(BuildContext context) {
     final t = MeTokens.of(context), text = Theme.of(context).textTheme;
-    return SizedBox(
-      width: MediaQuery.textScalerOf(context).scale(MeLayout.timeWidth),
+    return Container(
+      width: widthIn(context),
+      constraints: const BoxConstraints(minHeight: MeEntry._least),
       child: Column(
         mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(from, style: text.labelLarge?.copyWith(color: t.text)),
@@ -216,20 +215,32 @@ class _When extends StatelessWidget {
   }
 }
 
-/// The ground of an entry: the calendar's block where it is [shown], nothing where the entry is a line.
+/// What an entry stands on: the calendar's [block] with the colour of its business along its edge, or nothing but the same
+/// colour as a [bar] before its words, as tall as all there is of it.
 class _Ground extends StatelessWidget {
-  const _Ground({required this.color, required this.stands, required this.shown, required this.child});
+  const _Ground({required this.color, required this.bar, required this.block, required this.child});
 
   final Color color;
-  final bool stands;
-  final bool shown;
+
+  /// How far from its beginning the bar stands; null where there is a block.
+  final double? bar;
+  final Widget? block;
   final Widget child;
 
   @override
   Widget build(BuildContext context) => Stack(
     children: [
-      // kept when it is not shown, so that an entry keeps its state when it is opened
-      Positioned.fill(child: shown ? TileShape(color: color, stands: stands) : const SizedBox.shrink()),
+      // there in both, so that an entry keeps its state when it is opened
+      Positioned.fill(child: block ?? const SizedBox.shrink()),
+      PositionedDirectional(
+        start: bar ?? 0,
+        top: MeSpace.s2,
+        bottom: MeSpace.s2,
+        width: MeSpace.s1,
+        child: bar == null
+            ? const SizedBox.shrink()
+            : DecoratedBox(decoration: ShapeDecoration(color: color, shape: const StadiumBorder())),
+      ),
       Material(type: MaterialType.transparency, child: child),
     ],
   );

@@ -13,26 +13,38 @@ class MeColumns extends StatelessWidget {
   /// The least a column takes, at the reader's normal size.
   final double least;
 
-  /// What a face, a name and a short line of an entry need.
+  /// What a face, a name and a short line of an entry need, and what one needs that has more to say or to do.
   static const double entry = 300;
+  static const double wide = 400;
 
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, room) {
-      final columns = max(1, room.maxWidth ~/ MediaQuery.textScalerOf(context).scale(least));
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
+  /// How many columns of [least] there are in [room].
+  static int fitting(BuildContext context, double room, {double least = entry}) =>
+      max(1, room ~/ MediaQuery.textScalerOf(context).scale(least));
+
+  /// [children] in lines of [columns], for a list that builds a line when it comes into sight.
+  static List<Widget> lines(List<Widget> children, int columns) => columns == 1
+      ? children
+      : [
           for (var first = 0; first < children.length; first += columns)
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 for (var i = first; i < first + columns; i++)
-                  Expanded(child: i < children.length ? children[i] : const SizedBox.shrink()),
+                  Expanded(
+                    child: i < children.length
+                        // the keyboard and a screen reader go through one entry before the next
+                        ? FocusTraversalGroup(child: Semantics(container: true, child: children[i]))
+                        : const SizedBox.shrink(),
+                  ),
               ],
             ),
-        ],
-      );
-    },
+        ];
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, room) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: lines(children, fitting(context, room.maxWidth, least: least)),
+    ),
   );
 }

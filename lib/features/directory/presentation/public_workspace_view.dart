@@ -9,17 +9,18 @@ import '../../../core/backend/backend_settings.dart';
 import '../../../core/backend/connected_installation_providers.dart';
 import '../../../core/backend/secondary_federation.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/links/link_launcher.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/public_network/public_network_negotiator.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/personal_theme.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/kit/copy_value.dart';
-import '../../../core/ui/kit/kit_card.dart';
 import '../../../core/ui/kit/page_back_button.dart';
+import '../../../core/ui/me_kit/me_page.dart';
+import '../../../core/ui/me_kit/me_peek.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../core/ui/server_label.dart';
 import '../../auth/providers/auth_providers.dart';
@@ -30,26 +31,31 @@ import '../providers/directory_providers.dart';
 import '../providers/discovery_listing_providers.dart';
 import 'connect_with_identity_sheet.dart';
 import 'messenger/inquiry_sheet.dart';
+import 'place_look.dart';
 import 'public_profile_facts.dart';
-import 'public_profile_image.dart';
 import 'public_profile_refresh_notice.dart';
 import 'public_services_section.dart';
+import 'public_workspace_contacts.dart';
 import 'saved_place_button.dart';
 import 'space_offers.dart';
 import 'workspace_feedback.dart';
 
+/// The page of a listed place: what it is, what can be done there, what it offers and how it is reached. It stands on a page
+/// of its own, or in Me's peek beside what the person was looking at.
 class PublicWorkspaceView extends ConsumerWidget {
   const PublicWorkspaceView({
     super.key,
     required this.workspace,
     this.preview = false,
-    this.personal = false,
+    this.inPeek = false,
   });
   final PublicWorkspace workspace;
+
+  /// Whether the business looks at its own page before others do: nothing can be asked from it.
   final bool preview;
 
-  /// Opened from Me: the page wears the personal theme.
-  final bool personal;
+  /// Whether it stands in Me's peek, which is put away and not gone back from.
+  final bool inPeek;
 
   /// Whether [workspace]'s server can be used for [action] now. A server
   /// this account is not connected to opens the identity sheet (#1834);
@@ -114,23 +120,6 @@ class PublicWorkspaceView extends ConsumerWidget {
         ) ==
         true;
   }
-
-  Widget _link(
-    WidgetRef ref,
-    PublicWorkspace workspace,
-    String field,
-    String label,
-  ) => TextButton.icon(
-    key: ValueKey('public-workspace-view-open-$field'),
-    icon: const Icon(Icons.open_in_new),
-    label: Text(label),
-    onPressed: () {
-      final uri = Uri.tryParse(workspace.text(field));
-      if (uri != null && uri.scheme == 'https' && uri.userInfo.isEmpty) {
-        unawaited(ref.read(linkLauncherProvider)(uri));
-      }
-    },
-  );
 
   Future<void> _chat(
     BuildContext context,
@@ -233,84 +222,6 @@ class PublicWorkspaceView extends ConsumerWidget {
     return ok;
   }
 
-  /// What the space published, then its contacts.
-  List<Widget> _details(
-    BuildContext context,
-    WidgetRef ref,
-    PublicWorkspace workspace, {
-    required bool withdrawn,
-  }) {
-    final l = context.l10n;
-    Widget link(String field, String label) =>
-        _link(ref, workspace, field, label);
-    final email = workspace.text('email');
-    final phone = workspace.text('phone');
-    final hasWebsite = workspace.text('website').isNotEmpty;
-    final hasPlan = workspace.text('plan_url').isNotEmpty;
-    final hasContacts = workspace.contacts.isNotEmpty;
-    return [
-      PublicProfileFacts(workspace: workspace),
-      // What the space published to be reached by: one card.
-      if (email.isNotEmpty ||
-          phone.isNotEmpty ||
-          hasWebsite ||
-          hasPlan ||
-          hasContacts)
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-          child: KitCard(
-            key: const ValueKey('public-workspace-contact-card'),
-            padding: AppSpacing.smAll,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Semantics(
-                  header: true,
-                  child: Text(l.publicProfileContacts, style: Theme.of(context).textTheme.titleMedium),
-                ),
-                if (email.isNotEmpty)
-                  Padding(
-                    padding: AppSpacing.smAll,
-                    child: SelectableText(email),
-                  ),
-                if (phone.isNotEmpty)
-                  Padding(
-                    padding: AppSpacing.smAll,
-                    child: SelectableText(phone),
-                  ),
-                if (hasWebsite) link('website', l.portalWebsite),
-                if (hasPlan) link('plan_url', l.portalPublicPlan),
-                for (final contact in workspace.contacts)
-                  ListTile(
-                    title: Text(contact.name),
-                    subtitle: Text(
-                      contact.owner
-                          ? (l.portalOwner)
-                          : (l.portalAdmin),
-                    ),
-                    trailing:
-                        !withdrawn &&
-                            contact.available &&
-                            contact.userId != null
-                        ? IconButton(
-                            key: ValueKey(
-                              'public-workspace-chat-${contact.userId}',
-                            ),
-                            tooltip: l.portalChat,
-                            icon: const Icon(Icons.chat_outlined),
-                            onPressed: preview
-                                ? null
-                                : () => _chat(context, ref, workspace, contact),
-                          )
-                        : null,
-                  ),
-              ],
-            ),
-          ),
-        ),
-    ];
-  }
-
   /// A coworking space, or a business whose installation publishes no kind
   /// (the page's words before kinds existed).
   bool _coworking(PublicWorkspace workspace) =>
@@ -345,14 +256,57 @@ class PublicWorkspaceView extends ConsumerWidget {
                 )
               : null,
         ),
-        Text(
-          l.spacePreviewPrivacy,
-          key: const ValueKey('public-workspace-privacy'),
-          style: Theme.of(context).textTheme.bodySmall
-              ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4),
+          child: Text(
+            l.spacePreviewPrivacy,
+            key: const ValueKey('public-workspace-privacy'),
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText),
+          ),
         ),
       ],
     ];
+  }
+
+  /// Where it is, on which server it lives and who runs it, a quiet line each.
+  Widget _where(BuildContext context, PublicWorkspace workspace) {
+    final l = context.l10n, address = workspace.text('address');
+    final runBy = switch (PublicHostType.fromWire(workspace.text('host_type'))) {
+      PublicHostType.association => l.spaceRunByAssociation,
+      PublicHostType.company => l.spaceRunByCompany,
+      PublicHostType.person => l.spaceRunByPerson,
+    };
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4),
+      child: DefaultTextStyle.merge(
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: MeTokens.of(context).secondaryText),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (address.isNotEmpty)
+              CopyValue(
+                value: address,
+                child: MeSignLine(
+                  Icons.location_on_outlined,
+                  child: Text(address, key: const ValueKey('public-workspace-address')),
+                ),
+              ),
+            if (workspace.source.isNotEmpty)
+              MeSignLine(
+                Icons.dns_outlined,
+                child: Text(
+                  serverLabel(l, workspace.source),
+                  key: const ValueKey('public-workspace-installation'),
+                ),
+              ),
+            MeSignLine(
+              Icons.badge_outlined,
+              child: Text(runBy, key: const ValueKey('public-workspace-run-by')),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -373,88 +327,88 @@ class PublicWorkspaceView extends ConsumerWidget {
           );
     final withdrawn = live is AsyncData<PublicWorkspace?> && live.value == null;
     final workspace = live?.value ?? this.workspace;
-    final runBy = switch (PublicHostType.fromWire(workspace.text('host_type'))) {
-      PublicHostType.association => l.spaceRunByAssociation,
-      PublicHostType.company => l.spaceRunByCompany,
-      PublicHostType.person => l.spaceRunByPerson,
-    };
-    final page = Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        // Back and the bookmark; only a preview says what it is.
-        title: preview ? Text(l.portalPreview) : null,
-        actions: [
-          SavedPlaceButton(
-            workspace: workspace,
-            iconOnly: true,
-            enabled: !preview,
-            keyPrefix: 'public-workspace-bookmark-',
-          ),
-        ],
-      ),
-      body: ListView(
-        padding: AppSpacing.mdAll,
-        children: [
-          PublicProfileImage(workspace: workspace),
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            workspace.name,
-            style: Theme.of(context).textTheme.headlineSmall,
-          ),
-          if (workspace.text('address').isNotEmpty)
-            CopyValue(
-              value: workspace.text('address'),
-              child: Text(
-                workspace.text('address'),
-                key: const ValueKey('public-workspace-address'),
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ),
-          if (workspace.source.isNotEmpty)
-            Text(
-              serverLabel(l, workspace.source),
-              key: const ValueKey('public-workspace-installation'),
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-            ),
+    final asks = _takesInquiries(workspace, withdrawn: withdrawn);
+    final told = ListView(
+      padding: const EdgeInsets.only(bottom: MeSpace.s8),
+      children: [
+        for (final part in [
+          PlacePicture(workspace),
+          _where(context, workspace),
           Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.xs),
-            child: Text(
-              runBy,
-              key: const ValueKey('public-workspace-run-by'),
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: MeSpace.s2),
+            child: WorkspaceFeedback(workspace: workspace, full: true),
           ),
-          WorkspaceFeedback(workspace: workspace, full: true),
           PublicProfileRefreshNotice(workspace: this.workspace, state: live),
           if (withdrawn)
-            Padding(
-              padding: AppSpacing.smAll,
-              child: Text(
-                key: const ValueKey('public-workspace-withdrawn'),
-                l.portalNoLongerPublished,
-              ),
+            MeNotice(
+              key: const ValueKey('public-workspace-withdrawn'),
+              icon: Icons.location_off_outlined,
+              text: l.portalNoLongerPublished,
             ),
           ..._actions(context, ref, workspace, withdrawn: withdrawn),
           PublicServicesSection(
             services: workspace.services,
-            onAsk: _takesInquiries(workspace, withdrawn: withdrawn)
-                ? (service) =>
-                      _writeToHosts(context, ref, workspace, about: service)
-                : null,
+            hue: placeHueOf(context, workspace),
+            onAsk: asks ? (service) => _writeToHosts(context, ref, workspace, about: service) : null,
           ),
-          ..._details(context, ref, workspace, withdrawn: withdrawn),
-        ],
-      ),
+          PublicProfileFacts(workspace: workspace),
+          PublicWorkspaceContacts(
+            workspace: workspace,
+            answers: !withdrawn,
+            onChat: preview ? null : (contact) => unawaited(_chat(context, ref, workspace, contact)),
+          ),
+        ])
+          Align(
+            alignment: AlignmentDirectional.topStart,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
+              child: part,
+            ),
+          ),
+      ],
     );
-    // Opened from Me, the page wears the personal theme like the rest of Me.
-    return personal
-        ? Theme(data: personalThemeFrom(Theme.of(context)), child: page)
-        : page;
+    final face = PlaceFace(workspace, keys: 'public-workspace'), about = Text(placeTownAndKind(l, workspace));
+    final mark = SavedPlaceButton(
+      workspace: workspace,
+      iconOnly: true,
+      enabled: !preview,
+      keyPrefix: 'public-workspace-bookmark-',
+    );
+    final reading = live?.isLoading ?? false;
+    return inPeek
+        // a page in the peek has a Scaffold of its own, for what is said about what was asked from it
+        ? Scaffold(
+            backgroundColor: Colors.transparent,
+            body: MeSheet(
+              title: workspace.name,
+              face: face,
+              about: about,
+              tools: [mark],
+              closeKey: const ValueKey('public-workspace-close'),
+              fills: true,
+              reading: reading,
+              child: told,
+            ),
+          )
+        : MePage(
+            title: workspace.name,
+            face: face,
+            about: about,
+            mark: mark,
+            back: PageBackButton.fallback(context),
+            said: [
+              // only a preview says what it is
+              if (preview)
+                MeNotice(
+                  key: const ValueKey('public-workspace-preview'),
+                  icon: Icons.visibility_outlined,
+                  color: MeTokens.of(context).accent,
+                  text: l.portalPreview,
+                ),
+            ],
+            reading: reading,
+            child: told,
+          );
   }
 }
 

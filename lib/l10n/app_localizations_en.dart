@@ -2848,6 +2848,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Search these businesses for availability';
 
   @override
+  String get availabilitySearchAnswers => 'What each business answered';
+
+  @override
   String get availabilitySearchCheapest => 'Cheapest';
 
   @override
@@ -15102,6 +15105,9 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get discoveryKindsLabel => 'Kind of business';
 
   @override
   String discoveryLoadedCount(

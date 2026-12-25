@@ -4213,6 +4213,12 @@ abstract class AppLocalizations {
   /// **'Search these businesses for availability'**
   String get availabilitySearchAction;
 
+  /// Heading over what each business that was asked answered.
+  ///
+  /// In en, this message translates to:
+  /// **'What each business answered'**
+  String get availabilitySearchAnswers;
+
   /// #2833 marks the cheapest quoted current offer of a comparable group.
   ///
   /// In en, this message translates to:
@@ -22937,6 +22943,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{One directory cannot narrow by kind: it was not asked.} other{{count} directories cannot narrow by kind: they were not asked.}}'**
   String discoveryKindUncovered(int count);
+
+  /// What the line of kinds in Discover is, for a screen reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of business'**
+  String get discoveryKindsLabel;
 
   /// Shown as a text in discovery list view (directory). Placeholders: {loaded} (int), {shown} (int), {answered} (int), {sources} (int). The number is not a count: it is a figure after a label and a colon or in brackets, read as a value; the sentence has no noun to agree with. [not a count: loaded, shown, answered, sources]
   ///

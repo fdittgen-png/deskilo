@@ -95,6 +95,39 @@ class _MeFoldState extends State<MeFold> {
   );
 }
 
+/// One thing said in a line after the sign of what it is about: an address, the hours, who may read it.
+class MeSignLine extends StatelessWidget {
+  const MeSignLine(this.sign, {super.key, this.said, required this.child});
+
+  final IconData sign;
+
+  /// What the sign stands for, for whoever does not see it.
+  final String? said;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = DefaultTextStyle.of(context).style;
+    // as tall as a line of the words, so that the sign stands in the middle of the first of them
+    final line = MediaQuery.textScalerOf(context).scale(style.fontSize ?? MeSpace.s4) * (style.height ?? 1);
+    return Padding(
+      padding: const EdgeInsets.only(top: MeSpace.hair),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            height: line,
+            child: Icon(sign, size: MeSpace.s4, semanticLabel: said, color: MeTokens.of(context).secondaryText),
+          ),
+          const SizedBox(width: MeSpace.s1),
+          Flexible(child: child),
+        ],
+      ),
+    );
+  }
+}
+
 /// Something a person has to know before they read on, over the things it is about: which business did not answer, that a
 /// message may not have arrived. It is said in [text], what can be done about it on its button, both by whoever knows them.
 class MeNotice extends StatelessWidget {

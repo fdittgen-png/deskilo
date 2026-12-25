@@ -5,17 +5,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/ui/empty_state.dart';
-import '../../../core/ui/kit/retry_notice.dart';
+import '../../../core/ui/me_kit/me_columns.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/motion.dart';
 import '../../workspace/presentation/business_kind_names.dart';
 import '../domain/discovery_paging.dart';
 import '../domain/public_workspace.dart';
 import '../providers/discovery_listing_providers.dart';
 import '../providers/discovery_search_providers.dart';
-import '../providers/saved_places_providers.dart';
 import 'directory_row.dart';
+import 'discovery_narrowing.dart';
 
 /// The host a source is named by on screen.
 String _sourceLabel(String origin) {
@@ -150,262 +150,162 @@ class _DiscoveryListState extends ConsumerState<DiscoveryListView> {
     return selected ? KeyedSubtree(key: _selectedRow, child: row) : row;
   }
 
-  /// What follows a source's cards: its progress, its failure with a
+  DiscoveryListing get _listing => ref.read(discoveryListingProvider(widget.filter).notifier);
+
+  /// The way to more, quietly under what is there.
+  Widget _more(String key, String label, VoidCallback onPressed) => Align(
+    alignment: AlignmentDirectional.centerStart,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: MeSpace.s2),
+      // recorder-key-exempt: every way to more is keyed by its caller
+      child: TextButton(key: ValueKey(key), onPressed: onPressed, child: Text(label)),
+    ),
+  );
+
+  /// What follows a source's places: its progress, its failure with a
   /// retry of the same page, or the way to its next page.
-  Widget? _footer(BuildContext context, WidgetRef ref, SourceListing s) {
-    final l = context.l10n;
-    final name = _sourceLabel(s.origin);
-    void more() => ref
-        .read(discoveryListingProvider(widget.filter).notifier)
-        .more(s.origin);
-    return switch (s.status) {
-      SourceStatus.loading => const Padding(
-        padding: AppSpacing.smAll,
-        child: LinearProgressIndicator(),
+  Widget? _footer(SourceListing source) {
+    final l10n = context.l10n, name = _sourceLabel(source.origin), origin = source.origin;
+    void more() => _listing.more(origin);
+    return switch (source.status) {
+      SourceStatus.loading => const LinearProgressIndicator(minHeight: MeSpace.hair),
+      SourceStatus.failed => MeNotice(
+        text: l10n.discoverySourceFailed(name),
+        action: l10n.commonRetry,
+        actionKey: ValueKey('directory-source-retry-$origin'),
+        onAction: more,
       ),
-      SourceStatus.failed => Row(
-        children: [
-          Expanded(child: Text(l.discoverySourceFailed(name))),
-          TextButton(
-            key: ValueKey('directory-source-retry-${s.origin}'),
-            onPressed: more,
-            child: Text(l.commonRetry),
-          ),
-        ],
-      ),
-      SourceStatus.ready when s.more => Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: TextButton(
-          key: ValueKey('directory-source-more-${s.origin}'),
-          onPressed: more,
-          child: Text(l.discoveryShowMoreFrom(name)),
-        ),
+      SourceStatus.ready when source.more => _more(
+        'directory-source-more-$origin',
+        l10n.discoveryShowMoreFrom(name),
+        more,
       ),
       SourceStatus.ready => null,
     };
   }
 
-  Widget? _moreSources(BuildContext context, WidgetRef ref) {
-    final l = context.l10n;
-    void more() => ref
-        .read(discoveryListingProvider(widget.filter).notifier)
-        .moreSources();
-    if (results.sourcesLoading) return const LinearProgressIndicator();
+  Widget? _moreSources() {
+    final l10n = context.l10n;
+    void more() => _listing.moreSources();
+    if (results.sourcesLoading) return const LinearProgressIndicator(minHeight: MeSpace.hair);
     if (results.sourcesFailed) {
-      return Row(
-        children: [
-          Expanded(child: Text(l.discoveryMoreDirectoriesFailed)),
-          TextButton(
-            key: const ValueKey('directory-sources-retry'),
-            onPressed: more,
-            child: Text(l.commonRetry),
-          ),
-        ],
+      return MeNotice(
+        text: l10n.discoveryMoreDirectoriesFailed,
+        action: l10n.commonRetry,
+        actionKey: const ValueKey('directory-sources-retry'),
+        onAction: more,
       );
     }
-    if (!results.moreSources) return null;
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: TextButton(
-        key: const ValueKey('directory-portal-more-directories'),
-        onPressed: more,
-        child: Text(l.portalMoreDirectories),
-      ),
-    );
+    return results.moreSources ? _more('directory-portal-more-directories', l10n.portalMoreDirectories, more) : null;
   }
 
   /// What an empty list says: no saved place, what to type before a search,
-  /// or what was typed and the way to start over.
-  List<Widget> _emptyState(bool savedOnly) {
-    final l = context.l10n;
+  /// or what was looked for and the way to start over.
+  Widget _nothing({required bool savedOnly}) {
+    final l10n = context.l10n, typed = query.trim();
+    Widget way(String key, String label, VoidCallback onPressed) =>
+        // recorder-key-exempt: every way out is keyed by its caller
+        FilledButton.tonal(key: ValueKey(key), onPressed: onPressed, child: Text(label));
+    Widget clear() => way('directory-clear-search', l10n.discoveryClearSearch, widget.onClear);
     if (savedOnly) {
-      return [
-        EmptyState(
-          key: const ValueKey('directory-empty-saved'),
-          icon: Icons.bookmark_border,
-          title: l.discoveryNoSaved,
-        ),
-      ];
+      return MeNothing(
+        key: const ValueKey('directory-empty-saved'),
+        icon: Icons.bookmark_border_rounded,
+        text: l10n.discoveryNoSaved,
+      );
     }
-    if (widget.filter.hasFacets) return _noFacetMatch();
-    if (widget.filter.kind case final kind?) return _noKindMatch(kind);
-    if (query.trim().isEmpty) {
-      return [
-        EmptyState(
-          key: const ValueKey('directory-start'),
-          icon: Icons.travel_explore_outlined,
-          title: l.discoveryStartTitle,
-          subtitle: l.discoveryStartBody,
-        ),
-      ];
-    }
-    return [
-      EmptyState(
-        key: const ValueKey('directory-no-match'),
-        icon: Icons.search_off_outlined,
-        title: l.discoveryNoMatchTitle(query.trim()),
-      ),
-      Center(
-        child: OutlinedButton(
-          key: const ValueKey('directory-clear-search'),
-          onPressed: widget.onClear,
-          child: Text(l.discoveryClearSearch),
-        ),
-      ),
-    ];
-  }
-
-  /// #2832 — facts asked for and no business that answered publishes all of
-  /// them: said as that (a directory that was not asked is the notice's), with
-  /// the way back to every business.
-  List<Widget> _noFacetMatch() {
-    final l = context.l10n;
-    return [
-      EmptyState(
+    // #2832 -- facts asked for and no business that answered publishes all of them: said as that (a directory that was not
+    // asked is the notice's), with the way back to every business
+    if (widget.filter.hasFacets) {
+      return MeNothing(
         key: const ValueKey('directory-facet-no-match'),
-        icon: Icons.search_off_outlined,
-        title: l.discoveryFacetNoMatch,
-      ),
-      Center(
-        child: OutlinedButton(
-          key: const ValueKey('directory-facet-clear'),
-          onPressed: widget.onClearFacets,
-          child: Text(l.discoveryFiltersClear),
-        ),
-      ),
-    ];
-  }
-
-  /// #3554 — a kind chosen and nothing of it found: said with the kind's
-  /// name, with the way back to every kind (and out of the words typed).
-  List<Widget> _noKindMatch(String kind) {
-    final l = context.l10n;
-    return [
-      EmptyState(
+        icon: Icons.search_off_rounded,
+        text: l10n.discoveryFacetNoMatch,
+        button: way('directory-facet-clear', l10n.discoveryFiltersClear, widget.onClearFacets),
+      );
+    }
+    // #3554 -- a kind chosen and nothing of it found: said with the kind's name, with the way back to every kind (and out
+    // of the words typed)
+    if (widget.filter.kind case final kind?) {
+      return MeNothing(
         key: const ValueKey('directory-kind-no-match'),
-        icon: Icons.search_off_outlined,
-        title: l.discoveryKindNoMatch(businessKindChipLabel(l, kind) ?? kind),
-      ),
-      Wrap(
-        alignment: WrapAlignment.center,
-        spacing: AppSpacing.sm,
-        children: [
-          OutlinedButton(
-            key: const ValueKey('directory-kind-show-all'),
-            onPressed: widget.onAllKinds,
-            child: Text(l.discoveryKindAll),
-          ),
-          if (query.trim().isNotEmpty)
-            OutlinedButton(
-              key: const ValueKey('directory-clear-search'),
-              onPressed: widget.onClear,
-              child: Text(l.discoveryClearSearch),
-            ),
-        ],
-      ),
-    ];
-  }
-
-  /// A directory that did not answer is one line with its Retry beside the
-  /// results that loaded -- never instead of them; the counts and the names
-  /// are for whoever asks: behind Details.
-  List<Widget> _notices() {
-    final l = context.l10n;
-    final refused = results.refused;
-    return [
-      if (refused.isNotEmpty)
-        Padding(
-          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-          child: RetryNotice(
-            key: const ValueKey('directory-portal-directory-unavailable'),
-            text: l.discoveryDirectoriesDidNotAnswer(refused.length),
-            retryLabel: l.commonRetry,
-            onRetry: () =>
-                ref.invalidate(discoveryListingProvider(widget.filter)),
-          ),
+        icon: Icons.search_off_rounded,
+        text: l10n.discoveryKindNoMatch(businessKindChipLabel(l10n, kind) ?? kind),
+        button: Wrap(
+          alignment: WrapAlignment.center,
+          spacing: MeSpace.s2,
+          runSpacing: MeSpace.s2,
+          children: [
+            way('directory-kind-show-all', l10n.discoveryKindAll, widget.onAllKinds),
+            if (typed.isNotEmpty) clear(),
+          ],
         ),
-      // #3554 — a source that cannot narrow by kind was not asked: its
-      // businesses are missing from this result, not absent from it. #2832 —
-      // the same for the published facts.
-      if (results.uncovered.isNotEmpty)
-        Padding(
-          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-          child: Text(
-            key: ValueKey(
-              widget.filter.hasFacets
-                  ? 'directory-facet-uncovered'
-                  : 'directory-kind-uncovered',
-            ),
-            widget.filter.hasFacets
-                ? l.discoveryFacetsUncovered(results.uncovered.length)
-                : l.discoveryKindUncovered(results.uncovered.length),
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-        ),
-    ];
+      );
+    }
+    return typed.isEmpty
+        ? MeNothing(
+            key: const ValueKey('directory-start'),
+            icon: Icons.travel_explore_outlined,
+            text: l10n.discoveryStartTitle,
+            hint: l10n.discoveryStartBody,
+          )
+        : MeNothing(
+            key: const ValueKey('directory-no-match'),
+            icon: Icons.search_off_rounded,
+            text: l10n.discoveryNoMatchTitle(typed),
+            button: clear(),
+          );
   }
 
   /// Details, at the END of the list: the counts and the names of the
   /// directories that did not answer, for whoever asks.
   List<Widget> _detailsAtEnd(int loaded, int shown) {
-    final l = context.l10n;
-    final refused = results.refused;
+    final l10n = context.l10n, refused = results.refused;
+    final quiet = Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText);
     return [
       Align(
         alignment: AlignmentDirectional.centerStart,
-        child: TextButton.icon(
-          key: const ValueKey('directory-details'),
-          onPressed: () => setState(() => _details = !_details),
-          icon: Icon(_details ? Icons.expand_less : Icons.expand_more),
-          label: Text(
-            l.bookingOpenDetails,
-            style: Theme.of(context).textTheme.bodySmall,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: MeSpace.s2),
+          child: TextButton.icon(
+            key: const ValueKey('directory-details'),
+            onPressed: () => setState(() => _details = !_details),
+            icon: Icon(_details ? Icons.expand_less_rounded : Icons.expand_more_rounded),
+            label: Text(l10n.bookingOpenDetails, style: quiet),
           ),
         ),
       ),
-      if (_details) ...[
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: Text(
-            key: const ValueKey('directory-loaded-count'),
-            l.discoveryLoadedCount(
-              loaded,
-              shown,
-              results.answered,
-              results.sources.length,
-            ),
-            style: Theme.of(context).textTheme.bodySmall,
+      if (_details)
+        for (final (key, text) in [
+          (
+            const ValueKey('directory-loaded-count'),
+            l10n.discoveryLoadedCount(loaded, shown, results.answered, results.sources.length),
           ),
-        ),
-        if (refused.isNotEmpty)
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: Text(
-              refused.join('\n'),
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+          if (refused.isNotEmpty) (const ValueKey('directory-refused'), refused.join('\n')),
+        ])
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4),
+            child: Text(text, key: key, style: quiet),
           ),
-      ],
     ];
   }
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l10n;
-    // Saved places exist only for someone signed in at the personal home;
-    // the filter narrows the loaded places to them.
-    final canSave = ref.watch(savedPlacesNamespaceProvider).value != null;
-    final savedOnly = canSave && ref.watch(discoverSavedOnlyProvider);
-    final saved = ref.watch(savedPlacesProvider).value ?? const [];
-    bool shows(PublicWorkspace w) =>
-        !savedOnly || saved.any((p) => p.matches(w));
-    final loaded = results.workspaces;
-    final shown = loaded.where(shows).length;
+    final kept = discoverSaved(ref);
+    return LayoutBuilder(
+      builder: (context, room) => _places(kept, MeColumns.fitting(context, room.maxWidth, least: MeColumns.wide)),
+    );
+  }
+
+  /// The places [kept] lets through, source by source, in [columns] beside each other.
+  Widget _places(DiscoverSaved kept, int columns) {
+    final loaded = results.workspaces, shown = loaded.where(kept.shows).length;
     final held = <String>{};
     final order = <String>{
       for (final s in results.sources)
         for (final w in s.cards)
-          if (shows(w)) '${w.source}/${w.id}',
+          if (kept.shows(w)) '${w.source}/${w.id}',
     }.toList();
     _shownRows = order.length;
     _selectedAt = widget.selected == null
@@ -413,45 +313,19 @@ class _DiscoveryListState extends ConsumerState<DiscoveryListView> {
         : order.indexOf('${widget.selected!.source}/${widget.selected!.id}');
     return ListView(
       controller: _scroll,
-      padding: AppSpacing.mdAll,
+      padding: const EdgeInsets.only(bottom: MeSpace.s8),
       children: [
-        ..._notices(),
-        // A card this version cannot interpret is not shown; its
-        // installation is named, the rest still is.
-        if (results.incompatible.isNotEmpty)
-          Text(
-            key: const ValueKey('directory-incompatible'),
-            '${l.portalDirectoryIncompatible}\n'
-            '${results.incompatible.join('\n')}',
-          ),
-        if (canSave)
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: FilterChip(
-              key: const ValueKey('directory-saved-filter'),
-              label: Text(l.discoverySavedFilter),
-              selected: savedOnly,
-              onSelected: (_) =>
-                  ref.read(discoverSavedOnlyProvider.notifier).toggle(),
-            ),
-          ),
-        if (shown == 0) ..._emptyState(savedOnly),
+        if (shown == 0) _nothing(savedOnly: kept.only),
         for (final s in results.sources) ...[
-          if (results.sources.length > 1 &&
-              (s.cards.any(shows) || s.status != SourceStatus.ready || s.more))
-            Padding(
-              padding: const EdgeInsets.only(top: AppSpacing.md),
-              child: Text(
-                key: ValueKey('directory-source-${s.origin}'),
-                _sourceLabel(s.origin),
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-            ),
-          for (final w in s.cards)
-            if (shows(w) && held.add('${w.source}/${w.id}')) _row(w),
-          ?_footer(context, ref, s),
+          if (results.sources.length > 1 && (s.cards.any(kept.shows) || s.status != SourceStatus.ready || s.more))
+            MeHeading(_sourceLabel(s.origin), key: ValueKey('directory-source-${s.origin}')),
+          ...MeColumns.lines([
+            for (final w in s.cards)
+              if (kept.shows(w) && held.add('${w.source}/${w.id}')) _row(w),
+          ], columns),
+          ?_footer(s),
         ],
-        ?_moreSources(context, ref),
+        ?_moreSources(),
         ..._detailsAtEnd(loaded.length, shown),
       ],
     );

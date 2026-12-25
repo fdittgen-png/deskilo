@@ -35,16 +35,40 @@ class MePageScope extends InheritedWidget {
 /// What a page is searched with: a field beside its name where there is room, a sign that opens one where there is not.
 @immutable
 class MeSearch {
-  const MeSearch({required this.hint, required this.onChanged, this.fieldKey, this.openKey, this.clearKey});
+  const MeSearch({
+    required this.hint,
+    required this.onChanged,
+    this.typed,
+    this.ask,
+    this.leads = false,
+    this.autofocus = false,
+    this.fieldKey,
+    this.openKey,
+    this.clearKey,
+  });
 
   final String hint;
 
   /// With every letter, and with nothing when the search is put away.
   final ValueChanged<String> onChanged;
+
+  /// The page's own text, where it keeps what was typed or empties it; the head's otherwise.
+  final TextEditingController? typed;
+
+  /// How a search is sent that others have to answer: when the person asks for it, and not with every letter.
+  final MeAsk? ask;
+
+  /// Whether the page is there to look for something: its field then has a line of its own where the name leaves no room
+  /// for it, and is never behind a sign.
+  final bool leads;
+  final bool autofocus;
   final Key? fieldKey;
   final Key? openKey;
   final Key? clearKey;
 }
+
+/// The button that sends what was typed: what it is called, its key, and where it is sent.
+typedef MeAsk = ({String label, Key key, ValueChanged<String> send});
 
 /// A page of Me: [title], [tools], what it is narrowed by, and its [child].
 class MePage extends StatelessWidget {
@@ -60,6 +84,7 @@ class MePage extends StatelessWidget {
     this.inPanel = false,
     this.search,
     this.tools = const [],
+    this.mark,
     this.moreKey = const ValueKey('me-page-more'),
     this.narrowing = const [],
     this.said = const [],
@@ -87,6 +112,9 @@ class MePage extends StatelessWidget {
   final bool inPanel;
   final MeSearch? search;
   final List<BoardTool> tools;
+
+  /// What the person marks the page with, a bookmark: it is in sight at every width.
+  final Widget? mark;
 
   /// The key of the three dots behind which the tools stand that have no room.
   final Key moreKey;
@@ -160,12 +188,17 @@ class _Head extends StatefulWidget {
 }
 
 class _HeadState extends State<_Head> {
-  final _typed = TextEditingController();
+  final _own = TextEditingController();
   bool _searching = false;
+
+  /// The room from which on the field of a page that is there to look for something stands beside its name.
+  static const double _beside = 720;
+
+  TextEditingController get _typed => widget.page.search?.typed ?? _own;
 
   @override
   void dispose() {
-    _typed.dispose();
+    _own.dispose();
     super.dispose();
   }
 
@@ -179,6 +212,28 @@ class _HeadState extends State<_Head> {
 
   @override
   Widget build(BuildContext context) {
+    final search = widget.page.search;
+    if (search == null || !search.leads) return _named(context, search);
+    return LayoutBuilder(
+      builder: (context, room) {
+        final beside = room.maxWidth >= MediaQuery.textScalerOf(context).scale(_beside);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _named(context, beside ? search : null),
+            if (!beside)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(MeSpace.s4, 0, MeSpace.s4, MeSpace.s1),
+                child: _field(search, autofocus: search.autofocus),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  /// The line with the name and the tools, and with [search] where it stands on it.
+  Widget _named(BuildContext context, MeSearch? search) {
     final back = _back(context), scope = _scope(context);
     final start = back ?? scope?.start, end = back == null ? scope?.end : null;
     return ConstrainedBox(
@@ -191,9 +246,9 @@ class _HeadState extends State<_Head> {
             Expanded(
               child: FirstThatFits(
                 children: [
-                  _line(context, ToolbarRoom.names),
-                  _line(context, ToolbarRoom.signs),
-                  _line(context, ToolbarRoom.menus),
+                  _line(context, ToolbarRoom.names, search),
+                  _line(context, ToolbarRoom.signs, search),
+                  _line(context, ToolbarRoom.menus, search),
                 ],
               ),
             ),
@@ -215,8 +270,8 @@ class _HeadState extends State<_Head> {
         : null;
   }
 
-  Widget _line(BuildContext context, ToolbarRoom room) {
-    final page = widget.page, search = page.search;
+  Widget _line(BuildContext context, ToolbarRoom room, MeSearch? search) {
+    final page = widget.page;
     if (search != null && _searching && room != ToolbarRoom.names) {
       return Row(
         children: [
@@ -239,7 +294,10 @@ class _HeadState extends State<_Head> {
           if (room == ToolbarRoom.names)
             Padding(
               padding: const EdgeInsetsDirectional.only(start: MeSpace.s4),
-              child: SizedBox(width: MeLayout.searchWidth, child: _field(search)),
+              child: SizedBox(
+                width: search.leads ? MeLayout.leadingSearchWidth : MeLayout.searchWidth,
+                child: _field(search, autofocus: search.autofocus),
+              ),
             )
           else
             IconButton(
@@ -249,6 +307,7 @@ class _HeadState extends State<_Head> {
               onPressed: () => _search(on: true),
             ),
         if (page.tools.isNotEmpty) BoardTools(tools: page.tools, room: room, moreKey: page.moreKey),
+        ?page.mark,
       ],
     );
   }
@@ -262,6 +321,16 @@ class _HeadState extends State<_Head> {
     pill: true,
     dense: true,
     onChanged: search.onChanged,
+    onSubmitted: search.ask?.send,
+    action: switch (search.ask) {
+      (:final label, :final key, :final send) => IconButton(
+        key: key,
+        tooltip: label,
+        icon: const Icon(Icons.arrow_forward_rounded),
+        onPressed: () => send(_typed.text),
+      ),
+      null => null,
+    },
   );
 }
 

@@ -123,6 +123,7 @@ class _MePlaceState extends ConsumerState<MePlace> {
               ?_button(l10n, main),
             ],
           ),
+          buttonOpens: true,
           onTap: switch ((main.action, main.local)) {
             (PersonalSpaceAction.open, final local?) => () => openMySpace(ref, context, local),
             (PersonalSpaceAction.requestStatus, _) => () => context.push(Routes.applications),

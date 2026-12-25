@@ -2886,6 +2886,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Cerca disponibilità presso queste attività';
 
   @override
+  String get availabilitySearchAnswers => 'Che cosa ha risposto ogni attività';
+
+  @override
   String get availabilitySearchCheapest => 'Il più economico';
 
   @override
@@ -15221,6 +15224,9 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get discoveryKindsLabel => 'Tipo di attività';
 
   @override
   String discoveryLoadedCount(

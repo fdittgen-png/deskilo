@@ -2,6 +2,8 @@
 //
 // What a page of Me is narrowed by: one choice among a few views, and the line of businesses, each in its own hue, that
 // began in the calendar.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:schedule_board/schedule_board.dart' show FirstThatFits;
 
@@ -61,14 +63,17 @@ class MeChoice<T extends Object> extends StatelessWidget {
   );
 }
 
-/// What a page is narrowed by: its [choice] of views, then its [line] of businesses; under one another in a window that
-/// has no room for both. How what is left is ordered stands at the [end] of the line.
+/// What a page is narrowed by: its [choice] of views, then its [line] of chips; under one another in a window that has no
+/// room for both, and wherever something stands at the [end] of the first line: how what is left is ordered.
 class MeNarrowing extends StatelessWidget {
-  const MeNarrowing({super.key, required this.choice, this.line, this.end});
+  const MeNarrowing({super.key, required this.choice, this.line, this.end = const []});
 
   final Widget choice;
   final Widget? line;
-  final Widget? end;
+
+  /// What stands at the end of the line of the choice, from the way that says most to the one that takes least: the first
+  /// that fits is taken.
+  final List<Widget> end;
 
   /// The room from which on both stand on one line.
   static const double _together = 720;
@@ -81,17 +86,22 @@ class MeNarrowing extends StatelessWidget {
         padding: const EdgeInsetsDirectional.only(start: MeSpace.s4, end: MeSpace.s2),
         child: choice,
       );
-      if (end case final end?) {
-        return Row(
-          children: [
-            Expanded(child: Align(alignment: AlignmentDirectional.centerStart, child: views)),
-            Padding(padding: const EdgeInsetsDirectional.only(end: MeSpace.s2), child: end),
-          ],
-        );
-      }
-      if (line == null) return Align(alignment: AlignmentDirectional.centerStart, child: views);
-      if (room.maxWidth < _together) {
-        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [views, line]);
+      final Widget first = end.isEmpty
+          ? Align(alignment: AlignmentDirectional.centerStart, child: views)
+          : FirstThatFits(
+              children: [
+                for (final end in end)
+                  Row(
+                    children: [
+                      Expanded(child: Align(alignment: AlignmentDirectional.centerStart, child: views)),
+                      Padding(padding: const EdgeInsetsDirectional.only(end: MeSpace.s2), child: end),
+                    ],
+                  ),
+              ],
+            );
+      if (line == null) return first;
+      if (end.isNotEmpty || room.maxWidth < _together) {
+        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [first, line]);
       }
       return Row(
         children: [
@@ -106,6 +116,59 @@ class MeNarrowing extends StatelessWidget {
       );
     },
   );
+}
+
+/// A line of chips that scrolls sideways, named by [label] for a screen reader. The [chosen] one is brought into sight when
+/// the line is first shown: a page that is opened narrowed says by what.
+class MeChipLine extends StatefulWidget {
+  const MeChipLine({super.key, required this.label, required this.chips, this.chosen});
+
+  final String label;
+  final List<Widget> chips;
+
+  /// The place of the chosen chip among [chips].
+  final int? chosen;
+
+  @override
+  State<MeChipLine> createState() => _MeChipLineState();
+}
+
+class _MeChipLineState extends State<MeChipLine> {
+  final _chosen = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_chosen.currentContext case final chip?) unawaited(Scrollable.ensureVisible(chip, alignment: 0.5));
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: widget.label,
+    container: true,
+    child: EdgeFadeScroll(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4, vertical: MeSpace.s1),
+        child: Row(
+          spacing: MeSpace.s2,
+          children: [
+            for (final (i, chip) in widget.chips.indexed)
+              i == widget.chosen ? KeyedSubtree(key: _chosen, child: chip) : chip,
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// What stands between two kinds of chips on one line.
+class MeChipDivider extends StatelessWidget {
+  const MeChipDivider({super.key});
+
+  @override
+  Widget build(BuildContext context) => const SizedBox(height: MeSpace.s6, child: VerticalDivider(width: 1));
 }
 
 /// The businesses a page is narrowed by, on one line that scrolls sideways, with [more] choices after them.
@@ -132,37 +195,29 @@ class MeBusinessLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n, t = MeTokens.of(context);
-    return Semantics(
+    final l10n = context.l10n, t = MeTokens.of(context), ids = businesses.keys.toList();
+    return MeChipLine(
       label: l10n.meCalendarBusinessFilter,
-      container: true,
-      child: EdgeFadeScroll(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4, vertical: MeSpace.s1),
-          child: Row(
-            spacing: MeSpace.s2,
-            children: [
-              MeSourceChip(
-                chipKey: ValueKey('$keys-all'),
-                label: l10n.meCalendarAllBusinesses,
-                icon: Icons.layers_outlined,
-                selected: chosen == null,
-                onSelected: () => onChosen(null),
-              ),
-              for (final MapEntry(key: id, value: name) in businesses.entries)
-                MeSourceChip(
-                  chipKey: ValueKey('$keys-$id'),
-                  label: name,
-                  hue: t.sourceHueOf(id),
-                  selected: chosen == id,
-                  onSelected: () => onChosen(id),
-                ),
-              if (more.isNotEmpty) const SizedBox(height: MeSpace.s6, child: VerticalDivider(width: 1)),
-              ...more,
-            ],
-          ),
+      chosen: chosen == null ? 0 : ids.indexOf(chosen!) + 1,
+      chips: [
+        MeSourceChip(
+          chipKey: ValueKey('$keys-all'),
+          label: l10n.meCalendarAllBusinesses,
+          icon: Icons.layers_outlined,
+          selected: chosen == null,
+          onSelected: () => onChosen(null),
         ),
-      ),
+        for (final MapEntry(key: id, value: name) in businesses.entries)
+          MeSourceChip(
+            chipKey: ValueKey('$keys-$id'),
+            label: name,
+            hue: t.sourceHueOf(id),
+            selected: chosen == id,
+            onSelected: () => onChosen(id),
+          ),
+        if (more.isNotEmpty) const MeChipDivider(),
+        ...more,
+      ],
     );
   }
 }

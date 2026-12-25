@@ -45,6 +45,7 @@ class MeSheet extends StatelessWidget {
     this.tools = const [],
     this.closeKey,
     this.fills = false,
+    this.reading = false,
     this.button,
     required this.child,
   });
@@ -63,6 +64,9 @@ class MeSheet extends StatelessWidget {
 
   /// Whether it takes all the height there is, with its [button] at the very end.
   final bool fills;
+
+  /// Whether what is shown is being read again.
+  final bool reading;
   final Widget? button;
   final Widget child;
 
@@ -105,6 +109,7 @@ class MeSheet extends StatelessWidget {
                 ],
               ),
             ),
+            if (reading) const LinearProgressIndicator(minHeight: MeSpace.hair),
             if (fills) Expanded(child: child) else Flexible(child: child),
             if (button case final button?)
               Padding(

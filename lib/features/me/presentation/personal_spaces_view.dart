@@ -177,21 +177,24 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
         // recorder-key-exempt: each view has its own key
         onChosen: (filter) => setState(() => _filter = filter),
       ),
-      end: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          MeSpacesSortMenu(
-            sort: prefs.shownSort,
-            named: wide,
-            onSort: (sort) => unawaited(ref.read(spacePrefsProvider.notifier).setSort(sort)),
+      end: [
+        for (final named in const [true, false])
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              MeSpacesSortMenu(
+                sort: prefs.shownSort,
+                named: named,
+                onSort: (sort) => unawaited(ref.read(spacePrefsProvider.notifier).setSort(sort)),
+              ),
+              // a phone has no room for two places beside each other
+              if (wide) ...[
+                _layout('grid', l10n.mySpacesLayoutGrid, Icons.grid_view_outlined, Icons.grid_view_rounded, beside: true),
+                _layout('list', l10n.mySpacesLayoutList, Icons.view_agenda_outlined, Icons.view_agenda, beside: false),
+              ],
+            ],
           ),
-          // a phone has no room for two beside each other
-          if (wide) ...[
-            _layout('grid', l10n.mySpacesLayoutGrid, Icons.grid_view_outlined, Icons.grid_view_rounded, beside: true),
-            _layout('list', l10n.mySpacesLayoutList, Icons.view_agenda_outlined, Icons.view_agenda, beside: false),
-          ],
-        ],
-      ),
+      ],
     );
   }
 

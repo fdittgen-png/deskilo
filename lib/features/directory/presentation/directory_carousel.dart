@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
 
-import '../../../core/text/initials.dart';
-import '../../../core/theme/app_radius.dart';
-import '../../../core/theme/app_spacing.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../domain/public_workspace.dart';
+import 'place_look.dart';
 import 'workspace_feedback.dart';
 
 /// The workspaces of the map as cards to swipe through, under the map.
@@ -62,68 +62,42 @@ class _DirectoryCarouselState extends State<DirectoryCarousel> {
     super.dispose();
   }
 
+  /// How tall a card is, at the reader's normal size: a name and two lines of an address.
+  static const double _height = 104;
+
   @override
   Widget build(BuildContext context) {
     if (widget.workspaces.isEmpty) return const SizedBox.shrink();
-    final theme = Theme.of(context);
+    final t = MeTokens.of(context);
     return SizedBox(
-      height: 112,
+      height: MediaQuery.textScalerOf(context).scale(_height),
       child: PageView.builder(
         key: const ValueKey('directory-carousel'),
         controller: _pages,
         itemCount: widget.workspaces.length,
         onPageChanged: (i) => widget.onSelect(widget.workspaces[i]),
         itemBuilder: (context, i) {
-          final w = widget.workspaces[i];
-          final selected = widget.selected != null &&
-              widget.selected!.id == w.id &&
-              widget.selected!.source == w.source;
+          final place = widget.workspaces[i], address = place.text('address');
+          final id = '${place.source}/${place.id}';
           return Padding(
-            padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.xs, vertical: AppSpacing.sm),
-            child: Material(
-              color: theme.colorScheme.surface,
-              elevation: selected ? 6 : 2,
-              borderRadius: AppRadius.lgAll,
-              child: InkWell(
-                key: ValueKey('directory-card-${w.source}/${w.id}'),
-                borderRadius: AppRadius.lgAll,
-                onTap: () => widget.onOpen(w),
-                child: Padding(
-                  padding: AppSpacing.mdAll,
-                  child: Row(children: [
-                    CircleAvatar(
-                      backgroundColor: selected
-                          ? theme.colorScheme.primary
-                          : theme.colorScheme.primaryContainer,
-                      foregroundColor: selected
-                          ? theme.colorScheme.onPrimary
-                          : theme.colorScheme.onPrimaryContainer,
-                      child: Text(initialOf(w.name)),
-                    ),
-                    const SizedBox(width: AppSpacing.md),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(w.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.titleMedium),
-                          const SizedBox(height: 2),
-                          Text(w.text('address'),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                  color: theme.colorScheme.onSurfaceVariant)),
-                        ],
-                      ),
-                    ),
-                    WorkspaceFeedback(workspace: w),
-                    Icon(Icons.chevron_right,
-                        color: theme.colorScheme.onSurfaceVariant),
-                  ]),
+            padding: const EdgeInsets.fromLTRB(MeSpace.s1, MeSpace.s1, MeSpace.s1, MeSpace.s3),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: t.surface,
+                borderRadius: MeRadius.cardAll,
+                boxShadow: MeElevation.e3(t),
+              ),
+              child: Center(
+                child: MeEntry(
+                  key: ValueKey('directory-card-$id'),
+                  title: place.name,
+                  hue: placeHueOf(context, place),
+                  face: PlaceFace(place, keys: 'directory-card-picture-$id', size: MeLayout.faceSize),
+                  corner: WorkspaceFeedback(workspace: place),
+                  lines: [
+                    if (address.isNotEmpty) Text(address, maxLines: 2, overflow: TextOverflow.ellipsis),
+                  ],
+                  onTap: () => widget.onOpen(place),
                 ),
               ),
             ),

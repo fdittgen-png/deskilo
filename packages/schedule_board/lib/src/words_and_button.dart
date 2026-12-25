@@ -9,44 +9,56 @@ import 'look.dart';
 /// The words of a line and its button at the end: beside each other, or the button below where it would leave the words too
 /// little room. That is decided by the button alone, so lines with the same button all look the same.
 class WordsAndButton extends StatelessWidget {
-  const WordsAndButton({required this.words, this.button, super.key});
+  const WordsAndButton({required this.words, this.button, this.first, super.key});
 
   final Widget words;
   final Widget? button;
+
+  /// How tall a line is at least, for words that may go on far below it: the button then stands beside that first part of
+  /// them. In the middle of the words where it is null.
+  final double? first;
 
   /// The least a line keeps for its words beside a button, at the usual size of text.
   static const double _least = 232;
 
   @override
-  Widget build(BuildContext context) =>
-      _Line(least: BoardLook.grown(context, _least), direction: Directionality.of(context), children: [words, ?button]);
+  Widget build(BuildContext context) => _Line(
+    least: BoardLook.grown(context, _least),
+    first: first,
+    direction: Directionality.of(context),
+    children: [words, ?button],
+  );
 }
 
 class _Line extends MultiChildRenderObjectWidget {
-  const _Line({required this.least, required this.direction, required super.children});
+  const _Line({required this.least, required this.first, required this.direction, required super.children});
 
   final double least;
+  final double? first;
   final TextDirection direction;
 
   @override
-  RenderObject createRenderObject(BuildContext context) => _RenderLine(least, direction);
+  RenderObject createRenderObject(BuildContext context) => _RenderLine(least, first, direction);
 
   @override
-  void updateRenderObject(BuildContext context, _RenderLine renderObject) => renderObject.follow(least, direction);
+  void updateRenderObject(BuildContext context, _RenderLine renderObject) =>
+      renderObject.follow(least, first, direction);
 }
 
 class _Place extends ContainerBoxParentData<RenderBox> {}
 
 class _RenderLine extends RenderBox
     with ContainerRenderObjectMixin<RenderBox, _Place>, RenderBoxContainerDefaultsMixin<RenderBox, _Place> {
-  _RenderLine(this._least, this._direction);
+  _RenderLine(this._least, this._first, this._direction);
 
   double _least;
+  double? _first;
   TextDirection _direction;
 
-  void follow(double least, TextDirection direction) {
-    if (least == _least && direction == _direction) return;
+  void follow(double least, double? first, TextDirection direction) {
+    if (least == _least && first == _first && direction == _direction) return;
     _least = least;
+    _first = first;
     _direction = direction;
     markNeedsLayout();
   }
@@ -64,6 +76,8 @@ class _RenderLine extends RenderBox
     words.layout(BoxConstraints.tightFor(width: below ? width : width - taken.width), parentUsesSize: true);
     final height = below ? words.size.height + taken.height : math.max(words.size.height, taken.height);
     final leftwards = _direction == TextDirection.rtl;
+    // what the button stands in the middle of
+    final beside = math.min(height, math.max(_first ?? height, taken.height));
     (words.parentData! as _Place).offset = Offset(
       leftwards && !below ? taken.width : 0,
       below ? 0 : (height - words.size.height) / 2,
@@ -71,7 +85,7 @@ class _RenderLine extends RenderBox
     if (button != null) {
       (button.parentData! as _Place).offset = Offset(
         leftwards ? 0 : width - taken.width,
-        below ? words.size.height : (height - taken.height) / 2,
+        below ? words.size.height : (beside - taken.height) / 2,
       );
     }
     size = constraints.constrain(Size(width, height));

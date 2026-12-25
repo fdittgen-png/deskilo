@@ -59,6 +59,10 @@
   "@availabilitySearchOpenHost": {
     "description": "#2833 opens the business's public page from its result."
   },
+  "availabilitySearchAnswers": "What each business answered",
+  "@availabilitySearchAnswers": {
+    "description": "Heading over what each business that was asked answered."
+  },
   "availabilityOutcomeAvailable": "Available",
   "@availabilityOutcomeAvailable": {
     "description": "#2833 outcome: the business has room, quoted price."
