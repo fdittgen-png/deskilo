@@ -679,7 +679,7 @@ Eine Rechnung oder eine Lastschrift ist gekommen und soll an die Stelle dessen t
 **Schritte**
 
 1. Öffnen Sie [Wiederkehrende Kosten](app:/money/recurring-costs) und tippen Sie auf den Vertrag. Unter **Fälligkeiten** ist jeder Termin **Erwartet**, **Teilweise zugeordnet** oder **Zugeordnet**.
-2. Tippen Sie bei einem Termin auf **Rechnung zuordnen**. Wählen Sie die **Rechnung** und die **Zeile der Rechnung** und geben Sie den **Gedeckter Betrag** ein.
+2. Tippen Sie bei einem Termin auf **Rechnung zuordnen**. Wählen Sie die **Rechnung** und die **Zeile der Rechnung** und geben Sie unter **Gedeckter Betrag** die Summe ein.
 3. Ist nur die Lastschrift da, öffnen Sie ihre Bewegung unter [Kontoauszüge](app:/money/bank). Wählen Sie unter **Von einem Vertrag erwartet** den Termin, den sie bezahlt, und tippen Sie auf **Lieferantenrechnung erfassen**.
 4. Das Formular nennt den Termin. Nach dem Speichern geht die Rechnung zur Genehmigung und wird diesem Termin zugeordnet.
 
@@ -751,7 +751,7 @@ Der Mietvertrag oder ein gemieteter Raum erwartet jeden Monat Miete, und Sie mö
 
 1. Tippen Sie in **Mietvertrag** oder **Gemietete Räume** auf **Fälligkeiten**.
 2. Lesen Sie jeden Monat: **Erwartet**, **Teilweise zugeordnet** oder **Zugeordnet**.
-3. Tippen Sie bei einem Monat auf **Rechnung zuordnen**. Wählen Sie die **Rechnung** und die **Zeile der Rechnung** und geben Sie den **Gedeckter Betrag** ein.
+3. Tippen Sie bei einem Monat auf **Rechnung zuordnen**. Wählen Sie die **Rechnung** und die **Zeile der Rechnung** und geben Sie unter **Gedeckter Betrag** die Summe ein.
 4. Weicht die Rechnung von dem ab, was der Monat erwartet, tippen Sie auf **Abweichung akzeptieren** und schreiben Sie **Warum die Rechnung abweicht**.
 5. Eine falsche Zuordnung machen Sie mit **Rückgängig** und Begründung rückgängig.
 
