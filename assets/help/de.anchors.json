@@ -428,6 +428,7 @@
   "user.invoicing.records-location": "Wo die Aufzeichnungen aufbewahrt werden",
   "user.invoicing.accounting-state": "Neue Buchhaltungsarbeit stoppen",
   "user.invoicing.bi": "Business-Analysen",
+  "user.invoicing.bi-classes": "Kurse in den Analysen",
   "user.invoicing.bi-costs": "Kosten, Fälligkeiten und geteilte Kosten in der Analyse",
   "user.advanced.overview": "Erweitert",
   "user.advanced.environments": "Ein Space hat zwei Seiten",

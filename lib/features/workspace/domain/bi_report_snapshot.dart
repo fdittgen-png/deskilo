@@ -18,28 +18,24 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/codes/pg_code.dart';
 import 'bi_batch.dart';
+import 'bi_class_scope.dart' show BiTeacherName;
+import 'bi_export_question.dart';
 import 'bi_query.dart';
 import 'bi_report_definition.dart';
 import 'bi_report_edit.dart';
-import 'bi_result.dart';
+import 'bi_snapshot_figure.dart';
 import 'kpi_contract.dart';
+import 'kpi_session_sales.dart';
+import 'kpi_sessions.dart';
+
+export 'bi_export_question.dart' show BiLeftOutReason, BiWindow, biPeriodMonths;
+export 'bi_snapshot_figure.dart' show BiSnapshotFigure;
 
 /// The files a snapshot may become.
 enum BiExportFormat {
   pdf,
   csv,
   xlsx,
-}
-
-/// Why a visual of the report is not in an export.
-enum BiLeftOutReason {
-  /// The figure is not one this export answers yet: the server said so
-  /// (its per-figure `0A000`), or this client does not know the metric.
-  notExportable,
-
-  /// Its filters or grouping are not ones this export answers; the total
-  /// is never printed in place of the narrower figure.
-  unsupportedScope,
 }
 
 /// How one export failed, as the person can act on it.
@@ -59,6 +55,9 @@ enum BiExportFailure {
 
   /// Nothing in the report can be exported.
   empty,
+
+  /// The period is a week, and every figure left out for it counts in whole months: nothing else is left to export.
+  week,
 
   /// The request was malformed or the answer did not hold together.
   invalid,
@@ -87,7 +86,7 @@ class BiSnapshotItem {
     required this.visual,
     required this.periods,
     required this.keys,
-    this.levelId,
+    this.filter,
   });
 
   final int pageIndex;
@@ -100,7 +99,9 @@ class BiSnapshotItem {
 
   /// The request key of each period, in [periods] order.
   final List<String> keys;
-  final String? levelId;
+
+  /// The one filter the figure is narrowed to; null for the whole business.
+  final BiReportFilter? filter;
 }
 
 class BiLeftOut {
@@ -132,14 +133,17 @@ class BiSnapshotPlan {
   final List<BiBatchRequest> requests;
 }
 
-/// `[from, to)` of a period on the workspace clock.
-typedef BiWindow = ({DateTime from, DateTime to}) Function(BiPeriod period);
-
 /// The requests of [report] for [period]: a figure card asks the period, a
 /// chart or a table its last [seriesLength] periods. A figure asked by two
 /// visuals is asked once. Refuses ([BiExportFailure.tooLarge]) a report
 /// asking more than [limit] figures, and ([BiExportFailure.empty]) one with
-/// nothing to export.
+/// nothing to export. A figure that counts in whole months is left out of a
+/// week by name; when that leaves nothing, the week is refused
+/// ([BiExportFailure.week]).
+///
+/// The five figures of the classes are asked once per period and scope, and
+/// so are their three amounts, each under the name of the first the report holds: the server lets the export
+/// of a saved report name that report's figures only.
 BiSnapshotPlan biSnapshotPlan(
   BiReportDefinition report, {
   required BiPeriod period,
@@ -149,44 +153,33 @@ BiSnapshotPlan biSnapshotPlan(
 }) {
   final items = <BiSnapshotItem>[];
   final leftOut = <BiLeftOut>[];
-  final keyOf = <String, String>{};
-  final requests = <BiBatchRequest>[];
-  String ask(String metricId, BiPeriod p, String? levelId) {
-    final r = _request('r${requests.length}', metricId, p, levelId, window);
-    final known = keyOf[r.identity];
-    if (known != null) return known;
-    requests.add(r);
-    return keyOf[r.identity] = r.key;
-  }
+  final asked = _Asked(window);
 
   for (final (pageIndex, page) in report.pages.indexed) {
     for (final visual in biVisualsInOrder(page.visuals)) {
-      switch (_classify(report, page, visual)) {
-        case null:
-          // A text is printed as it is: nothing to ask.
-          break;
+      final metricId = visual.metricId;
+      // A text is printed as it is: nothing to ask.
+      if (visual.type == BiVisualType.text || metricId == null) continue;
+      switch (biExportScopeOf(report, page, visual, period)) {
         case final BiLeftOutReason reason:
           leftOut.add(BiLeftOut(page, visual, reason));
-        case (metricId: final String metricId, levelId: final String? levelId):
-          final count = visual.type == BiVisualType.kpi ? 1 : seriesLength;
-          final periods = [
-            for (var i = count - 1; i >= 0; i--) period.shift(-i),
-          ];
+        case (filter: final BiReportFilter? filter):
+          final periods = _periodsOf(visual, period, seriesLength);
           items.add(
             BiSnapshotItem(
               pageIndex: pageIndex,
               page: page,
               visual: visual,
               periods: periods,
-              keys: [for (final p in periods) ask(metricId, p, levelId)],
-              levelId: levelId,
+              keys: [for (final p in periods) asked.ask(metricId, p, filter)],
+              filter: filter,
             ),
           );
       }
     }
   }
-  if (items.isEmpty) throw const BiExportRefused(BiExportFailure.empty);
-  if (requests.length > limit) {
+  if (items.isEmpty) throw BiExportRefused(_nothingLeft(leftOut));
+  if (asked.requests.length > limit) {
     throw const BiExportRefused(BiExportFailure.tooLarge);
   }
   return BiSnapshotPlan(
@@ -194,112 +187,56 @@ BiSnapshotPlan biSnapshotPlan(
     period: period,
     items: items,
     leftOut: leftOut,
-    requests: requests,
+    requests: asked.requests,
   );
 }
 
-/// What [visual] is to an export: a text (null), a card left out and why,
-/// or the figure it asks with the level it is narrowed to.
-Object? _classify(
-  BiReportDefinition report,
-  BiReportPage page,
-  BiReportVisual visual,
-) {
-  final metricId = visual.metricId;
-  if (visual.type == BiVisualType.text || metricId == null) return null;
-  // Which figures an export answers is the server's to say (per figure);
-  // a metric this client does not know cannot even be typed.
-  if (kpiDefinitionOf(metricId) == null) return BiLeftOutReason.notExportable;
-  final scope = report.scopeOf(page, visual);
-  final level = scope == null || visual.dimension != null
-      ? null
-      : _levelOf(metricId, scope);
-  if (level == null) return BiLeftOutReason.unsupportedScope;
-  return (metricId: metricId, levelId: level.isEmpty ? null : level);
-}
+/// The periods [visual] shows, oldest first: a figure card its own, a chart or a table the last [length].
+List<BiPeriod> _periodsOf(BiReportVisual visual, BiPeriod period, int length) => [
+  for (var i = visual.type == BiVisualType.kpi ? 0 : length - 1; i >= 0; i--) period.shift(-i),
+];
 
-/// The level a capacity figure is narrowed to ('' for the whole space), or
-/// null when [scope] is not one the figure can answer: only one level, and
-/// only for the capacity figure.
-String? _levelOf(String metricId, List<BiReportFilter> scope) {
-  if (scope.isEmpty) return '';
-  if (metricId != 'capacity.seat_utilisation') return null;
-  final levels = {
-    for (final f in scope)
-      if (f.dimension == 'level' && f.operator == 'eq') f.value else '',
-  };
-  return levels.length == 1 && levels.single.isNotEmpty ? levels.single : null;
-}
+/// Why an export that leaves everything out is refused: for its week when a figure was left out for it.
+BiExportFailure _nothingLeft(List<BiLeftOut> leftOut) =>
+    leftOut.any((l) => l.reason == BiLeftOutReason.notInWeeks) ? BiExportFailure.week : BiExportFailure.empty;
 
-BiBatchRequest _request(
-  String key,
-  String metricId,
-  BiPeriod p,
-  String? levelId,
-  BiWindow window,
-) {
-  if (metricId == 'capacity.seat_utilisation') {
-    final w = window(p);
-    return BiBatchRequest.capacity(
-      key: key,
-      from: w.from,
-      to: w.to,
-      levelId: levelId,
-    );
+/// The requests of one export while it is planned, each distinct one once.
+class _Asked {
+  _Asked(this._window);
+
+  final BiWindow _window;
+  final requests = <BiBatchRequest>[];
+  final _keyOf = <String, String>{};
+
+  /// The figure, and the amount, of the classes their one answer is asked under.
+  String? _held, _sales;
+
+  /// The key of the request for [metricId] over [p] under [filter], new or already asked.
+  String ask(String metricId, BiPeriod p, BiReportFilter? filter) {
+    final name = biIsHeldFigure(metricId)
+        ? _held ??= metricId
+        : isSessionSalesKpi(metricId)
+        ? _sales ??= metricId
+        : metricId;
+    final r = biExportRequest('r${requests.length}', name, p, filter, _window);
+    final known = _keyOf[r.identity];
+    if (known != null) return known;
+    requests.add(r);
+    return _keyOf[r.identity] = r.key;
   }
-  final months = biPeriodMonths(p);
-  return BiBatchRequest.finance(
-    key: key,
-    metricId: metricId,
-    fromMonth: months.from,
-    toMonth: months.to,
-  );
-}
-
-/// The whole months of [p], `YYYY-MM` first and last (#1924).
-({String from, String to}) biPeriodMonths(BiPeriod p) {
-  String m(int month) => '${p.year}-${month.toString().padLeft(2, '0')}';
-  return (from: m(p.startMonth), to: m(p.startMonth + p.grain.months - 1));
-}
-
-/// One figure of the snapshot, exactly as the server gave it.
-class BiSnapshotFigure {
-  const BiSnapshotFigure({
-    required this.metric,
-    required this.period,
-    required this.measure,
-    this.currency = '',
-    this.failure,
-  });
-
-  final KpiDefinition metric;
-  final BiPeriod period;
-
-  /// Numerator, denominator, quality and reasons; [value] derives from it
-  /// by the metric's own aggregation, exactly as the dashboard does.
-  final BiMeasure measure;
-
-  /// The currency of an amount ('' for a ratio).
-  final String currency;
-
-  /// The SQLSTATE (or `incompatible`) of a figure the server could not
-  /// give; its value is null, never 0.
-  final String? failure;
-
-  num? get value => failure != null ? null : measure.value(metric.aggregation);
-
-  /// Measured but qualified: part of the period not covered, or stale.
-  bool get qualified =>
-      measure.quality.contains(KpiQuality.partial) ||
-      measure.quality.contains(KpiQuality.stale);
 }
 
 /// A visual with its figures, in its report's order.
 class BiSnapshotVisual {
-  const BiSnapshotVisual({required this.item, required this.figures});
+  const BiSnapshotVisual({required this.item, required this.figures, this.scopeName});
   final BiSnapshotItem item;
 
-  /// One per period of [item], oldest first.
+  /// The name the business gave what the figures are narrowed to (a teacher,
+  /// a service, a room), as the answer tells it; null when it tells none.
+  final String? scopeName;
+
+  /// One per period of [item], oldest first; an amount in several currencies
+  /// has one for each of them.
   final List<BiSnapshotFigure> figures;
 }
 
@@ -311,6 +248,7 @@ class BiSnapshotSource {
     required this.reportName,
     this.reportId,
     this.reportRevision,
+    this.groupedBy,
   });
 
   final String workspaceId;
@@ -320,6 +258,10 @@ class BiSnapshotSource {
   /// The saved report's id and revision; null for an unsaved analysis.
   final String? reportId;
   final int? reportRevision;
+
+  /// The dimension the page on screen is grouped by. An export carries no
+  /// groups, so every copy says that this one is not in it.
+  final String? groupedBy;
 }
 
 /// The frozen answer every copy of one export is made from.
@@ -380,12 +322,14 @@ class BiReportSnapshot {
 /// an answer the plan did not ask is ignored, a request it does not answer
 /// is that figure's failure. A visual none of whose figures the server
 /// answers in an export (`0A000`) is left out as [BiLeftOutReason.notExportable],
-/// so the server's list of exportable figures is the only one.
+/// so the server's list of exportable figures is the only one. [teacherName] names a teacher the figures are narrowed to;
+/// without it they keep the name the server sent.
 BiReportSnapshot biReportSnapshotOf(
   BiSnapshotPlan plan,
   Object? answer, {
   required BiSnapshotSource source,
   required BiExportFormat format,
+  BiTeacherName? teacherName,
 }) {
   final reader = JsonReader.of(answer, context: 'bi export');
   final computedAt = DateTime.tryParse(reader.stringOr('computed_at'));
@@ -400,24 +344,29 @@ BiReportSnapshot biReportSnapshotOf(
     for (final raw in reader.list('results'))
       JsonReader.of(raw).stringOr('request_key'): JsonReader.of(raw).json,
   };
-  final requests = {for (final r in plan.requests) r.key: r};
-  BiSnapshotFigure figure(String key, BiPeriod p) => _figure(
-    biBatchEntryFromJson(requests[key]!, byKey[key]),
-    requests[key]!,
-    p,
-  );
+  // One answer holds five figures of the classes: it is read once.
+  final entries = {
+    for (final r in plan.requests) r.key: biBatchEntryFromJson(r, byKey[r.key]),
+  };
   final visuals = <BiSnapshotVisual>[];
   final leftOut = [...plan.leftOut];
   for (final item in plan.items) {
     final figures = [
-      for (final (i, p) in item.periods.indexed) figure(item.keys[i], p),
+      for (final (i, p) in item.periods.indexed)
+        ...biSnapshotFigures(entries[item.keys[i]]!, item.visual.metricId!, p),
     ];
     if (figures.every((f) => f.failure == _notAnswered)) {
       leftOut.add(
         BiLeftOut(item.page, item.visual, BiLeftOutReason.notExportable),
       );
     } else {
-      visuals.add(BiSnapshotVisual(item: item, figures: figures));
+      visuals.add(
+        BiSnapshotVisual(
+          item: item,
+          figures: figures,
+          scopeName: _scopeName(item, entries, teacherName),
+        ),
+      );
     }
   }
   // Nothing the server answers in an export: nothing to export.
@@ -445,31 +394,23 @@ BiReportSnapshot biReportSnapshotOf(
   );
 }
 
-BiSnapshotFigure _figure(BiBatchEntry e, BiBatchRequest r, BiPeriod p) {
-  final metric = kpiDefinitionOf(r.metricId)!;
-  final seat = e.seatCapacity;
-  final money = e.financeSummary;
-  if (seat != null) {
-    return BiSnapshotFigure(
-      metric: metric,
-      period: p,
-      measure: biSeatMeasure(seat),
-    );
+/// The name of what [item] is narrowed to: that of the part its answers were
+/// cut into, the newest first; a teacher as [teacherName] names them.
+String? _scopeName(BiSnapshotItem item, Map<String, BiBatchEntry> entries, BiTeacherName? teacherName) {
+  final teacher = item.filter?.dimension == biTeacherDimension;
+  for (final key in item.keys.reversed) {
+    final parts = switch (entries[key]!.figure) {
+      final SessionsHeldKpi held => [for (final p in held.parts) (p.key, p.name)],
+      final SessionSalesKpi sales => [for (final c in sales.currencies) for (final p in c.parts) (p.key, p.name)],
+      _ => const <(String, String)>[],
+    };
+    for (final (key, name) in parts) {
+      if (key == item.filter?.value && name.isNotEmpty) {
+        return teacher && teacherName != null ? teacherName(key, name) : name;
+      }
+    }
   }
-  if (money != null) {
-    return BiSnapshotFigure(
-      metric: metric,
-      period: p,
-      measure: biFinanceMeasure(money, r.metricId),
-      currency: money.currency,
-    );
-  }
-  return BiSnapshotFigure(
-    metric: metric,
-    period: p,
-    measure: const BiMeasure(numerator: 0, quality: {KpiQuality.unavailable}),
-    failure: e.code ?? 'unavailable',
-  );
+  return null;
 }
 
 /// The export read (`bi_export_snapshot_v1`): the server checks the right

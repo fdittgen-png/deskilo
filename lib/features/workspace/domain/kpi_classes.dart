@@ -68,6 +68,9 @@ const noShowsKpiId = 'sessions.no_shows';
 const lateCancellationsKpiId = 'sessions.late_cancellations';
 const waitingLengthKpiId = 'sessions.waiting_length';
 
+/// The five figures one answer of `kpi_sessions` holds, in the order of their cards.
+const heldKpiIds = [fillRateKpiId, attendanceKpiId, noShowsKpiId, lateCancellationsKpiId, waitingLengthKpiId];
+
 /// Which classes a period holds: the same for the five figures.
 const _heldTimeBasis =
     'the start of the class within [from, to), an exact interval; days of the week and hours by the clock of the '

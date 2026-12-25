@@ -21,6 +21,8 @@
 import 'dart:async';
 
 import '../domain/bi_batch.dart';
+import '../domain/bi_windowed_figure.dart';
+import '../domain/kpi_session_sales.dart' show isSessionSalesKpi;
 
 class BiQueryCoordinator implements KpiBatchReader {
   /// [batchMax] — the most requests one outgoing batch carries: the
@@ -173,5 +175,8 @@ class _Call {
 
   /// Which function's whole answer is asked, as a sortable number; -1 for
   /// single metrics, which travel together.
-  int get figureOrder => requests.first.figure?.index ?? -1;
+  /// The amounts of the classes come after all others: they are the slowest, and the classes held never wait for them.
+  int get figureOrder => isSessionSalesKpi(requests.first.metricId)
+      ? BiWindowedFigure.values.length
+      : requests.first.figure?.index ?? -1;
 }

@@ -428,6 +428,7 @@
   "user.invoicing.records-location": "Dónde se conservan los registros",
   "user.invoicing.accounting-state": "Detener el trabajo contable nuevo",
   "user.invoicing.bi": "Análisis de negocio",
+  "user.invoicing.bi-classes": "Las clases en el análisis",
   "user.invoicing.bi-costs": "Costes, vencimientos y costes compartidos en el análisis",
   "user.advanced.overview": "Avanzado",
   "user.advanced.environments": "Un espacio tiene dos caras",

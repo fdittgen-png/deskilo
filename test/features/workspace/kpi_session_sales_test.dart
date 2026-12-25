@@ -13,6 +13,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// The answer of the server for the reference week, by service.
 Map<String, Object?> _week() => {
+  'cut': 'service',
+  'computed_at': '2026-11-16T08:00:00Z',
   'currencies': [
     {
       'currency': 'GBP',
@@ -38,7 +40,7 @@ void main() {
   });
 
   test('the three amounts are read beside each other, with what is not allocated', () {
-    final gbp = sessionSalesFromJson(_week()).single;
+    final gbp = sessionSalesAnswerFromJson(_week()).currencies.single;
     expect(gbp.whole, (invoiced: 71900, received: 66000, value: 66000));
     expect(gbp.notAllocatedMinor, 5900);
     expect(gbp.parts.last.key, 'not_allocated');
@@ -48,7 +50,7 @@ void main() {
   test('an answer without an amount is refused, never read as 0', () {
     final json = _week();
     ((json['currencies']! as List).single as Map).remove('value_minor');
-    expect(() => sessionSalesFromJson(json), throwsA(isA<JsonShapeException>()));
+    expect(() => sessionSalesAnswerFromJson(json), throwsA(isA<JsonShapeException>()));
   });
 
   test('each amount says in five languages what it is, and none is called revenue', () {

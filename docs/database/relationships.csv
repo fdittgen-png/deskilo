@@ -75,6 +75,11 @@ defined,public.bank_line_payments,line_id,public.bank_statement_lines,id,bank_li
 defined,public.bank_line_payments,workspace_id,public.workspaces,id,bank_line_payments_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.bank_line_payments,workspace_id actor_member_id,public.members,workspace_id id,bank_line_payments_workspace_id_actor_member_id_fkey,NO ACTION,NO ACTION,true
 defined,public.bank_line_payments,workspace_id outgoing_payment_id,public.outgoing_payments,workspace_id id,bank_line_payments_workspace_id_outgoing_payment_id_fkey,NO ACTION,NO ACTION,true
+defined,public.bank_line_receipts,line_id,public.bank_statement_lines,id,bank_line_receipts_line_id_fkey,CASCADE,NO ACTION,true
+defined,public.bank_line_receipts,payment_ledger_id,public.ledger_entries,id,bank_line_receipts_payment_ledger_id_fkey,NO ACTION,NO ACTION,true
+defined,public.bank_line_receipts,workspace_id,public.workspaces,id,bank_line_receipts_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.bank_line_receipts,workspace_id actor_member_id,public.members,workspace_id id,bank_line_receipts_workspace_id_actor_member_id_fkey,NO ACTION,NO ACTION,true
+defined,public.bank_line_receipts,workspace_id member_id,public.members,workspace_id id,bank_line_receipts_workspace_id_member_id_fkey,NO ACTION,NO ACTION,true
 defined,public.bank_line_reopenings,closure_id,public.bank_line_closures,id,bank_line_reopenings_closure_id_fkey,NO ACTION,NO ACTION,true
 defined,public.bank_line_reopenings,line_id,public.bank_statement_lines,id,bank_line_reopenings_line_id_fkey,CASCADE,NO ACTION,true
 defined,public.bank_line_reopenings,workspace_id,public.workspaces,id,bank_line_reopenings_workspace_id_fkey,CASCADE,NO ACTION,true

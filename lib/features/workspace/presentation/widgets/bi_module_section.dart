@@ -18,10 +18,13 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/bi_class_scope.dart' show BiPageCard;
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
 import '../../domain/bi_result.dart';
+import '../../domain/kpi_classes.dart' show fillRateKpiId;
 import '../../domain/kpi_contract.dart';
+import '../../domain/kpi_not_here.dart';
 import '../../providers/bi_providers.dart';
 import '../../providers/workspace_providers.dart';
 import 'bi_bank_views.dart';
@@ -35,6 +38,11 @@ import 'bi_overview_views.dart';
 import 'bi_purchase_views.dart';
 import 'bi_result_views.dart';
 import 'bi_sales_views.dart';
+import 'bi_scope_line.dart';
+import 'bi_session_rows_open.dart';
+import 'bi_session_sales_views.dart';
+import 'bi_session_views.dart';
+import 'bi_teacher_hours.dart';
 import 'bi_tile_face.dart';
 import 'bi_toolbar.dart';
 import 'bi_vendor_views.dart';
@@ -176,6 +184,8 @@ final biModuleViews = <String, BiModuleView>{
   ...salesModuleViews,
   ...itemModuleViews,
   ...bankModuleViews,
+  ...sessionModuleViews,
+  ...sessionSalesModuleViews,
 };
 
 /// The change, worded: "+3.2 pp" for a ratio; for an amount the
@@ -211,13 +221,26 @@ String biChangeLabel(
 }
 
 class BiModuleSection extends ConsumerWidget {
-  const BiModuleSection({super.key, required this.module, required this.query});
+  const BiModuleSection({super.key, required this.module, required this.query, this.card});
 
   final BiModule module;
   final BiQueryContext query;
 
+  /// What the open report narrows this card to; null without a report.
+  final BiPageCard? card;
+
+  /// Asks for the figure again and, where the card draws one, for its evolution line: each once, for every card that
+  /// shares the read.
+  void _refresh(WidgetRef ref, String workspaceId, BiQueryContext query, BiResult? shown) {
+    ref.invalidate(biModuleResultProvider(workspaceId, module.id, query));
+    if (shown == null || query.view != BiView.dashboard) return;
+    ref.invalidate(biEvolutionOf(ref, workspaceId, module.id, query, shown));
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final query = this.query.narrowedTo(card?.filter);
+    final several = card?.refused ?? false;
     final workspace = ref.watch(currentWorkspaceProvider).value;
     final view = biModuleViews[module.id];
     if (workspace == null || view == null) return const SizedBox.shrink();
@@ -226,7 +249,7 @@ class BiModuleSection extends ConsumerWidget {
     final unsupported = module.unsupported(query);
     final provider = biModuleResultProvider(workspace.id, module.id, query);
     // An unsupported context is refused HERE, before any read.
-    final result = unsupported.isEmpty ? ref.watch(provider) : null;
+    final result = unsupported.isEmpty && !several ? ref.watch(provider) : null;
     return Card(
       key: ValueKey('bi-module-${module.id}'),
       // The page's grid spaces the analyses.
@@ -238,21 +261,41 @@ class BiModuleSection extends ConsumerWidget {
           children: [
             Row(children: [
               Expanded(child: Text(view.title(l10n), style: theme.textTheme.titleMedium)),
-              if (unsupported.isEmpty)
+              if (unsupported.isEmpty && !several)
                 IconButton(
                   key: const ValueKey('bi-refresh'),
                   tooltip: l10n.biRefresh,
-                  onPressed: result is AsyncLoading ? null : () => ref.invalidate(provider),
+                  onPressed: result is AsyncLoading ? null : () => _refresh(ref, workspace.id, query, result?.value),
                   icon: const Icon(Icons.refresh),
                 ),
             ]),
+            if (card case final c?)
+              BiScopeLine(
+                workspaceId: workspace.id,
+                id: module.id,
+                filter: c.filter,
+                unapplied: c.unapplied,
+                refused: c.refused,
+              ),
             switch (result) {
+              null when several => const SizedBox.shrink(),
               null => _refusal(l10n, unsupported, false),
-              AsyncData(:final value) => _Result(
-                module: module,
-                view: view,
-                query: query,
-                result: value,
+              AsyncData(:final value) => Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _Result(module: module, view: view, query: query, result: value),
+                  // every further currency stands apart, as an answer of its own
+                  for (final other in value.further) ...[
+                    const Divider(),
+                    _Result(
+                      key: ValueKey('bi-currency-${other.currency}'),
+                      module: module,
+                      view: view,
+                      query: query,
+                      result: other,
+                    ),
+                  ],
+                ],
               ),
               // #4414 kept: typed refusals as themselves, the rest is shared
               AsyncError(:final error) => switch (error) {
@@ -266,6 +309,11 @@ class BiModuleSection extends ConsumerWidget {
                 KpiIncompatible() => Text(
                   l10n.biIncompatible,
                   key: const ValueKey('bi-incompatible'),
+                ),
+                // Nobody answers it here yet: words, and nothing to ask again.
+                KpiNotHere() => Text(
+                  l10n.sessionSalesNotHere,
+                  key: const ValueKey('bi-not-here'),
                 ),
                 _ => ReadFailureBanner(
                   key: const ValueKey('bi-unavailable'),
@@ -305,6 +353,7 @@ class BiModuleSection extends ConsumerWidget {
 /// said in words, not by colour.
 class _Result extends ConsumerWidget {
   const _Result({
+    super.key,
     required this.module,
     required this.view,
     required this.query,
@@ -318,7 +367,7 @@ class _Result extends ConsumerWidget {
 
   /// #3617 — the module's rows, from the result on screen, [as] a table or
   /// a chart: under the figure, and what a figure opens beside it.
-  Widget _rows(BuildContext context, BiView as) {
+  Widget _rows(BuildContext context, BiView as, {VoidCallback? Function(BiRow row)? openOf}) {
     final l10n = context.l10n;
     final locale = appFormatOf(context).locale;
     final agg = module.aggregation;
@@ -337,6 +386,7 @@ class _Result extends ConsumerWidget {
       groupHeader: query.groupBy == null
           ? null
           : biDimensionName(l10n, query.groupBy!),
+      openOf: openOf,
     );
   }
 
@@ -356,6 +406,9 @@ class _Result extends ConsumerWidget {
         : biPeriodLabel(comparedPeriod, l10n, locale);
 
     final note = biNotesOf(view, result, l10n, appFormatOf(context)).under;
+    final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
+    VoidCallback? opens(BiRow row) => sessionRowsOpener(context, workspaceId, module.id, query, result, row);
+    final openFigure = opens(total);
     final drill = module.drill;
     final mayDrill =
         drill != null &&
@@ -369,6 +422,7 @@ class _Result extends ConsumerWidget {
             key: ValueKey('bi-figure-open-${module.id}'),
             period: biPeriodLabel(result.period, l10n, locale),
             rows: _rows(context, BiView.table),
+            onOpen: openFigure,
             child: BiDashboard(
               module: module,
               view: view,
@@ -400,13 +454,29 @@ class _Result extends ConsumerWidget {
             ),
           ),
         ],
+        if (query.comparison == BiComparison.previousYear && comparedPeriod == null)
+          Text(l10n.biNoSameWeek, key: const ValueKey('bi-no-same-week'), style: small),
         if (note != null)
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.xs),
             child: Text(note, key: const ValueKey('bi-note'), style: small),
           ),
         const SizedBox(height: AppSpacing.sm),
-        if (query.view != BiView.dashboard) _rows(context, query.view),
+        if (query.view != BiView.dashboard)
+          _rows(context, query.view, openOf: opens)
+        // the dashboard draws the levels itself; every other cut stands under it as its table
+        else if (result.groups.isNotEmpty && query.groupBy != BiDrill.levelParameter)
+          _rows(context, BiView.table, openOf: opens),
+        if (openFigure != null)
+          BiSessionRowsButton(
+            key: const ValueKey('bi-session-rows'),
+            moduleId: module.id,
+            onPressed: openFigure,
+            oneFilter: result.groups.any((g) => !g.current.unknown && opens(g) == null),
+          ),
+        // of the whole business: a page narrowed to something would show hours that are not these
+        if (workspaceId != null && module.id == fillRateKpiId && query.filter == null)
+          BiTeacherHoursButton(workspaceId: workspaceId, period: result.period),
         if (drill != null)
           if (mayDrill) TextButton.icon(
                   key: const ValueKey('bi-drill'),

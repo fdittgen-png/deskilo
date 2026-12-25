@@ -2,7 +2,7 @@
 //
 // How the figures on the analysis page are counted, said once for the whole page and closed until the reader asks: a
 // sentence several figures share stands there once, one that belongs to a single figure stands under its name.
-import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/foundation.dart' show listEquals, mapEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,10 +22,13 @@ import 'bi_notes.dart';
 /// "How this is counted" of the [modules] the page shows for [query]. It follows the figures its cards read and asks the
 /// server nothing of its own.
 class BiHowCounted extends ConsumerStatefulWidget {
-  const BiHowCounted({super.key, required this.workspaceId, required this.modules, required this.query});
+  const BiHowCounted({super.key, required this.workspaceId, required this.modules, required this.query, this.filters = const {}});
 
   final String workspaceId;
   final List<BiModule> modules;
+
+  /// What the card of a figure is narrowed to, by the id of the figure.
+  final Map<String, BiFigureFilter> filters;
   final BiQueryContext query;
 
   @override
@@ -51,6 +54,7 @@ class _BiHowCountedState extends ConsumerState<BiHowCounted> {
     super.didUpdateWidget(old);
     final same = old.workspaceId == widget.workspaceId &&
         old.query == widget.query &&
+        mapEquals(old.filters, widget.filters) &&
         listEquals([for (final m in old.modules) m.id], [for (final m in widget.modules) m.id]);
     if (!same) _afterFrame(_follow);
   }
@@ -73,7 +77,7 @@ class _BiHowCountedState extends ConsumerState<BiHowCounted> {
       final id = module.id;
       _following.add(
         ref.listenManual(
-          biModuleResultProvider(widget.workspaceId, id, widget.query),
+          biModuleResultProvider(widget.workspaceId, id, widget.query.narrowedTo(widget.filters[id])),
           (_, read) => _heard(id, read),
           fireImmediately: true,
         ),

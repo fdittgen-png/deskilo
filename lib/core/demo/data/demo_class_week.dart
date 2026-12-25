@@ -11,6 +11,7 @@ import '../demo_space_ids.dart';
 import '../seed/demo_class_bookings.dart';
 import '../seed/demo_course_features.dart';
 import '../seed/demo_session_seed.dart';
+import '../seed/demo_studio_given_by.dart' show demoStudioTeacherOf;
 import '../seed/demo_studio_history_money.dart' show demoStudioHistoryOf;
 import '../seed/demo_studio_history_seed.dart' show DemoStudioHistory;
 import 'demo_money.dart';
@@ -59,7 +60,11 @@ class DemoCountedPlan extends TimetableSessionPlan {
     required super.dateChanges,
     required super.bookedDates,
     required this.placesTaken,
+    required this.givenBy,
   });
+
+  /// Who gave the session of an id; null for one that is still to come, which the timetable knows.
+  final String? Function(String sessionId) givenBy;
 
   /// How many places of the session of an id are taken; null for one nobody keeps a count of.
   final int? Function(String sessionId) placesTaken;
@@ -67,11 +72,14 @@ class DemoCountedPlan extends TimetableSessionPlan {
   @override
   Future<List<PlannedSession>> sessions(String workspaceId, {required DateTime from, required DateTime to}) async => [
     for (final s in await super.sessions(workspaceId, from: from, to: to))
-      if (placesTaken(s.id) case final taken? when s.booked > 0 && taken > 0)
+      if ((placesTaken(s.id), givenBy(s.id)) case (final taken, final teacher)
+          when teacher != null || (s.booked > 0 && (taken ?? 0) > 0))
         PlannedSession(
-          id: s.id, serviceId: s.serviceId, serviceName: s.serviceName, practitionerId: s.practitionerId,
-          startsAt: s.startsAt, endsAt: s.endsAt, capacity: s.capacity, roomId: s.roomId, state: s.state,
-          revision: s.revision, entryId: s.entryId, recurrenceDate: s.recurrenceDate, booked: taken, leaders: s.leaders,
+          id: s.id, serviceId: s.serviceId, serviceName: s.serviceName,
+          practitionerId: teacher ?? s.practitionerId, startsAt: s.startsAt, endsAt: s.endsAt, capacity: s.capacity,
+          roomId: s.roomId, state: s.state,
+          revision: s.revision, entryId: s.entryId, recurrenceDate: s.recurrenceDate,
+          booked: s.booked > 0 && (taken ?? 0) > 0 ? taken! : s.booked, leaders: teacher == null ? s.leaders : const [],
         )
       else
         s,
@@ -131,6 +139,7 @@ class DemoClassWeek {
     dateChanges: _changesOf,
     bookedDates: (id) => {...?timetable.booked[id]},
     placesTaken: (id) => book.sessionOf(id)?.taken,
+    givenBy: _gaveIt,
   );
 
   /// The same walk with the dates called off, for the bookings they had.
@@ -185,7 +194,8 @@ class DemoClassWeek {
           (
             session: BookableSession(
               id: s.id, serviceId: s.serviceId, serviceName: s.serviceName, startsAt: s.startsAt, endsAt: s.endsAt,
-              capacity: s.capacity, practitionerId: s.practitionerId, leaders: _several(s.leaders),
+              capacity: s.capacity, practitionerId: _givenBy(s.id, s.practitionerId, s.leaders).teacher,
+              leaders: _givenBy(s.id, s.practitionerId, s.leaders).leaders,
               level: demoClassLevels[s.serviceId] ?? '', join: _joined(s.serviceId),
               roomName: rooms.where((r) => r.id == s.roomId).firstOrNull?.name ?? '',
             ),
@@ -218,12 +228,13 @@ class DemoClassWeek {
             if (changes[e.id]?[o.recurrenceDate] case final change
                 when !closed.contains(change is DateMoved ? change.date : o.recurrenceDate))
               if (at(change, o.startsAt) case final startsAt when !startsAt.isBefore(from) && startsAt.isBefore(to))
+              if (_givenBy(demoSessionIdOf(e.id, o.recurrenceDate), e.practitionerId, e.leaders) case final by)
               (
                 session: BookableSession(
                   id: demoSessionIdOf(e.id, o.recurrenceDate), serviceId: e.serviceId,
                   serviceName: money.services.where((s) => s.id == e.serviceId).firstOrNull?.name ?? '',
                   startsAt: startsAt.toUtc(), endsAt: startsAt.add(Duration(minutes: e.durationMinutes)).toUtc(),
-                  capacity: e.capacity, practitionerId: e.practitionerId, leaders: _several(e.leaders),
+                  capacity: e.capacity, practitionerId: by.teacher, leaders: by.leaders,
                   level: demoClassLevels[e.serviceId] ?? '', join: _joined(e.serviceId),
                   roomName: demoSessionRooms[workspaceId]?.where((r) => r.id == e.roomId).firstOrNull?.name ?? '',
                 ),
@@ -234,6 +245,29 @@ class DemoClassWeek {
 
   /// The years behind the business; null where it has none.
   DemoStudioHistory? get history => demoStudioHistoryOf(money);
+
+  /// The ids of the classes of those years, once they are known.
+  Set<String>? _held;
+
+  /// Who gives the class [id] that the timetable has with [practitionerId] and [leaders]: one of the years behind the
+  /// business has whoever stood there that day, alone.
+  ({String teacher, List<SessionLeader> leaders}) _givenBy(
+    String id,
+    String practitionerId,
+    List<SessionLeader> leaders,
+  ) => switch (_gaveIt(id)) {
+    final teacher? => (teacher: teacher, leaders: const []),
+    null => (teacher: practitionerId, leaders: _several(leaders)),
+  };
+
+  /// Who gave the class [id] of the years behind the business, the stand-in where there was one: every page and every
+  /// figure asks here. Null for any other class, which the timetable knows.
+  String? _gaveIt(String id) {
+    final years = history;
+    if (years == null) return null;
+    final held = _held ??= {for (final c in years.classes) c.id};
+    return held.contains(id) ? demoStudioTeacherOf(years, id) : null;
+  }
 
   /// The classes the business gave in the years behind it, in their order, with the places that were taken to the end. The
   /// last of them are on the timetable's walk too, under the same ids.
@@ -256,7 +290,7 @@ class DemoClassWeek {
             BookableSession(
               id: c.id, serviceId: c.serviceId, serviceName: names[c.serviceId] ?? '', startsAt: at.toUtc(),
               endsAt: at.add(Duration(minutes: c.minutes)).toUtc(), capacity: c.places,
-              practitionerId: e.practitionerId, leaders: _several(e.leaders),
+              practitionerId: demoStudioTeacherOf(years, c.id),
               level: demoClassLevels[c.serviceId] ?? '', roomName: rooms[e.roomId] ?? '',
             ).withPlaces(taken: taken[c.id] ?? 0, waiting: 0, priced: true),
     ];

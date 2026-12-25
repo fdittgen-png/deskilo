@@ -2,7 +2,6 @@
 
 **DesKilo — tu espacio, en común.**
 
-
 ## Empresas independientes, personas conectadas
 
 DesKilo es un ERP configurable para autónomos, tiendas de alimentación, comercios, estudios de yoga y fitness, escuelas de idiomas, coworking, alquileres, aparcamientos y pequeñas organizaciones con sedes en distintos países. Un espacio de trabajo representa una empresa, con sedes y recursos opcionales. El espacio personal Me conecta actividades entre empresas sin fusionar sus datos ni permisos. Según la configuración, las empresas gestionan clases, reservas, compras, existencias, ventas en caja y finanzas.
@@ -14,7 +13,6 @@ DesKilo es un ERP configurable para autónomos, tiendas de alimentación, comerc
 
 DesKilo es software libre (AGPL-3.0). Funciona en teléfono, tableta, ordenador y navegador, habla español, inglés, francés, alemán e italiano, y mantiene portables los datos de su comunidad: use el servicio alojado o ponga en marcha usted mismo el servidor.
 
-
 ## Cree su propio espacio
 
 No necesita un edificio, un plan de negocio ni un equipo informático para empezar. Unas mesas en una trastienda, la sala de reuniones de una asociación, dos plantas sobre un café: donde la gente se reúne para trabajar, DesKilo le da un plano que reservar, reglas que acuerdan entre todos y una cuenta que nadie tiene que llevar en una hoja de cálculo.
@@ -22,7 +20,6 @@ No necesita un edificio, un plan de negocio ni un equipo informático para empez
 En unos veinte minutos puede tener un espacio al que la gente pueda unirse: un nombre, un plano, horarios y alguien que diga que sí. El dinero, las facturas, un quiosco en la puerta y un aspecto propio llegarán después — cuando los quiera, en el orden que le convenga. Pruebe primero todo en el espacio de demostración, que no es de nadie y no cuesta nada, y siga luego la [Guía de puesta en marcha](help:setup.guide.how-to-read) desde el primer paso hasta la primera reserva.
 
 > **Consejo** Abra la demo, cambie entre la propietaria, un administrador y un miembro, y reserve un puesto. Diez minutos ahí le dirán más que cualquier descripción.
-
 
 ## Únase al proyecto
 
@@ -35,7 +32,6 @@ DesKilo se construye a la vista de todos, por una pequeña comunidad, y hay siti
 - **Aloje.** Ponga en marcha su propio servidor para su comunidad, o pida usar el despliegue de referencia.
 
 [El proyecto en GitHub](https://github.com/fdittgen-png/deskilo) · [Abrir la aplicación web](https://fdittgen-png.github.io/deskilo/) · [Prueba cerrada de Android](https://play.google.com/apps/testing/de.deskilo.app) · [Beta de iPhone](https://testflight.apple.com/join/RgFX9zBe)
-
 
 ## Cómo usar esta guía
 
@@ -59,7 +55,6 @@ Cada sección responde a una pregunta — *«¿cómo hago…?»* — y empieza p
 - La línea «Público» indica el grupo más reducido al que va dirigida: *Miembro*, *Administrador/a*, *Propietario*, *Copropietario*, *Administrador/a de facturación* u *Operador/a*. Lo que ve en la aplicación depende de su rol y de las funciones que active su propietario.
 - El texto azul es un enlace: a otra sección o a la propia pantalla.
 
-
 ## Primeros pasos
 
 DesKilo es el lugar donde una comunidad que comparte un espacio de trabajo reserva sus puestos, gestiona sus membresías y salda lo que se debe. Este capítulo le lleva desde el primer arranque hasta un espacio en el que ya puede trabajar.
@@ -79,7 +74,6 @@ En este capítulo:
 - [La tarjeta Primeros pasos y los consejos](help:user.start.get-started)
 - [Configurar un negocio con la guía de configuración de la aplicación](help:user.start.questionnaire)
 
-
 ### Qué es DesKilo y quién hace qué
 
 **Público:** Todos
@@ -88,10 +82,7 @@ Usted quiere saber para qué sirve la app y qué puede hacer en ella. DesKilo re
 
 [Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-overview) · Explora Willow Yoga. Selecciona a Sam para ver su calendario personal y después Willow Yoga para ver qué gestiona el estudio.
 
-
 ![](assets/help/images/user-roles-matrix.es.b8fa17aa9.jpg)
-
-
 
 Dentro de un espacio, lo que puede hacer depende de su rol. Los roles se suman: todos son miembros y los demás roles se añaden encima.
 
@@ -117,7 +108,6 @@ Dentro de un espacio, lo que puede hacer depende de su rol. Los roles se suman: 
 
 **Véase también:** [La matriz de roles](help:user.roles.matrix) · [Unirse a un espacio](help:user.start.join)
 
-
 ### Tres recorridos por esta guía
 
 **Público:** Todos
@@ -137,17 +127,13 @@ No necesita leerlo todo primero. Elija el recorrido que corresponde a lo que qui
 
 **Véase también:** [Qué es DesKilo y quién hace qué](help:user.start.what-is) · [El orden para activar las cosas](help:setup.features.order)
 
-
 ### Crear una cuenta o iniciar sesión
 
 **Público:** Todos
 
 Usted quiere entrar, ya sea la primera vez o la centésima. Una sola cuenta sirve en todos los espacios a los que se una en el mismo servidor.
 
-
 ![](assets/help/images/user-start-account.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -157,10 +143,7 @@ Usted quiere entrar, ya sea la primera vez o la centésima. Una sola cuenta sirv
 4. Si el servidor lo ofrece, toque **Google**, debajo de **o continuar con**.
 5. Algunos servidores le piden confirmar antes su dirección. La pantalla **Revise su correo** indica que se ha enviado un enlace: ábralo en este dispositivo. Si no llega nada, mire en la carpeta de correo no deseado o toque **Volver a enviar el correo**.
 
-
 ![](assets/help/images/user-start-account--create.es.b8fa17aa9.jpg)
-
-
 
 **Conviene saber**
 
@@ -170,7 +153,6 @@ Usted quiere entrar, ya sea la primera vez o la centésima. Una sola cuenta sirv
 - **Unirse con invitación** en la pantalla de inicio de sesión recuerda el motivo de su visita: usted crea su cuenta y después pega su invitación.
 
 **Véase también:** [Restablecer una contraseña olvidada](help:user.start.forgot-password) · [Unirse a un espacio](help:user.start.join) · [Tus datos, tus derechos](help:user.privacy.consent)
-
 
 ### Su cuenta, sus espacios y su servidor
 
@@ -193,17 +175,13 @@ Quiere saber qué le acompaña de un espacio a otro y por qué la aplicación a 
 
 **Véase también:** [Crear una cuenta o iniciar sesión](help:user.start.account) · [Yo: su día y sus lugares](help:user.me.home) · [Su propio servidor](help:user.backend.server)
 
-
 ### Restablecer una contraseña olvidada
 
 **Público:** Todos
 
 Usted no recuerda su contraseña. Recibe por correo un código de un solo uso y lo utiliza para establecer una nueva. No hay ningún enlace que pulsar, de modo que funciona incluso donde los enlaces no abren la app.
 
-
 ![](assets/help/images/user-start-forgot-password.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -220,17 +198,13 @@ Usted no recuerda su contraseña. Recibe por correo un código de un solo uso y 
 
 **Véase también:** [Crear una cuenta o iniciar sesión](help:user.start.account)
 
-
 ### Explorar el espacio de demostración
 
 **Público:** Todos
 
 Usted quiere echar un vistazo antes de comprometerse a nada. La demo es un espacio inventado, Atelier du Marché: las personas, las reservas y las facturas son ficticias, nada de lo que haga llega a un espacio real y no hace falta ninguna cuenta.
 
-
 ![](assets/help/images/user-start-demo.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -240,10 +214,7 @@ Usted quiere echar un vistazo antes de comprometerse a nada. La demo es un espac
 4. Toque **Reiniciar la demo** y confirme para dejarlo todo como estaba al principio: lo que hizo allí se pierde.
 5. Toque **Salir de la demo** cuando termine.
 
-
 ![](assets/help/images/user-start-demo--bar.es.b8fa17aa9.jpg)
-
-
 
 **Conviene saber**
 
@@ -254,17 +225,13 @@ Usted quiere echar un vistazo antes de comprometerse a nada. La demo es un espac
 
 **Véase también:** [Qué es DesKilo y quién hace qué](help:user.start.what-is) · [Crear una cuenta o iniciar sesión](help:user.start.account)
 
-
 ### Unirse a un espacio
 
 **Público:** Todos
 
 Le han dado un identificador de espacio, un código QR o un mensaje de invitación, y quiere entrar. Usted solicita unirse como miembro y un administrador le da acceso.
 
-
 ![](assets/help/images/user-start-join.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -284,17 +251,13 @@ Le han dado un identificador de espacio, un código QR o un mensaje de invitaci�
 
 **Véase también:** [El ID del espacio](help:user.workspace.code) · [Yo: su día y sus lugares](help:user.me.home)
 
-
 ### Crear un espacio
 
 **Público:** Todos
 
 Usted lleva un pequeño negocio o dirige una comunidad y quiere un espacio propio. Se convierte en su propietario de inmediato. La aplicación pregunta una cosa por pantalla: el nombre, el lugar, a qué se dedica, cómo trabaja, su plano si se reservan plazas con usted, y lo muestra todo una última vez antes de crear nada.
 
-
 ![](assets/help/images/user-start-create.es.b03cfc0ae.jpg)
-
-
 
 **Pasos**
 
@@ -311,40 +274,27 @@ Usted lleva un pequeño negocio o dirige una comunidad y quiere un espacio propi
 
 **Véase también:** [Configurar un negocio con la guía de configuración de la aplicación](help:user.start.questionnaire) · [El ID del espacio](help:user.workspace.code)
 
-
 #### Nombre
 
 Escriba el **Nombre del espacio**. **Usar los ajustes propuestos** conserva el país, la moneda y la zona horaria que propone la aplicación y lleva directamente a **¿A qué se dedica?**: eso solo puede responderlo usted.
-
 
 #### Dónde
 
 Elija el **País**; la **Moneda** y la **Zona horaria** lo siguen, y usted puede cambiarlas. En **Qué crear**, elija **Un espacio de prueba**, **Un espacio real** o **Un par vinculado de prueba y real**.
 
-
 ![](assets/help/images/user-start-create--where.es.b03cfc0ae.jpg)
-
-
-
 
 #### ¿A qué se dedica?
 
 Elija la actividad que mejor le describe. Una tienda indica también de qué tipo es. Si hace más de una cosa, abra **También hacemos …** y marque las demás: cada una trae sus propias preguntas.
 
-
 ![](assets/help/images/user-start-kind.es.b03cfc0ae.jpg)
-
-
-
 
 #### ¿Cómo trabaja?
 
 Las preguntas vienen rellenadas con lo habitual para su actividad. Cambie lo que sea diferente. La tabla dice qué se pregunta a cada actividad; **Cobra IVA** se pregunta a todas, en un país que tiene IVA.
 
-
 ![](assets/help/images/user-start-work.es.b03cfc0ae.jpg)
-
-
 
 | Actividad | Qué se le pregunta, además del IVA |
 |---|---|
@@ -361,26 +311,17 @@ Las preguntas vienen rellenadas con lo habitual para su actividad. Cambie lo que
 
 Si responde que sí a **Cobra IVA**, el tipo habitual de su país pasa a ser el suyo. Si responde que no, empieza como pequeña empresa por debajo del límite de su país, una asociación como fuera del IVA, y sus facturas imprimen la frase de ese motivo. El paso **Identidad legal** de la [guía de configuración](help:user.start.questionnaire) le muestra la frase antes de la primera factura y le permite dar otro motivo.
 
-
 #### Su plano
 
 Esta pantalla solo aparece donde se reservan plazas: en un espacio de coworking y en un negocio que responde que sí a **Se reservan plazas con usted**. Cada plano es una imagen. **Plano vacío** va primero y es el que está elegido; toque otro plano para partir de él. **Ver el contenido** muestra lo que trae un plano.
 
-
 ![](assets/help/images/user-start-plan.es.b03cfc0ae.jpg)
-
-
-
 
 #### Confirmar
 
 Lea el nombre, el lugar, la actividad, su respuesta sobre el IVA, el plano y las listas **Se activa** y **Sigue desactivado**. **Cambiar**, junto al nombre, el lugar o la actividad, le lleva de vuelta a esa pantalla, y **Siguiente** le trae de nuevo aquí. No se crea nada hasta que toque **Crear espacio**.
 
-
 ![](assets/help/images/user-start-confirm.es.b03cfc0ae.jpg)
-
-
-
 
 ### Buscar un espacio
 
@@ -388,10 +329,7 @@ Lea el nombre, el lugar, la actividad, su respuesta sobre el IVA, el plano y las
 
 Usted no tiene ningún código pero quisiera encontrar un lugar cercano. Los negocios que publican una página aparecen en un directorio público.
 
-
 ![](assets/help/images/user-start-find.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -412,17 +350,13 @@ Un lugar muestra su imagen, su ubicación y su tipo de negocio. Su página agrup
 
 **Véase también:** [Unirse a un espacio](help:user.start.join)
 
-
 ### Yo: su día y sus lugares
 
 **Público:** Todos
 
 Usted quiere ver en un solo sitio qué viene después, qué le espera y qué debe, en todos los negocios a los que pertenece. **Yo** es solo suyo. Nunca adopta el aspecto de un negocio; cada negocio conserva el mismo color en todas las páginas de Yo.
 
-
 ![](assets/help/images/user-me-home.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -431,10 +365,7 @@ Usted quiere ver en un solo sitio qué viene después, qué le espera y qué deb
 3. Abra [Mis lugares](app:/me/spaces) para entrar en un negocio. Toque **Abrir**, o **Abrir el negocio de prueba** para practicar en su lado de prueba. La pantalla se llena con el color, el motivo y el logotipo del negocio, y después el negocio se abre.
 4. Para añadir un lugar, elija **Unirse con un código** arriba, o **Crear un negocio** en el menú de los tres puntos.
 
-
 ![](assets/help/images/user-me-home--card.es.b8fa17aa9.jpg)
-
-
 
 **Yo** tiene cinco páginas: **Hoy**, **Calendario**, **Mis lugares**, **Mensajes** y **Descubrir**. Lo que le concierne como persona está detrás de su foto, en **Su cuenta**: **Mis datos**, **Privacidad y cuenta**, y **Ayuda y asistente**. Todas las páginas están hechas igual: arriba, el nombre de la página y sus botones; debajo, una o dos líneas que acotan lo que ve; y después, las entradas. Toque una entrada para leerla. En una pantalla ancha se abre junto a la página; en un teléfono, encima de ella.
 
@@ -447,17 +378,13 @@ Usted quiere ver en un solo sitio qué viene después, qué le espera y qué deb
 
 **Véase también:** [Mantener sus lugares en orden](help:user.me.organise) · [Perfiles: una cuenta, varios espacios](help:user.profile.profiles)
 
-
 ### Mantener sus lugares en orden
 
 **Público:** Todos
 
 Usted pertenece a varios negocios y quiere su propio orden. Los corazones, los grupos, las estrellas y el orden son solo suyos: ningún negocio los ve.
 
-
 ![](assets/help/images/user-me-organise.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -467,10 +394,7 @@ Usted pertenece a varios negocios y quiere su propio orden. Los corazones, los g
 4. Elija **Mi valoración** y dé de una a cinco estrellas, o **Sin valoración** para borrarlas.
 5. Escriba en **Buscar mis lugares** para encontrar uno. El botón de orden ofrece **Mi orden**, **Usados recientemente**, **Mejor valorados** y **A–Z**; con **Todos**, **Activos**, **Solicitudes y visitas** y **Pasados** elige cuáles ve.
 
-
 ![](assets/help/images/user-me-organise--favourite.es.b8fa17aa9.jpg)
-
-
 
 **Conviene saber**
 
@@ -480,7 +404,6 @@ Usted pertenece a varios negocios y quiere su propio orden. Los corazones, los g
 - **Salir de este lugar** está al final del menú de cada lugar. Usted deja de ser miembro; las reservas, las facturas y los mensajes se quedan en el negocio. Los propietarios transmiten antes el negocio.
 
 **Véase también:** [Perfiles: una cuenta, varios espacios](help:user.profile.profiles) · [Borrar mis datos](help:user.privacy.erase)
-
 
 ### Su calendario
 
@@ -519,7 +442,6 @@ Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase
 
 **Véase también:** [Mantener sus lugares en orden](help:user.me.organise)
 
-
 ### Ausencias
 
 **Público:** Miembro
@@ -538,7 +460,6 @@ Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase
 - Una ausencia no cambia ninguna clase por sí sola. Quien planifica encuentra las sesiones sin profesor entre lo que le espera y abre la lista desde ahí.
 - Quién decide se fija en las aprobaciones, en **Ausencia de un miembro**.
 
-
 ### Mis honorarios
 
 **Público:** Miembro
@@ -555,17 +476,13 @@ Un profesional independiente lee aquí lo que le han reportado sus sesiones de u
 - Usted lee solo sus propias líneas: nada de otro profesional ni ninguna cifra de la empresa.
 - Si algo no es correcto, dígaselo a la empresa. Un mes confirmado no cambia: la corrección figura en la siguiente liquidación.
 
-
 ### Perfiles: una cuenta, varios espacios
 
 **Público:** Todos
 
 Una cuenta puede pertenecer a muchos espacios. Cada espacio le da allí un perfil: su rol y sus propios datos. La lista de perfiles los muestra todos y decide con cuál se abre la app.
 
-
 ![](assets/help/images/user-profile-profiles--row.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -583,17 +500,13 @@ Una cuenta puede pertenecer a muchos espacios. Cada espacio le da allí un perfi
 
 **Véase también:** [Yo: su día y sus lugares](help:user.me.home) · [Unirse a un espacio](help:user.start.join)
 
-
 ### Orientarse en la app
 
 **Público:** Todos
 
 Usted está en un espacio y quiere llegar a una pantalla. Todo está en un único menú, y unos pocos botones se encuentran arriba.
 
-
 ![](assets/help/images/user-start-navigation--menu.es.bb6f8a2ed.jpg)
-
-
 
 **Pasos**
 
@@ -603,10 +516,7 @@ Usted está en un espacio y quiere llegar a una pantalla. Todo está en un únic
 4. Abajo, en **Este espacio**, **Asistente de tareas**, **Biblioteca de documentos**, **Privacidad y datos** y **Ajustes** siempre están a mano.
 5. Toque el avatar de la parte superior derecha, o **Volver a Yo**, para salir del espacio y volver a [Yo](app:/me).
 
-
 ![](assets/help/images/user-start-navigation--groups.es.bb6f8a2ed.jpg)
-
-
 
 **Conviene saber**
 
@@ -617,18 +527,11 @@ Usted está en un espacio y quiere llegar a una pantalla. Todo está en un únic
 - En una ventana ancha, el menú permanece abierto como barra lateral. Una ventana estrecha o un texto ampliado usan el menú ☰.
 - En las apps para teléfonos y ordenadores, [Estilo de navegación](help:user.profile.settings.navigation) en Ajustes le permite elegir la barra inferior clásica con el botón redondo **Reservar**. Deslice esa barra hacia abajo para una vista de pantalla completa; deslice hacia arriba, o mantenga pulsado el botón **Reservar**, para recuperarla. Un navegador usa siempre el menú.
 
-
 ![](assets/help/images/user-start-navigation--header.es.bb6f8a2ed.jpg)
-
-
-
 
 ![](assets/help/images/user-start-navigation--sidebar.es.b5d6c3db6.jpg)
 
-
-
 **Véase también:** [Estilo de navegación](help:user.profile.settings.navigation) · [Yo: su día y sus lugares](help:user.me.home)
-
 
 ### El resumen del espacio
 
@@ -669,17 +572,13 @@ Abre el espacio y quiere ver primero lo que le espera, y después las cifras que
 
 **Véase también:** [Orientarse en la app](help:user.start.navigation)
 
-
 ### La tarjeta Primeros pasos y los consejos
 
 **Público:** Todos
 
 Usted abre un espacio y no sabe por dónde empezar. La tarjeta **Primeros pasos** le indica un siguiente paso, y unos consejos breves explican cada pantalla.
 
-
 ![](assets/help/images/user-start-get-started--card.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -695,7 +594,6 @@ Usted abre un espacio y no sabe por dónde empezar. La tarjeta **Primeros pasos*
 - Puede volver a mostrar todos los consejos ocultados con [Restaurar los consejos](help:user.profile.settings.restore-hints).
 
 **Véase también:** [Restaurar los consejos](help:user.profile.settings.restore-hints) · [Orientarse en la app](help:user.start.navigation)
-
 
 ### Configurar un negocio con la guía de configuración de la aplicación
 
@@ -718,7 +616,6 @@ Configure su negocio directamente en DesKilo. La guía de configuración se adap
 - La guía de puesta en marcha en línea es documentación, no un formulario de configuración aparte.
 
 **Véase también:** [Crear un espacio](help:user.start.create) · [Importar el espacio (XML)](help:user.workspace.export.space-import)
-
 
 ## Reservar
 
@@ -751,17 +648,13 @@ En este capítulo:
 - [Filtrar el Calendario](help:user.reserve.calendar-filters)
 - [Guardar una reserva en su propio calendario](help:user.reserve.calendar-file)
 
-
 ### El centro Reservar y el plano
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted quiere ver qué plazas están libres. El centro Reservar se abre en el plano de una planta de su espacio, dibujado para el día y la hora que está mirando.
 
-
 ![](assets/help/images/user-reserve-hub.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -788,17 +681,13 @@ Usted quiere ver qué plazas están libres. El centro Reservar se abre en el pla
 
 **Véase también:** [Elegir el día y la hora](help:user.reserve.when) · [La hoja de reserva](help:user.reservations.booking-sheet)
 
-
 ### Orientarse en el plano
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted quiere llegar a la planta, la sala o la mesa que tiene en mente. El plano se puede mover, ampliar y cambiar de una planta a otra.
 
-
 ![](assets/help/images/user-reserve-plan-levels.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -814,17 +703,13 @@ Usted quiere llegar a la planta, la sala o la mesa que tiene en mente. El plano 
 
 **Véase también:** [Ver las plazas como lista](help:user.reserve.list) · [Vista Día](help:user.reserve.day-view)
 
-
 ### Ver las plazas como lista
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted prefiere filas a un dibujo, o el plano se lee mal en una pantalla pequeña. La lista muestra las mismas plazas, planta por planta y mesa por mesa.
 
-
 ![](assets/help/images/user-reserve-list.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -840,17 +725,13 @@ Usted prefiere filas a un dibujo, o el plano se lee mal en una pantalla pequeña
 
 **Véase también:** [Elegir el día y la hora](help:user.reserve.when) · [La hoja de reserva](help:user.reservations.booking-sheet)
 
-
 ### Elegir el día y la hora
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted quiere reservar para otro día, o para una hora que no es ahora. Las dos filas de controles de la parte superior del centro indican qué mira y cuándo.
 
-
 ![](assets/help/images/user-reserve-when.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -868,17 +749,13 @@ Usted quiere reservar para otro día, o para una hora que no es ahora. Las dos f
 
 **Véase también:** [El centro Reservar y el plano](help:user.reserve.hub) · [Reservar una plaza](help:user.reserve.book)
 
-
 ### Vista Día
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted quiere ver quién está dónde durante el día, y no solo en un momento. La vista **Día** dispone cada plaza como una fila a lo largo de las horas.
 
-
 ![](assets/help/images/user-reserve-day-view.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -894,17 +771,13 @@ Usted quiere ver quién está dónde durante el día, y no solo en un momento. L
 
 **Véase también:** [Vista Semana](help:user.reserve.week-view) · [Cambiar o cancelar una reserva](help:user.reserve.change)
 
-
 ### Vista Semana
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted quiere encontrar una mañana o una tarde libre en los próximos días. La vista **Semana** muestra las plazas en vertical y los días de la semana en horizontal.
 
-
 ![](assets/help/images/user-reserve-week-view.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -920,17 +793,13 @@ Usted quiere encontrar una mañana o una tarde libre en los próximos días. La 
 
 **Véase también:** [Vista Día](help:user.reserve.day-view) · [Vista Mes](help:user.reserve.month-view)
 
-
 ### Vista Mes
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted quiere saber qué días tienen sitio. La vista **Mes** cuenta las plazas libres de cada día.
 
-
 ![](assets/help/images/user-reserve-month-view.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -944,7 +813,6 @@ Usted quiere saber qué días tienen sitio. La vista **Mes** cuenta las plazas l
 - El día de hoy aparece rodeado con un círculo.
 
 **Véase también:** [Días de cierre y festivos](help:user.reserve.closed-days) · [Vista Día](help:user.reserve.day-view)
-
 
 ### Reservar una plaza
 
@@ -971,17 +839,13 @@ Usted quiere una plaza para un día y una hora concretos. Desde el plano bastan 
 
 **Véase también:** [La hoja de reserva](help:user.reservations.booking-sheet) · [Las reglas con las que se encuentra al reservar](help:user.reserve.policies)
 
-
 ### La hoja de reserva
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted ha tocado una plaza libre y se abre la hoja. Muestra lo que va a reservar y le permite ajustarlo antes de confirmar. La hoja solo propone: las reglas del espacio se comprueban cuando usted confirma.
 
-
 ![](assets/help/images/user-reservations-booking-sheet.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1002,17 +866,13 @@ Usted ha tocado una plaza libre y se abre la hoja. Muestra lo que va a reservar 
 
 **Véase también:** [Registrarse ahora cuando ya está allí](help:user.reserve.walk-up) · [Repetir una reserva](help:user.reserve.series) · [Reservar para otra persona](help:user.reserve.for-someone)
 
-
 ### Registrarse ahora cuando ya está allí
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted está de pie junto a una plaza libre y quiere ocuparla ahora mismo. En el plano de hoy, la hoja de reserva ofrece dos acciones una junto a otra.
 
-
 ![](assets/help/images/user-reserve-walk-up.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1029,17 +889,13 @@ Usted está de pie junto a una plaza libre y quiere ocuparla ahora mismo. En el 
 
 **Véase también:** [Registrar la llegada y la salida](help:user.reserve.check-in) · [Las reglas con las que se encuentra al reservar](help:user.reserve.policies)
 
-
 ### Reservar una mesa, una sala o una planta entera
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted necesita la mesa entera, la sala entera o toda la planta, para una reunión o para un día. Los espacios configurados para ello pueden reservarse como un todo.
 
-
 ![](assets/help/images/user-reserve-whole-space.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1056,17 +912,13 @@ Usted necesita la mesa entera, la sala entera o toda la planta, para una reunió
 
 **Véase también:** [Cuando una reserva está pendiente de confirmación](help:user.reserve.awaiting) · [Escanear un código de espacio](help:user.reserve.scan)
 
-
 ### Reservar para otra persona
 
 **Público:** Administrador/a · Propietario
 
 Usted quiere reservar una plaza en nombre de un miembro. Los administradores pueden elegir al miembro en la hoja de reserva.
 
-
 ![](assets/help/images/user-reserve-for-someone.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1084,17 +936,13 @@ Usted quiere reservar una plaza en nombre de un miembro. Los administradores pue
 
 **Véase también:** [Cuando una reserva está pendiente de confirmación](help:user.reserve.awaiting) · [Decisiones que le esperan en el Calendario](help:user.reserve.calendar-decisions)
 
-
 ### Repetir una reserva
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted se sienta en la misma plaza todos los martes, o todos los días laborables durante un mes. Una reserva repetida crea todas las fechas de una vez.
 
-
 ![](assets/help/images/user-reserve-series.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1112,7 +960,6 @@ Usted se sienta en la misma plaza todos los martes, o todos los días laborables
 - La repetición no se ofrece cuando reserva para otra persona.
 
 **Véase también:** [Cambiar o cancelar una reserva](help:user.reserve.change) · [La hoja de reserva](help:user.reservations.booking-sheet)
-
 
 ### Las reglas con las que se encuentra al reservar
 
@@ -1143,17 +990,13 @@ Usted ha intentado reservar y la app ha dicho que no, o se pregunta qué está p
 
 **Véase también:** [Políticas de reserva](help:user.workspace.availability.policies) · [Reservas simultáneas](help:user.members.simultaneous) · [Límite de reservas](help:user.members.reservation-limit)
 
-
 ### Días de cierre y festivos
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted quiere saber por qué no se puede reservar un día. Su espacio está cerrado algunos días de la semana y en los días de cierre que el propietario ha añadido, como los festivos.
 
-
 ![](assets/help/images/user-reserve-closed-days.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1169,17 +1012,13 @@ Usted quiere saber por qué no se puede reservar un día. Su espacio está cerra
 
 **Véase también:** [Vista Mes](help:user.reserve.month-view) · [Días de cierre](help:user.workspace.availability.closure-days) · [Días de apertura](help:user.workspace.availability.open-weekdays)
 
-
 ### Registrar la llegada y la salida
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted llega a su plaza y, más tarde, se va. Registrarse indica que está allí; salir libera lo que ya no necesita.
 
-
 ![](assets/help/images/user-reserve-check-in.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1198,17 +1037,13 @@ Usted llega a su plaza y, más tarde, se va. Registrarse indica que está allí;
 
 **Véase también:** [Escanear un código de espacio](help:user.reserve.scan) · [Cambiar o cancelar una reserva](help:user.reserve.change)
 
-
 ### Escanear un código de espacio
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted está ante una mesa, una sala o un asiento que lleva una tarjeta QR, o una silla con una etiqueta NFC. Escanear muestra lo que puede hacer allí, sin buscar en el plano.
 
-
 ![](assets/help/images/user-reserve-scan.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1226,17 +1061,13 @@ Usted está ante una mesa, una sala o un asiento que lleva una tarjeta QR, o una
 
 **Véase también:** [Reservar una mesa, una sala o una planta entera](help:user.reserve.whole-space) · [Registrar la llegada y la salida](help:user.reserve.check-in)
 
-
 ### Cambiar o cancelar una reserva
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Sus planes han cambiado. Puede mover una reserva, acortarla, alargarla o cancelarla, siempre que no se haya utilizado.
 
-
 ![](assets/help/images/user-reserve-change.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1257,7 +1088,6 @@ Sus planes han cambiado. Puede mover una reserva, acortarla, alargarla o cancela
 - **Ver en el plano** salta a la plaza en el plano.
 
 **Véase también:** [Registrar la llegada y la salida](help:user.reserve.check-in) · [Guardar una reserva en su propio calendario](help:user.reserve.calendar-file) · [Repetir una reserva](help:user.reserve.series)
-
 
 ### Cuando una reserva está pendiente de confirmación
 
@@ -1284,17 +1114,13 @@ Lo que espera una confirmación:
 
 **Véase también:** [Reservar para otra persona](help:user.reserve.for-someone) · [Decisiones que le esperan en el Calendario](help:user.reserve.calendar-decisions)
 
-
 ### La pestaña Calendario
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted quiere todo lo que tiene fecha en un solo lugar: sus reservas, clases, avisos, mensajes y pagos pendientes. El Calendario muestra cada cosa en su día y a su hora, y cada entrada abre su origen.
 
-
 ![](assets/help/images/user-reserve-calendar.es.b800f8256.jpg)
-
-
 
 **Pasos**
 
@@ -1312,17 +1138,13 @@ Usted quiere todo lo que tiene fecha en un solo lugar: sus reservas, clases, avi
 
 **Véase también:** [Día, semana, mes y lista en el Calendario](help:user.reserve.calendar-views) · [Mover o alargar una reserva en el Calendario](help:user.reserve.calendar-move) · [Guardar una reserva en su propio calendario](help:user.reserve.calendar-file)
 
-
 ### Día, semana, mes y lista en el Calendario
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted quiere ver un día, una semana o un mes de un vistazo, o leerlos como lista.
 
-
 ![](assets/help/images/user-reserve-calendar-views.es.b800f8256.jpg)
-
-
 
 **Pasos**
 
@@ -1339,7 +1161,6 @@ Usted quiere ver un día, una semana o un mes de un vistazo, o leerlos como list
 - Mantenga pulsada la tecla Ctrl y gire la rueda del ratón para agrandar o reducir las horas.
 
 **Véase también:** [La pestaña Calendario](help:user.reserve.calendar) · [Días de cierre y festivos](help:user.reserve.closed-days)
-
 
 ### Mover o alargar una reserva en el Calendario
 
@@ -1364,17 +1185,13 @@ Sus planes han cambiado. Tome la reserva en el Calendario y póngala donde debe 
 
 **Véase también:** [Cambiar o cancelar una reserva](help:user.reserve.change) · [Día, semana, mes y lista en el Calendario](help:user.reserve.calendar-views)
 
-
 ### Decisiones que le esperan en el Calendario
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Se le ha pedido que confirme algo. El número en **Avisos** del Calendario dice cuántas decisiones le esperan.
 
-
 ![](assets/help/images/user-reserve-calendar-decisions.es.b254ff59b.jpg)
-
-
 
 **Pasos**
 
@@ -1389,17 +1206,13 @@ Se le ha pedido que confirme algo. El número en **Avisos** del Calendario dice 
 
 **Véase también:** [Cuando una reserva está pendiente de confirmación](help:user.reserve.awaiting) · [Reglas de validación](help:user.validation.overview)
 
-
 ### Filtrar el Calendario
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted solo busca reservas, o una sola sala. **Filtros** muestra lo que necesita y deja fuera el resto.
 
-
 ![](assets/help/images/user-reserve-calendar-filters.es.b800f8256.jpg)
-
-
 
 **Pasos**
 
@@ -1415,17 +1228,13 @@ Usted solo busca reservas, o una sola sala. **Filtros** muestra lo que necesita 
 
 **Véase también:** [La pestaña Calendario](help:user.reserve.calendar) · [Día, semana, mes y lista en el Calendario](help:user.reserve.calendar-views)
 
-
 ### Guardar una reserva en su propio calendario
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted quiere una reserva, o todo lo que hay en la pantalla, en el calendario de su teléfono o de su ordenador. La app escribe un archivo de calendario estándar que Google, Outlook, Apple y otros importan.
 
-
 ![](assets/help/images/user-reserve-calendar-file.es.b800f8256.jpg)
-
-
 
 **Pasos**
 
@@ -1442,7 +1251,6 @@ Usted quiere una reserva, o todo lo que hay en la pantalla, en el calendario de 
 
 **Véase también:** [Cambiar o cancelar una reserva](help:user.reserve.change) · [La pestaña Calendario](help:user.reserve.calendar)
 
-
 ## Colaborar: miembros, solicitudes, mensajes y la red más amplia
 
 En este capítulo:
@@ -1454,17 +1262,13 @@ En este capítulo:
 - [Notificaciones](help:user.collaborate.notifications)
 - [Descubrir](help:user.collaborate.discover), [su perfil público](help:user.collaborate.public-profile) y [sus visitas como invitado](help:user.collaborate.guest-visits)
 
-
 ### El directorio de Miembros
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted quiere ver quién está en su espacio, quién está hoy y quién está a punto de llegar.
 
-
 ![](assets/help/images/user-collaborate-directory.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1482,17 +1286,13 @@ Usted quiere ver quién está en su espacio, quién está hoy y quién está a p
 
 **Véase también:** [La página de un miembro](help:user.collaborate.member-page) · [Escribir a un miembro](help:user.collaborate.contact)
 
-
 ### La página de un miembro
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted quiere saber si un compañero está, cuándo vendrá la próxima vez y cómo localizarle.
 
-
 ![](assets/help/images/user-collaborate-member-page.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1509,17 +1309,13 @@ Usted quiere saber si un compañero está, cuándo vendrá la próxima vez y có
 
 **Véase también:** [Escribir a un miembro](help:user.collaborate.contact) · [Las acciones del miembro](help:user.members.actions)
 
-
 ### Escribir a un miembro
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted quiere preguntarle algo a un compañero sin salir del espacio.
 
-
 ![](assets/help/images/user-collaborate-contact.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1535,17 +1331,13 @@ Usted quiere preguntarle algo a un compañero sin salir del espacio.
 
 **Véase también:** [Mensajes](help:user.collaborate.messages)
 
-
 ### Eventos y confirmaciones
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted quiere ver lo que ha ocurrido en el espacio y lo que espera una respuesta.
 
-
 ![](assets/help/images/user-collaborate-events.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1564,17 +1356,13 @@ Usted quiere ver lo que ha ocurrido en el espacio y lo que espera una respuesta.
 
 **Véase también:** [Aceptar o rechazar una solicitud](help:user.collaborate.accept) · [Reglas de validación](help:user.validation.overview)
 
-
 ### Aceptar o rechazar una solicitud
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Alguien le ha pedido que confirme algo, y usted quiere responder.
 
-
 ![](assets/help/images/user-collaborate-accept.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1594,7 +1382,6 @@ Alguien le ha pedido que confirme algo, y usted quiere responder.
 - Una fila puede mostrar un avance como «1/2 validaciones» cuando la regla pide varias.
 
 **Véase también:** [Eventos y confirmaciones](help:user.collaborate.events) · [Validaciones requeridas](help:user.validation.required-count)
-
 
 ### Lo que te espera
 
@@ -1619,17 +1406,13 @@ Usted quiere un solo lugar que responda: ¿hay algo que me necesite hoy?
 
 **Véase también:** [Eventos y confirmaciones](help:user.collaborate.events)
 
-
 ### Reglas de validación, dominio por dominio
 
 **Público:** Propietario
 
 Usted decide, para cada tipo de acto, si una persona debe confirmarlo primero y quién.
 
-
 ![](assets/help/images/user-validation-overview.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1648,17 +1431,13 @@ Usted decide, para cada tipo de acto, si una persona debe confirmarlo primero y 
 
 **Véase también:** [Validaciones requeridas](help:user.validation.required-count) · [La matriz de roles](help:user.roles.matrix)
 
-
 ### Validaciones requeridas
 
 **Público:** Propietario
 
 Usted elige cuántas personas deben confirmar antes de que el acto siga adelante.
 
-
 ![](assets/help/images/user-validation-required-count.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1673,17 +1452,13 @@ Usted elige cuántas personas deben confirmar antes de que el acto siga adelante
 
 **Véase también:** [Quién puede validar](help:user.validation.who-may)
 
-
 ### Quién puede validar
 
 **Público:** Propietario
 
 Usted elige qué personas pueden dar la confirmación.
 
-
 ![](assets/help/images/user-validation-who-may.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1701,17 +1476,13 @@ Usted elige qué personas pueden dar la confirmación.
 
 **Véase también:** [Se requiere un propietario](help:user.validation.owner-required)
 
-
 ### Se requiere un propietario
 
 **Público:** Propietario
 
 Para algunos actos no basta la aprobación de un administrador.
 
-
 ![](assets/help/images/user-validation-owner-required.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1725,17 +1496,13 @@ Para algunos actos no basta la aprobación de un administrador.
 
 **Véase también:** [Validaciones requeridas](help:user.validation.required-count) · [Un propietario puede confirmar su propia solicitud](help:user.validation.owner-self)
 
-
 ### Un propietario puede confirmar su propia solicitud
 
 **Público:** Propietario
 
 Otras personas podrían decidir y usted, como propietario, quiere resolver de todos modos sus propias solicitudes. Si está solo en su espacio no necesita ningún interruptor: la solicitud ofrece **Decidirlo usted mismo**.
 
-
 ![](assets/help/images/user-validation-owner-self.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1751,17 +1518,13 @@ Otras personas podrían decidir y usted, como propietario, quiere resolver de to
 
 **Véase también:** [Validar automáticamente la solicitud de un propietario](help:user.validation.auto-validate-owner)
 
-
 ### Una tras otra
 
 **Público:** Propietario
 
 Usted quiere que las confirmaciones se recojan en orden, de modo que la segunda persona vea la decisión de la primera.
 
-
 ![](assets/help/images/user-validation-sequential.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1777,17 +1540,13 @@ Usted quiere que las confirmaciones se recojan en orden, de modo que la segunda 
 
 **Véase también:** [Validaciones requeridas](help:user.validation.required-count)
 
-
 ### Validar automáticamente la solicitud de un propietario
 
 **Público:** Propietario
 
 Usted no quiere un aviso por una cuestión que ya está cerrada.
 
-
 ![](assets/help/images/user-validation-auto-validate-owner.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1802,17 +1561,13 @@ Usted no quiere un aviso por una cuestión que ya está cerrada.
 
 **Véase también:** [Validar automáticamente la solicitud de un administrador](help:user.validation.auto-validate-admin)
 
-
 ### Validar automáticamente la solicitud de un administrador
 
 **Público:** Propietario
 
 Usted quiere que los administradores eliminen sus propias reservas sin esperar.
 
-
 ![](assets/help/images/user-validation-auto-validate-admin.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1827,17 +1582,13 @@ Usted quiere que los administradores eliminen sus propias reservas sin esperar.
 
 **Véase también:** [Validar automáticamente la solicitud de un propietario](help:user.validation.auto-validate-owner)
 
-
 ### Mensajes
 
 **Público:** Todos
 
 Usted quiere todas sus conversaciones en una sola lista, sea cual sea el negocio o el servidor al que pertenezcan.
 
-
 ![](assets/help/images/user-collaborate-messages.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1857,17 +1608,13 @@ Usted quiere todas sus conversaciones en una sola lista, sea cual sea el negocio
 
 **Véase también:** [Escribir a un miembro](help:user.collaborate.contact) · [Iniciar una conversación o un grupo](help:user.collaborate.messages-new)
 
-
 ### Iniciar una conversación o un grupo
 
 **Público:** Todos
 
 Usted quiere escribir a alguien nuevo, o a varias personas a la vez.
 
-
 ![](assets/help/images/user-collaborate-messages-new.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1876,10 +1623,7 @@ Usted quiere escribir a alguien nuevo, o a varias personas a la vez.
 3. Toque a la persona; se abre la conversación.
 4. Para un grupo, elija **Nuevo grupo** en el menú de los tres puntos de arriba, póngale un **Nombre del grupo**, **Añadir personas** y toque **Crear grupo**.
 
-
 ![](assets/help/images/user-collaborate-messages-group.es.b8fa17aa9.jpg)
-
-
 
 **Conviene saber**
 
@@ -1890,7 +1634,6 @@ Usted quiere escribir a alguien nuevo, o a varias personas a la vez.
 - Quien gestiona los miembros lee también cuántas personas del espacio no tienen cuenta: no reciben mensajes. **Invitarlas** las muestra en una lista, **Escribir un correo** abre su propio programa de correo con las direcciones en copia oculta.
 
 **Véase también:** [Solicitudes de mensaje](help:user.collaborate.message-requests)
-
 
 ### Solicitudes de mensaje
 
@@ -1911,17 +1654,13 @@ Alguien de quien usted no eligió recibir noticias le ha escrito, y usted decide
 
 **Véase también:** [Bloquear a alguien](help:user.collaborate.block) · [Quién puede ver mis datos](help:user.privacy.visibility)
 
-
 ### Bloquear a alguien
 
 **Público:** Todos
 
 Usted quiere que una persona deje de verle y de escribirle.
 
-
 ![](assets/help/images/user-collaborate-me-privacy--blocked.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1936,17 +1675,13 @@ Usted quiere que una persona deje de verle y de escribirle.
 
 **Véase también:** [Solicitudes de mensaje](help:user.collaborate.message-requests)
 
-
 ### Notificaciones
 
 **Público:** Todos
 
 Usted quiere saber qué le avisa y, si lo prefiere, desactivar los avisos en este dispositivo.
 
-
 ![](assets/help/images/user-collaborate-notifications.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1963,17 +1698,13 @@ Usted quiere saber qué le avisa y, si lo prefiere, desactivar los avisos en est
 
 **Véase también:** [Eventos y confirmaciones](help:user.collaborate.events) · [Tus datos, tus derechos](help:user.privacy.consent)
 
-
 ### Descubrir
 
 **Público:** Todos
 
 Usted quiere encontrar negocios que se publican a sí mismos y escribir a sus anfitriones.
 
-
 ![](assets/help/images/user-collaborate-discover.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -1991,7 +1722,6 @@ Usted quiere encontrar negocios que se publican a sí mismos y escribir a sus an
 - Los propietarios publican su página desde sus ajustes.
 
 **Véase también:** [Buscar un espacio](help:user.start.find) · [Iniciar una conversación o un grupo](help:user.collaborate.messages-new)
-
 
 ### Buscar disponibilidad
 
@@ -2014,17 +1744,13 @@ Quiere saber cuáles de los negocios que lista Descubrir tienen un puesto, una s
 - Cuando un negocio no responde, la página dice que la búsqueda está incompleta. Nunca es lo mismo que no haber sitio.
 - La instalación decide si se ofrece esta búsqueda.
 
-
 ### Su perfil público
 
 **Público:** Todos
 
 Usted quiere que las personas ajenas a sus espacios puedan leer unas palabras sobre usted.
 
-
 ![](assets/help/images/user-collaborate-me-privacy--public-profile.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2040,7 +1766,6 @@ Usted quiere que las personas ajenas a sus espacios puedan leer unas palabras so
 - **Cómo me ven los demás** muestra una vista previa de lo que ve cada público.
 
 **Véase también:** [Quién puede ver mis datos](help:user.privacy.visibility)
-
 
 ### Sus visitas como invitado
 
@@ -2061,7 +1786,6 @@ Usted pidió visitar un espacio sin hacerse miembro y quiere seguir esa visita.
 
 **Véase también:** [Descubrir](help:user.collaborate.discover)
 
-
 ## Ajustes y perfil, y sus datos
 
 Todo lo personal de DesKilo vive en dos lugares: **Yo**, que es suyo en todos los espacios, y **Ajustes**, donde cada espacio guarda lo que es específico de su membresía en él. Lo que es suyo está en una sola página de Yo, [Privacidad y cuenta](app:/me/account), detrás de su foto. Este capítulo recorre ambos y después explica sus derechos de privacidad y la opción de usar su propio servidor.
@@ -2074,17 +1798,13 @@ En este capítulo:
 - Privacidad y sus datos: [quién puede ver mis datos](help:user.privacy.visibility), [quién me ve](help:user.privacy.audiences), [perfil público](help:user.privacy.public-profile), [exportar](help:user.privacy.export), [borrar](help:user.privacy.erase), [solicitudes de derechos](help:user.privacy.requests), [push](help:user.privacy.push), [informes de error](help:user.privacy.error-reports), [sus derechos](help:user.privacy.consent)
 - [Su propio servidor](help:user.backend.server)
 
-
 ### Cómo se organizan los Ajustes
 
 **Público:** Todos
 
 Usted quiere saber dónde está un ajuste antes de ponerse a buscarlo.
 
-
 ![](assets/help/images/user-settings-overview.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2102,17 +1822,13 @@ Usted quiere saber dónde está un ajuste antes de ponerse a buscarlo.
 
 **Véase también:** [El interruptor solo para este espacio](help:user.settings.scope) · [Su propio servidor](help:user.backend.server)
 
-
 ### Elegir un ajuste solo para este espacio
 
 **Público:** Todos
 
 Usted quiere el inglés en un espacio y el francés en los demás, o un tema oscuro solo en uno de ellos.
 
-
 ![](assets/help/images/user-settings-scope.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2129,21 +1845,15 @@ Usted quiere el inglés en un espacio y el francés en los demás, o un tema osc
 
 **Véase también:** [Idioma de la app](help:user.profile.settings.language) · [Tema](help:user.profile.settings.theme) · [Números y fechas](help:user.profile.settings.regional-formats)
 
-
 ### Su cuenta y su foto
 
 **Público:** Todos
 
 Usted quiere que le reconozcan en el directorio, en el plano y en los mensajes.
 
-
 ![](assets/help/images/user-profile-settings-photo.es.b8fa17aa9.jpg)
 
-
-
 ![](assets/help/images/user-profile-settings-photo-sheet.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2159,17 +1869,13 @@ Usted quiere que le reconozcan en el directorio, en el plano y en los mensajes.
 
 **Véase también:** [Perfiles](help:user.profile.profiles) · [Quién me ve](help:user.privacy.audiences)
 
-
 ### Datos personales
 
 **Público:** Todos
 
 Usted quiere que sus facturas y cartas lleven correctamente su nombre y sus datos.
 
-
 ![](assets/help/images/user-profile-settings-personal-info.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2186,17 +1892,13 @@ Usted quiere que sus facturas y cartas lleven correctamente su nombre y sus dato
 
 **Véase también:** [Su dirección](help:user.profile.settings.address) · [Su NIF-IVA](help:user.profile.settings.vat-id)
 
-
 ### Su dirección
 
 **Público:** Todos
 
 Usted quiere que las facturas se envíen al lugar correcto.
 
-
 ![](assets/help/images/user-profile-settings-address.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2211,17 +1913,13 @@ Usted quiere que las facturas se envíen al lugar correcto.
 
 **Véase también:** [Datos personales](help:user.profile.settings.personal-info)
 
-
 ### Su NIF-IVA
 
 **Público:** Todos
 
 Usted recibe facturas como empresa y quiere que la factura muestre su número de IVA.
 
-
 ![](assets/help/images/user-profile-settings-vat-id.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2236,17 +1934,13 @@ Usted recibe facturas como empresa y quiere que la factura muestre su número de
 
 **Véase también:** [Datos personales](help:user.profile.settings.personal-info)
 
-
 ### Sus condiciones de pago
 
 **Público:** Miembro
 
 Usted quiere saber en qué condiciones se le factura.
 
-
 ![](assets/help/images/user-profile-settings-payment-terms.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2261,17 +1955,13 @@ Usted quiere saber en qué condiciones se le factura.
 
 **Véase también:** [Su NIF-IVA](help:user.profile.settings.vat-id)
 
-
 ### Su número de WhatsApp
 
 **Público:** Todos
 
 Usted quiere que sus compañeros puedan localizarle por WhatsApp, o dejar de compartir el número.
 
-
 ![](assets/help/images/user-profile-settings-whatsapp.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2287,17 +1977,13 @@ Usted quiere que sus compañeros puedan localizarle por WhatsApp, o dejar de com
 
 **Véase también:** [Quién me ve](help:user.privacy.audiences)
 
-
 ### Su línea de estado
 
 **Público:** Miembro
 
 Usted quiere una línea breve junto a su nombre, como «En una llamada · de vuelta a las 14:00».
 
-
 ![](assets/help/images/user-profile-settings-status.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2312,7 +1998,6 @@ Usted quiere una línea breve junto a su nombre, como «En una llamada · de vue
 - Dice **Sin estado** hasta que escriba una.
 
 **Véase también:** [Quién me ve](help:user.privacy.audiences)
-
 
 ### Período de reserva predeterminado
 
@@ -2332,17 +2017,13 @@ Usted suele reservar la misma media jornada y quiere tenerla ya elegida.
 
 **Véase también:** [La hoja de reserva](help:user.reservations.booking-sheet)
 
-
 ### Su credencial
 
 **Público:** Miembro
 
 Usted quiere una credencial o una tarjeta que le identifique en la puerta o en el quiosco.
 
-
 ![](assets/help/images/user-profile-settings-badge.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2359,17 +2040,13 @@ Usted quiere una credencial o una tarjeta que le identifique en la puerta o en e
 
 **Véase también:** [El PIN de su credencial](help:user.profile.settings.badge-pin)
 
-
 ### El PIN de su credencial
 
 **Público:** Miembro
 
 Usted quiere iniciar sesión escaneando su credencial en lugar de escribir su correo.
 
-
 ![](assets/help/images/user-profile-settings-badge-pin.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2386,17 +2063,13 @@ Usted quiere iniciar sesión escaneando su credencial en lugar de escribir su co
 
 **Véase también:** [Su credencial](help:user.profile.settings.badge)
 
-
 ### Idioma de la app
 
 **Público:** Todos
 
 Usted quiere la app en su propio idioma.
 
-
 ![](assets/help/images/user-profile-settings-language.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2410,17 +2083,13 @@ Usted quiere la app en su propio idioma.
 
 **Véase también:** [Números y fechas](help:user.profile.settings.regional-formats)
 
-
 ### Tema
 
 **Público:** Todos
 
 Usted quiere la app más clara o más oscura.
 
-
 ![](assets/help/images/user-profile-settings-theme.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2433,7 +2102,6 @@ Usted quiere la app más clara o más oscura.
 - Como el idioma, se puede fijar para un solo espacio.
 
 **Véase también:** [Idioma de la app](help:user.profile.settings.language)
-
 
 ### Estilo de navegación
 
@@ -2453,17 +2121,13 @@ Usted prefiere la barra inferior, o el menú que conoce de la web.
 
 **Véase también:** [Cómo se organizan los Ajustes](help:user.settings.organisation)
 
-
 ### Números y fechas
 
 **Público:** Todos
 
 Usted quiere que los importes y las fechas se escriban como usted los lee, sea cual sea el idioma de la app.
 
-
 ![](assets/help/images/user-profile-settings-regional-formats.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2479,17 +2143,13 @@ Usted quiere que los importes y las fechas se escriban como usted los lee, sea c
 
 **Véase también:** [Reloj](help:user.profile.settings.clock)
 
-
 ### Reloj
 
 **Público:** Todos
 
 Usted prefiere las horas en formato de 24 o de 12 horas.
 
-
 ![](assets/help/images/user-profile-settings-clock.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2504,17 +2164,13 @@ Usted prefiere las horas en formato de 24 o de 12 horas.
 
 **Véase también:** [Mostrar las horas en mi zona horaria](help:user.profile.settings.device-zone)
 
-
 ### Mostrar las horas en mi zona horaria
 
 **Público:** Todos
 
 Usted está de viaje y quiere las horas tal como las marca su propio reloj.
 
-
 ![](assets/help/images/user-profile-settings-device-zone.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2529,17 +2185,13 @@ Usted está de viaje y quiere las horas tal como las marca su propio reloj.
 
 **Véase también:** [Reloj](help:user.profile.settings.clock)
 
-
 ### Restaurar los consejos
 
 **Público:** Todos
 
 Usted ocultó los consejos de ayuda y ahora quiere recuperarlos.
 
-
 ![](assets/help/images/user-profile-settings-restore-hints.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2554,17 +2206,13 @@ Usted ocultó los consejos de ayuda y ahora quiere recuperarlos.
 
 **Véase también:** [Cómo se organizan los Ajustes](help:user.settings.organisation)
 
-
 ### Cámara frontal para escanear
 
 **Público:** Todos
 
 Usted escanea credenciales con una tableta fijada a la pared cuya cámara trasera mira hacia la pared.
 
-
 ![](assets/help/images/user-profile-settings-front-camera.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2577,17 +2225,13 @@ Usted escanea credenciales con una tableta fijada a la pared cuya cámara traser
 
 **Véase también:** [Su credencial](help:user.profile.settings.badge)
 
-
 ### Cuentas vinculadas
 
 **Público:** Todos
 
 Usted quiere iniciar sesión con otra identidad, como una cuenta de Google, además de con su correo.
 
-
 ![](assets/help/images/user-profile-settings-linked-accounts.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2601,21 +2245,15 @@ Usted quiere iniciar sesión con otra identidad, como una cuenta de Google, adem
 
 **Véase también:** [Perfiles](help:user.profile.profiles)
 
-
 ### Privacidad: quién puede ver mis datos
 
 **Público:** Todos
 
 Usted quiere saber quién puede leer qué sobre usted, y quién ha mirado realmente.
 
-
 ![](assets/help/images/user-privacy-overview.es.b8fa17aa9.jpg)
 
-
-
 ![](assets/help/images/user-privacy-visibility.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2630,17 +2268,13 @@ Usted quiere saber quién puede leer qué sobre usted, y quién ha mirado realme
 
 **Véase también:** [Quién me ve](help:user.privacy.audiences) · [Tus datos, tus derechos](help:user.privacy.consent)
 
-
 ### Elegir quién me ve
 
 **Público:** Todos
 
 Usted quiere decidir, elemento por elemento, quién ve su nombre, su biografía, sus datos de contacto y su presencia.
 
-
 ![](assets/help/images/user-privacy-audiences--card.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2657,7 +2291,6 @@ Usted quiere decidir, elemento por elemento, quién ve su nombre, su biografía,
 - **Cualquiera con sesión iniciada** solo se ofrece para algunos elementos, como **Nombre y foto** y **Profesión y biografía**. **WhatsApp y correo** y **Hoy en el lugar** nunca van más allá de sus propios lugares.
 
 **Véase también:** [Perfil público](help:user.privacy.public-profile) · [Quién puede ver mis datos](help:user.privacy.visibility)
-
 
 ### Ver qué negocios me conocen
 
@@ -2688,17 +2321,13 @@ Quiere saber qué negocios le conocen, en qué calidad y desde cuándo, y qué p
 
 **Véase también:** [Elegir quién me ve](help:user.privacy.audiences)
 
-
 ### Publicar un perfil público
 
 **Público:** Todos
 
 Usted quiere una página con su nombre y unas pocas palabras que la gente pueda leer sin una cuenta.
 
-
 ![](assets/help/images/user-privacy-public-profile.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2713,17 +2342,13 @@ Usted quiere una página con su nombre y unas pocas palabras que la gente pueda 
 
 **Véase también:** [Elegir quién me ve](help:user.privacy.audiences)
 
-
 ### Exportar mis datos
 
 **Público:** Todos
 
 Usted quiere una copia de todo lo que DesKilo guarda sobre usted.
 
-
 ![](assets/help/images/user-privacy-export.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2738,17 +2363,13 @@ Usted quiere una copia de todo lo que DesKilo guarda sobre usted.
 
 **Véase también:** [Solicitudes de derechos](help:user.privacy.requests)
 
-
 ### Borrar mis datos
 
 **Público:** Todos
 
 Usted quiere dejar un espacio y que se borren sus datos.
 
-
 ![](assets/help/images/user-privacy-erase.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2764,17 +2385,13 @@ Usted quiere dejar un espacio y que se borren sus datos.
 
 **Véase también:** [Exportar mis datos](help:user.privacy.export)
 
-
 ### Solicitudes de derechos
 
 **Público:** Todos
 
 Usted quiere pedir al espacio una copia, una corrección, una limitación o la supresión, y conservar un registro.
 
-
 ![](assets/help/images/user-privacy-requests.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2789,17 +2406,13 @@ Usted quiere pedir al espacio una copia, una corrección, una limitación o la s
 
 **Véase también:** [Exportar mis datos](help:user.privacy.export) · [Borrar mis datos](help:user.privacy.erase)
 
-
 ### Notificaciones push en este dispositivo
 
 **Público:** Todos
 
 Usted quiere dejar de recibir notificaciones en este dispositivo, o volver a activarlas.
 
-
 ![](assets/help/images/user-privacy-push.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2812,7 +2425,6 @@ Usted quiere dejar de recibir notificaciones en este dispositivo, o volver a act
 - Activado, la dirección de este dispositivo y cada notificación pasan por el servicio push.
 
 **Véase también:** [Tus datos, tus derechos](help:user.privacy.consent)
-
 
 ### Enviar informes de error
 
@@ -2837,17 +2449,13 @@ Usted quiere saber qué envía la app cuando algo falla, o impedirlo.
 
 **Véase también:** [Tus datos, tus derechos](help:user.privacy.consent)
 
-
 ### Tus datos, tus derechos
 
 **Público:** Todos
 
 Usted quiere volver a leer lo que aceptó sobre sus datos.
 
-
 ![](assets/help/images/user-privacy-consent.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2862,17 +2470,13 @@ Usted quiere volver a leer lo que aceptó sobre sus datos.
 
 **Véase también:** [Quién puede ver mis datos](help:user.privacy.visibility)
 
-
 ### Su propio servidor
 
 **Público:** Todos
 
 Por defecto la app usa el servicio de DesKilo. Su comunidad puede tener su propio servidor, y usted quiere conectarse a él.
 
-
 ![](assets/help/images/user-backend-server.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2889,17 +2493,13 @@ Por defecto la app usa el servicio de DesKilo. Su comunidad puede tener su propi
 
 **Véase también:** [Cómo usar el suyo propio](help:user.backend.how)
 
-
 ### Cómo usar el suyo propio
 
 **Público:** Todos
 
 Usted dirige una comunidad y quiere alojar DesKilo por su cuenta.
 
-
 ![](assets/help/images/user-backend-how.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2914,7 +2514,6 @@ Usted dirige una comunidad y quiere alojar DesKilo por su cuenta.
 - La parte del operador, los entornos y el despliegue, está en el capítulo avanzado.
 
 **Véase también:** [Su propio servidor](help:user.backend.server)
-
 
 ## Finanzas
 
@@ -2931,17 +2530,13 @@ En este capítulo:
 - [Cómo se muestran los importes](help:user.money.amounts) y [sus finanzas en todos sus espacios](help:user.money.finances)
 - Para administradores de facturación: [La facturación de un vistazo](help:user.money.invoicing)
 
-
 ### Consulte su extracto
 
 **Público:** Miembro
 
 Quiere saber cómo va el mes: lo que ha usado, lo que cuesta y lo que queda por saldar.
 
-
 ![](assets/help/images/user-money-statement--top.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2961,17 +2556,13 @@ Quiere saber cómo va el mes: lo que ha usado, lo que cuesta y lo que queda por 
 
 **Véase también:** [Pague lo que debe](help:user.money.payments) · [Cuánto costó cada reserva](help:user.money.usage)
 
-
 ### Cuando un mes ya está facturado
 
 **Público:** Miembro
 
 Quiere saber qué cifra debe tener en cuenta cuando el espacio le ha enviado la factura de un mes.
 
-
 ![](assets/help/images/user-money-statement-invoiced--card.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -2986,17 +2577,13 @@ Quiere saber qué cifra debe tener en cuenta cuando el espacio le ha enviado la 
 
 **Véase también:** [Sus facturas](help:user.money.invoices)
 
-
 ### Pague lo que debe
 
 **Público:** Miembro
 
 Quiere saldar su saldo y saber cómo espera el espacio recibir el dinero.
 
-
 ![](assets/help/images/user-money-payments.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -3014,17 +2601,13 @@ Quiere saldar su saldo y saber cómo espera el espacio recibir el dinero.
 
 **Véase también:** [Registre un pago](help:user.money.payments.record) · [Envíe un gasto](help:user.money.expense)
 
-
 ### Registre un pago
 
 **Público:** Miembro
 
 Ha pagado por transferencia, en efectivo o de otra manera y quiere que el espacio lo sepa.
 
-
 ![](assets/help/images/user-money-payments-record.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -3043,17 +2626,13 @@ Ha pagado por transferencia, en efectivo o de otra manera y quiere que el espaci
 
 **Véase también:** [Pague lo que debe](help:user.money.payments) · [Avisos financieros](help:user.money.alerts)
 
-
 ### Sus facturas
 
 **Público:** Miembro
 
 Quiere encontrar una factura, ver si está pagada y obtener su PDF.
 
-
 ![](assets/help/images/user-money-invoices.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -3062,10 +2641,7 @@ Quiere encontrar una factura, ver si está pagada y obtener su PDF.
 3. Pulse una factura para abrirla.
 4. Pulse **Vista rápida** para leerla en pantalla, **Descargar PDF** para guardarla o **Compartir PDF** para enviarla.
 
-
 ![](assets/help/images/user-money-invoices-detail.es.b8fa17aa9.jpg)
-
-
 
 **Conviene saber**
 
@@ -3078,17 +2654,13 @@ Quiere encontrar una factura, ver si está pagada y obtener su PDF.
 
 **Véase también:** [Pague lo que debe](help:user.money.payments) · [Sus finanzas en todos sus espacios](help:user.money.finances)
 
-
 ### Cuánto costó cada reserva
 
 **Público:** Miembro · Administrador/a
 
 Quiere ver, reserva por reserva, lo que se ha facturado este mes.
 
-
 ![](assets/help/images/user-money-usage.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -3106,17 +2678,13 @@ Quiere ver, reserva por reserva, lo que se ha facturado este mes.
 
 **Véase también:** [Informes](help:user.money.reports) · [La hoja de reserva](help:user.reservations.booking-sheet)
 
-
 ### Avisos financieros
 
 **Público:** Miembro · Administrador/a
 
 Quiere ver lo que le espera en asuntos de dinero, sin leer todo el flujo de novedades.
 
-
 ![](assets/help/images/user-money-alerts.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -3132,17 +2700,13 @@ Quiere ver lo que le espera en asuntos de dinero, sin leer todo el flujo de nove
 
 **Véase también:** [Apruebe o rechace un gasto](help:user.money.expense.approve)
 
-
 ### Informes: vista rápida, descarga, compartir
 
 **Público:** Miembro
 
 Quiere un documento sobre su propio dinero, para leerlo, conservarlo o enviarlo a su gestor.
 
-
 ![](assets/help/images/user-money-reports.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -3151,10 +2715,7 @@ Quiere un documento sobre su propio dinero, para leerlo, conservarlo o enviarlo 
 3. Pulse un informe: **Mis condiciones**, **Informe de pagos**, **Informe de consumo** o **Extracto del mes (PDF)**.
 4. Elija **Vista rápida**, **Descargar PDF** o **Compartir PDF**.
 
-
 ![](assets/help/images/user-money-reports-actions.es.b8fa17aa9.jpg)
-
-
 
 **Conviene saber**
 
@@ -3164,17 +2725,13 @@ Quiere un documento sobre su propio dinero, para leerlo, conservarlo o enviarlo 
 
 **Véase también:** [Sus facturas](help:user.money.invoices) · [Sus precios negociados](help:user.money.negotiation)
 
-
 ### Sus precios negociados
 
 **Público:** Miembro
 
 Quiere saber si paga la tarifa del espacio o un precio acordado solo para usted.
 
-
 ![](assets/help/images/user-money-negotiation--card.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -3190,7 +2747,6 @@ Quiere saber si paga la tarifa del espacio o un precio acordado solo para usted.
 - No puede cambiar un acuerdo aquí; lo propone un administrador. Véase [Negociación de precios](help:user.members.negotiation).
 
 **Véase también:** [Consulte su extracto](help:user.money.statement)
-
 
 ### Abra un documento de la biblioteca
 
@@ -3212,17 +2768,13 @@ Quiere los estatutos, una guía o los estados que su espacio ha compartido.
 
 **Véase también:** [Informes](help:user.money.reports)
 
-
 ### Envíe un gasto
 
 **Público:** Miembro
 
 Ha pagado algo para el espacio y quiere que el espacio se lo reembolse.
 
-
 ![](assets/help/images/user-money-expense.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -3241,7 +2793,6 @@ Ha pagado algo para el espacio y quiere que el espacio se lo reembolse.
 - Lo que usted adelanta con regularidad tiene su propia puerta, **Gastos programados**, junto a este botón. Lo que la empresa paga con regularidad a un proveedor se introduce en [Costes recurrentes](help:user.money.purchases.recurring).
 
 **Véase también:** [Apruebe o rechace un gasto](help:user.money.expense.approve)
-
 
 ### El IVA de un gasto
 
@@ -3265,17 +2816,13 @@ Un gasto lleva IVA, y quiere que el espacio deduzca la parte correcta.
 
 **Véase también:** [Envíe un gasto](help:user.money.expense) · [La declaración suiza: casillas 205 y 383](help:user.money.vat.ch-return)
 
-
 ### Apruebe o rechace un gasto
 
 **Público:** Administrador/a · Propietario
 
 Hay un gasto en espera y usted decide si el espacio lo paga.
 
-
 ![](assets/help/images/user-money-expense-approve.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -3291,7 +2838,6 @@ Hay un gasto en espera y usted decide si el espacio lo paga.
 - **Avisos financieros** en Finanzas solo aparece cuando la función **Pestaña Eventos** está activada.
 
 **Véase también:** [Avisos financieros](help:user.money.alerts)
-
 
 ### La página Ventas
 
@@ -3316,21 +2862,15 @@ Quiere encontrar en un solo lugar todo lo que el espacio vende y factura.
 
 **Véase también:** [La facturación de un vistazo](help:user.money.invoicing) · [La página Compras y Añadir compra / gasto](help:user.money.purchases)
 
-
 ### Vender y revocar un pase de invitado
 
 **Público:** Administrador/a · Propietario
 
 Un invitado que no es miembro ocupa un puesto un día o unas horas, paga en recepción y recibe una factura.
 
-
 ![](assets/help/images/user-money-guest-passes--sale.en.b37e2c0fb.jpg)
 
-
-
 *Pases vendidos*
-
-
 
 **Pasos**
 
@@ -3347,7 +2887,6 @@ Un invitado que no es miembro ocupa un puesto un día o unas horas, paga en rece
 - Un pase por horas vale para un día; un pase por días dura de 1 a 31 días.
 
 **Véase también:** [La página Ventas](help:user.money.sales) · [Seguir una factura](help:user.invoicing.open)
-
 
 ### La página Compras y Añadir compra / gasto
 
@@ -3375,7 +2914,6 @@ Compró algo para el espacio, o un proveedor envió una factura, y quiere regist
 - **Compras** lista las facturas de proveedor y los justificantes que los miembros pagaron para el espacio, un documento cada uno. Las pestañas son **Documentos** y **Por pagar**.
 
 **Véase también:** [Envíe un gasto](help:user.money.expense) · [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills)
-
 
 ### Una factura de proveedor, del registro a la aprobación
 
@@ -3405,7 +2943,6 @@ Un proveedor envió una factura y quiere que el espacio la deba, con la aprobaci
 - Registrar una factura requiere **Registrar facturas de proveedor**. Decidirla requiere **Aprobar gastos**.
 
 **Véase también:** [Lo que debe el espacio: Por pagar](help:user.money.purchases.to-pay) · [Saldos de proveedores](help:user.money.suppliers.balance)
-
 
 ### En qué estado está una factura de proveedor
 
@@ -3439,7 +2976,6 @@ Quiere ver de un vistazo qué espera una factura de proveedor y dar el siguiente
 
 **Véase también:** [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills) · [Lo que debe el espacio: Por pagar](help:user.money.purchases.to-pay)
 
-
 ### Rellenar una factura de proveedor
 
 **Público:** Administrador/a · Propietario
@@ -3472,7 +3008,6 @@ Tiene delante el papel del proveedor y quiere registrar lo que cobra y el IVA qu
 
 **Véase también:** [La categoría de una factura de proveedor](help:user.money.purchases.category) · [Categorías de gastos](help:user.money.expense.categories) · [Registrar una entrega](help:user.money.purchases.delivery)
 
-
 ### Cambiar una factura en borrador
 
 **Público:** Administrador/a · Propietario
@@ -3493,7 +3028,6 @@ Guardó una factura de proveedor y quiere corregirla antes de enviarla a aprobac
 - Solo se puede editar un borrador, y requiere **Registrar facturas de proveedor**.
 
 **Véase también:** [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills) · [Rellenar una factura de proveedor](help:user.money.purchases.bill-form)
-
 
 ### Registrar una entrega
 
@@ -3526,7 +3060,6 @@ La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en
 
 **Véase también:** [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills)
 
-
 ### Registrar el abono de un proveedor
 
 **Público:** Administrador/a · Propietario
@@ -3550,7 +3083,6 @@ Un proveedor devuelve parte de una factura, por ejemplo por mercancía que usted
 
 **Véase también:** [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills) · [Registrar una entrega](help:user.money.purchases.delivery)
 
-
 ### La categoría de una factura de proveedor
 
 **Público:** Administrador/a · Propietario
@@ -3571,7 +3103,6 @@ Quiere clasificar cada factura de proveedor según aquello en lo que se gastó, 
 - Un borrador conserva una categoría retirada después de elegirla; una categoría retirada no se ofrece para ninguna otra factura. El filtro ofrece también las categorías retiradas, para seguir encontrando las facturas anteriores clasificadas en ellas.
 
 **Véase también:** [Categorías de gastos](help:user.money.expense.categories) · [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills)
-
 
 ### Lo que debe el espacio: Por pagar
 
@@ -3598,7 +3129,6 @@ Quiere ver lo que el espacio todavía debe y registrar lo que se pagó.
 
 **Véase también:** [La página Tesorería](help:user.money.cash)
 
-
 ### Costes recurrentes
 
 **Público:** Propietario · Administrador/a con el permiso
@@ -3623,7 +3153,6 @@ La empresa paga con regularidad a un proveedor, por internet o un seguro, y uste
 
 **Véase también:** [Asignar las facturas de un coste recurrente](help:user.money.purchases.recurring-bills) · [Cambiar el precio de un coste recurrente o terminarlo](help:user.money.purchases.recurring-change)
 
-
 ### Asignar las facturas de un coste recurrente
 
 **Público:** Propietario · Administrador/a con el permiso
@@ -3646,7 +3175,6 @@ Ha llegado una factura o un cargo bancario y quiere que ocupe el lugar de lo que
 
 **Véase también:** [Rellenar una factura de proveedor](help:user.money.purchases.bill-form) · [Asignar los movimientos bancarios](help:user.money.bank.lines)
 
-
 ### Cambiar el precio de un coste recurrente o terminarlo
 
 **Público:** Propietario · Administrador/a con el permiso
@@ -3666,7 +3194,6 @@ El proveedor cobra un precio nuevo, o el contrato ha acabado.
 - Lo que se espera después del último día desaparece. Los periodos asignados a una factura se quedan.
 
 **Véase también:** [Costes recurrentes](help:user.money.purchases.recurring)
-
 
 ### El contrato de alquiler del local
 
@@ -3694,7 +3221,6 @@ El espacio alquila su local, y quiere registrar una sola vez la renta y los gast
 
 **Véase también:** [Los vencimientos de renta y las facturas que los cubren](help:user.money.purchases.commitments) · [Saldos de proveedores](help:user.money.suppliers.balance)
 
-
 ### Los vencimientos de renta y las facturas que los cubren
 
 **Público:** Propietario · Administrador/a con el permiso
@@ -3716,7 +3242,6 @@ El contrato o una sala alquilada espera una renta cada mes, y quiere conciliar c
 - Una diferencia aceptada va a los validadores: nada cambia hasta que decidan.
 
 **Véase también:** [El contrato de alquiler del local](help:user.money.purchases.lease) · [Salas alquiladas](help:user.money.purchases.rented-rooms)
-
 
 ### Salas alquiladas
 
@@ -3745,7 +3270,6 @@ El espacio alquila salas a un arrendador, y quiere que los miembros solo las res
 
 **Véase también:** [Los vencimientos de renta y las facturas que los cubren](help:user.money.purchases.commitments)
 
-
 ### El registro de equipos
 
 **Público:** Propietario · Administrador/a con el permiso
@@ -3770,7 +3294,6 @@ El espacio compró un equipo duradero, y quiere registrarlo y tratarlo como deci
 
 **Véase también:** [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills)
 
-
 ### La página Tesorería
 
 **Público:** Administrador/a · Propietario
@@ -3793,7 +3316,6 @@ Quiere ver el dinero registrado que entró y salió, y lo que queda por pagar.
 
 **Véase también:** [Lo que debe el espacio: Por pagar](help:user.money.purchases.to-pay)
 
-
 ### Cuentas bancarias
 
 **Público:** Administrador/a · Propietario
@@ -3811,7 +3333,6 @@ Una cuenta bancaria es un único registro de la empresa: la cuenta en la que se 
 - **Extractos sin cuenta** lista los nombres con los que se importaron extractos y que ninguna cuenta lleva todavía. Toque **Añadir a una cuenta** para añadir un nombre a su cuenta: sus extractos pasan a ser de esa cuenta.
 - Un nombre, un IBAN o un identificador pertenece a una sola cuenta.
 - Una cuenta que ya no se usa se archiva: sus extractos la conservan.
-
 
 ### Asignar los movimientos bancarios
 
@@ -3862,7 +3383,6 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 - Pagar una factura o deshacer ese pago requiere **Registrar pagos a miembros**; conciliar dinero recibido o registrar el pago de un cliente requiere **Emitir facturas y conciliar pagos**.
 - El reembolso de un proveedor toma el menor de los dos importes: lo que queda del movimiento o lo que queda del abono. Un movimiento mayor sigue abierto con el resto, para otro abono del mismo proveedor. No se registra ningún gasto ni IVA: ya lo hizo el abono. Para deshacerlo, toque el movimiento, luego **Deshacer el reembolso** si una parte sigue abierta, y diga por qué: el proveedor vuelve a deber el importe. Dentro de un periodo contable cerrado no es posible ninguna de las dos cosas. Ambas requieren **Registrar pagos a miembros**.
 
-
 ### Catálogo de abonos y bonos
 
 **Público:** Administrador/a · Propietario
@@ -3884,7 +3404,6 @@ Todo lo que un cliente compra para usar la empresa aparece en una sola página: 
 - Un paquete de días es válido hasta el final del mes en que se compró; un bono durante sus meses, o sin caducidad.
 - Con el catálogo activado, una reserva de puesto más allá de la parte del mes usa los bonos del miembro contados en medias jornadas, primero los que caducan antes; anular o mover la reserva devuelve las medias jornadas.
 - La página sirve para leer y encontrar: una entrada se sigue cambiando en la página que la gestiona.
-
 
 ### Categorías de gastos
 
@@ -3910,7 +3429,6 @@ Las categorías bajo las que se registra un gasto, un justificante o una factura
 - En la factura puede elegir otra cosa, y su elección se queda. Un nuevo tipo o una nueva parte habitual no cambia ninguna factura ya guardada.
 
 **Véase también:** [Rellenar una factura de proveedor](help:user.money.purchases.bill-form)
-
 
 ### Categorías de servicios
 
@@ -3951,7 +3469,6 @@ Los números que necesita el archivo de un asesor se guardan una vez por emisor 
 - Una exportación que partió de un perfil lo muestra en el registro de exportaciones, pase lo que pase después con el perfil.
 - El número de asesor tiene de 1 a 7 dígitos y el de cliente de 1 a 5; la longitud de las cuentas va de 4 a 8.
 
-
 ### Perfiles de declaración del IVA
 
 **Público:** Administrador/a · Propietario
@@ -3970,7 +3487,6 @@ Quién presenta las declaraciones del IVA se guarda por país, con el día desde
 - Una declaración registra, al prepararse, la empresa tal como está y la fila vigente el último día del periodo. Preparada de nuevo, los vuelve a tomar; presentada, los conserva.
 - La primera vez que un fichero del IVA pide los datos del país (el declarante italiano, los indicadores españoles, la Steuernummer), las respuestas se guardan aquí desde el primer día del periodo: el fichero siguiente no pide nada.
 - Una declaración presentada antes de esta función no tiene datos registrados: su fichero los vuelve a pedir y lo indica.
-
 
 ### Perfiles de pago
 
@@ -3996,7 +3512,6 @@ Un perfil de pago dice cuándo vence una factura o una factura de proveedor: los
 - Los textos que la empresa ya imprimía como condiciones de pago se guardan en un perfil integrado, **Las condiciones de la empresa**, que es el predeterminado donde los ajustes de recordatorio indican sus días.
 - Un presupuesto conserva el perfil con el que se envió; una modificación parte de él, y la factura del presupuesto aceptado se emite con él. La factura emitida imprime las condiciones de ese perfil, no las del cliente, y el propio presupuesto también.
 
-
 ### Contactos y condiciones de proveedores
 
 **Público:** Administrador/a · Propietario
@@ -4021,7 +3536,6 @@ Un proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto
 - Una factura nueva del proveedor propone su vencimiento: la fecha de la factura (o hoy) más los días de vencimiento. El pedido y su correo nombran al contacto de compras preferido.
 - La asociación de un artículo del proveedor con un artículo (**Existencias → Artículos → Editar artículos del proveedor**) lleva además lo que una compra necesita, todo opcional: una **Descripción de compra**, el **Precio sin IVA** de una unidad de compra, la **Cantidad mínima de pedido** (un múltiplo del **Múltiplo de pedido**) y el **Plazo en días**. Al elegir ese artículo en un pedido al proveedor, una línea vacía parte de ellos: la descripción, la unidad, la cantidad subida al mínimo y al múltiplo, el precio y, según el plazo, el día esperado (el más largo de las líneas, si no el del proveedor). Lo que usted escribió se queda, y el pedido conserva con lo que empezó: un cambio posterior del artículo nunca lo reescribe. Un precio en otra moneda que la del pedido se muestra bajo el campo y no se aplica.
 
-
 ### Saldos de proveedores
 
 **Público:** Administrador/a · Propietario
@@ -4035,7 +3549,6 @@ Un proveedor que también es uno de sus miembros o clientes facturados (un profe
 Un proveedor o un profesor con su propia empresa en DesKilo también puede vincularse a esa empresa, con su consentimiento. Su ficha la muestra entonces en **Empresa vinculada**: vea [Trabajar con una empresa vinculada](help:user.money.customers.link).
 
 Una vez confirmado el vínculo de un profesor con su empresa, también puede permitir que esa empresa lea las clases que el profesor impartió para usted, para facturarle: en el vínculo del profesor, active **Compartir las clases impartidas y sus horas con …**. Lee, mes a mes, cada clase impartida (terminada y no cancelada) con su día, horario y servicio, y las horas en total; nada más de su empresa: ni sala, ni participantes, ni precio. Desactívelo para retirarlo. En la empresa del profesor, las clases aparecen en su ficha de cliente facturado, en **Clases impartidas para este cliente**, en cuanto ese cliente esté vinculado a su empresa.
-
 
 ### Clientes facturados
 
@@ -4055,7 +3568,6 @@ Un cliente también puede ser uno de sus proveedores. Si usted puede gestionar c
 
 Un cliente que también usa DesKilo puede vincularse a su empresa: vea [Trabajar con una empresa vinculada](help:user.money.customers.link).
 
-
 ### Acceso por cuenta de un cliente facturado
 
 **Público:** Administrador/a · Propietario
@@ -4067,7 +3579,6 @@ Elija **Crear un código de invitación**. El código se muestra una sola vez, c
 La lista muestra cada invitación como invitada, en lectura, caducada o terminada. **Terminar el acceso** detiene la lectura a partir de entonces; no se borra nada, las facturas y su historial siguen como están. El cliente nunca es miembro: del acceso no se deriva ninguna reserva, directorio, comunidad, rol ni plan. Si la lista no puede leerse, reintente en lugar de darla por vacía; si una respuesta no llega, elija de nuevo **Crear un código de invitación**: la misma solicitud da la misma invitación, nunca una segunda.
 
 **Véase también:** [Clientes facturados](help:user.money.customers.billing)
-
 
 ### Trabajar con una empresa vinculada
 
@@ -4094,7 +3605,6 @@ Cuando un cliente, un proveedor o un profesor suyo es una empresa que también u
 - Cualquiera de las partes termina el vínculo con **Terminar el vínculo**. Entonces dejan de estar disponibles sus datos, los mensajes desde la ficha y la lista de lo alquilado. Sus fichas y documentos se conservan.
 
 **Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Acceso por cuenta de un cliente facturado](help:user.money.customers.access)
-
 
 ### Una factura de cliente sin mes
 
@@ -4129,7 +3639,6 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 
 **Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Pagar facturas sin mes](help:user.money.finances.standalone)
 
-
 ### Bienes en una factura
 
 **Público:** Administrador/a · Propietario
@@ -4144,7 +3653,6 @@ Una línea marcada **Vendido de las existencias** en una factura sin mes (o en u
 - Una factura mensual no lleva artículos de existencias, y sus existencias no se tocan.
 
 **Véase también:** [Una factura de cliente sin mes](help:user.money.invoices.standalone) · [Elegir una línea entre sus servicios](help:user.money.lines.service)
-
 
 ### Facturas rectificativas
 
@@ -4177,7 +3685,6 @@ Una factura rectificativa corrige una factura sin mes emitida con razón: el cli
 
 **Véase también:** [Devolver el importe de una rectificativa](help:user.money.invoices.pay-back) · [Una factura de cliente sin mes](help:user.money.invoices.standalone) · [Bienes en una factura](help:user.money.invoices.goods)
 
-
 ### Devolver el importe de una rectificativa
 
 **Público:** Administrador/a · Propietario
@@ -4201,7 +3708,6 @@ La empresa debe dinero a un cliente por una rectificativa. Usted registra cuánt
 
 **Véase también:** [Facturas rectificativas](help:user.money.invoices.credit-note) · [Guardar el importe como crédito](help:user.money.invoices.keep-credit)
 
-
 ### Guardar el importe como crédito
 
 **Público:** Administrador/a · Propietario
@@ -4222,7 +3728,6 @@ El cliente volverá a comprar y acepta usar el importe de una rectificativa para
 - Para la segunda persona rigen las mismas reglas que para una devolución.
 
 **Véase también:** [Devolver el importe de una rectificativa](help:user.money.invoices.pay-back) · [Conciliar un pago recibido](help:user.invoicing.payments)
-
 
 ### Presupuestos
 
@@ -4247,7 +3752,6 @@ El tiempo que un presupuesto nuevo permanece válido cuando no indica fecha de f
 **Números de línea.** Cada línea de un presupuesto o de un pedido de cliente tiene un número de cuatro cifras como máximo, y las líneas van en el orden de sus números. Un documento nuevo numera sus líneas 0010, 0020, 0030; una línea añadida al final toma el último número más 10. Las flechas junto al número de una línea la suben o la bajan: toma un número entre sus nuevas vecinas (la mitad del primero arriba del todo) y las demás líneas conservan el suyo. Solo cuando no queda ningún número libre ahí, las líneas siguientes avanzan uno, hasta el siguiente hueco, y una nota nombra las líneas cambiadas. Puede escribir un número usted mismo, tal como lo quiera (007 sigue siendo 007): solo cifras, de 1 a 9999, y ninguno que ya tenga otra línea (007 y 0007 son el mismo número). **Renumerar las líneas** devuelve cada línea a 0010, 0020, …. Un pedido hecho a partir de un presupuesto conserva sus números, y el presupuesto y la confirmación del pedido impresos los muestran. El hueco de 10 es su ajuste **Las líneas de presupuestos y pedidos se numeran en pasos de**, en los ajustes del espacio.
 
 En un presupuesto enviado, **Compartir el PDF** abre la oferta como documento: un presupuesto, con su propia referencia y su plazo de validez, el cliente, las líneas y lo que suman tal como se fijaron al enviarlo (el neto, el IVA por tipo y el total). Nunca es una factura y no lleva número de factura. Puede verlo, guardarlo o compartirlo.
-
 
 ### Pedidos de clientes
 
@@ -4311,7 +3815,6 @@ Un pedido no es una factura: no se debe, contabiliza ni paga nada por él, y no 
 
 **La confirmación de pedido.** Un pedido confirmado tiene su documento: en **Confirmación de pedido**, elija **Ver** para mostrarlo, guardarlo o compartirlo, como con un presupuesto. Lleva el número del pedido, el día en que se tomó y el día deseado, la referencia propia de su cliente, el presupuesto del que viene, las líneas con su importe tal como se confirmaron, el IVA por tipo y las condiciones de pago que nombra el pedido. No es una factura y no lleva número de factura. Cuando la norma de carta está activada, la dirección de su cliente queda en la ventana del sobre. Cuando un precio es inferior al de lista, el precio de lista figura al lado, con el porcentaje descontado si lo hay. Si hay un descuento en el pedido, se imprime debajo de las fechas del pedido.
 
-
 ### Elegir una línea entre sus servicios
 
 **Público:** Administrador/a · Propietario
@@ -4327,7 +3830,6 @@ En un presupuesto y en una factura sin mes, cada línea puede elegirse de su cat
 - Los artículos en existencias no son servicios: elíjalos con **Vendido de las existencias** en la línea.
 - Un servicio que no es uno de sus servicios activos se rechaza al guardar el presupuesto o el borrador, y se nombra la línea.
 
-
 ### Entregar mercancías aparte de la factura
 
 **Público:** Administrador/a · Propietario
@@ -4337,7 +3839,6 @@ Factura mercancías ahora y las entrega más tarde, de una vez o por partes, o l
 Con **Entregas de mercancías** activadas (bajo el inventario), emitir una factura no saca nada del almacén: cada línea de mercancía conserva su cantidad **Por entregar**. La factura emitida y el presupuesto aceptado listan sus líneas de mercancía con lo que queda de cada una, y quien emite facturas pulsa **Entregar**, escribe lo que sale ahora en cada línea y confirma. Una línea no toma más de lo que queda; una cantidad de cero simplemente no se entrega. Las mercancías salen del almacén con la entrega, como antes las sacaba la factura, y las entregas se listan bajo las líneas. Las mercancías entregadas sobre un presupuesto cuentan cuando el presupuesto se convierte en su factura, que ya no saca nada. Anular la factura o abonar una línea solo devuelve lo entregado.
 
 Cada entrega imprime su **Albarán**: el cliente en la ventanilla, el día en que salieron las mercancías, la factura o el presupuesto sobre el que se vendieron, cada línea con lo que tomó esta entrega y lo que queda de ella, y ningún precio. En la demo, la empresa de referencia facturó veinte tazas y entregó doce: quedan ocho por entregar.
-
 
 ### Servicios en curso
 
@@ -4369,10 +3870,7 @@ Abra **Existencias** en el menú, justo debajo de **Compras y proveedores**. Tod
 
 **Lo que hay en sus estanterías el primer día.** **Introducir lo que hay en sus estanterías** muestra cada artículo que nunca se ha movido, una línea por artículo. Introduzca la ubicación, cuánto hay y lo que costó una unidad sin IVA. Deje el coste vacío si nadie lo conoce: la mercancía está en existencias igualmente, y el valor de las existencias la nombra en *Coste desconocido*. Un artículo que se lleva por lotes, por fecha de caducidad o con una etiqueta en cada pieza lo pide en su línea, y cada variante tiene una línea propia. **Confirmar** registra lo que ha introducido; una línea que no se puede registrar se queda y dice por qué. Un artículo que añada más tarde ofrece **Existencias iniciales** en **Artículos** mientras nunca se haya movido.
 
-
 ![](assets/help/images/user-stock-opening.es.b4cc9279a.jpg)
-
-
 
 Introducir las existencias iniciales requiere dos derechos, **Entrar y sacar mercancías del almacén** y **Aprobar ajustes de existencias**. Con solo el primero, el botón abre un nuevo recuento de stock, donde *Recuentos de stock* está activado: elija el artículo y la ubicación, escriba cuánto hay allí y regístrelo. Una vez aplicado el recuento, la mercancía está en existencias. Un recuento no pregunta lo que costó, y un artículo que se lleva por lotes o con variantes entra en cambio con una entrega.
 
@@ -4383,7 +3881,6 @@ Introducir las existencias iniciales requiere dos derechos, **Entrar y sacar mer
 Una venta que no puede confirmarse porque el almacén principal tiene menos de lo que pide indica lo que tiene el almacén y ofrece **Abrir las existencias** de ese artículo.
 
 Una entrada aparece solo cuando su función está activada y su rol permite su página: quien solo puede mirar ve las páginas, no los ajustes. Compras conserva lo que se compra; Ventas, lo que se vende.
-
 
 ### Ubicaciones y direcciones
 
@@ -4399,7 +3896,6 @@ Cada ubicación tiene una **dirección**, escrita con los códigos de sus superi
 - Una sede indica si **recibe de proveedores**; desactivado, la mercancía llega solo por traslado desde otra sede.
 - Una ubicación bajo una sede es **picking** (zona de venta) o **reserva** (excedente); es una indicación, nunca una cantidad.
 - El carácter entre los niveles es el ajuste de la empresa **Separador en la dirección de una ubicación** (guion, punto, barra o dos puntos); solo cambia cómo se escribe la dirección. Se fija en **Ajustes de existencias**.
-
 
 ### Reposición: lo que está bajo y lo que hay que pedir
 
@@ -4434,7 +3930,6 @@ Abra **Existencias → Artículos**. Cada artículo muestra su nombre, su precio
 - Mientras no hay ningún artículo, la página dice *Todavía no hay artículos. Añada lo que vende o mantiene en existencias.* y ofrece **Añadir un artículo**.
 - El último coste conocido aparece en la página del artículo solo si su rol puede ver las finanzas o gestionar las compras; si no, dice *coste no mostrado*. Un coste que ninguna entrega ha dado aún sigue como *coste desconocido*, nunca cero.
 
-
 ### Actuar sobre un artículo desde la lista
 
 **Público:** Administrador/a · Propietario
@@ -4452,7 +3947,6 @@ Quiere cambiar una cosa de un artículo —su precio, su ubicación, su grupo—
 - **Grupo** y **Etiquetas** aparecen donde el negocio usa grupos de artículos y etiquetas.
 
 **Véase también:** [El registro de artículos](help:user.money.stock.registry) · [La página de un artículo](help:user.money.stock.item)
-
 
 ### La página de un artículo
 
@@ -4484,7 +3978,6 @@ En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículo
 - Tras guardar, la página muestra el nuevo valor enseguida, y la lista también.
 
 **Véase también:** [El registro de artículos](help:user.money.stock.registry) · [Grupos de artículos](help:user.money.stock.groups)
-
 
 ### Grupos de artículos
 
@@ -4523,7 +4016,6 @@ Para imprimir, abra **Stock → Artículos** y elija **Imprimir etiquetas**. Mar
 - **Formato que elegir de nuevo.** Un formato de etiqueta escrito como texto libre antes de que los formatos fueran una lista conserva su formato cuando su texto nombra uno; cualquier otro se borra, y el grupo o el artículo muestra *Formato que elegir de nuevo* con el texto que tenía, hasta que se elija un formato.
 - Imprimir etiquetas requiere el derecho a ver el stock. Con la función desactivada no se ofrece ningún formato y no se imprime nada; un formato ya definido se conserva.
 
-
 ### Trabajar con un escáner
 
 **Público:** Administrador/a · Propietario
@@ -4539,7 +4031,6 @@ Un escáner de códigos de barras en modo teclado (escribe el código y pulsa In
 - **La cámara.** En un teléfono o una tableta, **Escanear con la cámara** (en la barra de escaneo de una hoja de mercancías) abre la cámara como escáner: códigos de barras de productos (EAN-13, EAN-8, UPC-A/E, Code 128) y etiquetas 2D de ubicaciones y productos GS1 (DataMatrix, QR). Cada código sigue el mismo camino que con un escáner que escribe, y la cámara sigue abierta para escaneos repetidos, diciendo cuántos códigos leyó y la última línea. Un código de barras con el dígito de control erróneo *no se leyó bien*: vuelva a escanear, no se envía nada. Una etiqueta GS1 fija el artículo y, si el artículo controla lotes o caducidad, el lote y la fecha de caducidad. Cómo se confirma una lectura (nada, una vibración, un clic) es un ajuste del dispositivo en **Stock → Configuración → Ajustes del stock → Escáner**. Si la cámara no puede iniciarse, permita el acceso a la cámara para DesKilo en los ajustes del dispositivo; en un navegador o un ordenador, escriba el código o use un escáner de hardware.
 - **Ajustes.** El uso del escáner depende de la función *Escáner* del negocio, bajo la gestión del stock. El intervalo máximo entre dos teclas de un escaneo (una persona escribe más despacio que un escáner) y lo que termina un código (Intro, Tab o ambos) son del dispositivo, en **Stock → Configuración → Ajustes del stock → Escáner**.
 
-
 ### Etiquetas con el NFC del teléfono
 
 **Público:** Administrador/a · Propietario
@@ -4553,7 +4044,6 @@ Con la función *Etiquetas* activada y un teléfono que lee NFC, **Editar etique
 - **Leer en una hoja de mercancías.** Un chip se lee como un código escaneado: una etiqueta de ubicación fija la ubicación actual, una de artículo cuenta el artículo. Un chip leído dos veces en una hoja se ignora (*ya leído*); un chip que no designa nada dice *Etiqueta desconocida*.
 - **Las etiquetas UHF** no las puede leer un teléfono. Un artículo que solo las tiene dice *use el lector RFID*.
 - Asociar requiere el derecho de gestionar el stock; leer, el de verlo.
-
 
 ### Caja
 
@@ -4573,7 +4063,6 @@ Para elegir el lote usted mismo, pulse **Elegir el lote** en la línea: los lote
 
 **Existencias en las teclas.** Un artículo cuyo ajuste de caja **Mostrar las existencias en la caja** está activado, en su grupo de artículos o en el propio artículo, muestra en su tecla cuántos hay en existencias, en su unidad de existencias (**12 en existencias**). El número cuenta los lugares del negocio que tienen existencias, ni pérdidas ni mercancía en camino, y se vuelve a leer tras cada venta. Es solo información: la caja sigue vendiendo un artículo a 0. Es una función que se solicita: active primero **Existencias en las teclas de caja** en la pantalla **Funciones**.
 
-
 #### Cesta
 
 La **Cesta** lista lo que compra el cliente, en el orden en que se marca; vacía, dice *Toque un artículo para empezar una venta.* Toque una línea para cambiar su **Cantidad vendida**, o quítela con *Quitar … de la cesta*, mientras no esté pagada. El servidor vuelve a poner precio a cada línea tras un cambio, y la caja muestra el **Total a pagar** con los impuestos incluidos.
@@ -4582,11 +4071,9 @@ La **Cesta** lista lo que compra el cliente, en el orden en que se marca; vacía
 
 **Añadir una nota** bajo las líneas escribe la nota del cliente de la venta: hasta 500 caracteres, impresa en el ticket bajo el pago. Cámbiela con **Nota en el ticket** mientras la venta no esté pagada; guardada vacía, desaparece. El siguiente cliente empieza sin nota. Mientras la caja vende sin conexión, una venta no guarda ninguna nota.
 
-
 #### Teclas rápidas
 
 Cada artículo vendido en el mostrador es una tecla, del color que le da su grupo de artículos. Cuando los artículos tienen una categoría de caja, unas fichas encima de las teclas muestran una categoría a la vez; **Todos** muestra todas las teclas. Un lector escribe en **Escanear un código**: un código escaneado marca su artículo como una pulsación, y escanearlo otra vez añade uno más. Un código que no nombra nada, o un artículo que no es una tecla, se rechaza con palabras. En un teléfono o una tableta, el botón de la cámara junto al campo (**Escanear con la cámara**) lee los códigos de la misma forma y queda abierto para el siguiente; lo que la caja hace con cada código se dice bajo la cámara. Si la cámara no arranca, permita el acceso a la cámara para DesKilo en los ajustes del dispositivo. Una caja con las teclas dispuestas muestra las teclas que coloca su disposición; las fichas aparecen en una caja sin disposición.
-
 
 #### Artículos pesados
 
@@ -4594,11 +4081,9 @@ Un artículo vendido al peso pide su **Peso en** kg (en la unidad del artículo)
 
 Para venderlo **Por precio**, pulse esa opción y escriba el **Importe pedido**, por ejemplo 5,00 de queso: la caja muestra el peso exacto que da al precio del artículo y registra ese peso, y la línea guarda *5,00 pedido*. Cuando ningún peso da el importe exacto, la caja indica el importe que da el peso. Un importe de 0 se rechaza bajo su campo.
 
-
 #### Cobrar en efectivo
 
 **Cobrar en efectivo** pide el **Efectivo entregado**; los billetes propuestos se calculan a partir de la moneda, e **Importe exacto** toma el total. Un importe menor que el total se rechaza antes de enviar nada. La caja indica entonces el cambio a devolver, y **Siguiente cliente** abre una cesta vacía. Cuando el pago con tarjeta está configurado, **Cobrar con tarjeta** paga la misma cesta con tarjeta.
-
 
 ### Pagar una factura
 
@@ -4621,7 +4106,6 @@ Un cliente paga en la caja una factura ya emitida. No es una venta nueva: la fac
 - En Francia el pago se registra en el diario como pago, fuera de los totales de ventas. En Alemania, con la obligación de caja registradora, la TSE lo firma primero como cobro de un crédito, con el importe por forma de pago y sin desglose de IVA (el IVA estaba en la factura); su recibo lleva los valores de la TSE y el código QR, o la avería. Una caja alemana aún no anula un pago así.
 - Para deshacer un pago, abra su recibo en **Tickets de caja** y toque **Anular este pago**: sus medios de pago se devuelven desde el cajón de la caja abierta y el importe vuelve a deberse en la factura. El pago más reciente de una factura se anula primero; no se borra nada de las cuentas.
 
-
 ### Imprimir el tique y abrir el cajón
 
 **Público:** Administrador/a · Propietario
@@ -4635,7 +4119,6 @@ Tras una venta en efectivo se abre el cajón. **Imprimir el ticket** imprime el 
 En un navegador la caja no tiene impresora propia: **Imprimir el ticket** abre el diálogo de impresión del navegador con el ticket en una página del ancho del rollo de la caja (80 o 58 mm, según **Impresora de tiques**), e **Imprimir una copia** lo imprime de nuevo marcado como copia, contada del mismo modo. Un ticket abierto más tarde, y el informe del día, ofrecen lo mismo. El cajón no se abre desde un navegador.
 
 Probado hasta ahora: los bytes frente a archivos de referencia y un receptor local. Aún no se ha probado ningún modelo de impresora.
-
 
 ### Abrir la caja, contar y cerrar
 
@@ -4653,18 +4136,15 @@ Una caja nueva se configura en la misma ficha que una existente: su **Sede**, **
 
 **Consola del terminal**, en la misma página, muestra lo que un terminal de caja está registrando ahora: la venta abierta más reciente del negocio, línea por línea, con el precio, el impuesto y el total que le da Deskilo. Solo muestra la venta; allí no se vende ni se cobra nada. Si no hay ninguna venta abierta en un terminal, lo dice.
 
-
 #### Abrir la caja
 
 Pulse **Abrir la caja**, escriba el **Fondo del cajón** (o, si su negocio cuenta por denominación, cuántos hay de cada billete y moneda que la caja lista; una moneda cuyos billetes la aplicación no conoce se cuenta escribiendo el valor de cada uno) y confirme. Una caja tiene una sola sesión abierta a la vez, y con las sesiones de caja la caja solo vende sobre una sesión abierta: sin ninguna abierta, ofrece **Abrir la caja** en lugar de vender.
 
 **Entrada o salida de efectivo** registra el dinero puesto en el cajón o sacado de él, con un **Motivo** elegido de la lista de su negocio: solo se ofrecen, por su nombre, los motivos de ese sentido. Una salida por encima del límite del negocio la registra quien puede registrar pagos salientes.
 
-
 #### Contar y cerrar
 
 **Contar y cerrar** pide el **Efectivo contado en el cajón** y lo que se **Lleva al banco**. Cuando el negocio cuenta a ciegas, el efectivo esperado no se muestra antes del recuento; quien puede ver las finanzas lo ve, y la diferencia mientras escribe.
-
 
 #### Diferencia de recuento
 
@@ -4676,13 +4156,11 @@ Un recuento que difiere del efectivo esperado solo se cierra con su motivo, que 
 
 **Motivos de efectivo**. Los motivos se gestionan en **Datos maestros** › **Motivos de efectivo**, donde los edita quien puede configurar las cajas. Cada negocio tiene **Cambio**, **Gasto**, **Error de recuento** y **Otro**, nombrados por la aplicación en cada idioma. **Añadir un motivo** crea uno propio con su **Nombre** (tal como lo escribe) y para qué **Se usa para**: **Entrada**, **Salida** o una **Diferencia de recuento**. Un motivo **Archivado** ya no se ofrece; los movimientos registrados con él lo conservan. Los motivos que un negocio escribía como una lista pasaron a ser sus motivos una vez, sus propias palabras tal como las escribió. Con la función **Motivos de efectivo** desactivada, la caja sigue ofreciendo los motivos tal como están, y ninguno se edita. Un motivo también puede servir para un **Precio cambiado** o una **Diferencia de recuento de stock**: **Gesto comercial** y **Dañado** vienen para un precio cambiado, y **Error de recuento** y **Otro** sirven también al recuento de stock. Con **Motivos de recuento de stock** activado, un recuento que difiere nombra uno en **Motivo** junto a sus palabras.
 
-
 #### Cierre del día
 
 **Cierre del día.** Quien puede ver las finanzas abre **Cierre del día** desde el cajón de caja y pulsa **Cerrar el día** cuando cada caja está cerrada (una caja aún abierta se nombra y rechaza el cierre). Las sesiones cerradas del día forman un informe numerado: cada sesión con lo esperado, lo contado, la diferencia y su motivo, los cobros por medio de pago y por tipo de impuesto, el efectivo entrado y salido, los reembolsos y el rango de números de tickets. **Días cerrados** lista los informes ya hechos; un día cerrado no se cambia nunca. Es el registro propio del negocio; el contenido legal que un país exige al cierre del día llega con su propio módulo.
 
 **Guardar en A4 para la contabilidad** guarda el informe en PDF en una hoja A4, en cualquier dispositivo y sea cual sea el papel de la caja. En la Demo, el sábado del mostrador ya está cerrado: abierto con 150,00, veinte ventas (diecinueve en efectivo, una con tarjeta cuya respuesta se perdió y se leyó del diario del terminal; dos con café pesado en la balanza, una con un descuento que aprobó un responsable), 12,40 de leche de avena pagados desde el cajón por su factura, y 952,14 contados frente a 952,64 esperados; los 0,50 que faltan se cerraron con **Coin dropped**.
-
 
 #### TSE (Alemania)
 
@@ -4692,13 +4170,11 @@ Cada venta de una caja alemana tiene entonces una transacción TSE desde su prim
 
 **Puesta en servicio.** Una caja solo vende una vez puesta en servicio donde está. La disponibilidad de la caja (el botón de lista de control de la caja) indica, bajo **Puesta en servicio**, lo que pide el país: en Francia con la obligación de caja el **Certificado o atestación de la versión de la app** y el **Identificador de instalación de la caja**; en Alemania la **Certificación de la TSE** de la TSS conectada, el **Registro de la caja como cliente en el proveedor de la TSE** de cada caja y una TSE conectada en real (una TSS de prueba no pone nada en servicio). El propietario registra cada una con **Registrar una prueba**: su referencia, la versión de la app que cubre cuando cubre una, y opcionalmente hasta cuándo es válida. Una prueba registrada para otra versión, otro centro u otra TSS, o vencida, deja de contar. Sin ella el propietario puede **Conceder una exención** con su **Fundamento** y el día en que **Vence el**, ambos obligatorios; la disponibilidad dice entonces **Exenta hasta el** ese día, y después la caja vuelve a no estar puesta en servicio. La puesta en servicio se comprueba de nuevo al abrir una caja y antes de numerar cada venta. Un cajero ve el estado y sus fechas; las pruebas, el fundamento de la exención y el motivo de una avería se muestran al propietario y a quien gestiona los centros. En Alemania una caja cuya TSE no responde sigue vendiendo, y cada ticket imprime el fallo de la TSE y cuándo empezó la avería; cuando la avería supera lo que permite **La caja sigue sin su TSE durante** (un ajuste del mostrador, 48 horas por defecto: un valor del producto, no un umbral legal, que debe confirmar un asesor fiscal), las nuevas ventas se rechazan hasta que la TSE responda o el propietario pulse **Reabrir las ventas** con un **Motivo**, lo que reabre las ventas por un periodo más. Por defecto la puesta en servicio solo avisa: una caja sin puesta en servicio sigue abriendo y vendiendo bajo un aviso de lo que falta, cada sesión y ticket lo registra, y el plazo de avería también solo avisa. El propietario cambia **Puesta en servicio de las cajas** a **Exigir** con **Cambiar el modo de puesta en servicio**, aceptado solo cuando las pruebas o una exención están registradas; entonces se aplican los rechazos de arriba.
 
-
 #### Exportación fiscal y hoja de comunicación (Alemania)
 
 Con **TSE en la caja (Alemania)** activado, quien puede exportar los datos (el propietario y la contabilidad) encuentra **Exportación fiscal** en la página de cajas. Elija el periodo **Desde** y **Hasta**, adjunte la exportación de su proveedor de TSE con **Adjuntar la exportación del proveedor de la TSE** si la ha descargado y pulse **Exportar**: la aplicación escribe los datos de caja en el formato de la administración tributaria (DSFinV-K) en un archivo para guardar, con los datos maestros, cada recibo con sus líneas, pagos y valores de la TSE, las entradas y salidas de efectivo, los reembolsos y los cierres diarios. Cada registro se escribe en la versión DSFinV-K del día en que se registró: 2.4 hasta el 31 de diciembre de 2028 y 3.0 después; un periodo que cruza ese día da una carpeta por versión. La exportación del proveedor se adjunta sin cambios. Cada exportación queda registrada con quién la hizo, el periodo y su huella; el mismo periodo exportado de nuevo da los mismos bytes, y la aplicación lo indica. Un periodo con una sesión de caja aún abierta se rechaza: **Cierre primero todas las cajas**.
 
 **Hoja de comunicación** muestra lo que la empresa comunica a Hacienda por cada caja y cada TSE (§ 146a(4) AO): la caja, el número de serie y el tipo de la TSE, y cuándo empezaron y dejaron de usarse, según lo que guarda la aplicación. La comunicación la hace usted por ELSTER; la aplicación no envía nada, copie el resumen con **Copiar**. La documentación del procedimiento de la caja, en alemán, está en los documentos del repositorio (docs/domain/de-verfahrensdokumentation-kasse.md).
-
 
 ### Llevar el diario de caja (Francia)
 
@@ -4714,7 +4190,6 @@ Un mes se cierra cuando cada una de sus sesiones de caja está cerrada y en un c
 
 Esto es lo que cubre el diario: las condiciones técnicas de una caja inalterable. No es una certificación: no existe certificado (NF 525 o equivalente) para este software, y el estado de preparación de la caja lo dice. En la demo, la empresa de referencia cierra el mes pasado de su mostrador y verifica el archivo.
 
-
 ### Agrupar las teclas de la caja en categorías
 
 **Público:** Administrador/a · Propietario
@@ -4724,7 +4199,6 @@ Vende muchos artículos en el mostrador y quiere que la caja los presente bajo u
 La caja agrupa sus teclas bajo chips, uno por categoría de caja, en el orden de la lista de su negocio; **Todos** muestra todas las teclas. Un grupo elige su categoría en su ficha (**Categoría en caja**), y un artículo sin categoría propia muestra la de su grupo. Solo se puede elegir una categoría de la lista, nunca una palabra escrita: dos grafías de la misma palabra son siempre un solo chip.
 
 Active **Categorías de caja** (requiere las sesiones de caja) y abra **Datos maestros** › **Categorías de caja**, donde las edita quien puede configurar las cajas. **Añadir una categoría** crea una con su **Nombre**; otra categoría activa del mismo nombre se rechaza. Las flechas suben o bajan una categoría: es el orden de los chips en la caja. Una categoría **Archivada** ya no se ofrece; los grupos y artículos que la llevan la conservan, y su chip se queda mientras una tecla la lleve. Las categorías que un negocio escribía en sus grupos y artículos se convirtieron una vez en su lista: las grafías que solo diferían en mayúsculas o espacios formaron una categoría, con el nombre escrito más a menudo. Con la función desactivada, la caja y la ficha del grupo usan la lista tal como está, y ninguna se edita.
-
 
 ### Organizar su caja
 
@@ -4754,11 +4228,9 @@ Un descuento por encima de **Descuento máximo en la caja** necesita a alguien c
 
 **Devolución de envase** devuelve el envase del último artículo registrado (las botellas de un pack de agua, por ejemplo): escriba antes la cantidad en el teclado, o se toma uno. El envase se descuenta de la venta y aparece como **Envase devuelto** en el tique; vuelve al stock cuando se hace la venta. Requiere el derecho **Cambiar un precio en la caja**, no se hace sin conexión, un envase seguido por lote o etiqueta no se devuelve en la caja, y una venta cuyo total no sería superior a cero no se hace (pague entonces los envases desde el cajón).
 
-
 #### La cuadrícula
 
 Cada elemento está en la cuadrícula del ancho elegido encima. Mantenga pulsado un elemento y arrástrelo a otro lugar (con un ratón, pulse y arrastre): un contorno muestra dónde quedará, en rojo donde no puede ir, y vuelve a su sitio si lo suelta allí. El tirador en la esquina del elemento seleccionado lo agranda o lo reduce. Los botones bajo la cuadrícula hacen lo mismo paso a paso, y con un teclado las flechas mueven el elemento seleccionado y Mayús con una flecha cambia su tamaño. Un elemento nunca sale de la cuadrícula, nunca queda sobre otro y nunca es más pequeño de lo que su herramienta necesita.
-
 
 #### Los elementos que puede añadir
 
@@ -4768,11 +4240,9 @@ En la caja, estos elementos siguen la venta. **Total y cambio** muestra el total
 
 **Bonos del estudio** muestra una tecla por cada bono, clase de prueba o sesión suelta que el negocio vende en caja, cuando la función **Bonos de sesiones** está activada. Un producto solo aparece cuando indica el artículo con el que se vende (**Vendido en caja como**, en Datos maestros › Bonos y membresías). Un toque lo añade como un artículo; elija primero el cliente, porque el bono pasa a ser suyo al pagarse la venta.
 
-
 #### Vista previa
 
 La vista previa muestra la página en el ancho elegido tal como la caja la dispone, con las proporciones de la caja, y no responde a ningún toque. En una pantalla ancha está junto a la cuadrícula; en un teléfono, **Mostrar la vista previa** la abre bajo la cuadrícula.
-
 
 ### Cuando la caja está sin conexión
 
@@ -4786,7 +4256,6 @@ La caja vuelve a buscar la conexión sola, y **Buscar la conexión ahora** lo ha
 
 Tres ajustes del negocio acotan lo que se acepta: **La caja puede vender sin conexión durante**, **Ventas sin conexión por sesión de caja, como máximo** y **El precio de una venta sin conexión puede variar en**. Si los datos sin conexión del dispositivo no se pueden leer, no se vende nada sin conexión y la caja dice por qué. Los datos escritos por una versión más reciente de la aplicación esperan a que se actualice: no se descarta nada. Si el almacenamiento del dispositivo no respondió, **Volver a leer** lo intenta de nuevo. Los datos legibles que no cuadran los repara un responsable con **Reparar los datos sin conexión**: cada venta que se puede distinguir se conserva una vez y se envía, y dos ventas distintas con un mismo número se retienen. Los datos que no se pueden leer en absoluto los descarta un responsable con **Descartar los datos sin conexión**, tras una advertencia: sus ventas no se envían. Antes de una reparación o un descarte, los datos se guardan aparte en el dispositivo tal como estaban, con quién decidió; si no hay espacio para esa copia, no se descarta nada. Solo quien puede configurar las cajas repara o descarta; a un cajero se le indica que decide un responsable.
 
-
 ### Tickets y respuestas de tarjeta en la caja
 
 **Público:** Administrador/a · Propietario
@@ -4799,7 +4268,6 @@ Cobra con tarjeta en el mostrador, o una venta debe corregirse después, y quier
 
 **Una segunda persona para un reembolso.** Su negocio puede pedir que otra persona apruebe el dinero devuelto: en **Segunda persona para un reembolso**, en los ajustes, está **Nunca** (mientras nadie elija otra cosa), **Siempre** o **Por encima del límite**, con el importe en **Límite de reembolso sin segunda persona**. Cuenta todo lo devuelto por la misma venta, con todas sus correcciones, y para el pago de una factura devuelto, todo lo devuelto en la caja por esa factura. La caja abre entonces la aprobación: elija quién aprueba, y esa persona introduce su PIN en este dispositivo. El reembolso continúa enseguida. **Cancelar** deja el reembolso abierto con todo lo que introdujo. Solo se ofrecen personas que pueden registrar pagos salientes, y nunca usted; tras varios PIN erróneos, sus aprobaciones quedan bloqueadas un tiempo. Si nadie más puede aprobar, usted continúa a solas, y el registro de actividad y la pista de auditoría lo indican. Una caja sin conexión no devuelve dinero: el reembolso espera a que vuelva a estar en línea.
 
-
 ### Piezas etiquetadas en caja
 
 **Público:** Administrador/a · Propietario
@@ -4811,7 +4279,6 @@ Vende mercancías que llevan una etiqueta, una por pieza o una por lote, y quier
 - **El NFC del teléfono.** Con *Etiquetas en caja* activado, y donde la empresa usa etiquetas, el lector NFC del teléfono está junto al campo de escaneo. Una etiqueta leída va donde va un código escaneado.
 - **Recoger una pieza.** Tras una corrección, **Recoger** lista las etiquetas de las piezas que vendió la línea. Marque las piezas que volvieron: vuelven tantas como marque, y cada pieza vuelve una vez. Una pieza nunca vendida, o que ya volvió, se rechaza con su etiqueta. Una pieza que volvió y se vendió de nuevo pertenece a la nueva venta.
 - Vender y recoger una pieza por su etiqueta funciona con *Etiquetas en caja* activado o no: un artículo seguido pieza a pieza no se vende de otro modo.
-
 
 ### Etiquetas RFID: una por lote o una por pieza
 
@@ -4829,7 +4296,6 @@ Con la función *Etiquetas* activada, un artículo tiene un **modo de etiqueta**
 - El modo de un artículo que ya tiene etiquetas no cambia hasta retirarlas o hasta que su stock sea cero; un cambio del grupo salta entonces el artículo y lo lista como conservado. Una etiqueta de un lugar designa siempre un solo lugar.
 - Un código de etiqueta es una etiqueta UHF (EPC; el servidor lee un SGTIN-96 como GTIN y número de serie) o un chip NFC, guardado en hexadecimal mayúsculo y único en la empresa entre artículos, piezas y lugares. Vincular y retirar exigen el derecho a gestionar el stock; leer, el de verlo.
 
-
 ### Unidades de manipulación
 
 **Público:** Administrador/a · Propietario
@@ -4846,7 +4312,6 @@ Con la función *Unidades de manipulación* activada, abra **Stock → Configura
 - El stock empaquetado en una unidad no se puede sacar suelto: el servidor lo rechaza y nombra la unidad. Mueva o deshaga primero la unidad.
 - El seguimiento de un artículo se elige por artículo (o se hereda de su grupo): sin seguimiento, por lote (con fecha de consumo donde se fije) o por pieza (una etiqueta por pieza).
 
-
 ### El informe de caducidad
 
 **Público:** Administrador/a · Propietario
@@ -4862,7 +4327,6 @@ Con la función *Informe de caducidad* activada, abra **Stock → Informes → I
 
 - **Imprimir el informe** abre el motor de informes: vista rápida, guardar o compartir. El informe es el documento `stock_expiry`: su diseño se edita como el de cualquier informe en el diseñador de informes, que también lista sus palabras y sus campos de datos.
 - Una lista de más de 2000 líneas se corta y lo dice: acote la fecha, el lugar o el grupo. Basta con poder ver el stock para consultarlo e imprimirlo.
-
 
 ### Lectura de muchas etiquetas
 
@@ -4887,7 +4351,6 @@ Abra una línea de **Stock** para ver **Dónde está** ese artículo (o ese lote
 - Toque un lugar que tiene un lote para ver **Todos los movimientos** de ese lote, desde la entrega con la que llegó hasta su salida; el botón de cronología de una pieza muestra **Todos los movimientos de esta pieza**. Un documento que no puede ver se nombra por su tipo, nunca se omite.
 - **Buscar un código de trazabilidad** (el botón de código arriba en **Existencias**) acepta un código de lote tal como se recibió, el código de la etiqueta de un lote o la etiqueta de una pieza, escrito o escaneado. Lista los lotes y las piezas que lo llevan y las ventas que los tomaron. Toque un lote o una pieza para ver todos sus movimientos; toque una venta para ver lo que tomó esa línea del ticket: cada lote con su cantidad, cada pieza por su etiqueta. Un ticket que no puede ver se nombra por su tipo y no se abre. Si no se encuentra nada, se indica; una búsqueda rechazada o fallida lo indica y puede repetirse.
 
-
 ### Valor de las existencias y origen de la mercancía
 
 **Público:** Administrador/a · Propietario
@@ -4899,7 +4362,6 @@ Abra **Existencias → Informes → Valor de las existencias** (requiere el dere
 Las mercancías de coste **desconocido** (un lote recibido sin coste, o sin lote) se listan por cantidad y **no** están en el total; la página dice *Incompleto* mientras existan, y un coste conocido de cero es una línea valorada, no desconocida. Un movimiento registrado después con una fecha anterior cambia un cálculo posterior, nunca los hechos registrados antes.
 
 Abra un movimiento (**Existencias → Movimientos**) y lea **De dónde viene**: la recepción, el pedido, las facturas de proveedor vinculadas a ese pedido, lo que debe cada una y los pagos y reversiones que la liquidan. Solo se muestra lo registrado; nada se empareja por un nombre, una fecha o un importe. Una parte que no puede ver dice *no se le muestra* (no es lo mismo que sin pagar); una parte sin nada registrado dice *sin vincular*; una lista recortada lo dice. Vincular una factura nunca cambia lo que cuesta la mercancía. Abrirlo no cambia nada.
-
 
 ### Devoluciones, correcciones y recuentos
 
@@ -4917,7 +4379,6 @@ Abra un movimiento en **Existencias → Movimientos**. Donde la función *Devolu
 - No hace ningún pago, reembolso ni abono: si hay dinero de por medio, corríjalo en la factura o en el pago al proveedor.
 - Enviar el mismo formulario otra vez tras una respuesta perdida lo registra una sola vez.
 
-
 ### Recuentos cíclicos
 
 **Público:** Administrador/a · Propietario
@@ -4931,7 +4392,6 @@ Abra **Existencias → Recuentos cíclicos** (las funciones *Recuentos de existe
 - **Historial** dice, para cada artículo en cada ubicación, cuándo se contó por última vez y cuántos recuentos fueron exactos.
 
 Una línea contada es un recuento de los *Recuentos de existencias*: espera a alguien que pueda aprobar ajustes, y solo un recuento aprobado cambia un saldo, aplicando exactamente su diferencia y solo si las existencias no se han movido desde entonces. Una tarea aún abierta pasados los días de retraso de la empresa genera un aviso en la bandeja, que abre esta página; termina cuando la tarea se completa.
-
 
 ### Cómo se muestran los importes
 
@@ -4948,7 +4408,6 @@ Quiere leer una cifra sin dudar de lo que incluye.
 - Los días se muestran en jornadas completas y medias jornadas.
 
 **Véase también:** [Consulte su extracto](help:user.money.statement) · [Sus facturas](help:user.money.invoices)
-
 
 ### Sus finanzas en todos sus espacios
 
@@ -4973,7 +4432,6 @@ Pertenece a varios espacios y quiere ver todas sus facturas, pagos y recordatori
 
 **Véase también:** [Sus facturas](help:user.money.invoices)
 
-
 ### Facturas que una empresa emitió a su nombre como cliente
 
 **Público:** Miembro
@@ -4997,7 +4455,6 @@ Una empresa que le factura puede darle un código para que lea lo que le factura
 
 **Véase también:** [Sus finanzas en todos sus espacios](help:user.money.finances)
 
-
 ### Pagar facturas sin mes
 
 **Público:** Miembro
@@ -5019,7 +4476,6 @@ Una empresa le ha emitido facturas que no pertenecen a ningún mes. Cada una se 
 - Una empresa cuyo servicio de pago es demasiado antiguo lo dice antes de enviar nada.
 
 **Véase también:** [Sus finanzas entre espacios](help:user.money.finances)
-
 
 ### Sus negocios de un vistazo
 
@@ -5043,21 +4499,15 @@ Usted dirige o gestiona uno o varios negocios y quiere ver, desde Yo, lo que cad
 
 **Véase también:** [Sus finanzas en todos sus espacios](help:user.money.finances)
 
-
 ### La facturación de un vistazo
 
 **Público:** Administrador/a de facturación · Propietario
 
 Emite y reclama las facturas de todo el espacio y quiere saber por dónde empezar.
 
-
 ![](assets/help/images/user-money-invoicing--summary.en.b37e2c0fb.jpg)
 
-
-
 *Por cobrar*
-
-
 
 **Pasos**
 
@@ -5072,7 +4522,6 @@ Emite y reclama las facturas de todo el espacio y quiere saber por dónde empeza
 - Toda la rutina, desde facturar el mes hasta conciliar los pagos y pagar las notas de crédito, está en el capítulo 08: empiece por [La pantalla de Facturación](help:user.invoicing.hub).
 
 **Véase también:** [Facturar el mes](help:user.invoicing.month) · [Reglas de recordatorio](help:user.money.reminders.rules)
-
 
 ## Su espacio, configurado por usted (Ajustes del espacio)
 
@@ -5092,17 +4541,13 @@ En este capítulo:
 
 > **Consejo** La mayoría de las pantallas de este capítulo están en el menú, bajo **Espacio**, **Disponibilidad**, **Funciones** y **Roles**. Cada entrada solo aparece a quien tiene el permiso necesario, y algunas solo mientras su función está activada. Un administrador solo ve estas pantallas si el propietario le ha dado el permiso en la matriz de roles.
 
-
 ### Editor del espacio: añadir, renombrar y eliminar plantas
 
 **Público:** Propietario · Administrador/a
 
 Usted quiere dar al edificio sus plantas, en el orden que la gente espera. El **Editor del espacio** enumera todas las plantas del espacio.
 
-
 ![](assets/help/images/user-space-editor-levels.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -5120,17 +4565,13 @@ Usted quiere dar al edificio sus plantas, en el orden que la gente espera. El **
 
 **Véase también:** [Reservar una planta entera](help:user.space.editor.level-booking) · [Dibujar salas, mesas y asientos](help:user.space.editor.rooms)
 
-
 ### Permitir reservar una planta entera
 
 **Público:** Propietario · Administrador/a
 
 Usted quiere que un equipo pueda ocupar una planta completa durante un día.
 
-
 ![](assets/help/images/user-space-editor-level-booking.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -5146,17 +4587,13 @@ Usted quiere que un equipo pueda ocupar una planta completa durante un día.
 
 **Véase también:** [Propiedades de oficinas y mesas](help:user.space.editor.office)
 
-
 ### Dibujar salas, mesas y asientos
 
 **Público:** Propietario · Administrador/a
 
 Usted quiere que el plano en pantalla se parezca a la planta real. Todo está dentro de una sala: dibuja una sala, coloca mesas en ella y después asientos en las mesas.
 
-
 ![](assets/help/images/user-space-editor-rooms.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -5176,17 +4613,13 @@ Usted quiere que el plano en pantalla se parezca a la planta real. Todo está de
 
 **Véase también:** [Propiedades del asiento](help:user.space.editor.seat) · [Transparencia de mesas](help:user.workspace.settings.desk-transparency)
 
-
 ### Dar nombre y precio a una oficina o una mesa
 
 **Público:** Propietario · Administrador/a
 
 Usted quiere que una sala o una mesa tenga su propio nombre y que se pueda reservar de una sola vez.
 
-
 ![](assets/help/images/user-space-editor-office.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -5202,7 +4635,6 @@ Usted quiere que una sala o una mesa tenga su propio nombre y que se pueda reser
 - Una sala reservable en su totalidad solo puede reservarse mientras no haya nada reservado dentro de ella.
 
 **Véase también:** [Reservar una planta entera](help:user.space.editor.level-booking) · [Propiedades del asiento](help:user.space.editor.seat)
-
 
 ### Alquilar un espacio
 
@@ -5233,17 +4665,13 @@ Alquila una planta, una oficina, una mesa o un puesto de su empresa a una socied
 - Con **Alquilar y facturar**, la factura de un alquiler repetido toma las fechas del mes de la primera. Las fechas posteriores esperan: cuando llega su día, el cliente está en **Pendiente**, en [Facturación](app:/invoices).
 - **Próximos alquileres** muestra los espacios alquilados a partir de ahora; toque uno para cancelarlo. Para otra hora u otro espacio, cancélelo y alquile de nuevo el espacio. **Tomamos en alquiler**, en la misma página, reúne lo que usted alquila a otros: el contrato del local y las plantas alquiladas.
 
-
 ### Configurar un asiento
 
 **Público:** Propietario · Administrador/a
 
 Usted quiere que un asiento indique hacia dónde mira la silla, qué incluye y cuándo está fuera de servicio.
 
-
 ![](assets/help/images/user-space-editor-seat.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -5262,17 +4690,13 @@ Usted quiere que un asiento indique hacia dónde mira la silla, qué incluye y c
 
 **Véase también:** [Registro con credencial NFC](help:user.badges.nfc)
 
-
 ### El ID del espacio
 
 **Público:** Propietario · Administrador/a
 
 Usted quiere que la gente encuentre su espacio y pida unirse. La pantalla **ID del espacio y QR** muestra la invitación de miembro: un código QR y el ID que hay detrás.
 
-
 ![](assets/help/images/user-workspace-code.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -5289,17 +4713,13 @@ Usted quiere que la gente encuentre su espacio y pida unirse. La pantalla **ID d
 
 **Véase también:** [Invitación de administrador/a](help:user.workspace.code.admin) · [Invitar a alguien](help:user.workspace.code.invite)
 
-
 ### Invitar a un administrador
 
 **Público:** Propietario
 
 Usted quiere incorporar a una persona que le ayude a dirigir el espacio. La pestaña **Invitación de administrador/a** le da un código para una sola persona.
 
-
 ![](assets/help/images/user-workspace-code-admin.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -5314,17 +4734,13 @@ Usted quiere incorporar a una persona que le ayude a dirigir el espacio. La pest
 
 **Véase también:** [El ID del espacio](help:user.workspace.code) · [La matriz de roles](help:user.roles.matrix)
 
-
 ### Invitar a alguien con un mensaje
 
 **Público:** Propietario · Administrador/a
 
 Usted quiere enviar una invitación amable y ya redactada en lugar de un código a secas.
 
-
 ![](assets/help/images/user-workspace-code-invite.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -5341,17 +4757,13 @@ Usted quiere enviar una invitación amable y ya redactada en lugar de un código
 
 **Véase también:** [El ID del espacio](help:user.workspace.code)
 
-
 ### Días de apertura
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere que el espacio esté abierto solo los días en que trabaja. La pantalla **Disponibilidad** empieza con los días de la semana.
 
-
 ![](assets/help/images/user-workspace-availability--open-weekdays.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -5365,17 +4777,13 @@ Usted quiere que el espacio esté abierto solo los días en que trabaja. La pant
 
 **Véase también:** [Días de cierre](help:user.workspace.availability.closure-days) · [Granularidad](help:user.workspace.availability.granularity)
 
-
 ### Granularidad
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere que las reservas sigan un ritmo adecuado a su espacio: medios días, días completos o la hora que se quiera.
 
-
 ![](assets/help/images/user-workspace-availability--granularity.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -5389,17 +4797,13 @@ Usted quiere que las reservas sigan un ritmo adecuado a su espacio: medios días
 
 **Véase también:** [Horario de trabajo](help:user.workspace.availability.working-hours)
 
-
 ### Horario de trabajo
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere que una mañana, una tarde y un día signifiquen lo mismo en todas partes.
 
-
 ![](assets/help/images/user-workspace-availability--working-hours.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -5416,17 +4820,13 @@ Usted quiere que una mañana, una tarde y un día signifiquen lo mismo en todas 
 
 **Véase también:** [Fuera del horario de apertura](help:user.workspace.availability.outside-hours)
 
-
 ### Días de cierre
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere cerrar el espacio por una fiesta, una semana de agosto o un día para el fontanero, sin que nadie pueda reservar.
 
-
 ![](assets/help/images/user-workspace-availability--closure-days.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -5440,7 +4840,6 @@ Usted quiere cerrar el espacio por una fiesta, una semana de agosto o un día pa
 - Los días que ya están facturados no pueden convertirse en días de cierre con el generador de días festivos.
 
 **Véase también:** [Días festivos](help:user.workspace.availability.public-holidays)
-
 
 ### Días festivos
 
@@ -5464,17 +4863,13 @@ Usted quiere todos los días festivos de un año como días de cierre de una sol
 
 **Véase también:** [Días de cierre](help:user.workspace.availability.closure-days)
 
-
 ### Políticas de reserva
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere flexibilizar o endurecer las reglas de reserva. Lo que fije aquí vale para todas las formas de reservar: la app, un código escaneado y el quiosco.
 
-
 ![](assets/help/images/user-workspace-availability--policies.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -5489,7 +4884,6 @@ Usted quiere flexibilizar o endurecer las reglas de reserva. Lo que fije aquí v
 - La línea **Lo que el plano distingue**, debajo, explica los estados que los miembros ven en el plano.
 
 **Véase también:** [Permitir reservas pasadas](help:user.workspace.availability.allow-past) · [Los administradores pueden hacer el check-out de los miembros](help:user.workspace.availability.admin-checkout) · [Límites de reserva](help:user.workspace.availability.limits)
-
 
 ### Permitir reservas pasadas
 
@@ -5508,7 +4902,6 @@ Usted quiere que los miembros puedan registrar una reserva a posteriori, en un e
 
 **Véase también:** [Políticas de reserva](help:user.workspace.availability.policies)
 
-
 ### Los administradores pueden hacer el check-out
 
 **Público:** Propietario · Administrador/a con el permiso
@@ -5526,17 +4919,13 @@ Usted quiere que el personal cierre la sala por la tarde y ponga fin a los regis
 
 **Véase también:** [Políticas de reserva](help:user.workspace.availability.policies)
 
-
 ### Fuera del horario de apertura
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere decir qué ocurre cuando alguien llega temprano o se queda hasta tarde. Una sola respuesta vale para todas las granularidades.
 
-
 ![](assets/help/images/user-workspace-availability--outside-hours.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -5553,17 +4942,13 @@ Usted quiere decir qué ocurre cuando alguien llega temprano o se queda hasta ta
 
 **Véase también:** [Horario de trabajo](help:user.workspace.availability.working-hours)
 
-
 ### Límites de reserva
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere decir con cuánta antelación se puede reservar, cuán corta o larga puede ser una reserva y cuántas puede tener cada persona a la vez.
 
-
 ![](assets/help/images/user-workspace-availability--limits.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -5580,17 +4965,13 @@ Usted quiere decir con cuánta antelación se puede reservar, cuán corta o larg
 
 **Véase también:** [Políticas de reserva](help:user.workspace.availability.policies)
 
-
 ### Activar o desactivar procesos enteros
 
 **Público:** Propietario · Copropietario
 
 Usted quiere una vista de conjunto de lo que puede hacer el espacio y activar un área entera de una vez. La pantalla **Funciones** se abre con una tarjeta por cada proceso de negocio.
 
-
 ![](assets/help/images/user-features-processes.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -5607,17 +4988,13 @@ Usted quiere una vista de conjunto de lo que puede hacer el espacio y activar un
 
 **Véase también:** [Un interruptor de función](help:user.features.switch)
 
-
 ### Un interruptor de función
 
 **Público:** Propietario · Copropietario
 
 Usted quiere activar o desactivar una sola función.
 
-
 ![](assets/help/images/user-features-switches.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -5636,17 +5013,13 @@ Usted quiere activar o desactivar una sola función.
 
 **Véase también:** [Activar o desactivar procesos enteros](help:user.features.processes)
 
-
 ### ¿Qué tipo de negocio es?
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y quiere que la aplicación se adapte. La guía de configuración lo pregunta en su primer paso; aquí puede cambiarlo más tarde.
 
-
 ![](assets/help/images/user-workspace-settings--business-kind.es.b800f8256.jpg)
-
-
 
 **Pasos**
 
@@ -5670,17 +5043,13 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 
 **Véase también:** [Funciones](help:user.features.processes)
 
-
 ### País
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere que el espacio sepa dónde está establecido. **Espacio** muestra la lista de sus secciones: en un ordenador, la lista queda junto a la sección que está leyendo; en un teléfono, primero viene la lista y una sección se abre en su lugar.
 
-
 ![](assets/help/images/user-workspace-settings--country.es.b800f8256.jpg)
-
-
 
 **Pasos**
 
@@ -5696,17 +5065,13 @@ Usted quiere que el espacio sepa dónde está establecido. **Espacio** muestra l
 
 **Véase también:** [Moneda y zona horaria](help:user.workspace.settings.currency-timezone)
 
-
 ### Moneda y zona horaria
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere que los precios y los días se cuenten como los cuenta su espacio.
 
-
 ![](assets/help/images/user-workspace-settings--currency-timezone.es.b800f8256.jpg)
-
-
 
 **Pasos**
 
@@ -5721,17 +5086,13 @@ Usted quiere que los precios y los días se cuenten como los cuenta su espacio.
 
 **Véase también:** [País](help:user.workspace.settings.country)
 
-
 ### Idioma del espacio
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere que las invitaciones y los documentos hablen el idioma de su comunidad.
 
-
 ![](assets/help/images/user-workspace-settings--language.es.b800f8256.jpg)
-
-
 
 **Pasos**
 
@@ -5746,17 +5107,13 @@ Usted quiere que las invitaciones y los documentos hablen el idioma de su comuni
 
 **Véase también:** [Mensaje de invitación](help:user.workspace.settings.invitation-message)
 
-
 ### Papel de los documentos
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere que sus facturas y cartas se impriman en el papel que usa su país.
 
-
 ![](assets/help/images/user-workspace-settings--paper.es.b800f8256.jpg)
-
-
 
 **Pasos**
 
@@ -5775,7 +5132,6 @@ Usted quiere que sus facturas y cartas se impriman en el papel que usa su país.
 
 **Véase también:** [País](help:user.workspace.settings.country)
 
-
 ### Datos maestros
 
 **Público:** Propietario · Administrador/a con el permiso
@@ -5793,16 +5149,13 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 - Solo ve una tarjeta si puede abrir su pantalla: su función está activada y tiene su permiso.
 - Un número que no se puede leer lo dice, con **Reintentar**; nunca se muestra como 0.
 
-
 #### Medidas e impuestos
 
 **Unidades de medida** con sus conversiones, y **Tipos de IVA**. Las unidades están siempre aquí, esté activada o no la función **Unidades de medida**.
 
-
 #### Catálogo
 
 **Artículos**, **Grupos de artículos** y **Servicios**: lo que la empresa almacena y vende.
-
 
 #### Ubicaciones y existencias
 
@@ -5810,11 +5163,9 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 
 **Salas de sesiones**: véase [Salas de sesiones](help:user.sessions.rooms).
 
-
 #### Socios comerciales
 
 **Proveedores**, **Clientes facturados** y **Grupos de clientes**.
-
 
 #### Organización
 
@@ -5825,7 +5176,6 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 **Series de numeración**: cómo numera cada diario sus documentos (prefijo, fecha, dígitos, reinicio del contador), cuando la función **Series de numeración** está activa y tiene **Gestionar tarifas y reglas de facturación**. La tarjeta abre [Series de numeración](app:/settings/number-sequences).
 
 **Políticas de conservación** y **Almacenes de datos**, cuando la empresa lleva sus registros de privacidad (consulte [Registros de privacidad](help:user.workspace.settings.privacy-records)).
-
 
 ### Salas de sesiones
 
@@ -5845,7 +5195,6 @@ Lleva las salas donde se dan sus sesiones: su tipo y cuántas personas caben en 
 - El **Tipo de sala** se compara con el tipo de sala que pide un servicio; déjelo vacío para cualquiera. Elija uno de la lista o cree otro con **Nuevo tipo**; dos formas de escribir la misma palabra son un solo tipo.
 
 **Véase también:** [Profesionales](help:user.sessions.practitioners)
-
 
 ### Profesionales
 
@@ -5867,13 +5216,11 @@ Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
 - **Cuenta** vincula a la persona con su membresía: ábrala, toque **Cambiar** y elija un miembro activo que todavía no sea profesional. Encuentra entonces las clases que da entre las suyas y recibe un aviso; **Retirar el vínculo** lo termina, y las liquidaciones confirmadas para ella siguen siendo suyas. Se escribe al momento, no con **Guardar**, y pide el derecho de gestionar los servicios y el derecho de gestionar los miembros.
 - Un profesor con su propia empresa en la aplicación puede vincularse a ella, con su consentimiento: abra el profesor y use **Empresa vinculada** (para el código, vea [Trabajar con una empresa vinculada](help:user.money.customers.link)).
 
-
 #### Horario y excepciones
 
 **Horario semanal**: cada línea es un día con un inicio y un final; **Añadir horario** añade el día siguiente con la jornada de la empresa. **Excepciones**: una fecha con un inicio y un final, y **Trabaja en este horario** activado para horas de más o desactivado para horas no trabajadas. Dos líneas del mismo día pueden tocarse (9:00–12:00 y 12:00–14:00) pero nunca solaparse; una excepción necesita su fecha. Una línea que incumple una regla lo dice debajo, y no se guarda nada hasta corregirla.
 
 **Ocupado en otro lugar**: quien enseña en su negocio puede hacerle saber cuándo está ocupado en otro negocio del mismo servidor. Usted conoce solo el inicio y el fin, como tiempo de ausencia: entonces no se ofrece ninguna cita ni se mueve una clase a esas horas. De un negocio de otro servidor no se sabe nada, y eso nunca significa que la persona esté libre. **Minutos necesarios entre dos lugares** (de 0 a 240): cuando una clase movida deja menos tiempo, la planificación indica que el tiempo para llegar es corto. Continúe con un motivo, que se conserva con el cambio, o vuelva al borrador. A los clientes no les afecta.
-
 
 #### Vínculos
 
@@ -5881,11 +5228,9 @@ Cómo trabaja la persona para el negocio, cada vínculo con sus fechas; pueden c
 
 **Véase también:** [Salas de sesiones](help:user.sessions.rooms) · [Ofrecido como sesión](help:user.money.services.session)
 
-
 #### Sesiones a la espera de un vínculo
 
 Bajo los profesionales, las sesiones por venir cuyo vínculo hay que elegir. Una sesión se imparte bajo el vínculo de su profesional vigente ese día que cubre su servicio, y lo toma sola cuando hay exactamente uno; **Sin indicar** solo cuenta si ningún vínculo indicado la cubre. Una sesión espera cuando **Varios vínculos sirven** — elija uno en **Impartida como** —, cuando su vínculo habrá terminado para entonces (terminar un vínculo lista sus sesiones por venir), o cuando **Ningún vínculo cubre este servicio ese día**: entonces cambie los vínculos del profesional. Una elección hecha sobre la de otra persona se rechaza y la lista se vuelve a leer. Una sesión completada conserva el vínculo bajo el que se impartió, aunque termine más tarde. El vendedor de una sesión es siempre el negocio; nada aquí factura ni paga a nadie.
-
 
 ### Horario
 
@@ -5912,7 +5257,6 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 
 **Véase también:** [Planificar las clases en el Calendario](help:user.sessions.planner) · [Profesionales](help:user.sessions.practitioners) · [Salas de sesiones](help:user.sessions.rooms)
 
-
 #### Su primera clase
 
 Un estudio que aún no tiene clases, docentes ni salas pone su primera clase en el horario con un solo formulario.
@@ -5928,7 +5272,6 @@ Un estudio que aún no tiene clases, docentes ni salas pone su primera clase en 
 - Si un día no se puede guardar, porque el docente o la sala ya están ocupados, no se guarda nada y el formulario conserva lo que escribió.
 
 **Véase también:** [Ofrecido como sesión](help:user.money.services.session) · [Profesionales](help:user.sessions.practitioners) · [Salas de sesiones](help:user.sessions.rooms)
-
 
 #### Un curso en el horario
 
@@ -5946,7 +5289,6 @@ Un curso es una serie de sesiones que se reservan y se pagan como una sola cosa:
 
 **Véase también:** [Reservar un curso](help:user.sessions.course) · [Lista de asistencia](help:user.sessions.roster)
 
-
 #### Docentes y organizadores
 
 Varias personas pueden dirigir una clase juntas: docentes, que la dan, y organizadores, que reciben a las personas y registran su llegada.
@@ -5963,7 +5305,6 @@ Varias personas pueden dirigir una clase juntas: docentes, que la dan, y organiz
 - Para cerrar una fecha a las reservas, ponga en **Plazas** el número de las ya reservadas. Nadie más puede reservar, y quien lo pida espera una plaza.
 
 **Véase también:** [Profesionales](help:user.sessions.practitioners) · [Lista de asistencia](help:user.sessions.roster)
-
 
 ### Planificar las clases en el Calendario
 
@@ -5986,7 +5327,6 @@ Una semana no es como las demás: falta un docente, una sala está ocupada, se a
 - **Por proyecto** da a cada proyecto una fila con su trabajo fechado; un toque abre el proyecto. Se ofrece a quien emite facturas desde Ventas.
 
 **Véase también:** [Horario](help:user.sessions.timetable) · [Reservar una sala](help:user.sessions.reserve-room) · [Día, semana, mes y lista en el Calendario](help:user.reserve.calendar-views)
-
 
 ### Bonos y membresías
 
@@ -6011,7 +5351,6 @@ Lleva lo que su negocio vende para pagar sus sesiones: un bono de varias sesione
 - Un producto nunca se borra: toque **Retirar** para dejar de venderlo, y **Recuperar** desde la lista **Retirados**.
 
 **Véase también:** [Salas de sesiones](help:user.sessions.rooms)
-
 
 ### Clases
 
@@ -6039,7 +5378,6 @@ Reserva una plaza en las clases de las próximas semanas (8, salvo que el negoci
 - Con un lector de pantalla, cada botón nombra su clase: su día, hora, sala y profesional.
 - Un curso se reserva entero: todas sus sesiones, o ninguna ([Reservar un curso](help:user.sessions.course)).
 
-
 ### Reservar un curso
 
 **Público:** Miembro · Administrador/a · Propietario
@@ -6061,7 +5399,6 @@ Reserva un curso como una sola cosa: un botón le da una plaza en cada fecha que
 - Dejar una sola tarde libera su plaza esa tarde y no cambia ningún importe. Si el negocio cancela una tarde de varias, lo arregla con usted.
 
 **Véase también:** [Clases](help:user.sessions.booking) · [Pedir unirse a una clase](help:user.sessions.requests)
-
 
 ### Pedir unirse a una clase
 
@@ -6086,7 +5423,6 @@ A algunas clases se accede bajo solicitud: usted lo pide y el estudio acepta o r
 
 **Véase también:** [Clases](help:user.sessions.booking)
 
-
 ### Mis bonos y abonos
 
 **Público:** Miembro · Administrador/a · Propietario
@@ -6105,7 +5441,6 @@ Sus bonos, clases de prueba, sesiones sueltas y abonos en el negocio en el que e
 - Un bono vendido y aún no pagado muestra **Pendiente de pago**; paga una sesión una vez liquidado su pago.
 - Las fechas congeladas retrasan el fin de un bono otros tantos días; una sesión en esas fechas no se paga con él.
 - Para pausar o cancelar un abono, diríjase al negocio: hace el cambio, y la facturación lo sigue.
-
 
 ### Desistir de un bono comprado en línea
 
@@ -6126,7 +5461,6 @@ Envíe un aviso de desistimiento de un bono o una membresía que compró en lín
 - Lo que no se usó se abona con una nota de crédito. La aplicación no mueve dinero: la empresa indica si el importe se reembolsó o se guardó como saldo.
 - Si no hay plazo registrado, su aviso se conserva y su bono sigue igual hasta que la empresa decida.
 - Para la empresa: los avisos pendientes están en la pantalla de pagos por asignar, y cada uno en su factura. Los resuelve quien gestiona la facturación; aceptar un aviso o reintentar su abono requiere también el derecho a emitir facturas.
-
 
 ### Avisos que recibo
 
@@ -6149,7 +5483,6 @@ Cuando el negocio envía avisos de sesión, recibe un aviso en su cuenta y por n
 - Si una notificación no llega a su teléfono, la entrada de su cuenta se queda y su reserva no cambia.
 - Si imparte clases, aparecen tres interruptores más: alguien reserva una de sus clases después del plazo de cancelación, alguien cancela su plaza después de él, y una de sus clases se cancela por falta de reservas. Cada entrada abre los participantes de la clase. No se le avisa de lo que hizo usted mismo, y cuando otro profesor asume una clase, sus avisos dejan de ser para usted.
 - Si el negocio vende bonos, aparece un interruptor más: **Mi bono caduca pronto**. Un bono, una prueba o un abono vendido por un tiempo se avisa una vez en su cuenta y por notificación cuando se acerca su último día, con su nombre y ese día; la entrada abre sus bonos y abonos, donde lo renueva. No se avisa nada si lo renovó, si se prolongó o se agotó, o si una suscripción en curso lo renueva. El negocio fija cuántos días antes en sus ajustes (Clases: avisar de que un bono caduca pronto); 0 no avisa a nadie.
-
 
 ### Reservar una cita
 
@@ -6180,7 +5513,6 @@ Cuando el negocio ofrece citas (un masaje, una clase particular), usted reserva 
 - Para el negocio: en **Valores de los ajustes**, debajo de los ajustes de las citas y mientras se pida un anticipo (el negocio o uno de sus servicios), **Anticipos retenidos en una cancelación tardía** fija cómo se trata un anticipo retenido: retenido tal como se facturó, anulado con una rectificativa y una indemnización por cancelación no sujeta al IVA, o devuelto con una rectificativa. El tratamiento sugerido para su país viene preseleccionado; confírmelo con su asesor contable y toque **Confirmar esta elección**. Mientras no lo haga, todo anticipo se devuelve. El historial de ajustes guarda quién eligió y cuándo. Una rectificativa se liquida con la persona como cualquier otra (reembolsada o compensada con una factura); nada se reembolsa automáticamente.
 - En **Yo**, una cita aparece como tal, junto a sus clases y sus plazas. Un asistente que haya conectado puede pedir una cita por usted, con las mismas reglas.
 
-
 ### Llevar el expediente de un cliente
 
 **Público:** Miembro · Administrador/a · Propietario
@@ -6204,7 +5536,6 @@ El expediente de un cliente guarda notas sobre él para una finalidad, y los con
 - **Quién leyó el expediente de este cliente** abre una lista: quién abrió algo, cuándo, por qué motivo, qué se abrió y cuántas versiones de notas, lo más reciente primero; toque una línea para ver lo que leyó esa persona. Solo la ven las personas con el derecho **Ver quién leyó los expedientes**: el propietario y a quien él se lo dé en la página de roles. La lista nunca dice qué contiene un expediente y no abre ninguno.
 - El administrador de expedientes puede **Exportar el expediente para el cliente**, por ejemplo cuando el cliente lo pide. Indique el motivo: se guarda, y el cliente puede leerlo en la exportación de sus propios datos. El archivo (JSON) contiene los expedientes, cada versión de las notas, los consentimientos y las asignaciones. Deja fuera, y lo dice, si la empresa tiene que guardar un expediente más tiempo y quién lo leyó. Cada exportación figura en la lista de quién leyó.
 - Un archivo exportado, impreso o entregado queda fuera de DesKilo: lo que se cambie o elimine aquí más tarde no cambia esas copias.
-
 
 ### Eliminar expedientes de clientes
 
@@ -6256,7 +5587,6 @@ Si alguien cambió el expediente entretanto, la página lo dice y lo muestra de 
 - Lo que no abarca: las copias fuera de DesKilo, como archivos exportados e impresiones, y las copias de seguridad hasta que caduquen.
 - El negocio fija sus plazos y responde de ellos. DesKilo no propone ninguno.
 
-
 ### Empleo y personal empleado
 
 **Público:** Propietario · Administrador/a
@@ -6282,7 +5612,6 @@ El historial conserva cada versión. Un importe que nadie indicó se lee «Impor
 **La página Personal empleado** está en el menú para quien tenga uno de los dos derechos. Muestra de cada persona desde cuándo, el importe, la base, el vencimiento, la cuenta y el próximo cambio, con un total por moneda. Quien no tiene importe aparece nombrado junto al total.
 
 **Las ausencias** están en la misma ficha para quien pueda gestionar miembros, con las ausencias activadas: pedir una ausencia para esta persona, comunicar que está ausente ahora y terminarla cuando vuelva. La persona lo ve en Yo. El motivo no se muestra en la ficha.
-
 
 ### Lista de asistencia
 
@@ -6314,7 +5643,6 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 - Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación. Dos clientes con el mismo nombre siguen siendo dos personas: elija el encontrado antes de añadir uno nuevo.
 - Si se corta la conexión, toque de nuevo **Añadir y registrar la asistencia**: la persona nunca se añade dos veces.
 
-
 ### Reservar una sala
 
 **Público:** Administrador/a · Propietario
@@ -6342,7 +5670,6 @@ Un profesional guarda una sala durante un tiempo, y nadie más recibe allí una 
 
 **Véase también:** [Lista de asistencia](help:user.sessions.roster) · [Horario](help:user.sessions.timetable)
 
-
 ### Alquilar una sala para sus propios clientes
 
 **Público:** Administrador/a · Propietario
@@ -6369,7 +5696,6 @@ Un profesional que reserva una sala para sus propios clientes paga su precio. Lo
 
 **Véase también:** [Reservar una sala](help:user.sessions.reserve-room)
 
-
 ### Solicitudes para unirse
 
 **Público:** Administrador/a · Propietario
@@ -6393,7 +5719,6 @@ Acepte o rechace las solicitudes para unirse a una clase que esperan una decisi�
 - La forma de participar de un servicio se fija en el servicio (**Forma de participar**), la del negocio en **Clases: forma de participar**. Solo quien gestiona los servicios fija la de una sesión.
 
 **Véase también:** [Lista de asistencia](help:user.sessions.roster)
-
 
 ### Reservar para un cliente
 
@@ -6422,7 +5747,6 @@ El equipo reserva para cualquier cliente una clase próxima, o una cita con cual
 - En el mostrador, en una ventana grande, toque una cita próxima y luego **Reasignar** para darla a otro profesional a la misma hora: elija el **Profesional** entre quienes ofrecen el servicio, mantenga la sala o elija otra libre del mismo tipo en **Sala**, y toque **Reasignar**. El cliente conserva la misma reserva. También puede arrastrar la cita a la fila del otro profesional.
 - Reasignar requiere **Gestionar reservas de otros** o **Gestionar servicios y paquetes**. El servidor rechaza un profesional que no ofrece el servicio, que no trabaja o no está libre a esa hora (indica su siguiente hora libre), y una sala que no está libre; nada cambia cuando lo rechaza.
 
-
 ### Clientes
 
 **Público:** Miembro · Administrador/a · Propietario
@@ -6443,7 +5767,6 @@ Las personas que vienen a sus sesiones, en una tabla: lo que cada una tiene y ha
 - Un profesional con **Ver las listas de asistencia de las clases**, **Registrar la asistencia a las clases** o **Reservar citas para mis clientes** ve solo a sus propios clientes, con su última visita con él. No ve nada de lo que tiene un cliente, ni cancelaciones tardías ni ausencias.
 - La columna **Pendiente** y el filtro **Con importe pendiente** solo aparecen para quien tiene **Ver las finanzas del espacio** o **Emitir facturas y conciliar pagos**. Cada moneda va en su propia línea; los importes en dos monedas nunca se suman.
 - Si falta un producto, créelo desde la venta con **Nuevo bono o membresía**, si puede gestionar los servicios. Una venta emite una factura: mientras las facturas a clientes estén desactivadas, se rechaza y lo dice. Si se corta la conexión, toque **Vender un bono** otra vez: se vende una sola vez.
-
 
 ### Liquidaciones de honorarios
 
@@ -6471,7 +5794,6 @@ Los honorarios son lo que un profesional independiente gana por una sesión o po
 - Una persona empleada no tiene honorarios ni liquidación. Unos honorarios con los que se pagó una sesión confirmada pueden terminar, pero no modificarse.
 - DesKilo no paga al profesional, no emite su factura y no retiene ningún impuesto.
 
-
 ### Registros de privacidad
 
 **Público:** Propietario · Administrador/a con el permiso
@@ -6491,17 +5813,13 @@ Una empresa puede llevar sus registros de privacidad: sus **Políticas de conser
 - Dos registros activos de un mismo tipo no pueden compartir un nombre. Un registro nunca se elimina, solo se retira.
 - Un plazo es un número entero de meses de 1 a 1200.
 
-
 ### Unidades de medida
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Sus artículos, presupuestos y facturas se miden en unidades, y algunas se convierten en otras: 1 km son 1000 m. Cada negocio empieza con las habituales (pieza, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); usted añade las suyas, por ejemplo una bobina de cable de 50 m.
 
-
 ![](assets/help/images/user-workspace-settings--units.es.b800f8256.jpg)
-
-
 
 **Pasos**
 
@@ -6519,7 +5837,6 @@ Sus artículos, presupuestos y facturas se miden en unidades, y algunas se convi
 - Las unidades están siempre aquí. La función **Unidades de medida** en **Funciones** decide si los presupuestos y las facturas ofrecen sus propias unidades y si los selectores de un artículo ofrecen todas las unidades; mientras está desactivada, solo ofrecen las unidades habituales.
 
 **Véase también:** [Papel de los documentos](help:user.workspace.settings.paper)
-
 
 ### Dispositivos
 
@@ -6558,7 +5875,6 @@ Un terminal de caja es la pequeña pantalla del mostrador que cobra. Lo conecta 
 - La ficha de cada terminal indica su firmware y **Último contacto** con la fecha y la hora en que el servidor supo de él por última vez, o **Aún sin contacto**. Es una hora, no una señal de que el terminal esté encendido: léala mirando el reloj.
 - Un código nunca contiene 0, O, 1, I ni L. Un carácter erróneo, o dos intercambiados, se rechaza al instante, con palabras bajo el campo; mayúsculas, espacios y guiones no importan.
 
-
 ### Instalar en un terminal
 
 **Público:** Propietario · Administrador/a con el permiso
@@ -6588,7 +5904,6 @@ Un terminal nuevo, o uno que debe empezar de nuevo, se instala desde el ordenado
 - **Actualizar** escribe un paquete más reciente del mismo terminal y conserva su configuración, su identidad y sus ventas sin liquidar. **Reparar** vuelve a escribir la misma versión y también los conserva. Ninguno pide las redes.
 - **Configurar**, junto a un terminal que ha dicho quién es, elige su uso, su lugar o lo que muestra, como en su ficha, sin escribirlo; después la aplicación espera a que el terminal muestre su nuevo uso.
 
-
 ### Actualizar un terminal
 
 **Público:** Propietario · Administrador/a con el permiso
@@ -6611,7 +5926,6 @@ El firmware de un terminal se actualiza por el enlace que utiliza. Un terminal e
 - **Vuelta atrás.** Tras el reinicio, el nuevo firmware está a prueba. Sus registros deben abrirse, y su pantalla y su táctil o sus teclas deben funcionar enseguida; el servidor debe responder en seis intentos, con 30 segundos de intervalo. Hasta entonces no se acepta ningún pago ni cambia ningún registro. Si una comprobación falla, o el terminal se reinicia antes de que el firmware se acepte, el terminal vuelve por sí mismo al firmware del que venía. Una actualización por Wi-Fi nunca trae una versión más antigua.
 - **Reparar** vuelve a escribir, por su cable, la versión que ejecuta el terminal, después de que no pudiera arrancar o superar sus comprobaciones: el camino de vuelta para un terminal que ya no arranca. Un terminal cuya versión no se conoce también se puede reparar. Un paquete de otra versión se rechaza.
 - **Actualizar** y **Reparar** conservan los ajustes, la identidad y las ventas sin liquidar del terminal, y no piden las redes Wi-Fi. Un paquete que los sobrescribiría se rechaza antes de escribir nada. Antes de escribir, la aplicación guarda una copia de seguridad de la memoria del terminal en este dispositivo, como en una instalación, y una actualización interrumpida ofrece **Reanudar** o **Empezar de nuevo** en el mismo puerto.
-
 
 ### Organización
 
@@ -6642,7 +5956,6 @@ Su negocio tiene sedes en el extranjero, en otro país o en otra moneda. Cada un
 
 **Véase también:** [País](help:user.workspace.settings.country)
 
-
 ### Mis negocios
 
 **Público:** Propietario · Administrador/a
@@ -6665,17 +5978,13 @@ Dirige dos negocios o más y quiere ver de un vistazo cómo está cada uno hoy. 
 
 **Véase también:** [Organización](help:user.workspace.settings.organisation)
 
-
 ### Dirección del membrete
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere su dirección postal en el papel que envía el espacio.
 
-
 ![](assets/help/images/user-workspace-settings--address.es.b800f8256.jpg)
-
-
 
 **Pasos**
 
@@ -6689,17 +5998,13 @@ Usted quiere su dirección postal en el papel que envía el espacio.
 
 **Véase también:** [País](help:user.workspace.settings.country)
 
-
 ### Grupo de WhatsApp
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere que los miembros encuentren el grupo de WhatsApp de su comunidad.
 
-
 ![](assets/help/images/user-workspace-settings-community--whatsapp-group.es.b254ff59b.jpg)
-
-
 
 **Pasos**
 
@@ -6714,17 +6019,13 @@ Usted quiere que los miembros encuentren el grupo de WhatsApp de su comunidad.
 
 **Véase también:** [Mensaje de invitación](help:user.workspace.settings.invitation-message)
 
-
 ### Mensaje de invitación
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere que las invitaciones suenen como usted, en cada idioma que use.
 
-
 ![](assets/help/images/user-workspace-settings-community--invitation-message.es.b254ff59b.jpg)
-
-
 
 **Pasos**
 
@@ -6741,17 +6042,13 @@ Usted quiere que las invitaciones suenen como usted, en cada idioma que use.
 
 **Véase también:** [Invitar a alguien con un mensaje](help:user.workspace.code.invite)
 
-
 ### Empezar igual a los nuevos miembros
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere que todos los que se unan empiecen con la misma suscripción y la misma regla para cuando se agoten sus días.
 
-
 ![](assets/help/images/user-workspace-settings-members--defaults.es.b800f8256.jpg)
-
-
 
 **Pasos**
 
@@ -6768,7 +6065,6 @@ Usted quiere que todos los que se unan empiecen con la misma suscripción y la m
 - La suscripción propia de cada miembro se fija después, en la página del miembro.
 
 **Véase también:** [La suscripción de un miembro](help:user.members.subscription)
-
 
 ### Configurar los calendarios
 
@@ -6791,17 +6087,13 @@ Un estudio planifica en pasos de cinco minutos, una oficina reserva por medias j
 
 **Véase también:** [Día, semana, mes y lista en el Calendario](help:user.reserve.calendar-views) · [Horario](help:user.sessions.timetable)
 
-
 ### Vocabulario
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere que la app use sus palabras: otro nombre para un asiento, para un estado en el plano, para una pestaña.
 
-
 ![](assets/help/images/user-workspace-settings-wording.es.b800f8256.jpg)
-
-
 
 **Pasos**
 
@@ -6818,17 +6110,13 @@ Usted quiere que la app use sus palabras: otro nombre para un asiento, para un e
 
 **Véase también:** [Colores](help:user.workspace.settings.colours)
 
-
 ### Colores
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere que la app vista su color. Elija uno y la app deriva de él sus temas claro y oscuro.
 
-
 ![](assets/help/images/user-workspace-settings-colours--colours.es.b254ff59b.jpg)
-
-
 
 **Pasos**
 
@@ -6845,17 +6133,13 @@ Usted quiere que la app vista su color. Elija uno y la app deriva de él sus tem
 
 **Véase también:** [Motivo](help:user.workspace.settings.pattern) · [Símbolo y emblema](help:user.workspace.settings.branding)
 
-
 ### Motivo
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere que su espacio se distinga fácilmente de los demás a los que pertenece una persona.
 
-
 ![](assets/help/images/user-workspace-settings-colours--pattern.es.b254ff59b.jpg)
-
-
 
 **Pasos**
 
@@ -6869,17 +6153,13 @@ Usted quiere que su espacio se distinga fácilmente de los demás a los que pert
 
 **Véase también:** [Colores](help:user.workspace.settings.colours)
 
-
 ### Símbolo y emblema
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere una pequeña marca que represente al espacio: letras sobre un color, o su propio logotipo.
 
-
 ![](assets/help/images/user-workspace-settings-colours--branding.es.b254ff59b.jpg)
-
-
 
 **Pasos**
 
@@ -6895,17 +6175,13 @@ Usted quiere una pequeña marca que represente al espacio: letras sobre un color
 
 **Véase también:** [Colores](help:user.workspace.settings.colours)
 
-
 ### Transparencia de mesas
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted dibujó el plano sobre una fotografía y quiere que la sala se transparente a través del mobiliario.
 
-
 ![](assets/help/images/user-workspace-settings-appearance--desk-transparency.es.b254ff59b.jpg)
-
-
 
 **Pasos**
 
@@ -6920,7 +6196,6 @@ Usted dibujó el plano sobre una fotografía y quiere que la sala se transparent
 
 **Véase también:** [Dibujar salas, mesas y asientos](help:user.space.editor.rooms)
 
-
 ### Página pública del espacio
 
 **Público:** Propietario
@@ -6929,10 +6204,7 @@ Usted quiere que las personas ajenas a su espacio lo encuentren y vean lo que of
 
 Seleccione **Equipamiento** y **Accesibilidad** solo para datos que pueda confirmar. Una opción sin marcar no publica información sobre ese dato; no significa que el negocio sea inaccesible. El **Horario de apertura** sigue los días, las horas y la zona horaria configurados para un negocio con plazas reservables. Use **Editar disponibilidad** para cambiarlos. Hasta que se configuren, la página muestra **No publicado**. Un negocio sin plazas reservables puede escribir una nota sobre sus horarios habituales en su propia zona horaria. Son horarios regulares, no una promesa de disponibilidad en tiempo real ni una lista de cierres. Guardar otro campo conserva estos datos; desmarcar una opción la elimina de la lista publicada.
 
-
 ![](assets/help/images/user-workspace-settings-public-page.es.b800f8256.jpg)
-
-
 
 **Pasos**
 
@@ -6949,7 +6221,6 @@ Seleccione **Equipamiento** y **Accesibilidad** solo para datos que pueda confir
 
 **Véase también:** [Descubrir y la red pública](help:user.collaborate.discover)
 
-
 ### La matriz de roles
 
 **Público:** Propietario · Copropietario
@@ -6958,10 +6229,7 @@ Usted quiere decidir qué permisos tiene cada rol. **Roles** muestra una tarjeta
 
 [Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-access) · Sam puede dar clase sin acceder a las cuentas del estudio. Compara ese rol con el espacio de trabajo de su propio negocio.
 
-
 ![](assets/help/images/user-roles-matrix.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -6978,17 +6246,13 @@ Usted quiere decidir qué permisos tiene cada rol. **Roles** muestra una tarjeta
 
 **Véase también:** [Roles que define este espacio](help:user.roles.space) · [Copropietarios](help:user.roles.co-owners)
 
-
 ### Roles que define este espacio
 
 **Público:** Propietario · Copropietario
 
 Usted quiere roles adaptados a su espacio, como anfitrión o contable, además de los básicos.
 
-
 ![](assets/help/images/user-roles-space.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7006,7 +6270,6 @@ Usted quiere roles adaptados a su espacio, como anfitrión o contable, además d
 - Nadie puede darse un rol a sí mismo. Un rol que gestiona roles solo puede darlo el propietario.
 
 **Véase también:** [La matriz de roles](help:user.roles.matrix)
-
 
 ### Copropietarios
 
@@ -7027,7 +6290,6 @@ Usted quiere que el espacio sobreviva si algún día se aparta.
 - Los copropietarios forman parte de la función **Copropietarios**.
 
 **Véase también:** [Copropiedad](help:user.members.co-ownership) · [La matriz de roles](help:user.roles.matrix)
-
 
 ### Modo quiosco: una tableta de pared para registrar la llegada
 
@@ -7055,17 +6317,13 @@ Usted quiere una tableta junto a la puerta donde la gente registre su llegada co
 
 **Véase también:** [Registro con credencial NFC](help:user.badges.nfc) · [Códigos QR de espacios (PDF)](help:user.workspace.export.space-qr)
 
-
 ### Registro con credencial NFC
 
 **Público:** Propietario · Administrador/a
 
 Usted quiere que los miembros registren su llegada acercando una tarjeta, sin teléfono.
 
-
 ![](assets/help/images/user-badges-nfc.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7085,18 +6343,13 @@ Usted quiere que los miembros registren su llegada acercando una tarjeta, sin te
 
 **Véase también:** [Una tableta de pared para registrar la llegada](help:user.kiosk.mode)
 
-
-
 ### Añadir un documento a la biblioteca
 
 **Público:** Propietario · Administrador/a
 
 Usted quiere reunir en un solo lugar sus estatutos, guías, cuentas y actas para los miembros que los necesitan. La biblioteca contiene enlaces, no archivos.
 
-
 ![](assets/help/images/user-documents-add.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7112,7 +6365,6 @@ Usted quiere reunir en un solo lugar sus estatutos, guías, cuentas y actas para
 - Los miembros que pueden abrir la biblioteca ven los documentos que les corresponden, agrupados por categoría.
 
 **Véase también:** [Título del documento](help:user.documents.title) · [Enlace](help:user.documents.url) · [Visible para](help:user.documents.role)
-
 
 ### Título del documento
 
@@ -7131,7 +6383,6 @@ Usted quiere que los miembros reconozcan un documento de un vistazo.
 
 **Véase también:** [Añadir un documento a la biblioteca](help:user.documents.add)
 
-
 ### Enlace
 
 **Público:** Propietario · Administrador/a
@@ -7149,7 +6400,6 @@ Usted quiere que el documento se abra donde ya está.
 
 **Véase también:** [Almacenado en](help:user.documents.provider)
 
-
 ### Almacenado en
 
 **Público:** Propietario · Administrador/a
@@ -7165,7 +6415,6 @@ Usted quiere que los miembros vean dónde se guarda el documento.
 - Es una etiqueta con un icono. No se recupera nada por usted.
 
 **Véase también:** [Enlace](help:user.documents.url)
-
 
 ### Categoría
 
@@ -7183,7 +6432,6 @@ Usted quiere que la biblioteca se lea como una estantería ordenada.
 
 **Véase también:** [Visible para](help:user.documents.role)
 
-
 ### Visible para
 
 **Público:** Propietario · Administrador/a
@@ -7200,17 +6448,13 @@ Usted quiere algunos documentos para todos y otros solo para la junta.
 
 **Véase también:** [Añadir un documento a la biblioteca](help:user.documents.add)
 
-
 ### Exportar el espacio (XML)
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere un archivo con el plano y los ajustes, para guardarlo como copia de seguridad, reutilizarlo o llevarlo a otro espacio.
 
-
 ![](assets/help/images/user-workspace-settings-tools--tools.es.b800f8256.jpg)
-
-
 
 **Pasos**
 
@@ -7224,7 +6468,6 @@ Usted quiere un archivo con el plano y los ajustes, para guardarlo como copia de
 - El archivo se guarda en su dispositivo.
 
 **Véase también:** [Importar el espacio (XML)](help:user.workspace.export.space-import)
-
 
 ### Importar el espacio (XML)
 
@@ -7247,17 +6490,13 @@ Usted quiere aplicar a un espacio un archivo exportado.
 
 **Véase también:** [Exportar el espacio (XML)](help:user.workspace.export.space-xml)
 
-
 ### Exportar la configuración (PDF)
 
 **Público:** Propietario · Administrador/a con el permiso
 
 Usted quiere un documento con todos los parámetros, para leerlo, firmarlo o entregarlo a un contable.
 
-
 ![](assets/help/images/user-workspace-export-reports.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7269,7 +6508,6 @@ Usted quiere un documento con todos los parámetros, para leerlo, firmarlo o ent
 - Es una instantánea completa de los ajustes, los miembros y el plano. Es un registro, no una copia de seguridad: solo el XML se puede volver a importar.
 
 **Véase también:** [Exportar el espacio (XML)](help:user.workspace.export.space-xml)
-
 
 ### Informe del espacio
 
@@ -7287,7 +6525,6 @@ Usted quiere el espacio como documento: sus lugares, precios y reglas.
 - Lo genera la plantilla de espacio del editor de informes, de modo que su aspecto sigue el diseño que haya elegido.
 
 **Véase también:** [Exportar la configuración (PDF)](help:user.workspace.export.config-pdf)
-
 
 ### Códigos QR de espacios (PDF)
 
@@ -7309,7 +6546,6 @@ Usted quiere una tarjeta QR en cada asiento, mesa, oficina y planta, para que la
 
 **Véase también:** [Una tableta de pared para registrar la llegada](help:user.kiosk.mode)
 
-
 ### Exportar los datos (Excel)
 
 **Público:** Propietario · Administrador/a con el permiso
@@ -7327,7 +6563,6 @@ Usted quiere sus cifras en una hoja de cálculo para su propio análisis.
 - Necesita la función **Exportación de datos (Excel)** y el permiso de exportar datos. Es solo una exportación: nada la vuelve a leer.
 
 **Véase también:** [Exportar el espacio (XML)](help:user.workspace.export.space-xml)
-
 
 ### Sedes
 
@@ -7349,7 +6584,6 @@ Usted dirige más de una dirección y quiere que cada planta y cada miembro pert
 - **Eliminar esta sede** devuelve sus plantas y miembros a la sede predeterminada.
 - Una sede que es su propia entidad legal puede llevar su propio registro y número de IVA.
 
-
 ## Miembros, planes y facturación
 
 Este capítulo está dirigido a propietarios y administradores de facturación. Sigue el dinero desde la persona hasta la lista de precios: quién está en su espacio y con qué plan, cómo se fija el precio de cada plan, qué más vende, cómo le pagan los miembros y los gastos que paga usted mismo.
@@ -7361,17 +6595,13 @@ En este capítulo:
 - [Instrucciones de pago y pagos en línea](help:user.money.payments.methods): cómo le pagan los miembros
 - [Gastos programados](help:user.money.expenses.schedule): costes que se repiten solos
 
-
 ### Miembros y planes
 
 **Público:** Administrador/a · Propietario
 
 Quiere ver quién está en su espacio, con qué plan, y abrir a cualquier persona para cambiar su configuración.
 
-
 ![](assets/help/images/user-members-list.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7390,7 +6620,6 @@ Quiere ver quién está en su espacio, con qué plan, y abrir a cualquier person
 - Los administradores también acceden a esta pantalla; los controles que cambian el dinero o los roles quedan en manos del propietario.
 
 **Véase también:** [Invite a un miembro](help:user.members.invite) · [Facturación](help:user.money.billing.fee-bands)
-
 
 ### Invite a un miembro
 
@@ -7411,17 +6640,13 @@ Quiere que alguien se una a su espacio.
 
 **Véase también:** [Miembros pendientes y en pausa](help:user.members.pending) · [Añada un perfil gestionado](help:user.members.managed)
 
-
 ### Añada un perfil gestionado
 
 **Público:** Administrador/a · Propietario
 
 Alguien todavía no tiene cuenta, pero usted quiere reservar, facturar y gestionar en su nombre. Crea un perfil, lo gestiona usted y se lo entrega a la persona cuando se una.
 
-
 ![](assets/help/images/user-members-managed.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7440,17 +6665,13 @@ Alguien todavía no tiene cuenta, pero usted quiere reservar, facturar y gestion
 
 **Véase también:** [La ficha del miembro](help:user.members.page)
 
-
 ### La ficha del miembro
 
 **Público:** Administrador/a · Propietario
 
 Quiere ver todo sobre una persona en una sola página: quién es, qué ha reservado, cómo contactarla, qué debe y cada ajuste que puede cambiar.
 
-
 ![](assets/help/images/user-members-page--top.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7468,17 +6689,13 @@ Quiere ver todo sobre una persona en una sola página: quién es, qué ha reserv
 
 **Véase también:** [Las acciones del miembro](help:user.members.actions) · [Roles y copropietarios](help:user.roles.matrix)
 
-
 ### Las acciones del miembro
 
 **Público:** Administrador/a · Propietario
 
 Quiere saber dónde está cada ajuste y quién puede cambiarlo.
 
-
 ![](assets/help/images/user-members-actions--membership.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7496,17 +6713,13 @@ Quiere saber dónde está cada ajuste y quién puede cambiarlo.
 
 **Véase también:** [Reglas de reserva](help:user.members.reservation-limit) · [Grupo de facturación](help:user.members.subscription)
 
-
 ### Miembros pendientes y en pausa
 
 **Público:** Administrador/a · Propietario
 
 Un recién llegado espera su decisión, o un miembro se toma un descanso, y quiere que el espacio los trate en consecuencia.
 
-
 ![](assets/help/images/user-members-pending--membership.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7524,17 +6737,13 @@ Un recién llegado espera su decisión, o un miembro se toma un descanso, y quie
 
 **Véase también:** [Invite a un miembro](help:user.members.invite)
 
-
 ### La suscripción de un miembro
 
 **Público:** Propietario
 
 Quiere definir a qué parte de los días del mes tiene derecho un miembro. Esa parte determina el tramo de tarifa, y el tramo fija el precio mensual.
 
-
 ![](assets/help/images/user-members-subscription.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7550,17 +6759,13 @@ Quiere definir a qué parte de los días del mes tiene derecho un miembro. Esa p
 
 **Véase también:** [Tramos de tarifas](help:user.money.billing.fee-bands) · [Cuando se acaban los días](help:user.members.overage-policy)
 
-
 ### Cuando se acaban los días
 
 **Público:** Propietario
 
 Quiere decidir qué ocurre cuando un miembro ha agotado todo su cupo mensual.
 
-
 ![](assets/help/images/user-members-overage-policy.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7574,17 +6779,13 @@ Quiere decidir qué ocurre cuando un miembro ha agotado todo su cupo mensual.
 
 **Véase también:** [La suscripción de un miembro](help:user.members.subscription)
 
-
 ### Límite de reservas
 
 **Público:** Administrador/a · Propietario
 
 Quiere limitar cuántas reservas abiertas puede tener un miembro en total.
 
-
 ![](assets/help/images/user-members-reservation-limit.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7600,17 +6801,13 @@ Quiere limitar cuántas reservas abiertas puede tener un miembro en total.
 
 **Véase también:** [Límites de reserva](help:user.workspace.availability.limits)
 
-
 ### Reservas simultáneas
 
 **Público:** Administrador/a · Propietario
 
 Quiere permitir que un miembro tenga reservas que coinciden en el tiempo, por ejemplo dos puestos a la vez.
 
-
 ![](assets/help/images/user-members-simultaneous.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7625,17 +6822,13 @@ Quiere permitir que un miembro tenga reservas que coinciden en el tiempo, por ej
 
 **Véase también:** [Políticas de reserva](help:user.workspace.availability.policies)
 
-
 ### Tratamiento del IVA
 
 **Público:** Administrador/a · Propietario
 
 Quiere indicar a la aplicación qué es este miembro a efectos de IVA, para que sus facturas lleven el impuesto correcto.
 
-
 ![](assets/help/images/user-members-vat-treatment.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7654,17 +6847,13 @@ Quiere indicar a la aplicación qué es este miembro a efectos de IVA, para que 
 
 **Véase también:** [Régimen de IVA](help:user.money.vat.regime)
 
-
 ### Negociación de precios
 
 **Público:** Administrador/a de facturación · Propietario
 
 Ha acordado con un miembro un precio distinto de su tarifa y quiere registrarlo como un acuerdo, en lugar de sobrescribir la tarifa.
 
-
 ![](assets/help/images/user-members-negotiation.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7682,17 +6871,13 @@ Ha acordado con un miembro un precio distinto de su tarifa y quiere registrarlo 
 
 **Véase también:** [Tramos de tarifas](help:user.money.billing.fee-bands)
 
-
 ### Copropiedad
 
 **Público:** Propietario
 
 Quiere que alguien comparta la propiedad con usted, o que le sustituya si se va.
 
-
 ![](assets/help/images/user-members-co-ownership.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7709,7 +6894,6 @@ Quiere que alguien comparta la propiedad con usted, o que le sustituya si se va.
 
 **Véase también:** [La matriz de roles](help:user.roles.matrix)
 
-
 ### Tramos de tarifas
 
 **Público:** Propietario · Administrador/a de facturación
@@ -7718,10 +6902,7 @@ Quiere fijar el precio de sus planes: lo que cuesta un mes para cada parte de lo
 
 **Sin plazas**, la página pide un solo importe: **Cuota mensual**, lo que paga un miembro cada mes. Entonces no hay partes ni niveles de suscripción. **Paquetes de días** y el precio de una media jornada extra solo aparecen donde se reservan plazas. Un negocio que ya tiene varios tramos conserva su tabla.
 
-
 ![](assets/help/images/user-money-billing-fee-bands--bands.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7739,21 +6920,17 @@ Quiere fijar el precio de sus planes: lo que cuesta un mes para cada parte de lo
 
 **Véase también:** [La suscripción de un miembro](help:user.members.subscription) · [Niveles de suscripción](help:user.money.billing.levels)
 
-
 #### Hasta %
 
 El límite superior del tramo, de 1 a 100. El siguiente tramo empieza donde termina este, de modo que un porcentaje siempre cae en un único tramo. El último tramo está fijado en 100.
-
 
 #### Cuota mensual
 
 Lo que cuesta un mes en este tramo. Cuando cobra IVA, la fila muestra la parte de IVA incluida.
 
-
 #### Exceso
 
 El precio de una media jornada por encima del cupo, para los miembros cuya política es el pago por uso.
-
 
 ### Niveles de suscripción
 
@@ -7761,10 +6938,7 @@ El precio de una media jornada por encima del cupo, para los miembros cuya polí
 
 Quiere elegir qué porcentajes ofrece cuando asigna un plan a alguien.
 
-
 ![](assets/help/images/user-money-billing-fee-bands--levels.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7781,16 +6955,13 @@ Quiere elegir qué porcentajes ofrece cuando asigna un plan a alguien.
 
 **Véase también:** [Tramos de tarifas](help:user.money.billing.fee-bands)
 
-
 #### Valor del nivel
 
 Un porcentaje de 1 a 100: la parte de los días del mes que incluye el plan.
 
-
 #### Permitir un valor negociado
 
 El interruptor **Permitir un valor personalizado negociado** se guarda junto con los niveles. Como propietario, siempre puede escribir un porcentaje personalizado en la **Suscripción** de un miembro, diga lo que diga este interruptor.
-
 
 ### Paquetes de días
 
@@ -7798,10 +6969,7 @@ El interruptor **Permitir un valor personalizado negociado** se guarda junto con
 
 Quiere vender bloques de días a los miembros que agotan su cupo.
 
-
 ![](assets/help/images/user-money-billing-fee-bands--packages.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7817,17 +6985,13 @@ Quiere vender bloques de días a los miembros que agotan su cupo.
 
 **Véase también:** [Cuando se acaban los días](help:user.members.overage-policy)
 
-
 ### Nuevo bono
 
 **Público:** Propietario · Administrador/a de facturación
 
 Quiere añadir un bloque de días a su lista de precios.
 
-
 ![](assets/help/images/user-money-billing-fee-bands--new.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7843,28 +7007,23 @@ Quiere añadir un bloque de días a su lista de precios.
 
 **Véase también:** [Paquetes de días](help:user.money.billing.packages)
 
-
 #### Nombre del paquete
 
 Lo que ven los miembros al comprar y lo que dice la línea de la factura.
-
 
 #### Días del paquete
 
 Cuántos días concede el paquete, uno o más.
 
-
 #### Precio del paquete
 
 El precio del paquete completo, bruto. La fila muestra los días, el precio y, cuando se aplica IVA, el IVA incluido.
-
 
 ### Calendario de facturación
 
 **Público:** Propietario · Administrador/a de facturación
 
 Quiere elegir cuándo salen las dos facturas automáticas: la suscripción antes del mes y el consumo del mes después de este.
-
 
 **Pasos**
 
@@ -7881,17 +7040,13 @@ Quiere elegir cuándo salen las dos facturas automáticas: la suscripción antes
 
 **Véase también:** [Reglas de recordatorio](help:user.money.reminders.rules) · [Tramos de tarifas](help:user.money.billing.fee-bands)
 
-
 ### Un servicio
 
 **Público:** Propietario · Administrador/a de facturación
 
 Vende algo que no es un puesto: una taquilla, impresión, café. Lo da de alta una vez y lo añade al mes de un miembro con un toque.
 
-
 ![](assets/help/images/user-money-services-overview.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7910,26 +7065,21 @@ Vende algo que no es un puesto: una taquilla, impresión, café. Lo da de alta u
 
 **Véase también:** [Accesorios](help:user.money.accessories) · [La ficha del miembro](help:user.members.page)
 
-
 #### Nombre del servicio
 
 Lo que dice la línea de la factura. Si lo renombra, solo cambian los documentos nuevos.
-
 
 #### Precio del servicio
 
 El precio de una unidad, bruto: el miembro paga exactamente esto, y el IVA forma parte de ello. El **Tipo de IVA** solo decide qué parte es impuesto.
 
-
 #### Lugar de prestación de un servicio
 
 Dónde se debe el IVA de este servicio. **Vinculado a los locales**, el valor por defecto de un negocio que reserva espacios, mantiene su IVA para cualquier cliente: un puesto, una oficina, una sala y lo que se usa en el lugar tributan donde se encuentra el inmueble. Elija **Servicio general (no vinculado a los locales)** solo para lo que no está ligado al edificio, como la gestión del correo o una oficina virtual: para una empresa de otro país de la UE esa línea aplica entonces la inversión del sujeto pasivo, y para una empresa fuera de la UE queda fuera del ámbito; un consumidor sigue pagando su IVA. Cada cargo registrado conserva la elección vigente en ese momento. Un negocio que no reserva espacios empieza en cambio un servicio nuevo como servicio general, un valor por defecto que usted confirma: cada opción de la lista dice cómo tributa. Un servicio existente conserva su clase cuando usted activa o desactiva la reserva de espacios. El campo aparece cuando usted cobra IVA y la función **Lugar de prestación por servicio** está activada, o cuando su negocio no reserva espacios. Está detrás de **Más**, cuya línea dice la opción actual.
 
-
 #### Activo
 
 Al editar un servicio, el interruptor **Activo** decide si todavía se puede vender. Desactívelo para algo que ya no se ofrece; la lista lo atenúa y escribe **Inactivo**.
-
 
 #### Ofrecido como sesión
 
@@ -7939,11 +7089,9 @@ Una clase del horario cuesta lo que cuesta su servicio, IVA incluido: un bono, u
 
 Con la función **Clases bajo solicitud** activa, una clase o un curso tiene también una **Forma de participar**: **Como lo fija el negocio** (el ajuste Clases: forma de participar, **Reservar una plaza** salvo que lo cambie), **Reservar una plaza** o **Bajo solicitud**. Bajo solicitud, una persona envía una solicitud y quien reserva para cualquiera la acepta o la rechaza; una solicitud aceptada reserva la plaza comprobando de nuevo las reglas de la clase, y una solicitud pendiente no retiene ninguna plaza. Una cita siempre se reserva. Los ajustes dicen cuándo se cierran las solicitudes antes del inicio (24 horas salvo que lo cambie), qué longitud puede tener el mensaje de una solicitud, quién decide (también el profesional, para sus propias sesiones, si lo desea) y qué hace aceptar cuando la clase está completa.
 
-
 #### Promoción
 
 Con la función **Precios promocionales** activa, un servicio o un artículo puede llevar un **Precio promocional**, con un **Primer día** y un **Último día**, ambos opcionales: vacío, no hay límite por ese lado. Mientras la fecha de su negocio esté entre ambos, la caja cobra el precio promocional, una línea de presupuesto o de factura elegida del catálogo lo toma, y una etiqueta de precio lo muestra con el precio normal encima, tachado. Un descuento en la caja se aplica sobre el precio promocional. El precio promocional es mayor que cero y menor que el precio normal, y el último día es el mismo que el primero o posterior; se rechaza un precio normal rebajado por debajo. Un tique o una factura conserva el precio cobrado: una corrección reembolsa ese precio, haya terminado o no la promoción. Vacíe el precio promocional para terminar una promoción.
-
 
 ### Accesorios
 
@@ -7951,10 +7099,7 @@ Con la función **Precios promocionales** activa, un servicio o un artículo pue
 
 Alquila equipamiento junto con un puesto, como un monitor o una silla, y cobra un suplemento por cada media jornada.
 
-
 ![](assets/help/images/user-money-accessories-edit.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7971,17 +7116,13 @@ Alquila equipamiento junto con un puesto, como un monitor o una silla, y cobra u
 
 **Véase también:** [Un servicio](help:user.money.services.overview)
 
-
 ### Medios de pago e instrucciones
 
 **Público:** Propietario · Administrador/a de facturación
 
 Quiere que los miembros sepan cómo pagarle por transferencia o con una cartera digital, sin tener que enviarles los datos cada vez.
 
-
 ![](assets/help/images/user-money-payments-methods.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -7999,17 +7140,13 @@ Quiere que los miembros sepan cómo pagarle por transferencia o con una cartera 
 
 **Véase también:** [Credenciales del proveedor](help:user.money.payments.credentials)
 
-
 ### El proveedor de pago
 
 **Público:** Propietario
 
 Quiere que los miembros paguen en línea una factura pendiente, en su propia cuenta de proveedor.
 
-
 ![](assets/help/images/user-money-payments-provider.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8028,7 +7165,6 @@ Quiere que los miembros paguen en línea una factura pendiente, en su propia cue
 
 **Véase también:** [Medios de pago](help:user.money.payments.methods)
 
-
 #### Credenciales del proveedor
 
 Las claves proceden del propio panel del proveedor: **Client ID**, **Secreto**, **Entorno**, **ID de webhook** y **URL de retorno** para PayPal; **Clave secreta**, **Secreto de firma del webhook** y **URL de retorno** para Stripe; **Clave API** y **URL de retorno** para Mollie y Wero. Mantenga separadas las claves de prueba y las reales: todas las claves que introduzca deben pertenecer al mismo modo.
@@ -8039,17 +7175,13 @@ Una instalación que solo ensaya los pagos puede definir `DESKILO_ALLOW_TEST_PAY
 
 Los secretos se guardan en el servidor y no vuelven a mostrarse. Uno ya guardado dice **Definido — déjelo en blanco para conservarlo**; escriba un valor nuevo para sustituirlo.
 
-
 ### Gastos programados
 
 **Público:** Miembro · Administrador/a · Propietario
 
 Paga algo que se repite, como internet o la electricidad. Lo describe una sola vez y la aplicación le presenta cada vencimiento.
 
-
 ![](assets/help/images/user-money-expenses-schedule.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8068,46 +7200,35 @@ Paga algo que se repite, como internet o la electricidad. Lo describe una sola v
 
 **Véase también:** [Reglas de validación](help:user.validation.overview)
 
-
 #### Qué
-
 
 ![](assets/help/images/user-money-expenses-what.es.b8fa17aa9.jpg)
 
-
-
 El nombre que lleva cada vencimiento, por ejemplo Internet. Escríbalo como quiera leerlo más adelante. **Importe** es lo que cuesta un vencimiento, y **Descripción** es un texto opcional para quien valida.
-
 
 #### Importe
 
 Lo que cuesta un vencimiento, en la moneda de su espacio. Un importe distinto en el momento de la confirmación necesita una explicación y se valida de nuevo.
 
-
 #### Descripción
 
 Texto opcional para los validadores, como un número de contrato o una referencia del proveedor.
-
 
 #### Primer vencimiento
 
 La fecha en que vence el primero. Todas las fechas posteriores se cuentan desde aquí.
 
-
 #### Cada
 
 El intervalo, un número y una unidad: días, semanas, meses o años. Cada 1 mes se lee «mensual».
-
 
 #### Número de veces
 
 El campo **Repeticiones (vacío = hasta la fecha de fin)**: cuántos vencimientos generar.
 
-
 #### Hasta
 
 **Hasta (opcional)** es la fecha después de la cual ya no se genera nada. Con un número y una fecha a la vez, la serie se detiene en lo que llegue primero. Sin ninguno de los dos, continúa hasta que usted la termine.
-
 
 ## Impuestos, facturación y contabilidad
 
@@ -8124,7 +7245,6 @@ En este capítulo:
 - Emitir y cerrar un mes: la pantalla de Facturación, facturar el mes, una factura y un cliente, los pagos y las notas de crédito, el asistente de cierre mensual, la reagrupación, los gastos compartidos
 - Recordatorios de pago
 - El registro de facturas, las exportaciones contables y el análisis de negocio
-
 
 ### Lo que emite la aplicación y lo que queda en manos de su gestor
 
@@ -8151,7 +7271,6 @@ Quiere saber, antes de confiar en ella, qué facturas emite DesKilo por sí mism
 
 **Véase también:** [Emitir una factura](help:user.invoicing.new-invoice) · [La plataforma de facturación electrónica](help:user.money.einvoice.overview) · [Exportaciones contables](help:user.invoicing.accounting-export) · [Régimen de IVA](help:user.money.vat.regime)
 
-
 ### Su identidad legal
 
 **Público:** Propietario
@@ -8174,17 +7293,13 @@ Quiere que sus facturas le nombren correctamente: quién es, cómo está registr
 
 **Véase también:** [Régimen de IVA](help:user.money.vat.regime) · [Tipo de organización](help:user.money.legal.seller-kind) · [Facturación electrónica](help:user.money.einvoice.overview)
 
-
 ### Tipo de organización
 
 **Público:** Propietario
 
 Usted dirige una empresa o una asociación sin ánimo de lucro, y sus facturas deben reflejarlo.
 
-
 ![](assets/help/images/user-money-legal-seller-kind--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8199,17 +7314,13 @@ Usted dirige una empresa o una asociación sin ánimo de lucro, y sus facturas d
 
 **Véase también:** [Condición del cliente](help:user.money.legal.customer-capacity) · [Régimen de IVA](help:user.money.vat.regime)
 
-
 ### Condición del cliente por defecto
 
 **Público:** Propietario
 
 A las empresas clientes y a los particulares no se les deben las mismas cláusulas de pago. Usted define el valor por defecto del espacio.
 
-
 ![](assets/help/images/user-money-legal-customer-capacity--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8225,17 +7336,13 @@ A las empresas clientes y a los particulares no se les deben las mismas cláusul
 
 **Véase también:** [Penalización por demora](help:user.money.legal.late-penalty) · [Indemnización de cobro](help:user.money.legal.recovery)
 
-
 ### Forma jurídica y capital
 
 **Público:** Propietario
 
 Sus facturas indican la forma jurídica de su empresa y, si procede, su capital social.
 
-
 ![](assets/help/images/user-money-legal-legal-form--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8253,17 +7360,13 @@ Sus facturas indican la forma jurídica de su empresa y, si procede, su capital 
 
 **Véase también:** [Registro mercantil](help:user.money.legal.registration)
 
-
 ### Registro mercantil
 
 **Público:** Propietario
 
 Indica dónde está registrada su organización.
 
-
 ![](assets/help/images/user-money-legal-registration--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8277,17 +7380,13 @@ Indica dónde está registrada su organización.
 
 **Véase también:** [Forma jurídica y capital](help:user.money.legal.legal-form)
 
-
 ### Condiciones de pago
 
 **Público:** Propietario
 
 Indica cuándo vencen las facturas.
 
-
 ![](assets/help/images/user-money-legal-payment-terms--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8303,17 +7402,13 @@ Indica cuándo vencen las facturas.
 
 **Véase también:** [Reglas de recordatorio](help:user.money.reminders.rules)
 
-
 ### Penalización por demora
 
 **Público:** Propietario
 
 Indica la penalización por pago tardío.
 
-
 ![](assets/help/images/user-money-legal-late-penalty--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8328,17 +7423,13 @@ Indica la penalización por pago tardío.
 
 **Véase también:** [Condición del cliente por defecto](help:user.money.legal.customer-capacity)
 
-
 ### Indemnización de cobro
 
 **Público:** Propietario
 
 Indica la indemnización fija por costes de cobro.
 
-
 ![](assets/help/images/user-money-legal-recovery--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8353,17 +7444,13 @@ Indica la indemnización fija por costes de cobro.
 
 **Véase también:** [Condición del cliente por defecto](help:user.money.legal.customer-capacity)
 
-
 ### Descuento por pronto pago
 
 **Público:** Propietario
 
 Indica si pagar antes da derecho a un descuento.
 
-
 ![](assets/help/images/user-money-legal-escompte--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8377,17 +7464,13 @@ Indica si pagar antes da derecho a un descuento.
 
 **Véase también:** [Condiciones de pago](help:user.money.legal.payment-terms)
 
-
 ### Seguro profesional
 
 **Público:** Propietario
 
 Si su actividad le obliga a indicar su seguro profesional, se imprime en sus facturas.
 
-
 ![](assets/help/images/user-money-legal-insurance--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8402,17 +7485,13 @@ Si su actividad le obliga a indicar su seguro profesional, se imprime en sus fac
 
 **Véase también:** [Menciones particulares](help:user.money.legal.special-mentions)
 
-
 ### Menciones particulares
 
 **Público:** Propietario
 
 Una línea propia que debe aparecer en todas las facturas.
 
-
 ![](assets/help/images/user-money-legal-special-mentions--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8427,17 +7506,13 @@ Una línea propia que debe aparecer en todas las facturas.
 
 **Véase también:** [La plantilla PDF de factura](help:user.money.reports.invoice-template)
 
-
 ### Régimen de IVA
 
 **Público:** Propietario
 
 Declara cuál es la situación de su organización respecto al IVA. La elección decide qué número necesitan sus documentos.
 
-
 ![](assets/help/images/user-money-vat-regime--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8454,17 +7529,13 @@ Declara cuál es la situación de su organización respecto al IVA. La elección
 
 **Véase también:** [Número de IVA](help:user.money.vat.number) · [Número de registro](help:user.money.legal.legal-id)
 
-
 ### Inversión del sujeto pasivo para empresas de la UE
 
 **Público:** Propietario
 
 Cuando cobra IVA y factura a una empresa de otro país de la UE, el impuesto puede correr a cargo del cliente.
 
-
 ![](assets/help/images/user-money-vat-reverse-charge--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8479,7 +7550,6 @@ Cuando cobra IVA y factura a una empresa de otro país de la UE, el impuesto pue
 - La opción solo aparece con el régimen de sujeto a IVA.
 
 **Véase también:** [Tratamiento del IVA de un miembro](help:user.members.vat-treatment)
-
 
 ### Comprobación del número de IVA (VIES)
 
@@ -8502,7 +7572,6 @@ Antes de aplicar la inversión del sujeto pasivo a un servicio general para una 
 
 **Véase también:** [Inversión del sujeto pasivo para empresas de la UE](help:user.money.vat.reverse-charge) · [Lugar de prestación de un servicio](help:user.money.services.supply)
 
-
 ### Declaración recapitulativa (modelo 349)
 
 **Público:** Propietario
@@ -8524,17 +7593,13 @@ Cada mes en que aplica la inversión del sujeto pasivo a servicios para empresas
 
 **Véase también:** [Comprobación del número de IVA (VIES)](help:user.money.vat.vies) · [Inversión del sujeto pasivo para empresas de la UE](help:user.money.vat.reverse-charge)
 
-
 ### Cuándo se devenga el IVA
 
 **Público:** Propietario
 
 El IVA de cada factura se devenga el día que fija la ley de su país: con el cobro, al prestarse el servicio o con la factura. Usted conserva esa regla o elige la opción que su país permite.
 
-
 ![](assets/help/images/user-money-vat-due--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8552,17 +7617,13 @@ El IVA de cada factura se devenga el día que fija la ley de su país: con el co
 
 **Véase también:** [Preparar la declaración del IVA](help:user.money.vat.declaration)
 
-
 ### Cuenta de IVA
 
 **Público:** Propietario
 
 Su gestor quiere que el IVA repercutido se contabilice en una cuenta concreta.
 
-
 ![](assets/help/images/user-money-vat-account--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8576,17 +7637,13 @@ Su gestor quiere que el IVA repercutido se contabilice en una cuenta concreta.
 
 **Véase también:** [Exportaciones contables](help:user.invoicing.accounting-export)
 
-
 ### Número de IVA
 
 **Público:** Propietario
 
 Su número de identificación de IVA aparece en sus facturas y facturas electrónicas.
 
-
 ![](assets/help/images/user-money-vat-number--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8601,17 +7658,13 @@ Su número de identificación de IVA aparece en sus facturas y facturas electró
 
 **Véase también:** [Número de registro](help:user.money.legal.legal-id)
 
-
 ### Motivo por el que no se cobra IVA
 
 **Público:** Propietario
 
 Cuando no se cobra IVA, la ley suele exigir que el motivo figure impreso en la factura.
 
-
 ![](assets/help/images/user-money-vat-exemption-reason--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8627,17 +7680,13 @@ Cuando no se cobra IVA, la ley suele exigir que el motivo figure impreso en la f
 
 **Véase también:** [Régimen de IVA](help:user.money.vat.regime)
 
-
 ### Número de registro
 
 **Público:** Propietario
 
 Si está fuera del ámbito del IVA, su número de registro le identifica en las facturas electrónicas.
 
-
 ![](assets/help/images/user-money-legal-legal-id--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8652,17 +7701,13 @@ Si está fuera del ámbito del IVA, su número de registro le identifica en las 
 
 **Véase también:** [Registro mercantil](help:user.money.legal.registration)
 
-
 ### Dirección estructurada
 
 **Público:** Propietario
 
 Una factura electrónica necesita su dirección en partes separadas, no en un único bloque de texto.
 
-
 ![](assets/help/images/user-money-legal-address--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8677,17 +7722,13 @@ Una factura electrónica necesita su dirección en partes separadas, no en un ú
 
 **Véase también:** [Dirección del membrete](help:user.workspace.settings.address)
 
-
 ### Fijar los tipos
 
 **Público:** Propietario · Administrador/a de facturación
 
 Enumera los tipos de IVA que pueden usar sus facturas. Lo que pagan los miembros no cambia: los precios incluyen el IVA y el impuesto se extrae de ellos.
 
-
 ![](assets/help/images/user-money-vat-rates--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8706,17 +7747,13 @@ Enumera los tipos de IVA que pueden usar sus facturas. Lo que pagan los miembros
 
 **Véase también:** [Grupos de IVA](help:user.money.vat.groups) · [Cambio por ley](help:user.money.vat.change-by-law)
 
-
 ### Grupos de IVA
 
 **Público:** Propietario · Administrador/a de facturación
 
 Un grupo indica de qué clase es el tipo, para que la factura lo coloque en la categoría correcta.
 
-
 ![](assets/help/images/user-money-vat-groups.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8731,7 +7768,6 @@ Un grupo indica de qué clase es el tipo, para que la factura lo coloque en la c
 - Una línea fuera del IVA, como un envase retornable, no puede compartir documento con líneas gravadas; emítala por separado.
 
 **Véase también:** [Fijar los tipos](help:user.money.vat.rates)
-
 
 ### La declaración suiza: casillas 205 y 383
 
@@ -8755,17 +7791,13 @@ Su espacio está en Suiza, y quiere las prestaciones por las que optó y el impu
 
 **Véase también:** [Preparar la declaración del IVA](help:user.money.vat.declaration) · [El IVA de un gasto](help:user.money.expenses.vat)
 
-
 ### Cambiar un tipo por ley
 
 **Público:** Propietario · Administrador/a de facturación
 
 Un tipo cambia a partir de una fecha determinada. Las operaciones antiguas conservan el valor antiguo; el nuevo se aplica desde ese día.
 
-
 ![](assets/help/images/user-money-vat-change-by-law.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8781,17 +7813,13 @@ Un tipo cambia a partir de una fecha determinada. Las operaciones antiguas conse
 
 **Véase también:** [Fijar los tipos](help:user.money.vat.rates)
 
-
 ### Preparar la declaración del IVA
 
 **Público:** Propietario
 
 Quiere el IVA de un periodo calculado a partir de sus facturas y cobros, listo para presentarlo ante la administración tributaria o entregarlo a su gestor. Quien lee las finanzas abre la página, lee las declaraciones y exporta sus archivos; solo el propietario prepara y presenta una declaración.
 
-
 ![](assets/help/images/user-money-vat-declaration.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8815,7 +7843,6 @@ Quiere el IVA de un periodo calculado a partir de sus facturas y cobros, listo p
 - Es una ayuda para la presentación, no un asesoramiento fiscal. Verifíquela con su contabilidad antes de presentarla.
 
 **Véase también:** [Cuándo se devenga el IVA](help:user.money.vat.due) · [Exportaciones contables](help:user.invoicing.accounting-export)
-
 
 ### Facturas que faltan en la declaración de IVA
 
@@ -8844,17 +7871,13 @@ Quiere que cada factura de proveedor aprobada cuente en la declaración de IVA. 
 
 **Véase también:** [Preparar la declaración del IVA](help:user.money.vat.declaration) · [Rellenar una factura de proveedor](help:user.money.purchases.bill-form)
 
-
 ### La plataforma de facturación electrónica
 
 **Público:** Propietario · Administrador/a de facturación
 
 Indica a DesKilo dónde enviar sus facturas como archivos legibles por máquina.
 
-
 ![](assets/help/images/user-money-einvoice-overview--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8872,17 +7895,13 @@ Indica a DesKilo dónde enviar sus facturas como archivos legibles por máquina.
 
 **Véase también:** [Enviar una factura electrónica](help:user.money.einvoice.send) · [Recibir las facturas electrónicas de sus proveedores](help:user.money.einvoice.receive) · [Identidad legal](help:user.money.legal.identity)
 
-
 ### URL de subida
 
 **Público:** Propietario · Administrador/a de facturación
 
 La dirección en la que su plataforma recibe las facturas.
 
-
 ![](assets/help/images/user-money-einvoice-endpoint--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8896,17 +7915,13 @@ La dirección en la que su plataforma recibe las facturas.
 
 **Véase también:** [Token o credencial](help:user.money.einvoice.token)
 
-
 ### Token o credencial
 
 **Público:** Propietario · Administrador/a de facturación
 
 El secreto que demuestra a la plataforma que la subida es suya.
 
-
 ![](assets/help/images/user-money-einvoice-token--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8921,17 +7936,13 @@ El secreto que demuestra a la plataforma que la subida es suya.
 
 **Véase también:** [Cabecera de autenticación](help:user.money.einvoice.auth-header)
 
-
 ### Cabecera de autenticación
 
 **Público:** Propietario · Administrador/a de facturación
 
 El nombre de la cabecera que lleva el token.
 
-
 ![](assets/help/images/user-money-einvoice-auth-header--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8945,17 +7956,13 @@ El nombre de la cabecera que lleva el token.
 
 **Véase también:** [Nombre del campo de archivo](help:user.money.einvoice.file-field)
 
-
 ### Nombre del campo de archivo
 
 **Público:** Propietario · Administrador/a de facturación
 
 El nombre del campo del formulario que lleva el archivo de la factura.
 
-
 ![](assets/help/images/user-money-einvoice-file-field--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8969,17 +7976,13 @@ El nombre del campo del formulario que lleva el archivo de la factura.
 
 **Véase también:** [URL de subida](help:user.money.einvoice.endpoint)
 
-
 ### Servicio de entrega al cliente
 
 **Público:** Propietario · Administrador/a de facturación
 
 Es posible que su cliente reciba sus facturas en otro lugar que no sea una plataforma gubernamental: su propio punto de acceso Peppol, un portal o un servicio de subida acordado.
 
-
 ![](assets/help/images/user-money-einvoice-customer-delivery--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -8993,17 +7996,13 @@ Es posible que su cliente reciba sus facturas en otro lugar que no sea una plata
 
 **Véase también:** [Enviar una factura electrónica](help:user.money.einvoice.send)
 
-
 ### Endpoint y token UAT
 
 **Público:** Propietario · Administrador/a de facturación
 
 Quiere hacer un ensayo antes de enviar facturas reales.
 
-
 ![](assets/help/images/user-money-einvoice-uat--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -9018,17 +8017,13 @@ Quiere hacer un ensayo antes de enviar facturas reales.
 
 **Véase también:** [Endpoint y token Dev](help:user.money.einvoice.dev)
 
-
 ### Endpoint y token Dev
 
 **Público:** Propietario · Administrador/a de facturación
 
 Un segundo endpoint de prueba, para desarrollo.
 
-
 ![](assets/help/images/user-money-einvoice-dev--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -9041,7 +8036,6 @@ Un segundo endpoint de prueba, para desarrollo.
 - Las mismas reglas que para UAT. El envío real va siempre al endpoint de producción.
 
 **Véase también:** [Endpoint y token UAT](help:user.money.einvoice.uat)
-
 
 ### Enviar una factura electrónica
 
@@ -9063,7 +8057,6 @@ Quiere entregar una factura emitida en su forma legible por máquina.
 - Si se pierde la respuesta de la plataforma cuando el documento pudo haberse enviado, la factura muestra **resultado desconocido** y ya no se ofrece **Enviar**. Compruebe el registro de la plataforma, pulse **Registrar lo ocurrido** e indique lo que encontró, por qué está seguro y qué comprobó. Quien pueda emitir facturas puede hacerlo una vez; no se envía nada con ello.
 
 **Véase también:** [La plataforma de facturación electrónica](help:user.money.einvoice.overview) · [La pantalla de Facturación](help:user.invoicing.hub)
-
 
 ### Recibir las facturas electrónicas de sus proveedores
 
@@ -9087,7 +8080,6 @@ Conecta su plataforma francesa una sola vez. A partir de ahí, las facturas elec
 
 **Véase también:** [Facturas electrónicas recibidas](help:user.money.einvoice.received) · [La plataforma de facturación electrónica](help:user.money.einvoice.overview)
 
-
 ### Facturas electrónicas recibidas
 
 **Público:** Propietario · Administrador/a de facturación
@@ -9110,17 +8102,13 @@ Encuentra las facturas electrónicas de sus proveedores en un solo lugar y decid
 
 **Véase también:** [Recibir las facturas electrónicas de sus proveedores](help:user.money.einvoice.receive) · [La plataforma de facturación electrónica](help:user.money.einvoice.overview)
 
-
 ### La plantilla PDF de factura
 
 **Público:** Propietario · Administrador/a de facturación
 
 Quiere que sus facturas se parezcan a usted: logotipo, maquetación, redacción.
 
-
 ![](assets/help/images/user-money-reports-invoice-template.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -9136,17 +8124,13 @@ Quiere que sus facturas se parezcan a usted: logotipo, maquetación, redacción.
 
 **Véase también:** [El editor de informes](help:user.money.reports.editor)
 
-
 ### El editor de informes
 
 **Público:** Propietario · Administrador/a de facturación
 
 Diseña un documento sobre una página, en lugar de escribir código.
 
-
 ![](assets/help/images/user-money-reports-editor.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -9165,17 +8149,13 @@ Diseña un documento sobre una página, en lugar de escribir código.
 
 **Véase también:** [Plantillas y modelos](help:user.money.reports.presets) · [Idiomas](help:user.money.reports.languages)
 
-
 ### Plantillas ya preparadas
 
 **Público:** Propietario · Administrador/a de facturación
 
 Parte de un diseño terminado y cambia lo que quiera.
 
-
 ![](assets/help/images/user-money-reports-presets.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -9191,17 +8171,13 @@ Parte de un diseño terminado y cambia lo que quiera.
 
 **Véase también:** [El editor de informes](help:user.money.reports.editor)
 
-
 ### Un diseño por idioma
 
 **Público:** Propietario · Administrador/a de facturación
 
 Sus miembros leen sus documentos en su propio idioma.
 
-
 ![](assets/help/images/user-money-reports-languages--f.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -9216,21 +8192,15 @@ Sus miembros leen sus documentos en su propio idioma.
 
 **Véase también:** [Idioma del espacio](help:user.workspace.settings.language)
 
-
 ### La pantalla de Facturación
 
 **Público:** Propietario · Administrador/a de facturación
 
 Abre la facturación y ve lo que le deben, lo que queda por hacer y las facturas de cada cliente.
 
-
 ![](assets/help/images/user-invoicing-hub--tasks.en.b37e2c0fb.jpg)
 
-
-
 *Pendiente*
-
-
 
 **Pasos**
 
@@ -9252,21 +8222,15 @@ Abre la facturación y ve lo que le deben, lo que queda por hacer y las facturas
 
 **Véase también:** [Facturar el mes](help:user.invoicing.month) · [Seguir una factura](help:user.invoicing.open)
 
-
 ### Facturar el mes
 
 **Público:** Propietario · Administrador/a de facturación
 
 El mes que acaba de terminar tiene clientes por facturar, y los factura de una vez.
 
-
 ![](assets/help/images/user-invoicing-month--review.en.b37e2c0fb.jpg)
 
-
-
 *Hay que completarlo*
-
-
 
 **Pasos**
 
@@ -9285,17 +8249,13 @@ El mes que acaba de terminar tiene clientes por facturar, y los factura de una v
 
 **Véase también:** [La pantalla de Facturación](help:user.invoicing.hub) · [Pagar una nota de crédito](help:user.invoicing.refunds)
 
-
 ### Emitir una factura
 
 **Público:** Propietario · Administrador/a de facturación
 
 Factura un mes a un miembro.
 
-
 ![](assets/help/images/user-invoicing-new-invoice.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -9313,7 +8273,6 @@ Factura un mes a un miembro.
 - Una factura emitida está firmada y es inmutable.
 
 **Véase también:** [Asistente de cierre mensual](help:user.invoicing.wizard)
-
 
 ### Llevar un proyecto de cliente
 
@@ -9347,7 +8306,6 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 **Véase también:** [Emitir una factura](help:user.invoicing.new-invoice)
 
-
 ### Planificar un proyecto
 
 **Público:** Propietario · Administrador/a de facturación
@@ -9370,21 +8328,15 @@ Usted quiere saber cuándo puede terminar un proyecto y qué tarea lo decide. La
 
 **Véase también:** [Llevar un proyecto de cliente](help:user.invoicing.projects) · [Día, semana, mes y lista en el Calendario](help:user.reserve.calendar-views)
 
-
 ### Seguir una factura
 
 **Público:** Propietario · Administrador/a de facturación
 
 Abre una factura y ve en qué punto está, lo que pasó y lo único que hay que hacer ahora.
 
-
 ![](assets/help/images/user-invoicing-open--history.en.b37e2c0fb.jpg)
 
-
-
 *Lo que pasó*
-
-
 
 **Pasos**
 
@@ -9411,21 +8363,15 @@ Abre una factura y ve en qué punto está, lo que pasó y lo único que hay que 
 
 **Véase también:** [Compartir los recordatorios](help:user.invoicing.reminders) · [Conciliar un pago recibido](help:user.invoicing.payments)
 
-
 ### Compartir los recordatorios
 
 **Público:** Propietario · Administrador/a de facturación
 
 En su espacio los recordatorios se comparten a mano, y algunos están pendientes.
 
-
 ![](assets/help/images/user-invoicing-reminders--queue.en.b37e2c0fb.jpg)
 
-
-
 *Recordatorios por compartir*
-
-
 
 **Pasos**
 
@@ -9444,28 +8390,19 @@ En su espacio los recordatorios se comparten a mano, y algunos están pendientes
 
 **Véase también:** [Reglas de recordatorio](help:user.money.reminders.rules) · [Recordatorios automáticos](help:user.money.reminders.automatic)
 
-
 ### Conciliar un pago recibido
 
 **Público:** Propietario · Administrador/a de facturación
 
 Un pago ya está en la cuenta del cliente, por ejemplo desde el extracto bancario, y usted indica qué facturas paga. Para registrar el dinero que llega para una factura, use **Pago recibido** en la factura: véase [Seguir una factura](help:user.invoicing.open).
 
-
 ![](assets/help/images/user-invoicing-payments--payment.en.b37e2c0fb.jpg)
-
-
 
 *Pagos por conciliar*
 
-
 ![](assets/help/images/user-invoicing-payments--assignment.en.b37e2c0fb.jpg)
 
-
-
 *Asignar a facturas*
-
-
 
 **Pasos**
 
@@ -9485,21 +8422,15 @@ Un pago ya está en la cuenta del cliente, por ejemplo desde el extracto bancari
 
 **Véase también:** [Seguir una factura](help:user.invoicing.open) · [La página de un cliente y su estado de cuenta](help:user.invoicing.customer)
 
-
 ### Pagar una nota de crédito
 
 **Público:** Propietario · Administrador/a de facturación
 
 La empresa debe dinero a un cliente por una nota de crédito, y usted registra que se le devolvió.
 
-
 ![](assets/help/images/user-invoicing-refunds--refund.en.b254ff59b.jpg)
 
-
-
 *La empresa debe este reembolso*
-
-
 
 **Pasos**
 
@@ -9514,28 +8445,19 @@ La empresa debe dinero a un cliente por una nota de crédito, y usted registra q
 
 **Véase también:** [Facturar el mes](help:user.invoicing.month)
 
-
 ### La página de un cliente y su estado de cuenta
 
 **Público:** Propietario · Administrador/a de facturación
 
 Quiere todo sobre un cliente: lo que debe, sus facturas y un estado de cuenta para enviarle.
 
-
 ![](assets/help/images/user-invoicing-customer--balance.en.b37e2c0fb.jpg)
-
-
 
 *Debe*
 
-
 ![](assets/help/images/user-invoicing-customer--story.en.b37e2c0fb.jpg)
 
-
-
 *Historial*
-
-
 
 **Pasos**
 
@@ -9552,17 +8474,13 @@ Quiere todo sobre un cliente: lo que debe, sus facturas y un estado de cuenta pa
 
 **Véase también:** [Conciliar un pago recibido](help:user.invoicing.payments)
 
-
 ### El asistente de cierre mensual
 
 **Público:** Propietario · Administrador/a de facturación
 
 Un único recorrido guiado para la rutina del dinero: emitir, enviar, recordar, registrar pagos, conciliar y cerrar.
 
-
 ![](assets/help/images/user-invoicing-wizard.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -9579,17 +8497,13 @@ Un único recorrido guiado para la rutina del dinero: emitir, enviar, recordar, 
 
 **Véase también:** [La pantalla de Facturación](help:user.invoicing.hub) · [Agrupar facturas](help:user.invoicing.settlement)
 
-
 ### Agrupar facturas en una
 
 **Público:** Propietario · Administrador/a de facturación
 
 Un miembro tiene varias facturas abiertas y debería pagar una sola.
 
-
 ![](assets/help/images/user-invoicing-settlement.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -9604,17 +8518,13 @@ Un miembro tiene varias facturas abiertas y debería pagar una sola.
 
 **Véase también:** [Facturas abiertas](help:user.invoicing.open)
 
-
 ### Repartir un gasto compartido
 
 **Público:** Propietario · Administrador/a de facturación
 
 Un coste compartido por la comunidad se divide entre los miembros.
 
-
 ![](assets/help/images/user-invoicing-shared-expense.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -9630,17 +8540,13 @@ Un coste compartido por la comunidad se divide entre los miembros.
 
 **Véase también:** [El asistente de cierre mensual](help:user.invoicing.wizard)
 
-
 ### Reglas de recordatorio
 
 **Público:** Propietario · Administrador/a de facturación
 
 Decide cuándo y con qué frecuencia se reclama una factura vencida.
 
-
 ![](assets/help/images/user-money-reminders-rules.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -9655,17 +8561,13 @@ Decide cuándo y con qué frecuencia se reclama una factura vencida.
 
 **Véase también:** [Recordatorios automáticos](help:user.money.reminders.automatic) · [Condiciones de pago](help:user.money.legal.payment-terms)
 
-
 ### Recordatorios automáticos
 
 **Público:** Propietario · Administrador/a de facturación
 
 Quiere que los recordatorios salgan solos.
 
-
 ![](assets/help/images/user-money-reminders-automatic.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -9683,17 +8585,13 @@ Quiere que los recordatorios salgan solos.
 
 **Véase también:** [Reglas de recordatorio](help:user.money.reminders.rules)
 
-
 ### El registro de facturas
 
 **Público:** Propietario · Administrador/a de facturación
 
 Todas las facturas en una sola lista ordenable.
 
-
 ![](assets/help/images/user-invoicing-register.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -9707,7 +8605,6 @@ Todas las facturas en una sola lista ordenable.
 - La exportación contable empieza aquí.
 
 **Véase también:** [Exportaciones contables](help:user.invoicing.accounting-export)
-
 
 ### Sus diarios contables
 
@@ -9732,17 +8629,13 @@ El programa de su gestor conoce sus diarios por sus propios códigos, y usted qu
 
 **Véase también:** [Exportaciones contables](help:user.invoicing.accounting-export)
 
-
 ### Exportaciones contables
 
 **Público:** Propietario · Administrador/a de facturación
 
 Entrega a su gestor las facturas y los pagos del año.
 
-
 ![](assets/help/images/user-invoicing-accounting-export.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -9760,7 +8653,6 @@ Entrega a su gestor las facturas y los pagos del año.
 - Los documentos del archivo del ejercicio se imprimen con su propia plantilla de factura. Si la plantilla no se puede leer, no se guarda ningún archivo, y **Reintentar** empieza de nuevo.
 
 **Véase también:** [Cuenta de IVA](help:user.money.vat.account) · [El registro de facturas](help:user.invoicing.register)
-
 
 ### ¿Cuadra el periodo?
 
@@ -9787,7 +8679,6 @@ Antes de que las cifras lleguen a su gestor, ve si un periodo cuadra: lo que los
 
 **Véase también:** [Exportaciones contables](help:user.invoicing.accounting-export) · [Transferencias](help:user.invoicing.transfers)
 
-
 ### Transferencias: el vínculo digital con su sistema contable
 
 **Público:** Propietario · Administrador/a de facturación
@@ -9807,7 +8698,6 @@ Lleva sus registros de IVA en otro sistema contable y debe mostrar cómo llegaro
 - Una lista vacía dice «No se entregó ni envió nada en este periodo.»
 
 **Véase también:** [Exportaciones contables](help:user.invoicing.accounting-export) · [Dónde se conservan los registros](help:user.invoicing.records-location)
-
 
 ### Asignar sus registros al sistema contable
 
@@ -9831,7 +8721,6 @@ Entrega documentos a Pennylane o a Business Central, y el otro sistema necesita 
 
 **Véase también:** [Transferencias: el vínculo digital con su sistema contable](help:user.invoicing.transfers)
 
-
 ### La contabilidad
 
 **Público:** Propietario · Administrador/a de facturación
@@ -9853,7 +8742,6 @@ Usted lleva las cuentas en DesKilo, o las lleva su asesor, y quiere los archivos
 - Cuando un tipo de asiento usa una cuenta, su código, tipo y asientos no cambian. Una cuenta sin tipo de asiento se puede eliminar.
 - Un cambio vale desde su día y no reescribe nada anterior.
 
-
 ### Dónde se conservan los registros
 
 **Público:** Propietario · Administrador/a de facturación · Operador/a
@@ -9873,7 +8761,6 @@ Algunos países dicen dónde guarda una empresa sus libros, y quiere saber qué 
 - Un archivo británico, irlandés, canadiense o estadounidense lleva sus tablas con un `tables/README.txt` que describe en inglés cada tabla y columna, y dice dónde se conservan los registros.
 
 **Véase también:** [Transferencias: el vínculo digital con su sistema contable](help:user.invoicing.transfers)
-
 
 ### Detener el trabajo contable nuevo
 
@@ -9896,7 +8783,6 @@ Quiere que sus conectores contables dejen de aceptar trabajo nuevo, por ejemplo 
 
 **Véase también:** [Exportaciones contables](help:user.invoicing.accounting-export)
 
-
 ### Análisis de negocio
 
 **Público:** Propietario · Administrador/a de facturación
@@ -9906,7 +8792,7 @@ Observa cómo rinde el espacio.
 **Pasos**
 
 1. Abra [Análisis de negocio](app:/bi), o **Informes** en el menú.
-2. Elija la **Duración del periodo** (**Mes**, **Trimestre**, **Año**), una comparación y, cuando se ofrezca, una agrupación.
+2. Elija la **Duración del periodo** (**Semana**, **Mes**, **Trimestre**, **Año**), una comparación y, cuando se ofrezca, una agrupación.
 3. Lea los análisis por área, como **Finanzas** (**Facturado**, **Cobrado**) y **Espacios y capacidad**.
 4. Guarde una vista en **Vistas**, o pulse **Exportar a PDF**.
 
@@ -9922,6 +8808,31 @@ Observa cómo rinde el espacio.
 
 **Véase también:** [La pantalla de Facturación](help:user.invoicing.hub)
 
+### Las clases en el análisis
+
+**Público:** Propietario · Administrador/a de facturación
+
+Quiere saber si sus clases estaban llenas, qué ingresaron y cuánto tiempo dio clase cada profesor.
+
+**Pasos**
+
+1. Abra [Análisis de negocio](app:/bi) y elija el periodo. **Semana** va de lunes a domingo.
+2. En el área de espacio y capacidad, lea **Ocupación de las clases**, **Asistencia**, **No vinieron**, **Cancelaciones tardías** y **Aún en espera al empezar**.
+3. En el área de finanzas, lea **Facturado por las clases**, **Cobrado por las clases** y **Valor de las clases**.
+4. Toque una cifra, o **Mostrar las filas de detrás**, para ver las clases, documentos, pagos o plazas que la forman. Una fila con flecha abre su clase.
+5. Elija **Profesor** en **Agrupar por** para comparar profesores.
+6. En **Ocupación de las clases**, toque **Horas impartidas por profesor** para ver las horas de cada profesor en el periodo.
+
+**Conviene saber**
+
+- **Valor de las clases** es lo que habían costado las plazas usadas. No es un segundo ingreso, y no se le resta ningún coste.
+- Un profesor que cobra un porcentaje ve lo que valía la clase.
+- Las cifras de pocos clientes no se muestran una por una.
+- Las horas van del principio al final de cada clase dada. Una clase con dos profesores cuenta entera para ambos; las citas no se cuentan. Los nombres van en orden alfabético.
+- Los importes requieren el derecho de ver las finanzas; los profesores y sus horas, el de ver datos personales.
+- Un archivo contiene las cifras del periodo con sus notas: **Exportar a PDF** para la página, y un informe guardado también como **CSV (datos)** o **Libro (XLSX)**. Las filas de detrás de una cifra y las horas por profesor se leen en la página y no están en ningún archivo. Una semana no se puede exportar.
+
+**Véase también:** [Análisis de negocio](help:user.invoicing.bi)
 
 ### Costes, vencimientos y costes compartidos en el análisis
 
@@ -9947,7 +8858,6 @@ Quiere el lado de compras del análisis: lo que el espacio gastó, todavía debe
 
 **Véase también:** [Análisis de negocio](help:user.invoicing.bi) · [El registro de equipos](help:user.money.purchases.equipment)
 
-
 ## Avanzado
 
 **Público:** Propietario · Operador/a
@@ -9963,17 +8873,13 @@ En este capítulo:
 - [Plataformas](help:user.advanced.platforms) · [Detalles de soporte](help:user.advanced.support) · [Cuando algo no funciona](help:user.advanced.troubleshooting)
 - [Las palabras de la aplicación](help:user.advanced.glossary) · [Accesibilidad y teclado](help:user.advanced.accessibility) · [Más ayuda](help:user.advanced.help)
 
-
 ### Un espacio tiene dos caras
 
 **Público:** Propietario
 
 Quiere un lugar donde probar cosas sin tocar las reservas y facturas reales. Un espacio puede venir en pareja: una cara de pruebas y una cara real, con el mismo nombre.
 
-
 ![](assets/help/images/user-advanced-environments.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -9989,7 +8895,6 @@ Quiere un lugar donde probar cosas sin tocar las reservas y facturas reales. Un 
 - Los miembros, las reservas, las facturas y los pagos nunca se copian entre las caras.
 
 **Véase también:** [Entre en una cara](help:user.advanced.enter-environment) · [Un espacio de prueba](help:user.advanced.test-space)
-
 
 ### Entre en la cara real o en la de pruebas
 
@@ -10010,7 +8915,6 @@ Quiere abrir un espacio por la cara que necesita. Su cuenta ve las dos caras de 
 - Las reservas y las facturas de la cara de pruebas son para practicar. **Yo** señala cada negocio con datos de prueba y nunca suma sus facturas a lo que usted debe.
 
 **Véase también:** [Quién puede desplegar](help:user.advanced.deploy-permissions)
-
 
 ### Para qué sirve un espacio de prueba
 
@@ -10036,7 +8940,6 @@ Está a punto de cambiar precios, reglas o el plano y quiere ver antes el efecto
 
 **Véase también:** [Un espacio tiene dos caras](help:user.advanced.environments)
 
-
 ### Quién puede desplegar y entrar en producción
 
 **Público:** Propietario · Copropietario
@@ -10056,7 +8959,6 @@ Usted decide quién puede tocar la cara real. Tres permisos de la matriz de role
 - Un rol solo entra en la cara de producción mientras tenga **Entrar en el espacio de producción**: en caso contrario se rechaza una invitación o una incorporación a producción, y la aplicación dice por qué.
 
 **Véase también:** [La matriz de roles](help:user.roles.matrix) · [Despliegue entre las caras](help:user.advanced.deploy)
-
 
 ### Despliegue entre las dos caras
 
@@ -10082,7 +8984,6 @@ Ha dejado lista la configuración en una cara y quiere que la otra la tenga.
 
 **Véase también:** [Quién puede desplegar](help:user.advanced.deploy-permissions)
 
-
 ### Situación del espacio y archivo del ejercicio
 
 **Público:** Propietario · Administrador/a · Administrador/a de facturación
@@ -10103,7 +9004,6 @@ Quiere ver de un vistazo lo que el espacio ha facturado y cobrado, y un archivo 
 
 **Véase también:** [Informe del espacio](help:user.workspace.export.workspace-report)
 
-
 ### Gestione su propio servidor
 
 **Público:** Operador/a · Propietario
@@ -10123,7 +9023,6 @@ Quiere los datos de su comunidad en un servidor que usted controle, o pertenece 
 - Un operador puede activar los asistentes para toda la instalación; véase [Aprobaciones](help:user.advanced.assistants-approve).
 
 **Véase también:** [Su propio servidor](help:user.backend.server)
-
 
 ### Cuando una instalación exige una aplicación más reciente
 
@@ -10147,7 +9046,6 @@ Una instalación puede indicar que solo se use con ella una aplicación más rec
 
 **Véase también:** [Gestione su propio servidor](help:user.advanced.own-server) · [Plataformas](help:user.advanced.platforms)
 
-
 ### Publicar una nueva versión: primero el servidor
 
 **Público:** Operador/a
@@ -10170,7 +9068,6 @@ Usted gestiona una instalación y llega una nueva versión de la aplicación. El
 - Nunca eleve la aplicación más antigua aceptada en la migración que necesita la nueva aplicación: los probadores de esa instalación quedarían bloqueados en cuanto se aplique.
 
 **Véase también:** [Gestione su propio servidor](help:user.advanced.own-server) · [Disponibilidad de las aplicaciones](help:user.advanced.app-availability)
-
 
 ### Disponibilidad de las aplicaciones
 
@@ -10196,17 +9093,13 @@ Usted gestiona la instalación y registra desde cuándo cada aplicación está d
 
 **Véase también:** [Publicar una nueva versión: primero el servidor](help:user.advanced.releases)
 
-
 ### Asistentes: qué son
 
 **Público:** Todos
 
 Un asistente de IA como Claude o ChatGPT puede consultar y reservar cosas por usted en DesKilo. Actúa como usted, solo en los espacios y para las acciones que usted apruebe.
 
-
 ![](assets/help/images/user-advanced-assistants-policy.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -10220,7 +9113,6 @@ Un asistente de IA como Claude o ChatGPT puede consultar y reservar cosas por us
 - Bajo **Asistentes conectados** ve lo que está conectado y puede **Desconectar** cada uno. **Su uso de asistentes hoy** cuenta **Solicitudes**, **Rechazadas**, **Aplicadas** y **Pendiente de validación**.
 
 **Véase también:** [Conecte un asistente](help:user.advanced.assistants-connect)
-
 
 ### Conecte un asistente
 
@@ -10246,7 +9138,6 @@ Quiere que su asistente trabaje con sus propias reservas y su cuenta.
 
 **Véase también:** [Aprobaciones](help:user.advanced.assistants-approve)
 
-
 ### Aprobaciones y confirmaciones de los asistentes
 
 **Público:** Propietario · Operador/a
@@ -10269,7 +9160,6 @@ Los asistentes se aprueban por capas, para que una persona no pueda activar uno 
 - En **Dirección del visitante**, el operador indica qué cabecera de la petición da la dirección de un visitante de la búsqueda de disponibilidad: **Detrás de Cloudflare**, **Proxy propio** o **Ninguna**. El límite por visitante solo lee esa cabecera; con **Ninguna**, solo se aplica el tope de cada negocio.
 
 **Véase también:** [Qué pueden hacer los asistentes](help:user.advanced.assistants-policy)
-
 
 ### Qué pueden hacer los asistentes en un espacio
 
@@ -10295,7 +9185,6 @@ Usted decide qué servicios ofrece un espacio a los asistentes.
 
 **Véase también:** [Un interruptor de función](help:user.features.switch)
 
-
 ### Informes de error
 
 **Público:** Operador/a
@@ -10318,7 +9207,6 @@ Usted opera la instalación y quiere ver qué falló en las apps conectadas a el
 
 **Véase también:** [Enviar informes de error](help:user.privacy.error-reports)
 
-
 ### Diagnóstico
 
 **Público:** Operador/a
@@ -10340,17 +9228,13 @@ Usted gestiona la instalación y quiere ver, en un solo lugar, qué falló en la
 
 **Véase también:** [Informes de error](help:user.advanced.error-reports)
 
-
 ### El grabador de tareas y las visitas guiadas
 
 **Público:** Todos
 
 Quiere mostrar a alguien cómo se hace una tarea, o que se lo muestren. Grabe la tarea una vez, conviértala en una guía y sígala paso a paso en la aplicación real.
 
-
 ![](assets/help/images/user-advanced-wizard.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -10367,17 +9251,13 @@ Quiere mostrar a alguien cómo se hace una tarea, o que se lo muestren. Grabe la
 
 **Véase también:** [Grabe una tarea](help:user.advanced.recorder-record) · [Siga una guía](help:user.advanced.guide-play)
 
-
 ### Grabe una tarea
 
 **Público:** Todos
 
 Quiere capturar lo que hace, para que pueda convertirse en un documento o en una guía.
 
-
 ![](assets/help/images/user-advanced-record.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -10395,7 +9275,6 @@ Quiere capturar lo que hace, para que pueda convertirse en un documento o en una
 - También se graba la página de un presupuesto, un pedido, un artículo o una factura. La grabación dice que había un presupuesto abierto, nunca cuál.
 
 **Véase también:** [Privacidad de las grabaciones](help:user.advanced.recorder-privacy)
-
 
 ### Revise, edite y exporte una grabación
 
@@ -10419,7 +9298,6 @@ Quiere comprobar lo que se capturó antes de compartirlo.
 
 **Véase también:** [Cree una guía](help:user.advanced.guide-make)
 
-
 ### Cree una guía a partir de una grabación
 
 **Público:** Todos
@@ -10442,7 +9320,6 @@ Quiere que otras personas sigan una tarea que usted grabó.
 - **Guardar la guía** la escribe en un archivo que puede entregar.
 
 **Véase también:** [Edite una guía](help:user.advanced.guide-edit)
-
 
 ### Siga una guía
 
@@ -10469,7 +9346,6 @@ Quiere que le acompañen en una tarea sobre las pantallas reales.
 
 **Véase también:** [El menú circular](help:user.advanced.guide-circle)
 
-
 ### El menú circular
 
 **Público:** Todos
@@ -10489,7 +9365,6 @@ Necesita toda la pantalla para trabajar, pero quiere tener la guía a mano. Mini
 - Abrir y resaltar le lleva a la página del paso y señala el control; el botón de página le lleva solo a la página.
 
 **Véase también:** [Siga una guía](help:user.advanced.guide-play)
-
 
 ### Edite o repare una guía
 
@@ -10516,7 +9391,6 @@ Una guía se lee mal, o un paso apunta a la página equivocada. Corríjalo en el
 
 **Véase también:** [Cree una guía](help:user.advanced.guide-make)
 
-
 ### Qué conserva una grabación
 
 **Público:** Todos
@@ -10537,7 +9411,6 @@ Quiere saber exactamente qué no deja rastro.
 - Comparta un archivo solo con las personas que deban ver lo que usted introdujo.
 
 **Véase también:** [Grabe una tarea](help:user.advanced.recorder-record)
-
 
 ### El espacio de demostración
 
@@ -10561,7 +9434,6 @@ Quiere echar un vistazo antes de comprometerse. La demo es un espacio inventado,
 
 **Véase también:** [Modo grabación](help:user.advanced.filming)
 
-
 ### Modo grabación
 
 **Público:** Propietario
@@ -10582,7 +9454,6 @@ Debe mostrar su espacio real —en un vídeo, una imagen o una charla— sin mos
 - Para una imagen que no necesita ser de este espacio, use [la demo](help:user.advanced.demo).
 
 **Véase también:** [Un interruptor de función](help:user.features.switch)
-
 
 ### DesKilo en sus dispositivos
 
@@ -10608,17 +9479,13 @@ Quiere usar DesKilo allí donde trabaja. La misma cuenta y los mismos datos le s
 
 **Véase también:** [Su credencial](help:user.profile.settings.badge)
 
-
 ### Detalles de soporte
 
 **Público:** Todos
 
 Se pone en contacto con soporte y quiere enviar lo que les ayuda, sin exponer nada privado.
 
-
 ![](assets/help/images/user-advanced-support.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -10635,7 +9502,6 @@ Se pone en contacto con soporte y quiere enviar lo que les ayuda, sin exponer na
 - Un operador puede ejecutar `doctor --support-json` para la parte del servidor.
 
 **Véase también:** [Cuando algo no funciona](help:user.advanced.troubleshooting)
-
 
 ### Cuando algo no funciona
 
@@ -10659,7 +9525,6 @@ Algo parece ir mal. Pruebe esto, por orden.
 - Una guía atascada en **Esperando el resultado…** significa que no llegó respuesta: compruebe el resultado antes de volver a intentarlo.
 
 **Véase también:** [Detalles de soporte](help:user.advanced.support)
-
 
 ### Las palabras de la aplicación
 
@@ -10692,7 +9557,6 @@ Las palabras que más se encuentra y qué significan aquí.
 
 **Véase también:** [Vocabulario](help:user.workspace.settings.wording)
 
-
 ### Accesibilidad y teclado
 
 **Público:** Todos
@@ -10713,7 +9577,6 @@ Quiere que la aplicación se adapte a su forma de trabajar.
 - En la web y en un ordenador, una ventana ancha muestra el menú junto al contenido.
 
 **Véase también:** [Tema](help:user.profile.settings.theme) · [Idioma de la aplicación](help:user.profile.settings.language)
-
 
 ### Dónde obtener más ayuda
 
@@ -10738,7 +9601,6 @@ Se ha atascado en un campo o en una pantalla.
 # Guía de puesta en marcha
 
 **DesKilo — construya su espacio, paso a paso.** Para quien va a crear un negocio con plazas reservables (un espacio de coworking, la sala de una asociación, una oficina compartida) o sin plazas (una consulta, un estudio, un salón, un profesional independiente, otra empresa de servicios), y quiere saber qué es posible, qué es necesario y en qué orden.
-
 
 ## Cómo usar esta guía
 
@@ -10782,7 +9644,6 @@ Solo *Abrir* es obligatorio para empezar. Puede detenerse tras cualquier nivel: 
 - Un bloque que empieza por **Atención** marca una decisión que luego es difícil de deshacer, y dice cuándo.
 - Esta guía nunca certifica nada legal ni fiscal: dice lo que hace la aplicación y lo que conviene confirmar con un contable.
 
-
 ## Empezar por el tipo de negocio
 
 La primera pregunta de la configuración no trata de plantas ni de tarifas: es **¿Qué tipo de negocio es?** La respuesta decide qué pasos encuentra. Un espacio de coworking, la sala de una asociación o una oficina compartida tiene plazas que reservar y pasa por todos los pasos. Una consulta, un estudio, un salón, un profesional independiente u otra empresa de servicios no tiene plazas y no encuentra los pasos que se refieren a ellas. Este capítulo muestra la pregunta, lo que un negocio sin plazas no recibe y un ejemplo desde el paso del tipo hasta la primera factura.
@@ -10791,7 +9652,6 @@ En este capítulo:
 - [¿Qué tipo de negocio es?](help:setup.kind.choose)
 - [Lo que un negocio sin plazas no recibe](help:setup.kind.without-places)
 - [Un ejemplo completo: una consulta sin plazas](help:setup.kind.example)
-
 
 ### ¿Qué tipo de negocio es?
 
@@ -10834,7 +9694,6 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El pr
 
 **Véase también:** [¿Qué tipo de negocio es? (Guía de usuario)](help:user.workspace.settings.business-kind) · [Activar o desactivar procesos enteros](help:user.features.processes)
 
-
 ### Lo que un negocio sin plazas no recibe
 
 **Público:** Propietario · Copropietario
@@ -10866,7 +9725,6 @@ Lleva una consulta, un estudio, un salón, un negocio de profesional independien
 
 **Véase también:** [Revisar su espacio](help:setup.place.check) · [Activar o desactivar procesos enteros](help:user.features.processes)
 
-
 ### Un ejemplo completo: una consulta sin plazas
 
 **Público:** Propietario · Copropietario
@@ -10891,7 +9749,6 @@ Quiere ver una configuración entera para un negocio sin plazas, desde el tipo h
 
 **Véase también:** [Dinero e impuestos](help:setup.money.overview) · [Facturar a mano o automáticamente](help:setup.money.invoicing)
 
-
 ## Antes de empezar
 
 Un poco de preparación le ahorra lo que más cuesta después: volver a escribirlo todo y las decisiones que ya no se pueden deshacer. Este capítulo muestra qué hace DesKilo, qué necesita realmente para abrir y qué conviene tener a mano.
@@ -10905,17 +9762,13 @@ En este capítulo:
 - [Decisiones difíciles de deshacer](help:setup.before.permanent)
 - [Quién hace qué](help:setup.before.who)
 
-
 ### Qué puede hacer DesKilo
 
 **Público:** Propietario · Copropietario
 
 Usted quiere ver el conjunto antes de elegir nada. DesKilo agrupa sus funciones en nueve procesos; la pantalla **Funciones** muestra una tarjeta por proceso con su estado.
 
-
 ![](assets/help/images/setup-before-processes.es.b8fa17aa9.jpg)
-
-
 
 *Los nueve procesos, en palabras sencillas*
 
@@ -10938,7 +9791,6 @@ Usted quiere ver el conjunto antes de elegir nada. DesKilo agrupa sus funciones 
 - Las funciones marcadas como alfa piden su consentimiento al activarlas. Las funciones en beta llevan una pequeña marca y no preguntan nada.
 
 **Véase también:** [Activar y desactivar funciones](help:user.features.processes)
-
 
 ### Qué es necesario y qué es opcional
 
@@ -10976,17 +9828,13 @@ Cada uno de estos pasos puede aplazarse con **Más adelante** y recuperarse desp
 
 **Véase también:** [Revisar su espacio](help:setup.place.check) · [La tarjeta Primeros pasos y los consejos](help:user.start.get-started)
 
-
 ### Un espacio de prueba o uno real
 
 **Público:** Propietario · Copropietario · Operador/a
 
 Usted quiere probar sin consecuencias y después llevar el espacio real. Un espacio puede ser de prueba, real, o un par vinculado con el mismo nombre.
 
-
 ![](assets/help/images/setup-before-environment.es.b03cfc0ae.jpg)
-
-
 
 | Opción | Elíjala cuando | Qué ocurre |
 |---|---|---|
@@ -11002,17 +9850,13 @@ Usted quiere probar sin consecuencias y después llevar el espacio real. Un espa
 
 **Véase también:** [Un espacio tiene dos caras](help:user.advanced.environments) · [Crear un espacio](help:user.start.create) · [Un espacio de prueba](help:user.advanced.test-space)
 
-
 ### Partir de una plantilla o de cero
 
 **Público:** Propietario
 
 Usted quiere una ventaja inicial sin quedar atado a las decisiones de otros. Donde se reservan plazas, la pantalla **Su plano** muestra cada plano como una imagen. **Plano vacío** va primero y es el que está elegido: consérvelo para dibujar sus propias salas, o toque un plano ya preparado como *Un pequeño espacio*. A un negocio sin plazas no se le pide ningún plano.
 
-
 ![](assets/help/images/setup-before-template.es.b03cfc0ae.jpg)
-
-
 
 *Las dos plantillas incluidas*
 
@@ -11028,7 +9872,6 @@ Usted quiere una ventaja inicial sin quedar atado a las decisiones de otros. Don
 - Aplicar una plantilla a un espacio que ya tiene tarifas sustituye sus tramos de cuota: úsela en un espacio nuevo.
 
 **Véase también:** [Crear un espacio](help:user.start.create)
-
 
 ### Qué preparar
 
@@ -11052,7 +9895,6 @@ Usted quiere tener los datos a mano para que configurar lleve minutos y no días
 - Haga primero el croquis en papel. La aplicación dibuja plantas, salas, mesas y asientos; es más rápido introducir un plano que ya ha pensado.
 
 **Véase también:** [Responder a las preguntas de configuración en la aplicación](help:setup.features.profiles)
-
 
 ### Decisiones difíciles de deshacer
 
@@ -11080,7 +9922,6 @@ Usted quiere saber en qué decisiones conviene ir despacio. La mayoría de los a
 
 **Véase también:** [Dinero](help:setup.money.permanent)
 
-
 ### Quién hace qué
 
 **Público:** Propietario · Copropietario · Administrador/a · Operador/a
@@ -11101,7 +9942,6 @@ Usted quiere saber a quién acudir para cada cosa. Pueden intervenir tres person
 
 **Véase también:** [Decida quién puede hacer qué](help:user.roles.matrix) · [Permisos de despliegue](help:user.advanced.deploy-permissions)
 
-
 ## Construir el lugar
 
 Este capítulo levanta el primer nivel, *Abrir*: dónde está el espacio, cómo es, cuándo abre y cuáles son las reglas de reserva. En unos veinte minutos el espacio ya se puede reservar. El ejemplo es *Atelier du Marché*, una asociación de Pézenas con dos plantas y una sala.
@@ -11113,17 +9953,13 @@ En este capítulo:
 - [Días de cierre y días festivos](help:setup.place.closure)
 - [Revisar su espacio](help:setup.place.check)
 
-
 ### País, moneda, zona horaria e idioma
 
 **Público:** Propietario · Administrador/a
 
 Usted quiere que el espacio sepa dónde vive. Estas cuatro elecciones determinan más cosas de las que parece.
 
-
 ![](assets/help/images/setup-place-country.es.b800f8256.jpg)
-
-
 
 *Qué determina cada elección*
 
@@ -11150,17 +9986,13 @@ Usted quiere que el espacio sepa dónde vive. Estas cuatro elecciones determinan
 
 **Véase también:** [País](help:user.workspace.settings.country) · [Moneda y zona horaria](help:user.workspace.settings.currency-timezone) · [Idioma del espacio](help:user.workspace.settings.language)
 
-
 ### El plano
 
 **Público:** Propietario · Administrador/a
 
 Usted quiere que el plano en pantalla se parezca al lugar real. Se construye en cuatro capas: plantas, después oficinas (salas), después mesas y después asientos. Un miembro reserva un asiento; el asiento es lo que cuenta la lista de preparación.
 
-
 ![](assets/help/images/setup-place-rooms.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -11178,17 +10010,13 @@ Usted quiere que el plano en pantalla se parezca al lugar real. Se construye en 
 
 **Véase también:** [Añadir, renombrar y eliminar plantas](help:user.space.editor.levels) · [Dibujar salas, mesas y asientos](help:user.space.editor.rooms) · [Permitir reservar una planta entera](help:user.space.editor.level-booking)
 
-
 ### Horarios de apertura y reglas de reserva
 
 **Público:** Propietario · Administrador/a
 
 Usted quiere que las reservas sigan el ritmo de su lugar. Una sola pantalla, **Disponibilidad**, reúne los días, la forma de una reserva, el horario de trabajo y las reglas. El servidor las aplica en todas partes: plano, hoja de reserva, códigos escaneados y quiosco.
 
-
 ![](assets/help/images/setup-place-availability--times.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -11197,10 +10025,7 @@ Usted quiere que las reservas sigan el ritmo de su lugar. Una sola pantalla, **D
 3. Fije el **Horario de trabajo**: **Inicio de la jornada**, **Límite de media jornada**, **Fin de la jornada**.
 4. En **Políticas de reserva**, decida sobre **Permitir reservas pasadas**, **Fuera del horario de apertura** y los **Límites de reserva**.
 
-
 ![](assets/help/images/setup-place-availability--rules.es.b8fa17aa9.jpg)
-
-
 
 *Puntos de partida recomendados (sugerencias, no reglas; el valor por defecto de **Fuera del horario de apertura** es **De pago**, y la plantilla de asociación no lo cambia)*
 
@@ -11219,17 +10044,13 @@ Usted quiere que las reservas sigan el ritmo de su lugar. Una sola pantalla, **D
 
 **Véase también:** [Días de apertura](help:user.workspace.availability.open-weekdays) · [Granularidad](help:user.workspace.availability.granularity) · [Horario de trabajo](help:user.workspace.availability.working-hours) · [Fuera del horario de apertura](help:user.workspace.availability.outside-hours) · [Límites de reserva](help:user.workspace.availability.limits)
 
-
 ### Días de cierre y días festivos
 
 **Público:** Propietario · Administrador/a
 
 Usted quiere que el espacio cierre los días festivos sin que nadie los reserve por error.
 
-
 ![](assets/help/images/setup-place-availability--closure.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -11245,17 +10066,13 @@ Usted quiere que el espacio cierre los días festivos sin que nadie los reserve 
 
 **Véase también:** [Días de cierre](help:user.workspace.availability.closure-days) · [Días festivos](help:user.workspace.availability.public-holidays)
 
-
 ### Revisar su espacio
 
 **Público:** Propietario · Administrador/a
 
 Usted quiere una prueba de que el espacio está listo antes de invitar a nadie. Lo dicen dos tarjetas.
 
-
 ![](assets/help/images/setup-place-get-started--card.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -11274,7 +10091,6 @@ Usted quiere una prueba de que el espacio está listo antes de invitar a nadie. 
 
 **Véase también:** [La tarjeta Primeros pasos y los consejos](help:user.start.get-started) · [Invite a personas con el ID del espacio](help:user.workspace.code) · [Roles](help:user.roles.matrix)
 
-
 ## Elija lo que ofrece su espacio
 
 Un espacio no es un producto con cien ajustes. Es un puñado de cosas que usted decide ofrecer, una a una. Este capítulo explica cómo agrupa DesKilo lo que sabe hacer, qué tiene ya un espacio nuevo, cómo dependen unas piezas de otras y en qué orden activarlas para no ofrecer nunca algo que todavía no puede atender.
@@ -11292,17 +10108,13 @@ En este capítulo:
 - [Evite funciones que se contradicen](help:setup.features.consistency)
 - [El mapa de funciones](help:setup.features.map)
 
-
 ### Funciones y procesos
 
 **Público:** Propietario · Copropietario
 
 Usted quiere saber qué está activando cuando abre **Funciones**. Todo lo que DesKilo sabe hacer más allá de lo básico es una función con su propio interruptor. Para que cien interruptores sigan siendo legibles, la pantalla los agrupa según su finalidad.
 
-
 ![](assets/help/images/setup-features-what.es.b8fa17aa9.jpg)
-
-
 
 *Cómo está organizado*
 
@@ -11332,17 +10144,13 @@ Usted quiere saber qué está activando cuando abre **Funciones**. Todo lo que D
 
 **Véase también:** [Qué puede hacer DesKilo](help:setup.before.what) · [Activar y desactivar procesos enteros](help:user.features.processes)
 
-
 ### Esencial y Plataforma: lo que tiene un espacio nuevo
 
 **Público:** Propietario · Copropietario
 
 Usted quiere saber qué encuentran los miembros el primer día, antes de que haya activado nada.
 
-
 ![](assets/help/images/setup-features-tiers.es.b8fa17aa9.jpg)
-
-
 
 Cada función pertenece a uno de dos niveles, y un espacio nuevo se crea a partir de ellos:
 
@@ -11372,7 +10180,6 @@ Todo lo demás es Plataforma y está desactivado: quiosco y credenciales, varias
 
 **Véase también:** [Un interruptor de función](help:user.features.switch)
 
-
 ### Funciones que necesitan otras funciones
 
 **Público:** Propietario · Copropietario
@@ -11397,7 +10204,6 @@ Muchas funciones cuelgan de otra. **Pagos en línea** necesita **Pestaña Finanz
 - La comprobación se hace sobre la función, no sobre un permiso: que un rol pueda hacer algo nunca basta si la función está desactivada.
 
 **Véase también:** [Un interruptor de función](help:user.features.switch) · [Activar y desactivar procesos enteros](help:user.features.processes)
-
 
 ### Desactivar no borra nada
 
@@ -11425,17 +10231,13 @@ Tres funciones lo dicen en su fila, con estas palabras: «Desactivado: no empiez
 
 **Véase también:** [Un interruptor de función](help:user.features.switch)
 
-
 ### Beta, Sin evaluar y la pregunta antes de activar
 
 **Público:** Propietario · Copropietario
 
 Usted ve una palabra pequeña bajo el nombre de una función y quiere saber qué hacer con ella.
 
-
 ![](assets/help/images/setup-features-maturity.es.b8fa17aa9.jpg)
-
-
 
 Cada fila de **Interruptores** lleva una insignia de madurez, que indica hasta qué punto se ha revisado la función frente a pruebas:
 
@@ -11465,7 +10267,6 @@ En el momento de escribir esto, la mayoría de las funciones figuran como **Sin 
 
 **Véase también:** [Un interruptor de función](help:user.features.switch)
 
-
 ### Tres puntos de partida
 
 **Público:** Propietario · Copropietario
@@ -11475,7 +10276,6 @@ Elija lo que hace su empresa con las preguntas agrupadas sobre reservas, dinero 
 Usted no quiere decidir cien cosas. Aquí tiene tres puntos de partida realistas; cada uno enumera exactamente lo que está activado. Elija el más cercano y ajuste después.
 
 El primero no necesita plantilla. El segundo es la plantilla lista para usar de la aplicación. El tercero se construye con las propias funciones. Se nombran por lo que ofrecen, no por un tamaño.
-
 
 ### Complementos junto a los niveles
 
@@ -11526,7 +10326,6 @@ Un nivel es un paso dentro de un proceso; un complemento es una capacidad que ac
 - **El asistente.** Un asistente conectado también puede activar o desactivar un complemento, por su nombre; como con los niveles, usted confirma antes el cambio en la aplicación.
 - **Archivos.** Un archivo de espacio de trabajo importado indica el estado de cada complemento; un complemento desconocido para esta aplicación se conserva tal cual.
 
-
 ### Unos pocos lugares compartidos
 
 **Público:** Propietario
@@ -11540,7 +10339,6 @@ La plantilla no fija ninguna función, de modo que el espacio tiene exactamente 
 - Nada necesita configuración fuera del plano y de los horarios de apertura. Véase [Su lugar](help:setup.place.overview).
 
 > **Consejo** Si nunca cobra nada, puede dejar activadas las funciones de dinero sin problema: los miembros simplemente no verán nada que pagar.
-
 
 ### Una asociación con una sala
 
@@ -11557,7 +10355,6 @@ Son 45 − 4 + 4 = 45 funciones activadas. La plantilla no trae identidad alguna
 
 - Bonos es Beta y la plantilla lo activa sin la pregunta; es una decisión de la plantilla, y usted puede desactivarlo.
 - La plantilla deja **Facturas** activada, del conjunto Esencial. Una asociación que no factura puede dejarla así.
-
 
 ### Un coworking que factura
 
@@ -11594,7 +10391,6 @@ Después añada solo lo que le corresponda:
 
 **Véase también:** [Dinero y facturación](help:setup.money.overview) · [Partir de una plantilla o de cero](help:setup.before.template)
 
-
 ### Vender o almacenar mercancías
 
 **Público:** Propietario
@@ -11619,17 +10415,13 @@ Después reciba una entrega, mueva mercancías a una estantería y saque una: la
 
 **Véase también:** [El orden para activar las funciones](help:setup.features.order) · [Funciones que necesitan otras](help:setup.features.dependencies)
 
-
 ### El orden para activar las cosas
 
 **Público:** Propietario · Copropietario
 
 Usted quiere evitar el día en que todo está activado y nada funciona. Vaya proceso a proceso y mire cada uno desde el lado de un miembro antes de pasar al siguiente.
 
-
 ![](assets/help/images/setup-features-order.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -11660,17 +10452,13 @@ Usted quiere evitar el día en que todo está activado y nada funciona. Vaya pro
 
 **Véase también:** [Activar y desactivar procesos enteros](help:user.features.processes)
 
-
 ### Active una función con seguridad
 
 **Público:** Propietario · Copropietario
 
 Usted está a punto de cambiar una función y quiere ver el efecto antes de que exista.
 
-
 ![](assets/help/images/setup-features-safely.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -11694,7 +10482,6 @@ Otras cosas que una función puede esperar no están en esta pantalla. Una funci
 - Solo un propietario o un copropietario puede escribir las funciones. El servidor lo vuelve a comprobar en el momento de escribir.
 
 **Véase también:** [Activar y desactivar procesos enteros](help:user.features.processes) · [Un interruptor de función](help:user.features.switch)
-
 
 ### Evite funciones que se contradicen
 
@@ -11727,7 +10514,6 @@ La aplicación tiene salvaguardas para algunas contradicciones y ninguna para ot
 - La comprobación «Antes de que alguien pueda reservar aquí» solo habla de los ámbitos obligatorios: la zona horaria, la moneda, un día de apertura, al menos un asiento, miembros que tengan **Reservar y usar las reservas** y suficientes validadores. Con **Facturas** activada, la identidad legal también es obligatoria, pero antes de facturar: la tarjeta del espacio dice «Antes de facturar» y la de Reservar nunca la nombra.
 
 **Véase también:** [Identidad legal y facturación](help:setup.money.identity) · [Ensayo en seco](help:setup.money.dry-run)
-
 
 ### El mapa de funciones
 
@@ -11869,7 +10655,6 @@ Usted quiere un lugar que diga, para las funciones principales, qué obtienen lo
 
 **Véase también:** [Quién hace qué](help:setup.before.who) · [Activar y desactivar funciones](help:user.features.processes)
 
-
 ## Personas, roles y decisiones
 
 Un espacio son sus personas. Antes de invitar a la primera, decida tres cosas: quién puede hacer qué, cómo entra alguien y qué actos necesitan que una segunda persona diga que sí. Se fijan rápido, pero son incómodas de reparar cuando cuarenta personas ya cuentan con ellas.
@@ -11888,17 +10673,13 @@ En este capítulo:
 
 El ejemplo que seguimos es *Atelier du Marché*. Imagine que lo dirige una asociación: Ada es la presidenta, Chiara la secretaria y Bruno el tesorero. Cada paso de abajo se muestra en ese espacio.
 
-
 ### Quién hace qué en una organización real
 
 **Público:** Propietario · Copropietario
 
 Usted quiere trasladar a las personas de su organización a los roles que tiene DesKilo, de modo que nadie tenga más de lo que su trabajo exige.
 
-
 ![](assets/help/images/setup-people-members.es.b8fa17aa9.jpg)
-
-
 
 *Los cuatro roles de base*
 
@@ -11915,10 +10696,7 @@ Cada persona tiene exactamente un rol de base. Un rol que define el espacio, com
 
 Bruno lleva las cuentas, pero no debería editar el plano ni aprobar miembros nuevos. Dele el rol de base **Usuario** y añada un rol propio, por ejemplo *Contable*, con cuatro permisos: **Ver las finanzas del espacio**, **Emitir facturas y conciliar pagos**, **Exportar contabilidad y datos** y **Consultar las cifras del espacio**. Nada más. No existe ningún rol así de serie; lo crea con los pasos de abajo.
 
-
 ![](assets/help/images/setup-people-roles-space.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -11936,17 +10714,13 @@ Bruno lleva las cuentas, pero no debería editar el plano ni aprobar miembros nu
 
 **Véase también:** [La matriz de roles](help:user.roles.matrix)
 
-
 ### La matriz de roles: el mínimo privilegio
 
 **Público:** Propietario · Copropietario
 
 Usted quiere que cada rol tenga lo que necesita y nada más. Es el principio del mínimo privilegio: empiece con poco y añada cuando alguien lo pida, porque un permiso concedido pocas veces se retira de buen grado.
 
-
 ![](assets/help/images/setup-people-roles-matrix.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -11981,17 +10755,13 @@ Un administrador no tiene **Gestionar roles y permisos**, **Configurar reglas de
 
 **Véase también:** [La matriz de roles](help:user.roles.matrix) · [Quién hace qué](help:setup.before.who)
 
-
 ### Copropietarios: más de una persona que pueda actuar
 
 **Público:** Propietario · Copropietario
 
 Usted quiere que el espacio siga funcionando cuando esté enfermo, de viaje o ya no esté. Todo espacio necesita más de una persona que pueda actuar. Por defecto, solo los propietarios y los copropietarios tienen los permisos que cambian las funciones, los roles, las reglas de validación y el ID del espacio, y solo un propietario puede nombrar a otro propietario.
 
-
 ![](assets/help/images/setup-people-coowner.es.b8fa17aa9.jpg)
-
-
 
 *Los dos tipos*
 
@@ -12016,17 +10786,13 @@ Usted quiere que el espacio siga funcionando cuando esté enfermo, de viaje o ya
 
 **Véase también:** [Copropietarios](help:user.roles.co-owners) · [Copropiedad](help:user.members.co-ownership)
 
-
 ### Cómo se une la gente
 
 **Público:** Propietario · Administrador/a
 
 Usted quiere elegir cómo llega la gente a su espacio y quién la deja entrar. Existen cuatro vías, y todas terminan en el mismo sitio: una persona que pide unirse y alguien que decide.
 
-
 ![](assets/help/images/setup-people-workspace-code.es.b8fa17aa9.jpg)
-
-
 
 | Vía | Qué recibe la persona | En qué se convierte |
 |---|---|---|
@@ -12052,22 +10818,15 @@ Usted quiere elegir cómo llega la gente a su espacio y quién la deja entrar. E
 
 **Véase también:** [El ID del espacio](help:user.workspace.code) · [Unirse a un espacio](help:user.start.join) · [Miembros pendientes y en pausa](help:user.members.pending)
 
-
 ### El mensaje de invitación, idioma por idioma
 
 **Público:** Propietario · Administrador/a
 
 Usted quiere una invitación que suene a su espacio, en el idioma de quien la recibe. Cada idioma tiene su propio texto; el que usted no escriba recurre al mensaje incluido.
 
-
 ![](assets/help/images/setup-people-invite.es.b8fa17aa9.jpg)
 
-
-
-
 ![](assets/help/images/setup-people-invitation-message--message.es.b254ff59b.jpg)
-
-
 
 **Pasos**
 
@@ -12098,7 +10857,6 @@ Usted quiere una invitación que suene a su espacio, en el idioma de quien la re
 
 **Véase también:** [Mensaje de invitación](help:user.workspace.settings.invitation-message) · [Invitar a alguien por mensaje](help:user.workspace.code.invite)
 
-
 ### Perfiles gestionados
 
 **Público:** Propietario · Administrador/a
@@ -12118,17 +10876,13 @@ Usted quiere reservar, facturar y gestionar para alguien que aún no tiene cuent
 
 **Véase también:** [Añadir un perfil gestionado](help:user.members.managed)
 
-
 ### Validación: de qué se compone una regla
 
 **Público:** Propietario
 
 Usted quiere decidir, acto por acto, si una segunda persona debe estar de acuerdo. Un dominio de validación es una clase de acto con su propia regla: *un pago*, *un gasto*, *un miembro nuevo*, *la eliminación de una reserva*. En **Reglas de validación**, los dominios están en tres grupos.
 
-
 ![](assets/help/images/setup-people-validation-overview.es.b8fa17aa9.jpg)
-
-
 
 | Grupo | Dominios, en palabras sencillas | Mientras espera |
 |---|---|---|
@@ -12151,10 +10905,7 @@ Todo dominio empieza con **Hereda la predeterminada**: una validación de cualqu
 | **Solo por encima de este importe** | Por debajo, el acto se aplica de inmediato. El importe está en la moneda del espacio. Solo en los dominios de dinero. | **Validaciones encadenadas** |
 | **Los admins eliminan sin validación** / **Los propietarios eliminan sin validación** | Su propia **Eliminación de reserva** se resuelve sola y queda marcada como autovalidada. Desactivado por defecto. | |
 
-
 ![](assets/help/images/setup-people-validation-sheet.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -12169,7 +10920,6 @@ Todo dominio empieza con **Hereda la predeterminada**: una validación de cualqu
 - Una solicitud a la que nadie responde caduca a los siete días, al barrerla la próxima vez que alguien abre Eventos. Un acto que un administrador hizo por un miembro se confirma automáticamente.
 
 **Véase también:** [Reglas de validación, dominio por dominio](help:user.validation.overview) · [Quién puede validar](help:user.validation.who-may) · [Validación automática](help:user.validation.auto-validate-admin)
-
 
 ### Tres ajustes preestablecidos para copiar
 
@@ -12198,7 +10948,6 @@ En la asociación: Ada es la propietaria y Chiara administradora. Con *Aprobar u
 - Un ajuste preestablecido es un punto de partida. Suba un número solo cuando tenga suficientes personas para responder.
 
 **Véase también:** [Validaciones requeridas](help:user.validation.required-count) · [Se requiere un propietario](help:user.validation.owner-required)
-
 
 ### Evite solicitudes que esperan para siempre
 
@@ -12234,7 +10983,6 @@ Usted quiere estar seguro de que toda solicitud para la que crea una regla puede
 
 **Véase también:** [Validaciones requeridas](help:user.validation.required-count) · [Mantenga la coherencia](help:setup.consistent.overview)
 
-
 ### La primera semana de sus miembros
 
 **Público:** Propietario · Administrador/a
@@ -12264,7 +11012,6 @@ Usted quiere que sus primeros miembros lo logren sin preguntarle. Lo que les dig
 
 **Véase también:** [De la semana 0 a la semana 4](help:setup.training.overview) · [Cómo se informa a los miembros](help:setup.notify.members)
 
-
 ## Dinero e impuestos
 
 Para propietarios y administradores de facturación que van a decidir cómo se paga un espacio. Este capítulo trata de las decisiones y de su orden; los clics están en la guía de usuario, y cada sección enlaza con ellos.
@@ -12279,17 +11026,13 @@ En este capítulo:
 - Facturación manual o automática, recordatorios y el IVA a grandes rasgos
 - Las decisiones de dinero que no tienen vuelta atrás, y cómo ensayarlas sin riesgo
 
-
 ### Decida primero: si los miembros pagan y quién emite las facturas
 
 **Público:** Propietario
 
 Usted elige hasta dónde llega DesKilo en su dinero. Todo lo demás en este capítulo depende de esta elección, que es fácil de ampliar más adelante y difícil de reducir cuando ya existen facturas.
 
-
 ![](assets/help/images/setup-money-paths.es.b8fa17aa9.jpg)
-
-
 
 **Antes de empezar**
 
@@ -12321,17 +11064,13 @@ Sabe cuál de las tres vías es la suya y qué funciones necesita.
 
 **Véase también:** [La facturación de un vistazo](help:user.money.invoicing) · [Activar o desactivar procesos enteros](help:user.features.processes)
 
-
 ### Diseñar una tarifa
 
 **Público:** Propietario · Administrador/a de facturación
 
 Convierte la pregunta «¿cuánto vale un puesto?» en cifras que DesKilo aplica cada mes sin que usted intervenga.
 
-
 ![](assets/help/images/setup-money-bands--bands.es.b8fa17aa9.jpg)
-
-
 
 **Antes de empezar**
 
@@ -12359,17 +11098,13 @@ Tenga presente el modelo. Se lee de izquierda a derecha, y cada paso alimenta al
 
 **Véase también:** [Facturación](help:user.money.billing.fee-bands) · [La suscripción de un miembro](help:user.members.subscription)
 
-
 ### Un ejemplo completo
 
 **Público:** Propietario · Administrador/a de facturación
 
 Sigue a un miembro durante un mes con las cifras de *Atelier du Marché*, para que pueda comprobar las suyas de la misma manera.
 
-
 ![](assets/help/images/setup-money-packages--packages.es.b8fa17aa9.jpg)
-
-
 
 **Antes de empezar**
 
@@ -12402,7 +11137,6 @@ Puede predecir la factura de un miembro con tres datos: su porcentaje, los días
 
 **Véase también:** [Lea su extracto](help:user.money.statement) · [Lo que costó cada reserva](help:user.money.usage)
 
-
 ### Negociación de precios
 
 **Público:** Propietario · Administrador/a de facturación
@@ -12423,17 +11157,13 @@ Quiere que un miembro pague condiciones distintas de la tarifa, de forma que que
 
 **Véase también:** [Sus precios negociados](help:user.money.negotiation)
 
-
 ### Cómo le pagan los miembros
 
 **Público:** Propietario · Administrador/a de facturación
 
 Usted elige adónde va el dinero de un miembro y cuánto trabajo hace DesKilo por usted.
 
-
 ![](assets/help/images/setup-money-payment-instructions.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -12450,17 +11180,13 @@ Usted elige adónde va el dinero de un miembro y cuánto trabajo hace DesKilo po
 
 **Véase también:** [Pague lo que debe](help:user.money.payments) · [Credenciales del proveedor](help:user.money.payments.credentials)
 
-
 ### Su identidad legal y qué preguntar a su gestor
 
 **Público:** Propietario
 
 Usted indica a DesKilo quién vende, para que cada factura le nombre correctamente. Esta es la parte que conviene cerrar con un profesional.
 
-
 ![](assets/help/images/setup-money-legal--top.es.b8fa17aa9.jpg)
-
-
 
 **Antes de empezar**
 
@@ -12503,7 +11229,6 @@ La pantalla es [Identidad legal y facturación electrónica](app:/legal-identity
 
 **Véase también:** [Régimen de IVA](help:user.money.vat.regime) · [La plataforma de facturación electrónica](help:user.money.einvoice.overview) · [Tipo de organización](help:user.money.legal.seller-kind)
 
-
 ### Recibir facturas electrónicas de sus proveedores (Francia)
 
 **Público:** Propietario
@@ -12532,13 +11257,11 @@ Tenga preparado:
 
 **Véase también:** [Facturas electrónicas recibidas](help:user.money.einvoice.received) · [Recibir las facturas electrónicas de sus proveedores](help:user.money.einvoice.receive)
 
-
 ### Facturar a mano o automáticamente
 
 **Público:** Propietario · Administrador/a de facturación
 
 Usted decide si una persona pulsa los botones cada mes o si lo hace DesKilo.
-
 
 **Pasos**
 
@@ -12555,17 +11278,13 @@ Usted decide si una persona pulsa los botones cada mes o si lo hace DesKilo.
 
 **Véase también:** [La pantalla de Facturación](help:user.invoicing.hub) · [Seguir una factura](help:user.invoicing.open)
 
-
 ### Recordatorios de pago
 
 **Público:** Propietario · Administrador/a de facturación
 
 Usted decide cuándo se considera tarde y quién se encarga de reclamar.
 
-
 ![](assets/help/images/setup-money-reminders.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -12583,17 +11302,13 @@ Usted decide cuándo se considera tarde y quién se encarga de reclamar.
 
 **Véase también:** [Condiciones de pago](help:user.money.legal.payment-terms)
 
-
 ### El IVA a grandes rasgos
 
 **Público:** Propietario · Administrador/a de facturación
 
 Quiere saber qué le pedirá el IVA antes de activarlo.
 
-
 ![](assets/help/images/setup-money-vat--rates.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -12613,7 +11328,6 @@ Quiere saber qué le pedirá el IVA antes de activarlo.
 - En el tipo de IVA, un tipo del 0 % indica si es **Tipo cero**, **Exento** o **No sujeto al IVA**; un tipo exento o no sujeto elige su **Motivo de exención** de una lista; cada servicio elige uno de los tipos, y dos tipos nunca llevan el mismo nombre.
 
 **Véase también:** [Régimen de IVA](help:user.money.vat.regime) · [Cuándo se devenga el IVA](help:user.money.vat.due)
-
 
 ### Una segunda persona en la caja
 
@@ -12637,17 +11351,13 @@ Usted decide cuándo el dinero sale de la caja, o falta en ella, solo con un seg
 - Si solo una persona tiene el permiso, continúa a solas, y cada caso consta en el registro de actividad y en la pista de auditoría.
 - Así se ve en la caja: [Diferencia de recuento](help:user.money.till-drawer.difference)
 
-
 ### Lo que no tiene vuelta atrás
 
 **Público:** Propietario
 
 Quiere saber, antes de la primera factura, qué no podrá cambiar después.
 
-
 ![](assets/help/images/setup-money-numbering.es.b8fa17aa9.jpg)
-
-
 
 > **Atención** Desde la primera factura emitida, lo que sigue es permanente. Decídalo antes con su gestor.
 
@@ -12673,7 +11383,6 @@ Quiere saber, antes de la primera factura, qué no podrá cambiar después.
 - La referencia de pago de una factura se forma con las letras y cifras de su número, 21 como máximo, y se fija al emitirla: se imprime en la factura, el miembro la ve en Mis finanzas y la lee la conciliación bancaria. Cuando el prefijo y el sufijo no le dejan sitio, la serie de facturas lo dice bajo su vista previa.
 
 **Véase también:** [El registro de facturas](help:user.invoicing.register) · [Moneda y zona horaria](help:user.workspace.settings.currency-timezone)
-
 
 ### Un ensayo seguro en un espacio de prueba
 
@@ -12702,7 +11411,6 @@ Un primer mes que ya ha visto y una lista de preguntas resueltas antes de que cu
 
 **Véase también:** [Los dos entornos](help:user.advanced.environments) · [Exportaciones contables](help:user.invoicing.accounting-export)
 
-
 ## Avisar a las personas
 
 Para propietarios que quieren que los miembros y los administradores se enteren de lo que importa, y solo de eso. Este capítulo describe lo que DesKilo envía realmente, quién lo recibe, qué configura usted y qué debe dejar al operador de la instalación.
@@ -12714,17 +11422,13 @@ En este capítulo:
 - Un plan de pruebas con dos cuentas
 - Cómo evitar tanto el exceso de avisos como el silencio
 
-
 ### Los canales, en palabras sencillas
 
 **Público:** Propietario · Administrador/a
 
 Quiere tener una idea clara de las vías por las que DesKilo puede llegar a una persona, antes de prometer nada a sus miembros.
 
-
 ![](assets/help/images/setup-notify-features.es.b8fa17aa9.jpg)
-
-
 
 **Antes de empezar**
 
@@ -12747,17 +11451,13 @@ Hay seis vías, y no son iguales. La mayor parte del trabajo se hace dentro de l
 
 **Véase también:** [Notificaciones](help:user.collaborate.notifications) · [Eventos y confirmaciones](help:user.collaborate.events)
 
-
 ### A quién se avisa de qué
 
 **Público:** Propietario · Administrador/a
 
 Quiere saber, evento por evento, quién se entera y cómo.
 
-
 ![](assets/help/images/setup-notify-events.es.b8fa17aa9.jpg)
-
-
 
 **Antes de empezar**
 
@@ -12782,17 +11482,13 @@ Solo se envía push en las cinco líneas marcadas con «push» más abajo. Cualq
 
 **Véase también:** [Reglas de validación](help:user.validation.overview) · [Mensajes](help:user.collaborate.messages)
 
-
 ### Lo que usted configura
 
 **Público:** Propietario
 
 Usted decide qué canales existen en su espacio y a quién se le pide decidir qué.
 
-
 ![](assets/help/images/setup-notify-validation.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -12810,7 +11506,6 @@ Usted decide qué canales existen en su espacio y a quién se le pide decidir qu
 - Los roles deciden quién puede ver y responder qué; véase [La matriz de roles](help:user.roles.matrix).
 
 **Véase también:** [Quién puede validar](help:user.validation.who-may) · [Validaciones requeridas](help:user.validation.required-count)
-
 
 ### La parte del operador: hacer que funcione el push
 
@@ -12839,17 +11534,13 @@ El push no viene con la aplicación por sí solo. Si usted ejecuta su espacio en
 
 **Véase también:** [Notificaciones push en este dispositivo](help:user.privacy.push)
 
-
 ### Lo que controlan los miembros
 
 **Público:** Propietario · Administrador/a
 
 Quiere decir con honestidad a sus miembros qué pueden desactivar.
 
-
 ![](assets/help/images/setup-notify-push.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -12865,7 +11556,6 @@ Quiere decir con honestidad a sus miembros qué pueden desactivar.
 - No hay interruptores por categoría. Si un miembro necesita menos ruido, que silencie conversaciones; si no quiere ninguno, que desactive el push.
 
 **Véase también:** [Notificaciones](help:user.collaborate.notifications) · [Sus datos, sus derechos](help:user.privacy.consent)
-
 
 ### Un plan de pruebas: envíese uno de cada
 
@@ -12899,7 +11589,6 @@ Ha visto con sus propios ojos todos los canales en los que se apoyará un miembr
 
 **Véase también:** [Los canales](help:setup.notify.channels) · [Iniciar una conversación o un grupo](help:user.collaborate.messages-new)
 
-
 ### Evitar el exceso y evitar el silencio
 
 **Público:** Propietario · Administrador/a
@@ -12922,7 +11611,6 @@ Quiere que las personas se enteren de lo que las necesita, sin ahogarlas.
 
 **Véase también:** [Quién puede validar](help:user.validation.who-may) · [Validaciones requeridas](help:user.validation.required-count)
 
-
 ## Documentos e informes
 
 **Público:** Propietario · Copropietario · Administrador/a de facturación
@@ -12931,17 +11619,13 @@ Todo lo que DesKilo imprime o exporta sale de un único motor y de un único lug
 
 El ejemplo que seguimos es el espacio de demostración *Atelier du Marché*.
 
-
 ### Los documentos que produce la aplicación
 
 **Público:** Propietario · Administrador/a de facturación
 
 Quiere saber qué existe antes de diseñar nada y quién recibe cada documento.
 
-
 ![](assets/help/images/setup-reports-hub.es.b8fa17aa9.jpg)
-
-
 
 Cada documento es de un *tipo*. Cada tipo tiene su propio diseño, de modo que cambiar la factura nunca cambia el extracto.
 
@@ -12965,17 +11649,13 @@ Cada documento es de un *tipo*. Cada tipo tiene su propio diseño, de modo que c
 
 **Véase también:** [Informes](help:user.money.reports) · [La plantilla PDF de factura](help:user.money.reports.invoice-template)
 
-
 ### El diseñador, en lenguaje de propietario
 
 **Público:** Propietario · Administrador/a de facturación
 
 Quiere una carta que se parezca a la suya sin aprender un lenguaje de marcado.
 
-
 ![](assets/help/images/setup-reports-professional.es.b8fa17aa9.jpg)
-
-
 
 Un documento es una página hecha de **bandas**. La *cabecera* lleva su membrete y el destinatario. El *cuerpo* lleva las líneas. La franja de *continuación* empieza en la segunda página, y el *pie* se repite en cada página con sus condiciones de pago y sus menciones legales. Las edita en **Diseño** y las comprueba en **Vista previa**; **Marcado** muestra las mismas bandas como texto para el día en que lo necesite.
 
@@ -13002,17 +11682,13 @@ Dos datos le evitan sorpresas. La norma de la carta imprime el destinatario en l
 
 **Véase también:** [El editor de informes](help:user.money.reports.editor) · [Plantillas listas para usar](help:user.money.reports.presets) · [Un diseño por idioma](help:user.money.reports.languages)
 
-
 ### La secuencia que debe seguir
 
 **Público:** Propietario · Administrador/a de facturación
 
 Va a diseñar documentos y quiere hacerlo una sola vez, en el orden correcto.
 
-
 ![](assets/help/images/setup-reports-presets.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -13035,17 +11711,13 @@ Va a diseñar documentos y quiere hacerlo una sola vez, en el orden correcto.
 
 **Véase también:** [Su identidad legal](help:user.money.legal.identity) · [La plantilla PDF de factura](help:user.money.reports.invoice-template)
 
-
 ### Qué entregar a su gestor
 
 **Público:** Propietario · Administrador/a de facturación
 
 Quiere que su gestor tenga lo que necesita y sepa lo que la aplicación no afirma.
 
-
 ![](assets/help/images/setup-reports-export.es.b8fa17aa9.jpg)
-
-
 
 Empiece por el [Registro de facturas](app:/invoice-register), que enumera todas las facturas con su estado, y pulse **Exportación contable**. Cada formato indica en su hoja lo que afirma.
 
@@ -13072,17 +11744,13 @@ La lista de formatos depende de su país. FEC y DATEV piden sus números de cuen
 
 **Véase también:** [Exportaciones contables](help:user.invoicing.accounting-export) · [El registro de facturas](help:user.invoicing.register) · [Cuenta de IVA](help:user.money.vat.account)
 
-
 ### El análisis de actividad a grandes rasgos
 
 **Público:** Propietario · Administrador/a de facturación
 
 Quiere ver cómo rinde el espacio cuando ya funciona, sin una hoja de cálculo.
 
-
 ![](assets/help/images/setup-reports-documents.es.b8fa17aa9.jpg)
-
-
 
 **Análisis de actividad** muestra cifras por ámbito: facturado y cobrado, ocupación y capacidad. Usted elige un periodo (mes, trimestre o año), lo compara con otro, guarda una vista y la exporta como PDF. Solo ve los análisis que su rol puede leer.
 
@@ -13091,7 +11759,6 @@ Lo cobrado son los pagos conciliados con facturas. No es un beneficio, porque la
 Para un documento sobre todo el espacio, la pestaña **Documentos del espacio** contiene el **Informe del espacio**, **Códigos QR de espacios (PDF)**, **Exportar datos (Excel)** y **Exportar configuración (PDF)**. Use los dos últimos como copia de recuperación antes de un cambio importante.
 
 **Véase también:** [Análisis de actividad](help:user.invoicing.bi) · [Exportaciones](help:user.workspace.export.workspace-report)
-
 
 ### Ayuda de un asistente de IA
 
@@ -13128,10 +11795,7 @@ Una herramienta de chat con IA puede ahorrarle horas con las palabras que rodean
 
 La aplicación permite que un asistente como Claude o ChatGPT actúe en nombre de un miembro mediante un protocolo llamado MCP. Viene desactivada y es una función que usted activa (**Interfaz MCP**, véase [Un interruptor de función](help:user.features.switch)). Está construida por capas, de modo que ninguna persona puede abrirlo todo.
 
-
 ![](assets/help/images/setup-reports-assistants.es.b8fa17aa9.jpg)
-
-
 
 | Capa | Quién | Qué hace |
 |---|---|---|
@@ -13150,7 +11814,6 @@ El asistente de un miembro trabaja sobre los registros de ese miembro: encontrar
 - Lea los pasos en [Aprobaciones y confirmaciones para asistentes](help:user.advanced.assistants-approve).
 
 **Véase también:** [Asistentes: qué son](help:user.advanced.assistants) · [Conectar un asistente](help:user.advanced.assistants-connect)
-
 
 ### Trabajar con un desarrollador: el archivo de diseño y la herramienta de informes
 
@@ -13173,7 +11836,6 @@ Una persona técnica le ayuda y hay que editar o comprobar un diseño fuera de l
 
 **Véase también:** [El editor de informes](help:user.money.reports.editor) · [La plantilla PDF de factura](help:user.money.reports.invoice-template)
 
-
 ## Mantenerlo coherente
 
 Un espacio puede estar mal de dos maneras: por un ajuste que falta y por dos ajustes que se contradicen. DesKilo detecta algunos de los dos casos y lo dice en pantalla. Este capítulo enumera lo que detecta y dónde lo ve, explica con claridad lo que no detecta y le da una auditoría para pasar antes de abrir las puertas y una rutina breve para cada mes.
@@ -13188,17 +11850,13 @@ En este capítulo:
 
 El ejemplo que seguimos es *Atelier du Marché*. Su propietaria, Ada, pasa la auditoría una vez en un espacio de prueba y otra en el espacio real.
 
-
 ### Las protecciones que le da la aplicación
 
 **Público:** Propietario · Copropietario · Administrador/a · Administrador/a de facturación
 
 Quiere saber cuáles de sus errores señalará la aplicación y dónde lo hará, para mirar en el sitio adecuado.
 
-
 ![](assets/help/images/setup-consistent-features-attention.es.b8fa17aa9.jpg)
-
-
 
 | Protección | Qué detecta | Dónde se ve |
 |---|---|---|
@@ -13225,7 +11883,6 @@ Quiere saber cuáles de sus errores señalará la aplicación y dónde lo hará,
 - La bandeja del propietario ([Lo que le necesita](help:user.collaborate.attention)) solo muestra los ámbitos obligatorios y las funciones retenidas. Los ámbitos opcionales se quedan en la lista de preparación: léala usted mismo.
 
 **Véase también:** [Evite funciones que se contradicen](help:setup.features.consistency) · [Revise su espacio](help:setup.place.check)
-
 
 ### Los errores que las protecciones no detectan
 
@@ -13254,7 +11911,6 @@ Quiere la lista honesta de lo que sigue siendo responsabilidad suya. Son configu
 - La aplicación es más estricta de lo que parece con las facturas y más laxa de lo que parece con todo lo demás. En caso de duda, emita una factura de prueba en un espacio de prueba.
 
 **Véase también:** [Un ensayo seguro](help:setup.money.dry-run)
-
 
 ### La auditoría previa al lanzamiento
 
@@ -13319,7 +11975,6 @@ Quiere pruebas, no una sensación, antes de abrir. Treinta y una comprobaciones,
 
 **Véase también:** [De la semana 0 a la semana 4](help:setup.training.overview) · [Un ensayo seguro](help:setup.money.dry-run) · [La secuencia que debe seguir](help:setup.reports.sequence)
 
-
 ### La rutina mensual
 
 **Público:** Propietario · Administrador/a · Administrador/a de facturación
@@ -13343,17 +11998,13 @@ Quiere un hábito breve que mantenga el espacio coherente, en diez minutos a fin
 
 **Véase también:** [La auditoría previa al lanzamiento](help:setup.consistent.audit)
 
-
 ### Cuando algo parece ir mal
 
 **Público:** Propietario · Copropietario · Administrador/a
 
 Quiere saber qué probar, en qué orden y a quién preguntar.
 
-
 ![](assets/help/images/setup-consistent-recovery-export.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -13388,7 +12039,6 @@ Quiere saber qué probar, en qué orden y a quién preguntar.
 
 **Véase también:** [Detalles de soporte](help:user.advanced.support) · [Cuando algo no funciona](help:user.advanced.troubleshooting) · [Exportar los datos (Excel)](help:user.workspace.export.excel)
 
-
 ### Lo que no tiene vuelta atrás
 
 **Público:** Propietario · Copropietario · Administrador/a de facturación
@@ -13421,7 +12071,6 @@ Quiere una página que diga en qué hay que ir despacio. La lista completa, con 
 
 **Véase también:** [Antes de empezar](help:setup.before.overview)
 
-
 ## Apréndalo en cuatro semanas
 
 **Público:** Propietario · Copropietario
@@ -13429,7 +12078,6 @@ Quiere una página que diga en qué hay que ir despacio. La lista completa, con 
 No tiene que entender DesKilo antes de empezar. Tiene que entenderlo en el orden adecuado y practicar cada paso donde un error no cuesta nada. Este capítulo es un camino de cuatro semanas, de media hora al día, con una semana previa para echar un vistazo. Cada semana termina con una lista de comprobación: cuando todas las casillas estén marcadas, continúe.
 
 La regla de todo el camino: *aprenda en la demo, construya en un espacio de prueba y solo después toque el espacio real.*
-
 
 ### Semana 0: eche un vistazo a la demo
 
@@ -13477,7 +12125,6 @@ Quiere ver el producto terminado antes de tomar decisiones. El espacio de demost
 
 **Véase también:** [Primeros pasos](help:user.start.get-started) · [Las palabras de la aplicación](help:user.advanced.glossary)
 
-
 ### Semana 1: Abrir
 
 **Público:** Propietario
@@ -13508,17 +12155,13 @@ Construye el lugar y sus horarios en un espacio de prueba, para que un miembro p
 
 **Véase también:** [Horario de trabajo](help:user.workspace.availability.working-hours) · [Políticas de reserva](help:user.workspace.availability.policies)
 
-
 ### Semana 2: Funcionar
 
 **Público:** Propietario · Administrador/a
 
 Decide quién puede hacer qué, qué paga cada miembro y a quién se avisa de qué. Lo hace con una segunda persona, porque las reglas solo se muestran cuando alguien más se topa con ellas.
 
-
 ![](assets/help/images/setup-training-roles.es.b8fa17aa9.jpg)
-
-
 
 **Pasos**
 
@@ -13541,7 +12184,6 @@ Decide quién puede hacer qué, qué paga cada miembro y a quién se avisa de qu
 - [ ] Sabe a quién se avisa de qué.
 
 **Véase también:** [Reglas de validación](help:user.validation.overview) · [Roles y permisos](help:user.roles.matrix)
-
 
 ### Semana 3: Crecer
 
@@ -13573,7 +12215,6 @@ Hace la primera factura, en dos idiomas, en el espacio de prueba, con su gestor 
 
 **Véase también:** [Documentos e informes](help:setup.reports.overview) · [El registro de facturas](help:user.invoicing.register)
 
-
 ### Semana 4: salir en vivo
 
 **Público:** Propietario · Copropietario
@@ -13602,7 +12243,6 @@ Pasa del ensayo al espacio real, y no lo hace solo: invita a cinco personas a qu
 - [ ] Programó su primer cierre mensual.
 
 **Véase también:** [Un espacio tiene dos lados](help:user.advanced.environments)
-
 
 ### Veinte palabras de la configuración
 
@@ -13635,7 +12275,6 @@ Las decisiones con las que se encontrará tienen nombre. Esto es lo que signific
 
 **Véase también:** [Las palabras de la aplicación](help:user.advanced.glossary)
 
-
 ### Dónde pedir ayuda
 
 **Público:** Todos
@@ -13655,7 +12294,6 @@ Se ha atascado en un campo o en una decisión.
 - Contacte con el soporte con el archivo de **Detalles de soporte**. No contiene ninguna identidad ni ningún registro del negocio.
 
 **Véase también:** [Dónde obtener más ayuda](help:user.advanced.help)
-
 
 ### La hoja de referencia
 

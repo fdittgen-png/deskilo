@@ -5576,7 +5576,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biDepreciationTitle => 'Book depreciation (recorded)';
 
   @override
+  String get biDimensionHour => 'Hour of the day';
+
+  @override
   String get biDimensionLevel => 'Level';
+
+  @override
+  String get biDimensionTeacher => 'Teacher';
+
+  @override
+  String get biDimensionWeekday => 'Day of the week';
 
   @override
   String get biEditorAddPage => 'Add a page';
@@ -6107,6 +6116,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The server did not answer. Nothing was exported; try again.';
 
   @override
+  String get biExportFailedWeek =>
+      'A week cannot be exported. Choose a month, a quarter or a year.';
+
+  @override
   String get biExportFormatCsv => 'CSV (data)';
 
   @override
@@ -6125,6 +6138,11 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 card is not in this export: its figure, filters or grouping is not one an export answers yet.',
     );
     return '$_temp0';
+  }
+
+  @override
+  String biExportNotGrouped(String dimension) {
+    return 'Not in this export: the grouping by “$dimension”. It holds the totals only.';
   }
 
   @override
@@ -6149,6 +6167,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biExportSave => 'Save the file';
 
   @override
+  String get biExportScopeUnnamed => 'as chosen in the report';
+
+  @override
   String get biExportTaking => 'Reading the figures for this export…';
 
   @override
@@ -6157,6 +6178,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get biExposureDiffers =>
       'The two periods do not offer the same base; the ratio accounts for it, the raw figures do not compare directly.';
+
+  @override
+  String get biFilterApply => 'Apply the filter';
+
+  @override
+  String get biFilterBy => 'Filter by';
+
+  @override
+  String get biFilterChooseValue => 'Choose what the filter shows.';
+
+  @override
+  String get biFilterClasses => 'Filter the classes';
+
+  @override
+  String get biFilterNotReached =>
+      'A filter of the report does not narrow this figure.';
+
+  @override
+  String get biFilterOneAtATime =>
+      'Several filters on the classes meet here, and this figure answers one at a time. Remove one to see it.';
+
+  @override
+  String get biFilterWhere => 'Where it applies';
 
   @override
   String get biFinanceCollected => 'Collected';
@@ -6367,6 +6411,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biNoDataLabel => 'no data';
 
   @override
+  String get biNoSameWeek =>
+      'The year before has no week 53, so there is no same week to compare with.';
+
+  @override
   String get biNotOffered => 'not offered by the analyses shown';
 
   @override
@@ -6455,6 +6503,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biPrintLeftOut => 'not in this export';
+
+  @override
+  String get biPrintLeftOutGrouped =>
+      'not in this export: a figure in groups cannot be exported yet';
+
+  @override
+  String get biPrintLeftOutWeek =>
+      'not in this export: it has no answer for a week. Choose a month, a quarter or a year.';
 
   @override
   String get biPrintLineHelper => 'Plain text, printed on every sheet.';
@@ -6722,6 +6778,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The report could not be saved: no answer came back. Your changes are kept; retrying sends the same save again, it is never applied twice.';
 
   @override
+  String get biReportWeekNotKept =>
+      'A report covers a month, a quarter or a year, not a week. Choose another period length, or save a view.';
+
+  @override
   String get biReset => 'Show the standard view';
 
   @override
@@ -6859,6 +6919,90 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biSeatReserved => 'Reserved';
+
+  @override
+  String get biSessionsAttendance => 'Who came';
+
+  @override
+  String get biSessionsAttendanceCounted =>
+      'People who came ÷ people whose attendance is marked, over the classes that are over.';
+
+  @override
+  String get biSessionsAttendanceOpen => 'Attendance is not marked everywhere.';
+
+  @override
+  String biSessionsCame(String came, String marked) {
+    return '$came of $marked people came';
+  }
+
+  @override
+  String get biSessionsFewCustomers =>
+      'Figures of a few customers are not shown one by one.';
+
+  @override
+  String get biSessionsFillRate => 'How full the classes were';
+
+  @override
+  String get biSessionsFillRateCounted =>
+      'Places taken ÷ places offered, over the classes that are over. A place counts as taken when somebody had it at the start, came or not, or cancelled late and nobody took it.';
+
+  @override
+  String biSessionsInClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count classes',
+      one: 'in $count class',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get biSessionsLate => 'Cancelled late';
+
+  @override
+  String get biSessionsLateCounted =>
+      'The late cancellations whose place nobody took again, added up over the classes that are over.';
+
+  @override
+  String get biSessionsNoRoom => 'No room';
+
+  @override
+  String get biSessionsNoShows => 'Did not come';
+
+  @override
+  String get biSessionsNoShowsCounted =>
+      'The people marked as not having come, added up over the classes that are over.';
+
+  @override
+  String get biSessionsNoTeacher => 'No teacher';
+
+  @override
+  String get biSessionsNothingHeld =>
+      'No class was held in this period, so there is nothing to count: this is not 0.';
+
+  @override
+  String get biSessionsNothingMarked =>
+      'No attendance is marked for the classes of this period.';
+
+  @override
+  String get biSessionsOthers => 'Others';
+
+  @override
+  String biSessionsPlacesTaken(String taken, String offered) {
+    return '$taken of $offered places taken';
+  }
+
+  @override
+  String get biSessionsTwoTeachers =>
+      'A class given by two teachers stands under both, so the rows add up to more than the total.';
+
+  @override
+  String get biSessionsWaiting => 'Still waiting at the start';
+
+  @override
+  String get biSessionsWaitingCounted =>
+      'The people still on the waiting list when the class began, added up over the classes that are over.';
 
   @override
   String get biShareByLevel => 'Reserved time by level';
@@ -7205,6 +7349,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biViewsTeam => 'Team views';
+
+  @override
+  String biWeek(String week, String year, String from, String to) {
+    return 'Week $week, $year ($from – $to)';
+  }
 
   @override
   String get billAccessorySupplements => 'Accessory supplements';
@@ -19250,6 +19399,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportSheetNameSettingValues => 'Settings';
+
+  @override
+  String get exportSheetNameTakeOnBatches => 'Files taken over';
+
+  @override
+  String get exportSheetNameTakeOnRows => 'Lines taken over';
 
   @override
   String get exportSheetNameTaxExemptionCertificates =>
@@ -49540,6 +49695,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchWordsSettingStockWeighedGoods => 'scales';
 
   @override
+  String get searchWordsSettingTakeOnKeepDays =>
+      'import, csv, move, migration, old data, delete, privacy, retention';
+
+  @override
+  String get searchWordsSettingTakeOnMaxRows =>
+      'import, csv, excel, spreadsheet, file size, move, migration, switch software';
+
+  @override
   String get seatDayAhead => 'Ahead';
 
   @override
@@ -52460,6 +52623,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionRosterViaMe => 'Checked in from the app';
 
   @override
+  String get sessionRowsCourse => 'Course';
+
+  @override
+  String get sessionRowsMembership => 'Membership';
+
+  @override
+  String get sessionRowsMore => 'Show more';
+
+  @override
+  String get sessionRowsNone => 'There are no rows for this period.';
+
+  @override
+  String get sessionRowsOneFilter =>
+      'The rows of one group open when the page is not narrowed by something else.';
+
+  @override
+  String get sessionRowsOpen => 'Still open';
+
+  @override
+  String get sessionRowsPass => 'Pass';
+
+  @override
+  String get sessionRowsPeople =>
+      'What each place was worth is shown only to people who may see customer data.';
+
+  @override
+  String get sessionRowsPlace => 'Single place';
+
+  @override
+  String get sessionRowsShow => 'Show the rows behind it';
+
+  @override
   String get sessionSaleClientNeeded => 'Please choose the client.';
 
   @override
@@ -52481,6 +52676,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionSalesInvoicedTitle => 'Invoiced for classes';
 
   @override
+  String sessionSalesMembership(String amount) {
+    return 'For memberships, not shared per visit: $amount';
+  }
+
+  @override
+  String get sessionSalesNotAllocated => 'Of no single one';
+
+  @override
+  String get sessionSalesNotHere => 'This is not shown here yet.';
+
+  @override
+  String sessionSalesNotUsed(String amount) {
+    return 'Sold, not used yet: $amount';
+  }
+
+  @override
+  String get sessionSalesNothing => 'Nothing was sold or used in this period.';
+
+  @override
   String get sessionSalesReceivedCounted =>
       'The payments matched with those invoices in this period and what was paid at the counter, less the money that was paid back. An amount kept for a later invoice stays in it.';
 
@@ -52490,6 +52704,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sessionSalesWorthCounted =>
       'For each place its share of the sale that paid for it, on the day of the class. A later correction counts on the day it is made. A visit of a membership has no share.';
+
+  @override
+  String get sessionSalesWorthOpen =>
+      'What some places were worth is still open, so this amount can change.';
 
   @override
   String get sessionSalesWorthTitle => 'Worth of the classes';
@@ -53803,6 +54021,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'On: a new stock item is proposed in kilograms instead of pieces (a butcher, a bakery, a grocery counter). Any item can still be given another unit.';
 
   @override
+  String get settingHintTakeOnKeepDays =>
+      'How many days the values of each line of a file from another system are kept. After that they are emptied; the key in the old system, the outcome and the record made of it stay.';
+
+  @override
+  String get settingHintTakeOnMaxRows =>
+      'How many lines a file with customers, suppliers, items or opening stock from another system may have. A longer file is not taken; split it before you bring it.';
+
+  @override
   String get settingHintTraceReportMaxBytes =>
       'The largest error report this installation accepts. The app shortens the report\'s stack to fit before it sends; a report still larger is dropped.';
 
@@ -54562,6 +54788,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelStockWeighedGoods => 'Goods are sold by weight';
+
+  @override
+  String get settingLabelTakeOnKeepDays =>
+      'Days the values of such a file are kept';
+
+  @override
+  String get settingLabelTakeOnMaxRows => 'Lines in a file from another system';
 
   @override
   String get settingLabelTraceReportMaxBytes => 'Largest error report';
@@ -64343,6 +64576,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taxRefYears => 'Years to keep';
+
+  @override
+  String get teacherHoursCounted =>
+      'The classes held in this period, from start to end. Appointments are not counted.';
+
+  @override
+  String get teacherHoursNone => 'No class was held in this period.';
+
+  @override
+  String get teacherHoursShared =>
+      'A class with two teachers counts its whole time for both.';
+
+  @override
+  String get teacherHoursTitle => 'Hours given per teacher';
+
+  @override
+  String get teacherHoursUnreadable =>
+      'The hours cannot be shown: the server did not say when every class ended.';
 
   @override
   String get templateApplyConflict =>

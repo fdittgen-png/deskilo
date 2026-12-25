@@ -2,7 +2,6 @@
 
 **DesKilo — Ihr Raum, gemeinsam genutzt.**
 
-
 ## Unabhängige Unternehmen, vernetzte Menschen
 
 DesKilo ist ein konfigurierbares ERP für Selbstständige, Lebensmittelgeschäfte, Einzelhandel, Yoga- und Fitnessstudios, Sprachschulen, Coworking, Vermietung, Parkplätze und kleine Organisationen mit Standorten in verschiedenen Ländern. Ein Workspace steht für ein Unternehmen mit optionalen Standorten und Ressourcen. Der persönliche Me-Bereich verbindet Aktivitäten über Unternehmen hinweg, ohne deren Daten oder Berechtigungen zusammenzuführen. Je nach Konfiguration verwalten Unternehmen Kurse, Buchungen, Einkauf, Lager, Kassenverkäufe und Finanzen.
@@ -14,7 +13,6 @@ DesKilo ist ein konfigurierbares ERP für Selbstständige, Lebensmittelgeschäft
 
 DesKilo ist freie Software (AGPL-3.0). Es läuft auf Telefon, Tablet, Computer und im Browser, spricht Deutsch, Englisch, Französisch, Spanisch und Italienisch und hält die Daten Ihrer Gemeinschaft portabel: Nutzen Sie den gehosteten Dienst oder betreiben Sie das Backend selbst.
 
-
 ## Einen eigenen Raum gründen
 
 Für den Anfang brauchen Sie kein Gebäude, keinen Businessplan und kein IT-Team. Ein paar Schreibtische im Hinterzimmer, der Sitzungsraum eines Vereins, zwei Etagen über einem Café: Wo Menschen zum Arbeiten zusammenkommen, gibt DesKilo ihnen einen buchbaren Plan, Regeln, auf die sie sich einigen, und ein Konto, das niemand mehr in einer Tabelle führen muss.
@@ -22,7 +20,6 @@ Für den Anfang brauchen Sie kein Gebäude, keinen Businessplan und kein IT-Team
 In etwa zwanzig Minuten haben Sie einen Raum, dem man beitreten kann: einen Namen, einen Plan, Öffnungszeiten und jemanden, der zustimmt. Geld, Rechnungen, ein Kiosk an der Tür und ein eigener Look kommen später — wenn Sie sie wollen, in der Reihenfolge, die Ihnen passt. Probieren Sie zuerst alles im Demo-Arbeitsbereich aus, der niemandem gehört und nichts kostet, und folgen Sie dann der [Einrichtungsanleitung](help:setup.guide.how-to-read) vom ersten Schritt bis zur ersten Buchung.
 
 > **Tipp** Öffnen Sie die Demo, wechseln Sie zwischen Inhaberin, Administrator und Mitglied und buchen Sie einen Schreibtisch. Zehn Minuten dort sagen mehr als jede Beschreibung.
-
 
 ## Beim Projekt mitmachen
 
@@ -35,7 +32,6 @@ DesKilo entsteht offen, in einer kleinen Gemeinschaft, und es ist Platz für Sie
 - **Hosten.** Betreiben Sie ein eigenes Backend für Ihre Gemeinschaft oder bitten Sie um die Nutzung des Referenz-Deployments.
 
 [Das Projekt auf GitHub](https://github.com/fdittgen-png/deskilo) · [Web-App öffnen](https://fdittgen-png.github.io/deskilo/) · [Android-Test](https://play.google.com/apps/testing/de.deskilo.app) · [iPhone-Beta](https://testflight.apple.com/join/RgFX9zBe)
-
 
 ## So nutzen Sie dieses Handbuch
 
@@ -59,7 +55,6 @@ Jeder Abschnitt beantwortet eine Frage — *„Wie kann ich …?“* — und nen
 - Die Zeile „Zielgruppe“ nennt die kleinste betroffene Gruppe: *Mitglied*, *Administrator:in*, *Inhaber*, *Mitinhaber*, *Abrechnungsadministrator:in* oder *Betreiber:in*. Was Sie in der App sehen, hängt von Ihrer Rolle und von den vom Inhaber aktivierten Funktionen ab.
 - Blauer Text ist ein Link: zu einem anderen Abschnitt oder direkt zum Bildschirm.
 
-
 ## Erste Schritte
 
 DesKilo ist der Ort, an dem eine Gemeinschaft, die sich einen Arbeitsbereich teilt, ihre Plätze bucht, ihre Mitgliedschaften führt und abrechnet, was zu zahlen ist. Dieses Kapitel führt Sie vom ersten Start bis zu einem Space, in dem Sie arbeiten können.
@@ -79,7 +74,6 @@ In diesem Kapitel:
 - [Die Karte „Erste Schritte“ und die Tipps](help:user.start.get-started)
 - [Ein Unternehmen mit der Einrichtungsführung der App einrichten](help:user.start.questionnaire)
 
-
 ### Was DesKilo ist und wer was tut
 
 **Zielgruppe:** Alle
@@ -88,10 +82,7 @@ Sie möchten wissen, wofür die App da ist und was Sie darin tun dürfen. DesKil
 
 [Interaktives Beispiel auf Englisch](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=de-overview) · Erkunden Sie Willow Yoga. Wählen Sie Sam für den persönlichen Kalender und dann Willow Yoga für die Aufgaben des Studios.
 
-
 ![](assets/help/images/user-roles-matrix.de.b8fa17aa9.jpg)
-
-
 
 Innerhalb eines Spaces hängt es von Ihrer Rolle ab, was Sie tun dürfen. Rollen addieren sich: Alle sind Mitglied, die anderen Rollen kommen obendrauf.
 
@@ -117,7 +108,6 @@ Innerhalb eines Spaces hängt es von Ihrer Rolle ab, was Sie tun dürfen. Rollen
 
 **Siehe auch:** [Die Rollenmatrix](help:user.roles.matrix) · [Einem Workspace beitreten](help:user.start.join)
 
-
 ### Drei Wege durch dieses Handbuch
 
 **Zielgruppe:** Alle
@@ -137,17 +127,13 @@ Sie müssen nicht erst alles lesen. Wählen Sie den Weg, der zu dem passt, was S
 
 **Siehe auch:** [Was DesKilo ist und wer was tut](help:user.start.what-is) · [Die Reihenfolge beim Einschalten](help:setup.features.order)
 
-
 ### Konto erstellen oder anmelden
 
 **Zielgruppe:** Alle
 
 Sie möchten hinein, ob zum ersten oder zum hundertsten Mal. Ein Konto gilt in jedem Space, dem Sie auf demselben Server beitreten.
 
-
 ![](assets/help/images/user-start-account.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -157,10 +143,7 @@ Sie möchten hinein, ob zum ersten oder zum hundertsten Mal. Ein Konto gilt in j
 4. Wenn der Server es anbietet, tippen Sie unter **oder weiter mit** auf **Google**.
 5. Manche Server verlangen zuerst die Bestätigung Ihrer Adresse. Der Bildschirm **Sehen Sie in Ihr E-Mail-Postfach** meldet, dass ein Link verschickt wurde: Öffnen Sie ihn auf diesem Gerät. Kommt nichts an, schauen Sie im Spam-Ordner nach oder tippen Sie auf **E-Mail erneut senden**.
 
-
 ![](assets/help/images/user-start-account--create.de.b8fa17aa9.jpg)
-
-
 
 **Gut zu wissen**
 
@@ -170,7 +153,6 @@ Sie möchten hinein, ob zum ersten oder zum hundertsten Mal. Ein Konto gilt in j
 - **Mit Einladung beitreten** auf dem Anmeldebildschirm merkt sich Ihr Vorhaben: Sie legen Ihr Konto an und fügen dann Ihre Einladung ein.
 
 **Siehe auch:** [Vergessenes Passwort zurücksetzen](help:user.start.forgot-password) · [Einem Workspace beitreten](help:user.start.join) · [Ihre Daten, Ihre Rechte](help:user.privacy.consent)
-
 
 ### Ihr Konto, Ihre Spaces und Ihr Server
 
@@ -193,17 +175,13 @@ Sie möchten wissen, was Sie von einem Space zum nächsten begleitet und warum d
 
 **Siehe auch:** [Konto erstellen oder anmelden](help:user.start.account) · [Ich: Ihr Tag und Ihre Orte](help:user.me.home) · [Ihr eigener Server](help:user.backend.server)
 
-
 ### Vergessenes Passwort zurücksetzen
 
 **Zielgruppe:** Alle
 
 Sie wissen Ihr Passwort nicht mehr. Sie erhalten per E-Mail einen Einmalcode und setzen damit ein neues. Es gibt keinen Link zum Anklicken, deshalb funktioniert es auch dort, wo sich Links nicht in der App öffnen.
 
-
 ![](assets/help/images/user-start-forgot-password.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -220,17 +198,13 @@ Sie wissen Ihr Passwort nicht mehr. Sie erhalten per E-Mail einen Einmalcode und
 
 **Siehe auch:** [Konto erstellen oder anmelden](help:user.start.account)
 
-
 ### Den Demobereich erkunden
 
 **Zielgruppe:** Alle
 
 Sie möchten sich umsehen, bevor Sie sich festlegen. Die Demo ist ein erfundener Space, Atelier du Marché: Die Personen, Buchungen und Rechnungen sind ausgedacht, nichts, was Sie tun, erreicht einen echten Space, und ein Konto brauchen Sie nicht.
 
-
 ![](assets/help/images/user-start-demo.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -240,10 +214,7 @@ Sie möchten sich umsehen, bevor Sie sich festlegen. Die Demo ist ein erfundener
 4. Tippen Sie auf **Demo zurücksetzen** und bestätigen Sie, um alles wieder auf den Anfang zu stellen: Was Sie dort getan haben, geht verloren.
 5. Tippen Sie auf **Demo verlassen**, wenn Sie fertig sind.
 
-
 ![](assets/help/images/user-start-demo--bar.de.b8fa17aa9.jpg)
-
-
 
 **Gut zu wissen**
 
@@ -254,17 +225,13 @@ Sie möchten sich umsehen, bevor Sie sich festlegen. Die Demo ist ein erfundener
 
 **Siehe auch:** [Was DesKilo ist und wer was tut](help:user.start.what-is) · [Konto erstellen oder anmelden](help:user.start.account)
 
-
 ### Einem Workspace beitreten
 
 **Zielgruppe:** Alle
 
 Sie haben eine Workspace-ID, einen QR-Code oder eine Einladungsnachricht erhalten und möchten hinein. Sie beantragen den Beitritt als Mitglied, und ein Administrator lässt Sie ein.
 
-
 ![](assets/help/images/user-start-join.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -284,17 +251,13 @@ Sie haben eine Workspace-ID, einen QR-Code oder eine Einladungsnachricht erhalte
 
 **Siehe auch:** [Die Workspace-ID](help:user.workspace.code) · [Ich: Ihr Tag und Ihre Orte](help:user.me.home)
 
-
 ### Arbeitsbereich erstellen
 
 **Zielgruppe:** Alle
 
 Sie führen ein kleines Unternehmen oder leiten eine Gemeinschaft und möchten einen eigenen Arbeitsbereich. Sie werden sofort dessen Inhaber. Die App fragt auf jedem Bildschirm eine Sache: den Namen, den Ort, was Sie machen, wie Sie arbeiten, Ihren Raumplan, falls bei Ihnen Plätze gebucht werden, und zeigt alles noch einmal, bevor etwas entsteht.
 
-
 ![](assets/help/images/user-start-create.de.b03cfc0ae.jpg)
-
-
 
 **Schritte**
 
@@ -311,40 +274,27 @@ Sie führen ein kleines Unternehmen oder leiten eine Gemeinschaft und möchten e
 
 **Siehe auch:** [Ein Unternehmen mit der Einrichtungsführung der App einrichten](help:user.start.questionnaire) · [Die Workspace-ID](help:user.workspace.code)
 
-
 #### Name
 
 Geben Sie bei **Name des Arbeitsbereichs** einen Namen ein. **Vorgeschlagene Einstellungen verwenden** behält Land, Währung und Zeitzone, die die App vorschlägt, und führt direkt zu **Was machen Sie?**: Das können nur Sie beantworten.
-
 
 #### Wo
 
 Wählen Sie das **Land**; **Währung** und **Zeitzone** folgen daraus, und Sie können sie ändern. Wählen Sie unter **Was erstellt wird** zwischen **Ein Test-Arbeitsbereich**, **Ein echter Arbeitsbereich** und **Ein verknüpftes Test- und Echt-Paar**.
 
-
 ![](assets/help/images/user-start-create--where.de.b03cfc0ae.jpg)
-
-
-
 
 #### Was machen Sie?
 
 Wählen Sie die Art, die Sie am besten beschreibt. Ein Laden gibt auch an, was für ein Laden er ist. Machen Sie mehr als eines, öffnen Sie **Wir machen auch …** und haken Sie die anderen an: Jede Art bringt ihre eigenen Fragen mit.
 
-
 ![](assets/help/images/user-start-kind.de.b03cfc0ae.jpg)
-
-
-
 
 #### Wie arbeiten Sie?
 
 Die Fragen sind so ausgefüllt, wie es für Ihre Art üblich ist. Ändern Sie, was bei Ihnen anders ist. Die Tabelle nennt, was jede Art gefragt wird; **Sie berechnen Umsatzsteuer** wird jede Art gefragt, in einem Land mit Umsatzsteuer.
 
-
 ![](assets/help/images/user-start-work.de.b03cfc0ae.jpg)
-
-
 
 | Art | Was sie neben der Umsatzsteuer gefragt wird |
 |---|---|
@@ -361,26 +311,17 @@ Die Fragen sind so ausgefüllt, wie es für Ihre Art üblich ist. Ändern Sie, w
 
 Antworten Sie bei **Sie berechnen Umsatzsteuer** mit Ja, wird der übliche Satz Ihres Landes Ihr Satz. Antworten Sie mit Nein, beginnen Sie als kleines Unternehmen unter der Grenze Ihres Landes, ein Verein als außerhalb der Umsatzsteuer, und Ihre Rechnungen drucken den Satz zu diesem Grund. Der Schritt **Rechtliche Angaben** der [Einrichtungsführung](help:user.start.questionnaire) zeigt Ihnen diesen Satz vor der ersten Rechnung und lässt Sie einen anderen Grund angeben.
 
-
 #### Ihr Raumplan
 
 Diesen Bildschirm sehen Sie nur, wo Plätze gebucht werden: in einem Coworking-Space und in einem Unternehmen, das **Bei Ihnen werden Plätze gebucht** bejaht. Jeder Plan steht als Bild da. **Leerer Plan** kommt zuerst und ist gewählt; tippen Sie auf einen anderen Plan, um mit ihm zu beginnen. **Inhalt ansehen** zeigt, was ein Plan mitbringt.
 
-
 ![](assets/help/images/user-start-plan.de.b03cfc0ae.jpg)
-
-
-
 
 #### Bestätigen
 
 Lesen Sie den Namen, den Ort, die Art, Ihre Antwort zur Umsatzsteuer, den Plan und die Listen **Kommt dazu** und **Bleibt aus**. **Ändern** neben dem Namen, dem Ort oder der Art führt zu diesem Bildschirm zurück, und **Weiter** bringt Sie wieder hierher. Nichts entsteht, bevor Sie auf **Arbeitsbereich erstellen** tippen.
 
-
 ![](assets/help/images/user-start-confirm.de.b03cfc0ae.jpg)
-
-
-
 
 ### Einen Workspace finden
 
@@ -388,10 +329,7 @@ Lesen Sie den Namen, den Ort, die Art, Ihre Antwort zur Umsatzsteuer, den Plan u
 
 Sie haben keinen Code, möchten aber einen Ort in Ihrer Nähe finden. Betriebe, die eine Seite veröffentlichen, erscheinen in einem öffentlichen Verzeichnis.
 
-
 ![](assets/help/images/user-start-find.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -412,17 +350,13 @@ Ein Ort zeigt sein Bild, seine Lage und die Art des Betriebs. Seine Seite gliede
 
 **Siehe auch:** [Einem Workspace beitreten](help:user.start.join)
 
-
 ### Ich: Ihr Tag und Ihre Orte
 
 **Zielgruppe:** Alle
 
 Sie möchten an einer Stelle sehen, was als Nächstes kommt, was auf Sie wartet und was Sie schulden, über alle Betriebe hinweg, denen Sie angehören. **Ich** gehört Ihnen allein. Es übernimmt nie das Aussehen eines Betriebs; jeder Betrieb behält auf allen Seiten von Ich dieselbe Farbe.
 
-
 ![](assets/help/images/user-me-home.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -431,10 +365,7 @@ Sie möchten an einer Stelle sehen, was als Nächstes kommt, was auf Sie wartet 
 3. Öffnen Sie [Meine Orte](app:/me/spaces), um in einen Betrieb zu gehen. Tippen Sie auf **Öffnen** oder, für die Seite zum Üben, auf **Testbetrieb öffnen**. Der Bildschirm füllt sich mit Farbe, Muster und Logo des Betriebs, dann öffnet sich der Betrieb.
 4. Um einen Ort hinzuzufügen, wählen Sie oben **Mit Code beitreten** oder hinter den drei Punkten **Betrieb gründen**.
 
-
 ![](assets/help/images/user-me-home--card.de.b8fa17aa9.jpg)
-
-
 
 **Ich** besteht aus fünf Seiten: **Heute**, **Kalender**, **Meine Orte**, **Nachrichten** und **Entdecken**. Was Sie als Person betrifft, steht hinter Ihrem Bild, unter **Ihr Konto**: **Meine Daten**, **Privatsphäre und Konto** und **Hilfe und Assistent**. Jede Seite ist gleich aufgebaut: oben ihr Name und ihre Schaltflächen, darunter ein oder zwei Zeilen, mit denen Sie eingrenzen, was Sie sehen, dann die Einträge. Tippen Sie auf einen Eintrag, um ihn zu lesen. Auf einem breiten Bildschirm öffnet er sich neben der Seite, auf einem Smartphone über ihr.
 
@@ -447,17 +378,13 @@ Sie möchten an einer Stelle sehen, was als Nächstes kommt, was auf Sie wartet 
 
 **Siehe auch:** [Ihre Orte ordnen](help:user.me.organise) · [Profile: ein Konto, mehrere Spaces](help:user.profile.profiles)
 
-
 ### Ihre Orte ordnen
 
 **Zielgruppe:** Alle
 
 Sie gehören mehreren Betrieben an und möchten Ihre eigene Reihenfolge. Herzen, Gruppen, Sterne und die Reihenfolge gehören Ihnen allein: Kein Betrieb sieht sie.
 
-
 ![](assets/help/images/user-me-organise.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -467,10 +394,7 @@ Sie gehören mehreren Betrieben an und möchten Ihre eigene Reihenfolge. Herzen,
 4. Wählen Sie **Meine Bewertung** und vergeben Sie einen bis fünf Sterne, oder **Keine Bewertung**, um sie zu entfernen.
 5. Tragen Sie bei **Meine Orte durchsuchen** etwas ein, um einen Ort zu finden. Die Sortier-Schaltfläche bietet **Meine Reihenfolge**, **Zuletzt genutzt**, **Am besten bewertet** und **A–Z**; mit **Alle**, **Aktiv**, **Anfragen und Besuche** und **Vergangen** wählen Sie aus, welche Sie sehen.
 
-
 ![](assets/help/images/user-me-organise--favourite.de.b8fa17aa9.jpg)
-
-
 
 **Gut zu wissen**
 
@@ -480,7 +404,6 @@ Sie gehören mehreren Betrieben an und möchten Ihre eigene Reihenfolge. Herzen,
 - **Diesen Ort verlassen** steht im Menü eines Ortes ganz unten. Sie sind dann kein Mitglied mehr; Buchungen, Rechnungen und Nachrichten bleiben beim Betrieb. Inhaber übergeben den Betrieb zuerst.
 
 **Siehe auch:** [Profile: ein Konto, mehrere Spaces](help:user.profile.profiles) · [Meine Daten löschen](help:user.privacy.erase)
-
 
 ### Ihr Kalender
 
@@ -519,7 +442,6 @@ Ein Kurs, den Sie leiten, steht einmal da, als **Kurs, den Sie geben** oder **Ku
 
 **Siehe auch:** [Ihre Orte ordnen](help:user.me.organise)
 
-
 ### Abwesenheit
 
 **Zielgruppe:** Mitglied
@@ -538,7 +460,6 @@ Ein Kurs, den Sie leiten, steht einmal da, als **Kurs, den Sie geben** oder **Ku
 - Eine Abwesenheit ändert von selbst keinen Kurs. Wer plant, findet die Termine ohne Lehrkraft unter **Was Sie erledigen müssen** und öffnet dort die Liste.
 - Wer entscheidet, wird bei den Freigaben unter **Abwesenheit eines Mitglieds** festgelegt.
 
-
 ### Meine Honorare
 
 **Zielgruppe:** Mitglied
@@ -555,17 +476,13 @@ Eine freie Lehrkraft liest hier, was ihre Stunden eines Monats eingebracht haben
 - Sie lesen nur Ihre eigenen Zeilen: nichts von einer anderen Lehrkraft und keine Zahlen des Betriebs.
 - Stimmt etwas nicht, sagen Sie es dem Betrieb. Ein bestätigter Monat ändert sich nicht: Die Korrektur steht auf der nächsten Abrechnung.
 
-
 ### Profile: ein Konto, mehrere Spaces
 
 **Zielgruppe:** Alle
 
 Ein Konto kann zu vielen Spaces gehören. Jeder Space gibt Ihnen dort ein Profil: Ihre Rolle und Ihre eigenen Daten. Die Profilliste zeigt alle und entscheidet, mit welchem die App sich öffnet.
 
-
 ![](assets/help/images/user-profile-profiles--row.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -583,17 +500,13 @@ Ein Konto kann zu vielen Spaces gehören. Jeder Space gibt Ihnen dort ein Profil
 
 **Siehe auch:** [Ich: Ihr Tag und Ihre Orte](help:user.me.home) · [Einem Workspace beitreten](help:user.start.join)
 
-
 ### Sich zurechtfinden
 
 **Zielgruppe:** Alle
 
 Sie sind in einem Space und möchten einen Bildschirm erreichen. Alles liegt in einem Menü, und ein paar Schaltflächen sitzen oben.
 
-
 ![](assets/help/images/user-start-navigation--menu.de.bb6f8a2ed.jpg)
-
-
 
 **Schritte**
 
@@ -603,10 +516,7 @@ Sie sind in einem Space und möchten einen Bildschirm erreichen. Alles liegt in 
 4. Ganz unten, unter **Dieser Space**, sind **Aufgaben-Assistent**, **Dokumentbibliothek**, **Datenschutz & Daten** und **Einstellungen** immer griffbereit.
 5. Tippen Sie oben rechts auf den Avatar oder auf **Zurück zu Ich**, um den Space zu verlassen und zu [Ich](app:/me) zurückzukehren.
 
-
 ![](assets/help/images/user-start-navigation--groups.de.bb6f8a2ed.jpg)
-
-
 
 **Gut zu wissen**
 
@@ -617,18 +527,11 @@ Sie sind in einem Space und möchten einen Bildschirm erreichen. Alles liegt in 
 - In einem breiten Fenster bleibt das Menü als Seitenleiste offen. Ein schmales Fenster oder vergrößerte Schrift nutzt das Menü ☰.
 - In den Apps für Smartphones und Computer können Sie mit dem [Navigationsstil](help:user.profile.settings.navigation) in den Einstellungen die klassische untere Leiste mit der runden Schaltfläche **Reservieren** wählen. Wischen Sie diese Leiste nach unten für eine Vollbildansicht; wischen Sie nach oben oder drücken Sie lange auf die Schaltfläche **Reservieren**, um sie zurückzuholen. Ein Browser nutzt immer das Menü.
 
-
 ![](assets/help/images/user-start-navigation--header.de.bb6f8a2ed.jpg)
-
-
-
 
 ![](assets/help/images/user-start-navigation--sidebar.de.b5d6c3db6.jpg)
 
-
-
 **Siehe auch:** [Navigationsstil](help:user.profile.settings.navigation) · [Ich: Ihr Tag und Ihre Orte](help:user.me.home)
-
 
 ### Der Überblick über den Raum
 
@@ -669,17 +572,13 @@ Sie öffnen den Raum und möchten zuerst sehen, was auf Sie wartet, dann die Zah
 
 **Siehe auch:** [Sich zurechtfinden](help:user.start.navigation)
 
-
 ### Die Karte „Erste Schritte“ und die Tipps
 
 **Zielgruppe:** Alle
 
 Sie öffnen einen Space und wissen nicht, was Sie zuerst tun sollen. Die Karte **Erste Schritte** nennt Ihnen einen nächsten Schritt, und kurze Tipps erklären jeden Bildschirm.
 
-
 ![](assets/help/images/user-start-get-started--card.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -695,7 +594,6 @@ Sie öffnen einen Space und wissen nicht, was Sie zuerst tun sollen. Die Karte *
 - Sie können jeden ausgeblendeten Tipp mit [Hinweise wiederherstellen](help:user.profile.settings.restore-hints) wieder anzeigen.
 
 **Siehe auch:** [Hinweise wiederherstellen](help:user.profile.settings.restore-hints) · [Sich zurechtfinden](help:user.start.navigation)
-
 
 ### Ein Unternehmen mit der Einrichtungsführung der App einrichten
 
@@ -718,7 +616,6 @@ Richten Sie Ihr Unternehmen direkt in DesKilo ein. Die Einrichtungsführung pass
 - Die Online-Einrichtungsanleitung ist Dokumentation, kein eigenes Konfigurationsformular.
 
 **Siehe auch:** [Arbeitsbereich erstellen](help:user.start.create) · [Den Space importieren (XML)](help:user.workspace.export.space-import)
-
 
 ## Reservieren
 
@@ -751,17 +648,13 @@ In diesem Kapitel:
 - [Den Kalender filtern](help:user.reserve.calendar-filters)
 - [Eine Buchung im eigenen Kalender speichern](help:user.reserve.calendar-file)
 
-
 ### Die Reservierungsübersicht und der Raumplan
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie möchten sehen, welche Plätze frei sind. Die Reservierungsübersicht öffnet sich auf dem Raumplan einer Etage Ihres Spaces, gezeichnet für den Tag und die Uhrzeit, die Sie gerade ansehen.
 
-
 ![](assets/help/images/user-reserve-hub.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -788,17 +681,13 @@ Sie möchten sehen, welche Plätze frei sind. Die Reservierungsübersicht öffne
 
 **Siehe auch:** [Tag und Uhrzeit wählen](help:user.reserve.when) · [Das Buchungsblatt](help:user.reservations.booking-sheet)
 
-
 ### Sich auf dem Plan zurechtfinden
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie möchten die Etage, den Raum oder den Tisch erreichen, den Sie im Sinn haben. Der Plan lässt sich verschieben, zoomen und von einer Etage zur anderen umschalten.
 
-
 ![](assets/help/images/user-reserve-plan-levels.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -814,17 +703,13 @@ Sie möchten die Etage, den Raum oder den Tisch erreichen, den Sie im Sinn haben
 
 **Siehe auch:** [Die Plätze als Liste sehen](help:user.reserve.list) · [Tagesansicht](help:user.reserve.day-view)
 
-
 ### Die Plätze als Liste sehen
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie mögen Zeilen lieber als eine Zeichnung, oder der Plan ist auf einem kleinen Bildschirm schwer zu lesen. Die Liste zeigt dieselben Plätze, Etage für Etage und Tisch für Tisch.
 
-
 ![](assets/help/images/user-reserve-list.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -840,17 +725,13 @@ Sie mögen Zeilen lieber als eine Zeichnung, oder der Plan ist auf einem kleinen
 
 **Siehe auch:** [Tag und Uhrzeit wählen](help:user.reserve.when) · [Das Buchungsblatt](help:user.reservations.booking-sheet)
 
-
 ### Tag und Uhrzeit wählen
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie möchten für einen anderen Tag buchen oder für eine Zeit, die nicht jetzt ist. Die zwei Reihen von Bedienelementen oben in der Übersicht sagen, was Sie ansehen und wann.
 
-
 ![](assets/help/images/user-reserve-when.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -868,17 +749,13 @@ Sie möchten für einen anderen Tag buchen oder für eine Zeit, die nicht jetzt 
 
 **Siehe auch:** [Die Reservierungsübersicht und der Raumplan](help:user.reserve.hub) · [Einen Platz buchen](help:user.reserve.book)
 
-
 ### Tagesansicht
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie möchten sehen, wer im Lauf des Tages wo ist, nicht nur in einem Moment. Die Ansicht **Tag** legt jeden Platz als Zeile entlang der Stunden aus.
 
-
 ![](assets/help/images/user-reserve-day-view.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -894,17 +771,13 @@ Sie möchten sehen, wer im Lauf des Tages wo ist, nicht nur in einem Moment. Die
 
 **Siehe auch:** [Wochenansicht](help:user.reserve.week-view) · [Eine Buchung ändern oder stornieren](help:user.reserve.change)
 
-
 ### Wochenansicht
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie möchten in den nächsten Tagen einen freien Vormittag oder Nachmittag finden. Die Ansicht **Woche** zeigt die Plätze an der Seite und die Wochentage in der Breite.
 
-
 ![](assets/help/images/user-reserve-week-view.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -920,17 +793,13 @@ Sie möchten in den nächsten Tagen einen freien Vormittag oder Nachmittag finde
 
 **Siehe auch:** [Tagesansicht](help:user.reserve.day-view) · [Monatsansicht](help:user.reserve.month-view)
 
-
 ### Monatsansicht
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie möchten wissen, an welchen Tagen noch Platz ist. Die Ansicht **Monat** zählt für jeden Tag die freien Plätze.
 
-
 ![](assets/help/images/user-reserve-month-view.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -944,7 +813,6 @@ Sie möchten wissen, an welchen Tagen noch Platz ist. Die Ansicht **Monat** zäh
 - Heute ist eingekreist.
 
 **Siehe auch:** [Schließtage und Feiertage](help:user.reserve.closed-days) · [Tagesansicht](help:user.reserve.day-view)
-
 
 ### Einen Platz buchen
 
@@ -971,17 +839,13 @@ Sie möchten einen Platz für einen bestimmten Tag und eine bestimmte Zeit. Vom 
 
 **Siehe auch:** [Das Buchungsblatt](help:user.reservations.booking-sheet) · [Die Regeln, denen Sie beim Buchen begegnen](help:user.reserve.policies)
 
-
 ### Das Buchungsblatt
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie haben auf einen freien Platz getippt, und das Blatt öffnet sich. Es zeigt, was Sie buchen wollen, und lässt Sie es vor der Bestätigung anpassen. Das Blatt schlägt nur vor: Die Regeln des Spaces werden geprüft, wenn Sie bestätigen.
 
-
 ![](assets/help/images/user-reservations-booking-sheet.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1002,17 +866,13 @@ Sie haben auf einen freien Platz getippt, und das Blatt öffnet sich. Es zeigt, 
 
 **Siehe auch:** [Sofort einchecken, wenn Sie schon da sind](help:user.reserve.walk-up) · [Eine Buchung wiederholen](help:user.reserve.series) · [Für jemand anderen buchen](help:user.reserve.for-someone)
 
-
 ### Sofort einchecken, wenn Sie schon da sind
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie stehen an einem freien Platz und möchten ihn sofort nehmen. Auf dem Plan von heute bietet das Buchungsblatt zwei Aktionen nebeneinander an.
 
-
 ![](assets/help/images/user-reserve-walk-up.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1029,17 +889,13 @@ Sie stehen an einem freien Platz und möchten ihn sofort nehmen. Auf dem Plan vo
 
 **Siehe auch:** [Ein- und Auschecken](help:user.reserve.check-in) · [Die Regeln, denen Sie beim Buchen begegnen](help:user.reserve.policies)
 
-
 ### Einen ganzen Tisch, Raum oder eine ganze Etage buchen
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie brauchen den ganzen Tisch, den ganzen Raum oder die ganze Etage, für eine Besprechung oder einen Tag. Spaces, die dafür eingerichtet sind, lassen sich als Ganzes buchen.
 
-
 ![](assets/help/images/user-reserve-whole-space.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1056,17 +912,13 @@ Sie brauchen den ganzen Tisch, den ganzen Raum oder die ganze Etage, für eine B
 
 **Siehe auch:** [Wenn eine Buchung auf Bestätigung wartet](help:user.reserve.awaiting) · [Einen Raumcode scannen](help:user.reserve.scan)
 
-
 ### Für jemand anderen buchen
 
 **Zielgruppe:** Administrator:in · Inhaber
 
 Sie möchten einen Platz im Namen eines Mitglieds buchen. Administratoren können das Mitglied im Buchungsblatt auswählen.
 
-
 ![](assets/help/images/user-reserve-for-someone.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1084,17 +936,13 @@ Sie möchten einen Platz im Namen eines Mitglieds buchen. Administratoren könne
 
 **Siehe auch:** [Wenn eine Buchung auf Bestätigung wartet](help:user.reserve.awaiting) · [Entscheidungen, die im Kalender auf Sie warten](help:user.reserve.calendar-decisions)
 
-
 ### Eine Buchung wiederholen
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie sitzen jeden Dienstag am selben Platz oder einen Monat lang an jedem Werktag. Eine wiederkehrende Buchung legt alle Termine auf einmal an.
 
-
 ![](assets/help/images/user-reserve-series.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1112,7 +960,6 @@ Sie sitzen jeden Dienstag am selben Platz oder einen Monat lang an jedem Werktag
 - Wiederholen wird nicht angeboten, wenn Sie für jemand anderen buchen.
 
 **Siehe auch:** [Eine Buchung ändern oder stornieren](help:user.reserve.change) · [Das Buchungsblatt](help:user.reservations.booking-sheet)
-
 
 ### Die Regeln, denen Sie beim Buchen begegnen
 
@@ -1143,17 +990,13 @@ Sie wollten buchen, und die App hat abgelehnt, oder Sie fragen sich, was erlaubt
 
 **Siehe auch:** [Buchungsrichtlinien](help:user.workspace.availability.policies) · [Gleichzeitige Reservierungen](help:user.members.simultaneous) · [Reservierungslimit](help:user.members.reservation-limit)
 
-
 ### Schließtage und Feiertage
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie möchten wissen, warum ein Tag nicht buchbar ist. Ihr Space ist an manchen Wochentagen und an den vom Inhaber hinzugefügten Schließtagen geschlossen, zum Beispiel an Feiertagen.
 
-
 ![](assets/help/images/user-reserve-closed-days.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1169,17 +1012,13 @@ Sie möchten wissen, warum ein Tag nicht buchbar ist. Ihr Space ist an manchen W
 
 **Siehe auch:** [Monatsansicht](help:user.reserve.month-view) · [Schließtage](help:user.workspace.availability.closure-days) · [Offene Wochentage](help:user.workspace.availability.open-weekdays)
 
-
 ### Ein- und Auschecken
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie kommen an Ihrem Platz an und gehen später wieder. Einchecken sagt, dass Sie da sind; Auschecken gibt frei, was Sie nicht mehr brauchen.
 
-
 ![](assets/help/images/user-reserve-check-in.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1198,17 +1037,13 @@ Sie kommen an Ihrem Platz an und gehen später wieder. Einchecken sagt, dass Sie
 
 **Siehe auch:** [Einen Raumcode scannen](help:user.reserve.scan) · [Eine Buchung ändern oder stornieren](help:user.reserve.change)
 
-
 ### Einen Raumcode scannen
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie stehen vor einem Tisch, einem Raum oder einem Platz mit einer QR-Karte oder vor einem Stuhl mit einem NFC-Tag. Das Scannen zeigt, was Sie dort tun können, ohne den Plan zu durchsuchen.
 
-
 ![](assets/help/images/user-reserve-scan.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1226,17 +1061,13 @@ Sie stehen vor einem Tisch, einem Raum oder einem Platz mit einer QR-Karte oder 
 
 **Siehe auch:** [Einen ganzen Tisch, Raum oder eine ganze Etage buchen](help:user.reserve.whole-space) · [Ein- und Auschecken](help:user.reserve.check-in)
 
-
 ### Eine Buchung ändern oder stornieren
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Ihre Pläne haben sich geändert. Sie können eine Buchung verschieben, verkürzen, verlängern oder stornieren, solange sie nicht genutzt wurde.
 
-
 ![](assets/help/images/user-reserve-change.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1257,7 +1088,6 @@ Ihre Pläne haben sich geändert. Sie können eine Buchung verschieben, verkürz
 - **Auf dem Plan anzeigen** springt zum Platz auf dem Plan.
 
 **Siehe auch:** [Ein- und Auschecken](help:user.reserve.check-in) · [Eine Buchung im eigenen Kalender speichern](help:user.reserve.calendar-file) · [Eine Buchung wiederholen](help:user.reserve.series)
-
 
 ### Wenn eine Buchung auf Bestätigung wartet
 
@@ -1284,17 +1114,13 @@ Was auf eine Bestätigung wartet:
 
 **Siehe auch:** [Für jemand anderen buchen](help:user.reserve.for-someone) · [Entscheidungen, die im Kalender auf Sie warten](help:user.reserve.calendar-decisions)
 
-
 ### Der Kalender-Tab
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie möchten alles Terminierte an einem Ort: Ihre Buchungen, Kurse, Hinweise, Nachrichten, fällige Zahlungen. Der Kalender zeigt alles an seinem Tag und zu seiner Uhrzeit, und jeder Eintrag öffnet seine Quelle.
 
-
 ![](assets/help/images/user-reserve-calendar.de.b254ff59b.jpg)
-
-
 
 **Schritte**
 
@@ -1312,17 +1138,13 @@ Sie möchten alles Terminierte an einem Ort: Ihre Buchungen, Kurse, Hinweise, Na
 
 **Siehe auch:** [Tag, Woche, Monat und Liste im Kalender](help:user.reserve.calendar-views) · [Eine Buchung im Kalender verschieben oder verlängern](help:user.reserve.calendar-move) · [Eine Buchung im eigenen Kalender speichern](help:user.reserve.calendar-file)
 
-
 ### Tag, Woche, Monat und Liste im Kalender
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie möchten einen Tag, eine Woche oder einen Monat auf einen Blick sehen oder als Liste lesen.
 
-
 ![](assets/help/images/user-reserve-calendar-views.de.b254ff59b.jpg)
-
-
 
 **Schritte**
 
@@ -1339,7 +1161,6 @@ Sie möchten einen Tag, eine Woche oder einen Monat auf einen Blick sehen oder a
 - Halten Sie Strg gedrückt und drehen Sie das Mausrad, um die Stunden höher oder niedriger zu machen.
 
 **Siehe auch:** [Der Kalender-Tab](help:user.reserve.calendar) · [Schließtage und Feiertage](help:user.reserve.closed-days)
-
 
 ### Eine Buchung im Kalender verschieben oder verlängern
 
@@ -1364,17 +1185,13 @@ Ihre Pläne haben sich geändert. Nehmen Sie die Buchung im Kalender und setzen 
 
 **Siehe auch:** [Eine Buchung ändern oder stornieren](help:user.reserve.change) · [Tag, Woche, Monat und Liste im Kalender](help:user.reserve.calendar-views)
 
-
 ### Entscheidungen, die im Kalender auf Sie warten
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie wurden gebeten, etwas zu bestätigen. Die Zahl an **Hinweise** im Kalender sagt, wie viele Entscheidungen auf Sie warten.
 
-
 ![](assets/help/images/user-reserve-calendar-decisions.de.b254ff59b.jpg)
-
-
 
 **Schritte**
 
@@ -1389,17 +1206,13 @@ Sie wurden gebeten, etwas zu bestätigen. Die Zahl an **Hinweise** im Kalender s
 
 **Siehe auch:** [Wenn eine Buchung auf Bestätigung wartet](help:user.reserve.awaiting) · [Validierungsregeln](help:user.validation.overview)
 
-
 ### Den Kalender filtern
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie suchen nur Buchungen oder nur einen Raum. **Filter** zeigt, was Sie brauchen, und lässt den Rest weg.
 
-
 ![](assets/help/images/user-reserve-calendar-filters.de.b254ff59b.jpg)
-
-
 
 **Schritte**
 
@@ -1415,17 +1228,13 @@ Sie suchen nur Buchungen oder nur einen Raum. **Filter** zeigt, was Sie brauchen
 
 **Siehe auch:** [Der Kalender-Tab](help:user.reserve.calendar) · [Tag, Woche, Monat und Liste im Kalender](help:user.reserve.calendar-views)
 
-
 ### Eine Buchung im eigenen Kalender speichern
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie möchten eine Buchung, oder alles auf dem Bildschirm, im Kalender Ihres Smartphones oder Computers haben. Die App schreibt eine Standard-Kalenderdatei, die Google, Outlook, Apple und andere importieren.
 
-
 ![](assets/help/images/user-reserve-calendar-file.de.b254ff59b.jpg)
-
-
 
 **Schritte**
 
@@ -1442,7 +1251,6 @@ Sie möchten eine Buchung, oder alles auf dem Bildschirm, im Kalender Ihres Smar
 
 **Siehe auch:** [Eine Buchung ändern oder stornieren](help:user.reserve.change) · [Der Kalender-Tab](help:user.reserve.calendar)
 
-
 ## Zusammenarbeiten: Mitglieder, Anfragen, Nachrichten und das weitere Netzwerk
 
 In diesem Kapitel:
@@ -1454,17 +1262,13 @@ In diesem Kapitel:
 - [Benachrichtigungen](help:user.collaborate.notifications)
 - [Entdecken](help:user.collaborate.discover), [Ihr öffentliches Profil](help:user.collaborate.public-profile) und [Ihre Besuche als Gast](help:user.collaborate.guest-visits)
 
-
 ### Das Mitgliederverzeichnis
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie möchten sehen, wer in Ihrem Workspace ist, wer heute da ist und wer gleich kommt.
 
-
 ![](assets/help/images/user-collaborate-directory.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1482,17 +1286,13 @@ Sie möchten sehen, wer in Ihrem Workspace ist, wer heute da ist und wer gleich 
 
 **Siehe auch:** [Die Seite eines Mitglieds](help:user.collaborate.member-page) · [Einem Mitglied schreiben](help:user.collaborate.contact)
 
-
 ### Die Seite eines Mitglieds
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie möchten wissen, ob ein Kollege oder eine Kollegin da ist, wann er oder sie als Nächstes kommt und wie Sie ihn oder sie erreichen.
 
-
 ![](assets/help/images/user-collaborate-member-page.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1509,17 +1309,13 @@ Sie möchten wissen, ob ein Kollege oder eine Kollegin da ist, wann er oder sie 
 
 **Siehe auch:** [Einem Mitglied schreiben](help:user.collaborate.contact) · [Die Aktionen des Mitglieds](help:user.members.actions)
 
-
 ### Einem Mitglied schreiben
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie möchten einen Kollegen oder eine Kollegin etwas fragen, ohne den Workspace zu verlassen.
 
-
 ![](assets/help/images/user-collaborate-contact.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1535,17 +1331,13 @@ Sie möchten einen Kollegen oder eine Kollegin etwas fragen, ohne den Workspace 
 
 **Siehe auch:** [Nachrichten](help:user.collaborate.messages)
 
-
 ### Ereignisse und Bestätigungen
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie möchten sehen, was im Workspace geschehen ist und was auf eine Antwort wartet.
 
-
 ![](assets/help/images/user-collaborate-events.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1564,17 +1356,13 @@ Sie möchten sehen, was im Workspace geschehen ist und was auf eine Antwort wart
 
 **Siehe auch:** [Eine Anfrage annehmen oder ablehnen](help:user.collaborate.accept) · [Validierungsregeln](help:user.validation.overview)
 
-
 ### Eine Anfrage annehmen oder ablehnen
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Jemand hat Sie gebeten, etwas zu bestätigen, und Sie möchten antworten.
 
-
 ![](assets/help/images/user-collaborate-accept.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1594,7 +1382,6 @@ Jemand hat Sie gebeten, etwas zu bestätigen, und Sie möchten antworten.
 - Eine Zeile kann einen Fortschritt wie „1/2 Validierungen“ zeigen, wenn die Regel mehrere verlangt.
 
 **Siehe auch:** [Ereignisse und Bestätigungen](help:user.collaborate.events) · [Erforderliche Validierungen](help:user.validation.required-count)
-
 
 ### Was auf Sie wartet
 
@@ -1619,17 +1406,13 @@ Sie möchten einen Ort, der antwortet: Braucht mich heute etwas?
 
 **Siehe auch:** [Ereignisse und Bestätigungen](help:user.collaborate.events)
 
-
 ### Validierungsregeln, Bereich für Bereich
 
 **Zielgruppe:** Inhaber
 
 Sie entscheiden für jede Art von Handlung, ob zuerst eine Person sie bestätigen muss, und wer.
 
-
 ![](assets/help/images/user-validation-overview.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1648,17 +1431,13 @@ Sie entscheiden für jede Art von Handlung, ob zuerst eine Person sie bestätige
 
 **Siehe auch:** [Erforderliche Validierungen](help:user.validation.required-count) · [Die Rollenmatrix](help:user.roles.matrix)
 
-
 ### Erforderliche Validierungen
 
 **Zielgruppe:** Inhaber
 
 Sie legen fest, wie viele Personen bestätigen müssen, bevor die Handlung durchgeht.
 
-
 ![](assets/help/images/user-validation-required-count.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1673,17 +1452,13 @@ Sie legen fest, wie viele Personen bestätigen müssen, bevor die Handlung durch
 
 **Siehe auch:** [Wer validieren darf](help:user.validation.who-may)
 
-
 ### Wer validieren darf
 
 **Zielgruppe:** Inhaber
 
 Sie legen fest, welche Personen die Bestätigung geben dürfen.
 
-
 ![](assets/help/images/user-validation-who-may.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1701,17 +1476,13 @@ Sie legen fest, welche Personen die Bestätigung geben dürfen.
 
 **Siehe auch:** [Ein Inhaber ist erforderlich](help:user.validation.owner-required)
 
-
 ### Ein Inhaber ist erforderlich
 
 **Zielgruppe:** Inhaber
 
 Für manche Handlungen genügt die Zustimmung eines Administrators allein nicht.
 
-
 ![](assets/help/images/user-validation-owner-required.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1725,17 +1496,13 @@ Für manche Handlungen genügt die Zustimmung eines Administrators allein nicht.
 
 **Siehe auch:** [Erforderliche Validierungen](help:user.validation.required-count) · [Ein Inhaber darf die eigene Anfrage bestätigen](help:user.validation.owner-self)
 
-
 ### Ein Inhaber darf die eigene Anfrage bestätigen
 
 **Zielgruppe:** Inhaber
 
 Andere könnten entscheiden, und Sie wollen als Inhaber Ihre eigenen Anfragen trotzdem selbst erledigen. Allein in Ihrem Space brauchen Sie keinen Schalter: Die Anfrage bietet **Selbst entscheiden** an.
 
-
 ![](assets/help/images/user-validation-owner-self.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1751,17 +1518,13 @@ Andere könnten entscheiden, und Sie wollen als Inhaber Ihre eigenen Anfragen tr
 
 **Siehe auch:** [Die eigene Anfrage eines Inhabers automatisch validieren](help:user.validation.auto-validate-owner)
 
-
 ### Nacheinander
 
 **Zielgruppe:** Inhaber
 
 Sie möchten die Bestätigungen der Reihe nach einholen, damit die zweite Person die Entscheidung der ersten sieht.
 
-
 ![](assets/help/images/user-validation-sequential.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1777,17 +1540,13 @@ Sie möchten die Bestätigungen der Reihe nach einholen, damit die zweite Person
 
 **Siehe auch:** [Erforderliche Validierungen](help:user.validation.required-count)
 
-
 ### Die eigene Anfrage eines Inhabers automatisch validieren
 
 **Zielgruppe:** Inhaber
 
 Sie möchten keine Benachrichtigung zu einer Frage, die bereits geklärt ist.
 
-
 ![](assets/help/images/user-validation-auto-validate-owner.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1802,17 +1561,13 @@ Sie möchten keine Benachrichtigung zu einer Frage, die bereits geklärt ist.
 
 **Siehe auch:** [Die eigene Anfrage eines Administrators automatisch validieren](help:user.validation.auto-validate-admin)
 
-
 ### Die eigene Anfrage eines Administrators automatisch validieren
 
 **Zielgruppe:** Inhaber
 
 Sie möchten, dass Administratoren ihre eigenen Buchungen ohne Warten löschen.
 
-
 ![](assets/help/images/user-validation-auto-validate-admin.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1827,17 +1582,13 @@ Sie möchten, dass Administratoren ihre eigenen Buchungen ohne Warten löschen.
 
 **Siehe auch:** [Die eigene Anfrage eines Inhabers automatisch validieren](help:user.validation.auto-validate-owner)
 
-
 ### Nachrichten
 
 **Zielgruppe:** Alle
 
 Sie möchten alle Ihre Unterhaltungen in einer Liste, gleich zu welchem Betrieb oder Server sie gehören.
 
-
 ![](assets/help/images/user-collaborate-messages.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1857,17 +1608,13 @@ Sie möchten alle Ihre Unterhaltungen in einer Liste, gleich zu welchem Betrieb 
 
 **Siehe auch:** [Einem Mitglied schreiben](help:user.collaborate.contact) · [Eine Unterhaltung oder eine Gruppe beginnen](help:user.collaborate.messages-new)
 
-
 ### Eine Unterhaltung oder eine Gruppe beginnen
 
 **Zielgruppe:** Alle
 
 Sie möchten jemandem Neuen schreiben oder mehreren Personen auf einmal.
 
-
 ![](assets/help/images/user-collaborate-messages-new.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1876,10 +1623,7 @@ Sie möchten jemandem Neuen schreiben oder mehreren Personen auf einmal.
 3. Tippen Sie auf die Person; die Unterhaltung öffnet sich.
 4. Für eine Gruppe wählen Sie oben hinter den drei Punkten **Neue Gruppe**, geben ihr einen **Gruppenname**, wählen **Personen hinzufügen** und tippen auf **Gruppe erstellen**.
 
-
 ![](assets/help/images/user-collaborate-messages-group.de.b8fa17aa9.jpg)
-
-
 
 **Gut zu wissen**
 
@@ -1890,7 +1634,6 @@ Sie möchten jemandem Neuen schreiben oder mehreren Personen auf einmal.
 - Wer die Mitglieder verwaltet, liest auch, wie viele Personen des Space kein Konto haben: Sie erhalten keine Nachrichten. **Einladen** listet sie auf, **E-Mail schreiben** öffnet Ihr eigenes Mailprogramm mit ihren Adressen als Blindkopien.
 
 **Siehe auch:** [Nachrichtenanfragen](help:user.collaborate.message-requests)
-
 
 ### Nachrichtenanfragen
 
@@ -1911,17 +1654,13 @@ Jemand, von dem Sie nicht hören wollten, hat Ihnen geschrieben, und Sie entsche
 
 **Siehe auch:** [Jemanden blockieren](help:user.collaborate.block) · [Wer meine Daten sehen kann](help:user.privacy.visibility)
 
-
 ### Jemanden blockieren
 
 **Zielgruppe:** Alle
 
 Sie möchten, dass eine Person Sie nicht mehr sieht und Ihnen nicht mehr schreibt.
 
-
 ![](assets/help/images/user-collaborate-me-privacy--blocked.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1936,17 +1675,13 @@ Sie möchten, dass eine Person Sie nicht mehr sieht und Ihnen nicht mehr schreib
 
 **Siehe auch:** [Nachrichtenanfragen](help:user.collaborate.message-requests)
 
-
 ### Benachrichtigungen
 
 **Zielgruppe:** Alle
 
 Sie möchten wissen, was Sie alarmiert, und auf diesem Gerät Benachrichtigungen ausschalten, wenn Sie es vorziehen.
 
-
 ![](assets/help/images/user-collaborate-notifications.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1963,17 +1698,13 @@ Sie möchten wissen, was Sie alarmiert, und auf diesem Gerät Benachrichtigungen
 
 **Siehe auch:** [Ereignisse und Bestätigungen](help:user.collaborate.events) · [Ihre Daten, Ihre Rechte](help:user.privacy.consent)
 
-
 ### Entdecken
 
 **Zielgruppe:** Alle
 
 Sie möchten Betriebe finden, die sich selbst veröffentlichen, und deren Gastgebern schreiben.
 
-
 ![](assets/help/images/user-collaborate-discover.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -1991,7 +1722,6 @@ Sie möchten Betriebe finden, die sich selbst veröffentlichen, und deren Gastge
 - Inhaber veröffentlichen ihre Seite in ihren Einstellungen.
 
 **Siehe auch:** [Einen Workspace finden](help:user.start.find) · [Eine Unterhaltung oder eine Gruppe beginnen](help:user.collaborate.messages-new)
-
 
 ### Verfügbarkeit suchen
 
@@ -2014,17 +1744,13 @@ Sie wollen wissen, welche der in Entdecken gelisteten Betriebe einen Arbeitsplat
 - Antwortet ein Betrieb nicht, sagt die Seite, dass die Suche unvollständig ist. Das ist nie dasselbe wie kein Platz.
 - Die Installation entscheidet, ob diese Suche angeboten wird.
 
-
 ### Ihr öffentliches Profil
 
 **Zielgruppe:** Alle
 
 Sie möchten, dass Menschen außerhalb Ihrer Spaces ein paar Worte über Sie lesen können.
 
-
 ![](assets/help/images/user-collaborate-me-privacy--public-profile.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2040,7 +1766,6 @@ Sie möchten, dass Menschen außerhalb Ihrer Spaces ein paar Worte über Sie les
 - **Wie andere mich sehen** zeigt vorab, was jedes Publikum sieht.
 
 **Siehe auch:** [Wer meine Daten sehen kann](help:user.privacy.visibility)
-
 
 ### Ihre Besuche als Gast
 
@@ -2061,7 +1786,6 @@ Sie haben darum gebeten, einen Space zu besuchen, ohne Mitglied zu werden, und m
 
 **Siehe auch:** [Entdecken](help:user.collaborate.discover)
 
-
 ## Einstellungen & Profil und Ihre Daten
 
 Alles Persönliche an DesKilo liegt an zwei Orten: in **Ich**, das in jedem Workspace Ihnen gehört, und in den **Einstellungen**, wo ein einzelner Workspace aufbewahrt, was zu Ihrer Mitgliedschaft dort gehört. Was Ihnen gehört, steht auf einer Seite von Ich: [Privatsphäre und Konto](app:/me/account), hinter Ihrem Bild. Dieses Kapitel führt durch beides, dann durch Ihre Datenschutzrechte und die Möglichkeit, einen eigenen Server zu betreiben.
@@ -2074,17 +1798,13 @@ In diesem Kapitel:
 - Datenschutz und Ihre Daten: [wer meine Daten sehen kann](help:user.privacy.visibility), [wer mich sieht](help:user.privacy.audiences), [öffentliches Profil](help:user.privacy.public-profile), [Export](help:user.privacy.export), [Löschen](help:user.privacy.erase), [Anträge auf Betroffenenrechte](help:user.privacy.requests), [Push](help:user.privacy.push), [Fehlerberichte](help:user.privacy.error-reports), [Ihre Rechte](help:user.privacy.consent)
 - [Ihr eigener Server](help:user.backend.server)
 
-
 ### Wie die Einstellungen aufgebaut sind
 
 **Zielgruppe:** Alle
 
 Sie möchten wissen, wo eine Einstellung liegt, bevor Sie danach suchen.
 
-
 ![](assets/help/images/user-settings-overview.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2102,17 +1822,13 @@ Sie möchten wissen, wo eine Einstellung liegt, bevor Sie danach suchen.
 
 **Siehe auch:** [Der Schalter nur für diesen Workspace](help:user.settings.scope) · [Ihr eigener Server](help:user.backend.server)
 
-
 ### Eine Einstellung nur für diesen Workspace wählen
 
 **Zielgruppe:** Alle
 
 Sie möchten in einem Workspace Englisch und in den anderen Französisch, oder nur in einem davon ein dunkles Design.
 
-
 ![](assets/help/images/user-settings-scope.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2129,21 +1845,15 @@ Sie möchten in einem Workspace Englisch und in den anderen Französisch, oder n
 
 **Siehe auch:** [App-Sprache](help:user.profile.settings.language) · [Design](help:user.profile.settings.theme) · [Zahlen und Daten](help:user.profile.settings.regional-formats)
 
-
 ### Ihr Konto und Foto
 
 **Zielgruppe:** Alle
 
 Sie möchten, dass Menschen Sie im Verzeichnis, auf dem Plan und in Nachrichten erkennen.
 
-
 ![](assets/help/images/user-profile-settings-photo.de.b8fa17aa9.jpg)
 
-
-
 ![](assets/help/images/user-profile-settings-photo-sheet.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2159,17 +1869,13 @@ Sie möchten, dass Menschen Sie im Verzeichnis, auf dem Plan und in Nachrichten 
 
 **Siehe auch:** [Profile](help:user.profile.profiles) · [Wer mich sieht](help:user.privacy.audiences)
 
-
 ### Persönliche Angaben
 
 **Zielgruppe:** Alle
 
 Sie möchten, dass Ihre Rechnungen und Briefe Ihren Namen und Ihre Angaben richtig tragen.
 
-
 ![](assets/help/images/user-profile-settings-personal-info.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2186,17 +1892,13 @@ Sie möchten, dass Ihre Rechnungen und Briefe Ihren Namen und Ihre Angaben richt
 
 **Siehe auch:** [Ihre Adresse](help:user.profile.settings.address) · [Ihre USt-IdNr.](help:user.profile.settings.vat-id)
 
-
 ### Ihre Adresse
 
 **Zielgruppe:** Alle
 
 Sie möchten, dass Rechnungen an die richtige Stelle gehen.
 
-
 ![](assets/help/images/user-profile-settings-address.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2211,17 +1913,13 @@ Sie möchten, dass Rechnungen an die richtige Stelle gehen.
 
 **Siehe auch:** [Persönliche Angaben](help:user.profile.settings.personal-info)
 
-
 ### Ihre USt-IdNr.
 
 **Zielgruppe:** Alle
 
 Sie werden als Unternehmen abgerechnet und möchten, dass die Rechnung Ihre Umsatzsteuer-Identifikationsnummer zeigt.
 
-
 ![](assets/help/images/user-profile-settings-vat-id.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2236,17 +1934,13 @@ Sie werden als Unternehmen abgerechnet und möchten, dass die Rechnung Ihre Umsa
 
 **Siehe auch:** [Persönliche Angaben](help:user.profile.settings.personal-info)
 
-
 ### Ihre Zahlungsbedingungen
 
 **Zielgruppe:** Mitglied
 
 Sie möchten wissen, zu welchen Bedingungen Sie abgerechnet werden.
 
-
 ![](assets/help/images/user-profile-settings-payment-terms.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2261,17 +1955,13 @@ Sie möchten wissen, zu welchen Bedingungen Sie abgerechnet werden.
 
 **Siehe auch:** [Ihre USt-IdNr.](help:user.profile.settings.vat-id)
 
-
 ### Ihre WhatsApp-Nummer
 
 **Zielgruppe:** Alle
 
 Sie möchten, dass Kolleginnen und Kollegen Sie auf WhatsApp erreichen, oder die Nummer nicht mehr teilen.
 
-
 ![](assets/help/images/user-profile-settings-whatsapp.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2287,17 +1977,13 @@ Sie möchten, dass Kolleginnen und Kollegen Sie auf WhatsApp erreichen, oder die
 
 **Siehe auch:** [Wer mich sieht](help:user.privacy.audiences)
 
-
 ### Ihre Statuszeile
 
 **Zielgruppe:** Mitglied
 
 Sie möchten eine kurze Zeile neben Ihrem Namen, etwa „Im Gespräch · ab 14:00 wieder da“.
 
-
 ![](assets/help/images/user-profile-settings-status.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2312,7 +1998,6 @@ Sie möchten eine kurze Zeile neben Ihrem Namen, etwa „Im Gespräch · ab 14:0
 - Es steht **Kein Status**, bis Sie einen schreiben.
 
 **Siehe auch:** [Wer mich sieht](help:user.privacy.audiences)
-
 
 ### Standard-Buchungszeitraum
 
@@ -2332,17 +2017,13 @@ Sie buchen meist denselben halben Tag und möchten ihn schon vorgewählt haben.
 
 **Siehe auch:** [Das Buchungsblatt](help:user.reservations.booking-sheet)
 
-
 ### Ihr Badge
 
 **Zielgruppe:** Mitglied
 
 Sie möchten ein Badge oder eine Karte, die Sie an der Tür oder am Kiosk ausweist.
 
-
 ![](assets/help/images/user-profile-settings-badge.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2359,17 +2040,13 @@ Sie möchten ein Badge oder eine Karte, die Sie an der Tür oder am Kiosk auswei
 
 **Siehe auch:** [Ihre Badge-PIN](help:user.profile.settings.badge-pin)
 
-
 ### Ihre Badge-PIN
 
 **Zielgruppe:** Mitglied
 
 Sie möchten sich durch Scannen Ihres Badges anmelden, statt Ihre E-Mail einzutippen.
 
-
 ![](assets/help/images/user-profile-settings-badge-pin.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2386,17 +2063,13 @@ Sie möchten sich durch Scannen Ihres Badges anmelden, statt Ihre E-Mail einzuti
 
 **Siehe auch:** [Ihr Badge](help:user.profile.settings.badge)
 
-
 ### App-Sprache
 
 **Zielgruppe:** Alle
 
 Sie möchten die App in Ihrer eigenen Sprache.
 
-
 ![](assets/help/images/user-profile-settings-language.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2410,17 +2083,13 @@ Sie möchten die App in Ihrer eigenen Sprache.
 
 **Siehe auch:** [Zahlen und Daten](help:user.profile.settings.regional-formats)
 
-
 ### Design
 
 **Zielgruppe:** Alle
 
 Sie möchten die App heller oder dunkler.
 
-
 ![](assets/help/images/user-profile-settings-theme.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2433,7 +2102,6 @@ Sie möchten die App heller oder dunkler.
 - Wie die Sprache lässt es sich nur für einen Workspace festlegen.
 
 **Siehe auch:** [App-Sprache](help:user.profile.settings.language)
-
 
 ### Navigationsstil
 
@@ -2453,17 +2121,13 @@ Sie bevorzugen die untere Leiste oder das Menü, das Sie vom Web kennen.
 
 **Siehe auch:** [Wie die Einstellungen aufgebaut sind](help:user.settings.organisation)
 
-
 ### Zahlen und Daten
 
 **Zielgruppe:** Alle
 
 Sie möchten Beträge und Daten so geschrieben haben, wie Sie sie lesen, unabhängig von der Sprache der App.
 
-
 ![](assets/help/images/user-profile-settings-regional-formats.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2479,17 +2143,13 @@ Sie möchten Beträge und Daten so geschrieben haben, wie Sie sie lesen, unabhä
 
 **Siehe auch:** [Uhr](help:user.profile.settings.clock)
 
-
 ### Uhr
 
 **Zielgruppe:** Alle
 
 Sie bevorzugen Uhrzeiten im 24-Stunden- oder im 12-Stunden-Format.
 
-
 ![](assets/help/images/user-profile-settings-clock.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2504,17 +2164,13 @@ Sie bevorzugen Uhrzeiten im 24-Stunden- oder im 12-Stunden-Format.
 
 **Siehe auch:** [Zeiten in meiner Zeitzone anzeigen](help:user.profile.settings.device-zone)
 
-
 ### Zeiten in meiner Zeitzone anzeigen
 
 **Zielgruppe:** Alle
 
 Sie sind unterwegs und möchten Uhrzeiten so, wie Ihre eigene Uhr sie zeigt.
 
-
 ![](assets/help/images/user-profile-settings-device-zone.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2529,17 +2185,13 @@ Sie sind unterwegs und möchten Uhrzeiten so, wie Ihre eigene Uhr sie zeigt.
 
 **Siehe auch:** [Uhr](help:user.profile.settings.clock)
 
-
 ### Hinweise wiederherstellen
 
 **Zielgruppe:** Alle
 
 Sie haben die Hilfe-Hinweise ausgeblendet und möchten sie nun zurück.
 
-
 ![](assets/help/images/user-profile-settings-restore-hints.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2554,17 +2206,13 @@ Sie haben die Hilfe-Hinweise ausgeblendet und möchten sie nun zurück.
 
 **Siehe auch:** [Wie die Einstellungen aufgebaut sind](help:user.settings.organisation)
 
-
 ### Frontkamera zum Scannen
 
 **Zielgruppe:** Alle
 
 Sie scannen Badges mit einem an der Wand montierten Tablet, dessen Rückkamera zur Wand zeigt.
 
-
 ![](assets/help/images/user-profile-settings-front-camera.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2577,17 +2225,13 @@ Sie scannen Badges mit einem an der Wand montierten Tablet, dessen Rückkamera z
 
 **Siehe auch:** [Ihr Badge](help:user.profile.settings.badge)
 
-
 ### Verknüpfte Konten
 
 **Zielgruppe:** Alle
 
 Sie möchten sich außer mit Ihrer E-Mail auch mit einer anderen Identität anmelden, etwa einem Google-Konto.
 
-
 ![](assets/help/images/user-profile-settings-linked-accounts.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2601,21 +2245,15 @@ Sie möchten sich außer mit Ihrer E-Mail auch mit einer anderen Identität anme
 
 **Siehe auch:** [Profile](help:user.profile.profiles)
 
-
 ### Datenschutz: wer meine Daten sehen kann
 
 **Zielgruppe:** Alle
 
 Sie möchten wissen, wer was über Sie lesen kann und wer tatsächlich nachgesehen hat.
 
-
 ![](assets/help/images/user-privacy-overview.de.b8fa17aa9.jpg)
 
-
-
 ![](assets/help/images/user-privacy-visibility.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2630,17 +2268,13 @@ Sie möchten wissen, wer was über Sie lesen kann und wer tatsächlich nachgeseh
 
 **Siehe auch:** [Wer mich sieht](help:user.privacy.audiences) · [Ihre Daten, Ihre Rechte](help:user.privacy.consent)
 
-
 ### Wählen, wer mich sieht
 
 **Zielgruppe:** Alle
 
 Sie möchten Punkt für Punkt entscheiden, wer Ihren Namen, Ihre Kurzbiografie, Ihre Kontaktdaten und Ihre Anwesenheit sieht.
 
-
 ![](assets/help/images/user-privacy-audiences--card.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2657,7 +2291,6 @@ Sie möchten Punkt für Punkt entscheiden, wer Ihren Namen, Ihre Kurzbiografie, 
 - **Alle Angemeldeten** wird nur für manche Einträge angeboten, etwa **Name und Foto** und **Beruf und Kurzprofil**. **WhatsApp und E-Mail** und **Heute am Ort** gehen nie über Ihre eigenen Orte hinaus.
 
 **Siehe auch:** [Öffentliches Profil](help:user.privacy.public-profile) · [Wer meine Daten sehen kann](help:user.privacy.visibility)
-
 
 ### Sehen, welche Betriebe mich kennen
 
@@ -2688,17 +2321,13 @@ Sie möchten wissen, welche Betriebe Sie kennen, in welcher Eigenschaft und seit
 
 **Siehe auch:** [Wählen, wer mich sieht](help:user.privacy.audiences)
 
-
 ### Ein öffentliches Profil veröffentlichen
 
 **Zielgruppe:** Alle
 
 Sie möchten eine Seite mit Ihrem Namen und ein paar Worten, die Menschen ohne Konto lesen können.
 
-
 ![](assets/help/images/user-privacy-public-profile.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2713,17 +2342,13 @@ Sie möchten eine Seite mit Ihrem Namen und ein paar Worten, die Menschen ohne K
 
 **Siehe auch:** [Wählen, wer mich sieht](help:user.privacy.audiences)
 
-
 ### Meine Daten exportieren
 
 **Zielgruppe:** Alle
 
 Sie möchten eine Kopie von allem, was DesKilo über Sie speichert.
 
-
 ![](assets/help/images/user-privacy-export.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2738,17 +2363,13 @@ Sie möchten eine Kopie von allem, was DesKilo über Sie speichert.
 
 **Siehe auch:** [Anträge auf Betroffenenrechte](help:user.privacy.requests)
 
-
 ### Meine Daten löschen
 
 **Zielgruppe:** Alle
 
 Sie möchten einen Workspace verlassen und Ihre Daten löschen lassen.
 
-
 ![](assets/help/images/user-privacy-erase.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2764,17 +2385,13 @@ Sie möchten einen Workspace verlassen und Ihre Daten löschen lassen.
 
 **Siehe auch:** [Meine Daten exportieren](help:user.privacy.export)
 
-
 ### Anträge auf Betroffenenrechte
 
 **Zielgruppe:** Alle
 
 Sie möchten den Workspace um eine Kopie, eine Berichtigung, eine Einschränkung oder die Löschung bitten und einen Nachweis behalten.
 
-
 ![](assets/help/images/user-privacy-requests.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2789,17 +2406,13 @@ Sie möchten den Workspace um eine Kopie, eine Berichtigung, eine Einschränkung
 
 **Siehe auch:** [Meine Daten exportieren](help:user.privacy.export) · [Meine Daten löschen](help:user.privacy.erase)
 
-
 ### Push-Benachrichtigungen auf diesem Gerät
 
 **Zielgruppe:** Alle
 
 Sie möchten verhindern, dass Benachrichtigungen an dieses Gerät gesendet werden, oder sie wieder einschalten.
 
-
 ![](assets/help/images/user-privacy-push.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2812,7 +2425,6 @@ Sie möchten verhindern, dass Benachrichtigungen an dieses Gerät gesendet werde
 - Ist es an, gehen die Adresse dieses Geräts und jede Benachrichtigung an den Push-Dienst.
 
 **Siehe auch:** [Ihre Daten, Ihre Rechte](help:user.privacy.consent)
-
 
 ### Fehlerberichte senden
 
@@ -2837,17 +2449,13 @@ Sie möchten wissen, was die App sendet, wenn etwas schiefgeht, oder es abstelle
 
 **Siehe auch:** [Ihre Daten, Ihre Rechte](help:user.privacy.consent)
 
-
 ### Ihre Daten, Ihre Rechte
 
 **Zielgruppe:** Alle
 
 Sie möchten noch einmal nachlesen, was Sie zu Ihren Daten akzeptiert haben.
 
-
 ![](assets/help/images/user-privacy-consent.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2862,17 +2470,13 @@ Sie möchten noch einmal nachlesen, was Sie zu Ihren Daten akzeptiert haben.
 
 **Siehe auch:** [Wer meine Daten sehen kann](help:user.privacy.visibility)
 
-
 ### Ihr eigener Server
 
 **Zielgruppe:** Alle
 
 Standardmäßig nutzt die App den Dienst von DesKilo. Ihre Gemeinschaft betreibt womöglich einen eigenen Server, und Sie möchten sich damit verbinden.
 
-
 ![](assets/help/images/user-backend-server.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2889,17 +2493,13 @@ Standardmäßig nutzt die App den Dienst von DesKilo. Ihre Gemeinschaft betreibt
 
 **Siehe auch:** [So betreiben Sie einen eigenen](help:user.backend.how)
 
-
 ### So betreiben Sie einen eigenen
 
 **Zielgruppe:** Alle
 
 Sie leiten eine Gemeinschaft und möchten DesKilo selbst hosten.
 
-
 ![](assets/help/images/user-backend-how.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2914,7 +2514,6 @@ Sie leiten eine Gemeinschaft und möchten DesKilo selbst hosten.
 - Die Betreiberseite, Umgebungen und Bereitstellung, steht im Kapitel für Fortgeschrittene.
 
 **Siehe auch:** [Ihr eigener Server](help:user.backend.server)
-
 
 ## Finanzen
 
@@ -2931,17 +2530,13 @@ In diesem Kapitel:
 - [Wie Beträge angezeigt werden](help:user.money.amounts) und [Ihre Finanzen in allen Workspaces](help:user.money.finances)
 - Für Abrechnungsadministrator:innen: [Rechnungsstellung im Überblick](help:user.money.invoicing)
 
-
 ### Ihre Abrechnung lesen
 
 **Zielgruppe:** Mitglied
 
 Sie möchten wissen, wo der Monat steht: was Sie genutzt haben, was es kostet und was noch zu begleichen ist.
 
-
 ![](assets/help/images/user-money-statement--top.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2961,17 +2556,13 @@ Sie möchten wissen, wo der Monat steht: was Sie genutzt haben, was es kostet un
 
 **Siehe auch:** [Offenes bezahlen](help:user.money.payments) · [Was jede Buchung gekostet hat](help:user.money.usage)
 
-
 ### Wenn ein Monat in Rechnung gestellt wurde
 
 **Zielgruppe:** Mitglied
 
 Sie möchten wissen, welcher Betrag maßgeblich ist, sobald der Workspace Ihnen für einen Monat eine Rechnung geschickt hat.
 
-
 ![](assets/help/images/user-money-statement-invoiced--card.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -2986,17 +2577,13 @@ Sie möchten wissen, welcher Betrag maßgeblich ist, sobald der Workspace Ihnen 
 
 **Siehe auch:** [Ihre Rechnungen](help:user.money.invoices)
 
-
 ### Offenes bezahlen
 
 **Zielgruppe:** Mitglied
 
 Sie möchten Ihren Saldo begleichen und wissen, wie der Workspace das Geld erwartet.
 
-
 ![](assets/help/images/user-money-payments.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -3014,17 +2601,13 @@ Sie möchten Ihren Saldo begleichen und wissen, wie der Workspace das Geld erwar
 
 **Siehe auch:** [Eine Zahlung erfassen](help:user.money.payments.record) · [Eine Ausgabe einreichen](help:user.money.expense)
 
-
 ### Eine Zahlung erfassen
 
 **Zielgruppe:** Mitglied
 
 Sie haben per Überweisung, bar oder auf anderem Weg bezahlt und möchten, dass der Workspace es erfährt.
 
-
 ![](assets/help/images/user-money-payments-record.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -3043,17 +2626,13 @@ Sie haben per Überweisung, bar oder auf anderem Weg bezahlt und möchten, dass 
 
 **Siehe auch:** [Offenes bezahlen](help:user.money.payments) · [Finanzmeldungen](help:user.money.alerts)
 
-
 ### Ihre Rechnungen
 
 **Zielgruppe:** Mitglied
 
 Sie möchten eine Rechnung finden, sehen, ob sie bezahlt ist, und ihr PDF erhalten.
 
-
 ![](assets/help/images/user-money-invoices.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -3062,10 +2641,7 @@ Sie möchten eine Rechnung finden, sehen, ob sie bezahlt ist, und ihr PDF erhalt
 3. Tippen Sie auf eine Rechnung, um sie zu öffnen.
 4. Tippen Sie auf **Schnellansicht**, um sie auf dem Bildschirm zu lesen, auf **PDF herunterladen**, um sie zu speichern, oder auf **PDF teilen**, um sie zu versenden.
 
-
 ![](assets/help/images/user-money-invoices-detail.de.b8fa17aa9.jpg)
-
-
 
 **Gut zu wissen**
 
@@ -3078,17 +2654,13 @@ Sie möchten eine Rechnung finden, sehen, ob sie bezahlt ist, und ihr PDF erhalt
 
 **Siehe auch:** [Offenes bezahlen](help:user.money.payments) · [Ihre Finanzen in allen Workspaces](help:user.money.finances)
 
-
 ### Was jede Buchung gekostet hat
 
 **Zielgruppe:** Mitglied · Administrator:in
 
 Sie möchten Buchung für Buchung sehen, was in diesem Monat berechnet wurde.
 
-
 ![](assets/help/images/user-money-usage.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -3106,17 +2678,13 @@ Sie möchten Buchung für Buchung sehen, was in diesem Monat berechnet wurde.
 
 **Siehe auch:** [Berichte](help:user.money.reports) · [Das Buchungsblatt](help:user.reservations.booking-sheet)
 
-
 ### Finanzmeldungen
 
 **Zielgruppe:** Mitglied · Administrator:in
 
 Sie möchten sehen, was in Gelddingen auf Sie wartet, ohne den ganzen Feed zu lesen.
 
-
 ![](assets/help/images/user-money-alerts.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -3132,17 +2700,13 @@ Sie möchten sehen, was in Gelddingen auf Sie wartet, ohne den ganzen Feed zu le
 
 **Siehe auch:** [Eine Ausgabe genehmigen oder ablehnen](help:user.money.expense.approve)
 
-
 ### Berichte: Schnellansicht, Download, Teilen
 
 **Zielgruppe:** Mitglied
 
 Sie möchten ein Dokument über Ihr eigenes Geld, zum Lesen, Aufbewahren oder Weitergeben an Ihre Buchhaltung.
 
-
 ![](assets/help/images/user-money-reports.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -3151,10 +2715,7 @@ Sie möchten ein Dokument über Ihr eigenes Geld, zum Lesen, Aufbewahren oder We
 3. Tippen Sie auf einen Bericht: **Meine Konditionen**, **Zahlungsbericht**, **Verbrauchsbericht** oder **Monatsabrechnung (PDF)**.
 4. Wählen Sie **Schnellansicht**, **PDF herunterladen** oder **PDF teilen**.
 
-
 ![](assets/help/images/user-money-reports-actions.de.b8fa17aa9.jpg)
-
-
 
 **Gut zu wissen**
 
@@ -3164,17 +2725,13 @@ Sie möchten ein Dokument über Ihr eigenes Geld, zum Lesen, Aufbewahren oder We
 
 **Siehe auch:** [Ihre Rechnungen](help:user.money.invoices) · [Ihre verhandelten Preise](help:user.money.negotiation)
 
-
 ### Ihre verhandelten Preise
 
 **Zielgruppe:** Mitglied
 
 Sie möchten wissen, ob Sie den Tarif des Workspace zahlen oder einen eigens für Sie vereinbarten Preis.
 
-
 ![](assets/help/images/user-money-negotiation--card.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -3190,7 +2747,6 @@ Sie möchten wissen, ob Sie den Tarif des Workspace zahlen oder einen eigens fü
 - Eine Vereinbarung können Sie hier nicht ändern; eine Administrator:in schlägt sie vor. Siehe [Preisverhandlung](help:user.members.negotiation).
 
 **Siehe auch:** [Ihre Abrechnung lesen](help:user.money.statement)
-
 
 ### Ein Dokument aus der Bibliothek öffnen
 
@@ -3212,17 +2768,13 @@ Sie möchten die Satzung, eine Anleitung oder die Abschlüsse lesen, die Ihr Wor
 
 **Siehe auch:** [Berichte](help:user.money.reports)
 
-
 ### Eine Ausgabe einreichen
 
 **Zielgruppe:** Mitglied
 
 Sie haben etwas für den Raum bezahlt und möchten, dass der Workspace es Ihnen erstattet.
 
-
 ![](assets/help/images/user-money-expense.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -3241,7 +2793,6 @@ Sie haben etwas für den Raum bezahlt und möchten, dass der Workspace es Ihnen 
 - Was Sie regelmäßig auslegen, hat einen eigenen Zugang, **Geplante Ausgaben**, neben dieser Schaltfläche. Was das Unternehmen regelmäßig an einen Lieferanten zahlt, erfassen Sie unter [Wiederkehrende Kosten](help:user.money.purchases.recurring).
 
 **Siehe auch:** [Eine Ausgabe genehmigen oder ablehnen](help:user.money.expense.approve)
-
 
 ### Die Umsatzsteuer einer Ausgabe
 
@@ -3265,17 +2816,13 @@ Eine Ausgabe enthält Umsatzsteuer, und der Raum soll den richtigen Teil davon a
 
 **Siehe auch:** [Eine Ausgabe einreichen](help:user.money.expense) · [Die Schweizer Abrechnung: Ziffern 205 und 383](help:user.money.vat.ch-return)
 
-
 ### Eine Ausgabe genehmigen oder ablehnen
 
 **Zielgruppe:** Administrator:in · Inhaber
 
 Eine Ausgabe wartet, und Sie entscheiden, ob der Workspace sie bezahlt.
 
-
 ![](assets/help/images/user-money-expense-approve.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -3291,7 +2838,6 @@ Eine Ausgabe wartet, und Sie entscheiden, ob der Workspace sie bezahlt.
 - **Finanzmeldungen** in Finanzen erscheint nur, wenn die Funktion **Ereignis-Tab** eingeschaltet ist.
 
 **Siehe auch:** [Finanzmeldungen](help:user.money.alerts)
-
 
 ### Die Seite Verkauf
 
@@ -3316,21 +2862,15 @@ Sie möchten alles, was der Raum verkauft und in Rechnung stellt, an einem Ort f
 
 **Siehe auch:** [Rechnungsstellung im Überblick](help:user.money.invoicing) · [Die Seite Einkauf und Einkauf / Ausgabe hinzufügen](help:user.money.purchases)
 
-
 ### Einen Gästepass verkaufen und widerrufen
 
 **Zielgruppe:** Administrator:in · Inhaber
 
 Ein Gast, der kein Mitglied ist, nimmt einen Platz für einen Tag oder einige Stunden, zahlt am Empfang und erhält eine Rechnung.
 
-
 ![](assets/help/images/user-money-guest-passes--sale.en.b37e2c0fb.jpg)
 
-
-
 *Verkaufte Pässe*
-
-
 
 **Schritte**
 
@@ -3347,7 +2887,6 @@ Ein Gast, der kein Mitglied ist, nimmt einen Platz für einen Tag oder einige St
 - Ein Stundenpass gilt für einen Tag; ein Tagespass dauert 1 bis 31 Tage.
 
 **Siehe auch:** [Die Seite Verkauf](help:user.money.sales) · [Eine Rechnung verfolgen](help:user.invoicing.open)
-
 
 ### Die Seite Einkauf und Einkauf / Ausgabe hinzufügen
 
@@ -3375,7 +2914,6 @@ Sie haben etwas für den Raum gekauft, oder ein Lieferant hat eine Rechnung gesc
 - **Einkäufe** listet Lieferantenrechnungen und die Belege, die Mitglieder für den Raum bezahlt haben, jeweils ein Beleg. Die Reiter heißen **Belege** und **Zu zahlen**.
 
 **Siehe auch:** [Eine Ausgabe einreichen](help:user.money.expense) · [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills)
-
 
 ### Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung
 
@@ -3405,7 +2943,6 @@ Ein Lieferant hat eine Rechnung geschickt, und der Raum soll sie schulden, mit d
 - Eine Rechnung zu erfassen braucht **Lieferantenrechnungen erfassen**. Über sie zu entscheiden braucht **Ausgaben genehmigen**.
 
 **Siehe auch:** [Was der Raum schuldet: Zu zahlen](help:user.money.purchases.to-pay) · [Lieferantensalden](help:user.money.suppliers.balance)
-
 
 ### Wo eine Lieferantenrechnung steht
 
@@ -3439,7 +2976,6 @@ Sie möchten auf einen Blick sehen, worauf eine Lieferantenrechnung wartet, und 
 
 **Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills) · [Was der Raum schuldet: Zu zahlen](help:user.money.purchases.to-pay)
 
-
 ### Eine Lieferantenrechnung ausfüllen
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -3472,7 +3008,6 @@ Vor Ihnen liegt der Beleg des Lieferanten, und Sie wollen erfassen, was er berec
 
 **Siehe auch:** [Die Kategorie einer Lieferantenrechnung](help:user.money.purchases.category) · [Ausgabenkategorien](help:user.money.expense.categories) · [Eine Lieferung erfassen](help:user.money.purchases.delivery)
 
-
 ### Einen Rechnungsentwurf ändern
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -3493,7 +3028,6 @@ Sie haben eine Lieferantenrechnung gespeichert und wollen sie korrigieren, bevor
 - Nur ein Entwurf lässt sich bearbeiten, und es braucht **Lieferantenrechnungen erfassen**.
 
 **Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills) · [Eine Lieferantenrechnung ausfüllen](help:user.money.purchases.bill-form)
-
 
 ### Eine Lieferung erfassen
 
@@ -3526,7 +3060,6 @@ Die Ware einer Bestellung ist gekommen, und Sie wollen festhalten, was angekomme
 
 **Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills)
 
-
 ### Die Gutschrift eines Lieferanten erfassen
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -3550,7 +3083,6 @@ Ein Lieferant nimmt einen Teil einer Rechnung zurück, zum Beispiel für abgeleh
 
 **Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills) · [Eine Lieferung erfassen](help:user.money.purchases.delivery)
 
-
 ### Die Kategorie einer Lieferantenrechnung
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -3571,7 +3103,6 @@ Sie möchten jede Lieferantenrechnung danach einordnen, wofür das Geld ausgegeb
 - Ein Entwurf behält eine Kategorie, die nach ihrer Wahl zurückgezogen wurde; für keine andere Rechnung wird eine zurückgezogene Kategorie angeboten. Der Filter bietet auch zurückgezogene Kategorien an, damit ältere Rechnungen darunter zu finden bleiben.
 
 **Siehe auch:** [Ausgabenkategorien](help:user.money.expense.categories) · [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills)
-
 
 ### Was der Raum schuldet: Zu zahlen
 
@@ -3598,7 +3129,6 @@ Sie möchten sehen, was der Raum noch schuldet, und erfassen, was bezahlt wurde.
 
 **Siehe auch:** [Die Seite Geld](help:user.money.cash)
 
-
 ### Wiederkehrende Kosten
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
@@ -3623,7 +3153,6 @@ Das Unternehmen zahlt regelmäßig an einen Lieferanten, etwa für das Internet 
 
 **Siehe auch:** [Die Rechnungen wiederkehrender Kosten zuordnen](help:user.money.purchases.recurring-bills) · [Den Preis wiederkehrender Kosten ändern oder sie beenden](help:user.money.purchases.recurring-change)
 
-
 ### Die Rechnungen wiederkehrender Kosten zuordnen
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
@@ -3646,7 +3175,6 @@ Eine Rechnung oder eine Lastschrift ist gekommen und soll an die Stelle dessen t
 
 **Siehe auch:** [Eine Lieferantenrechnung ausfüllen](help:user.money.purchases.bill-form) · [Bankbewegungen zuordnen](help:user.money.bank.lines)
 
-
 ### Den Preis wiederkehrender Kosten ändern oder sie beenden
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
@@ -3666,7 +3194,6 @@ Der Lieferant berechnet einen neuen Preis, oder der Vertrag ist vorbei.
 - Was nach dem letzten Tag erwartet wird, entfällt. Termine, denen eine Rechnung zugeordnet ist, bleiben.
 
 **Siehe auch:** [Wiederkehrende Kosten](help:user.money.purchases.recurring)
-
 
 ### Der Mietvertrag der Räume
 
@@ -3694,7 +3221,6 @@ Der Raum mietet seine Räumlichkeiten, und Sie möchten Miete und Nebenkosten ei
 
 **Siehe auch:** [Mietfälligkeiten und die Rechnungen, die sie decken](help:user.money.purchases.commitments) · [Lieferantensalden](help:user.money.suppliers.balance)
 
-
 ### Mietfälligkeiten und die Rechnungen, die sie decken
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
@@ -3716,7 +3242,6 @@ Der Mietvertrag oder ein gemieteter Raum erwartet jeden Monat Miete, und Sie mö
 - Eine akzeptierte Abweichung geht an die Validierenden: Nichts ändert sich, bevor sie entscheiden.
 
 **Siehe auch:** [Der Mietvertrag der Räume](help:user.money.purchases.lease) · [Gemietete Räume](help:user.money.purchases.rented-rooms)
-
 
 ### Gemietete Räume
 
@@ -3745,7 +3270,6 @@ Der Raum mietet Räume bei einem Vermieter, und Mitglieder sollen sie nur währe
 
 **Siehe auch:** [Mietfälligkeiten und die Rechnungen, die sie decken](help:user.money.purchases.commitments)
 
-
 ### Das Anlagenverzeichnis
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
@@ -3770,7 +3294,6 @@ Der Raum hat langlebige Ausstattung gekauft, und Sie möchten sie erfassen und s
 
 **Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills)
 
-
 ### Die Seite Geld
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -3793,7 +3316,6 @@ Sie möchten das erfasste Geld sehen, das hereinkam und hinausging, und was noch
 
 **Siehe auch:** [Was der Raum schuldet: Zu zahlen](help:user.money.purchases.to-pay)
 
-
 ### Bankkonten
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -3811,7 +3333,6 @@ Ein Bankkonto ist ein einziger Datensatz des Unternehmens: das Konto, in das sei
 - **Auszüge ohne Konto** listet die Namen, unter denen Auszüge eingelesen wurden und die noch kein Konto trägt. Tippen Sie auf **Einem Konto hinzufügen**, um einen Namen seinem Konto hinzuzufügen: Seine Auszüge gehören dann zu diesem Konto.
 - Ein Name, eine IBAN oder eine Kennung gehört nur zu einem Konto.
 - Ein nicht mehr genutztes Konto wird archiviert: Seine Auszüge behalten es.
-
 
 ### Bankbewegungen zuordnen
 
@@ -3862,7 +3383,6 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 - Eine Rechnung bezahlen oder diese Zahlung zurücknehmen erfordert **Zahlungen an Mitglieder erfassen**; einen Geldeingang zuordnen oder als Zahlung eines Kunden erfassen erfordert **Rechnungen ausstellen & Zahlungen zuordnen**.
 - Die Erstattung eines Lieferanten nimmt den kleineren Betrag: was von der Bewegung oder was von der Gutschrift übrig ist. Eine größere Bewegung bleibt mit dem Rest offen, für eine andere Gutschrift desselben Lieferanten. Kosten und Umsatzsteuer werden nicht gebucht: Das hat die Gutschrift schon getan. Zum Zurücknehmen tippen Sie auf die Bewegung, auf **Erstattung rückgängig machen**, falls ein Teil noch offen ist, und nennen den Grund: Der Lieferant schuldet den Betrag wieder. In einem abgeschlossenen Buchungszeitraum geht beides nicht. Beides erfordert **Zahlungen an Mitglieder erfassen**.
 
-
 ### Katalog der Mitgliedschaften und Karten
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -3884,7 +3404,6 @@ Alles, was ein Kunde kauft, um das Unternehmen zu nutzen, steht auf einer Seite:
 - Ein Tagespaket gilt bis zum Ende des Monats, in dem es gekauft wurde; eine Karte für ihre Monate oder ohne Ablauf.
 - Mit eingeschaltetem Katalog nutzt eine Platzbuchung über den Monatsanteil hinaus die in Halbtagen gezählten Karten des Mitglieds, die zuerst ablaufenden zuerst; eine stornierte oder verschobene Buchung gibt die Halbtage zurück.
 - Die Seite dient zum Lesen und Finden: Ein Eintrag wird weiterhin auf der Seite geändert, die ihn führt.
-
 
 ### Ausgabenkategorien
 
@@ -3910,7 +3429,6 @@ Die Kategorien, unter denen eine Ausgabe, ein Beleg oder eine Lieferantenrechnun
 - Auf der Rechnung können Sie anders wählen, und Ihre Wahl bleibt. Ein neuer üblicher Satz oder Anteil ändert keine schon gespeicherte Rechnung.
 
 **Siehe auch:** [Eine Lieferantenrechnung ausfüllen](help:user.money.purchases.bill-form)
-
 
 ### Leistungskategorien
 
@@ -3951,7 +3469,6 @@ Die Nummern, die die Datei eines Steuerberaters braucht, werden einmal je Ausste
 - Ein Export, der von einem Profil ausging, zeigt es im Exportprotokoll, was auch später mit dem Profil geschieht.
 - Die Beraternummer hat 1 bis 7 Ziffern, die Mandantennummer 1 bis 5; die Kontenlänge liegt zwischen 4 und 8.
 
-
 ### Profile für die Umsatzsteuer-Voranmeldung
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -3970,7 +3487,6 @@ Wer die Umsatzsteuererklärungen abgibt, wird je Land festgehalten, mit dem Tag,
 - Eine Erklärung hält beim Erstellen das Unternehmen fest, wie es ist, und die Zeile, die am letzten Tag des Zeitraums gilt. Erneut erstellt, übernimmt sie beides neu; abgegeben, behält sie es.
 - Fragt eine Umsatzsteuerdatei zum ersten Mal die Angaben des Landes ab (die italienische erklärende Person, die spanischen Kennzeichen, die Steuernummer), werden die Antworten hier ab dem ersten Tag des Zeitraums festgehalten: Die nächste Datei fragt nichts mehr.
 - Eine Erklärung, die vor dieser Funktion abgegeben wurde, hat keine festgehaltenen Angaben: Ihre Datei fragt sie erneut ab und sagt es.
-
 
 ### Zahlungsprofile
 
@@ -3996,7 +3512,6 @@ Ein Zahlungsprofil sagt, wann eine Rechnung oder Eingangsrechnung fällig ist: d
 - Die Texte, die das Unternehmen schon als Zahlungsbedingungen druckte, bleiben in einem eingebauten Profil, **Die Bedingungen des Unternehmens**, das dort der Standard ist, wo die Mahneinstellungen ihre Tage angeben.
 - Ein Angebot behält das Profil, mit dem es versandt wurde; eine Änderung beginnt damit, und die Rechnung aus dem angenommenen Angebot wird unter ihm ausgestellt. Die ausgestellte Rechnung druckt die Bedingungen dieses Profils, nicht die des Kunden, ebenso das Angebot selbst.
 
-
 ### Lieferantenkontakte und Bedingungen
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4021,7 +3536,6 @@ Ein Lieferant hat Kontakte mit je einer Rolle, einer davon ist sein bevorzugter 
 - Eine neue Rechnung des Lieferanten schlägt ihr Fälligkeitsdatum vor: das Rechnungsdatum (oder heute) plus die Tage bis zur Fälligkeit. Die Bestellung und ihre E-Mail nennen den bevorzugten Einkaufskontakt.
 - Die Zuordnung eines Lieferantenartikels zu einem Artikel (**Lager → Artikel → Lieferantenartikel bearbeiten**) trägt auch, was ein Einkauf braucht, alles optional: eine **Einkaufsbeschreibung**, den **Preis ohne MwSt.** je Einheit, in der Sie einkaufen, die **Mindestbestellmenge** (ein Vielfaches des **Bestellvielfachen**) und die **Lieferzeit in Tagen**. Wählen Sie diesen Artikel in einer Bestellung beim Lieferanten, beginnt eine leere Zeile damit: Beschreibung, Einheit, die auf Mindestmenge und Vielfaches angehobene Menge, Preis und, aus der Lieferzeit, der erwartete Tag (der längste der Zeilen, sonst der des Lieferanten). Was Sie eingegeben haben, bleibt, und die Bestellung behält, womit sie begann: Eine spätere Änderung des Artikels schreibt sie nie um. Ein Preis in einer anderen Währung als der der Bestellung wird unter dem Feld gezeigt und nicht angewendet.
 
-
 ### Lieferantensalden
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4035,7 +3549,6 @@ Ein Lieferant, der auch eines Ihrer Mitglieder oder einer Ihrer Rechnungskunden 
 Ein Lieferant oder eine Lehrkraft mit eigenem Unternehmen bei DesKilo kann auch mit diesem Unternehmen verknüpft werden, mit dessen Zustimmung. Der Datensatz oder das Blatt der Lehrkraft zeigt es dann unter **Verknüpftes Unternehmen**: siehe [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link).
 
 Ist die Verknüpfung einer Lehrkraft mit ihrem Unternehmen bestätigt, können Sie diesem Unternehmen auch erlauben, die von der Lehrkraft bei Ihnen gehaltenen Kurse zu lesen, um Ihnen Rechnungen zu stellen: Schalten Sie an der Verknüpfung der Lehrkraft **Gehaltene Kurse und ihre Stunden mit …** ein. Gelesen wird Monat für Monat jeder gehaltene Kurs (beendet und nicht abgesagt) mit Tag, Zeiten und Leistung sowie die Stunden insgesamt; sonst nichts von Ihrem Unternehmen: kein Raum, keine Teilnehmenden, kein Preis. Schalten Sie es aus, um die Freigabe zurückzunehmen. Im Unternehmen der Lehrkraft erscheinen die Kurse in Ihrem Datensatz als Rechnungskunde unter **Für diesen Kunden gehaltene Kurse**, sobald dieser Kunde mit Ihrem Unternehmen verknüpft ist.
-
 
 ### Rechnungskunden
 
@@ -4055,7 +3568,6 @@ Ein Kunde kann auch einer Ihrer Lieferanten sein. Dürfen Sie Einkäufe und Rech
 
 Ein Kunde, der selbst DesKilo nutzt, kann mit seinem Unternehmen verknüpft werden: siehe [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link).
 
-
 ### Kontozugang für einen Rechnungskunden
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4067,7 +3579,6 @@ Wählen Sie **Einladungscode erstellen**. Der Code wird einmal angezeigt, mit se
 Die Liste zeigt jede Einladung als eingeladen, liest, abgelaufen oder beendet. **Zugang beenden** stoppt das Lesen ab dann; nichts wird gelöscht, die Rechnungen und ihr Verlauf bleiben unverändert. Der Kunde ist nie ein Mitglied: Aus dem Zugang folgen keine Buchung, kein Verzeichnis, keine Community, keine Rolle und kein Tarif. Kann die Liste nicht gelesen werden, versuchen Sie es erneut, statt sie für leer zu halten; kommt eine Antwort nicht an, wählen Sie **Einladungscode erstellen** noch einmal: Dieselbe Anfrage ergibt dieselbe Einladung, nie eine zweite.
 
 **Siehe auch:** [Rechnungskunden](help:user.money.customers.billing)
-
 
 ### Mit einem verknüpften Unternehmen arbeiten
 
@@ -4094,7 +3605,6 @@ Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist,
 - Jede Seite beendet die Verknüpfung mit **Verknüpfung beenden**. Deren Angaben, das Schreiben aus dem Datensatz und die Liste des Gemieteten enden dann. Ihre Datensätze und Dokumente bleiben.
 
 **Siehe auch:** [Rechnungskunden](help:user.money.customers.billing) · [Kontozugang für einen Rechnungskunden](help:user.money.customers.access)
-
 
 ### Eine Kundenrechnung ohne Monat
 
@@ -4129,7 +3639,6 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 
 **Siehe auch:** [Rechnungskunden](help:user.money.customers.billing) · [Rechnungen ohne Monat bezahlen](help:user.money.finances.standalone)
 
-
 ### Waren auf einer Rechnung
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4144,7 +3653,6 @@ Eine Zeile mit **Aus dem Bestand verkauft** auf einer Rechnung ohne Monat (oder 
 - Eine Monatsrechnung trägt keine Lagerartikel, und ihr Bestand bleibt unberührt.
 
 **Siehe auch:** [Eine Kundenrechnung ohne Monat](help:user.money.invoices.standalone) · [Eine Zeile aus Ihren Leistungen wählen](help:user.money.lines.service)
-
 
 ### Gutschriften
 
@@ -4177,7 +3685,6 @@ Eine Gutschrift korrigiert eine zu Recht ausgestellte Rechnung ohne Monat: Der K
 
 **Siehe auch:** [Eine Gutschrift zurückzahlen](help:user.money.invoices.pay-back) · [Eine Kundenrechnung ohne Monat](help:user.money.invoices.standalone) · [Waren auf einer Rechnung](help:user.money.invoices.goods)
 
-
 ### Eine Gutschrift zurückzahlen
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4201,7 +3708,6 @@ Das Unternehmen schuldet einem Kunden Geld aus einer Gutschrift. Sie erfassen, w
 
 **Siehe auch:** [Gutschriften](help:user.money.invoices.credit-note) · [Den Betrag als Guthaben behalten](help:user.money.invoices.keep-credit)
 
-
 ### Den Betrag als Guthaben behalten
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4222,7 +3728,6 @@ Der Kunde kauft wieder ein und ist einverstanden, den Betrag einer Gutschrift f�
 - Für die zweite Person gelten dieselben Regeln wie bei einer Rückzahlung.
 
 **Siehe auch:** [Eine Gutschrift zurückzahlen](help:user.money.invoices.pay-back) · [Eine erhaltene Zahlung zuordnen](help:user.invoicing.payments)
-
 
 ### Angebote
 
@@ -4247,7 +3752,6 @@ Wie lange ein neues Angebot gültig bleibt, wenn Sie kein Enddatum angeben, und 
 **Positionsnummern.** Jede Position eines Angebots oder Kundenauftrags hat eine Nummer mit höchstens vier Ziffern, und die Positionen stehen in der Reihenfolge ihrer Nummern. Ein neues Dokument nummeriert seine Positionen 0010, 0020, 0030; eine am Ende hinzugefügte Position erhält die letzte Nummer plus 10. Die Pfeile neben der Nummer einer Position verschieben sie nach oben oder unten: Sie erhält eine Nummer zwischen ihren neuen Nachbarn (ganz oben die Hälfte der ersten) und die anderen Positionen behalten ihre. Nur wenn dort keine Nummer frei ist, rücken die folgenden Positionen um eins auf, bis zur nächsten Lücke, und ein Hinweis nennt die geänderten Positionen. Sie können eine Nummer selbst eingeben, so geschrieben, wie Sie sie wollen (007 bleibt 007): nur Ziffern, von 1 bis 9999, und keine, die eine andere Position schon hat (007 und 0007 sind dieselbe Nummer). **Positionen neu nummerieren** setzt jede Position auf 0010, 0020, … zurück. Ein aus einem Angebot erstellter Auftrag behält die Nummern des Angebots, und das gedruckte Angebot und die Auftragsbestätigung zeigen sie. Der Abstand von 10 ist Ihre Einstellung **Positionen von Angeboten und Aufträgen zählen in Schritten von** in den Arbeitsbereichseinstellungen.
 
 Bei einem gesendeten Angebot öffnet **PDF teilen** das Angebot als Dokument: ein Angebot mit eigener Referenz und Gültigkeit, dem Kunden, den Positionen und dem, was sie ergeben, so wie beim Senden festgeschrieben (netto, Umsatzsteuer je Satz und Gesamtbetrag). Es ist nie eine Rechnung und trägt keine Rechnungsnummer. Sie können es ansehen, speichern oder teilen.
-
 
 ### Kundenaufträge
 
@@ -4311,7 +3815,6 @@ Ein Auftrag ist keine Rechnung: Durch ihn ist nichts geschuldet, gebucht oder be
 
 **Die Auftragsbestätigung.** Ein bestätigter Auftrag hat sein Dokument: Wählen Sie unter **Auftragsbestätigung** **Ansehen**, um es anzuzeigen, zu speichern oder zu teilen, wie bei einem Angebot. Sie trägt die Nummer des Auftrags, den Tag der Aufnahme und den Wunschtermin, die eigene Referenz Ihres Kunden, das Angebot, aus dem der Auftrag stammt, die Positionen mit ihren Beträgen, wie sie bestätigt wurden, die Umsatzsteuer je Satz und die Zahlungsbedingungen, die der Auftrag nennt. Sie ist keine Rechnung und trägt keine Rechnungsnummer. Ist der Briefstandard eingeschaltet, steht die Adresse Ihres Kunden im Fenster des Umschlags. Liegt ein Preis unter dem Listenpreis, steht der Listenpreis daneben, gegebenenfalls mit dem abgezogenen Prozentsatz. Gibt es einen Rabatt auf den Auftrag, steht er unter den Daten des Auftrags.
 
-
 ### Eine Zeile aus Ihren Leistungen wählen
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4327,7 +3830,6 @@ Auf einem Angebot und auf einer Rechnung ohne Monat kann jede Zeile aus Ihrem Le
 - Artikel im Bestand sind keine Leistungen: Wählen Sie sie in der Zeile mit **Aus dem Bestand verkauft**.
 - Eine Leistung, die nicht zu Ihren aktiven Leistungen gehört, wird beim Speichern des Angebots oder des Entwurfs abgelehnt, die Zeile wird genannt.
 
-
 ### Waren getrennt von der Rechnung liefern
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4337,7 +3839,6 @@ Sie stellen Waren jetzt in Rechnung und übergeben sie später, auf einmal oder 
 Mit eingeschalteten **Warenlieferungen** (unter dem Lager) bucht das Ausstellen einer Rechnung nichts aus dem Lager aus: jede Warenzeile behält ihre Menge **Zu liefern**. Die ausgestellte Rechnung und das angenommene Angebot führen ihre Warenzeilen mit dem, was von jeder noch übrig ist, und wer Rechnungen ausstellt, drückt **Liefern**, gibt ein, was jetzt je Zeile geht, und bestätigt. Eine Zeile nimmt nicht mehr, als übrig ist; eine Menge von null wird einfach nicht geliefert. Die Waren verlassen das Lager mit der Lieferung, so wie die Rechnung sie früher ausbuchte, und die Lieferungen stehen unter den Zeilen. Auf ein Angebot gelieferte Waren zählen, wenn das Angebot zur Rechnung wird, die dann nichts mehr ausbucht. Das Stornieren der Rechnung oder eine Gutschrift auf eine Zeile bringt nur zurück, was geliefert wurde.
 
 Jede Lieferung druckt ihren **Lieferschein**: der Kunde im Fenster, der Tag, an dem die Waren gingen, die Rechnung oder das Angebot, auf das sie verkauft wurden, jede Zeile mit dem, was diese Lieferung nahm und was davon übrig ist, und kein Preis. In der Demo hat das Referenzunternehmen zwanzig Tassen in Rechnung gestellt und zwölf geliefert: acht sind noch zu liefern.
-
 
 ### Leistungsaufträge
 
@@ -4369,10 +3870,7 @@ Wird ein Schritt abgelehnt, weil sich der Auftrag inzwischen geändert hat, wird
 
 **Was am ersten Tag in Ihren Regalen liegt.** **Eingeben, was in Ihren Regalen liegt** zeigt jeden Artikel, der noch nie bewegt wurde, in einer eigenen Zeile. Tragen Sie ein, an welchem Ort er liegt, wie viel davon da ist und was eine Einheit vor MwSt. gekostet hat. Lassen Sie die Kosten leer, wenn niemand sie kennt: Die Ware ist trotzdem auf Lager, und der Lagerwert nennt sie unter *Kosten unbekannt*. Ein Artikel, der nach Charge oder Ablaufdatum geführt wird oder an jedem Stück einen Tag trägt, fragt in seiner Zeile danach, und jede Variante hat eine eigene Zeile. **Bestätigen** bucht, was Sie eingetragen haben; eine Zeile, die sich nicht buchen lässt, bleibt stehen und sagt, warum. Ein Artikel, den Sie später hinzufügen, bietet unter **Artikel** den **Anfangsbestand** an, solange er noch nie bewegt wurde.
 
-
 ![](assets/help/images/user-stock-opening.de.b4cc9279a.jpg)
-
-
 
 Für den Anfangsbestand brauchen Sie zwei Rechte, **Waren ein- und auslagern** und **Bestandskorrekturen genehmigen**. Haben Sie nur das erste, öffnet die Schaltfläche eine neue Bestandszählung, wo *Bestandszählungen* eingeschaltet ist: Wählen Sie Artikel und Ort, geben Sie ein, wie viel dort liegt, und erfassen Sie es. Sobald die Zählung angewendet ist, ist die Ware auf Lager. Eine Zählung fragt nicht nach den Kosten, und ein Artikel, der nach Chargen geführt wird oder Varianten hat, kommt stattdessen mit einer Lieferung herein.
 
@@ -4383,7 +3881,6 @@ Für den Anfangsbestand brauchen Sie zwei Rechte, **Waren ein- und auslagern** u
 Ein Verkauf, der nicht bestätigt werden kann, weil das Hauptlager weniger enthält als verlangt, nennt, was das Lager enthält, und bietet **Lager öffnen** für diesen Artikel an.
 
 Ein Eintrag erscheint nur, wenn seine Funktion eingeschaltet ist und Ihre Rolle die Seite erlaubt: Wer nur ansehen darf, sieht die Seiten, nicht die Einstellungen. Der Einkauf behält, was eingekauft wird; der Verkauf, was verkauft wird.
-
 
 ### Lagerorte und Adressen
 
@@ -4399,7 +3896,6 @@ Jeder Lagerort hat eine **Adresse** aus den Codes seiner übergeordneten Lageror
 - Ein Standort legt fest, ob er **Lieferungen von Lieferanten annimmt**; ausgeschaltet kommt Ware nur per Umlagerung von einem anderen Standort an.
 - Ein Lagerort unter einem Standort ist **Kommissionierung** (Verkaufsfläche) oder **Reserve** (Lagerbestand); das ist ein Hinweis, nie eine Menge.
 - Das Zeichen zwischen den Ebenen ist die Einstellung des Unternehmens **Trennzeichen in einer Lagerort-Adresse** (Bindestrich, Punkt, Schrägstrich oder Doppelpunkt); nur die Schreibweise der Adresse ändert sich. Sie steht in den **Lagereinstellungen**.
-
 
 ### Nachbestellen: was knapp ist und was zu bestellen ist
 
@@ -4434,7 +3930,6 @@ Sie möchten eine Liste, die für jeden Artikel und jede Variante sagt, was es i
 - Solange es keinen Artikel gibt, sagt die Seite *Noch keine Artikel. Fügen Sie hinzu, was Sie verkaufen oder auf Lager halten.* und bietet **Artikel hinzufügen** an.
 - Die zuletzt bekannten Kosten erscheinen auf der Seite des Artikels nur, wenn Ihre Rolle Finanzen sehen oder Einkäufe verwalten darf; sonst steht dort *Kosten nicht angezeigt*. Kosten, die noch keine Lieferung geliefert hat, bleiben *Kosten unbekannt*, nie null.
 
-
 ### Einen Artikel aus der Liste bearbeiten
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4452,7 +3947,6 @@ Sie möchten eine Sache an einem Artikel ändern – seinen Preis, seinen Lagero
 - **Gruppe** und **Tags** erscheinen, wo der Betrieb Artikelgruppen und Tags nutzt.
 
 **Siehe auch:** [Das Artikelregister](help:user.money.stock.registry) · [Die Seite eines Artikels](help:user.money.stock.item)
-
 
 ### Die Seite eines Artikels
 
@@ -4484,7 +3978,6 @@ Tippen Sie auf einem Telefon die Karte eines Artikels unter **Lager → Artikel*
 - Nach dem Speichern zeigt die Seite den neuen Wert sofort, die Liste ebenso.
 
 **Siehe auch:** [Das Artikelregister](help:user.money.stock.registry) · [Artikelgruppen](help:user.money.stock.groups)
-
 
 ### Artikelgruppen
 
@@ -4523,7 +4016,6 @@ Zum Drucken öffnen Sie **Lager → Artikel** und wählen **Etiketten drucken**.
 - **Format neu zu wählen.** Ein Etikettenformat, das als freier Text eingegeben wurde, bevor die Formate eine Liste waren, behält sein Format, wenn sein Text eines nennt; jedes andere wird geleert, und Gruppe oder Artikel zeigen *Format neu zu wählen* mit dem früheren Text, bis ein Format gewählt ist.
 - Etiketten drucken setzt das Recht voraus, das Lager zu sehen. Ist die Funktion aus, wird kein Format angeboten und nichts gedruckt; ein bereits gesetztes Format bleibt erhalten.
 
-
 ### Mit einem Scanner arbeiten
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4539,7 +4031,6 @@ Ein Barcode-Scanner im Tastaturmodus (er tippt den Code und drückt die Eingabet
 - **Die Kamera.** Auf einem Telefon oder Tablet öffnet **Mit der Kamera scannen** (in der Scan-Leiste eines Warenblatts) die Kamera als Scanner: Produkt-Barcodes (EAN-13, EAN-8, UPC-A/E, Code 128) und die 2D-Etiketten von Lagerplätzen und GS1-Produkten (DataMatrix, QR). Jeder Code nimmt denselben Weg wie bei einem tippenden Scanner, und die Kamera bleibt für wiederholte Scans offen; sie nennt, wie viele Codes sie gelesen hat, und die letzte Zeile. Ein Barcode mit falscher Prüfziffer wurde *nicht sauber gelesen*: Scannen Sie erneut, es wird nichts gesendet. Ein GS1-Etikett setzt den Artikel und, wo der Artikel Chargen oder Verfall nachverfolgt, Charge und Verfallsdatum. Wie ein Lesen bestätigt wird (nichts, Vibration, Klick), ist eine Geräteeinstellung unter **Lager → Einrichtung → Lagereinstellungen → Scanner**. Startet die Kamera nicht, erlauben Sie DesKilo den Kamerazugriff in den Geräteeinstellungen; im Browser oder auf einem Desktop tippen Sie den Code oder nutzen einen Hardware-Scanner.
 - **Einstellungen.** Ob gescannt wird, bestimmt die Funktion *Scanner* des Betriebs unter der Lagerverwaltung. Die längste Lücke zwischen zwei Tasten eines Scans (ein Mensch tippt langsamer als ein Scanner) und was einen Code beendet (Eingabe, Tab oder beides) gehören dem Gerät, unter **Lager → Einrichtung → Lagereinstellungen → Scanner**.
 
-
 ### Tags mit dem NFC des Telefons
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4553,7 +4044,6 @@ Ist die Funktion *Tags* eingeschaltet und liest Ihr Telefon NFC, lesen **Tags be
 - **Lesen in einem Warenblatt.** Ein Chip wird wie ein gescannter Code gelesen: Ein Platz-Tag setzt den aktuellen Platz, ein Artikel-Tag zählt den Artikel. Ein Chip, der in einem Blatt zweimal gelesen wird, wird ignoriert (*bereits gelesen*); ein Chip, der nichts bezeichnet, meldet *Unbekannter Tag*.
 - **UHF-Etiketten** kann ein Telefon nicht lesen. Ein Artikel, der nur solche hat, sagt *nutzen Sie das RFID-Lesegerät*.
 - Zuordnen braucht das Recht, das Lager zu verwalten; Lesen das Recht, es einzusehen.
-
 
 ### Kasse
 
@@ -4573,7 +4063,6 @@ Um die Charge selbst zu wählen, tippen Sie auf der Zeile auf **Charge wählen**
 
 **Bestand auf den Tasten.** Ein Artikel, dessen Kasseneinstellung **Bestand an der Kasse anzeigen** an seiner Artikelgruppe oder am Artikel selbst eingeschaltet ist, zeigt auf seiner Taste, wie viele auf Lager sind, in seiner Lagereinheit (**12 auf Lager**). Die Zahl zählt die Orte des Betriebs, die Bestand führen, weder Verluste noch Ware unterwegs, und wird nach jedem Verkauf neu gelesen. Sie ist nur ein Hinweis: Die Kasse verkauft einen Artikel auch bei 0. Diese Funktion wird beantragt: Schalten Sie zuerst **Bestand auf den Kassentasten** im Bildschirm **Funktionen** ein.
 
-
 #### Warenkorb
 
 Der **Warenkorb** listet, was der Kunde kauft, in der Reihenfolge der Eingabe; leer sagt er *Tippen Sie auf einen Artikel, um einen Verkauf zu beginnen.* Tippen Sie auf eine Zeile, um ihre **Verkaufte Menge** zu ändern, oder nehmen Sie sie mit *… aus dem Warenkorb nehmen* heraus, solange sie nicht bezahlt ist. Der Server preist jede Zeile nach einer Änderung neu, und die Kasse zeigt den **Zu zahlender Betrag** mit Steuer.
@@ -4582,11 +4071,9 @@ Der **Warenkorb** listet, was der Kunde kauft, in der Reihenfolge der Eingabe; l
 
 **Notiz hinzufügen** unter den Zeilen schreibt die Notiz des Kunden zum Verkauf: bis zu 500 Zeichen, auf dem Bon unter der Zahlung gedruckt. Ändern Sie sie mit **Notiz auf dem Bon**, solange der Verkauf nicht bezahlt ist; leer gespeichert, verschwindet sie. Der nächste Kunde beginnt ohne Notiz. Solange die Kasse offline verkauft, behält ein Verkauf keine Notiz.
 
-
 #### Schnelltasten
 
 Jeder an der Theke verkaufte Artikel ist eine Taste, in der Farbe, die ihm seine Artikelgruppe gibt. Haben Artikel eine Kassenkategorie, zeigen Chips über den Tasten jeweils eine Kategorie; **Alle** zeigt alle Tasten. Ein Scanner tippt in **Code scannen**: ein gescannter Code bucht seinen Artikel wie ein Tippen, ein erneuter Scan fügt einen weiteren hinzu. Ein Code, der nichts bezeichnet, oder ein Artikel, der keine Taste ist, wird in Worten abgelehnt. Auf einem Telefon oder Tablet liest die Kamerataste neben dem Feld (**Mit der Kamera scannen**) Codes auf dieselbe Weise und bleibt für den nächsten offen; was die Kasse aus jedem Code macht, steht unter der Kamera. Startet die Kamera nicht, erlauben Sie DesKilo den Kamerazugriff in den Einstellungen des Geräts. Eine Kasse mit angeordneten Tasten zeigt die Tasten, die ihre Anordnung setzt; die Chips erscheinen bei einer Kasse ohne Anordnung.
-
 
 #### Gewogene Ware
 
@@ -4594,11 +4081,9 @@ Ein nach Gewicht verkaufter Artikel fragt beim Tippen auf seine Taste nach dem *
 
 Um ihn **Nach Preis** zu verkaufen, wählen Sie diese Auswahl und geben im Feld **Gewünschter Betrag** den Betrag ein, zum Beispiel 5,00 Käse: die Kasse zeigt das genaue Gewicht, das er zum Preis des Artikels ergibt, bucht dieses Gewicht, und die Zeile behält *5,00 gewünscht*. Ergibt kein Gewicht den Betrag genau, nennt die Kasse den Betrag, den das Gewicht ergibt. Ein Betrag von 0 wird unter seinem Feld abgelehnt.
 
-
 #### Bar kassieren
 
 **Bar kassieren** fragt nach dem gegebenen Betrag (**Gegeben**); die angebotenen Scheine ergeben sich aus der Währung, und **Passend** nimmt den Gesamtbetrag. Weniger als der Gesamtbetrag wird abgelehnt, bevor etwas gesendet wird. Die Kasse nennt dann das Rückgeld, und **Nächster Kunde** beginnt einen leeren Warenkorb. Ist die Kartenzahlung eingerichtet, bezahlt **Mit Karte kassieren** denselben Warenkorb mit Karte.
-
 
 ### Rechnung bezahlen
 
@@ -4621,7 +4106,6 @@ Ein Kunde bezahlt an der Kasse eine bereits ausgestellte Rechnung. Das ist kein 
 - In Frankreich wird die Zahlung im Journal als Zahlung erfasst, außerhalb der Umsatzsummen. In Deutschland signiert die TSE sie bei Kassenpflicht zuerst als Forderungsauflösung, mit dem Betrag je Zahlart und ohne Aufteilung nach Umsatzsteuer (die Steuer stand auf der Rechnung); der Beleg trägt die TSE-Werte und den QR-Code oder den Ausfall. Eine deutsche Kasse storniert eine solche Zahlung noch nicht.
 - Um eine Zahlung rückgängig zu machen, öffnen Sie ihren Beleg unter **Kassenbelege** und tippen Sie auf **Diese Zahlung zurückbuchen**: Ihre Zahlungsmittel werden aus der Lade der offenen Kasse ausgezahlt, und der Betrag ist auf der Rechnung wieder fällig. Die jüngste Zahlung einer Rechnung wird zuerst zurückgebucht; aus der Buchhaltung wird nichts gelöscht.
 
-
 ### Den Beleg drucken und die Kassenlade öffnen
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4635,7 +4119,6 @@ Nach einem Barverkauf öffnet sich die Kassenlade. **Beleg drucken** druckt den 
 Im Browser hat die Kasse keinen eigenen Drucker: **Beleg drucken** öffnet den Druckdialog des Browsers mit dem Beleg auf einer Seite in der Breite der Kassenrolle (80 oder 58 mm, aus **Bondrucker**), und **Kopie drucken** druckt ihn erneut als Kopie markiert, auf dieselbe Weise gezählt. Ein später geöffneter Beleg und der Tagesbericht bieten dasselbe. Die Kassenlade öffnet sich nicht aus dem Browser.
 
 Bisher getestet: die Bytes gegen Referenzdateien und ein lokaler Empfänger. Noch kein Druckermodell wurde ausprobiert.
-
 
 ### Kasse öffnen, zählen und schließen
 
@@ -4653,18 +4136,15 @@ Eine neue Kasse wird im selben Blatt eingerichtet wie eine bestehende: ihr **Sta
 
 **Terminal-Konsole** auf derselben Seite zeigt, was ein Kassenterminal gerade bucht: den neuesten offenen Verkauf des Unternehmens, Zeile für Zeile, mit dem Preis, der Steuer und der Summe, die Deskilo ihm gibt. Sie zeigt den Verkauf nur; dort wird nichts verkauft oder bezahlt. Ist auf keinem Terminal ein Verkauf offen, sagt sie das.
 
-
 #### Kasse öffnen
 
 Tippen Sie auf **Kasse öffnen**, geben Sie das **Wechselgeld in der Schublade** ein (oder, wenn Ihr Betrieb nach Stückelung zählt, die Anzahl jedes Scheins und jeder Münze, die die Kasse auflistet; eine Währung, deren Scheine die App nicht kennt, wird mit dem eingetippten Wert jedes Stücks gezählt) und bestätigen Sie. Eine Kasse hat jeweils eine offene Sitzung, und mit Kassensitzungen verkauft die Kasse nur auf einer offenen Sitzung: ohne offene Sitzung bietet sie **Kasse öffnen** statt des Verkaufs an.
 
 **Einlage oder Entnahme** erfasst Bargeld, das in die Schublade gelegt oder entnommen wird, mit einem **Grund** aus der Liste Ihres Betriebs: angeboten werden nur die Gründe für diese Richtung, mit ihrem Namen. Eine Entnahme über dem Limit des Betriebs erfasst, wer ausgehende Zahlungen erfassen darf.
 
-
 #### Zählen und schließen
 
 **Zählen und schließen** fragt nach dem **Im Fach gezählten Bargeld** und dem, was **Zur Bank gebracht** wird. Zählt der Betrieb blind, wird das erwartete Bargeld vor dem Zählen nicht angezeigt; wer die Finanzen sehen darf, sieht es und beim Eintippen die Differenz.
-
 
 #### Zähldifferenz
 
@@ -4676,13 +4156,11 @@ Eine Zählung, die vom erwarteten Bargeld abweicht, wird nur mit ihrem Grund ges
 
 **Bargeldgründe**. Die Gründe stehen unter **Stammdaten** › **Bargeldgründe**, wo sie bearbeitet, wer die Kassen einrichten darf. Jeder Betrieb hat **Wechselgeld**, **Ausgabe**, **Zählfehler** und **Sonstiges**, von der App in jeder Sprache benannt. **Grund hinzufügen** legt einen eigenen mit seinem **Namen** (wie Sie ihn tippen) an und mit dem, wofür er **Verwendet für** wird: **Einlage**, **Entnahme** oder eine **Zähldifferenz**. Ein Grund mit **Archiviert** wird nicht mehr angeboten; die mit ihm erfassten Bewegungen behalten ihn. Die Gründe, die ein Betrieb früher als eine Liste tippte, wurden einmal zu seinen Gründen, seine eigenen Wörter so, wie er sie tippte. Ist die Funktion **Bargeldgründe** aus, bietet die Kasse die Gründe weiter an, wie sie sind, und keiner wird bearbeitet. Ein Grund kann auch für einen **Geänderter Preis** oder eine **Abweichung bei der Bestandszählung** dienen: **Kulanz** und **Beschädigt** kommen für einen geänderten Preis, und **Zählfehler** und **Sonstiges** dienen auch der Bestandszählung. Ist **Gründe für Bestandszählungen** eingeschaltet, nennt eine abweichende Zählung einen davon unter **Grund** neben ihren Worten.
 
-
 #### Tagesabschluss
 
 **Tagesabschluss.** Wer die Finanzen sehen darf, öffnet **Tagesabschluss** in der Kassenschublade und tippt auf **Tag abschließen**, sobald jede Kasse geschlossen ist (eine noch offene Kasse wird genannt und verweigert den Abschluss). Die geschlossenen Sitzungen des Tages werden zu einem nummerierten Bericht: jede Sitzung mit Erwartetem, Gezähltem, Differenz und Grund, die Einnahmen nach Zahlungsart und Steuersatz, das ein- und entnommene Bargeld, die Erstattungen und der Bereich der Belegnummern. **Abgeschlossene Tage** listet die bereits erstellten Berichte; ein abgeschlossener Tag wird nie geändert. Das ist die eigene Aufzeichnung des Betriebs; den rechtlichen Inhalt, den ein Land vom Tagesabschluss verlangt, liefert ein eigenes Modul.
 
 **Als A4 für die Buchhaltung speichern** speichert den Bericht als PDF auf einem A4-Blatt, auf jedem Gerät und gleich, worauf die Kasse druckt. In der Demo ist der Samstag der Vordertheke schon abgeschlossen: eröffnet mit 150,00, zwanzig Verkäufe (neunzehn bar, einer per Karte, deren Antwort verloren ging und aus dem Journal des Terminals gelesen wurde; zwei mit an der Waage gewogenen Bohnen, einer mit einem Rabatt, den eine vorgesetzte Person freigab), 12,40 Hafermilch aus der Schublade für ihre Rechnung bezahlt, und 952,14 gezählt gegen 952,64 erwartet; die fehlenden 0,50 sind mit **Coin dropped** geschlossen.
-
 
 #### TSE (Deutschland)
 
@@ -4692,13 +4170,11 @@ Jeder Verkauf einer deutschen Kasse hat dann eine TSE-Transaktion ab seiner erst
 
 **Inbetriebnahme.** Eine Kasse verkauft erst, wenn sie dort, wo sie steht, in Betrieb genommen ist. Die Bereitschaft der Kasse (die Checklisten-Schaltfläche an der Kasse) nennt unter **Inbetriebnahme**, was das Land verlangt: in Frankreich unter der Kassenpflicht das **Zertifikat oder Bescheinigung der App-Version** und die **Installationskennung der Kasse**; in Deutschland die **Zertifizierung der TSE** der verbundenen TSS, für jede Kasse die **Registrierung der Kasse als Client beim TSE-Anbieter** und eine **Live** verbundene TSE (eine Test-TSS nimmt nichts in Betrieb). Der Inhaber erfasst jeden Nachweis mit **Nachweis erfassen**: seine Referenz, die App-Version, die er abdeckt, wo er eine abdeckt, und wahlweise bis wann er gilt. Ein Nachweis für eine andere Version, einen anderen Standort oder eine andere TSS, oder einer, dessen Datum vorbei ist, zählt nicht mehr. Ohne ihn kann der Inhaber eine **Befreiung erteilen**, mit ihrer **Grundlage** und dem Tag, an dem sie **Läuft ab am**, beides Pflicht; die Bereitschaft sagt dann **Befreit bis** zu diesem Tag, danach ist die Kasse wieder nicht in Betrieb genommen. Die Inbetriebnahme wird beim Öffnen einer Kasse und vor der Nummerierung jedes Verkaufs erneut geprüft. Ein Kassierer sieht den Stand und seine Daten; die Nachweise, die Grundlage der Befreiung und der Grund eines Ausfalls werden dem Inhaber und wer die Standorte verwaltet gezeigt. In Deutschland verkauft eine Kasse, deren TSE nicht antwortet, weiter; jeder Beleg druckt den TSE-Ausfall und seit wann er besteht. Ist der Ausfall älter, als **Die Kasse verkauft ohne ihre TSE weiter für** erlaubt (eine Einstellung der Kasse, standardmäßig 48 Stunden: ein Produktstandard, keine gesetzliche Schwelle, von einer Steuerberatung zu bestätigen), werden neue Verkäufe abgelehnt, bis die TSE antwortet oder der Inhaber **Verkauf wieder öffnen** wählt und eine **Begründung** angibt, die den Verkauf für einen weiteren Zeitraum öffnet. Standardmäßig warnt die Inbetriebnahme nur: Eine nicht in Betrieb genommene Kasse öffnet und verkauft weiter unter einem Hinweis, was fehlt, jede Sitzung und jeder Beleg hält es fest, und auch die Frist bei TSE-Ausfall warnt nur. Der Inhaber stellt **Inbetriebnahme der Kassen** mit **Modus der Inbetriebnahme ändern** auf **Durchsetzen**, was erst angenommen wird, wenn die Nachweise oder eine Befreiung vorliegen; dann gelten die Ablehnungen oben.
 
-
 #### Steuerexport und Mitteilungsbogen (Deutschland)
 
 Mit **TSE an der Kasse (Deutschland)** findet, wer die Daten exportieren darf (der Inhaber und die Buchhaltung), auf der Kassenseite **Steuerexport**. Wählen Sie den Zeitraum **Von** und **Bis**, fügen Sie mit **Export des TSE-Anbieters beifügen** den Export Ihres TSE-Anbieters bei, wenn Sie ihn heruntergeladen haben, und drücken Sie **Exportieren**: Die App schreibt die Kassendaten im Format der Finanzverwaltung (DSFinV-K) als eine Datei zum Speichern, mit den Stammdaten, jedem Beleg mit seinen Positionen, Zahlungen und TSE-Werten, den Ein- und Auszahlungen, den Erstattungen und den Tagesabschlüssen. Jeder Datensatz wird in der DSFinV-K-Version des Tages seiner Aufzeichnung geschrieben: 2.4 bis zum 31. Dezember 2028, danach 3.0; ein Zeitraum über diesen Tag hinweg ergibt einen Ordner je Version. Der Export des Anbieters wird unverändert beigefügt. Jeder Export wird mit Person, Zeitraum und Prüfsumme festgehalten; derselbe Zeitraum ergibt erneut dieselben Bytes, und die App sagt es. Ein Zeitraum mit einer noch offenen Kassensitzung wird abgelehnt: **Schließen Sie zuerst jede Kasse**.
 
 **Mitteilungsbogen** zeigt, was das Unternehmen dem Finanzamt für jede Kasse und jede TSE mitteilt (§ 146a Abs. 4 AO): die Kasse, Seriennummer und Art der TSE und wann sie in und außer Gebrauch kamen, aus den gespeicherten Daten. Die Mitteilung machen Sie selbst über ELSTER; die App übermittelt nichts, kopieren Sie die Übersicht mit **Kopieren**. Die Verfahrensdokumentation der Kasse liegt in den Dokumenten des Repositorys (docs/domain/de-verfahrensdokumentation-kasse.md).
-
 
 ### Das Kassenjournal führen (Frankreich)
 
@@ -4714,7 +4190,6 @@ Ein Monat wird abgeschlossen, sobald jede seiner Kassensitzungen geschlossen und
 
 Das deckt das Journal ab: die technischen Bedingungen einer unveränderbaren Kasse. Es ist keine Zertifizierung: für diese Software besteht kein Zertifikat (NF 525 oder gleichwertig), und die Bereitschaft der Kasse sagt es. In der Demo schließt das Referenzunternehmen den letzten Monat seiner Theke ab und prüft das Archiv.
 
-
 ### Die Tasten der Kasse in Kategorien gruppieren
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4724,7 +4199,6 @@ Sie verkaufen viele Artikel an der Theke und möchten, dass die Kasse sie unter 
 Die Kasse gruppiert ihre Tasten unter Chips, einem je **Kassenkategorie**, in der Reihenfolge der Liste Ihres Betriebs; **Alle** zeigt jede Taste. Eine Gruppe wählt ihre Kategorie in ihrem Blatt (**Kassenkategorie**), und ein Artikel ohne eigene zeigt die seiner Gruppe. Gewählt werden kann nur eine Kategorie der Liste, nie ein getipptes Wort: zwei Schreibweisen desselben Worts sind immer ein Chip.
 
 Schalten Sie **Kassenkategorien** ein (das braucht Kassensitzungen) und öffnen Sie **Stammdaten** › **Kassenkategorien**, wo bearbeitet, wer die Kassen einrichten darf. **Kategorie hinzufügen** legt eine mit ihrem **Name** an; eine andere aktive Kategorie gleichen Namens wird abgelehnt. Die Pfeile schieben eine Kategorie nach oben oder unten: das ist die Reihenfolge der Chips an der Kasse. Eine **Archiviert** markierte Kategorie wird nicht mehr angeboten; die Gruppen und Artikel, die sie tragen, behalten sie, und ihr Chip bleibt, solange eine Taste sie trägt. Die Kategorien, die ein Betrieb bisher an Gruppen und Artikeln tippte, wurden einmal zu seiner Liste: Schreibweisen, die sich nur in Groß- und Kleinschreibung oder Leerzeichen unterschieden, wurden eine Kategorie, benannt wie am häufigsten geschrieben. Ist die Funktion aus, nutzen die Kasse und das Gruppenblatt die Liste, wie sie ist, und keine wird bearbeitet.
-
 
 ### Ihre Kasse gestalten
 
@@ -4754,11 +4228,9 @@ Ein Rabatt über **Größter Rabatt an der Kasse** braucht jemanden mit dem Rech
 
 **Pfandrückgabe** nimmt das Pfand des zuletzt erfassten Artikels zurück (etwa die Flaschen eines Wasserkastens): Geben Sie vorher die Anzahl auf dem Ziffernblock ein, sonst wird eines genommen. Das Pfand wird vom Verkauf abgezogen und steht als **Pfand zurückgenommen** auf dem Beleg; es kommt mit dem Verkauf zurück in den Bestand. Dafür braucht es das Recht **Preis an der Kasse ändern**, offline geht es nicht, ein nach Charge oder Etikett verfolgtes Pfand wird nicht an der Kasse zurückgenommen, und ein Verkauf, dessen Summe nicht über null läge, wird nicht abgeschlossen (zahlen Sie das Pfand dann aus der Kassenlade aus).
 
-
 #### Das Raster
 
 Jedes Element liegt auf dem Raster der darüber gewählten Breite. Drücken Sie lange auf ein Element und ziehen Sie es an eine andere Stelle (mit der Maus: drücken und ziehen): Ein Umriss zeigt, wo es landet, rot dort, wo es nicht hin kann, und lassen Sie es dort los, kehrt es an seinen Platz zurück. Der Griff an der Ecke des ausgewählten Elements macht es größer oder kleiner. Die Schaltflächen unter dem Raster tun dasselbe Schritt für Schritt, und mit der Tastatur verschieben die Pfeiltasten das ausgewählte Element, Umschalt mit einer Pfeiltaste ändert seine Größe. Ein Element verlässt nie das Raster, liegt nie auf einem anderen und wird nie kleiner, als sein Werkzeug braucht.
-
 
 #### Die Elemente zum Hinzufügen
 
@@ -4768,11 +4240,9 @@ An der Kasse folgen diese Elemente dem Verkauf. **Summe und Rückgeld** zeigt de
 
 **Studiokarten** zeigt eine Taste für jede Karte, Probestunde oder Einzelstunde, die der Betrieb an der Kasse verkauft, wenn die Funktion **Sitzungskarten** eingeschaltet ist. Ein Produkt erscheint erst, wenn es den Artikel nennt, als den es **An der Kasse verkauft als** wird (Stammdaten › Karten und Mitgliedschaften). Ein Tippen bucht es wie einen Artikel; wählen Sie zuerst den Kunden, denn die Karte gehört ihm, sobald der Verkauf bezahlt ist.
 
-
 #### Vorschau
 
 Die Vorschau zeigt die Seite in der gewählten Breite so, wie die Kasse sie anordnet, in den Proportionen der Kasse, und reagiert auf kein Tippen. Auf einem breiten Bildschirm steht sie neben dem Raster; auf einem Telefon öffnet **Vorschau anzeigen** sie unter dem Raster.
-
 
 ### Wenn die Kasse offline ist
 
@@ -4786,7 +4256,6 @@ Die Kasse sucht ihre Verbindung von selbst wieder, **Verbindung jetzt suchen** t
 
 Drei Einstellungen des Betriebs begrenzen, was angenommen wird: **Die Kasse darf ohne Verbindung verkaufen für**, **Verkäufe ohne Verbindung je Kassensitzung höchstens** und **Der Preis eines Verkaufs ohne Verbindung darf abweichen um**. Sind die Offline-Daten des Geräts nicht lesbar, wird offline nichts verkauft, und die Kasse sagt, warum. Daten einer neueren Version der App warten, bis die App aktualisiert ist: Nichts wird verworfen. Hat der Speicher des Geräts nicht geantwortet, versucht **Erneut lesen** es noch einmal. Lesbare, aber nicht stimmige Daten repariert eine Leitung mit **Offline-Daten reparieren**: Jeder unterscheidbare Verkauf bleibt einmal erhalten und wird gesendet, zwei verschiedene Verkäufe unter einer Nummer werden zurückgehalten. Gar nicht lesbare Daten verwirft eine Leitung mit **Offline-Daten verwerfen**, nach einer Warnung: Die Verkäufe darin werden nicht gesendet. Vor einer Reparatur oder einem Verwerfen werden die Daten so, wie sie waren, mit der entscheidenden Person auf dem Gerät beiseitegelegt; ist dafür kein Platz, wird nichts verworfen. Reparieren oder verwerfen kann nur, wer die Kassen gestalten darf; eine Kassenkraft erfährt, dass eine Leitung entscheidet.
 
-
 ### Belege und Kartenantworten an der Kasse
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4799,7 +4268,6 @@ Sie kassieren am Tresen mit Karte oder müssen einen Verkauf nachträglich korri
 
 **Eine zweite Person bei einer Rückzahlung.** Ihr Betrieb kann verlangen, dass jemand anders zurückgegebenes Geld freigibt: Unter **Zweite Person bei einer Rückzahlung** in den Einstellungen steht **Nie** (solange niemand etwas anderes wählt), **Immer** oder **Über der Grenze**, mit dem Betrag unter **Rückzahlungsgrenze ohne zweite Person**. Es zählt alles, was für denselben Verkauf über alle Korrekturen zurückgegeben wurde, und bei einer zurückgenommenen Rechnungszahlung alles, was an der Kasse für diese Rechnung zurückgegeben wurde. Die Kasse öffnet dann die Freigabe: Wählen Sie, wer freigibt; diese Person tippt ihre PIN auf diesem Gerät ein. Die Rückzahlung läuft sofort weiter. **Abbrechen** lässt die Rückzahlung mit allen Eingaben offen. Angeboten werden nur Personen, die ausgehende Zahlungen erfassen dürfen, und nie Sie selbst; nach mehreren falschen PINs sind ihre Freigaben eine Zeit lang gesperrt. Darf niemand sonst freigeben, fahren Sie allein fort, und das Aktivitätsprotokoll und der Prüfpfad halten es fest. Eine Kasse ohne Verbindung gibt kein Geld zurück: Die Rückzahlung wartet, bis sie wieder online ist.
 
-
 ### Etikettierte Stücke an der Kasse
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4811,7 +4279,6 @@ Sie verkaufen Waren mit einem Etikett, eines pro Stück oder eines pro Charge, u
 - **Das NFC des Telefons.** Ist *Etiketten an der Kasse* eingeschaltet und nutzt der Betrieb Etiketten, sitzt der NFC-Leser des Telefons neben dem Scanfeld. Ein gelesenes Etikett geht dorthin, wo ein gescannter Code hingeht.
 - **Ein Stück zurücknehmen.** Nach einer Korrektur zeigt **Zurücknehmen** die Etiketten der Stücke, die die Zeile verkauft hat. Kreuzen Sie die zurückgekommenen Stücke an: Es kommen so viele zurück, wie Sie ankreuzen, und jedes Stück kommt einmal zurück. Ein nie verkauftes oder schon zurückgekommenes Stück wird mit seinem Etikett abgelehnt. Ein zurückgekommenes und erneut verkauftes Stück gehört zum neuen Verkauf.
 - Verkaufen und Zurücknehmen über das Etikett funktioniert mit und ohne *Etiketten an der Kasse*: Ein stückweise verfolgter Artikel wird anders nicht verkauft.
-
 
 ### RFID-Tags: eines pro Charge oder eines pro Stück
 
@@ -4829,7 +4296,6 @@ Mit der Funktion *Tags* hat ein Artikel einen **Tag-Modus**, der an seiner Grupp
 - Der Modus eines Artikels, der schon Tags hat, ändert sich erst, wenn die Tags zurückgegeben sind oder der Bestand null ist; eine Änderung der Gruppe überspringt den Artikel dann und führt ihn als beibehalten auf. Ein Tag an einem Lagerplatz bezeichnet immer genau einen Platz.
 - Ein Tag-Code ist ein UHF-Etikett (EPC; ein SGTIN-96 liest der Server als GTIN und Seriennummer) oder ein NFC-Chip, in Großbuchstaben-Hex gespeichert und im Betrieb über Artikel, Stücke und Plätze eindeutig. Zum Binden und Zurückgeben braucht es das Recht, das Lager zu verwalten, zum Lesen das Recht, es zu sehen.
 
-
 ### Packeinheiten
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4846,7 +4312,6 @@ Mit der Funktion *Packeinheiten* öffnen Sie **Lager → Einrichtung → Packein
 - Ware, die in einer Einheit gepackt ist, kann nicht lose entnommen werden: der Server lehnt ab und nennt die Einheit. Bewegen oder packen Sie die Einheit zuerst aus.
 - Wie ein Artikel verfolgt wird, wählen Sie je Artikel (oder erben ihn von der Gruppe): nicht verfolgt, nach Charge (mit Ablaufdatum, wo gesetzt) oder je Stück (ein Etikett pro Stück).
 
-
 ### Der Verfallsbericht
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4862,7 +4327,6 @@ Mit der Funktion *Verfallsbericht* öffnen Sie **Lager → Berichte → Verfalls
 
 - **Bericht drucken** öffnet die Berichtsmaschine: Schnellansicht, Speichern oder Teilen. Der Bericht ist das Dokument `stock_expiry`: Sein Layout bearbeiten Sie wie jeden anderen Bericht im Berichtsdesigner; dort stehen auch die Wörter und die Datenfelder.
 - Eine Liste mit mehr als 2.000 Zeilen wird abgeschnitten und sagt es: Datum, Lagerplatz oder Gruppe eingrenzen. Zum Sehen und Drucken genügt das Recht, den Bestand zu sehen.
-
 
 ### Viele Etiketten lesen
 
@@ -4887,7 +4351,6 @@ Sind die Funktionen *Etiketten* und *Etikettenlesung* an, bietet eine Zähl-Aufg
 - Tippen Sie auf einen Platz mit einer Charge, um **Alle Bewegungen** dieser Charge zu sehen, von der Lieferung, mit der sie kam, bis zu ihrem Abgang; die Zeitleisten-Schaltfläche eines Stücks zeigt **Alle Bewegungen dieses Stücks**. Ein Beleg, den Sie nicht sehen dürfen, wird mit seiner Art genannt, nie weggelassen.
 - **Rückverfolgungscode suchen** (die Code-Schaltfläche oben im **Lager**) nimmt einen Chargencode wie geliefert, den Code auf dem Etikett einer Charge oder das Etikett eines Stücks, eingegeben oder gescannt. Sie listet die Chargen und Stücke, die ihn tragen, und die Verkäufe, die davon genommen haben. Tippen Sie auf eine Charge oder ein Stück für alle seine Bewegungen; tippen Sie auf einen Verkauf, um zu sehen, was diese Bonzeile genommen hat: jede Charge mit ihrer Menge, jedes Stück mit seinem Etikett. Ein Bon, den Sie nicht sehen dürfen, wird mit seiner Art genannt und öffnet sich nicht. Wird nichts gefunden, steht das da; eine abgelehnte oder fehlgeschlagene Suche sagt es und kann wiederholt werden.
 
-
 ### Lagerwert und Herkunft der Ware
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4899,7 +4362,6 @@ Sie möchten sehen, was der Lagerbestand wert ist, woher eine Lieferung kam und 
 Ware mit **unbekannten** Kosten (eine Charge ohne Kosten oder Ware ohne Charge) steht nach Menge in einer Liste und ist **nicht** in der Summe; die Seite sagt *Nicht vollständig*, solange es sie gibt, und bekannte Kosten von null sind eine bewertete Zeile, keine unbekannten. Eine später erfasste Bewegung mit früherem Datum ändert eine spätere Berechnung, nie die zuvor erfassten Tatsachen.
 
 Öffnen Sie eine Bewegung (**Lager → Bewegungen**) und lesen Sie **Woher es kam**: den Wareneingang, die Bestellung, die mit ihr verknüpften Lieferantenrechnungen, was jede schuldet und die Zahlungen und Stornos, die sie ausgleichen. Gezeigt wird nur, was erfasst ist; nichts wird über Name, Datum oder Betrag zugeordnet. Ein Teil, den Sie nicht sehen dürfen, sagt *wird Ihnen nicht angezeigt* (das heißt nicht „unbezahlt“); ein Teil ohne Erfassung sagt *nicht verknüpft*; eine gekürzte Liste sagt es. Eine Rechnung zu verknüpfen ändert nie, was die Ware kostet. Sie zu öffnen ändert nichts.
-
 
 ### Rückgaben, Korrekturen und Zählungen
 
@@ -4917,7 +4379,6 @@ Sie wollen Ware zurücknehmen, eine Bewegung rückgängig machen oder eine falsc
 - Dadurch wird nichts bezahlt, erstattet oder gutgeschrieben: Geht es um Geld, korrigieren Sie es in der Rechnung oder der Lieferantenzahlung.
 - Dasselbe Formular nach einer verlorenen Antwort erneut zu senden, erfasst es nur einmal.
 
-
 ### Zyklische Zählungen
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4931,7 +4392,6 @@ Sie möchten Teile des Lagers nach Zeitplan prüfen, während der Laden geöffne
 - **Verlauf** sagt für jeden Artikel an jedem Ort, wann er zuletzt gezählt wurde und wie viele Zählungen exakt waren.
 
 Eine gezählte Zeile ist eine Zählung der *Lagerzählungen*: Sie wartet auf jemanden, der Anpassungen genehmigen darf, und nur eine genehmigte Zählung ändert einen Bestand, genau um ihre Abweichung und nur, wenn sich das Lager seither nicht bewegt hat. Eine Aufgabe, die nach den Überfälligkeitstagen des Unternehmens noch offen ist, löst eine Meldung im Posteingang aus, die diese Seite öffnet; sie endet, wenn die Aufgabe abgeschlossen ist.
-
 
 ### Wie Beträge angezeigt werden
 
@@ -4948,7 +4408,6 @@ Sie möchten eine Zahl lesen, ohne sich zu fragen, was sie enthält.
 - Tage werden in ganzen und halben Tagen angezeigt.
 
 **Siehe auch:** [Ihre Abrechnung lesen](help:user.money.statement) · [Ihre Rechnungen](help:user.money.invoices)
-
 
 ### Ihre Finanzen in allen Workspaces
 
@@ -4973,7 +4432,6 @@ Sie gehören mehreren Spaces an und möchten alle Ihre Rechnungen, Zahlungen und
 
 **Siehe auch:** [Ihre Rechnungen](help:user.money.invoices)
 
-
 ### Rechnungen, die ein Betrieb als Kunde auf Sie ausgestellt hat
 
 **Zielgruppe:** Mitglied
@@ -4997,7 +4455,6 @@ Ein Betrieb, der Ihnen Rechnungen stellt, kann Ihnen einen Code geben, damit Sie
 
 **Siehe auch:** [Ihre Finanzen in allen Workspaces](help:user.money.finances)
 
-
 ### Rechnungen ohne Monat bezahlen
 
 **Zielgruppe:** Mitglied
@@ -5019,7 +4476,6 @@ Ein Betrieb hat Ihnen Rechnungen ausgestellt, die zu keinem Monat gehören. Sie 
 - Ein Betrieb, dessen Zahlungsdienst zu alt ist, sagt das, bevor etwas gesendet wird.
 
 **Siehe auch:** [Ihre Finanzen über Spaces hinweg](help:user.money.finances)
-
 
 ### Ihre Betriebe auf einen Blick
 
@@ -5043,21 +4499,15 @@ Sie führen oder verwalten einen oder mehrere Betriebe und möchten von Ich aus 
 
 **Siehe auch:** [Ihre Finanzen über alle Bereiche](help:user.money.finances)
 
-
 ### Rechnungsstellung im Überblick
 
 **Zielgruppe:** Abrechnungsadministrator:in · Inhaber
 
 Sie stellen die Rechnungen des ganzen Arbeitsbereichs aus, mahnen sie und möchten wissen, wo Sie anfangen.
 
-
 ![](assets/help/images/user-money-invoicing--summary.en.b37e2c0fb.jpg)
 
-
-
 *Offen an Sie*
-
-
 
 **Schritte**
 
@@ -5072,7 +4522,6 @@ Sie stellen die Rechnungen des ganzen Arbeitsbereichs aus, mahnen sie und möcht
 - Der ganze Ablauf, vom Abrechnen des Monats über das Zuordnen der Zahlungen bis zum Auszahlen der Gutschriften, steht in Kapitel 08: Beginnen Sie mit [Der Bildschirm Rechnungsstellung](help:user.invoicing.hub).
 
 **Siehe auch:** [Den Monat abrechnen](help:user.invoicing.month) · [Mahnregeln](help:user.money.reminders.rules)
-
 
 ## Ihr Space, von Ihnen eingerichtet (Workspace-Einstellungen)
 
@@ -5092,17 +4541,13 @@ In diesem Kapitel:
 
 > **Tipp** Die meisten Bildschirme dieses Kapitels finden Sie im Menü unter **Workspace**, **Verfügbarkeit**, **Funktionen** und **Rollen**. Jeder Eintrag erscheint nur für Personen mit der nötigen Berechtigung, und manche nur, solange ihre Funktion eingeschaltet ist. Administrator:innen sehen diese Bildschirme nur, wenn der Inhaber ihnen die Berechtigung in der Rollenmatrix gegeben hat.
 
-
 ### Space-Editor: etagen hinzufügen, umbenennen und löschen
 
 **Zielgruppe:** Inhaber · Administrator:in
 
 Sie möchten dem Gebäude seine Etagen geben, in der Reihenfolge, die man erwartet. Der **Workspace-Editor** listet jede Etage des Spaces auf.
 
-
 ![](assets/help/images/user-space-editor-levels.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -5120,17 +4565,13 @@ Sie möchten dem Gebäude seine Etagen geben, in der Reihenfolge, die man erwart
 
 **Siehe auch:** [Eine ganze Etage buchbar machen](help:user.space.editor.level-booking) · [Räume, Tische und Plätze zeichnen](help:user.space.editor.rooms)
 
-
 ### Mitglieder eine ganze Etage buchen lassen
 
 **Zielgruppe:** Inhaber · Administrator:in
 
 Sie möchten, dass ein Team für einen Tag eine komplette Etage übernehmen kann.
 
-
 ![](assets/help/images/user-space-editor-level-booking.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -5146,17 +4587,13 @@ Sie möchten, dass ein Team für einen Tag eine komplette Etage übernehmen kann
 
 **Siehe auch:** [Eigenschaften von Büro und Tisch](help:user.space.editor.office)
 
-
 ### Räume, Tische und Plätze zeichnen
 
 **Zielgruppe:** Inhaber · Administrator:in
 
 Sie möchten, dass der Plan auf dem Bildschirm wie die echte Etage aussieht. Alles liegt in einem Raum: Sie zeichnen einen Raum, setzen Tische hinein und dann Plätze an die Tische.
 
-
 ![](assets/help/images/user-space-editor-rooms.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -5176,17 +4613,13 @@ Sie möchten, dass der Plan auf dem Bildschirm wie die echte Etage aussieht. All
 
 **Siehe auch:** [Eigenschaften eines Platzes](help:user.space.editor.seat) · [Tisch-Transparenz](help:user.workspace.settings.desk-transparency)
 
-
 ### Ein Büro oder einen Tisch benennen und mit einem Preis versehen
 
 **Zielgruppe:** Inhaber · Administrator:in
 
 Sie möchten, dass ein Raum oder ein Tisch einen eigenen Namen trägt und als Ganzes buchbar ist.
 
-
 ![](assets/help/images/user-space-editor-office.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -5202,7 +4635,6 @@ Sie möchten, dass ein Raum oder ein Tisch einen eigenen Namen trägt und als Ga
 - Ein als Ganzes buchbarer Raum lässt sich nur reservieren, solange nichts darin gebucht ist.
 
 **Siehe auch:** [Eine ganze Etage buchbar machen](help:user.space.editor.level-booking) · [Eigenschaften eines Platzes](help:user.space.editor.seat)
-
 
 ### Einen Platz vermieten
 
@@ -5233,17 +4665,13 @@ Sie vermieten eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unterneh
 - Mit **Vermieten und abrechnen** kommen bei einer wiederholten Vermietung die Termine im Monat des ersten Termins auf die Rechnung. Spätere Termine warten: Sobald ihr Tag gekommen ist, steht der Kunde in der [Rechnungsstellung](app:/invoices) unter **Zu tun**.
 - **Kommende Vermietungen** zeigt die ab jetzt vermieteten Plätze; tippen Sie auf eine, um sie zu stornieren. Für eine andere Zeit oder einen anderen Platz stornieren Sie sie und vermieten den Platz neu. **Wir mieten** auf derselben Seite enthält, was Sie von anderen mieten: den Mietvertrag der Räumlichkeiten und die gemieteten Etagen.
 
-
 ### Einen Platz einrichten
 
 **Zielgruppe:** Inhaber · Administrator:in
 
 Sie möchten, dass ein Platz zeigt, wohin der Stuhl blickt, was dazugehört und wann er außer Betrieb ist.
 
-
 ![](assets/help/images/user-space-editor-seat.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -5262,17 +4690,13 @@ Sie möchten, dass ein Platz zeigt, wohin der Stuhl blickt, was dazugehört und 
 
 **Siehe auch:** [NFC-Badge-Check-in](help:user.badges.nfc)
 
-
 ### Die Workspace-ID
 
 **Zielgruppe:** Inhaber · Administrator:in
 
 Sie möchten, dass Menschen Ihren Space finden und den Beitritt anfragen. Der Bildschirm **Workspace-ID & QR** zeigt die Einladung für Mitglieder: einen QR-Code und die ID dahinter.
 
-
 ![](assets/help/images/user-workspace-code.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -5289,17 +4713,13 @@ Sie möchten, dass Menschen Ihren Space finden und den Beitritt anfragen. Der Bi
 
 **Siehe auch:** [Einladung als Administrator:in](help:user.workspace.code.admin) · [Jemanden einladen](help:user.workspace.code.invite)
 
-
 ### Einen Administrator einladen
 
 **Zielgruppe:** Inhaber
 
 Sie möchten jemanden dazuholen, der den Space mitleiten hilft. Der Tab **Einladung als Administrator:in** gibt Ihnen einen Code für genau eine Person.
 
-
 ![](assets/help/images/user-workspace-code-admin.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -5314,17 +4734,13 @@ Sie möchten jemanden dazuholen, der den Space mitleiten hilft. Der Tab **Einlad
 
 **Siehe auch:** [Die Workspace-ID](help:user.workspace.code) · [Die Rollenmatrix](help:user.roles.matrix)
 
-
 ### Jemanden per Nachricht einladen
 
 **Zielgruppe:** Inhaber · Administrator:in
 
 Sie möchten eine freundliche, fertige Einladung schicken statt eines nackten Codes.
 
-
 ![](assets/help/images/user-workspace-code-invite.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -5341,17 +4757,13 @@ Sie möchten eine freundliche, fertige Einladung schicken statt eines nackten Co
 
 **Siehe auch:** [Die Workspace-ID](help:user.workspace.code)
 
-
 ### Geöffnete Wochentage
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten, dass der Space nur an den Tagen geöffnet ist, an denen Sie arbeiten. Der Bildschirm **Verfügbarkeit** beginnt mit den Wochentagen.
 
-
 ![](assets/help/images/user-workspace-availability--open-weekdays.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -5365,17 +4777,13 @@ Sie möchten, dass der Space nur an den Tagen geöffnet ist, an denen Sie arbeit
 
 **Siehe auch:** [Schließtage](help:user.workspace.availability.closure-days) · [Buchungsraster](help:user.workspace.availability.granularity)
 
-
 ### Buchungsraster
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten, dass Buchungen einem Rhythmus folgen, der zu Ihrem Space passt: halbe Tage, ganze Tage oder beliebige Zeiten.
 
-
 ![](assets/help/images/user-workspace-availability--granularity.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -5389,17 +4797,13 @@ Sie möchten, dass Buchungen einem Rhythmus folgen, der zu Ihrem Space passt: ha
 
 **Siehe auch:** [Arbeitszeiten](help:user.workspace.availability.working-hours)
 
-
 ### Arbeitszeiten
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten, dass ein Vormittag, ein Nachmittag und ein Tag überall dasselbe bedeuten.
 
-
 ![](assets/help/images/user-workspace-availability--working-hours.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -5416,17 +4820,13 @@ Sie möchten, dass ein Vormittag, ein Nachmittag und ein Tag überall dasselbe b
 
 **Siehe auch:** [Außerhalb der Öffnungszeiten](help:user.workspace.availability.outside-hours)
 
-
 ### Schließtage
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten den Space für einen Feiertag, eine Augustwoche oder einen Tag für den Klempner schließen, ohne dass jemand bucht.
 
-
 ![](assets/help/images/user-workspace-availability--closure-days.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -5440,7 +4840,6 @@ Sie möchten den Space für einen Feiertag, eine Augustwoche oder einen Tag für
 - Tage, die schon abgerechnet sind, kann der Feiertage-Generator nicht zu Schließtagen machen.
 
 **Siehe auch:** [Feiertage](help:user.workspace.availability.public-holidays)
-
 
 ### Feiertage
 
@@ -5464,17 +4863,13 @@ Sie möchten die Feiertage eines ganzen Jahres auf einmal als Schließtage eintr
 
 **Siehe auch:** [Schließtage](help:user.workspace.availability.closure-days)
 
-
 ### Buchungsregeln
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten die Buchungsregeln lockern oder verschärfen. Was Sie hier festlegen, gilt für jeden Weg zu buchen: die App, einen gescannten Code und den Kiosk.
 
-
 ![](assets/help/images/user-workspace-availability--policies.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -5489,7 +4884,6 @@ Sie möchten die Buchungsregeln lockern oder verschärfen. Was Sie hier festlege
 - Die Zeile **Was der Plan unterscheidet** darunter erklärt die Zustände, die Mitglieder auf dem Plan sehen.
 
 **Siehe auch:** [Vergangene Buchungen erlauben](help:user.workspace.availability.allow-past) · [Admins dürfen Mitglieder auschecken](help:user.workspace.availability.admin-checkout) · [Buchungsgrenzen](help:user.workspace.availability.limits)
-
 
 ### Vergangene Buchungen erlauben
 
@@ -5508,7 +4902,6 @@ Sie möchten, dass Mitglieder eine Buchung nachträglich erfassen können, in ei
 
 **Siehe auch:** [Buchungsregeln](help:user.workspace.availability.policies)
 
-
 ### Administratoren dürfen auschecken
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
@@ -5526,17 +4919,13 @@ Sie möchten, dass das Personal abends den Raum schließt und vergessene Check-i
 
 **Siehe auch:** [Buchungsregeln](help:user.workspace.availability.policies)
 
-
 ### Außerhalb der Öffnungszeiten
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten festlegen, was geschieht, wenn jemand früh kommt oder lange bleibt. Eine Antwort gilt für jedes Raster.
 
-
 ![](assets/help/images/user-workspace-availability--outside-hours.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -5553,17 +4942,13 @@ Sie möchten festlegen, was geschieht, wenn jemand früh kommt oder lange bleibt
 
 **Siehe auch:** [Arbeitszeiten](help:user.workspace.availability.working-hours)
 
-
 ### Buchungsgrenzen
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten festlegen, wie weit im Voraus gebucht werden darf, wie kurz oder lang eine Buchung sein darf und wie viele jemand gleichzeitig halten darf.
 
-
 ![](assets/help/images/user-workspace-availability--limits.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -5580,17 +4965,13 @@ Sie möchten festlegen, wie weit im Voraus gebucht werden darf, wie kurz oder la
 
 **Siehe auch:** [Buchungsregeln](help:user.workspace.availability.policies)
 
-
 ### Ganze Prozesse ein- oder ausschalten
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
 Sie möchten einen Überblick, was der Space kann, und einen ganzen Bereich auf einmal einschalten. Der Bildschirm **Funktionen** öffnet sich mit einer Karte je Geschäftsprozess.
 
-
 ![](assets/help/images/user-features-processes.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -5607,17 +4988,13 @@ Sie möchten einen Überblick, was der Space kann, und einen ganzen Bereich auf 
 
 **Siehe auch:** [Ein Funktionsschalter](help:user.features.switch)
 
-
 ### Ein Funktionsschalter
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
 Sie möchten eine einzelne Funktion ein- oder ausschalten.
 
-
 ![](assets/help/images/user-features-switches.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -5636,17 +5013,13 @@ Sie möchten eine einzelne Funktion ein- oder ausschalten.
 
 **Siehe auch:** [Ganze Prozesse ein- oder ausschalten](help:user.features.processes)
 
-
 ### Was für ein Unternehmen ist es?
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space und möchten, dass die App dazu passt. Der Einrichtungsleitfaden fragt es im ersten Schritt; hier können Sie es später ändern.
 
-
 ![](assets/help/images/user-workspace-settings--business-kind.de.b800f8256.jpg)
-
-
 
 **Schritte**
 
@@ -5670,17 +5043,13 @@ Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space
 
 **Siehe auch:** [Funktionen](help:user.features.processes)
 
-
 ### Land
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten, dass der Space weiß, wo er seinen Sitz hat. **Workspace** zeigt die Liste seiner Abschnitte: Am Computer bleibt die Liste neben dem Abschnitt stehen, den Sie lesen; auf dem Telefon kommt zuerst die Liste, und ein Abschnitt öffnet sich an ihrer Stelle.
 
-
 ![](assets/help/images/user-workspace-settings--country.de.b800f8256.jpg)
-
-
 
 **Schritte**
 
@@ -5696,17 +5065,13 @@ Sie möchten, dass der Space weiß, wo er seinen Sitz hat. **Workspace** zeigt d
 
 **Siehe auch:** [Währung und Zeitzone](help:user.workspace.settings.currency-timezone)
 
-
 ### Währung und Zeitzone
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten, dass Preise und Tage so gezählt werden, wie Ihr Space zählt.
 
-
 ![](assets/help/images/user-workspace-settings--currency-timezone.de.b800f8256.jpg)
-
-
 
 **Schritte**
 
@@ -5721,17 +5086,13 @@ Sie möchten, dass Preise und Tage so gezählt werden, wie Ihr Space zählt.
 
 **Siehe auch:** [Land](help:user.workspace.settings.country)
 
-
 ### Sprache des Arbeitsbereichs
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten, dass Einladungen und Dokumente die Sprache Ihrer Gemeinschaft sprechen.
 
-
 ![](assets/help/images/user-workspace-settings--language.de.b800f8256.jpg)
-
-
 
 **Schritte**
 
@@ -5746,17 +5107,13 @@ Sie möchten, dass Einladungen und Dokumente die Sprache Ihrer Gemeinschaft spre
 
 **Siehe auch:** [Einladungstext](help:user.workspace.settings.invitation-message)
 
-
 ### Papier der Dokumente
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten, dass Ihre Rechnungen und Briefe auf dem Papier gedruckt werden, das Ihr Land verwendet.
 
-
 ![](assets/help/images/user-workspace-settings--paper.de.b800f8256.jpg)
-
-
 
 **Schritte**
 
@@ -5775,7 +5132,6 @@ Sie möchten, dass Ihre Rechnungen und Briefe auf dem Papier gedruckt werden, da
 
 **Siehe auch:** [Land](help:user.workspace.settings.country)
 
-
 ### Stammdaten
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
@@ -5793,16 +5149,13 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 - Sie sehen eine Karte nur, wenn Sie ihren Bildschirm öffnen dürfen: Ihre Funktion ist eingeschaltet und Sie haben ihre Berechtigung.
 - Eine Anzahl, die nicht gelesen werden kann, sagt es, mit **Erneut versuchen**; sie wird nie als 0 angezeigt.
 
-
 #### Maße und Steuern
 
 **Maßeinheiten** mit ihren Umrechnungen und **Steuersätze**. Die Einheiten sind immer da, ob die Funktion **Maßeinheiten** eingeschaltet ist oder nicht.
 
-
 #### Verkaufskatalog
 
 **Artikel**, **Artikelgruppen** und **Leistungen**: was das Unternehmen lagert und verkauft.
-
 
 #### Lagerorte und Bestand
 
@@ -5810,11 +5163,9 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 
 **Kursräume**: siehe [Kursräume](help:user.sessions.rooms).
 
-
 #### Geschäftspartner
 
 **Lieferanten**, **Rechnungskunden** und **Kundengruppen**.
-
 
 #### Organisation
 
@@ -5825,7 +5176,6 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 **Nummernkreise**: wie jedes Journal seine Belege nummeriert (Präfix, Datum, Stellen, Neustart des Zählers), wenn die Funktion **Nummernkreise** eingeschaltet ist und Sie **Tarife und Abrechnungsregeln verwalten** dürfen. Die Karte öffnet [Nummernkreise](app:/settings/number-sequences).
 
 **Aufbewahrungsrichtlinien** und **Datenspeicher**, wenn das Unternehmen seine Datenschutzverzeichnisse führt (siehe [Datenschutzverzeichnisse](help:user.workspace.settings.privacy-records)).
-
 
 ### Kursräume
 
@@ -5845,7 +5195,6 @@ Sie führen die Räume, in denen Ihre Sitzungen stattfinden: ihre Art und wie vi
 - Die **Raumart** wird mit der Raumart verglichen, die eine Leistung verlangt; leer gilt für jede Art. Wählen Sie eine aus der Liste oder legen Sie mit **Neue Raumart** eine weitere an; zwei Schreibweisen desselben Wortes sind eine Raumart.
 
 **Siehe auch:** [Fachkräfte](help:user.sessions.practitioners)
-
 
 ### Fachkräfte
 
@@ -5867,13 +5216,11 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 - **Konto** verknüpft die Person mit ihrer Mitgliedschaft: Öffnen Sie sie, tippen Sie auf **Ändern** und wählen Sie ein aktives Mitglied, das noch keine Fachkraft ist. Die Person findet dann die Stunden, die sie gibt, unter ihren eigenen und wird benachrichtigt; **Verknüpfung aufheben** beendet das, und für sie bestätigte Abrechnungen bleiben ihre. Es wird sofort geschrieben, nicht mit **Speichern**, und verlangt das Recht, die Leistungen zu verwalten, und das Recht, die Mitglieder zu verwalten.
 - Eine Lehrkraft mit eigenem Unternehmen in der App kann mit diesem verknüpft werden, mit dessen Zustimmung: Öffnen Sie die Lehrkraft und nutzen Sie **Verknüpftes Unternehmen** (zum Code siehe [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link)).
 
-
 #### Zeiten und Ausnahmen
 
 **Wochenzeiten**: Jede Zeile ist ein Tag mit Beginn und Ende; **Zeiten hinzufügen** fügt den nächsten Tag über den Arbeitstag des Unternehmens hinzu. **Ausnahmen**: ein Datum mit Beginn und Ende, und **Arbeitet zu diesen Zeiten** eingeschaltet für zusätzliche Zeiten oder ausgeschaltet für Zeiten ohne Arbeit. Zwei Zeilen desselben Tages dürfen aneinandergrenzen (9:00–12:00 und 12:00–14:00), sich aber nie überschneiden; eine Ausnahme braucht ihr Datum. Eine Zeile, die eine Regel verletzt, sagt es darunter, und nichts wird gespeichert, bevor sie korrigiert ist.
 
 **Anderswo belegt**: Wer bei Ihnen unterrichtet, kann Ihren Betrieb wissen lassen, wann er bei einem anderen Betrieb auf demselben Server belegt ist. Sie erfahren nur Anfang und Ende, als Zeit der Abwesenheit: Dann wird kein Termin angeboten und keine Stunde dorthin verschoben. Von einem Betrieb auf einem anderen Server ist nichts bekannt; das heißt nie, dass die Person frei ist. **Minuten zwischen zwei Orten** (0 bis 240): Lässt eine verschobene Stunde weniger Zeit, sagt die Planung, dass die Zeit für den Weg knapp ist. Fahren Sie mit einem Grund fort, der bei der Änderung bleibt, oder gehen Sie zurück zum Entwurf. Kundinnen und Kunden betrifft das nicht.
-
 
 #### Tätigkeitsverhältnisse
 
@@ -5881,11 +5228,9 @@ Wie die Person für den Betrieb arbeitet, jedes mit seinen Daten; mehrere könne
 
 **Siehe auch:** [Kursräume](help:user.sessions.rooms) · [Als Sitzung angeboten](help:user.money.services.session)
 
-
 #### Termine ohne Tätigkeitsverhältnis
 
 Unter den Fachkräften stehen die kommenden Termine, deren Tätigkeitsverhältnis zu wählen ist. Ein Termin wird in dem Tätigkeitsverhältnis seiner Fachkraft gegeben, das an seinem Tag gilt und seine Leistung umfasst, und übernimmt es von selbst, wenn es genau eines gibt; **Nicht angegeben** zählt nur, wenn kein angegebenes ihn umfasst. Ein Termin wartet, wenn **Mehrere Tätigkeitsverhältnisse kommen in Frage** — wählen Sie eines unter **Gegeben als** —, wenn sein Tätigkeitsverhältnis ist bis dahin beendet (ein beendetes Tätigkeitsverhältnis listet seine kommenden Termine), oder wenn **Kein Tätigkeitsverhältnis umfasst diese Leistung an diesem Tag**: dann ändern Sie die Tätigkeitsverhältnisse der Fachkraft. Eine Wahl über die einer anderen Person hinweg wird abgelehnt und die Liste neu gelesen. Ein abgeschlossener Termin behält sein Tätigkeitsverhältnis, auch wenn es später endet. Verkäufer eines Termins ist immer der Betrieb; nichts hier stellt jemandem etwas in Rechnung oder zahlt jemanden.
-
 
 ### Stundenplan
 
@@ -5912,7 +5257,6 @@ Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die ko
 
 **Siehe auch:** [Kurse im Kalender planen](help:user.sessions.planner) · [Fachkräfte](help:user.sessions.practitioners) · [Kursräume](help:user.sessions.rooms)
 
-
 #### Ihr erster Kurs
 
 Ein Studio, das noch keine Kurse, Lehrenden oder Räume hat, setzt seinen ersten Kurs mit einem einzigen Formular in den Stundenplan.
@@ -5928,7 +5272,6 @@ Ein Studio, das noch keine Kurse, Lehrenden oder Räume hat, setzt seinen ersten
 - Kann ein Tag nicht gespeichert werden, weil die Lehrperson oder der Raum belegt ist, wird nichts gespeichert, und das Formular behält, was Sie eingetragen haben.
 
 **Siehe auch:** [Als Sitzung angeboten](help:user.money.services.session) · [Fachkräfte](help:user.sessions.practitioners) · [Kursräume](help:user.sessions.rooms)
-
 
 #### Eine Kursreihe im Stundenplan
 
@@ -5946,7 +5289,6 @@ Eine Kursreihe ist eine Folge von Terminen, die man als Ganzes bucht und bezahlt
 
 **Siehe auch:** [Eine Kursreihe buchen](help:user.sessions.course) · [Teilnehmerliste](help:user.sessions.roster)
 
-
 #### Lehrende und Organisierende
 
 Einen Kurs können mehrere Personen gemeinsam leiten: Lehrende, die ihn geben, und Organisierende, die die Teilnehmenden empfangen und einchecken.
@@ -5963,7 +5305,6 @@ Einen Kurs können mehrere Personen gemeinsam leiten: Lehrende, die ihn geben, u
 - Um einen Termin für Buchungen zu schließen, setzen Sie seine **Plätze** auf die Zahl der schon gebuchten. Niemand kann mehr buchen, und wer anfragt, wartet auf einen Platz.
 
 **Siehe auch:** [Fachkräfte](help:user.sessions.practitioners) · [Teilnehmerliste](help:user.sessions.roster)
-
 
 ### Kurse im Kalender planen
 
@@ -5986,7 +5327,6 @@ Eine Woche ist nicht wie die anderen: Eine Lehrkraft fehlt, ein Raum ist belegt,
 - **Nach Projekt** gibt jedem Projekt eine Zeile mit seiner datierten Arbeit; ein Tippen öffnet das Projekt. Angeboten wird es, wer Rechnungen im Verkauf ausstellt.
 
 **Siehe auch:** [Stundenplan](help:user.sessions.timetable) · [Einen Raum reservieren](help:user.sessions.reserve-room) · [Tag, Woche, Monat und Liste im Kalender](help:user.reserve.calendar-views)
-
 
 ### Karten und Mitgliedschaften
 
@@ -6011,7 +5351,6 @@ Sie führen, was Ihr Unternehmen verkauft, um seine Termine zu bezahlen: eine Me
 - Ein Produkt wird nie gelöscht: Tippen Sie auf **Ausmustern**, um es nicht mehr zu verkaufen, und auf **Zurückholen** in der Liste **Ausgemustert**.
 
 **Siehe auch:** [Kursräume](help:user.sessions.rooms)
-
 
 ### Kurse
 
@@ -6039,7 +5378,6 @@ Sie buchen einen Platz in den Kursen der kommenden Wochen (8, wenn das Unternehm
 - Mit einem Bildschirmleser nennt jede Schaltfläche ihren Kurs: Tag, Uhrzeit, Raum und Fachkraft.
 - Eine Kursreihe wird ganz gebucht: alle ihre Termine oder keiner ([Eine Kursreihe buchen](help:user.sessions.course)).
 
-
 ### Eine Kursreihe buchen
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
@@ -6061,7 +5399,6 @@ Sie buchen eine Kursreihe als Ganzes: Eine Schaltfläche gibt Ihnen einen Platz 
 - Geben Sie einen einzelnen Abend auf, wird Ihr Platz an diesem Abend frei und kein Betrag ändert sich. Sagt der Betrieb einen von mehreren Abenden ab, regelt er das mit Ihnen.
 
 **Siehe auch:** [Kurse](help:user.sessions.booking) · [Teilnahme an einem Kurs anfragen](help:user.sessions.requests)
-
 
 ### Teilnahme an einem Kurs anfragen
 
@@ -6086,7 +5423,6 @@ An manchen Kursen nimmt man auf Anfrage teil: Sie fragen an, und das Studio nimm
 
 **Siehe auch:** [Kurse](help:user.sessions.booking)
 
-
 ### Meine Karten und Mitgliedschaften
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
@@ -6105,7 +5441,6 @@ Ihre Karten, Probestunden, Einzelstunden und Mitgliedschaften im Betrieb, in dem
 - Eine verkaufte, noch nicht bezahlte Karte zeigt **Wartet auf die Zahlung**; sie bezahlt eine Einheit, sobald ihre Zahlung beglichen ist.
 - Pausierte Tage verschieben das Ende einer Karte um ebenso viele Tage; eine Einheit an diesen Tagen wird nicht von ihr bezahlt.
 - Um ein Abonnement zu pausieren oder zu kündigen, wenden Sie sich an den Betrieb: Er nimmt die Änderung vor, und die Abrechnung folgt ihr.
-
 
 ### Eine online gekaufte Karte widerrufen
 
@@ -6126,7 +5461,6 @@ Senden Sie eine Widerrufsmitteilung zu einer online gekauften Karte oder Mitglie
 - Was nicht genutzt wurde, wird mit einer Gutschrift gutgeschrieben. Die App bewegt kein Geld: Der Betrieb vermerkt, ob der Betrag erstattet oder als Guthaben behalten wurde.
 - Ist keine Frist hinterlegt, wird Ihre Mitteilung aufbewahrt, und Ihre Karte bleibt unverändert, bis der Betrieb entscheidet.
 - Für den Betrieb: Offene Mitteilungen stehen bei den Zahlungen, die noch zuzuordnen sind, und jede auf ihrer Rechnung. Wer die Abrechnung verwaltet, klärt sie; eine Mitteilung annehmen oder die Gutschrift erneut versuchen verlangt auch das Recht, Rechnungen auszustellen.
-
 
 ### Meine Hinweise
 
@@ -6149,7 +5483,6 @@ Wenn der Betrieb Hinweise zu Einheiten sendet, werden Sie im Konto und per Push 
 - Erreicht ein Push Ihr Telefon nicht, bleibt der Eintrag in Ihrem Konto, und Ihre Buchung bleibt unberührt.
 - Wenn Sie Kurse leiten, erscheinen drei weitere Schalter: Jemand bucht einen Ihrer Kurse nach der Stornofrist, jemand storniert seinen Platz danach, und einer Ihrer Kurse wird mangels Buchungen abgesagt. Jeder Eintrag öffnet die Teilnehmenden des Kurses. Was Sie selbst getan haben, wird Ihnen nicht mitgeteilt, und übernimmt eine andere Lehrkraft einen Kurs, gehen dessen Mitteilungen nicht mehr an Sie.
 - Verkauft der Betrieb Karten, erscheint ein weiterer Schalter: **Meine Karte läuft bald ab**. Eine Karte, ein Probekurs oder eine befristet verkaufte Mitgliedschaft wird einmal im Konto und per Push gemeldet, wenn ihr letzter Tag näher rückt, mit ihrem Namen und diesem Tag; der Eintrag öffnet Ihre Karten und Mitgliedschaften, wo Sie verlängern. Nichts wird gemeldet, wenn Sie verlängert haben, sie verlängert oder aufgebraucht wurde oder ein laufendes Abo sie erneuert. Wie viele Tage vorher, legt der Betrieb in seinen Einstellungen fest (Kurse: auf das baldige Ende einer Karte hinweisen); 0 benachrichtigt niemanden.
-
 
 ### Termin buchen
 
@@ -6180,7 +5513,6 @@ Bietet der Betrieb Termine an (eine Massage, eine Einzelstunde), buchen Sie eine
 - Für den Betrieb: unter **Einstellungswerte**, unterhalb der Einstellungen der Termine und solange eine Anzahlung verlangt wird (vom Betrieb oder von einer seiner Leistungen), legt **Einbehaltene Anzahlungen bei später Absage** fest, wie eine einbehaltene Anzahlung behandelt wird: wie berechnet einbehalten, per Gutschrift storniert mit einer nicht steuerbaren Stornoentschädigung, oder per Gutschrift erstattet. Die für Ihr Land vorgeschlagene Behandlung ist vorausgewählt; stimmen Sie sie mit Ihrer Steuerberatung ab und tippen Sie dann **Diese Wahl bestätigen**. Bis dahin wird jede Anzahlung erstattet. Der Verlauf der Einstellungen hält fest, wer wann gewählt hat. Eine Gutschrift wird mit der Person wie jede Gutschrift ausgeglichen (erstattet oder mit einer Rechnung verrechnet); nichts wird automatisch erstattet.
 - Unter **Ich** erscheint ein Termin als Termin, neben Ihren Kursen und Plätzen. Ein verbundener Assistent kann für Sie einen Termin buchen, nach denselben Regeln.
 
-
 ### Die Kundenakte eines Kunden führen
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
@@ -6204,7 +5536,6 @@ Die Kundenakte eines Kunden hält Notizen zu ihm für einen Zweck fest, und die 
 - **Wer die Akte dieses Kunden gelesen hat** öffnet eine Liste: wer etwas geöffnet hat, wann, aus welchem Grund, was geöffnet wurde und wie viele Notizfassungen, das Neueste zuerst; tippen Sie auf eine Zeile, um zu sehen, was diese Person gelesen hat. Nur Personen mit dem Recht **Zugriffe auf Kundenakten einsehen** sehen sie: der Inhaber und wem er es auf der Rollenseite gibt. Die Liste sagt nie, was in einer Akte steht, und öffnet keine.
 - Die Aktenverwaltung kann die **Akte für den Kunden exportieren**, zum Beispiel wenn der Kunde darum bittet. Geben Sie den Grund an: Er wird aufbewahrt, und der Kunde kann ihn im Export seiner eigenen Daten lesen. Die Datei (JSON) enthält die Akten, jede Fassung der Notizen, die Einwilligungen und die Zuweisungen. Sie lässt weg und sagt es auch: ob das Unternehmen eine Akte länger aufbewahren muss und wer sie gelesen hat. Jeder Export steht in der Liste, wer gelesen hat.
 - Eine exportierte, gedruckte oder weitergegebene Datei liegt außerhalb von DesKilo: Was hier später geändert oder entfernt wird, ändert diese Kopien nicht.
-
 
 ### Kundenakten aussondern
 
@@ -6256,7 +5587,6 @@ Hat jemand die Akte inzwischen geändert, sagt die Seite das und zeigt sie neu. 
 - Was nicht erfasst ist: Kopien außerhalb von DesKilo, etwa exportierte Dateien und Ausdrucke, und Sicherungen, bis sie ablaufen.
 - Der Betrieb legt seine Fristen fest und steht für sie ein. DesKilo schlägt keine vor.
 
-
 ### Beschäftigung und Beschäftigte
 
 **Zielgruppe:** Inhaber · Administrator:in
@@ -6282,7 +5612,6 @@ Der Verlauf behält jede Fassung. Ein Betrag, den niemand angegeben hat, heißt 
 **Die Seite Beschäftigte** steht im Menü für alle, die eines der beiden Rechte haben. Sie führt für jede Person auf: seit wann, Betrag, Grundlage, Fälligkeitstag, Konto und nächste Änderung, mit einer Summe je Währung. Wer keinen Betrag hat, wird neben der Summe genannt.
 
 **Abwesenheiten** stehen im selben Datensatz für alle, die Mitglieder verwalten dürfen, solange die Abwesenheiten eingeschaltet sind: eine Abwesenheit für diese Person beantragen, sie jetzt abwesend melden und das beenden, wenn sie zurück ist. Die Person sieht es unter Ich. Der Grund steht nicht im Datensatz.
-
 
 ### Teilnehmerliste
 
@@ -6314,7 +5643,6 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 - Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft. Zwei Kunden gleichen Namens bleiben zwei Personen; wählen Sie also die gefundene, bevor Sie eine neue anlegen.
 - Bricht die Verbindung ab, tippen Sie erneut auf **Hinzufügen und erfassen**: Die Person wird nie zweimal hinzugefügt.
 
-
 ### Raum reservieren
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -6342,7 +5670,6 @@ Eine Fachkraft hält einen Raum für eine Zeit, und niemand sonst erhält dort e
 
 **Siehe auch:** [Teilnehmerliste](help:user.sessions.roster) · [Stundenplan](help:user.sessions.timetable)
 
-
 ### Einen Raum für eigene Kunden mieten
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -6369,7 +5696,6 @@ Eine Fachkraft, die einen Raum für eigene Kunden reserviert, zahlt seinen Preis
 
 **Siehe auch:** [Raum reservieren](help:user.sessions.reserve-room)
 
-
 ### Teilnahmeanfragen
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -6393,7 +5719,6 @@ Nehmen Sie die wartenden Anfragen zur Teilnahme an einem Kurs an oder lehnen Sie
 - Die Art der Teilnahme einer Leistung wird an der Leistung festgelegt (**Art der Teilnahme**), die des Betriebs in **Kurse: Art der Teilnahme**. Die eigene Art einer Einheit legt nur fest, wer die Leistungen verwaltet.
 
 **Siehe auch:** [Teilnehmerliste](help:user.sessions.roster)
-
 
 ### Für einen Kunden buchen
 
@@ -6422,7 +5747,6 @@ Das Team bucht jeden Kunden in einen kommenden Kurs oder einen Termin mit jedem 
 - Am Empfang, auf einem großen Fenster, tippen Sie auf einen kommenden Termin und dann auf **Neu zuweisen**, um ihn zur selben Zeit einem anderen Behandler zu geben: Wählen Sie den **Behandler** unter denen, die den Service anbieten, behalten Sie den Raum oder wählen Sie unter **Raum** einen anderen freien derselben Art, und tippen Sie auf **Neu zuweisen**. Der Kunde behält dieselbe Buchung. Sie können den Termin auch in die Zeile der anderen Fachkraft ziehen.
 - Neu zuweisen erfordert **Reservierungen anderer verwalten** oder **Services & Pakete verwalten**. Der Server lehnt einen Behandler ab, der den Service nicht anbietet, der zu dieser Zeit nicht arbeitet oder nicht frei ist (er nennt seine nächste freie Zeit), und einen Raum, der dann nicht frei ist; bei einer Ablehnung ändert sich nichts.
 
-
 ### Kunden
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
@@ -6443,7 +5767,6 @@ Die Personen, die zu Ihren Terminen kommen, als Tabelle: was jede besitzt und bi
 - Ein Praktiker mit **Teilnehmerlisten der Kurse sehen**, **Anwesenheit in Kursen erfassen** oder **Termine für meine Kunden buchen** sieht nur seine eigenen Kunden, mit ihrem letzten Besuch bei ihm. Er sieht nichts davon, was ein Kunde besitzt, keine späte Absage und kein Nichterscheinen.
 - Die Spalte **Offen** und der Filter **Mit offenem Betrag** erscheinen nur für Personen mit **Workspace-Finanzen einsehen** oder **Rechnungen ausstellen & Zahlungen zuordnen**. Jede Währung steht in ihrer eigenen Zeile; Beträge in zwei Währungen werden nie addiert.
 - Ein fehlendes Produkt legen Sie im Verkauf mit **Neue Karte oder Mitgliedschaft** an, wenn Sie die Leistungen verwalten dürfen. Ein Verkauf schreibt eine Rechnung: Sind Rechnungen an Kunden ausgeschaltet, wird er abgelehnt und sagt es. Bricht die Verbindung ab, tippen Sie erneut auf **Karte verkaufen**: Es wird nur einmal verkauft.
-
 
 ### Honorarabrechnungen
 
@@ -6471,7 +5794,6 @@ Ein Honorar ist, was eine freie Lehrkraft für einen Termin oder eine Stunde ver
 - Angestellte erhalten kein Honorar und keine Abrechnung. Ein Honorar, mit dem eine bestätigte Stunde abgerechnet wurde, lässt sich beenden, aber nicht ändern.
 - DesKilo zahlt die Lehrkraft nicht, stellt ihre Rechnung nicht aus und behält keine Steuer ein.
 
-
 ### Datenschutzverzeichnisse
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
@@ -6491,17 +5813,13 @@ Ein Unternehmen kann seine Datenschutzverzeichnisse führen: seine **Aufbewahrun
 - Zwei aktive Einträge einer Art können keinen Namen teilen. Ein Eintrag wird nie gelöscht, nur zurückgezogen.
 - Eine Frist ist eine ganze Zahl von Monaten von 1 bis 1200.
 
-
 ### Maßeinheiten
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Ihre Artikel, Angebote und Rechnungen werden in Einheiten gemessen, und manche Einheiten rechnen sich in andere um: 1 km sind 1000 m. Jeder Betrieb beginnt mit den üblichen Einheiten (Stück, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); eigene ergänzen Sie selbst, etwa eine Kabeltrommel zu 50 m.
 
-
 ![](assets/help/images/user-workspace-settings--units.de.b800f8256.jpg)
-
-
 
 **Schritte**
 
@@ -6519,7 +5837,6 @@ Ihre Artikel, Angebote und Rechnungen werden in Einheiten gemessen, und manche E
 - Die Einheiten sind immer da. Die Funktion **Maßeinheiten** unter **Funktionen** entscheidet, ob Angebote und Rechnungen Ihre eigenen Einheiten anbieten und ob die Auswahlfelder eines Artikels jede Einheit anbieten; solange sie aus ist, bieten sie nur die üblichen Einheiten an.
 
 **Siehe auch:** [Papier der Dokumente](help:user.workspace.settings.paper)
-
 
 ### Geräte
 
@@ -6558,7 +5875,6 @@ Ein Kassenterminal ist der kleine Bildschirm an der Theke, der Zahlungen annimmt
 - Die Karte jedes Terminals zeigt seine Firmware und **Letzter Kontakt** mit Datum und Uhrzeit, zu der der Server zuletzt von ihm gehört hat, oder **Noch kein Kontakt**. Das ist eine Zeit, kein Zeichen, dass das Terminal gerade an ist: Lesen Sie sie mit Blick auf die Uhr.
 - Ein Code enthält nie 0, O, 1, I oder L. Ein falsches Zeichen oder zwei vertauschte werden sofort abgelehnt, in Worten unter dem Feld; Groß- und Kleinschreibung, Leerzeichen und Bindestriche spielen keine Rolle.
 
-
 ### Auf ein Terminal installieren
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
@@ -6588,7 +5904,6 @@ Ein neues Terminal, oder eines, das neu beginnen soll, wird von dem Computer aus
 - **Aktualisieren** schreibt ein neueres Paket desselben Terminals und behält seine Einstellungen, seine Identität und seine nicht abgerechneten Verkäufe. **Reparieren** schreibt dieselbe Version erneut und behält sie ebenfalls. Beide fragen nicht nach den Netzen.
 - **Konfigurieren**, neben einem Terminal, das sich gemeldet hat, wählt seine Verwendung, seinen Ort oder seine Anzeige wie auf seiner Karte, ohne es zu beschreiben; dann wartet die App, bis das Terminal seine neue Verwendung zeigt.
 
-
 ### Ein Terminal aktualisieren
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
@@ -6611,7 +5926,6 @@ Die Firmware eines Terminals wird über die Verbindung aktualisiert, die es nutz
 - **Rückkehr zur vorherigen Firmware.** Nach dem Neustart ist die neue Firmware auf Probe. Ihre Aufzeichnungen müssen sich öffnen lassen, und ihr Bildschirm sowie ihre Touch-Eingabe oder Tasten müssen sofort funktionieren; der Server muss innerhalb von sechs Versuchen im Abstand von 30 Sekunden antworten. Bis dahin wird keine Zahlung angenommen und keine Aufzeichnung geändert. Schlägt eine Prüfung fehl oder startet das Terminal neu, bevor die Firmware angenommen wurde, kehrt das Terminal selbst zu der Firmware zurück, von der es kam. Eine Aktualisierung über WLAN bringt nie eine ältere Version.
 - **Reparieren** schreibt die Version, die das Terminal ausführt, über sein Kabel erneut, nachdem es nicht starten konnte oder seine Prüfungen nicht bestanden hat: der Weg zurück für ein Terminal, das nicht mehr hochfährt. Auch ein Terminal, dessen Version nicht bekannt ist, lässt sich reparieren. Ein Paket einer anderen Version wird abgelehnt.
 - **Aktualisieren** und **Reparieren** behalten die Einstellungen, die Identität und die nicht abgeschlossenen Verkäufe des Terminals und fragen nicht nach den WLAN-Netzen. Ein Paket, das sie überschreiben würde, wird abgelehnt, bevor etwas geschrieben wird. Vor dem Schreiben legt die App wie bei einer Installation eine Sicherung des Terminalspeichers auf diesem Gerät an, und eine abgebrochene Aktualisierung bietet am selben Anschluss **Fortsetzen** oder **Neu beginnen** an.
-
 
 ### Organisation
 
@@ -6642,7 +5956,6 @@ Ihr Unternehmen hat Standorte im Ausland, in einem anderen Land oder einer ander
 
 **Siehe auch:** [Land](help:user.workspace.settings.country)
 
-
 ### Meine Unternehmen
 
 **Zielgruppe:** Inhaber · Administrator:in
@@ -6665,17 +5978,13 @@ Sie führen zwei oder mehr Unternehmen und wollen auf einen Blick sehen, wo jede
 
 **Siehe auch:** [Organisation](help:user.workspace.settings.organisation)
 
-
 ### Adresse im Briefkopf
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten Ihre Postadresse auf dem Papier, das der Space verschickt.
 
-
 ![](assets/help/images/user-workspace-settings--address.de.b800f8256.jpg)
-
-
 
 **Schritte**
 
@@ -6689,17 +5998,13 @@ Sie möchten Ihre Postadresse auf dem Papier, das der Space verschickt.
 
 **Siehe auch:** [Land](help:user.workspace.settings.country)
 
-
 ### WhatsApp-Gruppe
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten, dass Mitglieder die WhatsApp-Gruppe Ihrer Gemeinschaft finden.
 
-
 ![](assets/help/images/user-workspace-settings-community--whatsapp-group.de.b254ff59b.jpg)
-
-
 
 **Schritte**
 
@@ -6714,17 +6019,13 @@ Sie möchten, dass Mitglieder die WhatsApp-Gruppe Ihrer Gemeinschaft finden.
 
 **Siehe auch:** [Einladungstext](help:user.workspace.settings.invitation-message)
 
-
 ### Einladungstext
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten, dass Einladungen nach Ihnen klingen, in jeder Sprache, die Sie nutzen.
 
-
 ![](assets/help/images/user-workspace-settings-community--invitation-message.de.b254ff59b.jpg)
-
-
 
 **Schritte**
 
@@ -6741,17 +6042,13 @@ Sie möchten, dass Einladungen nach Ihnen klingen, in jeder Sprache, die Sie nut
 
 **Siehe auch:** [Jemanden per Nachricht einladen](help:user.workspace.code.invite)
 
-
 ### Neue Mitglieder gleich starten lassen
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten, dass alle, die beitreten, mit demselben Abonnement und derselben Regel beginnen, wenn ihre Tage aufgebraucht sind.
 
-
 ![](assets/help/images/user-workspace-settings-members--defaults.de.b800f8256.jpg)
-
-
 
 **Schritte**
 
@@ -6768,7 +6065,6 @@ Sie möchten, dass alle, die beitreten, mit demselben Abonnement und derselben R
 - Das eigene Abonnement eines Mitglieds legen Sie später auf dessen Seite fest.
 
 **Siehe auch:** [Das Abonnement eines Mitglieds](help:user.members.subscription)
-
 
 ### Die Kalender einrichten
 
@@ -6791,17 +6087,13 @@ Ein Studio plant in Schritten von fünf Minuten, ein Büro bucht halbe Tage. Sag
 
 **Siehe auch:** [Tag, Woche, Monat und Liste im Kalender](help:user.reserve.calendar-views) · [Stundenplan](help:user.sessions.timetable)
 
-
 ### Wortwahl
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten, dass die App Ihre Wörter verwendet: einen anderen Namen für einen Platz, für einen Status auf dem Plan, für einen Tab.
 
-
 ![](assets/help/images/user-workspace-settings-wording.de.b800f8256.jpg)
-
-
 
 **Schritte**
 
@@ -6818,17 +6110,13 @@ Sie möchten, dass die App Ihre Wörter verwendet: einen anderen Namen für eine
 
 **Siehe auch:** [Farben](help:user.workspace.settings.colours)
 
-
 ### Farben
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten, dass die App Ihre Farbe trägt. Wählen Sie eine, und die App leitet daraus ihr helles und ihr dunkles Design ab.
 
-
 ![](assets/help/images/user-workspace-settings-colours--colours.de.b254ff59b.jpg)
-
-
 
 **Schritte**
 
@@ -6845,17 +6133,13 @@ Sie möchten, dass die App Ihre Farbe trägt. Wählen Sie eine, und die App leit
 
 **Siehe auch:** [Muster](help:user.workspace.settings.pattern) · [Symbol und Emblem](help:user.workspace.settings.branding)
 
-
 ### Muster
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten, dass sich Ihr Space leicht von den anderen unterscheiden lässt, denen eine Person angehört.
 
-
 ![](assets/help/images/user-workspace-settings-colours--pattern.de.b254ff59b.jpg)
-
-
 
 **Schritte**
 
@@ -6869,17 +6153,13 @@ Sie möchten, dass sich Ihr Space leicht von den anderen unterscheiden lässt, d
 
 **Siehe auch:** [Farben](help:user.workspace.settings.colours)
 
-
 ### Symbol und Emblem
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten ein kleines Zeichen, das für den Space steht: Buchstaben auf einer Farbe oder Ihr eigenes Logo.
 
-
 ![](assets/help/images/user-workspace-settings-colours--branding.de.b254ff59b.jpg)
-
-
 
 **Schritte**
 
@@ -6895,17 +6175,13 @@ Sie möchten ein kleines Zeichen, das für den Space steht: Buchstaben auf einer
 
 **Siehe auch:** [Farben](help:user.workspace.settings.colours)
 
-
 ### Tisch-Transparenz
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie haben den Plan über ein Foto gezeichnet und möchten, dass der Raum durch die Möbel scheint.
 
-
 ![](assets/help/images/user-workspace-settings-appearance--desk-transparency.de.b254ff59b.jpg)
-
-
 
 **Schritte**
 
@@ -6920,7 +6196,6 @@ Sie haben den Plan über ein Foto gezeichnet und möchten, dass der Raum durch d
 
 **Siehe auch:** [Räume, Tische und Plätze zeichnen](help:user.space.editor.rooms)
 
-
 ### Öffentliche Workspace-Seite
 
 **Zielgruppe:** Inhaber
@@ -6929,10 +6204,7 @@ Sie möchten, dass Menschen außerhalb Ihres Spaces ihn finden und sehen, was er
 
 Wählen Sie **Ausstattung** und **Barrierefreiheit** nur für Angaben, die Sie bestätigen können. Eine nicht angekreuzte Option veröffentlicht keine Information zu diesem Punkt; sie bedeutet nicht, dass der Betrieb unzugänglich ist. Die **Öffnungszeiten** folgen den konfigurierten Wochentagen, Arbeitszeiten und der Zeitzone eines Betriebs mit buchbaren Plätzen. Ändern Sie diese über **Verfügbarkeit bearbeiten**. Solange sie nicht konfiguriert sind, steht dort **Nicht veröffentlicht**. Ein Betrieb ohne buchbare Plätze kann seine üblichen Zeiten als Text in der eigenen Zeitzone angeben. Das sind regelmäßige Öffnungszeiten, keine Zusage aktueller Verfügbarkeit und kein Schließkalender. Das Speichern anderer Felder erhält diese Angaben; das Abwählen entfernt eine Angabe aus der veröffentlichten Liste.
 
-
 ![](assets/help/images/user-workspace-settings-public-page.de.b800f8256.jpg)
-
-
 
 **Schritte**
 
@@ -6949,7 +6221,6 @@ Wählen Sie **Ausstattung** und **Barrierefreiheit** nur für Angaben, die Sie b
 
 **Siehe auch:** [Entdecken und das öffentliche Netzwerk](help:user.collaborate.discover)
 
-
 ### Die Rollenmatrix
 
 **Zielgruppe:** Inhaber · Mitinhaber
@@ -6958,10 +6229,7 @@ Sie möchten festlegen, welche Berechtigungen jede Rolle hat. **Rollen** zeigt e
 
 [Interaktives Beispiel auf Englisch](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=de-access) · Sam kann unterrichten, ohne die Konten des Studios einzusehen. Vergleichen Sie diese Rolle mit Sams eigenem Geschäftsbereich.
 
-
 ![](assets/help/images/user-roles-matrix.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -6978,17 +6246,13 @@ Sie möchten festlegen, welche Berechtigungen jede Rolle hat. **Rollen** zeigt e
 
 **Siehe auch:** [Rollen, die dieser Space festlegt](help:user.roles.space) · [Mitinhaber](help:user.roles.co-owners)
 
-
 ### Rollen, die dieser Space festlegt
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
 Sie möchten Rollen, die zu Ihrem Space passen, etwa Gastgeber oder Buchhalter, zusätzlich zu den grundlegenden.
 
-
 ![](assets/help/images/user-roles-space.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7006,7 +6270,6 @@ Sie möchten Rollen, die zu Ihrem Space passen, etwa Gastgeber oder Buchhalter, 
 - Niemand kann sich selbst eine Rolle geben. Eine Rolle, die Rollen verwaltet, kann nur der Inhaber vergeben.
 
 **Siehe auch:** [Die Rollenmatrix](help:user.roles.matrix)
-
 
 ### Mitinhaber
 
@@ -7027,7 +6290,6 @@ Sie möchten, dass der Space weiterbesteht, falls Sie einmal zurücktreten.
 - Mitinhaber gehören zur Funktion **Mitinhaber**.
 
 **Siehe auch:** [Mit-Inhaberschaft](help:user.members.co-ownership) · [Die Rollenmatrix](help:user.roles.matrix)
-
 
 ### Kiosk-Modus: ein Wand-Tablet für den Check-in
 
@@ -7055,17 +6317,13 @@ Sie möchten ein Tablet an der Tür, an dem sich Menschen mit einem Badge einche
 
 **Siehe auch:** [NFC-Badge-Check-in](help:user.badges.nfc) · [Raum-QR-Codes (PDF)](help:user.workspace.export.space-qr)
 
-
 ### NFC-Badge-Check-in
 
 **Zielgruppe:** Inhaber · Administrator:in
 
 Sie möchten, dass Mitglieder sich mit dem Antippen einer Karte einchecken, ohne Smartphone.
 
-
 ![](assets/help/images/user-badges-nfc.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7085,18 +6343,13 @@ Sie möchten, dass Mitglieder sich mit dem Antippen einer Karte einchecken, ohne
 
 **Siehe auch:** [Ein Wand-Tablet für den Check-in](help:user.kiosk.mode)
 
-
-
 ### Ein Dokument zur Bibliothek hinzufügen
 
 **Zielgruppe:** Inhaber · Administrator:in
 
 Sie möchten Satzung, Anleitungen, Abschlüsse und Protokolle an einem Ort für die Mitglieder sammeln, die sie brauchen. Die Bibliothek enthält Links, keine Dateien.
 
-
 ![](assets/help/images/user-documents-add.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7112,7 +6365,6 @@ Sie möchten Satzung, Anleitungen, Abschlüsse und Protokolle an einem Ort für 
 - Mitglieder, die die Bibliothek öffnen dürfen, sehen die Dokumente, die sie sehen dürfen, nach Kategorie gruppiert.
 
 **Siehe auch:** [Dokumenttitel](help:user.documents.title) · [Link](help:user.documents.url) · [Sichtbar für](help:user.documents.role)
-
 
 ### Dokumenttitel
 
@@ -7131,7 +6383,6 @@ Sie möchten, dass Mitglieder ein Dokument auf einen Blick erkennen.
 
 **Siehe auch:** [Ein Dokument zur Bibliothek hinzufügen](help:user.documents.add)
 
-
 ### Link
 
 **Zielgruppe:** Inhaber · Administrator:in
@@ -7149,7 +6400,6 @@ Sie möchten, dass sich das Dokument dort öffnet, wo es schon liegt.
 
 **Siehe auch:** [Gespeichert auf](help:user.documents.provider)
 
-
 ### Gespeichert auf
 
 **Zielgruppe:** Inhaber · Administrator:in
@@ -7165,7 +6415,6 @@ Sie möchten, dass Mitglieder sehen, wo das Dokument aufbewahrt wird.
 - Es ist ein Etikett mit einem Symbol. Es wird nichts für Sie abgerufen.
 
 **Siehe auch:** [Link](help:user.documents.url)
-
 
 ### Kategorie
 
@@ -7183,7 +6432,6 @@ Sie möchten, dass sich die Bibliothek wie ein aufgeräumtes Regal liest.
 
 **Siehe auch:** [Sichtbar für](help:user.documents.role)
 
-
 ### Sichtbar für
 
 **Zielgruppe:** Inhaber · Administrator:in
@@ -7200,17 +6448,13 @@ Sie möchten manche Dokumente für alle und manche nur für den Vorstand.
 
 **Siehe auch:** [Ein Dokument zur Bibliothek hinzufügen](help:user.documents.add)
 
-
 ### Den Space exportieren (XML)
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten eine Datei mit Etagenplan und Einstellungen, als Sicherung, zur Wiederverwendung oder zum Umzug in einen anderen Space.
 
-
 ![](assets/help/images/user-workspace-settings-tools--tools.de.b800f8256.jpg)
-
-
 
 **Schritte**
 
@@ -7224,7 +6468,6 @@ Sie möchten eine Datei mit Etagenplan und Einstellungen, als Sicherung, zur Wie
 - Die Datei wird auf Ihrem Gerät gespeichert.
 
 **Siehe auch:** [Den Space importieren (XML)](help:user.workspace.export.space-import)
-
 
 ### Den Space importieren (XML)
 
@@ -7247,17 +6490,13 @@ Sie möchten eine exportierte Datei auf einen Space anwenden.
 
 **Siehe auch:** [Den Space exportieren (XML)](help:user.workspace.export.space-xml)
 
-
 ### Die Konfiguration exportieren (PDF)
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
 Sie möchten ein Dokument mit jedem Parameter, zum Lesen, Unterschreiben oder um es einem Steuerberater zu geben.
 
-
 ![](assets/help/images/user-workspace-export-reports.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7269,7 +6508,6 @@ Sie möchten ein Dokument mit jedem Parameter, zum Lesen, Unterschreiben oder um
 - Es ist ein vollständiger Schnappschuss von Einstellungen, Mitgliedern und Etagenplan. Es ist ein Nachweis, keine Sicherung: Nur die XML-Datei lässt sich wieder importieren.
 
 **Siehe auch:** [Den Space exportieren (XML)](help:user.workspace.export.space-xml)
-
 
 ### Arbeitsbereichsbericht
 
@@ -7287,7 +6525,6 @@ Sie möchten den Space als Dokument: seine Plätze, Preise und Regeln.
 - Er wird aus der Workspace-Vorlage des Berichtseditors erstellt, sein Aussehen folgt also dem Design, das Sie gewählt haben.
 
 **Siehe auch:** [Die Konfiguration exportieren (PDF)](help:user.workspace.export.config-pdf)
-
 
 ### Raum-QR-Codes (PDF)
 
@@ -7309,7 +6546,6 @@ Sie möchten eine QR-Karte an jedem Platz, Tisch, Büro und jeder Etage, damit M
 
 **Siehe auch:** [Ein Wand-Tablet für den Check-in](help:user.kiosk.mode)
 
-
 ### Die Daten exportieren (Excel)
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
@@ -7327,7 +6563,6 @@ Sie möchten Ihre Zahlen für eigene Auswertungen in einer Tabelle.
 - Es braucht die Funktion **Datenexport (Excel)** und die Berechtigung, Daten zu exportieren. Es ist nur ein Export: Nichts liest ihn wieder ein.
 
 **Siehe auch:** [Den Space exportieren (XML)](help:user.workspace.export.space-xml)
-
 
 ### Standorte
 
@@ -7349,7 +6584,6 @@ Sie betreiben mehr als eine Adresse und möchten, dass jede Etage und jedes Mitg
 - **Diesen Standort löschen** schickt seine Etagen und Mitglieder zurück an den Standardstandort.
 - Ein Standort, der eine eigene juristische Person ist, kann seine eigene Registrierung und Umsatzsteuernummer tragen.
 
-
 ## Mitglieder, Tarife und Abrechnung
 
 Dieses Kapitel richtet sich an Inhaber und Abrechnungsadministratoren. Es folgt dem Geld von der Person bis zur Preisliste: wer in Ihrem Space ist und in welchem Tarif, wie jeder Tarif bepreist ist, was Sie sonst noch verkaufen, wie Mitglieder Sie bezahlen und welche Kosten Sie selbst tragen.
@@ -7361,17 +6595,13 @@ In diesem Kapitel:
 - [Zahlungshinweise und Online-Zahlungen](help:user.money.payments.methods): wie Mitglieder Sie bezahlen
 - [Geplante Ausgaben](help:user.money.expenses.schedule): Kosten, die von selbst wiederkehren
 
-
 ### Mitglieder & Tarife
 
 **Zielgruppe:** Administrator:in · Inhaber
 
 Sie möchten sehen, wer in Ihrem Space ist und in welchem Tarif, und jede Person öffnen, um ihre Einstellungen zu ändern.
 
-
 ![](assets/help/images/user-members-list.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7390,7 +6620,6 @@ Sie möchten sehen, wer in Ihrem Space ist und in welchem Tarif, und jede Person
 - Administratoren erreichen diesen Bildschirm ebenfalls; die Bedienelemente, die Geld oder Rollen ändern, bleiben beim Inhaber.
 
 **Siehe auch:** [Ein Mitglied einladen](help:user.members.invite) · [Abrechnung](help:user.money.billing.fee-bands)
-
 
 ### Ein Mitglied einladen
 
@@ -7411,17 +6640,13 @@ Sie möchten, dass jemand Ihrem Space beitritt.
 
 **Siehe auch:** [Ausstehende und pausierte Mitglieder](help:user.members.pending) · [Ein verwaltetes Profil anlegen](help:user.members.managed)
 
-
 ### Ein verwaltetes Profil anlegen
 
 **Zielgruppe:** Administrator:in · Inhaber
 
 Jemand hat noch kein Konto, Sie möchten aber für diese Person buchen, Rechnungen stellen und alles verwalten. Sie legen ein Profil an, führen es selbst und übergeben es, wenn die Person beitritt.
 
-
 ![](assets/help/images/user-members-managed.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7440,17 +6665,13 @@ Jemand hat noch kein Konto, Sie möchten aber für diese Person buchen, Rechnung
 
 **Siehe auch:** [Die Mitgliederseite](help:user.members.page)
 
-
 ### Die Mitgliederseite
 
 **Zielgruppe:** Administrator:in · Inhaber
 
 Sie möchten alles über eine Person auf einer Seite haben: wer sie ist, was sie gebucht hat, wie Sie sie erreichen, was sie schuldet und jede Einstellung, die Sie ändern können.
 
-
 ![](assets/help/images/user-members-page--top.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7468,17 +6689,13 @@ Sie möchten alles über eine Person auf einer Seite haben: wer sie ist, was sie
 
 **Siehe auch:** [Die Aktionen des Mitglieds](help:user.members.actions) · [Rollen und Mit-Inhaber](help:user.roles.matrix)
 
-
 ### Die Aktionen des Mitglieds
 
 **Zielgruppe:** Administrator:in · Inhaber
 
 Sie möchten wissen, welche Einstellung wo liegt und wer sie ändern darf.
 
-
 ![](assets/help/images/user-members-actions--membership.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7496,17 +6713,13 @@ Sie möchten wissen, welche Einstellung wo liegt und wer sie ändern darf.
 
 **Siehe auch:** [Buchungsregeln](help:user.members.reservation-limit) · [Gruppe Abrechnung](help:user.members.subscription)
 
-
 ### Ausstehende und pausierte Mitglieder
 
 **Zielgruppe:** Administrator:in · Inhaber
 
 Ein Neuzugang wartet auf Ihre Entscheidung oder ein Mitglied macht eine Pause, und der Space soll entsprechend damit umgehen.
 
-
 ![](assets/help/images/user-members-pending--membership.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7524,17 +6737,13 @@ Ein Neuzugang wartet auf Ihre Entscheidung oder ein Mitglied macht eine Pause, u
 
 **Siehe auch:** [Ein Mitglied einladen](help:user.members.invite)
 
-
 ### Das Abo eines Mitglieds
 
 **Zielgruppe:** Inhaber
 
 Sie möchten festlegen, auf welchen Anteil der Tage des Monats ein Mitglied Anspruch hat. Der Anteil bestimmt das Gebührenband, und das Band bestimmt den Monatspreis.
 
-
 ![](assets/help/images/user-members-subscription.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7550,17 +6759,13 @@ Sie möchten festlegen, auf welchen Anteil der Tage des Monats ein Mitglied Ansp
 
 **Siehe auch:** [Gebührenbänder](help:user.money.billing.fee-bands) · [Wenn die Tage aufgebraucht sind](help:user.members.overage-policy)
 
-
 ### Wenn die Tage aufgebraucht sind
 
 **Zielgruppe:** Inhaber
 
 Sie möchten entscheiden, was geschieht, wenn ein Mitglied sein ganzes Monatskontingent genutzt hat.
 
-
 ![](assets/help/images/user-members-overage-policy.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7574,17 +6779,13 @@ Sie möchten entscheiden, was geschieht, wenn ein Mitglied sein ganzes Monatskon
 
 **Siehe auch:** [Das Abo eines Mitglieds](help:user.members.subscription)
 
-
 ### Reservierungslimit
 
 **Zielgruppe:** Administrator:in · Inhaber
 
 Sie möchten begrenzen, wie viele offene Reservierungen ein Mitglied insgesamt halten kann.
 
-
 ![](assets/help/images/user-members-reservation-limit.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7600,17 +6801,13 @@ Sie möchten begrenzen, wie viele offene Reservierungen ein Mitglied insgesamt h
 
 **Siehe auch:** [Buchungslimits](help:user.workspace.availability.limits)
 
-
 ### Gleichzeitige Reservierungen
 
 **Zielgruppe:** Administrator:in · Inhaber
 
 Sie möchten einem Mitglied erlauben, zeitlich überlappende Buchungen zu halten, zum Beispiel zwei Plätze gleichzeitig.
 
-
 ![](assets/help/images/user-members-simultaneous.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7625,17 +6822,13 @@ Sie möchten einem Mitglied erlauben, zeitlich überlappende Buchungen zu halten
 
 **Siehe auch:** [Buchungsrichtlinien](help:user.workspace.availability.policies)
 
-
 ### USt-Behandlung
 
 **Zielgruppe:** Administrator:in · Inhaber
 
 Sie möchten der App sagen, wer dieses Mitglied umsatzsteuerlich ist, damit seine Rechnungen die richtige Steuer tragen.
 
-
 ![](assets/help/images/user-members-vat-treatment.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7654,17 +6847,13 @@ Sie möchten der App sagen, wer dieses Mitglied umsatzsteuerlich ist, damit sein
 
 **Siehe auch:** [USt-Regime](help:user.money.vat.regime)
 
-
 ### Preisverhandlung
 
 **Zielgruppe:** Abrechnungsadministrator:in · Inhaber
 
 Sie haben mit einem Mitglied einen Preis vereinbart, der von Ihrem Tarif abweicht, und möchten ihn als Vereinbarung erfassen, statt den Tarif zu überschreiben.
 
-
 ![](assets/help/images/user-members-negotiation.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7682,17 +6871,13 @@ Sie haben mit einem Mitglied einen Preis vereinbart, der von Ihrem Tarif abweich
 
 **Siehe auch:** [Gebührenbänder](help:user.money.billing.fee-bands)
 
-
 ### Mit-Inhaberschaft
 
 **Zielgruppe:** Inhaber
 
 Sie möchten, dass jemand die Inhaberschaft mit Ihnen teilt oder übernimmt, falls Sie gehen.
 
-
 ![](assets/help/images/user-members-co-ownership.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7709,7 +6894,6 @@ Sie möchten, dass jemand die Inhaberschaft mit Ihnen teilt oder übernimmt, fal
 
 **Siehe auch:** [Die Rollenmatrix](help:user.roles.matrix)
 
-
 ### Gebührenbänder
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
@@ -7718,10 +6902,7 @@ Sie möchten Ihre Tarife bepreisen: was ein Monat für jeden Anteil der Tage kos
 
 **Ohne Plätze** fragt die Seite stattdessen nach einem Betrag: **Monatsgebühr**, was ein Mitglied jeden Monat zahlt. Anteile und Abo-Stufen gibt es dann nicht. **Tagespakete** und der Preis eines zusätzlichen Halbtags stehen nur dort, wo Plätze gebucht werden. Ein Unternehmen, das schon mehrere Bänder hat, behält seine Tabelle.
 
-
 ![](assets/help/images/user-money-billing-fee-bands--bands.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7739,21 +6920,17 @@ Sie möchten Ihre Tarife bepreisen: was ein Monat für jeden Anteil der Tage kos
 
 **Siehe auch:** [Das Abo eines Mitglieds](help:user.members.subscription) · [Abo-Stufen](help:user.money.billing.levels)
 
-
 #### Bis %
 
 Die Obergrenze des Bands, von 1 bis 100. Das nächste Band beginnt dort, wo dieses endet, sodass ein Prozentsatz immer in genau ein Band fällt. Das letzte Band ist fest auf 100 gesetzt.
-
 
 #### Monatsbeitrag
 
 Was ein Monat in diesem Band kostet. Wenn Sie Umsatzsteuer erheben, zeigt die Zeile den enthaltenen Steueranteil.
 
-
 #### Mehrverbrauch
 
 Der Preis für einen halben Tag über dem Kontingent, für Mitglieder, deren Regelung die Abrechnung nach Verbrauch ist.
-
 
 ### Abo-Stufen
 
@@ -7761,10 +6938,7 @@ Der Preis für einen halben Tag über dem Kontingent, für Mitglieder, deren Reg
 
 Sie möchten wählen, welche Prozentsätze Sie anbieten, wenn Sie jemandem einen Tarif geben.
 
-
 ![](assets/help/images/user-money-billing-fee-bands--levels.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7781,16 +6955,13 @@ Sie möchten wählen, welche Prozentsätze Sie anbieten, wenn Sie jemandem einen
 
 **Siehe auch:** [Gebührenbänder](help:user.money.billing.fee-bands)
 
-
 #### Stufenwert
 
 Ein Prozentsatz von 1 bis 100: der Anteil der Tage des Monats, den der Tarif enthält.
 
-
 #### Verhandelten Wert erlauben
 
 Der Schalter **Individuell verhandelten Wert erlauben** wird zusammen mit den Stufen gespeichert. Als Inhaber können Sie im **Abo** eines Mitglieds immer einen eigenen Prozentsatz eingeben, unabhängig von diesem Schalter.
-
 
 ### Tagespakete
 
@@ -7798,10 +6969,7 @@ Der Schalter **Individuell verhandelten Wert erlauben** wird zusammen mit den St
 
 Sie möchten Mitgliedern, deren Kontingent aufgebraucht ist, Tagesblöcke verkaufen.
 
-
 ![](assets/help/images/user-money-billing-fee-bands--packages.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7817,17 +6985,13 @@ Sie möchten Mitgliedern, deren Kontingent aufgebraucht ist, Tagesblöcke verkau
 
 **Siehe auch:** [Wenn die Tage aufgebraucht sind](help:user.members.overage-policy)
 
-
 ### Neues Paket
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie möchten Ihrer Preisliste einen Tagesblock hinzufügen.
 
-
 ![](assets/help/images/user-money-billing-fee-bands--new.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7843,28 +7007,23 @@ Sie möchten Ihrer Preisliste einen Tagesblock hinzufügen.
 
 **Siehe auch:** [Tagespakete](help:user.money.billing.packages)
 
-
 #### Paketname
 
 Was Mitglieder beim Kauf sehen und was die Rechnungszeile sagt.
-
 
 #### Tage des Pakets
 
 Wie viele Tage das Paket gewährt, einen oder mehr.
 
-
 #### Paketpreis
 
 Der Preis des ganzen Pakets, brutto. Die Zeile zeigt die Tage, den Preis und, wenn Umsatzsteuer anfällt, die enthaltene Umsatzsteuer.
-
 
 ### Rechnungsplan
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie möchten wählen, wann die beiden automatischen Rechnungen hinausgehen: das Abo vor dem Monat und der Verbrauch des Monats danach.
-
 
 **Schritte**
 
@@ -7881,17 +7040,13 @@ Sie möchten wählen, wann die beiden automatischen Rechnungen hinausgehen: das 
 
 **Siehe auch:** [Mahnregeln](help:user.money.reminders.rules) · [Gebührenbänder](help:user.money.billing.fee-bands)
 
-
 ### Eine Leistung
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie verkaufen etwas, das kein Sitzplatz ist: ein Schließfach, Drucken, Kaffee. Sie legen es einmal an und fügen es mit einem Tipp zum Monat eines Mitglieds hinzu.
 
-
 ![](assets/help/images/user-money-services-overview.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7910,26 +7065,21 @@ Sie verkaufen etwas, das kein Sitzplatz ist: ein Schließfach, Drucken, Kaffee. 
 
 **Siehe auch:** [Zubehör](help:user.money.accessories) · [Die Mitgliederseite](help:user.members.page)
 
-
 #### Name der Leistung
 
 Was die Rechnungszeile sagt. Wenn Sie sie umbenennen, ändern sich nur neue Dokumente.
-
 
 #### Preis der Leistung
 
 Der Preis einer Einheit, brutto: Das Mitglied zahlt genau diesen Betrag, und die Umsatzsteuer ist darin enthalten. Der **Steuersatz** bestimmt nur, wie viel davon Steuer ist.
 
-
 #### Leistungsort einer Leistung
 
 Wo die Umsatzsteuer auf diese Leistung geschuldet wird. **Mit den Räumlichkeiten verbunden**, die Voreinstellung eines Betriebs, der Plätze bucht, behält Ihre Umsatzsteuer für jeden Kunden: Ein Arbeitsplatz, ein Büro, ein Raum und alles, was vor Ort genutzt wird, werden dort besteuert, wo das Gebäude liegt. Wählen Sie **Allgemeine Dienstleistung (nicht mit den Räumlichkeiten verbunden)** nur für das, was nicht an das Gebäude gebunden ist, etwa Postbearbeitung oder ein virtuelles Büro: Für ein Unternehmen in einem anderen EU-Land fällt diese Position dann unter die Steuerschuldnerschaft des Empfängers, für ein Unternehmen außerhalb der EU ist sie nicht steuerbar; ein Verbraucher zahlt weiterhin Ihre Umsatzsteuer. Jede erfasste Leistung behält die Wahl, die bei ihrer Erfassung galt. Ein Betrieb, der keine Plätze bucht, beginnt eine neue Leistung dagegen als allgemeine Dienstleistung, eine Voreinstellung, die Sie bestätigen: Jede Wahl in der Liste sagt, wie sie besteuert wird. Eine bestehende Leistung behält ihre Klasse, wenn Sie die Platzbuchung ein- oder ausschalten. Das Feld erscheint, wenn Sie Umsatzsteuer berechnen und die Funktion **Leistungsort je Leistung** eingeschaltet ist oder Ihr Betrieb keine Plätze bucht. Es steht hinter **Mehr**, dessen Zeile die aktuelle Wahl nennt.
 
-
 #### Aktiv
 
 Beim Bearbeiten einer Leistung entscheidet der Schalter **Aktiv**, ob sie noch verkauft werden kann. Schalten Sie ihn bei einer eingestellten Leistung aus; die Liste graut sie aus und schreibt **Inaktiv**.
-
 
 #### Als Sitzung angeboten
 
@@ -7939,11 +7089,9 @@ Ein Kurs des Stundenplans kostet, was seine Leistung kostet, inklusive MwSt.: Ei
 
 Mit eingeschalteter Funktion **Kurse auf Anfrage** hat ein Kurs oder eine Kursreihe auch eine **Art der Teilnahme**: **Wie im Betrieb eingestellt** (die Einstellung Kurse: Art der Teilnahme, **Platz buchen**, solange Sie sie nicht ändern), **Platz buchen** oder **Auf Anfrage**. Auf Anfrage sendet eine Person eine Anfrage, und wer für alle bucht, nimmt sie an oder lehnt sie ab; eine angenommene Anfrage bucht den Platz und prüft die Regeln des Kurses erneut, und eine wartende Anfrage hält keinen Platz. Ein Termin wird immer gebucht. Die Einstellungen legen fest, wann Anfragen vor dem Beginn enden (24 Stunden, solange Sie es nicht ändern), wie lang die Nachricht einer Anfrage sein darf, wer entscheidet (auf Wunsch auch die Lehrperson für ihre eigenen Einheiten) und was das Annehmen bewirkt, wenn der Kurs ausgebucht ist.
 
-
 #### Aktion
 
 Mit eingeschalteter Funktion **Aktionspreise** kann eine Leistung oder ein Artikel einen **Aktionspreis** tragen, mit **Erster Tag** und **Letzter Tag**, beide freiwillig: leer heißt keine Grenze auf dieser Seite. Solange das Datum Ihres Unternehmens dazwischen liegt, berechnet die Kasse den Aktionspreis, eine aus dem Katalog gewählte Angebots- oder Rechnungszeile übernimmt ihn, und ein Preisschild zeigt ihn mit dem regulären Preis darüber, durchgestrichen. Ein Rabatt an der Kasse wird vom Aktionspreis abgezogen. Der Aktionspreis liegt über null und unter dem regulären Preis, und der letzte Tag liegt am oder nach dem ersten; ein regulärer Preis, der darunter gesenkt wird, wird abgelehnt. Ein Beleg oder eine Rechnung behält den berechneten Preis: eine Korrektur erstattet diesen Preis, ob die Aktion vorbei ist oder nicht. Leeren Sie den Aktionspreis, um eine Aktion zu beenden.
-
 
 ### Zubehör
 
@@ -7951,10 +7099,7 @@ Mit eingeschalteter Funktion **Aktionspreise** kann eine Leistung oder ein Artik
 
 Sie vermieten Ausstattung zu einem Platz, etwa einen Monitor oder einen Stuhl, und berechnen für jeden halben Tag einen Aufpreis.
 
-
 ![](assets/help/images/user-money-accessories-edit.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7971,17 +7116,13 @@ Sie vermieten Ausstattung zu einem Platz, etwa einen Monitor oder einen Stuhl, u
 
 **Siehe auch:** [Eine Leistung](help:user.money.services.overview)
 
-
 ### Zahlungsarten und Zahlungshinweise
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie möchten, dass Mitglieder wissen, wie sie Sie per Überweisung oder Wallet bezahlen, ohne dass Sie jedes Mal die Angaben schicken müssen.
 
-
 ![](assets/help/images/user-money-payments-methods.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -7999,17 +7140,13 @@ Sie möchten, dass Mitglieder wissen, wie sie Sie per Überweisung oder Wallet b
 
 **Siehe auch:** [Zugangsdaten des Anbieters](help:user.money.payments.credentials)
 
-
 ### Der Zahlungsanbieter
 
 **Zielgruppe:** Inhaber
 
 Sie möchten, dass Mitglieder eine offene Rechnung online auf Ihr eigenes Anbieterkonto bezahlen.
 
-
 ![](assets/help/images/user-money-payments-provider.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8028,7 +7165,6 @@ Sie möchten, dass Mitglieder eine offene Rechnung online auf Ihr eigenes Anbiet
 
 **Siehe auch:** [Zahlungsarten](help:user.money.payments.methods)
 
-
 #### Zugangsdaten des Anbieters
 
 Die Schlüssel stammen aus dem eigenen Dashboard des Anbieters: **Client-ID**, **Secret**, **Umgebung**, **Webhook-ID** und **Rückkehr-URL** für PayPal; **Secret Key**, **Webhook-Signaturgeheimnis** und **Rückkehr-URL** für Stripe; **API-Schlüssel** und **Rückkehr-URL** für Mollie und Wero. Halten Sie Test- und Live-Schlüssel getrennt: Alle Schlüssel, die Sie eingeben, müssen zum selben Modus gehören.
@@ -8039,17 +7175,13 @@ Eine Installation, die Zahlungen nur probt, kann `DESKILO_ALLOW_TEST_PAYMENTS=tr
 
 Geheimnisse werden auf dem Server gespeichert und nie wieder angezeigt. Ein gespeichertes zeigt **Gesetzt — leer lassen zum Behalten**; geben Sie einen neuen Wert ein, um es zu ersetzen.
 
-
 ### Geplante Ausgaben
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Sie bezahlen etwas, das wiederkehrt, etwa Internet oder Strom. Sie beschreiben es einmal, und die App legt Ihnen jeden Fälligkeitstermin vor.
 
-
 ![](assets/help/images/user-money-expenses-schedule.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8068,46 +7200,35 @@ Sie bezahlen etwas, das wiederkehrt, etwa Internet oder Strom. Sie beschreiben e
 
 **Siehe auch:** [Validierungsregeln](help:user.validation.overview)
 
-
 #### Was
-
 
 ![](assets/help/images/user-money-expenses-what.de.b8fa17aa9.jpg)
 
-
-
 Der Name, den jedes Auftreten trägt, zum Beispiel Internet. Schreiben Sie ihn so, wie Sie ihn später lesen möchten. Der **Betrag** ist, was ein Auftreten kostet, und die **Beschreibung** ist ein optionaler Text für die Person, die validiert.
-
 
 #### Betrag
 
 Was ein Auftreten kostet, in der Währung Ihres Workspace. Ein anderer Betrag bei der Bestätigung braucht eine Erklärung und wird erneut validiert.
 
-
 #### Beschreibung
 
 Optionaler Text für die Prüfenden, etwa eine Vertragsnummer oder eine Lieferantenreferenz.
-
 
 #### Erstes Auftreten
 
 Das Datum, an dem das erste fällig wird. Jedes spätere Datum zählt von hier an.
 
-
 #### Alle
 
 Das Intervall, eine Zahl und eine Einheit: Tage, Wochen, Monate oder Jahre. Alle 1 Monat bedeutet „monatlich“.
-
 
 #### Anzahl der Wiederholungen
 
 Das Feld **Wiederholungen (leer = bis zum Enddatum)**: wie viele Auftreten angelegt werden.
 
-
 #### Bis
 
 **Bis (optional)** ist das Datum, nach dem nichts mehr angelegt wird. Bei Zahl und Datum zusammen endet die Serie mit dem, was zuerst eintritt. Ohne beides läuft sie, bis Sie sie beenden.
-
 
 ## Steuern, Rechnungsstellung und Buchhaltung
 
@@ -8124,7 +7245,6 @@ In diesem Kapitel:
 - Einen Monat ausstellen und abschließen: der Bildschirm Rechnungsstellung, das Abrechnen des Monats, eine Rechnung und ein Kunde, Zahlungen und Gutschriften, der Monatsabschluss-Assistent, das Zusammenfassen, gemeinsame Ausgaben
 - Zahlungserinnerungen
 - Das Rechnungsregister, Buchhaltungsexporte und Business-Analysen
-
 
 ### Was die App ausstellt und was bei Ihrer Steuerberatung bleibt
 
@@ -8151,7 +7271,6 @@ Sie möchten wissen, bevor Sie sich darauf verlassen, welche Rechnungen DesKilo 
 
 **Siehe auch:** [Eine Rechnung ausstellen](help:user.invoicing.new-invoice) · [Die E-Rechnungs-Plattform](help:user.money.einvoice.overview) · [Buchhaltungsexporte](help:user.invoicing.accounting-export) · [Steuerregime](help:user.money.vat.regime)
 
-
 ### Ihre rechtliche Identität
 
 **Zielgruppe:** Inhaber
@@ -8174,17 +7293,13 @@ Sie möchten, dass Ihre Rechnungen Sie richtig benennen: wer Sie sind, wie Sie e
 
 **Siehe auch:** [Steuerregime](help:user.money.vat.regime) · [Art der Organisation](help:user.money.legal.seller-kind) · [E-Rechnung](help:user.money.einvoice.overview)
 
-
 ### Art der Organisation
 
 **Zielgruppe:** Inhaber
 
 Sie führen entweder ein Unternehmen oder einen gemeinnützigen Verein, und Ihre Rechnungen sollen entsprechend lauten.
 
-
 ![](assets/help/images/user-money-legal-seller-kind--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8199,17 +7314,13 @@ Sie führen entweder ein Unternehmen oder einen gemeinnützigen Verein, und Ihre
 
 **Siehe auch:** [Kundeneigenschaft](help:user.money.legal.customer-capacity) · [Steuerregime](help:user.money.vat.regime)
 
-
 ### Standard-Kundeneigenschaft
 
 **Zielgruppe:** Inhaber
 
 Geschäftskunden und Privatpersonen schulden nicht dieselben Zahlungsklauseln. Sie legen den Standard für den Workspace fest.
 
-
 ![](assets/help/images/user-money-legal-customer-capacity--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8225,17 +7336,13 @@ Geschäftskunden und Privatpersonen schulden nicht dieselben Zahlungsklauseln. S
 
 **Siehe auch:** [Verzugszinsen](help:user.money.legal.late-penalty) · [Beitreibungspauschale](help:user.money.legal.recovery)
 
-
 ### Rechtsform und Kapital
 
 **Zielgruppe:** Inhaber
 
 Ihre Rechnungen nennen die Rechtsform Ihres Unternehmens und, wo es zutrifft, sein Stammkapital.
 
-
 ![](assets/help/images/user-money-legal-legal-form--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8253,17 +7360,13 @@ Ihre Rechnungen nennen die Rechtsform Ihres Unternehmens und, wo es zutrifft, se
 
 **Siehe auch:** [Handelsregister](help:user.money.legal.registration)
 
-
 ### Handelsregister
 
 **Zielgruppe:** Inhaber
 
 Sie zeigen, wo Ihre Organisation eingetragen ist.
 
-
 ![](assets/help/images/user-money-legal-registration--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8277,17 +7380,13 @@ Sie zeigen, wo Ihre Organisation eingetragen ist.
 
 **Siehe auch:** [Rechtsform und Kapital](help:user.money.legal.legal-form)
 
-
 ### Zahlungsbedingungen
 
 **Zielgruppe:** Inhaber
 
 Sie geben an, wann Rechnungen fällig sind.
 
-
 ![](assets/help/images/user-money-legal-payment-terms--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8303,17 +7402,13 @@ Sie geben an, wann Rechnungen fällig sind.
 
 **Siehe auch:** [Mahnregeln](help:user.money.reminders.rules)
 
-
 ### Verzugszinsen
 
 **Zielgruppe:** Inhaber
 
 Sie geben an, was bei verspäteter Zahlung gilt.
 
-
 ![](assets/help/images/user-money-legal-late-penalty--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8328,17 +7423,13 @@ Sie geben an, was bei verspäteter Zahlung gilt.
 
 **Siehe auch:** [Standard-Kundeneigenschaft](help:user.money.legal.customer-capacity)
 
-
 ### Beitreibungspauschale
 
 **Zielgruppe:** Inhaber
 
 Sie geben die feste Pauschale für Beitreibungskosten an.
 
-
 ![](assets/help/images/user-money-legal-recovery--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8353,17 +7444,13 @@ Sie geben die feste Pauschale für Beitreibungskosten an.
 
 **Siehe auch:** [Standard-Kundeneigenschaft](help:user.money.legal.customer-capacity)
 
-
 ### Skonto
 
 **Zielgruppe:** Inhaber
 
 Sie geben an, ob frühes Zahlen einen Nachlass bringt.
 
-
 ![](assets/help/images/user-money-legal-escompte--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8377,17 +7464,13 @@ Sie geben an, ob frühes Zahlen einen Nachlass bringt.
 
 **Siehe auch:** [Zahlungsbedingungen](help:user.money.legal.payment-terms)
 
-
 ### Berufshaftpflicht
 
 **Zielgruppe:** Inhaber
 
 Wenn Ihre Tätigkeit verlangt, dass Sie Ihre Berufshaftpflichtversicherung nennen, wird sie auf Ihren Rechnungen gedruckt.
 
-
 ![](assets/help/images/user-money-legal-insurance--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8402,17 +7485,13 @@ Wenn Ihre Tätigkeit verlangt, dass Sie Ihre Berufshaftpflichtversicherung nenne
 
 **Siehe auch:** [Besondere Angaben](help:user.money.legal.special-mentions)
 
-
 ### Besondere Angaben
 
 **Zielgruppe:** Inhaber
 
 Eine eigene Zeile, die auf jeder Rechnung stehen muss.
 
-
 ![](assets/help/images/user-money-legal-special-mentions--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8427,17 +7506,13 @@ Eine eigene Zeile, die auf jeder Rechnung stehen muss.
 
 **Siehe auch:** [Die PDF-Vorlage der Rechnung](help:user.money.reports.invoice-template)
 
-
 ### Steuerregime
 
 **Zielgruppe:** Inhaber
 
 Sie erklären, wie Ihre Organisation umsatzsteuerlich dasteht. Die Wahl entscheidet, welche Nummer Ihre Dokumente brauchen.
 
-
 ![](assets/help/images/user-money-vat-regime--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8454,17 +7529,13 @@ Sie erklären, wie Ihre Organisation umsatzsteuerlich dasteht. Die Wahl entschei
 
 **Siehe auch:** [Umsatzsteuer-ID](help:user.money.vat.number) · [Registernummer](help:user.money.legal.legal-id)
 
-
 ### Reverse-Charge für EU-Unternehmen
 
 **Zielgruppe:** Inhaber
 
 Wenn Sie Umsatzsteuer berechnen und ein Unternehmen in einem anderen EU-Land in Rechnung stellen, kann die Steuer vom Kunden geschuldet sein.
 
-
 ![](assets/help/images/user-money-vat-reverse-charge--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8479,7 +7550,6 @@ Wenn Sie Umsatzsteuer berechnen und ein Unternehmen in einem anderen EU-Land in 
 - Die Option erscheint nur beim Regime „umsatzsteuerpflichtig“.
 
 **Siehe auch:** [USt-Behandlung eines Mitglieds](help:user.members.vat-treatment)
-
 
 ### USt-IdNr.-Prüfung (VIES)
 
@@ -8502,7 +7572,6 @@ Bevor eine allgemeine Dienstleistung an ein Unternehmen in einem anderen EU-Land
 
 **Siehe auch:** [Reverse-Charge für EU-Unternehmen](help:user.money.vat.reverse-charge) · [Leistungsort einer Leistung](help:user.money.services.supply)
 
-
 ### Zusammenfassende Meldung
 
 **Zielgruppe:** Inhaber
@@ -8524,17 +7593,13 @@ In jedem Monat, in dem Leistungen an Unternehmen in anderen EU-Ländern unter di
 
 **Siehe auch:** [USt-IdNr.-Prüfung (VIES)](help:user.money.vat.vies) · [Reverse-Charge für EU-Unternehmen](help:user.money.vat.reverse-charge)
 
-
 ### Wann die Umsatzsteuer entsteht
 
 **Zielgruppe:** Inhaber
 
 Die Umsatzsteuer jeder Rechnung entsteht an dem Tag, den das Gesetz Ihres Landes bestimmt — bei Zahlungseingang, mit Ausführung der Leistung oder mit der Rechnung. Sie behalten diese Regel oder wählen die Option, die Ihr Land erlaubt.
 
-
 ![](assets/help/images/user-money-vat-due--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8552,17 +7617,13 @@ Die Umsatzsteuer jeder Rechnung entsteht an dem Tag, den das Gesetz Ihres Landes
 
 **Siehe auch:** [Die Umsatzsteuer-Voranmeldung vorbereiten](help:user.money.vat.declaration)
 
-
 ### Steuerkonto
 
 **Zielgruppe:** Inhaber
 
 Ihre Buchhaltung möchte die vereinnahmte Umsatzsteuer auf einem bestimmten Konto verbucht haben.
 
-
 ![](assets/help/images/user-money-vat-account--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8576,17 +7637,13 @@ Ihre Buchhaltung möchte die vereinnahmte Umsatzsteuer auf einem bestimmten Kont
 
 **Siehe auch:** [Buchhaltungsexporte](help:user.invoicing.accounting-export)
 
-
 ### Umsatzsteuer-ID
 
 **Zielgruppe:** Inhaber
 
 Ihre Umsatzsteuer-Identifikationsnummer erscheint auf Ihren Rechnungen und E-Rechnungen.
 
-
 ![](assets/help/images/user-money-vat-number--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8601,17 +7658,13 @@ Ihre Umsatzsteuer-Identifikationsnummer erscheint auf Ihren Rechnungen und E-Rec
 
 **Siehe auch:** [Registernummer](help:user.money.legal.legal-id)
 
-
 ### Grund der Steuerbefreiung
 
 **Zielgruppe:** Inhaber
 
 Wenn keine Umsatzsteuer berechnet wird, verlangt das Gesetz meist, dass der Grund auf der Rechnung steht.
 
-
 ![](assets/help/images/user-money-vat-exemption-reason--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8627,17 +7680,13 @@ Wenn keine Umsatzsteuer berechnet wird, verlangt das Gesetz meist, dass der Grun
 
 **Siehe auch:** [Steuerregime](help:user.money.vat.regime)
 
-
 ### Registernummer
 
 **Zielgruppe:** Inhaber
 
 Wenn Sie außerhalb der Umsatzsteuer stehen, identifiziert Sie Ihre Registernummer auf E-Rechnungen.
 
-
 ![](assets/help/images/user-money-legal-legal-id--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8652,17 +7701,13 @@ Wenn Sie außerhalb der Umsatzsteuer stehen, identifiziert Sie Ihre Registernumm
 
 **Siehe auch:** [Handelsregister](help:user.money.legal.registration)
 
-
 ### Strukturierte Adresse
 
 **Zielgruppe:** Inhaber
 
 Eine E-Rechnung braucht Ihre Adresse in einzelnen Teilen, nicht als ein Textblock.
 
-
 ![](assets/help/images/user-money-legal-address--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8677,17 +7722,13 @@ Eine E-Rechnung braucht Ihre Adresse in einzelnen Teilen, nicht als ein Textbloc
 
 **Siehe auch:** [Adresse im Briefkopf](help:user.workspace.settings.address)
 
-
 ### Die Sätze festlegen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie listen die Umsatzsteuersätze auf, die Ihre Rechnungen verwenden dürfen. Was Mitglieder zahlen, ändert sich nicht: Die Preise enthalten die Umsatzsteuer, und die Steuer wird daraus herausgerechnet.
 
-
 ![](assets/help/images/user-money-vat-rates--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8706,17 +7747,13 @@ Sie listen die Umsatzsteuersätze auf, die Ihre Rechnungen verwenden dürfen. Wa
 
 **Siehe auch:** [Steuergruppen](help:user.money.vat.groups) · [Änderung per Gesetz](help:user.money.vat.change-by-law)
 
-
 ### Steuergruppen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Eine Gruppe sagt, um welche Art von Satz es sich handelt, damit die Rechnung ihn in die richtige Kategorie einordnet.
 
-
 ![](assets/help/images/user-money-vat-groups.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8731,7 +7768,6 @@ Eine Gruppe sagt, um welche Art von Satz es sich handelt, damit die Rechnung ihn
 - Eine Zeile außerhalb der Umsatzsteuer, etwa ein Pfand zur Rückgabe, darf nicht mit besteuerten Zeilen in einem Dokument stehen; stellen Sie sie gesondert aus.
 
 **Siehe auch:** [Die Sätze festlegen](help:user.money.vat.rates)
-
 
 ### Die Schweizer Abrechnung: Ziffern 205 und 383
 
@@ -8755,17 +7791,13 @@ Ihr Raum ist in der Schweiz, und Sie möchten die optierten Leistungen und die B
 
 **Siehe auch:** [Die Umsatzsteuer-Voranmeldung vorbereiten](help:user.money.vat.declaration) · [Die Umsatzsteuer einer Ausgabe](help:user.money.expenses.vat)
 
-
 ### Einen Satz per Gesetz ändern
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Ein Satz ändert sich ab einem bestimmten Datum. Frühere Leistungen behalten den alten Wert; der neue gilt ab diesem Tag.
 
-
 ![](assets/help/images/user-money-vat-change-by-law.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8781,17 +7813,13 @@ Ein Satz ändert sich ab einem bestimmten Datum. Frühere Leistungen behalten de
 
 **Siehe auch:** [Die Sätze festlegen](help:user.money.vat.rates)
 
-
 ### Die Umsatzsteuer-Voranmeldung vorbereiten
 
 **Zielgruppe:** Inhaber
 
 Sie möchten die Umsatzsteuer eines Zeitraums aus Ihren Rechnungen und Zahlungseingängen berechnet haben, bereit zur Abgabe beim Finanzamt oder zur Übergabe an Ihre Buchhaltung. Wer die Finanzen lesen darf, öffnet die Seite, liest die Erklärungen und exportiert ihre Dateien; nur der Eigentümer erstellt und reicht eine Erklärung ein.
 
-
 ![](assets/help/images/user-money-vat-declaration.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8815,7 +7843,6 @@ Sie möchten die Umsatzsteuer eines Zeitraums aus Ihren Rechnungen und Zahlungse
 - Sie ist eine Hilfe zur Abgabe, keine Steuerberatung. Prüfen Sie sie vor der Abgabe anhand Ihrer Buchhaltung.
 
 **Siehe auch:** [Wann die Umsatzsteuer entsteht](help:user.money.vat.due) · [Buchhaltungsexporte](help:user.invoicing.accounting-export)
-
 
 ### Rechnungen, die in der Voranmeldung fehlen
 
@@ -8844,17 +7871,13 @@ Sie möchten, dass jede genehmigte Lieferantenrechnung in der Umsatzsteuer-Voran
 
 **Siehe auch:** [Die Umsatzsteuer-Voranmeldung vorbereiten](help:user.money.vat.declaration) · [Eine Lieferantenrechnung ausfüllen](help:user.money.purchases.bill-form)
 
-
 ### Die E-Rechnungs-Plattform
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie sagen DesKilo, wohin es Ihre Rechnungen als maschinenlesbare Dateien senden soll.
 
-
 ![](assets/help/images/user-money-einvoice-overview--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8872,17 +7895,13 @@ Sie sagen DesKilo, wohin es Ihre Rechnungen als maschinenlesbare Dateien senden 
 
 **Siehe auch:** [Eine E-Rechnung senden](help:user.money.einvoice.send) · [E-Rechnungen Ihrer Lieferanten empfangen](help:user.money.einvoice.receive) · [Rechtliche Identität](help:user.money.legal.identity)
 
-
 ### Upload-URL
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Die Adresse, unter der Ihre Plattform Rechnungen entgegennimmt.
 
-
 ![](assets/help/images/user-money-einvoice-endpoint--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8896,17 +7915,13 @@ Die Adresse, unter der Ihre Plattform Rechnungen entgegennimmt.
 
 **Siehe auch:** [Token oder Zugangsdaten](help:user.money.einvoice.token)
 
-
 ### Token oder Zugangsdaten
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Das Geheimnis, das der Plattform beweist, dass der Upload von Ihnen stammt.
 
-
 ![](assets/help/images/user-money-einvoice-token--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8921,17 +7936,13 @@ Das Geheimnis, das der Plattform beweist, dass der Upload von Ihnen stammt.
 
 **Siehe auch:** [Auth-Header](help:user.money.einvoice.auth-header)
 
-
 ### Auth-Header
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Der Name des Headers, der den Token trägt.
 
-
 ![](assets/help/images/user-money-einvoice-auth-header--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8945,17 +7956,13 @@ Der Name des Headers, der den Token trägt.
 
 **Siehe auch:** [Feldname der Datei](help:user.money.einvoice.file-field)
 
-
 ### Feldname der Datei
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Der Name des Formularfelds, das die Rechnungsdatei trägt.
 
-
 ![](assets/help/images/user-money-einvoice-file-field--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8969,17 +7976,13 @@ Der Name des Formularfelds, das die Rechnungsdatei trägt.
 
 **Siehe auch:** [Upload-URL](help:user.money.einvoice.endpoint)
 
-
 ### Zustelldienst des Kunden
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Ihr Kunde erhält seine Rechnungen vielleicht nicht über eine staatliche Plattform, sondern über seinen eigenen Peppol-Zugangspunkt, ein Portal oder einen vereinbarten Upload-Dienst.
 
-
 ![](assets/help/images/user-money-einvoice-customer-delivery--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -8993,17 +7996,13 @@ Ihr Kunde erhält seine Rechnungen vielleicht nicht über eine staatliche Plattf
 
 **Siehe auch:** [Eine E-Rechnung senden](help:user.money.einvoice.send)
 
-
 ### UAT-Endpunkt und -Token
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie möchten üben, bevor Sie echte Rechnungen senden.
 
-
 ![](assets/help/images/user-money-einvoice-uat--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -9018,17 +8017,13 @@ Sie möchten üben, bevor Sie echte Rechnungen senden.
 
 **Siehe auch:** [Dev-Endpunkt und -Token](help:user.money.einvoice.dev)
 
-
 ### Dev-Endpunkt und -Token
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Ein zweiter Test-Endpunkt, für die Entwicklung.
 
-
 ![](assets/help/images/user-money-einvoice-dev--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -9041,7 +8036,6 @@ Ein zweiter Test-Endpunkt, für die Entwicklung.
 - Es gelten dieselben Regeln wie bei UAT. Der echte Versand geht immer an den Produktiv-Endpunkt.
 
 **Siehe auch:** [UAT-Endpunkt und -Token](help:user.money.einvoice.uat)
-
 
 ### Eine E-Rechnung senden
 
@@ -9063,7 +8057,6 @@ Sie möchten eine ausgestellte Rechnung in ihrer maschinenlesbaren Form übergeb
 - Geht die Antwort der Plattform verloren, nachdem das Dokument möglicherweise gesendet wurde, zeigt die Rechnung **Ergebnis unbekannt** und **Senden** wird nicht mehr angeboten. Prüfen Sie den Eintrag der Plattform, tippen Sie dann auf **Festhalten, was passiert ist** und geben Sie an, was Sie gefunden haben, woher Sie sicher sind und was Sie geprüft haben. Wer Rechnungen ausstellen darf, kann das einmal tun; dabei wird nichts gesendet.
 
 **Siehe auch:** [Die E-Rechnungs-Plattform](help:user.money.einvoice.overview) · [Der Bildschirm Rechnungsstellung](help:user.invoicing.hub)
-
 
 ### E-Rechnungen Ihrer Lieferanten empfangen
 
@@ -9087,7 +8080,6 @@ Sie verbinden Ihre französische Plattform einmal. Danach kommen die elektronisc
 
 **Siehe auch:** [Empfangene E-Rechnungen](help:user.money.einvoice.received) · [Die E-Rechnungs-Plattform](help:user.money.einvoice.overview)
 
-
 ### Empfangene E-Rechnungen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
@@ -9110,17 +8102,13 @@ Sie finden die elektronischen Rechnungen Ihrer Lieferanten an einem Ort und ents
 
 **Siehe auch:** [E-Rechnungen Ihrer Lieferanten empfangen](help:user.money.einvoice.receive) · [Die E-Rechnungs-Plattform](help:user.money.einvoice.overview)
 
-
 ### Die PDF-Vorlage der Rechnung
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie möchten, dass Ihre Rechnungen nach Ihnen aussehen: Logo, Layout, Wortlaut.
 
-
 ![](assets/help/images/user-money-reports-invoice-template.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -9136,17 +8124,13 @@ Sie möchten, dass Ihre Rechnungen nach Ihnen aussehen: Logo, Layout, Wortlaut.
 
 **Siehe auch:** [Der Berichtseditor](help:user.money.reports.editor)
 
-
 ### Der Berichtseditor
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie gestalten ein Dokument auf einer Seite, statt Code zu schreiben.
 
-
 ![](assets/help/images/user-money-reports-editor.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -9165,17 +8149,13 @@ Sie gestalten ein Dokument auf einer Seite, statt Code zu schreiben.
 
 **Siehe auch:** [Vorlagen und Voreinstellungen](help:user.money.reports.presets) · [Sprachen](help:user.money.reports.languages)
 
-
 ### Fertige Vorlagen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie beginnen mit einem fertigen Entwurf und ändern, was Sie möchten.
 
-
 ![](assets/help/images/user-money-reports-presets.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -9191,17 +8171,13 @@ Sie beginnen mit einem fertigen Entwurf und ändern, was Sie möchten.
 
 **Siehe auch:** [Der Berichtseditor](help:user.money.reports.editor)
 
-
 ### Ein Entwurf pro Sprache
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Ihre Mitglieder lesen ihre Dokumente in ihrer eigenen Sprache.
 
-
 ![](assets/help/images/user-money-reports-languages--f.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -9216,21 +8192,15 @@ Ihre Mitglieder lesen ihre Dokumente in ihrer eigenen Sprache.
 
 **Siehe auch:** [Sprache des Workspace](help:user.workspace.settings.language)
 
-
 ### Der Bildschirm Rechnungsstellung
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie öffnen die Rechnungsstellung und sehen, was Ihnen geschuldet wird, was als Nächstes zu tun ist und die Rechnungen jedes Kunden.
 
-
 ![](assets/help/images/user-invoicing-hub--tasks.en.b37e2c0fb.jpg)
 
-
-
 *Zu tun*
-
-
 
 **Schritte**
 
@@ -9252,21 +8222,15 @@ Sie öffnen die Rechnungsstellung und sehen, was Ihnen geschuldet wird, was als 
 
 **Siehe auch:** [Den Monat abrechnen](help:user.invoicing.month) · [Eine Rechnung verfolgen](help:user.invoicing.open)
 
-
 ### Den Monat abrechnen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Im gerade beendeten Monat sind noch Kunden abzurechnen, und Sie stellen ihre Rechnungen in einem Durchgang aus.
 
-
 ![](assets/help/images/user-invoicing-month--review.en.b37e2c0fb.jpg)
 
-
-
 *Muss ergänzt werden*
-
-
 
 **Schritte**
 
@@ -9285,17 +8249,13 @@ Im gerade beendeten Monat sind noch Kunden abzurechnen, und Sie stellen ihre Rec
 
 **Siehe auch:** [Der Bildschirm Rechnungsstellung](help:user.invoicing.hub) · [Eine Gutschrift auszahlen](help:user.invoicing.refunds)
 
-
 ### Eine Rechnung ausstellen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie stellen einem Mitglied einen Monat in Rechnung.
 
-
 ![](assets/help/images/user-invoicing-new-invoice.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -9313,7 +8273,6 @@ Sie stellen einem Mitglied einen Monat in Rechnung.
 - Eine ausgestellte Rechnung ist signiert und unveränderlich.
 
 **Siehe auch:** [Monatsabschluss-Assistent](help:user.invoicing.wizard)
-
 
 ### Ein Kundenprojekt führen
 
@@ -9347,7 +8306,6 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 
 **Siehe auch:** [Eine Rechnung ausstellen](help:user.invoicing.new-invoice)
 
-
 ### Ein Projekt planen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
@@ -9370,21 +8328,15 @@ Sie möchten wissen, wann ein Projekt enden kann und welche Aufgabe das bestimmt
 
 **Siehe auch:** [Ein Kundenprojekt führen](help:user.invoicing.projects) · [Tag, Woche, Monat und Liste im Kalender](help:user.reserve.calendar-views)
 
-
 ### Eine Rechnung verfolgen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie öffnen eine Rechnung und sehen, wo sie steht, was geschah und das eine, was jetzt zu tun ist.
 
-
 ![](assets/help/images/user-invoicing-open--history.en.b37e2c0fb.jpg)
 
-
-
 *Was geschah*
-
-
 
 **Schritte**
 
@@ -9411,21 +8363,15 @@ Sie öffnen eine Rechnung und sehen, wo sie steht, was geschah und das eine, was
 
 **Siehe auch:** [Mahnungen teilen](help:user.invoicing.reminders) · [Eine eingegangene Zahlung zuordnen](help:user.invoicing.payments)
 
-
 ### Mahnungen teilen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 In Ihrem Raum werden Mahnungen von Hand geteilt, und einige sind fällig.
 
-
 ![](assets/help/images/user-invoicing-reminders--queue.en.b37e2c0fb.jpg)
 
-
-
 *Zu teilende Mahnungen*
-
-
 
 **Schritte**
 
@@ -9444,28 +8390,19 @@ In Ihrem Raum werden Mahnungen von Hand geteilt, und einige sind fällig.
 
 **Siehe auch:** [Mahnregeln](help:user.money.reminders.rules) · [Automatische Mahnungen](help:user.money.reminders.automatic)
 
-
 ### Eine eingegangene Zahlung zuordnen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Eine Zahlung steht schon auf dem Konto des Kunden, zum Beispiel aus dem Kontoauszug, und Sie sagen, welche Rechnungen sie bezahlt. Geld, das für eine Rechnung eingeht, erfassen Sie mit **Zahlung erhalten** auf der Rechnung: siehe [Eine Rechnung verfolgen](help:user.invoicing.open).
 
-
 ![](assets/help/images/user-invoicing-payments--payment.en.b37e2c0fb.jpg)
-
-
 
 *Zahlungen zuordnen*
 
-
 ![](assets/help/images/user-invoicing-payments--assignment.en.b37e2c0fb.jpg)
 
-
-
 *Rechnungen zuordnen*
-
-
 
 **Schritte**
 
@@ -9485,21 +8422,15 @@ Eine Zahlung steht schon auf dem Konto des Kunden, zum Beispiel aus dem Kontoaus
 
 **Siehe auch:** [Eine Rechnung verfolgen](help:user.invoicing.open) · [Die Seite eines Kunden und sein Kontoauszug](help:user.invoicing.customer)
 
-
 ### Eine Gutschrift auszahlen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Der Betrieb schuldet einem Kunden Geld aus einer Gutschrift, und Sie erfassen, dass es ausgezahlt wurde.
 
-
 ![](assets/help/images/user-invoicing-refunds--refund.en.b254ff59b.jpg)
 
-
-
 *Der Betrieb schuldet diese Erstattung*
-
-
 
 **Schritte**
 
@@ -9514,28 +8445,19 @@ Der Betrieb schuldet einem Kunden Geld aus einer Gutschrift, und Sie erfassen, d
 
 **Siehe auch:** [Den Monat abrechnen](help:user.invoicing.month)
 
-
 ### Die Seite eines Kunden und sein Kontoauszug
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie möchten alles zu einem Kunden: was er schuldet, seine Rechnungen und einen Kontoauszug zum Versenden.
 
-
 ![](assets/help/images/user-invoicing-customer--balance.en.b37e2c0fb.jpg)
-
-
 
 *Schuldet*
 
-
 ![](assets/help/images/user-invoicing-customer--story.en.b37e2c0fb.jpg)
 
-
-
 *Verlauf*
-
-
 
 **Schritte**
 
@@ -9552,17 +8474,13 @@ Sie möchten alles zu einem Kunden: was er schuldet, seine Rechnungen und einen 
 
 **Siehe auch:** [Eine eingegangene Zahlung zuordnen](help:user.invoicing.payments)
 
-
 ### Der Monatsabschluss-Assistent
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Ein geführter Weg für die Geldroutine: ausstellen, senden, mahnen, Zahlungen erfassen, zuordnen und abschließen.
 
-
 ![](assets/help/images/user-invoicing-wizard.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -9579,17 +8497,13 @@ Ein geführter Weg für die Geldroutine: ausstellen, senden, mahnen, Zahlungen e
 
 **Siehe auch:** [Der Bildschirm Rechnungsstellung](help:user.invoicing.hub) · [Rechnungen zusammenfassen](help:user.invoicing.settlement)
 
-
 ### Rechnungen zu einer zusammenfassen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Ein Mitglied hat mehrere offene Rechnungen und soll nur eine bezahlen.
 
-
 ![](assets/help/images/user-invoicing-settlement.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -9604,17 +8518,13 @@ Ein Mitglied hat mehrere offene Rechnungen und soll nur eine bezahlen.
 
 **Siehe auch:** [Offene Rechnungen](help:user.invoicing.open)
 
-
 ### Eine gemeinsame Ausgabe verteilen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Ein Kostenpunkt, den die Gemeinschaft teilt, wird auf die Mitglieder aufgeteilt.
 
-
 ![](assets/help/images/user-invoicing-shared-expense.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -9630,17 +8540,13 @@ Ein Kostenpunkt, den die Gemeinschaft teilt, wird auf die Mitglieder aufgeteilt.
 
 **Siehe auch:** [Der Monatsabschluss-Assistent](help:user.invoicing.wizard)
 
-
 ### Mahnregeln
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie entscheiden, wann und wie oft eine überfällige Rechnung angemahnt wird.
 
-
 ![](assets/help/images/user-money-reminders-rules.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -9655,17 +8561,13 @@ Sie entscheiden, wann und wie oft eine überfällige Rechnung angemahnt wird.
 
 **Siehe auch:** [Automatische Mahnungen](help:user.money.reminders.automatic) · [Zahlungsbedingungen](help:user.money.legal.payment-terms)
 
-
 ### Automatische Mahnungen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie möchten, dass Mahnungen von selbst hinausgehen.
 
-
 ![](assets/help/images/user-money-reminders-automatic.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -9683,17 +8585,13 @@ Sie möchten, dass Mahnungen von selbst hinausgehen.
 
 **Siehe auch:** [Mahnregeln](help:user.money.reminders.rules)
 
-
 ### Das Rechnungsregister
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Alle Rechnungen in einer sortierbaren Liste.
 
-
 ![](assets/help/images/user-invoicing-register.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -9707,7 +8605,6 @@ Alle Rechnungen in einer sortierbaren Liste.
 - Der Buchhaltungsexport beginnt hier.
 
 **Siehe auch:** [Buchhaltungsexporte](help:user.invoicing.accounting-export)
-
 
 ### Ihre Buchungsjournale
 
@@ -9732,17 +8629,13 @@ Die Software Ihrer Steuerberatung kennt Ihre Journale unter eigenen Codes, und j
 
 **Siehe auch:** [Buchhaltungsexporte](help:user.invoicing.accounting-export)
 
-
 ### Buchhaltungsexporte
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie übergeben Ihrer Buchhaltung die Rechnungen und Zahlungen des Jahres.
 
-
 ![](assets/help/images/user-invoicing-accounting-export.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -9760,7 +8653,6 @@ Sie übergeben Ihrer Buchhaltung die Rechnungen und Zahlungen des Jahres.
 - Die Dokumente im Jahresarchiv werden mit Ihrer eigenen Rechnungsvorlage gedruckt. Lässt sich die Vorlage nicht lesen, wird kein Archiv gespeichert, und **Erneut versuchen** beginnt noch einmal.
 
 **Siehe auch:** [Steuerkonto](help:user.money.vat.account) · [Das Rechnungsregister](help:user.invoicing.register)
-
 
 ### Geht der Zeitraum auf?
 
@@ -9787,7 +8679,6 @@ Bevor Zahlen an Ihre Buchhaltung gehen, sehen Sie, ob ein Zeitraum aufgeht: was 
 
 **Siehe auch:** [Buchhaltungsexporte](help:user.invoicing.accounting-export) · [Übertragungen](help:user.invoicing.transfers)
 
-
 ### Übertragungen: die digitale Verbindung zu Ihrem Buchhaltungssystem
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
@@ -9807,7 +8698,6 @@ Sie führen Ihre Umsatzsteueraufzeichnungen in einem anderen Buchhaltungssystem 
 - Eine leere Liste sagt: „In diesem Zeitraum wurde nichts übergeben oder übermittelt.“
 
 **Siehe auch:** [Buchhaltungsexporte](help:user.invoicing.accounting-export) · [Wo die Aufzeichnungen aufbewahrt werden](help:user.invoicing.records-location)
-
 
 ### Ihre Einträge dem Buchhaltungssystem zuordnen
 
@@ -9831,7 +8721,6 @@ Sie liefern Belege an Pennylane oder Business Central, und das andere System mus
 
 **Siehe auch:** [Übertragungen: die digitale Verbindung zu Ihrem Buchhaltungssystem](help:user.invoicing.transfers)
 
-
 ### Die Buchhaltung
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
@@ -9853,7 +8742,6 @@ Sie führen die Bücher in DesKilo, oder Ihr Steuerberater führt sie, und Sie m
 - Sobald eine Buchungsart ein Konto benutzt, bleiben Nummer, Typ und Buchungen unverändert. Ein Konto ohne Buchungsart lässt sich entfernen.
 - Eine Änderung gilt ab ihrem Tag und schreibt nichts Früheres um.
 
-
 ### Wo die Aufzeichnungen aufbewahrt werden
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in · Betreiber:in
@@ -9873,7 +8761,6 @@ Manche Länder schreiben vor, wo ein Unternehmen seine Bücher aufbewahrt, und S
 - Ein britisches, irisches, kanadisches oder US-Archiv enthält seine Tabellen mit einer `tables/README.txt`, die jede Tabelle und Spalte auf Englisch beschreibt und sagt, wo die Aufzeichnungen aufbewahrt werden.
 
 **Siehe auch:** [Übertragungen: die digitale Verbindung zu Ihrem Buchhaltungssystem](help:user.invoicing.transfers)
-
 
 ### Neue Buchhaltungsarbeit stoppen
 
@@ -9896,7 +8783,6 @@ Sie möchten, dass Ihre Buchhaltungsanbindungen keine neue Arbeit mehr annehmen,
 
 **Siehe auch:** [Buchhaltungsexporte](help:user.invoicing.accounting-export)
 
-
 ### Business-Analysen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
@@ -9906,7 +8792,7 @@ Sie sehen sich an, wie der Workspace abschneidet.
 **Schritte**
 
 1. Öffnen Sie die [Business-Analysen](app:/bi) oder im Menü **Reporting**.
-2. Wählen Sie die **Zeitraumlänge** (**Monat**, **Quartal**, **Jahr**), einen Vergleich und, wo angeboten, eine Gruppierung.
+2. Wählen Sie die **Zeitraumlänge** (**Woche**, **Monat**, **Quartal**, **Jahr**), einen Vergleich und, wo angeboten, eine Gruppierung.
 3. Lesen Sie die Analysen nach Bereich, etwa **Finanzen** (**Fakturiert**, **Eingenommen**) und **Flächen und Kapazität**.
 4. Speichern Sie unter **Ansichten** eine Ansicht oder tippen Sie auf **Als PDF exportieren**.
 
@@ -9922,6 +8808,31 @@ Sie sehen sich an, wie der Workspace abschneidet.
 
 **Siehe auch:** [Der Bildschirm Rechnungsstellung](help:user.invoicing.hub)
 
+### Kurse in den Analysen
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Sie möchten wissen, wie voll Ihre Kurse waren, was sie eingebracht haben und wie lange jede Lehrkraft unterrichtet hat.
+
+**Schritte**
+
+1. Öffnen Sie die [Business-Analysen](app:/bi) und wählen Sie den Zeitraum. **Woche** reicht von Montag bis Sonntag.
+2. Lesen Sie im Bereich Raum und Kapazität **Auslastung der Kurse**, **Anwesenheit**, **Nicht erschienen**, **Spät abgesagt** und **Bei Beginn noch auf der Warteliste**.
+3. Lesen Sie im Bereich Finanzen **Für Kurse berechnet**, **Für Kurse erhalten** und **Wert der Kurse**.
+4. Tippen Sie auf eine Zahl oder auf **Zeilen dahinter zeigen**, um die Kurse, Belege, Zahlungen oder Plätze zu sehen, aus denen sie besteht. Eine Zeile mit Pfeil öffnet ihren Kurs.
+5. Wählen Sie **Lehrkraft** unter **Gruppieren nach**, um Lehrkräfte zu vergleichen.
+6. Tippen Sie unter **Auslastung der Kurse** auf **Gegebene Stunden je Lehrkraft**, um die Stunden jeder Lehrkraft im Zeitraum zu sehen.
+
+**Gut zu wissen**
+
+- **Wert der Kurse** ist, was die genutzten Plätze gekostet hatten. Das ist keine zweite Einnahme, und es sind keine Kosten abgezogen.
+- Eine Lehrkraft, die einen Anteil erhält, sieht, was der Kurs wert war.
+- Zahlen zu wenigen Kunden werden nicht einzeln gezeigt.
+- Die Stunden zählen vom Anfang bis zum Ende jedes gehaltenen Kurses. Ein Kurs mit zwei Lehrkräften zählt für beide ganz; Termine zählen nicht mit. Die Namen stehen in alphabetischer Reihenfolge.
+- Die Beträge brauchen das Recht, Finanzen zu sehen; Lehrkräfte und ihre Stunden das Recht, persönliche Daten zu sehen.
+- Eine Datei enthält die Zahlen des Zeitraums mit ihren Hinweisen: **Als PDF exportieren** für die Seite, ein gespeicherter Bericht auch als **CSV (Daten)** oder **Arbeitsmappe (XLSX)**. Die Zeilen hinter einer Zahl und die Stunden je Lehrkraft lesen Sie auf der Seite, sie stehen in keiner Datei. Eine Woche lässt sich nicht exportieren.
+
+**Siehe auch:** [Business-Analysen](help:user.invoicing.bi)
 
 ### Kosten, Fälligkeiten und geteilte Kosten in der Analyse
 
@@ -9947,7 +8858,6 @@ Sie möchten die Einkaufsseite der Analyse: was der Raum ausgegeben hat, noch sc
 
 **Siehe auch:** [Business-Analysen](help:user.invoicing.bi) · [Das Anlagenverzeichnis](help:user.money.purchases.equipment)
 
-
 ## Erweitert
 
 **Zielgruppe:** Inhaber · Betreiber:in
@@ -9963,17 +8873,13 @@ In diesem Kapitel:
 - [Plattformen](help:user.advanced.platforms) · [Supportdetails](help:user.advanced.support) · [Wenn etwas nicht funktioniert](help:user.advanced.troubleshooting)
 - [Die Wörter der App](help:user.advanced.glossary) · [Barrierefreiheit und Tastatur](help:user.advanced.accessibility) · [Mehr Hilfe](help:user.advanced.help)
 
-
 ### Ein Space hat zwei Seiten
 
 **Zielgruppe:** Inhaber
 
 Sie möchten einen Ort zum Ausprobieren, ohne die echten Buchungen und Rechnungen anzufassen. Ein Space kann als Paar angelegt werden: eine Testseite und eine echte Seite mit demselben Namen.
 
-
 ![](assets/help/images/user-advanced-environments.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -9989,7 +8895,6 @@ Sie möchten einen Ort zum Ausprobieren, ohne die echten Buchungen und Rechnunge
 - Mitglieder, Buchungen, Rechnungen und Zahlungen werden nie zwischen den Seiten kopiert.
 
 **Siehe auch:** [Eine Seite betreten](help:user.advanced.enter-environment) · [Ein Testspace](help:user.advanced.test-space)
-
 
 ### Die echte oder die Testseite betreten
 
@@ -10010,7 +8915,6 @@ Sie möchten einen Space auf der Seite öffnen, die Sie brauchen. Ihr Konto sieh
 - Buchungen und Rechnungen auf der Testseite sind zum Ausprobieren. **Ich** kennzeichnet jeden Betrieb mit Testdaten und zählt dessen Rechnungen nie zu dem, was Sie schulden.
 
 **Siehe auch:** [Wer ausrollen darf](help:user.advanced.deploy-permissions)
-
 
 ### Wofür ein Testspace da ist
 
@@ -10036,7 +8940,6 @@ Sie wollen Preise, Regeln oder den Plan ändern und zuerst die Wirkung sehen. Tu
 
 **Siehe auch:** [Ein Space hat zwei Seiten](help:user.advanced.environments)
 
-
 ### Wer ausrollen und in die Produktion darf
 
 **Zielgruppe:** Inhaber · Mitinhaber
@@ -10056,7 +8959,6 @@ Sie entscheiden, wer die echte Seite anfassen darf. Drei Berechtigungen in der R
 - Eine Rolle betritt die Produktionsseite nur, solange sie **Den Produktionsraum betreten** hat: Eine Einladung oder ein Beitritt in die Produktion wird sonst abgelehnt, und die App sagt warum.
 
 **Siehe auch:** [Die Rollenmatrix](help:user.roles.matrix) · [Zwischen den Seiten ausrollen](help:user.advanced.deploy)
-
 
 ### Zwischen den beiden Seiten ausrollen
 
@@ -10082,7 +8984,6 @@ Sie haben die Konfiguration auf einer Seite festgelegt und möchten, dass die an
 
 **Siehe auch:** [Wer ausrollen darf](help:user.advanced.deploy-permissions)
 
-
 ### Status des Workspace und das Jahresarchiv
 
 **Zielgruppe:** Inhaber · Administrator:in · Abrechnungsadministrator:in
@@ -10103,7 +9004,6 @@ Sie möchten auf einen Blick sehen, was der Space in Rechnung gestellt und einge
 
 **Siehe auch:** [Workspace-Bericht](help:user.workspace.export.workspace-report)
 
-
 ### Einen eigenen Server betreiben
 
 **Zielgruppe:** Betreiber:in · Inhaber
@@ -10123,7 +9023,6 @@ Sie möchten die Daten Ihrer Gemeinschaft auf einem Server, den Sie kontrolliere
 - Ein Betreiber kann Assistenten für die ganze Installation einschalten — siehe [Freigaben](help:user.advanced.assistants-approve).
 
 **Siehe auch:** [Ihr eigener Server](help:user.backend.server)
-
 
 ### Wenn eine Installation eine neuere App verlangt
 
@@ -10147,7 +9046,6 @@ Eine Installation kann festlegen, dass nur eine neuere App mit ihr benutzt werde
 
 **Siehe auch:** [Einen eigenen Server betreiben](help:user.advanced.own-server) · [Plattformen](help:user.advanced.platforms)
 
-
 ### Eine neue Version veröffentlichen: zuerst der Server
 
 **Zielgruppe:** Betreiber:in
@@ -10170,7 +9068,6 @@ Sie betreiben eine Installation, und eine neue Version der App kommt. Der Server
 - Heben Sie die älteste angenommene App nie in der Migration an, die die neue App als erste braucht: Die Tester dieser Installation wären gesperrt, sobald sie angewendet ist.
 
 **Siehe auch:** [Einen eigenen Server betreiben](help:user.advanced.own-server) · [Verfügbarkeit der Apps](help:user.advanced.app-availability)
-
 
 ### Verfügbarkeit der Apps
 
@@ -10196,17 +9093,13 @@ Sie betreiben die Installation und erfassen, seit wann jede App auf jedem Kanal 
 
 **Siehe auch:** [Eine neue Version veröffentlichen: zuerst der Server](help:user.advanced.releases)
 
-
 ### Assistenten: was sie sind
 
 **Zielgruppe:** Alle
 
 Ein KI-Assistent wie Claude oder ChatGPT kann in DesKilo Dinge für Sie nachsehen und buchen. Er handelt als Sie, nur in den Workspaces und für die Aktionen, die Sie freigeben.
 
-
 ![](assets/help/images/user-advanced-assistants-policy.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -10220,7 +9113,6 @@ Ein KI-Assistent wie Claude oder ChatGPT kann in DesKilo Dinge für Sie nachsehe
 - Unter **Verbundene Assistenten** sehen Sie, was verbunden ist, und können es **Trennen**. **Ihre Nutzung durch Assistenten heute** zählt **Anfragen**, **Abgelehnt**, **Ausgeführt** und **Wartet auf Validierung**.
 
 **Siehe auch:** [Einen Assistenten verbinden](help:user.advanced.assistants-connect)
-
 
 ### Einen Assistenten verbinden
 
@@ -10246,7 +9138,6 @@ Sie möchten, dass Ihr Assistent mit Ihren eigenen Buchungen und Ihrem Konto arb
 
 **Siehe auch:** [Freigaben](help:user.advanced.assistants-approve)
 
-
 ### Freigaben und Bestätigungen für Assistenten
 
 **Zielgruppe:** Inhaber · Betreiber:in
@@ -10269,7 +9160,6 @@ Assistenten werden in Schichten freigegeben, damit eine Person nicht allein eine
 - Unter **Adresse des Aufrufers** gibt der Betreiber an, welcher Anfrage-Header die Adresse eines Besuchers der Verfügbarkeitssuche nennt: **Hinter Cloudflare**, **Eigener Proxy** oder **Keiner**. Das Limit pro Besucher liest nur diesen Header; mit **Keiner** gilt nur die Obergrenze jedes Unternehmens.
 
 **Siehe auch:** [Was Assistenten dürfen](help:user.advanced.assistants-policy)
-
 
 ### Was Assistenten in einem Workspace dürfen
 
@@ -10295,7 +9185,6 @@ Sie entscheiden, welche Dienste ein Workspace Assistenten anbietet.
 
 **Siehe auch:** [Ein Funktionsschalter](help:user.features.switch)
 
-
 ### Fehlerberichte
 
 **Zielgruppe:** Betreiber:in
@@ -10318,7 +9207,6 @@ Sie betreiben die Installation und möchten sehen, was in den angemeldeten Apps 
 
 **Siehe auch:** [Fehlerberichte senden](help:user.privacy.error-reports)
 
-
 ### Diagnose
 
 **Zielgruppe:** Betreiber:in
@@ -10340,17 +9228,13 @@ Sie betreiben die Installation und möchten an einer Stelle sehen, was in den Ap
 
 **Siehe auch:** [Fehlerberichte](help:user.advanced.error-reports)
 
-
 ### Der Aufgabenrekorder und geführte Touren
 
 **Zielgruppe:** Alle
 
 Sie möchten jemandem zeigen, wie eine Aufgabe geht, oder es selbst gezeigt bekommen. Zeichnen Sie die Aufgabe einmal auf, machen Sie daraus eine Anleitung und folgen Sie ihr Schritt für Schritt in der echten App.
 
-
 ![](assets/help/images/user-advanced-wizard.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -10367,17 +9251,13 @@ Sie möchten jemandem zeigen, wie eine Aufgabe geht, oder es selbst gezeigt beko
 
 **Siehe auch:** [Eine Aufgabe aufzeichnen](help:user.advanced.recorder-record) · [Einer Anleitung folgen](help:user.advanced.guide-play)
 
-
 ### Eine Aufgabe aufzeichnen
 
 **Zielgruppe:** Alle
 
 Sie möchten festhalten, was Sie tun, damit daraus ein Dokument oder eine Anleitung werden kann.
 
-
 ![](assets/help/images/user-advanced-record.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -10395,7 +9275,6 @@ Sie möchten festhalten, was Sie tun, damit daraus ein Dokument oder eine Anleit
 - Auch die Seite eines einzelnen Angebots, einer Bestellung, eines Artikels oder einer Rechnung wird aufgenommen. Die Aufnahme sagt, dass ein Angebot offen war, nie welches.
 
 **Siehe auch:** [Datenschutz der Aufzeichnungen](help:user.advanced.recorder-privacy)
-
 
 ### Eine Aufzeichnung prüfen, bearbeiten und exportieren
 
@@ -10419,7 +9298,6 @@ Sie möchten prüfen, was erfasst wurde, bevor Sie es teilen.
 
 **Siehe auch:** [Eine Anleitung erstellen](help:user.advanced.guide-make)
 
-
 ### Aus einer Aufzeichnung eine Anleitung erstellen
 
 **Zielgruppe:** Alle
@@ -10442,7 +9320,6 @@ Sie möchten, dass andere einer Aufgabe folgen können, die Sie aufgezeichnet ha
 - **Leitfaden speichern** schreibt sie in eine Datei, die Sie weitergeben können.
 
 **Siehe auch:** [Eine Anleitung bearbeiten](help:user.advanced.guide-edit)
-
 
 ### Einer Anleitung folgen
 
@@ -10469,7 +9346,6 @@ Sie möchten auf den echten Bildschirmen durch eine Aufgabe geführt werden.
 
 **Siehe auch:** [Das Kreismenü](help:user.advanced.guide-circle)
 
-
 ### Das Kreismenü
 
 **Zielgruppe:** Alle
@@ -10489,7 +9365,6 @@ Sie brauchen den ganzen Bildschirm zum Arbeiten, möchten die Anleitung aber in 
 - „Öffnen und hervorheben“ führt Sie zur Seite des Schritts und zeigt auf das Bedienelement; die Seiten-Schaltfläche führt Sie nur zur Seite.
 
 **Siehe auch:** [Einer Anleitung folgen](help:user.advanced.guide-play)
-
 
 ### Eine Anleitung bearbeiten oder reparieren
 
@@ -10516,7 +9391,6 @@ Eine Anleitung liest sich schlecht, oder ein Schritt zeigt auf die falsche Seite
 
 **Siehe auch:** [Eine Anleitung erstellen](help:user.advanced.guide-make)
 
-
 ### Was eine Aufzeichnung behält
 
 **Zielgruppe:** Alle
@@ -10537,7 +9411,6 @@ Sie möchten genau wissen, was nichts zurücklässt.
 - Teilen Sie eine Datei nur mit Personen, die sehen dürfen, was Sie eingegeben haben.
 
 **Siehe auch:** [Eine Aufgabe aufzeichnen](help:user.advanced.recorder-record)
-
 
 ### Der Demo-Workspace
 
@@ -10561,7 +9434,6 @@ Sie möchten sich umsehen, bevor Sie sich entscheiden. Die Demo ist ein erfunden
 
 **Siehe auch:** [Aufnahmemodus](help:user.advanced.filming)
 
-
 ### Aufnahmemodus
 
 **Zielgruppe:** Inhaber
@@ -10582,7 +9454,6 @@ Sie müssen Ihren echten Space zeigen — in einem Video, auf einem Bild oder in
 - Für ein Bild, das nicht von diesem Space sein muss, nutzen Sie [die Demo](help:user.advanced.demo).
 
 **Siehe auch:** [Ein Funktionsschalter](help:user.features.switch)
-
 
 ### DesKilo auf Ihren Geräten
 
@@ -10608,17 +9479,13 @@ Sie möchten DesKilo dort nutzen, wo Sie arbeiten. Dasselbe Konto und dieselben 
 
 **Siehe auch:** [Ihr Badge](help:user.profile.settings.badge)
 
-
 ### Supportdetails
 
 **Zielgruppe:** Alle
 
 Sie wenden sich an den Support und möchten senden, was ihm hilft, ohne etwas Privates preiszugeben.
 
-
 ![](assets/help/images/user-advanced-support.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -10635,7 +9502,6 @@ Sie wenden sich an den Support und möchten senden, was ihm hilft, ohne etwas Pr
 - Ein Betreiber kann `doctor --support-json` für die Serverseite ausführen.
 
 **Siehe auch:** [Wenn etwas nicht funktioniert](help:user.advanced.troubleshooting)
-
 
 ### Wenn etwas nicht funktioniert
 
@@ -10659,7 +9525,6 @@ Etwas sieht falsch aus. Versuchen Sie dies, der Reihe nach.
 - Eine Anleitung, die bei **Auf das Ergebnis wird gewartet …** hängt, bedeutet, dass keine Antwort kam: Prüfen Sie das Ergebnis, bevor Sie es erneut versuchen.
 
 **Siehe auch:** [Supportdetails](help:user.advanced.support)
-
 
 ### Die Wörter der App
 
@@ -10692,7 +9557,6 @@ Die Wörter, denen Sie am häufigsten begegnen, und was sie hier bedeuten.
 
 **Siehe auch:** [Wortwahl](help:user.workspace.settings.wording)
 
-
 ### Barrierefreiheit und Tastatur
 
 **Zielgruppe:** Alle
@@ -10713,7 +9577,6 @@ Sie möchten, dass die App zu Ihrer Arbeitsweise passt.
 - Im Web und am Computer zeigt ein breites Fenster das Menü neben dem Inhalt.
 
 **Siehe auch:** [Design](help:user.profile.settings.theme) · [App-Sprache](help:user.profile.settings.language)
-
 
 ### Wo es mehr Hilfe gibt
 
@@ -10738,7 +9601,6 @@ Sie hängen an einem Feld oder einem Bildschirm fest.
 # Einrichtungsanleitung
 
 **DesKilo — bauen Sie Ihren Space, Schritt für Schritt.** Für alle, die ein Unternehmen mit buchbaren Plätzen (einen Coworking-Space, einen Vereinsraum, ein gemeinsames Büro) oder ohne Plätze (eine Praxis, ein Studio, einen Salon, eine freiberufliche Tätigkeit, ein anderes Dienstleistungsunternehmen) aufbauen wollen und wissen möchten, was möglich ist, was nötig ist und in welcher Reihenfolge.
-
 
 ## So nutzen Sie diese Anleitung
 
@@ -10782,7 +9644,6 @@ Nur die Stufe *Öffnen* ist zum Start nötig. Sie können nach jeder Stufe aufh�
 - Ein Block, der mit **Achtung** beginnt, markiert eine Entscheidung, die sich nur schwer rückgängig machen lässt, und sagt, ab wann.
 - Diese Anleitung bescheinigt nichts Rechtliches oder Steuerliches: Sie sagt, was die App tut und was Sie mit einer Steuerberatung klären sollten.
 
-
 ## Mit der Art des Unternehmens beginnen
 
 Die erste Frage der Einrichtung betrifft weder Etagen noch Tarife: Sie lautet **Was für ein Unternehmen ist es?** Die Antwort entscheidet, welche Schritte Ihnen begegnen. Ein Coworking-Space, ein Vereinsraum oder ein gemeinsames Büro hat Plätze zum Buchen und durchläuft alle Schritte. Eine Praxis, ein Studio, ein Salon, eine freiberufliche Tätigkeit oder ein anderes Dienstleistungsunternehmen hat keine Plätze und begegnet den Schritten dazu nicht. Dieses Kapitel zeigt die Frage, was ein Unternehmen ohne Plätze nicht bekommt, und ein Beispiel vom Schritt zur Art bis zur ersten Rechnung.
@@ -10791,7 +9652,6 @@ In diesem Kapitel:
 - [Was für ein Unternehmen ist es?](help:setup.kind.choose)
 - [Was ein Unternehmen ohne Plätze nicht bekommt](help:setup.kind.without-places)
 - [Ein durchgespieltes Beispiel: eine Praxis ohne Plätze](help:setup.kind.example)
-
 
 ### Was für ein Unternehmen ist es?
 
@@ -10834,7 +9694,6 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 
 **Siehe auch:** [Was für ein Unternehmen ist es? (Benutzerhandbuch)](help:user.workspace.settings.business-kind) · [Ganze Prozesse ein- oder ausschalten](help:user.features.processes)
 
-
 ### Was ein Unternehmen ohne Plätze nicht bekommt
 
 **Zielgruppe:** Inhaber · Mitinhaber
@@ -10866,7 +9725,6 @@ Sie führen eine Praxis, ein Studio, einen Salon, eine freiberufliche Tätigkeit
 
 **Siehe auch:** [Ihren Space prüfen](help:setup.place.check) · [Ganze Prozesse ein- oder ausschalten](help:user.features.processes)
 
-
 ### Ein durchgespieltes Beispiel: eine Praxis ohne Plätze
 
 **Zielgruppe:** Inhaber · Mitinhaber
@@ -10891,7 +9749,6 @@ Sie möchten eine ganze Einrichtung für ein Unternehmen ohne Plätze sehen, von
 
 **Siehe auch:** [Geld und Steuern](help:setup.money.overview) · [Rechnungen von Hand oder automatisch](help:setup.money.invoicing)
 
-
 ## Bevor Sie beginnen
 
 Etwas Vorbereitung erspart Ihnen später die zwei teuersten Dinge: Dinge noch einmal einzutippen und Entscheidungen, die sich nicht zurücknehmen lassen. Dieses Kapitel zeigt, was DesKilo kann, was Sie zum Öffnen wirklich brauchen und was Sie bereithalten sollten.
@@ -10905,17 +9762,13 @@ In diesem Kapitel:
 - [Entscheidungen, die sich schwer rückgängig machen lassen](help:setup.before.permanent)
 - [Wer was tut](help:setup.before.who)
 
-
 ### Was DesKilo kann
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
 Sie möchten das Ganze überblicken, bevor Sie etwas auswählen. DesKilo gliedert seine Funktionen in neun Prozesse; der Bildschirm **Funktionen** zeigt zu jedem Prozess eine Karte mit seinem Zustand.
 
-
 ![](assets/help/images/setup-before-processes.de.b8fa17aa9.jpg)
-
-
 
 *Die neun Prozesse in einfachen Worten*
 
@@ -10938,7 +9791,6 @@ Sie möchten das Ganze überblicken, bevor Sie etwas auswählen. DesKilo glieder
 - Funktionen mit dem Vermerk Alpha fragen beim Einschalten nach Ihrer Zustimmung. Funktionen in der Beta tragen ein kleines Zeichen und fragen nicht.
 
 **Siehe auch:** [Funktionen ein- und ausschalten](help:user.features.processes)
-
 
 ### Was nötig ist und was optional
 
@@ -10976,17 +9828,13 @@ Jeden dieser Punkte können Sie mit **Später** zurückstellen und wieder hervor
 
 **Siehe auch:** [Ihren Space prüfen](help:setup.place.check) · [Die Karte „Erste Schritte“ und die Tipps](help:user.start.get-started)
 
-
 ### Ein Test-Space oder ein echter
 
 **Zielgruppe:** Inhaber · Mitinhaber · Betreiber:in
 
 Sie möchten Dinge ohne Folgen ausprobieren und danach den echten Space betreiben. Ein Space kann ein Test sein, ein echter oder ein verknüpftes Paar mit demselben Namen.
 
-
 ![](assets/help/images/setup-before-environment.de.b03cfc0ae.jpg)
-
-
 
 | Option | Wählen Sie sie, wenn … | Was passiert |
 |---|---|---|
@@ -11002,17 +9850,13 @@ Sie möchten Dinge ohne Folgen ausprobieren und danach den echten Space betreibe
 
 **Siehe auch:** [Ein Space hat zwei Seiten](help:user.advanced.environments) · [Arbeitsbereich erstellen](help:user.start.create) · [Ein Test-Space](help:user.advanced.test-space)
 
-
 ### Mit einer Vorlage oder bei null beginnen
 
 **Zielgruppe:** Inhaber
 
 Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Wo Plätze gebucht werden, zeigt der Bildschirm **Ihr Raumplan** jeden Plan als Bild. **Leerer Plan** kommt zuerst und ist gewählt: Behalten Sie ihn, um Ihre Räume selbst zu zeichnen, oder tippen Sie auf einen fertigen Plan wie *Ein kleiner Raum*. Ein Unternehmen ohne Plätze wird nicht nach einem Plan gefragt.
 
-
 ![](assets/help/images/setup-before-template.de.b03cfc0ae.jpg)
-
-
 
 *Die zwei eingebauten Vorlagen*
 
@@ -11028,7 +9872,6 @@ Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Wo
 - Wenden Sie eine Vorlage auf einen Space an, der schon Tarife hat, ersetzt sie dessen Gebührenstufen: Nutzen Sie sie für einen neuen Space.
 
 **Siehe auch:** [Arbeitsbereich erstellen](help:user.start.create)
-
 
 ### Was Sie vorbereiten sollten
 
@@ -11052,7 +9895,6 @@ Sie möchten die Fakten griffbereit haben, damit die Einrichtung Minuten statt T
 - Zeichnen Sie die Skizze zuerst auf Papier. Die App zeichnet Etagen, Räume, Tische und Plätze; einen Plan, den Sie sich schon überlegt haben, geben Sie schneller ein.
 
 **Siehe auch:** [Die Einrichtungsfragen in der App beantworten](help:setup.features.profiles)
-
 
 ### Entscheidungen, die sich schwer rückgängig machen lassen
 
@@ -11080,7 +9922,6 @@ Sie möchten wissen, bei welchen Entscheidungen Sie sich Zeit lassen sollten. Di
 
 **Siehe auch:** [Geld](help:setup.money.permanent)
 
-
 ### Wer was tut
 
 **Zielgruppe:** Inhaber · Mitinhaber · Administrator:in · Betreiber:in
@@ -11101,7 +9942,6 @@ Sie möchten wissen, wen Sie wofür ansprechen. Drei Personen können beteiligt 
 
 **Siehe auch:** [Festlegen, wer was darf](help:user.roles.matrix) · [Berechtigungen für Deployments](help:user.advanced.deploy-permissions)
 
-
 ## Den Ort aufbauen
 
 Dieses Kapitel baut die erste Stufe, *Öffnen*: wo der Space liegt, wie er aussieht, wann er geöffnet ist und welche Regeln für Buchungen gelten. In etwa zwanzig Minuten kann der Space gebucht werden. Das Beispiel ist das *Atelier du Marché*, ein Verein in Pézenas mit zwei Etagen und einem Raum.
@@ -11113,17 +9953,13 @@ In diesem Kapitel:
 - [Schließtage und Feiertage](help:setup.place.closure)
 - [Ihren Space prüfen](help:setup.place.check)
 
-
 ### Land, Währung, Zeitzone und Sprache
 
 **Zielgruppe:** Inhaber · Administrator:in
 
 Sie möchten, dass der Space weiß, wo er zu Hause ist. Diese vier Angaben bestimmen mehr, als man denkt.
 
-
 ![](assets/help/images/setup-place-country.de.b800f8256.jpg)
-
-
 
 *Was jede Angabe bestimmt*
 
@@ -11150,17 +9986,13 @@ Sie möchten, dass der Space weiß, wo er zu Hause ist. Diese vier Angaben besti
 
 **Siehe auch:** [Land](help:user.workspace.settings.country) · [Währung und Zeitzone](help:user.workspace.settings.currency-timezone) · [Sprache des Arbeitsbereichs](help:user.workspace.settings.language)
 
-
 ### Der Grundriss
 
 **Zielgruppe:** Inhaber · Administrator:in
 
 Sie möchten, dass der Plan auf dem Bildschirm dem echten Ort gleicht. Er besteht aus vier Ebenen: Etagen, dann Büros (Räume), dann Tische, dann Plätze. Ein Mitglied bucht einen Platz; einen Platz zählt die Bereitschaftsliste.
 
-
 ![](assets/help/images/setup-place-rooms.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -11178,17 +10010,13 @@ Sie möchten, dass der Plan auf dem Bildschirm dem echten Ort gleicht. Er besteh
 
 **Siehe auch:** [Etagen hinzufügen, umbenennen und löschen](help:user.space.editor.levels) · [Räume, Tische und Plätze zeichnen](help:user.space.editor.rooms) · [Mitglieder eine ganze Etage buchen lassen](help:user.space.editor.level-booking)
 
-
 ### Öffnungszeiten und Buchungsregeln
 
 **Zielgruppe:** Inhaber · Administrator:in
 
 Sie möchten, dass Buchungen dem Rhythmus Ihres Ortes folgen. Ein Bildschirm, **Verfügbarkeit**, enthält die Tage, die Form einer Buchung, die Arbeitszeiten und die Regeln. Der Server wendet sie überall an: auf dem Plan, im Buchungsblatt, bei gescannten Codes und am Kiosk.
 
-
 ![](assets/help/images/setup-place-availability--times.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -11197,10 +10025,7 @@ Sie möchten, dass Buchungen dem Rhythmus Ihres Ortes folgen. Ein Bildschirm, **
 3. Legen Sie die **Arbeitszeiten** fest: **Tagesbeginn**, **Halbtagsgrenze**, **Tagesende**.
 4. Entscheiden Sie unter **Buchungsregeln** über **Vergangene Buchungen erlauben**, **Außerhalb der Öffnungszeiten** und die **Buchungsgrenzen**.
 
-
 ![](assets/help/images/setup-place-availability--rules.de.b8fa17aa9.jpg)
-
-
 
 *Empfohlene Ausgangspunkte (Vorschläge, keine Vorschriften; die Voreinstellung für **Außerhalb der Öffnungszeiten** ist **Berechnet**, und die Vereinsvorlage ändert daran nichts)*
 
@@ -11219,17 +10044,13 @@ Sie möchten, dass Buchungen dem Rhythmus Ihres Ortes folgen. Ein Bildschirm, **
 
 **Siehe auch:** [Geöffnete Wochentage](help:user.workspace.availability.open-weekdays) · [Granularität](help:user.workspace.availability.granularity) · [Arbeitszeiten](help:user.workspace.availability.working-hours) · [Außerhalb der Öffnungszeiten](help:user.workspace.availability.outside-hours) · [Buchungsgrenzen](help:user.workspace.availability.limits)
 
-
 ### Schließtage und Feiertage
 
 **Zielgruppe:** Inhaber · Administrator:in
 
 Sie möchten, dass der Space an Feiertagen geschlossen ist, ohne dass jemand sie versehentlich bucht.
 
-
 ![](assets/help/images/setup-place-availability--closure.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -11245,17 +10066,13 @@ Sie möchten, dass der Space an Feiertagen geschlossen ist, ohne dass jemand sie
 
 **Siehe auch:** [Schließtage](help:user.workspace.availability.closure-days) · [Feiertage](help:user.workspace.availability.public-holidays)
 
-
 ### Ihren Space prüfen
 
 **Zielgruppe:** Inhaber · Administrator:in
 
 Sie möchten den Beweis, dass der Space bereit ist, bevor Sie jemanden einladen. Zwei Karten zeigen es.
 
-
 ![](assets/help/images/setup-place-get-started--card.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -11274,7 +10091,6 @@ Sie möchten den Beweis, dass der Space bereit ist, bevor Sie jemanden einladen.
 
 **Siehe auch:** [Die Karte „Erste Schritte“ und die Tipps](help:user.start.get-started) · [Mit der Workspace-ID einladen](help:user.workspace.code) · [Rollen](help:user.roles.matrix)
 
-
 ## Wählen, was Ihr Space anbietet
 
 Ein Space ist kein einzelnes Produkt mit hundert Einstellungen. Er besteht aus einer Handvoll Dinge, die Sie einzeln zum Angebot machen. Dieses Kapitel erklärt, wie DesKilo gliedert, was es kann, was ein neuer Space schon mitbringt, wie die Teile voneinander abhängen und in welcher Reihenfolge Sie sie einschalten, damit Sie nie etwas anbieten, das Sie noch nicht betreiben können.
@@ -11292,17 +10108,13 @@ In diesem Kapitel:
 - [Funktionen vermeiden, die sich widersprechen](help:setup.features.consistency)
 - [Die Funktionslandkarte](help:setup.features.map)
 
-
 ### Funktionen und Prozesse
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
 Sie möchten wissen, was Sie schalten, wenn Sie **Funktionen** öffnen. Alles, was DesKilo über die Grundlagen hinaus kann, ist eine Funktion mit eigenem Schalter. Damit hundert Schalter lesbar bleiben, gruppiert der Bildschirm sie nach ihrem Zweck.
 
-
 ![](assets/help/images/setup-features-what.de.b8fa17aa9.jpg)
-
-
 
 *So ist es aufgebaut*
 
@@ -11332,17 +10144,13 @@ Sie möchten wissen, was Sie schalten, wenn Sie **Funktionen** öffnen. Alles, w
 
 **Siehe auch:** [Was DesKilo kann](help:setup.before.what) · [Ganze Prozesse ein- oder ausschalten](help:user.features.processes)
 
-
 ### Kern und Plattform: was ein neuer Space hat
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
 Sie möchten wissen, was Mitglieder am ersten Tag vorfinden, bevor Sie etwas geschaltet haben.
 
-
 ![](assets/help/images/setup-features-tiers.de.b8fa17aa9.jpg)
-
-
 
 Jede Funktion gehört zu einer von zwei Stufen, und ein neuer Space wird aus ihnen erstellt:
 
@@ -11372,7 +10180,6 @@ Alles andere gehört zur Plattform und ist aus: Kiosk und Badges, mehrere Stando
 
 **Siehe auch:** [Ein Funktionsschalter](help:user.features.switch)
 
-
 ### Funktionen, die andere Funktionen brauchen
 
 **Zielgruppe:** Inhaber · Mitinhaber
@@ -11397,7 +10204,6 @@ Viele Funktionen hängen unter einer anderen. **Online-Zahlungen** braucht **Fin
 - Geprüft wird die Funktion, nicht eine Berechtigung: Eine Rolle, die etwas darf, reicht nie, wenn die Funktion aus ist.
 
 **Siehe auch:** [Ein Funktionsschalter](help:user.features.switch) · [Ganze Prozesse ein- oder ausschalten](help:user.features.processes)
-
 
 ### Ausschalten löscht nichts
 
@@ -11425,17 +10231,13 @@ Drei Funktionen sagen es in ihrer Zeile mit diesen Worten: „Aus: nichts Neues 
 
 **Siehe auch:** [Ein Funktionsschalter](help:user.features.switch)
 
-
 ### Beta, Nicht bewertet und die Frage vor dem Einschalten
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
 Sie sehen ein kleines Wort unter dem Namen einer Funktion und möchten wissen, was Sie damit anfangen sollen.
 
-
 ![](assets/help/images/setup-features-maturity.de.b8fa17aa9.jpg)
-
-
 
 Jede Zeile von **Schalter** trägt ein Reifeabzeichen, das sagt, wie weit die Funktion anhand von Belegen geprüft wurde:
 
@@ -11465,7 +10267,6 @@ Zum Zeitpunkt dieses Textes stehen die meisten Funktionen auf **Nicht bewertet**
 
 **Siehe auch:** [Ein Funktionsschalter](help:user.features.switch)
 
-
 ### Drei Ausgangspunkte
 
 **Zielgruppe:** Inhaber · Mitinhaber
@@ -11475,7 +10276,6 @@ Wählen Sie mit den Fragen zu Buchungen, Geld und täglichem Betrieb, was Ihr Un
 Sie möchten nicht hundert Dinge entscheiden. Hier sind drei realistische Ausgangspunkte; jeder nennt genau, was an ist. Wählen Sie den nächstliegenden und passen Sie ihn dann an.
 
 Der erste braucht keine Vorlage. Der zweite ist die fertige Vorlage der App. Der dritte wird aus den Funktionen selbst zusammengesetzt. Sie sind nach dem benannt, was sie bieten, nicht nach einer Größe.
-
 
 ### Ergänzungen neben den Stufen
 
@@ -11526,7 +10326,6 @@ Eine Stufe ist ein Schritt innerhalb eines Prozesses; eine Ergänzung ist eine F
 - **Der Assistent.** Ein verbundener Assistent kann eine Ergänzung ebenfalls umschalten, über ihren Namen; wie bei den Stufen bestätigen Sie die Änderung zuerst in der App.
 - **Dateien.** Eine importierte Workspace-Datei nennt den Zustand jeder Ergänzung; eine dieser App unbekannte Ergänzung bleibt, wie sie ist.
 
-
 ### Ein paar gemeinsame Plätze
 
 **Zielgruppe:** Inhaber
@@ -11540,7 +10339,6 @@ Die Vorlage schaltet keine Funktionen, der Space hat also genau die 45 Kernfunkt
 - Außerhalb von Plan und Öffnungszeiten muss nichts eingerichtet werden. Siehe [Ihr Ort](help:setup.place.overview).
 
 > **Tipp** Wenn Sie nie etwas berechnen, können Sie die Geldfunktionen ohne Schaden eingeschaltet lassen: Mitglieder sehen dann einfach nichts zu bezahlen.
-
 
 ### Ein Verein mit einem Raum
 
@@ -11557,7 +10355,6 @@ Das ergibt 45 − 4 + 4 = 45 eingeschaltete Funktionen. Die Vorlage bringt keine
 
 - Mehrfachkarten ist Beta und wird von der Vorlage ohne die Frage eingeschaltet; das ist die Entscheidung der Vorlage, und Sie können es ausschalten.
 - Die Vorlage lässt **Rechnungen** aus dem Kern an. Ein Verein, der keine Rechnungen stellt, kann es so lassen.
-
 
 ### Ein Coworking, das Rechnungen stellt
 
@@ -11594,7 +10391,6 @@ Fügen Sie dann nur hinzu, was auf Sie zutrifft:
 
 **Siehe auch:** [Geld und Rechnungen](help:setup.money.overview) · [Mit einer Vorlage oder bei null beginnen](help:setup.before.template)
 
-
 ### Waren verkaufen oder lagern
 
 **Zielgruppe:** Inhaber
@@ -11619,17 +10415,13 @@ Nehmen Sie dann eine Lieferung an, bewegen Sie Ware auf ein Regal und entnehmen 
 
 **Siehe auch:** [Die Reihenfolge beim Einschalten](help:setup.features.order) · [Funktionen, die andere brauchen](help:setup.features.dependencies)
 
-
 ### Die Reihenfolge beim Einschalten
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
 Sie möchten den Tag vermeiden, an dem alles an ist und nichts funktioniert. Gehen Sie einen Prozess nach dem anderen durch und sehen Sie jeden aus der Sicht eines Mitglieds an, bevor Sie weitergehen.
 
-
 ![](assets/help/images/setup-features-order.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -11660,17 +10452,13 @@ Sie möchten den Tag vermeiden, an dem alles an ist und nichts funktioniert. Geh
 
 **Siehe auch:** [Ganze Prozesse ein- oder ausschalten](help:user.features.processes)
 
-
 ### Eine Funktion sicher einschalten
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
 Sie sind dabei, eine Funktion zu ändern, und möchten die Wirkung sehen, bevor es sie gibt.
 
-
 ![](assets/help/images/setup-features-safely.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -11694,7 +10482,6 @@ Auf anderes, worauf eine Funktion warten kann, geht dieser Bildschirm nicht ein.
 - Nur ein Inhaber oder Mitinhaber kann Funktionen schreiben. Der Server prüft es im Moment des Schreibens noch einmal.
 
 **Siehe auch:** [Ganze Prozesse ein- oder ausschalten](help:user.features.processes) · [Ein Funktionsschalter](help:user.features.switch)
-
 
 ### Funktionen vermeiden, die sich widersprechen
 
@@ -11727,7 +10514,6 @@ Die App hat Schutzvorkehrungen für manche Widersprüche und für andere keine. 
 - Die Prüfung „Bevor hier jemand buchen kann“ spricht nur über die erforderlichen Bereiche: die Zeitzone, die Währung, einen geöffneten Wochentag, mindestens einen Platz, Mitglieder mit **Buchen und Reservierungen nutzen** und genug Bestätigende. Bei eingeschalteten **Rechnungen** ist auch die rechtliche Identität erforderlich, aber vor der Rechnungsstellung: Die Karte des Space sagt „Vor der Rechnungsstellung“, die Karte unter Reservieren nennt sie nie.
 
 **Siehe auch:** [Rechtliche Identität und Rechnungen](help:setup.money.identity) · [Probelauf](help:setup.money.dry-run)
-
 
 ### Die Funktionslandkarte
 
@@ -11869,7 +10655,6 @@ Sie möchten einen Ort, der für die wichtigsten Funktionen sagt, was Mitglieder
 
 **Siehe auch:** [Wer was tut](help:setup.before.who) · [Funktionen ein- und ausschalten](help:user.features.processes)
 
-
 ## Personen, Rollen und Entscheidungen
 
 Ein Space besteht aus seinen Menschen. Bevor Sie den ersten einladen, entscheiden Sie drei Dinge: wer was darf, wie jemand hineinkommt und welche Handlungen eine zweite Person brauchen, die zustimmt. Sie sind schnell festgelegt und mühsam zu reparieren, sobald vierzig Personen sich darauf verlassen.
@@ -11888,17 +10673,13 @@ In diesem Kapitel:
 
 Das durchgehende Beispiel ist das *Atelier du Marché*. Stellen Sie sich vor, ein Verein führt es: Ada ist die Präsidentin, Chiara die Schriftführerin, Bruno der Schatzmeister. Jeder Schritt unten wird an diesem Space gezeigt.
 
-
 ### Wer in einer echten Organisation was tut
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
 Sie möchten die Personen Ihrer Organisation den Rollen zuordnen, die DesKilo kennt, damit niemand mehr hält, als seine Aufgabe verlangt.
 
-
 ![](assets/help/images/setup-people-members.de.b8fa17aa9.jpg)
-
-
 
 *Die vier Grundrollen*
 
@@ -11915,10 +10696,7 @@ Jede Person hat genau eine Grundrolle. Eine Rolle, die der Space selbst festlegt
 
 Bruno führt die Bücher, soll aber den Grundriss nicht bearbeiten und keine neuen Mitglieder freigeben. Geben Sie ihm die Grundrolle **Benutzer** und fügen Sie eine eigene Rolle hinzu, zum Beispiel *Buchhaltung*, mit vier Berechtigungen: **Workspace-Finanzen einsehen**, **Rechnungen ausstellen & Zahlungen zuordnen**, **Buchhaltung und Daten exportieren** und **Kennzahlen des Arbeitsbereichs lesen**. Nicht mehr. Eine solche Rolle ist nicht eingebaut; Sie legen sie mit den folgenden Schritten an.
 
-
 ![](assets/help/images/setup-people-roles-space.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -11936,17 +10714,13 @@ Bruno führt die Bücher, soll aber den Grundriss nicht bearbeiten und keine neu
 
 **Siehe auch:** [Die Rollenmatrix](help:user.roles.matrix)
 
-
 ### Die Rollenmatrix: so wenig Rechte wie nötig
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
 Sie möchten, dass jede Rolle hat, was sie braucht, und sonst nichts. Das ist das Prinzip der geringsten Rechte: klein beginnen, hinzufügen, wenn jemand fragt, denn eine einmal gegebene Berechtigung nimmt man selten ohne Verstimmung zurück.
 
-
 ![](assets/help/images/setup-people-roles-matrix.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -11981,17 +10755,13 @@ Ein Administrator hat nicht **Rollen & Berechtigungen verwalten**, **Validierung
 
 **Siehe auch:** [Die Rollenmatrix](help:user.roles.matrix) · [Wer was tut](help:setup.before.who)
 
-
 ### Mitinhaber: mehr als eine Person, die handeln kann
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
 Sie möchten, dass der Space weiterläuft, wenn Sie krank, verreist oder fort sind. Jeder Space braucht mehr als eine Person, die handeln kann. Standardmäßig haben nur Inhaber und Mitinhaber die Berechtigungen, die Funktionen, Rollen, Freigaberegeln und die Workspace-ID ändern, und nur ein Inhaber kann einen weiteren Inhaber machen.
 
-
 ![](assets/help/images/setup-people-coowner.de.b8fa17aa9.jpg)
-
-
 
 *Die zwei Arten*
 
@@ -12016,17 +10786,13 @@ Sie möchten, dass der Space weiterläuft, wenn Sie krank, verreist oder fort si
 
 **Siehe auch:** [Mit-Inhaberinnen](help:user.roles.co-owners) · [Mit-Inhaberschaft](help:user.members.co-ownership)
 
-
 ### Wie Personen beitreten
 
 **Zielgruppe:** Inhaber · Administrator:in
 
 Sie möchten wählen, wie Personen zu Ihrem Space kommen und wer sie hereinlässt. Es gibt vier Wege, und jeder endet am selben Punkt: Eine Person bittet um Beitritt, und jemand entscheidet.
 
-
 ![](assets/help/images/setup-people-workspace-code.de.b8fa17aa9.jpg)
-
-
 
 | Weg | Was die Person erhält | Was sie wird |
 |---|---|---|
@@ -12052,22 +10818,15 @@ Sie möchten wählen, wie Personen zu Ihrem Space kommen und wer sie hereinläss
 
 **Siehe auch:** [Die Workspace-ID](help:user.workspace.code) · [Einem Workspace beitreten](help:user.start.join) · [Ausstehende und pausierte Mitglieder](help:user.members.pending)
 
-
 ### Die Einladungsnachricht, Sprache für Sprache
 
 **Zielgruppe:** Inhaber · Administrator:in
 
 Sie möchten eine Einladung, die nach Ihrem Space klingt, in der Sprache der Person, die sie erhält. Jede Sprache hat ihren eigenen Text; die, die Sie nicht schreiben, fällt auf die eingebaute Nachricht zurück.
 
-
 ![](assets/help/images/setup-people-invite.de.b8fa17aa9.jpg)
 
-
-
-
 ![](assets/help/images/setup-people-invitation-message--message.de.b254ff59b.jpg)
-
-
 
 **Schritte**
 
@@ -12098,7 +10857,6 @@ Sie möchten eine Einladung, die nach Ihrem Space klingt, in der Sprache der Per
 
 **Siehe auch:** [Einladungsnachricht](help:user.workspace.settings.invitation-message) · [Jemanden per Nachricht einladen](help:user.workspace.code.invite)
 
-
 ### Verwaltete Profile
 
 **Zielgruppe:** Inhaber · Administrator:in
@@ -12118,17 +10876,13 @@ Sie möchten für jemanden buchen, abrechnen und verwalten, der noch kein Konto 
 
 **Siehe auch:** [Ein verwaltetes Profil anlegen](help:user.members.managed)
 
-
 ### Freigabe: woraus eine Regel besteht
 
 **Zielgruppe:** Inhaber
 
 Sie möchten Handlung für Handlung wählen, ob eine zweite Person zustimmen muss. Ein Freigabebereich ist eine Art von Handlung mit eigener Regel: *eine Zahlung*, *eine Ausgabe*, *ein neues Mitglied*, *eine Buchungslöschung*. Unter **Freigaberegeln** stehen die Bereiche in drei Gruppen.
 
-
 ![](assets/help/images/setup-people-validation-overview.de.b8fa17aa9.jpg)
-
-
 
 | Gruppe | Bereiche, in einfachen Worten | Während sie wartet |
 |---|---|---|
@@ -12151,10 +10905,7 @@ Jeder Bereich beginnt mit **Erbt den Standard**: eine Freigabe durch einen belie
 | **Nur über diesem Betrag** | Darunter gilt die Handlung sofort. Der Betrag steht in der Währung des Raums. Nur Finanzbereiche. | **Verkettete Freigaben** |
 | **Admins löschen ohne Validierung** / **Inhaber löschen ohne Validierung** | Ihre eigene **Buchungslöschung** erledigt sich selbst und bleibt als automatisch validiert markiert. Standardmäßig aus. | |
 
-
 ![](assets/help/images/setup-people-validation-sheet.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -12169,7 +10920,6 @@ Jeder Bereich beginnt mit **Erbt den Standard**: eine Freigabe durch einen belie
 - Eine Anfrage, die niemand beantwortet, verfällt nach sieben Tagen, beim nächsten Öffnen von Ereignisse durch irgendjemanden aufgeräumt. Eine Handlung, die ein Administrator für ein Mitglied vornahm, wird stattdessen automatisch bestätigt.
 
 **Siehe auch:** [Freigaberegeln, Bereich für Bereich](help:user.validation.overview) · [Wer validieren darf](help:user.validation.who-may) · [Automatisch validieren](help:user.validation.auto-validate-admin)
-
 
 ### Drei Vorlagen zum Kopieren
 
@@ -12198,7 +10948,6 @@ Im Verein: Ada ist Inhaberin, Chiara Administratorin. Mit *Beitritte freigeben* 
 - Eine Vorlage ist ein Ausgangspunkt. Erhöhen Sie eine Zahl erst, wenn Sie genug Personen haben, die antworten.
 
 **Siehe auch:** [Erforderliche Validierungen](help:user.validation.required-count) · [Ein Inhaber ist erforderlich](help:user.validation.owner-required)
-
 
 ### Anfragen vermeiden, die ewig warten
 
@@ -12234,7 +10983,6 @@ Sie möchten sicher sein, dass jede Anfrage, für die Sie eine Regel anlegen, be
 
 **Siehe auch:** [Erforderliche Validierungen](help:user.validation.required-count) · [Stimmig bleiben](help:setup.consistent.overview)
 
-
 ### Die erste Woche Ihrer Mitglieder
 
 **Zielgruppe:** Inhaber · Administrator:in
@@ -12264,7 +11012,6 @@ Sie möchten, dass Ihre ersten Mitglieder zurechtkommen, ohne Sie zu fragen. Was
 
 **Siehe auch:** [Woche 0 bis Woche 4](help:setup.training.overview) · [Wie Mitglieder informiert werden](help:setup.notify.members)
 
-
 ## Geld und Steuern
 
 Für Inhaber und Abrechnungsadministratoren, die entscheiden wollen, wie ein Space bezahlt wird. Dieses Kapitel behandelt die Entscheidungen und ihre Reihenfolge; die einzelnen Klicks stehen im Benutzerhandbuch, und jeder Abschnitt verweist dorthin.
@@ -12279,17 +11026,13 @@ In diesem Kapitel:
 - Rechnungen von Hand oder automatisch, Mahnungen und Umsatzsteuer im Überblick
 - Die Geldentscheidungen, die sich nicht mehr zurücknehmen lassen, und wie Sie gefahrlos üben
 
-
 ### Zuerst entscheiden: Zahlen die Mitglieder, und wer stellt die Rechnungen aus?
 
 **Zielgruppe:** Inhaber
 
 Sie legen fest, wie weit DesKilo in Ihre Finanzen hineinreicht. Alles Weitere in diesem Kapitel folgt aus dieser einen Wahl. Sie lässt sich später leicht ausbauen, aber schwer zurückbauen, sobald Rechnungen existieren.
 
-
 ![](assets/help/images/setup-money-paths.de.b8fa17aa9.jpg)
-
-
 
 **Bevor Sie beginnen**
 
@@ -12321,17 +11064,13 @@ Sie wissen, welcher der drei Wege Ihrer ist und welche Funktionen er braucht.
 
 **Siehe auch:** [Rechnungsstellung im Überblick](help:user.money.invoicing) · [Ganze Prozesse ein- oder ausschalten](help:user.features.processes)
 
-
 ### Einen Tarif entwerfen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie verwandeln die Frage „Was ist ein Platz wert?“ in Zahlen, die DesKilo jeden Monat ohne Ihr Zutun anwendet.
 
-
 ![](assets/help/images/setup-money-bands--bands.de.b8fa17aa9.jpg)
-
-
 
 **Bevor Sie beginnen**
 
@@ -12359,17 +11098,13 @@ Behalten Sie das Modell im Kopf. Es liest sich von links nach rechts, und jeder 
 
 **Siehe auch:** [Abrechnung](help:user.money.billing.fee-bands) · [Das Abo eines Mitglieds](help:user.members.subscription)
 
-
 ### Ein durchgerechnetes Beispiel
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie begleiten ein Mitglied durch einen Monat, mit den Zahlen des *Atelier du Marché*, damit Sie Ihre eigenen Zahlen auf dieselbe Weise prüfen können.
 
-
 ![](assets/help/images/setup-money-packages--packages.de.b8fa17aa9.jpg)
-
-
 
 **Bevor Sie beginnen**
 
@@ -12402,7 +11137,6 @@ Sie können die Rechnung eines Mitglieds aus drei Zahlen vorhersagen: seinem Pro
 
 **Siehe auch:** [Ihren Kontoauszug lesen](help:user.money.statement) · [Was jede Buchung gekostet hat](help:user.money.usage)
 
-
 ### Preisverhandlung
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
@@ -12423,17 +11157,13 @@ Sie möchten, dass ein Mitglied andere Bedingungen als im Tarif bekommt, und zwa
 
 **Siehe auch:** [Ihre ausgehandelten Preise](help:user.money.negotiation)
 
-
 ### Wie Mitglieder Sie bezahlen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie bestimmen, wohin das Geld eines Mitglieds fließt und wie viel Arbeit DesKilo Ihnen dabei abnimmt.
 
-
 ![](assets/help/images/setup-money-payment-instructions.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -12450,17 +11180,13 @@ Sie bestimmen, wohin das Geld eines Mitglieds fließt und wie viel Arbeit DesKil
 
 **Siehe auch:** [Bezahlen, was Sie schulden](help:user.money.payments) · [Zugangsdaten des Anbieters](help:user.money.payments.credentials)
 
-
 ### Ihre rechtliche Identität, und was Sie Ihren Steuerberater fragen
 
 **Zielgruppe:** Inhaber
 
 Sie teilen DesKilo mit, wer verkauft, damit jede Rechnung Sie korrekt benennt. Das ist der Teil, den Sie mit einem Fachmann klären sollten.
 
-
 ![](assets/help/images/setup-money-legal--top.de.b8fa17aa9.jpg)
-
-
 
 **Bevor Sie beginnen**
 
@@ -12503,7 +11229,6 @@ Der Bildschirm heißt [Rechtliche Identität & E-Rechnung](app:/legal-identity).
 
 **Siehe auch:** [Steuerregime](help:user.money.vat.regime) · [Die E-Rechnungs-Plattform](help:user.money.einvoice.overview) · [Art der Organisation](help:user.money.legal.seller-kind)
 
-
 ### E-Rechnungen Ihrer Lieferanten empfangen (Frankreich)
 
 **Zielgruppe:** Inhaber
@@ -12532,13 +11257,11 @@ Halten Sie bereit:
 
 **Siehe auch:** [Empfangene E-Rechnungen](help:user.money.einvoice.received) · [E-Rechnungen Ihrer Lieferanten empfangen](help:user.money.einvoice.receive)
 
-
 ### Rechnungen von Hand oder automatisch
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie entscheiden, ob jemand jeden Monat die Knöpfe drückt oder DesKilo das übernimmt.
-
 
 **Schritte**
 
@@ -12555,17 +11278,13 @@ Sie entscheiden, ob jemand jeden Monat die Knöpfe drückt oder DesKilo das übe
 
 **Siehe auch:** [Der Bildschirm Rechnungsstellung](help:user.invoicing.hub) · [Eine Rechnung verfolgen](help:user.invoicing.open)
 
-
 ### Zahlungserinnerungen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie bestimmen, ab wann eine Zahlung überfällig ist und wer nachfasst.
 
-
 ![](assets/help/images/setup-money-reminders.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -12583,17 +11302,13 @@ Sie bestimmen, ab wann eine Zahlung überfällig ist und wer nachfasst.
 
 **Siehe auch:** [Zahlungsbedingungen](help:user.money.legal.payment-terms)
 
-
 ### Umsatzsteuer im Überblick
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie möchten wissen, was die Umsatzsteuer von Ihnen verlangt, bevor Sie sie einschalten.
 
-
 ![](assets/help/images/setup-money-vat--rates.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -12613,7 +11328,6 @@ Sie möchten wissen, was die Umsatzsteuer von Ihnen verlangt, bevor Sie sie eins
 - Beim MwSt.-Satz sagt ein Satz von 0 %, ob er **Nullsatz**, **Steuerbefreit** oder **Nicht steuerbar** ist; ein befreiter oder nicht steuerbarer Satz wählt seinen **Befreiungsgrund** aus einer Liste; jede Leistung wählt einen der Sätze, und zwei Sätze tragen nie denselben Namen.
 
 **Siehe auch:** [Steuerregime](help:user.money.vat.regime) · [Wann die Umsatzsteuer fällig wird](help:user.money.vat.due)
-
 
 ### Eine zweite Person an der Kasse
 
@@ -12637,17 +11351,13 @@ Sie entscheiden, wann Geld die Kasse nur mit einem zweiten Augenpaar verlässt o
 - Hat nur eine Person das Recht, fährt sie allein fort, und jeder solche Fall steht im Aktivitätsprotokoll und im Prüfpfad.
 - So sieht es an der Kasse aus: [Zähldifferenz](help:user.money.till-drawer.difference)
 
-
 ### Was sich nicht rückgängig machen lässt
 
 **Zielgruppe:** Inhaber
 
 Sie möchten vor der ersten Rechnung wissen, was Sie danach nicht mehr ändern können.
 
-
 ![](assets/help/images/setup-money-numbering.de.b8fa17aa9.jpg)
-
-
 
 > **Achtung** Ab der ersten ausgestellten Rechnung ist das Folgende endgültig. Entscheiden Sie es vorher mit Ihrem Steuerberater.
 
@@ -12673,7 +11383,6 @@ Sie möchten vor der ersten Rechnung wissen, was Sie danach nicht mehr ändern k
 - Die Zahlungsreferenz einer Rechnung besteht aus den Buchstaben und Ziffern ihrer Nummer, höchstens 21, und wird bei der Ausstellung festgelegt: Sie steht auf der Rechnung, das Mitglied sieht sie in Meine Finanzen, und der Bankabgleich liest sie. Lassen Präfix und Suffix keinen Platz dafür, sagt es die Rechnungsserie unter ihrer Vorschau.
 
 **Siehe auch:** [Das Rechnungsregister](help:user.invoicing.register) · [Währung und Zeitzone](help:user.workspace.settings.currency-timezone)
-
 
 ### Ein gefahrloser Probelauf in einem Test-Space
 
@@ -12702,7 +11411,6 @@ Ein erster Monat, den Sie schon gesehen haben, und eine Liste von Fragen, die be
 
 **Siehe auch:** [Die zwei Umgebungen](help:user.advanced.environments) · [Buchhaltungsexporte](help:user.invoicing.accounting-export)
 
-
 ## Menschen informieren
 
 Für Inhaber, die möchten, dass Mitglieder und Administratoren von dem erfahren, was wichtig ist, und nur davon. Dieses Kapitel beschreibt, was DesKilo tatsächlich sendet, wer es erhält, was Sie einstellen und was Sie dem Betreiber der Installation überlassen.
@@ -12714,17 +11422,13 @@ In diesem Kapitel:
 - Ein Testplan mit zwei Konten
 - Wie Sie sowohl Überflutung als auch Stille vermeiden
 
-
 ### Die Kanäle, in einfachen Worten
 
 **Zielgruppe:** Inhaber · Administrator:in
 
 Sie möchten ein klares Bild davon, auf welchen Wegen DesKilo eine Person erreichen kann, bevor Sie Ihren Mitgliedern etwas versprechen.
 
-
 ![](assets/help/images/setup-notify-features.de.b8fa17aa9.jpg)
-
-
 
 **Bevor Sie beginnen**
 
@@ -12747,17 +11451,13 @@ Es gibt sechs Wege, und sie sind nicht gleichwertig. Das meiste geschieht innerh
 
 **Siehe auch:** [Benachrichtigungen](help:user.collaborate.notifications) · [Ereignisse & Bestätigungen](help:user.collaborate.events)
 
-
 ### Wer wird worüber informiert
 
 **Zielgruppe:** Inhaber · Administrator:in
 
 Sie möchten Ereignis für Ereignis wissen, wer davon erfährt und wie.
 
-
 ![](assets/help/images/setup-notify-events.de.b8fa17aa9.jpg)
-
-
 
 **Bevor Sie beginnen**
 
@@ -12782,17 +11482,13 @@ Push wird nur für die fünf unten mit „Push“ gekennzeichneten Zeilen gesend
 
 **Siehe auch:** [Validierungsregeln](help:user.validation.overview) · [Nachrichten](help:user.collaborate.messages)
 
-
 ### Was Sie einstellen
 
 **Zielgruppe:** Inhaber
 
 Sie entscheiden, welche dieser Kanäle in Ihrem Space existieren und wer worüber entscheiden soll.
 
-
 ![](assets/help/images/setup-notify-validation.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -12810,7 +11506,6 @@ Sie entscheiden, welche dieser Kanäle in Ihrem Space existieren und wer worübe
 - Rollen bestimmen, wer was sehen und beantworten kann; siehe [Die Rollenmatrix](help:user.roles.matrix).
 
 **Siehe auch:** [Wer darf validieren](help:user.validation.who-may) · [Erforderliche Validierungen](help:user.validation.required-count)
-
 
 ### Aufgabe des Betreibers: Push zum Laufen bringen
 
@@ -12839,17 +11534,13 @@ Push gehört nicht von selbst zur App. Betreiben Sie Ihren Space auf der gemeins
 
 **Siehe auch:** [Push-Benachrichtigungen auf diesem Gerät](help:user.privacy.push)
 
-
 ### Was Mitglieder selbst steuern
 
 **Zielgruppe:** Inhaber · Administrator:in
 
 Sie möchten Ihren Mitgliedern ehrlich sagen, was sie ausschalten können.
 
-
 ![](assets/help/images/setup-notify-push.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -12865,7 +11556,6 @@ Sie möchten Ihren Mitgliedern ehrlich sagen, was sie ausschalten können.
 - Es gibt keine Schalter pro Kategorie. Braucht ein Mitglied weniger Lärm, schaltet es Unterhaltungen stumm; braucht es keinen, schaltet es Push aus.
 
 **Siehe auch:** [Benachrichtigungen](help:user.collaborate.notifications) · [Ihre Daten, Ihre Rechte](help:user.privacy.consent)
-
 
 ### Ein Testplan: Senden Sie sich von jedem eine
 
@@ -12899,7 +11589,6 @@ Sie haben mit eigenen Augen jeden Kanal gesehen, auf den sich ein Mitglied verla
 
 **Siehe auch:** [Die Kanäle](help:setup.notify.channels) · [Eine Unterhaltung oder Gruppe beginnen](help:user.collaborate.messages-new)
 
-
 ### Überflutung vermeiden, und Stille vermeiden
 
 **Zielgruppe:** Inhaber · Administrator:in
@@ -12922,7 +11611,6 @@ Sie möchten, dass Menschen erfahren, was sie betrifft, und nicht überschüttet
 
 **Siehe auch:** [Wer darf validieren](help:user.validation.who-may) · [Erforderliche Validierungen](help:user.validation.required-count)
 
-
 ## Dokumente und Berichte
 
 **Zielgruppe:** Inhaber · Mitinhaber · Abrechnungsadministrator:in
@@ -12931,17 +11619,13 @@ Alles, was DesKilo druckt oder exportiert, kommt aus einer Engine und einem Ort 
 
 Das durchgehende Beispiel ist der Demo-Space *Atelier du Marché*.
 
-
 ### Die Dokumente, die die App erzeugt
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie möchten wissen, was es gibt, bevor Sie etwas gestalten, und wer welches Dokument erhält.
 
-
 ![](assets/help/images/setup-reports-hub.de.b8fa17aa9.jpg)
-
-
 
 Jedes Dokument ist eine eigene *Art*. Jede Art hat ihr eigenes Layout; wenn Sie die Rechnung ändern, ändert sich also nie der Kontoauszug.
 
@@ -12965,17 +11649,13 @@ Jedes Dokument ist eine eigene *Art*. Jede Art hat ihr eigenes Layout; wenn Sie 
 
 **Siehe auch:** [Berichte](help:user.money.reports) · [Die PDF-Vorlage der Rechnung](help:user.money.reports.invoice-template)
 
-
 ### Der Editor, in Worten für Inhaber
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie möchten einen Brief, der nach Ihnen aussieht, ohne eine Auszeichnungssprache zu lernen.
 
-
 ![](assets/help/images/setup-reports-professional.de.b8fa17aa9.jpg)
-
-
 
 Ein Dokument ist eine Seite aus mehreren Streifen, in der App **Bänder** genannt. Der *Kopf* trägt Ihren Briefkopf und den Empfänger. Der *Rumpf* trägt die Zeilen. Der *Fortsetzungsstreifen* beginnt auf Seite zwei, und der *Fuß* wiederholt sich auf jeder Seite mit Ihren Zahlungsbedingungen und rechtlichen Angaben. Sie bearbeiten sie unter **Entwurf** und prüfen sie in der **Vorschau**; **Markup** zeigt dieselben Bänder als Text für den Tag, an dem Sie das brauchen.
 
@@ -13002,17 +11682,13 @@ Zwei Tatsachen bewahren Sie vor Überraschungen. Der Briefstandard druckt den Em
 
 **Siehe auch:** [Der Berichtseditor](help:user.money.reports.editor) · [Fertige Vorlagen](help:user.money.reports.presets) · [Ein Layout pro Sprache](help:user.money.reports.languages)
 
-
 ### Die Reihenfolge, der Sie folgen
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie wollen Dokumente gestalten und es einmal tun, in der richtigen Reihenfolge.
 
-
 ![](assets/help/images/setup-reports-presets.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -13035,17 +11711,13 @@ Sie wollen Dokumente gestalten und es einmal tun, in der richtigen Reihenfolge.
 
 **Siehe auch:** [Ihre rechtliche Identität](help:user.money.legal.identity) · [Die PDF-Vorlage der Rechnung](help:user.money.reports.invoice-template)
 
-
 ### Was Sie Ihrem Steuerberater übergeben
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie möchten, dass Ihr Steuerberater hat, was er braucht, und weiß, was die App nicht behauptet.
 
-
 ![](assets/help/images/setup-reports-export.de.b8fa17aa9.jpg)
-
-
 
 Beginnen Sie beim [Rechnungsregister](app:/invoice-register), das jede Rechnung mit ihrem Status auflistet, und tippen Sie auf **Buchhaltungsexport**. Jedes Format sagt im Blatt, was es beansprucht.
 
@@ -13072,17 +11744,13 @@ Die Liste der Formate hängt von Ihrem Land ab. FEC und DATEV verlangen Ihre Kon
 
 **Siehe auch:** [Buchhaltungsexporte](help:user.invoicing.accounting-export) · [Das Rechnungsregister](help:user.invoicing.register) · [Umsatzsteuerkonto](help:user.money.vat.account)
 
-
 ### Geschäftsanalyse im Überblick
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie möchten sehen, wie der Space läuft, sobald er in Betrieb ist, ohne Tabellenkalkulation.
 
-
 ![](assets/help/images/setup-reports-documents.de.b8fa17aa9.jpg)
-
-
 
 Die **Geschäftsanalyse** zeigt Zahlen nach Bereichen: in Rechnung gestellt und eingenommen, Auslastung und Kapazität. Sie wählen einen Zeitraum (Monat, Quartal oder Jahr), vergleichen ihn mit einem anderen, speichern eine Ansicht und exportieren sie als PDF. Sie sehen nur die Analysen, die Ihre Rolle lesen darf.
 
@@ -13091,7 +11759,6 @@ Eingenommen sind die Zahlungen, die Rechnungen zugeordnet sind. Das ist kein Gew
 Für ein Dokument über den ganzen Space enthält der Reiter **Workspace-Dokumente** den **Arbeitsbereichsbericht**, **Raum-QR-Codes (PDF)**, **Daten exportieren (Excel)** und **Konfiguration exportieren (PDF)**. Nutzen Sie die letzten beiden als Sicherungskopie vor einer großen Änderung.
 
 **Siehe auch:** [Geschäftsanalyse](help:user.invoicing.bi) · [Exporte](help:user.workspace.export.workspace-report)
-
 
 ### Hilfe durch einen KI-Assistenten
 
@@ -13128,10 +11795,7 @@ Ein KI-Chatwerkzeug kann Ihnen bei den Worten rund um Ihre Einrichtung Stunden s
 
 Die App lässt einen Assistenten wie Claude oder ChatGPT über ein Protokoll namens MCP für ein Mitglied handeln. Sie ist standardmäßig aus und eine Funktion, die Sie einschalten (**MCP-Schnittstelle**, siehe [Ein Funktionsschalter](help:user.features.switch)). Sie ist in Schichten aufgebaut, sodass nicht eine einzelne Person alles öffnen kann.
 
-
 ![](assets/help/images/setup-reports-assistants.de.b8fa17aa9.jpg)
-
-
 
 | Schicht | Wer | Was er tut |
 |---|---|---|
@@ -13150,7 +11814,6 @@ Der Assistent eines Mitglieds arbeitet mit den eigenen Datensätzen dieses Mitgl
 - Lesen Sie die Schritte unter [Genehmigungen und Bestätigungen für Assistenten](help:user.advanced.assistants-approve).
 
 **Siehe auch:** [Assistenten: was sie sind](help:user.advanced.assistants) · [Einen Assistenten verbinden](help:user.advanced.assistants-connect)
-
 
 ### Mit einer Entwicklerin oder einem Entwickler arbeiten: die Layoutdatei und das Berichtswerkzeug
 
@@ -13173,7 +11836,6 @@ Jemand Technisches hilft Ihnen, und ein Layout muss außerhalb der App bearbeite
 
 **Siehe auch:** [Der Berichtseditor](help:user.money.reports.editor) · [Die PDF-Vorlage der Rechnung](help:user.money.reports.invoice-template)
 
-
 ## Stimmig bleiben
 
 Ein Space kann auf zwei Arten falsch sein: durch eine fehlende Einstellung und durch zwei Einstellungen, die sich widersprechen. DesKilo fängt manches von beidem ab und sagt es auf dem Bildschirm. Dieses Kapitel listet auf, was erkannt wird und wo Sie es sehen, sagt offen, was nicht erkannt wird, und gibt Ihnen eine Prüfung für die Zeit vor der Eröffnung sowie eine kurze Routine für jeden Monat.
@@ -13188,17 +11850,13 @@ In diesem Kapitel:
 
 Das durchgehende Beispiel ist das *Atelier du Marché*. Seine Inhaberin Ada führt die Prüfung einmal in einem Test-Space durch und noch einmal im echten.
 
-
 ### Die Schutzmechanismen der App
 
 **Zielgruppe:** Inhaber · Mitinhaber · Administrator:in · Abrechnungsadministrator:in
 
 Sie möchten wissen, auf welche Ihrer Fehler die App hinweist und wo sie es tut, damit Sie am richtigen Ort nachsehen.
 
-
 ![](assets/help/images/setup-consistent-features-attention.de.b8fa17aa9.jpg)
-
-
 
 | Schutz | Was er erkennt | Wo Sie es sehen |
 |---|---|---|
@@ -13225,7 +11883,6 @@ Sie möchten wissen, auf welche Ihrer Fehler die App hinweist und wo sie es tut,
 - Der Posteingang des Inhabers ([Was auf Sie wartet](help:user.collaborate.attention)) meldet nur die erforderlichen Bereiche und die zurückgehaltenen Funktionen. Die optionalen Bereiche bleiben in der Bereitschaftsliste: Lesen Sie sie selbst.
 
 **Siehe auch:** [Funktionen vermeiden, die sich widersprechen](help:setup.features.consistency) · [Ihren Space prüfen](help:setup.place.check)
-
 
 ### Die Fehler, die die Schutzmechanismen nicht erkennen
 
@@ -13254,7 +11911,6 @@ Sie möchten die ehrliche Liste dessen, was in Ihrer Verantwortung bleibt. Das s
 - Die App ist bei Rechnungen strenger, als es aussieht, und bei allem anderen lockerer. Stellen Sie im Zweifel in einem Test-Space eine Probe-Rechnung aus.
 
 **Siehe auch:** [Ein gefahrloser Probelauf](help:setup.money.dry-run)
-
 
 ### Die Prüfung vor dem Start
 
@@ -13319,7 +11975,6 @@ Sie wollen einen Beleg, kein Gefühl, bevor Sie öffnen. Einunddreißig Prüfpun
 
 **Siehe auch:** [Woche 0 bis Woche 4](help:setup.training.overview) · [Ein gefahrloser Probelauf](help:setup.money.dry-run) · [Die Reihenfolge, der Sie folgen](help:setup.reports.sequence)
 
-
 ### Die Monatsroutine
 
 **Zielgruppe:** Inhaber · Administrator:in · Abrechnungsadministrator:in
@@ -13343,17 +11998,13 @@ Sie möchten eine kurze Gewohnheit, die den Space stimmig hält, in zehn Minuten
 
 **Siehe auch:** [Die Prüfung vor dem Start](help:setup.consistent.audit)
 
-
 ### Wenn etwas falsch aussieht
 
 **Zielgruppe:** Inhaber · Mitinhaber · Administrator:in
 
 Sie möchten wissen, was Sie in welcher Reihenfolge versuchen und wen Sie fragen.
 
-
 ![](assets/help/images/setup-consistent-recovery-export.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -13388,7 +12039,6 @@ Sie möchten wissen, was Sie in welcher Reihenfolge versuchen und wen Sie fragen
 
 **Siehe auch:** [Supportdetails](help:user.advanced.support) · [Wenn etwas nicht funktioniert](help:user.advanced.troubleshooting) · [Die Daten exportieren (Excel)](help:user.workspace.export.excel)
 
-
 ### Was sich nicht rückgängig machen lässt
 
 **Zielgruppe:** Inhaber · Mitinhaber · Abrechnungsadministrator:in
@@ -13421,7 +12071,6 @@ Sie möchten eine Seite, die sagt, wo Sie langsamer werden sollten. Die vollstä
 
 **Siehe auch:** [Bevor Sie beginnen](help:setup.before.overview)
 
-
 ## In vier Wochen lernen
 
 **Zielgruppe:** Inhaber · Mitinhaber
@@ -13429,7 +12078,6 @@ Sie möchten eine Seite, die sagt, wo Sie langsamer werden sollten. Die vollstä
 Sie müssen DesKilo nicht verstehen, bevor Sie anfangen. Sie müssen es in der richtigen Reihenfolge verstehen und jeden Schritt dort üben, wo ein Fehler nichts kostet. Dieses Kapitel ist ein Vier-Wochen-Pfad mit etwa einer halben Stunde pro Tag, mit einer Woche Umschauen vorab. Jede Woche endet mit einer Checkliste: Sind alle Kästchen angekreuzt, machen Sie weiter.
 
 Die Regel des ganzen Pfads: *an der Demo lernen, in einem Test-Space aufbauen und erst dann den echten Space anfassen.*
-
 
 ### Woche 0: Die Demo erkunden
 
@@ -13477,7 +12125,6 @@ Sie möchten das fertige Produkt sehen, bevor Sie Entscheidungen treffen. Der De
 
 **Siehe auch:** [Erste Schritte](help:user.start.get-started) · [Die Wörter der App](help:user.advanced.glossary)
 
-
 ### Woche 1: Öffnen
 
 **Zielgruppe:** Inhaber
@@ -13508,17 +12155,13 @@ Sie bauen den Ort und seine Öffnungszeiten in einem Test-Space auf, sodass ein 
 
 **Siehe auch:** [Arbeitszeiten](help:user.workspace.availability.working-hours) · [Buchungsregeln](help:user.workspace.availability.policies)
 
-
 ### Woche 2: Betreiben
 
 **Zielgruppe:** Inhaber · Administrator:in
 
 Sie entscheiden, wer was darf, was jedes Mitglied zahlt und wer worüber informiert wird. Sie tun das mit einer zweiten Person, weil sich Regeln erst zeigen, wenn jemand anderes ihnen begegnet.
 
-
 ![](assets/help/images/setup-training-roles.de.b8fa17aa9.jpg)
-
-
 
 **Schritte**
 
@@ -13541,7 +12184,6 @@ Sie entscheiden, wer was darf, was jedes Mitglied zahlt und wer worüber informi
 - [ ] Sie wissen, wer worüber informiert wird.
 
 **Siehe auch:** [Validierungsregeln](help:user.validation.overview) · [Rollen und Berechtigungen](help:user.roles.matrix)
-
 
 ### Woche 3: Wachsen
 
@@ -13573,7 +12215,6 @@ Sie stellen die erste Rechnung aus, in zwei Sprachen, im Test-Space, mit Ihrem S
 
 **Siehe auch:** [Dokumente und Berichte](help:setup.reports.overview) · [Das Rechnungsregister](help:user.invoicing.register)
 
-
 ### Woche 4: Live gehen
 
 **Zielgruppe:** Inhaber · Mitinhaber
@@ -13602,7 +12243,6 @@ Sie wechseln von der Probe in den echten Space, und Sie tun es nicht allein: Fü
 - [ ] Sie Ihren ersten Monatsabschluss eingeplant haben.
 
 **Siehe auch:** [Ein Space hat zwei Seiten](help:user.advanced.environments)
-
 
 ### Zwanzig Wörter der Einrichtung
 
@@ -13635,7 +12275,6 @@ Die Entscheidungen, denen Sie begegnen werden, haben Namen. Hier steht, was jede
 
 **Siehe auch:** [Die Wörter der App](help:user.advanced.glossary)
 
-
 ### Wo Sie Hilfe bekommen
 
 **Zielgruppe:** Alle
@@ -13655,7 +12294,6 @@ Sie stecken bei einem Feld oder einer Entscheidung fest.
 - Wenden Sie sich mit der Datei aus **Supportdetails** an den Support. Sie enthält keine Identität und keine Geschäftsdaten.
 
 **Siehe auch:** [Wo es mehr Hilfe gibt](help:user.advanced.help)
-
 
 ### Der Spickzettel
 

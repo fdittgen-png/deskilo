@@ -2,7 +2,6 @@
 
 **DesKilo — your space, working together.**
 
-
 ## Independent businesses, connected people
 
 DesKilo is configurable ERP software for freelancers, grocery stores, shops, yoga and fitness studios, language schools, coworking, rentals, parking and small organizations with sites in different countries. A workspace represents a business, with optional sites and resources. Me Space connects personal activities across businesses without merging their records or permissions. Depending on configuration, businesses manage classes, bookings, purchasing, inventory, till sales and finances.
@@ -14,7 +13,6 @@ DesKilo is configurable ERP software for freelancers, grocery stores, shops, yog
 
 DesKilo is free software (AGPL-3.0). It runs on phones, tablets, desktops and the web, speaks English, French, German, Spanish and Italian, and keeps your community's data portable: use the hosted service, or run the backend yourself.
 
-
 ## Start a space of your own
 
 You do not need a building, a business plan or an IT team to begin. A few shared desks in a back room, an association's meeting room, two floors above a café: if people gather to work, DesKilo gives them a floor plan to book, rules they agree on, and a ledger that nobody has to keep in a spreadsheet.
@@ -22,7 +20,6 @@ You do not need a building, a business plan or an IT team to begin. A few shared
 In about twenty minutes you can have a space people can join: a name, a plan, opening times and someone to say yes. Money, invoices, a kiosk at the door and a look of your own come later — when you want them, in the order that suits you. Try everything first in the demo workspace, which belongs to nobody and costs nothing, then follow the [Setup Guide](help:setup.guide.how-to-read) from the first step to the first booking.
 
 > **Tip** Open the demo, switch between the owner, an administrator and a member, and book a desk. Ten minutes there will tell you more than any description.
-
 
 ## Join the project
 
@@ -35,7 +32,6 @@ DesKilo is built in the open by a small community, and there is room for you:
 - **Host.** Run your own backend for your community, or ask to use the reference deployment.
 
 [The project on GitHub](https://github.com/fdittgen-png/deskilo) · [Open the web app](https://fdittgen-png.github.io/deskilo/) · [Android closed test](https://play.google.com/apps/testing/de.deskilo.app) · [iPhone beta](https://testflight.apple.com/join/RgFX9zBe)
-
 
 ## How to use this guide
 
@@ -59,7 +55,6 @@ Every section answers one question — *"how do I…?"* — and opens with the p
 - The audience line names the narrowest group the section is for: *Member*, *Administrator*, *Owner*, *Co-owner*, *Billing administrator* or *Operator*. What you see in the app depends on your role and on the features your owner switched on.
 - Blue text is a link: to another section, or to the screen itself.
 
-
 ## Getting started
 
 DesKilo helps small businesses and independent professionals manage configured workflows: sales, stock, purchases, classes, appointments, rentals, bookings and finances. This chapter introduces your personal account and business workspaces.
@@ -79,7 +74,6 @@ In this chapter:
 - [The Get started card and the tips](help:user.start.get-started)
 - [Configure a business with the in-app setup guide](help:user.start.questionnaire)
 
-
 ### What DesKilo is and who does what
 
 **Audience:** Everyone
@@ -88,10 +82,7 @@ You want to know what the app is for and what you may do in it. A workspace repr
 
 [Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-overview) · Explore Willow Yoga. Select Sam to see a personal calendar, then Willow Yoga to see the studio’s responsibilities.
 
-
 ![](assets/help/images/user-roles-matrix.en.b8fa17aa9.jpg)
-
-
 
 Inside a space, what you may do depends on your role. Roles add up: everyone is a member, and the others come on top.
 
@@ -117,7 +108,6 @@ Inside a space, what you may do depends on your role. Roles add up: everyone is 
 
 **See also:** [The role matrix](help:user.roles.matrix) · [Join a workspace](help:user.start.join)
 
-
 ### Three paths through this guide
 
 **Audience:** Everyone
@@ -137,17 +127,13 @@ You do not need to read everything first. Pick the path that matches what you wa
 
 **See also:** [What DesKilo is and who does what](help:user.start.what-is) · [The order to switch things on](help:setup.features.order)
 
-
 ### Create an account or sign in
 
 **Audience:** Everyone
 
 You want to get in, whether this is your first time or your hundredth. One account works in every space you join on the same server.
 
-
 ![](assets/help/images/user-start-account.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -157,10 +143,7 @@ You want to get in, whether this is your first time or your hundredth. One accou
 4. If the server offers it, tap **Google** under **or continue with**.
 5. Some servers ask you to confirm your address first. The screen **Check your e-mail** says a link was sent: open it on this device. If nothing arrives, look in the spam folder or tap **Send the e-mail again**.
 
-
 ![](assets/help/images/user-start-account--create.en.b8fa17aa9.jpg)
-
-
 
 **Good to know**
 
@@ -170,7 +153,6 @@ You want to get in, whether this is your first time or your hundredth. One accou
 - **Join by invitation** on the sign-in screen keeps the errand in mind: you make your account, then paste your invitation.
 
 **See also:** [Reset a forgotten password](help:user.start.forgot-password) · [Join a workspace](help:user.start.join) · [Your data, your rights](help:user.privacy.consent)
-
 
 ### Your account, your spaces and your server
 
@@ -193,17 +175,13 @@ You want to know what follows you from one space to the next, and why the app so
 
 **See also:** [Create an account or sign in](help:user.start.account) · [Me: your day and your places](help:user.me.home) · [Your own server](help:user.backend.server)
 
-
 ### Reset a forgotten password
 
 **Audience:** Everyone
 
 You cannot remember your password. You get a one-time code by e-mail and use it to set a new one. There is no link to click, so it works even where links do not open the app.
 
-
 ![](assets/help/images/user-start-forgot-password.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -220,17 +198,13 @@ You cannot remember your password. You get a one-time code by e-mail and use it 
 
 **See also:** [Create an account or sign in](help:user.start.account)
 
-
 ### Explore the demo workspace
 
 **Audience:** Everyone
 
 You want to look around before you commit to anything. The demo is a made-up space, Atelier du Marché: the people, bookings and bills are invented, nothing you do reaches a real space, and no account is needed.
 
-
 ![](assets/help/images/user-start-demo.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -240,10 +214,7 @@ You want to look around before you commit to anything. The demo is a made-up spa
 4. Tap **Reset the demo** and confirm to put everything back as it started: what you did there is lost.
 5. Tap **Leave the demo** when you are done.
 
-
 ![](assets/help/images/user-start-demo--bar.en.b8fa17aa9.jpg)
-
-
 
 **Good to know**
 
@@ -254,17 +225,13 @@ You want to look around before you commit to anything. The demo is a made-up spa
 
 **See also:** [What DesKilo is and who does what](help:user.start.what-is) · [Create an account or sign in](help:user.start.account)
 
-
 ### Join a workspace
 
 **Audience:** Everyone
 
 You were given a workspace ID, a QR code or an invitation message, and you want in. You ask to join as a member, and an administrator lets you in.
 
-
 ![](assets/help/images/user-start-join.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -284,17 +251,13 @@ You were given a workspace ID, a QR code or an invitation message, and you want 
 
 **See also:** [The workspace ID](help:user.workspace.code) · [Me: your day and your places](help:user.me.home)
 
-
 ### Create a workspace
 
 **Audience:** Everyone
 
 You run a small business or community and want a workspace of your own. You become its owner at once. The app asks one thing per screen: the name, the place, what you do, how you work, your plan if people book places with you, and a last look before anything is made.
 
-
 ![](assets/help/images/user-start-create.en.b03cfc0ae.jpg)
-
-
 
 **Steps**
 
@@ -311,40 +274,27 @@ You run a small business or community and want a workspace of your own. You beco
 
 **See also:** [Configure a business with the in-app setup guide](help:user.start.questionnaire) · [The workspace ID](help:user.workspace.code)
 
-
 #### Name
 
 Type the **Workspace name**. **Use the suggested settings** keeps the country, the currency and the time zone the app proposes, and goes straight to **What do you do?**: only you can answer that.
-
 
 #### Where
 
 Choose the **Country**; the **Currency** and **Time zone** follow it, and you can change them. Under **What to create**, pick **One test workspace**, **One real workspace** or **A linked test and real pair**.
 
-
 ![](assets/help/images/user-start-create--where.en.b03cfc0ae.jpg)
-
-
-
 
 #### What do you do?
 
 Choose the kind that describes you best. A shop also says what type of shop it is. If you do more than one thing, open **We also do …** and tick the others: each one brings its own questions.
 
-
 ![](assets/help/images/user-start-kind.en.b03cfc0ae.jpg)
-
-
-
 
 #### How do you work?
 
 The questions are filled in with what is usual for your kind. Change what is different. The table names what each kind is asked; **You charge VAT** is asked of every kind, in a country that has VAT.
 
-
 ![](assets/help/images/user-start-work.en.b03cfc0ae.jpg)
-
-
 
 | Kind | What it is asked, beside VAT |
 |---|---|
@@ -361,26 +311,17 @@ The questions are filled in with what is usual for your kind. Change what is dif
 
 If you answer yes to **You charge VAT**, your country's usual rate becomes yours. If you answer no, you start as a small business under your country's limit, an association as outside VAT, and your invoices print the sentence of that reason. The step **Legal identity** of the [setup guide](help:user.start.questionnaire) shows you the sentence before the first invoice and lets you give another reason.
 
-
 #### Your plan
 
 You see this screen only where places are booked: in a coworking space, and in a business that says **People book a place with you**. Each plan is a picture. **Empty plan** comes first and is the one chosen; tap another plan to start from it. **See what is in it** lists what a plan brings.
 
-
 ![](assets/help/images/user-start-plan.en.b03cfc0ae.jpg)
-
-
-
 
 #### Confirm
 
 Read the name, the place, the kind, your answer about VAT, the plan, and what **Comes on** and what **Stays off**. **Change** beside the name, the place or the kind takes you back to that screen, and **Next** returns you here. Nothing is made until you tap **Create workspace**.
 
-
 ![](assets/help/images/user-start-confirm.en.b03cfc0ae.jpg)
-
-
-
 
 ### Find a workspace
 
@@ -388,10 +329,7 @@ Read the name, the place, the kind, your answer about VAT, the plan, and what **
 
 You do not have a code but you would like to find a place near you. Businesses that publish a page appear in a public directory.
 
-
 ![](assets/help/images/user-start-find.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -412,17 +350,13 @@ A place shows its picture, its location and its kind of business. Its page group
 
 **See also:** [Join a workspace](help:user.start.join)
 
-
 ### Me: your day and your places
 
 **Audience:** Everyone
 
 You want one place that shows what comes next, what waits for you and what you owe, across every business you belong to. **Me** is yours alone. It never takes the look of a business; each business keeps one colour on all its pages.
 
-
 ![](assets/help/images/user-me-home.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -431,10 +365,7 @@ You want one place that shows what comes next, what waits for you and what you o
 3. Open [My places](app:/me/spaces) to go into a business. Tap **Open**, or **Open test business** for its practice side. The screen fills with the business's colour, pattern and logo, then the business opens.
 4. To add a place, choose **Join with a code** at the top, or **Create a business** behind the three dots.
 
-
 ![](assets/help/images/user-me-home--card.en.b8fa17aa9.jpg)
-
-
 
 Me has five pages: **Today**, **Calendar**, **My places**, **Messages** and **Discover**. What concerns you as a person stands behind your picture, under **Your account**: **My data**, **Privacy and account**, and **Help and assistant**. Every page is built the same way: its name and its buttons at the top, below them one or two lines that narrow what you see, then the entries. Tap an entry to read it. On a wide screen it opens beside the page, on a phone over it.
 
@@ -447,17 +378,13 @@ Me has five pages: **Today**, **Calendar**, **My places**, **Messages** and **Di
 
 **See also:** [Keep your places in order](help:user.me.organise) · [Profiles: one account, several spaces](help:user.profile.profiles)
 
-
 ### Keep your places in order
 
 **Audience:** Everyone
 
 You belong to several businesses and want your own order. Hearts, groups, stars and the order are yours alone: no business sees them.
 
-
 ![](assets/help/images/user-me-organise.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -467,10 +394,7 @@ You belong to several businesses and want your own order. Hearts, groups, stars 
 4. Choose **My review** and give one to five stars, or **No rating** to clear them.
 5. Type in **Search my places** to find one. The sort button offers **My order**, **Recently used**, **Best rated** and **A–Z**; **All**, **Active**, **Requests and visits** and **Past** show only some of them.
 
-
 ![](assets/help/images/user-me-organise--favourite.en.b8fa17aa9.jpg)
-
-
 
 **Good to know**
 
@@ -480,7 +404,6 @@ You belong to several businesses and want your own order. Hearts, groups, stars 
 - **Leave this place** stands at the end of its menu. You stop being a member; bookings, invoices and messages stay with the business. Owners hand the business over first.
 
 **See also:** [Profiles: one account, several spaces](help:user.profile.profiles) · [Erase my data](help:user.privacy.erase)
-
 
 ### Your own calendar
 
@@ -519,7 +442,6 @@ A class you lead shows once, as **Class you teach** or **Class you organise**. I
 
 **See also:** [Keep your places in order](help:user.me.organise)
 
-
 ### Time away
 
 **Audience:** Member
@@ -538,7 +460,6 @@ A class you lead shows once, as **Class you teach** or **Class you organise**. I
 - An absence changes no class by itself. Whoever plans finds the sessions without a teacher under **What needs you** and opens the list from there.
 - Who decides is set in the approvals, under **Absence of a member**.
 
-
 ### My fees
 
 **Audience:** Member
@@ -555,17 +476,13 @@ A freelance teacher reads here what their sessions of a month earned them, as so
 - You read your own lines only: nothing of another teacher, and nothing of the business's figures.
 - If something is wrong, tell the business. A confirmed month does not change: the correction stands on the next statement.
 
-
 ### Profiles: one account, several spaces
 
 **Audience:** Everyone
 
 One account can belong to many spaces. Each space gives you a profile there: your role and your own data. The Profiles list shows them all and decides which one the app opens with.
 
-
 ![](assets/help/images/user-profile-profiles--row.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -583,17 +500,13 @@ One account can belong to many spaces. Each space gives you a profile there: you
 
 **See also:** [Me: your day and your places](help:user.me.home) · [Join a workspace](help:user.start.join)
 
-
 ### Find your way around
 
 **Audience:** Everyone
 
 You are in a space and want to reach a screen. Everything is in one menu, and a few buttons sit at the top.
 
-
 ![](assets/help/images/user-start-navigation--menu.en.bb6f8a2ed.jpg)
-
-
 
 **Steps**
 
@@ -603,10 +516,7 @@ You are in a space and want to reach a screen. Everything is in one menu, and a 
 4. At the bottom, under **This space**, **Task wizard**, **Document library**, **Privacy & data** and **Settings** are always close.
 5. Tap the avatar at the top right, or **Back to Me**, to leave the space and return to [Me](app:/me).
 
-
 ![](assets/help/images/user-start-navigation--groups.en.bb6f8a2ed.jpg)
-
-
 
 **Good to know**
 
@@ -617,18 +527,11 @@ You are in a space and want to reach a screen. Everything is in one menu, and a 
 - On a wide window, the menu stays open as a sidebar. A narrow window or enlarged text uses the ☰ menu.
 - In the apps for phones and computers, [Navigation style](help:user.profile.settings.navigation) in Settings lets you choose the classic bottom bar with the round **Reserve** button. Swipe that bar down for a full-screen view; swipe up, or long-press the **Reserve** button, to bring it back. A browser always uses the menu.
 
-
 ![](assets/help/images/user-start-navigation--header.en.bb6f8a2ed.jpg)
-
-
-
 
 ![](assets/help/images/user-start-navigation--sidebar.en.b5d6c3db6.jpg)
 
-
-
 **See also:** [Navigation style](help:user.profile.settings.navigation) · [Me: your day and your places](help:user.me.home)
-
 
 ### The workspace overview
 
@@ -669,17 +572,13 @@ You open the space and want to see first what needs you, then the figures you ma
 
 **See also:** [Find your way around](help:user.start.navigation)
 
-
 ### The Get started card and the tips
 
 **Audience:** Everyone
 
 You open a space and are not sure what to do first. The **Get started** card names one next step for you, and short tips explain each screen.
 
-
 ![](assets/help/images/user-start-get-started--card.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -695,7 +594,6 @@ You open a space and are not sure what to do first. The **Get started** card nam
 - You can show every dismissed tip again with [Restore the hints](help:user.profile.settings.restore-hints).
 
 **See also:** [Restore the hints](help:user.profile.settings.restore-hints) · [Find your way around](help:user.start.navigation)
-
 
 ### Configure a business with the in-app setup guide
 
@@ -718,7 +616,6 @@ Configure your business directly in DesKilo. The setup guide adapts to the busin
 - The online Setup Guide is documentation, not a separate configuration form.
 
 **See also:** [Create a workspace](help:user.start.create) · [Import the space (XML)](help:user.workspace.export.space-import)
-
 
 ## Reserve
 
@@ -751,17 +648,13 @@ In this chapter:
 - [Filter the Calendar](help:user.reserve.calendar-filters)
 - [Save a booking to your own calendar](help:user.reserve.calendar-file)
 
-
 ### The Reserve hub and the floor plan
 
 **Audience:** Member · Administrator · Owner
 
 You want to see which places are free. The Reserve hub opens on the floor plan of one level of your space, drawn for the day and the time you are looking at.
 
-
 ![](assets/help/images/user-reserve-hub.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -788,17 +681,13 @@ You want to see which places are free. The Reserve hub opens on the floor plan o
 
 **See also:** [Choose the day and the time](help:user.reserve.when) · [The booking sheet](help:user.reservations.booking-sheet)
 
-
 ### Find your way around the plan
 
 **Audience:** Member · Administrator · Owner
 
 You want to reach the level, the room or the desk you have in mind. The plan can be moved, zoomed and switched from one level to another.
 
-
 ![](assets/help/images/user-reserve-plan-levels.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -814,17 +703,13 @@ You want to reach the level, the room or the desk you have in mind. The plan can
 
 **See also:** [See the places as a list](help:user.reserve.list) · [Day view](help:user.reserve.day-view)
 
-
 ### See the places as a list
 
 **Audience:** Member · Administrator · Owner
 
 You prefer rows to a drawing, or the plan is hard to read on a small screen. The list shows the same places, level by level and desk by desk.
 
-
 ![](assets/help/images/user-reserve-list.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -840,17 +725,13 @@ You prefer rows to a drawing, or the plan is hard to read on a small screen. The
 
 **See also:** [Choose the day and the time](help:user.reserve.when) · [The booking sheet](help:user.reservations.booking-sheet)
 
-
 ### Choose the day and the time
 
 **Audience:** Member · Administrator · Owner
 
 You want to book for another day, or for a time that is not now. The two rows of controls at the top of the hub say what you look at and when.
 
-
 ![](assets/help/images/user-reserve-when.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -868,17 +749,13 @@ You want to book for another day, or for a time that is not now. The two rows of
 
 **See also:** [The Reserve hub and the floor plan](help:user.reserve.hub) · [Book a place](help:user.reserve.book)
 
-
 ### Day view
 
 **Audience:** Member · Administrator · Owner
 
 You want to see who is where during the day, not only at one moment. The **Day** view lays out every place as a row along the hours.
 
-
 ![](assets/help/images/user-reserve-day-view.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -894,17 +771,13 @@ You want to see who is where during the day, not only at one moment. The **Day**
 
 **See also:** [Week view](help:user.reserve.week-view) · [Change or cancel a booking](help:user.reserve.change)
 
-
 ### Week view
 
 **Audience:** Member · Administrator · Owner
 
 You want to find a free morning or afternoon in the coming days. The **Week** view shows places down the side and the days of the week across.
 
-
 ![](assets/help/images/user-reserve-week-view.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -920,17 +793,13 @@ You want to find a free morning or afternoon in the coming days. The **Week** vi
 
 **See also:** [Day view](help:user.reserve.day-view) · [Month view](help:user.reserve.month-view)
 
-
 ### Month view
 
 **Audience:** Member · Administrator · Owner
 
 You want to know which days have room. The **Month** view counts the free places for every day.
 
-
 ![](assets/help/images/user-reserve-month-view.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -944,7 +813,6 @@ You want to know which days have room. The **Month** view counts the free places
 - Today is ringed.
 
 **See also:** [Closure days and public holidays](help:user.reserve.closed-days) · [Day view](help:user.reserve.day-view)
-
 
 ### Book a place
 
@@ -971,17 +839,13 @@ You want a place for a given day and time. From the plan it takes a few taps: th
 
 **See also:** [The booking sheet](help:user.reservations.booking-sheet) · [The rules you meet when you book](help:user.reserve.policies)
 
-
 ### The booking sheet
 
 **Audience:** Member · Administrator · Owner
 
 You tapped a free place and the sheet opens. It shows what you are about to book and lets you adjust it before you confirm. The sheet only proposes: the space's rules are checked when you confirm.
 
-
 ![](assets/help/images/user-reservations-booking-sheet.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1002,17 +866,13 @@ You tapped a free place and the sheet opens. It shows what you are about to book
 
 **See also:** [Check in now when you are already there](help:user.reserve.walk-up) · [Repeat a booking](help:user.reserve.series) · [Book for someone else](help:user.reserve.for-someone)
 
-
 ### Check in now when you are already there
 
 **Audience:** Member · Administrator · Owner
 
 You are standing at a free place and want to take it right now. On today's plan the booking sheet offers two actions side by side.
 
-
 ![](assets/help/images/user-reserve-walk-up.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1029,17 +889,13 @@ You are standing at a free place and want to take it right now. On today's plan 
 
 **See also:** [Check in and check out](help:user.reserve.check-in) · [The rules you meet when you book](help:user.reserve.policies)
 
-
 ### Book a whole desk, room or level
 
 **Audience:** Member · Administrator · Owner
 
 You need the whole table, the whole room or the whole floor, for a meeting or a day. Spaces that are set up for it can be booked as one.
 
-
 ![](assets/help/images/user-reserve-whole-space.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1056,17 +912,13 @@ You need the whole table, the whole room or the whole floor, for a meeting or a 
 
 **See also:** [When a booking is awaiting confirmation](help:user.reserve.awaiting) · [Scan a space code](help:user.reserve.scan)
 
-
 ### Book for someone else
 
 **Audience:** Administrator · Owner
 
 You want to book a place on a member's behalf. Administrators can pick the member in the booking sheet.
 
-
 ![](assets/help/images/user-reserve-for-someone.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1084,17 +936,13 @@ You want to book a place on a member's behalf. Administrators can pick the membe
 
 **See also:** [When a booking is awaiting confirmation](help:user.reserve.awaiting) · [Decisions waiting for you on the Calendar](help:user.reserve.calendar-decisions)
 
-
 ### Repeat a booking
 
 **Audience:** Member · Administrator · Owner
 
 You sit at the same place every Tuesday, or every weekday for a month. A repeating booking creates all the dates at once.
 
-
 ![](assets/help/images/user-reserve-series.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1112,7 +960,6 @@ You sit at the same place every Tuesday, or every weekday for a month. A repeati
 - Repeating is not offered when you book for someone else.
 
 **See also:** [Change or cancel a booking](help:user.reserve.change) · [The booking sheet](help:user.reservations.booking-sheet)
-
 
 ### The rules you meet when you book
 
@@ -1143,17 +990,13 @@ You tried to book and the app said no, or you wonder what is allowed. Your owner
 
 **See also:** [Booking policies](help:user.workspace.availability.policies) · [Simultaneous reservations](help:user.members.simultaneous) · [Reservation limit](help:user.members.reservation-limit)
 
-
 ### Closure days and public holidays
 
 **Audience:** Member · Administrator · Owner
 
 You want to know why a day cannot be booked. Your space is closed on some weekdays and on the closure days the owner has added, such as public holidays.
 
-
 ![](assets/help/images/user-reserve-closed-days.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1169,17 +1012,13 @@ You want to know why a day cannot be booked. Your space is closed on some weekda
 
 **See also:** [Month view](help:user.reserve.month-view) · [Closure days](help:user.workspace.availability.closure-days) · [Open weekdays](help:user.workspace.availability.open-weekdays)
 
-
 ### Check in and check out
 
 **Audience:** Member · Administrator · Owner
 
 You arrive at your place, and later you leave. Checking in says you are there; checking out frees what you no longer need.
 
-
 ![](assets/help/images/user-reserve-check-in.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1198,17 +1037,13 @@ You arrive at your place, and later you leave. Checking in says you are there; c
 
 **See also:** [Scan a space code](help:user.reserve.scan) · [Change or cancel a booking](help:user.reserve.change)
 
-
 ### Scan a space code
 
 **Audience:** Member · Administrator · Owner
 
 You stand in front of a desk, a room or a seat that carries a QR card, or a chair with an NFC tag. Scanning shows what you may do there, without searching the plan.
 
-
 ![](assets/help/images/user-reserve-scan.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1226,17 +1061,13 @@ You stand in front of a desk, a room or a seat that carries a QR card, or a chai
 
 **See also:** [Book a whole desk, room or level](help:user.reserve.whole-space) · [Check in and check out](help:user.reserve.check-in)
 
-
 ### Change or cancel a booking
 
 **Audience:** Member · Administrator · Owner
 
 Your plans changed. You can move a booking, shorten it, extend it or cancel it, as far as it has not been used.
 
-
 ![](assets/help/images/user-reserve-change.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1257,7 +1088,6 @@ Your plans changed. You can move a booking, shorten it, extend it or cancel it, 
 - **Show on plan** jumps to the place on the plan.
 
 **See also:** [Check in and check out](help:user.reserve.check-in) · [Save a booking to your own calendar](help:user.reserve.calendar-file) · [Repeat a booking](help:user.reserve.series)
-
 
 ### When a booking is awaiting confirmation
 
@@ -1284,17 +1114,13 @@ What waits for a confirmation:
 
 **See also:** [Book for someone else](help:user.reserve.for-someone) · [Decisions waiting for you on the Calendar](help:user.reserve.calendar-decisions)
 
-
 ### The Calendar tab
 
 **Audience:** Member · Administrator · Owner
 
 You want everything dated in one place: your bookings, classes, alerts, messages, payments due. The Calendar shows each on its day and hour, and every entry opens its source.
 
-
 ![](assets/help/images/user-reserve-calendar.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -1312,17 +1138,13 @@ You want everything dated in one place: your bookings, classes, alerts, messages
 
 **See also:** [Day, week, month and list in the Calendar](help:user.reserve.calendar-views) · [Move or lengthen a booking in the Calendar](help:user.reserve.calendar-move) · [Save a booking to your own calendar](help:user.reserve.calendar-file)
 
-
 ### Day, week, month and list in the Calendar
 
 **Audience:** Member · Administrator · Owner
 
 You want to see a day, a week or a month at a glance, or read it as a list.
 
-
 ![](assets/help/images/user-reserve-calendar-views.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -1339,7 +1161,6 @@ You want to see a day, a week or a month at a glance, or read it as a list.
 - Hold Ctrl and turn the mouse wheel to make the hours taller or shorter.
 
 **See also:** [The Calendar tab](help:user.reserve.calendar) · [Closure days and public holidays](help:user.reserve.closed-days)
-
 
 ### Move or lengthen a booking in the Calendar
 
@@ -1364,17 +1185,13 @@ Your plans changed. Take the booking in the Calendar and put it where it should 
 
 **See also:** [Change or cancel a booking](help:user.reserve.change) · [Day, week, month and list in the Calendar](help:user.reserve.calendar-views)
 
-
 ### Decisions waiting for you on the Calendar
 
 **Audience:** Member · Administrator · Owner
 
 You were asked to confirm something. The number on **Alerts** in the Calendar says how many decisions wait for you.
 
-
 ![](assets/help/images/user-reserve-calendar-decisions.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -1389,17 +1206,13 @@ You were asked to confirm something. The number on **Alerts** in the Calendar sa
 
 **See also:** [When a booking is awaiting confirmation](help:user.reserve.awaiting) · [Validation rules](help:user.validation.overview)
 
-
 ### Filter the Calendar
 
 **Audience:** Member · Administrator · Owner
 
 You only look for bookings, or for one room. **Filters** shows what you need and leaves out the rest.
 
-
 ![](assets/help/images/user-reserve-calendar-filters.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -1415,17 +1228,13 @@ You only look for bookings, or for one room. **Filters** shows what you need and
 
 **See also:** [The Calendar tab](help:user.reserve.calendar) · [Day, week, month and list in the Calendar](help:user.reserve.calendar-views)
 
-
 ### Save a booking to your own calendar
 
 **Audience:** Member · Administrator · Owner
 
 You want a booking, or everything on the screen, in the calendar of your phone or computer. The app writes a standard calendar file that Google, Outlook, Apple and others import.
 
-
 ![](assets/help/images/user-reserve-calendar-file.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -1442,7 +1251,6 @@ You want a booking, or everything on the screen, in the calendar of your phone o
 
 **See also:** [Change or cancel a booking](help:user.reserve.change) · [The Calendar tab](help:user.reserve.calendar)
 
-
 ## Collaborate: members, requests, messages and the wider network
 
 In this chapter:
@@ -1454,17 +1262,13 @@ In this chapter:
 - [Notifications](help:user.collaborate.notifications)
 - [Discover](help:user.collaborate.discover), [your public profile](help:user.collaborate.public-profile) and [your visits as a guest](help:user.collaborate.guest-visits)
 
-
 ### The Members directory
 
 **Audience:** Member · Administrator · Owner
 
 You want to see who is in your workspace, who is here today and who is about to be.
 
-
 ![](assets/help/images/user-collaborate-directory.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1482,17 +1286,13 @@ You want to see who is in your workspace, who is here today and who is about to 
 
 **See also:** [A member's page](help:user.collaborate.member-page) · [Writing to a member](help:user.collaborate.contact)
 
-
 ### A member's page
 
 **Audience:** Member · Administrator · Owner
 
 You want to know whether a colleague is in, when they come next, and how to reach them.
 
-
 ![](assets/help/images/user-collaborate-member-page.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1509,17 +1309,13 @@ You want to know whether a colleague is in, when they come next, and how to reac
 
 **See also:** [Writing to a member](help:user.collaborate.contact) · [The member's actions](help:user.members.actions)
 
-
 ### Writing to a member
 
 **Audience:** Member · Administrator · Owner
 
 You want to ask a colleague something without leaving the workspace.
 
-
 ![](assets/help/images/user-collaborate-contact.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1535,17 +1331,13 @@ You want to ask a colleague something without leaving the workspace.
 
 **See also:** [Messages](help:user.collaborate.messages)
 
-
 ### Events & confirmations
 
 **Audience:** Member · Administrator · Owner
 
 You want to see what happened in the workspace, and what is waiting for an answer.
 
-
 ![](assets/help/images/user-collaborate-events.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1564,17 +1356,13 @@ You want to see what happened in the workspace, and what is waiting for an answe
 
 **See also:** [Accept or decline a request](help:user.collaborate.accept) · [Validation rules](help:user.validation.overview)
 
-
 ### Accept or decline a request
 
 **Audience:** Member · Administrator · Owner
 
 Somebody asked you to confirm something, and you want to answer.
 
-
 ![](assets/help/images/user-collaborate-accept.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1594,7 +1382,6 @@ Somebody asked you to confirm something, and you want to answer.
 - A row can show progress such as "1/2 validations" when the rule asks for several.
 
 **See also:** [Events & confirmations](help:user.collaborate.events) · [Required validations](help:user.validation.required-count)
-
 
 ### What needs you
 
@@ -1619,17 +1406,13 @@ You want one place that answers: does anything need me today?
 
 **See also:** [Events & confirmations](help:user.collaborate.events)
 
-
 ### Validation rules, domain by domain
 
 **Audience:** Owner
 
 You decide, for each kind of act, whether a person must confirm it first, and who.
 
-
 ![](assets/help/images/user-validation-overview.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1648,17 +1431,13 @@ You decide, for each kind of act, whether a person must confirm it first, and wh
 
 **See also:** [Required validations](help:user.validation.required-count) · [The role matrix](help:user.roles.matrix)
 
-
 ### Required validations
 
 **Audience:** Owner
 
 You choose how many people must confirm before the act goes through.
 
-
 ![](assets/help/images/user-validation-required-count.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1673,17 +1452,13 @@ You choose how many people must confirm before the act goes through.
 
 **See also:** [Who may validate](help:user.validation.who-may)
 
-
 ### Who may validate
 
 **Audience:** Owner
 
 You choose which people are allowed to give the confirmation.
 
-
 ![](assets/help/images/user-validation-who-may.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1701,17 +1476,13 @@ You choose which people are allowed to give the confirmation.
 
 **See also:** [An owner is required](help:user.validation.owner-required)
 
-
 ### An owner is required
 
 **Audience:** Owner
 
 For some acts an administrator's approval alone is not enough.
 
-
 ![](assets/help/images/user-validation-owner-required.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1725,17 +1496,13 @@ For some acts an administrator's approval alone is not enough.
 
 **See also:** [Required validations](help:user.validation.required-count) · [An owner may confirm their own request](help:user.validation.owner-self)
 
-
 ### An owner may confirm their own request
 
 **Audience:** Owner
 
 Others could decide, and you as the owner still want to settle your own requests. Alone in your space you need no switch: the request offers **Decide it yourself**.
 
-
 ![](assets/help/images/user-validation-owner-self.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1751,17 +1518,13 @@ Others could decide, and you as the owner still want to settle your own requests
 
 **See also:** [Auto-validate an owner's own request](help:user.validation.auto-validate-owner)
 
-
 ### One after another
 
 **Audience:** Owner
 
 You want the confirmations collected in order, so the second person sees the first one's decision.
 
-
 ![](assets/help/images/user-validation-sequential.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1777,17 +1540,13 @@ You want the confirmations collected in order, so the second person sees the fir
 
 **See also:** [Required validations](help:user.validation.required-count)
 
-
 ### Auto-validate an owner's own request
 
 **Audience:** Owner
 
 You do not want a ping about a question that is already closed.
 
-
 ![](assets/help/images/user-validation-auto-validate-owner.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1802,17 +1561,13 @@ You do not want a ping about a question that is already closed.
 
 **See also:** [Auto-validate an administrator's own request](help:user.validation.auto-validate-admin)
 
-
 ### Auto-validate an administrator's own request
 
 **Audience:** Owner
 
 You want administrators to delete their own bookings without waiting.
 
-
 ![](assets/help/images/user-validation-auto-validate-admin.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1827,17 +1582,13 @@ You want administrators to delete their own bookings without waiting.
 
 **See also:** [Auto-validate an owner's own request](help:user.validation.auto-validate-owner)
 
-
 ### Messages
 
 **Audience:** Everyone
 
 You want all your conversations in one list, whichever business or server they belong to.
 
-
 ![](assets/help/images/user-collaborate-messages.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1857,17 +1608,13 @@ You want all your conversations in one list, whichever business or server they b
 
 **See also:** [Writing to a member](help:user.collaborate.contact) · [Start a conversation or a group](help:user.collaborate.messages-new)
 
-
 ### Start a conversation or a group
 
 **Audience:** Everyone
 
 You want to write to someone new, or to several people at once.
 
-
 ![](assets/help/images/user-collaborate-messages-new.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1876,10 +1623,7 @@ You want to write to someone new, or to several people at once.
 3. Tap the person; the conversation opens.
 4. For a group, choose **New group** behind the three dots at the top, give it a **Group name**, **Add people** and tap **Create group**.
 
-
 ![](assets/help/images/user-collaborate-messages-group.en.b8fa17aa9.jpg)
-
-
 
 **Good to know**
 
@@ -1890,7 +1634,6 @@ You want to write to someone new, or to several people at once.
 - Whoever manages the members also reads how many people of the space have no account: they get no messages. **Invite them** lists them, **Write an e-mail** opens your own mail program with their addresses as blind copies.
 
 **See also:** [Message requests](help:user.collaborate.message-requests)
-
 
 ### Message requests
 
@@ -1911,17 +1654,13 @@ Someone you did not choose to hear from wrote to you, and you decide what happen
 
 **See also:** [Block someone](help:user.collaborate.block) · [Who can see my data](help:user.privacy.visibility)
 
-
 ### Block someone
 
 **Audience:** Everyone
 
 You want a person to stop seeing you and writing to you.
 
-
 ![](assets/help/images/user-collaborate-me-privacy--blocked.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1936,17 +1675,13 @@ You want a person to stop seeing you and writing to you.
 
 **See also:** [Message requests](help:user.collaborate.message-requests)
 
-
 ### Notifications
 
 **Audience:** Everyone
 
 You want to know what alerts you, and to switch alerts off on this device if you prefer.
 
-
 ![](assets/help/images/user-collaborate-notifications.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1963,17 +1698,13 @@ You want to know what alerts you, and to switch alerts off on this device if you
 
 **See also:** [Events & confirmations](help:user.collaborate.events) · [Your data, your rights](help:user.privacy.consent)
 
-
 ### Discover
 
 **Audience:** Everyone
 
 You want to find businesses that publish themselves, and write to their hosts.
 
-
 ![](assets/help/images/user-collaborate-discover.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -1991,7 +1722,6 @@ You want to find businesses that publish themselves, and write to their hosts.
 - Owners publish their page from their settings.
 
 **See also:** [Find a workspace](help:user.start.find) · [Start a conversation or a group](help:user.collaborate.messages-new)
-
 
 ### Search for availability
 
@@ -2014,17 +1744,13 @@ You want to know which of the businesses Discover lists has a desk, a meeting ro
 - When a business does not answer, the page says the search is incomplete. That is never the same as no room.
 - The installation decides whether this search is offered.
 
-
 ### Your public profile
 
 **Audience:** Everyone
 
 You want people outside your spaces to be able to read a few words about you.
 
-
 ![](assets/help/images/user-collaborate-me-privacy--public-profile.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2040,7 +1766,6 @@ You want people outside your spaces to be able to read a few words about you.
 - **How others see me** previews what each audience sees.
 
 **See also:** [Who can see my data](help:user.privacy.visibility)
-
 
 ### Your visits as a guest
 
@@ -2061,7 +1786,6 @@ You asked to visit a space without becoming a member, and want to follow it.
 
 **See also:** [Discover](help:user.collaborate.discover)
 
-
 ## Settings & profile, and your data
 
 Everything personal about DesKilo lives in two places: **Me**, which is yours in every workspace, and **Settings**, which is where a single workspace keeps what is specific to your membership there. What is yours stands on one page of Me, [Privacy and account](app:/me/account), behind your picture. This chapter walks through both, then your privacy rights and the option to run your own server.
@@ -2074,17 +1798,13 @@ In this chapter:
 - Privacy & your data: [who can see my data](help:user.privacy.visibility), [who sees me](help:user.privacy.audiences), [public profile](help:user.privacy.public-profile), [export](help:user.privacy.export), [erase](help:user.privacy.erase), [rights requests](help:user.privacy.requests), [push](help:user.privacy.push), [error reports](help:user.privacy.error-reports), [your rights](help:user.privacy.consent)
 - [Your own server](help:user.backend.server)
 
-
 ### How Settings is organised
 
 **Audience:** Everyone
 
 You want to know where a setting lives before you hunt for it.
 
-
 ![](assets/help/images/user-settings-overview.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2102,17 +1822,13 @@ You want to know where a setting lives before you hunt for it.
 
 **See also:** [The workspace-only switch](help:user.settings.scope) · [Your own server](help:user.backend.server)
 
-
 ### Choose a setting only for this workspace
 
 **Audience:** Everyone
 
 You want English in one workspace and French in the others, or a dark theme in just one of them.
 
-
 ![](assets/help/images/user-settings-scope.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2129,21 +1845,15 @@ You want English in one workspace and French in the others, or a dark theme in j
 
 **See also:** [App language](help:user.profile.settings.language) · [Theme](help:user.profile.settings.theme) · [Numbers and dates](help:user.profile.settings.regional-formats)
 
-
 ### Your account and photo
 
 **Audience:** Everyone
 
 You want people to recognise you in the directory, on the plan and in messages.
 
-
 ![](assets/help/images/user-profile-settings-photo.en.b8fa17aa9.jpg)
 
-
-
 ![](assets/help/images/user-profile-settings-photo-sheet.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2159,17 +1869,13 @@ You want people to recognise you in the directory, on the plan and in messages.
 
 **See also:** [Profiles](help:user.profile.profiles) · [Who sees me](help:user.privacy.audiences)
 
-
 ### Personal information
 
 **Audience:** Everyone
 
 You want your invoices and letters to carry your name and details correctly.
 
-
 ![](assets/help/images/user-profile-settings-personal-info.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2186,17 +1892,13 @@ You want your invoices and letters to carry your name and details correctly.
 
 **See also:** [Your address](help:user.profile.settings.address) · [Your VAT number](help:user.profile.settings.vat-id)
 
-
 ### Your address
 
 **Audience:** Everyone
 
 You want invoices sent to the right place.
 
-
 ![](assets/help/images/user-profile-settings-address.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2211,17 +1913,13 @@ You want invoices sent to the right place.
 
 **See also:** [Personal information](help:user.profile.settings.personal-info)
 
-
 ### Your VAT number
 
 **Audience:** Everyone
 
 You are invoiced as a business and want the invoice to show your VAT number.
 
-
 ![](assets/help/images/user-profile-settings-vat-id.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2236,17 +1934,13 @@ You are invoiced as a business and want the invoice to show your VAT number.
 
 **See also:** [Personal information](help:user.profile.settings.personal-info)
 
-
 ### Your payment terms
 
 **Audience:** Member
 
 You want to know on what terms you are invoiced.
 
-
 ![](assets/help/images/user-profile-settings-payment-terms.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2261,17 +1955,13 @@ You want to know on what terms you are invoiced.
 
 **See also:** [Your VAT number](help:user.profile.settings.vat-id)
 
-
 ### Your WhatsApp number
 
 **Audience:** Everyone
 
 You want colleagues to reach you on WhatsApp, or to stop sharing the number.
 
-
 ![](assets/help/images/user-profile-settings-whatsapp.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2287,17 +1977,13 @@ You want colleagues to reach you on WhatsApp, or to stop sharing the number.
 
 **See also:** [Who sees me](help:user.privacy.audiences)
 
-
 ### Your status line
 
 **Audience:** Member
 
 You want a short line beside your name, such as "In a call · back at 14:00".
 
-
 ![](assets/help/images/user-profile-settings-status.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2312,7 +1998,6 @@ You want a short line beside your name, such as "In a call · back at 14:00".
 - It says **No status** until you write one.
 
 **See also:** [Who sees me](help:user.privacy.audiences)
-
 
 ### Default booking period
 
@@ -2332,17 +2017,13 @@ You usually book the same half-day and want it already chosen.
 
 **See also:** [The booking sheet](help:user.reservations.booking-sheet)
 
-
 ### Your badge
 
 **Audience:** Member
 
 You want a badge or a card to identify you at the door or the kiosk.
 
-
 ![](assets/help/images/user-profile-settings-badge.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2359,17 +2040,13 @@ You want a badge or a card to identify you at the door or the kiosk.
 
 **See also:** [Your badge PIN](help:user.profile.settings.badge-pin)
 
-
 ### Your badge PIN
 
 **Audience:** Member
 
 You want to sign in by scanning your badge instead of typing your e-mail.
 
-
 ![](assets/help/images/user-profile-settings-badge-pin.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2386,17 +2063,13 @@ You want to sign in by scanning your badge instead of typing your e-mail.
 
 **See also:** [Your badge](help:user.profile.settings.badge)
 
-
 ### App language
 
 **Audience:** Everyone
 
 You want the app in your own language.
 
-
 ![](assets/help/images/user-profile-settings-language.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2410,17 +2083,13 @@ You want the app in your own language.
 
 **See also:** [Numbers and dates](help:user.profile.settings.regional-formats)
 
-
 ### Theme
 
 **Audience:** Everyone
 
 You want the app lighter or darker.
 
-
 ![](assets/help/images/user-profile-settings-theme.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2433,7 +2102,6 @@ You want the app lighter or darker.
 - Like the language, it can be set for one workspace only.
 
 **See also:** [App language](help:user.profile.settings.language)
-
 
 ### Navigation style
 
@@ -2453,17 +2121,13 @@ You prefer the bottom bar, or the menu you know from the web.
 
 **See also:** [How Settings is organised](help:user.settings.organisation)
 
-
 ### Numbers and dates
 
 **Audience:** Everyone
 
 You want amounts and dates written the way you read them, whatever the app language.
 
-
 ![](assets/help/images/user-profile-settings-regional-formats.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2479,17 +2143,13 @@ You want amounts and dates written the way you read them, whatever the app langu
 
 **See also:** [Clock](help:user.profile.settings.clock)
 
-
 ### Clock
 
 **Audience:** Everyone
 
 You prefer 24-hour or 12-hour times.
 
-
 ![](assets/help/images/user-profile-settings-clock.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2504,17 +2164,13 @@ You prefer 24-hour or 12-hour times.
 
 **See also:** [Show times in my time zone](help:user.profile.settings.device-zone)
 
-
 ### Show times in my time zone
 
 **Audience:** Everyone
 
 You are travelling and want times as your own clock shows them.
 
-
 ![](assets/help/images/user-profile-settings-device-zone.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2529,17 +2185,13 @@ You are travelling and want times as your own clock shows them.
 
 **See also:** [Clock](help:user.profile.settings.clock)
 
-
 ### Restore the hints
 
 **Audience:** Everyone
 
 You dismissed the help hints and now want them back.
 
-
 ![](assets/help/images/user-profile-settings-restore-hints.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2554,17 +2206,13 @@ You dismissed the help hints and now want them back.
 
 **See also:** [How Settings is organised](help:user.settings.organisation)
 
-
 ### Front camera for scanning
 
 **Audience:** Everyone
 
 You scan badges with a wall-mounted tablet whose back camera faces the wall.
 
-
 ![](assets/help/images/user-profile-settings-front-camera.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2577,17 +2225,13 @@ You scan badges with a wall-mounted tablet whose back camera faces the wall.
 
 **See also:** [Your badge](help:user.profile.settings.badge)
 
-
 ### Linked accounts
 
 **Audience:** Everyone
 
 You want to sign in with another identity, such as a Google account, as well as your e-mail.
 
-
 ![](assets/help/images/user-profile-settings-linked-accounts.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2601,21 +2245,15 @@ You want to sign in with another identity, such as a Google account, as well as 
 
 **See also:** [Profiles](help:user.profile.profiles)
 
-
 ### Privacy: who can see my data
 
 **Audience:** Everyone
 
 You want to know who can read what about you, and who actually looked.
 
-
 ![](assets/help/images/user-privacy-overview.en.b8fa17aa9.jpg)
 
-
-
 ![](assets/help/images/user-privacy-visibility.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2630,17 +2268,13 @@ You want to know who can read what about you, and who actually looked.
 
 **See also:** [Who sees me](help:user.privacy.audiences) · [Your data, your rights](help:user.privacy.consent)
 
-
 ### Choose who sees me
 
 **Audience:** Everyone
 
 You want to decide, one item at a time, who sees your name, bio, contact details and presence.
 
-
 ![](assets/help/images/user-privacy-audiences--card.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2657,7 +2291,6 @@ You want to decide, one item at a time, who sees your name, bio, contact details
 - **Anyone signed in** is offered only for some items, such as **Name and photo** and **Profession and bio**. **WhatsApp and e-mail** and **At the place today** never go wider than your own places.
 
 **See also:** [Public profile](help:user.privacy.public-profile) · [Who can see my data](help:user.privacy.visibility)
-
 
 ### See which businesses know me
 
@@ -2688,17 +2321,13 @@ You want to know which businesses know you, in what capacity and since when, and
 
 **See also:** [Choose who sees me](help:user.privacy.audiences)
 
-
 ### Publish a public profile
 
 **Audience:** Everyone
 
 You want a page with your name and a few words that people can read without an account.
 
-
 ![](assets/help/images/user-privacy-public-profile.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2713,17 +2342,13 @@ You want a page with your name and a few words that people can read without an a
 
 **See also:** [Choose who sees me](help:user.privacy.audiences)
 
-
 ### Export my data
 
 **Audience:** Everyone
 
 You want a copy of everything DesKilo holds about you.
 
-
 ![](assets/help/images/user-privacy-export.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2738,17 +2363,13 @@ You want a copy of everything DesKilo holds about you.
 
 **See also:** [Rights requests](help:user.privacy.requests)
 
-
 ### Erase my data
 
 **Audience:** Everyone
 
 You want to leave a workspace and have your data erased.
 
-
 ![](assets/help/images/user-privacy-erase.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2764,17 +2385,13 @@ You want to leave a workspace and have your data erased.
 
 **See also:** [Export my data](help:user.privacy.export)
 
-
 ### Rights requests
 
 **Audience:** Everyone
 
 You want to ask the workspace for a copy, a correction, a restriction or erasure, and keep a record.
 
-
 ![](assets/help/images/user-privacy-requests.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2789,17 +2406,13 @@ You want to ask the workspace for a copy, a correction, a restriction or erasure
 
 **See also:** [Export my data](help:user.privacy.export) · [Erase my data](help:user.privacy.erase)
 
-
 ### Push notifications on this device
 
 **Audience:** Everyone
 
 You want to stop notifications from being sent to this device, or turn them back on.
 
-
 ![](assets/help/images/user-privacy-push.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2812,7 +2425,6 @@ You want to stop notifications from being sent to this device, or turn them back
 - On, this device's address and each notification go to the push service.
 
 **See also:** [Your data, your rights](help:user.privacy.consent)
-
 
 ### Send error reports
 
@@ -2837,17 +2449,13 @@ You want to know what the app sends when something goes wrong, or to stop it.
 
 **See also:** [Your data, your rights](help:user.privacy.consent)
 
-
 ### Your data, your rights
 
 **Audience:** Everyone
 
 You want to reread what you accepted about your data.
 
-
 ![](assets/help/images/user-privacy-consent.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2862,17 +2470,13 @@ You want to reread what you accepted about your data.
 
 **See also:** [Who can see my data](help:user.privacy.visibility)
 
-
 ### Your own server
 
 **Audience:** Everyone
 
 By default the app uses DesKilo's service. Your community may run its own server, and you want to connect to it.
 
-
 ![](assets/help/images/user-backend-server.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2889,17 +2493,13 @@ By default the app uses DesKilo's service. Your community may run its own server
 
 **See also:** [How to run your own](help:user.backend.how)
 
-
 ### How to run your own
 
 **Audience:** Everyone
 
 You run a community and want to host DesKilo yourself.
 
-
 ![](assets/help/images/user-backend-how.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2914,7 +2514,6 @@ You run a community and want to host DesKilo yourself.
 - The operator side, environments and deployment, is in the advanced chapter.
 
 **See also:** [Your own server](help:user.backend.server)
-
 
 ## Money
 
@@ -2931,17 +2530,13 @@ In this chapter:
 - [How amounts are shown](help:user.money.amounts) and [your finances across spaces](help:user.money.finances)
 - For billing administrators: [Invoicing at a glance](help:user.money.invoicing)
 
-
 ### Read your statement
 
 **Audience:** Member
 
 You want to know where the month stands: what you used, what it costs and what is left to settle.
 
-
 ![](assets/help/images/user-money-statement--top.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2961,17 +2556,13 @@ You want to know where the month stands: what you used, what it costs and what i
 
 **See also:** [Pay what you owe](help:user.money.payments) · [What each booking cost](help:user.money.usage)
 
-
 ### When a month has been invoiced
 
 **Audience:** Member
 
 You want to know which figure to trust once the workspace has sent you an invoice for a month.
 
-
 ![](assets/help/images/user-money-statement-invoiced--card.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -2986,17 +2577,13 @@ You want to know which figure to trust once the workspace has sent you an invoic
 
 **See also:** [Your invoices](help:user.money.invoices)
 
-
 ### Pay what you owe
 
 **Audience:** Member
 
 You want to settle your balance and know how the workspace expects the money.
 
-
 ![](assets/help/images/user-money-payments.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -3014,17 +2601,13 @@ You want to settle your balance and know how the workspace expects the money.
 
 **See also:** [Record a payment](help:user.money.payments.record) · [Submit an expense](help:user.money.expense)
 
-
 ### Record a payment
 
 **Audience:** Member
 
 You paid by transfer, cash or another way and you want the workspace to know.
 
-
 ![](assets/help/images/user-money-payments-record.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -3043,17 +2626,13 @@ You paid by transfer, cash or another way and you want the workspace to know.
 
 **See also:** [Pay what you owe](help:user.money.payments) · [Finance alerts](help:user.money.alerts)
 
-
 ### Your invoices
 
 **Audience:** Member
 
 You want to find an invoice, see whether it is paid and get its PDF.
 
-
 ![](assets/help/images/user-money-invoices.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -3062,10 +2641,7 @@ You want to find an invoice, see whether it is paid and get its PDF.
 3. Tap an invoice to open it.
 4. Tap **Quick view** to read it on screen, **Download PDF** to save it or **Share PDF** to send it.
 
-
 ![](assets/help/images/user-money-invoices-detail.en.b8fa17aa9.jpg)
-
-
 
 **Good to know**
 
@@ -3078,17 +2654,13 @@ You want to find an invoice, see whether it is paid and get its PDF.
 
 **See also:** [Pay what you owe](help:user.money.payments) · [Your finances across spaces](help:user.money.finances)
 
-
 ### What each booking cost
 
 **Audience:** Member · Administrator
 
 You want to see, booking by booking, what was billed this month.
 
-
 ![](assets/help/images/user-money-usage.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -3106,17 +2678,13 @@ You want to see, booking by booking, what was billed this month.
 
 **See also:** [Reports](help:user.money.reports) · [The booking sheet](help:user.reservations.booking-sheet)
 
-
 ### Finance alerts
 
 **Audience:** Member · Administrator
 
 You want to see what is waiting on you in money matters, without reading the whole feed.
 
-
 ![](assets/help/images/user-money-alerts.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -3132,17 +2700,13 @@ You want to see what is waiting on you in money matters, without reading the who
 
 **See also:** [Approve or decline an expense](help:user.money.expense.approve)
 
-
 ### Reports: quick view, download, share
 
 **Audience:** Member
 
 You want a document about your own money, to read, keep or send to your accountant.
 
-
 ![](assets/help/images/user-money-reports.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -3151,10 +2715,7 @@ You want a document about your own money, to read, keep or send to your accounta
 3. Tap a report: **My conditions**, **Payments report**, **Consumption report** or **This month's statement (PDF)**.
 4. Choose **Quick view**, **Download PDF** or **Share PDF**.
 
-
 ![](assets/help/images/user-money-reports-actions.en.b8fa17aa9.jpg)
-
-
 
 **Good to know**
 
@@ -3164,17 +2725,13 @@ You want a document about your own money, to read, keep or send to your accounta
 
 **See also:** [Your invoices](help:user.money.invoices) · [Your negotiated prices](help:user.money.negotiation)
 
-
 ### Your negotiated prices
 
 **Audience:** Member
 
 You want to know whether you pay the workspace tariff or a price agreed just for you.
 
-
 ![](assets/help/images/user-money-negotiation--card.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -3190,7 +2747,6 @@ You want to know whether you pay the workspace tariff or a price agreed just for
 - You cannot change a deal here; an administrator proposes it. See [Price negotiation](help:user.members.negotiation).
 
 **See also:** [Read your statement](help:user.money.statement)
-
 
 ### Open a document from the library
 
@@ -3212,17 +2768,13 @@ You want the statutes, a guide or the statements your workspace has shared.
 
 **See also:** [Reports](help:user.money.reports)
 
-
 ### Submit an expense
 
 **Audience:** Member
 
 You paid something for the space and you want the workspace to reimburse you.
 
-
 ![](assets/help/images/user-money-expense.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -3241,7 +2793,6 @@ You paid something for the space and you want the workspace to reimburse you.
 - What you advance regularly has its own door, **Scheduled expenses**, next to this button. What the business pays a supplier regularly is entered under [Recurring costs](help:user.money.purchases.recurring).
 
 **See also:** [Approve or decline an expense](help:user.money.expense.approve)
-
 
 ### The VAT of an expense
 
@@ -3265,17 +2816,13 @@ An expense carries VAT, and you want the space to deduct the right part of it.
 
 **See also:** [Submit an expense](help:user.money.expense) · [The Swiss return: Ziffern 205 and 383](help:user.money.vat.ch-return)
 
-
 ### Approve or decline an expense
 
 **Audience:** Administrator · Owner
 
 An expense is waiting and you decide whether the workspace pays it.
 
-
 ![](assets/help/images/user-money-expense-approve.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -3291,7 +2838,6 @@ An expense is waiting and you decide whether the workspace pays it.
 - **Finance alerts** in Money appears when the **Events tab** feature is on.
 
 **See also:** [Finance alerts](help:user.money.alerts)
-
 
 ### The Sales page
 
@@ -3316,21 +2862,15 @@ You want everything the space sells and invoices in one place.
 
 **See also:** [Invoicing at a glance](help:user.money.invoicing) · [The Purchases page](help:user.money.purchases)
 
-
 ### Sell and revoke a guest pass
 
 **Audience:** Administrator · Owner
 
 A guest who is not a member takes a place for a day or a few hours, pays at the desk and gets an invoice.
 
-
 ![](assets/help/images/user-money-guest-passes--sale.en.b37e2c0fb.jpg)
 
-
-
 *Passes sold*
-
-
 
 **Steps**
 
@@ -3347,7 +2887,6 @@ A guest who is not a member takes a place for a day or a few hours, pays at the 
 - An hourly pass is for one day; a day pass lasts 1 to 31 days.
 
 **See also:** [The Sales page](help:user.money.sales) · [Follow one invoice](help:user.invoicing.open)
-
 
 ### The Purchases page and Add purchase / expense
 
@@ -3375,7 +2914,6 @@ You bought something for the space, or a supplier sent a bill, and you want to r
 - **Purchases** lists supplier bills and the receipts members paid for the space, one document each. The tabs are **Documents** and **To pay**.
 
 **See also:** [Submit an expense](help:user.money.expense) · [A supplier bill, from capture to approval](help:user.money.purchases.bills)
-
 
 ### A supplier bill, from capture to approval
 
@@ -3405,7 +2943,6 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 - Capturing a bill needs **Capture supplier bills**. Deciding one needs **Approve expenses**.
 
 **See also:** [What the space owes: To pay](help:user.money.purchases.to-pay) · [Supplier balances](help:user.money.suppliers.balance)
-
 
 ### Where a supplier bill stands
 
@@ -3439,7 +2976,6 @@ You want to see at a glance what a supplier bill waits for, and take the next st
 
 **See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills) · [What the space owes: To pay](help:user.money.purchases.to-pay)
 
-
 ### Fill in a supplier bill
 
 **Audience:** Administrator · Owner
@@ -3472,7 +3008,6 @@ You have the supplier's paper in front of you and want to record what it charges
 
 **See also:** [The category of a supplier bill](help:user.money.purchases.category) · [Expense categories](help:user.money.expense.categories) · [Record a delivery](help:user.money.purchases.delivery)
 
-
 ### Change a draft bill
 
 **Audience:** Administrator · Owner
@@ -3493,7 +3028,6 @@ You saved a supplier bill and want to correct it before it is sent for approval.
 - Only a draft can be edited, and it needs **Capture supplier bills**.
 
 **See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills) · [Fill in a supplier bill](help:user.money.purchases.bill-form)
-
 
 ### Record a delivery
 
@@ -3526,7 +3060,6 @@ The goods of an order have come and you want to say what arrived, and have it in
 
 **See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills)
 
-
 ### Record a supplier's credit note
 
 **Audience:** Administrator · Owner
@@ -3550,7 +3083,6 @@ A supplier takes back part of a bill, for example goods you rejected, and you wa
 
 **See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills) · [Record a delivery](help:user.money.purchases.delivery)
 
-
 ### The category of a supplier bill
 
 **Audience:** Administrator · Owner
@@ -3571,7 +3103,6 @@ You want each supplier bill filed under what it was spent on, so the purchases o
 - A draft keeps a category retired after it was set; a retired category is not offered for any other bill. The filter offers retired categories too, so older bills are still found under them.
 
 **See also:** [Expense categories](help:user.money.expense.categories) · [A supplier bill, from capture to approval](help:user.money.purchases.bills)
-
 
 ### What the space owes: To pay
 
@@ -3598,7 +3129,6 @@ You want to see what the space still owes, and record what was paid.
 
 **See also:** [The Cash page](help:user.money.cash)
 
-
 ### Recurring costs
 
 **Audience:** Owner · Administrator with the permission
@@ -3623,7 +3153,6 @@ The business pays a supplier regularly, for the internet or an insurance, and yo
 
 **See also:** [Match the bills of a recurring cost](help:user.money.purchases.recurring-bills) · [Change the price of a recurring cost, or end it](help:user.money.purchases.recurring-change)
 
-
 ### Match the bills of a recurring cost
 
 **Audience:** Owner · Administrator with the permission
@@ -3646,7 +3175,6 @@ A bill or a bank debit has come, and you want it to take the place of what the c
 
 **See also:** [Fill in a supplier bill](help:user.money.purchases.bill-form) · [Map the bank movements](help:user.money.bank.lines)
 
-
 ### Change the price of a recurring cost, or end it
 
 **Audience:** Owner · Administrator with the permission
@@ -3666,7 +3194,6 @@ The supplier charges a new price, or the contract is over.
 - What is expected after the last day goes away. Periods matched to a bill stay.
 
 **See also:** [Recurring costs](help:user.money.purchases.recurring)
-
 
 ### The premises lease
 
@@ -3694,7 +3221,6 @@ The space rents its premises, and you want the rent and charges it owes recorded
 
 **See also:** [Rent commitments and the bills that meet them](help:user.money.purchases.commitments) · [Suppliers](help:user.money.suppliers.balance)
 
-
 ### Rent commitments and the bills that meet them
 
 **Audience:** Owner · Administrator with the permission
@@ -3716,7 +3242,6 @@ The lease or a rented room expects rent each month, and you want each month matc
 - An accepted difference goes to the validators: nothing changes until they decide.
 
 **See also:** [The premises lease](help:user.money.purchases.lease) · [Rented rooms](help:user.money.purchases.rented-rooms)
-
 
 ### Rented rooms
 
@@ -3745,7 +3270,6 @@ The space rents rooms from a lessor, and you want members to book them only whil
 
 **See also:** [Rent commitments and the bills that meet them](help:user.money.purchases.commitments)
 
-
 ### The equipment register
 
 **Audience:** Owner · Administrator with the permission
@@ -3770,7 +3294,6 @@ The space bought long-lasting equipment, and you want it registered and treated 
 
 **See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills)
 
-
 ### The Cash page
 
 **Audience:** Administrator · Owner
@@ -3793,7 +3316,6 @@ You want to see the money recorded in and out, and what is still to pay.
 
 **See also:** [What the space owes: To pay](help:user.money.purchases.to-pay)
 
-
 ### Bank accounts
 
 **Audience:** Administrator · Owner
@@ -3811,7 +3333,6 @@ A bank account is one record of the business: the account its bank statements ar
 - **Statements without an account** lists the names earlier statements were imported under that no account carries yet. Tap **Add to an account** to add a name to its account: its statements are then of that account.
 - A name, an IBAN or an identifier belongs to one account only.
 - An account no longer used is archived: its statements keep it.
-
 
 ### Map the bank movements
 
@@ -3862,7 +3383,6 @@ Each movement of an imported statement waits until a person says what it is. A s
 - Paying a bill or undoing that payment needs **Record payments to members**; matching money in or taking a customer's payment needs **Issue invoices & match payments**.
 - A supplier's refund takes the smaller of what is left of the movement and what is left of the credit note. A larger movement stays open with the rest, for another credit note of the same supplier. It books no cost and no VAT: the credit note already did. To take it back, tap the movement, tap **Undo the refund** if part of it is still open, and say why: the supplier owes the amount again. Neither is possible inside a closed period of the books. Both need **Record payments to members**.
 
-
 ### Passes and memberships catalogue
 
 **Audience:** Administrator · Owner
@@ -3884,7 +3404,6 @@ Everything a customer buys to use the business is listed on one page: the member
 - A day package is valid to the end of the month it was bought; a carnet for its months, or without end.
 - With the catalogue on, a place booking beyond the month's share spends the member's passes counted in half days, those that expire soonest first; cancelling or moving the booking gives the half days back.
 - The page is for reading and finding: an entry is still changed on the page that keeps it.
-
 
 ### Expense categories
 
@@ -3910,7 +3429,6 @@ The categories an expense, a receipt or a supplier bill is filed under are the b
 - On the bill you can choose otherwise, and your choice stays. A new usual rate or share changes no bill already saved.
 
 **See also:** [Fill in a supplier bill](help:user.money.purchases.bill-form)
-
 
 ### Service categories
 
@@ -3951,7 +3469,6 @@ The numbers an accountant's file needs are kept once for each issuer instead of 
 - An export that started from a profile shows it in the export log, whatever happens to the profile later.
 - The consultant number is 1 to 7 digits and the client number 1 to 5; the account length is 4 to 8.
 
-
 ### VAT filing profiles
 
 **Audience:** Administrator · Owner
@@ -3970,7 +3487,6 @@ Who files the VAT returns is kept per country, with the day each set of facts ap
 - A return records, when it is prepared, the business as it stands and the row in force on the period's last day. Prepared again, it takes them again; filed, it keeps them.
 - The first time a VAT file asks the country's facts (the Italian declarant, the Spanish flags, the Steuernummer), the answers are kept here from the period's first day: the next file asks nothing.
 - A return filed before this feature existed has no recorded facts: its file asks them again and says so.
-
 
 ### Payment-term profiles
 
@@ -3996,7 +3512,6 @@ A payment-term profile says when an invoice or a bill falls due: the days after 
 - The texts the business already printed as its payment conditions are kept in a built-in profile, **The business's terms**, which is the default where the reminder settings state their days.
 - A quote keeps the profile it was sent with; an amendment starts from it, and the invoice made from the accepted quote is issued under it. The issued invoice prints that profile's conditions, not the customer's, and so does the quote itself.
 
-
 ### Supplier contacts and terms
 
 **Audience:** Administrator · Owner
@@ -4021,7 +3536,6 @@ A supplier has contacts, each with a role, and one of them is its preferred purc
 - A new bill from the supplier proposes its due date: the bill's date (or today) plus the days a bill is due. The purchase order and its e-mail name the preferred purchasing contact.
 - The mapping of a supplier's article to an item (**Stock → Items → Edit supplier items**) also carries what a purchase needs, all optional: a **Purchase description**, the **Price before VAT** of one unit you buy in, the **Minimum order quantity** (a multiple of the **Order multiple**) and the **Lead time in days**. When you choose that item on an order to the supplier, an empty line starts from them: the description, the unit, the quantity raised to the minimum and the multiple, the price and, from the lead time, the expected day (the longest of the lines, else the supplier's own). What you typed stays, and the order keeps what it was started with: a later change to the article never rewrites it. A price in another currency than the order's is shown under the field and not applied.
 
-
 ### Supplier balances
 
 **Audience:** Administrator · Owner
@@ -4035,7 +3549,6 @@ A supplier who is also one of your members or billing customers (a teacher who s
 A supplier or a teacher that runs its own business on DesKilo can also be linked to that business, with its consent. The record or the teacher's sheet then shows it under **Linked business**: see [Work with a linked business](help:user.money.customers.link).
 
 Once a teacher's link to their business is confirmed, you may also let that business read the classes the teacher held for you, to invoice you: on the teacher's link, switch on **Share the classes held and their hours with …**. It reads, a month at a time, each class held (ended and not cancelled) with its day, times and service, and the hours in all; nothing else of your business: no room, no participant, no price. Switch it off to withdraw it. In the teacher's business, the classes show on your record as its billing customer, under **Classes held for this customer**, once that customer is linked to your business.
-
 
 ### Billing customers
 
@@ -4055,7 +3568,6 @@ A customer can also be one of your suppliers. If you may manage purchases and bi
 
 A customer that uses DesKilo itself can be linked to its business: see [Work with a linked business](help:user.money.customers.link).
 
-
 ### Account access for a billing customer
 
 **Audience:** Administrator · Owner
@@ -4067,7 +3579,6 @@ Choose **Create an invitation code**. The code is shown once, with its last day:
 The list shows each invitation as invited, reading, expired or ended. **End access** stops the reading from then on; nothing is erased, and the invoices and their history stay as they are. The customer is never a member: no booking, directory, community, role or plan follows from the access. If the list cannot be read, retry rather than treating it as empty; if an answer does not arrive, press **Create an invitation code** again: the same request gives the same invitation, never a second one.
 
 **See also:** [Billing customers](help:user.money.customers.billing)
-
 
 ### Work with a linked business
 
@@ -4094,7 +3605,6 @@ When a customer, a supplier or a teacher of yours is a business that also uses D
 - Either side ends the link with **End the link**. Their details, writing from the record and the list of what is rented then stop. Your records and documents stay.
 
 **See also:** [Billing customers](help:user.money.customers.billing) · [Account access for a billing customer](help:user.money.customers.access)
-
 
 ### A customer invoice without a month
 
@@ -4129,7 +3639,6 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 
 **See also:** [Billing customers](help:user.money.customers.billing) · [Paying invoices without a month](help:user.money.finances.standalone)
 
-
 ### Goods on an invoice
 
 **Audience:** Administrator · Owner
@@ -4144,7 +3653,6 @@ A line marked **Sold from stock** on an invoice without a month (or on an accept
 - A monthly invoice carries no stock items, and its stock is not touched.
 
 **See also:** [A customer invoice without a month](help:user.money.invoices.standalone) · [Picking a line from your services](help:user.money.lines.service)
-
 
 ### Credit notes
 
@@ -4177,7 +3685,6 @@ A credit note corrects an invoice without a month that was rightly issued: the c
 
 **See also:** [Pay back a credit note](help:user.money.invoices.pay-back) · [A customer invoice without a month](help:user.money.invoices.standalone) · [Goods on an invoice](help:user.money.invoices.goods)
 
-
 ### Pay back a credit note
 
 **Audience:** Administrator · Owner
@@ -4201,7 +3708,6 @@ The business owes a customer money on a credit note. You record how much is paid
 
 **See also:** [Credit notes](help:user.money.invoices.credit-note) · [Keep the amount as credit](help:user.money.invoices.keep-credit)
 
-
 ### Keep the amount as credit
 
 **Audience:** Administrator · Owner
@@ -4222,7 +3728,6 @@ The customer will buy again and agrees to use the amount of a credit note for th
 - The rules for a second person are the same as for a payout.
 
 **See also:** [Pay back a credit note](help:user.money.invoices.pay-back) · [Match a payment received](help:user.invoicing.payments)
-
 
 ### Quotes
 
@@ -4247,7 +3752,6 @@ How long a new quote stays valid when you state no end date, and the longest val
 **Line numbers.** Each line of a quote or a sales order has a number of up to four digits, and the lines stand in the order of their numbers. A new document numbers its lines 0010, 0020, 0030; a line added at the end takes the last number plus 10. The arrows beside a line's number move it up or down: it takes a number between its new neighbours (half the first one at the top) and the other lines keep theirs. Only when no number is free there do the following lines move up by one, as far as the next gap, and a note names the lines that changed. You may type a number yourself, as you want it written (007 stays 007): digits only, from 1 to 9999, and not one another line already has (007 and 0007 are the same number). **Renumber lines** sets every line back to 0010, 0020, …. An order made from a quote keeps the quote's numbers, and the printed quote and order confirmation show them. The gap of 10 is your setting **Lines of quotes and orders are numbered in steps of**, in the workspace settings.
 
 On a sent quote, **Share the PDF** opens the offer as a document: a quote, with its own reference and how long it is valid, the customer, the lines and what they come to as they were frozen when it was sent (the net, the VAT per rate and the total). It is never an invoice and carries no invoice number. You can view it, save it or share it.
-
 
 ### Sales orders
 
@@ -4311,7 +3815,6 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 
 **The order confirmation.** A confirmed order has its document: under **Order confirmation** choose **View** to see it, save it or share it, as with a quote. It carries the order's number, the day it was taken and the day it is wanted by, your customer's own reference, the quote it came from, the lines with what they come to as they were confirmed, the VAT per rate and the payment terms the order names. It is no invoice and carries no invoice number. When the letter standard is on, your customer's address sits in the envelope window. Where a price is below the list price, the list price stands beside it, with the percentage taken off when there is one. When there is a discount on the order, it is printed under the order's dates.
 
-
 ### Picking a line from your services
 
 **Audience:** Administrator · Owner
@@ -4327,7 +3830,6 @@ On a quote and on an invoice without a month, each line can be picked from your 
 - Items kept in stock are not services: choose them with **Sold from stock** on the line.
 - A service that is not one of your active services is refused when the quote or the draft is saved, and the line is named.
 
-
 ### Deliver goods apart from the invoice
 
 **Audience:** Administrator · Owner
@@ -4337,7 +3839,6 @@ You invoice goods now and hand them over later, all at once or in parts, or you 
 With **Goods deliveries** on (under the goods ledger), issuing an invoice takes nothing out of the store: each goods line keeps its quantity **To deliver**. The issued invoice and the accepted quote list their goods lines with what is left of each, and someone who issues invoices presses **Deliver**, types what leaves now on each line and confirms. A line takes no more than is left; a quantity of zero is simply not delivered. The goods leave the store with the delivery, the same way the invoice used to take them, and the deliveries are listed under the lines. Goods delivered on a quote count when the quote becomes its invoice, which then takes nothing out again. Voiding the invoice or crediting a line brings back only what was delivered.
 
 Each delivery prints its **Delivery note**: the customer in the window, the day the goods left, the invoice or quote they were sold on, each line with what this delivery took and what is left of it, and no price. In the Demo, the reference business invoiced twenty mugs and delivered twelve: eight are left to deliver.
-
 
 ### Service engagements
 
@@ -4369,10 +3870,7 @@ Open **Stock** in the menu, directly below **Purchases & suppliers**. Everything
 
 **What is on your shelves on the first day.** **Enter what is on your shelves** lists every item that has never moved, one line each. Enter the place, how many there are and what one cost before VAT. Leave the cost empty if nobody knows it: the goods are in stock all the same, and the stock value names them under *Cost unknown*. An item kept by lot, by expiry date or with a tag on each piece asks for that in its line, and each variant has a line of its own. **Confirm** books what you entered; a line that cannot be booked stays and says why. An item you add later offers **Opening stock** under **Items** for as long as it has never moved.
 
-
 ![](assets/help/images/user-stock-opening.en.b4cc9279a.jpg)
-
-
 
 Entering the opening stock takes two rights, **Move goods in and out of stock** and **Approve stock adjustments**. With the first alone, the button opens a new stock count, where *Stock counts* is on: choose the item and the place, type how much lies there and record it. Once the count is applied, the goods are in stock. A count does not ask what they cost, and an item kept by lot or with variants comes in with a delivery instead.
 
@@ -4383,7 +3881,6 @@ Entering the opening stock takes two rights, **Move goods in and out of stock** 
 A sale that cannot be confirmed because the main store holds less than it asks for says what the store holds and offers **Open the stock** for that item.
 
 An entry appears only when its feature is on and your role allows its page: someone who may only look sees the pages, not the settings. Purchases keeps what is bought; Sales keeps what is sold.
-
 
 ### Places and addresses
 
@@ -4399,7 +3896,6 @@ Each place has an **address**, written from its parents' codes: `MAIN-SALES-A03-
 - A site says whether it **receives from suppliers**; switch it off and goods arrive there only by transfer from another site.
 - A place below a site is **picking** (front of house) or **reserve** (overstock); it is advice, never a quantity.
 - The character between the levels is the business's setting **Separator in a place address** (a dash, a dot, a slash or a colon); only how an address is written changes. It is set in **Stock settings**.
-
 
 ### Reorder: what is low and what to order
 
@@ -4434,7 +3930,6 @@ Open **Stock → Items**. Each item shows its name, its price, what is on hand a
 - While there is no item, the page says *No items yet. Add what you sell or keep in stock.* and offers **Add an item**.
 - The last known cost appears on the item's page only if your role may see finances or manage purchases; otherwise it says *cost not shown*. A cost that no delivery has given yet stays *cost unknown*, never zero.
 
-
 ### Acting on an item from the list
 
 **Audience:** Administrator · Owner
@@ -4452,7 +3947,6 @@ You want to change one thing about an item — its price, its place, its group �
 - **Group** and **Tags** appear where the business uses item groups and tags.
 
 **See also:** [The item registry](help:user.money.stock.registry) · [An item's page](help:user.money.stock.item)
-
 
 ### An item's page
 
@@ -4484,7 +3978,6 @@ Tap an item's card in **Stock → Items** on a phone: it opens as a page of its 
 - After a save the page shows the new value at once, and so does the list.
 
 **See also:** [The item registry](help:user.money.stock.registry) · [Item groups](help:user.money.stock.groups)
-
 
 ### Item groups
 
@@ -4523,7 +4016,6 @@ To print, open **Stock → Items** and choose **Print labels**. Tick the items (
 - **Format to choose again.** A label format typed as free text before formats were a list keeps its format when its text names one; any other is cleared, and the group or item shows *Format to choose again* with the text it held, until a format is chosen.
 - Printing labels needs the right to see the stock. With the feature off, no format is offered and nothing is printed; a format already set is kept.
 
-
 ### Working with a scanner
 
 **Audience:** Administrator · Owner
@@ -4539,7 +4031,6 @@ A barcode scanner in keyboard mode (it types the code and presses Enter) works i
 - **The camera.** On a phone or tablet, **Scan with the camera** (in the scan bar of a goods sheet) opens the camera as a scanner: product barcodes (EAN-13, EAN-8, UPC-A/E, Code 128) and the 2D labels of places and GS1 products (DataMatrix, QR). Every code goes through the same path as a scanner that types, and the camera stays open for repeated scans, saying how many codes it read and the last line. A barcode whose check digit is wrong is *not read cleanly*: scan again, nothing is sent. A GS1 label sets the item and, where the item tracks lots or expiry, the lot and expiry date. How a read is confirmed (nothing, a vibration, a click) is a device setting in **Stock → Setup → Stock settings → Scanner**. If the camera cannot start, allow camera access for DesKilo in the device's settings; in a browser or on a desktop, type the code or use a hardware scanner.
 - **Settings.** Whether scanning is used is the business's *Scanner* feature under stock management. The longest gap between two keys of one scan (a person types slower than a scanner) and what ends a code (Enter, Tab or either) belong to the device, in **Stock → Setup → Stock settings → Scanner**.
 
-
 ### Tags with the phone's NFC
 
 **Audience:** Administrator · Owner
@@ -4553,7 +4044,6 @@ With the *Tags* feature on and a phone that reads NFC, **Edit tags** on an item'
 - **Read in a goods sheet.** A chip is read like a scanned code: a place tag sets the current place, an item tag counts the item. A chip read twice in one sheet is ignored (*already read*); a chip that names nothing says *Unknown tag*.
 - **UHF labels** cannot be read by a phone. An item that only has them says *use the RFID reader*.
 - Binding needs the right to manage the stock; reading needs the right to see it.
-
 
 ### Till
 
@@ -4573,7 +4063,6 @@ To choose the lot yourself, press **Choose the lot** on the line: the lots on ha
 
 **Stock on the keys.** An item whose till setting **Show the stock at the till** is on, on its item group or on the item itself, shows on its key how many are in stock, in its stock unit (**12 in stock**). The number counts the business's places that hold stock, not losses or goods on their way, and is read again after each sale. It is information only: the till still sells an item at 0. It is a feature that is asked for: switch on **Stock on the till keys** on the **Features** screen first.
 
-
 #### Basket
 
 The **Basket** lists what the customer buys, in the order rung up; empty, it says *Tap an item to start a sale.* Tap a line to change its **Quantity sold**, or take it out with *Take … out of the basket*, as long as it is not paid. The server prices each line again after a change, and the till shows **Total to pay** with the tax included.
@@ -4582,11 +4071,9 @@ The **Basket** lists what the customer buys, in the order rung up; empty, it say
 
 **Add a note** under the lines writes the customer's note of the sale: up to 500 characters, printed on the receipt under the payment. Change it with **Note on the receipt** until the sale is paid; save it empty to take it away. The next customer starts without one. While the till sells offline, a sale keeps no note.
 
-
 #### Quick keys
 
 Every item sold at the counter is a key, in the colour its item group gives it. Where items have a till category, chips above the keys show one category at a time; **All** shows every key. A scanner types into **Scan a code**: a scanned code rings up its item as a tap does, and scanning it again adds one more. A code that names nothing, or an item that is not a key, is refused in words. On a phone or a tablet, the camera button beside the field (**Scan with the camera**) reads codes the same way and stays open for the next one; what the till makes of each code is said under the camera. If the camera cannot start, allow camera access for DesKilo in the device's settings. A till whose keys are laid out shows the keys its layout places; the chips appear on a till without a layout.
-
 
 #### Weighed goods
 
@@ -4594,11 +4081,9 @@ An item sold by weight asks its **Weight in** kg (in the item's unit) when its k
 
 To sell it **By price**, tap that choice and type the **Amount asked**, for example 5.00 of cheese: the till shows the exact weight it gives at the item's price and rings that weight up, and the line keeps *5.00 asked*. When no weight comes to the amount exactly, the till says the amount the weight comes to. An amount of 0 is refused under its field.
 
-
 #### Take cash
 
 **Take cash** asks the **Cash given**; the notes offered are worked out from the currency, and **Exact amount** takes the total. Less than the total is refused before anything is sent. The till then says the change due, and **Next customer** starts a clean basket. Where card payments are set up, **Take card** pays the same basket by card.
-
 
 ### Pay an invoice
 
@@ -4621,7 +4106,6 @@ A customer pays an invoice you already issued, at the till. It is no new sale: t
 - In France the payment is journalled as a payment, outside the sales totals. In Germany, under the register obligation, the TSE signs it first as a receivable settled, with the amount per payment type and no VAT split (the VAT was on the invoice); its receipt carries the TSE values and the QR code, or the outage. A German till does not reverse such a payment yet.
 - To undo a payment, open its receipt in **Counter receipts** and press **Reverse this payment**: its tenders are paid back out of the open till's drawer and the amount is due again on the invoice. The latest payment of an invoice is reversed first; nothing is deleted from the accounts.
 
-
 ### Print the receipt and open the drawer
 
 **Audience:** Administrator · Owner
@@ -4635,7 +4119,6 @@ After a cash sale the drawer opens. **Print the receipt** prints the receipt; **
 In a browser the till has no printer of its own: **Print the receipt** opens the browser's print dialog with the receipt as a page as wide as the till's roll (80 or 58 mm, from **Receipt printer**), and **Print a copy** prints it again marked as a copy, counted the same way. A receipt opened later, and the day report, offer the same. The drawer does not open from a browser.
 
 Tested so far: the bytes against goldens and a local listener. No printer model has been tried yet.
-
 
 ### Open the till, count and close it
 
@@ -4653,18 +4136,15 @@ A new till is set up in the same sheet as an existing one: its **Site**, **Recei
 
 **Terminal console**, on the same page, shows what a till terminal is ringing up now: the business's newest open sale, line by line, with the price, the tax and the total Deskilo gives it. It only shows the sale; nothing is sold or paid there. With no sale open on a terminal, it says so.
 
-
 #### Open the till
 
 Press **Open the till**, type the **Float in the drawer** (or, when your business counts by denomination, how many of each note and coin the till lists; a currency the app has no notes for is counted with the value of each typed) and confirm. A till has one open session at a time, and with till sessions on the till sells only on an open session: with none open it offers **Open the till** instead of selling.
 
 **Paid in or out** records cash put into or taken out of the drawer, with a **Reason** chosen from your business's list: only the reasons used for that kind are offered, by name. A paid-out above the business's limit is recorded by someone who may record outgoing payments.
 
-
 #### Count and close
 
 **Count and close** asks for the **Cash counted in the drawer** and what is **Taken to the bank**. When the business counts blind, the expected cash is not shown before the count; someone who may see the finances sees it, and the difference as they type.
-
 
 #### Count difference
 
@@ -4676,13 +4156,11 @@ A count that differs from the expected cash is closed only with its reason, whic
 
 **Cash reasons**. The reasons are kept on **Master data** › **Cash reasons**, where someone who may configure the tills edits them. Every business has **Change**, **Expense**, **Counting error** and **Other**, named by the app in every language. **Add a reason** gives one of your own with its **Name** (as you type it) and what it is **Used for**: **Paid in**, **Paid out** or a **Count difference**. A reason marked **Archived** is no longer offered; the entries recorded with it keep it. The reasons a business used to type as one list became its reasons once, its own words as it typed them. With the **Cash reasons** feature off, the till still offers the reasons as they are, and none is edited. A reason may also be used for a **Changed price** or a **Stock count difference**: **Goodwill** and **Damaged** come for a changed price, and **Counting error** and **Other** serve a stock count too. With **Stock count reasons** on, a count that differs names one in **Reason** beside its words.
 
-
 #### Day close
 
 **Day close.** Someone who may see the finances opens **Day close** from the till drawer and presses **Close the day** once every till is closed (a till still open is named and refuses it). The day's closed sessions become one numbered report: each session with what was expected, counted, the difference and its reason, the takings by tender and by tax rate, the cash paid in and out, the refunds and the range of receipt numbers. **Closed days** lists the reports already made; a closed day is never changed. This is the business's own record; the legal content a country asks of a day close comes with its own module.
 
 **Save on A4 for the books** saves the report as a PDF on an A4 sheet, on every device and whatever the till prints on. In the Demo, the front counter's Saturday is already closed: opened with 150.00, twenty sales (nineteen in cash, one by card whose answer was lost and read back from the terminal's journal; two with beans weighed at the scale, one with a discount a supervisor approved), 12.40 of oat milk paid out for its bill, and 952.14 counted against 952.64 expected, the 0.50 missing closed with **Coin dropped**.
-
 
 #### TSE (Germany)
 
@@ -4692,13 +4170,11 @@ Each sale of a German till then has one TSE transaction from its first line: the
 
 **Commissioning.** A till sells only once it is commissioned where it stands. The till's readiness (the check-list button on the till) lists, under **Commissioning**, what the country asks for: in France under the register obligation the **Certificate or attestation of the app release** and the **Installation id of the till**; in Germany the **TSE certification** of the connected TSS, each till's **Client registration of the till at the TSE provider**, and a TSE connected **Live** (a test TSS commissions nothing). The owner records each with **Record evidence**: its reference, the app release it covers where it covers one, and optionally until when it is valid. Evidence recorded for another release, another site or another TSS, or past its date, no longer counts. Without it the owner may **Grant an exemption** with its **Basis** and the day it **Expires on**, both required; the readiness then says **Exempt until** that day, and after it the till is not commissioned again. The commissioning is checked again when a till opens and before each sale is numbered. A cashier sees the state and its dates; the evidence, the exemption's basis and an outage's reason are shown to the owner and to whom manages the sites. In Germany a till whose TSE does not answer keeps selling, each receipt printing **TSE failure** and when the outage started; once the outage is older than **The till goes on without its TSE for** allows (a counter setting, 48 hours by default: a product default, not a legal threshold, to be confirmed by a tax adviser), new sales are refused until the TSE answers or the owner presses **Reopen selling** and gives a **Reason**, which reopens selling for one more period. By default the commissioning only warns: a till not commissioned keeps opening and selling under a notice saying what is missing, each session and receipt records it, and the outage cutoff only warns too. The owner turns **Till commissioning** to **Enforce** with **Change the commissioning mode**, accepted only once the evidence or an exemption is in place; the refusals above then apply.
 
-
 #### Tax export and registration sheet (Germany)
 
 With **TSE at the till (Germany)** on, whoever may export the data (the owner and the accountant) finds **Tax export** on the tills page. Choose the period **From** and **To**, attach the TSE provider's export with **Attach the TSE provider's export** if you downloaded it, and press **Export**: the app writes the till data in the tax authority's format (DSFinV-K) as one file to save, with the master data, every receipt with its lines, payments and TSE values, the cash paid in and out, the refunds and the day closes. Each record is written in the DSFinV-K version of the day it was recorded: 2.4 up to 31 December 2028, 3.0 after it, so a period across that day gives one folder per version. The provider's export is attached unchanged. Every export is recorded with who made it, the period and its fingerprint; the same period exported again gives the same bytes, and the app says so. A period in which a till session is still open is refused: **Close every till first**.
 
 **Registration sheet** lists what the business reports to the tax office for each till and each TSE (§ 146a(4) AO): the till, the TSE's serial and type, and when each came into use and went out of use, from what the app stored. You report it through ELSTER yourself; the app submits nothing, so copy the summary with **Copy**. The German procedure documentation of the till is in the repository's docs (docs/domain/de-verfahrensdokumentation-kasse.md).
-
 
 ### Keep the till journal (France)
 
@@ -4714,7 +4190,6 @@ A month is closed once each of its till sessions is closed and in a day close, a
 
 This is what the journal covers: the technical conditions of an unalterable till. It is not a certification: no certificate (NF 525 or equivalent) exists for this software, and the readiness of the counter says so. In the Demo, the reference business closes last month of its front counter and verifies the archive.
 
-
 ### Group the till's keys in categories
 
 **Audience:** Administrator · Owner
@@ -4724,7 +4199,6 @@ You sell many items at a counter and want the till to show them under a few chip
 The till groups its keys under chips, one per **Till category**, in the order of your business's list; **All** shows every key. A group picks its category in its sheet (**Till category**), and an item without one of its own shows its group's. Only a category from the list can be picked, never a typed word: two spellings of the same word are always one chip.
 
 Turn on **Till categories** (it needs till sessions) and open **Master data** › **Till categories**, where someone who may configure the tills edits them. **Add a category** gives one with its **Name**; another active category of the same name is refused. The arrows move a category up or down, which is the order of the chips at the till. A category marked **Archived** is no longer offered; the groups and items that hold it keep it, and its chip stays while a key carries it. The categories a business typed on its groups and items before became its list once: spellings that differ only in capitals or spaces became one category, named as they were written most often. With the feature off, the till and the group sheet still use the list as it is, and none is edited.
-
 
 ### Lay out your till
 
@@ -4754,11 +4228,9 @@ A discount above **Largest discount at the till** needs someone who holds the ri
 
 **Deposit return** takes back the deposit of the last item rung up (the bottles of a crate of water, say): type how many on the keypad first, or one is taken. The deposit is taken off the sale and shows as **Deposit returned** on the receipt; it comes back into stock when the sale is made. It needs the right **Change a price at the till**, it is not done offline, a deposit tracked by lot or tag is not taken back at the till, and a sale whose total would not be above zero is not made (pay the deposits out from the drawer instead).
 
-
 #### The grid
 
 Each widget sits on the grid of the width chosen above it. Long press a widget and drag it to another place (with a mouse, press and drag): an outline shows where it lands, in red where it cannot go, and it goes back if you let go there. The handle at the corner of the selected widget makes it larger or smaller. The buttons under the grid do the same one step at a time, and on a keyboard the arrow keys move the selected widget and Shift with an arrow key resizes it. A widget never leaves the grid, never lies on another and never gets smaller than its tool needs.
-
 
 #### Widgets you can add
 
@@ -4768,11 +4240,9 @@ At the till these follow the sale. **Total and change** shows the total to pay, 
 
 **Studio passes** shows a key for each pass, trial or single session the business sells at the till, when the **Session passes** feature is on. A product shows only once it names the item it is **Sold at the till as** (Master data › Passes and memberships). A tap rings it up like an item; choose the customer first, because the pass becomes theirs when the sale is paid.
 
-
 #### Preview
 
 The preview shows the page at the chosen width as the till lays it out, with the till's proportions, and takes no tap. On a wide screen it sits beside the grid; on a phone, **Show the preview** opens it under the grid.
-
 
 ### When the till is offline
 
@@ -4786,7 +4256,6 @@ The till looks for its connection again by itself, and **Look for the connection
 
 Three settings of the business bound what is accepted: **The till may sell without a connection for**, **Sales without a connection per till session at most** and **The price of a sale without a connection may differ by**. If the offline data of the device cannot be read, nothing is sold offline, and the till says why. Data written by a newer version of the app waits for the app to be updated: nothing is dropped. If the device's storage did not answer, **Read again** tries once more. Data that can be read but does not add up is repaired by a manager with **Repair the offline data**: every sale that can be told apart is kept once and sent, and two different sales under one number are held back. Data that cannot be read at all is dropped by a manager with **Discard the offline data**, after a warning: the sales in it are not sent. Before a repair or a discard, the data is kept aside on the device as it was, with who decided; if there is no room for that copy, nothing is dropped. Only someone who may lay out the tills repairs or discards; a cashier is told that a manager decides.
 
-
 ### Receipts and card answers at the till
 
 **Audience:** Administrator · Owner
@@ -4799,7 +4268,6 @@ You take a card at the counter, or a sale needs to be corrected afterwards, and 
 
 **A second person for a refund.** Your business can ask that somebody else approves money given back: under **Second person for a refund** in the settings it is **Never** (as long as nobody chooses otherwise), **Always** or **Above the limit**, with the amount in **Refund limit without a second person**. What counts is everything given back for the same sale, over all its corrections, and for a payment of an invoice taken back everything given back at the till for that invoice. The till then asks for the approval: choose who approves, and they type their PIN on this device. The refund goes on at once. **Cancel** keeps the refund open with everything you entered. Only people who may record outgoing payments are offered, and never yourself; after several wrong PINs their approvals are locked for a while. Where nobody else may approve, you go on alone, and the activity log and the audit trail say so. A till without a connection gives no money back: the refund waits until it is online again.
 
-
 ### Tagged pieces at the till
 
 **Audience:** Administrator · Owner
@@ -4811,7 +4279,6 @@ You sell goods that carry a tag, one per piece or one per batch, and want the ti
 - **The phone's NFC.** With *Tags at the till* on, and where the business uses tags, the phone's NFC reader sits beside the scan field. A tag it reads goes where a scanned code goes.
 - **Taking a piece back.** After a correction, **Take back** lists the tags of the pieces the line sold. Tick the pieces that came back: as many come back as you tick, and each piece comes back once. A piece that was never sold, or that is already back, is refused with its tag. A piece that came back and was sold again belongs to the new sale.
 - Selling and taking back a piece by its tag works with *Tags at the till* on or off: an item tracked piece by piece is sold no other way.
-
 
 ### RFID tags: one per batch or one per piece
 
@@ -4829,7 +4296,6 @@ With the *Tags* feature on, an item carries a **tag mode**, set on its group and
 - The mode of an item that already has tags cannot change until its tags are retired or its stock is zero; a group's change then skips the item and lists it as kept. A tag on a place always names one place.
 - A tag code is a UHF label (EPC, an SGTIN-96 is read as its GTIN and serial by the server) or an NFC chip, stored in upper-case hex and unique in the business across items, pieces and places. Binding and retiring need the right to manage the stock; reading needs the right to see it.
 
-
 ### Handling units
 
 **Audience:** Administrator · Owner
@@ -4846,7 +4312,6 @@ With the *Handling units* feature on, open **Stock → Setup → Handling units*
 - Stock that is packed in a unit cannot be taken out loose: the server refuses and names the unit. Move or unpack the unit first.
 - How an item is traced is chosen per item (or inherited from its group): not traced, by batch (with an expiry date where set) or by piece (a tag per piece).
 
-
 ### The expiry report
 
 **Audience:** Administrator · Owner
@@ -4862,7 +4327,6 @@ With the *Expiry report* feature on, open **Stock → Reports → Expiry report*
 
 - **Print the report** opens the report engine: quick view, save or share. The report is the `stock_expiry` document: edit its layout like every other report in the report designer; the words and the data fields it offers are listed there.
 - A list longer than 2,000 lines is cut and says so: narrow the date, the place or the group. Reading the stock is enough to see and print it.
-
 
 ### Reading many tags
 
@@ -4887,7 +4351,6 @@ Open any line of **Stock** to see **Where is it** for that item (or that lot): e
 - Tap a place that holds a lot to see **Every movement of this lot**, from the delivery it came with to where it went out; the timeline button of a piece shows **Every movement of this piece**. A document you may not see is named by its kind, never left out.
 - **Find a track ID** (the code button at the top of **Stock**) takes a lot code as received, the code on a lot's label or a piece's tag, typed or scanned. It lists the lots and pieces that carry it and the sales that took them. Tap a lot or a piece for every movement of it; tap a sale to see what that receipt line took: each lot with its quantity, each piece by its tag. A receipt you may not see is named by its kind and does not open. Nothing found says so; a refused or failed search says so and can be tried again.
 
-
 ### Stock value and where goods came from
 
 **Audience:** Administrator · Owner
@@ -4899,7 +4362,6 @@ Open **Stock → Reports → Stock value** (it needs the right to manage purchas
 Goods whose cost is **unknown** (a lot received with no cost, or goods with no lot) are listed by quantity and are **not** in the total; the page says *Not complete* while any exist, and a known cost of zero is a priced line, not an unknown one. A movement recorded later with an earlier date changes a later calculation, never the facts recorded before.
 
 Open any movement (**Stock → Movements**) and read **Where this came from**: the receipt, the order, the supplier bills linked to that order, what each bill owes and the payments and reversals that settle it. Only what is recorded is shown; nothing is matched on a name, a date or an amount. A part you may not see says *not shown to you* (that is not the same as unpaid); a part with nothing recorded says *not linked*; a list cut short says so. Linking a bill never changes what the goods cost. Opening it changes nothing.
-
 
 ### Returns, corrections and counts
 
@@ -4917,7 +4379,6 @@ Open a movement in **Stock → Movements**. Where the feature *Returns and corre
 - No payment, refund or credit is made by it: if money is involved, correct it in the invoice or the supplier payment.
 - Sending the same form again, after a lost answer, records it once.
 
-
 ### Cycle counts
 
 **Audience:** Administrator · Owner
@@ -4931,7 +4392,6 @@ Open **Stock → Cycle counts** (the features *Stock counts* and *Cycle counts* 
 - **History** says, for each item at each place, when it was last counted and how many counts were exact.
 
 A counted line is a count of *Stock counts*: it waits for someone who may approve adjustments, and only an approved count changes a balance, applying exactly its difference and only if the stock has not moved since. A task still open after the business's overdue days raises one notice in the inbox, which opens this page; it ends when the task is complete.
-
 
 ### How amounts are shown
 
@@ -4948,7 +4408,6 @@ You want to read a figure without second-guessing what it includes.
 - Days are shown in whole and half days.
 
 **See also:** [Read your statement](help:user.money.statement) · [Your invoices](help:user.money.invoices)
-
 
 ### Your finances across spaces
 
@@ -4973,7 +4432,6 @@ You belong to several spaces and want all your invoices, payments and reminders 
 
 **See also:** [Your invoices](help:user.money.invoices)
 
-
 ### Invoices a business made out to you as a customer
 
 **Audience:** Member
@@ -4997,7 +4455,6 @@ A business that invoices you can give you a code, so you read what it invoices y
 
 **See also:** [Your finances across spaces](help:user.money.finances)
 
-
 ### Paying invoices without a month
 
 **Audience:** Member
@@ -5019,7 +4476,6 @@ A business issued you invoices that belong to no month. Each is paid with its ow
 - A business whose payment service is too old says so before anything is sent.
 
 **See also:** [Your finances across spaces](help:user.money.finances)
-
 
 ### Your businesses at a glance
 
@@ -5043,21 +4499,15 @@ You run or manage one or more businesses and want to see, from Me, what each is 
 
 **See also:** [Your finances across spaces](help:user.money.finances)
 
-
 ### Invoicing at a glance
 
 **Audience:** Billing administrator · Owner
 
 You issue and chase the invoices of the whole workspace and want to know where to start.
 
-
 ![](assets/help/images/user-money-invoicing--summary.en.b37e2c0fb.jpg)
 
-
-
 *Owed to you*
-
-
 
 **Steps**
 
@@ -5072,7 +4522,6 @@ You issue and chase the invoices of the whole workspace and want to know where t
 - The whole routine, from invoicing the month to matching payments and paying out credit notes, is in chapter 08: start with [The Invoicing screen](help:user.invoicing.hub).
 
 **See also:** [Invoice the month](help:user.invoicing.month) · [Reminder rules](help:user.money.reminders.rules)
-
 
 ## Your space, set up by you (Workspace settings)
 
@@ -5092,17 +4541,13 @@ In this chapter:
 
 > **Tip** Most screens in this chapter sit in the menu under **Workspace**, **Availability**, **Features** and **Roles**. Each entry only appears for people who hold the permission it needs, and some only while their feature is switched on. An administrator sees these screens only if the owner has given them the permission in the role matrix.
 
-
 ### Space editor: add, rename and delete floors
 
 **Audience:** Owner · Administrator
 
 You want to give the building its floors, in the order people expect them. The **Workspace editor** lists every floor of the space.
 
-
 ![](assets/help/images/user-space-editor-levels.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -5120,17 +4565,13 @@ You want to give the building its floors, in the order people expect them. The *
 
 **See also:** [Book a whole floor](help:user.space.editor.level-booking) · [Draw rooms, desks and seats](help:user.space.editor.rooms)
 
-
 ### Let members book a whole floor
 
 **Audience:** Owner · Administrator
 
 You want one team to be able to take a complete floor for a day.
 
-
 ![](assets/help/images/user-space-editor-level-booking.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -5146,17 +4587,13 @@ You want one team to be able to take a complete floor for a day.
 
 **See also:** [Office and desk properties](help:user.space.editor.office)
 
-
 ### Draw rooms, desks and seats
 
 **Audience:** Owner · Administrator
 
 You want the plan on screen to look like the real floor. Everything sits inside a room: you draw a room, put desks in it, then put seats on the desks.
 
-
 ![](assets/help/images/user-space-editor-rooms.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -5176,17 +4613,13 @@ You want the plan on screen to look like the real floor. Everything sits inside 
 
 **See also:** [Seat properties](help:user.space.editor.seat) · [Desk transparency](help:user.workspace.settings.desk-transparency)
 
-
 ### Name an office or a desk and put a price on it
 
 **Audience:** Owner · Administrator
 
 You want a room or a desk to carry its own name, and to be bookable in one piece.
 
-
 ![](assets/help/images/user-space-editor-office.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -5202,7 +4635,6 @@ You want a room or a desk to carry its own name, and to be bookable in one piece
 - A room that is bookable as a whole can only be reserved while nothing inside it is booked.
 
 **See also:** [Book a whole floor](help:user.space.editor.level-booking) · [Seat properties](help:user.space.editor.seat)
-
 
 ### Renting out a place
 
@@ -5233,17 +4665,13 @@ You rent a level, an office, a table or a seat of your business to a company tha
 - With **Rent out and invoice**, the invoice of a repeated rental takes the dates in the month of the first one. Later dates wait: once their day has come, the customer is under **To do** in [Invoicing](app:/invoices).
 - **Rentals to come** lists the places rented out from now on; tap one to cancel it. For another time or place, cancel it and rent the place out again. **We rent**, on the same page, holds what you rent from others: the premises lease and the rented floors.
 
-
 ### Set up a seat
 
 **Audience:** Owner · Administrator
 
 You want a seat to say which way the chair faces, what comes with it and when it is out of service.
 
-
 ![](assets/help/images/user-space-editor-seat.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -5262,17 +4690,13 @@ You want a seat to say which way the chair faces, what comes with it and when it
 
 **See also:** [NFC badge check-in](help:user.badges.nfc)
 
-
 ### The workspace ID
 
 **Audience:** Owner · Administrator
 
 You want people to find your space and ask to join. The **Workspace ID & QR** screen shows the member invite: a QR code and the ID behind it.
 
-
 ![](assets/help/images/user-workspace-code.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -5289,17 +4713,13 @@ You want people to find your space and ask to join. The **Workspace ID & QR** sc
 
 **See also:** [Administrator invite](help:user.workspace.code.admin) · [Invite someone](help:user.workspace.code.invite)
 
-
 ### Invite an administrator
 
 **Audience:** Owner
 
 You want to bring in a person who will help run the space. The **Administrator invite** tab gives you a code for exactly one person.
 
-
 ![](assets/help/images/user-workspace-code-admin.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -5314,17 +4734,13 @@ You want to bring in a person who will help run the space. The **Administrator i
 
 **See also:** [The workspace ID](help:user.workspace.code) · [The role matrix](help:user.roles.matrix)
 
-
 ### Invite someone by message
 
 **Audience:** Owner · Administrator
 
 You want to send a friendly, ready-made invitation instead of a bare code.
 
-
 ![](assets/help/images/user-workspace-code-invite.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -5341,17 +4757,13 @@ You want to send a friendly, ready-made invitation instead of a bare code.
 
 **See also:** [The workspace ID](help:user.workspace.code)
 
-
 ### Open weekdays
 
 **Audience:** Owner · Administrator with the permission
 
 You want the space to be open only on the days you work. The **Availability** screen starts with the days of the week.
 
-
 ![](assets/help/images/user-workspace-availability--open-weekdays.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -5365,17 +4777,13 @@ You want the space to be open only on the days you work. The **Availability** sc
 
 **See also:** [Closure days](help:user.workspace.availability.closure-days) · [Granularity](help:user.workspace.availability.granularity)
 
-
 ### Granularity
 
 **Audience:** Owner · Administrator with the permission
 
 You want bookings to follow a rhythm that suits your space: half days, full days, or any time you like.
 
-
 ![](assets/help/images/user-workspace-availability--granularity.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -5389,17 +4797,13 @@ You want bookings to follow a rhythm that suits your space: half days, full days
 
 **See also:** [Working hours](help:user.workspace.availability.working-hours)
 
-
 ### Working hours
 
 **Audience:** Owner · Administrator with the permission
 
 You want a morning, an afternoon and a day to mean the same thing everywhere.
 
-
 ![](assets/help/images/user-workspace-availability--working-hours.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -5416,17 +4820,13 @@ You want a morning, an afternoon and a day to mean the same thing everywhere.
 
 **See also:** [Outside the opening hours](help:user.workspace.availability.outside-hours)
 
-
 ### Closure days
 
 **Audience:** Owner · Administrator with the permission
 
 You want a holiday, a week in August or a day for the plumber to close the space without anyone booking it.
 
-
 ![](assets/help/images/user-workspace-availability--closure-days.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -5440,7 +4840,6 @@ You want a holiday, a week in August or a day for the plumber to close the space
 - Days that are already invoiced cannot be turned into closure days by the public holidays generator.
 
 **See also:** [Public holidays](help:user.workspace.availability.public-holidays)
-
 
 ### Public holidays
 
@@ -5464,17 +4863,13 @@ You want a whole year of public holidays as closure days in one go.
 
 **See also:** [Closure days](help:user.workspace.availability.closure-days)
 
-
 ### Booking policies
 
 **Audience:** Owner · Administrator with the permission
 
 You want to relax or tighten the rules of booking. Whatever you set here holds on every way of booking: the app, a scanned code and the kiosk.
 
-
 ![](assets/help/images/user-workspace-availability--policies.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -5489,7 +4884,6 @@ You want to relax or tighten the rules of booking. Whatever you set here holds o
 - The line **What the plan tells apart** below it explains the states members see on the plan.
 
 **See also:** [Allow past bookings](help:user.workspace.availability.allow-past) · [Admins may check members out](help:user.workspace.availability.admin-checkout) · [Booking limits](help:user.workspace.availability.limits)
-
 
 ### Allow past bookings
 
@@ -5508,7 +4902,6 @@ You want members to record a booking after the fact, for a space that notes atte
 
 **See also:** [Booking policies](help:user.workspace.availability.policies)
 
-
 ### Administrators may check out
 
 **Audience:** Owner · Administrator with the permission
@@ -5526,17 +4919,13 @@ You want staff to close the room in the evening and end the check-ins people for
 
 **See also:** [Booking policies](help:user.workspace.availability.policies)
 
-
 ### Outside the opening hours
 
 **Audience:** Owner · Administrator with the permission
 
 You want to say what happens when somebody arrives early or stays late. One answer applies to every granularity.
 
-
 ![](assets/help/images/user-workspace-availability--outside-hours.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -5553,17 +4942,13 @@ You want to say what happens when somebody arrives early or stays late. One answ
 
 **See also:** [Working hours](help:user.workspace.availability.working-hours)
 
-
 ### Booking limits
 
 **Audience:** Owner · Administrator with the permission
 
 You want to say how far ahead people may book, how short or long a booking may be, and how many they may hold at once.
 
-
 ![](assets/help/images/user-workspace-availability--limits.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -5580,17 +4965,13 @@ You want to say how far ahead people may book, how short or long a booking may b
 
 **See also:** [Booking policies](help:user.workspace.availability.policies)
 
-
 ### Switch whole processes on or off
 
 **Audience:** Owner · Co-owner
 
 You want a bird's-eye view of what the space can do, and to switch a whole area on at once. The **Features** screen opens on one card per business process.
 
-
 ![](assets/help/images/user-features-processes.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -5607,17 +4988,13 @@ You want a bird's-eye view of what the space can do, and to switch a whole area 
 
 **See also:** [A feature switch](help:user.features.switch)
 
-
 ### A feature switch
 
 **Audience:** Owner · Co-owner
 
 You want to turn one single feature on or off.
 
-
 ![](assets/help/images/user-features-switches.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -5636,17 +5013,13 @@ You want to turn one single feature on or off.
 
 **See also:** [Switch whole processes on or off](help:user.features.processes)
 
-
 ### What kind of business is it?
 
 **Audience:** Owner · Administrator with the permission
 
 You run a studio, a practice or a salon rather than a coworking space, and want the app to match. The setup guide asks it on its first step; you can change it here later.
 
-
 ![](assets/help/images/user-workspace-settings--business-kind.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -5670,17 +5043,13 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 **See also:** [Features](help:user.features.processes)
 
-
 ### Country
 
 **Audience:** Owner · Administrator with the permission
 
 You want the space to know where it is established. **Workspace** lists its sections: on a computer the list stays beside the section you read, on a phone the list comes first and a section opens in its place.
 
-
 ![](assets/help/images/user-workspace-settings--country.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -5696,17 +5065,13 @@ You want the space to know where it is established. **Workspace** lists its sect
 
 **See also:** [Currency and time zone](help:user.workspace.settings.currency-timezone)
 
-
 ### Currency and time zone
 
 **Audience:** Owner · Administrator with the permission
 
 You want prices and days to be counted the way your space counts them.
 
-
 ![](assets/help/images/user-workspace-settings--currency-timezone.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -5721,17 +5086,13 @@ You want prices and days to be counted the way your space counts them.
 
 **See also:** [Country](help:user.workspace.settings.country)
 
-
 ### Workspace language
 
 **Audience:** Owner · Administrator with the permission
 
 You want invitations and documents to speak the language of your community.
 
-
 ![](assets/help/images/user-workspace-settings--language.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -5746,17 +5107,13 @@ You want invitations and documents to speak the language of your community.
 
 **See also:** [Invitation message](help:user.workspace.settings.invitation-message)
 
-
 ### Paper of the documents
 
 **Audience:** Owner · Administrator with the permission
 
 You want your invoices and letters printed on the paper your country uses.
 
-
 ![](assets/help/images/user-workspace-settings--paper.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -5775,7 +5132,6 @@ You want your invoices and letters printed on the paper your country uses.
 
 **See also:** [Country](help:user.workspace.settings.country)
 
-
 ### Master data
 
 **Audience:** Owner · Administrator with the permission
@@ -5793,16 +5149,13 @@ Master data is the lists your business is set up with and that its pickers read:
 - You see a card only when you may open its screen: its feature is on and you hold its permission.
 - A count that cannot be read says so, with **Try again**; it is never shown as 0.
 
-
 #### Measures and taxes
 
 **Units of measure** with their conversions, and **VAT rates**. The units are always here, whether or not the **Units of measure** feature is on.
 
-
 #### Catalogue
 
 **Items**, **Item groups** and **Services**: what the business stocks and sells.
-
 
 #### Places and stock
 
@@ -5810,11 +5163,9 @@ Master data is the lists your business is set up with and that its pickers read:
 
 **Session rooms**: see [Session rooms](help:user.sessions.rooms).
 
-
 #### Partners
 
 **Suppliers**, **Billing customers** and **Customer groups**.
-
 
 #### Organisation
 
@@ -5825,7 +5176,6 @@ Master data is the lists your business is set up with and that its pickers read:
 **Number sequences**: how each journal numbers its documents (prefix, date, digits, when the counter restarts), when the **Number sequences** feature is on and you hold **Manage tariffs and billing rules**. The card opens [Number sequences](app:/settings/number-sequences).
 
 **Retention policies** and **Data stores**, when the business keeps its privacy records (see [Privacy records](help:user.workspace.settings.privacy-records)).
-
 
 ### Session rooms
 
@@ -5845,7 +5195,6 @@ You keep the rooms your sessions are given in: their kind and how many people ea
 - **Kind of room** is matched with the kind of room a service asks for; leave it empty for any kind. Choose one from the list, or make another one with **New kind**; two spellings of the same word are one kind.
 
 **See also:** [Practitioners](help:user.sessions.practitioners)
-
 
 ### Practitioners
 
@@ -5867,13 +5216,11 @@ You keep who gives your sessions, the services each one gives, and when they wor
 - **Account** links the person to their membership: open them and tap **Change**, then choose an active member who is no practitioner yet. They then find the classes they give under their own, and are told; **Take the link back** ends it, and statements confirmed for them stay theirs. It is written at once, not with **Save**, and asks for the right to manage the services and the right to manage the members.
 - A teacher who runs their own business on the app can be linked to it, with its consent: open the teacher and use **Linked business** (see [Work with a linked business](help:user.money.customers.link) for the code).
 
-
 #### Hours and exceptions
 
 **Weekly hours**: each line is a day with a start and an end; **Add hours** adds the next day over the business's working day. **Exceptions**: a date with a start and an end, and **Works in these hours** switched on for extra hours or off for hours not worked. Two lines of one day may touch (9:00–12:00 and 12:00–14:00) but never overlap; an exception needs its date. A line that breaks a rule says so under it, and nothing is saved until it is corrected.
 
 **Taken elsewhere**: a practitioner can let your business know when they are taken at another business on the same server. You learn the start and the end only, as time away: no appointment is offered then, and a class is not moved to it. Of a business on another server nothing is known, which never means that the person is free. **Minutes needed between two places** (0 to 240): when a moved class leaves less time than that, the planner says that the time to get there is short. Go on with a reason, which is kept with the change, or go back to the draft. Customers are not affected.
-
 
 #### Engagements
 
@@ -5881,11 +5228,9 @@ How the person works for the business, each with its dates; several can run at o
 
 **See also:** [Session rooms](help:user.sessions.rooms) · [Offered as a session](help:user.money.services.session)
 
-
 #### Sessions waiting for an engagement
 
 Under the practitioners, the sessions still to come whose engagement is to be chosen. A session is given under its practitioner's engagement in force on its day that covers its service, and takes it by itself when there is exactly one; **Not stated** counts only when no stated engagement covers it. A session waits when **Several engagements could be chosen** — choose one under **Given as** —, when its engagement has ended by then (ending an engagement lists its sessions still to come), or when **No engagement covers this service on that day**: then change the practitioner's engagements. A choice made over someone else's is refused and the list is read again. A completed session keeps the engagement it was given under, even when that engagement ends later. The seller of a session is always the business; nothing here bills or pays anyone.
-
 
 ### Timetable
 
@@ -5912,7 +5257,6 @@ You put your classes on the week once; their sessions are made for the coming we
 
 **See also:** [Plan classes in the Calendar](help:user.sessions.planner) · [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
 
-
 #### Your first class
 
 A studio with no classes, teachers or rooms yet puts its first class on the timetable in one form.
@@ -5928,7 +5272,6 @@ A studio with no classes, teachers or rooms yet puts its first class on the time
 - When a day cannot be saved, because the teacher or the room is taken, nothing is saved and the form keeps what you typed.
 
 **See also:** [Offered as a session](help:user.money.services.session) · [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
-
 
 #### A course on the timetable
 
@@ -5946,7 +5289,6 @@ A course is a run of sessions that people book and owe as one thing: six Monday 
 
 **See also:** [Book a course](help:user.sessions.course) · [Roster](help:user.sessions.roster)
 
-
 #### Teachers and organisers
 
 Several people can lead a class together: teachers, who give it, and organisers, who welcome the people and check them in.
@@ -5963,7 +5305,6 @@ Several people can lead a class together: teachers, who give it, and organisers,
 - To close a date for booking, set its **Places** to the number already booked. Nobody else can book, and whoever asks waits for a place.
 
 **See also:** [Practitioners](help:user.sessions.practitioners) · [Roster](help:user.sessions.roster)
-
 
 ### Plan classes in the Calendar
 
@@ -5986,7 +5327,6 @@ One week is not like the others: a teacher is away, a room is taken, a class is 
 - **By project** gives each project a row with its dated work; a tap opens the project. It is offered to who issues invoices from Sales.
 
 **See also:** [Timetable](help:user.sessions.timetable) · [Reserve a room](help:user.sessions.reserve-room) · [Day, week, month and list in the Calendar](help:user.reserve.calendar-views)
-
 
 ### Passes and memberships
 
@@ -6011,7 +5351,6 @@ You keep what your business sells to pay for its sessions: a pass of a number of
 - A product is never deleted: tap **Retire** to stop selling it, and **Bring back** from the **Retired** list.
 
 **See also:** [Session rooms](help:user.sessions.rooms)
-
 
 ### Classes
 
@@ -6039,7 +5378,6 @@ You book a place in the business's classes of the coming weeks (8 unless the bus
 - With a screen reader, each button names its class: its day, time, room and practitioner.
 - A course is booked whole: every one of its sessions, or none ([Book a course](help:user.sessions.course)).
 
-
 ### Book a course
 
 **Audience:** Member · Administrator · Owner
@@ -6061,7 +5399,6 @@ You book a course as one thing: one button gives you a place on every date to co
 - Giving up one evening frees your place that evening and changes no amount. When the business calls off one evening of several, it settles that with you.
 
 **See also:** [Classes](help:user.sessions.booking) · [Ask to join a class](help:user.sessions.requests)
-
 
 ### Ask to join a class
 
@@ -6086,7 +5423,6 @@ Some classes are joined on request: you ask, and the studio accepts or declines.
 
 **See also:** [Classes](help:user.sessions.booking)
 
-
 ### What I hold
 
 **Audience:** Member · Administrator · Owner
@@ -6105,7 +5441,6 @@ Your passes, trials, single sessions and memberships in the business you are in:
 - A pass sold and not yet paid shows **Waiting for its payment**; it pays for a session once its payment is settled.
 - Frozen dates move the end of a pass by as many days; a session on those dates is not paid from it.
 - To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.
-
 
 ### Withdraw from a pass bought online
 
@@ -6126,7 +5461,6 @@ Send a notice that you withdraw from a pass or a membership you bought online, a
 - What was not used is credited with a credit note. The app moves no money: the business says whether it was refunded or kept as your credit.
 - Where no period is recorded, your notice is kept and your pass stays as it is until the business decides.
 - For the business: open notices stand on **Payments to match**, and each one on its invoice. Whoever manages the billing settles them; accepting a notice or trying its credit again also needs the right to issue invoices.
-
 
 ### Notices I get
 
@@ -6149,7 +5483,6 @@ When the business sends session notices, you are told in your account and by pus
 - If a push cannot reach your phone, the entry in your account stays, and your booking is not touched.
 - If you teach classes, three more switches appear: someone books one of your classes after its cancellation deadline, someone cancels their place after it, and a class of yours called off because too few people booked. Each entry opens the class's people. You are not told what you did yourself, and once another teacher takes a class, its notices are no longer yours.
 - If the business sells passes, one more switch appears: **My pass ends soon**. A pass, a trial or a membership sold for a time is told once in your account and by push when its last day comes near, with its name and that day; the entry opens what you hold, where you renew it. Nothing is told if you renewed it, if it was extended or used up, or if a running subscription renews it. The business sets how many days ahead in its settings (Classes: tell a holder their pass ends soon); 0 tells nobody.
-
 
 ### Book an appointment
 
@@ -6180,7 +5513,6 @@ When the business gives appointments (a massage, a private class), you book one 
 - For the business: under **Settings values**, below the settings of the appointments and while a deposit is asked (by the business or by one of its services), **Deposits kept on a late cancellation** sets how a kept deposit is treated: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. The treatment your country suggests is preselected; confirm it with your accountant, then tap **Confirm this choice**. Until you do, every deposit is returned. The settings' history keeps who chose and when. A credit note is settled with the person as any credit note is (refunded, or set against an invoice); nothing is refunded automatically.
 - In **Me**, an appointment shows as one, beside your classes and your places. An assistant you connected can book an appointment for you, under the same rules.
 
-
 ### Keep a customer's client record
 
 **Audience:** Member · Administrator · Owner
@@ -6204,7 +5536,6 @@ A customer's client record keeps notes about them for one purpose, and the conse
 - **Who read this client's record** opens a list of who opened something, when, on what ground, what was opened and how many note revisions, the newest first; tap a line to see what that person read. Only people with the right **See who read client records** see it: the owner, and whoever the owner gives it to on the roles page. The list never says what a record holds, and it opens none.
 - The record administrator can **Export the record for the client**, for example when the client asks for it. Say why: the reason is kept, and the client can read it in the export of their own data. The file (JSON) holds the records, every version of the notes, the consents and the assignments. It leaves out, and says so, whether the business has to keep a record longer and who read it. Every export stands in the list of who read.
 - A file that was exported, printed or passed on lies outside DesKilo: what is changed or removed here later does not change those copies.
-
 
 ### Dispose of client records
 
@@ -6256,7 +5587,6 @@ If somebody changed the record in the meantime, the page says so and shows it an
 - What is not covered: copies outside DesKilo, such as exported files and printouts, and backups until they run out.
 - The business sets its periods and answers for them. DesKilo suggests none.
 
-
 ### Employment and employees
 
 **Audience:** Owner · Administrator
@@ -6282,7 +5612,6 @@ The history keeps every version. An amount nobody gave reads "Amount not given" 
 **The page Employees** stands in the menu for whoever holds one of the two rights. It lists since when, the amount, the basis, the due day, the account and the next change of each person, with a total for each currency. Whoever has no amount is named beside the total.
 
 **Absences** stand on the same record for whoever holds the right to manage members, while absences are on: ask for time away for this person, report them away now, and end it when they are back. The person sees it in Me. The reason is not shown on the record.
-
 
 ### Roster
 
@@ -6314,7 +5643,6 @@ The people booked into a class, who came and who did not: check them in as they 
 - A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one.
 - If the connection drops, tap **Add and check in** again: the person is never added twice.
 
-
 ### Reserve a room
 
 **Audience:** Administrator · Owner
@@ -6342,7 +5670,6 @@ A practitioner holds a room for a time, and nobody else is given a class, an app
 
 **See also:** [Roster](help:user.sessions.roster) · [Timetable](help:user.sessions.timetable)
 
-
 ### Hire a room for your own clients
 
 **Audience:** Administrator · Owner
@@ -6369,7 +5696,6 @@ A practitioner who reserves a room for their own clients pays its price. They re
 
 **See also:** [Reserve a room](help:user.sessions.reserve-room)
 
-
 ### Requests to join
 
 **Audience:** Administrator · Owner
@@ -6393,7 +5719,6 @@ Accept or decline the requests to join a class that wait for a decision, and set
 - A service's way to join is set on the service (**Way to join**), the business's in **Classes: way to join**. Only whoever manages the services sets a session's own.
 
 **See also:** [Roster](help:user.sessions.roster)
-
 
 ### Book for a client
 
@@ -6422,7 +5747,6 @@ Staff book any client into a coming class, or an appointment with any practition
 - At the desk, on a large window, tap an appointment still to come and **Reassign** to hand it to another practitioner at the same time: pick the **Practitioner** among those who give the service, keep the room or pick another free one of the same kind under **Room**, and tap **Reassign**. You can also drag the appointment to the row of the other practitioner. The client keeps the same booking.
 - Reassigning needs **Manage reservations of others** or **Manage services & packages**. The server refuses a practitioner who does not give the service, one who is not working or not free then (it names their next free time), and a room that is not free then; nothing changes when it refuses.
 
-
 ### Clients
 
 **Audience:** Member · Administrator · Owner
@@ -6443,7 +5767,6 @@ The people who come to your sessions, as a table: what each holds and until when
 - A practitioner with **See the rosters of classes**, **Check people in to classes** or **Book appointments for my clients** sees their own clients only, with the last visit with them. They see nothing of what a client holds, no late cancellation and no no-show.
 - The **Open** column and the **With an open amount** chip are there only for whoever holds **View workspace finances** or **Issue invoices & match payments**. Each currency stands on its own line; amounts in two currencies are never added.
 - A missing product is made from the sale with **New pass or membership**, if you may manage the services. A sale writes an invoice: while invoices to customers are switched off, it is refused and says so. If the connection drops, tap **Sell a pass** again: it is sold once.
-
 
 ### Fee statements
 
@@ -6471,7 +5794,6 @@ A fee is what a freelance teacher earns for a session or an hour. One statement 
 - An employee gets no fee and no statement. A fee that paid a confirmed session can be ended, not changed.
 - DesKilo does not pay the teacher, does not issue the teacher's invoice and withholds no tax.
 
-
 ### Privacy records
 
 **Audience:** Owner · Administrator with the permission
@@ -6491,17 +5813,13 @@ A business may keep its privacy records: its **Retention policies**, how long it
 - Two active records of one kind cannot share a name. A record is never deleted, only retired.
 - A period is a whole number of months from 1 to 1200.
 
-
 ### Units of measure
 
 **Audience:** Owner · Administrator with the permission
 
 Your items, quotes and invoices are measured in units, and some units convert into others: 1 km is 1000 m. Every business starts with the usual ones (piece, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); you add your own, such as a cable drum of 50 m.
 
-
 ![](assets/help/images/user-workspace-settings--units.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -6519,7 +5837,6 @@ Your items, quotes and invoices are measured in units, and some units convert in
 - The units are always here. The **Units of measure** feature under **Features** decides whether quotes and invoices offer your own units and whether the pickers of an item offer every unit; while it is off they offer the usual units only.
 
 **See also:** [Paper of the documents](help:user.workspace.settings.paper)
-
 
 ### Devices
 
@@ -6558,7 +5875,6 @@ A till board is the small screen at the counter that takes payments. You connect
 - Each board's card shows the firmware it runs and **Last contact** with the date and time the server last heard from it, or **No contact yet**. It is a time, not a sign that the board is on now: read it against the clock.
 - A code never holds 0, O, 1, I or L. One wrong character, or two swapped, is refused at once, in words under the field; capitals, spaces and dashes do not matter.
 
-
 ### Install on a board
 
 **Audience:** Owner · Administrator with the permission
@@ -6588,7 +5904,6 @@ A new board, or one to start again, is installed from the computer it is plugged
 - **Update** writes a newer package of the same board and keeps its settings, its identity and its unsettled sales. **Repair** writes the same version again, and keeps them too. Neither asks for the networks.
 - **Configure**, beside a board that said who it is, chooses its use, its place or what it shows, as on its card, without writing it; then the app waits until the board shows its new use.
 
-
 ### Update a board
 
 **Audience:** Owner · Administrator with the permission
@@ -6611,7 +5926,6 @@ A board's firmware is updated by the link it uses. A board on Wi-Fi takes a newe
 - **Rollback.** After the restart the new firmware is on trial. Its records must open, and its screen and its touch or keys must work at once; the server must answer within six tries, 30 seconds apart. Until then no payment is taken and no record changes. When a check fails, or the board restarts before the firmware was accepted, the board goes back by itself to the firmware it came from. An update over Wi-Fi never brings an older version.
 - **Repair** writes the version the board runs again, over its cable, after it failed to start or to pass its checks: the way back for a board that no longer comes up. A board whose version is not known can be repaired too. A package of another version is refused.
 - **Update** and **Repair** keep the board's settings, its identity and its unsettled sales, and do not ask for the Wi-Fi networks. A package that would write over them is refused before anything is written. Before writing, the app keeps a backup of the board's memory on this device, as for an install, and an update that stopped offers **Resume** or **Start again** on the same port.
-
 
 ### Organisation
 
@@ -6642,7 +5956,6 @@ Your business has sites abroad, in another country or another currency. Each of 
 
 **See also:** [Country](help:user.workspace.settings.country)
 
-
 ### My businesses
 
 **Audience:** Owner · Administrator
@@ -6665,17 +5978,13 @@ You run two businesses or more and want to see at a glance where each stands tod
 
 **See also:** [Organisation](help:user.workspace.settings.organisation)
 
-
 ### Letterhead address
 
 **Audience:** Owner · Administrator with the permission
 
 You want your postal address on the paper the space sends out.
 
-
 ![](assets/help/images/user-workspace-settings--address.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -6689,17 +5998,13 @@ You want your postal address on the paper the space sends out.
 
 **See also:** [Country](help:user.workspace.settings.country)
 
-
 ### WhatsApp group
 
 **Audience:** Owner · Administrator with the permission
 
 You want members to find your community's WhatsApp group.
 
-
 ![](assets/help/images/user-workspace-settings-community--whatsapp-group.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -6714,17 +6019,13 @@ You want members to find your community's WhatsApp group.
 
 **See also:** [Invitation message](help:user.workspace.settings.invitation-message)
 
-
 ### Invitation message
 
 **Audience:** Owner · Administrator with the permission
 
 You want invitations to sound like you, in every language you use.
 
-
 ![](assets/help/images/user-workspace-settings-community--invitation-message.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -6741,17 +6042,13 @@ You want invitations to sound like you, in every language you use.
 
 **See also:** [Invite someone by message](help:user.workspace.code.invite)
 
-
 ### Start new members the same way
 
 **Audience:** Owner · Administrator with the permission
 
 You want everyone who joins to begin with the same subscription and the same rule for when their days run out.
 
-
 ![](assets/help/images/user-workspace-settings-members--defaults.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -6768,7 +6065,6 @@ You want everyone who joins to begin with the same subscription and the same rul
 - A member's own subscription is set later, on the member's page.
 
 **See also:** [A member's subscription](help:user.members.subscription)
-
 
 ### Set up the calendars
 
@@ -6791,17 +6087,13 @@ A studio plans in steps of five minutes, an office books by the half day. Say on
 
 **See also:** [Day, week, month and list in the Calendar](help:user.reserve.calendar-views) · [Timetable](help:user.sessions.timetable)
 
-
 ### Wording
 
 **Audience:** Owner · Administrator with the permission
 
 You want the app to use your words: another name for a seat, for a status on the plan, for a tab.
 
-
 ![](assets/help/images/user-workspace-settings-wording.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -6818,17 +6110,13 @@ You want the app to use your words: another name for a seat, for a status on the
 
 **See also:** [Colours](help:user.workspace.settings.colours)
 
-
 ### Colours
 
 **Audience:** Owner · Administrator with the permission
 
 You want the app to wear your colour. Pick one and the app derives its light and dark themes from it.
 
-
 ![](assets/help/images/user-workspace-settings-colours--colours.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -6845,17 +6133,13 @@ You want the app to wear your colour. Pick one and the app derives its light and
 
 **See also:** [Pattern](help:user.workspace.settings.pattern) · [Symbol and emblem](help:user.workspace.settings.branding)
 
-
 ### Pattern
 
 **Audience:** Owner · Administrator with the permission
 
 You want your space easy to tell apart from the others a person belongs to.
 
-
 ![](assets/help/images/user-workspace-settings-colours--pattern.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -6869,17 +6153,13 @@ You want your space easy to tell apart from the others a person belongs to.
 
 **See also:** [Colours](help:user.workspace.settings.colours)
 
-
 ### Symbol and emblem
 
 **Audience:** Owner · Administrator with the permission
 
 You want a small mark that stands for the space: letters on a colour, or your own logo.
 
-
 ![](assets/help/images/user-workspace-settings-colours--branding.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -6895,17 +6175,13 @@ You want a small mark that stands for the space: letters on a colour, or your ow
 
 **See also:** [Colours](help:user.workspace.settings.colours)
 
-
 ### Desk transparency
 
 **Audience:** Owner · Administrator with the permission
 
 You drew the plan over a photograph and want the room to show through the furniture.
 
-
 ![](assets/help/images/user-workspace-settings-appearance--desk-transparency.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -6920,7 +6196,6 @@ You drew the plan over a photograph and want the room to show through the furnit
 
 **See also:** [Draw rooms, desks and seats](help:user.space.editor.rooms)
 
-
 ### Public workspace page
 
 **Audience:** Owner
@@ -6929,10 +6204,7 @@ You want people outside your space to find it and see what it offers.
 
 Choose **Facilities** and **Accessibility** only for facts you can confirm. Leaving a choice unchecked publishes no information about that fact; it does not mean the business is inaccessible. **Opening hours** follow the configured weekdays, working hours and timezone for a business with bookable places. Use **Edit availability** to change them. Until those hours are configured, the page says **Not published**. A business without bookable places can write a regular-hours note in its own timezone. These are regular hours, not a promise of live availability or a list of closures. Saving another field keeps these facts; clearing a choice removes it from the published list.
 
-
 ![](assets/help/images/user-workspace-settings-public-page.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -6949,7 +6221,6 @@ Choose **Facilities** and **Accessibility** only for facts you can confirm. Leav
 
 **See also:** [Discover and the public network](help:user.collaborate.discover)
 
-
 ### The role matrix
 
 **Audience:** Owner · Co-owner
@@ -6958,10 +6229,7 @@ You want to decide which permissions each role holds. **Roles** shows one card p
 
 [Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-access) · Sam can teach a class without seeing the studio’s accounts. Compare the teaching role with Sam’s separate freelance workspace.
 
-
 ![](assets/help/images/user-roles-matrix.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -6978,17 +6246,13 @@ You want to decide which permissions each role holds. **Roles** shows one card p
 
 **See also:** [Roles this space defines](help:user.roles.space) · [Co-owners](help:user.roles.co-owners)
 
-
 ### Roles this space defines
 
 **Audience:** Owner · Co-owner
 
 You want roles that fit your space, such as a host or an accountant, on top of the basic ones.
 
-
 ![](assets/help/images/user-roles-space.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7006,7 +6270,6 @@ You want roles that fit your space, such as a host or an accountant, on top of t
 - Nobody can give a role to themselves. A role that manages roles can only be given by the owner.
 
 **See also:** [The role matrix](help:user.roles.matrix)
-
 
 ### Co-owners
 
@@ -7027,7 +6290,6 @@ You want the space to survive if you ever step away.
 - Co-owners are part of the **Co-owners** feature.
 
 **See also:** [Co-ownership](help:user.members.co-ownership) · [The role matrix](help:user.roles.matrix)
-
 
 ### Kiosk mode: A wall tablet for check-in
 
@@ -7055,17 +6317,13 @@ You want a tablet by the door where people check in with a badge.
 
 **See also:** [NFC badge check-in](help:user.badges.nfc) · [Space QR codes (PDF)](help:user.workspace.export.space-qr)
 
-
 ### NFC badge check-in
 
 **Audience:** Owner · Administrator
 
 You want members to check in by tapping a card, with no phone.
 
-
 ![](assets/help/images/user-badges-nfc.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7085,18 +6343,13 @@ You want members to check in by tapping a card, with no phone.
 
 **See also:** [A wall tablet for check-in](help:user.kiosk.mode)
 
-
-
 ### Add a document to the library
 
 **Audience:** Owner · Administrator
 
 You want to gather your statutes, guides, statements and minutes in one place for the members who need them. The library holds links, not files.
 
-
 ![](assets/help/images/user-documents-add.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7112,7 +6365,6 @@ You want to gather your statutes, guides, statements and minutes in one place fo
 - Members who may open the library see the documents they are allowed to, grouped by category.
 
 **See also:** [Document title](help:user.documents.title) · [Link](help:user.documents.url) · [Visible to](help:user.documents.role)
-
 
 ### Document title
 
@@ -7131,7 +6383,6 @@ You want members to recognise a document at a glance.
 
 **See also:** [Add a document to the library](help:user.documents.add)
 
-
 ### Link
 
 **Audience:** Owner · Administrator
@@ -7149,7 +6400,6 @@ You want the document to open where it already lives.
 
 **See also:** [Stored on](help:user.documents.provider)
 
-
 ### Stored on
 
 **Audience:** Owner · Administrator
@@ -7165,7 +6415,6 @@ You want members to see where the document is kept.
 - It is a label with an icon. Nothing is fetched for you.
 
 **See also:** [Link](help:user.documents.url)
-
 
 ### Category
 
@@ -7183,7 +6432,6 @@ You want the library to read like a tidy shelf.
 
 **See also:** [Visible to](help:user.documents.role)
 
-
 ### Visible to
 
 **Audience:** Owner · Administrator
@@ -7200,17 +6448,13 @@ You want some documents for everyone and some for the board only.
 
 **See also:** [Add a document to the library](help:user.documents.add)
 
-
 ### Export the space (XML)
 
 **Audience:** Owner · Administrator with the permission
 
 You want a file with the floor plan and settings, to keep as a backup, to reuse or to move to another space.
 
-
 ![](assets/help/images/user-workspace-settings-tools--tools.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -7224,7 +6468,6 @@ You want a file with the floor plan and settings, to keep as a backup, to reuse 
 - The file is saved on your device.
 
 **See also:** [Import the space (XML)](help:user.workspace.export.space-import)
-
 
 ### Import the space (XML)
 
@@ -7247,17 +6490,13 @@ You want to apply an exported file to a space.
 
 **See also:** [Export the space (XML)](help:user.workspace.export.space-xml)
 
-
 ### Export the configuration (PDF)
 
 **Audience:** Owner · Administrator with the permission
 
 You want a document of every parameter, to read, sign or give to an accountant.
 
-
 ![](assets/help/images/user-workspace-export-reports.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7269,7 +6508,6 @@ You want a document of every parameter, to read, sign or give to an accountant.
 - It is a complete snapshot of settings, members and the floor plan. It is a record, not a backup: only the XML can be imported back.
 
 **See also:** [Export the space (XML)](help:user.workspace.export.space-xml)
-
 
 ### Workspace report
 
@@ -7287,7 +6525,6 @@ You want the space as a document: its places, prices and rules.
 - It is made by the report editor's workspace template, so its look follows the design you chose.
 
 **See also:** [Export the configuration (PDF)](help:user.workspace.export.config-pdf)
-
 
 ### Space QR codes (PDF)
 
@@ -7309,7 +6546,6 @@ You want a QR card on every seat, desk, office and floor, so people book or chec
 
 **See also:** [A wall tablet for check-in](help:user.kiosk.mode)
 
-
 ### Export the data (Excel)
 
 **Audience:** Owner · Administrator with the permission
@@ -7327,7 +6563,6 @@ You want your figures in a spreadsheet for your own analysis.
 - It needs the **Data export (Excel)** feature and the permission to export data. It is an export only: nothing reads it back.
 
 **See also:** [Export the space (XML)](help:user.workspace.export.space-xml)
-
 
 ### Sites
 
@@ -7349,7 +6584,6 @@ You run more than one address, and want each level and member to belong to the r
 - **Delete this site** sends its levels and members back to the default site.
 - A site that is its own legal entity can carry its own registration and VAT number.
 
-
 ## Members, plans and billing
 
 This chapter is for owners and billing administrators. It follows the money from the person to the price list: who is in your space and on which plan, how each plan is priced, what else you sell, how members pay you, and the costs you pay yourself.
@@ -7361,17 +6595,13 @@ In this chapter:
 - [Payment instructions and online payments](help:user.money.payments.methods): how members pay you
 - [Scheduled expenses](help:user.money.expenses.schedule): costs that come back on their own
 
-
 ### Members & plans
 
 **Audience:** Administrator · Owner
 
 You want to see who is in your space, on which plan, and open anyone to change their settings.
 
-
 ![](assets/help/images/user-members-list.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7390,7 +6620,6 @@ You want to see who is in your space, on which plan, and open anyone to change t
 - Administrators reach this screen too; the controls that change money or roles stay with the owner.
 
 **See also:** [Invite a member](help:user.members.invite) · [Billing](help:user.money.billing.fee-bands)
-
 
 ### Invite a member
 
@@ -7411,17 +6640,13 @@ You want someone to join your space.
 
 **See also:** [Pending and paused members](help:user.members.pending) · [Add a managed profile](help:user.members.managed)
 
-
 ### Add a managed profile
 
 **Audience:** Administrator · Owner
 
 Someone has no account yet, but you want to book, invoice and manage for them. You create a profile, run it yourself, and hand it over when the person joins.
 
-
 ![](assets/help/images/user-members-managed.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7440,17 +6665,13 @@ Someone has no account yet, but you want to book, invoice and manage for them. Y
 
 **See also:** [The member page](help:user.members.page)
 
-
 ### The member page
 
 **Audience:** Administrator · Owner
 
 You want everything about one person on a single page: who they are, what they booked, how to reach them, what they owe, and every setting you can change.
 
-
 ![](assets/help/images/user-members-page--top.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7468,17 +6689,13 @@ You want everything about one person on a single page: who they are, what they b
 
 **See also:** [The member's actions](help:user.members.actions) · [Roles and co-owners](help:user.roles.matrix)
 
-
 ### The member's actions
 
 **Audience:** Administrator · Owner
 
 You want to know which setting lives where, and who may change it.
 
-
 ![](assets/help/images/user-members-actions--membership.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7496,17 +6713,13 @@ You want to know which setting lives where, and who may change it.
 
 **See also:** [Booking rules](help:user.members.reservation-limit) · [Billing group](help:user.members.subscription)
 
-
 ### Pending and paused members
 
 **Audience:** Administrator · Owner
 
 A newcomer waits for your decision, or a member takes a break, and you want the space to treat them accordingly.
 
-
 ![](assets/help/images/user-members-pending--membership.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7524,17 +6737,13 @@ A newcomer waits for your decision, or a member takes a break, and you want the 
 
 **See also:** [Invite a member](help:user.members.invite)
 
-
 ### A member's subscription
 
 **Audience:** Owner
 
 You want to set which share of the month's days a member is entitled to. The share picks the fee band, and the band sets the monthly price.
 
-
 ![](assets/help/images/user-members-subscription.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7550,17 +6759,13 @@ You want to set which share of the month's days a member is entitled to. The sha
 
 **See also:** [Fee bands](help:user.money.billing.fee-bands) · [When days run out](help:user.members.overage-policy)
 
-
 ### When days run out
 
 **Audience:** Owner
 
 You want to decide what happens when a member has used their whole monthly allowance.
 
-
 ![](assets/help/images/user-members-overage-policy.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7574,17 +6779,13 @@ You want to decide what happens when a member has used their whole monthly allow
 
 **See also:** [A member's subscription](help:user.members.subscription)
 
-
 ### Reservation limit
 
 **Audience:** Administrator · Owner
 
 You want to cap how many open reservations one member can hold in total.
 
-
 ![](assets/help/images/user-members-reservation-limit.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7600,17 +6801,13 @@ You want to cap how many open reservations one member can hold in total.
 
 **See also:** [Booking limits](help:user.workspace.availability.limits)
 
-
 ### Simultaneous reservations
 
 **Audience:** Administrator · Owner
 
 You want to allow one member to hold bookings that overlap in time, for example two places at once.
 
-
 ![](assets/help/images/user-members-simultaneous.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7625,17 +6822,13 @@ You want to allow one member to hold bookings that overlap in time, for example 
 
 **See also:** [Booking policies](help:user.workspace.availability.policies)
 
-
 ### VAT treatment
 
 **Audience:** Administrator · Owner
 
 You want to tell the app who this member is for VAT, so their invoices carry the right tax.
 
-
 ![](assets/help/images/user-members-vat-treatment.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7654,17 +6847,13 @@ You want to tell the app who this member is for VAT, so their invoices carry the
 
 **See also:** [VAT regime](help:user.money.vat.regime)
 
-
 ### Price negotiation
 
 **Audience:** Billing administrator · Owner
 
 You agreed a price with a member that differs from your tariff, and you want it recorded as a deal rather than typed over the tariff.
 
-
 ![](assets/help/images/user-members-negotiation.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7682,17 +6871,13 @@ You agreed a price with a member that differs from your tariff, and you want it 
 
 **See also:** [Fee bands](help:user.money.billing.fee-bands)
 
-
 ### Co-ownership
 
 **Audience:** Owner
 
 You want someone to share ownership with you, or to take over if you leave.
 
-
 ![](assets/help/images/user-members-co-ownership.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7709,7 +6894,6 @@ You want someone to share ownership with you, or to take over if you leave.
 
 **See also:** [The role matrix](help:user.roles.matrix)
 
-
 ### Fee bands
 
 **Audience:** Owner · Billing administrator
@@ -7718,10 +6902,7 @@ You want to price your plans: what a month costs for each share of the days, and
 
 **Without places**, the page asks for one amount instead: **Monthly fee**, what a member pays each month. There are no shares and no subscription levels. **Day packages** and the price of an extra half-day are there only where places are booked. A business that already has several bands keeps its table.
 
-
 ![](assets/help/images/user-money-billing-fee-bands--bands.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7739,21 +6920,17 @@ You want to price your plans: what a month costs for each share of the days, and
 
 **See also:** [A member's subscription](help:user.members.subscription) · [Subscription levels](help:user.money.billing.levels)
 
-
 #### Up to %
 
 The top of the band, from 1 to 100. The next band starts where this one ends, so a percentage always falls into exactly one band. The last band is fixed at 100.
-
 
 #### Monthly fee
 
 What a month in this band costs. When you charge VAT the row shows the VAT share included.
 
-
 #### Overage
 
 The price of one half-day beyond the allowance, for members whose policy is pay-as-you-go.
-
 
 ### Subscription levels
 
@@ -7761,10 +6938,7 @@ The price of one half-day beyond the allowance, for members whose policy is pay-
 
 You want to choose which percentages you offer when you give someone a plan.
 
-
 ![](assets/help/images/user-money-billing-fee-bands--levels.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7781,16 +6955,13 @@ You want to choose which percentages you offer when you give someone a plan.
 
 **See also:** [Fee bands](help:user.money.billing.fee-bands)
 
-
 #### Level value
 
 One percentage from 1 to 100: the share of the month's days that the plan includes.
 
-
 #### Allow a negotiated value
 
 The switch **Allow negotiated custom value** is saved with the levels. As owner you can always type a custom percentage in a member's **Subscription**, whatever this switch says.
-
 
 ### Day packages
 
@@ -7798,10 +6969,7 @@ The switch **Allow negotiated custom value** is saved with the levels. As owner 
 
 You want to sell blocks of days to members who run out of their allowance.
 
-
 ![](assets/help/images/user-money-billing-fee-bands--packages.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7817,17 +6985,13 @@ You want to sell blocks of days to members who run out of their allowance.
 
 **See also:** [When days run out](help:user.members.overage-policy)
 
-
 ### New package
 
 **Audience:** Owner · Billing administrator
 
 You want to add a block of days to your price list.
 
-
 ![](assets/help/images/user-money-billing-fee-bands--new.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7843,28 +7007,23 @@ You want to add a block of days to your price list.
 
 **See also:** [Day packages](help:user.money.billing.packages)
 
-
 #### Package name
 
 What members see when they buy, and what the invoice line says.
-
 
 #### Package days
 
 How many days the package grants, one or more.
 
-
 #### Package price
 
 The price of the whole package, gross. The row shows the days, the price and, when VAT applies, the VAT included.
-
 
 ### Invoice schedule
 
 **Audience:** Owner · Billing administrator
 
 You want to choose when the two automatic invoices go out: the subscription before the month, and the month's consumption after it.
-
 
 **Steps**
 
@@ -7881,17 +7040,13 @@ You want to choose when the two automatic invoices go out: the subscription befo
 
 **See also:** [Reminder rules](help:user.money.reminders.rules) · [Fee bands](help:user.money.billing.fee-bands)
 
-
 ### A service
 
 **Audience:** Owner · Billing administrator
 
 You sell something that is not a seat: a locker, printing, coffee. You list it once and add it to a member's month in a tap.
 
-
 ![](assets/help/images/user-money-services-overview.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7910,26 +7065,21 @@ You sell something that is not a seat: a locker, printing, coffee. You list it o
 
 **See also:** [Accessories](help:user.money.accessories) · [The member page](help:user.members.page)
 
-
 #### Service name
 
 What the invoice line says. Rename it and only new documents change.
-
 
 #### Service price
 
 The price of one unit, gross: the member pays exactly this, and VAT is part of it. The **VAT rate** only decides how much of it is tax.
 
-
 #### Place of supply of a service
 
 Where the VAT on this service is due. **Connected with the premises**, the default in a business that books places, keeps your VAT for every customer: a desk, an office, a room and whatever is used on the premises are taxed where the building stands. Choose **General service (not connected with the premises)** only for what is not tied to the building, such as mail handling or a virtual office: for a business in another EU country that line is then reverse-charged, and for a business outside the EU it is outside the scope; a consumer still pays your VAT. Each charge keeps the choice it was recorded with. A business that books no places starts a new service as a general service instead, a default you confirm: each choice in the list says how it is taxed. An existing service keeps its class when you switch place booking on or off. The field shows when you charge VAT and the **Place of supply per service** feature is on, or when your business books no places. It stands behind **More**, whose line says the present choice.
 
-
 #### Active
 
 When editing a service, the **Active** switch decides whether it can still be sold. Switch it off for something discontinued; the list greys it and writes **Inactive**.
-
 
 #### Offered as a session
 
@@ -7939,11 +7089,9 @@ A class of the timetable costs what its service costs, VAT included: a session p
 
 With the **Classes on request** feature on, a class or a course also has a **Way to join**: **As the business sets it** (the setting Classes: way to join, **Book a place** unless you change it), **Book a place**, or **On request**. On request, a person sends a request and whoever books for anyone accepts or declines it; an accepted request books the place with the class's rules checked again, and a request holds no place while it waits. An appointment is always booked. The settings say when requests close before the start (24 hours unless you change it), how long a request's message may be, who decides (the practitioner too, for their own sessions, if you wish) and what accepting does when the class is full.
 
-
 #### Promotion
 
 With the **Promotional prices** feature on, a service or an item may carry a **Promotional price**, with a **First day** and a **Last day**, both optional: an empty one is no limit on that side. While your business's own date is within them, the till charges the promotional price, a quote or an invoice line picked from the catalogue takes it, and a price tag shows it with the regular price above it, struck through. A discount at the till is taken off the promotional price. The promotional price is above zero and below the regular price, and the last day is on or after the first; a regular price lowered below it is refused. A receipt or an invoice keeps the price it charged: a correction refunds that price, the promotion over or not. Empty the promotional price to end a promotion.
-
 
 ### Accessories
 
@@ -7951,10 +7099,7 @@ With the **Promotional prices** feature on, a service or an item may carry a **P
 
 You rent equipment with a place, such as a monitor or a chair, and charge a supplement for each half-day.
 
-
 ![](assets/help/images/user-money-accessories-edit.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7971,17 +7116,13 @@ You rent equipment with a place, such as a monitor or a chair, and charge a supp
 
 **See also:** [A service](help:user.money.services.overview)
 
-
 ### Payment methods and instructions
 
 **Audience:** Owner · Billing administrator
 
 You want members to know how to pay you by transfer or wallet, without you sending the details each time.
 
-
 ![](assets/help/images/user-money-payments-methods.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -7999,17 +7140,13 @@ You want members to know how to pay you by transfer or wallet, without you sendi
 
 **See also:** [Provider credentials](help:user.money.payments.credentials)
 
-
 ### The payment provider
 
 **Audience:** Owner
 
 You want members to pay an outstanding bill online, into your own provider account.
 
-
 ![](assets/help/images/user-money-payments-provider.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8028,7 +7165,6 @@ You want members to pay an outstanding bill online, into your own provider accou
 
 **See also:** [Payment methods](help:user.money.payments.methods)
 
-
 #### Provider credentials
 
 The keys come from the provider's own dashboard: **Client ID**, **Secret**, **Environment**, **Webhook ID** and **Return URL** for PayPal; **Secret key**, **Webhook signing secret** and **Return URL** for Stripe; **API key** and **Return URL** for Mollie and Wero. Keep test and live keys apart: all keys you enter must belong to the same mode.
@@ -8039,17 +7175,13 @@ An installation that only rehearses payments can set `DESKILO_ALLOW_TEST_PAYMENT
 
 Secrets are stored on the server and never shown again. A saved one reads **Set — leave blank to keep**; type a new value to replace it.
 
-
 ### Scheduled expenses
 
 **Audience:** Member · Administrator · Owner
 
 You pay for something that comes back, such as internet or electricity. You describe it once and the app presents each due date to you.
 
-
 ![](assets/help/images/user-money-expenses-schedule.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8068,46 +7200,35 @@ You pay for something that comes back, such as internet or electricity. You desc
 
 **See also:** [Validation rules](help:user.validation.overview)
 
-
 #### What
-
 
 ![](assets/help/images/user-money-expenses-what.en.b8fa17aa9.jpg)
 
-
-
 The name each occurrence carries, for example Internet. Write it as you want to read it later. **Amount** is what one occurrence costs, and **Description** is optional text for whoever validates.
-
 
 #### Amount
 
 What one occurrence costs, in your workspace currency. A different amount at confirmation needs an explanation and is validated again.
 
-
 #### Description
 
 Optional text for the validators, such as a contract number or a supplier reference.
-
 
 #### First occurrence
 
 The date the first one falls due. Every later date counts from here.
 
-
 #### Every
 
 The interval, a number and a unit: days, weeks, months or years. Every 1 month reads "monthly".
-
 
 #### Number of times
 
 The field **Repetitions (empty = until the end date)**: how many occurrences to raise.
 
-
 #### Until
 
 **Until (optional)** is the date after which nothing more is raised. With both a number and a date, the series stops at whichever comes first. With neither, it runs until you end it.
-
 
 ## Tax, invoicing and accounting
 
@@ -8124,7 +7245,6 @@ In this chapter:
 - Issuing and closing a month: the Invoicing screen, invoicing the month, one invoice and one customer, payments and credit notes, the month-close wizard, regrouping, shared expenses
 - Payment reminders
 - The invoice register, accounting exports and business analytics
-
 
 ### What the app issues, and what stays with your accountant
 
@@ -8151,7 +7271,6 @@ You want to know, before you rely on it, which invoices DesKilo issues itself an
 
 **See also:** [Issue an invoice](help:user.invoicing.new-invoice) · [The e-invoicing platform](help:user.money.einvoice.overview) · [Accounting exports](help:user.invoicing.accounting-export) · [VAT regime](help:user.money.vat.regime)
 
-
 ### Your legal identity
 
 **Audience:** Owner
@@ -8174,17 +7293,13 @@ You want your invoices to name you correctly: who you are, how you are registere
 
 **See also:** [VAT regime](help:user.money.vat.regime) · [Organisation type](help:user.money.legal.seller-kind) · [E-invoicing](help:user.money.einvoice.overview)
 
-
 ### Organisation type
 
 **Audience:** Owner
 
 You run either a business or a non-profit association, and your invoices should read accordingly.
 
-
 ![](assets/help/images/user-money-legal-seller-kind--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8199,17 +7314,13 @@ You run either a business or a non-profit association, and your invoices should 
 
 **See also:** [Customer capacity](help:user.money.legal.customer-capacity) · [VAT regime](help:user.money.vat.regime)
 
-
 ### Default customer capacity
 
 **Audience:** Owner
 
 Business customers and private individuals are not owed the same payment clauses. You set the default for the workspace.
 
-
 ![](assets/help/images/user-money-legal-customer-capacity--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8225,17 +7336,13 @@ Business customers and private individuals are not owed the same payment clauses
 
 **See also:** [Late-payment penalty](help:user.money.legal.late-penalty) · [Recovery indemnity](help:user.money.legal.recovery)
 
-
 ### Legal form and capital
 
 **Audience:** Owner
 
 Your invoices state the legal form of your business and, where it applies, its share capital.
 
-
 ![](assets/help/images/user-money-legal-legal-form--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8253,17 +7360,13 @@ Your invoices state the legal form of your business and, where it applies, its s
 
 **See also:** [Trade register](help:user.money.legal.registration)
 
-
 ### Trade register
 
 **Audience:** Owner
 
 You show where your organisation is registered.
 
-
 ![](assets/help/images/user-money-legal-registration--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8277,17 +7380,13 @@ You show where your organisation is registered.
 
 **See also:** [Legal form and capital](help:user.money.legal.legal-form)
 
-
 ### Payment terms
 
 **Audience:** Owner
 
 You state when invoices are due.
 
-
 ![](assets/help/images/user-money-legal-payment-terms--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8303,17 +7402,13 @@ You state when invoices are due.
 
 **See also:** [Reminder rules](help:user.money.reminders.rules)
 
-
 ### Late-payment penalty
 
 **Audience:** Owner
 
 You state the penalty for late payment.
 
-
 ![](assets/help/images/user-money-legal-late-penalty--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8328,17 +7423,13 @@ You state the penalty for late payment.
 
 **See also:** [Default customer capacity](help:user.money.legal.customer-capacity)
 
-
 ### Recovery indemnity
 
 **Audience:** Owner
 
 You state the fixed indemnity for collection costs.
 
-
 ![](assets/help/images/user-money-legal-recovery--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8353,17 +7444,13 @@ You state the fixed indemnity for collection costs.
 
 **See also:** [Default customer capacity](help:user.money.legal.customer-capacity)
 
-
 ### Early-payment discount
 
 **Audience:** Owner
 
 You say whether paying early earns a discount.
 
-
 ![](assets/help/images/user-money-legal-escompte--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8377,17 +7464,13 @@ You say whether paying early earns a discount.
 
 **See also:** [Payment terms](help:user.money.legal.payment-terms)
 
-
 ### Professional insurance
 
 **Audience:** Owner
 
 If your activity requires you to name your professional insurance, it prints on your invoices.
 
-
 ![](assets/help/images/user-money-legal-insurance--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8402,17 +7485,13 @@ If your activity requires you to name your professional insurance, it prints on 
 
 **See also:** [Special mentions](help:user.money.legal.special-mentions)
 
-
 ### Special mentions
 
 **Audience:** Owner
 
 A line of your own that must appear on every invoice.
 
-
 ![](assets/help/images/user-money-legal-special-mentions--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8427,17 +7506,13 @@ A line of your own that must appear on every invoice.
 
 **See also:** [The invoice PDF template](help:user.money.reports.invoice-template)
 
-
 ### VAT regime
 
 **Audience:** Owner
 
 You declare how your organisation stands with VAT. The choice decides which number your documents need.
 
-
 ![](assets/help/images/user-money-vat-regime--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8454,17 +7529,13 @@ You declare how your organisation stands with VAT. The choice decides which numb
 
 **See also:** [VAT number](help:user.money.vat.number) · [Company registration number](help:user.money.legal.legal-id)
 
-
 ### Reverse charge for EU businesses
 
 **Audience:** Owner
 
 When you charge VAT and invoice a business in another EU country, the tax can be due by the customer.
 
-
 ![](assets/help/images/user-money-vat-reverse-charge--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8479,7 +7550,6 @@ When you charge VAT and invoice a business in another EU country, the tax can be
 - The option appears only for the VAT-registered regime.
 
 **See also:** [VAT treatment of a member](help:user.members.vat-treatment)
-
 
 ### VAT number check (VIES)
 
@@ -8502,7 +7572,6 @@ Before a general service is reverse-charged to a business in another EU country,
 
 **See also:** [Reverse charge for EU businesses](help:user.money.vat.reverse-charge) · [Place of supply of a service](help:user.money.services.supply)
 
-
 ### EU sales list
 
 **Audience:** Owner
@@ -8524,17 +7593,13 @@ Each month in which you reverse-charge services to businesses in other EU countr
 
 **See also:** [VAT number check (VIES)](help:user.money.vat.vies) · [Reverse charge for EU businesses](help:user.money.vat.reverse-charge)
 
-
 ### When VAT falls due
 
 **Audience:** Owner
 
 Each invoice's VAT falls due on the day the law of your country sets — when you are paid, when the service is performed, or when you invoice. You keep that rule, or choose the option your country allows.
 
-
 ![](assets/help/images/user-money-vat-due--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8552,17 +7617,13 @@ Each invoice's VAT falls due on the day the law of your country sets — when yo
 
 **See also:** [Preparing the VAT return](help:user.money.vat.declaration)
 
-
 ### VAT account
 
 **Audience:** Owner
 
 Your accountant wants collected VAT booked on a specific account.
 
-
 ![](assets/help/images/user-money-vat-account--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8576,17 +7637,13 @@ Your accountant wants collected VAT booked on a specific account.
 
 **See also:** [Accounting exports](help:user.invoicing.accounting-export)
 
-
 ### VAT number
 
 **Audience:** Owner
 
 Your VAT identification number appears on your invoices and e-invoices.
 
-
 ![](assets/help/images/user-money-vat-number--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8601,17 +7658,13 @@ Your VAT identification number appears on your invoices and e-invoices.
 
 **See also:** [Company registration number](help:user.money.legal.legal-id)
 
-
 ### Reason no VAT is charged
 
 **Audience:** Owner
 
 When no VAT is charged, the law usually wants the reason printed on the invoice.
 
-
 ![](assets/help/images/user-money-vat-exemption-reason--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8627,17 +7680,13 @@ When no VAT is charged, the law usually wants the reason printed on the invoice.
 
 **See also:** [VAT regime](help:user.money.vat.regime)
 
-
 ### Company registration number
 
 **Audience:** Owner
 
 If you are outside the scope of VAT, your registration number identifies you on e-invoices.
 
-
 ![](assets/help/images/user-money-legal-legal-id--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8652,17 +7701,13 @@ If you are outside the scope of VAT, your registration number identifies you on 
 
 **See also:** [Trade register](help:user.money.legal.registration)
 
-
 ### Structured address
 
 **Audience:** Owner
 
 An e-invoice needs your address in separate parts, not as one block of text.
 
-
 ![](assets/help/images/user-money-legal-address--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8677,17 +7722,13 @@ An e-invoice needs your address in separate parts, not as one block of text.
 
 **See also:** [Letterhead address](help:user.workspace.settings.address)
 
-
 ### Setting the rates
 
 **Audience:** Owner · Billing administrator
 
 You list the VAT rates your invoices may use. What members pay does not change: prices include VAT, and the tax is extracted from them.
 
-
 ![](assets/help/images/user-money-vat-rates--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8706,17 +7747,13 @@ You list the VAT rates your invoices may use. What members pay does not change: 
 
 **See also:** [VAT groups](help:user.money.vat.groups) · [Change by law](help:user.money.vat.change-by-law)
 
-
 ### VAT groups
 
 **Audience:** Owner · Billing administrator
 
 A group says what kind of rate this is, so the invoice puts it in the right category.
 
-
 ![](assets/help/images/user-money-vat-groups.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8731,7 +7768,6 @@ A group says what kind of rate this is, so the invoice puts it in the right cate
 - A line outside VAT, such as a refundable deposit, cannot share a document with taxed lines; issue it on its own.
 
 **See also:** [Setting the rates](help:user.money.vat.rates)
-
 
 ### The Swiss return: Ziffern 205 and 383
 
@@ -8755,17 +7791,13 @@ Your space is in Switzerland, and you want the supplies you opted to tax and the
 
 **See also:** [Preparing the VAT return](help:user.money.vat.declaration) · [The VAT of an expense](help:user.money.expenses.vat)
 
-
 ### Change a rate by law
 
 **Audience:** Owner · Billing administrator
 
 A rate changes from a given date. Old supplies keep the old value; the new one applies from that day.
 
-
 ![](assets/help/images/user-money-vat-change-by-law.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8781,17 +7813,13 @@ A rate changes from a given date. Old supplies keep the old value; the new one a
 
 **See also:** [Setting the rates](help:user.money.vat.rates)
 
-
 ### Preparing the VAT return
 
 **Audience:** Owner
 
 You want the VAT of a period computed from your invoices and payments, ready to file with the tax office or hand to your accountant. Whoever reads the finances may open the page, read the returns and export their files; only the owner prepares and files a return.
 
-
 ![](assets/help/images/user-money-vat-declaration.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8815,7 +7843,6 @@ You want the VAT of a period computed from your invoices and payments, ready to 
 - It is a filing aid, not tax advice. Verify it against your accounting before filing.
 
 **See also:** [When VAT falls due](help:user.money.vat.due) · [Accounting exports](help:user.invoicing.accounting-export)
-
 
 ### Bills missing from the VAT return
 
@@ -8844,17 +7871,13 @@ You want every approved supplier bill to count in the VAT return. DesKilo leaves
 
 **See also:** [Preparing the VAT return](help:user.money.vat.declaration) · [Fill in a supplier bill](help:user.money.purchases.bill-form)
 
-
 ### The e-invoicing platform
 
 **Audience:** Owner · Billing administrator
 
 You tell DesKilo where to post your invoices as machine-readable files.
 
-
 ![](assets/help/images/user-money-einvoice-overview--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8872,17 +7895,13 @@ You tell DesKilo where to post your invoices as machine-readable files.
 
 **See also:** [Sending an e-invoice](help:user.money.einvoice.send) · [Receive your suppliers' e-invoices](help:user.money.einvoice.receive) · [Legal identity](help:user.money.legal.identity)
 
-
 ### Upload URL
 
 **Audience:** Owner · Billing administrator
 
 The address at which your platform receives invoices.
 
-
 ![](assets/help/images/user-money-einvoice-endpoint--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8896,17 +7915,13 @@ The address at which your platform receives invoices.
 
 **See also:** [Token or credential](help:user.money.einvoice.token)
 
-
 ### Token or credential
 
 **Audience:** Owner · Billing administrator
 
 The secret that proves to the platform that the upload is yours.
 
-
 ![](assets/help/images/user-money-einvoice-token--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8921,17 +7936,13 @@ The secret that proves to the platform that the upload is yours.
 
 **See also:** [Auth header](help:user.money.einvoice.auth-header)
 
-
 ### Auth header
 
 **Audience:** Owner · Billing administrator
 
 The name of the header that carries the token.
 
-
 ![](assets/help/images/user-money-einvoice-auth-header--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8945,17 +7956,13 @@ The name of the header that carries the token.
 
 **See also:** [File field name](help:user.money.einvoice.file-field)
 
-
 ### File field name
 
 **Audience:** Owner · Billing administrator
 
 The name of the form field that carries the invoice file.
 
-
 ![](assets/help/images/user-money-einvoice-file-field--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8969,17 +7976,13 @@ The name of the form field that carries the invoice file.
 
 **See also:** [Upload URL](help:user.money.einvoice.endpoint)
 
-
 ### Customer delivery service
 
 **Audience:** Owner · Billing administrator
 
 Your customer may receive its invoices elsewhere than a government platform: its own Peppol access point, portal or agreed upload service.
 
-
 ![](assets/help/images/user-money-einvoice-customer-delivery--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -8993,17 +7996,13 @@ Your customer may receive its invoices elsewhere than a government platform: its
 
 **See also:** [Sending an e-invoice](help:user.money.einvoice.send)
 
-
 ### UAT endpoint and token
 
 **Audience:** Owner · Billing administrator
 
 You want to rehearse before sending real invoices.
 
-
 ![](assets/help/images/user-money-einvoice-uat--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -9018,17 +8017,13 @@ You want to rehearse before sending real invoices.
 
 **See also:** [Dev endpoint and token](help:user.money.einvoice.dev)
 
-
 ### Dev endpoint and token
 
 **Audience:** Owner · Billing administrator
 
 A second test endpoint, for development.
 
-
 ![](assets/help/images/user-money-einvoice-dev--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -9041,7 +8036,6 @@ A second test endpoint, for development.
 - Same rules as for UAT. The real submission always goes to the production endpoint.
 
 **See also:** [UAT endpoint and token](help:user.money.einvoice.uat)
-
 
 ### Sending an e-invoice
 
@@ -9063,7 +8057,6 @@ You want to hand an issued invoice over in its machine-readable form.
 - If the platform's answer is lost after the document may have left, the invoice shows **outcome unknown** and **Send** is not offered again. Check the platform's own record, then tap **Record what happened** and say what you found, why you are sure and what you checked. Someone who may issue invoices can do this once; nothing is sent by it.
 
 **See also:** [The e-invoicing platform](help:user.money.einvoice.overview) · [The Invoicing screen](help:user.invoicing.hub)
-
 
 ### Receive your suppliers' e-invoices
 
@@ -9087,7 +8080,6 @@ You connect your French platform once. From then on your suppliers' electronic i
 
 **See also:** [Received e-invoices](help:user.money.einvoice.received) · [The e-invoicing platform](help:user.money.einvoice.overview)
 
-
 ### Received e-invoices
 
 **Audience:** Owner · Billing administrator
@@ -9110,17 +8102,13 @@ You find the electronic invoices of your suppliers in one place and decide about
 
 **See also:** [Receive your suppliers' e-invoices](help:user.money.einvoice.receive) · [The e-invoicing platform](help:user.money.einvoice.overview)
 
-
 ### The invoice PDF template
 
 **Audience:** Owner · Billing administrator
 
 You want your invoices to look like yours: logo, layout, wording.
 
-
 ![](assets/help/images/user-money-reports-invoice-template.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -9136,17 +8124,13 @@ You want your invoices to look like yours: logo, layout, wording.
 
 **See also:** [The report editor](help:user.money.reports.editor)
 
-
 ### The report editor
 
 **Audience:** Owner · Billing administrator
 
 You design a document on a page, instead of writing code.
 
-
 ![](assets/help/images/user-money-reports-editor.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -9165,17 +8149,13 @@ You design a document on a page, instead of writing code.
 
 **See also:** [Templates and presets](help:user.money.reports.presets) · [Languages](help:user.money.reports.languages)
 
-
 ### Ready-made templates
 
 **Audience:** Owner · Billing administrator
 
 You start from a finished design and change what you want.
 
-
 ![](assets/help/images/user-money-reports-presets.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -9191,17 +8171,13 @@ You start from a finished design and change what you want.
 
 **See also:** [The report editor](help:user.money.reports.editor)
 
-
 ### One design per language
 
 **Audience:** Owner · Billing administrator
 
 Your members read their documents in their own language.
 
-
 ![](assets/help/images/user-money-reports-languages--f.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -9216,21 +8192,15 @@ Your members read their documents in their own language.
 
 **See also:** [Workspace language](help:user.workspace.settings.language)
 
-
 ### The Invoicing screen
 
 **Audience:** Owner · Billing administrator
 
 You open Invoicing and see what you are owed, what to do next and every customer's invoices.
 
-
 ![](assets/help/images/user-invoicing-hub--tasks.en.b37e2c0fb.jpg)
 
-
-
 *To do*
-
-
 
 **Steps**
 
@@ -9252,21 +8222,15 @@ You open Invoicing and see what you are owed, what to do next and every customer
 
 **See also:** [Invoice the month](help:user.invoicing.month) · [Follow one invoice](help:user.invoicing.open)
 
-
 ### Invoice the month
 
 **Audience:** Owner · Billing administrator
 
 The month just ended has customers still to invoice, and you issue them in one go.
 
-
 ![](assets/help/images/user-invoicing-month--review.en.b37e2c0fb.jpg)
 
-
-
 *Needs a fix*
-
-
 
 **Steps**
 
@@ -9285,17 +8249,13 @@ The month just ended has customers still to invoice, and you issue them in one g
 
 **See also:** [The Invoicing screen](help:user.invoicing.hub) · [Pay out a credit note](help:user.invoicing.refunds)
 
-
 ### Issue an invoice
 
 **Audience:** Owner · Billing administrator
 
 You invoice a member for a month.
 
-
 ![](assets/help/images/user-invoicing-new-invoice.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -9313,7 +8273,6 @@ You invoice a member for a month.
 - An issued invoice is signed and immutable.
 
 **See also:** [Month-close wizard](help:user.invoicing.wizard)
-
 
 ### Run a customer project
 
@@ -9347,7 +8306,6 @@ You make a project for a customer, record the work done on it, and see what it s
 
 **See also:** [Issue an invoice](help:user.invoicing.new-invoice)
 
-
 ### Plan a project
 
 **Audience:** Owner · Billing administrator
@@ -9370,21 +8328,15 @@ You want to know when a project can end, and which task decides it. The schedule
 
 **See also:** [Run a customer project](help:user.invoicing.projects) · [Day, week, month and list in the Calendar](help:user.reserve.calendar-views)
 
-
 ### Follow one invoice
 
 **Audience:** Owner · Billing administrator
 
 You open an invoice and see where it stands, what happened and the one thing to do now.
 
-
 ![](assets/help/images/user-invoicing-open--history.en.b37e2c0fb.jpg)
 
-
-
 *What happened*
-
-
 
 **Steps**
 
@@ -9411,21 +8363,15 @@ You open an invoice and see where it stands, what happened and the one thing to 
 
 **See also:** [Share the reminders](help:user.invoicing.reminders) · [Match a payment received](help:user.invoicing.payments)
 
-
 ### Share the reminders
 
 **Audience:** Owner · Billing administrator
 
 Reminders are shared by hand in your space, and some are due.
 
-
 ![](assets/help/images/user-invoicing-reminders--queue.en.b37e2c0fb.jpg)
 
-
-
 *Reminders to share*
-
-
 
 **Steps**
 
@@ -9444,28 +8390,19 @@ Reminders are shared by hand in your space, and some are due.
 
 **See also:** [Reminder rules](help:user.money.reminders.rules) · [Automatic reminders](help:user.money.reminders.automatic)
 
-
 ### Match a payment received
 
 **Audience:** Owner · Billing administrator
 
 A payment is already on the customer's account, for example from the bank statement, and you say which invoices it pays. To record money that comes in for one invoice, use **Payment received** on the invoice: see [Follow one invoice](help:user.invoicing.open).
 
-
 ![](assets/help/images/user-invoicing-payments--payment.en.b37e2c0fb.jpg)
-
-
 
 *Payments to match*
 
-
 ![](assets/help/images/user-invoicing-payments--assignment.en.b37e2c0fb.jpg)
 
-
-
 *Assign to invoices*
-
-
 
 **Steps**
 
@@ -9485,21 +8422,15 @@ A payment is already on the customer's account, for example from the bank statem
 
 **See also:** [Follow one invoice](help:user.invoicing.open) · [A customer's page and statement](help:user.invoicing.customer)
 
-
 ### Pay out a credit note
 
 **Audience:** Owner · Billing administrator
 
 The business owes a customer money back on a credit note, and you record that it was paid out.
 
-
 ![](assets/help/images/user-invoicing-refunds--refund.en.b254ff59b.jpg)
 
-
-
 *The business owes this refund*
-
-
 
 **Steps**
 
@@ -9514,28 +8445,19 @@ The business owes a customer money back on a credit note, and you record that it
 
 **See also:** [Invoice the month](help:user.invoicing.month)
 
-
 ### A customer's page and statement
 
 **Audience:** Owner · Billing administrator
 
 You want everything about one customer: what they owe, their invoices and a statement to send them.
 
-
 ![](assets/help/images/user-invoicing-customer--balance.en.b37e2c0fb.jpg)
-
-
 
 *Owes*
 
-
 ![](assets/help/images/user-invoicing-customer--story.en.b37e2c0fb.jpg)
 
-
-
 *Story*
-
-
 
 **Steps**
 
@@ -9552,17 +8474,13 @@ You want everything about one customer: what they owe, their invoices and a stat
 
 **See also:** [Match a payment received](help:user.invoicing.payments)
 
-
 ### The month-close wizard
 
 **Audience:** Owner · Billing administrator
 
 One guided path for the money routine: issue, send, remind, register payments, match and close.
 
-
 ![](assets/help/images/user-invoicing-wizard.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -9579,17 +8497,13 @@ One guided path for the money routine: issue, send, remind, register payments, m
 
 **See also:** [The Invoicing screen](help:user.invoicing.hub) · [Regroup invoices](help:user.invoicing.settlement)
 
-
 ### Regroup invoices into one
 
 **Audience:** Owner · Billing administrator
 
 A member has several open invoices and should pay a single one.
 
-
 ![](assets/help/images/user-invoicing-settlement.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -9604,17 +8518,13 @@ A member has several open invoices and should pay a single one.
 
 **See also:** [Open invoices](help:user.invoicing.open)
 
-
 ### Distribute a shared expense
 
 **Audience:** Owner · Billing administrator
 
 A cost shared by the community is split among members.
 
-
 ![](assets/help/images/user-invoicing-shared-expense.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -9630,17 +8540,13 @@ A cost shared by the community is split among members.
 
 **See also:** [The month-close wizard](help:user.invoicing.wizard)
 
-
 ### Reminder rules
 
 **Audience:** Owner · Billing administrator
 
 You decide when and how often an overdue invoice is chased.
 
-
 ![](assets/help/images/user-money-reminders-rules.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -9655,17 +8561,13 @@ You decide when and how often an overdue invoice is chased.
 
 **See also:** [Automatic reminders](help:user.money.reminders.automatic) · [Payment terms](help:user.money.legal.payment-terms)
 
-
 ### Automatic reminders
 
 **Audience:** Owner · Billing administrator
 
 You want reminders to leave on their own.
 
-
 ![](assets/help/images/user-money-reminders-automatic.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -9683,17 +8585,13 @@ You want reminders to leave on their own.
 
 **See also:** [Reminder rules](help:user.money.reminders.rules)
 
-
 ### The invoice register
 
 **Audience:** Owner · Billing administrator
 
 All invoices in one sortable list.
 
-
 ![](assets/help/images/user-invoicing-register.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -9707,7 +8605,6 @@ All invoices in one sortable list.
 - The accounting export starts here.
 
 **See also:** [Accounting exports](help:user.invoicing.accounting-export)
-
 
 ### Your accounting journals
 
@@ -9732,17 +8629,13 @@ Your accountant's software knows your journals by its own codes, and you want ev
 
 **See also:** [Accounting exports](help:user.invoicing.accounting-export)
 
-
 ### Accounting exports
 
 **Audience:** Owner · Billing administrator
 
 You hand the year's invoices and payments to your accountant.
 
-
 ![](assets/help/images/user-invoicing-accounting-export.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -9760,7 +8653,6 @@ You hand the year's invoices and payments to your accountant.
 - The documents in the year archive are printed with your own invoice template. If the template cannot be read, no archive is saved, and **Try again** starts it once more.
 
 **See also:** [VAT account](help:user.money.vat.account) · [The invoice register](help:user.invoicing.register)
-
 
 ### Does the period add up?
 
@@ -9787,7 +8679,6 @@ Before figures go to your accountant, you see whether a period adds up: what cus
 
 **See also:** [Accounting exports](help:user.invoicing.accounting-export) · [Transfers](help:user.invoicing.transfers)
 
-
 ### Transfers: the digital link to your accounting system
 
 **Audience:** Owner · Billing administrator
@@ -9807,7 +8698,6 @@ You keep your VAT records in another accounting system, and you need to show how
 - An empty list says "Nothing was handed out or delivered in this period."
 
 **See also:** [Accounting exports](help:user.invoicing.accounting-export) · [Where the records are kept](help:user.invoicing.records-location)
-
 
 ### Mapping your records to the accounting system
 
@@ -9831,7 +8721,6 @@ You deliver documents to Pennylane or Business Central, and the other system nee
 
 **See also:** [Transfers: the digital link to your accounting system](help:user.invoicing.transfers)
 
-
 ### The books
 
 **Audience:** Owner · Billing administrator
@@ -9853,7 +8742,6 @@ You keep the books in DesKilo, or your accountant does, and you want the files o
 - Once an entry kind books to an account, its code, type and postings stay as they are. An account no entry kind uses can be removed.
 - A change holds from its day and rewrites nothing booked before.
 
-
 ### Where the records are kept
 
 **Audience:** Owner · Billing administrator · Operator
@@ -9873,7 +8761,6 @@ Some countries say where a business keeps its books, and you want to know what t
 - A British, Irish, Canadian or US archive carries its tables with a `tables/README.txt` that describes every table and column in English, and says where the records are kept.
 
 **See also:** [Transfers: the digital link to your accounting system](help:user.invoicing.transfers)
-
 
 ### Stopping new accounting work
 
@@ -9896,7 +8783,6 @@ You want your accounting connectors to stop taking on new work, for example when
 
 **See also:** [Accounting exports](help:user.invoicing.accounting-export)
 
-
 ### Business analytics
 
 **Audience:** Owner · Billing administrator
@@ -9906,7 +8792,7 @@ You look at how the workspace performs.
 **Steps**
 
 1. Open [Business analytics](app:/bi), or **Reporting** in the menu.
-2. Choose **Period length** (**Month**, **Quarter**, **Year**), a comparison, and a grouping where offered.
+2. Choose **Period length** (**Week**, **Month**, **Quarter**, **Year**), a comparison, and a grouping where offered.
 3. Read the analyses by area, such as **Finance** (**Invoiced**, **Collected**) and **Space and capacity**.
 4. Save a view under **Views**, or tap **Export as PDF**.
 
@@ -9922,6 +8808,31 @@ You look at how the workspace performs.
 
 **See also:** [The Invoicing screen](help:user.invoicing.hub)
 
+### Classes in the analytics
+
+**Audience:** Owner · Billing administrator
+
+You want to know how full your classes were, what they brought in and how long each teacher taught.
+
+**Steps**
+
+1. Open [Business analytics](app:/bi) and choose the period. **Week** shows Monday to Sunday.
+2. Under **Space and capacity**, read **How full the classes were**, **Who came**, **Did not come**, **Cancelled late** and **Still waiting at the start**.
+3. Under **Finance**, read **Invoiced for classes**, **Received for classes** and **Worth of the classes**.
+4. Tap a figure, or **Show the rows behind it**, to see the classes, documents, payments or places it is made of. A row with an arrow opens its class.
+5. Choose **Teacher** under **Group by** to compare teachers.
+6. Under **How full the classes were**, tap **Hours given per teacher** for the hours of each teacher in the period.
+
+**Good to know**
+
+- **Worth of the classes** is what the places people used had cost. It is not a second income, and no costs are taken off.
+- A teacher paid by share sees what the class was worth.
+- Figures of a few customers are not shown one by one.
+- The hours run from the start to the end of each class held. A class with two teachers counts its whole time for both; appointments are not counted. Names stand in alphabetical order.
+- The amounts need the right to see finances; teachers and their hours need the right to see personal data.
+- A file holds the figures of the period with their notes: **Export as PDF** for the page, and a saved report also as **CSV (data)** or **Workbook (XLSX)**. The rows behind a figure and the hours per teacher are read on the page and are in no file. A week cannot be exported.
+
+**See also:** [Business analytics](help:user.invoicing.bi)
 
 ### Costs, commitments and shared costs in the analytics
 
@@ -9947,7 +8858,6 @@ You want the purchase side of the analytics: what the space spent, still owes an
 
 **See also:** [Business analytics](help:user.invoicing.bi) · [The equipment register](help:user.money.purchases.equipment)
 
-
 ## Advanced
 
 **Audience:** Owner · Operator
@@ -9963,17 +8873,13 @@ In this chapter:
 - [Platforms](help:user.advanced.platforms) · [Support details](help:user.advanced.support) · [When something does not work](help:user.advanced.troubleshooting)
 - [The app's words](help:user.advanced.glossary) · [Accessibility and keyboard](help:user.advanced.accessibility) · [More help](help:user.advanced.help)
 
-
 ### A space has two sides
 
 **Audience:** Owner
 
 You want a place to try things out without touching the real bookings and invoices. A space can come as a pair: a test side and a real side, with the same name.
 
-
 ![](assets/help/images/user-advanced-environments.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -9989,7 +8895,6 @@ You want a place to try things out without touching the real bookings and invoic
 - Members, bookings, invoices and payments are never copied between the sides.
 
 **See also:** [Enter a side](help:user.advanced.enter-environment) · [A test space](help:user.advanced.test-space)
-
 
 ### Enter the real side or the test side
 
@@ -10010,7 +8915,6 @@ You want to open a space on the side you need. Your account sees both sides of a
 - Bookings and invoices on the test side are for practice. **Me** marks each business that holds test data and never counts its invoices in what you owe.
 
 **See also:** [Who may deploy](help:user.advanced.deploy-permissions)
-
 
 ### What a test space is for
 
@@ -10036,7 +8940,6 @@ You are about to change prices, rules or the plan and want to see the effect fir
 
 **See also:** [A space has two sides](help:user.advanced.environments)
 
-
 ### Who may deploy and enter production
 
 **Audience:** Owner · Co-owner
@@ -10056,7 +8959,6 @@ You decide who may touch the real side. Three permissions in the role matrix con
 - A role enters the production side only while it holds **Enter the production workspace**: an invitation or a join into production is refused otherwise, and the app says why.
 
 **See also:** [The role matrix](help:user.roles.matrix) · [Deploy between the sides](help:user.advanced.deploy)
-
 
 ### Deploy between the two sides
 
@@ -10082,7 +8984,6 @@ You settled the configuration on one side and want the other to have it.
 
 **See also:** [Who may deploy](help:user.advanced.deploy-permissions)
 
-
 ### Workspace status and the year archive
 
 **Audience:** Owner · Administrator · Billing administrator
@@ -10103,7 +9004,6 @@ You want one look at what the space invoiced and collected, and a complete file 
 
 **See also:** [Workspace report](help:user.workspace.export.workspace-report)
 
-
 ### Run your own server
 
 **Audience:** Operator · Owner
@@ -10123,7 +9023,6 @@ You want your community's data on a server you control, or you belong to an orga
 - An operator can switch assistants on for the whole installation — see [Approvals](help:user.advanced.assistants-approve).
 
 **See also:** [Your own server](help:user.backend.server)
-
 
 ### When an installation requires a newer app
 
@@ -10147,7 +9046,6 @@ An installation can say that only a newer app may be used with it. You want to k
 
 **See also:** [Run your own server](help:user.advanced.own-server) · [Platforms](help:user.advanced.platforms)
 
-
 ### Release a new version: the server first
 
 **Audience:** Operator
@@ -10170,7 +9068,6 @@ You run an installation and a new version of the app is coming. The server is al
 - Never raise the oldest accepted app in the migration that first needs the new app: testers on that installation would be blocked the moment it is applied.
 
 **See also:** [Run your own server](help:user.advanced.own-server) · [App availability](help:user.advanced.app-availability)
-
 
 ### App availability
 
@@ -10196,17 +9093,13 @@ You run the installation and record since when each app is available on each cha
 
 **See also:** [Release a new version: the server first](help:user.advanced.releases)
 
-
 ### Assistants: what they are
 
 **Audience:** Everyone
 
 An AI assistant such as Claude or ChatGPT can check and book things for you in DesKilo. It acts as you, only in the workspaces and for the actions you approve.
 
-
 ![](assets/help/images/user-advanced-assistants-policy.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -10220,7 +9113,6 @@ An AI assistant such as Claude or ChatGPT can check and book things for you in D
 - Under **Connected assistants** you see what is connected and can **Disconnect** it. **Your assistant use today** counts **Requests**, **Refused**, **Applied** and **Awaiting validation**.
 
 **See also:** [Connect an assistant](help:user.advanced.assistants-connect)
-
 
 ### Connect an assistant
 
@@ -10246,7 +9138,6 @@ You want your assistant to work with your own bookings and account.
 
 **See also:** [Approvals](help:user.advanced.assistants-approve)
 
-
 ### Approvals and confirmations for assistants
 
 **Audience:** Owner · Operator
@@ -10269,7 +9160,6 @@ Assistants are approved in layers, so a person cannot switch one on alone.
 - Under **Caller address**, the operator states which request header names a visitor of the availability search: **Behind Cloudflare**, **Own proxy** or **None**. The per-visitor limit reads only that header; with **None**, only each business's ceiling applies.
 
 **See also:** [What assistants may do](help:user.advanced.assistants-policy)
-
 
 ### What assistants may do in a workspace
 
@@ -10295,7 +9185,6 @@ You decide which services a workspace offers to assistants.
 
 **See also:** [A feature switch](help:user.features.switch)
 
-
 ### Error reports
 
 **Audience:** Operator
@@ -10318,7 +9207,6 @@ You run the installation and want to see what went wrong in the apps signed in t
 
 **See also:** [Send error reports](help:user.privacy.error-reports)
 
-
 ### Diagnostics
 
 **Audience:** Operator
@@ -10340,17 +9228,13 @@ You run the installation and want to see, in one place, what went wrong in the a
 
 **See also:** [Error reports](help:user.advanced.error-reports)
 
-
 ### The task recorder and guided tours
 
 **Audience:** Everyone
 
 You want to show someone how a task is done, or be shown. Record the task once, turn it into a guide, and follow it step by step on the real app.
 
-
 ![](assets/help/images/user-advanced-wizard.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -10367,17 +9251,13 @@ You want to show someone how a task is done, or be shown. Record the task once, 
 
 **See also:** [Record a task](help:user.advanced.recorder-record) · [Follow a guide](help:user.advanced.guide-play)
 
-
 ### Record a task
 
 **Audience:** Everyone
 
 You want to capture what you do, so it can become a document or a guide.
 
-
 ![](assets/help/images/user-advanced-record.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -10395,7 +9275,6 @@ You want to capture what you do, so it can become a document or a guide.
 - The page of one quote, order, item or bill is recorded as well. The recording says that a quote was open, never which one.
 
 **See also:** [Privacy of recordings](help:user.advanced.recorder-privacy)
-
 
 ### Review, edit and export a recording
 
@@ -10419,7 +9298,6 @@ You want to check what was captured before you share it.
 
 **See also:** [Make a guide](help:user.advanced.guide-make)
 
-
 ### Make a guide from a recording
 
 **Audience:** Everyone
@@ -10442,7 +9320,6 @@ You want others to follow a task you recorded.
 - **Save the guide** writes it to a file you can hand over.
 
 **See also:** [Edit a guide](help:user.advanced.guide-edit)
-
 
 ### Follow a guide
 
@@ -10469,7 +9346,6 @@ You want to be walked through a task on the real screens.
 
 **See also:** [The circle menu](help:user.advanced.guide-circle)
 
-
 ### The circle menu
 
 **Audience:** Everyone
@@ -10489,7 +9365,6 @@ You need the whole screen to work, but want the guide close by. Minimise it.
 - Open & highlight takes you to the page of the step and points at the control; the page button takes you to the page only.
 
 **See also:** [Follow a guide](help:user.advanced.guide-play)
-
 
 ### Edit or repair a guide
 
@@ -10516,7 +9391,6 @@ A guide reads badly, or a step points to the wrong page. Fix it in the draft.
 
 **See also:** [Make a guide](help:user.advanced.guide-make)
 
-
 ### What a recording keeps
 
 **Audience:** Everyone
@@ -10537,7 +9411,6 @@ You want to know exactly what leaves nothing behind.
 - Share a file only with people who should see what you entered.
 
 **See also:** [Record a task](help:user.advanced.recorder-record)
-
 
 ### The demo workspace
 
@@ -10561,7 +9434,6 @@ You want to look around before you commit. The demo is an invented space, open t
 
 **See also:** [Filming mode](help:user.advanced.filming)
 
-
 ### Filming mode
 
 **Audience:** Owner
@@ -10582,7 +9454,6 @@ You must show your real space — in a video, a picture or a talk — without sh
 - For a picture that does not need to be of this space, use [the demo](help:user.advanced.demo).
 
 **See also:** [A feature switch](help:user.features.switch)
-
 
 ### DesKilo on your devices
 
@@ -10608,17 +9479,13 @@ You want to use DesKilo where you work. The same account and the same data follo
 
 **See also:** [Your badge](help:user.profile.settings.badge)
 
-
 ### Support details
 
 **Audience:** Everyone
 
 You contact support and want to send what helps them, without exposing anything private.
 
-
 ![](assets/help/images/user-advanced-support.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -10635,7 +9502,6 @@ You contact support and want to send what helps them, without exposing anything 
 - An operator can run `doctor --support-json` for the server side.
 
 **See also:** [When something does not work](help:user.advanced.troubleshooting)
-
 
 ### When something does not work
 
@@ -10659,7 +9525,6 @@ Something looks wrong. Try these, in order.
 - A guide stuck on **Waiting for the result…** means no answer arrived: check the result before retrying.
 
 **See also:** [Support details](help:user.advanced.support)
-
 
 ### The app's words
 
@@ -10692,7 +9557,6 @@ The words you meet most, and what they mean here.
 
 **See also:** [Wording](help:user.workspace.settings.wording)
 
-
 ### Accessibility and keyboard
 
 **Audience:** Everyone
@@ -10713,7 +9577,6 @@ You want the app to suit how you work.
 - On the web and on a computer, a wide window shows the menu beside the content.
 
 **See also:** [Theme](help:user.profile.settings.theme) · [App language](help:user.profile.settings.language)
-
 
 ### Where to get more help
 
@@ -10738,7 +9601,6 @@ You are stuck on one field or one screen.
 # Setup Guide
 
 **DesKilo — build your space, step by step.** For the person who is about to set up a business with places to book (a coworking space, an association's room, a shared office) or without bookable places (a grocery store, shop, practice, studio, salon, freelancer or another service business), and wants to know what is possible, what is necessary and in which order.
-
 
 ## How to use this guide
 
@@ -10782,7 +9644,6 @@ Only **Open** is required to start. Stop after any level: nothing forces you on.
 - A block that starts with **Careful** marks a decision that becomes hard to undo, and says when.
 - This guide never certifies anything legal or fiscal: it says what the app does and what to confirm with an accountant.
 
-
 ## Start with the kind of business
 
 The first question of the setup is not about floors or tariffs: it is **What kind of business is it?** The answer decides which steps you meet. A coworking space, an association's room or a shared office has places to book and goes through every step. A practice, a studio, a salon, a freelancer or another service business has no places and does not meet the steps about them. This chapter shows the question, what a business without places does not get, and one example from the kind step to the first invoice.
@@ -10791,7 +9652,6 @@ In this chapter:
 - [What kind of business is it?](help:setup.kind.choose)
 - [What a business without places does not get](help:setup.kind.without-places)
 - [A worked example: a practice without places](help:setup.kind.example)
-
 
 ### What kind of business is it?
 
@@ -10834,7 +9694,6 @@ You want the app to match your business before you set anything up. The first st
 
 **See also:** [What kind of business is it? (User Guide)](help:user.workspace.settings.business-kind) · [Switch features on and off](help:user.features.processes)
 
-
 ### What a business without places does not get
 
 **Audience:** Owner · Co-owner
@@ -10866,7 +9725,6 @@ You run a practice, a studio, a salon, a freelancer's business or another servic
 
 **See also:** [Check your space](help:setup.place.check) · [Switch features on and off](help:user.features.processes)
 
-
 ### A worked example: a practice without places
 
 **Audience:** Owner · Co-owner
@@ -10891,7 +9749,6 @@ You want to see a whole setup for a business without places, from the kind to th
 
 **See also:** [Money and tax](help:setup.money.overview) · [Invoice by hand or automatically](help:setup.money.invoicing)
 
-
 ## Before you start
 
 A little preparation saves you the two things that cost most later: retyping, and decisions you cannot take back. This chapter shows what DesKilo does, what you really need to open, and what to have at hand.
@@ -10905,17 +9762,13 @@ In this chapter:
 - [Decisions that are hard to undo](help:setup.before.permanent)
 - [Who does what](help:setup.before.who)
 
-
 ### What DesKilo can do
 
 **Audience:** Owner · Co-owner
 
 You want a picture of the whole before you choose anything. DesKilo groups its features into nine processes; the **Features** screen shows one card per process with its state.
 
-
 ![](assets/help/images/setup-before-processes.en.b8fa17aa9.jpg)
-
-
 
 *The nine processes, in plain words*
 
@@ -10938,7 +9791,6 @@ You want a picture of the whole before you choose anything. DesKilo groups its f
 - Features marked alpha ask for your consent when you switch them on. Beta features carry a small mark and ask nothing.
 
 **See also:** [Switch features on and off](help:user.features.processes)
-
 
 ### What is necessary and what is optional
 
@@ -10976,17 +9828,13 @@ Each of these can be set aside with **Later** and brought back; the list says wh
 
 **See also:** [Check your space](help:setup.place.check) · [The Get started card and the tips](help:user.start.get-started)
 
-
 ### A test space or a real one
 
 **Audience:** Owner · Co-owner · Operator
 
 You want to try things without consequences, then run the real space. A space can be a test, a real one, or a linked pair with the same name.
 
-
 ![](assets/help/images/setup-before-environment.en.b03cfc0ae.jpg)
-
-
 
 | Option | Choose it when | What happens |
 |---|---|---|
@@ -11002,17 +9850,13 @@ You want to try things without consequences, then run the real space. A space ca
 
 **See also:** [A space has two sides](help:user.advanced.environments) · [Create a workspace](help:user.start.create) · [A test space](help:user.advanced.test-space)
 
-
 ### Start from a template or from nothing
 
 **Audience:** Owner
 
 You want a head start without being locked into someone else's choices. Where places are booked, the screen **Your plan** shows every plan as a picture. **Empty plan** comes first and is the one chosen: keep it to draw your own rooms, or tap a ready-made plan such as *A tiny space*. A business without places is not asked for a plan.
 
-
 ![](assets/help/images/setup-before-template.en.b03cfc0ae.jpg)
-
-
 
 *The two built-in templates*
 
@@ -11028,7 +9872,6 @@ You want a head start without being locked into someone else's choices. Where pl
 - Applying a template to a space that already has tariffs replaces its fee bands: use it on a new space.
 
 **See also:** [Create a workspace](help:user.start.create)
-
 
 ### What to prepare
 
@@ -11052,7 +9895,6 @@ You want the facts at hand so that setting up takes minutes, not days. Gather th
 - Write the sketch on paper first. The app draws floors, rooms, desks and seats; it is faster to enter a plan you have already thought through.
 
 **See also:** [Answer the setup questions in the app](help:setup.features.profiles)
-
 
 ### Decisions that are hard to undo
 
@@ -11080,7 +9922,6 @@ You want to know which choices to slow down for. Most settings can be changed an
 
 **See also:** [Money](help:setup.money.permanent)
 
-
 ### Who does what
 
 **Audience:** Owner · Co-owner · Administrator · Operator
@@ -11101,7 +9942,6 @@ You want to know whom to call for what. Three people can be involved, and the re
 
 **See also:** [Decide who may do what](help:user.roles.matrix) · [Deploy permissions](help:user.advanced.deploy-permissions)
 
-
 ## Build the place
 
 This chapter makes the first level, **Open**: where the space is, what it looks like, when it is open and what the rules of booking are. In about twenty minutes the space can be booked. The example is *Atelier du Marché*, an association in Pézenas with two floors and a room.
@@ -11113,17 +9953,13 @@ In this chapter:
 - [Closing days and public holidays](help:setup.place.closure)
 - [Check your space](help:setup.place.check)
 
-
 ### Country, currency, time zone and language
 
 **Audience:** Owner · Administrator
 
 You want the space to know where it lives. These four choices drive more than they seem to.
 
-
 ![](assets/help/images/setup-place-country.en.b254ff59b.jpg)
-
-
 
 *What each choice drives*
 
@@ -11150,17 +9986,13 @@ You want the space to know where it lives. These four choices drive more than th
 
 **See also:** [Country](help:user.workspace.settings.country) · [Currency and time zone](help:user.workspace.settings.currency-timezone) · [Workspace language](help:user.workspace.settings.language)
 
-
 ### The floor plan
 
 **Audience:** Owner · Administrator
 
 You want the plan on screen to look like the real place. It is built in four layers: levels, then offices (rooms), then desks, then seats. A member books a seat; a seat is what the readiness list counts.
 
-
 ![](assets/help/images/setup-place-rooms.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -11178,17 +10010,13 @@ You want the plan on screen to look like the real place. It is built in four lay
 
 **See also:** [Add, rename and delete floors](help:user.space.editor.levels) · [Draw rooms, desks and seats](help:user.space.editor.rooms) · [Let members book a whole floor](help:user.space.editor.level-booking)
 
-
 ### Opening times and booking rules
 
 **Audience:** Owner · Administrator
 
 You want bookings to follow the rhythm of your place. One screen, **Availability**, holds the days, the shape of a booking, the working hours and the rules. The server applies them everywhere: plan, booking sheet, scanned codes and kiosk.
 
-
 ![](assets/help/images/setup-place-availability--times.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -11197,10 +10025,7 @@ You want bookings to follow the rhythm of your place. One screen, **Availability
 3. Set the **Working hours**: **Day starts**, **Half-day boundary**, **Day ends**.
 4. Under **Booking policies**, decide on **Allow past bookings**, **Outside the opening hours** and the **Booking limits**.
 
-
 ![](assets/help/images/setup-place-availability--rules.en.b8fa17aa9.jpg)
-
-
 
 *Recommended starting points (suggestions, not rules; the default for **Outside the opening hours** is **Charged**, and the association template does not change it)*
 
@@ -11219,17 +10044,13 @@ You want bookings to follow the rhythm of your place. One screen, **Availability
 
 **See also:** [Open weekdays](help:user.workspace.availability.open-weekdays) · [Granularity](help:user.workspace.availability.granularity) · [Working hours](help:user.workspace.availability.working-hours) · [Outside the opening hours](help:user.workspace.availability.outside-hours) · [Booking limits](help:user.workspace.availability.limits)
 
-
 ### Closing days and public holidays
 
 **Audience:** Owner · Administrator
 
 You want the space to be shut on holidays without anyone booking them by mistake.
 
-
 ![](assets/help/images/setup-place-availability--closure.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -11245,17 +10066,13 @@ You want the space to be shut on holidays without anyone booking them by mistake
 
 **See also:** [Closure days](help:user.workspace.availability.closure-days) · [Public holidays](help:user.workspace.availability.public-holidays)
 
-
 ### Check your space
 
 **Audience:** Owner · Administrator
 
 You want proof that the space is ready, before you invite anyone. Two cards say so.
 
-
 ![](assets/help/images/setup-place-get-started--card.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -11274,7 +10091,6 @@ You want proof that the space is ready, before you invite anyone. Two cards say 
 
 **See also:** [The Get started card and the tips](help:user.start.get-started) · [Invite people with the workspace ID](help:user.workspace.code) · [Roles](help:user.roles.matrix)
 
-
 ## Choose what your space offers
 
 A space is not one product with a hundred settings. It is a handful of things you decide to offer, one at a time. This chapter explains how DesKilo groups what it can do, what a new space already has, how the pieces depend on each other, and in which order to switch them on so that you never offer something you cannot yet run.
@@ -11292,17 +10108,13 @@ In this chapter:
 - [Avoid features that contradict each other](help:setup.features.consistency)
 - [The feature map](help:setup.features.map)
 
-
 ### Features and processes
 
 **Audience:** Owner · Co-owner
 
 You want to know what you are switching when you open **Features**. Everything DesKilo can do beyond the basics is a feature with its own switch. To keep a hundred switches readable, the screen groups them by what they are for.
 
-
 ![](assets/help/images/setup-features-what.en.b8fa17aa9.jpg)
-
-
 
 *How it is organised*
 
@@ -11332,17 +10144,13 @@ You want to know what you are switching when you open **Features**. Everything D
 
 **See also:** [What DesKilo can do](help:setup.before.what) · [Switch whole processes on or off](help:user.features.processes)
 
-
 ### Core and Platform: what a new space has
 
 **Audience:** Owner · Co-owner
 
 You want to know what members find on the first day, before you have switched anything.
 
-
 ![](assets/help/images/setup-features-tiers.en.b8fa17aa9.jpg)
-
-
 
 Every feature belongs to one of two tiers, and a new space is created from them:
 
@@ -11372,7 +10180,6 @@ Everything else is Platform and off: kiosk and badges, several sites, accessory 
 
 **See also:** [A feature switch](help:user.features.switch)
 
-
 ### Features that need other features
 
 **Audience:** Owner · Co-owner
@@ -11397,7 +10204,6 @@ Many features sit under another one. **Online payments** needs **Money tab**; **
 - The check is made on the feature, not on a permission: a role that may do something is never enough if the feature is off.
 
 **See also:** [A feature switch](help:user.features.switch) · [Switch whole processes on or off](help:user.features.processes)
-
 
 ### Switching off deletes nothing
 
@@ -11425,17 +10231,13 @@ Three features say it on their row, in these words: "Off: nothing new starts; wh
 
 **See also:** [A feature switch](help:user.features.switch)
 
-
 ### Beta, Unreviewed and the question before you switch on
 
 **Audience:** Owner · Co-owner
 
 You see a small word under a feature's name and you want to know what to do with it.
 
-
 ![](assets/help/images/setup-features-maturity.en.b8fa17aa9.jpg)
-
-
 
 Each row of **Switches** carries a maturity badge, which says how far the feature has been reviewed against evidence:
 
@@ -11465,7 +10267,6 @@ At the time of writing most features read **Unreviewed**, eighteen read **Beta**
 
 **See also:** [A feature switch](help:user.features.switch)
 
-
 ### Three starting points
 
 **Audience:** Owner · Co-owner
@@ -11475,7 +10276,6 @@ To choose what your business does, answer the questions grouped around bookings,
 You do not want to decide a hundred things. Here are three realistic starting points; each one lists exactly what is on. Pick the nearest, then adjust.
 
 The first needs no template. The second is the ready-made template of the app. The third is built from the features themselves. They are named after what they offer, not after a size.
-
 
 ### Additions beside the levels
 
@@ -11526,7 +10326,6 @@ A level is a step inside one process; an addition is a capability you switch on 
 - **The assistant.** A connected assistant can switch an addition too, by its name; as with the levels, you confirm the change in the app first.
 - **Files.** An imported workspace file states each addition's state; an addition this app does not know is kept as it is.
 
-
 ### A few shared places
 
 **Audience:** Owner
@@ -11540,7 +10339,6 @@ The template sets no features, so the space has exactly the 45 Core features of 
 - Nothing needs configuring outside the plan and the opening hours. See [Your place](help:setup.place.overview).
 
 > **Tip** If you never charge anything, you can leave the money features on without harm: members just see nothing to pay.
-
 
 ### An association with a room
 
@@ -11557,7 +10355,6 @@ That is 45 − 4 + 4 = 45 features on. The template carries no identity, so the 
 
 - Carnets is Beta and is switched on by the template without the question; that is the template's choice, and you can switch it off.
 - The template leaves **Invoices** on from the Core set. An association that does not invoice can leave it.
-
 
 ### A coworking that invoices
 
@@ -11594,7 +10391,6 @@ Then add only what applies to you:
 
 **See also:** [Money and invoicing](help:setup.money.overview) · [Start from a template or from nothing](help:setup.before.template)
 
-
 ### Selling or storing goods
 
 **Audience:** Owner
@@ -11619,17 +10415,13 @@ Then receive a delivery, move goods to a shelf, and take one out: the Stock page
 
 **See also:** [The order to switch things on](help:setup.features.order) · [Features that need other features](help:setup.features.dependencies)
 
-
 ### The order to switch things on
 
 **Audience:** Owner · Co-owner
 
 You want to avoid the day on which everything is on and nothing works. Go one process at a time, and look at each from a member's side before you move on.
 
-
 ![](assets/help/images/setup-features-order.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -11660,17 +10452,13 @@ You want to avoid the day on which everything is on and nothing works. Go one pr
 
 **See also:** [Switch whole processes on or off](help:user.features.processes)
 
-
 ### Switch a feature on safely
 
 **Audience:** Owner · Co-owner
 
 You are about to change a feature and you want to see the effect before it exists.
 
-
 ![](assets/help/images/setup-features-safely.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -11694,7 +10482,6 @@ Other things a feature can wait for are not on this screen. A feature can be on 
 - Nobody but an owner or co-owner can write features. The server checks again at the moment of writing.
 
 **See also:** [Switch whole processes on or off](help:user.features.processes) · [A feature switch](help:user.features.switch)
-
 
 ### Avoid features that contradict each other
 
@@ -11727,7 +10514,6 @@ The app has guards for some contradictions and none for others. In the table, a 
 - The check "Before anyone can book here" speaks only about the required areas: the time zone, the currency, an open weekday, at least one seat, members who hold **Book and use reservations** and enough validators. With **Invoices** on, the legal identity is required too, but before invoicing: the Workspace card says “Before invoicing”, and the Reserve card never names it.
 
 **See also:** [Legal identity and invoicing](help:setup.money.identity) · [Dry run](help:setup.money.dry-run)
-
 
 ### The feature map
 
@@ -11869,7 +10655,6 @@ You want one place that says, for the main features, what members get, what it n
 
 **See also:** [Who does what](help:setup.before.who) · [Switch features on and off](help:user.features.processes)
 
-
 ## People, roles and decisions
 
 A space is its people. Before you invite the first of them, decide three things: who may do what, how someone gets in, and which acts need a second person to say yes. They are quick to set and awkward to repair once forty people rely on them.
@@ -11888,17 +10673,13 @@ In this chapter:
 
 The running example is *Atelier du Marché*. Imagine it is run by an association: Ada is the president, Chiara the secretary, Bruno the treasurer. Every step below is shown on that space.
 
-
 ### Who does what in a real organisation
 
 **Audience:** Owner · Co-owner
 
 You want to map the people of your organisation onto the roles DesKilo has, so that nobody holds more than their job needs.
 
-
 ![](assets/help/images/setup-people-members.en.b8fa17aa9.jpg)
-
-
 
 *The four base roles*
 
@@ -11915,10 +10696,7 @@ Everyone has exactly one base role. A role the space defines, such as *Host* or 
 
 Bruno keeps the books but should not edit the floor plan or approve new members. Give him the base role **User** and add a role of your own, for instance *Accountant*, with four permissions: **View workspace finances**, **Issue invoices & match payments**, **Export accounting and data** and **Read the workspace figures**. Nothing more. No such role is built in; you create it with the steps below.
 
-
 ![](assets/help/images/setup-people-roles-space.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -11936,17 +10714,13 @@ Bruno keeps the books but should not edit the floor plan or approve new members.
 
 **See also:** [The role matrix](help:user.roles.matrix)
 
-
 ### The role matrix: least privilege
 
 **Audience:** Owner · Co-owner
 
 You want each role to hold what it needs and nothing else. That is the principle of least privilege: start small, add when someone asks, because a permission given is rarely taken back with grace.
 
-
 ![](assets/help/images/setup-people-roles-matrix.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -11981,17 +10755,13 @@ An administrator does not hold **Manage roles & permissions**, **Configure valid
 
 **See also:** [The role matrix](help:user.roles.matrix) · [Who does what](help:setup.before.who)
 
-
 ### Co-owners: more than one person who can act
 
 **Audience:** Owner · Co-owner
 
 You want the space to keep working when you are ill, away or gone. Every space needs more than one person who can act. By default only owners and co-owners hold the permissions that change features, roles, validation rules and the workspace ID, and only an owner can make another owner.
 
-
 ![](assets/help/images/setup-people-coowner.en.b8fa17aa9.jpg)
-
-
 
 *The two kinds*
 
@@ -12016,17 +10786,13 @@ You want the space to keep working when you are ill, away or gone. Every space n
 
 **See also:** [Co-owners](help:user.roles.co-owners) · [Co-ownership](help:user.members.co-ownership)
 
-
 ### How people join
 
 **Audience:** Owner · Administrator
 
 You want to choose how people reach your space and who lets them in. Four ways exist, and every one of them ends in the same place: a person asking to join, and someone deciding.
 
-
 ![](assets/help/images/setup-people-workspace-code.en.b8fa17aa9.jpg)
-
-
 
 | Way | What the person receives | What they become |
 |---|---|---|
@@ -12052,22 +10818,15 @@ You want to choose how people reach your space and who lets them in. Four ways e
 
 **See also:** [The workspace ID](help:user.workspace.code) · [Join a workspace](help:user.start.join) · [Pending and paused members](help:user.members.pending)
 
-
 ### The invitation message, language by language
 
 **Audience:** Owner · Administrator
 
 You want an invitation that sounds like your space, in the language of the person who gets it. Each language has its own text; the one you do not write falls back to the built-in message.
 
-
 ![](assets/help/images/setup-people-invite.en.b8fa17aa9.jpg)
 
-
-
-
 ![](assets/help/images/setup-people-invitation-message--message.en.b254ff59b.jpg)
-
-
 
 **Steps**
 
@@ -12098,7 +10857,6 @@ You want an invitation that sounds like your space, in the language of the perso
 
 **See also:** [Invitation message](help:user.workspace.settings.invitation-message) · [Invite someone by message](help:user.workspace.code.invite)
 
-
 ### Managed profiles
 
 **Audience:** Owner · Administrator
@@ -12118,17 +10876,13 @@ You want to book, invoice and manage for someone who has no account yet: a visit
 
 **See also:** [Add a managed profile](help:user.members.managed)
 
-
 ### Validation: what a rule is made of
 
 **Audience:** Owner
 
 You want to choose, act by act, whether a second person must agree. A validation domain is one kind of act with its own rule: *a payment*, *an expense*, *a new member*, *a booking deletion*. In **Validation rules** the domains sit in three groups.
 
-
 ![](assets/help/images/setup-people-validation-overview.en.b8fa17aa9.jpg)
-
-
 
 | Group | Domains, in plain words | While it waits |
 |---|---|---|
@@ -12151,10 +10905,7 @@ Every domain starts with **Inherits default**: one validation by any administrat
 | **Only above this amount** | Below it, the act applies at once. The amount is in the space's own currency. Money domains only. | **Chained validations** |
 | **Admins delete without validation** / **Owners delete without validation** | Their own **Booking deletion** settles itself and stays marked as auto-validated. Off by default. | |
 
-
 ![](assets/help/images/setup-people-validation-sheet.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -12169,7 +10920,6 @@ Every domain starts with **Inherits default**: one validation by any administrat
 - A request nobody answers expires after seven days, swept the next time anyone opens Events. An act an administrator did for a member is confirmed automatically instead.
 
 **See also:** [Validation rules, domain by domain](help:user.validation.overview) · [Who may validate](help:user.validation.who-may) · [Auto-validate](help:user.validation.auto-validate-admin)
-
 
 ### Three presets to copy
 
@@ -12198,7 +10948,6 @@ In the association: Ada is the owner, Chiara an administrator. With *Approve joi
 - A preset is a starting point. Raise a number only when you have enough people to answer.
 
 **See also:** [Required validations](help:user.validation.required-count) · [An owner is required](help:user.validation.owner-required)
-
 
 ### Avoid requests that wait for ever
 
@@ -12234,7 +10983,6 @@ You want to be sure that every request you create a rule for can be answered. A 
 
 **See also:** [Required validations](help:user.validation.required-count) · [Keep it consistent](help:setup.consistent.overview)
 
-
 ### The first week of your members
 
 **Audience:** Owner · Administrator
@@ -12264,7 +11012,6 @@ You want your first members to succeed without asking you. What you tell them in
 
 **See also:** [Week 0 to week 4](help:setup.training.overview) · [How members are told](help:setup.notify.members)
 
-
 ## Money and tax
 
 For owners and billing administrators who are about to decide how a space is paid for. This chapter is about the decisions and their order; the clicks are in the user guide, and every section links to them.
@@ -12279,17 +11026,13 @@ In this chapter:
 - Manual or automatic invoicing, reminders, and VAT in outline
 - The money decisions that cannot be taken back, and how to rehearse safely
 
-
 ### Decide first: do members pay, and who issues the invoices
 
 **Audience:** Owner
 
 You choose how far DesKilo goes in your money. Everything else in this chapter follows from this one choice, and it is easy to change upwards later, hard to change downwards once invoices exist.
 
-
 ![](assets/help/images/setup-money-paths.en.b8fa17aa9.jpg)
-
-
 
 **Before you start**
 
@@ -12321,17 +11064,13 @@ You know which of the three paths is yours, and which features it needs.
 
 **See also:** [Invoicing at a glance](help:user.money.invoicing) · [Switch whole processes on or off](help:user.features.processes)
 
-
 ### Design a tariff
 
 **Audience:** Owner · Billing administrator
 
 You turn "what is a place worth?" into numbers DesKilo can apply every month without you.
 
-
 ![](assets/help/images/setup-money-bands--bands.en.b8fa17aa9.jpg)
-
-
 
 **Before you start**
 
@@ -12359,17 +11098,13 @@ Keep the model in mind. It reads from left to right, and each step feeds the nex
 
 **See also:** [Billing](help:user.money.billing.fee-bands) · [A member's subscription](help:user.members.subscription)
 
-
 ### A worked example
 
 **Audience:** Owner · Billing administrator
 
 You follow one member through one month with the figures of *Atelier du Marché*, so you can check your own numbers the same way.
 
-
 ![](assets/help/images/setup-money-packages--packages.en.b8fa17aa9.jpg)
-
-
 
 **Before you start**
 
@@ -12402,7 +11137,6 @@ You can predict a member's bill from three numbers: their percentage, the open d
 
 **See also:** [Read your statement](help:user.money.statement) · [What each booking cost](help:user.money.usage)
 
-
 ### Price negotiation
 
 **Audience:** Owner · Billing administrator
@@ -12423,17 +11157,13 @@ You want one member to pay different conditions from the tariff, in a way that l
 
 **See also:** [Your negotiated prices](help:user.money.negotiation)
 
-
 ### How members pay you
 
 **Audience:** Owner · Billing administrator
 
 You choose where a member's money goes, and how much of the work DesKilo does for you.
 
-
 ![](assets/help/images/setup-money-payment-instructions.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -12450,17 +11180,13 @@ You choose where a member's money goes, and how much of the work DesKilo does fo
 
 **See also:** [Pay what you owe](help:user.money.payments) · [Provider credentials](help:user.money.payments.credentials)
 
-
 ### Your legal identity, and what to ask your accountant
 
 **Audience:** Owner
 
 You tell DesKilo who is selling, so every invoice names you correctly. This is the part to settle with a professional.
 
-
 ![](assets/help/images/setup-money-legal--top.en.b8fa17aa9.jpg)
-
-
 
 **Before you start**
 
@@ -12503,7 +11229,6 @@ The screen is [Legal identity & e-invoicing](app:/legal-identity). Have these re
 
 **See also:** [VAT regime](help:user.money.vat.regime) · [The e-invoicing platform](help:user.money.einvoice.overview) · [Organisation type](help:user.money.legal.seller-kind)
 
-
 ### Receive e-invoices from your suppliers (France)
 
 **Audience:** Owner
@@ -12532,13 +11257,11 @@ Have these ready:
 
 **See also:** [Received e-invoices](help:user.money.einvoice.received) · [Receive your suppliers' e-invoices](help:user.money.einvoice.receive)
 
-
 ### Invoice by hand or automatically
 
 **Audience:** Owner · Billing administrator
 
 You decide whether a person presses the buttons each month or DesKilo does.
-
 
 **Steps**
 
@@ -12555,17 +11278,13 @@ You decide whether a person presses the buttons each month or DesKilo does.
 
 **See also:** [The Invoicing screen](help:user.invoicing.hub) · [Follow one invoice](help:user.invoicing.open)
 
-
 ### Payment reminders
 
 **Audience:** Owner · Billing administrator
 
 You decide how late is late, and who does the chasing.
 
-
 ![](assets/help/images/setup-money-reminders.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -12583,17 +11302,13 @@ You decide how late is late, and who does the chasing.
 
 **See also:** [Payment terms](help:user.money.legal.payment-terms)
 
-
 ### VAT in outline
 
 **Audience:** Owner · Billing administrator
 
 You want to know what VAT will ask of you before you switch it on.
 
-
 ![](assets/help/images/setup-money-vat--rates.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -12613,7 +11328,6 @@ You want to know what VAT will ask of you before you switch it on.
 - On the VAT rate, a 0 % rate says whether it is **Zero-rated**, **Exempt** or **Outside the scope of VAT**; an exempt or out-of-scope rate names its **Exemption reason** from a list; each service picks one of the rates, and two rates never share a name.
 
 **See also:** [VAT regime](help:user.money.vat.regime) · [When VAT falls due](help:user.money.vat.due)
-
 
 ### A second person at the till
 
@@ -12637,17 +11351,13 @@ You decide when money leaves the till, or goes missing in it, only with a second
 - If only one person holds the right, that person goes on alone, and each such case stands in the activity log and in the audit trail.
 - How it looks at the till: [Count difference](help:user.money.till-drawer.difference)
 
-
 ### What cannot be undone
 
 **Audience:** Owner
 
 You want to know, before the first invoice, what you will not be able to change afterwards.
 
-
 ![](assets/help/images/setup-money-numbering.en.b8fa17aa9.jpg)
-
-
 
 > **Careful** From the first issued invoice, the items below are permanent. Decide them with your accountant first.
 
@@ -12673,7 +11383,6 @@ You want to know, before the first invoice, what you will not be able to change 
 - An invoice's payment reference is made of the letters and digits of its number, at most 21, and is fixed when the invoice is issued: it is printed on the invoice, shown to the member in My finances, and read by the bank matching. When the prefix and the suffix leave no room for it, the invoice series says so under its preview.
 
 **See also:** [The invoice register](help:user.invoicing.register) · [Currency and time zone](help:user.workspace.settings.currency-timezone)
-
 
 ### A safe dry run in a test space
 
@@ -12702,7 +11411,6 @@ A first month you have already seen, and a list of questions answered before the
 
 **See also:** [The two environments](help:user.advanced.environments) · [Accounting exports](help:user.invoicing.accounting-export)
 
-
 ## Tell people
 
 For owners who want members and administrators to hear about what matters, and only that. This chapter describes what DesKilo really sends, who receives it, what you configure and what you leave to the operator of the installation.
@@ -12714,17 +11422,13 @@ In this chapter:
 - A test plan with two accounts
 - How to avoid both overload and silence
 
-
 ### The channels, in plain words
 
 **Audience:** Owner · Administrator
 
 You want a clear picture of the ways DesKilo can reach a person, before you promise anything to your members.
 
-
 ![](assets/help/images/setup-notify-features.en.b8fa17aa9.jpg)
-
-
 
 **Before you start**
 
@@ -12747,17 +11451,13 @@ There are six ways, and they are not equal. Most of the work is done inside the 
 
 **See also:** [Notifications](help:user.collaborate.notifications) · [Events & confirmations](help:user.collaborate.events)
 
-
 ### Who is told what
 
 **Audience:** Owner · Administrator
 
 You want to know, event by event, who hears about it and how.
 
-
 ![](assets/help/images/setup-notify-events.en.b8fa17aa9.jpg)
-
-
 
 **Before you start**
 
@@ -12782,17 +11482,13 @@ Push is sent only for the five lines marked "push" below. Every other event (a b
 
 **See also:** [Validation rules](help:user.validation.overview) · [Messages](help:user.collaborate.messages)
 
-
 ### What you configure
 
 **Audience:** Owner
 
 You decide which of these channels exist in your space and who is asked to decide what.
 
-
 ![](assets/help/images/setup-notify-validation.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -12810,7 +11506,6 @@ You decide which of these channels exist in your space and who is asked to decid
 - Roles decide who can see and answer what; see [The role matrix](help:user.roles.matrix).
 
 **See also:** [Who may validate](help:user.validation.who-may) · [Required validations](help:user.validation.required-count)
-
 
 ### The operator's part: making push work
 
@@ -12839,17 +11534,13 @@ Push does not come with the app by itself. If you run your space on the shared r
 
 **See also:** [Push notifications on this device](help:user.privacy.push)
 
-
 ### What members control
 
 **Audience:** Owner · Administrator
 
 You want to tell your members honestly what they can switch off.
 
-
 ![](assets/help/images/setup-notify-push.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -12865,7 +11556,6 @@ You want to tell your members honestly what they can switch off.
 - There are no per-category switches. If a member needs less noise, mute conversations; if they need none, switch push off.
 
 **See also:** [Notifications](help:user.collaborate.notifications) · [Your data, your rights](help:user.privacy.consent)
-
 
 ### A test plan: send yourself one of each
 
@@ -12899,7 +11589,6 @@ You have seen, with your own eyes, every channel a member will rely on.
 
 **See also:** [The channels](help:setup.notify.channels) · [Start a conversation or a group](help:user.collaborate.messages-new)
 
-
 ### Avoid overload, and avoid silence
 
 **Audience:** Owner · Administrator
@@ -12922,7 +11611,6 @@ You want people to be told what needs them, and not drowned.
 
 **See also:** [Who may validate](help:user.validation.who-may) · [Required validations](help:user.validation.required-count)
 
-
 ## Documents and reports
 
 **Audience:** Owner · Co-owner · Billing administrator
@@ -12931,17 +11619,13 @@ Everything DesKilo prints or exports comes from one engine and one place to desi
 
 The running example is the demo space *Atelier du Marché*.
 
-
 ### The documents the app produces
 
 **Audience:** Owner · Billing administrator
 
 You want to know what exists before you design anything, and who receives each document.
 
-
 ![](assets/help/images/setup-reports-hub.en.b8fa17aa9.jpg)
-
-
 
 Every document is one *kind*. Each kind has its own design, so changing the invoice never changes the statement.
 
@@ -12965,17 +11649,13 @@ Every document is one *kind*. Each kind has its own design, so changing the invo
 
 **See also:** [Reports](help:user.money.reports) · [The invoice PDF template](help:user.money.reports.invoice-template)
 
-
 ### The designer, in owner terms
 
 **Audience:** Owner · Billing administrator
 
 You want a letter that looks like yours without learning a language of markup.
 
-
 ![](assets/help/images/setup-reports-professional.en.b8fa17aa9.jpg)
-
-
 
 A document is a page made of **bands**. The *header* carries your letterhead and the recipient. The *body* carries the lines. The *continuation* strip starts on page two, and the *footer* repeats on every page with your payment terms and legal mentions. You edit them in **Design** and check them in **Preview**; **Markup** shows the same bands as text for the day you need it.
 
@@ -13002,17 +11682,13 @@ Two facts keep you from surprises. The letter standard prints a recipient in the
 
 **See also:** [The report editor](help:user.money.reports.editor) · [Ready-made templates](help:user.money.reports.presets) · [One design per language](help:user.money.reports.languages)
 
-
 ### The sequence to follow
 
 **Audience:** Owner · Billing administrator
 
 You are about to design documents and want to do it once, in the right order.
 
-
 ![](assets/help/images/setup-reports-presets.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -13035,17 +11711,13 @@ You are about to design documents and want to do it once, in the right order.
 
 **See also:** [Your legal identity](help:user.money.legal.identity) · [The invoice PDF template](help:user.money.reports.invoice-template)
 
-
 ### What you hand your accountant
 
 **Audience:** Owner · Billing administrator
 
 You want your accountant to have what they need, and to know what the app does not claim.
 
-
 ![](assets/help/images/setup-reports-export.en.b8fa17aa9.jpg)
-
-
 
 Start from the [Invoice register](app:/invoice-register), which lists every invoice with its status, and tap **Accounting export**. Each format says in the sheet what it claims.
 
@@ -13072,17 +11744,13 @@ The list of formats depends on your country. FEC and DATEV ask for your account 
 
 **See also:** [Accounting exports](help:user.invoicing.accounting-export) · [The invoice register](help:user.invoicing.register) · [VAT account](help:user.money.vat.account)
 
-
 ### Business analytics in outline
 
 **Audience:** Owner · Billing administrator
 
 You want to see how the space performs once it runs, without a spreadsheet.
 
-
 ![](assets/help/images/setup-reports-documents.en.b8fa17aa9.jpg)
-
-
 
 **Business analytics** shows figures by area: invoiced and collected, occupancy and capacity. You choose a period (month, quarter or year), compare it with another, save a view and export it as a PDF. You see only the analyses your role may read.
 
@@ -13091,7 +11759,6 @@ Collected is payments matched to invoices. It is not a profit, because no costs 
 For a document about the whole space, the **Workspace documents** tab holds the **Workspace report**, **Space QR codes (PDF)**, **Export data (Excel)** and **Export configuration (PDF)**. Use the last two as a recovery copy before a big change.
 
 **See also:** [Business analytics](help:user.invoicing.bi) · [Exports](help:user.workspace.export.workspace-report)
-
 
 ### Help from an AI assistant
 
@@ -13128,10 +11795,7 @@ An AI chat tool can save you hours on the words around your setup. It cannot be 
 
 The app lets an assistant such as Claude or ChatGPT act for a member through a protocol called MCP. It is off by default and is a feature you switch on (**MCP interface**, see [A feature switch](help:user.features.switch)). It is made in layers, so no one person can open everything.
 
-
 ![](assets/help/images/setup-reports-assistants.en.b8fa17aa9.jpg)
-
-
 
 | Layer | Who | What they do |
 |---|---|---|
@@ -13150,7 +11814,6 @@ A member's assistant works on that member's own records: find and describe free 
 - Read the steps in [Approvals and confirmations for assistants](help:user.advanced.assistants-approve).
 
 **See also:** [Assistants: what they are](help:user.advanced.assistants) · [Connect an assistant](help:user.advanced.assistants-connect)
-
 
 ### Working with a developer: the design file and the report tool
 
@@ -13173,7 +11836,6 @@ Someone technical is helping you, and a design must be edited or proved outside 
 
 **See also:** [The report editor](help:user.money.reports.editor) · [The invoice PDF template](help:user.money.reports.invoice-template)
 
-
 ## Keep it consistent
 
 A space can be wrong in two ways: a setting that is missing, and two settings that contradict each other. DesKilo catches some of both, and says so on screen. This chapter lists what it catches and where you see it, says plainly what it does not catch, and gives you an audit to run before the doors open and a short routine to run every month.
@@ -13188,17 +11850,13 @@ In this chapter:
 
 The running example is *Atelier du Marché*. Its owner, Ada, runs the audit once in a test space and once more in the real one.
 
-
 ### The guards the app gives you
 
 **Audience:** Owner · Co-owner · Administrator · Billing administrator
 
 You want to know which of your mistakes the app will point out, and where it will do it, so that you look in the right place.
 
-
 ![](assets/help/images/setup-consistent-features-attention.en.b8fa17aa9.jpg)
-
-
 
 | Guard | What it catches | Where you see it |
 |---|---|---|
@@ -13225,7 +11883,6 @@ You want to know which of your mistakes the app will point out, and where it wil
 - The owner inbox ([What needs you](help:user.collaborate.attention)) raises only the required areas and the features held back. The optional areas stay in the readiness list: read it yourself.
 
 **See also:** [Avoid features that contradict each other](help:setup.features.consistency) · [Check your space](help:setup.place.check)
-
 
 ### The mistakes the guards do not catch
 
@@ -13254,7 +11911,6 @@ You want the honest list of what stays your responsibility. These are configurat
 - The app is stricter than it looks about invoices and looser than it looks about everything else. When in doubt, issue a trial invoice in a test space.
 
 **See also:** [A safe dry run](help:setup.money.dry-run)
-
 
 ### The pre-launch audit
 
@@ -13319,7 +11975,6 @@ You want proof, not a feeling, before you open. Thirty-one checks, in three leve
 
 **See also:** [Week 0 to week 4](help:setup.training.overview) · [A safe dry run](help:setup.money.dry-run) · [The sequence to follow](help:setup.reports.sequence)
 
-
 ### The monthly routine
 
 **Audience:** Owner · Administrator · Billing administrator
@@ -13343,17 +11998,13 @@ You want a short habit that keeps the space coherent, in ten minutes at month-en
 
 **See also:** [The pre-launch audit](help:setup.consistent.audit)
 
-
 ### When something looks wrong
 
 **Audience:** Owner · Co-owner · Administrator
 
 You want to know what to try, in what order, and whom to ask.
 
-
 ![](assets/help/images/setup-consistent-recovery-export.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -13388,7 +12039,6 @@ You want to know what to try, in what order, and whom to ask.
 
 **See also:** [Support details](help:user.advanced.support) · [When something does not work](help:user.advanced.troubleshooting) · [Export the data (Excel)](help:user.workspace.export.excel)
 
-
 ### What cannot be undone
 
 **Audience:** Owner · Co-owner · Billing administrator
@@ -13421,7 +12071,6 @@ You want one page that says what to slow down for. The full list, with what to d
 
 **See also:** [Before you start](help:setup.before.overview)
 
-
 ## Learn it in four weeks
 
 **Audience:** Owner · Co-owner
@@ -13429,7 +12078,6 @@ You want one page that says what to slow down for. The full list, with what to d
 You do not have to understand DesKilo before you start. You have to understand it in the right order, and to practise each step where a mistake costs nothing. This chapter is a four-week path of about half an hour a day, with a week of looking around first. Each week ends with a checklist: when every box is ticked, go on.
 
 The rule of the whole path: *learn on the demo, build on a test space, and only then touch the real space.*
-
 
 ### Week 0: look around the demo
 
@@ -13477,7 +12125,6 @@ You want to see the finished product before you make decisions. The demo workspa
 
 **See also:** [Get started](help:user.start.get-started) · [The app's words](help:user.advanced.glossary)
 
-
 ### Week 1: Open
 
 **Audience:** Owner
@@ -13508,17 +12155,13 @@ You build the place and its opening times in a test space, so that a member coul
 
 **See also:** [Working hours](help:user.workspace.availability.working-hours) · [Booking policies](help:user.workspace.availability.policies)
 
-
 ### Week 2: Run
 
 **Audience:** Owner · Administrator
 
 You decide who may do what, what each member pays, and who is told what. You do it with a second person, because rules only show themselves when someone else meets them.
 
-
 ![](assets/help/images/setup-training-roles.en.b8fa17aa9.jpg)
-
-
 
 **Steps**
 
@@ -13541,7 +12184,6 @@ You decide who may do what, what each member pays, and who is told what. You do 
 - [ ] You know who is told what.
 
 **See also:** [Validation rules](help:user.validation.overview) · [Roles and permissions](help:user.roles.matrix)
-
 
 ### Week 3: Grow
 
@@ -13573,7 +12215,6 @@ You make the first invoice, in two languages, in the test space, with your accou
 
 **See also:** [Documents and reports](help:setup.reports.overview) · [The invoice register](help:user.invoicing.register)
 
-
 ### Week 4: go live
 
 **Audience:** Owner · Co-owner
@@ -13602,7 +12243,6 @@ You move from rehearsal to the real space, and you do not do it alone: five peop
 - [ ] You scheduled your first month-close.
 
 **See also:** [A space has two sides](help:user.advanced.environments)
-
 
 ### Twenty words of the setup
 
@@ -13635,7 +12275,6 @@ The decisions you will meet have names. This is what each one means in DesKilo.
 
 **See also:** [The app's words](help:user.advanced.glossary)
 
-
 ### Where to ask for help
 
 **Audience:** Everyone
@@ -13655,7 +12294,6 @@ You are stuck on one field or one decision.
 - Contact the support with the file from **Support details**. It holds no identity and no business record.
 
 **See also:** [Where to get more help](help:user.advanced.help)
-
 
 ### The cheat sheet
 

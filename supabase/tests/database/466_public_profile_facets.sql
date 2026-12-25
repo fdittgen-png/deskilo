@@ -37,6 +37,7 @@ select is(public.my_workspace_public_page('00000000-0000-4000-8000-0000002832b2'
 select throws_ok($q$select public.save_workspace_public_page('00000000-0000-4000-8000-0000002832b2',jsonb_build_object('opening_hours',repeat('x',4001)),true,'patch')$q$,'P0001','invalid public field','overlong hours note refused');
 reset role;
 update public.workspaces set booking_rules=jsonb_set(booking_rules,'{work_end_minutes}','1020'),timezone='Europe/Zurich' where id='00000000-0000-4000-8000-0000002832b1';
+select set_config('request.jwt.claims','{}',true);
 set local role anon;
 select is((select document->'opening_hours'->>'end_minutes' from public.public_workspace_cards where workspace_id='00000000-0000-4000-8000-0000002832b1'),'1020','anonymous card follows changed hours');
 select is((select document->'opening_hours'->>'timezone' from public.public_workspace_cards where workspace_id='00000000-0000-4000-8000-0000002832b1'),'Europe/Zurich','anonymous card follows changed timezone');
@@ -57,6 +58,7 @@ select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-00000028
 set local role authenticated;
 select lives_ok($q$select public.save_workspace_public_page('00000000-0000-4000-8000-0000002832b1','{}',false,'patch')$q$,'withdrawal accepted');
 reset role;
+select set_config('request.jwt.claims','{}',true);
 set local role anon;
 select is((select count(*) from public.public_workspace_cards where workspace_id='00000000-0000-4000-8000-0000002832b1'),0::bigint,'withdrawn facets absent to anonymous visitors');
 reset role;

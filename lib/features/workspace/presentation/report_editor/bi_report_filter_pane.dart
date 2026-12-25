@@ -16,7 +16,9 @@ import '../../domain/bi_query.dart';
 import '../../domain/bi_report_definition.dart';
 import '../../providers/bi_providers.dart';
 import '../../providers/workspace_providers.dart';
+import '../widgets/bi_scope_line.dart' show biClassValueNames;
 import '../widgets/bi_toolbar.dart' show biDimensionName;
+import 'bi_class_filter_sheet.dart';
 
 class BiFilterPane extends ConsumerWidget {
   const BiFilterPane({
@@ -26,6 +28,7 @@ class BiFilterPane extends ConsumerWidget {
     required this.page,
     required this.editable,
     required this.onRemove,
+    required this.onAdd,
   });
 
   final String workspaceId;
@@ -36,16 +39,14 @@ class BiFilterPane extends ConsumerWidget {
   /// Removes filter `index` of the report (`page` null) or of page `page`.
   final void Function(int? page, int index) onRemove;
 
+  /// Adds a filter on the figures of the classes, to the page or the report.
+  final BiAddClassFilter onAdd;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final p = report.pages[page];
-    final names = {
-      for (final d in {...report.filters, ...p.filters}.map((f) => f.dimension))
-        d: biGroupNames(ref, workspaceId, report, d),
-    };
-    String valueOf(BiReportFilter f) =>
-        [for (final v in f.values) names[f.dimension]?[v] ?? v].join(', ');
+    String valueOf(BiReportFilter f) => biFilterValueName(context, ref, workspaceId, report, f);
     String text(BiReportFilter f, String scope) {
       final what = l10n.labelWithValue(biDimensionName(l10n, f.dimension), valueOf(f));
       return f.positive
@@ -93,6 +94,13 @@ class BiFilterPane extends ConsumerWidget {
                 runSpacing: AppSpacing.xs,
                 children: chips,
               ),
+            if (editable && biHasClassFigure(p.visuals))
+              BiAddClassFilterButton(
+                id: 'bi-filter-add',
+                workspaceId: workspaceId,
+                offersReport: true,
+                onAdd: onAdd,
+              ),
           ],
         ),
       ),
@@ -112,11 +120,28 @@ class BiFilterPane extends ConsumerWidget {
   );
 }
 
+/// The values [f] names, in words. One of the classes that is gone, or that the reader may not see, is said as chosen in
+/// the report; a group of another figure without a name keeps its id.
+String biFilterValueName(
+  BuildContext context,
+  WidgetRef ref,
+  String workspaceId,
+  BiReportDefinition report,
+  BiReportFilter f,
+) {
+  final l10n = context.l10n;
+  final locale = Localizations.localeOf(context).toString();
+  final classes = biClassValueNames(ref, l10n, locale, workspaceId, f.dimension);
+  if (classes != null) return {for (final v in f.values) classes[v] ?? l10n.biExportScopeUnnamed}.join(', ');
+  final names = _groupNames(ref, workspaceId, report, f.dimension);
+  return [for (final v in f.values) names[v] ?? v].join(', ');
+}
+
 /// The names of the groups of [dimension], from the answer of the first
 /// figure this reader may see that groups by it — the same read a visual
 /// grouped that way makes, so nothing is asked twice. A group it does not
 /// name keeps its id.
-Map<String, String> biGroupNames(
+Map<String, String> _groupNames(
   WidgetRef ref,
   String workspaceId,
   BiReportDefinition report,
