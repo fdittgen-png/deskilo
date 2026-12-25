@@ -269,7 +269,7 @@ select is((select count(*)::int from public.events
 select is(pg_temp.undo('owner', pg_temp.v('l1'), 'again', '00000000-0000-4000-8000-0000065000e7') ->> 'unmatch_id',
           current_setting('um.r1')::jsonb ->> 'unmatch_id', 'the same request answers what it answered');
 select is((select invoice_id is null and payment_ledger_id is not null from public.bank_statement_lines where id = pg_temp.v('l1')::uuid),
-          true, 'the movement keeps the payment and names no invoice: a further undoing would take the payment back (1375)');
+          true, 'the movement keeps the payment and names no invoice: a further undoing would take the payment back (1376)');
 select is(pg_temp.undo('owner', pg_temp.v('l4'), 'other', '00000000-0000-4000-8000-0000065000e7') ->> 'refused',
           'DKG30', 'a request id already used for another line is refused');
 select is((select count(*)::int from public.bank_line_unmatches)

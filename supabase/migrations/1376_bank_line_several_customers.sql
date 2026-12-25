@@ -987,4 +987,4 @@ end;
 $function$;
 revoke execute on function public.unmatch_bank_line_in_v1(uuid, text, uuid) from public, anon;
 
-select public.set_deskilo_schema_version(1375);
+select public.set_deskilo_schema_version(1376);
