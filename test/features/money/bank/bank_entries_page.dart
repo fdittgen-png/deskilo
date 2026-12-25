@@ -2,9 +2,11 @@
 //
 // The movements of a statement on a page over the Demo's repository, for the tests of what is booked from a movement
 // without a bill: its booking, its undoing, what an equal one ended as last time, and what waits to be clarified.
+import 'package:deskilo/app/realtime_invalidations.dart' show invalidationFor;
 import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/event_repository.dart';
+import 'package:deskilo/core/realtime/realtime_wiring.dart' show invalidationLookupProvider;
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
 import 'package:deskilo/features/money/domain/expense_category.dart';
@@ -132,6 +134,8 @@ class BankEntriesPage {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          // a save reads again what the app's own registry names
+          invalidationLookupProvider.overrideWithValue(invalidationFor),
           bankStatementRepositoryProvider.overrideWithValue(bank),
           currentWorkspaceProvider.overrideWith((ref) async => _workspace),
           invoicesProvider.overrideWith((ref) async => [...money.invoices]),

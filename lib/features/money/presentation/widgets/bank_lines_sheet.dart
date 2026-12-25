@@ -100,12 +100,13 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
 
   String get _statementId => widget.statement.id;
 
-  void _changed() => ref
-    ..invalidate(bankWorkListProvider(_statementId))
-    ..invalidate(bankLastTimeProvider(_statementId))
-    ..invalidate(bankStatementsProvider(widget.workspaceId))
-    ..invalidate(invoiceMatchesProvider)
-    ..invalidate(invoicesProvider);
+  /// Reads again what a movement has become, and the invoices it may have settled.
+  void _changed() {
+    unawaited(savedTo(ref, const ['bank_statement_lines']));
+    ref
+      ..invalidate(invoiceMatchesProvider)
+      ..invalidate(invoicesProvider);
+  }
 
   /// Runs [send] with every control disabled, then reloads the list.
   Future<bool> _guarded(String message, Future<void> Function() send) async {

@@ -44,6 +44,20 @@ void main() {
     expect(find.text('Booked as Bank charges'), findsOneWidget, reason: 'the page says it once');
   });
 
+  testWidgets('what was just booked is offered at once on the next movement like it', (tester) async {
+    // 2 is like the decided 1 by its words, 3 is like 2 by its account alone
+    page = await BankEntriesPage.of(const [
+      (cents: -1890, month: 8, iban: '', text: 'Charge 08/2026'),
+      (cents: -1890, month: 9, iban: 'CH1', text: 'Charge 09/2026'),
+      (cents: -1890, month: 10, iban: 'CH1', text: 'Account'),
+    ]);
+    await page.book(1);
+    await page.pump(tester);
+    expect(find.byKey(ValueKey(await offer(3))), findsNothing);
+    await page.press(tester, await offer(2));
+    expect(find.byKey(ValueKey(await offer(3))), findsOneWidget, reason: 'the offers are read again with the list');
+  });
+
   testWidgets('the button names the amount and what it is', (tester) async {
     await page.pump(tester);
     expect(find.text('Book €18.90 as Bank charges'), findsOneWidget);
