@@ -11,6 +11,7 @@ import 'package:deskilo/features/money/presentation/screens/customer_quote_edito
 import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
+import 'package:deskilo/features/money/providers/line_price_provider.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
@@ -42,7 +43,7 @@ Finder lineAt(int i, String part) => find.byKey(ValueKey('standalone-line-$i-$pa
 
 /// Opens a quote of four lines, or of [lines], on a page of [size], read in [locale] at the text [scale]; the first line is
 /// wanted by a day of its own when it is [dated]. With [shell] it stands beside the menu of the business, which charges no
-/// VAT when it is [untaxed].
+/// VAT when it is [untaxed]. [linePrices] answers for the price of what a line sells; null: nothing is configured.
 Future<void> openFourLineQuote(
   WidgetTester tester,
   Size size, {
@@ -52,9 +53,10 @@ Future<void> openFourLineQuote(
   bool shell = false,
   bool untaxed = false,
   List<StandaloneLine>? lines,
+  LinePriceReader? linePrices,
 }) async {
   var now = DateTime(2026, 11, 21);
-  final quotes = FakeCustomerQuoteRepository(clock: () => now);
+  final quotes = FakeCustomerQuoteRepository(clock: () => now)..linePrices = linePrices;
   final customers = FakeBillingCustomerRepository();
   await pumpDocumentPage(
     tester,
@@ -68,6 +70,7 @@ Future<void> openFourLineQuote(
     overrides: [
       ...standardTestOverrides(),
       customerQuoteRepositoryProvider.overrideWithValue(quotes),
+      if (linePrices != null) linePriceReaderProvider.overrideWithValue(linePrices),
       billingCustomerRepositoryProvider.overrideWithValue(customers),
       billingCustomersReadableProvider.overrideWithValue(true),
       myPermissionsProvider.overrideWithValue(const {

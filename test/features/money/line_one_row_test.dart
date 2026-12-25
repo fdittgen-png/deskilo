@@ -18,6 +18,15 @@ import 'support/order_editor.dart';
 const _laptop = Size(1280, 800);
 const _desk = Size(1440, 900);
 
+/// A business that agreed ten percent off the list price of 500.00 with its customer.
+class _TenPercentLess implements LinePriceReader {
+  @override
+  Future<ConfiguredLinePrice> linePrice(String workspaceId, LinePriceQuestion question) async => ConfiguredLinePrice(
+    unitPrice: '450.00',
+    price: LinePrice(LinePriceSource.negotiatedDiscount, listUnitPrice: '500.00', discountPercent: '10', agreedFrom: DateTime(2026, 11)),
+  );
+}
+
 /// The document [kind] with four lines in the shell, in a window of [size].
 Future<void> _open(WidgetTester tester, String kind, Size size, {String locale = 'en', double scale = 1}) => switch (kind) {
   'quote' => openFourLineQuote(tester, size, locale: locale, scale: scale, shell: true),
@@ -201,19 +210,27 @@ void main() {
         _laptop,
         shell: true,
         locale: locale,
+        linePrices: _TenPercentLess(),
         lines: [
           _line(1, gross: true),
           _line(2, rateId: 'r-55', unitPrice: '12450.00'),
           _line(3, rateId: 'r-0'),
-          _line(4, description: 'A long description of the work that is done in the house of the customer').withPrice(
-            LinePrice(LinePriceSource.negotiatedDiscount, listUnitPrice: '500.00', discountPercent: '10', agreedFrom: DateTime(2026, 11)),
-          ),
+          _line(4, description: 'A long description of the work that is done in the house of the customer')
+              .withService('s-1')
+              // no price typed by hand: it takes the agreed one
+              .withPrice(LinePrice.none),
         ],
       );
       await _picture(tester, 'quote-1280-$locale-kinds');
       for (var i = 0; i < 4; i++) {
         _expectOneRow(tester, 'quote', i);
       }
+      expect(tester.widget<Badge>(lineAt(3, 'more-mark')).isLabelVisible, isTrue, reason: 'the discount is marked');
+      await tester.tap(lineAt(3, 'more'));
+      await settleLines(tester);
+      await _picture(tester, 'quote-1280-$locale-agreed');
+      _expectOneRow(tester, 'quote', 3);
+      expect(find.byKey(const ValueKey('quote-line-3-price-source')), findsOneWidget, reason: 'where the price comes from is said under the row');
       // an amount of five digits stands on one line of text
       expect(tester.getSize(lineAt(1, 'total')).height, tester.getSize(lineAt(0, 'total')).height);
       expect(tester.takeException(), isNull);
