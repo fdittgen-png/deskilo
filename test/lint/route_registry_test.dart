@@ -23,6 +23,7 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/router_paths.dart';
+import '../helpers/which_me.dart';
 
 /// #2521 — the STRUCTURAL workspace routes: always on, because switching
 /// one off would lock the owner out of running the space or leave the
@@ -106,6 +107,37 @@ const Map<String, String> _notWorkspace = {
   '/task-workbench': 'device',
 };
 
+/// The pages the new Me has and the old one does not: all of them the account's own, behind no workspace's flag.
+const Set<String> _onlyNewMe = {
+  '/me/account',
+  '/me/account/connections',
+  '/me/account/linked',
+  '/me/account/personal',
+  '/me/account/privacy',
+  '/me/data',
+  '/me/discover',
+  '/me/messages',
+  '/me/messages/new',
+  '/me/messages/:ref',
+  '/me/spaces',
+  '/me/spaces/manage',
+};
+
+/// The addresses of the old Me that lead on to the page of the new one which holds the same.
+const Set<String> _movedByNewMe = {
+  '/profiles',
+  '/linked-accounts',
+  '/connections',
+  '/account-messages',
+  '/account-activity',
+};
+
+/// The route table under each of the two Mes: the installation decides which one it is, and both are reviewed.
+final _bothMes = [
+  (name: 'the old Me', me: oldMe(), open: _openWithEveryFeatureOff),
+  (name: 'the new Me', me: newMe(), open: _openWithEveryFeatureOff.difference(_movedByNewMe).union(_onlyNewMe)),
+];
+
 /// What an owner can still open with EVERY feature switched off: the
 /// structural workspace routes and the routes outside any workspace.
 /// A route that joins this set lost its feature gate, or was added
@@ -117,94 +149,104 @@ final Set<String> _openWithEveryFeatureOff = {
 };
 
 void main() {
-  testWidgets('the router registers every path once', (tester) async {
-    final app = await bootRouter(tester);
-    final paths = registeredRoutePaths(app.router.configuration.routes);
-    final seen = <String>{};
-    final twice = [
-      for (final p in paths)
-        if (!seen.add(p)) p,
-    ];
-    expect(paths, isNotEmpty);
-    expect(twice, isEmpty, reason: 'registered more than once: $twice');
-  });
+  for (final which in _bothMes) {
+    testWidgets('${which.name}: the router registers every path once', (tester) async {
+      final app = await bootRouter(tester, me: which.me);
+      final paths = registeredRoutePaths(app.router.configuration.routes);
+      final seen = <String>{};
+      final twice = [
+        for (final p in paths)
+          if (!seen.add(p)) p,
+      ];
+      expect(paths, isNotEmpty);
+      expect(twice, isEmpty, reason: 'registered more than once: $twice');
+    });
+  }
 
-  testWidgets('with every feature off, only the reviewed routes open', (
-    tester,
-  ) async {
-    final app = await bootRouter(
+  for (final which in _bothMes) {
+    testWidgets('${which.name}: with every feature off, only the reviewed routes open', (
       tester,
-      featureFlags: {for (final f in WorkspaceFeature.values) f.dbKey: false},
-    );
-    final open = <String>{};
-    for (final p in registeredRoutePaths(app.router.configuration.routes)) {
-      final location = concreteRoute(p);
-      if (await resolveRoute(app, location) == location) open.add(p);
-    }
-    expect(
-      open.difference(_openWithEveryFeatureOff),
-      isEmpty,
-      reason:
-          'these deep links open with every feature off — add the '
-          "route's featureEnabled redirect, or review it into the set",
-    );
-    expect(
-      _openWithEveryFeatureOff.difference(open),
-      isEmpty,
-      reason:
-          'these no longer open with every feature off — remove '
-          'them from the reviewed set',
-    );
-  });
-
-  testWidgets('each reviewed route has its class; a structural route that '
-      'redirects lands on a structural one', (tester) async {
-    final app = await bootRouter(
-      tester,
-      featureFlags: {for (final f in WorkspaceFeature.values) f.dbKey: false},
-    );
-    final registered = registeredRoutePaths(app.router.configuration.routes);
-    expect(
-      _structural.keys.where((p) => !registered.contains(p)),
-      isEmpty,
-      reason: 'a structural route the router does not register',
-    );
-    // The class each entry names is the class the route policy applies.
-    for (final p in _structural.keys) {
-      expect(classifyRoute(p), RouteClass.workspace, reason: p);
-    }
-    for (final p in _notWorkspace.keys) {
-      expect(classifyRoute(p), isNot(RouteClass.workspace), reason: p);
-    }
-    for (final p in _structuralRedirects) {
-      final landing = await resolveRoute(app, concreteRoute(p));
-      expect(landing, isNot(p));
-      expect(
-        _structural.keys,
-        contains(landing),
-        reason: '$p lands on $landing',
+    ) async {
+      final app = await bootRouter(
+        tester,
+        me: which.me,
+        featureFlags: {for (final f in WorkspaceFeature.values) f.dbKey: false},
       );
-    }
-  });
+      final open = <String>{};
+      for (final p in registeredRoutePaths(app.router.configuration.routes)) {
+        final location = concreteRoute(p);
+        if (await resolveRoute(app, location) == location) open.add(p);
+      }
+      expect(
+        open.difference(which.open),
+        isEmpty,
+        reason:
+            'these deep links open with every feature off — add the '
+            "route's featureEnabled redirect, or review it into the set",
+      );
+      expect(
+        which.open.difference(open),
+        isEmpty,
+        reason:
+            'these no longer open with every feature off — remove '
+            'them from the reviewed set',
+      );
+    });
+  }
+
+  for (final which in _bothMes) {
+    testWidgets('${which.name}: each reviewed route has its class; a structural route that '
+        'redirects lands on a structural one', (tester) async {
+      final app = await bootRouter(
+        tester,
+        me: which.me,
+        featureFlags: {for (final f in WorkspaceFeature.values) f.dbKey: false},
+      );
+      final registered = registeredRoutePaths(app.router.configuration.routes);
+      expect(
+        _structural.keys.where((p) => !registered.contains(p)),
+        isEmpty,
+        reason: 'a structural route the router does not register',
+      );
+      // The class each entry names is the class the route policy applies.
+      for (final p in _structural.keys) {
+        expect(classifyRoute(p), RouteClass.workspace, reason: p);
+      }
+      for (final p in _notWorkspace.keys) {
+        expect(classifyRoute(p), isNot(RouteClass.workspace), reason: p);
+      }
+      for (final p in _structuralRedirects) {
+        final landing = await resolveRoute(app, concreteRoute(p));
+        expect(landing, isNot(p));
+        expect(
+          _structural.keys,
+          contains(landing),
+          reason: '$p lands on $landing',
+        );
+      }
+    });
+  }
 
   // #4422 — a screen names the page it opens by a `Routes` symbol; a
   // symbol whose path the router no longer registers is a dead link.
-  testWidgets('every Routes symbol names a route the router registers', (
-    tester,
-  ) async {
-    final app = await bootRouter(tester);
-    final registered = registeredRoutePaths(app.router.configuration.routes);
-    final source = File(
-      'lib/core/navigation/routes.dart',
-    ).readAsStringSync();
-    expect(routeSymbolLocations(source), isNotEmpty);
-    expect(
-      unregisteredRouteSymbols(source, registered),
-      isEmpty,
-      reason: 'these Routes symbols name no registered route — rename '
-          'the symbol with the route, or delete it',
-    );
-  });
+  for (final which in _bothMes) {
+    testWidgets('${which.name}: every Routes symbol names a route the router registers', (
+      tester,
+    ) async {
+      final app = await bootRouter(tester, me: which.me);
+      final registered = registeredRoutePaths(app.router.configuration.routes);
+      final source = File(
+        'lib/core/navigation/routes.dart',
+      ).readAsStringSync();
+      expect(routeSymbolLocations(source), isNotEmpty);
+      expect(
+        unregisteredRouteSymbols(source, registered),
+        isEmpty,
+        reason: 'these Routes symbols name no registered route — rename '
+            'the symbol with the route, or delete it',
+      );
+    });
+  }
 
   test('a Routes symbol without a registered route is found', () {
     const fixture = '''
