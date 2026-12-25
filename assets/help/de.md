@@ -4097,6 +4097,8 @@ Tippen Sie auf **Kasse öffnen**, geben Sie das **Wechselgeld in der Schublade**
 
 Eine Zählung, die vom erwarteten Bargeld abweicht, wird nur mit ihrem Grund geschlossen, den die Kasse erfragt: einem der Gründe des Betriebs für eine **Zähldifferenz**. Nach dem Schließen nennt die Kasse das Erwartete, das Gezählte und die Differenz. Unbeantwortete Kartenzahlungen stehen getrennt und zählen nie als Bargeld. Eine geschlossene Zählung ändert sich nie: Später gefundenes Geld wird mit **Einlage oder Entnahme** in der nächsten Sitzung der Kasse erfasst.
 
+**Eine zweite Person bei einer Differenz.** Unter **Zweite Person bei einer Kassendifferenz** in den Einstellungen wählt der Betrieb **Nie**, **Immer** oder **Über der Grenze**, mit dem Betrag unter **Grenze der Kassendifferenz ohne zweite Person**; zu viel zählt wie zu wenig. Ein Abschluss, der eine braucht, wird abgelehnt und nichts davon gespeichert, bis jemand anders, der die Finanzen sehen darf, seine PIN eintippt; die Zählung und ihr Grund bleiben, wie Sie sie eingegeben haben. Der Abschluss und der Tagesbericht nennen dann, wer freigegeben hat, oder dass allein entschieden wurde, weil niemand sonst es durfte. Von Hand entnommenes Bargeld (**Einlage oder Entnahme**) hat eine eigene Grenze, **Größte Entnahme ohne Freigabe**: Darüber erfasst es nur, wer ausgehende Zahlungen erfassen darf.
+
 **Noch nicht gesendete Verkäufe**. Bargeld, das dieses Gerät in der Sitzung offline verkauft und noch nicht gesendet hat, steht nicht im erwarteten Bargeld. Das Schließen nennt, wie viele Verkäufe und wie viel Bargeld auf diesem Gerät warten und dass eine Differenz, die sie erklären, dieses Geld ist; **Jetzt senden** sendet sie und liest das erwartete Bargeld neu. Solange sie warten, schließt nur eine Leitung, mit **Trotzdem schließen: Die Verkäufe bleiben für eine Leitung auf diesem Gerät**. Das Schließen spricht nur von diesem Gerät: Ein anderes Gerät der Sitzung behält seine eigenen Verkäufe und sendet sie selbst.
 
 **Bargeldgründe**. Die Gründe stehen unter **Stammdaten** › **Bargeldgründe**, wo sie bearbeitet, wer die Kassen einrichten darf. Jeder Betrieb hat **Wechselgeld**, **Ausgabe**, **Zählfehler** und **Sonstiges**, von der App in jeder Sprache benannt. **Grund hinzufügen** legt einen eigenen mit seinem **Namen** (wie Sie ihn tippen) an und mit dem, wofür er **Verwendet für** wird: **Einlage**, **Entnahme** oder eine **Zähldifferenz**. Ein Grund mit **Archiviert** wird nicht mehr angeboten; die mit ihm erfassten Bewegungen behalten ihn. Die Gründe, die ein Betrieb früher als eine Liste tippte, wurden einmal zu seinen Gründen, seine eigenen Wörter so, wie er sie tippte. Ist die Funktion **Bargeldgründe** aus, bietet die Kasse die Gründe weiter an, wie sie sind, und keiner wird bearbeitet. Ein Grund kann auch für einen **Geänderter Preis** oder eine **Abweichung bei der Bestandszählung** dienen: **Kulanz** und **Beschädigt** kommen für einen geänderten Preis, und **Zählfehler** und **Sonstiges** dienen auch der Bestandszählung. Ist **Gründe für Bestandszählungen** eingeschaltet, nennt eine abweichende Zählung einen davon unter **Grund** neben ihren Worten.
@@ -4210,6 +4212,8 @@ Sie kassieren am Tresen mit Karte oder müssen einen Verkauf nachträglich korri
 **Mit Karte kassieren** fragt das Terminal nach dem Gesamtbetrag; die Antwort des Terminals entscheidet den Verkauf: **Angenommen** schließt ihn ab, **Abgelehnt** lässt den Warenkorb anders bezahlen, und bei **Keine Antwort** bleibt der Verkauf unter **Warten auf eine Kartenantwort** in den **Kassenbelegen** (über **Belege** an der Kasse), wo die Karte nie erneut angefragt wird. Wer die Finanzen sehen darf, erfasst, was das Terminal gezeigt hat, und der Verkauf wird einmal abgeschlossen.
 
  Die **Kassenbelege** listen, was die Kasse erstellt hat. **Diesen Verkauf korrigieren** stellt eine Korrektur als neuen Beleg aus, der das Original nennt, für die Menge jeder genannten Zeile (höchstens, was die Zeile noch hat) mit einem **Grund**. **Geld zurückgeben** zahlt den Betrag einer Korrektur zurück (höchstens, was sie gutschreibt), die zurückgenommene Ware wird dazu erfasst; nichts wird zweimal zurückgegeben.
+
+**Eine zweite Person bei einer Rückzahlung.** Ihr Betrieb kann verlangen, dass jemand anders zurückgegebenes Geld freigibt: Unter **Zweite Person bei einer Rückzahlung** in den Einstellungen steht **Nie** (solange niemand etwas anderes wählt), **Immer** oder **Über der Grenze**, mit dem Betrag unter **Rückzahlungsgrenze ohne zweite Person**. Es zählt alles, was für denselben Verkauf über alle Korrekturen zurückgegeben wurde, und bei einer zurückgenommenen Rechnungszahlung alles, was an der Kasse für diese Rechnung zurückgegeben wurde. Die Kasse öffnet dann die Freigabe: Wählen Sie, wer freigibt; diese Person tippt ihre PIN auf diesem Gerät ein. Die Rückzahlung läuft sofort weiter. **Abbrechen** lässt die Rückzahlung mit allen Eingaben offen. Angeboten werden nur Personen, die ausgehende Zahlungen erfassen dürfen, und nie Sie selbst; nach mehreren falschen PINs sind ihre Freigaben eine Zeit lang gesperrt. Darf niemand sonst freigeben, fahren Sie allein fort, und das Aktivitätsprotokoll und der Prüfpfad halten es fest. Eine Kasse ohne Verbindung gibt kein Geld zurück: Die Rückzahlung wartet, bis sie wieder online ist.
 
 ### Etikettierte Stücke an der Kasse
 
@@ -11163,6 +11167,28 @@ Sie möchten wissen, was die Umsatzsteuer von Ihnen verlangt, bevor Sie sie eins
 - Beim MwSt.-Satz sagt ein Satz von 0 %, ob er **Nullsatz**, **Steuerbefreit** oder **Nicht steuerbar** ist; ein befreiter oder nicht steuerbarer Satz wählt seinen **Befreiungsgrund** aus einer Liste; jede Leistung wählt einen der Sätze, und zwei Sätze tragen nie denselben Namen.
 
 **Siehe auch:** [Steuerregime](help:user.money.vat.regime) · [Wann die Umsatzsteuer fällig wird](help:user.money.vat.due)
+
+### Eine zweite Person an der Kasse
+
+**Zielgruppe:** Inhaber
+
+Sie entscheiden, wann Geld die Kasse nur mit einem zweiten Augenpaar verlässt oder in ihr fehlen darf.
+
+**Schritte**
+
+1. Öffnen Sie die Einstellungen und suchen Sie **Zweite Person**.
+2. Wählen Sie **Nie**, **Immer** oder **Über der Grenze** für **Zweite Person bei einer Rückzahlung** und für **Zweite Person bei einer Kassendifferenz**.
+3. Für **Über der Grenze** geben Sie **Rückzahlungsgrenze ohne zweite Person** und **Grenze der Kassendifferenz ohne zweite Person** in Cent ein.
+4. Geben Sie mindestens zwei Personen die PIN und das Recht: Eine Rückzahlung gibt frei, wer ausgehende Zahlungen erfassen darf, eine Differenz, wer die Finanzen sehen darf.
+
+**Gut zu wissen**
+
+- Beide stehen auf **Nie**, bis Sie etwas anderes wählen: Die Kasse arbeitet dann wie bisher.
+- Ein Betrag genau in Höhe der Grenze braucht niemanden.
+- Eine an der Kasse zurückgenommene Rechnungszahlung zählt wie eine Rückzahlung.
+- Von Hand entnommenes Bargeld gehört nicht dazu: Es hat eine eigene Grenze, **Größte Entnahme ohne Freigabe**.
+- Hat nur eine Person das Recht, fährt sie allein fort, und jeder solche Fall steht im Aktivitätsprotokoll und im Prüfpfad.
+- So sieht es an der Kasse aus: [Zähldifferenz](help:user.money.till-drawer.difference)
 
 ### Was sich nicht rückgängig machen lässt
 

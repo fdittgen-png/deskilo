@@ -4097,6 +4097,8 @@ Pulse **Abrir la caja**, escriba el **Fondo del cajón** (o, si su negocio cuent
 
 Un recuento que difiere del efectivo esperado solo se cierra con su motivo, que la caja pide: uno de los motivos del negocio para una **Diferencia de recuento**. Tras el cierre, la caja dice lo esperado, lo contado y la diferencia. Los pagos con tarjeta sin respuesta se listan aparte y nunca cuentan como efectivo. Un recuento cerrado nunca cambia: el dinero encontrado después se registra con **Entrada o salida de efectivo** en la siguiente sesión de la caja.
 
+**Una segunda persona para una diferencia.** En **Segunda persona para una diferencia de caja**, en los ajustes, el negocio elige **Nunca**, **Siempre** o **Por encima del límite**, con el importe en **Límite de diferencia de caja sin segunda persona**; de más cuenta igual que de menos. Un cierre que la necesita se rechaza, y no se guarda nada de él, hasta que otra persona que puede ver las finanzas introduce su PIN; el recuento y su motivo quedan como los introdujo. El cierre y el informe del día indican después quién aprobó, o que se decidió a solas porque nadie más podía. El efectivo sacado a mano con **Entrada o salida de efectivo** tiene su propio límite, **Mayor salida sin autorización**: por encima, solo lo registra quien puede registrar pagos salientes.
+
 **Ventas aún no enviadas**. El efectivo que este dispositivo vendió sin conexión en la sesión y aún no envió no está en el efectivo esperado. El cierre dice cuántas ventas y cuánto efectivo esperan en este dispositivo, y que una diferencia que explican es ese dinero; **Enviarlas ahora** las envía y vuelve a leer el efectivo esperado. Mientras esperan, solo un responsable cierra, con **Cerrar de todos modos: las ventas quedan en este dispositivo para un responsable**. El cierre habla solo de este dispositivo: otro dispositivo de la sesión guarda sus propias ventas y las envía él mismo.
 
 **Motivos de efectivo**. Los motivos se gestionan en **Datos maestros** › **Motivos de efectivo**, donde los edita quien puede configurar las cajas. Cada negocio tiene **Cambio**, **Gasto**, **Error de recuento** y **Otro**, nombrados por la aplicación en cada idioma. **Añadir un motivo** crea uno propio con su **Nombre** (tal como lo escribe) y para qué **Se usa para**: **Entrada**, **Salida** o una **Diferencia de recuento**. Un motivo **Archivado** ya no se ofrece; los movimientos registrados con él lo conservan. Los motivos que un negocio escribía como una lista pasaron a ser sus motivos una vez, sus propias palabras tal como las escribió. Con la función **Motivos de efectivo** desactivada, la caja sigue ofreciendo los motivos tal como están, y ninguno se edita. Un motivo también puede servir para un **Precio cambiado** o una **Diferencia de recuento de stock**: **Gesto comercial** y **Dañado** vienen para un precio cambiado, y **Error de recuento** y **Otro** sirven también al recuento de stock. Con **Motivos de recuento de stock** activado, un recuento que difiere nombra uno en **Motivo** junto a sus palabras.
@@ -4210,6 +4212,8 @@ Cobra con tarjeta en el mostrador, o una venta debe corregirse después, y quier
 **Cobrar con tarjeta** pide el total al terminal; la respuesta del terminal decide la venta: **Aceptada** la completa, **Rechazada** deja la cesta para pagarla de otro modo y **Sin respuesta** deja la venta en **A la espera de una respuesta de tarjeta** dentro de **Tickets de caja** (se abre con **Tickets** desde la caja), donde la tarjeta no se vuelve a pedir. Quien puede ver las finanzas registra lo que mostró el terminal y la venta se completa una sola vez.
 
 **Tickets de caja** lista lo que hizo la caja. **Corregir esta venta** emite una corrección como un ticket nuevo que cita el original, por la cantidad de cada línea indicada (como máximo lo que le queda a la línea) con un **Motivo**. **Devolver dinero** devuelve el importe de una corrección (como máximo lo que abona) y los artículos devueltos se registran contra ella; nada se devuelve dos veces.
+
+**Una segunda persona para un reembolso.** Su negocio puede pedir que otra persona apruebe el dinero devuelto: en **Segunda persona para un reembolso**, en los ajustes, está **Nunca** (mientras nadie elija otra cosa), **Siempre** o **Por encima del límite**, con el importe en **Límite de reembolso sin segunda persona**. Cuenta todo lo devuelto por la misma venta, con todas sus correcciones, y para el pago de una factura devuelto, todo lo devuelto en la caja por esa factura. La caja abre entonces la aprobación: elija quién aprueba, y esa persona introduce su PIN en este dispositivo. El reembolso continúa enseguida. **Cancelar** deja el reembolso abierto con todo lo que introdujo. Solo se ofrecen personas que pueden registrar pagos salientes, y nunca usted; tras varios PIN erróneos, sus aprobaciones quedan bloqueadas un tiempo. Si nadie más puede aprobar, usted continúa a solas, y el registro de actividad y la pista de auditoría lo indican. Una caja sin conexión no devuelve dinero: el reembolso espera a que vuelva a estar en línea.
 
 ### Piezas etiquetadas en caja
 
@@ -11163,6 +11167,28 @@ Quiere saber qué le pedirá el IVA antes de activarlo.
 - En el tipo de IVA, un tipo del 0 % indica si es **Tipo cero**, **Exento** o **No sujeto al IVA**; un tipo exento o no sujeto elige su **Motivo de exención** de una lista; cada servicio elige uno de los tipos, y dos tipos nunca llevan el mismo nombre.
 
 **Véase también:** [Régimen de IVA](help:user.money.vat.regime) · [Cuándo se devenga el IVA](help:user.money.vat.due)
+
+### Una segunda persona en la caja
+
+**Público:** Propietario
+
+Usted decide cuándo el dinero sale de la caja, o falta en ella, solo con un segundo par de ojos.
+
+**Pasos**
+
+1. Abra los ajustes y busque **Segunda persona**.
+2. Elija **Nunca**, **Siempre** o **Por encima del límite** para **Segunda persona para un reembolso** y para **Segunda persona para una diferencia de caja**.
+3. Para **Por encima del límite**, introduzca **Límite de reembolso sin segunda persona** y **Límite de diferencia de caja sin segunda persona**, en céntimos.
+4. Dé el PIN y el permiso al menos a dos personas: quien puede registrar pagos salientes aprueba un reembolso, quien puede ver las finanzas aprueba una diferencia.
+
+**Conviene saber**
+
+- Ambos están en **Nunca** hasta que elija otra cosa: la caja funciona entonces como antes.
+- Un importe igual al límite no necesita a nadie.
+- El pago de una factura devuelto en la caja cuenta como un reembolso.
+- El efectivo sacado a mano no forma parte de esto: tiene su propio límite, **Mayor salida sin autorización**.
+- Si solo una persona tiene el permiso, continúa a solas, y cada caso consta en el registro de actividad y en la pista de auditoría.
+- Así se ve en la caja: [Diferencia de recuento](help:user.money.till-drawer.difference)
 
 ### Lo que no tiene vuelta atrás
 

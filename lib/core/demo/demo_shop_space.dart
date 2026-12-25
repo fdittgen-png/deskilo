@@ -7,6 +7,7 @@ import 'data/booking_right_reservations.dart';
 import 'data/calendar_repository.dart';
 import 'data/decision_effects.dart';
 import 'data/demo_money.dart';
+import 'data/demo_till_second_person.dart' show seedDemoShopClosedAloneEntry;
 import 'data/event_repository.dart';
 import 'data/event_visibility.dart';
 import 'data/floor_plan_repository.dart';
@@ -52,6 +53,7 @@ class DemoShopData with DemoOwnStores {
       clock: () => now,
       decider: () => space.memberOf(actor()),
     );
+    seedDemoShopClosedAloneEntry(events, now: now);
     final money = DemoMoney(events: events, clock: () => now)
       ..invoiceCommands.currency = 'EUR'
       ..standaloneInvoiceCommands.currency = 'EUR'

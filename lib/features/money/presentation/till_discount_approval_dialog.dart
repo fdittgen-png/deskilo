@@ -5,19 +5,15 @@
 // refused (not allowed, a wrong PIN, too many of them, the sale changed meanwhile), the dialog says so in words and the
 // line keeps its price.
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
-import '../../../core/ui/async_read_body.dart';
-import '../../../core/ui/form_kit.dart';
-import '../../../core/ui/kit/form_scroll.dart';
-import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/counter_till.dart' show TillDraft;
 import '../domain/till_discount_approval.dart';
+import 'till_pin_dialog.dart';
 import 'till_session.dart';
 import 'till_text.dart';
 
@@ -27,13 +23,29 @@ Future<bool> _showTillDiscountApproval(
   required TillSession session,
   required TillDiscountApprovalPort approvals,
   required int index,
-}) async =>
-    await showAppDialog<bool>(
-      context: context,
-      builder: (_) =>
-          _ApprovalDialog(session: session, approvals: approvals, index: index),
-    ) ??
-    false;
+}) {
+  final l10n = context.l10n;
+  final number = tillDiscountPercent(session.state.value.lines[index].discount!);
+  return showTillPinDialog(
+    context,
+    TillPinAsk(
+      name: 'till-discount',
+      title: l10n.tillDiscountApproveTitle(number == null ? '' : appFormatOf(context).ratePercent(number)),
+      who: l10n.tillDiscountApprover,
+      nobody: l10n.tillDiscountApproveNobody,
+      approvers: () => approvals.approvers(session.workspaceId),
+      approve: (who, pin) async {
+        try {
+          final refused = await approveTillDiscount(session, approvals, index, approver: who, pin: pin);
+          return refused == null ? null : _refusalText(l10n, refused);
+        } on Object catch (e, st) {
+          TraceLogger.instance.warn('money', 'till discount approval refused', error: e, stackTrace: st);
+          return knownRefusalOf(e) == KnownRefusal.counterChanged ? l10n.tillDiscountApproveStale : tillProblemText(l10n, e);
+        }
+      },
+    ),
+  );
+}
 
 /// #4575 -- the last discounted line of [session], put to a supervisor (again, when its quantity grew past what was
 /// approved).
@@ -108,165 +120,3 @@ String _refusalText(AppLocalizations l10n, TillApprovalRefusal r) =>
       TillApprovalRefusal.wrongPin => l10n.tillDiscountApproveWrongPin,
       TillApprovalRefusal.locked => l10n.tillDiscountApproveLocked,
     };
-
-class _ApprovalDialog extends StatefulWidget {
-  const _ApprovalDialog({
-    required this.session,
-    required this.approvals,
-    required this.index,
-  });
-
-  final TillSession session;
-  final TillDiscountApprovalPort approvals;
-  final int index;
-
-  @override
-  State<_ApprovalDialog> createState() => _ApprovalDialogState();
-}
-
-class _ApprovalDialogState extends State<_ApprovalDialog> {
-  late Future<List<TillApprover>> _whom = widget.approvals.approvers(
-    widget.session.workspaceId,
-  );
-  final TextEditingController _pin = TextEditingController();
-  TillApprover? _picked;
-  String? _error;
-  bool _busy = false;
-
-  @override
-  void dispose() {
-    _pin.dispose();
-    super.dispose();
-  }
-
-  Future<void> _approve() async {
-    final who = _picked;
-    if (who == null || _pin.text.isEmpty || _busy) return;
-    final l10n = context.l10n;
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    String? error;
-    try {
-      final refused = await approveTillDiscount(
-        widget.session,
-        widget.approvals,
-        widget.index,
-        approver: who,
-        pin: _pin.text,
-      );
-      if (refused == null) {
-        if (mounted) Navigator.of(context).pop(true);
-        return;
-      }
-      error = _refusalText(l10n, refused);
-    } on Object catch (e, st) {
-      TraceLogger.instance.warn(
-        'money',
-        'till discount approval refused',
-        error: e,
-        stackTrace: st,
-      );
-      error = knownRefusalOf(e) == KnownRefusal.counterChanged
-          ? l10n.tillDiscountApproveStale
-          : tillProblemText(l10n, e);
-    }
-    if (!mounted) return;
-    _pin.clear();
-    setState(() {
-      _busy = false;
-      _error = error;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final lines = widget.session.state.value.lines;
-    final discount = widget.index < lines.length
-        ? lines[widget.index].discount
-        : null;
-    final number = discount == null ? null : tillDiscountPercent(discount);
-    final percent = number == null
-        ? ''
-        : appFormatOf(context).ratePercent(number);
-    return AlertDialog(
-      key: const ValueKey('till-discount-approval'),
-      title: Text(l10n.tillDiscountApproveTitle(percent)),
-      content: FutureBuilder<List<TillApprover>>(
-        future: _whom,
-        builder: (context, snap) {
-          if (snap.hasError) {
-            return ReadFailureBanner(
-              error: snap.error!,
-              onRetry: () => setState(
-                () => _whom = widget.approvals.approvers(
-                  widget.session.workspaceId,
-                ),
-              ),
-            );
-          }
-          final whom = snap.data;
-          if (whom == null) return const LinearProgressIndicator();
-          if (whom.isEmpty) {
-            return Text(
-              l10n.tillDiscountApproveNobody,
-              key: const ValueKey('till-discount-nobody'),
-            );
-          }
-          return FormScroll(
-            children: [
-              Text(l10n.tillDiscountApprover),
-              const FormGap.small(),
-              Wrap(
-                key: const ValueKey('till-discount-approvers'),
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final a in whom)
-                    ChoiceChip(
-                      key: ValueKey('till-discount-approver-${a.memberId}'),
-                      label: Text(a.name),
-                      selected: _picked?.memberId == a.memberId,
-                      onSelected: (_) => setState(() => _picked = a),
-                    ),
-                ],
-              ),
-              const FormGap(),
-              AppTextField(
-                key: const ValueKey('till-discount-pin'),
-                controller: _pin,
-                label: l10n.tillDiscountApprovePin,
-                obscureText: true,
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                onSubmitted: (_) => _approve(),
-              ),
-              if (_error case final e?) ...[
-                const FormGap.small(),
-                Text(
-                  e,
-                  key: const ValueKey('till-discount-error'),
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
-                ),
-              ],
-            ],
-          );
-        },
-      ),
-      actions: [
-        TextButton(
-          key: const ValueKey('till-discount-cancel'),
-          onPressed: () => Navigator.of(context).pop(false),
-          child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-        ),
-        FilledButton(
-          key: const ValueKey('till-discount-approve'),
-          onPressed: _busy ? null : _approve,
-          child: Text(l10n.tillDiscountApproveConfirm),
-        ),
-      ],
-    );
-  }
-}

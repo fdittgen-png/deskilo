@@ -10305,6 +10305,7 @@
   "exportSheetNameCreditProducts": "Tipi di carnet",
   "exportSheetNameDecisions": "Decisioni",
   "exportSheetNameDesks": "Scrivanie",
+  "exportSheetNameEinvoiceDeliveries": "Consegne della piattaforma",
   "exportSheetNameEinvoiceInbox": "Fatture elettroniche ricevute",
   "exportSheetNameEvents": "Richieste",
   "exportSheetNameExpenseOccurrences": "Scadenze di spesa",
@@ -23488,6 +23489,7 @@
     "description": "#4373 refusal"
   },
   "refusalCounterPaymentNotReversible": "Questo pagamento non può essere stornato qui: non è il pagamento di una fattura, è già stornato, attende la sua convalida, è seguito da un pagamento successivo della fattura, oppure è datato in un periodo contabile chiuso. Non è stato restituito nulla.",
+  "refusalCounterSecondPerson": "Una seconda persona deve approvarlo con il proprio PIN.",
   "refusalCounterTenderState": "Questa autorizzazione della carta è ancora aperta, sconosciuta o già conclusa: chieda al fornitore invece di richiederla di nuovo.",
   "refusalCounterTenders": "I pagamenti non saldano esattamente questa vendita, oppure uno di essi non è accettato qui.",
   "refusalCounterTill": "La cassa non è pronta per questo: la apra prima, oppure è già aperta o chiusa.",
@@ -23527,6 +23529,10 @@
   },
   "refusalDecideOwn": "Deve farlo un'altra persona: il documento o il rimborso è Suo, oppure lo ha approvato Lei.",
   "refusalDecideOwnWho": "Deve farlo un'altra persona: il documento o il rimborso è Suo, oppure lo ha approvato Lei. Chi può: {who}.",
+  "refusalEinvoiceAccountTaken": "Un'altra azienda di questa installazione è già collegata a questo account. Un account serve una sola azienda: lo scolleghi prima lì, oppure inserisca l'account di questa azienda.",
+  "@refusalEinvoiceAccountTaken": {
+    "description": "Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one"
+  },
   "refusalExpenseCategory": "Questa categoria di spesa non può essere usata: scegliere una che l’attività offre, oppure chiedere al titolare di ripristinarla.",
   "@refusalExpenseCategory": {
     "description": "#4512 expense categories: refusalExpenseCategory"
@@ -26774,9 +26780,11 @@
   "searchWordsSettingClientRecordsAccessWindowMonths": "note, salute, cartella, paziente",
   "searchWordsSettingCounterBlindCount": "chiudere la cassa, fondo cassa, fine giornata",
   "searchWordsSettingCounterCustomerlessSales": "cliente di passaggio, anonimo, vendita al banco",
+  "searchWordsSettingCounterDifferenceSecondPerson": "quattro occhi, responsabile, pin, conteggio di cassa",
   "searchWordsSettingCounterFiscalYearStartMonth": "anno fiscale, anno contabile",
   "searchWordsSettingCounterMaxDiscountPercent": "riduzione, ribasso, registratore di cassa",
   "searchWordsSettingCounterPaidOutLimitMinor": "piccola cassa, uscita di cassa, contanti",
+  "searchWordsSettingCounterRefundSecondPerson": "quattro occhi, responsabile, pin, restituire denaro",
   "searchWordsSettingDunningFirstAfterDays": "scaduto, non pagato, insoluto, in ritardo",
   "searchWordsSettingLocaleDefaultCurrency": "euro, franco svizzero, sterlina, dollaro",
   "searchWordsSettingMenuMemberFirstActivity": "pagina iniziale, home, prima pagina",
@@ -28248,6 +28256,7 @@
   "settingChoiceCounterDocumentChannelShare": "Condiviso",
   "settingChoiceCounterFiscalObligationNone": "Nessun obbligo di registratore fiscale",
   "settingChoiceCounterFiscalObligationRegister": "Registratore fiscale obbligatorio",
+  "settingChoiceCounterSecondPersonAbove": "Oltre il limite",
   "settingChoicePurchaseItemCostMethodAverage": "La media dei suoi acquisti",
   "settingChoicePurchaseItemCostMethodLast": "Quello del suo ultimo acquisto",
   "settingChoiceSessionsCostCredit": "La sessione usata",
@@ -28440,6 +28449,8 @@
   "settingHintCounterCommissioningMode": "Avvisa: una cassa non messa in servizio continua ad aprire e vendere, lo segnala, e ogni sessione e scontrino lo registra. Imponi: una cassa apre e vende solo se messa in servizio. Solo il titolare la cambia, dalla messa in servizio della cassa, una volta registrate le prove o un'esenzione.",
   "settingHintCounterCountByDenomination": "Il fondo e il cassetto contato si indicano per tagli (quanti di ogni banconota e moneta) invece che come totale. I conteggi devono dare l'importo.",
   "settingHintCounterCustomerlessSales": "Consentite: si può vendere senza indicare un cliente. Rifiutate: ogni vendita ne indica uno. Una vendita senza cliente non crea mai un account, un socio o un abbonamento.",
+  "settingHintCounterDifferenceSecondPerson": "Se la chiusura di una cassa con una differenza richiede una seconda persona che inserisce il proprio PIN: mai, sempre, o quando la differenza supera il limite, in più o in meno. La seconda persona può vedere le finanze.",
+  "settingHintCounterDifferenceSecondPersonLimit": "In unità minori della valuta dell’azienda (centesimi). Vale quando si richiede una seconda persona oltre il limite: una differenza di esattamente questo importo non la richiede.",
   "settingHintCounterDocumentChannel": "Condiviso (messaggio o posta), stampato o entrambi. Lo scontrino è lo stesso documento immutabile in ogni caso.",
   "settingHintCounterFiscalObligation": "Ciò che dichiara sulle regole fiscali di una vendita al banco: nessuna significa che al Suo esercizio non si applica alcun obbligo fiscale di registratore (una Sua dichiarazione, annotata su ogni scontrino); registratore richiesto significa che si applica. Lo scontrino è emesso solo dove l'operazione del Suo paese è supportata nel caso dichiarato.",
   "settingHintCounterFiscalYearStartMonth": "Il giornale di cassa chiude un esercizio di dodici mesi dal primo giorno di questo mese (1 = gennaio), chiamato con l'anno in cui inizia. Una modifica vale dal prossimo esercizio non ancora chiuso: un esercizio che si sovrappone a uno già chiuso viene rifiutato.",
@@ -28462,6 +28473,8 @@
     "description": "#4373 setting hint"
   },
   "settingHintCounterPaidOutLimit": "L'importo massimo, in unità minori della valuta dell'attività (centesimi), di un prelievo dal cassetto senza qualcuno che possa registrare pagamenti in uscita. 0 significa nessun limite.",
+  "settingHintCounterRefundSecondPerson": "Se un rimborso alla cassa richiede una seconda persona che inserisce il proprio PIN: mai, sempre, o quando si restituisce più del limite per una vendita, contando tutte le correzioni. Vale anche per il pagamento di una fattura restituito alla cassa. La seconda persona può registrare pagamenti in uscita.",
+  "settingHintCounterRefundSecondPersonLimit": "In unità minori della valuta dell’azienda (centesimi). Vale quando si richiede una seconda persona oltre il limite: un rimborso di esattamente questo importo non la richiede.",
   "settingHintCounterSellingPlace": "Il codice di un luogo dell’attività che detiene scorte, per esempio MAIN. Una vendita in cassa prende la merce da questo luogo e da tutti i luoghi sottostanti; una cassa può indicare un luogo proprio.",
   "settingHintCounterTerminalOperatorMinutes": "Per quanto tempo un cassiere che ha autorizzato un terminale di cassa vi vende prima di autorizzarlo di nuovo; mai più a lungo del proprio accesso.",
   "settingHintCounterTerminalPairAttempts": "Quante volte un codice può essere presentato con un dispositivo o una prova errati prima di esaurirsi.",
@@ -28625,6 +28638,7 @@
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
   },
+  "settingHintSecurityTillApprovalMinutes": "Per quanti minuti si può usare l’approvazione di una seconda persona per un rimborso o una differenza di cassa.",
   "settingHintSessionsAppointmentBufferAfterMinutes": "Quanti minuti un appuntamento tiene liberi il professionista e la sala dopo la fine, per riordinare. Un servizio può fissare i propri.",
   "settingHintSessionsAppointmentBufferBeforeMinutes": "Quanti minuti un appuntamento tiene liberi il professionista e la sala prima di iniziare, per preparare. Un servizio può fissare i propri.",
   "settingHintSessionsAppointmentDepositPercent": "La parte del prezzo di un appuntamento pagata come acconto alla prenotazione; 0 non ne chiede. Un acconto è chiesto solo dove il paese dell’azienda lo fattura (oggi Francia e Regno Unito); altrove un servizio che lo chiede non si può prenotare. Un servizio può fissare il proprio.",
@@ -28830,6 +28844,8 @@
   "settingLabelCounterCommissioningMode": "Messa in servizio delle casse",
   "settingLabelCounterCountByDenomination": "Contare per tagli",
   "settingLabelCounterCustomerlessSales": "Vendite senza cliente indicato",
+  "settingLabelCounterDifferenceSecondPerson": "Seconda persona per una differenza di cassa",
+  "settingLabelCounterDifferenceSecondPersonLimit": "Limite di differenza di cassa senza seconda persona",
   "settingLabelCounterDocumentChannel": "Come lo scontrino lascia il banco",
   "settingLabelCounterFiscalObligation": "Regole fiscali delle vendite al banco",
   "settingLabelCounterFiscalYearStartMonth": "Mese di inizio dell'esercizio",
@@ -28852,6 +28868,8 @@
     "description": "#4373 setting label"
   },
   "settingLabelCounterPaidOutLimit": "Prelievo massimo senza autorizzazione",
+  "settingLabelCounterRefundSecondPerson": "Seconda persona per un rimborso",
+  "settingLabelCounterRefundSecondPersonLimit": "Limite di rimborso senza seconda persona",
   "settingLabelCounterSellingPlace": "Luogo da cui vende la cassa",
   "settingLabelCounterTerminalOperatorMinutes": "Un cassiere resta connesso a un terminale di cassa per",
   "settingLabelCounterTerminalPairAttempts": "Codice di collegamento di un dispositivo: tentativi",
@@ -29015,6 +29033,7 @@
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
+  "settingLabelSecurityTillApprovalMinutes": "Minuti di validità di un’approvazione alla cassa",
   "settingLabelSessionsAppointmentBufferAfterMinutes": "Appuntamenti: tempo tenuto libero dopo",
   "settingLabelSessionsAppointmentBufferBeforeMinutes": "Appuntamenti: tempo tenuto libero prima",
   "settingLabelSessionsAppointmentDepositPercent": "Appuntamenti: acconto, come parte del prezzo",
@@ -30288,7 +30307,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Fattura approvata} billRejected{Fattura respinta} holdReleased{Fattura bloccata sbloccata} creditApplied{Nota di credito applicata} claimOffset{Proprio rimborso compensato} claimPaid{Proprio rimborso pagato} paymentReversed{Pagamento del proprio rimborso annullato} billPaid{Fattura pagata} billTaxStated{IVA della fattura indicata} requestAccepted{Propria richiesta accettata} requestDeclined{Propria richiesta rifiutata} other{Deciso}}",
+  "soleDecisionWhat": "{what, select, billApproved{Fattura approvata} billRejected{Fattura respinta} holdReleased{Fattura bloccata sbloccata} creditApplied{Nota di credito applicata} claimOffset{Proprio rimborso compensato} claimPaid{Proprio rimborso pagato} paymentReversed{Pagamento del proprio rimborso annullato} billPaid{Fattura pagata} billTaxStated{IVA della fattura indicata} requestAccepted{Propria richiesta accettata} requestDeclined{Propria richiesta rifiutata} tillRefund{Denaro restituito alla cassa} cashDifference{Cassa chiusa con una differenza} other{Deciso}}",
   "spaceAlreadyCheckedInHere": "È già registrato qui. Scelga « Registra l'uscita » per liberare il posto.",
   "spaceBackToMe": "Torna a Io",
   "spaceBlockedByYou": "Ha già questo spazio per quel periodo.",
@@ -35629,6 +35648,17 @@
       }
     }
   },
+  "tillSecondPersonAlone": "Deciso da solo, perché nessun altro può approvarlo",
+  "tillSecondPersonApprovedBy": "Approvato da {name}",
+  "tillSecondPersonDifferenceTitle": "Una seconda persona approva la chiusura di questa cassa",
+  "tillSecondPersonDifferenceWhy": "Il contante contato, {amount}, è diverso da quello atteso. Questa azienda chiede una seconda persona.",
+  "tillSecondPersonLocked": "Troppi PIN errati per questa persona: riprovi più tardi. Non è stato registrato nulla.",
+  "tillSecondPersonNobody": "Nessun altro qui può approvarlo.",
+  "tillSecondPersonNotAllowed": "Questa persona non può approvarlo. Non è stato registrato nulla.",
+  "tillSecondPersonRefundTitle": "Una seconda persona approva il rimborso di {amount}",
+  "tillSecondPersonRefundWhy": "Questa azienda chiede una seconda persona prima di restituire così tanto per una vendita.",
+  "tillSecondPersonWho": "Seconda persona",
+  "tillSecondPersonWrongPin": "Questo PIN non è quello di questa persona. Non è stato registrato nulla.",
   "tillSoldTitle": "Venduto",
   "tillTaxIncluded": "di cui imposta {amount}",
   "tillTitle": "Cassa",

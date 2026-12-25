@@ -18771,6 +18771,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportSheetNameDesks => 'Desks';
 
   @override
+  String get exportSheetNameEinvoiceDeliveries => 'Platform deliveries';
+
+  @override
   String get exportSheetNameEinvoiceInbox => 'Received e-invoices';
 
   @override
@@ -43957,6 +43960,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This payment cannot be reversed here: it is not a payment of an invoice, is already reversed, awaits its validation, is followed by a later payment of the invoice, or is dated inside a closed period of the books. Nothing was paid back.';
 
   @override
+  String get refusalCounterSecondPerson =>
+      'A second person must approve this with their PIN.';
+
+  @override
   String get refusalCounterTenderState =>
       'This card authorization is still open, unknown or already settled: ask the provider about it instead of asking again.';
 
@@ -44082,6 +44089,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String refusalDecideOwnWho(String who) {
     return 'Another person has to do this: the document or the reimbursement is your own, or you approved it yourself. Who can: $who.';
   }
+
+  @override
+  String get refusalEinvoiceAccountTaken =>
+      'Another business on this installation is already connected with this account. An account serves one business: disconnect it there first, or enter this business\'s own account.';
 
   @override
   String get refusalExpenseCategory =>
@@ -48890,6 +48901,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchWordsSettingCounterCustomerlessSales => 'walk-in, anonymous';
 
   @override
+  String get searchWordsSettingCounterDifferenceSecondPerson =>
+      'four eyes, supervisor, pin, till count, cash up';
+
+  @override
   String get searchWordsSettingCounterFiscalYearStartMonth =>
       'financial year, accounting year';
 
@@ -48900,6 +48915,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get searchWordsSettingCounterPaidOutLimitMinor =>
       'petty cash, money out of the drawer';
+
+  @override
+  String get searchWordsSettingCounterRefundSecondPerson =>
+      'four eyes, supervisor, pin, money back';
 
   @override
   String get searchWordsSettingDunningFirstAfterDays =>
@@ -52240,6 +52259,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Fiscal register required';
 
   @override
+  String get settingChoiceCounterSecondPersonAbove => 'Above the limit';
+
+  @override
   String get settingChoicePurchaseItemCostMethodAverage =>
       'The average of its purchases';
 
@@ -52569,6 +52591,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Allowed: a sale may be made without naming a customer. Refused: every sale names one. A sale without a customer never creates an account, a member or a subscription.';
 
   @override
+  String get settingHintCounterDifferenceSecondPerson =>
+      'Whether closing a till with a cash difference needs a second person who enters their PIN: never, always, or when the difference is larger than the limit, too much or too little. The second person may see the finances.';
+
+  @override
+  String get settingHintCounterDifferenceSecondPersonLimit =>
+      'In minor units of the business currency (cents). Applies when a second person is asked for above the limit: a difference of exactly this amount needs none.';
+
+  @override
   String get settingHintCounterDocumentChannel =>
       'Shared (a message or a mail), printed, or both. The receipt is the same immutable document in every case.';
 
@@ -52607,6 +52637,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintCounterPaidOutLimit =>
       'The largest amount, in minor units of the business currency (cents), that a paid-out from the drawer may be without someone who may record outgoing payments. 0 means no limit.';
+
+  @override
+  String get settingHintCounterRefundSecondPerson =>
+      'Whether a refund at the till needs a second person who enters their PIN: never, always, or once more than the limit is given back for one sale, over all its corrections. A payment of an invoice taken back at the till counts too. The second person may record outgoing payments.';
+
+  @override
+  String get settingHintCounterRefundSecondPersonLimit =>
+      'In minor units of the business currency (cents). Applies when a second person is asked for above the limit: a refund of exactly this amount needs none.';
 
   @override
   String get settingHintCounterSellingPlace =>
@@ -52910,6 +52948,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintSecurityInvitationExpiryDays =>
       'Days a personal invitation can be redeemed after it is created. Invitations already sent keep their date. Can only be shortened.';
+
+  @override
+  String get settingHintSecurityTillApprovalMinutes =>
+      'How many minutes the approval of a second person for a refund or a cash difference at the till may be used.';
 
   @override
   String get settingHintSessionsAppointmentBufferAfterMinutes =>
@@ -53348,6 +53390,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sales without a named customer';
 
   @override
+  String get settingLabelCounterDifferenceSecondPerson =>
+      'Second person for a cash difference';
+
+  @override
+  String get settingLabelCounterDifferenceSecondPersonLimit =>
+      'Cash difference limit without a second person';
+
+  @override
   String get settingLabelCounterDocumentChannel =>
       'How a counter receipt leaves the counter';
 
@@ -53384,6 +53434,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelCounterPaidOutLimit =>
       'Largest paid-out without approval';
+
+  @override
+  String get settingLabelCounterRefundSecondPerson =>
+      'Second person for a refund';
+
+  @override
+  String get settingLabelCounterRefundSecondPersonLimit =>
+      'Refund limit without a second person';
 
   @override
   String get settingLabelCounterSellingPlace => 'Place the till sells from';
@@ -53663,6 +53721,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSecurityInvitationExpiryDays =>
       'An invitation is valid for';
+
+  @override
+  String get settingLabelSecurityTillApprovalMinutes =>
+      'Minutes an approval at the till lasts';
 
   @override
   String get settingLabelSessionsAppointmentBufferAfterMinutes =>
@@ -56730,6 +56792,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'billTaxStated': 'VAT of a bill stated',
       'requestAccepted': 'Own request accepted',
       'requestDeclined': 'Own request declined',
+      'tillRefund': 'Money given back at the till',
+      'cashDifference': 'Till closed with a difference',
       'other': 'Decided',
     });
     return '$_temp0';
@@ -65843,6 +65907,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String tillScanUnknown(String code) {
     return 'The code $code names no item. Nothing was added.';
   }
+
+  @override
+  String get tillSecondPersonAlone =>
+      'Decided alone, because nobody else may approve it';
+
+  @override
+  String tillSecondPersonApprovedBy(String name) {
+    return 'Approved by $name';
+  }
+
+  @override
+  String get tillSecondPersonDifferenceTitle =>
+      'A second person approves closing this till';
+
+  @override
+  String tillSecondPersonDifferenceWhy(String amount) {
+    return 'The counted cash of $amount differs from the expected cash. This business asks for a second person.';
+  }
+
+  @override
+  String get tillSecondPersonLocked =>
+      'Too many wrong PINs for this person: try again later. Nothing was recorded.';
+
+  @override
+  String get tillSecondPersonNobody => 'Nobody else here may approve this.';
+
+  @override
+  String get tillSecondPersonNotAllowed =>
+      'This person may not approve this. Nothing was recorded.';
+
+  @override
+  String tillSecondPersonRefundTitle(String amount) {
+    return 'A second person approves the refund of $amount';
+  }
+
+  @override
+  String get tillSecondPersonRefundWhy =>
+      'This business asks for a second person before this much is given back for a sale.';
+
+  @override
+  String get tillSecondPersonWho => 'Second person';
+
+  @override
+  String get tillSecondPersonWrongPin =>
+      'This PIN is not right for this person. Nothing was recorded.';
 
   @override
   String get tillSoldTitle => 'Sold';

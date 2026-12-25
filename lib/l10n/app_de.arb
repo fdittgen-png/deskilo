@@ -10305,6 +10305,7 @@
   "exportSheetNameCreditProducts": "Kontingentarten",
   "exportSheetNameDecisions": "Entscheidungen",
   "exportSheetNameDesks": "Tische",
+  "exportSheetNameEinvoiceDeliveries": "Eingänge der Plattform",
   "exportSheetNameEinvoiceInbox": "Empfangene E-Rechnungen",
   "exportSheetNameEvents": "Anträge",
   "exportSheetNameExpenseOccurrences": "Ausgabentermine",
@@ -23488,6 +23489,7 @@
     "description": "#4373 refusal"
   },
   "refusalCounterPaymentNotReversible": "Diese Zahlung kann hier nicht zurückgebucht werden: Sie ist keine Zahlung einer Rechnung, ist bereits zurückgebucht, wartet auf ihre Freigabe, ihr folgt eine spätere Zahlung der Rechnung, oder sie liegt in einem abgeschlossenen Buchungszeitraum. Nichts wurde ausgezahlt.",
+  "refusalCounterSecondPerson": "Eine zweite Person muss das mit ihrer PIN freigeben.",
   "refusalCounterTenderState": "Diese Kartenfreigabe ist noch offen, unbekannt oder schon abgeschlossen: Fragen Sie beim Anbieter nach, statt erneut anzufragen.",
   "refusalCounterTenders": "Die Zahlungen begleichen diesen Verkauf nicht genau, oder eine davon wird hier nicht angenommen.",
   "refusalCounterTill": "Die Kasse ist dafür nicht bereit: Öffnen Sie sie zuerst, oder sie ist schon offen oder geschlossen.",
@@ -23527,6 +23529,10 @@
   },
   "refusalDecideOwn": "Das muss eine andere Person tun: Der Beleg oder die Erstattung ist Ihre eigene, oder Sie haben sie selbst genehmigt.",
   "refusalDecideOwnWho": "Das muss eine andere Person tun: Der Beleg oder die Erstattung ist Ihre eigene, oder Sie haben sie selbst genehmigt. Wer es kann: {who}.",
+  "refusalEinvoiceAccountTaken": "Ein anderes Unternehmen auf dieser Installation ist bereits mit diesem Konto verbunden. Ein Konto gehört zu einem Unternehmen: Trennen Sie es zuerst dort, oder geben Sie das eigene Konto dieses Unternehmens ein.",
+  "@refusalEinvoiceAccountTaken": {
+    "description": "Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one"
+  },
   "refusalExpenseCategory": "Diese Ausgabenkategorie kann nicht verwendet werden: Wählen Sie eine, die das Unternehmen anbietet, oder bitten Sie den Inhaber, sie wieder zu aktivieren.",
   "@refusalExpenseCategory": {
     "description": "#4512 expense categories: refusalExpenseCategory"
@@ -26774,9 +26780,11 @@
   "searchWordsSettingClientRecordsAccessWindowMonths": "notizen, gesundheit, patient, kartei",
   "searchWordsSettingCounterBlindCount": "kassensturz, kasse schließen, kasse machen, tagesende",
   "searchWordsSettingCounterCustomerlessSales": "laufkundschaft, anonym, barverkauf",
+  "searchWordsSettingCounterDifferenceSecondPerson": "vier augen, vorgesetzte, pin, kassensturz, zählung",
   "searchWordsSettingCounterFiscalYearStartMonth": "wirtschaftsjahr, buchungsjahr, rechnungsjahr",
   "searchWordsSettingCounterMaxDiscountPercent": "nachlass, preisnachlass, registrierkasse",
   "searchWordsSettingCounterPaidOutLimitMinor": "portokasse, bargeld entnehmen, geld aus der kasse, barauszahlung",
+  "searchWordsSettingCounterRefundSecondPerson": "vier augen, vorgesetzte, pin, geld zurück",
   "searchWordsSettingDunningFirstAfterDays": "überfällig, unbezahlt, zahlungsverzug, mahnen",
   "searchWordsSettingLocaleDefaultCurrency": "euro, franken, pfund, dollar",
   "searchWordsSettingMenuMemberFirstActivity": "startseite, hauptseite, erste seite",
@@ -28248,6 +28256,7 @@
   "settingChoiceCounterDocumentChannelShare": "Geteilt",
   "settingChoiceCounterFiscalObligationNone": "Keine Pflicht zu einer Fiskalkasse",
   "settingChoiceCounterFiscalObligationRegister": "Fiskalkasse vorgeschrieben",
+  "settingChoiceCounterSecondPersonAbove": "Über der Grenze",
   "settingChoicePurchaseItemCostMethodAverage": "Der Durchschnitt seiner Einkäufe",
   "settingChoicePurchaseItemCostMethodLast": "Die seines letzten Einkaufs",
   "settingChoiceSessionsCostCredit": "Die genutzte Sitzung",
@@ -28440,6 +28449,8 @@
   "settingHintCounterCommissioningMode": "Warnen: Eine nicht in Betrieb genommene Kasse öffnet und verkauft weiter, sagt es, und jede Sitzung und jeder Beleg hält es fest. Durchsetzen: Eine Kasse öffnet und verkauft nur in Betrieb genommen. Nur der Inhaber schaltet um, in der Inbetriebnahme der Kasse, sobald die Nachweise oder eine Befreiung vorliegen.",
   "settingHintCounterCountByDenomination": "Wechselgeld und gezählte Schublade werden nach Stückelung angegeben (wie viele von jedem Schein und jeder Münze) statt als Summe. Die Zahlen müssen den Betrag ergeben.",
   "settingHintCounterCustomerlessSales": "Erlaubt: Ein Verkauf kann ohne Kundennamen erfolgen. Abgelehnt: Jeder Verkauf nennt einen Kunden. Ein Verkauf ohne Kunden legt nie ein Konto, ein Mitglied oder ein Abonnement an.",
+  "settingHintCounterDifferenceSecondPerson": "Ob das Schließen einer Kasse mit Differenz eine zweite Person braucht, die ihre PIN eingibt: nie, immer oder wenn die Differenz größer als die Grenze ist, zu viel oder zu wenig. Die zweite Person darf die Finanzen sehen.",
+  "settingHintCounterDifferenceSecondPersonLimit": "In Untereinheiten der Betriebswährung (Cent). Gilt, wenn über der Grenze eine zweite Person verlangt wird: Eine Differenz von genau diesem Betrag braucht keine.",
   "settingHintCounterDocumentChannel": "Geteilt (Nachricht oder Mail), gedruckt oder beides. Der Beleg ist in jedem Fall dasselbe unveränderliche Dokument.",
   "settingHintCounterFiscalObligation": "Was Sie zu den steuerlichen Vorgaben für einen Verkauf an der Kasse erklären: keine bedeutet, dass für Ihren Betrieb keine Kassenpflicht gilt (Ihre eigene Erklärung, auf jedem Beleg festgehalten); Kasse erforderlich bedeutet, dass eine gilt. Ein Beleg wird nur ausgestellt, wo der Vorgang Ihres Landes für den erklärten Fall unterstützt wird.",
   "settingHintCounterFiscalYearStartMonth": "Das Kassenjournal schließt ein Geschäftsjahr über zwölf Monate ab dem Ersten dieses Monats (1 = Januar), benannt nach dem Jahr, in dem es beginnt. Eine Änderung gilt ab dem nächsten noch nicht abgeschlossenen Jahr: Ein Jahr, das sich mit einem abgeschlossenen überschneidet, wird abgelehnt.",
@@ -28462,6 +28473,8 @@
     "description": "#4373 setting hint"
   },
   "settingHintCounterPaidOutLimit": "Der größte Betrag in Untereinheiten der Betriebswährung (Cent), den eine Entnahme aus der Schublade ohne jemanden haben darf, der ausgehende Zahlungen erfassen darf. 0 heißt keine Grenze.",
+  "settingHintCounterRefundSecondPerson": "Ob eine Rückzahlung an der Kasse eine zweite Person braucht, die ihre PIN eingibt: nie, immer oder sobald für einen Verkauf über alle Korrekturen mehr als die Grenze zurückgezahlt wird. Auch eine an der Kasse zurückgenommene Rechnungszahlung zählt. Die zweite Person darf ausgehende Zahlungen erfassen.",
+  "settingHintCounterRefundSecondPersonLimit": "In Untereinheiten der Betriebswährung (Cent). Gilt, wenn über der Grenze eine zweite Person verlangt wird: Eine Rückzahlung von genau diesem Betrag braucht keine.",
   "settingHintCounterSellingPlace": "Der Code eines Orts des Unternehmens, der Bestand führt, zum Beispiel MAIN. Ein Verkauf an der Kasse nimmt die Ware von diesem Ort und von allen Orten darunter; eine Kasse kann einen eigenen Ort nennen.",
   "settingHintCounterTerminalOperatorMinutes": "Wie lange ein Kassierer, der ein Kassenterminal freigegeben hat, darauf verkauft, bevor er es erneut freigibt; nie länger als seine eigene Anmeldung.",
   "settingHintCounterTerminalPairAttempts": "Wie oft ein Code mit einem falschen Gerät oder Nachweis vorgelegt werden darf, bevor er verbraucht ist.",
@@ -28625,6 +28638,7 @@
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
   },
+  "settingHintSecurityTillApprovalMinutes": "Wie viele Minuten die Freigabe einer zweiten Person für eine Rückzahlung oder eine Kassendifferenz verwendet werden kann.",
   "settingHintSessionsAppointmentBufferAfterMinutes": "Wie viele Minuten ein Termin die behandelnde Person und den Raum nach dem Ende freihält, zum Aufräumen. Eine Leistung kann einen eigenen Wert festlegen.",
   "settingHintSessionsAppointmentBufferBeforeMinutes": "Wie viele Minuten ein Termin die behandelnde Person und den Raum vor dem Beginn freihält, zur Vorbereitung. Eine Leistung kann einen eigenen Wert festlegen.",
   "settingHintSessionsAppointmentDepositPercent": "Der Anteil des Preises eines Termins, der bei der Buchung als Anzahlung bezahlt wird; 0 verlangt keine. Eine Anzahlung wird nur verlangt, wo das Land des Unternehmens sie in Rechnung stellt (derzeit Frankreich und das Vereinigte Königreich); anderswo kann eine Leistung, die eine verlangt, nicht gebucht werden. Eine Leistung kann ihren eigenen festlegen.",
@@ -28830,6 +28844,8 @@
   "settingLabelCounterCommissioningMode": "Inbetriebnahme der Kassen",
   "settingLabelCounterCountByDenomination": "Nach Stückelung zählen",
   "settingLabelCounterCustomerlessSales": "Verkäufe ohne genannten Kunden",
+  "settingLabelCounterDifferenceSecondPerson": "Zweite Person bei einer Kassendifferenz",
+  "settingLabelCounterDifferenceSecondPersonLimit": "Grenze der Kassendifferenz ohne zweite Person",
   "settingLabelCounterDocumentChannel": "Wie ein Kassenbeleg die Kasse verlässt",
   "settingLabelCounterFiscalObligation": "Steuerliche Vorgaben für Kassenverkäufe",
   "settingLabelCounterFiscalYearStartMonth": "Monat, in dem das Geschäftsjahr beginnt",
@@ -28852,6 +28868,8 @@
     "description": "#4373 setting label"
   },
   "settingLabelCounterPaidOutLimit": "Größte Entnahme ohne Freigabe",
+  "settingLabelCounterRefundSecondPerson": "Zweite Person bei einer Rückzahlung",
+  "settingLabelCounterRefundSecondPersonLimit": "Rückzahlungsgrenze ohne zweite Person",
   "settingLabelCounterSellingPlace": "Ort, von dem die Kasse verkauft",
   "settingLabelCounterTerminalOperatorMinutes": "Ein Kassierer bleibt an einem Kassenterminal angemeldet für",
   "settingLabelCounterTerminalPairAttempts": "Verbindungscode eines Geräts: Versuche",
@@ -29015,6 +29033,7 @@
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
+  "settingLabelSecurityTillApprovalMinutes": "Gültigkeit einer Freigabe an der Kasse in Minuten",
   "settingLabelSessionsAppointmentBufferAfterMinutes": "Termine: freigehaltene Zeit danach",
   "settingLabelSessionsAppointmentBufferBeforeMinutes": "Termine: freigehaltene Zeit davor",
   "settingLabelSessionsAppointmentDepositPercent": "Termine: Anzahlung als Anteil am Preis",
@@ -30288,7 +30307,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Rechnung genehmigt} billRejected{Rechnung abgelehnt} holdReleased{Gesperrte Rechnung freigegeben} creditApplied{Gutschrift angewendet} claimOffset{Eigene Erstattung verrechnet} claimPaid{Eigene Erstattung bezahlt} paymentReversed{Zahlung der eigenen Erstattung storniert} billPaid{Rechnung bezahlt} billTaxStated{Umsatzsteuer einer Rechnung angegeben} requestAccepted{Eigene Anfrage angenommen} requestDeclined{Eigene Anfrage abgelehnt} other{Entschieden}}",
+  "soleDecisionWhat": "{what, select, billApproved{Rechnung genehmigt} billRejected{Rechnung abgelehnt} holdReleased{Gesperrte Rechnung freigegeben} creditApplied{Gutschrift angewendet} claimOffset{Eigene Erstattung verrechnet} claimPaid{Eigene Erstattung bezahlt} paymentReversed{Zahlung der eigenen Erstattung storniert} billPaid{Rechnung bezahlt} billTaxStated{Umsatzsteuer einer Rechnung angegeben} requestAccepted{Eigene Anfrage angenommen} requestDeclined{Eigene Anfrage abgelehnt} tillRefund{Geld an der Kasse zurückgezahlt} cashDifference{Kasse mit Differenz geschlossen} other{Entschieden}}",
   "spaceAlreadyCheckedInHere": "Sie sind hier bereits eingecheckt. Wählen Sie « Auschecken », um den Platz freizugeben.",
   "spaceBackToMe": "Zurück zu Ich",
   "spaceBlockedByYou": "Sie halten diesen Bereich für diesen Zeitraum bereits.",
@@ -35629,6 +35648,17 @@
       }
     }
   },
+  "tillSecondPersonAlone": "Allein entschieden, weil niemand sonst es freigeben darf",
+  "tillSecondPersonApprovedBy": "Freigegeben von {name}",
+  "tillSecondPersonDifferenceTitle": "Eine zweite Person gibt das Schließen dieser Kasse frei",
+  "tillSecondPersonDifferenceWhy": "Das gezählte Bargeld von {amount} weicht vom erwarteten ab. Dieses Unternehmen verlangt eine zweite Person.",
+  "tillSecondPersonLocked": "Zu viele falsche PINs für diese Person: Versuchen Sie es später erneut. Es wurde nichts erfasst.",
+  "tillSecondPersonNobody": "Niemand sonst darf das hier freigeben.",
+  "tillSecondPersonNotAllowed": "Diese Person darf das nicht freigeben. Es wurde nichts erfasst.",
+  "tillSecondPersonRefundTitle": "Eine zweite Person gibt die Rückzahlung von {amount} frei",
+  "tillSecondPersonRefundWhy": "Dieses Unternehmen verlangt eine zweite Person, bevor so viel für einen Verkauf zurückgezahlt wird.",
+  "tillSecondPersonWho": "Zweite Person",
+  "tillSecondPersonWrongPin": "Diese PIN stimmt für diese Person nicht. Es wurde nichts erfasst.",
   "tillSoldTitle": "Verkauft",
   "tillTaxIncluded": "davon Steuer {amount}",
   "tillTitle": "Kasse",

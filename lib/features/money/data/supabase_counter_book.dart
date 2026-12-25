@@ -194,10 +194,10 @@ class SupabaseCounterBook implements CounterBookPort {
 
   /// #4614 -- a German refund the TSE has not signed yet is signed once and recorded once more.
   @override
-  Future<void> refund(String workspaceId, {required String requestId, required String correctionId, required List<CounterRefundPart> parts}) {
+  Future<void> refund(String workspaceId, {required String requestId, required String correctionId, required List<CounterRefundPart> parts, String? approvalId}) {
     final refunds = [for (final p in parts) p.toJson()];
     return tseSignedCommand(_client, workspaceId,
-        command: () => _call('counter_refund_v1', {'p_workspace_id': workspaceId, 'p_request_id': requestId, 'p_correction_id': correctionId, 'p_refunds': refunds}),
+        command: () => _call('counter_refund_v1', {'p_workspace_id': workspaceId, 'p_request_id': requestId, 'p_correction_id': correctionId, 'p_refunds': refunds, 'p_approval_id': ?approvalId}),
         ask: {'transfer': {'request_id': requestId, 'call': {'kind': 'refund', 'correction_id': correctionId, 'refunds': refunds}}},
         what: 'the refund');
   }

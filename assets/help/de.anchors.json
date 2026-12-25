@@ -510,6 +510,7 @@
   "setup.money.invoicing": "Rechnungen von Hand oder automatisch",
   "setup.money.reminders": "Zahlungserinnerungen",
   "setup.money.vat": "Umsatzsteuer im Überblick",
+  "setup.money.till-second-person": "Eine zweite Person an der Kasse",
   "setup.money.permanent": "Was sich nicht rückgängig machen lässt",
   "setup.money.dry-run": "Ein gefahrloser Probelauf in einem Test-Space",
   "setup.notify.overview": "Menschen informieren",

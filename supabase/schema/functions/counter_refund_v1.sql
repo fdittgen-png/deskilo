@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.counter_refund_v1(p_workspace_id uuid, p_request_id uuid, p_correction_id uuid, p_refunds jsonb)
+CREATE OR REPLACE FUNCTION public.counter_refund_v1(p_workspace_id uuid, p_request_id uuid, p_correction_id uuid, p_refunds jsonb, p_approval_id uuid DEFAULT NULL::uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -19,6 +19,7 @@ declare
   v_session uuid;
   v_till uuid;
   v_tse public.counter_tse_transactions;
+  v_second jsonb;
 begin
   v_me := public.counter_actor(p_workspace_id);
   if not public.has_permission(p_workspace_id, 'recordOutgoingPayments') then
@@ -48,6 +49,8 @@ begin
     raise exception 'more is refunded than the correction credits' using errcode = 'DKL08',
       detail = jsonb_build_object('reason', 'refund_beyond', 'left', (v_rec.total_minor - v_given)::text)::text;
   end if;
+  -- a second person where the business asks for one, decided before the TSE signs anything and before anything is written
+  v_second := public.counter_refund_second_person(p_workspace_id, v_me, v_rec, p_request_id, v_sum, p_approval_id);
   -- #4614 -- under Germany's register obligation the money given back is signed by the TSE first: TRANSFER, CASH out of
   -- the drawer, NON_CASH another way; at the till of its cash, else of the original sale
   if public.counter_tse_required(p_workspace_id) then
@@ -69,10 +72,12 @@ begin
     if v_t ->> 'kind' = 'cash' and public.feature_effective(p_workspace_id, 'counterTillSessions') then
       v_session := public.counter_open_session(p_workspace_id, v_t ->> 'till_id');
     end if;
-    insert into public.counter_refunds (workspace_id, receipt_id, part, kind, amount_minor, request_id, refunded_by_member_id, till_session_id)
-    values (p_workspace_id, v_rec.id, v_part, v_t ->> 'kind', (v_t ->> 'amount_minor')::bigint, p_request_id, v_me, v_session);
+    insert into public.counter_refunds (workspace_id, receipt_id, part, kind, amount_minor, request_id, refunded_by_member_id, till_session_id, approved_by_member_id, decided_alone)
+    values (p_workspace_id, v_rec.id, v_part, v_t ->> 'kind', (v_t ->> 'amount_minor')::bigint, p_request_id, v_me, v_session,
+            (v_second ->> 'approved_by')::uuid, v_second ? 'decided_alone');
   end loop;
-  v_result := jsonb_build_object('correction_id', v_rec.id, 'refunded_minor', (v_given + v_sum)::text, 'left_minor', (v_rec.total_minor - v_given - v_sum)::text, 'replayed', false);
+  v_result := jsonb_build_object('correction_id', v_rec.id, 'refunded_minor', (v_given + v_sum)::text, 'left_minor', (v_rec.total_minor - v_given - v_sum)::text, 'replayed', false)
+    || public.counter_second_person_told(v_second);
   return public.purchase_request_end(p_workspace_id, p_request_id, 'counter_refund', v_digest, v_result);
 end;
 $function$

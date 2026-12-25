@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.export_workspace_records(p_workspace_id uuid)
  SET search_path TO 'public'
 AS $function$
 declare
-  v_left_out text[] := public.system_column_names() || array['workspace_id', 'source_xml'];
+  v_left_out text[] := public.system_column_names() || array['workspace_id', 'source_xml', 'source_bytes'];
   v_table text;
   v_permission text;
   v_columns text[];

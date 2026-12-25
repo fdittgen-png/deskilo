@@ -510,6 +510,7 @@
   "setup.money.invoicing": "Fatturare a mano o in automatico",
   "setup.money.reminders": "Solleciti di pagamento",
   "setup.money.vat": "L'IVA in breve",
+  "setup.money.till-second-person": "Una seconda persona alla cassa",
   "setup.money.permanent": "Ciò che non si può annullare",
   "setup.money.dry-run": "Una prova sicura in uno spazio di prova",
   "setup.notify.overview": "Informare le persone",

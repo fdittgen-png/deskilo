@@ -8,12 +8,10 @@ import 'dart:math' show pow;
 
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../features/money/domain/counter_book.dart';
-import '../../../features/money/domain/counter_till.dart';
 import '../../../features/money/domain/till_keypad.dart';
-import '../../../features/money/domain/till_offline.dart';
 import '../../../features/money/domain/till_quantity.dart';
 import '../../codes/dk_code.dart';
+import 'till/demo_till_domain.dart';
 
 /// A refusal as the server words it: its code, and its reason (and limit) as the JSON detail.
 PostgrestException demoTillRefused(String code, String message, {String? reason, int? max}) => PostgrestException(
@@ -201,6 +199,16 @@ mixin DemoApprovals implements TillDiscountApprovalPort {
   int demoDrafted(String receiptId, int revision) =>
       _revisions[receiptId] = revision;
 
+  /// What the PIN [memberId] typed comes to: null when it is [right], a wrong one is counted, and after [lockAfter]
+  /// wrong ones every approval of theirs at this till is locked, whatever it is for.
+  TillApprovalRefusal? demoCountPin(String memberId, {required bool right}) {
+    final wrong = _wrong[memberId] ?? 0;
+    if (wrong >= lockAfter) return TillApprovalRefusal.locked;
+    if (right) return null;
+    _wrong[memberId] = wrong + 1;
+    return TillApprovalRefusal.wrongPin;
+  }
+
   @override
   Future<List<TillApprover>> approvers(String workspaceId) async => [
     for (final a in pricing.approvers) a.who,
@@ -220,13 +228,10 @@ mixin DemoApprovals implements TillDiscountApprovalPort {
     if (asked == null) {
       return const TillApprovalRefused(TillApprovalRefusal.notAllowed);
     }
-    if ((_wrong[ask.approverMemberId] ?? 0) >= lockAfter) {
-      return const TillApprovalRefused(TillApprovalRefusal.locked);
-    }
-    if (ask.pin != asked.pin) {
-      _wrong[ask.approverMemberId] = (_wrong[ask.approverMemberId] ?? 0) + 1;
-      _logAsk(ask, given: false);
-      return const TillApprovalRefused(TillApprovalRefusal.wrongPin);
+    final refused = demoCountPin(ask.approverMemberId, right: ask.pin == asked.pin);
+    if (refused != null) {
+      if (refused == TillApprovalRefusal.wrongPin) _logAsk(ask, given: false);
+      return TillApprovalRefused(refused);
     }
     final id = 'demo-approval-${_given.length + 1}';
     _given[id] = (

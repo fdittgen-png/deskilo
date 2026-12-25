@@ -25267,6 +25267,10 @@
   "@exportSheetNameDesks": {
     "description": "#3485 exportSheetName: the label for case 'desks'."
   },
+  "exportSheetNameEinvoiceDeliveries": "Platform deliveries",
+  "@exportSheetNameEinvoiceDeliveries": {
+    "description": "exportSheetName: the label for case 'einvoice_deliveries', the documents the e-invoicing platform handed over."
+  },
   "exportSheetNameEinvoiceInbox": "Received e-invoices",
   "@exportSheetNameEinvoiceInbox": {
     "description": "#3485 exportSheetName: the label for case 'einvoice_inbox'."
@@ -58304,6 +58308,10 @@
   "@refusalCounterPaymentNotReversible": {
     "description": "#5031 refusal of a reversal of a payment of an invoice at the till"
   },
+  "refusalCounterSecondPerson": "A second person must approve this with their PIN.",
+  "@refusalCounterSecondPerson": {
+    "description": "a second person approves a refund or a cash difference at the till"
+  },
   "refusalCounterTenderState": "This card authorization is still open, unknown or already settled: ask the provider about it instead of asking again.",
   "@refusalCounterTenderState": {
     "description": "#4185 refusal"
@@ -58451,6 +58459,10 @@
         "type": "String"
       }
     }
+  },
+  "refusalEinvoiceAccountTaken": "Another business on this installation is already connected with this account. An account serves one business: disconnect it there first, or enter this business's own account.",
+  "@refusalEinvoiceAccountTaken": {
+    "description": "Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one"
   },
   "refusalExpenseCategory": "This expense category cannot be used: pick one the business has on offer, or ask the owner to bring it back.",
   "@refusalExpenseCategory": {
@@ -64501,6 +64513,10 @@
   "@searchWordsSettingCounterCustomerlessSales": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Sales without a named customer\"; words a person would type, not a translation"
   },
+  "searchWordsSettingCounterDifferenceSecondPerson": "four eyes, supervisor, pin, till count, cash up",
+  "@searchWordsSettingCounterDifferenceSecondPerson": {
+    "description": "other words a setting of the second person at the till is found by, comma separated"
+  },
   "searchWordsSettingCounterFiscalYearStartMonth": "financial year, accounting year",
   "@searchWordsSettingCounterFiscalYearStartMonth": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Month the fiscal year starts in\"; words a person would type, not a translation"
@@ -64512,6 +64528,10 @@
   "searchWordsSettingCounterPaidOutLimitMinor": "petty cash, money out of the drawer",
   "@searchWordsSettingCounterPaidOutLimitMinor": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Largest paid-out without approval\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingCounterRefundSecondPerson": "four eyes, supervisor, pin, money back",
+  "@searchWordsSettingCounterRefundSecondPerson": {
+    "description": "other words a setting of the second person at the till is found by, comma separated"
   },
   "searchWordsSettingDunningFirstAfterDays": "unpaid, overdue, late payment, chase",
   "@searchWordsSettingDunningFirstAfterDays": {
@@ -68989,6 +69009,10 @@
   "@settingChoiceCounterFiscalObligationRegister": {
     "description": "#5230 the counter.fiscal_obligation choice register_required"
   },
+  "settingChoiceCounterSecondPersonAbove": "Above the limit",
+  "@settingChoiceCounterSecondPersonAbove": {
+    "description": "a choice of the settings of the second person at the till"
+  },
   "settingChoicePurchaseItemCostMethodAverage": "The average of its purchases",
   "@settingChoicePurchaseItemCostMethodAverage": {
     "description": "a choice of the setting \"The cost of an item in the margins is\", in a list of settings and in its form; it goes on from the name of the setting"
@@ -69358,6 +69382,14 @@
   "@settingHintCounterCustomerlessSales": {
     "description": "#4184 setting label/hint"
   },
+  "settingHintCounterDifferenceSecondPerson": "Whether closing a till with a cash difference needs a second person who enters their PIN: never, always, or when the difference is larger than the limit, too much or too little. The second person may see the finances.",
+  "@settingHintCounterDifferenceSecondPerson": {
+    "description": "what a setting of the second person at the till does"
+  },
+  "settingHintCounterDifferenceSecondPersonLimit": "In minor units of the business currency (cents). Applies when a second person is asked for above the limit: a difference of exactly this amount needs none.",
+  "@settingHintCounterDifferenceSecondPersonLimit": {
+    "description": "what a setting of the second person at the till does"
+  },
   "settingHintCounterDocumentChannel": "Shared (a message or a mail), printed, or both. The receipt is the same immutable document in every case.",
   "@settingHintCounterDocumentChannel": {
     "description": "#4184 setting label/hint"
@@ -69397,6 +69429,14 @@
   "settingHintCounterPaidOutLimit": "The largest amount, in minor units of the business currency (cents), that a paid-out from the drawer may be without someone who may record outgoing payments. 0 means no limit.",
   "@settingHintCounterPaidOutLimit": {
     "description": "#4367 setting label/hint or refusal"
+  },
+  "settingHintCounterRefundSecondPerson": "Whether a refund at the till needs a second person who enters their PIN: never, always, or once more than the limit is given back for one sale, over all its corrections. A payment of an invoice taken back at the till counts too. The second person may record outgoing payments.",
+  "@settingHintCounterRefundSecondPerson": {
+    "description": "what a setting of the second person at the till does"
+  },
+  "settingHintCounterRefundSecondPersonLimit": "In minor units of the business currency (cents). Applies when a second person is asked for above the limit: a refund of exactly this amount needs none.",
+  "@settingHintCounterRefundSecondPersonLimit": {
+    "description": "what a setting of the second person at the till does"
   },
   "settingHintCounterSellingPlace": "The code of a place of the business that holds stock, for example MAIN. A sale at the till takes goods from this place and from every place below it; a till can name a place of its own.",
   "@settingHintCounterSellingPlace": {
@@ -69701,6 +69741,10 @@
   "settingHintSecurityInvitationExpiryDays": "Days a personal invitation can be redeemed after it is created. Invitations already sent keep their date. Can only be shortened.",
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
+  },
+  "settingHintSecurityTillApprovalMinutes": "How many minutes the approval of a second person for a refund or a cash difference at the till may be used.",
+  "@settingHintSecurityTillApprovalMinutes": {
+    "description": "what the setting for how long an approval at the till lasts does"
   },
   "settingHintSessionsAppointmentBufferAfterMinutes": "How many minutes an appointment keeps its practitioner and its room free after it ends, to tidy up. A service may set its own.",
   "@settingHintSessionsAppointmentBufferAfterMinutes": {
@@ -70174,6 +70218,14 @@
   "@settingLabelCounterCustomerlessSales": {
     "description": "#4184 setting label/hint"
   },
+  "settingLabelCounterDifferenceSecondPerson": "Second person for a cash difference",
+  "@settingLabelCounterDifferenceSecondPerson": {
+    "description": "the name of a setting of the second person at the till"
+  },
+  "settingLabelCounterDifferenceSecondPersonLimit": "Cash difference limit without a second person",
+  "@settingLabelCounterDifferenceSecondPersonLimit": {
+    "description": "the name of a setting of the second person at the till"
+  },
   "settingLabelCounterDocumentChannel": "How a counter receipt leaves the counter",
   "@settingLabelCounterDocumentChannel": {
     "description": "#4184 setting label/hint"
@@ -70213,6 +70265,14 @@
   "settingLabelCounterPaidOutLimit": "Largest paid-out without approval",
   "@settingLabelCounterPaidOutLimit": {
     "description": "#4367 setting label/hint or refusal"
+  },
+  "settingLabelCounterRefundSecondPerson": "Second person for a refund",
+  "@settingLabelCounterRefundSecondPerson": {
+    "description": "the name of a setting of the second person at the till"
+  },
+  "settingLabelCounterRefundSecondPersonLimit": "Refund limit without a second person",
+  "@settingLabelCounterRefundSecondPersonLimit": {
+    "description": "the name of a setting of the second person at the till"
   },
   "settingLabelCounterSellingPlace": "Place the till sells from",
   "@settingLabelCounterSellingPlace": {
@@ -70517,6 +70577,10 @@
   "settingLabelSecurityInvitationExpiryDays": "An invitation is valid for",
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
+  },
+  "settingLabelSecurityTillApprovalMinutes": "Minutes an approval at the till lasts",
+  "@settingLabelSecurityTillApprovalMinutes": {
+    "description": "the name of the setting for how long an approval at the till lasts"
   },
   "settingLabelSessionsAppointmentBufferAfterMinutes": "Appointments: time kept free after",
   "@settingLabelSessionsAppointmentBufferAfterMinutes": {
@@ -74332,7 +74396,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} other{Decided}}",
+  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} tillRefund{Money given back at the till} cashDifference{Till closed with a difference} other{Decided}}",
   "@soleDecisionWhat": {
     "description": "What was decided alone",
     "placeholders": {
@@ -86445,6 +86509,65 @@
         "type": "String"
       }
     }
+  },
+  "tillSecondPersonAlone": "Decided alone, because nobody else may approve it",
+  "@tillSecondPersonAlone": {
+    "description": "a second person approves a refund or a cash difference at the till"
+  },
+  "tillSecondPersonApprovedBy": "Approved by {name}",
+  "@tillSecondPersonApprovedBy": {
+    "description": "a second person approves a refund or a cash difference at the till",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tillSecondPersonDifferenceTitle": "A second person approves closing this till",
+  "@tillSecondPersonDifferenceTitle": {
+    "description": "a second person approves a refund or a cash difference at the till"
+  },
+  "tillSecondPersonDifferenceWhy": "The counted cash of {amount} differs from the expected cash. This business asks for a second person.",
+  "@tillSecondPersonDifferenceWhy": {
+    "description": "a second person approves a refund or a cash difference at the till; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillSecondPersonLocked": "Too many wrong PINs for this person: try again later. Nothing was recorded.",
+  "@tillSecondPersonLocked": {
+    "description": "a second person approves a refund or a cash difference at the till"
+  },
+  "tillSecondPersonNobody": "Nobody else here may approve this.",
+  "@tillSecondPersonNobody": {
+    "description": "a second person approves a refund or a cash difference at the till"
+  },
+  "tillSecondPersonNotAllowed": "This person may not approve this. Nothing was recorded.",
+  "@tillSecondPersonNotAllowed": {
+    "description": "a second person approves a refund or a cash difference at the till"
+  },
+  "tillSecondPersonRefundTitle": "A second person approves the refund of {amount}",
+  "@tillSecondPersonRefundTitle": {
+    "description": "a second person approves a refund or a cash difference at the till; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillSecondPersonRefundWhy": "This business asks for a second person before this much is given back for a sale.",
+  "@tillSecondPersonRefundWhy": {
+    "description": "a second person approves a refund or a cash difference at the till"
+  },
+  "tillSecondPersonWho": "Second person",
+  "@tillSecondPersonWho": {
+    "description": "a second person approves a refund or a cash difference at the till"
+  },
+  "tillSecondPersonWrongPin": "This PIN is not right for this person. Nothing was recorded.",
+  "@tillSecondPersonWrongPin": {
+    "description": "a second person approves a refund or a cash difference at the till"
   },
   "tillSoldTitle": "Sold",
   "@tillSoldTitle": {

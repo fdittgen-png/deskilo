@@ -20,6 +20,9 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/demo_outbox_journeys.dart' show withDemoSession;
 
 void main() {
+  // the Demo reads its settings from a file of the app, which needs the binding
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('the Saturday is closed, and its day report agrees with the receipts of that day', () async {
     final facts = await withDemoSession((fixture, outbox, c) async {
       c

@@ -510,6 +510,7 @@
   "setup.money.invoicing": "Invoice by hand or automatically",
   "setup.money.reminders": "Payment reminders",
   "setup.money.vat": "VAT in outline",
+  "setup.money.till-second-person": "A second person at the till",
   "setup.money.permanent": "What cannot be undone",
   "setup.money.dry-run": "A safe dry run in a test space",
   "setup.notify.overview": "Tell people",

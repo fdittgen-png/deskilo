@@ -5,6 +5,7 @@
 import '../../../codes/dk_code.dart';
 import '../../demo_table.dart';
 import 'demo_drawer_rules.dart';
+import 'demo_second_person.dart';
 import 'demo_till_domain.dart';
 
 /// A cash entry of a session: paid in or paid out.
@@ -47,6 +48,9 @@ class DemoDrawerSession {
   int counted = 0;
   int banked = 0;
   String reason = '';
+
+  /// The second person who agreed to the difference, or that it was closed alone.
+  DemoSecondPersonAnswer second = DemoSecondPerson.nobody;
 
   /// #4961 -- set when a manager closed it while a device held offline sales of it not sent.
   UnsentAtClose? unsent;

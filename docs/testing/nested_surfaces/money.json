@@ -45,7 +45,6 @@
     "lib/features/money/presentation/till_commissioning_sheets.dart::showAppFormSheet>inline": 4,
     "lib/features/money/presentation/till_counter.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/till_customer_picker.dart::showAppSheet>_CustomerSheet": 1,
-    "lib/features/money/presentation/till_discount_approval_dialog.dart::showAppDialog>_ApprovalDialog": 1,
     "lib/features/money/presentation/till_drawer/cash_entry_sheet.dart::showAppFormSheet>_EntryForm": 1,
     "lib/features/money/presentation/till_drawer/cash_reasons_screen.dart::showAppFormSheet>inline": 1,
     "lib/features/money/presentation/till_drawer/close_sheet.dart::showAppDialog>inline": 1,
