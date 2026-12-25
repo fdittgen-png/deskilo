@@ -3,7 +3,7 @@
 -- that is here already, a person's "all the same", the one nobody can read, the rights one by one, another business and a
 -- copy of the business. Rolled back.
 begin;
-select plan(91);
+select plan(96);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select ('00000000-0000-4000-8000-0013740000' || lpad(n::text, 2, '0'))::uuid
@@ -181,6 +181,13 @@ select pg_temp.deliver(54, '<cii n="54"/>'::bytea, p_ws => 12);
 select pg_temp.as_user(3);
 select is(pg_temp.file(54, pg_temp.parsed('O-9', p_buyer_vat => 'FR83404833048')), 'filed O-9', 'a business without a number of its own files what arrives');
 select pg_temp.as_user(1);
+
+select is(public.einvoice_own_company_v1(pg_temp.u(11), null, '303265045'), true, 'the platform''s account is this business''s, by its SIREN');
+select is(public.einvoice_own_company_v1(pg_temp.u(11), null, '404833048'), false, 'or another company''s');
+select is(public.einvoice_own_company_v1(pg_temp.u(12), null, '303265045'), null, 'or nobody can say');
+select is(public.einvoice_own_company_v1(pg_temp.u(11), null, null), null, 'nor without a number');
+select ok(has_function_privilege('service_role', 'public.einvoice_own_company_v1(uuid, text, text)', 'execute')
+          and not has_function_privilege('authenticated', 'public.einvoice_own_company_v1(uuid, text, text)', 'execute'), 'only the server asks that');
 
 -- ── all the same ──
 select is(pg_temp.file(46, pg_temp.parsed('O-1', p_buyer_vat => 'FR83404833048'), true), 'filed O-1', 'a person files it all the same');

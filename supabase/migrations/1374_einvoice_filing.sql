@@ -10,6 +10,8 @@
 --     set aside with that reason until a person files it all the same. The very same document is filed under the entry it
 --     has in the inbox.
 --   * einvoice_delivery_unreadable_v1 says that the app's parser could not read a document. Its original stays openable.
+--   * einvoice_own_company_v1 tells whether a number is the business's own: of a document's buyer, or of the account a
+--     platform's connection opens (send-e-invoice).
 --   * einvoice_inbox_take is the one way into einvoice_inbox, for an upload by hand (ingest_einvoice) and for a delivery.
 --
 -- Nothing is posted, approved or paid here. What waits for a person is a plain read of einvoice_deliveries: the rows in
@@ -39,24 +41,36 @@ returns text[] language sql immutable set search_path = '' as $fn$
 $fn$;
 revoke execute on function public.einvoice_company_keys(text[], text[]) from public, anon, authenticated;
 
+-- Whether these numbers of a company are the business's own or one of its sites': true, false when they are another
+-- company's, null when there is nothing to compare. A number is compared only with one of its kind: what is missing on
+-- either side is no contradiction. Read by the filing for the buyer of a document, and by send-e-invoice (the service role)
+-- for the company of a platform's account.
+create or replace function public.einvoice_own_company_v1(p_workspace_id uuid, p_vat_id text, p_legal_id text)
+returns boolean language sql stable security definer set search_path = '' as $fn$
+  with k as materialized (
+    select public.einvoice_company_keys(array[p_vat_id], array[p_legal_id]) as said,
+           (select public.einvoice_company_keys(array_agg(o.vat_id), array_agg(o.legal_id))
+              from (select w.vat_id, w.legal_id from public.workspaces w where w.id = p_workspace_id
+                    union all
+                    select s.vat_id, s.legal_id from public.sites s where s.workspace_id = p_workspace_id) o) as own)
+  select case when k.said && k.own then true
+              when exists (select 1 from unnest(k.said) a join unnest(k.own) b on split_part(a, ':', 1) = split_part(b, ':', 1)) then false
+         end
+    from k;
+$fn$;
+revoke execute on function public.einvoice_own_company_v1(uuid, text, text) from public, anon, authenticated;
+grant execute on function public.einvoice_own_company_v1(uuid, text, text) to service_role;
+
 -- Why a document waits for a person before it is filed, or null when nothing speaks against it: 'other_company' (the
--- buyer number in it is not one of the business or of its sites) or 'already_here' (an inbox entry or a purchase has its
--- supplier number and its invoice number). A number is compared only with one of its kind: what is missing on either side
--- is no contradiction, and a supplier without a number is compared by nothing else.
+-- buyer number in it is another company's) or 'already_here' (an inbox entry or a purchase has its supplier number and its
+-- invoice number). A supplier without a number is compared by nothing else.
 create or replace function public.einvoice_aside_reason(p_workspace_id uuid, p_parsed jsonb)
 returns text language plpgsql stable security definer set search_path = '' as $fn$
 declare
-  v_buyer text[] := public.einvoice_company_keys(array[p_parsed ->> 'buyer_vat_id'], array[p_parsed ->> 'buyer_legal_id']);
   v_supplier text[] := public.einvoice_company_keys(array[p_parsed ->> 'supplier_vat_id'], '{}');
   v_number text := upper(regexp_replace(p_parsed ->> 'number', '\s', '', 'g'));
-  v_own text[];
 begin
-  select public.einvoice_company_keys(array_agg(o.vat_id), array_agg(o.legal_id)) into v_own
-    from (select w.vat_id, w.legal_id from public.workspaces w where w.id = p_workspace_id
-          union all
-          select s.vat_id, s.legal_id from public.sites s where s.workspace_id = p_workspace_id) o;
-  if not v_buyer && v_own and exists (
-       select 1 from unnest(v_buyer) b join unnest(v_own) o on split_part(o, ':', 1) = split_part(b, ':', 1)) then
+  if not public.einvoice_own_company_v1(p_workspace_id, p_parsed ->> 'buyer_vat_id', p_parsed ->> 'buyer_legal_id') then
     return 'other_company';
   end if;
   if exists (select 1 from public.einvoice_inbox i

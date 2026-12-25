@@ -7,17 +7,10 @@ CREATE OR REPLACE FUNCTION public.einvoice_aside_reason(p_workspace_id uuid, p_p
  SET search_path TO ''
 AS $function$
 declare
-  v_buyer text[] := public.einvoice_company_keys(array[p_parsed ->> 'buyer_vat_id'], array[p_parsed ->> 'buyer_legal_id']);
   v_supplier text[] := public.einvoice_company_keys(array[p_parsed ->> 'supplier_vat_id'], '{}');
   v_number text := upper(regexp_replace(p_parsed ->> 'number', '\s', '', 'g'));
-  v_own text[];
 begin
-  select public.einvoice_company_keys(array_agg(o.vat_id), array_agg(o.legal_id)) into v_own
-    from (select w.vat_id, w.legal_id from public.workspaces w where w.id = p_workspace_id
-          union all
-          select s.vat_id, s.legal_id from public.sites s where s.workspace_id = p_workspace_id) o;
-  if not v_buyer && v_own and exists (
-       select 1 from unnest(v_buyer) b join unnest(v_own) o on split_part(o, ':', 1) = split_part(b, ':', 1)) then
+  if not public.einvoice_own_company_v1(p_workspace_id, p_parsed ->> 'buyer_vat_id', p_parsed ->> 'buyer_legal_id') then
     return 'other_company';
   end if;
   if exists (select 1 from public.einvoice_inbox i
