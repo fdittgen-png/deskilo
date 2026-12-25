@@ -109,8 +109,9 @@ export function failureReport(journey, reason, pages) {
 }
 
 /**
- * The words of the app: [arb] is its English file, and the answer is t(key, {name: value}), with the placeholders and
- * the plural filled in. Without values the words stay as they are written.
+ * The words of the app: [arb] is its English file, and the answer is t(key, {name: value}), with the placeholders, the
+ * plural and the words that change with a choice ("kind, select") filled in. Without values the words stay as they are
+ * written.
  */
 export function wordsFrom(arb) {
   return (key, values = {}) => {
@@ -123,7 +124,13 @@ export function wordsFrom(arb) {
       const n = Number(values[name]);
       return said['=' + n] ?? (n === 1 ? said.one : undefined) ?? said.other;
     });
-    return names.reduce((s, [k, v]) => s.replaceAll('{' + k + '}', v), plural);
+    // each choice may hold a plural of its own, so by now its words have no braces but those of the placeholders
+    const chosen = plural.replace(/\{(\w+), select,((?:\s*\w+\{(?:[^{}]|\{\w+\})*\})+)\s*\}/g, (all, name, forms) => {
+      if (!(name in values)) return all;
+      const said = Object.fromEntries([...forms.matchAll(/(\w+)\{((?:[^{}]|\{\w+\})*)\}/g)].map((m) => [m[1], m[2]]));
+      return said[values[name]] ?? said.other;
+    });
+    return names.reduce((s, [k, v]) => s.replaceAll('{' + k + '}', v), chosen);
   };
 }
 

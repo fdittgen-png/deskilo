@@ -95,6 +95,9 @@ The direction is the dependency: `a -> b` means files in `a` import `b`. A pair 
 - `sessions -> workspace`
 - `stock -> money`
 - `stock -> workspace`
+- `take_on -> profile`
+- `take_on -> stock`
+- `take_on -> workspace`
 - `task_recorder -> workspace`
 - `visits -> auth`
 - `workspace -> auth`

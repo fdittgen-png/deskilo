@@ -116,6 +116,7 @@
         "dataAccessLog": false,
         "dataExport": true,
         "dataReport": true,
+        "dataTakeOn": true,
         "decisionSurface": false,
         "deletionRequests": true,
         "demoMode": false,

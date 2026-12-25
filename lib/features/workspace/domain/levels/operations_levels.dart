@@ -29,6 +29,7 @@ const List<SetupLevel> operationsLevels = [
       WorkspaceFeature.dataReport,
       WorkspaceFeature.memberDataExport,
       WorkspaceFeature.privacyRecords, // #4534
+      WorkspaceFeature.dataTakeOn,
     },
   ),
   SetupLevel(

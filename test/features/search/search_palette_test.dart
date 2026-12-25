@@ -11,6 +11,7 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/app/shell/shell_drawer.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
+import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_page.dart';
 import 'package:deskilo/features/money/presentation/screens/suppliers_desk.dart';
@@ -309,6 +310,26 @@ void main() {
     await tester.tap(supplier);
     await tester.pumpAndSettle();
     expect(_at(app.router), '/money/suppliers/$id');
+  });
+
+  testWidgets('"Bring data from a file" is found and opens its page', (tester) async {
+    final app = await _pump(tester);
+    await _ctrlK(tester);
+    await _type(tester, 'bring data');
+    await tester.tap(_k('search-result-page:take-on'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(_at(app.router), Routes.takeOn);
+  });
+
+  testWidgets('"Bring data from a file" is not found by whoever may bring no kind', (tester) async {
+    final app = await _pump(tester);
+    await _ctrlK(tester);
+    app.c.read(_perms.notifier).set({WorkspacePermission.viewMyMoney});
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await _type(tester, 'bring data');
+    expect(_k('search-result-page:take-on'), findsNothing);
   });
 
   testWidgets('#3617 — the search finds every report the person may open, '

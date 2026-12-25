@@ -1,8 +1,9 @@
 name: deskilo_xlsx
 description: >-
   The minimal XLSX writer (#395, #2861) as a package (#3429): rows of values
-  in named tabs, a readable header, real dates and amounts. Pure Dart; the
-  application's exports and the country add-ons' registers share ONE copy.
+  in named tabs, a readable header, real dates and amounts, and the reader of
+  the first sheet of a workbook a person brings. Pure Dart; the application's
+  exports and the country add-ons' registers share ONE copy.
 version: 0.1.0
 publish_to: none
 
@@ -11,6 +12,8 @@ environment:
 
 dependencies:
   archive: ^4.0.9
+  # The reader goes through a sheet event by event.
+  xml: ^6.6.1
 
 dev_dependencies:
   lints: ^6.0.0

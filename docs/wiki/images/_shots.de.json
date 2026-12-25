@@ -1415,6 +1415,42 @@
    "shows": "the new scheduled expense form"
   },
   {
+   "id": "user-money-from-file",
+   "lang": "de",
+   "file": "user-money-from-file.de.b4b5360e5.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "phone",
+   "build": "4b5360e5",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "the page with its four cards: customers, suppliers, items and opening stock, each with its template and an example"
+  },
+  {
+   "id": "user-money-from-file-checked",
+   "lang": "de",
+   "file": "user-money-from-file-checked.de.b4b5360e5.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "phone",
+   "build": "4b5360e5",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "the checked example of customers: what can be added, and the refused lines with their reasons"
+  },
+  {
+   "id": "user-money-from-file-checked--wide",
+   "lang": "de",
+   "file": "user-money-from-file-checked--wide.de.b4b5360e5.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "desktop",
+   "build": "4b5360e5",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "the same checked example in a wide window: the lines as a table with the refused ones"
+  },
+  {
    "id": "user-money-invoices",
    "lang": "de",
    "file": "user-money-invoices.de.b8fa17aa9.jpg",

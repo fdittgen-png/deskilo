@@ -4,19 +4,20 @@
 //   ME_SHEET=1 flutter test test/ux/me_sheet_test.dart
 // It renders every screen of test/ux/me_screens.dart in every state at 390 px,
 // light and dark, with Roboto loaded (the font the app bundles) into
-// build/me_sheet/<screen>--<state>--<theme>.png and prints the folder. The
+// build/me_sheet/<screen>--<state>--<width>-<theme>.png and prints the folder.
+// ME_SHEET_ONLY=<start of an id>,... takes those screens, ME_SHEET_SIZES=390x844,1440x900 the windows,
+// ME_SHEET_THEMES=light,dark the themes, ME_SHEET_TEXT=1.3 the size of the text, ME_SHEET_OUT another folder. The
 // sheet is attached to a PR (before/after), never committed as a golden. Without
 // ME_SHEET the test does nothing, so the suite stays fast.
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:deskilo/core/time/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../features/me/me_app.dart';
+import 'me_reached_states.dart';
 import 'me_screens.dart';
 
 /// The Material icon font of the Flutter SDK running the test, found by
@@ -48,41 +49,40 @@ Future<void> _loadRoboto() async {
 }
 
 void main() {
-  final enabled = Platform.environment['ME_SHEET'] == '1';
+  final asked = Platform.environment;
+  final enabled = asked['ME_SHEET'] == '1';
+  final only = asked['ME_SHEET_ONLY']?.split(',');
+  final themes = asked['ME_SHEET_THEMES']?.split(',') ?? const ['light', 'dark'];
+  final text = double.parse(asked['ME_SHEET_TEXT'] ?? '1');
+  final sizes = [
+    for (final size in (asked['ME_SHEET_SIZES'] ?? '390x844').split(','))
+      Size(double.parse(size.split('x').first), double.parse(size.split('x').last)),
+  ];
   testWidgets('render the Me screens to build/me_sheet', (tester) async {
     await _loadRoboto();
-    final out = Directory('build/me_sheet')..createSync(recursive: true);
-    final boundary = GlobalKey();
-    for (final screen in meScreens) {
+    final out = Directory(asked['ME_SHEET_OUT'] ?? 'build/me_sheet')..createSync(recursive: true);
+    tester.platformDispatcher.textScaleFactorTestValue = text;
+    for (final screen in [...meScreens, ...meReachedScreens]) {
+      if (only != null && !only.any(screen.id.startsWith)) continue;
       for (final state in screen.states.entries) {
-        for (final dark in [false, true]) {
+        for (final (theme, size) in [for (final theme in themes) for (final size in sizes) (theme, size)]) {
           tester.platformDispatcher.platformBrightnessTestValue =
-              dark ? Brightness.dark : Brightness.light;
-          final scenario = state.value();
-          final router = await pumpMeApp(
-            tester,
-            workspace: scenario.workspace,
-            accountActivity: scenario.documents,
-            size: const Size(390, 844),
-            clock: FixedClock(meGuardNow),
-            extraOverrides: scenario.overrides,
-          );
-          await goTo(tester, router, screen.route);
-          final target = tester.firstRenderObject<RenderRepaintBoundary>(
-            find.byType(RepaintBoundary).first,
-          );
-          final image = await tester.runAsync(target.toImage);
+              theme == 'dark' ? Brightness.dark : Brightness.light;
+          await pumpMeScreen(tester, screen, state.value(), size: size);
+          // the window as it stands, with what lies over the page
+          final window = tester.binding.renderViews.first.debugLayer! as OffsetLayer;
+          final image = await tester.runAsync(() => window.toImage(Offset.zero & size));
           final bytes = await tester.runAsync(
             () => image!.toByteData(format: ui.ImageByteFormat.png),
           );
           final name =
-              '${screen.id}--${state.key.replaceAll(' ', '-')}--${dark ? 'dark' : 'light'}.png';
+              '${screen.id}--${state.key}--${size.width.toInt()}-$theme.png'.replaceAll(' ', '-');
           File('${out.path}/$name').writeAsBytesSync(bytes!.buffer.asUint8List());
         }
       }
     }
     tester.platformDispatcher.clearAllTestValues();
     debugPrint('me sheet: ${out.path}');
-    expect(boundary, isNotNull);
+    expect(out.listSync(), isNotEmpty);
   }, skip: !enabled);
 }

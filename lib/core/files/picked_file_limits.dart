@@ -34,7 +34,10 @@ enum PickedFileKind {
   assetValuation(
     'assets.valuation_import_max_bytes',
     SettingDefaults.assetsValuationImportMaxBytes,
-  );
+  ),
+
+  /// A file with customers, suppliers, items or opening stock from another system.
+  takeOn('take_on.max_bytes', SettingDefaults.takeOnMaxBytes);
 
   const PickedFileKind(this.settingKey, this.fallback);
 

@@ -38,7 +38,7 @@ class MeMenuEntry<T> {
 }
 
 /// [entries] that open where the [button] stands; the chosen value goes to [onSelected].
-class MeMenu<T> extends StatelessWidget {
+class MeMenu<T> extends StatefulWidget {
   const MeMenu({super.key, required this.entries, required this.onSelected, required this.button, this.note});
 
   /// The entries in order.
@@ -52,9 +52,29 @@ class MeMenu<T> extends StatelessWidget {
   final Widget? note;
 
   @override
+  State<MeMenu<T>> createState() => _MeMenuState<T>();
+}
+
+/// Holds whether the menu is open, and closes it with its page: a menu lies over the whole window, so it would stay over
+/// the page that the browser's way back brings.
+class _MeMenuState<T> extends State<MeMenu<T>> {
+  final MenuController _menu = MenuController();
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (TickerMode.valuesOf(context).enabled || !_menu.isOpen) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _menu.close();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final MeMenu(:entries, :note, :onSelected, :button) = widget;
     final first = entries.where((entry) => entry.enabled).firstOrNull;
     return MenuAnchor(
+      controller: _menu,
       // no wider than the window: a long name goes on in a second line
       crossAxisUnconstrained: false,
       menuChildren: [

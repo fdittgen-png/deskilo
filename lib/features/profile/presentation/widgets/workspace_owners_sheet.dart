@@ -14,6 +14,7 @@ import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/me_kit/me_face.dart';
 import '../../../../core/ui/me_kit/me_peek.dart';
 import '../../../../core/ui/me_kit/me_says.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../workspace/domain/workspace_overview.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 
@@ -70,6 +71,7 @@ class _OwnersSheetState extends ConsumerState<_OwnersSheet> {
           if (owners.isEmpty) return MeNothing(icon: Icons.person_off_outlined, text: l10n.profilesOwnersNone);
           return ListView(
             shrinkWrap: true,
+            padding: const EdgeInsets.only(bottom: MeSpace.s4),
             children: [
               for (final owner in owners)
                 ListTile(

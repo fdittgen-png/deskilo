@@ -626,6 +626,70 @@
     }
    ],
    "clip": false
+  },
+  {
+   "id": "user-money-from-file",
+   "persona": "owner",
+   "view": "phone",
+   "fresh": true,
+   "shows": "the page with its four cards: customers, suppliers, items and opening stock, each with its template and an example",
+   "steps": [
+    {
+     "hash": "#/settings/master-data/files"
+    }
+   ]
+  },
+  {
+   "id": "user-money-from-file-checked",
+   "persona": "owner",
+   "view": "phone",
+   "fresh": true,
+   "shows": "the checked example of customers: what can be added, and the refused lines with their reasons",
+   "steps": [
+    {
+     "hash": "#/settings/master-data/files"
+    },
+    {
+     "click": "@takeOnExampleTake",
+     "wait": 2500
+    },
+    {
+     "click": [
+      "Check 8 lines",
+      "8 Zeilen prüfen",
+      "Vérifier 8 lignes",
+      "Comprobar 8 líneas",
+      "Controlla 8 righe"
+     ],
+     "wait": 5000
+    }
+   ]
+  },
+  {
+   "id": "user-money-from-file-checked--wide",
+   "persona": "owner",
+   "view": "desktop",
+   "fresh": true,
+   "shows": "the same checked example in a wide window: the lines as a table with the refused ones",
+   "steps": [
+    {
+     "hash": "#/settings/master-data/files"
+    },
+    {
+     "click": "@takeOnExampleTake",
+     "wait": 2500
+    },
+    {
+     "click": [
+      "Check 8 lines",
+      "8 Zeilen prüfen",
+      "Vérifier 8 lignes",
+      "Comprobar 8 líneas",
+      "Controlla 8 righe"
+     ],
+     "wait": 5000
+    }
+   ]
   }
  ]
 }

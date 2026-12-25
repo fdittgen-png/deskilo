@@ -36,6 +36,8 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. La ap
 2. Pulse **¿Qué tipo de negocio es?** y elija un tipo. Si el negocio es varias cosas, marque otros tipos en **También es… (opcional)**.
 3. Lea las dos listas, **Se activa** y **Se desactiva**. Todas las líneas están marcadas: desmarque lo que no quiera. Lo que una línea necesita, o lo que cae con ella, se indica debajo. Una **Tienda** elige aquí también su tipo. Después pulse **Usar esto**.
 
+**¿Listas de otro programa?** La guía de configuración lo pregunta al final cuando usted puede importar algo. Desde ahí se llega a [Importar datos de un archivo](app:/settings/master-data/files): sus clientes, sus proveedores y sus mercancías vienen de tablas, y cada línea se comprueba antes de que se escriba nada ([cómo funciona](help:user.money.from-file)). Las facturas que sus clientes aún no han pagado no se importan. Cóbrelas en el sistema anterior hasta que estén pagadas; en DesKilo empieza con una lista de facturas vacía.
+
 **Conviene saber**
 
 - Nada cambia hasta **Usar esto**; entonces el tipo de negocio, el tipo de tienda y las funciones se guardan juntos. Elegir un tipo más tarde vuelve a proponer y nunca cambia nada en silencio.

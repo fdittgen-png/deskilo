@@ -419,6 +419,19 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
           ),
         ),
         RichAttributionWidget(
+          // the package names its two buttons in English, or not at all
+          openButton: (context, open) => IconButton(
+            key: const ValueKey('directory-map-credits'),
+            onPressed: open,
+            tooltip: context.l10n.directoryMapCredits,
+            icon: const Icon(Icons.info_outlined, color: Colors.black),
+          ),
+          closeButton: (context, close) => IconButton(
+            key: const ValueKey('directory-map-credits-close'),
+            onPressed: close,
+            tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+            icon: const Icon(Icons.cancel_outlined),
+          ),
           attributions: [
             TextSourceAttribution(
               key: const ValueKey('directory-map-text-source-attribution'),

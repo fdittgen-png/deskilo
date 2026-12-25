@@ -144,6 +144,10 @@ import 'package:deskilo/features/stock/domain/stock_receiving.dart';
 import 'package:deskilo/features/stock/domain/stock_reversals.dart';
 import 'package:deskilo/features/stock/domain/stock_tags.dart';
 import 'package:deskilo/features/stock/domain/workspace_units.dart';
+import 'package:deskilo/features/take_on/domain/take_on_batch.dart';
+import 'package:deskilo/features/take_on/domain/take_on_file.dart';
+import 'package:deskilo/features/take_on/domain/take_on_kind.dart';
+import 'package:deskilo/features/take_on/providers/take_on_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/member_badge.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -1283,6 +1287,25 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     (w) => w.bookings.any((r) => r.memberId == 'member-2'),
   ),
   WorkspaceFeature.dataExport: _action(_owner, 'the whole space as a workbook, written from the Demo\'s own rows', (_) => dataExportAction()),
+  WorkspaceFeature.dataTakeOn: _action(
+    _owner,
+    'the suppliers of the old system come from a file: every line is checked, then it is added',
+    (w) async {
+      final container = ProviderContainer(overrides: demoOverrides(w.f));
+      try {
+        final files = container.read(takeOnRepositoryProvider);
+        const file = TakeOnFile(kind: TakeOnKind.suppliers, name: 'suppliers.csv', sha256: 'a1', lines: [
+          TakeOnLine(4, {'key': '1001', 'name': 'Papeterie du Centre'}),
+        ]);
+        final brought = await files.stage(demoFirstSpaceId, file, requestId: 'demo-1');
+        await files.check(demoFirstSpaceId, brought.batchId);
+        final added = await files.apply(demoFirstSpaceId, brought.batchId);
+        return added.state == TakeOnState.applied && added.counts.accepted == 1;
+      } finally {
+        container.dispose();
+      }
+    },
+  ),
   WorkspaceFeature.dataReport: _state(_owner, 'the whole space as a printed report: every section holds the Demo\'s records', (_) => dataReportState()),
   // ── operations ───────────────────────────────────────────────────────
   WorkspaceFeature.workspaceStatus: _state(

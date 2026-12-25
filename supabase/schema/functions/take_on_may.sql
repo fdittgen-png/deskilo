@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.take_on_may(p_workspace uuid, p_kind text)
  SET search_path TO 'public'
 AS $function$
 begin
-  perform public.take_on_guard(p_workspace, p_kind);
+  perform public.take_on_right_guard(p_workspace, p_kind);
   return true;
 exception
   when sqlstate 'DKN01' or sqlstate 'DKG01' or sqlstate 'DKG11' or sqlstate 'DKU02' then return false;

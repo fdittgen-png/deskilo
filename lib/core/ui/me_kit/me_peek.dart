@@ -78,6 +78,8 @@ class MeSheet extends StatelessWidget {
     final theme = Theme.of(context), text = theme.textTheme;
     return SafeArea(
       top: false,
+      // it stands on the keyboard of a phone, so its act stays in sight while one types
+      minimum: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * MePeek.sheetHeightFactor),
         child: Column(

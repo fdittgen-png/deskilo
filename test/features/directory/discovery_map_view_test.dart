@@ -200,7 +200,7 @@ void main() {
 
   testWidgets('who the map is by can be read: the sign stands over the cards', (tester) async {
     await _show(tester, _found([_nord, _sud]));
-    final sign = find.byTooltip('Attributions');
+    final sign = find.byTooltip('Credits of the map');
     expect(tester.getRect(sign).bottom, lessThanOrEqualTo(tester.getRect(_cards).top));
     await tester.tap(sign);
     await _frames(tester);

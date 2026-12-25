@@ -8,6 +8,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:deskilo/core/text/windows1252.dart';
 import 'package:deskilo/features/money/domain/bank/bank_file.dart';
 import 'package:deskilo/features/money/domain/bank/bank_label_kinds.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
