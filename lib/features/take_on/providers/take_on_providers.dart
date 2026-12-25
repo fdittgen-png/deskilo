@@ -32,6 +32,7 @@ final takeOnKeepProvider = Provider<TakeOnKeep>((ref) => TakeOnKeep(ref.watch(ta
 
 /// The files of a business by its id, the newest first.
 final takeOnBatchesProvider = FutureProvider.autoDispose.family<List<TakeOnBatch>, String>(
+  name: 'takeOnBatchesProvider',
   (ref, workspaceId) => ref.watch(takeOnRepositoryProvider).batches(workspaceId),
   // the page says that the list could not be read and offers to read it again
   retry: (_, _) => null,

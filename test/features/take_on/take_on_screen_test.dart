@@ -96,7 +96,7 @@ Future<List<({String name, Uint8List bytes})>> _open(
         GoRoute(
           path: Routes.takeOn,
           builder: (_, state) =>
-              TakeOnScreen(inSight: TakeOnKind.values.asNameMap()[state.uri.queryParameters[Routes.takeOnKindQuery]]),
+              TakeOnScreen(inSight: TakeOnKind.values.asNameMap()[state.uri.queryParameters['kind']]),
         ),
         GoRoute(path: Routes.settingsMasterData, builder: (_, _) => const MasterDataPage()),
       ],
