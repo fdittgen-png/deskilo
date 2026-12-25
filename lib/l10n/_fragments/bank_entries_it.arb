@@ -2,5 +2,11 @@
   "@@locale": "it",
   "bankLineBookedAs": "Registrato come {what}",
   "bankEntryIncome": "Interessi o altro ricavo",
-  "bankLineToClarify": "Da chiarire: {note}"
+  "bankLineToClarify": "Da chiarire: {note}",
+  "bankNotInvoice": "Non è una fattura",
+  "bankEndsCost": "Commissione bancaria o altro costo",
+  "bankEndsBook": "Registrare {amount} come {what}",
+  "bankEndsIncomeVat": "Un ricavo con IVA richiede una fattura.",
+  "bankEndsOther": "Oppure è qualcos’altro",
+  "bankEndsSecondPerson": "Un costo di questo importo deve essere approvato da una seconda persona. Nulla è stato registrato. Lo registri come fattura: una fattura può attendere la sua approvazione."
 }

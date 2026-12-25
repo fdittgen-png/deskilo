@@ -15,43 +15,31 @@ import '../../../../core/ui/kit/radio_row.dart';
 import '../../domain/bank/bank_split_plan.dart';
 import '../../domain/bank/bank_split_proposal.dart';
 
-/// What money in becomes when it settles no invoice: a customer's payment with no invoice yet, a provider's payout
-/// arrived, or set aside; [takeBack] undoes the payment it already is.
-enum BankOtherEnd { payment, payout, setAside, takeBack }
+/// What the review of money in leaves for: the ends that are no invoice, or the undo of the payment it already is.
+enum BankOtherEnd { notInvoice, takeBack }
 
 /// What becomes of more money than the one invoice owes.
 enum BankRest { credit, creditNote, forced }
 
-/// The ends of money in that settle no invoice; [payout] is offered where a provider's payout may have arrived.
-class BankOtherEnds extends StatelessWidget {
-  const BankOtherEnds({required this.payout, required this.onChosen, super.key});
+/// The way from the review of a movement to the ends that are no invoice.
+class BankNotInvoiceWay extends StatelessWidget {
+  const BankNotInvoiceWay({required this.onChosen, super.key});
 
-  final bool payout;
-
-  /// Leaves the review with the chosen end; null while a decision is sent.
-  final ValueChanged<BankOtherEnd>? onChosen;
+  /// Null while a decision is sent.
+  final VoidCallback? onChosen;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final choose = onChosen;
-    Widget end(String key, String label, BankOtherEnd other) => OutlinedButton(
-      key: ValueKey(key),
-      onPressed: choose == null ? null : () => choose(other),
-      child: Text(label),
-    );
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.md),
-      child: Wrap(
-        spacing: AppSpacing.sm,
-        children: [
-          end('bank-match-as-payment', l10n.bankMatchAsPayment, BankOtherEnd.payment),
-          if (payout) end('bank-match-as-payout', l10n.bankMatchAsPayout, BankOtherEnd.payout),
-          end('bank-match-set-aside', l10n.bankSetAsideAction, BankOtherEnd.setAside),
-        ],
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: AppSpacing.md),
+    child: Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: OutlinedButton(
+        key: const ValueKey('bank-not-invoice'),
+        onPressed: onChosen,
+        child: Text(context.l10n.bankNotInvoice),
       ),
-    );
-  }
+    ),
+  );
 }
 
 /// The customers of [groups], each with the numbers of its open invoices.

@@ -21,5 +21,37 @@
         "type": "String"
       }
     }
+  },
+  "bankNotInvoice": "Not an invoice",
+  "@bankNotInvoice": {
+    "description": "Under a bank movement: opens what else it can be, such as a cost of the bank, interest, a payment without an invoice, or set aside. Also the title of that page."
+  },
+  "bankEndsCost": "Bank charge or other cost",
+  "@bankEndsCost": {
+    "description": "What money out of the bank account was that no bill stands for."
+  },
+  "bankEndsBook": "Book {amount} as {what}",
+  "@bankEndsBook": {
+    "description": "The button that books what is left of a bank movement; {amount} arrives formatted, {what} is the name of its category, or that it is an income.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankEndsIncomeVat": "An income with VAT needs an invoice.",
+  "@bankEndsIncomeVat": {
+    "description": "Beside interest booked from the bank: this way takes no VAT."
+  },
+  "bankEndsOther": "Or it is something else",
+  "@bankEndsOther": {
+    "description": "Heading over the other things a bank movement can be."
+  },
+  "bankEndsSecondPerson": "A second person must approve a cost of this amount. Nothing was booked. Record it as a bill: a bill can wait for its approval.",
+  "@bankEndsSecondPerson": {
+    "description": "Why a cost was not booked from the bank movement, and what to do instead."
   }
 }

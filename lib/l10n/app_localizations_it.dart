@@ -3790,6 +3790,24 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankDetachTitle => 'Staccare dal pagamento dichiarato?';
 
   @override
+  String bankEndsBook(String amount, String what) {
+    return 'Registrare $amount come $what';
+  }
+
+  @override
+  String get bankEndsCost => 'Commissione bancaria o altro costo';
+
+  @override
+  String get bankEndsIncomeVat => 'Un ricavo con IVA richiede una fattura.';
+
+  @override
+  String get bankEndsOther => 'Oppure è qualcos’altro';
+
+  @override
+  String get bankEndsSecondPerson =>
+      'Un costo di questo importo deve essere approvato da una seconda persona. Nulla è stato registrato. Lo registri come fattura: una fattura può attendere la sua approvazione.';
+
+  @override
   String get bankEntryIncome => 'Interessi o altro ricavo';
 
   @override
@@ -4089,6 +4107,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String bankMatchTitle(String amount) {
     return 'Abbinare $amount';
   }
+
+  @override
+  String get bankNotInvoice => 'Non è una fattura';
 
   @override
   String get bankNoticeMap => 'Assegnare i suoi movimenti';

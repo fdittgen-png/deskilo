@@ -229,6 +229,9 @@ void main() {
     testWidgets('money in is the suggested payout\'s arrival, then is reopened', (tester) async {
       await pump(tester);
       await tapLine(tester, 1);
+      await tester.tap(find.byKey(const ValueKey('bank-not-invoice')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
       await tester.tap(find.byKey(const ValueKey('bank-match-as-payout')));
       await tester.pumpAndSettle();
       expect(find.textContaining('nothing is recorded here'), findsOneWidget);
@@ -252,7 +255,10 @@ void main() {
     testWidgets('money out is set aside as private; "other" asks for a note', (tester) async {
       await pump(tester);
       await tapLine(tester, 3);
-      await tester.tap(find.byKey(const ValueKey('bank-out-set-aside')));
+      await tester.tap(find.byKey(const ValueKey('bank-not-invoice')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.byKey(const ValueKey('bank-match-set-aside')));
       await tester.pumpAndSettle();
       expect(find.textContaining('Nothing is recorded: no expense'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('bank-set-aside-kind')));
@@ -276,7 +282,10 @@ void main() {
     testWidgets('a movement put to clarify stays in the list with its note', (tester) async {
       await pump(tester);
       await tapLine(tester, 3);
-      await tester.tap(find.byKey(const ValueKey('bank-out-set-aside')));
+      await tester.tap(find.byKey(const ValueKey('bank-not-invoice')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.byKey(const ValueKey('bank-match-set-aside')));
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
       await tester.enterText(find.byKey(const ValueKey('bank-set-aside-note')), 'whose card?');
@@ -307,6 +316,9 @@ void main() {
       await pump(tester);
       await bank.linkPayout((await lineAt(2)).id, payoutId: 'p1', requestId: 'elsewhere');
       await tapLine(tester, 1);
+      await tester.tap(find.byKey(const ValueKey('bank-not-invoice')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
       await tester.tap(find.byKey(const ValueKey('bank-match-as-payout')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('bank-payout-confirm')));

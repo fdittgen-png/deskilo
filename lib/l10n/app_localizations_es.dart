@@ -3786,6 +3786,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankDetachTitle => '¿Separar del pago declarado?';
 
   @override
+  String bankEndsBook(String amount, String what) {
+    return 'Contabilizar $amount como $what';
+  }
+
+  @override
+  String get bankEndsCost => 'Comisión bancaria u otro gasto';
+
+  @override
+  String get bankEndsIncomeVat => 'Un ingreso con IVA necesita una factura.';
+
+  @override
+  String get bankEndsOther => 'O es otra cosa';
+
+  @override
+  String get bankEndsSecondPerson =>
+      'Un gasto de este importe debe aprobarlo una segunda persona. No se ha contabilizado nada. Regístrelo como factura: una factura puede esperar su aprobación.';
+
+  @override
   String get bankEntryIncome => 'Intereses u otro ingreso';
 
   @override
@@ -4084,6 +4102,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String bankMatchTitle(String amount) {
     return 'Conciliar $amount';
   }
+
+  @override
+  String get bankNotInvoice => 'No es una factura';
 
   @override
   String get bankNoticeMap => 'Asignar sus movimientos';

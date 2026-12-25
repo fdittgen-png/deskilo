@@ -3801,6 +3801,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankDetachTitle => 'Détacher du paiement déclaré ?';
 
   @override
+  String bankEndsBook(String amount, String what) {
+    return 'Comptabiliser $amount en $what';
+  }
+
+  @override
+  String get bankEndsCost => 'Frais bancaires ou autre charge';
+
+  @override
+  String get bankEndsIncomeVat => 'Un produit avec TVA demande une facture.';
+
+  @override
+  String get bankEndsOther => 'Ou il s’agit d’autre chose';
+
+  @override
+  String get bankEndsSecondPerson =>
+      'Une charge de ce montant doit être approuvée par une deuxième personne. Rien n’a été comptabilisé. Saisissez-la comme facture : une facture peut attendre son approbation.';
+
+  @override
   String get bankEntryIncome => 'Intérêts ou autre produit';
 
   @override
@@ -4099,6 +4117,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String bankMatchTitle(String amount) {
     return 'Rapprocher $amount';
   }
+
+  @override
+  String get bankNotInvoice => 'Pas une facture';
 
   @override
   String get bankNoticeMap => 'Affecter ses mouvements';

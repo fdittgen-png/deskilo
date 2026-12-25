@@ -5616,6 +5616,36 @@ abstract class AppLocalizations {
   /// **'Detach from the declared payment?'**
   String get bankDetachTitle;
 
+  /// The button that books what is left of a bank movement; {amount} arrives formatted, {what} is the name of its category, or that it is an income.
+  ///
+  /// In en, this message translates to:
+  /// **'Book {amount} as {what}'**
+  String bankEndsBook(String amount, String what);
+
+  /// What money out of the bank account was that no bill stands for.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank charge or other cost'**
+  String get bankEndsCost;
+
+  /// Beside interest booked from the bank: this way takes no VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'An income with VAT needs an invoice.'**
+  String get bankEndsIncomeVat;
+
+  /// Heading over the other things a bank movement can be.
+  ///
+  /// In en, this message translates to:
+  /// **'Or it is something else'**
+  String get bankEndsOther;
+
+  /// Why a cost was not booked from the bank movement, and what to do instead.
+  ///
+  /// In en, this message translates to:
+  /// **'A second person must approve a cost of this amount. Nothing was booked. Record it as a bill: a bill can wait for its approval.'**
+  String get bankEndsSecondPerson;
+
   /// What money received on the bank account is that no customer owed: interest, for example.
   ///
   /// In en, this message translates to:
@@ -6035,6 +6065,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Match {amount}'**
   String bankMatchTitle(String amount);
+
+  /// Under a bank movement: opens what else it can be, such as a cost of the bank, interest, a payment without an invoice, or set aside. Also the title of that page.
+  ///
+  /// In en, this message translates to:
+  /// **'Not an invoice'**
+  String get bankNotInvoice;
 
   /// #5136 Button under the confirmation of an import: opens the movements of the statement just imported, to map them.
   ///

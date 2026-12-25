@@ -3748,6 +3748,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankDetachTitle => 'Detach from the declared payment?';
 
   @override
+  String bankEndsBook(String amount, String what) {
+    return 'Book $amount as $what';
+  }
+
+  @override
+  String get bankEndsCost => 'Bank charge or other cost';
+
+  @override
+  String get bankEndsIncomeVat => 'An income with VAT needs an invoice.';
+
+  @override
+  String get bankEndsOther => 'Or it is something else';
+
+  @override
+  String get bankEndsSecondPerson =>
+      'A second person must approve a cost of this amount. Nothing was booked. Record it as a bill: a bill can wait for its approval.';
+
+  @override
   String get bankEntryIncome => 'Interest or other income';
 
   @override
@@ -4045,6 +4063,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String bankMatchTitle(String amount) {
     return 'Match $amount';
   }
+
+  @override
+  String get bankNotInvoice => 'Not an invoice';
 
   @override
   String get bankNoticeMap => 'Map its movements';

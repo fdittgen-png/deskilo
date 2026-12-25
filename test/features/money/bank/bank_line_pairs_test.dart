@@ -222,7 +222,7 @@ void main() {
       await tapDebit(tester);
       await tester.tap(find.byKey(const ValueKey('bank-pair-else')));
       await _settle(tester);
-      expect(find.byKey(const ValueKey('bank-out-set-aside')), findsOneWidget);
+      expect(find.byKey(const ValueKey('bank-not-invoice')), findsOneWidget);
     });
 
     testWidgets('a pair the other side of which was taken meanwhile is refused, and the line stays open', (tester) async {

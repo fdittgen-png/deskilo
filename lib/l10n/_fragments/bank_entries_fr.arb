@@ -2,5 +2,11 @@
   "@@locale": "fr",
   "bankLineBookedAs": "Comptabilisé en {what}",
   "bankEntryIncome": "Intérêts ou autre produit",
-  "bankLineToClarify": "À éclaircir : {note}"
+  "bankLineToClarify": "À éclaircir : {note}",
+  "bankNotInvoice": "Pas une facture",
+  "bankEndsCost": "Frais bancaires ou autre charge",
+  "bankEndsBook": "Comptabiliser {amount} en {what}",
+  "bankEndsIncomeVat": "Un produit avec TVA demande une facture.",
+  "bankEndsOther": "Ou il s’agit d’autre chose",
+  "bankEndsSecondPerson": "Une charge de ce montant doit être approuvée par une deuxième personne. Rien n’a été comptabilisé. Saisissez-la comme facture : une facture peut attendre son approbation."
 }

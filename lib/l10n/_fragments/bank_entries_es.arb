@@ -2,5 +2,11 @@
   "@@locale": "es",
   "bankLineBookedAs": "Contabilizado como {what}",
   "bankEntryIncome": "Intereses u otro ingreso",
-  "bankLineToClarify": "Por aclarar: {note}"
+  "bankLineToClarify": "Por aclarar: {note}",
+  "bankNotInvoice": "No es una factura",
+  "bankEndsCost": "Comisión bancaria u otro gasto",
+  "bankEndsBook": "Contabilizar {amount} como {what}",
+  "bankEndsIncomeVat": "Un ingreso con IVA necesita una factura.",
+  "bankEndsOther": "O es otra cosa",
+  "bankEndsSecondPerson": "Un gasto de este importe debe aprobarlo una segunda persona. No se ha contabilizado nada. Regístrelo como factura: una factura puede esperar su aprobación."
 }

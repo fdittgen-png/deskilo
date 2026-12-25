@@ -2,5 +2,11 @@
   "@@locale": "de",
   "bankLineBookedAs": "Gebucht als {what}",
   "bankEntryIncome": "Zinsen oder anderer Ertrag",
-  "bankLineToClarify": "Zu klären: {note}"
+  "bankLineToClarify": "Zu klären: {note}",
+  "bankNotInvoice": "Keine Rechnung",
+  "bankEndsCost": "Bankgebühr oder andere Kosten",
+  "bankEndsBook": "{amount} buchen als {what}",
+  "bankEndsIncomeVat": "Ein Ertrag mit Mehrwertsteuer braucht eine Rechnung.",
+  "bankEndsOther": "Oder es ist etwas anderes",
+  "bankEndsSecondPerson": "Kosten in dieser Höhe muss eine zweite Person genehmigen. Es wurde nichts gebucht. Erfassen Sie sie als Rechnung: Eine Rechnung kann auf ihre Genehmigung warten."
 }

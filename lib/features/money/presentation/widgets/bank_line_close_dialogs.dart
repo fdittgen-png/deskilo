@@ -106,26 +106,30 @@ class _BankPayoutDialogState extends ConsumerState<_BankPayoutDialog> {
 /// #5136 L8 -- what a movement set aside is, and its note.
 typedef BankSetAsideChoice = ({BankSetAsideKind kind, String note});
 
-/// #5136 L8 -- asks what a movement set aside is; null when the person keeps it.
-Future<BankSetAsideChoice?> showBankSetAsideDialog(BuildContext context) =>
-    showAppDialog<BankSetAsideChoice>(context: context, builder: (_) => const _BankSetAsideDialog());
+/// Asks what a movement set aside is; null when the person keeps it. [note]: what was typed about it so far, which the
+/// dialog goes on writing in.
+Future<BankSetAsideChoice?> showBankSetAsideDialog(BuildContext context, {TextEditingController? note}) =>
+    showAppDialog<BankSetAsideChoice>(context: context, builder: (_) => _BankSetAsideDialog(note: note));
 
 class _BankSetAsideDialog extends StatefulWidget {
-  const _BankSetAsideDialog();
+  const _BankSetAsideDialog({this.note});
+
+  /// The note of the page the dialog opens over; null for one of its own.
+  final TextEditingController? note;
 
   @override
   State<_BankSetAsideDialog> createState() => _BankSetAsideDialogState();
 }
 
 class _BankSetAsideDialogState extends State<_BankSetAsideDialog> {
-  final _note = TextEditingController();
+  late final _note = widget.note ?? TextEditingController();
   // It keeps the movement in the list of what is to do: whoever confirms without a look loses nothing.
   BankSetAsideKind _kind = BankSetAsideKind.toClarify;
   String? _error;
 
   @override
   void dispose() {
-    _note.dispose();
+    if (widget.note == null) _note.dispose();
     super.dispose();
   }
 

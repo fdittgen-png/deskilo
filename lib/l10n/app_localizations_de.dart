@@ -3798,6 +3798,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankDetachTitle => 'Von der gemeldeten Zahlung lösen?';
 
   @override
+  String bankEndsBook(String amount, String what) {
+    return '$amount buchen als $what';
+  }
+
+  @override
+  String get bankEndsCost => 'Bankgebühr oder andere Kosten';
+
+  @override
+  String get bankEndsIncomeVat =>
+      'Ein Ertrag mit Mehrwertsteuer braucht eine Rechnung.';
+
+  @override
+  String get bankEndsOther => 'Oder es ist etwas anderes';
+
+  @override
+  String get bankEndsSecondPerson =>
+      'Kosten in dieser Höhe muss eine zweite Person genehmigen. Es wurde nichts gebucht. Erfassen Sie sie als Rechnung: Eine Rechnung kann auf ihre Genehmigung warten.';
+
+  @override
   String get bankEntryIncome => 'Zinsen oder anderer Ertrag';
 
   @override
@@ -4096,6 +4115,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String bankMatchTitle(String amount) {
     return '$amount zuordnen';
   }
+
+  @override
+  String get bankNotInvoice => 'Keine Rechnung';
 
   @override
   String get bankNoticeMap => 'Bewegungen zuordnen';

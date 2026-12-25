@@ -272,6 +272,7 @@ void main() {
       );
       bank.memberName = (id) => id == 'c-1' ? 'Studio Lumière' : '';
       await tapLine(tester, 1);
+      await press(tester, find.byKey(const ValueKey('bank-not-invoice')));
       await press(tester, find.byKey(const ValueKey('bank-match-as-payment')));
       await tester.enterText(find.byKey(const ValueKey('bank-payer-search')), 'studio lum');
       await tester.pump();
@@ -288,6 +289,9 @@ void main() {
     testWidgets('money in becomes the customer\'s payment, then is taken back', (tester) async {
       await pump(tester);
       await tapLine(tester, 1);
+      await tester.tap(find.byKey(const ValueKey('bank-not-invoice')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
       await tester.tap(find.byKey(const ValueKey('bank-match-as-payment')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('bank-payer-confirm')));

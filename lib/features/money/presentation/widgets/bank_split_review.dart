@@ -330,11 +330,10 @@ class _BankSplitReviewState extends State<_BankSplitReview> with BankReviewSendi
   /// The ends that settle no invoice, where the page offers them.
   List<Widget> _otherEnds() => [
     if (widget.offerOthers)
-      BankOtherEnds(
-        payout: _line.payoutCandidates.isNotEmpty,
+      BankNotInvoiceWay(
         onChosen: sending != BankSending.no
             ? null
-            : (other) => Navigator.of(context).pop<BankReviewNext>((other: other, declared: null)),
+            : () => Navigator.of(context).pop<BankReviewNext>((other: BankOtherEnd.notInvoice, declared: null)),
       ),
   ];
 

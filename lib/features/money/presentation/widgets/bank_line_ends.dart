@@ -1,0 +1,314 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// "Not an invoice": every other end of a bank movement on one page. What is
+// left of it is booked here with one button, as a cost for money out and as
+// an income for money in; below stand the ends that ask something else. The
+// note is typed once and goes along to whichever end is chosen.
+import 'dart:async';
+
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/ids/request_id.dart';
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_kit.dart';
+import '../../application/bank_import_commands.dart';
+import '../../domain/bank/bank_records.dart';
+import '../../domain/expense_category.dart';
+import '../../providers/expense_category_providers.dart';
+import '../../providers/money_providers.dart' show vatRatesInForceProvider;
+import '../expense_category_names.dart';
+import 'bank_invoice_list.dart' show BankMovementFacts;
+import 'bank_line_close_dialogs.dart';
+import 'bank_review_sending.dart';
+
+/// Where a movement goes on from its ends: a customer's payment, a provider's payout, a supplier's bill, the invoices
+/// of the business, or set aside.
+enum BankEnd { payment, payout, recordBill, invoices, setAside }
+
+/// The [end] chosen; for a movement set aside also what it is.
+typedef BankEndChoice = ({BankEnd end, BankSetAsideChoice? aside});
+
+/// Opens the ends of [line] that are no invoice, as a task. [canRecordBill]: the person may record a supplier's bill.
+/// Null when the person left, or when what is left of the movement was booked here.
+Future<BankEndChoice?> showBankLineEnds(
+  BuildContext context, {
+  required StoredBankLine line,
+  required BankImportCommands commands,
+  required BankReviewPage page,
+  required String workspaceId,
+  bool canRecordBill = false,
+}) => showTask<BankEndChoice>(
+  context,
+  size: TaskSize.standard,
+  builder: (_) => _BankLineEnds(
+    line: line,
+    commands: commands,
+    page: page,
+    workspaceId: workspaceId,
+    canRecordBill: canRecordBill,
+  ),
+);
+
+/// The page of [showBankLineEnds].
+class _BankLineEnds extends ConsumerStatefulWidget {
+  const _BankLineEnds({
+    required this.line,
+    required this.commands,
+    required this.page,
+    required this.workspaceId,
+    required this.canRecordBill,
+  });
+
+  final StoredBankLine line;
+  final BankImportCommands commands;
+  final BankReviewPage page;
+  final String workspaceId;
+  final bool canRecordBill;
+
+  @override
+  ConsumerState<_BankLineEnds> createState() => _BankLineEndsState();
+}
+
+class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSending<_BankLineEnds> {
+  final _note = TextEditingController();
+
+  /// One request id per content: the same entry sent again is booked once.
+  final _requestIds = <String, String>{};
+
+  /// The category the person chose; before that the one of the bank's charges stands.
+  String? _categoryId;
+
+  /// The rate the cost is booked with; none is what stands first.
+  String? _rateId;
+
+  /// The server said that a second person must approve this cost.
+  bool _needsSecond = false;
+
+  StoredBankLine get _line => widget.line;
+  bool get _isCost => !_line.isMoneyIn;
+
+  /// Nothing took any of the movement yet: only then may it become something else as a whole.
+  bool get _isWhole => _line.payments.isEmpty && _line.allocations.isEmpty && _line.booked.entries.isEmpty;
+
+  /// The categories a cost may be filed under; none until they are read.
+  List<ExpenseCategory> get _categories =>
+      activeExpenseCategories(ref.watch(expenseCategoriesProvider(widget.workspaceId)).value ?? const []); // empty-ok: a failed read is said above the button
+
+  /// The category of the entry: the chosen one, else the bank's charges while the business uses that one.
+  ExpenseCategory? get _category => _categories
+      .where((c) => _categoryId == null ? c.code == BuiltInExpenseCategory.bankCharges : c.id == _categoryId)
+      .firstOrNull;
+
+  /// What is left of the movement, always more than nothing.
+  int get _leftCents => _isCost ? _line.leftCents : (_isWhole ? _line.amountCents : _line.leftOnLineCents);
+
+  @override
+  BankReviewPage get page => widget.page;
+
+  @override
+  void dispose() {
+    _note.dispose();
+    super.dispose();
+  }
+
+  /// What the entry is called: its category, or interest and other income.
+  String get _name {
+    final l10n = context.l10n;
+    if (!_isCost) return l10n.bankEntryIncome;
+    final category = _category;
+    return category == null ? l10n.bankEndsCost : expenseCategoryName(l10n, category);
+  }
+
+  @override
+  Future<BankLineStatus?> book() async {
+    final (category, note) = (_isCost ? _category?.id : null, _note.text.trim());
+    try {
+      return await widget.commands.book(
+        _line,
+        categoryId: category,
+        vatRateId: _isCost ? _rateId : null,
+        note: note,
+        requestId: _requestIds.putIfAbsent('$category $_rateId $note', newRequestId),
+      );
+    } on Object catch (e, st) {
+      _needsSecond = bankNeedsSecondPerson(e);
+      Error.throwWithStackTrace(e, st);
+    }
+  }
+
+  @override
+  Future<BankLineStatus?> bookedStatus() async {
+    final work = await widget.page.readAgain();
+    final now = work.items.where((i) => i.line.id == _line.id).firstOrNull?.line;
+    final before = {for (final e in _line.booked.entries) e.id};
+    return now != null && now.booked.entries.any((e) => !before.contains(e.id)) ? now.status : null;
+  }
+
+  @override
+  String bookedText({required bool waits}) => context.l10n.bankLineBookedAs(_name);
+
+  /// Leaves for [end].
+  void _leave(BankEnd end, {BankSetAsideChoice? aside}) =>
+      Navigator.of(context).pop<BankEndChoice>((end: end, aside: aside));
+
+  /// Asks what the movement set aside is, over this page: whoever cancels is back here with the note as it reads now.
+  Future<void> _setAside() async {
+    final aside = await showBankSetAsideDialog(context, note: _note);
+    if (aside != null && mounted) _leave(BankEnd.setAside, aside: aside);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final idle = sending == BankSending.no;
+    return TaskChoice(
+      title: l10n.bankNotInvoice,
+      content: Column(
+        key: const ValueKey('bank-ends'),
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          BankMovementFacts(line: _line),
+          const FormGap(),
+          Text(_isCost ? l10n.bankEndsCost : l10n.bankEntryIncome, style: Theme.of(context).textTheme.titleSmall),
+          const FormGap.small(),
+          ..._isCost ? _costFields(enabled: idle) : _incomeWords(enabled: idle),
+          const FormGap.small(),
+          AppTextField(
+            key: const ValueKey('bank-ends-note'),
+            controller: _note,
+            label: l10n.bankSetAsideNoteLabel,
+            maxLines: 2,
+            maxLength: bankSetAsideNoteWidth,
+            enabled: idle,
+          ),
+          if (_needsSecond)
+            Semantics(
+              liveRegion: true,
+              child: Text(l10n.bankEndsSecondPerson, key: const ValueKey('bank-ends-second-person')),
+            )
+          else
+            ...sendingNotes(),
+          ..._otherEnds(enabled: idle),
+        ],
+      ),
+      actions: [
+        TextButton(
+          key: const ValueKey('bank-ends-cancel'),
+          onPressed: () => Navigator.of(context).maybePop(),
+          child: Text(l10n.commonCancel),
+        ),
+        ?_mainButton(),
+      ],
+    );
+  }
+
+  /// The category and the rate of a cost; changing either asks the server anew.
+  List<Widget> _costFields({required bool enabled}) {
+    final l10n = context.l10n;
+    final categories = ref.watch(expenseCategoriesProvider(widget.workspaceId));
+    final rates = ref.watch(vatRatesInForceProvider).value ?? const <VatRate>[]; // empty-ok: without rates a cost is booked without VAT
+    if (categories.hasError && !categories.hasValue) {
+      return [
+        ReadFailureBanner(
+          key: const ValueKey('bank-ends-categories-failed'),
+          error: categories.error!,
+          onRetry: () => ref.invalidate(expenseCategoriesProvider(widget.workspaceId)),
+        ),
+      ];
+    }
+    return [
+      AppDropdownField<String>(
+        key: const ValueKey('bank-ends-category'),
+        label: l10n.moneyExpenseCategoryLabel,
+        value: _category?.id,
+        items: [for (final c in _categories) (c.id, expenseCategoryName(l10n, c))],
+        onChanged: enabled ? (id) => _change(() => _categoryId = id) : null,
+      ),
+      if (rates.isNotEmpty) ...[
+        const FormGap.small(),
+        AppDropdownField<String>(
+          key: const ValueKey('bank-ends-vat'),
+          label: l10n.settingGroupVat,
+          value: _rateId ?? '',
+          items: [
+            ('', l10n.expenseVatNone),
+            for (final r in rates) (r.id, '${r.label} · ${appFormatOf(context).ratePercent(r.percent)}'),
+          ],
+          onChanged: enabled ? (id) => _change(() => _rateId = id == null || id.isEmpty ? null : id) : null,
+        ),
+      ],
+    ];
+  }
+
+  /// Takes a changed choice; what the server said about the one before is no longer true.
+  void _change(VoidCallback change) => setState(() {
+    change();
+    _needsSecond = false;
+    problem = null;
+  });
+
+  /// That an income with VAT is an invoice, and the way there.
+  List<Widget> _incomeWords({required bool enabled}) => [
+    Text(context.l10n.bankEndsIncomeVat),
+    Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: TextButton(
+        key: const ValueKey('bank-ends-invoices'),
+        onPressed: enabled ? () => _leave(BankEnd.invoices) : null,
+        child: Text(context.l10n.bankRecordedOpenInvoices),
+      ),
+    ),
+  ];
+
+  /// The ends that ask something else, each where it applies; a movement partly used has none.
+  List<Widget> _otherEnds({required bool enabled}) {
+    if (!_isWhole) return const [];
+    final l10n = context.l10n;
+    Widget end(String key, String label, VoidCallback act) => OutlinedButton(
+      key: ValueKey(key),
+      onPressed: enabled ? act : null,
+      child: Text(label, textAlign: TextAlign.center),
+    );
+    return [
+      const FormGap(),
+      Text(l10n.bankEndsOther, style: Theme.of(context).textTheme.titleSmall),
+      Wrap(
+        spacing: AppSpacing.sm,
+        children: [
+          if (_line.isMoneyIn) end('bank-match-as-payment', l10n.bankMatchAsPayment, () => _leave(BankEnd.payment)),
+          if (_line.isMoneyIn && _line.payoutCandidates.isNotEmpty)
+            end('bank-match-as-payout', l10n.bankMatchAsPayout, () => _leave(BankEnd.payout)),
+          end('bank-match-set-aside', l10n.bankSetAsideAction, () => unawaited(_setAside())),
+        ],
+      ),
+    ];
+  }
+
+  /// Books what is left, by its amount and name. Once a second person is needed: the bill, which can wait for one, or
+  /// nothing for whoever may not record bills.
+  Widget? _mainButton() {
+    final l10n = context.l10n;
+    if (_needsSecond) {
+      if (!widget.canRecordBill) return null;
+      return FilledButton(
+        key: const ValueKey('bank-ends-record-bill'),
+        onPressed: () => _leave(BankEnd.recordBill),
+        child: Text(l10n.bankOutRecordBill),
+      );
+    }
+    final amount = appFormatOf(context).moneyIn(_line.currency).formatMinor(_leftCents);
+    return sendingButton(
+      key: 'bank-ends-book',
+      label: l10n.bankEndsBook(amount, _name),
+      act: _isCost && _category == null ? null : () => unawaited(send()),
+    );
+  }
+}
