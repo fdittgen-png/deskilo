@@ -179,7 +179,7 @@ Vous voulez une invitation qui ressemble à votre espace, dans la langue de la p
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings) et allez à **Communauté et invitations**.
+1. Ouvrez [Espace](app:/workspace-settings?section=community) et allez à **Communauté et invitations**.
 2. Sous **Langue du message**, choisissez la langue pour laquelle vous écrivez. La ligne s’ouvre sur la langue de votre espace.
 3. Rédigez le texte. Touchez une balise pour l’insérer à l’endroit du curseur. La limite est de 2 000 caractères.
 4. Recommencez pour chaque langue que vos membres utilisent, puis touchez **Enregistrer**.
@@ -253,7 +253,7 @@ Chaque domaine démarre sur **Hérite de la règle par défaut** : une validatio
 | **Le propriétaire doit toujours valider** | Un des oui doit venir d’un propriétaire. | |
 | **Le propriétaire peut valider le sien** | La demande du propriétaire lui-même n’attend pas quelqu’un d’autre. Un administrateur n’obtient jamais cela. | **Validations enchaînées** |
 | **L'une après l'autre** | La seconde est demandée quand la première a dit oui. | **Validations enchaînées** |
-| **Seulement au-delà de ce montant** | En dessous, l’acte s’applique aussitôt. Domaines d’argent uniquement. | **Validations enchaînées** |
+| **Seulement au-delà de ce montant** | En dessous, l’acte s’applique aussitôt. Le montant est dans la devise de l’espace. Domaines d’argent uniquement. | **Validations enchaînées** |
 | **Les admins suppriment sans validation** / **Les propriétaires suppriment sans validation** | Leur propre **Suppression de réservation** se règle d’elle-même et reste marquée comme validée automatiquement. Désactivé par défaut. | |
 
 <p><img src="images/setup-people-validation-sheet.fr.jpg" width="280"></p>
@@ -323,7 +323,7 @@ Vous voulez être sûr que chaque demande pour laquelle vous créez une règle p
 
 1. Ouvrez [Règles de validation](app:/validation) et lisez chaque carte personnalisée : « Tous les admins — n’importe lesquels 2 » veut dire deux personnes.
 2. Ouvrez [Membres et forfaits](app:/members). Comptez les propriétaires et administrateurs actifs. Les personnes en pause ou sorties ne comptent pas.
-3. Ouvrez **Mise en place de cet espace** dans [Espace](app:/workspace-settings). Le domaine **Rôles et validation des demandes** dit « Une règle demande plus de validateurs que cet espace n’en compte » quand il en compte trop peu. Le domaine devient alors obligatoire, quel que soit le type de demande, et [Ce qui vous attend](help:user.collaborate.attention) le signale.
+3. Ouvrez **Mise en place de cet espace** dans [Espace](app:/workspace-settings?section=business). Le domaine **Rôles et validation des demandes** dit « Une règle demande plus de validateurs que cet espace n’en compte » quand il en compte trop peu. Le domaine devient alors obligatoire, quel que soit le type de demande, et [Ce qui vous attend](help:user.collaborate.attention) le signale.
 4. Ouvrez [Événements](app:/events). **À décider** montre ce qui attend, et une ligne affiche « 1/2 validations ».
 
 **Bon à savoir**

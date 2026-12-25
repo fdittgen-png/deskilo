@@ -1,8 +1,4 @@
 {
-  "financesAllSpaces": "All spaces",
-  "@financesAllSpaces": {
-    "description": "Shown as a button or chip label in my finances parts (money)."
-  },
   "financesLinkTitle": "Your finances across spaces",
   "@financesLinkTitle": {
     "description": "Shown as a text in my finances link card (money)."

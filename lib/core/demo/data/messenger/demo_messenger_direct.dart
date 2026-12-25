@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4718 -- the person-to-person conversations and a space's member notes: their messages, a send, a delete.
+import '../../../ids/request_id.dart';
 import 'demo_messenger_book.dart';
 import 'demo_messenger_domain.dart';
 import 'demo_messenger_rules.dart';
@@ -15,10 +16,11 @@ class DemoMessengerDirect {
     return _b.thread(MessageContextKind.account, conversation);
   }
 
-  /// A message to [recipient], in the conversation the inbox keeps with them: its id.
-  String sendAccount(String recipient, String body) {
+  /// A message to [recipient], once for each [request], in the conversation the inbox keeps with them: its id.
+  String sendAccount(String recipient, String body, String request) {
     _b.guard();
     final conversation = demoConversationWith(_b.inboxRows, recipient);
+    if (_b.sentBefore(request, recipient, body)) return conversation;
     _b.post(
       demoThreadKey(MessageContextKind.account, conversation),
       _b.message(body, kind: MessageKind.accountMessage),
@@ -40,7 +42,7 @@ class DemoMessengerDirect {
         'peer_id': person,
       });
     }
-    return sendAccount(person, body);
+    return sendAccount(person, body, newRequestId());
   }
 
   void deleteAccount(String message) {

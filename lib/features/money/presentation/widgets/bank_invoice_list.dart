@@ -15,6 +15,7 @@ import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_split_plan.dart';
 import '../../domain/bank/bank_split_proposal.dart';
 import '../../providers/recorded_bank_lines.dart' show BankMovementWords;
+import 'bank_split_review_parts.dart' show bankPlanAmountText;
 
 /// The movement [line] as the bank told it: amount and day, the payer, the reference and the bank's own text.
 class BankMovementFacts extends StatelessWidget {
@@ -114,7 +115,13 @@ class _BankInvoiceSearchState extends State<BankInvoiceSearch> {
 
   @override
   Widget build(BuildContext context) {
-    final groups = addableInvoices(widget.plan, widget.open, query: _query.text);
+    final money = appFormatOf(context).moneyIn(widget.line.currency);
+    final groups = addableInvoices(
+      widget.plan,
+      widget.open,
+      query: _query.text,
+      amountsOf: (i) => [bankPlanAmountText(context, i.dueCents, i.currency), money.formatMinor(i.dueCents)],
+    );
     final found = {for (final g in groups) for (final i in g.invoices) i.id};
     Widget tile(OpenInvoice i) => BankInvoiceTile(
       rowKey: ValueKey('bank-match-invoice-${i.id}'),

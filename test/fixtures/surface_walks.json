@@ -25,7 +25,7 @@
     "lib/features/reservations/presentation/screens/reserve_screen.dart::_ReserveScreenState._pickDate::showAppDatePicker>-": {"status":"walked","walks":[{"role":"member","walk":"the day to reserve"}]},
     "lib/features/sessions/presentation/business_class_desk.dart::BusinessClassActs._cancel::showAppDialog>-": {"status":"walked","walks":[{"role":"member","walk":"a class called off"}]},
     "lib/features/sessions/presentation/session_practitioners_screen.dart::_Editor.open::showAppFormSheet>PractitionerDraft": {"status":"walked","walks":[{"role":"practitioner","walk":"a practitioner"}]},
-    "lib/features/sessions/presentation/session_rooms_screen.dart::_Editor.open::showAppFormSheet>SessionRoomPlaceField": {"status":"walked","walks":[{"role":"practitioner","walk":"a new room"},{"role":"practitioner","walk":"a room with its capacity"}]},
+    "lib/features/sessions/presentation/session_rooms_screen.dart::_Editor.open::showAppFormSheet>SessionRoomKindField": {"status":"walked","walks":[{"role":"practitioner","walk":"a new room"},{"role":"practitioner","walk":"a room with its capacity"}]},
     "lib/features/sessions/presentation/session_timetable_editor.dart::TimetableEditor.open::showScopedFormSheet>TimetableBookedNote": {"status":"walked","walks":[{"role":"practitioner","walk":"a class of the week"}]},
     "lib/features/sessions/presentation/session_timetable_editor.dart::TimetableEditor.openWeeks::showScopedFormSheet>-": {"status":"walked","walks":[{"role":"practitioner","walk":"how far ahead classes are planned"}]},
     "lib/features/workspace/presentation/screens/questions_screen.dart::_QuestionsScreenState._edit::showTask>QuestionEditorSheet": {"status":"walked","walks":[{"role":"owner","walk":"a question asked today"}]},

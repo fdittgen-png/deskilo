@@ -21,7 +21,7 @@ enum CoverageStatus { recorded, recorder, excluded, planned }
 /// they mean.
 enum RecordKind {
   absence, bill, booking, conversation, count, customer, engagement, invoice, item, level, member, movement, order, organisation,
-  place, plan, project, purchaseOrder, quote, report, request, session, step, supplier, till, vatReturn,
+  place, plan, project, purchaseOrder, quote, recurringCost, report, request, session, step, supplier, till, vatReturn,
 }
 
 class RouteCoverage {
@@ -148,6 +148,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage.excluded('/assistants/connect', ProtectedSurface.provider, title: 'mcpConnectTitle'),
   RouteCoverage.excluded('/database/assistant-approvals', ProtectedSurface.provider, title: 'mcpReviewTitle'),
   RouteCoverage.excluded('/installation/assistants', ProtectedSurface.operator, title: 'instanceTitle'),
+  RouteCoverage.excluded('/installation/settings', ProtectedSurface.operator, title: 'settingsPlatformTitle'),
   RouteCoverage.excluded('/installation/diagnostics', ProtectedSurface.operator, title: 'diagnosticsTitle'),
   RouteCoverage.excluded('/settings/assistants', ProtectedSurface.provider, title: 'mcpPolicyTitle'),
   RouteCoverage.excluded('/settings/assistant-setup', ProtectedSurface.provider, title: 'assistantSetupTitle'),
@@ -219,6 +220,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/stock/expiry', CoverageStatus.planned, owner: '#1884', title: 'stockExpiryTitle'),
   RouteCoverage('/stock/units', CoverageStatus.planned, owner: '#1884', title: 'stockUnitsTitle'),
   // #4442, #4485 -- Settings > Units of measure, and Master data.
+  RouteCoverage('/settings/values', CoverageStatus.planned, owner: '#1884', title: 'settingsWorkspaceTitle'),
   RouteCoverage('/settings/units', CoverageStatus.planned, owner: '#1884', title: 'featureUnitsOfMeasureTitle'),
   RouteCoverage('/settings/devices', CoverageStatus.planned, owner: '#1884', title: 'devicePairingTitle'), RouteCoverage('/settings/customer-links', CoverageStatus.planned, owner: '#1884', title: 'businessLinksAskedTitle'),
   RouteCoverage('/money/bank-accounts', CoverageStatus.planned, owner: '#1884', title: 'bankAccountsTitle'),
@@ -250,6 +252,8 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/money/engagements', CoverageStatus.planned, owner: '#1884', title: 'engagementsTitle'),
   RouteCoverage('/money/engagements/:id', CoverageStatus.planned, owner: '#1884', record: RecordKind.engagement),
   RouteCoverage('/money/guest-passes', CoverageStatus.planned, owner: '#1884', title: 'guestPassesTitle'),
+  RouteCoverage('/money/recurring-costs', CoverageStatus.planned, owner: '#1884', title: 'recurringCostsTitle'),
+  RouteCoverage('/money/recurring-costs/:id', CoverageStatus.planned, owner: '#1884', record: RecordKind.recurringCost),
   RouteCoverage('/money/fee-statements', CoverageStatus.planned, owner: '#1884', title: 'sessionFeesTitle'),
   RouteCoverage('/money/fee-statements/:supplierId', CoverageStatus.planned, owner: '#1884', record: RecordKind.supplier),
   RouteCoverage('/money/purchase-orders', CoverageStatus.planned, owner: '#1884', title: 'purchaseOrdersTitle'),

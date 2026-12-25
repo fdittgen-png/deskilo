@@ -101,7 +101,7 @@ The Flutter version is pinned in `.flutter-version` (currently **3.47.5**) and i
 
 ```bash
 flutter pub get
-dart run tool/build_arb.dart && flutter gen-l10n          # strings: fragments -> ARB -> localizations
+dart run tool/build_arb.dart && dart run tool/build_l10n.dart          # strings: fragments -> ARB -> localizations
 dart run build_runner build --delete-conflicting-outputs  # riverpod, freezed, json
 ```
 
@@ -261,7 +261,7 @@ gh workflow run web.yml -f ref=master -f deploy=true                     # publi
 - [ ] A failing test first.
 - [ ] Model in `domain/`, a seam in the repository interface, the Supabase implementation in `data/`, a provider, then the screen. `presentation/` does not import `data/`.
 - [ ] The `WorkspaceFeature` ritual above, in one commit.
-- [ ] Strings as fragments in all five languages, then `build_arb.dart` and `flutter gen-l10n`; no literal in a `Text`.
+- [ ] Strings as fragments in all five languages, then `build_arb.dart` and `dart run tool/build_l10n.dart`; no literal in a `Text`.
 - [ ] A migration, if the server changes: RLS, revokes, system columns, version marker, harnessed on dev, applied, recorded, contract predicted, bundle rebuilt. The fake repository mirrors the server contract.
 - [ ] In-app setup tasks, readiness checks and five-language documentation updated when configuration changes.
 - [ ] A guide section with an `<!-- anchor: … -->` for everything a user can see or configure, in five languages, and the help symbol beside it (skill `deskilo-documentation`).

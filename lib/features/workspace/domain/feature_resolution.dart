@@ -169,3 +169,10 @@ List<WorkspaceFeature> alsoEnabledWith({
       for (final required in requirementChain(feature))
         if (!raw.contains(required)) required,
     ];
+
+/// The functions that have suppliers: whoever orders needs them as whoever records an expense does, so one of the two
+/// is enough. The server's `supplier_guard` asks the same.
+const List<WorkspaceFeature> supplierFeatures = [WorkspaceFeature.supplyExpenses, WorkspaceFeature.purchases];
+
+/// Whether a business with [features] switched on has suppliers; the right to open them is asked apart.
+bool suppliersOpenWith(Set<WorkspaceFeature> features) => supplierFeatures.any(features.contains);

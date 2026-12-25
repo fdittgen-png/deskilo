@@ -54,6 +54,7 @@ final _bankRequestIdsProvider = Provider<BankRequestIds>((ref) {
 BankImportCommands bankImportCommands(Ref ref) => BankImportCommands(
   ref.watch(bankStatementRepositoryProvider),
   requests: ref.watch(_bankRequestIdsProvider),
+  shownRefusal: ref.watch(recordingPrivacyProvider) ? recordingBankRefusal : (refusal) => refusal,
 );
 
 /// The bounds a file is read under and the suggestion window, from the

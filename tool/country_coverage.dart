@@ -22,7 +22,9 @@
 //  * A literal with no record on either is not executable (a `const` set, an
 //    enum argument): it carries no coverage and is not reported.
 //  * A changed file with no `SF:` record at all was never loaded by a test:
-//    every country literal on its changed lines is reported.
+//    every country literal on its changed lines is reported. A file that holds
+//    constants alone has no line that runs and never gets a record, however
+//    many tests read its values: it is not reported.
 //  * Fail closed: a missing, empty or malformed lcov, an unreadable base, or a
 //    working tree that is not the candidate ends in a nonzero exit. The
 //    check never says "nothing to check" about evidence it could not read.
@@ -76,6 +78,7 @@ class Uncovered {
 
 /// The changed country literals of [source] that no hit covers. [hits] is the
 /// file's lcov record (`null`: no record at all), [changed] its new-side lines.
+/// A file of constants alone never has a record and is not asked for one.
 List<Uncovered> uncoveredCountryLines(
   String path,
   String source,
@@ -83,6 +86,7 @@ List<Uncovered> uncoveredCountryLines(
   Map<int, int>? hits,
 ) {
   final out = <Uncovered>[];
+  if (hits == null && holdsOnlyConstants(source)) return out;
   for (final lit in countryLiterals(source)) {
     final own = [for (var l = lit.line; l <= lit.endLine; l++) l];
     if (!own.any(changed.contains)) continue;

@@ -575,7 +575,6 @@ const _reviewed = {
 /// patch, not yet argued against the live body. Recorded so that no NEW pair can join: the set may shrink (argue a pair
 /// against `pg_get_functiondef` on the live project, move it to `_reviewed` with what you checked), never grow.
 const _foundWhenWidened = {
-  'clear_einvoice_credentials@0796',
   'mcp_execute_v1@0411',
   'mcp_execute_v1@0412',
   'mcp_target@0759',
@@ -663,8 +662,10 @@ const _overPatchCeiling = <String, int>{
   'apply_workspace_template': 4,
   // 1358 adds two figures and keeps version 1 of a third for an app already installed. That app knows a refusal of the
   // batch by 42501 alone; a restatement has to refuse with a DK code, which it would show as a broken read. 1361
-  // adds six figures the same way, for the same app.
-  'bi_query_batch_v1': 4,
+  // adds six figures the same way, for the same app; 1367 the five on the classes held, with the second right a
+  // teacher's figure asks for, which that app too has to see as a refusal of the batch; 1370 the three amounts of the
+  // classes, asked and refused the same way.
+  'bi_query_batch_v1': 6,
   // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
   'create_sample_data': 3,
   'delete_plan_object': 3,
@@ -681,9 +682,6 @@ const _overPatchCeiling = <String, int>{
   'settle_invoices': 3,
   'sweep_billing_invoices': 3,
   'template_publication_rules': 5,
-  // Step 2 of #5386 moves its body for one invoice into the core both undos share, its answers unchanged for installed
-  // apps; #5457 restates it with coded refusals and removes this entry.
-  'unmatch_bank_line_in_v1': 3,
 };
 
 /// For each patched function, the in-place patches it has taken since its last whole definition. [sources] maps a migration's

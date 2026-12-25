@@ -47,7 +47,7 @@
   "@permAllowsAuditClientRecords": {
     "description": "the roles page: what the right to the list of who read a client's record allows"
   },
-  "settingLabelClientRecordsAccessWindowMonths": "Client records: months after the last appointment",
+  "settingLabelClientRecordsAccessWindowMonths": "Client records: readable after the last appointment for",
   "@settingLabelClientRecordsAccessWindowMonths": {
     "description": "#4182 the setting: the window after a practitioner's last appointment"
   },

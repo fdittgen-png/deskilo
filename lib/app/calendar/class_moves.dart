@@ -35,7 +35,7 @@ DateStand classAtPlacement(PlannedSession session, Placement after, {required St
   return DateStand(
     day: wall.day.date,
     minute: wall.minute,
-    roomId: rows == PlanColumnSource.rooms.wire && row != onlineRow ? row ?? session.roomId : session.roomId,
+    roomId: rows == PlanColumnSource.rooms.wire && isRoomRow(row) ? row : session.roomId,
     practitionerId: rows == PlanColumnSource.practitioners.wire
         ? row ?? session.practitionerId
         : session.practitionerId,
@@ -50,8 +50,8 @@ Verdict judgeClass(BoardChange<ClassEntry> change, AppLocalizations l10n, ClassG
   if (ground.facts.calendar.isClosedOn(day.date)) return const Blocks(BoardIssue.closed);
   final given = change.item?.data;
   if (given is! GivenClass) return const Fits();
-  // one date has a room or none: a class goes online as a whole, in its form
-  if (after.resourceId == onlineRow && change.changesResource && rows == PlanColumnSource.rooms.wire) {
+  // a class goes online, or gives up its room, as a whole and in its form
+  if (!isRoomRow(after.resourceId) && change.changesResource && rows == PlanColumnSource.rooms.wire) {
     return Blocks(BoardIssue.other, l10n.sessionTimetableChooseRoom);
   }
   final session = given.session, at = classAtPlacement(session, after, rows: rows, zone: ground.zone);

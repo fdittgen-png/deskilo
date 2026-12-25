@@ -15,6 +15,15 @@
   "@stockMappingDescription": {
     "description": "#4521 supplier item purchasing terms: stockMappingDescription"
   },
+  "stockMappingPriceWithTax": "Price including tax per {unit}",
+  "@stockMappingPriceWithTax": {
+    "description": "the price of a supplier article in a business that is not registered for VAT, tax included, for one of the unit it is bought in",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "stockMappingPrice": "Price before VAT per {unit}",
   "@stockMappingPrice": {
     "description": "the price of a supplier article, before VAT, for one of the unit it is bought in",

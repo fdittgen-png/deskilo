@@ -179,7 +179,7 @@ Vuole un invito che suoni come il suo spazio, nella lingua di chi lo riceve. Ogn
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](app:/workspace-settings) e vada su **Comunità e inviti**.
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=community) e vada su **Comunità e inviti**.
 2. Sotto **Lingua del messaggio** scelga la lingua per cui scrive. La riga si apre sulla lingua del suo spazio.
 3. Scriva il testo. Tocchi un segnaposto per inserirlo dove si trova il cursore. Il limite è di 2000 caratteri.
 4. Ripeta per ogni lingua usata dai suoi membri, poi tocchi **Salva**.
@@ -253,7 +253,7 @@ Ogni ambito parte con **Eredita la predefinita**: una convalida da parte di un q
 | **Il proprietario deve sempre validare** | Uno dei sì deve venire da un proprietario. | |
 | **La proprietà può convalidare il proprio** | La richiesta del proprietario stesso non resta in attesa di qualcun altro. Un amministratore non lo ottiene mai. | **Convalide concatenate** |
 | **Una dopo l’altra** | La seconda viene chiesta quando la prima ha detto sì. | **Convalide concatenate** |
-| **Solo oltre questo importo** | Al di sotto, l’atto si applica subito. Solo per gli ambiti di denaro. | **Convalide concatenate** |
+| **Solo oltre questo importo** | Al di sotto, l’atto si applica subito. L’importo è nella valuta dello spazio. Solo per gli ambiti di denaro. | **Convalide concatenate** |
 | **Gli admin eliminano senza validazione** / **I proprietari eliminano senza validazione** | La loro **Eliminazione prenotazione** si regola da sola e resta contrassegnata come convalidata automaticamente. Disattivata per impostazione predefinita. | |
 
 <p><img src="images/setup-people-validation-sheet.it.jpg" width="280"></p>
@@ -323,7 +323,7 @@ Vuole essere certo che ogni richiesta per cui crea una regola possa ricevere una
 
 1. Apra [Regole di convalida](app:/validation) e legga ogni scheda personalizzata: «Tutti gli admin — qualsiasi 2» significa due persone.
 2. Apra [Membri e piani](app:/members). Conti i proprietari e gli amministratori attivi. Le persone in pausa o uscite non contano.
-3. Apra **Configurazione di questo spazio** in [Spazio di lavoro](app:/workspace-settings). L’area **Ruoli e chi convalida le richieste** dice «Una regola richiede più validatori di quanti ne abbia questo spazio» quando ne conta troppo pochi. L’area diventa allora obbligatoria, qualunque sia il tipo di richiesta, e [Che cosa richiede la Sua attenzione](help:user.collaborate.attention) la segnala.
+3. Apra **Configurazione di questo spazio** in [Spazio di lavoro](app:/workspace-settings?section=business). L’area **Ruoli e chi convalida le richieste** dice «Una regola richiede più validatori di quanti ne abbia questo spazio» quando ne conta troppo pochi. L’area diventa allora obbligatoria, qualunque sia il tipo di richiesta, e [Che cosa richiede la Sua attenzione](help:user.collaborate.attention) la segnala.
 4. Apra [Eventi](app:/events). **Da decidere** mostra ciò che attende, e una riga mostra «1/2 validazioni».
 
 **Da sapere**

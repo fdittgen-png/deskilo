@@ -517,11 +517,11 @@ Vous voulez activer ou désactiver une seule fonctionnalité.
 
 Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking, et voulez que l’application s’y adapte. Le guide de mise en place le demande à sa première étape ; vous pouvez le changer ici plus tard.
 
-<!-- image: user-workspace-settings--business-kind -->
+<p><img src="images/user-workspace-settings--business-kind.fr.jpg" width="280"></p>
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings).
+1. Ouvrez [Espace](app:/workspace-settings?section=business), rubrique **Activité**.
 2. Touchez **Quel genre d’activité est-ce ?**, choisissez un genre et, si l’activité est plusieurs choses, cochez d’autres genres en dessous (facultatif).
 3. Lisez les listes **S’active** et **Se désactive**, décochez ce que vous ne voulez pas, puis touchez **Utiliser cela**.
 
@@ -536,6 +536,7 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 - **Indépendant** est pour une personne seule qui vend des services à des clients : il garde les lieux désactivés et active la facturation, les clients de facturation, les devis et les achats, jamais un prestataire, des messages ni une page publique.
 - **Commerce** est pour une entreprise qui achète, tient en stock et vend des marchandises. Il garde les lieux désactivés et propose le stock (réception, sortie, lots par date, seuils de réapprovisionnement), les prestations comme catalogue, les achats et les commandes. Vous choisissez aussi le **type de commerce** — épicerie, boulangerie, boucherie, fleuriste, supérette, commerce de gros ou autre commerce : il change les mots et les exemples, jamais ce que fait l’application. Si vous vendez au poids, activez **Les marchandises se vendent au poids** dans les réglages du stock : un nouvel article est alors proposé en kilogrammes. La caisse (**Tickets de caisse**, **Sessions de caisse et clôture de journée**) est proposée à chaque commerce et activée en France, en Allemagne et en Espagne, les pays où l’application a une caisse ; les puces RFID sont offertes, jamais proposées.
+- **Association** est pour un club, une association ou une coopérative. Elle garde les lieux désactivés et propose une cotisation par membre, les factures, les achats, les messages, les documents et les événements. Une dépense ou un paiement attend une décision ; qui est seul décide seul.
 - Me nomme le type que chacune de vos activités a choisi, à côté de son pays et de sa devise.
 
 **Voir aussi:** [Fonctions](help:user.features.processes)
@@ -545,14 +546,14 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 **Public:** Propriétaire · Administrateur·rice avec l'autorisation
 
-Vous voulez que l'espace sache où il est établi. **Espace** s'ouvre sur **Informations générales**.
+Vous voulez que l'espace sache où il est établi. **Espace** présente la liste de ses rubriques : sur un ordinateur, la liste reste à côté de la rubrique que vous lisez ; sur un téléphone, la liste vient d'abord et une rubrique s'ouvre à sa place.
 
 <p><img src="images/user-workspace-settings--country.fr.jpg" width="280"></p>
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings).
-2. Sous **Informations générales**, choisissez le **Pays**.
+1. Ouvrez [Espace](app:/workspace-settings?section=general), rubrique **Informations générales**.
+2. Choisissez le **Pays**.
 3. Touchez **Enregistrer** en bas.
 
 **Bon à savoir**
@@ -574,7 +575,7 @@ Vous voulez que les prix et les jours soient comptés comme votre espace les com
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), sous **Informations générales**, choisissez la **Devise**.
+1. Dans [Espace](app:/workspace-settings?section=general), sous **Informations générales**, choisissez la **Devise**.
 2. Recherchez le **Fuseau horaire** et choisissez-le.
 3. Touchez **Enregistrer**.
 
@@ -596,7 +597,7 @@ Vous voulez que les invitations et les documents parlent la langue de votre comm
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), sous **Informations générales**, ouvrez **Langue de l'espace**.
+1. Dans [Espace](app:/workspace-settings?section=general), sous **Informations générales**, ouvrez **Langue de l'espace**.
 2. Choisissez une langue, ou **Langue de l'app de l'expéditeur**.
 3. Touchez **Enregistrer**.
 
@@ -614,11 +615,11 @@ Vous voulez que les invitations et les documents parlent la langue de votre comm
 
 Vous voulez que vos factures et vos lettres s'impriment sur le papier qu'utilise votre pays.
 
-<!-- image: user-workspace-settings--paper -->
+<p><img src="images/user-workspace-settings--paper.fr.jpg" width="280"></p>
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), sous **Informations générales**, ouvrez **Papier des documents**.
+1. Dans [Espace](app:/workspace-settings?section=general), sous **Informations générales**, ouvrez **Papier des documents**.
 2. Gardez le papier usuel de votre pays, ou choisissez-en un autre qu'il permet.
 3. Touchez **Enregistrer**.
 
@@ -642,7 +643,7 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Données de base**, ou choisissez **Données de base** sous **Configurer l’espace** dans le menu.
+1. Dans [Espace](app:/workspace-settings?section=appearance), ouvrez **Données de base**, ou choisissez **Données de base** sous **Configurer l’espace** dans le menu.
 2. Tapez dans **Rechercher** pour ne garder que les cartes dont le nom correspond.
 3. Touchez une carte et modifiez ses enregistrements dans l’écran qu’elle ouvre.
 
@@ -700,7 +701,7 @@ Vous tenez les salles où se donnent vos séances : leur type et le nombre de pe
 
 - La carte apparaît quand la fonction **Cours et rendez-vous** est active et que vous pouvez gérer les prestations.
 - Deux salles en service ne portent jamais le même nom. Une salle n'est jamais supprimée : retirez-la, et rétablissez-la depuis la liste des retirées.
-- Le **Type de salle** est rapproché du type de salle demandé par une prestation ; laissez-le vide pour tout type.
+- Le **Type de salle** est rapproché du type de salle demandé par une prestation ; laissez-le vide pour tout type. Choisissez-en un dans la liste ou créez-en un autre avec **Nouveau type** ; deux graphies du même mot sont un seul type.
 
 **Voir aussi:** [Intervenants](help:user.sessions.practitioners)
 
@@ -722,6 +723,7 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 - Seules les prestations proposées en séance peuvent être choisies : s'il n'y en a aucune, la fiche le dit.
 - La page publique ne montre un intervenant qu'une fois qu'il y a consenti lui-même ; changer le nom ou les lignes redemande son accord.
 - Un intervenant n'est jamais supprimé : retirez-le, et rétablissez-le depuis la liste des retirés.
+- **Compte** relie la personne à son adhésion : ouvrez sa fiche, touchez **Modifier**, puis choisissez un membre actif qui n’est pas encore intervenant. Elle retrouve alors les cours qu’elle donne parmi les siens et en est avertie ; **Retirer le lien** y met fin, et les relevés confirmés pour elle restent les siens. C’est écrit aussitôt, sans **Enregistrer**, et demande le droit de gérer les services et le droit de gérer les membres.
 - Un enseignant qui a sa propre entreprise dans l'application peut y être lié, avec son accord : ouvrez l'enseignant et utilisez **Entreprise liée** (pour le code, voir [Travailler avec une entreprise liée](help:user.money.customers.link)).
 
 <!-- anchor: user.sessions.practitioners.hours -->
@@ -753,8 +755,8 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 **Étapes**
 
 1. Ouvrez **Données de base** et touchez **Emploi du temps**.
-2. Touchez **Ajouter un cours à la semaine**, choisissez le **Cours**, les **Enseignants et organisateurs** (ou l'**Intervenant**, quand une seule personne mène chaque cours), la **Salle** et le **Jour**, puis l'heure.
-3. Vérifiez **Durée en minutes** et **Places** (repris du cours) et le **Premier jour**, puis enregistrez : la page dit combien de séances ont été créées.
+2. Touchez **Ajouter un cours à la semaine**, choisissez le **Cours** ou **Nouveau cours** (voir [Votre premier cours](help:user.sessions.timetable.first)), les **Enseignants et organisateurs** (ou l'**Intervenant**, quand une seule personne mène chaque cours), la **Salle** ou **Pas encore de salle**, et le **Jour**. Réglez l'**Heure de début**.
+3. Vérifiez **Durée en minutes** et **Nombre de places** (repris du cours) et le **Premier jour**, puis enregistrez : la page dit combien de séances ont été créées.
 
 **Bon à savoir**
 
@@ -763,11 +765,28 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 - Aucune séance n'est créée un jour de fermeture ni un jour férié ; un cours du samedi ou du dimanche est créé comme les autres.
 - Touchez la ligne du haut qui dit combien de semaines à l'avance, puis **Semaines à l'avance**, pour changer combien de semaines à l'avance les séances sont créées ; chaque heure, les suivantes s'ajoutent.
 - Un intervenant ou une salle déjà occupés à cette heure sont refusés, et le message nomme le jour.
-- **Quand l'heure change ce jour-là** décide d'une heure que le changement d'heure saute ou répète : **Heure d'avant le changement** ou **Heure d'après le changement**.
+- Sous **Plus**, **Quand l'heure change ce jour-là** décide d'une heure que le changement d'heure saute ou répète : **Heure d'avant le changement** ou **Heure d'après le changement**.
 - Retirer une ligne enlève ses séances que personne n'a réservées ; une séance réservée reste telle quelle. **Retirés** liste ces cours, pour les rétablir.
 - Quand vous planifiez un cours que vous donnez et que vous n'avez pas encore accepté d'être nommé, le formulaire du cours le demande une fois : **Montrer mon nom aux clients**. Vous seul pouvez accepter.
 
 **Voir aussi:** [Planifier les cours dans le Calendrier](help:user.sessions.planner) · [Intervenants](help:user.sessions.practitioners) · [Salles des séances](help:user.sessions.rooms)
+
+<!-- anchor: user.sessions.timetable.first -->
+#### Votre premier cours
+
+Un studio qui n'a encore ni cours, ni enseignant, ni salle met son premier cours à l'emploi du temps avec un seul formulaire.
+
+1. Dans **Emploi du temps**, touchez **Ajouter un cours à la semaine**. **Nouveau cours**, **Vous** et **Pas encore de salle** sont déjà choisis.
+2. Remplissez le **Nom du cours** et son **Prix**. Sous le prix figure ce que paie un client.
+3. Touchez chaque **Jour** où le cours a lieu et réglez l'**Heure de début**.
+4. Vérifiez **Durée en minutes** (60) et **Nombre de places** (12, ou autant que la salle en contient si elle en contient moins), puis touchez **Enregistrer**.
+
+- Plusieurs jours sont enregistrés en une fois, tous à la même heure. Chaque jour figure ensuite seul à l'emploi du temps : ouvrez-le pour ne modifier que ce jour.
+- Le cours fait alors partie de vos **Services**, et la personne qui le donne de vos **Intervenants**. **Vous** relie votre propre compte ; les clients ne lisent votre nom qu'une fois que vous l'acceptez.
+- Avec **Pas encore de salle**, le cours peut être réservé : l'emploi du temps et le Calendrier le disent, et les clients ne lisent aucun lieu. Ouvrez-le plus tard et choisissez la **Salle**.
+- Si un jour ne peut pas être enregistré, parce que l'enseignant ou la salle est pris, rien n'est enregistré et le formulaire garde ce que vous avez saisi.
+
+**Voir aussi:** [Proposée en séance](help:user.money.services.session) · [Intervenants](help:user.sessions.practitioners) · [Salles des séances](help:user.sessions.rooms)
 
 <!-- anchor: user.sessions.timetable.course -->
 #### Un cycle dans l'emploi du temps
@@ -1017,7 +1036,7 @@ Quand le commerce propose des rendez-vous (un massage, un cours particulier), vo
 - Votre rendez-vous apparaît ensuite dans **Cours** comme un cours d’une personne. Tant que dure l’annulation gratuite, **Déplacer** à côté ouvre les créneaux libres de la même prestation : choisissez-en un et touchez **Déplacer au**. Un acompte, payé ou encore réservé, et le prix suivent le rendez-vous, et l’ancien créneau redevient libre.
 - **Annuler** libère le créneau. Annulé à temps, un acompte payé est rendu par un avoir ; un acompte impayé est annulé par un avoir, comme à la fin de sa réservation. Annulé après l’annulation gratuite, ou si vous ne venez pas, les règles de la prestation peuvent conserver l’acompte : le commerce le traite comme son propriétaire l’a choisi.
 - Une fois le rendez-vous passé, le reste du prix (le prix moins l’acompte) vous est facturé, en citant la facture d’acompte ; les deux font le prix.
-- Pour le commerce : sur la page **Prestations**, **Acomptes conservés sur une annulation tardive** fixe le traitement d’un acompte conservé : conservé tel que facturé, annulé par un avoir avec une indemnité d’annulation hors champ de la TVA, ou rendu par un avoir. Le traitement suggéré pour votre pays est présélectionné ; confirmez-le avec votre comptable, puis touchez **Confirmer ce choix**. Tant que ce n’est pas fait, tout acompte est rendu. L’historique des réglages garde qui l’a choisi et quand. Un avoir se règle avec la personne comme tout avoir (remboursé, ou imputé sur une facture) ; rien n’est remboursé automatiquement.
+- Pour le commerce : sous **Valeurs des réglages**, au-dessous des réglages des rendez-vous et tant qu’un acompte est demandé (par le commerce ou par une de ses prestations), **Acomptes conservés sur une annulation tardive** fixe le traitement d’un acompte conservé : conservé tel que facturé, annulé par un avoir avec une indemnité d’annulation hors champ de la TVA, ou rendu par un avoir. Le traitement suggéré pour votre pays est présélectionné ; confirmez-le avec votre comptable, puis touchez **Confirmer ce choix**. Tant que ce n’est pas fait, tout acompte est rendu. L’historique des réglages garde qui l’a choisi et quand. Un avoir se règle avec la personne comme tout avoir (remboursé, ou imputé sur une facture) ; rien n’est remboursé automatiquement.
 - Dans **Moi**, un rendez-vous apparaît comme tel, à côté de vos cours et de vos places. Un assistant que vous avez connecté peut prendre un rendez-vous pour vous, selon les mêmes règles.
 
 <!-- anchor: user.members.client-records -->
@@ -1140,9 +1159,9 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 **Bon à savoir**
 
 - Il faut les droits **Voir les listes de présence des cours** pour lire une liste et **Pointer les présences aux cours** pour pointer. Les administrateurs les ont par défaut ; les autres les reçoivent par la gestion des rôles.
-- L'équipe pointe à partir de 30 minutes avant le début par défaut (réglage **Cours : ouverture du pointage (minutes avant)**) ; une personne se pointe depuis l'app à partir de 15 minutes avant et jusqu'à la fin (**Cours : pointage par la personne (minutes avant)**, 0 le désactive), jamais sur une place que l'équipe a marquée comme absente. Qui se pointe trop tôt lit quand le pointage ouvre : **Le pointage ouvre à 12:00.**
+- L'équipe pointe à partir de 30 minutes avant le début par défaut (réglage **Cours : ouverture du pointage avant le début**) ; une personne se pointe depuis l'app à partir de 15 minutes avant et jusqu'à la fin (**Cours : pointage par la personne ouvert avant le début**, 0 le désactive), jamais sur une place que l'équipe a marquée comme absente. Qui se pointe trop tôt lit quand le pointage ouvre : **Le pointage ouvre à 12:00.**
 - À côté de l'heure d'arrivée, la feuille de présence dit comment la personne a été pointée quand ce n'est pas par l'équipe : **Pointé depuis l'app** pour une personne qui s'est pointée elle-même, **Pointé à l'accueil** pour un badge présenté à la tablette de l'entrée.
-- Les présences closent 30 minutes après la fin par défaut (réglage **Cours : clôture des présences (minutes après)**) : plus personne n'est pointé ni marqué ensuite, et qui n'est pas venu compte alors comme absent selon la règle d'absence de l'entreprise.
+- Les présences closent 30 minutes après la fin par défaut (réglage **Cours : les présences restent ouvertes après la fin pendant**) : plus personne n'est pointé ni marqué ensuite, et qui n'est pas venu compte alors comme absent selon la règle d'absence de l'entreprise.
 - Après la clôture, une personne marquée absente qui était bien là peut encore compter : touchez **Signaler un pointage tardif** sur sa ligne. C'est une demande que les validateurs décident (règle de validation **Pointage tardif à un cours**) ; la ligne reste **N'est pas venu** tant qu'elle n'est pas acceptée. Acceptée, la personne compte comme pointée et ce que sa place a consommé revient une fois ; refusée, rien ne change. Une place est examinée une seule fois, et la demande n'a pas de délai.
 - Sur une séance de **Les miennes** encore à venir, touchez **Demander un remplaçant** si vous ne pouvez pas l'assurer. Ajoutez une note si vous le souhaitez et touchez **Envoyer la demande** : les personnes qui planifient les séances la reçoivent une fois et en décident (règle de validation **Remplaçant pour une séance**). Vous restez l'intervenant de la séance jusqu'à ce que la planification le change ; tant qu'une demande est ouverte, une seconde pour la même séance est refusée.
 - Au-dessus des personnes d'une séance figure sa **Note de la séance** : une courte note logistique (la salle a changé, les tapis à apporter), de 500 caractères au plus. Touchez **Écrire une note** ou **Modifier la note**, puis **Enregistrer la note** ; la note indique qui l'a écrite en dernier et quand, et une note vide la supprime. L'intervenant de la séance et les personnes qui réservent pour tout intervenant la lisent et l'écrivent ; un autre intervenant n'en voit rien. La santé d'un client ou les détails de son dossier n'y figurent jamais : ils relèvent du dossier client.
@@ -1293,15 +1312,16 @@ Les honoraires sont ce qu'un intervenant indépendant gagne pour une séance ou 
 
 **Étapes**
 
-1. Ouvrez la personne depuis **Intervenants**. Sous un engagement qui nomme un fournisseur, touchez **Fixer des honoraires**, puis choisissez **Par séance** ou **Par heure**, le montant et le premier jour, pour toutes les prestations ou pour une seule. Ce sont les honoraires en vigueur le jour de la séance qui comptent.
+1. Ouvrez la personne depuis **Intervenants**. Sous un engagement qui nomme un fournisseur, touchez **Fixer des honoraires**, puis choisissez **Par séance** ou **Par heure**, le montant et le premier jour, pour toutes les prestations ou pour une seule. Ce sont les honoraires en vigueur le jour de la séance qui comptent. Avec **Part de la valeur**, vous saisissez un pourcentage au lieu du montant : à 60 %, une séance d’une valeur de 149,00, TVA comprise, donne 89,40 d’honoraires. L’intervenant voit sur son relevé la valeur de chacune de ces séances.
 2. Ouvrez **Relevés d’honoraires** dans le menu, choisissez le mois et le fournisseur, puis touchez **Établir le relevé**. Chaque séance est une ligne avec son jour, sa prestation, ses minutes, les présences, le tarif et les honoraires ; une séance annulée y figure à 0. **Mettre à jour** relit les séances et les honoraires.
-3. Regardez **Séances à régler** : une séance sans engagement, sans honoraires ou dont les présences restent ouvertes y figure, avec le bouton qui mène à ce qui manque. Réglez-la, ou laissez-la pour le prochain relevé.
+3. Regardez **Séances à régler** : une séance sans engagement, sans honoraires ou dont les présences restent ouvertes y figure, avec le bouton qui mène à ce qui manque. Avec une part, une séance que quelqu’un doit encore payer, ou qui n’est pas encore facturée, y attend aussi. Réglez-la, ou laissez-la pour le prochain relevé.
 4. Touchez **Ajouter un ajustement** pour un montant à côté des séances, comme un déplacement. Avec un signe moins, il est déduit.
 5. Une fois le mois terminé, touchez **Confirmer le relevé**. La question dit ce qui sera dû. Ensuite les lignes ne changent plus, et chaque intervenant lit les siennes.
 6. Quand la facture du fournisseur arrive, saisissez-la sous **Achats**, puis touchez **Lier la facture du fournisseur** sur le relevé. Vous pouvez la lier avant ou après la confirmation.
 
 **Bon à savoir**
 
+- Si un paiement est remboursé ou une facture corrigée après la confirmation, le relevé confirmé reste tel quel. Le prochain relevé ouvert indique la séance sous **Séances dont la valeur a changé**, avec la valeur et les honoraires d’alors et de maintenant. **Reprendre la différence** ouvre la correction déjà remplie ; rien n’est corrigé avant que vous l’enregistriez.
 - L'effet de la confirmation se règle dans **Honoraires : à la confirmation d’un relevé** : une facture est créée aussitôt, ou aucune ne l'est et celle du fournisseur est attendue. La pièce créée ici est votre propre document, pas la facture de l'intervenant ; elle ne mentionne aucune taxe et n'est due qu'une fois approuvée par une seconde personne.
 - Une facture liée avant l'approbation prend la place de cette pièce. Une facture liée après y est jointe ; elle doit être du même montant et ne mentionner aucune taxe. Dans les deux cas, les honoraires sont dus une seule fois.
 - **Les montants diffèrent** : si la facture porte un autre montant, vous voyez les deux et la différence. Si vous l'acceptez, c'est la facture qui est due ; si vous revenez en arrière, rien ne change. Si une facture liée est modifiée plus tard, le relevé montre la différence : corrigez la facture tant qu'elle n'est pas approuvée, ou reportez la différence sur le prochain relevé, comme ajustement.
@@ -1337,7 +1357,7 @@ Une entreprise peut tenir ses registres de confidentialité : ses **Politiques d
 
 Vos articles, devis et factures sont mesurés dans des unités, et certaines se convertissent en d’autres : 1 km vaut 1000 m. Chaque entreprise commence avec les unités usuelles (pièce, g, kg, ml, cl, l, mm, cm, m, km, m², min, h) ; vous ajoutez les vôtres, par exemple un touret de câble de 50 m.
 
-<!-- image: user-workspace-settings--units -->
+<p><img src="images/user-workspace-settings--units.fr.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1382,7 +1402,7 @@ Un terminal de caisse est le petit écran du comptoir qui encaisse. Vous le reli
 - **Retrouvé de lui-même.** Un terminal relié par cet appareil est relié de nouveau de lui-même quand il revient : après que son câble a été débranché puis rebranché, après la veille de l'ordinateur, sur un autre port, ou quand DesKilo redémarre. Entre-temps, **Terminaux sur cet appareil** indique qu'il est recherché, avec le nombre d'essais ; une fois la recherche terminée, il indique que le terminal n'a pas été retrouvé, et **Oublier** arrête de le chercher. **Arrêter** sur un terminal met aussi fin à cela. Un terminal que vous venez d'installer depuis cet appareil est relié dès qu'il démarre, sans appuyer de nouveau sur **Connecter par cet appareil**. Chaque port indique ce qu'il est (le port d'installation du terminal, son USB propre, ou un port de type inconnu) et pourquoi il ne peut pas servir : une autre application l'utilise, l'ordinateur le refuse, ou le pilote de la puce USB du terminal n'est pas installé. Dans la même fenêtre **Délais d'attente**, **Retrouver un terminal** règle le premier essai (après 2 secondes), la pause la plus longue entre deux essais (60 secondes), quand arrêter de chercher (après 60 minutes) et combien de temps un port attend qu'un terminal se nomme (12 secondes). Ils sont gardés sur cet appareil seulement.
 - Un terminal à écran tactile réglé pour suivre l'application (son usage **auto**) affiche lui aussi un code QR qui change, et se connecte de lui-même comme un terminal sans écran tactile : touchez **Connecter**, rien à taper.
 - Un code présenté trop souvent par un mauvais terminal est épuisé (5 fois par défaut). Les deux nombres se trouvent dans les paramètres de l'entreprise : **Code de connexion d'un appareil : minutes** et **Code de connexion d'un appareil : essais**.
-- Un terminal ne vend que pour un caissier qui l'a autorisé, depuis sa propre connexion. **Caissier d'un appareil : minutes** (30 par défaut) fixe la durée d'une autorisation, jamais plus longue que la connexion du caissier ; se déconnecter y met fin.
+- Un terminal ne vend que pour un caissier qui l'a autorisé, depuis sa propre connexion. **Un caissier reste connecté à un terminal de caisse pendant** (30 minutes par défaut) fixe la durée d'une autorisation, jamais plus longue que la connexion du caissier ; se déconnecter y met fin.
 - **Vendre sur un terminal de caisse.** Dans **Caisses et tiroirs**, **Terminaux de caisse** liste les terminaux reliés pour toute personne qui peut vendre. Un terminal qui **Demande un caissier** propose **Vendre sur ce terminal en mon nom** : il vend dès lors à votre nom, jusqu'à l'heure indiquée (**Vous vendez dessus jusqu'à** …). **Terminer** l'arrête ; le terminal garde son panier et demande de nouveau un caissier. Dans **Appareils**, chaque terminal indique qui vend dessus et jusqu'à quand, et le propriétaire peut le **Terminer**.
 - Un terminal affiche au plus 6 pages de la disposition de sa caisse, et 24 touches par page. Quand la disposition publiée est plus grande, la fiche du terminal dans **Appareils** le dit, et le terminal garde la disposition qu'il avait.
 - **Aperçu sur le terminal** montre ce qu'un terminal affiche de la disposition publiée de sa caisse, avant de relier un terminal (une fois la caisse choisie) et sur la fiche de chaque terminal : chaque page aux proportions du terminal, les touches qu'il exécute, et celles qu'il grise avec la raison : un article qui n'est plus vendu, une touche de catégorie dont il n'affiche pas la page, ou une touche qu'il n'exécute pas encore (seulement à la caisse de l'application).
@@ -1457,7 +1477,7 @@ Votre entreprise a des sites à l'étranger, dans un autre pays ou une autre dev
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Organisation**.
+1. Dans [Espace](app:/workspace-settings?section=business), sous **Activité**, ouvrez **Organisation**.
 2. Si l'entreprise n'est encore dans aucune organisation, touchez **Faire de cette entreprise la tête d’une organisation** et donnez-lui un nom.
 3. Touchez **Ajouter une de mes entreprises** pour faire d'une autre entreprise dont vous êtes propriétaire une maison de l'organisation.
 4. Touchez **Retirer de l’organisation** à côté d'une maison pour en refaire une entreprise indépendante.
@@ -1512,13 +1532,13 @@ Vous voulez votre adresse postale sur le papier que l'espace envoie.
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), sous **Informations générales**, remplissez **Adresse de l'espace**.
-2. Touchez **Enregistrer**.
+1. Dans [Espace](app:/workspace-settings?section=general), sous **Informations générales**, touchez **Adresse de l'espace** : [Identité légale et facturation électronique](app:/legal-identity) s'ouvre.
+2. Remplissez la rue, le code postal et la ville, puis touchez **Enregistrer**.
 
 **Bon à savoir**
 
-- C'est un texte libre, imprimé tel quel sur les courriers et les factures.
-- L'adresse structurée dont une facture électronique a besoin est une saisie distincte, sous l'identité juridique.
+- L'adresse se saisit une seule fois : les courriers, les factures et les factures électroniques la prennent là.
+- Seul un propriétaire peut la modifier. Les autres personnes qui ouvrent cette page la lisent.
 
 **Voir aussi:** [Pays](help:user.workspace.settings.country)
 
@@ -1533,7 +1553,7 @@ Vous voulez que les membres trouvent le groupe WhatsApp de votre communauté.
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Communauté et invitations**.
+1. Dans [Espace](app:/workspace-settings?section=community), ouvrez **Communauté et invitations**.
 2. Collez le lien d'invitation du groupe dans **Lien du groupe WhatsApp**.
 3. Touchez **Enregistrer**.
 
@@ -1555,7 +1575,7 @@ Vous voulez que les invitations vous ressemblent, dans chaque langue que vous ut
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Communauté et invitations**.
+1. Dans [Espace](app:/workspace-settings?section=community), ouvrez **Communauté et invitations**.
 2. Sous **Langue du message**, choisissez la langue du texte que vous modifiez.
 3. Écrivez le texte. Touchez une balise comme {firstName} ou {inviteLink} pour l'insérer à l'endroit du curseur.
 4. Touchez **Enregistrer**.
@@ -1579,7 +1599,7 @@ Vous voulez que chaque personne qui rejoint l'espace commence avec le même abon
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Nouveaux membres**.
+1. Dans [Espace](app:/workspace-settings?section=membership), ouvrez **Nouveaux membres**.
 2. Réglez le pourcentage d'**Abonnement** avec les boutons moins et plus.
 3. Choisissez **Bloqué une fois épuisé**, **Paiement à l'usage** ou **Doit acheter un forfait**.
 4. Touchez **Enregistrer**.
@@ -1602,7 +1622,7 @@ Un studio planifie par pas de cinq minutes, un bureau réserve à la demi-journ�
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings), touchez **Valeurs des réglages** et allez à **Calendrier**.
+1. Ouvrez [Espace](app:/workspace-settings), touchez **Activité** → **Valeurs des réglages** et allez à **Réservations**.
 2. Choisissez les **Heures affichées** et les **Jours d’une semaine**, puis ce qui s'ouvre d'abord : **Première vue sur ordinateur** et **Première vue sur téléphone**.
 3. Réglez **Pas de déplacement** et **Durée d’un nouvel élément** sur les minutes de votre entreprise.
 4. Sous **Ce que représente une couleur**, choisissez si une couleur désigne le cours, la personne ou la salle.
@@ -1626,7 +1646,7 @@ Vous voulez que l'application emploie vos mots : un autre nom pour une place, po
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Apparence et libellés** et touchez **Vocabulaire**.
+1. Dans [Espace](app:/workspace-settings?section=appearance), ouvrez **Apparence et libellés** et touchez **Vocabulaire**.
 2. Trouvez un mot avec **Rechercher un mot**, ou touchez **Modifiés seulement** pour voir ce que vous avez renommé.
 3. Touchez le crayon à côté du mot et saisissez le vôtre, pour chaque langue.
 
@@ -1650,7 +1670,7 @@ Vous voulez que l'application porte votre couleur. Choisissez-en une et l'applic
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Apparence et libellés** et touchez **Couleurs**. La ligne est là tant que **Couleurs de l’espace** est activée dans les fonctionnalités.
+1. Dans [Espace](app:/workspace-settings?section=appearance), ouvrez **Apparence et libellés** et touchez **Couleurs**. La ligne est là tant que **Couleurs de l’espace** est activée dans les fonctionnalités.
 2. Touchez l'une des couleurs, ou saisissez un code comme #0F766E dans **Couleur**.
 3. Vérifiez **Ce que cela donne**, en **Clair** et en **Sombre**.
 4. Touchez **Enregistrer**. **Couleurs du produit** supprime les vôtres.
@@ -1718,7 +1738,7 @@ Vous avez dessiné le plan sur une photo et voulez que la pièce apparaisse à t
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), ouvrez **Apparence et libellés**.
+1. Dans [Espace](app:/workspace-settings?section=appearance), ouvrez **Apparence et libellés**.
 2. Faites glisser le curseur **Transparence des tables**. La valeur s'affiche comme **Opacité**.
 3. Touchez **Enregistrer**.
 
@@ -1742,7 +1762,7 @@ Choisissez **Équipements** et **Accessibilité** uniquement pour des faits que 
 
 **Étapes**
 
-1. Ouvrez la [Page publique de l'espace](app:/settings/public-page), ou touchez-la en haut de **Espace**.
+1. Ouvrez la [Page publique de l'espace](app:/settings/public-page), ou touchez-la dans **Espace**, sous **Activité**.
 2. Activez **Visible dans l’annuaire public**.
 3. Choisissez le type d'hôte, et complétez **Description**, **Adresse publique**, **E-mail public**, **Téléphone public** et **Site internet**.
 4. Touchez **Enregistrer et voir la vue externe**.
@@ -2005,7 +2025,7 @@ Vous voulez un fichier contenant le plan et les réglages, pour le garder en sau
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings) et allez à **Modèles et données**.
+1. Ouvrez [Espace](app:/workspace-settings?section=tools) et allez à **Modèles et données**.
 2. Touchez **Exporter l'espace (XML)**.
 
 **Bon à savoir**
@@ -2025,7 +2045,7 @@ Vous voulez appliquer un fichier exporté à un espace.
 
 **Étapes**
 
-1. Dans [Espace](app:/workspace-settings), sous **Modèles et données**, touchez **Importer l'espace (XML)**.
+1. Dans [Espace](app:/workspace-settings?section=tools), sous **Modèles et données**, touchez **Importer l'espace (XML)**.
 2. Choisissez le fichier et lisez l'aperçu : étages, bureaux, tables, places et configuration.
 3. Touchez **Remplacer et importer**.
 

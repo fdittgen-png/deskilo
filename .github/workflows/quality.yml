@@ -35,6 +35,10 @@ on:
         type: choice
         options: ['on', 'off']
         default: 'on'
+      day:
+        description: 'The day the tests believe in, UTC, such as 2027-01-01 08:30 (empty is today)'
+        type: string
+        default: ''
 
 concurrency:
   group: quality-${{ github.ref }}-${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.event_name || 'change' }}
@@ -62,6 +66,12 @@ env:
   # bundled file runs again alone and the lone run is the verdict), except on
   # the nightly and a dispatch with bundle=off, which run every file alone.
   TEST_BUNDLES: ${{ (github.event_name == 'schedule' || inputs.bundle == 'off') && 'off' || 'on' }}
+  # The day the tests believe in (scripts/tests_day.sh). The nightly is two
+  # weeks ahead: a test with a fixed day in it, or one that books for a
+  # tomorrow that is closed, is named before that day stops everybody. At
+  # 23:20 UTC a business in Paris already has the next day. Every other run
+  # believes in today, unless a dispatch asks for another day.
+  TESTS_DAY: ${{ github.event_name == 'schedule' && '+14 days 23:20' || inputs.day || '' }}
 
 jobs:
   # #3670 — a push to master whose tree a pull request already tested green
@@ -273,9 +283,9 @@ jobs:
       - name: l10n gate — the ARB pipeline is clean and committed
         run: |
           dart run tool/build_arb.dart
-          flutter gen-l10n
+          dart run tool/build_l10n.dart
           git diff --exit-code -- lib/l10n \
-            || { echo "::error::lib/l10n drift — run 'dart run tool/build_arb.dart && flutter gen-l10n' and commit (HARD RULE #4)"; exit 1; }
+            || { echo "::error::lib/l10n drift — run 'dart run tool/build_arb.dart && dart run tool/build_l10n.dart' and commit (HARD RULE #4)"; exit 1; }
 
       # #1446 C5a — HARD RULE 3, enforced: the generated code is what
       # build_runner writes for this tree. This job compiles what is
@@ -642,7 +652,8 @@ jobs:
     # #3166 — before the four-way split: 22.8 min (money and workspace)
     # and 22.7 min (other); after it 809-1157 s per job over three green
     # runs (largest 19.3 min). 30 minutes leaves 55 % headroom.
-    timeout-minutes: 30
+    # Bundled it takes 15; the nightly runs every file alone, 28 on 25 December.
+    timeout-minutes: 45
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
@@ -1602,6 +1613,20 @@ jobs:
           { echo "# source $GITHUB_SHA"; bash scripts/pgtap_run.sh "$DB_URL" 2>&1; } | tee report-pgtap.log
           python3 -B scripts/workspace_alignment_check.py "$DB_URL" | tee report-alignment.log
 
+      # The same files on the day of TESTS_DAY, as well as on today's: the
+      # nightly's, or one asked for by hand. Right after the disciplines and in
+      # four copies, so that this machine soon has the right time again.
+      - name: Database disciplines on another day
+        id: pgtap_day
+        if: steps.migrations.outcome == 'success'
+        continue-on-error: true
+        env:
+          DB_URL: ${{ steps.migrations.outputs.db-url }}
+          PGTAP_JOBS: '4'
+        run: |
+          [ -n "$TESTS_DAY" ] || { echo "no other day is asked for"; exit 0; }
+          bash scripts/tests_day.sh machine bash scripts/pgtap_run.sh "$DB_URL"
+
       # #1313 — the policies the migrations actually build, read from the
       # replay and never parsed out of the SQL: 0030 creates a policy 0051
       # drops with its table, and a text parser still expects it. The
@@ -1818,6 +1843,7 @@ jobs:
           bash scripts/job_gate.sh \
             "Migration safety=${{ steps.migrations.outcome }}" \
             "Database disciplines=${{ steps.pgtap.outcome }}" \
+            "Database disciplines on another day=${{ steps.pgtap_day.outcome }}" \
             "Policies equal the migrations=${{ steps.policies.outcome }}" \
             "Effective contract=${{ steps.contract.outcome }}" \
             "Restore drill=${{ steps.restore.outcome }}" \
@@ -2443,6 +2469,12 @@ jobs:
           [ "${{ steps.dl_database_archive.outcome }}" = "success" ] || missing+=("dl_database_archive:quality-database-archive")
           [ "${{ steps.dl_database_topology.outcome }}" = "success" ] || missing+=("dl_database_topology:quality-database-topology")
           bash scripts/fallback_attempt_rows.sh report "${missing[@]}"
+
+      - name: The day the tests believed in
+        if: always() && env.TESTS_DAY != ''
+        run: |
+          printf '### The tests of this run believed it was %s\n\nA test that is red here and green today has a fixed day in it, or books for a tomorrow that is closed: the test is what needs the repair.\n' \
+            "$(bash scripts/tests_day.sh day)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: DESKILO QUALITY REPORT
         if: always()

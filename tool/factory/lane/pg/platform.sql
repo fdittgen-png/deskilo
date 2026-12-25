@@ -66,8 +66,15 @@ create schema vault; grant usage on schema vault to service_role;
 create table vault.secrets (id uuid primary key default gen_random_uuid(), name text, description text not null default '', secret text not null, key_id uuid, nonce bytea, created_at timestamptz not null default now(), updated_at timestamptz not null default now());
 create unique index secrets_name_idx on vault.secrets (name) where name is not null;
 create view vault.decrypted_secrets as select id, name, description, secret, secret as decrypted_secret, key_id, nonce, created_at, updated_at from vault.secrets;
-create function vault.create_secret(new_secret text, new_name text default null, new_description text default '', new_key_id uuid default null) returns uuid language sql security definer set search_path = '' as
+create function vault.create_secret(new_secret text, new_name text default null, new_description text default '', new_key_id uuid default null) returns uuid language sql security definer set search_path = '' set vault.door = 'open' as
   $f$ insert into vault.secrets (secret, name, description) values ($1, $2, $3) returning id $f$;
-create function vault.update_secret(secret_id uuid, new_secret text default null, new_name text default null, new_description text default null, new_key_id uuid default null) returns void language sql security definer set search_path = '' as
+create function vault.update_secret(secret_id uuid, new_secret text default null, new_name text default null, new_description text default null, new_key_id uuid default null) returns void language sql security definer set search_path = '' set vault.door = 'open' as
   $f$ update vault.secrets s set secret = coalesce($2, s.secret), name = coalesce($3, s.name), description = coalesce($4, s.description), updated_at = now() where s.id = $1 $f$;
+-- 25 Dec: the server's role reads and deletes secrets and writes them only through these two functions. A superuser runs here,
+-- so a trigger refuses what the server refuses (a test that updated the table was red on the server only).
+create function vault.server_refuses() returns trigger language plpgsql set search_path = '' as $f$ begin
+  if current_setting('vault.door', true) = 'open' then return null; end if;
+  raise insufficient_privilege using message = 'permission denied for table secrets',
+    hint = 'The server lets nobody write secrets but vault.create_secret and vault.update_secret.'; end $f$;
+create trigger server_refuses before insert or update on vault.secrets for each statement execute function vault.server_refuses();
 revoke execute on all functions in schema vault from public; grant execute on all functions in schema vault to service_role, postgres; grant select, delete on vault.secrets, vault.decrypted_secrets to service_role;

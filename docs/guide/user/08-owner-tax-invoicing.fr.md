@@ -24,10 +24,9 @@ Vous voulez savoir, avant de vous y fier, quelles factures DesKilo émet lui-mê
 
 | Situation | Dans l'application | Hors de l'application |
 |---|---|---|
-| Un espace dans l'Union européenne, au Royaume-Uni, en Suisse ou au Canada, assujetti à la TVA ou hors du champ de la TVA | Factures émises, numérotées, envoyées et suivies | — |
+| Un espace dans l'Union européenne, au Royaume-Uni, en Suisse ou au Canada, qu'il facture la TVA ou non | Factures émises, numérotées, envoyées et suivies | — |
 | Un poste, un bureau ou une salle, quel que soit le client, même à l'étranger | Émis avec votre TVA : le lieu de la prestation est le bâtiment | — |
 | Un espace dans un autre pays | Réservations, relevés et paiements | Les factures, avec votre comptable |
-| Le régime d'exonération de TVA | — | Les factures, avec votre comptable |
 | Autoliquidation, export, acheteur exonéré | Enregistré sur le membre | Les factures, avec votre comptable |
 | Facturation électronique | Le fichier EN 16931, déposé sur la plateforme que vous configurez | Le choix de la plateforme et ce que le dispositif national vous demande |
 | Comptabilité | Des exports reconstruits à partir des factures et des paiements | Le grand livre, la clôture et les comptes |
@@ -51,7 +50,7 @@ Vous voulez que vos factures vous désignent correctement : qui vous êtes, comm
 
 **Étapes**
 
-1. Ouvrez [Espace de coworking](app:/workspace-settings) et touchez **Identité légale et facturation électronique**, ou allez directement à [Identité légale et facturation électronique](app:/legal-identity).
+1. Ouvrez [Espace](app:/workspace-settings?section=payments) et touchez **Identité légale et facturation électronique**, ou allez directement à [Identité légale et facturation électronique](app:/legal-identity).
 2. Avancez de haut en bas : le régime de TVA d'abord, puis les identifiants, l'adresse et les **Mentions de facturation**.
 3. Touchez **Enregistrer** : le bouton reste visible sous la page et n'est proposé qu'une fois quelque chose modifié. Dans une fenêtre large, le nom de chaque section se tient à côté de ses champs.
 
@@ -442,7 +441,7 @@ Votre numéro d'identification à la TVA figure sur vos factures et vos factures
 
 **Bon à savoir**
 
-- Le champ apparaît pour les régimes exonéré et assujetti. Hors du champ de la TVA, il est remplacé par le numéro d'immatriculation.
+- Le champ se trouve à côté du numéro d'immatriculation, quelle que soit votre réponse sur la TVA. Hors du champ de la TVA, c'est le numéro d'immatriculation qui vous identifie.
 - Vos membres ont leur propre numéro de TVA dans leurs réglages, pour leurs documents.
 
 **Voir aussi:** [Numéro d'immatriculation](help:user.money.legal.legal-id)
@@ -459,13 +458,14 @@ Quand aucune TVA n'est facturée, la loi exige généralement que le motif soit 
 **Étapes**
 
 1. Ouvrez [Identité légale et facturation électronique](app:/legal-identity).
-2. Saisissez le fondement juridique dans **Motif de non-application de la TVA**, par exemple « TVA non applicable, art. 293 B du CGI ».
-3. Touchez **Enregistrer**.
+2. Sous **Facturez-vous la TVA ?**, lisez la phrase que vos factures impriment. L'app la tire de votre réponse et de votre pays.
+3. Pour un autre motif, touchez **Utiliser un autre texte** et saisissez-le dans **Motif de non-application de la TVA**.
+4. Touchez **Enregistrer**.
 
 **Bon à savoir**
 
-- L'app ne peut pas savoir quel fondement s'applique à vous. Prenez la formulation exacte auprès de votre comptable.
-- La formulation est imprimée sur la facture. Pour l'instant, l'app n'émet pas elle-même de factures sous le régime d'exonération : elles sont émises hors de l'app avec votre comptable.
+- L'app propose la phrase habituelle. Votre comptable confirme que c'est bien celle qui s'applique à vous.
+- La phrase est imprimée sur chaque facture sans TVA, y compris celles d'une petite entreprise. L'app émet elle-même ces factures.
 
 **Voir aussi:** [Régime de TVA](help:user.money.vat.regime)
 
@@ -480,13 +480,13 @@ Si vous êtes hors du champ de la TVA, votre numéro d'immatriculation vous iden
 
 **Étapes**
 
-1. Réglez **Régime de TVA** sur **Hors du champ de la TVA**.
+1. Sous **Facturez-vous la TVA ?**, choisissez **Notre activité est hors du champ de la TVA (association, organisme public)**.
 2. Saisissez le numéro dans **Numéro d'immatriculation**.
 3. Touchez **Enregistrer**.
 
 **Bon à savoir**
 
-- Sous les autres régimes, ce champ est remplacé par le numéro de TVA.
+- Le champ se trouve à côté du numéro de TVA, quelle que soit votre réponse sur la TVA.
 - Une association utilise en général son immatriculation (par exemple le RNA, ou le SIRET s'il est attribué).
 
 **Voir aussi:** [Registre du commerce](help:user.money.legal.registration)

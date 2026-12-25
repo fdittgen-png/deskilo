@@ -212,7 +212,7 @@ void main() {
       expect(draft.summary.supplierId, supplier);
       expect(draft.summary.reference, 'R-2026-0012');
       expect(draft.summary.currency, 'EUR');
-      expect(draft.summary.receivedOn, DateTime(2026, 12)); // the 1st
+      expect(draft.summary.originalDate, DateTime(2026, 12)); // the 1st
       expect(draft.dueOn, DateTime(2026, 12, 31));
       final line = draft.lines.single;
       expect(line.grossCents, 125000);

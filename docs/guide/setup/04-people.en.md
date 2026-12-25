@@ -179,7 +179,7 @@ You want an invitation that sounds like your space, in the language of the perso
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings) and go to **Community & invitations**.
+1. Open [Workspace](app:/workspace-settings?section=community) and go to **Community & invitations**.
 2. Under **Message language** choose the language you write for. The row opens on your workspace language.
 3. Write the text. Tap a tag to insert it where the cursor is. The limit is 2000 characters.
 4. Repeat for each language your members use, then tap **Save**.
@@ -253,7 +253,7 @@ Every domain starts with **Inherits default**: one validation by any administrat
 | **Owner must always validate** | One of the yes answers must come from an owner. | |
 | **The owner may validate their own** | The owner's own request is not left waiting for someone else. An administrator never gets this. | **Chained validations** |
 | **One after another** | The second is asked once the first has said yes. | **Chained validations** |
-| **Only above this amount** | Below it, the act applies at once. Money domains only. | **Chained validations** |
+| **Only above this amount** | Below it, the act applies at once. The amount is in the space's own currency. Money domains only. | **Chained validations** |
 | **Admins delete without validation** / **Owners delete without validation** | Their own **Booking deletion** settles itself and stays marked as auto-validated. Off by default. | |
 
 <p><img src="images/setup-people-validation-sheet.en.jpg" width="280"></p>
@@ -323,7 +323,7 @@ You want to be sure that every request you create a rule for can be answered. A 
 
 1. Open [Validation rules](app:/validation) and read each customised card: "All admins — any 2" means two people.
 2. Open [Members & plans](app:/members). Count the active owners and administrators. Paused and exited people do not count.
-3. Open **Setting up this space** in [Workspace](app:/workspace-settings). The area **Roles and who validates requests** says "A policy asks for more validators than this space has" when it counts too few. The area then becomes required, whatever the kind of request, and [What needs you](help:user.collaborate.attention) raises it.
+3. Open **Setting up this space** in [Workspace](app:/workspace-settings?section=business). The area **Roles and who validates requests** says "A policy asks for more validators than this space has" when it counts too few. The area then becomes required, whatever the kind of request, and [What needs you](help:user.collaborate.attention) raises it.
 4. Open [Events](app:/events). **To decide** shows what is waiting, and a row shows "1/2 validations".
 
 **Good to know**

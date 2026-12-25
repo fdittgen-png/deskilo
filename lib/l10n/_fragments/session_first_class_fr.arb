@@ -1,0 +1,12 @@
+{
+  "sessionNoRoomYet": "Pas encore de salle",
+  "sessionClassNew": "Nouveau cours",
+  "sessionClassName": "Nom du cours",
+  "sessionTeacherYou": "Vous ({name})",
+  "sessionTeacherYouAlone": "Vous",
+  "sessionTimetableChooseDay": "Choisissez au moins un jour.",
+  "refusalClassMalformed": "Le cours n'a pas pu être lu. Rechargez l'application et enregistrez à nouveau.",
+  "refusalClassWeekdays": "Choisissez chaque jour de la semaine une seule fois.",
+  "refusalClassTeacherUnknown": "Cette personne ne donne plus de cours ici. Choisissez-en une autre.",
+  "refusalClassOwnNameMissing": "Votre compte n'a pas encore de nom. Indiquez-le dans votre profil, puis enregistrez à nouveau."
+}

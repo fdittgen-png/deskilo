@@ -93,7 +93,7 @@ Usted quiere ver lo que ha ocurrido en el espacio y lo que espera una respuesta.
 
 **Pasos**
 
-1. Toque **Eventos** en la barra superior (el icono de bandeja con un número), o abra [Eventos](app:/events) desde el menú. La página se abre en **Alertas**.
+1. Toque **Eventos** en la barra superior (el icono de bandeja con un número), o abra [Eventos](app:/events) desde el menú. La página se abre en **Avisos**.
 2. Lea **Por decidir** arriba del todo: las solicitudes que le necesitan. Lo que espera a otra persona está plegado bajo **A la espera de otras personas**; tóquelo para ver a quién.
 3. Lea el flujo de debajo. Cada fila dice lo que ha ocurrido; un reloj de arena significa pendiente, una marca verde significa confirmado. Las filas de dinero muestran quién las validó y cuándo.
 4. Toque **Filtrar** y acote el flujo con los chips: **Todos**, **Mensajes**, **Reserva**, **Registros**, **Dinero**, **Miembros**, y después **No leídos** o **Leído**.
@@ -296,7 +296,7 @@ Usted quiere que las confirmaciones se recojan en orden, de modo que la segunda 
 
 - La siguiente validación se solicita cuando la anterior ha pasado, y el rastro de validación numera cada paso.
 - Es más lento; úselo cuando el orden importa.
-- En las reglas de dinero también puede fijar **Solo por encima de este importe**: los importes menores se aplican de inmediato.
+- En las reglas de dinero también puede fijar **Solo por encima de este importe**: los importes menores se aplican de inmediato. El importe está en la moneda de su espacio, con sus decimales. Un texto que no es un importe no se guarda.
 
 **Véase también:** [Validaciones requeridas](help:user.validation.required-count)
 
@@ -367,7 +367,7 @@ Usted quiere todas sus conversaciones en una sola lista, sea cual sea el espacio
 - Solo las personas de una conversación pueden abrirla; los propietarios y administradores de un espacio no pueden leerla. Los mensajes no están cifrados de extremo a extremo: quien gestiona el servidor donde vive una conversación puede acceder a ella técnicamente. Vea [Sus datos, sus derechos](help:user.privacy.consent).
 - Un mensaje que ha escrito muestra una marca cuando se entrega y una doble marca azul cuando se lee.
 - Una conversación archivada conserva su historial. Una silenciada permanece callada, pero se sigue contando.
-- Desde el espacio, **Abrir mi mensajería** (en Alertas) conduce hasta aquí.
+- Desde el espacio, **Abrir mi mensajería** (en Avisos) conduce hasta aquí.
 
 **Véase también:** [Escribir a un miembro](help:user.collaborate.contact) · [Iniciar una conversación o un grupo](help:user.collaborate.messages-new)
 

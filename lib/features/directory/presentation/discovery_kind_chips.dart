@@ -55,6 +55,7 @@ class DiscoveryKindChips extends StatelessWidget {
       ],
     ];
     return MeChipLine(
+      key: const ValueKey('directory-kind-chips'),
       label: l10n.discoveryKindsLabel,
       // where facts are asked for, the line begins with them
       chosen: asked.isNotEmpty ? null : kinds.indexWhere((kind) => kind.code == selected) + 1,

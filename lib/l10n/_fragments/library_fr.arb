@@ -6,7 +6,8 @@
   "libraryStartFrom": "Partir de la bibliothèque",
   "libraryYours": "Vos modèles",
   "libraryEmpty": "Rien ici pour l'instant. Enregistrez cet espace comme modèle, ou attendez qu'on en partage un avec vous.",
-  "libraryCounts": "{levels, plural, one{{levels} niveau} other{{levels} niveaux}} · {desks, plural, one{{desks} table} other{{desks} tables}} · {seats, plural, one{{seats} place} other{{seats} places}}",
+  "libraryNoFloorPlan": "Sans plan",
+  "libraryCounts": "{levels, plural, one{{levels} étage} other{{levels} étages}}, {desks, plural, one{{desks} table} other{{desks} tables}}, {seats, plural, one{{seats} place} other{{seats} places}}",
   "@libraryCounts": {
     "placeholders": {
       "levels": {
@@ -96,8 +97,8 @@
   "onboardingCreateWithoutTemplate": "Créer sans modèle",
   "onboardingTemplateSetsUp": "Configure : {groups}",
   "onboardingStartFrom": "Partir de",
-  "onboardingStartEmpty": "Espace vide",
-  "onboardingStartEmptyDesc": "Dessinez votre propre plan sur une toile vierge.",
+  "onboardingStartEmpty": "Plan vide",
+  "onboardingStartEmptyDesc": "Vous dessinez vos salles et vos tables vous-même, ou vous les ajoutez plus tard.",
   "libraryProcessOn": "{feature} activé",
   "@libraryProcessOn": {
     "description": "Template apply preview (#1330): a feature the group switches on, under its process",
@@ -120,6 +121,12 @@
   "@libraryProcessTechnical": {
     "description": "Template apply preview (#1330): the heading for reserved capabilities no process lists"
   },
-  "onboardingTemplatesFailedEmpty": "Les modèles n’ont pas pu être chargés : cet espace démarrerait vide. Revenez en arrière pour réessayer.",
+  "templateTinyName": "Un petit espace",
+  "templateTinyDescription": "De quoi réserver, scanner et tout découvrir dès la première minute.",
+  "templateAssociationFrName": "Association de coworking (France)",
+  "templateAssociationFrDescription": "Pour une association de coworking en France : demi-journées du lundi au vendredi, jours fériés, cotisations à 50 % et 100 %, deux carnets pour qui ne cotise pas, les rôles du bureau et deux étages prêts à réserver.",
+  "templatePlanPictureLabel": "Plan de {name} : {contents}",
+  "onboardingShowAllPlans": "{count, plural, one{Afficher tous les plans ({count})} other{Afficher tous les plans ({count})}}",
+  "onboardingPlansLoading": "Chargement des plans…",
   "templateResultCount": "{count, plural, =0{Aucun modèle affiché} one{1 modèle affiché} other{{count} modèles affichés}}"
 }

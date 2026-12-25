@@ -59,6 +59,7 @@ import 'seed/demo_room_seed.dart';
 import 'seed/demo_session_seed.dart' show demoStudioDaliaSupplier, demoStudioEmilSupplier;
 import 'seed/demo_shop_seed.dart' show seedShopBillingCustomers;
 import 'seed/demo_studio_fees.dart' show seedStudioFeeBill;
+import 'seed/demo_studio_history_money.dart' show demoStudioHistoryOf;
 import 'seed/demo_trade_city_seed.dart';
 import 'seed/demo_valuation_seed.dart';
 
@@ -75,6 +76,12 @@ class DemoSpaceStores {
     required this.accounting,
     required this.figures,
   });
+
+  /// The money store and the leases write their periods where the space's commitments page lists them.
+  void _shareContractPeriods() {
+    bank.money.contractPeriods = figures.commitments;
+    figures.contracts.lease.periods = DemoLeasePeriods(figures.commitments, clock: bank.money.clock);
+  }
 
   /// The bank names a customer who is no member, as the server does; the page knows the members' names itself.
   void _nameBankCustomers() => bank.memberName = (id) =>
@@ -127,7 +134,9 @@ class DemoSpaceStores {
 /// The stores of the space [key], built for [fixture]'s session (when first
 /// read, see `DemoFixture.stores`).
 DemoSpaceStores buildDemoSpaceStores(DemoFixture fixture, DemoSpaceKey key) =>
-    _storesOf(fixture, key).._nameBankCustomers();
+    _storesOf(fixture, key)
+      .._nameBankCustomers()
+      .._shareContractPeriods();
 
 /// The stores of [key] as its seed makes them.
 DemoSpaceStores _storesOf(DemoFixture fixture, DemoSpaceKey key) =>
@@ -143,7 +152,11 @@ DemoSpaceStores _storesOf(DemoFixture fixture, DemoSpaceKey key) =>
       DemoSpaceKey.freelancer => _freelancer(fixture),
       DemoSpaceKey.shop => _shop(fixture), // #4954
       // #4352 -- the supplier Emil's own studio is, whom his engagement names
-      DemoSpaceKey.studio => _withPurchases(fixture, key, seed: (bought) => seedStudioFeeBill(bought, fixture.seededAt))
+      DemoSpaceKey.studio => _withPurchases(
+        fixture,
+        key,
+        seed: (bought) => seedStudioFeeBill(bought, demoStudioHistoryOf(fixture.space(key).money)!),
+      )
         ..buying.suppliers.suppliers.addAll([demoStudioEmilSupplier, demoStudioDaliaSupplier]),
       DemoSpaceKey.pilates => _withPurchases(
         fixture,

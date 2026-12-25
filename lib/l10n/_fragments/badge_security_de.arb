@@ -2,7 +2,7 @@
   "eventTypeBadgeSecurityAlert": "Schutz der Badge-Anmeldung",
   "eventBadgeSecurityAlert": "Die Badge-Anmeldung ist nach {failures, plural, one{1 Fehlversuch} other{{failures} Fehlversuchen}} innerhalb von {minutes, plural, one{1 Minute} other{{minutes} Minuten}} gesperrt. Prüfen Sie die Badges und bitten Sie Mitglieder, sich bis zum Ablauf der Sperre per E-Mail anzumelden.",
   "badgePinReviewNotice": "Die Länge dieser älteren PIN ist unbekannt oder unterschreitet das aktuelle Minimum. Bitten Sie das Mitglied, sie in den eigenen Einstellungen zu ändern. Die bisherige PIN bleibt gültig.",
-  "settingLabelSecurityBadgeWorkspaceFailureLimit": "Grenze für Badge-Fehlversuche im Bereich",
+  "settingLabelSecurityBadgeWorkspaceFailureLimit": "Falsche PINs, nach denen Badges für alle gesperrt sind",
   "settingHintSecurityBadgeWorkspaceFailureLimit": "Verschiedene Badges des Bereichs mit falscher PIN innerhalb des Sperrzeitraums, bevor die Anmeldung gesperrt und die Eigentümer benachrichtigt werden. Ein einzelnes Badge erreicht die Grenze nicht. Die Grenze kann nur gesenkt werden.",
   "@eventBadgeSecurityAlert": {
     "placeholders": {

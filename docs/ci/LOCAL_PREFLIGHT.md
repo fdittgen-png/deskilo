@@ -32,7 +32,7 @@ says which generated files it had to rewrite.
 | input | generator |
 |---|---|
 | a `.dart` source whose `.g.dart` or `.freezed.dart` sibling is checked in | `build_runner build`, first — the capability page's standings depend on the sibling (#1446 C5a) |
-| `lib/l10n/_fragments/**` | `build_arb.dart`, then `flutter gen-l10n` |
+| `lib/l10n/_fragments/**` | `build_arb.dart`, then `build_l10n.dart` |
 | `workspace_feature.dart` | `build_feature_registry_sql.dart`, `build_builtin_templates.dart` |
 | `workspace_process.dart` | `build_process_catalogue.dart`, `build_process_labels.dart` |
 | `docs/wiki/**` | `build_help.dart` |
@@ -41,7 +41,7 @@ says which generated files it had to rewrite.
 | any hand-written `lib/**.dart` | `l10n_audit.dart` |
 
 The order in `tool/preflight/preflight.dart` is the dependency order: the
-ARB aggregate is built before `gen-l10n` reads it, and the applied
+ARB aggregate is built before `build_l10n.dart` reads it, and the applied
 baseline is recorded before the instance bundle reads it.
 
 ## What it deliberately does not do

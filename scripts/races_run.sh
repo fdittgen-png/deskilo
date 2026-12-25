@@ -39,6 +39,7 @@ scripts/invoice_goods_race.sh
 scripts/invoice_twice_race.sh
 scripts/session_timetable_race.sh
 scripts/session_price_race.sh
+scripts/session_sale_share_race.sh
 scripts/session_place_settle_race.sh
 scripts/session_course_race.sh
 scripts/session_fee_race.sh
@@ -50,6 +51,7 @@ scripts/session_room_reservation_race.sh
 scripts/session_room_hire_race.sh
 scripts/invoice_void_return_race.sh
 scripts/counter_return_race.sh
+scripts/till_second_person_race.sh
 scripts/reimbursement_offset_race.sh
 scripts/supplier_credit_race.sh
 scripts/supplier_refund_race.sh
@@ -57,12 +59,14 @@ scripts/business_link_code_race.sh
 scripts/purchase_decision_race.sh
 scripts/credit_move_match_race.sh
 scripts/bank_refund_part_race.sh
+scripts/bank_line_spread_race.sh
 scripts/capability_state_race.sh
 scripts/stock_variant_race.sh
 scripts/stock_receipt_race.sh
 scripts/till_last_lot_race.sh
 scripts/till_last_weight_race.sh
 scripts/einvoice_claim_race.sh
+scripts/einvoice_filing_race.sh
 scripts/receipted_replay_race.sh
 scripts/settlement_record_race.sh
 scripts/feature_flags_race.sh

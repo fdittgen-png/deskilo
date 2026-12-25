@@ -128,18 +128,6 @@
       }
     }
   },
-  "financesSelectionInvoiceAmount": "{number} · {amount}",
-  "@financesSelectionInvoiceAmount": {
-    "description": "#3556 Confirmation: one invoice and what it still owes",
-    "placeholders": {
-      "number": {
-        "type": "String"
-      },
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "financesPayThen": "This pays the first month. Then: {months}.",
   "@financesPayThen": {
     "description": "#3556 Confirmation of an online payment of several months: the oldest is paid now, these follow; {months} lists them with their amounts",

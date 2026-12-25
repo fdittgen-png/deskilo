@@ -1,7 +1,7 @@
 {
   "settingLabelSessionsAppointmentHoldMinutes": "Citas: tiempo reservado mientras se paga el anticipo",
   "settingHintSessionsAppointmentHoldMinutes": "Cuántos minutos queda reservada una cita que pide un anticipo mientras la persona lo paga. Si no se ha pagado para entonces, la hora vuelve a quedar libre y la factura del anticipo se anula con una factura rectificativa. La reserva termina antes de que termine la cancelación gratuita.",
-  "settingLabelSessionsAppointmentDepositPercent": "Citas: anticipo (% del precio)",
+  "settingLabelSessionsAppointmentDepositPercent": "Citas: anticipo, como parte del precio",
   "settingHintSessionsAppointmentDepositPercent": "La parte del precio de una cita que se paga como anticipo al reservarla; 0 no pide ninguno. Solo se pide un anticipo donde el país de la empresa lo factura (hoy Francia y el Reino Unido); en otros lugares, un servicio que lo pide no se puede reservar. Un servicio puede fijar el suyo.",
   "settingLabelSessionsAppointmentMaxUnpaidDeposits": "Citas: anticipos sin pagar por persona",
   "settingHintSessionsAppointmentMaxUnpaidDeposits": "Cuántas citas con el anticipo sin pagar puede tener una persona a la vez. Otra se rechaza hasta que una se pague o termine su reserva.",

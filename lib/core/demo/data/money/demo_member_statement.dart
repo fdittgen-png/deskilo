@@ -15,9 +15,9 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 // The whole database, links included: loading it replaces the process-wide one, and a smaller one
 // (latest.dart) would drop every link name, UTC among them, for every later reader of the app.
-import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../time/zone_database.dart';
 import '../credit_repository.dart';
 import '../demo_money.dart';
 import '../reservation_repository.dart';
@@ -41,8 +41,6 @@ typedef DemoStatementSource = ({
 /// 0109 #446): the Demo's spaces set no other.
 const _halfBoundaryMinutes = 12 * 60;
 
-bool _tzReady = false;
-
 /// The source of the space [workspaceId] in [workspaces], [reservations] and
 /// [credits]; [actor] is the member the session acts as.
 DemoStatementSource demoStatementSource(
@@ -52,10 +50,7 @@ DemoStatementSource demoStatementSource(
   required String Function() actor,
   FakeCreditRepository? credits,
 }) {
-  if (!_tzReady) {
-    tzdata.initializeTimeZones();
-    _tzReady = true;
-  }
+  loadTimeZones();
   final zone = tz.getLocation(
     workspaces.workspaces.firstWhere((w) => w.id == workspaceId).timezone,
   );

@@ -1,6 +1,5 @@
 {
   "@@locale": "fr",
-  "myBusinessesFacePersonal": "Personnel",
   "myBusinessesFaceBusinesses": "Mes activités",
   "myBusinessesIntro": "Ce que chacune de vos activités doit encore recevoir. Les montants sont tenus par activité et par devise : ils ne sont jamais additionnés ni compensés avec ce que l'activité doit.",
   "myBusinessNothingOwed": "Rien n'est dû à cette activité.",

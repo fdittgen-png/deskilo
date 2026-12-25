@@ -517,11 +517,11 @@ You want to turn one single feature on or off.
 
 You run a studio, a practice or a salon rather than a coworking space, and want the app to match. The setup guide asks it on its first step; you can change it here later.
 
-<!-- image: user-workspace-settings--business-kind -->
+<p><img src="images/user-workspace-settings--business-kind.en.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings).
+1. Open [Workspace](app:/workspace-settings?section=business), section **Business**.
 2. Tap **What kind of business is it?**, choose a kind and, if the business is several things, tick further kinds below (optional).
 3. Read the lists **Comes on** and **Goes off**, untick what you do not want, then tap **Use this**.
 
@@ -536,6 +536,7 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 - **Freelancer** is for one person who sells services to customers: it keeps places off and switches on invoicing, billing customers, quotes and purchases, and never a provider, messages or a public page.
 - **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist, corner shop, wholesale or another shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till; RFID tags are offered, never proposed.
+- **Association** is for a club, an association or a cooperative. It keeps places off and proposes a fee for each member, invoices, purchases, messages, documents and events. An expense or a payment waits for a decision; whoever is alone decides alone.
 - Me names the kind each of your businesses set, beside its country and currency.
 
 **See also:** [Features](help:user.features.processes)
@@ -545,14 +546,14 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 **Audience:** Owner · Administrator with the permission
 
-You want the space to know where it is established. **Workspace** opens on **General details**.
+You want the space to know where it is established. **Workspace** lists its sections: on a computer the list stays beside the section you read, on a phone the list comes first and a section opens in its place.
 
 <p><img src="images/user-workspace-settings--country.en.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings).
-2. Under **General details**, pick the **Country**.
+1. Open [Workspace](app:/workspace-settings?section=general), section **General details**.
+2. Pick the **Country**.
 3. Tap **Save** at the bottom.
 
 **Good to know**
@@ -574,7 +575,7 @@ You want prices and days to be counted the way your space counts them.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), under **General details**, pick the **Currency**.
+1. In [Workspace](app:/workspace-settings?section=general), under **General details**, pick the **Currency**.
 2. Search for the **Time zone** and choose it.
 3. Tap **Save**.
 
@@ -596,7 +597,7 @@ You want invitations and documents to speak the language of your community.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), under **General details**, open **Workspace language**.
+1. In [Workspace](app:/workspace-settings?section=general), under **General details**, open **Workspace language**.
 2. Pick a language, or **Sender's app language**.
 3. Tap **Save**.
 
@@ -614,11 +615,11 @@ You want invitations and documents to speak the language of your community.
 
 You want your invoices and letters printed on the paper your country uses.
 
-<!-- image: user-workspace-settings--paper -->
+<p><img src="images/user-workspace-settings--paper.en.jpg" width="280"></p>
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), under **General details**, open **Paper of the documents**.
+1. In [Workspace](app:/workspace-settings?section=general), under **General details**, open **Paper of the documents**.
 2. Keep the paper usual in your country, or pick another one it allows.
 3. Tap **Save**.
 
@@ -642,7 +643,7 @@ Master data is the lists your business is set up with and that its pickers read:
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Master data**, or choose **Master data** under **Workspace setup** in the menu.
+1. In [Workspace](app:/workspace-settings?section=appearance), open **Master data**, or choose **Master data** under **Workspace setup** in the menu.
 2. Type in **Search** to keep only the cards whose name matches.
 3. Tap a card and edit its records on the screen it opens.
 
@@ -700,7 +701,7 @@ You keep the rooms your sessions are given in: their kind and how many people ea
 
 - The card shows when the **Classes and appointments** feature is on and you may manage the services.
 - Two rooms in use never share a name. A room is never deleted: retire it, and bring it back from the retired list.
-- **Kind of room** is matched with the kind of room a service asks for; leave it empty for any kind.
+- **Kind of room** is matched with the kind of room a service asks for; leave it empty for any kind. Choose one from the list, or make another one with **New kind**; two spellings of the same word are one kind.
 
 **See also:** [Practitioners](help:user.sessions.practitioners)
 
@@ -722,6 +723,7 @@ You keep who gives your sessions, the services each one gives, and when they wor
 - Only services offered as a session can be chosen: with none, the sheet says so.
 - The public page shows a practitioner only once they agreed to it themselves; changing the name or the lines asks again.
 - A practitioner is never deleted: retire them, and bring them back from the retired list.
+- **Account** links the person to their membership: open them and tap **Change**, then choose an active member who is no practitioner yet. They then find the classes they give under their own, and are told; **Take the link back** ends it, and statements confirmed for them stay theirs. It is written at once, not with **Save**, and asks for the right to manage the services and the right to manage the members.
 - A teacher who runs their own business on the app can be linked to it, with its consent: open the teacher and use **Linked business** (see [Work with a linked business](help:user.money.customers.link) for the code).
 
 <!-- anchor: user.sessions.practitioners.hours -->
@@ -753,7 +755,7 @@ You put your classes on the week once; their sessions are made for the coming we
 **Steps**
 
 1. Open **Master data** and tap **Timetable**.
-2. Tap **Add a class to the week**, choose the **Class**, the **Teachers and organisers** (the **Practitioner**, where one person leads each class), the **Room** and the **Day**, and set the time.
+2. Tap **Add a class to the week**, choose the **Class** or **New class** (see [Your first class](help:user.sessions.timetable.first)), the **Teachers and organisers** (the **Practitioner**, where one person leads each class), the **Room** or **No room yet**, and the **Day**. Set the **Start time**.
 3. Check **Duration in minutes** and **Places** (they start from the class's own) and the **First day**, then save: the page says how many sessions were made.
 
 **Good to know**
@@ -763,11 +765,28 @@ You put your classes on the week once; their sessions are made for the coming we
 - A session is never made on a closure day or a public holiday; a Saturday or Sunday class is made like any other.
 - Tap the line at the top that says how many weeks ahead sessions are made, then **Weeks ahead**, to change how many weeks ahead the sessions are made; every hour the next ones are added.
 - A practitioner or a room already busy at that time is refused, and the message names the day.
-- **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
+- Under **More**, **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
 - Retiring an entry takes away its sessions nobody booked; a booked session stays as it is. **Retired** lists such classes, to bring them back.
 - When you plan a class you give yourself and have not agreed to be named, the class form asks once: **Show my name to clients**. Only you can agree.
 
 **See also:** [Plan classes in the Calendar](help:user.sessions.planner) · [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
+
+<!-- anchor: user.sessions.timetable.first -->
+#### Your first class
+
+A studio with no classes, teachers or rooms yet puts its first class on the timetable in one form.
+
+1. In **Timetable**, tap **Add a class to the week**. **New class**, **You** and **No room yet** are already chosen.
+2. Fill in the **Name of the class** and its **Price**. Under the price stands what a customer pays.
+3. Tap each **Day** the class is given on, and set the **Start time**.
+4. Check **Duration in minutes** (60) and **Places** (12, or as many as the room holds when it holds fewer), then tap **Save**.
+
+- Several days are saved at once, each with the same time. Each day then stands on the timetable by itself: open it to change that day alone.
+- The class is then one of your **Services**, and whoever gives it one of your **Practitioners**. **You** links your own account; customers read your name only once you agree to it.
+- A class with **No room yet** can be booked: the timetable and the Calendar say so, and customers read no place. Open it later and choose the **Room**.
+- When a day cannot be saved, because the teacher or the room is taken, nothing is saved and the form keeps what you typed.
+
+**See also:** [Offered as a session](help:user.money.services.session) · [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
 
 <!-- anchor: user.sessions.timetable.course -->
 #### A course on the timetable
@@ -918,7 +937,7 @@ Some classes are joined on request: you ask, and the studio accepts or declines.
 **Good to know**
 
 - A request holds no place while it waits. Accepted, your place is booked with the class's rules and what pays for it checked again, and you are told. If the class is full by then, the acceptance is refused and the request keeps waiting, or you go on the waiting list, as the business sets it (**Classes: accepting a request when full**).
-- Requests close 24 hours before the start unless the business changes it (**Classes: requests close before the start**); a request still waiting then lapses.
+- Requests close 24 hours before the start unless the business changes it (**Classes: requests close before the start by**); a request still waiting then lapses.
 - The message holds at most 280 characters unless the business changes it (**Classes: length of a request’s message**); at 0 no message is offered.
 - A request not accepted says so on the class, with the reason when one was given; you may ask again.
 - A course is asked for once, for all its sessions, with **Ask for the course** ([Book a course](help:user.sessions.course)).
@@ -1017,7 +1036,7 @@ When the business gives appointments (a massage, a private class), you book one 
 - Your appointment then appears in **Classes** like a class of one person. While its free cancellation lasts, **Move** beside it opens the free times of the same service: pick one and tap **Move to**. A deposit, paid or still held, and the price follow it to the new time, and the old time is free again.
 - **Cancel** frees the time. Cancelled in time, a paid deposit is returned by a credit note; an unpaid one is cancelled by a credit note, as when its hold ends. Cancelled after the free cancellation, or when you do not come, the service's rules may keep the deposit: the business treats it as its owner chose.
 - When the appointment took place, the rest of the price (the price less the deposit) is invoiced to you, naming the deposit invoice; the two add up to the price.
-- For the business: on the **Services** page, **Deposits kept on a late cancellation** sets how a kept deposit is treated: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. The treatment your country suggests is preselected; confirm it with your accountant, then tap **Confirm this choice**. Until you do, every deposit is returned. The settings' history keeps who chose and when. A credit note is settled with the person as any credit note is (refunded, or set against an invoice); nothing is refunded automatically.
+- For the business: under **Settings values**, below the settings of the appointments and while a deposit is asked (by the business or by one of its services), **Deposits kept on a late cancellation** sets how a kept deposit is treated: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. The treatment your country suggests is preselected; confirm it with your accountant, then tap **Confirm this choice**. Until you do, every deposit is returned. The settings' history keeps who chose and when. A credit note is settled with the person as any credit note is (refunded, or set against an invoice); nothing is refunded automatically.
 - In **Me**, an appointment shows as one, beside your classes and your places. An assistant you connected can book an appointment for you, under the same rules.
 
 <!-- anchor: user.members.client-records -->
@@ -1140,9 +1159,9 @@ The people booked into a class, who came and who did not: check them in as they 
 **Good to know**
 
 - You need the rights **See the rosters of classes** to read a roster and **Check people in to classes** to check people in. Administrators have them by default; others receive them through Role management.
-- Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens (minutes before)**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in (minutes before)**, 0 turns it off), never over a place staff marked as not come. Who checks in too early reads when it opens: **Check-in opens at 12:00.**
+- Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens before the start by**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in opens before the start by**, 0 turns it off), never over a place staff marked as not come. Who checks in too early reads when it opens: **Check-in opens at 12:00.**
 - Beside the time a person came, the roster says how when it was not staff: **Checked in from the app** for a person who checked themselves in, **Checked in at the door** for a badge at the door tablet.
-- The attendance closes 30 minutes after the end by default (setting **Classes: attendance closes (minutes after)**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
+- The attendance closes 30 minutes after the end by default (setting **Classes: attendance stays open after the end for**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
 - After the close, a person marked as not come who did come can still count: tap **Report a late check-in** on their row. It is a request the validators decide (validation rule **Late check-in to a class**); the row stays **Did not come** until it is accepted. Accepted, the person counts as checked in and what their place used comes back once; refused, nothing changes. A place is reviewed once, and there is no time limit for asking.
 - On a session of **Mine** still to come, tap **Ask for a substitute** if you cannot give it. Add a note if you wish and tap **Send the request**: those who plan sessions receive it once and decide it (validation rule **Substitute for a session**). You remain the session's practitioner until a planner changes it; while a request is open, a second one for the same session is refused.
 - Above a session's people stands its **Session note**: a short logistical note (the room changed, the mats to bring), at most 500 characters. Tap **Write a note** or **Edit the note**, then **Save the note**; the note shows who wrote it last and when, and an empty note removes it. The session's practitioner and whoever books for any practitioner read and write it; another practitioner sees nothing of it. A client's health or case details never go here: they belong in the client records.
@@ -1293,15 +1312,16 @@ A fee is what a freelance teacher earns for a session or an hour. One statement 
 
 **Steps**
 
-1. Open the teacher from **Practitioners**. Under an engagement that names a supplier, tap **Set a fee** and choose **Per session** or **Per hour**, the amount and the first day, for every service or for one. The fee in force on the day of a session counts.
+1. Open the teacher from **Practitioners**. Under an engagement that names a supplier, tap **Set a fee** and choose **Per session** or **Per hour**, the amount and the first day, for every service or for one. The fee in force on the day of a session counts. With **Share of the worth** you enter a percentage in place of the amount: at 60 % a class worth 149.00, VAT included, earns 89.40. The teacher sees on their statement what each of these classes was worth.
 2. Open **Fee statements** from the menu, choose the month and the supplier, and tap **Make the statement**. Each session is one line with its day, service, minutes, attendance, rate and fee; a session called off stands at 0. **Bring up to date** reads the sessions and the fees again.
-3. Look at **Sessions to settle**: a session without an engagement, without a fee or with its attendance still open is listed there, with the button that leads to what is missing. Settle it, or leave it for the next statement.
+3. Look at **Sessions to settle**: a session without an engagement, without a fee or with its attendance still open is listed there, with the button that leads to what is missing. With a share, a class that somebody has still to pay, or that is not invoiced yet, waits there too. Settle it, or leave it for the next statement.
 4. Tap **Add an adjustment** for an amount beside the sessions, such as travel. A minus sign takes it off.
 5. Once the month is over, tap **Confirm the statement**. The question says what will be owed. After that the lines no longer change, and each teacher reads their own.
 6. When the supplier's invoice comes, enter it under **Purchases**, then tap **Link the supplier’s invoice** on the statement. You can link it before or after confirming.
 
 **Good to know**
 
+- When a payment is refunded or an invoice corrected after the confirmation, the confirmed statement stays as it is. The next open one lists the class under **Classes whose worth changed**, with the worth and the fee then and now. **Take the difference over** opens the correction filled in; nothing is corrected before you save it.
 - What confirming does is set in **Teachers’ fees: when a statement is confirmed**: a bill is made at once, or none is made and the supplier's invoice is awaited. A bill made here is your own record, not the teacher's invoice; it states no tax, and is owed only once a second person approved it.
 - An invoice linked before the bill is approved takes its place. One linked after the approval is filed with it, and must be of the same amount and state no tax. Either way the fees are owed once.
 - **The amounts differ**: if the invoice is of another amount, you see both and the difference. Accept it, and the invoice is what is owed; go back, and nothing changes. If a linked invoice is changed later, the statement shows the difference: correct the bill while it is not approved, or bring the difference onto the next statement as an adjustment.
@@ -1337,7 +1357,7 @@ A business may keep its privacy records: its **Retention policies**, how long it
 
 Your items, quotes and invoices are measured in units, and some units convert into others: 1 km is 1000 m. Every business starts with the usual ones (piece, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); you add your own, such as a cable drum of 50 m.
 
-<!-- image: user-workspace-settings--units -->
+<p><img src="images/user-workspace-settings--units.en.jpg" width="280"></p>
 
 **Steps**
 
@@ -1382,7 +1402,7 @@ A till board is the small screen at the counter that takes payments. You connect
 - **Found again by itself.** A board connected through this device is connected again by itself when it comes back: after its cable was pulled and plugged in again, after the computer slept, on another port, or when DesKilo starts again. Meanwhile **Boards on this device** says it is looked for, with the tries so far; once the search ends it says the board was not found, and **Forget** stops looking for it. **Stop** on a board ends this too. A board just installed from this device is connected as it starts, without pressing **Connect through this device** again. Each port says what it is (the board's installation port, its own USB, or a port of unknown kind) and why it cannot be used: another app holds it, the computer refuses it, or the driver of the board's USB chip is not installed. In the same **Waits** sheet, **Finding a board again** sets the first try (after 2 seconds), the longest pause between tries (60 seconds), when to stop looking (after 60 minutes) and how long a port waits for a board to name itself (12 seconds). They are kept on this device only.
 - A board with a touchscreen set up to follow the app (its use **auto**) also shows a QR code that changes, and connects itself as a board without a touchscreen does: tap **Connect**, nothing to type.
 - A code a wrong board presents too often is used up (5 times by default). Both numbers are in the business settings: **Board connection code: minutes** and **Board connection code: attempts**.
-- A board sells only for a cashier who authorized it, in their own sign-in. **Board cashier: minutes** (30 by default) is how long one authorization lasts, never longer than the cashier's sign-in; signing out ends it.
+- A board sells only for a cashier who authorized it, in their own sign-in. **A cashier stays signed in at a board for** (30 minutes by default) is how long one authorization lasts, never longer than the cashier's sign-in; signing out ends it.
 - **Sell on a till board.** In **Tills and drawers**, **Till boards** lists the connected boards for whoever may sell. A board that **Asks for a cashier** offers **Sell on this board as me**: from then on it sells in your name, until the time shown (**You sell on it until** …). **End** stops it; the board keeps its basket and asks for a cashier again. In **Devices**, each board says who sells on it and until when, and the owner can **End** it.
 - A board draws at most 6 pages of its till's layout, and 24 keys a page. When the published layout is larger, the board's card in **Devices** says so, and the board keeps the layout it had.
 - **Preview on the board** shows what a board draws of its till's published layout, before you connect a board (once a till is chosen) and on each board's card: every page at the board's proportions, the keys it runs, and the keys it greys out with why: an item no longer sold, a category key whose page it does not draw, or a key it does not run yet (only at the app's till).
@@ -1457,7 +1477,7 @@ Your business has sites abroad, in another country or another currency. Each of 
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Organisation**.
+1. In [Workspace](app:/workspace-settings?section=business), under **Business**, open **Organisation**.
 2. If the business is in no organisation yet, tap **Make this business the head of an organisation** and give it a name.
 3. Tap **Add one of my businesses** to make another business you own a house of the organisation.
 4. Tap **Take out of the organisation** beside a house to make it a business on its own again.
@@ -1512,13 +1532,13 @@ You want your postal address on the paper the space sends out.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), under **General details**, fill in **Workspace address**.
-2. Tap **Save**.
+1. In [Workspace](app:/workspace-settings?section=general), under **General details**, tap **Workspace address**: it opens [Legal identity & e-invoicing](app:/legal-identity).
+2. Fill in the street, the post code and the town, then tap **Save**.
 
 **Good to know**
 
-- It is free text, printed as it is on letters and invoices.
-- The structured address that an e-invoice needs is a separate entry, under the legal identity.
+- The address is entered once: letters, invoices and e-invoices all take it from there.
+- Only an owner can change it. Everybody else who opens this page reads it.
 
 **See also:** [Country](help:user.workspace.settings.country)
 
@@ -1533,7 +1553,7 @@ You want members to find your community's WhatsApp group.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Community & invitations**.
+1. In [Workspace](app:/workspace-settings?section=community), open **Community & invitations**.
 2. Paste the group's invite link into **WhatsApp group link**.
 3. Tap **Save**.
 
@@ -1555,7 +1575,7 @@ You want invitations to sound like you, in every language you use.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Community & invitations**.
+1. In [Workspace](app:/workspace-settings?section=community), open **Community & invitations**.
 2. Under **Message language**, choose which language's text you are editing.
 3. Write the text. Tap a tag such as {firstName} or {inviteLink} to insert it where the cursor is.
 4. Tap **Save**.
@@ -1579,7 +1599,7 @@ You want everyone who joins to begin with the same subscription and the same rul
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **New members**.
+1. In [Workspace](app:/workspace-settings?section=membership), open **New members**.
 2. Set the **Subscription** percentage with the minus and plus buttons.
 3. Choose **Blocked once used up**, **Pay as you go** or **Must buy a package**.
 4. Tap **Save**.
@@ -1602,7 +1622,7 @@ A studio plans in steps of five minutes, an office books by the half day. Say on
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings), tap **Settings values** and go to **Calendar**.
+1. Open [Workspace](app:/workspace-settings), tap **Business** → **Settings values** and go to **Bookings**.
 2. Choose the **Hours shown** and the **Days of a week**, and what the Calendar opens with: **First view on a computer** and **First view on a phone**.
 3. Set **Step when moving** and **Length of a new entry** to the minutes your business works in.
 4. Under **What a colour stands for**, choose whether a colour means the class, the person or the room.
@@ -1626,7 +1646,7 @@ You want the app to use your words: another name for a seat, for a status on the
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Appearance & wording** and tap **Wording**.
+1. In [Workspace](app:/workspace-settings?section=appearance), open **Appearance & wording** and tap **Wording**.
 2. Find a word with **Search a word**, or tap **Changed only** to see what you renamed.
 3. Tap the pencil beside it and type your word, per language.
 
@@ -1650,7 +1670,7 @@ You want the app to wear your colour. Pick one and the app derives its light and
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Appearance & wording** and tap **Colours**. The row is there while **Workspace colours** is on in the features.
+1. In [Workspace](app:/workspace-settings?section=appearance), open **Appearance & wording** and tap **Colours**. The row is there while **Workspace colours** is on in the features.
 2. Tap one of the colours, or type a code such as #0F766E into **Colour**.
 3. Check **What it looks like**, in **Light** and **Dark**.
 4. Tap **Save**. **Product colours** removes yours.
@@ -1718,7 +1738,7 @@ You drew the plan over a photograph and want the room to show through the furnit
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Appearance & wording**.
+1. In [Workspace](app:/workspace-settings?section=appearance), open **Appearance & wording**.
 2. Drag the **Desk transparency** slider. The value shows as **Opacity**.
 3. Tap **Save**.
 
@@ -1742,7 +1762,7 @@ Choose **Facilities** and **Accessibility** only for facts you can confirm. Leav
 
 **Steps**
 
-1. Open [Public workspace page](app:/settings/public-page), or tap it at the top of **Workspace**.
+1. Open [Public workspace page](app:/settings/public-page), or tap it in **Workspace**, under **Business**.
 2. Switch on **Visible in the public directory**.
 3. Choose the kind of host, and complete **Description**, **Public address**, **Public email**, **Public phone** and **Website**.
 4. Tap **Save and preview the external view**.
@@ -2005,7 +2025,7 @@ You want a file with the floor plan and settings, to keep as a backup, to reuse 
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings) and go to **Templates & data**.
+1. Open [Workspace](app:/workspace-settings?section=tools) and go to **Templates & data**.
 2. Tap **Export workspace (XML)**.
 
 **Good to know**
@@ -2025,7 +2045,7 @@ You want to apply an exported file to a space.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), under **Templates & data**, tap **Import workspace (XML)**.
+1. In [Workspace](app:/workspace-settings?section=tools), under **Templates & data**, tap **Import workspace (XML)**.
 2. Choose the file and read the preview: levels, offices, desks, seats and configuration.
 3. Tap **Replace and import**.
 

@@ -32,9 +32,8 @@ begin
   v_open := (d.kind = 'bill' and d.state = 'pending') or (d.kind = 'credit_note' and d.state = 'draft');
   v_own := coalesce(d.submitter_member_id = v_me, false) or coalesce(d.submitted_by_member_id = v_me, false);
   if v_open and v_own and v_decides then
-    select coalesce(sum(l.gross_cents), 0)::bigint into v_gross from public.purchase_lines l where l.purchase_id = d.id;
-    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, v_gross,
-      case when d.kind = 'credit_note' then d.currency end); -- each as the function that decides it asks
+    v_gross := public.purchase_gross_functional(d.id, v_me);
+    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, v_gross);
   end if;
   v_approve := v_open and v_decides and (not v_own or v_rule is not null);
   return jsonb_build_object(
@@ -45,8 +44,8 @@ begin
       'limit', public.purchase_own_limit_units(p_workspace_id),
       'may_set_limit', v_open and v_own and v_decides and public.has_permission(p_workspace_id, 'manageBilling')
                        and public.feature_effective(p_workspace_id, 'configurableSettings')
-                       -- the limit would not help a credit note in another currency
-                       and (d.kind = 'bill' or d.currency = (select w.currency_code from public.workspaces w where w.id = p_workspace_id)),
+                       -- the limit does not help an amount nobody can measure
+                       and v_gross is not null,
       'history', public.purchase_sole_decisions(p_workspace_id, d.id))
     || case when v_open and not v_approve then public.decision_waits_for(p_workspace_id, 'approveExpenses', v_me)
             else '{"who": [], "more": 0}'::jsonb end

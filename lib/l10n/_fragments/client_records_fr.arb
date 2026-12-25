@@ -11,7 +11,7 @@
   "permAllowsAdministerClientRecords": "Lire tous les dossiers clients, attribuer des praticiens aux clients, et fixer la politique des dossiers et ses gels.",
   "permAuditClientRecords": "Voir qui a lu les dossiers clients",
   "permAllowsAuditClientRecords": "Voir qui a lu le dossier d'un client, quand, à quel titre et quelles versions. N'ouvre aucun dossier ni aucune note.",
-  "settingLabelClientRecordsAccessWindowMonths": "Dossiers clients : mois après le dernier rendez-vous",
+  "settingLabelClientRecordsAccessWindowMonths": "Dossiers clients : lisibles après le dernier rendez-vous pendant",
   "settingHintClientRecordsAccessWindowMonths": "Pendant combien de mois après son dernier rendez-vous avec un client un praticien lit encore le dossier client de ce client. 0 : seulement tant qu’un rendez-vous est à venir. Au-delà, seule une attribution par l’administrateur des dossiers ouvre le dossier.",
   "setupStepTitleClientRecords": "Dossiers clients : délai de lecture",
   "setupStepHintClientRecords": "Pendant combien de temps après son dernier rendez-vous un praticien lit encore le dossier client d’un client. Les droits de lire, d’écrire et d’administrer les dossiers se donnent sur la page des rôles.",

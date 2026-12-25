@@ -4,7 +4,7 @@
 // name and lines the public page may show, the services each gives, weekly hours and the dated exceptions to them). The
 // server keeps them (1065) and decides
 // every rule; whoever manages the services writes them while the sessions are on. Nothing is deleted: a room or a practitioner
-// is retired. A practitioner's link to a member is written elsewhere (#3855), never here.
+// is retired. A practitioner's link to a member is written on its own, never with their name and services.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
@@ -182,7 +182,7 @@ class SessionPractitioner {
   /// Whether the practitioner agreed to be shown on the public page.
   final bool publicConsent;
 
-  /// Whether the practitioner is linked to a member of the business (#3855 writes the link).
+  /// Whether the practitioner is linked to a member of the business.
   final bool linkedToMember;
 
   /// #4690 -- the member this teacher is, when linked: their record shows the teacher they also are.
@@ -243,6 +243,9 @@ abstract final class SessionResourceLimits {
   static const int minCapacity = 1;
 }
 
+/// The member a practitioner is linked to, null for none, and the practitioner's revision after that was written.
+typedef PractitionerAccount = ({String? memberId, int revision});
+
 /// The port the screens use. A refusal is the server's (DKO01, DKN01, 42501).
 /// #4719 -- what a room is saved with: its name, kind, capacity and place (one value, so the save stays within its
 /// parameters as the room grows).
@@ -250,6 +253,10 @@ typedef RoomDraft = ({String name, String kind, int capacity, RoomPlace? place})
 
 abstract interface class SessionResourceRepository {
   Future<List<SessionRoom>> rooms(String workspaceId);
+
+  /// The kinds of rooms of the business by name, those no room has any more included. A kind joins them when a room or a
+  /// service is saved with it; two spellings that differ by letter case or blanks at the ends are one kind.
+  Future<List<String>> roomKinds(String workspaceId);
 
   /// #4801 -- a change of [id] is saved over [expectedRevision] only; another one is refused as changed (DKO05).
   Future<SessionRoom> saveRoom(String workspaceId, RoomDraft room, {String? id, int? expectedRevision});
@@ -268,6 +275,11 @@ abstract interface class SessionResourceRepository {
   /// The practitioner [id] agrees to be named to clients: only the person themselves may, the server refuses anybody
   /// else.
   Future<void> agreeToBeNamed(String workspaceId, String id);
+
+  /// Links the practitioner [id] to the account of the active member [memberId], or takes the link back when it is null, over
+  /// [expectedRevision] only. It answers the account the practitioner has now, and their revision.
+  Future<PractitionerAccount> setPractitionerAccount(String workspaceId, String id,
+      {required String? memberId, required int expectedRevision});
 
   /// [retiredAt] null brings the practitioner back.
   Future<void> setPractitionerRetired(String workspaceId, String id, {required DateTime? retiredAt});

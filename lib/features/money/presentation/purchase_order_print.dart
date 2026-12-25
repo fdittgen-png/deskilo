@@ -18,6 +18,7 @@ import '../../../core/ui/print_or_retry.dart';
 import '../domain/purchase_order.dart';
 import '../domain/purchase_order_report.dart';
 import '../domain/supplier_contact.dart';
+import '../providers/credit_providers.dart' show businessChargesVatProvider;
 import '../providers/supplier_providers.dart';
 import 'invoice_document_locale.dart';
 import 'invoice_documents.dart';
@@ -48,7 +49,7 @@ class PurchaseOrderPrint {
   }
 
   /// The letter of [order] under [letterhead], and whom it is written to; null
-  /// once the screen is gone.
+  /// once the screen is gone or shows another business.
   Future<({PreparedLetter letter, String contact})?>
   _document(
     String workspaceId,
@@ -64,7 +65,8 @@ class PurchaseOrderPrint {
     final locale = _locale;
     final contact = await _contact(workspaceId, order.supplierId);
     if (!context.mounted) return null;
-    final l10n = l10nForLanguage(locale.language);
+    final l10n = await wordsForThisBusiness(ref, locale.language, of: workspaceId);
+    if (l10n == null || !context.mounted) return null;
     final money = moneyFormat(order.currency, locale: locale.formatLocale);
     final day = DateFormat.yMMMd(locale.language);
     final quantity = NumberFormat.decimalPattern(locale.formatLocale);
@@ -76,7 +78,7 @@ class PurchaseOrderPrint {
         date: day.format,
         quantity: quantity.format,
       ),
-      issued: (on: ref.read(clockProvider).now(), by: letterhead.name),
+      issued: (on: ref.read(clockProvider).now(), by: letterhead.name, chargesVat: ref.read(businessChargesVatProvider)),
       contactName: contact?.name ?? '',
       letterhead: letterhead.data,
     );

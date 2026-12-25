@@ -40,9 +40,18 @@ export 'package:deskilo/features/money/providers/supplier_providers.dart'
     show InMemorySupplierContacts, supplierContactRepositoryProvider, supplierRepositoryProvider;
 export 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 export 'package:deskilo/features/money/providers/till_providers.dart';
+export 'package:deskilo/features/money/providers/till_second_person_providers.dart';
 export 'package:deskilo/features/plan/providers/accessory_providers.dart';
 export 'package:deskilo/features/plan/providers/charging_station_providers.dart';
 export 'package:deskilo/features/plan/providers/floor_plan_providers.dart';
+export 'package:deskilo/features/profile/providers/profile_providers.dart'
+    show
+        InMemoryPrivacyRecords,
+        captureReaderNameFromProfile,
+        memberProfileRepositoryProvider,
+        myProfileProvider,
+        privacyRecordRepositoryProvider,
+        profileRepositoryProvider;
 export 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 export 'package:deskilo/features/stock/providers/stock_providers.dart';
 export 'package:deskilo/features/stock/providers/workspace_units_providers.dart';

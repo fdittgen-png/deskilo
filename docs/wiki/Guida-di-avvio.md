@@ -75,10 +75,11 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 | **Libero professionista** | Una persona che vende e fattura i propri servizi: clienti, preventivi e fatture, senza locali. |
 | **Negozio** | Merce acquistata, tenuta a magazzino e venduta: un alimentari, un panificio, una macelleria, un fiorista o un negozio di quartiere. |
 | **Impresa di servizi** | Qualsiasi altra attività che vende i propri servizi. |
+| **Associazione** | Un club, un’associazione o una cooperativa con membri che pagano una quota e un direttivo che decide. |
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), oppure faccia il primo passo della guida alla configurazione.
+1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), oppure faccia il primo passo della guida alla configurazione.
 2. Tocchi **Che tipo di attività è?** e scelga un tipo. Se l’attività è più cose insieme, spunti altri tipi sotto **È anche… (facoltativo)**.
 3. Legga i due elenchi, **Si attiva** e **Si disattiva**. Ogni riga è spuntata: tolga la spunta a ciò che non vuole. Ciò di cui una riga ha bisogno, o ciò che cade con essa, è indicato sotto. Un **Negozio** sceglie qui anche il suo tipo. Poi tocchi **Usa questo**.
 
@@ -92,6 +93,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 - **Studio**, **Ambulatorio** e **Salone** propongono anche **Lezioni e appuntamenti**, **Carnet di sessioni**, **Appuntamenti** e **Avvisi di sessione**; uno studio, inoltre, **Corsi su richiesta** e **Prenotazioni delle sale**. Uno studio offre i suoi servizi prima come lezioni, un ambulatorio o un salone come appuntamenti ([Offerto come sessione](Guida-utente#offerto-come-sessione)).
 - Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](Guida-utente#lezioni)), corsi interi, ognuno con il suo titolo, il suo numero di sessioni e il suo prezzo ([Un corso nell’orario](Guida-utente#un-corso-nellorario)), e, con **Appuntamenti**, un’ora libera ([Appuntamenti](Guida-utente#prenota-un-appuntamento)); può anche prenotare per un cliente ([Prenotare per un cliente](Guida-utente#prenotare-per-un-cliente)). Con **Carnet di sessioni**, vende carnet, prove e sessioni singole con la loro fattura ([Carnet e abbonamenti](Guida-utente#carnet-e-abbonamenti)).
 - **Libero professionista** e **Impresa di servizi** propongono anche **Preventivi ai clienti** e **Avanzamento dei servizi**. **Negozio** propone il magazzino, gli ordini e la cassa. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa.
+- Un’**Associazione** propone anche i messaggi, l’**Elenco dei membri**, la **Scheda membro**, la **Biblioteca documenti** e la **Scheda Eventi**, senza fornitore di pagamenti, pagina pubblica né preventivi.
 
 **Vedi anche:** [Che tipo di attività è? (Guida utente)](Guida-utente#che-tipo-di-attività-è) · [Attivare o disattivare interi processi](Guida-utente#attivare-o-disattivare-interi-processi)
 
@@ -139,7 +141,7 @@ Vuole vedere una configurazione intera per un’attività senza posti, dal tipo 
 1. **Che tipo di attività è?** Scelga **Ambulatorio**. La proposta disattiva i posti e lascia attive la fatturazione, il pagamento online, i messaggi e la pagina pubblica. Tocchi **Usa questo**.
 2. **Nome, paese e fuso orario.** Lo chiami *Lindner Beratung*, paese Germania, valuta EUR, fuso orario Europe/Berlin (vedi [Paese, valuta, fuso orario e lingua](#paese-valuta-fuso-orario-e-lingua)).
 3. **Orari di apertura** e **Cosa possono fare i membri.** I clienti dell’ambulatorio sono i suoi membri: stabilisca i giorni di apertura e che cosa un cliente vede del proprio conto. Non c’è un passo **Posti sulla pianta**.
-4. **Servizi.** Elenchi ciò che l’ambulatorio vende, ciascuno con nome, prezzo e aliquota IVA (vedi [Un servizio](Guida-utente#un-servizio)). Non c’è un passo **Prezzi e piani**: un servizio ha il proprio prezzo.
+4. **Servizi.** Elenchi ciò che l’ambulatorio vende, ciascuno con nome, prezzo e, se addebita l’IVA, l’aliquota IVA (vedi [Un servizio](Guida-utente#un-servizio)). Non c’è un passo **Prezzi e piani**: un servizio ha il proprio prezzo.
 5. **Identità legale.** Scelga il regime IVA **Soggetto IVA (applica IVA)**, inserisca il numero di registro e l’indirizzo, Kastanienallee 12, 10435 Berlino (vedi [La Sua identità legale e che cosa chiedere al commercialista](#la-sua-identità-legale-e-che-cosa-chiedere-al-commercialista)).
 6. **IVA** e **Numerazione delle fatture.** L’ambulatorio applica l’IVA tedesca del 19 % e mantiene la numerazione delle fatture proposta dall’app (vedi [L’IVA in breve](#liva-in-breve)).
 7. **La prima fattura.** Apra [Fatturazione](https://fdittgen-png.github.io/deskilo/#/invoices), tocchi **Nuova**, scelga il cliente e il mese, poi tocchi **Emetti fattura** (vedi [Emettere una fattura](Guida-utente#emettere-una-fattura)).
@@ -241,7 +243,7 @@ Ognuno di questi passaggi può essere messo da parte con **Più tardi** e ripres
 
 Vuole provare senza conseguenze e poi gestire lo spazio reale. Uno spazio può essere di prova, reale oppure una coppia collegata con lo stesso nome.
 
-<p><img src="images/setup-before-environment.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-before-environment.it.b03cfc0ae.jpg" width="280"></p>
 
 | Opzione | La scelga quando | Che cosa succede |
 |---|---|---|
@@ -262,15 +264,15 @@ Vuole provare senza conseguenze e poi gestire lo spazio reale. Uno spazio può e
 
 **Destinatari:** Proprietario
 
-Vuole un vantaggio iniziale senza essere vincolato alle scelte di altri. Quando crea uno spazio, **Partire da** propone **Spazio vuoto** oppure un modello pronto, ed è preselezionato su *A tiny space*; scelga *Spazio vuoto* se preferisce una tela bianca.
+Vuole un vantaggio iniziale senza essere vincolato alle scelte di altri. Dove si prenotano posti, la schermata **La Sua planimetria** mostra ogni pianta come immagine. **Pianta vuota** viene per prima ed è quella scelta: la tenga per disegnare le Sue sale, oppure tocchi una pianta pronta come *Un piccolo spazio*. A un'attività senza posti non si chiede alcuna pianta.
 
-<p><img src="images/setup-before-template.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-before-template.it.b03cfc0ae.jpg" width="280"></p>
 
 *I due modelli integrati*
 
 | Modello | Che cosa configura |
 |---|---|
-| A tiny space | Due piani, quattro scrivanie, otto posti, nient’altro: abbastanza per prenotare, scansionare ed esplorare fin dal primo minuto. |
+| Un piccolo spazio | Due piani, quattro scrivanie, otto posti, nient’altro: abbastanza per prenotare, scansionare ed esplorare fin dal primo minuto. |
 | Association de coworking (France) | Mezze giornate 7:00–13:00 e 13:00–19:00, dal lunedì al venerdì, giorni festivi, iscrizioni al 50 % e al 100 %, due carnet prepagati di mezze giornate (10 e 20), ruoli del consiglio (tesoriere, segretario, responsabile della sala), un calendario per le convalide e due piani pronti per le prenotazioni. Imposta inoltre la lingua dello spazio sul francese e il regime IVA su *non soggetto a IVA*; vengono rinominate solo tre parole (Place, Étage, Réservations). Il nome del modello è in francese in tutte le lingue dell’app. |
 
 **Da sapere**
@@ -372,7 +374,7 @@ In questo capitolo:
 
 Vuole che lo spazio sappia dove si trova. Queste quattro scelte determinano più cose di quanto sembri.
 
-<p><img src="images/setup-place-country.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-place-country.it.b800f8256.jpg" width="280"></p>
 
 *Che cosa determina ciascuna scelta*
 
@@ -385,7 +387,7 @@ Vuole che lo spazio sappia dove si trova. Queste quattro scelte determinano più
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings) e vada su **Informazioni generali**.
+1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) e vada su **Informazioni generali**.
 2. Scelga il **Paese**; la **Valuta** e il **Fuso orario** lo seguono e può correggerli. Per Atelier du Marché: Francia, EUR, Europe/Paris.
 3. Scelga la **Lingua dello spazio**, poi tocchi **Salva**.
 
@@ -493,7 +495,7 @@ Vuole una prova che lo spazio sia pronto, prima di invitare qualcuno. Lo dicono 
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings): la scheda **Configurazione di questo spazio** elenca ogni area con il suo stato e il passo successivo.
+1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business): la scheda **Configurazione di questo spazio** elenca ogni area con il suo stato e il passo successivo.
 2. Apra [Prenota](https://fdittgen-png.github.io/deskilo/#/reserve). I proprietari e gli amministratori con il permesso di configurazione vedono la scheda *Primi passi nel suo spazio*. Se manca qualcosa, riporta «Prima che qualcuno possa prenotare qui», con **Completa la configurazione**.
 3. Prenoti lei stesso un posto come prova, poi lo annulli.
 
@@ -695,7 +697,7 @@ Al momento in cui scriviamo, la maggior parte delle funzionalità risulta **Non 
 
 **Destinatari:** Proprietario · Comproprietario
 
-Scelga cosa fa lo spazio rispondendo alle domande raggruppate su prenotazioni, denaro e attività quotidiane. I comandi per verificare e applicare restano visibili durante lo scorrimento. Controlli quanti parametri cambierebbero e gli effetti concreti prima di applicare; rispondere non modifica lo spazio. I livelli dettagliati e gli avvii rapidi sono nella sezione avanzata. Un livello scelto esplicitamente resta invariato quando risponde ad altre domande; l’azione per i livelli consigliati ripristina le raccomandazioni. «Non so ancora» mantiene la risposta precedente e impedisce di applicare finché non la chiarisce; questa scelta viene salvata con le Sue risposte. Una risposta che non ha dato Lei stesso indica la sua origine sotto la domanda (supposta da ciò che l’attività già fa, data prima che le risposte conservassero la loro origine, proposta dal Suo tipo di attività o letta dalla scheda dell’attività) finché non la conferma o la cambia. Una volta salvato il regime IVA nella pagina dell’identità legale, è esso a dire se l’attività è soggetta a IVA. Le risposte portate da un file (quello di uno spazio importato, per esempio) arrivano da confermare, mai come Sue.
+Scelga che cosa fa la Sua attività rispondendo alle domande raggruppate su prenotazioni, denaro e lavoro quotidiano. Le viene chiesto solo ciò che si addice al Suo tipo di attività o che essa già fa; un’attività che non ha detto il suo tipo vede tutte le domande. Quando un sì non può ancora valere, la riga sotto la domanda dice che cosa serve prima. I comandi per verificare e applicare restano visibili durante lo scorrimento. Controlli quanti parametri cambierebbero e gli effetti concreti prima di applicare; rispondere non modifica nulla. I livelli dettagliati e gli avvii rapidi sono nella sezione avanzata. Un livello scelto esplicitamente resta invariato quando risponde ad altre domande; l’azione per i livelli consigliati ripristina le raccomandazioni. «Non so ancora» mantiene la risposta precedente e impedisce di applicare finché non la chiarisce; questa scelta viene salvata con le Sue risposte. Una risposta che non ha dato Lei stesso indica la sua origine sotto la domanda (supposta da ciò che l’attività già fa, data prima che le risposte conservassero la loro origine, proposta dal Suo tipo di attività o letta dalla scheda dell’attività) finché non la conferma o la cambia. Una volta salvato il regime IVA nella pagina dell’identità legale, è esso a dire se l’attività è soggetta a IVA. Le risposte portate da un file (quello di uno spazio importato, per esempio) arrivano da confermare, mai come Sue.
 
 Non vuole decidere cento cose. Ecco tre punti di partenza realistici; ciascuno elenca esattamente che cosa è attivo. Scelga il più vicino, poi adatti.
 
@@ -706,12 +708,48 @@ Il primo non richiede alcun modello. Il secondo è il modello già pronto dell�
 
 **Destinatari:** Proprietario · Comproprietario
 
-Un livello è un passo dentro un processo; un'aggiunta è una capacità che si attiva o disattiva da sola, una volta che il suo processo ha raggiunto il livello richiesto. Sono sei: **Un tablet all'ingresso** (prenotazioni, dal livello semplice, oppure con **Lezioni e appuntamenti** attivo, con o senza posti), **Solleciti di pagamento**, **Carnet**, **Pass ospiti** e **Impaginazione dei documenti** (denaro, dalle fatture), e **Magazzino** (acquisti, dalle spese). Si trovano nella sezione avanzata, ciascuna sotto il suo processo, con il suo interruttore e una frase su ciò che fa.
+Un livello è un passo dentro un processo; un'aggiunta è una capacità che si attiva o disattiva da sola, una volta che il suo processo ha raggiunto il livello richiesto. Sono diciassette, nella sezione avanzata, ciascuna sotto il suo processo, con il suo interruttore e una frase su ciò che fa.
 
+*Persone e posti*
+
+- **Un tablet all'ingresso**: i membri si identificano con un badge, un codice QR o la loro foto.
+- **Carnet**: Lei vende visite in anticipo e ogni visita ne consuma una.
+- **Pass ospiti**: i membri portano ospiti con un pass.
+- **Schede clienti**: note su un cliente e i consensi che ha dato, leggibili solo da chi ne ha il diritto.
+- **Personale**: chi è dipendente da quando e a quali condizioni, e chi è assente.
+
+*Lezioni*
+
+- **Lezioni e appuntamenti**: i clienti prenotano una lezione o un orario libero, e pagano con un pass se Lei ne vende.
+- **Sale e compensi degli insegnanti**: gli insegnanti prenotano una sala, e ciò che guadagna un insegnante autonomo diventa un estratto al mese.
+
+*Vendite*
+
+- **Preventivi**: un'offerta diventa una fattura quando il cliente la accetta.
+- **Ordini clienti**: quanto un cliente ha ordinato viene consegnato e fatturato in una o più volte.
+- **Progetti**: un servizio ordinato è seguito dall'inizio alla fine, con attività e tappe.
+- **Vendita alla cassa**: Lei vende al banco, con scontrini, contanti e chiusura della giornata.
+- **Abbonamenti in fattura**: l'abbonamento è fatturato in anticipo, l'uso oltre l'abbonamento a fine mese.
+- **Solleciti di pagamento**: le fatture non pagate sono sollecitate per e-mail, secondo un calendario.
+
+*Acquisti e magazzino*
+
+- **Magazzino**: merci con i loro lotti, conteggi, etichette e consegne.
+
+*L'azienda stessa*
+
+- **Più indirizzi**: ogni indirizzo ha i propri dati, e un documento indica quello a cui si riferisce.
+- **Locazione e attrezzature**: il contratto di locazione dei Suoi locali con i suoi pagamenti, e un registro di ciò che possiede.
+- **Impaginazione dei documenti**: le Sue impaginazioni e i Suoi testi per fatture e lettere.
+
+**Da sapere**
+
+- **Che cosa serve a ciascuna.** Le aggiunte sotto *Vendite*, **Carnet**, **Pass ospiti** e **Impaginazione dei documenti** richiedono il denaro al livello delle fatture; le due sotto *Lezioni* lo richiedono al livello degli estratti. **Magazzino** richiede gli acquisti al livello delle spese, **Locazione e attrezzature** il livello **Acquisti completi**. **Un tablet all'ingresso** richiede le prenotazioni al livello semplice, oppure **Lezioni e appuntamenti** attivo. **Schede clienti**, **Personale** e **Più indirizzi** non richiedono nulla prima.
+- **Che cosa porta un avvio rapido.** **Essenziale** non porta alcuna aggiunta. **Standard** porta **Solleciti di pagamento**, **Carnet**, **Pass ospiti**, **Impaginazione dei documenti** e **Abbonamenti in fattura**. **Completo** porta queste e inoltre **Un tablet all'ingresso**, **Magazzino**, **Più indirizzi**, **Schede clienti** e **Personale**. Un'azienda che non prenota posti non riceve da un avvio rapido né posti, né tablet, né carnet, né pass ospiti.
+- **Resta attiva.** Un'aggiunta attiva resta attiva quando cambia un livello o sceglie un avvio rapido che non la nomina.
 - **Personalizzato.** Quando solo alcune funzioni di un'aggiunta sono attive, lo indica e resta così finché non la cambia: rispondere alle domande o cambiare un livello non la tocca mai.
-- **Proposto.** Emettere fatture propone le quattro aggiunte del denaro; ciascuna resta disattivata finché non la attiva.
-- **Serve prima.** Un'aggiunta la cui funzione principale resta disattivata non viene applicata; indica ciò che serve prima.
-- **Scelte precedenti.** Uno spazio, un file o un modello creato prima delle aggiunte conserva tutto ciò che aveva: i suoi livelli sono letti come erano intesi allora, comprese le aggiunte che portavano, e un avvio rapido attiva quelle aggiunte con i suoi livelli.
+- **Proposto.** Emettere fatture propone **Solleciti di pagamento**, **Carnet**, **Pass ospiti** e **Impaginazione dei documenti**, e anche **Abbonamenti in fattura** se i membri Le devono denaro; ciascuna resta disattivata finché non la attiva.
+- **Serve prima.** Un'aggiunta a cui manca il livello o la funzione principale non viene applicata; una riga indica che cosa scegliere prima: l'area e il suo livello, come «Serve prima: Prenotazioni, Posti condivisi», oppure al massimo tre funzioni e quante altre ce ne sono. **Sale e compensi degli insegnanti** richiede **Lezioni e appuntamenti**.
 - **L'assistente.** Un assistente collegato può anch'esso attivare o disattivare un'aggiunta, con il suo nome; come per i livelli, Lei conferma prima la modifica nell'app.
 - **File.** Un file di spazio importato indica lo stato di ogni aggiunta; un'aggiunta sconosciuta a quest'app è conservata così com'è.
 
@@ -720,7 +758,7 @@ Un livello è un passo dentro un processo; un'aggiunta è una capacità che si a
 
 **Destinatari:** Proprietario
 
-Gestisce una manciata di scrivanie o di sale che le persone prenotano, e per ora nient’altro. Crei lo spazio con **Spazio vuoto** oppure con il modello «A tiny space» sotto **Partire da**: due piani, quattro scrivanie e otto posti, abbastanza per prenotare, scansionare ed esplorare.
+Gestisce una manciata di scrivanie o di sale che le persone prenotano, e per ora nient’altro. Crei lo spazio e, sotto **La Sua planimetria**, tenga **Pianta vuota** oppure scelga «Un piccolo spazio»: due piani, quattro scrivanie e otto posti, abbastanza per prenotare, scansionare ed esplorare.
 
 Il modello non imposta alcuna funzionalità, quindi lo spazio ha esattamente le 45 funzionalità Essenziali descritte in [Essenziale e Piattaforma](#essenziale-e-piattaforma-che-cosa-ha-un-nuovo-spazio). Nulla è attivato oltre a questo. Per questo profilo, lasci stare il resto:
 
@@ -868,7 +906,7 @@ Sta per cambiare una funzionalità e vuole vedere l’effetto prima che esista.
 
 Una funzionalità è trattenuta quando l’ha scelta, ma qualcosa di cui ha bisogno è disattivato. Il suo interruttore resta attivo, ed è per questo che è facile non accorgersene: la schermata dice che la funzionalità è attiva, e l’app non la offre. La scheda indica quante funzionalità sono trattenute («… attive ma attendono un prerequisito disattivato») e quale prerequisito attendono, e Lei lo sistema nella schermata [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features) stessa. [Che cosa richiede la Sua attenzione](Guida-utente#cosa-ti-aspetta) mostra la stessa cosa con una riga per ogni prerequisito disattivato.
 
-Altre cose che una funzionalità può attendere non si trovano in questa schermata. Una funzionalità può essere attiva e pienamente consentita mentre mancano i suoi dati: la sua identità legale, una sede, un fornitore di pagamenti. Compaiono in **Configurazione di questo spazio**, in cima alle impostazioni dello spazio: l’identità legale, con **Fatture** attiva, come **L'identità legale e l'indirizzo dello spazio**, il resto sotto **Dati richiesti dalle funzioni (identità, banca, piattaforme)** di lavoro.
+Altre cose che una funzionalità può attendere non si trovano in questa schermata. Una funzionalità può essere attiva e pienamente consentita mentre mancano i suoi dati: la sua identità legale, una sede, un fornitore di pagamenti. Compaiono in **Configurazione di questo spazio**, nelle impostazioni dello spazio, sotto **Attività**: l’identità legale, con **Fatture** attiva, come **L'identità legale e l'indirizzo dello spazio**, il resto sotto **Dati richiesti dalle funzioni (identità, banca, piattaforme)**.
 
 **Da sapere**
 
@@ -1229,11 +1267,11 @@ Vuole un invito che suoni come il suo spazio, nella lingua di chi lo riceve. Ogn
 
 <p><img src="images/setup-people-invite.it.b8fa17aa9.jpg" width="280"></p>
 
-<p><img src="images/setup-people-invitation-message--message.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-people-invitation-message--message.it.b254ff59b.jpg" width="280"></p>
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings) e vada su **Comunità e inviti**.
+1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community) e vada su **Comunità e inviti**.
 2. Sotto **Lingua del messaggio** scelga la lingua per cui scrive. La riga si apre sulla lingua del suo spazio.
 3. Scriva il testo. Tocchi un segnaposto per inserirlo dove si trova il cursore. Il limite è di 2000 caratteri.
 4. Ripeta per ogni lingua usata dai suoi membri, poi tocchi **Salva**.
@@ -1307,7 +1345,7 @@ Ogni ambito parte con **Eredita la predefinita**: una convalida da parte di un q
 | **Il proprietario deve sempre validare** | Uno dei sì deve venire da un proprietario. | |
 | **La proprietà può convalidare il proprio** | La richiesta del proprietario stesso non resta in attesa di qualcun altro. Un amministratore non lo ottiene mai. | **Convalide concatenate** |
 | **Una dopo l’altra** | La seconda viene chiesta quando la prima ha detto sì. | **Convalide concatenate** |
-| **Solo oltre questo importo** | Al di sotto, l’atto si applica subito. Solo per gli ambiti di denaro. | **Convalide concatenate** |
+| **Solo oltre questo importo** | Al di sotto, l’atto si applica subito. L’importo è nella valuta dello spazio. Solo per gli ambiti di denaro. | **Convalide concatenate** |
 | **Gli admin eliminano senza validazione** / **I proprietari eliminano senza validazione** | La loro **Eliminazione prenotazione** si regola da sola e resta contrassegnata come convalidata automaticamente. Disattivata per impostazione predefinita. | |
 
 <p><img src="images/setup-people-validation-sheet.it.b8fa17aa9.jpg" width="280"></p>
@@ -1377,7 +1415,7 @@ Vuole essere certo che ogni richiesta per cui crea una regola possa ricevere una
 
 1. Apra [Regole di convalida](https://fdittgen-png.github.io/deskilo/#/validation) e legga ogni scheda personalizzata: «Tutti gli admin — qualsiasi 2» significa due persone.
 2. Apra [Membri e piani](https://fdittgen-png.github.io/deskilo/#/members). Conti i proprietari e gli amministratori attivi. Le persone in pausa o uscite non contano.
-3. Apra **Configurazione di questo spazio** in [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings). L’area **Ruoli e chi convalida le richieste** dice «Una regola richiede più validatori di quanti ne abbia questo spazio» quando ne conta troppo pochi. L’area diventa allora obbligatoria, qualunque sia il tipo di richiesta, e [Che cosa richiede la Sua attenzione](Guida-utente#cosa-ti-aspetta) la segnala.
+3. Apra **Configurazione di questo spazio** in [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business). L’area **Ruoli e chi convalida le richieste** dice «Una regola richiede più validatori di quanti ne abbia questo spazio» quando ne conta troppo pochi. L’area diventa allora obbligatoria, qualunque sia il tipo di richiesta, e [Che cosa richiede la Sua attenzione](Guida-utente#cosa-ti-aspetta) la segnala.
 4. Apra [Eventi](https://fdittgen-png.github.io/deskilo/#/events). **Da decidere** mostra ciò che attende, e una riga mostra «1/2 validazioni».
 
 **Da sapere**
@@ -1502,6 +1540,7 @@ Tenga a mente il modello. Si legge da sinistra a destra e ogni passo alimenta il
 
 **Da sapere**
 
+- Se da Lei non si prenotano posti, non c'è nulla da progettare: fissi un solo [Canone mensile](Guida-utente#fasce-tariffarie), quanto paga un membro ogni mese.
 - Il calcolo è congelato su ogni documento emesso. Cambiare un prezzo cambia il mese successivo, mai un mese già fatturato.
 - Gli orari di apertura e i giorni di chiusura decidono quanti giorni di apertura ha un mese, e quindi la dimensione della quota. Li imposti per primi.
 - Un membro senza abbonamento è pensato per i visitatori che acquistano carnet; non può essere a consumo.
@@ -1610,7 +1649,7 @@ La schermata è [Identità legale e fatturazione elettronica](https://fdittgen-p
 - la Sua risposta a **Addebita l’IVA?**: **La nostra attività è fuori campo IVA (associazione, ente pubblico)**, **Siamo sotto il limite delle piccole imprese** oppure **Addebitiamo l’IVA**. DesKilo emette fatture in tutti e tre i casi;
 - il numero di registrazione e, se ne ha uno, il numero di partita IVA;
 - il Suo indirizzo postale, come figura nella registrazione;
-- il motivo per cui non viene applicata l'IVA, se non ne applica.
+- il motivo per cui non viene applicata l'IVA, se non ne applica: l'app propone la frase e Lei può indicarne un'altra.
 
 > **Attenzione** Scegliere il regime è una decisione fiscale, non un'impostazione del software. Un'associazione senza attività commerciale è normalmente fuori campo IVA, e la schermata Le segnala se sceglie «esente» per una di esse. Confermi la scelta prima di emettere la prima fattura.
 
@@ -1718,6 +1757,29 @@ Vuole sapere che cosa l'IVA Le chiederà prima di attivarla.
 - Sull'aliquota IVA, un'aliquota dello 0 % dice se è **Aliquota zero**, **Esente** o **Fuori campo IVA**; un'aliquota esente o fuori campo sceglie il suo **Motivo dell'esenzione** da un elenco; ogni servizio sceglie una delle aliquote, e due aliquote non hanno mai lo stesso nome.
 
 **Vedi anche:** [Regime IVA](Guida-utente#regime-iva) · [Quando l'IVA diventa esigibile](Guida-utente#quando-liva-diventa-esigibile)
+
+<!-- anchor: setup.money.till-second-person -->
+### Una seconda persona alla cassa
+
+**Destinatari:** Proprietario
+
+Lei decide quando il denaro esce dalla cassa, o vi manca, solo con un secondo paio d'occhi.
+
+**Passaggi**
+
+1. Apra le impostazioni e cerchi **Seconda persona**.
+2. Scelga **Mai**, **Sempre** oppure **Oltre il limite** per **Seconda persona per un rimborso** e per **Seconda persona per una differenza di cassa**.
+3. Per **Oltre il limite**, inserisca **Limite di rimborso senza seconda persona** e **Limite di differenza di cassa senza seconda persona**, in centesimi.
+4. Dia il PIN e il diritto ad almeno due persone: chi può registrare pagamenti in uscita approva un rimborso, chi può vedere le finanze approva una differenza.
+
+**Da sapere**
+
+- Entrambi sono su **Mai** finché non sceglie altro: la cassa funziona allora come prima.
+- Un importo pari al limite non richiede nessuno.
+- Il pagamento di una fattura restituito alla cassa conta come un rimborso.
+- Il contante prelevato a mano non ne fa parte: ha un limite proprio, **Prelievo massimo senza autorizzazione**.
+- Se una sola persona ha il diritto, prosegue da sola, e ogni caso compare nel registro delle attività e nella traccia di controllo.
+- Alla cassa: [Differenza di conteggio](Guida-utente#differenza-di-conteggio)
 
 <!-- anchor: setup.money.permanent -->
 ### Ciò che non si può annullare
@@ -2250,14 +2312,14 @@ Vuole sapere quali Suoi errori l'app Le segnalerà e dove lo farà, così da gua
 |---|---|---|
 | Una funzione che ne richiede un'altra | Una funzione non può funzionare senza quella di cui ha bisogno. Attivare una funzione attiva la sua funzione madre e indica che cosa si è attivato. Spegnere una funzione madre trattiene le sue figlie e conserva la loro scelta. | **Funzionalità**: il flusso di attivazione con la sua anteprima, **Richiede** e **In attesa della funzione qui sopra** |
 | Un processo trattenuto | Una funzione attiva che attende qualcosa che è spento. | **Funzionalità**, vista **Processi**: lo stato **Richiede attenzione** e il suo filtro |
-| L'elenco di prontezza | Una riga per ogni area dello spazio, con il suo stato, chi agisce e dove impostarla. Aree: **Giorni di apertura, fuso orario e valuta**, **Posti prenotabili sulla planimetria**, **Piani di iscrizione e tariffe**, **Invitare i primi membri**, **Come pagano i membri**, **Ruoli e chi convalida le richieste**, **Esportazione e ripristino**, **Cosa possono fare i membri**, **Dati richiesti dalle funzioni (identità, banca, piattaforme)**, **Una prima prenotazione** e, quando serve, **L'identità legale e l'indirizzo dello spazio** (solo con **Fatture** attiva), **Server e versione del database** e **Accesso degli assistenti (facoltativo)** (quest'ultima solo con l'interfaccia MCP attiva). | **Configurazione di questo spazio**, in cima a [Spazio](https://fdittgen-png.github.io/deskilo/#/workspace-settings) |
+| L'elenco di prontezza | Una riga per ogni area dello spazio, con il suo stato, chi agisce e dove impostarla. Aree: **Giorni di apertura, fuso orario e valuta**, **Posti prenotabili sulla planimetria**, **Piani di iscrizione e tariffe**, **Invitare i primi membri**, **Come pagano i membri**, **Ruoli e chi convalida le richieste**, **Esportazione e ripristino**, **Cosa possono fare i membri**, **Dati richiesti dalle funzioni (identità, banca, piattaforme)**, **Una prima prenotazione** e, quando serve, **L'identità legale e l'indirizzo dello spazio** (solo con **Fatture** attiva), **Server e versione del database** e **Accesso degli assistenti (facoltativo)** (quest'ultima solo con l'interfaccia MCP attiva). | **Configurazione di questo spazio**, in cima a [Spazio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business) |
 | La riga che blocca una prima prenotazione | Le aree che l'elenco segna **Necessario per una prima prenotazione**: un fuso orario, una valuta, un giorno della settimana aperto, un posto, membri che possiedono **Prenotare e usare le prenotazioni** (un nuovo spazio non concede loro nulla) e, quando una regola di convalida di qualsiasi tipo chiede più convalidatori di quanti ce ne siano, quei convalidatori. Il resto è facoltativo e si può mettere da parte con **Più avanti**. | **Prima che qualcuno possa prenotare qui**, nella scheda Primi passi di [Prenota](https://fdittgen-png.github.io/deskilo/#/reserve) |
 | La riga che blocca una prima fattura | Con **Fatture** attiva, l'identità legale e l'indirizzo dello spazio. Senza di essi non si può emettere alcuna fattura, quindi l'area non si può mettere da parte. | **Configurazione di questo spazio**: l'area **L'identità legale e l'indirizzo dello spazio**, segnata **Necessario prima di fatturare**; finché è il passo successivo, il titolo della scheda dice «Prima di fatturare: …» |
 | Ciò che le Sue funzioni richiedono ancora in locale | Dati bancari, un fornitore di pagamenti online, un account di fatturazione elettronica, una sede. L'identità legale non compare qui: con **Fatture** attiva è un'area a sé (sopra). | La stessa scheda, area **Dati richiesti dalle funzioni (identità, banca, piattaforme)**, con **Configura** e **Consigliato** |
 | La protezione delle fatture | Una fattura viene rifiutata finché non è completa: l'indirizzo dello spazio, la sua partita IVA, un paese per cui l'app emette fatture, una base giuridica per un'esenzione, nome, indirizzo e partita IVA del membro quando si applica l'inversione contabile, un'aliquota IVA in vigore, una spiegazione per ogni riga fatturata allo 0 %. Le fatture transfrontaliere, con inversione contabile, di esportazione ed esenti vengono rifiutate: le emetta fuori dall'app. | **Completi questi dati prima dell'emissione**, con l'elenco delle voci mancanti |
 | La protezione dei pagamenti online | Con **Pagamenti online** spento, il server rifiuta un nuovo pagamento online. Uno già aperto si conclude comunque. | Le schermate dei pagamenti (la riga della funzione non riporta alcuna nota in proposito) |
 | La protezione delle convalide | **Validazioni richieste** in numero superiore alle persone disponibili, per qualsiasi tipo di richiesta. | **Validatori idonei insufficienti.** nell'editor della regola; «Una regola richiede più validatori di quanti ne abbia questo spazio» nell'elenco di prontezza, dove **Ruoli e chi convalida le richieste** diventa allora obbligatoria |
-| Il blocco di valuta e paese | Quando lo spazio ha emesso un documento o registrato denaro, il server rifiuta qualsiasi cambio di **Valuta** o **Paese**, dal modulo delle impostazioni, da un'importazione o da qualsiasi altro punto. Il fuso orario non è bloccato. | «La valuta e il paese sono fissati non appena lo spazio ha emesso un documento o registrato denaro. Non è stato salvato nulla.» quando salva [Spazio](https://fdittgen-png.github.io/deskilo/#/workspace-settings) |
+| Il blocco di valuta e paese | Quando lo spazio ha emesso un documento o registrato denaro, il server rifiuta qualsiasi cambio di **Valuta** o **Paese**, dal modulo delle impostazioni, da un'importazione o da qualsiasi altro punto. Il fuso orario non è bloccato. | «La valuta e il paese sono fissati non appena lo spazio ha emesso un documento o registrato denaro. Non è stato salvato nulla.» quando salva [Spazio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) |
 | La posta del proprietario | Ciò che resta da configurare: una riga «Da configurare: …» per ogni area obbligatoria dell'elenco di prontezza che non è pronta, e una riga «… funzioni attivate attendono «…»» per ogni funzione spenta che ne trattiene altre. | [Che cosa richiede la Sua attenzione](Guida-utente#cosa-ti-aspetta); un tocco apre la schermata in cui si configura, oppure **Funzionalità** |
 | La protezione delle serie di numerazione | Un azzeramento più frequente della data stampata nel numero viene rifiutato. | [Serie di numerazione](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences), al salvataggio |
 | Il controllo di maturità | Una funzione valutata **Alfa** o **Beta**. | Una conferma prima di attivarla e un contrassegno su ogni interruttore |
@@ -2312,7 +2374,7 @@ Vuole una prova, non una sensazione, prima di aprire. Trentuno controlli, in tre
 
 | # | Controllo | Dove | Com'è quando va bene |
 |---|---|---|---|
-| 1 | Paese, valuta, fuso orario | [Spazio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), **Informazioni generali** | Atelier du Marché: Francia, EUR, Europe/Paris, impostati prima del primo documento o pagamento, dopo il quale la valuta e il paese sono bloccati |
+| 1 | Paese, valuta, fuso orario | [Spazio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), **Informazioni generali** | Atelier du Marché: Francia, EUR, Europe/Paris, impostati prima del primo documento o pagamento, dopo il quale la valuta e il paese sono bloccati |
 | 2 | Lingua dello spazio | Stessa schermata | La lingua in cui sono scritti i Suoi inviti |
 | 3 | Giorni e orari di apertura | [Disponibilità](https://fdittgen-png.github.io/deskilo/#/availability) | I giorni in cui apre sono spuntati; gli orari corrispondono al giorno |
 | 4 | Giorni di chiusura | Disponibilità, giorni di chiusura | Festività e chiusure dei prossimi mesi sono inserite, prima della prima fine mese |
@@ -2662,7 +2724,7 @@ Le decisioni che incontrerà hanno dei nomi. Ecco che cosa significa ciascuno in
 | Azzeramento della numerazione | Con quale frequenza il numero di fattura riparte da capo. Non può essere più frequente della data stampata sulla fattura. |
 | Coppia di ambienti | Un lato di prova e un lato reale di uno stesso spazio. |
 | Modello | Una configurazione salvata (planimetria, regole, tariffe, ruoli) che può applicare a un nuovo spazio. Non porta mai con sé identità né dati di pagamento. |
-| Prontezza | La lista di controllo in cima alle impostazioni dello spazio che dice che cosa manca prima che le persone possano prenotare, e prima della prima fattura. |
+| Prontezza | La lista di controllo nelle impostazioni dello spazio, sotto **Attività**, che dice che cosa manca prima che le persone possano prenotare, e prima della prima fattura. |
 | Trattenuta | Una funzione attiva che attende un'altra funzione spenta. |
 | Chiosco | Uno schermo condiviso alla porta dove i membri fanno check-in e check-out. |
 | Badge | Una tessera o un tag che un membro mostra per fare check-in a un chiosco. |
@@ -2705,7 +2767,7 @@ L'intera configurazione su una pagina. *Reversibile* Le dice se può cambiare id
 
 | Passo | Dove nell'app | Quanto tempo | Reversibile? |
 |---|---|---|---|
-| 1. Paese, valuta, fuso orario, lingua | [Impostazioni dello spazio](https://fdittgen-png.github.io/deskilo/#/workspace-settings) | 5 minuti | Sì, fino al primo documento o pagamento; poi la valuta e il paese sono bloccati |
+| 1. Paese, valuta, fuso orario, lingua | [Impostazioni dello spazio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) | 5 minuti | Sì, fino al primo documento o pagamento; poi la valuta e il paese sono bloccati |
 | 2. Planimetria | [Editor dello spazio](https://fdittgen-png.github.io/deskilo/#/editor) | 30 minuti | Sì, fino alla prima prenotazione; poi si modifica un oggetto alla volta |
 | 3. Regole di apertura | Disponibilità | 10 minuti | Sì |
 | 4. Funzionalità | [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features) | 10 minuti | Sì. Spegnere ferma il nuovo utilizzo e non cancella nulla |

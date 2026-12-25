@@ -17,7 +17,7 @@ enum SetupObligationKind {
   einvoicing('issue_invoices'),
 
   /// A turnover that ends the small-business VAT exemption (`threshold`),
-  /// beside "The space is registered for VAT".
+  /// beside "The business is registered for VAT".
   vatThreshold('vat_registered');
 
   const SetupObligationKind(this.question);

@@ -22,7 +22,6 @@ const _functions = <String, Set<WorkspaceFeature>>{
   Routes.bookChart: {WorkspaceFeature.moneyTab, WorkspaceFeature.accountingBook},
   Routes.legalIdentity: {WorkspaceFeature.invoicing},
   Routes.paymentMethods: {WorkspaceFeature.moneyTab},
-  Routes.moneySuppliers: {WorkspaceFeature.supplyExpenses},
   Routes.moneyPurchases: {WorkspaceFeature.purchases},
   Routes.moneyCustomers: {WorkspaceFeature.billingCustomers},
   Routes.billing: {WorkspaceFeature.moneyTab},
@@ -37,11 +36,14 @@ bool booksSwitchedOff(BuildContext context) => !ProviderScope.containerOf(
 ).read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.accountingBook);
 
 /// Whether the page at [location] opens for the person of [context] now: its
-/// functions on, one of its rights held; the legal identity for an owner only.
+/// functions on, one of its rights held; the suppliers with either function that has them, the legal identity for an
+/// owner only.
 bool pageOpens(BuildContext context, String location) {
   final container = ProviderScope.containerOf(context, listen: false);
   final path = Uri.parse(location).path;
-  return container.read(enabledFeaturesSyncProvider).containsAll(_functions[path] ?? const {}) &&
+  final features = container.read(enabledFeaturesSyncProvider);
+  return features.containsAll(_functions[path] ?? const {}) &&
+      (path != Routes.moneySuppliers || suppliersOpenWith(features)) &&
       mayOpen(path, container.read(myPermissionsProvider)) &&
       (path != Routes.legalIdentity || (container.read(myMemberProvider).value?.actsAsOwner ?? false));
 }

@@ -32,6 +32,24 @@ enum TemplateVisibility {
       TemplateVisibility.values.asNameMap()[raw] ?? TemplateVisibility.unknown;
 }
 
+/// The plans that ship with the product and that this build has words for.
+enum BuiltinTemplate {
+  /// Two floors with eight seats and nothing else.
+  tiny('tiny'),
+
+  /// A French coworking association, with its fees and its roles.
+  associationFr('association_fr'),
+
+  /// A built-in plan of a newer server: shown in its stored words.
+  unknown('');
+
+  const BuiltinTemplate(this.key);
+
+  /// The template's key on the server.
+  final String key;
+}
+
+/// A stored floor plan somebody can start a business from, or share.
 class WorkspaceTemplate implements SystemStamped {
   const WorkspaceTemplate({
     required this.id,
@@ -84,6 +102,11 @@ class WorkspaceTemplate implements SystemStamped {
 
   /// More than a floor plan: hours, prices, rules or features travel too.
   bool get carriesConfiguration => entities.any((e) => e != 'floor_plan');
+
+  /// Which built-in plan this is; null for a template somebody saved, whatever its key.
+  BuiltinTemplate? get builtin => visibility != TemplateVisibility.builtin
+      ? null
+      : BuiltinTemplate.values.firstWhere((b) => b.key == key, orElse: () => BuiltinTemplate.unknown);
 
   /// Owned by [workspaceId]'s owners — the rows they may edit and share.
   bool ownedBy(String? workspaceId) =>
@@ -244,6 +267,3 @@ enum TemplateApplyStatus {
 
   bool get tookEffect => this == TemplateApplyStatus.applied || this == TemplateApplyStatus.replayed;
 }
-
-/// #4418 -- the key of the template a new business starts from when it picks none: the smallest.
-const smallestTemplateKey = 'tiny';

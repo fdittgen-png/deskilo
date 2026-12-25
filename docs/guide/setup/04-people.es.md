@@ -179,7 +179,7 @@ Usted quiere una invitación que suene a su espacio, en el idioma de quien la re
 
 **Pasos**
 
-1. Abra [Espacio](app:/workspace-settings) y vaya a **Comunidad e invitaciones**.
+1. Abra [Espacio](app:/workspace-settings?section=community) y vaya a **Comunidad e invitaciones**.
 2. En **Idioma del mensaje**, elija el idioma para el que escribe. La fila se abre en el idioma de su espacio.
 3. Escriba el texto. Toque una etiqueta para insertarla donde está el cursor. El límite es de 2000 caracteres.
 4. Repita para cada idioma que usen sus miembros y toque **Guardar**.
@@ -253,7 +253,7 @@ Todo dominio empieza con **Hereda la predeterminada**: una validación de cualqu
 | **El propietario siempre debe validar** | Uno de los síes debe venir de un propietario. | |
 | **La propiedad puede validar lo propio** | La solicitud del propio propietario no se queda esperando a otra persona. Un administrador nunca recibe esto. | **Validaciones encadenadas** |
 | **Una tras otra** | La segunda se pide cuando la primera ha dicho que sí. | **Validaciones encadenadas** |
-| **Solo por encima de este importe** | Por debajo, el acto se aplica de inmediato. Solo en los dominios de dinero. | **Validaciones encadenadas** |
+| **Solo por encima de este importe** | Por debajo, el acto se aplica de inmediato. El importe está en la moneda del espacio. Solo en los dominios de dinero. | **Validaciones encadenadas** |
 | **Los admins eliminan sin validación** / **Los propietarios eliminan sin validación** | Su propia **Eliminación de reserva** se resuelve sola y queda marcada como autovalidada. Desactivado por defecto. | |
 
 <p><img src="images/setup-people-validation-sheet.es.jpg" width="280"></p>
@@ -323,7 +323,7 @@ Usted quiere estar seguro de que toda solicitud para la que crea una regla puede
 
 1. Abra [Reglas de validación](app:/validation) y lea cada tarjeta personalizada: «Todos los admins — 2 cualesquiera» significa dos personas.
 2. Abra [Miembros y planes](app:/members). Cuente los propietarios y administradores activos. Las personas en pausa o que han salido no cuentan.
-3. Abra **Configuración de este espacio** en [Espacio](app:/workspace-settings). El área **Roles y quién valida las solicitudes** dice «Una regla pide más validadores de los que tiene este espacio» cuando cuenta pocos. El área pasa entonces a ser obligatoria, sea cual sea el tipo de solicitud, y [Lo que le necesita](help:user.collaborate.attention) la muestra.
+3. Abra **Configuración de este espacio** en [Espacio](app:/workspace-settings?section=business). El área **Roles y quién valida las solicitudes** dice «Una regla pide más validadores de los que tiene este espacio» cuando cuenta pocos. El área pasa entonces a ser obligatoria, sea cual sea el tipo de solicitud, y [Lo que le necesita](help:user.collaborate.attention) la muestra.
 4. Abra [Eventos](app:/events). **Por decidir** muestra lo que está esperando, y una fila muestra «1/2 validaciones».
 
 **Conviene saber**

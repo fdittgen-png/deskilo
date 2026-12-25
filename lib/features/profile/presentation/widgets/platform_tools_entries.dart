@@ -6,13 +6,13 @@
 // (docs/AGENT_RULES.md, "The platform-owner overview has no feature flag").
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/feature_sheets.dart';
-import '../../../../core/settings/settings.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/ui/row_sign.dart';
 import '../../../workspace/domain/workspace_feature.dart';
-import '../../../workspace/presentation/widgets/settings_editor.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import 'app_availability_sheet.dart';
 
@@ -55,12 +55,7 @@ class PlatformToolsEntries extends ConsumerWidget {
               key: const ValueKey('profiles-platform-settings'),
               leading: const RowSign(Icons.tune_outlined),
               title: Text(context.l10n.settingsPlatformTitle),
-              onTap: () => showSettingsEditorSheet(
-                context,
-                title: context.l10n.settingsPlatformTitle,
-                scope: SettingScope.platform,
-                canEdit: true,
-              ),
+              onTap: () => context.push(Routes.installationSettings),
             ),
         ],
       );

@@ -12,7 +12,7 @@
   "@settingUnitMonths": {
     "description": "#2487 settings: Unit."
   },
-  "settingLabelReadinessRecentExportDays": "Finestra dell’esportazione recente",
+  "settingLabelReadinessRecentExportDays": "Un’esportazione dei dati vale come recente per",
   "@settingLabelReadinessRecentExportDays": {
     "description": "#2487 settings: Setting label."
   },
@@ -60,7 +60,7 @@
   "@settingHintMcpNoticeReadRetentionDays": {
     "description": "#2487 retention settings"
   },
-  "settingLabelVatViesEvidenceDays": "Validità del controllo della partita IVA",
+  "settingLabelVatViesEvidenceDays": "Una partita IVA controllata vale per",
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
@@ -72,7 +72,7 @@
   "@settingGroupVat": {
     "description": "#2487 retention settings"
   },
-  "settingLabelRetentionUsYears": "Conservazione negli USA, stato (anni)",
+  "settingLabelRetentionUsYears": "Lo stato USA chiede di conservare i documenti per",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
@@ -84,19 +84,19 @@
   "@settingUnitYears": {
     "description": "#2571 retention settings"
   },
-  "settingLabelPurchaseSingleApproval": "Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)",
+  "settingLabelPurchaseSingleApproval": "Una sola persona può approvare una fattura sotto",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
-  "settingHintPurchaseSingleApproval": "Sotto questo importo chi ha il diritto può decidere su ciò che è suo: approvare una fattura fornitore che ha redatto o inviato, sbloccarla quando è bloccata, applicare una nota di credito che ha registrato, e pagare, compensare o annullare il pagamento del proprio rimborso. Salvo l'approvazione di una fattura, si misurano solo gli importi nella valuta dell'azienda. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona. Chi è l'unica persona che può decidere non viene fermato da questa regola; ogni decisione di questo tipo viene registrata.",
+  "settingHintPurchaseSingleApproval": "Sotto questo importo chi ha il diritto può decidere su ciò che è suo: approvare una fattura fornitore che ha redatto o inviato, sbloccarla quando è bloccata, applicare una nota di credito che ha registrato, e pagare, compensare o annullare il pagamento del proprio rimborso. Un importo in un'altra valuta conta al cambio che un'altra persona ha registrato per esso; altrimenti decide un'altra persona. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona. Chi è l'unica persona che può decidere non viene fermato da questa regola; ogni decisione di questo tipo viene registrata.",
   "@settingHintPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
-  "settingLabelPurchasePaymentChecker": "Pagamenti registrati da una seconda persona a partire da (unità monetarie)",
+  "settingLabelPurchasePaymentChecker": "Una seconda persona registra i pagamenti a partire da",
   "@settingLabelPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingHintPurchasePaymentChecker": "Un pagamento di almeno questo importo non può essere registrato da chi ha approvato la fattura che salda. 0 disattiva la regola.",
+  "settingHintPurchasePaymentChecker": "Un pagamento di almeno questo importo non può essere registrato da chi ha approvato la fattura che salda. Un importo in un'altra valuta conta al cambio che un'altra persona ha registrato per esso; altrimenti un'altra persona registra il pagamento. 0 disattiva la regola.",
   "@settingHintPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },

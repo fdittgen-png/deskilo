@@ -45,11 +45,13 @@ class AgendaLine<T> extends StatelessWidget {
   /// The width kept for the button in a line of columns, whatever its word: the parts beside it stay in line.
   static const double _button = 208;
 
-  /// The width an hour takes on one line, in the words of the reader's clock.
+  /// The width an hour takes on one line, in the words of the reader's clock, and never less than a word of "all day" needs:
+  /// none is cut in two.
   static double hoursIn(BuildContext context) {
-    final words = BoardScope.wordsOf(context), style = Theme.of(context).textTheme.titleSmall;
+    final words = BoardScope.wordsOf(context), text = Theme.of(context).textTheme;
     return [
-      for (final hour in const [10, 22]) BoardLook.widthOf(context, style, [words.time(hour * 60)]),
+      for (final hour in const [10, 22]) BoardLook.widthOf(context, text.titleSmall, [words.time(hour * 60)]),
+      BoardLook.widthOf(context, text.bodySmall, words.allDay.split(' ')),
     ].fold(BoardLook.grown(context, 48), math.max);
   }
 

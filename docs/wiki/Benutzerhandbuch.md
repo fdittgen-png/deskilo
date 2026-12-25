@@ -70,7 +70,7 @@ In diesem Kapitel:
 - [Vergessenes Passwort zurücksetzen](#vergessenes-passwort-zurücksetzen)
 - [Den Demobereich erkunden](#den-demobereich-erkunden)
 - [Einem Workspace beitreten](#einem-workspace-beitreten)
-- [Einen Workspace erstellen](#einen-workspace-erstellen)
+- [Arbeitsbereich erstellen](#arbeitsbereich-erstellen)
 - [Einen Workspace finden](#einen-workspace-finden)
 - [Ich: Ihr Zuhause und Ihre Spaces](#ich-ihr-zuhause-und-ihre-spaces)
 - [Ihre Spaces ordnen](#ihre-spaces-ordnen)
@@ -264,33 +264,83 @@ Sie haben eine Workspace-ID, einen QR-Code oder eine Einladungsnachricht erhalte
 **Siehe auch:** [Die Workspace-ID](#die-workspace-id) · [Ich: Ihr Zuhause und Ihre Spaces](#ich-ihr-zuhause-und-ihre-spaces)
 
 <!-- anchor: user.start.create -->
-### Einen Workspace erstellen
+### Arbeitsbereich erstellen
 
 **Zielgruppe:** Alle
 
-Sie leiten eine Gemeinschaft und möchten einen eigenen Space. Sie werden sofort dessen Inhaber.
+Sie führen ein kleines Unternehmen oder leiten eine Gemeinschaft und möchten einen eigenen Arbeitsbereich. Sie werden sofort dessen Inhaber. Die App fragt auf jedem Bildschirm eine Sache: den Namen, den Ort, was Sie machen, wie Sie arbeiten, Ihren Raumplan, falls bei Ihnen Plätze gebucht werden, und zeigt alles noch einmal, bevor etwas entsteht.
 
-<p><img src="images/user-start-create.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-create.de.b03cfc0ae.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie [Einen Workspace erstellen](https://fdittgen-png.github.io/deskilo/#/onboarding) über **Space gründen** auf [Ich](https://fdittgen-png.github.io/deskilo/#/me).
-2. Tragen Sie einen **Name des Workspace** ein und tippen Sie auf **Weiter**. **Vorgeschlagene Einstellungen verwenden** springt direkt zum letzten Schritt.
-3. Wählen Sie bei **Wo** das **Land**; **Währung** und **Zeitzone** folgen daraus, und Sie können sie ändern.
-4. Wählen Sie auf demselben Bildschirm unter **Was erstellt wird** zwischen **Ein Test-Arbeitsbereich**, **Ein echter Arbeitsbereich** und **Ein verknüpftes Test- und Echt-Paar**.
-5. Wählen Sie bei **Beginnen mit** **Leerer Raum**, um Ihren eigenen Plan zu zeichnen, oder eine fertige Vorlage.
-6. Lesen Sie bei **Bestätigen**, was erstellt wird, und tippen Sie auf **Workspace erstellen**.
-
-<p><img src="images/user-start-create--where.de.b8fa17aa9.jpg" width="280"></p>
+1. Öffnen Sie [Arbeitsbereich erstellen](https://fdittgen-png.github.io/deskilo/#/onboarding) über **Betrieb gründen** auf [Ich](https://fdittgen-png.github.io/deskilo/#/me).
+2. Beantworten Sie jeden Bildschirm und tippen Sie auf **Weiter**. Die Teile unten sagen, was jeder fragt; **Zurück** behält Ihre Eingaben.
+3. Lesen Sie auf dem letzten Bildschirm, was erstellt wird, und tippen Sie auf **Arbeitsbereich erstellen**.
 
 **Gut zu wissen**
 
-- Die Auswahl beginnt bei **Ein Test-Arbeitsbereich**, der zum Ausprobieren sicher ist: Jeder Bildschirm und jedes Dokument weist darauf hin, und es gibt keine echte Abrechnung. Ein echter Workspace stellt Rechnungen aus, die geschuldet sind.
+- Die Auswahl beginnt bei **Ein Test-Arbeitsbereich**, der zum Ausprobieren sicher ist: Jeder Bildschirm und jedes Dokument weist darauf hin, und es gibt keine echte Abrechnung. Ein echter Arbeitsbereich stellt Rechnungen aus, die geschuldet sind.
 - Das Paar gibt Ihnen zwei Spaces mit demselben Namen, einen zum Ausprobieren und einen echten. Beide gehören Ihnen.
 - Geht die Antwort unterwegs verloren, behält die App Ihre Eingaben und bietet **Wie gesendet wiederholen** an, damit Sie den Space nie doppelt anlegen.
 - Der neue Space öffnet sich, sobald er existiert. Seine Einrichtung behandeln die Kapitel für Inhaber.
 
 **Siehe auch:** [Ein Unternehmen mit der Einrichtungsführung der App einrichten](#ein-unternehmen-mit-der-einrichtungsführung-der-app-einrichten) · [Die Workspace-ID](#die-workspace-id)
+
+<!-- anchor: user.start.create.name -->
+#### Name
+
+Geben Sie bei **Name des Arbeitsbereichs** einen Namen ein. **Vorgeschlagene Einstellungen verwenden** behält Land, Währung und Zeitzone, die die App vorschlägt, und führt direkt zu **Was machen Sie?**: Das können nur Sie beantworten.
+
+<!-- anchor: user.start.create.where -->
+#### Wo
+
+Wählen Sie das **Land**; **Währung** und **Zeitzone** folgen daraus, und Sie können sie ändern. Wählen Sie unter **Was erstellt wird** zwischen **Ein Test-Arbeitsbereich**, **Ein echter Arbeitsbereich** und **Ein verknüpftes Test- und Echt-Paar**.
+
+<p><img src="images/user-start-create--where.de.b03cfc0ae.jpg" width="280"></p>
+
+<!-- anchor: user.start.create.kind -->
+#### Was machen Sie?
+
+Wählen Sie die Art, die Sie am besten beschreibt. Ein Laden gibt auch an, was für ein Laden er ist. Machen Sie mehr als eines, öffnen Sie **Wir machen auch …** und haken Sie die anderen an: Jede Art bringt ihre eigenen Fragen mit.
+
+<p><img src="images/user-start-kind.de.b03cfc0ae.jpg" width="280"></p>
+
+<!-- anchor: user.start.create.work -->
+#### Wie arbeiten Sie?
+
+Die Fragen sind so ausgefüllt, wie es für Ihre Art üblich ist. Ändern Sie, was bei Ihnen anders ist. Die Tabelle nennt, was jede Art gefragt wird; **Sie berechnen Umsatzsteuer** wird jede Art gefragt, in einem Land mit Umsatzsteuer.
+
+<p><img src="images/user-start-work.de.b03cfc0ae.jpg" width="280"></p>
+
+| Art | Was sie neben der Umsatzsteuer gefragt wird |
+|---|---|
+| Coworking-Space | Sie bieten Kurse oder Termine an · Sie stellen Rechnungen · Mitglieder schulden Ihnen Geld (Miete, Karten, Extras) · Sie verkaufen an der Kasse |
+| Studio | Bei Ihnen werden Plätze gebucht · Sie stellen Rechnungen · Mitglieder schulden Ihnen Geld (Miete, Karten, Extras) · Sie verkaufen an der Kasse |
+| Praxis | Sonst nichts |
+| Salon | Sie stellen Rechnungen · Sie verkaufen an der Kasse · Sie haben Waren auf Lager |
+| Freiberufler:in | Sie bieten Kurse oder Termine an · Sie schreiben Angebote · Sie nehmen Aufträge an · Sie führen Projekte für Kunden durch |
+| Laden | Sie stellen Rechnungen · Sie verkaufen an der Kasse · Sie schreiben Angebote · Sie nehmen Aufträge an · Sie haben Waren auf Lager |
+| Dienstleistungsunternehmen | Sie bieten Kurse oder Termine an · Sie schreiben Angebote · Sie nehmen Aufträge an · Sie führen Projekte für Kunden durch · Sie haben Waren auf Lager |
+| Verein | Sie bieten Kurse oder Termine an · Sie stellen Rechnungen · Mitglieder schulden Ihnen Geld (Miete, Karten, Extras) · Sie verkaufen an der Kasse |
+
+**Sie verkaufen an der Kasse** wird nur in einem Land gefragt, dessen Kassenregeln die App kennt. Bleibt nichts zu fragen, entfällt dieser Bildschirm.
+
+Antworten Sie bei **Sie berechnen Umsatzsteuer** mit Ja, wird der übliche Satz Ihres Landes Ihr Satz. Antworten Sie mit Nein, beginnen Sie als kleines Unternehmen unter der Grenze Ihres Landes, ein Verein als außerhalb der Umsatzsteuer, und Ihre Rechnungen drucken den Satz zu diesem Grund. Der Schritt **Rechtliche Angaben** der [Einrichtungsführung](#ein-unternehmen-mit-der-einrichtungsführung-der-app-einrichten) zeigt Ihnen diesen Satz vor der ersten Rechnung und lässt Sie einen anderen Grund angeben.
+
+<!-- anchor: user.start.create.plan -->
+#### Ihr Raumplan
+
+Diesen Bildschirm sehen Sie nur, wo Plätze gebucht werden: in einem Coworking-Space und in einem Unternehmen, das **Bei Ihnen werden Plätze gebucht** bejaht. Jeder Plan steht als Bild da. **Leerer Plan** kommt zuerst und ist gewählt; tippen Sie auf einen anderen Plan, um mit ihm zu beginnen. **Inhalt ansehen** zeigt, was ein Plan mitbringt.
+
+<p><img src="images/user-start-plan.de.b03cfc0ae.jpg" width="280"></p>
+
+<!-- anchor: user.start.create.confirm -->
+#### Bestätigen
+
+Lesen Sie den Namen, den Ort, die Art, Ihre Antwort zur Umsatzsteuer, den Plan und die Listen **Kommt dazu** und **Bleibt aus**. **Ändern** neben dem Namen, dem Ort oder der Art führt zu diesem Bildschirm zurück, und **Weiter** bringt Sie wieder hierher. Nichts entsteht, bevor Sie auf **Arbeitsbereich erstellen** tippen.
+
+<p><img src="images/user-start-confirm.de.b03cfc0ae.jpg" width="280"></p>
 
 <!-- anchor: user.start.find -->
 ### Einen Workspace finden
@@ -333,7 +383,7 @@ Sie möchten einen Ort, der zeigt, wer Sie sind und welchen Spaces Sie angehöre
 1. Öffnen Sie [Ich](https://fdittgen-png.github.io/deskilo/#/me). Schulden Sie irgendwo Geld, steht oben eine Karte mit **Zu zahlen**, die Ihre Finanzen öffnet.
 2. Suchen Sie Ihren Space unter **Meine Spaces**. Ein echter Space hat die Schaltfläche **Arbeitsbereich öffnen**; ein Space mit Testzwilling hat zusätzlich **Testbereich**.
 3. Tippen Sie auf die Schaltfläche, um einzutreten. Der Bildschirm füllt sich mit Farbe, Muster und Logo des Spaces, dann öffnet sich der Space.
-4. Tippen Sie unter der Liste auf **Mit Code beitreten** oder **Space gründen**, um einen weiteren hinzuzufügen.
+4. Tippen Sie unter der Liste auf **Mit Code beitreten** oder **Betrieb gründen**, um einen weiteren hinzuzufügen.
 
 <p><img src="images/user-me-home--card.de.b8fa17aa9.jpg" width="280"></p>
 
@@ -538,6 +588,7 @@ Sie öffnen den Raum und möchten zuerst sehen, was auf Sie wartet, dann die Zah
   - Praxis und Salon: **Kommende Termine**, **Noch zu bezahlen**, **Fakturiert**, **Zu zahlen**.
   - Laden: **Verkäufe heute**, **Waren zum Nachbestellen**, **Zu zahlen**, **Noch zu bezahlen**.
   - Freiberufler:in und Dienstleistungsunternehmen: **Fakturiert**, **Noch zu bezahlen**, **Offene Angebote**, **Zu zahlen**.
+  - Verein: **Aktive Mitgliedschaften**, **Noch zu bezahlen**, **Wartet auf eine Entscheidung**, **Zu zahlen**.
   - Coworking-Space und ein Geschäft ohne gewählte Art: **Platzauslastung**, **Aktive Mitgliedschaften**, **Fakturiert**, **Noch zu bezahlen**.
 - Eine Zahl, deren Funktion ausgeschaltet ist, die Ihre Rolle nicht lesen darf oder die keine Antwort hat, gehört nicht zu den vier: Die nächste für Ihre Art von Geschäft rückt nach. Die ohne Antwort steht unter **Weitere Zahlen** und sagt, warum.
 - Die Kacheln, die Sie anheften, stehen vor den vier, und jede steht dort nur einmal.
@@ -595,7 +646,7 @@ Richten Sie Ihr Unternehmen direkt in DesKilo ein. Die Einrichtungsführung pass
 - Die Aufgaben hängen von der Art des Unternehmens, den aktivierten Prozessen und den Berechtigungen ab.
 - Die Online-Einrichtungsanleitung ist Dokumentation, kein eigenes Konfigurationsformular.
 
-**Siehe auch:** [Einen Workspace erstellen](#einen-workspace-erstellen) · [Den Space importieren (XML)](#den-space-importieren-xml)
+**Siehe auch:** [Arbeitsbereich erstellen](#arbeitsbereich-erstellen) · [Den Space importieren (XML)](#den-space-importieren-xml)
 
 <!-- anchor: user.reserve.overview -->
 ## Reservieren
@@ -1121,7 +1172,7 @@ Was auf eine Bestätigung wartet:
 
 Sie möchten alles Terminierte an einem Ort: Ihre Buchungen, Kurse, Hinweise, Nachrichten, fällige Zahlungen. Der Kalender zeigt alles an seinem Tag und zu seiner Uhrzeit, und jeder Eintrag öffnet seine Quelle.
 
-<p><img src="images/user-reserve-calendar.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar.de.b254ff59b.jpg" width="280"></p>
 
 **Schritte**
 
@@ -1146,7 +1197,7 @@ Sie möchten alles Terminierte an einem Ort: Ihre Buchungen, Kurse, Hinweise, Na
 
 Sie möchten einen Tag, eine Woche oder einen Monat auf einen Blick sehen oder als Liste lesen.
 
-<p><img src="images/user-reserve-calendar-views.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-views.de.b254ff59b.jpg" width="280"></p>
 
 **Schritte**
 
@@ -1195,7 +1246,7 @@ Ihre Pläne haben sich geändert. Nehmen Sie die Buchung im Kalender und setzen 
 
 Sie wurden gebeten, etwas zu bestätigen. Die Zahl an **Hinweise** im Kalender sagt, wie viele Entscheidungen auf Sie warten.
 
-<p><img src="images/user-reserve-calendar-decisions.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-decisions.de.b254ff59b.jpg" width="280"></p>
 
 **Schritte**
 
@@ -1217,7 +1268,7 @@ Sie wurden gebeten, etwas zu bestätigen. Die Zahl an **Hinweise** im Kalender s
 
 Sie suchen nur Buchungen oder nur einen Raum. **Filter** zeigt, was Sie brauchen, und lässt den Rest weg.
 
-<p><img src="images/user-reserve-calendar-filters.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-filters.de.b254ff59b.jpg" width="280"></p>
 
 **Schritte**
 
@@ -1240,7 +1291,7 @@ Sie suchen nur Buchungen oder nur einen Raum. **Filter** zeigt, was Sie brauchen
 
 Sie möchten eine Buchung, oder alles auf dem Bildschirm, im Kalender Ihres Smartphones oder Computers haben. Die App schreibt eine Standard-Kalenderdatei, die Google, Outlook, Apple und andere importieren.
 
-<p><img src="images/user-reserve-calendar-file.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-reserve-calendar-file.de.b254ff59b.jpg" width="280"></p>
 
 **Schritte**
 
@@ -1555,7 +1606,7 @@ Sie möchten die Bestätigungen der Reihe nach einholen, damit die zweite Person
 
 - Die nächste Validierung wird erbeten, sobald die vorherige durch ist, und der Validierungsverlauf nummeriert jeden Schritt.
 - Es ist langsamer; nutzen Sie es, wenn die Reihenfolge zählt.
-- Bei Geldregeln können Sie zusätzlich **Nur über diesem Betrag** festlegen: Kleinere Beträge gelten sofort.
+- Bei Geldregeln können Sie zusätzlich **Nur über diesem Betrag** festlegen: Kleinere Beträge gelten sofort. Der Betrag steht in der Währung Ihres Raums, mit deren Nachkommastellen. Ein Text, der kein Betrag ist, wird nicht gespeichert.
 
 **Siehe auch:** [Erforderliche Validierungen](#erforderliche-validierungen)
 
@@ -2590,6 +2641,7 @@ In diesem Kapitel:
 - [Finanzmeldungen](#finanzmeldungen), [Berichte](#berichte-schnellansicht-download-teilen) und [Ihre verhandelten Preise](#ihre-verhandelten-preise)
 - [Ein Dokument öffnen](#ein-dokument-aus-der-bibliothek-öffnen) aus der Bibliothek
 - [Eine Ausgabe einreichen](#eine-ausgabe-einreichen) und [eine Ausgabe genehmigen oder ablehnen](#eine-ausgabe-genehmigen-oder-ablehnen)
+- [Wiederkehrende Kosten](#wiederkehrende-kosten): was das Unternehmen seinen Lieferanten regelmäßig zahlt
 - [Wie Beträge angezeigt werden](#wie-beträge-angezeigt-werden) und [Ihre Finanzen in allen Workspaces](#ihre-finanzen-in-allen-workspaces)
 - Für Abrechnungsadministrator:innen: [Rechnungsstellung im Überblick](#rechnungsstellung-im-überblick)
 
@@ -2864,7 +2916,7 @@ Sie haben etwas für den Raum bezahlt und möchten, dass der Workspace es Ihnen 
 - Sie sehen „Ausgabe eingereicht – wartet auf Genehmigung“. Die Ausgabe zählt erst, wenn sie bestätigt ist.
 - Ein bestätigter Vorrat kommt als Service ins Regal: Mitglieder, die ihn nutzen, bezahlen dafür.
 - In einem umsatzsteuerpflichtigen Bereich mit eingeschalteter **Vorsteuer** wählen Sie **Umsatzsteuer auf diese Ausgabe** und den **Abziehbaren Anteil (%)** — 100 %, außer ein Teil der Ausgabe ist privat oder dient einer steuerfreien Tätigkeit. Sobald die Ausgabe genehmigt ist, wird ihre abziehbare Vorsteuer in der Umsatzsteuererklärung des Genehmigungsmonats abgezogen. Schalten Sie **Ein Anlagegut** für eine Ausstattung ein, die der Bereich behält und abschreibt: ihre Vorsteuer wird in einer eigenen Zeile erklärt. Eine geplante Ausgabe fragt dasselbe einmal, und jede Fälligkeit übernimmt es.
-- Wiederkehrende Kosten haben einen eigenen Zugang, **Geplante Ausgaben**, neben dieser Schaltfläche.
+- Was Sie regelmäßig auslegen, hat einen eigenen Zugang, **Geplante Ausgaben**, neben dieser Schaltfläche. Was das Unternehmen regelmäßig an einen Lieferanten zahlt, erfassen Sie unter [Wiederkehrende Kosten](#wiederkehrende-kosten).
 
 **Siehe auch:** [Eine Ausgabe genehmigen oder ablehnen](#eine-ausgabe-genehmigen-oder-ablehnen)
 
@@ -2996,7 +3048,7 @@ Sie haben etwas für den Raum gekauft, oder ein Lieferant hat eine Rechnung gesc
 **Gut zu wissen**
 
 - Ohne das Recht, Lieferantenrechnungen zu erfassen, entfällt die Frage, und das Ausgabenformular öffnet sich.
-- Die übrigen Schaltflächen der Seite öffnen **Lieferanten**, **Einkäufe** (die Liste der Einkaufsbelege), den Mietvertrag, die Ausstattung und die angemieteten Räume, jeweils wenn der Raum sie nutzt.
+- Die übrigen Schaltflächen der Seite öffnen **Lieferanten**, **Einkäufe** (die Liste der Einkaufsbelege), die [wiederkehrenden Kosten](#wiederkehrende-kosten), den Mietvertrag, die Ausstattung und die angemieteten Räume, jeweils wenn der Raum sie nutzt.
 - **Einkäufe** listet Lieferantenrechnungen und die Belege, die Mitglieder für den Raum bezahlt haben, jeweils ein Beleg. Die Reiter heißen **Belege** und **Zu zahlen**.
 
 **Siehe auch:** [Eine Ausgabe einreichen](#eine-ausgabe-einreichen) · [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](#eine-lieferantenrechnung-von-der-erfassung-bis-zur-genehmigung)
@@ -3024,7 +3076,7 @@ Ein Lieferant hat eine Rechnung geschickt, und der Raum soll sie schulden, mit d
 - Über eine Rechnung, die Sie erfasst oder eingereicht haben, entscheidet eine andere Person: Ihre Seite zeigt **Wartet auf:** und die Namen derer, die es können.
 - Kann sonst niemand entscheiden, tun Sie es: Auf der Schaltfläche steht **Genehmigen (nur Sie können das)**. Wer eingeladen, aber noch nicht beigetreten ist, ein pausiertes Mitglied und ein Mitglied ohne Anmeldung zählen nicht. Die Entscheidung bleibt auf der Seite der Rechnung unter **Entschieden von der einzigen Person, die es konnte** und in den Ereignissen. Sobald eine zweite Person entscheiden kann, wartet Ihre nächste Rechnung auf sie.
 - Auf einer Testseite, die nie echt war, genehmigt und bezahlt der Inhaber die eigene Rechnung allein, auch wenn jemand anderes es könnte. Die Seite sagt, wer auf der echten Seite entscheiden würde: siehe [Wofür ein Testspace da ist](#wofür-ein-testspace-da-ist).
-- **Sich selbst bis zu einem Betrag erlauben** auf einer wartenden Rechnung öffnet die Einstellung **Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)**. Darunter entscheiden Sie über eigene Rechnungen, Gutschriften und Erstattungen, wenn Sie das Recht haben. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen braucht immer eine andere Person, außer Sie sind die einzige.
+- **Sich selbst bis zu einem Betrag erlauben** auf einer wartenden Rechnung öffnet die Einstellung **Eine Person darf Rechnungen allein genehmigen unter**. Darunter entscheiden Sie über eigene Rechnungen, Gutschriften und Erstattungen, wenn Sie das Recht haben. Ein Betrag in einer anderen Währung zählt mit dem Wechselkurs, den eine andere Person dafür erfasst hat; sonst entscheidet eine andere Person. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen braucht immer eine andere Person, außer Sie sind die einzige.
 - Ein Wort sagt, wo die Rechnung steht, auf ihrer Seite und in der Liste: siehe [Wo eine Lieferantenrechnung steht](#wo-eine-lieferantenrechnung-steht).
 - Eine Rechnung, die mehr berechnet als die angenommene Ware, ist nach der Genehmigung **Gesperrt**. Berichtigt der Lieferant sie, tippen Sie auf ihrer Seite auf **Gutschrift erfassen**: siehe [Die Gutschrift eines Lieferanten erfassen](#die-gutschrift-eines-lieferanten-erfassen).
 - Eine Rechnung zu erfassen braucht **Lieferantenrechnungen erfassen**. Über sie zu entscheiden braucht **Ausgaben genehmigen**.
@@ -3092,6 +3144,8 @@ Vor Ihnen liegt der Beleg des Lieferanten, und Sie wollen erfassen, was er berec
 - **Die Bestellung.** Die Beträge beginnen bei dem, was die angenommene Ware noch zu berechnen lässt, frühere Rechnungen abgezogen; solange nichts angenommen wurde, beim Gesamtbetrag der Bestellung. Korrigieren Sie sie auf das, was auf dem Beleg steht. Zeilen, die Sie vorher eingegeben haben, bleiben neben denen der Bestellung stehen: Entfernen Sie, was doppelt berechnet würde. Unter **Abgleich mit der Bestellung** bietet eine Zeile, die mehr berechnet als angenommen wurde, **Angenommene Menge übernehmen** an.
 - **Die Fälligkeit** wird aus dem Rechnungsdatum und dem Zahlungsziel des Lieferanten berechnet, sonst aus dem üblichen Zahlungsziel des Unternehmens. Ein Tag, den Sie selbst eingeben, bleibt.
 - Ein Unternehmen ohne Umsatzsteuer sieht keinen Satz, keinen Anteil und keine Steuersumme.
+- **Die Tage einer Rechnung.** Bei einer Lastschrift sagt das Formular, wann die Bank gezahlt hat, etwa **Bezahlt am 3. Januar 2027, durch die Bank**. Das ist noch nicht das Datum der Rechnung: Geben Sie das **Rechnungsdatum** ein oder tippen Sie auf **Die Rechnung hat dasselbe Datum**. Ohne ihr Datum bleibt die Rechnung ein Entwurf; so lange können Sie unter **Eingegangen am** festhalten, wann sie kam.
+- **Das kommt regelmäßig wieder** macht aus einer Rechnung wiederkehrende Kosten ihres Lieferanten: siehe [Wiederkehrende Kosten](#wiederkehrende-kosten).
 
 **Siehe auch:** [Die Kategorie einer Lieferantenrechnung](#die-kategorie-einer-lieferantenrechnung) · [Ausgabenkategorien](#ausgabenkategorien) · [Eine Lieferung erfassen](#eine-lieferung-erfassen)
 
@@ -3134,15 +3188,17 @@ Die Ware einer Bestellung ist gekommen, und Sie wollen festhalten, was angekomme
 **Gut zu wissen**
 
 - **Ware, die Sie selbst eingekauft und mitgebracht haben**, braucht vorher keine Bestellung: Wählen Sie unter **Neue Bestellung** den Lieferanten, die Artikel und die Mengen und tippen Sie auf **Schon da**. Die Bestellung wird gespeichert und ohne E-Mail als gesendet markiert, und dieses Formular öffnet sich. Schließen Sie es, wartet die Bestellung auf ihre Lieferung.
-- Eine Zeile einer neuen Bestellung beginnt mit der Einheit, dem Preis und der MwSt., mit denen der Artikel eingekauft wird; bei einem Lieferanten im Ausland wählen Sie die MwSt. selbst. **Zuletzt bezahlt** zeigt den Preis der letzten Rechnung. Ändern Sie den Preis, behält **Für diesen Lieferanten merken** ihn für die nächste Bestellung, sobald diese gesendet ist.
+- **Eine Bestellung, die Sie selbst schon aufgegeben haben**, am Telefon oder im Shop des Lieferanten: Schließen Sie das Formular mit **Speichern und als gesendet markieren** ab. Die Bestellung wird in einem Schritt gespeichert und als gesendet markiert, ohne E-Mail, und ihre Seite öffnet sich. Gelingt das Markieren nicht, bleibt der Entwurf bestehen und die Seite nennt den Grund: Tippen Sie dort auf **Als gesendet markieren**.
+- Eine Zeile einer neuen Bestellung beginnt mit der Einheit, dem Preis und der MwSt., mit denen der Artikel eingekauft wird; bei einem Lieferanten im Ausland wählen Sie die MwSt. selbst. **Zuletzt bezahlt** zeigt den Preis der letzten Rechnung. Ändern Sie den Preis, behält **Für diesen Lieferanten merken** ihn für die nächste Bestellung, sobald diese gesendet ist. Ein Unternehmen, das nicht für die Umsatzsteuer registriert ist, wird nach keinem Satz gefragt: Der Preis einer Zeile ist, was es zahlt, inklusive Steuer.
 - Angenommen ist, was ankam, abzüglich des Abgelehnten. Abgelehnte Ware kommt nie ins Lager.
 - **Ware ins Lager legen** ist eingeschaltet, wenn der Betrieb einen Artikel der Bestellung im Lager führt. Die Ware geht an den Stammplatz jedes Artikels, zum Preis der Bestellung. Schalten Sie es aus, um nur die Lieferung zu erfassen.
 - **Platz für die ganze Lieferung** schickt jede Zeile an einen Platz. Bei nur einem Platz erscheint das Feld nicht.
 - Eine Bestellung in anderer Währung hat keine bekannten Kosten: Geben Sie den Gesamtbetrag in Ihrer Währung ein oder lassen Sie es.
 - Bricht die Verbindung beim Speichern ab, sagt das Formular, dass die Lieferung gespeichert sein kann. Tippen Sie auf **Prüfen**: Die Bestellung wird neu gelesen.
-- Die Seite der Bestellung zeigt jeden Artikel einmal: was bestellt, erhalten, abgelehnt und im Lager ist, den Preis und die Summe vor MwSt. Tippen Sie auf die Menge im Lager, um zu sehen, wohin die Ware ging.
+- Die Seite der Bestellung zeigt jeden Artikel einmal: was bestellt, erhalten, abgelehnt und im Lager ist, den Preis und die Summe vor MwSt. oder, wenn das Unternehmen nicht für die Umsatzsteuer registriert ist, inklusive Steuer. Tippen Sie auf die Menge im Lager, um zu sehen, wohin die Ware ging.
 - Ein Entwurf hat noch keine Nummer. Er nennt den Tag, an dem er begonnen wurde, seine Zeilen und seine Summe, damit Sie zwei Entwürfe unterscheiden.
 - Sobald Ware angenommen ist und keine Rechnung die Bestellung nennt, öffnet **Lieferantenrechnung erfassen** die Rechnung mit Lieferant und Bestellung.
+- Eine zur Bestellung erfasste Rechnung steht auf ihrer Seite mit Nummer, Status und Betrag, ebenso eine Gutschrift. Tippen Sie darauf, um sie zu öffnen; **Zurück** führt wieder zur Bestellung. Eine zurückgezogene Rechnung wird nicht genannt.
 - Hat der Lieferant abgelehnte Ware berechnet? Sobald diese Rechnung genehmigt ist, zeigt die Bestellung **Gutschrift erfassen**: siehe [Die Gutschrift eines Lieferanten erfassen](#die-gutschrift-eines-lieferanten-erfassen).
 
 **Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](#eine-lieferantenrechnung-von-der-erfassung-bis-zur-genehmigung)
@@ -3213,11 +3269,80 @@ Sie möchten sehen, was der Raum noch schuldet, und erfassen, was bezahlt wurde.
 - Erfassen Sie nur Geld, das tatsächlich gezahlt wurde. Die Zahlung wird von Ihnen gemeldet; die Bank bestätigt sie nicht.
 - Eine falsche Zahlung wird nie gelöscht. Tippen Sie auf **Stornieren** und nennen Sie den Grund. Eine Zahlung, die schon einer Rechnung zugeordnet ist, kann nicht storniert werden.
 - Eine Verrechnung lässt Umsatz und Umsatzsteuer der Rechnung unverändert; nur ihre Zahlung wird erklärt.
-- Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auch für eine gesperrte oder bezahlte, und nimmt nie mehr zurück, als die Rechnung berechnet hat. Was über den offenen Betrag hinausgeht, schuldet der Lieferant Ihnen: siehe [Wo eine Lieferantenrechnung steht](#wo-eine-lieferantenrechnung-steht). Eine andere Person als die, die sie erfasst hat, wendet sie an, und eine andere Person als das Mitglied, dem sie zusteht, bezahlt, verrechnet oder storniert eine Erstattung, außer es kann sonst niemand oder der Betrag liegt unter **Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)**. Dieser Betrag gilt in der Währung des Raums; eine Erstattung oder Gutschrift in einer anderen Währung wird nicht daran gemessen.
-- In den Einstellungen des Raums bedeutet **Zahlungen, die eine zweite Person erfasst, ab (Währungseinheiten)**: Eine Zahlung ab diesem Betrag kann nicht von der Person erfasst werden, die die bezahlte Rechnung genehmigt hat. 0 schaltet die Regel aus. Kann nur die genehmigende Person Zahlungen erfassen, erfasst sie sie selbst, und das bleibt in den Ereignissen.
+- Eine Gutschrift gilt für eine genehmigte Rechnung desselben Lieferanten, auch für eine gesperrte oder bezahlte, und nimmt nie mehr zurück, als die Rechnung berechnet hat. Was über den offenen Betrag hinausgeht, schuldet der Lieferant Ihnen: siehe [Wo eine Lieferantenrechnung steht](#wo-eine-lieferantenrechnung-steht). Eine andere Person als die, die sie erfasst hat, wendet sie an, und eine andere Person als das Mitglied, dem sie zusteht, bezahlt, verrechnet oder storniert eine Erstattung, außer es kann sonst niemand oder der Betrag liegt unter dem der Einstellung **Eine Person darf Rechnungen allein genehmigen unter**. Dieser Betrag gilt in der Währung des Raums; eine Erstattung oder Gutschrift in einer anderen Währung zählt mit dem Wechselkurs, den eine andere Person dafür erfasst hat.
+- In den Einstellungen des Raums bedeutet **Eine zweite Person erfasst Zahlungen ab**: Eine Zahlung ab diesem Betrag kann nicht von der Person erfasst werden, die die bezahlte Rechnung genehmigt hat. Ein Betrag in einer anderen Währung zählt mit dem Wechselkurs, den eine andere Person dafür erfasst hat; sonst erfasst eine andere Person die Zahlung. 0 schaltet die Regel aus. Kann nur die genehmigende Person Zahlungen erfassen, erfasst sie sie selbst, und das bleibt in den Ereignissen.
 - Eine Zahlung zu erfassen braucht **Zahlungen an Mitglieder erfassen**; eine Verrechnung braucht **Rechnungen ausstellen & Zahlungen zuordnen**.
 
 **Siehe auch:** [Die Seite Geld](#die-seite-geld)
+
+<!-- anchor: user.money.purchases.recurring -->
+### Wiederkehrende Kosten
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Das Unternehmen zahlt regelmäßig an einen Lieferanten, etwa für das Internet oder eine Versicherung, und Sie wollen sehen, was jeweils erwartet wird.
+
+**Schritte**
+
+1. Öffnen Sie [Einkauf](https://fdittgen-png.github.io/deskilo/#/money/purchases) und tippen Sie auf [Wiederkehrende Kosten](https://fdittgen-png.github.io/deskilo/#/money/recurring-costs). Die Liste zeigt jeden laufenden Vertrag mit Lieferant, Preis und dem nächsten erwarteten Tag. **Beendet** zeigt die abgelaufenen.
+2. Tippen Sie auf **Neue wiederkehrende Kosten**. Eine Rechnung brauchen Sie dafür nicht.
+3. Wählen Sie den **Lieferant**, sagen Sie, wofür es ist, und geben Sie den **Betrag** und den Tag der ersten Zahlung ein.
+4. Stellen Sie unter **Alle** ein, wie oft es wiederkommt. Unter **Ende** sagen Sie, wann es aufhört: **Wenn Sie es beenden**, **Nach einer Anzahl von Malen** oder **An einem Tag**.
+5. Tippen Sie auf **Planen**.
+
+**Gut zu wissen**
+
+- **Von dort, wo Sie gerade sind.** **Das kommt regelmäßig wieder** öffnet dasselbe Formular mit dem, was dort bekannt ist: auf der Seite eines Lieferanten, in einer Lieferantenrechnung und bei einem Geldausgang der Bank. Eine genehmigte Rechnung, die per Lastschrift bezahlt wurde, bietet **Das kommt jeden Monat wieder** an.
+- **Ein erster Tag in der Vergangenheit.** Das Formular sagt, wie viele vergangene Termine nach dem Speichern erwartet werden. Deren Rechnungen ordnen Sie danach zu.
+- **Ein Lieferant mit laufendem Vertrag.** Bei einer Rechnung, einer Lastschrift oder dem Lieferanten fragt DesKilo zuerst, ob es eine seiner Rechnungen ist. Tippen Sie zum Zuordnen auf den Vertrag, etwa **Internet, 24,99 € zuordnen**, oder auf **Ein anderer**, um einen zweiten Vertrag zu erfassen.
+- Mieten stehen nicht hier: siehe [Der Mietvertrag der Räume](#der-mietvertrag-der-räume) und [Gemietete Räume](#gemietete-räume). Was Sie selbst auslegen und erstattet bekommen, ist etwas anderes: siehe [Geplante Ausgaben](#geplante-ausgaben).
+- Es braucht **Lieferantenrechnungen erfassen**, und **Geplante Ausgaben** muss unter [Funktionen](#ein-funktionsschalter) eingeschaltet sein.
+
+**Siehe auch:** [Die Rechnungen wiederkehrender Kosten zuordnen](#die-rechnungen-wiederkehrender-kosten-zuordnen) · [Den Preis wiederkehrender Kosten ändern oder sie beenden](#den-preis-wiederkehrender-kosten-ändern-oder-sie-beenden)
+
+<!-- anchor: user.money.purchases.recurring-bills -->
+### Die Rechnungen wiederkehrender Kosten zuordnen
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Eine Rechnung oder eine Lastschrift ist gekommen und soll an die Stelle dessen treten, was der Vertrag erwartet hat.
+
+**Schritte**
+
+1. Öffnen Sie [Wiederkehrende Kosten](https://fdittgen-png.github.io/deskilo/#/money/recurring-costs) und tippen Sie auf den Vertrag. Unter **Fälligkeiten** ist jeder Termin **Erwartet**, **Teilweise zugeordnet** oder **Zugeordnet**.
+2. Tippen Sie bei einem Termin auf **Rechnung zuordnen**. Wählen Sie die **Rechnung** und die **Zeile der Rechnung** und geben Sie unter **Gedeckter Betrag** die Summe ein.
+3. Ist nur die Lastschrift da, öffnen Sie ihre Bewegung unter [Kontoauszüge](https://fdittgen-png.github.io/deskilo/#/money/bank). Wählen Sie unter **Von einem Vertrag erwartet** den Termin, den sie bezahlt, und tippen Sie auf **Lieferantenrechnung erfassen**.
+4. Das Formular nennt den Termin. Nach dem Speichern geht die Rechnung zur Genehmigung und wird diesem Termin zugeordnet.
+
+**Gut zu wissen**
+
+- Eine zugeordnete Rechnung ersetzt, was erwartet wurde; sie fügt nie zweite Kosten hinzu.
+- **Diesem Termin nicht zuordnen** im Formular macht daraus eine Rechnung wie jede andere.
+- Wurde die Rechnung gespeichert, aber nicht zugeordnet, sagt DesKilo es. Ordnen Sie sie auf der Seite des Vertrags zu.
+- Eine Rechnung, die vom Preis abweicht, und eine falsche Zuordnung behandeln Sie wie bei einer Miete: siehe [Mietfälligkeiten und die Rechnungen, die sie decken](#mietfälligkeiten-und-die-rechnungen-die-sie-decken).
+
+**Siehe auch:** [Eine Lieferantenrechnung ausfüllen](#eine-lieferantenrechnung-ausfüllen) · [Bankbewegungen zuordnen](#bankbewegungen-zuordnen)
+
+<!-- anchor: user.money.purchases.recurring-change -->
+### Den Preis wiederkehrender Kosten ändern oder sie beenden
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Der Lieferant berechnet einen neuen Preis, oder der Vertrag ist vorbei.
+
+**Schritte**
+
+1. Öffnen Sie [Wiederkehrende Kosten](https://fdittgen-png.github.io/deskilo/#/money/recurring-costs) und tippen Sie auf den Vertrag.
+2. Für einen anderen Preis tippen Sie auf **Neuer Preis**. Geben Sie den **Betrag** und unter **Gilt ab** den ersten Tag ein. Das Formular sagt, ab welchem Termin der Preis gilt. Tippen Sie auf **Neuen Preis speichern**.
+3. Um den Vertrag zu beenden, tippen Sie auf **Beenden**, wählen Sie den **Letzter Tag** und, wenn Sie wollen, einen Grund. Tippen Sie noch einmal auf **Beenden**.
+
+**Gut zu wissen**
+
+- Frühere Termine behalten ihren Preis. Die Seite des Vertrags listet alle Preise unter **Preise**.
+- Ein Termin, dem schon eine Rechnung zugeordnet ist oder der einen eigenen Preis hat, behält ihn: Wählen Sie für den neuen Preis einen späteren Tag.
+- Was nach dem letzten Tag erwartet wird, entfällt. Termine, denen eine Rechnung zugeordnet ist, bleiben.
+
+**Siehe auch:** [Wiederkehrende Kosten](#wiederkehrende-kosten)
 
 <!-- anchor: user.money.purchases.lease -->
 ### Der Mietvertrag der Räume
@@ -3257,7 +3382,7 @@ Der Mietvertrag oder ein gemieteter Raum erwartet jeden Monat Miete, und Sie mö
 
 1. Tippen Sie in **Mietvertrag** oder **Gemietete Räume** auf **Fälligkeiten**.
 2. Lesen Sie jeden Monat: **Erwartet**, **Teilweise zugeordnet** oder **Zugeordnet**.
-3. Tippen Sie bei einem Monat auf **Rechnung zuordnen**. Wählen Sie die **Rechnung** und die **Zeile der Rechnung** und geben Sie den **Gedeckter Betrag** ein.
+3. Tippen Sie bei einem Monat auf **Rechnung zuordnen**. Wählen Sie die **Rechnung** und die **Zeile der Rechnung** und geben Sie unter **Gedeckter Betrag** die Summe ein.
 4. Weicht die Rechnung von dem ab, was der Monat erwartet, tippen Sie auf **Abweichung akzeptieren** und schreiben Sie **Warum die Rechnung abweicht**.
 5. Eine falsche Zuordnung machen Sie mit **Rückgängig** und Begründung rückgängig.
 
@@ -3374,7 +3499,7 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 **Schritte**
 
 1. Öffnen Sie [Kontoauszüge](https://fdittgen-png.github.io/deskilo/#/money/bank) und tippen Sie auf einen Auszug: Seine Bewegungen stehen unter **2 · Bewegungen zuordnen**.
-2. Geldeingang: Tippen Sie auf die Bewegung und wählen Sie die Rechnung, die sie bezahlt. Die wahrscheinlichen stehen zuerst, jede mit ihrem Grund: *Betrag gleich, Nummer im Text, 2 Tage Abstand*. **Zahlung prüfen** öffnet sich und zeigt je Rechnung, was offen ist, was diese Zahlung deckt und was noch offen bleibt. Prüfen Sie es und tippen Sie auf die Schaltfläche, die den Betrag nennt, etwa **150,00 € für 2 Rechnungen bestätigen**. Ergeben Rechnungen zusammen genau den eingegangenen Betrag, sind sie schon gewählt. **1 Zuordnung per Referenz bestätigen** bestätigt in einem Schritt die Bewegungen, deren Referenz eine Rechnung über genau den offenen Betrag nennt.
+2. Geldeingang: Tippen Sie auf die Bewegung und wählen Sie die Rechnung, die sie bezahlt. Die wahrscheinlichen stehen zuerst, jede mit ihrem Grund: *Betrag gleich, Nummer im Text, 2 Tage Abstand*. **Zahlung prüfen** öffnet sich und zeigt je Rechnung, was offen ist, was diese Zahlung deckt und was noch offen bleibt. Prüfen Sie es und tippen Sie auf die Schaltfläche, die den Betrag nennt, etwa **150,00 € für 2 Rechnungen bestätigen**. Ergeben Rechnungen zusammen genau den eingegangenen Betrag, sind sie schon gewählt. Ist sich DesKilo bei Bewegungen sicher, nennt eine Schaltfläche sie mit ihrer Summe, etwa **Die 3 sicheren Zuordnungen bestätigen · 1.234,00 €**. Sicher heißt: Der Text der Bank nennt eine offene Rechnung mit ihrer Nummer oder Referenz, und der Betrag ist genau das, was sie noch schuldet. Bevor etwas geschrieben wird, öffnet sich die Liste; nehmen Sie den Haken weg, wo Sie nicht zustimmen, und bestätigen Sie. Eine Zuordnung, die nicht gelingt, wird mit ihrem Grund genannt, die anderen bleiben erledigt, und **Erneut versuchen** sendet nur den Rest.
 3. Geldeingang eines Kunden ohne Rechnung: Tippen Sie auf **Noch keine Rechnung: Zahlung eines Kunden**, wählen Sie den **Kunden** und tippen Sie auf **Zahlung erfassen**. Die Bewegung gilt dann als Zahlung dieses Kunden, in Rechnungen zuzuordnen.
 4. Eine Zahlung eines Kunden, die auf ihre Zuordnung wartet: Tippen Sie darauf, dann auf **Rechnungen öffnen**, um sie unter **Zu tun** einer oder mehreren Rechnungen zuzuordnen, auf **Mit einer Rechnung abgleichen**, um hier eine Rechnung zu begleichen, oder auf **Zurücknehmen**, wenn es nicht das Geld dieses Kunden ist.
 5. Geldausgang: Tippen Sie auf die Bewegung. Wählen Sie die bereits als geleistet erfasste Zahlung oder unter **Offene Rechnungen, die sie bezahlt** die Rechnung des Lieferanten. DesKilo zeigt, was die Rechnung noch schuldet, was diese Bewegung bezahlt und was danach offen bleibt. Tippen Sie auf die Schaltfläche, die den Betrag nennt, etwa **300,00 € für Rechnung F-2041 bestätigen**. Eine Rechnung wird vorgeschlagen, wenn das Geld an die IBAN des Lieferanten ging oder die Bewegung den Lieferanten nennt und genau den offenen Betrag bezahlt.
@@ -3387,13 +3512,17 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 12. Zurückgekommenes Geld: Tippen Sie auf die eingehende Bewegung. **Eine zurückgekommene Zahlung?** schlägt die Zahlungen vom selben Konto über denselben Betrag vor, den nächsten Tag zuerst, und kommt zuerst, wenn der Text der Bank eine zurückgegebene Lastschrift nennt. Füllen Sie **Warum sie zurückkam** aus und tippen Sie auf **Rückkehr bestätigen** oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen.
 13. Geldeingang, mit dem ein Lieferant Geld zurückzahlt: Tippen Sie auf die Bewegung. **Zahlt ein Lieferant Geld zurück?** zeigt, was Ihre Lieferanten aus Gutschriften noch schulden, die des Zahlenden zuerst, jede mit ihrem Betrag: *Erstattung von Fibre Nord, Gutschrift GS-7*. Tippen Sie auf die Gutschrift, die zurückgezahlt wird, und die Bewegung ist zugeordnet, oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen. In einem breiten Fenster stehen dieselben Gutschriften neben der Bewegung, über den Rechnungen.
 14. Geldausgang für eine Rechnung, die noch nicht bezahlt werden kann: Tippen Sie auf die Bewegung. DesKilo nennt die Rechnung dieses Lieferanten über denselben Betrag und sagt, warum sie wartet, etwa *FN-9, 49,90 €, ist angehalten: sie weicht von der angenommenen Ware ab*. Tippen Sie auf **Rechnung öffnen**, um sie zu lesen. Geben Sie sie im [Einkauf](https://fdittgen-png.github.io/deskilo/#/money/purchases) frei, genehmigen oder vervollständigen Sie sie dort und bestätigen Sie dann hier die Zahlung. **Lieferantenrechnung erfassen** ist für eine Rechnung, die Sie noch nicht erfasst haben.
+15. Geldausgang für eine Rechnung, die stimmt und bezahlt ist: Erfassen Sie sie von der Bewegung aus mit **Lieferantenrechnung erfassen**, oder öffnen Sie die Bewegung, von der aus sie erfasst wurde, und tippen Sie auf **Die Rechnung stimmt und ist bezahlt · 793,43 €**. Die Rechnung ist dann freigegeben und die Bewegung ihr zugeordnet. Die Schaltfläche erscheint, wenn Sie diese Rechnung freigeben dürfen und die Rechnung ihr Datum, die Währung der Bewegung und genau den Betrag hat, der von der Bewegung übrig ist. Sonst sagt DesKilo, warum, etwa *Die Rechnung ist 10,00 € höher.* oder *Wartet auf: Marc, um die Rechnung freizugeben*. Ändert jemand die Rechnung inzwischen, wird nichts freigegeben, und Sie sehen die Rechnung, wie sie jetzt ist.
 
 **Gut zu wissen**
 
+- Über jedem Auszug sagt eine Zeile, ob er vollständig ist: *Anfang 100,00 € + Bewegungen 40,00 € = Ende 140,00 € · Die Rechnung geht auf*. Darunter steht **Schließt an den letzten Auszug an** oder wie viel fehlt, etwa *50,00 € fehlen zwischen zwei Auszügen*: Importieren Sie dann den Auszug dazwischen. *5 von 6 geklärt* zählt die Bewegungen, die auf niemanden mehr warten. Die Vorschau sagt dasselbe, bevor Sie eine Datei importieren.
+- Der **Bankabstimmungsbericht** beginnt mit dieser Zeile und nennt dann die Bewegungen unter **Zugeordnet**, **Beiseitegelegt** und **Offen**, jede Liste mit ihrer Summe. Was der Bericht nicht wissen kann, steht einmal an seinem Ende.
 - Beim Prüfen einer Zahlung können Sie einen Betrag ändern, eine Rechnung entfernen oder auf **Weitere Rechnung hinzufügen** tippen. **Rechnung ändern** führt zurück zur Liste, **Kunden ändern** beginnt mit einem anderen Kunden von vorn.
 - Deckt eine Zahlung weniger als die Rechnung, bleibt der Rest offen; eine Notiz ist nicht nötig. Was über die Rechnungen hinaus gezahlt wurde, bleibt als Guthaben des Kunden. Bei einer einzelnen Rechnung können Sie stattdessen eine Gutschrift über den Überschuss erstellen oder die Zahlung trotzdem mit Begründung akzeptieren.
 - Schlägt das Speichern fehl, bleibt die Prüfung offen, mit allem, was Sie eingegeben haben: Tippen Sie auf **Erneut versuchen**, die Zahlung wird trotzdem nur einmal gebucht. Nach **Noch keine Antwort** tippen Sie auf **Erneut prüfen**: DesKilo liest die Bewegung und sagt, ob die Zahlung gebucht ist.
 - Ein Geldeingang, der mehrere Rechnungen bezahlt oder ein Guthaben hinterlassen hat, zeigt es: *2 Rechnungen · 150,00 € zugeordnet · 0,00 € Guthaben*. Tippen Sie auf eine zugeordnete Bewegung, um jede bezahlte Rechnung zu sehen, auch über eine Gutschrift, mit ihrem Betrag und dem noch offenen Rest; tippen Sie auf eine Rechnung, um sie zu öffnen. **Rückgängig machen** ist dort eine eigene Schaltfläche und fragt nach einem Grund.
+- **Eine Zahlung für mehrere Kunden.** Die Auszahlung eines Kartenterminals, zum Beispiel 245,00 €, enthält oft das Geld mehrerer Kunden. Ergeben die Rechnungen dieses Tages oder des Vortags auf genau eine Weise den Betrag, schlägt die Bewegung sie mit allen Namen vor: Prüfen Sie sie und bestätigen Sie einmal. Ohne Vorschlag wählen Sie die erste Rechnung und fügen die anderen mit **Weitere Rechnung hinzufügen** hinzu; suchen Sie nach Name, Nummer oder Betrag. Was übrig bleibt, ist auf der Bewegung frei: Die Liste zeigt *2 Rechnungen · 235,00 € zugeordnet · 10,00 € frei* und zählt sie weiter als offen. Tippen Sie darauf, um die nächste Rechnung hinzuzufügen oder den Teil eines Kunden rückgängig zu machen. Eine Bewegung, die als Zahlung eines Kunden erfasst ist, müssen Sie zuerst zurücknehmen, bevor ein anderer Kunde sie nutzen kann.
 - Eine von mehreren Rechnungen lässt sich einzeln zurücknehmen: Tippen Sie auf die Bewegung, dann auf das Symbol zum Rückgängigmachen neben der Rechnung, und nennen Sie den Grund. Diese Rechnung ist um den Betrag wieder offen, die übrigen bleiben bezahlt, und das Geld ist für eine andere Rechnung desselben Kunden frei: **Restliche … zuordnen**, mit dem Betrag, ordnet es einer zu. Eine Zuordnung, die eine Gutschrift erzeugt hat, wird so nicht zurückgenommen.
 - Jede Entscheidung wird an der Bewegung zurückgenommen, mit einem Grund, der festgehalten bleibt: **Rückgängig machen** öffnet die Rechnung oder die ausgehende Zahlung wieder. Wird eine aus einer Bewegung bezahlte Rechnung zurückgenommen, bleibt sie bezahlt, außer Sie schalten auch **Auch die Zahlung der Rechnung aufheben: Die Rechnung ist wieder offen** ein.
 - **Zurücknehmen** hebt die Zahlung eines Kunden durch eine Korrektur auf seinem Konto auf und öffnet die Bewegung wieder. Eine bereits einer Rechnung zugeordnete Zahlung wird zuerst dort zurückgenommen.
@@ -3574,7 +3703,7 @@ Ein Lieferant hat Kontakte mit je einer Rolle, einer davon ist sein bevorzugter 
 
 **Zielgruppe:** Administrator:in · Inhaber
 
-Öffnen Sie **Einkauf** und dann **Lieferanten**. Der offene Betrag je Lieferant ist vom Jahresbetrag der Einkaufsbelege getrennt; verschiedene Währungen werden getrennt angezeigt. Ein zurückgestellter Betrag gehört zum offenen Saldo, ist aber derzeit nicht zahlbar.
+**Lieferanten** steht im Menü, sobald **Einkäufe** oder **Vorräte aus Ausgaben** eingeschaltet ist. Öffnen Sie **Einkauf** und dann **Lieferanten**. Der offene Betrag je Lieferant ist vom Jahresbetrag der Einkaufsbelege getrennt; verschiedene Währungen werden getrennt angezeigt. Ein zurückgestellter Betrag gehört zum offenen Saldo, ist aber derzeit nicht zahlbar.
 
 Wählen Sie **Lieferantenverbindlichkeiten anzeigen**, um dessen Rechnungen und Restbeträge zu sehen. Nutzen Sie **Mehr laden**, wenn angeboten. Ist der Saldo oder die Liste nicht verfügbar, versuchen Sie es erneut, statt null anzunehmen. Einkäufe muss aktiviert sein; Sie brauchen die Berechtigung, Finanzen einzusehen oder Einkäufe zu verwalten.
 
@@ -3790,9 +3919,9 @@ Möchte der Kunde die Ware bis zu einem bestimmten Tag, setzen Sie **Gewünscht 
 
 Hat der Kunde geantwortet, wählen Sie bei einem gesendeten Angebot **Antwort festhalten**: Sie halten seine Antwort als Aussteller fest (angenommen oder abgelehnt, das Datum, wie sie Sie erreicht hat); es ist Ihr Vermerk, nicht seine Unterschrift, und ein Angebot nach seinem Datum kann nicht mehr angenommen werden. Bei einem angenommenen Angebot wählen Sie **Dieses Angebot berechnen**, legen die Daten fest und **Rechnung prüfen**: Die Rechnung wird aus der angenommenen Revision vorab berechnet und mit dem Angenommenen verglichen. Weicht sie ab (Datum, Kundendaten oder Steuerangaben haben sich geändert), bestätigen Sie, dass Sie sie geprüft haben; was noch nicht ausgestellt werden kann, wird genannt. Dann **Rechnung ausstellen**: Ein Angebot ergibt eine Rechnung, was danach auch mit ihr geschieht.
 
-Wie lange ein neues Angebot gültig bleibt, wenn Sie kein Enddatum angeben, und die längste Gültigkeit, die Sie zulassen, sind Ihre eigenen Einstellungen: **Standardgültigkeit eines Angebots** (zunächst 30 Tage) und **Längste Gültigkeit eines Angebots** (zunächst 365 Tage), in den Einstellungen des Arbeitsbereichs. Eine längere Gültigkeit wird beim Speichern des Angebots abgelehnt.
+Wie lange ein neues Angebot gültig bleibt, wenn Sie kein Enddatum angeben, und die längste Gültigkeit, die Sie zulassen, sind Ihre eigenen Einstellungen: **Ein neues Angebot gilt für** (zunächst 30 Tage) und **Ein Angebot gilt höchstens** (zunächst 365 Tage), in den Einstellungen des Arbeitsbereichs. Eine längere Gültigkeit wird beim Speichern des Angebots abgelehnt.
 
-**Positionsnummern.** Jede Position eines Angebots oder Kundenauftrags hat eine Nummer mit höchstens vier Ziffern, und die Positionen stehen in der Reihenfolge ihrer Nummern. Ein neues Dokument nummeriert seine Positionen 0010, 0020, 0030; eine am Ende hinzugefügte Position erhält die letzte Nummer plus 10. Die Pfeile neben der Nummer einer Position verschieben sie nach oben oder unten: Sie erhält eine Nummer zwischen ihren neuen Nachbarn (ganz oben die Hälfte der ersten) und die anderen Positionen behalten ihre. Nur wenn dort keine Nummer frei ist, rücken die folgenden Positionen um eins auf, bis zur nächsten Lücke, und ein Hinweis nennt die geänderten Positionen. Sie können eine Nummer selbst eingeben, so geschrieben, wie Sie sie wollen (007 bleibt 007): nur Ziffern, von 1 bis 9999, und keine, die eine andere Position schon hat (007 und 0007 sind dieselbe Nummer). **Positionen neu nummerieren** setzt jede Position auf 0010, 0020, … zurück. Ein aus einem Angebot erstellter Auftrag behält die Nummern des Angebots, und das gedruckte Angebot und die Auftragsbestätigung zeigen sie. Der Abstand von 10 ist Ihre Einstellung **Schrittweite der Positionsnummern von Angeboten und Aufträgen** in den Arbeitsbereichseinstellungen.
+**Positionsnummern.** Jede Position eines Angebots oder Kundenauftrags hat eine Nummer mit höchstens vier Ziffern, und die Positionen stehen in der Reihenfolge ihrer Nummern. Ein neues Dokument nummeriert seine Positionen 0010, 0020, 0030; eine am Ende hinzugefügte Position erhält die letzte Nummer plus 10. Die Pfeile neben der Nummer einer Position verschieben sie nach oben oder unten: Sie erhält eine Nummer zwischen ihren neuen Nachbarn (ganz oben die Hälfte der ersten) und die anderen Positionen behalten ihre. Nur wenn dort keine Nummer frei ist, rücken die folgenden Positionen um eins auf, bis zur nächsten Lücke, und ein Hinweis nennt die geänderten Positionen. Sie können eine Nummer selbst eingeben, so geschrieben, wie Sie sie wollen (007 bleibt 007): nur Ziffern, von 1 bis 9999, und keine, die eine andere Position schon hat (007 und 0007 sind dieselbe Nummer). **Positionen neu nummerieren** setzt jede Position auf 0010, 0020, … zurück. Ein aus einem Angebot erstellter Auftrag behält die Nummern des Angebots, und das gedruckte Angebot und die Auftragsbestätigung zeigen sie. Der Abstand von 10 ist Ihre Einstellung **Positionen von Angeboten und Aufträgen zählen in Schritten von** in den Arbeitsbereichseinstellungen.
 
 Bei einem gesendeten Angebot öffnet **PDF teilen** das Angebot als Dokument: ein Angebot mit eigener Referenz und Gültigkeit, dem Kunden, den Positionen und dem, was sie ergeben, so wie beim Senden festgeschrieben (netto, Umsatzsteuer je Satz und Gesamtbetrag). Es ist nie eine Rechnung und trägt keine Rechnungsnummer. Sie können es ansehen, speichern oder teilen.
 
@@ -3833,7 +3962,7 @@ Ein bestätigter Auftrag ändert sich nie. Unter **Korrekturen** öffnet **Ände
 
 **Im Voraus bezahlt.** Kommt Geld vor der Rechnung an, öffnen Sie den bestätigten Auftrag und wählen **Zahlung erfassen**: Der Kunde ist der des Auftrags, die Zahlungsart die dort vereinbarte und der Betrag der Rest seiner Summe; ändern Sie, was abweicht. Die Zahlungen eines Auftrags übersteigen nie seine Summe. Wie jede Zahlung, die Sie für jemand anderen erfassen, wartet sie auf ihre Bestätigung, und bis dahin sagt der Auftrag, dass der Betrag darauf wartet. Ein Kunde ohne Konto kann sie nicht bestätigen, das tun Ihre Prüfer: jemand anderes als Sie, oder Sie als Inhaber, wenn in der Validierungsregel für Zahlungen **Die Inhaberschaft darf das Eigene freigeben** eingeschaltet ist. Danach sagt der Auftrag, wie viel im Voraus erhalten wurde, und das Geld ist ein Guthaben auf dem Konto des Kunden. Sie ist keine Rechnung, und es wird keine Umsatzsteuer darauf berechnet: Je nach dem Recht, dem Ihr Unternehmen unterliegt, kann eine Anzahlung eine eigene Rechnung erfordern. Ist der Auftrag abgerechnet, schlägt er **… dieser Rechnung zuordnen** vor; das öffnet die Zahlung mit den offenen Rechnungen des Kunden, nichts wird von selbst zugeordnet. Stornieren Sie den Auftrag, bleibt das Guthaben auf dem Konto des Kunden. Ist der Auftrag berechnet, wird eine Zahlung auf seiner Rechnung erfasst, wie auf jeder anderen: Öffnen Sie sie und tippen Sie auf **Zahlung erhalten**; dieselbe Zahlungsart und der noch offene Betrag sind schon eingetragen, siehe [Eine Rechnung verfolgen](#eine-rechnung-verfolgen).
 
-**Ein Rabatt auf den Auftrag.** Unter **Auftragsrabatt** im Editor geben Sie einen Prozentsatz von 0 bis 100 auf den ganzen Auftrag. Jede Position, die etwas aus Ihrem Katalog verkauft, kostet dann ihren Listenpreis abzüglich dieses Prozentsatzes und zeigt **Auftragsrabatt** mit dem Listenpreis und dem Prozentsatz daneben. Er tritt an die Stelle dessen, was mit dem Kunden vereinbart ist, und einer Aktion, auch wenn diese niedriger sind: Neben der Position lesen Sie weiterhin, was der **verhandelte Preis wäre**. Von Hand eingegebene Preise bleiben, ebenso Positionen, die nichts aus dem Katalog verkaufen, etwa eine Lieferpauschale, und Artikel ohne Listenpreis. Der Rabatt wird immer vom Listenpreis abgezogen und zählt daher einmal, so oft Sie auch speichern. Leeren Sie das Feld und speichern Sie, nehmen die Positionen wieder ihre hinterlegten Preise. Eine Änderung behält den Rabatt und die bestätigten Preise; ändern Sie dort den Rabatt, werden seine Positionen neu berechnet. Der höchste erlaubte Rabatt ist die Einstellung **Höchster Rabatt auf einen Auftrag (%)**. Ein Angebot hat keinen solchen Rabatt.
+**Ein Rabatt auf den Auftrag.** Unter **Auftragsrabatt** im Editor geben Sie einen Prozentsatz von 0 bis 100 auf den ganzen Auftrag. Jede Position, die etwas aus Ihrem Katalog verkauft, kostet dann ihren Listenpreis abzüglich dieses Prozentsatzes und zeigt **Auftragsrabatt** mit dem Listenpreis und dem Prozentsatz daneben. Er tritt an die Stelle dessen, was mit dem Kunden vereinbart ist, und einer Aktion, auch wenn diese niedriger sind: Neben der Position lesen Sie weiterhin, was der **verhandelte Preis wäre**. Von Hand eingegebene Preise bleiben, ebenso Positionen, die nichts aus dem Katalog verkaufen, etwa eine Lieferpauschale, und Artikel ohne Listenpreis. Der Rabatt wird immer vom Listenpreis abgezogen und zählt daher einmal, so oft Sie auch speichern. Leeren Sie das Feld und speichern Sie, nehmen die Positionen wieder ihre hinterlegten Preise. Eine Änderung behält den Rabatt und die bestätigten Preise; ändern Sie dort den Rabatt, werden seine Positionen neu berechnet. Der höchste erlaubte Rabatt ist die Einstellung **Höchster Rabatt auf einen Auftrag**. Ein Angebot hat keinen solchen Rabatt.
 
 **Mit wem sprechen.** Der Datensatz eines Kunden listet unter **Kontakte** die Personen, die Sie bei diesem Kunden kennen (angezeigt, solange Kundenaufträge eingeschaltet sind). Wer die Kunden verwaltet, fügt mit **Neuer Kontakt** einen hinzu: Name, Funktion, E-Mail, Telefon und eine Notiz, und kann einen zum **Bevorzugten Kontakt** machen. **Stilllegen** lässt einen Kontakt auf den Aufträgen, die ihn nennen, schlägt ihn aber für nichts Neues mehr vor, und **Zurückholen** macht das rückgängig; **Löschen** entfernt die Daten der Person beim Kunden, und ein Auftrag, der sie nannte, behält seine eigene Kopie. Im Auftragseditor schlägt **Ansprechpartner** die Kontakte des Kunden vor, den bevorzugten zuerst, dann, wenn der Kunde mit einem anderen Unternehmen verbunden ist, die Personen auf dessen veröffentlichter Karte. Wählen Sie **Andere Person**, um jemanden einzugeben, und **Als Kontakt speichern**, um ihn als Kontakt des Kunden zu behalten. Der Auftrag behält eine Kopie der Person; ist er bestätigt, steht diese Kopie fest, sodass ein später geänderter oder gelöschter Kontakt sie unverändert lässt. Die Seite des Auftrags nennt **Ansprechpartner:**, und das Teilen seiner Bestätigung schlägt zuerst die E-Mail des Ansprechpartners vor, sonst die des Kunden.
 
@@ -4209,6 +4338,8 @@ Tippen Sie auf **Kasse öffnen**, geben Sie das **Wechselgeld in der Schublade**
 
 Eine Zählung, die vom erwarteten Bargeld abweicht, wird nur mit ihrem Grund geschlossen, den die Kasse erfragt: einem der Gründe des Betriebs für eine **Zähldifferenz**. Nach dem Schließen nennt die Kasse das Erwartete, das Gezählte und die Differenz. Unbeantwortete Kartenzahlungen stehen getrennt und zählen nie als Bargeld. Eine geschlossene Zählung ändert sich nie: Später gefundenes Geld wird mit **Einlage oder Entnahme** in der nächsten Sitzung der Kasse erfasst.
 
+**Eine zweite Person bei einer Differenz.** Unter **Zweite Person bei einer Kassendifferenz** in den Einstellungen wählt der Betrieb **Nie**, **Immer** oder **Über der Grenze**, mit dem Betrag unter **Grenze der Kassendifferenz ohne zweite Person**; zu viel zählt wie zu wenig. Ein Abschluss, der eine braucht, wird abgelehnt und nichts davon gespeichert, bis jemand anders, der die Finanzen sehen darf, seine PIN eintippt; die Zählung und ihr Grund bleiben, wie Sie sie eingegeben haben. Der Abschluss und der Tagesbericht nennen dann, wer freigegeben hat, oder dass allein entschieden wurde, weil niemand sonst es durfte. Von Hand entnommenes Bargeld (**Einlage oder Entnahme**) hat eine eigene Grenze, **Größte Entnahme ohne Freigabe**: Darüber erfasst es nur, wer ausgehende Zahlungen erfassen darf.
+
 **Noch nicht gesendete Verkäufe**. Bargeld, das dieses Gerät in der Sitzung offline verkauft und noch nicht gesendet hat, steht nicht im erwarteten Bargeld. Das Schließen nennt, wie viele Verkäufe und wie viel Bargeld auf diesem Gerät warten und dass eine Differenz, die sie erklären, dieses Geld ist; **Jetzt senden** sendet sie und liest das erwartete Bargeld neu. Solange sie warten, schließt nur eine Leitung, mit **Trotzdem schließen: Die Verkäufe bleiben für eine Leitung auf diesem Gerät**. Das Schließen spricht nur von diesem Gerät: Ein anderes Gerät der Sitzung behält seine eigenen Verkäufe und sendet sie selbst.
 
 **Bargeldgründe**. Die Gründe stehen unter **Stammdaten** › **Bargeldgründe**, wo sie bearbeitet, wer die Kassen einrichten darf. Jeder Betrieb hat **Wechselgeld**, **Ausgabe**, **Zählfehler** und **Sonstiges**, von der App in jeder Sprache benannt. **Grund hinzufügen** legt einen eigenen mit seinem **Namen** (wie Sie ihn tippen) an und mit dem, wofür er **Verwendet für** wird: **Einlage**, **Entnahme** oder eine **Zähldifferenz**. Ein Grund mit **Archiviert** wird nicht mehr angeboten; die mit ihm erfassten Bewegungen behalten ihn. Die Gründe, die ein Betrieb früher als eine Liste tippte, wurden einmal zu seinen Gründen, seine eigenen Wörter so, wie er sie tippte. Ist die Funktion **Bargeldgründe** aus, bietet die Kasse die Gründe weiter an, wie sie sind, und keiner wird bearbeitet. Ein Grund kann auch für einen **Geänderter Preis** oder eine **Abweichung bei der Bestandszählung** dienen: **Kulanz** und **Beschädigt** kommen für einen geänderten Preis, und **Zählfehler** und **Sonstiges** dienen auch der Bestandszählung. Ist **Gründe für Bestandszählungen** eingeschaltet, nennt eine abweichende Zählung einen davon unter **Grund** neben ihren Worten.
@@ -4227,7 +4358,7 @@ In Deutschland ist ein Verkauf an der Kasse abgeschlossen, sobald eine TSE (tech
 
 Jeder Verkauf einer deutschen Kasse hat dann eine TSE-Transaktion ab seiner ersten Position: der erste Artikel im Warenkorb startet sie, jede Änderung des Warenkorbs aktualisiert dieselbe Transaktion, und die Zahlung beendet sie und signiert den Verkauf. Ist die Zahlung angefragt, wartet der Warenkorb auf die Antwort der TSE: um ihn zu ändern, wird die Zahlung des Verkaufs zuerst abgebrochen, und ein signierter Verkauf wird so abgeschlossen, wie er signiert wurde. Ein Verkauf, der vor der Zahlung aufgegeben wird (Warenkorb geleert oder für den nächsten Kunden verworfen), wird bei der TSE abgebrochen, und ein Verkauf, der beim Schließen der Kassensitzung noch offen ist, dann; was die TSE nicht erreichte, wird dort abgebrochen, sobald sie wieder antwortet. Hat die Kasse die TSE noch nicht erreicht, fragt sie sie ein weiteres Mal, bevor sie den Verkauf verweigert, nie in einer Schleife. Der Beleg druckt die TSE-Transaktion, ihren Start und ihr Ende, den Signaturzähler, die Signatur, die Seriennummer der TSE und die der Kasse sowie den QR-Code der TSE. Ist die TSE nicht erreichbar, ist der Verkauf trotzdem abgeschlossen, der Ausfall wird festgehalten, und der Beleg druckt **TSE-Ausfall: dieser Beleg ist nicht von der TSE signiert**. Eine Korrektur eines deutschen Verkaufs (eine Rückgabe oder ein Storno seiner Positionen) wird genauso signiert, als eigene Transaktion mit den Beträgen, die sie gutschreibt, negativ, und ihr Beleg druckt sie; ist die TSE nicht erreichbar, ist sie mit ihrem Ausfall abgeschlossen. Auch das Geld, das für eine Korrektur zurückgegeben wird, und Bargeld, das in die Schublade eingelegt oder ihr entnommen wird, werden signiert, jeweils als eigene Transaktion; ist die TSE nicht erreichbar, werden sie mit dem Ausfall erfasst. In der Demo ist die Kasse des Hauses in Leipzig eine deutsche Kasse: ein Becher, von der TSE signiert und zurückgenommen, auch die Rückgabe signiert, und ein zweiter, verkauft, während die TSE nicht erreichbar war.
 
-**Inbetriebnahme.** Eine Kasse verkauft erst, wenn sie dort, wo sie steht, in Betrieb genommen ist. Die Bereitschaft der Kasse (die Checklisten-Schaltfläche an der Kasse) nennt unter **Inbetriebnahme**, was das Land verlangt: in Frankreich unter der Kassenpflicht das **Zertifikat oder Bescheinigung der App-Version** und die **Installationskennung der Kasse**; in Deutschland die **Zertifizierung der TSE** der verbundenen TSS, für jede Kasse die **Registrierung der Kasse als Client beim TSE-Anbieter** und eine **Live** verbundene TSE (eine Test-TSS nimmt nichts in Betrieb). Der Inhaber erfasst jeden Nachweis mit **Nachweis erfassen**: seine Referenz, die App-Version, die er abdeckt, wo er eine abdeckt, und wahlweise bis wann er gilt. Ein Nachweis für eine andere Version, einen anderen Standort oder eine andere TSS, oder einer, dessen Datum vorbei ist, zählt nicht mehr. Ohne ihn kann der Inhaber eine **Befreiung erteilen**, mit ihrer **Grundlage** und dem Tag, an dem sie **Läuft ab am**, beides Pflicht; die Bereitschaft sagt dann **Befreit bis** zu diesem Tag, danach ist die Kasse wieder nicht in Betrieb genommen. Die Inbetriebnahme wird beim Öffnen einer Kasse und vor der Nummerierung jedes Verkaufs erneut geprüft. Ein Kassierer sieht den Stand und seine Daten; die Nachweise, die Grundlage der Befreiung und der Grund eines Ausfalls werden dem Inhaber und wer die Standorte verwaltet gezeigt. In Deutschland verkauft eine Kasse, deren TSE nicht antwortet, weiter; jeder Beleg druckt den TSE-Ausfall und seit wann er besteht. Ist der Ausfall älter als die **Frist bei TSE-Ausfall (Stunden)** (eine Einstellung der Kasse, standardmäßig 48: ein Produktstandard, keine gesetzliche Schwelle, von einer Steuerberatung zu bestätigen), werden neue Verkäufe abgelehnt, bis die TSE antwortet oder der Inhaber **Verkauf wieder öffnen** wählt und eine **Begründung** angibt, die den Verkauf für einen weiteren Zeitraum öffnet. Standardmäßig warnt die Inbetriebnahme nur: Eine nicht in Betrieb genommene Kasse öffnet und verkauft weiter unter einem Hinweis, was fehlt, jede Sitzung und jeder Beleg hält es fest, und auch die Frist bei TSE-Ausfall warnt nur. Der Inhaber stellt **Inbetriebnahme der Kassen** mit **Modus der Inbetriebnahme ändern** auf **Durchsetzen**, was erst angenommen wird, wenn die Nachweise oder eine Befreiung vorliegen; dann gelten die Ablehnungen oben.
+**Inbetriebnahme.** Eine Kasse verkauft erst, wenn sie dort, wo sie steht, in Betrieb genommen ist. Die Bereitschaft der Kasse (die Checklisten-Schaltfläche an der Kasse) nennt unter **Inbetriebnahme**, was das Land verlangt: in Frankreich unter der Kassenpflicht das **Zertifikat oder Bescheinigung der App-Version** und die **Installationskennung der Kasse**; in Deutschland die **Zertifizierung der TSE** der verbundenen TSS, für jede Kasse die **Registrierung der Kasse als Client beim TSE-Anbieter** und eine **Live** verbundene TSE (eine Test-TSS nimmt nichts in Betrieb). Der Inhaber erfasst jeden Nachweis mit **Nachweis erfassen**: seine Referenz, die App-Version, die er abdeckt, wo er eine abdeckt, und wahlweise bis wann er gilt. Ein Nachweis für eine andere Version, einen anderen Standort oder eine andere TSS, oder einer, dessen Datum vorbei ist, zählt nicht mehr. Ohne ihn kann der Inhaber eine **Befreiung erteilen**, mit ihrer **Grundlage** und dem Tag, an dem sie **Läuft ab am**, beides Pflicht; die Bereitschaft sagt dann **Befreit bis** zu diesem Tag, danach ist die Kasse wieder nicht in Betrieb genommen. Die Inbetriebnahme wird beim Öffnen einer Kasse und vor der Nummerierung jedes Verkaufs erneut geprüft. Ein Kassierer sieht den Stand und seine Daten; die Nachweise, die Grundlage der Befreiung und der Grund eines Ausfalls werden dem Inhaber und wer die Standorte verwaltet gezeigt. In Deutschland verkauft eine Kasse, deren TSE nicht antwortet, weiter; jeder Beleg druckt den TSE-Ausfall und seit wann er besteht. Ist der Ausfall älter, als **Die Kasse verkauft ohne ihre TSE weiter für** erlaubt (eine Einstellung der Kasse, standardmäßig 48 Stunden: ein Produktstandard, keine gesetzliche Schwelle, von einer Steuerberatung zu bestätigen), werden neue Verkäufe abgelehnt, bis die TSE antwortet oder der Inhaber **Verkauf wieder öffnen** wählt und eine **Begründung** angibt, die den Verkauf für einen weiteren Zeitraum öffnet. Standardmäßig warnt die Inbetriebnahme nur: Eine nicht in Betrieb genommene Kasse öffnet und verkauft weiter unter einem Hinweis, was fehlt, jede Sitzung und jeder Beleg hält es fest, und auch die Frist bei TSE-Ausfall warnt nur. Der Inhaber stellt **Inbetriebnahme der Kassen** mit **Modus der Inbetriebnahme ändern** auf **Durchsetzen**, was erst angenommen wird, wenn die Nachweise oder eine Befreiung vorliegen; dann gelten die Ablehnungen oben.
 
 <!-- anchor: user.money.till-drawer.dsfinvk -->
 #### Steuerexport und Mitteilungsbogen (Deutschland)
@@ -4321,7 +4452,7 @@ Schalten Sie **Offline verkaufen, nur bar** ein (die Funktion Kassensitzungen wi
 
 Die Kasse sucht ihre Verbindung von selbst wieder, **Verbindung jetzt suchen** tut es sofort. Ist die Verbindung zurück, werden die Verkäufe der Reihe nach gesendet, jeder unter der Nummer, mit der er entstand; ein bereits empfangener Verkauf wird also nie doppelt gezählt. Die Kasse sagt dann, wie viele erfasst wurden und, für jeden vom Server abgelehnten Verkauf, warum (zum Beispiel: der Preis hat sich stärker geändert als erlaubt, oder der Artikel wird nicht mehr verkauft); das Bargeld eines abgelehnten Verkaufs bleibt in der Kassenzählung. Wurde die Sitzung inzwischen geschlossen, sagt die Kasse: „Die Sitzung wurde geschlossen: Diese Verkäufe bleiben für eine Leitung auf dem Gerät.“ Die Verkäufe bleiben auf dem Gerät, bis eine Leitung sie bearbeitet hat.
 
-Drei Einstellungen des Betriebs begrenzen, was angenommen wird: **Längste Offline-Zeit (Minuten)**, **Höchstzahl Offline-Verkäufe je Kassensitzung** und **Erlaubte Preisabweichung offline (%)**. Sind die Offline-Daten des Geräts nicht lesbar, wird offline nichts verkauft, und die Kasse sagt, warum. Daten einer neueren Version der App warten, bis die App aktualisiert ist: Nichts wird verworfen. Hat der Speicher des Geräts nicht geantwortet, versucht **Erneut lesen** es noch einmal. Lesbare, aber nicht stimmige Daten repariert eine Leitung mit **Offline-Daten reparieren**: Jeder unterscheidbare Verkauf bleibt einmal erhalten und wird gesendet, zwei verschiedene Verkäufe unter einer Nummer werden zurückgehalten. Gar nicht lesbare Daten verwirft eine Leitung mit **Offline-Daten verwerfen**, nach einer Warnung: Die Verkäufe darin werden nicht gesendet. Vor einer Reparatur oder einem Verwerfen werden die Daten so, wie sie waren, mit der entscheidenden Person auf dem Gerät beiseitegelegt; ist dafür kein Platz, wird nichts verworfen. Reparieren oder verwerfen kann nur, wer die Kassen gestalten darf; eine Kassenkraft erfährt, dass eine Leitung entscheidet.
+Drei Einstellungen des Betriebs begrenzen, was angenommen wird: **Die Kasse darf ohne Verbindung verkaufen für**, **Verkäufe ohne Verbindung je Kassensitzung höchstens** und **Der Preis eines Verkaufs ohne Verbindung darf abweichen um**. Sind die Offline-Daten des Geräts nicht lesbar, wird offline nichts verkauft, und die Kasse sagt, warum. Daten einer neueren Version der App warten, bis die App aktualisiert ist: Nichts wird verworfen. Hat der Speicher des Geräts nicht geantwortet, versucht **Erneut lesen** es noch einmal. Lesbare, aber nicht stimmige Daten repariert eine Leitung mit **Offline-Daten reparieren**: Jeder unterscheidbare Verkauf bleibt einmal erhalten und wird gesendet, zwei verschiedene Verkäufe unter einer Nummer werden zurückgehalten. Gar nicht lesbare Daten verwirft eine Leitung mit **Offline-Daten verwerfen**, nach einer Warnung: Die Verkäufe darin werden nicht gesendet. Vor einer Reparatur oder einem Verwerfen werden die Daten so, wie sie waren, mit der entscheidenden Person auf dem Gerät beiseitegelegt; ist dafür kein Platz, wird nichts verworfen. Reparieren oder verwerfen kann nur, wer die Kassen gestalten darf; eine Kassenkraft erfährt, dass eine Leitung entscheidet.
 
 <!-- anchor: user.money.till.receipts -->
 ### Belege und Kartenantworten an der Kasse
@@ -4333,6 +4464,8 @@ Sie kassieren am Tresen mit Karte oder müssen einen Verkauf nachträglich korri
 **Mit Karte kassieren** fragt das Terminal nach dem Gesamtbetrag; die Antwort des Terminals entscheidet den Verkauf: **Angenommen** schließt ihn ab, **Abgelehnt** lässt den Warenkorb anders bezahlen, und bei **Keine Antwort** bleibt der Verkauf unter **Warten auf eine Kartenantwort** in den **Kassenbelegen** (über **Belege** an der Kasse), wo die Karte nie erneut angefragt wird. Wer die Finanzen sehen darf, erfasst, was das Terminal gezeigt hat, und der Verkauf wird einmal abgeschlossen.
 
  Die **Kassenbelege** listen, was die Kasse erstellt hat. **Diesen Verkauf korrigieren** stellt eine Korrektur als neuen Beleg aus, der das Original nennt, für die Menge jeder genannten Zeile (höchstens, was die Zeile noch hat) mit einem **Grund**. **Geld zurückgeben** zahlt den Betrag einer Korrektur zurück (höchstens, was sie gutschreibt), die zurückgenommene Ware wird dazu erfasst; nichts wird zweimal zurückgegeben.
+
+**Eine zweite Person bei einer Rückzahlung.** Ihr Betrieb kann verlangen, dass jemand anders zurückgegebenes Geld freigibt: Unter **Zweite Person bei einer Rückzahlung** in den Einstellungen steht **Nie** (solange niemand etwas anderes wählt), **Immer** oder **Über der Grenze**, mit dem Betrag unter **Rückzahlungsgrenze ohne zweite Person**. Es zählt alles, was für denselben Verkauf über alle Korrekturen zurückgegeben wurde, und bei einer zurückgenommenen Rechnungszahlung alles, was an der Kasse für diese Rechnung zurückgegeben wurde. Die Kasse öffnet dann die Freigabe: Wählen Sie, wer freigibt; diese Person tippt ihre PIN auf diesem Gerät ein. Die Rückzahlung läuft sofort weiter. **Abbrechen** lässt die Rückzahlung mit allen Eingaben offen. Angeboten werden nur Personen, die ausgehende Zahlungen erfassen dürfen, und nie Sie selbst; nach mehreren falschen PINs sind ihre Freigaben eine Zeit lang gesperrt. Darf niemand sonst freigeben, fahren Sie allein fort, und das Aktivitätsprotokoll und der Prüfpfad halten es fest. Eine Kasse ohne Verbindung gibt kein Geld zurück: Die Rückzahlung wartet, bis sie wieder online ist.
 
 <!-- anchor: user.money.till-tags -->
 ### Etikettierte Stücke an der Kasse
@@ -5128,11 +5261,11 @@ Sie möchten eine einzelne Funktion ein- oder ausschalten.
 
 Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space und möchten, dass die App dazu passt. Der Einrichtungsleitfaden fragt es im ersten Schritt; hier können Sie es später ändern.
 
-<!-- image: user-workspace-settings--business-kind -->
+<p><img src="images/user-workspace-settings--business-kind.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
+1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), Abschnitt **Betrieb**.
 2. Tippen Sie auf **Was für ein Unternehmen ist es?**, wählen Sie eine Art und kreuzen Sie darunter weitere Arten an, wenn das Unternehmen mehreres ist (optional).
 3. Lesen Sie die Listen **Kommt dazu** und **Fällt weg**, nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten, und tippen Sie auf **Das nehmen**.
 
@@ -5147,6 +5280,7 @@ Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space
 
 - **Freiberufler** ist für eine Person, die Kunden Dienstleistungen verkauft: Orte bleiben ausgeschaltet, eingeschaltet werden Rechnungen, Rechnungskunden, Angebote und Einkäufe, nie ein Anbieter, Nachrichten oder eine öffentliche Seite.
 - **Laden** ist für einen Betrieb, der Ware einkauft, lagert und verkauft. Er lässt die Platzbuchung aus und schlägt das Lager vor (Wareneingang, Ausbuchen, Chargen nach Datum, Meldebestände), Leistungen als Katalog, Einkäufe und Bestellungen. Außerdem wählen Sie die **Art des Ladens** – Lebensmittelgeschäft, Bäckerei, Metzgerei, Blumenladen, Späti, Großhandel oder anderer Laden: Sie ändert Wörter und Beispiele, nie das Verhalten der App. Wenn Sie nach Gewicht verkaufen, schalten Sie in den Lagereinstellungen **Ware wird nach Gewicht verkauft** ein; ein neuer Artikel wird dann in Kilogramm vorgeschlagen. Die Kasse (**Kassenbelege**, **Kassensitzungen und Tagesabschluss**) wird jedem Laden vorgeschlagen und in Frankreich, Deutschland und Spanien eingeschaltet, den Ländern, für die die App eine Kasse hat; RFID-Tags werden angeboten, nie vorgeschlagen.
+- **Verein** ist für einen Klub, einen Verein oder eine Genossenschaft. Orte bleiben ausgeschaltet; vorgeschlagen werden ein Beitrag je Mitglied, Rechnungen, Einkäufe, Nachrichten, Dokumente und Ereignisse. Eine Ausgabe oder eine Zahlung wartet auf eine Entscheidung; wer allein ist, entscheidet allein.
 - Me nennt die Art, die jedes Ihrer Geschäfte gewählt hat, neben Land und Währung.
 
 **Siehe auch:** [Funktionen](#ganze-prozesse-ein--oder-ausschalten)
@@ -5156,14 +5290,14 @@ Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
-Sie möchten, dass der Space weiß, wo er seinen Sitz hat. **Workspace** öffnet sich bei **Allgemeine Angaben**.
+Sie möchten, dass der Space weiß, wo er seinen Sitz hat. **Workspace** zeigt die Liste seiner Abschnitte: Am Computer bleibt die Liste neben dem Abschnitt stehen, den Sie lesen; auf dem Telefon kommt zuerst die Liste, und ein Abschnitt öffnet sich an ihrer Stelle.
 
-<p><img src="images/user-workspace-settings--country.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--country.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
-2. Wählen Sie unter **Allgemeine Angaben** das **Land**.
+1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), Abschnitt **Allgemeine Angaben**.
+2. Wählen Sie das **Land**.
 3. Tippen Sie unten auf **Speichern**.
 
 **Gut zu wissen**
@@ -5181,11 +5315,11 @@ Sie möchten, dass der Space weiß, wo er seinen Sitz hat. **Workspace** öffnet
 
 Sie möchten, dass Preise und Tage so gezählt werden, wie Ihr Space zählt.
 
-<p><img src="images/user-workspace-settings--currency-timezone.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--currency-timezone.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
-1. Wählen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) unter **Allgemeine Angaben** die **Währung**.
+1. Wählen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) unter **Allgemeine Angaben** die **Währung**.
 2. Suchen Sie die **Zeitzone** und wählen Sie sie aus.
 3. Tippen Sie auf **Speichern**.
 
@@ -5203,11 +5337,11 @@ Sie möchten, dass Preise und Tage so gezählt werden, wie Ihr Space zählt.
 
 Sie möchten, dass Einladungen und Dokumente die Sprache Ihrer Gemeinschaft sprechen.
 
-<p><img src="images/user-workspace-settings--language.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--language.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) unter **Allgemeine Angaben** die **Sprache des Arbeitsbereichs**.
+1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) unter **Allgemeine Angaben** die **Sprache des Arbeitsbereichs**.
 2. Wählen Sie eine Sprache oder **App-Sprache des Absenders**.
 3. Tippen Sie auf **Speichern**.
 
@@ -5225,11 +5359,11 @@ Sie möchten, dass Einladungen und Dokumente die Sprache Ihrer Gemeinschaft spre
 
 Sie möchten, dass Ihre Rechnungen und Briefe auf dem Papier gedruckt werden, das Ihr Land verwendet.
 
-<!-- image: user-workspace-settings--paper -->
+<p><img src="images/user-workspace-settings--paper.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) unter **Allgemeine Angaben** das **Papier der Dokumente**.
+1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) unter **Allgemeine Angaben** das **Papier der Dokumente**.
 2. Behalten Sie das in Ihrem Land übliche Papier, oder wählen Sie ein anderes, das es erlaubt.
 3. Tippen Sie auf **Speichern**.
 
@@ -5253,7 +5387,7 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) die **Stammdaten**, oder wählen Sie im Menü unter **Workspace einrichten** die **Stammdaten**.
+1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance) die **Stammdaten**, oder wählen Sie im Menü unter **Workspace einrichten** die **Stammdaten**.
 2. Tippen Sie in **Suchen**, um nur die Karten zu behalten, deren Name passt.
 3. Tippen Sie auf eine Karte und bearbeiten Sie ihre Einträge auf dem Bildschirm, den sie öffnet.
 
@@ -5311,7 +5445,7 @@ Sie führen die Räume, in denen Ihre Sitzungen stattfinden: ihre Art und wie vi
 
 - Die Karte erscheint, wenn die Funktion **Kurse und Termine** eingeschaltet ist und Sie die Leistungen verwalten dürfen.
 - Zwei genutzte Räume tragen nie denselben Namen. Ein Raum wird nie gelöscht: Nehmen Sie ihn außer Betrieb und holen Sie ihn aus der Liste zurück.
-- Die **Raumart** wird mit der Raumart verglichen, die eine Leistung verlangt; leer gilt für jede Art.
+- Die **Raumart** wird mit der Raumart verglichen, die eine Leistung verlangt; leer gilt für jede Art. Wählen Sie eine aus der Liste oder legen Sie mit **Neue Raumart** eine weitere an; zwei Schreibweisen desselben Wortes sind eine Raumart.
 
 **Siehe auch:** [Fachkräfte](#fachkräfte)
 
@@ -5333,6 +5467,7 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 - Wählbar sind nur Leistungen, die als Sitzung angeboten werden: Gibt es keine, sagt es das Blatt.
 - Die öffentliche Seite zeigt eine Fachkraft erst, wenn sie selbst zugestimmt hat; ein geänderter Name oder Text fragt erneut.
 - Eine Fachkraft wird nie gelöscht: Nehmen Sie sie außer Betrieb und holen Sie sie aus der Liste zurück.
+- **Konto** verknüpft die Person mit ihrer Mitgliedschaft: Öffnen Sie sie, tippen Sie auf **Ändern** und wählen Sie ein aktives Mitglied, das noch keine Fachkraft ist. Die Person findet dann die Stunden, die sie gibt, unter ihren eigenen und wird benachrichtigt; **Verknüpfung aufheben** beendet das, und für sie bestätigte Abrechnungen bleiben ihre. Es wird sofort geschrieben, nicht mit **Speichern**, und verlangt das Recht, die Leistungen zu verwalten, und das Recht, die Mitglieder zu verwalten.
 - Eine Lehrkraft mit eigenem Unternehmen in der App kann mit diesem verknüpft werden, mit dessen Zustimmung: Öffnen Sie die Lehrkraft und nutzen Sie **Verknüpftes Unternehmen** (zum Code siehe [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten)).
 
 <!-- anchor: user.sessions.practitioners.hours -->
@@ -5364,7 +5499,7 @@ Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die ko
 **Schritte**
 
 1. Öffnen Sie **Stammdaten** und tippen Sie auf **Stundenplan**.
-2. Tippen Sie auf **Kurs zur Woche hinzufügen**, wählen Sie **Kurs**, **Lehrende und Organisierende** (oder die **Fachkraft**, wenn eine Person jeden Kurs leitet), **Raum** und **Tag** und stellen Sie die Uhrzeit ein.
+2. Tippen Sie auf **Kurs zur Woche hinzufügen**, wählen Sie den **Kurs** oder **Neuer Kurs** (siehe [Ihr erster Kurs](#ihr-erster-kurs)), **Lehrende und Organisierende** (oder die **Fachkraft**, wenn eine Person jeden Kurs leitet), den **Raum** oder **Noch kein Raum** und den **Tag**. Stellen Sie den **Beginn** ein.
 3. Prüfen Sie **Dauer in Minuten** und **Plätze** (aus dem Kurs übernommen) und den **Erster Tag**, dann speichern: Die Seite sagt, wie viele Sitzungen angelegt wurden.
 
 **Gut zu wissen**
@@ -5374,11 +5509,28 @@ Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die ko
 - An einem Schließtag oder Feiertag wird keine Sitzung angelegt; ein Kurs am Samstag oder Sonntag wird wie jeder andere angelegt.
 - Tippen Sie oben auf die Zeile mit den Wochen im Voraus, dann auf **Wochen im Voraus**, um zu ändern, wie viele Wochen im Voraus Sitzungen angelegt werden; jede Stunde kommen die nächsten hinzu.
 - Eine Fachkraft oder ein Raum, die zu der Zeit schon belegt sind, werden abgelehnt, und die Meldung nennt den Tag.
-- **Wenn an dem Tag die Uhr umgestellt wird** entscheidet über eine Uhrzeit, die die Umstellung überspringt oder wiederholt: **Zeit vor der Umstellung** oder **Zeit nach der Umstellung**.
+- **Wenn an dem Tag die Uhr umgestellt wird** unter **Mehr** entscheidet über eine Uhrzeit, die die Umstellung überspringt oder wiederholt: **Zeit vor der Umstellung** oder **Zeit nach der Umstellung**.
 - Wird ein Eintrag außer Betrieb genommen, entfallen seine Sitzungen ohne Buchung; eine gebuchte Sitzung bleibt, wie sie ist. **Ausgemustert** listet solche Kurse, um sie zurückzuholen.
 - Planen Sie einen Kurs, den Sie selbst geben, und haben Sie Ihrer Nennung noch nicht zugestimmt, fragt das Kursformular einmal: **Meinen Namen den Kunden zeigen**. Nur Sie selbst können zustimmen.
 
 **Siehe auch:** [Kurse im Kalender planen](#kurse-im-kalender-planen) · [Fachkräfte](#fachkräfte) · [Kursräume](#kursräume)
+
+<!-- anchor: user.sessions.timetable.first -->
+#### Ihr erster Kurs
+
+Ein Studio, das noch keine Kurse, Lehrenden oder Räume hat, setzt seinen ersten Kurs mit einem einzigen Formular in den Stundenplan.
+
+1. Tippen Sie in **Stundenplan** auf **Kurs zur Woche hinzufügen**. **Neuer Kurs**, **Sie** und **Noch kein Raum** sind schon gewählt.
+2. Füllen Sie **Name des Kurses** und **Preis** aus. Unter dem Preis steht, was Kunden zahlen.
+3. Tippen Sie auf jeden **Tag**, an dem der Kurs stattfindet, und stellen Sie den **Beginn** ein.
+4. Prüfen Sie **Dauer in Minuten** (60) und **Plätze** (12, oder so viele, wie der Raum fasst, wenn es weniger sind), dann tippen Sie auf **Speichern**.
+
+- Mehrere Tage werden auf einmal gespeichert, alle mit derselben Uhrzeit. Danach steht jeder Tag für sich im Stundenplan: Öffnen Sie ihn, um nur diesen Tag zu ändern.
+- Der Kurs steht dann unter **Leistungen**, und wer ihn gibt, unter **Fachkräfte**. **Sie** verknüpft Ihr eigenes Konto; Kunden lesen Ihren Namen erst, wenn Sie zustimmen.
+- Auch mit **Noch kein Raum** kann der Kurs gebucht werden: Stundenplan und Kalender sagen es, und Kunden lesen keinen Ort. Öffnen Sie ihn später und wählen Sie den **Raum**.
+- Kann ein Tag nicht gespeichert werden, weil die Lehrperson oder der Raum belegt ist, wird nichts gespeichert, und das Formular behält, was Sie eingetragen haben.
+
+**Siehe auch:** [Als Sitzung angeboten](#als-sitzung-angeboten) · [Fachkräfte](#fachkräfte) · [Kursräume](#kursräume)
 
 <!-- anchor: user.sessions.timetable.course -->
 #### Eine Kursreihe im Stundenplan
@@ -5628,7 +5780,7 @@ Bietet der Betrieb Termine an (eine Massage, eine Einzelstunde), buchen Sie eine
 - Ihr Termin erscheint danach unter **Kurse** wie ein Kurs für eine Person. Solange die kostenlose Stornierung läuft, öffnet **Verschieben** daneben die freien Zeiten derselben Leistung: wählen Sie eine und tippen Sie **Verschieben auf**. Eine Anzahlung, bezahlt oder noch reserviert, und der Preis gehen mit, und die alte Zeit ist wieder frei.
 - **Stornieren** gibt die Zeit frei. Rechtzeitig storniert, wird eine bezahlte Anzahlung per Gutschrift erstattet; eine unbezahlte wird per Gutschrift storniert, wie am Ende ihrer Reservierung. Nach Ende der kostenlosen Stornierung storniert, oder wenn Sie nicht kommen, können die Regeln der Leistung die Anzahlung einbehalten: der Betrieb behandelt sie so, wie seine Inhaberin oder sein Inhaber es gewählt hat.
 - Hat der Termin stattgefunden, wird Ihnen der Rest des Preises (der Preis abzüglich der Anzahlung) berechnet, mit Verweis auf die Anzahlungsrechnung; beide ergeben den Preis.
-- Für den Betrieb: auf der Seite **Leistungen** legt **Einbehaltene Anzahlungen bei später Absage** fest, wie eine einbehaltene Anzahlung behandelt wird: wie berechnet einbehalten, per Gutschrift storniert mit einer nicht steuerbaren Stornoentschädigung, oder per Gutschrift erstattet. Die für Ihr Land vorgeschlagene Behandlung ist vorausgewählt; stimmen Sie sie mit Ihrer Steuerberatung ab und tippen Sie dann **Diese Wahl bestätigen**. Bis dahin wird jede Anzahlung erstattet. Der Verlauf der Einstellungen hält fest, wer wann gewählt hat. Eine Gutschrift wird mit der Person wie jede Gutschrift ausgeglichen (erstattet oder mit einer Rechnung verrechnet); nichts wird automatisch erstattet.
+- Für den Betrieb: unter **Einstellungswerte**, unterhalb der Einstellungen der Termine und solange eine Anzahlung verlangt wird (vom Betrieb oder von einer seiner Leistungen), legt **Einbehaltene Anzahlungen bei später Absage** fest, wie eine einbehaltene Anzahlung behandelt wird: wie berechnet einbehalten, per Gutschrift storniert mit einer nicht steuerbaren Stornoentschädigung, oder per Gutschrift erstattet. Die für Ihr Land vorgeschlagene Behandlung ist vorausgewählt; stimmen Sie sie mit Ihrer Steuerberatung ab und tippen Sie dann **Diese Wahl bestätigen**. Bis dahin wird jede Anzahlung erstattet. Der Verlauf der Einstellungen hält fest, wer wann gewählt hat. Eine Gutschrift wird mit der Person wie jede Gutschrift ausgeglichen (erstattet oder mit einer Rechnung verrechnet); nichts wird automatisch erstattet.
 - Unter **Ich** erscheint ein Termin als Termin, neben Ihren Kursen und Plätzen. Ein verbundener Assistent kann für Sie einen Termin buchen, nach denselben Regeln.
 
 <!-- anchor: user.members.client-records -->
@@ -5751,9 +5903,9 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 **Gut zu wissen**
 
 - Sie brauchen die Rechte **Teilnehmerlisten der Kurse sehen**, um eine Liste zu lesen, und **Anwesenheit in Kursen erfassen**, um einzuchecken. Administratoren haben sie standardmäßig; andere erhalten sie über die Rollenverwaltung.
-- Das Team erfasst standardmäßig ab 30 Minuten vor dem Beginn (Einstellung **Kurse: Erfassung öffnet (Minuten vorher)**); eine Person erfasst sich in der App ab 15 Minuten vorher bis zum Ende selbst (**Kurse: Selbsterfassung (Minuten vorher)**, 0 schaltet es aus), nie über einen Platz, den das Team als nicht erschienen markiert hat. Wer zu früh eincheckt, liest, wann es öffnet: **Das Einchecken öffnet um 12:00.**
+- Das Team erfasst standardmäßig ab 30 Minuten vor dem Beginn (Einstellung **Kurse: Erfassung öffnet vor dem Beginn**); eine Person erfasst sich in der App ab 15 Minuten vorher bis zum Ende selbst (**Kurse: Selbsterfassung öffnet vor dem Beginn**, 0 schaltet es aus), nie über einen Platz, den das Team als nicht erschienen markiert hat. Wer zu früh eincheckt, liest, wann es öffnet: **Das Einchecken öffnet um 12:00.**
 - Neben der Ankunftszeit nennt die Teilnehmerliste, wie erfasst wurde, wenn es nicht das Team war: **Über die App eingecheckt** für eine Person, die sich selbst erfasst hat, **Am Eingang eingecheckt** für einen Badge am Tablet am Eingang.
-- Die Anwesenheit schließt standardmäßig 30 Minuten nach dem Ende (Einstellung **Kurse: Anwesenheit schließt (Minuten danach)**): danach wird niemand mehr erfasst oder markiert, und wer nicht gekommen ist, gilt dann nach der No-Show-Regel des Betriebs als nicht erschienen.
+- Die Anwesenheit schließt standardmäßig 30 Minuten nach dem Ende (Einstellung **Kurse: Anwesenheit bleibt nach dem Ende offen für**): danach wird niemand mehr erfasst oder markiert, und wer nicht gekommen ist, gilt dann nach der No-Show-Regel des Betriebs als nicht erschienen.
 - Nach dem Schließen kann eine als nicht erschienen markierte Person, die doch da war, noch zählen: Tippen Sie in ihrer Zeile auf **Verspätetes Einchecken melden**. Das ist eine Anfrage, über die die Validierenden entscheiden (Validierungsregel **Verspätetes Einchecken in einen Kurs**); die Zeile bleibt **Nicht erschienen**, bis sie angenommen ist. Angenommen, gilt die Person als eingecheckt und was ihr Platz verbraucht hat, kommt einmal zurück; abgelehnt, ändert sich nichts. Ein Platz wird einmal geprüft, und für die Anfrage gibt es keine Frist.
 - Bei einer noch bevorstehenden Einheit unter **Meine** tippen Sie auf **Vertretung anfragen**, wenn Sie sie nicht geben können. Fügen Sie bei Bedarf einen Hinweis hinzu und tippen Sie auf **Anfrage senden**: Die Personen, die die Einheiten planen, erhalten sie einmal und entscheiden darüber (Validierungsregel **Vertretung für eine Einheit**). Sie bleiben die leitende Person, bis die Planung dies ändert; solange eine Anfrage offen ist, wird eine zweite für dieselbe Einheit abgelehnt.
 - Über den Personen einer Einheit steht ihre **Notiz zur Einheit**: ein kurzer organisatorischer Hinweis (der Raum hat sich geändert, die Matten mitbringen), höchstens 500 Zeichen. Tippen Sie auf **Notiz schreiben** oder **Notiz bearbeiten** und dann auf **Notiz speichern**; die Notiz zeigt, wer sie zuletzt geschrieben hat und wann, und eine leere Notiz entfernt sie. Die leitende Person der Einheit und wer für alle leitenden Personen bucht, lesen und schreiben sie; eine andere leitende Person sieht nichts davon. Gesundheit oder Falldetails einer Kundin oder eines Kunden gehören nie hierher, sondern in die Kundenakte.
@@ -5904,15 +6056,16 @@ Ein Honorar ist, was eine freie Lehrkraft für einen Termin oder eine Stunde ver
 
 **Schritte**
 
-1. Öffnen Sie die Lehrkraft unter **Fachkräfte**. Tippen Sie bei einer Zusammenarbeit, die einen Lieferanten nennt, auf **Honorar festlegen** und wählen Sie **Je Termin** oder **Je Stunde**, den Betrag und den ersten Tag, für jede Leistung oder für eine. Es zählt das Honorar, das am Tag der Stunde gilt.
+1. Öffnen Sie die Lehrkraft unter **Fachkräfte**. Tippen Sie bei einer Zusammenarbeit, die einen Lieferanten nennt, auf **Honorar festlegen** und wählen Sie **Je Termin** oder **Je Stunde**, den Betrag und den ersten Tag, für jede Leistung oder für eine. Es zählt das Honorar, das am Tag der Stunde gilt. Mit **Anteil am Wert** geben Sie statt des Betrags einen Prozentsatz ein: Bei 60 % ergibt eine Stunde im Wert von 149,00, inkl. MwSt., ein Honorar von 89,40. Die Lehrkraft sieht auf ihrer Abrechnung, was jede dieser Stunden wert war.
 2. Öffnen Sie **Honorarabrechnungen** im Menü, wählen Sie Monat und Lieferant und tippen Sie auf **Abrechnung erstellen**. Jede Stunde ist eine Zeile mit Tag, Leistung, Minuten, Anwesenheit, Satz und Honorar; eine ausgefallene Stunde steht mit 0 da. **Aktualisieren** liest die Stunden und die Honorare neu.
-3. Sehen Sie unter **Zu klärende Stunden** nach: Dort steht eine Stunde ohne Zusammenarbeit, ohne Honorar oder mit offener Anwesenheit, mit der Schaltfläche, die zum Fehlenden führt. Klären Sie sie, oder lassen Sie sie für die nächste Abrechnung.
+3. Sehen Sie unter **Zu klärende Stunden** nach: Dort steht eine Stunde ohne Zusammenarbeit, ohne Honorar oder mit offener Anwesenheit, mit der Schaltfläche, die zum Fehlenden führt. Bei einem Anteil wartet dort auch eine Stunde, die noch jemand zu bezahlen hat oder die noch nicht berechnet ist. Klären Sie sie, oder lassen Sie sie für die nächste Abrechnung.
 4. Tippen Sie auf **Anpassung hinzufügen** für einen Betrag neben den Stunden, etwa Fahrtkosten. Mit einem Minuszeichen wird er abgezogen.
 5. Wenn der Monat vorbei ist, tippen Sie auf **Abrechnung bestätigen**. Die Frage sagt, was geschuldet wird. Danach ändern sich die Zeilen nicht mehr, und jede Lehrkraft liest ihre eigenen.
 6. Wenn die Rechnung des Lieferanten kommt, erfassen Sie sie unter **Einkäufe** und tippen Sie in der Abrechnung auf **Rechnung des Lieferanten verknüpfen**. Das geht vor und nach dem Bestätigen.
 
 **Gut zu wissen**
 
+- Wird nach der Bestätigung eine Zahlung erstattet oder eine Rechnung korrigiert, bleibt die bestätigte Abrechnung, wie sie ist. Die nächste offene nennt die Stunde unter **Stunden mit geändertem Wert**, mit Wert und Honorar damals und jetzt. **Differenz übernehmen** öffnet die ausgefüllte Korrektur; nichts wird korrigiert, bevor Sie sie speichern.
 - Was das Bestätigen bewirkt, legt die Einstellung **Honorare: beim Bestätigen einer Abrechnung** fest: Es entsteht sofort ein Beleg, oder es entsteht keiner und die Rechnung des Lieferanten wird erwartet. Ein hier erstellter Beleg ist Ihre eigene Aufzeichnung und keine Rechnung der Lehrkraft; er weist keine Steuer aus und wird erst geschuldet, wenn eine zweite Person ihn genehmigt hat.
 - Eine Rechnung, die vor der Genehmigung verknüpft wird, tritt an die Stelle des Belegs. Eine, die danach verknüpft wird, wird dazu abgelegt und muss denselben Betrag haben und keine Steuer ausweisen. In beiden Fällen werden die Honorare einmal geschuldet.
 - **Die Beträge weichen ab**: Lautet die Rechnung auf einen anderen Betrag, sehen Sie beide und die Differenz. Nehmen Sie sie an, wird die Rechnung geschuldet; gehen Sie zurück, ändert sich nichts. Wird eine verknüpfte Rechnung später geändert, zeigt die Abrechnung die Differenz: Korrigieren Sie den Beleg, solange er nicht genehmigt ist, oder übernehmen Sie die Differenz als Anpassung in die nächste Abrechnung.
@@ -5948,7 +6101,7 @@ Ein Unternehmen kann seine Datenschutzverzeichnisse führen: seine **Aufbewahrun
 
 Ihre Artikel, Angebote und Rechnungen werden in Einheiten gemessen, und manche Einheiten rechnen sich in andere um: 1 km sind 1000 m. Jeder Betrieb beginnt mit den üblichen Einheiten (Stück, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); eigene ergänzen Sie selbst, etwa eine Kabeltrommel zu 50 m.
 
-<!-- image: user-workspace-settings--units -->
+<p><img src="images/user-workspace-settings--units.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
@@ -5993,7 +6146,7 @@ Ein Kassenterminal ist der kleine Bildschirm an der Theke, der Zahlungen annimmt
 - **Von selbst wiedergefunden.** Ein Terminal, das über dieses Gerät verbunden ist, wird von selbst wieder verbunden, wenn es zurückkommt: nachdem sein Kabel gezogen und wieder eingesteckt wurde, nach dem Ruhezustand des Computers, an einem anderen Anschluss oder wenn DesKilo neu startet. Inzwischen zeigt **Terminals an diesem Gerät**, dass es gesucht wird, mit den bisherigen Versuchen; endet die Suche, steht dort, dass das Terminal nicht wiedergefunden wurde, und **Vergessen** beendet die Suche. Auch **Beenden** an einem Terminal beendet das. Ein Terminal, das Sie gerade von diesem Gerät aus installiert haben, wird beim Start verbunden, ohne erneut **Über dieses Gerät verbinden** zu drücken. Jeder Anschluss sagt, was er ist (der Installationsanschluss des Terminals, sein eigener USB oder ein Anschluss unbekannter Art) und warum er nicht nutzbar ist: Eine andere App belegt ihn, der Computer verweigert ihn, oder der Treiber des USB-Chips des Terminals ist nicht installiert. Im selben Fenster **Wartezeiten** legt **Ein Terminal wiederfinden** den ersten Versuch (nach 2 Sekunden), die längste Pause zwischen zwei Versuchen (60 Sekunden), das Ende der Suche (nach 60 Minuten) und die Wartezeit, bis sich ein Terminal an einem Anschluss meldet (12 Sekunden), fest. Sie werden nur auf diesem Gerät gespeichert.
 - Ein Terminal mit Touchscreen, das der App folgt (Verwendung **auto**), zeigt ebenfalls einen wechselnden QR-Code und verbindet sich selbst wie ein Terminal ohne Touchscreen: Tippen Sie auf **Verbinden**, nichts ist einzugeben.
 - Ein Code, den ein falsches Terminal zu oft vorlegt, ist verbraucht (standardmäßig 5-mal). Beide Zahlen stehen in den Einstellungen des Unternehmens: **Verbindungscode eines Geräts: Minuten** und **Verbindungscode eines Geräts: Versuche**.
-- Ein Terminal verkauft nur für einen Kassierer, der es in seiner eigenen Anmeldung freigegeben hat. **Kassierer eines Geräts: Minuten** (standardmäßig 30) legt fest, wie lange eine Freigabe gilt, nie länger als die Anmeldung des Kassierers; Abmelden beendet sie.
+- Ein Terminal verkauft nur für einen Kassierer, der es in seiner eigenen Anmeldung freigegeben hat. **Ein Kassierer bleibt an einem Kassenterminal angemeldet für** (standardmäßig 30 Minuten) legt fest, wie lange eine Freigabe gilt, nie länger als die Anmeldung des Kassierers; Abmelden beendet sie.
 - **Auf einem Kassenterminal verkaufen.** In **Kassen und Schubladen** listet **Kassenterminals** die verbundenen Terminals für alle, die verkaufen dürfen. Ein Terminal, das **Bittet um einen Kassierer**, bietet **Auf diesem Terminal in meinem Namen verkaufen** an: Von da an verkauft es in Ihrem Namen bis zur angezeigten Zeit (**Sie verkaufen darauf bis** …). **Beenden** hält es an; das Terminal behält seinen Warenkorb und bittet erneut um einen Kassierer. Unter **Geräte** sagt jedes Terminal, wer darauf verkauft und bis wann, und der Inhaber kann es **Beenden**.
 - Ein Terminal zeigt höchstens 6 Seiten des Layouts seiner Kasse und 24 Tasten je Seite. Ist das veröffentlichte Layout größer, sagt das die Karte des Terminals in **Geräte**, und das Terminal behält sein bisheriges Layout.
 - **Vorschau auf dem Terminal** zeigt, was ein Terminal vom veröffentlichten Layout seiner Kasse zeigt, bevor Sie ein Terminal verbinden (sobald eine Kasse gewählt ist) und auf der Karte jedes Terminals: jede Seite in den Proportionen des Terminals, die Tasten, die es ausführt, und die Tasten, die es ausgraut, mit Grund: ein Artikel, der nicht mehr verkauft wird, eine Kategorietaste, deren Seite es nicht zeigt, oder eine Taste, die es noch nicht ausführt (nur an der Kasse der App).
@@ -6068,7 +6221,7 @@ Ihr Unternehmen hat Standorte im Ausland, in einem anderen Land oder einer ander
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) die **Organisation**.
+1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business) unter **Betrieb** die **Organisation**.
 2. Gehört das Unternehmen noch zu keiner Organisation, tippen Sie auf **Dieses Unternehmen zum Hauptsitz einer Organisation machen** und geben Sie ihr einen Namen.
 3. Tippen Sie auf **Eines meiner Unternehmen hinzufügen**, um ein anderes Unternehmen, dessen Inhaber Sie sind, zu einem Haus der Organisation zu machen.
 4. Tippen Sie neben einem Haus auf **Aus der Organisation nehmen**, um es wieder zu einem eigenständigen Unternehmen zu machen.
@@ -6119,17 +6272,17 @@ Sie führen zwei oder mehr Unternehmen und wollen auf einen Blick sehen, wo jede
 
 Sie möchten Ihre Postadresse auf dem Papier, das der Space verschickt.
 
-<p><img src="images/user-workspace-settings--address.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings--address.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
-1. Füllen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) unter **Allgemeine Angaben** **Adresse des Workspace** aus.
-2. Tippen Sie auf **Speichern**.
+1. Tippen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) unter **Allgemeine Angaben** auf **Adresse des Workspace**: Es öffnet sich [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+2. Füllen Sie Straße, Postleitzahl und Ort aus und tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
 
-- Es ist freier Text, der so auf Briefen und Rechnungen gedruckt wird.
-- Die strukturierte Adresse, die eine E-Rechnung braucht, ist ein eigener Eintrag unter der rechtlichen Identität.
+- Die Adresse wird einmal eingegeben: Briefe, Rechnungen und E-Rechnungen nehmen sie von dort.
+- Nur ein Inhaber kann sie ändern. Alle anderen, die diese Seite öffnen, lesen sie.
 
 **Siehe auch:** [Land](#land)
 
@@ -6140,11 +6293,11 @@ Sie möchten Ihre Postadresse auf dem Papier, das der Space verschickt.
 
 Sie möchten, dass Mitglieder die WhatsApp-Gruppe Ihrer Gemeinschaft finden.
 
-<p><img src="images/user-workspace-settings-community--whatsapp-group.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-community--whatsapp-group.de.b254ff59b.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) **Gemeinschaft und Einladungen**.
+1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community) **Gemeinschaft und Einladungen**.
 2. Fügen Sie den Einladungslink der Gruppe bei **Link zur WhatsApp-Gruppe** ein.
 3. Tippen Sie auf **Speichern**.
 
@@ -6162,11 +6315,11 @@ Sie möchten, dass Mitglieder die WhatsApp-Gruppe Ihrer Gemeinschaft finden.
 
 Sie möchten, dass Einladungen nach Ihnen klingen, in jeder Sprache, die Sie nutzen.
 
-<p><img src="images/user-workspace-settings-community--invitation-message.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-community--invitation-message.de.b254ff59b.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) **Gemeinschaft und Einladungen**.
+1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community) **Gemeinschaft und Einladungen**.
 2. Wählen Sie unter **Sprache der Nachricht**, in welcher Sprache Sie den Text bearbeiten.
 3. Schreiben Sie den Text. Tippen Sie auf ein Etikett wie {firstName} oder {inviteLink}, um es dort einzufügen, wo der Cursor steht.
 4. Tippen Sie auf **Speichern**.
@@ -6186,11 +6339,11 @@ Sie möchten, dass Einladungen nach Ihnen klingen, in jeder Sprache, die Sie nut
 
 Sie möchten, dass alle, die beitreten, mit demselben Abonnement und derselben Regel beginnen, wenn ihre Tage aufgebraucht sind.
 
-<p><img src="images/user-workspace-settings-members--defaults.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-members--defaults.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) **Neue Mitglieder**.
+1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=membership) **Neue Mitglieder**.
 2. Stellen Sie den Prozentsatz **Abonnement** mit den Schaltflächen Minus und Plus ein.
 3. Wählen Sie **Gesperrt, sobald aufgebraucht**, **Nutzungsabhängig zahlen** oder **Muss ein Paket kaufen**.
 4. Tippen Sie auf **Speichern**.
@@ -6213,7 +6366,7 @@ Ein Studio plant in Schritten von fünf Minuten, ein Büro bucht halbe Tage. Sag
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), tippen Sie auf **Einstellungswerte** und gehen Sie zu **Kalender**.
+1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), tippen Sie auf **Betrieb** → **Einstellungswerte** und gehen Sie zu **Buchungen**.
 2. Wählen Sie **Gezeigte Stunden** und **Tage einer Woche** und womit sich der Kalender öffnet: **Erste Ansicht am Computer** und **Erste Ansicht am Telefon**.
 3. Stellen Sie **Schritt beim Verschieben** und **Dauer eines neuen Eintrags** auf die Minuten, in denen Ihr Unternehmen arbeitet.
 4. Unter **Wofür eine Farbe steht** wählen Sie, ob eine Farbe den Kurs, die Person oder den Raum bedeutet.
@@ -6233,11 +6386,11 @@ Ein Studio plant in Schritten von fünf Minuten, ein Büro bucht halbe Tage. Sag
 
 Sie möchten, dass die App Ihre Wörter verwendet: einen anderen Namen für einen Platz, für einen Status auf dem Plan, für einen Tab.
 
-<p><img src="images/user-workspace-settings-wording.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-wording.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) **Darstellung und Bezeichnungen** und tippen Sie auf **Wortwahl**.
+1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance) **Darstellung und Bezeichnungen** und tippen Sie auf **Wortwahl**.
 2. Finden Sie ein Wort mit **Wort suchen** oder tippen Sie auf **Nur geänderte**, um zu sehen, was Sie umbenannt haben.
 3. Tippen Sie auf den Stift daneben und geben Sie Ihr Wort ein, je Sprache.
 
@@ -6257,11 +6410,11 @@ Sie möchten, dass die App Ihre Wörter verwendet: einen anderen Namen für eine
 
 Sie möchten, dass die App Ihre Farbe trägt. Wählen Sie eine, und die App leitet daraus ihr helles und ihr dunkles Design ab.
 
-<p><img src="images/user-workspace-settings-colours--colours.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--colours.de.b254ff59b.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) **Darstellung und Bezeichnungen** und tippen Sie auf **Farben**. Die Zeile ist da, solange **Farben des Arbeitsbereichs** in den Funktionen eingeschaltet ist.
+1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance) **Darstellung und Bezeichnungen** und tippen Sie auf **Farben**. Die Zeile ist da, solange **Farben des Arbeitsbereichs** in den Funktionen eingeschaltet ist.
 2. Tippen Sie auf eine der Farben oder geben Sie einen Code wie #0F766E bei **Farbe** ein.
 3. Prüfen Sie **So sieht es aus**, in **Hell** und **Dunkel**.
 4. Tippen Sie auf **Speichern**. **Produktfarben** entfernt Ihre.
@@ -6281,7 +6434,7 @@ Sie möchten, dass die App Ihre Farbe trägt. Wählen Sie eine, und die App leit
 
 Sie möchten, dass sich Ihr Space leicht von den anderen unterscheiden lässt, denen eine Person angehört.
 
-<p><img src="images/user-workspace-settings-colours--pattern.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--pattern.de.b254ff59b.jpg" width="280"></p>
 
 **Schritte**
 
@@ -6302,7 +6455,7 @@ Sie möchten, dass sich Ihr Space leicht von den anderen unterscheiden lässt, d
 
 Sie möchten ein kleines Zeichen, das für den Space steht: Buchstaben auf einer Farbe oder Ihr eigenes Logo.
 
-<p><img src="images/user-workspace-settings-colours--branding.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-colours--branding.de.b254ff59b.jpg" width="280"></p>
 
 **Schritte**
 
@@ -6325,11 +6478,11 @@ Sie möchten ein kleines Zeichen, das für den Space steht: Buchstaben auf einer
 
 Sie haben den Plan über ein Foto gezeichnet und möchten, dass der Raum durch die Möbel scheint.
 
-<p><img src="images/user-workspace-settings-appearance--desk-transparency.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-appearance--desk-transparency.de.b254ff59b.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) **Darstellung und Bezeichnungen**.
+1. Öffnen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=appearance) **Darstellung und Bezeichnungen**.
 2. Ziehen Sie den Regler **Tisch-Transparenz**. Der Wert erscheint als *Deckkraft*.
 3. Tippen Sie auf **Speichern**.
 
@@ -6349,11 +6502,11 @@ Sie möchten, dass Menschen außerhalb Ihres Spaces ihn finden und sehen, was er
 
 Wählen Sie **Ausstattung** und **Barrierefreiheit** nur für Angaben, die Sie bestätigen können. Eine nicht angekreuzte Option veröffentlicht keine Information zu diesem Punkt; sie bedeutet nicht, dass der Betrieb unzugänglich ist. Die **Öffnungszeiten** folgen den konfigurierten Wochentagen, Arbeitszeiten und der Zeitzone eines Betriebs mit buchbaren Plätzen. Ändern Sie diese über **Verfügbarkeit bearbeiten**. Solange sie nicht konfiguriert sind, steht dort **Nicht veröffentlicht**. Ein Betrieb ohne buchbare Plätze kann seine üblichen Zeiten als Text in der eigenen Zeitzone angeben. Das sind regelmäßige Öffnungszeiten, keine Zusage aktueller Verfügbarkeit und kein Schließkalender. Das Speichern anderer Felder erhält diese Angaben; das Abwählen entfernt eine Angabe aus der veröffentlichten Liste.
 
-<p><img src="images/user-workspace-settings-public-page.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-public-page.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie [Öffentliche Workspace-Seite](https://fdittgen-png.github.io/deskilo/#/settings/public-page) oder tippen Sie oben in **Workspace** darauf.
+1. Öffnen Sie [Öffentliche Workspace-Seite](https://fdittgen-png.github.io/deskilo/#/settings/public-page) oder tippen Sie in **Workspace** unter **Betrieb** darauf.
 2. Schalten Sie **Im öffentlichen Verzeichnis sichtbar** ein.
 3. Wählen Sie die Art des Gastgebers und füllen Sie **Beschreibung**, **Öffentliche Adresse**, **Öffentliche E-Mail**, **Öffentliche Telefonnummer** und **Website** aus.
 4. Tippen Sie auf **Speichern und externe Ansicht öffnen**.
@@ -6612,11 +6765,11 @@ Sie möchten manche Dokumente für alle und manche nur für den Vorstand.
 
 Sie möchten eine Datei mit Etagenplan und Einstellungen, als Sicherung, zur Wiederverwendung oder zum Umzug in einen anderen Space.
 
-<p><img src="images/user-workspace-settings-tools--tools.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-tools--tools.de.b800f8256.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) und gehen Sie zu **Vorlagen und Daten**.
+1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=tools) und gehen Sie zu **Vorlagen und Daten**.
 2. Tippen Sie auf **Workspace exportieren (XML)**.
 
 **Gut zu wissen**
@@ -6636,7 +6789,7 @@ Sie möchten eine exportierte Datei auf einen Space anwenden.
 
 **Schritte**
 
-1. Tippen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) unter **Vorlagen und Daten** auf **Workspace importieren (XML)**.
+1. Tippen Sie in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=tools) unter **Vorlagen und Daten** auf **Workspace importieren (XML)**.
 2. Wählen Sie die Datei und lesen Sie die Vorschau: Etagen, Büros, Tische, Plätze und Konfiguration.
 3. Tippen Sie auf **Ersetzen und importieren**.
 
@@ -7079,6 +7232,8 @@ Sie möchten, dass jemand die Inhaberschaft mit Ihnen teilt oder übernimmt, fal
 
 Sie möchten Ihre Tarife bepreisen: was ein Monat für jeden Anteil der Tage kostet und was ein zusätzlicher halber Tag kostet.
 
+**Ohne Plätze** fragt die Seite stattdessen nach einem Betrag: **Monatsgebühr**, was ein Mitglied jeden Monat zahlt. Anteile und Abo-Stufen gibt es dann nicht. **Tagespakete** und der Preis eines zusätzlichen Halbtags stehen nur dort, wo Plätze gebucht werden. Ein Unternehmen, das schon mehrere Bänder hat, behält seine Tabelle.
+
 <p><img src="images/user-money-billing-fee-bands--bands.de.b8fa17aa9.jpg" width="280"></p>
 
 **Schritte**
@@ -7086,7 +7241,7 @@ Sie möchten Ihre Tarife bepreisen: was ein Monat für jeden Anteil der Tage kos
 1. Öffnen Sie [Abrechnung](https://fdittgen-png.github.io/deskilo/#/billing) im Menü.
 2. Unter **Gebührenbänder** zeigt die Tabelle Bereich, Monatsbeitrag und Mehrverbrauch jedes Bands. Tippen Sie auf ein Band, um neben der Tabelle **Bis %**, **Monatsbeitrag** und **Mehrverbrauch** festzulegen, und dann auf **Übernehmen**.
 3. Tippen Sie auf **Band hinzufügen**, um das letzte Band zu teilen. Um ein Band zu entfernen, öffnen Sie es und tippen auf **Band entfernen**.
-4. Wählen Sie den **Steuersatz**, mit dem der Tarif besteuert wird. Er wird mit der Seite gespeichert.
+4. Wenn Sie Umsatzsteuer berechnen, wählen Sie den **Steuersatz**, mit dem der Tarif besteuert wird. Er wird mit der Seite gespeichert. Ein Unternehmen, das nicht für die Umsatzsteuer registriert ist, wird nirgends nach einem Satz gefragt.
 5. Tippen Sie auf **Speichern**, um die Bänder zu speichern.
 
 **Gut zu wissen**
@@ -7130,6 +7285,7 @@ Sie möchten wählen, welche Prozentsätze Sie anbieten, wenn Sie jemandem einen
 
 **Gut zu wissen**
 
+- Ein Unternehmen ohne Plätze, in dem alle dasselbe zahlen, hat keine Stufen: Es legt eine [Monatsgebühr](#gebührenbänder) fest.
 - Die gewählten Stufen sind die, die beim [Abo](#das-abo-eines-mitglieds) eines Mitglieds angeboten werden.
 - Um eine selbst hinzugefügte Stufe zu entfernen, öffnen Sie sie und tippen auf **Stufe entfernen**.
 
@@ -7162,6 +7318,7 @@ Sie möchten Mitgliedern, deren Kontingent aufgebraucht ist, Tagesblöcke verkau
 
 **Gut zu wissen**
 
+- **Tagespakete** gibt es nur, wo Plätze gebucht werden.
 - Mitglieder, deren Regelung **Paketkauf verlangen** lautet, kaufen diese, wenn ihre Tage aufgebraucht sind.
 - Ein bereits verkauftes Paket behält Preis, Tage und Satz. Um sie zu ändern, schalten Sie es aus und fügen ein neues hinzu.
 
@@ -7179,7 +7336,7 @@ Sie möchten Ihrer Preisliste einen Tagesblock hinzufügen.
 **Schritte**
 
 1. Tippen Sie in der [Abrechnung](https://fdittgen-png.github.io/deskilo/#/billing) unter **Tagespakete** auf **Paket hinzufügen**. Geben Sie den Namen, die Tage und den Preis ein.
-2. Wählen Sie den **Steuersatz**.
+2. Wenn Sie Umsatzsteuer berechnen, wählen Sie den **Steuersatz**.
 3. Tippen Sie auf **Paket hinzufügen**, um es hinzuzufügen.
 
 **Gut zu wissen**
@@ -7215,7 +7372,7 @@ Sie möchten wählen, wann die beiden automatischen Rechnungen hinausgehen: das 
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) und die Gruppe **Zahlungen & Abrechnung**.
+1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) und die Gruppe **Zahlungen & Abrechnung**.
 2. Tippen Sie auf **Rechnungsplan**.
 3. Schalten Sie unter **Abo, im Voraus** **Automatisch erstellen** ein oder aus und wählen Sie **Tage vor Monatsbeginn**. Die Zeile darunter nennt das sich ergebende Datum.
 4. Schalten Sie unter **Der gerade beendete Monat** **Automatisch erstellen** ein oder aus. Schalten Sie **Auch wenn nichts zu zahlen ist** ein, um ein Dokument mit dem Betrag null zu senden.
@@ -7267,7 +7424,7 @@ Der Preis einer Einheit, brutto: Das Mitglied zahlt genau diesen Betrag, und die
 <!-- anchor: user.money.services.supply -->
 #### Leistungsort einer Leistung
 
-Wo die Umsatzsteuer auf diese Leistung geschuldet wird. **Mit den Räumlichkeiten verbunden**, die Voreinstellung eines Betriebs, der Plätze bucht, behält Ihre Umsatzsteuer für jeden Kunden: Ein Arbeitsplatz, ein Büro, ein Raum und alles, was vor Ort genutzt wird, werden dort besteuert, wo das Gebäude liegt. Wählen Sie **Allgemeine Dienstleistung (nicht mit den Räumlichkeiten verbunden)** nur für das, was nicht an das Gebäude gebunden ist, etwa Postbearbeitung oder ein virtuelles Büro: Für ein Unternehmen in einem anderen EU-Land fällt diese Position dann unter die Steuerschuldnerschaft des Empfängers, für ein Unternehmen außerhalb der EU ist sie nicht steuerbar; ein Verbraucher zahlt weiterhin Ihre Umsatzsteuer. Jede erfasste Leistung behält die Wahl, die bei ihrer Erfassung galt. Ein Betrieb, der keine Plätze bucht, beginnt eine neue Leistung dagegen als allgemeine Dienstleistung, eine Voreinstellung, die Sie bestätigen: Jede Wahl in der Liste sagt, wie sie besteuert wird. Eine bestehende Leistung behält ihre Klasse, wenn Sie die Platzbuchung ein- oder ausschalten. Das Feld erscheint, wenn Sie Umsatzsteuer berechnen und die Funktion **Leistungsort je Leistung** eingeschaltet ist oder Ihr Betrieb keine Plätze bucht.
+Wo die Umsatzsteuer auf diese Leistung geschuldet wird. **Mit den Räumlichkeiten verbunden**, die Voreinstellung eines Betriebs, der Plätze bucht, behält Ihre Umsatzsteuer für jeden Kunden: Ein Arbeitsplatz, ein Büro, ein Raum und alles, was vor Ort genutzt wird, werden dort besteuert, wo das Gebäude liegt. Wählen Sie **Allgemeine Dienstleistung (nicht mit den Räumlichkeiten verbunden)** nur für das, was nicht an das Gebäude gebunden ist, etwa Postbearbeitung oder ein virtuelles Büro: Für ein Unternehmen in einem anderen EU-Land fällt diese Position dann unter die Steuerschuldnerschaft des Empfängers, für ein Unternehmen außerhalb der EU ist sie nicht steuerbar; ein Verbraucher zahlt weiterhin Ihre Umsatzsteuer. Jede erfasste Leistung behält die Wahl, die bei ihrer Erfassung galt. Ein Betrieb, der keine Plätze bucht, beginnt eine neue Leistung dagegen als allgemeine Dienstleistung, eine Voreinstellung, die Sie bestätigen: Jede Wahl in der Liste sagt, wie sie besteuert wird. Eine bestehende Leistung behält ihre Klasse, wenn Sie die Platzbuchung ein- oder ausschalten. Das Feld erscheint, wenn Sie Umsatzsteuer berechnen und die Funktion **Leistungsort je Leistung** eingeschaltet ist oder Ihr Betrieb keine Plätze bucht. Es steht hinter **Mehr**, dessen Zeile die aktuelle Wahl nennt.
 
 <!-- anchor: user.money.services.active -->
 #### Aktiv
@@ -7277,7 +7434,7 @@ Beim Bearbeiten einer Leistung entscheidet der Schalter **Aktiv**, ob sie noch v
 <!-- anchor: user.money.services.session -->
 #### Als Sitzung angeboten
 
-Mit eingeschalteter Funktion **Kurse und Termine** sagt **Angeboten als**, ob die Leistung **Ein Kurs**, **Ein Termin** oder **Eine Kursreihe** ist, oder **Keine Sitzung**. Die Art des Unternehmens bestimmt, was zuerst steht: ein **Studio** nennt zuerst **Ein Kurs**, eine **Praxis** oder ein **Salon** **Ein Termin**. Eine Sitzung hat eine Dauer, und die **Übliche Teilnehmerzahl** liegt zwischen 1 und 1000. **Stufe**, **Raumart** und **Online gegeben** sind freiwillig. Eine Angebotsform, die diese Version nicht kennt, erscheint als **Anders angeboten** und bleibt, wie sie ist.
+Mit eingeschalteter Funktion **Kurse und Termine** sagt **Angeboten als**, ob die Leistung **Ein Kurs**, **Ein Termin** oder **Eine Kursreihe** ist, oder **Keine Sitzung**. Die Art des Unternehmens bestimmt, was zuerst steht: ein **Studio** nennt zuerst **Ein Kurs**, eine **Praxis** oder ein **Salon** **Ein Termin**. Eine Sitzung hat eine Dauer, und die **Übliche Teilnehmerzahl** liegt zwischen 1 und 1000. **Stufe**, **Raumart** und **Online gegeben** sind freiwillig. Eine Angebotsform, die diese Version nicht kennt, erscheint als **Anders angeboten** und bleibt, wie sie ist. Eine neue Leistung beginnt mit dieser Form; wählen Sie in der Liste eine andere. **Stufe** und **Raumart** wählen Sie aus den verwendeten, mit **Neue Stufe** und **Neue Raumart** am Ende der Liste; **Jeder Raum** verlangt keine Raumart. Hat kein benutzter Raum die Raumart, sagt es die Leistung in der Liste und im Formular, mit **Raumart wählen**: Ein Termin kann dann nicht gebucht werden, ein Kurs lässt sich weiterhin ohne Raum planen.
 
 Ein Kurs des Stundenplans kostet, was seine Leistung kostet, inklusive MwSt.: Eine Karte, eine Mitgliedschaft oder eine Probestunde bezahlt den Platz. Ein neuer Preis gilt für die kommenden Kurse, die niemand gebucht hat; ein gebuchter Kurs behält den Preis, zu dem er gebucht wurde. Ein Kurs zu 0 ist kostenlos, und eine Sitzung einer Kursreihe hat keinen eigenen Preis. Wer bucht, liest diesen Preis neben dem Kurs, mit seinem MwSt.-Satz, oder dass die eigene Karte ihn abdeckt. Die noch unbezahlten Plätze stehen unter **Was auf Sie wartet** für alle, die die Abrechnung verwalten.
 
@@ -7395,7 +7552,7 @@ Sie bezahlen etwas, das wiederkehrt, etwa Internet oder Strom. Sie beschreiben e
 - Ein neuer Plan ist **Wartet auf Validierung**, bis die Prüfenden ihn bestätigen, danach **Aktiv**. Er kann auch als **Abgelehnt** oder **Beendet** enden.
 - Jeder Fälligkeitstermin wird Ihnen dann vorgelegt, bevor er zählt: Bestätigen Sie ihn zum validierten Betrag oder zu einem anderen Betrag mit einer Erklärung, der erneut validiert wird.
 - Tippen Sie auf **Diesen Plan beenden**, um einen zu stoppen. Beendete stehen unter **Beendet und abgelehnt**.
-- Eine Rechnung, die das Unternehmen per Lastschrift bezahlt hat, bietet nach ihrer Freigabe in ihrem Detail **Das kommt jeden Monat wieder** an: Dieses Formular öffnet sich mit **Das Unternehmen zahlt den Lieferanten** gewählt und mit Lieferant, Betrag und Tag vorgeschlagen, monatlich ab einem Monat nach der Lastschrift. Das Angebot erscheint nicht mehr, sobald dieser Lieferant einen Vertrag über diesen Betrag hat.
+- Wenn Sie Lieferantenrechnungen erfassen dürfen, fragt das Formular **Wer zahlt**. **Ich lege es aus und bekomme es erstattet** ist der hier beschriebene Plan. **Das Unternehmen zahlt den Lieferanten** legt stattdessen einen Vertrag des Unternehmens an, den niemand validiert und dessen Rechnungen genehmigt werden: siehe [Wiederkehrende Kosten](#wiederkehrende-kosten).
 - Die Funktion muss unter [Funktionen](#ein-funktionsschalter) eingeschaltet sein.
 
 **Siehe auch:** [Validierungsregeln](#validierungsregeln-bereich-für-bereich)
@@ -7463,10 +7620,9 @@ Sie möchten wissen, bevor Sie sich darauf verlassen, welche Rechnungen DesKilo 
 
 | Situation | In der App | Außerhalb der App |
 |---|---|---|
-| Ein Space in der Europäischen Union, im Vereinigten Königreich, in der Schweiz oder in Kanada, umsatzsteuerpflichtig oder außerhalb des Anwendungsbereichs der Umsatzsteuer | Rechnungen ausgestellt, nummeriert, versendet und verfolgt | — |
+| Ein Space in der Europäischen Union, im Vereinigten Königreich, in der Schweiz oder in Kanada, ob er Umsatzsteuer berechnet oder nicht | Rechnungen ausgestellt, nummeriert, versendet und verfolgt | — |
 | Ein Platz, ein Büro oder ein Raum, für jeden Kunden, auch im Ausland | Mit Ihrer Umsatzsteuer ausgestellt: Ort der Leistung ist das Gebäude | — |
 | Ein Space in einem anderen Land | Buchungen, Abrechnungen und Zahlungen | Die Rechnungen, mit Ihrer Steuerberatung |
-| Das steuerbefreite Regime | — | Die Rechnungen, mit Ihrer Steuerberatung |
 | Reverse-Charge, Ausfuhr, befreiter Käufer | Beim Mitglied erfasst | Die Rechnungen, mit Ihrer Steuerberatung |
 | E-Rechnung | Die Datei nach EN 16931, an die von Ihnen eingerichtete Plattform übermittelt | Die Wahl der Plattform und was das nationale Verfahren von Ihnen verlangt |
 | Buchhaltung | Exporte, aus Rechnungen und Zahlungen neu aufgebaut | Das Hauptbuch, der Abschluss und die Bücher |
@@ -7490,7 +7646,7 @@ Sie möchten, dass Ihre Rechnungen Sie richtig benennen: wer Sie sind, wie Sie e
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) und tippen Sie auf **Rechtliche Identität & E-Rechnung**, oder gehen Sie direkt zu [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=payments) und tippen Sie auf **Rechtliche Identität & E-Rechnung**, oder gehen Sie direkt zu [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity).
 2. Arbeiten Sie von oben nach unten: zuerst das Steuerregime, dann die Kennungen, die Adresse und die **Rechnungsangaben**.
 3. Tippen Sie auf **Speichern**: Die Schaltfläche bleibt unter der Seite sichtbar und wird angeboten, sobald sich etwas geändert hat. In einem breiten Fenster steht der Name jedes Abschnitts neben seinen Feldern.
 
@@ -7881,7 +8037,7 @@ Ihre Umsatzsteuer-Identifikationsnummer erscheint auf Ihren Rechnungen und E-Rec
 
 **Gut zu wissen**
 
-- Das Feld erscheint bei den Regimen „steuerfrei“ und „steuerpflichtig“. Außerhalb der Umsatzsteuer wird es durch die Registernummer ersetzt.
+- Das Feld steht neben der Registernummer, gleich was Sie zur Umsatzsteuer antworten. Außerhalb der Umsatzsteuer weist die Registernummer Sie aus.
 - Ihre Mitglieder haben in ihren Einstellungen eine eigene Umsatzsteuer-ID für ihre Dokumente.
 
 **Siehe auch:** [Registernummer](#registernummer)
@@ -7898,13 +8054,14 @@ Wenn keine Umsatzsteuer berechnet wird, verlangt das Gesetz meist, dass der Grun
 **Schritte**
 
 1. Öffnen Sie [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity).
-2. Geben Sie die Rechtsgrundlage bei **Grund der Steuerbefreiung** ein, zum Beispiel „Kein Ausweis von Umsatzsteuer, da Kleinunternehmer gemäß § 19 UStG“.
-3. Tippen Sie auf **Speichern**.
+2. Lesen Sie unter **Berechnen Sie Umsatzsteuer?** den Satz, den Ihre Rechnungen drucken. Die App nimmt ihn aus Ihrer Antwort und Ihrem Land.
+3. Für einen anderen Grund tippen Sie auf **Anderen Text verwenden** und geben ihn bei **Grund der Steuerbefreiung** ein.
+4. Tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
 
-- Die App kann nicht wissen, welche Grundlage für Sie gilt. Lassen Sie sich den genauen Wortlaut von Ihrer Buchhaltung geben.
-- Der Wortlaut wird auf der Rechnung gedruckt. Zurzeit stellt die App unter dem Regime „steuerfrei“ keine Rechnungen selbst aus: Sie werden außerhalb der App mit Ihrer Buchhaltung ausgestellt.
+- Die App schlägt den üblichen Satz vor. Ihre Steuerberatung bestätigt, dass er für Sie gilt.
+- Der Satz steht auf jeder Rechnung ohne Umsatzsteuer, auch auf denen eines kleinen Unternehmens. Die App stellt diese Rechnungen selbst aus.
 
 **Siehe auch:** [Steuerregime](#steuerregime)
 
@@ -7919,13 +8076,13 @@ Wenn Sie außerhalb der Umsatzsteuer stehen, identifiziert Sie Ihre Registernumm
 
 **Schritte**
 
-1. Stellen Sie das **Steuerregime** auf **Nicht der Umsatzsteuer unterliegend**.
+1. Wählen Sie unter **Berechnen Sie Umsatzsteuer?** **Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)**.
 2. Geben Sie die Nummer bei der **Registernummer** ein.
 3. Tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
 
-- Bei den anderen Regimen wird dieses Feld durch die Umsatzsteuer-ID ersetzt.
+- Das Feld steht neben der Umsatzsteuer-ID, gleich was Sie zur Umsatzsteuer antworten.
 - Ein Verein nutzt meist seine Eintragung (zum Beispiel RNA oder SIRET, falls vergeben).
 
 **Siehe auch:** [Handelsregister](#handelsregister)
@@ -8677,14 +8834,14 @@ Eine Zahlung steht schon auf dem Konto des Kunden, zum Beispiel aus dem Kontoaus
 
 Der Betrieb schuldet einem Kunden Geld aus einer Gutschrift, und Sie erfassen, dass es ausgezahlt wurde.
 
-<p><img src="images/user-invoicing-refunds--refund.en.b37e2c0fb.jpg" width="280"></p>
+<p><img src="images/user-invoicing-refunds--refund.en.b254ff59b.jpg" width="280"></p>
 
 *Der Betrieb schuldet diese Erstattung*
 
 <details>
 <summary>Vollständiger Screenshot (Englisch)</summary>
 
-<p><img src="images/user-invoicing-refunds.en.b37e2c0fb.jpg" width="280"></p>
+<p><img src="images/user-invoicing-refunds.en.b254ff59b.jpg" width="280"></p>
 
 </details>
 
@@ -9320,7 +9477,7 @@ Sie betreiben eine Installation, und eine neue Version der App kommt. Der Server
 
 1. Aktualisieren Sie zuerst den Server: Wenden Sie seine neuen Migrationen an, danach seine Funktionen. Für die Mitglieder ändert sich nichts: Eine bereits installierte App arbeitet weiter, denn der Server fügt nur hinzu.
 2. Veröffentlichen Sie die App. Vor jedem Upload liest der Release-Zug die Installation, an die er ausliefert, und hält an, mit den fehlenden Migrationen, wenn die Installation zurückliegt, die neue App ablehnt oder nicht gelesen werden kann. Ist die App erschienen, zeigt sie für die Serverversion *Aktuell*, und eine ältere App zeigt *Der Server ist neuer als diese App — aktualisieren Sie die App, sobald Sie können*.
-3. Erfassen Sie den Tag, an dem die neue App auf jedem Kanal verfügbar ist: [Profile](https://fdittgen-png.github.io/deskilo/#/profiles) → **Alle Arbeitsbereiche (Plattformbetreiber)** → **Verfügbarkeit der Apps** → **Nachweis hinzufügen**, ein Nachweis je Kanal, mit seinem Beleg. Gezählt werden die Kanäle, die unter **Plattform-Einstellungen (Standardwerte)** → **App-Versionen** zugesagt sind.
+3. Erfassen Sie den Tag, an dem die neue App auf jedem Kanal verfügbar ist: [Profile](https://fdittgen-png.github.io/deskilo/#/profiles) → **Alle Arbeitsbereiche (Plattformbetreiber)** → **Verfügbarkeit der Apps** → **Nachweis hinzufügen**, ein Nachweis je Kanal, mit seinem Beleg. Gezählt werden die Kanäle, die unter **Plattform-Einstellungen (Standardwerte)** → **Technisches** zugesagt sind.
 4. Lesen Sie das früheste Anheben in **Verfügbarkeit der Apps** ab: der Tag, an dem die App auf dem letzten zugesagten Kanal verfügbar wurde, plus die **Unterstützungsfrist für ältere Apps**. Solange ein zugesagter Kanal keinen Nachweis hat, zeigt die Nummer *Noch nicht fällig* mit den fehlenden Kanälen.
 5. Ab diesem Tag heben Sie die älteste App an, die die Installation annimmt, in einer eigenen Migration, die zuerst `public.app_floor_raise_check(<Nummer>)` aufruft. Vor diesem Tag, oder solange ein zugesagter Kanal keinen Nachweis hat, wird die Migration abgelehnt (DKY01) und nichts von ihr angewendet. Eine App unter der neuen Untergrenze zeigt **Diese App braucht ein Update** mit dem Weg zum Update auf ihrer Plattform; nichts, was das Mitglied eingegeben hat, geht verloren.
 
@@ -9354,7 +9511,7 @@ Sie betreiben die Installation und erfassen, seit wann jede App auf jedem Kanal 
 - Nur der Plattformbetreiber liest und erfasst die Nachweise.
 - Das früheste Anheben ist der Tag, an dem eine App dieser oder einer neueren Nummer auf dem letzten zugesagten Kanal verfügbar wurde, plus die Unterstützungsfrist.
 - Ein Nachweis wird nie geändert oder gelöscht. Von den Nachweisen einer Nummer und eines Kanals zählt der späteste Tag, eine Berichtigung zieht das Anheben also nie vor.
-- Die zugesagten Kanäle sind die Einstellungen **App-Versionen** unter **Plattform-Einstellungen (Standardwerte)**. Ist keiner zugesagt, wird kein Tag berechnet und eine Migration, die die Untergrenze anhebt, immer abgelehnt.
+- Die zugesagten Kanäle sind die Einstellungen **Technisches** unter **Plattform-Einstellungen (Standardwerte)**. Ist keiner zugesagt, wird kein Tag berechnet und eine Migration, die die Untergrenze anhebt, immer abgelehnt.
 
 **Siehe auch:** [Eine neue Version veröffentlichen: zuerst der Server](#eine-neue-version-veröffentlichen-zuerst-der-server)
 

@@ -12,7 +12,7 @@
   "@settingUnitMonths": {
     "description": "#2487 settings: Unit."
   },
-  "settingLabelReadinessRecentExportDays": "Recent export window",
+  "settingLabelReadinessRecentExportDays": "An export of the data counts as recent for",
   "@settingLabelReadinessRecentExportDays": {
     "description": "#2487 settings: Setting label."
   },
@@ -60,7 +60,7 @@
   "@settingHintMcpNoticeReadRetentionDays": {
     "description": "#2487 retention settings"
   },
-  "settingLabelVatViesEvidenceDays": "VAT-number check freshness",
+  "settingLabelVatViesEvidenceDays": "A checked VAT number counts for",
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
@@ -72,7 +72,7 @@
   "@settingGroupVat": {
     "description": "#2487 retention settings"
   },
-  "settingLabelRetentionUsYears": "Record retention, US state (years)",
+  "settingLabelRetentionUsYears": "The US state asks to keep records for",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
@@ -84,19 +84,19 @@
   "@settingUnitYears": {
     "description": "#2571 retention settings"
   },
-  "settingLabelPurchaseSingleApproval": "Amount below which one person may decide their own bills and reimbursements (currency units)",
+  "settingLabelPurchaseSingleApproval": "One person may approve a bill below",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
-  "settingHintPurchaseSingleApproval": "Below this amount a person who holds the right may decide what is their own: approve a supplier bill they drafted or sent, release it when it is held, apply a credit note they captured, and pay, offset or reverse the payment of their own reimbursement. Apart from the approval of a bill, only amounts in the business's own currency are measured. 0 keeps the rule that another person decides. Rejecting one's own always takes another person. Whoever is the only one who can decide is not held up by this rule; each such decision is recorded.",
+  "settingHintPurchaseSingleApproval": "Below this amount whoever has the right may decide what is their own: approve a supplier bill they drafted or sent, release it when it is held, apply a credit note they captured, and pay, offset or reverse the payment of their own reimbursement. An amount in another currency counts at the exchange rate another person recorded for it; otherwise another person decides. 0 keeps the rule that another person decides. Rejecting one's own always takes another person. Whoever is the only one who can decide is not held up by this rule; each such decision is recorded.",
   "@settingHintPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
-  "settingLabelPurchasePaymentChecker": "Payments a second person records from (currency units)",
+  "settingLabelPurchasePaymentChecker": "A second person records payments from",
   "@settingLabelPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingHintPurchasePaymentChecker": "A payment of at least this amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off.",
+  "settingHintPurchasePaymentChecker": "A payment of at least this amount cannot be recorded by the person who approved the bill it pays. An amount in another currency counts at the exchange rate another person recorded for it; otherwise another person records the payment. 0 switches the rule off.",
   "@settingHintPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },

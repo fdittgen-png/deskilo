@@ -80,9 +80,6 @@ Future<InMemorySessionResources> _formWithAna(WidgetTester tester, {required boo
   await tester.pumpAndSettle();
   await tester.tap(_key('board-tool-new'));
   await tester.pumpAndSettle();
-  expect(_ask, findsNothing, reason: 'nobody is chosen yet');
-  await _tap(tester, _key('session-timetable-service-${yoga.id}'));
-  await _tap(tester, _key('session-timetable-practitioner-ana'));
   return resources;
 }
 

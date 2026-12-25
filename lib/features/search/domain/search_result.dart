@@ -76,15 +76,3 @@ abstract interface class SearchTaskSource implements SearchSource {
   /// Opens the task of [found], once the search window has closed.
   void open(SearchResult found);
 }
-
-/// Whether every word of [query] is in one of [texts], whatever the case.
-bool searchMatches(String query, Iterable<String?> texts) {
-  final words = query.toLowerCase().split(RegExp(r'\s+'))
-    ..removeWhere((w) => w.isEmpty);
-  if (words.isEmpty) return false;
-  final hay = [
-    for (final t in texts)
-      if (t != null) t.toLowerCase(),
-  ].join(' ');
-  return words.every(hay.contains);
-}

@@ -251,15 +251,6 @@
   "@bankBasisAmount": {
     "description": "#2380 Why suggested: same amount, same payer, recent."
   },
-  "bankConfirmReferences": "{count, plural, one{Confirm 1 match by reference} other{Confirm {count} matches by reference}}",
-  "@bankConfirmReferences": {
-    "description": "#2380 Lines sheet: confirm every match by structured reference.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "bankConfirmedReferences": "{count, plural, one{1 payment matched.} other{{count} payments matched.}}",
   "@bankConfirmedReferences": {
     "description": "#2380 Snack: how many reference matches were confirmed.",
@@ -411,7 +402,7 @@
   "@settingHintBankImportMaxLines": {
     "description": "#2380 Settings hint: the most movements per import."
   },
-  "settingLabelBankMatchWindowDays": "Invoice window for a payment without reference",
+  "settingLabelBankMatchWindowDays": "A payment without a reference may match invoices of the last",
   "@settingLabelBankMatchWindowDays": {
     "description": "#2380 Settings: the window of a suggestion by amount."
   },

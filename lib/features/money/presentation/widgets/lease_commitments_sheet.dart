@@ -54,7 +54,7 @@ Future<void> showBusinessContractCommitmentsSheet(
   size: TaskSize.standard,
   builder: (context) => LeaseCommitmentsView(
     workspaceId: contract.workspaceId,
-    leaseId: contract.id,
+    leaseId: contract.contractId ?? contract.id, // every price of a contract is listed under the contract
     currencyCode: currencyCode,
     canMatch: canMatch,
     lessorSupplierId: contract.supplierId,
@@ -68,7 +68,8 @@ String _stateLabel(AppLocalizations l10n, CommitmentState s) => switch (s) {
   CommitmentState.matched => l10n.leaseCommitmentMatched,
 };
 
-@visibleForTesting
+/// The periods a contract expects, newest first, each with the bills matched to it: a sheet for a lease, a part of the
+/// page for a recurring cost.
 class LeaseCommitmentsView extends ConsumerWidget {
   const LeaseCommitmentsView({
     required this.workspaceId,
@@ -77,6 +78,7 @@ class LeaseCommitmentsView extends ConsumerWidget {
     required this.canMatch,
     this.lessorSupplierId,
     this.intro,
+    this.inPage = false,
     super.key,
   });
 
@@ -90,6 +92,9 @@ class LeaseCommitmentsView extends ConsumerWidget {
 
   /// #5203 -- what the sheet says first, for a contract that is not a lease; null: the lease's sentence.
   final String? intro;
+
+  /// Whether the periods stand inside a record's page, under its own heading, instead of a sheet of their own.
+  final bool inPage;
 
   ({String workspaceId, String leaseId}) get _key =>
       (workspaceId: workspaceId, leaseId: leaseId);
@@ -224,9 +229,7 @@ class LeaseCommitmentsView extends ConsumerWidget {
     final l10n = context.l10n;
     final money = appFormatOf(context).moneyIn(currencyCode);
     final page = ref.watch(leaseCommitmentsProvider(_key));
-    return SheetShell(
-      title: l10n.leaseCommitments,
-      children: [
+    final children = [
         Text(
           intro ?? l10n.leaseCommitmentsIntro,
           style: Theme.of(context).textTheme.bodySmall,
@@ -257,8 +260,10 @@ class LeaseCommitmentsView extends ConsumerWidget {
                   ],
                 ),
         ),
-      ],
-    );
+    ];
+    return inPage
+        ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children)
+        : SheetShell(title: l10n.leaseCommitments, children: children);
   }
 }
 

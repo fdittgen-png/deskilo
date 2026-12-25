@@ -1,0 +1,10 @@
+{
+  "biBasisSessionTime": "hora de la clase",
+  "@biBasisSessionTime": {
+    "description": "What places a class in a period of the analysis: the time the class itself starts, on an export"
+  },
+  "biEditorBasisSessionTime": "por hora de la clase",
+  "@biEditorBasisSessionTime": {
+    "description": "The same in the report editor, after the name of a figure"
+  }
+}

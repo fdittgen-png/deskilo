@@ -10,6 +10,7 @@ import '../../../core/state/kept_unless_refused.dart';
 import '../../../core/state/reads.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/time/clock.dart';
+import '../../money/domain/service_item.dart' show onlineServiceIds;
 import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../money/providers/supplier_providers.dart' show shownWithSuppliers;
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
@@ -34,6 +35,7 @@ import 'session_resource_providers.dart';
 
 export '../data/in_memory_class_directory.dart' show InMemoryClassDirectory; // #4993
 export '../data/in_memory_client_booking.dart' show InMemoryClientBooking; // the desk books a client into a class
+export '../data/in_memory_first_class.dart' show FirstClassCaller, InMemoryFirstClass;
 export '../data/in_memory_my_sessions.dart' show InMemoryMySessions; // #3634
 export '../data/in_memory_place_payments.dart' show InMemoryPlacePayments; // what paid the places of the Demo's rosters
 export '../data/in_memory_practitioner_engagements.dart' show InMemoryPractitionerEngagements; // #4352
@@ -116,6 +118,11 @@ final sessionRoomsProvider = FutureProvider.family<List<SessionRoom>, String>(
   (ref, workspaceId) => ref.watch(sessionResourceRepositoryProvider).rooms(workspaceId),
 );
 
+/// The kinds of rooms of [workspaceId] by name, read again whenever a form that offers them opens.
+final sessionRoomKindsProvider = FutureProvider.autoDispose.family<List<String>, String>(
+  (ref, workspaceId) => ref.watch(sessionResourceRepositoryProvider).roomKinds(workspaceId),
+);
+
 /// #4719 -- the bookings that meet the planned classes of a room, read again whenever the rooms are (a save reads both).
 final sessionRoomClashesProvider =
     FutureProvider.autoDispose.family<List<RoomPlaceClash>, ({String workspaceId, String roomId})>((ref, key) {
@@ -196,6 +203,7 @@ final timetableProvider = Provider.autoDispose
           (final entries?, final services?, final rooms?, final teachers?) => Timetable(
             entries: entries,
             services: {for (final service in services) service.id: service.name},
+            onlineServices: onlineServiceIds(services),
             practitioners: teachers,
             rooms: rooms,
           ),

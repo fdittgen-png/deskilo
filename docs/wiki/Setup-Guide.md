@@ -75,10 +75,11 @@ You want the app to match your business before you set anything up. The first st
 | **Freelancer** | One person selling and invoicing their own services: customers, quotes and invoices, no premises. |
 | **Shop** | Goods bought, kept in stock and sold: an épicerie, a bakery, a butcher, a florist or a corner shop. |
 | **Service business** | Any other business that sells its services. |
+| **Association** | A club, an association or a cooperative with members who pay a fee and a board that decides. |
 
 **Steps**
 
-1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), or take the first step of the setup guide.
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), or take the first step of the setup guide.
 2. Tap **What kind of business is it?** and choose a kind. If the business is several things, tick further kinds under **It is also… (optional)**.
 3. Read the two lists, **Comes on** and **Goes off**. Every line is ticked: untick what you do not want. What a line needs, or what falls with it, is named under it. A **Shop** also chooses its type here. Then tap **Use this**.
 
@@ -92,6 +93,7 @@ You want the app to match your business before you set anything up. The first st
 - A **Studio**, a **Practice** and a **Salon** also propose **Classes and appointments**, **Session passes**, **Appointments** and **Session notices**; a studio **Classes on request** and **Room reservations** too. A studio offers its services as classes first, a practice or a salon as appointments ([Offered as a session](User-Guide#offered-as-a-session)).
 - With **Classes and appointments** on, members book the classes of the timetable ([Classes](User-Guide#classes)), whole courses, each with its title, its number of sessions and its price ([A course on the timetable](User-Guide#a-course-on-the-timetable)), and, with **Appointments** on, a free time ([Appointments](User-Guide#book-an-appointment)); you can also book for a client ([Book for a client](User-Guide#book-for-a-client)). With **Session passes** on, you sell passes, trials and single sessions with their invoice ([Passes and memberships](User-Guide#passes-and-memberships)).
 - A **Freelancer** and a **Service business** also propose **Customer quotes** and **Service fulfilment**. A **Shop** proposes its stock, its orders and its till. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till.
+- An **Association** also proposes messages, the **Members directory**, the **Member page**, the **Document library** and the **Events tab**, and no payment provider, public page or quotes.
 
 **See also:** [What kind of business is it? (User Guide)](User-Guide#what-kind-of-business-is-it) · [Switch features on and off](User-Guide#switch-whole-processes-on-or-off)
 
@@ -139,7 +141,7 @@ You want to see a whole setup for a business without places, from the kind to th
 1. **What kind of business is it?** Choose **Practice**. The proposal switches places off and keeps invoicing, online payment, messages and the public page on. Tap **Use this**.
 2. **Name, country and time zone.** Name it *Lindner Beratung*, country Germany, currency EUR, time zone Europe/Berlin (see [Country, currency, time zone and language](#country-currency-time-zone-and-language)).
 3. **Opening hours** and **What members may do.** The practice's clients are its members: set the days it is open and what a client may see of their own account. There is no **Places on the plan** step.
-4. **Services.** List what the practice sells, each with a name, a price and the VAT rate (see [A service](User-Guide#a-service)). There is no **Prices and plans** step: a service has its own price.
+4. **Services.** List what the practice sells, each with a name, a price and, if you charge VAT, the VAT rate (see [A service](User-Guide#a-service)). There is no **Prices and plans** step: a service has its own price.
 5. **Legal identity.** Choose the VAT regime **VAT-registered (charges VAT)**, enter the registration number and the address, Kastanienallee 12, 10435 Berlin (see [Your legal identity, and what to ask your accountant](#your-legal-identity-and-what-to-ask-your-accountant)).
 6. **VAT** and **Invoice numbering.** The practice charges German VAT of 19 % and keeps the invoice numbers the app proposes (see [VAT in outline](#vat-in-outline)).
 7. **The first invoice.** Open [Invoicing](https://fdittgen-png.github.io/deskilo/#/invoices), tap **New**, pick the client and the month, then tap **Issue invoice** (see [Issue an invoice](User-Guide#issue-an-invoice)).
@@ -241,7 +243,7 @@ Each of these can be set aside with **Later** and brought back; the list says wh
 
 You want to try things without consequences, then run the real space. A space can be a test, a real one, or a linked pair with the same name.
 
-<p><img src="images/setup-before-environment.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-before-environment.en.b03cfc0ae.jpg" width="280"></p>
 
 | Option | Choose it when | What happens |
 |---|---|---|
@@ -262,9 +264,9 @@ You want to try things without consequences, then run the real space. A space ca
 
 **Audience:** Owner
 
-You want a head start without being locked into someone else's choices. When you create a space, **Start from** offers **Empty space** or a ready-made template, and is preselected on *A tiny space*; choose *Empty space* if you want a blank canvas.
+You want a head start without being locked into someone else's choices. Where places are booked, the screen **Your plan** shows every plan as a picture. **Empty plan** comes first and is the one chosen: keep it to draw your own rooms, or tap a ready-made plan such as *A tiny space*. A business without places is not asked for a plan.
 
-<p><img src="images/setup-before-template.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-before-template.en.b03cfc0ae.jpg" width="280"></p>
 
 *The two built-in templates*
 
@@ -372,7 +374,7 @@ In this chapter:
 
 You want the space to know where it lives. These four choices drive more than they seem to.
 
-<p><img src="images/setup-place-country.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-place-country.en.b254ff59b.jpg" width="280"></p>
 
 *What each choice drives*
 
@@ -385,7 +387,7 @@ You want the space to know where it lives. These four choices drive more than th
 
 **Steps**
 
-1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) and go to **General details**.
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) and go to **General details**.
 2. Pick the **Country**; the **Currency** and **Time zone** follow, and you can correct them. For Atelier du Marché: France, EUR, Europe/Paris.
 3. Pick the **Workspace language**, then tap **Save**.
 
@@ -493,7 +495,7 @@ You want proof that the space is ready, before you invite anyone. Two cards say 
 
 **Steps**
 
-1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings): the card **Setting up this space** lists each area with its state, and the next step.
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business): the card **Setting up this space** lists each area with its state, and the next step.
 2. Open [Reserve](https://fdittgen-png.github.io/deskilo/#/reserve). Owners and administrators with the configuration permission see the card **Get started in** your space. If something is missing it says **Before anyone can book here**, with **Finish setting up**.
 3. Book one seat yourself as a test, then cancel it.
 
@@ -695,7 +697,7 @@ At the time of writing most features read **Unreviewed**, eighteen read **Beta**
 
 **Audience:** Owner · Co-owner
 
-To choose what the workspace does, answer the questions grouped around bookings, money and daily operation. The review and apply controls stay visible while you scroll. Review the number of settings that would change and the concrete effects before applying; nothing is applied merely by answering. Detailed process levels and quick starts are under the advanced section. A level you deliberately choose is kept when you answer other questions; use the suggested-level action to return to recommendations. “Not sure yet” keeps the previous answer and prevents applying until you resolve it; it is saved with your answers. An answer you did not give yourself says where it came from under its question (assumed from what the business already does, answered before answers kept their origin, suggested by your kind of business, or read from the business’s own record) until you confirm or change it. Once you have saved the VAT regime on the legal identity page, it answers whether the business is registered for VAT. Answers a file brings (an imported workspace file's, for example) arrive to be confirmed, never as yours.
+To choose what your business does, answer the questions grouped around bookings, money and daily operation. You are asked only what fits your kind of business or what it already does; a business that has not said its kind sees every question. Where a yes cannot come yet, the line under the question says what it needs first. The review and apply controls stay visible while you scroll. Review the number of settings that would change and the concrete effects before applying; nothing is applied merely by answering. Detailed process levels and quick starts are under the advanced section. A level you deliberately choose is kept when you answer other questions; use the suggested-level action to return to recommendations. “Not sure yet” keeps the previous answer and prevents applying until you resolve it; it is saved with your answers. An answer you did not give yourself says where it came from under its question (assumed from what the business already does, answered before answers kept their origin, suggested by your kind of business, or read from the business’s own record) until you confirm or change it. Once you have saved the VAT regime on the legal identity page, it answers whether the business is registered for VAT. Answers a file brings (an imported workspace file's, for example) arrive to be confirmed, never as yours.
 
 You do not want to decide a hundred things. Here are three realistic starting points; each one lists exactly what is on. Pick the nearest, then adjust.
 
@@ -706,12 +708,48 @@ The first needs no template. The second is the ready-made template of the app. T
 
 **Audience:** Owner · Co-owner
 
-A level is a step inside one process; an addition is a capability you switch on or off on its own, once its process has reached the level it needs. There are six: **A tablet at the door** (bookings, from the simple level, or with **Classes and appointments** on, places or not), **Payment reminders**, **Carnets**, **Guest passes** and **Report design** (money, from invoices), and **Stock** (purchases, from expenses). They are under the advanced section, each below its process, with its own switch and a sentence on what it does.
+A level is a step inside one process; an addition is a capability you switch on or off on its own, once its process has reached the level it needs. There are seventeen, under the advanced section, each below its process, with its own switch and a sentence on what it does.
 
+*People and places*
+
+- **A tablet at the door**: members sign in with a badge, a QR code or their photo.
+- **Carnets**: you sell visits in advance and each visit uses one up.
+- **Guest passes**: members bring guests on a pass.
+- **Client records**: notes on a customer and the consents they gave, read only by those with the right to.
+- **Staff**: who is employed since when and on what terms, and who is away.
+
+*Classes*
+
+- **Classes and appointments**: customers book a class or a free time, and pay with a pass if you sell them.
+- **Teachers’ rooms and fees**: teachers reserve a room, and what a freelance teacher earns becomes one statement a month.
+
+*Sales*
+
+- **Quotes**: an offer becomes an invoice once the customer accepts it.
+- **Orders from customers**: what a customer ordered is delivered and invoiced at once or in several steps.
+- **Projects**: an ordered service is followed from its start to its end, with tasks and milestones.
+- **Sales at a till**: you sell at the counter, with receipts, cash and the closing of the day.
+- **Memberships on invoices**: the membership is invoiced ahead and the use beyond it at the end of the month.
+- **Payment reminders**: unpaid invoices are followed up by e-mail, on a schedule.
+
+*Purchases and stock*
+
+- **Stock**: goods with their lots, counts, labels and deliveries.
+
+*The business itself*
+
+- **Several addresses**: each address has its own details, and a document names the one it concerns.
+- **Lease and assets**: the lease of your premises with its payments, and a register of what you own.
+- **Report design**: your own layouts and texts for invoices and letters.
+
+**Good to know**
+
+- **What each needs.** The additions under *Sales*, **Carnets**, **Guest passes** and **Report design** need money at invoices; the two under *Classes* need money at statements. **Stock** needs purchases at expenses, **Lease and assets** needs the level **Full purchasing**. **A tablet at the door** needs bookings at the simple level, or **Classes and appointments** on. **Client records**, **Staff** and **Several addresses** need nothing first.
+- **What a quick start brings.** **Essential** brings no addition. **Standard** brings **Payment reminders**, **Carnets**, **Guest passes**, **Report design** and **Memberships on invoices**. **Complete** brings these and **A tablet at the door**, **Stock**, **Several addresses**, **Client records** and **Staff**. A business that books no places gets no places from a quick start, and no tablet, carnets or guest passes.
+- **It stays on.** An addition that is on stays on when you change a level or choose a quick start that does not name it.
 - **Custom.** When only some of an addition's features are on, it says so and stays as it is until you switch it: answering questions or changing a level never touches it.
-- **Suggested.** Issuing invoices suggests the four money additions; each stays off until you switch it on.
-- **It needs first.** An addition whose parent feature stays off is not applied; it names what it needs first.
-- **Earlier choices.** A space, a file or a template made before additions keeps everything it had: its levels are read as they were meant then, including the additions they carried, and a quick start switches those additions on with its levels.
+- **Suggested.** Issuing invoices suggests **Payment reminders**, **Carnets**, **Guest passes** and **Report design**, and **Memberships on invoices** where members owe you money; each stays off until you switch it on.
+- **It needs first.** An addition whose level or parent feature is missing is not applied; one line names what to choose first: the area and its level, as in “It needs first: Bookings, Shared places”, or up to three features and how many more there are. **Teachers’ rooms and fees** need **Classes and appointments**.
 - **The assistant.** A connected assistant can switch an addition too, by its name; as with the levels, you confirm the change in the app first.
 - **Files.** An imported workspace file states each addition's state; an addition this app does not know is kept as it is.
 
@@ -720,7 +758,7 @@ A level is a step inside one process; an addition is a capability you switch on 
 
 **Audience:** Owner
 
-You run a handful of desks or rooms that people book, and nothing else yet. Create the space with **Empty space** or the template "A tiny space" under **Start from**: two levels, four desks and eight seats, enough to book, scan and browse.
+You run a handful of desks or rooms that people book, and nothing else yet. Create the space and, under **Your plan**, keep **Empty plan** or choose "A tiny space": two levels, four desks and eight seats, enough to book, scan and browse.
 
 The template sets no features, so the space has exactly the 45 Core features of [Core and Platform](#core-and-platform-what-a-new-space-has). Nothing is switched on beyond that. For this profile, leave the rest alone:
 
@@ -868,7 +906,7 @@ You are about to change a feature and you want to see the effect before it exist
 
 A feature is held back when you chose it but something it needs is off. Its own switch stays on, which is why it is easy to miss: the screen says the feature is on, and the app does not offer it. The card says how many features are held back ("… on but wait for a switched-off prerequisite") and which prerequisite they wait for, and you fix it in [Features](https://fdittgen-png.github.io/deskilo/#/features) itself. [What needs you](User-Guide#what-needs-you) shows the same thing as one line per switched-off prerequisite.
 
-Other things a feature can wait for are not on this screen. A feature can be on and fully allowed while its details are missing: your legal identity, a site, a payment provider. Those appear in **Setting up this space**, at the top of the workspace settings: the legal identity, with **Invoices** on, as **The space's legal identity and address**, the rest under **Details your features need (identity, bank, platforms)**.
+Other things a feature can wait for are not on this screen. A feature can be on and fully allowed while its details are missing: your legal identity, a site, a payment provider. Those appear in **Setting up this space**, in the workspace settings, under **Business**: the legal identity, with **Invoices** on, as **The space's legal identity and address**, the rest under **Details your features need (identity, bank, platforms)**.
 
 **Good to know**
 
@@ -1229,11 +1267,11 @@ You want an invitation that sounds like your space, in the language of the perso
 
 <p><img src="images/setup-people-invite.en.b8fa17aa9.jpg" width="280"></p>
 
-<p><img src="images/setup-people-invitation-message--message.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-people-invitation-message--message.en.b254ff59b.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) and go to **Community & invitations**.
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community) and go to **Community & invitations**.
 2. Under **Message language** choose the language you write for. The row opens on your workspace language.
 3. Write the text. Tap a tag to insert it where the cursor is. The limit is 2000 characters.
 4. Repeat for each language your members use, then tap **Save**.
@@ -1307,7 +1345,7 @@ Every domain starts with **Inherits default**: one validation by any administrat
 | **Owner must always validate** | One of the yes answers must come from an owner. | |
 | **The owner may validate their own** | The owner's own request is not left waiting for someone else. An administrator never gets this. | **Chained validations** |
 | **One after another** | The second is asked once the first has said yes. | **Chained validations** |
-| **Only above this amount** | Below it, the act applies at once. Money domains only. | **Chained validations** |
+| **Only above this amount** | Below it, the act applies at once. The amount is in the space's own currency. Money domains only. | **Chained validations** |
 | **Admins delete without validation** / **Owners delete without validation** | Their own **Booking deletion** settles itself and stays marked as auto-validated. Off by default. | |
 
 <p><img src="images/setup-people-validation-sheet.en.b8fa17aa9.jpg" width="280"></p>
@@ -1377,7 +1415,7 @@ You want to be sure that every request you create a rule for can be answered. A 
 
 1. Open [Validation rules](https://fdittgen-png.github.io/deskilo/#/validation) and read each customised card: "All admins — any 2" means two people.
 2. Open [Members & plans](https://fdittgen-png.github.io/deskilo/#/members). Count the active owners and administrators. Paused and exited people do not count.
-3. Open **Setting up this space** in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings). The area **Roles and who validates requests** says "A policy asks for more validators than this space has" when it counts too few. The area then becomes required, whatever the kind of request, and [What needs you](User-Guide#what-needs-you) raises it.
+3. Open **Setting up this space** in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business). The area **Roles and who validates requests** says "A policy asks for more validators than this space has" when it counts too few. The area then becomes required, whatever the kind of request, and [What needs you](User-Guide#what-needs-you) raises it.
 4. Open [Events](https://fdittgen-png.github.io/deskilo/#/events). **To decide** shows what is waiting, and a row shows "1/2 validations".
 
 **Good to know**
@@ -1502,6 +1540,7 @@ Keep the model in mind. It reads from left to right, and each step feeds the nex
 
 **Good to know**
 
+- If people book no places with you, there is nothing to design: set one [Monthly fee](User-Guide#fee-bands), what a member pays each month.
 - The arithmetic is frozen on every issued document. Changing a price changes next month, never a month already invoiced.
 - Opening hours and closure days decide how many open days a month has, and so the size of the allowance. Set them first.
 - A member with no subscription is for visitors who buy carnets; they cannot be on pay-as-you-go.
@@ -1610,7 +1649,7 @@ The screen is [Legal identity & e-invoicing](https://fdittgen-png.github.io/desk
 - your answer to **Do you charge VAT?**: **Our activity is outside VAT (association, public body)**, **We are below the limit for small businesses** or **We charge VAT**. DesKilo issues invoices for all three;
 - your registration number, and your VAT number if you have one;
 - your postal address, as it appears on your registration;
-- the reason no VAT is charged, if you charge none.
+- the reason no VAT is charged, if you charge none: the app proposes the sentence, and you can give another.
 
 > **Careful** Choosing the regime is a tax decision, not a software setting. An association with no trading activity is normally outside VAT, and the screen warns you if you pick "exempt" for one. Confirm the choice before you issue the first invoice.
 
@@ -1718,6 +1757,29 @@ You want to know what VAT will ask of you before you switch it on.
 - On the VAT rate, a 0 % rate says whether it is **Zero-rated**, **Exempt** or **Outside the scope of VAT**; an exempt or out-of-scope rate names its **Exemption reason** from a list; each service picks one of the rates, and two rates never share a name.
 
 **See also:** [VAT regime](User-Guide#vat-regime) · [When VAT falls due](User-Guide#when-vat-falls-due)
+
+<!-- anchor: setup.money.till-second-person -->
+### A second person at the till
+
+**Audience:** Owner
+
+You decide when money leaves the till, or goes missing in it, only with a second pair of eyes.
+
+**Steps**
+
+1. Open the settings and look for **Second person**.
+2. Choose **Never**, **Always** or **Above the limit** for **Second person for a refund** and for **Second person for a cash difference**.
+3. For **Above the limit**, enter **Refund limit without a second person** and **Cash difference limit without a second person**, in cents.
+4. Give the PIN and the right to at least two people: who may record outgoing payments approves a refund, who may see the finances approves a difference.
+
+**Good to know**
+
+- Both are **Never** until you choose otherwise: the till then works as before.
+- An amount that is exactly the limit needs nobody.
+- A payment of an invoice taken back at the till counts like a refund.
+- Cash taken out by hand is not part of this: it has its own limit, **Largest paid-out without approval**.
+- If only one person holds the right, that person goes on alone, and each such case stands in the activity log and in the audit trail.
+- How it looks at the till: [Count difference](User-Guide#count-difference)
 
 <!-- anchor: setup.money.permanent -->
 ### What cannot be undone
@@ -2250,14 +2312,14 @@ You want to know which of your mistakes the app will point out, and where it wil
 |---|---|---|
 | A feature that needs another | A feature cannot work without the one it needs. Switching a feature on switches its parent on and names what came on. Switching a parent off holds its children back and keeps their own choice. | **Features**: the switch flow with its preview, **Requires…** and **Waiting on the feature above** |
 | A process held back | A feature that is on but waits for something that is off. | **Features**, **Processes** view: the state **Needs attention** and its filter chip |
-| The readiness list | One line per area of the space, with its state, who acts and where to set it. Areas: **Opening days, time zone and currency**, **Bookable places on the floor plan**, **Membership plans and tariffs**, **Invite the first members**, **How members pay**, **Roles and who validates requests**, **Export and recovery**, **What members may do**, **Details your features need (identity, bank, platforms)**, **A first booking** and, when relevant, **The space's legal identity and address** (only with **Invoices** on), **Server and database version** and **Assistant access (optional)** (the latter only with the MCP interface on). | **Setting up this space**, at the top of [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) |
+| The readiness list | One line per area of the space, with its state, who acts and where to set it. Areas: **Opening days, time zone and currency**, **Bookable places on the floor plan**, **Membership plans and tariffs**, **Invite the first members**, **How members pay**, **Roles and who validates requests**, **Export and recovery**, **What members may do**, **Details your features need (identity, bank, platforms)**, **A first booking** and, when relevant, **The space's legal identity and address** (only with **Invoices** on), **Server and database version** and **Assistant access (optional)** (the latter only with the MCP interface on). | **Setting up this space**, at the top of [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business) |
 | The line that stops a first booking | The areas the list marks **Needed for a first booking**: a time zone, a currency, an open weekday, one seat, members who hold **Book and use reservations** (a new space grants them nothing), and, when a validation rule of any kind asks for more validators than exist, those validators. The rest is optional and can be set aside with **Later**. | **Before anyone can book here**, on the Get started card of [Reserve](https://fdittgen-png.github.io/deskilo/#/reserve) |
 | The line that stops a first invoice | With **Invoices** on, the space's legal identity and address. No invoice can be issued without them, so the area cannot be set aside. | **Setting up this space**: the area **The space's legal identity and address**, marked **Needed before invoicing**; while it is the next step, the card's headline reads "Before invoicing: …" |
 | What your features still need locally | Bank details, an online payment provider, an e-invoicing account, a site. The legal identity is not listed here: with **Invoices** on it is an area of its own (above). | The same card, area **Details your features need (identity, bank, platforms)**, with **Set up** and **Recommended** |
 | The invoice guard | An invoice is refused until it is complete: the workspace address, its VAT number, a country the app issues invoices for, a legal basis for an exemption, the member's name, address and VAT number when reverse charge applies, a VAT rate in force, an explanation for every line billed at 0 %. Cross-border, reverse-charge, export and exempt invoices are refused: issue them outside the app. | **Complete these details before issuing**, with the missing items listed |
 | The online payment guard | With **Online payments** off, the server refuses a new online payment. One already open still settles. | The payment screens (the feature row carries no note about it) |
 | The validation guard | **Required validations** above the people available, for any kind of request. | **Not enough eligible validators.** in the rule editor; "A policy asks for more validators than this space has" in the readiness list, where **Roles and who validates requests** then becomes required |
-| The currency and country lock | Once the space has issued a document or recorded money, the server refuses any change of **Currency** or **Country**, from the settings form, an import or anywhere else. The time zone is not locked. | "The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved." when you save [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) |
+| The currency and country lock | Once the space has issued a document or recorded money, the server refuses any change of **Currency** or **Country**, from the settings form, an import or anywhere else. The time zone is not locked. | "The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved." when you save [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) |
 | The owner inbox | What is still to configure: one line "Set up: …" for each required area of the readiness list that is not ready, and one line "… switched-on features wait for “…”" for each switched-off feature that holds others back. | [What needs you](User-Guide#what-needs-you); a tap opens the screen where it is set up, or **Features** |
 | The number sequence guard | A reset more frequent than the date printed in the number is refused. | [Number sequences](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences), when you save |
 | The maturity check | A feature reviewed as **Alpha** or **Beta**. | A confirmation before you switch it on, and a badge on every switch |
@@ -2312,7 +2374,7 @@ You want proof, not a feeling, before you open. Thirty-one checks, in three leve
 
 | # | Check | Where | Good looks like |
 |---|---|---|---|
-| 1 | Country, currency, time zone | [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), **General details** | Atelier du Marché: France, EUR, Europe/Paris, set before the first document or payment, after which the currency and the country are locked |
+| 1 | Country, currency, time zone | [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), **General details** | Atelier du Marché: France, EUR, Europe/Paris, set before the first document or payment, after which the currency and the country are locked |
 | 2 | Workspace language | Same screen | The language your invitations are written in |
 | 3 | Open weekdays and hours | [Availability](https://fdittgen-png.github.io/deskilo/#/availability) | The days you open are ticked; the hours match the day |
 | 4 | Closure days | Availability, closure days | Holidays and closures for the next months are in, before the first month-end |
@@ -2662,7 +2724,7 @@ The decisions you will meet have names. This is what each one means in DesKilo.
 | Numbering reset | How often the invoice number starts again. It cannot be more frequent than the date printed on the invoice. |
 | Environment pair | A test side and a real side of one space. |
 | Template | A saved setup (plan, rules, tariffs, roles) you can apply to a new space. It never carries identity or payment details. |
-| Readiness | The checklist at the top of the workspace settings that says what is missing before people can book, and before the first invoice. |
+| Readiness | The checklist in the workspace settings, under **Business**, that says what is missing before people can book, and before the first invoice. |
 | Held back | A feature that is on but waits for another one that is off. |
 | Kiosk | A shared screen at the door where members check in and out. |
 | Badge | A card or tag a member shows to check in at a kiosk. |
@@ -2705,7 +2767,7 @@ The whole setup on one page. *Reversible* tells you whether you can change your 
 
 | Step | Where in the app | How long | Reversible? |
 |---|---|---|---|
-| 1. Country, currency, time zone, language | [Workspace settings](https://fdittgen-png.github.io/deskilo/#/workspace-settings) | 5 minutes | Yes, until the first document or payment; then the currency and the country are locked |
+| 1. Country, currency, time zone, language | [Workspace settings](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) | 5 minutes | Yes, until the first document or payment; then the currency and the country are locked |
 | 2. Floor plan | [Space editor](https://fdittgen-png.github.io/deskilo/#/editor) | 30 minutes | Yes, until the first reservation; then edit one object at a time |
 | 3. Opening rules | Availability | 10 minutes | Yes |
 | 4. Features | [Features](https://fdittgen-png.github.io/deskilo/#/features) | 10 minutes | Yes. Switching off stops new use and deletes nothing |

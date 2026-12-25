@@ -35,7 +35,7 @@ Future<void> walkShopKind(WidgetTester tester, Size size) async {
   await pumpDemo(tester, persona: DemoPersona.member, openHub: false, size: size);
   final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
   await enterFromMyPlaces(tester, 'ws-10');
-  router.go('/workspace-settings');
+  router.go('/workspace-settings?section=business');
   await _frames(tester);
   await _frames(tester);
   await _tap(tester, find.descendant(of: find.byKey(const ValueKey('business-kind-tile')), matching: find.text(_en.settingLabelBusinessKind)));

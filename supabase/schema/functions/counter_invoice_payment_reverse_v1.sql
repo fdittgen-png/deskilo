@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.counter_invoice_payment_reverse_v1(p_workspace_id uuid, p_request_id uuid, p_till_session_id uuid, p_receipt_id uuid)
+CREATE OR REPLACE FUNCTION public.counter_invoice_payment_reverse_v1(p_workspace_id uuid, p_request_id uuid, p_till_session_id uuid, p_receipt_id uuid, p_approval_id uuid DEFAULT NULL::uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -30,6 +30,7 @@ declare
   v_frozen jsonb;
   v_amount bigint;
   v_left bigint;
+  v_second jsonb;
 begin
   v_me := public.counter_actor(p_workspace_id);
   if not public.has_permission(p_workspace_id, 'recordOutgoingPayments') then
@@ -113,6 +114,10 @@ begin
 
   -- everything is accepted: the number, the offsetting entry, the record, then the part goes
   v_amount := v_pay_rcpt.total_minor;
+  -- a second person where the business asks for one: asked before the number is taken, and refused without a figure;
+  -- measured is all that goes back for the invoice, whose row is held
+  v_second := public.counter_second_person(p_workspace_id, v_me, 'refund', v_pay_rcpt.id, p_request_id, v_amount,
+    public.counter_invoice_given_back(p_workspace_id, v_inv.id) + v_amount, p_approval_id);
   v_number := public.next_document_number(p_workspace_id, 'receipt');
   insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period, occurred_on)
   values (p_workspace_id, v_ledger.member_id, 'charge', 'refund', v_ledger.amount_cents,
@@ -168,11 +173,12 @@ begin
     from public.counter_tenders t where t.receipt_id = v_pay_rcpt.id and t.state = 'accepted' order by t.part;
   insert into public.counter_payment_reversals (workspace_id, payment_receipt_id, reversal_receipt_id, invoice_id,
                                                 payment_ledger_id, ledger_reversal_id, reversal_event_id, amount_minor,
-                                                request_id, actor_member_id)
+                                                request_id, actor_member_id, approved_by_member_id, decided_alone)
   values (p_workspace_id, v_pay_rcpt.id, v_receipt, v_inv.id, v_ledger.id, v_reversal_ledger, v_reversal_event, v_amount,
-          p_request_id, v_me);
+          p_request_id, v_me, (v_second ->> 'approved_by')::uuid, v_second ? 'decided_alone');
   return public.purchase_request_end(p_workspace_id, p_request_id, 'counter_invoice_payment_reverse', v_digest, jsonb_build_object(
     'receipt_id', v_receipt, 'number', v_number, 'corrects_receipt_id', v_pay_rcpt.id, 'invoice_id', v_inv.id,
-    'reversed_minor', v_amount::text, 'due_after_minor', v_left::text, 'replayed', false));
+    'reversed_minor', v_amount::text, 'due_after_minor', v_left::text, 'replayed', false)
+    || public.counter_second_person_told(v_second));
 end
 $function$

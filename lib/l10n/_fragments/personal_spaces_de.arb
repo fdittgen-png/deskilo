@@ -3,7 +3,6 @@
   "mySpacesCount": "{count, plural, =0{Kein Ort} one{1 Ort} other{{count} Orte}}",
   "mySpacesHostHere": "Auf diesem Server",
   "mySpacesHostElsewhere": "Auf einer anderen Installation",
-  "mySpacesVerified": "Mitgliedschaft bestätigt",
   "mySpacesOpen": "Öffnen",
   "mySpacesOpenTest": "Testbetrieb öffnen",
   "mySpacesTestSpace": "Testbetrieb",

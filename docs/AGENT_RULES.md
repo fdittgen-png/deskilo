@@ -289,6 +289,10 @@ signal that the later one must take the next number.
     assertions pass on a database with no policies at all.
   - **Assert the positive case beside the negative one.** "A sees none of
     B's invoices" is also true when the seed inserted no invoices.
+  - **A test holds on any day of the year.** It takes its days from the day it
+    runs on, never from a fixed date, and does not count on tomorrow being open
+    or in the same month. The nightly run believes it is two weeks later;
+    `gh workflow run db-preview.yml -f day="2027-01-01 08:30"` tries any day.
   - **An UPDATE refused by RLS does not raise** — it matches no rows. Read
     the row back with `reset role` and assert it is unchanged.
 - **Every test file is classified (#1334).** `dart run tool/test_inventory.dart`

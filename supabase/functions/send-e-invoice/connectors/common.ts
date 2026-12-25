@@ -5,8 +5,10 @@
 // connector is pure and takes its `fetch` as a parameter, so the tests
 // answer for the provider and no request ever leaves a test run.
 
-export type Config = Record<string, string>;
-export type Fetch = typeof fetch;
+import type { Config, Fetch } from "../../_shared/platform_client.ts";
+
+export type { Config, Fetch };
+export { join, parseJson, toBase64 } from "../../_shared/platform_client.ts";
 
 export interface Submission {
   /** accepted = the platform took the upload; rejected = it affirmatively
@@ -30,6 +32,12 @@ export interface Submission {
   verdict?: "accepted" | "rejected";
 }
 
+/** What a check of the connection found: the account's company, as far as the platform says it, or why there is no
+ * connection. `register` says that the number is of a company register, and not one a test account made up. */
+export type ConnectionCheck =
+  | { ok: true; companyName: string | null; companyNumber: string | null; register: boolean; live: boolean | null }
+  | { ok: false; reason: "access_refused" | "not_reachable" | "unexpected_answer"; httpStatus?: number };
+
 /** One provider, declared where it is implemented (#3337). The registry in
  * connectors.ts is the only list of them: removing a provider is deleting its
  * file and its line there, and no switch elsewhere names it. */
@@ -50,6 +58,8 @@ export interface Connector {
     doc: ConnectorDocument,
     fetchImpl: Fetch,
   ): Promise<Submission>;
+  /** Whether the stored access opens the account, with nothing sent; absent = the provider has no check. */
+  check?(cfg: Config, fetchImpl: Fetch): Promise<ConnectionCheck>;
   /** What became of an earlier submission; absent = no read-back. */
   status?(
     cfg: Config,
@@ -77,6 +87,10 @@ export interface ConnectorDocument {
 
 /** A provider's own words, cut to what a log row can hold. */
 export const clip = (text: string, max = 500): string => text.slice(0, max);
+
+/** A word or sentence of a platform as one line of plain text of at most [max] characters; "" for anything else. */
+export const plain = (said: unknown, max: number): string =>
+  typeof said === "string" ? clip(said.slice(0, 4 * max).replace(/[\p{Cc}\s]+/gu, " ").trim(), max) : "";
 
 /** Text with what can carry a credential taken out: a URL (its query can
  * carry a key) and a `key=value` pair of a secret's name. */
@@ -145,30 +159,6 @@ export const noVerdictYet = (
   receipt: Record<string, unknown> = {},
 ): Submission => ({ ...accepted(externalId, detail, receipt), pending: true });
 
-export function toBase64(bytes: Uint8Array): string {
-  let binary = "";
-  for (let i = 0; i < bytes.length; i += 0x8000) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  }
-  return btoa(binary);
-}
-
 export function fromBase64(text: string): Uint8Array<ArrayBuffer> {
   return Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
-}
-
-/** Joins a configured base URL and a path without doubling the slash. */
-export const join = (base: string, path: string): string =>
-  `${base.replace(/\/+$/, "")}/${path.replace(/^\/+/, "")}`;
-
-/** Parses JSON when there is some; an empty or non-JSON body is `{}`. */
-export function parseJson(text: string): Record<string, unknown> {
-  try {
-    const value = JSON.parse(text);
-    return value && typeof value === "object"
-      ? value as Record<string, unknown>
-      : {};
-  } catch {
-    return {};
-  }
 }

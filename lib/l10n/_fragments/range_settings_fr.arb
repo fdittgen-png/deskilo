@@ -12,7 +12,7 @@
   "@settingUnitMonths": {
     "description": "#2487 settings: Unit."
   },
-  "settingLabelReadinessRecentExportDays": "Fenêtre d’export récent",
+  "settingLabelReadinessRecentExportDays": "Un export des données compte comme récent pendant",
   "@settingLabelReadinessRecentExportDays": {
     "description": "#2487 settings: Setting label."
   },
@@ -60,7 +60,7 @@
   "@settingHintMcpNoticeReadRetentionDays": {
     "description": "#2487 retention settings"
   },
-  "settingLabelVatViesEvidenceDays": "Fraîcheur du contrôle du numéro de TVA",
+  "settingLabelVatViesEvidenceDays": "Un numéro de TVA vérifié vaut pendant",
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
@@ -72,7 +72,7 @@
   "@settingGroupVat": {
     "description": "#2487 retention settings"
   },
-  "settingLabelRetentionUsYears": "Conservation aux États-Unis, État (années)",
+  "settingLabelRetentionUsYears": "L'État américain demande de garder les pièces pendant",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
@@ -84,19 +84,19 @@
   "@settingUnitYears": {
     "description": "#2571 retention settings"
   },
-  "settingLabelPurchaseSingleApproval": "Montant en dessous duquel une personne peut décider de ses propres factures et remboursements (unités monétaires)",
+  "settingLabelPurchaseSingleApproval": "Une seule personne peut approuver une facture de moins de",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
-  "settingHintPurchaseSingleApproval": "En dessous de ce montant, une personne qui en a le droit peut décider de ce qui est à elle : approuver une facture fournisseur qu'elle a saisie ou envoyée, la débloquer quand elle est bloquée, appliquer un avoir qu'elle a saisi, et payer, compenser ou annuler le paiement de son propre remboursement. Hors approbation d'une facture, seuls les montants dans la devise de l'entreprise sont mesurés. 0 conserve la règle selon laquelle une autre personne décide. Refuser la sienne demande toujours une autre personne. La seule personne qui peut décider n'est pas retenue par cette règle ; chacune de ces décisions est enregistrée.",
+  "settingHintPurchaseSingleApproval": "En dessous de ce montant, une personne qui en a le droit peut décider de ce qui est à elle : approuver une facture fournisseur qu'elle a saisie ou envoyée, la débloquer quand elle est bloquée, appliquer un avoir qu'elle a saisi, et payer, compenser ou annuler le paiement de son propre remboursement. Un montant dans une autre devise compte au taux de change qu'une autre personne a enregistré pour lui ; sinon, une autre personne décide. 0 conserve la règle selon laquelle une autre personne décide. Refuser la sienne demande toujours une autre personne. La seule personne qui peut décider n'est pas retenue par cette règle ; chacune de ces décisions est enregistrée.",
   "@settingHintPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
-  "settingLabelPurchasePaymentChecker": "Paiements enregistrés par une seconde personne à partir de (unités monétaires)",
+  "settingLabelPurchasePaymentChecker": "Une seconde personne enregistre les paiements à partir de",
   "@settingLabelPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingHintPurchasePaymentChecker": "Un paiement d'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu'il règle. 0 désactive la règle.",
+  "settingHintPurchasePaymentChecker": "Un paiement d'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu'il règle. Un montant dans une autre devise compte au taux de change qu'une autre personne a enregistré pour lui ; sinon, une autre personne enregistre le paiement. 0 désactive la règle.",
   "@settingHintPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },

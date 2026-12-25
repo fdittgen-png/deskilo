@@ -39,9 +39,16 @@ on:
         description: Test folders or files to run alone (space separated), without everything above and without the gates.
         required: false
         default: ''
+      day:
+        description: >-
+          The day and time in UTC the tests believe in, such as "2026-12-31 23:20" (scripts/tests_day.sh). Empty is
+          today.
+        required: false
+        default: ''
 
+# Two days of one branch run side by side.
 concurrency:
-  group: lint-preview-${{ github.ref }}
+  group: lint-preview-${{ github.ref }}-${{ inputs.day }}
   cancel-in-progress: false   # a dispatched run is started on purpose and is never cancelled (#3750)
 
 permissions:
@@ -106,6 +113,7 @@ jobs:
         env:
           TEST_COVERAGE: "off"
           PART: ${{ matrix.part }}
+          TESTS_DAY: ${{ inputs.day }}
         run: |
           # A wide selection brings the screens of the whole Demo into every part. With four processes the runner of such
           # a part had 199 MB left on 24 Dec 2026 and was stopped, which is reported as a shutdown that names no test.
@@ -174,9 +182,9 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           dart run tool/build_arb.dart
-          flutter gen-l10n
+          dart run tool/build_l10n.dart
           git diff --exit-code -- lib/l10n \
-            || { echo "::error::lib/l10n drift — run 'dart run tool/build_arb.dart && flutter gen-l10n' and commit (HARD RULE #4)"; exit 1; }
+            || { echo "::error::lib/l10n drift — run 'dart run tool/build_arb.dart && dart run tool/build_l10n.dart' and commit (HARD RULE #4)"; exit 1; }
       - name: codegen gate — build_runner output is committed
         if: ${{ !cancelled() && steps.scope.outputs.codegen == 'true' }}
         run: |

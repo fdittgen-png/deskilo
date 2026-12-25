@@ -220,6 +220,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/assistants/connect', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
   RouteRule('/database/assistant-approvals', RouteClass.nativeAccount),
   RouteRule('/installation/assistants', RouteClass.nativeAccount),
+  RouteRule('/installation/settings', RouteClass.nativeAccount, measure: PageMeasure.work),
   RouteRule('/installation/diagnostics', RouteClass.nativeAccount, measure: PageMeasure.reading), // #4731: lists to read
   RouteRule('/settings/assistants', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
   RouteRule('/settings/assistant-setup', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
@@ -308,6 +309,8 @@ const List<RouteRule> routeRules = [
   RouteRule('/money/payments', RouteClass.workspace, namesRole: true, place: 'drawer-tab-${ShellBranch.money}', measure: PageMeasure.work), // #3614
   RouteRule('/money/suppliers', RouteClass.workspace, namesRole: true, place: 'drawer-suppliers', measure: PageMeasure.work), // #3615
   RouteRule('/money/suppliers/:id', RouteClass.workspace, namesRole: true, place: 'drawer-suppliers', measure: PageMeasure.work), // #3615
+  RouteRule('/money/recurring-costs', RouteClass.workspace, namesRole: true, place: 'drawer-recurring-costs', measure: PageMeasure.work), // what the business pays regularly
+  RouteRule('/money/recurring-costs/:id', RouteClass.workspace, namesRole: true, place: 'drawer-recurring-costs', measure: PageMeasure.work), // beside its list
   RouteRule('/money/fee-statements', RouteClass.workspace, namesRole: true, place: 'drawer-fee-statements', measure: PageMeasure.work), // the teachers' fees of a month
   RouteRule('/money/fee-statements/:supplierId', RouteClass.workspace, namesRole: true, place: 'drawer-fee-statements', measure: PageMeasure.work), // one supplier's
   RouteRule('/stock', RouteClass.workspace, namesRole: true, place: 'drawer-stock', measure: PageMeasure.work), // #4161
@@ -392,6 +395,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/settings/roles-of-this-space', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4795 a records page
   RouteRule('/settings/what-you-can-do', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.reading),
   RouteRule('/settings/questions', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4795 a records page
+  RouteRule('/settings/values', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work),
   RouteRule('/settings/units', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4442; #4795 a records page
   RouteRule('/settings/devices', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4466
   RouteRule('/settings/customer-links', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4168; #4795 a records page

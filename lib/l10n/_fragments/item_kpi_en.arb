@@ -15,13 +15,21 @@
   "@purchasesUnit": {
     "description": "#3294 step 4 items on purchase lines"
   },
-  "settingLabelPurchaseItemCostMethod": "How an item's unit cost is read in the margins",
+  "settingLabelPurchaseItemCostMethod": "The cost of an item in the margins is",
   "@settingLabelPurchaseItemCostMethod": {
     "description": "#3294 step 4 items on purchase lines"
   },
-  "settingHintPurchaseItemCostMethod": "average: every approved purchase of the item up to the end of the period, weighed by its units. last: the latest purchase dated by then. It changes no document, only the margin figures.",
+  "settingHintPurchaseItemCostMethod": "The average: every approved purchase of the item up to the end of the period, weighed by its units. The last purchase: the latest one dated by then. It changes no document, only the margin figures.",
   "@settingHintPurchaseItemCostMethod": {
     "description": "#3294 step 4 items on purchase lines"
+  },
+  "settingChoicePurchaseItemCostMethodAverage": "The average of its purchases",
+  "@settingChoicePurchaseItemCostMethodAverage": {
+    "description": "a choice of the setting \"The cost of an item in the margins is\", in a list of settings and in its form; it goes on from the name of the setting"
+  },
+  "settingChoicePurchaseItemCostMethodLast": "That of its last purchase",
+  "@settingChoicePurchaseItemCostMethodLast": {
+    "description": "a choice of the setting \"The cost of an item in the margins is\", in a list of settings and in its form; it goes on from the name of the setting"
   },
   "biItemPricesTitle": "Item prices by supplier",
   "@biItemPricesTitle": {

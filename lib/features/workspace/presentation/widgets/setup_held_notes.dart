@@ -5,6 +5,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/ui/inline_banner.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../../l10n/dictionary_labels.dart';
 import '../../domain/setup_levels.dart';
 
 /// One line per process held, reading like a gap: "tax: VAT needs money:
@@ -23,3 +25,18 @@ List<Widget> setupHeldNotes(
       ),
     ),
 ];
+
+/// `tax.vat → money.invoices` in the reader's words.
+String setupGapWords(AppLocalizations l10n, String gap) {
+  final [from, to] = gap.split(' → ');
+  String words(String pair) {
+    final [process, level] = pair.split('.');
+    final p = SetupProcess.values.byName(process);
+    return l10n.labelWithValue(
+      l10n.setupProcessName(process),
+      l10n.setupLevelName('${p.name}_$level'),
+    );
+  }
+
+  return l10n.setupLevelsGap(words(from), words(to));
+}

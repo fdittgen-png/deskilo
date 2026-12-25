@@ -21,6 +21,8 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xml/xml.dart';
 
+import '../../helpers/document_words.dart';
+
 const _ws = demoFreelancerSpaceId;
 
 void main() {
@@ -92,7 +94,7 @@ void main() {
       );
       final credit = read(credited.invoiceId);
       expect([credit.documentLanguage, credit.formatLocale], ['de', 'de_FR']);
-      final words = documentStringsOf(
+      final words = documentWords(
         invoiceDocumentLocaleOf(
           credit,
           country: business.countryCode,
@@ -123,7 +125,7 @@ void main() {
       expect(
         note,
         isNot(
-          documentStringsOf((language: 'fr', formatLocale: 'fr_FR'))
+          documentWords((language: 'fr', formatLocale: 'fr_FR'))
               .creditedLine(1, kept.number),
         ),
       );

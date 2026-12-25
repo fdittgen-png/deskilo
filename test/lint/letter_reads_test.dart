@@ -31,6 +31,10 @@ const _gatherers = {
   // InvoiceDocumentFlow and the print entries of invoice_documents.dart.
   'lib/features/money/presentation/invoice_factur_x_xml.dart':
       'its callers read the template (InvoiceDocumentFlow, the print entries)',
+  // Defines channelXmlFile, the XML a network takes (moved out of
+  // invoice_einvoice_actions.dart, which reads before it asks for it).
+  'lib/features/money/presentation/invoice_channel_xml.dart':
+      'exportEInvoice reads the template first',
   // Defines renderLetterDoc and letterLayoutXml for the letter prints.
   'lib/features/money/presentation/report_layout_actions.dart':
       'each caller reads (this lint holds the callers)',

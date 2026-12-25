@@ -57,7 +57,7 @@ off by default and declared beta. Without `--migration` it prints the statements
 
 **Left to you, in the same commit** (the command prints this list too):
 1. The eight translations of its name and description in `lib/l10n/_fragments/`, then
-   `dart run tool/build_arb.dart && flutter gen-l10n`. The feature's other strings: §2 Strings.
+   `dart run tool/build_arb.dart && dart run tool/build_l10n.dart`. The feature's other strings: §2 Strings.
 2. Its Demo use case in `test/core/demo/demo_scenarios_test.dart`: in the head of the reference organisation, Atelier du
    Marché (`ws-1`), or in the house of the country the feature is tied to, with the reason in `_elsewhere` (a check reads
    only the business its scenario names).
@@ -115,7 +115,7 @@ needs the deployment entity registry (reference.md "Flags").
   for untraced clauses and for markers, down only.
 - **Strings.** `lib/l10n/app_<locale>.arb` is GENERATED — edit
   `lib/l10n/_fragments/<topic>_<locale>.arb` ×5, then
-  `dart run tool/build_arb.dart && flutter gen-l10n` and commit both outputs (CI's
+  `dart run tool/build_arb.dart && dart run tool/build_l10n.dart` and commit both outputs (CI's
   l10n gate rebuilds from the fragments). No `{` in message text unless it is an ICU
   placeholder. `Text` literals are read by `tool/l10n_audit` (#2055, wrapped lines
   included): only `context.l10n.x` (never null, #2388 — no Dart-side English) or a literal made of interpolations passes.

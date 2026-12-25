@@ -7,5 +7,7 @@
   "bankAllocationsElsewhere": "{amount} non sono più credito: una fattura successiva li ha detratti, oppure sono stati spostati a un altro cliente.",
   "bankUndoPartTitle": "Annullare {amount} su {number}?",
   "bankUndoPartBody": "Si annulla solo questa parte: la fattura la deve di nuovo e il denaro è libero per un'altra fattura dello stesso cliente. Le altre fatture di questo movimento restano come sono. La parte e il motivo dell'annullamento restano registrati.",
-  "bankUndoPartTooltip": "Annulla quanto pagato su {number}"
+  "bankUndoPartTooltip": "Annulla quanto pagato su {number}",
+  "refusalBankRecordedFor": "Questo pagamento è registrato per {customer}. Lo annulli prima.",
+  "refusalBankRecordedForOther": "Questo pagamento è registrato per un altro cliente. Lo annulli prima."
 }

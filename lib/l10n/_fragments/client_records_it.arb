@@ -11,7 +11,7 @@
   "permAllowsAdministerClientRecords": "Leggere ogni scheda, assegnare professionisti ai clienti e fissare la politica delle schede e i suoi blocchi.",
   "permAuditClientRecords": "Vedere chi ha letto le schede clienti",
   "permAllowsAuditClientRecords": "Vedere chi ha letto la scheda di un cliente, quando, a che titolo e quali versioni. Non apre alcuna scheda né alcuna nota.",
-  "settingLabelClientRecordsAccessWindowMonths": "Schede clienti: mesi dopo l’ultimo appuntamento",
+  "settingLabelClientRecordsAccessWindowMonths": "Schede clienti: leggibili dopo l’ultimo appuntamento per",
   "settingHintClientRecordsAccessWindowMonths": "Per quanti mesi dopo il suo ultimo appuntamento con un cliente un professionista legge ancora la scheda di quel cliente. 0: solo finché c’è un appuntamento in arrivo. Oltre, solo un’assegnazione dell’amministratore delle schede apre la scheda.",
   "setupStepTitleClientRecords": "Schede clienti: periodo di lettura",
   "setupStepHintClientRecords": "Per quanto tempo dopo il suo ultimo appuntamento un professionista legge ancora la scheda di un cliente. I diritti di leggere, scrivere e amministrare le schede si danno nella pagina dei ruoli.",

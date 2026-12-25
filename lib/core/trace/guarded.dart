@@ -2,14 +2,17 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart'
     show CommercialOutputBlocked;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../backend/sent_requests.dart';
 import '../data/app_failure_from.dart';
+import '../failure/action_stopped.dart';
 import '../failure/app_failure.dart';
 import '../failure/problem_report.dart';
 import '../l10n/context_l10n.dart';
 import '../observe/task_observer.dart';
+import '../privacy/recording_providers.dart';
 import '../realtime/saved_to.dart';
 import '../ui/app_snack.dart';
 import '../validation/pending_validation.dart';
@@ -34,6 +37,8 @@ import 'workspace_context_not_ready.dart';
 ///     errorText: context.l10n.workspaceGenericError,
 ///     action: () => repo.replaceFeeBands(id, bands))) return;
 /// ```
+///
+/// An [ActionStopped] is no failure: traced, not shown, and answered as not done.
 ///
 /// [requestId] is the id a repeat of this action is sent under again: after an answer that did not come, a repeat the
 /// server stopped does not say that nothing was saved.
@@ -69,6 +74,10 @@ Future<bool> runGuarded(
       );
     }
     return false;
+  } on ActionStopped catch (e, st) {
+    watched?.ended();
+    TraceLogger.instance.log(TraceLevel.info, domain, '$message: $e', stackTrace: st);
+    return false;
   } on Object catch (e, st) {
     watched?.ended(error: e);
     _traceCaught(domain, message, e, st, otherwise: TraceLevel.error);
@@ -102,13 +111,25 @@ Future<bool> runGuarded(
         serverAnswerText(l10n, e) ??
             (isTransientNetworkFailure(e)
                 ? l10n.errorOffline
-                : knownRefusalText(l10n, e) ?? errorText),
+                : knownRefusalText(l10n, e, filming: _filmed(context)) ?? errorText),
         // a lost connection may read like a refusal: nothing was refused, so there is no way out to offer
         wayOut: isTransientNetworkFailure(e) ? null : refusalLinkOf(l10n, e),
       );
     }
     return false;
   }
+}
+
+/// Whether the page of [context] is filmed; a page without a scope, as a test shows one alone, is not.
+bool _filmed(BuildContext context) {
+  final ProviderContainer scope;
+  try {
+    scope = ProviderScope.containerOf(context, listen: false);
+  } on StateError catch (e, st) {
+    TraceLogger.instance.log(TraceLevel.debug, 'ui', 'guarded: no scope for the page', error: e, stackTrace: st);
+    return false;
+  }
+  return scope.read(recordingPrivacyProvider);
 }
 
 /// #5136 -- the sentence [runGuarded] shows for [error], for a place that says

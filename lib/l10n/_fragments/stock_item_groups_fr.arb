@@ -10,7 +10,7 @@
   "stockReasonGroupItemUnknown": "Cet article n'est pas un article de cette entreprise.",
   "settingLabelStockGroupDefaultTagMode": "Mode d'étiquette par défaut des articles",
   "settingHintStockGroupDefaultTagMode": "Si un article que ni un groupe ni un réglage propre ne concerne porte une étiquette RFID : aucune, une étiquette qui désigne un lot, ou une étiquette par unité (ce qui exige un suivi à la pièce).",
-  "settingLabelStockGroupDefaultCountDays": "Cycle de comptage par défaut (jours)",
+  "settingLabelStockGroupDefaultCountDays": "Les articles sont comptés tous les",
   "settingHintStockGroupDefaultCountDays": "Tous les combien de jours un article que ni un groupe ni un réglage propre ne concerne est proposé pour un comptage tournant. 0 : non planifié.",
   "settingLabelStockPriceRounding": "Arrondi des prix",
   "settingHintStockPriceRounding": "Comment un prix de vente proposé est arrondi : au 0,05 ou 0,10 le plus proche, ou à un prix qui finit par 0,99. Il ne sert qu'à proposer un prix."

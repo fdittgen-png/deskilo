@@ -198,6 +198,7 @@ void main() {
           'moneyTab; moneyTab=$money', (tester) async {
         await pumpWorkspaceSettings(
           tester,
+          section: 'payments',
           repository: FakeWorkspaceRepository.withWorkspace(
             featureFlags: {'moneyTab': money},
           ),
@@ -215,6 +216,7 @@ void main() {
           'whatever publicListings says; publicListings=$listed', (tester) async {
         await pumpWorkspaceSettings(
           tester,
+          section: 'business',
           repository: FakeWorkspaceRepository.withWorkspace(
             featureFlags: {'publicListings': listed},
           ),
@@ -235,6 +237,7 @@ void main() {
       }), published: false);
       await pumpWorkspaceSettings(
         tester,
+        section: 'business',
         repository: FakeWorkspaceRepository.withWorkspace(
           featureFlags: {'publicListings': false},
         ),

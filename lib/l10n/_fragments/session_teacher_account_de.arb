@@ -1,0 +1,5 @@
+{
+ "eventTypeSessionTeacherAccount": "Ihr Konto als Fachkraft",
+ "eventSessionTeacherLinked": "Sie sind jetzt die Fachkraft {name}: Diese Stunden stehen unter Ihren eigenen",
+ "eventSessionTeacherUnlinked": "Sie sind nicht mehr mit der Fachkraft {name} verknüpft"
+}

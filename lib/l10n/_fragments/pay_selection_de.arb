@@ -21,7 +21,6 @@
   "financesPayTitle": "An {business} zahlen",
   "financesDeclareTitle": "An {business} bezahlt",
   "financesSelectionMonthAmount": "{month}: {amount}",
-  "financesSelectionInvoiceAmount": "{number} · {amount}",
   "financesPayThen": "Diese Zahlung begleicht den ersten Monat. Danach: {months}.",
   "financesDeclareEachMonth": "Pro Monat wird eine Meldung erfasst; jede wartet auf die Bestätigung des Betriebs.",
   "financesDeclareSend": "Als bezahlt erfassen",

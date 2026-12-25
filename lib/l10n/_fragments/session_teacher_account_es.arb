@@ -1,0 +1,5 @@
+{
+ "eventTypeSessionTeacherAccount": "Su cuenta como profesional",
+ "eventSessionTeacherLinked": "Ahora usted es el profesional {name}: estas clases figuran entre las suyas",
+ "eventSessionTeacherUnlinked": "Ya no está vinculado al profesional {name}"
+}

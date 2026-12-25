@@ -173,6 +173,16 @@ void main() {
     expect(r.out, contains('no test loaded this file'));
   });
 
+  test('a file that holds a constant table alone is not asked for coverage it never gets', () {
+    final base = _commit({'lib/a.dart': 'int a() => 1;\n'});
+    _commit({'lib/names.dart': "/// Old names.\nconst names = <String, String>{\n  'GB': 'Europe/London',\n};\n"});
+    final run = _check(base, _lcov({'lib/a.dart': {1: 1}}));
+    expect(run.code, 0, reason: run.out);
+    // one line that runs beside the table, and the file is asked for its coverage again
+    _commit({'lib/names.dart': "const names = <String, String>{\n  'GB': 'Europe/London',\n};\nString? of(String n) => names[n];\n"});
+    expect(_check(base, _lcov({'lib/a.dart': {1: 1}})).code, 1);
+  });
+
   test('a renamed file is read under its new path', () {
     final base = _commit({'lib/old.dart': after});
     _git(['mv', 'lib/old.dart', 'lib/new.dart']);

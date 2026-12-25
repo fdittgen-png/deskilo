@@ -255,20 +255,15 @@ You were given a workspace ID, a QR code or an invitation message, and you want 
 
 **Audience:** Everyone
 
-You run a small business or community and want a workspace of your own. You become its owner at once.
+You run a small business or community and want a workspace of your own. You become its owner at once. The app asks one thing per screen: the name, the place, what you do, how you work, your plan if people book places with you, and a last look before anything is made.
 
-![](assets/help/images/user-start-create.en.b8fa17aa9.jpg)
+![](assets/help/images/user-start-create.en.b03cfc0ae.jpg)
 
 **Steps**
 
-1. Open [Create a workspace](app:/onboarding) from **Create a space** on [Me](app:/me).
-2. Type a **Workspace name**, then tap **Next**. **Use the suggested settings** skips straight to the last step.
-3. On **Where**, choose the **Country**; the **Currency** and **Time zone** follow it, and you can change them.
-4. On the same screen, under **What to create**, pick **One test workspace**, **One real workspace** or **A linked test and real pair**.
-5. On **Start from**, choose **Empty space** to draw your own plan, or a ready-made template.
-6. On **Confirm**, read what will be created and tap **Create workspace**.
-
-![](assets/help/images/user-start-create--where.en.b8fa17aa9.jpg)
+1. Open [Create a workspace](app:/onboarding) from **Create a business** on [Me](app:/me).
+2. Answer each screen and tap **Next**. The parts below say what each one asks; **Back** keeps what you entered.
+3. On the last screen, read what will be created and tap **Create workspace**.
 
 **Good to know**
 
@@ -278,6 +273,55 @@ You run a small business or community and want a workspace of your own. You beco
 - The new space opens as soon as it exists. Setting it up is covered in the owner chapters.
 
 **See also:** [Configure a business with the in-app setup guide](help:user.start.questionnaire) · [The workspace ID](help:user.workspace.code)
+
+#### Name
+
+Type the **Workspace name**. **Use the suggested settings** keeps the country, the currency and the time zone the app proposes, and goes straight to **What do you do?**: only you can answer that.
+
+#### Where
+
+Choose the **Country**; the **Currency** and **Time zone** follow it, and you can change them. Under **What to create**, pick **One test workspace**, **One real workspace** or **A linked test and real pair**.
+
+![](assets/help/images/user-start-create--where.en.b03cfc0ae.jpg)
+
+#### What do you do?
+
+Choose the kind that describes you best. A shop also says what type of shop it is. If you do more than one thing, open **We also do …** and tick the others: each one brings its own questions.
+
+![](assets/help/images/user-start-kind.en.b03cfc0ae.jpg)
+
+#### How do you work?
+
+The questions are filled in with what is usual for your kind. Change what is different. The table names what each kind is asked; **You charge VAT** is asked of every kind, in a country that has VAT.
+
+![](assets/help/images/user-start-work.en.b03cfc0ae.jpg)
+
+| Kind | What it is asked, beside VAT |
+|---|---|
+| Coworking space | You give classes or appointments · You issue invoices · Members owe you money (rent, passes, extras) · You sell at the counter |
+| Studio | People book a place with you · You issue invoices · Members owe you money (rent, passes, extras) · You sell at the counter |
+| Practice | Nothing else |
+| Salon | You issue invoices · You sell at the counter · You keep goods in stock |
+| Freelancer | You give classes or appointments · You make quotes · You take orders · You run projects for customers |
+| Shop | You issue invoices · You sell at the counter · You make quotes · You take orders · You keep goods in stock |
+| Service business | You give classes or appointments · You make quotes · You take orders · You run projects for customers · You keep goods in stock |
+| Association | You give classes or appointments · You issue invoices · Members owe you money (rent, passes, extras) · You sell at the counter |
+
+**You sell at the counter** is asked only in a country whose till rules the app knows. Where nothing is left to ask, this screen is left out.
+
+If you answer yes to **You charge VAT**, your country's usual rate becomes yours. If you answer no, you start as a small business under your country's limit, an association as outside VAT, and your invoices print the sentence of that reason. The step **Legal identity** of the [setup guide](help:user.start.questionnaire) shows you the sentence before the first invoice and lets you give another reason.
+
+#### Your plan
+
+You see this screen only where places are booked: in a coworking space, and in a business that says **People book a place with you**. Each plan is a picture. **Empty plan** comes first and is the one chosen; tap another plan to start from it. **See what is in it** lists what a plan brings.
+
+![](assets/help/images/user-start-plan.en.b03cfc0ae.jpg)
+
+#### Confirm
+
+Read the name, the place, the kind, your answer about VAT, the plan, and what **Comes on** and what **Stays off**. **Change** beside the name, the place or the kind takes you back to that screen, and **Next** returns you here. Nothing is made until you tap **Create workspace**.
+
+![](assets/help/images/user-start-confirm.en.b03cfc0ae.jpg)
 
 ### Find a workspace
 
@@ -318,7 +362,7 @@ You want one place that shows who you are and every space you belong to. **Me** 
 1. Open [Me](app:/me). If you owe money somewhere, a card at the top says **To pay** and opens your finances.
 2. Find your space under **My spaces**. A real space has an **Open workspace** button; a space with a test twin also has **Test space**.
 3. Tap the button to enter. The screen fills with the space's colour, pattern and logo, then the space opens.
-4. Tap **Join with a code** or **Create a space** below the list to add another.
+4. Tap **Join with a code** or **Create a business** below the list to add another.
 
 ![](assets/help/images/user-me-home--card.en.b8fa17aa9.jpg)
 
@@ -516,6 +560,7 @@ You open the space and want to see first what needs you, then the figures you ma
   - Practice and salon: **Appointments ahead**, **Still to be paid**, **Invoiced**, **To pay**.
   - Shop: **Sales today**, **Goods to order again**, **To pay**, **Still to be paid**.
   - Freelancer and service business: **Invoiced**, **Still to be paid**, **Open quotes**, **To pay**.
+  - Association: **Active memberships**, **Still to be paid**, **Waiting for a decision**, **To pay**.
   - Coworking space, and a business that chose no kind: **Seat utilisation**, **Active memberships**, **Invoiced**, **Still to be paid**.
 - A figure whose feature is off, that your role may not read or that has no answer is not among the four: the next one of your kind of business moves up. The one without an answer stands under **More figures** and says why.
 - The tiles you pin stand before the four, and each stands there only once.
@@ -1076,7 +1121,7 @@ What waits for a confirmation:
 
 You want everything dated in one place: your bookings, classes, alerts, messages, payments due. The Calendar shows each on its day and hour, and every entry opens its source.
 
-![](assets/help/images/user-reserve-calendar.en.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -1100,7 +1145,7 @@ You want everything dated in one place: your bookings, classes, alerts, messages
 
 You want to see a day, a week or a month at a glance, or read it as a list.
 
-![](assets/help/images/user-reserve-calendar-views.en.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-views.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -1147,7 +1192,7 @@ Your plans changed. Take the booking in the Calendar and put it where it should 
 
 You were asked to confirm something. The number on **Alerts** in the Calendar says how many decisions wait for you.
 
-![](assets/help/images/user-reserve-calendar-decisions.en.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-decisions.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -1168,7 +1213,7 @@ You were asked to confirm something. The number on **Alerts** in the Calendar sa
 
 You only look for bookings, or for one room. **Filters** shows what you need and leaves out the rest.
 
-![](assets/help/images/user-reserve-calendar-filters.en.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-filters.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -1190,7 +1235,7 @@ You only look for bookings, or for one room. **Filters** shows what you need and
 
 You want a booking, or everything on the screen, in the calendar of your phone or computer. The app writes a standard calendar file that Google, Outlook, Apple and others import.
 
-![](assets/help/images/user-reserve-calendar-file.en.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-file.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -1492,7 +1537,7 @@ You want the confirmations collected in order, so the second person sees the fir
 
 - The next validation is asked for once the previous one has passed, and the validation trail numbers each step.
 - It is slower; use it when the order matters.
-- On money rules you can also set **Only above this amount**: smaller amounts apply straight away.
+- On money rules you can also set **Only above this amount**: smaller amounts apply straight away. The amount is in the currency of your space, with its decimals. A text that is no amount is not saved.
 
 **See also:** [Required validations](help:user.validation.required-count)
 
@@ -2483,6 +2528,7 @@ In this chapter:
 - [Finance alerts](help:user.money.alerts), [reports](help:user.money.reports) and [your negotiated prices](help:user.money.negotiation)
 - [Open a document](help:user.money.documents.library) from the library
 - [Submit an expense](help:user.money.expense) and [approve or decline one](help:user.money.expense.approve)
+- [Recurring costs](help:user.money.purchases.recurring): what the business pays its suppliers regularly
 - [How amounts are shown](help:user.money.amounts) and [your finances across spaces](help:user.money.finances)
 - For billing administrators: [Invoicing at a glance](help:user.money.invoicing)
 
@@ -2746,7 +2792,7 @@ You paid something for the space and you want the workspace to reimburse you.
 - You see "Expense submitted — waiting for approval". The expense counts only once it is confirmed.
 - A confirmed supply goes on the shelf as a service: members who use it pay for it.
 - In a VAT-registered space with **Input VAT** switched on, choose the **VAT on this expense** and the **Deductible share (%)** — 100 % unless part of the expense is private or serves an exempt activity. Once the expense is approved, its deductible VAT is subtracted on the VAT return of the month it was approved. Turn on **A fixed asset** for equipment the space keeps and depreciates: its VAT is declared on its own line (CA3 line 19). A scheduled expense asks the same once, and every occurrence carries it.
-- Recurring costs have their own door, **Scheduled expenses**, next to this button.
+- What you advance regularly has its own door, **Scheduled expenses**, next to this button. What the business pays a supplier regularly is entered under [Recurring costs](help:user.money.purchases.recurring).
 
 **See also:** [Approve or decline an expense](help:user.money.expense.approve)
 
@@ -2866,7 +2912,7 @@ You bought something for the space, or a supplier sent a bill, and you want to r
 **Good to know**
 
 - Without the right to capture supplier bills, the question is skipped and the expense form opens.
-- The other buttons on the page open **Suppliers**, **Purchases** (the list of purchase documents), the lease, the equipment and the rented rooms, each when the space uses it.
+- The other buttons on the page open **Suppliers**, **Purchases** (the list of purchase documents), the [recurring costs](help:user.money.purchases.recurring), the lease, the equipment and the rented rooms, each when the space uses it.
 - **Purchases** lists supplier bills and the receipts members paid for the space, one document each. The tabs are **Documents** and **To pay**.
 
 **See also:** [Submit an expense](help:user.money.expense) · [A supplier bill, from capture to approval](help:user.money.purchases.bills)
@@ -2893,7 +2939,7 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 - Somebody else decides a bill you captured or sent: its page shows **Waiting for:** and the names of those who can.
 - If nobody else can decide, you do: the button says **Approve (you are the only one who can)**. Somebody who was invited but has not joined, a paused member and a member without a login do not count. The decision is kept on the page of the bill, under **Decided by the only person who could**, and under **Events**. As soon as a second person can decide, the next bill of yours waits for them.
 - On a test side that was never live, the owner approves and pays their own bill alone, even when somebody else could. The page says who would decide on the live side: see [What a test space is for](help:user.advanced.test-space).
-- **Allow yourself up to an amount** on a waiting bill opens the setting **Amount below which one person may decide their own bills and reimbursements (currency units)**. Below it you decide your own bills, credit notes and reimbursements, if you hold the right. 0 keeps the rule that another person decides. Rejecting your own always takes another person, unless you are the only one.
+- **Allow yourself up to an amount** on a waiting bill opens the setting **One person may approve a bill below**. Below it you decide your own bills, credit notes and reimbursements, if you hold the right. An amount in another currency counts at the exchange rate another person recorded for it; otherwise another person decides. 0 keeps the rule that another person decides. Rejecting your own always takes another person, unless you are the only one.
 - One word says where the bill stands, on its page and in the list: see [Where a supplier bill stands](help:user.money.purchases.bill-state).
 - A bill that charges more than the goods you accepted is **On hold** once it is approved. When the supplier corrects it, tap **Record the credit note** on its page: see [Record a supplier's credit note](help:user.money.purchases.credit-note).
 - Capturing a bill needs **Capture supplier bills**. Deciding one needs **Approve expenses**.
@@ -2959,6 +3005,8 @@ You have the supplier's paper in front of you and want to record what it charges
 - **The order.** The amounts start at what the accepted goods leave to charge, earlier bills taken off; while nothing was accepted, at the order's total. Correct them to what the paper says. Lines you typed before stay beside those of the order: remove what would be charged twice. Under **Compared with the order**, a line that charges more than was accepted offers **Take the accepted quantity**.
 - **The due date** is worked out from the invoice date and the payment term of the supplier, or else the usual term of the business. A day you enter yourself stays.
 - A business without VAT sees no rate, no share and no VAT total.
+- **The days of a bill.** From a bank debit the form says when the bank paid, such as **Paid on 3 January 2027, by the bank**. That is not yet the date of the bill: enter the **Invoice date**, or tap **The bill has the same date**. Without its date the bill stays a draft; until then you can note the day it came under **Received on**.
+- **This comes back regularly** turns a bill into a recurring cost of its supplier: see [Recurring costs](help:user.money.purchases.recurring).
 
 **See also:** [The category of a supplier bill](help:user.money.purchases.category) · [Expense categories](help:user.money.expense.categories) · [Record a delivery](help:user.money.purchases.delivery)
 
@@ -2999,15 +3047,17 @@ The goods of an order have come and you want to say what arrived, and have it in
 **Good to know**
 
 - **Goods you bought and brought back yourself** need no order beforehand: under **New order** choose the supplier, the items and the quantities, then tap **Already here**. The order is saved and marked as sent, without a mail, and this form opens. Close it and the order waits for its delivery.
-- A line of a new order starts with the unit, the price and the VAT the item is bought with; for a supplier abroad you choose the VAT. **Last paid** shows the price of the latest bill. When you change the price, **Remember for this supplier** keeps it for the next order once this one is sent.
+- **An order you have placed yourself**, by phone or in the supplier's shop: end the form with **Save and mark as sent**. The order is saved and marked as sent in one step, without a mail, and its page opens. If marking it fails, the draft stays and the page says why: tap **Mark as sent** there.
+- A line of a new order starts with the unit, the price and the VAT the item is bought with; for a supplier abroad you choose the VAT. **Last paid** shows the price of the latest bill. When you change the price, **Remember for this supplier** keeps it for the next order once this one is sent. A business that is not registered for VAT is asked for no rate: the price of a line is what it pays, tax included.
 - What is accepted is what arrived less what was rejected. Rejected goods never enter the stock.
 - **Put the goods into stock** is on when the business keeps an item of the order in stock. The goods go to the home place of each item, at the price of the order. Turn it off to record the delivery only.
 - **Place for the whole delivery** sends every line to one place. With a single place it is not shown.
 - An order in another currency has no known cost: enter the total in your own currency, or leave it.
 - If the connection drops while you save, the form says that the delivery may be saved. Tap **Check**: it reads the order again.
-- The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT. Tap the quantity in stock to see where the goods went.
+- The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT, or including the tax in a business that is not registered for VAT. Tap the quantity in stock to see where the goods went.
 - A draft has no number yet. It reads the day it was started, its lines and its total, so you can tell two drafts apart.
 - Once goods were accepted and no bill names the order, **Record the supplier's bill** opens the bill with the supplier and the order chosen.
+- A bill recorded for the order stands on its page with its number, its state and its amount; so does a credit note. Tap it to open it, and **Back** returns to the order. A bill that was withdrawn is not named.
 - Did the supplier bill goods you rejected? Once that bill is approved, the order shows **Record the credit note**: see [Record a supplier's credit note](help:user.money.purchases.credit-note).
 
 **See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills)
@@ -3075,11 +3125,77 @@ You want to see what the space still owes, and record what was paid.
 - Record only money that was actually paid. The payment is reported by you; it is not confirmed by the bank.
 - A wrong payment is never deleted. Tap **Reverse** and state the reason. A payment already applied to an invoice cannot be reversed.
 - An offset keeps the invoice's sales and VAT; only its payment is explained.
-- A credit note goes to an approved bill of the same supplier, also one that is on hold or paid, and never takes back more than the bill charged. What goes beyond the open amount, the supplier owes you: see [Where a supplier bill stands](help:user.money.purchases.bill-state). Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below **Amount below which one person may decide their own bills and reimbursements (currency units)**. That amount is in the space's own currency; a reimbursement or a credit note in another currency is not measured against it.
-- In the workspace settings, **Payments a second person records from (currency units)** means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off. If the approver is the only one who can record payments, they record it, and that is kept under **Events**.
+- A credit note goes to an approved bill of the same supplier, also one that is on hold or paid, and never takes back more than the bill charged. What goes beyond the open amount, the supplier owes you: see [Where a supplier bill stands](help:user.money.purchases.bill-state). Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below the one of the setting **One person may approve a bill below**. That amount is in the space's own currency; a reimbursement or a credit note in another currency counts at the exchange rate another person recorded for it.
+- In the workspace settings, **A second person records payments from** means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. An amount in another currency counts at the exchange rate another person recorded for it; otherwise another person records the payment. 0 switches the rule off. If the approver is the only one who can record payments, they record it, and that is kept under **Events**.
 - Recording a payment needs **Record payments to members**; an offset needs **Issue invoices & match payments**.
 
 **See also:** [The Cash page](help:user.money.cash)
+
+### Recurring costs
+
+**Audience:** Owner · Administrator with the permission
+
+The business pays a supplier regularly, for the internet or an insurance, and you want to see what is expected each time.
+
+**Steps**
+
+1. Open [Purchases](app:/money/purchases) and tap [Recurring costs](app:/money/recurring-costs). The list shows each running contract with its supplier, its price and when it is next expected. **Ended** shows those that are over.
+2. Tap **New recurring cost**. You need no bill for it.
+3. Choose the **Supplier**, say what it is for, and enter the **Amount** and the day of the first payment.
+4. Set how often it comes back under **Every**. Under **Ends** say when it stops: **When you end it**, **After a number of times** or **On a day**.
+5. Tap **Schedule it**.
+
+**Good to know**
+
+- **From where you are.** **This comes back regularly** opens the same form with what is known there: on a supplier's page, in a supplier bill and on a movement of money out of the bank. An approved bill that a bank debit paid offers **This comes back every month**.
+- **A first day in the past.** The form says how many past periods will be expected once you save. You match their bills afterwards.
+- **A supplier with a running contract.** From a bill, a debit or the supplier, DesKilo first asks whether this is one of its bills. Tap the contract to match it, such as **Match to Internet, €24.99**, or **Another one** to enter a second contract.
+- Rents are not listed here: see [The premises lease](help:user.money.purchases.lease) and [Rented rooms](help:user.money.purchases.rented-rooms). What you advance yourself and get back is something else: see [Scheduled expenses](help:user.money.expenses.schedule).
+- It needs **Capture supplier bills**, and **Scheduled expenses** switched on in [Features](help:user.features.switch).
+
+**See also:** [Match the bills of a recurring cost](help:user.money.purchases.recurring-bills) · [Change the price of a recurring cost, or end it](help:user.money.purchases.recurring-change)
+
+### Match the bills of a recurring cost
+
+**Audience:** Owner · Administrator with the permission
+
+A bill or a bank debit has come, and you want it to take the place of what the contract expected.
+
+**Steps**
+
+1. Open [Recurring costs](app:/money/recurring-costs) and tap the contract. Under **Commitments** each period is **Expected**, **Partly matched** or **Matched**.
+2. Tap **Match a bill** on a period. Choose the **Bill** and the **Line of the bill**, and enter the **Amount covered**.
+3. If only the bank debit is there, open its movement in [Bank statements](app:/money/bank). Under **Expected by a contract** choose the period it pays, then tap **Record the supplier's bill**.
+4. The form names the period. Once saved, the bill goes to approval and is matched to that period.
+
+**Good to know**
+
+- A matched bill replaces what was expected; it never adds a second cost.
+- **Do not match to this period** in the form makes it a bill like any other.
+- If the bill was saved but not matched, DesKilo says so. Match it on the contract's page.
+- A bill that differs from the price, and a wrong match, are handled as for a rent: see [Rent commitments and the bills that meet them](help:user.money.purchases.commitments).
+
+**See also:** [Fill in a supplier bill](help:user.money.purchases.bill-form) · [Map the bank movements](help:user.money.bank.lines)
+
+### Change the price of a recurring cost, or end it
+
+**Audience:** Owner · Administrator with the permission
+
+The supplier charges a new price, or the contract is over.
+
+**Steps**
+
+1. Open [Recurring costs](app:/money/recurring-costs) and tap the contract.
+2. For another price, tap **New price**. Enter the **Amount** and, under **Counts from**, the first day. The form says from which period the price counts. Tap **Save the new price**.
+3. To stop the contract, tap **End**, choose the **Last day** and, if you like, a reason. Tap **End** again.
+
+**Good to know**
+
+- Earlier periods keep their price. The contract's page lists every price under **Prices**.
+- A period that is already matched to a bill, or has a price of its own, keeps it: choose a later day for the new price.
+- What is expected after the last day goes away. Periods matched to a bill stay.
+
+**See also:** [Recurring costs](help:user.money.purchases.recurring)
 
 ### The premises lease
 
@@ -3229,7 +3345,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 **Steps**
 
 1. Open [Bank statements](app:/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**.
-2. Money in: tap the movement and pick the invoice it pays. The likely ones come first, each with its reason: *Amount equal, number in the text, 2 days apart*. **Review the payment** opens and shows, for each invoice, what is open, what this payment covers and what is still due. Check it and tap the button that names the amount, such as **Confirm €150.00 for 2 invoices**. When some invoices add up to exactly the amount received, they are already chosen. **Confirm 1 match by reference** confirms in one go the movements whose reference names one invoice for exactly what it owes.
+2. Money in: tap the movement and pick the invoice it pays. The likely ones come first, each with its reason: *Amount equal, number in the text, 2 days apart*. **Review the payment** opens and shows, for each invoice, what is open, what this payment covers and what is still due. Check it and tap the button that names the amount, such as **Confirm €150.00 for 2 invoices**. When some invoices add up to exactly the amount received, they are already chosen. When DesKilo is sure of some movements, one button names them with their total, such as **Confirm the 3 sure matches · €1,234.00**. Sure means: the bank's text names one open invoice, by its number or its reference, and the amount is exactly what it still owes. The list opens before anything is written; take the tick off what you do not want and confirm. A match that fails is named with its reason, the others stay done, and **Try again** sends only what is left.
 3. Money in from a customer with no invoice yet: tap **No invoice yet: a customer's payment**, choose the **Customer** and tap **Record the payment**. The movement then reads as that customer's payment, to assign in Invoices.
 4. A customer's payment waiting to be assigned: tap it, then **Open Invoices** to assign it under **To do** to one invoice or several, **Match to an invoice** to settle one invoice here, or **Take back** when it is not this customer's money.
 5. Money out: tap the movement. Pick the payment already recorded as made, or under **Open bills it pays** the supplier's bill it paid. DesKilo shows what the bill owes, what this movement pays and what is still due. Tap the button that names the amount, such as **Confirm €300.00 for bill F-2041**. A bill is suggested when the movement went to the supplier's IBAN, or names the supplier, and pays exactly what remains of it.
@@ -3242,13 +3358,17 @@ Each movement of an imported statement waits until a person says what it is. A s
 12. Money that came back: tap the movement in. **A payment that came back?** proposes the payments out of the same account of the same amount, the nearest day first, and comes first when the bank's label says a direct debit was returned. Fill in **Why it came back** and tap **Confirm the return**, or **Decide otherwise** to go on to the other choices.
 13. Money in that a supplier pays back: tap the movement. **Money a supplier pays back?** lists what your suppliers still owe from their credit notes, the payer's first, each with its amount: *Refund of Fibre Nord, credit note GS-7*. Tap the one it pays back and the movement is matched, or **Decide otherwise** to go on to the other choices. On a wide window the same credit notes stand beside the movement, above the invoices.
 14. Money out for a bill that is not ready to be paid: tap the movement. DesKilo names the bill of that supplier for the same amount and says why it waits, such as *FN-9, €49.90, is on hold: it differs from the goods accepted*. Tap **Open the bill** to read it. Release, approve or complete it in [Purchases](app:/money/purchases), then confirm the payment here. **Record the supplier's bill** is for a bill you have not recorded yet.
+15. Money out for a bill that is right and paid: record it from the movement with **Record the supplier's bill**, or open the movement it was recorded from, then tap **The bill is right and paid · €793.43**. The bill is approved and the movement is matched to it. The button is there when you may approve that bill and the bill has its date, the currency of the movement and exactly the amount that is left of it. Otherwise DesKilo says why, such as *The bill is €10.00 higher.* or *Waiting for: Marc to approve the bill*. If somebody changes the bill in the meantime, nothing is approved and you see the bill as it is now.
 
 **Good to know**
 
+- On top of each statement one line says whether it is complete: *Opening €100.00 + movements €40.00 = closing €140.00 · It adds up*. Below it stands **Follows the last statement**, or how much is missing, such as *€50.00 missing between two statements*: then import the statement between the two. *5 of 6 explained* counts the movements that wait for nobody any more. The preview says the same before you import a file.
+- **Bank reconciliation report** begins with that line and then lists the movements under **Matched**, **Set aside** and **Open**, each list with its total. What the report cannot know stands once, at its end.
 - While you review a payment you can change an amount, remove an invoice or tap **Add another invoice**. **Change invoice** goes back to the list, and **Change customer** starts again with another customer.
 - A payment that covers less than the invoice leaves the rest open; no note is asked. What is paid beyond the invoices stays as credit of the customer. For a single invoice you can instead create a credit note for the excess, or accept the payment anyway with a note.
 - When saving fails, the review stays open with everything as you entered it: tap **Try again**, and the payment is still booked only once. After **No answer yet**, tap **Check again**: DesKilo reads the movement and tells you whether the payment is booked.
 - A movement in that paid several invoices, or left a credit, says so: *2 invoices · €150.00 allocated · €0.00 credit*. Tap a mapped movement to see each invoice it paid, also through a credit note, with its amount and what is still due; tap an invoice to open it. **Undo** is a separate button there and asks for a reason.
+- **One payment for several customers.** The payout of a card terminal, for example €245.00, often holds the money of several customers. When the invoices of that day or the day before add up exactly in one way only, the movement proposes them with every name: check them and confirm once. Without a proposal, choose the first invoice and add the others with **Add another invoice**; search by name, number or amount. What is left stays free on the movement: the list says *2 invoices · €235.00 allocated · €10.00 free* and still counts it as to do. Tap it to add the next invoice, or to undo the part of one customer. A movement recorded as the payment of one customer has to be taken back before another customer can use it.
 - One invoice of several is undone alone: tap the movement, then the undo symbol beside the invoice, and say why. That invoice owes the amount again, the other invoices stay paid, and the money is free for another invoice of the same customer: **Allocate remaining**, with the amount, gives it to one. A match that made a credit note is not undone this way.
 - Every decision is undone from the movement, with a reason that stays on record: **Undo** reopens the invoice or the payment out. Undoing a bill paid from a movement leaves the bill paid unless you also switch on **Also reverse the payment of the bill: the bill is open again**.
 - **Take back** reverses a customer's payment by a correction on their account and opens the movement again. A payment already assigned to an invoice is first undone there.
@@ -3422,7 +3542,7 @@ A supplier has contacts, each with a role, and one of them is its preferred purc
 
 **Audience:** Administrator · Owner
 
-Open **Purchases** and then **Suppliers**. Each supplier's outstanding balance is separate from its annual purchase-document spend, and amounts in different currencies are shown separately. An amount on hold is part of the outstanding balance but is not currently payable.
+**Suppliers** is in the menu as soon as **Purchases** or **Supplies from expenses** is switched on. Open **Purchases** and then **Suppliers**. Each supplier's outstanding balance is separate from its annual purchase-document spend, and amounts in different currencies are shown separately. An amount on hold is part of the outstanding balance but is not currently payable.
 
 Choose **View supplier payables** to see that supplier's bills and their remaining amounts. Use **Load more** when offered. If the balance or list is unavailable, retry rather than treating it as zero. The workspace needs Purchases enabled and you need permission to view finances or manage purchases.
 
@@ -3629,9 +3749,9 @@ When the customer wants the goods by a certain day, set **Wanted by**. That day 
 
 Once the customer has answered, choose **Record the answer** on a sent quote: you record their answer as the issuer (accepted or declined, the date, how it reached you); it is your record, not their signature, and an offer past its date can no longer be accepted. For an accepted quote choose **Invoice this quote**, set the dates and **Check the invoice**: the invoice is previewed from the accepted revision and set against what was accepted. If it differs (the date, the customer's details or the tax facts changed) you confirm that you reviewed it; what cannot be issued yet is named. Then **Issue the invoice**: one quote makes one invoice, whatever happens next to that invoice.
 
-How long a new quote stays valid when you state no end date, and the longest validity you accept, are your own settings: **Default validity of a quote** (30 days to begin with) and **Longest validity of a quote** (365 days to begin with), in the workspace settings. A longer validity is refused when the quote is saved.
+How long a new quote stays valid when you state no end date, and the longest validity you accept, are your own settings: **A new quote is valid for** (30 days to begin with) and **A quote may be valid for at most** (365 days to begin with), in the workspace settings. A longer validity is refused when the quote is saved.
 
-**Line numbers.** Each line of a quote or a sales order has a number of up to four digits, and the lines stand in the order of their numbers. A new document numbers its lines 0010, 0020, 0030; a line added at the end takes the last number plus 10. The arrows beside a line's number move it up or down: it takes a number between its new neighbours (half the first one at the top) and the other lines keep theirs. Only when no number is free there do the following lines move up by one, as far as the next gap, and a note names the lines that changed. You may type a number yourself, as you want it written (007 stays 007): digits only, from 1 to 9999, and not one another line already has (007 and 0007 are the same number). **Renumber lines** sets every line back to 0010, 0020, …. An order made from a quote keeps the quote's numbers, and the printed quote and order confirmation show them. The gap of 10 is your setting **Line number step of quotes and orders**, in the workspace settings.
+**Line numbers.** Each line of a quote or a sales order has a number of up to four digits, and the lines stand in the order of their numbers. A new document numbers its lines 0010, 0020, 0030; a line added at the end takes the last number plus 10. The arrows beside a line's number move it up or down: it takes a number between its new neighbours (half the first one at the top) and the other lines keep theirs. Only when no number is free there do the following lines move up by one, as far as the next gap, and a note names the lines that changed. You may type a number yourself, as you want it written (007 stays 007): digits only, from 1 to 9999, and not one another line already has (007 and 0007 are the same number). **Renumber lines** sets every line back to 0010, 0020, …. An order made from a quote keeps the quote's numbers, and the printed quote and order confirmation show them. The gap of 10 is your setting **Lines of quotes and orders are numbered in steps of**, in the workspace settings.
 
 On a sent quote, **Share the PDF** opens the offer as a document: a quote, with its own reference and how long it is valid, the customer, the lines and what they come to as they were frozen when it was sent (the net, the VAT per rate and the total). It is never an invoice and carries no invoice number. You can view it, save it or share it.
 
@@ -3671,7 +3791,7 @@ A confirmed order never changes. Under **Corrections**, **Amend** opens another 
 
 **Paid in advance.** When money comes in before the invoice, open the confirmed order and choose **Record a payment**: the customer is the order's, the method the one agreed on it, and the amount what is left of its total; change what differs. The payments of one order never pass its total. Like every payment you record for somebody else, it waits for its confirmation, and until then the order says that the amount awaits it. A customer without an account cannot confirm it, so your validators do: somebody other than you, or you as the owner where the validation rule for payments says **The owner may validate their own**. Then the order says how much was received in advance, and the money is a credit on the customer's account. It is no invoice and no VAT is worked out on it: depending on the law your business is under, an advance may need an invoice of its own. Once the order is invoiced, it proposes **Assign … to this invoice**, which opens the payment with the customer's open invoices; nothing is assigned by itself. If you cancel the order, the credit stays on the customer's account. Once the order is invoiced, a payment is recorded on its invoice, like on any other: open it and tap **Payment received**, with the same method and what is still due already filled in; see [Follow one invoice](help:user.invoicing.open).
 
-**A discount on the order.** Under **Order discount** in the editor, give a percentage from 0 to 100 on the whole order. Each line that sells something of your catalogue then costs its list price less that percentage, and reads **Order discount** with the list price and the percentage beside it. It stands in place of what was agreed with the customer and of a promotion, also when those are lower: beside the line you still read what the **negotiated price would be**. Prices entered by hand stay, and so do lines that sell nothing of the catalogue, a delivery charge for example, and items without a list price. The discount is always taken from the list price, so it counts once however often you save. Empty the field and save, and the lines take their configured prices again. An amendment keeps the discount and the confirmed prices; change the discount there and its lines are priced again. The largest discount allowed is the setting **Largest discount on an order (%)**. A quotation has no such discount.
+**A discount on the order.** Under **Order discount** in the editor, give a percentage from 0 to 100 on the whole order. Each line that sells something of your catalogue then costs its list price less that percentage, and reads **Order discount** with the list price and the percentage beside it. It stands in place of what was agreed with the customer and of a promotion, also when those are lower: beside the line you still read what the **negotiated price would be**. Prices entered by hand stay, and so do lines that sell nothing of the catalogue, a delivery charge for example, and items without a list price. The discount is always taken from the list price, so it counts once however often you save. Empty the field and save, and the lines take their configured prices again. An amendment keeps the discount and the confirmed prices; change the discount there and its lines are priced again. The largest discount allowed is the setting **Largest discount on an order**. A quotation has no such discount.
 
 **Whom to talk to.** A customer's record lists, under **Contacts**, the persons you know at that customer (shown while sales orders are on). Whoever manages the customers adds one with **New contact**: a name, a function, an e-mail, a phone and a note, and may make one the **Preferred contact**. **Retire** keeps a contact on the orders that name it but suggests it for nothing new, and **Bring back** undoes it; **Erase** removes the person's data from the customer, and an order that named them keeps its own copy. In the order editor, **Contact** suggests the customer's contacts, the preferred one first, then, when the customer is linked to another business, the persons on that business's published card. Choose **Another person** to type someone, and **Save as contact** to keep them as a contact of the customer. The order keeps a copy of the person; once the order is confirmed, that copy is fixed, so a contact changed or erased later leaves it as it was. The order's page says **Contact:**, and sharing its confirmation proposes the contact's e-mail first, else the customer's.
 
@@ -4026,6 +4146,8 @@ Press **Open the till**, type the **Float in the drawer** (or, when your busines
 
 A count that differs from the expected cash is closed only with its reason, which the till asks for: one of the business's reasons for a **Count difference**. After the close the till says what was expected, what was counted and the difference. Card payments still unanswered are listed apart and never counted as cash. A closed count is never changed: money found later is recorded with **Paid in or out** in the till's next session.
 
+**A second person for a difference.** Under **Second person for a cash difference** in the settings the business chooses **Never**, **Always** or **Above the limit**, with the amount in **Cash difference limit without a second person**; too much counts like too little. A close that needs one is refused, and nothing of it is kept, until somebody else who may see the finances types their PIN; the count and its reason stay as you entered them. The close and the day's report then name who approved, or say that it was decided alone because nobody else could. Cash taken out by hand with **Paid in or out** has a limit of its own, **Largest paid-out without approval**: above it, only someone who may record outgoing payments records it.
+
 **Sales not sent yet**. Cash this device sold offline in the session and has not sent yet is not in the expected cash. The close says how many sales and how much cash wait on this device, and that a difference they explain is that cash; **Send them now** sends them and reads the expected cash again. While they wait, only a manager closes, with **Close anyway: the sales stay on this device for a manager**. The close speaks of this device only: another device of the session keeps its own sales and sends them itself.
 
 **Cash reasons**. The reasons are kept on **Master data** › **Cash reasons**, where someone who may configure the tills edits them. Every business has **Change**, **Expense**, **Counting error** and **Other**, named by the app in every language. **Add a reason** gives one of your own with its **Name** (as you type it) and what it is **Used for**: **Paid in**, **Paid out** or a **Count difference**. A reason marked **Archived** is no longer offered; the entries recorded with it keep it. The reasons a business used to type as one list became its reasons once, its own words as it typed them. With the **Cash reasons** feature off, the till still offers the reasons as they are, and none is edited. A reason may also be used for a **Changed price** or a **Stock count difference**: **Goodwill** and **Damaged** come for a changed price, and **Counting error** and **Other** serve a stock count too. With **Stock count reasons** on, a count that differs names one in **Reason** beside its words.
@@ -4042,7 +4164,7 @@ In Germany a till's sale is final once a TSE (technical security system) signs i
 
 Each sale of a German till then has one TSE transaction from its first line: the first article put in the basket starts it, each change of the basket updates the same transaction, and the payment finishes it and signs the sale. Once the payment is asked, the basket waits for the TSE's answer: to change it, the sale's payment is cancelled first, and once signed the sale is finalized as signed. A sale left before its payment (the basket emptied, or dropped for the next customer) has its transaction cancelled at the TSE, and a sale still open when its till session closes is cancelled then; whatever could not reach the TSE is cancelled there as soon as it answers again. When the till has not reached the TSE yet, it asks it once more before it refuses the sale, never in a loop. The receipt prints the TSE transaction, its start and end, the signature counter, the signature, the TSE serial and the till serial, and the TSE's QR code. When the TSE cannot be reached the sale is still final, the outage is recorded, and the receipt prints **TSE failure: this receipt is not signed by the TSE**. A correction of a German sale (a return or a void of its lines) is signed the same way, as its own transaction with the amounts it credits, negative, and its receipt prints them; with the TSE out of reach it is final with its outage. Money given back for a correction, and cash paid in or out of a drawer, are signed too, each as its own transaction; with the TSE out of reach they are recorded with the outage. In the Demo, the Leipzig house's till is German: one mug signed by the TSE and taken back, the return signed too, and a second one sold while the TSE was out of reach.
 
-**Commissioning.** A till sells only once it is commissioned where it stands. The till's readiness (the check-list button on the till) lists, under **Commissioning**, what the country asks for: in France under the register obligation the **Certificate or attestation of the app release** and the **Installation id of the till**; in Germany the **TSE certification** of the connected TSS, each till's **Client registration of the till at the TSE provider**, and a TSE connected **Live** (a test TSS commissions nothing). The owner records each with **Record evidence**: its reference, the app release it covers where it covers one, and optionally until when it is valid. Evidence recorded for another release, another site or another TSS, or past its date, no longer counts. Without it the owner may **Grant an exemption** with its **Basis** and the day it **Expires on**, both required; the readiness then says **Exempt until** that day, and after it the till is not commissioned again. The commissioning is checked again when a till opens and before each sale is numbered. A cashier sees the state and its dates; the evidence, the exemption's basis and an outage's reason are shown to the owner and to whom manages the sites. In Germany a till whose TSE does not answer keeps selling, each receipt printing **TSE failure** and when the outage started; once the outage is older than the **TSE outage cutoff (hours)** (a counter setting, 48 by default: a product default, not a legal threshold, to be confirmed by a tax adviser), new sales are refused until the TSE answers or the owner presses **Reopen selling** and gives a **Reason**, which reopens selling for one more period. By default the commissioning only warns: a till not commissioned keeps opening and selling under a notice saying what is missing, each session and receipt records it, and the outage cutoff only warns too. The owner turns **Till commissioning** to **Enforce** with **Change the commissioning mode**, accepted only once the evidence or an exemption is in place; the refusals above then apply.
+**Commissioning.** A till sells only once it is commissioned where it stands. The till's readiness (the check-list button on the till) lists, under **Commissioning**, what the country asks for: in France under the register obligation the **Certificate or attestation of the app release** and the **Installation id of the till**; in Germany the **TSE certification** of the connected TSS, each till's **Client registration of the till at the TSE provider**, and a TSE connected **Live** (a test TSS commissions nothing). The owner records each with **Record evidence**: its reference, the app release it covers where it covers one, and optionally until when it is valid. Evidence recorded for another release, another site or another TSS, or past its date, no longer counts. Without it the owner may **Grant an exemption** with its **Basis** and the day it **Expires on**, both required; the readiness then says **Exempt until** that day, and after it the till is not commissioned again. The commissioning is checked again when a till opens and before each sale is numbered. A cashier sees the state and its dates; the evidence, the exemption's basis and an outage's reason are shown to the owner and to whom manages the sites. In Germany a till whose TSE does not answer keeps selling, each receipt printing **TSE failure** and when the outage started; once the outage is older than **The till goes on without its TSE for** allows (a counter setting, 48 hours by default: a product default, not a legal threshold, to be confirmed by a tax adviser), new sales are refused until the TSE answers or the owner presses **Reopen selling** and gives a **Reason**, which reopens selling for one more period. By default the commissioning only warns: a till not commissioned keeps opening and selling under a notice saying what is missing, each session and receipt records it, and the outage cutoff only warns too. The owner turns **Till commissioning** to **Enforce** with **Change the commissioning mode**, accepted only once the evidence or an exemption is in place; the refusals above then apply.
 
 #### Tax export and registration sheet (Germany)
 
@@ -4128,7 +4250,7 @@ Turn on **Selling offline, cash only** (it needs the till sessions feature). Whe
 
 The till looks for its connection again by itself, and **Look for the connection now** does it at once. When the connection is back, the sales are sent in order, each under the number it was made with, so a sale already received is never counted twice. The till then says how many were recorded and, for each sale the server refused, why (for example the price changed beyond what is allowed, or the item is no longer sold); the cash of a refused sale stays in the drawer count. If the session was closed meanwhile, the till says: "The session was closed: these sales stay on the device for a manager." The sales stay on the device until a manager has dealt with them.
 
-Three settings of the business bound what is accepted: **Longest offline period (minutes)**, **Most offline sales per till session** and **Price difference allowed offline (%)**. If the offline data of the device cannot be read, nothing is sold offline, and the till says why. Data written by a newer version of the app waits for the app to be updated: nothing is dropped. If the device's storage did not answer, **Read again** tries once more. Data that can be read but does not add up is repaired by a manager with **Repair the offline data**: every sale that can be told apart is kept once and sent, and two different sales under one number are held back. Data that cannot be read at all is dropped by a manager with **Discard the offline data**, after a warning: the sales in it are not sent. Before a repair or a discard, the data is kept aside on the device as it was, with who decided; if there is no room for that copy, nothing is dropped. Only someone who may lay out the tills repairs or discards; a cashier is told that a manager decides.
+Three settings of the business bound what is accepted: **The till may sell without a connection for**, **Sales without a connection per till session at most** and **The price of a sale without a connection may differ by**. If the offline data of the device cannot be read, nothing is sold offline, and the till says why. Data written by a newer version of the app waits for the app to be updated: nothing is dropped. If the device's storage did not answer, **Read again** tries once more. Data that can be read but does not add up is repaired by a manager with **Repair the offline data**: every sale that can be told apart is kept once and sent, and two different sales under one number are held back. Data that cannot be read at all is dropped by a manager with **Discard the offline data**, after a warning: the sales in it are not sent. Before a repair or a discard, the data is kept aside on the device as it was, with who decided; if there is no room for that copy, nothing is dropped. Only someone who may lay out the tills repairs or discards; a cashier is told that a manager decides.
 
 ### Receipts and card answers at the till
 
@@ -4139,6 +4261,8 @@ You take a card at the counter, or a sale needs to be corrected afterwards, and 
 **Take card** asks the terminal for the total; the terminal's answer decides the sale: **Accepted** makes it, **Declined** leaves the basket to be paid another way, and **No answer** leaves the sale under **Waiting for a card answer** in **Counter receipts** (opened with **Receipts** from the till), where it is never asked again. Someone who may see the finances records what the terminal showed, and the sale is completed once.
 
 **Counter receipts** lists what the till made. **Correct this sale** issues a correction as a new receipt that cites the original, for the quantity of each line you name (at most what the line has left) with a **Reason**. **Give money back** gives back the amount of a correction (at most what it credits) and the goods taken back are recorded against it; nothing is ever given back twice.
+
+**A second person for a refund.** Your business can ask that somebody else approves money given back: under **Second person for a refund** in the settings it is **Never** (as long as nobody chooses otherwise), **Always** or **Above the limit**, with the amount in **Refund limit without a second person**. What counts is everything given back for the same sale, over all its corrections, and for a payment of an invoice taken back everything given back at the till for that invoice. The till then asks for the approval: choose who approves, and they type their PIN on this device. The refund goes on at once. **Cancel** keeps the refund open with everything you entered. Only people who may record outgoing payments are offered, and never yourself; after several wrong PINs their approvals are locked for a while. Where nobody else may approve, you go on alone, and the activity log and the audit trail say so. A till without a connection gives no money back: the refund waits until it is online again.
 
 ### Tagged pieces at the till
 
@@ -4890,11 +5014,11 @@ You want to turn one single feature on or off.
 
 You run a studio, a practice or a salon rather than a coworking space, and want the app to match. The setup guide asks it on its first step; you can change it here later.
 
-<!-- image: user-workspace-settings--business-kind -->
+![](assets/help/images/user-workspace-settings--business-kind.en.b254ff59b.jpg)
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings).
+1. Open [Workspace](app:/workspace-settings?section=business), section **Business**.
 2. Tap **What kind of business is it?**, choose a kind and, if the business is several things, tick further kinds below (optional).
 3. Read the lists **Comes on** and **Goes off**, untick what you do not want, then tap **Use this**.
 
@@ -4909,6 +5033,7 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 - **Freelancer** is for one person who sells services to customers: it keeps places off and switches on invoicing, billing customers, quotes and purchases, and never a provider, messages or a public page.
 - **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist, corner shop, wholesale or another shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till; RFID tags are offered, never proposed.
+- **Association** is for a club, an association or a cooperative. It keeps places off and proposes a fee for each member, invoices, purchases, messages, documents and events. An expense or a payment waits for a decision; whoever is alone decides alone.
 - Me names the kind each of your businesses set, beside its country and currency.
 
 **See also:** [Features](help:user.features.processes)
@@ -4917,14 +5042,14 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 **Audience:** Owner · Administrator with the permission
 
-You want the space to know where it is established. **Workspace** opens on **General details**.
+You want the space to know where it is established. **Workspace** lists its sections: on a computer the list stays beside the section you read, on a phone the list comes first and a section opens in its place.
 
-![](assets/help/images/user-workspace-settings--country.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--country.en.b254ff59b.jpg)
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings).
-2. Under **General details**, pick the **Country**.
+1. Open [Workspace](app:/workspace-settings?section=general), section **General details**.
+2. Pick the **Country**.
 3. Tap **Save** at the bottom.
 
 **Good to know**
@@ -4941,11 +5066,11 @@ You want the space to know where it is established. **Workspace** opens on **Gen
 
 You want prices and days to be counted the way your space counts them.
 
-![](assets/help/images/user-workspace-settings--currency-timezone.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--currency-timezone.en.b254ff59b.jpg)
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), under **General details**, pick the **Currency**.
+1. In [Workspace](app:/workspace-settings?section=general), under **General details**, pick the **Currency**.
 2. Search for the **Time zone** and choose it.
 3. Tap **Save**.
 
@@ -4962,11 +5087,11 @@ You want prices and days to be counted the way your space counts them.
 
 You want invitations and documents to speak the language of your community.
 
-![](assets/help/images/user-workspace-settings--language.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--language.en.b254ff59b.jpg)
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), under **General details**, open **Workspace language**.
+1. In [Workspace](app:/workspace-settings?section=general), under **General details**, open **Workspace language**.
 2. Pick a language, or **Sender's app language**.
 3. Tap **Save**.
 
@@ -4983,11 +5108,11 @@ You want invitations and documents to speak the language of your community.
 
 You want your invoices and letters printed on the paper your country uses.
 
-<!-- image: user-workspace-settings--paper -->
+![](assets/help/images/user-workspace-settings--paper.en.b254ff59b.jpg)
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), under **General details**, open **Paper of the documents**.
+1. In [Workspace](app:/workspace-settings?section=general), under **General details**, open **Paper of the documents**.
 2. Keep the paper usual in your country, or pick another one it allows.
 3. Tap **Save**.
 
@@ -5010,7 +5135,7 @@ Master data is the lists your business is set up with and that its pickers read:
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Master data**, or choose **Master data** under **Workspace setup** in the menu.
+1. In [Workspace](app:/workspace-settings?section=appearance), open **Master data**, or choose **Master data** under **Workspace setup** in the menu.
 2. Type in **Search** to keep only the cards whose name matches.
 3. Tap a card and edit its records on the screen it opens.
 
@@ -5062,7 +5187,7 @@ You keep the rooms your sessions are given in: their kind and how many people ea
 
 - The card shows when the **Classes and appointments** feature is on and you may manage the services.
 - Two rooms in use never share a name. A room is never deleted: retire it, and bring it back from the retired list.
-- **Kind of room** is matched with the kind of room a service asks for; leave it empty for any kind.
+- **Kind of room** is matched with the kind of room a service asks for; leave it empty for any kind. Choose one from the list, or make another one with **New kind**; two spellings of the same word are one kind.
 
 **See also:** [Practitioners](help:user.sessions.practitioners)
 
@@ -5083,6 +5208,7 @@ You keep who gives your sessions, the services each one gives, and when they wor
 - Only services offered as a session can be chosen: with none, the sheet says so.
 - The public page shows a practitioner only once they agreed to it themselves; changing the name or the lines asks again.
 - A practitioner is never deleted: retire them, and bring them back from the retired list.
+- **Account** links the person to their membership: open them and tap **Change**, then choose an active member who is no practitioner yet. They then find the classes they give under their own, and are told; **Take the link back** ends it, and statements confirmed for them stay theirs. It is written at once, not with **Save**, and asks for the right to manage the services and the right to manage the members.
 - A teacher who runs their own business on the app can be linked to it, with its consent: open the teacher and use **Linked business** (see [Work with a linked business](help:user.money.customers.link) for the code).
 
 #### Hours and exceptions
@@ -5110,7 +5236,7 @@ You put your classes on the week once; their sessions are made for the coming we
 **Steps**
 
 1. Open **Master data** and tap **Timetable**.
-2. Tap **Add a class to the week**, choose the **Class**, the **Teachers and organisers** (the **Practitioner**, where one person leads each class), the **Room** and the **Day**, and set the time.
+2. Tap **Add a class to the week**, choose the **Class** or **New class** (see [Your first class](help:user.sessions.timetable.first)), the **Teachers and organisers** (the **Practitioner**, where one person leads each class), the **Room** or **No room yet**, and the **Day**. Set the **Start time**.
 3. Check **Duration in minutes** and **Places** (they start from the class's own) and the **First day**, then save: the page says how many sessions were made.
 
 **Good to know**
@@ -5120,11 +5246,27 @@ You put your classes on the week once; their sessions are made for the coming we
 - A session is never made on a closure day or a public holiday; a Saturday or Sunday class is made like any other.
 - Tap the line at the top that says how many weeks ahead sessions are made, then **Weeks ahead**, to change how many weeks ahead the sessions are made; every hour the next ones are added.
 - A practitioner or a room already busy at that time is refused, and the message names the day.
-- **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
+- Under **More**, **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
 - Retiring an entry takes away its sessions nobody booked; a booked session stays as it is. **Retired** lists such classes, to bring them back.
 - When you plan a class you give yourself and have not agreed to be named, the class form asks once: **Show my name to clients**. Only you can agree.
 
 **See also:** [Plan classes in the Calendar](help:user.sessions.planner) · [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
+
+#### Your first class
+
+A studio with no classes, teachers or rooms yet puts its first class on the timetable in one form.
+
+1. In **Timetable**, tap **Add a class to the week**. **New class**, **You** and **No room yet** are already chosen.
+2. Fill in the **Name of the class** and its **Price**. Under the price stands what a customer pays.
+3. Tap each **Day** the class is given on, and set the **Start time**.
+4. Check **Duration in minutes** (60) and **Places** (12, or as many as the room holds when it holds fewer), then tap **Save**.
+
+- Several days are saved at once, each with the same time. Each day then stands on the timetable by itself: open it to change that day alone.
+- The class is then one of your **Services**, and whoever gives it one of your **Practitioners**. **You** links your own account; customers read your name only once you agree to it.
+- A class with **No room yet** can be booked: the timetable and the Calendar say so, and customers read no place. Open it later and choose the **Room**.
+- When a day cannot be saved, because the teacher or the room is taken, nothing is saved and the form keeps what you typed.
+
+**See also:** [Offered as a session](help:user.money.services.session) · [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
 
 #### A course on the timetable
 
@@ -5268,7 +5410,7 @@ Some classes are joined on request: you ask, and the studio accepts or declines.
 **Good to know**
 
 - A request holds no place while it waits. Accepted, your place is booked with the class's rules and what pays for it checked again, and you are told. If the class is full by then, the acceptance is refused and the request keeps waiting, or you go on the waiting list, as the business sets it (**Classes: accepting a request when full**).
-- Requests close 24 hours before the start unless the business changes it (**Classes: requests close before the start**); a request still waiting then lapses.
+- Requests close 24 hours before the start unless the business changes it (**Classes: requests close before the start by**); a request still waiting then lapses.
 - The message holds at most 280 characters unless the business changes it (**Classes: length of a request’s message**); at 0 no message is offered.
 - A request not accepted says so on the class, with the reason when one was given; you may ask again.
 - A course is asked for once, for all its sessions, with **Ask for the course** ([Book a course](help:user.sessions.course)).
@@ -5363,7 +5505,7 @@ When the business gives appointments (a massage, a private class), you book one 
 - Your appointment then appears in **Classes** like a class of one person. While its free cancellation lasts, **Move** beside it opens the free times of the same service: pick one and tap **Move to**. A deposit, paid or still held, and the price follow it to the new time, and the old time is free again.
 - **Cancel** frees the time. Cancelled in time, a paid deposit is returned by a credit note; an unpaid one is cancelled by a credit note, as when its hold ends. Cancelled after the free cancellation, or when you do not come, the service's rules may keep the deposit: the business treats it as its owner chose.
 - When the appointment took place, the rest of the price (the price less the deposit) is invoiced to you, naming the deposit invoice; the two add up to the price.
-- For the business: on the **Services** page, **Deposits kept on a late cancellation** sets how a kept deposit is treated: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. The treatment your country suggests is preselected; confirm it with your accountant, then tap **Confirm this choice**. Until you do, every deposit is returned. The settings' history keeps who chose and when. A credit note is settled with the person as any credit note is (refunded, or set against an invoice); nothing is refunded automatically.
+- For the business: under **Settings values**, below the settings of the appointments and while a deposit is asked (by the business or by one of its services), **Deposits kept on a late cancellation** sets how a kept deposit is treated: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. The treatment your country suggests is preselected; confirm it with your accountant, then tap **Confirm this choice**. Until you do, every deposit is returned. The settings' history keeps who chose and when. A credit note is settled with the person as any credit note is (refunded, or set against an invoice); nothing is refunded automatically.
 - In **Me**, an appointment shows as one, beside your classes and your places. An assistant you connected can book an appointment for you, under the same rules.
 
 ### Keep a customer's client record
@@ -5482,9 +5624,9 @@ The people booked into a class, who came and who did not: check them in as they 
 **Good to know**
 
 - You need the rights **See the rosters of classes** to read a roster and **Check people in to classes** to check people in. Administrators have them by default; others receive them through Role management.
-- Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens (minutes before)**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in (minutes before)**, 0 turns it off), never over a place staff marked as not come. Who checks in too early reads when it opens: **Check-in opens at 12:00.**
+- Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens before the start by**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in opens before the start by**, 0 turns it off), never over a place staff marked as not come. Who checks in too early reads when it opens: **Check-in opens at 12:00.**
 - Beside the time a person came, the roster says how when it was not staff: **Checked in from the app** for a person who checked themselves in, **Checked in at the door** for a badge at the door tablet.
-- The attendance closes 30 minutes after the end by default (setting **Classes: attendance closes (minutes after)**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
+- The attendance closes 30 minutes after the end by default (setting **Classes: attendance stays open after the end for**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
 - After the close, a person marked as not come who did come can still count: tap **Report a late check-in** on their row. It is a request the validators decide (validation rule **Late check-in to a class**); the row stays **Did not come** until it is accepted. Accepted, the person counts as checked in and what their place used comes back once; refused, nothing changes. A place is reviewed once, and there is no time limit for asking.
 - On a session of **Mine** still to come, tap **Ask for a substitute** if you cannot give it. Add a note if you wish and tap **Send the request**: those who plan sessions receive it once and decide it (validation rule **Substitute for a session**). You remain the session's practitioner until a planner changes it; while a request is open, a second one for the same session is refused.
 - Above a session's people stands its **Session note**: a short logistical note (the room changed, the mats to bring), at most 500 characters. Tap **Write a note** or **Edit the note**, then **Save the note**; the note shows who wrote it last and when, and an empty note removes it. The session's practitioner and whoever books for any practitioner read and write it; another practitioner sees nothing of it. A client's health or case details never go here: they belong in the client records.
@@ -5629,15 +5771,16 @@ A fee is what a freelance teacher earns for a session or an hour. One statement 
 
 **Steps**
 
-1. Open the teacher from **Practitioners**. Under an engagement that names a supplier, tap **Set a fee** and choose **Per session** or **Per hour**, the amount and the first day, for every service or for one. The fee in force on the day of a session counts.
+1. Open the teacher from **Practitioners**. Under an engagement that names a supplier, tap **Set a fee** and choose **Per session** or **Per hour**, the amount and the first day, for every service or for one. The fee in force on the day of a session counts. With **Share of the worth** you enter a percentage in place of the amount: at 60 % a class worth 149.00, VAT included, earns 89.40. The teacher sees on their statement what each of these classes was worth.
 2. Open **Fee statements** from the menu, choose the month and the supplier, and tap **Make the statement**. Each session is one line with its day, service, minutes, attendance, rate and fee; a session called off stands at 0. **Bring up to date** reads the sessions and the fees again.
-3. Look at **Sessions to settle**: a session without an engagement, without a fee or with its attendance still open is listed there, with the button that leads to what is missing. Settle it, or leave it for the next statement.
+3. Look at **Sessions to settle**: a session without an engagement, without a fee or with its attendance still open is listed there, with the button that leads to what is missing. With a share, a class that somebody has still to pay, or that is not invoiced yet, waits there too. Settle it, or leave it for the next statement.
 4. Tap **Add an adjustment** for an amount beside the sessions, such as travel. A minus sign takes it off.
 5. Once the month is over, tap **Confirm the statement**. The question says what will be owed. After that the lines no longer change, and each teacher reads their own.
 6. When the supplier's invoice comes, enter it under **Purchases**, then tap **Link the supplier’s invoice** on the statement. You can link it before or after confirming.
 
 **Good to know**
 
+- When a payment is refunded or an invoice corrected after the confirmation, the confirmed statement stays as it is. The next open one lists the class under **Classes whose worth changed**, with the worth and the fee then and now. **Take the difference over** opens the correction filled in; nothing is corrected before you save it.
 - What confirming does is set in **Teachers’ fees: when a statement is confirmed**: a bill is made at once, or none is made and the supplier's invoice is awaited. A bill made here is your own record, not the teacher's invoice; it states no tax, and is owed only once a second person approved it.
 - An invoice linked before the bill is approved takes its place. One linked after the approval is filed with it, and must be of the same amount and state no tax. Either way the fees are owed once.
 - **The amounts differ**: if the invoice is of another amount, you see both and the difference. Accept it, and the invoice is what is owed; go back, and nothing changes. If a linked invoice is changed later, the statement shows the difference: correct the bill while it is not approved, or bring the difference onto the next statement as an adjustment.
@@ -5671,7 +5814,7 @@ A business may keep its privacy records: its **Retention policies**, how long it
 
 Your items, quotes and invoices are measured in units, and some units convert into others: 1 km is 1000 m. Every business starts with the usual ones (piece, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); you add your own, such as a cable drum of 50 m.
 
-<!-- image: user-workspace-settings--units -->
+![](assets/help/images/user-workspace-settings--units.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -5715,7 +5858,7 @@ A till board is the small screen at the counter that takes payments. You connect
 - **Found again by itself.** A board connected through this device is connected again by itself when it comes back: after its cable was pulled and plugged in again, after the computer slept, on another port, or when DesKilo starts again. Meanwhile **Boards on this device** says it is looked for, with the tries so far; once the search ends it says the board was not found, and **Forget** stops looking for it. **Stop** on a board ends this too. A board just installed from this device is connected as it starts, without pressing **Connect through this device** again. Each port says what it is (the board's installation port, its own USB, or a port of unknown kind) and why it cannot be used: another app holds it, the computer refuses it, or the driver of the board's USB chip is not installed. In the same **Waits** sheet, **Finding a board again** sets the first try (after 2 seconds), the longest pause between tries (60 seconds), when to stop looking (after 60 minutes) and how long a port waits for a board to name itself (12 seconds). They are kept on this device only.
 - A board with a touchscreen set up to follow the app (its use **auto**) also shows a QR code that changes, and connects itself as a board without a touchscreen does: tap **Connect**, nothing to type.
 - A code a wrong board presents too often is used up (5 times by default). Both numbers are in the business settings: **Board connection code: minutes** and **Board connection code: attempts**.
-- A board sells only for a cashier who authorized it, in their own sign-in. **Board cashier: minutes** (30 by default) is how long one authorization lasts, never longer than the cashier's sign-in; signing out ends it.
+- A board sells only for a cashier who authorized it, in their own sign-in. **A cashier stays signed in at a board for** (30 minutes by default) is how long one authorization lasts, never longer than the cashier's sign-in; signing out ends it.
 - **Sell on a till board.** In **Tills and drawers**, **Till boards** lists the connected boards for whoever may sell. A board that **Asks for a cashier** offers **Sell on this board as me**: from then on it sells in your name, until the time shown (**You sell on it until** …). **End** stops it; the board keeps its basket and asks for a cashier again. In **Devices**, each board says who sells on it and until when, and the owner can **End** it.
 - A board draws at most 6 pages of its till's layout, and 24 keys a page. When the published layout is larger, the board's card in **Devices** says so, and the board keeps the layout it had.
 - **Preview on the board** shows what a board draws of its till's published layout, before you connect a board (once a till is chosen) and on each board's card: every page at the board's proportions, the keys it runs, and the keys it greys out with why: an item no longer sold, a category key whose page it does not draw, or a key it does not run yet (only at the app's till).
@@ -5787,7 +5930,7 @@ Your business has sites abroad, in another country or another currency. Each of 
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Organisation**.
+1. In [Workspace](app:/workspace-settings?section=business), under **Business**, open **Organisation**.
 2. If the business is in no organisation yet, tap **Make this business the head of an organisation** and give it a name.
 3. Tap **Add one of my businesses** to make another business you own a house of the organisation.
 4. Tap **Take out of the organisation** beside a house to make it a business on its own again.
@@ -5836,17 +5979,17 @@ You run two businesses or more and want to see at a glance where each stands tod
 
 You want your postal address on the paper the space sends out.
 
-![](assets/help/images/user-workspace-settings--address.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--address.en.b254ff59b.jpg)
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), under **General details**, fill in **Workspace address**.
-2. Tap **Save**.
+1. In [Workspace](app:/workspace-settings?section=general), under **General details**, tap **Workspace address**: it opens [Legal identity & e-invoicing](app:/legal-identity).
+2. Fill in the street, the post code and the town, then tap **Save**.
 
 **Good to know**
 
-- It is free text, printed as it is on letters and invoices.
-- The structured address that an e-invoice needs is a separate entry, under the legal identity.
+- The address is entered once: letters, invoices and e-invoices all take it from there.
+- Only an owner can change it. Everybody else who opens this page reads it.
 
 **See also:** [Country](help:user.workspace.settings.country)
 
@@ -5856,11 +5999,11 @@ You want your postal address on the paper the space sends out.
 
 You want members to find your community's WhatsApp group.
 
-![](assets/help/images/user-workspace-settings-community--whatsapp-group.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-community--whatsapp-group.en.b254ff59b.jpg)
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Community & invitations**.
+1. In [Workspace](app:/workspace-settings?section=community), open **Community & invitations**.
 2. Paste the group's invite link into **WhatsApp group link**.
 3. Tap **Save**.
 
@@ -5877,11 +6020,11 @@ You want members to find your community's WhatsApp group.
 
 You want invitations to sound like you, in every language you use.
 
-![](assets/help/images/user-workspace-settings-community--invitation-message.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-community--invitation-message.en.b254ff59b.jpg)
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Community & invitations**.
+1. In [Workspace](app:/workspace-settings?section=community), open **Community & invitations**.
 2. Under **Message language**, choose which language's text you are editing.
 3. Write the text. Tap a tag such as {firstName} or {inviteLink} to insert it where the cursor is.
 4. Tap **Save**.
@@ -5900,11 +6043,11 @@ You want invitations to sound like you, in every language you use.
 
 You want everyone who joins to begin with the same subscription and the same rule for when their days run out.
 
-![](assets/help/images/user-workspace-settings-members--defaults.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-members--defaults.en.b254ff59b.jpg)
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **New members**.
+1. In [Workspace](app:/workspace-settings?section=membership), open **New members**.
 2. Set the **Subscription** percentage with the minus and plus buttons.
 3. Choose **Blocked once used up**, **Pay as you go** or **Must buy a package**.
 4. Tap **Save**.
@@ -5926,7 +6069,7 @@ A studio plans in steps of five minutes, an office books by the half day. Say on
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings), tap **Settings values** and go to **Calendar**.
+1. Open [Workspace](app:/workspace-settings), tap **Business** → **Settings values** and go to **Bookings**.
 2. Choose the **Hours shown** and the **Days of a week**, and what the Calendar opens with: **First view on a computer** and **First view on a phone**.
 3. Set **Step when moving** and **Length of a new entry** to the minutes your business works in.
 4. Under **What a colour stands for**, choose whether a colour means the class, the person or the room.
@@ -5945,11 +6088,11 @@ A studio plans in steps of five minutes, an office books by the half day. Say on
 
 You want the app to use your words: another name for a seat, for a status on the plan, for a tab.
 
-![](assets/help/images/user-workspace-settings-wording.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-wording.en.b254ff59b.jpg)
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Appearance & wording** and tap **Wording**.
+1. In [Workspace](app:/workspace-settings?section=appearance), open **Appearance & wording** and tap **Wording**.
 2. Find a word with **Search a word**, or tap **Changed only** to see what you renamed.
 3. Tap the pencil beside it and type your word, per language.
 
@@ -5968,11 +6111,11 @@ You want the app to use your words: another name for a seat, for a status on the
 
 You want the app to wear your colour. Pick one and the app derives its light and dark themes from it.
 
-![](assets/help/images/user-workspace-settings-colours--colours.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--colours.en.b254ff59b.jpg)
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Appearance & wording** and tap **Colours**. The row is there while **Workspace colours** is on in the features.
+1. In [Workspace](app:/workspace-settings?section=appearance), open **Appearance & wording** and tap **Colours**. The row is there while **Workspace colours** is on in the features.
 2. Tap one of the colours, or type a code such as #0F766E into **Colour**.
 3. Check **What it looks like**, in **Light** and **Dark**.
 4. Tap **Save**. **Product colours** removes yours.
@@ -5991,7 +6134,7 @@ You want the app to wear your colour. Pick one and the app derives its light and
 
 You want your space easy to tell apart from the others a person belongs to.
 
-![](assets/help/images/user-workspace-settings-colours--pattern.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--pattern.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -6011,7 +6154,7 @@ You want your space easy to tell apart from the others a person belongs to.
 
 You want a small mark that stands for the space: letters on a colour, or your own logo.
 
-![](assets/help/images/user-workspace-settings-colours--branding.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--branding.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -6033,11 +6176,11 @@ You want a small mark that stands for the space: letters on a colour, or your ow
 
 You drew the plan over a photograph and want the room to show through the furniture.
 
-![](assets/help/images/user-workspace-settings-appearance--desk-transparency.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-appearance--desk-transparency.en.b254ff59b.jpg)
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), open **Appearance & wording**.
+1. In [Workspace](app:/workspace-settings?section=appearance), open **Appearance & wording**.
 2. Drag the **Desk transparency** slider. The value shows as **Opacity**.
 3. Tap **Save**.
 
@@ -6056,11 +6199,11 @@ You want people outside your space to find it and see what it offers.
 
 Choose **Facilities** and **Accessibility** only for facts you can confirm. Leaving a choice unchecked publishes no information about that fact; it does not mean the business is inaccessible. **Opening hours** follow the configured weekdays, working hours and timezone for a business with bookable places. Use **Edit availability** to change them. Until those hours are configured, the page says **Not published**. A business without bookable places can write a regular-hours note in its own timezone. These are regular hours, not a promise of live availability or a list of closures. Saving another field keeps these facts; clearing a choice removes it from the published list.
 
-![](assets/help/images/user-workspace-settings-public-page.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-public-page.en.b254ff59b.jpg)
 
 **Steps**
 
-1. Open [Public workspace page](app:/settings/public-page), or tap it at the top of **Workspace**.
+1. Open [Public workspace page](app:/settings/public-page), or tap it in **Workspace**, under **Business**.
 2. Switch on **Visible in the public directory**.
 3. Choose the kind of host, and complete **Description**, **Public address**, **Public email**, **Public phone** and **Website**.
 4. Tap **Save and preview the external view**.
@@ -6306,11 +6449,11 @@ You want some documents for everyone and some for the board only.
 
 You want a file with the floor plan and settings, to keep as a backup, to reuse or to move to another space.
 
-![](assets/help/images/user-workspace-settings-tools--tools.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-tools--tools.en.b254ff59b.jpg)
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings) and go to **Templates & data**.
+1. Open [Workspace](app:/workspace-settings?section=tools) and go to **Templates & data**.
 2. Tap **Export workspace (XML)**.
 
 **Good to know**
@@ -6329,7 +6472,7 @@ You want to apply an exported file to a space.
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings), under **Templates & data**, tap **Import workspace (XML)**.
+1. In [Workspace](app:/workspace-settings?section=tools), under **Templates & data**, tap **Import workspace (XML)**.
 2. Choose the file and read the preview: levels, offices, desks, seats and configuration.
 3. Tap **Replace and import**.
 
@@ -6752,6 +6895,8 @@ You want someone to share ownership with you, or to take over if you leave.
 
 You want to price your plans: what a month costs for each share of the days, and what an extra half-day costs.
 
+**Without places**, the page asks for one amount instead: **Monthly fee**, what a member pays each month. There are no shares and no subscription levels. **Day packages** and the price of an extra half-day are there only where places are booked. A business that already has several bands keeps its table.
+
 ![](assets/help/images/user-money-billing-fee-bands--bands.en.b8fa17aa9.jpg)
 
 **Steps**
@@ -6759,7 +6904,7 @@ You want to price your plans: what a month costs for each share of the days, and
 1. Open [Billing](app:/billing) from the menu.
 2. Under **Fee bands**, the table shows each band's range, monthly fee and overage. Tap a band to set its **To %**, **Monthly fee** and **Overage** beside the table, then tap **Apply**.
 3. Tap **Add band** to split the last band. To remove a band, open it and tap **Remove band**.
-4. Choose the **VAT rate** the tariff is taxed at. It is saved with the page.
+4. If you charge VAT, choose the **VAT rate** the tariff is taxed at. It is saved with the page. A business that is not registered for VAT is asked for no rate anywhere.
 5. Tap **Save** to store the bands.
 
 **Good to know**
@@ -6799,6 +6944,7 @@ You want to choose which percentages you offer when you give someone a plan.
 
 **Good to know**
 
+- A business without places, where everybody pays the same, has no levels: it sets one [Monthly fee](help:user.money.billing.fee-bands).
 - The levels you pick are the ones offered in a member's [Subscription](help:user.members.subscription).
 - To remove a level you added, open it and tap **Remove level**.
 
@@ -6828,6 +6974,7 @@ You want to sell blocks of days to members who run out of their allowance.
 
 **Good to know**
 
+- **Day packages** is there only where places are booked.
 - Members whose policy is **Require buying a package** buy these when their days run out.
 - A package that has been sold keeps its price, days and rate. To change them, switch it off and add a new one.
 
@@ -6844,7 +6991,7 @@ You want to add a block of days to your price list.
 **Steps**
 
 1. In [Billing](app:/billing), under **Day packages**, tap **Add package**. Type the name, the days and the price.
-2. Choose its **VAT rate**.
+2. If you charge VAT, choose its **VAT rate**.
 3. Tap **Add package** to add it.
 
 **Good to know**
@@ -6875,7 +7022,7 @@ You want to choose when the two automatic invoices go out: the subscription befo
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings) and the **Payments & billing** group.
+1. Open [Workspace](app:/workspace-settings?section=payments) and the **Payments & billing** group.
 2. Tap **Invoice schedule**.
 3. Under **Subscription, in advance**, switch **Issue automatically** on or off and pick **Days before the month starts**. The line below tells you the resulting date.
 4. Under **The month just finished**, switch **Issue automatically** on or off. Switch on **Also when there is nothing to pay** to send a document reading zero.
@@ -6923,7 +7070,7 @@ The price of one unit, gross: the member pays exactly this, and VAT is part of i
 
 #### Place of supply of a service
 
-Where the VAT on this service is due. **Connected with the premises**, the default in a business that books places, keeps your VAT for every customer: a desk, an office, a room and whatever is used on the premises are taxed where the building stands. Choose **General service (not connected with the premises)** only for what is not tied to the building, such as mail handling or a virtual office: for a business in another EU country that line is then reverse-charged, and for a business outside the EU it is outside the scope; a consumer still pays your VAT. Each charge keeps the choice it was recorded with. A business that books no places starts a new service as a general service instead, a default you confirm: each choice in the list says how it is taxed. An existing service keeps its class when you switch place booking on or off. The field shows when you charge VAT and the **Place of supply per service** feature is on, or when your business books no places.
+Where the VAT on this service is due. **Connected with the premises**, the default in a business that books places, keeps your VAT for every customer: a desk, an office, a room and whatever is used on the premises are taxed where the building stands. Choose **General service (not connected with the premises)** only for what is not tied to the building, such as mail handling or a virtual office: for a business in another EU country that line is then reverse-charged, and for a business outside the EU it is outside the scope; a consumer still pays your VAT. Each charge keeps the choice it was recorded with. A business that books no places starts a new service as a general service instead, a default you confirm: each choice in the list says how it is taxed. An existing service keeps its class when you switch place booking on or off. The field shows when you charge VAT and the **Place of supply per service** feature is on, or when your business books no places. It stands behind **More**, whose line says the present choice.
 
 #### Active
 
@@ -6931,7 +7078,7 @@ When editing a service, the **Active** switch decides whether it can still be so
 
 #### Offered as a session
 
-With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. The kind of business sets which comes first: a **Studio** lists **A class** first, a **Practice** or a **Salon** **An appointment**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is.
+With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. The kind of business sets which comes first: a **Studio** lists **A class** first, a **Practice** or a **Salon** **An appointment**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is. A new service starts with that way; choose another in the list. **Level** and **Kind of room** are chosen from those in use, with **New level** and **New kind** at the end of the list; **Any room** asks for no kind. When no room in use has the kind, the service says so, in the list and in its form, with **Choose a room kind**: an appointment cannot be booked then, a class can still be planned without a room.
 
 A class of the timetable costs what its service costs, VAT included: a session pass, a membership or a trial pays for the place. A new price applies to the classes still to come that nobody booked; a booked one keeps the price it was booked at. A class at 0 is free, and a session of a course has no price of its own. Whoever books reads this price beside the class, with its VAT rate, or that their pass covers it. The places still unpaid stand in **What needs you** for whoever manages the billing.
 
@@ -7043,7 +7190,7 @@ You pay for something that comes back, such as internet or electricity. You desc
 - A new schedule is **Awaiting validation** until the validators confirm it, then **Active**. It can also end **Rejected** or **Ended**.
 - Each due date is then presented to you before it counts: confirm it at the validated amount, or at another amount with an explanation, which is validated again.
 - Tap **End this schedule** to stop one. Finished ones are listed under **Ended and rejected**.
-- A bill the business paid by a bank debit, once approved, offers **This comes back every month** in its detail: it opens this form with **The business pays the supplier** chosen and the supplier, the amount and the day proposed, monthly from one month after the debit. The offer is not shown once that supplier has a contract of that amount.
+- If you may capture supplier bills, the form asks **Who pays**. **I advance it and am paid back** is the schedule described here. **The business pays the supplier** makes a contract of the business instead, which nobody validates and whose bills are approved: see [Recurring costs](help:user.money.purchases.recurring).
 - The feature must be on in [Features](help:user.features.switch).
 
 **See also:** [Validation rules](help:user.validation.overview)
@@ -7102,10 +7249,9 @@ You want to know, before you rely on it, which invoices DesKilo issues itself an
 
 | Situation | In the app | Outside the app |
 |---|---|---|
-| A space in the European Union, the United Kingdom, Switzerland or Canada, VAT-registered or outside the scope of VAT | Invoices issued, numbered, sent and followed up | — |
+| A space in the European Union, the United Kingdom, Switzerland or Canada, whether it charges VAT or not | Invoices issued, numbered, sent and followed up | — |
 | A desk, an office or a room, whoever the customer is, also abroad | Issued with your VAT: the place of supply is the building | — |
 | A space in another country | Bookings, statements and payments | The invoices, with your accountant |
-| The VAT-exempt regime | — | The invoices, with your accountant |
 | Reverse charge, export, exempt buyer | Recorded on the member | The invoices, with your accountant |
 | E-invoicing | The EN 16931 file, posted to the platform you configure | The choice of platform and what the national scheme asks of you |
 | Accounting | Exports rebuilt from invoices and payments | The ledger, the closing and the accounts |
@@ -7128,7 +7274,7 @@ You want your invoices to name you correctly: who you are, how you are registere
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings) and tap **Legal identity & e-invoicing**, or go straight to [Legal identity & e-invoicing](app:/legal-identity).
+1. Open [Workspace](app:/workspace-settings?section=payments) and tap **Legal identity & e-invoicing**, or go straight to [Legal identity & e-invoicing](app:/legal-identity).
 2. Work from the top: the VAT regime first, then the identifiers, the address and the **Invoice mentions**.
 3. Tap **Save**: it stays in view under the page, and is offered once something changed. On a wide window each section's name stands beside its fields.
 
@@ -7502,7 +7648,7 @@ Your VAT identification number appears on your invoices and e-invoices.
 
 **Good to know**
 
-- The field appears for the exempt and registered regimes. Outside the scope of VAT it is replaced by the company registration number.
+- The field stands beside the company registration number, whatever you answer about VAT. Outside VAT, the registration number identifies you.
 - Your members have their own VAT number in their settings, for their documents.
 
 **See also:** [Company registration number](help:user.money.legal.legal-id)
@@ -7518,13 +7664,14 @@ When no VAT is charged, the law usually wants the reason printed on the invoice.
 **Steps**
 
 1. Open [Legal identity & e-invoicing](app:/legal-identity).
-2. Type the legal basis in **Why no VAT is charged**, for instance "TVA non applicable, art. 293 B du CGI".
-3. Tap **Save**.
+2. Under **Do you charge VAT?**, read the sentence your invoices print. The app takes it from your answer and your country.
+3. For another reason, tap **Use another text** and type it in **Why no VAT is charged**.
+4. Tap **Save**.
 
 **Good to know**
 
-- The app cannot know which basis applies to you. Take the exact wording from your accountant.
-- The wording is printed on the invoice. For now the app does not issue invoices under the exempt regime itself: they are issued outside the app with your accountant.
+- The app proposes the usual sentence. Your accountant confirms that it is the one that applies to you.
+- The sentence is printed on every invoice without VAT, also on those of a small business. The app issues these invoices itself.
 
 **See also:** [VAT regime](help:user.money.vat.regime)
 
@@ -7538,13 +7685,13 @@ If you are outside the scope of VAT, your registration number identifies you on 
 
 **Steps**
 
-1. Set **VAT regime** to **Outside the scope of VAT**.
+1. Under **Do you charge VAT?**, choose **Our activity is outside VAT (association, public body)**.
 2. Type the number in **Company registration number**.
 3. Tap **Save**.
 
 **Good to know**
 
-- Under the other regimes this field is replaced by the VAT number.
+- The field stands beside the VAT number, whatever you answer about VAT.
 - An association usually uses its registration (for instance RNA, or SIRET if assigned).
 
 **See also:** [Trade register](help:user.money.legal.registration)
@@ -8232,7 +8379,7 @@ A payment is already on the customer's account, for example from the bank statem
 
 The business owes a customer money back on a credit note, and you record that it was paid out.
 
-![](assets/help/images/user-invoicing-refunds--refund.en.b37e2c0fb.jpg)
+![](assets/help/images/user-invoicing-refunds--refund.en.b254ff59b.jpg)
 
 *The business owes this refund*
 
@@ -8834,7 +8981,7 @@ You run an installation and a new version of the app is coming. The server is al
 
 1. Update the server first: apply its new migrations, then its functions. Nothing changes for members: an app already installed keeps working, because the server only adds.
 2. Publish the app. Before any upload, the release train reads the installation it ships to and stops, naming the missing migrations, when the installation is behind, refuses the new app or cannot be read. Once the app is out, the server's version reads *Up to date* in it, and an older app reads *The server is newer than this app — update the app when you can*.
-3. Record the day the new app is available on each channel: [Profiles](app:/profiles) → **Every workspace (platform owner)** → **App availability** → **Add a receipt**, one receipt per channel, with its evidence. The channels counted are the ones promised under **Platform settings (defaults)** → **App versions**.
+3. Record the day the new app is available on each channel: [Profiles](app:/profiles) → **Every workspace (platform owner)** → **App availability** → **Add a receipt**, one receipt per channel, with its evidence. The channels counted are the ones promised under **Platform settings (defaults)** → **Technical**.
 4. Read the earliest raise in **App availability**: the day the app became available on the last promised channel, plus the **Support window for older apps**. Until every promised channel has a receipt, the number shows *Not yet due* with the channels still missing.
 5. From that day, raise the oldest app the installation accepts, in a migration of its own that first calls `public.app_floor_raise_check(<number>)`. Before that day, or while a promised channel has no receipt, the migration is refused (DKY01) and nothing of it is applied. An app below the new floor shows **This app needs an update** with how to update on its platform; nothing the member entered is lost.
 
@@ -8867,7 +9014,7 @@ You run the installation and record since when each app is available on each cha
 - Only the platform owner reads and records the receipts.
 - The earliest raise is the day an app of that number or a newer one became available on the last promised channel, plus the support window.
 - A receipt is never changed or deleted. Of the receipts of one number and channel the latest day counts, so a correction never brings the raise forward.
-- The promised channels are the **App versions** settings under **Platform settings (defaults)**. With none promised, no day is computed and a floor-raising migration is always refused.
+- The promised channels are the **Technical** settings under **Platform settings (defaults)**. With none promised, no day is computed and a floor-raising migration is always refused.
 
 **See also:** [Release a new version: the server first](help:user.advanced.releases)
 
@@ -9450,10 +9597,11 @@ You want the app to match your business before you set anything up. The first st
 | **Freelancer** | One person selling and invoicing their own services: customers, quotes and invoices, no premises. |
 | **Shop** | Goods bought, kept in stock and sold: an épicerie, a bakery, a butcher, a florist or a corner shop. |
 | **Service business** | Any other business that sells its services. |
+| **Association** | A club, an association or a cooperative with members who pay a fee and a board that decides. |
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings), or take the first step of the setup guide.
+1. Open [Workspace](app:/workspace-settings?section=business), or take the first step of the setup guide.
 2. Tap **What kind of business is it?** and choose a kind. If the business is several things, tick further kinds under **It is also… (optional)**.
 3. Read the two lists, **Comes on** and **Goes off**. Every line is ticked: untick what you do not want. What a line needs, or what falls with it, is named under it. A **Shop** also chooses its type here. Then tap **Use this**.
 
@@ -9467,6 +9615,7 @@ You want the app to match your business before you set anything up. The first st
 - A **Studio**, a **Practice** and a **Salon** also propose **Classes and appointments**, **Session passes**, **Appointments** and **Session notices**; a studio **Classes on request** and **Room reservations** too. A studio offers its services as classes first, a practice or a salon as appointments ([Offered as a session](help:user.money.services.session)).
 - With **Classes and appointments** on, members book the classes of the timetable ([Classes](help:user.sessions.booking)), whole courses, each with its title, its number of sessions and its price ([A course on the timetable](help:user.sessions.timetable.course)), and, with **Appointments** on, a free time ([Appointments](help:user.sessions.appointments)); you can also book for a client ([Book for a client](help:user.sessions.book-for-client)). With **Session passes** on, you sell passes, trials and single sessions with their invoice ([Passes and memberships](help:user.sessions.products)).
 - A **Freelancer** and a **Service business** also propose **Customer quotes** and **Service fulfilment**. A **Shop** proposes its stock, its orders and its till. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till.
+- An **Association** also proposes messages, the **Members directory**, the **Member page**, the **Document library** and the **Events tab**, and no payment provider, public page or quotes.
 
 **See also:** [What kind of business is it? (User Guide)](help:user.workspace.settings.business-kind) · [Switch features on and off](help:user.features.processes)
 
@@ -9512,7 +9661,7 @@ You want to see a whole setup for a business without places, from the kind to th
 1. **What kind of business is it?** Choose **Practice**. The proposal switches places off and keeps invoicing, online payment, messages and the public page on. Tap **Use this**.
 2. **Name, country and time zone.** Name it *Lindner Beratung*, country Germany, currency EUR, time zone Europe/Berlin (see [Country, currency, time zone and language](help:setup.place.where)).
 3. **Opening hours** and **What members may do.** The practice's clients are its members: set the days it is open and what a client may see of their own account. There is no **Places on the plan** step.
-4. **Services.** List what the practice sells, each with a name, a price and the VAT rate (see [A service](help:user.money.services.overview)). There is no **Prices and plans** step: a service has its own price.
+4. **Services.** List what the practice sells, each with a name, a price and, if you charge VAT, the VAT rate (see [A service](help:user.money.services.overview)). There is no **Prices and plans** step: a service has its own price.
 5. **Legal identity.** Choose the VAT regime **VAT-registered (charges VAT)**, enter the registration number and the address, Kastanienallee 12, 10435 Berlin (see [Your legal identity, and what to ask your accountant](help:setup.money.identity)).
 6. **VAT** and **Invoice numbering.** The practice charges German VAT of 19 % and keeps the invoice numbers the app proposes (see [VAT in outline](help:setup.money.vat)).
 7. **The first invoice.** Open [Invoicing](app:/invoices), tap **New**, pick the client and the month, then tap **Issue invoice** (see [Issue an invoice](help:user.invoicing.new-invoice)).
@@ -9610,7 +9759,7 @@ Each of these can be set aside with **Later** and brought back; the list says wh
 
 You want to try things without consequences, then run the real space. A space can be a test, a real one, or a linked pair with the same name.
 
-![](assets/help/images/setup-before-environment.en.b8fa17aa9.jpg)
+![](assets/help/images/setup-before-environment.en.b03cfc0ae.jpg)
 
 | Option | Choose it when | What happens |
 |---|---|---|
@@ -9630,9 +9779,9 @@ You want to try things without consequences, then run the real space. A space ca
 
 **Audience:** Owner
 
-You want a head start without being locked into someone else's choices. When you create a space, **Start from** offers **Empty space** or a ready-made template, and is preselected on *A tiny space*; choose *Empty space* if you want a blank canvas.
+You want a head start without being locked into someone else's choices. Where places are booked, the screen **Your plan** shows every plan as a picture. **Empty plan** comes first and is the one chosen: keep it to draw your own rooms, or tap a ready-made plan such as *A tiny space*. A business without places is not asked for a plan.
 
-![](assets/help/images/setup-before-template.en.b8fa17aa9.jpg)
+![](assets/help/images/setup-before-template.en.b03cfc0ae.jpg)
 
 *The two built-in templates*
 
@@ -9735,7 +9884,7 @@ In this chapter:
 
 You want the space to know where it lives. These four choices drive more than they seem to.
 
-![](assets/help/images/setup-place-country.en.b8fa17aa9.jpg)
+![](assets/help/images/setup-place-country.en.b254ff59b.jpg)
 
 *What each choice drives*
 
@@ -9748,7 +9897,7 @@ You want the space to know where it lives. These four choices drive more than th
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings) and go to **General details**.
+1. Open [Workspace](app:/workspace-settings?section=general) and go to **General details**.
 2. Pick the **Country**; the **Currency** and **Time zone** follow, and you can correct them. For Atelier du Marché: France, EUR, Europe/Paris.
 3. Pick the **Workspace language**, then tap **Save**.
 
@@ -9852,7 +10001,7 @@ You want proof that the space is ready, before you invite anyone. Two cards say 
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings): the card **Setting up this space** lists each area with its state, and the next step.
+1. Open [Workspace](app:/workspace-settings?section=business): the card **Setting up this space** lists each area with its state, and the next step.
 2. Open [Reserve](app:/reserve). Owners and administrators with the configuration permission see the card **Get started in** your space. If something is missing it says **Before anyone can book here**, with **Finish setting up**.
 3. Book one seat yourself as a test, then cancel it.
 
@@ -10047,7 +10196,7 @@ At the time of writing most features read **Unreviewed**, eighteen read **Beta**
 
 **Audience:** Owner · Co-owner
 
-To choose what the workspace does, answer the questions grouped around bookings, money and daily operation. The review and apply controls stay visible while you scroll. Review the number of settings that would change and the concrete effects before applying; nothing is applied merely by answering. Detailed process levels and quick starts are under the advanced section. A level you deliberately choose is kept when you answer other questions; use the suggested-level action to return to recommendations. “Not sure yet” keeps the previous answer and prevents applying until you resolve it; it is saved with your answers. An answer you did not give yourself says where it came from under its question (assumed from what the business already does, answered before answers kept their origin, suggested by your kind of business, or read from the business’s own record) until you confirm or change it. Once you have saved the VAT regime on the legal identity page, it answers whether the business is registered for VAT. Answers a file brings (an imported workspace file's, for example) arrive to be confirmed, never as yours.
+To choose what your business does, answer the questions grouped around bookings, money and daily operation. You are asked only what fits your kind of business or what it already does; a business that has not said its kind sees every question. Where a yes cannot come yet, the line under the question says what it needs first. The review and apply controls stay visible while you scroll. Review the number of settings that would change and the concrete effects before applying; nothing is applied merely by answering. Detailed process levels and quick starts are under the advanced section. A level you deliberately choose is kept when you answer other questions; use the suggested-level action to return to recommendations. “Not sure yet” keeps the previous answer and prevents applying until you resolve it; it is saved with your answers. An answer you did not give yourself says where it came from under its question (assumed from what the business already does, answered before answers kept their origin, suggested by your kind of business, or read from the business’s own record) until you confirm or change it. Once you have saved the VAT regime on the legal identity page, it answers whether the business is registered for VAT. Answers a file brings (an imported workspace file's, for example) arrive to be confirmed, never as yours.
 
 You do not want to decide a hundred things. Here are three realistic starting points; each one lists exactly what is on. Pick the nearest, then adjust.
 
@@ -10057,12 +10206,48 @@ The first needs no template. The second is the ready-made template of the app. T
 
 **Audience:** Owner · Co-owner
 
-A level is a step inside one process; an addition is a capability you switch on or off on its own, once its process has reached the level it needs. There are six: **A tablet at the door** (bookings, from the simple level, or with **Classes and appointments** on, places or not), **Payment reminders**, **Carnets**, **Guest passes** and **Report design** (money, from invoices), and **Stock** (purchases, from expenses). They are under the advanced section, each below its process, with its own switch and a sentence on what it does.
+A level is a step inside one process; an addition is a capability you switch on or off on its own, once its process has reached the level it needs. There are seventeen, under the advanced section, each below its process, with its own switch and a sentence on what it does.
 
+*People and places*
+
+- **A tablet at the door**: members sign in with a badge, a QR code or their photo.
+- **Carnets**: you sell visits in advance and each visit uses one up.
+- **Guest passes**: members bring guests on a pass.
+- **Client records**: notes on a customer and the consents they gave, read only by those with the right to.
+- **Staff**: who is employed since when and on what terms, and who is away.
+
+*Classes*
+
+- **Classes and appointments**: customers book a class or a free time, and pay with a pass if you sell them.
+- **Teachers’ rooms and fees**: teachers reserve a room, and what a freelance teacher earns becomes one statement a month.
+
+*Sales*
+
+- **Quotes**: an offer becomes an invoice once the customer accepts it.
+- **Orders from customers**: what a customer ordered is delivered and invoiced at once or in several steps.
+- **Projects**: an ordered service is followed from its start to its end, with tasks and milestones.
+- **Sales at a till**: you sell at the counter, with receipts, cash and the closing of the day.
+- **Memberships on invoices**: the membership is invoiced ahead and the use beyond it at the end of the month.
+- **Payment reminders**: unpaid invoices are followed up by e-mail, on a schedule.
+
+*Purchases and stock*
+
+- **Stock**: goods with their lots, counts, labels and deliveries.
+
+*The business itself*
+
+- **Several addresses**: each address has its own details, and a document names the one it concerns.
+- **Lease and assets**: the lease of your premises with its payments, and a register of what you own.
+- **Report design**: your own layouts and texts for invoices and letters.
+
+**Good to know**
+
+- **What each needs.** The additions under *Sales*, **Carnets**, **Guest passes** and **Report design** need money at invoices; the two under *Classes* need money at statements. **Stock** needs purchases at expenses, **Lease and assets** needs the level **Full purchasing**. **A tablet at the door** needs bookings at the simple level, or **Classes and appointments** on. **Client records**, **Staff** and **Several addresses** need nothing first.
+- **What a quick start brings.** **Essential** brings no addition. **Standard** brings **Payment reminders**, **Carnets**, **Guest passes**, **Report design** and **Memberships on invoices**. **Complete** brings these and **A tablet at the door**, **Stock**, **Several addresses**, **Client records** and **Staff**. A business that books no places gets no places from a quick start, and no tablet, carnets or guest passes.
+- **It stays on.** An addition that is on stays on when you change a level or choose a quick start that does not name it.
 - **Custom.** When only some of an addition's features are on, it says so and stays as it is until you switch it: answering questions or changing a level never touches it.
-- **Suggested.** Issuing invoices suggests the four money additions; each stays off until you switch it on.
-- **It needs first.** An addition whose parent feature stays off is not applied; it names what it needs first.
-- **Earlier choices.** A space, a file or a template made before additions keeps everything it had: its levels are read as they were meant then, including the additions they carried, and a quick start switches those additions on with its levels.
+- **Suggested.** Issuing invoices suggests **Payment reminders**, **Carnets**, **Guest passes** and **Report design**, and **Memberships on invoices** where members owe you money; each stays off until you switch it on.
+- **It needs first.** An addition whose level or parent feature is missing is not applied; one line names what to choose first: the area and its level, as in “It needs first: Bookings, Shared places”, or up to three features and how many more there are. **Teachers’ rooms and fees** need **Classes and appointments**.
 - **The assistant.** A connected assistant can switch an addition too, by its name; as with the levels, you confirm the change in the app first.
 - **Files.** An imported workspace file states each addition's state; an addition this app does not know is kept as it is.
 
@@ -10070,7 +10255,7 @@ A level is a step inside one process; an addition is a capability you switch on 
 
 **Audience:** Owner
 
-You run a handful of desks or rooms that people book, and nothing else yet. Create the space with **Empty space** or the template "A tiny space" under **Start from**: two levels, four desks and eight seats, enough to book, scan and browse.
+You run a handful of desks or rooms that people book, and nothing else yet. Create the space and, under **Your plan**, keep **Empty plan** or choose "A tiny space": two levels, four desks and eight seats, enough to book, scan and browse.
 
 The template sets no features, so the space has exactly the 45 Core features of [Core and Platform](help:setup.features.tiers). Nothing is switched on beyond that. For this profile, leave the rest alone:
 
@@ -10213,7 +10398,7 @@ You are about to change a feature and you want to see the effect before it exist
 
 A feature is held back when you chose it but something it needs is off. Its own switch stays on, which is why it is easy to miss: the screen says the feature is on, and the app does not offer it. The card says how many features are held back ("… on but wait for a switched-off prerequisite") and which prerequisite they wait for, and you fix it in [Features](app:/features) itself. [What needs you](help:user.collaborate.attention) shows the same thing as one line per switched-off prerequisite.
 
-Other things a feature can wait for are not on this screen. A feature can be on and fully allowed while its details are missing: your legal identity, a site, a payment provider. Those appear in **Setting up this space**, at the top of the workspace settings: the legal identity, with **Invoices** on, as **The space's legal identity and address**, the rest under **Details your features need (identity, bank, platforms)**.
+Other things a feature can wait for are not on this screen. A feature can be on and fully allowed while its details are missing: your legal identity, a site, a payment provider. Those appear in **Setting up this space**, in the workspace settings, under **Business**: the legal identity, with **Invoices** on, as **The space's legal identity and address**, the rest under **Details your features need (identity, bank, platforms)**.
 
 **Good to know**
 
@@ -10566,11 +10751,11 @@ You want an invitation that sounds like your space, in the language of the perso
 
 ![](assets/help/images/setup-people-invite.en.b8fa17aa9.jpg)
 
-![](assets/help/images/setup-people-invitation-message--message.en.b8fa17aa9.jpg)
+![](assets/help/images/setup-people-invitation-message--message.en.b254ff59b.jpg)
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings) and go to **Community & invitations**.
+1. Open [Workspace](app:/workspace-settings?section=community) and go to **Community & invitations**.
 2. Under **Message language** choose the language you write for. The row opens on your workspace language.
 3. Write the text. Tap a tag to insert it where the cursor is. The limit is 2000 characters.
 4. Repeat for each language your members use, then tap **Save**.
@@ -10642,7 +10827,7 @@ Every domain starts with **Inherits default**: one validation by any administrat
 | **Owner must always validate** | One of the yes answers must come from an owner. | |
 | **The owner may validate their own** | The owner's own request is not left waiting for someone else. An administrator never gets this. | **Chained validations** |
 | **One after another** | The second is asked once the first has said yes. | **Chained validations** |
-| **Only above this amount** | Below it, the act applies at once. Money domains only. | **Chained validations** |
+| **Only above this amount** | Below it, the act applies at once. The amount is in the space's own currency. Money domains only. | **Chained validations** |
 | **Admins delete without validation** / **Owners delete without validation** | Their own **Booking deletion** settles itself and stays marked as auto-validated. Off by default. | |
 
 ![](assets/help/images/setup-people-validation-sheet.en.b8fa17aa9.jpg)
@@ -10710,7 +10895,7 @@ You want to be sure that every request you create a rule for can be answered. A 
 
 1. Open [Validation rules](app:/validation) and read each customised card: "All admins — any 2" means two people.
 2. Open [Members & plans](app:/members). Count the active owners and administrators. Paused and exited people do not count.
-3. Open **Setting up this space** in [Workspace](app:/workspace-settings). The area **Roles and who validates requests** says "A policy asks for more validators than this space has" when it counts too few. The area then becomes required, whatever the kind of request, and [What needs you](help:user.collaborate.attention) raises it.
+3. Open **Setting up this space** in [Workspace](app:/workspace-settings?section=business). The area **Roles and who validates requests** says "A policy asks for more validators than this space has" when it counts too few. The area then becomes required, whatever the kind of request, and [What needs you](help:user.collaborate.attention) raises it.
 4. Open [Events](app:/events). **To decide** shows what is waiting, and a row shows "1/2 validations".
 
 **Good to know**
@@ -10831,6 +11016,7 @@ Keep the model in mind. It reads from left to right, and each step feeds the nex
 
 **Good to know**
 
+- If people book no places with you, there is nothing to design: set one [Monthly fee](help:user.money.billing.fee-bands), what a member pays each month.
 - The arithmetic is frozen on every issued document. Changing a price changes next month, never a month already invoiced.
 - Opening hours and closure days decide how many open days a month has, and so the size of the allowance. Set them first.
 - A member with no subscription is for visitors who buy carnets; they cannot be on pay-as-you-go.
@@ -10935,7 +11121,7 @@ The screen is [Legal identity & e-invoicing](app:/legal-identity). Have these re
 - your answer to **Do you charge VAT?**: **Our activity is outside VAT (association, public body)**, **We are below the limit for small businesses** or **We charge VAT**. DesKilo issues invoices for all three;
 - your registration number, and your VAT number if you have one;
 - your postal address, as it appears on your registration;
-- the reason no VAT is charged, if you charge none.
+- the reason no VAT is charged, if you charge none: the app proposes the sentence, and you can give another.
 
 > **Careful** Choosing the regime is a tax decision, not a software setting. An association with no trading activity is normally outside VAT, and the screen warns you if you pick "exempt" for one. Confirm the choice before you issue the first invoice.
 
@@ -11039,6 +11225,28 @@ You want to know what VAT will ask of you before you switch it on.
 - On the VAT rate, a 0 % rate says whether it is **Zero-rated**, **Exempt** or **Outside the scope of VAT**; an exempt or out-of-scope rate names its **Exemption reason** from a list; each service picks one of the rates, and two rates never share a name.
 
 **See also:** [VAT regime](help:user.money.vat.regime) · [When VAT falls due](help:user.money.vat.due)
+
+### A second person at the till
+
+**Audience:** Owner
+
+You decide when money leaves the till, or goes missing in it, only with a second pair of eyes.
+
+**Steps**
+
+1. Open the settings and look for **Second person**.
+2. Choose **Never**, **Always** or **Above the limit** for **Second person for a refund** and for **Second person for a cash difference**.
+3. For **Above the limit**, enter **Refund limit without a second person** and **Cash difference limit without a second person**, in cents.
+4. Give the PIN and the right to at least two people: who may record outgoing payments approves a refund, who may see the finances approves a difference.
+
+**Good to know**
+
+- Both are **Never** until you choose otherwise: the till then works as before.
+- An amount that is exactly the limit needs nobody.
+- A payment of an invoice taken back at the till counts like a refund.
+- Cash taken out by hand is not part of this: it has its own limit, **Largest paid-out without approval**.
+- If only one person holds the right, that person goes on alone, and each such case stands in the activity log and in the audit trail.
+- How it looks at the till: [Count difference](help:user.money.till-drawer.difference)
 
 ### What cannot be undone
 
@@ -11551,14 +11759,14 @@ You want to know which of your mistakes the app will point out, and where it wil
 |---|---|---|
 | A feature that needs another | A feature cannot work without the one it needs. Switching a feature on switches its parent on and names what came on. Switching a parent off holds its children back and keeps their own choice. | **Features**: the switch flow with its preview, **Requires…** and **Waiting on the feature above** |
 | A process held back | A feature that is on but waits for something that is off. | **Features**, **Processes** view: the state **Needs attention** and its filter chip |
-| The readiness list | One line per area of the space, with its state, who acts and where to set it. Areas: **Opening days, time zone and currency**, **Bookable places on the floor plan**, **Membership plans and tariffs**, **Invite the first members**, **How members pay**, **Roles and who validates requests**, **Export and recovery**, **What members may do**, **Details your features need (identity, bank, platforms)**, **A first booking** and, when relevant, **The space's legal identity and address** (only with **Invoices** on), **Server and database version** and **Assistant access (optional)** (the latter only with the MCP interface on). | **Setting up this space**, at the top of [Workspace](app:/workspace-settings) |
+| The readiness list | One line per area of the space, with its state, who acts and where to set it. Areas: **Opening days, time zone and currency**, **Bookable places on the floor plan**, **Membership plans and tariffs**, **Invite the first members**, **How members pay**, **Roles and who validates requests**, **Export and recovery**, **What members may do**, **Details your features need (identity, bank, platforms)**, **A first booking** and, when relevant, **The space's legal identity and address** (only with **Invoices** on), **Server and database version** and **Assistant access (optional)** (the latter only with the MCP interface on). | **Setting up this space**, at the top of [Workspace](app:/workspace-settings?section=business) |
 | The line that stops a first booking | The areas the list marks **Needed for a first booking**: a time zone, a currency, an open weekday, one seat, members who hold **Book and use reservations** (a new space grants them nothing), and, when a validation rule of any kind asks for more validators than exist, those validators. The rest is optional and can be set aside with **Later**. | **Before anyone can book here**, on the Get started card of [Reserve](app:/reserve) |
 | The line that stops a first invoice | With **Invoices** on, the space's legal identity and address. No invoice can be issued without them, so the area cannot be set aside. | **Setting up this space**: the area **The space's legal identity and address**, marked **Needed before invoicing**; while it is the next step, the card's headline reads "Before invoicing: …" |
 | What your features still need locally | Bank details, an online payment provider, an e-invoicing account, a site. The legal identity is not listed here: with **Invoices** on it is an area of its own (above). | The same card, area **Details your features need (identity, bank, platforms)**, with **Set up** and **Recommended** |
 | The invoice guard | An invoice is refused until it is complete: the workspace address, its VAT number, a country the app issues invoices for, a legal basis for an exemption, the member's name, address and VAT number when reverse charge applies, a VAT rate in force, an explanation for every line billed at 0 %. Cross-border, reverse-charge, export and exempt invoices are refused: issue them outside the app. | **Complete these details before issuing**, with the missing items listed |
 | The online payment guard | With **Online payments** off, the server refuses a new online payment. One already open still settles. | The payment screens (the feature row carries no note about it) |
 | The validation guard | **Required validations** above the people available, for any kind of request. | **Not enough eligible validators.** in the rule editor; "A policy asks for more validators than this space has" in the readiness list, where **Roles and who validates requests** then becomes required |
-| The currency and country lock | Once the space has issued a document or recorded money, the server refuses any change of **Currency** or **Country**, from the settings form, an import or anywhere else. The time zone is not locked. | "The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved." when you save [Workspace](app:/workspace-settings) |
+| The currency and country lock | Once the space has issued a document or recorded money, the server refuses any change of **Currency** or **Country**, from the settings form, an import or anywhere else. The time zone is not locked. | "The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved." when you save [Workspace](app:/workspace-settings?section=general) |
 | The owner inbox | What is still to configure: one line "Set up: …" for each required area of the readiness list that is not ready, and one line "… switched-on features wait for “…”" for each switched-off feature that holds others back. | [What needs you](help:user.collaborate.attention); a tap opens the screen where it is set up, or **Features** |
 | The number sequence guard | A reset more frequent than the date printed in the number is refused. | [Number sequences](app:/settings/number-sequences), when you save |
 | The maturity check | A feature reviewed as **Alpha** or **Beta**. | A confirmation before you switch it on, and a badge on every switch |
@@ -11611,7 +11819,7 @@ You want proof, not a feeling, before you open. Thirty-one checks, in three leve
 
 | # | Check | Where | Good looks like |
 |---|---|---|---|
-| 1 | Country, currency, time zone | [Workspace](app:/workspace-settings), **General details** | Atelier du Marché: France, EUR, Europe/Paris, set before the first document or payment, after which the currency and the country are locked |
+| 1 | Country, currency, time zone | [Workspace](app:/workspace-settings?section=general), **General details** | Atelier du Marché: France, EUR, Europe/Paris, set before the first document or payment, after which the currency and the country are locked |
 | 2 | Workspace language | Same screen | The language your invitations are written in |
 | 3 | Open weekdays and hours | [Availability](app:/availability) | The days you open are ticked; the hours match the day |
 | 4 | Closure days | Availability, closure days | Holidays and closures for the next months are in, before the first month-end |
@@ -11951,7 +12159,7 @@ The decisions you will meet have names. This is what each one means in DesKilo.
 | Numbering reset | How often the invoice number starts again. It cannot be more frequent than the date printed on the invoice. |
 | Environment pair | A test side and a real side of one space. |
 | Template | A saved setup (plan, rules, tariffs, roles) you can apply to a new space. It never carries identity or payment details. |
-| Readiness | The checklist at the top of the workspace settings that says what is missing before people can book, and before the first invoice. |
+| Readiness | The checklist in the workspace settings, under **Business**, that says what is missing before people can book, and before the first invoice. |
 | Held back | A feature that is on but waits for another one that is off. |
 | Kiosk | A shared screen at the door where members check in and out. |
 | Badge | A card or tag a member shows to check in at a kiosk. |
@@ -11992,7 +12200,7 @@ The whole setup on one page. *Reversible* tells you whether you can change your 
 
 | Step | Where in the app | How long | Reversible? |
 |---|---|---|---|
-| 1. Country, currency, time zone, language | [Workspace settings](app:/workspace-settings) | 5 minutes | Yes, until the first document or payment; then the currency and the country are locked |
+| 1. Country, currency, time zone, language | [Workspace settings](app:/workspace-settings?section=general) | 5 minutes | Yes, until the first document or payment; then the currency and the country are locked |
 | 2. Floor plan | [Space editor](app:/editor) | 30 minutes | Yes, until the first reservation; then edit one object at a time |
 | 3. Opening rules | Availability | 10 minutes | Yes |
 | 4. Features | [Features](app:/features) | 10 minutes | Yes. Switching off stops new use and deletes nothing |

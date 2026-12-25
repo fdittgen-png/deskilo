@@ -26,6 +26,7 @@ import '../../../core/ui/me_kit/me_page.dart';
 import '../../../core/ui/me_kit/me_peek.dart';
 import '../../sessions/presentation/class_directory_panel.dart';
 import '../../workspace/providers/workspace_directory_providers.dart';
+import '../application/me_meeting_commands.dart';
 import '../domain/me_calendar.dart';
 import '../domain/me_calendar_feed.dart';
 import '../domain/me_functions.dart';
@@ -186,7 +187,10 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
       // the form said all there is to say, and a new meeting is taken back where it is opened
       result = set ? const Applied() : const Declined();
     } else {
-      result = meMovedResult(l10n, change, await commands.moveTo(item.id, to.start, to.end, now: clock.now()));
+      final saved = await commands.moveTo(item.id, to.start, to.end, now: clock.now());
+      result = meMovedResult(l10n, change, saved);
+      // another device changed it: the calendar shows what stands
+      if (mounted && saved?.outcome == MeMeetingSaved.changedMeanwhile) ref.invalidate(meCalendarProvider);
     }
     if (mounted && result is Applied) ref.invalidate(meCalendarProvider);
     return result;

@@ -73,8 +73,9 @@ class _EdgeFadeScrollState extends State<EdgeFadeScroll> {
   bool _more = false;
   bool _before = false;
 
-  /// The strip keeps its place when it begins or ends to fade.
-  final _strip = GlobalKey();
+  /// The strip moves in and out of the fade as one piece: built anew it would
+  /// start again at its first chip, whatever had been brought into sight.
+  final _strip = GlobalKey(debugLabel: 'edge-fade-strip');
 
   @override
   void initState() {

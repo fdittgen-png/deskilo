@@ -107,7 +107,7 @@
   "@searchWordsSettingSessionsReminderLeadMinutes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Classes: remind a person who booked\"; words a person would type, not a translation"
   },
-  "searchWordsSettingSessionsAppointmentDepositPercent": "down payment, prepayment",
+  "searchWordsSettingSessionsAppointmentDepositPercent": "down payment, prepayment, forfeited deposit",
   "@searchWordsSettingSessionsAppointmentDepositPercent": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Appointments: deposit (% of the price)\"; words a person would type, not a translation"
   },
@@ -137,7 +137,7 @@
   },
   "searchWordsSettingClientRecordsAccessWindowMonths": "notes, health",
   "@searchWordsSettingClientRecordsAccessWindowMonths": {
-    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Client records: months after the last appointment\"; words a person would type, not a translation"
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Client records: readable after the last appointment for\"; words a person would type, not a translation"
   },
   "searchWordsSettingMenuMemberFirstActivity": "home page, start page",
   "@searchWordsSettingMenuMemberFirstActivity": {
@@ -223,7 +223,7 @@
   "@searchWordsFunctionSessionPasses": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Session passes\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionSessions": "lesson, timetable, yoga",
+  "searchWordsFunctionSessions": "lesson, timetable, yoga, teacher, kind of room",
   "@searchWordsFunctionSessions": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Classes and appointments\"; words a person would type, not a translation"
   },
@@ -310,6 +310,14 @@
   "searchWordsActionNewPurchase": "bill, expense, receipt",
   "@searchWordsActionNewPurchase": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New purchase\"; words a person would type, not a translation"
+  },
+  "searchWordsActionNewRecurringCost": "subscription, internet, phone, insurance, contract",
+  "@searchWordsActionNewRecurringCost": {
+    "description": "Everyday words that find the action that enters a recurring cost of the business."
+  },
+  "searchWordsFunctionScheduledExpenses": "subscription, internet, phone, insurance, recurring bill",
+  "@searchWordsFunctionScheduledExpenses": {
+    "description": "Everyday words that find the function of recurring costs."
   },
   "searchWordsActionNewPurchaseOrder": "buy, restock, supplies",
   "@searchWordsActionNewPurchaseOrder": {

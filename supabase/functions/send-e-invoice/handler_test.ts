@@ -76,6 +76,9 @@ class FakeStore implements TransmissionStore {
   credentials() {
     return Promise.resolve({ provider: this.provider, config: this.config });
   }
+  ownCompany() {
+    return Promise.resolve(null);
+  }
   workspaceEnvironment() {
     return Promise.resolve(this.wsEnv);
   }
@@ -304,6 +307,7 @@ class FakeStore implements TransmissionStore {
       receipt &&
       !(oldPhase === "accepted" && Object.keys(oldReceipt).length > 0)
     ) r.receipt = receipt;
+    else if (receipt?.acknowledgement) r.receipt = { ...oldReceipt, acknowledgement: receipt.acknowledgement };
     if (verdict) r.verdict = verdict;
     r.queryError = queryError ?? "";
     return Promise.resolve(true);
@@ -947,6 +951,40 @@ async function sdiStatus(notifications: unknown[]) {
   );
   return { r, row: s.rows.get("t81")! };
 }
+
+/** A document in the French platform's hands, asked about: the answer says [acknowledgement] of it. */
+async function frPaStatus(acknowledgement: unknown) {
+  const { row } = await sdiStatus([]);
+  const s = new FakeStore();
+  s.provider = "fr_pa";
+  s.config = { base_url: "https://pa.test", token_url: "https://pa.test/token", client_id: "c", client_secret: "s" };
+  s.rows.set("t82", { ...row, id: "t82", provider: "fr_pa", format: "en16931Cii", external_id: "FL-7", receipt: { flowId: "FL-7" } });
+  const fetchImpl = ((input: string | URL | Request) =>
+    Promise.resolve(Response.json(
+      String(input).endsWith("/token") ? { access_token: "at" } : { flowId: "FL-7", acknowledgement },
+    ))) as typeof fetch;
+  const r = await read(await call(s, fetchImpl, { workspace_id: WS, action: "status", transmission_id: "t82" }));
+  return { r, row: s.rows.get("t82")! };
+}
+
+Deno.test("the French platform's Error is a verdict: refused, with its reasons in the receipt", async () => {
+  const reason = { item: "F-1.xml", reasonCode: "InvalidSchema", reasonMessage: "line 3" };
+  const { r, row } = await frPaStatus({ status: "Error", details: [{ ...reason, level: "Error" }] });
+  assertEquals([r.body.document_status, r.body.detail], ["rejected", "provider_rejected"]);
+  assertEquals(row.verdict, { status: "rejected", detail: "provider_rejected" });
+  assertEquals([row.phase, row.queryError, row.receipt], ["accepted", "", {
+    flowId: "FL-7",
+    acknowledgement: { status: "Error", reasons: [reason] },
+  }]);
+});
+
+Deno.test("the French platform's Ok and Pending are no verdict, and what was said is kept", async () => {
+  for (const said of ["Ok", "Pending"]) {
+    const { r, row } = await frPaStatus({ status: said });
+    assertEquals([r.body.document_status, row.verdict, row.phase, row.queryError], ["unknown", {}, "accepted", ""]);
+    assertEquals(row.receipt, { flowId: "FL-7", acknowledgement: { status: said } });
+  }
+});
 
 Deno.test("#3881 an SdI status before the SdI has answered writes no verdict", async () => {
   const { r, row } = await sdiStatus([]);

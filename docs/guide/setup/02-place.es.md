@@ -30,7 +30,7 @@ Usted quiere que el espacio sepa dónde vive. Estas cuatro elecciones determinan
 
 **Pasos**
 
-1. Abra [Espacio](app:/workspace-settings) y vaya a **Datos generales**.
+1. Abra [Espacio](app:/workspace-settings?section=general) y vaya a **Datos generales**.
 2. Elija el **País**; la **Moneda** y la **Zona horaria** se proponen solas y puede corregirlas. Para Atelier du Marché: Francia, EUR, Europe/Paris.
 3. Elija el **Idioma del espacio** y toque **Guardar**.
 
@@ -138,7 +138,7 @@ Usted quiere una prueba de que el espacio está listo antes de invitar a nadie. 
 
 **Pasos**
 
-1. Abra [Espacio](app:/workspace-settings): la tarjeta **Configuración de este espacio** enumera cada área con su estado, y el siguiente paso.
+1. Abra [Espacio](app:/workspace-settings?section=business): la tarjeta **Configuración de este espacio** enumera cada área con su estado, y el siguiente paso.
 2. Abra [Reservar](app:/reserve). Los propietarios y los administradores con el permiso de configuración ven la tarjeta **Primeros pasos en** su espacio. Si falta algo, dice **Antes de que alguien pueda reservar aquí**, con **Terminar la configuración**.
 3. Reserve usted mismo un asiento como prueba y cancélelo después.
 

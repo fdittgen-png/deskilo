@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart' show allPackagesProvider, feeBandsProvider, subscriptionLevelsProvider;
 import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -84,6 +85,22 @@ Future<void> _save(WidgetTester tester) async {
   for (var i = 0; i < 5; i++) {
     await tester.pump(const Duration(seconds: 1));
   }
+}
+
+/// The page of a business that asks everybody the same: one fee of 40 a month [stored], or none yet; places are booked
+/// only when [places] says so.
+Future<DemoMoney> _pumpOneFee(WidgetTester tester, {bool stored = true, bool places = false, Size size = const Size(800, 1400)}) {
+  final money = DemoMoney();
+  final band = money.feeBands.first;
+  money.feeBands
+    ..clear()
+    ..addAll([if (stored) band.copyWith(fromPct: 0, toPct: 100, feeCents: 4000, overageFeeCents: 1500)]);
+  return pumpBilling(
+    tester,
+    money: money,
+    size: size,
+    workspace: FakeWorkspaceRepository.withWorkspace(featureFlags: {WorkspaceFeature.placeBooking.dbKey: places}),
+  );
 }
 
 /// Opens the new-package task and fills what is given.
@@ -455,6 +472,91 @@ void main() {
     expect(money.feeBands.last.feeCents, 30000);
     expect(money.subscriptionLevels.enabledPresets, isNot(contains(25)));
     expect(find.text('Prices saved.'), findsOneWidget);
+  });
+
+  for (final places in [true, false]) {
+    testWidgets('${places ? 'with places' : 'without places'} the page ${places ? 'offers' : 'hides'} the packages of days and the price of what is used beyond the share', (tester) async {
+      final money = await pumpBilling(tester, workspace: FakeWorkspaceRepository.withWorkspace(featureFlags: {WorkspaceFeature.placeBooking.dbKey: places}));
+      final shown = places ? findsOneWidget : findsNothing;
+      expect(_k('billing-band-0'), findsWidgets);
+      expect(_k('billing-new-package'), shown);
+      expect(find.text('Day packages'), places ? findsWidgets : findsNothing);
+      expect(find.textContaining('15.00'), places ? findsWidgets : findsNothing, reason: 'the price of a half-day beyond the share');
+      await _open(tester, 'billing-band-0');
+      expect(_k('billing-band-fee'), findsOneWidget);
+      expect(_k('billing-band-overage'), shown);
+      await tester.enterText(_k('billing-band-fee'), '42');
+      await tester.tap(_k('billing-band-apply'));
+      await _settle(tester);
+      await tester.tap(_k('billing-save'));
+      await _settle(tester);
+      expect((money.feeBands.first.feeCents, money.feeBands.first.overageFeeCents), (4200, 1500), reason: 'what is not shown stays as it was');
+    });
+  }
+
+  testWidgets('without places and with one fee stored the page asks for one amount, and Save sends one band', (tester) async {
+    final money = await _pumpOneFee(tester);
+    final levels = money.subscriptionLevels;
+    expect(find.text('Monthly fee'), findsNWidgets(2), reason: 'the name of the section and of its field');
+    expect(find.text('What a member pays each month.'), findsOneWidget);
+    expect(find.descendant(of: _k('billing-one-fee'), matching: find.text('40.00')), findsOneWidget);
+    for (final gone in ['billing-add-band', 'billing-band-0', 'billing-new-level', 'billing-allow-custom', 'billing-section-levels']) {
+      expect(_k(gone), findsNothing, reason: gone);
+    }
+    expect(find.textContaining('100%'), findsNothing);
+    expect(tester.widget<FilledButton>(_k('billing-save')).onPressed, isNull, reason: 'nothing is changed yet');
+
+    await tester.enterText(_k('billing-one-fee'), '42.50');
+    await _save(tester);
+    expect(find.descendant(of: _k('billing-one-fee'), matching: find.text('42.50')), findsOneWidget);
+    final band = money.feeBands.single;
+    expect((band.fromPct, band.toPct, band.feeCents, band.overageFeeCents), (0, 100, 4250, 1500));
+    expect(money.subscriptionLevels, same(levels), reason: 'the levels are not shown, so nothing is sent for them');
+    expect(tester.widget<FilledButton>(_k('billing-save')).onPressed, isNull, reason: 'all is saved');
+  });
+
+  testWidgets('without places and without a stored fee the page asks for one amount too', (tester) async {
+    final money = await _pumpOneFee(tester, stored: false);
+    await tester.enterText(_k('billing-one-fee'), '30');
+    await _save(tester);
+    final band = money.feeBands.single;
+    expect((band.fromPct, band.toPct, band.feeCents, band.overageFeeCents), (0, 100, 3000, 0));
+  });
+
+  for (final (wrong, said) in const [
+    ('', 'Enter an amount.'),
+    ('abc', 'Not an amount. Use digits and one decimal separator.'),
+    ('-5', 'An amount below zero is not allowed here.'),
+  ]) {
+    testWidgets('the one fee written as "$wrong" is said under its field and nothing is saved', (tester) async {
+      final money = await _pumpOneFee(tester);
+      await tester.enterText(_k('billing-one-fee'), wrong);
+      await _save(tester);
+      expect(find.descendant(of: _k('billing-one-fee'), matching: find.text(said)), findsOneWidget);
+      expect(money.feeBands.single.feeCents, 4000);
+      expect(find.text('Prices saved.'), findsNothing);
+
+      await tester.enterText(_k('billing-one-fee'), '41');
+      await _save(tester);
+      expect(find.text(said), findsNothing);
+      expect(money.feeBands.single.feeCents, 4100);
+    });
+  }
+
+  testWidgets('without places several stored fees stay a table with its levels', (tester) async {
+    await pumpBilling(tester, workspace: FakeWorkspaceRepository.withWorkspace(featureFlags: {WorkspaceFeature.placeBooking.dbKey: false}));
+    expect(_k('billing-one-fee'), findsNothing);
+    expect(_k('billing-band-2'), findsWidgets);
+    expect(_k('billing-add-band'), findsOneWidget);
+    expect(_k('billing-section-levels'), findsOneWidget);
+  });
+
+  testWidgets('with places one stored fee stays a table with its levels', (tester) async {
+    await _pumpOneFee(tester, places: true);
+    expect(_k('billing-one-fee'), findsNothing);
+    expect(_k('billing-band-0'), findsWidgets);
+    expect(_k('billing-add-band'), findsOneWidget);
+    expect(_k('billing-section-levels'), findsOneWidget);
   });
 
   testWidgets('a refused bound in its task keeps the other changes as drafts, and saves nothing (#3072)', (tester) async {

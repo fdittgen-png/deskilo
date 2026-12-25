@@ -329,6 +329,8 @@ You want someone to share ownership with you, or to take over if you leave.
 
 You want to price your plans: what a month costs for each share of the days, and what an extra half-day costs.
 
+**Without places**, the page asks for one amount instead: **Monthly fee**, what a member pays each month. There are no shares and no subscription levels. **Day packages** and the price of an extra half-day are there only where places are booked. A business that already has several bands keeps its table.
+
 <p><img src="images/user-money-billing-fee-bands--bands.en.jpg" width="280"></p>
 
 **Steps**
@@ -336,7 +338,7 @@ You want to price your plans: what a month costs for each share of the days, and
 1. Open [Billing](app:/billing) from the menu.
 2. Under **Fee bands**, the table shows each band's range, monthly fee and overage. Tap a band to set its **To %**, **Monthly fee** and **Overage** beside the table, then tap **Apply**.
 3. Tap **Add band** to split the last band. To remove a band, open it and tap **Remove band**.
-4. Choose the **VAT rate** the tariff is taxed at. It is saved with the page.
+4. If you charge VAT, choose the **VAT rate** the tariff is taxed at. It is saved with the page. A business that is not registered for VAT is asked for no rate anywhere.
 5. Tap **Save** to store the bands.
 
 **Good to know**
@@ -380,6 +382,7 @@ You want to choose which percentages you offer when you give someone a plan.
 
 **Good to know**
 
+- A business without places, where everybody pays the same, has no levels: it sets one [Monthly fee](help:user.money.billing.fee-bands).
 - The levels you pick are the ones offered in a member's [Subscription](help:user.members.subscription).
 - To remove a level you added, open it and tap **Remove level**.
 
@@ -412,6 +415,7 @@ You want to sell blocks of days to members who run out of their allowance.
 
 **Good to know**
 
+- **Day packages** is there only where places are booked.
 - Members whose policy is **Require buying a package** buy these when their days run out.
 - A package that has been sold keeps its price, days and rate. To change them, switch it off and add a new one.
 
@@ -429,7 +433,7 @@ You want to add a block of days to your price list.
 **Steps**
 
 1. In [Billing](app:/billing), under **Day packages**, tap **Add package**. Type the name, the days and the price.
-2. Choose its **VAT rate**.
+2. If you charge VAT, choose its **VAT rate**.
 3. Tap **Add package** to add it.
 
 **Good to know**
@@ -465,7 +469,7 @@ You want to choose when the two automatic invoices go out: the subscription befo
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings) and the **Payments & billing** group.
+1. Open [Workspace](app:/workspace-settings?section=payments) and the **Payments & billing** group.
 2. Tap **Invoice schedule**.
 3. Under **Subscription, in advance**, switch **Issue automatically** on or off and pick **Days before the month starts**. The line below tells you the resulting date.
 4. Under **The month just finished**, switch **Issue automatically** on or off. Switch on **Also when there is nothing to pay** to send a document reading zero.
@@ -517,7 +521,7 @@ The price of one unit, gross: the member pays exactly this, and VAT is part of i
 <!-- anchor: user.money.services.supply -->
 #### Place of supply of a service
 
-Where the VAT on this service is due. **Connected with the premises**, the default in a business that books places, keeps your VAT for every customer: a desk, an office, a room and whatever is used on the premises are taxed where the building stands. Choose **General service (not connected with the premises)** only for what is not tied to the building, such as mail handling or a virtual office: for a business in another EU country that line is then reverse-charged, and for a business outside the EU it is outside the scope; a consumer still pays your VAT. Each charge keeps the choice it was recorded with. A business that books no places starts a new service as a general service instead, a default you confirm: each choice in the list says how it is taxed. An existing service keeps its class when you switch place booking on or off. The field shows when you charge VAT and the **Place of supply per service** feature is on, or when your business books no places.
+Where the VAT on this service is due. **Connected with the premises**, the default in a business that books places, keeps your VAT for every customer: a desk, an office, a room and whatever is used on the premises are taxed where the building stands. Choose **General service (not connected with the premises)** only for what is not tied to the building, such as mail handling or a virtual office: for a business in another EU country that line is then reverse-charged, and for a business outside the EU it is outside the scope; a consumer still pays your VAT. Each charge keeps the choice it was recorded with. A business that books no places starts a new service as a general service instead, a default you confirm: each choice in the list says how it is taxed. An existing service keeps its class when you switch place booking on or off. The field shows when you charge VAT and the **Place of supply per service** feature is on, or when your business books no places. It stands behind **More**, whose line says the present choice.
 
 <!-- anchor: user.money.services.active -->
 #### Active
@@ -527,7 +531,7 @@ When editing a service, the **Active** switch decides whether it can still be so
 <!-- anchor: user.money.services.session -->
 #### Offered as a session
 
-With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. The kind of business sets which comes first: a **Studio** lists **A class** first, a **Practice** or a **Salon** **An appointment**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is.
+With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. The kind of business sets which comes first: a **Studio** lists **A class** first, a **Practice** or a **Salon** **An appointment**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is. A new service starts with that way; choose another in the list. **Level** and **Kind of room** are chosen from those in use, with **New level** and **New kind** at the end of the list; **Any room** asks for no kind. When no room in use has the kind, the service says so, in the list and in its form, with **Choose a room kind**: an appointment cannot be booked then, a class can still be planned without a room.
 
 A class of the timetable costs what its service costs, VAT included: a session pass, a membership or a trial pays for the place. A new price applies to the classes still to come that nobody booked; a booked one keeps the price it was booked at. A class at 0 is free, and a session of a course has no price of its own. Whoever books reads this price beside the class, with its VAT rate, or that their pass covers it. The places still unpaid stand in **What needs you** for whoever manages the billing.
 
@@ -645,7 +649,7 @@ You pay for something that comes back, such as internet or electricity. You desc
 - A new schedule is **Awaiting validation** until the validators confirm it, then **Active**. It can also end **Rejected** or **Ended**.
 - Each due date is then presented to you before it counts: confirm it at the validated amount, or at another amount with an explanation, which is validated again.
 - Tap **End this schedule** to stop one. Finished ones are listed under **Ended and rejected**.
-- A bill the business paid by a bank debit, once approved, offers **This comes back every month** in its detail: it opens this form with **The business pays the supplier** chosen and the supplier, the amount and the day proposed, monthly from one month after the debit. The offer is not shown once that supplier has a contract of that amount.
+- If you may capture supplier bills, the form asks **Who pays**. **I advance it and am paid back** is the schedule described here. **The business pays the supplier** makes a contract of the business instead, which nobody validates and whose bills are approved: see [Recurring costs](help:user.money.purchases.recurring).
 - The feature must be on in [Features](help:user.features.switch).
 
 **See also:** [Validation rules](help:user.validation.overview)

@@ -1,5 +1,5 @@
 {
-  "settingLabelCounterTseOutageCutoffHours": "Frist bei TSE-Ausfall (Stunden)",
+  "settingLabelCounterTseOutageCutoffHours": "Die Kasse verkauft ohne ihre TSE weiter für",
   "settingHintCounterTseOutageCutoffHours": "Wie lange eine Kasse in Deutschland weiter verkauft, während ihre TSE nicht antwortet, gezählt ab Beginn des Ausfalls. Danach warten neue Verkäufe auf die TSE oder auf die begründete Entscheidung des Inhabers. 48 Stunden sind ein Produktstandard, keine gesetzliche Schwelle: Lassen Sie ihn von einer Steuerberatung bestätigen.",
   "tillCommissioningTitle": "Inbetriebnahme",
   "tillCommissioningCommissioned": "In Betrieb genommen: die Nachweise, die dieses Land verlangt, sind erfasst.",

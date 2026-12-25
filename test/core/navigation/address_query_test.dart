@@ -39,6 +39,30 @@ class _FacesState extends State<_Faces> {
 }
 
 void main() {
+  testWidgets('a state that is removed leaves the bare address, the last one too', (tester) async {
+    late BuildContext page;
+    final router = GoRouter(
+      initialLocation: '/money?face=costs',
+      routes: [
+        GoRoute(
+          path: '/money',
+          builder: (context, _) {
+            page = context;
+            return Text('face ${addressQuery(context, 'face')}');
+          },
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    await tester.pump();
+    expect(setAddressQuery(page, {'face': null}), isTrue);
+    await tester.pump();
+    await tester.pump();
+    expect(router.state.uri.toString(), '/money');
+    expect(find.text('face null'), findsOneWidget);
+  });
+
   testWidgets('the page on top writes its state; one below leaves the page over it alone', (tester) async {
     final told = ValueNotifier('invoices');
     addTearDown(told.dispose);

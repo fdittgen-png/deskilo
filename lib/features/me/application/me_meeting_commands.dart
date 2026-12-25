@@ -4,6 +4,7 @@
 // meeting set (refused before it leaves when it breaks a rule), called off, accepted or declined.
 import '../../../core/codes/dk_code.dart';
 import '../../../core/data/server_error.dart';
+import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../data/me_meeting_refusal.dart';
 import '../domain/me_meeting.dart';
@@ -32,6 +33,9 @@ enum MeMeetingSaved {
   /// removing them is not what helps, waiting for their answers is.
   guestInvitationsCap,
 
+  /// Another device changed the meeting since it was read (DK409): nothing was saved, it is read again first.
+  changedMeanwhile,
+
   /// It did not reach the server, or the server failed (traced).
   failed,
 }
@@ -59,12 +63,12 @@ class MeMeetingCommands {
   /// The people the person may invite whose name holds [query].
   Future<List<MeMeetingPerson>> invitable(String query) => _repository.invitable(query.trim());
 
-  /// Sets [draft] when it breaks no rule.
+  /// Sets [draft] when it breaks no rule. Saved again under its request after a lost answer, it is there once.
   Future<MeMeetingSaveResult> save(MeMeetingDraft draft, {required DateTime now, bool keptTimes = false}) async {
     if (meMeetingProblems(draft, now: now, keptTimes: keptTimes).isNotEmpty) return _result(MeMeetingSaved.broken);
-    final String id;
+    final MeMeetingSaveAnswer saved;
     try {
-      id = await _repository.save(draft);
+      saved = await _repository.save(draft);
     } on Object catch (e, st) {
       final named = meMeetingRefusalOf(serverErrorDetails(e));
       final refused = switch ((serverErrorCode(e), named.reason)) {
@@ -73,6 +77,7 @@ class MeMeetingCommands {
         (DkCode.dkn02, MeMeetingRefusalReason.meetingCount) => MeMeetingSaved.tooMany,
         (DkCode.dkn02, MeMeetingRefusalReason.meetingPast) => MeMeetingSaved.past,
         (DkCode.dkn04, _) => MeMeetingSaved.gone,
+        (DkCode.dk409, _) => MeMeetingSaved.changedMeanwhile,
         _ => null,
       };
       if (refused != null) {
@@ -82,10 +87,12 @@ class MeMeetingCommands {
       TraceLogger.instance.error('me', 'meeting save failed', error: e, stackTrace: st);
       return _result(MeMeetingSaved.failed);
     }
-    // #4806 -- the server leaves out a kept guest who no longer accepts invitations: read back who is invited
+    // #4806 -- the server leaves out a kept guest who no longer accepts invitations, and says whom
+    if (saved.dropped case final dropped?) return _result(MeMeetingSaved.saved, dropped: dropped);
+    // an installation that does not say it: read back who is invited
     if (draft.guests.isEmpty) return _result(MeMeetingSaved.saved);
     try {
-      final kept = {for (final g in (await _repository.read(id)).guests) g.id};
+      final kept = {for (final g in (await _repository.read(saved.id)).guests) g.id};
       return _result(
         MeMeetingSaved.saved,
         dropped: [for (final g in draft.guests) if (!kept.contains(g)) g],
@@ -94,6 +101,18 @@ class MeMeetingCommands {
       // saved; who was left out is only not known
       TraceLogger.instance.warn('me', 'meeting read back failed', error: e, stackTrace: st);
       return _result(MeMeetingSaved.saved);
+    }
+  }
+
+  /// The meeting [id] as it stands, read again after another device changed it. No meeting: it is [gone] (called off, or
+  /// not the person's any more), or nothing answered (traced).
+  Future<({MeMeeting? meeting, bool gone})> readAgain(String id) async {
+    try {
+      final m = await _repository.read(id);
+      return m.mine && !m.cancelled ? (meeting: m, gone: false) : (meeting: null, gone: true);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('me', 'meeting read again failed', error: e, stackTrace: st);
+      return (meeting: null, gone: e is MeMeetingGone);
     }
   }
 
@@ -110,7 +129,9 @@ class MeMeetingCommands {
     if (!m.mine) return null;
     return save(
       MeMeetingDraft(
+        requestId: newRequestId(),
         id: m.id,
+        revision: m.revision,
         title: m.title,
         startsAt: start,
         endsAt: end,

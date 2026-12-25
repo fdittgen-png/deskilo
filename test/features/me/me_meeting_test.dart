@@ -36,7 +36,7 @@ MeMeetingDraft _draft({
   List<String> guests = const [],
 }) {
   final at = starts ?? _now.add(const Duration(hours: 2));
-  return MeMeetingDraft(title: title, startsAt: at, endsAt: at.add(length), link: link, guests: guests);
+  return MeMeetingDraft(requestId: 'request-1', title: title, startsAt: at, endsAt: at.add(length), link: link, guests: guests);
 }
 
 class _Meetings implements MeMeetingRepository {
@@ -61,10 +61,10 @@ class _Meetings implements MeMeetingRepository {
   Exception? refuse;
 
   @override
-  Future<String> save(MeMeetingDraft draft) async {
+  Future<MeMeetingSaveAnswer> save(MeMeetingDraft draft) async {
     if (refuse case final e?) throw e;
     saved.add(draft);
-    return 'm-new';
+    return (id: 'm-new', revision: null, dropped: null);
   }
 
   @override
@@ -386,7 +386,9 @@ void main() {
       expect(mine.mine, isTrue);
       expect(mine.guests.single.answer, MeMeetingAnswer.accepted);
       await demo.save(MeMeetingDraft(
+        requestId: 'request-1',
         id: mine.id,
+        revision: mine.revision,
         title: mine.title,
         startsAt: mine.startsAt.add(const Duration(hours: 1)),
         endsAt: mine.endsAt.add(const Duration(hours: 1)),

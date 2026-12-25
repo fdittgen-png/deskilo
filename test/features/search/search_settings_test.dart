@@ -5,10 +5,15 @@
 // switches it.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
+import 'package:deskilo/core/cache/read_retry.dart';
 import 'package:deskilo/core/demo/data/settings_repository.dart';
 import 'package:deskilo/core/settings/settings.dart';
 import 'package:deskilo/features/search/presentation/search_palette.dart';
 import 'package:deskilo/features/search/providers/search_providers.dart';
+import 'package:deskilo/features/stock/domain/stock_config.dart';
+import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
+import 'package:deskilo/features/stock/providers/stock_providers.dart';
+import 'package:deskilo/features/workspace/domain/setting_place.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/domain/workspace_process.dart';
@@ -79,7 +84,47 @@ final _definitions = [
     scopes: const {SettingScope.workspace},
     editPermission: 'workspaceSettings',
   ),
+  SettingDefinition(
+    key: settingKeyInvoiceSalePlace,
+    type: SettingType.text,
+    defaultValue: 'MAIN',
+    max: 40,
+    unit: 'place code',
+    group: 'business',
+    scopes: const {SettingScope.workspace},
+    editPermission: 'workspaceSettings',
+  ),
 ];
+
+/// The result that is the place goods sold on an invoice leave from.
+const _leaving = 'setting:$settingKeyInvoiceSalePlace';
+
+/// The shop floor of the business.
+const _shop = StockPlaceConfig(
+  id: '3f0c7a52-6d0e-4a5b-9a41-0d2f5b8c1e77',
+  revision: 1,
+  kind: 'zone',
+  code: 'SHOP',
+  name: 'Shop floor',
+  barcode: null,
+  parentId: null,
+  active: true,
+  virtual: false,
+);
+
+/// A stock that has [_shop]. It answers a frame after it was asked, as the server answers later than asked, or not at all.
+class _Stock extends Fake implements StockConfigCommands {
+  _Stock({this.answers = true});
+
+  final bool answers;
+
+  @override
+  Future<List<StockPlaceConfig>> places(String workspaceId) async {
+    await WidgetsBinding.instance.endOfFrame;
+    if (!answers) throw Exception('no connection');
+    return const [_shop];
+  }
+}
 
 /// The functions whose state a test chooses.
 const _switched = {
@@ -101,6 +146,8 @@ Future<_App> _pump(
   Set<WorkspacePermission>? rights,
   bool operator = false,
   Locale? locale,
+  _Stock? stock,
+  Map<String, Object> stored = const {},
 }) async {
   tester.view.physicalSize = const Size(1440, 900);
   tester.view.devicePixelRatio = 1;
@@ -110,15 +157,21 @@ Future<_App> _pump(
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
   }
   final settings = FakeSettingsRepository(_definitions);
+  for (final MapEntry(:key, :value) in stored.entries) {
+    await settings.setValue(workspaceId: 'ws-1', key: key, value: value);
+  }
   final workspace = FakeWorkspaceRepository.withWorkspace(
     // said either way: what nobody chose is on in a test
     featureFlags: {for (final f in _switched) f.name: on.contains(f)},
   )..platformOwner = operator;
   await tester.pumpWidget(
     ProviderScope(
+      // a list that cannot be read is given up as soon as in the app
+      retry: readRetry,
       overrides: [
         ...standardTestOverrides(workspace: workspace),
         settingsRepositoryProvider.overrideWithValue(settings),
+        if (stock != null) stockConfigCommandsProvider.overrideWithValue(stock),
         myPermissionsProvider.overrideWithValue(rights ?? WorkspacePermission.values.toSet()),
         searchScopeProvider.overrideWithValue(
           (account: 'u1', server: 'https://dev', workspace: 'ws-1'),
@@ -192,7 +245,7 @@ void main() {
     await _pump(tester);
     await _find(tester, 'approve below');
     final said = _said(tester, 'setting:$_approve');
-    expect(said.first, contains('one person may decide'));
+    expect(said.first, contains('One person may approve a bill'));
     expect(said.last, startsWith('0 currency units · '));
   });
 
@@ -239,6 +292,22 @@ void main() {
     // found again, also among the recent ones, it says the new value
     await _find(tester, '');
     expect(_said(tester, 'setting:$_approve').last, startsWith('250 currency units · '));
+  });
+
+  testWidgets('a setting that names a place says the place, also among the recent ones', (tester) async {
+    await _pump(tester, stock: _Stock(), stored: {settingKeyInvoiceSalePlace: _shop.id});
+    await _find(tester, 'leave from');
+    expect(_said(tester, _leaving).last, startsWith('SHOP · '));
+    await _tap(tester, 'search-result-$_leaving');
+    await _tap(tester, 'form-sheet-cancel');
+    await _find(tester, '');
+    expect(_said(tester, _leaving).last, startsWith('SHOP · '));
+  });
+
+  testWidgets('a setting is found also when the place it names cannot be read', (tester) async {
+    await _pump(tester, stock: _Stock(answers: false), stored: {settingKeyInvoiceSalePlace: _shop.id});
+    await _find(tester, 'leave from');
+    expect(_said(tester, _leaving).last, isNot(contains(_shop.id)));
   });
 
   testWidgets('"Use the standard value" fills the field; only Save writes', (tester) async {

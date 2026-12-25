@@ -75,10 +75,11 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 | **Freiberufler:in** | Eine Person, die ihre eigenen Leistungen verkauft und abrechnet: Kunden, Angebote und Rechnungen, ohne Räume. |
 | **Laden** | Ware, die eingekauft, gelagert und verkauft wird: ein Feinkostladen, eine Bäckerei, eine Metzgerei, ein Blumenladen oder ein Späti. |
 | **Dienstleistungsunternehmen** | Jedes andere Unternehmen, das seine Leistungen verkauft. |
+| **Verein** | Ein Klub, ein Verein oder eine Genossenschaft mit Mitgliedern, die einen Beitrag zahlen, und einem Vorstand, der entscheidet. |
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) oder gehen Sie den ersten Schritt des Einrichtungsleitfadens.
+1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business) oder gehen Sie den ersten Schritt des Einrichtungsleitfadens.
 2. Tippen Sie auf **Was für ein Unternehmen ist es?** und wählen Sie eine Art. Ist das Unternehmen mehreres, kreuzen Sie unter **Es ist auch … (optional)** weitere Arten an.
 3. Lesen Sie die beiden Listen **Kommt dazu** und **Fällt weg**. Jede Zeile ist angekreuzt: Nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten. Was eine Zeile braucht oder was mit ihr wegfällt, steht darunter. Ein **Laden** wählt hier auch seine Art. Tippen Sie dann auf **Das nehmen**.
 
@@ -92,6 +93,7 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 - **Studio**, **Praxis** und **Salon** schlagen außerdem **Kurse und Termine**, **Sitzungskarten**, **Termine** und **Hinweise zu Einheiten** vor; ein Studio dazu **Kurse auf Anfrage** und **Raumreservierungen**. Ein Studio bietet seine Leistungen zuerst als Kurse an, eine Praxis oder ein Salon als Termine ([Als Sitzung angeboten](Benutzerhandbuch#als-sitzung-angeboten)).
 - Mit **Kurse und Termine** buchen die Mitglieder die Kurse des Stundenplans ([Kurse](Benutzerhandbuch#kurse)), ganze Kursreihen, jede mit ihrem Titel, der Anzahl ihrer Termine und ihrem Preis ([Eine Kursreihe im Stundenplan](Benutzerhandbuch#eine-kursreihe-im-stundenplan)), und mit **Termine** eine freie Zeit ([Termine](Benutzerhandbuch#termin-buchen)); Sie können auch für einen Kunden buchen ([Für einen Kunden buchen](Benutzerhandbuch#für-einen-kunden-buchen)). Mit **Sitzungskarten** verkaufen Sie Mehrfachkarten, Probestunden und Einzeltermine mit ihrer Rechnung ([Karten und Mitgliedschaften](Benutzerhandbuch#karten-und-mitgliedschaften)).
 - **Freiberufler:in** und **Dienstleistungsunternehmen** schlagen außerdem **Kundenangebote** und **Leistungsverfolgung** vor. **Laden** schlägt das Lager, die Bestellungen und die Kasse vor. Die Kasse (**Kassenbelege**, **Kassensitzungen und Tagesabschluss**) wird jedem Laden vorgeschlagen und in Frankreich, Deutschland und Spanien eingeschaltet, den Ländern, für die die App eine Kasse hat.
+- Ein **Verein** schlägt außerdem Nachrichten, das **Mitgliederverzeichnis**, die **Mitgliedsseite**, die **Dokumentbibliothek** und den **Ereignis-Tab** vor, aber keinen Zahlungsanbieter, keine öffentliche Seite und keine Angebote.
 
 **Siehe auch:** [Was für ein Unternehmen ist es? (Benutzerhandbuch)](Benutzerhandbuch#was-für-ein-unternehmen-ist-es) · [Ganze Prozesse ein- oder ausschalten](Benutzerhandbuch#ganze-prozesse-ein--oder-ausschalten)
 
@@ -139,7 +141,7 @@ Sie möchten eine ganze Einrichtung für ein Unternehmen ohne Plätze sehen, von
 1. **Was für ein Unternehmen ist es?** Wählen Sie **Praxis**. Der Vorschlag schaltet Plätze aus und lässt Rechnungsstellung, Online-Zahlung, Nachrichten und die öffentliche Seite eingeschaltet. Tippen Sie auf **Das nehmen**.
 2. **Name, Land und Zeitzone.** Nennen Sie sie *Lindner Beratung*, Land Deutschland, Währung EUR, Zeitzone Europe/Berlin (siehe [Land, Währung, Zeitzone und Sprache](#land-währung-zeitzone-und-sprache)).
 3. **Öffnungszeiten** und **Was Mitglieder dürfen.** Die Kunden der Praxis sind ihre Mitglieder: Legen Sie die Öffnungstage fest und was ein Kunde von seinem eigenen Konto sieht. Einen Schritt **Plätze auf dem Plan** gibt es nicht.
-4. **Leistungen.** Listen Sie auf, was die Praxis verkauft, jeweils mit Name, Preis und Steuersatz (siehe [Eine Leistung](Benutzerhandbuch#eine-leistung)). Einen Schritt **Preise und Tarife** gibt es nicht: Eine Leistung hat ihren eigenen Preis.
+4. **Leistungen.** Listen Sie auf, was die Praxis verkauft, jeweils mit Name, Preis und, wenn Sie Umsatzsteuer berechnen, dem Steuersatz (siehe [Eine Leistung](Benutzerhandbuch#eine-leistung)). Einen Schritt **Preise und Tarife** gibt es nicht: Eine Leistung hat ihren eigenen Preis.
 5. **Rechtliche Angaben.** Wählen Sie das Steuerregime **Umsatzsteuerpflichtig (berechnet USt.)**, tragen Sie die Registernummer und die Adresse Kastanienallee 12, 10435 Berlin ein (siehe [Ihre rechtliche Identität, und was Sie Ihren Steuerberater fragen](#ihre-rechtliche-identität-und-was-sie-ihren-steuerberater-fragen)).
 6. **Umsatzsteuer** und **Rechnungsnummern.** Die Praxis erhebt die deutsche Umsatzsteuer von 19 % und behält die Rechnungsnummern, die die App vorschlägt (siehe [Umsatzsteuer im Überblick](#umsatzsteuer-im-überblick)).
 7. **Die erste Rechnung.** Öffnen Sie [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices), tippen Sie auf **Neu**, wählen Sie den Kunden und den Monat und tippen Sie dann auf **Rechnung ausstellen** (siehe [Eine Rechnung ausstellen](Benutzerhandbuch#eine-rechnung-ausstellen)).
@@ -241,7 +243,7 @@ Jeden dieser Punkte können Sie mit **Später** zurückstellen und wieder hervor
 
 Sie möchten Dinge ohne Folgen ausprobieren und danach den echten Space betreiben. Ein Space kann ein Test sein, ein echter oder ein verknüpftes Paar mit demselben Namen.
 
-<p><img src="images/setup-before-environment.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-before-environment.de.b03cfc0ae.jpg" width="280"></p>
 
 | Option | Wählen Sie sie, wenn … | Was passiert |
 |---|---|---|
@@ -255,22 +257,22 @@ Sie möchten Dinge ohne Folgen ausprobieren und danach den echten Space betreibe
 - Die Umgebung ist eine Erklärung des Inhabers; jede Person mit der Berechtigung zur Konfiguration (der Inhaber immer) kann sie später ändern, und bereits ausgestellte Rechnungen behalten das Wasserzeichen, das sie trugen. Beginnen Sie daher mit einem Test-Space, wenn Sie unsicher sind.
 - Um ohne eigenen Space zu üben, nutzen Sie den Demobereich.
 
-**Siehe auch:** [Ein Space hat zwei Seiten](Benutzerhandbuch#ein-space-hat-zwei-seiten) · [Einen Workspace erstellen](Benutzerhandbuch#einen-workspace-erstellen) · [Ein Test-Space](Benutzerhandbuch#wofür-ein-testspace-da-ist)
+**Siehe auch:** [Ein Space hat zwei Seiten](Benutzerhandbuch#ein-space-hat-zwei-seiten) · [Arbeitsbereich erstellen](Benutzerhandbuch#arbeitsbereich-erstellen) · [Ein Test-Space](Benutzerhandbuch#wofür-ein-testspace-da-ist)
 
 <!-- anchor: setup.before.template -->
 ### Mit einer Vorlage oder bei null beginnen
 
 **Zielgruppe:** Inhaber
 
-Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Beim Erstellen eines Spaces bietet **Beginnen mit** die Auswahl **Leerer Raum** oder eine fertige Vorlage an und ist auf *A tiny space* voreingestellt; wählen Sie *Leerer Raum*, wenn Sie eine leere Fläche möchten.
+Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Wo Plätze gebucht werden, zeigt der Bildschirm **Ihr Raumplan** jeden Plan als Bild. **Leerer Plan** kommt zuerst und ist gewählt: Behalten Sie ihn, um Ihre Räume selbst zu zeichnen, oder tippen Sie auf einen fertigen Plan wie *Ein kleiner Raum*. Ein Unternehmen ohne Plätze wird nicht nach einem Plan gefragt.
 
-<p><img src="images/setup-before-template.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-before-template.de.b03cfc0ae.jpg" width="280"></p>
 
 *Die zwei eingebauten Vorlagen*
 
 | Vorlage | Was sie einrichtet |
 |---|---|
-| A tiny space | Zwei Etagen, vier Tische, acht Plätze, sonst nichts: genug, um vom ersten Moment an zu buchen, zu scannen und zu stöbern. |
+| Ein kleiner Raum | Zwei Etagen, vier Tische, acht Plätze, sonst nichts: genug, um vom ersten Moment an zu buchen, zu scannen und zu stöbern. |
 | Association de coworking (France) | Halbe Tage 7:00–13:00 und 13:00–19:00 Uhr, Montag bis Freitag, Feiertage, Mitgliedschaften zu 50 % und 100 %, zwei Vorauszahlungsblöcke mit halben Tagen (10 und 20), Vorstandsrollen (Schatzmeister, Schriftführer, Raumwart), ein Kalender für Bestätigungen und zwei buchungsbereite Etagen. Sie stellt außerdem die Sprache des Arbeitsbereichs auf Französisch und die Umsatzsteuerregelung auf *nicht umsatzsteuerpflichtig*; nur drei Wörter werden umbenannt (Place, Étage, Réservations). Der Name der Vorlage ist in jeder App-Sprache französisch. |
 
 **Gut zu wissen**
@@ -279,7 +281,7 @@ Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Be
 - In einem aus einer Vorlage erstellten Space können Rechnungen eingeschaltet sein, ohne dass Sie etwas ausstellen können, solange die Identität fehlt.
 - Wenden Sie eine Vorlage auf einen Space an, der schon Tarife hat, ersetzt sie dessen Gebührenstufen: Nutzen Sie sie für einen neuen Space.
 
-**Siehe auch:** [Einen Workspace erstellen](Benutzerhandbuch#einen-workspace-erstellen)
+**Siehe auch:** [Arbeitsbereich erstellen](Benutzerhandbuch#arbeitsbereich-erstellen)
 
 <!-- anchor: setup.before.prepare -->
 ### Was Sie vorbereiten sollten
@@ -372,7 +374,7 @@ In diesem Kapitel:
 
 Sie möchten, dass der Space weiß, wo er zu Hause ist. Diese vier Angaben bestimmen mehr, als man denkt.
 
-<p><img src="images/setup-place-country.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-place-country.de.b800f8256.jpg" width="280"></p>
 
 *Was jede Angabe bestimmt*
 
@@ -385,7 +387,7 @@ Sie möchten, dass der Space weiß, wo er zu Hause ist. Diese vier Angaben besti
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) und gehen Sie zu **Allgemeine Angaben**.
+1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) und gehen Sie zu **Allgemeine Angaben**.
 2. Wählen Sie das **Land**; **Währung** und **Zeitzone** folgen, und Sie können sie korrigieren. Für das Atelier du Marché: Frankreich, EUR, Europe/Paris.
 3. Wählen Sie die **Sprache des Arbeitsbereichs** und tippen Sie auf **Speichern**.
 
@@ -493,7 +495,7 @@ Sie möchten den Beweis, dass der Space bereit ist, bevor Sie jemanden einladen.
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings): Die Karte **Einrichtung dieses Workspace** listet jeden Bereich mit seinem Zustand und dem nächsten Schritt auf.
+1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business): Die Karte **Einrichtung dieses Workspace** listet jeden Bereich mit seinem Zustand und dem nächsten Schritt auf.
 2. Öffnen Sie [Reservieren](https://fdittgen-png.github.io/deskilo/#/reserve). Inhaber und Administratoren mit der Berechtigung zur Konfiguration sehen die Karte *Erste Schritte in* Ihrem Space. Fehlt etwas, steht dort *Bevor hier jemand buchen kann*, mit **Einrichtung abschließen**.
 3. Buchen Sie zum Test selbst einen Platz und stornieren Sie ihn wieder.
 
@@ -695,7 +697,7 @@ Zum Zeitpunkt dieses Textes stehen die meisten Funktionen auf **Nicht bewertet**
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
-Wählen Sie den Funktionsumfang mit den Fragen zu Buchungen, Geld und täglichem Betrieb. Prüfen und Übernehmen bleiben beim Scrollen sichtbar. Prüfen Sie die Anzahl der betroffenen Einstellungen und ihre konkreten Folgen vor dem Übernehmen; allein das Antworten ändert den Arbeitsbereich nicht. Detaillierte Prozessstufen und Schnellstarts stehen im erweiterten Abschnitt. Eine bewusst gewählte Stufe bleibt beim Beantworten weiterer Fragen erhalten; mit der Aktion für empfohlene Stufen kehren Sie zu den Empfehlungen zurück. „Noch nicht sicher“ behält die bisherige Antwort bei und verhindert das Übernehmen, bis Sie sie geklärt haben; diese Wahl wird mit Ihren Antworten gespeichert. Eine Antwort, die Sie nicht selbst gegeben haben, nennt unter ihrer Frage ihre Herkunft (angenommen nach dem, was das Unternehmen schon tut, beantwortet, bevor Antworten ihre Herkunft behielten, vorgeschlagen von Ihrer Art von Unternehmen oder aus den eigenen Angaben des Unternehmens gelesen), bis Sie sie bestätigen oder ändern. Sobald Sie das Umsatzsteuerregime auf der Seite der rechtlichen Identität gespeichert haben, beantwortet es, ob das Unternehmen umsatzsteuerpflichtig ist. Antworten aus einer Datei (etwa aus einer importierten Workspace-Datei) kommen zum Bestätigen an, nie als Ihre eigenen.
+Wählen Sie mit den Fragen zu Buchungen, Geld und täglichem Betrieb, was Ihr Unternehmen tut. Gefragt wird nur, was zu Ihrer Art von Unternehmen passt oder was es schon tut; ein Unternehmen, das seine Art nicht genannt hat, sieht alle Fragen. Kann ein Ja noch nicht kommen, sagt die Zeile unter der Frage, was zuerst nötig ist. Prüfen und Übernehmen bleiben beim Scrollen sichtbar. Prüfen Sie die Anzahl der betroffenen Einstellungen und ihre konkreten Folgen vor dem Übernehmen; allein das Antworten ändert nichts. Detaillierte Prozessstufen und Schnellstarts stehen im erweiterten Abschnitt. Eine bewusst gewählte Stufe bleibt beim Beantworten weiterer Fragen erhalten; mit der Aktion für empfohlene Stufen kehren Sie zu den Empfehlungen zurück. „Noch nicht sicher“ behält die bisherige Antwort bei und verhindert das Übernehmen, bis Sie sie geklärt haben; diese Wahl wird mit Ihren Antworten gespeichert. Eine Antwort, die Sie nicht selbst gegeben haben, nennt unter ihrer Frage ihre Herkunft (angenommen nach dem, was das Unternehmen schon tut, beantwortet, bevor Antworten ihre Herkunft behielten, vorgeschlagen von Ihrer Art von Unternehmen oder aus den eigenen Angaben des Unternehmens gelesen), bis Sie sie bestätigen oder ändern. Sobald Sie das Umsatzsteuerregime auf der Seite der rechtlichen Identität gespeichert haben, beantwortet es, ob das Unternehmen umsatzsteuerpflichtig ist. Antworten aus einer Datei (etwa aus einer importierten Workspace-Datei) kommen zum Bestätigen an, nie als Ihre eigenen.
 
 Sie möchten nicht hundert Dinge entscheiden. Hier sind drei realistische Ausgangspunkte; jeder nennt genau, was an ist. Wählen Sie den nächstliegenden und passen Sie ihn dann an.
 
@@ -706,12 +708,48 @@ Der erste braucht keine Vorlage. Der zweite ist die fertige Vorlage der App. Der
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
-Eine Stufe ist ein Schritt innerhalb eines Prozesses; eine Ergänzung ist eine Fähigkeit, die Sie einzeln ein- oder ausschalten, sobald ihr Prozess die nötige Stufe erreicht hat. Es gibt sechs: **Ein Tablet am Eingang** (Buchungen, ab der einfachen Stufe, oder mit eingeschalteten **Kurse und Termine**, mit oder ohne Plätze), **Zahlungserinnerungen**, **Mehrfachkarten**, **Gästepässe** und **Dokumentgestaltung** (Geld, ab Rechnungen) sowie **Lager** (Einkauf, ab Ausgaben). Sie stehen im erweiterten Bereich, jeweils unter ihrem Prozess, mit eigenem Schalter und einem Satz dazu, was sie tun.
+Eine Stufe ist ein Schritt innerhalb eines Prozesses; eine Ergänzung ist eine Fähigkeit, die Sie einzeln ein- oder ausschalten, sobald ihr Prozess die nötige Stufe erreicht hat. Es gibt siebzehn. Sie stehen im erweiterten Bereich, jeweils unter ihrem Prozess, mit eigenem Schalter und einem Satz dazu, was sie tun.
 
+*Menschen und Plätze*
+
+- **Ein Tablet am Eingang**: Mitglieder melden sich mit Badge, QR-Code oder Foto an.
+- **Mehrfachkarten**: Sie verkaufen Besuche im Voraus, und jeder Besuch verbraucht einen davon.
+- **Gästepässe**: Mitglieder bringen mit einem Pass Gäste mit.
+- **Kundenakten**: Notizen zu einem Kunden und seine Einwilligungen, nur für Berechtigte lesbar.
+- **Personal**: wer seit wann und zu welchen Bedingungen beschäftigt ist und wer gerade fehlt.
+
+*Kurse*
+
+- **Kurse und Termine**: Kunden buchen einen Kurs oder eine freie Zeit und zahlen mit einem Pass, wenn Sie Pässe verkaufen.
+- **Räume und Honorare der Lehrkräfte**: Lehrkräfte reservieren einen Raum, und was eine freie Lehrkraft verdient, wird zu einer Abrechnung im Monat.
+
+*Verkauf*
+
+- **Angebote**: Ein Angebot wird zur Rechnung, sobald der Kunde es annimmt.
+- **Kundenaufträge**: Was ein Kunde bestellt hat, wird auf einmal oder in mehreren Schritten geliefert und berechnet.
+- **Projekte**: Eine beauftragte Leistung wird vom Anfang bis zum Ende verfolgt, mit Aufgaben und Meilensteinen.
+- **Verkauf an der Kasse**: Sie verkaufen an der Theke, mit Belegen, Bargeld und Tagesabschluss.
+- **Mitgliedschaften auf Rechnung**: Die Mitgliedschaft wird im Voraus berechnet, die Nutzung darüber hinaus am Monatsende.
+- **Zahlungserinnerungen**: Unbezahlte Rechnungen werden nach einem Zeitplan per E-Mail angemahnt.
+
+*Einkauf und Lager*
+
+- **Lager**: Waren mit Chargen, Zählungen, Etiketten und Lieferungen.
+
+*Das Unternehmen selbst*
+
+- **Mehrere Adressen**: Jede Adresse hat eigene Angaben, und ein Dokument nennt die Adresse, um die es geht.
+- **Mietvertrag und Anlagen**: der Mietvertrag Ihrer Räume mit seinen Zahlungen und ein Verzeichnis dessen, was Ihnen gehört.
+- **Dokumentgestaltung**: eigene Layouts und Texte für Rechnungen und Briefe.
+
+**Gut zu wissen**
+
+- **Was jede braucht.** Die Ergänzungen unter *Verkauf*, **Mehrfachkarten**, **Gästepässe** und **Dokumentgestaltung** brauchen Geld ab Rechnungen; die beiden unter *Kurse* brauchen Geld ab Kontoauszügen. **Lager** braucht Einkauf ab Ausgaben, **Mietvertrag und Anlagen** die Stufe **Voller Einkauf**. **Ein Tablet am Eingang** braucht Buchungen ab der einfachen Stufe oder eingeschaltete **Kurse und Termine**. **Kundenakten**, **Personal** und **Mehrere Adressen** brauchen vorher nichts.
+- **Was ein Schnellstart mitbringt.** **Basis** bringt keine Ergänzung. **Standard** bringt **Zahlungserinnerungen**, **Mehrfachkarten**, **Gästepässe**, **Dokumentgestaltung** und **Mitgliedschaften auf Rechnung**. **Komplett** bringt diese und dazu **Ein Tablet am Eingang**, **Lager**, **Mehrere Adressen**, **Kundenakten** und **Personal**. Ein Unternehmen, das keine Plätze bucht, bekommt durch einen Schnellstart keine Plätze und kein Tablet, keine Mehrfachkarten und keine Gästepässe.
+- **Sie bleibt an.** Eine eingeschaltete Ergänzung bleibt an, wenn Sie eine Stufe ändern oder einen Schnellstart wählen, der sie nicht nennt.
 - **Angepasst.** Sind nur einige Funktionen einer Ergänzung an, sagt sie das und bleibt so, bis Sie sie umschalten: Antworten oder eine geänderte Stufe berühren sie nie.
-- **Vorgeschlagen.** Wer Rechnungen stellt, bekommt die vier Geld-Ergänzungen vorgeschlagen; jede bleibt aus, bis Sie sie einschalten.
-- **Zuerst nötig.** Eine Ergänzung, deren übergeordnete Funktion aus bleibt, wird nicht angewendet; sie nennt, was zuerst nötig ist.
-- **Frühere Entscheidungen.** Ein Bereich, eine Datei oder eine Vorlage aus der Zeit vor den Ergänzungen behält alles: Ihre Stufen werden so gelesen, wie sie damals gemeint waren, samt ihrer Ergänzungen, und ein Schnellstart schaltet diese Ergänzungen mit den Stufen ein.
+- **Vorgeschlagen.** Wer Rechnungen stellt, bekommt **Zahlungserinnerungen**, **Mehrfachkarten**, **Gästepässe** und **Dokumentgestaltung** vorgeschlagen, und **Mitgliedschaften auf Rechnung**, wenn Mitglieder Ihnen Geld schulden; jede bleibt aus, bis Sie sie einschalten.
+- **Zuerst nötig.** Eine Ergänzung, deren Stufe oder übergeordnete Funktion fehlt, wird nicht angewendet; eine Zeile nennt, was Sie zuerst wählen: den Bereich und seine Stufe, etwa „Zuerst nötig: Buchungen, Geteilte Plätze“, oder bis zu drei Funktionen und wie viele weitere es sind. **Räume und Honorare der Lehrkräfte** brauchen **Kurse und Termine**.
 - **Der Assistent.** Ein verbundener Assistent kann eine Ergänzung ebenfalls umschalten, über ihren Namen; wie bei den Stufen bestätigen Sie die Änderung zuerst in der App.
 - **Dateien.** Eine importierte Workspace-Datei nennt den Zustand jeder Ergänzung; eine dieser App unbekannte Ergänzung bleibt, wie sie ist.
 
@@ -720,7 +758,7 @@ Eine Stufe ist ein Schritt innerhalb eines Prozesses; eine Ergänzung ist eine F
 
 **Zielgruppe:** Inhaber
 
-Sie betreiben eine Handvoll Tische oder Räume, die gebucht werden, und sonst noch nichts. Erstellen Sie den Space unter **Beginnen mit** mit **Leerer Raum** oder mit der Vorlage „A tiny space“: zwei Etagen, vier Tische und acht Plätze, genug zum Buchen, Scannen und Stöbern.
+Sie betreiben eine Handvoll Tische oder Räume, die gebucht werden, und sonst noch nichts. Erstellen Sie den Space und behalten Sie unter **Ihr Raumplan** **Leerer Plan** oder wählen Sie „Ein kleiner Raum“: zwei Etagen, vier Tische und acht Plätze, genug zum Buchen, Scannen und Stöbern.
 
 Die Vorlage schaltet keine Funktionen, der Space hat also genau die 45 Kernfunktionen aus [Kern und Plattform](#kern-und-plattform-was-ein-neuer-space-hat). Darüber hinaus ist nichts eingeschaltet. Lassen Sie für dieses Profil den Rest in Ruhe:
 
@@ -868,7 +906,7 @@ Sie sind dabei, eine Funktion zu ändern, und möchten die Wirkung sehen, bevor 
 
 Eine Funktion ist zurückgehalten, wenn Sie sie gewählt haben, aber etwas, das sie braucht, aus ist. Ihr eigener Schalter bleibt an, weshalb man es leicht übersieht: Der Bildschirm sagt, die Funktion sei an, und die App bietet sie nicht an. Die Karte sagt, wie viele Funktionen zurückgehalten sind („… sind an, warten aber auf eine ausgeschaltete Voraussetzung“) und auf welche Voraussetzung sie warten; beheben Sie es direkt in [Funktionen](https://fdittgen-png.github.io/deskilo/#/features). [Was auf Sie wartet](Benutzerhandbuch#was-auf-sie-wartet) zeigt dasselbe als eine Zeile pro ausgeschalteter Voraussetzung.
 
-Auf anderes, worauf eine Funktion warten kann, geht dieser Bildschirm nicht ein. Eine Funktion kann an und voll erlaubt sein, während ihre Angaben fehlen: Ihre rechtliche Identität, ein Standort, ein Zahlungsanbieter. Diese erscheinen in **Einrichtung dieses Workspace**, oben in den Workspace-Einstellungen: die rechtliche Identität, bei eingeschalteten **Rechnungen**, als **Rechtliche Identität und Adresse des Space**, der Rest unter **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**.
+Auf anderes, worauf eine Funktion warten kann, geht dieser Bildschirm nicht ein. Eine Funktion kann an und voll erlaubt sein, während ihre Angaben fehlen: Ihre rechtliche Identität, ein Standort, ein Zahlungsanbieter. Diese erscheinen in **Einrichtung dieses Workspace**, in den Workspace-Einstellungen unter **Betrieb**: die rechtliche Identität, bei eingeschalteten **Rechnungen**, als **Rechtliche Identität und Adresse des Space**, der Rest unter **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**.
 
 **Gut zu wissen**
 
@@ -1229,11 +1267,11 @@ Sie möchten eine Einladung, die nach Ihrem Space klingt, in der Sprache der Per
 
 <p><img src="images/setup-people-invite.de.b8fa17aa9.jpg" width="280"></p>
 
-<p><img src="images/setup-people-invitation-message--message.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-people-invitation-message--message.de.b254ff59b.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) und gehen Sie zu **Gemeinschaft und Einladungen**.
+1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=community) und gehen Sie zu **Gemeinschaft und Einladungen**.
 2. Wählen Sie unter **Sprache der Nachricht** die Sprache, für die Sie schreiben. Die Zeile öffnet sich mit der Sprache Ihres Arbeitsbereichs.
 3. Schreiben Sie den Text. Tippen Sie auf einen Platzhalter, um ihn an der Cursorposition einzufügen. Die Grenze liegt bei 2000 Zeichen.
 4. Wiederholen Sie das für jede Sprache, die Ihre Mitglieder nutzen, und tippen Sie dann auf **Speichern**.
@@ -1307,7 +1345,7 @@ Jeder Bereich beginnt mit **Erbt den Standard**: eine Freigabe durch einen belie
 | **Inhaber muss immer validieren** | Eine der Zustimmungen muss von einem Inhaber kommen. | |
 | **Die Inhaberschaft darf das Eigene freigeben** | Die eigene Anfrage des Inhabers bleibt nicht auf jemand anderen wartend liegen. Ein Administrator bekommt das nie. | **Verkettete Freigaben** |
 | **Nacheinander** | Die zweite Person wird gefragt, sobald die erste zugestimmt hat. | **Verkettete Freigaben** |
-| **Nur über diesem Betrag** | Darunter gilt die Handlung sofort. Nur Finanzbereiche. | **Verkettete Freigaben** |
+| **Nur über diesem Betrag** | Darunter gilt die Handlung sofort. Der Betrag steht in der Währung des Raums. Nur Finanzbereiche. | **Verkettete Freigaben** |
 | **Admins löschen ohne Validierung** / **Inhaber löschen ohne Validierung** | Ihre eigene **Buchungslöschung** erledigt sich selbst und bleibt als automatisch validiert markiert. Standardmäßig aus. | |
 
 <p><img src="images/setup-people-validation-sheet.de.b8fa17aa9.jpg" width="280"></p>
@@ -1377,7 +1415,7 @@ Sie möchten sicher sein, dass jede Anfrage, für die Sie eine Regel anlegen, be
 
 1. Öffnen Sie [Freigaberegeln](https://fdittgen-png.github.io/deskilo/#/validation) und lesen Sie jede angepasste Karte: „Alle Admins — beliebige 2“ bedeutet zwei Personen.
 2. Öffnen Sie [Mitglieder & Tarife](https://fdittgen-png.github.io/deskilo/#/members). Zählen Sie die aktiven Inhaber und Administratoren. Pausierte und ausgetretene Personen zählen nicht.
-3. Öffnen Sie **Einrichtung dieses Workspace** unter [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings). Der Bereich **Rollen und wer Anfragen bestätigt** sagt „Eine Regel verlangt mehr Prüfer, als dieser Bereich hat“, wenn zu wenige gezählt werden. Der Bereich wird dann erforderlich, gleich welche Art von Anfrage, und [Was auf Sie wartet](Benutzerhandbuch#was-auf-sie-wartet) meldet ihn.
+3. Öffnen Sie **Einrichtung dieses Workspace** unter [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business). Der Bereich **Rollen und wer Anfragen bestätigt** sagt „Eine Regel verlangt mehr Prüfer, als dieser Bereich hat“, wenn zu wenige gezählt werden. Der Bereich wird dann erforderlich, gleich welche Art von Anfrage, und [Was auf Sie wartet](Benutzerhandbuch#was-auf-sie-wartet) meldet ihn.
 4. Öffnen Sie [Ereignisse](https://fdittgen-png.github.io/deskilo/#/events). **Zu entscheiden** zeigt, was wartet, und eine Zeile zeigt „1/2 Validierungen“.
 
 **Gut zu wissen**
@@ -1502,6 +1540,7 @@ Behalten Sie das Modell im Kopf. Es liest sich von links nach rechts, und jeder 
 
 **Gut zu wissen**
 
+- Werden bei Ihnen keine Plätze gebucht, gibt es nichts zu entwerfen: Legen Sie eine [Monatsgebühr](Benutzerhandbuch#gebührenbänder) fest, also was ein Mitglied jeden Monat zahlt.
 - Die Rechenweise wird auf jedem ausgestellten Dokument eingefroren. Ein geänderter Preis gilt ab dem nächsten Monat, nie für einen bereits abgerechneten.
 - Öffnungszeiten und Schließtage bestimmen, wie viele Öffnungstage ein Monat hat, und damit die Größe des Kontingents. Legen Sie sie zuerst fest.
 - Ein Mitglied ohne Abo ist für Besucher gedacht, die Zehnerkarten kaufen; sie können nicht nach Verbrauch abgerechnet werden.
@@ -1610,7 +1649,7 @@ Der Bildschirm heißt [Rechtliche Identität & E-Rechnung](https://fdittgen-png.
 - Ihre Antwort auf **Berechnen Sie Umsatzsteuer?**: **Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)**, **Wir liegen unter der Grenze für Kleinunternehmer** oder **Wir berechnen Umsatzsteuer**. DesKilo stellt in allen drei Fällen Rechnungen aus;
 - Ihre Registernummer und, falls vorhanden, Ihre Umsatzsteuer-Identifikationsnummer;
 - Ihre Postanschrift, wie sie in Ihrer Eintragung steht;
-- den Grund, warum keine Umsatzsteuer berechnet wird, falls Sie keine berechnen.
+- den Grund, warum keine Umsatzsteuer berechnet wird, falls Sie keine berechnen: Die App schlägt den Satz vor, und Sie können einen anderen angeben.
 
 > **Achtung** Das Steuerregime zu wählen ist eine steuerliche Entscheidung, keine Software-Einstellung. Ein Verein ohne wirtschaftliche Tätigkeit liegt normalerweise außerhalb der Umsatzsteuer, und der Bildschirm warnt Sie, wenn Sie für ihn „steuerfrei“ wählen. Bestätigen Sie die Wahl, bevor Sie die erste Rechnung ausstellen.
 
@@ -1718,6 +1757,29 @@ Sie möchten wissen, was die Umsatzsteuer von Ihnen verlangt, bevor Sie sie eins
 - Beim MwSt.-Satz sagt ein Satz von 0 %, ob er **Nullsatz**, **Steuerbefreit** oder **Nicht steuerbar** ist; ein befreiter oder nicht steuerbarer Satz wählt seinen **Befreiungsgrund** aus einer Liste; jede Leistung wählt einen der Sätze, und zwei Sätze tragen nie denselben Namen.
 
 **Siehe auch:** [Steuerregime](Benutzerhandbuch#steuerregime) · [Wann die Umsatzsteuer fällig wird](Benutzerhandbuch#wann-die-umsatzsteuer-entsteht)
+
+<!-- anchor: setup.money.till-second-person -->
+### Eine zweite Person an der Kasse
+
+**Zielgruppe:** Inhaber
+
+Sie entscheiden, wann Geld die Kasse nur mit einem zweiten Augenpaar verlässt oder in ihr fehlen darf.
+
+**Schritte**
+
+1. Öffnen Sie die Einstellungen und suchen Sie **Zweite Person**.
+2. Wählen Sie **Nie**, **Immer** oder **Über der Grenze** für **Zweite Person bei einer Rückzahlung** und für **Zweite Person bei einer Kassendifferenz**.
+3. Für **Über der Grenze** geben Sie **Rückzahlungsgrenze ohne zweite Person** und **Grenze der Kassendifferenz ohne zweite Person** in Cent ein.
+4. Geben Sie mindestens zwei Personen die PIN und das Recht: Eine Rückzahlung gibt frei, wer ausgehende Zahlungen erfassen darf, eine Differenz, wer die Finanzen sehen darf.
+
+**Gut zu wissen**
+
+- Beide stehen auf **Nie**, bis Sie etwas anderes wählen: Die Kasse arbeitet dann wie bisher.
+- Ein Betrag genau in Höhe der Grenze braucht niemanden.
+- Eine an der Kasse zurückgenommene Rechnungszahlung zählt wie eine Rückzahlung.
+- Von Hand entnommenes Bargeld gehört nicht dazu: Es hat eine eigene Grenze, **Größte Entnahme ohne Freigabe**.
+- Hat nur eine Person das Recht, fährt sie allein fort, und jeder solche Fall steht im Aktivitätsprotokoll und im Prüfpfad.
+- So sieht es an der Kasse aus: [Zähldifferenz](Benutzerhandbuch#zähldifferenz)
 
 <!-- anchor: setup.money.permanent -->
 ### Was sich nicht rückgängig machen lässt
@@ -2250,14 +2312,14 @@ Sie möchten wissen, auf welche Ihrer Fehler die App hinweist und wo sie es tut,
 |---|---|---|
 | Eine Funktion, die eine andere braucht | Eine Funktion kann ohne die, die sie braucht, nicht arbeiten. Wer eine Funktion einschaltet, schaltet ihre übergeordnete ein und erfährt, was dazugekommen ist. Wer eine übergeordnete ausschaltet, hält die untergeordneten zurück und behält deren eigene Wahl. | **Funktionen**: der Schaltablauf mit Vorschau, **Benötigt** und **Wartet auf die Funktion darüber** |
 | Ein zurückgehaltener Prozess | Eine Funktion, die an ist, aber auf etwas wartet, das aus ist. | **Funktionen**, Ansicht **Prozesse**: der Zustand **Braucht Aufmerksamkeit** und sein Filter-Chip |
-| Die Bereitschaftsliste | Eine Zeile pro Bereich des Space, mit Zustand, Verantwortlichem und Ort der Einstellung. Bereiche: **Öffnungstage, Zeitzone und Währung**, **Buchbare Plätze im Grundriss**, **Mitgliedschaftsmodelle und Tarife**, **Die ersten Mitglieder einladen**, **Wie Mitglieder bezahlen**, **Rollen und wer Anfragen bestätigt**, **Export und Wiederherstellung**, **Was Mitglieder dürfen**, **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**, **Eine erste Buchung** und, wenn es zutrifft, **Rechtliche Identität und Adresse des Space** (nur bei eingeschalteten **Rechnungen**), **Server und Datenbankversion** sowie **Assistentenzugang (optional)** (Letzterer nur bei eingeschalteter MCP-Schnittstelle). | **Einrichtung dieses Workspace**, oben in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) |
+| Die Bereitschaftsliste | Eine Zeile pro Bereich des Space, mit Zustand, Verantwortlichem und Ort der Einstellung. Bereiche: **Öffnungstage, Zeitzone und Währung**, **Buchbare Plätze im Grundriss**, **Mitgliedschaftsmodelle und Tarife**, **Die ersten Mitglieder einladen**, **Wie Mitglieder bezahlen**, **Rollen und wer Anfragen bestätigt**, **Export und Wiederherstellung**, **Was Mitglieder dürfen**, **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**, **Eine erste Buchung** und, wenn es zutrifft, **Rechtliche Identität und Adresse des Space** (nur bei eingeschalteten **Rechnungen**), **Server und Datenbankversion** sowie **Assistentenzugang (optional)** (Letzterer nur bei eingeschalteter MCP-Schnittstelle). | **Einrichtung dieses Workspace**, oben in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business) |
 | Die Zeile, die eine erste Buchung verhindert | Die Bereiche, die die Liste als **Nötig für eine erste Buchung** markiert: eine Zeitzone, eine Währung, einen Öffnungstag, einen Platz, Mitglieder mit **Buchen und Reservierungen nutzen** (ein neuer Space gewährt ihnen nichts) und, wenn eine Validierungsregel gleich welcher Art mehr Validierer verlangt, als es gibt, diese Validierer. Der Rest ist optional und lässt sich mit **Später** beiseitelegen. | **Bevor hier jemand buchen kann**, auf der Karte „Erste Schritte“ in [Reservieren](https://fdittgen-png.github.io/deskilo/#/reserve) |
 | Die Zeile, die eine erste Rechnung verhindert | Bei eingeschalteten **Rechnungen** die rechtliche Identität und die Adresse des Space. Ohne sie kann keine Rechnung ausgestellt werden, deshalb lässt sich der Bereich nicht beiseitelegen. | **Einrichtung dieses Workspace**: der Bereich **Rechtliche Identität und Adresse des Space**, markiert mit **Vor der Rechnungsstellung nötig**; solange er der nächste Schritt ist, lautet die Überschrift der Karte „Vor der Rechnungsstellung: …“ |
 | Was Ihre Funktionen lokal noch brauchen | Bankverbindung, ein Anbieter für Online-Zahlungen, ein E-Rechnungs-Konto, ein Standort. Die rechtliche Identität steht nicht hier: Bei eingeschalteten **Rechnungen** ist sie ein eigener Bereich (oben). | Dieselbe Karte, Bereich **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**, mit **Einrichten** und **Empfohlen** |
 | Der Rechnungsschutz | Eine Rechnung wird abgelehnt, bis sie vollständig ist: die Anschrift des Workspace, seine Umsatzsteuer-Identifikationsnummer, ein Land, für das die App Rechnungen ausstellt, eine Rechtsgrundlage für eine Befreiung, Name, Anschrift und Umsatzsteuer-Identifikationsnummer des Mitglieds bei Reverse-Charge, ein gültiger Steuersatz, eine Erklärung für jede mit 0 % abgerechnete Zeile. Grenzüberschreitende, Reverse-Charge-, Ausfuhr- und steuerfreie Rechnungen werden abgelehnt: Stellen Sie sie außerhalb der App aus. | **Vor der Ausstellung bitte ergänzen**, mit den fehlenden Punkten |
 | Der Schutz bei Online-Zahlungen | Ist **Online-Zahlungen** aus, lehnt der Server eine neue Online-Zahlung ab. Eine bereits offene wird noch abgeschlossen. | Die Zahlungsbildschirme (die Funktionszeile trägt dazu keinen Hinweis) |
 | Der Validierungsschutz | **Erforderliche Validierungen** über der Zahl der verfügbaren Personen, bei jeder Art von Anfrage. | **Nicht genügend berechtigte Validierer.** im Regeleditor; „Eine Regel verlangt mehr Prüfer, als dieser Bereich hat“ in der Bereitschaftsliste, wo **Rollen und wer Anfragen bestätigt** dann erforderlich wird |
-| Die Sperre von Währung und Land | Sobald der Space ein Dokument ausgestellt oder Geld erfasst hat, lehnt der Server jede Änderung von **Währung** oder **Land** ab, ob aus dem Einstellungsformular, einem Import oder anderswo. Die Zeitzone ist nicht gesperrt. | „Währung und Land stehen fest, sobald dieser Space ein Dokument ausgestellt oder Geld erfasst hat. Es wurde nichts gespeichert.“ beim Speichern in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) |
+| Die Sperre von Währung und Land | Sobald der Space ein Dokument ausgestellt oder Geld erfasst hat, lehnt der Server jede Änderung von **Währung** oder **Land** ab, ob aus dem Einstellungsformular, einem Import oder anderswo. Die Zeitzone ist nicht gesperrt. | „Währung und Land stehen fest, sobald dieser Space ein Dokument ausgestellt oder Geld erfasst hat. Es wurde nichts gespeichert.“ beim Speichern in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) |
 | Der Posteingang des Inhabers | Was noch zu konfigurieren ist: eine Zeile „Einzurichten: …“ für jeden erforderlichen Bereich der Bereitschaftsliste, der nicht bereit ist, und eine Zeile „… eingeschaltete Funktionen warten auf „…““ für jede ausgeschaltete Funktion, die andere zurückhält. | [Was auf Sie wartet](Benutzerhandbuch#was-auf-sie-wartet); ein Tippen öffnet den Bildschirm, auf dem es eingerichtet wird, oder **Funktionen** |
 | Der Schutz der Nummernkreise | Ein Neubeginn, der häufiger ist als das in der Nummer gedruckte Datum, wird abgelehnt. | [Nummernkreise](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences), beim Speichern |
 | Die Reifeprüfung | Eine Funktion, die als **Alpha** oder **Beta** eingestuft ist. | Eine Rückfrage, bevor Sie sie einschalten, und ein Abzeichen auf jedem Schalter |
@@ -2312,7 +2374,7 @@ Sie wollen einen Beleg, kein Gefühl, bevor Sie öffnen. Einunddreißig Prüfpun
 
 | # | Prüfpunkt | Wo | So sieht es richtig aus |
 |---|---|---|---|
-| 1 | Land, Währung, Zeitzone | [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), **Allgemeine Angaben** | Atelier du Marché: Frankreich, EUR, Europe/Paris, festgelegt vor dem ersten Dokument oder der ersten Zahlung, danach sind Währung und Land gesperrt |
+| 1 | Land, Währung, Zeitzone | [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general), **Allgemeine Angaben** | Atelier du Marché: Frankreich, EUR, Europe/Paris, festgelegt vor dem ersten Dokument oder der ersten Zahlung, danach sind Währung und Land gesperrt |
 | 2 | Sprache des Workspace | Derselbe Bildschirm | Die Sprache, in der Ihre Einladungen geschrieben sind |
 | 3 | Öffnungstage und -zeiten | [Verfügbarkeit](https://fdittgen-png.github.io/deskilo/#/availability) | Die Tage, an denen Sie öffnen, sind angekreuzt; die Zeiten passen zum Tag |
 | 4 | Schließtage | Verfügbarkeit, Schließtage | Feiertage und Schließungen der nächsten Monate sind eingetragen, vor dem ersten Monatsende |
@@ -2529,7 +2591,7 @@ Sie bauen den Ort und seine Öffnungszeiten in einem Test-Space auf, sodass ein 
 
 **Schritte**
 
-1. Legen Sie einen eigenen Test-Space an oder betreten Sie die Testseite Ihres Space. Siehe [Einen Workspace erstellen](Benutzerhandbuch#einen-workspace-erstellen) und [Wofür ein Test-Space da ist](Benutzerhandbuch#wofür-ein-testspace-da-ist).
+1. Legen Sie einen eigenen Test-Space an oder betreten Sie die Testseite Ihres Space. Siehe [Arbeitsbereich erstellen](Benutzerhandbuch#arbeitsbereich-erstellen) und [Wofür ein Test-Space da ist](Benutzerhandbuch#wofür-ein-testspace-da-ist).
 2. Legen Sie Land, Währung, Zeitzone und Sprache fest. Siehe [Land](Benutzerhandbuch#land).
 3. Zeichnen Sie im [Space-Editor](https://fdittgen-png.github.io/deskilo/#/editor) eine Ebene mit einem Raum und drei Plätzen. Siehe [Der Grundriss-Editor](Benutzerhandbuch#ihr-space-von-ihnen-eingerichtet-workspace-einstellungen).
 4. Wählen Sie die Öffnungstage, die Granularität und die Arbeitszeiten. Siehe [Öffnungstage](Benutzerhandbuch#geöffnete-wochentage).
@@ -2662,7 +2724,7 @@ Die Entscheidungen, denen Sie begegnen werden, haben Namen. Hier steht, was jede
 | Neubeginn der Nummerierung | Wie oft die Rechnungsnummer wieder von vorn beginnt. Das darf nicht häufiger sein als das auf der Rechnung gedruckte Datum. |
 | Umgebungspaar | Eine Testseite und eine echte Seite eines Space. |
 | Vorlage | Eine gespeicherte Einrichtung (Plan, Regeln, Tarife, Rollen), die Sie auf einen neuen Space anwenden können. Sie übernimmt nie Identität oder Zahlungsangaben. |
-| Bereitschaft | Die Checkliste oben in den Workspace-Einstellungen, die sagt, was fehlt, bevor Menschen buchen können und bevor die erste Rechnung ausgestellt wird. |
+| Bereitschaft | Die Checkliste in den Workspace-Einstellungen unter **Betrieb**, die sagt, was fehlt, bevor Menschen buchen können und bevor die erste Rechnung ausgestellt wird. |
 | Zurückgehalten | Eine Funktion, die an ist, aber auf eine andere wartet, die aus ist. |
 | Kiosk | Ein gemeinsamer Bildschirm an der Tür, an dem Mitglieder ein- und auschecken. |
 | Ausweis | Eine Karte oder ein Tag, den ein Mitglied zum Einchecken an einem Kiosk vorzeigt. |
@@ -2705,7 +2767,7 @@ Die gesamte Einrichtung auf einer Seite. *Umkehrbar* sagt Ihnen, ob Sie Ihre Mei
 
 | Schritt | Wo in der App | Wie lange | Umkehrbar? |
 |---|---|---|---|
-| 1. Land, Währung, Zeitzone, Sprache | [Workspace-Einstellungen](https://fdittgen-png.github.io/deskilo/#/workspace-settings) | 5 Minuten | Ja, bis zum ersten Dokument oder zur ersten Zahlung; danach sind Währung und Land gesperrt |
+| 1. Land, Währung, Zeitzone, Sprache | [Workspace-Einstellungen](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=general) | 5 Minuten | Ja, bis zum ersten Dokument oder zur ersten Zahlung; danach sind Währung und Land gesperrt |
 | 2. Grundriss | [Space-Editor](https://fdittgen-png.github.io/deskilo/#/editor) | 30 Minuten | Ja, bis zur ersten Reservierung; danach Objekt für Objekt bearbeiten |
 | 3. Öffnungsregeln | Verfügbarkeit | 10 Minuten | Ja |
 | 4. Funktionen | [Funktionen](https://fdittgen-png.github.io/deskilo/#/features) | 10 Minuten | Ja. Ausschalten stoppt die neue Nutzung und löscht nichts |

@@ -44,8 +44,6 @@
   "myReservationsTabUpcoming": "Próximas",
   "myReservationsTabPast": "Pasadas",
   "myReservationsTabCancelled": "Canceladas",
-  "myReservationsSourceAll": "Todos los servidores",
-  "myReservationsView": "Ver",
   "myReservationsCheckIn": "Registrarse",
   "myReservationsCancel": "Cancelar la reserva",
   "myReservationsKeep": "Conservarla",
@@ -57,9 +55,7 @@
   "myReservationsGone": "Esta reserva ya no figura a su nombre a esa hora.",
   "myReservationsTimesIn": "Horas de {zone}",
   "myReservationsColumnWhen": "Fecha y hora",
-  "myReservationsColumnWorkspace": "Espacio",
   "myReservationsColumnKind": "Tipo",
-  "myReservationsColumnStatus": "Estado",
   "myReservationsColumnActions": "Acciones",
   "myReservationsSourceStale": "Se muestra como se leyó por última vez; puede haber cambiado desde entonces."
 }

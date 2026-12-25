@@ -517,11 +517,11 @@ Vuole attivare o disattivare una singola funzionalità.
 
 Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworking e vuole che l’app si adatti. La guida di configurazione lo chiede al primo passo; qui può cambiarlo più tardi.
 
-<!-- image: user-workspace-settings--business-kind -->
+<p><img src="images/user-workspace-settings--business-kind.it.jpg" width="280"></p>
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](app:/workspace-settings).
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=business), sezione **Attività**.
 2. Tocchi **Che tipo di attività è?**, scelga un tipo e, se l’attività è più cose, spunti altri tipi sotto (facoltativo).
 3. Legga gli elenchi **Si attiva** e **Si disattiva**, tolga la spunta a ciò che non vuole e tocchi **Usa questo**.
 
@@ -536,6 +536,7 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 - **Libero professionista** è per una persona che vende servizi ai clienti: tiene disattivati i luoghi e attiva la fatturazione, i clienti di fatturazione, i preventivi e gli acquisti, mai un fornitore, i messaggi o una pagina pubblica.
 - **Negozio** è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il **tipo di negozio** — alimentari, panificio, macelleria, fiorista, negozio di quartiere, ingrosso o altro negozio: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi **La merce si vende a peso** nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa; i tag RFID sono offerti, mai proposti.
+- **Associazione** è per un club, un’associazione o una cooperativa. Tiene disattivati i luoghi e propone una quota per membro, le fatture, gli acquisti, i messaggi, i documenti e gli eventi. Una spesa o un pagamento attende una decisione; chi è solo decide da solo.
 - Me indica il tipo che ciascuna delle sue attività ha scelto, accanto al paese e alla valuta.
 
 **Vedi anche:** [Funzioni](help:user.features.processes)
@@ -545,14 +546,14 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
-Vuole che lo spazio sappia dove ha sede. **Spazio di lavoro** si apre su **Informazioni generali**.
+Vuole che lo spazio sappia dove ha sede. **Spazio di lavoro** mostra l'elenco delle sue sezioni: su un computer l'elenco resta accanto alla sezione che sta leggendo; su un telefono viene prima l'elenco e una sezione si apre al suo posto.
 
 <p><img src="images/user-workspace-settings--country.it.jpg" width="280"></p>
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](app:/workspace-settings).
-2. Sotto **Informazioni generali**, scelga il **Paese**.
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=general), sezione **Informazioni generali**.
+2. Scelga il **Paese**.
 3. Tocchi **Salva** in basso.
 
 **Da sapere**
@@ -574,7 +575,7 @@ Vuole che i prezzi e i giorni siano contati come li conta il suo spazio.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), sotto **Informazioni generali**, scelga la **Valuta**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=general), sotto **Informazioni generali**, scelga la **Valuta**.
 2. Cerchi il **Fuso orario** e lo scelga.
 3. Tocchi **Salva**.
 
@@ -596,7 +597,7 @@ Vuole che gli inviti e i documenti parlino la lingua della sua comunità.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), sotto **Informazioni generali**, apra **Lingua dello spazio**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=general), sotto **Informazioni generali**, apra **Lingua dello spazio**.
 2. Scelga una lingua, oppure **Lingua dell'app del mittente**.
 3. Tocchi **Salva**.
 
@@ -614,11 +615,11 @@ Vuole che gli inviti e i documenti parlino la lingua della sua comunità.
 
 Vuole che le sue fatture e lettere siano stampate sulla carta che usa il suo paese.
 
-<!-- image: user-workspace-settings--paper -->
+<p><img src="images/user-workspace-settings--paper.it.jpg" width="280"></p>
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), sotto **Informazioni generali**, apra **Carta dei documenti**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=general), sotto **Informazioni generali**, apra **Carta dei documenti**.
 2. Mantenga la carta abituale del suo paese, oppure ne scelga un'altra che questo consente.
 3. Tocchi **Salva**.
 
@@ -642,7 +643,7 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), apra **Dati anagrafici**, oppure scelga **Dati anagrafici** sotto **Configurare lo spazio** nel menu.
+1. In [Spazio di lavoro](app:/workspace-settings?section=appearance), apra **Dati anagrafici**, oppure scelga **Dati anagrafici** sotto **Configurare lo spazio** nel menu.
 2. Scriva in **Cerca** per tenere solo le schede il cui nome corrisponde.
 3. Tocchi una scheda e modifichi i suoi record nella schermata che apre.
 
@@ -700,7 +701,7 @@ Tiene le sale in cui si svolgono le sessioni: il loro tipo e quante persone acco
 
 - La scheda compare quando la funzione **Lezioni e appuntamenti** è attiva e può gestire i servizi.
 - Due sale in uso non hanno mai lo stesso nome. Una sala non si elimina mai: la ritiri e la ripristini dall'elenco delle ritirate.
-- Il **Tipo di sala** si confronta con il tipo di sala che un servizio richiede; lo lasci vuoto per qualsiasi tipo.
+- Il **Tipo di sala** si confronta con il tipo di sala che un servizio richiede; lo lasci vuoto per qualsiasi tipo. Ne scelga uno dall’elenco o ne crei un altro con **Nuovo tipo**; due grafie della stessa parola sono un solo tipo.
 
 **Vedi anche:** [Professionisti](help:user.sessions.practitioners)
 
@@ -722,6 +723,7 @@ Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
 - Si possono scegliere solo servizi offerti come sessione: se non ce ne sono, la scheda lo dice.
 - La pagina pubblica mostra un professionista solo dopo che ha acconsentito lui stesso; cambiare il nome o le righe lo richiede di nuovo.
 - Un professionista non si elimina mai: lo ritiri e lo ripristini dall'elenco dei ritirati.
+- **Account del membro** collega la persona alla sua iscrizione: la apra, tocchi **Cambia** e scelga un membro attivo che non sia ancora un professionista. La persona trova allora le lezioni che tiene tra le proprie e viene avvisata; **Togli il collegamento** lo termina, e i rendiconti confermati per lei restano suoi. È scritto subito, non con **Salva**, e richiede il diritto di gestire i servizi e il diritto di gestire i membri.
 - Un insegnante con una propria attività nell'app può esservi collegato, con il suo consenso: apra l'insegnante e usi **Azienda collegata** (per il codice, veda [Lavorare con un’azienda collegata](help:user.money.customers.link)).
 
 <!-- anchor: user.sessions.practitioners.hours -->
@@ -753,7 +755,7 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 **Passaggi**
 
 1. Apri **Dati anagrafici** e tocca **Orario**.
-2. Tocca **Aggiungi una lezione alla settimana**, scegli la **Lezione**, gli **Insegnanti e organizzatori** (o il **Professionista**, quando una sola persona guida ogni lezione), la **Sala** e il **Giorno**, e l'ora.
+2. Tocca **Aggiungi una lezione alla settimana**, scegli la **Lezione** o **Nuova lezione** (vedi [La prima lezione](help:user.sessions.timetable.first)), gli **Insegnanti e organizzatori** (o il **Professionista**, quando una sola persona guida ogni lezione), la **Sala** o **Ancora senza sala**, e il **Giorno**. Imposta l'**Ora di inizio**.
 3. Controlla **Durata in minuti** e **Posti** (presi dalla lezione) e il **Primo giorno**, poi salva: la pagina dice quante sessioni sono state create.
 
 **Da sapere**
@@ -763,11 +765,28 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 - Nessuna sessione si crea in un giorno di chiusura o festivo; una lezione del sabato o della domenica si crea come le altre.
 - Tocca la riga in alto che dice con quante settimane di anticipo, poi **Settimane di anticipo**, per cambiare con quante settimane di anticipo si creano le sessioni; ogni ora si aggiungono le successive.
 - Un professionista o una sala già occupati a quell'ora vengono rifiutati, e il messaggio dice il giorno.
-- **Quando l'ora cambia quel giorno** decide un'ora che il cambio d'ora salta o ripete: **Ora prima del cambio** o **Ora dopo il cambio**.
+- Sotto **Altro**, **Quando l'ora cambia quel giorno** decide un'ora che il cambio d'ora salta o ripete: **Ora prima del cambio** o **Ora dopo il cambio**.
 - Ritirare una voce toglie le sue sessioni senza prenotazioni; una sessione prenotata resta com'è. **Ritirati** elenca queste lezioni, per ripristinarle.
 - Quando pianifica una lezione che tiene Lei e non ha ancora accettato di essere mostrato, il modulo della lezione lo chiede una volta: **Mostrare il mio nome ai clienti**. Solo Lei può accettare.
 
 **Vedi anche:** [Pianificare le lezioni nel Calendario](help:user.sessions.planner) · [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
+
+<!-- anchor: user.sessions.timetable.first -->
+#### La prima lezione
+
+Uno studio che non ha ancora lezioni, insegnanti o sale mette la sua prima lezione nell'orario con un solo modulo.
+
+1. In **Orario** tocchi **Aggiungi una lezione alla settimana**. **Nuova lezione**, **Lei** e **Ancora senza sala** sono già scelti.
+2. Compili il **Nome della lezione** e il suo **Prezzo**. Sotto il prezzo sta quanto paga un cliente.
+3. Tocchi ogni **Giorno** in cui si tiene la lezione e imposti l'**Ora di inizio**.
+4. Controlli **Durata in minuti** (60) e **Posti** (12, o quanti ne contiene la sala se sono meno), poi tocchi **Salva**.
+
+- Più giorni si salvano in una volta, tutti alla stessa ora. Poi ogni giorno sta da solo nell'orario: lo apra per modificare solo quel giorno.
+- La lezione fa allora parte dei Suoi **Servizi**, e chi la tiene dei Suoi **Professionisti**. **Lei** collega il Suo account; i clienti leggono il Suo nome solo quando Lei accetta.
+- Con **Ancora senza sala** la lezione si può prenotare: l'orario e il Calendario lo dicono, e i clienti non leggono alcun luogo. La apra più tardi e scelga la **Sala**.
+- Se un giorno non si può salvare, perché l'insegnante o la sala è già occupata, non si salva nulla e il modulo conserva ciò che ha scritto.
+
+**Vedi anche:** [Offerto come sessione](help:user.money.services.session) · [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
 
 <!-- anchor: user.sessions.timetable.course -->
 #### Un corso nell'orario
@@ -1017,7 +1036,7 @@ Quando l’attività offre appuntamenti (un massaggio, una lezione privata), ne 
 - Il Suo appuntamento compare poi in **Lezioni** come una lezione di una persona. Finché dura la cancellazione gratuita, **Spostare** accanto apre gli orari liberi dello stesso servizio: ne scelga uno e tocchi **Spostare a**. Un acconto, pagato o ancora trattenuto, e il prezzo seguono l’appuntamento, e l’orario precedente torna libero.
 - **Annullare** libera l’orario. Annullato in tempo, un acconto pagato è restituito con una nota di credito; uno non pagato è stornato con una nota di credito, come alla fine della sua prenotazione. Annullato dopo la cancellazione gratuita, o se non si presenta, le regole del servizio possono trattenere l’acconto: l’attività lo tratta come ha scelto il titolare.
 - Quando l’appuntamento ha avuto luogo, Le viene fatturato il resto del prezzo (il prezzo meno l’acconto), citando la fattura di acconto; le due danno il prezzo.
-- Per l’attività: nella pagina **Servizi**, **Acconti trattenuti su una cancellazione tardiva** stabilisce come viene trattato un acconto trattenuto: trattenuto come fatturato, stornato con una nota di credito e un indennizzo di cancellazione fuori campo IVA, oppure restituito con una nota di credito. Il trattamento suggerito per il suo paese è preselezionato; lo confermi con il suo commercialista, poi tocchi **Confermare questa scelta**. Finché non lo fa, ogni acconto viene restituito. La cronologia delle impostazioni conserva chi ha scelto e quando. Una nota di credito si regola con la persona come ogni nota di credito (rimborsata o compensata con una fattura); nulla è rimborsato automaticamente.
+- Per l’attività: in **Valori delle impostazioni**, sotto le impostazioni degli appuntamenti e finché è chiesto un acconto (dall’attività o da uno dei suoi servizi), **Acconti trattenuti su una cancellazione tardiva** stabilisce come viene trattato un acconto trattenuto: trattenuto come fatturato, stornato con una nota di credito e un indennizzo di cancellazione fuori campo IVA, oppure restituito con una nota di credito. Il trattamento suggerito per il suo paese è preselezionato; lo confermi con il suo commercialista, poi tocchi **Confermare questa scelta**. Finché non lo fa, ogni acconto viene restituito. La cronologia delle impostazioni conserva chi ha scelto e quando. Una nota di credito si regola con la persona come ogni nota di credito (rimborsata o compensata con una fattura); nulla è rimborsato automaticamente.
 - In **Io**, un appuntamento compare come tale, accanto alle Sue lezioni e ai Suoi posti. Un assistente che ha collegato può prenotare un appuntamento per Lei, con le stesse regole.
 
 <!-- anchor: user.members.client-records -->
@@ -1140,9 +1159,9 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 **Da sapere**
 
 - Servono i diritti **Vedere gli elenchi dei partecipanti delle lezioni** per leggere un elenco e **Registrare le presenze alle lezioni** per registrare le presenze. Gli amministratori li hanno per impostazione predefinita; gli altri li ricevono tramite la gestione dei ruoli.
-- Il personale registra da 30 minuti prima dell'inizio per impostazione predefinita (impostazione **Lezioni: apertura delle presenze (minuti prima)**); una persona si registra dall'app da 15 minuti prima fino alla fine (**Lezioni: registrazione autonoma (minuti prima)**, 0 la disattiva), mai su un posto che il personale ha segnato come assente. Chi si registra troppo presto legge quando si apre: **La registrazione si apre alle 12:00.**
+- Il personale registra da 30 minuti prima dell'inizio per impostazione predefinita (impostazione **Lezioni: apertura delle presenze prima dell'inizio**); una persona si registra dall'app da 15 minuti prima fino alla fine (**Lezioni: apertura della registrazione autonoma prima dell'inizio**, 0 la disattiva), mai su un posto che il personale ha segnato come assente. Chi si registra troppo presto legge quando si apre: **La registrazione si apre alle 12:00.**
 - Accanto all'ora di arrivo, l'elenco dice come è stata registrata la persona quando non è stato il personale: **Registrato dall'app** per chi si è registrato da sé, **Registrato all'ingresso** per un badge al tablet dell'ingresso.
-- Le presenze si chiudono 30 minuti dopo la fine per impostazione predefinita (impostazione **Lezioni: chiusura delle presenze (minuti dopo)**): dopo non si registra né si segna più nessuno, e chi non è venuto conta allora come assente secondo la regola delle assenze dell'attività.
+- Le presenze si chiudono 30 minuti dopo la fine per impostazione predefinita (impostazione **Lezioni: le presenze restano aperte dopo la fine per**): dopo non si registra né si segna più nessuno, e chi non è venuto conta allora come assente secondo la regola delle assenze dell'attività.
 - Dopo la chiusura, una persona segnata come assente che invece era presente può ancora contare: tocchi **Segnala un check-in in ritardo** sulla sua riga. È una richiesta che decidono i validatori (regola di validazione **Check-in in ritardo a un corso**); la riga resta **Non è venuto** finché non viene accettata. Accettata, la persona conta come registrata e ciò che il suo posto ha consumato torna una volta; rifiutata, nulla cambia. Un posto viene esaminato una sola volta, e non c'è un termine per chiederlo.
 - Su una sessione di **Le mie** ancora da tenere, tocchi **Chiedere un sostituto** se non può tenerla. Aggiunga una nota se lo desidera e tocchi **Inviare la richiesta**: le persone che pianificano le sessioni la ricevono una sola volta e decidono (regola di validazione **Sostituto per una sessione**). Lei resta l'insegnante della sessione finché la pianificazione non lo cambia; finché una richiesta è aperta, una seconda per la stessa sessione viene rifiutata.
 - Sopra le persone di una sessione si trova la sua **Nota della sessione**: una breve nota logistica (la sala è cambiata, i tappetini da portare), di 500 caratteri al massimo. Tocchi **Scrivi una nota** o **Modifica la nota**, poi **Salva la nota**; la nota indica chi l'ha scritta per ultimo e quando, e una nota vuota la elimina. Chi tiene la sessione e chi prenota per qualsiasi professionista la leggono e la scrivono; un altro professionista non ne vede nulla. La salute di un cliente o i dettagli del suo caso non vanno mai qui: appartengono alla scheda cliente.
@@ -1293,15 +1312,16 @@ Un compenso è ciò che un professionista esterno guadagna per una sessione o pe
 
 **Passaggi**
 
-1. Apra la persona da **Professionisti**. Sotto un incarico che indica un fornitore, tocchi **Fissa un compenso** e scelga **Per sessione** o **All’ora**, l'importo e il primo giorno, per ogni servizio o per uno solo. Conta il compenso in vigore il giorno della sessione.
+1. Apra la persona da **Professionisti**. Sotto un incarico che indica un fornitore, tocchi **Fissa un compenso** e scelga **Per sessione** o **All’ora**, l'importo e il primo giorno, per ogni servizio o per uno solo. Conta il compenso in vigore il giorno della sessione. Con **Quota del valore** inserisce una percentuale al posto dell’importo: al 60 %, una sessione del valore di 149,00, IVA inclusa, dà un compenso di 89,40. L’insegnante vede sul proprio rendiconto il valore di ciascuna di queste sessioni.
 2. Apra **Rendiconti dei compensi** dal menu, scelga il mese e il fornitore, e tocchi **Prepara il rendiconto**. Ogni sessione è una riga con giorno, servizio, minuti, presenze, tariffa e compenso; una sessione annullata compare a 0. **Aggiorna** rilegge le sessioni e i compensi.
-3. Guardi **Sessioni da definire**: vi compare una sessione senza incarico, senza compenso o con le presenze ancora aperte, con il pulsante che porta a ciò che manca. La definisca, oppure la lasci al prossimo rendiconto.
+3. Guardi **Sessioni da definire**: vi compare una sessione senza incarico, senza compenso o con le presenze ancora aperte, con il pulsante che porta a ciò che manca. Con una quota, vi attende anche una sessione che qualcuno deve ancora pagare o che non è ancora fatturata. La definisca, oppure la lasci al prossimo rendiconto.
 4. Tocchi **Aggiungi una rettifica** per un importo a parte rispetto alle sessioni, come una trasferta. Con un segno meno viene detratto.
 5. Quando il mese è finito, tocchi **Conferma il rendiconto**. La domanda dice che cosa sarà dovuto. Dopo, le righe non cambiano più, e ogni professionista legge le proprie.
 6. Quando arriva la fattura del fornitore, la registri in **Acquisti**, poi tocchi **Collega la fattura del fornitore** sul rendiconto. Può collegarla prima o dopo la conferma.
 
 **Da sapere**
 
+- Se dopo la conferma un pagamento viene rimborsato o una fattura corretta, il rendiconto confermato resta com’è. Il successivo aperto indica la sessione sotto **Sessioni con valore cambiato**, con il valore e il compenso di allora e di ora. **Riporta la differenza** apre la rettifica già compilata; nulla viene corretto finché Lei non la salva.
 - L'effetto della conferma si sceglie in **Compensi: alla conferma di un rendiconto**: viene creato subito un documento, oppure non se ne crea nessuno e si attende la fattura del fornitore. Il documento creato qui è una Sua registrazione, non la fattura del professionista; non indica imposte ed è dovuto solo quando una seconda persona lo ha approvato.
 - Una fattura collegata prima dell'approvazione prende il posto del documento. Una collegata dopo vi viene allegata, e deve essere dello stesso importo e non indicare imposte. In entrambi i casi i compensi sono dovuti una volta sola.
 - **Gli importi differiscono**: se la fattura ha un altro importo, Lei vede entrambi e la differenza. Se la accetta, è dovuta la fattura; se torna indietro, non cambia nulla. Se una fattura collegata viene modificata in seguito, il rendiconto mostra la differenza: corregga il documento finché non è approvato, oppure riporti la differenza nel prossimo rendiconto come rettifica.
@@ -1337,7 +1357,7 @@ Un’attività può tenere i propri registri della privacy: le sue **Politiche d
 
 I suoi articoli, preventivi e fatture sono misurati in unità, e alcune unità si convertono in altre: 1 km sono 1000 m. Ogni attività parte con quelle usuali (pezzo, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); lei aggiunge le sue, per esempio una matassa di cavo da 50 m.
 
-<!-- image: user-workspace-settings--units -->
+<p><img src="images/user-workspace-settings--units.it.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -1382,7 +1402,7 @@ Un terminale di cassa è il piccolo schermo al banco che incassa. Lo si collega 
 - **Ritrovato da solo.** Un terminale collegato tramite questo dispositivo viene ricollegato da solo quando ritorna: dopo che il suo cavo è stato staccato e ricollegato, dopo la sospensione del computer, su un'altra porta o quando DesKilo si riavvia. Nel frattempo **Terminali su questo dispositivo** indica che lo si cerca, con i tentativi fatti; quando la ricerca finisce, indica che il terminale non è stato ritrovato, e **Dimentica** smette di cercarlo. Anche **Interrompi** su un terminale pone fine a questo. Un terminale che Lei ha appena installato da questo dispositivo viene collegato all'avvio, senza premere di nuovo **Collega tramite questo dispositivo**. Ogni porta indica che cosa è (la porta di installazione del terminale, il suo USB proprio o una porta di tipo sconosciuto) e perché non si può usare: un'altra app la occupa, il computer la rifiuta, oppure il driver del chip USB del terminale non è installato. Nella stessa finestra **Attese**, **Ritrovare un terminale** imposta il primo tentativo (dopo 2 secondi), la pausa più lunga tra due tentativi (60 secondi), quando smettere di cercare (dopo 60 minuti) e quanto una porta attende che un terminale si presenti (12 secondi). Sono conservati solo su questo dispositivo.
 - Un terminale con schermo tattile impostato per seguire l'app (il suo uso **auto**) mostra anch'esso un codice QR che cambia, e si collega da solo come un terminale senza schermo tattile: tocchi **Collega**, niente da digitare.
 - Un codice presentato troppe volte da un terminale sbagliato si esaurisce (5 volte per impostazione predefinita). Entrambi i numeri sono nelle impostazioni dell'attività: **Codice di collegamento di un dispositivo: minuti** e **Codice di collegamento di un dispositivo: tentativi**.
-- Un terminale vende solo per un cassiere che lo ha autorizzato dal proprio accesso. **Cassiere di un dispositivo: minuti** (30 per impostazione predefinita) stabilisce quanto dura un'autorizzazione, mai più dell'accesso del cassiere; uscire la termina.
+- Un terminale vende solo per un cassiere che lo ha autorizzato dal proprio accesso. **Un cassiere resta connesso a un terminale di cassa per** (30 minuti per impostazione predefinita) stabilisce quanto dura un'autorizzazione, mai più dell'accesso del cassiere; uscire la termina.
 - **Vendere su un terminale di cassa.** In **Casse e cassetti**, **Terminali di cassa** elenca i terminali collegati per chi può vendere. Un terminale che **Chiede un cassiere** propone **Vendere su questo terminale a mio nome**: da quel momento vende a Suo nome fino all'ora indicata (**Lei vende su di esso fino alle** …). **Terminare** lo ferma; il terminale conserva il carrello e chiede di nuovo un cassiere. In **Dispositivi**, ogni terminale indica chi vende su di esso e fino a quando, e il proprietario può **Terminare**.
 - Un terminale mostra al massimo 6 pagine del layout della sua cassa e 24 tasti per pagina. Quando il layout pubblicato è più grande, la scheda del terminale in **Dispositivi** lo dice, e il terminale tiene il layout che aveva.
 - **Anteprima sul terminale** mostra cosa un terminale mostra del layout pubblicato della sua cassa, prima di collegare un terminale (una volta scelta la cassa) e sulla scheda di ogni terminale: ogni pagina nelle proporzioni del terminale, i tasti che esegue e quelli che mette in grigio con il motivo: un articolo non più in vendita, un tasto di categoria la cui pagina non mostra, o un tasto che non esegue ancora (solo alla cassa dell'app).
@@ -1457,7 +1477,7 @@ La Sua attività ha sedi all'estero, in un altro paese o in un'altra valuta. Ogn
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), apra **Organizzazione**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=business), sotto **Attività**, apra **Organizzazione**.
 2. Se l'attività non fa ancora parte di alcuna organizzazione, tocchi **Rendere questa attività la sede di un’organizzazione** e le dia un nome.
 3. Tocchi **Aggiungere una delle mie attività** per rendere un'altra attività di cui è titolare una casa dell'organizzazione.
 4. Tocchi **Togliere dall’organizzazione** accanto a una casa per renderla di nuovo un'attività indipendente.
@@ -1512,13 +1532,13 @@ Vuole il suo indirizzo postale sulla carta che lo spazio invia.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), sotto **Informazioni generali**, compili **Indirizzo dello spazio**.
-2. Tocchi **Salva**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=general), sotto **Informazioni generali**, tocchi **Indirizzo dello spazio**: si apre [Identità legale e fatturazione elettronica](app:/legal-identity).
+2. Compili la via, il codice postale e la località, poi tocchi **Salva**.
 
 **Da sapere**
 
-- È un testo libero, stampato così com'è su lettere e fatture.
-- L'indirizzo strutturato necessario a una fattura elettronica è una voce separata, sotto l'identità legale.
+- L'indirizzo si inserisce una volta sola: lettere, fatture e fatture elettroniche lo prendono da lì.
+- Solo un proprietario può modificarlo. Le altre persone che aprono questa pagina lo leggono.
 
 **Vedi anche:** [Paese](help:user.workspace.settings.country)
 
@@ -1533,7 +1553,7 @@ Vuole che i membri trovino il gruppo WhatsApp della sua comunità.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), apra **Comunità e inviti**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=community), apra **Comunità e inviti**.
 2. Incolli il link d'invito del gruppo in **Link del gruppo WhatsApp**.
 3. Tocchi **Salva**.
 
@@ -1555,7 +1575,7 @@ Vuole che gli inviti suonino come Lei, in ogni lingua che usa.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), apra **Comunità e inviti**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=community), apra **Comunità e inviti**.
 2. Sotto **Lingua del messaggio**, scelga di quale lingua sta modificando il testo.
 3. Scriva il testo. Tocchi un tag come {firstName} o {inviteLink} per inserirlo dove si trova il cursore.
 4. Tocchi **Salva**.
@@ -1579,7 +1599,7 @@ Vuole che chiunque si unisca inizi con lo stesso abbonamento e con la stessa reg
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), apra **Nuovi membri**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=membership), apra **Nuovi membri**.
 2. Imposti la percentuale di **Abbonamento** con i pulsanti meno e più.
 3. Scelga **Bloccato una volta esaurito**, **Paga a consumo** o **Deve acquistare un pacchetto**.
 4. Tocchi **Salva**.
@@ -1602,7 +1622,7 @@ Uno studio pianifica a passi di cinque minuti, un ufficio prenota mezze giornate
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](app:/workspace-settings), tocchi **Valori delle impostazioni** e vada a **Calendario**.
+1. Apra [Spazio di lavoro](app:/workspace-settings), tocchi **Attività** → **Valori delle impostazioni** e vada a **Prenotazioni**.
 2. Scelga le **Ore mostrate** e i **Giorni di una settimana**, e con che cosa si apre il Calendario: **Prima vista al computer** e **Prima vista sul telefono**.
 3. Imposti **Passo di spostamento** e **Durata di una nuova voce** sui minuti con cui lavora la Sua attività.
 4. In **Cosa rappresenta un colore** scelga se un colore indica la lezione, la persona o la sala.
@@ -1626,7 +1646,7 @@ Vuole che l'app usi le sue parole: un altro nome per un posto, per uno stato sul
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), apra **Aspetto e diciture** e tocchi **Terminologia**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=appearance), apra **Aspetto e diciture** e tocchi **Terminologia**.
 2. Trovi una parola con **Cerca una parola**, oppure tocchi **Solo modificati** per vedere ciò che ha rinominato.
 3. Tocchi la matita accanto e digiti la sua parola, per ogni lingua.
 
@@ -1650,7 +1670,7 @@ Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chia
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), apra **Aspetto e diciture** e tocchi **Colori**. La riga è presente finché **Colori dello spazio** è attivo nelle funzionalità.
+1. In [Spazio di lavoro](app:/workspace-settings?section=appearance), apra **Aspetto e diciture** e tocchi **Colori**. La riga è presente finché **Colori dello spazio** è attivo nelle funzionalità.
 2. Tocchi uno dei colori, oppure digiti un codice come #0F766E in **Colore**.
 3. Controlli **Come appare**, in **Chiaro** e in **Scuro**.
 4. Tocchi **Salva**. **Colori del prodotto** rimuove i suoi.
@@ -1718,7 +1738,7 @@ Ha disegnato la piantina sopra una fotografia e vuole che la stanza si veda attr
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), apra **Aspetto e diciture**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=appearance), apra **Aspetto e diciture**.
 2. Trascini il cursore **Trasparenza dei tavoli**. Il valore è mostrato come *Opacità*.
 3. Tocchi **Salva**.
 
@@ -1742,7 +1762,7 @@ Seleziona **Dotazioni** e **Accessibilità** solo per informazioni che puoi conf
 
 **Passaggi**
 
-1. Apra [Pagina pubblica dello spazio](app:/settings/public-page), oppure la tocchi in alto in **Spazio di lavoro**.
+1. Apra [Pagina pubblica dello spazio](app:/settings/public-page), oppure la tocchi in **Spazio di lavoro**, sotto **Attività**.
 2. Attivi **Visibile nella directory pubblica**.
 3. Scelga il tipo di ospite e compili **Descrizione**, **Indirizzo pubblico**, **Email pubblica**, **Telefono pubblico** e **Sito web**.
 4. Tocchi **Salva e mostra la vista esterna**.
@@ -2005,7 +2025,7 @@ Vuole un file con la piantina e le impostazioni, da conservare come copia di sic
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](app:/workspace-settings) e vada a **Modelli e dati**.
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=tools) e vada a **Modelli e dati**.
 2. Tocchi **Esporta lo spazio (XML)**.
 
 **Da sapere**
@@ -2025,7 +2045,7 @@ Vuole applicare a uno spazio un file esportato.
 
 **Passaggi**
 
-1. In [Spazio di lavoro](app:/workspace-settings), sotto **Modelli e dati**, tocchi **Importa lo spazio (XML)**.
+1. In [Spazio di lavoro](app:/workspace-settings?section=tools), sotto **Modelli e dati**, tocchi **Importa lo spazio (XML)**.
 2. Scelga il file e legga l'anteprima: piani, uffici, scrivanie, posti e configurazione.
 3. Tocchi **Sostituisci e importa**.
 

@@ -17,6 +17,7 @@ const overviewFirstCount = 4;
 
 const _invoiced = 'finance.invoiced';
 const _placesUsed = 'capacity.seat_utilisation';
+const _awaitingDecision = 'operations.pending_actions_current';
 
 /// A practice and a salon both live from appointments.
 const _byAppointment = [
@@ -78,6 +79,15 @@ const overviewKindFigures = <KnownBusinessKind, List<String>>{
     activeMembershipsKpiId,
   ],
   KnownBusinessKind.service: _byOrder,
+  KnownBusinessKind.association: [
+    activeMembershipsKpiId,
+    openReceivablesKpiId,
+    _awaitingDecision,
+    openPayablesKpiId,
+    _invoiced,
+    classPlacesKpiId,
+    counterTodayKpiId,
+  ],
 };
 
 /// The modules of [modules] the kind [code] reads first, in its order. A business that chose no kind, and one of a kind

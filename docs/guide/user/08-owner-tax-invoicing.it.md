@@ -24,10 +24,9 @@ Vuole sapere, prima di affidarsi, quali fatture DesKilo emette da sé e quali co
 
 | Situazione | Nell'app | Fuori dall'app |
 |---|---|---|
-| Uno spazio nell'Unione europea, nel Regno Unito, in Svizzera o in Canada, soggetto a IVA o fuori dal campo dell'IVA | Fatture emesse, numerate, inviate e seguite | — |
+| Uno spazio nell'Unione europea, nel Regno Unito, in Svizzera o in Canada, che addebiti l'IVA o no | Fatture emesse, numerate, inviate e seguite | — |
 | Una postazione, un ufficio o una sala, qualunque sia il cliente, anche all'estero | Emesse con la Sua IVA: il luogo della prestazione è l'edificio | — |
 | Uno spazio in un altro paese | Prenotazioni, estratti e pagamenti | Le fatture, con il Suo commercialista |
-| Il regime esente da IVA | — | Le fatture, con il Suo commercialista |
 | Inversione contabile, esportazione, acquirente esente | Registrato sul membro | Le fatture, con il Suo commercialista |
 | Fattura elettronica | Il file EN 16931, inviato alla piattaforma che configura | La scelta della piattaforma e ciò che il sistema nazionale Le chiede |
 | Contabilità | Esportazioni ricostruite da fatture e pagamenti | Il libro mastro, la chiusura e i conti |
@@ -51,7 +50,7 @@ Vuole che le Sue fatture La indichino correttamente: chi è, come è registrato 
 
 **Passaggi**
 
-1. Apra [Spazio di coworking](app:/workspace-settings) e tocchi **Identità legale e fatturazione elettronica**, oppure vada direttamente a [Identità legale e fatturazione elettronica](app:/legal-identity).
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=payments) e tocchi **Identità legale e fatturazione elettronica**, oppure vada direttamente a [Identità legale e fatturazione elettronica](app:/legal-identity).
 2. Proceda dall'alto: prima il regime IVA, poi gli identificativi, l'indirizzo e le **Menzioni di fatturazione**.
 3. Tocchi **Salva**: il pulsante resta visibile sotto la pagina ed è offerto appena qualcosa cambia. In una finestra ampia, il nome di ogni sezione sta accanto ai suoi campi.
 
@@ -442,7 +441,7 @@ Il Suo numero di identificazione IVA compare sulle Sue fatture e fatture elettro
 
 **Da sapere**
 
-- Il campo compare per i regimi esente e soggetto IVA. Fuori dal campo di applicazione dell'IVA è sostituito dal numero di registrazione.
+- Il campo sta accanto al numero di registrazione, qualunque cosa risponda sull'IVA. Fuori campo IVA, La identifica il numero di registrazione.
 - I Suoi membri hanno una propria partita IVA nelle loro impostazioni, per i loro documenti.
 
 **Vedi anche:** [Numero di registrazione](help:user.money.legal.legal-id)
@@ -459,13 +458,14 @@ Quando non si applica l'IVA, la legge di solito vuole che il motivo sia stampato
 **Passaggi**
 
 1. Apra [Identità legale e fatturazione elettronica](app:/legal-identity).
-2. Digiti il fondamento giuridico in **Motivo del mancato addebito dell'IVA**, ad esempio «TVA non applicable, art. 293 B du CGI».
-3. Tocchi **Salva**.
+2. Sotto **Addebita l’IVA?**, legga la frase che le Sue fatture stampano. L'app la prende dalla Sua risposta e dal Suo paese.
+3. Per un altro motivo, tocchi **Usare un altro testo** e lo digiti in **Motivo del mancato addebito dell'IVA**.
+4. Tocchi **Salva**.
 
 **Da sapere**
 
-- L'app non può sapere quale fondamento si applichi a Lei. Prenda la dicitura esatta dal Suo commercialista.
-- La dicitura viene stampata sulla fattura. Per ora l'app non emette direttamente fatture con il regime esente: si emettono fuori dall'app con il Suo commercialista.
+- L'app propone la frase consueta. Il Suo commercialista conferma che è quella che si applica a Lei.
+- La frase è stampata su ogni fattura senza IVA, anche su quelle di una piccola impresa. L'app emette direttamente queste fatture.
 
 **Vedi anche:** [Regime IVA](help:user.money.vat.regime)
 
@@ -480,13 +480,13 @@ Se è fuori dal campo di applicazione dell'IVA, il Suo numero di registrazione L
 
 **Passaggi**
 
-1. Imposti il **Regime IVA** su **Fuori dal campo di applicazione dell'IVA**.
+1. Sotto **Addebita l’IVA?**, scelga **La nostra attività è fuori campo IVA (associazione, ente pubblico)**.
 2. Digiti il numero in **Numero di registrazione**.
 3. Tocchi **Salva**.
 
 **Da sapere**
 
-- Con gli altri regimi questo campo è sostituito dalla partita IVA.
+- Il campo sta accanto alla partita IVA, qualunque cosa risponda sull'IVA.
 - Un'associazione usa di solito la propria registrazione (ad esempio RNA, o SIRET se assegnato).
 
 **Vedi anche:** [Registro delle imprese](help:user.money.legal.registration)

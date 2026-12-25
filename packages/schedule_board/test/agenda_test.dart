@@ -3,6 +3,7 @@
 // The list: a line keeps its button beside its words as long as both have room, its parts stand under each other where the
 // window is wide, and days without anything lead on.
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:schedule_board/schedule_board.dart';
 
@@ -14,6 +15,14 @@ class _HalfDays extends BoardWords {
 
   @override
   String time(int minute) => '${minute ~/ 60 % 12}:${'${minute % 60}'.padLeft(2, '0')} ${minute < 720 ? 'AM' : 'PM'}';
+}
+
+/// "All day" in one long word, as in German.
+class _OneWord extends BoardWords {
+  const _OneWord(super.dates);
+
+  @override
+  String get allDay => 'Ganztägig';
 }
 
 void main() {
@@ -123,6 +132,23 @@ void main() {
       final lit = tester.widget<LineInk>(ink).getRectCallback(box)();
       final button = tester.getRect(find.widgetWithText(TextButton, 'Book'));
       expect(lit.contains(box.globalToLocal(button.center)), isTrue);
+    });
+  }
+
+  for (final form in [BoardForm.times, BoardForm.list]) {
+    testWidgets('the word for all day stays whole beside the hours and before a line: ${form.name}', (tester) async {
+      final controller = BoardController(anchor: tuesday, period: BoardPeriod.week, form: form);
+      addTearDown(controller.dispose);
+      final whole = Placement(start: at(tuesday, 0), end: at(tuesday + 1, 0), allDay: true);
+      await pumpBoard(
+        tester,
+        ScheduleBoard<String>(controller: controller, items: [item('Fair', whole)]),
+        size: const Size(390, 700),
+        words: (context) => _OneWord(MaterialLocalizations.of(context)),
+      );
+      final word = tester.renderObject<RenderParagraph>(find.text('Ganztägig'));
+      expect(word.getMaxIntrinsicWidth(double.infinity), lessThanOrEqualTo(word.size.width));
+      expect(tester.takeException(), isNull);
     });
   }
 

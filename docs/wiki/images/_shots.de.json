@@ -3,13 +3,13 @@
   {
    "id": "setup-before-environment",
    "lang": "de",
-   "file": "setup-before-environment.de.b8fa17aa9.jpg",
+   "file": "setup-before-environment.de.b03cfc0ae.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "03cfc0ae",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "creating a space: One test workspace, One real workspace or a linked pair"
   },
   {
@@ -27,14 +27,14 @@
   {
    "id": "setup-before-template",
    "lang": "de",
-   "file": "setup-before-template.de.b8fa17aa9.jpg",
+   "file": "setup-before-template.de.b03cfc0ae.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
-   "shows": "creating a space: Start from, Empty space or a ready-made template"
+   "build": "03cfc0ae",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "creating a space: Your plan, the empty plan or a ready-made one, for a coworking space"
   },
   {
    "id": "setup-consistent-features-attention",
@@ -299,15 +299,15 @@
   {
    "id": "setup-people-invitation-message",
    "lang": "de",
-   "file": "setup-people-invitation-message.de.b8fa17aa9.jpg",
+   "file": "setup-people-invitation-message.de.b254ff59b.jpg",
    "parts": [
-    "setup-people-invitation-message--message.de.b8fa17aa9.jpg"
+    "setup-people-invitation-message--message.de.b254ff59b.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "254ff59b",
+   "version": "1.0.3+4",
+   "taken": "2026-12-24",
    "shows": "the invitation message editor with its tags"
   },
   {
@@ -413,13 +413,13 @@
   {
    "id": "setup-place-country",
    "lang": "de",
-   "file": "setup-place-country.de.b8fa17aa9.jpg",
+   "file": "setup-place-country.de.b800f8256.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "800f8256",
+   "version": "1.0.3+4",
+   "taken": "2026-12-24",
    "shows": "general details: country, currency, time zone"
   },
   {
@@ -2145,62 +2145,62 @@
   {
    "id": "user-reserve-calendar",
    "lang": "de",
-   "file": "user-reserve-calendar.de.b8fa17aa9.jpg",
+   "file": "user-reserve-calendar.de.b254ff59b.jpg",
    "parts": [],
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
-   "shows": "the Calendar tab: decisions on top, views, filters"
+   "build": "254ff59b",
+   "version": "1.0.3+4",
+   "taken": "2026-12-24",
+   "shows": "the Calendar tab: a day of the person with a booking, the tabs, the views and the days of the week"
   },
   {
    "id": "user-reserve-calendar-decisions",
    "lang": "de",
-   "file": "user-reserve-calendar-decisions.de.b8fa17aa9.jpg",
+   "file": "user-reserve-calendar-decisions.de.b254ff59b.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
-   "shows": "a decision waiting for the member, pinned at the top of the Calendar"
+   "build": "254ff59b",
+   "version": "1.0.3+4",
+   "taken": "2026-12-24",
+   "shows": "decisions that wait for the person, under the Calendar's Alerts"
   },
   {
    "id": "user-reserve-calendar-file",
    "lang": "de",
-   "file": "user-reserve-calendar-file.de.b8fa17aa9.jpg",
+   "file": "user-reserve-calendar-file.de.b254ff59b.jpg",
    "parts": [],
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "254ff59b",
+   "version": "1.0.3+4",
+   "taken": "2026-12-24",
    "shows": "the preview before a booking is saved to a calendar file"
   },
   {
    "id": "user-reserve-calendar-filters",
    "lang": "de",
-   "file": "user-reserve-calendar-filters.de.b8fa17aa9.jpg",
+   "file": "user-reserve-calendar-filters.de.b254ff59b.jpg",
    "parts": [],
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
-   "shows": "the Calendar filtered to bookings"
+   "build": "254ff59b",
+   "version": "1.0.3+4",
+   "taken": "2026-12-24",
+   "shows": "the kinds the person's calendar can be narrowed to"
   },
   {
    "id": "user-reserve-calendar-views",
    "lang": "de",
-   "file": "user-reserve-calendar-views.de.b8fa17aa9.jpg",
+   "file": "user-reserve-calendar-views.de.b254ff59b.jpg",
    "parts": [],
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
-   "shows": "the Calendar month view with markers and closed days"
+   "build": "254ff59b",
+   "version": "1.0.3+4",
+   "taken": "2026-12-24",
+   "shows": "the Calendar's month with its markers and closed days, and the entries of one day below"
   },
   {
    "id": "user-reserve-change",
@@ -2515,17 +2515,29 @@
    "shows": "the create-account form"
   },
   {
+   "id": "user-start-confirm",
+   "lang": "de",
+   "file": "user-start-confirm.de.b03cfc0ae.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "phone",
+   "build": "03cfc0ae",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "creating a workspace: what is about to be made, for a studio"
+  },
+  {
    "id": "user-start-create",
    "lang": "de",
-   "file": "user-start-create.de.b8fa17aa9.jpg",
+   "file": "user-start-create.de.b03cfc0ae.jpg",
    "parts": [
-    "user-start-create--where.de.b8fa17aa9.jpg"
+    "user-start-create--where.de.b03cfc0ae.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "03cfc0ae",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "creating a workspace, name step then place step"
   },
   {
@@ -2603,6 +2615,18 @@
    "shows": "the join form"
   },
   {
+   "id": "user-start-kind",
+   "lang": "de",
+   "file": "user-start-kind.de.b03cfc0ae.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "phone",
+   "build": "03cfc0ae",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "creating a workspace: what do you do, a studio chosen"
+  },
+  {
    "id": "user-start-navigation",
    "lang": "de",
    "file": "user-start-navigation.de.bb6f8a2ed.jpg",
@@ -2640,6 +2664,30 @@
    "version": "1.0.3+4",
    "taken": "2026-12-14",
    "shows": "the permanent sidebar on a wide window"
+  },
+  {
+   "id": "user-start-plan",
+   "lang": "de",
+   "file": "user-start-plan.de.b03cfc0ae.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "phone",
+   "build": "03cfc0ae",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "creating a workspace: your plan, the tiny one chosen for a coworking space"
+  },
+  {
+   "id": "user-start-work",
+   "lang": "de",
+   "file": "user-start-work.de.b03cfc0ae.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "phone",
+   "build": "03cfc0ae",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "creating a workspace: how do you work, the usual answers of a studio"
   },
   {
    "id": "user-validation-auto-validate-admin",
@@ -2808,115 +2856,118 @@
   {
    "id": "user-workspace-settings",
    "lang": "de",
-   "file": "user-workspace-settings.de.b8fa17aa9.jpg",
+   "file": "user-workspace-settings.de.b800f8256.jpg",
    "parts": [
-    "user-workspace-settings--country.de.b8fa17aa9.jpg",
-    "user-workspace-settings--currency-timezone.de.b8fa17aa9.jpg",
-    "user-workspace-settings--language.de.b8fa17aa9.jpg",
-    "user-workspace-settings--address.de.b8fa17aa9.jpg"
+    "user-workspace-settings--country.de.b800f8256.jpg",
+    "user-workspace-settings--currency-timezone.de.b800f8256.jpg",
+    "user-workspace-settings--language.de.b800f8256.jpg",
+    "user-workspace-settings--paper.de.b800f8256.jpg",
+    "user-workspace-settings--address.de.b800f8256.jpg",
+    "user-workspace-settings--business-kind.de.b800f8256.jpg",
+    "user-workspace-settings--units.de.b800f8256.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "800f8256",
+   "version": "1.0.3+4",
+   "taken": "2026-12-24",
    "shows": "general details of the workspace"
   },
   {
    "id": "user-workspace-settings-appearance",
    "lang": "de",
-   "file": "user-workspace-settings-appearance.de.b8fa17aa9.jpg",
+   "file": "user-workspace-settings-appearance.de.b254ff59b.jpg",
    "parts": [
-    "user-workspace-settings-appearance--desk-transparency.de.b8fa17aa9.jpg"
+    "user-workspace-settings-appearance--desk-transparency.de.b254ff59b.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "254ff59b",
+   "version": "1.0.3+4",
+   "taken": "2026-12-24",
    "shows": "appearance and wording group"
   },
   {
    "id": "user-workspace-settings-colours",
    "lang": "de",
-   "file": "user-workspace-settings-colours.de.b8fa17aa9.jpg",
+   "file": "user-workspace-settings-colours.de.b254ff59b.jpg",
    "parts": [
-    "user-workspace-settings-colours--colours.de.b8fa17aa9.jpg",
-    "user-workspace-settings-colours--pattern.de.b8fa17aa9.jpg",
-    "user-workspace-settings-colours--branding.de.b8fa17aa9.jpg"
+    "user-workspace-settings-colours--colours.de.b254ff59b.jpg",
+    "user-workspace-settings-colours--pattern.de.b254ff59b.jpg",
+    "user-workspace-settings-colours--branding.de.b254ff59b.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "254ff59b",
+   "version": "1.0.3+4",
+   "taken": "2026-12-24",
    "shows": "colours screen"
   },
   {
    "id": "user-workspace-settings-community",
    "lang": "de",
-   "file": "user-workspace-settings-community.de.b8fa17aa9.jpg",
+   "file": "user-workspace-settings-community.de.b254ff59b.jpg",
    "parts": [
-    "user-workspace-settings-community--whatsapp-group.de.b8fa17aa9.jpg",
-    "user-workspace-settings-community--invitation-message.de.b8fa17aa9.jpg"
+    "user-workspace-settings-community--whatsapp-group.de.b254ff59b.jpg",
+    "user-workspace-settings-community--invitation-message.de.b254ff59b.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "254ff59b",
+   "version": "1.0.3+4",
+   "taken": "2026-12-24",
    "shows": "community and invitations group"
   },
   {
    "id": "user-workspace-settings-members",
    "lang": "de",
-   "file": "user-workspace-settings-members.de.b8fa17aa9.jpg",
+   "file": "user-workspace-settings-members.de.b800f8256.jpg",
    "parts": [
-    "user-workspace-settings-members--defaults.de.b8fa17aa9.jpg"
+    "user-workspace-settings-members--defaults.de.b800f8256.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "800f8256",
+   "version": "1.0.3+4",
+   "taken": "2026-12-24",
    "shows": "new members group"
   },
   {
    "id": "user-workspace-settings-public-page",
    "lang": "de",
-   "file": "user-workspace-settings-public-page.de.b8fa17aa9.jpg",
+   "file": "user-workspace-settings-public-page.de.b800f8256.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "800f8256",
+   "version": "1.0.3+4",
+   "taken": "2026-12-24",
    "shows": "public workspace page"
   },
   {
    "id": "user-workspace-settings-tools",
    "lang": "de",
-   "file": "user-workspace-settings-tools.de.b8fa17aa9.jpg",
+   "file": "user-workspace-settings-tools.de.b800f8256.jpg",
    "parts": [
-    "user-workspace-settings-tools--tools.de.b8fa17aa9.jpg"
+    "user-workspace-settings-tools--tools.de.b800f8256.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "800f8256",
+   "version": "1.0.3+4",
+   "taken": "2026-12-24",
    "shows": "templates and data group"
   },
   {
    "id": "user-workspace-settings-wording",
    "lang": "de",
-   "file": "user-workspace-settings-wording.de.b8fa17aa9.jpg",
+   "file": "user-workspace-settings-wording.de.b800f8256.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "800f8256",
+   "version": "1.0.3+4",
+   "taken": "2026-12-24",
    "shows": "wording screen"
   }
  ]

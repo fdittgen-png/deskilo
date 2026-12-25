@@ -44,8 +44,6 @@
   "myReservationsTabUpcoming": "Anstehend",
   "myReservationsTabPast": "Vergangen",
   "myReservationsTabCancelled": "Storniert",
-  "myReservationsSourceAll": "Alle Server",
-  "myReservationsView": "Ansehen",
   "myReservationsCheckIn": "Einchecken",
   "myReservationsCancel": "Reservierung stornieren",
   "myReservationsKeep": "Behalten",
@@ -57,9 +55,7 @@
   "myReservationsGone": "Diese Reservierung ist zu dieser Zeit nicht mehr für Sie eingetragen.",
   "myReservationsTimesIn": "Uhrzeiten in {zone}",
   "myReservationsColumnWhen": "Datum und Uhrzeit",
-  "myReservationsColumnWorkspace": "Workspace",
   "myReservationsColumnKind": "Art",
-  "myReservationsColumnStatus": "Status",
   "myReservationsColumnActions": "Aktionen",
   "myReservationsSourceStale": "So angezeigt, wie zuletzt gelesen; es kann sich seitdem geändert haben."
 }

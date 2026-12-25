@@ -105,6 +105,8 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/money/suppliers/:id': {_P.viewFinances, _P.managePurchases},
   '/money/fee-statements': {_P.managePurchases}, // the page's guard asks for the finances beside it
   '/money/fee-statements/:supplierId': {_P.managePurchases},
+  '/money/recurring-costs': {_P.managePurchases},
+  '/money/recurring-costs/:id': {_P.managePurchases},
   '/money/purchase-orders': {_P.viewFinances, _P.managePurchases},
   '/money/purchase-orders/order/:id': {_P.viewFinances, _P.managePurchases},
   '/suppliers': {_P.viewFinances, _P.manageBilling, _P.managePurchases},
@@ -147,6 +149,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/settings/colours': {_P.workspaceSettings},
   '/settings/questions': {_P.workspaceSettings},
   '/settings/units': {_P.workspaceSettings}, // #4442
+  '/settings/values': {_P.workspaceSettings},
   '/settings/devices': {_P.workspaceSettings}, // #4466
   '/settings/customer-links': {_P.manageMembers}, // #4168
   // #4485 — the Master data page: who may open one of its kinds' screens (the
@@ -341,6 +344,15 @@ class RouteAccess {
     this.or,
     this.to,
   });
+
+  /// The access to a page that several functions share: it opens while one of [anyOf] is on, together with every one
+  /// of [and].
+  factory RouteAccess.sharedBy(List<WorkspaceFeature> anyOf, {List<WorkspaceFeature> and = const [], String? to}) =>
+      RouteAccess(
+        features: [anyOf.first, ...and],
+        to: to,
+        or: anyOf.length == 1 ? null : RouteAccess.sharedBy(anyOf.sublist(1), and: and, to: to),
+      );
 
   /// Every one of these must be enabled.
   final List<WorkspaceFeature> features;

@@ -1,0 +1,20 @@
+{
+ "roomKindNone": "Keine Raumart",
+ "roomKindAny": "Jeder Raum",
+ "roomKindNew": "Neue Raumart",
+ "serviceLevelNone": "Keine Stufe",
+ "serviceLevelNew": "Neue Stufe",
+ "serviceRoomKindUnmetAppointment": "Kein Raum dieser Art: Dieser Termin kann nicht gebucht werden.",
+ "serviceRoomKindUnmetClass": "Noch kein Raum dieser Art.",
+ "serviceRoomKindChoose": "Raumart wählen",
+ "serviceSupplyLine": "Leistungsort: {place}",
+ "sessionTeacherAccount": "Konto",
+ "sessionTeacherAccountNone": "Kein Konto",
+ "sessionTeacherAccountHint": "Mit einem Konto findet die Person die Stunden, die sie gibt, unter ihren eigenen.",
+ "sessionTeacherAccountChange": "Ändern",
+ "sessionTeacherAccountChoose": "Mitglied wählen",
+ "sessionTeacherAccountNobody": "Kein aktives Mitglied, das nicht schon Fachkraft ist.",
+ "sessionTeacherAccountTakeBack": "Verknüpfung aufheben",
+ "sessionTeacherAccountTakeBackAsk": "{name} sieht diese Stunden nicht mehr unter den eigenen. Für die Person bestätigte Abrechnungen bleiben ihre.",
+ "sessionTeacherAccountUnknown": "Diese Person ist kein aktives Mitglied mehr. Wählen Sie jemand anderen."
+}

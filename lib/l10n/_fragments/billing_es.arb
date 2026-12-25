@@ -5,6 +5,7 @@
   "billingBandFrom": "desde {from}",
   "billingBandTo": "Hasta %",
   "billingBandFee": "Cuota mensual",
+  "billingOneFeeHint": "Lo que paga un miembro cada mes.",
   "billingBandOverage": "Exceso",
   "billingAddBand": "Añadir tramo",
   "billingRemoveBand": "Eliminar tramo",

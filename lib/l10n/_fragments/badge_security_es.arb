@@ -2,7 +2,7 @@
   "eventTypeBadgeSecurityAlert": "Protección del acceso con tarjeta",
   "eventBadgeSecurityAlert": "El acceso con tarjeta se ha bloqueado tras {failures, plural, one{1 intento fallido} other{{failures} intentos fallidos}} en {minutes, plural, one{1 minuto} other{{minutes} minutos}}. Revise las tarjetas y pida a los miembros que accedan por correo mientras termina el bloqueo.",
   "badgePinReviewNotice": "La longitud de este PIN antiguo es desconocida o inferior al mínimo actual. Pida al miembro que lo cambie en sus propios ajustes. Su PIN actual sigue funcionando.",
-  "settingLabelSecurityBadgeWorkspaceFailureLimit": "Límite de fallos de tarjeta del espacio",
+  "settingLabelSecurityBadgeWorkspaceFailureLimit": "PIN erróneos que suspenden las credenciales para todos",
   "settingHintSecurityBadgeWorkspaceFailureLimit": "Credenciales distintas de este espacio con un PIN fallido durante el período de bloqueo antes de suspender el acceso y avisar a los propietarios. Una sola credencial no lo alcanza. Solo se puede reducir.",
   "@eventBadgeSecurityAlert": {
     "placeholders": {

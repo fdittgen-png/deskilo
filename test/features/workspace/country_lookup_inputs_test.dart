@@ -17,6 +17,7 @@ import '../../helpers/country_lookup.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/screens/workspace_settings_screen.dart';
+import '../../helpers/workspace_settings_groups.dart';
 
 const _wizard = ValueKey('onboarding-workspace-country-label');
 const _settings = Key('workspaceSettingsCountry');
@@ -75,9 +76,20 @@ Future<void> _saveSetup(WidgetTester tester) async {
   await _confirmAll(tester);
 }
 
+/// Presses the settings' Save, once the page has seen what was typed.
 Future<void> _saveSettings(WidgetTester tester) async {
+  await tester.pump();
   await tester.tap(find.byKey(const Key('workspaceSettingsSave')));
   await tester.pumpAndSettle();
+}
+
+/// Changes a field of another section, so there is something to save.
+Future<void> _changeAnotherField(WidgetTester tester) async {
+  await openWorkspaceSettingsGroups(tester, ids: const ['community']);
+  await tester.enterText(
+    find.byKey(const Key('workspaceSettingsWhatsappGroup')),
+    'https://chat.whatsapp.com/abc',
+  );
 }
 
 void main() {
@@ -198,6 +210,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(countryLookupShown(tester, _settings), 'Germany · DE');
+      await _changeAnotherField(tester);
       await _saveSettings(tester);
       expect(workspace.lastLocaleUpdate?[1], 'DE');
     });
@@ -207,6 +220,7 @@ void main() {
       final workspace = await pumpWorkspaceSettings(tester, repository: _storedUnknown());
 
       expect(countryLookupShown(tester, _settings), 'ZZ');
+      await _changeAnotherField(tester);
       await _saveSettings(tester);
       expect(workspace.lastLocaleUpdate?[1], 'ZZ');
     });

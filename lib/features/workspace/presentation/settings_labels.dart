@@ -11,6 +11,7 @@ import '../../../l10n/app_localizations.dart';
 import 'calendar_setting_words.dart';
 import 'file_limit_setting_words.dart';
 import 'quote_setting_words.dart';
+import 'till_second_person_setting_words.dart';
 
 String settingLabel(AppLocalizations l10n, String key) => switch (key) {
       'messaging.edit_window_minutes' => l10n.settingLabelMessagingEditWindowMinutes,
@@ -100,13 +101,12 @@ String _counterSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'counter.customerless_sales' => l10n.settingLabelCounterCustomerlessSales,
       'counter.blind_count' => l10n.settingLabelCounterBlindCount,
       'counter.count_by_denomination' => l10n.settingLabelCounterCountByDenomination,
-      'counter.paid_out_limit_minor' => l10n.settingLabelCounterPaidOutLimit,
       'counter.offline_max_minutes' => l10n.settingLabelCounterOfflineMaxMinutes,
       'counter.offline_max_sales' => l10n.settingLabelCounterOfflineMaxSales,
       'counter.offline_price_tolerance_percent' => l10n.settingLabelCounterOfflinePriceTolerance,
       'counter.selling_place' => l10n.settingLabelCounterSellingPlace,
       'counter.tse_outage_cutoff_hours' => l10n.settingLabelCounterTseOutageCutoffHours, 'counter.commissioning_mode' => l10n.settingLabelCounterCommissioningMode, 'counter.fiscal_year_start_month' => l10n.settingLabelCounterFiscalYearStartMonth, // #4932, #4929
-      _ => _itemGroupSettingLabel(l10n, key),
+      _ => tillCashSettingLabel(l10n, key, _itemGroupSettingLabel),
     };
 
 /// #4361 -- the defaults an item group falls back to.
@@ -286,12 +286,11 @@ String? _counterSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'counter.customerless_sales' => l10n.settingHintCounterCustomerlessSales,
       'counter.blind_count' => l10n.settingHintCounterBlindCount,
       'counter.count_by_denomination' => l10n.settingHintCounterCountByDenomination,
-      'counter.paid_out_limit_minor' => l10n.settingHintCounterPaidOutLimit,
       'counter.offline_max_minutes' => l10n.settingHintCounterOfflineMaxMinutes,
       'counter.offline_max_sales' => l10n.settingHintCounterOfflineMaxSales,
       'counter.offline_price_tolerance_percent' => l10n.settingHintCounterOfflinePriceTolerance,
       'counter.selling_place' => l10n.settingHintCounterSellingPlace, 'counter.tse_outage_cutoff_hours' => l10n.settingHintCounterTseOutageCutoffHours, 'counter.commissioning_mode' => l10n.settingHintCounterCommissioningMode, 'counter.fiscal_year_start_month' => l10n.settingHintCounterFiscalYearStartMonth, // #4932, #4929
-      _ => _itemGroupSettingHint(l10n, key),
+      _ => tillCashSettingHint(l10n, key, _itemGroupSettingHint),
     };
 
 /// #4361 -- the defaults an item group falls back to.
@@ -448,7 +447,7 @@ String settingOriginLabel(AppLocalizations l10n, SettingOrigin o) => switch (o) 
 /// "Between 1 and 365 days", "At least 1 day"... for a numeric definition.
 String? settingRangeLabel(AppLocalizations l10n, SettingDefinition d) {
   if (d.type != SettingType.integer && d.type != SettingType.duration) return null;
-  final unit = settingUnitLabel(l10n, d.unit);
+  final unit = settingUnitLabel(l10n, d.shownUnit);
   final min = d.min, max = d.max;
   if (min != null && max != null) return l10n.settingRange('$min', '$max', unit);
   if (min != null) return l10n.settingMinOnly('$min', unit);

@@ -36,7 +36,7 @@ final List<_Row> _table = [
     mustHold: 'places stay off',
     leaf: '#3702',
     check: () {
-      final r = recommendSetupLevels(_only('public_page'), booksPlaces: false);
+      final r = recommendSetupLevels(_only('public_page'));
       expect(r[SetupProcess.bookings]!.level, 'none');
       expect(r[SetupProcess.presentation]!.level, 'public');
     },
@@ -71,7 +71,7 @@ final List<_Row> _table = [
     mustHold: 'no resource features proposed',
     leaf: '#3704',
     check: () {
-      final r = recommendSetupLevels(_only('door_tablet'));
+      final r = recommendSetupLevels(const SetupAnswers({'books_places', 'door_tablet'}));
       expect(
         r[SetupProcess.bookings]!.level,
         'simple',
@@ -80,7 +80,7 @@ final List<_Row> _table = [
     },
     evidence: (
       file: 'test/features/workspace/setup_additions_test.dart',
-      test: 'a tablet at the door asks bookings simple and the door tablet, no rooms, parking or sites',
+      test: 'a tablet at the door asks for the door tablet only, no level, rooms, parking or sites',
     ),
   ),
   (
@@ -137,13 +137,7 @@ final List<_Row> _table = [
     leaf: '#3702',
     check: () {
       // only the processes whose rules name the answer are recomputed: a bookings level set by hand stays
-      expect(
-        setupProcessesNaming(['public_page']),
-        isNot(contains(SetupProcess.bookings)),
-      );
-      expect(setupProcessesNaming(['public_page']), {
-        SetupProcess.presentation,
-      });
+      expect(setupLevelsNaming('public_page').keys, [SetupProcess.presentation]);
     },
     evidence: null,
   ),
@@ -174,7 +168,7 @@ final List<_Row> _table = [
     check: null,
     evidence: (
       file: 'test/features/workspace/setup_additions_test.dart',
-      test: 'for every level vector, the levels and their earlier additions switch on what the levels did before',
+      test: 'an addition that is on stays on when a level is applied again',
     ),
   ),
   (

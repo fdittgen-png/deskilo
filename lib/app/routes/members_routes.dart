@@ -55,11 +55,15 @@ List<RouteBase> membersRoutes(RouteEnv env) {
         ),
       ),
       builder: (context, state) =>
-          ManagedProfileScreen(
-            memberId: state.uri.queryParameters['member'],
-            planField: (share, onChanged) =>
-                FirstPlanField(share: share, onChanged: onChanged),
-            waitingPlan: waitingFirstPlan,
+          Consumer(
+            builder: (context, ref, _) => ManagedProfileScreen(
+              memberId: state.uri.queryParameters['member'],
+              planField: ref.watch(asksFirstPlanProvider)
+                  ? (share, onChanged) =>
+                        FirstPlanField(share: share, onChanged: onChanged)
+                  : null,
+              waitingPlan: waitingFirstPlan,
+            ),
           ),
     ),
     // #3278 — the personal data admin: rights requests and privacy incidents.

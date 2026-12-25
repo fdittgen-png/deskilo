@@ -64,6 +64,8 @@ abstract final class Routes {
   static const features = '/features';
   static const installationAssistants = '/installation/assistants';
   static const installationDiagnostics = '/installation/diagnostics'; // #4731
+  /// The values of the whole installation, for its operator.
+  static const installationSettings = '/installation/settings';
   static const invoiceRegister = '/invoice-register';
   static const invoices = '/invoices';
   static const invoicingStandaloneNew = '/invoicing/standalone/new';
@@ -100,6 +102,9 @@ abstract final class Routes {
   static const moneyRepartitionWizard = '/money/repartition-wizard';
   static const moneyStatus = '/money/status';
   static const moneySuppliers = '/money/suppliers';
+
+  /// What the business pays its suppliers again and again.
+  static const moneyRecurringCosts = '/money/recurring-costs';
 
   /// What the business owes its freelance teachers, by month.
   static const moneyFeeStatements = '/money/fee-statements';
@@ -199,6 +204,8 @@ abstract final class Routes {
   static const settingsRolesOfThisSpace = '/settings/roles-of-this-space';
   static const settingsSites = '/settings/sites';
   static const settingsUnits = '/settings/units';
+  /// The values of the business, in sections and with a filter.
+  static const settingsValues = '/settings/values';
   static const settingsWhatYouCanDo = '/settings/what-you-can-do';
   static const setup = '/setup';
   static const setupLaunch = '/setup/launch';
@@ -235,6 +242,9 @@ abstract final class Routes {
   static String conversation(String id) => '/conversation/$id';
   static String editorLevel(String levelId) => '/editor/level/$levelId';
   static String invoice(String id) => '/invoices/$id';
+
+  /// The page of the purchase document [id]: a supplier's bill, a credit note or a receipt.
+  static String purchase(String id) => '/money/purchases/doc/${Uri.encodeComponent(id)}';
 
   /// The payments of [customerId] that wait for an invoice.
   static String paymentsToMatch(String customerId) => '/invoices/to-match/$customerId';

@@ -94,7 +94,7 @@ void main() {
       expect(list(plan, 'atelier'), ['m1: A1 A2', 'm2: B1']);
       expect(list(plan, 'zoe'), ['m3: C1']);
       expect(list(plan, 'b1'), ['m2: B1']);
-      expect(list(plan.add(open[1]), ''), ['m1: A2'], reason: 'the chosen customer\'s others');
+      expect(list(plan.add(open[1]), ''), ['m3: C1', 'm2: B1', 'm1: A2'], reason: 'all but the chosen one, of every customer');
     });
   });
 

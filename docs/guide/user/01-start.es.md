@@ -207,20 +207,15 @@ Le han dado un identificador de espacio, un código QR o un mensaje de invitaci�
 
 **Público:** Todos
 
-Usted dirige una comunidad y quiere un espacio propio. Se convierte en su propietario de inmediato.
+Usted lleva un pequeño negocio o dirige una comunidad y quiere un espacio propio. Se convierte en su propietario de inmediato. La aplicación pregunta una cosa por pantalla: el nombre, el lugar, a qué se dedica, cómo trabaja, su plano si se reservan plazas con usted, y lo muestra todo una última vez antes de crear nada.
 
 <p><img src="images/user-start-create.es.jpg" width="280"></p>
 
 **Pasos**
 
-1. Abra [Crear un espacio](app:/onboarding) desde **Crear un espacio** en [Yo](app:/me).
-2. Escriba un **Nombre del espacio** y toque **Siguiente**. **Usar los ajustes propuestos** salta directamente al último paso.
-3. En **Dónde**, elija el **País**; la **Moneda** y la **Zona horaria** lo siguen, y usted puede cambiarlas.
-4. En la misma pantalla, en **Qué crear**, elija **Un espacio de prueba**, **Un espacio real** o **Un par vinculado de prueba y real**.
-5. En **Partir de**, elija **Espacio vacío** para dibujar su propio plano, o una plantilla ya preparada.
-6. En **Confirmar**, lea lo que se va a crear y toque **Crear espacio**.
-
-<p><img src="images/user-start-create--where.es.jpg" width="280"></p>
+1. Abra [Crear un espacio](app:/onboarding) desde **Crear un negocio** en [Yo](app:/me).
+2. Responda a cada pantalla y toque **Siguiente**. Las partes de abajo dicen qué pregunta cada una; **Atrás** conserva lo que ha introducido.
+3. En la última pantalla, lea lo que se va a crear y toque **Crear espacio**.
 
 **Conviene saber**
 
@@ -230,6 +225,61 @@ Usted dirige una comunidad y quiere un espacio propio. Se convierte en su propie
 - El nuevo espacio se abre en cuanto existe. Su configuración se explica en los capítulos para propietarios.
 
 **Véase también:** [Configurar un negocio con la guía de configuración de la aplicación](help:user.start.questionnaire) · [El ID del espacio](help:user.workspace.code)
+
+<!-- anchor: user.start.create.name -->
+#### Nombre
+
+Escriba el **Nombre del espacio**. **Usar los ajustes propuestos** conserva el país, la moneda y la zona horaria que propone la aplicación y lleva directamente a **¿A qué se dedica?**: eso solo puede responderlo usted.
+
+<!-- anchor: user.start.create.where -->
+#### Dónde
+
+Elija el **País**; la **Moneda** y la **Zona horaria** lo siguen, y usted puede cambiarlas. En **Qué crear**, elija **Un espacio de prueba**, **Un espacio real** o **Un par vinculado de prueba y real**.
+
+<p><img src="images/user-start-create--where.es.jpg" width="280"></p>
+
+<!-- anchor: user.start.create.kind -->
+#### ¿A qué se dedica?
+
+Elija la actividad que mejor le describe. Una tienda indica también de qué tipo es. Si hace más de una cosa, abra **También hacemos …** y marque las demás: cada una trae sus propias preguntas.
+
+<p><img src="images/user-start-kind.es.jpg" width="280"></p>
+
+<!-- anchor: user.start.create.work -->
+#### ¿Cómo trabaja?
+
+Las preguntas vienen rellenadas con lo habitual para su actividad. Cambie lo que sea diferente. La tabla dice qué se pregunta a cada actividad; **Cobra IVA** se pregunta a todas, en un país que tiene IVA.
+
+<p><img src="images/user-start-work.es.jpg" width="280"></p>
+
+| Actividad | Qué se le pregunta, además del IVA |
+|---|---|
+| Espacio de coworking | Ofrece clases o citas · Emite facturas · Los miembros le deben dinero (alquiler, bonos, extras) · Vende en el mostrador |
+| Estudio | Se reservan plazas con usted · Emite facturas · Los miembros le deben dinero (alquiler, bonos, extras) · Vende en el mostrador |
+| Consulta | Nada más |
+| Salón | Emite facturas · Vende en el mostrador · Tiene mercancía en existencias |
+| Profesional independiente | Ofrece clases o citas · Hace presupuestos · Recibe pedidos · Lleva proyectos para clientes |
+| Tienda | Emite facturas · Vende en el mostrador · Hace presupuestos · Recibe pedidos · Tiene mercancía en existencias |
+| Empresa de servicios | Ofrece clases o citas · Hace presupuestos · Recibe pedidos · Lleva proyectos para clientes · Tiene mercancía en existencias |
+| Asociación | Ofrece clases o citas · Emite facturas · Los miembros le deben dinero (alquiler, bonos, extras) · Vende en el mostrador |
+
+**Vende en el mostrador** solo se pregunta en un país cuyas normas de caja conoce la aplicación. Cuando no queda nada que preguntar, esta pantalla no aparece.
+
+Si responde que sí a **Cobra IVA**, el tipo habitual de su país pasa a ser el suyo. Si responde que no, empieza como pequeña empresa por debajo del límite de su país, una asociación como fuera del IVA, y sus facturas imprimen la frase de ese motivo. El paso **Identidad legal** de la [guía de configuración](help:user.start.questionnaire) le muestra la frase antes de la primera factura y le permite dar otro motivo.
+
+<!-- anchor: user.start.create.plan -->
+#### Su plano
+
+Esta pantalla solo aparece donde se reservan plazas: en un espacio de coworking y en un negocio que responde que sí a **Se reservan plazas con usted**. Cada plano es una imagen. **Plano vacío** va primero y es el que está elegido; toque otro plano para partir de él. **Ver el contenido** muestra lo que trae un plano.
+
+<p><img src="images/user-start-plan.es.jpg" width="280"></p>
+
+<!-- anchor: user.start.create.confirm -->
+#### Confirmar
+
+Lea el nombre, el lugar, la actividad, su respuesta sobre el IVA, el plano y las listas **Se activa** y **Sigue desactivado**. **Cambiar**, junto al nombre, el lugar o la actividad, le lleva de vuelta a esa pantalla, y **Siguiente** le trae de nuevo aquí. No se crea nada hasta que toque **Crear espacio**.
+
+<p><img src="images/user-start-confirm.es.jpg" width="280"></p>
 
 <!-- anchor: user.start.find -->
 ### Buscar un espacio
@@ -272,7 +322,7 @@ Usted quiere un único lugar que muestre quién es y todos los espacios a los qu
 1. Abra [Yo](app:/me). Si debe dinero en algún sitio, una tarjeta en la parte superior dice **Por pagar** y abre sus finanzas.
 2. Busque su espacio en **Mis espacios**. Un espacio real tiene un botón **Abrir espacio**; un espacio con gemelo de prueba tiene además **Espacio de prueba**.
 3. Toque el botón para entrar. La pantalla se llena con el color, el motivo y el logotipo del espacio, y después el espacio se abre.
-4. Toque **Unirse con un código** o **Crear un espacio**, debajo de la lista, para añadir otro.
+4. Toque **Unirse con un código** o **Crear un negocio**, debajo de la lista, para añadir otro.
 
 <p><img src="images/user-me-home--card.es.jpg" width="280"></p>
 
@@ -331,7 +381,7 @@ Un solo calendario reúne las fechas de todas las empresas con las que está vin
 1. En Yo, abra el menú y elija **Calendario** (también en **Avanzado** en Yo › Yo).
 2. Elija **Día**, **3 días**, **Semana** o **Mes**, como **Calendario** o como **Lista**, y avance con las flechas o **Hoy**.
 3. Cada fecha nombra su empresa, con el color de esta. Una reunión que usted aún no ha respondido lleva **Aún sin confirmar**, una anulada **Cancelado**.
-4. Afine con **Empresa** (o **Todas las empresas**) y con **Reservas y presencia**, **Alertas y mensajes** o **Finanzas**.
+4. Afine con **Empresa** (o **Todas las empresas**) y con **Reservas y presencia**, **Avisos y mensajes** o **Finanzas**.
 5. Toque una fecha para leer su empresa, su hora y, para un documento recibido, su número y su importe, y ábrala desde allí: en su empresa, o en **Mis finanzas** cuando se la envió otra empresa.
 
 Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase que organiza**. En una empresa cuyos proyectos puede leer, aparecen también sus fechas: el trabajo con hora, a esa hora; el demás trabajo y el primer y el último día de un proyecto, al principio del día, como **Todo el día**, **Primer día** o **Último día**. Cada una indica el título y la empresa, nunca un importe ni un cliente. **Proyectos** limita el calendario a ellas, y al abrir una se llega al proyecto en su empresa. La dirección de su calendario transmite esos días como fechas sin hora, y los omite mientras solo muestra cuándo está ocupado.
@@ -477,6 +527,7 @@ Abre el espacio y quiere ver primero lo que le espera, y después las cifras que
   - Consulta y salón: **Próximas citas**, **Pendiente de cobro**, **Facturado**, **Por pagar**.
   - Tienda: **Ventas de hoy**, **Artículos por reponer**, **Por pagar**, **Pendiente de cobro**.
   - Profesional independiente y empresa de servicios: **Facturado**, **Pendiente de cobro**, **Presupuestos abiertos**, **Por pagar**.
+  - Asociación: **Membresías activas**, **Pendiente de cobro**, **En espera de una decisión**, **Por pagar**.
   - Espacio de coworking, y negocio sin tipo elegido: **Ocupación de puestos**, **Membresías activas**, **Facturado**, **Pendiente de cobro**.
 - Una cifra cuya función está desactivada, que su rol no puede leer o que no tiene respuesta no está entre las cuatro: la siguiente de su tipo de negocio ocupa su lugar. La que no tiene respuesta está en **Más cifras** y dice por qué.
 - Los mosaicos que usted fija van antes de las cuatro, y cada uno aparece ahí una sola vez.

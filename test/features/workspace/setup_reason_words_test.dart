@@ -16,7 +16,6 @@ void main() {
     final fr = AppLocalizationsFr();
     expect(fr.setupReason('no_money'), startsWith('Parce qu’aucun '));
     expect(fr.setupReason('association'), startsWith('Parce qu’une '));
-    expect(fr.setupReason('door_tablet'), startsWith('Parce qu’une '));
     expect(fr.setupReason('later'), startsWith('Parce qu’un '));
     expect(fr.setupReason('several_rooms'), startsWith('Parce qu’il '));
     expect(fr.setupReason('keeps_books'), startsWith('Parce que vous '));

@@ -30,7 +30,7 @@ Sie möchten, dass der Space weiß, wo er zu Hause ist. Diese vier Angaben besti
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings) und gehen Sie zu **Allgemeine Angaben**.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=general) und gehen Sie zu **Allgemeine Angaben**.
 2. Wählen Sie das **Land**; **Währung** und **Zeitzone** folgen, und Sie können sie korrigieren. Für das Atelier du Marché: Frankreich, EUR, Europe/Paris.
 3. Wählen Sie die **Sprache des Arbeitsbereichs** und tippen Sie auf **Speichern**.
 
@@ -138,7 +138,7 @@ Sie möchten den Beweis, dass der Space bereit ist, bevor Sie jemanden einladen.
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings): Die Karte **Einrichtung dieses Workspace** listet jeden Bereich mit seinem Zustand und dem nächsten Schritt auf.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=business): Die Karte **Einrichtung dieses Workspace** listet jeden Bereich mit seinem Zustand und dem nächsten Schritt auf.
 2. Öffnen Sie [Reservieren](app:/reserve). Inhaber und Administratoren mit der Berechtigung zur Konfiguration sehen die Karte *Erste Schritte in* Ihrem Space. Fehlt etwas, steht dort *Bevor hier jemand buchen kann*, mit **Einrichtung abschließen**.
 3. Buchen Sie zum Test selbst einen Platz und stornieren Sie ihn wieder.
 

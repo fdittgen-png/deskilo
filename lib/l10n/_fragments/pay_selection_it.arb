@@ -21,7 +21,6 @@
   "financesPayTitle": "Pagare {business}",
   "financesDeclareTitle": "Pagato a {business}",
   "financesSelectionMonthAmount": "{month}: {amount}",
-  "financesSelectionInvoiceAmount": "{number} · {amount}",
   "financesPayThen": "Questo pagamento salda il primo mese. Poi: {months}.",
   "financesDeclareEachMonth": "Viene registrata una dichiarazione per mese; ciascuna attende l’approvazione dell’attività.",
   "financesDeclareSend": "Registra come pagato",

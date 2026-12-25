@@ -23,6 +23,8 @@ begin
   end if;
   v_row := public.purchase_exchange_rate_write(p_workspace_id, p_purchase_id, v_me,
     jsonb_build_object('rate', p_rate::text, 'rate_date', p_rate_date, 'source', p_source));
+  update public.document_exchange_rates set recorded_by_member_id = v_me
+   where id = v_row.id and recorded_by_member_id is distinct from v_me;
   return jsonb_build_object(
     'document_id', v_row.document_id, 'currency', v_row.currency,
     'functional_currency', v_row.functional_currency, 'rate', v_row.rate::text,

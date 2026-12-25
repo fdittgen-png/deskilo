@@ -6,8 +6,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/i18n/format_controller.dart';
+import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/ui/adaptive/task_session.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/open_modal.dart';
@@ -20,7 +22,8 @@ import 'me_meeting_guests.dart';
 const _title = 'title', _place = 'place', _link = 'link', _note = 'note', _times = 'times';
 
 /// Opens the form for a new meeting on [day] or over the [span] drawn on the calendar, or for [meeting] (which the person
-/// organises), set through [commands] at the time [now] tells; true when it was set.
+/// organises), set through [commands] at the time [now] tells; true when it was set. [onReadAgain] is told when the form
+/// read [meeting] again: what shows it under the form does so too, also when the form is left without saving.
 Future<bool> showMeMeetingForm(
   BuildContext context,
   MeMeetingCommands commands, {
@@ -28,6 +31,7 @@ Future<bool> showMeMeetingForm(
   DateTime? day,
   ({DateTime start, DateTime end})? span,
   MeMeeting? meeting,
+  VoidCallback? onReadAgain,
 }) {
   final l10n = context.l10n;
   // the times on the person's own wall clock, as their calendar shows them
@@ -37,30 +41,8 @@ Future<bool> showMeMeetingForm(
     (_, final drawn?) => (wall(drawn.start), wall(drawn.end)),
     _ => (_nextHour(wall(now()), day), _nextHour(wall(now()), day).add(meMeetingDefaultLength)),
   };
-  final fields = FormControllers({
-    _title: meeting?.title ?? '',
-    _place: meeting?.place ?? '',
-    _link: meeting?.link ?? '',
-    _note: meeting?.note ?? '',
-  });
-  final when = _When(
-    DateTime(start.year, start.month, start.day),
-    TimeOfDay.fromDateTime(start),
-    DateTime(end.year, end.month, end.day),
-    TimeOfDay.fromDateTime(end),
-  );
-  var guests = [for (final g in meeting?.guests ?? const <MeMeetingPerson>[]) if (g.id.isNotEmpty) g];
-  MeMeetingDraft draft() => MeMeetingDraft(
-    id: meeting?.id,
-    title: fields[_title].text,
-    startsAt: when.start,
-    endsAt: when.end,
-    place: fields[_place].text,
-    link: fields[_link].text,
-    note: fields[_note].text,
-    guests: [for (final g in guests) g.id],
-  );
-  bool kept() => meeting != null && when.start == start && when.end == end;
+  final open = _OpenForm(meeting, start, end, wall, onReadAgain);
+  final fields = open.fields, when = open.when;
   // #4943 -- the sheet saves and speaks through its own scope: the page under it may be built again while it is open
   final save = MaterialLocalizations.of(context).saveButtonLabel;
   return showScopedFormSheet(
@@ -71,15 +53,17 @@ Future<bool> showMeMeetingForm(
       submitKey: const ValueKey('me-meeting-save'),
       onDispose: fields.dispose,
       validate: () => {
-        for (final p in meMeetingProblems(draft(), now: now(), keptTimes: kept()))
+        for (final p in meMeetingProblems(open.draft(), now: now(), keptTimes: open.kept))
           _fieldOf(p): _sentenceOf(l10n, p),
       },
       onSubmit: () async {
-        final saved = await commands.save(draft(), now: now(), keptTimes: kept());
+        final saved = await commands.save(open.draft(), now: now(), keptTimes: open.kept);
+        open.changed = saved.outcome == MeMeetingSaved.changedMeanwhile;
         final at = ref.context;
         if (!at.mounted) return null;
-        return _afterSave(at, saved, guests);
+        return _afterSave(at, saved, open.guests);
       },
+      remedy: () => open.remedy(ref.context, commands),
       builder: (context, refresh) => [
         AppTextField(
           key: const ValueKey('me-meeting-title'),
@@ -146,16 +130,115 @@ Future<bool> showMeMeetingForm(
         ),
         const FormGap(),
         MeMeetingGuests(
-          guests: guests,
+          guests: open.guests,
           // recorder-key-exempt: a data callback; its chips and its button carry keys
           onChanged: (next) {
-            guests = next;
+            open.guests = next;
             refresh();
           },
         ),
       ],
     ),
   );
+}
+
+/// What the open form holds: its fields, its times, its guests, and the meeting it changes as that was read last.
+class _OpenForm {
+  _OpenForm(this.current, this.start, this.end, this.wall, this.onReadAgain)
+    : fields = FormControllers({
+        _title: current?.title ?? '',
+        _place: current?.place ?? '',
+        _link: current?.link ?? '',
+        _note: current?.note ?? '',
+      }),
+      when = _When(
+        DateTime(start.year, start.month, start.day),
+        TimeOfDay.fromDateTime(start),
+        DateTime(end.year, end.month, end.day),
+        TimeOfDay.fromDateTime(end),
+      ),
+      guests = _guestsOf(current);
+
+  /// The meeting being changed, as it was read last; null for a new one.
+  MeMeeting? current;
+
+  /// The times the form opened with, or those of the meeting read again.
+  DateTime start, end;
+
+  /// An instant on the person's own clock.
+  final DateTime Function(DateTime) wall;
+  final VoidCallback? onReadAgain;
+  final FormControllers fields;
+  final _When when;
+  List<MeMeetingPerson> guests;
+
+  /// Whether the last save was refused because another device changed the meeting.
+  bool changed = false;
+
+  /// One request for as long as the form is open: a text corrected after a lost answer is still this meeting.
+  final _intent = SameIntent();
+
+  static List<MeMeetingPerson> _guestsOf(MeMeeting? m) =>
+      [for (final g in m?.guests ?? const <MeMeetingPerson>[]) if (g.id.isNotEmpty) g];
+
+  /// What the form says now.
+  MeMeetingDraft draft() => MeMeetingDraft(
+    requestId: _intent.idFor('meeting'),
+    id: current?.id,
+    revision: current?.revision,
+    title: fields[_title].text,
+    startsAt: when.start,
+    endsAt: when.end,
+    place: fields[_place].text,
+    link: fields[_link].text,
+    note: fields[_note].text,
+    guests: [for (final g in guests) g.id],
+  );
+
+  /// Whether a meeting that stands keeps its times.
+  bool get kept => current != null && when.start == start && when.end == end;
+
+  /// What helps with the refusal shown: reading the meeting again, once another device changed it.
+  FormRemedy? remedy(BuildContext at, MeMeetingCommands commands) => !changed
+      ? null
+      : (
+          label: at.l10n.meMeetingReadAgain,
+          key: const ValueKey('me-meeting-read-again'),
+          run: () => _readAgain(at, commands),
+        );
+
+  /// Reads the meeting again into the form: null when it did, else why not.
+  Future<String?> _readAgain(BuildContext at, MeMeetingCommands commands) async {
+    final l10n = at.l10n, id = current?.id;
+    if (id == null) {
+      // A new meeting whose first answer was lost: the form does not know its id, so it closes, and the calendar, read
+      // again by whoever opened the form, shows the meeting.
+      TaskSession.maybeOf(at)?.completed();
+      Navigator.of(at).pop(true);
+      return null;
+    }
+    final (meeting: stands, :gone) = await commands.readAgain(id);
+    changed = stands == null && !gone;
+    if (!changed) onReadAgain?.call();
+    if (stands != null) {
+      _load(stands);
+      return null;
+    }
+    return gone ? l10n.meMeetingGone : l10n.meMeetingActionFailed;
+  }
+
+  /// [m] replaces what was typed: the person makes their change once more.
+  void _load(MeMeeting m) {
+    current = m;
+    start = wall(m.startsAt);
+    end = wall(m.endsAt);
+    when.set(start, end);
+    fields[_title].text = m.title;
+    fields[_place].text = m.place;
+    fields[_link].text = m.link;
+    fields[_note].text = m.note;
+    guests = _guestsOf(m);
+  }
 }
 
 /// #4806 -- what a save says: null when saved (with a notice naming the guests the server left out), else the sentence
@@ -178,6 +261,7 @@ String? _afterSave(BuildContext context, MeMeetingSaveResult saved, List<MeMeeti
     MeMeetingSaved.tooMany => l10n.meMeetingTooMany,
     MeMeetingSaved.past => l10n.meMeetingStartsFromNow,
     MeMeetingSaved.gone => l10n.meMeetingGone,
+    MeMeetingSaved.changedMeanwhile => l10n.meMeetingChangedMeanwhile,
     // validate() shows a broken rule under its field before this runs
     MeMeetingSaved.broken || MeMeetingSaved.failed => l10n.meMeetingSaveFailed,
   };
@@ -219,6 +303,14 @@ class _When {
   static DateTime _on(DateTime d, TimeOfDay t) => DateTime(d.year, d.month, d.day, t.hour, t.minute);
   DateTime get start => _on(day, from);
   DateTime get end => _on(endDay, to);
+
+  /// Takes the times of the meeting read again.
+  void set(DateTime start, DateTime end) {
+    day = DateTime(start.year, start.month, start.day);
+    from = TimeOfDay.fromDateTime(start);
+    endDay = DateTime(end.year, end.month, end.day);
+    to = TimeOfDay.fromDateTime(end);
+  }
 
   /// Moves the start to [next] (its day or its time); the meeting keeps its length.
   void moveStart(DateTime next) {

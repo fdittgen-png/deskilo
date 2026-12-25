@@ -25,6 +25,7 @@ import '../domain/seller_address.dart';
 import '../providers/accounting_export_profile_providers.dart';
 import '../providers/book_period_providers.dart';
 import '../providers/book_profile_providers.dart' show accountingSystemsScopeProvider;
+import '../providers/till_second_person_providers.dart';
 import 'accounting_export_journal.dart' show refuseUnreadableBooks;
 import 'accounting_export_refusals.dart';
 import 'accounting_export_run.dart';
@@ -190,23 +191,28 @@ extension GermanAccountingExports on AccountingExportRun {
         if (!context.mounted) return;
         final filed = await _filed(exported);
         if (filed == null || !context.mounted) return;
+        final voucherXml = <String, String>{};
+        for (final i in exported) {
+          // #4120 — the CII stored with the original, where one is kept.
+          voucherXml[i.id] = filed[i.id]!.xml ??
+              await facturXmlOf(
+                ref,
+                i,
+                seller: sellerOf(i, workspace),
+                reference: taxReference,
+                buyer: buyerOf(i, workspace),
+                iban: workspaceIban(workspace),
+              );
+          if (!context.mounted || !stillTheSelectedSpace) return;
+        }
         final vouchers = <String, Map<String, List<int>>>{
           for (final i in exported)
             i.id: {
-              // #4120 — the CII stored with the original, where one is kept.
-              'belege/${i.id}.xml': textBytes(
-                filed[i.id]!.xml ?? facturXmlOf(
-                  ref,
-                  i,
-                  seller: sellerOf(i, workspace),
-                  reference: taxReference,
-                  buyer: buyerOf(i, workspace),
-                  iban: workspaceIban(workspace),
-                ),
-              ),
+              'belege/${i.id}.xml': textBytes(voucherXml[i.id]!),
               'belege/${i.id}.pdf': filed[i.id]!.bytes,
             },
         };
+        final alone = await tillDecidedAloneIn(ref, workspace.id, year);
         final from = DateTime(year);
         final to = DateTime(year, 12, 31);
         final files = buildGobdPackage(
@@ -229,6 +235,8 @@ extension GermanAccountingExports on AccountingExportRun {
               invoices: exported,
               matches: matches,
               ledger: ledger,
+              decidedAlone: alone,
+              memberNames: memberNames,
             ),
             taxRates: [
               for (final row in reference.where(TaxDomain.rate))

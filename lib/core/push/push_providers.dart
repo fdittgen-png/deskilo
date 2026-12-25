@@ -61,7 +61,7 @@ Future<PushService?> pushBootstrap(Ref ref) async {
 
   AppLocalizations l10n = englishL10n;
   try {
-    l10n = lookupAppLocalizations(PlatformDispatcher.instance.locale);
+    l10n = await loadAppLocalizations(PlatformDispatcher.instance.locale);
   } on Object catch (e, st) {
     debugPrint('push l10n lookup failed, using fallback: $e\n$st');
     // Benign: the hard-coded English fallback strings below take over.

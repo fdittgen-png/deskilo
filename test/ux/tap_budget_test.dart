@@ -39,7 +39,7 @@ import '../helpers/fake_event_repository.dart';
 import '../helpers/mock_providers.dart';
 import '../helpers/screens/events.dart' show event, pumpEvents;
 import '../helpers/screens/money_faces.dart' show openInvoice, pumpFaces;
-import '../helpers/screens/onboarding_flow.dart' show pumpWithoutWorkspace;
+import '../helpers/screens/onboarding_flow.dart';
 import '../helpers/screens/reserve_hub.dart' show pumpHub, seatCenter;
 import '../helpers/screens/studio_in_me.dart' show pumpStudioInMe, showInClasses;
 import 'experience_guards.dart' show loadSheetFonts;
@@ -161,7 +161,7 @@ void main() {
         status: EventStatus.pending,
       ));
     await tester.pumpWidget(ProviderScope(
-      overrides: standardTestOverrides(
+      overrides: [...standardTestOverrides(
         events: events,
         workspace: FakeWorkspaceRepository.withWorkspace(featureFlags: const {
           'eventsTab': false,
@@ -169,7 +169,7 @@ void main() {
           'calendarHub': true,
           'calendarValidations': true,
         }),
-      ),
+      ), kindsOfServer],
       child: const DeskiloApp(),
     ));
     await tester.pumpAndSettle();
@@ -230,7 +230,7 @@ void main() {
     const settingBudget = 4; // #2288 makes personal/workspace scope an explicit choice.
     final workspace = FakeWorkspaceRepository.withWorkspace();
     await tester.pumpWidget(ProviderScope(
-      overrides: standardTestOverrides(workspace: workspace),
+      overrides: [...standardTestOverrides(workspace: workspace), kindsOfServer],
       child: const DeskiloApp(),
     ));
     await tester.pumpAndSettle();
@@ -256,16 +256,27 @@ void main() {
 
   testWidgets('onboarding to a usable workspace: a name, the suggested '
       'settings, and Create', (tester) async {
-    // 1 → 2 (#1303 S2): the second tap is the confirm step — a person sees
-    // the country, the pair and the template before anything is created.
-    const onboardingBudget = 2;
+    // The kind is always asked, because it decides what the business can do: the suggested settings, the kind, Next, Next
+    // past the usual answers, a plan, Next, Create.
+    const onboardingBudget = 7;
     final repo = await pumpWithoutWorkspace(tester);
     final taps = Taps();
 
     // Typing the name is input, not a decision the counter charges for.
     await tester.enterText(find.byType(TextFormField).first, 'Kraftwerk');
     await tester.pump();
-    await taps.on(tester, find.byKey(const ValueKey('onboarding-use-suggested')));
+    for (final key in [
+      'onboarding-use-suggested',
+      'business-kind-coworking',
+      'wizard-next',
+      'wizard-next',
+      'template-tiny',
+      'wizard-next',
+    ]) {
+      await tester.ensureVisible(find.byKey(ValueKey(key)));
+      await tester.pumpAndSettle();
+      await taps.on(tester, find.byKey(ValueKey(key)));
+    }
     final create = find.text('Create workspace');
     await tester.ensureVisible(create);
     await taps.on(tester, create);

@@ -10,12 +10,15 @@
 //
 //   * [AppTabBar] — tabs of a screen. Labels that fit the width share it
 //     evenly; when they do not (a phone, large text), the row scrolls
-//     sideways instead of squeezing or wrapping the words;
+//     sideways instead of squeezing the words. Two or three tabs take a
+//     second line first, between words and never inside one;
 //   * [SectionJumpBar] — the sections of one long form, each pill opening
 //     and scrolling to its section. On a phone it is ONE row: the pills
 //     that fit, and the rest behind a "more" button. Wider, every pill is
 //     shown and they flow onto a second row if they must. It never
 //     scrolls sideways, so a form keeps a single scrollable.
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../theme/app_radius.dart';
@@ -32,6 +35,10 @@ abstract final class AppTabStyle {
     horizontal: AppSpacing.lg,
   );
 
+  /// The sides of a pill whose longest word needs the room: less, so that the word stays whole.
+  static const EdgeInsets tightPadding = EdgeInsets.symmetric(
+    horizontal: AppSpacing.xs,
+  );
 
   static TextStyle label(BuildContext context) =>
       (Theme.of(context).textTheme.labelLarge ?? const TextStyle()).copyWith(
@@ -123,6 +130,21 @@ class AppTabBar extends StatelessWidget implements PreferredSizeWidget {
     child: AppTabBar(tabs: tabs, controller: controller, barKey: barKey),
   );
 
+  /// The room the widest label asks for, and the widest single word: a label breaks between its words, so a tab
+  /// narrower than a word would cut it in two.
+  ({double label, double word}) _widest(BuildContext context) {
+    var label = 0.0;
+    var word = 0.0;
+    for (final t in tabs) {
+      final badge = t.badge != 0 ? _badgeWidth : 0.0;
+      label = math.max(label, AppTabStyle.pillWidth(context, t.label) + badge);
+      for (final w in t.label.split(' ')) {
+        word = math.max(word, AppTabStyle.pillWidth(context, w) + badge);
+      }
+    }
+    return (label: label, word: word);
+  }
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -130,18 +152,18 @@ class AppTabBar extends StatelessWidget implements PreferredSizeWidget {
     return LayoutBuilder(
       builder: (context, box) {
         // Filled, every tab gets an equal share: the WIDEST label decides.
-        var widest = 0.0;
-        for (final t in tabs) {
-          final width =
-              AppTabStyle.pillWidth(context, t.label) +
-              (t.badge != 0 ? _badgeWidth : 0);
-          if (width > widest) widest = width;
-        }
-        // Two or three tabs always share the width (Material's fixed
-        // tabs): every choice stays in view, a long label takes two
-        // lines. From four, a row that does not fit scrolls sideways.
-        final fixed = tabs.length <= 3;
-        final fit = fixed || widest * tabs.length <= box.maxWidth - 2 * _inset;
+        final (:label, :word) = _widest(context);
+        final share = (box.maxWidth - 2 * _inset) / tabs.length;
+        final sides =
+            AppTabStyle.labelPadding.horizontal -
+            AppTabStyle.tightPadding.horizontal;
+        // Two or three tabs share the width (Material's fixed tabs): every
+        // choice stays in view, a long label takes two lines. A word that
+        // does not fit takes the room at its sides; where that is not
+        // enough either (large text), and from four tabs on, a row that
+        // does not fit scrolls sideways.
+        final fixed = tabs.length <= 3 && word - sides <= share;
+        final fit = fixed || label <= share;
         return Padding(
           padding: const EdgeInsets.fromLTRB(_inset, 0, _inset, _inset),
           child: TabBar(
@@ -163,7 +185,9 @@ class AppTabBar extends StatelessWidget implements PreferredSizeWidget {
             unselectedLabelColor: scheme.onSurfaceVariant,
             labelStyle: style,
             unselectedLabelStyle: style.copyWith(fontWeight: FontWeight.w500),
-            labelPadding: AppTabStyle.labelPadding,
+            labelPadding: fixed && word > share
+                ? AppTabStyle.tightPadding
+                : AppTabStyle.labelPadding,
             splashBorderRadius: AppRadius.xxlAll,
             tabs: [
               for (final t in tabs)

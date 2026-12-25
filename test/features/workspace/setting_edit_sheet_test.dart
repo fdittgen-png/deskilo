@@ -46,7 +46,7 @@ void main() {
                 definition: _days,
                 workspaceId: 'ws-1',
                 current: 14,
-                hint: 'Why it matters here',
+                about: const Text('Why it matters here'),
               ),
               child: const Text('Change'),
             ),

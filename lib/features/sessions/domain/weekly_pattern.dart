@@ -12,13 +12,22 @@ import 'timetable_course.dart';
 /// The entries of a timetable with those they name.
 @immutable
 class Timetable {
-  const Timetable({required this.entries, required this.services, required this.practitioners, required this.rooms});
+  const Timetable({
+    required this.entries,
+    required this.services,
+    required this.practitioners,
+    required this.rooms,
+    this.onlineServices = const {},
+  });
 
   /// Retired ones and classes of a single date included.
   final List<TimetableEntry> entries;
 
   /// The name of each service by its id.
   final Map<String, String> services;
+
+  /// The services given online: a class of one of them needs no room, any other without one still waits for it.
+  final Set<String> onlineServices;
   final List<SessionPractitioner> practitioners;
   final List<SessionRoom> rooms;
 

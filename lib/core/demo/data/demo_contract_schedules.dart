@@ -26,6 +26,7 @@ import '../../../features/money/domain/lease_commitment.dart';
 import '../../../features/money/domain/premises_lease.dart';
 import '../../../features/money/domain/room_rental.dart';
 import 'lease_commitment_repository.dart';
+import 'money/demo_contract_periods.dart' show demoDueOn, demoNextDue;
 
 /// One contract schedule, as `expense_schedules` holds it.
 typedef DemoContractSchedule = ({
@@ -46,11 +47,8 @@ typedef DemoUnbilled = ({int total, int overdue});
 /// [d] plus [every] [unit]s, as Postgres adds an interval to a date: a day
 /// the target month does not have becomes its last day.
 @visibleForTesting
-DateTime addScheduleInterval(DateTime d, String unit, int every) {
-  final month = d.month + (unit == 'year' ? 12 * every : every);
-  final last = DateTime(d.year, month + 1, 0).day;
-  return DateTime(d.year, month, d.day > last ? last : d.day);
-}
+DateTime addScheduleInterval(DateTime d, String unit, int every) =>
+    demoDueOn(d, unit, every, 1);
 
 DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 
@@ -81,7 +79,7 @@ DemoContractSchedule _schedule(
     every: every,
     nextDue: generated.isEmpty
         ? _day(first)
-        : addScheduleInterval(generated.last, unit, every),
+        : demoNextDue(_day(first), unit, every, generated.last),
     done: generated.length,
     endsOn: endsOn == null ? null : _day(endsOn),
     repeatCount: null,

@@ -54,7 +54,7 @@ import 'package:deskilo/core/demo/demo_payment_approval.dart';
 import 'package:deskilo/core/demo/demo_setting_seed.dart';
 import 'package:deskilo/core/demo/demo_workspace_context.dart';
 import 'package:deskilo/core/demo/demo_workspace_exports.dart';
-import 'package:deskilo/core/demo/routing/demo_space_till_ports.dart' show demoTillDeclarationSeed;
+import 'package:deskilo/core/demo/routing/demo_space_till_ports.dart' show demoTillSettingSeed;
 import 'package:deskilo/core/demo/seed/demo_vat_numbers_seed.dart' show demoVatIdOf;
 import 'package:deskilo/core/instance/settings_bundle_asset.dart';
 import 'package:deskilo/core/session/session_source.dart';
@@ -93,7 +93,6 @@ import '../../features/auth/providers/oauth_consent_providers.dart';
 import '../../features/mcp/providers/mcp_providers.dart';
 import '../../features/plan/providers/default_level_controller.dart';
 import '../../features/profile/providers/personal_preferences_providers.dart';
-import '../../features/profile/providers/profile_providers.dart';
 import '../../features/reservations/domain/booking_intent.dart';
 import '../../features/reservations/providers/default_period_controller.dart';
 import '../../features/reservations/providers/place_feedback_providers.dart';
@@ -176,12 +175,17 @@ import 'demo_space_routing.dart';
 import 'demo_till_layout_overrides.dart';
 import 'routing/demo_routing_features.dart'
     show
+        InMemoryPrivacyRecords,
+        captureReaderNameFromProfile,
         linkedMeRepositoryProvider,
         meCalendarFeedRepositoryProvider,
         meCalendarRepositoryProvider,
         meFunctionsRepositoryProvider,
         meMeetingRepositoryProvider,
         meRepositoryProvider,
+        memberProfileRepositoryProvider,
+        privacyRecordRepositoryProvider,
+        profileRepositoryProvider,
         workspaceAccessRepositoryProvider,
         workspaceExportRepositoryProvider;
 import 'seed/demo_house_seed.dart' show demoHouseCountry, demoHouseCurrency;
@@ -315,7 +319,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
       viesRepositoryProvider.overrideWithValue(DemoViesRepository(vatIdOf: (memberId) => demoVatIdOf(fixture.profiles, memberId), now: () => fixture.seededAt)), // #2354 #3963
       salesTaxRepositoryProvider.overrideWithValue(_demoSalesTax(fixture)), // #2362 #4009
       ...demoCityCommerceOverrides(fixture), // #2358, #2567, #2573
-      taxReferenceRepositoryProvider.overrideWithValue(FakeTaxReferenceRepository()), settingsRepositoryProvider.overrideWith((ref) => FakeSettingsRepository.fromLoader(ref.watch(settingsBundleLoaderProvider), seed: [...demoSettingSeed, ...demoTillDeclarationSeed])), // #2477 #2484 in memory; #5230 the till's declaration
+      taxReferenceRepositoryProvider.overrideWithValue(FakeTaxReferenceRepository()), settingsRepositoryProvider.overrideWith((ref) => FakeSettingsRepository.fromLoader(ref.watch(settingsBundleLoaderProvider), seed: [...demoSettingSeed, ...demoTillSettingSeed])), // #2477 #2484 in memory; #5230 the till's declaration
       profileRepositoryProvider.overrideWithValue(fixture.profiles), memberProfileRepositoryProvider.overrideWithValue(fixture.profiles), privacyRecordRepositoryProvider.overrideWith((ref) => InMemoryPrivacyRecords.starter()), // #2564 #4534
       connectedInstallationsProvider.overrideWith((ref)=>FakeConnectedInstallations()), connectedSourcesProvider.overrideWith((ref) async=>[]), ...demoNoBackendOverrides(), // #3235
       _demoPersonalContext, demoWorkspaceContext(_kDemoInstallationId), savedPlacesStoreProvider.overrideWithValue(fixture.prefs.savedPlaces), discoveryViewStoreProvider.overrideWithValue(fixture.prefs.discoveryView), directoryLocationMemoryProvider.overrideWithValue(fixture.prefs.directoryLocations), // #3684 #2555 — the persona at the fictional installation; saved pages in the session

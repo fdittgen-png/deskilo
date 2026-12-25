@@ -8,7 +8,6 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../../../app/theme.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
-import '../../../../core/help/help_hint.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -16,10 +15,10 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/sections_beside.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../directory/presentation/admin_visibility_tile.dart';
 import '../../application/apply_brand_seed.dart';
 import '../../application/setup_journey_save.dart' show importSettingsWhole;
 import '../../domain/payment_instructions.dart';
@@ -32,12 +31,10 @@ import '../../domain/workspace_xml.dart';
 import '../../providers/workspace_providers.dart';
 import '../country_change_confirm.dart';
 import '../excel_export.dart';
-import '../widgets/business_kind_sheet.dart';
-import '../widgets/business_link_tiles.dart';
-import '../widgets/local_setup_views.dart';
-import '../widgets/organisation_sheet.dart';
+import '../widgets/workspace_business_rows.dart';
 import '../widgets/workspace_form_group.dart';
 import '../widgets/workspace_reports.dart';
+import '../widgets/workspace_reset_tile.dart';
 import 'workspace_settings_backup.dart';
 import 'workspace_settings_form.dart';
 import 'workspace_settings_host.dart';
@@ -102,39 +99,55 @@ class _WorkspaceSettingsScreenState
     // workspace row the screen already holds. Seeded once, like the rest —
     // and #1563: until it lands there is nothing to save, so Save omits it.
     _form.seedDefaultsOnce(ref.watch(newMemberDefaultsProvider).value);
-    // #3072 — one form, one Save: leaving it with edits asks first.
-    return UnsavedChangesGuard(
-      isDirty: () => _form.isDirty,
-      refreshOn: _form.changes,
-      child: Scaffold(
-      appBar: pageBar(context,
-        title: l10n.workspaceSettingsTitle,
+    return WorkspaceFormSections(
+      groups: workspace == null ? const [] : _groups(workspace, helpTopic),
+      // #3072 — one form, one Save: leaving it with edits asks first; a step
+      // from a section back to the list drops nothing and does not ask.
+      builder: (context, view, shown) => UnsavedChangesGuard(
+        isDirty: () => _form.isDirty,
+        refreshOn: _form.changes,
+        stepBack: view.alone == null ? null : view.toList,
+        child: Scaffold(
+          appBar: pageBar(
+            context,
+            title: view.alone?.title ?? l10n.workspaceSettingsTitle,
+            leading: view.alone == null
+                ? null
+                : BackButton(key: const ValueKey('workspace-section-back'), onPressed: view.toList),
+          ),
+          body: workspace == null ? const LoadingView() : Form(key: _formKey, child: view.body),
+          bottomNavigationBar: workspace == null
+              ? null
+              : WorkspaceSettingsSaveBar(
+                  busy: _busy,
+                  underFields: shown?.hasFields ?? false,
+                  unsaved: () => _form.isDirty,
+                  changes: _form.changes,
+                  onSave: () => _save(workspace.id),
+                ),
+        ),
       ),
-      body: workspace == null
-          ? const LoadingView()
-          : Form(
-              key: _formKey,
-              child: WorkspaceFormSections(children: [
-                  // #2313 — tips sit at the top of every screen.
-                  const HelpHint(HelpHintId.workspaceSettings),
-                  const AdminVisibilityTile(),
-                  const BusinessKindTile(), // #3549
-                  BusinessLinkTiles(helpTopic: helpTopic), // #4168
-                  if((ref.watch(myMemberProvider).value?.actsAsOwner??false)&&ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.organisation)&&ref.watch(currentWorkspaceProvider).value!=null)ListTile(key: const ValueKey('workspace-settings-organisation'), title:Text(l10n.organisationTitle),leading:const Icon(Icons.account_tree_outlined),onTap:()=>OrganisationSheet.openAndEnter(context, ref, ref.read(currentWorkspaceProvider).value!)), // #4006, #4005
-                  if(ref.watch(myMemberProvider).value?.actsAsOwner??false)ListTile(key: const ValueKey('workspace-settings-portal-publication'), title:Text(l10n.portalPublication),leading:const Icon(Icons.public),onTap:()=>context.push(Routes.settingsPublicPage)),
-                  ...setupReadinessCards(workspace.id), // #1636 #1656
-                  ...WorkspaceParameterTiles(this, _form, _update,
-                      helpTopic: helpTopic,
-                      onCountryPicked: (code) => _countryPick = _confirmCountryPick(code),
-                      onTemplateLang: _switchTemplateLang).tiles(workspace),
-                  WorkspaceFormGroup(id: 'tools', title: labels.uxWorkspaceTools, icon: Icons.import_export,
-                    children: _toolsTiles(context, l10n: l10n, workspace: workspace, helpTopic: helpTopic)),
-                  WorkspaceFormGroup(id: 'danger', title: labels.workspaceDangerZone, icon: Icons.warning_amber, destructive: true,
-                    children: _dangerZoneTiles(context, l10n: l10n, workspace: workspace)),
-              ]),
-            ),
-      bottomNavigationBar: workspace == null ? null : WorkspaceSettingsSaveBar(busy: _busy, onSave: () => _save(workspace.id)),
-    ));
+    );
+  }
+
+  /// The sections of the page in their order, "Business" first.
+  List<WorkspaceFormGroup> _groups(Workspace workspace, String helpTopic) {
+    final l10n = context.l10n;
+    return [
+      WorkspaceFormGroup(id: 'business', title: l10n.uxWorkspaceBusiness, icon: Icons.storefront_outlined, children: [
+        WorkspaceBusinessRows(workspace: workspace, helpTopic: helpTopic),
+      ]),
+      ...WorkspaceParameterTiles(this, _form, _update,
+          helpTopic: helpTopic,
+          onCountryPicked: (code) => _countryPick = _confirmCountryPick(code),
+          onTemplateLang: _switchTemplateLang).groups(),
+      WorkspaceFormGroup(id: 'tools', title: l10n.uxWorkspaceTools, icon: Icons.import_export,
+        children: _toolsTiles(context, l10n: l10n, workspace: workspace, helpTopic: helpTopic)),
+      WorkspaceFormGroup(id: 'danger', title: l10n.workspaceDangerZone, icon: Icons.warning_amber, destructive: true,
+        children: [
+          WorkspaceResetTile(key: const ValueKey('workspace-reset-row'), enabled: !_busy, onTap: () => _restore.resetWorkspace(workspace)),
+        ]),
+    ];
   }
 
   /// Lets the section libraries rebuild (setState is protected).
@@ -307,30 +320,6 @@ class _WorkspaceSettingsScreenState
 
       ];
 
-  List<Widget> _dangerZoneTiles(BuildContext context, {
-    required AppLocalizations l10n, required Workspace workspace,
-  }) => [
-                  ListTile(
-                    key: const Key('workspaceSettingsReset'),
-                    contentPadding: EdgeInsets.zero,
-                    leading: Icon(
-                      Icons.delete_forever_outlined,
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                    title: Text(
-                      l10n.workspaceResetTitle,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
-                      ),
-                    ),
-                    subtitle: Text(
-                      l10n.workspaceResetSubtitle,
-                    ),
-                    enabled: !_busy,
-                    onTap: () => _restore.resetWorkspace(workspace),
-                  ),
-      ];
-
   /// #494 — the engine-based workspace report, saved to the device.
   Future<void> _exportWorkspaceReport() => _reports.exportWorkspaceReport();
 
@@ -370,6 +359,8 @@ class _WorkspaceSettingsScreenState
     if (!mounted) return false;
     if (_form.holdsAcceptedCountry) return true;
     _form.countryError.value = context.l10n.masterDataUnlisted;
+    final fields = _formKey.currentContext;
+    if (fields != null && fields.mounted) ShowSectionNotification(WorkspaceParameterTiles.countryGroup).dispatch(fields);
     return false;
   }
 

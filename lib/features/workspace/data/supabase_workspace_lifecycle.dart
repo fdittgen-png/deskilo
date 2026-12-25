@@ -14,6 +14,7 @@ import '../domain/workspace_feature.dart';
 import '../domain/workspace_lifecycle_repository.dart';
 import '../domain/workspace_overview.dart';
 import '../domain/workspace_settings_save.dart';
+import 'supabase_business_start.dart';
 import 'supabase_workspace_rows.dart';
 
 mixin SupabaseWorkspaceLifecycle on SupabaseWorkspaceRows
@@ -52,16 +53,38 @@ mixin SupabaseWorkspaceLifecycle on SupabaseWorkspaceRows
   }
 
   @override
-  Future<String> createWorkspace({
-    required String name,
-    required String countryCode,
-    required String currencyCode,
-    required String timezone,
-    WorkspaceEnvironment environment = WorkspaceEnvironment.development,
-    bool withTwin = true,
-    String? requestId,
-    String? templateId,
-  }) async {
+  Future<String> createWorkspace(NewWorkspace creation) async {
+    final NewWorkspace(:name, :countryCode, :currencyCode, :timezone, :environment) = creation;
+    final NewWorkspace(:withTwin, :requestId, :templateId, :start) = creation;
+    if (start != null) {
+      return _createWithStart(
+        start,
+        requestId: requestId ?? (throw ArgumentError.notNull('requestId')),
+        withoutStart: () => createWorkspace(
+          NewWorkspace(
+            name: name,
+            countryCode: countryCode,
+            currencyCode: currencyCode,
+            timezone: timezone,
+            environment: environment,
+            withTwin: withTwin,
+            requestId: requestId,
+            templateId: templateId,
+          ),
+        ),
+        creation: {
+          'p_client_request_id': requestId,
+          'p_template_id': templateId,
+          'p_name': name,
+          'p_country_code': countryCode,
+          'p_currency_code': currencyCode,
+          'p_timezone': timezone,
+          'p_environment': environment.wire,
+          'p_with_twin': withTwin,
+          'p_flags': defaultFeatureFlagsForNewWorkspace(withTwin: withTwin),
+        },
+      );
+    }
     // #1303 — with a request id, creation and the first template are one
     // replayable act (0228).
     final once = requestId != null;
@@ -88,6 +111,27 @@ mixin SupabaseWorkspaceLifecycle on SupabaseWorkspaceRows
       },
     );
     return result as String;
+  }
+
+  /// Creates the business of [creation] with everything in [start], in one request; on a server that does not know that
+  /// request the creation [withoutStart], and then what of [start] that server can write.
+  Future<String> _createWithStart(
+    BusinessStart start, {
+    required String requestId,
+    required Map<String, Object?> creation,
+    required Future<String> Function() withoutStart,
+  }) async {
+    final starts = SupabaseBusinessStart(client);
+    final whole = await starts.create(creation, start);
+    if (whole != null) return whole;
+    final id = await withoutStart();
+    await starts.finish(
+      id,
+      start,
+      requestId: requestId,
+      confirmRegime: (wire) => updateWorkspaceRow(id, {'vat_regime': wire, 'vat_regime_confirmed_at': 'now'}),
+    );
+    return id;
   }
 
   @override

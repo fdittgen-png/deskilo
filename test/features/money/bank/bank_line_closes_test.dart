@@ -126,9 +126,9 @@ void main() {
       })!;
       expect(open.payoutCandidates.single.arrivalDate, isNull);
       expect(open.setAside, isNull);
-      // The reconciliation report: the arrival names a payout the provider's report recorded; set aside recorded nothing.
-      expect(BankReconciliationReport.isMatched(l), isTrue);
-      expect(BankReconciliationReport.isMatched(aside), isFalse);
+      // The report lists the arrival of a payout as matched, and what was set aside by itself.
+      expect(BankReportSection.of(l), BankReportSection.matched);
+      expect(BankReportSection.of(aside), BankReportSection.setAside);
     });
   });
 

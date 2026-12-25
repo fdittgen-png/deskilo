@@ -21,6 +21,7 @@ import '../../providers/business_kind_providers.dart';
 import '../../providers/settings_providers.dart';
 import '../../providers/workspace_providers.dart';
 import 'business_kind_fields.dart';
+import 'business_kind_group.dart';
 
 /// The kind of business, one tap from changing it: shown to whoever may
 /// change the workspace's configuration, in settings and on the setup
@@ -39,6 +40,7 @@ class BusinessKindTile extends ConsumerWidget {
     final profile = ref.watch(businessProfileProvider).value;
     return ListTile(
       key: const ValueKey('business-kind-tile'),
+      contentPadding: EdgeInsets.zero,
       leading: const Icon(Icons.storefront_outlined),
       title: Text(l10n.settingLabelBusinessKind),
       subtitle: profile == null

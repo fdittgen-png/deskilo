@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/l10n/language_words.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/save_designs.dart' show DesignChange;
@@ -15,7 +16,6 @@ import '../../domain/invoice_pdf_template.dart';
 import '../../domain/report_kind.dart';
 import '../../domain/report_template_assembly.dart';
 import '../../providers/money_workspace_seam.dart' show WorkspaceFeature, currentWorkspaceProvider, enabledFeaturesSyncProvider;
-import '../invoice_documents.dart' show l10nForLanguage;
 import '../printed_design.dart';
 import '../report_defaults.dart' show defaultBandsForDoc;
 import '../report_edit_history.dart';
@@ -71,7 +71,7 @@ mixin ReportDraftActions on ConsumerState<ReportTemplateEditor> {
   bool _opened = false;
 
   /// The words of the language [lang]; the default language has the reader's.
-  AppLocalizations _wordsOf(String lang) => lang.isEmpty ? context.l10n : l10nForLanguage(lang);
+  AppLocalizations _wordsOf(String lang) => lang.isEmpty ? context.l10n : wordsInMemory(lang);
 
   /// The words of the language that is edited.
   AppLocalizations get editorWords => _wordsOf(editorLang);
@@ -148,7 +148,7 @@ mixin ReportDraftActions on ConsumerState<ReportTemplateEditor> {
   /// be asked when the page is gone.
   StandardBandsOf get _standardOf {
     final reader = context.l10n;
-    return (lang, doc) => defaultBandsForDoc(doc, lang.isEmpty ? reader : l10nForLanguage(lang));
+    return (lang, doc) => defaultBandsForDoc(doc, lang.isEmpty ? reader : wordsInMemory(lang));
   }
 
   /// Whether a layout prints a document of the business, as its features are now. It can still be asked when the page is
@@ -162,7 +162,7 @@ mixin ReportDraftActions on ConsumerState<ReportTemplateEditor> {
             language: lang,
             features: features,
             countryCode: countryCode,
-            l10n: lang.isEmpty ? reader : l10nForLanguage(lang)) is LayoutDesign;
+            l10n: lang.isEmpty ? reader : wordsInMemory(lang)) is LayoutDesign;
   }
 
   /// The layout the open document is printed with in the language that is edited, or null when its bands print. The

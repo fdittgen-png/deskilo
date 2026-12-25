@@ -11,17 +11,19 @@ import 'package:deskilo/features/workspace/domain/setup_levels.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// The plan of asking for the door tablet over the stored [stored], with [chosen] levels over [stored]'s own.
+/// The plan of asking for the door tablet over the stored [stored], with [chosen] levels over [stored]'s own and the
+/// [other] additions switched beside it.
 SetupLevelChange _askDoor(
   Set<WorkspaceFeature> stored, {
   Map<SetupProcess, String> chosen = const {},
+  Map<String, bool> other = const {},
 }) {
   final current = currentSetupLevels(stored);
   return planSetupLevels(
     stored: stored,
     current: current,
     chosen: {...current, ...chosen},
-    additions: const {'door_tablet': true},
+    additions: {'door_tablet': true, ...other},
   );
 }
 
@@ -49,8 +51,14 @@ void main() {
     expect(change.switchOn, isNot(contains(WorkspaceFeature.kioskMode)));
   });
 
-  test('a level change that switches sessions off brings the need back, off winning as on the server', () {
-    final change = _askDoor(sessions, chosen: const {SetupProcess.money: 'statements'});
+  test('classes asked for with it stand in, as classes already on do', () {
+    final change = _askDoor(const {}, chosen: const {SetupProcess.money: 'statements'}, other: const {'sessions': true});
+    expect(change.conflicts, isEmpty);
+    expect(change.switchOn, containsAll([WorkspaceFeature.kioskMode, WorkspaceFeature.sessions]));
+  });
+
+  test('classes switched off in the same change bring the need back, off winning as on the server', () {
+    final change = _askDoor(sessions, other: const {'sessions': false});
     expect(change.switchOff, contains(WorkspaceFeature.sessions));
     expect(change.conflicts['door_tablet'], contains(WorkspaceFeature.placeBooking));
   });

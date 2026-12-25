@@ -185,7 +185,7 @@ Chaque ligne de **Interrupteurs** porte un badge de maturité, qui dit jusqu’o
 
 **Public:** Propriétaire · Copropriétaire
 
-Pour choisir ce que fait l’espace, répondez aux questions regroupées autour des réservations, de l’argent et du fonctionnement quotidien. Les commandes de vérification et d’application restent visibles pendant le défilement. Vérifiez le nombre de réglages qui changeraient et leurs effets concrets avant d’appliquer ; répondre ne modifie pas l’espace. Les niveaux détaillés et les démarrages rapides se trouvent dans la section avancée. Un niveau choisi volontairement est conservé lorsque vous répondez à d’autres questions ; l’action des niveaux conseillés rétablit les recommandations. « Je ne sais pas encore » conserve la réponse précédente et empêche l’application tant que vous ne l’avez pas précisée ; ce choix est enregistré avec vos réponses. Une réponse que vous n’avez pas donnée vous-même indique son origine sous sa question (supposée d’après ce que fait déjà l’entreprise, donnée avant que les réponses gardent leur origine, proposée par votre type d’entreprise, ou lue dans la fiche de l’entreprise) jusqu’à ce que vous la confirmiez ou la modifiiez. Une fois le régime de TVA enregistré sur la page de l’identité légale, c’est lui qui dit si l’entreprise est assujettie. Les réponses qu’apporte un fichier (celui d’un espace importé, par exemple) arrivent à confirmer, jamais comme les vôtres.
+Pour choisir ce que fait votre entreprise, répondez aux questions regroupées autour des réservations, de l’argent et du fonctionnement quotidien. Seul vous est demandé ce qui convient à votre type d’entreprise ou ce qu’elle fait déjà ; une entreprise qui n’a pas dit son type voit toutes les questions. Quand un oui ne peut pas encore s’appliquer, la ligne sous la question dit ce qu’il faut d’abord. Les commandes de vérification et d’application restent visibles pendant le défilement. Vérifiez le nombre de réglages qui changeraient et leurs effets concrets avant d’appliquer ; répondre ne modifie rien. Les niveaux détaillés et les démarrages rapides se trouvent dans la section avancée. Un niveau choisi volontairement est conservé lorsque vous répondez à d’autres questions ; l’action des niveaux conseillés rétablit les recommandations. « Je ne sais pas encore » conserve la réponse précédente et empêche l’application tant que vous ne l’avez pas précisée ; ce choix est enregistré avec vos réponses. Une réponse que vous n’avez pas donnée vous-même indique son origine sous sa question (supposée d’après ce que fait déjà l’entreprise, donnée avant que les réponses gardent leur origine, proposée par votre type d’entreprise, ou lue dans la fiche de l’entreprise) jusqu’à ce que vous la confirmiez ou la modifiiez. Une fois le régime de TVA enregistré sur la page de l’identité légale, c’est lui qui dit si l’entreprise est assujettie. Les réponses qu’apporte un fichier (celui d’un espace importé, par exemple) arrivent à confirmer, jamais comme les vôtres.
 
 Vous ne voulez pas décider cent choses. Voici trois points de départ réalistes ; chacun liste exactement ce qui est activé. Choisissez le plus proche, puis ajustez.
 
@@ -196,12 +196,48 @@ Le premier n’a besoin d’aucun modèle. Le deuxième est le modèle prêt à 
 
 **Public:** Propriétaire · Copropriétaire
 
-Un niveau est une étape dans un processus ; un ajout est une capacité que vous activez ou désactivez seule, dès que son processus a atteint le niveau requis. Il y en a six : **Une tablette à l'entrée** (réservations, dès le niveau simple, ou avec **Cours et rendez-vous** activé, avec ou sans places), **Relances de paiement**, **Carnets**, **Pass invités** et **Mise en page des documents** (argent, dès les factures), et **Stock** (achats, dès les dépenses). Ils se trouvent dans la section avancée, chacun sous son processus, avec son interrupteur et une phrase sur ce qu'il fait.
+Un niveau est une étape dans un processus ; un ajout est une capacité que vous activez ou désactivez seule, dès que son processus a atteint le niveau requis. Il y en a dix-sept, dans la section avancée, chacun sous son processus, avec son interrupteur et une phrase sur ce qu'il fait.
 
+*Personnes et places*
+
+- **Une tablette à l'entrée** : les membres s'identifient avec un badge, un code QR ou leur photo.
+- **Carnets** : vous vendez des visites d'avance, et chaque visite en utilise une.
+- **Pass invités** : les membres font venir des invités avec un pass.
+- **Dossiers clients** : des notes sur un client et les consentements qu'il a donnés, lus seulement par les personnes autorisées.
+- **Personnel** : qui est salarié depuis quand et à quelles conditions, et qui est absent.
+
+*Cours*
+
+- **Cours et rendez-vous** : les clients réservent un cours ou un créneau libre, et paient avec un pass si vous en vendez.
+- **Salles et honoraires des professeurs** : les professeurs réservent une salle, et ce que gagne un professeur indépendant devient un relevé par mois.
+
+*Ventes*
+
+- **Devis** : une offre devient une facture une fois acceptée par le client.
+- **Commandes clients** : ce qu'un client a commandé est livré et facturé en une ou plusieurs fois.
+- **Projets** : une prestation commandée est suivie du début à la fin, avec des tâches et des jalons.
+- **Vente en caisse** : vous vendez au comptoir, avec tickets, espèces et clôture de la journée.
+- **Abonnements sur facture** : l'abonnement est facturé d'avance, et l'usage au-delà en fin de mois.
+- **Relances de paiement** : les factures impayées sont relancées par e-mail, selon un calendrier.
+
+*Achats et stock*
+
+- **Stock** : des marchandises avec leurs lots, comptages, étiquettes et livraisons.
+
+*L'entreprise elle-même*
+
+- **Plusieurs adresses** : chaque adresse a ses propres coordonnées, et un document nomme celle qu'il concerne.
+- **Bail et équipements** : le bail de vos locaux avec ses paiements, et un registre de ce que vous possédez.
+- **Mise en page des documents** : vos propres mises en page et textes pour les factures et les courriers.
+
+**Bon à savoir**
+
+- **Ce qu'il faut à chacun.** Les ajouts sous *Ventes*, **Carnets**, **Pass invités** et **Mise en page des documents** demandent l'argent au niveau des factures ; les deux sous *Cours* le demandent au niveau des relevés. **Stock** demande les achats au niveau des dépenses, **Bail et équipements** le niveau **Achats complets**. **Une tablette à l'entrée** demande les réservations au niveau simple, ou **Cours et rendez-vous** activé. **Dossiers clients**, **Personnel** et **Plusieurs adresses** ne demandent rien d'abord.
+- **Ce qu'apporte un démarrage rapide.** **Essentiel** n'apporte aucun ajout. **Standard** apporte **Relances de paiement**, **Carnets**, **Pass invités**, **Mise en page des documents** et **Abonnements sur facture**. **Complet** apporte ceux-ci, et aussi **Une tablette à l'entrée**, **Stock**, **Plusieurs adresses**, **Dossiers clients** et **Personnel**. Une entreprise qui ne réserve pas de places ne reçoit d'un démarrage rapide ni places, ni tablette, ni carnets, ni pass invités.
+- **Il reste activé.** Un ajout activé le reste quand vous changez un niveau ou choisissez un démarrage rapide qui ne le nomme pas.
 - **Personnalisé.** Quand seules certaines fonctions d'un ajout sont activées, il l'indique et reste ainsi tant que vous ne le changez pas : répondre aux questions ou changer un niveau n'y touche jamais.
-- **Proposé.** Émettre des factures propose les quatre ajouts d'argent ; chacun reste désactivé tant que vous ne l'activez pas.
-- **Il faut d'abord.** Un ajout dont la fonction parente reste désactivée n'est pas appliqué ; il nomme ce qu'il faut d'abord.
-- **Choix antérieurs.** Un espace, un fichier ou un modèle créé avant les ajouts garde tout ce qu'il avait : ses niveaux sont lus comme ils l'étaient alors, ajouts compris, et un démarrage rapide active ces ajouts avec ses niveaux.
+- **Proposé.** Émettre des factures propose **Relances de paiement**, **Carnets**, **Pass invités** et **Mise en page des documents**, ainsi que **Abonnements sur facture** si des membres vous doivent de l'argent ; chacun reste désactivé tant que vous ne l'activez pas.
+- **Il faut d'abord.** Un ajout dont le niveau ou la fonction parente manque n'est pas appliqué ; une ligne nomme ce qu'il faut choisir d'abord : le domaine et son niveau, comme « Il faut d'abord : Réservations, Places partagées », ou trois fonctions au plus et combien d'autres il y a. **Salles et honoraires des professeurs** demande **Cours et rendez-vous**.
 - **L'assistant.** Un assistant connecté peut aussi activer ou désactiver un ajout, par son nom ; comme pour les niveaux, vous confirmez d'abord le changement dans l'application.
 - **Fichiers.** Un fichier d'espace importé indique l'état de chaque ajout ; un ajout inconnu de cette application est conservé tel quel.
 
@@ -210,7 +246,7 @@ Un niveau est une étape dans un processus ; un ajout est une capacité que vous
 
 **Public:** Propriétaire
 
-Vous gérez une poignée de bureaux ou de salles que l’on réserve, et rien d’autre pour l’instant. Créez l’espace avec **Espace vide** ou avec le modèle « A tiny space » sous **Partir de** : deux niveaux, quatre tables et huit places, de quoi réserver, scanner et parcourir.
+Vous gérez une poignée de bureaux ou de salles que l’on réserve, et rien d’autre pour l’instant. Créez l’espace et, sous **Votre plan**, gardez **Plan vide** ou choisissez « Un petit espace » : deux niveaux, quatre tables et huit places, de quoi réserver, scanner et parcourir.
 
 Le modèle n’active aucune fonctionnalité : l’espace a donc exactement les 45 fonctionnalités de niveau Essentiel d’[Essentiel et Plateforme](help:setup.features.tiers). Rien n’est activé au-delà. Pour ce profil, laissez le reste de côté :
 
@@ -358,7 +394,7 @@ Vous êtes sur le point de modifier une fonctionnalité et vous voulez voir l’
 
 Une fonctionnalité est retenue quand vous l’avez choisie mais que quelque chose dont elle a besoin est désactivé. Son propre interrupteur reste activé, c’est pourquoi on la manque facilement : l’écran dit que la fonctionnalité est activée, et l’application ne la propose pas. La carte indique combien de fonctionnalités sont retenues (« … sont activées mais attendent un prérequis désactivé ») et quel prérequis elles attendent, et vous corrigez cela dans [Fonctionnalités](app:/features) même. [Ce qui vous attend](help:user.collaborate.attention) montre la même chose, en une ligne par prérequis désactivé.
 
-D’autres choses qu’une fonctionnalité peut attendre ne figurent pas sur cet écran. Une fonctionnalité peut être activée et pleinement autorisée alors que ses informations manquent : votre identité légale, un site, un prestataire de paiement. Elles apparaissent dans **Mise en place de cet espace**, en haut des réglages de l’espace : l’identité légale, quand **Factures** est activé, sous **L'identité légale et l'adresse de l'espace**, le reste sous **Informations requises par vos fonctionnalités (identité, banque, plateformes)**.
+D’autres choses qu’une fonctionnalité peut attendre ne figurent pas sur cet écran. Une fonctionnalité peut être activée et pleinement autorisée alors que ses informations manquent : votre identité légale, un site, un prestataire de paiement. Elles apparaissent dans **Mise en place de cet espace**, dans les réglages de l’espace, sous **Activité** : l’identité légale, quand **Factures** est activé, sous **L'identité légale et l'adresse de l'espace**, le reste sous **Informations requises par vos fonctionnalités (identité, banque, plateformes)**.
 
 **Bon à savoir**
 

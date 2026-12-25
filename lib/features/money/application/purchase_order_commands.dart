@@ -6,10 +6,27 @@
 // again after each.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/codes/pg_code.dart';
+import '../../../core/data/server_error.dart';
 import '../domain/purchase_order.dart';
 import '../domain/purchase_order_receipt.dart';
 import '../providers/purchase_order_providers.dart';
 
+/// What keeps a saved draft from being marked as sent and is settled on the page of the order: an e-mail of it whose
+/// outcome nobody said yet, or a change made meanwhile.
+enum NotSentReason {
+  mailUndecided,
+  changedMeanwhile;
+
+  /// The reason the server's [refusal] states, or null when it is another one.
+  static NotSentReason? of(Object refusal) => switch (serverErrorCode(refusal)) {
+    PgCode.objectNotInPrerequisiteState => mailUndecided,
+    PgCode.serializationFailure => changedMeanwhile,
+    _ => null,
+  };
+}
+
+/// What a buyer may ask of the purchase orders.
 class PurchaseOrderCommands {
   PurchaseOrderCommands(this._ref);
 

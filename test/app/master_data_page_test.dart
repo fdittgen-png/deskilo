@@ -177,6 +177,16 @@ void main() {
       expect(_card(MasterDataKind.vatRates), findsNothing);
     });
 
+    testWidgets('at $w the suppliers have a card while one of their two functions is on', (tester) async {
+      const both = [WorkspaceFeature.supplyExpenses, WorkspaceFeature.purchases];
+      for (final (off, shown) in [([both.first], true), ([both.last], true), (both, false)]) {
+        await _open(tester, size, features: WorkspaceFeature.values.toSet()..removeAll(off));
+        if (shown) await _reveal(tester, _card(MasterDataKind.suppliers));
+        expect(_card(MasterDataKind.suppliers), shown ? findsOneWidget : findsNothing, reason: '$off');
+        await tester.pumpWidget(const SizedBox.shrink());
+      }
+    });
+
     testWidgets(
       'at $w the units are listed and open with the units feature off',
       (tester) async {

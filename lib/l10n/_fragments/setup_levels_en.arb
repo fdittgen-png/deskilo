@@ -1,13 +1,13 @@
 {
-  "setupQuestionAssociation": "The space is run by an association, a cooperative or a club",
+  "setupQuestionAssociation": "An association, a cooperative or a club runs the business",
   "@setupQuestionAssociation": {
     "description": "#3485 setupQuestion: the label for case 'association'."
   },
-  "setupQuestionApproveBookings": "Bookings wait for an approval; members do not book directly",
+  "setupQuestionApproveBookings": "Bookings wait until somebody approves them",
   "@setupQuestionApproveBookings": {
     "description": "#3485 setupQuestion: the label for case 'approve_bookings'."
   },
-  "setupQuestionMembersOweMoney": "Members owe the space money (rent, passes, extras)",
+  "setupQuestionMembersOweMoney": "Members owe you money (rent, passes, extras)",
   "@setupQuestionMembersOweMoney": {
     "description": "#3485 setupQuestion: the label for case 'members_owe_money'."
   },
@@ -15,11 +15,11 @@
   "@setupQuestionIssueInvoices": {
     "description": "#3485 setupQuestion: the label for case 'issue_invoices'."
   },
-  "setupQuestionPayOnline": "Members pay online",
+  "setupQuestionPayOnline": "People pay you online",
   "@setupQuestionPayOnline": {
     "description": "#3485 setupQuestion: the label for case 'pay_online'."
   },
-  "setupQuestionVatRegistered": "The space is registered for VAT",
+  "setupQuestionVatRegistered": "You charge VAT",
   "@setupQuestionVatRegistered": {
     "description": "#3485 setupQuestion: the label for case 'vat_registered'."
   },
@@ -27,11 +27,11 @@
   "@setupQuestionKeepBooks": {
     "description": "#3485 setupQuestion: the label for case 'keep_books'."
   },
-  "setupQuestionTracksPurchases": "You track what the space buys",
+  "setupQuestionTracksPurchases": "You track what you buy",
   "@setupQuestionTracksPurchases": {
     "description": "#3485 setupQuestion: the label for case 'tracks_purchases'."
   },
-  "setupQuestionSeveralRoomsOrSites": "Several rooms, a meeting room or several sites",
+  "setupQuestionSeveralRoomsOrSites": "Several rooms or a meeting room",
   "@setupQuestionSeveralRoomsOrSites": {
     "description": "#3485 setupQuestion: the label for case 'several_rooms_or_sites'."
   },
@@ -39,13 +39,65 @@
   "@setupQuestionDoorTablet": {
     "description": "#3485 setupQuestion: the label for case 'door_tablet'."
   },
-  "setupQuestionPublicPage": "A public page shows the space",
+  "setupQuestionPublicPage": "A public page shows your business",
   "@setupQuestionPublicPage": {
     "description": "#3485 setupQuestion: the label for case 'public_page'."
   },
   "setupQuestionOrganised": "Committees, own roles or approvals by several people",
   "@setupQuestionOrganised": {
     "description": "#3485 setupQuestion: the label for case 'organised'."
+  },
+  "setupQuestionBooksPlaces": "People book a place with you",
+  "@setupQuestionBooksPlaces": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'books_places'."
+  },
+  "setupQuestionGivesSessions": "You give classes or appointments",
+  "@setupQuestionGivesSessions": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'gives_sessions'."
+  },
+  "setupQuestionSellsAtCounter": "You sell at the counter",
+  "@setupQuestionSellsAtCounter": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'sells_at_counter'."
+  },
+  "setupQuestionMakesQuotes": "You make quotes",
+  "@setupQuestionMakesQuotes": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'makes_quotes'."
+  },
+  "setupQuestionTakesOrders": "You take orders",
+  "@setupQuestionTakesOrders": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'takes_orders'."
+  },
+  "setupQuestionRunsProjects": "You run projects for customers",
+  "@setupQuestionRunsProjects": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'runs_projects'."
+  },
+  "setupQuestionKeepsStock": "You keep goods in stock",
+  "@setupQuestionKeepsStock": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'keeps_stock'."
+  },
+  "setupQuestionSeveralSites": "You work at several addresses",
+  "@setupQuestionSeveralSites": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'several_sites'."
+  },
+  "setupQuestionKeepsClientRecords": "You keep a record for each client",
+  "@setupQuestionKeepsClientRecords": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'keeps_client_records'."
+  },
+  "setupQuestionEmploysPeople": "You employ people",
+  "@setupQuestionEmploysPeople": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'employs_people'."
+  },
+  "setupReasonSellsToCustomers": "Because you sell to customers",
+  "@setupReasonSellsToCustomers": {
+    "description": "Why the setup suggests a level, as a whole sentence: 'sells_to_customers'."
+  },
+  "setupReasonKeepsStock": "Because you keep goods in stock",
+  "@setupReasonKeepsStock": {
+    "description": "Why the setup suggests a level, as a whole sentence: 'keeps_stock'."
+  },
+  "setupReasonGivesSessions": "Because you give classes or appointments",
+  "@setupReasonGivesSessions": {
+    "description": "Why the setup suggests a level, as a whole sentence: 'gives_sessions'."
   },
   "setupProcessNameCommunity": "Community",
   "@setupProcessNameCommunity": {
@@ -167,10 +219,6 @@
   "@setupLevelNameAssistantOn": {
     "description": "#3485 setupLevelName: the label for case 'assistant_on'."
   },
-  "setupReasonDoorTablet": "Because a tablet at the door checks people in",
-  "@setupReasonDoorTablet": {
-    "description": "#3485 setupReason: the label for case 'door_tablet'."
-  },
   "setupReasonKeepsBooks": "Because you keep accounting books",
   "@setupReasonKeepsBooks": {
     "description": "#3485 setupReason: the label for case 'keeps_books'."
@@ -179,11 +227,11 @@
   "@setupReasonLater": {
     "description": "#3485 setupReason: the label for case 'later'."
   },
-  "setupReasonMembersOnly": "Because only members see the space",
+  "setupReasonMembersOnly": "Because there is no public page",
   "@setupReasonMembersOnly": {
     "description": "#3485 setupReason: the label for case 'members_only'."
   },
-  "setupReasonMembersOwe": "Because members owe the space money",
+  "setupReasonMembersOwe": "Because members owe you money",
   "@setupReasonMembersOwe": {
     "description": "#3485 setupReason: the label for case 'members_owe'."
   },
@@ -191,11 +239,11 @@
   "@setupReasonNoMoney": {
     "description": "#3485 setupReason: the label for case 'no_money'."
   },
-  "setupReasonNoPurchases": "Because the space buys nothing it tracks",
+  "setupReasonNoPurchases": "Because you do not track what you buy",
   "@setupReasonNoPurchases": {
     "description": "#3485 setupReason: the label for case 'no_purchases'."
   },
-  "setupReasonNoVat": "Because the space is not registered for VAT",
+  "setupReasonNoVat": "Because the business is not registered for VAT",
   "@setupReasonNoVat": {
     "description": "#3485 setupReason: the label for case 'no_vat'."
   },
@@ -203,19 +251,19 @@
   "@setupReasonOrganised": {
     "description": "#3485 setupReason: the label for case 'organised'."
   },
-  "setupReasonPayByTransfer": "Because members pay by transfer",
+  "setupReasonPayByTransfer": "Because people pay you by transfer or in cash",
   "@setupReasonPayByTransfer": {
     "description": "#3485 setupReason: the label for case 'pay_by_transfer'."
   },
-  "setupReasonPayOnline": "Because members pay online",
+  "setupReasonPayOnline": "Because people pay you online",
   "@setupReasonPayOnline": {
     "description": "#3485 setupReason: the label for case 'pay_online'."
   },
-  "setupReasonPublicPage": "Because the space has a public page",
+  "setupReasonPublicPage": "Because the business has a public page",
   "@setupReasonPublicPage": {
     "description": "#3485 setupReason: the label for case 'public_page'."
   },
-  "setupReasonSeveralRooms": "Because there are several rooms or sites",
+  "setupReasonSeveralRooms": "Because there are several rooms",
   "@setupReasonSeveralRooms": {
     "description": "#3485 setupReason: the label for case 'several_rooms'."
   },
@@ -227,7 +275,7 @@
   "@setupReasonBooksNoPlaces": {
     "description": "#3702 setupReason: the label for case 'books_no_places' — the business (its kind, or a choice already made) books no places, so an unrelated answer does not switch place booking on."
   },
-  "setupReasonSmallCommunity": "Because the community is small",
+  "setupReasonSmallCommunity": "Because there are no committees and no approvals by several people",
   "@setupReasonSmallCommunity": {
     "description": "#3485 setupReason: the label for case 'small_community'."
   },
@@ -235,11 +283,11 @@
   "@setupReasonStartSimple": {
     "description": "#3485 setupReason: the label for case 'start_simple'."
   },
-  "setupReasonTracksPurchases": "Because you track what the space buys",
+  "setupReasonTracksPurchases": "Because you track what you buy",
   "@setupReasonTracksPurchases": {
     "description": "#3485 setupReason: the label for case 'tracks_purchases'."
   },
-  "setupReasonVatRegistered": "Because the space is registered for VAT",
+  "setupReasonVatRegistered": "Because you charge VAT",
   "@setupReasonVatRegistered": {
     "description": "#3485 setupReason: the label for case 'vat_registered'."
   },
@@ -267,15 +315,15 @@
   "@setupPresetNameComplet": {
     "description": "#3485 setupPresetName: the label for case 'complet'."
   },
-  "setupLevelsTitle": "What your space does",
+  "setupLevelsTitle": "What your business does",
   "@setupLevelsTitle": {
     "description": "#2868 setup levels: setupLevelsTitle"
   },
-  "setupLevelsIntro": "Tell us how your workspace works. Review what will change before applying your choices.",
+  "setupLevelsIntro": "Tell us how your business works. Review what will change before applying your choices.",
   "@setupLevelsIntro": {
     "description": "#2868 setup levels: setupLevelsIntro"
   },
-  "setupLevelsQuestions": "About your space",
+  "setupLevelsQuestions": "About your business",
   "@setupLevelsQuestions": {
     "description": "#2868 setup levels: setupLevelsQuestions"
   },
@@ -287,15 +335,15 @@
   "@setupLevelsPresets": {
     "description": "#2868 setup levels: setupLevelsPresets"
   },
-  "setupLevelsSwitchOn": "Your space gets:",
+  "setupLevelsSwitchOn": "Your business gets:",
   "@setupLevelsSwitchOn": {
     "description": "#3076 setup levels preview: setupLevelsSwitchOn"
   },
-  "setupLevelsSwitchOff": "Your space no longer gets:",
+  "setupLevelsSwitchOff": "Your business no longer gets:",
   "@setupLevelsSwitchOff": {
     "description": "#3076 setup levels preview: setupLevelsSwitchOff"
   },
-  "setupLevelsNoChange": "Nothing changes: the space already does this.",
+  "setupLevelsNoChange": "Nothing changes: your business already does this.",
   "@setupLevelsNoChange": {
     "description": "#2868 setup levels: setupLevelsNoChange"
   },
@@ -307,7 +355,7 @@
   "@setupLevelsConfirmOff": {
     "description": "#2868 setup levels: setupLevelsConfirmOff"
   },
-  "setupLevelsApplied": "Your space now does what you chose.",
+  "setupLevelsApplied": "Your business now does what you chose.",
   "@setupLevelsApplied": {
     "description": "#2868 setup levels: setupLevelsApplied"
   },
@@ -315,7 +363,7 @@
   "@setupLevelsConflict": {
     "description": "#2868 setup levels: setupLevelsConflict"
   },
-  "setupGuideLevelsLink": "Choose what your space does",
+  "setupGuideLevelsLink": "Choose what your business does",
   "@setupGuideLevelsLink": {
     "description": "#2868 setup levels: setupGuideLevelsLink"
   },
@@ -368,7 +416,7 @@
   "@setupLevelOutcomeCommunityOrganised": {
     "description": "#3283 the setup review: what the level community_organised lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeMoneyNone": "You will be able to run the space without any money in the app.",
+  "setupLevelOutcomeMoneyNone": "You will be able to run the business without any money in the app.",
   "@setupLevelOutcomeMoneyNone": {
     "description": "#3283 the setup review: what the level money_none lets the business do, one truthful sentence."
   },
@@ -376,7 +424,7 @@
   "@setupLevelOutcomeMoneyStatements": {
     "description": "#3283 the setup review: what the level money_statements lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeMoneyInvoices": "You will be able to issue numbered invoices for memberships and usage, send payment reminders and design your documents.",
+  "setupLevelOutcomeMoneyInvoices": "You will be able to issue numbered invoices to your customers, send them by e-mail and follow them until they are paid.",
   "@setupLevelOutcomeMoneyInvoices": {
     "description": "#3283 the setup review: what the level money_invoices lets the business do, one truthful sentence."
   },
@@ -400,15 +448,15 @@
   "@setupLevelOutcomeTaxBooks": {
     "description": "#3283 the setup review: what the level tax_books lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomePurchasesNone": "You will be able to run the space without recording your own purchases.",
+  "setupLevelOutcomePurchasesNone": "You will be able to run the business without recording your own purchases.",
   "@setupLevelOutcomePurchasesNone": {
     "description": "#3283 the setup review: what the level purchases_none lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomePurchasesExpenses": "You will be able to record your expenses, repeat them each month and share them among members.",
+  "setupLevelOutcomePurchasesExpenses": "You will be able to record your expenses by category and supplier, and repeat them each month.",
   "@setupLevelOutcomePurchasesExpenses": {
     "description": "#3283 the setup review: what the level purchases_expenses lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomePurchasesFull": "You will be able to order from suppliers, record bills and leases, keep an asset register and analyse what you buy.",
+  "setupLevelOutcomePurchasesFull": "You will be able to order from suppliers, record their bills, also in another currency, and analyse what you buy.",
   "@setupLevelOutcomePurchasesFull": {
     "description": "#3283 the setup review: what the level purchases_full lets the business do, one truthful sentence."
   },
@@ -416,7 +464,7 @@
   "@setupLevelOutcomePresentationBasic": {
     "description": "#3283 the setup review: what the level presentation_basic lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomePresentationBranded": "You will be able to give the space your own colours and your own words.",
+  "setupLevelOutcomePresentationBranded": "You will be able to give the business your own colours and your own words.",
   "@setupLevelOutcomePresentationBranded": {
     "description": "#3283 the setup review: what the level presentation_branded lets the business do, one truthful sentence."
   },
@@ -428,19 +476,19 @@
   "@setupLevelOutcomeOperationsBasic": {
     "description": "#3283 the setup review: what the level operations_basic lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeOperationsInsight": "You will be able to see an overview of the space and design your own reports.",
+  "setupLevelOutcomeOperationsInsight": "You will be able to see an overview of the business and design your own reports.",
   "@setupLevelOutcomeOperationsInsight": {
     "description": "#3283 the setup review: what the level operations_insight lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeOperationsAdvanced": "You will be able to try changes in a development copy, deploy them and move configuration between spaces.",
+  "setupLevelOutcomeOperationsAdvanced": "You will be able to try changes in a development copy, deploy them and move configuration between businesses.",
   "@setupLevelOutcomeOperationsAdvanced": {
     "description": "#3283 the setup review: what the level operations_advanced lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeAssistantOff": "You will be able to run the space without any assistant reaching its data.",
+  "setupLevelOutcomeAssistantOff": "You will be able to run the business without any assistant reaching its data.",
   "@setupLevelOutcomeAssistantOff": {
     "description": "#3283 the setup review: what the level assistant_off lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeAssistantOn": "You will be able to let an assistant you choose act in the space for you, and record tasks that guide others.",
+  "setupLevelOutcomeAssistantOn": "You will be able to let an assistant you choose act for you, and record tasks that guide others.",
   "@setupLevelOutcomeAssistantOn": {
     "description": "#3283 the setup review: what the level assistant_on lets the business do, one truthful sentence."
   },

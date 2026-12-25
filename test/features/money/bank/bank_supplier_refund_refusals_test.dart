@@ -9,6 +9,7 @@ import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/core/trace/feature_refusals.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
+import 'package:deskilo/features/money/presentation/widgets/purchases_sheet.dart' show PurchaseRecord;
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -67,7 +68,7 @@ void main() {
       });
     }
 
-    testWidgets('at $width "Open the bill" leads to the bill that waits', (tester) async {
+    testWidgets('at $width "Open the bill" leads to the page of the bill, and Back returns to the movement', (tester) async {
       final asked = <String>[];
       await pumpRefundPage(tester, bank, width: width, overrides: [
         purchaseDetailProvider.overrideWith((ref, key) async {
@@ -87,7 +88,13 @@ void main() {
       await tester.pumpAndSettle();
       expect(asked.toSet(), {'b2'});
       expect(find.byKey(const ValueKey('purchase-total')), findsOneWidget);
-      expect(find.textContaining('FN-9'), findsOneWidget);
+      expect(find.textContaining('FN-9'), findsWidgets);
+      expect(find.byType(PurchaseRecord), findsOneWidget, reason: 'the page of the bill, not a sheet over the movements');
+      expect(find.byKey(const ValueKey('bank-out-review')), findsNothing);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.byType(PurchaseRecord), findsNothing);
+      expect(find.byKey(const ValueKey('bank-out-waiting-b2')), findsOneWidget, reason: 'the same movement stands open again');
     });
 
     testWidgets('at $width a page being filmed never shows the name of the supplier', (tester) async {

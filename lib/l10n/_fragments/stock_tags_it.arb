@@ -1,6 +1,6 @@
 {
   "@@locale": "it",
-  "settingLabelStockTagRebindGraceDays": "Giorni prima di riutilizzare un'etichetta ritirata",
+  "settingLabelStockTagRebindGraceDays": "Un'etichetta ritirata si può riusare dopo",
   "settingHintStockTagRebindGraceDays": "Quanti giorni dopo il ritiro un codice di etichetta può essere associato di nuovo. 0 significa subito. Un'etichetta in uso non è mai associata due volte.",
   "settingLabelStockRepeatedScan": "Un codice scansionato di nuovo",
   "settingHintStockRepeatedScan": "Cosa fa un foglio di merci quando lo stesso codice è scansionato ancora: aggiungere uno alla riga o chiedere la quantità.",

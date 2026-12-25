@@ -5,7 +5,7 @@
 // comes before a task is set-up and counts for nothing: the business, the goods, and a first order at the supplier, on
 // which the prices are typed once.
 import { fixedWords } from '../guard.mjs';
-import { addCustomer, addItem, addSupplier, createBusiness, open, registerForVat, signIn, switchOn } from '../ways.mjs';
+import { addCustomer, addItem, addSupplier, createBusiness, open, registerForVat, signIn } from '../ways.mjs';
 
 const SUPPLIER = 'Verrerie Bellevue';
 const CUSTOMER = 'Table Saint-Paul';
@@ -37,10 +37,8 @@ async function orderItem(app, t, nth, { name }, quantity) {
 
 /** The goods, whom they are bought from and sold to, and the first order: its goods are in the shop already. */
 async function openShop(owner, t) {
-  // Ordering brings "Purchases" along, and input VAT brings "VAT management". "Supplies from expenses" puts the suppliers
-  // into the menu.
-  await switchOn(owner, t, ['featurePurchaseOrdersTitle', 'featureSupplyExpensesTitle', 'featureStockReceivingTitle',
-    'featureInputVatTitle', 'featureCustomerQuotesTitle', 'featureSalesOrdersTitle', 'featureGoodsDeliveryTitle']);
+  // With the shop came its stock, purchase orders, goods received and VAT on both sides; with two answers quotes, orders and
+  // delivery.
   await registerForVat(owner, t);
   await addCustomer(owner, t, { name: CUSTOMER, street: '3 place Saint-Paul', postalCode: '69005', city: 'Lyon' });
   await addSupplier(owner, t, SUPPLIER);
@@ -70,13 +68,10 @@ async function buy(owner, t) {
     for (const [i, item] of GOODS.entries()) {
       await owner.step('orders "' + item.name + '"', (app) => orderItem(app, t, i, item, item.again));
     }
-    await owner.step('keeps the order and opens it', async (app) => {
-      await app.tap(t('purchaseOrderSave'));
-      await app.tap('€100.80'); // the total in the list: the prices and the VAT rate came by themselves
-    });
-    await owner.step('sends it', async (app) => {
-      await app.tap(t('purchaseOrderMarkSent'));
+    await owner.step('saves the order and marks it as sent', async (app) => {
+      await app.tap(t('purchaseOrderSaveSent'));
       await app.see(t('purchaseOrderReceive'));
+      await app.see('€100.80'); // the prices and the VAT rate came by themselves
     });
   });
   await owner.task('The goods arrived.', () => owner.step('records the delivery', async (app) => {
@@ -91,9 +86,8 @@ async function buy(owner, t) {
       await app.tap(t('purchasesSave'));
       await app.see(t('purchaseOrderStateReceived')); // the open form hides the order under it
     });
-    await owner.step('opens the bill', async (app) => {
-      await open(app, [t('navPurchasesGroup')], t('hubPurchasesTitle'));
-      await app.tap(SUPPLIER);
+    await owner.step('opens the bill from the order', async (app) => {
+      await app.tap('VB-2026-118');
       await app.see(t('purchasesSubmitAction'));
     });
     await owner.expectAmount(t('purchasesTotal') + ':', BILL);
@@ -168,7 +162,10 @@ export default {
   people: ['owner'],
   async run({ owner, t }) {
     await signIn(owner, t);
-    await createBusiness(owner, t, 'Maison Lorentz', { country: t('countryNameFR') });
+    await createBusiness(owner, t, 'Maison Lorentz', {
+      country: 'countryNameFR', kind: 'businessKindDescShop',
+      answers: { 'setupQuestionMakesQuotes': true, 'setupQuestionTakesOrders': true },
+    });
     await openShop(owner, t);
     await buy(owner, t);
     await sell(owner, t);

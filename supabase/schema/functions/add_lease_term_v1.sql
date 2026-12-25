@@ -73,6 +73,7 @@ begin
     end if;
     update public.lease_terms set effective_to = p_effective_from - 1 where id = v_prev.id;
     update public.expense_schedules set ends_on = p_effective_from - 1 where id = v_prev.schedule_id;
+    perform public.expense_schedule_cut(v_prev.schedule_id, p_effective_from - 1);
   end if;
 
   select s.name into v_name from public.suppliers s where s.id = l.supplier_id;
@@ -89,6 +90,10 @@ begin
     (workspace_id, lease_id, kind, label, amount_cents, every_months, effective_from, schedule_id, created_by)
   values (l.workspace_id, l.id, p_kind, v_label, p_amount_cents, coalesce(p_every_months, 1),
           p_effective_from, v_schedule, v_me);
+  if public.feature_effective(l.workspace_id, 'scheduledExpenses') then
+    perform public.expense_schedule_run(v_prev.schedule_id, public.workspace_today(l.workspace_id));
+    perform public.expense_schedule_run(v_schedule, public.workspace_today(l.workspace_id));
+  end if;
   update public.premises_leases
      set status = case when status = 'draft' then 'active' else status end, revision = revision + 1
    where id = l.id

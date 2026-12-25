@@ -44,6 +44,7 @@ const _workspace = Workspace(
   currencyCode: 'EUR',
   timezone: 'Europe/Paris',
   inviteCode: 'x',
+  vatRegime: 'vat_registered',
 );
 
 /// The list, the order's form and the order's record, at the addresses

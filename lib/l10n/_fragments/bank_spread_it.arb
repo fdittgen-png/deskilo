@@ -1,0 +1,8 @@
+{
+  "@@locale": "it",
+  "bankSpreadLine": "{count, plural, one{{count} fattura} other{{count} fatture}} · {allocated} assegnati · {free} liberi",
+  "bankSpreadRestFree": "{amount} restano liberi su questo movimento. Potrà usarli in seguito per una fattura di qualsiasi cliente.",
+  "bankSpreadStillFree": "{amount} ancora liberi",
+  "bankSpreadUndoBody": "Si annulla solo questa parte: la fattura la deve di nuovo e il denaro è libero per qualsiasi cliente. Le altre fatture di questo movimento restano come sono. La parte e il motivo dell'annullamento restano registrati.",
+  "bankSpreadPaid": "Pagato finora"
+}

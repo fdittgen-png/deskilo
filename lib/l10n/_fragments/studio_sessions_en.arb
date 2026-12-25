@@ -454,6 +454,10 @@
   "@sessionTimetableWeekday": {
     "description": "#3631 the timetable: sessionTimetableWeekday"
   },
+  "sessionTimetableStartTime": "Start time",
+  "@sessionTimetableStartTime": {
+    "description": "the timetable's form: the label of the field with the time a class starts at"
+  },
   "sessionTimetableStarts": "Starts at {time}",
   "@sessionTimetableStarts": {
     "description": "#3631 the timetable: sessionTimetableStarts",
@@ -587,7 +591,7 @@
   "@masterDataSessionTimetableDesc": {
     "description": "#3631 the timetable: masterDataSessionTimetableDesc"
   },
-  "settingLabelSessionsBookingOpensDays": "Classes: booking opens (days before)",
+  "settingLabelSessionsBookingOpensDays": "Classes: booking opens before the start by",
   "@settingLabelSessionsBookingOpensDays": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -595,7 +599,7 @@
   "@settingHintSessionsBookingOpensDays": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsBookingClosesMinutes": "Classes: booking closes (minutes before)",
+  "settingLabelSessionsBookingClosesMinutes": "Classes: booking closes before the start by",
   "@settingLabelSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -603,7 +607,7 @@
   "@settingHintSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsCancelDeadlineHours": "Classes: cancel in time until (hours before)",
+  "settingLabelSessionsCancelDeadlineHours": "Classes: cancelling in time ends before the start by",
   "@settingLabelSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -615,7 +619,7 @@
   "@settingLabelSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingHintSessionsLateCancelCost": "credit: the session the booking used stays spent; nothing: it comes back.",
+  "settingHintSessionsLateCancelCost": "The session it used: it stays spent. Nothing: it comes back.",
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -623,9 +627,17 @@
   "@settingLabelSessionsNoShowCost": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingHintSessionsNoShowCost": "credit: the session it used stays spent; nothing: it comes back.",
+  "settingHintSessionsNoShowCost": "The session it used: it stays spent. Nothing: it comes back.",
   "@settingHintSessionsNoShowCost": {
     "description": "#3632 a booking rule in the settings"
+  },
+  "settingChoiceSessionsCostCredit": "The session it used",
+  "@settingChoiceSessionsCostCredit": {
+    "description": "a choice of the settings \"Classes: what a late cancellation costs\" and \"Classes: what a booking nobody came to costs\": the session of a card or subscription that the booking used stays spent"
+  },
+  "settingChoiceSessionsCostNothing": "Nothing",
+  "@settingChoiceSessionsCostNothing": {
+    "description": "the other choice of the same two settings: the session comes back"
   },
   "settingLabelSessionsMaxPlacesPerPerson": "Classes: places one person may hold",
   "@settingLabelSessionsMaxPlacesPerPerson": {
@@ -643,7 +655,7 @@
   "@settingHintSessionsWaitingList": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsWaitingPromoteUntilMinutes": "Classes: a freed place moves someone in until (minutes before)",
+  "settingLabelSessionsWaitingPromoteUntilMinutes": "Classes: the waiting list stops moving up before the start by",
   "@settingLabelSessionsWaitingPromoteUntilMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -667,7 +679,7 @@
   "@settingHintSessionsMinParticipants": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsMinParticipantsCheckHours": "Classes: the smallest class is checked (hours before)",
+  "settingLabelSessionsMinParticipantsCheckHours": "Classes: the smallest class is checked before the start by",
   "@settingLabelSessionsMinParticipantsCheckHours": {
     "description": "#3632 a booking rule in the settings"
   },

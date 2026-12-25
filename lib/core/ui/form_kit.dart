@@ -33,13 +33,14 @@ import '../trace/guarded.dart' show guardSubmit;
 import 'adaptive/long_task_page.dart' show LongTaskLayout;
 import 'adaptive/task_surface.dart';
 import 'form_error_summary.dart';
+import 'form_refusal.dart';
 import 'form_submit_keys.dart';
-import 'inline_banner.dart';
 
 export 'amount_field.dart';
 export 'app_text_field.dart';
 export 'date_field.dart';
 export 'form_controllers.dart';
+export 'form_refusal.dart' show FormRemedy;
 export 'scoped_form_sheet.dart';
 
 /// Per-field problems: the field's key → the localized sentence shown
@@ -177,12 +178,13 @@ class AppFormSheet extends StatefulWidget {
     this.validate,
     this.submitKey,
     this.submitWaits = false,
-    this.alternative,
+    this.alternatives = const [],
     this.errorKey = const ValueKey('form-sheet-error'),
     this.onDispose,
     this.summary,
     this.pinned,
     this.refusedFields,
+    this.remedy,
     this.submitLabelNow,
   });
 
@@ -208,8 +210,8 @@ class AppFormSheet extends StatefulWidget {
   final bool submitWaits;
   final Future<String?> Function() onSubmit;
 
-  /// The second way to submit; null: there is only the primary one.
-  final FormAlternative? alternative;
+  /// The other ways to submit, before the primary button; none: there is only that one.
+  final List<FormAlternative> alternatives;
 
   /// The per-field check, run before [onSubmit]; empty = valid.
   final FieldErrors Function()? validate;
@@ -221,6 +223,9 @@ class AppFormSheet extends StatefulWidget {
   /// names (a server detail that names one). When it names any, they are
   /// shown under their fields like [validate]'s, not above the buttons.
   final FieldErrors Function()? refusedFields;
+
+  /// Asked while a refusal is shown above the buttons: what helps with it; null: its words stand alone.
+  final FormRemedy? Function()? remedy;
   final Key? submitKey;
   final Key errorKey;
 
@@ -235,8 +240,8 @@ class AppFormSheet extends StatefulWidget {
 class _AppFormSheetState extends State<AppFormSheet> {
   bool _saving = false;
 
-  /// Whether what is running is the second way to submit: its button then shows the progress.
-  bool _alternativeRuns = false;
+  /// The key of the other way to submit that is running: its button then shows the progress. Null: the primary one runs.
+  Key? _alternativeRuns;
   String? _problem;
   FieldErrors _fieldErrors = const {};
   final Map<String, FocusNode> _focus = {};
@@ -268,9 +273,11 @@ class _AppFormSheetState extends State<AppFormSheet> {
 
   // content-fit: the most of the room above the keyboard the pinned part takes; more than that scrolls inside it
   static const double _pinnedShare = 0.4;
+  // content-fit: the same for a refusal that has no pinned part above it
+  static const double _refusalShare = 0.5;
 
-  /// Checks the form and submits it, by its second way when [alternative].
-  Future<void> _submit({bool alternative = false}) async {
+  /// Checks the form and submits it, by the way of [alternative] where one is given.
+  Future<void> _submit({FormAlternative? alternative}) async {
     if (_saving || widget.submitWaits || widget.submitLabel == null) return;
     // A value still being typed is taken before the rules read the fields.
     _form.currentState?.save();
@@ -279,17 +286,7 @@ class _AppFormSheetState extends State<AppFormSheet> {
       _showFieldErrors(errors);
       return;
     }
-    setState(() {
-      _fieldErrors = const {};
-      _saving = true;
-      _alternativeRuns = alternative;
-      _problem = null;
-    });
-    final problem = await guardSubmit(
-      context,
-      alternative ? widget.alternative!.onSubmit : widget.onSubmit,
-      form: widget.title,
-    );
+    final problem = await _run(alternative?.onSubmit ?? widget.onSubmit, button: alternative?.key);
     if (!mounted) return;
     if (problem == null) {
       TaskSession.maybeOf(context)?.completed();
@@ -302,11 +299,32 @@ class _AppFormSheetState extends State<AppFormSheet> {
       _showFieldErrors(refused);
       return;
     }
-    setState(() {
-      _saving = false;
-      _problem = problem;
-    });
+    _ended(problem);
   }
+
+  /// Runs what helps with the refusal shown: the refusal goes once it did, or says why it could not.
+  Future<void> _help(FormRemedy remedy) async {
+    if (_saving) return;
+    final problem = await _run(remedy.run, button: remedy.key);
+    if (mounted) _ended(problem);
+  }
+
+  /// Starts [work], behind the button of the key [button] (null: the primary one); no button works meanwhile.
+  Future<String?> _run(Future<String?> Function() work, {Key? button}) {
+    setState(() {
+      _fieldErrors = const {};
+      _saving = true;
+      _alternativeRuns = button;
+      _problem = null;
+    });
+    return guardSubmit(context, work, form: widget.title);
+  }
+
+  /// The form can be used again and shows [problem], or nothing.
+  void _ended(String? problem) => setState(() {
+    _saving = false;
+    _problem = problem;
+  });
 
   /// Shows [errors] under their fields, focuses the first and announces it.
   void _showFieldErrors(FieldErrors errors) {
@@ -417,11 +435,14 @@ class _AppFormSheetState extends State<AppFormSheet> {
                   ),
                   const FormGap(),
                 ],
-                if (_problem != null) ...[
-                  InlineBanner(
-                    key: widget.errorKey,
-                    icon: Icons.error_outline,
-                    text: _problem!,
+                if (_problem case final problem?) ...[
+                  FormRefusal(
+                    bannerKey: widget.errorKey,
+                    text: problem,
+                    maxHeight: (media.size.height - media.viewInsets.bottom) *
+                        (widget.pinned == null ? _refusalShare : _pinnedShare),
+                    remedy: widget.remedy?.call(),
+                    onHelp: _help,
                   ),
                   const FormGap(),
                 ],
@@ -442,15 +463,15 @@ class _AppFormSheetState extends State<AppFormSheet> {
                         MaterialLocalizations.of(context).cancelButtonLabel,
                       ),
                     ),
-                    if (widget.alternative case final other?) FilledButton.tonal(
+                    for (final other in widget.alternatives) FilledButton.tonal(
                       key: other.key,
-                      onPressed: _saving || widget.submitWaits ? null : () => _submit(alternative: true),
-                      child: _submitChild(other.label, runs: _saving && _alternativeRuns),
+                      onPressed: _saving || widget.submitWaits ? null : () => _submit(alternative: other),
+                      child: _submitChild(other.label, runs: _saving && _alternativeRuns == other.key),
                     ),
                     if (widget.submitLabelNow?.call() ?? widget.submitLabel case final label?) FilledButton(
                       key: widget.submitKey,
                       onPressed: _saving || widget.submitWaits ? null : _submit,
-                      child: _submitChild(label, runs: _saving && !_alternativeRuns),
+                      child: _submitChild(label, runs: _saving && _alternativeRuns == null),
                     ),
                   ],
                 ),

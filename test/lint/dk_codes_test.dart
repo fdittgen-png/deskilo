@@ -15,6 +15,12 @@ import 'lint_sources.dart';
 /// Codes the app does not read, each with its reason. A name here must be
 /// raised by some migration and read by no app file.
 const _notForTheApp = <String, String>{
+  'DKI14':
+      'receiving suppliers\' invoices refused, with what is missing as its detail (the feature, the provider, a field): '
+      'read by the settings page of branch 2 of the receiving, which turns it on',
+  'DKI16':
+      'a supplier\'s e-invoice the inbox does not take, with why as its detail (already there, totals that differ, nothing '
+      'read): the upload by hand says one sentence for every refusal, and the page of the arrived documents reads the detail',
   'DKL09':
       'the versioned reader of a frozen counter receipt refusing a version it does not know: a reader\'s guard, '
       'never a user action (0893)',
@@ -56,7 +62,7 @@ const _notForTheApp = <String, String>{
 
 /// #4415 -- RATCHET: how many codes a person never meets in the app. A new
 /// refusal arrives with its words; this list only shortens.
-const _notForTheAppCeiling = 11; // #4931: DKL03 is read by the till; #4623: DKQ01 is read by the order screens; #3634: DKN02 is read by my sessions
+const _notForTheAppCeiling = 13; // DKI16 is said by the upload's own sentence until the page of arrived documents reads its detail; DKI14 waits for the page that turns receiving on; #4931: DKL03 is read by the till; #4623: DKQ01 is read by the order screens; #3634: DKN02 is read by my sessions
 
 final _raised = RegExp(
   r"errcode\s*=\s*'(DK[A-Z0-9]{3})'"

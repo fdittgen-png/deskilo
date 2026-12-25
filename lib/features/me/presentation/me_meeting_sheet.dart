@@ -72,7 +72,12 @@ class _MeetingBody extends ConsumerWidget {
   /// Whether it is read again after an act.
   final bool reading;
 
-  /// Runs [action]; the meeting and the calendar are read again. Whether it was done.
+  /// The meeting and the calendar are read again.
+  void _refresh(WidgetRef ref) => ref
+    ..invalidate(meMeetingProvider(meeting.id))
+    ..invalidate(meCalendarProvider);
+
+  /// Runs [action], after which both are read again. Whether it was done.
   Future<bool> _do(BuildContext context, WidgetRef ref, String trace, Future<void> Function(MeMeetingCommands) action) async {
     final ok = await runGuarded(
       context,
@@ -81,11 +86,8 @@ class _MeetingBody extends ConsumerWidget {
       errorText: context.l10n.meMeetingActionFailed,
       action: () => action(ref.read(meMeetingCommandsProvider)),
     );
-    if (!ok) return false;
-    ref
-      ..invalidate(meMeetingProvider(meeting.id))
-      ..invalidate(meCalendarProvider);
-    return true;
+    if (ok) _refresh(ref);
+    return ok;
   }
 
   @override
@@ -175,12 +177,9 @@ class _MeetingBody extends ConsumerWidget {
                   ref.read(meMeetingCommandsProvider),
                   now: ref.read(clockProvider).now,
                   meeting: meeting,
+                  onReadAgain: () => _refresh(ref),
                 );
-                if (set) {
-                  ref
-                    ..invalidate(meMeetingProvider(meeting.id))
-                    ..invalidate(meCalendarProvider);
-                }
+                if (set) _refresh(ref);
               },
               child: Text(l10n.meMeetingChange),
             ),
