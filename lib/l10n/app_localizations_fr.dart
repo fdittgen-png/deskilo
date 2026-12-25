@@ -28914,11 +28914,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get journeyHowConfirmationMember =>
-      'Rien à faire — sauf si l\'entreprise a enregistré le paiement pour lui : il le confirme alors dans Événements, s\'il a un compte.';
+      'Rien à faire — sauf si l\'espace a enregistré le paiement pour lui : il le confirme alors dans Événements, s\'il a un compte.';
 
   @override
   String get journeyHowConfirmationWorkspace =>
       'Un autre admin confirme le paiement déclaré ; l\'émetteur rapproche ensuite le paiement enregistré de la facture (Marquer payée) — une règle de validation peut confier le rapprochement aux valideurs. Trop payé ? Un avoir. Pas assez ? Partiellement payée, le reste dû jusqu\'au paiement ou à l\'annulation.';
+
+  @override
+  String get journeyHowInMeBusiness => 'Entreprise';
+
+  @override
+  String get journeyHowInMeConfirmation =>
+      'Rien à faire — sauf si l\'entreprise a enregistré le paiement pour lui : il le confirme alors dans Événements, s\'il a un compte.';
+
+  @override
+  String get journeyHowInMePayment =>
+      'Paie en ligne (réglé aussitôt) ou par virement, puis enregistre le paiement pour que l\'entreprise le sache.';
 
   @override
   String get journeyHowIntro =>
@@ -28937,7 +28948,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get journeyHowPaymentMember =>
-      'Paie en ligne (réglé aussitôt) ou par virement, puis enregistre le paiement pour que l\'entreprise le sache.';
+      'Paie en ligne (réglé aussitôt) ou par virement, puis enregistre le paiement pour que l\'espace le sache.';
 
   @override
   String get journeyHowPaymentWorkspace =>
@@ -28947,7 +28958,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get journeyHowTitle => 'Comment fonctionne la facturation';
 
   @override
-  String get journeyHowWorkspaceLabel => 'Entreprise';
+  String get journeyHowWorkspaceLabel => 'Espace';
 
   @override
   String journeyIssuerAdminConfirms(String name, String amount) {

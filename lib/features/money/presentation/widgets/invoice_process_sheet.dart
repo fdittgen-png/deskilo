@@ -16,17 +16,23 @@ import 'invoice_journey_view.dart';
 /// what the WORKSPACE does and what the MEMBER does. One sheet for both
 /// sides, reachable from the issuers' hub and from a member's Invoices
 /// face, so the two never learn two different processes.
-Future<void> showInvoiceProcessSheet(BuildContext context) =>
+///
+/// [fromMe] when a page of Me opens it, which speaks of a business; a business's own page keeps its own word for itself.
+Future<void> showInvoiceProcessSheet(BuildContext context, {bool fromMe = false}) =>
     showAppSheet<void>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
       useSafeArea: true,
-      builder: (context) => const _ProcessBody(),
+      builder: (context) => _ProcessBody(fromMe: fromMe),
     );
 
+/// The four steps with what each side does.
 class _ProcessBody extends StatelessWidget {
-  const _ProcessBody();
+  const _ProcessBody({required this.fromMe});
+
+  /// Whether the words are those of Me.
+  final bool fromMe;
 
   @override
   Widget build(BuildContext context) {
@@ -43,13 +49,13 @@ class _ProcessBody extends StatelessWidget {
         InvoiceStep.payment,
         Icons.payments_outlined,
         l10n.journeyHowPaymentWorkspace,
-        l10n.journeyHowPaymentMember,
+        fromMe ? l10n.journeyHowInMePayment : l10n.journeyHowPaymentMember,
       ),
       (
         InvoiceStep.confirmation,
         Icons.fact_check_outlined,
         l10n.journeyHowConfirmationWorkspace,
-        l10n.journeyHowConfirmationMember,
+        fromMe ? l10n.journeyHowInMeConfirmation : l10n.journeyHowConfirmationMember,
       ),
       (
         InvoiceStep.closed,
@@ -58,7 +64,7 @@ class _ProcessBody extends StatelessWidget {
         l10n.journeyHowClosedMember,
       ),
     ];
-    if (Theme.of(context).extension<MeTokens>() != null) {
+    if (theme.extension<MeTokens>() != null) {
       return MeSheet(
         key: const ValueKey('invoice-process-sheet'),
         title: l10n.journeyHowTitle,
@@ -106,6 +112,7 @@ class _ProcessBody extends StatelessWidget {
     );
   }
 
+  /// One step: its sign, its name and the two sides; [inMe] in Me's look.
   Widget _step(BuildContext context, int i, (InvoiceStep, IconData, String, String) of, {required bool inMe}) {
     final l10n = context.l10n, theme = Theme.of(context);
     final (step, icon, workspace, member) = of;
@@ -135,7 +142,7 @@ class _ProcessBody extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 _Side(
-                  label: l10n.journeyHowWorkspaceLabel,
+                  label: fromMe ? l10n.journeyHowInMeBusiness : l10n.journeyHowWorkspaceLabel,
                   text: workspace,
                 ),
                 const SizedBox(height: AppSpacing.xs),

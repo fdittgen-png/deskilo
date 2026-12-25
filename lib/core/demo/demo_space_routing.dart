@@ -164,8 +164,8 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     myReservationsRepositoryProvider.overrideWithValue(myReservations),
     // #3634 — the visitor's own classes, beside their bookings, for Me.
     ..._mySessions(fixture),
-    // Where the visitor was last stays inside the demonstration.
-    resumePlaceStoreProvider.overrideWithValue(fixture.prefs.resumePlaces),
+    // Where the visitor was last stays in the Demo and with the person they look through: the next has been nowhere yet.
+    resumePlaceStoreProvider.overrideWith((ref) => InMemoryResumePlaceStore()),
     // #2553 C3 — View, Check in and Cancel on the fixture's own spaces.
     myReservationActionsProvider.overrideWithValue(
       DemoMyReservationActions(myReservations, invoiceNumberOf: (space, id) => demoRentInvoiceOf(fixture, space, id)),
