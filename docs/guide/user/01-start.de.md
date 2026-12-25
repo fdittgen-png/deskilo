@@ -350,7 +350,7 @@ Sie gehören mehreren Betrieben an und möchten Ihre eigene Reihenfolge. Herzen,
 **Schritte**
 
 1. Öffnen Sie [Meine Orte](app:/me/spaces) und tippen Sie bei einem Ort auf die drei Punkte.
-2. Wählen Sie **Zu den Favoriten hinzufügen**: Der Ort wandert zu **Favoriten**, ganz oben in der Liste.
+2. Wählen Sie **Zu den Favoriten hinzufügen**: Der Ort wandert zu **Favoriten**.
 3. Wählen Sie **In Gruppe verschieben…**, um ihn in eine andere Gruppe zu legen. **Neue Gruppe** finden Sie dort ebenfalls, außerdem hinter den drei Punkten oben auf der Seite.
 4. Wählen Sie **Meine Bewertung** und vergeben Sie einen bis fünf Sterne, oder **Keine Bewertung**, um sie zu entfernen.
 5. Tragen Sie bei **Meine Orte durchsuchen** etwas ein, um einen Ort zu finden. Die Sortier-Schaltfläche bietet **Meine Reihenfolge**, **Zuletzt genutzt**, **Am besten bewertet** und **A–Z**; mit **Alle**, **Aktiv**, **Anfragen und Besuche** und **Vergangen** wählen Sie aus, welche Sie sehen.

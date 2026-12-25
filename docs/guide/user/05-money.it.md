@@ -2082,7 +2082,7 @@ Appartiene a più spazi e vuole tutte le Sue fatture, i Suoi pagamenti e i Suoi 
 1. Apra [Le mie finanze](app:/me/data?view=finances) in Io: si trovano nella pagina **I miei dati**, che si apre dalla Sua foto. Dalle finanze di uno spazio vi porta anche la scheda **Le sue finanze in tutti gli spazi**.
 2. Scelga **Da pagare**, **Pagate**, **Pagamenti** o **Solleciti**.
 3. Se appartiene a più attività, ne tocchi una sulla stessa riga per vedere solo i suoi documenti. Il periodo e il tipo di documento stanno sopra, in fondo alla riga.
-4. Tocchi una fattura per aprirla nella sua attività. **Paga** serve a pagarla online; nel suo menu a tre puntini, **Ho pagato** segnala che l'ha pagata in altro modo.
+4. Tocchi una fattura per aprirla nella sua attività. **Paga** serve a pagarla online; nel suo menu a tre puntini, **Ho pagato** segnala che l'ha pagata in altro modo. Su un telefono anche **Paga** si trova in quel menu.
 
 **Da sapere**
 

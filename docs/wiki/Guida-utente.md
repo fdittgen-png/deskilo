@@ -411,7 +411,7 @@ Appartiene a più attività e vuole un ordine tutto suo. Cuori, gruppi, stelle e
 **Passaggi**
 
 1. Apra [I miei posti](https://fdittgen-png.github.io/deskilo/#/me/spaces) e tocchi i tre puntini accanto a un posto.
-2. Scelga **Aggiungi ai preferiti**: il posto passa in **Preferiti**, in cima all'elenco.
+2. Scelga **Aggiungi ai preferiti**: il posto passa in **Preferiti**.
 3. Scelga **Sposta in un gruppo…** per inserirlo in un altro gruppo. **Nuovo gruppo** si trova lì e anche nel menu a tre puntini in alto nella pagina.
 4. Scelga **La mia valutazione** e dia da una a cinque stelle, oppure **Nessuna valutazione** per cancellarle.
 5. Digiti qualche lettera in **Cerca nei miei posti** per trovarne uno. Il pulsante di ordinamento offre **Il mio ordine**, **Usati di recente**, **Meglio valutati** e **A–Z**; **Tutti**, **Attivi**, **Richieste e visite** e **Passati** scelgono quali posti vedere.
@@ -1725,7 +1725,7 @@ Vuole scrivere a qualcuno di nuovo, o a più persone insieme.
 
 **Da sapere**
 
-- Trova le persone che hanno scelto di essere raggiungibili: ciascuna decide sotto **Chi può iniziare una conversazione con me**.
+- Trova le persone che hanno scelto di essere raggiungibili: ciascuna decide sotto **Chi può scrivermi?**.
 - In un gruppo, tocchi il suo nome per vedere i membri; un amministratore può aggiungere o rimuovere persone, rinominarlo o consentire di scrivere solo agli amministratori (**Solo gli admin possono scrivere**). Chiunque può **Esci dal gruppo**.
 - Un messaggio lungo è limitato a 4000 caratteri.
 - Uno spazio compare una sola volta. Se Lei ne condivide solo il lato di prova, il suo nome porta il segno **DEV**, come ogni conversazione al suo interno.
@@ -1749,7 +1749,7 @@ Qualcuno da cui non aveva scelto di ricevere messaggi Le ha scritto, e Lei decid
 **Da sapere**
 
 - La pagina lo dice chiaramente: queste persone sono al di fuori di quelle da cui ha scelto di essere raggiungibile e non vengono informate di ciò che decide.
-- Chi può scriverle per primo si imposta in [Privacy e account](https://fdittgen-png.github.io/deskilo/#/me/account), sotto **Chi può iniziare una conversazione con me**.
+- Chi può scriverle per primo si imposta in [Privacy e account](https://fdittgen-png.github.io/deskilo/#/me/account), sotto **Chi può scrivermi?**.
 
 **Vedi anche:** [Bloccare qualcuno](#bloccare-qualcuno) · [Chi può vedere i miei dati](#privacy-chi-può-vedere-i-miei-dati)
 
@@ -1865,7 +1865,7 @@ Vuole che le persone esterne ai suoi spazi possano leggere qualche parola su di 
 
 **Da sapere**
 
-- Chiunque abbia il link, connesso o no, legge il suo nome. La sua professione e la sua presentazione compaiono solo finché **Su di me** è mostrato a **Chiunque abbia effettuato l'accesso**. I recapiti, la presenza e gli spazi restano privati.
+- Chiunque abbia il link, connesso o no, legge il suo nome. La sua professione e la sua presentazione compaiono solo finché **Professione e biografia** è mostrato a **Chiunque abbia effettuato l'accesso**. I recapiti, la presenza e gli spazi restano privati.
 - Un link a un profilo ritirato o sconosciuto indica **Questo profilo non è pubblico.**
 - **Come mi vedono gli altri** mostra in anteprima ciò che vede ciascun pubblico.
 
@@ -2085,7 +2085,7 @@ Vuole che i colleghi possano raggiungerla su WhatsApp, oppure smettere di condiv
 **Da sapere**
 
 - Indica **Non condiviso** finché non lo imposta.
-- Chi vede il numero si decide sotto **WhatsApp ed e-mail** in [Chi mi vede](#scegliere-chi-mi-vede).
+- Chi vede il numero si decide sotto **Chi può vedere i miei recapiti?** in [Chi mi vede](#scegliere-chi-mi-vede).
 - La riga compare solo quando il suo spazio di lavoro usa WhatsApp.
 
 **Vedi anche:** [Chi mi vede](#scegliere-chi-mi-vede)
@@ -2406,8 +2406,8 @@ Vuole decidere, voce per voce, chi vede il suo nome, la sua biografia, i suoi re
 **Passaggi**
 
 1. Apra [Privacy e account](https://fdittgen-png.github.io/deskilo/#/me/account) e vada a **Chi mi vede**.
-2. Tocchi una voce: **Su di me**, **Nome e foto**, **Professione e biografia**, **WhatsApp ed e-mail**, **Oggi sul posto** o **Chi può iniziare una conversazione con me**.
-3. Scelga un pubblico, per esempio **Nessuno**, **Membri dei miei posti** o **Membri di posti scelti**, selezioni i posti se ne ha scelti alcuni, e tocchi **Salva**.
+2. Sotto ogni voce ci sono i suoi pubblici: **Nome e foto**, **Professione e biografia**, **Chi può vedere i miei recapiti?**, **Oggi sul posto**, **Chi può scrivermi?** e **I miei orari occupati**.
+3. Tocchi un pubblico, per esempio **Nessuno** o **Membri dei miei posti**: vale subito. **Membri di posti scelti** apre l'elenco dei suoi posti; ne selezioni alcuni e tocchi **Salva**.
 4. Controlli **Come mi vedono gli altri**: mostra il suo profilo come lo legge ciascuno di loro.
 
 **Da sapere**
@@ -2415,7 +2415,7 @@ Vuole decidere, voce per voce, chi vede il suo nome, la sua biografia, i suoi re
 - Nulla è pubblico se non lo sceglie Lei.
 - Allargare un pubblico Le chiede prima una conferma.
 - **Persone bloccate**, più in basso, elenca chi ha bloccato; queste persone non possono vederla né raggiungerla e Lei non può raggiungerle. Tocchi **Sblocca** per annullare.
-- **Chiunque abbia effettuato l'accesso** è offerto solo per alcune voci, come **Nome e foto** e **Professione e biografia**. **WhatsApp ed e-mail** e **Oggi sul posto** non vanno mai oltre i suoi posti.
+- **Chiunque abbia effettuato l'accesso** è offerto solo per alcune voci, come **Nome e foto** e **Professione e biografia**. **Chi può vedere i miei recapiti?** e **Oggi sul posto** non vanno mai oltre i suoi posti.
 
 **Vedi anche:** [Profilo pubblico](#pubblicare-un-profilo-pubblico) · [Chi può vedere i miei dati](#privacy-chi-può-vedere-i-miei-dati)
 
@@ -4736,7 +4736,7 @@ Appartiene a più spazi e vuole tutte le Sue fatture, i Suoi pagamenti e i Suoi 
 1. Apra [Le mie finanze](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances) in Io: si trovano nella pagina **I miei dati**, che si apre dalla Sua foto. Dalle finanze di uno spazio vi porta anche la scheda **Le sue finanze in tutti gli spazi**.
 2. Scelga **Da pagare**, **Pagate**, **Pagamenti** o **Solleciti**.
 3. Se appartiene a più attività, ne tocchi una sulla stessa riga per vedere solo i suoi documenti. Il periodo e il tipo di documento stanno sopra, in fondo alla riga.
-4. Tocchi una fattura per aprirla nella sua attività. **Paga** serve a pagarla online; nel suo menu a tre puntini, **Ho pagato** segnala che l'ha pagata in altro modo.
+4. Tocchi una fattura per aprirla nella sua attività. **Paga** serve a pagarla online; nel suo menu a tre puntini, **Ho pagato** segnala che l'ha pagata in altro modo. Su un telefono anche **Paga** si trova in quel menu.
 
 **Da sapere**
 

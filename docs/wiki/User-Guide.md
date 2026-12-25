@@ -411,7 +411,7 @@ You belong to several businesses and want your own order. Hearts, groups, stars 
 **Steps**
 
 1. Open [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces) and tap the three dots at a place.
-2. Choose **Add to favorites**: the place moves to **Favorites**, at the top of the list.
+2. Choose **Add to favorites**: the place moves to **Favorites**.
 3. Choose **Move to group…** to file it in another group. **New group** is there too, and behind the three dots at the top of the page.
 4. Choose **My review** and give one to five stars, or **No rating** to clear them.
 5. Type in **Search my places** to find one. The sort button offers **My order**, **Recently used**, **Best rated** and **A–Z**; **All**, **Active**, **Requests and visits** and **Past** show only some of them.
@@ -1725,7 +1725,7 @@ You want to write to someone new, or to several people at once.
 
 **Good to know**
 
-- You find people who chose to be reachable: each person decides under **Who can start a conversation with me**.
+- You find people who chose to be reachable: each person decides under **Who can write to me?**.
 - In a group, tap its name to see the members; an administrator can add or remove people, rename it or allow only administrators to post (**Only admins can post**). Anyone can **Leave group**.
 - A long message is limited to 4000 characters.
 - A space is listed once. When you share only its test side, its name carries the mark **DEV**, and so does every conversation inside it.
@@ -1749,7 +1749,7 @@ Someone you did not choose to hear from wrote to you, and you decide what happen
 **Good to know**
 
 - The page says it plainly: these people are outside the ones you chose to be reachable by, and they are not told what you decide.
-- Who may write to you first is set in [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account), at **Who can start a conversation with me**.
+- Who may write to you first is set in [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account), at **Who can write to me?**.
 
 **See also:** [Block someone](#block-someone) · [Who can see my data](#privacy-who-can-see-my-data)
 
@@ -1865,7 +1865,7 @@ You want people outside your spaces to be able to read a few words about you.
 
 **Good to know**
 
-- Anyone with the link, signed in or not, reads your name. Your profession and bio appear too only while **About me** is shown to **Anyone signed in**. Contact details, presence and spaces stay private.
+- Anyone with the link, signed in or not, reads your name. Your profession and bio appear too only while **Profession and bio** is shown to **Anyone signed in**. Contact details, presence and spaces stay private.
 - A link to a profile that is withdrawn or unknown says **This profile is not public.**
 - **How others see me** previews what each audience sees.
 
@@ -2085,7 +2085,7 @@ You want colleagues to reach you on WhatsApp, or to stop sharing the number.
 **Good to know**
 
 - It reads **Not shared** until you set it.
-- Who sees the number is under **WhatsApp and e-mail** in [Who sees me](#choose-who-sees-me).
+- Who sees the number is under **Who can see my contact details?** in [Who sees me](#choose-who-sees-me).
 - The row only appears when your workspace uses WhatsApp.
 
 **See also:** [Who sees me](#choose-who-sees-me)
@@ -2406,8 +2406,8 @@ You want to decide, one item at a time, who sees your name, bio, contact details
 **Steps**
 
 1. Open [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account) and go to **Who sees me**.
-2. Tap an item: **About me**, **Name and photo**, **Profession and bio**, **WhatsApp and e-mail**, **At the place today** or **Who can start a conversation with me**.
-3. Choose an audience, for example **Nobody**, **Members of my places** or **Members of chosen places**, tick places if you chose some, and tap **Save**.
+2. Every item stands with its audiences under it: **Name and photo**, **Profession and bio**, **Who can see my contact details?**, **At the place today**, **Who can write to me?** and **My busy times**.
+3. Tap an audience, for example **Nobody** or **Members of my places**: it holds at once. **Members of chosen places** opens the list of your places; tick some and tap **Save**.
 4. Check **How others see me**: it shows your profile as each of them reads it.
 
 **Good to know**
@@ -2415,7 +2415,7 @@ You want to decide, one item at a time, who sees your name, bio, contact details
 - Nothing is public unless you choose it.
 - Widening an audience asks you to confirm first.
 - **Blocked people** below them lists whoever you blocked; they cannot see or reach you and you cannot reach them. Tap **Unblock** to undo it.
-- **Anyone signed in** is offered only for some items, such as **Name and photo** and **Profession and bio**. **WhatsApp and e-mail** and **At the place today** never go wider than your own places.
+- **Anyone signed in** is offered only for some items, such as **Name and photo** and **Profession and bio**. **Who can see my contact details?** and **At the place today** never go wider than your own places.
 
 **See also:** [Public profile](#publish-a-public-profile) · [Who can see my data](#privacy-who-can-see-my-data)
 
@@ -4736,7 +4736,7 @@ You belong to several spaces and want all your invoices, payments and reminders 
 1. Open [My finances](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances) in Me: they stand in **My data**, behind your picture. From a space's own finances, the card **Your finances across spaces** leads there too.
 2. Choose **Outstanding**, **Paid**, **Payments** or **Reminders**.
 3. If you belong to several businesses, tap one on the same line to see only its documents. The period and the kind of document stand above it, at the end of the line.
-4. Tap an invoice to open it in its business. **Pay** pays it online; behind its three dots, **I have paid** says that you paid it another way.
+4. Tap an invoice to open it in its business. **Pay** pays it online; behind its three dots, **I have paid** says that you paid it another way. On a phone, **Pay** stands behind the three dots too.
 
 **Good to know**
 

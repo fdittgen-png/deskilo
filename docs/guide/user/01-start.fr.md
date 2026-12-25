@@ -350,7 +350,7 @@ Vous appartenez à plusieurs entreprises et voulez votre propre ordre. Les cœur
 **Étapes**
 
 1. Ouvrez [Mes lieux](app:/me/spaces) et touchez les trois points à côté d'un lieu.
-2. Choisissez **Ajouter aux favoris** : le lieu passe dans **Favoris**, en haut de la liste.
+2. Choisissez **Ajouter aux favoris** : le lieu passe dans **Favoris**.
 3. Choisissez **Déplacer vers un groupe…** pour le ranger dans un autre groupe. **Nouveau groupe** s'y trouve aussi, ainsi que dans le menu à trois points en haut de la page.
 4. Choisissez **Mon avis** et donnez une à cinq étoiles, ou **Aucune note** pour les effacer.
 5. Saisissez quelques lettres dans **Rechercher mes lieux** pour en trouver un. Le bouton de tri propose **Mon ordre**, **Utilisés récemment**, **Mieux notés** et **A–Z** ; **Tous**, **Actifs**, **Demandes et visites** et **Passés** choisissent lesquels s'affichent.

@@ -2082,7 +2082,7 @@ Sie gehören mehreren Spaces an und möchten alle Ihre Rechnungen, Zahlungen und
 1. Öffnen Sie in Ich [Meine Finanzen](app:/me/data?view=finances); sie stehen in **Meine Daten**, hinter Ihrem Bild. Aus den Finanzen eines Spaces führt auch die Karte **Ihre Finanzen in allen Workspaces** dorthin.
 2. Wählen Sie **Ausstehend**, **Bezahlt**, **Zahlungen** oder **Erinnerungen**.
 3. Wenn Sie mehreren Betrieben angehören, tippen Sie in derselben Zeile auf einen, um nur seine Dokumente zu sehen. Der Zeitraum und die Art des Dokuments stehen darüber, am Ende der Zeile.
-4. Tippen Sie auf eine Rechnung, um sie in ihrem Betrieb zu öffnen. **Bezahlen** bezahlt sie online; mit **Ich habe bezahlt**, hinter ihren drei Punkten, sagen Sie, dass Sie sie anders bezahlt haben.
+4. Tippen Sie auf eine Rechnung, um sie in ihrem Betrieb zu öffnen. **Bezahlen** bezahlt sie online; mit **Ich habe bezahlt**, hinter ihren drei Punkten, sagen Sie, dass Sie sie anders bezahlt haben. Am Telefon steht auch **Bezahlen** hinter den drei Punkten.
 
 **Gut zu wissen**
 

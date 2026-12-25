@@ -2082,7 +2082,7 @@ You belong to several spaces and want all your invoices, payments and reminders 
 1. Open [My finances](app:/me/data?view=finances) in Me: they stand in **My data**, behind your picture. From a space's own finances, the card **Your finances across spaces** leads there too.
 2. Choose **Outstanding**, **Paid**, **Payments** or **Reminders**.
 3. If you belong to several businesses, tap one on the same line to see only its documents. The period and the kind of document stand above it, at the end of the line.
-4. Tap an invoice to open it in its business. **Pay** pays it online; behind its three dots, **I have paid** says that you paid it another way.
+4. Tap an invoice to open it in its business. **Pay** pays it online; behind its three dots, **I have paid** says that you paid it another way. On a phone, **Pay** stands behind the three dots too.
 
 **Good to know**
 

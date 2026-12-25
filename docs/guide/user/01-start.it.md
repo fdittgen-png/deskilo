@@ -350,7 +350,7 @@ Appartiene a più attività e vuole un ordine tutto suo. Cuori, gruppi, stelle e
 **Passaggi**
 
 1. Apra [I miei posti](app:/me/spaces) e tocchi i tre puntini accanto a un posto.
-2. Scelga **Aggiungi ai preferiti**: il posto passa in **Preferiti**, in cima all'elenco.
+2. Scelga **Aggiungi ai preferiti**: il posto passa in **Preferiti**.
 3. Scelga **Sposta in un gruppo…** per inserirlo in un altro gruppo. **Nuovo gruppo** si trova lì e anche nel menu a tre puntini in alto nella pagina.
 4. Scelga **La mia valutazione** e dia da una a cinque stelle, oppure **Nessuna valutazione** per cancellarle.
 5. Digiti qualche lettera in **Cerca nei miei posti** per trovarne uno. Il pulsante di ordinamento offre **Il mio ordine**, **Usati di recente**, **Meglio valutati** e **A–Z**; **Tutti**, **Attivi**, **Richieste e visite** e **Passati** scelgono quali posti vedere.

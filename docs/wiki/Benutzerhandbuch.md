@@ -411,7 +411,7 @@ Sie gehören mehreren Betrieben an und möchten Ihre eigene Reihenfolge. Herzen,
 **Schritte**
 
 1. Öffnen Sie [Meine Orte](https://fdittgen-png.github.io/deskilo/#/me/spaces) und tippen Sie bei einem Ort auf die drei Punkte.
-2. Wählen Sie **Zu den Favoriten hinzufügen**: Der Ort wandert zu **Favoriten**, ganz oben in der Liste.
+2. Wählen Sie **Zu den Favoriten hinzufügen**: Der Ort wandert zu **Favoriten**.
 3. Wählen Sie **In Gruppe verschieben…**, um ihn in eine andere Gruppe zu legen. **Neue Gruppe** finden Sie dort ebenfalls, außerdem hinter den drei Punkten oben auf der Seite.
 4. Wählen Sie **Meine Bewertung** und vergeben Sie einen bis fünf Sterne, oder **Keine Bewertung**, um sie zu entfernen.
 5. Tragen Sie bei **Meine Orte durchsuchen** etwas ein, um einen Ort zu finden. Die Sortier-Schaltfläche bietet **Meine Reihenfolge**, **Zuletzt genutzt**, **Am besten bewertet** und **A–Z**; mit **Alle**, **Aktiv**, **Anfragen und Besuche** und **Vergangen** wählen Sie aus, welche Sie sehen.
@@ -1725,7 +1725,7 @@ Sie möchten jemandem Neuen schreiben oder mehreren Personen auf einmal.
 
 **Gut zu wissen**
 
-- Sie finden Personen, die sich dafür entschieden haben, erreichbar zu sein: Jede Person entscheidet unter **Wer ein Gespräch mit mir beginnen darf**.
+- Sie finden Personen, die sich dafür entschieden haben, erreichbar zu sein: Jede Person entscheidet unter **Wer kann mir schreiben?**.
 - Tippen Sie in einer Gruppe auf ihren Namen, um die Mitglieder zu sehen; ein Administrator kann Personen hinzufügen oder entfernen, die Gruppe umbenennen oder erlauben, dass nur Administratoren schreiben (**Nur Admins dürfen schreiben**). Jeder kann **Gruppe verlassen**.
 - Eine lange Nachricht ist auf 4000 Zeichen begrenzt.
 - Ein Space steht nur einmal in der Liste. Teilen Sie nur seine Testseite, trägt sein Name das Zeichen **DEV**, ebenso jedes Gespräch darin.
@@ -1749,7 +1749,7 @@ Jemand, von dem Sie nicht hören wollten, hat Ihnen geschrieben, und Sie entsche
 **Gut zu wissen**
 
 - Die Seite sagt es deutlich: Diese Personen gehören nicht zu denen, von denen Sie sich ansprechen lassen wollten, und sie erfahren nicht, was Sie entscheiden.
-- Wer Ihnen zuerst schreiben darf, legen Sie in [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account) bei **Wer ein Gespräch mit mir beginnen darf** fest.
+- Wer Ihnen zuerst schreiben darf, legen Sie in [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account) bei **Wer kann mir schreiben?** fest.
 
 **Siehe auch:** [Jemanden blockieren](#jemanden-blockieren) · [Wer meine Daten sehen kann](#datenschutz-wer-meine-daten-sehen-kann)
 
@@ -1865,7 +1865,7 @@ Sie möchten, dass Menschen außerhalb Ihrer Spaces ein paar Worte über Sie les
 
 **Gut zu wissen**
 
-- Jeder mit dem Link, angemeldet oder nicht, liest Ihren Namen. Ihr Beruf und Ihre Vorstellung erscheinen nur, solange **Über mich** für **Alle Angemeldeten** sichtbar ist. Kontaktdaten, Anwesenheit und Spaces bleiben privat.
+- Jeder mit dem Link, angemeldet oder nicht, liest Ihren Namen. Ihr Beruf und Ihre Vorstellung erscheinen nur, solange **Beruf und Kurzprofil** für **Alle Angemeldeten** sichtbar ist. Kontaktdaten, Anwesenheit und Spaces bleiben privat.
 - Ein Link zu einem zurückgezogenen oder unbekannten Profil sagt **Dieses Profil ist nicht öffentlich.**
 - **Wie andere mich sehen** zeigt vorab, was jedes Publikum sieht.
 
@@ -2085,7 +2085,7 @@ Sie möchten, dass Kolleginnen und Kollegen Sie auf WhatsApp erreichen, oder die
 **Gut zu wissen**
 
 - Es steht auf **Nicht geteilt**, bis Sie es festlegen.
-- Wer die Nummer sieht, legen Sie unter **WhatsApp und E-Mail** in [Wer mich sieht](#wählen-wer-mich-sieht) fest.
+- Wer die Nummer sieht, legen Sie unter **Wer kann meine Kontaktdaten sehen?** in [Wer mich sieht](#wählen-wer-mich-sieht) fest.
 - Die Zeile erscheint nur, wenn Ihr Workspace WhatsApp nutzt.
 
 **Siehe auch:** [Wer mich sieht](#wählen-wer-mich-sieht)
@@ -2406,8 +2406,8 @@ Sie möchten Punkt für Punkt entscheiden, wer Ihren Namen, Ihre Kurzbiografie, 
 **Schritte**
 
 1. Öffnen Sie [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account) und gehen Sie zu **Wer mich sieht**.
-2. Tippen Sie auf einen Punkt: **Über mich**, **Name und Foto**, **Beruf und Kurzprofil**, **WhatsApp und E-Mail**, **Heute am Ort** oder **Wer ein Gespräch mit mir beginnen darf**.
-3. Wählen Sie ein Publikum, zum Beispiel **Niemand**, **Mitglieder meiner Orte** oder **Mitglieder ausgewählter Orte**, haken Sie Orte an, wenn Sie welche gewählt haben, und tippen Sie auf **Speichern**.
+2. Unter jedem Punkt steht, wer ihn sehen kann: **Name und Foto**, **Beruf und Kurzprofil**, **Wer kann meine Kontaktdaten sehen?**, **Heute am Ort**, **Wer kann mir schreiben?** und **Meine belegten Zeiten**.
+3. Tippen Sie auf ein Publikum, zum Beispiel **Niemand** oder **Mitglieder meiner Orte**: Es gilt sofort. **Mitglieder ausgewählter Orte** öffnet die Liste Ihrer Orte; haken Sie welche an und tippen Sie auf **Speichern**.
 4. Prüfen Sie **Wie andere mich sehen**: Dort steht Ihr Profil so, wie es jeder von ihnen liest.
 
 **Gut zu wissen**
@@ -2415,7 +2415,7 @@ Sie möchten Punkt für Punkt entscheiden, wer Ihren Namen, Ihre Kurzbiografie, 
 - Nichts ist öffentlich, es sei denn, Sie wählen es.
 - Wenn Sie ein Publikum erweitern, werden Sie zuerst um Bestätigung gebeten.
 - **Blockierte Personen** unter diesen Einträgen listet, wen Sie blockiert haben; diese Personen können Sie weder sehen noch erreichen, und Sie können sie nicht erreichen. Tippen Sie auf **Blockierung aufheben**, um es rückgängig zu machen.
-- **Alle Angemeldeten** wird nur für manche Einträge angeboten, etwa **Name und Foto** und **Beruf und Kurzprofil**. **WhatsApp und E-Mail** und **Heute am Ort** gehen nie über Ihre eigenen Orte hinaus.
+- **Alle Angemeldeten** wird nur für manche Einträge angeboten, etwa **Name und Foto** und **Beruf und Kurzprofil**. **Wer kann meine Kontaktdaten sehen?** und **Heute am Ort** gehen nie über Ihre eigenen Orte hinaus.
 
 **Siehe auch:** [Öffentliches Profil](#ein-öffentliches-profil-veröffentlichen) · [Wer meine Daten sehen kann](#datenschutz-wer-meine-daten-sehen-kann)
 
@@ -4736,7 +4736,7 @@ Sie gehören mehreren Spaces an und möchten alle Ihre Rechnungen, Zahlungen und
 1. Öffnen Sie in Ich [Meine Finanzen](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances); sie stehen in **Meine Daten**, hinter Ihrem Bild. Aus den Finanzen eines Spaces führt auch die Karte **Ihre Finanzen in allen Workspaces** dorthin.
 2. Wählen Sie **Ausstehend**, **Bezahlt**, **Zahlungen** oder **Erinnerungen**.
 3. Wenn Sie mehreren Betrieben angehören, tippen Sie in derselben Zeile auf einen, um nur seine Dokumente zu sehen. Der Zeitraum und die Art des Dokuments stehen darüber, am Ende der Zeile.
-4. Tippen Sie auf eine Rechnung, um sie in ihrem Betrieb zu öffnen. **Bezahlen** bezahlt sie online; mit **Ich habe bezahlt**, hinter ihren drei Punkten, sagen Sie, dass Sie sie anders bezahlt haben.
+4. Tippen Sie auf eine Rechnung, um sie in ihrem Betrieb zu öffnen. **Bezahlen** bezahlt sie online; mit **Ich habe bezahlt**, hinter ihren drei Punkten, sagen Sie, dass Sie sie anders bezahlt haben. Am Telefon steht auch **Bezahlen** hinter den drei Punkten.
 
 **Gut zu wissen**
 

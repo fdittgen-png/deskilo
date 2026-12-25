@@ -2082,7 +2082,7 @@ Pertenece a varios espacios y quiere ver todas sus facturas, pagos y recordatori
 1. Abra [Mis finanzas](app:/me/data?view=finances) en Yo: están en **Mis datos**, detrás de su foto. Desde las finanzas de un espacio, la tarjeta **Sus finanzas en todos sus espacios** también lleva allí.
 2. Elija **Pendiente**, **Pagadas**, **Pagos** o **Recordatorios**.
 3. Si pertenece a varios negocios, pulse uno en la misma línea para ver solo sus documentos. El periodo y el tipo de documento están encima, al final de la línea.
-4. Pulse una factura para abrirla en el negocio que la emitió. **Pagar** la paga en línea; **He pagado**, en su menú de los tres puntos, indica que la pagó de otra manera.
+4. Pulse una factura para abrirla en el negocio que la emitió. **Pagar** la paga en línea; **He pagado**, en su menú de los tres puntos, indica que la pagó de otra manera. En un teléfono, **Pagar** también está en ese menú.
 
 **Conviene saber**
 

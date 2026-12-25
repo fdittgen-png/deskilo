@@ -2082,7 +2082,7 @@ Vous appartenez à plusieurs espaces et vous voulez toutes vos factures, vos pai
 1. Ouvrez [Mes finances](app:/me/data?view=finances) dans Moi : elles se trouvent sur la page **Mes données**, qui s'ouvre depuis votre photo. Depuis les finances d'un espace, la carte **Vos finances dans tous vos espaces** y mène aussi.
 2. Choisissez **À payer**, **Payées**, **Paiements** ou **Rappels**.
 3. Si vous appartenez à plusieurs entreprises, touchez-en une sur la même ligne pour ne voir que ses documents. La période et le type de document se trouvent au-dessus, au bout de la ligne.
-4. Touchez une facture pour l'ouvrir dans son entreprise. **Payer** sert à la régler en ligne ; dans son menu à trois points, **J’ai payé** signale que vous l'avez payée autrement.
+4. Touchez une facture pour l'ouvrir dans son entreprise. **Payer** sert à la régler en ligne ; dans son menu à trois points, **J’ai payé** signale que vous l'avez payée autrement. Sur un téléphone, **Payer** se trouve aussi dans ce menu.
 
 **Bon à savoir**
 

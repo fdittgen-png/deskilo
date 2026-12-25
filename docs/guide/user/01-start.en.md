@@ -350,7 +350,7 @@ You belong to several businesses and want your own order. Hearts, groups, stars 
 **Steps**
 
 1. Open [My places](app:/me/spaces) and tap the three dots at a place.
-2. Choose **Add to favorites**: the place moves to **Favorites**, at the top of the list.
+2. Choose **Add to favorites**: the place moves to **Favorites**.
 3. Choose **Move to group…** to file it in another group. **New group** is there too, and behind the three dots at the top of the page.
 4. Choose **My review** and give one to five stars, or **No rating** to clear them.
 5. Type in **Search my places** to find one. The sort button offers **My order**, **Recently used**, **Best rated** and **A–Z**; **All**, **Active**, **Requests and visits** and **Past** show only some of them.

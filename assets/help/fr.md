@@ -389,7 +389,7 @@ Vous appartenez à plusieurs entreprises et voulez votre propre ordre. Les cœur
 **Étapes**
 
 1. Ouvrez [Mes lieux](app:/me/spaces) et touchez les trois points à côté d'un lieu.
-2. Choisissez **Ajouter aux favoris** : le lieu passe dans **Favoris**, en haut de la liste.
+2. Choisissez **Ajouter aux favoris** : le lieu passe dans **Favoris**.
 3. Choisissez **Déplacer vers un groupe…** pour le ranger dans un autre groupe. **Nouveau groupe** s'y trouve aussi, ainsi que dans le menu à trois points en haut de la page.
 4. Choisissez **Mon avis** et donnez une à cinq étoiles, ou **Aucune note** pour les effacer.
 5. Saisissez quelques lettres dans **Rechercher mes lieux** pour en trouver un. Le bouton de tri propose **Mon ordre**, **Utilisés récemment**, **Mieux notés** et **A–Z** ; **Tous**, **Actifs**, **Demandes et visites** et **Passés** choisissent lesquels s'affichent.
@@ -1652,7 +1652,7 @@ Vous voulez écrire à quelqu'un de nouveau, ou à plusieurs personnes à la foi
 
 **Bon à savoir**
 
-- Vous trouvez les personnes qui ont choisi d'être joignables : chacune décide sous **Qui peut démarrer une conversation avec moi**.
+- Vous trouvez les personnes qui ont choisi d'être joignables : chacune décide sous **Qui peut m’écrire ?**.
 - Dans un groupe, touchez son nom pour voir les membres ; un administrateur peut ajouter ou retirer des personnes, le renommer ou n'autoriser que les administrateurs à écrire (**Seuls les admins peuvent écrire**). Chacun peut **Quitter le groupe**.
 - Un long message est limité à 4 000 caractères.
 - Un espace n'est listé qu'une fois. Si vous ne partagez que son côté test, son nom porte la marque **DEV**, comme chaque conversation qui s'y tient.
@@ -1675,7 +1675,7 @@ Quelqu'un dont vous n'aviez pas choisi de recevoir des nouvelles vous a écrit, 
 **Bon à savoir**
 
 - La page le dit clairement : ces personnes ne font pas partie de celles par qui vous avez choisi d'être joignable, et elles ne sont pas informées de votre décision.
-- Qui peut vous écrire en premier se règle dans [Confidentialité et compte](app:/me/account), sous **Qui peut démarrer une conversation avec moi**.
+- Qui peut vous écrire en premier se règle dans [Confidentialité et compte](app:/me/account), sous **Qui peut m’écrire ?**.
 
 **Voir aussi:** [Bloquer quelqu'un](help:user.collaborate.block) · [Qui peut voir mes données](help:user.privacy.visibility)
 
@@ -1786,7 +1786,7 @@ Vous voulez que des personnes extérieures à vos espaces puissent lire quelques
 
 **Bon à savoir**
 
-- Toute personne qui a le lien, connectée ou non, lit votre nom. Votre métier et votre présentation n'y figurent que tant que **À propos de moi** est montré à **Toute personne connectée**. Les coordonnées, la présence et les espaces restent privés.
+- Toute personne qui a le lien, connectée ou non, lit votre nom. Votre métier et votre présentation n'y figurent que tant que **Métier et présentation** est montré à **Toute personne connectée**. Les coordonnées, la présence et les espaces restent privés.
 - Le lien vers un profil retiré ou inconnu indique **Ce profil n'est pas public.**
 - **Comment les autres me voient** donne un aperçu de ce que voit chaque public.
 
@@ -1997,7 +1997,7 @@ Vous voulez que vos collègues puissent vous joindre sur WhatsApp, ou cesser de 
 **Bon à savoir**
 
 - La ligne indique **Non partagé** tant que vous ne l'avez pas renseigné.
-- Qui voit le numéro se règle sous **WhatsApp et e-mail** dans [Qui me voit](help:user.privacy.audiences).
+- Qui voit le numéro se règle sous **Qui peut voir mes coordonnées ?** dans [Qui me voit](help:user.privacy.audiences).
 - La ligne n'apparaît que si votre espace utilise WhatsApp.
 
 **Voir aussi:** [Qui me voit](help:user.privacy.audiences)
@@ -2304,8 +2304,8 @@ Vous voulez décider, élément par élément, qui voit votre nom, votre présen
 **Étapes**
 
 1. Ouvrez [Confidentialité et compte](app:/me/account) et allez à **Qui me voit**.
-2. Touchez un élément : **À propos de moi**, **Nom et photo**, **Métier et présentation**, **WhatsApp et e-mail**, **Présent sur place aujourd'hui** ou **Qui peut démarrer une conversation avec moi**.
-3. Choisissez un public, par exemple **Personne**, **Membres de mes lieux** ou **Membres de lieux choisis**, cochez des lieux si vous en avez choisi, et touchez **Enregistrer**.
+2. Sous chaque élément se trouvent ses publics : **Nom et photo**, **Métier et présentation**, **Qui peut voir mes coordonnées ?**, **Présent sur place aujourd'hui**, **Qui peut m’écrire ?** et **Mes heures prises**.
+3. Touchez un public, par exemple **Personne** ou **Membres de mes lieux** : il s'applique aussitôt. **Membres de lieux choisis** ouvre la liste de vos lieux ; cochez-en et touchez **Enregistrer**.
 4. Vérifiez **Comment les autres me voient** : votre profil y apparaît tel que chacun d'eux le lit.
 
 **Bon à savoir**
@@ -2313,7 +2313,7 @@ Vous voulez décider, élément par élément, qui voit votre nom, votre présen
 - Rien n'est public tant que vous ne le choisissez pas.
 - Élargir un public vous demande d'abord de confirmer.
 - **Personnes bloquées**, plus bas, liste les personnes que vous avez bloquées ; elles ne peuvent ni vous voir ni vous joindre, et vous ne pouvez pas les joindre. Touchez **Débloquer** pour annuler.
-- **Toute personne connectée** n'est proposé que pour certains éléments, comme **Nom et photo** et **Métier et présentation**. **WhatsApp et e-mail** et **Présent sur place aujourd'hui** ne vont jamais au-delà de vos propres lieux.
+- **Toute personne connectée** n'est proposé que pour certains éléments, comme **Nom et photo** et **Métier et présentation**. **Qui peut voir mes coordonnées ?** et **Présent sur place aujourd'hui** ne vont jamais au-delà de vos propres lieux.
 
 **Voir aussi:** [Profil public](help:user.privacy.public-profile) · [Qui peut voir mes données](help:user.privacy.visibility)
 
@@ -4521,7 +4521,7 @@ Vous appartenez à plusieurs espaces et vous voulez toutes vos factures, vos pai
 1. Ouvrez [Mes finances](app:/me/data?view=finances) dans Moi : elles se trouvent sur la page **Mes données**, qui s'ouvre depuis votre photo. Depuis les finances d'un espace, la carte **Vos finances dans tous vos espaces** y mène aussi.
 2. Choisissez **À payer**, **Payées**, **Paiements** ou **Rappels**.
 3. Si vous appartenez à plusieurs entreprises, touchez-en une sur la même ligne pour ne voir que ses documents. La période et le type de document se trouvent au-dessus, au bout de la ligne.
-4. Touchez une facture pour l'ouvrir dans son entreprise. **Payer** sert à la régler en ligne ; dans son menu à trois points, **J’ai payé** signale que vous l'avez payée autrement.
+4. Touchez une facture pour l'ouvrir dans son entreprise. **Payer** sert à la régler en ligne ; dans son menu à trois points, **J’ai payé** signale que vous l'avez payée autrement. Sur un téléphone, **Payer** se trouve aussi dans ce menu.
 
 **Bon à savoir**
 

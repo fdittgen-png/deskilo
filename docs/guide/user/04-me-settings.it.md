@@ -192,7 +192,7 @@ Vuole che i colleghi possano raggiungerla su WhatsApp, oppure smettere di condiv
 **Da sapere**
 
 - Indica **Non condiviso** finché non lo imposta.
-- Chi vede il numero si decide sotto **WhatsApp ed e-mail** in [Chi mi vede](help:user.privacy.audiences).
+- Chi vede il numero si decide sotto **Chi può vedere i miei recapiti?** in [Chi mi vede](help:user.privacy.audiences).
 - La riga compare solo quando il suo spazio di lavoro usa WhatsApp.
 
 **Vedi anche:** [Chi mi vede](help:user.privacy.audiences)
@@ -513,8 +513,8 @@ Vuole decidere, voce per voce, chi vede il suo nome, la sua biografia, i suoi re
 **Passaggi**
 
 1. Apra [Privacy e account](app:/me/account) e vada a **Chi mi vede**.
-2. Tocchi una voce: **Su di me**, **Nome e foto**, **Professione e biografia**, **WhatsApp ed e-mail**, **Oggi sul posto** o **Chi può iniziare una conversazione con me**.
-3. Scelga un pubblico, per esempio **Nessuno**, **Membri dei miei posti** o **Membri di posti scelti**, selezioni i posti se ne ha scelti alcuni, e tocchi **Salva**.
+2. Sotto ogni voce ci sono i suoi pubblici: **Nome e foto**, **Professione e biografia**, **Chi può vedere i miei recapiti?**, **Oggi sul posto**, **Chi può scrivermi?** e **I miei orari occupati**.
+3. Tocchi un pubblico, per esempio **Nessuno** o **Membri dei miei posti**: vale subito. **Membri di posti scelti** apre l'elenco dei suoi posti; ne selezioni alcuni e tocchi **Salva**.
 4. Controlli **Come mi vedono gli altri**: mostra il suo profilo come lo legge ciascuno di loro.
 
 **Da sapere**
@@ -522,7 +522,7 @@ Vuole decidere, voce per voce, chi vede il suo nome, la sua biografia, i suoi re
 - Nulla è pubblico se non lo sceglie Lei.
 - Allargare un pubblico Le chiede prima una conferma.
 - **Persone bloccate**, più in basso, elenca chi ha bloccato; queste persone non possono vederla né raggiungerla e Lei non può raggiungerle. Tocchi **Sblocca** per annullare.
-- **Chiunque abbia effettuato l'accesso** è offerto solo per alcune voci, come **Nome e foto** e **Professione e biografia**. **WhatsApp ed e-mail** e **Oggi sul posto** non vanno mai oltre i suoi posti.
+- **Chiunque abbia effettuato l'accesso** è offerto solo per alcune voci, come **Nome e foto** e **Professione e biografia**. **Chi può vedere i miei recapiti?** e **Oggi sul posto** non vanno mai oltre i suoi posti.
 
 **Vedi anche:** [Profilo pubblico](help:user.privacy.public-profile) · [Chi può vedere i miei dati](help:user.privacy.visibility)
 

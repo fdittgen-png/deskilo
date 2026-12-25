@@ -389,7 +389,7 @@ Usted pertenece a varios negocios y quiere su propio orden. Los corazones, los g
 **Pasos**
 
 1. Abra [Mis lugares](app:/me/spaces) y toque los tres puntos de un lugar.
-2. Elija **Añadir a favoritos**: el lugar pasa a **Favoritos**, al principio de la lista.
+2. Elija **Añadir a favoritos**: el lugar pasa a **Favoritos**.
 3. Elija **Mover a un grupo…** para archivarlo en otro grupo. **Nuevo grupo** también está ahí, y en el menú de los tres puntos de la parte superior de la página.
 4. Elija **Mi valoración** y dé de una a cinco estrellas, o **Sin valoración** para borrarlas.
 5. Escriba en **Buscar mis lugares** para encontrar uno. El botón de orden ofrece **Mi orden**, **Usados recientemente**, **Mejor valorados** y **A–Z**; con **Todos**, **Activos**, **Solicitudes y visitas** y **Pasados** elige cuáles ve.
@@ -1652,7 +1652,7 @@ Usted quiere escribir a alguien nuevo, o a varias personas a la vez.
 
 **Conviene saber**
 
-- Encuentra a las personas que han elegido ser localizables: cada persona decide en **Quién puede iniciar una conversación conmigo**.
+- Encuentra a las personas que han elegido ser localizables: cada persona decide en **¿Quién puede escribirme?**.
 - En un grupo, toque su nombre para ver los miembros; un administrador puede añadir o quitar personas, cambiarle el nombre o permitir que solo escriban los administradores (**Solo los admins pueden escribir**). Cualquiera puede **Salir del grupo**.
 - Un mensaje largo está limitado a 4000 caracteres.
 - Un espacio aparece una sola vez. Si usted solo comparte su lado de prueba, su nombre lleva la marca **DEV**, igual que cada conversación dentro de él.
@@ -1675,7 +1675,7 @@ Alguien de quien usted no eligió recibir noticias le ha escrito, y usted decide
 **Conviene saber**
 
 - La página lo dice claramente: estas personas están fuera de aquellas por las que usted eligió ser localizable, y no se les informa de lo que usted decida.
-- Quién puede escribirle primero se fija en [Privacidad y cuenta](app:/me/account), en **Quién puede iniciar una conversación conmigo**.
+- Quién puede escribirle primero se fija en [Privacidad y cuenta](app:/me/account), en **¿Quién puede escribirme?**.
 
 **Véase también:** [Bloquear a alguien](help:user.collaborate.block) · [Quién puede ver mis datos](help:user.privacy.visibility)
 
@@ -1786,7 +1786,7 @@ Usted quiere que las personas ajenas a sus espacios puedan leer unas palabras so
 
 **Conviene saber**
 
-- Cualquiera que tenga el enlace, con sesión iniciada o no, lee su nombre. Su profesión y su presentación solo aparecen mientras **Sobre mí** se muestre a **Cualquiera con sesión iniciada**. Los datos de contacto, la presencia y los espacios siguen siendo privados.
+- Cualquiera que tenga el enlace, con sesión iniciada o no, lee su nombre. Su profesión y su presentación solo aparecen mientras **Profesión y biografía** se muestre a **Cualquiera con sesión iniciada**. Los datos de contacto, la presencia y los espacios siguen siendo privados.
 - Un enlace a un perfil retirado o desconocido dice **Este perfil no es público.**
 - **Cómo me ven los demás** muestra una vista previa de lo que ve cada público.
 
@@ -1997,7 +1997,7 @@ Usted quiere que sus compañeros puedan localizarle por WhatsApp, o dejar de com
 **Conviene saber**
 
 - Dice **No compartido** hasta que lo fije.
-- Quién ve el número se decide en **WhatsApp y correo**, dentro de [Quién me ve](help:user.privacy.audiences).
+- Quién ve el número se decide en **¿Quién puede ver mis datos de contacto?**, dentro de [Quién me ve](help:user.privacy.audiences).
 - La fila solo aparece cuando su espacio usa WhatsApp.
 
 **Véase también:** [Quién me ve](help:user.privacy.audiences)
@@ -2304,8 +2304,8 @@ Usted quiere decidir, elemento por elemento, quién ve su nombre, su biografía,
 **Pasos**
 
 1. Abra [Privacidad y cuenta](app:/me/account) y vaya a **Quién me ve**.
-2. Toque un elemento: **Sobre mí**, **Nombre y foto**, **Profesión y biografía**, **WhatsApp y correo**, **Hoy en el lugar** o **Quién puede iniciar una conversación conmigo**.
-3. Elija un público, por ejemplo **Nadie**, **Miembros de mis lugares** o **Miembros de lugares elegidos**, marque los lugares si eligió algunos y toque **Guardar**.
+2. Debajo de cada elemento están sus públicos: **Nombre y foto**, **Profesión y biografía**, **¿Quién puede ver mis datos de contacto?**, **Hoy en el lugar**, **¿Quién puede escribirme?** y **Mis horas ocupadas**.
+3. Toque un público, por ejemplo **Nadie** o **Miembros de mis lugares**: se aplica al momento. **Miembros de lugares elegidos** abre la lista de sus lugares; marque algunos y toque **Guardar**.
 4. Compruebe **Cómo me ven los demás**: muestra su perfil tal como lo lee cada uno de ellos.
 
 **Conviene saber**
@@ -2313,7 +2313,7 @@ Usted quiere decidir, elemento por elemento, quién ve su nombre, su biografía,
 - Nada es público a menos que usted lo elija.
 - Ampliar un público le pide confirmar antes.
 - **Personas bloqueadas**, debajo de estos elementos, enumera a quienes ha bloqueado; no pueden verle ni localizarle y usted no puede localizarlos a ellos. Toque **Desbloquear** para deshacerlo.
-- **Cualquiera con sesión iniciada** solo se ofrece para algunos elementos, como **Nombre y foto** y **Profesión y biografía**. **WhatsApp y correo** y **Hoy en el lugar** nunca van más allá de sus propios lugares.
+- **Cualquiera con sesión iniciada** solo se ofrece para algunos elementos, como **Nombre y foto** y **Profesión y biografía**. **¿Quién puede ver mis datos de contacto?** y **Hoy en el lugar** nunca van más allá de sus propios lugares.
 
 **Véase también:** [Perfil público](help:user.privacy.public-profile) · [Quién puede ver mis datos](help:user.privacy.visibility)
 
@@ -4521,7 +4521,7 @@ Pertenece a varios espacios y quiere ver todas sus facturas, pagos y recordatori
 1. Abra [Mis finanzas](app:/me/data?view=finances) en Yo: están en **Mis datos**, detrás de su foto. Desde las finanzas de un espacio, la tarjeta **Sus finanzas en todos sus espacios** también lleva allí.
 2. Elija **Pendiente**, **Pagadas**, **Pagos** o **Recordatorios**.
 3. Si pertenece a varios negocios, pulse uno en la misma línea para ver solo sus documentos. El periodo y el tipo de documento están encima, al final de la línea.
-4. Pulse una factura para abrirla en el negocio que la emitió. **Pagar** la paga en línea; **He pagado**, en su menú de los tres puntos, indica que la pagó de otra manera.
+4. Pulse una factura para abrirla en el negocio que la emitió. **Pagar** la paga en línea; **He pagado**, en su menú de los tres puntos, indica que la pagó de otra manera. En un teléfono, **Pagar** también está en ese menú.
 
 **Conviene saber**
 

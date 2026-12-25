@@ -350,7 +350,7 @@ Usted pertenece a varios negocios y quiere su propio orden. Los corazones, los g
 **Pasos**
 
 1. Abra [Mis lugares](app:/me/spaces) y toque los tres puntos de un lugar.
-2. Elija **Añadir a favoritos**: el lugar pasa a **Favoritos**, al principio de la lista.
+2. Elija **Añadir a favoritos**: el lugar pasa a **Favoritos**.
 3. Elija **Mover a un grupo…** para archivarlo en otro grupo. **Nuevo grupo** también está ahí, y en el menú de los tres puntos de la parte superior de la página.
 4. Elija **Mi valoración** y dé de una a cinco estrellas, o **Sin valoración** para borrarlas.
 5. Escriba en **Buscar mis lugares** para encontrar uno. El botón de orden ofrece **Mi orden**, **Usados recientemente**, **Mejor valorados** y **A–Z**; con **Todos**, **Activos**, **Solicitudes y visitas** y **Pasados** elige cuáles ve.
