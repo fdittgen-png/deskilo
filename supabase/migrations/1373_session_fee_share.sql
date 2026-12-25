@@ -511,4 +511,4 @@ revoke execute on function public.session_fee_statement_line_v1(uuid, uuid, int,
 grant execute on function public.session_fee_statement_line_v1(uuid, uuid, int, uuid, jsonb) to authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1372);
+select public.set_deskilo_schema_version(1373);
