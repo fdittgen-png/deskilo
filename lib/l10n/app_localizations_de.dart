@@ -15858,6 +15858,119 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wählen Sie das Adressschema aus der Liste.';
 
   @override
+  String get eInvoiceArrivedAllTheSame => 'Trotzdem ablegen';
+
+  @override
+  String get eInvoiceArrivedAllTheSameAsk =>
+      'Sehen Sie sich die Datei zuerst an. Die Rechnung steht dann in Ihrem Eingang und kann zugeordnet oder abgelehnt werden; bezahlt wird nichts.';
+
+  @override
+  String get eInvoiceArrivedAlreadyHere =>
+      'Schon da: Eine Rechnung dieses Lieferanten mit dieser Nummer ist bereits in DesKilo.';
+
+  @override
+  String get eInvoiceArrivedEmpty => 'Die Datei ist leer.';
+
+  @override
+  String get eInvoiceArrivedEncoding =>
+      'Die Zeichen in dieser Datei sind nicht lesbar.';
+
+  @override
+  String get eInvoiceArrivedFileStem => 'eingegangene Rechnung';
+
+  @override
+  String get eInvoiceArrivedFiled => 'Die Rechnung ist in Ihrem Eingang.';
+
+  @override
+  String get eInvoiceArrivedMissingField =>
+      'Eine Angabe fehlt, die jede Rechnung braucht, etwa Nummer, Datum oder Gesamtbetrag.';
+
+  @override
+  String get eInvoiceArrivedNoData =>
+      'Dieses PDF enthält keine Rechnungsdaten. Öffnen Sie es und geben Sie die Rechnung von Hand ein.';
+
+  @override
+  String get eInvoiceArrivedNoName => 'Dokument ohne Namen';
+
+  @override
+  String get eInvoiceArrivedNotAvailable =>
+      'Ihre Plattform hat diese Datei nicht. Suchen Sie die Rechnung dort.';
+
+  @override
+  String get eInvoiceArrivedNotDelivered =>
+      'Ihre Plattform hat die Datei nicht übergeben. Suchen Sie die Rechnung dort.';
+
+  @override
+  String get eInvoiceArrivedNotFiled =>
+      'Die Rechnung konnte nicht abgelegt werden. Versuchen Sie es noch einmal.';
+
+  @override
+  String get eInvoiceArrivedNotProcessed =>
+      'Ihre Plattform konnte die Rechnung in diesem PDF nicht lesen. Öffnen Sie es und geben Sie die Rechnung von Hand ein.';
+
+  @override
+  String get eInvoiceArrivedNotXml =>
+      'Die Datei ist beschädigt und nicht lesbar.';
+
+  @override
+  String get eInvoiceArrivedOpen => 'Datei speichern';
+
+  @override
+  String get eInvoiceArrivedOpenFailed =>
+      'Die Datei konnte nicht geholt werden. Versuchen Sie es noch einmal.';
+
+  @override
+  String get eInvoiceArrivedOtherCompany =>
+      'An ein anderes Unternehmen gerichtet';
+
+  @override
+  String get eInvoiceArrivedOtherReason =>
+      'Nicht lesbar, aus einem Grund, den diese Version der App nicht kennt.';
+
+  @override
+  String eInvoiceArrivedPlatformSite(String platform) {
+    return 'Zu $platform';
+  }
+
+  @override
+  String get eInvoiceArrivedReading =>
+      'Die angekommenen Rechnungen werden gelesen…';
+
+  @override
+  String get eInvoiceArrivedRejectThere =>
+      'Ihr Lieferant erfährt das nur auf Ihrer Plattform. Lehnen Sie die Rechnung auch dort ab.';
+
+  @override
+  String get eInvoiceArrivedTitle => 'Von Ihrer Plattform angekommen';
+
+  @override
+  String get eInvoiceArrivedTooLarge =>
+      'Die Datei ist zu groß, um gelesen zu werden.';
+
+  @override
+  String get eInvoiceArrivedTooManyDecimals =>
+      'Ein Betrag hat mehr Nachkommastellen, als seine Währung erlaubt.';
+
+  @override
+  String get eInvoiceArrivedTotalsDiffer =>
+      'Die Summen stimmen nicht: Netto plus Steuer ergibt nicht den Gesamtbetrag.';
+
+  @override
+  String get eInvoiceArrivedUnknownType => 'Die Datei ist weder XML noch PDF.';
+
+  @override
+  String get eInvoiceArrivedUnsupportedRoot =>
+      'Die Datei ist keine elektronische Rechnung.';
+
+  @override
+  String get eInvoiceArrivedWaiting =>
+      'Noch nicht gelesen. Beim nächsten Öffnen dieser Seite wird es noch einmal versucht.';
+
+  @override
+  String get eInvoiceArrivedWaitingForOthers =>
+      'Noch nicht gelesen. Wer Ausgaben genehmigt und die Finanzen sieht, legt sie durch Öffnen dieser Seite ab.';
+
+  @override
   String get eInvoiceChannelGapBuyerEndpoint =>
       'die elektronische Adresse des Kunden (BT-49) in seinem Profil';
 
@@ -16064,6 +16177,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get eInvoiceInboxNoCandidate =>
       'Keine erfasste Ausgabe hat diesen Betrag.';
+
+  @override
+  String get eInvoiceInboxPageTitle => 'Empfangene E-Rechnungen';
+
+  @override
+  String get eInvoiceInboxReadIntro =>
+      'E-Rechnungen, die Ihre Lieferanten Ihnen schicken. Wer Ausgaben genehmigt, ordnet sie zu oder lehnt sie ab.';
 
   @override
   String get eInvoiceInboxReason => 'Grund';
@@ -16274,6 +16394,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get eInvoiceSentNotIntact =>
       'Die gespeicherte Kopie des Versendeten ist nicht unversehrt: sie wurde nicht ausgegeben.';
+
+  @override
+  String eInvoiceSentRefusedByPlatform(String reasons) {
+    return 'Die Plattform hat sie abgelehnt: $reasons';
+  }
+
+  @override
+  String get eInvoiceSentTakenByPlatform =>
+      'Von der Plattform angenommen, noch keine Antwort des Kunden.';
 
   @override
   String get eInvoiceSubdivisionField => 'Kreis oder Provinz (z. B. RO-B, MI)';
@@ -16674,6 +16803,52 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Token ist gespeichert (neues eingeben, um es zu ersetzen).';
 
   @override
+  String get einvoiceConnectionAccessRefused =>
+      'Die Plattform hat den Zugang abgelehnt. Kopieren Sie Client-ID und Client-Geheimnis noch einmal aus Ihrem Konto dort, speichern Sie und prüfen Sie erneut.';
+
+  @override
+  String einvoiceConnectionAs(String company) {
+    return 'Verbunden als $company.';
+  }
+
+  @override
+  String get einvoiceConnectionCheck => 'Verbindung prüfen';
+
+  @override
+  String get einvoiceConnectionCheckFailed =>
+      'Die Verbindung wurde nicht geprüft. Versuchen Sie es noch einmal.';
+
+  @override
+  String get einvoiceConnectionConnected => 'Verbunden.';
+
+  @override
+  String get einvoiceConnectionLive => 'Echtes Konto.';
+
+  @override
+  String get einvoiceConnectionNotReachable =>
+      'Die Plattform antwortet nicht. Versuchen Sie es in einigen Minuten noch einmal; bleibt es so, fragen Sie die Plattform.';
+
+  @override
+  String get einvoiceConnectionNotYet =>
+      'Die Verbindung kann noch nicht geprüft werden.';
+
+  @override
+  String get einvoiceConnectionOtherCompany =>
+      'Die Unternehmensnummer dieses Kontos ist nicht die Ihres Unternehmens. Verwenden Sie das Konto Ihres eigenen Unternehmens oder berichtigen Sie die Nummer in Ihren Unternehmensdaten.';
+
+  @override
+  String get einvoiceConnectionSaveFirst =>
+      'Speichern Sie zuerst: Geprüft wird der gespeicherte Zugang.';
+
+  @override
+  String get einvoiceConnectionTest =>
+      'Testkonto: nur zum Ausprobieren, keine echten Rechnungen.';
+
+  @override
+  String get einvoiceConnectionUnexpected =>
+      'Die Antwort kommt nicht von einer Plattform mit der Standardschnittstelle. Prüfen Sie die Adressen, die Sie von Ihrer Plattform haben, speichern Sie und prüfen Sie erneut.';
+
+  @override
   String get einvoiceCustomerSectionHelp =>
       'Wohin Rechnungen für den Kunden gehen: sein Peppol-Zugangspunkt, Portal oder die vereinbarte Upload-API — getrennt von der staatlichen Plattform.';
 
@@ -16704,6 +16879,57 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get einvoiceEnvUat => 'UAT (Testplattform)';
+
+  @override
+  String get einvoiceReceivingCopy =>
+      'Dies ist die Testseite Ihres Unternehmens. Der Empfang kommt nicht von der echten Seite mit: Er ist hier aus, bis Sie ihn einschalten.';
+
+  @override
+  String einvoiceReceivingLastAsked(String when) {
+    return 'Zuletzt gefragt: $when';
+  }
+
+  @override
+  String get einvoiceReceivingNoRight =>
+      'Nur wer die Anbindungen verwalten darf, kann die Verbindung prüfen oder dies ändern.';
+
+  @override
+  String get einvoiceReceivingNotAskedYet =>
+      'Noch nicht gefragt: Das erste Mal ist innerhalb einer Stunde.';
+
+  @override
+  String get einvoiceReceivingNotChanged =>
+      'Der Schalter wurde nicht geändert. Versuchen Sie es noch einmal.';
+
+  @override
+  String get einvoiceReceivingProblemAccess =>
+      'Beim letzten Mal hat die Plattform den Zugang abgelehnt. Prüfen Sie die Verbindung oben.';
+
+  @override
+  String get einvoiceReceivingProblemAddress =>
+      'DesKilo kann die Adresse der Plattform nicht verwenden. Fragen Sie die Plattform nach der richtigen Adresse, speichern Sie sie und prüfen Sie die Verbindung.';
+
+  @override
+  String get einvoiceReceivingProblemReach =>
+      'Beim letzten Mal hat die Plattform nicht geantwortet. DesKilo versucht es von selbst wieder.';
+
+  @override
+  String get einvoiceReceivingProblemUnfinished =>
+      'Beim letzten Mal konnte nicht alles geholt werden. DesKilo versucht es von selbst wieder.';
+
+  @override
+  String get einvoiceReceivingSwitch => 'Rechnungen von Lieferanten empfangen';
+
+  @override
+  String get einvoiceReceivingSwitchHelp =>
+      'DesKilo fragt Ihre Plattform jede Stunde nach neuen Rechnungen.';
+
+  @override
+  String get einvoiceReceivingTitle => 'Verbindung und Empfang';
+
+  @override
+  String get einvoiceReceivingTurnedOn =>
+      'Der Empfang von Lieferantenrechnungen ist jetzt eingeschaltet. Mit dem Schalter unten schalten Sie ihn wieder aus.';
 
   @override
   String get einvoiceTestAccepted =>
@@ -22114,6 +22340,51 @@ class AppLocalizationsDe extends AppLocalizations {
   String frEReportingDocumentUnsupportedCommercialLine(String number) {
     return '$number: eine Position, die diese Version nicht lesen kann';
   }
+
+  @override
+  String get frenchPlatformAddressMissing =>
+      'Tragen Sie die Adresse ein. Sie bekommen sie von Ihrer Plattform.';
+
+  @override
+  String get frenchPlatformLabel => 'Französische Plattform';
+
+  @override
+  String frenchPlatformNotOpened(String address) {
+    return 'Die Seite konnte nicht geöffnet werden. Gehen Sie im Browser zu $address.';
+  }
+
+  @override
+  String get frenchPlatformOpen => 'Konto bei SUPER PDP eröffnen';
+
+  @override
+  String get frenchPlatformOther =>
+      'Eine andere Plattform mit der Standardschnittstelle';
+
+  @override
+  String frenchPlatformPrice(
+    String perInvoice,
+    String perYear,
+    String identity,
+    String date,
+  ) {
+    return 'SUPER PDP berechnet $perInvoice pro Rechnung, mindestens $perYear im Jahr, und $identity für die Identitätsprüfung. Preise vom $date, festgelegt von SUPER PDP.';
+  }
+
+  @override
+  String get frenchPlatformSecretAgain =>
+      'Tragen Sie das Client-Geheimnis noch einmal ein: Das gespeicherte gehört zur bisherigen Plattform.';
+
+  @override
+  String get frenchPlatformStepAccess =>
+      'Legen Sie in diesem Konto einen Zugang für DesKilo an. Sie erhalten eine Client-ID und ein Client-Geheimnis.';
+
+  @override
+  String get frenchPlatformStepAccount =>
+      'Eröffnen Sie bei SUPER PDP ein Konto für Ihr Unternehmen und weisen Sie sich dort aus.';
+
+  @override
+  String get frenchPlatformStepSave =>
+      'Tragen Sie beides unten ein und speichern Sie. Die Adressen kennt DesKilo schon.';
 
   @override
   String get gebuevProcedureAccessBody =>
@@ -43469,6 +43740,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'In diesem Zeitraum gab es keine Steuerschuldnerschaft des Empfängers.';
 
   @override
+  String get receivingDutyLine =>
+      'Seit September 2026 müssen Sie elektronische Rechnungen empfangen können. Wählen Sie eine Plattform.';
+
+  @override
   String recordDisposalAhead(String day) {
     return 'Dies ist nur eine Vorschau auf den $day. Von hier aus kann nichts ausgesondert werden.';
   }
@@ -44792,6 +45067,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Umsatzsteuer dieser Ausgabe wird nicht angenommen: Wählen Sie einen Steuersatz dieses Unternehmens und geben Sie von einem Lieferanten im Ausland berechnete Umsatzsteuer nur als Satz und Betrag des Belegs an.';
 
   @override
+  String get refusalInboxAlreadyHere => 'Diese Rechnung ist schon im Eingang.';
+
+  @override
   String refusalMainStoreExpired(String held, String asked) {
     return 'Das Hauptlager enthält nur $held von den $asked, die dieser Verkauf verlangt, die verkäuflich sind: der Rest ist abgelaufen. Nichts wurde entnommen und der Verkauf wurde nicht bestätigt.';
   }
@@ -44863,6 +45141,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String refusalReceiptRejectionReason(String line) {
     return 'Geben Sie an, warum die Ware der Zeile $line abgelehnt wird.';
   }
+
+  @override
+  String refusalReceivingFeatureOff(String function) {
+    return 'Rechnungen von Lieferanten können nicht empfangen werden, solange die Funktion „$function“ aus ist. Schalten Sie sie zuerst in den Einstellungen ein.';
+  }
+
+  @override
+  String get refusalReceivingIncomplete =>
+      'Der Zugang zu Ihrer Plattform ist nicht vollständig. Füllen Sie alle Felder aus und speichern Sie.';
+
+  @override
+  String get refusalReceivingNotReady =>
+      'Rechnungen von Lieferanten können noch nicht empfangen werden. Prüfen Sie den Zugang zu Ihrer Plattform und speichern Sie ihn noch einmal.';
+
+  @override
+  String get refusalReceivingProvider =>
+      'Nur eine französische Plattform kann Ihnen die Rechnungen Ihrer Lieferanten bringen. Wählen Sie sie als Kanal und speichern Sie.';
 
   @override
   String get refusalRequestOfAnother =>
@@ -49534,6 +49829,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsFunctionDunning =>
       'überfällig, unbezahlt, zahlungsverzug';
+
+  @override
+  String get searchWordsFunctionEinvoiceCustomerDelivery =>
+      'rechnungen empfangen, lieferantenrechnung, eingangsrechnung, elektronische rechnung, plattform';
 
   @override
   String get searchWordsFunctionEmployees =>

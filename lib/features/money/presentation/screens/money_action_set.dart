@@ -27,6 +27,7 @@ import '../widgets/accounting_targets_sheet.dart';
 import '../widgets/bank_statements_sheet.dart';
 import '../widgets/book_periods_sheet.dart';
 import '../widgets/consumption_sheet.dart';
+import '../widgets/einvoice_door.dart';
 import '../widgets/equipment_sheet.dart';
 import '../widgets/expense_repartition_sheet.dart';
 import '../widgets/expense_schedule_sheet.dart';
@@ -442,9 +443,8 @@ class MoneyActionSet {
       if (data.numberSequencesOn && has(['manageBilling']))
         door('accounting-hub-sequences', Icons.pin_outlined,
             l10n.numberSequencesTitle, '/settings/number-sequences'),
-      if (data.invoicingOn && has(['manageIntegrations']))
-        door('accounting-hub-einvoice', Icons.cloud_upload_outlined,
-            l10n.einvoiceConfigTitle, '/einvoice-config'),
+      ...EInvoiceDoor.of(ref.watch(myPermissionsProvider), ref.watch(enabledFeaturesSyncProvider),
+          owner: data.member?.isOwner ?? false),
       // #2365 — the closed periods of the books and the export log, for the
       // owner and those who read the finances or export.
       if (data.accountingPeriodsOn && data.workspace != null)

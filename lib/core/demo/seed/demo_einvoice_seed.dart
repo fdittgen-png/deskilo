@@ -1,24 +1,40 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3963 — the reference business sends e-invoices through the generic
-// channel the app offers a country without a national profile installed
-// (France has none): its channel is configured and its test document was
-// accepted, so the issuing gate is open. One invoice has already gone and
-// its receipt says delivered; Chiara's submission, whose answer was lost, is
-// the one an issuer settles (demo_money_seed.dart). The address is the
-// reserved `.test` domain: it can never reach anybody.
+// The reference business is connected to its French platform, for both ways: one invoice has already gone and its
+// receipt says delivered, Chiara's submission, whose answer was lost, is the one an issuer settles
+// (demo_money_seed.dart), and its suppliers' invoices arrive by themselves (demo_arrived_einvoices_seed.dart). The
+// Demo's platform lives in memory: no address stands here, and nothing is sent anywhere.
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
 
 import '../data/demo_money.dart';
+import 'demo_people_seed.dart';
 
-/// Configures the channel and records the invoice of Ada that already went.
+/// When the platform was last asked for new invoices before [now]: the server asks at 13 minutes past each hour.
+DateTime demoPlatformLastAsked(DateTime now) => now.subtract(
+  Duration(
+    minutes: (now.minute - 13) % 60,
+    seconds: now.second,
+    milliseconds: now.millisecond,
+    microseconds: now.microsecond,
+  ),
+);
+
+/// Connects the platform, with receiving on, and records the invoice of Ada that already went.
 void seedDemoEInvoiceChannel(DemoMoney money, DateTime now) {
   money
-    ..einvoiceGateway = const EInvoiceGatewayConfig(configured: true)
-    ..einvoiceConfig['endpoint'] = 'https://einvoice.example.test/inbox';
+    ..einvoiceGateway = const EInvoiceGatewayConfig(configured: true, provider: EInvoiceProvider.frPa)
+    ..einvoiceConfig.addAll({
+      'provider': EInvoiceProvider.frPa.wire,
+      // without an address the platform is SUPER PDP, the one the app knows
+      EInvoiceField.clientId.wire: 'demo-client',
+      EInvoiceField.clientSecret.wire: 'demo',
+    });
   money.eInvoices
     ..testId = 'demo-einvoice-test'
-    ..testVerdict = EInvoiceTestVerdict.accepted;
+    ..testVerdict = EInvoiceTestVerdict.accepted
+    // a test account of the business's own: nothing leaves the Demo
+    ..connection = const EInvoiceConnection(companyName: demoSpaceName, live: false, numberMatches: true)
+    ..receiving = EInvoiceReceiving(receiving: true, everOn: true, lastAskedAt: demoPlatformLastAsked(now));
   final sent = money.invoices.where((i) => i.id == 'demo-invoice-ada');
   if (sent.isEmpty) return;
   final at = sent.first.issuedAt.add(const Duration(hours: 2));

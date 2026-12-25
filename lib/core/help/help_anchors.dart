@@ -390,6 +390,9 @@ abstract final class HelpAnchor {
   /// Sending an issued invoice, and settling a send whose outcome is unknown.
   static const einvoiceSend = 'user.money.einvoice.send';
 
+  /// Connecting the French platform and receiving suppliers' invoices through it.
+  static const einvoiceReceive = 'user.money.einvoice.receive';
+
   /// The address the document is posted to.
   static const einvoiceEndpoint = 'user.money.einvoice.endpoint';
 
