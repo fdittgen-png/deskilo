@@ -52000,6 +52000,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionNoticesTitle => 'Notices I get';
 
   @override
+  String get sessionPassesAllActivities => 'All activities';
+
+  @override
+  String get sessionPassesSeveralActivities => 'Several activities';
+
+  @override
   String get sessionPlannerAddToDraft => 'Add to the draft';
 
   @override

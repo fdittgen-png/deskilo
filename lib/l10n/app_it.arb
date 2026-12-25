@@ -27956,6 +27956,8 @@
   "sessionNoticesIntro": "Nel suo account e con una notifica. Un posto tenuto per lei e una sessione annullata sono sempre comunicati.",
   "sessionNoticesSaveFailed": "Non è stato possibile salvare la sua scelta. Riprovi.",
   "sessionNoticesTitle": "Avvisi che ricevo",
+  "sessionPassesAllActivities": "Tutte le attività",
+  "sessionPassesSeveralActivities": "Più attività",
   "sessionPlannerAddToDraft": "Aggiungi alla bozza",
   "sessionPlannerBackToDraft": "Torna alla bozza",
   "sessionPlannerBookedCalledOffBody": "Annullate per le persone iscritte, ciascuna rimborsata di quanto le è costato il posto:",

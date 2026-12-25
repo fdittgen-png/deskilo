@@ -52373,6 +52373,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionNoticesTitle => 'Avisos que recibo';
 
   @override
+  String get sessionPassesAllActivities => 'Todas las actividades';
+
+  @override
+  String get sessionPassesSeveralActivities => 'Varias actividades';
+
+  @override
   String get sessionPlannerAddToDraft => 'Añadir al borrador';
 
   @override

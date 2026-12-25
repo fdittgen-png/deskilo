@@ -52554,6 +52554,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionNoticesTitle => 'Meine Hinweise';
 
   @override
+  String get sessionPassesAllActivities => 'Alle Aktivitäten';
+
+  @override
+  String get sessionPassesSeveralActivities => 'Mehrere Aktivitäten';
+
+  @override
   String get sessionPlannerAddToDraft => 'Zum Entwurf hinzufügen';
 
   @override

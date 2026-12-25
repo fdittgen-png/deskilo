@@ -17,6 +17,7 @@ import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:deskilo/features/sessions/domain/session_leaders.dart';
 import 'package:deskilo/features/sessions/domain/session_roster.dart';
 import 'package:deskilo/features/sessions/providers/session_booking_providers.dart';
+import 'package:deskilo/features/sessions/providers/session_product_providers.dart' show InMemorySessionProducts;
 import 'package:deskilo/features/sessions/providers/session_roster_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/presentation/kind_words.dart';
@@ -54,18 +55,22 @@ const activityServices = [
   ),
 ];
 
-/// A category that is the activity [activity].
-ServiceCategory activityCategory(String id, ServiceActivity activity) =>
-    ServiceCategory(id: id, code: id, label: id, sortOrder: 0, retired: false, activity: activity);
+/// The category [id] called [label], which is the activity [activity].
+ServiceCategory activityCategory(String id, String label, ServiceActivity activity) =>
+    ServiceCategory(id: id, code: id, label: label, sortOrder: 0, retired: false, activity: activity);
 
 /// The yoga speaks its kind's words, the languages have a word of their own for who teaches.
 Future<List<ServiceCategory>> activityCategories(CategoryRead read) async => switch (read) {
   CategoryRead.failed => throw StateError('not read'),
-  CategoryRead.plain => [activityCategory('c-yoga', const ServiceActivity()), activityCategory('c-lang', const ServiceActivity())],
+  CategoryRead.plain => [
+    activityCategory('c-yoga', 'Yoga', const ServiceActivity()),
+    activityCategory('c-lang', 'Languages', const ServiceActivity()),
+  ],
   CategoryRead.activities => [
-    activityCategory('c-yoga', const ServiceActivity(variant: 'studio')),
+    activityCategory('c-yoga', 'Yoga', const ServiceActivity(variant: 'studio')),
     activityCategory(
       'c-lang',
+      'Languages',
       const ServiceActivity(
         variant: 'languages',
         words: {
@@ -119,13 +124,15 @@ BookableSession activityClass(ServiceItem s, {List<SessionLeader> leaders = cons
 }
 
 /// The app at [route], [width] wide, with the categories as [read]; Ana gives everything, beside [leaders] in the classes
-/// to book, and [overrides] are the test's own.
+/// to book, [products] are the passes it sells, [without] the features it has off, and [overrides] are the test's own.
 Future<void> pumpActivities(
   WidgetTester tester,
   double width,
   CategoryRead read,
   String route, {
   List<SessionLeader> leaders = const [],
+  InMemorySessionProducts? products,
+  Set<WorkspaceFeature> without = const {},
   List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = Size(width, 900);
@@ -135,9 +142,9 @@ Future<void> pumpActivities(
     ProviderScope(
       key: UniqueKey(),
       overrides: [
-        ...standardTestOverrides(),
+        ...standardTestOverrides(sessionProducts: products),
         enabledFeaturesSyncProvider.overrideWithValue(
-          WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy),
+          {...WorkspaceFeature.values}.difference({WorkspaceFeature.recordingPrivacy, ...without}),
         ),
         serviceActivityBusinessProvider.overrideWith((ref, _) => activityBusiness),
         serviceCategoriesProvider.overrideWith((ref, _) => activityCategories(read)),

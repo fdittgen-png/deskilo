@@ -68608,6 +68608,14 @@
   "@sessionNoticesTitle": {
     "description": "#3639 the dialog: which session notices this person gets"
   },
+  "sessionPassesAllActivities": "All activities",
+  "@sessionPassesAllActivities": {
+    "description": "Heading over the passes that are for everything the business gives"
+  },
+  "sessionPassesSeveralActivities": "Several activities",
+  "@sessionPassesSeveralActivities": {
+    "description": "Heading over the passes that are for more than one activity of the business, such as yoga and languages"
+  },
   "sessionPlannerAddToDraft": "Add to the draft",
   "@sessionPlannerAddToDraft": {
     "description": "#3636 the week planner at the desk: its draft and its publication"

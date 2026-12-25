@@ -27956,6 +27956,8 @@
   "sessionNoticesIntro": "En su cuenta y por notificación. Una plaza guardada para usted y una sesión cancelada siempre se avisan.",
   "sessionNoticesSaveFailed": "No se pudo guardar su elección. Inténtelo de nuevo.",
   "sessionNoticesTitle": "Avisos que recibo",
+  "sessionPassesAllActivities": "Todas las actividades",
+  "sessionPassesSeveralActivities": "Varias actividades",
   "sessionPlannerAddToDraft": "Añadir al borrador",
   "sessionPlannerBackToDraft": "Volver al borrador",
   "sessionPlannerBookedCalledOffBody": "Canceladas para las personas inscritas, reembolsadas de lo que costó su plaza:",

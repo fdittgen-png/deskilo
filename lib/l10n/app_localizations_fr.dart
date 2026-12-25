@@ -52607,6 +52607,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionNoticesTitle => 'Avis que je reçois';
 
   @override
+  String get sessionPassesAllActivities => 'Toutes les activités';
+
+  @override
+  String get sessionPassesSeveralActivities => 'Plusieurs activités';
+
+  @override
   String get sessionPlannerAddToDraft => 'Ajouter au brouillon';
 
   @override

@@ -80174,6 +80174,18 @@ abstract class AppLocalizations {
   /// **'Notices I get'**
   String get sessionNoticesTitle;
 
+  /// Heading over the passes that are for everything the business gives
+  ///
+  /// In en, this message translates to:
+  /// **'All activities'**
+  String get sessionPassesAllActivities;
+
+  /// Heading over the passes that are for more than one activity of the business, such as yoga and languages
+  ///
+  /// In en, this message translates to:
+  /// **'Several activities'**
+  String get sessionPassesSeveralActivities;
+
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:

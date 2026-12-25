@@ -27956,6 +27956,8 @@
   "sessionNoticesIntro": "Im Konto und per Push. Ein für Sie freigehaltener Platz und eine abgesagte Einheit werden immer mitgeteilt.",
   "sessionNoticesSaveFailed": "Ihre Wahl konnte nicht gespeichert werden. Versuchen Sie es erneut.",
   "sessionNoticesTitle": "Meine Hinweise",
+  "sessionPassesAllActivities": "Alle Aktivitäten",
+  "sessionPassesSeveralActivities": "Mehrere Aktivitäten",
   "sessionPlannerAddToDraft": "Zum Entwurf hinzufügen",
   "sessionPlannerBackToDraft": "Zurück zum Entwurf",
   "sessionPlannerBookedCalledOffBody": "Für die Gebuchten abgesagt, jede Person mit dem erstattet, was ihr Platz gekostet hat:",

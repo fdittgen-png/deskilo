@@ -21569,6 +21569,8 @@ const Set<String> uiLabelKeys = {
   'sessionNoticesIntro',
   'sessionNoticesSaveFailed',
   'sessionNoticesTitle',
+  'sessionPassesAllActivities',
+  'sessionPassesSeveralActivities',
   'sessionPlannerAddToDraft',
   'sessionPlannerBackToDraft',
   'sessionPlannerBookedCalledOffBody',

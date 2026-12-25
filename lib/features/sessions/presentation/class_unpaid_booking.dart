@@ -14,11 +14,14 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/open_modal.dart';
+import '../../money/providers/service_category_providers.dart';
+import '../domain/passes_by_activity.dart';
 import '../domain/session_booking.dart';
 import '../domain/session_booking_refusal.dart';
 import '../domain/session_refusal.dart';
@@ -26,6 +29,7 @@ import '../providers/class_directory_provider.dart';
 import '../providers/class_price_providers.dart';
 import '../providers/my_sessions_providers.dart';
 import '../providers/session_booking_providers.dart';
+import '../providers/session_product_providers.dart' show sessionProductsProvider;
 import 'class_buy_dialog.dart';
 import 'class_price_words.dart';
 
@@ -106,28 +110,41 @@ class UnpaidBooking {
     }
   }
 
+  /// The passes on offer under the activity each is for, by what the business says of its products; null while they or the
+  /// categories are not read, which is no reason to hold the purchase up.
+  List<PassGroup<ClassPassOption>> Function(List<ClassPassOption> passes)? _grouping(WidgetRef ref) {
+    final categories = ref.watch(serviceCategoriesProvider(workspaceId)).settled;
+    final products = ref.watch(sessionProductsProvider(workspaceId)).settled;
+    if (categories == null || products == null) return null;
+    final limits = {for (final p in products) p.id: p.categoryIds};
+    return (passes) => passesByActivity(passes, categories, (pass) => limits[pass.id]);
+  }
+
   /// Opens the purchase of a place in the class; a class booked at once is said, a held place is shown by the dialog.
   Future<void> _buy() async {
     if (!_navigator.mounted) return;
     final outcome = await showAppDialog<ClassBuyOutcome>(
       context: _navigator.context,
-      builder: (_) => ClassBuyDialog(
-        directory: _container.read(classDirectoryProvider(workspaceId)),
-        row: ClassListing(
-          id: session.id,
-          workspace: workspaceId,
-          service: session.serviceName,
-          start: session.startsAt,
-          end: session.endsAt,
-          capacity: session.capacity,
-          left: session.placesLeft,
-          price: _price?.priceMinor ?? 0,
-          currency: _price?.currency,
+      builder: (_) => Consumer(
+        builder: (_, ref, _) => ClassBuyDialog(
+          directory: _container.read(classDirectoryProvider(workspaceId)),
+          row: ClassListing(
+            id: session.id,
+            workspace: workspaceId,
+            service: session.serviceName,
+            start: session.startsAt,
+            end: session.endsAt,
+            capacity: session.capacity,
+            left: session.placesLeft,
+            price: _price?.priceMinor ?? 0,
+            currency: _price?.currency,
+          ),
+          format: _format,
+          now: _container.read(clockProvider).now,
+          // the person's invoices of this business, where the purchase is paid
+          onPay: (_) => _router?.push('${Routes.accountActivity}?workspace=$workspaceId'),
+          grouped: _grouping(ref),
         ),
-        format: _format,
-        now: _container.read(clockProvider).now,
-        // the person's invoices of this business, where the purchase is paid
-        onPay: (_) => _router?.push('${Routes.accountActivity}?workspace=$workspaceId'),
       ),
     );
     _container

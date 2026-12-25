@@ -27956,6 +27956,8 @@
   "sessionNoticesIntro": "Dans votre compte et par notification. Une place gardée pour vous et une séance annulée sont toujours signalées.",
   "sessionNoticesSaveFailed": "Votre choix n’a pas pu être enregistré. Réessayez.",
   "sessionNoticesTitle": "Avis que je reçois",
+  "sessionPassesAllActivities": "Toutes les activités",
+  "sessionPassesSeveralActivities": "Plusieurs activités",
   "sessionPlannerAddToDraft": "Ajouter au brouillon",
   "sessionPlannerBackToDraft": "Retour au brouillon",
   "sessionPlannerBookedCalledOffBody": "Annulés pour les personnes inscrites, chacune remboursée de ce que sa place a coûté :",
