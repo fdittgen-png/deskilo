@@ -6,7 +6,7 @@
 -- well: the customer and the category of another business, the function switched off, and an assistant, which may read but
 -- write nothing. Rolled back.
 begin;
-select plan(79);
+select plan(89);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001381' || lpad(n::text, 4, '0'))::uuid;
@@ -227,7 +227,17 @@ insert into typed values
   (17, 'add', pg_temp.work(511, '{"cost_net": 0}'), 'DKG11 {"field": "cost_net", "reason": "not_positive"}', 'a cost before VAT of nothing'),
   (18, 'add', pg_temp.work(511) - 'id', 'DKG11 {"field": "id", "reason": "missing"}', 'an entry without an id'),
   (19, 'convert', pg_temp.work(511) - 'id', 'DKG11 {"field": "id", "reason": "missing"}', 'a conversion without an id'),
-  (20, 'remove', pg_temp.work(511) - 'id', 'DKG11 {"field": "id", "reason": "missing"}', 'a removal without an id');
+  (20, 'remove', pg_temp.work(511) - 'id', 'DKG11 {"field": "id", "reason": "missing"}', 'a removal without an id'),
+  (21, 'create', pg_temp.book(441) - 'starts', 'DKG11 {"field": "starts", "reason": "missing"}', 'a project without a start'),
+  (22, 'create', pg_temp.book(441, '{"hours": 0.004}'), 'DKG11 {"field": "hours", "reason": "not_positive"}', 'hours that round to nothing'),
+  (23, 'create', pg_temp.book(441, '{"budget": 1000000000000}'), 'DKG11 {"field": "budget", "reason": "too_large"}', 'a budget beyond what the book holds'),
+  (24, 'add', pg_temp.work(511) - 'day', 'DKG11 {"field": "day", "reason": "missing"}', 'an entry without a day'),
+  (25, 'add', pg_temp.work(511) - 'minutes', 'DKG11 {"field": "minutes", "reason": "missing"}', 'an entry without minutes'),
+  (26, 'add', pg_temp.work(511, '{"minutes": 525601}'), 'DKG11 {"field": "minutes", "reason": "too_large"}', 'more minutes than a year has'),
+  (27, 'add', pg_temp.work(511) - 'sell', 'DKG11 {"field": "sell", "reason": "missing"}', 'time without a price'),
+  (28, 'add', pg_temp.work(511, '{"sell": 10000000000}'), 'DKG11 {"field": "sell", "reason": "too_large"}', 'a price beyond what the book holds'),
+  (29, 'add', pg_temp.work(511, '{"kind": "Purchase"}'), 'DKG11 {"field": "supplier", "reason": "missing"}', 'a purchase without a supplier'),
+  (30, 'add', pg_temp.work(511, '{"kind": "Event"}'), 'DKG11 {"field": "at_time", "reason": "missing"}', 'an event without a time');
 do $$ begin insert into answers values ('requests before', pg_temp.requests()); end $$;
 select is(pg_temp.got(101, op, data), answer, name || ' is refused by name') from typed order by n;
 select is(pg_temp.requests()::text, (select got from answers where step = 'requests before'), 'a refused request leaves no record');
