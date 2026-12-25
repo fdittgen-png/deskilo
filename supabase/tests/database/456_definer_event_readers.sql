@@ -30,6 +30,8 @@ insert into listed (sig, reason) values
    'callable by the service role only: reads who assigned the payment that takes the first place on the movement, and returns the id of its own record'),
   ('bank_line_unmatch_part(uuid,uuid,bank_statement_lines,uuid,uuid,text,uuid)',
    'callable by the service role only'),
+  ('bank_lines_standing(uuid,date,date)',
+   'callable by the service role only: says of a movement that a match on it waits, nothing of the event'),
   ('business_receivable_rows(uuid)',
    'callable by the service role only'),
   ('clear_sample_data(uuid,uuid)',
