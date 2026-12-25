@@ -20,7 +20,7 @@ enum CoverageStatus { recorded, recorder, excluded, planned }
 /// What a page of one record shows, by the name the app uses for it: the reader of a guide is asked to open the one
 /// they mean.
 enum RecordKind {
-  absence, bill, booking, conversation, count, customer, engagement, invoice, item, level, member, movement, order, organisation,
+  absence, bill, booking, conversation, count, customer, engagement, file, invoice, item, level, member, movement, order, organisation,
   place, plan, project, purchaseOrder, quote, recurringCost, report, request, session, step, supplier, till, vatReturn,
 }
 
@@ -223,7 +223,7 @@ const List<RouteCoverage> routeCoverage = [
   // #4442, #4485 -- Settings > Units of measure, and Master data.
   RouteCoverage('/settings/values', CoverageStatus.planned, owner: '#1884', title: 'settingsWorkspaceTitle'),
   RouteCoverage('/settings/master-data/files', CoverageStatus.planned, owner: '#1884', title: 'featureDataTakeOnTitle'),
-  RouteCoverage('/settings/master-data/files/:id', CoverageStatus.planned, owner: '#1884', title: 'featureDataTakeOnTitle'),
+  RouteCoverage('/settings/master-data/files/:id', CoverageStatus.planned, owner: '#1884', record: RecordKind.file),
   RouteCoverage('/settings/units', CoverageStatus.planned, owner: '#1884', title: 'featureUnitsOfMeasureTitle'),
   RouteCoverage('/settings/devices', CoverageStatus.planned, owner: '#1884', title: 'devicePairingTitle'), RouteCoverage('/settings/customer-links', CoverageStatus.planned, owner: '#1884', title: 'businessLinksAskedTitle'),
   RouteCoverage('/money/bank-accounts', CoverageStatus.planned, owner: '#1884', title: 'bankAccountsTitle'),
