@@ -37776,13 +37776,25 @@
   "@journeyHowClosedWorkspace": {
     "description": "Shown as a text in invoice process sheet (money)."
   },
-  "journeyHowConfirmationMember": "Nothing to do — unless the business recorded the payment for them: then they confirm it in Events, if they have an account.",
+  "journeyHowConfirmationMember": "Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events, if they have an account.",
   "@journeyHowConfirmationMember": {
     "description": "Shown as a text in invoice process sheet (money)."
   },
   "journeyHowConfirmationWorkspace": "Another admin confirms the declared payment; the issuer then matches the registered payment to the invoice (Mark as paid) — a validation rule may hand the match to the validators. Paid more? A credit note. Paid less? Partially paid, the rest owed until paid or written off.",
   "@journeyHowConfirmationWorkspace": {
     "description": "Shown as a text in invoice process sheet (money)."
+  },
+  "journeyHowInMeBusiness": "Business",
+  "@journeyHowInMeBusiness": {
+    "description": "Label of the side that issues the invoice, in the explanation of invoicing opened in Me."
+  },
+  "journeyHowInMeConfirmation": "Nothing to do — unless the business recorded the payment for them: then they confirm it in Events, if they have an account.",
+  "@journeyHowInMeConfirmation": {
+    "description": "What the member does at the confirmation step, in the explanation of invoicing opened in Me."
+  },
+  "journeyHowInMePayment": "Pays online (settled at once) or by transfer, then records the payment so the business knows.",
+  "@journeyHowInMePayment": {
+    "description": "What the member does at the payment step, in the explanation of invoicing opened in Me."
   },
   "journeyHowIntro": "Four steps, the same for every invoice. Each one says whose move it is.",
   "@journeyHowIntro": {
@@ -37800,7 +37812,7 @@
   "@journeyHowMemberLabel": {
     "description": "Shown as a button or chip label in invoice process sheet (money)."
   },
-  "journeyHowPaymentMember": "Pays online (settled at once) or by transfer, then records the payment so the business knows.",
+  "journeyHowPaymentMember": "Pays online (settled at once) or by transfer, then records the payment so the workspace knows.",
   "@journeyHowPaymentMember": {
     "description": "Shown as a text in invoice process sheet (money)."
   },
@@ -37812,7 +37824,7 @@
   "@journeyHowTitle": {
     "description": "Shown as a text in invoices screen (money), and 2 other places."
   },
-  "journeyHowWorkspaceLabel": "Business",
+  "journeyHowWorkspaceLabel": "Workspace",
   "@journeyHowWorkspaceLabel": {
     "description": "Shown as a button or chip label in invoice process sheet (money)."
   },

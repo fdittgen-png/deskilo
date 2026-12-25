@@ -28834,11 +28834,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get journeyHowConfirmationMember =>
-      'Niente da fare — a meno che l\'attività abbia registrato il pagamento per lui: allora lo conferma in Eventi, se ha un account.';
+      'Niente da fare — a meno che lo spazio abbia registrato il pagamento per lui: allora lo conferma in Eventi, se ha un account.';
 
   @override
   String get journeyHowConfirmationWorkspace =>
       'Un altro admin conferma il pagamento dichiarato; l\'emittente abbina poi il pagamento registrato alla fattura (Segna come pagata) — una regola di validazione può affidare l\'abbinamento ai validatori. Pagato di più? Una nota di credito. Di meno? Parzialmente pagata, il resto dovuto fino al pagamento o alla cancellazione.';
+
+  @override
+  String get journeyHowInMeBusiness => 'Attività';
+
+  @override
+  String get journeyHowInMeConfirmation =>
+      'Niente da fare — a meno che l\'attività abbia registrato il pagamento per lui: allora lo conferma in Eventi, se ha un account.';
+
+  @override
+  String get journeyHowInMePayment =>
+      'Paga online (saldato subito) o con bonifico, poi registra il pagamento perché l\'attività lo sappia.';
 
   @override
   String get journeyHowIntro =>
@@ -28857,7 +28868,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get journeyHowPaymentMember =>
-      'Paga online (saldato subito) o con bonifico, poi registra il pagamento perché l\'attività lo sappia.';
+      'Paga online (saldato subito) o con bonifico, poi registra il pagamento perché lo spazio lo sappia.';
 
   @override
   String get journeyHowPaymentWorkspace =>
@@ -28867,7 +28878,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get journeyHowTitle => 'Come funziona la fatturazione';
 
   @override
-  String get journeyHowWorkspaceLabel => 'Attività';
+  String get journeyHowWorkspaceLabel => 'Spazio';
 
   @override
   String journeyIssuerAdminConfirms(String name, String amount) {

@@ -28886,11 +28886,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get journeyHowConfirmationMember =>
-      'Nichts zu tun — außer der Betrieb hat die Zahlung für das Mitglied erfasst: dann bestätigt es sie unter Ereignisse, wenn es ein Konto hat.';
+      'Nichts zu tun — außer der Space hat die Zahlung für das Mitglied erfasst: dann bestätigt es sie unter Ereignisse, wenn es ein Konto hat.';
 
   @override
   String get journeyHowConfirmationWorkspace =>
       'Ein anderer Admin bestätigt die gemeldete Zahlung; der Aussteller ordnet die verbuchte Zahlung dann der Rechnung zu (Als bezahlt markieren) — eine Validierungsregel kann die Zuordnung den Prüfern übergeben. Zu viel gezahlt? Eine Gutschrift. Zu wenig? Teilweise bezahlt, der Rest bleibt geschuldet bis zur Zahlung oder Ausbuchung.';
+
+  @override
+  String get journeyHowInMeBusiness => 'Betrieb';
+
+  @override
+  String get journeyHowInMeConfirmation =>
+      'Nichts zu tun — außer der Betrieb hat die Zahlung für das Mitglied erfasst: dann bestätigt es sie unter Ereignisse, wenn es ein Konto hat.';
+
+  @override
+  String get journeyHowInMePayment =>
+      'Zahlt online (sofort beglichen) oder per Überweisung und erfasst dann die Zahlung, damit der Betrieb Bescheid weiß.';
 
   @override
   String get journeyHowIntro =>
@@ -28909,7 +28920,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get journeyHowPaymentMember =>
-      'Zahlt online (sofort beglichen) oder per Überweisung und erfasst dann die Zahlung, damit der Betrieb Bescheid weiß.';
+      'Zahlt online (sofort beglichen) oder per Überweisung und erfasst dann die Zahlung, damit der Space Bescheid weiß.';
 
   @override
   String get journeyHowPaymentWorkspace =>
@@ -28919,7 +28930,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get journeyHowTitle => 'So funktioniert die Fakturierung';
 
   @override
-  String get journeyHowWorkspaceLabel => 'Betrieb';
+  String get journeyHowWorkspaceLabel => 'Space';
 
   @override
   String journeyIssuerAdminConfirms(String name, String amount) {

@@ -28591,11 +28591,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journeyHowConfirmationMember =>
-      'Nothing to do — unless the business recorded the payment for them: then they confirm it in Events, if they have an account.';
+      'Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events, if they have an account.';
 
   @override
   String get journeyHowConfirmationWorkspace =>
       'Another admin confirms the declared payment; the issuer then matches the registered payment to the invoice (Mark as paid) — a validation rule may hand the match to the validators. Paid more? A credit note. Paid less? Partially paid, the rest owed until paid or written off.';
+
+  @override
+  String get journeyHowInMeBusiness => 'Business';
+
+  @override
+  String get journeyHowInMeConfirmation =>
+      'Nothing to do — unless the business recorded the payment for them: then they confirm it in Events, if they have an account.';
+
+  @override
+  String get journeyHowInMePayment =>
+      'Pays online (settled at once) or by transfer, then records the payment so the business knows.';
 
   @override
   String get journeyHowIntro =>
@@ -28614,7 +28625,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journeyHowPaymentMember =>
-      'Pays online (settled at once) or by transfer, then records the payment so the business knows.';
+      'Pays online (settled at once) or by transfer, then records the payment so the workspace knows.';
 
   @override
   String get journeyHowPaymentWorkspace =>
@@ -28624,7 +28635,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get journeyHowTitle => 'How invoicing works';
 
   @override
-  String get journeyHowWorkspaceLabel => 'Business';
+  String get journeyHowWorkspaceLabel => 'Workspace';
 
   @override
   String journeyIssuerAdminConfirms(String name, String amount) {

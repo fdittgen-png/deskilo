@@ -43979,7 +43979,7 @@ abstract class AppLocalizations {
   /// Shown as a text in invoice process sheet (money).
   ///
   /// In en, this message translates to:
-  /// **'Nothing to do — unless the business recorded the payment for them: then they confirm it in Events, if they have an account.'**
+  /// **'Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events, if they have an account.'**
   String get journeyHowConfirmationMember;
 
   /// Shown as a text in invoice process sheet (money).
@@ -43987,6 +43987,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Another admin confirms the declared payment; the issuer then matches the registered payment to the invoice (Mark as paid) — a validation rule may hand the match to the validators. Paid more? A credit note. Paid less? Partially paid, the rest owed until paid or written off.'**
   String get journeyHowConfirmationWorkspace;
+
+  /// Label of the side that issues the invoice, in the explanation of invoicing opened in Me.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get journeyHowInMeBusiness;
+
+  /// What the member does at the confirmation step, in the explanation of invoicing opened in Me.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to do — unless the business recorded the payment for them: then they confirm it in Events, if they have an account.'**
+  String get journeyHowInMeConfirmation;
+
+  /// What the member does at the payment step, in the explanation of invoicing opened in Me.
+  ///
+  /// In en, this message translates to:
+  /// **'Pays online (settled at once) or by transfer, then records the payment so the business knows.'**
+  String get journeyHowInMePayment;
 
   /// Shown as a text in invoice process sheet (money).
   ///
@@ -44015,7 +44033,7 @@ abstract class AppLocalizations {
   /// Shown as a text in invoice process sheet (money).
   ///
   /// In en, this message translates to:
-  /// **'Pays online (settled at once) or by transfer, then records the payment so the business knows.'**
+  /// **'Pays online (settled at once) or by transfer, then records the payment so the workspace knows.'**
   String get journeyHowPaymentMember;
 
   /// Shown as a text in invoice process sheet (money).
@@ -44033,7 +44051,7 @@ abstract class AppLocalizations {
   /// Shown as a button or chip label in invoice process sheet (money).
   ///
   /// In en, this message translates to:
-  /// **'Business'**
+  /// **'Workspace'**
   String get journeyHowWorkspaceLabel;
 
   /// Shown as a text in invoice journey view (money). Placeholders: {name} (String), {amount} (String).

@@ -175,7 +175,7 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> with FinancePayin
         key: const ValueKey('personal-invoice-process'),
         icon: Icons.account_tree_outlined,
         label: l10n.journeyHowTitle,
-        onPressed: () => showInvoiceProcessSheet(context),
+        onPressed: () => showInvoiceProcessSheet(context, fromMe: true),
       ),
       if (offersSessionHoldings(ref)) // #3633
         BoardTool.keyed(

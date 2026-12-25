@@ -135,6 +135,10 @@ void main() {
           findsOneWidget,
         );
       }
+      // Opened in Me, the same explanation speaks of a business; on a business's own page it says Workspace.
+      final sheet = find.byKey(const ValueKey('invoice-process-sheet'));
+      expect(find.descendant(of: sheet, matching: find.text('Business')), findsNWidgets(4));
+      expect(find.descendant(of: sheet, matching: find.textContaining(RegExp('workspace', caseSensitive: false))), findsNothing);
     },
   );
 
