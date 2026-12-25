@@ -3,6 +3,9 @@
 // #4718 -- the Demo messenger's one in-memory server: the threads, the inbox rows, what each act recorded, and the
 // switches a test turns. The repository extends it, so a test reads and sets these on the repository as before; the
 // units under messenger/ act on it.
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
+import '../../../codes/dk_code.dart';
 import 'demo_messenger_domain.dart';
 import 'demo_messenger_rules.dart';
 
@@ -107,6 +110,23 @@ class DemoMessengerBook {
       forwardedFrom: origin,
       notice: notice,
     );
+  }
+
+  /// The sends that were carried out, by their request id: to whom and with which text.
+  final _sent = <String, ({String to, String body})>{};
+
+  /// Whether [request] was carried out before; if not, it is remembered now. Refused as the server refuses it when the
+  /// request stands for another person, group or text.
+  bool sentBefore(String request, String to, String body) {
+    final stands = _sent[request];
+    if (stands == null) {
+      _sent[request] = (to: to, body: body);
+      return false;
+    }
+    if (stands != (to: to, body: body)) {
+      throw const PostgrestException(message: 'request id already used for another message', code: DkCode.dkg07);
+    }
+    return true;
   }
 
   /// [message] posted at the top of the thread [key].

@@ -42961,6 +42961,10 @@
   "@meMeetingChange": {
     "description": "#4735 M3 the meeting's action and the form's title: its organiser changes it"
   },
+  "meMeetingChangedMeanwhile": "This meeting was changed on another device since you opened it. Read it again, then make your change once more.",
+  "@meMeetingChangedMeanwhile": {
+    "description": "A meeting saved or moved from an older version than the one that stands: nothing was saved."
+  },
   "meMeetingDay": "Day",
   "@meMeetingDay": {
     "description": "#4735 M3 the meeting form: its day"
@@ -43090,6 +43094,10 @@
   "meMeetingPlace": "Where",
   "@meMeetingPlace": {
     "description": "#4735 M3 the meeting form: the place"
+  },
+  "meMeetingReadAgain": "Read again",
+  "@meMeetingReadAgain": {
+    "description": "Button beside meMeetingChangedMeanwhile: loads the meeting as it stands into the form."
   },
   "meMeetingSaveFailed": "The meeting could not be saved. Try again.",
   "@meMeetingSaveFailed": {

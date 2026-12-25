@@ -89,15 +89,16 @@ class DemoMessengerGroups {
     return _b.thread(MessageContextKind.accountGroup, group);
   }
 
-  String send(String group, String body) {
+  /// A message into [group], once for each [request]: the group.
+  String send(String group, String body, String request) {
     _b.guard();
+    if (_b.sentBefore(request, group, body)) return group;
     final key = demoThreadKey(MessageContextKind.accountGroup, group);
-    final id = 'gm-${_b.nextNumber()}';
     _b.threads[key] = [
       _b.message(body, kind: MessageKind.groupMessage),
       ...?_b.threads[key],
     ];
-    return id;
+    return group;
   }
 
   void markRead(String group) {

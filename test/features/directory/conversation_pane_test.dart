@@ -89,9 +89,9 @@ class _Messenger extends FakeMessengerRepository {
   }
 
   @override
-  Future<String> sendAccountMessage(String recipient, String body) async {
+  Future<String> sendAccountMessage(String recipient, String body, {required String requestId}) async {
     await holdSends?.future;
-    return super.sendAccountMessage(recipient, body);
+    return super.sendAccountMessage(recipient, body, requestId: requestId);
   }
 }
 

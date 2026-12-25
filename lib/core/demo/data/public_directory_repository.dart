@@ -233,9 +233,6 @@ class FakeDirectoryRepository
 }
 
 class FakeAccountContactRepository implements AccountContactRepository {
-  FakeAccountContactRepository({DateTime? now})
-    : now = now ?? DateTime.utc(2026, 7, 15);
-  final DateTime now;
   bool available = false;
   final visible = <String, bool>{};
   final employed = <String, bool>{};
@@ -249,7 +246,6 @@ class FakeAccountContactRepository implements AccountContactRepository {
   List<ReachablePerson> Function()? reachableOf;
   final threads = <Map<String, dynamic>>[];
   final notes = <String, List<Map<String, dynamic>>>{};
-  final sent = <({String recipient, String body})>[];
   @override
   Future<bool> availability() async => available;
   @override
@@ -295,16 +291,4 @@ class FakeAccountContactRepository implements AccountContactRepository {
   Future<String?> conversationWith(String recipient) async =>
       threads.where((t) => t['recipient'] == recipient).firstOrNull?['id']
           as String?;
-  @override
-  Future<String> send(String recipient, String body) async {
-    sent.add((recipient: recipient, body: body));
-    final id = await conversationWith(recipient) ?? recipient;
-    notes.putIfAbsent(id, () => []).insert(0, {
-      'id': 'note-${sent.length}',
-      'body': body,
-      'is_mine': true,
-      'created_at': now.toUtc().toIso8601String(),
-    });
-    return id;
-  }
 }
