@@ -3383,6 +3383,22 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 18. Denaro in uscita per una fattura che non si può ancora pagare: tocchi il movimento. DesKilo indica la fattura di quel fornitore dello stesso importo e dice perché attende, per esempio *FN-9, 49,90 €, è bloccata: differisce dalla merce accettata*. Tocchi **Aprire la fattura** per leggerla. La sblocchi, la approvi o la completi in [Acquisti](app:/money/purchases), poi confermi qui il pagamento. **Registrare la fattura del fornitore** serve per una fattura che non ha ancora registrato.
 19. Denaro in uscita per una fattura corretta e pagata: la registri dal movimento con **Registrare la fattura del fornitore**, oppure apra il movimento da cui è stata registrata, poi tocchi **La fattura è corretta e pagata · 793,43 €**. La fattura è approvata e il movimento le è abbinato. Il pulsante c'è quando Lei può approvare quella fattura e la fattura ha la sua data, la valuta del movimento ed esattamente l'importo che ne resta. Altrimenti DesKilo dice perché, per esempio *La fattura è più alta di 10,00 €.* o *In attesa di: Marc, per approvare la fattura*. Se qualcuno modifica la fattura nel frattempo, nulla è approvato e Lei vede la fattura com'è ora.
 
+Una commissione bancaria, con la categoria già scelta:
+
+![](assets/help/images/user-money-bank-cost--f.it.b7eabd466.jpg)
+
+Un movimento come quello del mese scorso, con il pulsante che lo registra allo stesso modo:
+
+![](assets/help/images/user-money-bank-list--f.it.b7eabd466.jpg)
+
+Un movimento ancora da chiarire, in cima all'elenco:
+
+![](assets/help/images/user-money-bank-clarify--f.it.b7eabd466.jpg)
+
+Un accredito di carte con la commissione che la banca ha trattenuto:
+
+![](assets/help/images/user-money-bank-fee--f.it.b7eabd466.jpg)
+
 **Da sapere**
 
 - Sopra ogni estratto una riga dice se è completo: *Iniziale 100,00 € + movimenti 40,00 € = finale 140,00 € · I conti tornano*. Sotto si legge **Segue l’ultimo estratto** oppure quanto manca, per esempio *Mancano 50,00 € tra due estratti*: importi allora l'estratto intermedio. *5 spiegati su 6* conta i movimenti che non attendono più nessuno. L'anteprima dice lo stesso prima di importare un file.
@@ -3634,6 +3650,30 @@ Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’ess
 - Ciascuna parte termina il collegamento con **Termina il collegamento**. Cessano allora i suoi dati, i messaggi dalla scheda e l’elenco di ciò che si noleggia. Le Sue schede e i Suoi documenti restano.
 
 **Vedere anche:** [Clienti fatturati](help:user.money.customers.billing) · [Accesso con account per un cliente fatturato](help:user.money.customers.access)
+
+### Inviare una fattura direttamente a un’azienda collegata
+
+**Destinatari:** Amministratore · Proprietario
+
+Il suo cliente è un’azienda collegata e la sua fattura deve arrivarci senza passare da un PDF. Le serve il diritto di emettere fatture, e il collegamento deve essere confermato.
+
+**Passaggi**
+
+1. Prepari la fattura o la nota di credito come sempre, fino all’ultimo passaggio prima dell’emissione.
+2. Guardi la riga spuntata **Va direttamente a** con il nome dell’azienda. La lasci spuntata per consegnare la fattura; tolga la spunta per inviarla da sé.
+3. Emetta la fattura. Viene consegnata subito dopo, e l’app dice **Consegnata a** con il nome dell’azienda.
+4. Apra la fattura più tardi per vedere a che punto è: **Consegnata a** con il nome e il giorno, oppure **Non consegnata** con **Invia di nuovo**.
+
+**Da sapere**
+
+- **Non consegnata.** La fattura è emessa e resta com’è; solo la strada verso l’altra azienda non ha funzionato, oppure la spunta è stata tolta. **Invia di nuovo** la consegna; per quante volte la invii, l’altra azienda la ha una volta sola.
+- **Lì non si ricevono fatture.** Se l’altra azienda non tiene i suoi acquisti in DesKilo, l’app dice che non riceve fatture qui. Invii il PDF come prima.
+- **Una fattura precedente.** Una fattura emessa prima della conferma del collegamento non parte da sola. La apra, scelga **Altro** e poi **Invia a** con il nome dell’azienda.
+- **Più fatture insieme.** Ogni cliente ha la sua riga, e le fatture vengono consegnate una dopo l’altra. Quelle non consegnate vengono nominate.
+- Lei vede che la fattura è stata consegnata e nient’altro: se l’altra azienda l’ha letta, approvata o pagata, glielo dice lei stessa.
+- La riga manca finché il collegamento attende la sua risposta, e per un cliente collegato a più di un’azienda. Una fattura annullata non si può inviare.
+
+**Vedere anche:** [Lavorare con un’azienda collegata](help:user.money.customers.link) · [Una fattura cliente senza mese](help:user.money.invoices.standalone)
 
 ### Una fattura cliente senza mese
 
@@ -8832,6 +8872,8 @@ Guarda come funziona lo spazio.
 3. Legga le analisi per area, come **Finanze** (**Fatturato**, **Incassato**) e **Spazi e capacità**.
 4. Salvi una vista sotto **Viste**, oppure tocchi **Esporta in PDF**.
 
+![](assets/help/images/user-invoicing-bi--week.it.b7eabd466.jpg)
+
 **Analisi mostrate** sceglie quali analisi mostra la pagina e in che ordine: spunti quelle che vuole e trascini la maniglia di una riga per spostarla (le frecce accanto fanno lo stesso da tastiera). La Sua scelta viene ricordata per Lei in questo spazio, su qualsiasi dispositivo, e si riapre la volta successiva; un indirizzo che nomina analisi, o una vista che apre, prevale per quella visita. **Torna allo standard** la cancella.
 
 **Da sapere**
@@ -8855,9 +8897,11 @@ Vuole sapere quanto erano piene le lezioni, che cosa hanno reso e per quanto tem
 1. Apra [Analisi aziendale](app:/bi) e scelga il periodo. **Settimana** va da lunedì a domenica.
 2. Nell'area dello spazio e della capacità, legga **Riempimento delle lezioni**, **Presenze**, **Non si sono presentati**, **Disdette tardive** e **Ancora in attesa all’inizio**.
 3. Nell'area delle finanze, legga **Importi in fattura per i corsi**, **Incassato per i corsi** e **Valore dei corsi**.
-4. Tocchi una cifra, o **Mostra le righe dietro**, per vedere le lezioni, i documenti, i pagamenti o i posti che la formano. Una riga con la freccia apre la sua lezione.
+4. Tocchi una cifra, o **Mostra le righe dietro**, per vedere le lezioni, i documenti, i pagamenti o i posti che la formano. Una riga con la freccia apre la sua lezione. Se ha concordato compensi con insegnanti autonomi, **Compenso della lezione** sta accanto al valore di una lezione; non ne viene detratto.
 5. Scelga **Insegnante** in **Raggruppa per** per confrontare gli insegnanti.
 6. Sotto **Riempimento delle lezioni**, tocchi **Ore tenute per insegnante** per le ore di ogni insegnante nel periodo.
+
+![](assets/help/images/user-invoicing-bi-classes--rows.it.b7eabd466.jpg)
 
 **Da sapere**
 

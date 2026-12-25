@@ -17375,6 +17375,15 @@
   "linkedBusinessTitle": "Verknüpftes Unternehmen",
   "linkedBusinessUnknown": "Das Unternehmen wurde nicht hinzugefügt: Der gewählte Eintrag wurde nicht gefunden.",
   "linkedBusinessWith": "Verknüpft mit {business}",
+  "linkedDelivered": "Zugestellt an {business}",
+  "linkedDeliveredOn": "Zugestellt an {business} · {day}",
+  "linkedDeliveryCopy": "Nicht zugestellt: Die Kopie eines Betriebs stellt nichts zu",
+  "linkedDeliveryCount": "{done, plural, =0{Keine Rechnung zugestellt} one{{done} Rechnung zugestellt} other{{done} Rechnungen zugestellt}}",
+  "linkedDeliveryNoLink": "Nicht zugestellt: Die beiden Betriebe sind nicht in beide Richtungen verknüpft",
+  "linkedDeliveryNoPurchases": "{business} nimmt hier keine Rechnungen an",
+  "linkedDeliveryNotDelivered": "Nicht zugestellt",
+  "linkedDeliverySendAgain": "Erneut senden",
+  "linkedDeliveryTo": "Geht direkt an {business}",
   "linkedDetailsChanged": "Dieser Lieferant wurde inzwischen geändert. Vergleichen Sie die Angaben erneut.",
   "linkedDetailsDiffer": "Die eigenen Angaben des Unternehmens weichen ab",
   "linkedDetailsNoVat": "Berechnet keine Umsatzsteuer",
@@ -17387,6 +17396,7 @@
   "linkedDetailsUse": "Deren Angaben übernehmen",
   "linkedDetailsVat": "Berechnet Umsatzsteuer",
   "linkedDetailsYours": "Ihre Angaben",
+  "linkedInvoiceSendTo": "An {business} senden",
   "linkedRentalsNoCharge": "noch keine Kosten",
   "linkedRentalsSpan": "Von {from} bis {until}",
   "linkedRentalsTitle": "Was Sie bei verknüpften Unternehmen mieten",
@@ -28412,6 +28422,10 @@
   "sessionRowsCourse": "Kursreihe",
   "@sessionRowsCourse": {
     "description": "What was sold: a place in a course of several dates"
+  },
+  "sessionRowsFee": "Honorar für den Kurs",
+  "@sessionRowsFee": {
+    "description": "What the teachers of a class earn for it together, on a line beside what the class was worth"
   },
   "sessionRowsMembership": "Mitgliedschaft",
   "@sessionRowsMembership": {

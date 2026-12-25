@@ -3383,6 +3383,22 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 18. Argent sorti pour une facture qui ne peut pas encore être payée : touchez le mouvement. DesKilo nomme la facture de ce fournisseur pour le même montant et dit pourquoi elle attend, par exemple *FN-9, 49,90 €, est bloquée : elle diffère des marchandises acceptées*. Touchez **Ouvrir la facture** pour la lire. Débloquez-la, approuvez-la ou complétez-la dans [Achats](app:/money/purchases), puis confirmez le paiement ici. **Saisir la facture du fournisseur** sert pour une facture que vous n'avez pas encore saisie.
 19. Argent sorti pour une facture juste et payée : enregistrez-la depuis le mouvement avec **Saisir la facture du fournisseur**, ou ouvrez le mouvement depuis lequel elle a été saisie, puis touchez **La facture est juste et payée · 793,43 €**. La facture est approuvée et le mouvement en est rapproché. Le bouton est là quand vous pouvez approuver cette facture et que la facture a sa date, la devise du mouvement et exactement le montant qui en reste. Sinon, DesKilo dit pourquoi, par exemple *La facture est plus élevée de 10,00 €.* ou *En attente de : Marc, pour approuver la facture*. Si quelqu'un modifie la facture entre-temps, rien n'est approuvé et vous voyez la facture telle qu'elle est maintenant.
 
+Des frais bancaires, la catégorie est déjà choisie :
+
+![](assets/help/images/user-money-bank-cost--f.fr.b7eabd466.jpg)
+
+Un mouvement comme celui du mois dernier, avec le bouton qui le comptabilise de la même façon :
+
+![](assets/help/images/user-money-bank-list--f.fr.b7eabd466.jpg)
+
+Un mouvement encore à éclaircir, en haut de la liste :
+
+![](assets/help/images/user-money-bank-clarify--f.fr.b7eabd466.jpg)
+
+Un versement de cartes avec les frais que la banque a retenus :
+
+![](assets/help/images/user-money-bank-fee--f.fr.b7eabd466.jpg)
+
 **Bon à savoir**
 
 - Au-dessus de chaque relevé, une ligne dit s'il est complet : *Début 100,00 € + mouvements 40,00 € = fin 140,00 € · Le compte est juste*. En dessous figure **Fait suite au dernier relevé** ou combien il manque, par exemple *50,00 € manquent entre deux relevés* : importez alors le relevé entre les deux. *5 expliqués sur 6* compte les mouvements qui n'attendent plus personne. L'aperçu dit la même chose avant l'import d'un fichier.
@@ -3634,6 +3650,30 @@ Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utili
 - Chaque partie met fin au lien avec **Mettre fin au lien**. Ses données, les messages depuis la fiche et la liste de ce qui est loué s’arrêtent alors. Vos fiches et vos documents restent.
 
 **Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Accès par compte d'un client facturé](help:user.money.customers.access)
+
+### Envoyer une facture directement à une entreprise liée
+
+**Public:** Administrateur·rice · Propriétaire
+
+Votre client est une entreprise liée, et votre facture doit y arriver sans passer par un PDF. Il vous faut le droit d'émettre des factures, et le lien doit être confirmé.
+
+**Étapes**
+
+1. Préparez la facture ou l'avoir comme d'habitude, jusqu'à la dernière étape avant l'émission.
+2. Regardez la ligne cochée **Va directement à** avec le nom de l'entreprise. Laissez-la cochée pour remettre la facture ; décochez-la pour l'envoyer vous-même.
+3. Émettez la facture. Elle est remise aussitôt après, et l'application affiche **Remise à** avec le nom de l'entreprise.
+4. Ouvrez la facture plus tard pour savoir où elle en est : **Remise à** avec le nom et le jour, ou **Non remise** avec **Renvoyer**.
+
+**Bon à savoir**
+
+- **Non remise.** La facture est émise et reste telle quelle ; seul le chemin vers l'autre entreprise n'a pas abouti, ou la ligne a été décochée. **Renvoyer** la remet ; quel que soit le nombre d'envois, l'autre entreprise ne l'a qu'une fois.
+- **Pas de factures reçues là-bas.** Si l'autre entreprise ne tient pas ses achats dans DesKilo, l'application dit qu'elle ne reçoit pas de factures ici. Envoyez le PDF comme avant.
+- **Une facture plus ancienne.** Une facture émise avant la confirmation du lien ne part pas d'elle-même. Ouvrez-la, choisissez **Plus**, puis **Envoyer à** avec le nom de l'entreprise.
+- **Plusieurs factures à la fois.** Chaque client a sa propre ligne, et les factures sont remises l'une après l'autre. Celles qui n'ont pas été remises sont nommées.
+- Vous voyez que la facture a été remise, et rien d'autre : si l'autre entreprise l'a lue, approuvée ou payée, c'est elle qui vous le dit.
+- La ligne manque tant que le lien attend sa réponse, et pour un client lié à plus d'une entreprise. Une facture annulée ne peut pas être envoyée.
+
+**Voir aussi:** [Travailler avec une entreprise liée](help:user.money.customers.link) · [Une facture client sans mois](help:user.money.invoices.standalone)
 
 ### Une facture client sans mois
 
@@ -8832,6 +8872,8 @@ Vous regardez comment l'espace se porte.
 3. Lisez les analyses par domaine, comme **Finances** (**Facturé**, **Encaissé**) et **Espaces et capacité**.
 4. Enregistrez une vue sous **Vues**, ou touchez **Exporter en PDF**.
 
+![](assets/help/images/user-invoicing-bi--week.fr.b7eabd466.jpg)
+
 **Analyses affichées** choisit les analyses que la page montre et leur ordre : cochez celles que vous voulez et faites glisser la poignée d’une ligne pour la déplacer (les flèches à côté font de même au clavier). Votre choix est mémorisé pour vous dans cet espace, sur tout appareil, et s’ouvre de nouveau la fois suivante ; une adresse qui nomme des analyses, ou une vue que vous ouvrez, l’emporte pour cette visite. **Retour au standard** l’efface.
 
 **Bon à savoir**
@@ -8855,9 +8897,11 @@ Vous voulez savoir si vos cours étaient remplis, ce qu'ils ont rapporté et com
 1. Ouvrez [Analyse d’activité](app:/bi) et choisissez la période. **Semaine** va du lundi au dimanche.
 2. Dans le domaine de l'espace et de la capacité, lisez **Remplissage des cours**, **Présence**, **Absents**, **Annulations tardives** et **Encore en attente au début**.
 3. Dans le domaine des finances, lisez **Facturé pour les cours**, **Encaissé pour les cours** et **Valeur des cours**.
-4. Touchez un chiffre, ou **Afficher les lignes derrière**, pour voir les cours, documents, paiements ou places qui le composent. Une ligne avec une flèche ouvre son cours.
+4. Touchez un chiffre, ou **Afficher les lignes derrière**, pour voir les cours, documents, paiements ou places qui le composent. Une ligne avec une flèche ouvre son cours. Si vous avez convenu d'honoraires avec des enseignants indépendants, **Honoraires du cours** figure à côté de la valeur d'un cours ; ils n'en sont pas déduits.
 5. Choisissez **Enseignant** sous **Regrouper par** pour comparer les enseignants.
 6. Sous **Remplissage des cours**, touchez **Heures données par enseignant** pour les heures de chaque enseignant sur la période.
+
+![](assets/help/images/user-invoicing-bi-classes--rows.fr.b7eabd466.jpg)
 
 **Bon à savoir**
 

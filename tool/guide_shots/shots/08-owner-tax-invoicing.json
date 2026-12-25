@@ -1217,6 +1217,63 @@
      ]
     }
    ]
+  },
+  {
+   "id": "user-invoicing-bi",
+   "fresh": true,
+   "link": "space=studio&persona=owner&to=/calendar",
+   "persona": "owner",
+   "view": "phone",
+   "shows": "A studio's analytics for one week, Monday to Sunday: the period and the first figures.",
+   "steps": [
+    {
+     "hash": "#/bi?grain=week&at=-1",
+     "wait": 6000
+    }
+   ],
+   "parts": [
+    {
+     "id": "week",
+     "clip": [
+      0,
+      0,
+      390,
+      700
+     ]
+    }
+   ],
+   "clip": false
+  },
+  {
+   "id": "user-invoicing-bi-classes",
+   "fresh": true,
+   "link": "space=studio&persona=owner&to=/calendar",
+   "persona": "owner",
+   "view": "phone",
+   "shows": "The rows behind the worth of a teacher's classes: the places of a class and, once behind them, its fee.",
+   "steps": [
+    {
+     "viewport": [
+      390,
+      3000
+     ]
+    },
+    {
+     "hash": "#/bi?at=-1&by=practitioner&cards=sessions.value",
+     "wait": 6000
+    },
+    {
+     "click": "Emil",
+     "wait": 3000
+    }
+   ],
+   "parts": [
+    {
+     "id": "rows",
+     "from": "Emil Brandt ·"
+    }
+   ],
+   "clip": false
   }
  ]
 }

@@ -31308,6 +31308,52 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String linkedDelivered(String business) {
+    return 'Remise à $business';
+  }
+
+  @override
+  String linkedDeliveredOn(String business, String day) {
+    return 'Remise à $business · $day';
+  }
+
+  @override
+  String get linkedDeliveryCopy =>
+      'Non remise : la copie d’une entreprise ne remet rien';
+
+  @override
+  String linkedDeliveryCount(int done) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done factures remises',
+      one: '$done facture remise',
+      zero: 'Aucune facture remise',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get linkedDeliveryNoLink =>
+      'Non remise : les deux entreprises ne sont pas liées dans les deux sens';
+
+  @override
+  String linkedDeliveryNoPurchases(String business) {
+    return '$business ne reçoit pas de factures ici';
+  }
+
+  @override
+  String get linkedDeliveryNotDelivered => 'Non remise';
+
+  @override
+  String get linkedDeliverySendAgain => 'Renvoyer';
+
+  @override
+  String linkedDeliveryTo(String business) {
+    return 'Va directement à $business';
+  }
+
+  @override
   String get linkedDetailsChanged =>
       'Ce fournisseur a été modifié entre-temps. Comparez à nouveau les données.';
 
@@ -31349,6 +31395,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get linkedDetailsYours => 'Les vôtres';
+
+  @override
+  String linkedInvoiceSendTo(String business) {
+    return 'Envoyer à $business';
+  }
 
   @override
   String get linkedRentalsNoCharge => 'pas encore de frais';
@@ -53643,6 +53694,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionRowsCourse => 'Stage';
+
+  @override
+  String get sessionRowsFee => 'Honoraires du cours';
 
   @override
   String get sessionRowsMembership => 'Adhésion';

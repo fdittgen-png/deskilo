@@ -32,6 +32,7 @@ import 'invoice_detail_sections.dart';
 import 'invoice_journey_view.dart';
 import 'invoice_payment_code_card.dart';
 import 'invoice_sheet_actions.dart';
+import 'linked_invoice_standing.dart';
 import 'reminder_evidence_list.dart';
 
 /// What the reader asked for after looking at an invoice. The sheet only
@@ -281,6 +282,8 @@ class _InvoiceDetailBody extends ConsumerWidget {
               ..._header(context, status, facts, sections),
               const Divider(height: AppSpacing.xl),
               ..._snapshot(context, facts),
+              if (canIssue)
+                LinkedInvoiceStanding(invoice: invoice, offersOlder: true, onSend: () => Navigator.of(context).pop()),
               const Divider(height: AppSpacing.xl),
 
               ReminderEvidenceList(invoiceId: invoice.id),

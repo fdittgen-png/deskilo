@@ -44,6 +44,11 @@ class InMemorySessionFees implements SessionFeePort {
         details: jsonEncode({'reason': reason.wire, ...more}),
       );
 
+  /// What the teachers of the session [sessionId] earn for it together; null when there is no fee to say, and for whoever
+  /// may not read the fees.
+  ({int minor, String currency})? classFee(String sessionId) =>
+      mayRead ? feeOfClass(books, _rules, _statements, sessionId) : null;
+
   void _authorize() {
     if (!mayRead) throw const PostgrestException(message: 'fees are not for this person', code: DkCode.dkn01);
   }

@@ -325,7 +325,15 @@ void seedFreelancerInvoices(DemoMoney money, DateTime today) {
   }
 
   issue('kessler-a2', 'KC-2026-0002', demoKesslerChiaraId, 'Coaching session', 5000, daysAgo: 20);
-  issue('kessler-a3', 'KC-2026-0003', demoKesslerLindnerId, 'Workshop preparation', 9000, daysAgo: 9, paid: true);
+  issue(
+    _lindnerInvoiceId,
+    'KC-2026-0003',
+    demoKesslerLindnerId,
+    'Workshop preparation',
+    9000,
+    daysAgo: _lindnerInvoiceDaysAgo,
+    paid: true,
+  );
   // Chiara declared her payment of the EUR 60.00 invoice; Bruno has not
   // confirmed it yet: a pending payment event of hers (what the invoicing home
   // counts "to confirm") and the claim on the invoice it names (0797), so it is
@@ -425,6 +433,10 @@ Future<void> seedFreelancerEngagement(
 @visibleForTesting
 const demoLindnerLinkId = 'demo-link-lindner';
 
+/// The invoice Kessler Conseil delivered to Lindner Beratung on the day it was issued, since the link was confirmed.
+const _lindnerInvoiceId = 'kessler-a3';
+const _lindnerInvoiceDaysAgo = 9;
+
 /// How many days ago Bruno asked, and how many days Ada took to confirm.
 const _lindnerAskedDaysAgo = 20;
 const _lindnerAnsweredAfterDays = 1;
@@ -486,6 +498,23 @@ Future<bool> demoAdminOf(DemoFixture fixture, String workspaceId) async {
   final m = await _mine(fixture, workspaceId);
   return m != null && (m.isAdmin || m.isOwner);
 }
+
+/// The deliveries of invoices between the Demo's linked businesses: Kessler Conseil's invoice for Lindner Beratung went,
+/// and what the visitor sends from the open business ([workspaceId]) goes at [now].
+FakeLinkedInvoices demoLinkedInvoices(
+  DemoFixture fixture, {
+  required String? Function() workspaceId,
+  required DateTime Function() now,
+}) => FakeLinkedInvoices(
+  workspaceId: workspaceId,
+  invoicesOf: (id) => fixture.space(DemoSpaceKey.of(id)).money.invoiceQueries.fetchInvoices(id),
+  linksOf: demoBillingPartyLinks(fixture).linksOf,
+  now: now,
+)..seedDelivered(
+  demoFreelancerSpaceId,
+  _lindnerInvoiceId,
+  fixture.seededAt.subtract(const Duration(days: _lindnerInvoiceDaysAgo)),
+);
 
 FakeBillingPartyLinkRepository _seedLinks(DemoFixture fixture) {
   final repository = FakeBillingPartyLinkRepository(

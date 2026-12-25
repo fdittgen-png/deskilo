@@ -159,6 +159,7 @@
   "user.money.customers.billing": "Rechnungskunden",
   "user.money.customers.access": "Kontozugang für einen Rechnungskunden",
   "user.money.customers.link": "Mit einem verknüpften Unternehmen arbeiten",
+  "user.money.invoices.linked": "Eine Rechnung direkt an ein verknüpftes Unternehmen senden",
   "user.money.invoices.standalone": "Eine Kundenrechnung ohne Monat",
   "user.money.invoices.goods": "Waren auf einer Rechnung",
   "user.money.invoices.credit-note": "Gutschriften",

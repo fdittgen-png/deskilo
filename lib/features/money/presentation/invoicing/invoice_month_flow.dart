@@ -51,6 +51,7 @@ import '../period_label.dart';
 import '../screens/money_view_data.dart';
 import '../widgets/e_invoice_sheet.dart';
 import '../widgets/einvoice_gaps_warning.dart';
+import '../widgets/linked_delivery.dart';
 import '../widgets/seller_facts_sheet.dart';
 import 'invoice_month_parts.dart';
 import 'invoice_month_result.dart';
@@ -203,6 +204,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
     // the page is locked before the bills are read again: whoever is issued is whoever was read.
     final going = {for (final e in widget.entries) if (_state.isSelected(e.memberId)) e.memberId: e.kind};
     if (going.isEmpty || _state.busy) return;
+    _delivery = LinkedDeliveryRun(ref, context, _straight, widget.workspaceId);
     _state.started();
     if (!await _stillAsReviewed([...going.keys])) {
       if (mounted) _state.stopped();
@@ -275,6 +277,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
   }
 
   void _finish(MonthIssueReport report) {
+    unawaited(_delivery?.deliver({for (final m in report.issued) m: ?report.invoiceOf(m)}));
     ref
       ..invalidate(invoicesProvider)
       ..invalidate(invoicingOverviewProvider);
@@ -287,11 +290,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
   }
 
   Future<void> _proforma(String memberId) async {
-    final invoice = await proformaForMonth(
-      ref,
-      memberId: memberId,
-      period: widget.period,
-    );
+    final invoice = await proformaForMonth(ref, memberId: memberId, period: widget.period);
     if (!mounted || invoice == null) return;
     await shareProforma(context, ref, invoice);
   }
@@ -372,23 +371,15 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
                 const SizedBox(height: AppSpacing.md),
               ],
               KitLabel(
-                l10n.invoiceMonthSelected(
-                  chosen.length,
-                  widget.entries.length,
-                  amount,
-                ),
+                l10n.invoiceMonthSelected(chosen.length, widget.entries.length, amount),
               ),
               if (_state.needsFixCount > 0)
                 Padding(
                   padding: const EdgeInsets.only(top: AppSpacing.xs),
                   child: Text(
-                    l10n.invoiceMonthNeedsFixCount(
-                      _state.needsFixCount,
-                    ),
+                    l10n.invoiceMonthNeedsFixCount(_state.needsFixCount),
                     key: const ValueKey('invoice-month-needs-fix-count'),
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
+                    style: TextStyle(color: Theme.of(context).colorScheme.error),
                   ),
                 ),
               if (_state.uncheckedCount > 0) // #4948 who this run leaves out, said before it starts
@@ -404,7 +395,12 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
               ),
               RowList(
                 rows: [
-                  for (final e in widget.entries) _line(context, e, money),
+                  for (final e in widget.entries)
+                    Column(children: [
+                      _line(context, e, money),
+                      if (_state.isSelected(e.memberId))
+                        LinkedDeliveryLine(workspaceId: widget.workspaceId, memberId: e.memberId, choice: _straight, enabled: !_state.busy),
+                    ]),
                 ],
               ),
             ],
@@ -445,10 +441,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
             caption: fix
                 ? Text(
                     l10n.invoiceMonthNeedsFixLine(
-                      monthMissingWords(
-                        l10n,
-                        _state.customerMissing(e.memberId),
-                      ),
+                      monthMissingWords(l10n, _state.customerMissing(e.memberId)),
                     ),
                     key: ValueKey('invoice-month-status-${e.memberId}'),
                     style: TextStyle(
@@ -486,6 +479,10 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
       ],
     );
   }
+
+  /// Which linked customers get their invoice straight away, and the deliveries of the last press of Issue.
+  final _straight = LinkedDeliveryChoice();
+  LinkedDeliveryRun? _delivery;
 
   Widget _result(BuildContext context, MonthIssueReport report) =>
       MonthResultView(
