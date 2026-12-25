@@ -63610,6 +63610,12 @@ abstract class AppLocalizations {
   /// **'Cost before VAT'**
   String get projectsFieldCost;
 
+  /// What a project may cost, before VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Cost budget'**
+  String get projectsFieldCostBudget;
+
   /// What a supplier asks for an hour, before VAT
   ///
   /// In en, this message translates to:
@@ -63633,6 +63639,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Planned hours'**
   String get projectsFieldHours;
+
+  /// The member who leads a project
+  ///
+  /// In en, this message translates to:
+  /// **'Lead'**
+  String get projectsFieldLead;
 
   /// Label of the field naming a project or a project entry.
   ///
@@ -63669,6 +63681,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Supplier · Deskilo or external'**
   String get projectsFieldSupplier;
+
+  /// What a project supplies: general services, or work on a building or land
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of service'**
+  String get projectsFieldSupply;
 
   /// The label of the field that takes how long a piece of work took
   ///
@@ -63735,6 +63753,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Time'**
   String get projectsKindTime;
+
+  /// Under the field "Lead" of a project: the chosen member left meanwhile
+  ///
+  /// In en, this message translates to:
+  /// **'This person is no longer active here. Choose someone else, or Nobody.'**
+  String get projectsLeadGone;
 
   /// Button that turns a scheduled event into billable time.
   ///
@@ -63808,6 +63832,12 @@ abstract class AppLocalizations {
   /// **'{label} · {rate}/h'**
   String projectsRate(String label, String rate);
 
+  /// Under the field "VAT rate" of a project: the chosen rate was switched off meanwhile
+  ///
+  /// In en, this message translates to:
+  /// **'This rate is no longer in use. Choose another one, or the usual rate.'**
+  String get projectsRateGone;
+
   /// Tooltip of the button that reads the projects again.
   ///
   /// In en, this message translates to:
@@ -63879,6 +63909,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading suppliers…'**
   String get projectsSuppliersLoading;
+
+  /// A kind of service of a project
+  ///
+  /// In en, this message translates to:
+  /// **'General services'**
+  String get projectsSupplyGeneral;
+
+  /// A kind of service of a project
+  ///
+  /// In en, this message translates to:
+  /// **'Work on a building or land'**
+  String get projectsSupplyProperty;
+
+  /// Under the field "Kind of service" of a project: the server does not know the choice
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one of the two kinds of service.'**
+  String get projectsSupplyUnknown;
+
+  /// Under the field "Kind of service" of a project: what the choice is for
+  ///
+  /// In en, this message translates to:
+  /// **'It decides which country’s VAT applies for customers abroad.'**
+  String get projectsSupplyWhy;
 
   /// Under the empty time field
   ///

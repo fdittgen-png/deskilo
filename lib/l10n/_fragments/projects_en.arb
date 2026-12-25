@@ -484,5 +484,41 @@
   "projectsFieldBudget": "Budget before VAT",
   "@projectsFieldBudget": {
     "description": "What a project may come to, before VAT"
+  },
+  "projectsFieldLead": "Lead",
+  "@projectsFieldLead": {
+    "description": "The member who leads a project"
+  },
+  "projectsFieldCostBudget": "Cost budget",
+  "@projectsFieldCostBudget": {
+    "description": "What a project may cost, before VAT"
+  },
+  "projectsFieldSupply": "Kind of service",
+  "@projectsFieldSupply": {
+    "description": "What a project supplies: general services, or work on a building or land"
+  },
+  "projectsSupplyGeneral": "General services",
+  "@projectsSupplyGeneral": {
+    "description": "A kind of service of a project"
+  },
+  "projectsSupplyProperty": "Work on a building or land",
+  "@projectsSupplyProperty": {
+    "description": "A kind of service of a project"
+  },
+  "projectsSupplyWhy": "It decides which country’s VAT applies for customers abroad.",
+  "@projectsSupplyWhy": {
+    "description": "Under the field \"Kind of service\" of a project: what the choice is for"
+  },
+  "projectsLeadGone": "This person is no longer active here. Choose someone else, or Nobody.",
+  "@projectsLeadGone": {
+    "description": "Under the field \"Lead\" of a project: the chosen member left meanwhile"
+  },
+  "projectsSupplyUnknown": "Choose one of the two kinds of service.",
+  "@projectsSupplyUnknown": {
+    "description": "Under the field \"Kind of service\" of a project: the server does not know the choice"
+  },
+  "projectsRateGone": "This rate is no longer in use. Choose another one, or the usual rate.",
+  "@projectsRateGone": {
+    "description": "Under the field \"VAT rate\" of a project: the chosen rate was switched off meanwhile"
   }
 }

@@ -188,6 +188,7 @@ import 'routing/demo_routing_features.dart'
         profileRepositoryProvider,
         workspaceAccessRepositoryProvider,
         workspaceExportRepositoryProvider;
+import 'routing/demo_viewer.dart';
 import 'seed/demo_house_seed.dart' show demoHouseCountry, demoHouseCurrency;
 import 'seed/demo_organisation_seed.dart';
 import 'seed/demo_reachable_seed.dart';
@@ -291,7 +292,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
       // The repositories. Each of these would otherwise be constructed
       // from `Supabase.instance.client`; inside this scope none of them
       // is, so an external effect is impossible rather than refused.
-      authRepositoryProvider.overrideWithValue(fixture.auth), sessionSourceFromAuth, taskContextFromWorkspace, captureReaderNameFromProfile, enabledFeatureKeysFromWorkspace, ...realtimeWiringFromApp, ...recorderTargetsFromApp, ...featureSheetsFromApp, ...projectsDoorFromApp((sales, bills) => demoProjects(sales, bills, vatPercent: () => fixture.money.defaultVatPercent, visit: fixture), schedules: (projects) => demoProjectSchedule(projects, visit: fixture)), // #2495 #4158
+      authRepositoryProvider.overrideWithValue(fixture.auth), sessionSourceFromAuth, taskContextFromWorkspace, captureReaderNameFromProfile, enabledFeatureKeysFromWorkspace, ...realtimeWiringFromApp, ...recorderTargetsFromApp, ...featureSheetsFromApp, ...projectsDoorFromApp((sales, bills, ref) => demoProjects(sales, bills, vatPercent: () => fixture.money.defaultVatPercent, visit: fixture, viewer: DemoViewer.of(ref)), schedules: (projects) => demoProjectSchedule(projects, visit: fixture)), // #2495 #4158
       workbookOriginRepositoryProvider.overrideWithValue(FakeWorkbookOriginRepository()),
       oauthConsentRepositoryProvider.overrideWithValue(FakeOAuthConsentRepository()),
       ...demoAssistantOverrides(fixture), // #3962 — identity, assistants, their requests

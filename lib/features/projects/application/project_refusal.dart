@@ -26,6 +26,10 @@ enum RefusedField {
   costNet('cost_net'),
   supplier('supplier'),
   category('category'),
+  lead('lead'),
+  supply('supply'),
+  vatRate('vat_rate_id'),
+  costBudget('cost_budget'),
 
   /// The invoice draft asked for.
   draft('draft'),

@@ -41592,6 +41592,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsFieldCost => 'Coût HT';
 
   @override
+  String get projectsFieldCostBudget => 'Budget de coûts';
+
+  @override
   String get projectsFieldCostHourly => 'Coût HT / h';
 
   @override
@@ -41602,6 +41605,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsFieldHours => 'Heures prévues';
+
+  @override
+  String get projectsFieldLead => 'Responsable';
 
   @override
   String get projectsFieldName => 'Nom';
@@ -41620,6 +41626,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsFieldSupplier => 'Fournisseur · Deskilo ou externe';
+
+  @override
+  String get projectsFieldSupply => 'Type de prestation';
 
   @override
   String get projectsFieldTime => 'Durée';
@@ -41657,6 +41666,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsKindTime => 'Temps';
+
+  @override
+  String get projectsLeadGone =>
+      'Cette personne n’est plus active ici. Choisissez quelqu’un d’autre ou « Personne ».';
 
   @override
   String get projectsLogTime => 'Saisir comme temps facturable';
@@ -41704,6 +41717,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get projectsRateGone =>
+      'Ce taux n’est plus utilisé. Choisissez-en un autre ou le taux habituel.';
+
+  @override
   String get projectsRefresh => 'Actualiser les projets';
 
   @override
@@ -41743,6 +41760,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsSuppliersLoading => 'Chargement des fournisseurs…';
+
+  @override
+  String get projectsSupplyGeneral => 'Prestations générales';
+
+  @override
+  String get projectsSupplyProperty => 'Travaux sur un bâtiment ou un terrain';
+
+  @override
+  String get projectsSupplyUnknown =>
+      'Choisissez l’un des deux types de prestation.';
+
+  @override
+  String get projectsSupplyWhy =>
+      'Il détermine la TVA de quel pays s’applique aux clients à l’étranger.';
 
   @override
   String get projectsTimeHint => 'Par exemple 2 j, 7,5 h, 1:30 ou 90 min';

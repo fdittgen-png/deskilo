@@ -41542,6 +41542,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsFieldCost => 'Kosten ohne MwSt.';
 
   @override
+  String get projectsFieldCostBudget => 'Kostenbudget';
+
+  @override
   String get projectsFieldCostHourly => 'Kosten ohne MwSt. / h';
 
   @override
@@ -41552,6 +41555,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsFieldHours => 'Geplante Stunden';
+
+  @override
+  String get projectsFieldLead => 'Leitung';
 
   @override
   String get projectsFieldName => 'Bezeichnung';
@@ -41570,6 +41576,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsFieldSupplier => 'Lieferant · Deskilo oder extern';
+
+  @override
+  String get projectsFieldSupply => 'Art der Leistung';
 
   @override
   String get projectsFieldTime => 'Zeit';
@@ -41607,6 +41616,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsKindTime => 'Zeit';
+
+  @override
+  String get projectsLeadGone =>
+      'Diese Person ist hier nicht mehr aktiv. Wählen Sie eine andere oder „Niemand“.';
 
   @override
   String get projectsLogTime => 'Als abrechenbare Zeit erfassen';
@@ -41654,6 +41667,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get projectsRateGone =>
+      'Dieser Satz wird nicht mehr verwendet. Wählen Sie einen anderen oder den üblichen Satz.';
+
+  @override
   String get projectsRefresh => 'Projekte aktualisieren';
 
   @override
@@ -41692,6 +41709,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsSuppliersLoading => 'Lieferanten werden geladen…';
+
+  @override
+  String get projectsSupplyGeneral => 'Allgemeine Leistungen';
+
+  @override
+  String get projectsSupplyProperty =>
+      'Arbeiten an einem Gebäude oder Grundstück';
+
+  @override
+  String get projectsSupplyUnknown =>
+      'Wählen Sie eine der beiden Arten der Leistung.';
+
+  @override
+  String get projectsSupplyWhy =>
+      'Davon hängt ab, die Mehrwertsteuer welches Landes bei Kunden im Ausland gilt.';
 
   @override
   String get projectsTimeHint => 'Zum Beispiel 2 T, 7,5 h, 1:30 oder 90 min';

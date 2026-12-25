@@ -85,5 +85,14 @@
   "projectsFieldStart": "Inicio",
   "projectsFieldDuration": "Duración",
   "projectsFieldHours": "Horas previstas",
-  "projectsFieldBudget": "Presupuesto sin IVA"
+  "projectsFieldBudget": "Presupuesto sin IVA",
+  "projectsFieldLead": "Responsable",
+  "projectsFieldCostBudget": "Presupuesto de costes",
+  "projectsFieldSupply": "Tipo de servicio",
+  "projectsSupplyGeneral": "Servicios generales",
+  "projectsSupplyProperty": "Trabajos en un edificio o terreno",
+  "projectsSupplyWhy": "Determina el IVA de qué país se aplica a los clientes en el extranjero.",
+  "projectsLeadGone": "Esta persona ya no está activa aquí. Elija a otra o «Nadie».",
+  "projectsSupplyUnknown": "Elija uno de los dos tipos de servicio.",
+  "projectsRateGone": "Este tipo ya no se usa. Elija otro o el tipo habitual."
 }

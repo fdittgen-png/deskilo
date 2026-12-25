@@ -49,6 +49,7 @@ class ProjectRepository {
   Future<void> update(String workspace, ProjectDraft d) =>
       _run(workspace, 'update', _projectRow(d));
 
+  /// [d] as the server takes it: the whole project, and of its later facts only the ones the draft sends.
   static ProjectRow _projectRow(ProjectDraft d) => {
         'id': d.id,
         'title': d.title,
@@ -59,6 +60,8 @@ class ProjectRepository {
         'ends': d.ends == null ? null : projectDay(d.ends!),
         'hours': d.hours,
         'budget': d.budget,
+        for (final fact in ProjectFact.values)
+          if (d.sent.contains(fact)) fact.wire: d.fact(fact),
       };
 
   /// Files a new entry, or ([converting]) turns the scheduled event with the
@@ -116,6 +119,7 @@ class ProjectRepository {
     null => null,
   };
 
+  /// One project as the door answers it. A server that does not know its later facts answers no revision either.
   static Project _project(JsonReader r) => Project(
     id: r.string('id'),
     title: r.string('title'),
@@ -126,6 +130,11 @@ class ProjectRepository {
     ends: r.stringOrNull('ends'),
     hours: r.numOrNull('hours'),
     budget: _amount(r, 'budget'),
+    lead: r.stringOrNull(ProjectFact.lead.wire),
+    supply: ProjectSupply.of(r.stringOrNull(ProjectFact.supply.wire)),
+    vatRateId: r.stringOrNull(ProjectFact.vatRate.wire),
+    costBudget: _amount(r, ProjectFact.costBudget.wire),
+    revision: r.intOrNull('revision'),
   );
 
   /// One entry as the door answers it. A kind this app does not know keeps the name the server gives it.

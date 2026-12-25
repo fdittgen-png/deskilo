@@ -85,5 +85,14 @@
   "projectsFieldStart": "Début",
   "projectsFieldDuration": "Durée",
   "projectsFieldHours": "Heures prévues",
-  "projectsFieldBudget": "Budget HT"
+  "projectsFieldBudget": "Budget HT",
+  "projectsFieldLead": "Responsable",
+  "projectsFieldCostBudget": "Budget de coûts",
+  "projectsFieldSupply": "Type de prestation",
+  "projectsSupplyGeneral": "Prestations générales",
+  "projectsSupplyProperty": "Travaux sur un bâtiment ou un terrain",
+  "projectsSupplyWhy": "Il détermine la TVA de quel pays s’applique aux clients à l’étranger.",
+  "projectsLeadGone": "Cette personne n’est plus active ici. Choisissez quelqu’un d’autre ou « Personne ».",
+  "projectsSupplyUnknown": "Choisissez l’un des deux types de prestation.",
+  "projectsRateGone": "Ce taux n’est plus utilisé. Choisissez-en un autre ou le taux habituel."
 }

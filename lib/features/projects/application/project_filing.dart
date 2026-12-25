@@ -8,6 +8,7 @@ import '../../../core/data/server_error.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../data/project_repository.dart';
+import '../domain/project.dart';
 import '../domain/project_draft.dart';
 
 /// What is known of the record a form files under [id].
@@ -21,16 +22,21 @@ class ProjectFiling {
   /// be answered as done, although others stand.
   bool _stands = false;
 
+  /// The facts any press sent: one taken back since is sent too, so it does not stay as first sent.
+  final _facts = <ProjectFact>{};
+
   /// The entry that stands with other values and is still to be taken out.
   String? _outdated;
 
   /// Files [draft] as a new project, or as the change of the one an earlier press made.
   Future<void> project(ProjectRepository repository, String workspace, ProjectDraft draft) async {
+    _facts.addAll(draft.changedFacts(null));
+    final filed = draft.sending({..._facts});
     if (!_stands) {
-      if (await _filed(() => repository.create(workspace, draft))) return;
+      if (await _filed(() => repository.create(workspace, filed))) return;
       _stands = true;
     }
-    await repository.update(workspace, draft);
+    await repository.update(workspace, filed);
   }
 
   /// Files [draft] as a new entry. One an earlier press made with other values is taken out first and filed anew under

@@ -26,6 +26,7 @@ abstract final class ProjectField {
   static const budget = 'budget', duration = 'duration', hours = 'hours', project = 'project';
   static const minutes = 'minutes', at = 'at', sell = 'sell';
   static const supplier = 'supplier', cost = 'cost';
+  static const lead = 'lead', costBudget = 'cost-budget', supply = 'supply', vatRate = 'vat-rate';
 }
 
 /// What the editor works on: the book it adds to and the project open on
@@ -112,6 +113,10 @@ class ProjectEditorState {
   /// The text a changed project kept from before that names no category:
   /// shown in the field, and filed again until a category is picked.
   String? unlinked;
+
+  /// The member who leads the project, null for nobody, and the VAT rate of its drafts, null for the usual one.
+  String? lead, vatRateId;
+  ProjectSupply supply = ProjectSupply.general;
   ProjectDurationUnit unit = ProjectDurationUnit.days;
 
   /// The length was given last, not the end: a change of its unit then moves the end.
@@ -141,7 +146,23 @@ class ProjectEditorState {
     if (p.budget case final b?) {
       fields[ProjectField.budget].text = projectAmountText(b);
     }
+    if (p.costBudget case final b?) {
+      fields[ProjectField.costBudget].text = projectAmountText(b);
+    }
+    lead = p.lead;
+    supply = p.supply;
+    vatRateId = p.vatRateId;
   }
+
+  /// Whether the server keeps who leads a project, its kind of service, its VAT rate and its cost budget.
+  bool get keepsFacts => request.scope.book.keepsFacts;
+
+  /// Whether the project holds another kind of service or VAT rate than the usual one.
+  bool get taxedApart => supply != ProjectSupply.general || vatRateId != null;
+
+  /// Whether one of the fields that are folded away holds something.
+  bool get holdsMore =>
+      category != null || unlinked != null || lead != null || taxedApart || fields.text(ProjectField.costBudget).isNotEmpty;
 
   /// Keeps [day] as the first day. The end stays where it is and the duration follows.
   void changeStart(DateTime day) {
@@ -256,6 +277,7 @@ class ProjectEditorState {
         errors[ProjectField.customer] = l10n.projectsChooseCustomer;
       }
       check(ProjectField.budget, optional: true, decimals: decimals);
+      check(ProjectField.costBudget, optional: true, decimals: decimals);
       check(ProjectField.duration, optional: true, whole: true);
       check(ProjectField.hours, optional: true, decimals: _hourDecimals);
     }
@@ -299,6 +321,10 @@ class ProjectEditorState {
     RefusedField.costNet: ProjectField.cost,
     RefusedField.supplier: ProjectField.supplier,
     RefusedField.category: ProjectField.category,
+    RefusedField.lead: ProjectField.lead,
+    RefusedField.supply: ProjectField.supply,
+    RefusedField.vatRate: ProjectField.vatRate,
+    RefusedField.costBudget: ProjectField.costBudget,
   };
 
   /// What to say of [refusal] under the field [key], in the words the form's own check uses where it has one; null for
@@ -307,6 +333,9 @@ class ProjectEditorState {
     (ProjectField.minutes, _) => l10n.projectsTimeUnread,
     (ProjectField.at, _) => l10n.projectsTimeInvalid,
     (ProjectField.supplier, _) => l10n.projectsChooseSupplier,
+    (ProjectField.lead, _) => l10n.projectsLeadGone,
+    (ProjectField.supply, _) => l10n.projectsSupplyUnknown,
+    (ProjectField.vatRate, _) => l10n.projectsRateGone,
     (ProjectField.start, 'missing') => l10n.dateFieldRequired,
     (_, 'outside_project') => l10n.projectsDayOutside,
     (_, 'missing') => l10n.projectsRequired,
@@ -341,6 +370,10 @@ class ProjectEditorState {
       ends: end,
       hours: parseDecimalInput(fields.text(ProjectField.hours), grouping: false),
       budget: _amount(ProjectField.budget),
+      lead: lead,
+      supply: supply,
+      vatRateId: vatRateId,
+      costBudget: _amount(ProjectField.costBudget),
     );
   }
 

@@ -41130,6 +41130,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsFieldCost => 'Cost before VAT';
 
   @override
+  String get projectsFieldCostBudget => 'Cost budget';
+
+  @override
   String get projectsFieldCostHourly => 'Cost before VAT / h';
 
   @override
@@ -41140,6 +41143,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsFieldHours => 'Planned hours';
+
+  @override
+  String get projectsFieldLead => 'Lead';
 
   @override
   String get projectsFieldName => 'Name';
@@ -41158,6 +41164,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsFieldSupplier => 'Supplier · Deskilo or external';
+
+  @override
+  String get projectsFieldSupply => 'Kind of service';
 
   @override
   String get projectsFieldTime => 'Time';
@@ -41195,6 +41204,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsKindTime => 'Time';
+
+  @override
+  String get projectsLeadGone =>
+      'This person is no longer active here. Choose someone else, or Nobody.';
 
   @override
   String get projectsLogTime => 'Log as billable time';
@@ -41242,6 +41255,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get projectsRateGone =>
+      'This rate is no longer in use. Choose another one, or the usual rate.';
+
+  @override
   String get projectsRefresh => 'Refresh projects';
 
   @override
@@ -41280,6 +41297,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsSuppliersLoading => 'Loading suppliers…';
+
+  @override
+  String get projectsSupplyGeneral => 'General services';
+
+  @override
+  String get projectsSupplyProperty => 'Work on a building or land';
+
+  @override
+  String get projectsSupplyUnknown => 'Choose one of the two kinds of service.';
+
+  @override
+  String get projectsSupplyWhy =>
+      'It decides which country’s VAT applies for customers abroad.';
 
   @override
   String get projectsTimeHint => 'For example 2 d, 7.5 h, 1:30 or 90 min';

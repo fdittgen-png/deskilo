@@ -2,6 +2,8 @@
 //
 // What the projects editor files. Amounts stay the decimal text the person
 // typed (point-separated); the server reads them as numbers.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecimal;
+
 import 'project.dart';
 import 'project_amount.dart' show projectAmountText;
 import 'project_dates.dart' show projectDay;
@@ -18,6 +20,11 @@ class ProjectDraft {
     this.ends,
     this.hours,
     this.budget,
+    this.lead,
+    this.supply = ProjectSupply.general,
+    this.vatRateId,
+    this.costBudget,
+    this.sent = const {},
   });
 
   final String id, title;
@@ -35,6 +42,58 @@ class ProjectDraft {
   final num? hours;
   final String? budget;
 
+  /// The id of the member who leads it; null for nobody.
+  final String? lead;
+  final ProjectSupply supply;
+
+  /// The VAT rate its drafts carry; null for the usual one.
+  final String? vatRateId;
+
+  /// What it may cost before VAT, as typed; null for no limit.
+  final String? costBudget;
+
+  /// The facts filed with it; the server leaves the others as they are.
+  final Set<ProjectFact> sent;
+
+  /// What it holds of [fact], as the server takes it.
+  String? fact(ProjectFact fact) => switch (fact) {
+    ProjectFact.lead => lead,
+    ProjectFact.supply => supply.name,
+    ProjectFact.vatRate => vatRateId,
+    ProjectFact.costBudget => costBudget,
+  };
+
+  /// The facts that differ from [opened], the project the form opened on; without one, those a person chose for a new
+  /// project.
+  Set<ProjectFact> changedFacts(Project? opened) {
+    final before = opened == null ? null : ProjectDraft.of(opened);
+    return {
+      for (final f in ProjectFact.values)
+        if (fact(f) != (before == null ? _unchosen(f) : before.fact(f))) f,
+    };
+  }
+
+  /// What a new project holds of [fact] before anybody chose it.
+  static String? _unchosen(ProjectFact fact) => fact == ProjectFact.supply ? ProjectSupply.general.name : null;
+
+  /// The same project, filed with [facts].
+  ProjectDraft sending(Set<ProjectFact> facts) => ProjectDraft(
+    id: id,
+    title: title,
+    category: category,
+    categoryId: categoryId,
+    customer: customer,
+    starts: starts,
+    ends: ends,
+    hours: hours,
+    budget: budget,
+    lead: lead,
+    supply: supply,
+    vatRateId: vatRateId,
+    costBudget: costBudget,
+    sent: facts,
+  );
+
   /// What [p] holds, as a form that changes nothing would file it.
   factory ProjectDraft.of(Project p) => ProjectDraft(
     id: p.id,
@@ -48,15 +107,20 @@ class ProjectDraft {
       null => null,
     },
     hours: p.hours,
-    budget: switch (p.budget) {
-      final b? => projectAmountText(b),
-      null => null,
-    },
+    budget: _amountText(p.budget),
+    lead: p.lead,
+    supply: p.supply,
+    vatRateId: p.vatRateId,
+    costBudget: _amountText(p.costBudget),
   );
+
+  /// [amount] as a field holds it; null for none.
+  static String? _amountText(ExactDecimal? amount) => amount == null ? null : projectAmountText(amount);
 
   /// The project as it stands [now], with only the fields a person changed in the form that opened on [opened]. What
   /// they left alone keeps the value it has now, whoever gave it. The server takes a project whole, so this is how one
-  /// changed field is filed as one. The category is its id and its label, changed together.
+  /// changed field is filed as one. The category is its id and its label, changed together. Of the [ProjectFact]s only
+  /// the changed ones are sent at all.
   ProjectDraft changedOn({required Project opened, required Project now}) {
     final before = ProjectDraft.of(opened);
     final kept = ProjectDraft.of(now);
@@ -71,6 +135,11 @@ class ProjectDraft {
       ends: _day(ends) != _day(before.ends) ? ends : kept.ends,
       hours: hours != before.hours ? hours : kept.hours,
       budget: budget != before.budget ? budget : kept.budget,
+      lead: lead,
+      supply: supply,
+      vatRateId: vatRateId,
+      costBudget: costBudget,
+      sent: changedFacts(opened),
     );
   }
 

@@ -25,6 +25,7 @@ import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -122,7 +123,7 @@ class FakeProjectDoor {
 }
 
 /// Pumps the Sales projects at [at] for a person who issues invoices, over
-/// [door], in a window of [size]; the paths they open show their address.
+/// [door], in a window of [size]; the paths they open show their address. [more] overrides what only one test needs.
 Future<void> pumpProjects(
   WidgetTester tester,
   FakeProjectDoor door, {
@@ -139,6 +140,7 @@ Future<void> pumpProjects(
   },
   Clock? clock,
   String currency = 'EUR',
+  List<Override> more = const [],
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -194,6 +196,7 @@ Future<void> pumpProjects(
         appFormatProvider.overrideWithValue(
           AppFormat(locale: 'en_US', currencyCode: currency, clock: ClockPref.h24, weekStart: WeekStartPref.monday),
         ),
+        ...more,
       ],
       child: MaterialApp.router(
         locale: const Locale('en'),

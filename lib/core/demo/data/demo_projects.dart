@@ -14,9 +14,11 @@ import '../../format/decimal_input.dart';
 import '../demo_clock.dart';
 import '../demo_fixture.dart';
 import '../demo_space_ids.dart';
+import '../routing/demo_viewer.dart';
 import 'money/demo_standalone_invoice_commands.dart';
 import 'money/standalone/demo_standalone_domain.dart';
 import 'purchases/demo_purchases_domain.dart';
+import 'workspace_repository.dart' show FakeWorkspaceMembership;
 
 /// One JSON object of the projects door.
 typedef _Row = Map<String, Object?>;
@@ -34,45 +36,99 @@ final _booksOf = Expando<Map<String, _Book>>('demo projects');
 
 /// The Demo's projects door, in memory for the [visit], whichever person looks; without one, for this door alone. Its
 /// drafts go through Money's own [sales] and [purchases], as the server's do. [vatPercent] is the business's own rate,
-/// which the bill of a cost before VAT states.
+/// which the bill of a cost before VAT states. Only a [viewer] who manages purchases sees and changes a cost budget;
+/// without one, whoever asks may.
 Future<Map<String, Object?>> Function(String, String, Map<String, Object?>)
 demoProjects(
   StandaloneInvoiceCommands Function() sales,
   PurchaseRepository Function() purchases, {
   double Function()? vatPercent,
   DemoFixture? visit,
+  DemoViewer? viewer,
 }) {
   final books = visit == null ? <String, _Book>{} : _booksOf[visit] ??= {};
   return (w, op, data) async {
+    final buys = viewer?.managesPurchases ?? true;
     final book = books.putIfAbsent(
       w,
       () => w == demoFreelancerSpaceId ? _kesslerBook() : (projects: <_Row>[], entries: <_Row>[], asked: {}),
     );
     if (op == 'list') {
-      return {'projects': book.projects, 'entries': book.entries};
+      return _listed(book, buys: buys);
     }
+    if (!buys) _checkNoCosts(op, data);
     if (const {'create', 'add', 'convert', 'remove'}.contains(op) && data['id'] == null) {
       throw _refused('id', 'missing');
     }
     if (op == 'create' && _asked(book, op, data)) return _replayed;
     if (const {'create', 'update', 'add', 'convert'}.contains(op)) _checkDecimals(data, _decimalsOf(visit, w));
+    if (op == 'create' || op == 'update') _checkFacts(visit, w, _projectOf(book, data), data);
     if (op == 'create') {
-      // Amounts are numbers once filed, as the server answers them.
-      final budget = data['budget'] as String?;
-      book.projects.add({
-        ...data,
-        'budget': budget == null ? null : num.parse(budget),
-      });
+      book.projects.add({..._noFacts, ..._kept(data), 'revision': 1});
       _keep(book, op, data);
       return {};
     }
     if (op == 'update') {
-      _change(book, data);
-      return {};
+      return _change(book, data);
     }
     final documents = (sales: sales, purchases: purchases, vatPercent: vatPercent?.call() ?? 0);
     return _onProject(book, w, op, data, documents);
   };
+}
+
+/// What the [book] answers a person: the cost budgets only when they manage purchases ([buys]).
+_Row _listed(_Book book, {required bool buys}) => {
+  'projects': [
+    for (final p in book.projects)
+      if (buys) p else {...p}..remove('cost_budget'),
+  ],
+  'entries': book.entries,
+};
+
+/// Refuses that [op] files the cost budget of a project, for a person who does not manage purchases.
+void _checkNoCosts(String op, _Row data) {
+  if (!const {'create', 'update'}.contains(op) || !data.containsKey('cost_budget')) return;
+  throw Refusal(
+    code: DkCode.dkn01,
+    message: 'purchase access required',
+    details: jsonEncode({'reason': 'purchases'}),
+  );
+}
+
+/// The facts of a project nobody chose yet.
+const _Row _noFacts = {'lead': null, 'supply': null, 'vat_rate_id': null, 'cost_budget': null};
+
+/// The project [data] is about; null for a new one.
+_Row? _projectOf(_Book book, _Row data) => book.projects.where((p) => p['id'] == data['id']).firstOrNull;
+
+/// What the book keeps of the project [data] files: amounts are numbers once filed, as the server answers them.
+_Row _kept(_Row data) => {
+  ...data,
+  for (final key in const ['budget', 'cost_budget'])
+    if (data[key] case final String amount) key: num.parse(amount),
+}..remove('expected_revision');
+
+/// The most a project may cost, as on the server.
+const _largestBudget = 999999999999;
+
+/// Refuses what of [data] the business [w] of [visit] does not have, as the server does: who leads must be active, a kind
+/// of service known and a rate in use, unless the project [kept] holds it already. A door without a visit knows neither
+/// members nor rates and takes them as they come.
+void _checkFacts(DemoFixture? visit, String w, _Row? kept, _Row data) {
+  final lead = data['lead'];
+  if (visit != null && lead is String && lead != kept?['lead'] && !visit.workspaces.isActivePerson(lead)) {
+    throw _refused('lead', 'unknown');
+  }
+  if (!const [null, 'general', 'property'].contains(data['supply'])) throw _refused('supply', 'unknown');
+  final rate = data['vat_rate_id'];
+  if (visit != null && rate != null && rate != kept?['vat_rate_id']) {
+    final rates = visit.money.vatRatesOfCreated[w] ?? visit.money.vatRates;
+    if (!rates.any((r) => r.id == rate && r.active)) throw _refused('vat_rate_id', 'unknown');
+  }
+  if (data['cost_budget'] case final String amount) {
+    if (num.parse(amount) <= 0) throw _refused('cost_budget', 'not_positive');
+    if (num.parse(amount) > _largestBudget) throw _refused('cost_budget', 'too_large');
+  }
 }
 
 /// Where the documents of a project are made, and the VAT a supplier's bill states.
@@ -165,7 +221,7 @@ String? _draftAsked(_Book book, _Row data) {
 
 /// Refuses an amount of [data] with more than [decimals] decimals.
 void _checkDecimals(_Row data, int decimals) {
-  for (final field in const ['sell', 'cost', 'cost_net', 'budget']) {
+  for (final field in const ['sell', 'cost', 'cost_net', 'budget', 'cost_budget']) {
     if (data[field] case final amount? when ExactDecimal.parse(withoutEmptyDecimals('$amount')).scale > decimals) {
       throw _refused(field, 'precision', digits: decimals);
     }
@@ -192,6 +248,8 @@ _Book _kesslerBook() {
         'ends': null,
         'hours': 20,
         'budget': 2000,
+        ..._noFacts,
+        'revision': 1,
       },
     ],
     entries: <_Row>[
@@ -208,11 +266,25 @@ _Book _kesslerBook() {
 
 /// Changes the project with the id of [data] to its values, as the server
 /// does: refused when it is unknown or entries would lie outside its period,
-/// with the server's detail naming how many.
-void _change(_Book book, _Row data) {
-  final current = book.projects.where((p) => p['id'] == data['id']).firstOrNull;
+/// with the server's detail naming how many. A change that names the revision it was opened on is refused when the project
+/// changed since; asked again with the same values it is answered as done.
+_Row _change(_Book book, _Row data) {
+  final current = _projectOf(book, data);
   if (current == null) throw StateError('Unknown project');
   final at = book.projects.indexOf(current);
+  final next = {...current, ..._kept(data)};
+  final seen = data['expected_revision'] as int?;
+  final revision = current['revision']! as int;
+  if (seen != null && seen != revision) {
+    if (revision == seen + 1 && next.keys.every((k) => next[k] == current[k])) {
+      return {..._replayed, 'revision': revision};
+    }
+    throw Refusal(
+      code: DkCode.dk409,
+      message: 'the project changed',
+      details: jsonEncode({'reason': 'project_changed'}),
+    );
+  }
   final starts = data['starts'] as String;
   final ends = data['ends'] as String?;
   final outside = book.entries.where((e) {
@@ -231,12 +303,8 @@ void _change(_Book book, _Row data) {
       }),
     );
   }
-  final budget = data['budget'] as String?;
-  book.projects[at] = {
-    ...book.projects[at],
-    ...data,
-    'budget': budget == null ? null : num.parse(budget),
-  };
+  book.projects[at] = {...next, 'revision': revision + 1};
+  return seen == null ? {} : {'revision': revision + 1};
 }
 
 /// Adds the entry [data] inside the project's period; [converting] replaces
@@ -324,6 +392,8 @@ Future<_Row> _invoice(
             unitLabel: e['kind'] == 'Time' ? 'h' : 'pc',
             unEceCode: e['kind'] == 'Time' ? 'HUR' : 'C62',
             unitPrice: '${e['sell']}',
+            supply: project['supply'] as String? ?? 'general',
+            vatRateId: project['vat_rate_id'] as String?,
           ),
       ],
     ),
@@ -366,6 +436,8 @@ Future<void> _bill(
             unitLabel: timed ? 'h' : 'pc',
             unEceCode: timed ? 'HUR' : 'C62',
             unitPrice: '${e['sell']}',
+            supply: project['supply'] as String? ?? 'general',
+            vatRateId: project['vat_rate_id'] as String?,
           ),
         ],
       ),

@@ -54565,6 +54565,10 @@
   "@projectsFieldCost": {
     "description": "What a supplier asks for a sale or a purchase, before VAT"
   },
+  "projectsFieldCostBudget": "Cost budget",
+  "@projectsFieldCostBudget": {
+    "description": "What a project may cost, before VAT"
+  },
   "projectsFieldCostHourly": "Cost before VAT / h",
   "@projectsFieldCostHourly": {
     "description": "What a supplier asks for an hour, before VAT"
@@ -54580,6 +54584,10 @@
   "projectsFieldHours": "Planned hours",
   "@projectsFieldHours": {
     "description": "The hours planned for a project"
+  },
+  "projectsFieldLead": "Lead",
+  "@projectsFieldLead": {
+    "description": "The member who leads a project"
   },
   "projectsFieldName": "Name",
   "@projectsFieldName": {
@@ -54604,6 +54612,10 @@
   "projectsFieldSupplier": "Supplier · Deskilo or external",
   "@projectsFieldSupplier": {
     "description": "Label of the supplier picker of a project entry; the supplier is a Deskilo member or an external one."
+  },
+  "projectsFieldSupply": "Kind of service",
+  "@projectsFieldSupply": {
+    "description": "What a project supplies: general services, or work on a building or land"
   },
   "projectsFieldTime": "Time",
   "@projectsFieldTime": {
@@ -54661,6 +54673,10 @@
   "projectsKindTime": "Time",
   "@projectsKindTime": {
     "description": "Kind of project entry: billable working time."
+  },
+  "projectsLeadGone": "This person is no longer active here. Choose someone else, or Nobody.",
+  "@projectsLeadGone": {
+    "description": "Under the field \"Lead\" of a project: the chosen member left meanwhile"
   },
   "projectsLogTime": "Log as billable time",
   "@projectsLogTime": {
@@ -54736,6 +54752,10 @@
       }
     }
   },
+  "projectsRateGone": "This rate is no longer in use. Choose another one, or the usual rate.",
+  "@projectsRateGone": {
+    "description": "Under the field \"VAT rate\" of a project: the chosen rate was switched off meanwhile"
+  },
   "projectsRefresh": "Refresh projects",
   "@projectsRefresh": {
     "description": "Tooltip of the button that reads the projects again."
@@ -54796,6 +54816,22 @@
   "projectsSuppliersLoading": "Loading suppliers…",
   "@projectsSuppliersLoading": {
     "description": "Under the supplier list while it is read"
+  },
+  "projectsSupplyGeneral": "General services",
+  "@projectsSupplyGeneral": {
+    "description": "A kind of service of a project"
+  },
+  "projectsSupplyProperty": "Work on a building or land",
+  "@projectsSupplyProperty": {
+    "description": "A kind of service of a project"
+  },
+  "projectsSupplyUnknown": "Choose one of the two kinds of service.",
+  "@projectsSupplyUnknown": {
+    "description": "Under the field \"Kind of service\" of a project: the server does not know the choice"
+  },
+  "projectsSupplyWhy": "It decides which country’s VAT applies for customers abroad.",
+  "@projectsSupplyWhy": {
+    "description": "Under the field \"Kind of service\" of a project: what the choice is for"
   },
   "projectsTimeHint": "For example 2 d, 7.5 h, 1:30 or 90 min",
   "@projectsTimeHint": {
