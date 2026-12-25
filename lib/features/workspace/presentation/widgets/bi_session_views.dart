@@ -9,10 +9,12 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_result.dart';
 import '../../domain/kpi_classes.dart';
+import '../../domain/kpi_session_sales.dart';
 import '../../domain/kpi_sessions.dart';
 import '../../domain/session_measure.dart';
 import 'bi_module_section.dart';
 import 'bi_overview_views.dart' show overviewCountCell;
+import 'bi_session_sales_views.dart' show sessionSalesNoneText;
 
 /// The words one of these figures takes from the language.
 typedef _Words = String Function(AppLocalizations l10n);
@@ -45,9 +47,10 @@ String? _partName(BiRow row, AppLocalizations l10n, String locale) =>
     sessionPartName(_behind(row.current)?.answer.cut, row.key, l10n, locale);
 
 /// The name of the part [key] of the classes cut by [cut], where the app has the word for it: a day, an hour, the others,
-/// and the classes in no room or without a teacher. Null for what the business named itself.
+/// the classes in no room or without a teacher, and an amount that is of no single one. Null for what the business named itself.
 String? sessionPartName(SessionKpiDimension? cut, String key, AppLocalizations l10n, String locale) {
   if (key == SessionKpiQuery.others) return l10n.biSessionsOthers;
+  if (key == sessionSalesNotAllocated) return l10n.sessionSalesNotAllocated;
   if (key == SessionKpiQuery.noRoom) {
     return cut == SessionKpiDimension.practitioner ? l10n.biSessionsNoTeacher : l10n.biSessionsNoRoom;
   }
@@ -62,8 +65,10 @@ String? sessionPartName(SessionKpiDimension? cut, String key, AppLocalizations l
 }
 
 /// Why the figure [moduleId] of the classes has no number in [m], as far as a reader may know it: a part too small to be
-/// shown, no class held, nobody marked.
-String sessionNoneText(AppLocalizations l10n, String moduleId, BiMeasure m) => _behind(m)?.figures == null && m.reasons.contains('group_too_small')
+/// shown, no class held, nobody marked, nothing sold.
+String sessionNoneText(AppLocalizations l10n, String moduleId, BiMeasure m) => isSessionSalesKpi(moduleId)
+    ? sessionSalesNoneText(l10n, m)
+    : _behind(m)?.figures == null && m.reasons.contains('group_too_small')
     ? l10n.biSessionsFewCustomers
     : m.reasons.contains('nothing_offered')
     ? l10n.biSessionsNothingHeld

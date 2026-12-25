@@ -22,5 +22,81 @@
   "sessionSalesWorthCounted": "Pour chaque place, sa part de la vente qui l'a payée, le jour du cours. Une correction ultérieure compte le jour où elle est faite. Une visite d'un abonnement n'a pas de part.",
   "@sessionSalesWorthCounted": {
     "description": "How the figure sessionSalesWorthTitle is counted"
+  },
+  "sessionSalesNotUsed": "Vendu, pas encore utilisé : {amount}",
+  "@sessionSalesNotUsed": {
+    "description": "Line under what was invoiced for classes: the part no class has used yet; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "60.00 GBP"
+      }
+    }
+  },
+  "sessionSalesMembership": "Pour des adhésions, non réparti par visite : {amount}",
+  "@sessionSalesMembership": {
+    "description": "Line under what was invoiced for classes: the part for memberships, which has no share per visit; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "60.00 GBP"
+      }
+    }
+  },
+  "sessionSalesNotAllocated": "D'aucun en particulier",
+  "@sessionSalesNotAllocated": {
+    "description": "Name of the row of a cut by service, room, day, hour or teacher that holds amounts belonging to no single one of them"
+  },
+  "sessionSalesNothing": "Rien n'a été vendu ni utilisé pendant cette période.",
+  "@sessionSalesNothing": {
+    "description": "Why an amount of the classes is missing"
+  },
+  "sessionSalesWorthOpen": "La valeur de certaines places n'est pas encore fixée, ce montant peut changer.",
+  "@sessionSalesWorthOpen": {
+    "description": "Note under the worth of the classes"
+  },
+  "sessionSalesNotHere": "Ce n'est pas encore affiché ici.",
+  "@sessionSalesNotHere": {
+    "description": "Said in place of a figure or its rows where they are not available, as in the demonstration"
+  },
+  "sessionRowsShow": "Afficher les lignes derrière",
+  "@sessionRowsShow": {
+    "description": "Button that opens the list behind a figure of the classes"
+  },
+  "sessionRowsNone": "Aucune ligne pour cette période.",
+  "@sessionRowsNone": {
+    "description": "The list behind a figure is empty"
+  },
+  "sessionRowsMore": "Afficher plus",
+  "@sessionRowsMore": {
+    "description": "Button that reads the next page of a list"
+  },
+  "sessionRowsPeople": "La valeur de chaque place n'est montrée qu'aux personnes autorisées à voir les données des clients.",
+  "@sessionRowsPeople": {
+    "description": "Refusal in place of the list of what each place was worth"
+  },
+  "sessionRowsOneFilter": "Les lignes d'un groupe s'ouvrent quand la page n'est pas limitée autrement.",
+  "@sessionRowsOneFilter": {
+    "description": "Why a row of a cut opens nothing while the page is filtered by something else"
+  },
+  "sessionRowsOpen": "Encore ouvert",
+  "@sessionRowsOpen": {
+    "description": "Mark of a row whose amount is not settled"
+  },
+  "sessionRowsPass": "Carte",
+  "@sessionRowsPass": {
+    "description": "What was sold: a pass for several classes"
+  },
+  "sessionRowsPlace": "Place à l'unité",
+  "@sessionRowsPlace": {
+    "description": "What was sold: one place in a class"
+  },
+  "sessionRowsCourse": "Stage",
+  "@sessionRowsCourse": {
+    "description": "What was sold: a place in a course of several dates"
+  },
+  "sessionRowsMembership": "Adhésion",
+  "@sessionRowsMembership": {
+    "description": "What was sold: a membership"
   }
 }

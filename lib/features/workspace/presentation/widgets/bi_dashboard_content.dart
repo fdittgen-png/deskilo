@@ -16,6 +16,7 @@ import '../../domain/bi_report_content.dart';
 import '../../domain/bi_result.dart';
 import '../../domain/kpi_classes.dart' show heldKpiIds;
 import '../../domain/kpi_contract.dart';
+import '../../domain/kpi_session_sales.dart' show isSessionSalesKpi;
 import 'bi_comparison_label.dart';
 import 'bi_module_section.dart' show BiModuleView, biChangeLabel;
 import 'bi_session_views.dart' show sessionNoneText;
@@ -290,7 +291,7 @@ class _DashboardBuilder {
   }
 
   /// Why a figure of the classes has no number, which the page says beside its card.
-  String? get _whyNone => heldKpiIds.contains(module.id) && result.total.current.value(agg) == null
+  String? get _whyNone => (heldKpiIds.contains(module.id) || isSessionSalesKpi(module.id)) && result.total.current.value(agg) == null
       ? sessionNoneText(l10n, module.id, result.total.current)
       : null;
 
@@ -317,6 +318,8 @@ class _DashboardBuilder {
       // paper has nothing to open: it prints both sorts of note
       notes: {
         ?_whyNone,
+        // a further currency is named by its own amount, never added
+        for (final other in result.further) view.value(other.total.current.value(agg), locale, other.currency),
         if (extras.missingGroups case final by?) l10n.biExportNotGrouped(biDimensionName(l10n, by)),
         ?view.note(result.total.current, l10n, locale),
         ...view.counted(result.total.current, l10n, locale),

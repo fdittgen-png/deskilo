@@ -33,11 +33,11 @@ import '../../domain/bi_report_selection.dart';
 import '../../domain/bi_result.dart';
 import '../../domain/bi_visual_choice.dart';
 import '../../domain/kpi_contract.dart' show KpiForbidden;
-import '../../domain/session_measure.dart';
 import '../../providers/bi_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/bi_module_section.dart' show BiModuleView, biModuleViews;
 import '../widgets/bi_scope_line.dart';
+import '../widgets/bi_session_rows_open.dart' show biHasSessionRows;
 import '../widgets/bi_session_views.dart' show sessionNoneText;
 import 'bi_report_charts.dart';
 import 'bi_report_labels.dart';
@@ -218,7 +218,7 @@ class _ResultBody extends StatelessWidget {
     final locale = Localizations.localeOf(context).toString();
     final theme = Theme.of(context);
     num? valueOf(BiRow r) => r.current.value(module.aggregation);
-    final none = result.total.current.detail is SessionMeasure && valueOf(result.total) == null;
+    final none = biHasSessionRows(module.id) && valueOf(result.total) == null;
     String text(BiRow r) => none
         ? '—'
         : r.current.unknown || valueOf(r) == null
@@ -283,13 +283,44 @@ class _ResultBody extends StatelessWidget {
             style: theme.textTheme.bodySmall,
           )
         : null;
-    return selectedNote == null && why == null
+    return selectedNote == null && why == null && result.further.isEmpty
         ? shown
         : Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [shown, ?why, ?selectedNote],
+            children: [
+              shown,
+              _FurtherCurrencies(visualId: visual.id, module: module, view: view, result: result),
+              ?why,
+              ?selectedNote,
+            ],
           );
   }
+}
+
+/// The amounts of [result] in its further currencies, each of its own and never added.
+class _FurtherCurrencies extends StatelessWidget {
+  const _FurtherCurrencies({required this.visualId, required this.module, required this.view, required this.result});
+
+  final String visualId;
+  final BiModule module;
+  final BiModuleView view;
+  final BiResult result;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      for (final other in result.further)
+        Text(
+          view.value(
+            other.total.current.value(module.aggregation),
+            Localizations.localeOf(context).toString(),
+            other.currency,
+          ),
+          key: ValueKey('bi-visual-further-$visualId-${other.currency}'),
+        ),
+    ],
+  );
 }
 
 /// Rows of label and value; with [onPick], each row picks its group.

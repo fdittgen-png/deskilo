@@ -9,9 +9,11 @@
 library;
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import '../../../core/codes/pg_code.dart';
 import 'bi_windowed_figure.dart';
 import 'kpi_classes.dart';
 import 'kpi_contract.dart';
+import 'kpi_not_here.dart';
 import 'kpi_session_sales.dart';
 import 'kpi_sessions.dart';
 
@@ -212,9 +214,11 @@ class BiBatchEntry {
   );
 
   /// The failure the single-figure read would have thrown.
-  KpiUnavailable toError() => code == incompatibleCode
-      ? const KpiIncompatible()
-      : KpiUnavailable(message ?? code ?? 'unavailable');
+  KpiUnavailable toError() => switch (code) {
+    incompatibleCode => const KpiIncompatible(),
+    PgCode.featureNotSupported => const KpiNotHere(),
+    _ => KpiUnavailable(message ?? code ?? 'unavailable'),
+  };
 
   /// The [code] of an answer about another metric than this client knows.
   static const incompatibleCode = 'incompatible';
@@ -267,7 +271,7 @@ BiBatchEntry biBatchEntryFromJson(
   if (request.sessions != null) {
     return BiBatchEntry.windowed(
       request.key,
-      isSessionSalesKpi(request.metricId) ? sessionSalesFromJson(result.json) : sessionsHeldFromJson(result.json),
+      isSessionSalesKpi(request.metricId) ? sessionSalesAnswerFromJson(result.json) : sessionsHeldFromJson(result.json),
     );
   }
   return request.metricId == 'capacity.seat_utilisation'

@@ -13,6 +13,7 @@ import 'bi_query.dart';
 import 'bi_report_definition.dart';
 import 'kpi_classes.dart';
 import 'kpi_contract.dart';
+import 'kpi_session_sales.dart';
 import 'workspace_permission.dart';
 
 /// Why a visual of the report is not in an export.
@@ -50,6 +51,8 @@ Object biExportScopeOf(BiReportDefinition report, BiReportPage page, BiReportVis
   // Which figures an export answers is the server's to say (per figure);
   // a metric this client does not know cannot even be typed.
   if (kpiDefinitionOf(metricId) == null) return BiLeftOutReason.notExportable;
+  // the export does not ask the amounts of the classes yet: they are named as left out
+  if (isSessionSalesKpi(metricId)) return BiLeftOutReason.notExportable;
   if (!period.grain.wholeMonths && !_answers(metricId, period.grain)) return BiLeftOutReason.notInWeeks;
   if (visual.dimension != null) return BiLeftOutReason.grouped;
   final scope = report.scopeOf(page, visual);

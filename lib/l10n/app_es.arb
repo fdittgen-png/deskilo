@@ -28117,6 +28117,46 @@
   "sessionRosterUndo": "Deshacer",
   "sessionRosterViaDoor": "Registrado en la entrada",
   "sessionRosterViaMe": "Registrado desde la app",
+  "sessionRowsCourse": "Curso",
+  "@sessionRowsCourse": {
+    "description": "What was sold: a place in a course of several dates"
+  },
+  "sessionRowsMembership": "Membresía",
+  "@sessionRowsMembership": {
+    "description": "What was sold: a membership"
+  },
+  "sessionRowsMore": "Mostrar más",
+  "@sessionRowsMore": {
+    "description": "Button that reads the next page of a list"
+  },
+  "sessionRowsNone": "No hay filas para este periodo.",
+  "@sessionRowsNone": {
+    "description": "The list behind a figure is empty"
+  },
+  "sessionRowsOneFilter": "Las filas de un grupo se abren cuando la página no está limitada de otra forma.",
+  "@sessionRowsOneFilter": {
+    "description": "Why a row of a cut opens nothing while the page is filtered by something else"
+  },
+  "sessionRowsOpen": "Aún abierto",
+  "@sessionRowsOpen": {
+    "description": "Mark of a row whose amount is not settled"
+  },
+  "sessionRowsPass": "Bono",
+  "@sessionRowsPass": {
+    "description": "What was sold: a pass for several classes"
+  },
+  "sessionRowsPeople": "Lo que valió cada plaza solo lo ven las personas que pueden ver datos de clientes.",
+  "@sessionRowsPeople": {
+    "description": "Refusal in place of the list of what each place was worth"
+  },
+  "sessionRowsPlace": "Plaza suelta",
+  "@sessionRowsPlace": {
+    "description": "What was sold: one place in a class"
+  },
+  "sessionRowsShow": "Mostrar las filas de detrás",
+  "@sessionRowsShow": {
+    "description": "Button that opens the list behind a figure of the classes"
+  },
   "sessionSaleClientNeeded": "Elija el cliente.",
   "sessionSaleInvoicesOff": "Una venta emite una factura, y las facturas a clientes están desactivadas.",
   "sessionSaleNewClientNote": "Una persona nueva pasa a ser cliente con su primera reserva. Después puede venderle un bono.",
@@ -28129,6 +28169,38 @@
   "@sessionSalesInvoicedTitle": {
     "description": "Name of a figure: what was invoiced for classes less what was credited. Never a word for revenue or turnover"
   },
+  "sessionSalesMembership": "Para membresías, sin repartir por visita: {amount}",
+  "@sessionSalesMembership": {
+    "description": "Line under what was invoiced for classes: the part for memberships, which has no share per visit; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "60.00 GBP"
+      }
+    }
+  },
+  "sessionSalesNotAllocated": "De ninguno en particular",
+  "@sessionSalesNotAllocated": {
+    "description": "Name of the row of a cut by service, room, day, hour or teacher that holds amounts belonging to no single one of them"
+  },
+  "sessionSalesNotHere": "Esto aún no se muestra aquí.",
+  "@sessionSalesNotHere": {
+    "description": "Said in place of a figure or its rows where they are not available, as in the demonstration"
+  },
+  "sessionSalesNotUsed": "Vendido, aún sin usar: {amount}",
+  "@sessionSalesNotUsed": {
+    "description": "Line under what was invoiced for classes: the part no class has used yet; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "60.00 GBP"
+      }
+    }
+  },
+  "sessionSalesNothing": "No se vendió ni se usó nada en este periodo.",
+  "@sessionSalesNothing": {
+    "description": "Why an amount of the classes is missing"
+  },
   "sessionSalesReceivedCounted": "Los pagos asignados a esas facturas en este periodo y lo pagado en caja, menos el dinero devuelto. Un importe guardado para una factura posterior sigue incluido.",
   "@sessionSalesReceivedCounted": {
     "description": "How the figure sessionSalesReceivedTitle is counted"
@@ -28140,6 +28212,10 @@
   "sessionSalesWorthCounted": "Por cada plaza, su parte de la venta que la pagó, el día de la clase. Una corrección posterior cuenta el día en que se hace. Una visita con una suscripción no tiene parte.",
   "@sessionSalesWorthCounted": {
     "description": "How the figure sessionSalesWorthTitle is counted"
+  },
+  "sessionSalesWorthOpen": "El valor de algunas plazas aún no está fijado, este importe puede cambiar.",
+  "@sessionSalesWorthOpen": {
+    "description": "Note under the worth of the classes"
   },
   "sessionSalesWorthTitle": "Valor de las clases",
   "@sessionSalesWorthTitle": {

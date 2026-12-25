@@ -80162,6 +80162,66 @@ abstract class AppLocalizations {
   /// **'Checked in from the app'**
   String get sessionRosterViaMe;
 
+  /// What was sold: a place in a course of several dates
+  ///
+  /// In en, this message translates to:
+  /// **'Course'**
+  String get sessionRowsCourse;
+
+  /// What was sold: a membership
+  ///
+  /// In en, this message translates to:
+  /// **'Membership'**
+  String get sessionRowsMembership;
+
+  /// Button that reads the next page of a list
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get sessionRowsMore;
+
+  /// The list behind a figure is empty
+  ///
+  /// In en, this message translates to:
+  /// **'There are no rows for this period.'**
+  String get sessionRowsNone;
+
+  /// Why a row of a cut opens nothing while the page is filtered by something else
+  ///
+  /// In en, this message translates to:
+  /// **'The rows of one group open when the page is not narrowed by something else.'**
+  String get sessionRowsOneFilter;
+
+  /// Mark of a row whose amount is not settled
+  ///
+  /// In en, this message translates to:
+  /// **'Still open'**
+  String get sessionRowsOpen;
+
+  /// What was sold: a pass for several classes
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get sessionRowsPass;
+
+  /// Refusal in place of the list of what each place was worth
+  ///
+  /// In en, this message translates to:
+  /// **'What each place was worth is shown only to people who may see customer data.'**
+  String get sessionRowsPeople;
+
+  /// What was sold: one place in a class
+  ///
+  /// In en, this message translates to:
+  /// **'Single place'**
+  String get sessionRowsPlace;
+
+  /// Button that opens the list behind a figure of the classes
+  ///
+  /// In en, this message translates to:
+  /// **'Show the rows behind it'**
+  String get sessionRowsShow;
+
   /// under the search of the sheet that sells a pass when no client is chosen
   ///
   /// In en, this message translates to:
@@ -80198,6 +80258,36 @@ abstract class AppLocalizations {
   /// **'Invoiced for classes'**
   String get sessionSalesInvoicedTitle;
 
+  /// Line under what was invoiced for classes: the part for memberships, which has no share per visit; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'For memberships, not shared per visit: {amount}'**
+  String sessionSalesMembership(String amount);
+
+  /// Name of the row of a cut by service, room, day, hour or teacher that holds amounts belonging to no single one of them
+  ///
+  /// In en, this message translates to:
+  /// **'Of no single one'**
+  String get sessionSalesNotAllocated;
+
+  /// Said in place of a figure or its rows where they are not available, as in the demonstration
+  ///
+  /// In en, this message translates to:
+  /// **'This is not shown here yet.'**
+  String get sessionSalesNotHere;
+
+  /// Line under what was invoiced for classes: the part no class has used yet; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Sold, not used yet: {amount}'**
+  String sessionSalesNotUsed(String amount);
+
+  /// Why an amount of the classes is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was sold or used in this period.'**
+  String get sessionSalesNothing;
+
   /// How the figure sessionSalesReceivedTitle is counted
   ///
   /// In en, this message translates to:
@@ -80215,6 +80305,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For each place its share of the sale that paid for it, on the day of the class. A later correction counts on the day it is made. A visit of a membership has no share.'**
   String get sessionSalesWorthCounted;
+
+  /// Note under the worth of the classes
+  ///
+  /// In en, this message translates to:
+  /// **'What some places were worth is still open, so this amount can change.'**
+  String get sessionSalesWorthOpen;
 
   /// Name of a figure: what the classes held were worth, from the sales that paid for the places. Never a word for revenue or turnover
   ///

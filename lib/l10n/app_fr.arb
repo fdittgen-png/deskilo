@@ -28117,6 +28117,46 @@
   "sessionRosterUndo": "Annuler",
   "sessionRosterViaDoor": "Pointé à l'accueil",
   "sessionRosterViaMe": "Pointé depuis l'app",
+  "sessionRowsCourse": "Stage",
+  "@sessionRowsCourse": {
+    "description": "What was sold: a place in a course of several dates"
+  },
+  "sessionRowsMembership": "Adhésion",
+  "@sessionRowsMembership": {
+    "description": "What was sold: a membership"
+  },
+  "sessionRowsMore": "Afficher plus",
+  "@sessionRowsMore": {
+    "description": "Button that reads the next page of a list"
+  },
+  "sessionRowsNone": "Aucune ligne pour cette période.",
+  "@sessionRowsNone": {
+    "description": "The list behind a figure is empty"
+  },
+  "sessionRowsOneFilter": "Les lignes d'un groupe s'ouvrent quand la page n'est pas limitée autrement.",
+  "@sessionRowsOneFilter": {
+    "description": "Why a row of a cut opens nothing while the page is filtered by something else"
+  },
+  "sessionRowsOpen": "Encore ouvert",
+  "@sessionRowsOpen": {
+    "description": "Mark of a row whose amount is not settled"
+  },
+  "sessionRowsPass": "Carte",
+  "@sessionRowsPass": {
+    "description": "What was sold: a pass for several classes"
+  },
+  "sessionRowsPeople": "La valeur de chaque place n'est montrée qu'aux personnes autorisées à voir les données des clients.",
+  "@sessionRowsPeople": {
+    "description": "Refusal in place of the list of what each place was worth"
+  },
+  "sessionRowsPlace": "Place à l'unité",
+  "@sessionRowsPlace": {
+    "description": "What was sold: one place in a class"
+  },
+  "sessionRowsShow": "Afficher les lignes derrière",
+  "@sessionRowsShow": {
+    "description": "Button that opens the list behind a figure of the classes"
+  },
   "sessionSaleClientNeeded": "Choisissez le client.",
   "sessionSaleInvoicesOff": "Une vente établit une facture, et les factures aux clients sont désactivées.",
   "sessionSaleNewClientNote": "Une nouvelle personne devient cliente avec sa première réservation. Vous pouvez ensuite lui vendre une carte.",
@@ -28129,6 +28169,38 @@
   "@sessionSalesInvoicedTitle": {
     "description": "Name of a figure: what was invoiced for classes less what was credited. Never a word for revenue or turnover"
   },
+  "sessionSalesMembership": "Pour des adhésions, non réparti par visite : {amount}",
+  "@sessionSalesMembership": {
+    "description": "Line under what was invoiced for classes: the part for memberships, which has no share per visit; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "60.00 GBP"
+      }
+    }
+  },
+  "sessionSalesNotAllocated": "D'aucun en particulier",
+  "@sessionSalesNotAllocated": {
+    "description": "Name of the row of a cut by service, room, day, hour or teacher that holds amounts belonging to no single one of them"
+  },
+  "sessionSalesNotHere": "Ce n'est pas encore affiché ici.",
+  "@sessionSalesNotHere": {
+    "description": "Said in place of a figure or its rows where they are not available, as in the demonstration"
+  },
+  "sessionSalesNotUsed": "Vendu, pas encore utilisé : {amount}",
+  "@sessionSalesNotUsed": {
+    "description": "Line under what was invoiced for classes: the part no class has used yet; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "60.00 GBP"
+      }
+    }
+  },
+  "sessionSalesNothing": "Rien n'a été vendu ni utilisé pendant cette période.",
+  "@sessionSalesNothing": {
+    "description": "Why an amount of the classes is missing"
+  },
   "sessionSalesReceivedCounted": "Les paiements rapprochés de ces factures sur la période et ce qui a été payé au comptoir, moins l'argent remboursé. Un montant gardé pour une facture suivante y reste.",
   "@sessionSalesReceivedCounted": {
     "description": "How the figure sessionSalesReceivedTitle is counted"
@@ -28140,6 +28212,10 @@
   "sessionSalesWorthCounted": "Pour chaque place, sa part de la vente qui l'a payée, le jour du cours. Une correction ultérieure compte le jour où elle est faite. Une visite d'un abonnement n'a pas de part.",
   "@sessionSalesWorthCounted": {
     "description": "How the figure sessionSalesWorthTitle is counted"
+  },
+  "sessionSalesWorthOpen": "La valeur de certaines places n'est pas encore fixée, ce montant peut changer.",
+  "@sessionSalesWorthOpen": {
+    "description": "Note under the worth of the classes"
   },
   "sessionSalesWorthTitle": "Valeur des cours",
   "@sessionSalesWorthTitle": {

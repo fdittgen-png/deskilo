@@ -7,6 +7,7 @@ library;
 import 'bi_modules.dart';
 import 'bi_query.dart';
 import 'kpi_classes.dart';
+import 'kpi_session_sales.dart';
 import 'workspace_feature.dart';
 import 'workspace_permission.dart';
 
@@ -16,7 +17,8 @@ const _heldGrains = {BiGrain.week, BiGrain.month, BiGrain.quarter, BiGrain.year}
 /// How the classes held are cut: the names of the server.
 const _heldCuts = {'service', 'room', 'weekday', 'hour', biTeacherDimension};
 
-/// The places booked in the coming days, the passes that end soon, and how full the classes held were.
+/// The places booked in the coming days, the passes that end soon, how full the classes held were, and
+/// the three amounts of them.
 const classBiModules = <BiModule>[
   BiModule(
     id: classPlacesKpiId,
@@ -76,6 +78,33 @@ const classBiModules = <BiModule>[
     feature: WorkspaceFeature.workspaceOverview,
     alsoRequires: {WorkspaceFeature.sessions},
     permissions: {WorkspacePermission.viewAnalytics, WorkspacePermission.viewRoster},
+    grains: _heldGrains,
+    groupings: _heldCuts,
+  ),
+  BiModule(
+    id: salesInvoicedKpiId,
+    area: BiArea.finance,
+    feature: WorkspaceFeature.workspaceOverview,
+    alsoRequires: {WorkspaceFeature.sessions},
+    permissions: {WorkspacePermission.viewAnalytics, WorkspacePermission.viewFinances},
+    grains: _heldGrains,
+    groupings: _heldCuts,
+  ),
+  BiModule(
+    id: salesReceivedKpiId,
+    area: BiArea.finance,
+    feature: WorkspaceFeature.workspaceOverview,
+    alsoRequires: {WorkspaceFeature.sessions},
+    permissions: {WorkspacePermission.viewAnalytics, WorkspacePermission.viewFinances},
+    grains: _heldGrains,
+    groupings: _heldCuts,
+  ),
+  BiModule(
+    id: sessionsValueKpiId,
+    area: BiArea.finance,
+    feature: WorkspaceFeature.workspaceOverview,
+    alsoRequires: {WorkspaceFeature.sessions},
+    permissions: {WorkspacePermission.viewAnalytics, WorkspacePermission.viewFinances},
     grains: _heldGrains,
     groupings: _heldCuts,
   ),

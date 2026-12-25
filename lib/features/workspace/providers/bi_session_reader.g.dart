@@ -95,7 +95,7 @@ final class BiSessionsHeldProvider
   }
 }
 
-String _$biSessionsHeldHash() => r'341ee9599ba086e930fc98891ad3132d3fcb7984';
+String _$biSessionsHeldHash() => r'ec53fa1a936c7878403518ce6011b40cd3d1829e';
 
 /// The answers for [period] and, when there is one, [compared], cut by [cut] and narrowed to [filter]: one read for
 /// the five cards. A cut by teacher and one teacher are refused before anything is asked when the reader may not see people; the server refuses it again.
@@ -204,7 +204,7 @@ final class BiSessionsSeriesProvider
   }
 }
 
-String _$biSessionsSeriesHash() => r'ca0d813e0e320f9c21b2af172560aa60e1cd4260';
+String _$biSessionsSeriesHash() => r'ce77cc4e8a8f4c499adad8815de6c999bbaba03b';
 
 /// The answers for the [count] periods ending at [end], narrowed to [filter], oldest first: one read, shared by the five
 /// cards.

@@ -52375,6 +52375,38 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionRosterViaMe => 'Registrado desde la app';
 
   @override
+  String get sessionRowsCourse => 'Curso';
+
+  @override
+  String get sessionRowsMembership => 'Membresía';
+
+  @override
+  String get sessionRowsMore => 'Mostrar más';
+
+  @override
+  String get sessionRowsNone => 'No hay filas para este periodo.';
+
+  @override
+  String get sessionRowsOneFilter =>
+      'Las filas de un grupo se abren cuando la página no está limitada de otra forma.';
+
+  @override
+  String get sessionRowsOpen => 'Aún abierto';
+
+  @override
+  String get sessionRowsPass => 'Bono';
+
+  @override
+  String get sessionRowsPeople =>
+      'Lo que valió cada plaza solo lo ven las personas que pueden ver datos de clientes.';
+
+  @override
+  String get sessionRowsPlace => 'Plaza suelta';
+
+  @override
+  String get sessionRowsShow => 'Mostrar las filas de detrás';
+
+  @override
   String get sessionSaleClientNeeded => 'Elija el cliente.';
 
   @override
@@ -52396,6 +52428,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionSalesInvoicedTitle => 'Facturado por las clases';
 
   @override
+  String sessionSalesMembership(String amount) {
+    return 'Para membresías, sin repartir por visita: $amount';
+  }
+
+  @override
+  String get sessionSalesNotAllocated => 'De ninguno en particular';
+
+  @override
+  String get sessionSalesNotHere => 'Esto aún no se muestra aquí.';
+
+  @override
+  String sessionSalesNotUsed(String amount) {
+    return 'Vendido, aún sin usar: $amount';
+  }
+
+  @override
+  String get sessionSalesNothing =>
+      'No se vendió ni se usó nada en este periodo.';
+
+  @override
   String get sessionSalesReceivedCounted =>
       'Los pagos asignados a esas facturas en este periodo y lo pagado en caja, menos el dinero devuelto. Un importe guardado para una factura posterior sigue incluido.';
 
@@ -52405,6 +52457,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sessionSalesWorthCounted =>
       'Por cada plaza, su parte de la venta que la pagó, el día de la clase. Una corrección posterior cuenta el día en que se hace. Una visita con una suscripción no tiene parte.';
+
+  @override
+  String get sessionSalesWorthOpen =>
+      'El valor de algunas plazas aún no está fijado, este importe puede cambiar.';
 
   @override
   String get sessionSalesWorthTitle => 'Valor de las clases';

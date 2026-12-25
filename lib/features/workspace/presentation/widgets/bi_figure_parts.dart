@@ -42,16 +42,20 @@ class BiFigureOpen extends StatelessWidget {
     required this.period,
     required this.rows,
     required this.child,
+    this.onOpen,
   });
 
   final String period;
   final Widget rows;
+
+  /// What the figure opens in place of [rows]: a figure of the classes asks the server for its own.
+  final VoidCallback? onOpen;
   final Widget child;
 
   @override
   Widget build(BuildContext context) => InkWell(
     key: const ValueKey('bi-figure-open'),
-    onTap: () => showTask<void>(
+    onTap: onOpen ?? () => showTask<void>(
       context,
       size: TaskSize.standard,
       builder: (_) => SingleChildScrollView(

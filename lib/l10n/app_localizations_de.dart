@@ -52552,6 +52552,38 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionRosterViaMe => 'Über die App eingecheckt';
 
   @override
+  String get sessionRowsCourse => 'Kursreihe';
+
+  @override
+  String get sessionRowsMembership => 'Mitgliedschaft';
+
+  @override
+  String get sessionRowsMore => 'Mehr anzeigen';
+
+  @override
+  String get sessionRowsNone => 'Für diesen Zeitraum gibt es keine Zeilen.';
+
+  @override
+  String get sessionRowsOneFilter =>
+      'Die Zeilen einer Gruppe öffnen sich, wenn die Seite nicht anders eingegrenzt ist.';
+
+  @override
+  String get sessionRowsOpen => 'Noch offen';
+
+  @override
+  String get sessionRowsPass => 'Karte';
+
+  @override
+  String get sessionRowsPeople =>
+      'Was jeder Platz wert war, sehen nur Personen, die Kundendaten sehen dürfen.';
+
+  @override
+  String get sessionRowsPlace => 'Einzelner Platz';
+
+  @override
+  String get sessionRowsShow => 'Zeilen dahinter zeigen';
+
+  @override
   String get sessionSaleClientNeeded => 'Bitte wählen Sie den Kunden.';
 
   @override
@@ -52574,6 +52606,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionSalesInvoicedTitle => 'Für Kurse berechnet';
 
   @override
+  String sessionSalesMembership(String amount) {
+    return 'Für Mitgliedschaften, nicht auf Besuche verteilt: $amount';
+  }
+
+  @override
+  String get sessionSalesNotAllocated => 'Keinem einzelnen zuzuordnen';
+
+  @override
+  String get sessionSalesNotHere => 'Das wird hier noch nicht gezeigt.';
+
+  @override
+  String sessionSalesNotUsed(String amount) {
+    return 'Verkauft, noch nicht genutzt: $amount';
+  }
+
+  @override
+  String get sessionSalesNothing =>
+      'In diesem Zeitraum wurde nichts verkauft oder genutzt.';
+
+  @override
   String get sessionSalesReceivedCounted =>
       'Die Zahlungen, die in diesem Zeitraum diesen Rechnungen zugeordnet wurden, und was an der Kasse bezahlt wurde, abzüglich des zurückgezahlten Geldes. Ein Betrag, der für eine spätere Rechnung stehen bleibt, zählt weiter mit.';
 
@@ -52583,6 +52635,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get sessionSalesWorthCounted =>
       'Für jeden Platz sein Anteil an dem Verkauf, der ihn bezahlt hat, am Tag des Kurses. Eine spätere Korrektur zählt an dem Tag, an dem sie gemacht wird. Der Besuch mit einer Mitgliedschaft hat keinen Anteil.';
+
+  @override
+  String get sessionSalesWorthOpen =>
+      'Der Wert einiger Plätze steht noch nicht fest, der Betrag kann sich ändern.';
 
   @override
   String get sessionSalesWorthTitle => 'Wert der Kurse';

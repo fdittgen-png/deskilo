@@ -254,7 +254,7 @@ void main() {
     expect(_text(tester, 'bi-value'), '75.0%');
   });
 
-  testWidgets('each press of refresh asks the server once for the five cards, and all show the new answer', (tester) async {
+  testWidgets('each press of refresh asks the server once for the figures of the five cards and once for their evolution', (tester) async {
     final batch = await _pump(tester, ids: _five);
     final before = batch.asked.length;
     for (final (press, card) in [0, 0, 3].indexed) {
@@ -262,8 +262,12 @@ void main() {
       batch.classes = [..._week.take(3), _held(3, 9, 10, 7 + press, teachers: const ['cho']), _week.last];
       await tester.tap(find.byKey(const ValueKey('bi-refresh')).at(card));
       await tester.pumpAndSettle();
-      expect(batch.asked, hasLength(before + press + 1), reason: 'press ${press + 1}');
-      expect(batch.asked.last, hasLength(1), reason: 'the figure is asked, not its evolution');
+      expect(batch.asked, hasLength(before + 2 * (press + 1)), reason: 'press ${press + 1}');
+      expect(
+        [for (final asked in batch.asked.skip(before + 2 * press)) asked.length]..sort(),
+        [1, greaterThan(1)],
+        reason: 'the figure and its evolution, so that the last point of the line is the figure',
+      );
       expect(find.text('${40 + press} of 52 places taken'), findsOneWidget);
     }
   });
@@ -284,10 +288,10 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('bi-refresh')).first);
       await tester.pump();
     }
-    expect(batch.asked, hasLength(before + 1));
+    expect(batch.asked, hasLength(before + 2), reason: 'the figure and its evolution');
     gate.complete();
     await tester.pumpAndSettle();
-    expect(batch.asked, hasLength(before + 1));
+    expect(batch.asked, hasLength(before + 2));
     expect(find.byKey(const ValueKey('bi-value')), findsNWidgets(5));
   });
 

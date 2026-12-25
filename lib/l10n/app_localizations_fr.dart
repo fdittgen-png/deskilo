@@ -52612,6 +52612,38 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionRosterViaMe => 'Pointé depuis l\'app';
 
   @override
+  String get sessionRowsCourse => 'Stage';
+
+  @override
+  String get sessionRowsMembership => 'Adhésion';
+
+  @override
+  String get sessionRowsMore => 'Afficher plus';
+
+  @override
+  String get sessionRowsNone => 'Aucune ligne pour cette période.';
+
+  @override
+  String get sessionRowsOneFilter =>
+      'Les lignes d\'un groupe s\'ouvrent quand la page n\'est pas limitée autrement.';
+
+  @override
+  String get sessionRowsOpen => 'Encore ouvert';
+
+  @override
+  String get sessionRowsPass => 'Carte';
+
+  @override
+  String get sessionRowsPeople =>
+      'La valeur de chaque place n\'est montrée qu\'aux personnes autorisées à voir les données des clients.';
+
+  @override
+  String get sessionRowsPlace => 'Place à l\'unité';
+
+  @override
+  String get sessionRowsShow => 'Afficher les lignes derrière';
+
+  @override
   String get sessionSaleClientNeeded => 'Choisissez le client.';
 
   @override
@@ -52634,6 +52666,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionSalesInvoicedTitle => 'Facturé pour les cours';
 
   @override
+  String sessionSalesMembership(String amount) {
+    return 'Pour des adhésions, non réparti par visite : $amount';
+  }
+
+  @override
+  String get sessionSalesNotAllocated => 'D\'aucun en particulier';
+
+  @override
+  String get sessionSalesNotHere => 'Ce n\'est pas encore affiché ici.';
+
+  @override
+  String sessionSalesNotUsed(String amount) {
+    return 'Vendu, pas encore utilisé : $amount';
+  }
+
+  @override
+  String get sessionSalesNothing =>
+      'Rien n\'a été vendu ni utilisé pendant cette période.';
+
+  @override
   String get sessionSalesReceivedCounted =>
       'Les paiements rapprochés de ces factures sur la période et ce qui a été payé au comptoir, moins l\'argent remboursé. Un montant gardé pour une facture suivante y reste.';
 
@@ -52643,6 +52695,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get sessionSalesWorthCounted =>
       'Pour chaque place, sa part de la vente qui l\'a payée, le jour du cours. Une correction ultérieure compte le jour où elle est faite. Une visite d\'un abonnement n\'a pas de part.';
+
+  @override
+  String get sessionSalesWorthOpen =>
+      'La valeur de certaines places n\'est pas encore fixée, ce montant peut changer.';
 
   @override
   String get sessionSalesWorthTitle => 'Valeur des cours';

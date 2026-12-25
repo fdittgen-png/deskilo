@@ -29,18 +29,20 @@ import '../domain/bi_saved_view.dart';
 import '../domain/bi_windowed_figure.dart';
 import '../domain/kpi_classes.dart';
 import '../domain/kpi_contract.dart';
+import '../domain/kpi_session_sales.dart';
 import 'bi_bank_reader.dart';
 import 'bi_cost_allocation_reader.dart';
 import 'bi_customer_reader.dart';
+import 'bi_evolution.dart';
 import 'bi_fresh_read.dart';
 import 'bi_item_reader.dart';
 import 'bi_overview_reader.dart';
 import 'bi_purchase_reader.dart';
 import 'bi_sales_reader.dart';
 import 'bi_session_reader.dart';
+import 'bi_session_sales_reader.dart';
 import 'bi_vendor_reader.dart';
 import 'bi_view_actions.dart';
-import 'bi_windowed_reader.dart';
 import 'kpi_providers.dart';
 import 'operation_context_providers.dart';
 
@@ -187,6 +189,7 @@ Future<BiResult> biModuleResult(
       compared,
     ),
     _ when heldKpiIds.contains(moduleId) => biSessionResult(ref, workspaceId, moduleId, context, period, compared),
+    _ when isSessionSalesKpi(moduleId) => biSessionSalesResult(ref, workspaceId, moduleId, context, period, compared),
     'finance.cost_allocation' => biCostAllocationResult(
       ref,
       workspaceId,
@@ -218,7 +221,8 @@ int biSeriesLength(BiGrain grain, SettingsSet? settings) {
 /// the data does not know (before the history, one the server could not
 /// answer or did not reach in time) is a gap in the series, never a zero, and
 /// never fails the others. [filter] narrows a figure of the classes, as its own
-/// card is narrowed.
+/// card is narrowed. Asked again by a person, it asks the server again, once for
+/// the cards that share the read.
 @Riverpod(retry: biRetry)
 Future<BiSeries> biModuleSeries(
   Ref ref,
@@ -229,49 +233,16 @@ Future<BiSeries> biModuleSeries(
   BiFigureFilter? filter,
 ]) async {
   final module = _readable(ref, moduleId);
+  // read before the answers: nobody may watch this any more when they come
   final now = ref.read(clockProvider).now();
-  final figure = BiWindowedFigure.ofModule(moduleId);
-  final held = heldKpiIds.contains(moduleId);
-  final entries = await (figure == null && !held
-      ? biReadSeries(
-          ref,
-          workspaceId,
-          end,
-          count,
-          (key, p) => BiBatchRequest.capacity(key: key, from: biInterval(p).from, to: biInterval(p).to),
-        )
-      : (held
-                ? ref.watch(biSessionsSeriesProvider(workspaceId, end, count, filter).future)
-                : ref.watch(biWindowedSeriesProvider(workspaceId, figure!, end, count).future))
-            // A read that failed as a whole is a gap in every period: the
-            // page keeps the figure it already shows, with its details.
-            .then(
-              (answered) => answered,
-              onError: (Object _) => [for (var i = 0; i < count; i++) BiBatchEntry.failed('$i')],
-            ));
-  // The newest answer's currency is the series': a month booked in another
-  // one is a gap, not a converted amount.
-  final currency = entries
-      .map((e) => _financeOf(e)?.currency ?? '')
-      .lastWhere((c) => c.isNotEmpty, orElse: () => '');
-  BiSeriesPoint point(int i, BiBatchEntry e) {
-    final p = end.shift(i - count + 1);
-    final measure = switch (e.seatCapacity) {
-      final seats? => _seatMeasure(seats),
-      null => windowedMeasure(_financeOf(e) ?? e.figure, moduleId, currency: currency),
-    };
-    if (measure == null) return BiSeriesPoint(period: p);
-    return BiSeriesPoint(
-      period: p,
-      value: measure.value(module.aggregation),
-      partial:
-          biInterval(p).to.isAfter(now) ||
-          measure.quality.contains(KpiQuality.partial) ||
-          measure.quality.contains(KpiQuality.stale),
-    );
-  }
-
-  return BiSeries([for (final (i, e) in entries.indexed) point(i, e)]);
+  final entries = await biSeriesEntries(ref, workspaceId, moduleId, end, count, filter)
+      // A read that failed as a whole is a gap in every period: the
+      // page keeps the figure it already shows, with its details.
+      .then(
+        (answered) => answered,
+        onError: (Object _) => [for (var i = 0; i < count; i++) BiBatchEntry.failed('$i')],
+      );
+  return biSeriesOf(entries, module, end, now);
 }
 
 /// The whole answers of [figure]'s function for the [count] periods ending at
@@ -311,13 +282,6 @@ Future<List<BiBatchEntry>> biReadSeries(
   final entries = await retryTransient('bi_query_batch_v1', () => batch.read(workspaceId, asked));
   return entries.reversed.toList();
 }
-
-/// The finance summary [e] answers, asked alone or as the function's whole
-/// answer.
-FinanceSummaryKpi? _financeOf(BiBatchEntry e) => switch (e.figure) {
-  final FinanceSummaryKpi k => k,
-  _ => e.financeSummary,
-};
 
 /// The whole months of [p], `YYYY-MM` first and last (#1924).
 ({String from, String to}) biMonths(BiPeriod p) => biPeriodMonths(p);

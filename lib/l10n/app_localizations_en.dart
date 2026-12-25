@@ -52000,6 +52000,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionRosterViaMe => 'Checked in from the app';
 
   @override
+  String get sessionRowsCourse => 'Course';
+
+  @override
+  String get sessionRowsMembership => 'Membership';
+
+  @override
+  String get sessionRowsMore => 'Show more';
+
+  @override
+  String get sessionRowsNone => 'There are no rows for this period.';
+
+  @override
+  String get sessionRowsOneFilter =>
+      'The rows of one group open when the page is not narrowed by something else.';
+
+  @override
+  String get sessionRowsOpen => 'Still open';
+
+  @override
+  String get sessionRowsPass => 'Pass';
+
+  @override
+  String get sessionRowsPeople =>
+      'What each place was worth is shown only to people who may see customer data.';
+
+  @override
+  String get sessionRowsPlace => 'Single place';
+
+  @override
+  String get sessionRowsShow => 'Show the rows behind it';
+
+  @override
   String get sessionSaleClientNeeded => 'Please choose the client.';
 
   @override
@@ -52021,6 +52053,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionSalesInvoicedTitle => 'Invoiced for classes';
 
   @override
+  String sessionSalesMembership(String amount) {
+    return 'For memberships, not shared per visit: $amount';
+  }
+
+  @override
+  String get sessionSalesNotAllocated => 'Of no single one';
+
+  @override
+  String get sessionSalesNotHere => 'This is not shown here yet.';
+
+  @override
+  String sessionSalesNotUsed(String amount) {
+    return 'Sold, not used yet: $amount';
+  }
+
+  @override
+  String get sessionSalesNothing => 'Nothing was sold or used in this period.';
+
+  @override
   String get sessionSalesReceivedCounted =>
       'The payments matched with those invoices in this period and what was paid at the counter, less the money that was paid back. An amount kept for a later invoice stays in it.';
 
@@ -52030,6 +52081,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sessionSalesWorthCounted =>
       'For each place its share of the sale that paid for it, on the day of the class. A later correction counts on the day it is made. A visit of a membership has no share.';
+
+  @override
+  String get sessionSalesWorthOpen =>
+      'What some places were worth is still open, so this amount can change.';
 
   @override
   String get sessionSalesWorthTitle => 'Worth of the classes';

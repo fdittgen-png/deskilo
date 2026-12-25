@@ -2,6 +2,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'kpi_contract.dart';
+import 'kpi_sessions.dart' show SessionKpiDimension;
 
 /// The metric ids of the three amounts of the classes. They stand beside each other and are never added.
 const salesInvoicedKpiId = 'sessions.sales_invoiced';
@@ -74,6 +75,9 @@ const _sessionsValueKpi = KpiDefinition(
 /// The amounts of the classes, in catalogue order.
 const sessionSalesKpis = <KpiDefinition>[_salesInvoicedKpi, _salesReceivedKpi, _sessionsValueKpi];
 
+/// The key of the part that is of no single service, room, day, hour or teacher.
+const sessionSalesNotAllocated = 'not_allocated';
+
 /// The three amounts of the whole or of one part, in minor units of one currency.
 typedef SessionSalesAmounts = ({int invoiced, int received, int value});
 
@@ -102,11 +106,50 @@ class SessionSalesInCurrency {
   final List<SessionSalesPart> parts;
 }
 
-/// Reads one answer of `kpi_session_sales`, one entry per currency. A missing amount refuses it: it is never read as 0.
-List<SessionSalesInCurrency> sessionSalesFromJson(Map<String, Object?> json) => [
-  for (final c in JsonReader(json, context: 'kpi_session_sales').listOrAbsent('currencies'))
-    _inCurrency(JsonReader.of(c, context: 'kpi_session_sales currency')),
-];
+/// The whole answer of `kpi_session_sales` for one period, one cut and one filter.
+class SessionSalesKpi {
+  /// Holds what the server answered.
+  const SessionSalesKpi({
+    required this.cut,
+    required this.currencies,
+    required this.partsOverlap,
+    required this.quality,
+    required this.reasons,
+    required this.computedAt,
+  });
+
+  final SessionKpiDimension? cut;
+
+  /// One entry per currency; none when nothing was sold or used, and none when the group is too small to be shown.
+  final List<SessionSalesInCurrency> currencies;
+
+  /// Whether a class of two teachers stands under both: the parts then add up to more than the whole.
+  final bool partsOverlap;
+  final Set<KpiQuality> quality;
+
+  /// Machine reasons behind [quality] (`nothing_sold`, `worth_open`, …).
+  final List<String> reasons;
+  final DateTime computedAt;
+
+  /// The amounts in [currency]; null when the answer has none.
+  SessionSalesInCurrency? inCurrency(String? currency) => currencies.where((c) => c.currency == currency).firstOrNull;
+}
+
+/// Reads the whole answer of `kpi_session_sales`.
+SessionSalesKpi sessionSalesAnswerFromJson(Map<String, Object?> json) {
+  final r = JsonReader(json, context: 'kpi_session_sales');
+  return SessionSalesKpi(
+    cut: SessionKpiDimension.values.asNameMap()[r.stringOrNull('cut')],
+    // a missing amount refuses the answer: it is never read as 0
+    currencies: [
+      for (final c in r.listOrAbsent('currencies')) _inCurrency(JsonReader.of(c, context: 'kpi_session_sales currency')),
+    ],
+    partsOverlap: r.boolOr('parts_overlap', fallback: false),
+    quality: {for (final q in r.strings('quality')) kpiQualityOf(q) ?? KpiQuality.unavailable},
+    reasons: r.strings('reasons').toList(),
+    computedAt: r.dateTime('computed_at'),
+  );
+}
 
 /// One currency's entry.
 SessionSalesInCurrency _inCurrency(JsonReader r) => SessionSalesInCurrency(

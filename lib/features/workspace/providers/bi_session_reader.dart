@@ -22,7 +22,7 @@ import 'workspace_providers.dart';
 part 'bi_session_reader.g.dart';
 
 /// Refuses what names a teacher to a reader who may not see people.
-void _mayAsk(Ref ref, SessionKpiDimension? cut, BiFigureFilter? filter) {
+void requireTeacherRight(Ref ref, SessionKpiDimension? cut, BiFigureFilter? filter) {
   if (cut != SessionKpiDimension.practitioner && filter?.by != biTeacherDimension) return;
   if (!ref.watch(myPermissionsProvider).contains(WorkspacePermission.viewPersonalData)) throw const KpiForbidden();
 }
@@ -40,7 +40,7 @@ Future<List<SessionsHeldKpi>> biSessionsHeld(
 ]) async {
   watchReaderRights(ref);
   final batch = ref.watch(biBatchReaderProvider);
-  _mayAsk(ref, cut, filter);
+  requireTeacherRight(ref, cut, filter);
   final asked = [
     for (final (i, p) in [period, ?compared].indexed)
       BiBatchRequest.sessions(
@@ -71,7 +71,7 @@ Future<List<BiBatchEntry>> biSessionsSeries(
   BiFigureFilter? filter,
 ]) async {
   watchReaderRights(ref);
-  _mayAsk(ref, null, filter);
+  requireTeacherRight(ref, null, filter);
   return biReadSeries(
     ref,
     workspaceId,

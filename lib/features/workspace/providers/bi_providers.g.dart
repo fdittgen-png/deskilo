@@ -59,7 +59,7 @@ final class BiModuleResultProvider
   }
 }
 
-String _$biModuleResultHash() => r'c9de9e15a10dd05f3c6054f9ad9410d18265aa24';
+String _$biModuleResultHash() => r'7b8a71cde35a704ba912f65d735600ce3319dcc3';
 
 final class BiModuleResultFamily extends $Family
     with
@@ -94,7 +94,8 @@ final class BiModuleResultFamily extends $Family
 /// the data does not know (before the history, one the server could not
 /// answer or did not reach in time) is a gap in the series, never a zero, and
 /// never fails the others. [filter] narrows a figure of the classes, as its own
-/// card is narrowed.
+/// card is narrowed. Asked again by a person, it asks the server again, once for
+/// the cards that share the read.
 
 @ProviderFor(biModuleSeries)
 final biModuleSeriesProvider = BiModuleSeriesFamily._();
@@ -104,7 +105,8 @@ final biModuleSeriesProvider = BiModuleSeriesFamily._();
 /// the data does not know (before the history, one the server could not
 /// answer or did not reach in time) is a gap in the series, never a zero, and
 /// never fails the others. [filter] narrows a figure of the classes, as its own
-/// card is narrowed.
+/// card is narrowed. Asked again by a person, it asks the server again, once for
+/// the cards that share the read.
 
 final class BiModuleSeriesProvider
     extends
@@ -115,7 +117,8 @@ final class BiModuleSeriesProvider
   /// the data does not know (before the history, one the server could not
   /// answer or did not reach in time) is a gap in the series, never a zero, and
   /// never fails the others. [filter] narrows a figure of the classes, as its own
-  /// card is narrowed.
+  /// card is narrowed. Asked again by a person, it asks the server again, once for
+  /// the cards that share the read.
   BiModuleSeriesProvider._({
     required BiModuleSeriesFamily super.from,
     required (String, String, BiPeriod, int, BiFigureFilter?) super.argument,
@@ -167,14 +170,15 @@ final class BiModuleSeriesProvider
   }
 }
 
-String _$biModuleSeriesHash() => r'91e63c6ac5abeba7539c04c7dff3a69fd86748e2';
+String _$biModuleSeriesHash() => r'6ccc4a678f7484eff506e3a17363325fb4cb89ff';
 
 /// The module's own figure for each of the [count] periods ending at
 /// [end], oldest first, in one read however many periods there are. A period
 /// the data does not know (before the history, one the server could not
 /// answer or did not reach in time) is a gap in the series, never a zero, and
 /// never fails the others. [filter] narrows a figure of the classes, as its own
-/// card is narrowed.
+/// card is narrowed. Asked again by a person, it asks the server again, once for
+/// the cards that share the read.
 
 final class BiModuleSeriesFamily extends $Family
     with
@@ -196,7 +200,8 @@ final class BiModuleSeriesFamily extends $Family
   /// the data does not know (before the history, one the server could not
   /// answer or did not reach in time) is a gap in the series, never a zero, and
   /// never fails the others. [filter] narrows a figure of the classes, as its own
-  /// card is narrowed.
+  /// card is narrowed. Asked again by a person, it asks the server again, once for
+  /// the cards that share the read.
 
   BiModuleSeriesProvider call(
     String workspaceId,

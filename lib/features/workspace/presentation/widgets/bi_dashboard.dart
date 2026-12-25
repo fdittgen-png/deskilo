@@ -23,6 +23,22 @@ import 'bi_module_section.dart' show BiModuleView;
 import 'bi_share_chart.dart';
 import 'bi_toolbar.dart' show biPeriodLabel;
 
+/// The evolution line the card of [moduleId] draws under [result]: what its Refresh asks again beside the figure.
+BiModuleSeriesProvider biEvolutionOf(
+  WidgetRef ref,
+  String workspaceId,
+  String moduleId,
+  BiQueryContext query,
+  BiResult result,
+) => biModuleSeriesProvider(
+  workspaceId,
+  moduleId,
+  result.period,
+  biSeriesLength(result.period.grain, ref.watch(activeSettingsProvider)),
+  query.filter,
+);
+
+/// The dashboard of one answer.
 class BiDashboard extends ConsumerWidget {
   const BiDashboard({
     super.key,
@@ -45,15 +61,7 @@ class BiDashboard extends ConsumerWidget {
     final locale = appFormatOf(context).locale;
     final theme = Theme.of(context);
     final grain = result.period.grain;
-    final seriesAsync = ref.watch(
-      biModuleSeriesProvider(
-        workspace.id,
-        module.id,
-        result.period,
-        biSeriesLength(grain, ref.watch(activeSettingsProvider)),
-        query.filter,
-      ),
-    );
+    final seriesAsync = ref.watch(biEvolutionOf(ref, workspace.id, module.id, query, result));
     final grouped = module.groupings.contains('level')
         ? ref.watch(
             biModuleResultProvider(
@@ -87,7 +95,7 @@ class BiDashboard extends ConsumerWidget {
         style: theme.textTheme.bodySmall,
       ),
     ];
-    final series = seriesAsync.value;
+    final series = seriesAsync.value?.inCurrency(result.currency);
     if (series == null) {
       return Column(
         key: const ValueKey('bi-dashboard'),
