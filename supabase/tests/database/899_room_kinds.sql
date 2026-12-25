@@ -96,9 +96,9 @@ alter table public.services enable trigger user;
 
 select is(pg_temp.kinds(101), '[cabin] [Studio] [Wellness]', 'one kind of each spelling: the one used most, then the oldest');
 select is(pg_temp.kinds(102), '[STUDIO]', 'another business keeps its own');
-select is((select string_agg(coalesce(kind, '-'), ' ' order by name) from public.session_rooms where workspace_id = pg_temp.u(101)),
+select is((select string_agg(coalesce(kind, '-'), ' ' order by name collate "C") from public.session_rooms where workspace_id = pg_temp.u(101)),
           'Studio Studio Studio - cabin', 'every room keeps its kind, and one without a kind stays without');
-select is((select string_agg(room_kind, ' ' order by name) from public.services where workspace_id = pg_temp.u(101)),
+select is((select string_agg(room_kind, ' ' order by name collate "C") from public.services where workspace_id = pg_temp.u(101)),
           'Studio cabin Wellness', 'and every service');
 select is((select count(*)::int from before b
             where not exists (select 1 from public.session_rooms r where r.id = b.id and r.modified_datetime = b.modified_datetime
@@ -136,7 +136,7 @@ select is(pg_temp.run_as(1, format('update public.session_rooms set kind = %L wh
 select is(pg_temp.kinds(101), '[cabin] [Hot room] [Studio] [Wellness]', 'neither joined the list');
 
 -- ── who reads and who writes ──
-select is(pg_temp.run_as(2, 'select string_agg(name, '' '' order by name) from public.session_room_kinds'), 'Hot room Studio Wellness cabin',
+select is(pg_temp.run_as(2, 'select string_agg(name, '' '' order by name collate "C") from public.session_room_kinds'), 'Hot room Studio Wellness cabin',
           'a member reads the kinds of their business and of no other');
 select is(pg_temp.run_as(1, format('insert into public.session_room_kinds (workspace_id, name) values (%L, ''Mine'') returning name', pg_temp.u(101))),
           'ERR 42501', 'nobody writes the list directly, not even the owner');
