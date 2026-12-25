@@ -4834,7 +4834,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankSetAsideBody =>
-      'Un movimento messo da parte non va abbinato. Non si registra nulla: né spesa, né giroconto, niente nei libri.';
+      'Un movimento messo da parte non va abbinato; uno da chiarire resta da trattare. Non si registra nulla: né spesa, né giroconto, niente nei libri.';
 
   @override
   String get bankSetAsideKindBankFee => 'Commissione bancaria';
@@ -5458,7 +5458,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biContributionNotProfit =>
-      'Non è un utile: non comprende ammortamenti, stipendi né spese bancarie.';
+      'Non è un utile: non comprende ammortamenti né stipendi, e solo le spese bancarie che ha registrato.';
 
   @override
   String get biContributionTitle => 'Fatturato meno costi operativi registrati';

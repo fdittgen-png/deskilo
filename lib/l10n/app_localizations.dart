@@ -7071,7 +7071,7 @@ abstract class AppLocalizations {
   /// #5136 4b Dialog text: what setting a movement aside does and does not do.
   ///
   /// In en, this message translates to:
-  /// **'A movement set aside needs no match. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.'**
+  /// **'A movement set aside needs no match; one to clarify stays to do. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.'**
   String get bankSetAsideBody;
 
   /// #5136 4b Kind of a movement set aside: a fee the bank charged.
@@ -7959,7 +7959,7 @@ abstract class AppLocalizations {
   /// #2582 cost figures
   ///
   /// In en, this message translates to:
-  /// **'Not a profit: no depreciation, payroll or bank charges are in it.'**
+  /// **'Not a profit: no depreciation or payroll is in it, and only the bank charges you recorded are.'**
   String get biContributionNotProfit;
 
   /// #2582 cost figures

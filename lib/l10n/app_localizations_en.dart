@@ -4785,7 +4785,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankSetAsideBody =>
-      'A movement set aside needs no match. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.';
+      'A movement set aside needs no match; one to clarify stays to do. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.';
 
   @override
   String get bankSetAsideKindBankFee => 'Bank fee';
@@ -5401,7 +5401,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biContributionNotProfit =>
-      'Not a profit: no depreciation, payroll or bank charges are in it.';
+      'Not a profit: no depreciation or payroll is in it, and only the bank charges you recorded are.';
 
   @override
   String get biContributionTitle => 'Invoiced less recorded operating costs';

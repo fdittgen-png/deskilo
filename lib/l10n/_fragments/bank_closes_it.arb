@@ -15,7 +15,7 @@
   "bankPayoutSuggested": "suggerito: stesso importo, previsto entro {days, plural, one{{days} giorno} other{{days} giorni}}",
   "bankPayoutConfirm": "Segnalo come arrivato",
   "bankSetAsideTitle": "Mettere da parte questo movimento?",
-  "bankSetAsideBody": "Un movimento messo da parte non va abbinato. Non si registra nulla: né spesa, né giroconto, niente nei libri.",
+  "bankSetAsideBody": "Un movimento messo da parte non va abbinato; uno da chiarire resta da trattare. Non si registra nulla: né spesa, né giroconto, niente nei libri.",
   "bankSetAsideKindLabel": "Che cos'è",
   "bankSetAsideNoteLabel": "Nota",
   "bankSetAsideNoteRequired": "Dica che cos'è questo movimento.",

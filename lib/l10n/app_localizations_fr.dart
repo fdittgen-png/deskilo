@@ -4844,7 +4844,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankSetAsideBody =>
-      'Un mouvement mis de côté n\'a pas besoin d\'être rapproché. Rien n\'est enregistré : ni dépense, ni virement entre comptes, rien dans les livres.';
+      'Un mouvement mis de côté n\'a pas besoin d\'être rapproché ; un mouvement à éclaircir reste à traiter. Rien n\'est enregistré : ni dépense, ni virement entre comptes, rien dans les livres.';
 
   @override
   String get bankSetAsideKindBankFee => 'Frais bancaires';
@@ -5465,7 +5465,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get biContributionNotProfit =>
-      'Pas un bénéfice : ni amortissements, ni salaires, ni frais bancaires n\'y figurent.';
+      'Pas un bénéfice : ni amortissements ni salaires n\'y figurent, et les frais bancaires seulement si vous les avez enregistrés.';
 
   @override
   String get biContributionTitle =>

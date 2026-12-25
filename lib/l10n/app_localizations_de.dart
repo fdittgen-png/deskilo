@@ -4844,7 +4844,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankSetAsideBody =>
-      'Eine beiseitegelegte Bewegung braucht keine Zuordnung. Es wird nichts erfasst: keine Ausgabe, kein Übertrag zwischen Konten, nichts in den Büchern.';
+      'Eine beiseitegelegte Bewegung braucht keine Zuordnung; eine zu klärende bleibt offen. Es wird nichts erfasst: keine Ausgabe, kein Übertrag zwischen Konten, nichts in den Büchern.';
 
   @override
   String get bankSetAsideKindBankFee => 'Bankgebühr';
@@ -5464,7 +5464,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biContributionNotProfit =>
-      'Kein Gewinn: Abschreibungen, Löhne und Bankgebühren sind nicht enthalten.';
+      'Kein Gewinn: Abschreibungen und Löhne sind nicht enthalten, Bankgebühren nur, soweit Sie sie erfasst haben.';
 
   @override
   String get biContributionTitle =>
