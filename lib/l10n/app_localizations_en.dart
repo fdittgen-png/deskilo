@@ -43544,6 +43544,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'This is the invoice\'s first payment: undo its later payments first. Nothing was changed.';
 
   @override
+  String refusalBankRecordedFor(String customer) {
+    return 'This payment is recorded for $customer. Take it back first.';
+  }
+
+  @override
+  String get refusalBankRecordedForOther =>
+      'This payment is recorded for another customer. Take it back first.';
+
+  @override
   String get refusalBooksClosedPeriodDated =>
       'This date lies inside a closed period of the books: nothing was recorded. A date in the open period is possible; only the owner can reopen the period.';
 

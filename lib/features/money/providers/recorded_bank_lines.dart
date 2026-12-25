@@ -175,8 +175,12 @@ StoredBankLine _recordedLine(StoredBankLine line, _RecordedPeople people) {
     pairCandidates: [for (final p in line.pairCandidates) pair(p)],
     returnCandidates: [for (final p in line.returnCandidates) pair(p)],
     expectedCandidates: [for (final e in line.expectedCandidates) _recordedExpected(e, people)],
-    allocations: line.allocations,
+    // the name on an invoice stands for the person when the member is not known
+    allocations: [
+      for (final a in line.allocations) a.withCustomer(customer(a.memberId, a.invoiceId, a.customer)),
+    ],
     creditLeftCents: line.creditLeftCents,
+    leftOnLineCents: line.leftOnLineCents,
     refund: line.refund,
     supplierMoney: line.supplierMoney.called(people.named),
   );

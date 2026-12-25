@@ -1666,6 +1666,7 @@ Map<String, _Getter> _part2() => {
   'recordHoldReleased': (l) => l.recordHoldReleased,
   'recordsLocationCraNotice': (l) => l.recordsLocationCraNotice,
   'refusalAbsenceAsked': (l) => l.refusalAbsenceAsked,
+  'refusalBankRecordedForOther': (l) => l.refusalBankRecordedForOther,
   'refusalChoiceInUse': (l) => l.refusalChoiceInUse,
   'refusalCounterTill': (l) => l.refusalCounterTill,
   'refusalServiceCategory': (l) => l.refusalServiceCategory,

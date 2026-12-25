@@ -7,5 +7,7 @@
   "bankAllocationsElsewhere": "{amount} ya no son saldo a favor: una factura posterior los descontó o se traspasaron a otro cliente.",
   "bankUndoPartTitle": "¿Deshacer {amount} de {number}?",
   "bankUndoPartBody": "Solo se deshace esta parte: la factura vuelve a deberla y el dinero queda libre para otra factura del mismo cliente. Las demás facturas de este movimiento quedan como están. La parte y el motivo por el que se deshizo quedan registrados.",
-  "bankUndoPartTooltip": "Deshacer lo pagado de {number}"
+  "bankUndoPartTooltip": "Deshacer lo pagado de {number}",
+  "refusalBankRecordedFor": "Este pago está registrado para {customer}. Anúlelo primero.",
+  "refusalBankRecordedForOther": "Este pago está registrado para otro cliente. Anúlelo primero."
 }

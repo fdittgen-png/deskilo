@@ -43989,6 +43989,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dies ist die erste Zahlung der Rechnung: Machen Sie zuerst die späteren Zahlungen rückgängig. Nichts wurde geändert.';
 
   @override
+  String refusalBankRecordedFor(String customer) {
+    return 'Diese Zahlung ist für $customer erfasst. Nehmen Sie sie zuerst zurück.';
+  }
+
+  @override
+  String get refusalBankRecordedForOther =>
+      'Diese Zahlung ist für einen anderen Kunden erfasst. Nehmen Sie sie zuerst zurück.';
+
+  @override
   String get refusalBooksClosedPeriodDated =>
       'Dieses Datum liegt in einem abgeschlossenen Buchungszeitraum: Es wurde nichts erfasst. Ein Datum im offenen Zeitraum ist möglich; nur der Inhaber kann den Zeitraum wieder öffnen.';
 

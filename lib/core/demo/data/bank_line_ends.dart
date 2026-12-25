@@ -554,7 +554,8 @@ StoredBankLine demoWithAllocations(DemoMoney money, StoredBankLine line, String?
     }
     left += _leftOf(money, credit.id);
   }
-  return line.copyWith(allocated: (parts: parts, creditLeft: left));
+  // The Demo still books a movement whole for one customer, so nothing of it is ever free for another.
+  return line.copyWith(allocated: (parts: parts, creditLeft: left, leftOnLine: 0));
 }
 
 /// The credit the match of [invoiceId] by [paymentId] made, if it made one.
