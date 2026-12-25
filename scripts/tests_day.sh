@@ -11,10 +11,10 @@
 #   TESTS_DAY="+14 days 23:20"   or "2027-01-01 08:30": what GNU date reads, in
 #                                UTC. Empty is today.
 #
-#   scripts/tests_day.sh flutter ARGUMENTS
-#       The app's tests. Only their processes believe in the day
-#       (scripts/tests_clock.c): the machine keeps its own, and a wait takes as
-#       long as ever.
+#   scripts/tests_day.sh app COMMAND
+#       COMMAND for the app's tests. Only it and what it starts believe in the
+#       day (scripts/tests_clock.c): the machine keeps its own, and a wait takes
+#       as long as ever.
 #   scripts/tests_day.sh machine COMMAND
 #       COMMAND with the machine's clock on that day, for the database tests:
 #       their server runs in a container and reads no other clock. For minutes
@@ -25,7 +25,7 @@
 set -euo pipefail
 
 day=${TESTS_DAY:-}
-verb=${1:?usage: scripts/tests_day.sh flutter|machine|day [what to run]}
+verb=${1:?usage: scripts/tests_day.sh app|machine|day [what to run]}
 shift
 
 # Seconds since 1970 of the day the tests believe in.
@@ -38,15 +38,15 @@ case "$verb" in
   day)
     in_words "$(believed)"
     ;;
-  flutter)
-    [ -n "$day" ] || exec flutter test "$@"
+  app)
+    [ -n "$day" ] || exec "$@"
     target=$(believed)
     LD_PRELOAD=$(mktemp -d)/tests_clock.so
     cc -shared -fPIC -o "$LD_PRELOAD" "$(dirname "$0")/tests_clock.c"
     TESTS_CLOCK_AHEAD=$((target - $(date -u +%s)))
     echo "the tests believe it is $(in_words "$target")" >&2
     export LD_PRELOAD TESTS_CLOCK_AHEAD
-    exec flutter test "$@"
+    exec "$@"
     ;;
   machine)
     [ -n "$day" ] || exec "$@"
@@ -65,7 +65,7 @@ case "$verb" in
     "$@"
     ;;
   *)
-    echo "tests_day.sh: $verb is neither flutter, machine nor day" >&2
+    echo "tests_day.sh: $verb is neither app, machine nor day" >&2
     exit 2
     ;;
 esac

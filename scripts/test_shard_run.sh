@@ -32,7 +32,7 @@ rm -f shard/tests.jsonl shard/lcov.info shard/tests-exit.txt
 cov=()
 [ "${TEST_COVERAGE:-on}" = "off" ] || cov=(--coverage)
 jobs=${TEST_CONCURRENCY:-$(nproc 2>/dev/null || sysctl -n hw.ncpu)}
-if [ -n "${TESTS_DAY:-}" ]; then FLUTTER_TEST='bash scripts/tests_day.sh flutter'; fi
+if [ -n "${TESTS_DAY:-}" ]; then FLUTTER_TEST='bash scripts/tests_day.sh app flutter test'; fi
 read -r -a tester <<< "${FLUTTER_TEST:-flutter test}"
 
 # A runner that runs out of memory dies with "The runner has received a

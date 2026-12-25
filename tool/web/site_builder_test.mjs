@@ -151,7 +151,9 @@ test('a build in its own folder is taken as it is', () => withBuild(versioned(co
   for (const path of ownFiles) assert.equal(served(dir, `b/${commit}/${path}`), plain[path], path);
   const builds = JSON.parse(served(dir, 'builds.json'));
   assert.deepEqual(builds.map((build) => build.commit), [commit]);
-  assert.ok(Date.now() - Date.parse(builds[0].time) < 60000);
+  // Beside the file's own time: a test run on another day moves this program's clock, and the builder does not inherit it.
+  const written = statSync(join(dir, 'public/builds.json')).mtimeMs;
+  assert.ok(Math.abs(written - Date.parse(builds[0].time)) < 60000);
 }));
 
 test('the folder of the newest build before stays, and nothing else of that site', () => withBuild(versioned(commit), (dir) => {

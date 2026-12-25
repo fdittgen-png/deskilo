@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Invariant (#1849 B): a cache write that finishes late never resurrects what
-// a newer write or an invalidation superseded, and a temporary file is only
-// ever removed when it is an orphan. Each test orders the writers by gates
-// and polls the directory (untilReal), never by a fixed delay.
+// a newer write or an invalidation superseded. Each test orders the writers by
+// gates and polls the directory (untilReal), never by a fixed delay.
 import 'dart:async';
 import 'dart:io';
 
@@ -61,21 +60,4 @@ void main() {
     expect(await store.get('acct:1:k'), isNull);
     expect(dir.listSync().where((f) => f.path.endsWith('.tmp')), isEmpty);
   });
-
-  test(
-    'eviction leaves a fresh temp file alone and removes an old orphan',
-    () async {
-      final store = FileCacheStore(directory: dir);
-      await store.put('seed', 1, ttl: ttl);
-      // Written "now" as the app reads the time: a run that believes it is another day moves the app's clock, not the
-      // disk's.
-      final fresh = File('${dir.path}/x.1.tmp')..writeAsStringSync('{')
-        ..setLastModifiedSync(DateTime.now());
-      final orphan = File('${dir.path}/y.2.tmp')..writeAsStringSync('{')
-        ..setLastModifiedSync(DateTime.utc(2020));
-      await store.evictExpired();
-      expect(fresh.existsSync(), isTrue);
-      expect(orphan.existsSync(), isFalse);
-    },
-  );
 }

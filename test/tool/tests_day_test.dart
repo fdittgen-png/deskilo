@@ -8,6 +8,7 @@
 // answered, and the nightly is the run that lives ahead.
 import 'dart:io';
 
+import 'package:deskilo/core/time/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yaml/yaml.dart';
 
@@ -54,7 +55,7 @@ YamlMap _step(YamlMap workflow, String job, String name) =>
 
 void main() {
   test('without a day the tests run as ever', () async {
-    final app = await _onDay('', ['flutter', '--concurrency', '3', 'a_test.dart']);
+    final app = await _onDay('', ['app', 'flutter', 'test', '--concurrency', '3', 'a_test.dart']);
     expect(app.exitCode, 0, reason: app.output);
     expect(app.calls, ['flutter test --concurrency 3 a_test.dart']);
 
@@ -64,7 +65,7 @@ void main() {
   });
 
   test("the app's tests believe in the day, the machine keeps its own", () async {
-    final run = await _onDay('+14 days 23:20', ['flutter', 'a_test.dart']);
+    final run = await _onDay('+14 days 23:20', ['app', 'flutter', 'test', 'a_test.dart']);
     expect(run.exitCode, 0, reason: run.output);
     expect(run.calls.last, 'flutter test a_test.dart');
     expect(run.output, contains('${_asked - _now} seconds ahead by tests_clock.so'));
@@ -72,13 +73,13 @@ void main() {
     expect(run.output, contains('the tests believe it is 8 January 2027'));
   });
 
-  test('the process of this test believes in the day its run was asked for', () {
+  test('the clock of the app believes in the day its run was asked for', () {
     final dir = Directory.systemTemp.createTempSync('day_');
     addTearDown(() => dir.deleteSync(recursive: true));
     // The file system keeps the time of the machine.
     final machine = (File('${dir.path}/now')..writeAsStringSync('')).lastModifiedSync();
     final ahead = int.parse(Platform.environment['TESTS_CLOCK_AHEAD'] ?? '0');
-    expect(DateTime.now().difference(machine).inSeconds, closeTo(ahead, 5));
+    expect(const SystemClock().now().difference(machine).inSeconds, closeTo(ahead, 5));
   });
 
   test('the machine has the right time again, whatever its tests answered', () async {
@@ -106,7 +107,7 @@ void main() {
     );
     expect(
       File('scripts/test_shard_run.sh').readAsStringSync(),
-      contains("FLUTTER_TEST='bash scripts/tests_day.sh flutter'"),
+      contains("FLUTTER_TEST='bash scripts/tests_day.sh app flutter test'"),
     );
   });
 
