@@ -22835,6 +22835,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String goodsDeliverPickLiesIn(String code, String place) {
+    return '$code lies in $place, not where this delivery leaves from.';
+  }
+
+  @override
   String goodsDeliverPickNeedsPiece(String code) {
     return '$code is a lot. This item leaves piece by piece: scan each piece.';
   }
@@ -22945,6 +22950,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get goodsDeliveryRefusalPickCount =>
       'Name exactly as many pieces or lots as this line delivers.';
+
+  @override
+  String goodsDeliveryRefusalPickElsewhere(String place) {
+    return 'A piece named here lies in $place, not where this delivery leaves from. Deliver from $place, or scan a piece that lies here.';
+  }
+
+  @override
+  String get goodsDeliveryRefusalPickExpired =>
+      'A lot or piece named here has expired and cannot be delivered. Take it back and scan another one.';
 
   @override
   String get goodsDeliveryRefusalPickNoPieces =>

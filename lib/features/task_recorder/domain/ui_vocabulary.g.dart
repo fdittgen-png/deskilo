@@ -15585,6 +15585,7 @@ const Set<String> uiLabelKeys = {
   'goodsDeliveryRefusalOff',
   'goodsDeliveryRefusalOrderWhole',
   'goodsDeliveryRefusalPickCount',
+  'goodsDeliveryRefusalPickExpired',
   'goodsDeliveryRefusalPickNoPieces',
   'goodsDeliveryRefusalPickRefused',
   'goodsDeliveryRefusalPiecesWhole',

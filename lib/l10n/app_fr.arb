@@ -12538,6 +12538,18 @@
       }
     }
   },
+  "goodsDeliverPickLiesIn": "{code} se trouve dans {place}, pas là d’où part cette livraison.",
+  "@goodsDeliverPickLiesIn": {
+    "description": "Problem of scanned goods that lie in another place than the delivery leaves from, with that place",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "goodsDeliverPickNeedsPiece": "{code} est un lot. Cet article part pièce par pièce : scannez chaque pièce.",
   "@goodsDeliverPickNeedsPiece": {
     "description": "Problem at the scan field: a lot was scanned for an item kept piece by piece",
@@ -12678,6 +12690,19 @@
   },
   "goodsDeliveryRefusalOrderWhole": "Cette commande se livre en une fois : il manque une ligne encore à livrer.",
   "goodsDeliveryRefusalPickCount": "Indiquez exactement autant de pièces ou de lots que cette ligne en livre.",
+  "goodsDeliveryRefusalPickElsewhere": "Une pièce indiquée ici se trouve dans {place}, pas là d’où part cette livraison. Livrez depuis {place}, ou scannez une pièce qui se trouve ici.",
+  "@goodsDeliveryRefusalPickElsewhere": {
+    "description": "Refusal of a delivery: a piece named for a line lies in another place, whose code is shown",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveryRefusalPickExpired": "Un lot ou une pièce indiqué ici a expiré et ne peut pas être livré. Retirez-le et scannez-en un autre.",
+  "@goodsDeliveryRefusalPickExpired": {
+    "description": "Refusal of a delivery: a lot or a piece named for a line is past its day"
+  },
   "goodsDeliveryRefusalPickNoPieces": "Cet article n’est pas suivi pièce par pièce : aucune pièce ne peut être indiquée. Indiquez plutôt son lot.",
   "goodsDeliveryRefusalPickRefused": "Un lot ou une pièce indiqué ici ne peut pas partir sur cette ligne. Vérifiez qu’il s’agit bien de cet article, qu’il est en stock et à l’endroit d’où part la marchandise.",
   "goodsDeliveryRefusalPiecesWhole": "Une ligne dont les pièces sont nommées se livre en entier.",

@@ -103,7 +103,7 @@ class DeliveryPickFields {
         case ScanTaken(:final pick):
           _fill(pick, about.quantityOf(pick.lineId));
         case ScanRefused(:final problem):
-          _error = _pickProblemText(l10n, problem, goods.code);
+          _error = _pickProblemText(l10n, problem, goods.code, place: goods.places?.values.join(', '));
         case ScanAsks():
           _asks = answer;
       }
@@ -200,12 +200,12 @@ class DeliveryPickFields {
     final goods = picks.of(at.lineId).elementAtOrNull(at.pick - 1)?.goods;
     final name = goods?.lot ?? goods?.code;
     final why = at.problem;
-    return name == null || why == null ? null : l10n.goodsDeliverPickAt(labelOf(at.lineId), _pickProblemText(l10n, why, name));
+    return name == null || why == null ? null : l10n.goodsDeliverPickAt(labelOf(at.lineId), _pickProblemText(l10n, why, name, place: refusedPickPlace(details)));
   }
 }
 
-/// Why the scanned [code] was not taken.
-String _pickProblemText(AppLocalizations l10n, PickProblem problem, String code) => switch (problem) {
+/// Why the scanned [code] was not taken; [place] is where it lies, when that is known.
+String _pickProblemText(AppLocalizations l10n, PickProblem problem, String code, {String? place}) => switch (problem) {
   PickProblem.unknown => l10n.goodsDeliverPickUnknown(code),
   PickProblem.itemOnly => l10n.goodsDeliverPickItemOnly(code),
   PickProblem.otherItem => l10n.goodsDeliverPickOther(code),
@@ -213,6 +213,7 @@ String _pickProblemText(AppLocalizations l10n, PickProblem problem, String code)
   PickProblem.complete => l10n.goodsDeliverPickComplete(code),
   PickProblem.needsPiece => l10n.goodsDeliverPickNeedsPiece(code),
   PickProblem.gone => l10n.goodsDeliverPickGone(code),
+  PickProblem.elsewhere when place != null => l10n.goodsDeliverPickLiesIn(code, place),
   PickProblem.elsewhere => l10n.goodsDeliverPickElsewhere(code),
   PickProblem.expired => l10n.goodsDeliverPickExpired(code),
 };

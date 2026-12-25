@@ -379,5 +379,30 @@
         "type": "String"
       }
     }
+  },
+  "goodsDeliveryRefusalPickExpired": "Eine hier genannte Charge oder ein Stück ist abgelaufen und kann nicht geliefert werden. Nehmen Sie es zurück und scannen Sie ein anderes.",
+  "@goodsDeliveryRefusalPickExpired": {
+    "description": "Refusal of a delivery: a lot or a piece named for a line is past its day"
+  },
+  "goodsDeliveryRefusalPickElsewhere": "Ein hier genanntes Stück liegt in {place}, nicht dort, wo diese Lieferung hinausgeht. Liefern Sie ab {place}, oder scannen Sie ein Stück, das hier liegt.",
+  "@goodsDeliveryRefusalPickElsewhere": {
+    "description": "Refusal of a delivery: a piece named for a line lies in another place, whose code is shown",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickLiesIn": "{code} liegt in {place}, nicht dort, wo diese Lieferung hinausgeht.",
+  "@goodsDeliverPickLiesIn": {
+    "description": "Problem of scanned goods that lie in another place than the delivery leaves from, with that place",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
   }
 }

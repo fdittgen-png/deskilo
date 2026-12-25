@@ -12538,6 +12538,18 @@
       }
     }
   },
+  "goodsDeliverPickLiesIn": "{code} si trova in {place}, non da dove parte questa consegna.",
+  "@goodsDeliverPickLiesIn": {
+    "description": "Problem of scanned goods that lie in another place than the delivery leaves from, with that place",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "goodsDeliverPickNeedsPiece": "{code} è un lotto. Questo articolo esce pezzo per pezzo: scansioni ogni pezzo.",
   "@goodsDeliverPickNeedsPiece": {
     "description": "Problem at the scan field: a lot was scanned for an item kept piece by piece",
@@ -12678,6 +12690,19 @@
   },
   "goodsDeliveryRefusalOrderWhole": "Questo ordine si consegna in una sola volta: manca una riga ancora da consegnare.",
   "goodsDeliveryRefusalPickCount": "Indichi esattamente tanti pezzi o lotti quanti ne consegna questa riga.",
+  "goodsDeliveryRefusalPickElsewhere": "Un pezzo indicato qui si trova in {place}, non da dove parte questa consegna. Consegni da {place}, oppure scansioni un pezzo che si trova qui.",
+  "@goodsDeliveryRefusalPickElsewhere": {
+    "description": "Refusal of a delivery: a piece named for a line lies in another place, whose code is shown",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveryRefusalPickExpired": "Un lotto o un pezzo indicato qui è scaduto e non può essere consegnato. Lo tolga e ne scansioni un altro.",
+  "@goodsDeliveryRefusalPickExpired": {
+    "description": "Refusal of a delivery: a lot or a piece named for a line is past its day"
+  },
   "goodsDeliveryRefusalPickNoPieces": "Questo articolo non è gestito pezzo per pezzo, quindi non si può indicare un singolo pezzo. Indichi invece il suo lotto.",
   "goodsDeliveryRefusalPickRefused": "Un lotto o un pezzo indicato qui non può uscire su questa riga. Verifichi che sia di questo articolo, in magazzino e nel luogo da cui parte la merce.",
   "goodsDeliveryRefusalPiecesWhole": "Una riga i cui pezzi sono nominati si consegna per intero.",

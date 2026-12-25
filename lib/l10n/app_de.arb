@@ -12538,6 +12538,18 @@
       }
     }
   },
+  "goodsDeliverPickLiesIn": "{code} liegt in {place}, nicht dort, wo diese Lieferung hinausgeht.",
+  "@goodsDeliverPickLiesIn": {
+    "description": "Problem of scanned goods that lie in another place than the delivery leaves from, with that place",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "goodsDeliverPickNeedsPiece": "{code} ist eine Charge. Dieser Artikel geht Stück für Stück hinaus: Scannen Sie jedes Stück.",
   "@goodsDeliverPickNeedsPiece": {
     "description": "Problem at the scan field: a lot was scanned for an item kept piece by piece",
@@ -12678,6 +12690,19 @@
   },
   "goodsDeliveryRefusalOrderWhole": "Dieser Auftrag wird in einer Lieferung geliefert: Eine offene Zeile fehlt.",
   "goodsDeliveryRefusalPickCount": "Nennen Sie genau so viele Stücke oder Chargen, wie diese Position ausliefert.",
+  "goodsDeliveryRefusalPickElsewhere": "Ein hier genanntes Stück liegt in {place}, nicht dort, wo diese Lieferung hinausgeht. Liefern Sie ab {place}, oder scannen Sie ein Stück, das hier liegt.",
+  "@goodsDeliveryRefusalPickElsewhere": {
+    "description": "Refusal of a delivery: a piece named for a line lies in another place, whose code is shown",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveryRefusalPickExpired": "Eine hier genannte Charge oder ein Stück ist abgelaufen und kann nicht geliefert werden. Nehmen Sie es zurück und scannen Sie ein anderes.",
+  "@goodsDeliveryRefusalPickExpired": {
+    "description": "Refusal of a delivery: a lot or a piece named for a line is past its day"
+  },
   "goodsDeliveryRefusalPickNoPieces": "Dieser Artikel wird nicht stückweise geführt, deshalb kann kein einzelnes Stück genannt werden. Nennen Sie stattdessen die Charge.",
   "goodsDeliveryRefusalPickRefused": "Eine hier genannte Charge oder ein Stück kann auf dieser Position nicht ausgeliefert werden. Prüfen Sie, ob es zu diesem Artikel gehört, vorrätig ist und an dem Ort liegt, von dem die Ware abgeht.",
   "goodsDeliveryRefusalPiecesWhole": "Eine Zeile mit benannten Stücken wird vollständig geliefert.",

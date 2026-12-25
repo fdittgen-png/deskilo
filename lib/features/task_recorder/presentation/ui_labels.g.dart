@@ -14826,6 +14826,7 @@ Map<String, _Getter> _part23() => {
   'frenchPlatformStepAccount': (l) => l.frenchPlatformStepAccount,
   'gebuevProcedureIntegrityHeading': (l) => l.gebuevProcedureIntegrityHeading,
   'goodsDeliverNoAddress': (l) => l.goodsDeliverNoAddress,
+  'goodsDeliveryRefusalPickExpired': (l) => l.goodsDeliveryRefusalPickExpired,
   'goodsLineDone': (l) => l.goodsLineDone,
   'guestPassProblemBeforeToday': (l) => l.guestPassProblemBeforeToday,
   'guestPassProblemEndBeforeStart': (l) => l.guestPassProblemEndBeforeStart,

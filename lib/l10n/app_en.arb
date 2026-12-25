@@ -30517,6 +30517,18 @@
       }
     }
   },
+  "goodsDeliverPickLiesIn": "{code} lies in {place}, not where this delivery leaves from.",
+  "@goodsDeliverPickLiesIn": {
+    "description": "Problem of scanned goods that lie in another place than the delivery leaves from, with that place",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "goodsDeliverPickNeedsPiece": "{code} is a lot. This item leaves piece by piece: scan each piece.",
   "@goodsDeliverPickNeedsPiece": {
     "description": "Problem at the scan field: a lot was scanned for an item kept piece by piece",
@@ -30685,6 +30697,19 @@
   "goodsDeliveryRefusalPickCount": "Name exactly as many pieces or lots as this line delivers.",
   "@goodsDeliveryRefusalPickCount": {
     "description": "Refusal of a delivery: the pieces or lots named are not as many as the line delivers"
+  },
+  "goodsDeliveryRefusalPickElsewhere": "A piece named here lies in {place}, not where this delivery leaves from. Deliver from {place}, or scan a piece that lies here.",
+  "@goodsDeliveryRefusalPickElsewhere": {
+    "description": "Refusal of a delivery: a piece named for a line lies in another place, whose code is shown",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveryRefusalPickExpired": "A lot or piece named here has expired and cannot be delivered. Take it back and scan another one.",
+  "@goodsDeliveryRefusalPickExpired": {
+    "description": "Refusal of a delivery: a lot or a piece named for a line is past its day"
   },
   "goodsDeliveryRefusalPickNoPieces": "This item is not kept piece by piece, so no single piece can be named. Name its lot instead.",
   "@goodsDeliveryRefusalPickNoPieces": {

@@ -12538,6 +12538,18 @@
       }
     }
   },
+  "goodsDeliverPickLiesIn": "{code} está en {place}, no en el lugar del que sale esta entrega.",
+  "@goodsDeliverPickLiesIn": {
+    "description": "Problem of scanned goods that lie in another place than the delivery leaves from, with that place",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "goodsDeliverPickNeedsPiece": "{code} es un lote. Este artículo sale pieza a pieza: escanee cada pieza.",
   "@goodsDeliverPickNeedsPiece": {
     "description": "Problem at the scan field: a lot was scanned for an item kept piece by piece",
@@ -12678,6 +12690,19 @@
   },
   "goodsDeliveryRefusalOrderWhole": "Este pedido se entrega de una sola vez: falta una línea por entregar.",
   "goodsDeliveryRefusalPickCount": "Indique exactamente tantas piezas o lotes como entrega esta línea.",
+  "goodsDeliveryRefusalPickElsewhere": "Una pieza indicada aquí está en {place}, no en el lugar del que sale esta entrega. Entregue desde {place} o escanee una pieza que esté aquí.",
+  "@goodsDeliveryRefusalPickElsewhere": {
+    "description": "Refusal of a delivery: a piece named for a line lies in another place, whose code is shown",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveryRefusalPickExpired": "Un lote o una pieza indicados aquí han caducado y no se pueden entregar. Retírelos y escanee otros.",
+  "@goodsDeliveryRefusalPickExpired": {
+    "description": "Refusal of a delivery: a lot or a piece named for a line is past its day"
+  },
   "goodsDeliveryRefusalPickNoPieces": "Este artículo no se lleva pieza por pieza, así que no se puede indicar una pieza concreta. Indique su lote.",
   "goodsDeliveryRefusalPickRefused": "Un lote o una pieza indicados aquí no pueden salir en esta línea. Compruebe que son de este artículo, que están en existencias y en el lugar del que sale la mercancía.",
   "goodsDeliveryRefusalPiecesWhole": "Una línea cuyas piezas están nombradas se entrega entera.",

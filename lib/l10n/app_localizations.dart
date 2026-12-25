@@ -35469,6 +35469,12 @@ abstract class AppLocalizations {
   /// **'{code} names the item, not a lot or a piece.'**
   String goodsDeliverPickItemOnly(String code);
 
+  /// Problem of scanned goods that lie in another place than the delivery leaves from, with that place
+  ///
+  /// In en, this message translates to:
+  /// **'{code} lies in {place}, not where this delivery leaves from.'**
+  String goodsDeliverPickLiesIn(String code, String place);
+
   /// Problem at the scan field: a lot was scanned for an item kept piece by piece
   ///
   /// In en, this message translates to:
@@ -35630,6 +35636,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name exactly as many pieces or lots as this line delivers.'**
   String get goodsDeliveryRefusalPickCount;
+
+  /// Refusal of a delivery: a piece named for a line lies in another place, whose code is shown
+  ///
+  /// In en, this message translates to:
+  /// **'A piece named here lies in {place}, not where this delivery leaves from. Deliver from {place}, or scan a piece that lies here.'**
+  String goodsDeliveryRefusalPickElsewhere(String place);
+
+  /// Refusal of a delivery: a lot or a piece named for a line is past its day
+  ///
+  /// In en, this message translates to:
+  /// **'A lot or piece named here has expired and cannot be delivered. Take it back and scan another one.'**
+  String get goodsDeliveryRefusalPickExpired;
 
   /// Refusal of a delivery: a single piece was named for an item that is tracked by lot, not piece by piece
   ///

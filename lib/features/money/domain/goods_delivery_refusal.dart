@@ -60,7 +60,13 @@ enum GoodsDeliveryRefusal {
 }
 
 /// The reason of a refused pick when the item is not kept piece by piece and a piece was named.
+/// The reason of a pick that names a single piece of an item that is not kept piece by piece.
 const pickReasonNoPieces = 'no_pieces';
+
+/// The code of the place a refused piece lies in, said with the reason that it lies elsewhere; null without one.
+String? refusedPickPlace(String? details) => _place.firstMatch(details ?? '')?.group(1);
+
+final _place = RegExp(r'"place":\s*"([^"]+)"');
 
 /// The reason the server gives with a refused pick, from the refusal's [details]; null when they say none.
 String? pickRefusalReason(String? details) => _reason.firstMatch(details ?? '')?.group(1);

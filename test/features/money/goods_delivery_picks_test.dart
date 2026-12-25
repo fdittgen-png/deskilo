@@ -224,6 +224,25 @@ void main() {
         expect(port.sent.single.extras.placeId, isNull);
       });
 
+      for (final (reason, said) in [
+        ('"expired"', _en.goodsDeliverPickExpired('B')),
+        ('"elsewhere", "place": "NORTH"', _en.goodsDeliverPickLiesIn('B', 'NORTH')),
+      ]) {
+        testWidgets('the server refuses the second piece: $reason', (tester) async {
+          final port = _Port()
+            ..refuse = PostgrestException(
+              message: 'refused',
+              code: DkCode.dkj10,
+              details: '{"line_id": "drills", "pick": 2, "reason": $reason}',
+            );
+          await _open(tester, port, size);
+          await _scan(tester, 'A');
+          await _scan(tester, 'B');
+          await _tap(tester, 'goods-deliver-submit');
+          expect(find.text(_en.goodsDeliverPickAt('Drill', said)), findsOneWidget);
+        });
+      }
+
       testWidgets('a refusal names the line and the piece and keeps what was scanned', (tester) async {
         final port = _Port()
           ..refuse = const PostgrestException(

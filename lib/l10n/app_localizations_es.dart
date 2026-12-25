@@ -22991,6 +22991,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String goodsDeliverPickLiesIn(String code, String place) {
+    return '$code está en $place, no en el lugar del que sale esta entrega.';
+  }
+
+  @override
   String goodsDeliverPickNeedsPiece(String code) {
     return '$code es un lote. Este artículo sale pieza a pieza: escanee cada pieza.';
   }
@@ -23101,6 +23106,15 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get goodsDeliveryRefusalPickCount =>
       'Indique exactamente tantas piezas o lotes como entrega esta línea.';
+
+  @override
+  String goodsDeliveryRefusalPickElsewhere(String place) {
+    return 'Una pieza indicada aquí está en $place, no en el lugar del que sale esta entrega. Entregue desde $place o escanee una pieza que esté aquí.';
+  }
+
+  @override
+  String get goodsDeliveryRefusalPickExpired =>
+      'Un lote o una pieza indicados aquí han caducado y no se pueden entregar. Retírelos y escanee otros.';
 
   @override
   String get goodsDeliveryRefusalPickNoPieces =>

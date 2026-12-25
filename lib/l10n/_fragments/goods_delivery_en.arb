@@ -399,5 +399,30 @@
         "type": "String"
       }
     }
+  },
+  "goodsDeliveryRefusalPickExpired": "A lot or piece named here has expired and cannot be delivered. Take it back and scan another one.",
+  "@goodsDeliveryRefusalPickExpired": {
+    "description": "Refusal of a delivery: a lot or a piece named for a line is past its day"
+  },
+  "goodsDeliveryRefusalPickElsewhere": "A piece named here lies in {place}, not where this delivery leaves from. Deliver from {place}, or scan a piece that lies here.",
+  "@goodsDeliveryRefusalPickElsewhere": {
+    "description": "Refusal of a delivery: a piece named for a line lies in another place, whose code is shown",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickLiesIn": "{code} lies in {place}, not where this delivery leaves from.",
+  "@goodsDeliverPickLiesIn": {
+    "description": "Problem of scanned goods that lie in another place than the delivery leaves from, with that place",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
   }
 }

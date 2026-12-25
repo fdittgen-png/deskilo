@@ -23072,6 +23072,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String goodsDeliverPickLiesIn(String code, String place) {
+    return '$code liegt in $place, nicht dort, wo diese Lieferung hinausgeht.';
+  }
+
+  @override
   String goodsDeliverPickNeedsPiece(String code) {
     return '$code ist eine Charge. Dieser Artikel geht Stück für Stück hinaus: Scannen Sie jedes Stück.';
   }
@@ -23183,6 +23188,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get goodsDeliveryRefusalPickCount =>
       'Nennen Sie genau so viele Stücke oder Chargen, wie diese Position ausliefert.';
+
+  @override
+  String goodsDeliveryRefusalPickElsewhere(String place) {
+    return 'Ein hier genanntes Stück liegt in $place, nicht dort, wo diese Lieferung hinausgeht. Liefern Sie ab $place, oder scannen Sie ein Stück, das hier liegt.';
+  }
+
+  @override
+  String get goodsDeliveryRefusalPickExpired =>
+      'Eine hier genannte Charge oder ein Stück ist abgelaufen und kann nicht geliefert werden. Nehmen Sie es zurück und scannen Sie ein anderes.';
 
   @override
   String get goodsDeliveryRefusalPickNoPieces =>
