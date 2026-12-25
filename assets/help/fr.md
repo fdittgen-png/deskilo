@@ -8820,7 +8820,7 @@ Vous voulez savoir si vos cours étaient remplis, ce qu'ils ont rapporté et com
 1. Ouvrez [Analyse d’activité](app:/bi) et choisissez la période. **Semaine** va du lundi au dimanche.
 2. Dans le domaine de l'espace et de la capacité, lisez **Remplissage des cours**, **Présence**, **Absents**, **Annulations tardives** et **Encore en attente au début**.
 3. Dans le domaine des finances, lisez **Facturé pour les cours**, **Encaissé pour les cours** et **Valeur des cours**.
-4. Touchez un chiffre, ou **Afficher les lignes derrière**, pour voir les cours, documents, paiements ou places qui le composent. Une ligne avec une flèche ouvre son cours.
+4. Touchez un chiffre, ou **Afficher les lignes derrière**, pour voir les cours, documents, paiements ou places qui le composent. Une ligne avec une flèche ouvre son cours. Si vous avez convenu d'honoraires avec des enseignants indépendants, **Honoraires du cours** figure à côté de la valeur d'un cours ; ils n'en sont pas déduits.
 5. Choisissez **Enseignant** sous **Regrouper par** pour comparer les enseignants.
 6. Sous **Remplissage des cours**, touchez **Heures données par enseignant** pour les heures de chaque enseignant sur la période.
 

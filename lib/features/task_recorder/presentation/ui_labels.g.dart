@@ -11777,6 +11777,7 @@ Map<String, _Getter> _part18() => {
   'sessionRoomsEmpty': (l) => l.sessionRoomsEmpty,
   'sessionRosterTitle': (l) => l.sessionRosterTitle,
   'sessionRosterViaMe': (l) => l.sessionRosterViaMe,
+  'sessionRowsFee': (l) => l.sessionRowsFee,
   'settingChoiceSessionsRoomReserveApprovalOwnWork': (l) => l.settingChoiceSessionsRoomReserveApprovalOwnWork,
   'settingGroupMessaging': (l) => l.settingGroupMessaging,
   'settingGroupPersonal': (l) => l.settingGroupPersonal,

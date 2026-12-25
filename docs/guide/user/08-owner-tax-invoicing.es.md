@@ -1706,7 +1706,7 @@ Quiere saber si sus clases estaban llenas, qué ingresaron y cuánto tiempo dio 
 1. Abra [Análisis de negocio](app:/bi) y elija el periodo. **Semana** va de lunes a domingo.
 2. En el área de espacio y capacidad, lea **Ocupación de las clases**, **Asistencia**, **No vinieron**, **Cancelaciones tardías** y **Aún en espera al empezar**.
 3. En el área de finanzas, lea **Facturado por las clases**, **Cobrado por las clases** y **Valor de las clases**.
-4. Toque una cifra, o **Mostrar las filas de detrás**, para ver las clases, documentos, pagos o plazas que la forman. Una fila con flecha abre su clase.
+4. Toque una cifra, o **Mostrar las filas de detrás**, para ver las clases, documentos, pagos o plazas que la forman. Una fila con flecha abre su clase. Si acordó honorarios con profesores autónomos, **Honorarios de la clase** figura junto al valor de una clase; no se le restan.
 5. Elija **Profesor** en **Agrupar por** para comparar profesores.
 6. En **Ocupación de las clases**, toque **Horas impartidas por profesor** para ver las horas de cada profesor en el periodo.
 

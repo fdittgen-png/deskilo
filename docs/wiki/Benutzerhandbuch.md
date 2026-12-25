@@ -9308,7 +9308,7 @@ Sie möchten wissen, wie voll Ihre Kurse waren, was sie eingebracht haben und wi
 1. Öffnen Sie die [Business-Analysen](https://fdittgen-png.github.io/deskilo/#/bi) und wählen Sie den Zeitraum. **Woche** reicht von Montag bis Sonntag.
 2. Lesen Sie im Bereich Raum und Kapazität **Auslastung der Kurse**, **Anwesenheit**, **Nicht erschienen**, **Spät abgesagt** und **Bei Beginn noch auf der Warteliste**.
 3. Lesen Sie im Bereich Finanzen **Für Kurse berechnet**, **Für Kurse erhalten** und **Wert der Kurse**.
-4. Tippen Sie auf eine Zahl oder auf **Zeilen dahinter zeigen**, um die Kurse, Belege, Zahlungen oder Plätze zu sehen, aus denen sie besteht. Eine Zeile mit Pfeil öffnet ihren Kurs.
+4. Tippen Sie auf eine Zahl oder auf **Zeilen dahinter zeigen**, um die Kurse, Belege, Zahlungen oder Plätze zu sehen, aus denen sie besteht. Eine Zeile mit Pfeil öffnet ihren Kurs. Haben Sie mit freien Lehrkräften Honorare vereinbart, steht **Honorar für den Kurs** neben dem Wert eines Kurses; es wird nicht davon abgezogen.
 5. Wählen Sie **Lehrkraft** unter **Gruppieren nach**, um Lehrkräfte zu vergleichen.
 6. Tippen Sie unter **Auslastung der Kurse** auf **Gegebene Stunden je Lehrkraft**, um die Stunden jeder Lehrkraft im Zeitraum zu sehen.
 

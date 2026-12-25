@@ -8820,7 +8820,7 @@ You want to know how full your classes were, what they brought in and how long e
 1. Open [Business analytics](app:/bi) and choose the period. **Week** shows Monday to Sunday.
 2. Under **Space and capacity**, read **How full the classes were**, **Who came**, **Did not come**, **Cancelled late** and **Still waiting at the start**.
 3. Under **Finance**, read **Invoiced for classes**, **Received for classes** and **Worth of the classes**.
-4. Tap a figure, or **Show the rows behind it**, to see the classes, documents, payments or places it is made of. A row with an arrow opens its class.
+4. Tap a figure, or **Show the rows behind it**, to see the classes, documents, payments or places it is made of. A row with an arrow opens its class. If you agreed fees with freelance teachers, **Fee of the class** stands beside the worth of a class; it is not taken off it.
 5. Choose **Teacher** under **Group by** to compare teachers.
 6. Under **How full the classes were**, tap **Hours given per teacher** for the hours of each teacher in the period.
 
