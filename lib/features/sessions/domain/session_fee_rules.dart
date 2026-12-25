@@ -1,14 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What a freelance teacher earns under an engagement: an amount per session or per hour, for every service or for one, from a
-// day until a day. The server keeps the rules and decides every one; [feeRuleProblem] is what a sheet checks before it asks.
+// What a freelance teacher earns under an engagement: an amount per session or per hour, or a share of what the class was
+// worth, for every service or for one, from a day until a day. The server keeps the rules and decides every one; [feeRuleProblem] is what a sheet checks before it asks.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, isoDay;
 import 'package:meta/meta.dart';
 
 /// What a fee is counted by.
 enum FeeBasis {
   session('session'),
-  hour('hour');
+  hour('hour'),
+
+  /// A share of what the class was worth.
+  share('share');
 
   const FeeBasis(this.wire);
 
@@ -17,6 +20,23 @@ enum FeeBasis {
 
   /// The basis [wire] names; null for none, or for one this app does not know.
   static FeeBasis? of(String? wire) => values.where((b) => b.wire == wire).firstOrNull;
+}
+
+/// The whole of a worth, in hundredths of a percent.
+const int _shareWhole = 10000;
+
+/// The fee for [sharePoints] hundredths of a percent of a class worth [worthMinor]: rounded once, half a unit up, never below
+/// zero, as the server reckons it.
+int feeShareOf(int worthMinor, int sharePoints) =>
+    worthMinor <= 0 ? 0 : (worthMinor * sharePoints + _shareWhole ~/ 2) ~/ _shareWhole;
+
+/// The percentage [typed] in hundredths of a percent; null when it is none, has more than two decimals or is more than the
+/// whole. A percentage is never grouped, so a point and a comma both part the decimals.
+int? feeSharePointsOf(String typed) {
+  final read = RegExp(r'^(\d{1,3})(?:[.,](\d{1,2}))?$').firstMatch(typed.trim());
+  if (read == null) return null;
+  final points = int.parse(read.group(1)!) * 100 + int.parse((read.group(2) ?? '').padRight(2, '0'));
+  return points > _shareWhole ? null : points;
 }
 
 /// The calendar day an ISO text names, at midnight; null for none.
@@ -37,6 +57,7 @@ class SessionFeeRule {
     required this.amountMinor,
     required this.currency,
     required this.validFrom,
+    this.sharePoints,
     this.serviceId,
     this.serviceName,
     this.validUntil,
@@ -54,6 +75,7 @@ class SessionFeeRule {
       serviceName: r.stringOrNull('service_name'),
       basis: FeeBasis.of(r.string('basis')),
       amountMinor: r.integer('amount_minor'),
+      sharePoints: r.intOrNull('share_points'),
       currency: r.string('currency'),
       validFrom: feeDayOf(r.string('valid_from'))!,
       validUntil: feeDayOf(r.stringOrNull('valid_until')),
@@ -71,7 +93,12 @@ class SessionFeeRule {
 
   /// Null for a basis this app does not know: the rule is then shown and never changed here.
   final FeeBasis? basis;
+
+  /// The amount per session or hour; 0 and never shown for a share.
   final int amountMinor;
+
+  /// The share in hundredths of a percent; there exactly when the basis is a share.
+  final int? sharePoints;
   final String currency;
   final DateTime validFrom;
 
@@ -97,6 +124,7 @@ class SessionFeeRule {
     serviceId: serviceId,
     basis: basis,
     amountMinor: amountMinor,
+    sharePoints: sharePoints,
     validFrom: validFrom,
     validUntil: until,
   );
@@ -110,6 +138,7 @@ class SessionFeeRuleDraft {
     required this.basis,
     required this.amountMinor,
     required this.validFrom,
+    this.sharePoints,
     this.id,
     this.serviceId,
     this.validUntil,
@@ -122,6 +151,9 @@ class SessionFeeRuleDraft {
 
   /// Null while the amount typed is not one.
   final int? amountMinor;
+
+  /// The share in hundredths of a percent; null while what is typed is none. Read for a share alone.
+  final int? sharePoints;
   final DateTime? validFrom;
   final DateTime? validUntil;
 
@@ -131,7 +163,8 @@ class SessionFeeRuleDraft {
     'engagement_id': engagementId,
     if (serviceId != null) 'service_id': serviceId,
     'basis': basis?.wire,
-    'amount_minor': amountMinor,
+    'amount_minor': basis == FeeBasis.share ? 0 : amountMinor,
+    if (basis == FeeBasis.share) 'share_points': sharePoints,
     if (validFrom != null) 'valid_from': isoDay(validFrom!),
     if (validUntil != null) 'valid_until': isoDay(validUntil!),
   };
@@ -141,6 +174,9 @@ class SessionFeeRuleDraft {
 enum FeeRuleProblem {
   /// No amount, or one below zero.
   amount,
+
+  /// No share, or one that is not between nothing and the whole.
+  share,
 
   /// No first day.
   start,
@@ -155,7 +191,12 @@ enum FeeRuleProblem {
 /// The first problem of [draft] beside the rules already there ([held]); null when it may be sent. Two rules, one ending on
 /// the day the other starts, do not meet.
 FeeRuleProblem? feeRuleProblem(SessionFeeRuleDraft draft, List<SessionFeeRule> held) {
-  if ((draft.amountMinor ?? -1) < 0) return FeeRuleProblem.amount;
+  if (draft.basis == FeeBasis.share) {
+    final share = draft.sharePoints ?? -1;
+    if (share < 0 || share > _shareWhole) return FeeRuleProblem.share;
+  } else if ((draft.amountMinor ?? -1) < 0) {
+    return FeeRuleProblem.amount;
+  }
   final from = draft.validFrom;
   if (from == null) return FeeRuleProblem.start;
   final until = draft.validUntil;

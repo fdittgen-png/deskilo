@@ -8,6 +8,7 @@ import '../../../l10n/app_localizations.dart';
 import '../application/session_fee_commands.dart';
 import '../domain/session_fee_rules.dart';
 import '../domain/session_fee_statements.dart';
+import '../domain/session_fee_worth.dart';
 
 /// How the fees of a month stand.
 String feeStandingWord(AppLocalizations l10n, FeeStanding standing) =>
@@ -35,20 +36,40 @@ StatusTone feeStandingTone(FeeStanding standing) => switch (standing) {
 String feeBasisWord(AppLocalizations l10n, FeeBasis basis) => switch (basis) {
   FeeBasis.session => l10n.sessionFeeBasisSession,
   FeeBasis.hour => l10n.sessionFeeBasisHour,
+  FeeBasis.share => l10n.sessionFeeBasisShare,
 };
 
-/// The rate [minor] with what it is counted by; the amount alone for a basis this app does not know.
+/// The share of [points] hundredths of a percent, with the percent sign of the locale.
+String feeShareText(AppFormat format, int points) => format.ratePercent(points / 100);
+
+/// [gaps] by their names, as one list.
+String feeWorthGapWords(AppLocalizations l10n, List<FeeWorthGap> gaps) => [
+  for (final gap in gaps)
+    switch (gap) {
+      FeeWorthGap.toPay => l10n.sessionFeeGapToPay,
+      FeeWorthGap.notInvoiced => l10n.sessionFeeGapNotInvoiced,
+      FeeWorthGap.membership => l10n.sessionFeeGapMembership,
+      FeeWorthGap.otherCurrency => l10n.sessionFeeGapCurrency,
+      FeeWorthGap.unreadable => l10n.sessionFeeGapUnreadable,
+      FeeWorthGap.other => l10n.sessionFeeGapOther,
+    },
+].join(', ');
+
+/// The rate [minor] with what it is counted by, or the share of [sharePoints]; the amount alone for a basis this app does
+/// not know.
 String feeRateWords(
   AppLocalizations l10n,
   AppFormat format,
   int minor,
   String currency,
-  FeeBasis? basis,
-) {
+  FeeBasis? basis, {
+  int? sharePoints,
+}) {
   final amount = format.money(minor, currency: currency);
   return switch (basis) {
     FeeBasis.session => l10n.sessionFeePerSession(amount),
     FeeBasis.hour => l10n.sessionFeePerHour(amount),
+    FeeBasis.share => l10n.sessionFeeShare(feeShareText(format, sharePoints ?? 0)),
     null => amount,
   };
 }
@@ -64,7 +85,7 @@ String feeLineName(
   if (line.label case final label?) label else ?line.serviceName,
 ].join(' · ');
 
-/// What a line says below its name: the length, who came and the rate of a session; what a line by hand is.
+/// What a line says below its name: the length, who came and the rate of a session, or the share with the worth it is of; what a line by hand is.
 String feeLineDetail(
   AppLocalizations l10n,
   AppFormat format,
@@ -82,8 +103,11 @@ String feeLineDetail(
       l10n.sessionFeeAttendance(line.attended, line.booked),
     if (line.lateCancelled > 0)
       l10n.sessionFeeLateCancelled(line.lateCancelled),
-    if (line.rateMinor case final rate?)
-      feeRateWords(l10n, format, rate, currency, line.basis),
+    if (line case SessionFeeLine(basis: FeeBasis.share, sharePoints: final share?, worthMinor: final worth?))
+      l10n.sessionFeeShareOfWorth(feeShareText(format, share), format.money(worth, currency: currency))
+    else if (line.rateMinor case final rate?)
+      feeRateWords(l10n, format, rate, currency, line.basis, sharePoints: line.sharePoints),
+    if (line.worthMissing.isNotEmpty) l10n.sessionFeeWorthWithout(feeWorthGapWords(l10n, line.worthMissing)),
   ].join(' · '),
   _ => '',
 };
