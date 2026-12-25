@@ -9,7 +9,7 @@ AS $function$
   select p_entry.source_invoice_id is not null and exists (
     select 1 from public.purchase_sources s join public.purchase_documents d on d.id = s.purchase_id
      where s.workspace_id = p_entry.workspace_id and s.source_kind = 'inbox' and s.source_id = p_entry.id
-       and d.state not in ('rejected', 'cancelled')
+       and d.state in ('draft', 'pending')
        and not exists (select 1 from public.purchase_sources e
                         where e.purchase_id = d.id and e.source_kind = 'expense_event' and e.source_id = p_event_id));
 $function$

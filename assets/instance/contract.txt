@@ -5658,7 +5658,7 @@ routine public.effective_payment_terms(p_member_id uuid) -> jsonb | function | d
 routine public.effective_validation_policy(p_workspace_id uuid, p_type text) -> SETOF validation_policies | function | invoker | stable | exec:service_role | body:6c45fe6093c5
 routine public.einvoice_account_address(p_base_url text) -> text | function | invoker | immutable | exec:service_role | body:b15609287491
 routine public.einvoice_account_form(p_number text, p_bank text) -> text | function | invoker | immutable | exec:service_role | body:4fd0c2275c6d
-routine public.einvoice_account_to_pay(p_entry einvoice_inbox) -> text | function | definer | stable | exec:service_role | body:f83c3c3f8c73
+routine public.einvoice_account_to_pay(p_entry einvoice_inbox) -> text | function | definer | stable | exec:service_role | body:623810967427
 routine public.einvoice_address_refusal(p_scheme text, p_id text, p_stored_scheme text, p_stored_id text) -> text | function | invoker | immutable | exec:service_role | body:0692be8ea7ef
 routine public.einvoice_aside_reason(p_workspace_id uuid, p_parsed jsonb) -> text | function | definer | stable | exec:service_role | body:6e59e0c4b7da
 routine public.einvoice_company_keys(p_vat_ids text[], p_legal_ids text[]) -> text[] | function | invoker | immutable | exec:service_role | body:4bff4e92e18c
@@ -5672,9 +5672,9 @@ routine public.einvoice_delivery_xml(p_delivery einvoice_deliveries) -> text | f
 routine public.einvoice_document_accepted(p_phase text, p_verdict jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:eafb190010a5
 routine public.einvoice_entry_accounts(p_entry einvoice_inbox) -> text[] | function | invoker | stable | exec:service_role | body:d9d16a06a10c
 routine public.einvoice_entry_credited_bill(p_entry einvoice_inbox) -> uuid | function | definer | stable | exec:service_role | body:7472c4ed9ff5
-routine public.einvoice_entry_follow_approval() -> trigger | function | definer | volatile | exec:service_role | body:40de80f5ff3e
-routine public.einvoice_entry_follow_link() -> trigger | function | definer | volatile | exec:service_role | body:b54209c1bd37
-routine public.einvoice_entry_held(p_entry einvoice_inbox, p_event_id uuid) -> boolean | function | definer | stable | exec:service_role | body:80d11664f02d
+routine public.einvoice_entry_follow_approval() -> trigger | function | definer | volatile | exec:service_role | body:8ff2229d2b86
+routine public.einvoice_entry_follow_link() -> trigger | function | definer | volatile | exec:service_role | body:e4f0a85502d1
+routine public.einvoice_entry_held(p_entry einvoice_inbox, p_event_id uuid) -> boolean | function | definer | stable | exec:service_role | body:0f8c99891de3
 routine public.einvoice_entry_order(p_entry einvoice_inbox) -> jsonb | function | definer | stable | exec:service_role | body:048061d7c3ce
 routine public.einvoice_file_accounts(p_xml text) -> text[] | function | invoker | stable | exec:service_role | body:d3a67678e9c7
 routine public.einvoice_file_agrees_on_account(p_xml text, p_pay_to jsonb) -> boolean | function | invoker | stable | exec:service_role | body:fcdabee48cbf

@@ -15,7 +15,11 @@ begin
   for v_bill in
     select i.* from public.einvoice_inbox i
      where i.workspace_id = p_entry.workspace_id and i.supplier_id = p_entry.supplier_id and i.id <> p_entry.id
-       and i.document_type not in ('381', '396', '261') and i.status = 'matched'
+       and i.document_type not in ('381', '396', '261')
+       and (i.status = 'matched' or i.status = 'received' and exists (
+             select 1 from public.purchase_sources s join public.purchase_documents d on d.id = s.purchase_id
+              where s.workspace_id = i.workspace_id and s.source_kind = 'inbox' and s.source_id = i.id
+                and d.state = 'approved' and not s.linked_after_approval))
      order by i.issue_date desc, i.id
   loop
     exit when v_bill.issue_date < v_day;

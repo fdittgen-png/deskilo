@@ -7,8 +7,8 @@ CREATE OR REPLACE FUNCTION public.einvoice_entry_follow_link()
  SET search_path TO ''
 AS $function$
 begin
-  if public.has_permission(new.workspace_id, 'approveExpenses')
-     and exists (select 1 from public.purchase_documents d where d.id = new.purchase_id and d.state = 'approved')
+  new.linked_after_approval := exists (select 1 from public.purchase_documents d where d.id = new.purchase_id and d.state = 'approved');
+  if new.linked_after_approval and public.has_permission(new.workspace_id, 'approveExpenses')
      and not exists (select 1 from public.purchase_sources s where s.workspace_id = new.workspace_id and s.source_kind = 'inbox'
                         and s.source_id = new.source_id and s.purchase_id <> new.purchase_id) then
     update public.einvoice_inbox i set status = 'matched', decided_at = now(),

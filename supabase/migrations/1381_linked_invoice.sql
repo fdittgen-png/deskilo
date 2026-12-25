@@ -484,10 +484,16 @@ returns text[] language sql stable set search_path = '' as $fn$
 $fn$;
 revoke execute on function public.einvoice_entry_accounts(public.einvoice_inbox) from public, anon, authenticated;
 
+-- Whether a source was linked to its purchase when that was approved already: who approved it did not have it in front of them.
+alter table public.purchase_sources add column linked_after_approval boolean not null default false;
+update public.purchase_sources s set linked_after_approval = true
+  from public.purchase_documents d
+ where d.id = s.purchase_id and s.source_kind = 'inbox' and d.state = 'approved' and s.created_datetime > d.decided_at;
+
 -- What a person is told of the account to pay to: 'none' (the bill names none), 'first' (no decided bill of this supplier
 -- names one), 'same' or 'changed' against the last decided bill of the supplier that names one. Decided is a bill whose entry
--- is matched; the last is the one of the latest day, and where that day has
--- several, it is compared with each. 'same' is said when every account the entry names is one that bill named, whichever of
+-- is matched, or was in its purchase when that was approved and is not rejected; one linked after the approval was in front of
+-- nobody who decided. The last is the one of the latest day, and where that day has several, it is compared with each. 'same' is said when every account the entry names is one that bill named, whichever of
 -- the two has a file; one more, or another bank, is 'changed', and so is an entry marked 'pay_to'.
 create or replace function public.einvoice_account_to_pay(p_entry public.einvoice_inbox)
 returns text language plpgsql stable security definer set search_path = '' as $fn$
@@ -500,7 +506,11 @@ begin
   for v_bill in
     select i.* from public.einvoice_inbox i
      where i.workspace_id = p_entry.workspace_id and i.supplier_id = p_entry.supplier_id and i.id <> p_entry.id
-       and i.document_type not in ('381', '396', '261') and i.status = 'matched'
+       and i.document_type not in ('381', '396', '261')
+       and (i.status = 'matched' or i.status = 'received' and exists (
+             select 1 from public.purchase_sources s join public.purchase_documents d on d.id = s.purchase_id
+              where s.workspace_id = i.workspace_id and s.source_kind = 'inbox' and s.source_id = i.id
+                and d.state = 'approved' and not s.linked_after_approval))
      order by i.issue_date desc, i.id
   loop
     exit when v_bill.issue_date < v_day;
@@ -625,14 +635,14 @@ $fn$;
 revoke execute on function public.take_over_einvoice_v1(uuid, uuid, jsonb, uuid) from public, anon;
 grant execute on function public.take_over_einvoice_v1(uuid, uuid, jsonb, uuid) to authenticated;
 
--- Whether a delivered entry is held by a purchase: it is in one that is neither rejected nor cancelled, which decides it, and
+-- Whether a delivered entry is held by a purchase: it is in one that is a draft or waits for approval, which decides it, and
 -- p_event_id is not the expense of that purchase. An entry that came as a file alone is held by none.
 create or replace function public.einvoice_entry_held(p_entry public.einvoice_inbox, p_event_id uuid)
 returns boolean language sql stable security definer set search_path = '' as $fn$
   select p_entry.source_invoice_id is not null and exists (
     select 1 from public.purchase_sources s join public.purchase_documents d on d.id = s.purchase_id
      where s.workspace_id = p_entry.workspace_id and s.source_kind = 'inbox' and s.source_id = p_entry.id
-       and d.state not in ('rejected', 'cancelled')
+       and d.state in ('draft', 'pending')
        and not exists (select 1 from public.purchase_sources e
                         where e.purchase_id = d.id and e.source_kind = 'expense_event' and e.source_id = p_event_id));
 $fn$;
@@ -652,7 +662,9 @@ begin
        and i.id in (select s.source_id from public.purchase_sources s where s.purchase_id = new.id and s.source_kind = 'inbox')
      order by i.id for update
   loop
-    if v_entry.status = 'rejected' or v_entry.matched_event_id is not null and public.einvoice_entry_held(v_entry, v_entry.matched_event_id) then
+    if v_entry.status = 'rejected' or v_entry.matched_event_id is not null and not exists (
+         select 1 from public.purchase_sources e
+          where e.purchase_id = new.id and e.source_kind = 'expense_event' and e.source_id = v_entry.matched_event_id) then
       perform public.refuse('DKD01', jsonb_build_object('state', v_entry.status, 'inbox_id', v_entry.id),
                             'the invoice of this purchase was already decided');
     end if;
@@ -666,13 +678,14 @@ revoke execute on function public.einvoice_entry_follow_approval() from public, 
 create trigger einvoice_entry_follow_approval after update of state on public.purchase_documents
   for each row when (new.state = 'approved' and old.state <> 'approved') execute function public.einvoice_entry_follow_approval();
 
--- Linking a delivered entry to a purchase approved before matches it when the person who links may decide it, in their name.
--- Otherwise it stays received. It runs before the row is written, so that a second person who links the same again decides it.
+-- Linking an entry to a purchase approved before is noted on the link. A delivered entry is matched with it when the person who
+-- links may decide it, in their name; otherwise it stays received. It runs before the row is written, so that a second person
+-- who links the same again decides it.
 create or replace function public.einvoice_entry_follow_link()
 returns trigger language plpgsql security definer set search_path = '' as $fn$
 begin
-  if public.has_permission(new.workspace_id, 'approveExpenses')
-     and exists (select 1 from public.purchase_documents d where d.id = new.purchase_id and d.state = 'approved')
+  new.linked_after_approval := exists (select 1 from public.purchase_documents d where d.id = new.purchase_id and d.state = 'approved');
+  if new.linked_after_approval and public.has_permission(new.workspace_id, 'approveExpenses')
      and not exists (select 1 from public.purchase_sources s where s.workspace_id = new.workspace_id and s.source_kind = 'inbox'
                         and s.source_id = new.source_id and s.purchase_id <> new.purchase_id) then
     update public.einvoice_inbox i set status = 'matched', decided_at = now(),

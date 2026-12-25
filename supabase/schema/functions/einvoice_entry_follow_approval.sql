@@ -16,7 +16,9 @@ begin
        and i.id in (select s.source_id from public.purchase_sources s where s.purchase_id = new.id and s.source_kind = 'inbox')
      order by i.id for update
   loop
-    if v_entry.status = 'rejected' or v_entry.matched_event_id is not null and public.einvoice_entry_held(v_entry, v_entry.matched_event_id) then
+    if v_entry.status = 'rejected' or v_entry.matched_event_id is not null and not exists (
+         select 1 from public.purchase_sources e
+          where e.purchase_id = new.id and e.source_kind = 'expense_event' and e.source_id = v_entry.matched_event_id) then
       perform public.refuse('DKD01', jsonb_build_object('state', v_entry.status, 'inbox_id', v_entry.id),
                             'the invoice of this purchase was already decided');
     end if;
