@@ -9824,6 +9824,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get businessActivitiesHint =>
+      'Tick every one the business gives. Each becomes a category of services with words of its own. Its rooms, teachers and booking rules are set later under Service categories.';
+
+  @override
+  String businessActivitiesNotSaved(String names) {
+    return 'Not saved: $names. The reason stands beside each one.';
+  }
+
+  @override
+  String get businessActivitiesTitle => 'Which activities do you give?';
+
+  @override
+  String get businessActivityThere => 'Already there';
+
+  @override
   String get businessContractCommitmentsIntro =>
       'What the contract expects at each due date and the supplier\'s bills matched to it. A matched bill replaces its expectation: it never adds a second cost.';
 
@@ -9997,6 +10012,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String businessKindInvoicesWait(String country) {
     return 'Invoices wait until this app can use the national channel of $country.';
   }
+
+  @override
+  String get businessKindIsSaved => 'The kind of business is saved.';
 
   @override
   String businessKindKeepPlaces(int floors) {
@@ -53598,6 +53616,168 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionSaveFailed => 'It could not be saved.';
+
+  @override
+  String get sessionStarterAdults => 'Adults';
+
+  @override
+  String get sessionStarterAdvanced => 'Advanced';
+
+  @override
+  String get sessionStarterBaking => 'Baking';
+
+  @override
+  String get sessionStarterBallet => 'Ballet';
+
+  @override
+  String get sessionStarterBallroom => 'Ballroom dancing';
+
+  @override
+  String get sessionStarterBasics => 'Basics';
+
+  @override
+  String get sessionStarterBeard => 'Beard';
+
+  @override
+  String get sessionStarterBeginners => 'Beginners';
+
+  @override
+  String get sessionStarterCareer => 'Career';
+
+  @override
+  String get sessionStarterCatchingUp => 'Catching up';
+
+  @override
+  String get sessionStarterChildren => 'Children';
+
+  @override
+  String get sessionStarterClassic => 'Classic massage';
+
+  @override
+  String get sessionStarterColour => 'Colour';
+
+  @override
+  String get sessionStarterConversation => 'Conversation';
+
+  @override
+  String get sessionStarterCouples => 'Couples';
+
+  @override
+  String get sessionStarterDrawing => 'Drawing';
+
+  @override
+  String get sessionStarterEndurance => 'Endurance';
+
+  @override
+  String get sessionStarterExamPreparation => 'Exam preparation';
+
+  @override
+  String get sessionStarterExerciseTherapy => 'Exercise therapy';
+
+  @override
+  String get sessionStarterFaceCare => 'Face care';
+
+  @override
+  String get sessionStarterFirstAssessment => 'First assessment';
+
+  @override
+  String get sessionStarterFirstConsultation => 'First consultation';
+
+  @override
+  String get sessionStarterFollowUp => 'Follow-up';
+
+  @override
+  String get sessionStarterGroups => 'Groups';
+
+  @override
+  String get sessionStarterGuitar => 'Guitar';
+
+  @override
+  String get sessionStarterHairCare => 'Hair care';
+
+  @override
+  String get sessionStarterHairRemoval => 'Hair removal';
+
+  @override
+  String get sessionStarterHaircut => 'Haircut';
+
+  @override
+  String get sessionStarterHomeworkHelp => 'Homework help';
+
+  @override
+  String get sessionStarterIndividual => 'Individual sessions';
+
+  @override
+  String get sessionStarterIntermediate => 'Intermediate';
+
+  @override
+  String get sessionStarterMakeUp => 'Make-up';
+
+  @override
+  String get sessionStarterManicure => 'Manicure';
+
+  @override
+  String get sessionStarterManualTherapy => 'Manual therapy';
+
+  @override
+  String get sessionStarterMobility => 'Mobility';
+
+  @override
+  String get sessionStarterModern => 'Modern dance';
+
+  @override
+  String get sessionStarterNailArt => 'Nail art';
+
+  @override
+  String get sessionStarterPainting => 'Painting';
+
+  @override
+  String get sessionStarterPedicure => 'Pedicure';
+
+  @override
+  String get sessionStarterPersonal => 'Personal growth';
+
+  @override
+  String get sessionStarterPiano => 'Piano';
+
+  @override
+  String get sessionStarterPottery => 'Pottery';
+
+  @override
+  String get sessionStarterRelaxation => 'Relaxation';
+
+  @override
+  String get sessionStarterRoadSigns => 'Road signs';
+
+  @override
+  String get sessionStarterSelfDefence => 'Self-defence';
+
+  @override
+  String get sessionStarterSewing => 'Sewing';
+
+  @override
+  String get sessionStarterShave => 'Shave';
+
+  @override
+  String get sessionStarterSinging => 'Singing';
+
+  @override
+  String get sessionStarterSports => 'Sports';
+
+  @override
+  String get sessionStarterStrength => 'Strength';
+
+  @override
+  String get sessionStarterStyling => 'Styling';
+
+  @override
+  String get sessionStarterTeams => 'Teams';
+
+  @override
+  String get sessionStarterWeight => 'Weight';
+
+  @override
+  String get sessionStarterWorldCuisine => 'World cuisine';
 
   @override
   String sessionSubscriptionCancelledFrom(String date) {

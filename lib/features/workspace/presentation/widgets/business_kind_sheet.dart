@@ -15,13 +15,16 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/business_kind_commands.dart';
 import '../../domain/business_kind_choice.dart';
+import '../../domain/session_activity_choice.dart';
 import '../../domain/workspace.dart';
 import '../../domain/workspace_permission.dart';
 import '../../providers/business_kind_providers.dart';
+import '../../providers/session_activity_start.dart';
 import '../../providers/settings_providers.dart';
 import '../../providers/workspace_providers.dart';
 import 'business_kind_fields.dart';
 import 'business_kind_group.dart';
+import 'session_activity_boxes.dart';
 
 /// The kind of business, one tap from changing it: shown to whoever may
 /// change the workspace's configuration, in settings and on the setup
@@ -76,6 +79,10 @@ class BusinessKindTile extends ConsumerWidget {
       shopType: current.shopType,
       floors: floors,
     );
+    final activities = SessionActivityChoice();
+    // the categories are the business's settings: whoever may only change the kind is not asked for them
+    final maySave = ref.read(myPermissionsProvider).contains(WorkspacePermission.workspaceSettings);
+    bool asked() => maySave && choice.givesActivities;
     return showScopedFormSheet(
       context,
       size: TaskSize.review,
@@ -83,18 +90,68 @@ class BusinessKindTile extends ConsumerWidget {
         title: l10n.businessKindTitle,
         submitLabel: l10n.businessKindUse,
         submitKey: const ValueKey('business-kind-save'),
-        onSubmit: () => _save(ref, l10n, choice),
-        builder: (context, refresh) => businessKindFields(l10n, choice, refresh),
+        onSubmit: () async =>
+            await _save(ref, l10n, choice, activities) ??
+            (asked() ? await _saveActivities(ref, l10n, workspace.id, activities) : null),
+        builder: (context, refresh) => [
+          // once the kind is saved, what is left of the sheet is the activities that were not
+          if (activities.kindSaved)
+            Text(l10n.businessKindIsSaved, key: const ValueKey('business-kind-is-saved'))
+          else
+            ...businessKindFields(l10n, choice, refresh),
+          if (asked())
+            SessionActivityBoxes(
+              workspaceId: workspace.id,
+              choice: activities,
+              kinds: {choice.kind, ...choice.more},
+              refresh: refresh,
+            ),
+        ],
       ),
     );
   }
 
-  /// Saves [choice]; null when saved, else what to say.
+  /// Makes a category of each kind of activity still ticked in [activities], one after the other; null when all are there,
+  /// else which are not. What was made stays made, and each one that was refused says why at its box.
+  Future<String?> _saveActivities(
+    WidgetRef ref,
+    AppLocalizations l10n,
+    String workspaceId,
+    SessionActivityChoice activities,
+  ) async {
+    final boxes = activities.toMake;
+    final start = ref.read(sessionActivityStartProvider(workspaceId));
+    if (boxes.isEmpty || start == null) return null;
+    for (final box in boxes) {
+      final name = activityBoxName(l10n, box);
+      final refusal = await start.save(
+        l10n,
+        variant: box.variant,
+        name: name,
+        requestId: activities.requestIdOf(box, name),
+      );
+      if (refusal == null) {
+        activities.made(box);
+        continue;
+      }
+      activities.refused(box, refusal.text);
+      if (!refusal.goOn) break;
+    }
+    ref.read(sessionActivityStartProvider(workspaceId))?.readAgain();
+    final left = activities.toMake;
+    if (left.isEmpty) return null;
+    return l10n.businessActivitiesNotSaved([for (final box in left) activityBoxName(l10n, box)].join(', '));
+  }
+
+  /// Saves [choice], once: [activities] remembers it, so that a second try goes on with what is left. Null when saved,
+  /// else what to say.
   Future<String?> _save(
     WidgetRef ref,
     AppLocalizations l10n,
     BusinessKindChoice choice,
+    SessionActivityChoice activities,
   ) async {
+    if (activities.kindSaved) return _confirm(ref, l10n);
     // #3730 — refused before anything is written: the app cannot write
     // what the chosen kind's profile means.
     final proposal = choice.proposal;
@@ -143,6 +200,12 @@ class BusinessKindTile extends ConsumerWidget {
       );
       return l10n.processChangeFailed;
     }
+    activities.kindSaved = true;
+    return _confirm(ref, l10n);
+  }
+
+  /// Reads the business again after its kind was saved; null when it was read, else what to say.
+  Future<String?> _confirm(WidgetRef ref, AppLocalizations l10n) async {
     ref
       ..invalidate(currentSettingsProvider)
       ..invalidate(businessProfileProvider)
