@@ -122,7 +122,9 @@ void demoRefuseTakenCredit(DemoMoney m, WorkspaceEvent request) {
 void demoMatchDecided(DemoMoney m, WorkspaceEvent request, {required bool accepted}) {
   final part = _waitingPart(m, request.id);
   if (part == null) return;
-  accepted ? _stands(m, part) : _undo(m, part);
+  if (accepted) return _stands(m, part);
+  _undo(m, part);
+  if (part.paymentLedgerId case final payment?) m.onPartNotApproved?.call(payment, request.id);
 }
 
 /// Makes the waiting [part] count: as the invoice's match, or added to the one that stands.

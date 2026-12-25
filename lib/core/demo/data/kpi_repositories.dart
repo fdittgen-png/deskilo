@@ -17,6 +17,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../features/workspace/domain/closure_day.dart';
 import '../../time/calendar_days.dart';
 import 'bank_statement_repository.dart';
+import 'demo_bank_domain.dart' show BankLineStatus;
 import 'floor_plan_repository.dart';
 import 'purchase_repository.dart';
 import 'reservation_repository.dart';
@@ -308,7 +309,12 @@ class DemoBankKpiRepository implements BankKpiRepository {
                   (
                     booking: l.bookingDate,
                     amount: l.amountCents,
-                    left: l.leftCents,
+                    // a movement in still to review is free as a whole, though nobody may give it yet
+                    left: !l.isMoneyIn
+                        ? l.leftCents
+                        : l.status == BankLineStatus.review
+                        ? l.amountCents
+                        : l.leftOnLineCents,
                     status: l.status.wire,
                     ownTransfer: l.setAside?.kind.wire == 'own_transfer',
                   ),
