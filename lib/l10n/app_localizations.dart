@@ -79455,6 +79455,42 @@ abstract class AppLocalizations {
   /// **'Open Features to switch them on'**
   String get sessionSaleOpenFeatures;
 
+  /// How the figure sessionSalesInvoicedTitle is counted
+  ///
+  /// In en, this message translates to:
+  /// **'What was invoiced in this period for places, courses, appointments and passes, less what was credited, on the day of each document. VAT is included.'**
+  String get sessionSalesInvoicedCounted;
+
+  /// Name of a figure: what was invoiced for classes less what was credited. Never a word for revenue or turnover
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced for classes'**
+  String get sessionSalesInvoicedTitle;
+
+  /// How the figure sessionSalesReceivedTitle is counted
+  ///
+  /// In en, this message translates to:
+  /// **'The payments matched with those invoices in this period and what was paid at the counter, less the money that was paid back. An amount kept for a later invoice stays in it.'**
+  String get sessionSalesReceivedCounted;
+
+  /// Name of a figure: the money received for classes less the money paid back. Never a word for revenue or turnover
+  ///
+  /// In en, this message translates to:
+  /// **'Received for classes'**
+  String get sessionSalesReceivedTitle;
+
+  /// How the figure sessionSalesWorthTitle is counted
+  ///
+  /// In en, this message translates to:
+  /// **'For each place its share of the sale that paid for it, on the day of the class. A later correction counts on the day it is made. A visit of a membership has no share.'**
+  String get sessionSalesWorthCounted;
+
+  /// Name of a figure: what the classes held were worth, from the sales that paid for the places. Never a word for revenue or turnover
+  ///
+  /// In en, this message translates to:
+  /// **'Worth of the classes'**
+  String get sessionSalesWorthTitle;
+
   /// #3630 the rooms and practitioners editors: sessionSaveFailed
   ///
   /// In en, this message translates to:

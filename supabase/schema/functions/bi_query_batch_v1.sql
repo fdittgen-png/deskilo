@@ -56,7 +56,10 @@ declare
     "sessions.attendance": "kpi_sessions",
     "sessions.no_shows": "kpi_sessions",
     "sessions.late_cancellations": "kpi_sessions",
-    "sessions.waiting_length": "kpi_sessions"
+    "sessions.waiting_length": "kpi_sessions",
+    "sessions.sales_invoiced": "kpi_session_sales",
+    "sessions.sales_received": "kpi_session_sales",
+    "sessions.value": "kpi_session_sales"
   }';
   r jsonb;
   v_out jsonb := '[]'::jsonb;
@@ -88,7 +91,7 @@ begin
     if public.mcp_is_delegated() or not public.kpi_readable(p_workspace_id, v_metric)
        or (public.has_permission(p_workspace_id, 'viewPersonalData') is not true
            and exists (select 1 from jsonb_array_elements(p_requests) e
-                        where e ->> 'metric_id' = v_metric and e ->> 'function' = 'kpi_sessions'
+                        where e ->> 'metric_id' = v_metric and e ->> 'function' in ('kpi_sessions', 'kpi_session_sales')
                           and 'practitioner' in (coalesce(e ->> 'cut', ''), coalesce(e ->> 'filter_by', '')))) then
       raise exception 'not allowed to read the % figures of this workspace', v_metric
         using errcode = '42501';
@@ -174,6 +177,10 @@ begin
           v_res := public.kpi_appointments_ahead(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
         when 'kpi_stock_below_minimum' then
           v_res := public.kpi_stock_below_minimum(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_session_sales' then
+          v_res := public.kpi_session_sales(
+            p_workspace_id, (r ->> 'from')::timestamptz, (r ->> 'to')::timestamptz, nullif(r ->> 'cut', ''),
+            nullif(r ->> 'filter_by', ''), nullif(r ->> 'filter_value', ''));
         when 'kpi_sessions' then
           v_res := public.kpi_sessions(
             p_workspace_id, (r ->> 'from')::timestamptz, (r ->> 'to')::timestamptz, nullif(r ->> 'cut', ''),

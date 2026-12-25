@@ -27997,6 +27997,30 @@
   "sessionSaleInvoicesOff": "Una vendita emette una fattura, e le fatture ai clienti sono disattivate.",
   "sessionSaleNewClientNote": "Una persona nuova diventa cliente con la prima prenotazione. Poi può venderle una tessera.",
   "sessionSaleOpenFeatures": "Aprire Funzioni per attivarle",
+  "sessionSalesInvoicedCounted": "Quanto è stato messo in fattura in questo periodo per posti, cicli di lezioni, appuntamenti e carnet, meno gli accrediti, alla data di ogni documento. IVA inclusa.",
+  "@sessionSalesInvoicedCounted": {
+    "description": "How the figure sessionSalesInvoicedTitle is counted"
+  },
+  "sessionSalesInvoicedTitle": "Importi in fattura per i corsi",
+  "@sessionSalesInvoicedTitle": {
+    "description": "Name of a figure: what was invoiced for classes less what was credited. Never a word for revenue or turnover"
+  },
+  "sessionSalesReceivedCounted": "I pagamenti abbinati a queste fatture nel periodo e quanto è stato pagato alla cassa, meno il denaro rimborsato. Un importo tenuto per una fattura successiva resta compreso.",
+  "@sessionSalesReceivedCounted": {
+    "description": "How the figure sessionSalesReceivedTitle is counted"
+  },
+  "sessionSalesReceivedTitle": "Incassato per i corsi",
+  "@sessionSalesReceivedTitle": {
+    "description": "Name of a figure: the money received for classes less the money paid back. Never a word for revenue or turnover"
+  },
+  "sessionSalesWorthCounted": "Per ogni posto la sua quota della vendita che l'ha pagato, nel giorno del corso. Una correzione successiva conta nel giorno in cui è fatta. Una visita con un abbonamento non ha quota.",
+  "@sessionSalesWorthCounted": {
+    "description": "How the figure sessionSalesWorthTitle is counted"
+  },
+  "sessionSalesWorthTitle": "Valore dei corsi",
+  "@sessionSalesWorthTitle": {
+    "description": "Name of a figure: what the classes held were worth, from the sales that paid for the places. Never a word for revenue or turnover"
+  },
   "sessionSaveFailed": "Non è stato possibile salvare.",
   "sessionSubscriptionCancelledFrom": "Disdetto dal {date}",
   "@sessionSubscriptionCancelledFrom": {

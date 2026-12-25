@@ -51529,6 +51529,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionSaleOpenFeatures => 'Open Features to switch them on';
 
   @override
+  String get sessionSalesInvoicedCounted =>
+      'What was invoiced in this period for places, courses, appointments and passes, less what was credited, on the day of each document. VAT is included.';
+
+  @override
+  String get sessionSalesInvoicedTitle => 'Invoiced for classes';
+
+  @override
+  String get sessionSalesReceivedCounted =>
+      'The payments matched with those invoices in this period and what was paid at the counter, less the money that was paid back. An amount kept for a later invoice stays in it.';
+
+  @override
+  String get sessionSalesReceivedTitle => 'Received for classes';
+
+  @override
+  String get sessionSalesWorthCounted =>
+      'For each place its share of the sale that paid for it, on the day of the class. A later correction counts on the day it is made. A visit of a membership has no share.';
+
+  @override
+  String get sessionSalesWorthTitle => 'Worth of the classes';
+
+  @override
   String get sessionSaveFailed => 'It could not be saved.';
 
   @override

@@ -17,6 +17,7 @@ import '../domain/bi_report_snapshot.dart';
 import '../domain/kpi_contract.dart';
 import '../domain/kpi_unit.dart';
 import '../providers/operation_context_providers.dart';
+import 'session_sales_words.dart';
 import 'widgets/bi_module_section.dart' show biModuleViews;
 import 'widgets/bi_toolbar.dart' show biDimensionName, biPeriodLabel;
 
@@ -87,9 +88,11 @@ BiPrintStrings biPrintStringsOf(
     );
 
 /// A metric's title in the reader's language; its id when the app has no
-/// card for it.
+/// words for it.
 String biMetricTitle(AppLocalizations l10n, String id) =>
-    biModuleViews[id]?.title(l10n) ?? id;
+    biModuleViews[id]?.title(l10n) ??
+    sessionSalesWords(l10n, id)?.title ??
+    id;
 
 /// A figure's value in its unit: a share as a percentage, an amount in its
 /// own currency (never a default one).

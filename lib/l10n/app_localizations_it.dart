@@ -51997,6 +51997,27 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionSaleOpenFeatures => 'Aprire Funzioni per attivarle';
 
   @override
+  String get sessionSalesInvoicedCounted =>
+      'Quanto è stato messo in fattura in questo periodo per posti, cicli di lezioni, appuntamenti e carnet, meno gli accrediti, alla data di ogni documento. IVA inclusa.';
+
+  @override
+  String get sessionSalesInvoicedTitle => 'Importi in fattura per i corsi';
+
+  @override
+  String get sessionSalesReceivedCounted =>
+      'I pagamenti abbinati a queste fatture nel periodo e quanto è stato pagato alla cassa, meno il denaro rimborsato. Un importo tenuto per una fattura successiva resta compreso.';
+
+  @override
+  String get sessionSalesReceivedTitle => 'Incassato per i corsi';
+
+  @override
+  String get sessionSalesWorthCounted =>
+      'Per ogni posto la sua quota della vendita che l\'ha pagato, nel giorno del corso. Una correzione successiva conta nel giorno in cui è fatta. Una visita con un abbonamento non ha quota.';
+
+  @override
+  String get sessionSalesWorthTitle => 'Valore dei corsi';
+
+  @override
   String get sessionSaveFailed => 'Non è stato possibile salvare.';
 
   @override
