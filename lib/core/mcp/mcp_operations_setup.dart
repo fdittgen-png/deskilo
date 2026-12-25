@@ -23,7 +23,7 @@ const McpOperationSpec mcpOpListSetupLevels = McpOperationSpec(
   fields: {
     'workspace_id': McpField(McpFieldType.uuid, required: true),
   },
-  output: ['processes', 'process', 'levels', 'level', 'features', 'needs', 'presets', 'preset', 'current'], group: 'setup',
+  output: ['processes', 'process', 'levels', 'level', 'features', 'needs', 'presets', 'preset', 'current', 'additions', 'addition', 'or_feature', 'for_places', 'current_additions', 'state'], group: 'setup',
 );
 
 const McpOperationSpec mcpOpExplainSetupStep = McpOperationSpec(
@@ -59,8 +59,19 @@ const McpOperationSpec mcpOpPreviewSetupLevels = McpOperationSpec(
     'guest_passes': McpField(McpFieldType.boolean),
     'report_design': McpField(McpFieldType.boolean),
     'stock': McpField(McpFieldType.boolean),
+    'sessions': McpField(McpFieldType.boolean),
+    'teachers': McpField(McpFieldType.boolean),
+    'member_invoices': McpField(McpFieldType.boolean),
+    'quotes': McpField(McpFieldType.boolean),
+    'orders': McpField(McpFieldType.boolean),
+    'projects': McpField(McpFieldType.boolean),
+    'till': McpField(McpFieldType.boolean),
+    'premises': McpField(McpFieldType.boolean),
+    'sites': McpField(McpFieldType.boolean),
+    'client_records': McpField(McpFieldType.boolean),
+    'staff': McpField(McpFieldType.boolean),
   },
-  output: ['changes', 'process', 'from', 'to', 'switch_on', 'switch_off', 'gaps', 'level', 'needs', 'ready_to_apply'], group: 'setup',
+  output: ['changes', 'process', 'from', 'to', 'switch_on', 'switch_off', 'gaps', 'level', 'needs', 'ready_to_apply', 'addition', 'feature'], group: 'setup',
 );
 
 const McpOperationSpec mcpOpApplySetupLevels = McpOperationSpec(
@@ -86,6 +97,17 @@ const McpOperationSpec mcpOpApplySetupLevels = McpOperationSpec(
     'guest_passes': McpField(McpFieldType.boolean),
     'report_design': McpField(McpFieldType.boolean),
     'stock': McpField(McpFieldType.boolean),
+    'sessions': McpField(McpFieldType.boolean),
+    'teachers': McpField(McpFieldType.boolean),
+    'member_invoices': McpField(McpFieldType.boolean),
+    'quotes': McpField(McpFieldType.boolean),
+    'orders': McpField(McpFieldType.boolean),
+    'projects': McpField(McpFieldType.boolean),
+    'till': McpField(McpFieldType.boolean),
+    'premises': McpField(McpFieldType.boolean),
+    'sites': McpField(McpFieldType.boolean),
+    'client_records': McpField(McpFieldType.boolean),
+    'staff': McpField(McpFieldType.boolean),
   },
   output: ['changes', 'process', 'from', 'to', 'switch_on', 'switch_off', 'levels', 'level'], group: 'setup',
 );

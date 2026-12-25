@@ -10070,7 +10070,7 @@ Zum Zeitpunkt dieses Textes stehen die meisten Funktionen auf **Nicht bewertet**
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
-Wählen Sie den Funktionsumfang mit den Fragen zu Buchungen, Geld und täglichem Betrieb. Prüfen und Übernehmen bleiben beim Scrollen sichtbar. Prüfen Sie die Anzahl der betroffenen Einstellungen und ihre konkreten Folgen vor dem Übernehmen; allein das Antworten ändert den Arbeitsbereich nicht. Detaillierte Prozessstufen und Schnellstarts stehen im erweiterten Abschnitt. Eine bewusst gewählte Stufe bleibt beim Beantworten weiterer Fragen erhalten; mit der Aktion für empfohlene Stufen kehren Sie zu den Empfehlungen zurück. „Noch nicht sicher“ behält die bisherige Antwort bei und verhindert das Übernehmen, bis Sie sie geklärt haben; diese Wahl wird mit Ihren Antworten gespeichert. Eine Antwort, die Sie nicht selbst gegeben haben, nennt unter ihrer Frage ihre Herkunft (angenommen nach dem, was das Unternehmen schon tut, beantwortet, bevor Antworten ihre Herkunft behielten, vorgeschlagen von Ihrer Art von Unternehmen oder aus den eigenen Angaben des Unternehmens gelesen), bis Sie sie bestätigen oder ändern. Sobald Sie das Umsatzsteuerregime auf der Seite der rechtlichen Identität gespeichert haben, beantwortet es, ob das Unternehmen umsatzsteuerpflichtig ist. Antworten aus einer Datei (etwa aus einer importierten Workspace-Datei) kommen zum Bestätigen an, nie als Ihre eigenen.
+Wählen Sie mit den Fragen zu Buchungen, Geld und täglichem Betrieb, was Ihr Unternehmen tut. Gefragt wird nur, was zu Ihrer Art von Unternehmen passt oder was es schon tut; ein Unternehmen, das seine Art nicht genannt hat, sieht alle Fragen. Kann ein Ja noch nicht kommen, sagt die Zeile unter der Frage, was zuerst nötig ist. Prüfen und Übernehmen bleiben beim Scrollen sichtbar. Prüfen Sie die Anzahl der betroffenen Einstellungen und ihre konkreten Folgen vor dem Übernehmen; allein das Antworten ändert nichts. Detaillierte Prozessstufen und Schnellstarts stehen im erweiterten Abschnitt. Eine bewusst gewählte Stufe bleibt beim Beantworten weiterer Fragen erhalten; mit der Aktion für empfohlene Stufen kehren Sie zu den Empfehlungen zurück. „Noch nicht sicher“ behält die bisherige Antwort bei und verhindert das Übernehmen, bis Sie sie geklärt haben; diese Wahl wird mit Ihren Antworten gespeichert. Eine Antwort, die Sie nicht selbst gegeben haben, nennt unter ihrer Frage ihre Herkunft (angenommen nach dem, was das Unternehmen schon tut, beantwortet, bevor Antworten ihre Herkunft behielten, vorgeschlagen von Ihrer Art von Unternehmen oder aus den eigenen Angaben des Unternehmens gelesen), bis Sie sie bestätigen oder ändern. Sobald Sie das Umsatzsteuerregime auf der Seite der rechtlichen Identität gespeichert haben, beantwortet es, ob das Unternehmen umsatzsteuerpflichtig ist. Antworten aus einer Datei (etwa aus einer importierten Workspace-Datei) kommen zum Bestätigen an, nie als Ihre eigenen.
 
 Sie möchten nicht hundert Dinge entscheiden. Hier sind drei realistische Ausgangspunkte; jeder nennt genau, was an ist. Wählen Sie den nächstliegenden und passen Sie ihn dann an.
 
@@ -10080,12 +10080,48 @@ Der erste braucht keine Vorlage. Der zweite ist die fertige Vorlage der App. Der
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
-Eine Stufe ist ein Schritt innerhalb eines Prozesses; eine Ergänzung ist eine Fähigkeit, die Sie einzeln ein- oder ausschalten, sobald ihr Prozess die nötige Stufe erreicht hat. Es gibt sechs: **Ein Tablet am Eingang** (Buchungen, ab der einfachen Stufe, oder mit eingeschalteten **Kurse und Termine**, mit oder ohne Plätze), **Zahlungserinnerungen**, **Mehrfachkarten**, **Gästepässe** und **Dokumentgestaltung** (Geld, ab Rechnungen) sowie **Lager** (Einkauf, ab Ausgaben). Sie stehen im erweiterten Bereich, jeweils unter ihrem Prozess, mit eigenem Schalter und einem Satz dazu, was sie tun.
+Eine Stufe ist ein Schritt innerhalb eines Prozesses; eine Ergänzung ist eine Fähigkeit, die Sie einzeln ein- oder ausschalten, sobald ihr Prozess die nötige Stufe erreicht hat. Es gibt siebzehn. Sie stehen im erweiterten Bereich, jeweils unter ihrem Prozess, mit eigenem Schalter und einem Satz dazu, was sie tun.
 
+*Menschen und Plätze*
+
+- **Ein Tablet am Eingang**: Mitglieder melden sich mit Badge, QR-Code oder Foto an.
+- **Mehrfachkarten**: Sie verkaufen Besuche im Voraus, und jeder Besuch verbraucht einen davon.
+- **Gästepässe**: Mitglieder bringen mit einem Pass Gäste mit.
+- **Kundenakten**: Notizen zu einem Kunden und seine Einwilligungen, nur für Berechtigte lesbar.
+- **Personal**: wer seit wann und zu welchen Bedingungen beschäftigt ist und wer gerade fehlt.
+
+*Kurse*
+
+- **Kurse und Termine**: Kunden buchen einen Kurs oder eine freie Zeit und zahlen mit einem Pass, wenn Sie Pässe verkaufen.
+- **Räume und Honorare der Lehrkräfte**: Lehrkräfte reservieren einen Raum, und was eine freie Lehrkraft verdient, wird zu einer Abrechnung im Monat.
+
+*Verkauf*
+
+- **Angebote**: Ein Angebot wird zur Rechnung, sobald der Kunde es annimmt.
+- **Kundenaufträge**: Was ein Kunde bestellt hat, wird auf einmal oder in mehreren Schritten geliefert und berechnet.
+- **Projekte**: Eine beauftragte Leistung wird vom Anfang bis zum Ende verfolgt, mit Aufgaben und Meilensteinen.
+- **Verkauf an der Kasse**: Sie verkaufen an der Theke, mit Belegen, Bargeld und Tagesabschluss.
+- **Mitgliedschaften auf Rechnung**: Die Mitgliedschaft wird im Voraus berechnet, die Nutzung darüber hinaus am Monatsende.
+- **Zahlungserinnerungen**: Unbezahlte Rechnungen werden nach einem Zeitplan per E-Mail angemahnt.
+
+*Einkauf und Lager*
+
+- **Lager**: Waren mit Chargen, Zählungen, Etiketten und Lieferungen.
+
+*Das Unternehmen selbst*
+
+- **Mehrere Adressen**: Jede Adresse hat eigene Angaben, und ein Dokument nennt die Adresse, um die es geht.
+- **Mietvertrag und Anlagen**: der Mietvertrag Ihrer Räume mit seinen Zahlungen und ein Verzeichnis dessen, was Ihnen gehört.
+- **Dokumentgestaltung**: eigene Layouts und Texte für Rechnungen und Briefe.
+
+**Gut zu wissen**
+
+- **Was jede braucht.** Die Ergänzungen unter *Verkauf*, **Mehrfachkarten**, **Gästepässe** und **Dokumentgestaltung** brauchen Geld ab Rechnungen; die beiden unter *Kurse* brauchen Geld ab Kontoauszügen. **Lager** braucht Einkauf ab Ausgaben, **Mietvertrag und Anlagen** die Stufe **Voller Einkauf**. **Ein Tablet am Eingang** braucht Buchungen ab der einfachen Stufe oder eingeschaltete **Kurse und Termine**. **Kundenakten**, **Personal** und **Mehrere Adressen** brauchen vorher nichts.
+- **Was ein Schnellstart mitbringt.** **Basis** bringt keine Ergänzung. **Standard** bringt **Zahlungserinnerungen**, **Mehrfachkarten**, **Gästepässe**, **Dokumentgestaltung** und **Mitgliedschaften auf Rechnung**. **Komplett** bringt diese und dazu **Ein Tablet am Eingang**, **Lager**, **Mehrere Adressen**, **Kundenakten** und **Personal**. Ein Unternehmen, das keine Plätze bucht, bekommt durch einen Schnellstart keine Plätze und kein Tablet, keine Mehrfachkarten und keine Gästepässe.
+- **Sie bleibt an.** Eine eingeschaltete Ergänzung bleibt an, wenn Sie eine Stufe ändern oder einen Schnellstart wählen, der sie nicht nennt.
 - **Angepasst.** Sind nur einige Funktionen einer Ergänzung an, sagt sie das und bleibt so, bis Sie sie umschalten: Antworten oder eine geänderte Stufe berühren sie nie.
-- **Vorgeschlagen.** Wer Rechnungen stellt, bekommt die vier Geld-Ergänzungen vorgeschlagen; jede bleibt aus, bis Sie sie einschalten.
-- **Zuerst nötig.** Eine Ergänzung, deren übergeordnete Funktion aus bleibt, wird nicht angewendet; sie nennt, was zuerst nötig ist.
-- **Frühere Entscheidungen.** Ein Bereich, eine Datei oder eine Vorlage aus der Zeit vor den Ergänzungen behält alles: Ihre Stufen werden so gelesen, wie sie damals gemeint waren, samt ihrer Ergänzungen, und ein Schnellstart schaltet diese Ergänzungen mit den Stufen ein.
+- **Vorgeschlagen.** Wer Rechnungen stellt, bekommt **Zahlungserinnerungen**, **Mehrfachkarten**, **Gästepässe** und **Dokumentgestaltung** vorgeschlagen, und **Mitgliedschaften auf Rechnung**, wenn Mitglieder Ihnen Geld schulden; jede bleibt aus, bis Sie sie einschalten.
+- **Zuerst nötig.** Eine Ergänzung, deren Stufe oder übergeordnete Funktion fehlt, wird nicht angewendet; eine Zeile nennt, was Sie zuerst wählen: den Bereich und seine Stufe, etwa „Zuerst nötig: Buchungen, Geteilte Plätze“, oder bis zu drei Funktionen und wie viele weitere es sind. **Räume und Honorare der Lehrkräfte** brauchen **Kurse und Termine**.
 - **Der Assistent.** Ein verbundener Assistent kann eine Ergänzung ebenfalls umschalten, über ihren Namen; wie bei den Stufen bestätigen Sie die Änderung zuerst in der App.
 - **Dateien.** Eine importierte Workspace-Datei nennt den Zustand jeder Ergänzung; eine dieser App unbekannte Ergänzung bleibt, wie sie ist.
 

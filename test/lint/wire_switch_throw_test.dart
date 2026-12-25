@@ -19,7 +19,7 @@ import 'lint_sources.dart';
 /// the bank lines and statements, the book profiles, the workspace hosts
 /// and the approval's exchange rate state; the rest are listed in its
 /// hand-over.
-const int _throwingReaders = 3;
+const int _throwingReaders = 2;
 
 /// #3913 — the readers that keep their throw, each for its reason: none of
 /// them reads a list a newer server could widen.

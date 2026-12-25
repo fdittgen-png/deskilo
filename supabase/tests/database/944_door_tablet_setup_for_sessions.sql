@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- The setup assistant offers the door tablet to a business with sessions on, places or not (1249): the catalogue names
 -- sessions as the stand-in for bookings at "simple", and setup_levels_plan reads it as the app's planner does. A
--- business with neither still gets the gap naming the level; a level change that switches sessions off brings the gap
+-- business with neither still gets the gap naming the level; switching the classes off in the same change brings the gap
 -- back. The terminal's registry default is off, as an unchosen kioskMode already resolved. Rolled back.
 begin;
 select plan(9);
@@ -45,9 +45,9 @@ select is(pg_temp.door_gap('00000000-0000-4000-8000-000000944012', '{"door_table
 select is(pg_temp.door_gap('00000000-0000-4000-8000-000000944013', '{"door_tablet": true}'), null,
           'a business with places and sessions is offered the door tablet');
 
--- money at statements switches the invoices level off, sessions with it: off wins, as in the app's planner
-select is(pg_temp.door_gap('00000000-0000-4000-8000-000000944011', '{"money": "statements", "door_tablet": true}')
-            ->'needs'->>'level', 'simple', 'a level change that switches sessions off brings the gap back');
+-- the classes named false go off with it: off wins, as in the app's planner
+select is(pg_temp.door_gap('00000000-0000-4000-8000-000000944011', '{"sessions": false, "door_tablet": true}')
+            ->'needs'->>'level', 'simple', 'switching the classes off in the same change brings the gap back');
 
 select is((public.feature_registry()->'kioskMode'->>'default')::boolean, false,
           'the terminal''s registry default is off');

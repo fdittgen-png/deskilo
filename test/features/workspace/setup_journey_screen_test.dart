@@ -17,6 +17,7 @@ import 'package:deskilo/features/workspace/domain/local_setup.dart';
 import 'package:deskilo/features/workspace/domain/setup_level_change.dart';
 import 'package:deskilo/features/workspace/domain/setup_level_demo.dart';
 import 'package:deskilo/features/workspace/domain/setup_levels.dart';
+import 'package:deskilo/features/workspace/domain/setup_opening.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/presentation/screens/setup_levels_screen.dart';
 import 'package:flutter/material.dart';
@@ -72,7 +73,7 @@ Future<void> _pump(
   await tester.pumpAndSettle();
   for (final (key, child) in [
     ('setup-questions-money', 'setup-question-issue_invoices'),
-    ('setup-questions-operations', 'setup-question-door_tablet'),
+    ('setup-questions-operations', 'setup-question-keep_books'),
     ('setup-choices-advanced', 'setup-level-bookings'),
   ]) {
     if (find.byKey(ValueKey(child)).evaluate().isEmpty) {
@@ -145,23 +146,25 @@ void main() {
     final local = FakeLocalSetupRepository();
     final workspace = FakeWorkspaceRepository.withWorkspace();
     await _pump(tester, local, workspace);
-    expect(_answer(tester, 'issue_invoices'), isFalse);
+    expect(_answer(tester, 'pay_online'), isFalse);
+    final stored = resolveEnabledFeatures(workspace.workspaces.first.featureFlags);
+    final opened = setupOpeningOf(saved: null, stored: stored, kinds: null).answers;
 
-    await _tap(tester, 'setup-question-issue_invoices');
+    await _tap(tester, 'setup-question-pay_online');
     await _apply(tester);
 
     final saved = (await local.setupJourney('ws-1'))!;
     expect(saved.version, 1);
-    expect(saved.answers, const SetupAnswers(issueInvoices: true));
-    expect(saved.levels, {
-      for (final MapEntry(:key, :value) in recommendSetupLevels(
-        const SetupAnswers(issueInvoices: true),
-      ).entries)
-        key: value.level,
-    });
+    expect(saved.answers, SetupAnswers({...opened.yes, 'pay_online'}));
+    expect(saved.levels[SetupProcess.payments], 'online');
+    // a process the answer does not name stays at what the business does
+    final before = currentSetupLevels(stored);
+    for (final p in [SetupProcess.bookings, SetupProcess.community, SetupProcess.purchases, SetupProcess.tax]) {
+      expect(saved.levels[p], before[p], reason: p.name);
+    }
 
     await _pump(tester, local, workspace);
-    expect(_answer(tester, 'issue_invoices'), isTrue);
+    expect(_answer(tester, 'pay_online'), isTrue);
     expect(
       tester
           .widget<FilledButton>(
@@ -178,18 +181,18 @@ void main() {
     final local = FakeLocalSetupRepository();
     await local.saveSetupJourney(
       'ws-1',
-      answers: const SetupAnswers(organised: true),
+      answers: const SetupAnswers({'association'}),
       levels: const {},
       expectedVersion: null,
       requestId: 'first',
     );
     await _pump(tester, local, FakeWorkspaceRepository.withWorkspace());
-    expect(_answer(tester, 'organised'), isTrue);
+    expect(_answer(tester, 'association'), isTrue);
 
     // Another device saves while this one is answering.
     await local.saveSetupJourney(
       'ws-1',
-      answers: const SetupAnswers(publicPage: true),
+      answers: const SetupAnswers({'books_places', 'approve_bookings'}),
       levels: const {},
       expectedVersion: 1,
       requestId: 'other-device',
@@ -206,8 +209,8 @@ void main() {
     );
     final stored = (await local.setupJourney('ws-1'))!;
     expect(stored.version, 2);
-    expect(stored.answers, const SetupAnswers(publicPage: true));
-    expect(_answer(tester, 'public_page'), isTrue);
+    expect(stored.answers, const SetupAnswers({'books_places', 'approve_bookings'}));
+    expect(_answer(tester, 'approve_bookings'), isTrue);
     expect(_answer(tester, 'door_tablet'), isFalse);
   });
 

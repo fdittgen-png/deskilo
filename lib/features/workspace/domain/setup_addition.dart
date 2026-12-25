@@ -2,12 +2,9 @@
 //
 // #3704 (configuration C3, ADR 0054 §5) -- an addition: an independent capability beside the levels of its process.
 // A level is a true progression inside a process; an addition is switched on or off on its own, once its process has
-// reached the level it needs. The first release has exactly six (setupAdditions); each takes its features out of the
-// level that bundled them (`measured`, money `invoices`, purchases `full`). Catalogue version 2 is the one with
-// additions; a journey, a file or a template of version 1 (or none) reads its levels with their earlier meaning
-// (_setupLegacyAdditions), and its explicit feature choices still win.
-import 'levels/setup_level_table.dart';
-import 'setup_level.dart';
+// reached the level it needs. Each takes its features out of the level that bundled them, so a level brings what its
+// name says and nothing else: invoices no classes, purchases no till. The app and the server read the same table. What a
+// business has switched on is stored per feature, so an addition that is on stays on whatever the table says.
 import 'setup_process.dart';
 import 'workspace_feature.dart';
 
@@ -20,6 +17,7 @@ class SetupAddition {
     required this.features,
     required this.needs,
     this.orFeature,
+    this.forPlaces = false,
   });
 
   /// Stable id (`door_tablet`, `payment_reminders`, ...); the same id a journey, a file and a template store.
@@ -35,18 +33,23 @@ class SetupAddition {
   /// A feature that stands in for [needs] while it is on after the change: the door tablet checks people in to places
   /// or to sessions, so a business with sessions on is offered it without booking places. Null: [needs] alone decides.
   final WorkspaceFeature? orFeature;
+
+  /// Whether it is about people coming to a place: a quick start leaves it out in a business that books no places.
+  final bool forPlaces;
 }
 
-/// #3704 -- the catalogue version with additions. A source without one, or with 1, is read with the earlier meaning.
-const setupAdditionsCatalogueVersion = 2;
+/// The version of the levels and additions table; a journey and a file record the one they were written against.
+/// Version 3 is the one whose levels list their own features only.
+const setupAdditionsCatalogueVersion = 3;
 
-/// The six additions, in the order the guide names them.
+/// Every addition, in the order the guide names them.
 final List<SetupAddition> setupAdditions = [
   const SetupAddition(
     'door_tablet',
     process: SetupProcess.bookings,
     needs: 'simple',
     orFeature: WorkspaceFeature.sessions,
+    forPlaces: true,
     features: {
       WorkspaceFeature.kioskMode,
       WorkspaceFeature.kioskMemberPhotos,
@@ -70,12 +73,14 @@ final List<SetupAddition> setupAdditions = [
     'carnets',
     process: SetupProcess.money,
     needs: 'invoices',
+    forPlaces: true,
     features: {WorkspaceFeature.carnets},
   ),
   const SetupAddition(
     'guest_passes',
     process: SetupProcess.money,
     needs: 'invoices',
+    forPlaces: true,
     features: {WorkspaceFeature.guestPasses},
   ),
   const SetupAddition(
@@ -96,6 +101,117 @@ final List<SetupAddition> setupAdditions = [
     process: SetupProcess.purchases,
     needs: 'expenses',
     features: _stockAdditionFeatures(),
+  ),
+  const SetupAddition(
+    'sessions',
+    process: SetupProcess.money,
+    needs: 'statements',
+    features: {
+      WorkspaceFeature.sessions,
+      WorkspaceFeature.sessionPasses,
+      WorkspaceFeature.sessionNotices,
+      WorkspaceFeature.sessionAppointments,
+      WorkspaceFeature.sessionRequests,
+    },
+  ),
+  const SetupAddition(
+    'teachers',
+    process: SetupProcess.money,
+    needs: 'statements',
+    features: {
+      WorkspaceFeature.sessionRoomReservations,
+      WorkspaceFeature.sessionRoomHire,
+      WorkspaceFeature.sessionFreelanceFees,
+    },
+  ),
+  const SetupAddition(
+    'member_invoices',
+    process: SetupProcess.money,
+    needs: 'invoices',
+    features: {
+      WorkspaceFeature.usageReport,
+      WorkspaceFeature.useCatalogue,
+      WorkspaceFeature.subscriptionInvoices,
+      WorkspaceFeature.usageInvoices,
+      WorkspaceFeature.usageRecords,
+      WorkspaceFeature.memberPaymentTerms,
+      WorkspaceFeature.settlementFold,
+      WorkspaceFeature.expenseRepartition,
+      WorkspaceFeature.expenseRepartitionWizard,
+    },
+  ),
+  const SetupAddition(
+    'quotes',
+    process: SetupProcess.money,
+    needs: 'invoices',
+    features: {WorkspaceFeature.customerQuotes},
+  ),
+  const SetupAddition(
+    'orders',
+    process: SetupProcess.money,
+    needs: 'invoices',
+    features: {
+      WorkspaceFeature.salesOrders,
+      WorkspaceFeature.oneTimeCustomers,
+    },
+  ),
+  const SetupAddition(
+    'projects',
+    process: SetupProcess.money,
+    needs: 'invoices',
+    features: {
+      WorkspaceFeature.serviceFulfilment,
+      WorkspaceFeature.projectSchedule,
+    },
+  ),
+  const SetupAddition(
+    'till',
+    process: SetupProcess.money,
+    needs: 'invoices',
+    features: {
+      WorkspaceFeature.counterReceipts,
+      WorkspaceFeature.counterTillSessions,
+      WorkspaceFeature.counterOfflineCash,
+      WorkspaceFeature.counterTillLayout,
+      WorkspaceFeature.counterReceiptPrinter,
+      WorkspaceFeature.counterEmbeddedTerminal,
+      WorkspaceFeature.counterCashReasons,
+      WorkspaceFeature.counterStockOnKeys,
+      WorkspaceFeature.tillCategories,
+      WorkspaceFeature.counterTagSales,
+      WorkspaceFeature.counterTseDe,
+      WorkspaceFeature.counterIscaFr,
+    },
+  ),
+  const SetupAddition(
+    'premises',
+    process: SetupProcess.purchases,
+    needs: 'full',
+    features: {
+      WorkspaceFeature.premisesLease,
+      WorkspaceFeature.assetRegister,
+    },
+  ),
+  const SetupAddition(
+    'sites',
+    process: SetupProcess.operations,
+    needs: 'basic',
+    features: {WorkspaceFeature.multiSite},
+  ),
+  const SetupAddition(
+    'client_records',
+    process: SetupProcess.community,
+    needs: 'basic',
+    features: {WorkspaceFeature.clientRecords},
+  ),
+  const SetupAddition(
+    'staff',
+    process: SetupProcess.community,
+    needs: 'basic',
+    features: {
+      WorkspaceFeature.employees,
+      WorkspaceFeature.memberAbsences,
+    },
   ),
 ];
 
@@ -122,48 +238,3 @@ SetupAddition? setupAdditionOf(String id) {
   }
   return null;
 }
-
-/// #3704 -- the earlier meaning of a level (catalogue version 1, or a source without a version): the additions it
-/// carried. Only choices the source does not state are filled from it; an explicit feature choice wins.
-const Map<SetupProcess, Map<String, Set<String>>> _setupLegacyAdditions = {
-  SetupProcess.bookings: {
-    'measured': {'door_tablet'},
-  },
-  SetupProcess.money: {
-    'invoices': {
-      'payment_reminders',
-      'carnets',
-      'guest_passes',
-      'report_design',
-    },
-  },
-  SetupProcess.purchases: {
-    'full': {'stock'},
-  },
-};
-
-/// #3704 -- the additions [vector]'s levels carried in their earlier meaning: a process at or above a level of
-/// [_setupLegacyAdditions] carried its additions. A preset keeps them, so its effective features stay as they were.
-Set<String> setupLegacyAdditionsOf(SetupLevelVector vector) {
-  int rank(SetupProcess p, String? level) =>
-      setupLevels[p]!.indexWhere((l) => l.id == level);
-  return {
-    for (final MapEntry(key: process, value: byLevel)
-        in _setupLegacyAdditions.entries)
-      for (final MapEntry(key: level, value: additions) in byLevel.entries)
-        if (vector[process] != null &&
-            rank(process, vector[process]) >= rank(process, level))
-          ...additions,
-  };
-}
-
-/// #3704 -- the features [level] of [process] switched on in its earlier meaning: its own and those of the additions it
-/// carried. The server's catalogue keeps this meaning for the readers that do not know additions yet.
-Set<WorkspaceFeature> setupLegacyLevelFeatures(
-  SetupProcess process,
-  SetupLevel level,
-) => {
-  ...level.features,
-  for (final id in _setupLegacyAdditions[process]?[level.id] ?? const <String>{})
-    ...?setupAdditionOf(id)?.features,
-};

@@ -1,13 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3702 -- a business that books no places is not given place booking by an
-// unrelated answer: the recommendation knows whether the business books
-// places, only an explicit answer (door tablet, several rooms or sites) raises
-// its bookings level, and one answer recomputes only the processes whose rules
-// name that question.
+// unrelated answer: only the question whether people book a place raises its
+// bookings level, meeting rooms come on top of it, and one answer names only
+// the processes whose rules read it.
 import 'package:deskilo/features/workspace/domain/setup_level_rules.dart';
 import 'package:deskilo/features/workspace/domain/setup_levels.dart';
+import 'package:deskilo/features/workspace/domain/setup_opening.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/setup_answer_combinations.dart';
 
 SetupAnswers _only(String question) =>
     const SetupAnswers().withAnswer(question, yes: true);
@@ -15,59 +18,37 @@ SetupAnswers _only(String question) =>
 void main() {
   test('a studio without places answering "public page: yes" keeps bookings '
       'none and gets the public page', () {
-    final r = recommendSetupLevels(_only('public_page'), booksPlaces: false);
+    final r = recommendSetupLevels(_only('public_page'));
     expect(r[SetupProcess.bookings]!.level, 'none');
     expect(r[SetupProcess.bookings]!.reason, 'books_no_places');
     expect(r[SetupProcess.presentation]!.level, 'public');
-    // The same answer for a business that books places is unchanged.
-    expect(
-      recommendSetupLevels(_only('public_page'))[SetupProcess.bookings]!.level,
-      'simple',
-    );
+    // The same answer for a business that books places keeps its places.
+    final books = recommendSetupLevels(const SetupAnswers({'books_places', 'public_page'}));
+    expect(books[SetupProcess.bookings]!.level, 'simple');
+    expect(books[SetupProcess.bookings]!.reason, 'shared_places');
   });
 
-  test('explicit booking answers still raise the level without places', () {
-    for (final (q, level) in [
-      ('door_tablet', 'simple'), // #3704: the tablet is an addition that needs simple
-      ('several_rooms_or_sites', 'resources'),
-    ]) {
-      expect(
-        recommendSetupLevels(_only(q), booksPlaces: false)[SetupProcess.bookings]!
-            .level,
-        level,
-        reason: q,
-      );
-    }
+  test('meeting rooms come only where places are booked; a tablet gives no level', () {
+    String bookings(Set<String> yes) => recommendSetupLevels(SetupAnswers(yes))[SetupProcess.bookings]!.level;
+    expect(bookings({'several_rooms_or_sites'}), 'none');
+    expect(bookings({'books_places', 'several_rooms_or_sites'}), 'resources');
+    expect(bookings({'gives_sessions', 'door_tablet'}), 'none');
   });
 
-  test('one answer recomputes only the processes whose rules name it', () {
-    expect(setupProcessesNaming(['public_page']), {SetupProcess.presentation});
-    expect(
-      setupProcessesNaming(['tracks_purchases']),
-      containsAll([SetupProcess.money, SetupProcess.purchases]),
-    );
-    expect(
-      setupProcessesNaming(['public_page']),
-      isNot(contains(SetupProcess.bookings)),
-    );
+  test('an answer names only the processes whose rules read it, with the level its yes calls for', () {
+    expect(setupLevelsNaming('public_page'), {SetupProcess.presentation: 'public'});
+    expect(setupLevelsNaming('tracks_purchases'), {SetupProcess.money: 'invoices', SetupProcess.purchases: 'full'});
+    expect(setupLevelsNaming('keeps_stock'), {SetupProcess.money: 'invoices', SetupProcess.purchases: 'expenses'});
+    expect(setupLevelsNaming('door_tablet'), isEmpty);
   });
 
-  test('every combination of answers, with and without places, gives a '
-      'vector without gaps', () {
-    for (final booksPlaces in [true, false]) {
-      for (var bits = 0; bits < 1 << setupQuestions.length; bits++) {
-        final answers = SetupAnswers.fromJson({
-          for (final (i, q) in setupQuestions.indexed) q: bits & (1 << i) != 0,
-        });
-        final r = recommendSetupLevels(answers, booksPlaces: booksPlaces);
-        final vector = {for (final e in r.entries) e.key: e.value.level};
-        expect(setupVectorGaps(vector), isEmpty, reason: '$bits $booksPlaces');
-        if (!booksPlaces &&
-            !answers['door_tablet'] &&
-            !answers['several_rooms_or_sites']) {
-          expect(vector[SetupProcess.bookings], 'none', reason: '$bits');
-        }
-      }
+  test('every combination of answers gives a vector without gaps, and places only to who books them', () {
+    for (final answers in everySetupAnswers()) {
+      final vector = {
+        for (final MapEntry(key: p, value: r) in recommendSetupLevels(answers).entries) p: r.level,
+      };
+      expect(setupVectorGaps(vector), isEmpty, reason: '$answers');
+      expect(vector[SetupProcess.bookings] == 'none', !answers['books_places'], reason: '$answers');
     }
   });
 
@@ -97,9 +78,9 @@ void main() {
 
   test('a business that books places with one first-level feature off is not '
       'told it books none (#3702)', () {
-    // placeBooking on, placeFeedback off: the `simple` level is not reached,
-    // but the business books places: the fallback is `simple`.
-    final r = recommendSetupLevels(const SetupAnswers());
+    // the `simple` level is not reached, but the business books places: that is what the questions open with
+    final opening = setupOpeningOf(saved: null, stored: {WorkspaceFeature.placeBooking}, kinds: null);
+    final r = recommendSetupLevels(opening.answers);
     expect(r[SetupProcess.bookings]!.level, 'simple');
     expect(r[SetupProcess.bookings]!.reason, 'shared_places');
   });

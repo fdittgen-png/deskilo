@@ -8,8 +8,11 @@
 //   * A save that names no sources keeps the stored ones; the Demo shows an earlier journey and an assumed answer.
 //   * The questionnaire says where an answer came from until the owner confirms it.
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
+import 'package:deskilo/features/workspace/domain/known_business_kind.dart';
 import 'package:deskilo/features/workspace/domain/setup_journey.dart';
 import 'package:deskilo/features/workspace/domain/setup_levels.dart';
+import 'package:deskilo/features/workspace/domain/setup_opening.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/setup_question_group.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -76,8 +79,8 @@ void main() {
   });
 
   test('opening without a saved journey, what the business already does is assumed; with one, its sources hold', () {
-    const prefilled = SetupAnswers(issueInvoices: true);
-    final assumed = setupAnswerSourcesOf(null, prefilled);
+    const stored = {WorkspaceFeature.invoicing};
+    final assumed = setupOpeningOf(saved: null, stored: stored, kinds: null).sources;
     expect(assumed['issue_invoices'], SetupAnswerSource.inferred);
     expect(
       assumed.containsKey('association'),
@@ -85,19 +88,49 @@ void main() {
       reason: 'a question with no evidence is asked, not assumed',
     );
     final saved = SetupJourney.fromJson({
-      'answers': {'issue_invoices': true},
+      'answers': {'issue_invoices': true, 'association': true},
       'levels': <String, Object?>{},
       'answer_sources': {'issue_invoices': 'owner'},
       'version': 1,
     });
-    expect(
-      setupAnswerSourcesOf(saved, prefilled)['issue_invoices'],
-      SetupAnswerSource.owner,
-    );
-    expect(
-      setupAnswerSourcesOf(saved, prefilled)['pay_online'],
-      SetupAnswerSource.earlier,
-    );
+    final kept = setupOpeningOf(saved: saved, stored: stored, kinds: null);
+    expect(kept.sources['issue_invoices'], SetupAnswerSource.owner);
+    expect(kept.sources['association'], SetupAnswerSource.earlier);
+    expect(kept.answers['association'], isTrue, reason: 'no feature says it: the saved answer holds');
+  });
+
+  test('a feature switched off since the answer opens with no, and says it is read from the business', () {
+    final saved = SetupJourney.fromJson({
+      'answers': {'pay_online': true},
+      'levels': <String, Object?>{},
+      'answer_sources': {'pay_online': 'owner'},
+      'version': 1,
+    });
+    final off = setupOpeningOf(saved: saved, stored: const {}, kinds: null);
+    expect(off.answers['pay_online'], isFalse);
+    expect(off.sources['pay_online'], SetupAnswerSource.inferred);
+    final on = setupOpeningOf(saved: saved, stored: {WorkspaceFeature.onlinePayments}, kinds: null);
+    expect(on.answers['pay_online'], isTrue);
+    expect(on.sources['pay_online'], SetupAnswerSource.owner);
+  });
+
+  test('a studio that never answered opens its VAT question with the usual yes and says so; a record comes first', () {
+    const studio = {KnownBusinessKind.studio};
+    final usual = setupOpeningOf(saved: null, stored: const {}, kinds: studio);
+    expect(usual.answers['vat_registered'], isTrue);
+    expect(usual.sources['vat_registered'], SetupAnswerSource.kind);
+    final record = setupOpeningOf(saved: null, stored: const {}, kinds: studio, vatRegistered: false);
+    expect(record.answers['vat_registered'], isFalse);
+    expect(record.sources['vat_registered'], SetupAnswerSource.record);
+    final practice = setupOpeningOf(saved: null, stored: const {}, kinds: {KnownBusinessKind.practice});
+    expect(practice.answers['vat_registered'], isFalse, reason: 'not usual for a practice');
+    expect(practice.sources, isNot(contains('vat_registered')));
+    final answered = SetupJourney.fromJson({
+      'answers': {'vat_registered': false},
+      'levels': <String, Object?>{},
+      'version': 1,
+    });
+    expect(setupOpeningOf(saved: answered, stored: const {}, kinds: studio).answers['vat_registered'], isFalse);
   });
 
   test('a save marks the levels the owner chose as theirs, the others as recommended', () {
@@ -153,7 +186,7 @@ void main() {
               id: SetupQuestionArea.money,
               title: 'Money',
               questions: const ['issue_invoices', 'pay_online'],
-              answers: const SetupAnswers(issueInvoices: true, payOnline: true),
+              answers: const SetupAnswers({'issue_invoices', 'pay_online'}),
               unknown: const {},
               busy: false,
               open: true,
@@ -196,7 +229,7 @@ void main() {
       expect(p.answerSource('issue_invoices'), SetupAnswerSource.owner);
       expect(p.answerSource('keep_books'), SetupAnswerSource.undecided);
       expect(
-        profile.answers.keepBooks,
+        profile.answers['keep_books'],
         isFalse,
         reason: 'undecided is no answer',
       );
@@ -245,28 +278,11 @@ void main() {
         'answer_sources': {'vat_registered': 'owner'},
         'version': 1,
       });
-      final answers = setupOpeningAnswers(
-        saved,
-        const {},
-        vatRegistered: false,
-      );
-      expect(
-        answers.vatRegistered,
-        isFalse,
-        reason: 'the record is the current fact',
-      );
-      expect(
-        setupAnswerSourcesOf(
-          saved,
-          answers,
-          vatRegistered: false,
-        )['vat_registered'],
-        SetupAnswerSource.record,
-      );
-      expect(
-        setupAnswerSourcesOf(saved, answers)['vat_registered'],
-        SetupAnswerSource.owner,
-      );
+      final record = setupOpeningOf(saved: saved, stored: const {}, kinds: null, vatRegistered: false);
+      expect(record.answers['vat_registered'], isFalse, reason: 'the record is the current fact');
+      expect(record.sources['vat_registered'], SetupAnswerSource.record);
+      final said = setupOpeningOf(saved: saved, stored: const {}, kinds: null);
+      expect(said.sources['vat_registered'], SetupAnswerSource.owner);
     });
   });
 }

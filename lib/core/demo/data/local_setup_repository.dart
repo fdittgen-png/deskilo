@@ -152,12 +152,12 @@ class FakeLocalSetupRepository implements LocalSetupRepository {
       provenance: provenance,
     );
     _journeys[earlier] = (
-      journey(const SetupAnswers(issueInvoices: true, membersOweMoney: true), const SetupProvenance()),
+      journey(const SetupAnswers({'issue_invoices', 'members_owe_money'}), const SetupProvenance()),
       'demo-journey-earlier',
     );
     _journeys[head] = (
       journey(
-        const SetupAnswers(issueInvoices: true, payOnline: true),
+        const SetupAnswers({'issue_invoices', 'pay_online'}),
         const SetupProvenance(
           answerSources: {'issue_invoices': SetupAnswerSource.owner, 'pay_online': SetupAnswerSource.inferred},
           catalogueVersion: setupCatalogueVersion,
