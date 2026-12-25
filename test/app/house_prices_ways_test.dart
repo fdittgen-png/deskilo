@@ -40,17 +40,19 @@ class _Catalogue implements CommercialTermsRepository {
 }
 
 /// Pumps the page of a house for a person who holds [rights] in a business with [features]: with what [catalogue] has
-/// to name (without one: nothing), [registered] for VAT or not.
+/// to name (without one: nothing), [registered] for VAT or not, and whether somebody was [asked] about it.
 Future<void> _pump(
   WidgetTester tester,
   Set<WorkspacePermission> rights, {
   Set<WorkspaceFeature>? features,
   _Catalogue? catalogue,
   bool registered = true,
+  bool asked = true,
 }) async {
   final house = Workspace(
     id: 'house', name: 'House', countryCode: 'FR', currencyCode: 'EUR',
     timezone: 'Europe/Paris', inviteCode: '', defaultLocale: 'en', vatRegime: registered ? 'vat_registered' : 'not_subject',
+    vatRegimeConfirmedAt: asked ? DateTime.utc(2026) : null,
   );
   await tester.pumpWidget(ProviderScope(
     // A new person gets a new scope, not the values of the one before.
@@ -134,6 +136,13 @@ void main() {
       ..package = catalogue.package.copyWith(active: false);
     await _pump(tester, const {}, catalogue: catalogue);
     expect([shown('coffee'), shown('ten')], ['r-red', 'r-std']);
+  });
+
+  testWidgets('a house nobody asked about VAT yet is offered the rates its card asked for', (tester) async {
+    await _pump(tester, const {}, catalogue: _Catalogue(), registered: false, asked: false);
+    for (final id in ['coffee', 'ten']) {
+      expect(find.byWidgetPredicate((w) => w is MasterDataField && w.fieldKey == 'rate-$id'), findsOneWidget, reason: id);
+    }
   });
 
   testWidgets('with no line to offer the heading goes too', (tester) async {

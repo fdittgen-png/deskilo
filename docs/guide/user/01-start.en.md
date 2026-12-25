@@ -243,14 +243,14 @@ Choose the **Country**; the **Currency** and **Time zone** follow it, and you ca
 
 Choose the kind that describes you best. A shop also says what type of shop it is. If you do more than one thing, open **We also do …** and tick the others: each one brings its own questions.
 
-<!-- image: user-start-kind -->
+<p><img src="images/user-start-kind.en.jpg" width="280"></p>
 
 <!-- anchor: user.start.create.work -->
 #### How do you work?
 
 The questions are filled in with what is usual for your kind. Change what is different. The table names what each kind is asked; **You charge VAT** is asked of every kind, in a country that has VAT.
 
-<!-- image: user-start-work -->
+<p><img src="images/user-start-work.en.jpg" width="280"></p>
 
 | Kind | What it is asked, beside VAT |
 |---|---|
@@ -272,14 +272,14 @@ If you answer yes to **You charge VAT**, your country's usual rate becomes yours
 
 You see this screen only where places are booked: in a coworking space, and in a business that says **People book a place with you**. Each plan is a picture. **Empty plan** comes first and is the one chosen; tap another plan to start from it. **See what is in it** lists what a plan brings.
 
-<!-- image: user-start-plan -->
+<p><img src="images/user-start-plan.en.jpg" width="280"></p>
 
 <!-- anchor: user.start.create.confirm -->
 #### Confirm
 
 Read the name, the place, the kind, your answer about VAT, the plan, and what **Comes on** and what **Stays off**. **Change** beside the name, the place or the kind takes you back to that screen, and **Next** returns you here. Nothing is made until you tap **Create workspace**.
 
-<!-- image: user-start-confirm -->
+<p><img src="images/user-start-confirm.en.jpg" width="280"></p>
 
 <!-- anchor: user.start.find -->
 ### Find a workspace

@@ -257,7 +257,7 @@ Sie haben eine Workspace-ID, einen QR-Code oder eine Einladungsnachricht erhalte
 
 Sie führen ein kleines Unternehmen oder leiten eine Gemeinschaft und möchten einen eigenen Arbeitsbereich. Sie werden sofort dessen Inhaber. Die App fragt auf jedem Bildschirm eine Sache: den Namen, den Ort, was Sie machen, wie Sie arbeiten, Ihren Raumplan, falls bei Ihnen Plätze gebucht werden, und zeigt alles noch einmal, bevor etwas entsteht.
 
-![](assets/help/images/user-start-create.de.b8fa17aa9.jpg)
+![](assets/help/images/user-start-create.de.b03cfc0ae.jpg)
 
 **Schritte**
 
@@ -282,19 +282,19 @@ Geben Sie bei **Name des Arbeitsbereichs** einen Namen ein. **Vorgeschlagene Ein
 
 Wählen Sie das **Land**; **Währung** und **Zeitzone** folgen daraus, und Sie können sie ändern. Wählen Sie unter **Was erstellt wird** zwischen **Ein Test-Arbeitsbereich**, **Ein echter Arbeitsbereich** und **Ein verknüpftes Test- und Echt-Paar**.
 
-![](assets/help/images/user-start-create--where.de.b8fa17aa9.jpg)
+![](assets/help/images/user-start-create--where.de.b03cfc0ae.jpg)
 
 #### Was machen Sie?
 
 Wählen Sie die Art, die Sie am besten beschreibt. Ein Laden gibt auch an, was für ein Laden er ist. Machen Sie mehr als eines, öffnen Sie **Wir machen auch …** und haken Sie die anderen an: Jede Art bringt ihre eigenen Fragen mit.
 
-<!-- image: user-start-kind -->
+![](assets/help/images/user-start-kind.de.b03cfc0ae.jpg)
 
 #### Wie arbeiten Sie?
 
 Die Fragen sind so ausgefüllt, wie es für Ihre Art üblich ist. Ändern Sie, was bei Ihnen anders ist. Die Tabelle nennt, was jede Art gefragt wird; **Sie berechnen Umsatzsteuer** wird jede Art gefragt, in einem Land mit Umsatzsteuer.
 
-<!-- image: user-start-work -->
+![](assets/help/images/user-start-work.de.b03cfc0ae.jpg)
 
 | Art | Was sie neben der Umsatzsteuer gefragt wird |
 |---|---|
@@ -315,13 +315,13 @@ Antworten Sie bei **Sie berechnen Umsatzsteuer** mit Ja, wird der übliche Satz 
 
 Diesen Bildschirm sehen Sie nur, wo Plätze gebucht werden: in einem Coworking-Space und in einem Unternehmen, das **Bei Ihnen werden Plätze gebucht** bejaht. Jeder Plan steht als Bild da. **Leerer Plan** kommt zuerst und ist gewählt; tippen Sie auf einen anderen Plan, um mit ihm zu beginnen. **Inhalt ansehen** zeigt, was ein Plan mitbringt.
 
-<!-- image: user-start-plan -->
+![](assets/help/images/user-start-plan.de.b03cfc0ae.jpg)
 
 #### Bestätigen
 
 Lesen Sie den Namen, den Ort, die Art, Ihre Antwort zur Umsatzsteuer, den Plan und die Listen **Kommt dazu** und **Bleibt aus**. **Ändern** neben dem Namen, dem Ort oder der Art führt zu diesem Bildschirm zurück, und **Weiter** bringt Sie wieder hierher. Nichts entsteht, bevor Sie auf **Arbeitsbereich erstellen** tippen.
 
-<!-- image: user-start-confirm -->
+![](assets/help/images/user-start-confirm.de.b03cfc0ae.jpg)
 
 ### Einen Workspace finden
 
@@ -5767,15 +5767,16 @@ Ein Honorar ist, was eine freie Lehrkraft für einen Termin oder eine Stunde ver
 
 **Schritte**
 
-1. Öffnen Sie die Lehrkraft unter **Fachkräfte**. Tippen Sie bei einer Zusammenarbeit, die einen Lieferanten nennt, auf **Honorar festlegen** und wählen Sie **Je Termin** oder **Je Stunde**, den Betrag und den ersten Tag, für jede Leistung oder für eine. Es zählt das Honorar, das am Tag der Stunde gilt.
+1. Öffnen Sie die Lehrkraft unter **Fachkräfte**. Tippen Sie bei einer Zusammenarbeit, die einen Lieferanten nennt, auf **Honorar festlegen** und wählen Sie **Je Termin** oder **Je Stunde**, den Betrag und den ersten Tag, für jede Leistung oder für eine. Es zählt das Honorar, das am Tag der Stunde gilt. Mit **Anteil am Wert** geben Sie statt des Betrags einen Prozentsatz ein: Bei 60 % ergibt eine Stunde im Wert von 149,00, inkl. MwSt., ein Honorar von 89,40. Die Lehrkraft sieht auf ihrer Abrechnung, was jede dieser Stunden wert war.
 2. Öffnen Sie **Honorarabrechnungen** im Menü, wählen Sie Monat und Lieferant und tippen Sie auf **Abrechnung erstellen**. Jede Stunde ist eine Zeile mit Tag, Leistung, Minuten, Anwesenheit, Satz und Honorar; eine ausgefallene Stunde steht mit 0 da. **Aktualisieren** liest die Stunden und die Honorare neu.
-3. Sehen Sie unter **Zu klärende Stunden** nach: Dort steht eine Stunde ohne Zusammenarbeit, ohne Honorar oder mit offener Anwesenheit, mit der Schaltfläche, die zum Fehlenden führt. Klären Sie sie, oder lassen Sie sie für die nächste Abrechnung.
+3. Sehen Sie unter **Zu klärende Stunden** nach: Dort steht eine Stunde ohne Zusammenarbeit, ohne Honorar oder mit offener Anwesenheit, mit der Schaltfläche, die zum Fehlenden führt. Bei einem Anteil wartet dort auch eine Stunde, die noch jemand zu bezahlen hat oder die noch nicht berechnet ist. Klären Sie sie, oder lassen Sie sie für die nächste Abrechnung.
 4. Tippen Sie auf **Anpassung hinzufügen** für einen Betrag neben den Stunden, etwa Fahrtkosten. Mit einem Minuszeichen wird er abgezogen.
 5. Wenn der Monat vorbei ist, tippen Sie auf **Abrechnung bestätigen**. Die Frage sagt, was geschuldet wird. Danach ändern sich die Zeilen nicht mehr, und jede Lehrkraft liest ihre eigenen.
 6. Wenn die Rechnung des Lieferanten kommt, erfassen Sie sie unter **Einkäufe** und tippen Sie in der Abrechnung auf **Rechnung des Lieferanten verknüpfen**. Das geht vor und nach dem Bestätigen.
 
 **Gut zu wissen**
 
+- Wird nach der Bestätigung eine Zahlung erstattet oder eine Rechnung korrigiert, bleibt die bestätigte Abrechnung, wie sie ist. Die nächste offene nennt die Stunde unter **Stunden mit geändertem Wert**, mit Wert und Honorar damals und jetzt. **Differenz übernehmen** öffnet die ausgefüllte Korrektur; nichts wird korrigiert, bevor Sie sie speichern.
 - Was das Bestätigen bewirkt, legt die Einstellung **Honorare: beim Bestätigen einer Abrechnung** fest: Es entsteht sofort ein Beleg, oder es entsteht keiner und die Rechnung des Lieferanten wird erwartet. Ein hier erstellter Beleg ist Ihre eigene Aufzeichnung und keine Rechnung der Lehrkraft; er weist keine Steuer aus und wird erst geschuldet, wenn eine zweite Person ihn genehmigt hat.
 - Eine Rechnung, die vor der Genehmigung verknüpft wird, tritt an die Stelle des Belegs. Eine, die danach verknüpft wird, wird dazu abgelegt und muss denselben Betrag haben und keine Steuer ausweisen. In beiden Fällen werden die Honorare einmal geschuldet.
 - **Die Beträge weichen ab**: Lautet die Rechnung auf einen anderen Betrag, sehen Sie beide und die Differenz. Nehmen Sie sie an, wird die Rechnung geschuldet; gehen Sie zurück, ändert sich nichts. Wird eine verknüpfte Rechnung später geändert, zeigt die Abrechnung die Differenz: Korrigieren Sie den Beleg, solange er nicht genehmigt ist, oder übernehmen Sie die Differenz als Anpassung in die nächste Abrechnung.
@@ -9754,7 +9755,7 @@ Jeden dieser Punkte können Sie mit **Später** zurückstellen und wieder hervor
 
 Sie möchten Dinge ohne Folgen ausprobieren und danach den echten Space betreiben. Ein Space kann ein Test sein, ein echter oder ein verknüpftes Paar mit demselben Namen.
 
-![](assets/help/images/setup-before-environment.de.b8fa17aa9.jpg)
+![](assets/help/images/setup-before-environment.de.b03cfc0ae.jpg)
 
 | Option | Wählen Sie sie, wenn … | Was passiert |
 |---|---|---|
@@ -9776,7 +9777,7 @@ Sie möchten Dinge ohne Folgen ausprobieren und danach den echten Space betreibe
 
 Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Wo Plätze gebucht werden, zeigt der Bildschirm **Ihr Raumplan** jeden Plan als Bild. **Leerer Plan** kommt zuerst und ist gewählt: Behalten Sie ihn, um Ihre Räume selbst zu zeichnen, oder tippen Sie auf einen fertigen Plan wie *Ein kleiner Coworking-Raum*. Ein Unternehmen ohne Plätze wird nicht nach einem Plan gefragt.
 
-![](assets/help/images/setup-before-template.de.b8fa17aa9.jpg)
+![](assets/help/images/setup-before-template.de.b03cfc0ae.jpg)
 
 *Die zwei eingebauten Vorlagen*
 

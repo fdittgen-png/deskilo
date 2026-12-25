@@ -243,7 +243,7 @@ Each of these can be set aside with **Later** and brought back; the list says wh
 
 You want to try things without consequences, then run the real space. A space can be a test, a real one, or a linked pair with the same name.
 
-<p><img src="images/setup-before-environment.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-before-environment.en.b03cfc0ae.jpg" width="280"></p>
 
 | Option | Choose it when | What happens |
 |---|---|---|
@@ -266,7 +266,7 @@ You want to try things without consequences, then run the real space. A space ca
 
 You want a head start without being locked into someone else's choices. Where places are booked, the screen **Your plan** shows every plan as a picture. **Empty plan** comes first and is the one chosen: keep it to draw your own rooms, or tap a ready-made plan such as *A tiny space*. A business without places is not asked for a plan.
 
-<p><img src="images/setup-before-template.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-before-template.en.b03cfc0ae.jpg" width="280"></p>
 
 *The two built-in templates*
 

@@ -32678,6 +32678,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meMeetingChange => 'Besprechung ändern';
 
   @override
+  String get meMeetingChangedMeanwhile =>
+      'Dieses Treffen wurde auf einem anderen Gerät geändert, seit Sie es geöffnet haben. Laden Sie es neu und ändern Sie es dann noch einmal.';
+
+  @override
   String get meMeetingDay => 'Tag';
 
   @override
@@ -32771,6 +32775,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meMeetingPlace => 'Wo';
+
+  @override
+  String get meMeetingReadAgain => 'Neu laden';
 
   @override
   String get meMeetingSaveFailed =>
@@ -50611,6 +50618,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionFeeBasisSession => 'Je Termin';
 
   @override
+  String get sessionFeeBasisShare => 'Anteil am Wert';
+
+  @override
   String get sessionFeeBillAgain => 'Beleg neu erstellen';
 
   @override
@@ -50782,6 +50792,26 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get sessionFeeGapCurrency => 'Zahlungen in einer anderen Währung';
+
+  @override
+  String get sessionFeeGapMembership => 'Besuche mit Mitgliedschaft';
+
+  @override
+  String get sessionFeeGapNotInvoiced => 'noch nicht berechnete Plätze';
+
+  @override
+  String get sessionFeeGapOther =>
+      'etwas, das diese Version der App nicht benennen kann';
+
+  @override
+  String get sessionFeeGapToPay => 'noch zu bezahlende Plätze';
+
+  @override
+  String get sessionFeeGapUnreadable =>
+      'ein Verkauf, der sich nicht auf seine Stunden verteilen lässt';
+
+  @override
   String get sessionFeeLabel => 'Wofür';
 
   @override
@@ -50917,6 +50947,37 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionFeeSettleTitle => 'Zu klärende Stunden';
 
   @override
+  String sessionFeeSettleWorth(String what) {
+    return 'Der Wert steht noch nicht fest: $what.';
+  }
+
+  @override
+  String sessionFeeShare(String share) {
+    return '$share vom Wert der Stunde';
+  }
+
+  @override
+  String get sessionFeeShareField => 'Anteil';
+
+  @override
+  String sessionFeeShareHelper(String worth, String share, String fee) {
+    return 'Vom Wert der Stunde, inkl. MwSt. Eine Stunde im Wert von $worth ergibt bei $share ein Honorar von $fee.';
+  }
+
+  @override
+  String get sessionFeeShareMissing =>
+      'Geben Sie einen Prozentsatz von 0 bis 100 ein, mit höchstens zwei Nachkommastellen.';
+
+  @override
+  String sessionFeeShareOfWorth(String share, String worth) {
+    return '$share von $worth, inkl. MwSt.';
+  }
+
+  @override
+  String get sessionFeeShareRead =>
+      'Die Lehrkraft sieht auf ihrer Abrechnung, was jede dieser Stunden wert war.';
+
+  @override
   String get sessionFeeStandingApproved => 'Bestätigt, Beleg genehmigt';
 
   @override
@@ -50973,6 +51034,40 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionFeeUpdate => 'Aktualisieren';
+
+  @override
+  String get sessionFeeWorthHint =>
+      'Ihre Abrechnung ist bestätigt und bleibt, wie sie ist. Nichts wird korrigiert, bevor Sie eine Differenz übernehmen.';
+
+  @override
+  String sessionFeeWorthLabel(String then, String now) {
+    return 'Die Stunde war $now statt $then wert';
+  }
+
+  @override
+  String get sessionFeeWorthSettled =>
+      'Diese Stunde braucht keine Korrektur mehr.';
+
+  @override
+  String get sessionFeeWorthTake => 'Differenz übernehmen';
+
+  @override
+  String sessionFeeWorthThenNow(
+    String then,
+    String now,
+    String paid,
+    String fee,
+  ) {
+    return 'Wert damals $then, jetzt $now. Honorar damals $paid, jetzt $fee.';
+  }
+
+  @override
+  String get sessionFeeWorthTitle => 'Stunden mit geändertem Wert';
+
+  @override
+  String sessionFeeWorthWithout(String what) {
+    return 'Nicht enthalten: $what';
+  }
 
   @override
   String get sessionFeesEmpty =>

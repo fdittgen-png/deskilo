@@ -73,6 +73,10 @@ class _EdgeFadeScrollState extends State<EdgeFadeScroll> {
   bool _more = false;
   bool _before = false;
 
+  /// The strip moves in and out of the fade as one piece: built anew it would
+  /// start again at its first chip, whatever had been brought into sight.
+  final _strip = GlobalKey(debugLabel: 'edge-fade-strip');
+
   @override
   void initState() {
     super.initState();
@@ -162,6 +166,7 @@ class _EdgeFadeScrollState extends State<EdgeFadeScroll> {
 
   Widget _faded(BuildContext context) {
     final scroll = NotificationListener<ScrollMetricsNotification>(
+      key: _strip,
       // Fires when the CONTENT changes size — a filter that removes
       // chips can end the overflow without anybody scrolling.
       onNotification: (_) {

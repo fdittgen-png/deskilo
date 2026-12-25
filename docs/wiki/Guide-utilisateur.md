@@ -270,7 +270,7 @@ On vous a donné un identifiant d'espace, un QR code ou un message d'invitation,
 
 Vous dirigez une petite entreprise ou animez une communauté et voulez un espace bien à vous. Vous en devenez aussitôt le propriétaire. L'application demande une chose par écran : le nom, le lieu, ce que vous faites, comment vous travaillez, votre plan si l'on réserve des places chez vous, puis montre tout une dernière fois avant de créer quoi que ce soit.
 
-<p><img src="images/user-start-create.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-create.fr.b03cfc0ae.jpg" width="280"></p>
 
 **Étapes**
 
@@ -297,21 +297,21 @@ Saisissez le **Nom de l'espace**. **Utiliser les réglages proposés** garde le 
 
 Choisissez le **Pays** ; la **Devise** et le **Fuseau horaire** s'y adaptent, et vous pouvez les modifier. Sous **Que créer**, choisissez **Un espace de test**, **Un espace réel** ou **Une paire liée test et réel**.
 
-<p><img src="images/user-start-create--where.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-create--where.fr.b03cfc0ae.jpg" width="280"></p>
 
 <!-- anchor: user.start.create.kind -->
 #### Que faites-vous ?
 
 Choisissez l'activité qui vous décrit le mieux. Un commerce indique aussi son type. Si vous faites plusieurs choses, ouvrez **Nous faisons aussi …** et cochez les autres : chacune apporte ses propres questions.
 
-<!-- image: user-start-kind -->
+<p><img src="images/user-start-kind.fr.b03cfc0ae.jpg" width="280"></p>
 
 <!-- anchor: user.start.create.work -->
 #### Comment travaillez-vous ?
 
 Les questions sont remplies avec ce qui est habituel pour votre activité. Changez ce qui est différent chez vous. Le tableau dit ce que l'on demande à chaque activité ; **Vous facturez la TVA** est demandé à toutes, dans un pays qui a la TVA.
 
-<!-- image: user-start-work -->
+<p><img src="images/user-start-work.fr.b03cfc0ae.jpg" width="280"></p>
 
 | Activité | Ce qui lui est demandé, en plus de la TVA |
 |---|---|
@@ -333,14 +333,14 @@ Si vous répondez oui à **Vous facturez la TVA**, le taux habituel de votre pay
 
 Vous ne voyez cet écran que là où l'on réserve des places : dans un espace de coworking, et dans une entreprise qui répond oui à **On réserve une place chez vous**. Chaque plan est une image. **Plan vide** vient en premier et c'est lui qui est choisi ; touchez un autre plan pour partir de celui-ci. **Voir le contenu** montre ce qu'un plan apporte.
 
-<!-- image: user-start-plan -->
+<p><img src="images/user-start-plan.fr.b03cfc0ae.jpg" width="280"></p>
 
 <!-- anchor: user.start.create.confirm -->
 #### Confirmer
 
 Lisez le nom, le lieu, l'activité, votre réponse sur la TVA, le plan, et les listes **S’active** et **Reste désactivé**. **Modifier**, à côté du nom, du lieu ou de l'activité, vous ramène à cet écran, et **Suivant** vous fait revenir ici. Rien n'est créé avant que vous touchiez **Créer l'espace**.
 
-<!-- image: user-start-confirm -->
+<p><img src="images/user-start-confirm.fr.b03cfc0ae.jpg" width="280"></p>
 
 <!-- anchor: user.start.find -->
 ### Trouver un espace
@@ -6052,15 +6052,16 @@ Les honoraires sont ce qu'un intervenant indépendant gagne pour une séance ou 
 
 **Étapes**
 
-1. Ouvrez la personne depuis **Intervenants**. Sous un engagement qui nomme un fournisseur, touchez **Fixer des honoraires**, puis choisissez **Par séance** ou **Par heure**, le montant et le premier jour, pour toutes les prestations ou pour une seule. Ce sont les honoraires en vigueur le jour de la séance qui comptent.
+1. Ouvrez la personne depuis **Intervenants**. Sous un engagement qui nomme un fournisseur, touchez **Fixer des honoraires**, puis choisissez **Par séance** ou **Par heure**, le montant et le premier jour, pour toutes les prestations ou pour une seule. Ce sont les honoraires en vigueur le jour de la séance qui comptent. Avec **Part de la valeur**, vous saisissez un pourcentage au lieu du montant : à 60 %, une séance d’une valeur de 149,00, TVA comprise, donne 89,40 d’honoraires. L’intervenant voit sur son relevé la valeur de chacune de ces séances.
 2. Ouvrez **Relevés d’honoraires** dans le menu, choisissez le mois et le fournisseur, puis touchez **Établir le relevé**. Chaque séance est une ligne avec son jour, sa prestation, ses minutes, les présences, le tarif et les honoraires ; une séance annulée y figure à 0. **Mettre à jour** relit les séances et les honoraires.
-3. Regardez **Séances à régler** : une séance sans engagement, sans honoraires ou dont les présences restent ouvertes y figure, avec le bouton qui mène à ce qui manque. Réglez-la, ou laissez-la pour le prochain relevé.
+3. Regardez **Séances à régler** : une séance sans engagement, sans honoraires ou dont les présences restent ouvertes y figure, avec le bouton qui mène à ce qui manque. Avec une part, une séance que quelqu’un doit encore payer, ou qui n’est pas encore facturée, y attend aussi. Réglez-la, ou laissez-la pour le prochain relevé.
 4. Touchez **Ajouter un ajustement** pour un montant à côté des séances, comme un déplacement. Avec un signe moins, il est déduit.
 5. Une fois le mois terminé, touchez **Confirmer le relevé**. La question dit ce qui sera dû. Ensuite les lignes ne changent plus, et chaque intervenant lit les siennes.
 6. Quand la facture du fournisseur arrive, saisissez-la sous **Achats**, puis touchez **Lier la facture du fournisseur** sur le relevé. Vous pouvez la lier avant ou après la confirmation.
 
 **Bon à savoir**
 
+- Si un paiement est remboursé ou une facture corrigée après la confirmation, le relevé confirmé reste tel quel. Le prochain relevé ouvert indique la séance sous **Séances dont la valeur a changé**, avec la valeur et les honoraires d’alors et de maintenant. **Reprendre la différence** ouvre la correction déjà remplie ; rien n’est corrigé avant que vous l’enregistriez.
 - L'effet de la confirmation se règle dans **Honoraires : à la confirmation d’un relevé** : une facture est créée aussitôt, ou aucune ne l'est et celle du fournisseur est attendue. La pièce créée ici est votre propre document, pas la facture de l'intervenant ; elle ne mentionne aucune taxe et n'est due qu'une fois approuvée par une seconde personne.
 - Une facture liée avant l'approbation prend la place de cette pièce. Une facture liée après y est jointe ; elle doit être du même montant et ne mentionner aucune taxe. Dans les deux cas, les honoraires sont dus une seule fois.
 - **Les montants diffèrent** : si la facture porte un autre montant, vous voyez les deux et la différence. Si vous l'acceptez, c'est la facture qui est due ; si vous revenez en arrière, rien ne change. Si une facture liée est modifiée plus tard, le relevé montre la différence : corrigez la facture tant qu'elle n'est pas approuvée, ou reportez la différence sur le prochain relevé, comme ajustement.

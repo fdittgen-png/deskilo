@@ -243,14 +243,14 @@ Wählen Sie das **Land**; **Währung** und **Zeitzone** folgen daraus, und Sie k
 
 Wählen Sie die Art, die Sie am besten beschreibt. Ein Laden gibt auch an, was für ein Laden er ist. Machen Sie mehr als eines, öffnen Sie **Wir machen auch …** und haken Sie die anderen an: Jede Art bringt ihre eigenen Fragen mit.
 
-<!-- image: user-start-kind -->
+<p><img src="images/user-start-kind.de.jpg" width="280"></p>
 
 <!-- anchor: user.start.create.work -->
 #### Wie arbeiten Sie?
 
 Die Fragen sind so ausgefüllt, wie es für Ihre Art üblich ist. Ändern Sie, was bei Ihnen anders ist. Die Tabelle nennt, was jede Art gefragt wird; **Sie berechnen Umsatzsteuer** wird jede Art gefragt, in einem Land mit Umsatzsteuer.
 
-<!-- image: user-start-work -->
+<p><img src="images/user-start-work.de.jpg" width="280"></p>
 
 | Art | Was sie neben der Umsatzsteuer gefragt wird |
 |---|---|
@@ -272,14 +272,14 @@ Antworten Sie bei **Sie berechnen Umsatzsteuer** mit Ja, wird der übliche Satz 
 
 Diesen Bildschirm sehen Sie nur, wo Plätze gebucht werden: in einem Coworking-Space und in einem Unternehmen, das **Bei Ihnen werden Plätze gebucht** bejaht. Jeder Plan steht als Bild da. **Leerer Plan** kommt zuerst und ist gewählt; tippen Sie auf einen anderen Plan, um mit ihm zu beginnen. **Inhalt ansehen** zeigt, was ein Plan mitbringt.
 
-<!-- image: user-start-plan -->
+<p><img src="images/user-start-plan.de.jpg" width="280"></p>
 
 <!-- anchor: user.start.create.confirm -->
 #### Bestätigen
 
 Lesen Sie den Namen, den Ort, die Art, Ihre Antwort zur Umsatzsteuer, den Plan und die Listen **Kommt dazu** und **Bleibt aus**. **Ändern** neben dem Namen, dem Ort oder der Art führt zu diesem Bildschirm zurück, und **Weiter** bringt Sie wieder hierher. Nichts entsteht, bevor Sie auf **Arbeitsbereich erstellen** tippen.
 
-<!-- image: user-start-confirm -->
+<p><img src="images/user-start-confirm.de.jpg" width="280"></p>
 
 <!-- anchor: user.start.find -->
 ### Einen Workspace finden

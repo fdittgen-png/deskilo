@@ -194,19 +194,20 @@ export async function becomeStudio(person, t) {
 // The identity every French business here states. 44 is the check of this number: (12 + 3 × (n mod 97)) mod 97.
 const IDENTITY = { vatId: 'FR44732829320', street: '12 rue des Ateliers', postalCode: '67000', city: 'Strasbourg' };
 
-/** Opens the page with the legal identity of the business and fills it in. */
+/**
+ * Opens the page with the legal identity of the business and fills it in. That it charges VAT was said when it was created;
+ * the answer is tapped all the same, so that this works for a business that said no.
+ */
 export async function typeIdentity(app, t) {
   await open(app, [t('uxNavFinance'), t('navLevelSetup')], t('legalIdentityTitle'));
+  await app.tap(t('vatAnswerCharges'));
   await fillIdentity(app, t);
 }
 
-/**
- * Fills in the VAT number and the address, on the page or the sheet that asks. That the business charges VAT was said when
- * it was created; the answer is tapped all the same, so that this works for a business that said no.
- */
+/** Fills in the VAT number and the address, on the page or the sheet that asks; both ask for the number under the answer
+ * that the business charges VAT. The sheet asks only for what is missing, so it does not show an answer already given. */
 async function fillIdentity(app, t) {
-  await app.tap(t('vatAnswerCharges'));
-  await app.fill(t('legalIdentityVatId'), IDENTITY.vatId); // asked for only under that answer
+  await app.fill(t('legalIdentityVatId'), IDENTITY.vatId);
   await app.fill(t('siteStreet'), IDENTITY.street);
   await app.fill(t('legalIdentityPostalCode'), IDENTITY.postalCode);
   await app.fill(t('legalIdentityCity'), IDENTITY.city);

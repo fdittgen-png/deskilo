@@ -98,6 +98,7 @@ void main() {
       'freelancer',
       'shop',
       'service',
+      'association',
     ];
     expect(discoverableBusinessKinds, demo);
     expect(discoverableBusinessKinds.indexOf('freelancer'),

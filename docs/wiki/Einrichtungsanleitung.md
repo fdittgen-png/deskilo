@@ -243,7 +243,7 @@ Jeden dieser Punkte können Sie mit **Später** zurückstellen und wieder hervor
 
 Sie möchten Dinge ohne Folgen ausprobieren und danach den echten Space betreiben. Ein Space kann ein Test sein, ein echter oder ein verknüpftes Paar mit demselben Namen.
 
-<p><img src="images/setup-before-environment.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-before-environment.de.b03cfc0ae.jpg" width="280"></p>
 
 | Option | Wählen Sie sie, wenn … | Was passiert |
 |---|---|---|
@@ -266,7 +266,7 @@ Sie möchten Dinge ohne Folgen ausprobieren und danach den echten Space betreibe
 
 Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Wo Plätze gebucht werden, zeigt der Bildschirm **Ihr Raumplan** jeden Plan als Bild. **Leerer Plan** kommt zuerst und ist gewählt: Behalten Sie ihn, um Ihre Räume selbst zu zeichnen, oder tippen Sie auf einen fertigen Plan wie *Ein kleiner Coworking-Raum*. Ein Unternehmen ohne Plätze wird nicht nach einem Plan gefragt.
 
-<p><img src="images/setup-before-template.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-before-template.de.b03cfc0ae.jpg" width="280"></p>
 
 *Die zwei eingebauten Vorlagen*
 

@@ -209,5 +209,13 @@
         "type": "String"
       }
     }
+  },
+  "meMeetingChangedMeanwhile": "This meeting was changed on another device since you opened it. Read it again, then make your change once more.",
+  "@meMeetingChangedMeanwhile": {
+    "description": "A meeting saved or moved from an older version than the one that stands: nothing was saved."
+  },
+  "meMeetingReadAgain": "Read again",
+  "@meMeetingReadAgain": {
+    "description": "Button beside meMeetingChangedMeanwhile: loads the meeting as it stands into the form."
   }
 }

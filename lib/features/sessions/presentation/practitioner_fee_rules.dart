@@ -130,7 +130,7 @@ class _RuleLine extends StatelessWidget {
     final from = format.calendarDay(rule.validFrom);
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      title: Text(feeRateWords(l10n, format, rule.amountMinor, rule.currency, rule.basis)),
+      title: Text(feeRateWords(l10n, format, rule.amountMinor, rule.currency, rule.basis, sharePoints: rule.sharePoints)),
       subtitle: Text(
         [
           rule.serviceName ?? l10n.sessionFeeEveryService,

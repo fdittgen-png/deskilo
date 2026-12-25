@@ -243,7 +243,7 @@ Chacune de ces étapes peut être mise de côté avec **Plus tard** et reprise e
 
 Vous voulez essayer sans conséquence, puis faire tourner l’espace réel. Un espace peut être un test, un espace réel, ou une paire liée portant le même nom.
 
-<p><img src="images/setup-before-environment.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-before-environment.fr.b03cfc0ae.jpg" width="280"></p>
 
 | Option | À choisir quand | Ce qui se passe |
 |---|---|---|
@@ -266,7 +266,7 @@ Vous voulez essayer sans conséquence, puis faire tourner l’espace réel. Un e
 
 Vous voulez prendre de l’avance sans être enfermé dans les choix de quelqu’un d’autre. Là où l’on réserve des places, l’écran **Votre plan** montre chaque plan en image. **Plan vide** vient en premier et c’est lui qui est choisi : gardez-le pour dessiner vos propres salles, ou touchez un plan prêt à l’emploi comme *Un petit espace de coworking*. Une entreprise sans places n’a pas de plan à choisir.
 
-<p><img src="images/setup-before-template.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-before-template.fr.b03cfc0ae.jpg" width="280"></p>
 
 *Les deux modèles fournis*
 
