@@ -51981,6 +51981,27 @@ class AppLocalizationsDe extends AppLocalizations {
       'Funktionen öffnen, um sie einzuschalten';
 
   @override
+  String get sessionSalesInvoicedCounted =>
+      'Was in diesem Zeitraum für Plätze, Kursreihen, Termine und Karten berechnet wurde, abzüglich der Gutschriften, am Tag jedes Belegs. Die MwSt. ist enthalten.';
+
+  @override
+  String get sessionSalesInvoicedTitle => 'Für Kurse berechnet';
+
+  @override
+  String get sessionSalesReceivedCounted =>
+      'Die Zahlungen, die in diesem Zeitraum diesen Rechnungen zugeordnet wurden, und was an der Kasse bezahlt wurde, abzüglich des zurückgezahlten Geldes. Ein Betrag, der für eine spätere Rechnung stehen bleibt, zählt weiter mit.';
+
+  @override
+  String get sessionSalesReceivedTitle => 'Für Kurse erhalten';
+
+  @override
+  String get sessionSalesWorthCounted =>
+      'Für jeden Platz sein Anteil an dem Verkauf, der ihn bezahlt hat, am Tag des Kurses. Eine spätere Korrektur zählt an dem Tag, an dem sie gemacht wird. Der Besuch mit einer Mitgliedschaft hat keinen Anteil.';
+
+  @override
+  String get sessionSalesWorthTitle => 'Wert der Kurse';
+
+  @override
   String get sessionSaveFailed => 'Es konnte nicht gespeichert werden.';
 
   @override

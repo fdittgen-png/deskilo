@@ -4,8 +4,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'kpi_contract.dart';
 
 /// The metric ids of the three amounts of the classes. They stand beside each other and are never added.
-const _salesInvoicedKpiId = 'sessions.sales_invoiced';
-const _salesReceivedKpiId = 'sessions.sales_received';
+const salesInvoicedKpiId = 'sessions.sales_invoiced';
+const salesReceivedKpiId = 'sessions.sales_received';
 const sessionsValueKpiId = 'sessions.value';
 
 /// The server function that answers the three.
@@ -19,7 +19,7 @@ const _permissions = ['viewAnalytics', 'viewFinances'];
 
 /// What was invoiced for classes, less what was credited, on the day of each document.
 const _salesInvoicedKpi = KpiDefinition(
-  id: _salesInvoicedKpiId,
+  id: salesInvoicedKpiId,
   version: 1,
   unit: 'currency_minor',
   timeBasis: 'the moment the document was issued within [from, to), an exact interval',
@@ -35,12 +35,12 @@ const _salesInvoicedKpi = KpiDefinition(
   minCohort: 5,
 );
 
-/// The money matched with those invoices, and what was sold at the counter.
+/// The money matched with those invoices and what was paid at the counter, less the money paid back.
 const _salesReceivedKpi = KpiDefinition(
-  id: _salesReceivedKpiId,
+  id: salesReceivedKpiId,
   version: 1,
   unit: 'currency_minor',
-  timeBasis: 'the moment the payment was matched within [from, to), an exact interval',
+  timeBasis: 'the moment the payment was matched, or paid back, within [from, to), an exact interval',
   dateBasis: KpiDateBasis.paymentMatchedAt,
   coverage: KpiCoverage.currentRecords,
   dimensions: _dimensions,
@@ -94,7 +94,7 @@ class SessionSalesInCurrency {
   final String currency;
   final SessionSalesAmounts whole;
 
-  /// Sold in the period and not used yet, or never.
+  /// What the classes over by the end of the period left of what was sold in it.
   final int notUsedMinor;
 
   /// Invoiced for memberships, which have no share per visit.

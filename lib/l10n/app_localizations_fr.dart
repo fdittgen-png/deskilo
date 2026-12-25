@@ -52038,6 +52038,27 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ouvrir Fonctionnalités pour les activer';
 
   @override
+  String get sessionSalesInvoicedCounted =>
+      'Ce qui a été facturé sur la période pour les places, les cycles, les rendez-vous et les cartes, moins ce qui a été crédité, à la date de chaque document. La TVA est comprise.';
+
+  @override
+  String get sessionSalesInvoicedTitle => 'Facturé pour les cours';
+
+  @override
+  String get sessionSalesReceivedCounted =>
+      'Les paiements rapprochés de ces factures sur la période et ce qui a été payé au comptoir, moins l\'argent remboursé. Un montant gardé pour une facture suivante y reste.';
+
+  @override
+  String get sessionSalesReceivedTitle => 'Encaissé pour les cours';
+
+  @override
+  String get sessionSalesWorthCounted =>
+      'Pour chaque place, sa part de la vente qui l\'a payée, le jour du cours. Une correction ultérieure compte le jour où elle est faite. Une visite d\'un abonnement n\'a pas de part.';
+
+  @override
+  String get sessionSalesWorthTitle => 'Valeur des cours';
+
+  @override
   String get sessionSaveFailed => 'L\'enregistrement a échoué.';
 
   @override

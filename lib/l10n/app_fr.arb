@@ -27949,6 +27949,30 @@
   "sessionSaleInvoicesOff": "Une vente établit une facture, et les factures aux clients sont désactivées.",
   "sessionSaleNewClientNote": "Une nouvelle personne devient cliente avec sa première réservation. Vous pouvez ensuite lui vendre une carte.",
   "sessionSaleOpenFeatures": "Ouvrir Fonctionnalités pour les activer",
+  "sessionSalesInvoicedCounted": "Ce qui a été facturé sur la période pour les places, les cycles, les rendez-vous et les cartes, moins ce qui a été crédité, à la date de chaque document. La TVA est comprise.",
+  "@sessionSalesInvoicedCounted": {
+    "description": "How the figure sessionSalesInvoicedTitle is counted"
+  },
+  "sessionSalesInvoicedTitle": "Facturé pour les cours",
+  "@sessionSalesInvoicedTitle": {
+    "description": "Name of a figure: what was invoiced for classes less what was credited. Never a word for revenue or turnover"
+  },
+  "sessionSalesReceivedCounted": "Les paiements rapprochés de ces factures sur la période et ce qui a été payé au comptoir, moins l'argent remboursé. Un montant gardé pour une facture suivante y reste.",
+  "@sessionSalesReceivedCounted": {
+    "description": "How the figure sessionSalesReceivedTitle is counted"
+  },
+  "sessionSalesReceivedTitle": "Encaissé pour les cours",
+  "@sessionSalesReceivedTitle": {
+    "description": "Name of a figure: the money received for classes less the money paid back. Never a word for revenue or turnover"
+  },
+  "sessionSalesWorthCounted": "Pour chaque place, sa part de la vente qui l'a payée, le jour du cours. Une correction ultérieure compte le jour où elle est faite. Une visite d'un abonnement n'a pas de part.",
+  "@sessionSalesWorthCounted": {
+    "description": "How the figure sessionSalesWorthTitle is counted"
+  },
+  "sessionSalesWorthTitle": "Valeur des cours",
+  "@sessionSalesWorthTitle": {
+    "description": "Name of a figure: what the classes held were worth, from the sales that paid for the places. Never a word for revenue or turnover"
+  },
   "sessionSaveFailed": "L'enregistrement a échoué.",
   "sessionSubscriptionCancelledFrom": "Résilié à partir du {date}",
   "@sessionSubscriptionCancelledFrom": {

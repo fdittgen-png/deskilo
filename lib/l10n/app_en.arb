@@ -67913,6 +67913,30 @@
   "@sessionSaleOpenFeatures": {
     "description": "the link under the refused sale, for whoever may change the features"
   },
+  "sessionSalesInvoicedCounted": "What was invoiced in this period for places, courses, appointments and passes, less what was credited, on the day of each document. VAT is included.",
+  "@sessionSalesInvoicedCounted": {
+    "description": "How the figure sessionSalesInvoicedTitle is counted"
+  },
+  "sessionSalesInvoicedTitle": "Invoiced for classes",
+  "@sessionSalesInvoicedTitle": {
+    "description": "Name of a figure: what was invoiced for classes less what was credited. Never a word for revenue or turnover"
+  },
+  "sessionSalesReceivedCounted": "The payments matched with those invoices in this period and what was paid at the counter, less the money that was paid back. An amount kept for a later invoice stays in it.",
+  "@sessionSalesReceivedCounted": {
+    "description": "How the figure sessionSalesReceivedTitle is counted"
+  },
+  "sessionSalesReceivedTitle": "Received for classes",
+  "@sessionSalesReceivedTitle": {
+    "description": "Name of a figure: the money received for classes less the money paid back. Never a word for revenue or turnover"
+  },
+  "sessionSalesWorthCounted": "For each place its share of the sale that paid for it, on the day of the class. A later correction counts on the day it is made. A visit of a membership has no share.",
+  "@sessionSalesWorthCounted": {
+    "description": "How the figure sessionSalesWorthTitle is counted"
+  },
+  "sessionSalesWorthTitle": "Worth of the classes",
+  "@sessionSalesWorthTitle": {
+    "description": "Name of a figure: what the classes held were worth, from the sales that paid for the places. Never a word for revenue or turnover"
+  },
   "sessionSaveFailed": "It could not be saved.",
   "@sessionSaveFailed": {
     "description": "#3630 the rooms and practitioners editors: sessionSaveFailed"

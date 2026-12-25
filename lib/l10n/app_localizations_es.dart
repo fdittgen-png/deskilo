@@ -51801,6 +51801,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionSaleOpenFeatures => 'Abrir Funciones para activarlas';
 
   @override
+  String get sessionSalesInvoicedCounted =>
+      'Lo que se ha facturado en este periodo por plazas, cursos, citas y bonos, menos lo abonado, en la fecha de cada documento. El IVA está incluido.';
+
+  @override
+  String get sessionSalesInvoicedTitle => 'Facturado por las clases';
+
+  @override
+  String get sessionSalesReceivedCounted =>
+      'Los pagos asignados a esas facturas en este periodo y lo pagado en caja, menos el dinero devuelto. Un importe guardado para una factura posterior sigue incluido.';
+
+  @override
+  String get sessionSalesReceivedTitle => 'Cobrado por las clases';
+
+  @override
+  String get sessionSalesWorthCounted =>
+      'Por cada plaza, su parte de la venta que la pagó, el día de la clase. Una corrección posterior cuenta el día en que se hace. Una visita con una suscripción no tiene parte.';
+
+  @override
+  String get sessionSalesWorthTitle => 'Valor de las clases';
+
+  @override
   String get sessionSaveFailed => 'No se pudo guardar.';
 
   @override
