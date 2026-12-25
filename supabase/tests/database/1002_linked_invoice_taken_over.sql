@@ -1,0 +1,235 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- What the buyer reads of an entry of its inbox, and what becomes of it: one reader with the supplier, the order, the credited
+-- bill and whether the account to pay to is known. Rolled back.
+begin;
+select plan(48);
+
+create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
+  select format('00000000-0000-4000-8001-%s', lpad(n::text, 12, '0'))::uuid
+$f$;
+-- a statement as user n (an assistant acting for them when p_client): its answer, or ERR and the code
+create or replace function pg_temp.as_user(n int, p_sql text, p_client boolean default false) returns text language plpgsql as $f$
+declare v text;
+begin
+  perform set_config('request.jwt.claims', (jsonb_build_object('sub', pg_temp.u(n), 'role', 'authenticated', 'aal', 'aal2')
+    || case when p_client then '{"client_id": "assistant-linked"}'::jsonb else '{}'::jsonb end)::text, true);
+  set local role authenticated;
+  begin
+    execute p_sql into v;
+  exception when others then
+    v := 'ERR ' || sqlstate;
+  end;
+  reset role;
+  perform set_config('request.jwt.claims', '', true);
+  return v;
+end $f$;
+-- user n delivers invoice p_inv
+create or replace function pg_temp.deliver(n int, p_inv int, p_req int, p_client boolean default false) returns text language sql as $f$
+  select pg_temp.as_user(n, format('select public.deliver_linked_invoice_v1(%L, %L)::text', pg_temp.u(p_inv), pg_temp.u(p_req)), p_client)
+$f$;
+-- the entry of business 102 with this number
+create or replace function pg_temp.entry(p_number text) returns public.einvoice_inbox language sql as $f$
+  select i.* from public.einvoice_inbox i where i.workspace_id = pg_temp.u(102) and i.invoice_number = p_number order by i.origin, i.gross_cents limit 1
+$f$;
+-- a file with this note, and this account to pay to in its own element ('' for none)
+create or replace function pg_temp.file(p_note text, p_iban text) returns text language sql as $f$
+  select '<?xml version="1.0" encoding="UTF-8"?><Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"'
+    || ' xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"'
+    || ' xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"><cbc:Note>' || p_note || '</cbc:Note>'
+    || case when p_iban = '' then '' else '<cac:PaymentMeans><cac:PayeeFinancialAccount><cbc:ID>' || p_iban
+         || '</cbc:ID></cac:PayeeFinancialAccount></cac:PaymentMeans>' end || '</Invoice>'
+$f$;
+-- the entry of that number that came as a file is matched with an expense of the buyer
+create or replace function pg_temp.match(p_number text, p_event int) returns text language plpgsql as $f$
+begin
+  insert into public.events (id, workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
+  values (pg_temp.u(p_event), pg_temp.u(102), 'expense', 'created', pg_temp.u(202), pg_temp.u(202),
+          '{"amount_cents": 12000, "category": "other", "note": "bill"}', 'pending');
+  return pg_temp.as_user(2, format('select public.match_einvoice(%L, %L)::text', (select id from pg_temp.entry(p_number)), pg_temp.u(p_event)));
+end $f$;
+-- the buyer uploads a file of an invoice of the seller
+create or replace function pg_temp.upload(p_number text, p_net int, p_tax int, p_vat text default 'DE123456789',
+  p_iban text default 'DE89 3704 0044 0532 0130 00', p_day date default '2026-12-01') returns text language sql as $f$
+  select pg_temp.as_user(2, format('select public.ingest_einvoice(%L, ''ubl'', %L, %L)::text', pg_temp.u(102), pg_temp.file(p_number || p_net, p_iban),
+    jsonb_build_object('number', p_number, 'issue_date', p_day, 'currency', 'EUR', 'supplier_name', 'Coworkonti GmbH',
+      'supplier_vat_id', p_vat, 'net_cents', p_net, 'tax_cents', p_tax, 'gross_cents', p_net + p_tax)))
+$f$;
+-- an issued invoice of business 101 to member p_member, of one line per pair of net and rate
+create or replace function pg_temp.issue(p_id int, p_number text, p_nets int[], p_pcts numeric[], p_member int default 301, p_credits int default null,
+  p_vat text default 'DE123456789', p_day date default '2026-12-01', p_order text default '')
+returns void language plpgsql as $f$
+declare s int := case when p_credits is null then 1 else -1 end; v_lines jsonb; v_totals jsonb;
+begin
+  with l as (select n, net, pct, net + round(net * pct / 100.0)::int as gross from unnest(p_nets, p_pcts) with ordinality u(net, pct, n))
+  select jsonb_agg(jsonb_build_object('kind', 'service', 'label', 'Position ' || n, 'quantity', 1, 'amount_cents', s * gross,
+           'vat_percent', pct, 'supply', case when n = 2 then 'goods' else 'general' end, 'commercial', jsonb_build_object(
+             'quantity', '2', 'unit', '{"code": "hour", "label": "h"}'::jsonb, 'supply', case when n = 2 then 'goods' else 'general' end,
+             'unit_price', jsonb_build_object('amount', trim_scale(net / 200.0)::text, 'basis', 'net', 'base_quantity', '1'),
+             'amounts', jsonb_build_object('net_minor', (s * net)::text, 'tax_minor', (s * (gross - net))::text))) order by n),
+         jsonb_agg(jsonb_build_object('percent', pct, 'gross_cents', s * gross, 'net_cents', s * net, 'vat_cents', s * (gross - net)) order by n)
+    into v_lines, v_totals from l;
+  insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name,
+                               workspace_name, issuer_name, signature, period, kind, issued_at, due_on, vat_totals, parties, source, service_date, credit_of_invoice_id)
+  values (pg_temp.u(p_id), pg_temp.u(101), pg_temp.u(p_member), pg_temp.u(201), p_number, 't', v_lines,
+          (select sum((t ->> 'gross_cents')::int) from jsonb_array_elements(v_totals) t), 'EUR', 'Atelier Plume', 'Coworkonti', 'O', 'sig', null,
+          'full', (p_day + time '23:30') at time zone 'Europe/Berlin', p_day + 35, v_totals,
+          jsonb_build_object('seller', jsonb_build_object('name', 'Coworkonti GmbH', 'vat_id', p_vat, 'country', 'DE'),
+            'buyer', jsonb_build_object('order', p_order, 'reference', '')), 'standalone', p_day, case when p_credits is not null then pg_temp.u(p_credits) end);
+end $f$;
+-- what user n reads of the entry with that number, or ERR and the code
+create or replace function pg_temp.read(p_number text, n int default 3) returns text language sql as $f$
+  select pg_temp.as_user(n, format('select public.einvoice_inbox_entry_v1(%L)::text', (select id from pg_temp.entry(p_number))))
+$f$;
+-- one field of it, as the finance reader reads it
+create or replace function pg_temp.said(p_number text, p_field text) returns text language sql as $f$
+  select case when r like 'ERR%' then r else coalesce(r::jsonb #>> string_to_array(p_field, '.'), 'null') end from pg_temp.read(p_number) r
+$f$;
+-- the seller asks to be paid to this account from now on ('' for none)
+create or replace function pg_temp.account(p_iban text) returns void language sql as $f$
+  update public.workspaces set payment_instructions = case when p_iban = '' then '{}'::jsonb else jsonb_build_object('iban', p_iban) end where id = pg_temp.u(101)
+$f$;
+-- an invoice of 120.00 is issued and delivered
+create or replace function pg_temp.arrives(p_id int, p_number text, p_day date default '2026-12-01', p_order text default '') returns void language plpgsql as $f$
+begin
+  perform pg_temp.issue(p_id, p_number, '{10000}', '{20}', 301, null, 'DE123456789', p_day, p_order);
+  if pg_temp.deliver(1, p_id, p_id + 1000) <> '{"state": "delivered"}' then raise exception 'not delivered: %', p_number; end if;
+end $f$;
+-- member 7 records a bill of 120.00 with this reference at a supplier; its id
+create or replace function pg_temp.bill(p_reference text, p_supplier int default 401) returns text language sql as $f$
+  select pg_temp.as_user(7, format('select public.save_purchase_draft_v1(%L, gen_random_uuid(), 0, %L) ->> ''purchase_id''', pg_temp.u(102), jsonb_build_object(
+    'kind', 'bill', 'supplier_id', pg_temp.u(p_supplier), 'original_reference', p_reference, 'original_date', '2026-12-01', 'lines',
+    '[{"gross_cents": 12000, "net_cents": 10000, "tax_cents": 2000, "tax_rate_percent": 20, "recoverable_tax_cents": 2000, "recognition_kind": "operating"}]'::jsonb)))
+$f$;
+-- member 7 links the entry of that number to a bill
+create or replace function pg_temp.linked(p_number text, p_bill text) returns text language sql as $f$
+  select pg_temp.as_user(7, format('select public.link_purchase_source_v1(%L, %L, ''inbox'', %L, 1, gen_random_uuid()) ->> ''purchase_id''',
+    pg_temp.u(102), p_bill, (select id from pg_temp.entry(p_number))))
+$f$;
+-- member 7 sends a bill to approval and the owner decides it
+create or replace function pg_temp.decided(p_bill text, p_yes boolean) returns text language sql as $f$
+  select pg_temp.as_user(7, format('select public.submit_purchase_v1(%L, %L, 1, gen_random_uuid()) ->> ''state''', pg_temp.u(102), p_bill)) || ' '
+      || pg_temp.as_user(2, format('select public.decide_purchase_v1(%L, %L, 1, %L, ''said'', gen_random_uuid()) ->> ''state''', pg_temp.u(102), p_bill, p_yes))
+$f$;
+grant execute on all functions in schema pg_temp to authenticated;
+
+-- the seller (101: owner 1, member 6 who issues invoices and nothing else, admin 4 who does not), the buyer (102: owner 2, admin 3
+-- who sees the finances and nothing else, member 7 who records bills and nothing else), a third business (103: owner 5)
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'linked-' || n || '@deskilo.test', '',
+       now(), now(), now() from generate_series(1, 7) n;
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, vat_regime, vat_id, role_permissions, feature_flags,
+                               payment_instructions) values
+  (pg_temp.u(101), 'Coworkonti', 'DE', 'EUR', 'Europe/Berlin', pg_temp.u(1), 'vat_registered', 'DE123456789', '{"admin": [], "member": ["issueInvoices"]}',
+   '{"invoicing": true, "standaloneInvoicing": true, "billingCustomers": true}', '{"iban": "DE89370400440532013000", "bic": "COBADEFFXXX"}'),
+  (pg_temp.u(102), 'Atelier Plume', 'DE', 'EUR', 'Europe/Berlin', pg_temp.u(2), 'vat_registered', 'DE987654321', '{"admin": ["viewFinances"], "member": ["managePurchases"]}',
+   '{"invoicing": true, "supplyExpenses": true, "purchases": true, "einvoiceCustomerDelivery": true}', '{}'),
+  (pg_temp.u(103), 'Elsewhere', 'DE', 'EUR', 'Europe/Berlin', pg_temp.u(5), 'not_subject', '', '{}',
+   '{"invoicing": true, "supplyExpenses": true, "purchases": true}', '{}');
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
+  (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'), (pg_temp.u(204), pg_temp.u(101), pg_temp.u(4), false, true, 'active'),
+  (pg_temp.u(202), pg_temp.u(102), pg_temp.u(2), true, true, 'active'), (pg_temp.u(203), pg_temp.u(102), pg_temp.u(3), false, true, 'active'),
+  (pg_temp.u(205), pg_temp.u(103), pg_temp.u(5), true, true, 'active');
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
+  (pg_temp.u(206), pg_temp.u(101), pg_temp.u(6), false, false, 'active'), (pg_temp.u(207), pg_temp.u(102), pg_temp.u(7), false, false, 'active');
+insert into public.members (id, workspace_id, status) values
+  (pg_temp.u(301), pg_temp.u(101), 'customer'), (pg_temp.u(302), pg_temp.u(101), 'customer');
+insert into public.suppliers (id, workspace_id, supplier_number, name, tax_id_entered, tax_identifier) values
+  (pg_temp.u(401), pg_temp.u(102), '1', 'Coworkonti', 'DE 123456789', 'DE123456789'), (pg_temp.u(402), pg_temp.u(102), '2', 'Coworkonti GmbH', '', ''),
+  (pg_temp.u(403), pg_temp.u(102), '3', 'Papier Nord', 'DE222222222', 'DE222222222');
+insert into public.billing_party_links (id, workspace_id, member_id, target_workspace_id, state, request_id, requested_by, decided_at) values
+  (pg_temp.u(501), pg_temp.u(101), pg_temp.u(301), pg_temp.u(102), 'confirmed', pg_temp.u(591), pg_temp.u(201), now());
+insert into public.party_links (id, workspace_id, subject_kind, supplier_id, target_workspace_id, state, request_id, requested_by, decided_at) values
+  (pg_temp.u(502), pg_temp.u(102), 'supplier', pg_temp.u(401), pg_temp.u(101), 'confirmed', pg_temp.u(592), pg_temp.u(202), now());
+
+
+-- ── one reader for the bill to take over ────────────────────────────────────────────────────────────────
+do $do$ begin
+  perform pg_temp.issue(601, 'F-98', '{222000}', '{20}'), pg_temp.deliver(1, 601, 1601);
+  perform pg_temp.issue(603, 'F-100', '{9250}', '{5.5}', 301, 601), pg_temp.deliver(1, 603, 1603);
+end $do$;
+select is(pg_temp.said('F-98', 'origin') || ' ' || pg_temp.said('F-98', 'has_file') || ' ' || pg_temp.said('F-98', 'status') || ' ' || pg_temp.said('F-98', 'gross_cents'),
+          'linked false received 266400', 'whoever sees the finances reads the entry: how it came, that it has no file, its state and total');
+select is(pg_temp.said('F-98', 'lines')::jsonb, (pg_temp.entry('F-98')).lines, 'with its lines as issued');
+select is(pg_temp.said('F-98', 'check_reasons'), '[]', 'and nothing to look at');
+select is(pg_temp.said('F-98', 'supplier.id'), pg_temp.u(401)::text, 'the supplier is the one the link names, not the one of the same name');
+select is(pg_temp.read('F-98') ~ '(link_id|source_invoice_id|credited_invoice_id)' or pg_temp.read('F-98') like '%' || pg_temp.u(601) || '%', false, 'no row of the seller is named');
+select is(pg_temp.read('F-98', 7), 'ERR DKN01', 'the right to record bills alone does not read it');
+select is(pg_temp.read('F-98', 5), 'ERR DKN01', 'another business gets the answer of an unknown entry');
+select is(pg_temp.read('F-98', 1), 'ERR DKN01', 'the seller too');
+select is(pg_temp.read('no such number', 2), 'ERR DKN01', 'which an unknown one gives');
+select is(pg_temp.as_user(2, format('select public.einvoice_inbox_entry_v1(%L)::text', (select id from pg_temp.entry('F-98'))), true), 'ERR DKN01', 'an assistant reads none');
+select is(has_function_privilege('anon', 'public.einvoice_inbox_entry_v1(uuid)', 'execute'), false, 'nor does somebody who is not signed in');
+select is(pg_temp.as_user(3, format('select string_agg(origin || cardinality(check_reasons), '','' order by invoice_number collate "C") from public.einvoice_inbox where workspace_id = %L', pg_temp.u(102))),
+          'linked0,linked0', 'the list itself says how an entry came and what is to be checked');
+
+-- the order the invoice names
+insert into public.purchase_orders (id, workspace_id, year, number, supplier_id, state, currency, created_by_member_id, sent_at, sent_via, document_number)
+select pg_temp.u(id), pg_temp.u(102), 2026, no, pg_temp.u(sup), st, 'EUR', pg_temp.u(202), case when st = 'draft' then null else now() end,
+       case when st = 'draft' then null else 'print' end, doc
+  from (values (651, 7, 401, 'sent', null), (652, 8, 401, 'sent', 'BC-0008'), (653, 9, 403, 'sent', null), (654, 10, 401, 'draft', null)) o(id, no, sup, st, doc);
+do $do$ begin
+  perform pg_temp.arrives(621, 'O-1', p_order => 'Order 2026-0007 of 1 Dec'), pg_temp.arrives(622, 'O-2', p_order => 'bc-0008'), pg_temp.arrives(623, 'O-3', p_order => '2026-0007, BC-0008'),
+    pg_temp.arrives(624, 'O-4', p_order => '2026-0009'), pg_temp.arrives(625, 'O-5', p_order => '2026-00071'), pg_temp.arrives(626, 'O-6', p_order => '2026-0010');
+end $do$;
+select is(pg_temp.said('O-1', 'order.id') || ' ' || pg_temp.said('O-1', 'order.number'), pg_temp.u(651) || ' 2026-0007', 'the order whose number the reference names');
+select is(pg_temp.said('O-2', 'order.id') || ' ' || pg_temp.said('O-2', 'order.number'), pg_temp.u(652) || ' BC-0008', 'by the number it was sent with, in any case');
+select is(pg_temp.said('O-3', 'order'), 'null', 'none when it names two');
+select is(pg_temp.said('O-4', 'order'), 'null', 'none when the order is another supplier''s');
+select is(pg_temp.said('O-5', 'order'), 'null', 'none when the number is part of a longer one');
+select is(pg_temp.said('O-6', 'order'), 'null', 'none that was never sent');
+select is(pg_temp.said('F-98', 'order'), 'null', 'none without a reference');
+
+-- the bill a credit note lowers
+select is(pg_temp.said('F-100', 'credited_number') || ' ' || pg_temp.said('F-100', 'credited_purchase'), 'F-98 null', 'a credit note names its bill; as long as that is no purchase there is none');
+select is(pg_temp.bill('F-98', 403) ~ '^[0-9a-f-]{36}$', true, 'another supplier has a bill of that number');
+select is(pg_temp.said('F-100', 'credited_purchase'), 'null', 'which is not the one');
+do $do$ begin perform set_config('t.typed', pg_temp.bill('f-98 '), false); end $do$;
+select is(pg_temp.said('F-100', 'credited_purchase.id'), current_setting('t.typed'), 'a bill typed by hand with that number, of the same supplier, is');
+do $do$ begin perform set_config('t.twice', pg_temp.bill('F- 98'), false); end $do$;
+select is(pg_temp.said('F-100', 'credited_purchase'), 'null', 'none when two fit');
+select is(pg_temp.linked('F-98', current_setting('t.twice')), current_setting('t.twice'), 'the entry of the bill becomes one of the two');
+select is(pg_temp.said('F-100', 'credited_purchase.id'), current_setting('t.twice'), 'and that is the one, whatever else has the number');
+select is(pg_temp.said('F-98', 'purchase.id') || ' ' || pg_temp.said('F-98', 'purchase.state'), current_setting('t.twice') || ' draft', 'an entry says which purchase it is in');
+select is(pg_temp.decided(current_setting('t.twice'), false), 'pending rejected', 'the owner rejects that bill');
+select is(pg_temp.said('F-100', 'credited_purchase.id'), current_setting('t.typed'), 'and the other one is left');
+
+-- the account to pay to
+do $do$ begin perform set_config('t.supplier', (select to_jsonb(s)::text from public.suppliers s where s.id = pg_temp.u(401)), false); end $do$;
+select is(pg_temp.said('F-98', 'account'), 'first', 'the first bill of a supplier with an account');
+do $do$ begin
+  perform pg_temp.account(''), pg_temp.arrives(631, 'N-1', '2026-12-04');
+  perform pg_temp.account('DE89370400440532013000'), pg_temp.arrives(632, 'A-1'), pg_temp.arrives(633, 'A-2');
+  perform pg_temp.account('DE02120300000000202051'), pg_temp.arrives(634, 'A-3', '2026-12-02'), pg_temp.arrives(635, 'A-4', '2026-12-03'), pg_temp.arrives(636, 'A-5', '2026-12-05');
+end $do$;
+select is(pg_temp.said('N-1', 'account'), 'none', 'an invoice that names no account');
+select is(pg_temp.said('A-2', 'account'), 'first', 'an earlier bill nobody decided is no measure');
+select is(pg_temp.match('A-1', 801), '', 'the first is matched');
+select is(pg_temp.said('A-2', 'account'), 'same', 'the same account as on the last decided bill');
+select is(pg_temp.said('A-3', 'account'), 'changed', 'another account than on it');
+select is(pg_temp.as_user(2, format('select public.reject_einvoice(%L, ''no'')::text', (select id from pg_temp.entry('A-3')))), '', 'that one is rejected');
+select is(pg_temp.said('A-4', 'account') || ' ' || pg_temp.said('A-2', 'account'), 'changed same', 'a rejected bill is never the measure');
+select is(pg_temp.match('A-4', 802), '', 'one with the new account is matched');
+select is(pg_temp.said('A-2', 'account') || ' ' || pg_temp.said('A-5', 'account'), 'changed same', 'from then on that one is the measure, not any earlier one');
+select is(pg_temp.match('N-1', 803), '', 'a later bill without an account is matched');
+select is(pg_temp.said('A-5', 'account'), 'same', 'and is passed over');
+do $do$ begin perform pg_temp.upload('U-1', 100, 20, p_iban => 'DE02 1203 0000 0000 2020 51'), pg_temp.upload('U-2', 100, 20), pg_temp.upload('U-3', 100, 20, p_iban => ''); end $do$;
+select is(pg_temp.said('U-1', 'has_file') || ' ' || pg_temp.said('U-1', 'account') || ' ' || pg_temp.said('U-2', 'account') || ' ' || pg_temp.said('U-3', 'account'),
+          'true same changed none', 'of a file its own elements are read');
+do $do$ begin
+  perform pg_temp.account('DE89370400440532013000'), pg_temp.arrives(637, 'A-6', '2026-12-06');
+  perform pg_temp.upload('A-6', 10000, 2000, p_iban => 'DE02 1203 0000 0000 2020 51', p_day => '2026-12-06');
+end $do$;
+select is(pg_temp.said('A-6', 'check_reasons') || ' ' || pg_temp.said('A-6', 'account'), '["pay_to"] changed', 'where the file and the invoice disagree it is never the same');
+do $do$ begin perform pg_temp.arrives(638, 'A-7', '2026-12-03'); end $do$;
+select is(pg_temp.match('A-7', 804), '', 'a second bill of the last day, with the other account, is matched');
+select is(pg_temp.said('A-5', 'account') || ' ' || pg_temp.said('A-2', 'account'), 'changed changed', 'two accounts on the last day: neither is the same');
+select is((select to_jsonb(s)::text from public.suppliers s where s.id = pg_temp.u(401)), current_setting('t.supplier'), 'the record of the supplier is as it was');
+do $do$ begin
+  perform pg_temp.upload('V-1', 10000, 2000, 'DE222222222'), pg_temp.upload('V-2', 10000, 2000, 'DE222222222');
+  perform set_config('t.v', pg_temp.bill('V-1', 403), false), pg_temp.linked('V-1', current_setting('t.v'));
+end $do$;
+select is(pg_temp.said('V-2', 'account'), 'first', 'a file in a draft is not decided');
+select is(pg_temp.decided(current_setting('t.v'), true) || ' ' || pg_temp.said('V-2', 'account'), 'pending approved same', 'once its bill is approved it is the measure');
+
+select * from finish();
+rollback;

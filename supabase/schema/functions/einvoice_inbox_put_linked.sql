@@ -21,6 +21,7 @@ declare
   v_stated text[] := public.einvoice_company_keys(array[p_invoice.parties #>> '{seller,vat_id}'], '{}');
   v_recorded text[];
   v_other_tax_number boolean;
+  v_order text := nullif(left(btrim(coalesce(nullif(p_invoice.parties #>> '{buyer,order}', ''), p_invoice.parties #>> '{buyer,reference}')), 120), '');
 begin
   perform pg_advisory_xact_lock(hashtextextended('einvoice-inbox:' || p_buyer::text, 0));
   if exists (select 1 from public.einvoice_inbox i where i.workspace_id = p_buyer and i.source_invoice_id = p_invoice.id) then
@@ -61,18 +62,18 @@ begin
     update public.einvoice_inbox
        set source_invoice_id = p_invoice.id, link_id = p_link_id, lines = v_lines,
            pay_to = case when v_same_account then v_pay_to end,
-           credited_number = v_credited.number, credited_invoice_id = v_credited.id,
+           credited_number = v_credited.number, credited_invoice_id = v_credited.id, order_reference = v_order,
            check_reasons = check_reasons || array_remove(array[case when v_other_tax_number then 'tax_number' end,
                                                                case when not v_same_account then 'pay_to' end], null)
      where id = v_open.id;
     return;
   end if;
   insert into public.einvoice_inbox
-    (workspace_id, origin, source_invoice_id, link_id, lines, pay_to, credited_number, credited_invoice_id, document_type,
+    (workspace_id, origin, source_invoice_id, link_id, lines, pay_to, credited_number, credited_invoice_id, order_reference, document_type,
      invoice_number, issue_date, due_date, currency, supplier_name, supplier_vat_id, supplier_id, net_cents, tax_cents,
      gross_cents, check_reasons)
   values
-    (p_buyer, 'linked', p_invoice.id, p_link_id, v_lines, v_pay_to, v_credited.number, v_credited.id, v_doc ->> 'document_type',
+    (p_buyer, 'linked', p_invoice.id, p_link_id, v_lines, v_pay_to, v_credited.number, v_credited.id, v_order, v_doc ->> 'document_type',
      p_invoice.number, (v_doc ->> 'issue_date')::date, p_invoice.due_on, p_invoice.currency,
      left(coalesce(nullif(p_invoice.parties #>> '{seller,name}', ''), p_invoice.workspace_name), 300),
      left(v_doc ->> 'supplier_vat_id', 40), v_supplier.id, v_net, v_gross - v_net, v_gross,

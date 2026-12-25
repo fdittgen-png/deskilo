@@ -11,6 +11,8 @@
 --     of a business delivers nothing to a live one).
 --   * invoice_link_deliveries keeps at the seller what was delivered; invoice_link_deliveries_v1 reads it.
 --   * One invoice that comes from the seller and as a file is one entry, whichever is first.
+--   * einvoice_inbox_entry_v1 reads one entry with what a purchase of it needs: the supplier, the order it names, the bill a
+--     credit note lowers, and whether the account to pay to is the one of this supplier's last bill.
 --
 -- Nothing is posted, approved or paid here: a person of the buyer decides.
 
@@ -25,6 +27,7 @@ alter table public.einvoice_inbox
   add column pay_to jsonb check (jsonb_typeof(pay_to) = 'object'),
   add column credited_number text check (char_length(credited_number) <= 200),
   add column credited_invoice_id uuid,
+  add column order_reference text check (char_length(order_reference) <= 120),
   add column check_reasons text[] not null default '{}' check (check_reasons <@ array['same_number', 'tax_number', 'pay_to']);
 alter table public.einvoice_inbox alter column source_xml drop not null;
 alter table public.einvoice_inbox alter column syntax drop not null;
@@ -49,6 +52,7 @@ comment on column public.einvoice_inbox.lines is
 comment on column public.einvoice_inbox.pay_to is 'The account the invoice asks to pay to, as it was issued.';
 comment on column public.einvoice_inbox.credited_number is 'Of a credit note: the number of the invoice it lowers.';
 comment on column public.einvoice_inbox.credited_invoice_id is 'Of a credit note: that invoice at the seller, the source_invoice_id of its entry here.';
+comment on column public.einvoice_inbox.order_reference is 'The order or the reference of the buyer that the invoice states.';
 comment on column public.einvoice_inbox.check_reasons is
   'What a person has to look at: ''same_number'' (an earlier entry has the number, and it is not known to be the same invoice), ''tax_number'' (the invoice states another tax number than the supplier''s record), ''pay_to'' (the file and the invoice of the linked business do not name the same account).';
 
@@ -135,15 +139,22 @@ end;
 $fn$;
 revoke execute on function public.einvoice_file_accounts(text) from public, anon, authenticated;
 
+-- The accounts an invoice as issued asks to pay to, written as einvoice_file_accounts writes them; none is an empty list.
+create or replace function public.einvoice_pay_to_accounts(p_pay_to jsonb)
+returns text[] language sql immutable set search_path = '' as $fn$
+  select coalesce(array_agg(a.said) filter (where a.said <> ''), '{}')
+    from (select upper(regexp_replace(p_pay_to ->> k, '\s', '', 'g')) as said
+            from unnest(array['iban', 'qr_iban', 'account_number']) k) a;
+$fn$;
+revoke execute on function public.einvoice_pay_to_accounts(jsonb) from public, anon, authenticated;
+
 -- Whether a file and an invoice agree on the account to pay to: neither names one, or every account of the file is one of
 -- the invoice's. A file that cannot be read agrees with nothing.
 create or replace function public.einvoice_file_agrees_on_account(p_xml text, p_pay_to jsonb)
 returns boolean language sql stable set search_path = '' as $fn$
   select coalesce(f.accounts <@ i.accounts and (f.accounts = '{}') = (i.accounts = '{}'), false)
     from (select public.einvoice_file_accounts(p_xml) as accounts) f
-   cross join (select coalesce(array_agg(a.said) filter (where a.said <> ''), '{}') as accounts
-                 from (select upper(regexp_replace(p_pay_to ->> k, '\s', '', 'g')) as said
-                         from unnest(array['iban', 'qr_iban', 'account_number']) k) a) i;
+   cross join (select public.einvoice_pay_to_accounts(p_pay_to) as accounts) i;
 $fn$;
 revoke execute on function public.einvoice_file_agrees_on_account(text, jsonb) from public, anon, authenticated;
 
@@ -316,6 +327,7 @@ declare
   v_stated text[] := public.einvoice_company_keys(array[p_invoice.parties #>> '{seller,vat_id}'], '{}');
   v_recorded text[];
   v_other_tax_number boolean;
+  v_order text := nullif(left(btrim(coalesce(nullif(p_invoice.parties #>> '{buyer,order}', ''), p_invoice.parties #>> '{buyer,reference}')), 120), '');
 begin
   perform pg_advisory_xact_lock(hashtextextended('einvoice-inbox:' || p_buyer::text, 0));
   if exists (select 1 from public.einvoice_inbox i where i.workspace_id = p_buyer and i.source_invoice_id = p_invoice.id) then
@@ -356,18 +368,18 @@ begin
     update public.einvoice_inbox
        set source_invoice_id = p_invoice.id, link_id = p_link_id, lines = v_lines,
            pay_to = case when v_same_account then v_pay_to end,
-           credited_number = v_credited.number, credited_invoice_id = v_credited.id,
+           credited_number = v_credited.number, credited_invoice_id = v_credited.id, order_reference = v_order,
            check_reasons = check_reasons || array_remove(array[case when v_other_tax_number then 'tax_number' end,
                                                                case when not v_same_account then 'pay_to' end], null)
      where id = v_open.id;
     return;
   end if;
   insert into public.einvoice_inbox
-    (workspace_id, origin, source_invoice_id, link_id, lines, pay_to, credited_number, credited_invoice_id, document_type,
+    (workspace_id, origin, source_invoice_id, link_id, lines, pay_to, credited_number, credited_invoice_id, order_reference, document_type,
      invoice_number, issue_date, due_date, currency, supplier_name, supplier_vat_id, supplier_id, net_cents, tax_cents,
      gross_cents, check_reasons)
   values
-    (p_buyer, 'linked', p_invoice.id, p_link_id, v_lines, v_pay_to, v_credited.number, v_credited.id, v_doc ->> 'document_type',
+    (p_buyer, 'linked', p_invoice.id, p_link_id, v_lines, v_pay_to, v_credited.number, v_credited.id, v_order, v_doc ->> 'document_type',
      p_invoice.number, (v_doc ->> 'issue_date')::date, p_invoice.due_on, p_invoice.currency,
      left(coalesce(nullif(p_invoice.parties #>> '{seller,name}', ''), p_invoice.workspace_name), 300),
      left(v_doc ->> 'supplier_vat_id', 40), v_supplier.id, v_net, v_gross - v_net, v_gross,
@@ -437,6 +449,118 @@ end;
 $fn$;
 revoke execute on function public.deliver_linked_invoice_v1(uuid, uuid) from public, anon;
 grant execute on function public.deliver_linked_invoice_v1(uuid, uuid) to authenticated;
+
+-- ── what the buyer reads of one entry ───────────────────────────────────────────────────────────────────
+
+-- The accounts an entry asks to pay to: what its file names where it has one, otherwise what the invoice names.
+create or replace function public.einvoice_entry_accounts(p_entry public.einvoice_inbox)
+returns text[] language sql stable set search_path = '' as $fn$
+  select case when p_entry.source_xml is null then public.einvoice_pay_to_accounts(p_entry.pay_to)
+              else public.einvoice_file_accounts(p_entry.source_xml) end;
+$fn$;
+revoke execute on function public.einvoice_entry_accounts(public.einvoice_inbox) from public, anon, authenticated;
+
+-- What a person is told of the account to pay to: 'none' (the bill names none), 'first' (no decided bill of this supplier
+-- names one), 'same' or 'changed' against the last decided bill of the supplier that names one. Decided is a bill that is
+-- matched or in an approved purchase, never a rejected one; the last is the one of the latest day, and where that day has
+-- several, the account has to be the one of each. An entry marked 'pay_to' is never 'same'.
+create or replace function public.einvoice_account_to_pay(p_entry public.einvoice_inbox)
+returns text language plpgsql stable security definer set search_path = '' as $fn$
+declare
+  v_accounts text[] := public.einvoice_entry_accounts(p_entry);
+  v_bill public.einvoice_inbox;
+  v_day date;
+begin
+  if v_accounts = '{}' then return 'none'; end if;
+  for v_bill in
+    select i.* from public.einvoice_inbox i
+     where i.workspace_id = p_entry.workspace_id and i.supplier_id = p_entry.supplier_id and i.id <> p_entry.id
+       and i.document_type not in ('381', '396', '261') and i.status <> 'rejected'
+       and (i.status = 'matched' or exists (
+             select 1 from public.purchase_sources s join public.purchase_documents d on d.id = s.purchase_id
+              where s.workspace_id = i.workspace_id and s.source_kind = 'inbox' and s.source_id = i.id and d.state = 'approved'))
+     order by i.issue_date desc, i.id
+  loop
+    exit when v_bill.issue_date < v_day;
+    continue when coalesce(public.einvoice_entry_accounts(v_bill), '{}') = '{}';
+    v_day := v_bill.issue_date;
+    if 'pay_to' = any (p_entry.check_reasons) or not coalesce(case
+         when p_entry.source_xml is null and v_bill.source_xml is not null
+           then public.einvoice_file_agrees_on_account(v_bill.source_xml, p_entry.pay_to)
+         when p_entry.source_xml is not null and v_bill.source_xml is null
+           then public.einvoice_file_agrees_on_account(p_entry.source_xml, v_bill.pay_to)
+         else v_accounts <@ public.einvoice_entry_accounts(v_bill) end, false) then
+      return 'changed';
+    end if;
+  end loop;
+  return case when v_day is null then 'first' else 'same' end;
+end;
+$fn$;
+revoke execute on function public.einvoice_account_to_pay(public.einvoice_inbox) from public, anon, authenticated;
+
+-- The order of the entry's supplier that its reference names, by the number the order was sent with. Null when it names none
+-- or several, or one that was not sent or is cancelled. A number inside a longer one is not named.
+create or replace function public.einvoice_entry_order(p_entry public.einvoice_inbox)
+returns jsonb language sql stable security definer set search_path = '' as $fn$
+  select case when count(*) = 1 then (array_agg(jsonb_build_object('id', o.id, 'number', o.number, 'state', o.state)))[1] end
+    from (select p.id, p.state, coalesce(p.document_number, p.reference) as number
+            from public.purchase_orders p
+           where p.workspace_id = p_entry.workspace_id and p.supplier_id = p_entry.supplier_id
+             and p.state not in ('draft', 'cancelled')) o
+   where upper(p_entry.order_reference) ~ ('(^|[^[:alnum:]])' || regexp_replace(upper(o.number), '([^[:alnum:]])', '\\\1', 'g') || '($|[^[:alnum:]])');
+$fn$;
+revoke execute on function public.einvoice_entry_order(public.einvoice_inbox) from public, anon, authenticated;
+
+-- The business's own bill that a credit note lowers: the purchase of the entry that the credited invoice became here;
+-- without one, the bill of the same supplier with that number, when it is the only one. A rejected or cancelled purchase
+-- is lowered by nothing.
+create or replace function public.einvoice_entry_credited_bill(p_entry public.einvoice_inbox)
+returns uuid language sql stable security definer set search_path = '' as $fn$
+  with bills as (
+    select d.id, d.supplier_id, d.original_reference from public.purchase_documents d
+     where d.workspace_id = p_entry.workspace_id and d.kind = 'bill' and d.state not in ('rejected', 'cancelled'))
+  select coalesce(
+    (select b.id from public.einvoice_inbox i
+       join public.purchase_sources s on s.workspace_id = i.workspace_id and s.source_kind = 'inbox' and s.source_id = i.id
+       join bills b on b.id = s.purchase_id
+      where i.workspace_id = p_entry.workspace_id and i.source_invoice_id = p_entry.credited_invoice_id),
+    (select case when count(*) = 1 then (array_agg(b.id))[1] end from bills b
+      where b.supplier_id = p_entry.supplier_id
+        and upper(regexp_replace(b.original_reference, '\s', '', 'g')) = upper(regexp_replace(p_entry.credited_number, '\s', '', 'g'))));
+$fn$;
+revoke execute on function public.einvoice_entry_credited_bill(public.einvoice_inbox) from public, anon, authenticated;
+
+-- One entry of the inbox with its lines and what a purchase of it needs, for whoever sees the finances; it writes nothing
+-- and asks for no feature, as the list does not. An assistant, another business and an unknown entry get one answer.
+create or replace function public.einvoice_inbox_entry_v1(p_inbox_id uuid)
+returns jsonb language plpgsql stable security definer set search_path = '' as $fn$
+declare
+  v public.einvoice_inbox;
+begin
+  select i.* into v from public.einvoice_inbox i where i.id = p_inbox_id;
+  if v.id is null or public.mcp_is_delegated() or not public.has_permission(v.workspace_id, 'viewFinances') then
+    raise exception 'unknown document' using errcode = 'DKN01';
+  end if;
+  return jsonb_build_object(
+    'id', v.id, 'origin', v.origin, 'has_file', v.source_xml is not null, 'status', v.status, 'reject_reason', v.reject_reason,
+    'document_type', v.document_type, 'invoice_number', v.invoice_number, 'issue_date', v.issue_date, 'due_date', v.due_date,
+    'currency', v.currency, 'supplier_name', v.supplier_name, 'supplier_vat_id', v.supplier_vat_id,
+    'net_cents', v.net_cents, 'tax_cents', v.tax_cents, 'gross_cents', v.gross_cents,
+    'lines', v.lines, 'check_reasons', to_jsonb(v.check_reasons),
+    'supplier', (select jsonb_build_object('id', s.id, 'number', s.supplier_number, 'name', s.name, 'status', s.status)
+                   from public.suppliers s where s.id = v.supplier_id),
+    'account', public.einvoice_account_to_pay(v), 'accounts', to_jsonb(public.einvoice_entry_accounts(v)),
+    'order_reference', v.order_reference, 'order', public.einvoice_entry_order(v),
+    'credited_number', v.credited_number,
+    'credited_purchase', (select jsonb_build_object('id', d.id, 'reference', d.original_reference, 'state', d.state)
+                            from public.purchase_documents d where d.id = public.einvoice_entry_credited_bill(v)),
+    'purchase', (select jsonb_build_object('id', d.id, 'state', d.state)
+                   from public.purchase_sources s join public.purchase_documents d on d.id = s.purchase_id
+                  where s.workspace_id = v.workspace_id and s.source_kind = 'inbox' and s.source_id = v.id));
+end;
+$fn$;
+revoke execute on function public.einvoice_inbox_entry_v1(uuid) from public, anon;
+grant execute on function public.einvoice_inbox_entry_v1(uuid) to authenticated;
 
 -- ── readers of an entry that has no file ────────────────────────────────────────────────────────────────
 
