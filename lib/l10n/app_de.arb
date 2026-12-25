@@ -22047,7 +22047,7 @@
   "projectsSupplyGeneral": "Allgemeine Leistungen",
   "projectsSupplyProperty": "Arbeiten an einem Gebäude oder Grundstück",
   "projectsSupplyUnknown": "Wählen Sie eine der beiden Arten der Leistung.",
-  "projectsSupplyWhy": "Davon hängt ab, die Mehrwertsteuer welches Landes bei Kunden im Ausland gilt.",
+  "projectsSupplyWhy": "Davon hängt ab, in welchem Land bei Kunden im Ausland die Mehrwertsteuer anfällt.",
   "projectsTimeHint": "Zum Beispiel 2 T, 7,5 h, 1:30 oder 90 min",
   "projectsTimeInvalid": "Wählen Sie eine Startzeit, die es an diesem Tag gibt",
   "projectsTimeNoPlan": "Zeit: {time}, keine Stunden geplant",

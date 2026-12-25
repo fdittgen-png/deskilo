@@ -41723,7 +41723,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsSupplyWhy =>
-      'Davon hängt ab, die Mehrwertsteuer welches Landes bei Kunden im Ausland gilt.';
+      'Davon hängt ab, in welchem Land bei Kunden im Ausland die Mehrwertsteuer anfällt.';
 
   @override
   String get projectsTimeHint => 'Zum Beispiel 2 T, 7,5 h, 1:30 oder 90 min';
