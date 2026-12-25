@@ -11,6 +11,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/backend/write_may_be_saved.dart';
+import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -77,6 +79,7 @@ class StockOpeningPage extends ConsumerWidget {
       appBar: titledPageBar(
         context,
         title: BarTitle(l10n.stockOpeningTitle, whenCut: l10n.stockMoveReasonOpening),
+        actions: [HelpDot(l10n.permModuleStock, anchor: MoneyHelpAnchor.moneyStock)],
       ),
       body: SafeArea(child: body),
     );

@@ -251,9 +251,10 @@ void main() {
       for (final path in _deskRoutes) {
         await _visit(tester, router, path);
         for (final t in tester.widgetList<PageTitle>(find.byType(PageTitle))) {
-          if (find.text(t.text).evaluate().isEmpty) {
-            silent.add('$path: ${t.text}');
-          }
+          // a bar too narrow for the whole name shows the part that tells the page from another
+          final short = t.whenCut;
+          final shown = find.text(t.text).evaluate().isNotEmpty || (short != null && find.text(short).evaluate().isNotEmpty);
+          if (!shown) silent.add('$path: ${t.text}');
         }
       }
       expect(silent, isEmpty, reason: silent.join('\n'));
