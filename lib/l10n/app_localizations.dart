@@ -83555,7 +83555,7 @@ abstract class AppLocalizations {
   /// #2868 setup levels: setupGuideLevelsLink
   ///
   /// In en, this message translates to:
-  /// **'Choose what your space does'**
+  /// **'Choose what your business does'**
   String get setupGuideLevelsLink;
 
   /// #2869 — marks a setup step the server cannot verify as done.
@@ -84053,13 +84053,13 @@ abstract class AppLocalizations {
   /// #3283 the setup review: what the level assistant_off lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to run the space without any assistant reaching its data.'**
+  /// **'You will be able to run the business without any assistant reaching its data.'**
   String get setupLevelOutcomeAssistantOff;
 
   /// #3283 the setup review: what the level assistant_on lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to let an assistant you choose act in the space for you, and record tasks that guide others.'**
+  /// **'You will be able to let an assistant you choose act for you, and record tasks that guide others.'**
   String get setupLevelOutcomeAssistantOn;
 
   /// #3283 the setup review: what the level bookings_measured lets the business do, one truthful sentence.
@@ -84107,7 +84107,7 @@ abstract class AppLocalizations {
   /// #3283 the setup review: what the level money_none lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to run the space without any money in the app.'**
+  /// **'You will be able to run the business without any money in the app.'**
   String get setupLevelOutcomeMoneyNone;
 
   /// #3283 the setup review: what the level money_statements lets the business do, one truthful sentence.
@@ -84119,7 +84119,7 @@ abstract class AppLocalizations {
   /// #3283 the setup review: what the level operations_advanced lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to try changes in a development copy, deploy them and move configuration between spaces.'**
+  /// **'You will be able to try changes in a development copy, deploy them and move configuration between businesses.'**
   String get setupLevelOutcomeOperationsAdvanced;
 
   /// #3283 the setup review: what the level operations_basic lets the business do, one truthful sentence.
@@ -84131,7 +84131,7 @@ abstract class AppLocalizations {
   /// #3283 the setup review: what the level operations_insight lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to see an overview of the space and design your own reports.'**
+  /// **'You will be able to see an overview of the business and design your own reports.'**
   String get setupLevelOutcomeOperationsInsight;
 
   /// #3283 the setup review: what the level payments_off lets the business do, one truthful sentence.
@@ -84155,7 +84155,7 @@ abstract class AppLocalizations {
   /// #3283 the setup review: what the level presentation_branded lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to give the space your own colours and your own words.'**
+  /// **'You will be able to give the business your own colours and your own words.'**
   String get setupLevelOutcomePresentationBranded;
 
   /// #3283 the setup review: what the level presentation_public lets the business do, one truthful sentence.
@@ -84179,7 +84179,7 @@ abstract class AppLocalizations {
   /// #3283 the setup review: what the level purchases_none lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to run the space without recording your own purchases.'**
+  /// **'You will be able to run the business without recording your own purchases.'**
   String get setupLevelOutcomePurchasesNone;
 
   /// #3283 the setup review: what the level tax_books lets the business do, one truthful sentence.
@@ -84203,7 +84203,7 @@ abstract class AppLocalizations {
   /// #2868 setup levels: setupLevelsApplied
   ///
   /// In en, this message translates to:
-  /// **'Your space now does what you chose.'**
+  /// **'Your business now does what you chose.'**
   String get setupLevelsApplied;
 
   /// #2868 setup levels: setupLevelsApply
@@ -84245,13 +84245,13 @@ abstract class AppLocalizations {
   /// #2868 setup levels: setupLevelsIntro
   ///
   /// In en, this message translates to:
-  /// **'Tell us how your workspace works. Review what will change before applying your choices.'**
+  /// **'Tell us how your business works. Review what will change before applying your choices.'**
   String get setupLevelsIntro;
 
   /// #2868 setup levels: setupLevelsNoChange
   ///
   /// In en, this message translates to:
-  /// **'Nothing changes: the space already does this.'**
+  /// **'Nothing changes: your business already does this.'**
   String get setupLevelsNoChange;
 
   /// #3283 the setup review: heading above the outcome sentence of each changed level.
@@ -84269,7 +84269,7 @@ abstract class AppLocalizations {
   /// #2868 setup levels: setupLevelsQuestions
   ///
   /// In en, this message translates to:
-  /// **'About your space'**
+  /// **'About your business'**
   String get setupLevelsQuestions;
 
   /// #2868 setup levels: opens the demo at the screen that shows this process at this level
@@ -84287,19 +84287,19 @@ abstract class AppLocalizations {
   /// #3076 setup levels preview: setupLevelsSwitchOff
   ///
   /// In en, this message translates to:
-  /// **'Your space no longer gets:'**
+  /// **'Your business no longer gets:'**
   String get setupLevelsSwitchOff;
 
   /// #3076 setup levels preview: setupLevelsSwitchOn
   ///
   /// In en, this message translates to:
-  /// **'Your space gets:'**
+  /// **'Your business gets:'**
   String get setupLevelsSwitchOn;
 
   /// #2868 setup levels: setupLevelsTitle
   ///
   /// In en, this message translates to:
-  /// **'What your space does'**
+  /// **'What your business does'**
   String get setupLevelsTitle;
 
   /// #2871 setup run steps: setupLimitsPerMember
@@ -84391,6 +84391,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ready for money'**
   String get setupMilestoneNameMoney;
+
+  /// An addition that lacks features from several places: the first three by name and how many more
+  ///
+  /// In en, this message translates to:
+  /// **'It needs first: {features} and {count, plural, one{1 more} other{{count} more}}'**
+  String setupNeedsFeaturesAndMore(String features, int count);
+
+  /// An addition that lacks a whole level of a process: the process and the level to choose first, by the names the page gives them
+  ///
+  /// In en, this message translates to:
+  /// **'It needs first: {process}, {level}'**
+  String setupNeedsLevel(String process, String level);
 
   /// #2871 setup run steps: setupNewMembersEditQuestions
   ///
@@ -84977,7 +84989,7 @@ abstract class AppLocalizations {
   /// #3485 setupQuestion: the label for case 'association'.
   ///
   /// In en, this message translates to:
-  /// **'The space is run by an association, a cooperative or a club'**
+  /// **'An association, a cooperative or a club runs the business'**
   String get setupQuestionAssociation;
 
   /// A setup question the owner answers with yes or no, said as a fact about the business: 'books_places'.
@@ -85037,7 +85049,7 @@ abstract class AppLocalizations {
   /// #3485 setupQuestion: the label for case 'members_owe_money'.
   ///
   /// In en, this message translates to:
-  /// **'Members owe the space money (rent, passes, extras)'**
+  /// **'Members owe you money (rent, passes, extras)'**
   String get setupQuestionMembersOweMoney;
 
   /// #3485 setupQuestion: the label for case 'organised'.
@@ -85157,7 +85169,7 @@ abstract class AppLocalizations {
   /// #3485 setupReason: the label for case 'members_owe'.
   ///
   /// In en, this message translates to:
-  /// **'Because members owe the space money'**
+  /// **'Because members owe you money'**
   String get setupReasonMembersOwe;
 
   /// #3485 setupReason: the label for case 'no_money'.
@@ -85223,7 +85235,7 @@ abstract class AppLocalizations {
   /// #3485 setupReason: the label for case 'small_community'.
   ///
   /// In en, this message translates to:
-  /// **'Because the community is small'**
+  /// **'Because there are no committees and no approvals by several people'**
   String get setupReasonSmallCommunity;
 
   /// #3485 setupReason: the label for case 'start_simple'.

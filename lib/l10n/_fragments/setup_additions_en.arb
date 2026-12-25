@@ -35,6 +35,8 @@
   "setupAdditionCustom": "Custom: some of its features are on, some off; it stays as it is until you switch it.",
   "setupAdditionSuggested": "Suggested by your answers: switch it on if you need it.",
   "setupAdditionConflict": "It needs first: {features}",
+  "setupNeedsLevel": "It needs first: {process}, {level}",
+  "setupNeedsFeaturesAndMore": "It needs first: {features} and {count, plural, one{1 more} other{{count} more}}",
   "setupAdditionUnsupported": "Not known to this version of the app: kept as it is.",
   "@setupAdditionsTitle": {
     "description": "#3704 the setup screen: the additions section's title"
@@ -146,6 +148,28 @@
     "placeholders": {
       "features": {
         "type": "String"
+      }
+    }
+  },
+  "@setupNeedsLevel": {
+    "description": "An addition that lacks a whole level of a process: the process and the level to choose first, by the names the page gives them",
+    "placeholders": {
+      "process": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "@setupNeedsFeaturesAndMore": {
+    "description": "An addition that lacks features from several places: the first three by name and how many more",
+    "placeholders": {
+      "features": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
       }
     }
   },

@@ -118,14 +118,14 @@ void main() {
     );
     await _pump(tester, flags);
     expect(_on(tester, 'issue_invoices'), isTrue);
-    expect(find.text('Nothing changes: the space already does this.'), findsOneWidget);
+    expect(find.text('Nothing changes: your business already does this.'), findsOneWidget);
     // no and yes again says what the page opened with: still nothing to change
     for (var i = 0; i < 2; i++) {
       await tester.tap(find.byKey(const ValueKey('setup-question-issue_invoices')));
       await tester.pumpAndSettle();
     }
     expect(_on(tester, 'issue_invoices'), isTrue);
-    expect(find.text('Nothing changes: the space already does this.'), findsOneWidget);
+    expect(find.text('Nothing changes: your business already does this.'), findsOneWidget);
   });
 
   testWidgets('a configured space opens with its questions answered', (
@@ -146,7 +146,7 @@ void main() {
     expect(_on(tester, 'pay_online'), isFalse);
     // Nothing is asked to change before an answer does.
     expect(
-      find.text('Nothing changes: the space already does this.'),
+      find.text('Nothing changes: your business already does this.'),
       findsOneWidget,
     );
   });

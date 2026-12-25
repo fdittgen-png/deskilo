@@ -96,7 +96,7 @@ void main() {
   testWidgets('before an answer, nothing changes', (tester) async {
     await _pump(tester);
     expect(
-      find.text('Nothing changes: the space already does this.'),
+      find.text('Nothing changes: your business already does this.'),
       findsOneWidget,
     );
     final apply = tester.widget<FilledButton>(
@@ -187,7 +187,7 @@ void main() {
     }
     expect(
       tester.widget<Text>(find.byKey(const ValueKey('setup-levels-on'))).data,
-      'Your space gets:',
+      'Your business gets:',
     );
   });
 

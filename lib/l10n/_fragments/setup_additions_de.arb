@@ -35,5 +35,7 @@
   "setupAdditionCustom": "Angepasst: Einige seiner Funktionen sind an, andere aus; es bleibt so, bis Sie es umschalten.",
   "setupAdditionSuggested": "Nach Ihren Antworten vorgeschlagen: Schalten Sie es ein, wenn Sie es brauchen.",
   "setupAdditionConflict": "Zuerst nötig: {features}",
+  "setupNeedsLevel": "Zuerst nötig: {process}, {level}",
+  "setupNeedsFeaturesAndMore": "Zuerst nötig: {features} und {count, plural, one{1 weitere} other{{count} weitere}}",
   "setupAdditionUnsupported": "Dieser App-Version unbekannt: bleibt, wie es ist."
 }

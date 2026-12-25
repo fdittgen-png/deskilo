@@ -3,8 +3,7 @@
 // Every question of the setup and every reason of its rules has its words in the five languages: a question added to the
 // table without them would stand on the page as its id.
 import 'package:deskilo/features/workspace/domain/known_business_kind.dart';
-import 'package:deskilo/features/workspace/domain/setup_question.dart';
-import 'package:deskilo/features/workspace/domain/setup_recommendation.dart';
+import 'package:deskilo/features/workspace/domain/setup_levels.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_de.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -21,6 +20,15 @@ final _languages = <AppLocalizations, ({String example, String reason})>{
   AppLocalizationsFr(): (example: 'Par exemple : ', reason: 'Parce qu'),
   AppLocalizationsEs(): (example: 'Por ejemplo: ', reason: 'Porque '),
   AppLocalizationsIt(): (example: 'Per esempio: ', reason: 'Perché '),
+};
+
+/// What each language calls a space: the word a business that books no places never is.
+final _spaceWords = <AppLocalizations, RegExp>{
+  AppLocalizationsEn(): RegExp(r'\bspaces?\b', caseSensitive: false),
+  AppLocalizationsDe(): RegExp(r'\b(Raum|Bereiche?n?|Arbeitsbereich)\b'),
+  AppLocalizationsFr(): RegExp(r'\bespaces?\b', caseSensitive: false),
+  AppLocalizationsEs(): RegExp(r'\bespacios?\b', caseSensitive: false),
+  AppLocalizationsIt(): RegExp(r'\bspazi?o?\b', caseSensitive: false),
 };
 
 void main() {
@@ -44,6 +52,33 @@ void main() {
       }
     });
   }
+
+  test('a business is called a business on the page, a space only where a place is meant', () {
+    // the outcome of measured use speaks of a room that fills up
+    const aboutPlaces = {'bookings_measured'};
+    for (final MapEntry(key: l10n, value: word) in _spaceWords.entries) {
+      final words = [
+        l10n.setupLevelsTitle,
+        l10n.setupLevelsIntro,
+        l10n.setupLevelsQuestions,
+        l10n.setupLevelsSwitchOn,
+        l10n.setupLevelsSwitchOff,
+        l10n.setupLevelsNoChange,
+        l10n.setupLevelsApplied,
+        l10n.setupGuideLevelsLink,
+        for (final id in setupQuestions) l10n.setupQuestion(id),
+        for (final rules in setupRecommendationRules.values)
+          for (final rule in rules) l10n.setupReason(rule.reason),
+        for (final MapEntry(key: process, value: levels) in setupLevels.entries)
+          for (final level in levels)
+            if ('${process.name}_${level.id}' case final key when !aboutPlaces.contains(key))
+              l10n.setupLevelOutcome(key),
+      ];
+      for (final text in words) {
+        expect(text, isNot(matches(word)), reason: l10n.localeName);
+      }
+    }
+  });
 
   test('what a shop is asked speaks of no member, no space and no meeting room', () {
     final l10n = AppLocalizationsEn();

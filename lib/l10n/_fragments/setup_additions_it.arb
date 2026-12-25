@@ -35,5 +35,7 @@
   "setupAdditionCustom": "Personalizzato: alcune sue funzioni sono attive, altre no; resta così finché non lo cambia.",
   "setupAdditionSuggested": "Proposto in base alle Sue risposte: lo attivi se Le serve.",
   "setupAdditionConflict": "Serve prima: {features}",
+  "setupNeedsLevel": "Serve prima: {process}, {level}",
+  "setupNeedsFeaturesAndMore": "Serve prima: {features} e {count, plural, one{1 altra} other{altre {count}}}",
   "setupAdditionUnsupported": "Sconosciuto a questa versione dell'app: conservato così com'è."
 }

@@ -35,5 +35,7 @@
   "setupAdditionCustom": "Personalizado: algunas de sus funciones están activas y otras no; queda así hasta que lo cambie.",
   "setupAdditionSuggested": "Propuesto según sus respuestas: actívelo si lo necesita.",
   "setupAdditionConflict": "Necesita antes: {features}",
+  "setupNeedsLevel": "Necesita antes: {process}, {level}",
+  "setupNeedsFeaturesAndMore": "Necesita antes: {features} y {count, plural, one{1 más} other{{count} más}}",
   "setupAdditionUnsupported": "Desconocido para esta versión de la aplicación: se conserva tal cual."
 }

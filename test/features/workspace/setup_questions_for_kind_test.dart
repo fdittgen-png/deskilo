@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The page "What your space does" as each kind of business sees it, on a phone and on a wide screen: only its own
+// The page "What your business does" as each kind of business sees it, on a phone and on a wide screen: only its own
 // questions, in words, and under a yes that cannot come yet what it needs first.
 import 'package:deskilo/features/workspace/domain/known_business_kind.dart';
 import 'package:deskilo/features/workspace/domain/setup_question.dart';
@@ -114,7 +114,7 @@ void main() {
         expect(line, findsNothing);
         await _tap(tester, _question('door_tablet'));
         final said = tester.widget<Text>(line).data!;
-        expect(said, startsWith('It needs first: '));
+        expect(said, 'It needs first: Bookings, Shared places');
         await _tap(tester, find.byKey(const ValueKey('setup-choices-advanced')));
         expect(
           find.descendant(

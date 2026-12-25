@@ -71090,7 +71090,7 @@
   "@setupGuideLater": {
     "description": "#2869 setup guide: setupGuideLater"
   },
-  "setupGuideLevelsLink": "Choose what your space does",
+  "setupGuideLevelsLink": "Choose what your business does",
   "@setupGuideLevelsLink": {
     "description": "#2868 setup levels: setupGuideLevelsLink"
   },
@@ -71474,11 +71474,11 @@
   "@setupLevelNameTaxVat": {
     "description": "#3485 setupLevelName: the label for case 'tax_vat'."
   },
-  "setupLevelOutcomeAssistantOff": "You will be able to run the space without any assistant reaching its data.",
+  "setupLevelOutcomeAssistantOff": "You will be able to run the business without any assistant reaching its data.",
   "@setupLevelOutcomeAssistantOff": {
     "description": "#3283 the setup review: what the level assistant_off lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeAssistantOn": "You will be able to let an assistant you choose act in the space for you, and record tasks that guide others.",
+  "setupLevelOutcomeAssistantOn": "You will be able to let an assistant you choose act for you, and record tasks that guide others.",
   "@setupLevelOutcomeAssistantOn": {
     "description": "#3283 the setup review: what the level assistant_on lets the business do, one truthful sentence."
   },
@@ -71510,7 +71510,7 @@
   "@setupLevelOutcomeMoneyInvoices": {
     "description": "#3283 the setup review: what the level money_invoices lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeMoneyNone": "You will be able to run the space without any money in the app.",
+  "setupLevelOutcomeMoneyNone": "You will be able to run the business without any money in the app.",
   "@setupLevelOutcomeMoneyNone": {
     "description": "#3283 the setup review: what the level money_none lets the business do, one truthful sentence."
   },
@@ -71518,7 +71518,7 @@
   "@setupLevelOutcomeMoneyStatements": {
     "description": "#3283 the setup review: what the level money_statements lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeOperationsAdvanced": "You will be able to try changes in a development copy, deploy them and move configuration between spaces.",
+  "setupLevelOutcomeOperationsAdvanced": "You will be able to try changes in a development copy, deploy them and move configuration between businesses.",
   "@setupLevelOutcomeOperationsAdvanced": {
     "description": "#3283 the setup review: what the level operations_advanced lets the business do, one truthful sentence."
   },
@@ -71526,7 +71526,7 @@
   "@setupLevelOutcomeOperationsBasic": {
     "description": "#3283 the setup review: what the level operations_basic lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeOperationsInsight": "You will be able to see an overview of the space and design your own reports.",
+  "setupLevelOutcomeOperationsInsight": "You will be able to see an overview of the business and design your own reports.",
   "@setupLevelOutcomeOperationsInsight": {
     "description": "#3283 the setup review: what the level operations_insight lets the business do, one truthful sentence."
   },
@@ -71542,7 +71542,7 @@
   "@setupLevelOutcomePresentationBasic": {
     "description": "#3283 the setup review: what the level presentation_basic lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomePresentationBranded": "You will be able to give the space your own colours and your own words.",
+  "setupLevelOutcomePresentationBranded": "You will be able to give the business your own colours and your own words.",
   "@setupLevelOutcomePresentationBranded": {
     "description": "#3283 the setup review: what the level presentation_branded lets the business do, one truthful sentence."
   },
@@ -71558,7 +71558,7 @@
   "@setupLevelOutcomePurchasesFull": {
     "description": "#3283 the setup review: what the level purchases_full lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomePurchasesNone": "You will be able to run the space without recording your own purchases.",
+  "setupLevelOutcomePurchasesNone": "You will be able to run the business without recording your own purchases.",
   "@setupLevelOutcomePurchasesNone": {
     "description": "#3283 the setup review: what the level purchases_none lets the business do, one truthful sentence."
   },
@@ -71574,7 +71574,7 @@
   "@setupLevelOutcomeTaxVat": {
     "description": "#3283 the setup review: what the level tax_vat lets the business do, one truthful sentence."
   },
-  "setupLevelsApplied": "Your space now does what you chose.",
+  "setupLevelsApplied": "Your business now does what you chose.",
   "@setupLevelsApplied": {
     "description": "#2868 setup levels: setupLevelsApplied"
   },
@@ -71610,11 +71610,11 @@
       }
     }
   },
-  "setupLevelsIntro": "Tell us how your workspace works. Review what will change before applying your choices.",
+  "setupLevelsIntro": "Tell us how your business works. Review what will change before applying your choices.",
   "@setupLevelsIntro": {
     "description": "#2868 setup levels: setupLevelsIntro"
   },
-  "setupLevelsNoChange": "Nothing changes: the space already does this.",
+  "setupLevelsNoChange": "Nothing changes: your business already does this.",
   "@setupLevelsNoChange": {
     "description": "#2868 setup levels: setupLevelsNoChange"
   },
@@ -71626,7 +71626,7 @@
   "@setupLevelsPresets": {
     "description": "#2868 setup levels: setupLevelsPresets"
   },
-  "setupLevelsQuestions": "About your space",
+  "setupLevelsQuestions": "About your business",
   "@setupLevelsQuestions": {
     "description": "#2868 setup levels: setupLevelsQuestions"
   },
@@ -71643,15 +71643,15 @@
       }
     }
   },
-  "setupLevelsSwitchOff": "Your space no longer gets:",
+  "setupLevelsSwitchOff": "Your business no longer gets:",
   "@setupLevelsSwitchOff": {
     "description": "#3076 setup levels preview: setupLevelsSwitchOff"
   },
-  "setupLevelsSwitchOn": "Your space gets:",
+  "setupLevelsSwitchOn": "Your business gets:",
   "@setupLevelsSwitchOn": {
     "description": "#3076 setup levels preview: setupLevelsSwitchOn"
   },
-  "setupLevelsTitle": "What your space does",
+  "setupLevelsTitle": "What your business does",
   "@setupLevelsTitle": {
     "description": "#2868 setup levels: setupLevelsTitle"
   },
@@ -71750,6 +71750,30 @@
   "setupMilestoneNameMoney": "Ready for money",
   "@setupMilestoneNameMoney": {
     "description": "#3485 setupMilestoneName: the label for case 'money'."
+  },
+  "setupNeedsFeaturesAndMore": "It needs first: {features} and {count, plural, one{1 more} other{{count} more}}",
+  "@setupNeedsFeaturesAndMore": {
+    "description": "An addition that lacks features from several places: the first three by name and how many more",
+    "placeholders": {
+      "features": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setupNeedsLevel": "It needs first: {process}, {level}",
+  "@setupNeedsLevel": {
+    "description": "An addition that lacks a whole level of a process: the process and the level to choose first, by the names the page gives them",
+    "placeholders": {
+      "process": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
   },
   "setupNewMembersEditQuestions": "Write the questions",
   "@setupNewMembersEditQuestions": {
@@ -72252,7 +72276,7 @@
   "@setupQuestionApproveBookings": {
     "description": "#3485 setupQuestion: the label for case 'approve_bookings'."
   },
-  "setupQuestionAssociation": "The space is run by an association, a cooperative or a club",
+  "setupQuestionAssociation": "An association, a cooperative or a club runs the business",
   "@setupQuestionAssociation": {
     "description": "#3485 setupQuestion: the label for case 'association'."
   },
@@ -72292,7 +72316,7 @@
   "@setupQuestionMakesQuotes": {
     "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'makes_quotes'."
   },
-  "setupQuestionMembersOweMoney": "Members owe the space money (rent, passes, extras)",
+  "setupQuestionMembersOweMoney": "Members owe you money (rent, passes, extras)",
   "@setupQuestionMembersOweMoney": {
     "description": "#3485 setupQuestion: the label for case 'members_owe_money'."
   },
@@ -72372,7 +72396,7 @@
   "@setupReasonMembersOnly": {
     "description": "#3485 setupReason: the label for case 'members_only'."
   },
-  "setupReasonMembersOwe": "Because members owe the space money",
+  "setupReasonMembersOwe": "Because members owe you money",
   "@setupReasonMembersOwe": {
     "description": "#3485 setupReason: the label for case 'members_owe'."
   },
@@ -72416,7 +72440,7 @@
   "@setupReasonSharedPlaces": {
     "description": "#3485 setupReason: the label for case 'shared_places'."
   },
-  "setupReasonSmallCommunity": "Because the community is small",
+  "setupReasonSmallCommunity": "Because there are no committees and no approvals by several people",
   "@setupReasonSmallCommunity": {
     "description": "#3485 setupReason: the label for case 'small_community'."
   },

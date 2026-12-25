@@ -54792,7 +54792,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupGuideLater => 'Für ein späteres Ziel';
 
   @override
-  String get setupGuideLevelsLink => 'Wählen, was Ihr Raum tut';
+  String get setupGuideLevelsLink => 'Wählen, was Ihr Unternehmen tut';
 
   @override
   String get setupGuideMarkDone => 'Als erledigt markieren';
@@ -55076,11 +55076,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupLevelOutcomeAssistantOff =>
-      'Sie können den Bereich führen, ohne dass ein Assistent auf seine Daten zugreift.';
+      'Sie können das Unternehmen führen, ohne dass ein Assistent auf seine Daten zugreift.';
 
   @override
   String get setupLevelOutcomeAssistantOn =>
-      'Sie können einen Assistenten Ihrer Wahl im Bereich für Sie handeln lassen und Abläufe aufzeichnen, die andere anleiten.';
+      'Sie können einen Assistenten Ihrer Wahl für Sie handeln lassen und Abläufe aufzeichnen, die andere anleiten.';
 
   @override
   String get setupLevelOutcomeBookingsMeasured =>
@@ -55112,7 +55112,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupLevelOutcomeMoneyNone =>
-      'Sie können den Bereich ganz ohne Geld in der App führen.';
+      'Sie können das Unternehmen ganz ohne Geld in der App führen.';
 
   @override
   String get setupLevelOutcomeMoneyStatements =>
@@ -55120,7 +55120,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupLevelOutcomeOperationsAdvanced =>
-      'Sie können Änderungen in einer Entwicklungskopie erproben, sie übernehmen und Konfiguration zwischen Bereichen übertragen.';
+      'Sie können Änderungen in einer Entwicklungskopie erproben, sie übernehmen und Konfiguration zwischen Unternehmen übertragen.';
 
   @override
   String get setupLevelOutcomeOperationsBasic =>
@@ -55128,7 +55128,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupLevelOutcomeOperationsInsight =>
-      'Sie können eine Übersicht des Bereichs sehen und eigene Berichte gestalten.';
+      'Sie können eine Übersicht des Unternehmens sehen und eigene Berichte gestalten.';
 
   @override
   String get setupLevelOutcomePaymentsOff =>
@@ -55144,7 +55144,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupLevelOutcomePresentationBranded =>
-      'Sie können dem Bereich Ihre eigenen Farben und Ihre eigenen Begriffe geben.';
+      'Sie können dem Unternehmen Ihre eigenen Farben und Ihre eigenen Begriffe geben.';
 
   @override
   String get setupLevelOutcomePresentationPublic =>
@@ -55160,7 +55160,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupLevelOutcomePurchasesNone =>
-      'Sie können den Bereich führen, ohne Ihre eigenen Einkäufe zu erfassen.';
+      'Sie können das Unternehmen führen, ohne Ihre eigenen Einkäufe zu erfassen.';
 
   @override
   String get setupLevelOutcomeTaxBooks =>
@@ -55175,7 +55175,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie können Umsatzsteuersätze auf Rechnungen und Einkäufe anwenden und Ihre Umsatzsteuererklärungen vorbereiten.';
 
   @override
-  String get setupLevelsApplied => 'Ihr Raum tut jetzt, was Sie gewählt haben.';
+  String get setupLevelsApplied =>
+      'Ihr Unternehmen tut jetzt, was Sie gewählt haben.';
 
   @override
   String get setupLevelsApply => 'Anwenden';
@@ -55202,11 +55203,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupLevelsIntro =>
-      'Beschreiben Sie, wie Ihr Arbeitsbereich funktioniert. Prüfen Sie die Änderungen, bevor Sie Ihre Auswahl übernehmen.';
+      'Beschreiben Sie, wie Ihr Unternehmen funktioniert. Prüfen Sie die Änderungen, bevor Sie Ihre Auswahl übernehmen.';
 
   @override
   String get setupLevelsNoChange =>
-      'Nichts ändert sich: Der Raum tut das bereits.';
+      'Nichts ändert sich: Ihr Unternehmen tut das bereits.';
 
   @override
   String get setupLevelsOutcomeTitle => 'Mit dieser Änderung:';
@@ -55215,7 +55216,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupLevelsPresets => 'Schnellstart';
 
   @override
-  String get setupLevelsQuestions => 'Über Ihren Raum';
+  String get setupLevelsQuestions => 'Über Ihr Unternehmen';
 
   @override
   String get setupLevelsSeeDemo => 'In der Demo ansehen';
@@ -55226,13 +55227,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get setupLevelsSwitchOff => 'Ihr Raum erhält nicht mehr:';
+  String get setupLevelsSwitchOff => 'Ihr Unternehmen erhält nicht mehr:';
 
   @override
-  String get setupLevelsSwitchOn => 'Ihr Raum erhält:';
+  String get setupLevelsSwitchOn => 'Ihr Unternehmen erhält:';
 
   @override
-  String get setupLevelsTitle => 'Was Ihr Raum tut';
+  String get setupLevelsTitle => 'Was Ihr Unternehmen tut';
 
   @override
   String get setupLimitsPerMember =>
@@ -55305,6 +55306,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupMilestoneNameMoney => 'Bereit für Zahlungen';
+
+  @override
+  String setupNeedsFeaturesAndMore(String features, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weitere',
+      one: '1 weitere',
+    );
+    return 'Zuerst nötig: $features und $_temp0';
+  }
+
+  @override
+  String setupNeedsLevel(String process, String level) {
+    return 'Zuerst nötig: $process, $level';
+  }
 
   @override
   String get setupNewMembersEditQuestions => 'Fragen verfassen';
@@ -55718,7 +55735,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupQuestionAssociation =>
-      'Ein Verein, eine Genossenschaft oder ein Club betreibt den Raum';
+      'Ein Verein, eine Genossenschaft oder ein Club betreibt das Unternehmen';
 
   @override
   String get setupQuestionBooksPlaces => 'Bei Ihnen werden Plätze gebucht';
@@ -55751,7 +55768,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupQuestionMembersOweMoney =>
-      'Mitglieder schulden dem Raum Geld (Miete, Karten, Extras)';
+      'Mitglieder schulden Ihnen Geld (Miete, Karten, Extras)';
 
   @override
   String get setupQuestionOrganised =>
@@ -55819,7 +55836,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupReasonMembersOnly => 'Weil es keine öffentliche Seite gibt';
 
   @override
-  String get setupReasonMembersOwe => 'Weil Mitglieder dem Raum Geld schulden';
+  String get setupReasonMembersOwe => 'Weil Mitglieder Ihnen Geld schulden';
 
   @override
   String get setupReasonNoMoney => 'Weil kein Geld fließt';
@@ -55855,7 +55872,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupReasonSharedPlaces => 'Weil Mitglieder die Plätze teilen';
 
   @override
-  String get setupReasonSmallCommunity => 'Weil die Gemeinschaft klein ist';
+  String get setupReasonSmallCommunity =>
+      'Weil es keine Gremien und keine Freigaben durch mehrere gibt';
 
   @override
   String get setupReasonStartSimple => 'Weil Sie einfach beginnen möchten';
