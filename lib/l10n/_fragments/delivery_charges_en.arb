@@ -11,5 +11,94 @@
   "searchWordsFunctionDeliveryCharges": "shipping, postage, freight, packing, handling, surcharge",
   "@searchWordsFunctionDeliveryCharges": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Delivery charges\"; words a person would type, not a translation"
+  },
+  "documentChargesTitle": "Delivery charges",
+  "@documentChargesTitle": {
+    "description": "title of the block under the lines of a quote or an order with its freight, packing and handling"
+  },
+  "documentChargeAdd": "Add a charge",
+  "@documentChargeAdd": {
+    "description": "button that opens the list of the delivery charges of the business"
+  },
+  "documentChargeAmount": "Amount before VAT",
+  "@documentChargeAmount": {
+    "description": "field: the amount of a delivery charge a person typed, without VAT"
+  },
+  "documentChargeAutomatic": "Comes by itself; worked out when the document is saved.",
+  "@documentChargeAutomatic": {
+    "description": "under a delivery charge the server added: why it has no field for its amount"
+  },
+  "documentChargeNextSave": "“{label}” comes with the next save.",
+  "@documentChargeNextSave": {
+    "description": "a delivery charge that comes by itself was asked for again; label is its name",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "documentChargeRemove": "Remove “{label}”",
+  "@documentChargeRemove": {
+    "description": "tooltip of the button that takes a delivery charge off the document; label is its name",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "documentChargesStoppedBy": "No delivery charges here: stopped by the {source}.",
+  "@documentChargesStoppedBy": {
+    "description": "the block of the delivery charges when they are stopped; source names the level, for example customer or customer group",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "documentChargeRefused": "“{label}” was not saved: delivery charges are stopped ({source}).",
+  "@documentChargeRefused": {
+    "description": "a save is refused because of a delivery charge; label is its name, source the level that stops it",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "documentChargeIncomplete": "the delivery charge “{label}” is not complete",
+  "@documentChargeIncomplete": {
+    "description": "a save is refused because a delivery charge lacks something; label is its name",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "documentChargeVatFollows": "VAT as on the goods",
+  "@documentChargeVatFollows": {
+    "description": "how a delivery charge is taxed: at the rates of the goods it goes with"
+  },
+  "documentChargeVatOwn": "VAT {rate}",
+  "@documentChargeVatOwn": {
+    "description": "how a delivery charge is taxed: at one rate; rate arrives formatted with its percent sign",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "documentChargePart": "{amount} at {rate}",
+  "@documentChargePart": {
+    "description": "one part of a delivery charge shared over several VAT rates; both arrive formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
   }
 }

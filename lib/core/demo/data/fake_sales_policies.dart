@@ -61,6 +61,22 @@ class FakeSalesPolicyRepository implements SalesPolicyRepository {
     return holds(workspaceId, scope, id);
   }
 
+  /// What the customers and groups say of the delivery charges, as a seed or a test sets it; the others inherit.
+  final Map<(SalesPolicyScope, String), bool> charges = {};
+
+  /// What the business itself says of the delivery charges; null: they are allowed.
+  bool? Function() businessCharges = () => null;
+
+  @override
+  Future<PartialDelivery> deliveryCharges(String workspaceId, SalesPolicyScope scope, String? id) async {
+    _check();
+    final group = scope == SalesPolicyScope.customer && id != null ? groupIdOf(workspaceId, id) : id;
+    return PartialDelivery.standard
+        .under(SalesPolicySource.workspace, own: businessCharges())
+        .under(SalesPolicySource.group, own: charges[(SalesPolicyScope.group, group ?? '')])
+        .under(SalesPolicySource.customer, own: scope == SalesPolicyScope.customer ? charges[(scope, id ?? '')] : null);
+  }
+
   @override
   Future<void> setPartialDelivery(
     String workspaceId,

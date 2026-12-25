@@ -20,6 +20,7 @@ import '../../providers/line_unit_offer.dart';
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
 import '../screens/money_view_data.dart';
 import 'commercial_document_draft.dart';
+import 'document_charges_block.dart';
 import 'document_composer_words.dart';
 import 'document_customer_field.dart';
 import 'document_lines_room.dart';
@@ -35,6 +36,7 @@ import 'standalone_line_editor.dart';
 import 'standalone_line_form.dart';
 
 export 'commercial_document_draft.dart';
+export 'document_charges_block.dart' show RefusalOfCharges;
 export 'document_composer_words.dart';
 
 /// The fields and the lines of a commercial document: the customer, two dates, the buyer's reference and order, the notes where the
@@ -61,6 +63,7 @@ class DocumentComposer extends ConsumerWidget {
     this.priceFacts,
     this.dateField,
     this.linesLead,
+    this.charges,
   });
 
   final String workspaceId;
@@ -109,6 +112,10 @@ class DocumentComposer extends ConsumerWidget {
   /// A third date of the document (the day a quote's customer wants the goods by), under the two it always has; null:
   /// none.
   final Widget? dateField;
+
+  /// The delivery charges of the document, with what it says itself of them (null: its customer's word holds); null
+  /// where the document has none (an invoice).
+  final ({bool? own})? charges;
 
   /// Shown above the lines, for what a screen offers to put on them (an invoice's open rentals); null: nothing.
   final Widget? linesLead;
@@ -160,6 +167,8 @@ class DocumentComposer extends ConsumerWidget {
     final makesServices = featureOn(keys, 'services', byDefault: true) && MoneyViewData.mayManageServices(ref);
     final namesPieces = pieces && featureOn(keys, 'stockTags', byDefault: false);
     final units = ref.watch(lineUnitOfferProvider((workspaceId: workspaceId, itemId: null, supplierId: null, use: LineUnitUse.sell, builtIn: const <LineUnit>[]))).units;
+    // a draft read with charges keeps them out of sight, and out of the save, while the feature is off
+    draft.charges.on = featureOn(keys, 'deliveryCharges', byDefault: false);
     final dated = lineDay != null && draft.showsDays(lineDay?.ofDocument);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -234,6 +243,16 @@ class DocumentComposer extends ConsumerWidget {
           label: Text(l.standaloneInvoiceAddLine),
         ),
         if (draft.numberStep != null) NumberedLinesFooter(key: ValueKey('$p-line-numbers'), keyPrefix: p, draft: draft, enabled: !locked, onChanged: onChanged),
+        if (charges case final said? when draft.charges.on)
+          DocumentChargesBlock(
+            key: ValueKey('$p-charges-block'),
+            workspaceId: workspaceId,
+            keyPrefix: p,
+            draft: draft,
+            own: said.own,
+            locked: locked,
+            onChanged: onChanged,
+          ),
       ],
     );
   }

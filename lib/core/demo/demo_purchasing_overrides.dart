@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'package:deskilo/features/money/data/in_memory_charge_code_repository.dart';
+import 'package:deskilo/features/money/providers/charge_code_providers.dart';
 import 'package:deskilo/features/money/providers/company_lookup_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
@@ -61,6 +63,8 @@ List<Override> demoPurchasingOverrides(
       (ref) => fixture == null ? InMemoryTakeOnRepository() : DemoTakeOns.of(ref, fixture).files,
     ),
     takeOnExampleProvider.overrideWith((ref) => fixture == null ? null : DemoTakeOns.of(ref, fixture).example),
+    // the business's kinds of delivery charge: freight that comes by itself, packing a person adds
+    chargeCodeRepositoryProvider.overrideWith((ref) => InMemoryChargeCodes.starter()),
     // #4522 -- the business's payment-term profiles, kept in memory; #4051 its default is net 10, as its invoices fall due
     paymentTermProfileRepositoryProvider.overrideWith(
       (ref) => InMemoryPaymentTermProfiles.starter(demoOpenSpace(ref).id, netTen: true),

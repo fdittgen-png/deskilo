@@ -2,13 +2,22 @@
 //
 // The delivery charges of a quote or an order while it is composed: what the lines and the headers keep and send, and the
 // block "Charges" under the lines.
+import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/core/features/enabled_feature_keys.dart';
+import 'package:deskilo/features/money/data/in_memory_charge_code_repository.dart';
 import 'package:deskilo/features/money/domain/customer_order_header.dart';
 import 'package:deskilo/features/money/domain/customer_quote_header.dart';
 import 'package:deskilo/features/money/domain/document_charge.dart';
+import 'package:deskilo/features/money/domain/sales_policy.dart';
 import 'package:deskilo/features/money/domain/standalone_line.dart';
 import 'package:deskilo/features/money/presentation/standalone/document_charges.dart';
+import 'package:deskilo/features/money/providers/charge_code_providers.dart';
+import 'package:deskilo/features/money/providers/sales_policy_providers.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'unfinished_draft_bench.dart';
 
 const _group = '11111111-1111-4111-8111-111111111111';
 
@@ -82,8 +91,106 @@ void main() {
     });
 
     test('while the feature is off no charge is sent', () {
-      final charges = DocumentCharges()..take([_line('c1', '10')]);
+      final charges = DocumentCharges()
+        ..on = false
+        ..take([_line('c1', '10')]);
       expect(charges.toLines('en', const {}), isEmpty);
+    });
+  });
+
+  group('the block under the lines of an order', () {
+    const mug = StandaloneLine(
+      description: 'Mug',
+      quantity: '2',
+      unitCode: 'piece',
+      unitLabel: 'pc',
+      unEceCode: 'C62',
+      unitPrice: '8',
+      lineNo: '10',
+    );
+
+    /// Opens the order with [charges] after its one line, with the feature [on].
+    Future<UnfinishedDraftBench> open(
+      WidgetTester tester, {
+      List<StandaloneLine> charges = const [],
+      bool on = true,
+      PartialDelivery held = PartialDelivery.standard,
+      CustomerOrderHeader? header,
+    }) => openUnfinishedDraft(
+      tester,
+      Routes.moneyOrderEdit('order-1'),
+      width: 1280,
+      lines: [mug, ...charges],
+      orderHeader: header,
+      extra: [
+        enabledFeatureKeysProvider.overrideWithValue({'salesOrders', if (on) 'deliveryCharges'}),
+        chargeCodeRepositoryProvider.overrideWithValue(InMemoryChargeCodes.starter()),
+        deliveryChargesPolicyProvider.overrideWith((ref, key) async => held),
+      ],
+    );
+
+    /// Scrolls to the control [key] and taps it.
+    Future<void> tapAt(WidgetTester tester, String key) async {
+      await tester.ensureVisible(find.byKey(ValueKey(key)));
+      await tapDraft(tester, key);
+    }
+
+    testWidgets('a charge that came by itself has no field, stands in no line, and counts in the total', (tester) async {
+      await open(tester, charges: [_line('c1', '10', no: '20')]);
+      expect(find.byKey(const ValueKey('order-charge-0-automatic')), findsOneWidget);
+      expect(find.byKey(const ValueKey('order-charge-0-amount')), findsNothing);
+      expect(find.byKey(const ValueKey('order-line-editor-1')), findsNothing);
+      expect(find.textContaining('26.00'), findsWidgets);
+    });
+
+    testWidgets('one split over two rates is one row with its parts', (tester) async {
+      await open(tester, charges: [_line('c1', '6', no: '20'), _line('c2', '4', no: '30')]);
+      expect(find.byKey(const ValueKey('order-charge-0-parts')), findsOneWidget);
+      expect(find.byKey(const ValueKey('order-charge-1-remove')), findsNothing);
+    });
+
+    testWidgets('a typed charge starts at the amount of its code and is saved with its key', (tester) async {
+      final bench = await open(tester);
+      await tapAt(tester, 'order-add-charge');
+      await tapDraft(tester, 'order-add-charge-PACKING');
+      expect(draftField(tester, 'order-charge-0-amount').controller.text, startsWith('5'));
+      await tester.enterText(find.byKey(const ValueKey('order-charge-0-amount')), '7');
+      await tapDraft(tester, 'order-save-draft');
+      final stored = (await bench.orders.orderById(bench.workspaceId, 'order-1')).draft!.lines.last;
+      expect((stored.unitPrice, stored.charge?.code, stored.charge?.auto), ('7', 'PACKING', false));
+    });
+
+    testWidgets('removed it is declined; asked for again it comes with the next save', (tester) async {
+      final bench = await open(tester, charges: [_line('c1', '10', no: '20')]);
+      Future<List<String>?> declined() async =>
+          (await bench.orders.orderById(bench.workspaceId, 'order-1')).draftHeader.chargesDeclined;
+      await tapAt(tester, 'order-charge-0-remove');
+      await tapDraft(tester, 'order-save-draft');
+      expect(await declined(), ['FREIGHT']);
+      await tapAt(tester, 'order-add-charge');
+      await tapDraft(tester, 'order-add-charge-FREIGHT');
+      expect(find.byKey(const ValueKey('order-charge-asked-FREIGHT')), findsOneWidget);
+      await tapDraft(tester, 'order-save-draft');
+      expect(await declined(), isEmpty);
+    });
+
+    testWidgets('stopped by the customer it says so and offers nothing', (tester) async {
+      await open(tester, held: const PartialDelivery(allowed: false, source: SalesPolicySource.customer));
+      expect(find.text('No delivery charges here: stopped by the customer.'), findsOneWidget);
+      expect(find.byKey(const ValueKey('order-add-charge')), findsNothing);
+    });
+
+    testWidgets('the word of the order holds over its customer', (tester) async {
+      await open(tester, header: const CustomerOrderHeader({'policies': {'delivery_charges': false}}));
+      expect(find.text('No delivery charges here: stopped by the order.'), findsOneWidget);
+    });
+
+    testWidgets('with the feature off nothing is shown and no charge is sent', (tester) async {
+      final bench = await open(tester, on: false, charges: [_line('c1', '10', no: '20')]);
+      expect(find.byKey(const ValueKey('order-charges')), findsNothing);
+      await tapDraft(tester, 'order-save-draft');
+      final stored = (await bench.orders.orderById(bench.workspaceId, 'order-1')).draft!.lines;
+      expect(stored.map((l) => l.charge), [null]);
     });
   });
 }

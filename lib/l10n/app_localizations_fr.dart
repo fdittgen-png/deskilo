@@ -15938,14 +15938,65 @@ class AppLocalizationsFr extends AppLocalizations {
   String get documentBuyerNoAddress => 'Pas encore d’adresse';
 
   @override
+  String get documentChargeAdd => 'Ajouter des frais';
+
+  @override
+  String get documentChargeAmount => 'Montant hors TVA';
+
+  @override
+  String get documentChargeAutomatic =>
+      'Ajoutés automatiquement ; calculés à l’enregistrement.';
+
+  @override
+  String documentChargeIncomplete(String label) {
+    return 'les frais de livraison « $label » sont incomplets';
+  }
+
+  @override
+  String documentChargeNextSave(String label) {
+    return '« $label » arrive au prochain enregistrement.';
+  }
+
+  @override
+  String documentChargePart(String amount, String rate) {
+    return '$amount à $rate';
+  }
+
+  @override
+  String documentChargeRefused(String label, String source) {
+    return '« $label » n’a pas été enregistré : les frais de livraison sont bloqués ($source).';
+  }
+
+  @override
+  String documentChargeRemove(String label) {
+    return 'Retirer « $label »';
+  }
+
+  @override
   String documentChargeStopped(String number, String source) {
     return 'ligne $number : les frais de livraison sont bloqués ($source)';
+  }
+
+  @override
+  String get documentChargeVatFollows => 'TVA comme les marchandises';
+
+  @override
+  String documentChargeVatOwn(String rate) {
+    return 'TVA $rate';
   }
 
   @override
   String documentChargesOff(String number) {
     return 'ligne $number : les frais de livraison sont désactivés';
   }
+
+  @override
+  String documentChargesStoppedBy(String source) {
+    return 'Pas de frais de livraison ici, bloqués par : $source.';
+  }
+
+  @override
+  String get documentChargesTitle => 'Frais de livraison';
 
   @override
   String get documentCustomerNew => 'Nouveau client';

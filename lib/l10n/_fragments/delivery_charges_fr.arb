@@ -2,5 +2,17 @@
   "@@locale": "fr",
   "featureDeliveryChargesTitle": "Frais de livraison",
   "featureDeliveryChargesDesc": "Le transport, l’emballage et la manutention s’ajoutent aux devis et aux commandes avec la bonne TVA : d’eux-mêmes là où vous l’avez réglé, ou saisis à la main. Une ligne, une commande, un client ou un groupe peut en être dispensé.",
-  "searchWordsFunctionDeliveryCharges": "frais de port, transport, emballage, manutention, expédition"
+  "searchWordsFunctionDeliveryCharges": "frais de port, transport, emballage, manutention, expédition",
+  "documentChargesTitle": "Frais de livraison",
+  "documentChargeAdd": "Ajouter des frais",
+  "documentChargeAmount": "Montant hors TVA",
+  "documentChargeAutomatic": "Ajoutés automatiquement ; calculés à l’enregistrement.",
+  "documentChargeNextSave": "« {label} » arrive au prochain enregistrement.",
+  "documentChargeRemove": "Retirer « {label} »",
+  "documentChargesStoppedBy": "Pas de frais de livraison ici, bloqués par : {source}.",
+  "documentChargeRefused": "« {label} » n’a pas été enregistré : les frais de livraison sont bloqués ({source}).",
+  "documentChargeIncomplete": "les frais de livraison « {label} » sont incomplets",
+  "documentChargeVatFollows": "TVA comme les marchandises",
+  "documentChargeVatOwn": "TVA {rate}",
+  "documentChargePart": "{amount} à {rate}"
 }

@@ -15920,14 +15920,65 @@ class AppLocalizationsDe extends AppLocalizations {
   String get documentBuyerNoAddress => 'Noch keine Adresse';
 
   @override
+  String get documentChargeAdd => 'Kosten hinzufügen';
+
+  @override
+  String get documentChargeAmount => 'Betrag ohne MwSt.';
+
+  @override
+  String get documentChargeAutomatic =>
+      'Kommt von selbst; wird beim Speichern berechnet.';
+
+  @override
+  String documentChargeIncomplete(String label) {
+    return 'die Lieferkosten „$label“ sind nicht vollständig';
+  }
+
+  @override
+  String documentChargeNextSave(String label) {
+    return '„$label“ kommt beim nächsten Speichern dazu.';
+  }
+
+  @override
+  String documentChargePart(String amount, String rate) {
+    return '$amount zu $rate';
+  }
+
+  @override
+  String documentChargeRefused(String label, String source) {
+    return '„$label“ wurde nicht gespeichert: Lieferkosten sind gestoppt ($source).';
+  }
+
+  @override
+  String documentChargeRemove(String label) {
+    return '„$label“ entfernen';
+  }
+
+  @override
   String documentChargeStopped(String number, String source) {
     return 'Zeile $number: Lieferzuschläge sind gesperrt ($source)';
+  }
+
+  @override
+  String get documentChargeVatFollows => 'MwSt. wie bei der Ware';
+
+  @override
+  String documentChargeVatOwn(String rate) {
+    return 'MwSt. $rate';
   }
 
   @override
   String documentChargesOff(String number) {
     return 'Zeile $number: Lieferzuschläge sind ausgeschaltet';
   }
+
+  @override
+  String documentChargesStoppedBy(String source) {
+    return 'Hier keine Lieferkosten, gestoppt durch: $source.';
+  }
+
+  @override
+  String get documentChargesTitle => 'Lieferkosten';
 
   @override
   String get documentCustomerNew => 'Neuer Kunde';

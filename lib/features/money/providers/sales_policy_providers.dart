@@ -22,3 +22,9 @@ final partialDeliveryProvider = FutureProvider.autoDispose.family<PartialDeliver
   (ref, key) => ref.watch(billingCustomerRepositoryProvider).policies.partialDelivery(key.workspaceId, key.scope, key.id),
   retry: (_, _) => null,
 );
+
+/// What holds for the delivery charges at one level, read like [partialDeliveryProvider].
+final deliveryChargesPolicyProvider = FutureProvider.autoDispose.family<PartialDelivery, SalesPolicyKey>(
+  (ref, key) => ref.watch(billingCustomerRepositoryProvider).policies.deliveryCharges(key.workspaceId, key.scope, key.id),
+  retry: (_, _) => null,
+);

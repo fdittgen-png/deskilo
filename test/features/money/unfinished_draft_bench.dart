@@ -11,6 +11,7 @@ import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
+import 'package:deskilo/features/money/domain/customer_order_header.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quotes_screen.dart';
@@ -65,13 +66,14 @@ EditableText draftField(WidgetTester tester, String key) =>
     tester.widget(find.descendant(of: find.byKey(ValueKey(key)), matching: find.byType(EditableText)));
 
 /// Opens [address] in a window [width] wide, over a half written `quote-1` and a half written `order-1`.
-/// [lines] stand in place of the half written ones, and [extra] adds to what the pages read.
+/// [orderHeader] is the header of the order, [lines] stand in place of the half written ones, and [extra] adds to what the pages read.
 Future<UnfinishedDraftBench> openUnfinishedDraft(
   WidgetTester tester,
   String address, {
   required double width,
   List<StandaloneLine>? lines,
   List<Override> extra = const [],
+  CustomerOrderHeader? orderHeader,
 }) async {
   tester.view
     ..physicalSize = Size(width, 900)
@@ -135,7 +137,7 @@ Future<UnfinishedDraftBench> openUnfinishedDraft(
       lines: lines ?? _lines,
     ),
   );
-  await orders.saveDraft(workspaceId, input: OrderDraftInput(subjectId: 'c-1', orderedOn: today, lines: lines ?? _lines));
+  await orders.saveDraft(workspaceId, input: OrderDraftInput(subjectId: 'c-1', orderedOn: today, lines: lines ?? _lines, header: orderHeader));
   router.go(address);
   await settleDraft(tester);
   return (quotes: quotes, orders: orders, workspaceId: workspaceId);

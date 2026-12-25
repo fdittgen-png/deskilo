@@ -15764,14 +15764,65 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentBuyerNoAddress => 'No address yet';
 
   @override
+  String get documentChargeAdd => 'Add a charge';
+
+  @override
+  String get documentChargeAmount => 'Amount before VAT';
+
+  @override
+  String get documentChargeAutomatic =>
+      'Comes by itself; worked out when the document is saved.';
+
+  @override
+  String documentChargeIncomplete(String label) {
+    return 'the delivery charge “$label” is not complete';
+  }
+
+  @override
+  String documentChargeNextSave(String label) {
+    return '“$label” comes with the next save.';
+  }
+
+  @override
+  String documentChargePart(String amount, String rate) {
+    return '$amount at $rate';
+  }
+
+  @override
+  String documentChargeRefused(String label, String source) {
+    return '“$label” was not saved: delivery charges are stopped ($source).';
+  }
+
+  @override
+  String documentChargeRemove(String label) {
+    return 'Remove “$label”';
+  }
+
+  @override
   String documentChargeStopped(String number, String source) {
     return 'line $number: delivery charges are stopped ($source)';
+  }
+
+  @override
+  String get documentChargeVatFollows => 'VAT as on the goods';
+
+  @override
+  String documentChargeVatOwn(String rate) {
+    return 'VAT $rate';
   }
 
   @override
   String documentChargesOff(String number) {
     return 'line $number: delivery charges are switched off';
   }
+
+  @override
+  String documentChargesStoppedBy(String source) {
+    return 'No delivery charges here: stopped by the $source.';
+  }
+
+  @override
+  String get documentChargesTitle => 'Delivery charges';
 
   @override
   String get documentCustomerNew => 'New customer';

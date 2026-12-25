@@ -2,5 +2,17 @@
   "@@locale": "it",
   "featureDeliveryChargesTitle": "Spese di consegna",
   "featureDeliveryChargesDesc": "Trasporto, imballaggio e movimentazione si aggiungono a preventivi e ordini con l’IVA giusta: da soli dove lo ha impostato, oppure inseriti a mano. Una riga, un ordine, un cliente o un gruppo può esserne esente.",
-  "searchWordsFunctionDeliveryCharges": "spese di spedizione, trasporto, imballaggio, corriere"
+  "searchWordsFunctionDeliveryCharges": "spese di spedizione, trasporto, imballaggio, corriere",
+  "documentChargesTitle": "Spese di consegna",
+  "documentChargeAdd": "Aggiungi una spesa",
+  "documentChargeAmount": "Importo senza IVA",
+  "documentChargeAutomatic": "Si aggiunge da sola; calcolata al salvataggio.",
+  "documentChargeNextSave": "«{label}» arriva al prossimo salvataggio.",
+  "documentChargeRemove": "Togli «{label}»",
+  "documentChargesStoppedBy": "Qui niente spese di consegna, bloccate da: {source}.",
+  "documentChargeRefused": "«{label}» non è stata salvata: le spese di consegna sono bloccate ({source}).",
+  "documentChargeIncomplete": "la spesa di consegna «{label}» è incompleta",
+  "documentChargeVatFollows": "IVA come la merce",
+  "documentChargeVatOwn": "IVA {rate}",
+  "documentChargePart": "{amount} al {rate}"
 }

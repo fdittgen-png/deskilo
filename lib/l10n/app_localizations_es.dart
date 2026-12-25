@@ -15862,14 +15862,64 @@ class AppLocalizationsEs extends AppLocalizations {
   String get documentBuyerNoAddress => 'Aún sin dirección';
 
   @override
+  String get documentChargeAdd => 'Añadir un gasto';
+
+  @override
+  String get documentChargeAmount => 'Importe sin IVA';
+
+  @override
+  String get documentChargeAutomatic => 'Se añade solo; se calcula al guardar.';
+
+  @override
+  String documentChargeIncomplete(String label) {
+    return 'el gasto de entrega «$label» está incompleto';
+  }
+
+  @override
+  String documentChargeNextSave(String label) {
+    return '«$label» llega al guardar de nuevo.';
+  }
+
+  @override
+  String documentChargePart(String amount, String rate) {
+    return '$amount al $rate';
+  }
+
+  @override
+  String documentChargeRefused(String label, String source) {
+    return '«$label» no se guardó: los gastos de entrega están detenidos ($source).';
+  }
+
+  @override
+  String documentChargeRemove(String label) {
+    return 'Quitar «$label»';
+  }
+
+  @override
   String documentChargeStopped(String number, String source) {
     return 'línea $number: los gastos de envío están bloqueados ($source)';
+  }
+
+  @override
+  String get documentChargeVatFollows => 'IVA como la mercancía';
+
+  @override
+  String documentChargeVatOwn(String rate) {
+    return 'IVA $rate';
   }
 
   @override
   String documentChargesOff(String number) {
     return 'línea $number: los gastos de envío están desactivados';
   }
+
+  @override
+  String documentChargesStoppedBy(String source) {
+    return 'Aquí no hay gastos de entrega, detenidos por: $source.';
+  }
+
+  @override
+  String get documentChargesTitle => 'Gastos de entrega';
 
   @override
   String get documentCustomerNew => 'Nuevo cliente';

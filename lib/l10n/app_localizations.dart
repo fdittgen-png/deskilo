@@ -23843,17 +23843,89 @@ abstract class AppLocalizations {
   /// **'No address yet'**
   String get documentBuyerNoAddress;
 
+  /// button that opens the list of the delivery charges of the business
+  ///
+  /// In en, this message translates to:
+  /// **'Add a charge'**
+  String get documentChargeAdd;
+
+  /// field: the amount of a delivery charge a person typed, without VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Amount before VAT'**
+  String get documentChargeAmount;
+
+  /// under a delivery charge the server added: why it has no field for its amount
+  ///
+  /// In en, this message translates to:
+  /// **'Comes by itself; worked out when the document is saved.'**
+  String get documentChargeAutomatic;
+
+  /// a save is refused because a delivery charge lacks something; label is its name
+  ///
+  /// In en, this message translates to:
+  /// **'the delivery charge “{label}” is not complete'**
+  String documentChargeIncomplete(String label);
+
+  /// a delivery charge that comes by itself was asked for again; label is its name
+  ///
+  /// In en, this message translates to:
+  /// **'“{label}” comes with the next save.'**
+  String documentChargeNextSave(String label);
+
+  /// one part of a delivery charge shared over several VAT rates; both arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} at {rate}'**
+  String documentChargePart(String amount, String rate);
+
+  /// a save is refused because of a delivery charge; label is its name, source the level that stops it
+  ///
+  /// In en, this message translates to:
+  /// **'“{label}” was not saved: delivery charges are stopped ({source}).'**
+  String documentChargeRefused(String label, String source);
+
+  /// tooltip of the button that takes a delivery charge off the document; label is its name
+  ///
+  /// In en, this message translates to:
+  /// **'Remove “{label}”'**
+  String documentChargeRemove(String label);
+
   /// a quote or order is not saved: a delivery charge a person typed stands where a level stops delivery charges; number is the position of the line and arrives formatted, source names the level
   ///
   /// In en, this message translates to:
   /// **'line {number}: delivery charges are stopped ({source})'**
   String documentChargeStopped(String number, String source);
 
+  /// how a delivery charge is taxed: at the rates of the goods it goes with
+  ///
+  /// In en, this message translates to:
+  /// **'VAT as on the goods'**
+  String get documentChargeVatFollows;
+
+  /// how a delivery charge is taxed: at one rate; rate arrives formatted with its percent sign
+  ///
+  /// In en, this message translates to:
+  /// **'VAT {rate}'**
+  String documentChargeVatOwn(String rate);
+
   /// a quote or order is not saved: it has a delivery charge a person typed and the feature is off; number is the position of the line and arrives formatted
   ///
   /// In en, this message translates to:
   /// **'line {number}: delivery charges are switched off'**
   String documentChargesOff(String number);
+
+  /// the block of the delivery charges when they are stopped; source names the level, for example customer or customer group
+  ///
+  /// In en, this message translates to:
+  /// **'No delivery charges here: stopped by the {source}.'**
+  String documentChargesStoppedBy(String source);
+
+  /// title of the block under the lines of a quote or an order with its freight, packing and handling
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery charges'**
+  String get documentChargesTitle;
 
   /// Last row of the list of the customer field: opens the form of a new billing customer, who is then chosen.
   ///

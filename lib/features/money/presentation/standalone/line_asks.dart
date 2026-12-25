@@ -96,6 +96,10 @@ extension DocumentAsks on CommercialDocumentDraft {
       final part = standaloneLineMissing(key);
       final place = int.tryParse(part?.position ?? '');
       if (part == null || place == null || place < 1) continue;
+      if (stored.elementAtOrNull(place - 1)?.charge case final charge?) {
+        charges.rows.where((row) => row.charge.group == charge.group).firstOrNull?.asked = true;
+        continue;
+      }
       final line = place <= stored.length
           ? lines.where((l) => l.lineId != null && l.lineId == stored[place - 1].lineId).firstOrNull
           : lines.elementAtOrNull(place - 1);

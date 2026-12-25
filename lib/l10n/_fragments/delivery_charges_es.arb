@@ -2,5 +2,17 @@
   "@@locale": "es",
   "featureDeliveryChargesTitle": "Gastos de entrega",
   "featureDeliveryChargesDesc": "El transporte, el embalaje y la manipulación se añaden a los presupuestos y pedidos con el IVA correcto: por sí solos donde lo haya configurado, o escritos a mano. Una línea, un pedido, un cliente o un grupo puede quedar exento.",
-  "searchWordsFunctionDeliveryCharges": "gastos de envío, portes, embalaje, transporte, mensajería"
+  "searchWordsFunctionDeliveryCharges": "gastos de envío, portes, embalaje, transporte, mensajería",
+  "documentChargesTitle": "Gastos de entrega",
+  "documentChargeAdd": "Añadir un gasto",
+  "documentChargeAmount": "Importe sin IVA",
+  "documentChargeAutomatic": "Se añade solo; se calcula al guardar.",
+  "documentChargeNextSave": "«{label}» llega al guardar de nuevo.",
+  "documentChargeRemove": "Quitar «{label}»",
+  "documentChargesStoppedBy": "Aquí no hay gastos de entrega, detenidos por: {source}.",
+  "documentChargeRefused": "«{label}» no se guardó: los gastos de entrega están detenidos ({source}).",
+  "documentChargeIncomplete": "el gasto de entrega «{label}» está incompleto",
+  "documentChargeVatFollows": "IVA como la mercancía",
+  "documentChargeVatOwn": "IVA {rate}",
+  "documentChargePart": "{amount} al {rate}"
 }

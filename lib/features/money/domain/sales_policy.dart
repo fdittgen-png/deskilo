@@ -53,6 +53,11 @@ class PartialDelivery {
     JsonReader.of(raw, context: 'sales policies').objectOrNull(SalesPolicies.partialDeliveryKey),
   );
 
+  /// Reads the delivery charges of `sales_policies_v1`'s answer, which says them in the same shape.
+  factory PartialDelivery.chargesFromPolicies(Object? raw) => PartialDelivery.fromJson(
+    JsonReader.of(raw, context: 'sales policies').objectOrNull(SalesPolicies.deliveryChargesKey),
+  );
+
   /// What holds before any level says something.
   static const standard = PartialDelivery(allowed: true, source: SalesPolicySource.standard);
 
@@ -126,6 +131,9 @@ enum SalesPolicyScope {
 abstract interface class SalesPolicyRepository {
   /// What holds for partial delivery at [scope], for the group or the customer [id].
   Future<PartialDelivery> partialDelivery(String workspaceId, SalesPolicyScope scope, String? id);
+
+  /// What holds for the delivery charges at [scope], in the same shape as the partial delivery.
+  Future<PartialDelivery> deliveryCharges(String workspaceId, SalesPolicyScope scope, String? id);
 
   /// Allows or stops partial delivery for the group or the customer [id], or leaves it to the level above (null).
   Future<void> setPartialDelivery(String workspaceId, SalesPolicyScope scope, String id, {required bool? allowed});

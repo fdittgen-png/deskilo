@@ -15888,14 +15888,65 @@ class AppLocalizationsIt extends AppLocalizations {
   String get documentBuyerNoAddress => 'Ancora nessun indirizzo';
 
   @override
+  String get documentChargeAdd => 'Aggiungi una spesa';
+
+  @override
+  String get documentChargeAmount => 'Importo senza IVA';
+
+  @override
+  String get documentChargeAutomatic =>
+      'Si aggiunge da sola; calcolata al salvataggio.';
+
+  @override
+  String documentChargeIncomplete(String label) {
+    return 'la spesa di consegna «$label» è incompleta';
+  }
+
+  @override
+  String documentChargeNextSave(String label) {
+    return '«$label» arriva al prossimo salvataggio.';
+  }
+
+  @override
+  String documentChargePart(String amount, String rate) {
+    return '$amount al $rate';
+  }
+
+  @override
+  String documentChargeRefused(String label, String source) {
+    return '«$label» non è stata salvata: le spese di consegna sono bloccate ($source).';
+  }
+
+  @override
+  String documentChargeRemove(String label) {
+    return 'Togli «$label»';
+  }
+
+  @override
   String documentChargeStopped(String number, String source) {
     return 'riga $number: le spese di consegna sono bloccate ($source)';
+  }
+
+  @override
+  String get documentChargeVatFollows => 'IVA come la merce';
+
+  @override
+  String documentChargeVatOwn(String rate) {
+    return 'IVA $rate';
   }
 
   @override
   String documentChargesOff(String number) {
     return 'riga $number: le spese di consegna sono disattivate';
   }
+
+  @override
+  String documentChargesStoppedBy(String source) {
+    return 'Qui niente spese di consegna, bloccate da: $source.';
+  }
+
+  @override
+  String get documentChargesTitle => 'Spese di consegna';
 
   @override
   String get documentCustomerNew => 'Nuovo cliente';

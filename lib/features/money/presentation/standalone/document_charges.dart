@@ -66,8 +66,9 @@ class DocumentChargeRow {
 
 /// The charges of a document: its rows, the codes somebody removed, and those asked for again since the last save.
 class DocumentCharges {
-  /// Whether the business has the delivery charges on: only then is a charge shown and sent.
-  bool on = false;
+  /// Whether the business has the delivery charges on: only then is a charge shown and sent. The page says so; until
+  /// then a draft with charges keeps them.
+  bool on = true;
   final List<DocumentChargeRow> rows = [];
 
   /// The codes that stay away from the document; null while its header never said any.
@@ -141,6 +142,9 @@ class DocumentCharges {
 
   /// The line numbers the charges have, so that a new line takes one after them.
   List<String> get numbers => [for (final row in rows) for (final part in row.parts) ?part.lineNo];
+
+  /// The charge at [index] of the lines a save sends after the other lines; null: none stands there.
+  DocumentChargeRow? rowAt(int index) => [for (final row in rows) for (final _ in row.parts) row].elementAtOrNull(index);
 
   void _decline(String code) {
     asked.removeWhere((c) => _same(c, code));

@@ -2,5 +2,17 @@
   "@@locale": "de",
   "featureDeliveryChargesTitle": "Lieferkosten",
   "featureDeliveryChargesDesc": "Fracht, Verpackung und Handling kommen mit der richtigen Mehrwertsteuer auf Angebote und Aufträge: von selbst, wo Sie es so einstellen, oder von Hand eingetragen. Eine Zeile, ein Auftrag, ein Kunde oder eine Gruppe kann davon ausgenommen werden.",
-  "searchWordsFunctionDeliveryCharges": "fracht, frachtkosten, verpackung, versandkosten, porto, mindermengenzuschlag"
+  "searchWordsFunctionDeliveryCharges": "fracht, frachtkosten, verpackung, versandkosten, porto, mindermengenzuschlag",
+  "documentChargesTitle": "Lieferkosten",
+  "documentChargeAdd": "Kosten hinzufügen",
+  "documentChargeAmount": "Betrag ohne MwSt.",
+  "documentChargeAutomatic": "Kommt von selbst; wird beim Speichern berechnet.",
+  "documentChargeNextSave": "„{label}“ kommt beim nächsten Speichern dazu.",
+  "documentChargeRemove": "„{label}“ entfernen",
+  "documentChargesStoppedBy": "Hier keine Lieferkosten, gestoppt durch: {source}.",
+  "documentChargeRefused": "„{label}“ wurde nicht gespeichert: Lieferkosten sind gestoppt ({source}).",
+  "documentChargeIncomplete": "die Lieferkosten „{label}“ sind nicht vollständig",
+  "documentChargeVatFollows": "MwSt. wie bei der Ware",
+  "documentChargeVatOwn": "MwSt. {rate}",
+  "documentChargePart": "{amount} zu {rate}"
 }
