@@ -244,6 +244,9 @@ abstract final class MeLayout {
   /// The peek, pinned from 1440.
   static const double peekWidth = 380;
 
+  /// The widest a sheet from below grows where the window is wider than a phone.
+  static const double sheetWidth = 640;
+
   /// The command bar (⌘K): wide enough for a result and its group, narrow enough to read at a glance.
   static const double commandWidth = 560;
 

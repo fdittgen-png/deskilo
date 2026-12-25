@@ -73,6 +73,16 @@ void main() {
     });
   }
 
+  testWidgets('what comes from below on a tablet is as wide whoever asks for it, with the page beside it', (tester) async {
+    await pumpInMe(tester, width: 768, height: 1024, opener('ask', (c) => MePeek.show<int>(c, builder: (_) => _content)));
+    await _ask(tester);
+    final sheet = tester.getRect(find.byType(MeSheet));
+    expect((sheet.width, sheet.center.dx), (MeLayout.sheetWidth, 384));
+    await pumpInMe(tester, width: 768, height: 1024, opener('ask', (c) => showAppSheet<int>(context: c, builder: (_) => _content)));
+    await _ask(tester);
+    expect(tester.getRect(find.byType(MeSheet)).width, MeLayout.sheetWidth);
+  });
+
   testWidgets('the panel itself answers what it is closed with', (tester) async {
     final answers = <int?>[];
     await pumpInMe(
