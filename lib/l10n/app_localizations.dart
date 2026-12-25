@@ -33601,6 +33601,18 @@ abstract class AppLocalizations {
   /// **'Your credit'**
   String get financesYourCredit;
 
+  /// the one plan of a business with one fee for everybody: its price a month; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a month'**
+  String firstPlanFee(String amount);
+
+  /// the one plan of a business with one fee for everybody: its price a month, tax included; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a month incl. VAT'**
+  String firstPlanFeeVat(String amount);
+
   /// under the choice of plan of a person the desk adds
   ///
   /// In en, this message translates to:

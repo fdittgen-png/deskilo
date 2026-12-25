@@ -322,6 +322,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
       upTo: isLast ? 100 : (_bands[index + 1] == _bands.last ? 99 : (_bands[index + 1].toPct ?? 100) - 1),
       isLast: isLast,
       currencyCode: ref.read(currentWorkspaceProvider).value?.currencyCode ?? WorkspaceCurrency.code,
+      overage: ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.placeBooking),
       onDone: (corrected) => setState(() => _bands[index] = corrected),
       onRemove: isLast ? null : () => _removeBand(draft), // #194 the last band ends at 100 % and stays
     ).open(context));
@@ -369,6 +370,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
     final chargesVat = workspace != null && vatRegimeFromWire(workspace.vatRegime) == VatRegime.vatRegistered;
     final rates = ref.watch(vatRatesProvider).value ?? const <VatRate>[]; // empty-ok: an unread rate shows no "incl. VAT" helper, never a wrong one
     final features = ref.watch(enabledFeaturesSyncProvider);
+    final places = features.contains(WorkspaceFeature.placeBooking);
     Widget help(String anchor) => HelpDot(l10n.helpTopicBilling, anchor: anchor);
     // #4644 -- the page's sections, each name beside its card at the desk; the one Save (#3072) in the page's action
     // bar, in view whatever the scroll; the add rows of packages and carnets create records of their own.
@@ -399,6 +401,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
               bands: _bands,
               currencyCode: workspace?.currencyCode ?? WorkspaceCurrency.code,
               vatShare: (cents) => _vatShare(l10n, cents),
+              overage: places,
               onOpen: _openBand,
               onRemove: (i) => _removeBand(_bands[i]),
             ),
@@ -437,7 +440,8 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
             ),
           ],
         ),
-        PageSection(
+        // days are used up by bookings of a place: without places there is nothing to buy more of
+        if (places) PageSection(
           id: 'packages',
           title: l10n.billingPackages,
           description: l10n.billingPackagesHint,
@@ -455,7 +459,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
           ],
         ),
         // #4916 -- each place's own price, read from its plan, so an invoice's line can be checked here.
-        if (features.contains(WorkspaceFeature.placeBooking))
+        if (places)
           PageSection(
             id: 'place-prices',
             title: l10n.billingPlacePrices,
@@ -464,7 +468,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
             children: [BillingPlacePrices(currencyCode: workspace?.currencyCode ?? WorkspaceCurrency.code)],
           ),
         // #3863 -- a carnet is spent by place bookings, so only with places.
-        if (features.contains(WorkspaceFeature.placeBooking) && features.contains(WorkspaceFeature.carnets))
+        if (places && features.contains(WorkspaceFeature.carnets))
           PageSection(
             id: 'carnets',
             title: l10n.carnetsTitle,

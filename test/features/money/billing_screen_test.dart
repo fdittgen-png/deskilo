@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart' show allPackagesProvider, feeBandsProvider, subscriptionLevelsProvider;
 import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -456,6 +457,26 @@ void main() {
     expect(money.subscriptionLevels.enabledPresets, isNot(contains(25)));
     expect(find.text('Prices saved.'), findsOneWidget);
   });
+
+  for (final places in [true, false]) {
+    testWidgets('${places ? 'with places' : 'without places'} the page ${places ? 'offers' : 'hides'} the packages of days and the price of what is used beyond the share', (tester) async {
+      final money = await pumpBilling(tester, workspace: FakeWorkspaceRepository.withWorkspace(featureFlags: {WorkspaceFeature.placeBooking.dbKey: places}));
+      final shown = places ? findsOneWidget : findsNothing;
+      expect(_k('billing-band-0'), findsWidgets);
+      expect(_k('billing-new-package'), shown);
+      expect(find.text('Day packages'), places ? findsWidgets : findsNothing);
+      expect(find.textContaining('15.00'), places ? findsWidgets : findsNothing, reason: 'the price of a half-day beyond the share');
+      await _open(tester, 'billing-band-0');
+      expect(_k('billing-band-fee'), findsOneWidget);
+      expect(_k('billing-band-overage'), shown);
+      await tester.enterText(_k('billing-band-fee'), '42');
+      await tester.tap(_k('billing-band-apply'));
+      await _settle(tester);
+      await tester.tap(_k('billing-save'));
+      await _settle(tester);
+      expect((money.feeBands.first.feeCents, money.feeBands.first.overageFeeCents), (4200, 1500), reason: 'what is not shown stays as it was');
+    });
+  }
 
   testWidgets('a refused bound in its task keeps the other changes as drafts, and saves nothing (#3072)', (tester) async {
     final money = await pumpBilling(tester);

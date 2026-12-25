@@ -12018,6 +12018,8 @@
   "financesWithdrawTitle": "Retirer ce paiement ?",
   "financesWithdrawn": "Paiement retiré. Ses factures peuvent être payées à nouveau.",
   "financesYourCredit": "Votre avoir",
+  "firstPlanFee": "{amount} par mois",
+  "firstPlanFeeVat": "{amount} TTC par mois",
   "firstPlanHelper": "La personne commence avec cette formule. Vous pourrez la changer plus tard.",
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"

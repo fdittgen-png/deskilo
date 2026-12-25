@@ -12018,6 +12018,8 @@
   "financesWithdrawTitle": "Ritirare questo pagamento?",
   "financesWithdrawn": "Pagamento ritirato. Le sue fatture possono essere pagate di nuovo.",
   "financesYourCredit": "Il suo credito",
+  "firstPlanFee": "{amount} al mese",
+  "firstPlanFeeVat": "{amount} al mese, IVA inclusa",
   "firstPlanHelper": "La persona inizia con questo piano. Può cambiarlo in seguito.",
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"

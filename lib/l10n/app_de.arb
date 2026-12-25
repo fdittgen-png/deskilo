@@ -12018,6 +12018,8 @@
   "financesWithdrawTitle": "Diese Zahlung zurückziehen?",
   "financesWithdrawn": "Zahlung zurückgezogen. Ihre Rechnungen können wieder bezahlt werden.",
   "financesYourCredit": "Ihr Guthaben",
+  "firstPlanFee": "{amount} im Monat",
+  "firstPlanFeeVat": "{amount} im Monat inkl. MwSt.",
   "firstPlanHelper": "Die Person startet mit diesem Tarif. Sie können ihn später ändern.",
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"

@@ -21743,6 +21743,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get financesYourCredit => 'Ihr Guthaben';
 
   @override
+  String firstPlanFee(String amount) {
+    return '$amount im Monat';
+  }
+
+  @override
+  String firstPlanFeeVat(String amount) {
+    return '$amount im Monat inkl. MwSt.';
+  }
+
+  @override
   String get firstPlanHelper =>
       'Die Person startet mit diesem Tarif. Sie können ihn später ändern.';
 

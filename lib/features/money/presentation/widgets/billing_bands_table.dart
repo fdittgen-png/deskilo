@@ -41,6 +41,7 @@ class BillingBandsTable extends StatelessWidget {
     required this.bands,
     required this.currencyCode,
     required this.vatShare,
+    required this.overage,
     required this.onOpen,
     required this.onRemove,
   });
@@ -50,6 +51,9 @@ class BillingBandsTable extends StatelessWidget {
 
   /// "incl. VAT x" for a gross amount, or null (#537).
   final String? Function(int? cents) vatShare;
+
+  /// Whether places are booked: only then is there a use beyond the share, and a price for it.
+  final bool overage;
   final ValueChanged<int> onOpen;
   final ValueChanged<int> onRemove;
 
@@ -100,7 +104,7 @@ class BillingBandsTable extends StatelessWidget {
           contentPadding: EdgeInsets.zero,
           leading: b.draft.problems.isEmpty ? null : const Icon(Icons.error_outline),
           title: Text(range(b)),
-          subtitle: Text(l10n.billingBandSummary(amount(b.draft.feeCents), amount(b.draft.overageCents))),
+          subtitle: Text(overage ? l10n.billingBandSummary(amount(b.draft.feeCents), amount(b.draft.overageCents)) : amount(b.draft.feeCents)),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => onOpen(b.index),
         ),
@@ -129,7 +133,7 @@ class BillingBandsTable extends StatelessWidget {
             numeric: true,
             cell: (_, b) => Text(amount(b.draft.feeCents), overflow: TextOverflow.ellipsis),
           ),
-          RecordColumn(
+          if (overage) RecordColumn(
             id: 'overage',
             label: l10n.billingBandOverage,
             flex: 4,
@@ -142,7 +146,8 @@ class BillingBandsTable extends StatelessWidget {
   }
 }
 
-/// One band corrected beside the table: its upper bound (the last band ends at 100 %), its fee and its overage. The
+/// One band corrected beside the table: its upper bound (the last band ends at 100 %), its fee and, where places are
+/// booked, its overage. The
 /// bound stays between the band's lower bound and the next band's upper one, so the bands keep tiling.
 class BillingBandTask extends StatefulWidget {
   const BillingBandTask({
@@ -152,6 +157,7 @@ class BillingBandTask extends StatefulWidget {
     required this.upTo,
     required this.isLast,
     required this.currencyCode,
+    required this.overage,
     required this.onDone,
     this.onRemove,
   });
@@ -163,6 +169,9 @@ class BillingBandTask extends StatefulWidget {
   final int upTo;
   final bool isLast;
   final String currencyCode;
+
+  /// Whether the price of what is used beyond the share is asked; the stored one stays when it is not.
+  final bool overage;
 
   /// Given the band as corrected.
   final ValueChanged<BillingBandDraft> onDone;
@@ -181,7 +190,7 @@ class BillingBandTask extends StatefulWidget {
 class _BillingBandTaskState extends State<BillingBandTask> {
   late final _to = TextEditingController(text: '${widget.draft.toPct ?? ''}');
   late final _fee = TextEditingController(text: _written(widget.draft.feeCents));
-  late final _overage = TextEditingController(text: _written(widget.draft.overageCents));
+  late final _overage = widget.overage ? TextEditingController(text: _written(widget.draft.overageCents)) : null;
 
   String _written(int? cents) =>
       cents == null ? '' : amountInputText(cents, currency: widget.currencyCode, locale: appFormatOf(context).locale);
@@ -190,7 +199,7 @@ class _BillingBandTaskState extends State<BillingBandTask> {
   void dispose() {
     _to.dispose();
     _fee.dispose();
-    _overage.dispose();
+    _overage?.dispose();
     super.dispose();
   }
 
@@ -202,7 +211,7 @@ class _BillingBandTaskState extends State<BillingBandTask> {
       if (!widget.isLast && (to == null || to <= widget.from || to > widget.upTo))
         'to': l10n.billingBandToRange('${widget.from + 1}', '${widget.upTo}'),
       if (format.parseMinor(_fee.text) == null) 'fee': l10n.fieldProblemNotANumber,
-      if (format.parseMinor(_overage.text) == null) 'overage': l10n.fieldProblemNotANumber,
+      if (_overage case final overage? when format.parseMinor(overage.text) == null) 'overage': l10n.fieldProblemNotANumber,
     };
   }
 
@@ -212,7 +221,10 @@ class _BillingBandTaskState extends State<BillingBandTask> {
       BillingBandDraft(
         toPct: widget.isLast ? widget.draft.toPct : int.parse(_to.text.trim()),
         feeCents: format.parseMinor(_fee.text),
-        overageCents: format.parseMinor(_overage.text),
+        overageCents: switch (_overage) {
+          final overage? => format.parseMinor(overage.text),
+          null => widget.draft.overageCents,
+        },
       ),
     );
     return null;
@@ -254,15 +266,17 @@ class _BillingBandTaskState extends State<BillingBandTask> {
           currency: widget.currencyCode,
           allowNegative: false,
         ),
-        const FormGap(),
-        AppAmountField(
-          key: const ValueKey('billing-band-overage'),
-          controller: _overage,
-          fieldKey: 'overage',
-          label: l10n.billingBandOverage,
-          currency: widget.currencyCode,
-          allowNegative: false,
-        ),
+        if (_overage case final overage?) ...[
+          const FormGap(),
+          AppAmountField(
+            key: const ValueKey('billing-band-overage'),
+            controller: overage,
+            fieldKey: 'overage',
+            label: l10n.billingBandOverage,
+            currency: widget.currencyCode,
+            allowNegative: false,
+          ),
+        ],
         if (widget.onRemove case final remove?) ...[
           const FormGap(),
           Align(

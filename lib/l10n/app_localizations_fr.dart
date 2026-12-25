@@ -21775,6 +21775,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get financesYourCredit => 'Votre avoir';
 
   @override
+  String firstPlanFee(String amount) {
+    return '$amount par mois';
+  }
+
+  @override
+  String firstPlanFeeVat(String amount) {
+    return '$amount TTC par mois';
+  }
+
+  @override
   String get firstPlanHelper =>
       'La personne commence avec cette formule. Vous pourrez la changer plus tard.';
 

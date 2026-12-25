@@ -21708,6 +21708,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get financesYourCredit => 'Il suo credito';
 
   @override
+  String firstPlanFee(String amount) {
+    return '$amount al mese';
+  }
+
+  @override
+  String firstPlanFeeVat(String amount) {
+    return '$amount al mese, IVA inclusa';
+  }
+
+  @override
   String get firstPlanHelper =>
       'La persona inizia con questo piano. Può cambiarlo in seguito.';
 
