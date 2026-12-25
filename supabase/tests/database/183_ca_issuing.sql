@@ -100,15 +100,16 @@ select is((select coalesce(sum((t ->> 'vat_cents')::int), 0)::int
           0, 'and charges no tax');
 
 -- ── the return ────────────────────────────────────────────────────────
--- up to tomorrow: the invoices are issued on the day the test runs
 select is((select l -> 'components' -> 1 ->> 'tax_cents'
              from public.vat_return_summary((select workspace_id from public.members where id = current_setting('ca.qc')::uuid),
-                                            '2026-09-01', current_date + 1) s, jsonb_array_elements(s.lines) l
+                                            '2026-09-01', current_date + 1) s, -- utc-date: tomorrow holds the business's today at any hour
+                  jsonb_array_elements(s.lines) l
             where (l ->> 'percent')::numeric = 14.975),
           '9975', 'the return states the QST apart');
 select is((select sum((c ->> 'tax_cents')::int)::int
              from public.vat_return_summary((select workspace_id from public.members where id = current_setting('ca.qc')::uuid),
-                                            '2026-09-01', current_date + 1) s, jsonb_array_elements(s.lines) l,
+                                            '2026-09-01', current_date + 1) s, -- utc-date: tomorrow holds the business's today at any hour
+                  jsonb_array_elements(s.lines) l,
                   jsonb_array_elements(l -> 'components') c where c ->> 'scheme' = 'GST'),
           5000, 'and the GST apart');
 
