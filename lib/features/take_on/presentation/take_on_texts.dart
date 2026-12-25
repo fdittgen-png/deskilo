@@ -74,9 +74,7 @@ Future<TakeOnWords> takeOnWords(
     locale: locale,
     titles: _titles(l10n),
     codes: {
-      'country_code': {
-        for (final country in PostalGeography.countries) country.code: country.names[l10n.localeName] ?? country.code,
-      },
+      'country_code': PostalGeography.namesIn(l10n.localeName),
       'unit': {
         for (final unit in units)
           if (!unit.archived) unit.code: measureUnitName(l10n, unit),
