@@ -366,16 +366,19 @@
    "persona": "owner",
    "view": "phone",
    "shows": "the options menu of a place, then the heart",
-   "full": false,
    "steps": [
     {
      "hash": "#/me/spaces",
      "wait": 2500
     },
     {
-     "click": "@spaceOptions|name=Atelier du Marché"
+     "show": "@spaceOptions|name=Lindner Beratung"
+    },
+    {
+     "click": "@spaceOptions|name=Lindner Beratung"
     }
    ],
+   "full": false,
    "parts": [
     {
      "id": "favourite",
@@ -387,6 +390,40 @@
      ]
     }
    ]
+  },
+  {
+   "id": "user-me-calendar",
+   "persona": "owner",
+   "fresh": true,
+   "view": "phone",
+   "shows": "My calendar: the dates of every business, each in its colour",
+   "full": false,
+   "steps": [
+    {
+     "hash": "#/me/calendar",
+     "wait": 5000
+    }
+   ]
+  },
+  {
+   "id": "user-me-reservations",
+   "persona": "owner",
+   "fresh": true,
+   "view": "phone",
+   "shows": "My data, Reservations: place bookings and, below them, the classes",
+   "steps": [
+    {
+     "hash": "#/me/data?view=reservations",
+     "wait": 5000
+    },
+    {
+     "scroll": 3000
+    },
+    {
+     "scroll": 9000
+    }
+   ],
+   "full": false
   },
   {
    "id": "user-profile-profiles",
@@ -515,7 +552,9 @@
    "shows": "the setup guide of a practice at its start: the first goal, its next step and the one after it",
    "full": false,
    "steps": [
-    {"wait": 3000}
+    {
+     "wait": 3000
+    }
    ]
   },
   {
@@ -527,7 +566,9 @@
    "shows": "the same guide in a wide window: the list beside the page of a step, here the opening hours",
    "full": false,
    "steps": [
-    {"wait": 3000}
+    {
+     "wait": 3000
+    }
    ]
   }
  ]

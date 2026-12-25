@@ -2297,6 +2297,10 @@
       }
     }
   },
+  "appointmentReassignMissingActivity": "Choose who gives it.",
+  "@appointmentReassignMissingActivity": {
+    "description": "Nobody chosen yet, same case"
+  },
   "appointmentReassignNoRoom": "No room is free at {time}",
   "@appointmentReassignNoRoom": {
     "description": "the desk's reassignment refused: no room is free at the appointment's time; time its start",
@@ -2337,6 +2341,21 @@
   "appointmentReassignNote": "{service} on {day} at {time} goes to another practitioner, at the same time. The client keeps their booking.",
   "@appointmentReassignNote": {
     "description": "the desk's reassignment form: what it does; service is the service's name, day the appointment's day, time its start",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignNoteActivity": "{service} on {day} at {time} goes to somebody else, at the same time. The booking stays.",
+  "@appointmentReassignNoteActivity": {
+    "description": "Handing an appointment to somebody else, same case",
     "placeholders": {
       "service": {
         "type": "String"
@@ -60649,6 +60668,10 @@
   "@refusalSessionDepositUnsupported": {
     "description": "#3637 a booking refused: no deposit can be invoiced here (the country, or the invoices it needs are off)"
   },
+  "refusalSessionDoesNotFit": "The time, the room or the practitioner does not fit here. Choose another.",
+  "@refusalSessionDoesNotFit": {
+    "description": "Refusal of a class or an appointment for a reason this version of the app does not know"
+  },
   "refusalSessionEmployeeWithoutTerms": "This person has no terms of employment on the first day of the engagement",
   "@refusalSessionEmployeeWithoutTerms": {
     "description": "a practitioner's engagement as an employee needs employment terms in force on its first day"
@@ -60661,6 +60684,10 @@
   "@refusalSessionEngagementFrozen": {
     "description": "refusal: a completed session keeps its engagement"
   },
+  "refusalSessionEngagementHours": "The hours of this engagement overlap or end before they start.",
+  "@refusalSessionEngagementHours": {
+    "description": "Refusal: the weekly hours given to an engagement of a practitioner"
+  },
   "refusalSessionEngagementLink": "An employee is linked to a member, a contractor or a supplied practitioner to a supplier",
   "@refusalSessionEngagementLink": {
     "description": "#4352 practitioner engagements: the server refused an engagement without its member or supplier"
@@ -60672,6 +60699,10 @@
   "refusalSessionEngagementOverlap": "This practitioner already has an engagement of this kind on those dates",
   "@refusalSessionEngagementOverlap": {
     "description": "#4352 practitioner engagements: the server refused two engagements of one kind at once"
+  },
+  "refusalSessionEngagementRooms": "A room of this engagement is no longer in use here. Choose its rooms again.",
+  "@refusalSessionEngagementRooms": {
+    "description": "Refusal: a room given to an engagement of a practitioner is unknown or out of use"
   },
   "refusalSessionEntryChanged": "This timetable entry was changed meanwhile: open it again to see what it holds now.",
   "@refusalSessionEntryChanged": {
@@ -60785,6 +60816,10 @@
   "@refusalSessionLeadTeacher": {
     "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeadTeacher"
   },
+  "refusalSessionLeaderActivity": "One of the teachers does not teach in this activity. Name them as an organiser, or add them to the activity.",
+  "@refusalSessionLeaderActivity": {
+    "description": "Refusal: somebody named as a teacher of a class whose activity names other teachers"
+  },
   "refusalSessionLeaderAppointment": "An appointment is given by one person.",
   "@refusalSessionLeaderAppointment": {
     "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeaderAppointment"
@@ -60875,6 +60910,10 @@
       }
     }
   },
+  "refusalSessionPractitionerActivity": "This practitioner does not teach in this activity.",
+  "@refusalSessionPractitionerActivity": {
+    "description": "Refusal: a class or an appointment given by somebody its activity does not name"
+  },
   "refusalSessionPractitionerBusy": "This practitioner is not free at that time.",
   "@refusalSessionPractitionerBusy": {
     "description": "a session refusal: the practitioner chosen is not free at that time"
@@ -60963,9 +61002,17 @@
       }
     }
   },
+  "refusalSessionRoomActivity": "This room is not one of the rooms of this activity.",
+  "@refusalSessionRoomActivity": {
+    "description": "Refusal: a class or an appointment in a room its activity does not name"
+  },
   "refusalSessionRoomCustomerUnknown": "This customer cannot be invoiced here",
   "@refusalSessionRoomCustomerUnknown": {
     "description": "linking a customer to a practitioner refused"
+  },
+  "refusalSessionRoomEngagement": "This practitioner’s engagement is not for this room.",
+  "@refusalSessionRoomEngagement": {
+    "description": "Refusal: a class or an appointment in a room the engagement it is given under is not for"
   },
   "refusalSessionRoomHireNotDue": "Nothing is owed for this reservation, or not yet",
   "@refusalSessionRoomHireNotDue": {
@@ -66785,6 +66832,79 @@
       }
     }
   },
+  "serviceActivityAllRooms": "All rooms",
+  "@serviceActivityAllRooms": {
+    "description": "said while no room is chosen"
+  },
+  "serviceActivityEverybody": "Everybody who gives its services",
+  "@serviceActivityEverybody": {
+    "description": "said while nobody is chosen"
+  },
+  "serviceActivityKind": "Kind of activity",
+  "@serviceActivityKind": {
+    "description": "the field that says which kind of activity a category of services is"
+  },
+  "serviceActivityKindNone": "None: a category like any other",
+  "@serviceActivityKindNone": {
+    "description": "the choice of no kind of activity"
+  },
+  "serviceActivityKindUnknown": "A kind this version does not know",
+  "@serviceActivityKindUnknown": {
+    "description": "the kind a newer server names; it is kept"
+  },
+  "serviceActivityNotRead": "The rooms and teachers of this category could not be read. They stay as they are.",
+  "@serviceActivityNotRead": {
+    "description": "said in place of a choice whose stored value could not be read"
+  },
+  "serviceActivityPersonRefused": "One of these people no longer gives sessions here. Choose them again.",
+  "@serviceActivityPersonRefused": {
+    "description": "the server refused a teacher of the activity"
+  },
+  "serviceActivityPlaces": "Rooms and teachers",
+  "@serviceActivityPlaces": {
+    "description": "the part of the category sheet with the rooms and the people of the activity"
+  },
+  "serviceActivityRoomRefused": "One of these rooms is no longer in use. Choose the rooms again.",
+  "@serviceActivityRoomRefused": {
+    "description": "the server refused a room of the activity"
+  },
+  "serviceActivityRuleBusiness": "As the business: {value}",
+  "@serviceActivityRuleBusiness": {
+    "description": "the rule of the business, which applies while the activity sets none",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "serviceActivityRulesHint": "Set only what is different here. An empty rule is the rule of the business.",
+  "@serviceActivityRulesHint": {
+    "description": "under the title of the booking rules of an activity"
+  },
+  "serviceActivityRulesRefused": "One of these rules was not accepted. Check the numbers.",
+  "@serviceActivityRulesRefused": {
+    "description": "the server refused a booking rule of the activity"
+  },
+  "serviceActivitySessionsOff": "The business does not give classes or appointments at the moment, so the category was not saved as an activity.",
+  "@serviceActivitySessionsOff": {
+    "description": "the server refused an activity because the sessions are off"
+  },
+  "serviceActivityVariantRefused": "This kind of activity is no longer offered. Choose another one.",
+  "@serviceActivityVariantRefused": {
+    "description": "the server refused the kind of activity"
+  },
+  "serviceActivityWords": "Own words",
+  "@serviceActivityWords": {
+    "description": "the part of the category sheet with the words of the activity"
+  },
+  "serviceActivityWordsHint": "What this activity calls its classes, who gives them and who comes. An empty field keeps the word shown in it.",
+  "@serviceActivityWordsHint": {
+    "description": "under the title of the words of an activity"
+  },
+  "serviceActivityWordsRefused": "One of these words was not accepted. Write a short word, without braces.",
+  "@serviceActivityWordsRefused": {
+    "description": "the server refused a word of the activity"
+  },
   "serviceCategoriesEmpty": "No category yet.",
   "@serviceCategoriesEmpty": {
     "description": "#4529 service categories: serviceCategoriesEmpty"
@@ -67776,6 +67896,10 @@
       }
     }
   },
+  "sessionEngagementHoursNone": "No hours of its own: the hours of the practitioner count.",
+  "@sessionEngagementHoursNone": {
+    "description": "What the weekly hours of an engagement say while it has none"
+  },
   "sessionEngagementKind": "How they work here",
   "@sessionEngagementKind": {
     "description": "#4352 practitioner engagements: the label of the kind"
@@ -67819,6 +67943,18 @@
   "sessionEngagementOverlap": "It meets another engagement of the same kind",
   "@sessionEngagementOverlap": {
     "description": "#4352 practitioner engagements: an engagement added over another of the same kind"
+  },
+  "sessionEngagementOwnHours": "own hours",
+  "@sessionEngagementOwnHours": {
+    "description": "On the line of an engagement that has weekly hours of its own"
+  },
+  "sessionEngagementOwnRooms": "own rooms",
+  "@sessionEngagementOwnRooms": {
+    "description": "On the line of an engagement that is for some rooms only, while their names are not read"
+  },
+  "sessionEngagementPlace": "Rooms and hours",
+  "@sessionEngagementPlace": {
+    "description": "The action and the title of the form with the rooms and the weekly hours one engagement of a practitioner has of its own"
   },
   "sessionEngagementServices": "Services under this engagement",
   "@sessionEngagementServices": {
@@ -68787,6 +68923,27 @@
   "@sessionJoinModeSession": {
     "description": "label of a session's own way to join"
   },
+  "sessionLeaderNotNamed": "{role}: name not given",
+  "@sessionLeaderNotNamed": {
+    "description": "In place of a name nobody agreed to show, after the activity's word for who leads",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeaderSaid": "{role}: {names}",
+  "@sessionLeaderSaid": {
+    "description": "Who leads a class, after the word of its activity for them: Tutor: Ana",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "sessionLeadersAsOrganiser": "{name} as organiser",
   "@sessionLeadersAsOrganiser": {
     "description": "Choice to add somebody who does not give this class: they join as an organiser.",
@@ -69026,6 +69183,14 @@
   "sessionNoticesTitle": "Notices I get",
   "@sessionNoticesTitle": {
     "description": "#3639 the dialog: which session notices this person gets"
+  },
+  "sessionPassesAllActivities": "All activities",
+  "@sessionPassesAllActivities": {
+    "description": "Heading over the passes that are for everything the business gives"
+  },
+  "sessionPassesSeveralActivities": "Several activities",
+  "@sessionPassesSeveralActivities": {
+    "description": "Heading over the passes that are for more than one activity of the business, such as yoga and languages"
   },
   "sessionPlannerAddToDraft": "Add to the draft",
   "@sessionPlannerAddToDraft": {
@@ -70781,6 +70946,18 @@
       }
     }
   },
+  "sessionSubstituteLeadActivity": "Those who plan sessions receive your request for {service} on {when} and decide on it. Until a planner changes it, the session stays with you.",
+  "@sessionSubstituteLeadActivity": {
+    "description": "Substitute request, where the activity has its own word for who leads",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "sessionSubstituteLost": "The answer did not arrive. Sending it again is safe: the request is sent only once.",
   "@sessionSubstituteLost": {
     "description": "#5255 the substitute request's answer was lost; sending again uses the same request"
@@ -70800,6 +70977,10 @@
   "sessionSubstituteSent": "Your request for a substitute was sent. You remain the practitioner of this session until a planner changes it.",
   "@sessionSubstituteSent": {
     "description": "#5255 after the substitute request was sent"
+  },
+  "sessionSubstituteSentActivity": "Your request for a substitute was sent. The session stays with you until a planner changes it.",
+  "@sessionSubstituteSentActivity": {
+    "description": "Said once the substitute request was sent, same case"
   },
   "sessionTeacherAccount": "Account",
   "@sessionTeacherAccount": {
@@ -71094,6 +71275,86 @@
         "type": "String"
       }
     }
+  },
+  "sessionVariantNameArtCraft": "Art and craft workshop",
+  "@sessionVariantNameArtCraft": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameBarber": "Barber shop",
+  "@sessionVariantNameBarber": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameBeauty": "Beauty salon",
+  "@sessionVariantNameBeauty": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameCoaching": "Coaching",
+  "@sessionVariantNameCoaching": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameCooking": "Cooking school",
+  "@sessionVariantNameCooking": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameDance": "Dance school",
+  "@sessionVariantNameDance": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameDrivingTheory": "Driving theory lessons",
+  "@sessionVariantNameDrivingTheory": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameFitness": "Fitness and personal training",
+  "@sessionVariantNameFitness": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameHair": "Hair salon",
+  "@sessionVariantNameHair": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameLanguages": "Language school",
+  "@sessionVariantNameLanguages": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameMartialArts": "Martial arts school",
+  "@sessionVariantNameMartialArts": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameMassage": "Massage studio",
+  "@sessionVariantNameMassage": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameMusic": "Music school",
+  "@sessionVariantNameMusic": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameNails": "Nail studio",
+  "@sessionVariantNameNails": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameNutrition": "Nutrition advice",
+  "@sessionVariantNameNutrition": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameOsteopathy": "Osteopathy practice",
+  "@sessionVariantNameOsteopathy": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNamePhysiotherapy": "Physiotherapy practice",
+  "@sessionVariantNamePhysiotherapy": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameSpeechTherapy": "Speech therapy practice",
+  "@sessionVariantNameSpeechTherapy": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameTherapy": "Therapy practice",
+  "@sessionVariantNameTherapy": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameTutoring": "Tutoring",
+  "@sessionVariantNameTutoring": {
+    "description": "the name of a kind of activity, as a business says it of itself"
   },
   "sessionWalkInDone": "{name} is added and checked in.",
   "@sessionWalkInDone": {

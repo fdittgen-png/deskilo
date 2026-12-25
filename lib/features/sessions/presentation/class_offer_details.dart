@@ -228,7 +228,7 @@ class _ClassOfferDetailsState extends ConsumerState<ClassOfferDetails> {
       _Fact(Icons.schedule, sessionWhenText(format, session)),
       if (widget.desk.otherClockOf(context, ref, offer) case final there?)
         _Fact(Icons.public, there, key: const ValueKey('class-offer-there')),
-      _Fact(Icons.person_outline, classLeadersText(l10n, offer)),
+      _Fact(Icons.person_outline, classLeadersText(l10n, offer, activity: widget.desk.activityOf(ref, offer))),
       if (session.roomName.isNotEmpty) _Fact(Icons.place_outlined, session.roomName),
       if (offer.business?.name case final business? when business.isNotEmpty)
         _Fact(Icons.storefront_outlined, business),
@@ -258,7 +258,7 @@ class _ClassOfferDetailsState extends ConsumerState<ClassOfferDetails> {
   String _about(ClassOffer other, ClassOffer shown, AppFormat format) {
     final l10n = context.l10n, session = other.session;
     return [
-      if (!listEquals(other.leaders, shown.leaders)) classLeadersText(l10n, other),
+      if (!listEquals(other.leaders, shown.leaders)) classLeadersText(l10n, other, activity: widget.desk.activityOf(ref, other)),
       if (session.roomName != shown.session.roomName) session.roomName,
       sessionMineText(l10n, format, other) ?? sessionPlacesText(l10n, session),
     ].where((part) => part.isNotEmpty).join(', ');

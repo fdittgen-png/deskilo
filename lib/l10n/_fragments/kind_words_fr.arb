@@ -43,5 +43,25 @@
   "wordingKindDefaultLabel": "Mot de votre genre d’activité",
   "@wordingKindDefaultLabel": {
     "description": "#3641 the wording editor: the word the business kind gives a term, shown under it in place of the product's"
-  }
+  },
+  "sessionVariantNameLanguages": "École de langues",
+  "sessionVariantNameTutoring": "Soutien scolaire",
+  "sessionVariantNameMusic": "École de musique",
+  "sessionVariantNameDance": "École de danse",
+  "sessionVariantNameFitness": "Fitness et coaching sportif",
+  "sessionVariantNameMartialArts": "École d’arts martiaux",
+  "sessionVariantNameArtCraft": "Atelier d’art et d’artisanat",
+  "sessionVariantNameCooking": "École de cuisine",
+  "sessionVariantNameDrivingTheory": "Cours de code de la route",
+  "sessionVariantNameTherapy": "Cabinet de thérapie",
+  "sessionVariantNamePhysiotherapy": "Cabinet de kinésithérapie",
+  "sessionVariantNameOsteopathy": "Cabinet d’ostéopathie",
+  "sessionVariantNameCoaching": "Coaching",
+  "sessionVariantNameNutrition": "Conseil en nutrition",
+  "sessionVariantNameSpeechTherapy": "Cabinet d’orthophonie",
+  "sessionVariantNameHair": "Salon de coiffure",
+  "sessionVariantNameBeauty": "Institut de beauté",
+  "sessionVariantNameNails": "Salon de manucure",
+  "sessionVariantNameBarber": "Barbier",
+  "sessionVariantNameMassage": "Salon de massage"
 }

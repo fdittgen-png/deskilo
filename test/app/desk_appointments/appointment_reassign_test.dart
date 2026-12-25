@@ -84,6 +84,9 @@ class _Clients implements SessionClientsPort {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+/// The reasons about whom an appointment goes to or its room, which the server names bare.
+const _atAField = {'practitioner_activity', 'room_activity', 'room_engagement'};
+
 /// The reassignments asked; each answer taken in turn from [refusals] (a reason, with the next free time for
 /// practitioner_busy), then done.
 class _Reassign implements AppointmentReassignPort {
@@ -98,6 +101,7 @@ class _Reassign implements AppointmentReassignPort {
     asked.add((requestId: requestId, sessionId: sessionId, practitionerId: practitionerId, roomId: roomId));
     if (asked.length <= refusals.length) {
       final reason = refusals[asked.length - 1];
+      if (_atAField.contains(reason)) throw PostgrestException(message: 'refused', code: DkCode.dko02, details: reason);
       final next = _appointment.startsAt.add(const Duration(hours: 2)).toIso8601String();
       throw PostgrestException(
         message: 'refused',
@@ -210,6 +214,23 @@ void main() {
     await _tap(tester, _key('appointment-reassign-submit'));
     expect(find.text('Massage is now with Dalia Rossi.'), findsOneWidget);
     expect(port.asked.map((a) => a.requestId).toSet(), hasLength(4), reason: 'a refusal ends the intent');
+  });
+
+  testWidgets('refused for the activity or the engagement: said at the practitioner, or at the room', (tester) async {
+    final port = _Reassign(['practitioner_activity', 'room_activity', 'room_engagement']);
+    await _pump(tester, port);
+    await _tap(tester, _key('appointment-desk-reassign'));
+    for (final (field, words) in const [
+      ('appointment-reassign-practitioner', 'This practitioner does not teach in this activity.'),
+      ('appointment-reassign-room', 'This room is not one of the rooms of this activity.'),
+      ('appointment-reassign-room', 'This practitioner’s engagement is not for this room.'),
+    ]) {
+      await _tap(tester, _key('appointment-reassign-submit'));
+      expect(find.descendant(of: _key(field), matching: find.text(words)), findsOneWidget);
+      expect(_key('form-sheet-error'), findsNothing);
+    }
+    await _tap(tester, _key('appointment-reassign-submit'));
+    expect(find.text('Massage is now with Dalia Rossi.'), findsOneWidget);
   });
 
   testWidgets('a practitioner booking for their own clients only is offered no reassignment', (tester) async {

@@ -43,5 +43,25 @@
   "wordingKindDefaultLabel": "Begriff Ihrer Unternehmensart",
   "@wordingKindDefaultLabel": {
     "description": "#3641 the wording editor: the word the business kind gives a term, shown under it in place of the product's"
-  }
+  },
+  "sessionVariantNameLanguages": "Sprachschule",
+  "sessionVariantNameTutoring": "Nachhilfe",
+  "sessionVariantNameMusic": "Musikschule",
+  "sessionVariantNameDance": "Tanzschule",
+  "sessionVariantNameFitness": "Fitness und Personal Training",
+  "sessionVariantNameMartialArts": "Kampfsportschule",
+  "sessionVariantNameArtCraft": "Kunst- und Bastelwerkstatt",
+  "sessionVariantNameCooking": "Kochschule",
+  "sessionVariantNameDrivingTheory": "Theorieunterricht für den Führerschein",
+  "sessionVariantNameTherapy": "Praxis für Therapie",
+  "sessionVariantNamePhysiotherapy": "Praxis für Physiotherapie",
+  "sessionVariantNameOsteopathy": "Praxis für Osteopathie",
+  "sessionVariantNameCoaching": "Coaching",
+  "sessionVariantNameNutrition": "Ernährungsberatung",
+  "sessionVariantNameSpeechTherapy": "Praxis für Logopädie",
+  "sessionVariantNameHair": "Friseursalon",
+  "sessionVariantNameBeauty": "Kosmetikstudio",
+  "sessionVariantNameNails": "Nagelstudio",
+  "sessionVariantNameBarber": "Barbershop",
+  "sessionVariantNameMassage": "Massagestudio"
 }

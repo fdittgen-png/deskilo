@@ -135,6 +135,12 @@ class InMemorySessionResources implements SessionResourceRepository {
   Future<List<SessionPractitioner>> practitioners(String workspaceId) async =>
       [...(_practitioners[workspaceId] ?? const [])]..sort((a, b) => compareNames(a.displayName, b.displayName));
 
+  /// The rooms of [workspaceId] an engagement may be given.
+  Set<String> _roomsInUse(String workspaceId) => {
+    for (final r in _rooms[workspaceId] ?? const <SessionRoom>[])
+      if (!r.retired) r.id,
+  };
+
   @override
   Future<SessionPractitioner> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id, int? expectedRevision}) async {
     final name = draft.displayName.trim();
@@ -157,7 +163,13 @@ class InMemorySessionResources implements SessionResourceRepository {
     if (before != null && expectedRevision != null && before.revision != expectedRevision) throw _changed('practitioner_changed');
     final savedId = id ?? '$workspaceId-practitioner-${_next++}';
     // #4352 -- refused before anything is kept, as the server's one transaction
-    engagements?.apply(workspaceId, savedId, draft.engagements, given: draft.serviceIds);
+    engagements?.apply(
+      workspaceId,
+      savedId,
+      draft.engagements,
+      given: draft.serviceIds,
+      rooms: _roomsInUse(workspaceId),
+    );
     final saved = SessionPractitioner(
       id: savedId,
       displayName: name,

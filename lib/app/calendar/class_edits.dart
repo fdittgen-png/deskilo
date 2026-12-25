@@ -128,7 +128,7 @@ abstract final class ClassEdits {
         ..invalidate(sessionCoursesProvider);
       AppSnack.success(context, l10n.sessionPlannerPublished(published.applied));
       if (ref.read(readyWorkspaceContextProvider)?.calendar case final calendar?) {
-        await showPublished(context, published: published, calendar: calendar, words: words);
+        await showPublished(context, published: published, calendar: calendar, words: words, workspaceId: workspaceId);
       }
       return true;
     }

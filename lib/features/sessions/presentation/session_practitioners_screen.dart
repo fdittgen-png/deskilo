@@ -108,12 +108,11 @@ abstract final class _Editor {
     final fields = FormControllers({'practitionerName': held?.displayName ?? '', 'practitionerLines': held?.publicLines ?? '',
       'practitionerTravel': '${held?.travelMinutes ?? 0}'});
     final given = {...?held?.serviceIds};
-    final hours = PractitionerHoursDraft(
-      work: ref.read(readyWorkspaceContextProvider)?.calendar.workHours ?? WorkHours.defaults,
-      firstDay: weekStartOf(appFormatOf(context)),
-      hours: held?.hours ?? const [],
-      exceptions: held?.exceptions ?? const [],
-    );
+    final work = ref.read(readyWorkspaceContextProvider)?.calendar.workHours ?? WorkHours.defaults;
+    final firstDay = weekStartOf(appFormatOf(context));
+    PractitionerHoursDraft hoursOf(List<WeeklyHours> hours, [List<HoursException> exceptions = const []]) =>
+        PractitionerHoursDraft(work: work, firstDay: firstDay, hours: hours, exceptions: exceptions);
+    final hours = hoursOf(held?.hours ?? const [], held?.exceptions ?? const []);
     // the account is written apart from the sheet, which then saves over the revision that left
     var revision = held?.revision;
     // #4352 -- the engagements the sheet ends and adds, saved with the practitioner
@@ -218,6 +217,7 @@ abstract final class _Editor {
             practitionerId: held?.id,
             draft: engagements,
             refresh: refresh,
+            hoursOf: hoursOf,
             given: given,
           ),
           // #4690 -- what other features draw on a teacher's record (the business the teacher is)

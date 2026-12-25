@@ -43,5 +43,25 @@
   "wordingKindDefaultLabel": "Palabra de su tipo de negocio",
   "@wordingKindDefaultLabel": {
     "description": "#3641 the wording editor: the word the business kind gives a term, shown under it in place of the product's"
-  }
+  },
+  "sessionVariantNameLanguages": "Escuela de idiomas",
+  "sessionVariantNameTutoring": "Clases particulares",
+  "sessionVariantNameMusic": "Escuela de música",
+  "sessionVariantNameDance": "Escuela de danza",
+  "sessionVariantNameFitness": "Fitness y entrenamiento personal",
+  "sessionVariantNameMartialArts": "Escuela de artes marciales",
+  "sessionVariantNameArtCraft": "Taller de arte y manualidades",
+  "sessionVariantNameCooking": "Escuela de cocina",
+  "sessionVariantNameDrivingTheory": "Clases de teórica de conducir",
+  "sessionVariantNameTherapy": "Consulta de terapia",
+  "sessionVariantNamePhysiotherapy": "Consulta de fisioterapia",
+  "sessionVariantNameOsteopathy": "Consulta de osteopatía",
+  "sessionVariantNameCoaching": "Coaching",
+  "sessionVariantNameNutrition": "Consulta de nutrición",
+  "sessionVariantNameSpeechTherapy": "Consulta de logopedia",
+  "sessionVariantNameHair": "Peluquería",
+  "sessionVariantNameBeauty": "Salón de belleza",
+  "sessionVariantNameNails": "Salón de uñas",
+  "sessionVariantNameBarber": "Barbería",
+  "sessionVariantNameMassage": "Centro de masajes"
 }

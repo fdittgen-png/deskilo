@@ -1,0 +1,76 @@
+{
+  "@@locale": "en",
+  "serviceActivityKind": "Kind of activity",
+  "@serviceActivityKind": {
+    "description": "the field that says which kind of activity a category of services is"
+  },
+  "serviceActivityKindNone": "None: a category like any other",
+  "@serviceActivityKindNone": {
+    "description": "the choice of no kind of activity"
+  },
+  "serviceActivityKindUnknown": "A kind this version does not know",
+  "@serviceActivityKindUnknown": {
+    "description": "the kind a newer server names; it is kept"
+  },
+  "serviceActivityWords": "Own words",
+  "@serviceActivityWords": {
+    "description": "the part of the category sheet with the words of the activity"
+  },
+  "serviceActivityWordsHint": "What this activity calls its classes, who gives them and who comes. An empty field keeps the word shown in it.",
+  "@serviceActivityWordsHint": {
+    "description": "under the title of the words of an activity"
+  },
+  "serviceActivityPlaces": "Rooms and teachers",
+  "@serviceActivityPlaces": {
+    "description": "the part of the category sheet with the rooms and the people of the activity"
+  },
+  "serviceActivityAllRooms": "All rooms",
+  "@serviceActivityAllRooms": {
+    "description": "said while no room is chosen"
+  },
+  "serviceActivityEverybody": "Everybody who gives its services",
+  "@serviceActivityEverybody": {
+    "description": "said while nobody is chosen"
+  },
+  "serviceActivityNotRead": "The rooms and teachers of this category could not be read. They stay as they are.",
+  "@serviceActivityNotRead": {
+    "description": "said in place of a choice whose stored value could not be read"
+  },
+  "serviceActivityRulesHint": "Set only what is different here. An empty rule is the rule of the business.",
+  "@serviceActivityRulesHint": {
+    "description": "under the title of the booking rules of an activity"
+  },
+  "serviceActivityRuleBusiness": "As the business: {value}",
+  "@serviceActivityRuleBusiness": {
+    "description": "the rule of the business, which applies while the activity sets none",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "serviceActivityVariantRefused": "This kind of activity is no longer offered. Choose another one.",
+  "@serviceActivityVariantRefused": {
+    "description": "the server refused the kind of activity"
+  },
+  "serviceActivityWordsRefused": "One of these words was not accepted. Write a short word, without braces.",
+  "@serviceActivityWordsRefused": {
+    "description": "the server refused a word of the activity"
+  },
+  "serviceActivityRulesRefused": "One of these rules was not accepted. Check the numbers.",
+  "@serviceActivityRulesRefused": {
+    "description": "the server refused a booking rule of the activity"
+  },
+  "serviceActivityRoomRefused": "One of these rooms is no longer in use. Choose the rooms again.",
+  "@serviceActivityRoomRefused": {
+    "description": "the server refused a room of the activity"
+  },
+  "serviceActivityPersonRefused": "One of these people no longer gives sessions here. Choose them again.",
+  "@serviceActivityPersonRefused": {
+    "description": "the server refused a teacher of the activity"
+  },
+  "serviceActivitySessionsOff": "The business does not give classes or appointments at the moment, so the category was not saved as an activity.",
+  "@serviceActivitySessionsOff": {
+    "description": "the server refused an activity because the sessions are off"
+  }
+}

@@ -19,6 +19,7 @@ import '../../../core/ui/kit/field_pair.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/service_item.dart';
+import '../../money/providers/activity_words_provider.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../profile/providers/profile_providers.dart' show myProfileProvider;
 import '../../workspace/providers/workspace_providers.dart' show myMemberProvider;
@@ -170,12 +171,13 @@ class _WhoAndWhere extends ConsumerWidget {
         ),
       );
 
-  /// The classes to choose from, and "New class" where the form can make one.
-  Widget _service(BuildContext context, List<ServiceItem> services, List<SessionPractitioner> asRead, List<SessionRoom> rooms) {
+  /// The classes to choose from, and "New class" where the form can make one, under the word of the [activity] of the
+  /// one chosen.
+  Widget _service(BuildContext context, List<ServiceItem> services, List<SessionPractitioner> asRead, List<SessionRoom> rooms, ActivityWords? activity) {
     final l10n = context.l10n, draft = f.draft;
     return _ChipGroup(
       key: const ValueKey('session-timetable-service-group'),
-      title: lexiconText(context, key: 'sessionTimetableService', fallback: l10n.sessionTimetableService),
+      title: lexiconText(context, key: 'sessionTimetableService', fallback: l10n.sessionTimetableService, activity: activity),
       fieldKey: 'service',
       choices: {
         for (final s in services) s.id: s.name,
@@ -241,6 +243,7 @@ class _WhoAndWhere extends ConsumerWidget {
         if ((!p.retired && (draft.serviceId.isEmpty || p.serviceIds.contains(draft.serviceId))) || p.id == draft.practitionerId) p,
     ];
     final chosen = giving.where((p) => p.id == draft.practitionerId).firstOrNull;
+    final activity = ref.watch(serviceActivityWordsProvider(f.workspaceId)).of(draft.serviceId);
     // nobody without hours of their own is outside them
     final outside = chosen != null && chosen.hours.isNotEmpty &&
         !weeklyHoursHold(chosen.hours, weekday: draft.weekday, startMinute: draft.startMinute,
@@ -248,7 +251,7 @@ class _WhoAndWhere extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _service(context, services, asRead, rooms),
+        _service(context, services, asRead, rooms, activity),
         if (draft.makesClass) ...[
           const FormGap(),
           NewClassFields(key: const ValueKey('session-timetable-new-class'), draft: draft.newClass!, fields: f.fields),
@@ -261,6 +264,9 @@ class _WhoAndWhere extends ConsumerWidget {
             leaders: draft.leaders,
             practitioners: practitioners,
             serviceId: draft.serviceId,
+            teacherWord: activity == null
+                ? null
+                : lexiconText(context, key: 'sessionTimetablePractitioner', fallback: l10n.sessionTimetablePractitioner, activity: activity),
             max: draft.maxLeaders,
             fieldKey: 'practitioner',
             keyPrefix: 'session-timetable',
@@ -272,7 +278,7 @@ class _WhoAndWhere extends ConsumerWidget {
         else
           _ChipGroup(
             key: const ValueKey('session-timetable-practitioner-group'),
-            title: lexiconText(context, key: 'sessionTimetablePractitioner', fallback: l10n.sessionTimetablePractitioner),
+            title: lexiconText(context, key: 'sessionTimetablePractitioner', fallback: l10n.sessionTimetablePractitioner, activity: activity),
             fieldKey: 'practitioner',
             choices: {for (final p in giving) p.id: p.displayName},
             selected: draft.practitionerId,
