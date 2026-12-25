@@ -13961,6 +13961,7 @@ const Set<String> uiLabelKeys = {
   'documentChargeAmount',
   'documentChargeAutomatic',
   'documentChargeVatFollows',
+  'documentChargesSwitchedOff',
   'documentChargesTitle',
   'documentCustomerNew',
   'documentCustomersNoneFound',

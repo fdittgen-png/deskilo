@@ -14,5 +14,6 @@
   "documentChargeIncomplete": "el gasto de entrega «{label}» está incompleto",
   "documentChargeVatFollows": "IVA como la mercancía",
   "documentChargeVatOwn": "IVA {rate}",
-  "documentChargePart": "{amount} al {rate}"
+  "documentChargePart": "{amount} al {rate}",
+  "documentChargesSwitchedOff": "Los gastos de entrega están desactivados aquí. Quite el gasto para guardar el documento."
 }

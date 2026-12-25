@@ -14,5 +14,6 @@
   "documentChargeIncomplete": "la spesa di consegna «{label}» è incompleta",
   "documentChargeVatFollows": "IVA come la merce",
   "documentChargeVatOwn": "IVA {rate}",
-  "documentChargePart": "{amount} al {rate}"
+  "documentChargePart": "{amount} al {rate}",
+  "documentChargesSwitchedOff": "Le spese di consegna sono disattivate qui. Tolga la spesa per salvare il documento."
 }

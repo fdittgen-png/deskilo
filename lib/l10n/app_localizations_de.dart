@@ -15978,6 +15978,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get documentChargesSwitchedOff =>
+      'Lieferkosten sind hier ausgeschaltet. Entfernen Sie die Kosten, um den Beleg zu speichern.';
+
+  @override
   String get documentChargesTitle => 'Lieferkosten';
 
   @override

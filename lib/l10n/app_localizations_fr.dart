@@ -15996,6 +15996,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get documentChargesSwitchedOff =>
+      'Les frais de livraison sont désactivés ici. Retirez les frais pour enregistrer le document.';
+
+  @override
   String get documentChargesTitle => 'Frais de livraison';
 
   @override

@@ -14,5 +14,6 @@
   "documentChargeIncomplete": "les frais de livraison « {label} » sont incomplets",
   "documentChargeVatFollows": "TVA comme les marchandises",
   "documentChargeVatOwn": "TVA {rate}",
-  "documentChargePart": "{amount} à {rate}"
+  "documentChargePart": "{amount} à {rate}",
+  "documentChargesSwitchedOff": "Les frais de livraison sont désactivés ici. Retirez les frais pour enregistrer le document."
 }

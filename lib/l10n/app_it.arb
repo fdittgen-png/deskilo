@@ -8143,6 +8143,7 @@
   "documentChargeVatOwn": "IVA {rate}",
   "documentChargesOff": "riga {number}: le spese di consegna sono disattivate",
   "documentChargesStoppedBy": "Qui niente spese di consegna, bloccate da: {source}.",
+  "documentChargesSwitchedOff": "Le spese di consegna sono disattivate qui. Tolga la spesa per salvare il documento.",
   "documentChargesTitle": "Spese di consegna",
   "documentCustomerNew": "Nuovo cliente",
   "documentCustomersNoneFound": "Nessun risultato.",

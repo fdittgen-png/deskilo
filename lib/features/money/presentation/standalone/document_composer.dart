@@ -167,7 +167,7 @@ class DocumentComposer extends ConsumerWidget {
     final makesServices = featureOn(keys, 'services', byDefault: true) && MoneyViewData.mayManageServices(ref);
     final namesPieces = pieces && featureOn(keys, 'stockTags', byDefault: false);
     final units = ref.watch(lineUnitOfferProvider((workspaceId: workspaceId, itemId: null, supplierId: null, use: LineUnitUse.sell, builtIn: const <LineUnit>[]))).units;
-    // a draft read with charges keeps them out of sight, and out of the save, while the feature is off
+    // while the function is off only a charge somebody typed is shown and sent, until it is removed
     draft.charges.on = featureOn(keys, 'deliveryCharges', byDefault: false);
     final dated = lineDay != null && draft.showsDays(lineDay?.ofDocument);
     return Column(
@@ -243,7 +243,7 @@ class DocumentComposer extends ConsumerWidget {
           label: Text(l.standaloneInvoiceAddLine),
         ),
         if (draft.numberStep != null) NumberedLinesFooter(key: ValueKey('$p-line-numbers'), keyPrefix: p, draft: draft, enabled: !locked, onChanged: onChanged),
-        if (charges case final said? when draft.charges.on)
+        if (charges case final said? when draft.charges.on || draft.charges.shown.isNotEmpty)
           DocumentChargesBlock(
             key: ValueKey('$p-charges-block'),
             workspaceId: workspaceId,

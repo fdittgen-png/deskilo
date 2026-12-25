@@ -15946,6 +15946,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get documentChargesSwitchedOff =>
+      'Le spese di consegna sono disattivate qui. Tolga la spesa per salvare il documento.';
+
+  @override
   String get documentChargesTitle => 'Spese di consegna';
 
   @override

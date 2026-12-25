@@ -4,6 +4,7 @@
 // block "Charges" under the lines.
 import 'package:deskilo/core/features/enabled_feature_keys.dart';
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/features/money/domain/customer_order.dart' show OrderRefusal, OrderRefusalKind;
 import 'package:deskilo/features/money/domain/customer_order_header.dart';
 import 'package:deskilo/features/money/domain/customer_quote_header.dart';
 import 'package:deskilo/features/money/domain/document_charge.dart';
@@ -94,6 +95,14 @@ void main() {
         ..on = false
         ..take([_line('c1', '10')]);
       expect(charges.toLines('en', const {}), isEmpty);
+    });
+
+    test('while the feature is off a typed charge is sent, and a refusal finds it by its place', () {
+      final charges = DocumentCharges()
+        ..on = false
+        ..take([_line('c1', '10'), _line('c2', '5', auto: false, group: 'typed')]);
+      expect(charges.toLines('en', const {}).map((l) => l.lineId), ['c2']);
+      expect(charges.rowAt(0)?.parts.single.lineId, 'c2');
     });
   });
 
@@ -190,6 +199,32 @@ void main() {
       await tapDraft(tester, 'order-save-draft');
       final stored = (await bench.orders.orderById(bench.workspaceId, 'order-1')).draft!.lines;
       expect(stored.map((l) => l.charge), [null]);
+    });
+
+    testWidgets('with the feature off a typed charge is said, refused at the block, and saved without once removed', (tester) async {
+      final bench = await open(tester, on: false, charges: [_line('c1', '10', no: '20', auto: false)]);
+      const words = 'Delivery charges are switched off here. Remove the charge to save the document.';
+      final said = find.byKey(const ValueKey('order-charges-stopped'));
+      expect(tester.widget<Text>(said).data, words);
+      expect(find.byKey(const ValueKey('order-add-charge')), findsNothing);
+      bench.orders.failNext = const OrderRefusal(OrderRefusalKind.incomplete, missing: ['line_2_charge:feature']);
+      await tapDraft(tester, 'order-save-draft');
+      expect(find.text(words), findsNWidgets(2), reason: 'the block and the refusal say the same words');
+      expect(tester.widget<Text>(said).style?.color, isNotNull);
+      await tapAt(tester, 'order-charge-0-remove');
+      expect(find.byKey(const ValueKey('order-charges')), findsNothing);
+      await tapDraft(tester, 'order-save-draft');
+      final stored = (await bench.orders.orderById(bench.workspaceId, 'order-1')).draft!.lines;
+      expect(stored.map((l) => l.charge), [null]);
+    });
+
+    testWidgets('a refused charge names the level that stops it, at the block', (tester) async {
+      final bench = await open(tester, charges: [_line('c1', '10', no: '20', auto: false)]);
+      bench.orders.failNext = const OrderRefusal(OrderRefusalKind.incomplete, missing: ['line_2_charge:customer']);
+      await tapDraft(tester, 'order-save-draft');
+      expect(find.text('No delivery charges here: stopped by the customer.'), findsOneWidget);
+      expect(find.text('“Freight” was not saved: delivery charges are stopped (customer).'), findsOneWidget);
+      expect(find.byKey(const ValueKey('order-charge-0-remove')), findsOneWidget);
     });
   });
 }

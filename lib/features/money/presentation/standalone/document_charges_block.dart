@@ -43,7 +43,11 @@ extension RefusedCharges on CommercialDocumentDraft {
         said.add(l10n.documentChargeIncomplete(row.label));
       } else {
         charges.refusedBy = stopped.source;
-        said.add(l10n.documentChargeRefused(row.label, _sourceText(l10n, stopped.source)));
+        said.add(
+          stopped.source == stoppedChargeFeature
+              ? l10n.documentChargesSwitchedOff
+              : l10n.documentChargeRefused(row.label, _sourceText(l10n, stopped.source)),
+        );
       }
     }
     return (said: said.isEmpty ? null : said.join(' '), others: others);
@@ -59,10 +63,9 @@ extension RefusalOfCharges on CommercialDocumentDraft {
   }
 }
 
-/// The level [word] names, in words; the feature while it is off.
-String _sourceText(AppLocalizations l10n, String word) => word == stoppedChargeFeature
-    ? l10n.featureDeliveryChargesTitle
-    : partialDeliverySourceText(l10n, PartialDelivery(allowed: false, source: SalesPolicySource.of(word), sourceWord: word));
+/// The level [word] names, in words.
+String _sourceText(AppLocalizations l10n, String word) =>
+    partialDeliverySourceText(l10n, PartialDelivery(allowed: false, source: SalesPolicySource.of(word), sourceWord: word));
 
 /// The charges of [draft]. Its keys start with [keyPrefix].
 class DocumentChargesBlock extends ConsumerWidget {
@@ -89,6 +92,7 @@ class DocumentChargesBlock extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final charges = draft.charges;
+    if (!charges.on) return _block(context, stopped: l.documentChargesSwitchedOff);
     final subject = draft.subject;
     final held = ref.watch(deliveryChargesPolicyProvider((
       workspaceId: workspaceId,
@@ -97,14 +101,28 @@ class DocumentChargesBlock extends ConsumerWidget {
     ))).value; // empty-ok: not read, the save still refuses a charge that is stopped
     final now = (held ?? PartialDelivery.standard).under(SalesPolicySource.order, own: own);
     final stopped = switch (charges.refusedBy) {
-      final word? => _sourceText(l, word),
-      null when !now.allowed => partialDeliverySourceText(l, now),
+      stoppedChargeFeature => l.documentChargesSwitchedOff,
+      final word? => l.documentChargesStoppedBy(_sourceText(l, word)),
+      null when !now.allowed => l.documentChargesStoppedBy(partialDeliverySourceText(l, now)),
       null => null,
     };
     final offered = [
       for (final code in ref.watch(chargeCodesProvider(workspaceId)).value ?? const <ChargeCode>[]) // empty-ok: the codes only offer a choice
         if (code.active && !charges.has(code.code)) code,
     ];
+    return _block(context, stopped: stopped, offered: offered, labelOf: (code) => _labelOf(ref, code));
+  }
+
+  /// The block itself: the sentence [stopped] that says why there are no charges, each charge with the way to take it
+  /// off, those asked for again by the name [labelOf] gives them, and the codes [offered] while nothing stops them.
+  Widget _block(
+    BuildContext context, {
+    required String? stopped,
+    List<ChargeCode> offered = const [],
+    String Function(String code)? labelOf,
+  }) {
+    final l = context.l10n;
+    final charges = draft.charges;
     return Column(
       key: ValueKey('$keyPrefix-charges'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -114,11 +132,11 @@ class DocumentChargesBlock extends ConsumerWidget {
         const FormGap.small(),
         if (stopped != null)
           Text(
-            l.documentChargesStoppedBy(stopped),
+            stopped,
             key: ValueKey('$keyPrefix-charges-stopped'),
             style: charges.refusedBy == null ? null : TextStyle(color: Theme.of(context).colorScheme.error),
           ),
-        for (final (i, row) in charges.rows.indexed)
+        for (final (i, row) in charges.shown.indexed)
           _ChargeRow(
             key: ObjectKey(row),
             keyPrefix: '$keyPrefix-charge-$i',
@@ -130,9 +148,9 @@ class DocumentChargesBlock extends ConsumerWidget {
               onChanged();
             },
           ),
-        for (final code in charges.asked)
+        for (final code in charges.on ? charges.asked : const <String>{})
           Text(
-            l.documentChargeNextSave(_labelOf(ref, code)),
+            l.documentChargeNextSave(labelOf?.call(code) ?? code),
             key: ValueKey('$keyPrefix-charge-asked-$code'),
           ),
         if (stopped == null && offered.isNotEmpty) ...[

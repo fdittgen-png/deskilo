@@ -100,5 +100,9 @@
         "type": "String"
       }
     }
+  },
+  "documentChargesSwitchedOff": "Delivery charges are switched off here. Remove the charge to save the document.",
+  "@documentChargesSwitchedOff": {
+    "description": "On a quote or an order with a typed delivery charge while the business has the function switched off, and as the refusal of its save"
   }
 }

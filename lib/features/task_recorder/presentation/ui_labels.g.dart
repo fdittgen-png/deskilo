@@ -5899,6 +5899,7 @@ Map<String, _Getter> _part9() => {
   'discoveryFacetAmenityPrinter': (l) => l.discoveryFacetAmenityPrinter,
   'discoveryFiltersClear': (l) => l.discoveryFiltersClear,
   'discoveryKindSalons': (l) => l.discoveryKindSalons,
+  'documentChargesSwitchedOff': (l) => l.documentChargesSwitchedOff,
   'documentsColAdded': (l) => l.documentsColAdded,
   'documentsTitleLabel': (l) => l.documentsTitleLabel,
   'dsfinvkRegCopy': (l) => l.dsfinvkRegCopy,

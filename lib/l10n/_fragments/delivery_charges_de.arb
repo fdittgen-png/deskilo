@@ -14,5 +14,6 @@
   "documentChargeIncomplete": "die Lieferkosten „{label}“ sind nicht vollständig",
   "documentChargeVatFollows": "MwSt. wie bei der Ware",
   "documentChargeVatOwn": "MwSt. {rate}",
-  "documentChargePart": "{amount} zu {rate}"
+  "documentChargePart": "{amount} zu {rate}",
+  "documentChargesSwitchedOff": "Lieferkosten sind hier ausgeschaltet. Entfernen Sie die Kosten, um den Beleg zu speichern."
 }

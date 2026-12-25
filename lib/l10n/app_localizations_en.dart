@@ -15822,6 +15822,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get documentChargesSwitchedOff =>
+      'Delivery charges are switched off here. Remove the charge to save the document.';
+
+  @override
   String get documentChargesTitle => 'Delivery charges';
 
   @override

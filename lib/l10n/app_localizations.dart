@@ -23921,6 +23921,12 @@ abstract class AppLocalizations {
   /// **'No delivery charges here: stopped by the {source}.'**
   String documentChargesStoppedBy(String source);
 
+  /// On a quote or an order with a typed delivery charge while the business has the function switched off, and as the refusal of its save
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery charges are switched off here. Remove the charge to save the document.'**
+  String get documentChargesSwitchedOff;
+
   /// title of the block under the lines of a quote or an order with its freight, packing and handling
   ///
   /// In en, this message translates to:

@@ -8143,6 +8143,7 @@
   "documentChargeVatOwn": "TVA {rate}",
   "documentChargesOff": "ligne {number} : les frais de livraison sont désactivés",
   "documentChargesStoppedBy": "Pas de frais de livraison ici, bloqués par : {source}.",
+  "documentChargesSwitchedOff": "Les frais de livraison sont désactivés ici. Retirez les frais pour enregistrer le document.",
   "documentChargesTitle": "Frais de livraison",
   "documentCustomerNew": "Nouveau client",
   "documentCustomersNoneFound": "Aucun résultat.",

@@ -8143,6 +8143,7 @@
   "documentChargeVatOwn": "MwSt. {rate}",
   "documentChargesOff": "Zeile {number}: Lieferzuschläge sind ausgeschaltet",
   "documentChargesStoppedBy": "Hier keine Lieferkosten, gestoppt durch: {source}.",
+  "documentChargesSwitchedOff": "Lieferkosten sind hier ausgeschaltet. Entfernen Sie die Kosten, um den Beleg zu speichern.",
   "documentChargesTitle": "Lieferkosten",
   "documentCustomerNew": "Neuer Kunde",
   "documentCustomersNoneFound": "Niemand gefunden.",

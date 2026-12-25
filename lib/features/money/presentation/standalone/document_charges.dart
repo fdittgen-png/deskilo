@@ -67,10 +67,13 @@ class DocumentChargeRow {
 
 /// The charges of a document: its rows, the codes somebody removed, and those asked for again since the last save.
 class DocumentCharges {
-  /// Whether the business has the delivery charges on: only then is a charge shown and sent. The page says so; until
-  /// then a draft with charges keeps them.
+  /// Whether the business has the delivery charges on, as the page says. While it is off only [shown] is on the document.
   bool on = true;
   final List<DocumentChargeRow> rows = [];
+
+  /// The charges a person sees and a save sends. With the function off these are the typed ones: an amount somebody
+  /// typed must not disappear unseen, so it stands there until it is removed. Those that came by themselves go.
+  List<DocumentChargeRow> get shown => [for (final row in rows) if (on || !row.charge.auto) row];
 
   /// The codes that stay away from the document; null while its header never said any.
   List<String>? declined;
@@ -136,17 +139,16 @@ class DocumentCharges {
   /// The charges as a save sends them, after the lines whose numbers are [taken]: a charge gives its number up to a line
   /// that has it, and the server numbers it again.
   List<StandaloneLine> toLines(String locale, Set<int> taken) => [
-    if (on)
-      for (final row in rows)
-        for (final line in row.toLines(locale))
-          if (taken.contains(lineNumberValue(line.lineNo))) line.withLineNo(null) else line,
+    for (final row in shown)
+      for (final line in row.toLines(locale))
+        if (taken.contains(lineNumberValue(line.lineNo))) line.withLineNo(null) else line,
   ];
 
   /// The line numbers the charges have, so that a new line takes one after them.
   List<String> get numbers => [for (final row in rows) for (final part in row.parts) ?part.lineNo];
 
   /// The charge at [index] of the lines a save sends after the other lines; null: none stands there.
-  DocumentChargeRow? rowAt(int index) => [for (final row in rows) for (final _ in row.parts) row].elementAtOrNull(index);
+  DocumentChargeRow? rowAt(int index) => [for (final row in shown) for (final _ in row.parts) row].elementAtOrNull(index);
 
   void _decline(String code) {
     asked.removeWhere((c) => _same(c, code));
