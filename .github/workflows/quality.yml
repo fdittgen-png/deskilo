@@ -652,7 +652,8 @@ jobs:
     # #3166 — before the four-way split: 22.8 min (money and workspace)
     # and 22.7 min (other); after it 809-1157 s per job over three green
     # runs (largest 19.3 min). 30 minutes leaves 55 % headroom.
-    timeout-minutes: 30
+    # Bundled it takes 15; the nightly runs every file alone, 28 on 25 December.
+    timeout-minutes: 45
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
