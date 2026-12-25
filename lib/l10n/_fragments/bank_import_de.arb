@@ -45,7 +45,6 @@
   "bankBasisCreditorReference": "RF-Referenz",
   "bankBasisInvoiceNumber": "Rechnungsnummer im Text",
   "bankBasisAmount": "gleicher Betrag und Zahler",
-  "bankConfirmReferences": "{count, plural, one{1 Zuordnung per Referenz bestätigen} other{{count} Zuordnungen per Referenz bestätigen}}",
   "bankConfirmedReferences": "{count, plural, one{1 Zahlung zugeordnet.} other{{count} Zahlungen zugeordnet.}}",
   "bankMatchTitle": "{amount} zuordnen",
   "bankMatchPick": "Die Rechnung, die diese Zahlung begleicht",

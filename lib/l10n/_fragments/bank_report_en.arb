@@ -1,0 +1,29 @@
+{
+  "bankReportMatched": "Matched ({count, plural, one{{count}} other{{count}}})",
+  "@bankReportMatched": {
+    "description": "Heading in the report of a bank statement: the movements that are matched, with their number.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bankReportSetAside": "Set aside ({count, plural, one{{count}} other{{count}}})",
+  "@bankReportSetAside": {
+    "description": "Heading in the report of a bank statement: the movements set aside, with their number.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bankReportOpen": "Open ({count, plural, one{{count}} other{{count}}})",
+  "@bankReportOpen": {
+    "description": "Heading in the report of a bank statement: the movements still open, with their number.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

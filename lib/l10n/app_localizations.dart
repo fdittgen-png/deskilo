@@ -5256,11 +5256,11 @@ abstract class AppLocalizations {
   /// **'{invoice}: confirmed'**
   String bankBatchLineConfirmed(String invoice);
 
-  /// #4053 — the matches by reference shown before they are confirmed: bankBatchLineRefused.
+  /// One match of the batch that was not saved, with the reason.
   ///
   /// In en, this message translates to:
-  /// **'{invoice}: not confirmed. Match this movement by itself.'**
-  String bankBatchLineRefused(String invoice);
+  /// **'{invoice}: not confirmed. {reason}'**
+  String bankBatchLineNotSaved(String invoice, String reason);
 
   /// #4053 — how many matches of a batch were confirmed: bankBatchResultTitle.
   ///
@@ -5286,6 +5286,12 @@ abstract class AppLocalizations {
   /// **'Total in {currency}: {amount}'**
   String bankBatchTotal(String currency, String amount);
 
+  /// Says that the approval went through and the match did not. The reason is a whole sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is approved. The movement is not matched to it yet. {why}'**
+  String bankBillApprovedNotMatched(String why);
+
   /// #5136 4a Why a bill is suggested: the supplier's bank account is the one the money went to.
   ///
   /// In en, this message translates to:
@@ -5298,6 +5304,120 @@ abstract class AppLocalizations {
   /// **'suggested: the supplier\'s name'**
   String get bankBillBasisName;
 
+  /// On a bank movement: somebody changed the bill between the reader's look and the press, so nothing was approved. The bill as it is now stands below.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill was changed meanwhile. Look at it again.'**
+  String get bankBillChanged;
+
+  /// On a bank movement: the bill is over more than is left of the movement. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is {amount} higher.'**
+  String bankBillHigher(String amount);
+
+  /// On a bank movement: the bill is over less than is left of the movement. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is {amount} lower.'**
+  String bankBillLower(String amount);
+
+  /// Button after the bill was approved and the match did not go through: matches the movement. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Match the movement · {amount}'**
+  String bankBillMatchNow(String amount);
+
+  /// On a bank movement: the bill cannot be paid by it, because the two are in different currencies.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is in another currency than the movement.'**
+  String get bankBillOtherCurrency;
+
+  /// Button on a bank movement out, and in the form of a bill recorded from it: approves the bill and matches the movement to it. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is right and paid · {amount}'**
+  String bankBillRightAndPaid(String amount);
+
+  /// On a bank movement whose bill the reader may not approve. The names arrive joined.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for: {who} to approve the bill'**
+  String bankBillWaitsFor(String who);
+
+  /// The figures of the statement add up.
+  ///
+  /// In en, this message translates to:
+  /// **'It adds up'**
+  String get bankCheckAddsUp;
+
+  /// The closing balance differs from opening plus movements by {amount}. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'It does not add up: {amount} apart'**
+  String bankCheckDiffers(String amount);
+
+  /// How many movements of the statement wait for nobody any more.
+  ///
+  /// In en, this message translates to:
+  /// **'{explained, plural, one{{explained}} other{{explained}}} of {movements, plural, one{{movements}} other{{movements}}} explained'**
+  String bankCheckExplained(int explained, int movements);
+
+  /// No earlier statement of this account was imported.
+  ///
+  /// In en, this message translates to:
+  /// **'The first statement of this account'**
+  String get bankCheckFirst;
+
+  /// The statement opens with the closing balance of the one before.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows the last statement'**
+  String get bankCheckFollows;
+
+  /// The closing balance of the last statement and the opening balance of this one differ by {amount}. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} missing between two statements'**
+  String bankCheckMissing(String amount);
+
+  /// The statement shares days with the one before, so the balances are not compared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares days with the last statement: whether one is missing is not known.'**
+  String get bankCheckOverlaps;
+
+  /// The figures of a bank statement: opening balance, the sum of its movements, closing balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening {opening} + movements {movements} = closing {closing}'**
+  String bankCheckSum(String opening, String movements, String closing);
+
+  /// The sum cannot be checked because an earlier statement holds some of the same days.
+  ///
+  /// In en, this message translates to:
+  /// **'Another statement holds some of the same days, so the sum cannot be checked.'**
+  String get bankCheckSumShared;
+
+  /// The bank stated no opening or closing balance; the sum of the movements.
+  ///
+  /// In en, this message translates to:
+  /// **'Movements {movements}. The bank does not state both balances, so the sum cannot be checked.'**
+  String bankCheckSumUnknown(String movements);
+
+  /// One balance is not stated by the bank, so a gap between two statements cannot be seen.
+  ///
+  /// In en, this message translates to:
+  /// **'Whether a statement is missing before it is not known: the bank does not state both balances.'**
+  String get bankCheckUnknown;
+
+  /// The bank stated no opening balance; the app worked it out.
+  ///
+  /// In en, this message translates to:
+  /// **'The opening balance is worked out from the closing balance.'**
+  String get bankCheckWorkedOut;
+
   /// #3616 the bank statement's right pane at the desk before a movement is chosen
   ///
   /// In en, this message translates to:
@@ -5309,12 +5429,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not an invoice: other choices'**
   String get bankChooseOtherEnd;
-
-  /// #2380 Lines sheet: confirm every match by structured reference.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{Confirm 1 match by reference} other{Confirm {count} matches by reference}}'**
-  String bankConfirmReferences(int count);
 
   /// #2380 Snack: how many reference matches were confirmed.
   ///
@@ -6315,25 +6429,19 @@ abstract class AppLocalizations {
   /// #2380 statement-file arithmetic limitation: bankReconArithmeticDifference.
   ///
   /// In en, this message translates to:
-  /// **'Statement file arithmetic difference (supported booked movements)'**
+  /// **'The original file does not add up by itself; difference'**
   String get bankReconArithmeticDifference;
-
-  /// #2380 partial bank reconciliation report: bankReconBookingDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Stored booking date (may default to value date)'**
-  String get bankReconBookingDate;
 
   /// #2380 partial bank reconciliation report: bankReconBooksUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Difference against books unavailable: account-linked booked opening and complete ledger facts are missing.'**
+  /// **'The report does not compare the bank balance with the books: the books hold no opening balance of this account.'**
   String get bankReconBooksUnavailable;
 
   /// #2380 partial bank reconciliation report: bankReconClearingUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Provider clearing unavailable: clearing opening and complete settlement facts are missing.'**
+  /// **'What a payment provider still holds is not in this report.'**
   String get bankReconClearingUnavailable;
 
   /// #2380 partial bank reconciliation report: bankReconClosing.
@@ -6345,7 +6453,7 @@ abstract class AppLocalizations {
   /// #2380 partial bank reconciliation report: bankReconCoverage.
   ///
   /// In en, this message translates to:
-  /// **'Partial coverage: the bank-reported period and complete account coverage are not established.'**
+  /// **'Whether every movement of the account is here is not known: only the statements that were imported count.'**
   String get bankReconCoverage;
 
   /// #2380 statement-file arithmetic limitation: bankReconCsvMappingUnavailable.
@@ -6357,7 +6465,7 @@ abstract class AppLocalizations {
   /// #2380 scope of statement-file arithmetic, mandatory in customized output.
   ///
   /// In en, this message translates to:
-  /// **'Statement-file arithmetic compares the file balances with supported booked movements accepted by the import parser; it is not reconciliation with the books.'**
+  /// **'The original file holds other movements than the ones kept here.'**
   String get bankReconFileArithmeticScope;
 
   /// #2380 statement-file arithmetic limitation: bankReconFormatUnavailable.
@@ -6381,7 +6489,7 @@ abstract class AppLocalizations {
   /// #2380 partial bank reconciliation report: bankReconObservedDates.
   ///
   /// In en, this message translates to:
-  /// **'Stored movement dates'**
+  /// **'Movements'**
   String get bankReconObservedDates;
 
   /// #2380 partial bank reconciliation report: bankReconOpening.
@@ -6411,7 +6519,7 @@ abstract class AppLocalizations {
   /// #2380 partial bank reconciliation report: bankReconSeparateReads.
   ///
   /// In en, this message translates to:
-  /// **'Statements, movements and source are separate reads; this is not a frozen snapshot.'**
+  /// **'The report shows the statement as it stood when the report was made.'**
   String get bankReconSeparateReads;
 
   /// #2380 statement-file arithmetic limitation: bankReconSourceNotRetained.
@@ -6453,7 +6561,7 @@ abstract class AppLocalizations {
   /// #2380 partial bank reconciliation report: bankReconValueDate.
   ///
   /// In en, this message translates to:
-  /// **'Stored value date (may default to booking date)'**
+  /// **'value date'**
   String get bankReconValueDate;
 
   /// #5136 4a Dialog text for a customer's payment with no invoice: where it waits and the three ways on; {amount} arrives formatted in the line's currency.
@@ -6563,6 +6671,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reopen this movement?'**
   String get bankReopenTitle;
+
+  /// Heading in the report of a bank statement: the movements that are matched, with their number.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched ({count, plural, one{{count}} other{{count}}})'**
+  String bankReportMatched(int count);
+
+  /// Heading in the report of a bank statement: the movements still open, with their number.
+  ///
+  /// In en, this message translates to:
+  /// **'Open ({count, plural, one{{count}} other{{count}}})'**
+  String bankReportOpen(int count);
+
+  /// Heading in the report of a bank statement: the movements set aside, with their number.
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside ({count, plural, one{{count}} other{{count}}})'**
+  String bankReportSetAside(int count);
 
   /// #5286 Dialog text: what confirming a returned payment does.
   ///
@@ -6741,7 +6867,7 @@ abstract class AppLocalizations {
   /// Label of the search over invoices.
   ///
   /// In en, this message translates to:
-  /// **'Search by number or customer'**
+  /// **'Search by name, number or amount'**
   String get bankReviewSearch;
 
   /// Invoices that together owe exactly what was received. Every amount arrives formatted.
@@ -6852,6 +6978,36 @@ abstract class AppLocalizations {
   /// **'Review the payment'**
   String get bankSplitReviewTitle;
 
+  /// A bank movement that several customers share, in the list: how many invoices it paid, how much of its money they took, and how much is free for any customer. {allocated} and {free} arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} invoice} other{{count} invoices}} · {allocated} allocated · {free} free'**
+  String bankSpreadLine(int count, String allocated, String free);
+
+  /// Heading over the invoices a bank movement paid already, in its review.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid so far'**
+  String get bankSpreadPaid;
+
+  /// In the review of a bank movement with several customers: what no invoice takes stays on the movement and is no customer's credit. {amount} arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} stays free on this movement. It can pay an invoice of any customer later.'**
+  String bankSpreadRestFree(String amount);
+
+  /// End of the message after a bank movement was given to several customers in part. {amount} arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} still free'**
+  String bankSpreadStillFree(String amount);
+
+  /// What undoing one part of a bank movement shared by several customers does.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this part is undone: the invoice owes it again, and the money is free for any customer. The other invoices of this movement stay as they are. The part and why it was undone stay on record.'**
+  String get bankSpreadUndoBody;
+
   /// #2380 Bank statements: the movements of one statement and how many still wait.
   ///
   /// In en, this message translates to:
@@ -6917,6 +7073,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo the refund'**
   String get bankSupplierRefundUndo;
+
+  /// Button of a statement and of the list of its sure matches: confirms them all; {total} is their sum, formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Confirm the sure match · {total}} other{Confirm the {count} sure matches · {total}}}'**
+  String bankSureConfirm(int count, String total);
 
   /// #5136 4a Undo dialog text: what taking back a customer's payment does.
   ///
@@ -18331,6 +18493,30 @@ abstract class AppLocalizations {
   /// **'United States'**
   String get countryNameUS;
 
+  /// The one sentence beside a country being chosen (setup, Add house): the app does only the invoices. The placeholder is the country's name, first and with a colon so that no article is needed
+  ///
+  /// In en, this message translates to:
+  /// **'{country}: invoices are ready here. Ask your tax adviser about the VAT return and e-invoices; the app writes neither for this country yet.'**
+  String countrySummaryInvoicesOnly(String country);
+
+  /// The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice and the country has no VAT return. The placeholder is the country's name, first and with a colon so that no article is needed
+  ///
+  /// In en, this message translates to:
+  /// **'{country}: invoices and e-invoices are ready here. There is no VAT return.'**
+  String countrySummaryNoVatReturn(String country);
+
+  /// The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice, the VAT return is filled in on the official site. The placeholder is the country's name, first and with a colon so that no article is needed
+  ///
+  /// In en, this message translates to:
+  /// **'{country}: invoices and e-invoices are ready here. You fill in the VAT return on the tax office\'s own site.'**
+  String countrySummaryOwnReturn(String country);
+
+  /// The one sentence beside a country being chosen (setup, Add house): the app does the VAT return and the e-invoice. The placeholder is the country's name, first and with a colon so that no article is needed
+  ///
+  /// In en, this message translates to:
+  /// **'{country}: invoices, e-invoices and the VAT return are ready here. You send the return to the tax office yourself.'**
+  String countrySummaryReady(String country);
+
   /// #5115 a setting that depends on the workspace's country, whose stored code the app does not list; code is the stored value as is
   ///
   /// In en, this message translates to:
@@ -18622,19 +18808,19 @@ abstract class AppLocalizations {
   /// #5305 country coverage of an operation: the country is in the catalogue with no installed module. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
   ///
   /// In en, this message translates to:
-  /// **'{operation}: catalogue only. {country} is in the catalogue, but no module of it is installed. Check each obligation with your tax adviser.'**
+  /// **'{operation}: the app does not do this for {country} yet. Ask your tax adviser what you have to do.'**
   String coverageCatalogueOnly(String operation, String country);
 
   /// #5305 country coverage of an operation: the connector is installed and this space has not configured it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
   ///
   /// In en, this message translates to:
-  /// **'{operation}: needs setup. {subject} is installed and not configured in this space. Enter its details in the e-invoicing platform settings.'**
+  /// **'{operation}: the app can do this ({subject}), but the details it needs are missing. Enter them in the e-invoicing platform settings.'**
   String coverageNeedsSetup(String operation, String subject);
 
   /// #5305 country coverage of an operation: the rule does not apply in the country. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
   ///
   /// In en, this message translates to:
-  /// **'{operation}: not applicable. The rule does not apply in {country}.'**
+  /// **'{operation}: this does not apply in {country}. There is nothing for you to do.'**
   String coverageNotApplicable(String operation, String country);
 
   /// The operation name in a country coverage notice: the export to the accountant
@@ -18670,13 +18856,13 @@ abstract class AppLocalizations {
   /// #5305 the operation name in a country coverage notice
   ///
   /// In en, this message translates to:
-  /// **'E-invoice file'**
+  /// **'E-invoice'**
   String get coverageOpEinvoiceGeneration;
 
   /// #5305 the operation name in a country coverage notice
   ///
   /// In en, this message translates to:
-  /// **'E-invoice transmission'**
+  /// **'Sending e-invoices'**
   String get coverageOpEinvoiceTransmission;
 
   /// #5305 the operation name in a country coverage notice: a sale at the till where a fiscal register is required
@@ -18700,85 +18886,85 @@ abstract class AppLocalizations {
   /// #5305 country coverage of an operation: a per-country record confirms it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
   ///
   /// In en, this message translates to:
-  /// **'{operation}: qualified. It follows {subject}, and its acceptance is recorded.'**
+  /// **'{operation}: the app can do this ({subject}), and it has been confirmed.'**
   String coverageQualified(String operation, String subject);
 
   /// #5305 country coverage of an operation: the recorded proof no longer matches. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
   ///
   /// In en, this message translates to:
-  /// **'{operation}: stale. The recorded proof no longer matches {subject}. Check the result before you rely on it.'**
+  /// **'{operation}: the app can do this ({subject}). It was confirmed once and has changed since, so check the result before you rely on it.'**
   String coverageStale(String operation, String subject);
 
   /// #5305 what a till cell rests on, inserted as subject in the coverage sentences
   ///
   /// In en, this message translates to:
-  /// **'the server\'s till registry'**
+  /// **'the till rules of your country'**
   String get coverageSubjectCounterRegistry;
 
   /// #5305 country coverage of an operation: installed and tested; no acceptance recorded. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
   ///
   /// In en, this message translates to:
-  /// **'{operation}: test only. It follows {subject}; it is tested here, and no acceptance is recorded. Check the result before you rely on it.'**
+  /// **'{operation}: the app can do this ({subject}). Nobody official has confirmed it yet, so check the result before you rely on it.'**
   String coverageTestOnly(String operation, String subject);
 
   /// #5305 country coverage of an operation: the obligation is known and nothing installed carries it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
   ///
   /// In en, this message translates to:
-  /// **'{operation}: unavailable. {country} asks for it, and nothing installed here carries it. Use the authority\'s or a provider\'s own service for it.'**
+  /// **'{operation}: {country} has rules for it that the app does not meet yet. Use the service of the tax office or of another provider.'**
   String coverageUnavailable(String operation, String country);
 
   /// #5305 country coverage of an operation: nothing says whether the obligation exists; never optional. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
   ///
   /// In en, this message translates to:
-  /// **'{operation}: unknown. Nothing here says whether {country} requires it, which does not make it optional. Check the obligation with your tax adviser.'**
+  /// **'{operation}: nothing here says whether {country} asks for it. Ask your tax adviser; do not take it as optional.'**
   String coverageUnknown(String operation, String country);
 
-  /// #5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country's name
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: catalogue only. {country} is in the catalogue, but no module of it is installed: nothing country-specific is written. Check each obligation with your tax adviser.'**
+  /// **'VAT return: the app writes none for {country}. Ask your tax adviser what you have to file.'**
   String coverageVatFilingCatalogueOnly(String country);
 
-  /// #5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country code
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country's name
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: needs setup. Complete the legal identity the return file of {country} asks for.'**
+  /// **'VAT return: the app writes it once the legal details of your business are complete. Fill in what {country} asks for.'**
   String coverageVatFilingNeedsSetup(String country);
 
-  /// #5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country code
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country's name
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: not applicable. {country} taxes sales, not value added: no VAT return file applies.'**
+  /// **'VAT return: there is none. {country} taxes sales, not value added. Ask your tax adviser which sales tax returns you have to file.'**
   String coverageVatFilingNotApplicable(String country);
 
   /// #5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer.
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: qualified. Its acceptance by the authority is recorded.'**
+  /// **'VAT return: the app writes it, and the tax office has accepted one from this app. You send it yourself.'**
   String get coverageVatFilingQualified;
 
   /// #5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module.
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: stale. The recorded proof no longer matches the file written here. Check the file before you file it.'**
+  /// **'VAT return: the app writes it. The tax office accepted one from this app, but the return has changed since, so read it through before you send it.'**
   String get coverageVatFilingStale;
 
   /// #5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded.
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: test only. It is tested here, and no acceptance by the authority is recorded. Check the file before you file it.'**
+  /// **'VAT return: the app writes it. The tax office has not confirmed one from this app yet, so read it through before you send it.'**
   String get coverageVatFilingTestOnly;
 
-  /// #5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country code
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country's name
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: unavailable. No installed module writes the return file of {country}, although its VAT rates are known. Prepare the return below and file it on the authority\'s own portal.'**
+  /// **'VAT return: the app works out the figures; you fill in the form of {country} on the tax office\'s own site.'**
   String coverageVatFilingUnavailable(String country);
 
-  /// #5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country code
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country's name
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: unknown. The tax reference states no VAT rule for {country}, so whether a return is due is not known here. Check the obligation with your tax adviser.'**
+  /// **'VAT return: nothing here says whether {country} asks for one. Ask your tax adviser; do not take it as optional.'**
   String coverageVatFilingUnknown(String country);
 
   /// #2562 C2c Create: an enrolled server that accepts new spaces

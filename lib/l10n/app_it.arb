@@ -1502,16 +1502,35 @@
   "bankBasisQrReference": "riferimento QR",
   "bankBatchLine": "{amount} il {date}",
   "bankBatchLineConfirmed": "{invoice}: confermata",
-  "bankBatchLineRefused": "{invoice}: non confermata. Abbini questo movimento da solo.",
+  "bankBatchLineNotSaved": "{invoice}: non confermata. {reason}",
   "bankBatchResultTitle": "{count, plural, =0{Nessun abbinamento è stato confermato} one{1 abbinamento è stato confermato} other{{count} abbinamenti sono stati confermati}}",
   "bankBatchSettles": "Salda {invoice} di {member}",
   "bankBatchTitle": "Confermare questi abbinamenti?",
   "bankBatchTotal": "Totale in {currency}: {amount}",
+  "bankBillApprovedNotMatched": "La fattura è approvata. Il movimento non è ancora abbinato alla fattura. {why}",
   "bankBillBasisIban": "suggerita: IBAN del fornitore",
   "bankBillBasisName": "suggerita: nome del fornitore",
+  "bankBillChanged": "La fattura è stata modificata nel frattempo. La ricontrolli.",
+  "bankBillHigher": "La fattura è più alta di {amount}.",
+  "bankBillLower": "La fattura è più bassa di {amount}.",
+  "bankBillMatchNow": "Abbinare il movimento · {amount}",
+  "bankBillOtherCurrency": "La fattura è in una valuta diversa da quella del movimento.",
+  "bankBillRightAndPaid": "La fattura è corretta e pagata · {amount}",
+  "bankBillWaitsFor": "In attesa di: {who}, per approvare la fattura",
+  "bankCheckAddsUp": "I conti tornano",
+  "bankCheckDiffers": "I conti non tornano: {amount} di differenza",
+  "bankCheckExplained": "{explained, plural, one{{explained} spiegato} other{{explained} spiegati}} su {movements, plural, one{{movements}} other{{movements}}}",
+  "bankCheckFirst": "Il primo estratto di questo conto",
+  "bankCheckFollows": "Segue l’ultimo estratto",
+  "bankCheckMissing": "Mancano {amount} tra due estratti",
+  "bankCheckOverlaps": "Ha giorni in comune con l’ultimo estratto: non si sa se ne manca uno.",
+  "bankCheckSum": "Iniziale {opening} + movimenti {movements} = finale {closing}",
+  "bankCheckSumShared": "Un altro estratto contiene alcuni degli stessi giorni: la somma non si può verificare.",
+  "bankCheckSumUnknown": "Movimenti {movements}. La banca non indica entrambi i saldi: la somma non si può verificare.",
+  "bankCheckUnknown": "Non si sa se manca un estratto prima: la banca non indica entrambi i saldi.",
+  "bankCheckWorkedOut": "Il saldo iniziale è calcolato dal saldo finale.",
   "bankChooseMovement": "Scelga a sinistra un movimento in entrata: qui sono elencate le sue fatture aperte.",
   "bankChooseOtherEnd": "Non è una fattura: altre scelte",
-  "bankConfirmReferences": "{count, plural, one{Confermi 1 abbinamento per riferimento} other{Confermi {count} abbinamenti per riferimento}}",
   "bankConfirmedReferences": "{count, plural, one{1 pagamento abbinato.} other{{count} pagamenti abbinati.}}",
   "bankCsvAccount": "Conto (IBAN)",
   "bankCsvAccountHint": "Un foglio di calcolo indica raramente il proprio conto; lo stesso conto tiene i suoi movimenti separati da quelli di un altro.",
@@ -1768,19 +1787,15 @@
   "@bankReconAccount": {
     "description": "#2380 partial bank reconciliation report: bankReconAccount."
   },
-  "bankReconArithmeticDifference": "Differenza aritmetica del file (movimenti contabilizzati supportati)",
+  "bankReconArithmeticDifference": "Il file originale da solo non torna; differenza",
   "@bankReconArithmeticDifference": {
     "description": "#2380 statement-file arithmetic limitation: bankReconArithmeticDifference."
   },
-  "bankReconBookingDate": "Data contabile registrata (può usare la data valuta)",
-  "@bankReconBookingDate": {
-    "description": "#2380 partial bank reconciliation report: bankReconBookingDate."
-  },
-  "bankReconBooksUnavailable": "Differenza con i libri non disponibile: mancano il saldo contabile iniziale del conto e le registrazioni complete.",
+  "bankReconBooksUnavailable": "Il rapporto non confronta il saldo della banca con la contabilità: lì manca il saldo iniziale di questo conto.",
   "@bankReconBooksUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconBooksUnavailable."
   },
-  "bankReconClearingUnavailable": "Saldo di compensazione non disponibile: mancano saldo iniziale e dati completi di regolamento.",
+  "bankReconClearingUnavailable": "Ciò che un fornitore di pagamenti trattiene ancora non è in questo rapporto.",
   "@bankReconClearingUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconClearingUnavailable."
   },
@@ -1788,7 +1803,7 @@
   "@bankReconClosing": {
     "description": "#2380 partial bank reconciliation report: bankReconClosing."
   },
-  "bankReconCoverage": "Copertura parziale: il periodo dichiarato dalla banca e la copertura completa del conto non sono accertati.",
+  "bankReconCoverage": "Non si sa se qui ci sono tutti i movimenti del conto: contano solo gli estratti importati.",
   "@bankReconCoverage": {
     "description": "#2380 partial bank reconciliation report: bankReconCoverage."
   },
@@ -1796,7 +1811,7 @@
   "@bankReconCsvMappingUnavailable": {
     "description": "#2380 statement-file arithmetic limitation: bankReconCsvMappingUnavailable."
   },
-  "bankReconFileArithmeticScope": "Il calcolo del file confronta i suoi saldi con i movimenti contabilizzati supportati e accettati dall’analizzatore di importazione; non è una riconciliazione con la contabilità.",
+  "bankReconFileArithmeticScope": "Il file originale contiene movimenti diversi da quelli conservati qui.",
   "@bankReconFileArithmeticScope": {
     "description": "#2380 scope of statement-file arithmetic, mandatory in customized output."
   },
@@ -1812,7 +1827,7 @@
   "@bankReconNotIncluded": {
     "description": "#2380 partial bank reconciliation report: bankReconNotIncluded."
   },
-  "bankReconObservedDates": "Date dei movimenti registrati",
+  "bankReconObservedDates": "Movimenti",
   "@bankReconObservedDates": {
     "description": "#2380 partial bank reconciliation report: bankReconObservedDates."
   },
@@ -1832,7 +1847,7 @@
   "@bankReconRequestedPeriod": {
     "description": "#2380 partial bank reconciliation report: bankReconRequestedPeriod."
   },
-  "bankReconSeparateReads": "Estratti, movimenti e fonte sono letti separatamente; non costituiscono una fotografia fissa.",
+  "bankReconSeparateReads": "Il rapporto mostra l’estratto com’era quando il rapporto è stato fatto.",
   "@bankReconSeparateReads": {
     "description": "#2380 partial bank reconciliation report: bankReconSeparateReads."
   },
@@ -1857,7 +1872,7 @@
     "description": "#2380 statement-file arithmetic limitation: bankReconUnmappedCount."
   },
   "bankReconUnreadable": "Questa versione non riesce a leggere alcuni movimenti di questo estratto, quindi il resoconto non viene creato. Aggiorna l'app, poi riapri l'estratto.",
-  "bankReconValueDate": "Data valuta registrata (può usare la data contabile)",
+  "bankReconValueDate": "data valuta",
   "@bankReconValueDate": {
     "description": "#2380 partial bank reconciliation report: bankReconValueDate."
   },
@@ -1879,6 +1894,9 @@
   "bankReopenBody": "Il movimento è di nuovo aperto e attende l'abbinamento. Ciò che era resta registrato con il suo motivo.",
   "bankReopenConfirm": "Riapri",
   "bankReopenTitle": "Riaprire questo movimento?",
+  "bankReportMatched": "Abbinati ({count, plural, one{{count}} other{{count}}})",
+  "bankReportOpen": "Aperti ({count, plural, one{{count}} other{{count}}})",
+  "bankReportSetAside": "Messi da parte ({count, plural, one{{count}} other{{count}}})",
   "bankReturnBody": "Questa entrata potrebbe riportare un pagamento uscito dallo stesso conto. Confermato, ogni pagamento fatto dall'uscita viene annullato con il suo motivo, una fattura che ha pagato torna da pagare e i due movimenti si nominano a vicenda. Riaprirne uno li riapre entrambi; i pagamenti restano annullati.",
   "bankReturnConfirm": "Conferma il ritorno",
   "bankReturnLine": "Pagato il {day}",
@@ -2035,7 +2053,7 @@
       }
     }
   },
-  "bankReviewSearch": "Cerca per numero o cliente",
+  "bankReviewSearch": "Cerca per nome, numero o importo",
   "@bankReviewSearch": {
     "description": "Label of the search over invoices."
   },
@@ -2093,6 +2111,11 @@
   "@bankSplitReviewTitle": {
     "description": "Title of the review of a payment from the bank."
   },
+  "bankSpreadLine": "{count, plural, one{{count} fattura} other{{count} fatture}} · {allocated} assegnati · {free} liberi",
+  "bankSpreadPaid": "Pagato finora",
+  "bankSpreadRestFree": "{amount} restano liberi su questo movimento. Potrà usarli in seguito per una fattura di qualsiasi cliente.",
+  "bankSpreadStillFree": "{amount} ancora liberi",
+  "bankSpreadUndoBody": "Si annulla solo questa parte: la fattura la deve di nuovo e il denaro è libero per qualsiasi cliente. Le altre fatture di questo movimento restano come sono. La parte e il motivo dell'annullamento restano registrati.",
   "bankStatementCounts": "{count, plural, one{1 movimento} other{{count} movimenti}}, {open, plural, one{{open} da trattare} other{{open} da trattare}}",
   "bankStatementOriginal": "Scarica il file originale",
   "bankStatementPeriod": "{account} · {from} – {to}",
@@ -2104,6 +2127,7 @@
   "bankSupplierRefundBody": "Un fornitore deve denaro all'azienda per una nota di credito. Se Lei riconcilia il movimento, questo salda quanto deve il fornitore; non viene registrato alcun costo né IVA.",
   "bankSupplierRefundTitle": "Un fornitore Le restituisce denaro?",
   "bankSupplierRefundUndo": "Annulla il rimborso",
+  "bankSureConfirm": "{count, plural, one{Confermi l’abbinamento sicuro · {total}} other{Confermi i {count} abbinamenti sicuri · {total}}}",
   "bankTakeBackBody": "Il pagamento è annullato sul conto del cliente con una correzione e il movimento è di nuovo aperto. Il motivo resta registrato.",
   "bankTakeBackTitle": "Ritirare questo pagamento?",
   "bankUnattachedAssign": "Aggiungere a un conto",
@@ -6333,6 +6357,42 @@
     "description": "#711 - globalization"
   },
   "countryNameUS": "Stati Uniti",
+  "countrySummaryInvoicesOnly": "{country}: le fatture sono pronte qui. Chieda al Suo consulente fiscale della dichiarazione IVA e delle fatture elettroniche; per questo paese l'app non prepara ancora né l'una né le altre.",
+  "@countrySummaryInvoicesOnly": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does only the invoices. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryNoVatReturn": "{country}: le fatture e le fatture elettroniche sono pronte qui. Non c'è una dichiarazione IVA.",
+  "@countrySummaryNoVatReturn": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice and the country has no VAT return. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryOwnReturn": "{country}: le fatture e le fatture elettroniche sono pronte qui. La dichiarazione IVA la compila Lei sul sito dell'amministrazione fiscale.",
+  "@countrySummaryOwnReturn": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice, the VAT return is filled in on the official site. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryReady": "{country}: le fatture, le fatture elettroniche e la dichiarazione IVA sono pronte qui. La dichiarazione la presenta Lei all'amministrazione fiscale.",
+  "@countrySummaryReady": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the VAT return and the e-invoice. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
   "countryUnknownRecovery": "Il paese di questo spazio ({code}) non è nell'elenco dell'app. I dati che ne dipendono non sono proposti: scelga il paese nelle impostazioni dello spazio.",
   "countryUnsupportedRecovery": "Il paese di questo spazio ({code}) richiede una versione più recente dell'app. I dati che ne dipendono non sono proposti: aggiorni l'app.",
   "courseAsk": "Richiedi il corso",
@@ -6396,7 +6456,7 @@
   "@courtesyNone": {
     "description": "#912 courtesy title: courtesyNone"
   },
-  "coverageCatalogueOnly": "{operation}: solo a catalogo. {country} è a catalogo, ma nessun suo modulo è installato. Verifichi ogni obbligo con il Suo consulente fiscale.",
+  "coverageCatalogueOnly": "{operation}: l'app non lo fa ancora per questo paese ({country}). Chieda al Suo consulente fiscale che cosa deve fare.",
   "@coverageCatalogueOnly": {
     "description": "#5305 country coverage of an operation: the country is in the catalogue with no installed module. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6408,7 +6468,7 @@
       }
     }
   },
-  "coverageNeedsSetup": "{operation}: da configurare. {subject} è installato e non configurato in questo spazio. Inserisca i suoi dati nelle impostazioni della piattaforma di fatturazione elettronica.",
+  "coverageNeedsSetup": "{operation}: l'app può farlo ({subject}), ma mancano i dati necessari. Li inserisca nelle impostazioni della piattaforma di fatturazione elettronica.",
   "@coverageNeedsSetup": {
     "description": "#5305 country coverage of an operation: the connector is installed and this space has not configured it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6420,7 +6480,7 @@
       }
     }
   },
-  "coverageNotApplicable": "{operation}: non applicabile. La regola non si applica in {country}.",
+  "coverageNotApplicable": "{operation}: in questo paese ({country}) non si applica. Non deve fare nulla.",
   "@coverageNotApplicable": {
     "description": "#5305 country coverage of an operation: the rule does not apply in the country. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6452,11 +6512,11 @@
   "@coverageOpDocumentFormat": {
     "description": "The operation name in a country coverage notice: the printed invoice format the country requires"
   },
-  "coverageOpEinvoiceGeneration": "File della fattura elettronica",
+  "coverageOpEinvoiceGeneration": "Fattura elettronica",
   "@coverageOpEinvoiceGeneration": {
     "description": "#5305 the operation name in a country coverage notice"
   },
-  "coverageOpEinvoiceTransmission": "Trasmissione della fattura elettronica",
+  "coverageOpEinvoiceTransmission": "Invio delle fatture elettroniche",
   "@coverageOpEinvoiceTransmission": {
     "description": "#5305 the operation name in a country coverage notice"
   },
@@ -6472,7 +6532,7 @@
   "@coverageOpPayments": {
     "description": "The operation name in a country coverage notice: the payment means the country uses"
   },
-  "coverageQualified": "{operation}: qualificato. Segue {subject} e la sua accettazione è registrata.",
+  "coverageQualified": "{operation}: l'app può farlo ({subject}), ed è confermato.",
   "@coverageQualified": {
     "description": "#5305 country coverage of an operation: a per-country record confirms it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6484,7 +6544,7 @@
       }
     }
   },
-  "coverageStale": "{operation}: superato. La prova registrata non corrisponde più a {subject}. Controlli il risultato prima di farvi affidamento.",
+  "coverageStale": "{operation}: l'app può farlo ({subject}). Era confermato, ma da allora è cambiato; controlli il risultato prima di farvi affidamento.",
   "@coverageStale": {
     "description": "#5305 country coverage of an operation: the recorded proof no longer matches. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6496,11 +6556,11 @@
       }
     }
   },
-  "coverageSubjectCounterRegistry": "il registro delle casse del server",
+  "coverageSubjectCounterRegistry": "le regole di cassa del Suo paese",
   "@coverageSubjectCounterRegistry": {
     "description": "#5305 what a till cell rests on, inserted as subject in the coverage sentences"
   },
-  "coverageTestOnly": "{operation}: solo in prova. Segue {subject}; è testato qui e non è registrata alcuna accettazione. Controlli il risultato prima di farvi affidamento.",
+  "coverageTestOnly": "{operation}: l'app può farlo ({subject}). Non c'è ancora una conferma ufficiale; controlli il risultato prima di farvi affidamento.",
   "@coverageTestOnly": {
     "description": "#5305 country coverage of an operation: installed and tested; no acceptance recorded. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6512,7 +6572,7 @@
       }
     }
   },
-  "coverageUnavailable": "{operation}: non disponibile. {country} lo richiede e nulla di installato qui lo copre. Usi il servizio dell'amministrazione o di un fornitore.",
+  "coverageUnavailable": "{operation}: questo paese ({country}) ha regole che l'app non rispetta ancora. Usi il servizio dell'amministrazione fiscale o di un altro fornitore.",
   "@coverageUnavailable": {
     "description": "#5305 country coverage of an operation: the obligation is known and nothing installed carries it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6524,7 +6584,7 @@
       }
     }
   },
-  "coverageUnknown": "{operation}: sconosciuto. Nulla qui indica se {country} lo richiede, il che non lo rende facoltativo. Verifichi l'obbligo con il Suo consulente fiscale.",
+  "coverageUnknown": "{operation}: nulla qui indica se questo paese ({country}) lo richiede. Chieda al Suo consulente fiscale; non lo consideri facoltativo.",
   "@coverageUnknown": {
     "description": "#5305 country coverage of an operation: nothing says whether the obligation exists; never optional. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6536,7 +6596,7 @@
       }
     }
   },
-  "coverageVatFilingCatalogueOnly": "File della dichiarazione IVA: solo a catalogo. {country} è nel catalogo, ma nessun suo modulo è installato: non viene scritto nulla di specifico del paese. Verifichi ogni obbligo con il Suo consulente fiscale.",
+  "coverageVatFilingCatalogueOnly": "Dichiarazione IVA: l'app non ne prepara per questo paese ({country}). Chieda al Suo consulente fiscale che cosa deve presentare.",
   "@coverageVatFilingCatalogueOnly": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code",
     "placeholders": {
@@ -6545,7 +6605,7 @@
       }
     }
   },
-  "coverageVatFilingNeedsSetup": "File della dichiarazione IVA: da configurare. Completi l'identità legale che il file di dichiarazione di {country} richiede.",
+  "coverageVatFilingNeedsSetup": "Dichiarazione IVA: l'app la prepara non appena i dati legali della Sua azienda sono completi. Completi ciò che questo paese ({country}) richiede.",
   "@coverageVatFilingNeedsSetup": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country code",
     "placeholders": {
@@ -6554,7 +6614,7 @@
       }
     }
   },
-  "coverageVatFilingNotApplicable": "File della dichiarazione IVA: non applicabile. {country} tassa le vendite, non il valore aggiunto: nessun file di dichiarazione IVA si applica.",
+  "coverageVatFilingNotApplicable": "Dichiarazione IVA: non esiste. Questo paese ({country}) tassa le vendite, non il valore aggiunto. Chieda al Suo consulente fiscale quali dichiarazioni dell'imposta sulle vendite deve presentare.",
   "@coverageVatFilingNotApplicable": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country code",
     "placeholders": {
@@ -6563,19 +6623,19 @@
       }
     }
   },
-  "coverageVatFilingQualified": "File della dichiarazione IVA: qualificato. La sua accettazione da parte dell'amministrazione è registrata.",
+  "coverageVatFilingQualified": "Dichiarazione IVA: l'app la prepara, e l'amministrazione fiscale ne ha già accettata una fatta con questa app. La invia Lei.",
   "@coverageVatFilingQualified": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer."
   },
-  "coverageVatFilingStale": "File della dichiarazione IVA: prova scaduta. La prova registrata non corrisponde più al file scritto qui. Controlli il file prima di presentarlo.",
+  "coverageVatFilingStale": "Dichiarazione IVA: l'app la prepara. L'amministrazione fiscale ne ha accettata una fatta con questa app, ma da allora la dichiarazione è cambiata; la rilegga prima di inviarla.",
   "@coverageVatFilingStale": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module."
   },
-  "coverageVatFilingTestOnly": "File della dichiarazione IVA: solo in prova. È testato qui e non è registrata alcuna accettazione da parte dell'amministrazione. Controlli il file prima di presentarlo.",
+  "coverageVatFilingTestOnly": "Dichiarazione IVA: l'app la prepara. L'amministrazione fiscale non ne ha ancora confermata una fatta con questa app; la rilegga prima di inviarla.",
   "@coverageVatFilingTestOnly": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded."
   },
-  "coverageVatFilingUnavailable": "File della dichiarazione IVA: non disponibile. Nessun modulo installato scrive il file di dichiarazione di {country}, anche se le sue aliquote IVA sono note. Prepari la dichiarazione qui sotto e la presenti sul portale dell'amministrazione.",
+  "coverageVatFilingUnavailable": "Dichiarazione IVA: l'app calcola gli importi; Lei compila il modello ufficiale ({country}) sul sito dell'amministrazione fiscale.",
   "@coverageVatFilingUnavailable": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country code",
     "placeholders": {
@@ -6584,7 +6644,7 @@
       }
     }
   },
-  "coverageVatFilingUnknown": "File della dichiarazione IVA: sconosciuto. Il riferimento fiscale non indica alcuna regola IVA per {country}, quindi qui non si sa se una dichiarazione è dovuta. Verifichi l'obbligo con il Suo consulente fiscale.",
+  "coverageVatFilingUnknown": "Dichiarazione IVA: nulla qui indica se questo paese ({country}) la richiede. Chieda al Suo consulente fiscale; non la consideri facoltativa.",
   "@coverageVatFilingUnknown": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country code",
     "placeholders": {
@@ -19522,7 +19582,7 @@
   "onboardingShowAllFunctions": "{count, plural, one{Mostra tutto (1)} other{Mostra tutto ({count})}}",
   "onboardingShowAllPlans": "{count, plural, one{Mostrare tutte le piante (1)} other{Mostrare tutte le piante ({count})}}",
   "onboardingStartEmpty": "Pianta vuota",
-  "onboardingStartEmptyDesc": "Lei disegna le sue sale e le sue scrivanie, oppure le aggiunge più tardi.",
+  "onboardingStartEmptyDesc": "Lei disegna le Sue sale e le Sue scrivanie, oppure le aggiunge più tardi.",
   "onboardingStartFrom": "Partire da",
   "onboardingStaysOff": "Resta disattivato",
   "onboardingStepConfirm": "Conferma",
@@ -34538,7 +34598,7 @@
   "templateRequirementsReset": "Azzera",
   "templateResultCount": "{count, plural, =0{Nessun modello mostrato} one{1 modello mostrato} other{{count} modelli mostrati}}",
   "templateTinyDescription": "Quanto basta per prenotare, scansionare ed esplorare fin dal primo minuto.",
-  "templateTinyName": "Un piccolo spazio di coworking",
+  "templateTinyName": "Un piccolo spazio",
   "templateValidatorsToChoose": "Scelga chi convalida {types} nelle impostazioni di convalida; quelle regole sono rimaste com'erano.",
   "templateWhy": "Perché corrisponde",
   "templateWhyHide": "Nascondi il perché",

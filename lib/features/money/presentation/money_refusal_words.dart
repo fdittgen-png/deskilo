@@ -16,8 +16,18 @@ import 'own_decision_words.dart';
 /// of a code the bank's other decisions share.
 void registerMoneyRefusals() {
   FeatureRefusals.register(_supplierRefundWords);
-  FeatureRefusals.register(_moneyWords);
+  FeatureRefusals.register(_moneyWords, filmed: _filmedMoneyWords);
 }
+
+/// The one refusal of a purchase that names people, as a filmed page says it; null for every other.
+String? _filmedMoneyWords(AppLocalizations l10n, String code, String? details) =>
+    code == DkCode.dkx11 ? _releaseWords(l10n, details, filming: true) : null;
+
+/// Why a held payable was not released, or a decision on one's own was refused, from the server's [details].
+String _releaseWords(AppLocalizations l10n, String? details, {required bool filming}) => switch (purchaseRefusalDetailFromJson(details)) {
+  (release: PayableReleaseProblem.self, :final waits, lineNo: _, receiptLine: _) => ownDecisionRefusedText(l10n, waits, filming: filming),
+  _ => l10n.refusalPayableRelease,
+};
 
 /// What stopped a supplier's refund on a bank movement; null for every other refusal of the same codes.
 String? _supplierRefundWords(AppLocalizations l10n, String code, String? details) => switch (code) {
@@ -84,10 +94,7 @@ String? _moneyWords(AppLocalizations l10n, String code, String? details) =>
 String? _purchaseControlWords(AppLocalizations l10n, String code, String? details) => switch (code) {
   DkCode.dkx09 => l10n.refusalSupplierReferenceTaken,
   DkCode.dkx10 => l10n.refusalPayableHeld,
-  DkCode.dkx11 => switch (purchaseRefusalDetailFromJson(details)) {
-    (release: PayableReleaseProblem.self, :final waits, lineNo: _, receiptLine: _) => ownDecisionRefusedText(l10n, waits),
-    _ => l10n.refusalPayableRelease,
-  },
+  DkCode.dkx11 => _releaseWords(l10n, details, filming: false),
   DkCode.dkg11 => switch (purchaseAmountRefusalFromJson(details)) {
     PurchaseAmountRefusal.aboveCredit => l10n.refusalAboveSupplierCredit,
     PurchaseAmountRefusal.aboveRemaining => l10n.refusalAboveWhatIsOwed,

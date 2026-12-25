@@ -1,0 +1,8 @@
+{
+  "@@locale": "de",
+  "bankSpreadLine": "{count, plural, one{{count} Rechnung} other{{count} Rechnungen}} · {allocated} zugeordnet · {free} frei",
+  "bankSpreadRestFree": "{amount} bleiben auf dieser Bewegung frei. Damit können Sie später eine Rechnung jedes Kunden bezahlen.",
+  "bankSpreadStillFree": "{amount} noch frei",
+  "bankSpreadUndoBody": "Nur dieser Teil wird zurückgenommen: Die Rechnung ist um diesen Betrag wieder offen, und das Geld ist für jeden Kunden frei. Die übrigen Rechnungen dieser Bewegung bleiben, wie sie sind. Der Teil und der Grund der Rücknahme bleiben festgehalten.",
+  "bankSpreadPaid": "Bisher bezahlt"
+}

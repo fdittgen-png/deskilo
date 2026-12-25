@@ -45,7 +45,6 @@
   "bankBasisCreditorReference": "riferimento RF",
   "bankBasisInvoiceNumber": "numero di fattura nella causale",
   "bankBasisAmount": "stesso importo e pagatore",
-  "bankConfirmReferences": "{count, plural, one{Confermi 1 abbinamento per riferimento} other{Confermi {count} abbinamenti per riferimento}}",
   "bankConfirmedReferences": "{count, plural, one{1 pagamento abbinato.} other{{count} pagamenti abbinati.}}",
   "bankMatchTitle": "Abbinare {amount}",
   "bankMatchPick": "La fattura che questo pagamento salda",
