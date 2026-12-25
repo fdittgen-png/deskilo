@@ -13,11 +13,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/from_file_page.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/state/keeps_shown_people.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/time/clock.dart';
+import '../../../../core/ui/from_file_button.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
@@ -115,7 +117,7 @@ class SuppliersDesk extends ConsumerWidget {
       onOpen: (s) {
         if (canOpen) openRecord(context, suppliersPath, s.id);
       },
-      empty: Center(child: Text(l.suppliersEmpty)),
+      empty: EmptyOrFromFile(FromFile.suppliers, says: Text(l.suppliersEmpty)),
       initialQuery: const RecordsQuery(chip: 'active', sortColumn: 'name'),
       chips: [
         RecordChip(

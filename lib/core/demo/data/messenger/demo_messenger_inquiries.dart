@@ -63,11 +63,19 @@ class DemoMessengerInquiries {
     return message.id;
   }
 
+  /// The inquiries to [workspace]: those a test names, and those its hosts have in their inbox.
   List<InquirySummary> ofWorkspace(String workspace) {
     _b.guard();
     return [
       for (final i in _b.inquiries)
         if (i.workspaceId == workspace) i,
+      for (final row in _b.inboxRows)
+        if (row['context_kind'] == MessageContextKind.inquiryIn.wire && row['workspace_id'] == workspace)
+          InquirySummary.fromRow({
+            ...row,
+            'id': row['context_id'],
+            'requester_name': row['title'],
+          }),
     ];
   }
 

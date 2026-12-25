@@ -140,56 +140,53 @@ class _InvoiceGroupSheetState extends ConsumerState<_InvoiceGroupSheet> {
     final l10n = context.l10n;
     final read = ref.watch(invoiceGroupsProvider);
     final groups = read.value;
-    return Padding(
+    return MeSheet(
       key: const ValueKey('invoice-group-sheet'),
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: MeSheet(
-        title: l10n.financesGroupAddTitle(
-          widget.items.length == 1
-              ? widget.items.single.$1.number
-              : l10n.invoicingInvoiceCount(widget.items.length),
-        ),
-        button: FilledButton(
-          key: const ValueKey('invoice-group-create'),
-          onPressed: _busy ? null : _create,
-          child: Text(l10n.financesGroupCreate),
-        ),
-        child: ListView(
-          shrinkWrap: true,
-          padding: const EdgeInsets.symmetric(vertical: MeSpace.s2),
-          children: [
-            if (read case AsyncError(:final error) when !read.hasValue)
-              ReadFailureBanner(
-                error: error,
-                onRetry: () => ref.invalidate(invoiceGroupsProvider),
-              ),
-            for (final g in groups ?? const <InvoiceGroup>[])
-              AppCheckbox(
-                key: ValueKey('invoice-group-toggle-${g.id}'),
-                title: g.name,
-                value: _held(g),
-                onChanged: _busy
-                    ? null
-                    : (_) => _write((groups) => _toggle(groups, g)),
-              ),
-            Padding(
-              padding: const EdgeInsets.all(MeSpace.s4),
-              child: AppTextField(
-                controller: _name,
-                key: const ValueKey('invoice-group-new-name'),
-                label: l10n.financesGroupNewName,
-                error: _error,
-                maxLength: invoiceGroupNameMax,
-                textInputAction: TextInputAction.done,
-                enabled: !_busy,
-                onChanged: (_) {
-                  if (_error != null) setState(() => _error = null);
-                },
-                onSubmitted: (_) => _create(),
-              ),
+      title: l10n.financesGroupAddTitle(
+        widget.items.length == 1
+            ? widget.items.single.$1.number
+            : l10n.invoicingInvoiceCount(widget.items.length),
+      ),
+      button: FilledButton(
+        key: const ValueKey('invoice-group-create'),
+        onPressed: _busy ? null : _create,
+        child: Text(l10n.financesGroupCreate),
+      ),
+      child: ListView(
+        shrinkWrap: true,
+        padding: const EdgeInsets.symmetric(vertical: MeSpace.s2),
+        children: [
+          if (read case AsyncError(:final error) when !read.hasValue)
+            ReadFailureBanner(
+              error: error,
+              onRetry: () => ref.invalidate(invoiceGroupsProvider),
             ),
-          ],
-        ),
+          for (final g in groups ?? const <InvoiceGroup>[])
+            AppCheckbox(
+              key: ValueKey('invoice-group-toggle-${g.id}'),
+              title: g.name,
+              value: _held(g),
+              onChanged: _busy
+                  ? null
+                  : (_) => _write((groups) => _toggle(groups, g)),
+            ),
+          Padding(
+            padding: const EdgeInsets.all(MeSpace.s4),
+            child: AppTextField(
+              controller: _name,
+              key: const ValueKey('invoice-group-new-name'),
+              label: l10n.financesGroupNewName,
+              error: _error,
+              maxLength: invoiceGroupNameMax,
+              textInputAction: TextInputAction.done,
+              enabled: !_busy,
+              onChanged: (_) {
+                if (_error != null) setState(() => _error = null);
+              },
+              onSubmitted: (_) => _create(),
+            ),
+          ),
+        ],
       ),
     );
   }

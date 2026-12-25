@@ -122,46 +122,43 @@ class _InquirySheetState extends ConsumerState<_InquirySheet> {
     final roster = ref.watch(provider);
     final hosts = roster.value ?? const <HostRosterEntry>[], name = widget.workspace.name;
     final hue = MeTokens.of(context).sourceHueOf(widget.workspace.id);
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: MeSheet(
-        key: const ValueKey('inquiry-sheet'),
-        title: l10n.messengerWriteToHosts,
-        face: MeFace.business(name, hue: hue),
-        about: Text(name),
-        closeKey: const ValueKey('inquiry-sheet-close'),
-        button: hosts.isEmpty ? null : _message(l10n),
-        child: switch (roster) {
-          AsyncData() when hosts.isEmpty => _NoHosts(
-            workspace: widget.workspace,
-          ),
-          AsyncData() => ListView(
-            shrinkWrap: true,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(left: AppSpacing.lg, right: AppSpacing.lg, bottom: AppSpacing.sm),
-                child: Text(l10n.messengerHostsIntro),
+    return MeSheet(
+      key: const ValueKey('inquiry-sheet'),
+      title: l10n.messengerWriteToHosts,
+      face: MeFace.business(name, hue: hue),
+      about: Text(name),
+      closeKey: const ValueKey('inquiry-sheet-close'),
+      button: hosts.isEmpty ? null : _message(l10n),
+      child: switch (roster) {
+        AsyncData() when hosts.isEmpty => _NoHosts(
+          workspace: widget.workspace,
+        ),
+        AsyncData() => ListView(
+          shrinkWrap: true,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(left: AppSpacing.lg, right: AppSpacing.lg, bottom: AppSpacing.sm),
+              child: Text(l10n.messengerHostsIntro),
+            ),
+            for (final (i, host) in hosts.indexed)
+              MeEntry(
+                key: ValueKey('inquiry-host-$i'),
+                title: host.name,
+                hue: hue,
+                face: MeFace.person(host.name),
+                lines: [
+                  Text(host.isOwner ? l10n.portalOwner : l10n.portalAdmin),
+                ],
               ),
-              for (final (i, host) in hosts.indexed)
-                MeEntry(
-                  key: ValueKey('inquiry-host-$i'),
-                  title: host.name,
-                  hue: hue,
-                  face: MeFace.person(host.name),
-                  lines: [
-                    Text(host.isOwner ? l10n.portalOwner : l10n.portalAdmin),
-                  ],
-                ),
-            ],
-          ),
-          AsyncError(:final error) => ReadFailureBanner(
-            error: error,
-            retryKey: const ValueKey('inquiry-roster-retry'),
-            onRetry: () => ref.invalidate(provider),
-          ),
-          _ => const LoadingView(),
-        },
-      ),
+          ],
+        ),
+        AsyncError(:final error) => ReadFailureBanner(
+          error: error,
+          retryKey: const ValueKey('inquiry-roster-retry'),
+          onRetry: () => ref.invalidate(provider),
+        ),
+        _ => const LoadingView(),
+      },
     );
   }
 

@@ -22,6 +22,7 @@ import '../../../core/navigation/routes.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/board/board_tools.dart';
+import '../../../core/ui/loading_view.dart';
 import '../../../core/ui/me_kit/me_page.dart';
 import '../../../core/ui/me_kit/me_says.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
@@ -65,7 +66,11 @@ class PersonalOverview extends ConsumerWidget {
           : Text(format.dates(DateShape.fullDate).format(today), key: const ValueKey('me-overview-date')),
       moreKey: const ValueKey('me-overview-more'),
       tools: _hasPlace(ref) ? _ways(context) : const [],
-      child: first ? PersonalFirstVisit(facts: home.facts) : _Sections(facts: home.facts),
+      child: home.loading
+          ? const LoadingView()
+          : first
+          ? PersonalFirstVisit(facts: home.facts)
+          : _Sections(facts: home.facts),
     );
   }
 

@@ -80,6 +80,9 @@ const _exceptionClassCeiling = <String, int>{
   // reading of a file; it never leaves the codec.
   'packages/deskilo_task_recording': 1,
   'packages/deskilo_tax_reference': 1,
+  // Why a workbook cannot be read: the package is a leaf and does not know the app's TypedRefusal; the feature that
+  // reads the file makes one of it.
+  'packages/deskilo_xlsx': 1,
 };
 
 /// Measured on 24 Nov 2026 (#4413). Only falls.

@@ -92,8 +92,9 @@ const SET = new Set(['checkbox', 'switch', 'radio']);
  * only those of just that name: the page has a filter "To deliver" long before the button "Deliver" further down is built.
  * With [opens] nothing that is only switched or ticked: the list of functions has a switch named like the page it adds.
  * With [sets] only what is switched or ticked: a button may name the switch behind it, "More … Set: The price includes tax".
+ * With [under] only the nearest one under the heading that says just that: cards beside each other have the same button.
  */
-export function controlOf(all, words, { beside, below, nth, exact, opens, sets } = {}) {
+export function controlOf(all, words, { beside, below, under, nth, exact, opens, sets } = {}) {
   const lc = words.toLowerCase();
   // a field says its name on one line and what is chosen in it on the next
   const match = (n) => { const text = n.text.toLowerCase(); return text === lc ? 0 : text.split('\n').includes(lc) ? 1 : 2; };
@@ -104,6 +105,11 @@ export function controlOf(all, words, { beside, below, nth, exact, opens, sets }
   if (below) {
     const head = controlOf(all, below)[0];
     return head ? pick(found.filter((n) => match(n) < 2 && n.y > head.y), 0) : [];
+  }
+  if (under) {
+    const heads = all.filter((n) => n.text.toLowerCase() === under.toLowerCase() && !CONTROLS.has(n.role) && !n.taps);
+    const far = (n) => Math.min(...heads.filter((h) => h.y < n.y).map((h) => n.y - h.y + Math.abs(n.x - h.x)));
+    return found.filter((n) => far(n) < Infinity).sort((a, b) => far(a) - far(b)).slice(0, 1);
   }
   if (!beside) return nth == null || !found.length ? found : pick(found.filter((n) => rank(n) === rank(found[0])), nth);
   // the row that starts with these words, before one that only speaks of them
@@ -460,14 +466,14 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
    * Waits for the control named [words] to be usable, brings it into view and clicks it; the options: controlOf. [as]
    * is the turn it counts as, null for one that belongs to the turn before it.
    */
-  async function tap(words, { timeout = 20000, as = 'pressed', beside, below, nth, exact, opens, sets } = {}) {
+  async function tap(words, { timeout = 20000, as = 'pressed', beside, below, under, nth, exact, opens, sets } = {}) {
     let seen = false;
     const look = async () => {
-      const named = controlOf(await nodes(), words, { beside, below, nth, exact, opens, sets });
+      const named = controlOf(await nodes(), words, { beside, below, under, nth, exact, opens, sets });
       seen ||= named.length > 0;
       return named.find((n) => !n.off);
     };
-    const what = '"' + words + '"' + (beside ? ' beside "' + beside + '"' : '');
+    const what = '"' + words + '"' + (beside ? ' beside "' + beside + '"' : '') + (under ? ' under "' + under + '"' : '');
     const box = await reach(look, 'no control ' + what + ' can be used', timeout)
       .catch((e) => { throw seen ? new Error('the control ' + what + ' stays switched off or out of view') : e; });
     if (as) await did(as);
@@ -509,11 +515,11 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
     return controlOf(await nodes(), words, { below, opens }).some((n) => name.test(n.text));
   }
 
-  /** Taps [words], which asks for a file, and hands over one named [name] that holds [text]. */
-  async function upload(words, name, text) {
+  /** Taps [words], which asks for a file, and hands over one named [name] that holds [text]; [which] of them: controlOf. */
+  async function upload(words, name, text, which = {}) {
     const asked = current().waitForEvent('filechooser', { timeout: 30000 });
     asked.catch(() => {}); // when the tap fails its own error is the one to report
-    await tap(words);
+    await tap(words, which);
     await (await asked).setFiles({ name, mimeType: 'text/csv', buffer: Buffer.from(text) });
   }
 

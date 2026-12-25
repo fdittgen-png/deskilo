@@ -12,7 +12,6 @@ import 'package:go_router/go_router.dart';
 import '../core/l10n/context_l10n.dart';
 import '../core/navigation/list_detail_route.dart' show openRecordFrom;
 import '../core/navigation/routes.dart';
-import '../features/money/presentation/screens/money_view_data.dart';
 import '../features/money/presentation/widgets/billing_customer_opener.dart';
 import '../features/money/presentation/widgets/new_invoice_choice.dart';
 import '../features/money/presentation/widgets/new_supplier.dart' show NewSupplierFlow;
@@ -28,6 +27,7 @@ import '../features/workspace/providers/overview_new_actions.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import '../l10n/app_localizations.dart';
 import 'address_party.dart';
+import 'record_rights.dart';
 
 typedef _F = WorkspaceFeature;
 typedef _P = WorkspacePermission;
@@ -46,7 +46,7 @@ List<NewAction> createActions(BuildContext context, WidgetRef ref, {required Wid
   return [
     ..._saleActions(who, appRef),
     ..._purchaseActions(who, appRef),
-    ..._recordActions(who, ref, appRef),
+    ..._recordActions(who, appRef),
     if (workspace != null && who.rights.any({_P.manageMembers, _P.manageConfiguration}.contains))
       _action(
         'invite',
@@ -130,24 +130,24 @@ List<NewAction> _purchaseActions(_Who who, WidgetRef appRef) {
 }
 
 /// The records the documents name: a customer, a supplier, an item, a project.
-List<NewAction> _recordActions(_Who who, WidgetRef ref, WidgetRef appRef) {
+List<NewAction> _recordActions(_Who who, WidgetRef appRef) {
   final (:l10n, :features, :rights, :workspaceId) = who;
   if (workspaceId == null) return const [];
   return [
-    if (features.contains(_F.billingCustomers) && MoneyViewData.mayManageBillingCustomers(ref))
+    if (mayAddCustomer(features, rights))
       _action(
         'new-customer',
         l10n.documentCustomerNew,
         l10n.searchWordsActionNewCustomer,
         (at) => unawaited(BillingCustomerFlow(appRef, workspaceId: workspaceId).edit(at)),
       ),
-    if (suppliersOpenWith(features) && MoneyViewData.mayManagePurchases(ref))
+    if (mayAddSupplier(features, rights))
       _action('new-supplier', l10n.projectsNewSupplier, l10n.searchWordsActionNewSupplier, (at) async {
         final id = await NewSupplierFlow(appRef, workspaceId: workspaceId).add(at);
         if (id != null && at.mounted) openRecordFrom(at, '${Routes.moneySuppliers}/${Uri.encodeComponent(id)}');
       }),
     // pushed: the form also opens for whoever already stands on the list
-    if (features.contains(_F.stockManagement) && rights.contains(_P.manageStock))
+    if (mayAddItem(features, rights))
       _action('new-item', l10n.stockItemNewTitle, l10n.searchWordsActionNewItem, (at) => unawaited(at.push(Routes.stockItemsAdd))),
     if (features.contains(_F.standaloneInvoicing) && rights.contains(_P.issueInvoices))
       _action('new-project', l10n.projectsNew, l10n.searchWordsActionNewProject, (at) => unawaited(at.push(Routes.moneyProjectsAdd))),

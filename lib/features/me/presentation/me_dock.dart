@@ -369,15 +369,15 @@ class MeBar extends StatelessWidget {
                                 lifted: false,
                               ),
                               const SizedBox(height: MeSpace.s1),
-                              Text(
+                              // a word larger than its fifth of the bar is drawn smaller, never cut
+                              FittedBox(fit: BoxFit.scaleDown, child: Text(
                                 tab.compactLabel(l10n),
                                 style: switch (text.labelSmall?.copyWith(color: i == at ? t.accent : t.secondaryText)) {
                                   final s? => i == at ? s.meSelected : s.meResting,
                                   null => null,
                                 },
                                 maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
+                              )),
                             ]),
                           ),
                         ),

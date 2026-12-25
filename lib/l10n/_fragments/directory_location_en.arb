@@ -50,6 +50,8 @@
   "@directoryTilesFailed": {
     "description": "Shown as a text over the directory map (directory) when its background tiles fail to load; a Try again follows."
   },
+  "directoryMapCredits": "Credits of the map",
+  "@directoryMapCredits": {"description": "Tooltip of the button on the map that shows whose map it is"},
   "directoryMapOpenFailed": "The map could not be opened.",
   "@directoryMapOpenFailed": {
     "description": "Shown as an error snackbar in directory screen (directory) when the map could not be opened."

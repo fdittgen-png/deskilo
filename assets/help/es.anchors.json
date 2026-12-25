@@ -171,6 +171,7 @@
   "user.money.lines.service": "Elegir una línea entre sus servicios",
   "user.money.goods-delivery": "Entregar mercancías aparte de la factura",
   "user.money.engagements": "Servicios en curso",
+  "user.money.from-file": "Importar datos de un archivo",
   "user.money.stock": "Existencias",
   "user.money.stock.places": "Ubicaciones y direcciones",
   "user.money.stock.reorder": "Reposición: lo que está bajo y lo que hay que pedir",

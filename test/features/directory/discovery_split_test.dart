@@ -20,6 +20,7 @@ import 'package:deskilo/features/directory/domain/saved_place.dart';
 import 'package:deskilo/features/directory/presentation/directory_map.dart';
 import 'package:deskilo/features/directory/presentation/directory_row.dart';
 import 'package:deskilo/features/directory/presentation/directory_screen.dart';
+import 'package:deskilo/features/directory/presentation/discovery_nothing.dart';
 import 'package:deskilo/features/directory/presentation/discovery_split.dart';
 import 'package:deskilo/features/directory/providers/directory_location_providers.dart';
 import 'package:flutter/material.dart';
@@ -283,5 +284,12 @@ void main() {
     expect(all.contains(const LatLng(48.86, 2.35)), isTrue);
     expect(all.contains(const LatLng(43.61, 3.88)), isTrue);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('with nothing found there is no empty map: the reason has the whole width', (tester) async {
+    await _show(tester, size: const Size(1440, 900), directory: FakeDirectoryRepository());
+    expect(find.byKey(const ValueKey('directory-map-pane')), findsNothing);
+    expect(find.byType(DirectoryMap), findsNothing);
+    expect(find.byType(DiscoveryNothing), findsOneWidget);
   });
 }

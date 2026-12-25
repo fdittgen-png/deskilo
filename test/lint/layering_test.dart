@@ -69,6 +69,11 @@ const Set<String> _knownPairs = {
   // The task recorder reads the workspace's flag and the active workspace for its scope (recorder_providers.dart),
   // and names features, permissions and roles in the words of the workspace (recorder_labels.dart).
   'task_recorder -> workspace',
+  // A file from another system is written for the selected business and names its columns and codes in the words the
+  // app has for them: the capacity of a customer, the form of address, the units and the refusals of the stock.
+  'take_on -> workspace',
+  'take_on -> profile',
+  'take_on -> stock',
   // #1823 — the Me layer is the account's home: it shows the account
   // messenger and discovery (directory), my spaces and memberships
   // (workspace), my photo and account rows (profile), and signs out (auth).

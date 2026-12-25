@@ -18,12 +18,13 @@ import 'class_price_words.dart';
 import 'session_booking_act.dart';
 import 'session_leader_words.dart';
 
-/// What [offer] is on a board: who leads it and where, its course, for whom and how many places it has, and then the place
-/// the person has in it, or what it costs them.
+/// What [offer] is on a board: who leads it and where, its hours there where the reader's clock shows others ([siteTime]),
+/// its course, for whom and how many places it has, and then the place the person has in it, or what it costs them.
 BoardItem<ClassOffer> classOfferItem(
   AppLocalizations l10n,
   AppFormat format,
   ClassOffer offer, {
+  String? siteTime,
   CalendarColour colour = CalendarColour.what,
 }) {
   final ClassOffer(:session, :business) = offer;
@@ -32,7 +33,7 @@ BoardItem<ClassOffer> classOfferItem(
   return _entry(
     offer,
     detail: [
-      said([classLeadersText(l10n, offer), session.roomName, business?.name]),
+      said([classLeadersText(l10n, offer), session.roomName, business?.name, siteTime]),
       said([
         offer.course?.title,
         session.level,

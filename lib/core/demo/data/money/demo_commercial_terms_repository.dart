@@ -93,6 +93,15 @@ class DemoCommercialTerms implements CommercialTermsRepository {
     return service;
   }
 
+  /// Switches a service off, or on again with the [name], the price and the VAT rate a file gives it now.
+  Future<void> switchService(
+    String serviceId, {
+    required bool on,
+    String? name,
+    int? priceCents,
+    String? vatRateId,
+  }) => updateService(serviceId, ServiceChange(name: name, priceCents: priceCents, vatRateId: vatRateId, active: on));
+
   @override
   Future<ServiceItem> updateService(String serviceId, ServiceChange change) async {
     final i = _m.services.indexWhere((s) => s.id == serviceId);

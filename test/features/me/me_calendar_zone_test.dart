@@ -6,8 +6,8 @@
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/i18n/format_prefs.dart';
 import 'package:deskilo/core/time/personal_day.dart';
+import 'package:deskilo/core/time/site_time.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
-import 'package:deskilo/features/me/domain/me_calendar_zone.dart';
 import 'package:deskilo/features/me/presentation/me_calendar_board.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -60,11 +60,11 @@ void main() {
     test('its hours on its own clock and the place the zone is named after', () {
       final at = tz.TZDateTime(tz.getLocation(_far), 2026, 5, 14, 13);
       final until = tz.TZDateTime(tz.getLocation(_far), 2026, 5, 14, 21);
-      final site = meSiteTime(at, until, _far)!;
+      final site = siteTimeOf(at, until, _far)!;
       expect(site.from, DateTime(2026, 5, 14, 13));
       expect(site.until, DateTime(2026, 5, 14, 21));
       expect(site.place, 'Kiritimati');
-      expect(meSiteTime(at, null, 'America/Argentina/Buenos_Aires')?.place ?? 'Buenos Aires', 'Buenos Aires');
+      expect(siteTimeOf(at, null, 'America/Argentina/Buenos_Aires')?.place ?? 'Buenos Aires', 'Buenos Aires');
     });
 
     test('nothing when the business keeps the device clock, has no zone or an unknown one', () {
@@ -73,10 +73,10 @@ void main() {
       final off = at.timeZoneOffset;
       final h = off.inHours;
       final device = off.inMinutes % 60 != 0 ? null : (h == 0 ? 'Etc/UTC' : 'Etc/GMT${h > 0 ? '-' : '+'}${h.abs()}');
-      expect(meSiteTime(at, null, null), isNull);
-      expect(meSiteTime(at, null, ''), isNull);
-      expect(meSiteTime(at, null, 'Not/AZone'), isNull);
-      if (device != null) expect(meSiteTime(at, null, device), isNull);
+      expect(siteTimeOf(at, null, null), isNull);
+      expect(siteTimeOf(at, null, ''), isNull);
+      expect(siteTimeOf(at, null, 'Not/AZone'), isNull);
+      if (device != null) expect(siteTimeOf(at, null, device), isNull);
     });
   });
 
