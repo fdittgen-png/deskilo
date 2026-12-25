@@ -147,6 +147,20 @@
    "shows": "setup-money-bands"
   },
   {
+   "id": "setup-money-einvoice-receive",
+   "lang": "it",
+   "file": "setup-money-einvoice-receive.it.bf4131303.jpg",
+   "parts": [
+    "setup-money-einvoice-receive--f.it.bf4131303.jpg"
+   ],
+   "persona": "owner",
+   "view": "phone",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "The French platform chosen as the channel, with the fields of the account there."
+  },
+  {
    "id": "setup-money-legal",
    "lang": "it",
    "file": "setup-money-legal.it.b8fa17aa9.jpg",
@@ -1095,113 +1109,141 @@
   {
    "id": "user-money-einvoice-auth-header",
    "lang": "it",
-   "file": "user-money-einvoice-auth-header.it.b8fa17aa9.jpg",
+   "file": "user-money-einvoice-auth-header.it.bf4131303.jpg",
    "parts": [
-    "user-money-einvoice-auth-header--f.it.b8fa17aa9.jpg"
+    "user-money-einvoice-auth-header--f.it.bf4131303.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "user-money-einvoice-auth-header"
   },
   {
    "id": "user-money-einvoice-customer-delivery",
    "lang": "it",
-   "file": "user-money-einvoice-customer-delivery.it.b8fa17aa9.jpg",
+   "file": "user-money-einvoice-customer-delivery.it.bf4131303.jpg",
    "parts": [
-    "user-money-einvoice-customer-delivery--f.it.b8fa17aa9.jpg"
+    "user-money-einvoice-customer-delivery--f.it.bf4131303.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "user-money-einvoice-customer-delivery"
   },
   {
    "id": "user-money-einvoice-dev",
    "lang": "it",
-   "file": "user-money-einvoice-dev.it.b8fa17aa9.jpg",
+   "file": "user-money-einvoice-dev.it.bf4131303.jpg",
    "parts": [
-    "user-money-einvoice-dev--f.it.b8fa17aa9.jpg"
+    "user-money-einvoice-dev--f.it.bf4131303.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "user-money-einvoice-dev"
   },
   {
    "id": "user-money-einvoice-endpoint",
    "lang": "it",
-   "file": "user-money-einvoice-endpoint.it.b8fa17aa9.jpg",
+   "file": "user-money-einvoice-endpoint.it.bf4131303.jpg",
    "parts": [
-    "user-money-einvoice-endpoint--f.it.b8fa17aa9.jpg"
+    "user-money-einvoice-endpoint--f.it.bf4131303.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "user-money-einvoice-endpoint"
   },
   {
    "id": "user-money-einvoice-file-field",
    "lang": "it",
-   "file": "user-money-einvoice-file-field.it.b8fa17aa9.jpg",
+   "file": "user-money-einvoice-file-field.it.bf4131303.jpg",
    "parts": [
-    "user-money-einvoice-file-field--f.it.b8fa17aa9.jpg"
+    "user-money-einvoice-file-field--f.it.bf4131303.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "user-money-einvoice-file-field"
   },
   {
    "id": "user-money-einvoice-overview",
    "lang": "it",
-   "file": "user-money-einvoice-overview.it.b8fa17aa9.jpg",
+   "file": "user-money-einvoice-overview.it.bf4131303.jpg",
    "parts": [
-    "user-money-einvoice-overview--f.it.b8fa17aa9.jpg"
+    "user-money-einvoice-overview--f.it.bf4131303.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "user-money-einvoice-overview"
+  },
+  {
+   "id": "user-money-einvoice-receive",
+   "lang": "it",
+   "file": "user-money-einvoice-receive.it.bf4131303.jpg",
+   "parts": [
+    "user-money-einvoice-receive--f.it.bf4131303.jpg"
+   ],
+   "persona": "owner",
+   "view": "phone",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "The connection to the French platform, checked, and the switch that receives suppliers' invoices."
+  },
+  {
+   "id": "user-money-einvoice-received",
+   "lang": "it",
+   "file": "user-money-einvoice-received.it.bf4131303.jpg",
+   "parts": [
+    "user-money-einvoice-received--f.it.bf4131303.jpg"
+   ],
+   "persona": "owner",
+   "view": "phone",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "The suppliers' invoices that arrived: to decide, and one that is not in the inbox yet."
   },
   {
    "id": "user-money-einvoice-token",
    "lang": "it",
-   "file": "user-money-einvoice-token.it.b8fa17aa9.jpg",
+   "file": "user-money-einvoice-token.it.bf4131303.jpg",
    "parts": [
-    "user-money-einvoice-token--f.it.b8fa17aa9.jpg"
+    "user-money-einvoice-token--f.it.bf4131303.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "user-money-einvoice-token"
   },
   {
    "id": "user-money-einvoice-uat",
    "lang": "it",
-   "file": "user-money-einvoice-uat.it.b8fa17aa9.jpg",
+   "file": "user-money-einvoice-uat.it.bf4131303.jpg",
    "parts": [
-    "user-money-einvoice-uat--f.it.b8fa17aa9.jpg"
+    "user-money-einvoice-uat--f.it.bf4131303.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "user-money-einvoice-uat"
   },
   {

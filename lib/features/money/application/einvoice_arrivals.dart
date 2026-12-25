@@ -3,12 +3,13 @@
 // The arrived documents on their way into the inbox: each is fetched, read by the same parser as an upload, and filed.
 // Whether one belongs there is the server's decision; nothing is posted, approved or paid here.
 import 'dart:convert';
+import 'dart:typed_data';
 
 import '../../../core/trace/trace_logger.dart';
 import '../domain/einvoice_delivery.dart';
 import '../domain/inbound_einvoice.dart';
 
-/// Files what the platform handed over.
+/// Files what the platform handed over and what a person uploads as a PDF.
 class EInvoiceArrivals {
   const EInvoiceArrivals(this._repository);
 
@@ -30,6 +31,35 @@ class EInvoiceArrivals {
       }
     }
     return changed;
+  }
+
+  /// Hands the PDF [bytes] over for the business and files it at once when it waits, so that the answer says what became of
+  /// it. One that is in the inbox already answers as filed because it is already here; one whose filing fails is with the
+  /// server and stays waiting for the next opening. A PDF the server would refuse for its length is not sent.
+  Future<EInvoiceUploadAnswer> upload(
+    String workspaceId, {
+    required String fileName,
+    required Uint8List bytes,
+  }) async {
+    if (bytes.length > eInvoiceUploadMaxBytes) return const EInvoiceUploadRefused(EInvoiceUploadRefusal.tooLarge);
+    final answer = await _repository.uploadPdf(workspaceId, fileName: fileName, bytes: bytes);
+    if (answer is! EInvoiceUploadStored) return answer;
+    switch (answer.outcome.state) {
+      case DeliveryState.filed:
+        return EInvoiceUploadStored(answer.deliveryId, (
+          state: DeliveryState.filed,
+          reason: DeliveryReason.alreadyHere,
+        ));
+      case DeliveryState.waiting:
+        try {
+          return EInvoiceUploadStored(answer.deliveryId, await _file(answer.deliveryId, allTheSame: false));
+        } on Object catch (e, st) {
+          TraceLogger.instance.warn('money', 'an uploaded e-invoice was not filed', error: e, stackTrace: st);
+          return answer;
+        }
+      case _:
+        return answer;
+    }
   }
 
   /// Files a document that was set aside, for a person who looked at it.

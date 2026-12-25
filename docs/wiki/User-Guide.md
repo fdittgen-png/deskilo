@@ -6882,6 +6882,7 @@ You want your figures in a spreadsheet for your own analysis.
 **Good to know**
 
 - It arrives as one ZIP: a workbook with a tab for bookings, payments, invoices, members and the floor plan, a manifest that counts the rows, and the space's stored files.
+- The original of every e-invoice you received is in the folder **e-invoices-received** of the ZIP, unchanged, as XML or PDF. If one could not be read, the file **manifest.json** names it and says why.
 - It needs the **Data export (Excel)** feature and the permission to export data. It is an export only: nothing reads it back.
 
 **See also:** [Export the space (XML)](#export-the-space-xml)
@@ -8277,7 +8278,7 @@ You want every approved supplier bill to count in the VAT return. DesKilo leaves
 
 You tell DesKilo where to post your invoices as machine-readable files.
 
-<p><img src="images/user-money-einvoice-overview--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-overview--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8302,7 +8303,7 @@ You tell DesKilo where to post your invoices as machine-readable files.
 
 The address at which your platform receives invoices.
 
-<p><img src="images/user-money-einvoice-endpoint--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-endpoint--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8323,7 +8324,7 @@ The address at which your platform receives invoices.
 
 The secret that proves to the platform that the upload is yours.
 
-<p><img src="images/user-money-einvoice-token--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-token--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8345,7 +8346,7 @@ The secret that proves to the platform that the upload is yours.
 
 The name of the header that carries the token.
 
-<p><img src="images/user-money-einvoice-auth-header--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-auth-header--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8366,7 +8367,7 @@ The name of the header that carries the token.
 
 The name of the form field that carries the invoice file.
 
-<p><img src="images/user-money-einvoice-file-field--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-file-field--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8387,7 +8388,7 @@ The name of the form field that carries the invoice file.
 
 Your customer may receive its invoices elsewhere than a government platform: its own Peppol access point, portal or agreed upload service.
 
-<p><img src="images/user-money-einvoice-customer-delivery--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-customer-delivery--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8408,7 +8409,7 @@ Your customer may receive its invoices elsewhere than a government platform: its
 
 You want to rehearse before sending real invoices.
 
-<p><img src="images/user-money-einvoice-uat--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-uat--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8430,7 +8431,7 @@ You want to rehearse before sending real invoices.
 
 A second test endpoint, for development.
 
-<p><img src="images/user-money-einvoice-dev--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-dev--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8473,6 +8474,8 @@ You want to hand an issued invoice over in its machine-readable form.
 
 You connect your French platform once. From then on your suppliers' electronic invoices arrive in DesKilo by themselves.
 
+<p><img src="images/user-money-einvoice-receive--f.en.bf4131303.jpg" width="280"></p>
+
 **Steps**
 
 1. Open [E-invoicing platform](https://fdittgen-png.github.io/deskilo/#/einvoice-config) and choose **French accredited platform (PA)** under **Channel**.
@@ -8496,17 +8499,21 @@ You connect your French platform once. From then on your suppliers' electronic i
 
 You find the electronic invoices of your suppliers in one place and decide about each of them.
 
+<p><img src="images/user-money-einvoice-received--f.en.bf4131303.jpg" width="280"></p>
+
 **Steps**
 
 1. Open **Received e-invoices** from [Accounting & VAT](https://fdittgen-png.github.io/deskilo/#/money/accounting), or tap the line about supplier e-invoices in **What needs you**. If you also look after the connections, the page is called **E-invoicing platform** and the invoices stand below the settings.
 2. Look under **Supplier invoices**. What your platform handed over is read while the page opens and stands there as **To decide**. Nothing is approved or paid by that.
-3. Tap **Match to an expense** if the expense was filed already, or **Reject** and give a reason.
-4. Look under **Arrived from your platform** too: what stands there is not among your invoices yet, and says why. Tap **Save the file** to look at it, and **File it all the same** if it is yours after all.
+3. To add an invoice you received yourself, tap **Add a supplier invoice (XML or PDF)**, or drop the file on the page. DesKilo reads an XML file at once; in a PDF it looks for the invoice data that comes with it. It then says whether the invoice is in your inbox, was there already, or was set aside.
+4. Tap **Match to an expense** if the expense was filed already, or **Reject** and give a reason.
+5. Look under **Arrived, not in your inbox** too: what stands there is not among your invoices yet, and says why. Tap **Save the file** to look at it, and **File it all the same** if it is yours after all.
 
 **Good to know**
 
 - An invoice addressed to another company is set aside, and so is one that is already here: the same supplier, the same number. It waits there until a person decides.
 - A file that cannot be read stays there with its reason: a PDF without invoice data, a damaged file, totals that do not add up. Save the file and enter the invoice by hand.
+- A PDF may be 10 MB at the most. If you add the same PDF again, it is not stored twice.
 - Your supplier does not learn from DesKilo that you rejected an invoice. Refuse it on your platform too.
 - Whoever sees the finances can read this page without looking after the connections. Filing, matching and rejecting also needs the permission **Approve expenses**: what arrived waits until someone who has both opens the page.
 

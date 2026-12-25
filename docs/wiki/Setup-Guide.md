@@ -1689,6 +1689,8 @@ The screen is [Legal identity & e-invoicing](https://fdittgen-png.github.io/desk
 
 Since September 2026 a business in France must be able to receive electronic invoices. You choose a platform once, and the invoices come to DesKilo by themselves.
 
+<p><img src="images/setup-money-einvoice-receive--f.en.bf4131303.jpg" width="280"></p>
+
 **Before you start**
 
 Have these ready:

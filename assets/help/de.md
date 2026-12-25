@@ -6561,6 +6561,7 @@ Sie möchten Ihre Zahlen für eigene Auswertungen in einer Tabelle.
 **Gut zu wissen**
 
 - Sie kommt als eine ZIP-Datei: eine Arbeitsmappe mit einem Tab für Buchungen, Zahlungen, Rechnungen, Mitglieder und Etagenplan, ein Verzeichnis, das die Zeilen zählt, und die gespeicherten Dateien des Spaces.
+- Das Original jeder empfangenen E-Rechnung liegt unverändert als XML oder PDF im Ordner **e-invoices-received** der ZIP-Datei. Konnte eines nicht gelesen werden, nennt die Datei **manifest.json** es mit dem Grund.
 - Es braucht die Funktion **Datenexport (Excel)** und die Berechtigung, Daten zu exportieren. Es ist nur ein Export: Nichts liest ihn wieder ein.
 
 **Siehe auch:** [Den Space exportieren (XML)](help:user.workspace.export.space-xml)
@@ -7878,7 +7879,7 @@ Sie möchten, dass jede genehmigte Lieferantenrechnung in der Umsatzsteuer-Voran
 
 Sie sagen DesKilo, wohin es Ihre Rechnungen als maschinenlesbare Dateien senden soll.
 
-![](assets/help/images/user-money-einvoice-overview--f.de.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-overview--f.de.bf4131303.jpg)
 
 **Schritte**
 
@@ -7902,7 +7903,7 @@ Sie sagen DesKilo, wohin es Ihre Rechnungen als maschinenlesbare Dateien senden 
 
 Die Adresse, unter der Ihre Plattform Rechnungen entgegennimmt.
 
-![](assets/help/images/user-money-einvoice-endpoint--f.de.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-endpoint--f.de.bf4131303.jpg)
 
 **Schritte**
 
@@ -7922,7 +7923,7 @@ Die Adresse, unter der Ihre Plattform Rechnungen entgegennimmt.
 
 Das Geheimnis, das der Plattform beweist, dass der Upload von Ihnen stammt.
 
-![](assets/help/images/user-money-einvoice-token--f.de.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-token--f.de.bf4131303.jpg)
 
 **Schritte**
 
@@ -7943,7 +7944,7 @@ Das Geheimnis, das der Plattform beweist, dass der Upload von Ihnen stammt.
 
 Der Name des Headers, der den Token trägt.
 
-![](assets/help/images/user-money-einvoice-auth-header--f.de.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-auth-header--f.de.bf4131303.jpg)
 
 **Schritte**
 
@@ -7963,7 +7964,7 @@ Der Name des Headers, der den Token trägt.
 
 Der Name des Formularfelds, das die Rechnungsdatei trägt.
 
-![](assets/help/images/user-money-einvoice-file-field--f.de.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-file-field--f.de.bf4131303.jpg)
 
 **Schritte**
 
@@ -7983,7 +7984,7 @@ Der Name des Formularfelds, das die Rechnungsdatei trägt.
 
 Ihr Kunde erhält seine Rechnungen vielleicht nicht über eine staatliche Plattform, sondern über seinen eigenen Peppol-Zugangspunkt, ein Portal oder einen vereinbarten Upload-Dienst.
 
-![](assets/help/images/user-money-einvoice-customer-delivery--f.de.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-customer-delivery--f.de.bf4131303.jpg)
 
 **Schritte**
 
@@ -8003,7 +8004,7 @@ Ihr Kunde erhält seine Rechnungen vielleicht nicht über eine staatliche Plattf
 
 Sie möchten üben, bevor Sie echte Rechnungen senden.
 
-![](assets/help/images/user-money-einvoice-uat--f.de.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-uat--f.de.bf4131303.jpg)
 
 **Schritte**
 
@@ -8024,7 +8025,7 @@ Sie möchten üben, bevor Sie echte Rechnungen senden.
 
 Ein zweiter Test-Endpunkt, für die Entwicklung.
 
-![](assets/help/images/user-money-einvoice-dev--f.de.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-dev--f.de.bf4131303.jpg)
 
 **Schritte**
 
@@ -8065,6 +8066,8 @@ Sie möchten eine ausgestellte Rechnung in ihrer maschinenlesbaren Form übergeb
 
 Sie verbinden Ihre französische Plattform einmal. Danach kommen die elektronischen Rechnungen Ihrer Lieferanten von selbst in DesKilo an.
 
+![](assets/help/images/user-money-einvoice-receive--f.de.bf4131303.jpg)
+
 **Schritte**
 
 1. Öffnen Sie die [E-Rechnungs-Plattform](app:/einvoice-config) und wählen Sie unter **Kanal** die **Französische zugelassene Plattform (PA)**.
@@ -8087,17 +8090,21 @@ Sie verbinden Ihre französische Plattform einmal. Danach kommen die elektronisc
 
 Sie finden die elektronischen Rechnungen Ihrer Lieferanten an einem Ort und entscheiden über jede.
 
+![](assets/help/images/user-money-einvoice-received--f.de.bf4131303.jpg)
+
 **Schritte**
 
 1. Öffnen Sie **Empfangene E-Rechnungen** über [Buchhaltung & MwSt](app:/money/accounting) oder tippen Sie in **Was auf Sie wartet** auf die Zeile zu den E-Rechnungen der Lieferanten. Kümmern Sie sich auch um die Verbindungen, heißt die Seite **E-Rechnungs-Plattform** und die Rechnungen stehen unter den Einstellungen.
 2. Sehen Sie unter **Lieferantenrechnungen** nach. Was Ihre Plattform übergeben hat, wird beim Öffnen der Seite gelesen und steht dort als **Zu entscheiden**. Genehmigt oder bezahlt wird dadurch nichts.
-3. Tippen Sie auf **Einer Ausgabe zuordnen**, wenn die Ausgabe schon eingereicht ist, oder auf **Ablehnen** und nennen Sie einen Grund.
-4. Sehen Sie auch unter **Von Ihrer Plattform angekommen** nach: Was dort steht, ist noch nicht unter Ihren Rechnungen, und der Grund steht dabei. Tippen Sie auf **Datei speichern**, um es anzusehen, und auf **Trotzdem ablegen**, wenn die Rechnung doch für Sie ist.
+3. Haben Sie eine Rechnung selbst erhalten, tippen Sie auf **Lieferantenrechnung hinzufügen (XML oder PDF)** oder ziehen Sie die Datei auf die Seite. Eine XML-Datei liest DesKilo sofort; in einem PDF sucht es die mitgelieferten Rechnungsdaten. Danach steht da, ob die Rechnung in Ihrem Eingang ist, schon da war oder beiseitegelegt wurde.
+4. Tippen Sie auf **Einer Ausgabe zuordnen**, wenn die Ausgabe schon eingereicht ist, oder auf **Ablehnen** und nennen Sie einen Grund.
+5. Sehen Sie auch unter **Angekommen, nicht in Ihrem Eingang** nach: Was dort steht, ist noch nicht unter Ihren Rechnungen, und der Grund steht dabei. Tippen Sie auf **Datei speichern**, um es anzusehen, und auf **Trotzdem ablegen**, wenn die Rechnung doch für Sie ist.
 
 **Gut zu wissen**
 
 - Eine Rechnung an ein anderes Unternehmen wird beiseitegelegt, ebenso eine, die schon da ist: derselbe Lieferant, dieselbe Nummer. Sie wartet dort, bis jemand entscheidet.
 - Eine Datei, die sich nicht lesen lässt, bleibt mit ihrem Grund dort: ein PDF ohne Rechnungsdaten, eine beschädigte Datei, Summen, die nicht stimmen. Speichern Sie die Datei und geben Sie die Rechnung von Hand ein.
+- Ein PDF darf höchstens 10 MB groß sein. Fügen Sie dasselbe PDF noch einmal hinzu, wird es nicht zweimal abgelegt.
 - Ihr Lieferant erfährt nicht durch DesKilo, dass Sie eine Rechnung abgelehnt haben. Lehnen Sie sie auch auf Ihrer Plattform ab.
 - Wer die Finanzen sieht, kann diese Seite lesen, ohne sich um die Verbindungen zu kümmern. Zum Ablegen, Zuordnen und Ablehnen braucht es auch die Berechtigung **Ausgaben genehmigen**: Was angekommen ist, wartet, bis jemand mit beiden die Seite öffnet.
 
@@ -11235,6 +11242,8 @@ Der Bildschirm heißt [Rechtliche Identität & E-Rechnung](app:/legal-identity).
 **Zielgruppe:** Inhaber
 
 Seit September 2026 muss ein Unternehmen in Frankreich elektronische Rechnungen empfangen können. Sie wählen einmal eine Plattform, und die Rechnungen kommen von selbst in DesKilo an.
+
+![](assets/help/images/setup-money-einvoice-receive--f.de.bf4131303.jpg)
 
 **Bevor Sie beginnen**
 

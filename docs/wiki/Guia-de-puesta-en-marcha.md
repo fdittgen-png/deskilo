@@ -1689,6 +1689,8 @@ La pantalla es [Identidad legal y facturación electrónica](https://fdittgen-pn
 
 Desde septiembre de 2026, una empresa en Francia debe poder recibir facturas electrónicas. Elige una plataforma una sola vez y las facturas llegan solas a DesKilo.
 
+<p><img src="images/setup-money-einvoice-receive--f.es.bf4131303.jpg" width="280"></p>
+
 **Antes de empezar**
 
 Tenga preparado:
