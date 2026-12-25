@@ -169,4 +169,4 @@ grant execute on function public.einvoice_receiving_v1(uuid) to authenticated;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1378);
+select public.set_deskilo_schema_version(1379);
