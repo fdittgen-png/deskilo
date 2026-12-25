@@ -130,7 +130,7 @@ class _AllAtOnceSheetState extends ConsumerState<_AllAtOnceSheet> {
   bool _pressed = false;
 
   /// Whether the invoice goes straight to a linked customer.
-  final _straight = LinkedDeliveryChoice();
+  late final _straight = LinkedDeliveryChoice.of(ref, widget.orderId ?? widget.quoteId);
 
   late final _run = DeliverAndInvoice(
     workspaceId: widget.terms.workspaceId,
@@ -146,10 +146,16 @@ class _AllAtOnceSheetState extends ConsumerState<_AllAtOnceSheet> {
   /// Makes what is missing and reads everything it touched again; the sentence to show when something still is.
   Future<String?> _press() async {
     final saves = SavedTables(ref, const ['customer_quotes', 'customer_orders', 'goods_deliveries', 'invoices']);
-    final delivery = LinkedDeliveryRun(ref, context, _straight);
+    final memberId = widget.terms.memberId;
+    final delivery = LinkedDeliveryRun(ref, context, _straight, widget.terms.workspaceId, customer: memberId);
     final answer = await _run.go();
-    if ((answer, widget.terms.memberId) case (AtOnceDone(invoice: QuoteConverted(:final invoiceId)), final memberId?)) {
-      unawaited(delivery.deliver({memberId: invoiceId}));
+    if (memberId != null) {
+      // what is still missing may be invoiced from the order's own page: a tick taken away here is away there too
+      if (_run.orderId case final order?) _straight.sent(memberId, document: order);
+      if (answer case AtOnceDone(invoice: QuoteConverted(:final invoiceId))) {
+        _straight.answered(memberId, document: _run.orderId);
+        unawaited(delivery.deliver({memberId: invoiceId}));
+      }
     }
     widget.onAnswer(answer);
     await saves.readAgain();

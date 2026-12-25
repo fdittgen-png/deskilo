@@ -68,7 +68,7 @@ Future<void> showInvoiceIssueSheet(
   // period must not straddle a midnight (or month) tick.
   // #4949 -- the business's today (its calendar), for the preselected month and the picker's bounds
   final now = ref.read(businessDateOfProvider)(ref.read(clockProvider).now());
-  final straight = LinkedDeliveryChoice();
+  final straight = LinkedDeliveryChoice.of(ref, workspace.id);
   // #4058 — a task: a sheet on a phone, a side task at the desk; what was
   // chosen survives a resize, and leaving with changes asks.
   final result = await showTask<
@@ -113,7 +113,7 @@ Future<void> showInvoiceIssueSheet(
   );
   if (result == null || !context.mounted) return;
 
-  final delivery = LinkedDeliveryRun(ref, context, straight);
+  final delivery = LinkedDeliveryRun(ref, context, straight, workspace.id, customer: result.memberId);
   // The context is captured here: a later workspace never receives this command or its look.
   await runInvoiceIssue(
     context,
@@ -134,6 +134,7 @@ Future<void> showInvoiceIssueSheet(
       correctionReason: result.correctionReason,
       requestId: newRequestId(),
     ),
+    onAnswered: () => straight.answered(result.memberId),
     // it goes to a linked customer, and its original is kept, in the same flow
     afterIssue: (id) => Future.wait([
       delivery.deliver({result.memberId: id}),

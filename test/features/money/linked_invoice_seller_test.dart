@@ -15,43 +15,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/demo_money.dart';
+import '../../helpers/linked_invoices.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
-
-/// The server: what it answers for each invoice, and what it was asked.
-class _Server implements LinkedInvoiceRepository {
-  final Map<String, List<Object>> answers = {};
-  final List<(String, String)> asked = [];
-  bool older = false;
-
-  @override
-  Future<LinkedDeliveryState> deliver(String invoiceId, String requestId) async {
-    asked.add((invoiceId, requestId));
-    final next = answers[invoiceId];
-    final answer = next == null || next.isEmpty ? LinkedDeliveryState.delivered : next.removeAt(0);
-    return answer is LinkedDeliveryState ? answer : throw answer as StateError;
-  }
-
-  @override
-  Future<Map<String, DateTime>?> deliveriesOf(String workspaceId) async => older ? null : const {};
-}
-
-/// A link of the customer [memberId] to [business].
-BillingPartyLink _link(String memberId, String business, BillingPartyLinkState state) => BillingPartyLink(
-  id: 'link-$memberId',
-  subjectId: memberId,
-  targetWorkspaceId: 'w-$memberId',
-  state: state,
-  requestedAt: DateTime.utc(2026, 12),
-  business: business,
-);
 
 /// Lets the page come to rest.
 Future<void> _settle(WidgetTester tester) => tester.pumpAndSettle();
 
 void main() {
-  late _Server server;
-  setUp(() => server = _Server());
+  late LinkedServer server;
+  setUp(() => server = LinkedServer());
 
   /// A check step with a line for each customer, whose buttons "issue" their invoices.
   Future<void> open(WidgetTester tester, double width, {StateError? linksError}) async {
@@ -68,9 +41,9 @@ void main() {
             (ref, _) async => linksError != null
                 ? throw linksError
                 : [
-                    _link('numa', 'Agence Numa', BillingPartyLinkState.confirmed),
-                    _link('lumen', 'Yoga Lumen', BillingPartyLinkState.confirmed),
-                    _link('asked', '', BillingPartyLinkState.requested),
+                    linkTo('numa', 'Agence Numa'),
+                    linkTo('lumen', 'Yoga Lumen'),
+                    linkTo('asked', 'Coworkonti', state: BillingPartyLinkState.requested),
                   ],
           ),
         ],
@@ -88,7 +61,7 @@ void main() {
                     ['numa', 'lumen', 'asked'],
                   ])
                     TextButton(
-                      onPressed: () => LinkedDeliveryRun(ref, context, choice).deliver({for (final id in ids) id: 'inv-$id'}),
+                      onPressed: () => LinkedDeliveryRun(ref, context, choice, 'w').deliver({for (final id in ids) id: 'inv-$id'}),
                       child: Text('issue ${ids.length}'),
                     ),
                 ],
@@ -220,7 +193,7 @@ void main() {
         ),
         linkedInvoiceRepositoryProvider.overrideWithValue(server),
         billingPartyLinksProvider.overrideWith(
-          (ref, _) async => [_link('numa', 'Agence Numa', BillingPartyLinkState.confirmed)],
+          (ref, _) async => [linkTo('numa', 'Agence Numa')],
         ),
       ],
     );

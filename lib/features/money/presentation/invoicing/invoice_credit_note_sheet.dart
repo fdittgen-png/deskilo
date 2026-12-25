@@ -149,6 +149,7 @@ class InvoiceCreditNoteSheet {
       _asked = sent.attempt.lines;
       _figures = sent.figures;
       choices = sent.choices;
+      _straight = sent.straight;
       _unknown = true;
       return _showCheck();
     }
@@ -291,8 +292,8 @@ class InvoiceCreditNoteSheet {
       if (!_step.context.mounted) return null;
       if (!_outstanding.isSignedIn(_step)) return l10n.payBackAccountUnconfirmed;
     }
-    _delivery = LinkedDeliveryRun(_step, _step.context, _straight);
-    _outstanding[invoice.id] = (attempt: attempt, figures: _figures, choices: choices);
+    _delivery = LinkedDeliveryRun(_step, _step.context, _straight, invoice.workspaceId);
+    _outstanding[invoice.id] = (attempt: attempt, figures: _figures, choices: choices, straight: _straight);
     final outcome = await _settle(attempt, await _issuance.issue(attempt));
     if (outcome == null) {
       _unknown = true;
@@ -366,7 +367,7 @@ class InvoiceCreditNoteSheet {
   }
 
   /// Whether the credit note goes straight to a linked customer, and the delivery of the last press of Issue.
-  final _straight = LinkedDeliveryChoice();
+  LinkedDeliveryChoice _straight = LinkedDeliveryChoice();
   LinkedDeliveryRun? _delivery;
 
   /// Fills every line with what is left of it.

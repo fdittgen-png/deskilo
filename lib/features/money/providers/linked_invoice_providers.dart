@@ -6,6 +6,7 @@ import '../data/supabase_linked_invoice_repository.dart';
 import '../domain/billing_party_link.dart';
 import 'billing_customer_providers.dart';
 import 'credit_providers.dart';
+import 'outstanding_attempts.dart';
 
 /// Delivering issued invoices to the businesses that linked customers are.
 final linkedInvoiceRepositoryProvider = Provider<LinkedInvoiceRepository>(
@@ -16,6 +17,9 @@ final linkedInvoiceRepositoryProvider = Provider<LinkedInvoiceRepository>(
 final linkedDeliveryCommandProvider = Provider<LinkedDeliveryCommands>(
   (ref) => LinkedDeliveryCommands(ref.watch(linkedInvoiceRepositoryProvider)),
 );
+
+/// The customers who were unticked when an invoice was issued whose answer did not come, by the document it was made from.
+final keptUnticksProvider = outstandingAttemptsProvider<Set<String>>();
 
 /// The day each delivered invoice of a business went; null on a server that knows no deliveries.
 final linkedInvoiceDeliveriesProvider = FutureProvider.autoDispose.family<Map<String, DateTime>?, String>(

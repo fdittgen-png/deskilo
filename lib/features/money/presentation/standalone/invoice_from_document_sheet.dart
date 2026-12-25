@@ -63,6 +63,7 @@ class InvoiceFromDocumentWords {
 class InvoiceFromDocument {
   const InvoiceFromDocument({
     required this.keys,
+    required this.documentId,
     required this.words,
     required this.prepare,
     required this.issue,
@@ -78,6 +79,9 @@ class InvoiceFromDocument {
 
   /// The prefix of every control's key (`quote-convert`, `order-invoice`).
   final String keys;
+
+  /// The quote or the order that is invoiced.
+  final String documentId;
   final InvoiceFromDocumentWords Function(AppLocalizations l10n) words;
 
   /// The invoice draft for the dates, and the real issuer's preview of it.
@@ -258,7 +262,7 @@ class _InvoiceFromDocumentState
   Future<void> _issue() async {
     final prep = _attempt.basis;
     if (prep == null || !_canIssue(_state.value)) return;
-    _delivery = LinkedDeliveryRun(ref, context, _straight);
+    _delivery = LinkedDeliveryRun(ref, context, _straight, _source.terms.workspaceId, customer: _source.terms.memberId);
     final outcome = await _attempt.issue(
       send: (requestId) => _source.issue(ref, prep, requestId),
       look: (requestId, unknown) => _source.look(ref, unknown),
@@ -267,7 +271,7 @@ class _InvoiceFromDocumentState
   }
 
   /// Whether the invoice goes straight to a linked customer, and the delivery of the last press of Issue.
-  final _straight = LinkedDeliveryChoice();
+  late final _straight = LinkedDeliveryChoice.of(ref, _source.documentId);
   LinkedDeliveryRun? _delivery;
 
   Future<void> _look() async => _arrive(await _attempt.lookAgain());

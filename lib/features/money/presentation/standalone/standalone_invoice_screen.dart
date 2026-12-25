@@ -271,7 +271,9 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
       revision: saved.revision,
       requestId: requestId,
     );
-    if (_doc.subject case final id?) _sendOn = (memberId: id, run: LinkedDeliveryRun(ref, context, _straight));
+    if (_doc.subject case final id?) {
+      _sendOn = (memberId: id, run: LinkedDeliveryRun(ref, context, _straight, workspaceId, customer: id, document: saved.draftId));
+    }
     final issuance = ref.read(standaloneIssuanceProvider);
     final outcome = await _attempt.issue(
       send: (requestId) => issuance.issue(attemptOf(requestId)),
@@ -281,7 +283,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
   }
 
   /// Whether the invoice goes straight to a linked customer, and the delivery of the last press of Issue.
-  final _straight = LinkedDeliveryChoice();
+  late final _straight = LinkedDeliveryChoice.of(ref, _projectBasis?.draftId);
   ({String memberId, LinkedDeliveryRun run})? _sendOn;
 
   Future<void> _look() async => _arrive(await _attempt.lookAgain());

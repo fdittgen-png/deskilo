@@ -140,7 +140,7 @@ class _WizardIssueStepState extends ConsumerState<WizardIssueStep> {
     final period = wiz.period;
     final kind = wiz.kind;
     setState(() => _busy = true);
-    final delivery = LinkedDeliveryRun(ref, context, _straight);
+    final delivery = LinkedDeliveryRun(ref, context, _straight, workspaceId);
     final issued = <String, String>{};
     final issuance = InvoiceIssuance(
       ref.read(invoiceCommandsProvider),

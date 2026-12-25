@@ -204,7 +204,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
     // the page is locked before the bills are read again: whoever is issued is whoever was read.
     final going = {for (final e in widget.entries) if (_state.isSelected(e.memberId)) e.memberId: e.kind};
     if (going.isEmpty || _state.busy) return;
-    _delivery = LinkedDeliveryRun(ref, context, _straight);
+    _delivery = LinkedDeliveryRun(ref, context, _straight, widget.workspaceId);
     _state.started();
     if (!await _stillAsReviewed([...going.keys])) {
       if (mounted) _state.stopped();
