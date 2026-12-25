@@ -8788,6 +8788,8 @@ Factura un mes a un miembro.
 
 Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que aporta y lo que cuesta.
 
+<!-- image: user-invoicing-project-desk -->
+
 **Pasos**
 
 1. En **Ventas y cobros**, abra [Proyectos](https://fdittgen-png.github.io/deskilo/#/money/projects) y toque **Nuevo proyecto**.
@@ -8796,21 +8798,27 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 **Conviene saber**
 
-- El **Inicio** es hoy hasta que lo cambie. Indique el **Fin** o una **Duración** en días, semanas o meses: cuenta lo último que escribió y calcula lo otro. Un nuevo inicio deja el fin donde está; un fin anterior al inicio se indica bajo su campo.
-- Con las **Horas previstas** y el **Presupuesto sin IVA** se mide el proyecto.
-- La categoría está en **Más**. **Nueva categoría** crea una desde allí, para quien puede cambiar los ajustes de la empresa. Sin categoría, el proyecto simplemente no se agrupa.
-- En el proyecto abierto toque **+ Tiempo**, **+ Venta**, **+ Compra**, **+ Persona** o **+ Evento**. El proyecto ya está elegido.
+- **La página de un proyecto tiene tres pestañas.** **Resumen**: cómo va el proyecto. **Trabajo**: todo lo registrado, con los botones para añadir. **Equipo**: el cliente, quién dirige el proyecto y quién colabora en él. En una pantalla ancha, la página se abre junto a la lista.
+
+<!-- image: user-invoicing-project-overview -->
+
+- **Qué significan las cinco cifras.** **Tiempo**: lo trabajado hasta hoy, de las **Horas previstas**. **Presupuesto**: listo para facturar, en un borrador o facturado, del **Presupuesto sin IVA**. **Por facturar**: lo que puede facturar ahora. **No pagada**: facturado y no pagado, con IVA; todas las demás van sin IVA. **Margen**: las ventas menos los costes.
+- El coste y el margen solo los ve quien tiene el permiso **Registrar facturas de proveedor**. Si un coste se escribió con IVA, en lugar del margen pone **Desconocido**.
+- Una entrada cuya factura se anuló o se abonó por completo no cuenta como venta. La página dice cuántas hay.
+- La **Cronología** muestra lo que viene después y lo último que se hizo. **Todo el trabajo** abre la pestaña **Trabajo**.
+- En la pestaña **Trabajo**, toque **+ Tiempo**, **+ Venta**, **+ Compra**, **+ Persona** o **+ Evento**. El proyecto ya está elegido. En mitad de su jornada, toque un trabajo en el [Calendario](https://fdittgen-png.github.io/deskilo/#/calendar): su proyecto se abre en esta pestaña, donde está ese trabajo.
+- Para facturar un proyecto, toque **Facturar tiempo y ventas** en la parte superior del resumen. El tiempo y las ventas aún sin facturar van a un solo borrador, también los de fecha posterior a hoy; un evento programado no. Revise y emita el borrador como cualquier factura. Nada se factura dos veces.
 - Escriba un tiempo como lo dice: «2 d», «7,5 h», «1:30» o «90 min». Un día son ocho horas, y el campo muestra cómo lo leyó, por ejemplo «2 días = 16 h». Un número solo son horas.
-- Cuando el trabajo lo hace un autónomo, elija el proveedor y escriba el **Coste sin IVA / h** junto a su precio. Empieza con lo último que pidió ese proveedor en este proyecto o, si no, en otro. La entrada muestra después de dónde sale cada importe: «16 h × 80,00 € = 1280,00 € · coste 840,00 € (Atelier Plume)».
-- La factura del proveedor hecha a partir de una entrada añade el IVA, al tipo de la última factura de ese proveedor o, si no, a su propio tipo general. Compárela con el documento antes de enviarla. Una entrada anterior que dice «con IVA» conserva su importe.
-- La lista es la suya: abra **Ajustes**, luego **Datos maestros**, luego **Categorías de servicios** para añadir o renombrar una. Un nuevo nombre aparece en todos los proyectos agrupados en ella.
-- Una categoría retirada no se ofrece para un proyecto nuevo.
-- Un proyecto creado antes de elegir categorías conserva las palabras que se le dieron. Cuando esas palabras son el nombre de una de sus categorías, el proyecto se agrupa en ella; si no, muestra sus propias palabras.
-- Para cambiar un proyecto, ábralo y toque **Editar proyecto**: se abre el formulario con el que se creó, con su nombre, cliente, categoría, fechas y límites. Unas palabras que no son ninguna de sus categorías quedan en el campo, con «Elija una categoría» debajo, hasta que elija una; guardado sin elegir, el proyecto conserva sus palabras.
-- Si el cambio se rechaza, por ejemplo porque un nuevo periodo dejaría trabajo registrado fuera, el formulario sigue abierto con lo que escribió y lo indica.
-- Si las categorías, los clientes o los proveedores no se pueden leer, el formulario indica por qué y ofrece **Reintentar**; lo que escribió se conserva.
-- Los proyectos están en **Ventas y cobros**, junto a los presupuestos y los pedidos. En una pantalla ancha, un proyecto se abre junto a la lista.
-- Para facturar un proyecto, ábralo y toque **Facturar tiempo y ventas**. Su tiempo registrado (las horas a la tarifa por hora) y sus ventas (una unidad cada una a su precio) van a un borrador de factura, cada línea con el nombre del proyecto, el tiempo primero. El borrador se abre para revisarlo y emitirlo como cualquier factura. Cada entrada nombra después ese borrador, así que nada se factura dos veces; un evento programado no se factura. El botón aparece mientras el proyecto tenga tiempo o ventas sin facturar.
+- Cuando el trabajo lo hace un autónomo, elija el proveedor y escriba el **Coste sin IVA / h** junto a su precio. Empieza con lo último que pidió ese proveedor en este proyecto o, si no, en otro.
+- La factura del proveedor hecha a partir de una entrada añade el IVA, al tipo de la última factura de ese proveedor o, si no, a su propio tipo general. Compárela con el documento antes de enviarla.
+- El **Inicio** es hoy hasta que lo cambie. Indique el **Fin** o una **Duración** en días, semanas o meses: cuenta lo último que escribió y calcula lo otro. Un nuevo inicio deja el fin donde está.
+- **Más**, en el formulario, contiene la categoría, el **Responsable** (un miembro activo, cuando hay varios) y, con el permiso **Registrar facturas de proveedor**, el **Presupuesto de costes**. Si la empresa cobra IVA, hay dos campos más: el **Tipo de servicio**, que determina el IVA de qué país se aplica a los clientes en el extranjero, y el **Tipo de IVA** de los borradores de factura.
+
+<!-- image: user-invoicing-project-more -->
+
+- **Nueva categoría**, en **Más**, crea una categoría, para quien puede cambiar los ajustes de la empresa. Para añadir o renombrar una más tarde, abra **Ajustes**, luego **Datos maestros**, luego **Categorías de servicios**. Un proyecto anterior conserva sus propias palabras hasta que elija una categoría.
+- Para cambiar un proyecto, toque **Editar proyecto** en el resumen. Si el cambio se rechaza, por ejemplo porque un nuevo periodo dejaría trabajo registrado fuera, el formulario dice por qué y conserva lo que escribió.
+- **Cuando otra persona ha cambiado el proyecto entretanto.** Los cambios en campos distintos se conservan ambos. Si los dos cambiaron el mismo campo, el formulario lo nombra y no guarda nada. Toque otra vez **Guardar** para que valga lo que escribió, o **Volver a cargar el proyecto** para ver cómo está ahora; lo que escribió se pierde entonces.
 
 **Véase también:** [Emitir una factura](#emitir-una-factura)
 

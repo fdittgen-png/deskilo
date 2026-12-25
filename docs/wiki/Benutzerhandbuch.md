@@ -8788,6 +8788,8 @@ Sie stellen einem Mitglied einen Monat in Rechnung.
 
 Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen, was es einbringt und was es kostet.
 
+<!-- image: user-invoicing-project-desk -->
+
 **Schritte**
 
 1. Öffnen Sie unter **Verkauf & Zahlungseingang** die [Projekte](https://fdittgen-png.github.io/deskilo/#/money/projects) und tippen Sie auf **Neues Projekt**.
@@ -8796,21 +8798,27 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 
 **Gut zu wissen**
 
-- Der **Beginn** ist heute, bis Sie ihn ändern. Geben Sie das **Ende** oder eine **Dauer** in Tagen, Wochen oder Monaten an: Es gilt, was Sie zuletzt eingegeben haben, und das andere wird daraus berechnet. Ein neuer Beginn lässt das Ende stehen; liegt das Ende vor dem Beginn, steht das unter dem Feld.
-- An **Geplante Stunden** und **Budget ohne MwSt.** wird das Projekt gemessen.
-- Die Kategorie steht unter **Mehr**. **Neue Kategorie** legt dort eine an, für alle, die die Einstellungen des Unternehmens ändern dürfen. Ohne Kategorie ist das Projekt einfach nicht zugeordnet.
-- Tippen Sie im geöffneten Projekt auf **+ Zeit**, **+ Verkauf**, **+ Einkauf**, **+ Person** oder **+ Termin**. Das Projekt ist schon gewählt.
+- **Die Seite eines Projekts hat drei Tabs.** **Übersicht**: wo das Projekt steht. **Arbeit**: alles Erfasste, mit den Schaltflächen zum Hinzufügen. **Team**: der Kunde, wer das Projekt leitet und die Partner. Auf einem breiten Bildschirm öffnet sich die Seite neben der Liste.
+
+<!-- image: user-invoicing-project-overview -->
+
+- **Was die fünf Zahlen bedeuten.** **Zeit**: bis heute gearbeitet, gemessen an **Geplante Stunden**. **Budget**: abrechenbar, auf einem Entwurf oder berechnet, gemessen an **Budget ohne MwSt.** **Zu berechnen**: was Sie jetzt abrechnen können. **Unbezahlt**: berechnet und nicht bezahlt, mit MwSt.; alle anderen sind ohne. **Marge**: der Umsatz abzüglich der Kosten.
+- Kosten und Marge sieht nur, wer das Recht **Lieferantenrechnungen erfassen** hat. Wurden Kosten mit MwSt. eingegeben, steht statt der Marge **Unbekannt**.
+- Ein Eintrag, dessen Rechnung storniert oder ganz gutgeschrieben wurde, zählt nicht als Verkauf. Die Seite sagt, wie viele es sind.
+- Der **Verlauf** zeigt, was als Nächstes kommt und was zuletzt getan wurde. **Alle Arbeiten** öffnet den Tab **Arbeit**.
+- Tippen Sie im Tab **Arbeit** auf **+ Zeit**, **+ Verkauf**, **+ Einkauf**, **+ Person** oder **+ Termin**. Das Projekt ist schon gewählt. Mitten am Tag tippen Sie im [Kalender](https://fdittgen-png.github.io/deskilo/#/calendar) auf eine Arbeit: Ihr Projekt öffnet sich in diesem Tab, dort, wo diese Arbeit steht.
+- Um ein Projekt abzurechnen, tippen Sie oben in der Übersicht auf **Zeit und Verkäufe abrechnen**. Zeit und Verkäufe, die noch nicht abgerechnet sind, kommen in einen Entwurf, auch die nach heute datierten; ein geplanter Termin nicht. Prüfen Sie den Entwurf und stellen Sie ihn aus wie jede Rechnung. Nichts wird zweimal abgerechnet.
 - Geben Sie eine Zeit so ein, wie Sie sie sagen: „2 T“, „7,5 h“, „1:30“ oder „90 min“. Ein Tag hat acht Stunden, und das Feld zeigt, wie es gelesen wurde, zum Beispiel „2 Tage = 16 h“. Eine Zahl allein sind Stunden.
-- Macht eine freie Mitarbeiterin oder ein freier Mitarbeiter die Arbeit, wählen Sie den Lieferanten und geben Sie neben Ihrem Preis die **Kosten ohne MwSt. / h** ein. Vorgeschlagen wird, was dieser Lieferant zuletzt in diesem Projekt verlangt hat, sonst in einem anderen. Der Eintrag zeigt danach, wie beide Beträge entstehen: „16 h × 80,00 € = 1.280,00 € · Kosten 840,00 € (Atelier Plume)“.
-- Die Lieferantenrechnung, die aus einem Eintrag entsteht, rechnet die MwSt. hinzu, zum Satz der letzten Rechnung dieses Lieferanten, sonst zu Ihrem eigenen Regelsatz. Vergleichen Sie sie mit dem Beleg, bevor Sie sie einreichen. Ein früherer Eintrag mit „inkl. MwSt.“ behält seinen Betrag.
-- Die Liste ist Ihre eigene: Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Leistungskategorien**, um eine hinzuzufügen oder umzubenennen. Ein neuer Name erscheint bei jedem Projekt, das ihr zugeordnet ist.
-- Eine stillgelegte Kategorie wird für ein neues Projekt nicht angeboten.
-- Ein Projekt, das angelegt wurde, bevor Kategorien gewählt wurden, behält die Worte, die es erhalten hat. Sind diese Worte der Name einer Ihrer Kategorien, wird das Projekt ihr zugeordnet; sonst zeigt es seine eigenen Worte.
-- Um ein Projekt zu ändern, öffnen Sie es und tippen Sie auf **Projekt bearbeiten**: Das Formular, mit dem es angelegt wurde, öffnet sich mit Name, Kunde, Kategorie, Daten und Grenzen. Worte, die keine Ihrer Kategorien sind, stehen im Feld, darunter „Wählen Sie eine Kategorie“, bis Sie eine wählen; ohne Auswahl gespeichert, behält das Projekt seine Worte.
-- Wird die Änderung abgelehnt, etwa weil ein neuer Zeitraum erfasste Arbeit außerhalb ließe, bleibt das Formular mit Ihren Eingaben offen und sagt es.
-- Können die Kategorien, die Kunden oder die Lieferanten nicht gelesen werden, nennt das Formular den Grund und bietet **Erneut versuchen** an; Ihre Eingaben bleiben stehen.
-- Projekte stehen unter **Verkauf & Zahlungseingang**, neben den Angeboten und den Aufträgen. Auf einem breiten Bildschirm öffnet sich ein Projekt neben der Liste.
-- Um ein Projekt abzurechnen, öffnen Sie es und tippen Sie auf **Zeit und Verkäufe abrechnen**. Seine erfasste Zeit (die Stunden zum Stundensatz) und seine Verkäufe (je eines zu seinem Preis) kommen in einen Rechnungsentwurf, jede Zeile nach dem Projekt benannt, die Zeit zuerst. Der Entwurf öffnet sich, um wie jede Rechnung geprüft und ausgestellt zu werden. Jeder Eintrag nennt danach diesen Entwurf, sodass nichts zweimal abgerechnet wird; ein geplanter Termin wird nicht abgerechnet. Die Schaltfläche erscheint, solange das Projekt noch nicht abgerechnete Zeit oder Verkäufe hat.
+- Macht eine freie Mitarbeiterin oder ein freier Mitarbeiter die Arbeit, wählen Sie den Lieferanten und geben Sie neben Ihrem Preis die **Kosten ohne MwSt. / h** ein. Vorgeschlagen wird, was dieser Lieferant zuletzt in diesem Projekt verlangt hat, sonst in einem anderen.
+- Die Lieferantenrechnung, die aus einem Eintrag entsteht, rechnet die MwSt. hinzu, zum Satz der letzten Rechnung dieses Lieferanten, sonst zu Ihrem eigenen Regelsatz. Vergleichen Sie sie mit dem Beleg, bevor Sie sie einreichen.
+- Der **Beginn** ist heute, bis Sie ihn ändern. Geben Sie das **Ende** oder eine **Dauer** in Tagen, Wochen oder Monaten an: Es gilt, was Sie zuletzt eingegeben haben, und das andere wird daraus berechnet. Ein neuer Beginn lässt das Ende stehen.
+- **Mehr** im Formular enthält die Kategorie, die **Leitung** (ein aktives Mitglied, sobald es mehrere gibt) und, mit dem Recht **Lieferantenrechnungen erfassen**, das **Kostenbudget**. Berechnet das Unternehmen MwSt., stehen dort zwei weitere Felder: die **Art der Leistung**, von der abhängt, in welchem Land bei Kunden im Ausland die Mehrwertsteuer anfällt, und der **Steuersatz** der Rechnungsentwürfe.
+
+<!-- image: user-invoicing-project-more -->
+
+- **Neue Kategorie** unter **Mehr** legt eine Kategorie an, für alle, die die Einstellungen des Unternehmens ändern dürfen. Um später eine hinzuzufügen oder umzubenennen, öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Leistungskategorien**. Ein früheres Projekt behält seine eigenen Worte, bis Sie eine Kategorie wählen.
+- Um ein Projekt zu ändern, tippen Sie in der Übersicht auf **Projekt bearbeiten**. Wird die Änderung abgelehnt, etwa weil ein neuer Zeitraum erfasste Arbeit außerhalb ließe, nennt das Formular den Grund und behält Ihre Eingaben.
+- **Wenn inzwischen jemand anderes das Projekt geändert hat.** Änderungen an verschiedenen Feldern gelten beide. Haben Sie beide dasselbe Feld geändert, nennt das Formular es und speichert nichts. Tippen Sie noch einmal auf **Speichern**, damit Ihre Eingaben gelten, oder auf **Projekt neu laden**, um den jetzigen Stand zu sehen; Ihre Eingaben sind dann weg.
 
 **Siehe auch:** [Eine Rechnung ausstellen](#eine-rechnung-ausstellen)
 
