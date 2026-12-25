@@ -101,6 +101,7 @@ import '../helpers/demo_money.dart';
 import '../helpers/fake_accessory_repository.dart';
 import '../helpers/fake_profile_repository.dart';
 import '../helpers/mock_providers.dart';
+import '../helpers/which_me.dart';
 import 'experience_guards.dart';
 import 'walked_fees.dart';
 import 'walked_routes.dart';
@@ -425,6 +426,8 @@ Future<void> openWalkPage(
       // #4690 — the places' rental prices, in memory.
       if (path == '/money/space-rental')
         spaceRentalRepositoryProvider.overrideWithValue(FakeSpaceRentalRepository()),
+      // the person's own pages by the addresses of the old shell, which keeps them
+      if (_ofOldMe(path)) oldMe(),
       ...standardTestOverrides(
         money: money,
         // #4795 slice 6 -- the catalogue's three accessories, so its records page has rows.
@@ -1043,3 +1046,10 @@ FakeBookProfileRepository _chartBooks() {
       ),
     );
 }
+
+/// Whether [path] is a page of the person's own as the old shell of Me addresses it. The pages of the new Me have guards
+/// of their own.
+bool _ofOldMe(String path) =>
+    path.startsWith('/me') ||
+    const {'/profiles', '/connections', '/linked-accounts', '/account-messages', '/account-activity'}
+        .contains(Uri.parse(path).path);

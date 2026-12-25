@@ -163,7 +163,7 @@ void main() {
 
     repo.serverDefaultWorkspaceId = 'ws-1'; // #1823: last in Kraftwerk
     await tester.pumpWidget(ProviderScope(
-      overrides: [...standardTestOverrides(workspace: repo), newMe()],
+      overrides: [...standardTestOverrides(workspace: repo, me: FakeMeRepository(spaceLabels: {'ws-2': 'Pezenas'})), newMe()],
       child: const DeskiloApp(),
     ));
     await tester.pumpAndSettle();

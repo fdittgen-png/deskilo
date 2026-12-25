@@ -163,7 +163,7 @@ void main() {
       (id: 'ident-google', provider: 'google'),
     ];
     // Re-open to load the seeded pair.
-    await tester.tap(find.byKey(const ValueKey('me-page-back')));
+    GoRouter.of(tester.element(find.byType(LinkedAccountsScreen))).pop();
     await tester.pumpAndSettle();
     final context = tester.element(find.byType(Scaffold).first);
     unawaited(GoRouter.of(context).push('/linked-accounts'));

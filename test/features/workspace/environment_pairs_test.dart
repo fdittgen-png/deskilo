@@ -20,7 +20,7 @@ import '../../helpers/settings_sections.dart';
 import '../../helpers/which_me.dart';
 
 Future<FakeWorkspaceRepository> _pump(WidgetTester tester,
-    {required FakeWorkspaceRepository workspace, String route = '/me/spaces/manage',
+    {required FakeWorkspaceRepository workspace, String route = '/profiles',
     Size size = const Size(900, 1600)}) async {
   // The window itself, so what the app measures (MediaQuery) is this size too:
   // a surface size alone leaves the app reading the default window.
@@ -28,7 +28,7 @@ Future<FakeWorkspaceRepository> _pump(WidgetTester tester,
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(ProviderScope(
-    overrides: [...standardTestOverrides(workspace: workspace), newMe()],
+    overrides: [...standardTestOverrides(workspace: workspace), oldMe()],
     child: const DeskiloApp(),
   ));
   await tester.pumpAndSettle();

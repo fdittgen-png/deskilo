@@ -20,6 +20,7 @@ import 'package:go_router/go_router.dart';
 
 import '../helpers/fake_profile_repository.dart';
 import '../helpers/mock_providers.dart';
+import '../helpers/which_me.dart';
 
 late ProviderContainer container;
 
@@ -39,13 +40,13 @@ Future<GoRouter> pumpApp(
   // timer pending at that check.
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(
+      overrides: [...standardTestOverrides(
         auth: auth,
         profile: profile,
         workspace: workspace,
         entryIntent: store,
         opensOnPlan: false,
-      ),
+      ), oldMe()],
       child: const DeskiloApp(),
     ),
   );

@@ -120,7 +120,7 @@ void main() {
     expect(find.text('Privatsphäre und Konto'), findsWidgets);
     expect(find.text('Sprache'), findsOneWidget);
     expect(find.text('Deutsch'), findsOneWidget);
-    expect(find.widgetWithText(AppBar, 'Profile & account'), findsNothing);
+    expect(find.text('Privacy and account'), findsNothing);
     expect(store.code, 'de');
   });
 
@@ -129,7 +129,7 @@ void main() {
       (tester) async {
     final store = InMemoryLocaleStore(code: 'de');
     await pumpSettings(tester, store: store);
-    expect(find.widgetWithText(AppBar, 'Profil und Konto'), findsOneWidget);
+    expect(find.text('Privatsphäre und Konto'), findsWidgets);
 
     await revealTile(tester, 'Sprache');
     await tester.tap(find.text('Sprache'));
@@ -141,8 +141,8 @@ void main() {
     await tester.pumpAndSettle();
 
     // The test platform locale is en_US, so English is back.
-    expect(find.widgetWithText(AppBar, 'Profile & account'), findsOneWidget); // #1823: in Me
-    expect(find.widgetWithText(AppBar, 'Profil und Konto'), findsNothing);
+    expect(find.text('Privacy and account'), findsWidgets); // #1823: in Me
+    expect(find.text('Privatsphäre und Konto'), findsNothing);
     expect(store.code, isNull);
   });
 

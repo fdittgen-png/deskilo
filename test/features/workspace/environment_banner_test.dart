@@ -33,7 +33,7 @@ Future<FakeWorkspaceRepository> _pump(
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [...standardTestOverrides(workspace: workspace), newMe()],
+      overrides: [...standardTestOverrides(workspace: workspace), oldMe()],
       child: const DeskiloApp(),
     ),
   );

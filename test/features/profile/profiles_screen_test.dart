@@ -44,7 +44,7 @@ Future<(FakeWorkspaceRepository, InMemoryActiveWorkspaceStore)> pumpProfiles(
       overrides: [...standardTestOverrides(
         workspace: workspace,
         activeWorkspace: store,
-      ), newMe()],
+      ), oldMe()],
       child: const DeskiloApp(),
     ),
   );
@@ -53,7 +53,8 @@ Future<(FakeWorkspaceRepository, InMemoryActiveWorkspaceStore)> pumpProfiles(
   await tester.pumpAndSettle();
   await tester.tap(find.text('Back to Me'));
   await tester.pumpAndSettle();
-  await openPlacesToManage(tester);
+  // The list is longer and lazy: scroll to the link, then tap it.
+  await tapIn(tester, 'me-home-list', find.byKey(const ValueKey('me-home-manage')));
   return (workspace, store);
 }
 
@@ -134,7 +135,7 @@ void main() {
         overrides: [...standardTestOverrides(
           workspace: workspace,
           activeWorkspace: store,
-        ), newMe()],
+        ), oldMe()],
         child: const DeskiloApp(),
       ),
     );

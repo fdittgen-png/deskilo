@@ -12,13 +12,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/mock_providers.dart';
 import '../../helpers/which_me.dart';
 import '../me/me_app.dart';
 
 void main() {
   testWidgets('a recording follows the person from a space to Me, into '
       'another space and back', (tester) async {
-    final router = await pumpMeApp(tester, workspace: twoSpaces(), extraOverrides: [newMe()]);
+    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: FakeMeRepository(spaceLabels: {'ws-2': 'Second Space'}), extraOverrides: [newMe()]);
     final container = ProviderScope.containerOf(
       tester.element(find.byType(Scaffold).first),
     );
@@ -33,7 +34,7 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('shell-back-to-me')));
     await tester.pumpAndSettle();
-    expect(recorder.currentPage, '/me');
+    expect(recorder.currentPage, '/me?tab=home');
     recorder.annotate('On Me');
     await enterFromMyPlaces(tester, 'ws-2');
     expect(container.read(currentWorkspaceProvider).value?.id, 'ws-2');
@@ -54,10 +55,10 @@ void main() {
       'On Me',
       'In the second space',
     ]);
-    expect(notes.map((s) => s.page), ['/reserve', '/me', '/reserve']);
+    expect(notes.map((s) => s.page), ['/reserve', '/me?tab=home', '/reserve']);
     // The taps and pages between them were recorded on both sides too.
     expect(
-      recording.steps.where((s) => s.page == '/me').length,
+      recording.steps.where((s) => s.page == '/me/spaces').length,
       greaterThan(1),
     );
   });

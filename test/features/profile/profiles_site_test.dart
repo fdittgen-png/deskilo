@@ -12,7 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/which_me.dart';
-import '../me/me_app.dart' show goTo, pumpMeApp, tapIn;
+import '../me/me_app.dart' show goTo, pumpMeApp;
 
 FakeWorkspaceRepository _withSites(int sites) {
   final workspace = FakeWorkspaceRepository.withWorkspace();

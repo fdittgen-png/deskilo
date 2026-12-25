@@ -110,6 +110,8 @@ void main() {
     await tester.tap(_key('session-holdings-open'));
     await tester.pumpAndSettle();
     expect(_key('session-held-demo-held-ten'), findsOneWidget);
+    // the second app starts on its own, not over the pages the first one had open
+    await tester.pumpWidget(const SizedBox.shrink());
     await _pump(
       tester,
       route: '/account-activity',

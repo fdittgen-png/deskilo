@@ -12,7 +12,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/which_me.dart';
-import '../me/me_app.dart' show tapIn;
 
 Future<FakeWorkspaceRepository> pumpProfiles(
   WidgetTester tester, {

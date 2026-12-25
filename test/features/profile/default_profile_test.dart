@@ -53,13 +53,13 @@ void main() {
         overrides: [...standardTestOverrides(
           workspace: _twoWorkspaces(),
           defaultWorkspace: store,
-        ), newMe()],
+        ), oldMe()],
         child: const DeskiloApp(),
       ),
     );
     await tester.pumpAndSettle();
     final context = tester.element(find.byType(Scaffold).first);
-    unawaited(GoRouter.of(context).push('/me/spaces/manage'));
+    unawaited(GoRouter.of(context).push('/profiles'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(const ValueKey('profile-default-ws-2')));
@@ -91,13 +91,13 @@ void main() {
           workspace: _twoWorkspaces()..serverDefaultWorkspaceId = 'ws-2',
           activeWorkspace: active,
           defaultWorkspace: store,
-        ), newMe()],
+        ), oldMe()],
         child: const DeskiloApp(),
       ),
     );
     await tester.pumpAndSettle();
     final context = tester.element(find.byType(Scaffold).first);
-    unawaited(GoRouter.of(context).push('/me/spaces/manage'));
+    unawaited(GoRouter.of(context).push('/profiles'));
     await tester.pumpAndSettle();
 
     // The active check sits on the DEFAULT workspace, not the stored
@@ -127,13 +127,13 @@ void main() {
           // #1823 — no server default: the device's memory decides.
           workspace: _twoWorkspaces()..serverDefaultWorkspaceId = null,
           activeWorkspace: active,
-        ), newMe()],
+        ), oldMe()],
         child: const DeskiloApp(),
       ),
     );
     await tester.pumpAndSettle();
     final context = tester.element(find.byType(Scaffold).first);
-    unawaited(GoRouter.of(context).push('/me/spaces/manage'));
+    unawaited(GoRouter.of(context).push('/profiles'));
     await tester.pumpAndSettle();
 
     final row = find.ancestor(
