@@ -16,6 +16,9 @@ enum SessionLeaderRefusalReason {
   /// Someone is named as a teacher of a service they do not give.
   service('leader_service'),
 
+  /// Someone is named as a teacher who does not teach in the activity of the class.
+  activity('leader_activity'),
+
   /// An engagement is chosen for someone who does not teach the session.
   notTeaching('leader_unknown'),
   appointment('appointment_one_leader'),

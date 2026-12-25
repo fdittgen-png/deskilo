@@ -97,9 +97,9 @@ class StandaloneLineEditor extends ConsumerWidget {
   /// Makes a new service for the line; null for a person who may not, or while the catalogue is off.
   final NewLineService? onNewService;
 
-  /// The number of the line and its arrows, for a document that numbers its lines, in the width the layout gives it; the
-  /// callback is what Enter in the number does.
-  final Widget Function(double width, VoidCallback? onEnter)? number;
+  /// The number of the line, in the width the layout gives it and with what Enter in it does, and the arrows that move the
+  /// line, for a document that numbers its lines; null: the lines carry none.
+  final ({Widget Function(double width, VoidCallback? onEnter) field, Widget arrows})? number;
 
   /// The day the line is wanted by; null where the document has none for its lines.
   final Widget? day;
@@ -156,15 +156,25 @@ class StandaloneLineEditor extends ConsumerWidget {
         valueListenable: form.more,
         builder: (context, asked, _) {
           final open = asked ?? needed;
-          final table = LineTable.of(context, box.maxWidth, numbered: number != null, dated: dated && day != null);
+          final table = LineTable.of(
+            context,
+            box.maxWidth,
+            numbered: number != null,
+            dated: dated && day != null,
+            taxed: noVat == null && rates.isNotEmpty,
+          );
           // a line nobody began offers its choices at once
           final begins = !form.sells && form.description.text.trim().isEmpty;
           final under = [
+            // no room for its column: under the text, so that the controls stay in the row
+            if (table.oneRow && table.dated && !table.dayInRow)
+              Align(alignment: AlignmentDirectional.centerStart, child: SizedBox(width: table.text, child: day)),
             if (begins) ..._choices(context, l, sold),
             if (open) ..._details(context, l, sold, byPiece: byPiece, choices: !begins),
             if (form.priceProblem != null) _priceNote(),
             // a sentence has no room in the column of the unit
             if (table.rows) ?unitNotOfferedNote(context, form),
+            if (open && !table.removeInRow && onRemove != null) _removeInWords(l),
           ];
           return table.rows ? _row(context, l, table, open: open, under: under) : _card(context, l, table, open: open, under: under);
         },
@@ -186,9 +196,12 @@ class StandaloneLineEditor extends ConsumerWidget {
           HeadedField(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: AppSpacing.sm,
+              spacing: LineTable.gap,
               children: [
-                SizedBox(width: table.position, child: _level(Text('${index + 1}'))),
+                if (number case final own? when table.numberLeads)
+                  own.field(table.lead, null)
+                else
+                  SizedBox(width: table.lead, child: _level(Text('${index + 1}'))),
                 Expanded(child: _description(l)),
                 SizedBox(width: table.quantity, child: _quantity(l)),
                 SizedBox(width: table.unit, child: _unit()),
@@ -196,11 +209,11 @@ class StandaloneLineEditor extends ConsumerWidget {
                 if (rate != null) SizedBox(width: table.rate, child: rate),
                 if (table.dayInRow) SizedBox(width: table.day, child: day),
                 SizedBox(width: table.total, child: _level(Semantics(label: l.quoteTotal, child: _total(context)))),
-                if (table.endInRow) SizedBox(width: table.end, child: Row(mainAxisAlignment: MainAxisAlignment.end, children: end)),
+                if (table.oneRow) SizedBox(width: table.end, child: Row(mainAxisAlignment: MainAxisAlignment.end, children: end)),
               ],
             ),
           ),
-          if (!table.endInRow)
+          if (!table.oneRow)
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.sm),
               child: Row(children: [
@@ -211,7 +224,7 @@ class StandaloneLineEditor extends ConsumerWidget {
             ),
           if (under.isNotEmpty)
             Padding(
-              padding: EdgeInsetsDirectional.only(start: table.position + AppSpacing.sm, top: AppSpacing.sm),
+              padding: EdgeInsetsDirectional.only(start: table.lead + LineTable.gap, top: AppSpacing.sm),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: AppSpacing.sm, children: under),
             ),
         ],
@@ -257,15 +270,21 @@ class StandaloneLineEditor extends ConsumerWidget {
   /// [child], a plain text, on the line of the text in the fields beside it.
   Widget _level(Widget child) => Padding(padding: EdgeInsets.only(top: HeadedField.padding.top), child: child);
 
-  /// The controls of the line: its number with the arrows, what else it has, and its removal.
+  /// The controls of the line: its arrows, with its number before them where that does not lead the row, what else it has,
+  /// and its removal where that has room.
   List<Widget> _end(BuildContext context, AppLocalizations l, LineTable table, {required bool open, bool inCard = false}) {
     final set = _set(context, l);
-    final numbers = number?.call(table.number, onNextLine);
     return [
-      if (numbers != null)
-        Expanded(
-          child: Align(alignment: inCard ? AlignmentDirectional.topStart : AlignmentDirectional.topEnd, child: numbers),
-        ),
+      if (number case final own?)
+        if (table.numberLeads)
+          own.arrows
+        else
+          Expanded(
+            child: Align(
+              alignment: inCard ? AlignmentDirectional.topStart : AlignmentDirectional.topEnd,
+              child: Row(mainAxisSize: MainAxisSize.min, children: [Flexible(child: own.field(table.number, onNextLine)), own.arrows]),
+            ),
+          ),
       IconButton(
         key: ValueKey('standalone-line-$index-more'),
         tooltip: open ? l.lineLess : (set.isEmpty ? l.lineMore : l.lineMoreSet(set.join(', '))),
@@ -276,7 +295,7 @@ class StandaloneLineEditor extends ConsumerWidget {
         ),
         onPressed: () => form.more.value = !open,
       ),
-      if (onRemove != null)
+      if (onRemove != null && table.removeInRow)
         IconButton(
           key: ValueKey('standalone-line-$index-remove'),
           tooltip: l.standaloneInvoiceRemoveLine,
@@ -285,6 +304,17 @@ class StandaloneLineEditor extends ConsumerWidget {
         ),
     ];
   }
+
+  /// The removal of the line, in words, at the end of its opened part.
+  Widget _removeInWords(AppLocalizations l) => Align(
+    alignment: AlignmentDirectional.centerStart,
+    child: TextButton.icon(
+      key: ValueKey('standalone-line-$index-remove'),
+      icon: const Icon(Icons.delete_outline),
+      label: Text(l.standaloneInvoiceRemoveLine),
+      onPressed: enabled ? onRemove : null,
+    ),
+  );
 
   /// What the line comes to as entered; a dash while a part is missing.
   Widget _total(BuildContext context) {

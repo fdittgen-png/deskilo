@@ -233,6 +233,8 @@ String featureDescription(AppLocalizations l10n, WorkspaceFeature feature) => sw
       WorkspaceFeature.memberAbsences => l10n.featureMemberAbsencesDesc,
       WorkspaceFeature.employees => l10n.featureEmployeesDesc,
       WorkspaceFeature.projectSchedule => l10n.featureProjectScheduleDesc,
+      WorkspaceFeature.dataTakeOn => l10n.featureDataTakeOnDesc,
+      WorkspaceFeature.deliveryCharges => l10n.featureDeliveryChargesDesc,
 };
 
 /// #2454 — "Available in the European Union, Norway": the countries a

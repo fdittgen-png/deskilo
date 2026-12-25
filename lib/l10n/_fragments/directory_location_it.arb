@@ -8,5 +8,6 @@
   "directoryPinsLookupFailed": "{count, plural, one{La ricerca di 1 indirizzo non è riuscita.} other{La ricerca di {count} indirizzi non è riuscita.}}",
   "directoryNothingToPin": "Non è stato possibile collocare nessuno di questi luoghi sulla mappa.",
   "directoryTilesFailed": "Non è stato possibile caricare lo sfondo della mappa.",
+  "directoryMapCredits": "Crediti della mappa",
   "directoryMapOpenFailed": "Non è stato possibile aprire la mappa."
 }

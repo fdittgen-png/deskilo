@@ -11,6 +11,7 @@ In this chapter:
 - [Open a document](help:user.money.documents.library) from the library
 - [Submit an expense](help:user.money.expense) and [approve or decline one](help:user.money.expense.approve)
 - [Recurring costs](help:user.money.purchases.recurring): what the business pays its suppliers regularly
+- [Bring data from a file](help:user.money.from-file): customers, suppliers, items and opening stock from another program
 - [How amounts are shown](help:user.money.amounts) and [your finances across spaces](help:user.money.finances)
 - For billing administrators: [Invoicing at a glance](help:user.money.invoicing)
 
@@ -1354,6 +1355,8 @@ Choose **New quote**, pick the customer, set the dates and add the lines. **Save
 
 **The lines are a table.** On a computer or a tablet each line is one row: **Description**, **Quantity**, **Unit**, **Unit price**, **VAT rate** and **Total**; **Wanted by** is a column only while the lines have days of their own. On a phone each line is a card. A line you have not begun offers its item and its service at once. What else a line can have (its item, service and variant, where the goods go, **The price includes tax**, how many units the price is for, where the price comes from) opens under it with the button **More about this line**; a mark on the button says that something is set there, and a line that lacks one of these opens by itself. A unit price that has the VAT in it says **incl. VAT** under it. Tab goes through a row as you read it, and Enter in the unit price of the last line, or in its number, begins the next line. An order and an invoice without a month are written the same way.
 
+<p><img src="images/user-money-quotes.en.jpg" width="560"></p>
+
 **A draft may wait unfinished.** **Save draft** also keeps a quote whose lines still lack a text, an item, a variant, a quantity, a price or a unit. Nothing is filled in for you: a price you leave out stays empty, it is not 0, and an item whose variants have prices of their own has no price until you choose the variant. In place of the total the quote then reads **Total once every line has a price**. The page names the first line with something missing and says what to do there; **Go to the field** takes you to it. **Send** sends nothing while a part is missing, neither in the editor nor on the quote's own page, where **Go to the field** opens the editor at that field.
 
 When the customer wants the goods by a certain day, set **Wanted by**. That day then holds for every line: each line shows it, locked, until you clear it and give the lines days of their own. It cannot be before the quote's date. An order made from the quote takes the day over, unless it is already past.
@@ -1472,6 +1475,51 @@ The quote, the invoice and the payments stay exactly as they are beside it: the 
 An engagement you committed directly is billed from its page. **Invoice it** opens a new invoice with the engagement's customer and line already written: set the price, check it and **Issue the invoice**; the issued line is linked to the engagement, which opens again with the invoice under **Billed on**. If you invoiced it another way, **Link an invoice** lists the lines of the invoices issued to that customer: choose the one that billed it. A line already linked to another engagement, or one of another customer, is refused, and nothing is linked.
 
 If a step is refused because the engagement moved on meanwhile, it is read again and you try once more; if no answer came, the same request is tried again and the server answers it only once.
+
+<!-- anchor: user.money.from-file -->
+### Bring data from a file
+
+**Audience:** Owner · Administrator with the permission
+
+You come from another program and want your customers, suppliers and goods here without typing them one by one.
+
+<p><img src="images/user-money-from-file.en.jpg" width="280"></p>
+
+**Steps**
+
+1. Open **Master data** and tap [Bring data from a file](app:/settings/master-data/files).
+2. On the card of what you bring, tap **Get the template**.
+3. Write one line for each record and save the table as an Excel workbook (.xlsx) or as CSV.
+4. On the same card, tap **Choose a file** and pick your table.
+5. Tap the button that says how many lines were read, for example **Check 8 lines**.
+6. Read the result: what can be added, what is there already and which lines are refused. Nothing has been written yet.
+7. Tap the button that says how many records are added, for example **Add 6 customers** or **Put 5 items in stock**.
+
+<p><img src="images/user-money-from-file-checked.en.jpg" width="280"></p>
+
+<p><img src="images/user-money-from-file-checked--wide.en.jpg" width="560"></p>
+
+**The order.** The page shows four kinds in the order in which you bring them: **Customers**, **Suppliers**, **Items**, **Opening stock**. The items come before the stock, because a line of stock names its item by its number in the old system.
+
+**The template.** Its first row names the columns; leave it as it is. The two rows below it begin with # and are not read: the titles in your language, and an example. Write your own lines below them.
+
+**Refused lines.** Each one says why, for example that a name is missing or that a number is there twice. The other lines can be added without it. **Save the refused lines** gives you a table with only these lines, each with its row in your file and the reason. Correct them there and bring that table like any other.
+
+**Old and new numbers.** When customers, suppliers or items have been added, **Save old and new numbers** gives you a table with the number in the old system beside the number now. For an item it is the barcode.
+
+**Take a file back.** Open the file under **Files brought so far**, then choose **More** → **Take this file back**. The app asks **Take this file back?** and says what happens. Choose **Take back**, or **Leave it as it is**. Customers and suppliers go to the archive, items are switched off, and quantities leave the shelves again by a movement of their own. Nothing is deleted, and the same file can be brought again. While one of the records is in use, for example a customer who has an invoice, the file is not taken back, and the page lists what is in the way.
+
+**Good to know**
+
+- You see the cards of what you may also create by hand: customers with **Manage billing customers**, suppliers with **Capture supplier bills**, items with **Move goods in and out of stock**, the opening stock with this right and **Approve stock adjustments**.
+- Members, bookings, invoices and price lists are not brought by a file, and the columns are those of the template.
+- A file usually has at most 10,000 lines; split a longer one. What the lines say usually stays on the server for 30 days; after that only the number in the old system, the result and the record stay. Whoever holds **Edit workspace settings** changes both in [Workspace](app:/workspace-settings?section=business): **Lines in a file from another system** and **Days the values of such a file are kept**.
+- If the connection drops, nothing is lost: **Go on** continues where it stopped, and nothing is added twice.
+
+> **Tip** In the Demo, **Take an example** on each card brings a table that is already filled in.
+
+**See also:** [Master data](help:user.workspace.settings.master-data) · [Stock](help:user.money.stock)
+
 <!-- anchor: user.money.stock -->
 ### Stock
 
@@ -2073,12 +2121,14 @@ You want to read a figure without second-guessing what it includes.
 
 You belong to several spaces and want all your invoices, payments and reminders in one place.
 
+<p><img src="images/user-money-finances.en.jpg" width="280"></p>
+
 **Steps**
 
 1. Open [My finances](app:/me/data?view=finances) in Me: they stand in **My data**, behind your picture. From a space's own finances, the card **Your finances across spaces** leads there too.
 2. Choose **Outstanding**, **Paid**, **Payments** or **Reminders**.
 3. If you belong to several businesses, tap one on the same line to see only its documents. The period and the kind of document stand above it, at the end of the line.
-4. Tap an invoice to open it in its business. **Pay** pays it online; behind its three dots, **I have paid** says that you paid it another way.
+4. Tap an invoice to open it in its business. **Pay** pays it online; behind its three dots, **I have paid** says that you paid it another way. On a phone, **Pay** stands behind the three dots too.
 
 **Good to know**
 

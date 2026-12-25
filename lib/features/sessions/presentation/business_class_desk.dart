@@ -16,6 +16,7 @@ import 'package:schedule_board/schedule_board.dart' show BoardPeriod, BoardWords
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/l10n/lexicon.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/time/clock.dart';
@@ -23,6 +24,7 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/board/board_preferences.dart';
 import '../../../core/ui/board/board_words.dart';
 import '../../../core/ui/open_modal.dart';
+import '../../money/providers/activity_words_provider.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../application/session_booking_commands.dart';
 import '../application/session_refusal_reads.dart' show courseToBookOf;
@@ -58,6 +60,10 @@ class BusinessClassDesk implements ClassDesk {
   ClassOffers watch(WidgetRef ref) => ref.watch(classOffersProvider(owner));
 
   @override
+  ActivityWords? activityOf(WidgetRef ref, ClassOffer offer) =>
+      ref.watch(serviceActivityWordsProvider(owner.workspaceId)).of(offer.session.serviceId);
+
+  @override
   void readAgain(WidgetRef ref) => readClassOffersAgain(ref, owner);
 
   /// The weeks ahead are read at once.
@@ -76,6 +82,9 @@ class BusinessClassDesk implements ClassDesk {
   /// The page keeps the business's clock.
   @override
   String? otherClockOf(BuildContext context, WidgetRef ref, ClassOffer offer) => null;
+
+  @override
+  String? siteTimeOf(BuildContext context, WidgetRef ref, ClassOffer offer) => null;
 
   @override
   String nothing(BuildContext context, WidgetRef ref) =>

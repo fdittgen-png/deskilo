@@ -116,6 +116,7 @@ void main() {
       'orders': {
         WorkspaceFeature.salesOrders,
         WorkspaceFeature.oneTimeCustomers,
+        WorkspaceFeature.deliveryCharges,
       },
       'projects': {
         WorkspaceFeature.serviceFulfilment,

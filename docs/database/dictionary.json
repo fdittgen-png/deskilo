@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 468,
-            "columns": 7564,
+            "columns": 7569,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1291
+            "foreignKeys": 1293
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "76a5b89384a2662620a6d22f840bdbcd2066c7a4c96ed9c6e415d9d40e8f457d",
+        "checksum": "a5f14591884325301ead4f85eaedfb0c4282c82ddae335a4d781979231fdcf89",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1389,
+        "schemaMarker": 1391,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -40507,6 +40507,42 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 16
+                },
+                {
+                    "name": "lead",
+                    "type": "uuid",
+                    "comment": "The member of the business who leads the project; being the lead gives no right.",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "supply",
+                    "type": "text",
+                    "comment": "The kind of service its invoice lines state: general, or property for work on a building or land. Empty reads as general.",
+                    "notNull": false,
+                    "position": 18
+                },
+                {
+                    "name": "vat_rate_id",
+                    "type": "uuid",
+                    "comment": "The rate its invoice lines ask for; empty means the default rate of the business.",
+                    "notNull": false,
+                    "position": 19
+                },
+                {
+                    "name": "cost_budget",
+                    "type": "numeric(16,4)",
+                    "comment": "What the project may cost before VAT, for whoever manages purchases.",
+                    "notNull": false,
+                    "position": 20
+                },
+                {
+                    "name": "revision",
+                    "type": "integer",
+                    "comment": "Goes up with every save of the project; a save names the one it read.",
+                    "default": "1",
+                    "notNull": true,
+                    "position": 21
                 }
             ],
             "indexes": [
@@ -40591,6 +40627,17 @@
                     "definition": "CHECK ((ends >= starts))"
                 },
                 {
+                    "name": "freelance_projects_cost_budget_check",
+                    "type": "check",
+                    "columns": [
+                        "cost_budget"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((cost_budget > (0)::numeric))"
+                },
+                {
                     "name": "freelance_projects_hours_check",
                     "type": "check",
                     "columns": [
@@ -40613,6 +40660,17 @@
                     "definition": "PRIMARY KEY (id)"
                 },
                 {
+                    "name": "freelance_projects_supply_check",
+                    "type": "check",
+                    "columns": [
+                        "supply"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((supply = ANY (ARRAY['general'::text, 'property'::text])))"
+                },
+                {
                     "name": "freelance_projects_title_check",
                     "type": "check",
                     "columns": [
@@ -40622,6 +40680,29 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((length(TRIM(BOTH FROM title)) >= 1) AND (length(TRIM(BOTH FROM title)) <= 90)))"
+                },
+                {
+                    "name": "freelance_projects_vat_rate_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "vat_rate_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (vat_rate_id) REFERENCES vat_rates(id)",
+                    "references": {
+                        "table": "vat_rates",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "freelance_projects_workspace_id_customer_fkey",
@@ -40682,6 +40763,31 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "UNIQUE (workspace_id, id)"
+                },
+                {
+                    "name": "freelance_projects_workspace_id_lead_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "lead"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, lead) REFERENCES members(workspace_id, id)",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "system_columns_order",

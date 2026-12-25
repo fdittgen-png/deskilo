@@ -2267,7 +2267,7 @@ public,financial_command_receipts,table,14,created_by_user,uuid,false,,,,false,,
 public,financial_command_receipts,table,15,modified_by_user,uuid,false,,,,false,,
 public,financial_command_receipts,table,16,subject_invoice_id,uuid,false,,,,false,,
 public,freelance_projects,table,1,id,uuid,true,,,,true,,
-public,freelance_projects,table,2,workspace_id,uuid,true,,,,false,public.members.workspace_id; public.workspaces.id,
+public,freelance_projects,table,2,workspace_id,uuid,true,,,,false,public.members.workspace_id; public.workspaces.id; public.members.workspace_id,
 public,freelance_projects,table,3,customer,uuid,true,,,,false,public.members.id,
 public,freelance_projects,table,4,title,text,true,,,,false,,
 public,freelance_projects,table,5,category,text,false,,,,false,,
@@ -2282,6 +2282,11 @@ public,freelance_projects,table,13,site_id,uuid,false,,,,false,,
 public,freelance_projects,table,14,created_by_user,uuid,false,,,,false,,
 public,freelance_projects,table,15,modified_by_user,uuid,false,,,,false,,
 public,freelance_projects,table,16,category_id,uuid,false,,,,false,public.service_categories.id,
+public,freelance_projects,table,17,lead,uuid,false,,,,false,public.members.id,The member of the business who leads the project; being the lead gives no right.
+public,freelance_projects,table,18,supply,text,false,,,,false,,"The kind of service its invoice lines state: general, or property for work on a building or land. Empty reads as general."
+public,freelance_projects,table,19,vat_rate_id,uuid,false,,,,false,public.vat_rates.id,The rate its invoice lines ask for; empty means the default rate of the business.
+public,freelance_projects,table,20,cost_budget,"numeric(16,4)",false,,,,false,,"What the project may cost before VAT, for whoever manages purchases."
+public,freelance_projects,table,21,revision,integer,true,1,,,false,,Goes up with every save of the project; a save names the one it read.
 public,goods_deliveries,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,goods_deliveries,table,2,workspace_id,uuid,true,,,,false,public.workspaces.id,
 public,goods_deliveries,table,3,source_kind,text,true,,,,false,,

@@ -83,6 +83,8 @@ begin
   if cardinality(v_chk) > 0 then
     raise exception 'the quote is not complete' using errcode = 'DKQ06', detail = array_to_string(v_chk, ',');
   end if;
+  -- the charges come last: until here every step finds a line by its place in what was sent
+  v_lines := public.document_charges_set(p_workspace_id, p_subject, p_lines, v_lines, v_rev.lines, v_header, v_on, null, null);
   if p_quote_id is null then
     insert into public.customer_quotes (workspace_id, subject_member_id)
     values (p_workspace_id, p_subject) returning * into v_q;

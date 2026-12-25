@@ -186,7 +186,8 @@ class _TaskSessionHostState extends State<TaskSessionHost> {
   /// with what was being popped when the person discards.
   Future<void> _leave(bool didPop, Object? result) async {
     // A screen's own guard refused the pop and asks itself (#4795): the route calls every handler, not only the refusing one.
-    if (didPop || UnsavedChangesGuard.around(context)) return;
+    // Without a change this host refuses nothing: the body did, because it is at work, and there is nothing to discard.
+    if (didPop || !widget.session.changed || UnsavedChangesGuard.around(context)) return;
     final navigator = Navigator.of(context);
     final route = ModalRoute.of(context);
     if (await confirmDiscardChanges(context)) {

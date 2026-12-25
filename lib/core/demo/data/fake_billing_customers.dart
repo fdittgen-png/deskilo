@@ -3,12 +3,11 @@
 // #4164 A2 -- the in-memory billing customers: the Demo's reference
 // organisations and the widget tests read this, with the server's own rules
 // (the revision check, the right, a customer only).
-import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
 import '../../text/collation.dart';
-import 'demo_orders_domain.dart' show DeliveryMode, defaultDeliveryModeOf;
+import 'demo_orders_domain.dart';
 import 'fake_customer_order_seams.dart' show DemoOneTimeCustomers;
 import 'fake_sales_policies.dart';
 

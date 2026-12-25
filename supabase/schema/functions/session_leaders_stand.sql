@@ -13,13 +13,22 @@ declare
   v_count int;
   v_last int;
   v_who uuid;
+  -- whose place in the activity is asked: everybody who teaches when the class is given another service, else the one written
+  v_all boolean := false;
+  v_leader uuid;
 begin
   if tg_table_name = 'sessions' then
     v_id := new.id;
+    v_all := new.service_id is distinct from old.service_id;
   elsif tg_op = 'DELETE' then
     v_id := old.session_id;
   else
     v_id := new.session_id;
+    if tg_op = 'INSERT' then
+      v_leader := new.id;
+    elsif (new.practitioner_id, new.role) is distinct from (old.practitioner_id, old.role) then
+      v_leader := new.id;
+    end if;
   end if;
   select * into v_s from public.sessions s where s.id = v_id;
   if v_s.id is null then
@@ -48,6 +57,17 @@ begin
   if v_who is not null then
     perform public.refuse('DKO01', jsonb_build_object('reason', 'leader_service', 'practitioner_id', v_who),
       'a teacher gives the service');
+  end if;
+  -- a class that stands keeps who teaches it when the activity is narrowed later
+  if v_all or v_leader is not null then
+    select l.practitioner_id into v_who from public.session_leaders l
+     where l.session_id = v_id and l.position > 0 and l.role = 'teacher' and (v_all or l.id = v_leader)
+       and public.session_place_refusal(v_s.workspace_id, v_s.service_id, l.practitioner_id) is not null
+     order by l.position limit 1;
+    if v_who is not null then
+      perform public.refuse('DKO01', jsonb_build_object('reason', 'leader_activity', 'practitioner_id', v_who),
+        'a teacher teaches in the activity of the class');
+    end if;
   end if;
   if public.session_state_occupies(v_s.state) then
     perform public.session_leaders_lock(array(select l.practitioner_id from public.session_leaders l where l.session_id = v_id));

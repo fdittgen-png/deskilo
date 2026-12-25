@@ -10,11 +10,13 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/country_names.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/from_file_page.dart';
 import '../../../../core/parties/customer_capacity.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/empty_state.dart';
+import '../../../../core/ui/from_file_button.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -102,11 +104,14 @@ class BillingCustomersTable extends StatelessWidget {
       ].join(' '),
       onOpen: (p) => onOpen(p.subjectId),
       chips: _groupChips(),
-      empty: EmptyState(
-        key: const ValueKey('billing-customers-empty'),
-        icon: Icons.storefront_outlined,
-        title: canAdd ? l10n.billingCustomersEmpty : l10n.billingCustomersEmptyReader,
-        subtitle: canAdd ? l10n.billingCustomersNoAccount : null,
+      empty: EmptyOrFromFile(
+        FromFile.customers,
+        says: EmptyState(
+          key: const ValueKey('billing-customers-empty'),
+          icon: Icons.storefront_outlined,
+          title: canAdd ? l10n.billingCustomersEmpty : l10n.billingCustomersEmptyReader,
+          subtitle: canAdd ? l10n.billingCustomersNoAccount : null,
+        ),
       ),
       columns: _columns(l10n),
       cardBuilder: (context, p) => _card(l10n, p),

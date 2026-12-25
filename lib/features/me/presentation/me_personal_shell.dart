@@ -25,6 +25,7 @@ import '../../../core/shortcuts/app_shortcuts.dart';
 import '../../../core/shortcuts/bare_keys_switch.dart';
 import '../../../core/shortcuts/shortcut_scope.dart';
 import '../../../core/theme/personal_theme.dart';
+import '../../../core/ui/lies_over.dart';
 import '../../../core/ui/me_kit/me_item_keys.dart';
 import '../../../core/ui/me_kit/me_page.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
@@ -74,6 +75,13 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
           stillOnHome: () =>
               mounted && GoRouter.of(context).state.uri.path == MeTab.home.path));
     }
+  }
+
+  /// Another page is shown below: what lies over the shell belongs to the page before, whoever changed it.
+  @override
+  void didUpdateWidget(MePersonalShell old) {
+    super.didUpdateWidget(old);
+    if (old.path != widget.path) closeOver(Navigator.of(context));
   }
 
   @override

@@ -110,7 +110,8 @@ class FinancesEntries {
           context,
           'finances-outstanding-empty',
           Icons.check_circle_outline,
-          l10n.financesNothingOwed,
+          // what is open as a customer stands below: the sentence is about this list only
+          mine.billed.any((i) => i.toPay && !i.isCreditNote) ? l10n.financesNothingOwedAsMember : l10n.financesNothingOwed,
           partial: partial,
         ),
       for (final (name, documents) in [

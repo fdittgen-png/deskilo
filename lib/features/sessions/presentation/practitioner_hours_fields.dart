@@ -162,11 +162,9 @@ class PractitionerHoursFields extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final titleStyle = Theme.of(context).textTheme.titleSmall;
-    final days = _days(context);
     return ListenableBuilder(
       listenable: draft,
       builder: (context, _) {
-        final weeklyProblems = draft.weeklyProblems;
         final exceptionProblems = draft.exceptionProblems;
         final rows = draft._rows;
         return Column(
@@ -179,54 +177,7 @@ class PractitionerHoursFields extends StatelessWidget {
               anchor: HelpAnchor.sessionPractitionerHours,
             ),
             const FormGap.small(),
-            if (draft.weekly.isEmpty)
-              Text(
-                l10n.sessionHoursNone,
-                key: const ValueKey('practitioner-hours-none'),
-              ),
-            for (final (i, span) in draft.weekly.indexed)
-              _SpanRow(
-                keyPrefix: 'practitioner-hours-$i',
-                lead: AppChoiceChips<int>(
-                  key: ValueKey('practitioner-hours-$i-day'),
-                  choices: [
-                    for (final day in days)
-                      AppChoice(
-                        value: day.weekday,
-                        label: day.name,
-                        key: ValueKey(
-                          'practitioner-hours-$i-day-${day.weekday}',
-                        ),
-                      ),
-                  ],
-                  selected: span.weekday,
-                  onSelected: (d) => draft.setWeekly(i, (
-                    weekday: d,
-                    startMinute: span.startMinute,
-                    endMinute: span.endMinute,
-                  )),
-                ),
-                startMinute: span.startMinute,
-                endMinute: span.endMinute,
-                onTimes: (start, end) => draft.setWeekly(i, (
-                  weekday: span.weekday,
-                  startMinute: start,
-                  endMinute: end,
-                )),
-                onRemove: () => draft.removeWeekly(i),
-                error: weeklyProblems[i] == null
-                    ? null
-                    : _problemText(l10n, weeklyProblems[i]!),
-              ),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                key: const ValueKey('practitioner-hours-add'),
-                onPressed: draft.addWeekly,
-                icon: const Icon(Icons.add),
-                label: Text(l10n.sessionHoursAdd),
-              ),
-            ),
+            WeeklyHoursFields(draft: draft, none: l10n.sessionHoursNone),
             const FormGap(),
             Text(l10n.sessionHoursExceptions, style: titleStyle),
             const FormGap.small(),
@@ -279,6 +230,83 @@ class PractitionerHoursFields extends StatelessWidget {
                 onPressed: draft.addException,
                 icon: const Icon(Icons.add),
                 label: Text(l10n.sessionHoursExceptionAdd),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// The spans of a week, each with its day, its from and to: the practitioner's own, or those of one engagement.
+class WeeklyHoursFields extends StatelessWidget {
+  const WeeklyHoursFields({super.key, required this.draft, required this.none, this.keyPrefix = 'practitioner-hours'});
+
+  final PractitionerHoursDraft draft;
+
+  /// What a week without a span says.
+  final String none;
+
+  /// What the keys of the spans begin with.
+  final String keyPrefix;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return ListenableBuilder(
+      listenable: draft,
+      builder: (context, _) {
+        final problems = draft.weeklyProblems;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (draft.weekly.isEmpty)
+              Text(
+                none,
+                key: ValueKey('$keyPrefix-none'),
+              ),
+            for (final (i, span) in draft.weekly.indexed)
+              _SpanRow(
+                keyPrefix: '$keyPrefix-$i',
+                lead: AppChoiceChips<int>(
+                  key: ValueKey('$keyPrefix-$i-day'),
+                  choices: [
+                    for (final day in _days(context))
+                      AppChoice(
+                        value: day.weekday,
+                        label: day.name,
+                        key: ValueKey(
+                          '$keyPrefix-$i-day-${day.weekday}',
+                        ),
+                      ),
+                  ],
+                  selected: span.weekday,
+                  onSelected: (d) => draft.setWeekly(i, (
+                    weekday: d,
+                    startMinute: span.startMinute,
+                    endMinute: span.endMinute,
+                  )),
+                ),
+                startMinute: span.startMinute,
+                endMinute: span.endMinute,
+                onTimes: (start, end) => draft.setWeekly(i, (
+                  weekday: span.weekday,
+                  startMinute: start,
+                  endMinute: end,
+                )),
+                onRemove: () => draft.removeWeekly(i),
+                error: problems[i] == null
+                    ? null
+                    : _problemText(l10n, problems[i]!),
+              ),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: ValueKey('$keyPrefix-add'),
+                onPressed: draft.addWeekly,
+                icon: const Icon(Icons.add),
+                label: Text(l10n.sessionHoursAdd),
               ),
             ),
           ],

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/from_file_page.dart';
 import '../../../../core/privacy/recording_banner.dart' show refusedWhileRecording;
 import '../../../../core/state/keeps_shown_people.dart';
 import '../../../../core/state/settled_value.dart';
@@ -18,6 +19,7 @@ import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_sheet.dart';
+import '../../../../core/ui/from_file_button.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/business_link.dart' show NewLinkedRecordKind;
 import '../../domain/purchase.dart';
@@ -255,6 +257,8 @@ class SuppliersView extends ConsumerWidget {
         ],
         const SizedBox(height: AppSpacing.lg),
         if (suppliers.isEmpty) Text(l10n.suppliersEmpty),
+        // not in the sheet, which a form opens: the page would lie under it
+        if (embedded && all.isEmpty) const FromFileButton(FromFile.suppliers),
         for (final s in suppliers)
           ListTile(
             key: ValueKey('supplier-${s.id}'),

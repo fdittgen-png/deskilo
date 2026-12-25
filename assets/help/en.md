@@ -204,7 +204,7 @@ You cannot remember your password. You get a one-time code by e-mail and use it 
 
 You want to look around before you commit to anything. The demo is a made-up space, Atelier du Marché: the people, bookings and bills are invented, nothing you do reaches a real space, and no account is needed.
 
-![](assets/help/images/user-start-demo.en.b8fa17aa9.jpg)
+![](assets/help/images/user-start-demo.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -214,7 +214,7 @@ You want to look around before you commit to anything. The demo is a made-up spa
 4. Tap **Reset the demo** and confirm to put everything back as it started: what you did there is lost.
 5. Tap **Leave the demo** when you are done.
 
-![](assets/help/images/user-start-demo--bar.en.b8fa17aa9.jpg)
+![](assets/help/images/user-start-demo--bar.en.bee5c9eb1.jpg)
 
 **Good to know**
 
@@ -329,7 +329,7 @@ Read the name, the place, the kind, your answer about VAT, the plan, and what **
 
 You do not have a code but you would like to find a place near you. Businesses that publish a page appear in a public directory.
 
-![](assets/help/images/user-start-find.en.b13625c10.jpg)
+![](assets/help/images/user-start-find.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -356,7 +356,7 @@ A place shows its picture, its location and its kind of business. Its page group
 
 You want one place that shows what comes next, what waits for you and what you owe, across every business you belong to. **Me** is yours alone. It never takes the look of a business; each business keeps one colour on all its pages.
 
-![](assets/help/images/user-me-home.en.b8fa17aa9.jpg)
+![](assets/help/images/user-me-home.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -365,7 +365,7 @@ You want one place that shows what comes next, what waits for you and what you o
 3. Open [My places](app:/me/spaces) to go into a business. Tap **Open**, or **Open test business** for its practice side. The screen fills with the business's colour, pattern and logo, then the business opens.
 4. To add a place, choose **Join with a code** at the top, or **Create a business** behind the three dots.
 
-![](assets/help/images/user-me-home--card.en.b8fa17aa9.jpg)
+![](assets/help/images/user-me-home--card.en.bee5c9eb1.jpg)
 
 Me has five pages: **Today**, **Calendar**, **My places**, **Messages** and **Discover**. What concerns you as a person stands behind your picture, under **Your account**: **My data**, **Privacy and account**, and **Help and assistant**. Every page is built the same way: its name and its buttons at the top, below them one or two lines that narrow what you see, then the entries. Tap an entry to read it. On a wide screen it opens beside the page, on a phone over it.
 
@@ -384,17 +384,17 @@ Me has five pages: **Today**, **Calendar**, **My places**, **Messages** and **Di
 
 You belong to several businesses and want your own order. Hearts, groups, stars and the order are yours alone: no business sees them.
 
-![](assets/help/images/user-me-organise.en.b8fa17aa9.jpg)
+![](assets/help/images/user-me-organise.en.bee5c9eb1.jpg)
 
 **Steps**
 
 1. Open [My places](app:/me/spaces) and tap the three dots at a place.
-2. Choose **Add to favorites**: the place moves to **Favorites**, at the top of the list.
+2. Choose **Add to favorites**: the place moves to **Favorites**.
 3. Choose **Move to group…** to file it in another group. **New group** is there too, and behind the three dots at the top of the page.
 4. Choose **My review** and give one to five stars, or **No rating** to clear them.
 5. Type in **Search my places** to find one. The sort button offers **My order**, **Recently used**, **Best rated** and **A–Z**; **All**, **Active**, **Requests and visits** and **Past** show only some of them.
 
-![](assets/help/images/user-me-organise--favourite.en.b8fa17aa9.jpg)
+![](assets/help/images/user-me-organise--favourite.en.bee5c9eb1.jpg)
 
 **Good to know**
 
@@ -412,6 +412,8 @@ You belong to several businesses and want your own order. Hearts, groups, stars 
 One calendar holds the dates of every business you are connected to: your bookings and the classes you attend or teach, the requests you are waiting on and the decisions taken on them, and the invoices and reminders a business sent you even where you are not a member. It is always there. If you do not use it, hide it for yourself in [Privacy and account](app:/me/account), under **What Me shows**: the same place hides **Shared meetings**, **Calendar export and subscription**, **Discover** and **Messages**. A hidden function leaves your menu and pages on every device, and comes back as it was when you show it again. **Today**, **My places** and **My data**, where the invoices you received are, always stay.
 
 [Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-calendar) · Sam books a desk at 09:00 and teaches yoga at 18:00. Compare Sam’s calendar with the reservation North Desk sees.
+
+![](assets/help/images/user-me-calendar.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -432,6 +434,8 @@ A class you lead shows once, as **Class you teach** or **Class you organise**. I
 **Classes.** In Me › **Discover**, **Classes** shows the classes you may book, one week at a time, as a **List** or as a **Calendar**. **Filters** narrows them to a class, a practitioner or a level, when there is a choice. **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to my calendar** saves the class as a calendar file. Tap a class to read everything about it and to save it again. **Cancel booking** first says which class, in which business and when.
 
 **Your classes in your list.** In [My data](app:/me/data?view=reservations) › **Reservations**, your classes stand under your place bookings, in **Classes**. **Upcoming**, **Past** and **Cancelled**, the period and the business narrow both. Each class shows its day and hours in its business's time zone, who gives it, where, and where you stand: booked (with until when cancelling is free), your number on the waiting list, a place held for you until a time, **Attended** or **Missed**. Tap a class to read it and to use **Cancel booking** or **Give up**; **Take the place** stands at the class itself. Each acts in the business the class was read from, after saying which class, in which business and when; **Keep my place** changes nothing. If the business refuses, the class says why with **Try again**; if the answer did not arrive, **Send again** sends the same request, never a second booking. A business whose classes could not be read says so with **Try again**. With a screen reader, each button names its class, day, time and business.
+
+![](assets/help/images/user-me-reservations.en.bee5c9eb1.jpg)
 
 **Good to know**
 
@@ -1609,7 +1613,7 @@ You want administrators to delete their own bookings without waiting.
 
 You want all your conversations in one list, whichever business or server they belong to.
 
-![](assets/help/images/user-collaborate-messages.en.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-messages.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -1635,7 +1639,7 @@ You want all your conversations in one list, whichever business or server they b
 
 You want to write to someone new, or to several people at once.
 
-![](assets/help/images/user-collaborate-messages-new.en.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-messages-new.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -1644,11 +1648,11 @@ You want to write to someone new, or to several people at once.
 3. Tap the person; the conversation opens.
 4. For a group, choose **New group** behind the three dots at the top, give it a **Group name**, **Add people** and tap **Create group**.
 
-![](assets/help/images/user-collaborate-messages-group.en.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-messages-group.en.bee5c9eb1.jpg)
 
 **Good to know**
 
-- You find people who chose to be reachable: each person decides under **Who can start a conversation with me**.
+- You find people who chose to be reachable: each person decides under **Who can write to me?**.
 - In a group, tap its name to see the members; an administrator can add or remove people, rename it or allow only administrators to post (**Only admins can post**). Anyone can **Leave group**.
 - A long message is limited to 4000 characters.
 - A space is listed once. When you share only its test side, its name carries the mark **DEV**, and so does every conversation inside it.
@@ -1671,7 +1675,7 @@ Someone you did not choose to hear from wrote to you, and you decide what happen
 **Good to know**
 
 - The page says it plainly: these people are outside the ones you chose to be reachable by, and they are not told what you decide.
-- Who may write to you first is set in [Privacy and account](app:/me/account), at **Who can start a conversation with me**.
+- Who may write to you first is set in [Privacy and account](app:/me/account), at **Who can write to me?**.
 
 **See also:** [Block someone](help:user.collaborate.block) · [Who can see my data](help:user.privacy.visibility)
 
@@ -1681,7 +1685,7 @@ Someone you did not choose to hear from wrote to you, and you decide what happen
 
 You want a person to stop seeing you and writing to you.
 
-![](assets/help/images/user-collaborate-me-privacy--blocked.en.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-me-privacy--blocked.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -1725,7 +1729,7 @@ You want to know what alerts you, and to switch alerts off on this device if you
 
 You want to find businesses that publish themselves, and write to their hosts.
 
-![](assets/help/images/user-collaborate-discover.en.b52c27427.jpg)
+![](assets/help/images/user-collaborate-discover.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -1771,7 +1775,7 @@ You want to know which of the businesses Discover lists has a desk, a meeting ro
 
 You want people outside your spaces to be able to read a few words about you.
 
-![](assets/help/images/user-collaborate-me-privacy--public-profile.en.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-me-privacy--public-profile.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -1782,7 +1786,7 @@ You want people outside your spaces to be able to read a few words about you.
 
 **Good to know**
 
-- Anyone with the link, signed in or not, reads your name. Your profession and bio appear too only while **About me** is shown to **Anyone signed in**. Contact details, presence and spaces stay private.
+- Anyone with the link, signed in or not, reads your name. Your profession and bio appear too only while **Profession and bio** is shown to **Anyone signed in**. Contact details, presence and spaces stay private.
 - A link to a profile that is withdrawn or unknown says **This profile is not public.**
 - **How others see me** previews what each audience sees.
 
@@ -1872,9 +1876,9 @@ You want English in one workspace and French in the others, or a dark theme in j
 
 You want people to recognise you in the directory, on the plan and in messages.
 
-![](assets/help/images/user-profile-settings-photo.en.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-photo.en.bee5c9eb1.jpg)
 
-![](assets/help/images/user-profile-settings-photo-sheet.en.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-photo-sheet.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -1982,7 +1986,7 @@ You want to know on what terms you are invoiced.
 
 You want colleagues to reach you on WhatsApp, or to stop sharing the number.
 
-![](assets/help/images/user-profile-settings-whatsapp.en.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-whatsapp.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -1993,7 +1997,7 @@ You want colleagues to reach you on WhatsApp, or to stop sharing the number.
 **Good to know**
 
 - It reads **Not shared** until you set it.
-- Who sees the number is under **WhatsApp and e-mail** in [Who sees me](help:user.privacy.audiences).
+- Who sees the number is under **Who can see my contact details?** in [Who sees me](help:user.privacy.audiences).
 - The row only appears when your workspace uses WhatsApp.
 
 **See also:** [Who sees me](help:user.privacy.audiences)
@@ -2090,7 +2094,7 @@ You want to sign in by scanning your badge instead of typing your e-mail.
 
 You want the app in your own language.
 
-![](assets/help/images/user-profile-settings-language.en.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-language.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -2110,7 +2114,7 @@ You want the app in your own language.
 
 You want the app lighter or darker.
 
-![](assets/help/images/user-profile-settings-theme.en.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-theme.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -2148,7 +2152,7 @@ You prefer the bottom bar, or the menu you know from the web.
 
 You want amounts and dates written the way you read them, whatever the app language.
 
-![](assets/help/images/user-profile-settings-regional-formats.en.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-regional-formats.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -2170,7 +2174,7 @@ You want amounts and dates written the way you read them, whatever the app langu
 
 You prefer 24-hour or 12-hour times.
 
-![](assets/help/images/user-profile-settings-clock.en.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-clock.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -2191,7 +2195,7 @@ You prefer 24-hour or 12-hour times.
 
 You are travelling and want times as your own clock shows them.
 
-![](assets/help/images/user-profile-settings-device-zone.en.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-device-zone.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -2212,7 +2216,7 @@ You are travelling and want times as your own clock shows them.
 
 You dismissed the help hints and now want them back.
 
-![](assets/help/images/user-profile-settings-restore-hints.en.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-restore-hints.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -2252,7 +2256,7 @@ You scan badges with a wall-mounted tablet whose back camera faces the wall.
 
 You want to sign in with another identity, such as a Google account, as well as your e-mail.
 
-![](assets/help/images/user-profile-settings-linked-accounts.en.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-linked-accounts.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -2272,9 +2276,9 @@ You want to sign in with another identity, such as a Google account, as well as 
 
 You want to know who can read what about you, and who actually looked.
 
-![](assets/help/images/user-privacy-overview.en.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-overview.en.bee5c9eb1.jpg)
 
-![](assets/help/images/user-privacy-visibility.en.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-visibility.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -2295,13 +2299,13 @@ You want to know who can read what about you, and who actually looked.
 
 You want to decide, one item at a time, who sees your name, bio, contact details and presence.
 
-![](assets/help/images/user-privacy-audiences--card.en.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-audiences--card.en.bee5c9eb1.jpg)
 
 **Steps**
 
 1. Open [Privacy and account](app:/me/account) and go to **Who sees me**.
-2. Tap an item: **About me**, **Name and photo**, **Profession and bio**, **WhatsApp and e-mail**, **At the place today** or **Who can start a conversation with me**.
-3. Choose an audience, for example **Nobody**, **Members of my places** or **Members of chosen places**, tick places if you chose some, and tap **Save**.
+2. Every item stands with its audiences under it: **Name and photo**, **Profession and bio**, **Who can see my contact details?**, **At the place today**, **Who can write to me?** and **My busy times**.
+3. Tap an audience, for example **Nobody** or **Members of my places**: it holds at once. **Members of chosen places** opens the list of your places; tick some and tap **Save**.
 4. Check **How others see me**: it shows your profile as each of them reads it.
 
 **Good to know**
@@ -2309,7 +2313,7 @@ You want to decide, one item at a time, who sees your name, bio, contact details
 - Nothing is public unless you choose it.
 - Widening an audience asks you to confirm first.
 - **Blocked people** below them lists whoever you blocked; they cannot see or reach you and you cannot reach them. Tap **Unblock** to undo it.
-- **Anyone signed in** is offered only for some items, such as **Name and photo** and **Profession and bio**. **WhatsApp and e-mail** and **At the place today** never go wider than your own places.
+- **Anyone signed in** is offered only for some items, such as **Name and photo** and **Profession and bio**. **Who can see my contact details?** and **At the place today** never go wider than your own places.
 
 **See also:** [Public profile](help:user.privacy.public-profile) · [Who can see my data](help:user.privacy.visibility)
 
@@ -2348,7 +2352,7 @@ You want to know which businesses know you, in what capacity and since when, and
 
 You want a page with your name and a few words that people can read without an account.
 
-![](assets/help/images/user-privacy-public-profile.en.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-public-profile.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -2369,7 +2373,7 @@ You want a page with your name and a few words that people can read without an a
 
 You want a copy of everything DesKilo holds about you.
 
-![](assets/help/images/user-privacy-export.en.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-export.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -2390,7 +2394,7 @@ You want a copy of everything DesKilo holds about you.
 
 You want to leave a workspace and have your data erased.
 
-![](assets/help/images/user-privacy-erase.en.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-erase.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -2412,7 +2416,7 @@ You want to leave a workspace and have your data erased.
 
 You want to ask the workspace for a copy, a correction, a restriction or erasure, and keep a record.
 
-![](assets/help/images/user-privacy-requests.en.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-requests.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -2433,7 +2437,7 @@ You want to ask the workspace for a copy, a correction, a restriction or erasure
 
 You want to stop notifications from being sent to this device, or turn them back on.
 
-![](assets/help/images/user-privacy-push.en.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-push.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -2476,7 +2480,7 @@ You want to know what the app sends when something goes wrong, or to stop it.
 
 You want to reread what you accepted about your data.
 
-![](assets/help/images/user-privacy-consent.en.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-consent.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -2548,6 +2552,7 @@ In this chapter:
 - [Open a document](help:user.money.documents.library) from the library
 - [Submit an expense](help:user.money.expense) and [approve or decline one](help:user.money.expense.approve)
 - [Recurring costs](help:user.money.purchases.recurring): what the business pays its suppliers regularly
+- [Bring data from a file](help:user.money.from-file): customers, suppliers, items and opening stock from another program
 - [How amounts are shown](help:user.money.amounts) and [your finances across spaces](help:user.money.finances)
 - For billing administrators: [Invoicing at a glance](help:user.money.invoicing)
 
@@ -3832,6 +3837,8 @@ Choose **New quote**, pick the customer, set the dates and add the lines. **Save
 
 **The lines are a table.** On a computer or a tablet each line is one row: **Description**, **Quantity**, **Unit**, **Unit price**, **VAT rate** and **Total**; **Wanted by** is a column only while the lines have days of their own. On a phone each line is a card. A line you have not begun offers its item and its service at once. What else a line can have (its item, service and variant, where the goods go, **The price includes tax**, how many units the price is for, where the price comes from) opens under it with the button **More about this line**; a mark on the button says that something is set there, and a line that lacks one of these opens by itself. A unit price that has the VAT in it says **incl. VAT** under it. Tab goes through a row as you read it, and Enter in the unit price of the last line, or in its number, begins the next line. An order and an invoice without a month are written the same way.
 
+![](assets/help/images/user-money-quotes.en.bee5c9eb1.jpg)
+
 **A draft may wait unfinished.** **Save draft** also keeps a quote whose lines still lack a text, an item, a variant, a quantity, a price or a unit. Nothing is filled in for you: a price you leave out stays empty, it is not 0, and an item whose variants have prices of their own has no price until you choose the variant. In place of the total the quote then reads **Total once every line has a price**. The page names the first line with something missing and says what to do there; **Go to the field** takes you to it. **Send** sends nothing while a part is missing, neither in the editor nor on the quote's own page, where **Go to the field** opens the editor at that field.
 
 When the customer wants the goods by a certain day, set **Wanted by**. That day then holds for every line: each line shows it, locked, until you clear it and give the lines days of their own. It cannot be before the quote's date. An order made from the quote takes the day over, unless it is already past.
@@ -3946,6 +3953,49 @@ The quote, the invoice and the payments stay exactly as they are beside it: the 
 An engagement you committed directly is billed from its page. **Invoice it** opens a new invoice with the engagement's customer and line already written: set the price, check it and **Issue the invoice**; the issued line is linked to the engagement, which opens again with the invoice under **Billed on**. If you invoiced it another way, **Link an invoice** lists the lines of the invoices issued to that customer: choose the one that billed it. A line already linked to another engagement, or one of another customer, is refused, and nothing is linked.
 
 If a step is refused because the engagement moved on meanwhile, it is read again and you try once more; if no answer came, the same request is tried again and the server answers it only once.
+
+### Bring data from a file
+
+**Audience:** Owner · Administrator with the permission
+
+You come from another program and want your customers, suppliers and goods here without typing them one by one.
+
+![](assets/help/images/user-money-from-file.en.b4b5360e5.jpg)
+
+**Steps**
+
+1. Open **Master data** and tap [Bring data from a file](app:/settings/master-data/files).
+2. On the card of what you bring, tap **Get the template**.
+3. Write one line for each record and save the table as an Excel workbook (.xlsx) or as CSV.
+4. On the same card, tap **Choose a file** and pick your table.
+5. Tap the button that says how many lines were read, for example **Check 8 lines**.
+6. Read the result: what can be added, what is there already and which lines are refused. Nothing has been written yet.
+7. Tap the button that says how many records are added, for example **Add 6 customers** or **Put 5 items in stock**.
+
+![](assets/help/images/user-money-from-file-checked.en.b4b5360e5.jpg)
+
+![](assets/help/images/user-money-from-file-checked--wide.en.b4b5360e5.jpg)
+
+**The order.** The page shows four kinds in the order in which you bring them: **Customers**, **Suppliers**, **Items**, **Opening stock**. The items come before the stock, because a line of stock names its item by its number in the old system.
+
+**The template.** Its first row names the columns; leave it as it is. The two rows below it begin with # and are not read: the titles in your language, and an example. Write your own lines below them.
+
+**Refused lines.** Each one says why, for example that a name is missing or that a number is there twice. The other lines can be added without it. **Save the refused lines** gives you a table with only these lines, each with its row in your file and the reason. Correct them there and bring that table like any other.
+
+**Old and new numbers.** When customers, suppliers or items have been added, **Save old and new numbers** gives you a table with the number in the old system beside the number now. For an item it is the barcode.
+
+**Take a file back.** Open the file under **Files brought so far**, then choose **More** → **Take this file back**. The app asks **Take this file back?** and says what happens. Choose **Take back**, or **Leave it as it is**. Customers and suppliers go to the archive, items are switched off, and quantities leave the shelves again by a movement of their own. Nothing is deleted, and the same file can be brought again. While one of the records is in use, for example a customer who has an invoice, the file is not taken back, and the page lists what is in the way.
+
+**Good to know**
+
+- You see the cards of what you may also create by hand: customers with **Manage billing customers**, suppliers with **Capture supplier bills**, items with **Move goods in and out of stock**, the opening stock with this right and **Approve stock adjustments**.
+- Members, bookings, invoices and price lists are not brought by a file, and the columns are those of the template.
+- A file usually has at most 10,000 lines; split a longer one. What the lines say usually stays on the server for 30 days; after that only the number in the old system, the result and the record stay. Whoever holds **Edit workspace settings** changes both in [Workspace](app:/workspace-settings?section=business): **Lines in a file from another system** and **Days the values of such a file are kept**.
+- If the connection drops, nothing is lost: **Go on** continues where it stopped, and nothing is added twice.
+
+> **Tip** In the Demo, **Take an example** on each card brings a table that is already filled in.
+
+**See also:** [Master data](help:user.workspace.settings.master-data) · [Stock](help:user.money.stock)
 
 ### Stock
 
@@ -4508,12 +4558,14 @@ You want to read a figure without second-guessing what it includes.
 
 You belong to several spaces and want all your invoices, payments and reminders in one place.
 
+![](assets/help/images/user-money-finances.en.bee5c9eb1.jpg)
+
 **Steps**
 
 1. Open [My finances](app:/me/data?view=finances) in Me: they stand in **My data**, behind your picture. From a space's own finances, the card **Your finances across spaces** leads there too.
 2. Choose **Outstanding**, **Paid**, **Payments** or **Reminders**.
 3. If you belong to several businesses, tap one on the same line to see only its documents. The period and the kind of document stand above it, at the end of the line.
-4. Tap an invoice to open it in its business. **Pay** pays it online; behind its three dots, **I have paid** says that you paid it another way.
+4. Tap an invoice to open it in its business. **Pay** pays it online; behind its three dots, **I have paid** says that you paid it another way. On a phone, **Pay** stands behind the three dots too.
 
 **Good to know**
 
@@ -5241,6 +5293,8 @@ Master data is the lists your business is set up with and that its pickers read:
 
 - You see a card only when you may open its screen: its feature is on and you hold its permission.
 - A count that cannot be read says so, with **Try again**; it is never shown as 0.
+
+**See also:** [Bring data from a file](help:user.money.from-file)
 
 #### Measures and taxes
 
@@ -8994,7 +9048,7 @@ In this chapter:
 
 You want a place to try things out without touching the real bookings and invoices. A space can come as a pair: a test side and a real side, with the same name.
 
-![](assets/help/images/user-advanced-environments.en.b8fa17aa9.jpg)
+![](assets/help/images/user-advanced-environments.en.bee5c9eb1.jpg)
 
 **Steps**
 
@@ -9794,6 +9848,8 @@ You want the app to match your business before you set anything up. The app asks
 1. Open [Workspace](app:/workspace-settings?section=business), or the step **Name, country and time zone** of the setup guide.
 2. Tap **What kind of business is it?** and choose a kind. If the business is several things, tick further kinds under **It is also… (optional)**.
 3. Read the two lists, **Comes on** and **Goes off**. Every line is ticked: untick what you do not want. What a line needs, or what falls with it, is named under it. A **Shop** also chooses its type here. Then tap **Use this**.
+
+**Lists from another program?** The setup guide asks this at its foot when you may bring something. It leads to [Bring data from a file](app:/settings/master-data/files): your customers, suppliers and goods come from tables, and every line is checked before anything is written ([how it works](help:user.money.from-file)). Invoices your customers have not paid yet are not brought. Collect them in the old system until they are paid; in DesKilo you start with an empty list of invoices.
 
 **Good to know**
 

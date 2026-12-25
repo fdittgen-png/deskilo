@@ -1,0 +1,18 @@
+{
+  "takeOnLinesAddable": "Se pueden importar",
+  "takeOnLinesAdded": "Importadas",
+  "takeOnLinesKnown": "Ya existentes",
+  "takeOnLinesRemarked": "Con una nota",
+  "takeOnLineRow": "Fila {row}",
+  "takeOnLineAddable": "Se puede importar",
+  "takeOnLineAdded": "Importada",
+  "takeOnLineKnown": "Ya existente",
+  "takeOnLineUnchecked": "Aún sin comprobar",
+  "takeOnAlike": "{alike, select, name{Mismo nombre que {who}} email{Mismo correo electrónico que {who}} other{Se parece a {who}}}",
+  "takeOnAlikeUnnamed": "{alike, select, name{Mismo nombre que un registro ya existente} email{Mismo correo electrónico que un registro ya existente} other{Se parece a un registro ya existente}}",
+  "takeOnSaveRefused": "Guardar las líneas rechazadas",
+  "takeOnSaveNumbers": "Guardar los números antiguos y nuevos",
+  "takeOnRefusedFileName": "Líneas rechazadas {file}",
+  "takeOnNumbersFileName": "Números antiguos y nuevos {file}",
+  "takeOnKeepFailed": "No se pudo crear el archivo. Inténtelo de nuevo."
+}

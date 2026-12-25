@@ -30,6 +30,7 @@ import '../../../core/trace/refusal_action.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/me_kit/me_columns.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
 import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_peek.dart';
@@ -44,10 +45,13 @@ import '../domain/space_pairs.dart';
 import '../providers/me_providers.dart';
 
 class LinkedSpacesSection extends ConsumerWidget {
-  const LinkedSpacesSection({super.key, this.servers});
+  const LinkedSpacesSection({super.key, this.servers, this.beside = false});
 
   /// The servers with what is shown of each; all of them, with all they hold, where none is given.
   final List<LinkedServerSpaces>? servers;
+
+  /// Whether the places of a server stand in columns where there is room for two, as the person's own do.
+  final bool beside;
 
   Future<void> _open(
     BuildContext context,
@@ -155,6 +159,14 @@ class LinkedSpacesSection extends ConsumerWidget {
     final l10n = context.l10n;
     final host = serverHost(server.source);
     final label = serverLabel(l10n, server.source);
+    final places = [
+      for (final sides in pairSides(server.spaces))
+        _LinkedPlace(
+          host: host,
+          sides: sides,
+          onOpen: (side) => unawaited(_open(context, ref, server, side)),
+        ),
+    ];
     return [
       MeHeading(label),
       if (server.unavailable)
@@ -164,12 +176,7 @@ class LinkedSpacesSection extends ConsumerWidget {
           action: l10n.commonRetry,
           onAction: () => ref.invalidate(linkedServerSpacesProvider),
         ),
-      for (final sides in pairSides(server.spaces))
-        _LinkedPlace(
-          host: host,
-          sides: sides,
-          onOpen: (side) => unawaited(_open(context, ref, server, side)),
-        ),
+      if (beside) MeColumns(least: MeColumns.wide, children: places) else ...places,
     ];
   }
 }

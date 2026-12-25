@@ -64,6 +64,12 @@ abstract final class PostalGeography {
   static String? nameOf(String code, String language) =>
       countryOf(code)?.nameIn(language);
 
+  /// The name in [language] of every country an address may name, by code: what a file writes a country as, and what it is
+  /// read back by. A person chooses a country in the shared field, never from this map.
+  static Map<String, String> namesIn(String language) => {
+    for (final country in countries) country.code: country.nameIn(language),
+  };
+
   /// The subdivisions of [country]'s addresses, by code (after the country) with the name its post prints; empty
   /// when the country has no list.
   static Map<String, String> regionsOf(String country) =>

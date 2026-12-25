@@ -9,6 +9,7 @@
 // thousands with spaces, apostrophes or the other separator. Pure Dart.
 import 'package:meta/meta.dart';
 
+import '../../../../core/text/csv.dart';
 import 'bank_statement.dart';
 import 'bank_values.dart';
 import 'structured_reference.dart';
@@ -211,77 +212,10 @@ DateTime _date(String text, BankCsvDatePattern pattern, int line) {
 }
 
 /// The rows of [text] with the 1-based line each starts on.
-List<(int, List<String>)> _rowsOf(String text, String delimiter) =>
-    (_CsvReader(text, delimiter)..read()).rows;
-
-class _CsvReader {
-  _CsvReader(this.text, this.delimiter);
-
-  final String text;
-  final String delimiter;
-  final rows = <(int, List<String>)>[];
-  var _cells = <String>[];
-  final _cell = StringBuffer();
-  var _line = 1;
-  var _rowStart = 1;
-
-  void read() {
-    var quoted = false;
-    for (var i = 0; i < text.length; i++) {
-      final ch = text[i];
-      if (quoted) {
-        (i, quoted) = _inQuotes(i, ch);
-      } else if (ch == '"') {
-        quoted = true;
-      } else if (ch == delimiter) {
-        _endCell();
-      } else if (ch == '\n' || ch == '\r') {
-        if (ch == '\r' && _next(i) == '\n') i++;
-        _endRow();
-      } else {
-        _cell.write(ch);
-      }
-    }
-    if (quoted) {
-      throw BankFileException(
-        BankFileProblem.malformed,
-        line: _rowStart,
-        detail: 'an unclosed quote',
-      );
-    }
-    if (_cell.isNotEmpty || _cells.isNotEmpty) {
-      _endCell();
-      rows.add((_rowStart, _cells));
-    }
-  }
-
-  String? _next(int i) => i + 1 < text.length ? text[i + 1] : null;
-
-  /// One character inside quotes: a doubled quote is a quote, a single one
-  /// closes them. Returns where the scan resumes and whether still quoted.
-  (int, bool) _inQuotes(int i, String ch) {
-    if (ch != '"') {
-      if (ch == '\n') _line++;
-      _cell.write(ch);
-      return (i, true);
-    }
-    if (_next(i) == '"') {
-      _cell.write('"');
-      return (i + 1, true);
-    }
-    return (i, false);
-  }
-
-  void _endCell() {
-    _cells.add(_cell.toString());
-    _cell.clear();
-  }
-
-  void _endRow() {
-    _endCell();
-    rows.add((_rowStart, _cells));
-    _cells = <String>[];
-    _line++;
-    _rowStart = _line;
+List<(int, List<String>)> _rowsOf(String text, String delimiter) {
+  try {
+    return [for (final record in csvRecords(text, delimiter, quotesAnywhere: true)) (record.line, record.cells)];
+  } on CsvOpenQuote catch (e, st) {
+    Error.throwWithStackTrace(BankFileException(BankFileProblem.malformed, line: e.line, detail: 'an unclosed quote'), st);
   }
 }

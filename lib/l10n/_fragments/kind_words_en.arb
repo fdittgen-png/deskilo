@@ -163,5 +163,85 @@
   "wordingKindDefaultLabel": "Word of your kind of business",
   "@wordingKindDefaultLabel": {
     "description": "#3641 the wording editor: the word the business kind gives a term, shown under it in place of the product's"
+  },
+  "sessionVariantNameLanguages": "Language school",
+  "@sessionVariantNameLanguages": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameTutoring": "Tutoring",
+  "@sessionVariantNameTutoring": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameMusic": "Music school",
+  "@sessionVariantNameMusic": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameDance": "Dance school",
+  "@sessionVariantNameDance": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameFitness": "Fitness and personal training",
+  "@sessionVariantNameFitness": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameMartialArts": "Martial arts school",
+  "@sessionVariantNameMartialArts": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameArtCraft": "Art and craft workshop",
+  "@sessionVariantNameArtCraft": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameCooking": "Cooking school",
+  "@sessionVariantNameCooking": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameDrivingTheory": "Driving theory lessons",
+  "@sessionVariantNameDrivingTheory": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameTherapy": "Therapy practice",
+  "@sessionVariantNameTherapy": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNamePhysiotherapy": "Physiotherapy practice",
+  "@sessionVariantNamePhysiotherapy": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameOsteopathy": "Osteopathy practice",
+  "@sessionVariantNameOsteopathy": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameCoaching": "Coaching",
+  "@sessionVariantNameCoaching": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameNutrition": "Nutrition advice",
+  "@sessionVariantNameNutrition": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameSpeechTherapy": "Speech therapy practice",
+  "@sessionVariantNameSpeechTherapy": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameHair": "Hair salon",
+  "@sessionVariantNameHair": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameBeauty": "Beauty salon",
+  "@sessionVariantNameBeauty": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameNails": "Nail studio",
+  "@sessionVariantNameNails": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameBarber": "Barber shop",
+  "@sessionVariantNameBarber": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameMassage": "Massage studio",
+  "@sessionVariantNameMassage": {
+    "description": "the name of a kind of activity, as a business says it of itself"
   }
 }

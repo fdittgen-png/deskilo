@@ -1,0 +1,9 @@
+{
+  "@@locale": "fr",
+  "sessionLeaderSaid": "{role} : {names}",
+  "sessionLeaderNotNamed": "{role} : nom non communiqué",
+  "sessionSubstituteLeadActivity": "Les personnes qui planifient les séances reçoivent votre demande pour {service} le {when} et en décident. Tant que le planning ne change pas, la séance reste la vôtre.",
+  "sessionSubstituteSentActivity": "Votre demande de remplacement a été envoyée. La séance reste la vôtre tant que le planning ne change pas.",
+  "appointmentReassignNoteActivity": "{service} le {day} à {time} passe à quelqu’un d’autre, à la même heure. La réservation est conservée.",
+  "appointmentReassignMissingActivity": "Choisissez qui s’en charge."
+}

@@ -321,6 +321,131 @@
    ]
   },
   {
+   "id": "user-money-quotes",
+   "persona": "owner",
+   "fresh": true,
+   "view": "desktop",
+   "shows": "the quote editor on a laptop: four lines, each on one row",
+   "full": false,
+   "steps": [
+    {
+     "hash": "#/money/quotes",
+     "wait": 5000
+    },
+    {
+     "click": "QUO-2026-0002"
+    },
+    {
+     "click": "@quoteEditDraft",
+     "wait": 3500
+    },
+    {
+     "viewport": [
+      1280,
+      1000
+     ]
+    },
+    {
+     "show": "@standaloneInvoiceAddLine"
+    },
+    {
+     "click": "@standaloneInvoiceAddLine"
+    },
+    {
+     "fill": [
+      "@standaloneInvoiceLineDescription",
+      "@reserveMeetingRoom"
+     ],
+     "nth": 1
+    },
+    {
+     "fill": [
+      "@standaloneInvoiceLineQuantity",
+      "1"
+     ],
+     "nth": 1
+    },
+    {
+     "fill": [
+      "@standaloneInvoiceLinePrice",
+      "120"
+     ],
+     "nth": 1
+    },
+    {
+     "show": "@standaloneInvoiceAddLine"
+    },
+    {
+     "click": "@standaloneInvoiceAddLine"
+    },
+    {
+     "fill": [
+      "@standaloneInvoiceLineDescription",
+      "@exportColumnNameChair"
+     ],
+     "nth": 2
+    },
+    {
+     "fill": [
+      "@standaloneInvoiceLineQuantity",
+      "12"
+     ],
+     "nth": 2
+    },
+    {
+     "fill": [
+      "@standaloneInvoiceLinePrice",
+      "4"
+     ],
+     "nth": 2
+    },
+    {
+     "show": "@standaloneInvoiceAddLine"
+    },
+    {
+     "click": "@standaloneInvoiceAddLine"
+    },
+    {
+     "fill": [
+      "@standaloneInvoiceLineDescription",
+      "@discoveryFacetAmenityPrinter"
+     ],
+     "nth": 3
+    },
+    {
+     "fill": [
+      "@standaloneInvoiceLineQuantity",
+      "1"
+     ],
+     "nth": 3
+    },
+    {
+     "fill": [
+      "@standaloneInvoiceLinePrice",
+      "30"
+     ],
+     "nth": 3
+    },
+    {
+     "scroll": -3000
+    }
+   ]
+  },
+  {
+   "id": "user-money-finances",
+   "persona": "owner",
+   "fresh": true,
+   "view": "phone",
+   "shows": "My finances: what is outstanding in every business, what is overdue first",
+   "full": false,
+   "steps": [
+    {
+     "hash": "#/me/data?view=finances",
+     "wait": 5000
+    }
+   ]
+  },
+  {
    "id": "user-money-invoicing",
    "persona": "owner",
    "view": "phone",
@@ -626,6 +751,70 @@
     }
    ],
    "clip": false
+  },
+  {
+   "id": "user-money-from-file",
+   "persona": "owner",
+   "view": "phone",
+   "fresh": true,
+   "shows": "the page with its four cards: customers, suppliers, items and opening stock, each with its template and an example",
+   "steps": [
+    {
+     "hash": "#/settings/master-data/files"
+    }
+   ]
+  },
+  {
+   "id": "user-money-from-file-checked",
+   "persona": "owner",
+   "view": "phone",
+   "fresh": true,
+   "shows": "the checked example of customers: what can be added, and the refused lines with their reasons",
+   "steps": [
+    {
+     "hash": "#/settings/master-data/files"
+    },
+    {
+     "click": "@takeOnExampleTake",
+     "wait": 2500
+    },
+    {
+     "click": [
+      "Check 8 lines",
+      "8 Zeilen prüfen",
+      "Vérifier 8 lignes",
+      "Comprobar 8 líneas",
+      "Controlla 8 righe"
+     ],
+     "wait": 5000
+    }
+   ]
+  },
+  {
+   "id": "user-money-from-file-checked--wide",
+   "persona": "owner",
+   "view": "desktop",
+   "fresh": true,
+   "shows": "the same checked example in a wide window: the lines as a table with the refused ones",
+   "steps": [
+    {
+     "hash": "#/settings/master-data/files"
+    },
+    {
+     "click": "@takeOnExampleTake",
+     "wait": 2500
+    },
+    {
+     "click": [
+      "Check 8 lines",
+      "8 Zeilen prüfen",
+      "Vérifier 8 lignes",
+      "Comprobar 8 líneas",
+      "Controlla 8 righe"
+     ],
+     "wait": 5000
+    }
+   ]
   }
  ]
 }

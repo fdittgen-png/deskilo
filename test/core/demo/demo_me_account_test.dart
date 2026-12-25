@@ -7,8 +7,11 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart' show demoFirstSpaceId, demoSecondSpaceId;
 import 'package:deskilo/core/demo/demo_space_routing.dart' show kDemoInstallationId;
+import 'package:deskilo/features/auth/providers/auth_providers.dart' show authRepositoryProvider;
 import 'package:deskilo/features/me/domain/personal_workspace_refs.dart';
 import 'package:deskilo/features/me/domain/visibility.dart' show PreviewAudience;
+import 'package:deskilo/features/me/providers/me_providers.dart' show meRepositoryProvider;
+import 'package:deskilo/features/me/providers/public_profile_providers.dart' show publicPersonProvider;
 import 'package:deskilo/features/reservations/domain/my_reservations.dart';
 import 'package:deskilo/features/sessions/providers/my_sessions_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart' show sessionBookingPortProvider;
@@ -27,6 +30,17 @@ void main() {
     expect(before[demoSecondSpaceId], RefStatus.active);
     await me.leaveSpace(demoSecondSpaceId);
     expect(await places(), {...before, demoSecondSpaceId: RefStatus.exited});
+  });
+
+  test('a public profile stays public once its owner has signed out and no page of Me is open', () async {
+    final fixture = DemoFixture.build(), owner = fixture.profiles.myUserId;
+    final container = ProviderContainer(overrides: demoOverrides(fixture));
+    addTearDown(container.dispose);
+    await container.read(meRepositoryProvider).setPublicProfile(publish: true);
+    await container.pump();
+    await container.read(authRepositoryProvider).signOut();
+    expect((await container.read(publicPersonProvider(owner).future))?.name, isNotEmpty);
+    expect(await container.read(publicPersonProvider('user-2').future), isNull, reason: 'only who published');
   });
 
   test('how others see me says the name of my profile', () async {

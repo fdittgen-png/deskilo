@@ -172,4 +172,36 @@ void main() {
     expect(chosen.left, greaterThanOrEqualTo(0));
     expect(chosen.right, lessThanOrEqualTo(390));
   });
+
+  testWidgets('bringing the chosen chip into sight moves its own line and never the page', (tester) async {
+    final names = {for (var i = 10; i < 30; i++) 'w$i': 'Business $i'}, page = ScrollController();
+    addTearDown(page.dispose);
+    var chosen = 'w10';
+    late StateSetter choose;
+    await pumpInMe(
+      tester,
+      Scaffold(
+        body: SingleChildScrollView(
+          controller: page,
+          child: Column(
+            children: [
+              const SizedBox(height: 600),
+              StatefulBuilder(
+                builder: (context, setState) {
+                  choose = setState;
+                  return MeBusinessLine(keys: 'biz', businesses: names, chosen: chosen, onChosen: (_) {});
+                },
+              ),
+              const SizedBox(height: 2000),
+            ],
+          ),
+        ),
+      ),
+    );
+    expect(page.offset, 0);
+    choose(() => chosen = 'w28');
+    await tester.pumpAndSettle();
+    expect(page.offset, 0);
+    expect(tester.getRect(find.byKey(const ValueKey('biz-w28'))).right, lessThanOrEqualTo(390));
+  });
 }

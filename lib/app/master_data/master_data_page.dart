@@ -22,9 +22,11 @@ import '../../core/ui/form_kit.dart';
 import '../../core/ui/kit/kit_card.dart';
 import '../../core/ui/kit/kit_metrics.dart';
 import '../../core/ui/kit/page_bar.dart';
+import '../../features/take_on/providers/take_on_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import 'master_data_counts.dart';
 import 'master_data_kinds.dart';
+import 'master_data_take_on_row.dart';
 
 class MasterDataPage extends ConsumerStatefulWidget {
   const MasterDataPage({super.key});
@@ -54,6 +56,9 @@ class _MasterDataPageState extends ConsumerState<MasterDataPage> {
       for (final k in masterDataKindsFor(features.contains, held))
         if (query.isEmpty || foldForSearch(k.title(l10n)).contains(query)) k,
     ];
+    final bringsFiles =
+        ref.watch(takeOnKindsProvider).isNotEmpty &&
+        (query.isEmpty || foldForSearch(l10n.featureDataTakeOnTitle).contains(query));
     return Scaffold(
       appBar: pageBar(
         context,
@@ -76,7 +81,8 @@ class _MasterDataPageState extends ConsumerState<MasterDataPage> {
             textInputAction: TextInputAction.search,
             onChanged: (value) => setState(() => _query = value.trim()),
           ),
-          if (kinds.isEmpty)
+          if (bringsFiles) ...[const SizedBox(height: AppSpacing.md), const MasterDataTakeOnRow()],
+          if (kinds.isEmpty && !bringsFiles)
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.xl),
               child: Text(

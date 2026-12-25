@@ -22,5 +22,17 @@
   "searchWordsSettingTakeOnKeepDays": "import, csv, move, migration, old data, delete, privacy, retention",
   "@searchWordsSettingTakeOnKeepDays": {
     "description": "other words the setting for the days the values are kept is found by, comma separated"
+  },
+  "settingLabelTakeOnMaxBytes": "Size of a file from another system",
+  "@settingLabelTakeOnMaxBytes": {
+    "description": "The name of the setting that bounds the size of a file from another system"
+  },
+  "settingHintTakeOnMaxBytes": "How large a file with customers, suppliers, items or opening stock from another system may be. A larger file is not opened; split it before you bring it.",
+  "@settingHintTakeOnMaxBytes": {
+    "description": "What the setting of the size of a file from another system does"
+  },
+  "searchWordsSettingTakeOnMaxBytes": "import, csv, excel, spreadsheet, file size, too large, move, migration, switch software",
+  "@searchWordsSettingTakeOnMaxBytes": {
+    "description": "The words somebody may search for to find the setting of the size of a file from another system"
   }
 }

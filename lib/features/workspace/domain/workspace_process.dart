@@ -275,6 +275,7 @@ const workspaceProcesses = <WorkspaceProcess>[
             // #4178 — after the offer and the invoice: the work that is delivered.
             WorkspaceFeature.serviceFulfilment,
       WorkspaceFeature.projectSchedule,
+      WorkspaceFeature.deliveryCharges,
     ]),
     WorkspaceSubprocess('collection', [
       WorkspaceFeature.onlinePayments,
@@ -347,6 +348,7 @@ const workspaceProcesses = <WorkspaceProcess>[
       // not with the look-and-feel switches: what it decides is whether
       // a picture of this space may carry a member's personal data.
       WorkspaceFeature.recordingPrivacy,
+      WorkspaceFeature.dataTakeOn,
     ]),
   ]),
   WorkspaceProcess('operations', [

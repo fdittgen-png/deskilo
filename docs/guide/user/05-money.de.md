@@ -11,6 +11,7 @@ In diesem Kapitel:
 - [Ein Dokument öffnen](help:user.money.documents.library) aus der Bibliothek
 - [Eine Ausgabe einreichen](help:user.money.expense) und [eine Ausgabe genehmigen oder ablehnen](help:user.money.expense.approve)
 - [Wiederkehrende Kosten](help:user.money.purchases.recurring): was das Unternehmen seinen Lieferanten regelmäßig zahlt
+- [Daten aus einer Datei übernehmen](help:user.money.from-file): Kunden, Lieferanten, Artikel und Anfangsbestand aus einem anderen Programm
 - [Wie Beträge angezeigt werden](help:user.money.amounts) und [Ihre Finanzen in allen Workspaces](help:user.money.finances)
 - Für Abrechnungsadministrator:innen: [Rechnungsstellung im Überblick](help:user.money.invoicing)
 
@@ -1354,6 +1355,8 @@ Wählen Sie **Neues Angebot**, den Kunden, die Daten und fügen Sie die Position
 
 **Die Positionen sind eine Tabelle.** Am Computer oder Tablet ist jede Position eine Zeile: **Beschreibung**, **Menge**, **Einheit**, **Einzelpreis**, **Steuersatz** und **Gesamt**; **Gewünscht bis** ist nur dann eine Spalte, wenn die Positionen eigene Tage haben. Auf dem Telefon ist jede Position eine Karte. Eine Position, die Sie noch nicht begonnen haben, bietet Artikel und Leistung sofort an. Was eine Position sonst haben kann (Artikel, Leistung und Variante, wohin die Ware geht, **Der Preis enthält die Steuer**, für wie viele Einheiten der Preis gilt, woher der Preis kommt), öffnet die Schaltfläche **Mehr zu dieser Position** darunter; eine Markierung an der Schaltfläche zeigt, dass dort etwas angegeben ist, und eine Position, der davon etwas fehlt, öffnet sich von selbst. Unter einem Einzelpreis, der die Steuer enthält, steht **inkl. MwSt.** Die Tabulatortaste geht in Leserichtung durch die Zeile, und die Eingabetaste im Einzelpreis der letzten Position oder in ihrer Nummer beginnt die nächste. Ein Auftrag und eine Rechnung ohne Monat werden genauso geschrieben.
 
+<p><img src="images/user-money-quotes.de.jpg" width="560"></p>
+
 **Ein Entwurf darf unfertig warten.** **Entwurf speichern** behält auch ein Angebot, in dessen Positionen noch ein Text, ein Artikel, eine Variante, eine Menge, ein Preis oder eine Einheit fehlt. Nichts wird für Sie eingesetzt: Ein Preis, den Sie weglassen, bleibt leer, er ist nicht 0, und ein Artikel, dessen Varianten eigene Preise haben, hat keinen Preis, bis Sie die Variante wählen. Anstelle der Summe steht dann **Summe, sobald jede Position einen Preis hat**. Die Seite nennt die erste Position, in der etwas fehlt, und sagt, was dort zu tun ist; **Zum Feld** führt Sie hin. **Senden** sendet nichts, solange etwas fehlt, weder im Editor noch auf der eigenen Seite des Angebots; dort öffnet **Zum Feld** den Editor an diesem Feld.
 
 Möchte der Kunde die Ware bis zu einem bestimmten Tag, setzen Sie **Gewünscht bis**. Dieser Tag gilt dann für jede Position: Jede zeigt ihn gesperrt an, bis Sie ihn leeren und den Positionen eigene Tage geben. Er darf nicht vor dem Datum des Angebots liegen. Ein Auftrag aus dem Angebot übernimmt den Tag, sofern er nicht schon vorbei ist.
@@ -1472,6 +1475,51 @@ Angebot, Rechnung und Zahlungen bleiben daneben genau wie sie sind: Der Auftrag 
 Ein direkt erfasster Auftrag wird von seiner Seite aus abgerechnet. **Abrechnen** öffnet eine neue Rechnung, in der Kunde und Position des Auftrags schon stehen: Geben Sie den Preis ein, prüfen Sie sie und wählen Sie **Rechnung ausstellen**; die ausgestellte Position wird mit dem Auftrag verknüpft, der sich mit der Rechnung unter **Abgerechnet auf** wieder öffnet. Haben Sie ihn anders abgerechnet, listet **Rechnung verknüpfen** die Positionen der an diesen Kunden ausgestellten Rechnungen: Wählen Sie die, die ihn abgerechnet hat. Eine Position, die schon mit einem anderen Auftrag verknüpft ist, oder die eines anderen Kunden wird abgelehnt, und nichts wird verknüpft.
 
 Wird ein Schritt abgelehnt, weil sich der Auftrag inzwischen geändert hat, wird er neu gelesen und Sie versuchen es noch einmal; kam keine Antwort, wird dieselbe Anfrage erneut gesendet und der Server beantwortet sie nur einmal.
+
+<!-- anchor: user.money.from-file -->
+### Daten aus einer Datei übernehmen
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Sie kommen von einem anderen Programm und möchten Kunden, Lieferanten und Waren hier haben, ohne sie einzeln einzutippen.
+
+<p><img src="images/user-money-from-file.de.jpg" width="280"></p>
+
+**Schritte**
+
+1. Öffnen Sie **Stammdaten** und tippen Sie auf [Daten aus einer Datei übernehmen](app:/settings/master-data/files).
+2. Tippen Sie auf der Karte dessen, was Sie übernehmen, auf **Vorlage holen**.
+3. Schreiben Sie eine Zeile je Eintrag und speichern Sie die Tabelle als Excel-Datei (.xlsx) oder als CSV.
+4. Tippen Sie auf derselben Karte auf **Datei wählen** und wählen Sie Ihre Tabelle.
+5. Tippen Sie auf die Schaltfläche, die sagt, wie viele Zeilen gelesen wurden, zum Beispiel **8 Zeilen prüfen**.
+6. Lesen Sie das Ergebnis: was übernommen werden kann, was schon da ist und welche Zeilen abgelehnt sind. Geschrieben ist noch nichts.
+7. Tippen Sie auf die Schaltfläche, die sagt, wie viele Einträge übernommen werden, zum Beispiel **6 Kunden übernehmen** oder **5 Artikel in den Bestand übernehmen**.
+
+<p><img src="images/user-money-from-file-checked.de.jpg" width="280"></p>
+
+<p><img src="images/user-money-from-file-checked--wide.de.jpg" width="560"></p>
+
+**Die Reihenfolge.** Die Seite zeigt vier Arten in der Reihenfolge, in der Sie sie übernehmen: **Kunden**, **Lieferanten**, **Artikel**, **Anfangsbestand**. Die Artikel kommen vor dem Bestand, weil eine Bestandszeile ihren Artikel mit seiner Nummer im alten System nennt.
+
+**Die Vorlage.** Ihre erste Zeile benennt die Spalten; lassen Sie sie, wie sie ist. Die zwei Zeilen darunter beginnen mit # und werden nicht gelesen: die Titel in Ihrer Sprache und ein Beispiel. Schreiben Sie Ihre eigenen Zeilen darunter.
+
+**Abgelehnte Zeilen.** Jede sagt, warum, zum Beispiel weil ein Name fehlt oder eine Nummer zweimal vorkommt. Die anderen Zeilen lassen sich ohne sie übernehmen. **Abgelehnte Zeilen speichern** gibt Ihnen eine Tabelle nur mit diesen Zeilen, jede mit ihrer Zeile in Ihrer Datei und dem Grund. Korrigieren Sie sie dort und übernehmen Sie diese Tabelle wie jede andere.
+
+**Alte und neue Nummern.** Sind Kunden, Lieferanten oder Artikel übernommen, gibt Ihnen **Alte und neue Nummern speichern** eine Tabelle mit der Nummer im alten System neben der Nummer von jetzt. Bei einem Artikel ist das der Barcode.
+
+**Eine Datei zurücknehmen.** Öffnen Sie die Datei unter **Bisherige Dateien** und wählen Sie **Mehr** → **Diese Datei zurücknehmen**. Die App fragt **Diese Datei zurücknehmen?** und sagt, was geschieht. Wählen Sie **Zurücknehmen** oder **So lassen**. Kunden und Lieferanten kommen ins Archiv, Artikel werden ausgeschaltet, und Mengen verlassen das Lager wieder mit einer eigenen Bewegung. Es wird nichts gelöscht, und dieselbe Datei kann wieder übernommen werden. Solange einer der Einträge verwendet wird, zum Beispiel ein Kunde mit einer Rechnung, wird die Datei nicht zurückgenommen, und die Seite listet auf, was im Weg steht.
+
+**Gut zu wissen**
+
+- Sie sehen die Karten dessen, was Sie auch von Hand anlegen dürfen: Kunden mit **Rechnungskunden verwalten**, Lieferanten mit **Lieferantenrechnungen erfassen**, Artikel mit **Waren ein- und auslagern**, den Anfangsbestand mit diesem Recht und **Bestandskorrekturen genehmigen**.
+- Mitglieder, Buchungen, Rechnungen und Preislisten werden nicht aus einer Datei übernommen, und die Spalten sind die der Vorlage.
+- Eine Datei hat üblicherweise höchstens 10.000 Zeilen; teilen Sie eine längere auf. Was in den Zeilen steht, bleibt üblicherweise 30 Tage auf dem Server; danach bleiben nur die Nummer im alten System, das Ergebnis und der Eintrag. Wer **Workspace-Einstellungen bearbeiten** hat, ändert beides unter [Workspace](app:/workspace-settings?section=business): **Zeilen einer Datei aus einem anderen System** und **Tage, die die Werte einer solchen Datei bleiben**.
+- Bricht die Verbindung ab, geht nichts verloren: **Fortfahren** macht dort weiter, wo es aufgehört hat, und nichts wird doppelt übernommen.
+
+> **Tipp** In der Demo bringt **Beispiel nehmen** auf jeder Karte eine Tabelle, die schon ausgefüllt ist.
+
+**Siehe auch:** [Stammdaten](help:user.workspace.settings.master-data) · [Lager](help:user.money.stock)
+
 <!-- anchor: user.money.stock -->
 ### Lager
 
@@ -2073,12 +2121,14 @@ Sie möchten eine Zahl lesen, ohne sich zu fragen, was sie enthält.
 
 Sie gehören mehreren Spaces an und möchten alle Ihre Rechnungen, Zahlungen und Erinnerungen an einem Ort sehen.
 
+<p><img src="images/user-money-finances.de.jpg" width="280"></p>
+
 **Schritte**
 
 1. Öffnen Sie in Ich [Meine Finanzen](app:/me/data?view=finances); sie stehen in **Meine Daten**, hinter Ihrem Bild. Aus den Finanzen eines Spaces führt auch die Karte **Ihre Finanzen in allen Workspaces** dorthin.
 2. Wählen Sie **Ausstehend**, **Bezahlt**, **Zahlungen** oder **Erinnerungen**.
 3. Wenn Sie mehreren Betrieben angehören, tippen Sie in derselben Zeile auf einen, um nur seine Dokumente zu sehen. Der Zeitraum und die Art des Dokuments stehen darüber, am Ende der Zeile.
-4. Tippen Sie auf eine Rechnung, um sie in ihrem Betrieb zu öffnen. **Bezahlen** bezahlt sie online; mit **Ich habe bezahlt**, hinter ihren drei Punkten, sagen Sie, dass Sie sie anders bezahlt haben.
+4. Tippen Sie auf eine Rechnung, um sie in ihrem Betrieb zu öffnen. **Bezahlen** bezahlt sie online; mit **Ich habe bezahlt**, hinter ihren drei Punkten, sagen Sie, dass Sie sie anders bezahlt haben. Am Telefon steht auch **Bezahlen** hinter den drei Punkten.
 
 **Gut zu wissen**
 

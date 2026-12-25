@@ -5,7 +5,9 @@
 // every essential the existing invoice refusals already name. #4418: the keys
 // are decoded once in the domain; this switches on the names.
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/sales_policy.dart';
 import '../../domain/standalone_missing.dart';
+import '../orders/partial_delivery_field.dart';
 import '../widgets/invoice_missing_sales_tax.dart';
 
 String _text(AppLocalizations l, String key) {
@@ -85,6 +87,17 @@ String standaloneMissingList(AppLocalizations l, List<String> keys) => [for (fin
 String standaloneMissingSentence(AppLocalizations l, List<String> keys) =>
     l.standaloneInvoiceMissing(standaloneMissingList(l, keys));
 
+/// Why the delivery charge [charge] names may not stand: the feature is off, or the level that stops the charges.
+String _chargeText(AppLocalizations l, StoppedCharge charge) => charge.source == stoppedChargeFeature
+    ? l.documentChargesOff(charge.position)
+    : l.documentChargeStopped(
+        charge.position,
+        partialDeliverySourceText(
+          l,
+          PartialDelivery(allowed: false, source: SalesPolicySource.of(charge.source), sourceWord: charge.source),
+        ),
+      );
+
 /// #5002 -- what a quote or an order lacks, worded: a whole line, the document's own dates, and every fact an invoice
 /// draft names the same way. Never an identifier.
 String salesDocumentMissingList(AppLocalizations l, List<String> keys) => [
@@ -97,6 +110,9 @@ String salesDocumentMissingList(AppLocalizations l, List<String> keys) => [
       (SalesDocumentFact.deliveryMode, _) => l.handoverField,
       (SalesDocumentFact.addresses || SalesDocumentFact.deliveryAddress, _) => l.handoverAddressField,
       (_, final line?) => l.documentLineIncomplete(line),
-      _ => _text(l, k),
+      _ => switch (stoppedCharge(k)) {
+        final charge? => _chargeText(l, charge),
+        null => _text(l, k),
+      },
     },
 ].join('; ');

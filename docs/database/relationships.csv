@@ -389,8 +389,10 @@ defined,public.fee_bands,workspace_id,public.workspaces,id,fee_bands_workspace_i
 defined,public.financial_command_receipts,actor_member_id,public.members,id,financial_command_receipts_actor_member_id_fkey,CASCADE,NO ACTION,true
 defined,public.financial_command_receipts,workspace_id,public.workspaces,id,financial_command_receipts_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.freelance_projects,category_id,public.service_categories,id,freelance_projects_category_id_fkey,NO ACTION,NO ACTION,true
+defined,public.freelance_projects,vat_rate_id,public.vat_rates,id,freelance_projects_vat_rate_id_fkey,NO ACTION,NO ACTION,true
 defined,public.freelance_projects,workspace_id,public.workspaces,id,freelance_projects_workspace_id_fkey,NO ACTION,NO ACTION,true
 defined,public.freelance_projects,workspace_id customer,public.members,workspace_id id,freelance_projects_workspace_id_customer_fkey,NO ACTION,NO ACTION,true
+defined,public.freelance_projects,workspace_id lead,public.members,workspace_id id,freelance_projects_workspace_id_lead_fkey,NO ACTION,NO ACTION,true
 defined,public.goods_deliveries,workspace_id,public.workspaces,id,goods_deliveries_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.goods_delivery_lines,workspace_id delivery_id,public.goods_deliveries,workspace_id id,goods_delivery_lines_workspace_id_delivery_id_fkey,RESTRICT,NO ACTION,true
 defined,public.goods_delivery_movements,movement_id,public.stock_movements,id,goods_delivery_movements_movement_id_fkey,RESTRICT,NO ACTION,true

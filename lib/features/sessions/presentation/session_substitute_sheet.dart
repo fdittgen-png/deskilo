@@ -16,6 +16,7 @@ import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../money/providers/activity_words_provider.dart';
 import '../domain/session_roster.dart';
 import '../domain/session_substitute.dart';
 import '../providers/session_roster_providers.dart';
@@ -55,11 +56,23 @@ Future<bool> showSubstituteSheet(
           TraceLogger.instance.warn('sessions', 'the substitute request was refused', error: e, stackTrace: st);
           return knownRefusalText(l10n, e) ?? sessionNotDoneText(l10n, e);
         }
-        if (ref.context.mounted) AppSnack.success(ref.context, l10n.sessionSubstituteSent);
+        if (ref.context.mounted) {
+          final activity = ref.read(serviceActivityWordsProvider(workspaceId)).named(session.service);
+          AppSnack.success(
+            ref.context,
+            activity == null ? l10n.sessionSubstituteSent : l10n.sessionSubstituteSentActivity,
+          );
+        }
         return null;
       },
       builder: (context, refresh) => [
-        Text(l10n.sessionSubstituteLead(session.service, when), key: const ValueKey('substitute-lead')),
+        Text(
+          // a sentence cannot take the activity's own word, so it names nobody
+          ref.watch(serviceActivityWordsProvider(workspaceId)).named(session.service) == null
+              ? l10n.sessionSubstituteLead(session.service, when)
+              : l10n.sessionSubstituteLeadActivity(session.service, when),
+          key: const ValueKey('substitute-lead'),
+        ),
         const FormGap(),
         AppTextField(
           controller: note,

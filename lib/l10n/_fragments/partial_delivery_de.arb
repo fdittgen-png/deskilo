@@ -90,5 +90,7 @@
   "settingLabelSalesPartialDelivery": "Aufträge in Teilen liefern",
   "settingHintSalesPartialDelivery": "Aus: Ein Auftrag wird in einer Lieferung mit allem, was offen ist, geliefert, sofern Kundengruppe, Kunde, Auftrag oder Zeile nichts anderes sagen.",
   "settingLabelSalesDeliveryCharges": "Lieferung berechnen",
-  "settingHintSalesDeliveryCharges": "Es wird dadurch noch nichts berechnet."
+  "settingHintSalesDeliveryCharges": "Aus: Es kommt kein Lieferzuschlag hinzu, sofern Kundengruppe, Kunde oder Auftrag nichts anderes sagen.",
+  "documentChargeStopped": "Zeile {number}: Lieferzuschläge sind gesperrt ({source})",
+  "documentChargesOff": "Zeile {number}: Lieferzuschläge sind ausgeschaltet"
 }

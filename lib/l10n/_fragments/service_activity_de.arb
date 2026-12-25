@@ -1,0 +1,20 @@
+{
+  "@@locale": "de",
+  "serviceActivityKind": "Art der Aktivität",
+  "serviceActivityKindNone": "Keine: eine Kategorie wie jede andere",
+  "serviceActivityKindUnknown": "Eine Art, die diese Version nicht kennt",
+  "serviceActivityWords": "Eigene Wörter",
+  "serviceActivityWordsHint": "Wie diese Aktivität ihre Kurse nennt, wer sie gibt und wer kommt. Ein leeres Feld behält das Wort, das darin steht.",
+  "serviceActivityPlaces": "Räume und Lehrkräfte",
+  "serviceActivityAllRooms": "Alle Räume",
+  "serviceActivityEverybody": "Alle, die ihre Leistungen geben",
+  "serviceActivityNotRead": "Die Räume und Lehrkräfte dieser Kategorie konnten nicht gelesen werden. Sie bleiben, wie sie sind.",
+  "serviceActivityRulesHint": "Nur ausfüllen, was hier anders ist. Eine leere Regel ist die Regel des Unternehmens.",
+  "serviceActivityRuleBusiness": "Wie das Unternehmen: {value}",
+  "serviceActivityVariantRefused": "Diese Art der Aktivität wird nicht mehr angeboten. Wählen Sie eine andere.",
+  "serviceActivityWordsRefused": "Eines dieser Wörter wurde nicht angenommen. Schreiben Sie ein kurzes Wort ohne geschweifte Klammern.",
+  "serviceActivityRulesRefused": "Eine dieser Regeln wurde nicht angenommen. Prüfen Sie die Zahlen.",
+  "serviceActivityRoomRefused": "Einer dieser Räume wird nicht mehr genutzt. Wählen Sie die Räume neu.",
+  "serviceActivityPersonRefused": "Eine dieser Personen gibt hier keine Termine mehr. Wählen Sie sie neu.",
+  "serviceActivitySessionsOff": "Das Unternehmen gibt derzeit keine Kurse oder Termine, daher wurde die Kategorie nicht als Aktivität gespeichert."
+}

@@ -7,8 +7,10 @@
 // kept from before has one engagement "not stated" (1184), and one without any reads the same. The server keeps them and
 // decides every rule (1184); these are the rules a sheet checks before it asks.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart'
-    show JsonReader, isoDay;
+    show JsonReader, clockFromMinutes, isoDay;
 import 'package:meta/meta.dart';
+
+import 'session_resources.dart' show PractitionerHours, WeeklyHours;
 
 /// The kind of an engagement, as the server names it ([wire]). [unknown] is a kind this app does not know: shown as not
 /// stated, never acted on.
@@ -61,6 +63,8 @@ class PractitionerEngagement {
     this.supplierId,
     this.supplierName,
     this.serviceIds = const {},
+    this.roomIds = const {},
+    this.hours = const [],
   });
 
   factory PractitionerEngagement.fromJson(Object? raw) {
@@ -77,6 +81,15 @@ class PractitionerEngagement {
       supplierId: r.stringOrNull('supplier_id'),
       supplierName: r.stringOrNull('supplier_name'),
       serviceIds: {...r.strings('service_ids')},
+      roomIds: {...r.strings('room_ids')},
+      hours: [
+        for (final h in r.list('hours').map(JsonReader.of))
+          (
+            weekday: h.integer('weekday'),
+            startMinute: _minute(h.string('starts')),
+            endMinute: _minute(h.string('ends')),
+          ),
+      ],
     );
   }
 
@@ -98,6 +111,15 @@ class PractitionerEngagement {
 
   /// The services the person gives under this engagement; none named: every service they give.
   final Set<String> serviceIds;
+
+  /// The rooms it is for; none: every room.
+  final Set<String> roomIds;
+
+  /// The week it has of its own; none: the practitioner's.
+  final List<WeeklyHours> hours;
+
+  /// Whether a session in [roomId] may be given under it.
+  bool takesRoom(String roomId) => roomIds.isEmpty || roomIds.contains(roomId);
 
   /// Whether a session of [serviceId] may be given under it.
   bool covers(String serviceId) => serviceIds.isEmpty || serviceIds.contains(serviceId);
@@ -121,6 +143,48 @@ DateTime? _day(String? iso) {
   return DateTime(d.year, d.month, d.day);
 }
 
+/// The minute of the day a wall time of the server names (09:30:00); its 24:00:00 is the end of the day.
+int _minute(String clock) {
+  final parts = clock.split(':');
+  return int.parse(parts[0]) * Duration.minutesPerHour + int.parse(parts[1]);
+}
+
+/// Where and when an engagement is for: its rooms and its week, each empty where it has none of its own.
+typedef EngagementPlace = ({Set<String> roomIds, List<WeeklyHours> hours});
+
+/// What a sheet changes of the rooms and the hours of an engagement that is there; null leaves what it has.
+@immutable
+class EngagementPlaceChange {
+  const EngagementPlaceChange({this.roomIds, this.hours});
+
+  /// What makes [held] an engagement for [next]: only what differs.
+  factory EngagementPlaceChange.between(PractitionerEngagement held, EngagementPlace next) {
+    final before = PractitionerHours.sortedWeekly(held.hours), after = PractitionerHours.sortedWeekly(next.hours);
+    final sameRooms = held.roomIds.length == next.roomIds.length && held.roomIds.containsAll(next.roomIds);
+    final sameHours = before.length == after.length && before.indexed.every((h) => h.$2 == after[h.$1]);
+    return EngagementPlaceChange(roomIds: sameRooms ? null : next.roomIds, hours: sameHours ? null : after);
+  }
+
+  /// Its rooms from now on; empty for every room.
+  final Set<String>? roomIds;
+
+  /// Its week from now on; empty for the practitioner's.
+  final List<WeeklyHours>? hours;
+
+  /// Whether it leaves the engagement as it is.
+  bool get isEmpty => roomIds == null && hours == null;
+
+  /// The fields of the engagement as the save sends them; a list is sent whole.
+  Map<String, Object?> toJson() => {
+    if (roomIds case final ids?) 'room_ids': [...ids]..sort(),
+    if (hours case final week?)
+      'hours': [
+        for (final h in week)
+          {'weekday': h.weekday, 'starts': clockFromMinutes(h.startMinute), 'ends': clockFromMinutes(h.endMinute)},
+      ],
+  };
+}
+
 /// An engagement a sheet adds: its kind, its first day, its end if known, and the member or supplier it names.
 @immutable
 class EngagementDraft {
@@ -131,6 +195,7 @@ class EngagementDraft {
     this.memberId,
     this.supplierId,
     this.serviceIds = const {},
+    this.place = (roomIds: const {}, hours: const []),
   });
 
   final EngagementKind kind;
@@ -142,6 +207,20 @@ class EngagementDraft {
   /// The services it covers, among those the practitioner gives; none chosen covers them all.
   final Set<String> serviceIds;
 
+  /// The rooms and the hours it has of its own.
+  final EngagementPlace place;
+
+  /// The same engagement for [place].
+  EngagementDraft at(EngagementPlace place) => EngagementDraft(
+    kind: kind,
+    validFrom: validFrom,
+    validUntil: validUntil,
+    memberId: memberId,
+    supplierId: supplierId,
+    serviceIds: serviceIds,
+    place: place,
+  );
+
   Map<String, Object?> toJson() => {
     'kind': kind.wire,
     'valid_from': isoDay(validFrom),
@@ -149,25 +228,37 @@ class EngagementDraft {
     if (kind.namesMember) 'member_id': memberId,
     if (kind.namesSupplier) 'supplier_id': supplierId,
     if (serviceIds.isNotEmpty) 'service_ids': [...serviceIds],
+    ...EngagementPlaceChange(
+      roomIds: place.roomIds.isEmpty ? null : place.roomIds,
+      hours: place.hours.isEmpty ? null : place.hours,
+    ).toJson(),
   };
 }
 
-/// What a sheet changes of a practitioner's engagements: those it ends (by id, on the day given) and those it adds. An
-/// engagement neither names is kept as it is.
+/// What a sheet changes of a practitioner's engagements: those it ends (by id, on the day given), those it gives other
+/// rooms or hours, and those it adds. An engagement none of them names is kept as it is.
 @immutable
 class EngagementChanges {
-  const EngagementChanges({this.ended = const {}, this.added = const []});
+  const EngagementChanges({this.ended = const {}, this.placed = const {}, this.added = const []});
 
   /// The engagements ended, by id: the day each no longer runs.
   final Map<String, DateTime> ended;
+
+  /// The engagements given other rooms or hours, by id.
+  final Map<String, EngagementPlaceChange> placed;
   final List<EngagementDraft> added;
 
-  bool get isEmpty => ended.isEmpty && added.isEmpty;
+  bool get isEmpty => ended.isEmpty && placed.isEmpty && added.isEmpty;
 
-  /// As the practitioner's save sends it (`p_engagements`, 1184): the ends first, then the additions.
+  /// As the practitioner's save sends it (`p_engagements`, 1184): those that are there first, each with what changes of it
+  /// and nothing else, then the additions.
   List<Map<String, Object?>> toJson() => [
-    for (final e in ended.entries)
-      {'id': e.key, 'valid_until': isoDay(e.value)},
+    for (final id in {...ended.keys, ...placed.keys})
+      {
+        'id': id,
+        if (ended[id] case final until?) 'valid_until': isoDay(until),
+        ...?placed[id]?.toJson(),
+      },
     for (final a in added) a.toJson(),
   ];
 }

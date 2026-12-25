@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
 import '../domain/practitioner_engagements.dart';
+import '../domain/session_resources.dart' show PractitionerHours;
 
 class InMemoryPractitionerEngagements implements PractitionerEngagementReader {
   InMemoryPractitionerEngagements({
@@ -70,18 +71,22 @@ class InMemoryPractitionerEngagements implements PractitionerEngagementReader {
               ? (suppliers?.call(workspaceId)[e.supplierId] ?? e.supplierName)
               : null,
           serviceIds: e.serviceIds,
+          roomIds: e.roomIds,
+          hours: e.hours,
         ),
     ];
   }
 
   /// Applies [changes] to [practitionerId]'s engagements, as the practitioner's save does (1184): the ends first, then the
   /// additions, each checked; nothing is kept when one is refused. An engagement added covers only services in [given],
-  /// the services the practitioner gives after the save (null: any).
+  /// the services the practitioner gives after the save (null: any); an engagement is given only [rooms], those in use
+  /// (null: any), beside the ones it has.
   void apply(
     String workspaceId,
     String practitionerId,
     EngagementChanges changes, {
     Set<String>? given,
+    Set<String>? rooms,
   }) {
     if (changes.isEmpty) return;
     final all = [...?_engagements[workspaceId]];
@@ -104,6 +109,7 @@ class InMemoryPractitionerEngagements implements PractitionerEngagementReader {
       }
       all[at] = _with(e, validUntil: until);
     }
+    _place(all, practitionerId, changes.placed, rooms: rooms);
     for (final d in changes.added) {
       final mine = [
         for (final e in all)
@@ -146,6 +152,7 @@ class InMemoryPractitionerEngagements implements PractitionerEngagementReader {
       if (given != null && !given.containsAll(d.serviceIds)) {
         throw _refused('practitioner_service', 'the practitioner gives this service');
       }
+      _checkPlace(EngagementPlaceChange(roomIds: d.place.roomIds, hours: d.place.hours), rooms: rooms);
       all.add(
         PractitionerEngagement(
           id: '$workspaceId-engagement-${_next++}',
@@ -156,6 +163,8 @@ class InMemoryPractitionerEngagements implements PractitionerEngagementReader {
           memberId: d.kind.namesMember ? d.memberId : null,
           supplierId: d.kind.namesSupplier ? d.supplierId : null,
           serviceIds: d.serviceIds,
+          roomIds: d.place.roomIds,
+          hours: d.place.hours,
         ),
       );
     }
@@ -164,17 +173,45 @@ class InMemoryPractitionerEngagements implements PractitionerEngagementReader {
 
   static PractitionerEngagement _with(
     PractitionerEngagement e, {
-    required DateTime validUntil,
+    DateTime? validUntil,
+    EngagementPlaceChange place = const EngagementPlaceChange(),
   }) => PractitionerEngagement(
     id: e.id,
     practitionerId: e.practitionerId,
     kind: e.kind,
     validFrom: e.validFrom,
-    validUntil: validUntil,
+    validUntil: validUntil ?? e.validUntil,
     memberId: e.memberId,
     employed: e.employed,
     supplierId: e.supplierId,
     supplierName: e.supplierName,
     serviceIds: e.serviceIds,
+    roomIds: place.roomIds ?? e.roomIds,
+    hours: place.hours ?? e.hours,
   );
+
+  /// Gives the engagements of [practitionerId] in [all] the rooms and the hours [placed] names.
+  static void _place(
+    List<PractitionerEngagement> all,
+    String practitionerId,
+    Map<String, EngagementPlaceChange> placed, {
+    Set<String>? rooms,
+  }) {
+    for (final MapEntry(key: id, value: place) in placed.entries) {
+      final at = all.indexWhere((e) => e.id == id && e.practitionerId == practitionerId);
+      if (at < 0) throw _refused('engagement_unknown', 'not an engagement of this practitioner');
+      _checkPlace(place, held: all[at].roomIds, rooms: rooms);
+      all[at] = _with(all[at], place: place);
+    }
+  }
+
+  /// Refuses a room that is not among [rooms] nor [held] already, and hours that meet or end before they start.
+  static void _checkPlace(EngagementPlaceChange place, {Set<String> held = const {}, Set<String>? rooms}) {
+    if (rooms != null && !{...rooms, ...held}.containsAll(place.roomIds ?? const <String>{})) {
+      throw _refused('engagement_rooms', 'a room of an engagement is one of this business');
+    }
+    if (PractitionerHours.weeklyProblems(place.hours ?? const []).isNotEmpty) {
+      throw _refused('engagement_hours', 'the hours of an engagement do not meet');
+    }
+  }
 }

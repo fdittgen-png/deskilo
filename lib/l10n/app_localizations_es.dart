@@ -1700,6 +1700,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get appointmentReassignMissingActivity => 'Elija quién se encarga.';
+
+  @override
   String appointmentReassignNoRoom(String time) {
     return 'No hay ninguna sala libre a las $time';
   }
@@ -1720,6 +1723,15 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String appointmentReassignNote(String service, String day, String time) {
     return '$service del $day a las $time pasa a otro profesional, a la misma hora. El cliente conserva su reserva.';
+  }
+
+  @override
+  String appointmentReassignNoteActivity(
+    String service,
+    String day,
+    String time,
+  ) {
+    return '$service el $day a las $time pasa a otra persona, a la misma hora. La reserva se mantiene.';
   }
 
   @override
@@ -14403,6 +14415,18 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get demoTakeOnCustomers =>
+      '1001;Carpintería Olmedal;;;Camino de los Tilos 4;17600;Figueras;ES\n1002;Panadería Muelle Viejo;;;Calle del Muelle Viejo 18;17480;Rosas;ES\n1003;;Marlena;Vosa;Pasaje del Huerto 7;17001;Gerona;ES\n1004;;;;Carretera del Molino 22;17600;Figueras;ES\n1005;Librería Plumafina;;;Subida del Castillo 3;17800;Olot;ES\n1006;;Tobías;Renedal;Paseo de la Brisa 51;17300;Blanes;ES\n1007;Estudio Guijarro y Pino;;;Calle de la Capilla 9;17820;Bañolas;ES\n1002;Panadería Muelle Viejo;;;Calle del Muelle Viejo 18;17480;Rosas;ES';
+
+  @override
+  String get demoTakeOnItems =>
+      '2001;Silla plegable;45;SILLA-01;MAIN\n2002;Lámpara de escritorio;39.90;LAMPARA-01;MAIN\n2003;Cuaderno A5;6.50;CUADERNO-01;MAIN\n2004;Jarra de agua;18;JARRA-01;MAIN\n2005;Perchero;72;PERCHERO-01;DESVAN';
+
+  @override
+  String get demoTakeOnSuppliers =>
+      '501;Papelería Saucebruno;Inés Hartal;Camino de la Cantera 12;17600;Figueras;ES\n502;Tostadero Hinojal;Pedro Hinojal;Muelle de Barcas 5;17300;Blanes;ES\n503;;Lena Marisma;Calle de los Campos 40;17001;Gerona;ES\n504;Muebles Robleverde;Carlos Robleverde;Patio de la Estación 27;17800;Olot;ES\n505;Limpiezas Fuenteclara;Rosa Fuenteclara;Calle del Priorato 8;17480;Rosas;ES';
+
+  @override
   String get deployEntityBookingRules => 'Reglas de reserva';
 
   @override
@@ -15524,6 +15548,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ubicación no disponible. El propietario puede publicar coordenadas precisas.';
 
   @override
+  String get directoryMapCredits => 'Créditos del mapa';
+
+  @override
   String get directoryMapOpenFailed => 'No se pudo abrir el mapa.';
 
   @override
@@ -15845,6 +15872,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get documentBuyerNoAddress => 'Aún sin dirección';
+
+  @override
+  String documentChargeStopped(String number, String source) {
+    return 'línea $number: los gastos de envío están bloqueados ($source)';
+  }
+
+  @override
+  String documentChargesOff(String number) {
+    return 'línea $number: los gastos de envío están desactivados';
+  }
 
   @override
   String get documentCustomerNew => 'Nuevo cliente';
@@ -20332,6 +20369,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureDataReportTitle => 'Informe de datos (PDF)';
 
   @override
+  String get featureDataTakeOnDesc =>
+      'Los clientes, los proveedores, los artículos y las existencias iniciales vienen de archivos de otro sistema. Cada línea se comprueba primero, y se ve lo que se rechazaría antes de que se escriba nada.';
+
+  @override
+  String get featureDataTakeOnTitle => 'Importar datos de un archivo';
+
+  @override
   String get featureDecisionSurfaceDesc =>
       'Un único lugar que responde «¿hay algo que me espere?», ordenado por lo que cuesta la demora: primero el dinero que se va, luego alguien que espera una respuesta. Una línea aparece solo si alguien debe decidir o actuar; una cifra sobre la que nadie puede actuar se queda en la pantalla que la tiene.';
 
@@ -20345,6 +20389,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get featureDeletionRequestsDesc =>
       'Los miembros pueden SOLICITAR la eliminación de una reserva pasada o registrada; un propietario/admin valida. Desactivado, esas reservas no se pueden eliminar.';
+
+  @override
+  String get featureDeliveryChargesDesc =>
+      'El transporte, el embalaje y la manipulación se añaden a los presupuestos y pedidos con el IVA correcto: por sí solos donde lo haya configurado, o escritos a mano. Una línea, un pedido, un cliente o un grupo puede quedar exento.';
+
+  @override
+  String get featureDeliveryChargesTitle => 'Gastos de entrega';
 
   @override
   String get featureDemoMode => 'El espacio de demostración';
@@ -22301,6 +22352,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get financesNothingOwed => 'Nada que pagar — está al día.';
 
   @override
+  String get financesNothingOwedAsMember => 'Nada que pagar como miembro.';
+
+  @override
   String get financesNothingPaid => 'Aún no hay facturas saldadas.';
 
   @override
@@ -23517,6 +23571,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'count': 'Abra el recuento deseado.',
       'customer': 'Abra el cliente deseado.',
       'engagement': 'Abra el servicio deseado.',
+      'file': 'Abra el archivo deseado.',
       'invoice': 'Abra la factura deseada.',
       'item': 'Abra el artículo deseado.',
       'level': 'Abra la planta deseada.',
@@ -23648,6 +23703,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'count': 'Recuento',
       'customer': 'Cliente',
       'engagement': 'Servicio',
+      'file': 'Archivo',
       'invoice': 'Factura',
       'item': 'Artículo',
       'level': 'Planta',
@@ -33093,7 +33149,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get meCalendarFeedRotateDesc =>
-      'La dirección actual deja de funcionar: suscríbase de nuevo con la nueva.';
+      'Con una dirección nueva, esta deja de funcionar.';
 
   @override
   String get meCalendarFeedShowBusy => 'Solo horas ocupadas';
@@ -46174,6 +46230,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta cita pide un anticipo y aquí no se puede facturar ninguno. Reserve un servicio sin anticipo o consulte a la empresa.';
 
   @override
+  String get refusalSessionDoesNotFit =>
+      'La hora, la sala o el profesional no encajan aquí. Elija otra opción.';
+
+  @override
   String get refusalSessionEmployeeWithoutTerms =>
       'Esta persona no tiene condiciones de empleo vigentes el primer día de la relación';
 
@@ -46186,6 +46246,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una sesión completada conserva el vínculo bajo el que se impartió';
 
   @override
+  String get refusalSessionEngagementHours =>
+      'El horario de este vínculo se solapa o termina antes de empezar.';
+
+  @override
   String get refusalSessionEngagementLink =>
       'Un empleado se vincula a un miembro; un autónomo o una persona cedida, a un proveedor';
 
@@ -46196,6 +46260,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalSessionEngagementOverlap =>
       'Esta persona ya tiene un vínculo de este tipo en esas fechas';
+
+  @override
+  String get refusalSessionEngagementRooms =>
+      'Una sala de este vínculo ya no se usa aquí. Elija de nuevo sus salas.';
 
   @override
   String get refusalSessionEntryChanged =>
@@ -46307,6 +46375,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una clase la dirige un docente. Ponga a un docente en primer lugar.';
 
   @override
+  String get refusalSessionLeaderActivity =>
+      'Uno de los docentes no imparte en esta actividad. Nómbrelo organizador, o añádalo a la actividad.';
+
+  @override
   String get refusalSessionLeaderAppointment =>
       'Una cita la da una sola persona.';
 
@@ -46400,6 +46472,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get refusalSessionPractitionerActivity =>
+      'Este profesional no imparte en esta actividad.';
+
+  @override
   String get refusalSessionPractitionerBusy =>
       'Este profesional no está libre a esa hora.';
 
@@ -46491,8 +46567,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get refusalSessionRoomActivity =>
+      'Esta sala no es una de las salas de esta actividad.';
+
+  @override
   String get refusalSessionRoomCustomerUnknown =>
       'A este cliente no se le puede facturar aquí';
+
+  @override
+  String get refusalSessionRoomEngagement =>
+      'El vínculo de este profesional no vale para esta sala.';
 
   @override
   String get refusalSessionRoomHireNotDue =>
@@ -50680,6 +50764,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchWordsFunctionCustomerQuotes => 'cotización, estimación';
 
   @override
+  String get searchWordsFunctionDataTakeOn =>
+      'importar, importación, csv, excel, hoja de cálculo, traspaso, migración, cambiar de programa';
+
+  @override
+  String get searchWordsFunctionDeliveryCharges =>
+      'gastos de envío, portes, embalaje, transporte, mensajería';
+
+  @override
   String get searchWordsFunctionDocuments => 'archivos, contratos, carpeta';
 
   @override
@@ -50945,6 +51037,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'importar, csv, traspaso, migración, datos antiguos, borrar, privacidad, conservación';
 
   @override
+  String get searchWordsSettingTakeOnMaxBytes =>
+      'importar, csv, excel, hoja de cálculo, tamaño del archivo, demasiado grande, traspaso, migración, cambiar de programa';
+
+  @override
   String get searchWordsSettingTakeOnMaxRows =>
       'importar, csv, excel, hoja de cálculo, tamaño del archivo, traspaso, migración, cambiar de programa';
 
@@ -51110,6 +51206,69 @@ class AppLocalizationsEs extends AppLocalizations {
   String serverReferenceLabel(String host) {
     return 'servidor de referencia ($host)';
   }
+
+  @override
+  String get serviceActivityAllRooms => 'Todas las salas';
+
+  @override
+  String get serviceActivityEverybody =>
+      'Todas las personas que dan sus servicios';
+
+  @override
+  String get serviceActivityKind => 'Tipo de actividad';
+
+  @override
+  String get serviceActivityKindNone => 'Ninguno: una categoría como las demás';
+
+  @override
+  String get serviceActivityKindUnknown => 'Un tipo que esta versión no conoce';
+
+  @override
+  String get serviceActivityNotRead =>
+      'No se pudieron leer las salas y los profesores de esta categoría. Se quedan como están.';
+
+  @override
+  String get serviceActivityPersonRefused =>
+      'Una de estas personas ya no da sesiones aquí. Elíjalas de nuevo.';
+
+  @override
+  String get serviceActivityPlaces => 'Salas y profesores';
+
+  @override
+  String get serviceActivityRoomRefused =>
+      'Una de estas salas ya no se usa. Elija las salas de nuevo.';
+
+  @override
+  String serviceActivityRuleBusiness(String value) {
+    return 'Como la empresa: $value';
+  }
+
+  @override
+  String get serviceActivityRulesHint =>
+      'Rellene solo lo que es distinto aquí. Una regla vacía es la de la empresa.';
+
+  @override
+  String get serviceActivityRulesRefused =>
+      'Una de estas reglas no se aceptó. Revise los números.';
+
+  @override
+  String get serviceActivitySessionsOff =>
+      'La empresa no da clases ni citas en este momento, así que la categoría no se guardó como actividad.';
+
+  @override
+  String get serviceActivityVariantRefused =>
+      'Este tipo de actividad ya no se ofrece. Elija otro.';
+
+  @override
+  String get serviceActivityWords => 'Palabras propias';
+
+  @override
+  String get serviceActivityWordsHint =>
+      'Cómo llama esta actividad a sus clases, a quien las da y a quien viene. Un campo vacío conserva la palabra que muestra.';
+
+  @override
+  String get serviceActivityWordsRefused =>
+      'Una de estas palabras no se aceptó. Escriba una palabra corta, sin llaves.';
 
   @override
   String get serviceCategoriesEmpty => 'Aún no hay categorías.';
@@ -51851,6 +52010,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get sessionEngagementHoursNone =>
+      'Sin horario propio: vale el del profesional.';
+
+  @override
   String get sessionEngagementKind => 'Cómo trabaja aquí';
 
   @override
@@ -51884,6 +52047,15 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sessionEngagementOverlap =>
       'Se solapa con otro vínculo del mismo tipo';
+
+  @override
+  String get sessionEngagementOwnHours => 'horario propio';
+
+  @override
+  String get sessionEngagementOwnRooms => 'salas propias';
+
+  @override
+  String get sessionEngagementPlace => 'Salas y horario';
 
   @override
   String get sessionEngagementServices => 'Servicios de este vínculo';
@@ -52581,6 +52753,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionJoinModeSession => 'Forma de participar en esta sesión';
 
   @override
+  String sessionLeaderNotNamed(String role) {
+    return '$role: nombre no indicado';
+  }
+
+  @override
+  String sessionLeaderSaid(String role, String names) {
+    return '$role: $names';
+  }
+
+  @override
   String sessionLeadersAsOrganiser(String name) {
     return '$name como organizador';
   }
@@ -52739,6 +52921,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionNoticesTitle => 'Avisos que recibo';
+
+  @override
+  String get sessionPassesAllActivities => 'Todas las actividades';
+
+  @override
+  String get sessionPassesSeveralActivities => 'Varias actividades';
 
   @override
   String get sessionPlannerAddToDraft => 'Añadir al borrador';
@@ -54029,6 +54217,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String sessionSubstituteLeadActivity(String service, String when) {
+    return 'Quienes planifican las sesiones reciben su solicitud para $service el $when y deciden. Mientras no cambie la planificación, la sesión sigue a su cargo.';
+  }
+
+  @override
   String get sessionSubstituteLost =>
       'La respuesta no llegó. Volver a enviarla es seguro: la solicitud se envía una sola vez.';
 
@@ -54045,6 +54238,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sessionSubstituteSent =>
       'Su solicitud de un sustituto se ha enviado. Usted sigue siendo quien imparte esta sesión hasta que la planificación lo cambie.';
+
+  @override
+  String get sessionSubstituteSentActivity =>
+      'Su solicitud de sustitución se ha enviado. La sesión sigue a su cargo mientras no cambie la planificación.';
 
   @override
   String get sessionTeacherAccount => 'Cuenta';
@@ -54278,6 +54475,66 @@ class AppLocalizationsEs extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'De $min a $max semanas.';
   }
+
+  @override
+  String get sessionVariantNameArtCraft => 'Taller de arte y manualidades';
+
+  @override
+  String get sessionVariantNameBarber => 'Barbería';
+
+  @override
+  String get sessionVariantNameBeauty => 'Salón de belleza';
+
+  @override
+  String get sessionVariantNameCoaching => 'Coaching';
+
+  @override
+  String get sessionVariantNameCooking => 'Escuela de cocina';
+
+  @override
+  String get sessionVariantNameDance => 'Escuela de danza';
+
+  @override
+  String get sessionVariantNameDrivingTheory => 'Clases de teórica de conducir';
+
+  @override
+  String get sessionVariantNameFitness => 'Fitness y entrenamiento personal';
+
+  @override
+  String get sessionVariantNameHair => 'Peluquería';
+
+  @override
+  String get sessionVariantNameLanguages => 'Escuela de idiomas';
+
+  @override
+  String get sessionVariantNameMartialArts => 'Escuela de artes marciales';
+
+  @override
+  String get sessionVariantNameMassage => 'Centro de masajes';
+
+  @override
+  String get sessionVariantNameMusic => 'Escuela de música';
+
+  @override
+  String get sessionVariantNameNails => 'Salón de uñas';
+
+  @override
+  String get sessionVariantNameNutrition => 'Consulta de nutrición';
+
+  @override
+  String get sessionVariantNameOsteopathy => 'Consulta de osteopatía';
+
+  @override
+  String get sessionVariantNamePhysiotherapy => 'Consulta de fisioterapia';
+
+  @override
+  String get sessionVariantNameSpeechTherapy => 'Consulta de logopedia';
+
+  @override
+  String get sessionVariantNameTherapy => 'Consulta de terapia';
+
+  @override
+  String get sessionVariantNameTutoring => 'Clases particulares';
 
   @override
   String sessionWalkInDone(String name) {
@@ -55005,7 +55262,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingHintSalesDeliveryCharges =>
-      'Todavía no se cobra nada con este ajuste.';
+      'Desactivado: no se añade ningún gasto de entrega, salvo que el grupo de clientes, el cliente o el pedido digan otra cosa.';
 
   @override
   String get settingHintSalesMaxOrderDiscount =>
@@ -55296,8 +55553,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuántos días se guardan los valores de cada línea de un archivo de otro sistema. Después se vacían; la clave en el sistema antiguo, el resultado y la ficha creada se quedan.';
 
   @override
+  String get settingHintTakeOnMaxBytes =>
+      'Qué tamaño puede tener un archivo con clientes, proveedores, artículos o existencias iniciales de otro sistema. Un archivo más grande no se abre; divídalo antes de importarlo.';
+
+  @override
   String get settingHintTakeOnMaxRows =>
-      'Cuántas líneas puede tener un archivo con clientes, proveedores, artículos o existencias iniciales de otro sistema. Un archivo más largo no se acepta; divídalo antes de traerlo.';
+      'Cuántas líneas puede tener un archivo con clientes, proveedores, artículos o existencias iniciales de otro sistema. Un archivo más largo no se acepta; divídalo antes de importarlo.';
 
   @override
   String get settingHintTraceReportMaxBytes =>
@@ -56100,6 +56361,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelTakeOnKeepDays =>
       'Días que se guardan los valores de ese archivo';
+
+  @override
+  String get settingLabelTakeOnMaxBytes =>
+      'Tamaño de un archivo de otro sistema';
 
   @override
   String get settingLabelTakeOnMaxRows =>
@@ -57213,6 +57478,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get setupGuideDone => 'Hecho';
+
+  @override
+  String get setupGuideFromFile => '¿Listas de otro programa?';
 
   @override
   String get setupGuideLevelsLink => 'Elegir lo que hace su empresa';
@@ -64152,6 +64420,1229 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tabPlan => 'Plano';
+
+  @override
+  String takeOnAdd(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Importar $shown clientes',
+      one: 'Importar $shown cliente',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Importar $shown proveedores',
+      one: 'Importar $shown proveedor',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Importar $shown artículos',
+      one: 'Importar $shown artículo',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pasar $shown artículos a existencias',
+      one: 'Pasar $shown artículo a existencias',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Importar $shown líneas',
+      one: 'Importar $shown línea',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return '$_temp5';
+  }
+
+  @override
+  String takeOnAdded(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se importaron $shown clientes.',
+      one: 'Se importó $shown cliente.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se importaron $shown proveedores.',
+      one: 'Se importó $shown proveedor.',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se importaron $shown artículos.',
+      one: 'Se importó $shown artículo.',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown artículos ya están en existencias.',
+      one: '$shown artículo ya está en existencias.',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se importaron $shown líneas.',
+      one: 'Se importó $shown línea.',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return '$_temp5';
+  }
+
+  @override
+  String takeOnAddingOf(String kind, int count, String done, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'clientes',
+      one: 'cliente',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'proveedores',
+      one: 'proveedor',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'artículos',
+      one: 'artículo',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'artículos',
+      one: 'artículo',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'líneas',
+      one: 'línea',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'Importando $done de $shown $_temp5';
+  }
+
+  @override
+  String takeOnAddingStopped(
+    String kind,
+    int count,
+    String done,
+    String shown,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'clientes',
+      one: 'cliente',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'proveedores',
+      one: 'proveedor',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'artículos',
+      one: 'artículo',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'artículos',
+      one: 'artículo',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'líneas',
+      one: 'línea',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'La importación se detuvo en $done de $shown $_temp5';
+  }
+
+  @override
+  String takeOnAlike(String alike, String who) {
+    String _temp0 = intl.Intl.selectLogic(alike, {
+      'name': 'Mismo nombre que $who',
+      'email': 'Mismo correo electrónico que $who',
+      'other': 'Se parece a $who',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnAlikeUnnamed(String alike) {
+    String _temp0 = intl.Intl.selectLogic(alike, {
+      'name': 'Mismo nombre que un registro ya existente',
+      'email': 'Mismo correo electrónico que un registro ya existente',
+      'other': 'Se parece a un registro ya existente',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnAlreadyThere(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown clientes ya existen',
+      one: '$shown cliente ya existe',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown proveedores ya existen',
+      one: '$shown proveedor ya existe',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown artículos ya existen',
+      one: '$shown artículo ya existe',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown artículos ya estaban en existencias',
+      one: '$shown artículo ya estaba en existencias',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown líneas ya existen',
+      one: '$shown línea ya existe',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return '$_temp5';
+  }
+
+  @override
+  String takeOnAndMore(String shown) {
+    return 'y $shown más';
+  }
+
+  @override
+  String takeOnCanAdd(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se pueden importar $shown clientes',
+      one: 'Se puede importar $shown cliente',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se pueden importar $shown proveedores',
+      one: 'Se puede importar $shown proveedor',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se pueden importar $shown artículos',
+      one: 'Se puede importar $shown artículo',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown artículos pueden pasar a existencias',
+      one: '$shown artículo puede pasar a existencias',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se pueden importar $shown líneas',
+      one: 'Se puede importar $shown línea',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return '$_temp5';
+  }
+
+  @override
+  String get takeOnCanAddNone => 'No se puede importar nada de este archivo';
+
+  @override
+  String takeOnCellAt(String row, String title) {
+    return 'fila $row, $title';
+  }
+
+  @override
+  String takeOnCellEmpty(String row, String title) {
+    return 'Fila $row, $title';
+  }
+
+  @override
+  String takeOnCellSays(String row, String title, String text) {
+    return 'Fila $row, $title: $text';
+  }
+
+  @override
+  String takeOnCheckLines(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Comprobar $shown líneas',
+      one: 'Comprobar $shown línea',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnCheckTitle => 'Comprobar este archivo';
+
+  @override
+  String takeOnCheckingLines(int count, String done, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Comprobando $done de $shown líneas',
+      one: 'Comprobando $done de $shown línea',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnCheckingStopped(int count, String done, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'La comprobación se detuvo en $done de $shown líneas',
+      one: 'La comprobación se detuvo en $done de $shown línea',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnChoose => 'Elegir un archivo';
+
+  @override
+  String get takeOnChooseAgain => 'Elegir el archivo de nuevo';
+
+  @override
+  String get takeOnChooseOther => 'Elegir otro archivo';
+
+  @override
+  String takeOnColumnAt(String letter, String title) {
+    return 'Columna $letter: $title';
+  }
+
+  @override
+  String get takeOnColumnKey => 'Número en el sistema anterior';
+
+  @override
+  String get takeOnColumnNewNumber => 'Número actual';
+
+  @override
+  String get takeOnColumnReason => 'Por qué no se añadió';
+
+  @override
+  String get takeOnColumnRemark => 'Observación';
+
+  @override
+  String get takeOnColumnRow => 'Fila en su archivo';
+
+  @override
+  String get takeOnColumnSubdivision => 'Estado o provincia';
+
+  @override
+  String get takeOnColumnUnitCost => 'Coste por unidad sin IVA';
+
+  @override
+  String takeOnColumnUntitled(String letter) {
+    return 'Columna $letter, sin título';
+  }
+
+  @override
+  String get takeOnDamaged =>
+      'Este archivo está dañado o incompleto. Ábralo en su hoja de cálculo, guárdelo con otro nombre y elija el archivo nuevo. Si tampoco se abre ahí, expórtelo otra vez del sistema anterior.';
+
+  @override
+  String takeOnExampleFile(String kind) {
+    return 'Ejemplo $kind';
+  }
+
+  @override
+  String get takeOnExampleItem => 'Silla';
+
+  @override
+  String get takeOnExampleTake => 'Tomar un ejemplo';
+
+  @override
+  String get takeOnFileEmpty => 'El archivo no tiene líneas.';
+
+  @override
+  String get takeOnFileFingerprint =>
+      'No se pudo identificar el archivo. Elíjalo de nuevo.';
+
+  @override
+  String get takeOnFileKindUnknown =>
+      'Un archivo trae clientes, proveedores, artículos o existencias iniciales.';
+
+  @override
+  String get takeOnFileLinesMalformed =>
+      'No se pudieron leer las líneas de este archivo. Guárdelo de nuevo e impórtelo otra vez.';
+
+  @override
+  String get takeOnFileName =>
+      'El archivo necesita un nombre de 255 caracteres como máximo.';
+
+  @override
+  String get takeOnFileNothingWritten =>
+      'No se añadió nada de este archivo, así que no hay nada que retirar.';
+
+  @override
+  String get takeOnFileOther =>
+      'Este archivo ya se importó con otras líneas. Guarde su tabla como un archivo nuevo e importe ese.';
+
+  @override
+  String get takeOnFileTooMany =>
+      'El archivo tiene más líneas de las que se admiten a la vez. Divídalo.';
+
+  @override
+  String takeOnFileTooManyOf(String rows, String max) {
+    return 'El archivo tiene $rows líneas y se admiten $max como máximo a la vez. Divídalo en varios archivos.';
+  }
+
+  @override
+  String get takeOnFileUnchecked =>
+      'Algunas líneas de este archivo aún no se han comprobado.';
+
+  @override
+  String get takeOnFileUndone =>
+      'Este archivo se retiró. Impórtelo de nuevo para continuar.';
+
+  @override
+  String get takeOnFileUnknown => 'Este archivo no se conoce aquí.';
+
+  @override
+  String get takeOnFileUnknownColumns =>
+      'El archivo tiene columnas que aquí no se conocen. Use la plantilla.';
+
+  @override
+  String get takeOnFileValuesGone =>
+      'Los valores de este archivo ya no se conservan. Impórtelo de nuevo.';
+
+  @override
+  String get takeOnFilesNone => 'Todavía no se ha importado ningún archivo.';
+
+  @override
+  String get takeOnFilesTitle => 'Archivos importados hasta ahora';
+
+  @override
+  String get takeOnGoOn => 'Continuar';
+
+  @override
+  String takeOnHeadings(String row) {
+    return 'La fila $row se leyó como los títulos de las columnas, y no coinciden. Use los títulos de la plantilla, guarde el archivo y elíjalo de nuevo.';
+  }
+
+  @override
+  String get takeOnHeadingsMissing => 'Falta esta columna:';
+
+  @override
+  String get takeOnHeadingsRepeated =>
+      'Estas columnas están repetidas. Deje solo una de cada:';
+
+  @override
+  String get takeOnHeadingsUnknown =>
+      'Estas columnas no se conocen aquí. Cámbieles el nombre o bórrelas:';
+
+  @override
+  String get takeOnHoldsCustomers =>
+      'Un cliente por línea, con dirección, NIF y contacto.';
+
+  @override
+  String get takeOnHoldsItems =>
+      'Un artículo por línea, con unidad, precio, tipo de IVA y código de barras.';
+
+  @override
+  String get takeOnHoldsStock =>
+      'Importe primero los artículos: una línea nombra su artículo por su número en el sistema anterior.';
+
+  @override
+  String get takeOnHoldsSuppliers =>
+      'Un proveedor por línea, con dirección, NIF y contacto.';
+
+  @override
+  String get takeOnInUseAdvice =>
+      'Resuelva o elimine lo que los usa y vuelva a intentarlo, o deje el archivo como está.';
+
+  @override
+  String takeOnInUseFirst(String listed, String all) {
+    return 'Esta lista muestra $listed de $all.';
+  }
+
+  @override
+  String takeOnInUseNothing(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown clientes están en uso.',
+      one: '$shown cliente está en uso.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown proveedores están en uso.',
+      one: '$shown proveedor está en uso.',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown artículos están en uso.',
+      one: '$shown artículo está en uso.',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown cantidades están en uso.',
+      one: '$shown cantidad está en uso.',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown líneas están en uso.',
+      one: '$shown línea está en uso.',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'No se ha anulado nada: $_temp5';
+  }
+
+  @override
+  String takeOnInUseStopped(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown clientes están en uso.',
+      one: '$shown cliente está en uso.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown proveedores están en uso.',
+      one: '$shown proveedor está en uso.',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown artículos están en uso.',
+      one: '$shown artículo está en uso.',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown cantidades están en uso.',
+      one: '$shown cantidad está en uso.',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown líneas están en uso.',
+      one: '$shown línea está en uso.',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'Esto lo impide: $_temp5';
+  }
+
+  @override
+  String get takeOnIntro =>
+      'Cada línea se comprueba primero, y usted ve lo que se rechazaría antes de que se escriba nada.';
+
+  @override
+  String get takeOnKeepFailed =>
+      'No se pudo crear el archivo. Inténtelo de nuevo.';
+
+  @override
+  String takeOnKept(int days, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$shown días',
+      one: '$shown día',
+    );
+    return 'El contenido de las líneas se queda $_temp0 en el servidor. Después solo quedan el número en el sistema anterior, el resultado y la ficha creada.';
+  }
+
+  @override
+  String get takeOnKindItems => 'Artículos';
+
+  @override
+  String get takeOnKindStock => 'Existencias iniciales';
+
+  @override
+  String get takeOnKindUnknown => 'Otros datos';
+
+  @override
+  String get takeOnLineAddable => 'Se puede importar';
+
+  @override
+  String get takeOnLineAdded => 'Importada';
+
+  @override
+  String get takeOnLineKnown => 'Ya existente';
+
+  @override
+  String takeOnLineRow(String row) {
+    return 'Fila $row';
+  }
+
+  @override
+  String get takeOnLineUnchecked => 'Aún sin comprobar';
+
+  @override
+  String get takeOnLinesAddable => 'Se pueden importar';
+
+  @override
+  String get takeOnLinesAdded => 'Importadas';
+
+  @override
+  String get takeOnLinesKnown => 'Ya existentes';
+
+  @override
+  String get takeOnLinesRemarked => 'Con una nota';
+
+  @override
+  String takeOnListMore(String list, String shown) {
+    return '$list y $shown más';
+  }
+
+  @override
+  String get takeOnLostDigits =>
+      'Su hoja de cálculo ha acortado estos números largos. Ponga la columna como texto, escriba los números otra vez, guarde el archivo y elíjalo de nuevo.';
+
+  @override
+  String get takeOnLostError =>
+      'La fórmula de estas celdas muestra un error. Corríjala o escriba usted el valor, guarde el archivo y elíjalo de nuevo.';
+
+  @override
+  String get takeOnLostNoResult =>
+      'Estas celdas tienen una fórmula cuyo resultado no está en el archivo. Abra el archivo en su hoja de cálculo, guárdelo ahí y elíjalo de nuevo.';
+
+  @override
+  String get takeOnMixed =>
+      'Unos números llevan punto decimal, otros coma decimal, y en algunos no se puede saber. Escríbalos todos igual, guarde el archivo y elíjalo de nuevo.';
+
+  @override
+  String get takeOnMixedCommas => 'Con coma decimal:';
+
+  @override
+  String get takeOnMixedOpen => 'Se pueden leer de dos maneras:';
+
+  @override
+  String get takeOnMixedPoints => 'Con punto decimal:';
+
+  @override
+  String takeOnNeverDone(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'El servidor no avanza: quedan $shown líneas pendientes.',
+      one: 'El servidor no avanza: queda $shown línea pendiente.',
+    );
+    return '$_temp0 Lo hecho se conserva. Inténtelo más tarde.';
+  }
+
+  @override
+  String get takeOnNoLines =>
+      'No hay ninguna línea debajo de los títulos de las columnas. Escriba una línea por ficha, guarde el archivo y elíjalo de nuevo.';
+
+  @override
+  String get takeOnNoLinesSheets =>
+      'La primera hoja no tiene ninguna línea debajo de los títulos, y solo se lee la primera. Ponga la hoja correcta en primer lugar, guarde el archivo y elíjalo de nuevo. Estas hojas contienen datos:';
+
+  @override
+  String get takeOnNoTable =>
+      'Este archivo no es una tabla. Guarde su tabla como libro de Excel (.xlsx) o como CSV y elija ese archivo.';
+
+  @override
+  String get takeOnNotReached =>
+      'Se perdió la conexión. Inténtelo de nuevo: continúa donde se detuvo y nada se importa dos veces.';
+
+  @override
+  String get takeOnNotYet => 'Todavía no se ha importado nada.';
+
+  @override
+  String takeOnNotYetAfter(String parts) {
+    return '$parts. Todavía no se ha importado nada.';
+  }
+
+  @override
+  String get takeOnNothingLost =>
+      'Se cortó la conexión, pero no se ha perdido nada. Continúe: sigue donde se detuvo y nada se importa dos veces.';
+
+  @override
+  String takeOnNumbersFileName(String file) {
+    return 'Números antiguos y nuevos $file';
+  }
+
+  @override
+  String get takeOnOldOrLocked =>
+      'Este archivo tiene contraseña o es de Excel 2003 o anterior. Ábralo en su hoja de cálculo, quite la contraseña, guárdelo como libro de Excel (.xlsx) y elija ese archivo.';
+
+  @override
+  String takeOnOpenQuote(String row) {
+    return 'En la fila $row se abren unas comillas que nunca se cierran, y lo que sigue no se puede separar. Bórrelas o añada las que faltan, guarde el archivo y elíjalo de nuevo.';
+  }
+
+  @override
+  String takeOnReadDecimals(
+    int count,
+    String shown,
+    String example,
+    String place,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$shown números están escritos como $example ($place). Se leen según su formato de números, con tres decimales.',
+      one:
+          '$example ($place) se lee como un número con tres decimales, según su formato de números.',
+    );
+    return '$_temp0 Si no es correcto, guarde la tabla como libro de Excel (.xlsx) y elija ese archivo.';
+  }
+
+  @override
+  String takeOnReadLines(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown líneas',
+      one: '$shown línea',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnReadNotes(int count, String rows) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Las filas $rows son notas y no se leen.',
+      one: 'La fila $rows es una nota y no se lee.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnReadSheets(int count, String sheets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Otras hojas contienen datos y no se leen: $sheets. Para importarlas también, guarde cada una en un archivo aparte.',
+      one:
+          'Otra hoja contiene datos y no se lee: $sheets. Para importarla también, guárdela en un archivo aparte.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnReadThousands(
+    int count,
+    String shown,
+    String example,
+    String place,
+    String plain,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$shown números están escritos como $example ($place). Se leen según su formato de números: $example es $plain.',
+      one: '$example ($place) se lee como $plain, según su formato de números.',
+    );
+    return '$_temp0 Si no es correcto, guarde la tabla como libro de Excel (.xlsx) y elija ese archivo.';
+  }
+
+  @override
+  String get takeOnReasonItemUnknown =>
+      'Ningún artículo tiene este número. Importe primero los artículos.';
+
+  @override
+  String takeOnReasonMissing(String column) {
+    return '«$column» está vacío.';
+  }
+
+  @override
+  String takeOnReasonNotANumber(String column) {
+    return '«$column» no es un número válido o tiene demasiados decimales.';
+  }
+
+  @override
+  String get takeOnReasonOpeningExists =>
+      'Este artículo ya tiene sus existencias iniciales en esta ubicación.';
+
+  @override
+  String takeOnReasonOtherColumn(String column) {
+    return '«$column» se rechazó y esta versión de la aplicación no puede decir por qué.';
+  }
+
+  @override
+  String get takeOnReasonOtherLine =>
+      'Esta línea se rechazó y esta versión de la aplicación no puede decir por qué.';
+
+  @override
+  String takeOnReasonPlaceAmbiguous(String column) {
+    return '«$column»: varias ubicaciones tienen este código. Escriba la ruta completa.';
+  }
+
+  @override
+  String takeOnReasonPlaceUnknown(String column) {
+    return '«$column»: ninguna ubicación tiene este código.';
+  }
+
+  @override
+  String get takeOnReasonRateAmbiguous =>
+      'La empresa tiene varios tipos de IVA activos con este porcentaje. Déjelo vacío y elija el tipo en el artículo.';
+
+  @override
+  String get takeOnReasonRateUnknown =>
+      'La empresa no tiene ningún tipo de IVA activo con este porcentaje.';
+
+  @override
+  String takeOnReasonRepeated(String column, String line) {
+    return '«$column» ya está en la fila $line.';
+  }
+
+  @override
+  String takeOnReasonTaken(String column) {
+    return '«$column»: otra ficha ya tiene este dato.';
+  }
+
+  @override
+  String takeOnReasonTooLong(String column) {
+    return '«$column» es demasiado largo.';
+  }
+
+  @override
+  String takeOnRefusedFileName(String file) {
+    return 'Líneas rechazadas $file';
+  }
+
+  @override
+  String takeOnRefusedLines(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown líneas se rechazan',
+      one: '$shown línea se rechaza',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnResultAddable(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown se pueden añadir',
+      one: '$shown se puede añadir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnResultAdded(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown añadidas',
+      one: '$shown añadida',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnResultChecked(String parts) {
+    return 'Comprobado, aún no se ha añadido nada: $parts';
+  }
+
+  @override
+  String takeOnResultKnown(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown ya estaban',
+      one: '$shown ya estaba',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnResultNothing => 'No se añadió nada';
+
+  @override
+  String takeOnResultRefused(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown rechazadas',
+      one: '$shown rechazada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnResultUnchecked => 'Comprobación sin terminar';
+
+  @override
+  String get takeOnResultUndoing => 'Anulación detenida';
+
+  @override
+  String get takeOnResultUndone => 'Importación anulada';
+
+  @override
+  String get takeOnResultUnknown =>
+      'Esta versión de la app no conoce el estado de este archivo';
+
+  @override
+  String takeOnResultWaiting(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se detuvo al añadir, $shown líneas siguen esperando',
+      one: 'Se detuvo al añadir, $shown línea sigue esperando',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnResultWaitingSome =>
+      'Se detuvo al añadir, algunas líneas siguen esperando';
+
+  @override
+  String get takeOnRowNote =>
+      'Los datos de otro sistema. Cada línea se comprueba primero.';
+
+  @override
+  String get takeOnSaveNumbers => 'Guardar los números antiguos y nuevos';
+
+  @override
+  String get takeOnSaveRefused => 'Guardar las líneas rechazadas';
+
+  @override
+  String takeOnShow(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'customers': 'Ver los clientes',
+      'suppliers': 'Ver los proveedores',
+      'items': 'Ver los artículos',
+      'other': 'Ver las existencias',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnTakeBack => 'Anular la importación de este archivo';
+
+  @override
+  String get takeOnTakeBackAsk => '¿Anular la importación de este archivo?';
+
+  @override
+  String takeOnTakeBackCustomers(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Los $shown clientes de este archivo quedan archivados. No se elimina nada, y con el mismo archivo puede recuperarlos.',
+      one: 'El cliente de este archivo queda archivado. No se elimina nada, y con el mismo archivo puede recuperarlo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnTakeBackDo => 'Anular la importación';
+
+  @override
+  String takeOnTakeBackItems(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Los $shown artículos de este archivo quedan desactivados. No se elimina nada, y con el mismo archivo puede recuperarlos.',
+      one: 'El artículo de este archivo queda desactivado. No se elimina nada, y con el mismo archivo puede recuperarlo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnTakeBackNot => 'Dejarlo como está';
+
+  @override
+  String takeOnTakeBackStock(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Las $shown cantidades de este archivo vuelven a salir de las existencias, cada una con un movimiento propio. No se elimina nada, y con el mismo archivo puede recuperarlas.',
+      one: 'La cantidad de este archivo vuelve a salir de las existencias con un movimiento propio. No se elimina nada, y con el mismo archivo puede recuperarla.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnTakeBackSuppliers(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Los $shown proveedores de este archivo quedan archivados. No se elimina nada, y con el mismo archivo puede recuperarlos.',
+      one: 'El proveedor de este archivo queda archivado. No se elimina nada, y con el mismo archivo puede recuperarlo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnTakenBackAfter(String parts) {
+    return '$parts. El mismo archivo se puede importar de nuevo.';
+  }
+
+  @override
+  String get takeOnTakenBackAgain =>
+      'El mismo archivo se puede importar de nuevo.';
+
+  @override
+  String takeOnTakenBackDone(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown clientes están archivados',
+      one: '$shown cliente está archivado',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown proveedores están archivados',
+      one: '$shown proveedor está archivado',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown artículos están desactivados',
+      one: '$shown artículo está desactivado',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown cantidades han salido de las existencias',
+      one: '$shown cantidad ha salido de las existencias',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown líneas quedaron anuladas',
+      one: '$shown línea quedó anulada',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return '$_temp5';
+  }
+
+  @override
+  String takeOnTakenBackOn(String date) {
+    return 'Importación anulada el $date';
+  }
+
+  @override
+  String takeOnTakingBack(String kind, int count, String done, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'clientes',
+      one: 'cliente',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'proveedores',
+      one: 'proveedor',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'artículos',
+      one: 'artículo',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'cantidades',
+      one: 'cantidad',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'líneas',
+      one: 'línea',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'Anulando la importación: $done de $shown $_temp5';
+  }
+
+  @override
+  String get takeOnTakingBackNothingLost =>
+      'Se cortó la conexión, pero no se ha perdido nada. Continúe: la anulación sigue donde se detuvo.';
+
+  @override
+  String takeOnTakingBackStopped(
+    String kind,
+    int count,
+    String done,
+    String shown,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'clientes',
+      one: 'cliente',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'proveedores',
+      one: 'proveedor',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'artículos',
+      one: 'artículo',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'cantidades',
+      one: 'cantidad',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'líneas',
+      one: 'línea',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'La anulación se detuvo en $done de $shown $_temp5';
+  }
+
+  @override
+  String get takeOnTemplateFailed =>
+      'No se pudo crear la plantilla. Inténtelo de nuevo.';
+
+  @override
+  String takeOnTemplateFile(String kind) {
+    return 'Plantilla $kind';
+  }
+
+  @override
+  String get takeOnTemplateGet => 'Obtener la plantilla';
+
+  @override
+  String get takeOnTitleShort => 'Importar';
+
+  @override
+  String get takeOnTooLarge =>
+      'Este archivo es más grande de lo que se lee de una vez. Reparta la tabla en varios archivos y elíjalos uno tras otro.';
+
+  @override
+  String get takeOnUnknownLetters =>
+      'Los acentos de este archivo no se reconocen con seguridad, porque lo escribió un programa antiguo. Ábralo en su hoja de cálculo, compruebe que los nombres son correctos, guárdelo como libro de Excel (.xlsx) y elija ese archivo.';
+
+  @override
+  String takeOnUsedBy(String use) {
+    String _temp0 = intl.Intl.selectLogic(use, {
+      'invoice': 'tiene una factura',
+      'quote': 'tiene un presupuesto',
+      'order': 'tiene un pedido',
+      'project': 'tiene un proyecto',
+      'stock': 'tiene un movimiento de existencias posterior',
+      'purchase': 'tiene un documento de compra',
+      'payment': 'tiene un pago',
+      'booking': 'tiene una reserva',
+      'other': 'se usa en otra parte de la empresa',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnValuesGoneNote =>
+      'Los valores de estas líneas ya no se conservan. Tómelos de su propio archivo por la fila y el número.';
+
+  @override
+  String get takeOnWasThere => 'Ya existía';
 
   @override
   String get taskExportActionBack => 'Vuelva atrás.';

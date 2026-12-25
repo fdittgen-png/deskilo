@@ -8,7 +8,6 @@ CREATE OR REPLACE FUNCTION public.session_free_times_core(p_workspace_id uuid, p
 AS $function$
 declare
   v_t record;
-  v_service public.services;
   v_zone text;
   v_rules jsonb;
   v_earliest timestamptz;
@@ -16,6 +15,8 @@ declare
   v_rank int := 0;
   p record;
   v_open tstzmultirange;
+  v_opens tstzmultirange[];
+  v_rooms uuid[];
   v_span tstzrange;
   v_wall timestamp;
   w record;
@@ -26,7 +27,6 @@ begin
   if v_t.duration_minutes is null or p_day is null then
     return;
   end if;
-  select * into v_service from public.services s where s.workspace_id = p_workspace_id and s.id = p_service_id;
   select w0.timezone into v_zone from public.workspaces w0 where w0.id = p_workspace_id;
   v_rules := public.session_booking_rules(p_workspace_id, p_service_id);
   v_earliest := now() + make_interval(mins => (v_rules ->> 'closes_minutes')::int);
@@ -40,8 +40,10 @@ begin
      order by lower(sp.display_name), sp.id
   loop
     v_rank := v_rank + 1;
-    -- read once for the day, never per start time
-    v_open := public.session_practitioner_open(p_workspace_id, p.id, p_day);
+    -- where and when they can give it, by engagement and room: read once for the day, never per start time
+    select array_agg(x.open_hours), array_agg(x.room_id) into v_opens, v_rooms
+      from public.session_service_places(p_workspace_id, p_service_id, p.id, p_day) x;
+    select range_agg(u.span) into v_open from unnest(v_opens) o(hours) cross join lateral unnest(o.hours) u(span);
     for v_span in select u from unnest(v_open) u order by lower(u) loop
       -- on the step from the span's start, in wall time: a skipped wall time is not offered, a repeated one once
       v_wall := lower(v_span) at time zone v_zone;
@@ -54,12 +56,12 @@ begin
           v_occ := tstzrange(w.instant - make_interval(mins => v_t.buffer_before),
                              v_end + make_interval(mins => v_t.buffer_after), '[)');
           if not public.session_practitioner_taken(p_workspace_id, p.id, v_occ)
-             and (coalesce(v_service.delivery, 'on_site') = 'online'
-                  or exists (select 1 from public.session_rooms r
-                              where r.workspace_id = p_workspace_id and r.retired_at is null
-                                and (v_service.room_kind is null or lower(btrim(r.kind)) = lower(btrim(v_service.room_kind)))
-                                and not public.session_room_taken(p_workspace_id, r.id, v_occ, null, p.id,
-                                                                     tstzrange(w.instant, v_end, '[)')))) then
+             -- one and the same engagement allows the hour and a room that is free (no room: given online)
+             and exists (select 1 from (select distinct x.room_id from unnest(v_opens, v_rooms) x(hours, room_id)
+                                         where x.hours @> tstzrange(w.instant, v_end, '[)')) r
+                          where r.room_id is null
+                             or not public.session_room_taken(p_workspace_id, r.room_id, v_occ, null, p.id,
+                                                              tstzrange(w.instant, v_end, '[)'))) then
             practitioner_id := p.id;
             starts_at := w.instant;
             ends_at := v_end;

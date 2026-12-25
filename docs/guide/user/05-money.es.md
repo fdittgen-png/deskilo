@@ -11,6 +11,7 @@ En este capítulo:
 - [Abra un documento](help:user.money.documents.library) de la biblioteca
 - [Envíe un gasto](help:user.money.expense) y [apruebe o rechace uno](help:user.money.expense.approve)
 - [Costes recurrentes](help:user.money.purchases.recurring): lo que la empresa paga con regularidad a sus proveedores
+- [Importar datos de un archivo](help:user.money.from-file): clientes, proveedores, artículos y existencias iniciales de otro programa
 - [Cómo se muestran los importes](help:user.money.amounts) y [sus finanzas en todos sus espacios](help:user.money.finances)
 - Para administradores de facturación: [La facturación de un vistazo](help:user.money.invoicing)
 
@@ -1354,6 +1355,8 @@ Elija **Nuevo presupuesto**, el cliente, las fechas y añada las líneas. **Guar
 
 **Las líneas forman una tabla.** En un ordenador o una tableta cada línea es una fila: **Descripción**, **Cantidad**, **Unidad**, **Precio unitario**, **Tipo de IVA** y **Total**; **Deseado para el** es una columna solo mientras las líneas tienen días propios. En un teléfono cada línea es una tarjeta. Una línea que aún no ha empezado ofrece enseguida su artículo y su servicio. Lo demás que puede tener una línea (su artículo, su servicio y su variante, adónde va la mercancía, **El precio incluye el impuesto**, para cuántas unidades es el precio, de dónde viene el precio) se abre debajo con el botón **Más sobre esta línea**; una marca en el botón dice que ahí hay algo indicado, y una línea a la que le falta algo de esto se abre sola. Debajo de un precio unitario que incluye el impuesto pone **IVA incluido**. El tabulador recorre la fila en el orden de lectura, y la tecla Intro en el precio unitario de la última línea, o en su número, empieza la siguiente. Un pedido y una factura sin mes se escriben igual.
 
+<p><img src="images/user-money-quotes.es.jpg" width="560"></p>
+
 **Un borrador puede esperar sin terminar.** **Guardar borrador** conserva también un presupuesto a cuyas líneas aún les falta un texto, un artículo, una variante, una cantidad, un precio o una unidad. Nada se rellena por usted: un precio que deja sin indicar queda vacío, no es 0, y un artículo cuyas variantes tienen precios propios no tiene precio hasta que elija la variante. En lugar del total, el presupuesto dice entonces **Total cuando cada línea tenga un precio**. La página nombra la primera línea en la que falta algo y dice qué hacer allí; **Ir al campo** le lleva hasta él. **Enviar** no envía nada mientras falte una parte, ni en el editor ni en la página del presupuesto, donde **Ir al campo** abre el editor en ese campo.
 
 Si el cliente quiere los artículos para un día concreto, indique **Deseado para el**. Ese día vale entonces para cada línea: todas lo muestran, bloqueado, hasta que usted lo borre y dé a las líneas sus propios días. No puede ser anterior a la fecha del presupuesto. Un pedido hecho a partir del presupuesto toma ese día, salvo que ya haya pasado.
@@ -1472,6 +1475,51 @@ El presupuesto, la factura y los pagos quedan exactamente como están: el servic
 Un servicio comprometido directamente se factura desde su página. **Facturarlo** abre una nueva factura con el cliente y la línea del servicio ya escritos: indique el precio, revísela y **Emitir la factura**; la línea emitida queda vinculada al servicio, que se abre de nuevo con la factura en **Facturado en**. Si lo facturó de otro modo, **Vincular una factura** lista las líneas de las facturas emitidas a ese cliente: elija la que lo facturó. Una línea ya vinculada a otro servicio, o la de otro cliente, se rechaza y no se vincula nada.
 
 Si un paso se rechaza porque el servicio ha cambiado entretanto, se vuelve a leer y lo intenta de nuevo; si no llegó respuesta, se reenvía la misma solicitud y el servidor la atiende una sola vez.
+
+<!-- anchor: user.money.from-file -->
+### Importar datos de un archivo
+
+**Público:** Propietario · Administrador/a con el permiso
+
+Viene de otro programa y quiere tener aquí sus clientes, sus proveedores y sus mercancías sin escribirlos uno a uno.
+
+<p><img src="images/user-money-from-file.es.jpg" width="280"></p>
+
+**Pasos**
+
+1. Abra **Datos maestros** y toque [Importar datos de un archivo](app:/settings/master-data/files).
+2. En la tarjeta de lo que importa, toque **Obtener la plantilla**.
+3. Escriba una línea por ficha y guarde la tabla como libro de Excel (.xlsx) o como CSV.
+4. En la misma tarjeta, toque **Elegir un archivo** y tome su tabla.
+5. Toque el botón que dice cuántas líneas se han leído, por ejemplo **Comprobar 8 líneas**.
+6. Lea el resultado: lo que se puede importar, lo que ya existe y las líneas que se rechazan. Todavía no se ha escrito nada.
+7. Toque el botón que dice cuántas fichas se importan, por ejemplo **Importar 6 clientes** o **Pasar 5 artículos a existencias**.
+
+<p><img src="images/user-money-from-file-checked.es.jpg" width="280"></p>
+
+<p><img src="images/user-money-from-file-checked--wide.es.jpg" width="560"></p>
+
+**El orden.** La página muestra cuatro clases de datos en el orden en que se importan: **Clientes**, **Proveedores**, **Artículos**, **Existencias iniciales**. Los artículos van antes que las existencias, porque una línea de existencias nombra su artículo por su número en el sistema anterior.
+
+**La plantilla.** Su primera fila nombra las columnas; déjela como está. Las dos filas siguientes empiezan por # y no se leen: los títulos en su idioma y un ejemplo. Escriba sus propias líneas debajo.
+
+**Las líneas rechazadas.** Cada una dice por qué, por ejemplo porque falta un nombre o porque un número aparece dos veces. Las demás líneas se pueden importar sin ella. **Guardar las líneas rechazadas** le da una tabla solo con esas líneas, cada una con su fila en el archivo y el motivo. Corríjalas en esa tabla e impórtela como cualquier otra.
+
+**Números antiguos y nuevos.** Cuando se han importado clientes, proveedores o artículos, **Guardar los números antiguos y nuevos** le da una tabla con el número en el sistema anterior junto al número actual. En un artículo es el código de barras.
+
+**Anular la importación de un archivo.** Abra el archivo en **Archivos importados hasta ahora** y elija **Más** → **Anular la importación de este archivo**. La aplicación pregunta **¿Anular la importación de este archivo?** y dice qué ocurre. Elija **Anular la importación** o **Dejarlo como está**. Los clientes y los proveedores quedan archivados, los artículos quedan desactivados y las cantidades vuelven a salir de las existencias con un movimiento propio. No se elimina nada, y el mismo archivo se puede importar de nuevo. Mientras una de las fichas esté en uso, por ejemplo un cliente que tiene una factura, la importación no se anula, y la página enumera lo que lo impide.
+
+**Conviene saber**
+
+- Ve las tarjetas de lo que también puede crear a mano: los clientes con **Gestionar clientes facturados**, los proveedores con **Registrar facturas de proveedor**, los artículos con **Entrar y sacar mercancías del almacén**, las existencias iniciales con este derecho y **Aprobar ajustes de existencias**.
+- Los miembros, las reservas, las facturas y las listas de precios no se importan de un archivo, y las columnas son las de la plantilla.
+- Un archivo suele tener como máximo 10.000 líneas; divida uno más largo. El contenido de las líneas suele quedarse 30 días en el servidor; después solo quedan el número en el sistema anterior, el resultado y la ficha. Quien tiene **Editar la configuración del espacio** cambia ambos en [Espacio](app:/workspace-settings?section=business): **Líneas de un archivo de otro sistema** y **Días que se guardan los valores de ese archivo**.
+- Si se corta la conexión, no se pierde nada: **Continuar** sigue donde se detuvo, y nada se importa dos veces.
+
+> **Consejo** En la Demo, **Tomar un ejemplo** en cada tarjeta trae una tabla ya rellenada.
+
+**Véase también:** [Datos maestros](help:user.workspace.settings.master-data) · [Existencias](help:user.money.stock)
+
 <!-- anchor: user.money.stock -->
 ### Existencias
 
@@ -2073,12 +2121,14 @@ Quiere leer una cifra sin dudar de lo que incluye.
 
 Pertenece a varios espacios y quiere ver todas sus facturas, pagos y recordatorios en un solo lugar.
 
+<p><img src="images/user-money-finances.es.jpg" width="280"></p>
+
 **Pasos**
 
 1. Abra [Mis finanzas](app:/me/data?view=finances) en Yo: están en **Mis datos**, detrás de su foto. Desde las finanzas de un espacio, la tarjeta **Sus finanzas en todos sus espacios** también lleva allí.
 2. Elija **Pendiente**, **Pagadas**, **Pagos** o **Recordatorios**.
 3. Si pertenece a varios negocios, pulse uno en la misma línea para ver solo sus documentos. El periodo y el tipo de documento están encima, al final de la línea.
-4. Pulse una factura para abrirla en el negocio que la emitió. **Pagar** la paga en línea; **He pagado**, en su menú de los tres puntos, indica que la pagó de otra manera.
+4. Pulse una factura para abrirla en el negocio que la emitió. **Pagar** la paga en línea; **He pagado**, en su menú de los tres puntos, indica que la pagó de otra manera. En un teléfono, **Pagar** también está en ese menú.
 
 **Conviene saber**
 

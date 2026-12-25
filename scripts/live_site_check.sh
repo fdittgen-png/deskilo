@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Says which build a live site serves and whether it serves it whole. Run by hand, without any
-# access: it only reads public addresses, eight files at a time.
+# access: it only reads public addresses, two files at a time, and rests when the host asks for it.
+# A whole package has about 3,000 files and takes some minutes to half an hour.
 #
 #   scripts/live_site_check.sh https://www.deskilo.org
 #
@@ -76,7 +77,7 @@ elif [ "$code" != 200 ]; then
   fault "/FILES.txt answers $code"
 else
   node "$here/../tool/site/check_files.mjs" --base "$base" --list "$scratch/files.txt" --note "$scratch/build.txt" \
-    --at-once 8 2>&1 || fault 'the files do not match the list (see above)'
+    --at-once 2 2>&1 || fault 'the files do not match the list (see above)'
 fi
 [ "$whole" = yes ] || exit 1
 echo "$base serves the build whole."

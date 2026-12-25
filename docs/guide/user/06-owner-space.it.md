@@ -652,6 +652,8 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 - Vede una scheda solo se può aprirne la schermata: la sua funzionalità è attiva e Lei ne ha il permesso.
 - Un numero che non si può leggere lo dice, con **Riprova**; non è mai mostrato come 0.
 
+**Vedi anche:** [Importare dati da un file](help:user.money.from-file)
+
 <!-- anchor: user.workspace.master-data.measures -->
 #### Misure e imposte
 

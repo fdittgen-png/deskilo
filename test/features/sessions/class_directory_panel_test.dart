@@ -305,6 +305,21 @@ void main() {
     );
   });
 
+  testWidgets('the list says beside the business what time it is there, as the calendar does, only on another clock', (
+    tester,
+  ) async {
+    // UTC+14, a clock no device that runs this keeps
+    await _open(tester, _Directory([_yoga(zone: 'Pacific/Kiritimati')]));
+    expect(find.textContaining(RegExp(r'Studio Lumière, .+ – .+ in Kiritimati')), findsWidgets);
+  });
+
+  testWidgets('the list says no other time where the business keeps the clock of the device', (tester) async {
+    final off = DateTime.utc(2026, 12, 14, 9).toLocal().timeZoneOffset.inHours;
+    await _open(tester, _Directory([_yoga(zone: off == 0 ? 'Etc/UTC' : 'Etc/GMT${off > 0 ? '-' : '+'}${off.abs()}')]));
+    expect(find.textContaining('Studio Lumière'), findsWidgets);
+    expect(find.textContaining(' in '), findsNothing);
+  });
+
   testWidgets('and say it once where both clocks read the same, whatever carried the moment', (tester) async {
     WorkspaceTime.install('Europe/Paris');
     addTearDown(WorkspaceTime.reset);

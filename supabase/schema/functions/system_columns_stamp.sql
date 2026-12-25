@@ -17,8 +17,10 @@ begin
       'created_datetime', old.created_datetime,
       'created_by_user', old.created_by_user);
   end if;
+  -- now() is the start of the transaction: one that waited for the record's creation or for another change started before it.
   patch := patch || jsonb_build_object(
-    'modified_datetime', now(), 'modified_by_user', auth.uid());
+    'modified_datetime', case when tg_op = 'UPDATE' then greatest(now(), old.modified_datetime) else now() end,
+    'modified_by_user', auth.uid());
   if tg_table_name = 'workspaces' then
     patch := patch || jsonb_build_object('company_id', j->'id');
   elsif j ? 'workspace_id' then

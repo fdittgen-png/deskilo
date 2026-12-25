@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 
 import 'resume_places.dart';
 import 'router.dart';
+import 'routes/one_of_each_frame.dart';
 
 /// What the app gives Flutter's Router: the parts of its [GoRouter], the
 /// parser replaced by [_OpenPagesParser]. Kept, one for each router: Router
@@ -65,10 +66,9 @@ class _OpenPagesParser extends RouteInformationParser<RouteMatchList> {
       return SynchronousFuture(open);
     }
     _onRead?.call(routeInformation);
-    return _router.routeInformationParser.parseRouteInformationWithDependencies(
-      routeInformation,
-      context,
-    );
+    return _router.routeInformationParser
+        .parseRouteInformationWithDependencies(routeInformation, context)
+        .then(oneOfEachFrame);
   }
 
   /// The router's report of [configuration], marked as made here.
