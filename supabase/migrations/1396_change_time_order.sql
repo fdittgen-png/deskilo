@@ -49,4 +49,4 @@ end;
 $function$;
 revoke execute on function public.system_columns_stamp() from public, anon;
 
-select public.set_deskilo_schema_version(1395);
+select public.set_deskilo_schema_version(1396);
