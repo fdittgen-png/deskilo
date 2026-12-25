@@ -105,6 +105,13 @@ void main() {
       expect(validateElement(moved, ElementKind.office, 'o1'), isNull);
     });
 
+    test('a desk that stood outside its room before the drag does not refuse it', () {
+      final start = plan().copyWith(desks: [plan().desks.single.copyWith(rect: const GridRect(x: 14, y: 4, w: 12, h: 4))]);
+      final moved = applyOfficeRect(start, 'o1', const GridRect(x: 12, y: 7, w: 20, h: 16));
+      expect(validateElement(moved, ElementKind.office, 'o1'), PlacementProblem.outsideParent);
+      expect(validateElement(moved, ElementKind.office, 'o1', before: start), isNull);
+    });
+
     test('a resize leaves contents in place and validates containment', () {
       final shrunk = applyOfficeRect(
         plan(),
@@ -136,6 +143,24 @@ void main() {
         validateElement(shrunk, ElementKind.desk, 'd1'),
         PlacementProblem.outsideParent,
       );
+    });
+
+    test('a seat that stood over the edge before the drag does not refuse it', () {
+      final start = applySeatPosition(plan(), 's1', 12, 4);
+      expect(validateElement(start, ElementKind.desk, 'd1'), PlacementProblem.outsideParent);
+
+      final moved = applyDeskRect(start, 'd1', const GridRect(x: 6, y: 10, w: 12, h: 4));
+      expect(moved.seats.single.x, 14, reason: 'the seat goes along');
+      expect(validateElement(moved, ElementKind.desk, 'd1', before: start), isNull);
+
+      final out = applyDeskRect(start, 'd1', const GridRect(x: 0, y: 0, w: 12, h: 4));
+      expect(validateElement(out, ElementKind.desk, 'd1', before: start), PlacementProblem.outsideParent,
+          reason: 'the desk itself stays in its room');
+    });
+
+    test('a seat that stood on the desk is still not cut off', () {
+      final shrunk = applyDeskRect(plan(), 'd1', const GridRect(x: 4, y: 4, w: 4, h: 4));
+      expect(validateElement(shrunk, ElementKind.desk, 'd1', before: plan()), PlacementProblem.outsideParent);
     });
 
     test('moving outside the office is rejected', () {

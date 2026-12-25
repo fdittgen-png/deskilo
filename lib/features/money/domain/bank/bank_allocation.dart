@@ -22,6 +22,8 @@ class BankAllocation {
     this.pending = false,
     this.day,
     this.memberId,
+    this.customer = '',
+    this.receiptId,
   });
 
   /// An entry of the line's `allocations`.
@@ -36,6 +38,8 @@ class BankAllocation {
       pending: r.boolOr('pending', fallback: false),
       day: day == null ? null : DateTime.utc(day.year, day.month, day.day),
       memberId: r.stringOrNull('member_id'),
+      customer: r.stringOr('customer'),
+      receiptId: r.stringOrNull('receipt_id'),
     );
   }
 
@@ -56,4 +60,24 @@ class BankAllocation {
 
   /// The customer whose invoice it is: a part's, never the movement's. Null from an older server.
   final String? memberId;
+
+  /// The name on that invoice; empty from an older server.
+  final String customer;
+
+  /// The payment of the movement the part is of: one per customer on a movement spread over several. Null from an older
+  /// server.
+  final String? receiptId;
+
+  /// This part with its customer called [name], as a filmed page shows it.
+  BankAllocation withCustomer(String name) => BankAllocation(
+    invoiceId: invoiceId,
+    number: number,
+    amountCents: amountCents,
+    stillDueCents: stillDueCents,
+    pending: pending,
+    day: day,
+    memberId: memberId,
+    customer: name,
+    receiptId: receiptId,
+  );
 }

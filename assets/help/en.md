@@ -255,20 +255,15 @@ You were given a workspace ID, a QR code or an invitation message, and you want 
 
 **Audience:** Everyone
 
-You run a small business or community and want a workspace of your own. You become its owner at once.
+You run a small business or community and want a workspace of your own. You become its owner at once. The app asks one thing per screen: the name, the place, what you do, how you work, your plan if people book places with you, and a last look before anything is made.
 
-![](assets/help/images/user-start-create.en.b8fa17aa9.jpg)
+![](assets/help/images/user-start-create.en.b03cfc0ae.jpg)
 
 **Steps**
 
-1. Open [Create a workspace](app:/onboarding) from **Create a space** on [Me](app:/me).
-2. Type a **Workspace name**, then tap **Next**. **Use the suggested settings** skips straight to the last step.
-3. On **Where**, choose the **Country**; the **Currency** and **Time zone** follow it, and you can change them.
-4. On the same screen, under **What to create**, pick **One test workspace**, **One real workspace** or **A linked test and real pair**.
-5. On **Start from**, choose **Empty space** to draw your own plan, or a ready-made template.
-6. On **Confirm**, read what will be created and tap **Create workspace**.
-
-![](assets/help/images/user-start-create--where.en.b8fa17aa9.jpg)
+1. Open [Create a workspace](app:/onboarding) from **Create a business** on [Me](app:/me).
+2. Answer each screen and tap **Next**. The parts below say what each one asks; **Back** keeps what you entered.
+3. On the last screen, read what will be created and tap **Create workspace**.
 
 **Good to know**
 
@@ -278,6 +273,55 @@ You run a small business or community and want a workspace of your own. You beco
 - The new space opens as soon as it exists. Setting it up is covered in the owner chapters.
 
 **See also:** [Configure a business with the in-app setup guide](help:user.start.questionnaire) · [The workspace ID](help:user.workspace.code)
+
+#### Name
+
+Type the **Workspace name**. **Use the suggested settings** keeps the country, the currency and the time zone the app proposes, and goes straight to **What do you do?**: only you can answer that.
+
+#### Where
+
+Choose the **Country**; the **Currency** and **Time zone** follow it, and you can change them. Under **What to create**, pick **One test workspace**, **One real workspace** or **A linked test and real pair**.
+
+![](assets/help/images/user-start-create--where.en.b03cfc0ae.jpg)
+
+#### What do you do?
+
+Choose the kind that describes you best. A shop also says what type of shop it is. If you do more than one thing, open **We also do …** and tick the others: each one brings its own questions.
+
+![](assets/help/images/user-start-kind.en.b03cfc0ae.jpg)
+
+#### How do you work?
+
+The questions are filled in with what is usual for your kind. Change what is different. The table names what each kind is asked; **You charge VAT** is asked of every kind, in a country that has VAT.
+
+![](assets/help/images/user-start-work.en.b03cfc0ae.jpg)
+
+| Kind | What it is asked, beside VAT |
+|---|---|
+| Coworking space | You give classes or appointments · You issue invoices · Members owe you money (rent, passes, extras) · You sell at the counter |
+| Studio | People book a place with you · You issue invoices · Members owe you money (rent, passes, extras) · You sell at the counter |
+| Practice | Nothing else |
+| Salon | You issue invoices · You sell at the counter · You keep goods in stock |
+| Freelancer | You give classes or appointments · You make quotes · You take orders · You run projects for customers |
+| Shop | You issue invoices · You sell at the counter · You make quotes · You take orders · You keep goods in stock |
+| Service business | You give classes or appointments · You make quotes · You take orders · You run projects for customers · You keep goods in stock |
+| Association | You give classes or appointments · You issue invoices · Members owe you money (rent, passes, extras) · You sell at the counter |
+
+**You sell at the counter** is asked only in a country whose till rules the app knows. Where nothing is left to ask, this screen is left out.
+
+If you answer yes to **You charge VAT**, your country's usual rate becomes yours. If you answer no, you start as a small business under your country's limit, an association as outside VAT, and your invoices print the sentence of that reason. The step **Legal identity** of the [setup guide](help:user.start.questionnaire) shows you the sentence before the first invoice and lets you give another reason.
+
+#### Your plan
+
+You see this screen only where places are booked: in a coworking space, and in a business that says **People book a place with you**. Each plan is a picture. **Empty plan** comes first and is the one chosen; tap another plan to start from it. **See what is in it** lists what a plan brings.
+
+![](assets/help/images/user-start-plan.en.b03cfc0ae.jpg)
+
+#### Confirm
+
+Read the name, the place, the kind, your answer about VAT, the plan, and what **Comes on** and what **Stays off**. **Change** beside the name, the place or the kind takes you back to that screen, and **Next** returns you here. Nothing is made until you tap **Create workspace**.
+
+![](assets/help/images/user-start-confirm.en.b03cfc0ae.jpg)
 
 ### Find a workspace
 
@@ -318,7 +362,7 @@ You want one place that shows who you are and every space you belong to. **Me** 
 1. Open [Me](app:/me). If you owe money somewhere, a card at the top says **To pay** and opens your finances.
 2. Find your space under **My spaces**. A real space has an **Open workspace** button; a space with a test twin also has **Test space**.
 3. Tap the button to enter. The screen fills with the space's colour, pattern and logo, then the space opens.
-4. Tap **Join with a code** or **Create a space** below the list to add another.
+4. Tap **Join with a code** or **Create a business** below the list to add another.
 
 ![](assets/help/images/user-me-home--card.en.b8fa17aa9.jpg)
 
@@ -516,6 +560,7 @@ You open the space and want to see first what needs you, then the figures you ma
   - Practice and salon: **Appointments ahead**, **Still to be paid**, **Invoiced**, **To pay**.
   - Shop: **Sales today**, **Goods to order again**, **To pay**, **Still to be paid**.
   - Freelancer and service business: **Invoiced**, **Still to be paid**, **Open quotes**, **To pay**.
+  - Association: **Active memberships**, **Still to be paid**, **Waiting for a decision**, **To pay**.
   - Coworking space, and a business that chose no kind: **Seat utilisation**, **Active memberships**, **Invoiced**, **Still to be paid**.
 - A figure whose feature is off, that your role may not read or that has no answer is not among the four: the next one of your kind of business moves up. The one without an answer stands under **More figures** and says why.
 - The tiles you pin stand before the four, and each stands there only once.
@@ -4984,6 +5029,7 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 - **Freelancer** is for one person who sells services to customers: it keeps places off and switches on invoicing, billing customers, quotes and purchases, and never a provider, messages or a public page.
 - **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist, corner shop, wholesale or another shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till; RFID tags are offered, never proposed.
+- **Association** is for a club, an association or a cooperative. It keeps places off and proposes a fee for each member, invoices, purchases, messages, documents and events. An expense or a payment waits for a decision; whoever is alone decides alone.
 - Me names the kind each of your businesses set, beside its country and currency.
 
 **See also:** [Features](help:user.features.processes)
@@ -5721,15 +5767,16 @@ A fee is what a freelance teacher earns for a session or an hour. One statement 
 
 **Steps**
 
-1. Open the teacher from **Practitioners**. Under an engagement that names a supplier, tap **Set a fee** and choose **Per session** or **Per hour**, the amount and the first day, for every service or for one. The fee in force on the day of a session counts.
+1. Open the teacher from **Practitioners**. Under an engagement that names a supplier, tap **Set a fee** and choose **Per session** or **Per hour**, the amount and the first day, for every service or for one. The fee in force on the day of a session counts. With **Share of the worth** you enter a percentage in place of the amount: at 60 % a class worth 149.00, VAT included, earns 89.40. The teacher sees on their statement what each of these classes was worth.
 2. Open **Fee statements** from the menu, choose the month and the supplier, and tap **Make the statement**. Each session is one line with its day, service, minutes, attendance, rate and fee; a session called off stands at 0. **Bring up to date** reads the sessions and the fees again.
-3. Look at **Sessions to settle**: a session without an engagement, without a fee or with its attendance still open is listed there, with the button that leads to what is missing. Settle it, or leave it for the next statement.
+3. Look at **Sessions to settle**: a session without an engagement, without a fee or with its attendance still open is listed there, with the button that leads to what is missing. With a share, a class that somebody has still to pay, or that is not invoiced yet, waits there too. Settle it, or leave it for the next statement.
 4. Tap **Add an adjustment** for an amount beside the sessions, such as travel. A minus sign takes it off.
 5. Once the month is over, tap **Confirm the statement**. The question says what will be owed. After that the lines no longer change, and each teacher reads their own.
 6. When the supplier's invoice comes, enter it under **Purchases**, then tap **Link the supplier’s invoice** on the statement. You can link it before or after confirming.
 
 **Good to know**
 
+- When a payment is refunded or an invoice corrected after the confirmation, the confirmed statement stays as it is. The next open one lists the class under **Classes whose worth changed**, with the worth and the fee then and now. **Take the difference over** opens the correction filled in; nothing is corrected before you save it.
 - What confirming does is set in **Teachers’ fees: when a statement is confirmed**: a bill is made at once, or none is made and the supplier's invoice is awaited. A bill made here is your own record, not the teacher's invoice; it states no tax, and is owed only once a second person approved it.
 - An invoice linked before the bill is approved takes its place. One linked after the approval is filed with it, and must be of the same amount and state no tax. Either way the fees are owed once.
 - **The amounts differ**: if the invoice is of another amount, you see both and the difference. Accept it, and the invoice is what is owed; go back, and nothing changes. If a linked invoice is changed later, the statement shows the difference: correct the bill while it is not approved, or bring the difference onto the next statement as an adjustment.
@@ -6844,6 +6891,8 @@ You want someone to share ownership with you, or to take over if you leave.
 
 You want to price your plans: what a month costs for each share of the days, and what an extra half-day costs.
 
+**Without places**, the page asks for one amount instead: **Monthly fee**, what a member pays each month. There are no shares and no subscription levels. **Day packages** and the price of an extra half-day are there only where places are booked. A business that already has several bands keeps its table.
+
 ![](assets/help/images/user-money-billing-fee-bands--bands.en.b8fa17aa9.jpg)
 
 **Steps**
@@ -6851,7 +6900,7 @@ You want to price your plans: what a month costs for each share of the days, and
 1. Open [Billing](app:/billing) from the menu.
 2. Under **Fee bands**, the table shows each band's range, monthly fee and overage. Tap a band to set its **To %**, **Monthly fee** and **Overage** beside the table, then tap **Apply**.
 3. Tap **Add band** to split the last band. To remove a band, open it and tap **Remove band**.
-4. Choose the **VAT rate** the tariff is taxed at. It is saved with the page.
+4. If you charge VAT, choose the **VAT rate** the tariff is taxed at. It is saved with the page. A business that is not registered for VAT is asked for no rate anywhere.
 5. Tap **Save** to store the bands.
 
 **Good to know**
@@ -6891,6 +6940,7 @@ You want to choose which percentages you offer when you give someone a plan.
 
 **Good to know**
 
+- A business without places, where everybody pays the same, has no levels: it sets one [Monthly fee](help:user.money.billing.fee-bands).
 - The levels you pick are the ones offered in a member's [Subscription](help:user.members.subscription).
 - To remove a level you added, open it and tap **Remove level**.
 
@@ -6920,6 +6970,7 @@ You want to sell blocks of days to members who run out of their allowance.
 
 **Good to know**
 
+- **Day packages** is there only where places are booked.
 - Members whose policy is **Require buying a package** buy these when their days run out.
 - A package that has been sold keeps its price, days and rate. To change them, switch it off and add a new one.
 
@@ -6936,7 +6987,7 @@ You want to add a block of days to your price list.
 **Steps**
 
 1. In [Billing](app:/billing), under **Day packages**, tap **Add package**. Type the name, the days and the price.
-2. Choose its **VAT rate**.
+2. If you charge VAT, choose its **VAT rate**.
 3. Tap **Add package** to add it.
 
 **Good to know**
@@ -7194,10 +7245,9 @@ You want to know, before you rely on it, which invoices DesKilo issues itself an
 
 | Situation | In the app | Outside the app |
 |---|---|---|
-| A space in the European Union, the United Kingdom, Switzerland or Canada, VAT-registered or outside the scope of VAT | Invoices issued, numbered, sent and followed up | — |
+| A space in the European Union, the United Kingdom, Switzerland or Canada, whether it charges VAT or not | Invoices issued, numbered, sent and followed up | — |
 | A desk, an office or a room, whoever the customer is, also abroad | Issued with your VAT: the place of supply is the building | — |
 | A space in another country | Bookings, statements and payments | The invoices, with your accountant |
-| The VAT-exempt regime | — | The invoices, with your accountant |
 | Reverse charge, export, exempt buyer | Recorded on the member | The invoices, with your accountant |
 | E-invoicing | The EN 16931 file, posted to the platform you configure | The choice of platform and what the national scheme asks of you |
 | Accounting | Exports rebuilt from invoices and payments | The ledger, the closing and the accounts |
@@ -7594,7 +7644,7 @@ Your VAT identification number appears on your invoices and e-invoices.
 
 **Good to know**
 
-- The field appears for the exempt and registered regimes. Outside the scope of VAT it is replaced by the company registration number.
+- The field stands beside the company registration number, whatever you answer about VAT. Outside VAT, the registration number identifies you.
 - Your members have their own VAT number in their settings, for their documents.
 
 **See also:** [Company registration number](help:user.money.legal.legal-id)
@@ -7610,13 +7660,14 @@ When no VAT is charged, the law usually wants the reason printed on the invoice.
 **Steps**
 
 1. Open [Legal identity & e-invoicing](app:/legal-identity).
-2. Type the legal basis in **Why no VAT is charged**, for instance "TVA non applicable, art. 293 B du CGI".
-3. Tap **Save**.
+2. Under **Do you charge VAT?**, read the sentence your invoices print. The app takes it from your answer and your country.
+3. For another reason, tap **Use another text** and type it in **Why no VAT is charged**.
+4. Tap **Save**.
 
 **Good to know**
 
-- The app cannot know which basis applies to you. Take the exact wording from your accountant.
-- The wording is printed on the invoice. For now the app does not issue invoices under the exempt regime itself: they are issued outside the app with your accountant.
+- The app proposes the usual sentence. Your accountant confirms that it is the one that applies to you.
+- The sentence is printed on every invoice without VAT, also on those of a small business. The app issues these invoices itself.
 
 **See also:** [VAT regime](help:user.money.vat.regime)
 
@@ -7630,13 +7681,13 @@ If you are outside the scope of VAT, your registration number identifies you on 
 
 **Steps**
 
-1. Set **VAT regime** to **Outside the scope of VAT**.
+1. Under **Do you charge VAT?**, choose **Our activity is outside VAT (association, public body)**.
 2. Type the number in **Company registration number**.
 3. Tap **Save**.
 
 **Good to know**
 
-- Under the other regimes this field is replaced by the VAT number.
+- The field stands beside the VAT number, whatever you answer about VAT.
 - An association usually uses its registration (for instance RNA, or SIRET if assigned).
 
 **See also:** [Trade register](help:user.money.legal.registration)
@@ -9542,6 +9593,7 @@ You want the app to match your business before you set anything up. The first st
 | **Freelancer** | One person selling and invoicing their own services: customers, quotes and invoices, no premises. |
 | **Shop** | Goods bought, kept in stock and sold: an épicerie, a bakery, a butcher, a florist or a corner shop. |
 | **Service business** | Any other business that sells its services. |
+| **Association** | A club, an association or a cooperative with members who pay a fee and a board that decides. |
 
 **Steps**
 
@@ -9559,6 +9611,7 @@ You want the app to match your business before you set anything up. The first st
 - A **Studio**, a **Practice** and a **Salon** also propose **Classes and appointments**, **Session passes**, **Appointments** and **Session notices**; a studio **Classes on request** and **Room reservations** too. A studio offers its services as classes first, a practice or a salon as appointments ([Offered as a session](help:user.money.services.session)).
 - With **Classes and appointments** on, members book the classes of the timetable ([Classes](help:user.sessions.booking)), whole courses, each with its title, its number of sessions and its price ([A course on the timetable](help:user.sessions.timetable.course)), and, with **Appointments** on, a free time ([Appointments](help:user.sessions.appointments)); you can also book for a client ([Book for a client](help:user.sessions.book-for-client)). With **Session passes** on, you sell passes, trials and single sessions with their invoice ([Passes and memberships](help:user.sessions.products)).
 - A **Freelancer** and a **Service business** also propose **Customer quotes** and **Service fulfilment**. A **Shop** proposes its stock, its orders and its till. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till.
+- An **Association** also proposes messages, the **Members directory**, the **Member page**, the **Document library** and the **Events tab**, and no payment provider, public page or quotes.
 
 **See also:** [What kind of business is it? (User Guide)](help:user.workspace.settings.business-kind) · [Switch features on and off](help:user.features.processes)
 
@@ -9604,7 +9657,7 @@ You want to see a whole setup for a business without places, from the kind to th
 1. **What kind of business is it?** Choose **Practice**. The proposal switches places off and keeps invoicing, online payment, messages and the public page on. Tap **Use this**.
 2. **Name, country and time zone.** Name it *Lindner Beratung*, country Germany, currency EUR, time zone Europe/Berlin (see [Country, currency, time zone and language](help:setup.place.where)).
 3. **Opening hours** and **What members may do.** The practice's clients are its members: set the days it is open and what a client may see of their own account. There is no **Places on the plan** step.
-4. **Services.** List what the practice sells, each with a name, a price and the VAT rate (see [A service](help:user.money.services.overview)). There is no **Prices and plans** step: a service has its own price.
+4. **Services.** List what the practice sells, each with a name, a price and, if you charge VAT, the VAT rate (see [A service](help:user.money.services.overview)). There is no **Prices and plans** step: a service has its own price.
 5. **Legal identity.** Choose the VAT regime **VAT-registered (charges VAT)**, enter the registration number and the address, Kastanienallee 12, 10435 Berlin (see [Your legal identity, and what to ask your accountant](help:setup.money.identity)).
 6. **VAT** and **Invoice numbering.** The practice charges German VAT of 19 % and keeps the invoice numbers the app proposes (see [VAT in outline](help:setup.money.vat)).
 7. **The first invoice.** Open [Invoicing](app:/invoices), tap **New**, pick the client and the month, then tap **Issue invoice** (see [Issue an invoice](help:user.invoicing.new-invoice)).
@@ -9702,7 +9755,7 @@ Each of these can be set aside with **Later** and brought back; the list says wh
 
 You want to try things without consequences, then run the real space. A space can be a test, a real one, or a linked pair with the same name.
 
-![](assets/help/images/setup-before-environment.en.b8fa17aa9.jpg)
+![](assets/help/images/setup-before-environment.en.b03cfc0ae.jpg)
 
 | Option | Choose it when | What happens |
 |---|---|---|
@@ -9722,9 +9775,9 @@ You want to try things without consequences, then run the real space. A space ca
 
 **Audience:** Owner
 
-You want a head start without being locked into someone else's choices. When you create a space, **Start from** offers **Empty space** or a ready-made template, and is preselected on *A tiny space*; choose *Empty space* if you want a blank canvas.
+You want a head start without being locked into someone else's choices. Where places are booked, the screen **Your plan** shows every plan as a picture. **Empty plan** comes first and is the one chosen: keep it to draw your own rooms, or tap a ready-made plan such as *A tiny space*. A business without places is not asked for a plan.
 
-![](assets/help/images/setup-before-template.en.b8fa17aa9.jpg)
+![](assets/help/images/setup-before-template.en.b03cfc0ae.jpg)
 
 *The two built-in templates*
 
@@ -10198,7 +10251,7 @@ A level is a step inside one process; an addition is a capability you switch on 
 
 **Audience:** Owner
 
-You run a handful of desks or rooms that people book, and nothing else yet. Create the space with **Empty space** or the template "A tiny space" under **Start from**: two levels, four desks and eight seats, enough to book, scan and browse.
+You run a handful of desks or rooms that people book, and nothing else yet. Create the space and, under **Your plan**, keep **Empty plan** or choose "A tiny space": two levels, four desks and eight seats, enough to book, scan and browse.
 
 The template sets no features, so the space has exactly the 45 Core features of [Core and Platform](help:setup.features.tiers). Nothing is switched on beyond that. For this profile, leave the rest alone:
 
@@ -10959,6 +11012,7 @@ Keep the model in mind. It reads from left to right, and each step feeds the nex
 
 **Good to know**
 
+- If people book no places with you, there is nothing to design: set one [Monthly fee](help:user.money.billing.fee-bands), what a member pays each month.
 - The arithmetic is frozen on every issued document. Changing a price changes next month, never a month already invoiced.
 - Opening hours and closure days decide how many open days a month has, and so the size of the allowance. Set them first.
 - A member with no subscription is for visitors who buy carnets; they cannot be on pay-as-you-go.
@@ -11063,7 +11117,7 @@ The screen is [Legal identity & e-invoicing](app:/legal-identity). Have these re
 - your answer to **Do you charge VAT?**: **Our activity is outside VAT (association, public body)**, **We are below the limit for small businesses** or **We charge VAT**. DesKilo issues invoices for all three;
 - your registration number, and your VAT number if you have one;
 - your postal address, as it appears on your registration;
-- the reason no VAT is charged, if you charge none.
+- the reason no VAT is charged, if you charge none: the app proposes the sentence, and you can give another.
 
 > **Careful** Choosing the regime is a tax decision, not a software setting. An association with no trading activity is normally outside VAT, and the screen warns you if you pick "exempt" for one. Confirm the choice before you issue the first invoice.
 

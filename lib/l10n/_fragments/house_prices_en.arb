@@ -98,5 +98,9 @@
   "houseKindPackage": "Package",
   "@houseKindPackage": {
     "description": "#4005 — a house's first task, naming its prices: houseKindPackage."
+  },
+  "houseNotRegistered": "This business is not registered for VAT: nothing to set here.",
+  "@houseNotRegistered": {
+    "description": "The house's first task: instead of the line about tax rates, where somebody said that the business is not registered for VAT."
   }
 }

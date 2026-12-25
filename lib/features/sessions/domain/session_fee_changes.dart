@@ -53,6 +53,11 @@ class FeeStatementChanges {
       a.feeMinor == b.feeMinor &&
       a.rateMinor == b.rateMinor &&
       a.basis == b.basis &&
+      // the fee may stay the same while what it was reckoned from changed
+      a.sharePoints == b.sharePoints &&
+      a.worthMinor == b.worthMinor &&
+      a.worthMissing.length == b.worthMissing.length &&
+      a.worthMissing.toSet().containsAll(b.worthMissing) &&
       a.minutes == b.minutes &&
       a.startsAt == b.startsAt &&
       a.serviceId == b.serviceId &&

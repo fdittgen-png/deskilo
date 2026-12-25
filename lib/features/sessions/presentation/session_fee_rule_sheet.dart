@@ -2,6 +2,7 @@
 //
 // Setting what a teacher earns under an engagement, changing it, or ending it once a confirmed statement paid with it.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
@@ -16,6 +17,7 @@ import 'session_fee_words.dart';
 const _amount = 'feeAmount';
 const _start = 'feeStart';
 const _end = 'feeEnd';
+const _share = 'feeShare';
 
 /// The day before or after [day] by [days]: a rule keeps the first day it no longer runs, a person names the last it does.
 DateTime? _shifted(DateTime? day, int days) => day == null ? null : DateTime(day.year, day.month, day.day + days);
@@ -82,7 +84,11 @@ Future<bool> showSessionFeeRuleSheet(BuildContext context, FeeRuleTarget target,
 class _FeeRuleEdit {
   _FeeRuleEdit(this.l10n, this.format, this.target, this.rule)
     : fields = FormControllers({
-        _amount: rule == null ? '' : amountInputText(rule.amountMinor, currency: rule.currency, locale: format.locale),
+        // the amount of a share is none, and never shown
+        _amount: rule == null || rule.basis == FeeBasis.share
+            ? ''
+            : amountInputText(rule.amountMinor, currency: rule.currency, locale: format.locale),
+        _share: rule?.sharePoints == null ? '' : format.number(rule!.sharePoints! / 100),
       }),
       basis = rule == null ? FeeBasis.session : rule.basis,
       service = rule?.serviceId,
@@ -130,6 +136,7 @@ class _FeeRuleEdit {
     basis: basis,
     // a rule that paid keeps its amount as it is, whatever the field shows
     amountMinor: locked ? rule!.amountMinor : _typed,
+    sharePoints: locked ? rule!.sharePoints : feeSharePointsOf(fields.text(_share)),
     validFrom: firstRead,
     validUntil: _shifted(last, 1),
   );
@@ -137,6 +144,7 @@ class _FeeRuleEdit {
   /// What keeps the rule from being saved beside those [held], by field.
   Map<String, String> problems(List<SessionFeeRule> held) => switch (feeRuleProblem(draft(), held)) {
     FeeRuleProblem.amount => {_amount: l10n.sessionFeeCorrectFeeMissing},
+    FeeRuleProblem.share => {_share: l10n.sessionFeeShareMissing},
     FeeRuleProblem.start => {_start: l10n.sessionFeeRuleStart},
     FeeRuleProblem.end => {_end: l10n.sessionFeeRuleEnd},
     FeeRuleProblem.overlap => {_start: l10n.refusalSessionFeeRuleOverlap},
@@ -147,7 +155,7 @@ class _FeeRuleEdit {
   List<Widget> paid() => [
     Text(l10n.sessionFeeEndHint(format.calendarDay(rule!.usedUntil!)), key: const ValueKey('fee-rule-used')),
     const FormGap.small(),
-    Text(feeRateWords(l10n, format, rule!.amountMinor, currency, rule!.basis)),
+    Text(feeRateWords(l10n, format, rule!.amountMinor, currency, rule!.basis, sharePoints: rule!.sharePoints)),
   ];
 
   /// The fields of a rule that paid nothing yet.
@@ -165,16 +173,19 @@ class _FeeRuleEdit {
       },
     ),
     const FormGap(),
-    AppAmountField(
-      key: const ValueKey('fee-rule-amount'),
-      controller: fields[_amount],
-      fieldKey: _amount,
-      label: l10n.sessionFeeAmount,
-      currency: currency,
-      allowNegative: false,
-      isRequired: true,
-      autofocus: rule == null,
-    ),
+    if (basis == FeeBasis.share)
+      ..._shareField(refresh)
+    else
+      AppAmountField(
+        key: const ValueKey('fee-rule-amount'),
+        controller: fields[_amount],
+        fieldKey: _amount,
+        label: l10n.sessionFeeAmount,
+        currency: currency,
+        allowNegative: false,
+        isRequired: true,
+        autofocus: rule == null,
+      ),
     if (_services.isNotEmpty) ...[
       const FormGap(),
       AppDropdownField<String>(
@@ -203,6 +214,31 @@ class _FeeRuleEdit {
       },
     ),
   ];
+
+  /// The share, with a class of 100 worked out at what is typed (at 60 % until something is), and what the teacher will read.
+  List<Widget> _shareField(VoidCallback refresh) {
+    final share = feeSharePointsOf(fields.text(_share)) ?? 6000;
+    final worth = format.readAmount('100', currency: currency, allowNegative: false).minor!;
+    return [
+      AppTextField(
+        key: const ValueKey('fee-rule-share'),
+        controller: fields[_share],
+        fieldKey: _share,
+        label: l10n.sessionFeeShareField,
+        helper: l10n.sessionFeeShareHelper(
+          format.money(worth, currency: currency),
+          feeShareText(format, share),
+          format.money(feeShareOf(worth, share), currency: currency),
+        ),
+        suffixText: '%',
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[0-9.,]'))],
+        onChanged: (_) => refresh(),
+      ),
+      const FormGap.small(),
+      Text(l10n.sessionFeeShareRead, key: const ValueKey('fee-rule-share-read')),
+    ];
+  }
 
   /// The last day of the rule; empty while it runs on.
   Widget lastDay(VoidCallback refresh) => AppDateField(

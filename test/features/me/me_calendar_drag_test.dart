@@ -3,6 +3,7 @@
 // The person's own meetings on their calendar: one is carried to another day or made longer and Undo takes it back, one
 // they are only invited to and a date of a business stay where they are, a free time drawn on sets a new meeting there,
 // and one called off or not answered yet says so.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/shortcuts/app_shortcuts.dart';
 import 'package:deskilo/core/shortcuts/shortcut_scope.dart';
 import 'package:deskilo/core/time/clock.dart';
@@ -14,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:schedule_board/schedule_board.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/board_finders.dart';
 import '../../helpers/pump_app.dart';
@@ -41,9 +43,11 @@ class _Calendar implements MeCalendarRepository {
   _Calendar(this.meetings);
 
   final _Meetings meetings;
+  int reads = 0;
 
   @override
   Future<MeCalendarPage> page(DateTime from, DateTime to, {MeCalendarCursor? after, int limit = 200}) async {
+    reads++;
     final planning = _item('Planning', MeCalendarKind.meeting, 13, 10, state: 'organiser');
     final moved = meetings.saved.lastOrNull;
     return MeCalendarPage([
@@ -72,6 +76,9 @@ class _Calendar implements MeCalendarRepository {
 class _Meetings implements MeMeetingRepository {
   final saved = <MeMeetingDraft>[];
 
+  /// Another device changes the meeting between the read and the save.
+  bool changedMeanwhile = false;
+
   @override
   Future<MeMeeting> read(String id) async => MeMeeting(
     id: id,
@@ -84,9 +91,10 @@ class _Meetings implements MeMeetingRepository {
   );
 
   @override
-  Future<String> save(MeMeetingDraft draft) async {
+  Future<MeMeetingSaveAnswer> save(MeMeetingDraft draft) async {
+    if (changedMeanwhile) throw const PostgrestException(message: 'changed', code: DkCode.dk409);
     saved.add(draft);
-    return draft.id ?? 'm-new';
+    return (id: draft.id ?? 'm-new', revision: null, dropped: null);
   }
 
   @override
@@ -99,8 +107,8 @@ class _Meetings implements MeMeetingRepository {
   Future<void> answer(String id, MeMeetingAnswer answer) async {}
 }
 
-Future<_Meetings> _pump(WidgetTester tester) async {
-  final meetings = _Meetings();
+Future<_Meetings> _pump(WidgetTester tester, {_Calendar? calendar}) async {
+  final meetings = calendar?.meetings ?? _Meetings();
   final router = GoRouter(
     initialLocation: '/me/calendar',
     routes: [GoRoute(path: '/me/calendar', builder: (_, _) => MeCalendarScreen(openBusiness: (_, _, _) async {}))],
@@ -112,7 +120,7 @@ Future<_Meetings> _pump(WidgetTester tester) async {
     size: _desk,
     overrides: [
       clockProvider.overrideWithValue(FixedClock(_now)),
-      meCalendarRepositoryProvider.overrideWithValue(_Calendar(meetings)),
+      meCalendarRepositoryProvider.overrideWithValue(calendar ?? _Calendar(meetings)),
       meMeetingRepositoryProvider.overrideWithValue(meetings),
     ],
   );
@@ -138,6 +146,18 @@ void main() {
     await tester.tap(find.text('Undo'));
     await tester.pumpAndSettle();
     expect(meetings.saved.last.startsAt, DateTime(2026, 5, 13, 10));
+  });
+
+  testWidgets('a meeting changed on another device meanwhile stays, says so, and the calendar is read again', (
+    tester,
+  ) async {
+    final calendar = _Calendar(_Meetings()..changedMeanwhile = true);
+    await _pump(tester, calendar: calendar);
+    final before = calendar.reads;
+    await carry(tester, boardEntry('Planning'), Offset(2 * _day(tester), 0));
+    expect(find.textContaining('This meeting was changed on another device'), findsOneWidget);
+    expect(calendar.reads, greaterThan(before));
+    expect(calendar.meetings.saved, isEmpty);
   });
 
   testWidgets('a date that is not mine to move stays, and nothing goes into the past', (tester) async {

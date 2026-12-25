@@ -86,7 +86,7 @@
   "@capabilityBrowserPrefer": {
     "description": "#1660 template_why_match"
   },
-  "templateDetails": "What it holds",
+  "templateDetails": "See what is in it",
   "@templateDetails": {
     "description": "#1660 template_why_match"
   },

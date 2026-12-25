@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import 'bank_line_ends.dart';
+import 'bank_line_split.dart';
 import 'bank_statement_demo_seed.dart';
 import 'bank_unmatch_in.dart';
 import 'demo_bank_domain.dart';
@@ -264,16 +265,5 @@ mixin DemoBankSupplierRefunds
     requireNoRefund(lineId);
     requireNoRefund(otherLineId);
     return super.pairLines(lineId, otherLineId: otherLineId, requestId: requestId);
-  }
-
-  @override
-  Future<BankLineStatus?> allocateLine(
-    String lineId, {
-    required List<BankSplitPart> parts,
-    required String note,
-    required String requestId,
-  }) async {
-    requireNoRefund(lineId);
-    return super.allocateLine(lineId, parts: parts, note: note, requestId: requestId);
   }
 }

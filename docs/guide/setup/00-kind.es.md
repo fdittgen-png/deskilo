@@ -28,6 +28,7 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El pr
 | **Profesional independiente** | Una persona que vende y factura sus propios servicios: clientes, presupuestos y facturas, sin local. |
 | **Tienda** | Mercancías compradas, guardadas en stock y vendidas: una tienda de comestibles, una panadería, una carnicería, una floristería o una tienda de barrio. |
 | **Empresa de servicios** | Cualquier otro negocio que vende sus servicios. |
+| **Asociación** | Un club, una asociación o una cooperativa con socios que pagan una cuota y una junta que decide. |
 
 **Pasos**
 
@@ -45,6 +46,7 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El pr
 - **Estudio**, **Consulta** y **Salón** proponen además **Clases y citas**, **Bonos de sesiones**, **Citas** y **Avisos de sesión**; un estudio, también **Clases bajo solicitud** y **Reservas de salas**. Un estudio ofrece sus servicios primero como clases, una consulta o un salón como citas ([Ofrecido como sesión](help:user.money.services.session)).
 - Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](help:user.sessions.booking)), cursos completos, cada uno con su título, su número de sesiones y su precio ([Un curso en el horario](help:user.sessions.timetable.course)), y, con **Citas**, una hora libre ([Citas](help:user.sessions.appointments)); también puede reservar para un cliente ([Reservar para un cliente](help:user.sessions.book-for-client)). Con **Bonos de sesiones**, vende bonos, pruebas y sesiones sueltas con su factura ([Bonos y membresías](help:user.sessions.products)).
 - **Profesional independiente** y **Empresa de servicios** proponen además **Presupuestos de clientes** y **Seguimiento de servicios**. **Tienda** propone su stock, sus pedidos y su caja. La caja (**Tickets de caja**, **Sesiones de caja y cierre del día**) se propone a cada tienda y se activa en Francia, Alemania y España, los países donde la aplicación tiene una caja.
+- Una **Asociación** propone además los mensajes, el **Directorio de miembros**, la **Ficha de socio**, la **Biblioteca de documentos** y la **Pestaña Eventos**, sin proveedor de pagos, página pública ni presupuestos.
 
 **Véase también:** [¿Qué tipo de negocio es? (Guía de usuario)](help:user.workspace.settings.business-kind) · [Activar o desactivar procesos enteros](help:user.features.processes)
 
@@ -92,7 +94,7 @@ Quiere ver una configuración entera para un negocio sin plazas, desde el tipo h
 1. **¿Qué tipo de negocio es?** Elija **Consulta**. La propuesta desactiva las plazas y deja activadas la facturación, el pago en línea, los mensajes y la página pública. Pulse **Usar esto**.
 2. **Nombre, país y zona horaria.** Llámela *Lindner Beratung*, país Alemania, moneda EUR, zona horaria Europe/Berlin (véase [País, moneda, zona horaria e idioma](help:setup.place.where)).
 3. **Horario de apertura** y **Qué pueden hacer los miembros.** Los clientes de la consulta son sus miembros: fije los días de apertura y lo que un cliente ve de su propia cuenta. No hay un paso **Puestos en el plano**.
-4. **Servicios.** Liste lo que vende la consulta, cada uno con nombre, precio y tipo de IVA (véase [Un servicio](help:user.money.services.overview)). No hay un paso **Precios y planes**: un servicio tiene su propio precio.
+4. **Servicios.** Liste lo que vende la consulta, cada uno con nombre, precio y, si cobra IVA, el tipo de IVA (véase [Un servicio](help:user.money.services.overview)). No hay un paso **Precios y planes**: un servicio tiene su propio precio.
 5. **Identidad legal.** Elija el régimen de IVA **Sujeto a IVA (cobra IVA)**, introduzca el número de registro y la dirección, Kastanienallee 12, 10435 Berlín (véase [Su identidad legal y qué preguntar a su gestor](help:setup.money.identity)).
 6. **IVA** y **Numeración de facturas.** La consulta cobra el IVA alemán del 19 % y conserva la numeración de facturas que propone la aplicación (véase [El IVA a grandes rasgos](help:setup.money.vat)).
 7. **La primera factura.** Abra [Facturación](app:/invoices), pulse **Nueva**, elija al cliente y el mes y pulse **Emitir factura** (véase [Emitir una factura](help:user.invoicing.new-invoice)).

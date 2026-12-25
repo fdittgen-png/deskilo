@@ -3,7 +3,7 @@
 CREATE OR REPLACE FUNCTION public.bank_receipt_credits(p_ledger_id uuid)
  RETURNS TABLE(ledger_id uuid, waiting boolean)
  LANGUAGE sql
- STABLE
+ STABLE ROWS 1
  SET search_path TO 'public'
 AS $function$
   with recursive credits(ledger_id, waiting) as (

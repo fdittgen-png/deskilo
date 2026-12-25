@@ -35,11 +35,15 @@ final class AdjustmentChange extends FeeLineChange {
 
 /// What a session confirmed before should have been paid: the server writes the amount that is missing, or too much.
 final class CorrectionChange extends FeeLineChange {
-  const CorrectionChange({required this.lineId, required this.feeMinor, required this.label});
+  const CorrectionChange({required this.lineId, required this.feeMinor, required this.label, this.worthMinor});
 
   final String lineId;
   final int feeMinor;
   final String label;
+
+  /// The worth of the class [feeMinor] was reckoned from; null when a person said the fee. One that is no longer the worth of
+  /// now is refused.
+  final int? worthMinor;
 
   @override
   Map<String, Object?> toJson() => {
@@ -47,6 +51,7 @@ final class CorrectionChange extends FeeLineChange {
     'corrects_line_id': lineId,
     'fee_minor': feeMinor,
     'label': label,
+    if (worthMinor != null) 'worth_minor': worthMinor,
   };
 }
 

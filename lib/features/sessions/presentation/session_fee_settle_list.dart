@@ -20,6 +20,7 @@ import '../providers/session_providers.dart'
     show sessionEngagementCommandsProvider;
 import 'practitioner_engagement_words.dart';
 import 'session_fee_rule_sheet.dart';
+import 'session_fee_words.dart' show feeWorthGapWords;
 import 'session_refused_text.dart';
 
 /// The [sessions] still to settle of a statement in [currency]; [onSettled] runs after one may have been.
@@ -172,8 +173,11 @@ class _ToSettle extends ConsumerWidget {
             ),
         ],
       ),
-      FeeSettleReason.notClosed => (
-        l10n.sessionFeeSettleAttendance,
+      // who has still to pay stands on the roster of the class, as an open attendance does
+      FeeSettleReason.notClosed || FeeSettleReason.worthOpen => (
+        session.reason == FeeSettleReason.notClosed
+            ? l10n.sessionFeeSettleAttendance
+            : l10n.sessionFeeSettleWorth(feeWorthGapWords(l10n, session.worthMissing)),
         [
           if (held.contains(WorkspacePermission.viewRoster))
             _way(

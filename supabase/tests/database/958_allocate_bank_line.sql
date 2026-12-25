@@ -5,7 +5,7 @@
 -- 100.00 left; two invoices in full; a rest that stays credit and is used later; a part paid from the receipt and from a
 -- credit made from it. One receipt is one ledger credit. The same request answers its first answer and writes nothing.
 -- Undoing B keeps A and writes one record; the line then names an invoice it still pays, or none, and the undoing of the
--- whole line goes on from there. Each refusal writes nothing: an amount due that changed (DK409), another customer,
+-- whole line goes on from there. Each refusal writes nothing: an amount due that changed (DK409), another customer (DKB04),
 -- another currency, more than is left (a credit of another transfer is not counted), more than is due, an invoice twice,
 -- no part, a part of zero or less (DKB02), a request id used for something else (DKG30), a match or a credit that awaits
 -- its approval, a line set aside (DKB01), a credit note's match and a declared part (DKB04), a plain member and a reader
@@ -290,10 +290,9 @@ select is(pg_temp.says('mixed') || ', ' || (select count(*) from public.bank_lin
 select is(pg_temp.split_refused('small', pg_temp.parts('L:5000:5000'), 20), 'DKB02',
           'the customer''s credit of another transfer is not counted: more than is left is refused');
 select is(pg_temp.split_refused('refused', pg_temp.parts('L:5001:5000'), 20), 'DKB02', 'more than is due is refused');
-select is(pg_temp.split_refused('refused', pg_temp.parts('L:5000:5000, OTHER:1000:5000'), 20), 'DKB02',
-          'the invoice of another customer is refused beside the first');
-select is(pg_temp.split_refused('rest', pg_temp.parts('OTHER:1000:5000'), 20), 'DKB02',
-          'and on a receipt already recorded as a customer''s');
+select is(pg_temp.split_refused('rest', pg_temp.parts('L:5000:5000, OTHER:1000:5000'), 20), 'DKB04',
+          'on a receipt recorded whole as one customer''s the invoice of another is refused beside the first');
+select is(pg_temp.split_refused('rest', pg_temp.parts('OTHER:1000:5000'), 20), 'DKB04', 'and alone');
 select is(pg_temp.split_refused('usd', pg_temp.parts('L:5000:5000'), 20), 'DKB02', 'another currency is refused');
 select is(pg_temp.split_refused('refused', pg_temp.parts('L:1000:5000, L:2000:5000'), 20), 'DKB02', 'an invoice twice is refused');
 select is(pg_temp.split_refused('refused', '[]'::jsonb, 20), 'DKB02', 'no part is refused');

@@ -268,20 +268,15 @@ Ha ricevuto un ID dello spazio, un codice QR o un messaggio di invito e vuole en
 
 **Destinatari:** Tutti
 
-Dirige una comunità e vuole uno spazio tutto suo. Ne diventa subito il proprietario.
+Gestisce una piccola attività o dirige una comunità e vuole uno spazio tutto Suo. Ne diventa subito il proprietario. L'app chiede una cosa per schermata: il nome, il luogo, di cosa si occupa, come lavora, la Sua planimetria se da Lei si prenotano posti, e mostra tutto un'ultima volta prima di creare qualcosa.
 
-<p><img src="images/user-start-create.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-create.it.b03cfc0ae.jpg" width="280"></p>
 
 **Passaggi**
 
-1. Apra [Crea uno spazio](https://fdittgen-png.github.io/deskilo/#/onboarding) da **Crea uno spazio** su [Io](https://fdittgen-png.github.io/deskilo/#/me).
-2. Digiti un **Nome dello spazio**, poi tocchi **Avanti**. **Usa le impostazioni proposte** salta direttamente all'ultimo passaggio.
-3. In **Dove**, scelga il **Paese**; la **Valuta** e il **Fuso orario** ne conseguono e può modificarli.
-4. Nella stessa schermata, sotto **Cosa creare**, scelga **Uno spazio di prova**, **Uno spazio reale** o **Una coppia collegata di prova e reale**.
-5. In **Partire da**, scelga **Spazio vuoto** per disegnare la sua piantina, oppure un modello già pronto.
-6. In **Conferma**, legga ciò che verrà creato e tocchi **Crea spazio**.
-
-<p><img src="images/user-start-create--where.it.b8fa17aa9.jpg" width="280"></p>
+1. Apra [Crea uno spazio](https://fdittgen-png.github.io/deskilo/#/onboarding) da **Crea un'attività** su [Io](https://fdittgen-png.github.io/deskilo/#/me).
+2. Risponda a ogni schermata e tocchi **Avanti**. Le parti qui sotto dicono che cosa chiede ciascuna; **Indietro** conserva ciò che ha inserito.
+3. Nell'ultima schermata, legga ciò che verrà creato e tocchi **Crea spazio**.
 
 **Da sapere**
 
@@ -291,6 +286,61 @@ Dirige una comunità e vuole uno spazio tutto suo. Ne diventa subito il propriet
 - Il nuovo spazio si apre non appena esiste. La sua configurazione è trattata nei capitoli per i proprietari.
 
 **Vedi anche:** [Configurare un'attività con la configurazione guidata dell'app](#configurare-unattività-con-la-configurazione-guidata-dellapp) · [L'ID dello spazio](#lid-dello-spazio-di-lavoro)
+
+<!-- anchor: user.start.create.name -->
+#### Nome
+
+Digiti il **Nome dello spazio**. **Usa le impostazioni proposte** mantiene il paese, la valuta e il fuso orario proposti dall'app e porta direttamente a **Di cosa si occupa?**: a questo può rispondere solo Lei.
+
+<!-- anchor: user.start.create.where -->
+#### Dove
+
+Scelga il **Paese**; la **Valuta** e il **Fuso orario** ne conseguono e può modificarli. Sotto **Cosa creare**, scelga **Uno spazio di prova**, **Uno spazio reale** o **Una coppia collegata di prova e reale**.
+
+<p><img src="images/user-start-create--where.it.b03cfc0ae.jpg" width="280"></p>
+
+<!-- anchor: user.start.create.kind -->
+#### Di cosa si occupa?
+
+Scelga l'attività che La descrive meglio. Un negozio indica anche di che tipo è. Se fa più di una cosa, apra **Facciamo anche …** e spunti le altre: ognuna porta le proprie domande.
+
+<p><img src="images/user-start-kind.it.b03cfc0ae.jpg" width="280"></p>
+
+<!-- anchor: user.start.create.work -->
+#### Come lavora?
+
+Le domande sono compilate con ciò che è consueto per la Sua attività. Modifichi ciò che per Lei è diverso. La tabella dice che cosa si chiede a ogni attività; **Addebita l’IVA** si chiede a tutte, in un paese che ha l'IVA.
+
+<p><img src="images/user-start-work.it.b03cfc0ae.jpg" width="280"></p>
+
+| Attività | Che cosa le si chiede, oltre all'IVA |
+|---|---|
+| Spazio di coworking | Offre lezioni o appuntamenti · Emette fatture · I membri Le devono denaro (affitto, carnet, extra) · Vende al banco |
+| Studio | Da Lei si prenotano posti · Emette fatture · I membri Le devono denaro (affitto, carnet, extra) · Vende al banco |
+| Ambulatorio | Nient’altro |
+| Salone | Emette fatture · Vende al banco · Tiene merce in magazzino |
+| Libero professionista | Offre lezioni o appuntamenti · Fa preventivi · Riceve ordini · Segue progetti per i clienti |
+| Negozio | Emette fatture · Vende al banco · Fa preventivi · Riceve ordini · Tiene merce in magazzino |
+| Impresa di servizi | Offre lezioni o appuntamenti · Fa preventivi · Riceve ordini · Segue progetti per i clienti · Tiene merce in magazzino |
+| Associazione | Offre lezioni o appuntamenti · Emette fatture · I membri Le devono denaro (affitto, carnet, extra) · Vende al banco |
+
+**Vende al banco** si chiede solo in un paese di cui l'app conosce le regole di cassa. Quando non resta nulla da chiedere, questa schermata non compare.
+
+Se risponde sì a **Addebita l’IVA**, l'aliquota abituale del Suo paese diventa la Sua. Se risponde no, inizia come piccola impresa sotto il limite del Suo paese, un'associazione come fuori campo IVA, e le Sue fatture stampano la frase di quel motivo. Il passaggio **Identità legale** della [configurazione guidata](#configurare-unattività-con-la-configurazione-guidata-dellapp) Le mostra la frase prima della prima fattura e Le permette di indicare un altro motivo.
+
+<!-- anchor: user.start.create.plan -->
+#### La Sua planimetria
+
+Vede questa schermata solo dove si prenotano posti: in uno spazio di coworking e in un'attività che risponde sì a **Da Lei si prenotano posti**. Ogni pianta è un'immagine. **Pianta vuota** viene per prima ed è quella scelta; tocchi un'altra pianta per partire da quella. **Vedere il contenuto** mostra che cosa porta una pianta.
+
+<p><img src="images/user-start-plan.it.b03cfc0ae.jpg" width="280"></p>
+
+<!-- anchor: user.start.create.confirm -->
+#### Conferma
+
+Legga il nome, il luogo, l'attività, la Sua risposta sull'IVA, la pianta e gli elenchi **Si attiva** e **Resta disattivato**. **Modifica**, accanto al nome, al luogo o all'attività, La riporta a quella schermata, e **Avanti** La fa tornare qui. Non si crea nulla finché non tocca **Crea spazio**.
+
+<p><img src="images/user-start-confirm.it.b03cfc0ae.jpg" width="280"></p>
 
 <!-- anchor: user.start.find -->
 ### Trovare uno spazio
@@ -333,7 +383,7 @@ Vuole un solo posto che mostri chi è e tutti gli spazi a cui appartiene. **Io**
 1. Apra [Io](https://fdittgen-png.github.io/deskilo/#/me). Se deve del denaro da qualche parte, una scheda in alto indica **Da pagare** e apre le sue finanze.
 2. Trovi il suo spazio sotto **I miei spazi**. Uno spazio reale ha un pulsante **Apri spazio**; uno spazio con un gemello di prova ha anche **Spazio di prova**.
 3. Tocchi il pulsante per entrare. Lo schermo si riempie del colore, del motivo e del logo dello spazio, poi lo spazio si apre.
-4. Tocchi **Entra con un codice** o **Crea uno spazio** sotto l'elenco per aggiungerne un altro.
+4. Tocchi **Entra con un codice** o **Crea un'attività** sotto l'elenco per aggiungerne un altro.
 
 <p><img src="images/user-me-home--card.it.b8fa17aa9.jpg" width="280"></p>
 
@@ -538,6 +588,7 @@ Apre lo spazio e vuole vedere prima ciò che La aspetta, poi le cifre che può l
   - Ambulatorio e salone: **Prossimi appuntamenti**, **Ancora da incassare**, **Fatturato**, **Da pagare**.
   - Negozio: **Vendite di oggi**, **Articoli da riordinare**, **Da pagare**, **Ancora da incassare**.
   - Libero professionista e impresa di servizi: **Fatturato**, **Ancora da incassare**, **Preventivi aperti**, **Da pagare**.
+  - Associazione: **Iscrizioni attive**, **Ancora da incassare**, **In attesa di una decisione**, **Da pagare**.
   - Spazio di coworking, e attività senza un tipo scelto: **Occupazione dei posti**, **Iscrizioni attive**, **Fatturato**, **Ancora da incassare**.
 - Una cifra la cui funzione è disattivata, che il Suo ruolo non può leggere o che non ha risposta non è tra le quattro: la successiva per il Suo tipo di attività prende il suo posto. Quella senza risposta sta sotto **Altre cifre** e dice perché.
 - I riquadri che fissa vengono prima delle quattro, e ciascuno vi compare una sola volta.
@@ -5225,6 +5276,7 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 - **Libero professionista** è per una persona che vende servizi ai clienti: tiene disattivati i luoghi e attiva la fatturazione, i clienti di fatturazione, i preventivi e gli acquisti, mai un fornitore, i messaggi o una pagina pubblica.
 - **Negozio** è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il **tipo di negozio** — alimentari, panificio, macelleria, fiorista, negozio di quartiere, ingrosso o altro negozio: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi **La merce si vende a peso** nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa; i tag RFID sono offerti, mai proposti.
+- **Associazione** è per un club, un’associazione o una cooperativa. Tiene disattivati i luoghi e propone una quota per membro, le fatture, gli acquisti, i messaggi, i documenti e gli eventi. Una spesa o un pagamento attende una decisione; chi è solo decide da solo.
 - Me indica il tipo che ciascuna delle sue attività ha scelto, accanto al paese e alla valuta.
 
 **Vedi anche:** [Funzioni](#attivare-o-disattivare-interi-processi)
@@ -6000,15 +6052,16 @@ Un compenso è ciò che un professionista esterno guadagna per una sessione o pe
 
 **Passaggi**
 
-1. Apra la persona da **Professionisti**. Sotto un incarico che indica un fornitore, tocchi **Fissa un compenso** e scelga **Per sessione** o **All’ora**, l'importo e il primo giorno, per ogni servizio o per uno solo. Conta il compenso in vigore il giorno della sessione.
+1. Apra la persona da **Professionisti**. Sotto un incarico che indica un fornitore, tocchi **Fissa un compenso** e scelga **Per sessione** o **All’ora**, l'importo e il primo giorno, per ogni servizio o per uno solo. Conta il compenso in vigore il giorno della sessione. Con **Quota del valore** inserisce una percentuale al posto dell’importo: al 60 %, una sessione del valore di 149,00, IVA inclusa, dà un compenso di 89,40. L’insegnante vede sul proprio rendiconto il valore di ciascuna di queste sessioni.
 2. Apra **Rendiconti dei compensi** dal menu, scelga il mese e il fornitore, e tocchi **Prepara il rendiconto**. Ogni sessione è una riga con giorno, servizio, minuti, presenze, tariffa e compenso; una sessione annullata compare a 0. **Aggiorna** rilegge le sessioni e i compensi.
-3. Guardi **Sessioni da definire**: vi compare una sessione senza incarico, senza compenso o con le presenze ancora aperte, con il pulsante che porta a ciò che manca. La definisca, oppure la lasci al prossimo rendiconto.
+3. Guardi **Sessioni da definire**: vi compare una sessione senza incarico, senza compenso o con le presenze ancora aperte, con il pulsante che porta a ciò che manca. Con una quota, vi attende anche una sessione che qualcuno deve ancora pagare o che non è ancora fatturata. La definisca, oppure la lasci al prossimo rendiconto.
 4. Tocchi **Aggiungi una rettifica** per un importo a parte rispetto alle sessioni, come una trasferta. Con un segno meno viene detratto.
 5. Quando il mese è finito, tocchi **Conferma il rendiconto**. La domanda dice che cosa sarà dovuto. Dopo, le righe non cambiano più, e ogni professionista legge le proprie.
 6. Quando arriva la fattura del fornitore, la registri in **Acquisti**, poi tocchi **Collega la fattura del fornitore** sul rendiconto. Può collegarla prima o dopo la conferma.
 
 **Da sapere**
 
+- Se dopo la conferma un pagamento viene rimborsato o una fattura corretta, il rendiconto confermato resta com’è. Il successivo aperto indica la sessione sotto **Sessioni con valore cambiato**, con il valore e il compenso di allora e di ora. **Riporta la differenza** apre la rettifica già compilata; nulla viene corretto finché Lei non la salva.
 - L'effetto della conferma si sceglie in **Compensi: alla conferma di un rendiconto**: viene creato subito un documento, oppure non se ne crea nessuno e si attende la fattura del fornitore. Il documento creato qui è una Sua registrazione, non la fattura del professionista; non indica imposte ed è dovuto solo quando una seconda persona lo ha approvato.
 - Una fattura collegata prima dell'approvazione prende il posto del documento. Una collegata dopo vi viene allegata, e deve essere dello stesso importo e non indicare imposte. In entrambi i casi i compensi sono dovuti una volta sola.
 - **Gli importi differiscono**: se la fattura ha un altro importo, Lei vede entrambi e la differenza. Se la accetta, è dovuta la fattura; se torna indietro, non cambia nulla. Se una fattura collegata viene modificata in seguito, il rendiconto mostra la differenza: corregga il documento finché non è approvato, oppure riporti la differenza nel prossimo rendiconto come rettifica.
@@ -7175,6 +7228,8 @@ Vuole che qualcuno condivida la proprietà con Lei, oppure subentri se Lei se ne
 
 Vuole fissare il prezzo dei Suoi piani: quanto costa un mese per ogni quota di giorni e quanto costa una mezza giornata extra.
 
+**Senza posti**, la pagina chiede un solo importo: **Canone mensile**, quanto paga un membro ogni mese. In tal caso non ci sono quote né livelli di abbonamento. **Pacchetti di giorni** e il prezzo di una mezza giornata extra compaiono solo dove si prenotano posti. Un'attività che ha già più fasce mantiene la sua tabella.
+
 <p><img src="images/user-money-billing-fee-bands--bands.it.b8fa17aa9.jpg" width="280"></p>
 
 **Passaggi**
@@ -7182,7 +7237,7 @@ Vuole fissare il prezzo dei Suoi piani: quanto costa un mese per ogni quota di g
 1. Apra [Fatturazione](https://fdittgen-png.github.io/deskilo/#/billing) dal menu.
 2. Sotto **Fasce tariffarie**, la tabella mostra l'intervallo, il canone mensile e l'eccedenza di ogni fascia. Tocchi una fascia per impostare **Fino a %**, **Canone mensile** ed **Eccedenza** accanto alla tabella, poi tocchi **Applica**.
 3. Tocchi **Aggiungi fascia** per dividere l'ultima fascia. Per eliminare una fascia, la apra e tocchi **Rimuovi fascia**.
-4. Scelga l'**Aliquota IVA** a cui è tassata la tariffa. Viene salvata con la pagina.
+4. Se addebita l'IVA, scelga l'**Aliquota IVA** a cui è tassata la tariffa. Viene salvata con la pagina. A un'attività non registrata ai fini IVA non si chiede alcuna aliquota, da nessuna parte.
 5. Tocchi **Salva** per salvare le fasce.
 
 **Da sapere**
@@ -7226,6 +7281,7 @@ Vuole scegliere quali percentuali offrire quando assegna un piano a qualcuno.
 
 **Da sapere**
 
+- Un'attività senza posti, dove tutti pagano lo stesso, non ha livelli: fissa un solo [Canone mensile](#fasce-tariffarie).
 - I livelli che sceglie sono quelli proposti nell'[Abbonamento](#labbonamento-di-un-membro) di un membro.
 - Per rimuovere un livello che ha aggiunto, lo apra e tocchi **Rimuovi il livello**.
 
@@ -7258,6 +7314,7 @@ Vuole vendere blocchi di giorni ai membri che hanno esaurito la loro disponibili
 
 **Da sapere**
 
+- **Pacchetti di giorni** compare solo dove si prenotano posti.
 - I membri la cui regola è **Richiedi l'acquisto di un pacchetto** li acquistano quando i loro giorni finiscono.
 - Un pacchetto già venduto conserva prezzo, giorni e aliquota. Per cambiarli, lo disattivi e ne aggiunga uno nuovo.
 
@@ -7275,7 +7332,7 @@ Vuole aggiungere un blocco di giorni al Suo listino.
 **Passaggi**
 
 1. In [Fatturazione](https://fdittgen-png.github.io/deskilo/#/billing), sotto **Pacchetti di giorni**, tocchi **Aggiungi pacchetto**. Digiti il nome, i giorni e il prezzo.
-2. Scelga la sua **Aliquota IVA**.
+2. Se addebita l'IVA, scelga la sua **Aliquota IVA**.
 3. Tocchi **Aggiungi pacchetto** per aggiungerlo.
 
 **Da sapere**
@@ -7559,10 +7616,9 @@ Vuole sapere, prima di affidarsi, quali fatture DesKilo emette da sé e quali co
 
 | Situazione | Nell'app | Fuori dall'app |
 |---|---|---|
-| Uno spazio nell'Unione europea, nel Regno Unito, in Svizzera o in Canada, soggetto a IVA o fuori dal campo dell'IVA | Fatture emesse, numerate, inviate e seguite | — |
+| Uno spazio nell'Unione europea, nel Regno Unito, in Svizzera o in Canada, che addebiti l'IVA o no | Fatture emesse, numerate, inviate e seguite | — |
 | Una postazione, un ufficio o una sala, qualunque sia il cliente, anche all'estero | Emesse con la Sua IVA: il luogo della prestazione è l'edificio | — |
 | Uno spazio in un altro paese | Prenotazioni, estratti e pagamenti | Le fatture, con il Suo commercialista |
-| Il regime esente da IVA | — | Le fatture, con il Suo commercialista |
 | Inversione contabile, esportazione, acquirente esente | Registrato sul membro | Le fatture, con il Suo commercialista |
 | Fattura elettronica | Il file EN 16931, inviato alla piattaforma che configura | La scelta della piattaforma e ciò che il sistema nazionale Le chiede |
 | Contabilità | Esportazioni ricostruite da fatture e pagamenti | Il libro mastro, la chiusura e i conti |
@@ -7977,7 +8033,7 @@ Il Suo numero di identificazione IVA compare sulle Sue fatture e fatture elettro
 
 **Da sapere**
 
-- Il campo compare per i regimi esente e soggetto IVA. Fuori dal campo di applicazione dell'IVA è sostituito dal numero di registrazione.
+- Il campo sta accanto al numero di registrazione, qualunque cosa risponda sull'IVA. Fuori campo IVA, La identifica il numero di registrazione.
 - I Suoi membri hanno una propria partita IVA nelle loro impostazioni, per i loro documenti.
 
 **Vedi anche:** [Numero di registrazione](#numero-di-registrazione)
@@ -7994,13 +8050,14 @@ Quando non si applica l'IVA, la legge di solito vuole che il motivo sia stampato
 **Passaggi**
 
 1. Apra [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
-2. Digiti il fondamento giuridico in **Motivo del mancato addebito dell'IVA**, ad esempio «TVA non applicable, art. 293 B du CGI».
-3. Tocchi **Salva**.
+2. Sotto **Addebita l’IVA?**, legga la frase che le Sue fatture stampano. L'app la prende dalla Sua risposta e dal Suo paese.
+3. Per un altro motivo, tocchi **Usare un altro testo** e lo digiti in **Motivo del mancato addebito dell'IVA**.
+4. Tocchi **Salva**.
 
 **Da sapere**
 
-- L'app non può sapere quale fondamento si applichi a Lei. Prenda la dicitura esatta dal Suo commercialista.
-- La dicitura viene stampata sulla fattura. Per ora l'app non emette direttamente fatture con il regime esente: si emettono fuori dall'app con il Suo commercialista.
+- L'app propone la frase consueta. Il Suo commercialista conferma che è quella che si applica a Lei.
+- La frase è stampata su ogni fattura senza IVA, anche su quelle di una piccola impresa. L'app emette direttamente queste fatture.
 
 **Vedi anche:** [Regime IVA](#regime-iva)
 
@@ -8015,13 +8072,13 @@ Se è fuori dal campo di applicazione dell'IVA, il Suo numero di registrazione L
 
 **Passaggi**
 
-1. Imposti il **Regime IVA** su **Fuori dal campo di applicazione dell'IVA**.
+1. Sotto **Addebita l’IVA?**, scelga **La nostra attività è fuori campo IVA (associazione, ente pubblico)**.
 2. Digiti il numero in **Numero di registrazione**.
 3. Tocchi **Salva**.
 
 **Da sapere**
 
-- Con gli altri regimi questo campo è sostituito dalla partita IVA.
+- Il campo sta accanto alla partita IVA, qualunque cosa risponda sull'IVA.
 - Un'associazione usa di solito la propria registrazione (ad esempio RNA, o SIRET se assegnato).
 
 **Vedi anche:** [Registro delle imprese](#registro-delle-imprese)

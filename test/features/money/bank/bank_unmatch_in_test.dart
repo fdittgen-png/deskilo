@@ -18,7 +18,7 @@
 // period (DKB06),
 // a match still awaiting its validation and a movement that settles nothing
 // (DKB01), money out (DKB02), a request id used for another line and no
-// reason (22023).
+// reason (DKG30, DKB02).
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
@@ -176,8 +176,8 @@ void main() {
     expect(bank.unmatches, hasLength(1));
     final fifth = (await line(5)).id;
     final first = (await line(1)).id;
-    expect(await _code(() => bank.unmatchIn(fifth, reason: 'x', requestId: 'r1')), PgCode.invalidParameterValue);
-    expect(await _code(() => bank.unmatchIn(first, reason: '  ', requestId: 'r9')), PgCode.invalidParameterValue);
+    expect(await _code(() => bank.unmatchIn(fifth, reason: 'x', requestId: 'r1')), DkCode.dkg30);
+    expect(await _code(() => bank.unmatchIn(first, reason: '  ', requestId: 'r9')), DkCode.dkb02);
     final sent = await line(1);
     expect(sent.status, BankLineStatus.recorded);
     expect(

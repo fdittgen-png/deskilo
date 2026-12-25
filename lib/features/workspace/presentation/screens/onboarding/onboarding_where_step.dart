@@ -15,6 +15,7 @@ class OnboardingWhereStep extends StatelessWidget {
     super.key,
     required this.countryCode,
     required this.onCountry,
+    required this.countryFocus,
     required this.place,
     required this.shape,
     required this.onShape,
@@ -22,6 +23,9 @@ class OnboardingWhereStep extends StatelessWidget {
 
   final String countryCode;
   final ValueChanged<String> onCountry;
+
+  /// The focus the wizard moves to the country, the first field.
+  final FocusNode countryFocus;
 
   /// The currency and the time zone, each with the focus the wizard moves to it.
   final ({TextEditingController currency, FocusNode currencyFocus, TextEditingController timezone, FocusNode timezoneFocus})
@@ -36,7 +40,7 @@ class OnboardingWhereStep extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // recorder-key-exempt: a section, not a control; its lookup carries the key
-          OnboardingCountryField(countryCode: countryCode, onChanged: onCountry),
+          OnboardingCountryField(countryCode: countryCode, onChanged: onCountry, focusNode: countryFocus),
           const SizedBox(height: AppSpacing.md),
           PlaceFields(
             currency: place.currency,

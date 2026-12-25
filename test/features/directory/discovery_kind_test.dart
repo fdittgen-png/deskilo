@@ -7,6 +7,8 @@
 // found and with a source failed, and "All kinds" is the way back. A card
 // names the business's kind, its town and up to three public services, each
 // in its own currency with its tax word: never a figure across currencies.
+// The kinds are one row that scrolls sideways, so the results keep their room
+// whatever the number of kinds, also in a low window.
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
 import 'package:deskilo/features/directory/domain/discovery_paging.dart';
 import 'package:deskilo/features/directory/domain/public_workspace.dart';
@@ -64,11 +66,12 @@ Future<void> _pumpDiscover(
   WidgetTester tester,
   FakeDirectoryRepository directory, {
   String? kind,
+  Size size = const Size(390, 1600),
 }) async {
   await pumpApp(
     tester,
     DirectoryScreen(initialKind: kind),
-    size: const Size(390, 1600),
+    size: size,
     overrides: standardTestOverrides(directory: directory),
   );
   await tester.pumpAndSettle();
@@ -121,11 +124,37 @@ void main() {
     expect(find.text('Cabinet Garrigue'), findsNothing);
     expect(find.textContaining('found'), findsNothing, reason: 'no counts');
 
+    await tester.ensureVisible(find.byKey(const ValueKey('directory-kind-practice')));
     await tester.tap(find.byKey(const ValueKey('directory-kind-practice')));
     await tester.pumpAndSettle();
     expect(find.text('Cabinet Garrigue'), findsOneWidget);
     expect(find.text('Atelier Nord'), findsNothing);
     expect(_chosen(tester, 'directory-kind-practice'), isTrue);
+  });
+
+  testWidgets('the kinds are one row, and the one an address names is in '
+      'sight', (tester) async {
+    await _pumpDiscover(tester, _paged(), kind: 'association');
+    final row = tester.getRect(find.byKey(const ValueKey('directory-kind-chips')));
+    final chip = tester.getRect(find.byKey(const ValueKey('directory-kind-association')));
+    expect(row.height, chip.height, reason: 'one more kind takes nothing from the results');
+    expect(chip.left, greaterThanOrEqualTo(0));
+    expect(chip.right, lessThanOrEqualTo(390));
+    expect(tester.getRect(find.byKey(const ValueKey('directory-kind-all'))).right, lessThan(0));
+  });
+
+  testWidgets('in a low window a listing that cannot be read scrolls under the '
+      'filters', (tester) async {
+    await _pumpDiscover(
+      tester,
+      FakeDirectoryRepository()..fail = true,
+      size: const Size(844, 390),
+    );
+    expect(
+      find.byKey(const ValueKey('directory-portal-directory-unavailable-2')),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('a chosen kind stays chosen with nothing found; All kinds is the '

@@ -12,7 +12,7 @@ import { Person } from './person.mjs';
 import { measureForm, sizeFaults, sizeLines, sizesVerdict } from './sizes.mjs';
 import { lineOf, redOf, resultIn, tableOf } from './summary.mjs';
 import { ALLOWED, sumOf, taskLines, turnsVerdict } from './turns.mjs';
-import { arrive, costOf, enterBusiness, visitOverview } from './ways.mjs';
+import { arrive, costOf, createBusiness, describeBusiness, enterBusiness, visitOverview } from './ways.mjs';
 
 const run = path.join(path.dirname(fileURLToPath(import.meta.url)), 'run.mjs');
 let passed = 0;
@@ -165,6 +165,29 @@ await test('a wrong figure is kept as what was expected and what was seen, for t
   const owner = someone({ amount: async () => 100 });
   await assert.rejects(owner.expectAmount('Total', 200), { step: 'reads "Total"', expected: '2.00', seen: '1.00' });
   await assert.rejects(owner.step('books', () => { throw new Error('no seat'); }), { expected: undefined, seen: 'no seat' });
+});
+
+await test('the creation goes through its screens as far as it is told, each text named by its key', async () => {
+  const t = (key) => key;
+  const page = () => {
+    const did = [];
+    return {
+      did, see: async () => {}, idle: async () => {}, tap: async (words) => { did.push(words); },
+      fill: async (field, value) => { did.push(field + '=' + value); }, set: async (label, on) => { did.push(label + '=' + on); },
+    };
+  };
+  const says = { country: 'land', kind: 'shop', answers: { quotes: true, till: false }, plan: 'tiny' };
+  const name = ['meCreateSpace', 'workspaceNameLabel=Atelier'];
+  const full = page();
+  await describeBusiness(full, t, 'Atelier', says);
+  assert.deepEqual(full.did, [...name, 'wizardNext', 'workspaceCountryLabel=land', 'wizardNext', 'shop', 'wizardNext',
+    'quotes=true', 'till=false', 'wizardNext', 'tiny']);
+  const unplanned = page();
+  await createBusiness({ step: (what, run) => run(unplanned) }, t, 'Atelier', { country: 'land', kind: 'shop' });
+  assert.deepEqual(unplanned.did.slice(-5), ['wizardNext', 'shop', 'wizardNext', 'wizardNext', 'onboardingCreateButton']);
+  const named = page();
+  await describeBusiness(named, t, 'Atelier', {});
+  assert.deepEqual(named.did, name);
 });
 
 await test('after a reload the business is entered only when the page is not in it already', async () => {

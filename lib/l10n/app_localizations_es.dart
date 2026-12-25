@@ -7729,6 +7729,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billingOnColumn => 'A la venta';
 
   @override
+  String get billingOneFeeHint => 'Lo que paga un miembro cada mes.';
+
+  @override
   String get billingPackageDays => 'Días';
 
   @override
@@ -9523,6 +9526,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Aún no estable — solo se activa si lo marca';
 
   @override
+  String get businessKindDescAssociation =>
+      'Un club, una asociación o una cooperativa con socios que pagan una cuota y una junta que decide.';
+
+  @override
   String get businessKindDescCoworking =>
       'Los miembros reservan plazas, mesas y salas en un plano.';
 
@@ -9594,6 +9601,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get businessKindMoreTitle => 'También es… (opcional)';
+
+  @override
+  String get businessKindNameAssociation => 'Asociación';
 
   @override
   String get businessKindNameCoworking => 'Espacio de coworking';
@@ -15207,6 +15217,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get discoveryKindAll => 'Todos los tipos';
+
+  @override
+  String get discoveryKindAssociations => 'Asociaciones';
 
   @override
   String get discoveryKindCoworking => 'Coworking';
@@ -21736,6 +21749,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get financesYourCredit => 'Su saldo a favor';
 
   @override
+  String firstPlanFee(String amount) {
+    return '$amount al mes';
+  }
+
+  @override
+  String firstPlanFeeVat(String amount) {
+    return '$amount al mes, IVA incluido';
+  }
+
+  @override
   String get firstPlanHelper =>
       'La persona empieza con este plan. Puede cambiarlo más tarde.';
 
@@ -23850,6 +23873,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String houseNoVat(String country) {
     return '$country no tiene IVA: no hay nada que fijar aquí.';
   }
+
+  @override
+  String get houseNotRegistered =>
+      'Este negocio no está sujeto al IVA: no hay nada que fijar aquí.';
 
   @override
   String get houseOwnFeeBands => 'Los tramos de cuota';
@@ -29758,8 +29785,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       levels,
       locale: localeName,
-      other: '$levels niveles',
-      one: '1 nivel',
+      other: '$levels plantas',
+      one: '1 planta',
     );
     String _temp1 = intl.Intl.pluralLogic(
       desks,
@@ -29773,7 +29800,7 @@ class AppLocalizationsEs extends AppLocalizations {
       other: '$seats plazas',
       one: '1 plaza',
     );
-    return '$_temp0 · $_temp1 · $_temp2';
+    return '$_temp0, $_temp1, $_temp2';
   }
 
   @override
@@ -29864,6 +29891,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get libraryNeverSites => 'Las sedes y sus direcciones';
+
+  @override
+  String get libraryNoFloorPlan => 'Sin plano';
 
   @override
   String get libraryNotSupported => 'Esta plantilla no puede aplicarse aquí.';
@@ -32540,6 +32570,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meMeetingChange => 'Cambiar la reunión';
 
   @override
+  String get meMeetingChangedMeanwhile =>
+      'Esta reunión se modificó en otro dispositivo desde que la abrió. Vuelva a cargarla y repita su cambio.';
+
+  @override
   String get meMeetingDay => 'Día';
 
   @override
@@ -32633,6 +32667,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get meMeetingPlace => 'Dónde';
+
+  @override
+  String get meMeetingReadAgain => 'Volver a cargar';
 
   @override
   String get meMeetingSaveFailed =>
@@ -35432,6 +35469,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get officeSupplementLabel => 'Reservas de oficina';
 
   @override
+  String get onboardingChange => 'Cambiar';
+
+  @override
+  String onboardingChangeNamed(String what) {
+    return 'Cambiar: $what';
+  }
+
+  @override
   String get onboardingConfirmIntro => 'Esto es lo que se creará:';
 
   @override
@@ -35466,6 +35511,34 @@ class AppLocalizationsEs extends AppLocalizations {
   String get onboardingJoinTab => 'Unirse a un espacio';
 
   @override
+  String get onboardingKindMissing => 'Elija a qué se dedica para continuar.';
+
+  @override
+  String get onboardingKindsChanged =>
+      'Los tipos de negocio se actualizaron entretanto y se han vuelto a leer. Compruebe lo que se activa y cree después el espacio.';
+
+  @override
+  String get onboardingKindsUnread =>
+      'No se pudieron leer los tipos de negocio.';
+
+  @override
+  String get onboardingMoreKinds => 'También hacemos …';
+
+  @override
+  String get onboardingNoVat => 'No cobra IVA';
+
+  @override
+  String get onboardingOrdersProjects => 'Presupuestos, pedidos, proyectos';
+
+  @override
+  String get onboardingPlansLoading => 'Cargando los planos…';
+
+  @override
+  String onboardingRateBecomesUsual(String rate) {
+    return '$rate pasa a ser su tipo habitual.';
+  }
+
+  @override
   String get onboardingRetryAsSent => 'Reintentar tal cual';
 
   @override
@@ -35492,23 +35565,57 @@ class AppLocalizationsEs extends AppLocalizations {
       'Seguro para probar: cada pantalla y cada documento indica que es una prueba. Sin facturación real.';
 
   @override
-  String get onboardingStartEmpty => 'Espacio vacío';
+  String onboardingShowAllFunctions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostrar todo ($count)',
+      one: 'Mostrar todo (1)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String onboardingShowAllPlans(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostrar todos los planos ($count)',
+      one: 'Mostrar todos los planos (1)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingStartEmpty => 'Plano vacío';
 
   @override
   String get onboardingStartEmptyDesc =>
-      'Dibuje su propio plano desde un lienzo en blanco.';
+      'Usted dibuja sus salas y mesas, o las añade más tarde.';
 
   @override
   String get onboardingStartFrom => 'Partir de';
 
   @override
+  String get onboardingStaysOff => 'Sigue desactivado';
+
+  @override
   String get onboardingStepConfirm => 'Confirmar';
+
+  @override
+  String get onboardingStepKind => '¿A qué se dedica?';
 
   @override
   String get onboardingStepName => 'Nombre';
 
   @override
+  String get onboardingStepPlan => 'Su plano';
+
+  @override
   String get onboardingStepWhere => 'Dónde';
+
+  @override
+  String get onboardingStepWork => '¿Cómo trabaja?';
 
   @override
   String get onboardingSummaryBillingOff =>
@@ -35540,10 +35647,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get onboardingTemplatesFailedEmpty =>
-      'No se pudieron cargar las plantillas, así que este espacio empezaría vacío. Vuelva atrás para intentarlo de nuevo.';
-
-  @override
   String get onboardingTitle => 'Bienvenido a DesKilo';
 
   @override
@@ -35554,11 +35657,39 @@ class AppLocalizationsEs extends AppLocalizations {
   String get onboardingUseSuggested => 'Usar los ajustes propuestos';
 
   @override
+  String onboardingUsualFor(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'coworking': 'habitual en un espacio de coworking',
+      'studio': 'habitual en un estudio',
+      'practice': 'habitual en una consulta',
+      'salon': 'habitual en un salón',
+      'freelancer': 'habitual para un autónomo',
+      'shop': 'habitual en una tienda',
+      'service': 'habitual en una empresa de servicios',
+      'association': 'habitual en una asociación',
+      'other': 'habitual en su negocio',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String onboardingUsualVatRate(String rate) {
+    return 'Su tipo de IVA habitual: $rate';
+  }
+
+  @override
+  String get onboardingWhoBuys => 'Quién le compra';
+
+  @override
   String get onboardingWithTwin => 'Crear la pareja desarrollo y producción';
 
   @override
   String get onboardingWithTwinHint =>
       'Dos espacios con el mismo nombre: uno para probar, otro que es real. Ambos son suyos.';
+
+  @override
+  String get onboardingWorkIntro =>
+      'Rellenado como es habitual. Cambie lo que sea diferente.';
 
   @override
   String get orderAddressRefused =>
@@ -44071,6 +44202,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'Es el primer pago de la factura: deshaga primero los pagos posteriores. No se cambió nada.';
 
   @override
+  String refusalBankRecordedFor(String customer) {
+    return 'Este pago está registrado para $customer. Anúlelo primero.';
+  }
+
+  @override
+  String get refusalBankRecordedForOther =>
+      'Este pago está registrado para otro cliente. Anúlelo primero.';
+
+  @override
   String get refusalBooksClosedPeriodDated =>
       'Esta fecha está dentro de un periodo contable cerrado: no se registró nada. Es posible una fecha del periodo abierto; solo el propietario puede reabrir el periodo.';
 
@@ -50312,6 +50452,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionFeeBasisSession => 'Por sesión';
 
   @override
+  String get sessionFeeBasisShare => 'Parte del valor';
+
+  @override
   String get sessionFeeBillAgain => 'Crear el cargo de nuevo';
 
   @override
@@ -50484,6 +50627,26 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get sessionFeeGapCurrency => 'pagos en otra moneda';
+
+  @override
+  String get sessionFeeGapMembership => 'visitas con abono';
+
+  @override
+  String get sessionFeeGapNotInvoiced => 'plazas aún sin facturar';
+
+  @override
+  String get sessionFeeGapOther =>
+      'algo que esta versión de la app no sabe nombrar';
+
+  @override
+  String get sessionFeeGapToPay => 'plazas aún por pagar';
+
+  @override
+  String get sessionFeeGapUnreadable =>
+      'una venta que no se puede repartir entre sus sesiones';
+
+  @override
   String get sessionFeeLabel => 'Motivo';
 
   @override
@@ -50618,6 +50781,37 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionFeeSettleTitle => 'Sesiones por resolver';
 
   @override
+  String sessionFeeSettleWorth(String what) {
+    return 'Su valor aún no se conoce: $what.';
+  }
+
+  @override
+  String sessionFeeShare(String share) {
+    return '$share del valor de la sesión';
+  }
+
+  @override
+  String get sessionFeeShareField => 'Parte';
+
+  @override
+  String sessionFeeShareHelper(String worth, String share, String fee) {
+    return 'Del valor de la sesión, IVA incluido. Una sesión con un valor de $worth al $share da unos honorarios de $fee.';
+  }
+
+  @override
+  String get sessionFeeShareMissing =>
+      'Introduzca un porcentaje de 0 a 100, con dos decimales como máximo.';
+
+  @override
+  String sessionFeeShareOfWorth(String share, String worth) {
+    return '$share de $worth, IVA incluido';
+  }
+
+  @override
+  String get sessionFeeShareRead =>
+      'El profesor ve en su liquidación el valor de cada una de estas sesiones.';
+
+  @override
   String get sessionFeeStandingApproved => 'Confirmada, cargo aprobado';
 
   @override
@@ -50674,6 +50868,39 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionFeeUpdate => 'Actualizar';
+
+  @override
+  String get sessionFeeWorthHint =>
+      'Su liquidación está confirmada y queda como está. No se corrige nada hasta que usted incorpore una diferencia.';
+
+  @override
+  String sessionFeeWorthLabel(String then, String now) {
+    return 'La sesión valía $now en lugar de $then';
+  }
+
+  @override
+  String get sessionFeeWorthSettled => 'Esta sesión ya no necesita corrección.';
+
+  @override
+  String get sessionFeeWorthTake => 'Incorporar la diferencia';
+
+  @override
+  String sessionFeeWorthThenNow(
+    String then,
+    String now,
+    String paid,
+    String fee,
+  ) {
+    return 'Valor entonces $then, ahora $now. Honorarios entonces $paid, ahora $fee.';
+  }
+
+  @override
+  String get sessionFeeWorthTitle => 'Sesiones cuyo valor ha cambiado';
+
+  @override
+  String sessionFeeWorthWithout(String what) {
+    return 'No incluido: $what';
+  }
 
   @override
   String get sessionFeesEmpty =>
@@ -56417,7 +56644,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Lleva el control de lo que compra';
 
   @override
-  String get setupQuestionVatRegistered => 'La empresa está sujeta al IVA';
+  String get setupQuestionVatRegistered => 'Cobra IVA';
 
   @override
   String get setupReasonApproveBookings =>
@@ -56498,7 +56725,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Porque lleva el control de lo que compra';
 
   @override
-  String get setupReasonVatRegistered => 'Porque la empresa está sujeta al IVA';
+  String get setupReasonVatRegistered => 'Porque cobra IVA';
 
   @override
   String get setupRightsApplied => 'Los miembros ya tienen estos derechos.';
@@ -64019,6 +64246,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta solicitud ya se usó para otra cosa. No se aplicó nada.';
 
   @override
+  String get templateAssociationFrDescription =>
+      'Para una asociación de coworking en Francia: medias jornadas de lunes a viernes, días festivos, cuotas del 50 % y del 100 %, dos bonos para quienes no pagan cuota, las funciones de la junta y dos plantas listas para reservar.';
+
+  @override
+  String get templateAssociationFrName => 'Asociación de coworking (Francia)';
+
+  @override
   String get templateChangedSinceReview =>
       'Esta plantilla cambió desde que la revisó. No se aplicó nada; ábrala de nuevo para revisar la nueva versión.';
 
@@ -64032,7 +64266,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get templateDetailSearch => 'Buscar un ajuste en esta plantilla';
 
   @override
-  String get templateDetails => 'Qué contiene';
+  String get templateDetails => 'Ver el contenido';
 
   @override
   String templateExportResults(String count) {
@@ -64047,6 +64281,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get templateNoMatch =>
       'Ninguna plantilla coincide. Cambie las palabras, una etiqueta o un requisito.';
+
+  @override
+  String templatePlanPictureLabel(String name, String contents) {
+    return 'Plano de $name: $contents';
+  }
 
   @override
   String templatePrefer(String capability) {
@@ -64104,6 +64343,13 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get templateTinyDescription =>
+      'Lo necesario para reservar, escanear y explorar desde el primer minuto.';
+
+  @override
+  String get templateTinyName => 'Un pequeño espacio de coworking';
 
   @override
   String templateValidatorsToChoose(String types) {
@@ -69519,6 +69765,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get wizardStepIssue => 'Emitir';
 
   @override
+  String wizardStepNumber(String number) {
+    return 'Paso $number';
+  }
+
+  @override
+  String wizardStepNumberOf(String number, String total) {
+    return 'Paso $number de $total';
+  }
+
+  @override
   String get wizardStepOpen => 'abierto ahora';
 
   @override
@@ -69529,6 +69785,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String wizardStepPlace(String step, String number, String total) {
     return '$step, paso $number de $total';
+  }
+
+  @override
+  String wizardStepPlaceSoFar(String step, String number) {
+    return '$step, paso $number';
   }
 
   @override

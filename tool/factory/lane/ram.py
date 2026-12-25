@@ -8,11 +8,12 @@ repacks at once, 5 to 10 GB each (now off, see "check"). But the analyzer (4.7 G
 do not fit beside four sessions either. Here a job says what it needs and waits until that is free.
 
   ram.py take NAME MB PID [WAIT_S]        waits for room and books it for process PID; the booking ends with that process
-  ram.py run  NAME MB [WAIT_S] -- CMD...  the same around one command, and stops it when it grows past 1.6 times MB, or
-                                          when the Mac runs short and it is the youngest job
+  ram.py run  NAME MB [WAIT_S] -- CMD...  the same around one command, and stops it when it grows past 1.6 times MB, when
+                                          it hangs, or when the Mac runs short and it is the youngest job
   ram.py status                           who holds what, who waits, what is free
   ram.py check                            is this Mac set up so that it cannot run out again? one line per problem
-Exit: the command's own; 75 no room in time or stopped for the others (no verdict, never a red); 99 it grew without bound.
+Exit: the command's own; 75 no room in time, stopped for the others, or hung (no verdict, never a red: run it again); 99 it
+grew without bound.
 Take the room LAST, after every other lock: a job that holds memory must not wait for anything.
 EDIT RULE: never rewrite this file in place while sessions run; write a copy, try it, and mv it over this file.
 """
@@ -22,7 +23,9 @@ DIR = os.environ.get('RAM_DIR', '/tmp/deskilo-ram')
 BUDGET = int(os.environ.get('RAM_BUDGET_MB', 7000))    # all heavy jobs together; the rest is macOS, the apps, the sessions
 FLOOR = 1000                                           # stays free after a job has taken all it asked for (800 until 24 Dec)
 LOW_LEVEL = 18                                         # kern.memorystatus_level (percent) at which the youngest job goes
-SMALL = 2300                                           # a job up to this size may pass a bigger one that waits
+SMALL = 2900                                           # a job up to this size (a small test run) may pass a bigger one that waits
+STALL = int(os.environ.get('RAM_STALL_S', 240))        # a job without a second of processor time for this long hangs (24 Dec: a
+                                                       # generator hung for 15 min with 3000 MB booked, four sessions behind it)
 REPO = os.path.expanduser('~/orgcowrk')
 
 
@@ -48,13 +51,24 @@ def alive(pid):
     except PermissionError: return True
 
 
-def tree_mb(root):
-    kids, rss = {}, {}
-    for line in out('ps', '-axo', 'pid=,ppid=,rss=').splitlines():
-        p, pp, r = map(int, line.split()); kids.setdefault(pp, []).append(p); rss[p] = r
-    todo, total = [root], 0
-    while todo: p = todo.pop(); total += rss.get(p, 0); todo += kids.get(p, [])
-    return total // 1024
+def cpu_s(text):
+    """The processor time as ps writes it, [HH:]MM:SS.cc, in seconds."""
+    total = 0.0
+    for part in text.replace(',', '.').replace('-', ':').split(':'): total = total * 60 + float(part)
+    return total
+
+
+def tree(root):
+    """What a process and all it started hold (MB) and have worked (seconds of processor time)."""
+    kids, seen = {}, {}
+    for line in out('ps', '-axo', 'pid=,ppid=,rss=,time=').splitlines():
+        p, pp, r, t = line.split(); kids.setdefault(int(pp), []).append(int(p)); seen[int(p)] = (int(r), cpu_s(t))
+    todo, rss, cpu = [root], 0, 0.0
+    while todo: p = todo.pop(); r, t = seen.get(p, (0, 0.0)); rss += r; cpu += t; todo += kids.get(p, [])
+    return rss // 1024, cpu
+
+
+def tree_mb(root): return tree(root)[0]
 
 
 def entries(kind):
@@ -104,11 +118,16 @@ def take(name, mb, pid, seconds):
                 fcntl.flock(gate, fcntl.LOCK_EX)
                 why = room(mb, pid)
                 older = [w for w in entries('wait') if w['since'] < me['since'] and w['pid'] != pid]
-                # A small job may pass a big one that waits: for 5 min always, after that only while the big one would still
-                # fit beside all the small jobs, so that none of them can hold it up.
+                # Whoever needs no more than this one and came first goes first. A small job may pass a big one that waits:
+                # for 5 min always; after that only while the big one would still fit beside all the small jobs, or could not
+                # start without them either because another big one runs. So none of them can hold it up.
                 if why is None and older:
-                    small = mb + sum(j['mb'] for j in entries('job') if j['mb'] <= SMALL)
-                    if mb > SMALL or (time.time() - older[0]['since'] > 300 and small + older[0]['mb'] > BUDGET): why = 'behind ' + older[0]['name']
+                    first, jobs = older[0], entries('job')
+                    turn = next((w for w in older if w['mb'] <= mb), None)
+                    small = mb + sum(j['mb'] for j in jobs if j['mb'] <= SMALL); big = sum(j['mb'] for j in jobs if j['mb'] > SMALL)
+                    holds = time.time() - first['since'] > 300 and small + first['mb'] > BUDGET >= big + first['mb']
+                    if turn: why = 'behind ' + turn['name']
+                    elif mb > SMALL or holds: why = 'behind ' + first['name']
                 if why is None: save('job', {**me, 'since': time.time()}); return True
             waited = time.time() - me['since']
             if waited > seconds or not alive(pid):
@@ -123,12 +142,15 @@ def run(name, mb, seconds, command):
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     # a group of its own, so that everything it started goes with it; nice keeps the screen server ahead of it
     child = subprocess.Popen(command, start_new_session=True, preexec_fn=lambda: os.nice(5)); peak, verdict = 0, None
+    worked, moved = 0.0, time.monotonic()
     try:
         while verdict is None:
             try: child.wait(2); break
             except subprocess.TimeoutExpired: pass
-            used = tree_mb(child.pid); peak = max(peak, used)
+            used, cpu = tree(child.pid); peak = max(peak, used)
+            if cpu > worked + 1 or cpu < worked: worked, moved = cpu, time.monotonic()    # a part that ended takes its time along
             if used > mb * 1.6: verdict = (99, f'it grew to {used} MB, {mb} were asked for')
+            elif time.monotonic() - moved > STALL: verdict = (75, f'it hangs: no processor time for {STALL} s. No verdict, run it again')
             elif level() < LOW_LEVEL and entries('job')[-1]['pid'] == os.getpid(): verdict = (75, f'the Mac runs short of memory ({level()} % left) and this is the youngest job')
     finally:
         if child.poll() is None:

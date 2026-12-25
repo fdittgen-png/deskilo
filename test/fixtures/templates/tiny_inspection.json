@@ -16,7 +16,7 @@
     {"id": "floor_plan[].name", "path": "floor_plan[Ground floor].name", "value": "Ground floor", "disposition": "present"},
     {"id": "floor_plan[].offices[].desks[].seats[].accessories", "path": "floor_plan[Ground floor].offices[Main room].desks[Desk 2].seats[B1].accessories", "value": [], "disposition": "reference"},
     {"id": "floor_plan[].offices[].desks[].seats[].amenities", "path": "floor_plan[Ground floor].offices[Main room].desks[Desk 2].seats[B1].amenities", "value": ["lamp", "screen"], "disposition": "present"},
-    {"id": "floor_plan[].offices[].desks[].seats[].x", "path": "floor_plan[Ground floor].offices[Main room].desks[Desk 2].seats[B1].x", "value": 24, "disposition": "present"},
+    {"id": "floor_plan[].offices[].desks[].seats[].x", "path": "floor_plan[Ground floor].offices[Main room].desks[Desk 2].seats[B1].x", "value": 23, "disposition": "present"},
     {"id": "floor_plan[].site", "path": "floor_plan[Ground floor].site", "reason": "sites never travel", "disposition": "stripped"},
     {"id": "floor_plan[].sort_order", "path": "floor_plan[Ground floor].sort_order", "value": 0, "disposition": "present"},
     {"id": "workspace.booking_rules.simultaneous_reservations", "path": "workspace.booking_rules.simultaneous_reservations", "absent": "product_default", "disposition": "absent"},

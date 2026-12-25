@@ -11,13 +11,16 @@ import '../../../../../core/ui/country_field.dart';
 /// code; this field shows it in the country lookup and reports each country
 /// the person settles on through [onChanged].
 class OnboardingCountryField extends StatefulWidget {
-  const OnboardingCountryField({super.key, required this.countryCode, required this.onChanged});
+  const OnboardingCountryField({super.key, required this.countryCode, required this.onChanged, this.focusNode});
 
   /// The code the wizard holds: a suggestion, or the person's last pick.
   final String countryCode;
 
   /// Called with the code of each country the person settles on.
   final ValueChanged<String> onChanged;
+
+  /// The focus the wizard moves to the field.
+  final FocusNode? focusNode;
 
   @override
   State<OnboardingCountryField> createState() => _OnboardingCountryFieldState();
@@ -48,6 +51,7 @@ class _OnboardingCountryFieldState extends State<OnboardingCountryField> {
   @override
   Widget build(BuildContext context) => CountryField(
         controller: _country,
+        focusNode: widget.focusNode,
         textKey: const ValueKey('onboarding-workspace-country-label'),
         onPicked: widget.onChanged,
       );

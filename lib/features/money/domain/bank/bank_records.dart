@@ -167,6 +167,7 @@ class StoredBankLine implements StoredBankLineFacts {
     this.expectedCandidates = const [],
     this.allocations = const [],
     this.creditLeftCents,
+    this.leftOnLineCents = 0,
     this.refund,
     this.supplierMoney = const BankSupplierMoney(),
   });
@@ -240,6 +241,7 @@ class StoredBankLine implements StoredBankLineFacts {
       expectedCandidates: [for (final c in r.list('expected_candidates')) ?ExpectedOccurrence.fromJson(c)],
       allocations: [for (final a in r.list('allocations')) BankAllocation.fromJson(a)],
       creditLeftCents: r.intOrNull('credit_left_cents'),
+      leftOnLineCents: r.intOrNull('left_on_line_cents') ?? 0,
       refund: BankRefundPart.fromJson(r.raw('refund')),
       supplierMoney: BankSupplierMoney.fromJson(r),
     );
@@ -342,6 +344,9 @@ class StoredBankLine implements StoredBankLineFacts {
   /// What of money in is still credit; null for money out and from a server before 1281.
   final int? creditLeftCents;
 
+  /// What of money in is nobody's yet: free on the movement for any customer. 0 when the server does not say.
+  final int leftOnLineCents;
+
   /// What the movement has to do with a supplier's money: refunds, credits, bills that wait.
   final BankSupplierMoney supplierMoney;
 
@@ -353,9 +358,14 @@ class StoredBankLine implements StoredBankLineFacts {
   /// How many invoices money in paid: one paid twice, by the payment and by its credit, counts once.
   int get allocatedInvoices => {for (final a in allocations) a.invoiceId}.length;
 
-  /// What of money in is neither on an invoice listed nor credit any more: deducted on a later monthly invoice, or
-  /// moved to another customer.
-  int get spentElsewhereCents => creditLeftCents == null ? 0 : amountCents - allocatedCents - creditLeftCents!;
+  /// What of money in is neither on an invoice listed, nor credit any more, nor free on the movement: deducted on a
+  /// later monthly invoice, or moved to another customer.
+  int get spentElsewhereCents =>
+      creditLeftCents == null ? 0 : amountCents - allocatedCents - creditLeftCents! - leftOnLineCents;
+
+  /// Whether somebody still has to decide on it, as the statements count: it is open or to review, or part of it is
+  /// free after it was spread over several customers.
+  bool get isToDo => status.isOpen || leftOnLineCents > 0;
 
   /// #5202 -- what is left of a movement out to map: all of it while it is
   /// open and nothing once reconciled, unless the server says otherwise.
@@ -394,7 +404,7 @@ class StoredBankLine implements StoredBankLineFacts {
     List<BankPairLine>? pairCandidates,
     List<BankPairLine>? returnCandidates,
     List<ExpectedOccurrence>? expectedCandidates,
-    ({List<BankAllocation> parts, int? creditLeft})? allocated,
+    ({List<BankAllocation> parts, int? creditLeft, int leftOnLine})? allocated,
     ({BankRefundPart? part})? refunded,
     BankSupplierMoney? supplierMoney,
   }) => StoredBankLine(
@@ -434,6 +444,7 @@ class StoredBankLine implements StoredBankLineFacts {
     expectedCandidates: expectedCandidates ?? this.expectedCandidates,
     allocations: allocated == null ? allocations : allocated.parts,
     creditLeftCents: allocated == null ? creditLeftCents : allocated.creditLeft,
+    leftOnLineCents: allocated == null ? leftOnLineCents : allocated.leftOnLine,
     refund: refunded == null ? refund : refunded.part,
     supplierMoney: supplierMoney ?? this.supplierMoney,
   );
