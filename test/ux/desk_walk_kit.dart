@@ -41,12 +41,14 @@ import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/book_chart.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
+import 'package:deskilo/features/money/domain/expense_schedule.dart';
 import 'package:deskilo/features/money/domain/fee_band.dart';
 import 'package:deskilo/features/money/domain/guest_pass.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/purchase_status.dart' show BillState;
 import 'package:deskilo/features/money/domain/recorded_payments.dart';
+import 'package:deskilo/features/money/domain/recurring_cost.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/usage_record.dart';
@@ -162,6 +164,23 @@ Future<void> openWalkPage(
     memberId: 'member-1',
     period: kTestPeriod,
   );
+  // the recurring costs with the telephone the business pays
+  if (path.startsWith('/money/recurring-costs')) {
+    money.expenseSchedules.add(
+      ExpenseSchedule(
+        id: 'demo-contract-phone',
+        workspaceId: 'ws-1',
+        memberId: 'member-1',
+        title: 'Telephone and internet',
+        amountCents: 4790,
+        startsOn: DateTime(kTestNow.year, kTestNow.month - 3),
+        nextDue: DateTime(kTestNow.year, kTestNow.month + 1),
+        unit: ScheduleUnit.month,
+        status: ScheduleStatus.active,
+        contractId: 'demo-contract-phone',
+      ),
+    );
+  }
   // #3627 — the money pages are guarded with their own records on them: the
   // invoice paid (the payments page's row), one credit and one booking. The
   // invoices page keeps its unpaid invoice.
@@ -634,6 +653,7 @@ const List<Type> walkRowTypes = [
               RecordsHeader<UsageRecord>,
               RecordRow<PurchaseOrder>,
               RecordsHeader<PurchaseOrder>,
+              RecordsHeader<RecurringCost>,
               RecordRow<PurchaseSummary>,
               RecordsHeader<PurchaseSummary>,
               RecordRow<OverviewHouse>,
@@ -677,6 +697,7 @@ const List<Type> walkTableTypes = [
               RecordsHeader<LedgerEntry>,
               RecordsHeader<UsageRecord>,
               RecordsHeader<PurchaseOrder>,
+              RecordsHeader<RecurringCost>,
               RecordsHeader<OverviewHouse>,
               RecordsHeader<PurchaseSummary>,
               RecordsHeader<WorkspaceField>, // #4795 slice 3

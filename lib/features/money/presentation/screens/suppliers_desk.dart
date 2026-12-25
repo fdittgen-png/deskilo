@@ -30,6 +30,7 @@ import '../../domain/supplier_standing.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart';
 import '../widgets/party_link_card.dart';
+import '../widgets/recurring_cost_form.dart';
 import '../widgets/supplier_party_member_card.dart';
 import '../widgets/supplier_payables_view.dart';
 import '../widgets/suppliers_sheet.dart';
@@ -263,6 +264,11 @@ class SupplierRecord extends ConsumerWidget {
                 if (supplier != null && held.contains(purchaseManagePermission))
                   PartyLinkCard(workspaceId: workspaceId, kind: PartyLinkKind.supplier, subjectId: supplier.id,
                       subjectName: supplier.name, supplier: supplier),
+                if (supplier != null)
+                  RecurringCostStart(
+                    keyName: 'supplier-recurring',
+                    facts: () => (supplierId: supplier.id, title: supplier.name, amountCents: null, startsOn: null),
+                  ),
                 SupplierPayablesView(
                   workspaceId: workspaceId,
                   supplierId: supplierId,

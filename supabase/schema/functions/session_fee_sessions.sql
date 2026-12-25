@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.session_fee_sessions(p_statement session_fee_statements)
- RETURNS TABLE(session_id uuid, practitioner_id uuid, engagement_id uuid, service_id uuid, day date, starts_at timestamp with time zone, minutes integer, outcome text, booked integer, attended integer, no_shows integer, late_cancelled integer, rule_id uuid, basis text, rate_minor bigint, fee_minor bigint, settle text, revision integer)
+ RETURNS TABLE(session_id uuid, practitioner_id uuid, engagement_id uuid, service_id uuid, day date, starts_at timestamp with time zone, minutes integer, outcome text, booked integer, attended integer, no_shows integer, late_cancelled integer, rule_id uuid, basis text, rate_minor bigint, fee_minor bigint, settle text, revision integer, share_points integer, worth_minor bigint, worth_missing text[])
  LANGUAGE sql
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
@@ -45,12 +45,15 @@ AS $function$
          -- a session that did not take place earns nothing; an hour's rate is rounded once, on the line, half a unit up
          case when p.state = 'cancelled' then 0
               when r.basis = 'hour' then round(r.amount_minor::numeric * p.length_minutes / 60)::bigint
+              when r.basis = 'share' then public.session_fee_share(v.worth_minor, r.share_points)
               else r.amount_minor end,
          case when p.state = 'cancelled' then null
               when p.owed_to is null then 'no_engagement'
               when p.state <> 'completed' then 'not_closed'
-              when r.id is null then 'no_rule' end,
-         p.revision
+              when r.id is null then 'no_rule'
+              -- somebody has still to pay, or the rest is on no invoice: the worth is not known yet
+              when v.worth_missing && array['to_pay', 'not_invoiced'] then 'worth_open' end,
+         p.revision, r.share_points, v.worth_minor, v.worth_missing
     from paid p
     cross join lateral (
       select count(*) filter (where k.state in ('booked', 'held', 'attended', 'no_show'))::int as booked,
@@ -65,6 +68,11 @@ AS $function$
          and (f.service_id is null or f.service_id = p.service_id) and f.currency = p_statement.currency
          and daterange(f.valid_from, f.valid_until, '[)') @> p.day
        order by f.service_id nulls last limit 1) r on true
+    -- the worth is read once, and for a rule by share alone
+    cross join lateral (
+      select case when r.basis = 'share' then public.session_fee_worth(p.id, p_statement.currency) end as worth_minor,
+             case when r.basis = 'share' then public.session_fee_worth_missing(p.id, p_statement.currency) end as worth_missing
+      offset 0) v
    where (p.owed_to = p_statement.supplier_id and p.engagement_kind in ('contractor', 'supplied'))
       -- given under no engagement by somebody this supplier sends: listed until a person says under which
       or (p.state <> 'cancelled' and coalesce(p.engagement_kind, 'unstated') = 'unstated' and exists (

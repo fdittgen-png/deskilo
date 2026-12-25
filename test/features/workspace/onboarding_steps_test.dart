@@ -1,55 +1,70 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4746 -- the creation wizard's rules and its template outline, apart from the onboarding screen.
+// #4746 -- the way through the screens of the creation and its template outline, apart from the onboarding screen.
 import 'dart:async';
 
 import 'package:deskilo/core/ui/wizard_progress.dart';
 import 'package:deskilo/features/workspace/domain/template_outline.dart';
 import 'package:deskilo/features/workspace/domain/template_preview.dart';
+import 'package:deskilo/features/workspace/presentation/screens/onboarding/onboarding_screens.dart';
 import 'package:deskilo/features/workspace/presentation/screens/onboarding/onboarding_steps.dart';
 import 'package:deskilo/features/workspace/presentation/screens/onboarding/onboarding_template_outline.dart';
+import 'package:deskilo/features/workspace/presentation/screens/onboarding/onboarding_way.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _usable = TemplateOutline(compatibility: TemplateCompatibility.supported, groups: []);
 const _refused = TemplateOutline(compatibility: TemplateCompatibility.notSupported, groups: []);
 
-WizardStepState _state(int step, {int current = 0, Set<int> completed = const {}, Set<int> skipped = const {},
-        bool valid = true}) =>
-    onboardingStepState(step,
-        current: current, passed: (completed: completed, skipped: skipped), nameValid: valid, whereValid: valid);
+const _all = OnboardingScreenId.values;
 
 void main() {
-  group('the step after', () {
-    test('one at a time, ending on the confirmation', () {
-      expect(onboardingStepAfter(onboardingNameStep, hosted: false), onboardingWhereStep);
-      expect(onboardingStepAfter(onboardingWhereStep, hosted: false), onboardingStartStep);
-      expect(onboardingStepAfter(onboardingConfirmStep, hosted: false), onboardingConfirmStep);
-    });
-    test("on an enrolled host the template step is skipped: the host's templates are not this server's", () {
-      expect(onboardingStepAfter(onboardingWhereStep, hosted: true), onboardingConfirmStep);
-      expect(onboardingStepOpens(onboardingStartStep, hosted: true), isFalse);
-      expect(onboardingStepOpens(onboardingStartStep, hosted: false), isTrue);
-    });
+  test('one screen at a time, ending on the confirmation; back the same way', () {
+    final way = OnboardingWay();
+    final passed = [way.current];
+    for (var i = 0; i < _all.length; i++) {
+      way.next(_all);
+      passed.add(way.current);
+    }
+    expect(passed, [..._all, OnboardingScreenId.confirm]);
+    way.back(_all);
+    expect(way.current, OnboardingScreenId.plan);
   });
 
-  test('a step behind is always reachable; one ahead only once the name and the place are valid', () {
-    expect(onboardingStepReachable(0, current: 2, valid: false), isTrue);
-    expect(onboardingStepReachable(3, current: 1, valid: false), isFalse);
-    expect(onboardingStepReachable(3, current: 1, valid: true), isTrue);
+  test('"Use the suggested ..." skips the place and goes on where the kind is asked; on a host to the end', () {
+    final way = OnboardingWay()..useSuggested(_all);
+    expect(way.current, OnboardingScreenId.kind);
+    expect(way.stateOf(OnboardingScreenId.where, incomplete: {}), WizardStepState.skipped);
+    final hosted = OnboardingWay()
+      ..useSuggested(const [OnboardingScreenId.name, OnboardingScreenId.where, OnboardingScreenId.confirm]);
+    expect(hosted.current, OnboardingScreenId.confirm);
   });
 
-  group('what the progress shows', () {
-    test('a skipped step is skipped', () {
-      expect(_state(2, skipped: {2}, completed: {2}), WizardStepState.skipped);
-    });
-    test('a completed step stays completed only while what it asked is valid', () {
-      expect(_state(0, current: 1, completed: {0}), WizardStepState.completed);
-      expect(_state(0, current: 1, completed: {0}, valid: false), WizardStepState.available);
-    });
-    test('a step ahead is unavailable while the name or the place is not valid', () {
-      expect(_state(3, current: 1, valid: false), WizardStepState.unavailable);
-      expect(_state(3, current: 1), WizardStepState.available);
-    });
+  test('"Change" leads to a screen and the next "Next" returns, once', () {
+    final way = OnboardingWay()
+      ..resumeAt(OnboardingScreenId.confirm, _all)
+      ..change(OnboardingScreenId.where);
+    expect(way.current, OnboardingScreenId.where);
+    way.next(_all);
+    expect(way.current, OnboardingScreenId.confirm);
+    way
+      ..open(OnboardingScreenId.where)
+      ..next(_all);
+    expect(way.current, OnboardingScreenId.kind);
+  });
+
+  test('a screen that went away counts as the one before it', () {
+    final way = OnboardingWay()..resumeAt(OnboardingScreenId.work, _all);
+    expect(way.indexIn([for (final s in _all) if (s != OnboardingScreenId.work) s]), 2);
+  });
+
+  test('a screen behind always opens; one ahead only while none before it misses something', () {
+    final way = OnboardingWay()..next(_all);
+    const missing = {OnboardingScreenId.kind};
+    expect(way.opens(OnboardingScreenId.name, incomplete: missing), isTrue);
+    expect(way.opens(OnboardingScreenId.kind, incomplete: missing), isTrue);
+    expect(way.stateOf(OnboardingScreenId.work, incomplete: missing), WizardStepState.unavailable);
+    expect(way.stateOf(OnboardingScreenId.name, incomplete: missing), WizardStepState.completed);
+    expect(way.stateOf(OnboardingScreenId.name, incomplete: {OnboardingScreenId.name}), WizardStepState.available);
   });
 
   group('the place after a new country (#1636)', () {

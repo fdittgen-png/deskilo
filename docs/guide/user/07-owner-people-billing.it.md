@@ -329,6 +329,8 @@ Vuole che qualcuno condivida la proprietà con Lei, oppure subentri se Lei se ne
 
 Vuole fissare il prezzo dei Suoi piani: quanto costa un mese per ogni quota di giorni e quanto costa una mezza giornata extra.
 
+**Senza posti**, la pagina chiede un solo importo: **Canone mensile**, quanto paga un membro ogni mese. In tal caso non ci sono quote né livelli di abbonamento. **Pacchetti di giorni** e il prezzo di una mezza giornata extra compaiono solo dove si prenotano posti. Un'attività che ha già più fasce mantiene la sua tabella.
+
 <p><img src="images/user-money-billing-fee-bands--bands.it.jpg" width="280"></p>
 
 **Passaggi**
@@ -336,7 +338,7 @@ Vuole fissare il prezzo dei Suoi piani: quanto costa un mese per ogni quota di g
 1. Apra [Fatturazione](app:/billing) dal menu.
 2. Sotto **Fasce tariffarie**, la tabella mostra l'intervallo, il canone mensile e l'eccedenza di ogni fascia. Tocchi una fascia per impostare **Fino a %**, **Canone mensile** ed **Eccedenza** accanto alla tabella, poi tocchi **Applica**.
 3. Tocchi **Aggiungi fascia** per dividere l'ultima fascia. Per eliminare una fascia, la apra e tocchi **Rimuovi fascia**.
-4. Scelga l'**Aliquota IVA** a cui è tassata la tariffa. Viene salvata con la pagina.
+4. Se addebita l'IVA, scelga l'**Aliquota IVA** a cui è tassata la tariffa. Viene salvata con la pagina. A un'attività non registrata ai fini IVA non si chiede alcuna aliquota, da nessuna parte.
 5. Tocchi **Salva** per salvare le fasce.
 
 **Da sapere**
@@ -380,6 +382,7 @@ Vuole scegliere quali percentuali offrire quando assegna un piano a qualcuno.
 
 **Da sapere**
 
+- Un'attività senza posti, dove tutti pagano lo stesso, non ha livelli: fissa un solo [Canone mensile](help:user.money.billing.fee-bands).
 - I livelli che sceglie sono quelli proposti nell'[Abbonamento](help:user.members.subscription) di un membro.
 - Per rimuovere un livello che ha aggiunto, lo apra e tocchi **Rimuovi il livello**.
 
@@ -412,6 +415,7 @@ Vuole vendere blocchi di giorni ai membri che hanno esaurito la loro disponibili
 
 **Da sapere**
 
+- **Pacchetti di giorni** compare solo dove si prenotano posti.
 - I membri la cui regola è **Richiedi l'acquisto di un pacchetto** li acquistano quando i loro giorni finiscono.
 - Un pacchetto già venduto conserva prezzo, giorni e aliquota. Per cambiarli, lo disattivi e ne aggiunga uno nuovo.
 
@@ -429,7 +433,7 @@ Vuole aggiungere un blocco di giorni al Suo listino.
 **Passaggi**
 
 1. In [Fatturazione](app:/billing), sotto **Pacchetti di giorni**, tocchi **Aggiungi pacchetto**. Digiti il nome, i giorni e il prezzo.
-2. Scelga la sua **Aliquota IVA**.
+2. Se addebita l'IVA, scelga la sua **Aliquota IVA**.
 3. Tocchi **Aggiungi pacchetto** per aggiungerlo.
 
 **Da sapere**
@@ -645,7 +649,7 @@ Paga qualcosa che si ripresenta, come internet o l'elettricità. La descrive una
 - Una nuova programmazione è **In attesa di validazione** finché i validatori non la confermano, poi **Attiva**. Può anche finire **Rifiutata** o **Terminata**.
 - Ogni scadenza Le viene poi presentata prima di essere conteggiata: la confermi all'importo convalidato, oppure a un altro importo con una spiegazione, che viene convalidata di nuovo.
 - Tocchi **Termina questa programmazione** per fermarne una. Quelle concluse sono elencate sotto **Terminate e rifiutate**.
-- Una fattura che l'azienda ha pagato con un addebito bancario, una volta approvata, offre **Questo torna ogni mese** nel suo dettaglio: apre questo modulo con **L'azienda paga il fornitore** scelto e il fornitore, l'importo e il giorno proposti, ogni mese da un mese dopo l'addebito. L'offerta non compare più non appena quel fornitore ha un contratto di quell'importo.
+- Se può registrare le fatture dei fornitori, il modulo chiede **Chi paga**. **Lo anticipo e mi viene rimborsato** è la programmazione descritta qui. **L'azienda paga il fornitore** crea invece un contratto dell'azienda, che nessuno convalida e le cui fatture vengono approvate: veda [Costi ricorrenti](help:user.money.purchases.recurring).
 - La funzione deve essere attiva in [Funzionalità](help:user.features.switch).
 
 **Vedi anche:** [Regole di convalida](help:user.validation.overview)

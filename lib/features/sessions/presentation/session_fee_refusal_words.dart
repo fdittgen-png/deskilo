@@ -23,6 +23,7 @@ String sessionFeeRefusalWords(AppLocalizations l10n, String? details) =>
         l10n.refusalSessionFeeNotFreelance,
       SessionFeeRefusalReason.basis ||
       SessionFeeRefusalReason.amount ||
+      SessionFeeRefusalReason.share ||
       SessionFeeRefusalReason.dates ||
       SessionFeeRefusalReason.label ||
       SessionFeeRefusalReason.lineKind ||

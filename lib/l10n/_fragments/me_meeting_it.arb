@@ -40,5 +40,7 @@
   "meMeetingTooMany": "Ha già il numero massimo di riunioni in programma. Ne rimuova una prima di aggiungerne un’altra.",
   "meMeetingGuestUnavailableNamed": "{name} non può più essere invitato/a. La tolga e salvi di nuovo.",
   "meMeetingGuestInvitationsCap": "{name} ha già il numero massimo di suoi inviti in attesa di risposta. Attenda le risposte prima di invitarlo/a di nuovo.",
-  "meMeetingGuestsDropped": "Salvato. Non più invitati, perché non accettano più inviti: {names}."
+  "meMeetingGuestsDropped": "Salvato. Non più invitati, perché non accettano più inviti: {names}.",
+  "meMeetingChangedMeanwhile": "Questa riunione è stata modificata su un altro dispositivo da quando l’ha aperta. La ricarichi e ripeta la modifica.",
+  "meMeetingReadAgain": "Ricarica"
 }

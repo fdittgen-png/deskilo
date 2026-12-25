@@ -48,9 +48,8 @@ const plain = (cents) => amountText(cents).replaceAll(',', '');
 
 /** The business, its two customers and their four invoices. */
 async function sell(owner, t) {
-  // Quotes do not bring the list of customers with them, so that is switched on by itself.
-  await switchOn(owner, t, ['featureBillingCustomersTitle', 'featureCustomerQuotesTitle',
-    'featureInvoiceCreditNotesTitle', 'featureVatManagementTitle', 'featureBankImportTitle']);
+  // With the service business came its customers, quotes, invoices with credit notes and VAT.
+  await switchOn(owner, t, ['featureBankImportTitle']);
   await registerForVat(owner, t);
   await addCustomer(owner, t, {
     name: RIVOLI, street: '5 rue de Rivoli', postalCode: '75004', city: 'Paris', vatId: 'FR96552100554',
@@ -205,7 +204,7 @@ export default {
   people: ['owner'],
   async run({ owner, t }) {
     await signIn(owner, t);
-    await createBusiness(owner, t, 'Atelier du Quai', { country: t('countryNameFR') });
+    await createBusiness(owner, t, 'Atelier du Quai', { country: 'countryNameFR', kind: 'businessKindDescService' });
     await sell(owner, t);
     await takePayments(owner, t);
     await settleSecond(owner, t);

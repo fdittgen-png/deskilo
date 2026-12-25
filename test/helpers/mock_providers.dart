@@ -855,7 +855,7 @@ List<Override> standardTestOverrides({
               FileShareOutcome.sent,
     ),
     ...memberRolesFromFeatures, // #4690
-    countryChoiceNoticeFromMoney, // the coverage beside a country choice
+    countryChoiceNoticeFromMoney, usualVatRatesFromMoney, // the coverage beside a country choice, a new business's rates
     ...overviewTodayFromFeatures, // #4935
     ...attentionFromFeatures, // what needs you, from the features that own the work
     // #4690 step 3 -- the teachers' and suppliers' business links, none asked

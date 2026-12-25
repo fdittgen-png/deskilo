@@ -251,11 +251,11 @@ export default {
   people: ['owner'],
   async run({ owner, t }) {
     await signIn(owner, t);
-    await createBusiness(owner, t, 'Yoga Lumen', { country: t('countryNameFR') });
+    // It begins as a service business: this is the one journey that changes the kind on the page of the settings.
+    await createBusiness(owner, t, 'Yoga Lumen', { country: 'countryNameFR', kind: 'businessKindDescService' });
     await becomeStudio(owner, t);
-    await switchOn(owner, t, [
-      'featureVatDeclarationsTitle', 'featureBankImportTitle', // the invoices came on with the studio
-    ]);
+    // With the service business came invoices and the VAT return, with the studio its classes and passes.
+    await switchOn(owner, t, ['featureBankImportTitle']);
     await registerForVat(owner, t);
     await openStudio(owner, t);
     await sellPasses(owner, t);

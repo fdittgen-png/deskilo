@@ -2,6 +2,7 @@
 //
 // #3070 — Only permitted users with Purchases enabled reach the supplier-scoped payables.
 
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/demo/data/supplier_balance_repository.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
@@ -166,6 +167,80 @@ void main() {
       expect(reads, 0);
     },
   );
+
+  testWidgets('"This comes back regularly" on a supplier\'s own page opens the form for that supplier, and its running contract '
+      'opens instead of a second one', (tester) async {
+    tester.view.physicalSize = const Size(1200, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final suppliers = FakeSupplierRepository();
+    final supplier = await suppliers.save('ws', const SupplierDraft(name: 'ACME'));
+    final purchases = FakePurchaseRepository();
+    final money = DemoMoney();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          currentWorkspaceProvider.overrideWith((ref) async => _workspace),
+          myMemberProvider.overrideWith((ref) async => null),
+          myPermissionsProvider.overrideWithValue({WorkspacePermission.managePurchases}),
+          enabledFeaturesSyncProvider.overrideWithValue({
+            WorkspaceFeature.purchases,
+            WorkspaceFeature.supplyExpenses,
+            WorkspaceFeature.scheduledExpenses,
+          }),
+          supplierRepositoryProvider.overrideWithValue(suppliers),
+          purchaseRepositoryProvider.overrideWithValue(purchases),
+          expenseRepositoryProvider.overrideWithValue(money.expenses),
+          supplierBalanceRepositoryProvider.overrideWithValue(
+            FakeSupplierBalanceRepository(workspaceId: 'ws', purchases: purchases),
+          ),
+          memberLabelsProvider.overrideWithValue({}),
+        ],
+        child: MaterialApp.router(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: GoRouter(
+            initialLocation: '/supplier',
+            routes: [
+              GoRoute(
+                path: '/supplier',
+                builder: (_, _) => Consumer(
+                  builder: (context, ref, _) {
+                    ref.watch(currentWorkspaceProvider); // as in the app: the business is read before anybody presses
+                    return SupplierRecord(workspaceId: 'ws', supplierId: supplier, held: const {'managePurchases'});
+                  },
+                ),
+              ),
+              GoRoute(
+                path: '/money/recurring-costs/:id',
+                builder: (_, state) => Text('contract ${state.pathParameters['id']}'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    Future<void> press(String key) async {
+      await tester.ensureVisible(find.byKey(ValueKey(key)));
+      await tester.tap(find.byKey(ValueKey(key)));
+      await tester.pumpAndSettle();
+    }
+
+    await press('supplier-recurring');
+    expect(find.descendant(of: find.byKey(const ValueKey('schedule-title')), matching: find.text('ACME')), findsOneWidget);
+    await tester.enterText(
+      find.descendant(of: find.byKey(const ValueKey('schedule-amount')), matching: find.byType(EditableText)),
+      '24.99',
+    );
+    await press('schedule-submit');
+    final saved = money.expenseSchedules.single;
+    expect((saved.supplierId, saved.amountCents), (supplier, 2499));
+    await press('supplier-recurring');
+    await press('recurring-match-${saved.contractId}');
+    expect(find.text('contract ${saved.contractId}'), findsOneWidget);
+    expect(money.expenseSchedules, hasLength(1));
+  });
 
   testWidgets('supplier balance opens only that supplier’s payables', (
     tester,

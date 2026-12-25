@@ -52,7 +52,7 @@ select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-00000003
 select is(jsonb_array_length(public.my_account_messages(current_setting('t.thread')::uuid)),1,'recipient sees the actual message');
 select lives_ok($$select public.set_contact_availability(false)$$,'recipient withdraws global availability');
 select lives_ok($$select public.send_account_message('00000000-0000-4000-8000-0000000302a3','Yes, tomorrow.','00000000-0000-4000-8000-0000000302a1')$$,'existing participants can continue discussing');
-select throws_ok($$select public.send_account_message('00000000-0000-4000-8000-0000000302a3','Wrong account','00000000-0000-4000-8000-0000000302a2')$$,'P0001','account changed','stale account write denied');
+select throws_ok($$select public.send_account_message('00000000-0000-4000-8000-0000000302a3','Wrong account','00000000-0000-4000-8000-0000000302a2')$$,'DKN01','account changed','stale account write denied');
 select lives_ok($$select public.save_workspace_public_page('00000000-0000-4000-8000-0000000302b1','{"host_type":"person"}',false)$$,'owner withdraws publication');
 reset role;
 select set_config('request.jwt.claims','{}',true);

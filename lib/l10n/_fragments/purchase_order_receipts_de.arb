@@ -25,6 +25,7 @@
   "purchaseOrderColumnOrdered": "Bestellt",
   "purchaseOrderColumnReceived": "Erhalten",
   "purchaseOrderColumnInStock": "Im Lager",
+  "purchaseOrderColumnPriceWithTax": "Preis inkl. Steuer",
   "purchaseOrderColumnPrice": "Preis vor MwSt.",
   "purchaseOrderColumnTotal": "Summe vor MwSt."
 }

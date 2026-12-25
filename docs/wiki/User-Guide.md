@@ -268,20 +268,15 @@ You were given a workspace ID, a QR code or an invitation message, and you want 
 
 **Audience:** Everyone
 
-You run a small business or community and want a workspace of your own. You become its owner at once.
+You run a small business or community and want a workspace of your own. You become its owner at once. The app asks one thing per screen: the name, the place, what you do, how you work, your plan if people book places with you, and a last look before anything is made.
 
-<p><img src="images/user-start-create.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-create.en.b03cfc0ae.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Create a workspace](https://fdittgen-png.github.io/deskilo/#/onboarding) from **Create a space** on [Me](https://fdittgen-png.github.io/deskilo/#/me).
-2. Type a **Workspace name**, then tap **Next**. **Use the suggested settings** skips straight to the last step.
-3. On **Where**, choose the **Country**; the **Currency** and **Time zone** follow it, and you can change them.
-4. On the same screen, under **What to create**, pick **One test workspace**, **One real workspace** or **A linked test and real pair**.
-5. On **Start from**, choose **Empty space** to draw your own plan, or a ready-made template.
-6. On **Confirm**, read what will be created and tap **Create workspace**.
-
-<p><img src="images/user-start-create--where.en.b8fa17aa9.jpg" width="280"></p>
+1. Open [Create a workspace](https://fdittgen-png.github.io/deskilo/#/onboarding) from **Create a business** on [Me](https://fdittgen-png.github.io/deskilo/#/me).
+2. Answer each screen and tap **Next**. The parts below say what each one asks; **Back** keeps what you entered.
+3. On the last screen, read what will be created and tap **Create workspace**.
 
 **Good to know**
 
@@ -291,6 +286,61 @@ You run a small business or community and want a workspace of your own. You beco
 - The new space opens as soon as it exists. Setting it up is covered in the owner chapters.
 
 **See also:** [Configure a business with the in-app setup guide](#configure-a-business-with-the-in-app-setup-guide) · [The workspace ID](#the-workspace-id)
+
+<!-- anchor: user.start.create.name -->
+#### Name
+
+Type the **Workspace name**. **Use the suggested settings** keeps the country, the currency and the time zone the app proposes, and goes straight to **What do you do?**: only you can answer that.
+
+<!-- anchor: user.start.create.where -->
+#### Where
+
+Choose the **Country**; the **Currency** and **Time zone** follow it, and you can change them. Under **What to create**, pick **One test workspace**, **One real workspace** or **A linked test and real pair**.
+
+<p><img src="images/user-start-create--where.en.b03cfc0ae.jpg" width="280"></p>
+
+<!-- anchor: user.start.create.kind -->
+#### What do you do?
+
+Choose the kind that describes you best. A shop also says what type of shop it is. If you do more than one thing, open **We also do …** and tick the others: each one brings its own questions.
+
+<p><img src="images/user-start-kind.en.b03cfc0ae.jpg" width="280"></p>
+
+<!-- anchor: user.start.create.work -->
+#### How do you work?
+
+The questions are filled in with what is usual for your kind. Change what is different. The table names what each kind is asked; **You charge VAT** is asked of every kind, in a country that has VAT.
+
+<p><img src="images/user-start-work.en.b03cfc0ae.jpg" width="280"></p>
+
+| Kind | What it is asked, beside VAT |
+|---|---|
+| Coworking space | You give classes or appointments · You issue invoices · Members owe you money (rent, passes, extras) · You sell at the counter |
+| Studio | People book a place with you · You issue invoices · Members owe you money (rent, passes, extras) · You sell at the counter |
+| Practice | Nothing else |
+| Salon | You issue invoices · You sell at the counter · You keep goods in stock |
+| Freelancer | You give classes or appointments · You make quotes · You take orders · You run projects for customers |
+| Shop | You issue invoices · You sell at the counter · You make quotes · You take orders · You keep goods in stock |
+| Service business | You give classes or appointments · You make quotes · You take orders · You run projects for customers · You keep goods in stock |
+| Association | You give classes or appointments · You issue invoices · Members owe you money (rent, passes, extras) · You sell at the counter |
+
+**You sell at the counter** is asked only in a country whose till rules the app knows. Where nothing is left to ask, this screen is left out.
+
+If you answer yes to **You charge VAT**, your country's usual rate becomes yours. If you answer no, you start as a small business under your country's limit, an association as outside VAT, and your invoices print the sentence of that reason. The step **Legal identity** of the [setup guide](#configure-a-business-with-the-in-app-setup-guide) shows you the sentence before the first invoice and lets you give another reason.
+
+<!-- anchor: user.start.create.plan -->
+#### Your plan
+
+You see this screen only where places are booked: in a coworking space, and in a business that says **People book a place with you**. Each plan is a picture. **Empty plan** comes first and is the one chosen; tap another plan to start from it. **See what is in it** lists what a plan brings.
+
+<p><img src="images/user-start-plan.en.b03cfc0ae.jpg" width="280"></p>
+
+<!-- anchor: user.start.create.confirm -->
+#### Confirm
+
+Read the name, the place, the kind, your answer about VAT, the plan, and what **Comes on** and what **Stays off**. **Change** beside the name, the place or the kind takes you back to that screen, and **Next** returns you here. Nothing is made until you tap **Create workspace**.
+
+<p><img src="images/user-start-confirm.en.b03cfc0ae.jpg" width="280"></p>
 
 <!-- anchor: user.start.find -->
 ### Find a workspace
@@ -333,7 +383,7 @@ You want one place that shows who you are and every space you belong to. **Me** 
 1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me). If you owe money somewhere, a card at the top says **To pay** and opens your finances.
 2. Find your space under **My spaces**. A real space has an **Open workspace** button; a space with a test twin also has **Test space**.
 3. Tap the button to enter. The screen fills with the space's colour, pattern and logo, then the space opens.
-4. Tap **Join with a code** or **Create a space** below the list to add another.
+4. Tap **Join with a code** or **Create a business** below the list to add another.
 
 <p><img src="images/user-me-home--card.en.b8fa17aa9.jpg" width="280"></p>
 
@@ -538,6 +588,7 @@ You open the space and want to see first what needs you, then the figures you ma
   - Practice and salon: **Appointments ahead**, **Still to be paid**, **Invoiced**, **To pay**.
   - Shop: **Sales today**, **Goods to order again**, **To pay**, **Still to be paid**.
   - Freelancer and service business: **Invoiced**, **Still to be paid**, **Open quotes**, **To pay**.
+  - Association: **Active memberships**, **Still to be paid**, **Waiting for a decision**, **To pay**.
   - Coworking space, and a business that chose no kind: **Seat utilisation**, **Active memberships**, **Invoiced**, **Still to be paid**.
 - A figure whose feature is off, that your role may not read or that has no answer is not among the four: the next one of your kind of business moves up. The one without an answer stands under **More figures** and says why.
 - The tiles you pin stand before the four, and each stands there only once.
@@ -2590,6 +2641,7 @@ In this chapter:
 - [Finance alerts](#finance-alerts), [reports](#reports-quick-view-download-share) and [your negotiated prices](#your-negotiated-prices)
 - [Open a document](#open-a-document-from-the-library) from the library
 - [Submit an expense](#submit-an-expense) and [approve or decline one](#approve-or-decline-an-expense)
+- [Recurring costs](#recurring-costs): what the business pays its suppliers regularly
 - [How amounts are shown](#how-amounts-are-shown) and [your finances across spaces](#your-finances-across-spaces)
 - For billing administrators: [Invoicing at a glance](#invoicing-at-a-glance)
 
@@ -2864,7 +2916,7 @@ You paid something for the space and you want the workspace to reimburse you.
 - You see "Expense submitted — waiting for approval". The expense counts only once it is confirmed.
 - A confirmed supply goes on the shelf as a service: members who use it pay for it.
 - In a VAT-registered space with **Input VAT** switched on, choose the **VAT on this expense** and the **Deductible share (%)** — 100 % unless part of the expense is private or serves an exempt activity. Once the expense is approved, its deductible VAT is subtracted on the VAT return of the month it was approved. Turn on **A fixed asset** for equipment the space keeps and depreciates: its VAT is declared on its own line (CA3 line 19). A scheduled expense asks the same once, and every occurrence carries it.
-- Recurring costs have their own door, **Scheduled expenses**, next to this button.
+- What you advance regularly has its own door, **Scheduled expenses**, next to this button. What the business pays a supplier regularly is entered under [Recurring costs](#recurring-costs).
 
 **See also:** [Approve or decline an expense](#approve-or-decline-an-expense)
 
@@ -2996,7 +3048,7 @@ You bought something for the space, or a supplier sent a bill, and you want to r
 **Good to know**
 
 - Without the right to capture supplier bills, the question is skipped and the expense form opens.
-- The other buttons on the page open **Suppliers**, **Purchases** (the list of purchase documents), the lease, the equipment and the rented rooms, each when the space uses it.
+- The other buttons on the page open **Suppliers**, **Purchases** (the list of purchase documents), the [recurring costs](#recurring-costs), the lease, the equipment and the rented rooms, each when the space uses it.
 - **Purchases** lists supplier bills and the receipts members paid for the space, one document each. The tabs are **Documents** and **To pay**.
 
 **See also:** [Submit an expense](#submit-an-expense) · [A supplier bill, from capture to approval](#a-supplier-bill-from-capture-to-approval)
@@ -3092,6 +3144,8 @@ You have the supplier's paper in front of you and want to record what it charges
 - **The order.** The amounts start at what the accepted goods leave to charge, earlier bills taken off; while nothing was accepted, at the order's total. Correct them to what the paper says. Lines you typed before stay beside those of the order: remove what would be charged twice. Under **Compared with the order**, a line that charges more than was accepted offers **Take the accepted quantity**.
 - **The due date** is worked out from the invoice date and the payment term of the supplier, or else the usual term of the business. A day you enter yourself stays.
 - A business without VAT sees no rate, no share and no VAT total.
+- **The days of a bill.** From a bank debit the form says when the bank paid, such as **Paid on 3 January 2027, by the bank**. That is not yet the date of the bill: enter the **Invoice date**, or tap **The bill has the same date**. Without its date the bill stays a draft; until then you can note the day it came under **Received on**.
+- **This comes back regularly** turns a bill into a recurring cost of its supplier: see [Recurring costs](#recurring-costs).
 
 **See also:** [The category of a supplier bill](#the-category-of-a-supplier-bill) · [Expense categories](#expense-categories) · [Record a delivery](#record-a-delivery)
 
@@ -3135,13 +3189,13 @@ The goods of an order have come and you want to say what arrived, and have it in
 
 - **Goods you bought and brought back yourself** need no order beforehand: under **New order** choose the supplier, the items and the quantities, then tap **Already here**. The order is saved and marked as sent, without a mail, and this form opens. Close it and the order waits for its delivery.
 - **An order you have placed yourself**, by phone or in the supplier's shop: end the form with **Save and mark as sent**. The order is saved and marked as sent in one step, without a mail, and its page opens. If marking it fails, the draft stays and the page says why: tap **Mark as sent** there.
-- A line of a new order starts with the unit, the price and the VAT the item is bought with; for a supplier abroad you choose the VAT. **Last paid** shows the price of the latest bill. When you change the price, **Remember for this supplier** keeps it for the next order once this one is sent.
+- A line of a new order starts with the unit, the price and the VAT the item is bought with; for a supplier abroad you choose the VAT. **Last paid** shows the price of the latest bill. When you change the price, **Remember for this supplier** keeps it for the next order once this one is sent. A business that is not registered for VAT is asked for no rate: the price of a line is what it pays, tax included.
 - What is accepted is what arrived less what was rejected. Rejected goods never enter the stock.
 - **Put the goods into stock** is on when the business keeps an item of the order in stock. The goods go to the home place of each item, at the price of the order. Turn it off to record the delivery only.
 - **Place for the whole delivery** sends every line to one place. With a single place it is not shown.
 - An order in another currency has no known cost: enter the total in your own currency, or leave it.
 - If the connection drops while you save, the form says that the delivery may be saved. Tap **Check**: it reads the order again.
-- The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT. Tap the quantity in stock to see where the goods went.
+- The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT, or including the tax in a business that is not registered for VAT. Tap the quantity in stock to see where the goods went.
 - A draft has no number yet. It reads the day it was started, its lines and its total, so you can tell two drafts apart.
 - Once goods were accepted and no bill names the order, **Record the supplier's bill** opens the bill with the supplier and the order chosen.
 - A bill recorded for the order stands on its page with its number, its state and its amount; so does a credit note. Tap it to open it, and **Back** returns to the order. A bill that was withdrawn is not named.
@@ -3220,6 +3274,75 @@ You want to see what the space still owes, and record what was paid.
 - Recording a payment needs **Record payments to members**; an offset needs **Issue invoices & match payments**.
 
 **See also:** [The Cash page](#the-cash-page)
+
+<!-- anchor: user.money.purchases.recurring -->
+### Recurring costs
+
+**Audience:** Owner · Administrator with the permission
+
+The business pays a supplier regularly, for the internet or an insurance, and you want to see what is expected each time.
+
+**Steps**
+
+1. Open [Purchases](https://fdittgen-png.github.io/deskilo/#/money/purchases) and tap [Recurring costs](https://fdittgen-png.github.io/deskilo/#/money/recurring-costs). The list shows each running contract with its supplier, its price and when it is next expected. **Ended** shows those that are over.
+2. Tap **New recurring cost**. You need no bill for it.
+3. Choose the **Supplier**, say what it is for, and enter the **Amount** and the day of the first payment.
+4. Set how often it comes back under **Every**. Under **Ends** say when it stops: **When you end it**, **After a number of times** or **On a day**.
+5. Tap **Schedule it**.
+
+**Good to know**
+
+- **From where you are.** **This comes back regularly** opens the same form with what is known there: on a supplier's page, in a supplier bill and on a movement of money out of the bank. An approved bill that a bank debit paid offers **This comes back every month**.
+- **A first day in the past.** The form says how many past periods will be expected once you save. You match their bills afterwards.
+- **A supplier with a running contract.** From a bill, a debit or the supplier, DesKilo first asks whether this is one of its bills. Tap the contract to match it, such as **Match to Internet, €24.99**, or **Another one** to enter a second contract.
+- Rents are not listed here: see [The premises lease](#the-premises-lease) and [Rented rooms](#rented-rooms). What you advance yourself and get back is something else: see [Scheduled expenses](#scheduled-expenses).
+- It needs **Capture supplier bills**, and **Scheduled expenses** switched on in [Features](#a-feature-switch).
+
+**See also:** [Match the bills of a recurring cost](#match-the-bills-of-a-recurring-cost) · [Change the price of a recurring cost, or end it](#change-the-price-of-a-recurring-cost-or-end-it)
+
+<!-- anchor: user.money.purchases.recurring-bills -->
+### Match the bills of a recurring cost
+
+**Audience:** Owner · Administrator with the permission
+
+A bill or a bank debit has come, and you want it to take the place of what the contract expected.
+
+**Steps**
+
+1. Open [Recurring costs](https://fdittgen-png.github.io/deskilo/#/money/recurring-costs) and tap the contract. Under **Commitments** each period is **Expected**, **Partly matched** or **Matched**.
+2. Tap **Match a bill** on a period. Choose the **Bill** and the **Line of the bill**, and enter the **Amount covered**.
+3. If only the bank debit is there, open its movement in [Bank statements](https://fdittgen-png.github.io/deskilo/#/money/bank). Under **Expected by a contract** choose the period it pays, then tap **Record the supplier's bill**.
+4. The form names the period. Once saved, the bill goes to approval and is matched to that period.
+
+**Good to know**
+
+- A matched bill replaces what was expected; it never adds a second cost.
+- **Do not match to this period** in the form makes it a bill like any other.
+- If the bill was saved but not matched, DesKilo says so. Match it on the contract's page.
+- A bill that differs from the price, and a wrong match, are handled as for a rent: see [Rent commitments and the bills that meet them](#rent-commitments-and-the-bills-that-meet-them).
+
+**See also:** [Fill in a supplier bill](#fill-in-a-supplier-bill) · [Map the bank movements](#map-the-bank-movements)
+
+<!-- anchor: user.money.purchases.recurring-change -->
+### Change the price of a recurring cost, or end it
+
+**Audience:** Owner · Administrator with the permission
+
+The supplier charges a new price, or the contract is over.
+
+**Steps**
+
+1. Open [Recurring costs](https://fdittgen-png.github.io/deskilo/#/money/recurring-costs) and tap the contract.
+2. For another price, tap **New price**. Enter the **Amount** and, under **Counts from**, the first day. The form says from which period the price counts. Tap **Save the new price**.
+3. To stop the contract, tap **End**, choose the **Last day** and, if you like, a reason. Tap **End** again.
+
+**Good to know**
+
+- Earlier periods keep their price. The contract's page lists every price under **Prices**.
+- A period that is already matched to a bill, or has a price of its own, keeps it: choose a later day for the new price.
+- What is expected after the last day goes away. Periods matched to a bill stay.
+
+**See also:** [Recurring costs](#recurring-costs)
 
 <!-- anchor: user.money.purchases.lease -->
 ### The premises lease
@@ -5159,6 +5282,7 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 - **Freelancer** is for one person who sells services to customers: it keeps places off and switches on invoicing, billing customers, quotes and purchases, and never a provider, messages or a public page.
 - **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist, corner shop, wholesale or another shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till; RFID tags are offered, never proposed.
+- **Association** is for a club, an association or a cooperative. It keeps places off and proposes a fee for each member, invoices, purchases, messages, documents and events. An expense or a payment waits for a decision; whoever is alone decides alone.
 - Me names the kind each of your businesses set, beside its country and currency.
 
 **See also:** [Features](#switch-whole-processes-on-or-off)
@@ -5934,15 +6058,16 @@ A fee is what a freelance teacher earns for a session or an hour. One statement 
 
 **Steps**
 
-1. Open the teacher from **Practitioners**. Under an engagement that names a supplier, tap **Set a fee** and choose **Per session** or **Per hour**, the amount and the first day, for every service or for one. The fee in force on the day of a session counts.
+1. Open the teacher from **Practitioners**. Under an engagement that names a supplier, tap **Set a fee** and choose **Per session** or **Per hour**, the amount and the first day, for every service or for one. The fee in force on the day of a session counts. With **Share of the worth** you enter a percentage in place of the amount: at 60 % a class worth 149.00, VAT included, earns 89.40. The teacher sees on their statement what each of these classes was worth.
 2. Open **Fee statements** from the menu, choose the month and the supplier, and tap **Make the statement**. Each session is one line with its day, service, minutes, attendance, rate and fee; a session called off stands at 0. **Bring up to date** reads the sessions and the fees again.
-3. Look at **Sessions to settle**: a session without an engagement, without a fee or with its attendance still open is listed there, with the button that leads to what is missing. Settle it, or leave it for the next statement.
+3. Look at **Sessions to settle**: a session without an engagement, without a fee or with its attendance still open is listed there, with the button that leads to what is missing. With a share, a class that somebody has still to pay, or that is not invoiced yet, waits there too. Settle it, or leave it for the next statement.
 4. Tap **Add an adjustment** for an amount beside the sessions, such as travel. A minus sign takes it off.
 5. Once the month is over, tap **Confirm the statement**. The question says what will be owed. After that the lines no longer change, and each teacher reads their own.
 6. When the supplier's invoice comes, enter it under **Purchases**, then tap **Link the supplier’s invoice** on the statement. You can link it before or after confirming.
 
 **Good to know**
 
+- When a payment is refunded or an invoice corrected after the confirmation, the confirmed statement stays as it is. The next open one lists the class under **Classes whose worth changed**, with the worth and the fee then and now. **Take the difference over** opens the correction filled in; nothing is corrected before you save it.
 - What confirming does is set in **Teachers’ fees: when a statement is confirmed**: a bill is made at once, or none is made and the supplier's invoice is awaited. A bill made here is your own record, not the teacher's invoice; it states no tax, and is owed only once a second person approved it.
 - An invoice linked before the bill is approved takes its place. One linked after the approval is filed with it, and must be of the same amount and state no tax. Either way the fees are owed once.
 - **The amounts differ**: if the invoice is of another amount, you see both and the difference. Accept it, and the invoice is what is owed; go back, and nothing changes. If a linked invoice is changed later, the statement shows the difference: correct the bill while it is not approved, or bring the difference onto the next statement as an adjustment.
@@ -7109,6 +7234,8 @@ You want someone to share ownership with you, or to take over if you leave.
 
 You want to price your plans: what a month costs for each share of the days, and what an extra half-day costs.
 
+**Without places**, the page asks for one amount instead: **Monthly fee**, what a member pays each month. There are no shares and no subscription levels. **Day packages** and the price of an extra half-day are there only where places are booked. A business that already has several bands keeps its table.
+
 <p><img src="images/user-money-billing-fee-bands--bands.en.b8fa17aa9.jpg" width="280"></p>
 
 **Steps**
@@ -7116,7 +7243,7 @@ You want to price your plans: what a month costs for each share of the days, and
 1. Open [Billing](https://fdittgen-png.github.io/deskilo/#/billing) from the menu.
 2. Under **Fee bands**, the table shows each band's range, monthly fee and overage. Tap a band to set its **To %**, **Monthly fee** and **Overage** beside the table, then tap **Apply**.
 3. Tap **Add band** to split the last band. To remove a band, open it and tap **Remove band**.
-4. Choose the **VAT rate** the tariff is taxed at. It is saved with the page.
+4. If you charge VAT, choose the **VAT rate** the tariff is taxed at. It is saved with the page. A business that is not registered for VAT is asked for no rate anywhere.
 5. Tap **Save** to store the bands.
 
 **Good to know**
@@ -7160,6 +7287,7 @@ You want to choose which percentages you offer when you give someone a plan.
 
 **Good to know**
 
+- A business without places, where everybody pays the same, has no levels: it sets one [Monthly fee](#fee-bands).
 - The levels you pick are the ones offered in a member's [Subscription](#a-members-subscription).
 - To remove a level you added, open it and tap **Remove level**.
 
@@ -7192,6 +7320,7 @@ You want to sell blocks of days to members who run out of their allowance.
 
 **Good to know**
 
+- **Day packages** is there only where places are booked.
 - Members whose policy is **Require buying a package** buy these when their days run out.
 - A package that has been sold keeps its price, days and rate. To change them, switch it off and add a new one.
 
@@ -7209,7 +7338,7 @@ You want to add a block of days to your price list.
 **Steps**
 
 1. In [Billing](https://fdittgen-png.github.io/deskilo/#/billing), under **Day packages**, tap **Add package**. Type the name, the days and the price.
-2. Choose its **VAT rate**.
+2. If you charge VAT, choose its **VAT rate**.
 3. Tap **Add package** to add it.
 
 **Good to know**
@@ -7425,7 +7554,7 @@ You pay for something that comes back, such as internet or electricity. You desc
 - A new schedule is **Awaiting validation** until the validators confirm it, then **Active**. It can also end **Rejected** or **Ended**.
 - Each due date is then presented to you before it counts: confirm it at the validated amount, or at another amount with an explanation, which is validated again.
 - Tap **End this schedule** to stop one. Finished ones are listed under **Ended and rejected**.
-- A bill the business paid by a bank debit, once approved, offers **This comes back every month** in its detail: it opens this form with **The business pays the supplier** chosen and the supplier, the amount and the day proposed, monthly from one month after the debit. The offer is not shown once that supplier has a contract of that amount.
+- If you may capture supplier bills, the form asks **Who pays**. **I advance it and am paid back** is the schedule described here. **The business pays the supplier** makes a contract of the business instead, which nobody validates and whose bills are approved: see [Recurring costs](#recurring-costs).
 - The feature must be on in [Features](#a-feature-switch).
 
 **See also:** [Validation rules](#validation-rules-domain-by-domain)
@@ -7493,10 +7622,9 @@ You want to know, before you rely on it, which invoices DesKilo issues itself an
 
 | Situation | In the app | Outside the app |
 |---|---|---|
-| A space in the European Union, the United Kingdom, Switzerland or Canada, VAT-registered or outside the scope of VAT | Invoices issued, numbered, sent and followed up | — |
+| A space in the European Union, the United Kingdom, Switzerland or Canada, whether it charges VAT or not | Invoices issued, numbered, sent and followed up | — |
 | A desk, an office or a room, whoever the customer is, also abroad | Issued with your VAT: the place of supply is the building | — |
 | A space in another country | Bookings, statements and payments | The invoices, with your accountant |
-| The VAT-exempt regime | — | The invoices, with your accountant |
 | Reverse charge, export, exempt buyer | Recorded on the member | The invoices, with your accountant |
 | E-invoicing | The EN 16931 file, posted to the platform you configure | The choice of platform and what the national scheme asks of you |
 | Accounting | Exports rebuilt from invoices and payments | The ledger, the closing and the accounts |
@@ -7911,7 +8039,7 @@ Your VAT identification number appears on your invoices and e-invoices.
 
 **Good to know**
 
-- The field appears for the exempt and registered regimes. Outside the scope of VAT it is replaced by the company registration number.
+- The field stands beside the company registration number, whatever you answer about VAT. Outside VAT, the registration number identifies you.
 - Your members have their own VAT number in their settings, for their documents.
 
 **See also:** [Company registration number](#company-registration-number)
@@ -7928,13 +8056,14 @@ When no VAT is charged, the law usually wants the reason printed on the invoice.
 **Steps**
 
 1. Open [Legal identity & e-invoicing](https://fdittgen-png.github.io/deskilo/#/legal-identity).
-2. Type the legal basis in **Why no VAT is charged**, for instance "TVA non applicable, art. 293 B du CGI".
-3. Tap **Save**.
+2. Under **Do you charge VAT?**, read the sentence your invoices print. The app takes it from your answer and your country.
+3. For another reason, tap **Use another text** and type it in **Why no VAT is charged**.
+4. Tap **Save**.
 
 **Good to know**
 
-- The app cannot know which basis applies to you. Take the exact wording from your accountant.
-- The wording is printed on the invoice. For now the app does not issue invoices under the exempt regime itself: they are issued outside the app with your accountant.
+- The app proposes the usual sentence. Your accountant confirms that it is the one that applies to you.
+- The sentence is printed on every invoice without VAT, also on those of a small business. The app issues these invoices itself.
 
 **See also:** [VAT regime](#vat-regime)
 
@@ -7949,13 +8078,13 @@ If you are outside the scope of VAT, your registration number identifies you on 
 
 **Steps**
 
-1. Set **VAT regime** to **Outside the scope of VAT**.
+1. Under **Do you charge VAT?**, choose **Our activity is outside VAT (association, public body)**.
 2. Type the number in **Company registration number**.
 3. Tap **Save**.
 
 **Good to know**
 
-- Under the other regimes this field is replaced by the VAT number.
+- The field stands beside the VAT number, whatever you answer about VAT.
 - An association usually uses its registration (for instance RNA, or SIRET if assigned).
 
 **See also:** [Trade register](#trade-register)

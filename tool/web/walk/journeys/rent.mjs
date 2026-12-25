@@ -9,7 +9,7 @@ import {
 
 const TENANT = 'Atelier Plume';
 
-// Every new business starts with this room. The parking place is a level of its own: an area for parking is drawn on
+// The plan "A tiny space" has this room. The parking place is a level of its own: an area for parking is drawn on
 // the plan with the mouse held down, which the walk cannot do, and a level is priced and rented out the same way.
 const PARKING = 'Parking place 12';
 const ROOM = 'Ground floor › Main room';
@@ -147,9 +147,11 @@ export default {
     const month = t('spaceRentalUnitMonth');
     const hour = t('roomOfferUnitHour');
     await signIn(owner, t);
-    await createBusiness(owner, t, 'Atelier Nord', { country: t('countryNameFR') });
-    await switchOn(owner, t, ['featureBillingCustomersTitle', 'featureSpaceRentalTitle',
-      'featureStandaloneInvoicingTitle', 'featureVatManagementTitle']);
+    await createBusiness(owner, t, 'Atelier Nord', {
+      country: 'countryNameFR', kind: 'businessKindDescCoworking', plan: 'templateTinyName',
+    });
+    // With the coworking space came customers, their invoices and VAT.
+    await switchOn(owner, t, ['featureSpaceRentalTitle']);
     await registerForVat(owner, t);
     await addCustomer(owner, t, {
       name: TENANT, street: '5 rue de Rivoli', postalCode: '75004', city: 'Paris', vatId: 'FR96552100554',

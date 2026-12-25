@@ -56,5 +56,6 @@ ChangeResult<MeCalendarItem> meMovedResult(
   MeMeetingSaved.saved => Applied(undo: change.inverse),
   MeMeetingSaved.past => const Refused(issue: BoardIssue.past),
   MeMeetingSaved.gone => Refused(words: l10n.meMeetingGone),
+  MeMeetingSaved.changedMeanwhile => Refused(words: l10n.meMeetingChangedMeanwhile),
   _ => Refused(words: l10n.meMeetingSaveFailed),
 };

@@ -6,33 +6,34 @@ import 'package:intl/intl.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/expense_schedule.dart';
 
-/// #767 — the localized wording of one recurrence rule: "every 2 weeks,
-/// 12 times", "monthly until 31.12.2026", "every 10 days".
-String scheduleRuleText(
-  AppLocalizations l10n,
-  ExpenseSchedule s,
-  DateFormat dates,
-) {
+/// How often [s] falls due, without its count or its end: "monthly", "every 2 weeks".
+String scheduleRhythmText(AppLocalizations l10n, ExpenseSchedule s) {
   final unit = switch (s.unit) {
     ScheduleUnit.day => s.every == 1 ? (l10n.scheduleDaily) : null,
     ScheduleUnit.week => s.every == 1 ? (l10n.scheduleWeekly) : null,
     ScheduleUnit.month => s.every == 1 ? (l10n.scheduleMonthly) : null,
     ScheduleUnit.year => s.every == 1 ? (l10n.scheduleYearly) : null,
   };
-  final everyText =
-      unit ??
+  return unit ??
       switch (s.unit) {
         ScheduleUnit.day => l10n.scheduleEveryDays(s.every),
         ScheduleUnit.week => l10n.scheduleEveryWeeks(s.every),
         ScheduleUnit.month => l10n.scheduleEveryMonths(s.every),
         ScheduleUnit.year => l10n.scheduleEveryMonths(s.every * 12),
       };
-  return [
-    everyText,
-    if (s.repeatCount != null) l10n.scheduleTimes(s.repeatCount!),
-    if (s.endsOn != null) l10n.scheduleUntil(dates.format(s.endsOn!)),
-  ].join(' · ');
 }
+
+/// #767 — the localized wording of one recurrence rule: "every 2 weeks,
+/// 12 times", "monthly until 31.12.2026", "every 10 days".
+String scheduleRuleText(
+  AppLocalizations l10n,
+  ExpenseSchedule s,
+  DateFormat dates,
+) => [
+  scheduleRhythmText(l10n, s),
+  if (s.repeatCount != null) l10n.scheduleTimes(s.repeatCount!),
+  if (s.endsOn != null) l10n.scheduleUntil(dates.format(s.endsOn!)),
+].join(' · ');
 
 /// ' · pays ACME' when the schedule names a supplier.
 String schedulePays(AppLocalizations l10n, String? supplier) =>

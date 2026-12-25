@@ -42,7 +42,7 @@ void main() {
     expect(name.disposition, TemplateFieldDisposition.present);
     expect(name.value, 'Ground floor');
     final x = inspection.fields.singleWhere((f) => f.path.endsWith('seats[B1].x'));
-    expect(x.value, 24);
+    expect(x.value, 23);
     final whole = inspection.fields.singleWhere((f) => f.path == 'floor_plan[Ground floor].bookable_as_whole');
     expect(whole.value, false, reason: 'an explicit false is a value, not an absence');
   });

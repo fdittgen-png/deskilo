@@ -61,7 +61,7 @@ class _Bank extends FakeBankStatementRepository {
   @override
   Future<List<StoredBankLine>> fetchLines(String statementId) async => [
     if (quietReads case final quiet?) ...await quiet.future.then((_) => const <StoredBankLine>[]),
-    for (final l in await super.fetchLines(statementId)) if (older) l.copyWith(allocated: (parts: const [], creditLeft: null)) else l,
+    for (final l in await super.fetchLines(statementId)) if (older) l.copyWith(allocated: (parts: const [], creditLeft: null, leftOnLine: 0)) else l,
   ];
 
   /// Answers lost on the way after the split was made.

@@ -4,6 +4,7 @@
 // bills. The Demo answers from its own seed; a test from lists.
 import '../domain/practitioner_engagements.dart';
 import '../domain/session_fee_statements.dart';
+import '../domain/session_fee_worth.dart';
 
 /// Where a session given stands.
 enum GivenSessionState {
@@ -141,10 +142,12 @@ class FeeBooks {
     required this.bills,
     this.generates = _always,
     this.myPractitionerIds = _nobody,
+    this.worthOf = _worthNothing,
   });
 
   static bool _always() => true;
   static Set<String> _nobody() => const {};
+  static FeeWorth _worthNothing(String sessionId) => (minor: 0, missing: const []);
 
   final String currency;
   final DateTime Function() today;
@@ -164,6 +167,9 @@ class FeeBooks {
 
   /// The practitioners the signed-in person is.
   final Set<String> Function() myPractitionerIds;
+
+  /// What the session with this id was worth in the books' currency; asked for fees by share alone.
+  final FeeWorth Function(String sessionId) worthOf;
 
   /// The supplier [id] of the business; null when it has none.
   FeeSupplier? supplierNamed(String id) => suppliers().where((s) => s.id == id).firstOrNull;

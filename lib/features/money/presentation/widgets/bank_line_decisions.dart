@@ -40,6 +40,7 @@ import 'bank_split_review_parts.dart' show BankOtherEnd;
 import 'bank_supplier_refund_dialog.dart';
 import 'purchase_dialogs.dart' show showPurchaseBillDialog;
 import 'purchases_sheet.dart' show showPurchaseDetail;
+import 'recurring_cost_form.dart';
 
 /// What a decision on a line reads: the [item], the [commands] that write it,
 /// [page] what the review of money in needs of the page,
@@ -56,6 +57,7 @@ class BankLineAsk {
     this.bills,
     this.canMatch = true,
     this.credit,
+    this.recurring,
   });
 
   final BankImportCommands commands;
@@ -70,6 +72,9 @@ class BankLineAsk {
 
   /// The supplier's credit chosen beside the movement at the desk: matched at once.
   final SupplierRefund? credit;
+
+  /// The way to a new recurring cost; null when the person may not enter one.
+  final RecurringCostFlow? recurring;
 
   StoredBankLine get line => item.line;
 }
@@ -299,10 +304,13 @@ Future<Future<void> Function()?> _askOut(BuildContext context, BankLineAsk ask) 
     commands: ask.commands,
     page: ask.page,
     canRecordBill: (ask.bills?.canRecordBill ?? false) && workspaceId.isNotEmpty,
+    canStartRecurring: ask.recurring != null && workspaceId.isNotEmpty,
   );
   if (answer == null || !context.mounted) return null;
   // The supplier's bill recorded from the line, then matched to it.
-  if (answer.expected case final expected?) return recordExpectedBill(context, workspaceId, line, expected);
+  if (answer.expected case final expected?) {
+    return recordExpectedBill(context, workspaceId, BankBillProposal.of(line), expected);
+  }
   // A bill that waits: released, approved or completed on its own page, then the movements are read again.
   if (answer.waiting case final bill?) {
     await showPurchaseDetail(context, workspaceId, bill.purchaseId);
@@ -317,6 +325,14 @@ Future<Future<void> Function()?> _askOut(BuildContext context, BankLineAsk ask) 
     case BankOutNext.openBill:
       if (line.lineBill case final bill?) await showPurchaseDetail(context, workspaceId, bill.purchaseId);
       return null;
+    case BankOutNext.recurring:
+      // once saved, the movement is offered the periods the contract expects: the list is read again
+      final started = await ask.recurring?.addFrom(
+        context,
+        workspaceId,
+        ask.item.billProposal ?? BankBillProposal.of(line),
+      );
+      return started == true ? () async {} : null;
     case BankOutNext.undo:
       return _askUndoOut(context, ask.commands, line);
     case BankOutNext.setAside:

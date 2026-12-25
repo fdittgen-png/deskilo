@@ -48,7 +48,8 @@ class PurchaseOrderLinesEditor extends StatelessWidget {
   );
 }
 
-/// A line as a row: item, quantity, unit, price, VAT and total beside each other, what belongs to them under the row.
+/// A line as a row: item, quantity, unit, price, VAT and total beside each other, what belongs to them under the row. The column
+/// of the VAT is there while any line of the order has a rate to pick.
 class PurchaseOrderLineRow extends StatelessWidget {
   const PurchaseOrderLineRow({required this.line, super.key});
 
@@ -67,7 +68,7 @@ class PurchaseOrderLineRow extends StatelessWidget {
           Expanded(flex: 2, child: line.quantity(context)),
           Expanded(flex: 3, child: line.unit(context)),
           Expanded(flex: 3, child: line.price(context)),
-          Expanded(flex: 3, child: line.vat(context)),
+          if (line.form.asksAnyVat) Expanded(flex: 3, child: line.asksVat ? line.vat(context) : const SizedBox.shrink()),
           Expanded(flex: 2, child: line.total(context)),
           line.remove(context),
         ],
@@ -113,7 +114,7 @@ class PurchaseOrderLineCard extends StatelessWidget {
           const FormGap(),
           _pair(line.quantity(context), line.unit(context)),
           const FormGap(),
-          _pair(line.price(context), line.vat(context)),
+          if (line.asksVat) _pair(line.price(context), line.vat(context)) else line.price(context),
           line.notes(context),
         ],
       ),
