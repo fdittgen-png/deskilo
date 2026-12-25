@@ -47,8 +47,8 @@ class _MeMeetingSheet extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final read = ref.watch(meMeetingProvider(id)), known = read.hasError ? null : read.value;
-    if (known != null) return _MeetingBody(meeting: known, reading: read.isLoading);
+    final read = ref.watch(meMeetingProvider(id));
+    if (read case AsyncValue(value: final known?, hasError: false)) return _MeetingBody(meeting: known, reading: read.isLoading);
     return MeSheet(
       title: context.l10n.meCalendarKindMeeting,
       face: const MeFace.sign(_sign),

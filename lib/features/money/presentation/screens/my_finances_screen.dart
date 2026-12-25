@@ -16,7 +16,6 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/board/board_tools.dart';
-import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/me_kit/me_narrow.dart';
 import '../../../../core/ui/me_kit/me_page.dart';
 import '../../../../core/ui/me_kit/me_says.dart';
@@ -125,12 +124,6 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> with FinancePayin
         ),
       ],
       said: [
-        if (overview case AsyncError(:final error) when !overview.hasValue)
-          ReadFailureBanner(
-            error: error,
-            retryKey: const ValueKey('finances-retry'),
-            onRetry: () => ref.invalidate(financeOverviewProvider),
-          ),
         if (FinancesSourceBanners.says(all)) FinancesSourceBanners(overview: all),
         // a failed read is said, with Try again: never an absence of groups
         if (groups case AsyncError(:final error) when !groups.hasValue)
@@ -140,20 +133,22 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> with FinancePayin
             onRetry: () => ref.invalidate(invoiceGroupsProvider),
           ),
       ],
-      reading: overview.hasValue && (overview.isLoading || all.stillReading),
+      // while the whole is read again the body shows its own line
+      reading: overview.hasValue && !overview.isLoading && all.stillReading,
       child: shown == FinancesShown.businesses
           ? _businesses(businesses)
-          : switch (overview) {
-              AsyncValue(hasValue: true) => LayoutBuilder(
+          : AsyncReadBody<FinanceOverview>(
+              value: overview,
+              retryKey: const ValueKey('finances-retry'),
+              onRetry: () => ref.invalidate(financeOverviewProvider),
+              data: (_) => LayoutBuilder(
                 builder: (context, room) {
                   final roomy = WindowClass.ofWidth(room.maxWidth).atLeast(WindowClass.expanded);
                   final list = _list(context, shown, (all: all, mine: mine, tests: tests), group: group, roomy: roomy);
                   return roomy ? _beside(list, mine) : _over(list);
                 },
               ),
-              AsyncError() => const SizedBox.expand(),
-              _ => const LoadingView(),
-            },
+            ),
     );
   }
 
