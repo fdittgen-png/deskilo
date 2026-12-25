@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: transforming
 -- apps: additive
--- (one table; five helpers; one trigger on ledger_credit_moves; bank_line_left_cents answers money in too; ten functions restated whole with their
+-- (one table; five helpers; one trigger on ledger_credit_moves; bank_line_left_cents answers money in too; eleven functions restated whole with their
 --  parameters unchanged and their answers extended; no row is changed)
 --
 -- One movement of the bank pays invoices of several customers. 245.00 of a card terminal are 160.00, 75.00 and 10.00 of
@@ -37,14 +37,39 @@ select public.ensure_system_columns('bank_line_receipts');
 select public.ensure_table_guards('public.bank_line_receipts', array['viewFinances', 'issueInvoices'], null);
 create index bank_line_receipts_line on public.bank_line_receipts (line_id);
 
--- The customers' payments the movement [l] carries: the one the line names, then the further ones.
+-- The customers' payments the movement [l] carries: the one the line names, then the further ones. It says that it
+-- returns one row, as nearly every movement does: expecting the usual thousand, a reader of a whole statement went
+-- through every payment of the business once for each movement.
 create or replace function public.bank_line_receipts_of(l public.bank_statement_lines)
-returns table (ledger_id uuid, is_first boolean) language sql stable security definer set search_path = public as $fn$
+returns table (ledger_id uuid, is_first boolean) language sql stable security definer rows 1 set search_path = public as $fn$
   select l.payment_ledger_id, true where l.payment_ledger_id is not null
   union all
   select r.payment_ledger_id, false from public.bank_line_receipts r where r.line_id = l.id;
 $fn$;
 revoke execute on function public.bank_line_receipts_of(public.bank_statement_lines) from public, anon, authenticated;
+
+-- The credits that hold the money of one payment: the payment, then what matches made of it. It says that it returns one
+-- row, for the same reason.
+-- restates 1290
+CREATE OR REPLACE FUNCTION public.bank_receipt_credits(p_ledger_id uuid)
+ RETURNS TABLE(ledger_id uuid, waiting boolean)
+ LANGUAGE sql
+ STABLE ROWS 1
+ SET search_path TO 'public'
+AS $function$
+  with recursive credits(ledger_id, waiting) as (
+    -- union drops a repeated row, so the walk always ends
+    select p_ledger_id, false where p_ledger_id is not null
+    union
+    select p.credit_ledger_id, c.waiting or coalesce(e.status = 'pending', false)
+      from credits c
+      join public.invoice_match_payments p on p.payment_ledger_id = c.ledger_id
+      left join public.events e on e.id = p.event_id
+     where p.credit_ledger_id is not null
+  )
+  select c.ledger_id, c.waiting from credits c;
+$function$;
+revoke execute on function public.bank_receipt_credits(uuid) from public, anon, authenticated;
 
 -- What is left of a movement, in or out: the one figure every reader uses.
 -- restates 1208
@@ -136,17 +161,19 @@ end;
 $fn$;
 revoke execute on function public.bank_line_take_back(uuid, uuid, uuid, uuid, text, uuid) from public, anon, authenticated;
 
--- Takes back every payment of the spread movement [p_line_id] that pays nothing any more, so its amount is free on the
--- movement. Does nothing on a movement recorded whole for one customer. A request id stands in one record: each payment
--- takes an id made from [p_request_id] and itself, the same every time.
-create or replace function public.bank_line_take_back_idle(p_ws uuid, p_me uuid, p_line_id uuid, p_reason text, p_request_id uuid)
+-- Takes back those of [p_payments], whose parts were just undone or refused, that pay nothing any more, so their amount
+-- is free on the spread movement [p_line_id]. Another payment that pays nothing stays: it is a credit for a reason of its
+-- own (moved to another customer, or kept because its period was closed). Does nothing on a movement recorded whole for
+-- one customer. A request id stands in one record: each payment takes an id made from [p_request_id] and itself, the
+-- same every time.
+create or replace function public.bank_line_take_back_idle(p_ws uuid, p_me uuid, p_line_id uuid, p_payments uuid[], p_reason text, p_request_id uuid)
 returns void language plpgsql security definer set search_path = public as $fn$
 declare
   v_ledger uuid;
 begin
   for v_ledger in
     select r.ledger_id from public.bank_statement_lines l cross join lateral public.bank_line_receipts_of(l) r
-     where l.id = p_line_id and public.bank_line_is_spread(l)
+     where l.id = p_line_id and public.bank_line_is_spread(l) and r.ledger_id = any (p_payments)
        and not exists (select 1 from public.invoice_match_payments p where p.payment_ledger_id = r.ledger_id)
      order by r.is_first, r.ledger_id
   loop
@@ -155,7 +182,7 @@ begin
   end loop;
 end;
 $fn$;
-revoke execute on function public.bank_line_take_back_idle(uuid, uuid, uuid, text, uuid) from public, anon, authenticated;
+revoke execute on function public.bank_line_take_back_idle(uuid, uuid, uuid, uuid[], text, uuid) from public, anon, authenticated;
 
 -- ── Where a line stands: money in counts the parts of all its payments.
 -- restates 1208
@@ -485,14 +512,16 @@ declare
   v_settlement uuid;
   v_taken_by text;
   v_line uuid;
+  v_payments uuid[];
 begin
   select * into v_event from public.events where id = p_event_id;
   if v_event.id is null then return; end if;
   -- The movement of a refused part is locked before the parts, in the order of the matching.
+  v_payments := array(select p.payment_ledger_id from public.invoice_match_payments p where p.event_id = p_event_id);
   select l.id into v_line from public.bank_statement_lines l
    where l.workspace_id = v_event.workspace_id
-     and exists (select 1 from public.bank_line_receipts_of(l) r
-                   join public.invoice_match_payments p on p.payment_ledger_id = r.ledger_id where p.event_id = p_event_id)
+     and (l.payment_ledger_id = any (v_payments)
+          or l.id in (select r.line_id from public.bank_line_receipts r where r.payment_ledger_id = any (v_payments)))
    for update;
   -- Deleting a credit deletes the parts it pays: an invoice that has one would lose its money without a word.
   v_taken_by := public.match_credit_taken_by(p_event_id);
@@ -514,7 +543,7 @@ begin
   -- of the books nothing is taken back: the payment stays that customer's credit.
   if v_line is not null and v_event.actor_member_id is not null and not public.book_period_closed(v_event.workspace_id,
        (select value_date from public.bank_statement_lines where id = v_line)) then
-    perform public.bank_line_take_back_idle(v_event.workspace_id, v_event.actor_member_id, v_line, 'not approved', p_event_id);
+    perform public.bank_line_take_back_idle(v_event.workspace_id, v_event.actor_member_id, v_line, v_payments, 'not approved', p_event_id);
   end if;
   if coalesce(v_event.payload->>'kind', '') = 'settlement' then
     v_settlement := (v_event.payload->>'invoice_id')::uuid;
@@ -786,7 +815,7 @@ $function$;
 revoke execute on function public.allocate_bank_line_v1(uuid, jsonb, text, uuid) from public, anon;
 
 -- ── Undoes one part, whichever payment of the movement paid it.
--- restates 1290
+-- restates 1290: 9 of 81 lines change
 CREATE OR REPLACE FUNCTION public.unallocate_bank_line_v1(p_line_id uuid, p_invoice_id uuid, p_reason text, p_request_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -801,6 +830,7 @@ declare
   v_reason text := left(btrim(coalesce(p_reason, '')), 300);
   v_digest text;
   v_part record;
+  v_payments uuid[] := '{}';
   v_member uuid;
   v_n int := 0;
   v_cents bigint := 0;
@@ -833,7 +863,7 @@ begin
   select member_id into v_member from public.invoices where id = p_invoice_id and workspace_id = v_ws for update;
   -- The latest part first: the core lets the first payment of an invoice go last.
   for v_part in
-    select p.payment_ledger_id, p.amount_cents, e.payload
+    select p.payment_ledger_id, p.amount_cents, e.payload, r.ledger_id as receipt_id
       from public.bank_line_receipts_of(v_line) r
       cross join lateral public.bank_receipt_credits(r.ledger_id) c
       join public.invoice_match_payments p on p.payment_ledger_id = c.ledger_id
@@ -846,6 +876,7 @@ begin
       raise exception 'the customer declared this part: detach the movement instead' using errcode = 'DKB04';
     end if;
     v_n := v_n + 1;
+    v_payments := v_payments || v_part.receipt_id;
     -- Each payment undone has a record of its own, and a request id stands in one record: a further one takes an id
     -- made from the request and the payment, the same every time.
     perform public.bank_line_unmatch_part(v_ws, v_me, v_line, p_invoice_id, v_part.payment_ledger_id, v_reason,
@@ -858,7 +889,7 @@ begin
   end if;
   -- Of a movement spread over several customers the payment that pays nothing any more is taken back: its amount is free
   -- on the movement. The payment of a movement of one customer stays that customer's credit.
-  perform public.bank_line_take_back_idle(v_ws, v_me, p_line_id, v_reason, p_request_id);
+  perform public.bank_line_take_back_idle(v_ws, v_me, p_line_id, v_payments, v_reason, p_request_id);
   select * into v_line from public.bank_statement_lines where id = p_line_id;
   v_answer := jsonb_build_object('id', p_line_id, 'invoice_id', p_invoice_id, 'member_id', v_member,
                                  'amount_cents', v_cents, 'payment_ledger_id', v_line.payment_ledger_id, 'replayed', false,
@@ -948,8 +979,8 @@ begin
   end if;
 
   v_answer := public.bank_line_unmatch_part(v_ws, v_me, v_line, v_line.invoice_id, v_credit, v_reason, p_request_id);
-  -- Of a movement spread over several customers a payment that pays nothing any more leaves the movement.
-  perform public.bank_line_take_back_idle(v_ws, v_me, p_line_id, v_reason, p_request_id);
+  -- Of a movement spread over several customers the payment undone leaves the movement once it pays nothing any more.
+  perform public.bank_line_take_back_idle(v_ws, v_me, p_line_id, array[v_credit], v_reason, p_request_id);
   select * into v_line from public.bank_statement_lines where id = p_line_id;
   return v_answer || jsonb_build_object('status', public.bank_line_status(v_line));
 end;

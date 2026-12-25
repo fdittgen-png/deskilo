@@ -9,7 +9,7 @@
 -- periods (DKB06), parts that await their approval and are refused, a credit moved to another customer, the bank's day
 -- in the postings of every part, the counts of the statement, another business and a reader (42501).
 begin;
-select plan(80);
+select plan(89);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -45,7 +45,8 @@ begin
   for k in select * from (values
       ('A1', 16000), ('B1', 7500), ('C1', 1000), ('D1', 1000), ('A2', 16000), ('B2', 7500), ('A3', 16000), ('B3', 9000),
       ('A4', 16000), ('A5', 10000), ('A6', 6000), ('B6', 4000), ('A7', 2000), ('B7', 1000), ('A8', 3000), ('B8', 2000),
-      ('A9', 3000), ('AA', 2000), ('B9', 4000), ('AB', 1000), ('C2', 1000), ('C3', 500), ('AC', 2000), ('BC', 1000)) x(number, cents)
+      ('A9', 3000), ('AA', 2000), ('B9', 4000), ('AB', 1000), ('C2', 1000), ('C3', 500), ('AC', 2000), ('BC', 1000),
+      ('AD', 3000), ('BD', 2000), ('CD', 1000)) x(number, cents)
   loop
     select id into r from public.members where workspace_id = ws and user_id = u[3 + strpos('ABCD', left(k.number, 1))];
     insert into public.invoices (workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency,
@@ -60,11 +61,11 @@ begin
   values (ws, 'camt053', 'FR7630006000011234567890189', 'EUR', repeat('c', 64), '2026-10-01', '2026-10-31') returning id into st;
   for k in select * from (values
       (1, 'cards', 24500), (2, 'rest', 24500), (3, 'over', 24500), (4, 'one', 24500), (5, 'whole', 10000),
-      (6, 'closed', 3000), (7, 'wait', 5000), (8, 'two', 10000), (9, 'late', 3000)) x(n, key, cents)
+      (6, 'closed', 3000), (7, 'wait', 5000), (8, 'two', 10000), (9, 'late', 3000), (10, 'kept', 6000)) x(n, key, cents)
   loop
     insert into public.bank_statement_lines (statement_id, workspace_id, account, position, booking_date, value_date,
                                              amount_cents, currency, transaction_id, reference, line_hash)
-    values (st, ws, 'FR7630006000011234567890189', k.n, '2026-10-21', case when k.key in ('closed', 'late') then '2026-09-15'::date else '2026-10-21' end,
+    values (st, ws, 'FR7630006000011234567890189', k.n, '2026-10-21', case when k.key in ('closed', 'late', 'kept') then '2026-09-15'::date else '2026-10-21' end,
             k.cents, 'EUR', 'SP' || k.n, 'RF' || k.n, lpad(k.n::text, 64, '7'))
     returning id into r;
     perform set_config('sp.line_' || k.key, r::text, false);
@@ -231,7 +232,7 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 do $s$ begin perform pg_temp.seed(); end $s$;
 
 -- ── 245.00 over three customers in one request ──────────────────────────────
-select is(pg_temp.to_do(), 9, 'nine movements are to do');
+select is(pg_temp.to_do(), 10, 'ten movements are to do');
 create temp table first_answer as
   select pg_temp.split('cards', pg_temp.parts('A1:16000:16000, B1:7500:7500, C1:1000:1000'), 1) as a;
 select is((select a ->> 'status' from first_answer), 'matched', '245.00 are spread over three customers in one request');
@@ -276,7 +277,7 @@ select is((select string_agg((member_id::text = pg_temp.v('m_C')) || ' ' || amou
           'true 1000 not Cem', 'it is taken back on record, with the reason');
 select is((select sum(case kind when 'credit' then amount_cents else -amount_cents end)::int from public.ledger_entries
             where member_id = pg_temp.v('m_C')::uuid), 0, 'and the account of that customer is even');
-select is(pg_temp.to_do(), 9, 'the movement is to do again');
+select is(pg_temp.to_do(), 10, 'the movement is to do again');
 delete from before_replay;
 insert into before_replay select pg_temp.written();
 select is(pg_temp.undo('cards', 'C1', 2, 'not Cem') - 'replayed', (select a - 'replayed' from first_undo), 'the same undoing answers its first answer');
@@ -284,7 +285,7 @@ select is(pg_temp.written(), (select w from before_replay), 'and writes nothing'
 select is(pg_temp.split_refused('cards', pg_temp.parts('C3:500:500, D1:501:1000'), 3), 'DKB02', 'more than the 10.00 left is refused');
 select is(pg_temp.split('cards', pg_temp.parts('D1:1000:1000'), 3) ->> 'status', 'matched', 'the 10.00 are given to a fourth customer');
 select is(pg_temp.receipts('cards') || ' ' || pg_temp.free('cards'), 'A 16000*, B 7500, D 1000 0 matched', 'who has a payment of 10.00');
-select is(pg_temp.to_do(), 8, 'and the movement is done');
+select is(pg_temp.to_do(), 9, 'and the movement is done');
 
 -- an app that reads one invoice undoes the first payment only, and another one takes its place
 select is(pg_temp.undo_line('cards', 4) ->> 'invoice_id', pg_temp.v('A1'), 'the older undoing acts on the first payment');
@@ -388,6 +389,42 @@ select is(pg_temp.as_json('biller', format('select public.move_payment_credit_v1
             (select payment_ledger_id from public.bank_line_receipts where line_id = pg_temp.v('line_late')::uuid), pg_temp.v('m_D'), 'Dia paid', pg_temp.req(81))) ->> 'replayed',
           'false', 'the credit is moved to D');
 select is(pg_temp.receipts('late') || ' ' || pg_temp.free('late'), 'A 2000*, D 1000 0 pending', 'and the movement names the payment of D');
+
+-- ── a payment that pays nothing for another reason stays when a different part goes ─
+select is(pg_temp.split('kept', pg_temp.parts('AD:3000:3000, BD:2000:2000, CD:1000:1000'), 90) ->> 'status', 'pending', 'three customers share a movement of September');
+do $s$
+declare
+  a uuid := (select event_id from public.invoice_match_payments where invoice_id = pg_temp.v('AD')::uuid);
+  b uuid := (select event_id from public.invoice_match_payments where invoice_id = pg_temp.v('BD')::uuid);
+  c uuid := (select event_id from public.invoice_match_payments where invoice_id = pg_temp.v('CD')::uuid);
+begin
+  perform pg_temp.act('owner');
+  perform public.respond_to_event(a, true);
+  perform public.respond_to_event(b, true);
+  insert into public.book_periods (workspace_id, period_from, period_to, reason)
+  values (pg_temp.v('ws')::uuid, '2026-09-01', '2026-09-30', 'owner');
+  perform public.respond_to_event(c, false);
+  delete from public.book_periods where workspace_id = pg_temp.v('ws')::uuid;
+end
+$s$;
+select is(pg_temp.receipts('kept') || ' ' || pg_temp.free('kept'), 'A 3000*, B 2000, C 1000 0 recorded', 'that of the third stayed a credit: its period was closed');
+select is(pg_temp.undo('kept', 'BD', 91) ->> 'left_on_line_cents', '2000', 'the part of the second is undone');
+select is(pg_temp.receipts('kept') || ' ' || pg_temp.free('kept'), 'A 3000*, C 1000 2000 recorded', 'its payment is taken back, the credit of the third stands');
+select is(pg_temp.as_json('biller', format('select public.move_payment_credit_v1(%L, %L, %L, %L)',
+            (select payment_ledger_id from public.bank_line_receipts where line_id = pg_temp.v('line_kept')::uuid), pg_temp.v('m_D'), 'Dia paid', pg_temp.req(92))) ->> 'replayed',
+          'false', 'the credit is moved to a fourth customer');
+select is(pg_temp.split('kept', pg_temp.parts('BD:2000:2000'), 93) ->> 'status', 'pending', 'the second takes a part again');
+do $s$
+declare
+  b uuid := (select event_id from public.invoice_match_payments where invoice_id = pg_temp.v('BD')::uuid);
+begin
+  perform pg_temp.act('owner');
+  perform public.respond_to_event(b, false);
+end
+$s$;
+select is(pg_temp.receipts('kept') || ' ' || pg_temp.free('kept'), 'A 3000*, D 1000 2000 recorded', 'which is not approved: its payment goes, the moved credit stands');
+select is(pg_temp.undo_line('kept', 94) ->> 'invoice_id', pg_temp.v('AD'), 'the older undoing takes the first part');
+select is(pg_temp.receipts('kept') || ' ' || pg_temp.free('kept'), 'D 1000* 5000 recorded', 'and leaves the moved credit, which takes the first place');
 select ok(not has_table_privilege('authenticated', 'public.bank_line_receipts', 'insert')
           and not has_table_privilege('authenticated', 'public.bank_line_receipts', 'update')
           and not has_table_privilege('authenticated', 'public.bank_line_receipts', 'delete')

@@ -78,8 +78,8 @@ begin
   end if;
 
   v_answer := public.bank_line_unmatch_part(v_ws, v_me, v_line, v_line.invoice_id, v_credit, v_reason, p_request_id);
-  -- Of a movement spread over several customers a payment that pays nothing any more leaves the movement.
-  perform public.bank_line_take_back_idle(v_ws, v_me, p_line_id, v_reason, p_request_id);
+  -- Of a movement spread over several customers the payment undone leaves the movement once it pays nothing any more.
+  perform public.bank_line_take_back_idle(v_ws, v_me, p_line_id, array[v_credit], v_reason, p_request_id);
   select * into v_line from public.bank_statement_lines where id = p_line_id;
   return v_answer || jsonb_build_object('status', public.bank_line_status(v_line));
 end;

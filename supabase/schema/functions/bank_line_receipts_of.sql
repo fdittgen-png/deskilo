@@ -3,7 +3,7 @@
 CREATE OR REPLACE FUNCTION public.bank_line_receipts_of(l bank_statement_lines)
  RETURNS TABLE(ledger_id uuid, is_first boolean)
  LANGUAGE sql
- STABLE SECURITY DEFINER
+ STABLE SECURITY DEFINER ROWS 1
  SET search_path TO 'public'
 AS $function$
   select l.payment_ledger_id, true where l.payment_ledger_id is not null

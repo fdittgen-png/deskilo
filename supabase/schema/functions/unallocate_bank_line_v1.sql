@@ -14,6 +14,7 @@ declare
   v_reason text := left(btrim(coalesce(p_reason, '')), 300);
   v_digest text;
   v_part record;
+  v_payments uuid[] := '{}';
   v_member uuid;
   v_n int := 0;
   v_cents bigint := 0;
@@ -46,7 +47,7 @@ begin
   select member_id into v_member from public.invoices where id = p_invoice_id and workspace_id = v_ws for update;
   -- The latest part first: the core lets the first payment of an invoice go last.
   for v_part in
-    select p.payment_ledger_id, p.amount_cents, e.payload
+    select p.payment_ledger_id, p.amount_cents, e.payload, r.ledger_id as receipt_id
       from public.bank_line_receipts_of(v_line) r
       cross join lateral public.bank_receipt_credits(r.ledger_id) c
       join public.invoice_match_payments p on p.payment_ledger_id = c.ledger_id
@@ -59,6 +60,7 @@ begin
       raise exception 'the customer declared this part: detach the movement instead' using errcode = 'DKB04';
     end if;
     v_n := v_n + 1;
+    v_payments := v_payments || v_part.receipt_id;
     -- Each payment undone has a record of its own, and a request id stands in one record: a further one takes an id
     -- made from the request and the payment, the same every time.
     perform public.bank_line_unmatch_part(v_ws, v_me, v_line, p_invoice_id, v_part.payment_ledger_id, v_reason,
@@ -71,7 +73,7 @@ begin
   end if;
   -- Of a movement spread over several customers the payment that pays nothing any more is taken back: its amount is free
   -- on the movement. The payment of a movement of one customer stays that customer's credit.
-  perform public.bank_line_take_back_idle(v_ws, v_me, p_line_id, v_reason, p_request_id);
+  perform public.bank_line_take_back_idle(v_ws, v_me, p_line_id, v_payments, v_reason, p_request_id);
   select * into v_line from public.bank_statement_lines where id = p_line_id;
   v_answer := jsonb_build_object('id', p_line_id, 'invoice_id', p_invoice_id, 'member_id', v_member,
                                  'amount_cents', v_cents, 'payment_ledger_id', v_line.payment_ledger_id, 'replayed', false,
