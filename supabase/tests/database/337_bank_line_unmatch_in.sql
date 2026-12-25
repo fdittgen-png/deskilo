@@ -8,7 +8,7 @@
 -- reader of the finances (viewFinances alone), the owner of another space, an
 -- assistant's token and an unknown line are refused (42501); the other space,
 -- whose flag is off, is refused for its own owner (0A000); no reason and a
--- request id reused for another line are refused (22023); money out is
+-- request id reused for another line are refused (DKB02, DKG30); money out is
 -- refused (DKB02), a movement that settles nothing and a match still
 -- awaiting its validation are refused (DKB01). The slice is refused outside
 -- its edges, each with its own code: a credit note minted (DKB04), a match
@@ -205,7 +205,7 @@ select is(pg_temp.undo('owner', gen_random_uuid()::text, 'wrong invoice', '00000
 select is(pg_temp.undo('stranger', pg_temp.v('lx'), 'wrong invoice', '00000000-0000-4000-8000-0000065000e9') ->> 'refused',
           '0A000', 'in a space with bank statements off, even its owner is refused');
 select is(pg_temp.undo('owner', pg_temp.v('l1'), '   ', '00000000-0000-4000-8000-0000065000e1') ->> 'refused',
-          '22023', 'a match is not undone without a reason');
+          'DKB02', 'a match is not undone without a reason');
 select is(pg_temp.undo('owner', pg_temp.v('l9'), 'wrong', '00000000-0000-4000-8000-0000065000e2') ->> 'refused',
           'DKB02', 'money out is not undone here');
 select is(pg_temp.undo('owner', pg_temp.v('l8'), 'wrong', '00000000-0000-4000-8000-0000065000e3') ->> 'refused',
@@ -268,10 +268,10 @@ select is((select count(*)::int from public.events
 -- Exactly once.
 select is(pg_temp.undo('owner', pg_temp.v('l1'), 'again', '00000000-0000-4000-8000-0000065000e7') ->> 'unmatch_id',
           current_setting('um.r1')::jsonb ->> 'unmatch_id', 'the same request answers what it answered');
-select is(pg_temp.undo('owner', pg_temp.v('l1'), 'again', '00000000-0000-4000-8000-0000065000e8') ->> 'refused',
-          'DKB01', 'a second undoing is refused: the movement settles nothing any more');
+select is((select invoice_id is null and payment_ledger_id is not null from public.bank_statement_lines where id = pg_temp.v('l1')::uuid),
+          true, 'the movement keeps the payment and names no invoice: a further undoing would take the payment back (1375)');
 select is(pg_temp.undo('owner', pg_temp.v('l4'), 'other', '00000000-0000-4000-8000-0000065000e7') ->> 'refused',
-          '22023', 'a request id already used for another line is refused');
+          'DKG30', 'a request id already used for another line is refused');
 select is((select count(*)::int from public.bank_line_unmatches)
           + (select count(*)::int from public.events where type = 'invoice_payment_reversed'),
           2, 'still exactly one record and one event');
@@ -337,7 +337,7 @@ select throws_ok(format($t$insert into public.validation_policies (workspace_id,
 -- The locks and the recheck: the line, then the invoice, then its links. The command locks the line and ends in the
 -- undoing of one part, which locks the rest.
 select ok((select prosrc ~ ('bank_statement_lines where id = p_line_id for update[\s\S]*'
-                         || 'return public.bank_line_unmatch_part\(v_ws, v_me, v_line, v_line.invoice_id, v_line.payment_ledger_id,')
+                         || 'v_answer := public.bank_line_unmatch_part\(v_ws, v_me, v_line, v_line.invoice_id, v_credit,')
              from pg_proc where oid = 'public.unmatch_bank_line_in_v1(uuid, text, uuid)'::regprocedure)
       and (select prosrc ~ ('from public.invoices\s+where id = p_invoice_id and workspace_id = p_ws for update[\s\S]*'
                          || 'from public.invoice_matches where invoice_id = v_invoice.id for update[\s\S]*'

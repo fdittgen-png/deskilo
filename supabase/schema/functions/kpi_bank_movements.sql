@@ -49,16 +49,16 @@ begin
            public.bank_line_status(l) as status,
            exists (select 1 from public.bank_line_closures c
                     where c.id = l.closure_id and c.ending = 'set_aside' and c.kind = 'own_transfer') as own_transfer,
-           case when l.amount_cents < 0 then public.bank_line_left_cents(l) else l.amount_cents::bigint - public.bank_line_refunded_cents(l.id) end as left_cents
+           public.bank_line_left_cents(l) as left_cents
       from public.bank_statement_lines l
      where l.workspace_id = p_workspace_id and l.booking_date between v_start and v_cut
   ), per_month as (
     select x.account, x.currency, x.month,
            coalesce(sum(x.amount) filter (where x.amount > 0), 0) as in_c,
            coalesce(-sum(x.amount) filter (where x.amount < 0), 0) as out_c,
-           coalesce(sum(x.left_cents) filter (where x.amount > 0 and x.status in ('open', 'review')), 0) as un_in,
+           coalesce(sum(x.left_cents) filter (where x.amount > 0 and x.status in ('open', 'review', 'recorded', 'pending')), 0) as un_in,
            coalesce(sum(x.left_cents) filter (where x.amount < 0 and x.status in ('open', 'review')), 0) as un_out,
-           coalesce(sum(x.amount) filter (where x.amount > 0 and x.status = 'recorded'), 0) as rec_in,
+           coalesce(sum(x.amount - x.left_cents) filter (where x.amount > 0 and x.status = 'recorded'), 0) as rec_in,
            coalesce(sum(x.amount) filter (where x.amount > 0 and x.status = 'set_aside'), 0) as sa_in,
            coalesce(-sum(x.amount) filter (where x.amount < 0 and x.status = 'set_aside'), 0) as sa_out,
            coalesce(sum(x.amount) filter (where x.amount > 0 and x.status = 'set_aside' and x.own_transfer), 0) as own_in,

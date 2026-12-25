@@ -47,7 +47,8 @@ begin
   -- The latest part first: the core lets the first payment of an invoice go last.
   for v_part in
     select p.payment_ledger_id, p.amount_cents, e.payload
-      from public.bank_receipt_credits(v_line.payment_ledger_id) c
+      from public.bank_line_receipts_of(v_line) r
+      cross join lateral public.bank_receipt_credits(r.ledger_id) c
       join public.invoice_match_payments p on p.payment_ledger_id = c.ledger_id
       left join public.events e on e.id = p.event_id
      where p.invoice_id = p_invoice_id and p.workspace_id = v_ws
@@ -68,6 +69,10 @@ begin
   if v_n = 0 then
     raise exception 'this movement does not pay this invoice' using errcode = 'DKB01';
   end if;
+  -- Of a movement spread over several customers the payment that pays nothing any more is taken back: its amount is free
+  -- on the movement. The payment of a movement of one customer stays that customer's credit.
+  perform public.bank_line_take_back_idle(v_ws, v_me, p_line_id, v_reason, p_request_id);
+  select * into v_line from public.bank_statement_lines where id = p_line_id;
   v_answer := jsonb_build_object('id', p_line_id, 'invoice_id', p_invoice_id, 'member_id', v_member,
                                  'amount_cents', v_cents, 'payment_ledger_id', v_line.payment_ledger_id, 'replayed', false,
                                  'status', public.bank_line_status(v_line)) || public.bank_line_money_in(v_line);
