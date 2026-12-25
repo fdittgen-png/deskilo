@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1386,
+        "schemaMarker": 1388,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
