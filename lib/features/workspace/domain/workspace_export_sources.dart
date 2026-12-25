@@ -438,6 +438,7 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('counter_receipts'), ExportSource.everyColumn('counter_receipt_lines'), ExportSource.everyColumn('counter_tenders'), ExportSource.everyColumn('counter_refunds'), ExportSource.everyColumn('counter_payment_reversals'),
   ExportSource.everyColumn('counter_tills'), ExportSource.everyColumn('counter_till_sessions'), ExportSource.everyColumn('counter_cash_entries'), ExportSource.everyColumn('counter_day_closes'), ExportSource.everyColumn('counter_offline_sales'), ExportSource.everyColumn('counter_receipt_copies'),
   ExportSource.everyColumn('counter_discount_approvals'), // #4575 -- who approved a discount above the limit
+  ExportSource.everyColumn('counter_second_person_approvals'), // who approved a refund or a cash difference at the till
   ...workspaceSessionExportSources, // the studio's rooms, practitioners, classes, bookings and timetable
   // #4362 — the tags bound to items, places and pieces, and the named pieces.
   ExportSource.everyColumn('stock_tags'), ExportSource.everyColumn('stock_tagged_units'),

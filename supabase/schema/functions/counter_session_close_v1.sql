@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.counter_session_close_v1(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_counted_minor bigint, p_denominations jsonb, p_difference_reason text, p_banked_minor bigint, p_closed_with_unsent boolean DEFAULT false, p_unsent_count integer DEFAULT NULL::integer, p_unsent_minor bigint DEFAULT NULL::bigint)
+CREATE OR REPLACE FUNCTION public.counter_session_close_v1(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_counted_minor bigint, p_denominations jsonb, p_difference_reason text, p_banked_minor bigint, p_closed_with_unsent boolean DEFAULT false, p_unsent_count integer DEFAULT NULL::integer, p_unsent_minor bigint DEFAULT NULL::bigint, p_approval_id uuid DEFAULT NULL::uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -16,6 +16,7 @@ declare
   v_by_denomination boolean;
   v_anyway boolean := coalesce(p_closed_with_unsent, false);
   v_result jsonb;
+  v_second jsonb;
 begin
   v_me := public.counter_till_or_finance_actor(p_workspace_id);
   if p_request_id is null or p_session_id is null or p_counted_minor is null or p_counted_minor < 0
@@ -56,15 +57,19 @@ begin
       detail = (jsonb_build_object('reason', 'difference_reason')
                 || case when public.has_permission(p_workspace_id, 'viewFinances') then jsonb_build_object('difference_minor', v_diff::text) else '{}'::jsonb end)::text;
   end if;
+  -- a second person where the business asks for one: the refusal says so without the figure
+  v_second := public.counter_second_person(p_workspace_id, v_me, 'cash_difference', v_session.id, p_request_id, p_counted_minor, v_diff, p_approval_id);
   update public.counter_till_sessions set state = 'closed', closed_by_member_id = v_me, closed_at = now(), counted_minor = p_counted_minor,
          counted_denominations = case when v_by_denomination then p_denominations end, expected_minor = (v_cash ->> 'expected_minor')::bigint,
          difference_minor = v_diff, difference_reason = nullif(btrim(coalesce(p_difference_reason, '')), ''), banked_minor = coalesce(p_banked_minor, 0),
          unresolved_card_minor = (v_cash ->> 'unresolved_card_minor')::bigint,
-         closed_with_unsent = v_anyway, unsent_count = p_unsent_count, unsent_minor = p_unsent_minor
+         closed_with_unsent = v_anyway, unsent_count = p_unsent_count, unsent_minor = p_unsent_minor,
+         difference_approved_by_member_id = (v_second ->> 'approved_by')::uuid, difference_decided_alone = v_second ? 'decided_alone'
    where id = v_session.id;
   v_result := jsonb_build_object('session_id', v_session.id, 'expected_minor', v_cash ->> 'expected_minor', 'counted_minor', p_counted_minor::text,
     'difference_minor', v_diff::text, 'banked_minor', coalesce(p_banked_minor, 0)::text, 'unresolved_card_minor', v_cash ->> 'unresolved_card_minor', 'replayed', false)
-    || case when v_anyway then jsonb_build_object('closed_with_unsent', true, 'unsent_count', p_unsent_count::text, 'unsent_minor', p_unsent_minor::text) else '{}'::jsonb end;
+    || case when v_anyway then jsonb_build_object('closed_with_unsent', true, 'unsent_count', p_unsent_count::text, 'unsent_minor', p_unsent_minor::text) else '{}'::jsonb end
+    || public.counter_second_person_told(v_second);
   return public.purchase_request_end(p_workspace_id, p_request_id, 'counter_session_close', v_digest, v_result);
 end;
 $function$

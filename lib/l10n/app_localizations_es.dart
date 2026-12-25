@@ -43889,6 +43889,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este pago no se puede anular aquí: no es el pago de una factura, ya está anulado, espera su validación, le sigue un pago posterior de la factura o está fechado en un periodo contable cerrado. No se ha devuelto nada.';
 
   @override
+  String get refusalCounterSecondPerson =>
+      'Una segunda persona debe aprobarlo con su PIN.';
+
+  @override
   String get refusalCounterTenderState =>
       'Esta autorización de tarjeta sigue abierta, es desconocida o ya está resuelta: consulte al proveedor en lugar de pedirla otra vez.';
 
@@ -48846,6 +48850,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'cliente de paso, anónimo, venta de mostrador';
 
   @override
+  String get searchWordsSettingCounterDifferenceSecondPerson =>
+      'cuatro ojos, responsable, pin, arqueo de caja';
+
+  @override
   String get searchWordsSettingCounterFiscalYearStartMonth =>
       'año fiscal, año contable';
 
@@ -48856,6 +48864,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get searchWordsSettingCounterPaidOutLimitMinor =>
       'caja chica, sacar dinero, efectivo, retirada';
+
+  @override
+  String get searchWordsSettingCounterRefundSecondPerson =>
+      'cuatro ojos, responsable, pin, devolver dinero';
 
   @override
   String get searchWordsSettingDunningFirstAfterDays =>
@@ -52146,6 +52158,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'Caja fiscal obligatoria';
 
   @override
+  String get settingChoiceCounterSecondPersonAbove => 'Por encima del límite';
+
+  @override
+  String get settingChoiceCounterSecondPersonAlways => 'Siempre';
+
+  @override
+  String get settingChoiceCounterSecondPersonOff => 'Nunca';
+
+  @override
   String get settingChoicePurchaseItemCostMethodAverage =>
       'La media de sus compras';
 
@@ -52476,6 +52497,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Permitidas: se puede vender sin nombrar un cliente. Rechazadas: cada venta nombra uno. Una venta sin cliente nunca crea una cuenta, un miembro ni una suscripción.';
 
   @override
+  String get settingHintCounterDifferenceSecondPerson =>
+      'Si cerrar una caja con diferencia necesita una segunda persona que introduce su PIN: nunca, siempre, o cuando la diferencia supera el límite, de más o de menos. La segunda persona puede ver las finanzas.';
+
+  @override
+  String get settingHintCounterDifferenceSecondPersonLimit =>
+      'En unidades menores de la moneda de la empresa (céntimos). Se aplica cuando se pide una segunda persona por encima del límite: una diferencia de exactamente este importe no la necesita.';
+
+  @override
   String get settingHintCounterDocumentChannel =>
       'Compartido (mensaje o correo), impreso o ambos. El ticket es el mismo documento inmutable en todos los casos.';
 
@@ -52514,6 +52543,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingHintCounterPaidOutLimit =>
       'El mayor importe, en unidades menores de la moneda del negocio (céntimos), de una salida del cajón sin alguien que pueda registrar pagos salientes. 0 significa sin límite.';
+
+  @override
+  String get settingHintCounterRefundSecondPerson =>
+      'Si un reembolso en la caja necesita una segunda persona que introduce su PIN: nunca, siempre, o cuando se devuelve más que el límite por una venta, contando todas sus correcciones. La segunda persona puede registrar pagos salientes.';
+
+  @override
+  String get settingHintCounterRefundSecondPersonLimit =>
+      'En unidades menores de la moneda de la empresa (céntimos). Se aplica cuando se pide una segunda persona por encima del límite: un reembolso de exactamente este importe no la necesita.';
 
   @override
   String get settingHintCounterSellingPlace =>
@@ -53268,6 +53305,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ventas sin cliente nombrado';
 
   @override
+  String get settingLabelCounterDifferenceSecondPerson =>
+      'Segunda persona para una diferencia de caja';
+
+  @override
+  String get settingLabelCounterDifferenceSecondPersonLimit =>
+      'Límite de diferencia de caja sin segunda persona';
+
+  @override
   String get settingLabelCounterDocumentChannel =>
       'Cómo sale el ticket del mostrador';
 
@@ -53303,6 +53348,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingLabelCounterPaidOutLimit => 'Mayor salida sin autorización';
+
+  @override
+  String get settingLabelCounterRefundSecondPerson =>
+      'Segunda persona para un reembolso';
+
+  @override
+  String get settingLabelCounterRefundSecondPersonLimit =>
+      'Límite de reembolso sin segunda persona';
 
   @override
   String get settingLabelCounterSellingPlace =>
@@ -65756,6 +65809,51 @@ class AppLocalizationsEs extends AppLocalizations {
   String tillScanUnknown(String code) {
     return 'El código $code no designa ningún artículo. No se ha añadido nada.';
   }
+
+  @override
+  String get tillSecondPersonAlone =>
+      'Decidido a solas, porque nadie más puede aprobarlo';
+
+  @override
+  String tillSecondPersonApprovedBy(String name) {
+    return 'Aprobado por $name';
+  }
+
+  @override
+  String get tillSecondPersonDifferenceTitle =>
+      'Una segunda persona aprueba el cierre de esta caja';
+
+  @override
+  String tillSecondPersonDifferenceWhy(String amount) {
+    return 'El efectivo contado, $amount, difiere del esperado. Esta empresa pide una segunda persona.';
+  }
+
+  @override
+  String get tillSecondPersonLocked =>
+      'Demasiados PIN incorrectos de esta persona: inténtelo más tarde. No se ha registrado nada.';
+
+  @override
+  String get tillSecondPersonNobody => 'Nadie más puede aprobarlo aquí.';
+
+  @override
+  String get tillSecondPersonNotAllowed =>
+      'Esta persona no puede aprobarlo. No se ha registrado nada.';
+
+  @override
+  String tillSecondPersonRefundTitle(String amount) {
+    return 'Una segunda persona aprueba el reembolso de $amount';
+  }
+
+  @override
+  String get tillSecondPersonRefundWhy =>
+      'Esta empresa pide una segunda persona antes de devolver tanto por una venta.';
+
+  @override
+  String get tillSecondPersonWho => 'Segunda persona';
+
+  @override
+  String get tillSecondPersonWrongPin =>
+      'Este PIN no es el de esta persona. No se ha registrado nada.';
 
   @override
   String get tillSoldTitle => 'Vendido';

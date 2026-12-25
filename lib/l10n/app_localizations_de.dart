@@ -44028,6 +44028,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Zahlung kann hier nicht zurückgebucht werden: Sie ist keine Zahlung einer Rechnung, ist bereits zurückgebucht, wartet auf ihre Freigabe, ihr folgt eine spätere Zahlung der Rechnung, oder sie liegt in einem abgeschlossenen Buchungszeitraum. Nichts wurde ausgezahlt.';
 
   @override
+  String get refusalCounterSecondPerson =>
+      'Eine zweite Person muss das mit ihrer PIN freigeben.';
+
+  @override
   String get refusalCounterTenderState =>
       'Diese Kartenfreigabe ist noch offen, unbekannt oder schon abgeschlossen: Fragen Sie beim Anbieter nach, statt erneut anzufragen.';
 
@@ -49012,6 +49016,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'laufkundschaft, anonym, barverkauf';
 
   @override
+  String get searchWordsSettingCounterDifferenceSecondPerson =>
+      'vier augen, vorgesetzte, pin, kassensturz, zählung';
+
+  @override
   String get searchWordsSettingCounterFiscalYearStartMonth =>
       'wirtschaftsjahr, buchungsjahr, rechnungsjahr';
 
@@ -49022,6 +49030,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsSettingCounterPaidOutLimitMinor =>
       'portokasse, bargeld entnehmen, geld aus der kasse, barauszahlung';
+
+  @override
+  String get searchWordsSettingCounterRefundSecondPerson =>
+      'vier augen, vorgesetzte, pin, geld zurück';
 
   @override
   String get searchWordsSettingDunningFirstAfterDays =>
@@ -52329,6 +52341,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Fiskalkasse vorgeschrieben';
 
   @override
+  String get settingChoiceCounterSecondPersonAbove => 'Über der Grenze';
+
+  @override
+  String get settingChoiceCounterSecondPersonAlways => 'Immer';
+
+  @override
+  String get settingChoiceCounterSecondPersonOff => 'Nie';
+
+  @override
   String get settingChoicePurchaseItemCostMethodAverage =>
       'Der Durchschnitt seiner Einkäufe';
 
@@ -52657,6 +52678,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Erlaubt: Ein Verkauf kann ohne Kundennamen erfolgen. Abgelehnt: Jeder Verkauf nennt einen Kunden. Ein Verkauf ohne Kunden legt nie ein Konto, ein Mitglied oder ein Abonnement an.';
 
   @override
+  String get settingHintCounterDifferenceSecondPerson =>
+      'Ob das Schließen einer Kasse mit Differenz eine zweite Person braucht, die ihre PIN eingibt: nie, immer oder wenn die Differenz größer als die Grenze ist, zu viel oder zu wenig. Die zweite Person darf die Finanzen sehen.';
+
+  @override
+  String get settingHintCounterDifferenceSecondPersonLimit =>
+      'In Untereinheiten der Betriebswährung (Cent). Gilt, wenn über der Grenze eine zweite Person verlangt wird: Eine Differenz von genau diesem Betrag braucht keine.';
+
+  @override
   String get settingHintCounterDocumentChannel =>
       'Geteilt (Nachricht oder Mail), gedruckt oder beides. Der Beleg ist in jedem Fall dasselbe unveränderliche Dokument.';
 
@@ -52695,6 +52724,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingHintCounterPaidOutLimit =>
       'Der größte Betrag in Untereinheiten der Betriebswährung (Cent), den eine Entnahme aus der Schublade ohne jemanden haben darf, der ausgehende Zahlungen erfassen darf. 0 heißt keine Grenze.';
+
+  @override
+  String get settingHintCounterRefundSecondPerson =>
+      'Ob eine Rückzahlung an der Kasse eine zweite Person braucht, die ihre PIN eingibt: nie, immer oder sobald für einen Verkauf über alle Korrekturen mehr als die Grenze zurückgezahlt wird. Die zweite Person darf ausgehende Zahlungen erfassen.';
+
+  @override
+  String get settingHintCounterRefundSecondPersonLimit =>
+      'In Untereinheiten der Betriebswährung (Cent). Gilt, wenn über der Grenze eine zweite Person verlangt wird: Eine Rückzahlung von genau diesem Betrag braucht keine.';
 
   @override
   String get settingHintCounterSellingPlace =>
@@ -53441,6 +53478,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Verkäufe ohne genannten Kunden';
 
   @override
+  String get settingLabelCounterDifferenceSecondPerson =>
+      'Zweite Person bei einer Kassendifferenz';
+
+  @override
+  String get settingLabelCounterDifferenceSecondPersonLimit =>
+      'Grenze der Kassendifferenz ohne zweite Person';
+
+  @override
   String get settingLabelCounterDocumentChannel =>
       'Wie ein Kassenbeleg die Kasse verlässt';
 
@@ -53476,6 +53521,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingLabelCounterPaidOutLimit => 'Größte Entnahme ohne Freigabe';
+
+  @override
+  String get settingLabelCounterRefundSecondPerson =>
+      'Zweite Person bei einer Rückzahlung';
+
+  @override
+  String get settingLabelCounterRefundSecondPersonLimit =>
+      'Rückzahlungsgrenze ohne zweite Person';
 
   @override
   String get settingLabelCounterSellingPlace =>
@@ -65980,6 +66033,51 @@ class AppLocalizationsDe extends AppLocalizations {
   String tillScanUnknown(String code) {
     return 'Der Code $code bezeichnet keinen Artikel. Nichts wurde hinzugefügt.';
   }
+
+  @override
+  String get tillSecondPersonAlone =>
+      'Allein entschieden, weil niemand sonst es freigeben darf';
+
+  @override
+  String tillSecondPersonApprovedBy(String name) {
+    return 'Freigegeben von $name';
+  }
+
+  @override
+  String get tillSecondPersonDifferenceTitle =>
+      'Eine zweite Person gibt das Schließen dieser Kasse frei';
+
+  @override
+  String tillSecondPersonDifferenceWhy(String amount) {
+    return 'Das gezählte Bargeld von $amount weicht vom erwarteten ab. Dieses Unternehmen verlangt eine zweite Person.';
+  }
+
+  @override
+  String get tillSecondPersonLocked =>
+      'Zu viele falsche PINs für diese Person: Versuchen Sie es später erneut. Es wurde nichts erfasst.';
+
+  @override
+  String get tillSecondPersonNobody => 'Niemand sonst darf das hier freigeben.';
+
+  @override
+  String get tillSecondPersonNotAllowed =>
+      'Diese Person darf das nicht freigeben. Es wurde nichts erfasst.';
+
+  @override
+  String tillSecondPersonRefundTitle(String amount) {
+    return 'Eine zweite Person gibt die Rückzahlung von $amount frei';
+  }
+
+  @override
+  String get tillSecondPersonRefundWhy =>
+      'Dieses Unternehmen verlangt eine zweite Person, bevor so viel für einen Verkauf zurückgezahlt wird.';
+
+  @override
+  String get tillSecondPersonWho => 'Zweite Person';
+
+  @override
+  String get tillSecondPersonWrongPin =>
+      'Diese PIN stimmt für diese Person nicht. Es wurde nichts erfasst.';
 
   @override
   String get tillSoldTitle => 'Verkauft';

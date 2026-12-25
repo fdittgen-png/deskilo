@@ -67619,6 +67619,12 @@ abstract class AppLocalizations {
   /// **'This payment cannot be reversed here: it is not a payment of an invoice, is already reversed, awaits its validation, is followed by a later payment of the invoice, or is dated inside a closed period of the books. Nothing was paid back.'**
   String get refusalCounterPaymentNotReversible;
 
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'A second person must approve this with their PIN.'**
+  String get refusalCounterSecondPerson;
+
   /// #4185 refusal
   ///
   /// In en, this message translates to:
@@ -74985,6 +74991,12 @@ abstract class AppLocalizations {
   /// **'walk-in, anonymous'**
   String get searchWordsSettingCounterCustomerlessSales;
 
+  /// other words a setting of the second person at the till is found by, comma separated
+  ///
+  /// In en, this message translates to:
+  /// **'four eyes, supervisor, pin, till count, cash up'**
+  String get searchWordsSettingCounterDifferenceSecondPerson;
+
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Month the fiscal year starts in"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -75002,6 +75014,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'petty cash, money out of the drawer'**
   String get searchWordsSettingCounterPaidOutLimitMinor;
+
+  /// other words a setting of the second person at the till is found by, comma separated
+  ///
+  /// In en, this message translates to:
+  /// **'four eyes, supervisor, pin, money back'**
+  String get searchWordsSettingCounterRefundSecondPerson;
 
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Days to pay before the first reminder"; words a person would type, not a translation
   ///
@@ -79803,6 +79821,24 @@ abstract class AppLocalizations {
   /// **'Fiscal register required'**
   String get settingChoiceCounterFiscalObligationRegister;
 
+  /// a choice of the settings of the second person at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Above the limit'**
+  String get settingChoiceCounterSecondPersonAbove;
+
+  /// a choice of the settings of the second person at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Always'**
+  String get settingChoiceCounterSecondPersonAlways;
+
+  /// a choice of the settings of the second person at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get settingChoiceCounterSecondPersonOff;
+
   /// a choice of the setting "The cost of an item in the margins is", in a list of settings and in its form; it goes on from the name of the setting
   ///
   /// In en, this message translates to:
@@ -80337,6 +80373,18 @@ abstract class AppLocalizations {
   /// **'Allowed: a sale may be made without naming a customer. Refused: every sale names one. A sale without a customer never creates an account, a member or a subscription.'**
   String get settingHintCounterCustomerlessSales;
 
+  /// what a setting of the second person at the till does
+  ///
+  /// In en, this message translates to:
+  /// **'Whether closing a till with a cash difference needs a second person who enters their PIN: never, always, or when the difference is larger than the limit, too much or too little. The second person may see the finances.'**
+  String get settingHintCounterDifferenceSecondPerson;
+
+  /// what a setting of the second person at the till does
+  ///
+  /// In en, this message translates to:
+  /// **'In minor units of the business currency (cents). Applies when a second person is asked for above the limit: a difference of exactly this amount needs none.'**
+  String get settingHintCounterDifferenceSecondPersonLimit;
+
   /// #4184 setting label/hint
   ///
   /// In en, this message translates to:
@@ -80396,6 +80444,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The largest amount, in minor units of the business currency (cents), that a paid-out from the drawer may be without someone who may record outgoing payments. 0 means no limit.'**
   String get settingHintCounterPaidOutLimit;
+
+  /// what a setting of the second person at the till does
+  ///
+  /// In en, this message translates to:
+  /// **'Whether a refund at the till needs a second person who enters their PIN: never, always, or once more than the limit is given back for one sale, over all its corrections. The second person may record outgoing payments.'**
+  String get settingHintCounterRefundSecondPerson;
+
+  /// what a setting of the second person at the till does
+  ///
+  /// In en, this message translates to:
+  /// **'In minor units of the business currency (cents). Applies when a second person is asked for above the limit: a refund of exactly this amount needs none.'**
+  String get settingHintCounterRefundSecondPersonLimit;
 
   /// #4492 the place a till sells from: the setting counter.selling_place
   ///
@@ -81561,6 +81621,18 @@ abstract class AppLocalizations {
   /// **'Sales without a named customer'**
   String get settingLabelCounterCustomerlessSales;
 
+  /// the name of a setting of the second person at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Second person for a cash difference'**
+  String get settingLabelCounterDifferenceSecondPerson;
+
+  /// the name of a setting of the second person at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Cash difference limit without a second person'**
+  String get settingLabelCounterDifferenceSecondPersonLimit;
+
   /// #4184 setting label/hint
   ///
   /// In en, this message translates to:
@@ -81620,6 +81692,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Largest paid-out without approval'**
   String get settingLabelCounterPaidOutLimit;
+
+  /// the name of a setting of the second person at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Second person for a refund'**
+  String get settingLabelCounterRefundSecondPerson;
+
+  /// the name of a setting of the second person at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Refund limit without a second person'**
+  String get settingLabelCounterRefundSecondPersonLimit;
 
   /// #4492 the place a till sells from: the setting counter.selling_place
   ///
@@ -101248,6 +101332,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The code {code} names no item. Nothing was added.'**
   String tillScanUnknown(String code);
+
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Decided alone, because nobody else may approve it'**
+  String get tillSecondPersonAlone;
+
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Approved by {name}'**
+  String tillSecondPersonApprovedBy(String name);
+
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'A second person approves closing this till'**
+  String get tillSecondPersonDifferenceTitle;
+
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'The counted cash of {amount} differs from the expected cash. This business asks for a second person.'**
+  String tillSecondPersonDifferenceWhy(String amount);
+
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong PINs for this person: try again later. Nothing was recorded.'**
+  String get tillSecondPersonLocked;
+
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody else here may approve this.'**
+  String get tillSecondPersonNobody;
+
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'This person may not approve this. Nothing was recorded.'**
+  String get tillSecondPersonNotAllowed;
+
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'A second person approves the refund of {amount}'**
+  String tillSecondPersonRefundTitle(String amount);
+
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'This business asks for a second person before this much is given back for a sale.'**
+  String get tillSecondPersonRefundWhy;
+
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Second person'**
+  String get tillSecondPersonWho;
+
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'This PIN is not right for this person. Nothing was recorded.'**
+  String get tillSecondPersonWrongPin;
 
   /// #4366 the till
   ///

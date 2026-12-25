@@ -879,6 +879,7 @@ constraint counter_receipts.counter_receipts_workspace_id_id_key UNIQUE (workspa
 constraint counter_receipts.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint counter_receipts.system_company_present CHECK ((company_id IS NOT NULL))
 constraint counter_refunds.counter_refunds_amount_minor_check CHECK ((amount_minor > 0))
+constraint counter_refunds.counter_refunds_approved_by_member_id_fkey FOREIGN KEY (approved_by_member_id) REFERENCES members(id) ON DELETE SET NULL
 constraint counter_refunds.counter_refunds_kind_check CHECK ((kind = ANY (ARRAY['cash'::text, 'other'::text])))
 constraint counter_refunds.counter_refunds_part_check CHECK ((part >= 1))
 constraint counter_refunds.counter_refunds_pkey PRIMARY KEY (id)
@@ -890,6 +891,23 @@ constraint counter_refunds.counter_refunds_workspace_id_receipt_id_fkey FOREIGN 
 constraint counter_refunds.counter_refunds_workspace_id_refunded_by_member_id_fkey FOREIGN KEY (workspace_id, refunded_by_member_id) REFERENCES members(workspace_id, id)
 constraint counter_refunds.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint counter_refunds.system_company_present CHECK ((company_id IS NOT NULL))
+constraint counter_second_person_approvals.counter_second_person_approvals_action_check CHECK ((action = ANY (ARRAY['refund'::text, 'cash_difference'::text])))
+constraint counter_second_person_approvals.counter_second_person_approvals_amount_minor_check CHECK ((amount_minor >= 0))
+constraint counter_second_person_approvals.counter_second_person_approvals_approver_member_id_fkey FOREIGN KEY (approver_member_id) REFERENCES members(id) ON DELETE CASCADE
+constraint counter_second_person_approvals.counter_second_person_approvals_asked_by_member_id_fkey FOREIGN KEY (asked_by_member_id) REFERENCES members(id) ON DELETE CASCADE
+constraint counter_second_person_approvals.counter_second_person_approvals_check CHECK (((used_at IS NULL) OR (outcome = 'approved'::text)))
+constraint counter_second_person_approvals.counter_second_person_approvals_check1 CHECK (
+CASE action
+    WHEN 'refund'::text THEN ((receipt_id IS NOT NULL) AND (session_id IS NULL))
+    ELSE ((session_id IS NOT NULL) AND (receipt_id IS NULL))
+END)
+constraint counter_second_person_approvals.counter_second_person_approvals_outcome_check CHECK ((outcome = ANY (ARRAY['approved'::text, 'wrong_pin'::text])))
+constraint counter_second_person_approvals.counter_second_person_approvals_pkey PRIMARY KEY (id)
+constraint counter_second_person_approvals.counter_second_person_approvals_receipt_id_fkey FOREIGN KEY (receipt_id) REFERENCES counter_receipts(id) ON DELETE CASCADE
+constraint counter_second_person_approvals.counter_second_person_approvals_session_id_fkey FOREIGN KEY (session_id) REFERENCES counter_till_sessions(id) ON DELETE CASCADE
+constraint counter_second_person_approvals.counter_second_person_approvals_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint counter_second_person_approvals.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint counter_second_person_approvals.system_company_present CHECK ((company_id IS NOT NULL))
 constraint counter_tenders.counter_tenders_amount_minor_check CHECK ((amount_minor > 0))
 constraint counter_tenders.counter_tenders_authorized CHECK (((authorized_minor IS NULL) OR ((kind = 'card'::text) AND (authorized_minor >= amount_minor))))
 constraint counter_tenders.counter_tenders_cash_facts CHECK ((((cash_given_minor IS NULL) AND (change_minor IS NULL)) OR ((kind = 'cash'::text) AND (cash_given_minor >= amount_minor) AND (change_minor = (cash_given_minor - amount_minor)))))
@@ -913,6 +931,7 @@ constraint counter_till_sessions.counter_till_sessions_banked_minor_check CHECK 
 constraint counter_till_sessions.counter_till_sessions_check CHECK (((state = 'closed'::text) = ((closed_at IS NOT NULL) AND (counted_minor IS NOT NULL) AND (expected_minor IS NOT NULL) AND (difference_minor IS NOT NULL))))
 constraint counter_till_sessions.counter_till_sessions_counted_minor_check CHECK (((counted_minor IS NULL) OR (counted_minor >= 0)))
 constraint counter_till_sessions.counter_till_sessions_day_fkey FOREIGN KEY (workspace_id, day_close_id) REFERENCES counter_day_closes(workspace_id, id)
+constraint counter_till_sessions.counter_till_sessions_difference_approved_by_member_id_fkey FOREIGN KEY (difference_approved_by_member_id) REFERENCES members(id) ON DELETE SET NULL
 constraint counter_till_sessions.counter_till_sessions_difference_reason_check CHECK (((difference_reason IS NULL) OR (char_length(difference_reason) <= 200)))
 constraint counter_till_sessions.counter_till_sessions_float_minor_check CHECK ((float_minor >= 0))
 constraint counter_till_sessions.counter_till_sessions_pkey PRIMARY KEY (id)
@@ -5166,6 +5185,7 @@ routine public.cost_allocation_rules_v1(p_workspace_id uuid) -> jsonb | function
 routine public.counter_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:66c1d614d21a
 routine public.counter_adapter_on(p_workspace_id uuid, p_adapter text) -> boolean | function | definer | stable | exec:service_role | body:6808e9df02df
 routine public.counter_adapters() -> text[] | function | invoker | immutable | exec:service_role | body:2799d9dd3b95
+routine public.counter_approver_answer(p_workspace_id uuid, p_approver_member_id uuid, p_permission text, p_pin text) -> text | function | definer | volatile | exec:service_role | body:9ed41ef55320
 routine public.counter_board_catalogue_v1(p_workspace_id uuid, p_till_id uuid, p_max integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8e18abf6acd2
 routine public.counter_board_open_draft_v1(p_workspace_id uuid, p_till_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0e58796e7316
 routine public.counter_board_receipt_draft_v1(p_workspace_id uuid, p_till_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e4eb28d66af6
@@ -5184,10 +5204,10 @@ routine public.counter_commissioning_mode_set_v1(p_workspace_id uuid, p_mode tex
 routine public.counter_commissioning_require(p_workspace_id uuid, p_till_id uuid, p_release text, p_operation text) -> void | function | definer | stable | exec:service_role | body:7a711888ec38
 routine public.counter_commissioning_state(p_workspace_id uuid, p_till_id uuid, p_release text) -> jsonb | function | definer | stable | exec:service_role | body:019263601809
 routine public.counter_count_refusal(p_till counter_tills, p_counted jsonb, p_stored jsonb) -> bigint | function | definer | stable | exec:service_role | body:b002311fd1e8
-routine public.counter_day_close_v1(p_workspace_id uuid, p_request_id uuid, p_site_id uuid, p_business_date date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3d04ade98790
+routine public.counter_day_close_v1(p_workspace_id uuid, p_request_id uuid, p_site_id uuid, p_business_date date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6cceadcd75d2
 routine public.counter_day_report_v1(p_workspace_id uuid, p_day_close_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6e7ad269ace0
 routine public.counter_denominations_total(p_denominations jsonb) -> bigint | function | invoker | immutable | exec:service_role | body:fe05c177ae65
-routine public.counter_discount_approve_v1(p_workspace_id uuid, p_receipt_id uuid, p_expected_revision integer, p_item_id uuid, p_discount_percent text, p_approver_member_id uuid, p_pin text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a3e45ef84ea6
+routine public.counter_discount_approve_v1(p_workspace_id uuid, p_receipt_id uuid, p_expected_revision integer, p_item_id uuid, p_discount_percent text, p_approver_member_id uuid, p_pin text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6a2138c24283
 routine public.counter_discount_approvers_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fffb07c5c6f8
 routine public.counter_dsfinvk_exporter(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:9c7de494ed36
 routine public.counter_dsfinvk_period_v1(p_workspace_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c255a7b51dda
@@ -5250,14 +5270,21 @@ routine public.counter_receipt_draft_v1(p_workspace_id uuid, p_request_id uuid, 
 routine public.counter_receipt_finalize_v1(p_workspace_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_tenders jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:91d44a5ed2a3
 routine public.counter_receipts_commissioning_mark() -> trigger | function | definer | volatile | exec:service_role | body:2537365785a6
 routine public.counter_receipts_tse_gate() -> trigger | function | definer | volatile | exec:service_role | body:0eea8ca11101
-routine public.counter_refund_v1(p_workspace_id uuid, p_request_id uuid, p_correction_id uuid, p_refunds jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0b109009a1bf
+routine public.counter_refund_second_person(p_workspace_id uuid, p_member_id uuid, p_correction counter_receipts, p_request_id uuid, p_amount_minor bigint, p_approval_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:3126c60614ef
+routine public.counter_refund_v1(p_workspace_id uuid, p_request_id uuid, p_correction_id uuid, p_refunds jsonb, p_approval_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:828206973f76
 routine public.counter_refunds_frozen() -> trigger | function | invoker | volatile | exec:service_role | body:581cb131a084
 routine public.counter_require_operation(p_workspace_id uuid, p_operation text) -> counter_country_operations | function | definer | stable | exec:service_role | body:71731448ad41
+routine public.counter_sale_given_back(p_correction counter_receipts) -> bigint | function | definer | stable | exec:service_role | body:41d493db5362
+routine public.counter_second_person(p_workspace_id uuid, p_member_id uuid, p_action text, p_subject_id uuid, p_request_id uuid, p_amount_minor bigint, p_measured_minor bigint, p_approval_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:06d5aa9e4bbd
+routine public.counter_second_person_approve_v1(p_workspace_id uuid, p_request_id uuid, p_action text, p_subject_id uuid, p_amount_minor bigint, p_approver_member_id uuid, p_pin text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f2bc8e185ffd
+routine public.counter_second_person_approvers_v1(p_workspace_id uuid, p_action text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:42202bdd7a25
+routine public.counter_second_person_right(p_action text) -> text | function | invoker | immutable | exec:service_role | body:79b0a30dbc41
+routine public.counter_second_person_told(p_second jsonb) -> jsonb | function | definer | stable | exec:service_role | body:8fe14d54269b
 routine public.counter_selling_place(p_workspace_id uuid, p_till_id uuid) -> uuid | function | definer | stable | exec:service_role | body:0b8c8a80ff7b
 routine public.counter_selling_place_ok(p_workspace_id uuid, p_place_id uuid) -> boolean | function | definer | stable | exec:service_role | body:a0fec05f7ce4
 routine public.counter_selling_places_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d0103416b782
 routine public.counter_session_cash(p_session_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:a793b62d3eb2
-routine public.counter_session_close_v1(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_counted_minor bigint, p_denominations jsonb, p_difference_reason text, p_banked_minor bigint, p_closed_with_unsent boolean, p_unsent_count integer, p_unsent_minor bigint) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5e278da16a94
+routine public.counter_session_close_v1(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_counted_minor bigint, p_denominations jsonb, p_difference_reason text, p_banked_minor bigint, p_closed_with_unsent boolean, p_unsent_count integer, p_unsent_minor bigint, p_approval_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:592af97d0dd9
 routine public.counter_session_expected_v1(p_workspace_id uuid, p_session_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:41c554e70aa8
 routine public.counter_session_invoice_cash(p_session_id uuid) -> bigint | function | definer | stable | exec:service_role | body:df275406a4ed
 routine public.counter_session_open_v1(p_workspace_id uuid, p_request_id uuid, p_till_id uuid, p_float_minor bigint, p_denominations jsonb, p_release text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3803df365f3b
@@ -8008,6 +8035,7 @@ trigger counter_receipts.zz_system_columns_stamp CREATE TRIGGER zz_system_column
 trigger counter_refunds.counter_refunds_frozen CREATE TRIGGER counter_refunds_frozen BEFORE DELETE OR UPDATE ON public.counter_refunds FOR EACH ROW EXECUTE FUNCTION counter_refunds_frozen()
 trigger counter_refunds.posted_rows_no_truncate CREATE TRIGGER posted_rows_no_truncate BEFORE TRUNCATE ON public.counter_refunds FOR EACH STATEMENT EXECUTE FUNCTION posted_rows_no_truncate()
 trigger counter_refunds.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.counter_refunds FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger counter_second_person_approvals.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.counter_second_person_approvals FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger counter_tenders.counter_tenders_frozen CREATE TRIGGER counter_tenders_frozen BEFORE DELETE OR UPDATE ON public.counter_tenders FOR EACH ROW EXECUTE FUNCTION counter_frozen_guard()
 trigger counter_tenders.posted_rows_no_truncate CREATE TRIGGER posted_rows_no_truncate BEFORE TRUNCATE ON public.counter_tenders FOR EACH STATEMENT EXECUTE FUNCTION posted_rows_no_truncate()
 trigger counter_tenders.posted_site_kept CREATE TRIGGER posted_site_kept BEFORE UPDATE ON public.counter_tenders FOR EACH ROW WHEN ((old.site_id IS DISTINCT FROM new.site_id)) EXECUTE FUNCTION posted_site_kept()

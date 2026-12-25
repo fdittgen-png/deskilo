@@ -100,6 +100,10 @@ abstract final class SettingDefaults {
   static const bool counterCountByDenomination = false;
   /// `counter.customerless_sales`
   static const String counterCustomerlessSales = 'allowed';
+  /// `counter.difference_second_person`
+  static const String counterDifferenceSecondPerson = 'off';
+  /// `counter.difference_second_person_limit_minor`
+  static const int counterDifferenceSecondPersonLimitMinor = 0;
   /// `counter.document_channel`
   static const String counterDocumentChannel = 'share';
   /// `counter.fiscal_obligation`
@@ -120,6 +124,10 @@ abstract final class SettingDefaults {
   static const int counterOfflinePriceTolerancePercent = 0;
   /// `counter.paid_out_limit_minor`
   static const int counterPaidOutLimitMinor = 0;
+  /// `counter.refund_second_person`
+  static const String counterRefundSecondPerson = 'off';
+  /// `counter.refund_second_person_limit_minor`
+  static const int counterRefundSecondPersonLimitMinor = 0;
   /// `counter.selling_place`
   static const String counterSellingPlace = 'MAIN';
   /// `counter.terminal_operator_minutes`
