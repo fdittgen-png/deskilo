@@ -635,6 +635,23 @@ comment on function public.session_kpi_scope(uuid, timestamptz, timestamptz, tex
   'The classes held in the period under one filter; teachers with too few customers among them stand together as "others".';
 revoke execute on function public.session_kpi_scope(uuid, timestamptz, timestamptz, text, text) from public, anon, authenticated;
 
+-- A year of classes counts its bookings once, not once for each class.
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.session_kpi_facts(uuid, timestamptz, timestamptz)'::regprocedure),
+    $o$    cross join lateral (
+      select count(*) filter (where b.part = 'standing')::int as standing,$o$,
+    $n$    join (
+      select x.id as session_id, count(*) filter (where b.part = 'standing')::int as standing,$n$);
+  v_def := pg_temp.anchor_replace(v_def, $o$        from booked b where b.session_id = h.id) c$o$,
+    $n$        from held x left join booked b on b.session_id = x.id group by x.id) c on c.session_id = h.id$n$);
+  if v_def is null then raise exception 'session_kpi_facts is not as expected' using errcode = 'P0001'; end if;
+  execute v_def;
+end;
+$patch$;
+
 -- kpi_sessions asks whether everybody stands among the others of the answer it has made, under the filter it was given.
 do $patch$
 declare
@@ -775,7 +792,7 @@ language sql stable security definer set search_path = public as $$
                                     case when p_filter_by <> 'practitioner' then p_filter_value end) s
      cross join unnest(s.teacher_keys) k(key) where 'practitioner' in (p_by, p_filter_by)
   ), facts as materialized (
-    select * from public.session_sale_facts(p_workspace_id, p_from, p_to)
+    select x.*, row_number() over () as n from public.session_sale_facts(p_workspace_id, p_from, p_to) x
   ), classes as materialized (
     select s.id, t.keys as teachers, public.session_class_key(p_by, s.service_id, s.room_id, l.at) as cut_key,
            public.session_class_key(p_filter_by, s.service_id, s.room_id, l.at) as filter_key
@@ -786,14 +803,15 @@ language sql stable security definer set search_path = public as $$
                            where 'practitioner' in (p_by, p_filter_by)) t
      where (p_by is not null or p_filter_by is not null)
        and s.workspace_id = p_workspace_id and s.id in (select unnest(f.session_ids) from facts f)
+  ), keys as (
+    select f.n, case when count(distinct c.teachers) = 1 then min(c.teachers) end as teachers,
+           case when count(distinct c.cut_key) = 1 then min(c.cut_key) end as cut_key,
+           case when count(distinct c.filter_key) = 1 then min(c.filter_key) end as filter_key
+      from facts f cross join unnest(f.session_ids) i(id) join classes c on c.id = i.id group by f.n
   ), keyed as (
     select f.*, coalesce(k.teachers, array['not_allocated']) as teachers, coalesce(k.cut_key, 'not_allocated') as cut_key,
            coalesce(k.filter_key, 'not_allocated') as filter_key
-      from facts f cross join lateral (
-        select case when count(distinct c.teachers) = 1 then min(c.teachers) end as teachers,
-               case when count(distinct c.cut_key) = 1 then min(c.cut_key) end as cut_key,
-               case when count(distinct c.filter_key) = 1 then min(c.filter_key) end as filter_key
-          from classes c where c.id = any (f.session_ids)) k
+      from facts f left join keys k on k.n = f.n
   )
   select k.measure, k.ref, k.at, k.kind, k.amount_minor, k.currency, k.session_ids, k.number, k.open, k.sale, k.own,
          case when p_by = 'practitioner' then k.teachers when p_by is not null then array[k.cut_key] end
