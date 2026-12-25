@@ -10,7 +10,6 @@ import '../../../../core/i18n/workspace_locale_fields.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/feature_sheets.dart';
 import '../../../../core/navigation/routes.dart';
-import '../../../../core/settings/settings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/country_field.dart';
 import '../../../../core/ui/dropdown_field.dart';
@@ -24,7 +23,6 @@ import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_permission.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/new_member_defaults_tiles.dart';
-import '../widgets/settings_editor.dart';
 import '../widgets/workspace_form_group.dart';
 import '../widgets/workspace_own_screens.dart';
 import '../widgets/workspace_paper_field.dart';
@@ -267,6 +265,7 @@ class WorkspaceParameterTiles {
                   const SizedBox(height: AppSpacing.xs),
                   Wrap(
                     spacing: 6,
+                    runSpacing: 6,
                     children: [
                       for (final entry in WorkspaceSettingsForm.languages.entries)
                         ChoiceChip(
@@ -421,24 +420,6 @@ class WorkspaceParameterTiles {
                       subtitle: Text(l10n.businessMailSenderSubtitle),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: _openMailSender,
-                    ),
-                  // #2484 — the registry of business values, edited here.
-                  if (ref
-                      .watch(enabledFeaturesSyncProvider)
-                      .contains(WorkspaceFeature.configurableSettings))
-                    HelpRow(
-                      key: const Key('workspaceSettingsConfigurable'),
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.tune_outlined),
-                      title: l10n.settingsWorkspaceTitle,
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () => showSettingsEditorSheet(
-                        context,
-                        title: l10n.settingsWorkspaceTitle,
-                        scope: SettingScope.workspace,
-                        workspaceId: ref.read(currentWorkspaceProvider).value?.id,
-                        canEdit: true,
-                      ),
                     ),
                   // #802 — WHEN the two automatic invoice runs happen.
                   // Beside the reminder rules on purpose: issuing and

@@ -13,7 +13,7 @@
   "refusalPayableRelease": "La factura retenida no se ha liberado: indique por qué puede pagarse.",
   "refusalReceiptRejectionReason": "Indique por qué se rechazan las mercancías de la línea {line}.",
   "refusalReceiptQuantities": "Línea {line}: aceptados y rechazados juntos no superan lo que queda por recibir, y algo debe llegar.",
-  "settingLabelPurchaseVarianceTolerance": "Tolerancia de desviación de facturas",
+  "settingLabelPurchaseVarianceTolerance": "Una factura puede diferir de su pedido en",
   "settingHintPurchaseVarianceTolerance": "Una factura de proveedor vinculada a un pedido se retiene cuando su importe sin IVA difiere de las mercancías aceptadas a los precios pedidos en más de este porcentaje. No se paga nada hasta que una persona que aprueba gastos la libera con un motivo. 0 retiene cualquier diferencia.",
   "settingUnitPercent": "por ciento"
 }

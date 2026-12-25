@@ -215,7 +215,7 @@
       }
     }
   },
-  "inboxAlertsTab": "Alertas",
+  "inboxAlertsTab": "Avisos",
   "inboxFilterAll": "Todos",
   "inboxFilterUnread": "No leídos",
   "inboxFilterArchived": "Archivados",

@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/l10n/context_l10n.dart';
 import '../core/navigation/routes.dart';
+import '../core/text/search_match.dart';
 import '../features/money/domain/billing_customer.dart';
 import '../features/money/providers/billing_customer_providers.dart';
 import '../features/money/providers/recorded_invoices.dart';

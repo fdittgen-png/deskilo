@@ -78,18 +78,8 @@
    "shows": "general details: country, currency, time zone",
    "steps": [
     {
-     "hash": "#/workspace-settings",
+     "hash": "#/workspace-settings?section=general",
      "wait": 5000
-    },
-    {
-     "click": "@helpHintDismiss"
-    },
-    {
-     "wait": 800
-    },
-    {
-     "scroll": 500,
-     "wait": 1200
     }
    ]
   },

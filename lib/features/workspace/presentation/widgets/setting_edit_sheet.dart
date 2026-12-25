@@ -17,6 +17,7 @@ import '../../providers/setting_places_provider.dart';
 import '../../providers/setting_services_provider.dart';
 import '../../providers/settings_providers.dart';
 import '../settings_labels.dart';
+import 'setting_about.dart';
 import 'setting_place_sheet.dart';
 import 'setting_service_sheet.dart';
 import 'setting_value_field.dart';
@@ -28,14 +29,14 @@ abstract final class SettingEditSheet {
   static const _note = 'note';
 
   /// Edits [definition] of [workspaceId] (null: the platform's own value), holding [current] now; true once it is saved.
-  /// [hint] is said above the field where the page around does not already say what the setting does.
+  /// [about] stands above the field: what the setting does, where its value comes from, what it was before.
   static Future<bool> open(
     BuildContext context,
     WidgetRef ref, {
     required SettingDefinition definition,
     required String? workspaceId,
     required Object current,
-    String? hint,
+    Widget? about,
   }) async {
     final l10n = context.l10n;
     final commands = ref.read(settingsCommandsProvider);
@@ -67,7 +68,7 @@ abstract final class SettingEditSheet {
           }
         },
         builder: (context, refresh) => [
-          if (hint != null) ...[Text(hint), const FormGap()],
+          if (about != null) ...[about, const FormGap()],
           settingValueField(l10n, d, fields, refresh, money: appFormatOf(context).money),
           // only fills the field: Save stays the step that writes
           Align(
@@ -98,29 +99,29 @@ abstract final class SettingEditSheet {
     return saved;
   }
 
-  /// Edits [definition] of [workspaceId] with the control it needs: the place invoices are made from and the service of
-  /// a room hire are picked from a list, any other value has the sheet of [open]. True once it is saved.
+  /// Edits the setting [about] speaks of with the control it needs, holding [current] now: the place invoices are made
+  /// from and the service of a room hire are picked from a list, any other value has the sheet of [open]. True once it
+  /// is saved.
   static Future<bool> openFor(
     BuildContext context,
     WidgetRef ref, {
-    required SettingDefinition definition,
-    required String? workspaceId,
+    required SettingAbout about,
     required Object current,
-    String? hint,
   }) async {
-    final d = definition;
+    final d = about.definition;
+    final workspaceId = about.workspaceId;
     final commands = ref.read(settingsCommandsProvider);
     final bool picked;
     if (d.key == settingKeyInvoiceSalePlace && workspaceId != null) {
       final places = await ref.read(settingPlacesProvider(workspaceId).future);
       if (!context.mounted) return false;
-      picked = await showSettingPlaceSheet(context, commands, definition: d, workspaceId: workspaceId, places: places, current: '$current');
+      picked = await showSettingPlaceSheet(context, commands, about: about, places: places, current: '$current');
     } else if (d.key == settingKeyRoomHireService && workspaceId != null) {
       final services = await ref.read(settingServicesProvider(workspaceId).future);
       if (!context.mounted) return false;
-      picked = await showSettingServiceSheet(context, commands, definition: d, workspaceId: workspaceId, services: services, current: '$current');
+      picked = await showSettingServiceSheet(context, commands, about: about, services: services, current: '$current');
     } else {
-      return open(context, ref, definition: d, workspaceId: workspaceId, current: current, hint: hint);
+      return open(context, ref, definition: d, workspaceId: workspaceId, current: current, about: about);
     }
     if (picked) {
       ref
@@ -153,10 +154,8 @@ abstract final class SettingEditSheet {
     return openFor(
       context,
       ref,
-      definition: definition,
-      workspaceId: workspaceId,
+      about: SettingAbout(definition: definition, set: held!, workspaceId: workspaceId),
       current: current,
-      hint: settingHint(l10n, key),
     );
   }
 }

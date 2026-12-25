@@ -1076,7 +1076,7 @@ What waits for a confirmation:
 
 You want everything dated in one place: your bookings, classes, alerts, messages, payments due. The Calendar shows each on its day and hour, and every entry opens its source.
 
-![](assets/help/images/user-reserve-calendar.en.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -1100,7 +1100,7 @@ You want everything dated in one place: your bookings, classes, alerts, messages
 
 You want to see a day, a week or a month at a glance, or read it as a list.
 
-![](assets/help/images/user-reserve-calendar-views.en.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-views.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -1147,7 +1147,7 @@ Your plans changed. Take the booking in the Calendar and put it where it should 
 
 You were asked to confirm something. The number on **Alerts** in the Calendar says how many decisions wait for you.
 
-![](assets/help/images/user-reserve-calendar-decisions.en.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-decisions.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -1168,7 +1168,7 @@ You were asked to confirm something. The number on **Alerts** in the Calendar sa
 
 You only look for bookings, or for one room. **Filters** shows what you need and leaves out the rest.
 
-![](assets/help/images/user-reserve-calendar-filters.en.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-filters.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -1190,7 +1190,7 @@ You only look for bookings, or for one room. **Filters** shows what you need and
 
 You want a booking, or everything on the screen, in the calendar of your phone or computer. The app writes a standard calendar file that Google, Outlook, Apple and others import.
 
-![](assets/help/images/user-reserve-calendar-file.en.b8fa17aa9.jpg)
+![](assets/help/images/user-reserve-calendar-file.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -2893,7 +2893,7 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 - Somebody else decides a bill you captured or sent: its page shows **Waiting for:** and the names of those who can.
 - If nobody else can decide, you do: the button says **Approve (you are the only one who can)**. Somebody who was invited but has not joined, a paused member and a member without a login do not count. The decision is kept on the page of the bill, under **Decided by the only person who could**, and under **Events**. As soon as a second person can decide, the next bill of yours waits for them.
 - On a test side that was never live, the owner approves and pays their own bill alone, even when somebody else could. The page says who would decide on the live side: see [What a test space is for](help:user.advanced.test-space).
-- **Allow yourself up to an amount** on a waiting bill opens the setting **Amount below which one person may decide their own bills and reimbursements (currency units)**. Below it you decide your own bills, credit notes and reimbursements, if you hold the right. 0 keeps the rule that another person decides. Rejecting your own always takes another person, unless you are the only one.
+- **Allow yourself up to an amount** on a waiting bill opens the setting **One person may approve a bill below**. Below it you decide your own bills, credit notes and reimbursements, if you hold the right. 0 keeps the rule that another person decides. Rejecting your own always takes another person, unless you are the only one.
 - One word says where the bill stands, on its page and in the list: see [Where a supplier bill stands](help:user.money.purchases.bill-state).
 - A bill that charges more than the goods you accepted is **On hold** once it is approved. When the supplier corrects it, tap **Record the credit note** on its page: see [Record a supplier's credit note](help:user.money.purchases.credit-note).
 - Capturing a bill needs **Capture supplier bills**. Deciding one needs **Approve expenses**.
@@ -3075,8 +3075,8 @@ You want to see what the space still owes, and record what was paid.
 - Record only money that was actually paid. The payment is reported by you; it is not confirmed by the bank.
 - A wrong payment is never deleted. Tap **Reverse** and state the reason. A payment already applied to an invoice cannot be reversed.
 - An offset keeps the invoice's sales and VAT; only its payment is explained.
-- A credit note goes to an approved bill of the same supplier, also one that is on hold or paid, and never takes back more than the bill charged. What goes beyond the open amount, the supplier owes you: see [Where a supplier bill stands](help:user.money.purchases.bill-state). Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below **Amount below which one person may decide their own bills and reimbursements (currency units)**. That amount is in the space's own currency; a reimbursement or a credit note in another currency is not measured against it.
-- In the workspace settings, **Payments a second person records from (currency units)** means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off. If the approver is the only one who can record payments, they record it, and that is kept under **Events**.
+- A credit note goes to an approved bill of the same supplier, also one that is on hold or paid, and never takes back more than the bill charged. What goes beyond the open amount, the supplier owes you: see [Where a supplier bill stands](help:user.money.purchases.bill-state). Another person than the one who captured it applies it, and another person than the member it is owed to pays, offsets or reverses a reimbursement, unless nobody else can or the amount is below the one of the setting **One person may approve a bill below**. That amount is in the space's own currency; a reimbursement or a credit note in another currency is not measured against it.
+- In the workspace settings, **A second person records payments from** means a payment of at least that amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off. If the approver is the only one who can record payments, they record it, and that is kept under **Events**.
 - Recording a payment needs **Record payments to members**; an offset needs **Issue invoices & match payments**.
 
 **See also:** [The Cash page](help:user.money.cash)
@@ -3629,9 +3629,9 @@ When the customer wants the goods by a certain day, set **Wanted by**. That day 
 
 Once the customer has answered, choose **Record the answer** on a sent quote: you record their answer as the issuer (accepted or declined, the date, how it reached you); it is your record, not their signature, and an offer past its date can no longer be accepted. For an accepted quote choose **Invoice this quote**, set the dates and **Check the invoice**: the invoice is previewed from the accepted revision and set against what was accepted. If it differs (the date, the customer's details or the tax facts changed) you confirm that you reviewed it; what cannot be issued yet is named. Then **Issue the invoice**: one quote makes one invoice, whatever happens next to that invoice.
 
-How long a new quote stays valid when you state no end date, and the longest validity you accept, are your own settings: **Default validity of a quote** (30 days to begin with) and **Longest validity of a quote** (365 days to begin with), in the workspace settings. A longer validity is refused when the quote is saved.
+How long a new quote stays valid when you state no end date, and the longest validity you accept, are your own settings: **A new quote is valid for** (30 days to begin with) and **A quote may be valid for at most** (365 days to begin with), in the workspace settings. A longer validity is refused when the quote is saved.
 
-**Line numbers.** Each line of a quote or a sales order has a number of up to four digits, and the lines stand in the order of their numbers. A new document numbers its lines 0010, 0020, 0030; a line added at the end takes the last number plus 10. The arrows beside a line's number move it up or down: it takes a number between its new neighbours (half the first one at the top) and the other lines keep theirs. Only when no number is free there do the following lines move up by one, as far as the next gap, and a note names the lines that changed. You may type a number yourself, as you want it written (007 stays 007): digits only, from 1 to 9999, and not one another line already has (007 and 0007 are the same number). **Renumber lines** sets every line back to 0010, 0020, …. An order made from a quote keeps the quote's numbers, and the printed quote and order confirmation show them. The gap of 10 is your setting **Line number step of quotes and orders**, in the workspace settings.
+**Line numbers.** Each line of a quote or a sales order has a number of up to four digits, and the lines stand in the order of their numbers. A new document numbers its lines 0010, 0020, 0030; a line added at the end takes the last number plus 10. The arrows beside a line's number move it up or down: it takes a number between its new neighbours (half the first one at the top) and the other lines keep theirs. Only when no number is free there do the following lines move up by one, as far as the next gap, and a note names the lines that changed. You may type a number yourself, as you want it written (007 stays 007): digits only, from 1 to 9999, and not one another line already has (007 and 0007 are the same number). **Renumber lines** sets every line back to 0010, 0020, …. An order made from a quote keeps the quote's numbers, and the printed quote and order confirmation show them. The gap of 10 is your setting **Lines of quotes and orders are numbered in steps of**, in the workspace settings.
 
 On a sent quote, **Share the PDF** opens the offer as a document: a quote, with its own reference and how long it is valid, the customer, the lines and what they come to as they were frozen when it was sent (the net, the VAT per rate and the total). It is never an invoice and carries no invoice number. You can view it, save it or share it.
 
@@ -3671,7 +3671,7 @@ A confirmed order never changes. Under **Corrections**, **Amend** opens another 
 
 **Paid in advance.** When money comes in before the invoice, open the confirmed order and choose **Record a payment**: the customer is the order's, the method the one agreed on it, and the amount what is left of its total; change what differs. The payments of one order never pass its total. Like every payment you record for somebody else, it waits for its confirmation, and until then the order says that the amount awaits it. A customer without an account cannot confirm it, so your validators do: somebody other than you, or you as the owner where the validation rule for payments says **The owner may validate their own**. Then the order says how much was received in advance, and the money is a credit on the customer's account. It is no invoice and no VAT is worked out on it: depending on the law your business is under, an advance may need an invoice of its own. Once the order is invoiced, it proposes **Assign … to this invoice**, which opens the payment with the customer's open invoices; nothing is assigned by itself. If you cancel the order, the credit stays on the customer's account. Once the order is invoiced, a payment is recorded on its invoice, like on any other: open it and tap **Payment received**, with the same method and what is still due already filled in; see [Follow one invoice](help:user.invoicing.open).
 
-**A discount on the order.** Under **Order discount** in the editor, give a percentage from 0 to 100 on the whole order. Each line that sells something of your catalogue then costs its list price less that percentage, and reads **Order discount** with the list price and the percentage beside it. It stands in place of what was agreed with the customer and of a promotion, also when those are lower: beside the line you still read what the **negotiated price would be**. Prices entered by hand stay, and so do lines that sell nothing of the catalogue, a delivery charge for example, and items without a list price. The discount is always taken from the list price, so it counts once however often you save. Empty the field and save, and the lines take their configured prices again. An amendment keeps the discount and the confirmed prices; change the discount there and its lines are priced again. The largest discount allowed is the setting **Largest discount on an order (%)**. A quotation has no such discount.
+**A discount on the order.** Under **Order discount** in the editor, give a percentage from 0 to 100 on the whole order. Each line that sells something of your catalogue then costs its list price less that percentage, and reads **Order discount** with the list price and the percentage beside it. It stands in place of what was agreed with the customer and of a promotion, also when those are lower: beside the line you still read what the **negotiated price would be**. Prices entered by hand stay, and so do lines that sell nothing of the catalogue, a delivery charge for example, and items without a list price. The discount is always taken from the list price, so it counts once however often you save. Empty the field and save, and the lines take their configured prices again. An amendment keeps the discount and the confirmed prices; change the discount there and its lines are priced again. The largest discount allowed is the setting **Largest discount on an order**. A quotation has no such discount.
 
 **Whom to talk to.** A customer's record lists, under **Contacts**, the persons you know at that customer (shown while sales orders are on). Whoever manages the customers adds one with **New contact**: a name, a function, an e-mail, a phone and a note, and may make one the **Preferred contact**. **Retire** keeps a contact on the orders that name it but suggests it for nothing new, and **Bring back** undoes it; **Erase** removes the person's data from the customer, and an order that named them keeps its own copy. In the order editor, **Contact** suggests the customer's contacts, the preferred one first, then, when the customer is linked to another business, the persons on that business's published card. Choose **Another person** to type someone, and **Save as contact** to keep them as a contact of the customer. The order keeps a copy of the person; once the order is confirmed, that copy is fixed, so a contact changed or erased later leaves it as it was. The order's page says **Contact:**, and sharing its confirmation proposes the contact's e-mail first, else the customer's.
 
@@ -4042,7 +4042,7 @@ In Germany a till's sale is final once a TSE (technical security system) signs i
 
 Each sale of a German till then has one TSE transaction from its first line: the first article put in the basket starts it, each change of the basket updates the same transaction, and the payment finishes it and signs the sale. Once the payment is asked, the basket waits for the TSE's answer: to change it, the sale's payment is cancelled first, and once signed the sale is finalized as signed. A sale left before its payment (the basket emptied, or dropped for the next customer) has its transaction cancelled at the TSE, and a sale still open when its till session closes is cancelled then; whatever could not reach the TSE is cancelled there as soon as it answers again. When the till has not reached the TSE yet, it asks it once more before it refuses the sale, never in a loop. The receipt prints the TSE transaction, its start and end, the signature counter, the signature, the TSE serial and the till serial, and the TSE's QR code. When the TSE cannot be reached the sale is still final, the outage is recorded, and the receipt prints **TSE failure: this receipt is not signed by the TSE**. A correction of a German sale (a return or a void of its lines) is signed the same way, as its own transaction with the amounts it credits, negative, and its receipt prints them; with the TSE out of reach it is final with its outage. Money given back for a correction, and cash paid in or out of a drawer, are signed too, each as its own transaction; with the TSE out of reach they are recorded with the outage. In the Demo, the Leipzig house's till is German: one mug signed by the TSE and taken back, the return signed too, and a second one sold while the TSE was out of reach.
 
-**Commissioning.** A till sells only once it is commissioned where it stands. The till's readiness (the check-list button on the till) lists, under **Commissioning**, what the country asks for: in France under the register obligation the **Certificate or attestation of the app release** and the **Installation id of the till**; in Germany the **TSE certification** of the connected TSS, each till's **Client registration of the till at the TSE provider**, and a TSE connected **Live** (a test TSS commissions nothing). The owner records each with **Record evidence**: its reference, the app release it covers where it covers one, and optionally until when it is valid. Evidence recorded for another release, another site or another TSS, or past its date, no longer counts. Without it the owner may **Grant an exemption** with its **Basis** and the day it **Expires on**, both required; the readiness then says **Exempt until** that day, and after it the till is not commissioned again. The commissioning is checked again when a till opens and before each sale is numbered. A cashier sees the state and its dates; the evidence, the exemption's basis and an outage's reason are shown to the owner and to whom manages the sites. In Germany a till whose TSE does not answer keeps selling, each receipt printing **TSE failure** and when the outage started; once the outage is older than the **TSE outage cutoff (hours)** (a counter setting, 48 by default: a product default, not a legal threshold, to be confirmed by a tax adviser), new sales are refused until the TSE answers or the owner presses **Reopen selling** and gives a **Reason**, which reopens selling for one more period. By default the commissioning only warns: a till not commissioned keeps opening and selling under a notice saying what is missing, each session and receipt records it, and the outage cutoff only warns too. The owner turns **Till commissioning** to **Enforce** with **Change the commissioning mode**, accepted only once the evidence or an exemption is in place; the refusals above then apply.
+**Commissioning.** A till sells only once it is commissioned where it stands. The till's readiness (the check-list button on the till) lists, under **Commissioning**, what the country asks for: in France under the register obligation the **Certificate or attestation of the app release** and the **Installation id of the till**; in Germany the **TSE certification** of the connected TSS, each till's **Client registration of the till at the TSE provider**, and a TSE connected **Live** (a test TSS commissions nothing). The owner records each with **Record evidence**: its reference, the app release it covers where it covers one, and optionally until when it is valid. Evidence recorded for another release, another site or another TSS, or past its date, no longer counts. Without it the owner may **Grant an exemption** with its **Basis** and the day it **Expires on**, both required; the readiness then says **Exempt until** that day, and after it the till is not commissioned again. The commissioning is checked again when a till opens and before each sale is numbered. A cashier sees the state and its dates; the evidence, the exemption's basis and an outage's reason are shown to the owner and to whom manages the sites. In Germany a till whose TSE does not answer keeps selling, each receipt printing **TSE failure** and when the outage started; once the outage is older than **The till goes on without its TSE for** allows (a counter setting, 48 hours by default: a product default, not a legal threshold, to be confirmed by a tax adviser), new sales are refused until the TSE answers or the owner presses **Reopen selling** and gives a **Reason**, which reopens selling for one more period. By default the commissioning only warns: a till not commissioned keeps opening and selling under a notice saying what is missing, each session and receipt records it, and the outage cutoff only warns too. The owner turns **Till commissioning** to **Enforce** with **Change the commissioning mode**, accepted only once the evidence or an exemption is in place; the refusals above then apply.
 
 #### Tax export and registration sheet (Germany)
 
@@ -4128,7 +4128,7 @@ Turn on **Selling offline, cash only** (it needs the till sessions feature). Whe
 
 The till looks for its connection again by itself, and **Look for the connection now** does it at once. When the connection is back, the sales are sent in order, each under the number it was made with, so a sale already received is never counted twice. The till then says how many were recorded and, for each sale the server refused, why (for example the price changed beyond what is allowed, or the item is no longer sold); the cash of a refused sale stays in the drawer count. If the session was closed meanwhile, the till says: "The session was closed: these sales stay on the device for a manager." The sales stay on the device until a manager has dealt with them.
 
-Three settings of the business bound what is accepted: **Longest offline period (minutes)**, **Most offline sales per till session** and **Price difference allowed offline (%)**. If the offline data of the device cannot be read, nothing is sold offline, and the till says why. Data written by a newer version of the app waits for the app to be updated: nothing is dropped. If the device's storage did not answer, **Read again** tries once more. Data that can be read but does not add up is repaired by a manager with **Repair the offline data**: every sale that can be told apart is kept once and sent, and two different sales under one number are held back. Data that cannot be read at all is dropped by a manager with **Discard the offline data**, after a warning: the sales in it are not sent. Before a repair or a discard, the data is kept aside on the device as it was, with who decided; if there is no room for that copy, nothing is dropped. Only someone who may lay out the tills repairs or discards; a cashier is told that a manager decides.
+Three settings of the business bound what is accepted: **The till may sell without a connection for**, **Sales without a connection per till session at most** and **The price of a sale without a connection may differ by**. If the offline data of the device cannot be read, nothing is sold offline, and the till says why. Data written by a newer version of the app waits for the app to be updated: nothing is dropped. If the device's storage did not answer, **Read again** tries once more. Data that can be read but does not add up is repaired by a manager with **Repair the offline data**: every sale that can be told apart is kept once and sent, and two different sales under one number are held back. Data that cannot be read at all is dropped by a manager with **Discard the offline data**, after a warning: the sales in it are not sent. Before a repair or a discard, the data is kept aside on the device as it was, with who decided; if there is no room for that copy, nothing is dropped. Only someone who may lay out the tills repairs or discards; a cashier is told that a manager decides.
 
 ### Receipts and card answers at the till
 
@@ -4890,7 +4890,7 @@ You want to turn one single feature on or off.
 
 You run a studio, a practice or a salon rather than a coworking space, and want the app to match. The setup guide asks it on its first step; you can change it here later.
 
-<!-- image: user-workspace-settings--business-kind -->
+![](assets/help/images/user-workspace-settings--business-kind.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -4919,7 +4919,7 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 You want the space to know where it is established. **Workspace** lists its sections: on a computer the list stays beside the section you read, on a phone the list comes first and a section opens in its place.
 
-![](assets/help/images/user-workspace-settings--country.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--country.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -4941,7 +4941,7 @@ You want the space to know where it is established. **Workspace** lists its sect
 
 You want prices and days to be counted the way your space counts them.
 
-![](assets/help/images/user-workspace-settings--currency-timezone.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--currency-timezone.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -4962,7 +4962,7 @@ You want prices and days to be counted the way your space counts them.
 
 You want invitations and documents to speak the language of your community.
 
-![](assets/help/images/user-workspace-settings--language.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--language.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -4983,7 +4983,7 @@ You want invitations and documents to speak the language of your community.
 
 You want your invoices and letters printed on the paper your country uses.
 
-<!-- image: user-workspace-settings--paper -->
+![](assets/help/images/user-workspace-settings--paper.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -5284,7 +5284,7 @@ Some classes are joined on request: you ask, and the studio accepts or declines.
 **Good to know**
 
 - A request holds no place while it waits. Accepted, your place is booked with the class's rules and what pays for it checked again, and you are told. If the class is full by then, the acceptance is refused and the request keeps waiting, or you go on the waiting list, as the business sets it (**Classes: accepting a request when full**).
-- Requests close 24 hours before the start unless the business changes it (**Classes: requests close before the start**); a request still waiting then lapses.
+- Requests close 24 hours before the start unless the business changes it (**Classes: requests close before the start by**); a request still waiting then lapses.
 - The message holds at most 280 characters unless the business changes it (**Classes: length of a request’s message**); at 0 no message is offered.
 - A request not accepted says so on the class, with the reason when one was given; you may ask again.
 - A course is asked for once, for all its sessions, with **Ask for the course** ([Book a course](help:user.sessions.course)).
@@ -5498,9 +5498,9 @@ The people booked into a class, who came and who did not: check them in as they 
 **Good to know**
 
 - You need the rights **See the rosters of classes** to read a roster and **Check people in to classes** to check people in. Administrators have them by default; others receive them through Role management.
-- Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens (minutes before)**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in (minutes before)**, 0 turns it off), never over a place staff marked as not come. Who checks in too early reads when it opens: **Check-in opens at 12:00.**
+- Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens before the start by**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in opens before the start by**, 0 turns it off), never over a place staff marked as not come. Who checks in too early reads when it opens: **Check-in opens at 12:00.**
 - Beside the time a person came, the roster says how when it was not staff: **Checked in from the app** for a person who checked themselves in, **Checked in at the door** for a badge at the door tablet.
-- The attendance closes 30 minutes after the end by default (setting **Classes: attendance closes (minutes after)**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
+- The attendance closes 30 minutes after the end by default (setting **Classes: attendance stays open after the end for**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
 - After the close, a person marked as not come who did come can still count: tap **Report a late check-in** on their row. It is a request the validators decide (validation rule **Late check-in to a class**); the row stays **Did not come** until it is accepted. Accepted, the person counts as checked in and what their place used comes back once; refused, nothing changes. A place is reviewed once, and there is no time limit for asking.
 - On a session of **Mine** still to come, tap **Ask for a substitute** if you cannot give it. Add a note if you wish and tap **Send the request**: those who plan sessions receive it once and decide it (validation rule **Substitute for a session**). You remain the session's practitioner until a planner changes it; while a request is open, a second one for the same session is refused.
 - Above a session's people stands its **Session note**: a short logistical note (the room changed, the mats to bring), at most 500 characters. Tap **Write a note** or **Edit the note**, then **Save the note**; the note shows who wrote it last and when, and an empty note removes it. The session's practitioner and whoever books for any practitioner read and write it; another practitioner sees nothing of it. A client's health or case details never go here: they belong in the client records.
@@ -5687,7 +5687,7 @@ A business may keep its privacy records: its **Retention policies**, how long it
 
 Your items, quotes and invoices are measured in units, and some units convert into others: 1 km is 1000 m. Every business starts with the usual ones (piece, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); you add your own, such as a cable drum of 50 m.
 
-<!-- image: user-workspace-settings--units -->
+![](assets/help/images/user-workspace-settings--units.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -5731,7 +5731,7 @@ A till board is the small screen at the counter that takes payments. You connect
 - **Found again by itself.** A board connected through this device is connected again by itself when it comes back: after its cable was pulled and plugged in again, after the computer slept, on another port, or when DesKilo starts again. Meanwhile **Boards on this device** says it is looked for, with the tries so far; once the search ends it says the board was not found, and **Forget** stops looking for it. **Stop** on a board ends this too. A board just installed from this device is connected as it starts, without pressing **Connect through this device** again. Each port says what it is (the board's installation port, its own USB, or a port of unknown kind) and why it cannot be used: another app holds it, the computer refuses it, or the driver of the board's USB chip is not installed. In the same **Waits** sheet, **Finding a board again** sets the first try (after 2 seconds), the longest pause between tries (60 seconds), when to stop looking (after 60 minutes) and how long a port waits for a board to name itself (12 seconds). They are kept on this device only.
 - A board with a touchscreen set up to follow the app (its use **auto**) also shows a QR code that changes, and connects itself as a board without a touchscreen does: tap **Connect**, nothing to type.
 - A code a wrong board presents too often is used up (5 times by default). Both numbers are in the business settings: **Board connection code: minutes** and **Board connection code: attempts**.
-- A board sells only for a cashier who authorized it, in their own sign-in. **Board cashier: minutes** (30 by default) is how long one authorization lasts, never longer than the cashier's sign-in; signing out ends it.
+- A board sells only for a cashier who authorized it, in their own sign-in. **A cashier stays signed in at a board for** (30 minutes by default) is how long one authorization lasts, never longer than the cashier's sign-in; signing out ends it.
 - **Sell on a till board.** In **Tills and drawers**, **Till boards** lists the connected boards for whoever may sell. A board that **Asks for a cashier** offers **Sell on this board as me**: from then on it sells in your name, until the time shown (**You sell on it until** …). **End** stops it; the board keeps its basket and asks for a cashier again. In **Devices**, each board says who sells on it and until when, and the owner can **End** it.
 - A board draws at most 6 pages of its till's layout, and 24 keys a page. When the published layout is larger, the board's card in **Devices** says so, and the board keeps the layout it had.
 - **Preview on the board** shows what a board draws of its till's published layout, before you connect a board (once a till is chosen) and on each board's card: every page at the board's proportions, the keys it runs, and the keys it greys out with why: an item no longer sold, a category key whose page it does not draw, or a key it does not run yet (only at the app's till).
@@ -5852,17 +5852,17 @@ You run two businesses or more and want to see at a glance where each stands tod
 
 You want your postal address on the paper the space sends out.
 
-![](assets/help/images/user-workspace-settings--address.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings--address.en.b254ff59b.jpg)
 
 **Steps**
 
-1. In [Workspace](app:/workspace-settings?section=general), under **General details**, fill in **Workspace address**.
-2. Tap **Save**.
+1. In [Workspace](app:/workspace-settings?section=general), under **General details**, tap **Workspace address**: it opens [Legal identity & e-invoicing](app:/legal-identity).
+2. Fill in the street, the post code and the town, then tap **Save**.
 
 **Good to know**
 
-- It is free text, printed as it is on letters and invoices.
-- The structured address that an e-invoice needs is a separate entry, under the legal identity.
+- The address is entered once: letters, invoices and e-invoices all take it from there.
+- Only an owner can change it. Everybody else who opens this page reads it.
 
 **See also:** [Country](help:user.workspace.settings.country)
 
@@ -5872,7 +5872,7 @@ You want your postal address on the paper the space sends out.
 
 You want members to find your community's WhatsApp group.
 
-![](assets/help/images/user-workspace-settings-community--whatsapp-group.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-community--whatsapp-group.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -5893,7 +5893,7 @@ You want members to find your community's WhatsApp group.
 
 You want invitations to sound like you, in every language you use.
 
-![](assets/help/images/user-workspace-settings-community--invitation-message.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-community--invitation-message.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -5916,7 +5916,7 @@ You want invitations to sound like you, in every language you use.
 
 You want everyone who joins to begin with the same subscription and the same rule for when their days run out.
 
-![](assets/help/images/user-workspace-settings-members--defaults.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-members--defaults.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -5942,7 +5942,7 @@ A studio plans in steps of five minutes, an office books by the half day. Say on
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings), tap **Settings values** and go to **Calendar**.
+1. Open [Workspace](app:/workspace-settings), tap **Business** → **Settings values** and go to **Bookings**.
 2. Choose the **Hours shown** and the **Days of a week**, and what the Calendar opens with: **First view on a computer** and **First view on a phone**.
 3. Set **Step when moving** and **Length of a new entry** to the minutes your business works in.
 4. Under **What a colour stands for**, choose whether a colour means the class, the person or the room.
@@ -5961,7 +5961,7 @@ A studio plans in steps of five minutes, an office books by the half day. Say on
 
 You want the app to use your words: another name for a seat, for a status on the plan, for a tab.
 
-![](assets/help/images/user-workspace-settings-wording.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-wording.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -5984,7 +5984,7 @@ You want the app to use your words: another name for a seat, for a status on the
 
 You want the app to wear your colour. Pick one and the app derives its light and dark themes from it.
 
-![](assets/help/images/user-workspace-settings-colours--colours.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--colours.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -6007,7 +6007,7 @@ You want the app to wear your colour. Pick one and the app derives its light and
 
 You want your space easy to tell apart from the others a person belongs to.
 
-![](assets/help/images/user-workspace-settings-colours--pattern.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--pattern.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -6027,7 +6027,7 @@ You want your space easy to tell apart from the others a person belongs to.
 
 You want a small mark that stands for the space: letters on a colour, or your own logo.
 
-![](assets/help/images/user-workspace-settings-colours--branding.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-colours--branding.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -6049,7 +6049,7 @@ You want a small mark that stands for the space: letters on a colour, or your ow
 
 You drew the plan over a photograph and want the room to show through the furniture.
 
-![](assets/help/images/user-workspace-settings-appearance--desk-transparency.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-appearance--desk-transparency.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -6072,7 +6072,7 @@ You want people outside your space to find it and see what it offers.
 
 Choose **Facilities** and **Accessibility** only for facts you can confirm. Leaving a choice unchecked publishes no information about that fact; it does not mean the business is inaccessible. **Opening hours** follow the configured weekdays, working hours and timezone for a business with bookable places. Use **Edit availability** to change them. Until those hours are configured, the page says **Not published**. A business without bookable places can write a regular-hours note in its own timezone. These are regular hours, not a promise of live availability or a list of closures. Saving another field keeps these facts; clearing a choice removes it from the published list.
 
-![](assets/help/images/user-workspace-settings-public-page.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-public-page.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -6322,7 +6322,7 @@ You want some documents for everyone and some for the board only.
 
 You want a file with the floor plan and settings, to keep as a backup, to reuse or to move to another space.
 
-![](assets/help/images/user-workspace-settings-tools--tools.en.b8fa17aa9.jpg)
+![](assets/help/images/user-workspace-settings-tools--tools.en.b254ff59b.jpg)
 
 **Steps**
 
@@ -8248,7 +8248,7 @@ A payment is already on the customer's account, for example from the bank statem
 
 The business owes a customer money back on a credit note, and you record that it was paid out.
 
-![](assets/help/images/user-invoicing-refunds--refund.en.b37e2c0fb.jpg)
+![](assets/help/images/user-invoicing-refunds--refund.en.b254ff59b.jpg)
 
 *The business owes this refund*
 
@@ -8850,7 +8850,7 @@ You run an installation and a new version of the app is coming. The server is al
 
 1. Update the server first: apply its new migrations, then its functions. Nothing changes for members: an app already installed keeps working, because the server only adds.
 2. Publish the app. Before any upload, the release train reads the installation it ships to and stops, naming the missing migrations, when the installation is behind, refuses the new app or cannot be read. Once the app is out, the server's version reads *Up to date* in it, and an older app reads *The server is newer than this app — update the app when you can*.
-3. Record the day the new app is available on each channel: [Profiles](app:/profiles) → **Every workspace (platform owner)** → **App availability** → **Add a receipt**, one receipt per channel, with its evidence. The channels counted are the ones promised under **Platform settings (defaults)** → **App versions**.
+3. Record the day the new app is available on each channel: [Profiles](app:/profiles) → **Every workspace (platform owner)** → **App availability** → **Add a receipt**, one receipt per channel, with its evidence. The channels counted are the ones promised under **Platform settings (defaults)** → **Technical**.
 4. Read the earliest raise in **App availability**: the day the app became available on the last promised channel, plus the **Support window for older apps**. Until every promised channel has a receipt, the number shows *Not yet due* with the channels still missing.
 5. From that day, raise the oldest app the installation accepts, in a migration of its own that first calls `public.app_floor_raise_check(<number>)`. Before that day, or while a promised channel has no receipt, the migration is refused (DKY01) and nothing of it is applied. An app below the new floor shows **This app needs an update** with how to update on its platform; nothing the member entered is lost.
 
@@ -8883,7 +8883,7 @@ You run the installation and record since when each app is available on each cha
 - Only the platform owner reads and records the receipts.
 - The earliest raise is the day an app of that number or a newer one became available on the last promised channel, plus the support window.
 - A receipt is never changed or deleted. Of the receipts of one number and channel the latest day counts, so a correction never brings the raise forward.
-- The promised channels are the **App versions** settings under **Platform settings (defaults)**. With none promised, no day is computed and a floor-raising migration is always refused.
+- The promised channels are the **Technical** settings under **Platform settings (defaults)**. With none promised, no day is computed and a floor-raising migration is always refused.
 
 **See also:** [Release a new version: the server first](help:user.advanced.releases)
 
@@ -9751,7 +9751,7 @@ In this chapter:
 
 You want the space to know where it lives. These four choices drive more than they seem to.
 
-![](assets/help/images/setup-place-country.en.b8fa17aa9.jpg)
+![](assets/help/images/setup-place-country.en.b254ff59b.jpg)
 
 *What each choice drives*
 
@@ -10582,7 +10582,7 @@ You want an invitation that sounds like your space, in the language of the perso
 
 ![](assets/help/images/setup-people-invite.en.b8fa17aa9.jpg)
 
-![](assets/help/images/setup-people-invitation-message--message.en.b8fa17aa9.jpg)
+![](assets/help/images/setup-people-invitation-message--message.en.b254ff59b.jpg)
 
 **Steps**
 
