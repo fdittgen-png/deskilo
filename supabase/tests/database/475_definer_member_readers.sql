@@ -126,6 +126,8 @@ insert into listed (sig, reason) values
    'a community attribute of one subject id: refused for a customer-only row by members_customer_frozen (role, plan, door, limits) or by the grant-table triggers'),
   ('badge_pin_needs_review(uuid,uuid)',
    'joins the account badge pins through user_id: a customer-only subject has no login'),
+  ('allocate_bank_line_v1(uuid,jsonb,text,uuid)',
+   'names the customer a movement of the bank is recorded for, only in the refusal of another customer''s invoice and under the right to match payments (bank_import_actor): a customer-only subject is a legitimate payer'),
   ('bank_statement_lines_v1(uuid)',
    'names a payee through a profile join (user_id): a customer-only subject has no profile and appears unnamed'),
   ('calendar_items(uuid,timestamp with time zone,timestamp with time zone,text[],uuid)',
@@ -301,7 +303,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 100, 'the list holds 100 reasoned exceptions');
+select ok((select count(*) from listed) = 101, 'the list holds 101 reasoned exceptions');
 
 select * from finish();
 rollback;

@@ -6,6 +6,7 @@
 import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/bank/bank_recorded_for_from_json.dart';
 import '../domain/bank/supplier_refund_refusal_from_json.dart';
 import '../domain/purchase_match.dart';
 import '../domain/purchase_refusal_from_json.dart';
@@ -40,6 +41,14 @@ String? _supplierRefundWords(AppLocalizations l10n, String code, String? details
   _ => null,
 };
 
+/// Why a movement is not given to an invoice, or what it paid not undone: the whole movement is the payment of another
+/// customer, who is named, or the match did more than link a payment.
+String _boundMatchWords(AppLocalizations l10n, String? details) => switch (bankRecordedForFromJson(details)?.customer) {
+  null => l10n.refusalBankMatchBeyondLink,
+  '' => l10n.refusalBankRecordedForOther,
+  final customer => l10n.refusalBankRecordedFor(customer),
+};
+
 String? _moneyWords(AppLocalizations l10n, String code, String? details) =>
     switch (code) {
       // DKA01: the issuer was connected meanwhile, by someone else.
@@ -51,7 +60,7 @@ String? _moneyWords(AppLocalizations l10n, String code, String? details) =>
       DkCode.dkb01 => l10n.refusalBankLineDecided,
       DkCode.dkb02 => l10n.refusalBankLineRefused,
       DkCode.dkb03 => l10n.refusalBankFileRefused,
-      DkCode.dkb04 => l10n.refusalBankMatchBeyondLink,
+      DkCode.dkb04 => _boundMatchWords(l10n, details),
       DkCode.dkb05 => l10n.refusalBankMatchSeveralPayments,
       DkCode.dkb06 => l10n.refusalBankMatchClosedPeriod,
       DkCode.dkb07 => l10n.refusalBankMatchUndoLaterFirst,

@@ -73,7 +73,7 @@ class BankStatementCheck {
       differenceCents: sameDays && difference != 0 ? null : difference,
       continuity: continuity,
       missingCents: missing,
-      explained: lines.where((l) => !l.status.isOpen).length,
+      explained: lines.where((l) => !l.isToDo).length,
       movements: lines.length,
     );
   }

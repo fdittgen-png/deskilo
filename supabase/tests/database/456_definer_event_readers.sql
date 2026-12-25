@@ -26,6 +26,8 @@ insert into listed (sig, reason) values
    'callable by the service role only'),
   ('bank_line_status(bank_statement_lines)',
    'callable by the service role only'),
+  ('bank_line_take_back(uuid,uuid,uuid,uuid,text,uuid)',
+   'callable by the service role only: reads who assigned the payment that takes the first place on the movement, and returns the id of its own record'),
   ('bank_line_unmatch_part(uuid,uuid,bank_statement_lines,uuid,uuid,text,uuid)',
    'callable by the service role only'),
   ('business_receivable_rows(uuid)',

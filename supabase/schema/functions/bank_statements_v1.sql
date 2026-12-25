@@ -20,7 +20,9 @@ begin
       -- #5136 decision 7: a customer's payment with no invoice ('recorded') waits in /invoices "To do".
       'open', (select count(*) from public.bank_statement_lines l
                 where l.statement_id = s.id
-                  and public.bank_line_status(l) in ('open', 'review')))
+                  and (public.bank_line_status(l) in ('open', 'review')
+                       -- what several customers left over of a movement is nobody's: it is still to do here
+                       or (l.payment_ledger_id is not null and public.bank_line_left_cents(l) > 0))))
       order by s.period_to desc, s.imported_at desc)
       from public.bank_statements s where s.workspace_id = p_workspace_id), '[]'::jsonb);
 end;

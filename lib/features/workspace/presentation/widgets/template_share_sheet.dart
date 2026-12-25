@@ -9,6 +9,7 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/workspace_template.dart';
 import '../../providers/workspace_providers.dart';
+import '../template_words.dart';
 
 /// #1120 — who a template is shared with, and the way to invite one more
 /// address or take one back. By ADDRESS: the server never says whether
@@ -33,7 +34,7 @@ Future<void> showTemplateShareSheet(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(l10n.libraryShareTitle(t.name),
+                Text(l10n.libraryShareTitle(templateName(l10n, t)),
                     style: Theme.of(ctx).textTheme.titleMedium),
                 const SizedBox(height: AppSpacing.xs),
                 Text(l10n.libraryShareHint,

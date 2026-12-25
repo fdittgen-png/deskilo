@@ -11,6 +11,7 @@ import 'package:deskilo/core/backend/context_client_providers.dart';
 import 'package:deskilo/core/backend/context_clients.dart';
 import 'package:deskilo/core/session/session_source.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
+import 'package:deskilo/features/workspace/domain/new_workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_host.dart';
 import 'package:deskilo/features/workspace/providers/workspace_host_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -57,11 +58,13 @@ void main() {
   Future<String?> create() async => (await container
           .read(workspaceStartProvider)
           .create(
-            name: 'Atelier',
-            countryCode: 'FR',
-            currencyCode: 'EUR',
-            timezone: 'Europe/Paris',
-            requestId: 'request-1',
+            const NewWorkspace(
+              name: 'Atelier',
+              countryCode: 'FR',
+              currencyCode: 'EUR',
+              timezone: 'Europe/Paris',
+              requestId: 'request-1',
+            ),
           ))
       .workspaceId;
 

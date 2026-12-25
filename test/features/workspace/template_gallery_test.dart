@@ -3,12 +3,13 @@
 // #1280 S1 — one gallery for a hundred templates: built lazily, searched
 // and tag-filtered together, ordered builtin first, and one column at
 // 360 dp.
-import 'dart:ui' show CheckedState;
-
+import 'package:deskilo/app/stored_plan_picture_wiring.dart';
+import 'package:deskilo/features/plan/presentation/widgets/setup_plan_thumbnail.dart';
 import 'package:deskilo/features/workspace/domain/workspace_template.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/template_gallery.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 WorkspaceTemplate _tpl(int i,
@@ -26,11 +27,11 @@ WorkspaceTemplate _tpl(int i,
     );
 
 Future<void> _pump(WidgetTester tester, List<WorkspaceTemplate> templates,
-    {Size size = const Size(800, 900), double textScale = 1, String? selectedId}) async {
+    {Size size = const Size(800, 900), double textScale = 1}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(MaterialApp(
+  await tester.pumpWidget(ProviderScope(overrides: [storedPlanPictureFromApp], child: MaterialApp(
     builder: (context, child) => MediaQuery(
       data: MediaQuery.of(context)
           .copyWith(textScaler: TextScaler.linear(textScale)),
@@ -39,11 +40,9 @@ Future<void> _pump(WidgetTester tester, List<WorkspaceTemplate> templates,
     home: Scaffold(
       body: TemplateGallery(
         sections: [TemplateGallerySection(title: 'All', templates: templates)],
-        selectedId: selectedId,
-        onSelected: (_) {},
       ),
     ),
-  ));
+  )));
   await tester.pumpAndSettle();
 }
 
@@ -117,7 +116,7 @@ void main() {
   });
 
   test('builtin first, then public, shared and private, then by name', () {
-    final ordered = TemplateGallery.ordered([
+    final ordered = TemplateGallery.ordered(lookupAppLocalizations(const Locale('en')), [
       _tpl(1, name: 'b', visibility: TemplateVisibility.private),
       _tpl(2, name: 'a', visibility: TemplateVisibility.shared),
       _tpl(3, name: 'z'),
@@ -222,29 +221,27 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('template-shortlist-k0')));
     await tester.pumpAndSettle();
     expect(find.text('Compare (3)'), findsOneWidget);
-    expect(find.byIcon(Icons.check), findsNothing, reason: 'shortlisting never selects');
   });
 
-  testWidgets('a template announces itself as one choice of a group, chosen or not', (tester) async {
-    final handle = tester.ensureSemantics();
-    await _pump(tester, [_tpl(0), _tpl(1)], selectedId: 'tpl-1');
+  testWidgets('a card shows the drawn plan where the window has room, not on a phone', (tester) async {
+    const drawn = WorkspaceTemplate(id: 'd', key: 'drawn', name: 'Drawn', floorPlan: [
+      {
+        'offices': [
+          {'name': 'Room', 'x': 0, 'y': 0, 'w': 40, 'h': 24},
+        ],
+      },
+    ]);
+    await _pump(tester, [drawn, _tpl(0)], size: const Size(600, 900));
+    expect(find.byType(SetupPlanThumbnail), findsOneWidget, reason: 'a plan without geometry has no picture');
+    await _pump(tester, [drawn, _tpl(0)], size: const Size(390, 900));
+    expect(find.byType(SetupPlanThumbnail), findsNothing);
+  });
 
-    SemanticsData card(int i) => tester
-        .getSemantics(find.descendant(of: find.byKey(ValueKey('template-k$i')), matching: find.byType(ListTile)))
-        .getSemanticsData();
-    for (final (i, chosen) in [(0, false), (1, true)]) {
-      final data = card(i);
-      expect(data.label, startsWith('Template 00$i'));
-      expect(data.flagsCollection.isInMutuallyExclusiveGroup, isTrue);
-      expect(data.flagsCollection.isChecked, chosen ? CheckedState.isTrue : CheckedState.isFalse);
-      expect(data.hasAction(SemanticsAction.tap), isTrue);
-    }
-    // The button that puts a template on the shortlist stays a stop of its own.
-    expect(
-      tester.getSemantics(find.byKey(const ValueKey('template-shortlist-k0'))).getSemanticsData().tooltip,
-      isNotEmpty,
-    );
-    expect(card(0).tooltip, isEmpty);
-    handle.dispose();
+  testWidgets('the search reads the name the reader sees', (tester) async {
+    const builtin = WorkspaceTemplate(id: 't', key: 'tiny', name: 'Stored', visibility: TemplateVisibility.builtin);
+    await _pump(tester, [builtin, _tpl(0)]);
+    await _search(tester, 'tiny space');
+    expect(find.text('A tiny space'), findsOneWidget);
+    expect(find.byType(TemplateCard), findsOneWidget);
   });
 }

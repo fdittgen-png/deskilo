@@ -3,13 +3,13 @@
   {
    "id": "setup-before-environment",
    "lang": "it",
-   "file": "setup-before-environment.it.b8fa17aa9.jpg",
+   "file": "setup-before-environment.it.b03cfc0ae.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "03cfc0ae",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "creating a space: One test workspace, One real workspace or a linked pair"
   },
   {
@@ -27,14 +27,14 @@
   {
    "id": "setup-before-template",
    "lang": "it",
-   "file": "setup-before-template.it.b8fa17aa9.jpg",
+   "file": "setup-before-template.it.b03cfc0ae.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
-   "shows": "creating a space: Start from, Empty space or a ready-made template"
+   "build": "03cfc0ae",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "creating a space: Your plan, the empty plan or a ready-made one, for a coworking space"
   },
   {
    "id": "setup-consistent-features-attention",
@@ -2515,17 +2515,29 @@
    "shows": "the create-account form"
   },
   {
+   "id": "user-start-confirm",
+   "lang": "it",
+   "file": "user-start-confirm.it.b03cfc0ae.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "phone",
+   "build": "03cfc0ae",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "creating a workspace: what is about to be made, for a studio"
+  },
+  {
    "id": "user-start-create",
    "lang": "it",
-   "file": "user-start-create.it.b8fa17aa9.jpg",
+   "file": "user-start-create.it.b03cfc0ae.jpg",
    "parts": [
-    "user-start-create--where.it.b8fa17aa9.jpg"
+    "user-start-create--where.it.b03cfc0ae.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "03cfc0ae",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "creating a workspace, name step then place step"
   },
   {
@@ -2603,6 +2615,18 @@
    "shows": "the join form"
   },
   {
+   "id": "user-start-kind",
+   "lang": "it",
+   "file": "user-start-kind.it.b03cfc0ae.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "phone",
+   "build": "03cfc0ae",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "creating a workspace: what do you do, a studio chosen"
+  },
+  {
    "id": "user-start-navigation",
    "lang": "it",
    "file": "user-start-navigation.it.bb6f8a2ed.jpg",
@@ -2640,6 +2664,30 @@
    "version": "1.0.3+4",
    "taken": "2026-12-14",
    "shows": "the permanent sidebar on a wide window"
+  },
+  {
+   "id": "user-start-plan",
+   "lang": "it",
+   "file": "user-start-plan.it.b03cfc0ae.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "phone",
+   "build": "03cfc0ae",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "creating a workspace: your plan, the tiny one chosen for a coworking space"
+  },
+  {
+   "id": "user-start-work",
+   "lang": "it",
+   "file": "user-start-work.it.b03cfc0ae.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "phone",
+   "build": "03cfc0ae",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "creating a workspace: how do you work, the usual answers of a studio"
   },
   {
    "id": "user-validation-auto-validate-admin",

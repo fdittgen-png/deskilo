@@ -183,6 +183,9 @@ const _four = <String, List<String>>{
   'shop': ['sales.counter_today', 'stock.below_minimum', 'purchases.open_payables', 'sales.open_receivables'],
   'freelancer': ['finance.invoiced', 'sales.open_receivables', 'sales.open_quotes', 'purchases.open_payables'],
   'service': ['finance.invoiced', 'sales.open_receivables', 'sales.open_quotes', 'purchases.open_payables'],
+  'association': [
+    activeMembershipsKpiId, 'sales.open_receivables', 'operations.pending_actions_current', 'purchases.open_payables', //
+  ],
   // without places to book the row goes on with the next one
   'coworking': [activeMembershipsKpiId, 'finance.invoiced', 'sales.open_receivables', 'purchases.open_payables'],
 };
@@ -221,7 +224,7 @@ void main() {
 
   test('every kind of business the server knows has a row longer than four, of figures that exist', () {
     final kinds = _serverKinds();
-    expect(kinds, containsAll(['coworking', 'studio', 'practice', 'salon', 'service', 'freelancer', 'shop']));
+    expect(kinds, containsAll(['coworking', 'studio', 'practice', 'salon', 'service', 'freelancer', 'shop', 'association']));
     final known = {for (final m in biModules) m.id};
     for (final code in kinds) {
       final row = overviewKindFigures[KnownBusinessKind.fromCode(code)];

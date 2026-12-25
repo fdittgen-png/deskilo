@@ -6,6 +6,7 @@
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement_check.dart';
+import 'package:deskilo/features/money/domain/bank/reconciliation_report.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A statement of one month of the account A-1.
@@ -54,6 +55,14 @@ void main() {
     expect((check.differenceCents, check.openingWorkedOut), (0, false));
     expect(check.continuity, BankContinuity.follows);
     expect((check.explained, check.movements), (1, 2));
+  });
+
+  test('a movement of which something is free is not explained yet, and stands among the open ones', () {
+    final [open, paid] = _lines([300, 200]);
+    final part = paid.copyWith(allocated: (parts: const [], creditLeft: 0, leftOnLine: 50));
+    expect(BankStatementCheck.of(_month(2), [open, paid], const []).explained, 1);
+    expect(BankStatementCheck.of(_month(2), [open, part], const []).explained, 0);
+    expect([paid, part].map(BankReportSection.of), [BankReportSection.matched, BankReportSection.open]);
   });
 
   test('what lies between the two balances is missing, whichever is higher', () {

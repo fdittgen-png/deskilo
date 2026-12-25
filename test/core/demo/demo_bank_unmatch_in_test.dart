@@ -314,7 +314,6 @@ void _splits() {
   test('every refusal carries its code and writes nothing', () async {
     expect(await refused(() => split(2, [('B', 5000, 5000)])), DkCode.dkb02, reason: 'more than is left');
     expect(await refused(() => split(1, [('B', 5001, 5000)])), DkCode.dkb02, reason: 'more than is due');
-    expect(await refused(() => split(1, [('B', 5000, 5000), ('OTHER', 1, 5000)])), DkCode.dkb02, reason: 'another customer');
     expect(await refused(() => split(1, [('B', 1, 5000), ('B', 2, 5000)])), DkCode.dkb02, reason: 'an invoice twice');
     expect(await refused(() => split(1, const [])), DkCode.dkb02, reason: 'no part');
     expect(await refused(() => split(1, [('B', 0, 5000)])), DkCode.dkb02, reason: 'a part of zero');
@@ -324,7 +323,7 @@ void _splits() {
     await split(1, [('C', 6000, 9000)]);
     expect(await refused(() => split(2, [('C', 3000, 9000)])), DkCode.dk409);
     expect(await split(2, [('C', 3000, 3000)]), BankLineStatus.matched);
-    expect(await refused(() => split(1, [('OTHER', 1, 5000)])), DkCode.dkb02, reason: 'the receipt has its customer');
+    expect(await refused(() => split(1, [('OTHER', 1, 5000)])), DkCode.dkb04, reason: 'the receipt has its customer');
     expect(await says(1), 'C 6000, left 14000', reason: 'the rest stays on the receipt');
   });
 

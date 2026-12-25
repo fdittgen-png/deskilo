@@ -77,7 +77,8 @@ class _AssignDialog extends ConsumerStatefulWidget {
 class _AssignDialogState extends ConsumerState<_AssignDialog> {
   late final ValueNotifier<_View> _view = ValueNotifier(_View(read: _load()));
 
-  /// The business's VAT rates an item may take its own of (none for someone who may not change what an item costs).
+  /// The business's VAT rates an item may take its own of (none for someone who may not change what an item costs,
+  /// and none in a business that is not registered for VAT).
   List<StockVatChoice> _vatChoices = const [];
 
   @override
@@ -86,9 +87,10 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
     if (_mayChangeUnits) unawaited(_readVat());
   }
 
+  /// Reads the rates the item may take one of its own from.
   Future<void> _readVat() async {
-    final read = await ref.read(stockServiceCreatorProvider)?.vatChoices(widget.workspaceId);
-    if (read != null && mounted) setState(() => _vatChoices = read);
+    final read = await offeredVatChoices(ref.read(stockServiceCreatorProvider), widget.workspaceId);
+    if (mounted) setState(() => _vatChoices = read);
   }
 
   @override

@@ -56,7 +56,6 @@ class _GatedWorkspace extends FakeWorkspaceRepository {
 Future<List<({String name, Uint8List bytes})>> _pump(
   WidgetTester tester,
   List<WorkspaceTemplate> templates, {
-  bool picker = false,
   FakeWorkspaceRepository? repository,
 }) async {
   tester.view.physicalSize = const Size(800, 1200);
@@ -73,7 +72,6 @@ Future<List<({String name, Uint8List bytes})>> _pump(
             sections: [
               TemplateGallerySection(title: 'All', templates: templates),
             ],
-            onSelected: picker ? (_) {} : null,
           ),
         ), overrides: [
         ...standardTestOverrides(workspace: workspace),
@@ -126,14 +124,6 @@ void main() {
 
   testWidgets('nothing narrowed, no bulk button', (tester) async {
     await _pump(tester, const [alpha, beta, gamma]);
-    expect(find.byKey(_button), findsNothing);
-  });
-
-  testWidgets('a picker is for choosing one: no bulk button there', (
-    tester,
-  ) async {
-    await _pump(tester, const [alpha, beta, gamma], picker: true);
-    await _search(tester, 'gamma');
     expect(find.byKey(_button), findsNothing);
   });
 

@@ -46,9 +46,15 @@ String _cut(String s, int width) => s.length <= width ? s : s.substring(0, width
 bool bankDueChanged(Object error) => serverErrorCode(error) == DkCode.dk409;
 
 class BankImportCommands {
-  BankImportCommands(this._repository, {BankRequestIds? requests}) : _requests = requests ?? BankRequestIds();
+  BankImportCommands(this._repository, {BankRequestIds? requests, this._shownRefusal = _asAnswered})
+    : _requests = requests ?? BankRequestIds();
 
   final BankStatementRepository _repository;
+
+  /// A refusal as the page may show it: while the app is filmed, without the real name of a customer in it.
+  final Object Function(Object refusal) _shownRefusal;
+
+  static Object _asAnswered(Object refusal) => refusal;
 
   /// The ids of the splits and undoings sent and not answered yet.
   final BankRequestIds _requests;
@@ -224,10 +230,14 @@ class BankImportCommands {
     final fits = parts.every((p) => p.amountCents > 0 && p.amountCents <= p.dueCents);
     if (!pays || parts.isEmpty || !fits || {for (final p in parts) p.invoiceId}.length < parts.length) return null;
     final said = note.trim();
-    return _requests.send(
-      '${line.id} pays ${[for (final p in parts) '${p.invoiceId}:${p.amountCents}/${p.dueCents}'].join(' ')} $said',
-      (id) => _repository.allocateLine(line.id, parts: parts, note: said, requestId: id),
-    );
+    try {
+      return await _requests.send(
+        '${line.id} pays ${[for (final p in parts) '${p.invoiceId}:${p.amountCents}/${p.dueCents}'].join(' ')} $said',
+        (id) => _repository.allocateLine(line.id, parts: parts, note: said, requestId: id),
+      );
+    } on Object catch (e, st) {
+      Error.throwWithStackTrace(_shownRefusal(e), st);
+    }
   }
 
   /// Undoes what [line] paid on the invoice [invoiceId] for [reason]; its

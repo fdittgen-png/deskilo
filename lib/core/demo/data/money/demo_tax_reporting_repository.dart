@@ -166,7 +166,7 @@ class DemoTaxReporting implements TaxReportingRepository {
 
   @override
   Future<List<VatRate>> fetchVatRates(String workspaceId) async =>
-      _m.vatRates.where((r) => r.active).toList()
+      (_m.vatRatesOfCreated[workspaceId] ?? _m.vatRates).where((r) => r.active).toList()
         ..sort((a, b) => b.percent.compareTo(a.percent));
 
   @override
@@ -178,7 +178,7 @@ class DemoTaxReporting implements TaxReportingRepository {
         rates.where((r) => r.active && r.isDefault).length != 1) {
       throw StateError('exactly one default rate is required');
     }
-    _m.vatRates = [
+    final stored = [
       for (var i = 0; i < rates.length; i++)
         if (rates[i].id.isEmpty)
           VatRate(
@@ -198,5 +198,10 @@ class DemoTaxReporting implements TaxReportingRepository {
         else
           rates[i],
     ];
+    if (_m.vatRatesOfCreated.containsKey(workspaceId)) {
+      _m.vatRatesOfCreated[workspaceId] = stored;
+    } else {
+      _m.vatRates = stored;
+    }
   }
 }

@@ -10,11 +10,13 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../domain/floor_plan.dart';
 import 'floor_plan_painter.dart';
 
+/// A level's plan as a small picture, named to a screen reader by its level or by [label].
 class SetupPlanThumbnail extends StatelessWidget {
   const SetupPlanThumbnail({
     super.key,
     required this.plan,
     required this.levelName,
+    this.label,
   });
 
   /// The tallest the thumbnail grows.
@@ -22,6 +24,9 @@ class SetupPlanThumbnail extends StatelessWidget {
 
   final FloorPlan plan;
   final String levelName;
+
+  /// What a screen reader says in place of "Plan of [levelName]".
+  final String? label;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +37,7 @@ class SetupPlanThumbnail extends StatelessWidget {
     final theme = Theme.of(context);
     return Semantics(
       image: true,
-      label: context.l10n.setupPlacesPlanLabel(levelName),
+      label: label ?? context.l10n.setupPlacesPlanLabel(levelName),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxHeight: maxHeight),
         child: AspectRatio(

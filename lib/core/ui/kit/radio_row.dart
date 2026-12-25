@@ -16,6 +16,7 @@ class RadioRow<T> extends StatefulWidget {
     required this.title,
     this.subtitle,
     this.enabled = true,
+    this.autofocus = false,
     super.key,
   });
 
@@ -23,6 +24,9 @@ class RadioRow<T> extends StatefulWidget {
   final Widget title;
   final Widget? subtitle;
   final bool enabled;
+
+  /// Whether the row takes the focus when it is first shown.
+  final bool autofocus;
 
   @override
   State<RadioRow<T>> createState() => _RadioRowState<T>();
@@ -52,7 +56,7 @@ class _RadioRowState<T> extends State<RadioRow<T>> {
         mouseCursor: WidgetStateMouseCursor.clickable,
         toggleable: false,
         focusNode: _focus,
-        autofocus: false,
+        autofocus: widget.autofocus,
         groupRegistry: registry,
         enabled: enabled && registry != null,
         builder: (context, state) {

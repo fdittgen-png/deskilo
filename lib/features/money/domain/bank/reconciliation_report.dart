@@ -11,8 +11,10 @@ enum BankReportSection {
   setAside,
   open;
 
-  /// The list [line] stands in: open is what [BankStatementCheck] does not count as explained.
+  /// The list [line] stands in: open is what [BankStatementCheck] does not count as explained, also a movement of which
+  /// something is free.
   static BankReportSection of(StoredBankLine line) => switch (line.status) {
+    _ when line.isToDo => open,
     BankLineStatus.open || BankLineStatus.review => open,
     BankLineStatus.setAside || BankLineStatus.duplicate => setAside,
     BankLineStatus.recorded ||
