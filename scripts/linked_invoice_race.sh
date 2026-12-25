@@ -34,7 +34,8 @@ trap cleanup EXIT
     insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
       ('$me', '$seller', '$owner', true, true, 'active'), ('$(uid)', '$buyer', '$clerk', true, true, 'active');
     insert into public.members (id, workspace_id, status) values ('$customer', '$seller', 'customer');
-    insert into public.suppliers (id, workspace_id, supplier_number, name) values ('$supplier', '$buyer', '1', 'Linked seller');
+    insert into public.suppliers (id, workspace_id, supplier_number, name, tax_id_entered, tax_identifier)
+      values ('$supplier', '$buyer', '1', 'Linked seller', 'DE123456789', 'DE123456789');
     insert into public.billing_party_links (workspace_id, member_id, target_workspace_id, state, request_id, requested_by, decided_at)
       values ('$seller', '$customer', '$buyer', 'confirmed', gen_random_uuid(), '$me', now());"
 } | psql "$url" -X -q -v ON_ERROR_STOP=1
