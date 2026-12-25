@@ -13,12 +13,13 @@ import '../../../core/backend/connected_installations.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
-import '../../../core/ui/adaptive/task_choice.dart';
 import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/inline_banner.dart';
+import '../../../core/ui/me_kit/me_peek.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -233,9 +234,17 @@ class _ConnectionState extends ConsumerState<ConnectionDialog> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return TaskChoice(
+    return MeSheet(
       title: l.portalConnect,
-      content: Column(
+      closeKey: const ValueKey('connection-dialog-close'),
+      button: FilledButton(
+        key: const ValueKey('connection-dialog-save'),
+        onPressed: _busy ? null : _submit,
+        child: Text(l.commonSave),
+      ),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4, vertical: MeSpace.s2),
+        child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: AppSpacing.sm,
@@ -295,18 +304,7 @@ class _ConnectionState extends ConsumerState<ConnectionDialog> {
               ),
           ],
         ),
-      actions: [
-        TextButton(
-          key: const ValueKey('connection-dialog-text-button'),
-          onPressed: _busy ? null : () => Navigator.of(context).maybePop(),
-          child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-        ),
-        FilledButton(
-          key: const ValueKey('connection-dialog-save'),
-          onPressed: _busy ? null : _submit,
-          child: Text(l.commonSave),
-        ),
-      ],
+      ),
     );
   }
 }
