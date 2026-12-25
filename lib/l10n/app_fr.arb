@@ -10872,6 +10872,8 @@
   "@featureDeletionRequestsDesc": {
     "description": "Feature-registry completeness (#502)"
   },
+  "featureDeliveryChargesDesc": "Le transport, l’emballage et la manutention s’ajoutent aux devis et aux commandes avec la bonne TVA : d’eux-mêmes là où vous l’avez réglé, ou saisis à la main. Une ligne, une commande, un client ou un groupe peut en être dispensé.",
+  "featureDeliveryChargesTitle": "Frais de livraison",
   "featureDemoMode": "L'espace de démonstration",
   "@featureDemoMode": {
     "description": "#1380 the demo workspace: featureDemoMode"
@@ -27161,6 +27163,7 @@
   "@searchWordsFunctionDataTakeOn": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionDeliveryCharges": "frais de port, transport, emballage, manutention, expédition",
   "searchWordsFunctionDocuments": "fichiers, contrats, dossier",
   "searchWordsFunctionDunning": "impayé, relancer",
   "searchWordsFunctionEinvoiceCustomerDelivery": "recevoir factures, facture fournisseur, facture reçue, facture électronique, plateforme agréée",

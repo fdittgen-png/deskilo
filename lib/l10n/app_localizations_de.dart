@@ -20452,6 +20452,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Mitglieder können die Löschung einer vergangenen oder eingecheckten Buchung BEANTRAGEN; Inhaber/Admin validieren. Aus: solche Buchungen sind gar nicht löschbar.';
 
   @override
+  String get featureDeliveryChargesDesc =>
+      'Fracht, Verpackung und Handling kommen mit der richtigen Mehrwertsteuer auf Angebote und Aufträge: von selbst, wo Sie es so einstellen, oder von Hand eingetragen. Eine Zeile, ein Auftrag, ein Kunde oder eine Gruppe kann davon ausgenommen werden.';
+
+  @override
+  String get featureDeliveryChargesTitle => 'Lieferkosten';
+
+  @override
   String get featureDemoMode => 'Der Demobereich';
 
   @override
@@ -50748,6 +50755,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsFunctionDataTakeOn =>
       'Import, importieren, CSV, Excel, Tabelle, Umzug, Umstieg, Übernahme, Migration, Softwarewechsel';
+
+  @override
+  String get searchWordsFunctionDeliveryCharges =>
+      'fracht, frachtkosten, verpackung, versandkosten, porto, mindermengenzuschlag';
 
   @override
   String get searchWordsFunctionDocuments => 'dateien, verträge, ordner';

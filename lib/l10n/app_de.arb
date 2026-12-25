@@ -10872,6 +10872,8 @@
   "@featureDeletionRequestsDesc": {
     "description": "Feature-registry completeness (#502)"
   },
+  "featureDeliveryChargesDesc": "Fracht, Verpackung und Handling kommen mit der richtigen Mehrwertsteuer auf Angebote und Aufträge: von selbst, wo Sie es so einstellen, oder von Hand eingetragen. Eine Zeile, ein Auftrag, ein Kunde oder eine Gruppe kann davon ausgenommen werden.",
+  "featureDeliveryChargesTitle": "Lieferkosten",
   "featureDemoMode": "Der Demobereich",
   "@featureDemoMode": {
     "description": "#1380 the demo workspace: featureDemoMode"
@@ -27161,6 +27163,7 @@
   "@searchWordsFunctionDataTakeOn": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionDeliveryCharges": "fracht, frachtkosten, verpackung, versandkosten, porto, mindermengenzuschlag",
   "searchWordsFunctionDocuments": "dateien, verträge, ordner",
   "searchWordsFunctionDunning": "überfällig, unbezahlt, zahlungsverzug",
   "searchWordsFunctionEinvoiceCustomerDelivery": "rechnungen empfangen, lieferantenrechnung, eingangsrechnung, elektronische rechnung, plattform",

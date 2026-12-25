@@ -2,9 +2,9 @@
 # the replayed schema), which carry every patch made at an anchor since; against them the change is the line key
 # charge, the header key charges_declined, the call of document_charges_set at the end of the two saves, and the
 # declined charges a quote hands to its order. pgTAP 717, 721, 723, 895 and 897 run all six.
-create_order_from_quote_v1@1399
-customer_order_header_clean@1399
-customer_quote_header_clean@1399
-customer_quote_line_clean@1399
-save_customer_order_draft_v1@1399
-save_customer_quote_draft_v1@1399
+create_order_from_quote_v1@1395
+customer_order_header_clean@1395
+customer_quote_header_clean@1395
+customer_quote_line_clean@1395
+save_customer_order_draft_v1@1395
+save_customer_quote_draft_v1@1395

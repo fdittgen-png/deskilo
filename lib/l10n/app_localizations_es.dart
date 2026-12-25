@@ -20379,6 +20379,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los miembros pueden SOLICITAR la eliminación de una reserva pasada o registrada; un propietario/admin valida. Desactivado, esas reservas no se pueden eliminar.';
 
   @override
+  String get featureDeliveryChargesDesc =>
+      'El transporte, el embalaje y la manipulación se añaden a los presupuestos y pedidos con el IVA correcto: por sí solos donde lo hayas configurado, o escritos a mano. Una línea, un pedido, un cliente o un grupo puede quedar exento.';
+
+  @override
+  String get featureDeliveryChargesTitle => 'Gastos de entrega';
+
+  @override
   String get featureDemoMode => 'El espacio de demostración';
 
   @override
@@ -50578,6 +50585,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get searchWordsFunctionDataTakeOn =>
       'importar, importación, csv, excel, hoja de cálculo, traspaso, migración, cambiar de programa';
+
+  @override
+  String get searchWordsFunctionDeliveryCharges =>
+      'gastos de envío, portes, embalaje, transporte, mensajería';
 
   @override
   String get searchWordsFunctionDocuments => 'archivos, contratos, carpeta';

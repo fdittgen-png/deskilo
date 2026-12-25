@@ -10872,6 +10872,8 @@
   "@featureDeletionRequestsDesc": {
     "description": "Feature-registry completeness (#502)"
   },
+  "featureDeliveryChargesDesc": "El transporte, el embalaje y la manipulación se añaden a los presupuestos y pedidos con el IVA correcto: por sí solos donde lo hayas configurado, o escritos a mano. Una línea, un pedido, un cliente o un grupo puede quedar exento.",
+  "featureDeliveryChargesTitle": "Gastos de entrega",
   "featureDemoMode": "El espacio de demostración",
   "@featureDemoMode": {
     "description": "#1380 the demo workspace: featureDemoMode"
@@ -27161,6 +27163,7 @@
   "@searchWordsFunctionDataTakeOn": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionDeliveryCharges": "gastos de envío, portes, embalaje, transporte, mensajería",
   "searchWordsFunctionDocuments": "archivos, contratos, carpeta",
   "searchWordsFunctionDunning": "vencido, impagado, moroso",
   "searchWordsFunctionEinvoiceCustomerDelivery": "recibir facturas, factura de proveedor, factura recibida, factura electrónica, plataforma",

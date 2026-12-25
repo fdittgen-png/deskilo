@@ -153,6 +153,7 @@ import 'package:deskilo/features/workspace/domain/member_badge.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/domain/workspace_process.dart';
+import 'package:deskilo/features/workspace/providers/settings_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -2757,6 +2758,23 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       }
       final counts = await reversals.counts(demoFirstSpaceId);
       return counts.any((c) => c.countId == 'count-r1') && !counts.any((c) => c.countId == 'count-r2') && refused;
+    },
+  ),
+  WorkspaceFeature.deliveryCharges: _action(
+    _owner,
+    'Ada decides that her orders bear no charge for their delivery, and the business keeps it',
+    (w) async {
+      final container = ProviderContainer(overrides: demoOverrides(w.f));
+      try {
+        const key = 'sales.delivery_charges';
+        final settings = container.read(settingsRepositoryProvider);
+        Future<Object?> charged() async => (await settings.load(demoFirstSpaceId)).effective[key];
+        final before = await charged();
+        await settings.setValue(workspaceId: demoFirstSpaceId, key: key, value: false);
+        return before == true && await charged() == false;
+      } finally {
+        container.dispose();
+      }
     },
   ),
 };

@@ -20473,6 +20473,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les membres peuvent DEMANDER la suppression d\'une réservation passée ou pointée ; un propriétaire/admin valide. Désactivé, ces réservations ne peuvent pas être supprimées.';
 
   @override
+  String get featureDeliveryChargesDesc =>
+      'Le transport, l’emballage et la manutention s’ajoutent aux devis et aux commandes avec la bonne TVA : d’eux-mêmes là où vous l’avez réglé, ou saisis à la main. Une ligne, une commande, un client ou un groupe peut en être dispensé.';
+
+  @override
+  String get featureDeliveryChargesTitle => 'Frais de livraison';
+
+  @override
   String get featureDemoMode => 'L\'espace de démonstration';
 
   @override
@@ -50804,6 +50811,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get searchWordsFunctionDataTakeOn =>
       'import, importer, csv, excel, tableur, reprise, migration, changer de logiciel';
+
+  @override
+  String get searchWordsFunctionDeliveryCharges =>
+      'frais de port, transport, emballage, manutention, expédition';
 
   @override
   String get searchWordsFunctionDocuments => 'fichiers, contrats, dossier';

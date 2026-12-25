@@ -10872,6 +10872,8 @@
   "@featureDeletionRequestsDesc": {
     "description": "Feature-registry completeness (#502)"
   },
+  "featureDeliveryChargesDesc": "Trasporto, imballaggio e movimentazione si aggiungono a preventivi e ordini con l’IVA giusta: da soli dove lo hai impostato, oppure inseriti a mano. Una riga, un ordine, un cliente o un gruppo può esserne esente.",
+  "featureDeliveryChargesTitle": "Spese di consegna",
   "featureDemoMode": "Lo spazio dimostrativo",
   "@featureDemoMode": {
     "description": "#1380 the demo workspace: featureDemoMode"
@@ -27161,6 +27163,7 @@
   "@searchWordsFunctionDataTakeOn": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionDeliveryCharges": "spese di spedizione, trasporto, imballaggio, corriere",
   "searchWordsFunctionDocuments": "file, contratti, cartella",
   "searchWordsFunctionDunning": "scaduto, non pagato, insoluto",
   "searchWordsFunctionEinvoiceCustomerDelivery": "ricevere fatture, fattura fornitore, fattura ricevuta, fattura elettronica, piattaforma",

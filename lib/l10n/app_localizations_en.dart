@@ -20237,6 +20237,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Members may REQUEST deletion of a past or checked-in booking; an owner/admin validates. Off, such bookings cannot be deleted at all.';
 
   @override
+  String get featureDeliveryChargesDesc =>
+      'Freight, packing and handling come onto quotes and orders with the right VAT: by themselves where you set it so, or typed by hand. A line, an order, a customer or a group can do without.';
+
+  @override
+  String get featureDeliveryChargesTitle => 'Delivery charges';
+
+  @override
   String get featureDemoMode => 'The demo workspace';
 
   @override
@@ -50240,6 +50247,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get searchWordsFunctionDataTakeOn =>
       'import, csv, excel, spreadsheet, upload, move, migration, switch software';
+
+  @override
+  String get searchWordsFunctionDeliveryCharges =>
+      'shipping, postage, freight, packing, handling, surcharge';
 
   @override
   String get searchWordsFunctionDocuments => 'files, contracts, folder';

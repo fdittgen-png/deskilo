@@ -31350,6 +31350,18 @@ abstract class AppLocalizations {
   /// **'Members may REQUEST deletion of a past or checked-in booking; an owner/admin validates. Off, such bookings cannot be deleted at all.'**
   String get featureDeletionRequestsDesc;
 
+  /// what the feature switch deliveryCharges does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'Freight, packing and handling come onto quotes and orders with the right VAT: by themselves where you set it so, or typed by hand. A line, an order, a customer or a group can do without.'**
+  String get featureDeliveryChargesDesc;
+
+  /// the name of the feature switch deliveryCharges
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery charges'**
+  String get featureDeliveryChargesTitle;
+
   /// #1380 the demo workspace: featureDemoMode
   ///
   /// In en, this message translates to:
@@ -77448,6 +77460,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'import, csv, excel, spreadsheet, upload, move, migration, switch software'**
   String get searchWordsFunctionDataTakeOn;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Delivery charges"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'shipping, postage, freight, packing, handling, surcharge'**
+  String get searchWordsFunctionDeliveryCharges;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Document library"; words a person would type, not a translation
   ///

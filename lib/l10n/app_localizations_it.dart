@@ -20413,6 +20413,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'I membri possono RICHIEDERE l\'eliminazione di una prenotazione passata o con check-in; un proprietario/admin convalida. Disattivato, tali prenotazioni non sono eliminabili.';
 
   @override
+  String get featureDeliveryChargesDesc =>
+      'Trasporto, imballaggio e movimentazione si aggiungono a preventivi e ordini con l’IVA giusta: da soli dove lo hai impostato, oppure inseriti a mano. Una riga, un ordine, un cliente o un gruppo può esserne esente.';
+
+  @override
+  String get featureDeliveryChargesTitle => 'Spese di consegna';
+
+  @override
   String get featureDemoMode => 'Lo spazio dimostrativo';
 
   @override
@@ -50668,6 +50675,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get searchWordsFunctionDataTakeOn =>
       'importare, importazione, csv, excel, foglio di calcolo, passaggio, migrazione, cambiare programma';
+
+  @override
+  String get searchWordsFunctionDeliveryCharges =>
+      'spese di spedizione, trasporto, imballaggio, corriere';
 
   @override
   String get searchWordsFunctionDocuments => 'file, contratti, cartella';
