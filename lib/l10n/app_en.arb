@@ -82410,6 +82410,87 @@
   "@tabPlan": {
     "description": "Bottom-navigation label for the floor-plan tab"
   },
+  "takeOnAdd": "{kind, select, customers{{count, plural, one{Add {shown} customer} other{Add {shown} customers}}} suppliers{{count, plural, one{Add {shown} supplier} other{Add {shown} suppliers}}} items{{count, plural, one{Add {shown} item} other{Add {shown} items}}} stock{{count, plural, one{Put {shown} item in stock} other{Put {shown} items in stock}}} other{{count, plural, one{Add {shown} line} other{Add {shown} lines}}}}",
+  "@takeOnAdd": {
+    "description": "button: adds the records of a checked file",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnAdded": "{kind, select, customers{{count, plural, one{{shown} customer was added.} other{{shown} customers were added.}}} suppliers{{count, plural, one{{shown} supplier was added.} other{{shown} suppliers were added.}}} items{{count, plural, one{{shown} item was added.} other{{shown} items were added.}}} stock{{count, plural, one{{shown} item is now in stock.} other{{shown} items are now in stock.}}} other{{count, plural, one{{shown} line was added.} other{{shown} lines were added.}}}}",
+  "@takeOnAdded": {
+    "description": "a file is added: how many records were made",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnAddingOf": "Adding {done} of {shown} {kind, select, customers{{count, plural, one{customer} other{customers}}} suppliers{{count, plural, one{supplier} other{suppliers}}} items{{count, plural, one{item} other{items}}} stock{{count, plural, one{item} other{items}}} other{{count, plural, one{line} other{lines}}}}",
+  "@takeOnAddingOf": {
+    "description": "the records of a file are being added: how many are done of how many; kind is what the file brings",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "done": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnAddingStopped": "Adding stopped at {done} of {shown} {kind, select, customers{{count, plural, one{customer} other{customers}}} suppliers{{count, plural, one{supplier} other{suppliers}}} items{{count, plural, one{item} other{items}}} stock{{count, plural, one{item} other{items}}} other{{count, plural, one{line} other{lines}}}}",
+  "@takeOnAddingStopped": {
+    "description": "adding the records of a file stopped: how far it came",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "done": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnAlreadyThere": "{kind, select, customers{{count, plural, one{{shown} customer is there already} other{{shown} customers are there already}}} suppliers{{count, plural, one{{shown} supplier is there already} other{{shown} suppliers are there already}}} items{{count, plural, one{{shown} item is there already} other{{shown} items are there already}}} stock{{count, plural, one{{shown} item is in stock already} other{{shown} items are in stock already}}} other{{count, plural, one{{shown} line is there already} other{{shown} lines are there already}}}}",
+  "@takeOnAlreadyThere": {
+    "description": "part of a sentence about a checked file: the records that were brought before",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
   "takeOnAndMore": "and {shown} more",
   "@takeOnAndMore": {
     "description": "the last entry of a list that names only the first ones",
@@ -82418,6 +82499,25 @@
         "type": "String"
       }
     }
+  },
+  "takeOnCanAdd": "{kind, select, customers{{count, plural, one{{shown} customer can be added} other{{shown} customers can be added}}} suppliers{{count, plural, one{{shown} supplier can be added} other{{shown} suppliers can be added}}} items{{count, plural, one{{shown} item can be added} other{{shown} items can be added}}} stock{{count, plural, one{{shown} item can be put in stock} other{{shown} items can be put in stock}}} other{{count, plural, one{{shown} line can be added} other{{shown} lines can be added}}}}",
+  "@takeOnCanAdd": {
+    "description": "a file is checked: how many records can be added; for stock, how many items get an opening stock",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnCanAddNone": "Nothing of this file can be added",
+  "@takeOnCanAddNone": {
+    "description": "a file is checked, and none of its records can be added"
   },
   "takeOnCellAt": "row {row}, {title}",
   "@takeOnCellAt": {
@@ -82474,9 +82574,43 @@
   "@takeOnCheckTitle": {
     "description": "title of the task that says what was read from a chosen file"
   },
+  "takeOnCheckingLines": "{count, plural, one{Checking {done} of {shown} line} other{Checking {done} of {shown} lines}}",
+  "@takeOnCheckingLines": {
+    "description": "the lines of a file are being checked: how many are done of how many",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "done": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnCheckingStopped": "{count, plural, one{Checking stopped at {done} of {shown} line} other{Checking stopped at {done} of {shown} lines}}",
+  "@takeOnCheckingStopped": {
+    "description": "checking a file stopped: how far it came",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "done": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
   "takeOnChoose": "Choose a file",
   "@takeOnChoose": {
     "description": "button on the card of a kind: opens the choice of a file"
+  },
+  "takeOnChooseAgain": "Choose the file again",
+  "@takeOnChooseAgain": {
+    "description": "button: choose the same file once more, because its values are not kept any more or it was taken back"
   },
   "takeOnChooseOther": "Choose another file",
   "@takeOnChooseOther": {
@@ -82611,6 +82745,10 @@
   "@takeOnFilesTitle": {
     "description": "heading of the list of files a business brought"
   },
+  "takeOnGoOn": "Go on",
+  "@takeOnGoOn": {
+    "description": "button: checking or adding goes on where it stopped"
+  },
   "takeOnHeadings": "Row {row} was read as the titles of the columns, and they do not fit. Use the titles of the template, save the file and choose it again.",
   "@takeOnHeadings": {
     "description": "the titles of the columns of a chosen file do not fit; lists of the columns follow",
@@ -82716,7 +82854,7 @@
   "@takeOnMixedPoints": {
     "description": "heading over the numbers with a decimal point"
   },
-  "takeOnNeverDone": "{count, plural, one{The server does not get on: {shown} line is still open.} other{The server does not get on: {shown} lines are still open.}} What is done stays. Try again later.",
+  "takeOnNeverDone": "{count, plural, one{The server is not making progress: {shown} line is still open.} other{The server is not making progress: {shown} lines are still open.}} What is done stays. Try again later.",
   "@takeOnNeverDone": {
     "description": "the server stopped making progress with the lines of a file",
     "placeholders": {
@@ -82743,6 +82881,23 @@
   "takeOnNotReached": "The connection was lost. Try again: it goes on where it stopped, and nothing is added twice.",
   "@takeOnNotReached": {
     "description": "the server was not reached or its answer was lost while a file was handed over, checked or added"
+  },
+  "takeOnNotYet": "Nothing has been written yet.",
+  "@takeOnNotYet": {
+    "description": "a file is checked and nothing is written"
+  },
+  "takeOnNotYetAfter": "{parts}. Nothing has been written yet.",
+  "@takeOnNotYetAfter": {
+    "description": "what else was found in a checked file, and that nothing is written; parts is a list like: 15 lines are refused, 5 customers are there already",
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnNothingLost": "The connection was lost, but nothing that was done. Go on: it continues where it stopped, and nothing is added twice.",
+  "@takeOnNothingLost": {
+    "description": "the connection was lost while a file was checked or added; the button Go on stands below"
   },
   "takeOnOldOrLocked": "This file has a password, or it was made by Excel 2003 or older. Open it in your spreadsheet, remove the password, save it as an Excel workbook (.xlsx) and choose that file.",
   "@takeOnOldOrLocked": {
@@ -82918,6 +83073,18 @@
       }
     }
   },
+  "takeOnRefusedLines": "{count, plural, one{{shown} line is refused} other{{shown} lines are refused}}",
+  "@takeOnRefusedLines": {
+    "description": "part of a sentence about a checked file: the lines that are refused",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
   "takeOnResultAddable": "{count, plural, one{{shown} can be added} other{{shown} can be added}}",
   "@takeOnResultAddable": {
     "description": "part of the result of a checked file: how many lines can be added",
@@ -83014,6 +83181,19 @@
   "takeOnRowNote": "Records from another system. Every line is checked first.",
   "@takeOnRowNote": {
     "description": "on the Master data page, under \"Bring data from a file\""
+  },
+  "takeOnShow": "{kind, select, customers{Show the customers} suppliers{Show the suppliers} items{Show the items} other{Show the stock}}",
+  "@takeOnShow": {
+    "description": "button under an added file: opens the list of the records; kind is what the file brings",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTakingBackStopped": "Taking this file back stopped before the end. Some of its records may still be there.",
+  "@takeOnTakingBackStopped": {
+    "description": "taking a file back stopped before the end"
   },
   "takeOnTemplateFailed": "The template could not be made. Try again.",
   "@takeOnTemplateFailed": {

@@ -183,6 +183,7 @@ signed-out on  /settings/data-stores -> /auth
 signed-out on  /settings/devices -> /auth
 signed-out on  /settings/master-data -> /auth
 signed-out on  /settings/master-data/files -> /auth
+signed-out on  /settings/master-data/files/:id -> /auth
 signed-out on  /settings/number-sequences -> /auth
 signed-out on  /settings/payment-terms -> /auth
 signed-out on  /settings/personal-info -> /auth
@@ -427,6 +428,7 @@ signed-out off /settings/data-stores -> /auth
 signed-out off /settings/devices -> /auth
 signed-out off /settings/master-data -> /auth
 signed-out off /settings/master-data/files -> /auth
+signed-out off /settings/master-data/files/:id -> /auth
 signed-out off /settings/number-sequences -> /auth
 signed-out off /settings/payment-terms -> /auth
 signed-out off /settings/personal-info -> /auth
@@ -671,6 +673,7 @@ no-space on  /settings/data-stores -> /me
 no-space on  /settings/devices -> /me
 no-space on  /settings/master-data -> /me
 no-space on  /settings/master-data/files -> /me
+no-space on  /settings/master-data/files/:id -> /me
 no-space on  /settings/number-sequences -> /me
 no-space on  /settings/payment-terms -> /me
 no-space on  /settings/personal-info -> /me
@@ -915,6 +918,7 @@ no-space off /settings/data-stores -> /me
 no-space off /settings/devices -> /me
 no-space off /settings/master-data -> /me
 no-space off /settings/master-data/files -> /me
+no-space off /settings/master-data/files/:id -> /me
 no-space off /settings/number-sequences -> /me
 no-space off /settings/payment-terms -> /me
 no-space off /settings/personal-info -> /me
@@ -1159,6 +1163,7 @@ member on  /settings/data-stores -> /reserve
 member on  /settings/devices -> /reserve
 member on  /settings/master-data -> /reserve
 member on  /settings/master-data/files -> /reserve
+member on  /settings/master-data/files/:id -> /reserve
 member on  /settings/number-sequences -> /reserve
 member on  /settings/payment-terms -> (open)
 member on  /settings/personal-info -> (open)
@@ -1403,6 +1408,7 @@ member off /settings/data-stores -> /messages
 member off /settings/devices -> /messages
 member off /settings/master-data -> /messages
 member off /settings/master-data/files -> /messages
+member off /settings/master-data/files/:id -> /messages
 member off /settings/number-sequences -> /messages
 member off /settings/payment-terms -> /settings
 member off /settings/personal-info -> /settings
@@ -1647,6 +1653,7 @@ admin on  /settings/data-stores -> /calendar
 admin on  /settings/devices -> /calendar
 admin on  /settings/master-data -> (open)
 admin on  /settings/master-data/files -> /calendar
+admin on  /settings/master-data/files/:id -> /calendar
 admin on  /settings/number-sequences -> /calendar
 admin on  /settings/payment-terms -> (open)
 admin on  /settings/personal-info -> (open)
@@ -1892,6 +1899,7 @@ admin off /settings/data-stores -> /messages
 admin off /settings/devices -> /messages
 admin off /settings/master-data -> /settings
 admin off /settings/master-data/files -> /messages
+admin off /settings/master-data/files/:id -> /messages
 admin off /settings/number-sequences -> /messages
 admin off /settings/payment-terms -> /settings
 admin off /settings/personal-info -> /settings
@@ -2136,6 +2144,7 @@ owner on  /settings/data-stores -> /settings/master-data
 owner on  /settings/devices -> /settings
 owner on  /settings/master-data -> (open)
 owner on  /settings/master-data/files -> (open)
+owner on  /settings/master-data/files/:id -> (open)
 owner on  /settings/number-sequences -> /settings
 owner on  /settings/payment-terms -> (open)
 owner on  /settings/personal-info -> (open)
@@ -2381,6 +2390,7 @@ owner off /settings/data-stores -> /settings/master-data
 owner off /settings/devices -> /settings
 owner off /settings/master-data -> (open)
 owner off /settings/master-data/files -> /settings/master-data
+owner off /settings/master-data/files/:id -> /settings/master-data
 owner off /settings/number-sequences -> /settings
 owner off /settings/payment-terms -> /settings
 owner off /settings/personal-info -> /settings

@@ -1,19 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:async';
 
-import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/take_on_batch.dart';
 import '../domain/take_on_failure.dart';
-import '../domain/take_on_file.dart';
 import '../domain/take_on_repository.dart';
-import 'take_on_hand_over.dart';
 
 /// Where a file is on its way into the business.
 enum TakeOnStep {
-  /// It is handed over; the server has not answered yet.
-  staging,
-
   /// The server has it; no line is checked by this run yet.
   staged,
 
@@ -38,6 +32,23 @@ class TakeOnProgress {
   /// The file at [step], with what the server said last.
   const TakeOnProgress(this.step, {this.standing, this.working = false, this.failure});
 
+  /// Where [batch] is by the list of files alone: the run has not asked the server yet.
+  TakeOnProgress.first(TakeOnBatch batch) : this._heard(TakeOnStanding.ofBatch(batch), TakeOnStep.staged);
+
+  /// The step the answer [now] stands for, the file having been at [before]; the call that brought it still runs.
+  TakeOnProgress._heard(TakeOnStanding now, TakeOnStep before)
+    : this(
+        switch (now) {
+          _ when now.state.isTakenBack => TakeOnStep.takenBack,
+          _ when now.left > 0 => before == TakeOnStep.checking ? TakeOnStep.checking : TakeOnStep.staged,
+          _ when now.state == TakeOnState.applying => TakeOnStep.adding,
+          _ when now.state == TakeOnState.applied && now.toWrite == 0 => TakeOnStep.added,
+          _ => TakeOnStep.checked,
+        },
+        standing: now,
+        working: true,
+      );
+
   /// Where the file is.
   final TakeOnStep step;
 
@@ -52,7 +63,7 @@ class TakeOnProgress {
 
   /// How many lines of [all] this step has behind it.
   int get done => switch ((step, standing)) {
-    (_, null) || (TakeOnStep.staging, _) => 0,
+    (_, null) => 0,
     (TakeOnStep.adding || TakeOnStep.added, final now?) => now.written ?? 0,
     (_, final now?) => now.counts.rows - now.left,
   };
@@ -70,11 +81,11 @@ class TakeOnProgress {
 
 /// Takes one file through its steps and tells what it does.
 ///
-/// It keeps nothing the server does not know: every step asks how much is open and goes on from there, so a step that
-/// stopped is called once more, also in another run after the app was closed ([open]). Two calls never run at the same
-/// time: the second waits for the first.
+/// It begins with [open]. It keeps nothing the server does not know: every step asks how much is open and goes on from
+/// there, so a step that stopped is called once more, also in another run after the app was closed. Two calls never run
+/// at the same time: the second waits for the first.
 class TakeOnRun {
-  /// A run in one business. [onChange] hears of every step and every answer.
+  /// A run of one file in one business. [onChange] hears of every step and every answer.
   TakeOnRun(this._repository, this._workspaceId, {this.onChange});
 
   final TakeOnRepository _repository;
@@ -83,32 +94,20 @@ class TakeOnRun {
   /// Hears of every step and every answer.
   final void Function(TakeOnProgress progress)? onChange;
 
-  TakeOnProgress _progress = const TakeOnProgress(TakeOnStep.staging);
-  TakeOnFile? _file;
+  TakeOnProgress _progress = const TakeOnProgress(TakeOnStep.staged);
   Future<void> _last = Future.value();
 
   /// Where the file is.
   TakeOnProgress get progress => _progress;
 
-  /// Hands [file] over and checks every line of it. Nothing is added.
-  Future<TakeOnProgress> bring(TakeOnFile file) => _alone(() async {
-    _file = file;
-    _tell(const TakeOnProgress(TakeOnStep.staging, working: true));
-    _hear(await handOverTakeOnFile(_repository, _workspaceId, file));
-    await _checkAll();
-  });
-
-  /// Goes on with [batch], a file brought before, up to the verdict of every line. One that was taken back stays so.
+  /// Begins with [batch], as the list of files has it, and checks it up to the verdict of every line. Nothing is added,
+  /// and a file that was taken back stays so.
   Future<TakeOnProgress> open(TakeOnBatch batch) => _alone(() async {
-    _file = null;
-    _hear(TakeOnStanding.ofBatch(batch));
-    if (batch.state.isTakenBack) return;
-    // the list does not say how many lines are written: the check answers it, also when no line is open
-    _hear(await _repository.check(_workspaceId, batch.id));
+    _tell(TakeOnProgress.first(batch));
     await _checkAll();
   });
 
-  /// Checks what is not checked yet.
+  /// Asks the server where the file stands and checks what is not checked yet.
   Future<TakeOnProgress> check() => _alone(_checkAll);
 
   /// Adds every accepted line that is not added yet. The person says so: no other step calls it.
@@ -118,7 +117,14 @@ class TakeOnRun {
     await _until(TakeOnStep.adding, (now) => now.toWrite, _repository.apply);
   });
 
-  Future<void> _checkAll() => _until(TakeOnStep.checking, (now) => now.left, _repository.check);
+  /// Checks to the last line. The server is asked once in any case: only its answer says how many lines are written.
+  Future<void> _checkAll() async {
+    final now = _progress.standing;
+    if (now == null || now.state.isTakenBack) return;
+    if (now.left > 0) return _until(TakeOnStep.checking, (now) => now.left, _repository.check);
+    _tell(TakeOnProgress(_progress.step, standing: now, working: true));
+    _hear(await _repository.check(_workspaceId, now.batchId));
+  }
 
   /// Repeats [call] until nothing is [open]. A server that answers the same number twice in a row would be asked for
   /// ever: the run stops there.
@@ -131,34 +137,11 @@ class TakeOnRun {
       final now = _progress.standing;
       if (now == null || open(now) == 0 || now.state.isTakenBack) return;
       _tell(TakeOnProgress(step, standing: now, working: true));
-      final next = await _withValues(() => call(_workspaceId, now.batchId));
+      final next = await call(_workspaceId, now.batchId);
       _hear(next);
       if (open(next) >= open(now)) throw TakeOnNeverDone(open(next));
     }
   }
-
-  /// Makes [call]. When the server has emptied the values meanwhile and the file is at hand, it is handed over again
-  /// first: the person has just brought it.
-  Future<TakeOnStanding> _withValues(Future<TakeOnStanding> Function() call) async {
-    try {
-      return await call();
-    } on TakeOnRefused catch (refused, stack) {
-      final file = _file;
-      if (refused.why != TakeOnRefusal.batchValuesGone || file == null) rethrow;
-      TraceLogger.instance.warn(
-        'take_on',
-        'the values were emptied: the file is handed over again',
-        error: refused,
-        stackTrace: stack,
-      );
-      await _stageAgain(file);
-      return call();
-    }
-  }
-
-  /// Hands [file] over by a new request, so that the server takes its lines in once more.
-  Future<TakeOnStanding> _stageAgain(TakeOnFile file) =>
-      _repository.stage(_workspaceId, file, requestId: newRequestId());
 
   /// Runs [work] when every call before it has ended, and tells how it ended.
   Future<TakeOnProgress> _alone(Future<void> Function() work) async {
@@ -184,18 +167,7 @@ class TakeOnRun {
   }
 
   /// Takes in what the server says: the counts, and the step they stand for.
-  void _hear(TakeOnStanding now) => _tell(
-    TakeOnProgress(
-      switch (now) {
-        _ when now.state.isTakenBack => TakeOnStep.takenBack,
-        _ when now.left > 0 => _progress.step == TakeOnStep.checking ? TakeOnStep.checking : TakeOnStep.staged,
-        _ when now.toWrite > 0 => now.state == TakeOnState.applying ? TakeOnStep.adding : TakeOnStep.checked,
-        _ => now.state == TakeOnState.applied ? TakeOnStep.added : TakeOnStep.checked,
-      },
-      standing: now,
-      working: true,
-    ),
-  );
+  void _hear(TakeOnStanding now) => _tell(TakeOnProgress._heard(now, _progress.step));
 
   void _tell(TakeOnProgress progress) {
     _progress = progress;

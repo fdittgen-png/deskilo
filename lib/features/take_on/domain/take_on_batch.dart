@@ -129,7 +129,8 @@ class TakeOnStanding {
     this.replayed = false,
   });
 
-  /// What the list of files says of [batch]. How many of its lines are written is not in the list.
+  /// What the list of files says of [batch]: every accepted line of a file nothing is written of still waits, and of one
+  /// whose adding stopped as many as were counted. How many are written is not in the list.
   TakeOnStanding.ofBatch(TakeOnBatch batch)
     : this(
         batchId: batch.id,
@@ -138,7 +139,7 @@ class TakeOnStanding {
         state: batch.state,
         counts: batch.counts,
         left: batch.counts.open,
-        toWrite: 0,
+        toWrite: batch.waiting ?? (batch.state == TakeOnState.staged ? batch.counts.accepted : 0),
         written: null,
       );
 

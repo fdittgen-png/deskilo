@@ -1,9 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/async_read_body.dart';
@@ -56,7 +60,8 @@ class TakeOnFilesList extends ConsumerWidget {
   }
 }
 
-/// One file: its name, what it brought and when, and the result; beside each other where there is room.
+/// One file: its name, what it brought and when, and the result; beside each other where there is room. It opens the
+/// page of the file.
 class _File extends StatelessWidget {
   const _File({required this.batch});
 
@@ -82,19 +87,33 @@ class _File extends StatelessWidget {
       ],
     );
     final result = Text(takeOnBatchText(l10n, batch, format.number), style: theme.textTheme.bodyMedium);
+    final words = WindowClass.of(context).atLeast(WindowClass.expanded)
+        ? Row(
+            children: [
+              Expanded(child: file),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(child: result),
+            ],
+          )
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [file, const SizedBox(height: AppSpacing.xs), result],
+          );
     return MergeSemantics(
-      child: WindowClass.of(context).atLeast(WindowClass.expanded)
-          ? Row(
-              children: [
-                Expanded(child: file),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(child: result),
-              ],
-            )
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [file, const SizedBox(height: AppSpacing.xs), result],
-            ),
+      child: Semantics(
+        button: true,
+        child: InkWell(
+          key: ValueKey('take-on-file-${batch.id}'),
+          onTap: () => unawaited(context.push(Routes.takeOnFile(batch.id))),
+          child: Row(
+            children: [
+              Expanded(child: words),
+              const SizedBox(width: AppSpacing.sm),
+              Icon(Icons.chevron_right, color: theme.colorScheme.onSurfaceVariant),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

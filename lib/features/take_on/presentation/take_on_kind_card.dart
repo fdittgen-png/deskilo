@@ -1,22 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:file_selector/file_selector.dart' show XFile;
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../core/files/file_drop.dart';
-import '../../../core/files/file_picker.dart';
-import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/trace/guarded.dart';
 import '../../../core/ui/kit/kit_action_button.dart';
 import '../../../core/ui/kit/kit_card.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../stock/providers/workspace_units_providers.dart';
-import '../application/take_on_choice.dart';
 import '../domain/take_on_kind.dart';
-import '../providers/take_on_providers.dart';
-import 'take_on_file_task.dart';
+import 'take_on_bring.dart';
 import 'take_on_template_button.dart';
 import 'take_on_texts.dart';
 
@@ -36,11 +32,11 @@ class TakeOnKindCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    return FileDropZone(
-      typeGroup: takeOnFileTypes,
-      wrongKindMessage: l10n.takeOnNoTable,
-      onFile: (file) => _bring(context, ref, _read(context, ref, file)),
-      child: KitCard(
+    return TakeOnBringZone(
+      kind: kind,
+      workspaceId: workspaceId,
+      onHandedOver: (id) async => unawaited(context.push(Routes.takeOnFile(id))),
+      builder: (choose) => KitCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -57,7 +53,7 @@ class TakeOnKindCard extends ConsumerWidget {
                   label: l10n.takeOnChoose,
                   // the button waits for the person, in the picker and in the task
                   showProgress: false,
-                  onPressed: () => _bring(context, ref, _pick(context, ref)),
+                  onPressed: choose,
                 ),
                 TakeOnTemplateButton(kind: kind, workspaceId: workspaceId),
               ],
@@ -75,44 +71,4 @@ class TakeOnKindCard extends ConsumerWidget {
     TakeOnKind.items => l10n.takeOnHoldsItems,
     TakeOnKind.stock => l10n.takeOnHoldsStock,
   };
-
-  /// Lets the person choose a file of this kind, and reads it. Null when none was chosen.
-  Future<TakeOnChoice?> _pick(BuildContext context, WidgetRef ref) async {
-    final file = await ref.read(filePickerProvider)(takeOnFileTypes);
-    return file == null || !context.mounted ? null : _read(context, ref, file);
-  }
-
-  /// Reads [file], picked or dropped, in the person's language and format and with the units of the business. Null when
-  /// the page is gone, or when something other than the file went wrong, which is said.
-  Future<TakeOnChoice?> _read(BuildContext context, WidgetRef ref, XFile file) async {
-    final l10n = context.l10n;
-    final locale = appFormatOf(context).locale;
-    final chooser = ref.read(takeOnChooserProvider);
-    TakeOnChoice? choice;
-    await runGuarded(
-      context,
-      domain: 'take_on',
-      message: 'a chosen file was not read',
-      errorText: l10n.fileReadRefusedUnreadable,
-      action: () async {
-        final words = await takeOnWords(l10n, locale: locale, units: await pickableUnitsOf(ref, workspaceId));
-        choice = await chooser.read(file, kind, words);
-      },
-    );
-    return context.mounted ? choice : null;
-  }
-
-  /// Shows what [reading] answers about the chosen file. Once the file is handed over the task closes over the list of
-  /// files with it.
-  Future<void> _bring(BuildContext context, WidgetRef ref, Future<TakeOnChoice?> reading) async {
-    final choice = await reading;
-    if (choice == null || !context.mounted) return;
-    await showTakeOnFileTask(
-      context,
-      kind: kind,
-      workspaceId: workspaceId,
-      first: choice,
-      chooseOther: () async => context.mounted ? _pick(context, ref) : null,
-    );
-  }
 }

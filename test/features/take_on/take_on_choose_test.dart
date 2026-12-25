@@ -20,7 +20,6 @@ import 'package:deskilo/features/take_on/domain/take_on_file.dart';
 import 'package:deskilo/features/take_on/domain/take_on_kind.dart';
 import 'package:deskilo/features/take_on/presentation/take_on_file_task.dart';
 import 'package:deskilo/features/take_on/presentation/take_on_problem_text.dart';
-import 'package:deskilo/features/take_on/presentation/take_on_screen.dart';
 import 'package:deskilo/features/take_on/providers/take_on_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -33,6 +32,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/fake_file_drop.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+import 'take_on_wire.dart';
 
 final _en = AppLocalizationsEn();
 const _phone = Size(390, 844);
@@ -114,7 +114,8 @@ Future<_Server> _open(
   final left = [...files];
   await pumpApp(
     tester,
-    const TakeOnScreen(),
+    null,
+    router: takeOnRouter(),
     size: size,
     overrides: [
       ...standardTestOverrides(),

@@ -281,7 +281,7 @@
   "@takeOnNotReached": {
     "description": "the server was not reached or its answer was lost while a file was handed over, checked or added"
   },
-  "takeOnNeverDone": "{count, plural, one{The server does not get on: {shown} line is still open.} other{The server does not get on: {shown} lines are still open.}} What is done stays. Try again later.",
+  "takeOnNeverDone": "{count, plural, one{The server is not making progress: {shown} line is still open.} other{The server is not making progress: {shown} lines are still open.}} What is done stays. Try again later.",
   "@takeOnNeverDone": {
     "description": "the server stopped making progress with the lines of a file",
     "placeholders": {

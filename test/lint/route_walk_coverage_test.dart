@@ -43,6 +43,8 @@ const Map<String, String> _noLayoutOfItsOwn = {
   '/businesses': '#4621 a card per business; businesses_summary_page_test renders it at phone and desk widths',
   '/till': '#4366 keys, a basket, two dialogs; widget tests render it at phone, tablet and desk',
   '/till/reasons': '#4514 a list of reasons and its sheet; widget tests render it at phone and desk',
+  '/settings/master-data/files/:id':
+      '#4492 the Demo brings no file yet; its widget tests render it at phone and desk',
   '/till/categories': '#4530 a list of till categories and its sheet; widget tests render it at phone and desk',
   '/till/journal': '#4371 the closes and archives of the French till journal; widget tests render it at phone and desk',
   '/till/day': '#4367 a list of closed days and a full-screen report; widget tests render it at phone and desk',

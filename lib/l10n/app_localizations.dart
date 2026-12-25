@@ -97029,11 +97029,53 @@ abstract class AppLocalizations {
   /// **'Plan'**
   String get tabPlan;
 
+  /// button: adds the records of a checked file
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, customers{{count, plural, one{Add {shown} customer} other{Add {shown} customers}}} suppliers{{count, plural, one{Add {shown} supplier} other{Add {shown} suppliers}}} items{{count, plural, one{Add {shown} item} other{Add {shown} items}}} stock{{count, plural, one{Put {shown} item in stock} other{Put {shown} items in stock}}} other{{count, plural, one{Add {shown} line} other{Add {shown} lines}}}}'**
+  String takeOnAdd(String kind, int count, String shown);
+
+  /// a file is added: how many records were made
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, customers{{count, plural, one{{shown} customer was added.} other{{shown} customers were added.}}} suppliers{{count, plural, one{{shown} supplier was added.} other{{shown} suppliers were added.}}} items{{count, plural, one{{shown} item was added.} other{{shown} items were added.}}} stock{{count, plural, one{{shown} item is now in stock.} other{{shown} items are now in stock.}}} other{{count, plural, one{{shown} line was added.} other{{shown} lines were added.}}}}'**
+  String takeOnAdded(String kind, int count, String shown);
+
+  /// the records of a file are being added: how many are done of how many; kind is what the file brings
+  ///
+  /// In en, this message translates to:
+  /// **'Adding {done} of {shown} {kind, select, customers{{count, plural, one{customer} other{customers}}} suppliers{{count, plural, one{supplier} other{suppliers}}} items{{count, plural, one{item} other{items}}} stock{{count, plural, one{item} other{items}}} other{{count, plural, one{line} other{lines}}}}'**
+  String takeOnAddingOf(String kind, int count, String done, String shown);
+
+  /// adding the records of a file stopped: how far it came
+  ///
+  /// In en, this message translates to:
+  /// **'Adding stopped at {done} of {shown} {kind, select, customers{{count, plural, one{customer} other{customers}}} suppliers{{count, plural, one{supplier} other{suppliers}}} items{{count, plural, one{item} other{items}}} stock{{count, plural, one{item} other{items}}} other{{count, plural, one{line} other{lines}}}}'**
+  String takeOnAddingStopped(String kind, int count, String done, String shown);
+
+  /// part of a sentence about a checked file: the records that were brought before
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, customers{{count, plural, one{{shown} customer is there already} other{{shown} customers are there already}}} suppliers{{count, plural, one{{shown} supplier is there already} other{{shown} suppliers are there already}}} items{{count, plural, one{{shown} item is there already} other{{shown} items are there already}}} stock{{count, plural, one{{shown} item is in stock already} other{{shown} items are in stock already}}} other{{count, plural, one{{shown} line is there already} other{{shown} lines are there already}}}}'**
+  String takeOnAlreadyThere(String kind, int count, String shown);
+
   /// the last entry of a list that names only the first ones
   ///
   /// In en, this message translates to:
   /// **'and {shown} more'**
   String takeOnAndMore(String shown);
+
+  /// a file is checked: how many records can be added; for stock, how many items get an opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, customers{{count, plural, one{{shown} customer can be added} other{{shown} customers can be added}}} suppliers{{count, plural, one{{shown} supplier can be added} other{{shown} suppliers can be added}}} items{{count, plural, one{{shown} item can be added} other{{shown} items can be added}}} stock{{count, plural, one{{shown} item can be put in stock} other{{shown} items can be put in stock}}} other{{count, plural, one{{shown} line can be added} other{{shown} lines can be added}}}}'**
+  String takeOnCanAdd(String kind, int count, String shown);
+
+  /// a file is checked, and none of its records can be added
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing of this file can be added'**
+  String get takeOnCanAddNone;
 
   /// names a cell of the person's table inside a sentence, by its row and the title of its column
   ///
@@ -97065,11 +97107,29 @@ abstract class AppLocalizations {
   /// **'Check this file'**
   String get takeOnCheckTitle;
 
+  /// the lines of a file are being checked: how many are done of how many
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Checking {done} of {shown} line} other{Checking {done} of {shown} lines}}'**
+  String takeOnCheckingLines(int count, String done, String shown);
+
+  /// checking a file stopped: how far it came
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Checking stopped at {done} of {shown} line} other{Checking stopped at {done} of {shown} lines}}'**
+  String takeOnCheckingStopped(int count, String done, String shown);
+
   /// button on the card of a kind: opens the choice of a file
   ///
   /// In en, this message translates to:
   /// **'Choose a file'**
   String get takeOnChoose;
+
+  /// button: choose the same file once more, because its values are not kept any more or it was taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the file again'**
+  String get takeOnChooseAgain;
 
   /// button of the task about a chosen file: choose another one instead
   ///
@@ -97239,6 +97299,12 @@ abstract class AppLocalizations {
   /// **'Files brought so far'**
   String get takeOnFilesTitle;
 
+  /// button: checking or adding goes on where it stopped
+  ///
+  /// In en, this message translates to:
+  /// **'Go on'**
+  String get takeOnGoOn;
+
   /// the titles of the columns of a chosen file do not fit; lists of the columns follow
   ///
   /// In en, this message translates to:
@@ -97368,7 +97434,7 @@ abstract class AppLocalizations {
   /// the server stopped making progress with the lines of a file
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{The server does not get on: {shown} line is still open.} other{The server does not get on: {shown} lines are still open.}} What is done stays. Try again later.'**
+  /// **'{count, plural, one{The server is not making progress: {shown} line is still open.} other{The server is not making progress: {shown} lines are still open.}} What is done stays. Try again later.'**
   String takeOnNeverDone(int count, String shown);
 
   /// a chosen file has no line below the titles
@@ -97394,6 +97460,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The connection was lost. Try again: it goes on where it stopped, and nothing is added twice.'**
   String get takeOnNotReached;
+
+  /// a file is checked and nothing is written
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has been written yet.'**
+  String get takeOnNotYet;
+
+  /// what else was found in a checked file, and that nothing is written; parts is a list like: 15 lines are refused, 5 customers are there already
+  ///
+  /// In en, this message translates to:
+  /// **'{parts}. Nothing has been written yet.'**
+  String takeOnNotYetAfter(String parts);
+
+  /// the connection was lost while a file was checked or added; the button Go on stands below
+  ///
+  /// In en, this message translates to:
+  /// **'The connection was lost, but nothing that was done. Go on: it continues where it stopped, and nothing is added twice.'**
+  String get takeOnNothingLost;
 
   /// a chosen workbook is of Excel 2003 or older, or has a password
   ///
@@ -97520,6 +97604,12 @@ abstract class AppLocalizations {
   /// **'“{column}” is too long.'**
   String takeOnReasonTooLong(String column);
 
+  /// part of a sentence about a checked file: the lines that are refused
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{shown} line is refused} other{{shown} lines are refused}}'**
+  String takeOnRefusedLines(int count, String shown);
+
   /// part of the result of a checked file: how many lines can be added
   ///
   /// In en, this message translates to:
@@ -97597,6 +97687,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Records from another system. Every line is checked first.'**
   String get takeOnRowNote;
+
+  /// button under an added file: opens the list of the records; kind is what the file brings
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, customers{Show the customers} suppliers{Show the suppliers} items{Show the items} other{Show the stock}}'**
+  String takeOnShow(String kind);
+
+  /// taking a file back stopped before the end
+  ///
+  /// In en, this message translates to:
+  /// **'Taking this file back stopped before the end. Some of its records may still be there.'**
+  String get takeOnTakingBackStopped;
 
   /// said when the template could not be made
   ///

@@ -10,7 +10,6 @@ import '../application/take_on_hand_over.dart';
 import '../application/take_on_run.dart';
 import '../data/supabase_take_on_repository.dart';
 import '../domain/take_on_batch.dart';
-import '../domain/take_on_file.dart';
 import '../domain/take_on_kind.dart';
 import '../domain/take_on_repository.dart';
 
@@ -49,24 +48,30 @@ final takeOnKeepDaysProvider = Provider<int>((ref) {
 
 const _keepDays = 'take_on.keep_days';
 
-/// The file a person is bringing into a business, by the id of the business.
-final takeOnRunProvider = NotifierProvider.autoDispose.family<TakeOnRunner, TakeOnProgress?, String>(TakeOnRunner.new);
+/// One file of a business: the id of the business and the one of the file on the server.
+typedef TakeOnFileId = ({String workspaceId, String batchId});
 
-/// Holds the run of one business for the page: what it does now, or null while no file is chosen.
+/// The run of one file.
+final takeOnRunProvider = NotifierProvider.autoDispose.family<TakeOnRunner, TakeOnProgress?, TakeOnFileId>(
+  TakeOnRunner.new,
+);
+
+/// Holds the run of one file for its page: where the file is now, or null before the run began.
 class TakeOnRunner extends Notifier<TakeOnProgress?> {
-  /// The run of the business [workspaceId].
-  TakeOnRunner(this.workspaceId);
+  /// The run of [file].
+  TakeOnRunner(this.file);
 
-  /// The id of the business.
-  final String workspaceId;
+  /// Which file it is.
+  final TakeOnFileId file;
 
   late TakeOnRun _run;
 
   @override
   TakeOnProgress? build() {
     _run = TakeOnRun(
-      ref.watch(takeOnRepositoryProvider),
-      workspaceId,
+      // Read, not watched: a change of the business in the middle of a step would begin a second run beside the first.
+      ref.read(takeOnRepositoryProvider),
+      file.workspaceId,
       onChange: (progress) {
         if (ref.mounted) state = progress;
       },
@@ -74,27 +79,22 @@ class TakeOnRunner extends Notifier<TakeOnProgress?> {
     return null;
   }
 
-  /// Hands [file] over and checks it.
-  Future<void> bring(TakeOnFile file) => _whole((run) => run.bring(file));
-
-  /// Goes on with a file brought before.
+  /// Begins with [batch] and checks it to the end.
   Future<void> open(TakeOnBatch batch) => _whole((run) => run.open(batch));
 
-  /// Checks what is not checked yet.
+  /// Asks where the file stands and checks what is not checked yet.
   Future<void> check() => _whole((run) => run.check());
 
   /// Adds the accepted lines, once the person says so.
   Future<void> add() => _whole((run) => run.add());
 
-  /// Lets [step] come to its end also when the person leaves the page meanwhile, and shows the file in the list as it
-  /// stands then.
+  /// Lets [step] come to its end also when the person leaves the page meanwhile.
   Future<void> _whole(Future<TakeOnProgress> Function(TakeOnRun run) step) async {
     final link = ref.keepAlive();
     try {
       await step(_run);
     } finally {
       link.close();
-      if (ref.mounted) ref.invalidate(takeOnBatchesProvider(workspaceId));
     }
   }
 }

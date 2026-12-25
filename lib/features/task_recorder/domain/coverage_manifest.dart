@@ -220,6 +220,7 @@ const List<RouteCoverage> routeCoverage = [
   // #4442, #4485 -- Settings > Units of measure, and Master data.
   RouteCoverage('/settings/values', CoverageStatus.planned, owner: '#1884', title: 'settingsWorkspaceTitle'),
   RouteCoverage('/settings/master-data/files', CoverageStatus.planned, owner: '#1884', title: 'featureDataTakeOnTitle'),
+  RouteCoverage('/settings/master-data/files/:id', CoverageStatus.planned, owner: '#1884', title: 'featureDataTakeOnTitle'),
   RouteCoverage('/settings/units', CoverageStatus.planned, owner: '#1884', title: 'featureUnitsOfMeasureTitle'),
   RouteCoverage('/settings/devices', CoverageStatus.planned, owner: '#1884', title: 'devicePairingTitle'), RouteCoverage('/settings/customer-links', CoverageStatus.planned, owner: '#1884', title: 'businessLinksAskedTitle'),
   RouteCoverage('/money/bank-accounts', CoverageStatus.planned, owner: '#1884', title: 'bankAccountsTitle'),

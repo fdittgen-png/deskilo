@@ -63533,9 +63533,270 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tabPlan => 'Plan';
 
   @override
+  String takeOnAdd(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Kunden übernehmen',
+      one: '$shown Kunden übernehmen',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Lieferanten übernehmen',
+      one: '$shown Lieferanten übernehmen',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Artikel übernehmen',
+      one: '$shown Artikel übernehmen',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Artikel in den Bestand übernehmen',
+      one: '$shown Artikel in den Bestand übernehmen',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Zeilen übernehmen',
+      one: '$shown Zeile übernehmen',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return '$_temp5';
+  }
+
+  @override
+  String takeOnAdded(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Kunden wurden übernommen.',
+      one: '$shown Kunde wurde übernommen.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Lieferanten wurden übernommen.',
+      one: '$shown Lieferant wurde übernommen.',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Artikel wurden übernommen.',
+      one: '$shown Artikel wurde übernommen.',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Artikel sind jetzt im Bestand.',
+      one: '$shown Artikel ist jetzt im Bestand.',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Zeilen wurden übernommen.',
+      one: '$shown Zeile wurde übernommen.',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return '$_temp5';
+  }
+
+  @override
+  String takeOnAddingOf(String kind, int count, String done, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kunden',
+      one: 'Kunden',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Lieferanten',
+      one: 'Lieferanten',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Artikeln',
+      one: 'Artikel',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Artikeln',
+      one: 'Artikel',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Zeilen',
+      one: 'Zeile',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'Übernahme läuft: $done von $shown $_temp5';
+  }
+
+  @override
+  String takeOnAddingStopped(
+    String kind,
+    int count,
+    String done,
+    String shown,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kunden',
+      one: 'Kunden',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Lieferanten',
+      one: 'Lieferanten',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Artikeln',
+      one: 'Artikel',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Artikeln',
+      one: 'Artikel',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Zeilen',
+      one: 'Zeile',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'Übernahme angehalten bei $done von $shown $_temp5';
+  }
+
+  @override
+  String takeOnAlreadyThere(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Kunden sind schon da',
+      one: '$shown Kunde ist schon da',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Lieferanten sind schon da',
+      one: '$shown Lieferant ist schon da',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Artikel sind schon da',
+      one: '$shown Artikel ist schon da',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Artikel sind schon im Bestand',
+      one: '$shown Artikel ist schon im Bestand',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Zeilen sind schon da',
+      one: '$shown Zeile ist schon da',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return '$_temp5';
+  }
+
+  @override
   String takeOnAndMore(String shown) {
     return 'und $shown weitere';
   }
+
+  @override
+  String takeOnCanAdd(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Kunden können übernommen werden',
+      one: '$shown Kunde kann übernommen werden',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Lieferanten können übernommen werden',
+      one: '$shown Lieferant kann übernommen werden',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Artikel können übernommen werden',
+      one: '$shown Artikel kann übernommen werden',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Artikel können in den Bestand übernommen werden',
+      one: '$shown Artikel kann in den Bestand übernommen werden',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Zeilen können übernommen werden',
+      one: '$shown Zeile kann übernommen werden',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return '$_temp5';
+  }
+
+  @override
+  String get takeOnCanAddNone =>
+      'Aus dieser Datei kann nichts übernommen werden';
 
   @override
   String takeOnCellAt(String row, String title) {
@@ -63567,7 +63828,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String get takeOnCheckTitle => 'Diese Datei prüfen';
 
   @override
+  String takeOnCheckingLines(int count, String done, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Prüfung läuft: $done von $shown Zeilen',
+      one: 'Prüfung läuft: $done von $shown Zeile',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnCheckingStopped(int count, String done, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Prüfung angehalten bei $done von $shown Zeilen',
+      one: 'Prüfung angehalten bei $done von $shown Zeile',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get takeOnChoose => 'Datei wählen';
+
+  @override
+  String get takeOnChooseAgain => 'Datei noch einmal wählen';
 
   @override
   String get takeOnChooseOther => 'Andere Datei wählen';
@@ -63670,6 +63956,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get takeOnFilesTitle => 'Bisherige Dateien';
+
+  @override
+  String get takeOnGoOn => 'Fortfahren';
 
   @override
   String takeOnHeadings(String row) {
@@ -63783,6 +64072,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get takeOnNotReached =>
       'Die Verbindung ist abgebrochen. Versuchen Sie es noch einmal: Es geht dort weiter, wo es aufgehört hat, und nichts wird doppelt übernommen.';
+
+  @override
+  String get takeOnNotYet => 'Es ist noch nichts übernommen.';
+
+  @override
+  String takeOnNotYetAfter(String parts) {
+    return '$parts. Es ist noch nichts übernommen.';
+  }
+
+  @override
+  String get takeOnNothingLost =>
+      'Die Verbindung wurde unterbrochen, verloren ist nichts. Fahren Sie fort: Es geht dort weiter, wo es aufgehört hat, und nichts wird doppelt übernommen.';
 
   @override
   String get takeOnOldOrLocked =>
@@ -63920,6 +64221,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String takeOnRefusedLines(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Zeilen sind abgelehnt',
+      one: '$shown Zeile ist abgelehnt',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String takeOnResultAddable(int count, String shown) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -64002,6 +64314,21 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get takeOnRowNote =>
       'Daten aus einem anderen System. Jede Zeile wird zuerst geprüft.';
+
+  @override
+  String takeOnShow(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'customers': 'Kunden anzeigen',
+      'suppliers': 'Lieferanten anzeigen',
+      'items': 'Artikel anzeigen',
+      'other': 'Bestand anzeigen',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnTakingBackStopped =>
+      'Das Zurücknehmen dieser Datei wurde vor dem Ende angehalten. Einige ihrer Einträge können noch da sein.';
 
   @override
   String get takeOnTemplateFailed =>

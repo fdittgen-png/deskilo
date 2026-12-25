@@ -163,6 +163,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   },
   // whoever may make one record of a kind a file can bring (take_on_wiring.dart asks the functions as well)
   Routes.takeOn: {_P.manageBillingCustomers, _P.managePurchases, _P.manageStock},
+  '${Routes.takeOn}/:id': {_P.manageBillingCustomers, _P.managePurchases, _P.manageStock},
   '/settings/public-page': {_P.workspaceSettings},
   // #4655 — and the owner only: the route's bypass, as the server's column guard on workspaces asks.
   '/legal-identity': {_P.workspaceSettings},

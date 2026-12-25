@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // No word of the page is cut on a phone, in any language, measured in the app's own font and look.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -9,6 +10,7 @@ import 'package:deskilo/core/files/file_picker.dart';
 import 'package:deskilo/features/take_on/data/in_memory_take_on_repository.dart';
 import 'package:deskilo/features/take_on/domain/take_on_batch.dart';
 import 'package:deskilo/features/take_on/domain/take_on_kind.dart';
+import 'package:deskilo/features/take_on/presentation/take_on_file_screen.dart';
 import 'package:deskilo/features/take_on/presentation/take_on_screen.dart';
 import 'package:deskilo/features/take_on/providers/take_on_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -54,6 +56,10 @@ class _Files extends InMemoryTakeOnRepository {
 
   @override
   Future<List<TakeOnBatch>> batches(String workspaceId) async => files;
+
+  /// The first look at a file: the server has not answered yet.
+  @override
+  Future<TakeOnStanding> check(String workspaceId, String batchId) => Completer<TakeOnStanding>().future;
 }
 
 /// A workbook with customers, notes and other sheets, under the machine names of the columns.
@@ -84,11 +90,17 @@ List<String> _cut() => [
 
 /// The page of a business with [files] for whoever may bring every kind, in the app's own look. The picker hands over
 /// a workbook that is read, then a text with lost cells.
-Future<void> _pump(WidgetTester tester, Locale locale, Size size, List<TakeOnBatch> files) async {
+Future<void> _pump(
+  WidgetTester tester,
+  Locale locale,
+  Size size,
+  List<TakeOnBatch> files, {
+  Widget page = const TakeOnScreen(),
+}) async {
   final chosen = [('Kundenstamm Export 2026-12-18 (Kopie 2).xlsx', _read), ('kunden.csv', _lost)];
   await pumpApp(
     tester,
-    Theme(data: DeskiloTheme.light(), child: const TakeOnScreen()),
+    Theme(data: DeskiloTheme.light(), child: page),
     size: size,
     locale: locale,
     overrides: [
@@ -113,6 +125,20 @@ void main() {
       await _pump(tester, locale, const Size(390, 2400), _files());
       expect(_cut(), isEmpty);
       expect(find.textContaining('Kundenstamm'), findsOneWidget);
+    });
+
+    testWidgets('${locale.languageCode}: no word of the page of a file is cut at 390', (tester) async {
+      for (final file in _files()) {
+        await _pump(
+          tester,
+          locale,
+          const Size(390, 844),
+          _files(),
+          page: TakeOnFileScreen(key: ValueKey(file.id), fileId: file.id, missing: const SizedBox()),
+        );
+        expect(find.byKey(const ValueKey('take-on-standing')), findsOneWidget, reason: file.fileName);
+        expect(_cut(), isEmpty, reason: file.fileName);
+      }
     });
 
     testWidgets('${locale.languageCode}: no word of the task about a file is cut at 390', (tester) async {

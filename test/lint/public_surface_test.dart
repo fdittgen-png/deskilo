@@ -17,8 +17,6 @@ import '../../tool/dead_code/scan.dart';
 
 /// `path::name` → why it stays public, naming the issue that resolves it.
 const Map<String, String> _allowed = {
-  // What the page that brings a file from another system reads; it follows on this.
-  'lib/features/take_on/providers/take_on_providers.dart::TakeOnRunner': '#4492',
   // #5210 (held for the owner): the one condition an exact reference match
   // is, named so a later caller reads it here and never states a second one.
   'lib/features/money/domain/posting_rules_bank_entries.dart::BankEntryToPost':

@@ -212,6 +212,7 @@ abstract final class Routes {
   static const setup = '/setup';
   static const setupLaunch = '/setup/launch';
   static const setupLevels = '/setup/levels';
+  static const stock = '/stock';
   static const stockItems = '/stock/items';
   static const stockItemsAdd = '/stock/items?add=1';
   static const stockGroups = '/stock/groups';
@@ -318,6 +319,8 @@ abstract final class Routes {
   static String reservation(String id) => '/res/$id';
   static String setupStep(String id) => '/setup/step/$id';
   static String stockCycleCount(String taskId) => '/stock/cycle-counts/$taskId';
+  /// The page of the file [id] that was brought from another system.
+  static String takeOnFile(String id) => '$takeOn/${Uri.encodeComponent(id)}';
   static String stockMovement(String id) => '/stock/movements/$id';
   static String stockWhere(String itemId, {String? lotId}) =>
       '/stock/where/$itemId${lotId == null ? '' : '?lot=$lotId'}';
