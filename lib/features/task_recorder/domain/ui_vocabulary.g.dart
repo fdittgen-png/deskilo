@@ -14252,6 +14252,7 @@ const Set<String> uiLabelKeys = {
   'exportSheetNameCreditProducts',
   'exportSheetNameDecisions',
   'exportSheetNameDesks',
+  'exportSheetNameEinvoiceDeliveries',
   'exportSheetNameEinvoiceInbox',
   'exportSheetNameEvents',
   'exportSheetNameExpenseOccurrences',

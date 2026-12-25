@@ -10273,6 +10273,7 @@
   "exportSheetNameCreditProducts": "Kontingentarten",
   "exportSheetNameDecisions": "Entscheidungen",
   "exportSheetNameDesks": "Tische",
+  "exportSheetNameEinvoiceDeliveries": "Eingänge der Plattform",
   "exportSheetNameEinvoiceInbox": "Empfangene E-Rechnungen",
   "exportSheetNameEvents": "Anträge",
   "exportSheetNameExpenseOccurrences": "Ausgabentermine",

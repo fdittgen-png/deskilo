@@ -10273,6 +10273,7 @@
   "exportSheetNameCreditProducts": "Carnets proposés",
   "exportSheetNameDecisions": "Décisions",
   "exportSheetNameDesks": "Bureaux",
+  "exportSheetNameEinvoiceDeliveries": "Réceptions de la plateforme",
   "exportSheetNameEinvoiceInbox": "Factures électroniques reçues",
   "exportSheetNameEvents": "Demandes",
   "exportSheetNameExpenseOccurrences": "Échéances de dépenses",

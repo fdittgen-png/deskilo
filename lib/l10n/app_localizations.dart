@@ -28765,6 +28765,12 @@ abstract class AppLocalizations {
   /// **'Desks'**
   String get exportSheetNameDesks;
 
+  /// exportSheetName: the label for case 'einvoice_deliveries', the documents the e-invoicing platform handed over.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform deliveries'**
+  String get exportSheetNameEinvoiceDeliveries;
+
   /// #3485 exportSheetName: the label for case 'einvoice_inbox'.
   ///
   /// In en, this message translates to:

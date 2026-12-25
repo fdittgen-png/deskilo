@@ -6978,6 +6978,7 @@ Map<String, _Getter> _part11() => {
   'exportColumnNameBlockedTo': (l) => l.exportColumnNameBlockedTo,
   'exportColumnNameChair': (l) => l.exportColumnNameChair,
   'exportColumnNameRecordedAt': (l) => l.exportColumnNameRecordedAt,
+  'exportSheetNameEinvoiceDeliveries': (l) => l.exportSheetNameEinvoiceDeliveries,
   'exportSheetNameInvoiceLines': (l) => l.exportSheetNameInvoiceLines,
   'exportSheetNameMemberCredits': (l) => l.exportSheetNameMemberCredits,
   'exportValueNameReserved': (l) => l.exportValueNameReserved,

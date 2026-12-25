@@ -10273,6 +10273,7 @@
   "exportSheetNameCreditProducts": "Tipos de bono",
   "exportSheetNameDecisions": "Decisiones",
   "exportSheetNameDesks": "Mesas",
+  "exportSheetNameEinvoiceDeliveries": "Entregas de la plataforma",
   "exportSheetNameEinvoiceInbox": "E-facturas recibidas",
   "exportSheetNameEvents": "Solicitudes",
   "exportSheetNameExpenseOccurrences": "Vencimientos de gastos",

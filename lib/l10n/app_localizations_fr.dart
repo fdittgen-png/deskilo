@@ -18839,6 +18839,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportSheetNameDesks => 'Bureaux';
 
   @override
+  String get exportSheetNameEinvoiceDeliveries => 'Réceptions de la plateforme';
+
+  @override
   String get exportSheetNameEinvoiceInbox => 'Factures électroniques reçues';
 
   @override

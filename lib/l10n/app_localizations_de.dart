@@ -18822,6 +18822,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get exportSheetNameDesks => 'Tische';
 
   @override
+  String get exportSheetNameEinvoiceDeliveries => 'Eingänge der Plattform';
+
+  @override
   String get exportSheetNameEinvoiceInbox => 'Empfangene E-Rechnungen';
 
   @override

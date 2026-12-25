@@ -25086,6 +25086,10 @@
   "@exportSheetNameDesks": {
     "description": "#3485 exportSheetName: the label for case 'desks'."
   },
+  "exportSheetNameEinvoiceDeliveries": "Platform deliveries",
+  "@exportSheetNameEinvoiceDeliveries": {
+    "description": "exportSheetName: the label for case 'einvoice_deliveries', the documents the e-invoicing platform handed over."
+  },
   "exportSheetNameEinvoiceInbox": "Received e-invoices",
   "@exportSheetNameEinvoiceInbox": {
     "description": "#3485 exportSheetName: the label for case 'einvoice_inbox'."
