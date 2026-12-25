@@ -120,6 +120,7 @@ async function takePayments(owner, t) {
   });
   const sayWhyAside = async (app) => {
     await openMovement(app, UNKNOWN);
+    await app.tap(t('bankNotInvoice')); // where a movement ends without an invoice; to set it aside is one of the ways
     await app.tap(t('bankSetAsideAction'));
     await app.see(t('bankSetAsideTitle'));
     await app.choose(t('bankSetAsideKindLabel'), t('bankSetAsideKindOther'));
