@@ -43713,6 +43713,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get refusalEinvoiceAccountTaken =>
+      'Another business on this installation is already connected with this account. An account serves one business: disconnect it there first, or enter this business\'s own account.';
+
+  @override
   String get refusalExpenseCategory =>
       'This expense category cannot be used: pick one the business has on offer, or ask the owner to bring it back.';
 

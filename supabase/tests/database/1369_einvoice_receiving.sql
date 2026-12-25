@@ -3,7 +3,7 @@
 -- states that hold together, the lease that guards every write, how far an account is read, the switch and its refusals,
 -- the schedule's quiet cases, the export and the deletion of a business. Rolled back.
 begin;
-select plan(103);
+select plan(123);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select ('00000000-0000-4000-8000-0013690000' || lpad(n::text, 2, '0'))::uuid
@@ -235,6 +235,73 @@ select is(pg_temp.claim(), 'none', 'and it is not read any more');
 select pg_temp.switch_on(11);
 select public.clear_einvoice_credentials(pg_temp.u(11));
 select is((pg_temp.state()).receiving, false, 'clearing the connection turns receiving off');
+
+-- ── one account, one business ──
+-- Saves p_config for business 12, whose owner is signed in: 'saved', or the refusal's code, detail and words.
+create or replace function pg_temp.save(p_config jsonb, p_ws int default 12) returns text language plpgsql as $f$
+declare
+  v_detail text;
+begin
+  perform public.set_einvoice_credentials(pg_temp.u(p_ws), p_config);
+  return 'saved';
+exception when sqlstate 'DKI15' then
+  get stacked diagnostics v_detail = pg_exception_detail;
+  return sqlstate || '|' || v_detail || '|' || sqlerrm;
+end
+$f$;
+-- What business 12 has stored: its fields, and the names and values of its secrets.
+create or replace function pg_temp.kept(p_ws int default 12) returns jsonb language sql as $f$
+  select jsonb_build_array((select jsonb_build_array(c.provider, c.config) from public.einvoice_credentials c where c.workspace_id = pg_temp.u(p_ws)),
+    (select jsonb_object_agg(split_part(v.name, ':', 3), v.decrypted_secret) from vault.decrypted_secrets v
+      where v.name like 'einvoice:' || pg_temp.u(p_ws) || ':%'))
+$f$;
+create or replace function pg_temp.fields(p_more jsonb default '{}') returns jsonb language sql as $f$
+  select '{"provider": "fr_pa", "base_url": "https://platform.example.test/flow", "token_url": "https://platform.example.test/token",
+           "client_id": "account-one", "client_secret": "test-only"}'::jsonb || p_more
+$f$;
+select pg_temp.connect(11, 'account-one');
+select is(pg_temp.save(pg_temp.fields('{"client_id": "account-one"}'), 11), 'saved', 'the business saves its own account again');
+select pg_temp.as_user(3);
+select set_config('t.taken', 'DKI15|account_taken|this account already serves another business', true);
+select is(pg_temp.save(pg_temp.fields()), current_setting('t.taken'), 'another business with the same three keys is refused, and hears nothing of whose it is');
+select is(pg_temp.kept(), '[null, null]'::jsonb, 'neither a secret nor a row was written');
+select is(pg_temp.save(pg_temp.fields('{"base_url": " https://PLATFORM.example.test:443/flow// "}')), current_setting('t.taken'),
+  'the case of the host and a slash at the end do not matter');
+select is(pg_temp.save(pg_temp.fields('{"base_url": "https://platform.example.test/Flow"}')), 'saved', 'another path is another account');
+select is(pg_temp.save(pg_temp.fields('{"client_secret": "a guess"}')), 'saved', 'a client id alone never meets the refusal');
+select set_config('t.kept', pg_temp.kept()::text, true);
+select is(pg_temp.save('{"client_secret": "test-only"}'), current_setting('t.taken'), 'what counts is the connection as it would be after the save');
+select is(pg_temp.kept(), current_setting('t.kept')::jsonb, 'and what was stored stays as it was');
+select is(pg_temp.save(pg_temp.fields('{"provider": "peppol"}')), 'saved', 'another kind of platform is not compared');
+select is(pg_temp.save('{"provider": "fr_pa"}'), current_setting('t.taken'), 'until it becomes this one');
+select is(pg_temp.save('{"provider": "fr_pa", "base_url": "https://other.example.test"}'), 'saved', 'at another address');
+select is(pg_temp.save('{"base_url": "https://platform.example.test/flow"}'), 'saved', 'a move without the secret keeps none, so it names no account');
+select is(pg_temp.kept() -> 1, 'null'::jsonb, 'and the secret is gone');
+select ok((select position('pg_advisory_xact_lock' in prosrc) between 1 and position('einvoice_same_account' in prosrc) from pg_proc
+            where oid = 'public.einvoice_require_own_account(uuid, text, jsonb)'::regprocedure),
+  'a save holds the account before it looks who has it: of two at the same moment one waits for the other');
+
+-- two businesses connected to one account before that was refused
+update public.einvoice_credentials set config = config || jsonb_build_object('client_secret',
+  public.einvoice_store_secret(workspace_id, 'client_secret', 'test-only')) where workspace_id = pg_temp.u(12);
+select throws_ok($$select public.set_einvoice_receiving_v1(pg_temp.u(12), true)$$, 'DKI15', 'this account already serves another business',
+  'receiving does not turn on for the second one');
+select is(public.einvoice_receiving_v1(pg_temp.u(12)) ->> 'receiving', 'false', 'and stays off');
+insert into public.einvoice_receive_states (workspace_id, receiving, receiving_since) values (pg_temp.u(12), true, now());
+update public.einvoice_receive_states set receiving = true, receiving_since = now() - interval '1 day', last_attempt_at = now(),
+  next_attempt_at = null where workspace_id = pg_temp.u(11);
+select set_config('t.run', gen_random_uuid()::text, true);
+select is(pg_temp.claim(current_setting('t.run')::uuid), '11', 'both have it on: the one that had it first is read');
+select is(pg_temp.claim(current_setting('t.run')::uuid), 'none', 'and the other is passed over');
+update public.einvoice_receive_states set receiving = false, lease_token = null, lease_until = null where workspace_id = pg_temp.u(11);
+select is(pg_temp.claim(), '12', 'once the first has it off, the other is read');
+select public.clear_einvoice_credentials(pg_temp.u(12));
+select pg_temp.as_user(1);
+select public.clear_einvoice_credentials(pg_temp.u(11));
+select pg_temp.as_user(3);
+select is(pg_temp.save(pg_temp.fields()), 'saved', 'an account nobody holds any more is free');
+select public.clear_einvoice_credentials(pg_temp.u(12));
+select pg_temp.as_user(1);
 
 -- ── who reads the documents ──
 create or replace function pg_temp.file_of(p_flow text) returns jsonb language sql as $f$

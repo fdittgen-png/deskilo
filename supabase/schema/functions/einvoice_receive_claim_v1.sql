@@ -24,6 +24,7 @@ begin
      and (s.next_attempt_at is null or s.next_attempt_at <= now() or c.updated_at > s.last_attempt_at)
      and s.last_run is distinct from p_run
      and public.einvoice_receive_obstacle(s.workspace_id) is null
+     and not public.einvoice_read_by_another(s.workspace_id)
    order by s.last_attempt_at nulls first, s.workspace_id
    limit 1
    for update of s skip locked;

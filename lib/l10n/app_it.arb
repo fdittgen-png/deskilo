@@ -23427,6 +23427,10 @@
   },
   "refusalDecideOwn": "Deve farlo un'altra persona: il documento o il rimborso è Suo, oppure lo ha approvato Lei.",
   "refusalDecideOwnWho": "Deve farlo un'altra persona: il documento o il rimborso è Suo, oppure lo ha approvato Lei. Chi può: {who}.",
+  "refusalEinvoiceAccountTaken": "Un'altra azienda di questa installazione è già collegata a questo account. Un account serve una sola azienda: lo scolleghi prima lì, oppure inserisca l'account di questa azienda.",
+  "@refusalEinvoiceAccountTaken": {
+    "description": "Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one"
+  },
   "refusalExpenseCategory": "Questa categoria di spesa non può essere usata: scegliere una che l’attività offre, oppure chiedere al titolare di ripristinarla.",
   "@refusalExpenseCategory": {
     "description": "#4512 expense categories: refusalExpenseCategory"

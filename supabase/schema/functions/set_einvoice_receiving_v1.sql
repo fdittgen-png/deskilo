@@ -17,9 +17,11 @@ begin
     if v_obstacle is not null then
       raise exception 'suppliers'' invoices cannot be received yet' using errcode = 'DKI14', detail = v_obstacle;
     end if;
+    -- two businesses can have been connected to one account before that was refused
+    perform public.einvoice_require_own_account(p_workspace_id, null, '{}'::jsonb);
     -- turned on again: the next round comes now, not after the wait of an old failure
-    insert into public.einvoice_receive_states as s (workspace_id, receiving) values (p_workspace_id, true)
-    on conflict (workspace_id) do update set receiving = true, failures = 0, next_attempt_at = null, last_error = null
+    insert into public.einvoice_receive_states as s (workspace_id, receiving, receiving_since) values (p_workspace_id, true, now())
+    on conflict (workspace_id) do update set receiving = true, receiving_since = now(), failures = 0, next_attempt_at = null, last_error = null
       where not s.receiving;
   else
     update public.einvoice_receive_states set receiving = false, lease_token = null, lease_until = null

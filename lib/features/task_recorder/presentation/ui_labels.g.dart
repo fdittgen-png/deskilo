@@ -12108,6 +12108,7 @@ Map<String, _Getter> _part19() => {
   'recordedPaymentsOff': (l) => l.recordedPaymentsOff,
   'recordsSelectRow': (l) => l.recordsSelectRow,
   'refusalBankMatchClosedPeriod': (l) => l.refusalBankMatchClosedPeriod,
+  'refusalEinvoiceAccountTaken': (l) => l.refusalEinvoiceAccountTaken,
   'refusalSessionLeaderNotActive': (l) => l.refusalSessionLeaderNotActive,
   'refusalSessionRoomTooSmall': (l) => l.refusalSessionRoomTooSmall,
   'refusalSessionRosterTooEarly': (l) => l.refusalSessionRosterTooEarly,

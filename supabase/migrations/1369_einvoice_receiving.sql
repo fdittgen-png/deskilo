@@ -12,8 +12,10 @@
 --   * einvoice_receive_states: the job's state per business: the switch, the account it read, how far it has read, the
 --     search it has not finished, its lease, failures and next attempt. No client reads or writes it.
 --   * set_einvoice_receiving_v1 turns receiving on or off, einvoice_receiving_v1 says how it stands.
---   * einvoice_receive_claim_v1, _known_v1, _opening_v1, _store_v1, _page_v1 and _finish_v1 serve the function receive-e-invoice (the
---     service role only). Whatever is written needs the live lease.
+--   * An account serves one business: set_einvoice_credentials and set_einvoice_receiving_v1 refuse (DKI15) an account whose
+--     address, client id and client secret another business of this installation is connected with.
+--   * einvoice_receive_claim_v1, _known_v1, _opening_v1, _store_v1, _page_v1 and _finish_v1 serve the function
+--     receive-e-invoice (the service role only). Whatever is written needs the live lease.
 --   * einvoice_receive_tick is what the schedule runs, hourly at :13. While no business has receiving on it does nothing
 --     at all; without the functions URL or the shared secret it does nothing and says so.
 --
@@ -76,6 +78,7 @@ comment on column public.einvoice_deliveries.reason is 'Why the document is set 
 create table public.einvoice_receive_states (
   workspace_id uuid primary key references public.workspaces(id) on delete cascade,
   receiving boolean not null default false,
+  receiving_since timestamptz,
   account_hash text check (account_hash ~ '^[0-9a-f]{64}$'),
   read_position timestamptz,
   search_cursor text check (char_length(search_cursor) between 1 and 2000),
@@ -98,6 +101,8 @@ revoke all on public.einvoice_receive_states from public, anon, authenticated;
 
 comment on table public.einvoice_receive_states is
   'How receiving suppliers'' invoices stands per business: the switch, how far the account was read, the lease, failures and next attempt. Read through einvoice_receiving_v1.';
+comment on column public.einvoice_receive_states.receiving_since is
+  'When receiving was turned on last: of two businesses on one account, the one that had it first is read.';
 comment on column public.einvoice_receive_states.account_hash is
   'SHA-256 of the base URL and the client id the position belongs to; another account starts from the beginning.';
 comment on column public.einvoice_receive_states.undelivered is
@@ -126,6 +131,81 @@ end;
 $fn$;
 revoke execute on function public.einvoice_receive_obstacle(uuid) from public, anon, authenticated;
 
+-- ── one account, one business ───────────────────────────────────────────────────────────────────────────
+
+-- The address of an account in one spelling: the host in small letters, without the port that https has anyway, without a
+-- slash at the end. The path keeps its letters.
+create or replace function public.einvoice_account_address(p_base_url text)
+returns text language sql immutable set search_path = '' as $fn$
+  select regexp_replace(lower(coalesce(substring(u from '^[^/]*//[^/]*'), '')), '^(https://.*):443$', '\1')
+         || rtrim(coalesce(substring(u from '^[^/]*//[^/]*(/.*)$'), ''), '/')
+    from btrim(p_base_url) u;
+$fn$;
+revoke execute on function public.einvoice_account_address(text) from public, anon, authenticated;
+
+-- The other businesses connected to this account of the standard interface: the same address, client id and client secret,
+-- all three. Their stored keys are resolved to compare them; nothing of a secret is kept.
+create or replace function public.einvoice_same_account(p_workspace_id uuid, p_base_url text, p_client_id text, p_client_secret text)
+returns setof uuid language sql stable security definer set search_path = '' as $fn$
+  with near as materialized (
+    select c.workspace_id from public.einvoice_credentials c
+     where c.provider = 'fr_pa' and c.workspace_id <> p_workspace_id
+       and btrim(c.config ->> 'client_id') = btrim(p_client_id)
+       and public.einvoice_account_address(c.config ->> 'base_url') = public.einvoice_account_address(p_base_url))
+  select n.workspace_id from near n
+   where btrim(public.einvoice_credentials_resolved(n.workspace_id) -> 'config' ->> 'client_secret') = nullif(btrim(p_client_secret), '');
+$fn$;
+revoke execute on function public.einvoice_same_account(uuid, text, text, text) from public, anon, authenticated;
+
+-- Refuses (DKI15) when, with p_config and p_provider saved over what is stored, the business would be connected to an
+-- account another one is connected to. All three keys must be the same, so only somebody who holds them meets the
+-- refusal, and it does not say which business it is. Writes nothing; two saves of one account wait for each other.
+create or replace function public.einvoice_require_own_account(p_workspace_id uuid, p_provider text, p_config jsonb)
+returns void language plpgsql volatile security definer set search_path = '' as $fn$
+declare
+  v_old jsonb;
+  v_provider text;
+  v_after jsonb;
+begin
+  select c.config, c.provider into v_old, v_provider from public.einvoice_credentials c
+   where c.workspace_id = p_workspace_id for update;
+  if coalesce(p_provider, v_provider) is distinct from 'fr_pa' then return; end if;
+  v_after := coalesce(v_old, '{}'::jsonb) || p_config;
+  -- a stored secret stays only while the connection stays at its addresses, as set_einvoice_credentials keeps it
+  if not p_config ? 'client_secret' and v_after ? 'client_secret' and not exists (
+       select 1 from jsonb_each(p_config) n
+        where n.key ~ '^(customer_)?(endpoint|base_url|token_url|login_url)(_uat|_dev)?$' and n.value is distinct from v_old -> n.key) then
+    v_after := v_after || jsonb_build_object('client_secret',
+      public.einvoice_credentials_resolved(p_workspace_id) -> 'config' ->> 'client_secret');
+  elsif not p_config ? 'client_secret' then
+    return;
+  end if;
+  -- before the look: whoever saves the same account at this moment is seen, or waits until this save stands
+  perform pg_advisory_xact_lock(hashtextextended('einvoice-account:' || coalesce(
+    public.einvoice_account_address(v_after ->> 'base_url') || E'\n' || btrim(v_after ->> 'client_id'), ''), 0));
+  if exists (select 1 from public.einvoice_same_account(
+               p_workspace_id, v_after ->> 'base_url', v_after ->> 'client_id', v_after ->> 'client_secret')) then
+    raise exception 'this account already serves another business' using errcode = 'DKI15', detail = 'account_taken';
+  end if;
+end;
+$fn$;
+revoke execute on function public.einvoice_require_own_account(uuid, text, jsonb) from public, anon, authenticated;
+
+-- Whether another business that receives has the account of this one, and had receiving on before it.
+create or replace function public.einvoice_read_by_another(p_workspace_id uuid)
+returns boolean language sql stable security definer set search_path = '' cost 1000 as $fn$
+  select exists (
+    select 1
+      from (select public.einvoice_credentials_resolved(p_workspace_id) -> 'config' as config) mine
+     cross join lateral public.einvoice_same_account(
+             p_workspace_id, mine.config ->> 'base_url', mine.config ->> 'client_id', mine.config ->> 'client_secret') o(id)
+      join public.einvoice_receive_states other on other.workspace_id = o.id and other.receiving
+      join public.einvoice_receive_states own on own.workspace_id = p_workspace_id
+     where (other.receiving_since, other.workspace_id) < (own.receiving_since, own.workspace_id)
+       and public.einvoice_receive_obstacle(o.id) is null);
+$fn$;
+revoke execute on function public.einvoice_read_by_another(uuid) from public, anon, authenticated;
+
 -- Turns receiving on or off, for whoever manages the integrations. Off keeps how far the account was read and ends a
 -- round under way: its lease is gone, so it writes nothing more.
 create or replace function public.set_einvoice_receiving_v1(p_workspace_id uuid, p_on boolean)
@@ -141,9 +221,11 @@ begin
     if v_obstacle is not null then
       raise exception 'suppliers'' invoices cannot be received yet' using errcode = 'DKI14', detail = v_obstacle;
     end if;
+    -- two businesses can have been connected to one account before that was refused
+    perform public.einvoice_require_own_account(p_workspace_id, null, '{}'::jsonb);
     -- turned on again: the next round comes now, not after the wait of an old failure
-    insert into public.einvoice_receive_states as s (workspace_id, receiving) values (p_workspace_id, true)
-    on conflict (workspace_id) do update set receiving = true, failures = 0, next_attempt_at = null, last_error = null
+    insert into public.einvoice_receive_states as s (workspace_id, receiving, receiving_since) values (p_workspace_id, true, now())
+    on conflict (workspace_id) do update set receiving = true, receiving_since = now(), failures = 0, next_attempt_at = null, last_error = null
       where not s.receiving;
   else
     update public.einvoice_receive_states set receiving = false, lease_token = null, lease_until = null
@@ -218,6 +300,7 @@ begin
      and (s.next_attempt_at is null or s.next_attempt_at <= now() or c.updated_at > s.last_attempt_at)
      and s.last_run is distinct from p_run
      and public.einvoice_receive_obstacle(s.workspace_id) is null
+     and not public.einvoice_read_by_another(s.workspace_id)
    order by s.last_attempt_at nulls first, s.workspace_id
    limit 1
    for update of s skip locked;
@@ -458,6 +541,16 @@ begin
   if v_def is null then raise exception 'clear_einvoice_credentials: the delete is not where it was' using errcode = 'DKG07'; end if;
   execute v_def;
 
+  -- A save is refused before it writes a secret or a row when another business is connected to the account.
+  -- restates 0796
+  v_def := pg_temp.anchor_replace(
+    pg_get_functiondef('public.set_einvoice_credentials(uuid, jsonb)'::regprocedure),
+    $o$  for v_entry in select key, value from jsonb_each(v_clean) loop$o$,
+    $n$  perform public.einvoice_require_own_account(p_workspace_id, v_provider, v_clean);
+  for v_entry in select key, value from jsonb_each(v_clean) loop$n$);
+  if v_def is null then raise exception 'set_einvoice_credentials: the loop over the fields is not where it was' using errcode = 'DKG07'; end if;
+  execute v_def;
+
   -- The workbook leaves the original bytes out, as it leaves out source_xml: a file is not one cell of a sheet.
   -- restates 1048
   v_def := pg_temp.anchor_replace(
@@ -469,6 +562,7 @@ begin
 end;
 $migration$;
 revoke execute on function public.clear_einvoice_credentials(uuid) from public, anon;
+revoke execute on function public.set_einvoice_credentials(uuid, jsonb) from public, anon;
 revoke execute on function public.export_workspace_records(uuid) from public, anon;
 
 -- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)

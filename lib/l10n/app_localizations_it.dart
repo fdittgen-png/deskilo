@@ -44091,6 +44091,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get refusalEinvoiceAccountTaken =>
+      'Un\'altra azienda di questa installazione è già collegata a questo account. Un account serve una sola azienda: lo scolleghi prima lì, oppure inserisca l\'account di questa azienda.';
+
+  @override
   String get refusalExpenseCategory =>
       'Questa categoria di spesa non può essere usata: scegliere una che l’attività offre, oppure chiedere al titolare di ripristinarla.';
 

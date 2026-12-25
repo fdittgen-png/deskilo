@@ -44158,6 +44158,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get refusalEinvoiceAccountTaken =>
+      'Ein anderes Unternehmen auf dieser Installation ist bereits mit diesem Konto verbunden. Ein Konto gehört zu einem Unternehmen: Trennen Sie es zuerst dort, oder geben Sie das eigene Konto dieses Unternehmens ein.';
+
+  @override
   String get refusalExpenseCategory =>
       'Diese Ausgabenkategorie kann nicht verwendet werden: Wählen Sie eine, die das Unternehmen anbietet, oder bitten Sie den Inhaber, sie wieder zu aktivieren.';
 
