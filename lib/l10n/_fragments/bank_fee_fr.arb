@@ -1,0 +1,10 @@
+{
+  "@@locale": "fr",
+  "bankFeeKept": "La banque a retenu des frais de {amount}",
+  "bankFeePay": "{count, plural, one{Régler {count} facture · comptabiliser {fee} en {what}} other{Régler {count} factures · comptabiliser {fee} en {what}}}",
+  "bankFeeBookedNotPaid": "Les frais sont comptabilisés. Les factures ne sont pas encore réglées. {why}",
+  "bankFeeSecondPerson": "Des frais de ce montant doivent être approuvés par une deuxième personne. Rien n’a été comptabilisé ni réglé. Sans les frais, les factures peuvent être réglées en partie.",
+  "bankFeeLineChanged": "Le mouvement a changé entre-temps. Vérifiez-le à nouveau tel qu’il est maintenant.",
+  "bankFeeTakeBack": "Annuler les frais",
+  "bankFeeNotPaidReason": "Les factures n’ont pas été réglées"
+}

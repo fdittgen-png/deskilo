@@ -3811,6 +3811,41 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankEntryIncome => 'Interessi o altro ricavo';
 
   @override
+  String bankFeeBookedNotPaid(String why) {
+    return 'La commissione è registrata. Le fatture non sono ancora pagate. $why';
+  }
+
+  @override
+  String bankFeeKept(String amount) {
+    return 'La banca ha trattenuto una commissione di $amount';
+  }
+
+  @override
+  String get bankFeeLineChanged =>
+      'Il movimento è cambiato nel frattempo. Lo controlli di nuovo così com’è ora.';
+
+  @override
+  String get bankFeeNotPaidReason => 'Le fatture non sono state pagate';
+
+  @override
+  String bankFeePay(int count, String fee, String what) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pagare $count fatture · registrare $fee come $what',
+      one: 'Pagare $count fattura · registrare $fee come $what',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankFeeSecondPerson =>
+      'Una commissione di questo importo deve essere approvata da una seconda persona. Nulla è stato registrato né pagato. Senza la commissione le fatture possono essere pagate in parte.';
+
+  @override
+  String get bankFeeTakeBack => 'Annullare la commissione';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file: $message';
   }

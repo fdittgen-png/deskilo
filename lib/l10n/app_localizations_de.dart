@@ -3820,6 +3820,41 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankEntryIncome => 'Zinsen oder anderer Ertrag';
 
   @override
+  String bankFeeBookedNotPaid(String why) {
+    return 'Die Gebühr ist gebucht. Die Rechnungen sind noch nicht bezahlt. $why';
+  }
+
+  @override
+  String bankFeeKept(String amount) {
+    return 'Die Bank hat eine Gebühr von $amount einbehalten';
+  }
+
+  @override
+  String get bankFeeLineChanged =>
+      'Die Buchung hat sich inzwischen geändert. Prüfen Sie sie noch einmal, wie sie jetzt ist.';
+
+  @override
+  String get bankFeeNotPaidReason => 'Die Rechnungen wurden nicht bezahlt';
+
+  @override
+  String bankFeePay(int count, String fee, String what) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Rechnungen bezahlen · $fee buchen als $what',
+      one: '$count Rechnung bezahlen · $fee buchen als $what',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankFeeSecondPerson =>
+      'Eine Gebühr in dieser Höhe muss eine zweite Person genehmigen. Es wurde nichts gebucht und nichts bezahlt. Ohne die Gebühr können die Rechnungen teilweise bezahlt werden.';
+
+  @override
+  String get bankFeeTakeBack => 'Gebühr zurücknehmen';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file: $message';
   }

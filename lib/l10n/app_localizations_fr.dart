@@ -3822,6 +3822,41 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankEntryIncome => 'Intérêts ou autre produit';
 
   @override
+  String bankFeeBookedNotPaid(String why) {
+    return 'Les frais sont comptabilisés. Les factures ne sont pas encore réglées. $why';
+  }
+
+  @override
+  String bankFeeKept(String amount) {
+    return 'La banque a retenu des frais de $amount';
+  }
+
+  @override
+  String get bankFeeLineChanged =>
+      'Le mouvement a changé entre-temps. Vérifiez-le à nouveau tel qu’il est maintenant.';
+
+  @override
+  String get bankFeeNotPaidReason => 'Les factures n’ont pas été réglées';
+
+  @override
+  String bankFeePay(int count, String fee, String what) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Régler $count factures · comptabiliser $fee en $what',
+      one: 'Régler $count facture · comptabiliser $fee en $what',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankFeeSecondPerson =>
+      'Des frais de ce montant doivent être approuvés par une deuxième personne. Rien n’a été comptabilisé ni réglé. Sans les frais, les factures peuvent être réglées en partie.';
+
+  @override
+  String get bankFeeTakeBack => 'Annuler les frais';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file : $message';
   }

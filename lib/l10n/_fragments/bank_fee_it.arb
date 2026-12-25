@@ -1,0 +1,10 @@
+{
+  "@@locale": "it",
+  "bankFeeKept": "La banca ha trattenuto una commissione di {amount}",
+  "bankFeePay": "{count, plural, one{Pagare {count} fattura · registrare {fee} come {what}} other{Pagare {count} fatture · registrare {fee} come {what}}}",
+  "bankFeeBookedNotPaid": "La commissione è registrata. Le fatture non sono ancora pagate. {why}",
+  "bankFeeSecondPerson": "Una commissione di questo importo deve essere approvata da una seconda persona. Nulla è stato registrato né pagato. Senza la commissione le fatture possono essere pagate in parte.",
+  "bankFeeLineChanged": "Il movimento è cambiato nel frattempo. Lo controlli di nuovo così com’è ora.",
+  "bankFeeTakeBack": "Annullare la commissione",
+  "bankFeeNotPaidReason": "Le fatture non sono state pagate"
+}

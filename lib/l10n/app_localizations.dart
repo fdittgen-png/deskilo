@@ -5652,6 +5652,48 @@ abstract class AppLocalizations {
   /// **'Interest or other income'**
   String get bankEntryIncome;
 
+  /// Only the first of two steps went through; why says what went wrong with the second.
+  ///
+  /// In en, this message translates to:
+  /// **'The fee is booked. The invoices are not paid yet. {why}'**
+  String bankFeeBookedNotPaid(String why);
+
+  /// Tick in the review of a card payout: the difference between the invoices and the money that arrived is the fee of the bank.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank kept a fee of {amount}'**
+  String bankFeeKept(String amount);
+
+  /// Somebody changed the bank movement after the person opened its review.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement has changed meanwhile. Review it again as it is now.'**
+  String get bankFeeLineChanged;
+
+  /// Reason kept on record when the fee is taken back in the review.
+  ///
+  /// In en, this message translates to:
+  /// **'The invoices were not paid'**
+  String get bankFeeNotPaidReason;
+
+  /// Button of the review with the fee ticked: pays the invoices and books the fee under its category.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Pay {count} invoice · book {fee} as {what}} other{Pay {count} invoices · book {fee} as {what}}}'**
+  String bankFeePay(int count, String fee, String what);
+
+  /// The fee is above what one person may approve alone.
+  ///
+  /// In en, this message translates to:
+  /// **'A second person must approve a fee of this amount. Nothing was booked or paid. Without the fee the invoices can be paid in part.'**
+  String get bankFeeSecondPerson;
+
+  /// Button: undoes the booked fee while no invoice needs it.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the fee back'**
+  String get bankFeeTakeBack;
+
   /// #5136 A result of a bank file import, said with the name of the file it is about. The placeholder message is a whole sentence with its full stop.
   ///
   /// In en, this message translates to:
