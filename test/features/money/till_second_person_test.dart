@@ -11,12 +11,12 @@ import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
 import 'package:deskilo/features/money/domain/audit_trail.dart';
 import 'package:deskilo/features/money/domain/counter_book.dart';
 import 'package:deskilo/features/money/domain/till_day.dart';
-import 'package:deskilo/features/money/domain/till_discount_approval.dart';
 import 'package:deskilo/features/money/domain/till_drawer.dart';
 import 'package:deskilo/features/money/domain/till_invoice_payment.dart';
 import 'package:deskilo/features/money/domain/till_second_person.dart';
 import 'package:deskilo/features/money/presentation/counter_receipts_screen.dart';
 import 'package:deskilo/features/money/presentation/till_drawer/till_drawer_screen.dart';
+import 'package:deskilo/features/money/presentation/till_pin_dialog.dart';
 import 'package:deskilo/features/money/providers/counter_book_providers.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/till_invoice_payment_providers.dart';
@@ -255,6 +255,42 @@ void main() {
     await _receipts(tester, _Second(nobody: true));
     await _refund(tester, '25');
     expect(find.text(_en.tillSecondPersonNobody), findsOneWidget);
+  });
+
+  testWidgets('the shared dialog names what it is told and answers with the approval alone', (tester) async {
+    final typed = <String>[];
+    await pumpApp(
+      tester,
+      Scaffold(
+        body: Builder(
+          builder: (context) => TextButton(
+            onPressed: () => showTillPinDialog(
+              context,
+              TillPinAsk(
+                name: 'till-second-person',
+                title: 'What is approved',
+                who: 'Who',
+                nobody: 'Nobody',
+                approvers: () async => const [TillApprover(memberId: 'm-sam', name: 'Sam')],
+                approve: (who, pin) async {
+                  typed.add('${who.memberId} $pin');
+                  return null;
+                },
+              ),
+            ),
+            child: const Text('Ask'),
+          ),
+        ),
+      ),
+      overrides: standardTestOverrides(),
+    );
+    await tester.tap(find.text('Ask'));
+    await _settle(tester);
+    expect(find.text('What is approved'), findsOneWidget);
+    expect(_key('till-second-person-why'), findsNothing);
+    await _approve(tester, '1234');
+    expect(typed, ['m-sam 1234']);
+    expect(_key('till-second-person-approval'), findsNothing);
   });
 
   testWidgets('a till without the port keeps the refund and names the refusal', (tester) async {

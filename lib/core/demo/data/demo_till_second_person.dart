@@ -21,7 +21,12 @@ Future<void> seedDemoApprovedRefund(DemoTill till, String workspaceId, {required
   final amount = correction.totalMinor;
   const request = 'demo-second-person-refund';
   await till.drawer?.second.seedApproved(
-    TillSecondPersonAsk(requestId: request, action: TillSecondPersonAction.refund, subjectId: correction.id, amountMinor: amount),
+    TillSecondPersonAsk(
+      requestId: request,
+      action: TillSecondPersonAction.refund,
+      subjectId: correction.id,
+      amountMinor: amount,
+    ),
     approvedBy,
     (approvalId) => till.refund(
       workspaceId,

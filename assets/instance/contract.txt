@@ -5278,7 +5278,7 @@ routine public.counter_refunds_frozen() -> trigger | function | invoker | volati
 routine public.counter_require_operation(p_workspace_id uuid, p_operation text) -> counter_country_operations | function | definer | stable | exec:service_role | body:71731448ad41
 routine public.counter_sale_given_back(p_correction counter_receipts) -> bigint | function | definer | stable | exec:service_role | body:41d493db5362
 routine public.counter_second_person(p_workspace_id uuid, p_member_id uuid, p_action text, p_subject_id uuid, p_request_id uuid, p_amount_minor bigint, p_measured_minor bigint, p_approval_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:26f65ecf131e
-routine public.counter_second_person_approve_v1(p_workspace_id uuid, p_request_id uuid, p_action text, p_subject_id uuid, p_amount_minor bigint, p_approver_member_id uuid, p_pin text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bae47f25a151
+routine public.counter_second_person_approve_v1(p_workspace_id uuid, p_request_id uuid, p_action text, p_subject_id uuid, p_amount_minor bigint, p_approver_member_id uuid, p_pin text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2b103b3c95bd
 routine public.counter_second_person_approvers_v1(p_workspace_id uuid, p_action text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:42202bdd7a25
 routine public.counter_second_person_right(p_action text) -> text | function | invoker | immutable | exec:service_role | body:79b0a30dbc41
 routine public.counter_second_person_told(p_second jsonb) -> jsonb | function | definer | stable | exec:service_role | body:8fe14d54269b

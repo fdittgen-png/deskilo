@@ -85740,7 +85740,7 @@
   },
   "tillSecondPersonDifferenceWhy": "The counted cash of {amount} differs from the expected cash. This business asks for a second person.",
   "@tillSecondPersonDifferenceWhy": {
-    "description": "a second person approves a refund or a cash difference at the till",
+    "description": "a second person approves a refund or a cash difference at the till; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -85761,7 +85761,7 @@
   },
   "tillSecondPersonRefundTitle": "A second person approves the refund of {amount}",
   "@tillSecondPersonRefundTitle": {
-    "description": "a second person approves a refund or a cash difference at the till",
+    "description": "a second person approves a refund or a cash difference at the till; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"

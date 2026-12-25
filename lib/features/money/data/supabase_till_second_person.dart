@@ -4,6 +4,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
+import '../../../core/data/server_names.dart';
 import '../domain/till_discount_approval.dart';
 import '../domain/till_second_person.dart';
 
@@ -21,9 +22,9 @@ class SupabaseTillSecondPerson implements TillSecondPersonPort {
   @override
   Future<List<TillDecidedAlone>> decidedAlone(String workspaceId, {required DateTime from, required DateTime until}) async {
     final rows = await fetchAllPages(
-      table: 'events',
+      table: ServerTable.events,
       build: () => _client
-          .from('events')
+          .from(ServerTable.events)
           .select('id, payload, decided_at, actor_member_id')
           .eq('workspace_id', workspaceId)
           .eq('type', 'sole_decision')
@@ -36,7 +37,7 @@ class SupabaseTillSecondPerson implements TillSecondPersonPort {
       for (final row in rows)
         ?TillDecidedAlone.of(
           row['payload'],
-          at: DateTime.parse(row['decided_at'] as String).toLocal(),
+          at: DateTime.parse(row['decided_at'] as String),
           memberId: row['actor_member_id'] as String? ?? '',
         ),
     ];

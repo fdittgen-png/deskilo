@@ -153,7 +153,13 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
   @override
   Future<void> refund(String workspaceId, {required String requestId, required String correctionId,
       required List<CounterRefundPart> parts, String? approvalId}) =>
-      _correction.refund(workspaceId, requestId: requestId, correctionId: correctionId, parts: parts, approvalId: approvalId);
+      _correction.refund(
+        workspaceId,
+        requestId: requestId,
+        correctionId: correctionId,
+        parts: parts,
+        approvalId: approvalId,
+      );
 
   @override
   Future<void> returnGoods(String workspaceId, {required String requestId, required String correctionId,

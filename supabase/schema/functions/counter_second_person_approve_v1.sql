@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.counter_second_person_approve_v1(p_workspace_i
  SET search_path TO 'public'
 AS $function$
 declare
-  v_right text := public.counter_second_person_right(p_action);
+  v_right text;
   v_me uuid;
   v_receipt public.counter_receipts;
   v_session public.counter_till_sessions;
@@ -23,6 +23,8 @@ begin
   else
     v_me := public.counter_till_or_finance_actor(p_workspace_id);
   end if;
+  -- only now: whoever may not ask learns nothing about which actions there are
+  v_right := public.counter_second_person_right(p_action);
   if p_request_id is null or p_subject_id is null or p_approver_member_id is null or p_amount_minor is null
      or p_amount_minor < 0 or (p_action = 'refund' and p_amount_minor = 0) then
     perform public.refuse('DKL02', '{"reason": "second_person_shape"}'::jsonb, 'an approval names its request, what it is for, the amount and the second person');

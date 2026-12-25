@@ -10,7 +10,6 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../l10n/app_localizations.dart';
-import '../domain/till_discount_approval.dart';
 import '../domain/till_second_person.dart';
 import 'till_pin_dialog.dart';
 import 'till_text.dart';
@@ -84,10 +83,10 @@ Future<T> sendWithSecondPerson<T>(
   while (true) {
     try {
       return await send(approval);
-    } on Object catch (e) {
+    } on Object catch (e, st) {
       if (port == null || knownRefusalOf(e) != KnownRefusal.counterSecondPerson || !context.mounted) rethrow;
       approval = await _askSecondPerson(context, port, workspaceId, ask, currency);
-      if (approval == null) rethrow;
+      if (approval == null) Error.throwWithStackTrace(e, st);
     }
   }
 }

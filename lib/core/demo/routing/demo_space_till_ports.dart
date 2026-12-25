@@ -31,7 +31,7 @@ const _fiscalObligationKey = 'counter.fiscal_obligation';
 /// #5230 -- each Demo business declares the case its till runs under, no fiscal register obligation, as its own
 /// setting value: the settings editor and the readiness read this one value (the registry default stays the cautious
 /// one, `register_required`).
-final List<SettingVersion> demoTillDeclarationSeed = [
+final List<SettingVersion> _declarationSeed = [
   for (final key in DemoSpaceKey.values)
     SettingVersion(
       scope: SettingScope.workspace,
@@ -44,13 +44,29 @@ final List<SettingVersion> demoTillDeclarationSeed = [
 
 /// Three businesses of the Demo want a second person at the till: above a difference of 10.00, and above 50.00 given
 /// back, 5.00 in Leipzig, whose till sells mugs.
-final List<SettingVersion> demoTillSecondPersonSeed = [
-  for (final (key, refundMinor) in const [(DemoSpaceKey.home, 5000), (DemoSpaceKey.leipzig, 500), (DemoSpaceKey.shop, 5000)])
-    for (final (name, limitMinor) in [('counter.refund_second_person', refundMinor), ('counter.difference_second_person', 1000)]) ...[
-      SettingVersion(scope: SettingScope.workspace, workspaceId: key.id, key: name, value: 'above', validFrom: 'v1'),
-      SettingVersion(scope: SettingScope.workspace, workspaceId: key.id, key: '${name}_limit_minor', value: limitMinor, validFrom: 'v1'),
-    ],
+final List<SettingVersion> _secondPersonSeed = [
+  for (final (space, refundMinor) in const [
+    (DemoSpaceKey.home, 5000),
+    (DemoSpaceKey.leipzig, 500),
+    (DemoSpaceKey.shop, 5000),
+  ])
+    for (final (key, value) in [
+      ('counter.refund_second_person', 'above'),
+      ('counter.refund_second_person_limit_minor', refundMinor),
+      ('counter.difference_second_person', 'above'),
+      ('counter.difference_second_person_limit_minor', 1000),
+    ])
+      SettingVersion(
+        scope: SettingScope.workspace,
+        workspaceId: space.id,
+        key: key,
+        value: value,
+        validFrom: 'v1',
+      ),
 ];
+
+/// Every setting value about the till that the Demo starts with.
+final List<SettingVersion> demoTillSettingSeed = [..._declarationSeed, ..._secondPersonSeed];
 
 /// The tills of a Demo session, one per business, each over its own drawer. They belong to the session's fixture, so an
 /// open shift, its sales and its cash stand whoever the visitor looks as; a Demo started over has tills of its own.

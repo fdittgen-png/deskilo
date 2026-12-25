@@ -66,7 +66,8 @@ insert into public.export_tables (table_name, required_permission) values
 ('counter_second_person_approvals', 'viewFinances');
 -- END EXPORT TABLE ROWS
 
--- who agreed stays with the refund and with the closed till
+-- who agreed stays with the refund and with the closed till; who may read the row may read it
+-- audience: all row readers
 alter table public.counter_refunds
   add column approved_by_member_id uuid references public.members(id) on delete set null,
   add column decided_alone boolean not null default false;
@@ -243,7 +244,7 @@ create function public.counter_second_person_approve_v1(p_workspace_id uuid, p_r
   p_amount_minor bigint, p_approver_member_id uuid, p_pin text)
 returns jsonb language plpgsql security definer set search_path to 'public' as $function$
 declare
-  v_right text := public.counter_second_person_right(p_action);
+  v_right text;
   v_me uuid;
   v_receipt public.counter_receipts;
   v_session public.counter_till_sessions;
@@ -259,6 +260,8 @@ begin
   else
     v_me := public.counter_till_or_finance_actor(p_workspace_id);
   end if;
+  -- only now: whoever may not ask learns nothing about which actions there are
+  v_right := public.counter_second_person_right(p_action);
   if p_request_id is null or p_subject_id is null or p_approver_member_id is null or p_amount_minor is null
      or p_amount_minor < 0 or (p_action = 'refund' and p_amount_minor = 0) then
     perform public.refuse('DKL02', '{"reason": "second_person_shape"}'::jsonb, 'an approval names its request, what it is for, the amount and the second person');
@@ -306,6 +309,7 @@ grant execute on function public.counter_second_person_approve_v1(uuid, uuid, te
 
 -- ── the discount's approval goes through the same check of the PIN ───────────
 -- its live definition (1055), the check of the approver and the PIN moved to counter_approver_answer
+-- restates 1055
 CREATE OR REPLACE FUNCTION public.counter_discount_approve_v1(p_workspace_id uuid, p_receipt_id uuid, p_expected_revision integer, p_item_id uuid, p_discount_percent text, p_approver_member_id uuid, p_pin text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -486,7 +490,7 @@ grant execute on function public.counter_invoice_payment_reverse_v1(uuid, uuid, 
 
 -- ── the close ────────────────────────────────────────────────────────────────
 drop function public.counter_session_close_v1(uuid, uuid, uuid, bigint, jsonb, text, bigint, boolean, integer, bigint);
--- restates 1071: 8 of 81 lines change
+-- restates 0907 from its live definition, which carries what 1071 and 1177 changed in it
 CREATE OR REPLACE FUNCTION public.counter_session_close_v1(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_counted_minor bigint, p_denominations jsonb, p_difference_reason text, p_banked_minor bigint, p_closed_with_unsent boolean DEFAULT false, p_unsent_count integer DEFAULT NULL::integer, p_unsent_minor bigint DEFAULT NULL::bigint, p_approval_id uuid DEFAULT NULL::uuid)
  RETURNS jsonb
  LANGUAGE plpgsql

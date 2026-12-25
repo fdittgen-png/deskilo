@@ -101351,7 +101351,7 @@ abstract class AppLocalizations {
   /// **'A second person approves closing this till'**
   String get tillSecondPersonDifferenceTitle;
 
-  /// a second person approves a refund or a cash difference at the till
+  /// a second person approves a refund or a cash difference at the till; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'The counted cash of {amount} differs from the expected cash. This business asks for a second person.'**
@@ -101375,7 +101375,7 @@ abstract class AppLocalizations {
   /// **'This person may not approve this. Nothing was recorded.'**
   String get tillSecondPersonNotAllowed;
 
-  /// a second person approves a refund or a cash difference at the till
+  /// a second person approves a refund or a cash difference at the till; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'A second person approves the refund of {amount}'**

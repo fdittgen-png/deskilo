@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The Demo's rule on a second person at the till, as the server keeps it: off, always or above the business's own limit,
-// somebody else who holds the right types their PIN for this request, and who is the only holder goes on alone with an
-// entry in the activity log.
+// The Demo's rule on a second person at the till, as the server keeps it: off, always or above the business's own
+// limit, somebody else who holds the right types their PIN for this request, and who is the only holder goes on alone
+// with an entry in the activity log.
 import 'dart:convert';
 
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
+import '../../../text/collation.dart';
 import '../purchases/demo_own_decisions.dart' show DemoDecider, DemoDecisionFacts;
 import 'demo_till_domain.dart';
 
@@ -46,7 +47,8 @@ class DemoSecondPerson implements TillSecondPersonPort {
   String Function() me = () => 'demo-member';
 
   /// Whether a PIN is right, counted with the wrong ones of the discount's approvals: one lockout for both.
-  TillApprovalRefusal? Function(String memberId, {required bool right}) countPin = (_, {required right}) => right ? null : TillApprovalRefusal.wrongPin;
+  TillApprovalRefusal? Function(String memberId, {required bool right}) countPin =
+      (_, {required right}) => right ? null : TillApprovalRefusal.wrongPin;
 
   /// Files an entry of the activity log for a decision taken alone.
   void Function(String actorId, Map<String, Object?> payload)? record;
@@ -129,16 +131,22 @@ class DemoSecondPerson implements TillSecondPersonPort {
   List<DemoDecider> _others(DemoDecisionFacts people, TillSecondPersonAction action) => [
     for (final p in people.people)
       if (p.id != me() && p.rights.contains(rightFor(action))) p,
-  ]..sort((a, b) => a.name.compareTo(b.name));
+  ]..sort((a, b) => compareNames(a.name, b.name));
 
   @override
   Future<List<TillApprover>> secondPersons(String workspaceId, TillSecondPersonAction action) async => [
     if (facts != null)
-      for (final p in _others(await facts!(workspaceId), action)) TillApprover(memberId: p.id, name: '${p.name} (PIN $pin)'),
+      for (final p in _others(await facts!(workspaceId), action))
+        TillApprover(memberId: p.id, name: '${p.name} (PIN $pin)'),
   ];
 
   @override
-  Future<TillApproval> approveSecond(String workspaceId, TillSecondPersonAsk ask, {required String approverMemberId, required String pin}) async {
+  Future<TillApproval> approveSecond(
+    String workspaceId,
+    TillSecondPersonAsk ask, {
+    required String approverMemberId,
+    required String pin,
+  }) async {
     final others = facts == null ? const <DemoDecider>[] : _others(await facts!(workspaceId), ask.action);
     final who = others.where((p) => p.id == approverMemberId).firstOrNull;
     if (who == null) return const TillApprovalRefused(TillApprovalRefusal.notAllowed);
@@ -154,7 +162,8 @@ class DemoSecondPerson implements TillSecondPersonPort {
     return id;
   }
 
-  /// An approval of [ask] by [name] used for [act], as the Demo's day begins with one: the rule may be in force already.
+  /// An approval of [ask] by [name] used for [act], as the Demo's day begins with one: the rule may be in force
+  /// already.
   Future<void> seedApproved(TillSecondPersonAsk ask, String name, Future<void> Function(String approvalId) act) async {
     final id = _give(ask, ask.amountMinor, name);
     await act(id);
@@ -162,7 +171,11 @@ class DemoSecondPerson implements TillSecondPersonPort {
   }
 
   @override
-  Future<List<TillDecidedAlone>> decidedAlone(String workspaceId, {required DateTime from, required DateTime until}) async => [
+  Future<List<TillDecidedAlone>> decidedAlone(
+    String workspaceId, {
+    required DateTime from,
+    required DateTime until,
+  }) async => [
     for (final d in log())
       if (!d.at.isBefore(from) && d.at.isBefore(until)) d,
   ];
