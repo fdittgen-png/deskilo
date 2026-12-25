@@ -105,8 +105,6 @@ Iterable<Element> _visibleFilled(WidgetTester tester) => find
     .evaluate()
     .where((e) => _isFilled(tester, e));
 
-void main() => guardMeScreens(meScreens);
-
 /// Walks [screens] in every state through the rules above, a test for each state.
 void guardMeScreens(List<MeScreen> screens) {
   // every state starts the whole app twenty times: none of them waits for an answer of the device that never comes
