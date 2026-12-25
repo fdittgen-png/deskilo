@@ -34,6 +34,7 @@ import '../invoice_email_actions.dart';
 import '../invoice_status.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
 import '../widgets/invoice_detail_sheet.dart' show InvoiceApprovals;
+import '../widgets/linked_invoice_standing.dart';
 import '../widgets/reminder_evidence_list.dart';
 import 'invoice_credit_story.dart';
 import 'invoice_details_section.dart';
@@ -229,6 +230,7 @@ class InvoicePage extends ConsumerWidget {
                   // The invoice by e-mail, right under what the story says of
                   // it: "not sent yet" stands beside the way to send it.
                   InvoiceEmailPanel(invoice: invoice),
+                  LinkedInvoiceStanding(invoice: invoice),
                   ..._creditStory(context, ref, invoice, documents, matchRead.value),
                   // The reminders sent and their evidence, and who released
                   // the payment: collapsed, so the page stays calm.

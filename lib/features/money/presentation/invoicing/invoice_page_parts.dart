@@ -30,6 +30,7 @@ import '../invoice_status.dart';
 import '../report_strings_l10n.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
 import '../widgets/linked_business_write.dart';
+import '../widgets/linked_invoice_standing.dart' show linkedSendEntries;
 import 'credit_notes_off_seam.dart';
 import 'invoice_credit_note_sheet.dart';
 import 'invoice_original_line.dart';
@@ -351,6 +352,7 @@ class InvoiceMoreMenu extends ConsumerWidget {
           l.invoiceProformaAction,
           () => shareProforma(context, ref, invoice),
         ),
+      ...linkedSendEntries(context, ref, invoice),
     ];
   }
 

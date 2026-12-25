@@ -9,6 +9,7 @@ import '../../../core/failure/app_failure.dart';
 import 'business_link.dart';
 
 export 'business_link.dart';
+export 'linked_invoice_delivery.dart';
 
 /// One of the seller's links, as the seller reads it.
 class BillingPartyLink {
