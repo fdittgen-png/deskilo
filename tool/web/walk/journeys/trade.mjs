@@ -2,18 +2,19 @@
 //
 // A shop for tableware buys three goods a second time and sells them. Six things its owner does every day are counted on
 // the way (Person.task): what each asks them to type, to choose and to press, and which pages and sheets it opens. What
-// comes before a task is set-up and counts for nothing: the business, the goods, and a first order at the supplier, on
-// which the prices are typed once.
+// comes before a task is set-up and counts for nothing: the business, the goods, two of which come from a file of the old
+// system, and a first order at the supplier, on which the prices are typed once.
 import { fixedWords } from '../guard.mjs';
 import { addCustomer, addItem, addSupplier, createBusiness, open, registerForVat, signIn } from '../ways.mjs';
 
 const SUPPLIER = 'Verrerie Bellevue';
 const CUSTOMER = 'Table Saint-Paul';
 
-// The list price has 20 % VAT in it: 8.00, 19.20 and 25.00 before VAT. The cost is before VAT.
+// The list price has 20 % VAT in it: 8.00, 19.20 and 25.00 before VAT. The cost is before VAT. The goods with a number of
+// the old system are brought from a file.
 const GOODS = [
-  { name: 'Tea cup', list: '9.60', cost: '4.00', first: '10', again: '6', sold: '3' },
-  { name: 'Glass carafe', list: '23.04', cost: '9.00', first: '10', again: '4', sold: '2' },
+  { old: '2101', name: 'Tea cup', list: '9.60', cost: '4.00', first: '10', again: '6', sold: '3' },
+  { old: '2102', name: 'Glass carafe', list: '23.04', cost: '9.00', first: '10', again: '4', sold: '2' },
   { name: 'Serving tray', list: '30.00', cost: '12.00', first: '10', again: '2', sold: '1' },
 ];
 // The second order: 6 × 4.00 = 24.00, 4 × 9.00 = 36.00, 2 × 12.00 = 24.00. 84.00 before VAT, VAT 16.80, together 100.80.
@@ -35,6 +36,34 @@ async function orderItem(app, t, nth, { name }, quantity) {
   await app.fill(t('purchasesQuantity'), quantity, { nth: -1 });
 }
 
+/**
+ * Brings [items] from a file: from the empty list of the items to the same list with them in it. An item is {old, name,
+ * list}: its number in the old system, its name and its price with 20 % VAT in it. The columns are named and the unit is
+ * written as the app names them, which is how the template has them.
+ */
+export async function bringItems(owner, t, items) {
+  const columns = ['takeOnColumnKey', 'exportColumnNameName', 'standaloneInvoiceLineUnit', 'servicesPrice', 'standaloneInvoiceLineRate'];
+  const rows = items.map(({ old, name, list }) => [old, name, t('standaloneUnitPiece'), list, '20']);
+  const text = [columns.map((key) => t(key)), ...rows].map((row) => row.join(',') + '\n').join('');
+  const many = { kind: 'items', count: items.length, shown: items.length };
+  await owner.step('brings a file with ' + items.length + ' items and has it checked', async (app) => {
+    await open(app, [t('permModuleStock')], t('stockItemsTitle'));
+    await app.tap(t('featureDataTakeOnTitle')); // the empty list offers it
+    // every card has the button
+    await app.upload(t('takeOnChoose'), 'items.csv', text, { under: t('takeOnKindItems') });
+    await app.tap(t('takeOnCheckLines', many));
+    await app.see(t('takeOnCanAdd', many));
+    await app.see(t('takeOnNotYet'));
+  });
+  await owner.step('adds the items of the file', async (app) => {
+    await app.tap(t('takeOnAdd', many));
+    await app.see(t('takeOnAdded', many));
+    await app.tap(t('takeOnShow', { kind: 'items' }));
+    await app.see(t('stockItemAddButton')); // only the list has it: the page of the file names the items as well
+    for (const { name } of items) await app.see(name);
+  });
+}
+
 /** The goods, whom they are bought from and sold to, and the first order: its goods are in the shop already. */
 async function openShop(owner, t) {
   // With the shop came its stock, purchase orders, goods received and VAT on both sides; with two answers quotes, orders and
@@ -42,7 +71,8 @@ async function openShop(owner, t) {
   await registerForVat(owner, t);
   await addCustomer(owner, t, { name: CUSTOMER, street: '3 place Saint-Paul', postalCode: '69005', city: 'Lyon' });
   await addSupplier(owner, t, SUPPLIER);
-  for (const item of GOODS) await addItem(owner, t, item);
+  await bringItems(owner, t, GOODS.filter((item) => item.old));
+  for (const item of GOODS.filter((item) => !item.old)) await addItem(owner, t, item);
   await owner.step('starts the first order', async (app) => {
     await open(app, [t('navPurchasesGroup')], t('purchaseOrdersTitle'));
     await startOrder(app, t);

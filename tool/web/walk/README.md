@@ -70,6 +70,9 @@ are no fault of the step (`journeys/trouble.mjs`).
 - `t(key, {name: value})` gives the English words of the app (`lib/l10n/app_en.arb`).
 - A control that cannot be found has no accessible name. That is a fault of the app: file it, add no test id.
 - `t` also fills in a plural: `t('deskCustomersSessionsLeft', { name: 'Pass', left: 9 })`.
+- A button that asks for a file gets one with `app.upload(t('takeOnChoose'), 'items.csv', text, { under: t('takeOnKindItems') })`:
+  a table as text. `under` names the heading of the card whose button is meant, where several cards have the same one.
+- `t` picks the words of a choice as well: `t('takeOnShow', { kind: 'items' })`.
 - `ways.mjs` holds the ways several journeys take: signing in, creating a business, the menu, switching a feature on, adding
   a customer, a supplier or an item.
 - A journey repairs nothing it finds. One that fails for an open issue carries `expectedToFail: <issue number>` and
