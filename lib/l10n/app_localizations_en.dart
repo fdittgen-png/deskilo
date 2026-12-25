@@ -45373,6 +45373,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This appointment asks a deposit, and no deposit can be invoiced here. Book a service without a deposit, or ask the business.';
 
   @override
+  String get refusalSessionDoesNotFit =>
+      'The time, the room or the practitioner does not fit here. Choose another.';
+
+  @override
   String get refusalSessionEmployeeWithoutTerms =>
       'This person has no terms of employment on the first day of the engagement';
 
@@ -45385,6 +45389,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A completed session keeps the engagement it was given under';
 
   @override
+  String get refusalSessionEngagementHours =>
+      'The hours of this engagement overlap or end before they start.';
+
+  @override
   String get refusalSessionEngagementLink =>
       'An employee is linked to a member, a contractor or a supplied practitioner to a supplier';
 
@@ -45395,6 +45403,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionEngagementOverlap =>
       'This practitioner already has an engagement of this kind on those dates';
+
+  @override
+  String get refusalSessionEngagementRooms =>
+      'A room of this engagement is no longer in use here. Choose its rooms again.';
 
   @override
   String get refusalSessionEntryChanged =>
@@ -45506,6 +45518,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A class is led by a teacher. Put a teacher first.';
 
   @override
+  String get refusalSessionLeaderActivity =>
+      'One of the teachers does not teach in this activity. Name them as an organiser, or add them to the activity.';
+
+  @override
   String get refusalSessionLeaderAppointment =>
       'An appointment is given by one person.';
 
@@ -45600,6 +45616,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get refusalSessionPractitionerActivity =>
+      'This practitioner does not teach in this activity.';
+
+  @override
   String get refusalSessionPractitionerBusy =>
       'This practitioner is not free at that time.';
 
@@ -45691,8 +45711,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get refusalSessionRoomActivity =>
+      'This room is not one of the rooms of this activity.';
+
+  @override
   String get refusalSessionRoomCustomerUnknown =>
       'This customer cannot be invoiced here';
+
+  @override
+  String get refusalSessionRoomEngagement =>
+      'This practitioner’s engagement is not for this room.';
 
   @override
   String get refusalSessionRoomHireNotDue =>
@@ -51051,6 +51079,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sessionEngagementHoursNone =>
+      'No hours of its own: the hours of the practitioner count.';
+
+  @override
   String get sessionEngagementKind => 'How they work here';
 
   @override
@@ -51084,6 +51116,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sessionEngagementOverlap =>
       'It meets another engagement of the same kind';
+
+  @override
+  String get sessionEngagementOwnHours => 'own hours';
+
+  @override
+  String get sessionEngagementOwnRooms => 'own rooms';
+
+  @override
+  String get sessionEngagementPlace => 'Rooms and hours';
 
   @override
   String get sessionEngagementServices => 'Services under this engagement';

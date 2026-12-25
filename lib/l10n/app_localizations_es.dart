@@ -45680,6 +45680,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta cita pide un anticipo y aquí no se puede facturar ninguno. Reserve un servicio sin anticipo o consulte a la empresa.';
 
   @override
+  String get refusalSessionDoesNotFit =>
+      'La hora, la sala o el profesional no encajan aquí. Elija otra opción.';
+
+  @override
   String get refusalSessionEmployeeWithoutTerms =>
       'Esta persona no tiene condiciones de empleo vigentes el primer día de la relación';
 
@@ -45692,6 +45696,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una sesión completada conserva el vínculo bajo el que se impartió';
 
   @override
+  String get refusalSessionEngagementHours =>
+      'El horario de este vínculo se solapa o termina antes de empezar.';
+
+  @override
   String get refusalSessionEngagementLink =>
       'Un empleado se vincula a un miembro; un autónomo o una persona cedida, a un proveedor';
 
@@ -45702,6 +45710,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalSessionEngagementOverlap =>
       'Esta persona ya tiene un vínculo de este tipo en esas fechas';
+
+  @override
+  String get refusalSessionEngagementRooms =>
+      'Una sala de este vínculo ya no se usa aquí. Elija de nuevo sus salas.';
 
   @override
   String get refusalSessionEntryChanged =>
@@ -45813,6 +45825,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una clase la dirige un docente. Ponga a un docente en primer lugar.';
 
   @override
+  String get refusalSessionLeaderActivity =>
+      'Uno de los docentes no imparte en esta actividad. Nómbrelo organizador, o añádalo a la actividad.';
+
+  @override
   String get refusalSessionLeaderAppointment =>
       'Una cita la da una sola persona.';
 
@@ -45906,6 +45922,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get refusalSessionPractitionerActivity =>
+      'Este profesional no imparte en esta actividad.';
+
+  @override
   String get refusalSessionPractitionerBusy =>
       'Este profesional no está libre a esa hora.';
 
@@ -45997,8 +46017,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get refusalSessionRoomActivity =>
+      'Esta sala no es una de las salas de esta actividad.';
+
+  @override
   String get refusalSessionRoomCustomerUnknown =>
       'A este cliente no se le puede facturar aquí';
+
+  @override
+  String get refusalSessionRoomEngagement =>
+      'El vínculo de este profesional no vale para esta sala.';
 
   @override
   String get refusalSessionRoomHireNotDue =>
@@ -51420,6 +51448,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get sessionEngagementHoursNone =>
+      'Sin horario propio: vale el del profesional.';
+
+  @override
   String get sessionEngagementKind => 'Cómo trabaja aquí';
 
   @override
@@ -51453,6 +51485,15 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sessionEngagementOverlap =>
       'Se solapa con otro vínculo del mismo tipo';
+
+  @override
+  String get sessionEngagementOwnHours => 'horario propio';
+
+  @override
+  String get sessionEngagementOwnRooms => 'salas propias';
+
+  @override
+  String get sessionEngagementPlace => 'Salas y horario';
 
   @override
   String get sessionEngagementServices => 'Servicios de este vínculo';

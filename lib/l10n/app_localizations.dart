@@ -70145,6 +70145,12 @@ abstract class AppLocalizations {
   /// **'This appointment asks a deposit, and no deposit can be invoiced here. Book a service without a deposit, or ask the business.'**
   String get refusalSessionDepositUnsupported;
 
+  /// Refusal of a class or an appointment for a reason this version of the app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'The time, the room or the practitioner does not fit here. Choose another.'**
+  String get refusalSessionDoesNotFit;
+
   /// a practitioner's engagement as an employee needs employment terms in force on its first day
   ///
   /// In en, this message translates to:
@@ -70163,6 +70169,12 @@ abstract class AppLocalizations {
   /// **'A completed session keeps the engagement it was given under'**
   String get refusalSessionEngagementFrozen;
 
+  /// Refusal: the weekly hours given to an engagement of a practitioner
+  ///
+  /// In en, this message translates to:
+  /// **'The hours of this engagement overlap or end before they start.'**
+  String get refusalSessionEngagementHours;
+
   /// #4352 practitioner engagements: the server refused an engagement without its member or supplier
   ///
   /// In en, this message translates to:
@@ -70180,6 +70192,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This practitioner already has an engagement of this kind on those dates'**
   String get refusalSessionEngagementOverlap;
+
+  /// Refusal: a room given to an engagement of a practitioner is unknown or out of use
+  ///
+  /// In en, this message translates to:
+  /// **'A room of this engagement is no longer in use here. Choose its rooms again.'**
+  String get refusalSessionEngagementRooms;
 
   /// #3631 a refusal of the timetable: refusalSessionEntryChanged
   ///
@@ -70349,6 +70367,12 @@ abstract class AppLocalizations {
   /// **'A class is led by a teacher. Put a teacher first.'**
   String get refusalSessionLeadTeacher;
 
+  /// Refusal: somebody named as a teacher of a class whose activity names other teachers
+  ///
+  /// In en, this message translates to:
+  /// **'One of the teachers does not teach in this activity. Name them as an organiser, or add them to the activity.'**
+  String get refusalSessionLeaderActivity;
+
   /// a change of who leads a class, or of one date's places, refused: refusalSessionLeaderAppointment
   ///
   /// In en, this message translates to:
@@ -70469,6 +70493,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{One place is already booked on that date. Set at least one place.} other{{count} places are already booked on that date. Set at least that many.}}'**
   String refusalSessionPlacesBooked(int count);
 
+  /// Refusal: a class or an appointment given by somebody its activity does not name
+  ///
+  /// In en, this message translates to:
+  /// **'This practitioner does not teach in this activity.'**
+  String get refusalSessionPractitionerActivity;
+
   /// a session refusal: the practitioner chosen is not free at that time
   ///
   /// In en, this message translates to:
@@ -70565,11 +70595,23 @@ abstract class AppLocalizations {
   /// **'{hours, plural, one{Requests close {hours} hour before the start} other{Requests close {hours} hours before the start}}'**
   String refusalSessionRequestsClosed(int hours);
 
+  /// Refusal: a class or an appointment in a room its activity does not name
+  ///
+  /// In en, this message translates to:
+  /// **'This room is not one of the rooms of this activity.'**
+  String get refusalSessionRoomActivity;
+
   /// linking a customer to a practitioner refused
   ///
   /// In en, this message translates to:
   /// **'This customer cannot be invoiced here'**
   String get refusalSessionRoomCustomerUnknown;
+
+  /// Refusal: a class or an appointment in a room the engagement it is given under is not for
+  ///
+  /// In en, this message translates to:
+  /// **'This practitioner’s engagement is not for this room.'**
+  String get refusalSessionRoomEngagement;
 
   /// invoicing a room reservation refused: nothing is owed
   ///
@@ -78739,6 +78781,12 @@ abstract class AppLocalizations {
   /// **'{from} – {until}'**
   String sessionEngagementFromTo(String from, String until);
 
+  /// What the weekly hours of an engagement say while it has none
+  ///
+  /// In en, this message translates to:
+  /// **'No hours of its own: the hours of the practitioner count.'**
+  String get sessionEngagementHoursNone;
+
   /// #4352 practitioner engagements: the label of the kind
   ///
   /// In en, this message translates to:
@@ -78804,6 +78852,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It meets another engagement of the same kind'**
   String get sessionEngagementOverlap;
+
+  /// On the line of an engagement that has weekly hours of its own
+  ///
+  /// In en, this message translates to:
+  /// **'own hours'**
+  String get sessionEngagementOwnHours;
+
+  /// On the line of an engagement that is for some rooms only, while their names are not read
+  ///
+  /// In en, this message translates to:
+  /// **'own rooms'**
+  String get sessionEngagementOwnRooms;
+
+  /// The action and the title of the form with the rooms and the weekly hours one engagement of a practitioner has of its own
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms and hours'**
+  String get sessionEngagementPlace;
 
   /// practitioner engagements: the heading of the services an engagement covers, in the dialog that adds one
   ///

@@ -25,6 +25,9 @@ class InMemoryServiceCategories implements ServiceCategoryRepository {
   final Map<String, List<ServiceCategory>> _byWorkspace = {};
   int _next = 0;
 
+  /// The categories of [workspaceId] as they stand now.
+  List<ServiceCategory> held(String workspaceId) => [...?_byWorkspace[workspaceId]];
+
   List<ServiceCategory> _of(String workspaceId) => _byWorkspace.putIfAbsent(workspaceId, () => []);
 
   PostgrestException _refused(String detail) => PostgrestException(message: 'service category: $detail', code: DkCode.dkx04, details: detail);

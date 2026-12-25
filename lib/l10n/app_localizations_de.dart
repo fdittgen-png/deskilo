@@ -45825,6 +45825,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Termin verlangt eine Anzahlung, und hier kann keine Anzahlung in Rechnung gestellt werden. Buchen Sie eine Leistung ohne Anzahlung oder wenden Sie sich an das Unternehmen.';
 
   @override
+  String get refusalSessionDoesNotFit =>
+      'Zeit, Raum oder Fachkraft passen hier nicht. Wählen Sie etwas anderes.';
+
+  @override
   String get refusalSessionEmployeeWithoutTerms =>
       'Für diese Person gelten am ersten Tag des Einsatzes keine Anstellungsbedingungen';
 
@@ -45837,6 +45841,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein abgeschlossener Termin behält das Tätigkeitsverhältnis, in dem er gegeben wurde';
 
   @override
+  String get refusalSessionEngagementHours =>
+      'Die Zeiten dieses Tätigkeitsverhältnisses überschneiden sich oder enden vor ihrem Beginn.';
+
+  @override
   String get refusalSessionEngagementLink =>
       'Angestellte sind mit einem Mitglied verknüpft, Freiberufliche und Gestellte mit einem Lieferanten';
 
@@ -45847,6 +45855,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionEngagementOverlap =>
       'Diese Person hat zu diesen Daten schon ein Tätigkeitsverhältnis dieser Art';
+
+  @override
+  String get refusalSessionEngagementRooms =>
+      'Ein Raum dieses Tätigkeitsverhältnisses wird hier nicht mehr genutzt. Wählen Sie die Räume neu.';
 
   @override
   String get refusalSessionEntryChanged =>
@@ -45959,6 +45971,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Einen Kurs leitet eine Lehrperson. Setzen Sie eine Lehrperson an die erste Stelle.';
 
   @override
+  String get refusalSessionLeaderActivity =>
+      'Eine der Lehrpersonen unterrichtet nicht in dieser Aktivität. Nennen Sie sie als Organisierende, oder fügen Sie sie der Aktivität hinzu.';
+
+  @override
   String get refusalSessionLeaderAppointment =>
       'Einen Einzeltermin gibt eine einzige Person.';
 
@@ -46053,6 +46069,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get refusalSessionPractitionerActivity =>
+      'Diese Fachkraft unterrichtet nicht in dieser Aktivität.';
+
+  @override
   String get refusalSessionPractitionerBusy =>
       'Dieser Behandler ist zu dieser Zeit nicht frei.';
 
@@ -46144,8 +46164,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get refusalSessionRoomActivity =>
+      'Dieser Raum gehört nicht zu den Räumen dieser Aktivität.';
+
+  @override
   String get refusalSessionRoomCustomerUnknown =>
       'Dieser Kunde kann hier keine Rechnung erhalten';
+
+  @override
+  String get refusalSessionRoomEngagement =>
+      'Das Tätigkeitsverhältnis dieser Fachkraft gilt nicht für diesen Raum.';
 
   @override
   String get refusalSessionRoomHireNotDue =>
@@ -51594,6 +51622,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get sessionEngagementHoursNone =>
+      'Keine eigenen Zeiten: Es gelten die Zeiten der Fachkraft.';
+
+  @override
   String get sessionEngagementKind => 'Wie die Person hier arbeitet';
 
   @override
@@ -51629,6 +51661,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get sessionEngagementOverlap =>
       'Es überschneidet sich mit einem anderen derselben Art';
+
+  @override
+  String get sessionEngagementOwnHours => 'eigene Zeiten';
+
+  @override
+  String get sessionEngagementOwnRooms => 'eigene Räume';
+
+  @override
+  String get sessionEngagementPlace => 'Räume und Zeiten';
 
   @override
   String get sessionEngagementServices =>

@@ -33,6 +33,7 @@ import '../../settings/setting_defaults.g.dart';
 import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../demo_clock.dart' show demoDateOf;
 import '../demo_names.dart';
+import '../demo_purchasing_overrides.dart' show demoActivityPlaces;
 import '../demo_space_ids.dart' show demoFirstSpaceId, demoStudioSpaceId;
 import '../demo_table.dart';
 // the workspace's providers through the Demo's door to the features, which counts its imports once
@@ -137,8 +138,14 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
   )),
   sessionNoteSeedProvider.overrideWith((ref) => demoSessionNotes(money(ref).clock(), SessionNote.new)), // #5253
   // #3637 -- the appointments, booked into the same book as the classes
-  appointmentPortProvider.overrideWith((ref) =>
-      _demoAppointmentsOf(money(ref))..deposits.outcomes.keptTreatment = (ws) => keptTreatment(ref, ws)),
+  appointmentPortProvider.overrideWith((ref) {
+    final appointments = _demoAppointmentsOf(money(ref));
+    // they outlive this reader, which the rules ask
+    ref.onDispose(() => appointments.places = null);
+    return appointments
+      ..places = _demoPlaces(ref, money(ref))
+      ..deposits.outcomes.keptTreatment = (ws) => keptTreatment(ref, ws);
+  }),
   // the time people are away, and the requests for a substitute: events of the business that whoever decides answers
   memberAbsencePortProvider.overrideWith((ref) => _demoAbsences(ref, money(ref))),
   sessionSubstitutePortProvider.overrideWith((ref) => _demoSubstitutes(ref, money(ref))),
@@ -281,15 +288,33 @@ DemoMemberAbsences _demoAbsences(Ref ref, DemoMoney money) {
     ..answered = (() => ref.container.invalidate(absencesProvider));
 }
 
+/// Where and by whom the services of the business are given: its activities and the engagements of its people, as whoever
+/// looks at the Demo left them in the sheets.
+SessionPlaces _demoPlaces(Ref ref, DemoMoney money) => SessionPlaces(
+  activityOf: (ws, serviceId) =>
+      demoActivityPlaces(ref, ws, money.services.where((s) => s.id == serviceId).firstOrNull?.categoryId),
+  engagementsOf: (ws, practitionerId) => switch (ref.read(practitionerEngagementReaderProvider)) {
+    final InMemoryPractitionerEngagements all => [
+      for (final e in all.held(ws))
+        if (e.practitionerId == practitionerId) e,
+    ],
+    _ => const [],
+  },
+);
+
 /// The timetable of the business whose money is [money] and whose clock is that of [zone], which starts with the Demo's own;
 /// a course put on it is booked in the same book as the classes, and steps over the business's closed days.
 InMemorySessionTimetable _demoTimetable(Ref ref, DemoMoney money, tz.Location Function() zone) {
   final week = demoClassesOf(money);
   week.roomsNow = () => ref.read(sessionResourceRepositoryProvider).rooms(week.workspaceId);
   // Me reads the same classes after the business is closed
-  ref.onDispose(() => week.roomsNow = null);
+  ref.onDispose(() {
+    week.roomsNow = null;
+    week.timetable.places = null;
+  });
   return week.timetable
     ..changed = week.book.refresh
+    ..places = _demoPlaces(ref, money)
     ..placesBooked = ((entry, date) => week.book.sessionOf(demoSessionIdOf(entry, date))?.taken ?? 1)
     ..practitioners = ((ws) => ref.read(sessionResourceRepositoryProvider).practitioners(ws))
     // the most the sheets offer, so the Demo refuses what they do not

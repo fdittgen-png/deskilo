@@ -26,11 +26,13 @@ import '../domain/session_booking.dart';
 import '../domain/session_booking_refusal.dart';
 import '../domain/session_refusal.dart';
 import '../domain/session_resources.dart';
+import '../domain/timetable_field_refusal.dart';
 import '../providers/session_booking_providers.dart';
 import '../providers/session_providers.dart' show sessionRoomsProvider;
 
 /// The fields of the form, by the key their problems are shown under.
 const _practitionerField = 'practitioner';
+const _roomField = 'room';
 
 /// The desk's reassignment of one appointment.
 abstract final class AppointmentReassignSheet {
@@ -88,6 +90,9 @@ class _ReassignForm {
   String? _practitioner;
   String? _room;
 
+  /// The field the last refusal is about, with its words; null when it is about the whole.
+  MapEntry<String, String>? _refusedField;
+
   /// The name of the practitioner chosen, for the words that say what was done.
   String get chosenName => candidates.where((p) => p.id == _practitioner).firstOrNull?.name ?? '';
 
@@ -98,6 +103,7 @@ class _ReassignForm {
     submitKey: const ValueKey('appointment-reassign-submit'),
     validate: () => {if (_practitioner == null) _practitionerField: l10n.appointmentReassignPractitionerMissing},
     onSubmit: () => _send(commands, l10n),
+    refusedFields: () => {if (_refusedField case final refused?) refused.key: refused.value},
     builder: (context, refresh) => [
       Text(
         l10n.appointmentReassignNote(
@@ -123,6 +129,7 @@ class _ReassignForm {
         const FormGap(),
         AppDropdownField<String>(
           key: const ValueKey('appointment-reassign-room'),
+          fieldKey: _roomField,
           label: l10n.sessionTimetableRoom,
           value: _room,
           items: [
@@ -146,9 +153,22 @@ class _ReassignForm {
       practitionerId: to.id,
       roomId: _room == kept?.id ? null : _room,
     ));
-    return refused == null
-        ? null
-        : reassignRefusalText(l10n, format, refused, session, to.name, roomKind: kept?.kind.trim() ?? '');
+    _refusedField = null;
+    if (refused == null) return null;
+    final words = reassignRefusalText(l10n, format, refused, session, to.name, roomKind: kept?.kind.trim() ?? '');
+    if (_fieldOf(refused) case final field?) _refusedField = MapEntry(field, words);
+    return words;
+  }
+
+  /// The field [refused] is about: whom it goes to, or the room where one can be chosen; null for any other.
+  String? _fieldOf(Object refused) {
+    final (:code, :details) = refusalCodeOf(refused);
+    if (code != DkCode.dko02) return null;
+    return switch (TimetableFieldRefusal.of(details)?.fieldKey) {
+      _roomField when rooms.length > 1 => _roomField,
+      _practitionerField => _practitionerField,
+      _ => null,
+    };
   }
 }
 
