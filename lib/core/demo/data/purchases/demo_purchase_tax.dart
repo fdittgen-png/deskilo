@@ -6,6 +6,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../demo_workspace_context.dart' show demoTaxReference;
 import '../book_profile_repository.dart' show demoDayOf;
+import '../demo_bank_domain.dart' show BankEntryToPost, vatInputSplit;
 import '../demo_money.dart';
 import '../event_repository.dart' show DemoConfirmedExpense;
 import '../purchase_repository.dart';
@@ -62,14 +63,34 @@ bool demoInputVatOn(DemoMoney money) => money.eventRepository?.inputVatOn?.call(
 /// The input VAT of the confirmed expenses and the approved bills of the space, as `vat_input_amounts` reads them.
 Iterable<VatInputAmount> _inputVat(DemoMoney money, FakePurchaseRepository purchases) {
   final documents = purchases.approvedDocuments();
+  final undone = {for (final e in money.bankEntries) ?e.undoesId};
   return vatInputAmountsOf(
     expenses: [
+      // the costs booked from the bank with a rate, those that stand
+      for (final e in money.bankEntries)
+        if (e.undoesId == null && e.deductibleCents > 0 && !undone.contains(e.id)) _bankCost(e),
       for (final e in money.eventRepository?.confirmedExpenses() ?? const <DemoConfirmedExpense>[])
         _expense(e, documents),
     ],
     purchases: documents,
     functional: purchases.functionalCurrency,
     rates: purchases.fxRates,
+  );
+}
+
+/// The cost [e] of a movement of the bank as an expense, with the share of its tax that is deductible.
+VatExpense _bankCost(BankEntryToPost e) {
+  final percent = (e.vatPercent ?? 0).toDouble();
+  final tax = e.amountCents - vatInputSplit(e.amountCents, percent, 100).netCents;
+  return (
+    id: e.id,
+    on: e.day,
+    amountCents: e.amountCents,
+    percent: percent,
+    deductiblePct: tax == 0 ? 100 : 100 * e.deductibleCents / tax,
+    asset: false,
+    acquisition: false,
+    receipt: const [],
   );
 }
 

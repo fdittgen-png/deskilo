@@ -31,8 +31,8 @@ import 'bank_out_expected.dart';
 import 'bank_review_sending.dart';
 
 /// What the person does next from a movement out instead of saying what it paid: record the supplier's bill, open the
-/// bill recorded from it, undo one of its payments, set the movement aside, or enter it as a cost that comes back regularly.
-enum BankOutNext { recordBill, openBill, undo, setAside, recurring }
+/// bill recorded from it, undo one of its payments, see the ends that are no bill, or enter it as a cost that comes back regularly.
+enum BankOutNext { recordBill, openBill, undo, notInvoice, recurring }
 
 /// What the page asks next: the [next] act, the bill of what a contract [expected], or a [waiting] bill opened.
 typedef BankOutAnswer = ({BankOutNext? next, ExpectedOccurrence? expected, WaitingBill? waiting});
@@ -50,7 +50,7 @@ Future<BankOutAnswer?> showBankOutReview(
   bool canRecordBill = false,
 }) => showTask<BankOutAnswer>(
   context,
-  size: TaskSize.standard,
+  size: TaskSize.beside,
   builder: (_) => _BankOutReview(
     item: item,
     commands: commands,
@@ -415,11 +415,9 @@ class _BankOutReviewState extends State<_BankOutReview> with BankReviewSending<_
             act('bank-out-record-bill', l10n.bankOutRecordBill, BankOutNext.recordBill),
           if (widget.canStartRecurring && _line.lineBill == null)
             act('bank-out-recurring', l10n.recurringCostComesBack, BankOutNext.recurring),
-          // A movement partly used is undone payment by payment; it is not set aside.
-          if (_line.payments.isNotEmpty)
-            act('bank-out-undo', l10n.bankOutUndoPayment, BankOutNext.undo)
-          else
-            act('bank-out-set-aside', l10n.bankSetAsideAction, BankOutNext.setAside),
+          // A movement partly used is undone payment by payment; what is left of it may still be a cost.
+          if (_line.payments.isNotEmpty) act('bank-out-undo', l10n.bankOutUndoPayment, BankOutNext.undo),
+          act('bank-not-invoice', l10n.bankNotInvoice, BankOutNext.notInvoice),
         ],
       ),
     );

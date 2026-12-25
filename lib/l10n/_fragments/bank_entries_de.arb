@@ -1,0 +1,21 @@
+{
+  "@@locale": "de",
+  "bankLineBookedAs": "Gebucht als {what}",
+  "bankEntryIncome": "Zinsen oder anderer Ertrag",
+  "bankLineToClarify": "Zu klären: {note}",
+  "bankNotInvoice": "Keine Rechnung",
+  "bankEndsCost": "Bankgebühr oder andere Kosten",
+  "bankEndsBook": "{amount} buchen als {what}",
+  "bankEndsIncomeVat": "Ein Ertrag mit Mehrwertsteuer braucht eine Rechnung.",
+  "bankEndsOther": "Oder es ist etwas anderes",
+  "bankEndsSecondPerson": "Kosten in dieser Höhe muss eine zweite Person genehmigen. Es wurde nichts gebucht. Erfassen Sie sie als Rechnung: Eine Rechnung kann auf ihre Genehmigung warten.",
+  "bankEntryUndoTooltip": "{what} rückgängig machen",
+  "bankEntryUndoTitle": "{amount} als {what} rückgängig machen?",
+  "bankEntryUndoBody": "Eine Gegenbuchung vom selben Tag nimmt den Betrag aus den Büchern, und die Bewegung ist wieder zu erledigen. Beide Buchungen und der Grund bleiben festgehalten.",
+  "bankEntryUndoReasonRequired": "Geben Sie an, warum die Buchung rückgängig gemacht wird.",
+  "bankEntryUndone": "Rückgängig gemacht. Die Bewegung ist wieder zu erledigen.",
+  "refusalBankFeeNeeded": "Die Zahlungen oder der Ertrag dieser Bewegung brauchen diese Gebühr: Machen Sie zuerst eine davon rückgängig. Nichts wurde geändert.",
+  "bankLastTime": "Wie beim letzten Mal ({day}): {what}",
+  "bankLastTimeRetired": "Beim letzten Mal ({day}): {what}. Diese Kategorie wird nicht mehr verwendet: Wählen Sie eine andere.",
+  "bankLastTimeSetAside": "{amount} beiseitelegen als {what}"
+}

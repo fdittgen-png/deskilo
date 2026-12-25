@@ -397,6 +397,27 @@ void main() {
     });
   }
 
+  // what a person types who looks at a movement of the bank that is no invoice: a charge, interest, the fee of a card
+  // payout, and one nobody can explain yet
+  for (final (language, words) in [
+    ('en', ['bank fee', 'bank charge', 'interest', 'card fee', 'to clarify']),
+    ('fr', ['frais bancaires', 'agios', 'intérêts', 'frais de carte', 'à éclaircir']),
+    ('de', ['bankgebühr', 'bankspesen', 'zinsen', 'kartengebühr', 'zu klären']),
+    ('it', ['commissione bancaria', 'spese bancarie', 'interessi', 'commissioni pos', 'da chiarire']),
+    ('es', ['comisión bancaria', 'gastos bancarios', 'intereses', 'datáfono', 'por aclarar']),
+  ]) {
+    testWidgets('the words for a movement that is no invoice find the bank statements on a screen in $language', (tester) async {
+      await _pump(tester, locale: Locale(language));
+      await _find(tester, words.first);
+      for (final word in words) {
+        await tester.enterText(_k('search-field'), word);
+        await tester.pump(searchDebounce);
+        await tester.pumpAndSettle();
+        expect(_k('search-result-function:bankImport'), findsOneWidget, reason: '"$word" leads nowhere');
+      }
+    });
+  }
+
   testWidgets('"cash up" finds the count of the drawer, "refund" the credit notes', (tester) async {
     await _pump(tester);
     await _find(tester, 'cash up');

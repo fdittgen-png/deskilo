@@ -13,6 +13,7 @@ import 'package:meta/meta.dart';
 
 import 'bank_allocation.dart';
 import 'bank_expected.dart';
+import 'bank_line_booked.dart';
 import 'bank_line_pair.dart';
 import 'bank_line_parts.dart';
 import 'bank_line_targets.dart';
@@ -23,6 +24,7 @@ import 'bank_supplier_money.dart';
 export 'bank_account_records.dart';
 export 'bank_allocation.dart';
 export 'bank_expected.dart';
+export 'bank_line_booked.dart';
 export 'bank_line_pair.dart';
 export 'bank_line_parts.dart';
 export 'bank_line_targets.dart';
@@ -170,6 +172,7 @@ class StoredBankLine implements StoredBankLineFacts {
     this.leftOnLineCents = 0,
     this.refund,
     this.supplierMoney = const BankSupplierMoney(),
+    this.booked = const BankLineBooked(),
   });
 
   /// A row of `bank_statement_lines_v1`; null when its status is one this
@@ -244,6 +247,7 @@ class StoredBankLine implements StoredBankLineFacts {
       leftOnLineCents: r.intOrNull('left_on_line_cents') ?? 0,
       refund: BankRefundPart.fromJson(r.raw('refund')),
       supplierMoney: BankSupplierMoney.fromJson(r),
+      booked: BankLineBooked.fromJson(r),
     );
   }
 
@@ -352,6 +356,9 @@ class StoredBankLine implements StoredBankLineFacts {
   /// What the movement has to do with a supplier's money: refunds, credits, bills that wait.
   final BankSupplierMoney supplierMoney;
 
+  /// The costs and the income booked from the movement, and why it waits.
+  final BankLineBooked booked;
+
   bool get isMoneyIn => amountCents > 0;
 
   /// What the invoices took of money in, together.
@@ -363,7 +370,7 @@ class StoredBankLine implements StoredBankLineFacts {
   /// What of money in is neither on an invoice listed, nor credit any more, nor free on the movement: deducted on a
   /// later monthly invoice, or moved to another customer.
   int get spentElsewhereCents =>
-      creditLeftCents == null ? 0 : amountCents - allocatedCents - creditLeftCents! - leftOnLineCents;
+      creditLeftCents == null ? 0 : amountCents - booked.takenCents - allocatedCents - creditLeftCents! - leftOnLineCents;
 
   /// Whether somebody still has to decide on it, as the statements count: it is open or to review, or part of it is
   /// free after it was spread over several customers.
@@ -413,6 +420,7 @@ class StoredBankLine implements StoredBankLineFacts {
     ({List<BankAllocation> parts, int? creditLeft, int leftOnLine})? allocated,
     ({BankRefundPart? part})? refunded,
     BankSupplierMoney? supplierMoney,
+    BankLineBooked? booked,
   }) => StoredBankLine(
     id: id,
     position: position,
@@ -453,6 +461,7 @@ class StoredBankLine implements StoredBankLineFacts {
     leftOnLineCents: allocated == null ? leftOnLineCents : allocated.leftOnLine,
     refund: refunded == null ? refund : refunded.part,
     supplierMoney: supplierMoney ?? this.supplierMoney,
+    booked: booked ?? this.booked,
   );
 
   /// #5136 L3 -- a customer's payment with no invoice yet: it waits in

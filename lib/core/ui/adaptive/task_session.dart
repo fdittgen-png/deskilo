@@ -36,6 +36,10 @@ enum TaskSize {
   /// A form: a side panel at the desk, the page behind it readable.
   standard,
 
+  /// One step about a row of the list it opens over: a sheet on a phone, at the right of the list from the medium class
+  /// on, the row and its neighbours readable at the left.
+  beside,
+
   /// A form with a table of lines: a wide centred dialog where the window has room for it.
   wide,
 

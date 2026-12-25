@@ -160,6 +160,33 @@ abstract interface class BankStatementRepository {
     required String requestId,
   });
 
+  /// Books what is left of a movement without a bill: a cost filed under
+  /// [categoryId], with the rate [vatRateId] or none, for money out; an income
+  /// for money in. With [feeCents], for money in alone, that much is the fee the
+  /// bank kept, and the invoices may take it beside the movement. The same
+  /// [requestId] again changes nothing.
+  Future<BankLineStatus?> bookLine(
+    String lineId, {
+    required String note,
+    required String requestId,
+    String? categoryId,
+    String? vatRateId,
+    int? feeCents,
+  });
+
+  /// Takes the entry [entryId] (null: the only one) back for [reason]. The same
+  /// [requestId] again changes nothing.
+  Future<BankLineStatus?> unbookLine(
+    String lineId, {
+    required String reason,
+    required String requestId,
+    String? entryId,
+  });
+
+  /// What equal movements ended as last time, by the open movement of
+  /// [statementId] each is proposed for.
+  Future<Map<String, BankLastTime>> fetchLastTime(String statementId);
+
   /// #5136 L9 -- a line set aside or a payout's arrival is opened again, for
   /// [reason]; the record stays. The same [requestId] again changes nothing.
   Future<BankLineStatus?> reopen(
