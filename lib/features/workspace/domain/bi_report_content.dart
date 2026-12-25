@@ -60,6 +60,7 @@ class BiCompositionContent {
   final String? none;
 }
 
+/// What one analysis' dashboard says: its figure, how it moved and what it is made of.
 class BiDashboardContent {
   const BiDashboardContent({
     required this.title,
@@ -83,6 +84,7 @@ class BiDashboardContent {
     required this.evolutionTitle,
     required this.compareTitle,
     required this.projectionBasis,
+    this.scope,
     this.narrative,
     this.provisionalNote,
     this.runRate,
@@ -90,6 +92,9 @@ class BiDashboardContent {
   });
 
   final String title;
+
+  /// What the figures are narrowed to, in words; null for the whole business.
+  final String? scope;
   final String period;
   final String figure;
   final String basis;

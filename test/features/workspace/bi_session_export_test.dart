@@ -28,6 +28,7 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/presentation/bi_print_strings_l10n.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/bi_export_sheet.dart';
+import 'package:deskilo/features/workspace/providers/bi_class_names.dart';
 import 'package:deskilo/features/workspace/providers/bi_providers.dart';
 import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/workbook_export_providers.dart';
@@ -40,6 +41,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/pdf_text.dart';
 import '../../helpers/real_async.dart';
 import '../../helpers/unavailable_kpi_repository.dart';
 
@@ -63,8 +65,12 @@ DemoCountedClass _held(int month, int day, int came, String teacher) => DemoCoun
   people: {for (var i = 0; i < came; i++) '$teacher$i'},
 );
 
-/// Ana teaches on both sides of the month's end; Dan has too few customers.
-final _classes = [_held(6, 29, 9, 'ana'), _held(7, 5, 7, 'ana'), _held(7, 2, 8, 'cho'), _held(7, 3, 1, 'dan')];
+/// Ana teaches on both sides of the month's end; Dan has too few customers. In the week before, 16 of 24 places were
+/// taken, 7 of Ana's 12.
+final _classes = [
+  _held(6, 23, 6, 'ana'), _held(6, 24, 8, 'cho'),
+  _held(6, 29, 9, 'ana'), _held(7, 5, 7, 'ana'), _held(7, 2, 8, 'cho'), _held(7, 3, 1, 'dan'), //
+];
 
 Future<SessionsHeldKpi> _read(String _, {required DateTime from, required DateTime to, required SessionKpiQuery query}) async =>
     demoSessionsHeld(_classes, from: from, to: to, query: query, now: _now, timezone: 'UTC');
@@ -129,6 +135,22 @@ List<Map<String, String>> _csvRows(BiReportSnapshot s) {
   return [for (final l in lines.skip(1)) Map.fromIterables(head, cells(l))];
 }
 
+/// The five cards of the classes.
+final _cards = [for (final id in heldKpiIds) biModules.firstWhere((m) => m.id == id)];
+
+/// Saves the page's own PDF and gives back the words a reader of it sees.
+Future<String> _pagePdf(WidgetTester tester) async {
+  await tester.runAsync(() async {
+    await tester.tap(find.byKey(const ValueKey('bi-export-pdf')));
+    await untilReal(() async {
+      await tester.pump();
+      return _files.isNotEmpty;
+    }, what: 'the PDF of the page');
+  });
+  await tester.pumpAndSettle();
+  return pdfPageLines(_files.single).join(' ').replaceAll(RegExp(r'\s+'), ' ');
+}
+
 /// The rights of the reader, changed while the sheet is open.
 class _Rights extends Notifier<Set<WorkspacePermission>> {
   @override
@@ -140,8 +162,20 @@ class _Rights extends Notifier<Set<WorkspacePermission>> {
 
 final _rights = NotifierProvider<_Rights, Set<WorkspacePermission>>(_Rights.new);
 
-/// Opens the export of the page showing the week grouped by service, and takes its preview as a CSV.
-Future<(ProviderContainer, List<String>)> _open(WidgetTester tester, {double width = 768, bool preview = true}) async {
+/// The files saved since the page was opened.
+final _files = <Uint8List>[];
+
+/// Opens the export of the page showing [period] cut by [by], its five cards narrowed to [filter], and takes its preview
+/// as a CSV; without [preview] the page offers its own PDF alone.
+Future<(ProviderContainer, List<String>)> _open(
+  WidgetTester tester, {
+  double width = 768,
+  bool preview = true,
+  String period = '2026-W27',
+  String? by = 'service',
+  BiFigureFilter? filter,
+}) async {
+  _files.clear();
   tester.view
     ..physicalSize = Size(width, 2400)
     ..devicePixelRatio = 1;
@@ -158,7 +192,9 @@ Future<(ProviderContainer, List<String>)> _open(WidgetTester tester, {double wid
           if (preview) WorkspaceFeature.dataExport else WorkspaceFeature.pdfExport,
         }),
         biBatchReaderProvider.overrideWithValue(const FanOutBatchReader(UnavailableKpiRepository(), null, null, _read)),
+        biClassNamesReaderProvider.overrideWith((ref, key) async => const {'ana': 'Ana Lopes'}),
         fileSaverProvider.overrideWithValue(({required bytes, required fileName}) async {
+          _files.add(bytes);
           saved.add(fileName);
           return fileName;
         }),
@@ -177,8 +213,9 @@ Future<(ProviderContainer, List<String>)> _open(WidgetTester tester, {double wid
             builder: (context, ref, _) => BiExportActions(
               workspaceId: ref.watch(currentWorkspaceProvider).value?.id ?? '',
               openId: null,
-              query: BiQueryContext.parse(const {'grain': 'week', 'at': '2026-W27', 'by': 'service'}),
-              modules: [for (final id in heldKpiIds) biModules.firstWhere((m) => m.id == id)],
+              query: BiQueryContext.parse({'grain': 'week', 'at': period, 'by': ?by}),
+              modules: _cards,
+              cards: [for (final m in _cards) (module: m, filter: filter, unapplied: false, refused: false)],
             ),
           ),
         ),
@@ -264,18 +301,61 @@ void main() {
 
   testWidgets("the page's own PDF holds the five cards of a week, none left out, and is named by it", (tester) async {
     final (_, saved) = await _open(tester, preview: false);
-    await tester.runAsync(() async {
-      await tester.tap(find.byKey(const ValueKey('bi-export-pdf')));
-      await untilReal(() async {
-        await tester.pump();
-        return saved.isNotEmpty;
-      }, what: 'the PDF of the page');
-    });
-    await tester.pumpAndSettle();
+    final text = await _pagePdf(tester);
     expect(saved.single, endsWith('-analytics-week-27-2026-jun-29-jul-5.pdf'));
     for (var left = 1; left <= 5; left++) {
       expect(find.text(AppLocalizationsEn().biCardsUnavailable(left)), findsNothing);
     }
+    // 29 of 48 places, 25 of 29 came, 4 did not, none called it off late
+    for (final (title, value) in [
+      ('How full the classes were', '60.4%'),
+      ('Who came', '86.2%'),
+      (AppLocalizationsEn().biSessionsNoShows, '4'),
+      (AppLocalizationsEn().biSessionsLate, '0'),
+      (AppLocalizationsEn().biSessionsWaiting, '8'),
+    ]) {
+      expect(text, contains('$title Week 27, 2026 (Jun 29 – Jul 5) $value'));
+    }
+    expect(text, contains('29 of 48 places taken'));
+    expect(text, contains('Not in this export: the grouping by “Service”. It holds the totals only.'));
+  });
+
+  testWidgets("narrowed to a teacher, the page's own PDF names the teacher and holds only their numbers", (tester) async {
+    await _open(tester, preview: false, by: null, filter: (by: 'practitioner', value: 'ana'));
+    final text = await _pagePdf(tester);
+    expect(text, contains('How full the classes were · Teacher: Ana Lopes Week 27, 2026 (Jun 29 – Jul 5) 75.0%'));
+    expect('Teacher: Ana Lopes'.allMatches(text), hasLength(5));
+    expect(text, contains('18 of 24 places taken'));
+    expect(text, contains(RegExp(r'Week 26, 2026 \([^)]*\) — 58\.3%')), reason: 'the week before is hers too: 7 of 12');
+    expect(text, isNot(contains('grouping by')));
+  });
+
+  testWidgets("what is withheld and what is absent stand in the page's own PDF as words", (tester) async {
+    await _open(tester, preview: false, by: null, filter: (by: 'practitioner', value: 'dan'));
+    final few = await _pagePdf(tester);
+    expect(few, contains('How full the classes were · Teacher: as chosen in the report Week 27, 2026 (Jun 29 – Jul 5) —'));
+    expect(_few.allMatches(few), hasLength(5), reason: 'each card says it');
+    expect(few, isNot(matches(RegExp(r'\bdan\b'))));
+    await tester.pumpWidget(const SizedBox.shrink());
+    await _open(tester, preview: false, by: null, period: '2026-W20');
+    final none = await _pagePdf(tester);
+    expect(none, contains(RegExp(r'How full the classes were Week 20, 2026 \([^)]*\) —')));
+    expect(none, contains('No class was held in this period'));
+  });
+
+  testWidgets('the evolution of a filtered card holds the numbers of the filter, week by week', (tester) async {
+    final (container, _) = await _open(tester, preview: false);
+    Future<Map<int, num?>> weeks(BiFigureFilter? filter) async {
+      final read = biModuleSeriesProvider('ws-1', fillRateKpiId, _week, 3, filter);
+      final kept = container.listen(read, (_, _) {});
+      await tester.pumpAndSettle();
+      final series = kept.read().requireValue;
+      kept.close();
+      return {for (final p in series.points) p.period.index: p.value};
+    }
+
+    expect(await weeks(null), {25: null, 26: 16 / 24, 27: 29 / 48});
+    expect(await weeks((by: 'practitioner', value: 'ana')), {25: null, 26: 7 / 12, 27: 18 / 24});
   });
 
   for (final gone in [WorkspacePermission.viewRoster, WorkspacePermission.exportData]) {

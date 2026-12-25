@@ -15,37 +15,42 @@ import 'bi_session_views.dart' show sessionPartName;
 import 'bi_toolbar.dart' show biDimensionName;
 
 /// The names of the values [dimension] may be filtered by, as far as they are known: null for a dimension that is not one
-/// of the classes. A service, a room or a teacher that is gone has no name here.
+/// of the classes. A service, a room or a teacher that is gone has no name here. Outside of a build ([watched] false) it
+/// takes the names a widget watches at that moment.
 Map<String, String>? biClassValueNames(
   WidgetRef ref,
   AppLocalizations l10n,
   String locale,
   String workspaceId,
-  String dimension,
-) {
+  String dimension, {
+  bool watched = true,
+}) {
   final of = SessionKpiDimension.values.asNameMap()[dimension];
   if (of == null) return null;
+  final names = biClassNamesProvider((workspaceId: workspaceId, of: of));
   String word(String key) => sessionPartName(of, key, l10n, locale)!;
   return switch (of) {
     SessionKpiDimension.weekday => {for (var d = 1; d <= DateTime.daysPerWeek; d++) '$d': word('$d')},
     SessionKpiDimension.hour => {for (var h = 0; h < Duration.hoursPerDay; h++) '$h': word('$h')},
     _ => {
       // empty-ok: a name not read is said as "as chosen in the report"
-      ...?ref.watch(biClassNamesProvider((workspaceId: workspaceId, of: of))).settled,
+      ...?(watched ? ref.watch(names) : ref.read(names)).settled,
       if (of != SessionKpiDimension.service) SessionKpiQuery.noRoom: word(SessionKpiQuery.noRoom),
     },
   };
 }
 
-/// "Teacher: Ana" for [filter]; a value without a name is said as chosen in the report, never by its id.
-String _filterInWords(
+/// "Teacher: Ana" for [filter]; a value without a name is said as chosen in the report, never by its id. [watched] as in
+/// [biClassValueNames].
+String biFilterInWords(
   WidgetRef ref,
   AppLocalizations l10n,
   String locale,
   String workspaceId,
-  BiFigureFilter filter,
-) {
-  final names = biClassValueNames(ref, l10n, locale, workspaceId, filter.by);
+  BiFigureFilter filter, {
+  bool watched = true,
+}) {
+  final names = biClassValueNames(ref, l10n, locale, workspaceId, filter.by, watched: watched);
   return l10n.labelWithValue(biDimensionName(l10n, filter.by), names?[filter.value] ?? l10n.biExportScopeUnnamed);
 }
 
@@ -79,7 +84,7 @@ class BiScopeLine extends ConsumerWidget {
       children: [
         if (filter case final f?)
           Text(
-            _filterInWords(ref, l10n, locale, workspaceId, f),
+            biFilterInWords(ref, l10n, locale, workspaceId, f),
             key: ValueKey('bi-scope-$id'),
             style: small,
           ),

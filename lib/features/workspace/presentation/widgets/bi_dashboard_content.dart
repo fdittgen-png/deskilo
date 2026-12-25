@@ -14,9 +14,11 @@ import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
 import '../../domain/bi_report_content.dart';
 import '../../domain/bi_result.dart';
+import '../../domain/kpi_classes.dart' show heldKpiIds;
 import '../../domain/kpi_contract.dart';
 import 'bi_comparison_label.dart';
 import 'bi_module_section.dart' show BiModuleView, biChangeLabel;
+import 'bi_session_views.dart' show sessionNoneText;
 import 'bi_toolbar.dart' show biPeriodLabel;
 
 export '../../domain/bi_report_content.dart';
@@ -40,7 +42,7 @@ class BiDashboardExtras {
   final BiResult? invoiced;
 }
 
-/// Builds the content of [module]'s dashboard.
+/// Builds the content of [module]'s dashboard; [scope] says in words what its figures are narrowed to.
 BiDashboardContent biDashboardContent({
   required BiModule module,
   required BiModuleView view,
@@ -52,6 +54,7 @@ BiDashboardContent biDashboardContent({
   required DateTime from,
   required DateTime to,
   required DateTime now,
+  String? scope,
 }) => _DashboardBuilder(
   module: module,
   view: view,
@@ -63,6 +66,7 @@ BiDashboardContent biDashboardContent({
   from: from,
   to: to,
   now: now,
+  scope: scope,
 ).build();
 
 /// One dashboard's build: the shared reads (run rate, the basis the
@@ -79,6 +83,7 @@ class _DashboardBuilder {
     required this.from,
     required this.to,
     required this.now,
+    this.scope,
   }) : agg = module.aggregation {
     // What the present is judged by (biBasis, shared with the overview's tiles).
     final judged = biBasis(series.current, from: from, to: to, now: now, aggregation: agg, dateBasis: _dateBasis);
@@ -102,6 +107,9 @@ class _DashboardBuilder {
   final DateTime from;
   final DateTime to;
   final DateTime now;
+
+  /// What the figures are narrowed to, in words.
+  final String? scope;
   final KpiAggregation agg;
   late final BiRunRate? rate;
   late final num? basis;
@@ -280,6 +288,11 @@ class _DashboardBuilder {
     );
   }
 
+  /// Why a figure of the classes has no number, which the page says beside its card.
+  String? get _whyNone => heldKpiIds.contains(module.id) && result.total.current.value(agg) == null
+      ? sessionNoneText(l10n, module.id, result.total.current)
+      : null;
+
   BiDashboardContent build() {
     final chipList = chips();
     final forecast = forecastOf(series, aggregation: agg);
@@ -287,6 +300,7 @@ class _DashboardBuilder {
     final rate = this.rate;
     return BiDashboardContent(
       title: view.title(l10n),
+      scope: scope,
       period: periodLabel(result.period),
       figure: view.value(
         result.total.current.value(agg),
@@ -300,10 +314,11 @@ class _DashboardBuilder {
       bars: bars(),
       compositions: compositions(),
       // paper has nothing to open: it prints both sorts of note
-      notes: [
+      notes: {
+        ?_whyNone,
         ?view.note(result.total.current, l10n, locale),
         ...view.counted(result.total.current, l10n, locale),
-      ],
+      }.toList(),
       narrative: narrative(),
       provisionalNote: chipList.isNotEmpty && provisional
           ? l10n.biProvisionalNote

@@ -42,6 +42,7 @@ import '../../providers/workspace_providers.dart';
 import '../bi_print_strings_l10n.dart';
 import 'bi_export.dart' show BiSnapshotPrinter, exportBiPdf;
 import 'bi_print_preview.dart';
+import 'bi_scope_line.dart' show biClassValueNames;
 
 /// The files this reader may export here, in the order offered: none
 /// without the right to export data; a PDF while PDF export is on, the
@@ -106,6 +107,13 @@ class BiExportActions extends ConsumerWidget {
       ref.watch(enabledFeaturesSyncProvider),
       ref.watch(myPermissionsProvider),
     );
+    if (formats.contains(BiExportFormat.pdf)) {
+      // read before the press, so that the page's own PDF names what its cards are narrowed to
+      final locale = Localizations.localeOf(context).toString();
+      for (final by in {for (final c in cards ?? const <BiPageCard>[]) ?c.filter?.by}) {
+        biClassValueNames(ref, l10n, locale, workspaceId, by);
+      }
+    }
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
