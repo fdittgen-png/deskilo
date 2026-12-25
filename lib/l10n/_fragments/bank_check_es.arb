@@ -1,0 +1,14 @@
+{
+  "bankCheckSum": "Inicial {opening} + movimientos {movements} = final {closing}",
+  "bankCheckSumUnknown": "Movimientos {movements}. El banco no indica los dos saldos, por lo que no se puede comprobar la suma.",
+  "bankCheckAddsUp": "La suma cuadra",
+  "bankCheckDiffers": "La suma no cuadra: {amount} de diferencia",
+  "bankCheckSumShared": "Otro extracto contiene algunos de los mismos días, por lo que no se puede comprobar la suma.",
+  "bankCheckWorkedOut": "El saldo inicial se ha calculado a partir del saldo final.",
+  "bankCheckFollows": "Continúa el último extracto",
+  "bankCheckFirst": "El primer extracto de esta cuenta",
+  "bankCheckMissing": "Faltan {amount} entre dos extractos",
+  "bankCheckOverlaps": "Comparte días con el último extracto: no se sabe si falta alguno.",
+  "bankCheckUnknown": "No se sabe si falta un extracto antes: el banco no indica los dos saldos.",
+  "bankCheckExplained": "{explained, plural, one{{explained} explicado} other{{explained} explicados}} de {movements, plural, one{{movements}} other{{movements}}}"
+}

@@ -1502,16 +1502,35 @@
   "bankBasisQrReference": "QR-Referenz",
   "bankBatchLine": "{amount} am {date}",
   "bankBatchLineConfirmed": "{invoice}: bestätigt",
-  "bankBatchLineRefused": "{invoice}: nicht bestätigt. Ordnen Sie diese Bewegung einzeln zu.",
+  "bankBatchLineNotSaved": "{invoice}: nicht bestätigt. {reason}",
   "bankBatchResultTitle": "{count, plural, =0{Keine Zuordnung wurde bestätigt} one{1 Zuordnung wurde bestätigt} other{{count} Zuordnungen wurden bestätigt}}",
   "bankBatchSettles": "Begleicht {invoice} von {member}",
   "bankBatchTitle": "Diese Zuordnungen bestätigen?",
   "bankBatchTotal": "Summe in {currency}: {amount}",
+  "bankBillApprovedNotMatched": "Die Rechnung ist freigegeben. Die Buchung ist ihr noch nicht zugeordnet. {why}",
   "bankBillBasisIban": "vorgeschlagen: IBAN des Lieferanten",
   "bankBillBasisName": "vorgeschlagen: Name des Lieferanten",
+  "bankBillChanged": "Die Rechnung wurde inzwischen geändert. Sehen Sie sie sich noch einmal an.",
+  "bankBillHigher": "Die Rechnung ist {amount} höher.",
+  "bankBillLower": "Die Rechnung ist {amount} niedriger.",
+  "bankBillMatchNow": "Buchung zuordnen · {amount}",
+  "bankBillOtherCurrency": "Die Rechnung ist in einer anderen Währung als die Buchung.",
+  "bankBillRightAndPaid": "Die Rechnung stimmt und ist bezahlt · {amount}",
+  "bankBillWaitsFor": "Wartet auf: {who}, um die Rechnung freizugeben",
+  "bankCheckAddsUp": "Die Rechnung geht auf",
+  "bankCheckDiffers": "Die Rechnung geht nicht auf: {amount} Unterschied",
+  "bankCheckExplained": "{explained, plural, one{{explained}} other{{explained}}} von {movements, plural, one{{movements}} other{{movements}}} geklärt",
+  "bankCheckFirst": "Der erste Auszug dieses Kontos",
+  "bankCheckFollows": "Schließt an den letzten Auszug an",
+  "bankCheckMissing": "{amount} fehlen zwischen zwei Auszügen",
+  "bankCheckOverlaps": "Hat Tage mit dem letzten Auszug gemeinsam: Ob einer fehlt, ist nicht bekannt.",
+  "bankCheckSum": "Anfang {opening} + Bewegungen {movements} = Ende {closing}",
+  "bankCheckSumShared": "Ein anderer Auszug enthält einige derselben Tage, daher lässt sich die Summe nicht prüfen.",
+  "bankCheckSumUnknown": "Bewegungen {movements}. Die Bank nennt nicht beide Salden, daher lässt sich die Summe nicht prüfen.",
+  "bankCheckUnknown": "Ob davor ein Auszug fehlt, ist nicht bekannt: Die Bank nennt nicht beide Salden.",
+  "bankCheckWorkedOut": "Der Anfangssaldo ist aus dem Endsaldo errechnet.",
   "bankChooseMovement": "Wählen Sie links einen Zahlungseingang: seine offenen Rechnungen stehen dann hier.",
   "bankChooseOtherEnd": "Keine Rechnung: andere Möglichkeiten",
-  "bankConfirmReferences": "{count, plural, one{1 Zuordnung per Referenz bestätigen} other{{count} Zuordnungen per Referenz bestätigen}}",
   "bankConfirmedReferences": "{count, plural, one{1 Zahlung zugeordnet.} other{{count} Zahlungen zugeordnet.}}",
   "bankCsvAccount": "Konto (IBAN)",
   "bankCsvAccountHint": "Eine Tabelle nennt selten ihr Konto; dasselbe Konto hält seine Bewegungen von denen eines anderen getrennt.",
@@ -1768,19 +1787,15 @@
   "@bankReconAccount": {
     "description": "#2380 partial bank reconciliation report: bankReconAccount."
   },
-  "bankReconArithmeticDifference": "Rechnerische Differenz der Auszugsdatei (unterstützte gebuchte Bewegungen)",
+  "bankReconArithmeticDifference": "Die Originaldatei geht für sich nicht auf; Unterschied",
   "@bankReconArithmeticDifference": {
     "description": "#2380 statement-file arithmetic limitation: bankReconArithmeticDifference."
   },
-  "bankReconBookingDate": "Gespeichertes Buchungsdatum (gegebenenfalls Valutadatum)",
-  "@bankReconBookingDate": {
-    "description": "#2380 partial bank reconciliation report: bankReconBookingDate."
-  },
-  "bankReconBooksUnavailable": "Differenz zum Buchwerk nicht verfügbar: kontobezogener Anfangssaldo und vollständige Buchungen fehlen.",
+  "bankReconBooksUnavailable": "Der Bericht vergleicht den Banksaldo nicht mit der Buchhaltung: Dort fehlt der Anfangssaldo dieses Kontos.",
   "@bankReconBooksUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconBooksUnavailable."
   },
-  "bankReconClearingUnavailable": "Verrechnungssaldo nicht verfügbar: Anfangssaldo und vollständige Abrechnungsdaten fehlen.",
+  "bankReconClearingUnavailable": "Was ein Zahlungsanbieter noch hält, steht nicht in diesem Bericht.",
   "@bankReconClearingUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconClearingUnavailable."
   },
@@ -1788,7 +1803,7 @@
   "@bankReconClosing": {
     "description": "#2380 partial bank reconciliation report: bankReconClosing."
   },
-  "bankReconCoverage": "Teilweise Abdeckung: Der gemeldete Bankzeitraum und die vollständige Kontoabdeckung sind nicht belegt.",
+  "bankReconCoverage": "Ob hier alle Bewegungen des Kontos stehen, ist nicht bekannt: Es zählen nur die eingelesenen Auszüge.",
   "@bankReconCoverage": {
     "description": "#2380 partial bank reconciliation report: bankReconCoverage."
   },
@@ -1796,7 +1811,7 @@
   "@bankReconCsvMappingUnavailable": {
     "description": "#2380 statement-file arithmetic limitation: bankReconCsvMappingUnavailable."
   },
-  "bankReconFileArithmeticScope": "Die Auszugsdatei-Berechnung vergleicht ihre Salden mit unterstützten gebuchten Bewegungen, die der Importparser annimmt; sie ist kein Abgleich mit der Buchhaltung.",
+  "bankReconFileArithmeticScope": "Die Originaldatei enthält andere Bewegungen als die hier gespeicherten.",
   "@bankReconFileArithmeticScope": {
     "description": "#2380 scope of statement-file arithmetic, mandatory in customized output."
   },
@@ -1812,7 +1827,7 @@
   "@bankReconNotIncluded": {
     "description": "#2380 partial bank reconciliation report: bankReconNotIncluded."
   },
-  "bankReconObservedDates": "Daten gespeicherter Bewegungen",
+  "bankReconObservedDates": "Bewegungen",
   "@bankReconObservedDates": {
     "description": "#2380 partial bank reconciliation report: bankReconObservedDates."
   },
@@ -1832,7 +1847,7 @@
   "@bankReconRequestedPeriod": {
     "description": "#2380 partial bank reconciliation report: bankReconRequestedPeriod."
   },
-  "bankReconSeparateReads": "Auszüge, Bewegungen und Quelle werden getrennt gelesen; dies ist keine feste Momentaufnahme.",
+  "bankReconSeparateReads": "Der Bericht zeigt den Auszug so, wie er beim Erstellen des Berichts stand.",
   "@bankReconSeparateReads": {
     "description": "#2380 partial bank reconciliation report: bankReconSeparateReads."
   },
@@ -1857,7 +1872,7 @@
     "description": "#2380 statement-file arithmetic limitation: bankReconUnmappedCount."
   },
   "bankReconUnreadable": "Diese Version kann einige Buchungen dieses Kontoauszugs nicht lesen, daher wird kein Bericht erstellt. Aktualisieren Sie die App und öffnen Sie den Kontoauszug erneut.",
-  "bankReconValueDate": "Gespeichertes Valutadatum (gegebenenfalls Buchungsdatum)",
+  "bankReconValueDate": "Wertstellung",
   "@bankReconValueDate": {
     "description": "#2380 partial bank reconciliation report: bankReconValueDate."
   },
@@ -1879,6 +1894,9 @@
   "bankReopenBody": "Die Bewegung ist wieder offen und wartet auf ihre Zuordnung. Was sie war, bleibt mit Ihrem Grund festgehalten.",
   "bankReopenConfirm": "Wieder öffnen",
   "bankReopenTitle": "Diese Bewegung wieder öffnen?",
+  "bankReportMatched": "Zugeordnet ({count, plural, one{{count}} other{{count}}})",
+  "bankReportOpen": "Offen ({count, plural, one{{count}} other{{count}}})",
+  "bankReportSetAside": "Beiseitegelegt ({count, plural, one{{count}} other{{count}}})",
   "bankReturnBody": "Dieser Geldeingang bringt vielleicht eine Zahlung vom selben Konto zurück. Bestätigt, wird jede Zahlung des Ausgangs mit Ihrer Begründung rückgängig gemacht, eine damit bezahlte Rechnung ist wieder fällig, und beide Bewegungen nennen einander. Wird eine wieder geöffnet, öffnen sich beide; die Zahlungen bleiben rückgängig gemacht.",
   "bankReturnConfirm": "Rückkehr bestätigen",
   "bankReturnLine": "Ausgezahlt am {day}",
@@ -2035,7 +2053,7 @@
       }
     }
   },
-  "bankReviewSearch": "Nach Nummer oder Kunde suchen",
+  "bankReviewSearch": "Nach Name, Nummer oder Betrag suchen",
   "@bankReviewSearch": {
     "description": "Label of the search over invoices."
   },
@@ -2093,6 +2111,11 @@
   "@bankSplitReviewTitle": {
     "description": "Title of the review of a payment from the bank."
   },
+  "bankSpreadLine": "{count, plural, one{{count} Rechnung} other{{count} Rechnungen}} · {allocated} zugeordnet · {free} frei",
+  "bankSpreadPaid": "Bisher bezahlt",
+  "bankSpreadRestFree": "{amount} bleiben auf dieser Bewegung frei. Damit können Sie später eine Rechnung jedes Kunden bezahlen.",
+  "bankSpreadStillFree": "{amount} noch frei",
+  "bankSpreadUndoBody": "Nur dieser Teil wird zurückgenommen: Die Rechnung ist um diesen Betrag wieder offen, und das Geld ist für jeden Kunden frei. Die übrigen Rechnungen dieser Bewegung bleiben, wie sie sind. Der Teil und der Grund der Rücknahme bleiben festgehalten.",
   "bankStatementCounts": "{count, plural, one{1 Bewegung} other{{count} Bewegungen}}, {open, plural, one{{open} offen} other{{open} offen}}",
   "bankStatementOriginal": "Originaldatei herunterladen",
   "bankStatementPeriod": "{account} · {from} – {to}",
@@ -2104,6 +2127,7 @@
   "bankSupplierRefundBody": "Ein Lieferant schuldet dem Unternehmen Geld aus einer Gutschrift. Ordnen Sie die Bewegung zu, gleicht sie aus, was der Lieferant schuldet; Kosten und Umsatzsteuer werden nicht gebucht.",
   "bankSupplierRefundTitle": "Zahlt ein Lieferant Geld zurück?",
   "bankSupplierRefundUndo": "Erstattung rückgängig machen",
+  "bankSureConfirm": "{count, plural, one{Die sichere Zuordnung bestätigen · {total}} other{Die {count} sicheren Zuordnungen bestätigen · {total}}}",
   "bankTakeBackBody": "Die Zahlung wird auf dem Konto des Kunden durch eine Korrektur aufgehoben und die Bewegung ist wieder offen. Der Grund bleibt festgehalten.",
   "bankTakeBackTitle": "Diese Zahlung zurücknehmen?",
   "bankUnattachedAssign": "Einem Konto hinzufügen",
@@ -6333,6 +6357,42 @@
     "description": "#711 - globalization"
   },
   "countryNameUS": "Vereinigte Staaten",
+  "countrySummaryInvoicesOnly": "{country}: Rechnungen sind hier bereit. Fragen Sie Ihre Steuerberatung nach der Umsatzsteuererklärung und den E-Rechnungen; beides erstellt die App für dieses Land noch nicht.",
+  "@countrySummaryInvoicesOnly": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does only the invoices. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryNoVatReturn": "{country}: Rechnungen und E-Rechnungen sind hier bereit. Eine Umsatzsteuererklärung gibt es nicht.",
+  "@countrySummaryNoVatReturn": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice and the country has no VAT return. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryOwnReturn": "{country}: Rechnungen und E-Rechnungen sind hier bereit. Die Umsatzsteuererklärung füllen Sie auf der Website des Finanzamts aus.",
+  "@countrySummaryOwnReturn": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice, the VAT return is filled in on the official site. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryReady": "{country}: Rechnungen, E-Rechnungen und die Umsatzsteuererklärung sind hier bereit. Die Erklärung reichen Sie selbst beim Finanzamt ein.",
+  "@countrySummaryReady": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the VAT return and the e-invoice. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
   "countryUnknownRecovery": "Das Land dieses Workspace ({code}) steht nicht in der Liste der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte wählen Sie das Land in den Workspace-Einstellungen.",
   "countryUnsupportedRecovery": "Das Land dieses Workspace ({code}) erfordert eine neuere Version der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte aktualisieren Sie die App.",
   "courseAsk": "Kursreihe anfragen",
@@ -6396,7 +6456,7 @@
   "@courtesyNone": {
     "description": "#912 courtesy title: courtesyNone"
   },
-  "coverageCatalogueOnly": "{operation}: nur im Katalog. {country} steht im Katalog, aber kein Modul dafür ist installiert. Prüfen Sie jede Pflicht mit Ihrer Steuerberatung.",
+  "coverageCatalogueOnly": "{operation}: Für dieses Land ({country}) kann die App das noch nicht. Fragen Sie Ihre Steuerberatung, was Sie tun müssen.",
   "@coverageCatalogueOnly": {
     "description": "#5305 country coverage of an operation: the country is in the catalogue with no installed module. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6408,7 +6468,7 @@
       }
     }
   },
-  "coverageNeedsSetup": "{operation}: Einrichtung nötig. {subject} ist installiert und in diesem Bereich nicht eingerichtet. Tragen Sie die Angaben in den Einstellungen der E-Rechnungsplattform ein.",
+  "coverageNeedsSetup": "{operation}: Die App kann das ({subject}), aber die nötigen Angaben fehlen. Tragen Sie sie in den Einstellungen der E-Rechnungs-Plattform ein.",
   "@coverageNeedsSetup": {
     "description": "#5305 country coverage of an operation: the connector is installed and this space has not configured it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6420,7 +6480,7 @@
       }
     }
   },
-  "coverageNotApplicable": "{operation}: nicht anwendbar. Die Regel gilt in {country} nicht.",
+  "coverageNotApplicable": "{operation}: In diesem Land ({country}) gilt das nicht. Sie müssen nichts tun.",
   "@coverageNotApplicable": {
     "description": "#5305 country coverage of an operation: the rule does not apply in the country. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6452,11 +6512,11 @@
   "@coverageOpDocumentFormat": {
     "description": "The operation name in a country coverage notice: the printed invoice format the country requires"
   },
-  "coverageOpEinvoiceGeneration": "E-Rechnungsdatei",
+  "coverageOpEinvoiceGeneration": "E-Rechnung",
   "@coverageOpEinvoiceGeneration": {
     "description": "#5305 the operation name in a country coverage notice"
   },
-  "coverageOpEinvoiceTransmission": "Übermittlung der E-Rechnung",
+  "coverageOpEinvoiceTransmission": "Versand von E-Rechnungen",
   "@coverageOpEinvoiceTransmission": {
     "description": "#5305 the operation name in a country coverage notice"
   },
@@ -6472,7 +6532,7 @@
   "@coverageOpPayments": {
     "description": "The operation name in a country coverage notice: the payment means the country uses"
   },
-  "coverageQualified": "{operation}: qualifiziert. Es folgt {subject}, und seine Annahme ist erfasst.",
+  "coverageQualified": "{operation}: Die App kann das ({subject}), und es ist bestätigt.",
   "@coverageQualified": {
     "description": "#5305 country coverage of an operation: a per-country record confirms it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6484,7 +6544,7 @@
       }
     }
   },
-  "coverageStale": "{operation}: veraltet. Der erfasste Nachweis passt nicht mehr zu {subject}. Prüfen Sie das Ergebnis, bevor Sie sich darauf verlassen.",
+  "coverageStale": "{operation}: Die App kann das ({subject}). Es war bestätigt und hat sich seitdem geändert; prüfen Sie das Ergebnis, bevor Sie sich darauf verlassen.",
   "@coverageStale": {
     "description": "#5305 country coverage of an operation: the recorded proof no longer matches. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6496,11 +6556,11 @@
       }
     }
   },
-  "coverageSubjectCounterRegistry": "das Kassenregister des Servers",
+  "coverageSubjectCounterRegistry": "die Kassenregeln Ihres Landes",
   "@coverageSubjectCounterRegistry": {
     "description": "#5305 what a till cell rests on, inserted as subject in the coverage sentences"
   },
-  "coverageTestOnly": "{operation}: nur getestet. Es folgt {subject}; es ist hier getestet, eine Annahme ist nicht erfasst. Prüfen Sie das Ergebnis, bevor Sie sich darauf verlassen.",
+  "coverageTestOnly": "{operation}: Die App kann das ({subject}). Amtlich bestätigt ist es noch nicht; prüfen Sie das Ergebnis, bevor Sie sich darauf verlassen.",
   "@coverageTestOnly": {
     "description": "#5305 country coverage of an operation: installed and tested; no acceptance recorded. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6512,7 +6572,7 @@
       }
     }
   },
-  "coverageUnavailable": "{operation}: nicht verfügbar. {country} verlangt es, und nichts hier Installiertes leistet es. Nutzen Sie dafür den Dienst der Behörde oder eines Anbieters.",
+  "coverageUnavailable": "{operation}: Dafür gelten in diesem Land ({country}) Regeln, die die App noch nicht erfüllt. Nutzen Sie den Dienst des Finanzamts oder eines anderen Anbieters.",
   "@coverageUnavailable": {
     "description": "#5305 country coverage of an operation: the obligation is known and nothing installed carries it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6524,7 +6584,7 @@
       }
     }
   },
-  "coverageUnknown": "{operation}: unbekannt. Nichts hier sagt, ob {country} es verlangt; freiwillig ist es dadurch nicht. Prüfen Sie die Pflicht mit Ihrer Steuerberatung.",
+  "coverageUnknown": "{operation}: Hier steht nicht, ob dieses Land ({country}) das verlangt. Fragen Sie Ihre Steuerberatung; halten Sie es nicht für freiwillig.",
   "@coverageUnknown": {
     "description": "#5305 country coverage of an operation: nothing says whether the obligation exists; never optional. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6536,7 +6596,7 @@
       }
     }
   },
-  "coverageVatFilingCatalogueOnly": "Datei der Umsatzsteuererklärung: nur im Katalog. {country} steht im Katalog, aber kein Modul dafür ist installiert: Nichts Landesspezifisches wird geschrieben. Prüfen Sie jede Pflicht mit Ihrer Steuerberatung.",
+  "coverageVatFilingCatalogueOnly": "Umsatzsteuererklärung: Für dieses Land ({country}) erstellt die App keine. Fragen Sie Ihre Steuerberatung, was Sie abgeben müssen.",
   "@coverageVatFilingCatalogueOnly": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code",
     "placeholders": {
@@ -6545,7 +6605,7 @@
       }
     }
   },
-  "coverageVatFilingNeedsSetup": "Datei der Umsatzsteuererklärung: Einrichtung nötig. Ergänzen Sie die rechtlichen Angaben, die die Erklärungsdatei für {country} verlangt.",
+  "coverageVatFilingNeedsSetup": "Umsatzsteuererklärung: Die App erstellt sie, sobald die rechtlichen Angaben Ihres Unternehmens vollständig sind. Ergänzen Sie, was dieses Land ({country}) verlangt.",
   "@coverageVatFilingNeedsSetup": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country code",
     "placeholders": {
@@ -6554,7 +6614,7 @@
       }
     }
   },
-  "coverageVatFilingNotApplicable": "Datei der Umsatzsteuererklärung: nicht anwendbar. {country} besteuert Verkäufe, nicht den Mehrwert: Es gilt keine Datei einer Umsatzsteuererklärung.",
+  "coverageVatFilingNotApplicable": "Umsatzsteuererklärung: Es gibt keine. In diesem Land ({country}) werden Verkäufe besteuert, nicht der Mehrwert. Fragen Sie Ihre Steuerberatung, welche Erklärungen zur Verkaufssteuer Sie abgeben müssen.",
   "@coverageVatFilingNotApplicable": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country code",
     "placeholders": {
@@ -6563,19 +6623,19 @@
       }
     }
   },
-  "coverageVatFilingQualified": "Datei der Umsatzsteuererklärung: qualifiziert. Ihre Annahme durch die Behörde ist erfasst.",
+  "coverageVatFilingQualified": "Umsatzsteuererklärung: Die App erstellt sie, und das Finanzamt hat bereits eine aus dieser App angenommen. Sie geben sie selbst ab.",
   "@coverageVatFilingQualified": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer."
   },
-  "coverageVatFilingStale": "Datei der Umsatzsteuererklärung: Nachweis veraltet. Der erfasste Nachweis passt nicht mehr zu der Datei, die hier geschrieben wird. Prüfen Sie die Datei vor der Abgabe.",
+  "coverageVatFilingStale": "Umsatzsteuererklärung: Die App erstellt sie. Das Finanzamt hat eine aus dieser App angenommen, seitdem hat sich die Erklärung aber geändert; lesen Sie sie deshalb durch, bevor Sie sie abgeben.",
   "@coverageVatFilingStale": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module."
   },
-  "coverageVatFilingTestOnly": "Datei der Umsatzsteuererklärung: nur getestet. Sie ist hier getestet, eine Annahme durch die Behörde ist nicht erfasst. Prüfen Sie die Datei vor der Abgabe.",
+  "coverageVatFilingTestOnly": "Umsatzsteuererklärung: Die App erstellt sie. Das Finanzamt hat noch keine aus dieser App bestätigt; lesen Sie sie deshalb durch, bevor Sie sie abgeben.",
   "@coverageVatFilingTestOnly": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded."
   },
-  "coverageVatFilingUnavailable": "Datei der Umsatzsteuererklärung: nicht verfügbar. Kein installiertes Modul schreibt die Erklärungsdatei für {country}, obwohl die Steuersätze bekannt sind. Bereiten Sie die Erklärung unten vor und reichen Sie sie im Portal der Behörde ein.",
+  "coverageVatFilingUnavailable": "Umsatzsteuererklärung: Die App berechnet die Zahlen; das amtliche Formular ({country}) füllen Sie auf der Website des Finanzamts aus.",
   "@coverageVatFilingUnavailable": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country code",
     "placeholders": {
@@ -6584,7 +6644,7 @@
       }
     }
   },
-  "coverageVatFilingUnknown": "Datei der Umsatzsteuererklärung: unbekannt. Die Steuerreferenz nennt für {country} keine Umsatzsteuerregel, daher ist hier nicht bekannt, ob eine Erklärung fällig ist. Prüfen Sie die Pflicht mit Ihrer Steuerberatung.",
+  "coverageVatFilingUnknown": "Umsatzsteuererklärung: Hier steht nicht, ob dieses Land ({country}) eine verlangt. Fragen Sie Ihre Steuerberatung, und gehen Sie nicht davon aus, dass keine nötig ist.",
   "@coverageVatFilingUnknown": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country code",
     "placeholders": {
@@ -19546,7 +19606,7 @@
   "@onboardingWithTwin": {
     "description": "#987/#989 environment pairs: onboardingWithTwin"
   },
-  "onboardingWithTwinHint": "Zwei Räume gleichen Namens: einer zum Ausprobieren, einer, der echt ist. Beide gehören Ihnen.",
+  "onboardingWithTwinHint": "Zwei Arbeitsbereiche gleichen Namens: einer zum Ausprobieren, einer, der echt ist. Beide gehören Ihnen.",
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
@@ -34517,7 +34577,7 @@
   "templateRequirementsReset": "Zurücksetzen",
   "templateResultCount": "{count, plural, =0{Keine Vorlage angezeigt} one{1 Vorlage angezeigt} other{{count} Vorlagen angezeigt}}",
   "templateTinyDescription": "Genug, um ab der ersten Minute zu buchen und zu scannen.",
-  "templateTinyName": "Ein kleiner Coworking-Raum",
+  "templateTinyName": "Ein kleiner Raum",
   "templateValidatorsToChoose": "Wählen Sie in den Freigabeeinstellungen, wer {types} freigibt; diese Regeln blieben unverändert.",
   "templateWhy": "Warum diese Vorlage passt",
   "templateWhyHide": "Begründung ausblenden",

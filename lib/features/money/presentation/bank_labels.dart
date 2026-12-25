@@ -90,11 +90,9 @@ bool _isSplit(StoredBankLine line) =>
 /// How many invoices [line] paid, how much of its money they took and what is still credit; a part that awaits
 /// approval is said for the whole line.
 String _allocatedLabel(AppLocalizations l10n, StoredBankLine line, String Function(int cents) money) {
-  final said = l10n.bankLineAllocated(
-    line.allocatedInvoices,
-    money(line.allocatedCents),
-    money(line.creditLeftCents ?? 0),
-  );
+  final said = line.leftOnLineCents > 0
+      ? l10n.bankSpreadLine(line.allocatedInvoices, money(line.allocatedCents), money(line.leftOnLineCents))
+      : l10n.bankLineAllocated(line.allocatedInvoices, money(line.allocatedCents), money(line.creditLeftCents ?? 0));
   return line.allocations.any((a) => a.pending) ? l10n.bankLineAllocatedPending(said) : said;
 }
 

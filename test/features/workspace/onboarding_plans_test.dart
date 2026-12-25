@@ -179,8 +179,8 @@ void main() {
   }
 
   for (final (locale, tiny, association) in [
-    ('de', 'Ein kleiner Coworking-Raum', 'Coworking-Verein (Frankreich)'),
-    ('fr', 'Un petit espace de coworking', 'Association de coworking (France)'),
+    ('de', 'Ein kleiner Raum', 'Coworking-Verein (Frankreich)'),
+    ('fr', 'Un petit espace', 'Association de coworking (France)'),
   ]) {
     testWidgets('the built-in plans speak the language of the reader: $locale', (tester) async {
       await _pump(tester, locale: locale, repo: FakeWorkspaceRepository()..templates.add(_association));

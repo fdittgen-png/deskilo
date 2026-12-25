@@ -264,7 +264,7 @@ Sie möchten Dinge ohne Folgen ausprobieren und danach den echten Space betreibe
 
 **Zielgruppe:** Inhaber
 
-Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Wo Plätze gebucht werden, zeigt der Bildschirm **Ihr Raumplan** jeden Plan als Bild. **Leerer Plan** kommt zuerst und ist gewählt: Behalten Sie ihn, um Ihre Räume selbst zu zeichnen, oder tippen Sie auf einen fertigen Plan wie *Ein kleiner Coworking-Raum*. Ein Unternehmen ohne Plätze wird nicht nach einem Plan gefragt.
+Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Wo Plätze gebucht werden, zeigt der Bildschirm **Ihr Raumplan** jeden Plan als Bild. **Leerer Plan** kommt zuerst und ist gewählt: Behalten Sie ihn, um Ihre Räume selbst zu zeichnen, oder tippen Sie auf einen fertigen Plan wie *Ein kleiner Raum*. Ein Unternehmen ohne Plätze wird nicht nach einem Plan gefragt.
 
 <p><img src="images/setup-before-template.de.b03cfc0ae.jpg" width="280"></p>
 
@@ -272,7 +272,7 @@ Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Wo
 
 | Vorlage | Was sie einrichtet |
 |---|---|
-| Ein kleiner Coworking-Raum | Zwei Etagen, vier Tische, acht Plätze, sonst nichts: genug, um vom ersten Moment an zu buchen, zu scannen und zu stöbern. |
+| Ein kleiner Raum | Zwei Etagen, vier Tische, acht Plätze, sonst nichts: genug, um vom ersten Moment an zu buchen, zu scannen und zu stöbern. |
 | Association de coworking (France) | Halbe Tage 7:00–13:00 und 13:00–19:00 Uhr, Montag bis Freitag, Feiertage, Mitgliedschaften zu 50 % und 100 %, zwei Vorauszahlungsblöcke mit halben Tagen (10 und 20), Vorstandsrollen (Schatzmeister, Schriftführer, Raumwart), ein Kalender für Bestätigungen und zwei buchungsbereite Etagen. Sie stellt außerdem die Sprache des Arbeitsbereichs auf Französisch und die Umsatzsteuerregelung auf *nicht umsatzsteuerpflichtig*; nur drei Wörter werden umbenannt (Place, Étage, Réservations). Der Name der Vorlage ist in jeder App-Sprache französisch. |
 
 **Gut zu wissen**
@@ -758,7 +758,7 @@ Eine Stufe ist ein Schritt innerhalb eines Prozesses; eine Ergänzung ist eine F
 
 **Zielgruppe:** Inhaber
 
-Sie betreiben eine Handvoll Tische oder Räume, die gebucht werden, und sonst noch nichts. Erstellen Sie den Space und behalten Sie unter **Ihr Raumplan** **Leerer Plan** oder wählen Sie „Ein kleiner Coworking-Raum“: zwei Etagen, vier Tische und acht Plätze, genug zum Buchen, Scannen und Stöbern.
+Sie betreiben eine Handvoll Tische oder Räume, die gebucht werden, und sonst noch nichts. Erstellen Sie den Space und behalten Sie unter **Ihr Raumplan** **Leerer Plan** oder wählen Sie „Ein kleiner Raum“: zwei Etagen, vier Tische und acht Plätze, genug zum Buchen, Scannen und Stöbern.
 
 Die Vorlage schaltet keine Funktionen, der Space hat also genau die 45 Kernfunktionen aus [Kern und Plattform](#kern-und-plattform-was-ein-neuer-space-hat). Darüber hinaus ist nichts eingeschaltet. Lassen Sie für dieses Profil den Rest in Ruhe:
 

@@ -455,6 +455,7 @@ class FakeBankStatementRepository
 
   /// #4053 — whether [lineId] may be matched now: another hand may have
   /// settled it since the list was read.
+  @override
   bool Function(String lineId) mayMatch = (_) => true;
 
   @override

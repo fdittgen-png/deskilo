@@ -4425,11 +4425,14 @@
       }
     }
   },
-  "bankBatchLineRefused": "{invoice}: not confirmed. Match this movement by itself.",
-  "@bankBatchLineRefused": {
-    "description": "#4053 — the matches by reference shown before they are confirmed: bankBatchLineRefused.",
+  "bankBatchLineNotSaved": "{invoice}: not confirmed. {reason}",
+  "@bankBatchLineNotSaved": {
+    "description": "One match of the batch that was not saved, with the reason.",
     "placeholders": {
       "invoice": {
+        "type": "String"
+      },
+      "reason": {
         "type": "String"
       }
     }
@@ -4471,6 +4474,15 @@
       }
     }
   },
+  "bankBillApprovedNotMatched": "The bill is approved. The movement is not matched to it yet. {why}",
+  "@bankBillApprovedNotMatched": {
+    "description": "Says that the approval went through and the match did not. The reason is a whole sentence.",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
   "bankBillBasisIban": "suggested: the supplier's IBAN",
   "@bankBillBasisIban": {
     "description": "#5136 4a Why a bill is suggested: the supplier's bank account is the one the money went to."
@@ -4479,6 +4491,141 @@
   "@bankBillBasisName": {
     "description": "#5136 4a Why a bill is suggested: the line names the supplier."
   },
+  "bankBillChanged": "The bill was changed meanwhile. Look at it again.",
+  "@bankBillChanged": {
+    "description": "On a bank movement: somebody changed the bill between the reader's look and the press, so nothing was approved. The bill as it is now stands below."
+  },
+  "bankBillHigher": "The bill is {amount} higher.",
+  "@bankBillHigher": {
+    "description": "On a bank movement: the bill is over more than is left of the movement. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankBillLower": "The bill is {amount} lower.",
+  "@bankBillLower": {
+    "description": "On a bank movement: the bill is over less than is left of the movement. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankBillMatchNow": "Match the movement · {amount}",
+  "@bankBillMatchNow": {
+    "description": "Button after the bill was approved and the match did not go through: matches the movement. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankBillOtherCurrency": "The bill is in another currency than the movement.",
+  "@bankBillOtherCurrency": {
+    "description": "On a bank movement: the bill cannot be paid by it, because the two are in different currencies."
+  },
+  "bankBillRightAndPaid": "The bill is right and paid · {amount}",
+  "@bankBillRightAndPaid": {
+    "description": "Button on a bank movement out, and in the form of a bill recorded from it: approves the bill and matches the movement to it. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankBillWaitsFor": "Waiting for: {who} to approve the bill",
+  "@bankBillWaitsFor": {
+    "description": "On a bank movement whose bill the reader may not approve. The names arrive joined.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "bankCheckAddsUp": "It adds up",
+  "@bankCheckAddsUp": {
+    "description": "The figures of the statement add up."
+  },
+  "bankCheckDiffers": "It does not add up: {amount} apart",
+  "@bankCheckDiffers": {
+    "description": "The closing balance differs from opening plus movements by {amount}. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankCheckExplained": "{explained, plural, one{{explained}} other{{explained}}} of {movements, plural, one{{movements}} other{{movements}}} explained",
+  "@bankCheckExplained": {
+    "description": "How many movements of the statement wait for nobody any more.",
+    "placeholders": {
+      "explained": {
+        "type": "int"
+      },
+      "movements": {
+        "type": "int"
+      }
+    }
+  },
+  "bankCheckFirst": "The first statement of this account",
+  "@bankCheckFirst": {
+    "description": "No earlier statement of this account was imported."
+  },
+  "bankCheckFollows": "Follows the last statement",
+  "@bankCheckFollows": {
+    "description": "The statement opens with the closing balance of the one before."
+  },
+  "bankCheckMissing": "{amount} missing between two statements",
+  "@bankCheckMissing": {
+    "description": "The closing balance of the last statement and the opening balance of this one differ by {amount}. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankCheckOverlaps": "Shares days with the last statement: whether one is missing is not known.",
+  "@bankCheckOverlaps": {
+    "description": "The statement shares days with the one before, so the balances are not compared."
+  },
+  "bankCheckSum": "Opening {opening} + movements {movements} = closing {closing}",
+  "@bankCheckSum": {
+    "description": "The figures of a bank statement: opening balance, the sum of its movements, closing balance.",
+    "placeholders": {
+      "opening": {
+        "type": "String"
+      },
+      "movements": {
+        "type": "String"
+      },
+      "closing": {
+        "type": "String"
+      }
+    }
+  },
+  "bankCheckSumShared": "Another statement holds some of the same days, so the sum cannot be checked.",
+  "@bankCheckSumShared": {
+    "description": "The sum cannot be checked because an earlier statement holds some of the same days."
+  },
+  "bankCheckSumUnknown": "Movements {movements}. The bank does not state both balances, so the sum cannot be checked.",
+  "@bankCheckSumUnknown": {
+    "description": "The bank stated no opening or closing balance; the sum of the movements.",
+    "placeholders": {
+      "movements": {
+        "type": "String"
+      }
+    }
+  },
+  "bankCheckUnknown": "Whether a statement is missing before it is not known: the bank does not state both balances.",
+  "@bankCheckUnknown": {
+    "description": "One balance is not stated by the bank, so a gap between two statements cannot be seen."
+  },
+  "bankCheckWorkedOut": "The opening balance is worked out from the closing balance.",
+  "@bankCheckWorkedOut": {
+    "description": "The bank stated no opening balance; the app worked it out."
+  },
   "bankChooseMovement": "Choose a movement of money in on the left: its open invoices are listed here.",
   "@bankChooseMovement": {
     "description": "#3616 the bank statement's right pane at the desk before a movement is chosen"
@@ -4486,15 +4633,6 @@
   "bankChooseOtherEnd": "Not an invoice: other choices",
   "@bankChooseOtherEnd": {
     "description": "#5136 4b Bank page at the desk: opens the choices for money in that pays no invoice (a customer's payment, a payout, set aside)."
-  },
-  "bankConfirmReferences": "{count, plural, one{Confirm 1 match by reference} other{Confirm {count} matches by reference}}",
-  "@bankConfirmReferences": {
-    "description": "#2380 Lines sheet: confirm every match by structured reference.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
   },
   "bankConfirmedReferences": "{count, plural, one{1 payment matched.} other{{count} payments matched.}}",
   "@bankConfirmedReferences": {
@@ -5512,19 +5650,15 @@
   "@bankReconAccount": {
     "description": "#2380 partial bank reconciliation report: bankReconAccount."
   },
-  "bankReconArithmeticDifference": "Statement file arithmetic difference (supported booked movements)",
+  "bankReconArithmeticDifference": "The original file does not add up by itself; difference",
   "@bankReconArithmeticDifference": {
     "description": "#2380 statement-file arithmetic limitation: bankReconArithmeticDifference."
   },
-  "bankReconBookingDate": "Stored booking date (may default to value date)",
-  "@bankReconBookingDate": {
-    "description": "#2380 partial bank reconciliation report: bankReconBookingDate."
-  },
-  "bankReconBooksUnavailable": "Difference against books unavailable: account-linked booked opening and complete ledger facts are missing.",
+  "bankReconBooksUnavailable": "The report does not compare the bank balance with the books: the books hold no opening balance of this account.",
   "@bankReconBooksUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconBooksUnavailable."
   },
-  "bankReconClearingUnavailable": "Provider clearing unavailable: clearing opening and complete settlement facts are missing.",
+  "bankReconClearingUnavailable": "What a payment provider still holds is not in this report.",
   "@bankReconClearingUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconClearingUnavailable."
   },
@@ -5532,7 +5666,7 @@
   "@bankReconClosing": {
     "description": "#2380 partial bank reconciliation report: bankReconClosing."
   },
-  "bankReconCoverage": "Partial coverage: the bank-reported period and complete account coverage are not established.",
+  "bankReconCoverage": "Whether every movement of the account is here is not known: only the statements that were imported count.",
   "@bankReconCoverage": {
     "description": "#2380 partial bank reconciliation report: bankReconCoverage."
   },
@@ -5540,7 +5674,7 @@
   "@bankReconCsvMappingUnavailable": {
     "description": "#2380 statement-file arithmetic limitation: bankReconCsvMappingUnavailable."
   },
-  "bankReconFileArithmeticScope": "Statement-file arithmetic compares the file balances with supported booked movements accepted by the import parser; it is not reconciliation with the books.",
+  "bankReconFileArithmeticScope": "The original file holds other movements than the ones kept here.",
   "@bankReconFileArithmeticScope": {
     "description": "#2380 scope of statement-file arithmetic, mandatory in customized output."
   },
@@ -5556,7 +5690,7 @@
   "@bankReconNotIncluded": {
     "description": "#2380 partial bank reconciliation report: bankReconNotIncluded."
   },
-  "bankReconObservedDates": "Stored movement dates",
+  "bankReconObservedDates": "Movements",
   "@bankReconObservedDates": {
     "description": "#2380 partial bank reconciliation report: bankReconObservedDates."
   },
@@ -5576,7 +5710,7 @@
   "@bankReconRequestedPeriod": {
     "description": "#2380 partial bank reconciliation report: bankReconRequestedPeriod."
   },
-  "bankReconSeparateReads": "Statements, movements and source are separate reads; this is not a frozen snapshot.",
+  "bankReconSeparateReads": "The report shows the statement as it stood when the report was made.",
   "@bankReconSeparateReads": {
     "description": "#2380 partial bank reconciliation report: bankReconSeparateReads."
   },
@@ -5604,7 +5738,7 @@
   "@bankReconUnreadable": {
     "description": "#3913 A bank reconciliation report refused because a statement or a movement of it is one this version cannot read; names the next step."
   },
-  "bankReconValueDate": "Stored value date (may default to booking date)",
+  "bankReconValueDate": "value date",
   "@bankReconValueDate": {
     "description": "#2380 partial bank reconciliation report: bankReconValueDate."
   },
@@ -5705,6 +5839,33 @@
   "bankReopenTitle": "Reopen this movement?",
   "@bankReopenTitle": {
     "description": "#5136 4b Dialog title: undo a payout's arrival or a movement set aside."
+  },
+  "bankReportMatched": "Matched ({count, plural, one{{count}} other{{count}}})",
+  "@bankReportMatched": {
+    "description": "Heading in the report of a bank statement: the movements that are matched, with their number.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bankReportOpen": "Open ({count, plural, one{{count}} other{{count}}})",
+  "@bankReportOpen": {
+    "description": "Heading in the report of a bank statement: the movements still open, with their number.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bankReportSetAside": "Set aside ({count, plural, one{{count}} other{{count}}})",
+  "@bankReportSetAside": {
+    "description": "Heading in the report of a bank statement: the movements set aside, with their number.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "bankReturnBody": "This money in may bring back a payment out of the same account. Confirmed, each payment the movement out made is undone with your reason, a bill it paid is due again, and both movements name each other. Reopening either one reopens both; the payments stay undone.",
   "@bankReturnBody": {
@@ -5895,7 +6056,7 @@
       }
     }
   },
-  "bankReviewSearch": "Search by number or customer",
+  "bankReviewSearch": "Search by name, number or amount",
   "@bankReviewSearch": {
     "description": "Label of the search over invoices."
   },
@@ -5992,6 +6153,47 @@
   "@bankSplitReviewTitle": {
     "description": "Title of the review of a payment from the bank."
   },
+  "bankSpreadLine": "{count, plural, one{{count} invoice} other{{count} invoices}} · {allocated} allocated · {free} free",
+  "@bankSpreadLine": {
+    "description": "A bank movement that several customers share, in the list: how many invoices it paid, how much of its money they took, and how much is free for any customer. {allocated} and {free} arrive formatted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "allocated": {
+        "type": "String"
+      },
+      "free": {
+        "type": "String"
+      }
+    }
+  },
+  "bankSpreadPaid": "Paid so far",
+  "@bankSpreadPaid": {
+    "description": "Heading over the invoices a bank movement paid already, in its review."
+  },
+  "bankSpreadRestFree": "{amount} stays free on this movement. It can pay an invoice of any customer later.",
+  "@bankSpreadRestFree": {
+    "description": "In the review of a bank movement with several customers: what no invoice takes stays on the movement and is no customer's credit. {amount} arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankSpreadStillFree": "{amount} still free",
+  "@bankSpreadStillFree": {
+    "description": "End of the message after a bank movement was given to several customers in part. {amount} arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankSpreadUndoBody": "Only this part is undone: the invoice owes it again, and the money is free for any customer. The other invoices of this movement stay as they are. The part and why it was undone stay on record.",
+  "@bankSpreadUndoBody": {
+    "description": "What undoing one part of a bank movement shared by several customers does."
+  },
   "bankStatementCounts": "{count, plural, one{1 movement} other{{count} movements}}, {open, plural, one{{open} to do} other{{open} to do}}",
   "@bankStatementCounts": {
     "description": "#2380 Bank statements: the movements of one statement and how many still wait.",
@@ -6062,6 +6264,18 @@
   "bankSupplierRefundUndo": "Undo the refund",
   "@bankSupplierRefundUndo": {
     "description": "Button: take back the refunds a movement carries."
+  },
+  "bankSureConfirm": "{count, plural, one{Confirm the sure match · {total}} other{Confirm the {count} sure matches · {total}}}",
+  "@bankSureConfirm": {
+    "description": "Button of a statement and of the list of its sure matches: confirms them all; {total} is their sum, formatted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
   },
   "bankTakeBackBody": "The payment is reversed on the customer's account by a correction and the movement is open again. Why it was taken back stays on record.",
   "@bankTakeBackBody": {
@@ -16141,6 +16355,42 @@
   "@countryNameUS": {
     "description": "Shown as the text in country names (core)."
   },
+  "countrySummaryInvoicesOnly": "{country}: invoices are ready here. Ask your tax adviser about the VAT return and e-invoices; the app writes neither for this country yet.",
+  "@countrySummaryInvoicesOnly": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does only the invoices. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryNoVatReturn": "{country}: invoices and e-invoices are ready here. There is no VAT return.",
+  "@countrySummaryNoVatReturn": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice and the country has no VAT return. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryOwnReturn": "{country}: invoices and e-invoices are ready here. You fill in the VAT return on the tax office's own site.",
+  "@countrySummaryOwnReturn": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice, the VAT return is filled in on the official site. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryReady": "{country}: invoices, e-invoices and the VAT return are ready here. You send the return to the tax office yourself.",
+  "@countrySummaryReady": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the VAT return and the e-invoice. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
   "countryUnknownRecovery": "This workspace's country ({code}) is not in this app's list. The details that depend on it are not offered: choose the country in the workspace settings.",
   "@countryUnknownRecovery": {
     "description": "#5115 a setting that depends on the workspace's country, whose stored code the app does not list; code is the stored value as is",
@@ -16418,7 +16668,7 @@
   "@courtesyNone": {
     "description": "#912 courtesy title: courtesyNone"
   },
-  "coverageCatalogueOnly": "{operation}: catalogue only. {country} is in the catalogue, but no module of it is installed. Check each obligation with your tax adviser.",
+  "coverageCatalogueOnly": "{operation}: the app does not do this for {country} yet. Ask your tax adviser what you have to do.",
   "@coverageCatalogueOnly": {
     "description": "#5305 country coverage of an operation: the country is in the catalogue with no installed module. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -16430,7 +16680,7 @@
       }
     }
   },
-  "coverageNeedsSetup": "{operation}: needs setup. {subject} is installed and not configured in this space. Enter its details in the e-invoicing platform settings.",
+  "coverageNeedsSetup": "{operation}: the app can do this ({subject}), but the details it needs are missing. Enter them in the e-invoicing platform settings.",
   "@coverageNeedsSetup": {
     "description": "#5305 country coverage of an operation: the connector is installed and this space has not configured it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -16442,7 +16692,7 @@
       }
     }
   },
-  "coverageNotApplicable": "{operation}: not applicable. The rule does not apply in {country}.",
+  "coverageNotApplicable": "{operation}: this does not apply in {country}. There is nothing for you to do.",
   "@coverageNotApplicable": {
     "description": "#5305 country coverage of an operation: the rule does not apply in the country. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -16474,11 +16724,11 @@
   "@coverageOpDocumentFormat": {
     "description": "The operation name in a country coverage notice: the printed invoice format the country requires"
   },
-  "coverageOpEinvoiceGeneration": "E-invoice file",
+  "coverageOpEinvoiceGeneration": "E-invoice",
   "@coverageOpEinvoiceGeneration": {
     "description": "#5305 the operation name in a country coverage notice"
   },
-  "coverageOpEinvoiceTransmission": "E-invoice transmission",
+  "coverageOpEinvoiceTransmission": "Sending e-invoices",
   "@coverageOpEinvoiceTransmission": {
     "description": "#5305 the operation name in a country coverage notice"
   },
@@ -16494,7 +16744,7 @@
   "@coverageOpPayments": {
     "description": "The operation name in a country coverage notice: the payment means the country uses"
   },
-  "coverageQualified": "{operation}: qualified. It follows {subject}, and its acceptance is recorded.",
+  "coverageQualified": "{operation}: the app can do this ({subject}), and it has been confirmed.",
   "@coverageQualified": {
     "description": "#5305 country coverage of an operation: a per-country record confirms it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -16506,7 +16756,7 @@
       }
     }
   },
-  "coverageStale": "{operation}: stale. The recorded proof no longer matches {subject}. Check the result before you rely on it.",
+  "coverageStale": "{operation}: the app can do this ({subject}). It was confirmed once and has changed since, so check the result before you rely on it.",
   "@coverageStale": {
     "description": "#5305 country coverage of an operation: the recorded proof no longer matches. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -16518,11 +16768,11 @@
       }
     }
   },
-  "coverageSubjectCounterRegistry": "the server's till registry",
+  "coverageSubjectCounterRegistry": "the till rules of your country",
   "@coverageSubjectCounterRegistry": {
     "description": "#5305 what a till cell rests on, inserted as subject in the coverage sentences"
   },
-  "coverageTestOnly": "{operation}: test only. It follows {subject}; it is tested here, and no acceptance is recorded. Check the result before you rely on it.",
+  "coverageTestOnly": "{operation}: the app can do this ({subject}). Nobody official has confirmed it yet, so check the result before you rely on it.",
   "@coverageTestOnly": {
     "description": "#5305 country coverage of an operation: installed and tested; no acceptance recorded. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -16534,7 +16784,7 @@
       }
     }
   },
-  "coverageUnavailable": "{operation}: unavailable. {country} asks for it, and nothing installed here carries it. Use the authority's or a provider's own service for it.",
+  "coverageUnavailable": "{operation}: {country} has rules for it that the app does not meet yet. Use the service of the tax office or of another provider.",
   "@coverageUnavailable": {
     "description": "#5305 country coverage of an operation: the obligation is known and nothing installed carries it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -16546,7 +16796,7 @@
       }
     }
   },
-  "coverageUnknown": "{operation}: unknown. Nothing here says whether {country} requires it, which does not make it optional. Check the obligation with your tax adviser.",
+  "coverageUnknown": "{operation}: nothing here says whether {country} asks for it. Ask your tax adviser; do not take it as optional.",
   "@coverageUnknown": {
     "description": "#5305 country coverage of an operation: nothing says whether the obligation exists; never optional. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -16558,57 +16808,57 @@
       }
     }
   },
-  "coverageVatFilingCatalogueOnly": "VAT return file: catalogue only. {country} is in the catalogue, but no module of it is installed: nothing country-specific is written. Check each obligation with your tax adviser.",
+  "coverageVatFilingCatalogueOnly": "VAT return: the app writes none for {country}. Ask your tax adviser what you have to file.",
   "@coverageVatFilingCatalogueOnly": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code",
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country's name",
     "placeholders": {
       "country": {
         "type": "String"
       }
     }
   },
-  "coverageVatFilingNeedsSetup": "VAT return file: needs setup. Complete the legal identity the return file of {country} asks for.",
+  "coverageVatFilingNeedsSetup": "VAT return: the app writes it once the legal details of your business are complete. Fill in what {country} asks for.",
   "@coverageVatFilingNeedsSetup": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country code",
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country's name",
     "placeholders": {
       "country": {
         "type": "String"
       }
     }
   },
-  "coverageVatFilingNotApplicable": "VAT return file: not applicable. {country} taxes sales, not value added: no VAT return file applies.",
+  "coverageVatFilingNotApplicable": "VAT return: there is none. {country} taxes sales, not value added. Ask your tax adviser which sales tax returns you have to file.",
   "@coverageVatFilingNotApplicable": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country code",
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country's name",
     "placeholders": {
       "country": {
         "type": "String"
       }
     }
   },
-  "coverageVatFilingQualified": "VAT return file: qualified. Its acceptance by the authority is recorded.",
+  "coverageVatFilingQualified": "VAT return: the app writes it, and the tax office has accepted one from this app. You send it yourself.",
   "@coverageVatFilingQualified": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer."
   },
-  "coverageVatFilingStale": "VAT return file: stale. The recorded proof no longer matches the file written here. Check the file before you file it.",
+  "coverageVatFilingStale": "VAT return: the app writes it. The tax office accepted one from this app, but the return has changed since, so read it through before you send it.",
   "@coverageVatFilingStale": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module."
   },
-  "coverageVatFilingTestOnly": "VAT return file: test only. It is tested here, and no acceptance by the authority is recorded. Check the file before you file it.",
+  "coverageVatFilingTestOnly": "VAT return: the app writes it. The tax office has not confirmed one from this app yet, so read it through before you send it.",
   "@coverageVatFilingTestOnly": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded."
   },
-  "coverageVatFilingUnavailable": "VAT return file: unavailable. No installed module writes the return file of {country}, although its VAT rates are known. Prepare the return below and file it on the authority's own portal.",
+  "coverageVatFilingUnavailable": "VAT return: the app works out the figures; you fill in the form of {country} on the tax office's own site.",
   "@coverageVatFilingUnavailable": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country code",
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country's name",
     "placeholders": {
       "country": {
         "type": "String"
       }
     }
   },
-  "coverageVatFilingUnknown": "VAT return file: unknown. The tax reference states no VAT rule for {country}, so whether a return is due is not known here. Check the obligation with your tax adviser.",
+  "coverageVatFilingUnknown": "VAT return: nothing here says whether {country} asks for one. Ask your tax adviser; do not take it as optional.",
   "@coverageVatFilingUnknown": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country code",
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country's name",
     "placeholders": {
       "country": {
         "type": "String"

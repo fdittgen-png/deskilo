@@ -245,7 +245,7 @@ void main() {
                       onSettled: (_) {},
                     ),
                     canRecordBill: canRecordBill,
-                    canStartRecurring: canRecordBill,
+                    business: (workspaceId: '', canStartRecurring: canRecordBill, paid: null),
                   ),
                 ),
                 child: const Text('open'),

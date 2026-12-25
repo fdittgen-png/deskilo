@@ -267,9 +267,11 @@ KnownRefusal? knownRefusalOf(Object error) {
 /// The sentence for [error] when it is a known refusal, or a server that was
 /// too slow and undid everything, else null — the caller keeps its own text
 /// for everything else.
-String? knownRefusalText(AppLocalizations l10n, Object error) =>
+///
+/// While the app is filmed ([filming]) a refusal that names people names them as the pages do.
+String? knownRefusalText(AppLocalizations l10n, Object error, {bool filming = false}) =>
     _tooSlowText(l10n, error) ??
-    _featureText(l10n, error) ??
+    _featureText(l10n, error, filming: filming) ??
     switch (knownRefusalOf(error)) {
       KnownRefusal.permission => l10n.refusalPermission,
       KnownRefusal.session => l10n.refusalSession,
@@ -356,12 +358,12 @@ String? _tillInvoiceRefusalText(AppLocalizations l10n, KnownRefusal refusal) => 
     };
 
 /// #4413 -- a refusal code a feature owns, in that feature's words
-/// (lib/core/trace/feature_refusals.dart).
-String? _featureText(AppLocalizations l10n, Object error) {
+/// (lib/core/trace/feature_refusals.dart), as a filmed page says it when [filming].
+String? _featureText(AppLocalizations l10n, Object error, {required bool filming}) {
   final code = serverErrorCode(error);
   return code == null
       ? null
-      : FeatureRefusals.wordsFor(l10n, code, serverErrorDetails(error));
+      : FeatureRefusals.wordsFor(l10n, code, serverErrorDetails(error), filming: filming);
 }
 
 /// The way out of a refusal, worded by the feature that owns its code, or null.

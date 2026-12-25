@@ -30,16 +30,20 @@ abstract final class FeatureRefusals {
   static final List<RefusalWords> _words = [];
   static final List<RefusalLink> _links = [];
 
+  /// The tables for the pages of an app that is filmed: only the refusals that name people.
+  static final List<RefusalWords> _filmed = [];
+
   /// Adds a feature's table; registering the same function again changes
-  /// nothing.
-  static void register(RefusalWords words, {RefusalLink? link}) {
+  /// nothing. [filmed] words the refusals that name people while the app is filmed, and is null for every other.
+  static void register(RefusalWords words, {RefusalLink? link, RefusalWords? filmed}) {
     if (!_words.contains(words)) _words.add(words);
+    if (filmed != null && !_filmed.contains(filmed)) _filmed.add(filmed);
     if (link != null && !_links.contains(link)) _links.add(link);
   }
 
-  /// The first registered table's sentence for [code].
-  static String? wordsFor(AppLocalizations l10n, String code, String? details) {
-    for (final words in _words) {
+  /// The first registered table's sentence for [code]; while the app is filmed ([filming]) the tables for it come first.
+  static String? wordsFor(AppLocalizations l10n, String code, String? details, {bool filming = false}) {
+    for (final words in [if (filming) ..._filmed, ..._words]) {
       final said = words(l10n, code, details);
       if (said != null) return said;
     }

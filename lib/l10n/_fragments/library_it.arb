@@ -98,7 +98,7 @@
   "onboardingTemplateSetsUp": "Configura: {groups}",
   "onboardingStartFrom": "Partire da",
   "onboardingStartEmpty": "Pianta vuota",
-  "onboardingStartEmptyDesc": "Lei disegna le sue sale e le sue scrivanie, oppure le aggiunge più tardi.",
+  "onboardingStartEmptyDesc": "Lei disegna le Sue sale e le Sue scrivanie, oppure le aggiunge più tardi.",
   "libraryProcessOn": "{feature} attiva",
   "@libraryProcessOn": {
     "description": "Template apply preview (#1330): a feature the group switches on, under its process",
@@ -121,7 +121,7 @@
   "@libraryProcessTechnical": {
     "description": "Template apply preview (#1330): the heading for reserved capabilities no process lists"
   },
-  "templateTinyName": "Un piccolo spazio di coworking",
+  "templateTinyName": "Un piccolo spazio",
   "templateTinyDescription": "Quanto basta per prenotare, scansionare ed esplorare fin dal primo minuto.",
   "templateAssociationFrName": "Associazione di coworking (Francia)",
   "templateAssociationFrDescription": "Per un'associazione di coworking in Francia: mezze giornate dal lunedì al venerdì, giorni festivi, quote al 50% e al 100%, due carnet per chi non paga la quota, i ruoli del consiglio e due piani pronti da prenotare.",
