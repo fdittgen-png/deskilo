@@ -59,6 +59,7 @@ class _ViewFocusKeeperState extends State<ViewFocusKeeper> with WidgetsBindingOb
     switch (event.state) {
       case ViewFocusState.unfocused when widget.leftToNothing():
         _taken = true;
+        _held = _asked() ?? _held;
         _giveBack();
         // after the browser is done with the element it takes away
         scheduleMicrotask(_askForWindow);
@@ -70,6 +71,19 @@ class _ViewFocusKeeperState extends State<ViewFocusKeeper> with WidgetsBindingOb
     }
   }
 
+  /// What was asked to have the focus and has not got it yet; null when that is what is held. A panel asks for it while
+  /// its first frame is built, the same frame takes the pressed button away, and the focus itself moves only after it:
+  /// given back to the button, it would lie under the panel. The scopes know at once which of their children is next.
+  FocusNode? _asked() {
+    FocusNode node = FocusManager.instance.rootScope;
+    while (node is FocusScopeNode && node.focusedChild != null) {
+      node = node.focusedChild!;
+      if (node == _held) return null;
+    }
+    return node == FocusManager.instance.rootScope ? null : node;
+  }
+
+  /// Gives the focus to what is held, where that is still on the page.
   void _giveBack() {
     final held = _held;
     if (held != null && (held.context?.mounted ?? false) && held.canRequestFocus) held.requestFocus();

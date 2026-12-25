@@ -11,7 +11,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A page with a button of its own before the one that opens a panel, as the bar of the Demo stands before every page.
-Future<void> _pump(WidgetTester tester, {required bool leftToNothing}) async {
+/// [inFirstFrame] is what the browser does as soon as the panel is first drawn.
+Future<void> _pump(WidgetTester tester, {required bool leftToNothing, VoidCallback? inFirstFrame}) async {
   tester.view
     ..devicePixelRatio = 1
     ..physicalSize = const Size(1440, 900);
@@ -39,6 +40,7 @@ Future<void> _pump(WidgetTester tester, {required bool leftToNothing}) async {
   );
   _tell(tester, ViewFocusState.focused);
   await tester.tap(find.text('open'));
+  if (inFirstFrame != null) tester.binding.addPostFrameCallback((_) => inFirstFrame());
   await tester.pumpAndSettle();
   expect(find.text('panel'), findsOneWidget);
 }
@@ -71,6 +73,19 @@ void main() {
     _tell(tester, ViewFocusState.focused);
     await tester.pumpAndSettle();
     expect(FocusManager.instance.primaryFocus, before);
+    await _esc(tester);
+    expect(find.text('panel'), findsNothing);
+  });
+
+  testWidgets('Esc closes a panel whose first frame already took the pressed button away', (tester) async {
+    await _pump(
+      tester,
+      leftToNothing: true,
+      inFirstFrame: () {
+        _tell(tester, ViewFocusState.unfocused);
+        _tell(tester, ViewFocusState.focused);
+      },
+    );
     await _esc(tester);
     expect(find.text('panel'), findsNothing);
   });
