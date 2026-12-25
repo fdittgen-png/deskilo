@@ -89,7 +89,11 @@ begin
     -- put-away's own mode a receipt line must be one of this business's
     if p_mode <> 'put_away'
        and (e ? 'receipt_line_id' or e ? 'lot_group'
-            or (jsonb_typeof(e -> 'new_lot') = 'object' and (e -> 'new_lot') ?| array['cost_state', 'cost_source', 'quantity_received'])) then
+            or (jsonb_typeof(e -> 'new_lot') = 'object' and (e -> 'new_lot') ?| array['cost_state', 'cost_source', 'quantity_received']
+                -- goods already on the shelves may cost what nobody knows any more: that word, and nothing beside it
+                and not coalesce(p_reason = 'opening' and e -> 'new_lot' ->> 'cost_state' = 'unknown'
+                                 and not (e -> 'new_lot') ?| array['cost_source', 'quantity_received', 'total_cost_minor',
+                                                                   'source_currency', 'source_rate'], false))) then
       perform public.stock_config_refuse(format('lines[%s]', v_no - 1), 'malformed');
     end if;
     if p_mode = 'put_away' and nullif(e ->> 'receipt_line_id', '') is not null
@@ -175,7 +179,7 @@ begin
       raise exception 'line %: the lot is not of this item', v_no using errcode = 'DKG06';
     end if;
     if e ? 'new_lot' then
-      if p_mode not in ('generic', 'put_away') or p_reason <> 'receipt' or v_lot is not null or not v_fv
+      if p_mode not in ('generic', 'put_away') or p_reason not in ('receipt', 'opening') or v_lot is not null or not v_fv
          or jsonb_typeof(e -> 'new_lot') <> 'object'
          or (nullif(e -> 'new_lot' ->> 'total_cost_minor', '') is null
              and coalesce(e -> 'new_lot' ->> 'cost_state', 'known') <> 'unknown') then

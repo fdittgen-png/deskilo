@@ -71,6 +71,7 @@ String? featureWords(AppLocalizations l10n, WorkspaceFeature f) => switch (f) {
   WorkspaceFeature.customerQuotes => l10n.searchWordsFunctionCustomerQuotes,
   WorkspaceFeature.documents => l10n.searchWordsFunctionDocuments,
   WorkspaceFeature.dunning => l10n.searchWordsFunctionDunning,
+  WorkspaceFeature.einvoiceCustomerDelivery => l10n.searchWordsFunctionEinvoiceCustomerDelivery,
   WorkspaceFeature.employees => l10n.searchWordsFunctionEmployees,
   WorkspaceFeature.invoiceCreditNotes => l10n.searchWordsFunctionInvoiceCreditNotes,
   WorkspaceFeature.memberDataExport => l10n.searchWordsFunctionMemberDataExport,

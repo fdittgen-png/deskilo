@@ -4365,7 +4365,16 @@ Ouvrez **Stock** dans le menu, juste sous **Achats et fournisseurs**. Tout ce qu
 - **Emplacements** réunit les sites, zones, étagères et bacs avec leurs adresses.
 - **Réglages du stock** garde tous les paramètres du stock sur une page : les fonctions du stock avec leurs interrupteurs, et les règles du stock. Un réglage du stock trouvé ailleurs renvoie ici. Chaque règle se change avec son propre droit (la plupart avec **Modifier les réglages de l'espace**, les règles de comptage et de péremption avec **Entrer et sortir des marchandises du stock**) ; une règle que vous ne pouvez pas changer montre sa valeur et nomme le droit qui la change.
 
-**Quand rien n’est encore en stock.** Sans emplacement ou sans article, la page **Stock** propose **Ajouter votre premier emplacement** et **Ajouter votre premier article**. Avec les deux, elle dit *Rien n’est encore en stock.* et propose deux façons de commencer. **Saisir ce qui est sur vos étagères** ouvre un nouveau comptage de stock : choisissez l’article et l’emplacement, saisissez la quantité qui s’y trouve et enregistrez-la. Une fois le comptage appliqué, les marchandises sont en stock. Un article suivi par lot ou avec des variantes entre plutôt par une livraison. **Nouveau bon de commande** commande des marchandises à un fournisseur. Chaque bouton n’apparaît que là où sa fonction est activée (*Inventaires de stock*, *Commander auprès des fournisseurs*) et où votre rôle le permet. L’onglet vide **Mouvements** dit *Chaque livraison, transfert, vente et correction de vos marchandises apparaîtra ici.*
+**Quand rien n’est encore en stock.** Sans emplacement ou sans article, la page **Stock** propose **Ajouter votre premier emplacement** et **Ajouter votre premier article**. Avec les deux, elle dit *Rien n’est encore en stock.* et propose deux façons de commencer : **Saisir ce qui est sur vos étagères**, pour les marchandises que vous avez déjà, et **Nouveau bon de commande**, pour en commander à un fournisseur. Chaque bouton n’apparaît que si votre rôle le permet, et la commande seulement là où *Commander auprès des fournisseurs* est activé. L’onglet vide **Mouvements** dit *Chaque livraison, transfert, vente et correction de vos marchandises apparaîtra ici.*
+
+**Ce qui est sur vos étagères le premier jour.** **Saisir ce qui est sur vos étagères** affiche chaque article qui n’a jamais bougé, une ligne pour chacun. Saisissez l’emplacement, la quantité et ce qu’une unité a coûté hors TVA. Laissez le coût vide si personne ne le connaît : les marchandises sont en stock malgré tout, et la valeur du stock les nomme sous *Coût inconnu*. Un article suivi par lot, par date de péremption ou avec une puce sur chaque pièce le demande dans sa ligne, et chaque variante a sa propre ligne. **Confirmer** enregistre ce que vous avez saisi ; une ligne qui ne peut pas être enregistrée reste affichée et dit pourquoi. Un article ajouté plus tard propose **Stock d'ouverture** sous **Articles** tant qu’il n’a jamais bougé.
+
+
+![](assets/help/images/user-stock-opening.fr.b4cc9279a.jpg)
+
+
+
+Saisir le stock d’ouverture demande deux droits, **Entrer et sortir des marchandises du stock** et **Approuver les ajustements de stock**. Avec le premier seul, le bouton ouvre un nouveau comptage de stock, là où *Inventaires de stock* est activé : choisissez l’article et l’emplacement, saisissez la quantité qui s’y trouve et enregistrez-la. Une fois le comptage appliqué, les marchandises sont en stock. Un comptage ne demande pas ce qu’elles ont coûté, et un article suivi par lot ou avec des variantes entre plutôt par une livraison.
 
 **Déplacer des marchandises.** Sur **Transferts**, **Déplacer des marchandises** prend un article d'un emplacement pour le mettre sur un autre. Deux emplacements d'un même site déplacent les marchandises immédiatement ; des emplacements de sites différents les chargent « en route », et elles y restent, visibles sur **Transferts**, jusqu'à leur réception par l'autre site. **Réceptionner** sur un chargement en prend tout ou partie sur un emplacement du site de destination ; ce que vous laissez de côté reste en route. Une quantité est exacte telle que vous la saisissez, et une demande de plus que le stock disponible est refusée en entier : rien ne bouge.
 
@@ -8861,7 +8870,7 @@ Vous indiquez à DesKilo où déposer vos factures sous forme de fichiers lisibl
 - Déposer le fichier est la deuxième de trois étapes : voir [Ce que l'application émet, et ce qui reste chez votre comptable](help:user.invoicing.scope).
 - En Italie, en Espagne, en Pologne et en Roumanie, aucune facture réelle n'est émise avant que l'opérateur de l'installation ait enregistré l'autorisation de production de la plateforme nationale (en Italie le SdI) : sa référence et son jour, sous **Canaux nationaux de facturation électronique**, que l'opérateur trouve derrière les trois points de [Mes lieux](app:/me/spaces). Vérifiez d'abord la connexion : **Envoyer un document de test** dans l'étape facturation électronique du guide de configuration : la facture pro forma du mois en cours d'un membre, avec un numéro de test, part vers l'environnement de test de la plateforme avec ses identifiants de test. Rien n'est émis, numéroté ni comptabilisé. Une fois la plateforme d'accord, l'étape dit que le test est accepté ; il n'ouvre pas l'émission réelle. De nouveaux identifiants ou une autre identité du vendeur demandent un nouveau test et un nouvel enregistrement. Un espace qui émettait déjà sur un test continue d'émettre jusqu'à ce que l'opérateur enregistre son autorisation.
 
-**Voir aussi:** [Envoyer une facture électronique](help:user.money.einvoice.send) · [Identité légale](help:user.money.legal.identity)
+**Voir aussi:** [Envoyer une facture électronique](help:user.money.einvoice.send) · [Recevoir les factures électroniques de vos fournisseurs](help:user.money.einvoice.receive) · [Identité légale](help:user.money.legal.identity)
 
 
 ### URL de dépôt
@@ -9054,6 +9063,52 @@ Vous voulez remettre une facture émise sous sa forme lisible par une machine.
 - Si la réponse de la plateforme se perd alors que le document a peut-être été envoyé, la facture affiche **résultat inconnu** et **Envoyer** n'est plus proposé. Vérifiez l'enregistrement de la plateforme, puis touchez **Consigner ce qui s'est passé** et indiquez ce que vous avez constaté, pourquoi vous en êtes sûr et ce que vous avez vérifié. Une personne autorisée à émettre des factures peut le faire une fois ; rien n'est envoyé par ce geste.
 
 **Voir aussi:** [La plateforme de facturation électronique](help:user.money.einvoice.overview) · [L'écran Facturation](help:user.invoicing.hub)
+
+
+### Recevoir les factures électroniques de vos fournisseurs
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Vous connectez votre plateforme française une seule fois. Ensuite, les factures électroniques de vos fournisseurs arrivent d'elles-mêmes dans DesKilo.
+
+**Étapes**
+
+1. Ouvrez [Plateforme de facturation électronique](app:/einvoice-config) et choisissez **Plateforme agréée (PA)** sous **Canal**.
+2. Sous **Plateforme française**, choisissez SUPER PDP et saisissez l'**Identifiant client** et le **Secret client** de votre compte. **Ouvrir un compte chez SUPER PDP** vous mène à sa page. Avec **Une autre plateforme avec l’interface standard**, saisissez aussi ses adresses.
+3. Touchez **Enregistrer**, puis **Vérifier la connexion**. Vous lisez à quelle entreprise appartient le compte, et s'il s'agit d'un compte réel ou d'un compte de test.
+4. Regardez **Recevoir les factures des fournisseurs**. La première vérification réussie de votre propre compte réel l'active. Avec un compte de test, activez-le vous-même.
+
+**Bon à savoir**
+
+- Tant que c'est activé, DesKilo demande chaque heure à la plateforme s'il y a de nouvelles factures. Sous l'interrupteur, vous lisez quand il a demandé pour la dernière fois, et ce qui n'a pas marché le cas échéant.
+- Si vous désactivez l'interrupteur, il le reste : une vérification ultérieure ne le réactive pas. Du côté test d'une entreprise, il est désactivé jusqu'à ce que vous l'activiez là.
+- Si la vérification dit que le numéro d'entreprise n'est pas le vôtre, utilisez le compte de votre propre entreprise, ou corrigez le numéro dans votre identité légale.
+- La réception fonctionne dès que le serveur de votre entreprise dispose de cette fonction ; d'ici là, la vérification dit que la connexion ne peut pas encore être vérifiée. **Remise des factures au client** doit être activée, et seule une personne ayant l'autorisation **Gérer les intégrations** peut connecter la plateforme.
+
+**Voir aussi:** [Factures électroniques reçues](help:user.money.einvoice.received) · [La plateforme de facturation électronique](help:user.money.einvoice.overview)
+
+
+### Factures électroniques reçues
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous trouvez les factures électroniques de vos fournisseurs au même endroit et décidez de chacune.
+
+**Étapes**
+
+1. Ouvrez **Factures électroniques reçues** depuis [Comptabilité et TVA](app:/money/accounting), ou touchez la ligne sur les factures électroniques des fournisseurs dans **Ce qui vous attend**. Si vous vous occupez aussi des connexions, la page s'appelle **Plateforme de facturation électronique** et les factures se trouvent sous les réglages.
+2. Regardez sous **Factures fournisseurs**. Ce que votre plateforme a remis est lu à l'ouverture de la page et s'y trouve avec la mention **À traiter**. Rien n'est approuvé ni payé pour autant.
+3. Touchez **Rapprocher d’une dépense** si la dépense a déjà été déposée, ou **Rejeter** et donnez un motif.
+4. Regardez aussi sous **Arrivées de votre plateforme** : ce qui s'y trouve n'est pas encore parmi vos factures, et la raison est indiquée. Touchez **Enregistrer le fichier** pour le regarder, et **Classer quand même** si la facture est bien pour vous.
+
+**Bon à savoir**
+
+- Une facture adressée à une autre entreprise est mise de côté, tout comme une facture déjà présente : même fournisseur, même numéro. Elle y attend qu'une personne décide.
+- Un fichier illisible y reste avec sa raison : un PDF sans données de facture, un fichier endommagé, des totaux qui ne concordent pas. Enregistrez le fichier et saisissez la facture à la main.
+- Votre fournisseur n'apprend pas par DesKilo que vous avez rejeté une facture. Refusez-la aussi sur votre plateforme.
+- Qui voit les finances peut lire cette page sans s'occuper des connexions. Pour classer, rapprocher et rejeter, il faut aussi l'autorisation **Approuver les dépenses** : ce qui est arrivé attend qu'une personne ayant les deux ouvre la page.
+
+**Voir aussi:** [Recevoir les factures électroniques de vos fournisseurs](help:user.money.einvoice.receive) · [La plateforme de facturation électronique](help:user.money.einvoice.overview)
 
 
 ### Le modèle PDF de facture
@@ -11804,7 +11859,7 @@ Vous voulez un seul endroit qui dise, pour les principales fonctionnalités, ce 
 | **Enregistreur de tâches** | Enregistrer et rejouer les étapes d’une tâche. | | Personne |
 | **Notifications push** | Les confirmations en attente sur le téléphone. | Le service de notifications de l’installation | Opérateur·rice |
 | **Intégration WhatsApp** | Une conversation avec un membre en un geste, le lien du groupe. | **Annuaire des membres** | Propriétaire |
-| **Remise des factures au client** | L’envoi vers la propre plateforme du client (Bêta). | **Factures**, un compte | Administrateur·rice facturation |
+| **Remise des factures au client** | L’envoi vers la propre plateforme du client, et la réception des factures électroniques de vos fournisseurs (Bêta). | **Factures**, un compte | Administrateur·rice facturation |
 | **Interface MCP** | Un assistant peut être connecté. | Une autorisation par personne, approuvée par l’installation | Propriétaire, puis Opérateur·rice |
 
 **Bon à savoir**
@@ -12447,6 +12502,35 @@ L'écran est [Identité légale et facturation électronique](app:/legal-identit
 - La personne qui ne peut pas modifier les réglages de l'entreprise lit ce qui manque et qui peut le saisir.
 
 **Voir aussi:** [Régime de TVA](help:user.money.vat.regime) · [La plateforme de facturation électronique](help:user.money.einvoice.overview) · [Type d'organisation](help:user.money.legal.seller-kind)
+
+
+### Recevoir les factures électroniques de vos fournisseurs (France)
+
+**Public:** Propriétaire
+
+Depuis septembre 2026, une entreprise en France doit pouvoir recevoir des factures électroniques. Vous choisissez une plateforme une seule fois, et les factures arrivent d'elles-mêmes dans DesKilo.
+
+**Avant de commencer**
+
+Préparez :
+
+- un compte de votre propre entreprise auprès d'une plateforme française, avec son **Identifiant client** et son **Secret client** ;
+- votre **Numéro d'immatriculation** dans votre [identité légale](app:/legal-identity) : c'est lui qui dit si une facture vous est adressée.
+
+**Étapes**
+
+1. Activez **Remise des factures au client** dans [Fonctionnalités](app:/features).
+2. Ouvrez [Plateforme de facturation électronique](app:/einvoice-config), connectez votre plateforme et touchez **Vérifier la connexion** (voir [Recevoir les factures électroniques de vos fournisseurs](help:user.money.einvoice.receive)).
+3. Vérifiez que **Recevoir les factures des fournisseurs** est activé. Une heure plus tard, la ligne en dessous dit quand la plateforme a été interrogée pour la dernière fois.
+4. Décidez qui regarde les factures qui arrivent : cette personne a besoin des autorisations **Approuver les dépenses** et **Consulter les finances de l'espace**.
+
+**Bon à savoir**
+
+- Recevoir ne dépend pas d'envoyer : vous pouvez recevoir des factures électroniques avant d'envoyer la première.
+- Un compte de test sert à essayer : aucune vraie facture n'arrive par lui.
+- La réception fonctionne dès que le serveur de votre entreprise dispose de cette fonction.
+
+**Voir aussi:** [Factures électroniques reçues](help:user.money.einvoice.received) · [Recevoir les factures électroniques de vos fournisseurs](help:user.money.einvoice.receive)
 
 
 ### Facturer à la main ou automatiquement

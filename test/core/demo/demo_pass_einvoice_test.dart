@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3963 (a) — a day pass sold and used in the reference business, in euros,
-// and an e-invoice sent through its configured generic channel with its
+// and an e-invoice sent through its French platform with its
 // receipt. The figures agree after each: the sales, the receivables and the
 // pass's record; the invoice reads sent.
 import 'package:deskilo/core/demo/demo_fixture.dart';
@@ -15,11 +15,11 @@ void main() {
     expect(await dayPassJourney(), isTrue);
   });
 
-  test('the e-invoice channel is configured and generic', () async {
+  test('the e-invoice channel is the French platform, configured', () async {
     final f = DemoFixture.build();
     final gateway = await f.money.eInvoices.fetchEInvoiceGateway('ws-1');
     expect(gateway.configured, isTrue);
-    expect(gateway.provider, EInvoiceProvider.generic);
+    expect(gateway.provider, EInvoiceProvider.frPa);
     final status = await f.money.eInvoices.fetchEInvoiceStatus('ws-1');
     expect(status.configured, isTrue);
     expect(status.fields.values.join(), isNot(contains('http://')));

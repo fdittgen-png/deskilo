@@ -79,7 +79,7 @@ Future<bool> dayPassJourney() async {
       receivableOf(f) == owedBefore + offer.priceCents;
 }
 
-/// The e-invoice channel of the reference business: configured and generic;
+/// The e-invoice channel of the reference business: its French platform, configured;
 /// one invoice already delivered, one send with its receipt, and the
 /// uncertain submission an issuer settles.
 Future<bool> eInvoiceJourney() async {
@@ -114,7 +114,7 @@ Future<bool> eInvoiceJourney() async {
     evidence: 'portal reference',
   );
   return gateway.configured &&
-      gateway.provider == EInvoiceProvider.generic &&
+      gateway.provider == EInvoiceProvider.frPa &&
       unsent &&
       delivered != null &&
       delivered.status == EInvoiceSubmissionStatus.accepted &&

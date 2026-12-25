@@ -60,6 +60,9 @@ begin
      where l.workspace_id = p_workspace_id and d.state = 'approved'
        and d.kind in ('bill', 'credit_note', 'member_receipt')
        and coalesce(d.original_date, d.received_on) between v_start and v_cut
+    union all
+    -- a cost booked from a movement of the bank
+    select b.entry_id, 'operating', b.currency, 1, b.cost, false from public.bank_line_costs(p_workspace_id, v_start, v_cut) b
   )
   select coalesce(sum(sign * cost) filter (where recognition_kind = 'operating'), 0),
          count(*) filter (where recognition_kind = 'unresolved'),

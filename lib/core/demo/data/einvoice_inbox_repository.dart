@@ -1,11 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
 import '../../../features/money/domain/einvoice_inbox.dart';
 import '../../../features/money/domain/inbound_einvoice.dart';
+import '../../codes/dk_code.dart';
 
 /// #2358 — the supplier inbox in memory: a received document waits, a
 /// decision is remembered. Demo has no filed expenses to match, so it
 /// offers no candidate.
-class FakeEInvoiceInboxRepository implements EInvoiceInboxRepository {
+class FakeEInvoiceInboxRepository with DemoEInvoiceDeliveries implements EInvoiceInboxRepository {
   final List<InboxDocument> documents = [];
 
   /// #5207 -- the purchase a document is the evidence of; the Demo's
@@ -22,15 +28,12 @@ class FakeEInvoiceInboxRepository implements EInvoiceInboxRepository {
   ];
 
   @override
-  Future<void> ingest(
-    String workspaceId,
-    String xml,
-    InboundEInvoice parsed,
-  ) async {
+  String addToInbox(InboundEInvoice parsed) {
+    final id = 'demo-inbox-${documents.length + 1}';
     documents.insert(
       0,
       InboxDocument(
-        id: 'demo-inbox-${documents.length + 1}',
+        id: id,
         number: parsed.number,
         issueDate: parsed.issueDate,
         currency: parsed.currency,
@@ -43,6 +46,7 @@ class FakeEInvoiceInboxRepository implements EInvoiceInboxRepository {
         dueDate: parsed.dueDate,
       ),
     );
+    return id;
   }
 
   @override
@@ -59,5 +63,173 @@ class FakeEInvoiceInboxRepository implements EInvoiceInboxRepository {
       status: InboxStatus.rejected,
       rejectReason: reason,
     );
+  }
+}
+
+// What the platform handed over, in memory, filed by the server's own rules: the very same document has one entry,
+// totals that differ are unreadable, another company's document and one that is here already are set aside.
+
+/// The numbers of one company as keys to compare, as the server's einvoice_company_keys gives them: 'vat:' and 'id:'
+/// without spaces, marks and case. A French VAT number also gives its SIREN, a SIRET the SIREN it begins with.
+Set<String> _companyKeys({String vatId = '', String legalId = ''}) {
+  String plain(String s) => s.replaceAll(RegExp('[^A-Za-z0-9]'), '').toUpperCase();
+  final french = RegExp(r'^FR[0-9A-Z]{2}([0-9]{9})$');
+  final register = RegExp(r'^[A-Z]*([0-9]{9})(?:[0-9]{5})?[A-Z]*$');
+  final keys = <String>{};
+  for (final (number, vat) in [(plain(vatId), true), (plain(legalId), false)]) {
+    if (number.isEmpty) continue;
+    final siren = french.firstMatch(number)?.group(1);
+    final withCountry = vat && RegExp('^[A-Z]{2}').hasMatch(number);
+    if (siren != null || withCountry) keys.add('vat:$number');
+    if (siren != null || !withCountry) keys.add('id:${siren ?? register.firstMatch(number)?.group(1) ?? number}');
+  }
+  return keys;
+}
+
+/// One document the Demo's platform handed over.
+class DemoDelivery {
+  DemoDelivery({
+    required this.id,
+    required this.arrivedAt,
+    this.fileName = '',
+    this.kind = DeliveryFileKind.xml,
+    this.bytes,
+    this.sourceXml,
+    this.state = DeliveryState.waiting,
+    this.reason,
+  });
+
+  /// An XML that waits.
+  DemoDelivery.xml(String xml, {required this.id, required this.arrivedAt, required this.fileName})
+    : kind = DeliveryFileKind.xml,
+      bytes = utf8.encode(xml),
+      sourceXml = null,
+      state = DeliveryState.waiting;
+
+  final String id;
+  final DateTime arrivedAt;
+  final String fileName;
+  final DeliveryFileKind kind;
+  final Uint8List? bytes;
+
+  /// The invoice's data of a PDF.
+  final String? sourceXml;
+  DeliveryState state;
+  DeliveryReason? reason;
+
+  /// The entry of the inbox it is filed under.
+  String? inboxId;
+
+  /// The invoice's data the server would keep.
+  String get _xml => sourceXml ?? utf8.decode(bytes ?? const []);
+}
+
+/// The deliveries of one Demo business, over the inbox they are filed in.
+mixin DemoEInvoiceDeliveries implements EInvoiceDeliveryRepository {
+  final List<DemoDelivery> deliveries = [];
+
+  /// The business's own VAT number and register number, to tell whether a document is addressed to it.
+  ({String vatId, String legalId}) Function() ownNumbers = () => (vatId: '', legalId: '');
+
+  /// The inbox entry of each document's data, and the supplier and number each entry has.
+  final Map<String, String> _entryOf = {};
+  final List<(Set<String> supplier, String number)> _known = [];
+
+  /// Puts an entry into the inbox and answers its id.
+  String addToInbox(InboundEInvoice parsed);
+
+  /// Files the delivery [id] by what its XML says, as the page does with what waits when somebody opens it.
+  Future<void> readDelivery(String id) =>
+      fileDelivery(id, parseInboundEInvoice(deliveries.singleWhere((d) => d.id == id)._xml));
+
+  /// The one way into the inbox, for an upload and for a delivery: the entry, or why there is none.
+  (String?, DeliveryReason?) _take(String xml, InboundEInvoice parsed, {required bool compare}) {
+    if (_entryOf[xml] case final entry?) return (entry, DeliveryReason.alreadyHere);
+    if (parsed.grossCents != parsed.netCents + parsed.taxCents) return (null, DeliveryReason.totalsDiffer);
+    final supplier = _companyKeys(vatId: parsed.supplierVatId);
+    final number = parsed.number.replaceAll(RegExp(r'\s'), '').toUpperCase();
+    if (compare) {
+      if (_ofAnotherCompany(parsed)) return (null, DeliveryReason.otherCompany);
+      if (_known.any((k) => k.$2 == number && k.$1.intersection(supplier).isNotEmpty)) {
+        return (null, DeliveryReason.alreadyHere);
+      }
+    }
+    _known.add((supplier, number));
+    return (_entryOf[xml] = addToInbox(parsed), null);
+  }
+
+  /// Whether the buyer named in [parsed] is another company: a number is compared only with one of its own kind.
+  bool _ofAnotherCompany(InboundEInvoice parsed) {
+    final own = ownNumbers();
+    final mine = _companyKeys(vatId: own.vatId, legalId: own.legalId);
+    final said = _companyKeys(vatId: parsed.buyerVatId, legalId: parsed.buyerLegalId);
+    String kind(String key) => key.split(':').first;
+    return said.intersection(mine).isEmpty && said.map(kind).toSet().intersection(mine.map(kind).toSet()).isNotEmpty;
+  }
+
+  /// An upload by hand, refused as the server refuses it.
+  Future<void> ingest(String workspaceId, String xml, InboundEInvoice parsed) async {
+    final (_, refusal) = _take(xml, parsed, compare: false);
+    if (refusal == null) return;
+    throw PostgrestException(message: 'not taken', code: DkCode.dki16, details: refusal.wire);
+  }
+
+  DemoDelivery _at(String id) => deliveries.firstWhere(
+    (d) => d.id == id,
+    orElse: () => throw const PostgrestException(message: 'unknown document', code: DkCode.dkn01),
+  );
+
+  /// How [d] stands, as the server answers.
+  DeliveryOutcome _outcome(DemoDelivery d) => (state: d.state, reason: d.reason);
+
+  @override
+  Future<List<EInvoiceDelivery>> fetchDeliveries(String workspaceId) async => [
+    for (final d in deliveries)
+      if (d.state != DeliveryState.filed)
+        EInvoiceDelivery(
+          id: d.id,
+          state: d.state,
+          fileName: d.fileName,
+          arrivedAt: d.arrivedAt,
+          reason: d.reason,
+          hasFile: d.bytes != null,
+        ),
+  ];
+
+  @override
+  Future<bool> arrivedByPlatform(String workspaceId, String documentId) async =>
+      deliveries.any((d) => d.inboxId == documentId);
+
+  @override
+  Future<EInvoiceDeliveryFile> fetchDeliveryFile(String deliveryId) async {
+    final d = _at(deliveryId);
+    return EInvoiceDeliveryFile(kind: d.kind, bytes: d.bytes, sourceXml: d.sourceXml);
+  }
+
+  @override
+  Future<DeliveryOutcome> fileDelivery(String deliveryId, InboundEInvoice parsed, {bool allTheSame = false}) async {
+    final d = _at(deliveryId);
+    if (d.state != DeliveryState.waiting && !(d.state == DeliveryState.setAside && allTheSame)) return _outcome(d);
+    final (entry, refusal) = _take(d._xml, parsed, compare: d.state == DeliveryState.waiting);
+    d
+      ..inboxId = entry
+      ..reason = entry == null ? refusal : null
+      ..state = entry != null
+          ? DeliveryState.filed
+          : refusal == DeliveryReason.totalsDiffer
+          ? DeliveryState.unreadable
+          : DeliveryState.setAside;
+    return _outcome(d);
+  }
+
+  @override
+  Future<DeliveryOutcome> markDeliveryUnreadable(String deliveryId, DeliveryReason reason) async {
+    final d = _at(deliveryId);
+    if (d.state == DeliveryState.waiting) {
+      d
+        ..state = DeliveryState.unreadable
+        ..reason = reason;
+    }
+    return _outcome(d);
   }
 }

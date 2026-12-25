@@ -46,6 +46,9 @@ begin
       'end_to_end_id', l.end_to_end_id, 'remittance', l.remittance,
       'kind', l.kind,
       'status', public.bank_line_status(l),
+      -- the costs and the income booked from the movement, and why an open one waits
+      'entries', public.bank_line_entries_json(l.id),
+      'to_clarify', public.bank_line_to_clarify(l),
       'resembles_line_id', l.resembles_line_id,
       'invoice_id', l.invoice_id,
       'invoice_number', (select i.number from public.invoices i where i.id = l.invoice_id),

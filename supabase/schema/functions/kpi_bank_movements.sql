@@ -49,7 +49,7 @@ begin
            public.bank_line_status(l) as status,
            exists (select 1 from public.bank_line_closures c
                     where c.id = l.closure_id and c.ending = 'set_aside' and c.kind = 'own_transfer') as own_transfer,
-           public.bank_line_left_cents(l) as left_cents
+           least(public.bank_line_left_cents(l), abs(l.amount_cents)) as left_cents
       from public.bank_statement_lines l
      where l.workspace_id = p_workspace_id and l.booking_date between v_start and v_cut
   ), per_month as (

@@ -62,6 +62,8 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/stock/reorder': {_P.viewStock, _P.manageStock, _P.managePurchases},
   // #4173 — what the goods on hand cost: who reads the finances or manages the purchases (the server asks the same).
   '/stock/value': {_P.viewFinances, _P.managePurchases},
+  // The opening stock is entered by who holds both (see [_allOf]), as the server asks.
+  '/stock/opening': {_P.manageStock, _P.approveStockAdjustments},
   // #4295 — who counts (the right countStock implies nothing else) or manages the stock.
   '/stock/cycle-counts': {_P.countStock, _P.manageStock},
   '/stock/cycle-counts/:taskId': {_P.countStock, _P.manageStock},
@@ -205,7 +207,8 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/accessories': {_P.manageServices},
   '/payment-methods': {_P.manageIntegrations},
   '/payment-config': {_P.manageIntegrations},
-  '/einvoice-config': {_P.manageIntegrations},
+  // the platform's settings, or the received invoices alone (einvoice_page.dart)
+  '/einvoice-config': {_P.manageIntegrations, _P.viewFinances},
   '/settings/assistants': {_P.manageIntegrations},
   '/settings/assistant-setup': {_P.manageIntegrations},
   '/nfc-config': {_P.operateKiosk},
@@ -234,10 +237,14 @@ Set<WorkspacePermission>? _permissionsFor(String path) {
   return null;
 }
 
+/// The screens that ask for every one of their permissions; the others ask for one of them.
+const Set<String> _allOf = {'/stock/opening'};
+
 /// Whether someone holding [held] may open [path].
 bool mayOpen(String path, Set<WorkspacePermission> held) {
   final needed = _permissionsFor(path);
-  return needed == null || needed.any(held.contains);
+  if (needed == null) return true;
+  return _allOf.any((p) => _matches(p, path)) ? held.containsAll(needed) : needed.any(held.contains);
 }
 
 /// #3926 — where the cash page goes at the desk, where its doors are menu

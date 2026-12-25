@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/realtime/saved_to.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
@@ -56,8 +57,10 @@ class StockItemAdd {
         ? (brandNew: true, service: null)
         : await showAppDialog<_Choice>(context: context, builder: (dialog) => _dialog(dialog, candidates, mayCreate));
     if (chosen == null || !context.mounted) return false;
-    final saved = chosen.brandNew ? await StockItemForms.openNew(context, _ref, workspaceId) : await _existing(context, workspaceId, chosen.service!);
-    if (saved) _ref.invalidate(stockItemsProvider(workspaceId));
+    // the form for a new item says itself what it wrote
+    if (chosen.brandNew) return StockItemForms.openNew(context, _ref, workspaceId);
+    final saved = await _existing(context, workspaceId, chosen.service!);
+    if (saved && context.mounted) unawaited(savedTo(_ref, const ['services']));
     return saved;
   }
 
