@@ -3,6 +3,7 @@
   "businessActivitiesTitle": "Welche Aktivitäten bieten Sie an?",
   "businessActivitiesHint": "Kreuzen Sie alles an, was Ihr Unternehmen gibt. Jede Aktivität wird eine Leistungskategorie mit eigenen Wörtern. Räume, Lehrkräfte und Buchungsregeln legen Sie später unter Leistungskategorien fest.",
   "businessActivityThere": "Schon vorhanden",
+  "businessActivityNameWithKind": "{starter} ({kind})",
   "businessActivitiesNotSaved": "Nicht gespeichert: {names}. Der Grund steht jeweils daneben.",
   "businessKindIsSaved": "Die Art des Geschäfts ist gespeichert.",
   "sessionStarterBeginners": "Anfänger",

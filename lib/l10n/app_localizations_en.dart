@@ -9836,6 +9836,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get businessActivitiesTitle => 'Which activities do you give?';
 
   @override
+  String businessActivityNameWithKind(String starter, String kind) {
+    return '$starter ($kind)';
+  }
+
+  @override
   String get businessActivityThere => 'Already there';
 
   @override

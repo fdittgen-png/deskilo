@@ -5055,6 +5055,7 @@
   "businessActivitiesHint": "Cochez tout ce que vous proposez. Chaque choix devient une catégorie de services avec ses propres mots. Les salles, les enseignants et les règles de réservation se règlent ensuite dans Catégories de services.",
   "businessActivitiesNotSaved": "Non enregistré : {names}. La raison est indiquée à côté.",
   "businessActivitiesTitle": "Quelles séances proposez-vous ?",
+  "businessActivityNameWithKind": "{starter} ({kind})",
   "businessActivityThere": "Déjà présent",
   "businessContractCommitmentsIntro": "Ce que le contrat attend à chaque échéance et les factures du fournisseur qui y sont rapprochées. Une facture rapprochée remplace son attente : elle n'ajoute jamais un second coût.",
   "businessEntriesTitle": "Votre activité",

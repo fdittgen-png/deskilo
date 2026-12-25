@@ -18,11 +18,15 @@ import '../../providers/session_activity_start.dart';
 import '../business_kind_names.dart';
 import '../session_variant_names.dart';
 
-/// The name [box] has as a category, in the language of [l10n].
-String activityBoxName(AppLocalizations l10n, ActivityBox box) => switch (box.starter) {
-  null => sessionVariantName(l10n, box.variant) ?? box.variant,
-  final starter => starterCategoryName(l10n, starter) ?? starter,
-};
+/// How the boxes are called in the language of [l10n].
+ActivityBoxWords activityBoxWords(AppLocalizations l10n) {
+  String kind(ActivityBox box) => sessionVariantName(l10n, box.variant) ?? box.variant;
+  String name(ActivityBox box) => switch (box.starter) {
+    null => kind(box),
+    final starter => starterCategoryName(l10n, starter) ?? starter,
+  };
+  return (name: name, nameWithKind: (box) => l10n.businessActivityNameWithKind(name(box), kind(box)));
+}
 
 /// The kinds of activity of the business [workspaceId], for [choice]; nothing until the app hands the categories over.
 class SessionActivityBoxes extends ConsumerWidget {
@@ -93,31 +97,37 @@ class SessionActivityBoxes extends ConsumerWidget {
 
   /// The box of the kind [code] and, while it is ticked or there, those of its starter categories.
   List<Widget> _boxesOf(AppLocalizations l10n, String code, List<StartedActivity> held) {
+    final words = activityBoxWords(l10n);
+    Widget tile(ActivityBox box) => _ActivityBoxTile(
+      box: box,
+      name: choice.nameOf(box, held, words),
+      there: choice.isThere(box, held, words),
+      choice: choice,
+      refresh: refresh,
+    );
     final kind = (variant: code, starter: null);
-    final there = choice.isMade(kind) || held.any((h) => h.variant == code);
     return [
-      _ActivityBoxTile(box: kind, there: there, choice: choice, refresh: refresh),
-      if (there || choice.isTicked(kind))
-        for (final starter in sessionVariants[code]!.starterCategories)
-          if ((variant: code, starter: starter) case final box)
-            _ActivityBoxTile(
-              box: box,
-              there: choice.isMade(box) || held.any((h) => h.variant == code && _sameName(h.name, activityBoxName(l10n, box))),
-              choice: choice,
-              refresh: refresh,
-            ),
+      tile(kind),
+      if (choice.isTicked(kind) || choice.isThere(kind, held, words))
+        for (final starter in sessionVariants[code]!.starterCategories) tile((variant: code, starter: starter)),
     ];
   }
-
-  /// Whether two names are one to the business: capitals and spaces around a name do not make another.
-  static bool _sameName(String a, String b) => a.trim().toLowerCase() == b.trim().toLowerCase();
 }
 
 /// One box, with what is known of it under its name: that it is there already, or why it was not saved.
 class _ActivityBoxTile extends StatelessWidget {
-  const _ActivityBoxTile({required this.box, required this.there, required this.choice, required this.refresh});
+  const _ActivityBoxTile({
+    required this.box,
+    required this.name,
+    required this.there,
+    required this.choice,
+    required this.refresh,
+  });
 
   final ActivityBox box;
+
+  /// The name it has as a category, or will get.
+  final String name;
 
   /// The business has it: it stands ticked and cannot be pressed.
   final bool there;
@@ -134,7 +144,7 @@ class _ActivityBoxTile extends StatelessWidget {
       children: [
         AppCheckbox(
           key: ValueKey(key),
-          title: activityBoxName(l10n, box),
+          title: name,
           value: there || choice.isTicked(box),
           onChanged: there
               ? null

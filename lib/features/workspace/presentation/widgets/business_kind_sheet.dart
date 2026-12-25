@@ -119,11 +119,15 @@ class BusinessKindTile extends ConsumerWidget {
     String workspaceId,
     SessionActivityChoice activities,
   ) async {
-    final boxes = activities.toMake;
     final start = ref.read(sessionActivityStartProvider(workspaceId));
-    if (boxes.isEmpty || start == null) return null;
-    for (final box in boxes) {
-      final name = activityBoxName(l10n, box);
+    if (activities.toMake.isEmpty || start == null) return null;
+    final held = start.held.value ?? const [];
+    final words = activityBoxWords(l10n);
+    // there by now, by an answer that was lost or by somebody else: nothing is left to make of it
+    activities.toMake.where((box) => activities.isThere(box, held, words)).forEach(activities.made);
+    // named together, before the first is saved: the names the boxes show
+    final names = {for (final box in activities.toMake) box: activities.nameOf(box, held, words)};
+    for (final MapEntry(key: box, value: name) in names.entries) {
       final refusal = await start.save(
         l10n,
         variant: box.variant,
@@ -134,13 +138,13 @@ class BusinessKindTile extends ConsumerWidget {
         activities.made(box);
         continue;
       }
-      activities.refused(box, refusal.text);
+      activities.refused(box, refusal.text, forGood: refusal.goOn);
       if (!refusal.goOn) break;
     }
     ref.read(sessionActivityStartProvider(workspaceId))?.readAgain();
     final left = activities.toMake;
     if (left.isEmpty) return null;
-    return l10n.businessActivitiesNotSaved([for (final box in left) activityBoxName(l10n, box)].join(', '));
+    return l10n.businessActivitiesNotSaved([for (final box in left) names[box]].join(', '));
   }
 
   /// Saves [choice], once: [activities] remembers it, so that a second try goes on with what is left. Null when saved,

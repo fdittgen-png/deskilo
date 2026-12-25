@@ -5055,6 +5055,7 @@
   "businessActivitiesHint": "Kreuzen Sie alles an, was Ihr Unternehmen gibt. Jede Aktivität wird eine Leistungskategorie mit eigenen Wörtern. Räume, Lehrkräfte und Buchungsregeln legen Sie später unter Leistungskategorien fest.",
   "businessActivitiesNotSaved": "Nicht gespeichert: {names}. Der Grund steht jeweils daneben.",
   "businessActivitiesTitle": "Welche Aktivitäten bieten Sie an?",
+  "businessActivityNameWithKind": "{starter} ({kind})",
   "businessActivityThere": "Schon vorhanden",
   "businessContractCommitmentsIntro": "Was der Vertrag zu jedem Termin erwartet und die ihm zugeordneten Rechnungen des Lieferanten. Eine zugeordnete Rechnung ersetzt ihre Erwartung: sie fügt nie einen zweiten Betrag hinzu.",
   "businessEntriesTitle": "Ihr Geschäft",

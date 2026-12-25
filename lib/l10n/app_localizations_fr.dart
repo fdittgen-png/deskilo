@@ -9942,6 +9942,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get businessActivitiesTitle => 'Quelles séances proposez-vous ?';
 
   @override
+  String businessActivityNameWithKind(String starter, String kind) {
+    return '$starter ($kind)';
+  }
+
+  @override
   String get businessActivityThere => 'Déjà présent';
 
   @override

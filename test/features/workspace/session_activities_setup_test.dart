@@ -219,6 +219,42 @@ void main() {
     });
   }
 
+  testWidgets('a starter category whose name is in use says the kind behind it, on its box and as a category', (tester) async {
+    final (_, categories) = await _open(tester, size: const Size(390, 844), held: const {'Advanced': null});
+    String name(String key) => tester.widget<AppCheckbox>(_key(key)).title!;
+    await _tap(tester, _box('martial_arts'));
+    expect(name(_box('martial_arts', 'beginners')), 'Beginners');
+    expect(name(_box('martial_arts', 'advanced')), 'Advanced (Martial arts school)', reason: 'a category has the name');
+    await _tap(tester, _box('languages'));
+    await _tap(tester, _box('languages', 'beginners'));
+    expect(name(_box('languages', 'beginners')), 'Beginners');
+    expect(name(_box('martial_arts', 'beginners')), 'Beginners (Martial arts school)', reason: 'a box above it has the name');
+    await _tap(tester, _box('martial_arts', 'beginners'));
+    await _tap(tester, _box('martial_arts', 'advanced'));
+    // the last answer is lost: the second try sends the same name again, and the first ones not at all
+    categories.loseAnswerOf = 'Advanced (Martial arts school)';
+    await _tap(tester, 'business-kind-save');
+    categories.unread = false;
+    await _tap(tester, 'business-kind-save');
+
+    expect(_key('business-kind-save'), findsNothing, reason: 'saved and closed');
+    expect(_made(categories), {
+      'Advanced': null,
+      'Language school': 'languages',
+      'Beginners': 'languages',
+      'Martial arts school': 'martial_arts',
+      'Beginners (Martial arts school)': 'martial_arts',
+      'Advanced (Martial arts school)': 'martial_arts',
+    });
+    expect(tester.takeException(), isNull);
+    // opened again, both stand there under the names they were given
+    await _tap(tester, 'business-kind-tile');
+    for (final starter in const ['beginners', 'advanced']) {
+      expect(_state(tester, _box('martial_arts', starter)), (true, false));
+    }
+    expect(name(_box('martial_arts', 'beginners')), 'Beginners (Martial arts school)');
+  });
+
   testWidgets('a second try after a lost answer makes nothing twice', (tester) async {
     final (kinds, categories) = await _open(tester);
     categories.loseAnswerOf = 'Language school';

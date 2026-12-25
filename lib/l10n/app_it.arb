@@ -5055,6 +5055,7 @@
   "businessActivitiesHint": "Seleziona tutto ciò che offri. Ogni scelta diventa una categoria di servizi con parole proprie. Sale, insegnanti e regole di prenotazione si impostano dopo in Categorie di servizi.",
   "businessActivitiesNotSaved": "Non salvato: {names}. Il motivo è indicato accanto a ciascuno.",
   "businessActivitiesTitle": "Quali corsi e sedute offri?",
+  "businessActivityNameWithKind": "{starter} ({kind})",
   "businessActivityThere": "Già presente",
   "businessContractCommitmentsIntro": "Ciò che il contratto attende a ogni scadenza e le fatture del fornitore abbinate. Una fattura abbinata sostituisce la sua attesa: non aggiunge mai un secondo costo.",
   "businessEntriesTitle": "La sua attività",

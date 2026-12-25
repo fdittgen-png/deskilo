@@ -14629,6 +14629,12 @@ abstract class AppLocalizations {
   /// **'Which activities do you give?'**
   String get businessActivitiesTitle;
 
+  /// the name of a category a kind of activity starts with, with its kind behind it, where another kind has the same name
+  ///
+  /// In en, this message translates to:
+  /// **'{starter} ({kind})'**
+  String businessActivityNameWithKind(String starter, String kind);
+
   /// the kinds of activity ticked beside the kind of business
   ///
   /// In en, this message translates to:

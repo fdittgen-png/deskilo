@@ -13050,6 +13050,18 @@
   "@businessActivitiesTitle": {
     "description": "the kinds of activity ticked beside the kind of business"
   },
+  "businessActivityNameWithKind": "{starter} ({kind})",
+  "@businessActivityNameWithKind": {
+    "description": "the name of a category a kind of activity starts with, with its kind behind it, where another kind has the same name",
+    "placeholders": {
+      "starter": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "businessActivityThere": "Already there",
   "@businessActivityThere": {
     "description": "the kinds of activity ticked beside the kind of business"

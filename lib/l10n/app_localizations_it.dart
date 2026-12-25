@@ -9916,6 +9916,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get businessActivitiesTitle => 'Quali corsi e sedute offri?';
 
   @override
+  String businessActivityNameWithKind(String starter, String kind) {
+    return '$starter ($kind)';
+  }
+
+  @override
   String get businessActivityThere => 'Già presente';
 
   @override

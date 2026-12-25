@@ -3,6 +3,7 @@
   "businessActivitiesTitle": "Quelles séances proposez-vous ?",
   "businessActivitiesHint": "Cochez tout ce que vous proposez. Chaque choix devient une catégorie de services avec ses propres mots. Les salles, les enseignants et les règles de réservation se règlent ensuite dans Catégories de services.",
   "businessActivityThere": "Déjà présent",
+  "businessActivityNameWithKind": "{starter} ({kind})",
   "businessActivitiesNotSaved": "Non enregistré : {names}. La raison est indiquée à côté.",
   "businessKindIsSaved": "Le type d’activité de l’entreprise est enregistré.",
   "sessionStarterBeginners": "Débutants",

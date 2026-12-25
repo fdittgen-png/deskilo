@@ -3,6 +3,7 @@
   "businessActivitiesTitle": "Quali corsi e sedute offri?",
   "businessActivitiesHint": "Seleziona tutto ciò che offri. Ogni scelta diventa una categoria di servizi con parole proprie. Sale, insegnanti e regole di prenotazione si impostano dopo in Categorie di servizi.",
   "businessActivityThere": "Già presente",
+  "businessActivityNameWithKind": "{starter} ({kind})",
   "businessActivitiesNotSaved": "Non salvato: {names}. Il motivo è indicato accanto a ciascuno.",
   "businessKindIsSaved": "Il tipo di attività è salvato.",
   "sessionStarterBeginners": "Principianti",

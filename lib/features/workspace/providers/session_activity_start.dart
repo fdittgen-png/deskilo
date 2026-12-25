@@ -6,9 +6,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/app_localizations.dart';
-
-/// A category that is in use: its name, and the kind of activity it is; null for one that is a name alone.
-typedef StartedActivity = ({String name, String? variant});
+import '../domain/session_activity_choice.dart' show StartedActivity;
 
 /// Why a category was not made: what to say, and whether the ones after it are worth a try (a name that is taken stops
 /// nothing else, a lost connection stops all).
