@@ -85,27 +85,22 @@ const _londonDueItems = 5;
 /// Every space of the Demo's one list: their name and id (#3867).
 final _spaces = [for (final key in DemoSpaceKey.listedAtStart) (key.label, key.id)];
 
-/// A container on the Demo looking at space [id], its overview on; as the member [as] of it, if one is named.
-Future<(ProviderContainer, Workspace)> _open(
-  DemoFixture fixture,
-  String id, {
-  Member? as,
-}) async {
+/// A container on the Demo with space [id] selected as the space switcher selects it, its overview on.
+Future<(ProviderContainer, Workspace)> _open(DemoFixture fixture, String id) async {
   final all = fixture.workspaces.workspaces;
   final i = all.indexWhere((w) => w.id == id);
   all[i] = all[i].copyWith(
     featureFlags: {...all[i].featureFlags, 'workspaceOverview': true},
   );
   final workspace = all[i];
-  final container = ProviderContainer(
-    overrides: [
-      ...demoOverrides(fixture),
-      currentWorkspaceProvider.overrideWith((ref) async => workspace),
-      if (as != null) myMemberProvider.overrideWith((ref) async => as),
-    ],
-  );
+  final container = ProviderContainer(overrides: demoOverrides(fixture));
   addTearDown(container.dispose);
-  await container.read(currentWorkspaceProvider.future);
+  // held, as the app holds them: the rights are empty until the member is read, and a figure asked before is refused
+  container.listen(myPermissionsProvider, (_, _) {});
+  await pumpEventQueue();
+  await container.read(activeWorkspaceIdProvider.notifier).select(id);
+  await pumpEventQueue();
+  expect((await container.read(myMemberProvider.future))?.workspaceId, id, reason: 'the visitor is a member there');
   // The space's own features, as the pages read them once it has loaded.
   container.read(enabledFeaturesSyncProvider);
   await container.read(enabledFeaturesProvider.future);
@@ -819,8 +814,7 @@ void main() {
       visit = DemoFixture.build()
         ..revealStudio()
         ..becomePersona(DemoPersona.owner);
-      (container, _) = await _open(visit, demoStudioSpaceId, as: visit.space(DemoSpaceKey.studio).workspaces.myMember);
-      await container.read(myMemberProvider.future);
+      (container, _) = await _open(visit, demoStudioSpaceId);
     });
 
     /// What the page of the figure [id] reads for [at], narrowed to [filter].
