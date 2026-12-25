@@ -121,4 +121,4 @@ update public.workspace_templates t set floor_plan = v.plan
  where t.key = v.key and t.owner_workspace_id is null;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1373);
+select public.set_deskilo_schema_version(1374);
