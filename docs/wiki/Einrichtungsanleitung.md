@@ -1719,6 +1719,29 @@ Sie möchten wissen, was die Umsatzsteuer von Ihnen verlangt, bevor Sie sie eins
 
 **Siehe auch:** [Steuerregime](Benutzerhandbuch#steuerregime) · [Wann die Umsatzsteuer fällig wird](Benutzerhandbuch#wann-die-umsatzsteuer-entsteht)
 
+<!-- anchor: setup.money.till-second-person -->
+### Eine zweite Person an der Kasse
+
+**Zielgruppe:** Inhaber
+
+Sie entscheiden, wann Geld die Kasse nur mit einem zweiten Augenpaar verlässt oder in ihr fehlen darf.
+
+**Schritte**
+
+1. Öffnen Sie die Einstellungen und suchen Sie **Zweite Person**.
+2. Wählen Sie **Nie**, **Immer** oder **Über der Grenze** für **Zweite Person bei einer Rückzahlung** und für **Zweite Person bei einer Kassendifferenz**.
+3. Für **Über der Grenze** geben Sie **Rückzahlungsgrenze ohne zweite Person** und **Grenze der Kassendifferenz ohne zweite Person** in Cent ein.
+4. Geben Sie mindestens zwei Personen die PIN und das Recht: Eine Rückzahlung gibt frei, wer ausgehende Zahlungen erfassen darf, eine Differenz, wer die Finanzen sehen darf.
+
+**Gut zu wissen**
+
+- Beide stehen auf **Nie**, bis Sie etwas anderes wählen: Die Kasse arbeitet dann wie bisher.
+- Ein Betrag genau in Höhe der Grenze braucht niemanden.
+- Eine an der Kasse zurückgenommene Rechnungszahlung zählt wie eine Rückzahlung.
+- Von Hand entnommenes Bargeld gehört nicht dazu: Es hat eine eigene Grenze, **Größte Entnahme ohne Freigabe**.
+- Hat nur eine Person das Recht, fährt sie allein fort, und jeder solche Fall steht im Aktivitätsprotokoll und im Prüfpfad.
+- So sieht es an der Kasse aus: [Zähldifferenz](Benutzerhandbuch#zähldifferenz)
+
 <!-- anchor: setup.money.permanent -->
 ### Was sich nicht rückgängig machen lässt
 

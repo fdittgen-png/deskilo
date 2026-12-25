@@ -4026,6 +4026,8 @@ Appuyez sur **Ouvrir la caisse**, saisissez le **Fond de caisse** (ou, si votre 
 
 Un comptage qui diffère des espèces attendues ne se ferme qu'avec son motif, que la caisse demande : un des motifs de l'entreprise pour un **Écart de comptage**. Après la fermeture, la caisse indique ce qui était attendu, ce qui a été compté et l'écart. Les paiements par carte sans réponse sont listés à part et jamais comptés comme espèces. Un comptage fermé ne change jamais : l'argent retrouvé plus tard s'enregistre par **Entrée ou sortie d'espèces** dans la session suivante de la caisse.
 
+**Une deuxième personne pour un écart.** Sous **Deuxième personne pour un écart de caisse** dans les réglages, l'entreprise choisit **Jamais**, **Toujours** ou **Au-dessus de la limite**, avec le montant dans **Limite d’écart de caisse sans deuxième personne** ; le trop compte comme le manque. Une clôture qui en demande une est refusée, et rien n'en est gardé, jusqu'à ce qu'une autre personne qui peut voir les finances saisisse son code PIN ; le comptage et son motif restent tels que vous les avez saisis. La clôture et le rapport du jour nomment ensuite qui a approuvé, ou indiquent que la décision a été prise seul parce que personne d'autre ne le pouvait. L'argent retiré à la main avec **Entrée ou sortie d'espèces** a sa propre limite, **Plus grand retrait sans autorisation** : au-delà, seule une personne qui peut enregistrer des paiements sortants l'enregistre.
+
 **Ventes pas encore envoyées**. Les espèces que cet appareil a vendues hors ligne dans la session et pas encore envoyées ne sont pas dans les espèces attendues. La fermeture dit combien de ventes et combien d'espèces attendent sur cet appareil, et qu'un écart qu'elles expliquent est cet argent ; **Les envoyer maintenant** les envoie et relit les espèces attendues. Tant qu'elles attendent, seul un responsable ferme, avec **Clôturer quand même : les ventes restent sur cet appareil pour un responsable**. La fermeture ne parle que de cet appareil : un autre appareil de la session garde ses propres ventes et les envoie lui-même.
 
 **Motifs d'espèces**. Les motifs se gèrent dans **Données de base** › **Motifs d'espèces**, où une personne qui peut configurer les caisses les modifie. Chaque entreprise a **Monnaie**, **Dépense**, **Erreur de comptage** et **Autre**, nommés par l'application dans chaque langue. **Ajouter un motif** en crée un à vous avec son **Nom** (tel que vous le tapez) et ce pour quoi il est **Utilisé pour** : **Entrée**, **Sortie** ou un **Écart de comptage**. Un motif **Archivé** n'est plus proposé ; les mouvements enregistrés avec lui le gardent. Les motifs qu'une entreprise tapait en une liste sont devenus ses motifs une fois, ses propres mots tels qu'elle les avait tapés. Fonction **Motifs d'espèces** désactivée, la caisse propose les motifs tels quels, et aucun n'est modifié. Un motif peut aussi servir à un **Prix modifié** ou à un **Écart de comptage de stock** : **Geste commercial** et **Abîmé** viennent pour un prix modifié, et **Erreur de comptage** et **Autre** servent aussi au comptage de stock. Avec **Motifs de comptage de stock** activé, un comptage qui diffère en nomme un dans **Motif** à côté de ses mots.
@@ -4139,6 +4141,8 @@ Vous encaissez par carte au comptoir, ou une vente doit être corrigée après c
 **Encaisser par carte** demande le total au terminal ; la réponse du terminal décide de la vente : **Acceptée** la conclut, **Refusée** laisse le panier à payer autrement, et **Pas de réponse** laisse la vente sous **En attente d'une réponse de carte** dans les **Tickets de caisse** (ouverts par **Tickets** depuis la caisse), où la carte n'est jamais redemandée. Qui peut voir les finances enregistre ce que le terminal a affiché, et la vente est conclue une seule fois.
 
 Les **Tickets de caisse** listent ce que la caisse a fait. **Corriger cette vente** émet une correction comme un nouveau ticket qui cite l'original, pour la quantité de chaque ligne indiquée (au plus ce qu'il reste à la ligne) avec un **Motif**. **Rembourser** rend le montant d'une correction (au plus ce qu'elle crédite) et les articles repris sont enregistrés contre elle ; rien n'est jamais rendu deux fois.
+
+**Une deuxième personne pour un remboursement.** Votre entreprise peut demander que quelqu'un d'autre approuve l'argent rendu : sous **Deuxième personne pour un remboursement** dans les réglages, c'est **Jamais** (tant que personne ne choisit autre chose), **Toujours** ou **Au-dessus de la limite**, avec le montant dans **Limite de remboursement sans deuxième personne**. Compte tout ce qui a été rendu pour la même vente, toutes corrections comprises, et pour le paiement d'une facture repris, tout ce qui a été rendu à la caisse pour cette facture. La caisse ouvre alors l'approbation : choisissez qui approuve, et cette personne saisit son code PIN sur cet appareil. Le remboursement se poursuit aussitôt. **Annuler** laisse le remboursement ouvert avec tout ce que vous avez saisi. Seules les personnes qui peuvent enregistrer des paiements sortants sont proposées, et jamais vous-même ; après plusieurs codes PIN erronés, leurs approbations sont bloquées un moment. Si personne d'autre ne peut approuver, vous poursuivez seul, et le journal d'activité et la piste d'audit l'indiquent. Une caisse sans connexion ne rend pas d'argent : le remboursement attend qu'elle soit de nouveau en ligne.
 
 ### Les pièces étiquetées en caisse
 
@@ -11055,6 +11059,28 @@ Vous voulez savoir ce que la TVA va vous demander avant de l'activer.
 - Sur le taux de TVA, un taux de 0 % indique s'il est **Taux zéro**, **Exonéré** ou **Hors du champ de la TVA** ; un taux exonéré ou hors champ choisit son **Motif d'exonération** dans une liste ; chaque service choisit l'un des taux, et deux taux ne portent jamais le même nom.
 
 **Voir aussi:** [Régime de TVA](help:user.money.vat.regime) · [Quand la TVA devient exigible](help:user.money.vat.due)
+
+### Une deuxième personne à la caisse
+
+**Public:** Propriétaire
+
+Vous décidez quand l'argent ne quitte la caisse, ou n'y manque, qu'avec un deuxième regard.
+
+**Étapes**
+
+1. Ouvrez les réglages et cherchez **Deuxième personne**.
+2. Choisissez **Jamais**, **Toujours** ou **Au-dessus de la limite** pour **Deuxième personne pour un remboursement** et pour **Deuxième personne pour un écart de caisse**.
+3. Pour **Au-dessus de la limite**, saisissez **Limite de remboursement sans deuxième personne** et **Limite d’écart de caisse sans deuxième personne**, en centimes.
+4. Donnez le code PIN et le droit à deux personnes au moins : qui peut enregistrer des paiements sortants approuve un remboursement, qui peut voir les finances approuve un écart.
+
+**Bon à savoir**
+
+- Les deux sont sur **Jamais** tant que vous ne choisissez rien d'autre : la caisse fonctionne alors comme avant.
+- Un montant égal à la limite ne demande personne.
+- Le paiement d'une facture repris à la caisse compte comme un remboursement.
+- L'argent retiré à la main n'en fait pas partie : il a sa propre limite, **Plus grand retrait sans autorisation**.
+- Si une seule personne a le droit, elle poursuit seule, et chaque cas figure dans le journal d'activité et dans la piste d'audit.
+- À la caisse : [Écart de comptage](help:user.money.till-drawer.difference)
 
 ### Ce qui ne se défait pas
 
