@@ -27,6 +27,9 @@ class TakeOnScreen extends ConsumerWidget {
   /// The page of the open business.
   const TakeOnScreen({super.key, this.inSight});
 
+  /// The part of the page's address that names [inSight], as `Routes.takeOnOf` writes it.
+  static const kindQuery = 'kind';
+
   /// The kind whose card the page opens at, for whoever comes from its empty list; null opens it at the top.
   final TakeOnKind? inSight;
 

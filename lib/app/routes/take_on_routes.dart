@@ -31,7 +31,7 @@ List<RouteBase> takeOnRoutes(RouteEnv env) => [
     path: Routes.takeOn,
     redirect: env.guard(takeOnAccess),
     builder: (context, state) =>
-        TakeOnScreen(inSight: TakeOnKind.values.asNameMap()[state.uri.queryParameters['kind']]),
+        TakeOnScreen(inSight: TakeOnKind.values.asNameMap()[state.uri.queryParameters[TakeOnScreen.kindQuery]]),
   ),
   GoRoute(
     path: '${Routes.takeOn}/:$_idParam',
