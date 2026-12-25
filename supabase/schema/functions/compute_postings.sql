@@ -440,6 +440,8 @@ begin
     -- ── a cost or an income booked from a movement, and its taking-back ──
     for pay in
       select e.id, e.direction, e.entry_day as paid_on, e.net_cents, e.deductible_cents, bl.currency, bl.reference, c.code,
+             -- without a reference of the bank the start of the entry's id, the same for the row that takes it back
+             coalesce(nullif(bl.reference, ''), left(coalesce(e.undoes_entry_id, e.id)::text, 8)) as number,
              case when e.undoes_entry_id is null then e.amount_cents else -e.amount_cents end as amount,
              case when e.undoes_entry_id is null then e.deductible_cents else -e.deductible_cents end as vat,
              case when e.deductible_cents > 0 then
@@ -464,7 +466,7 @@ begin
           || public.posting_line(p_issuer_site_id, 'bank', null, pay.paid_on, pay.amount, false);
       end if;
       v_postings := array_append(v_postings, (public.posting_entry('bank', case when pay.direction = 'income' then 'bank_income' else 'bank_cost' end,
-        pay.paid_on, pay.id, pay.reference, pay.currency, v_lines) -> 0)
+        pay.paid_on, pay.id, pay.number, pay.currency, v_lines) -> 0)
         || jsonb_build_object('value_date', pay.paid_on)
         || case when pay.reference <> '' then jsonb_build_object('bank_reference', pay.reference) else '{}'::jsonb end);
     end loop;

@@ -479,6 +479,8 @@ $b$),
 $a$, $b$    -- ── a cost or an income booked from a movement, and its taking-back ──
     for pay in
       select e.id, e.direction, e.entry_day as paid_on, e.net_cents, e.deductible_cents, bl.currency, bl.reference, c.code,
+             -- without a reference of the bank the start of the entry's id, the same for the row that takes it back
+             coalesce(nullif(bl.reference, ''), left(coalesce(e.undoes_entry_id, e.id)::text, 8)) as number,
              case when e.undoes_entry_id is null then e.amount_cents else -e.amount_cents end as amount,
              case when e.undoes_entry_id is null then e.deductible_cents else -e.deductible_cents end as vat,
              case when e.deductible_cents > 0 then
@@ -503,7 +505,7 @@ $a$, $b$    -- ── a cost or an income booked from a movement, and its taking
           || public.posting_line(p_issuer_site_id, 'bank', null, pay.paid_on, pay.amount, false);
       end if;
       v_postings := array_append(v_postings, (public.posting_entry('bank', case when pay.direction = 'income' then 'bank_income' else 'bank_cost' end,
-        pay.paid_on, pay.id, pay.reference, pay.currency, v_lines) -> 0)
+        pay.paid_on, pay.id, pay.number, pay.currency, v_lines) -> 0)
         || jsonb_build_object('value_date', pay.paid_on)
         || case when pay.reference <> '' then jsonb_build_object('bank_reference', pay.reference) else '{}'::jsonb end);
     end loop;
@@ -529,6 +531,18 @@ $b$),
   end loop;
 end
 $patch$;
+
+-- The suggested charts name an account for such income.
+-- BEGIN GENERATED SEED (dart run tool/build_tax_reference_seed.dart)
+insert into public.tax_reference
+  (domain, country, key, valid_from, value, source, confirmed)
+values
+('account_map', 'CH', 'coa/26-other_income', '1900-01-01', '{"format":"coa","role":"other_income","account":"6950","label":"Finanzertrag"}'::jsonb, 'KMU-Kontenrahmen 6950 Finanzertrag: the suggested chart names an account for income without an invoice, such as interest; not yet confirmed by an accountant', false),
+('account_map', 'DE', 'coa/26-other_income', '1900-01-01', '{"format":"coa","role":"other_income","account":"2650","label":"Sonstige Zinsen und ähnliche Erträge"}'::jsonb, 'DATEV SKR03 2650 Sonstige Zinsen und ähnliche Erträge: the suggested chart names an account for income without an invoice, such as interest; not yet confirmed by an accountant', false),
+('account_map', 'ES', 'coa/06-other_income', '1900-01-01', '{"format":"coa","role":"other_income","account":"769","label":"Otros ingresos financieros"}'::jsonb, 'PGC 769 Otros ingresos financieros: the suggested chart names an account for income without an invoice, such as interest; not yet confirmed by an accountant', false),
+('account_map', 'FR', 'coa/26-other_income', '1900-01-01', '{"format":"coa","role":"other_income","account":"768000","label":"Autres produits financiers"}'::jsonb, 'PCG 768 Autres produits financiers: the suggested chart names an account for income without an invoice, such as interest; not yet confirmed by an accountant', false)
+on conflict (domain, country, key, valid_from) do nothing;
+-- END GENERATED SEED
 
 -- ── The cost figures ────────────────────────────────────────────────────────
 -- What the costs booked from the bank come to between two days, one row per entry that stands: the net plus the tax that

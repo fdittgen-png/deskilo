@@ -5,7 +5,7 @@
 -- 250.00. The limit of the business for one person, the same request twice, rights, another business's category, every
 -- function that writes on a movement on one that carries an entry, a movement to clarify, and what happened last time.
 begin;
-select plan(123);
+select plan(124);
 
 create or replace function pg_temp.v(p_key text) returns text language sql as $v$ select current_setting('be.' || p_key) $v$;
 create or replace function pg_temp.keep(p_key text, p_value text) returns void language sql as $k$ select set_config('be.' || p_key, p_value, false) $k$;
@@ -297,6 +297,8 @@ select is(pg_temp.book('payer', 'charge', 'cat') ->> 'status', 'reconciled', '18
 select is(pg_temp.posted('bank_cost'), 'bank 0/1890, expenses 1890/0', '18.90 are in the postings of their day');
 select is(pg_temp.unbook('payer', 'charge') ->> 'status', 'open', 'undone');
 select is(pg_temp.posted('bank_cost'), 'bank 1890/1890, expenses 1890/1890', 'the undoing posts the reverse on the same day');
+select is((select count(distinct p ->> 'document_number') || ' for ' || count(*) from jsonb_array_elements(public.compute_postings(pg_temp.v('ws')::uuid, pg_temp.v('site')::uuid, pg_temp.v('day')::date, pg_temp.v('day')::date) -> 'postings') p
+            where p ->> 'kind' = 'bank_cost' and p ->> 'document_number' <> ''), '1 for 2', 'both carry one number, for the bank gave none');
 select is(pg_temp.book('payer', 'vat', 'cat', 'rate') ->> 'status', 'reconciled', '108.10 with their tax');
 select is(pg_temp.posted('bank_cost'), 'bank 1890/12700, expenses 11890/1890, vat_input 810/0', 'the tax is apart from the cost');
 select is((select row(count(*), sum(gross_cents), sum(net_cents))::text from public.vat_input_amounts(pg_temp.v('ws')::uuid, pg_temp.v('day')::date, pg_temp.v('day')::date)), '(1,10810,10000)', 'the return counts the tax');

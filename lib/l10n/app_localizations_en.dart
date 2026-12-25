@@ -879,6 +879,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acctKindAcquisitionTax => 'Acquisition tax';
 
   @override
+  String get acctKindBankCost => 'Cost from a bank movement';
+
+  @override
+  String get acctKindBankIncome => 'Income from a bank movement';
+
+  @override
   String get acctKindCreditNote => 'Credit note';
 
   @override
@@ -8842,6 +8848,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bookRoleMappedUnreadable =>
       'Mapped to an account this version of the app cannot read.';
+
+  @override
+  String get bookRoleOtherIncome => 'Other income';
 
   @override
   String get bookRolePrepayments => 'Prepaid expenses';

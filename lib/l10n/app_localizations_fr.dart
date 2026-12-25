@@ -888,6 +888,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get acctKindAcquisitionTax => 'Impôt sur les acquisitions';
 
   @override
+  String get acctKindBankCost => 'Charge d\'un mouvement bancaire';
+
+  @override
+  String get acctKindBankIncome => 'Produit d\'un mouvement bancaire';
+
+  @override
   String get acctKindCreditNote => 'Avoir';
 
   @override
@@ -8936,6 +8942,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bookRoleMappedUnreadable =>
       'Associé à un compte que cette version de l\'application ne peut pas lire.';
+
+  @override
+  String get bookRoleOtherIncome => 'Autres produits';
 
   @override
   String get bookRolePrepayments => 'Charges constatées d\'avance';

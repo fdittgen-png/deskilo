@@ -125,7 +125,12 @@ enum PostingKind {
 
   /// #3152 (0622) — the acquisition tax of a service bought abroad: input
   /// VAT for its deductible share, output VAT for the tax owed.
-  acquisitionTax('acquisition_tax');
+  acquisitionTax('acquisition_tax'),
+
+  /// A cost and an income booked from a movement of the bank, without a bill
+  /// or an invoice.
+  bankCost('bank_cost'),
+  bankIncome('bank_income');
 
   const PostingKind(this.wire);
   final String wire;
