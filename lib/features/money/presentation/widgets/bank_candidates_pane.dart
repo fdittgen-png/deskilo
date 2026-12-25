@@ -12,6 +12,7 @@ import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_split_proposal.dart';
 import 'bank_invoice_list.dart';
 import 'bank_split_review.dart' show bankDeclaredChoice;
+import 'bank_spread_parts.dart' show bankSetNames;
 import 'bank_supplier_refund_dialog.dart';
 
 /// The right half of the desk for [item]; every row is a proposal that the
@@ -69,7 +70,7 @@ class BankCandidatesPane extends StatelessWidget {
             key: const ValueKey('bank-candidate-set'),
             leading: const Icon(Icons.auto_awesome_outlined),
             title: Text(l10n.bankReviewSet(set.length, money(proposal.appliedCents))),
-            subtitle: Text(set.map((p) => p.number).join(', ')),
+            subtitle: Text(bankSetNames(proposal)),
             onTap: decide,
           ),
         for (final i in bankInvoicesFor(item, open))

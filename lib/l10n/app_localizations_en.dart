@@ -4629,7 +4629,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bankReviewSearch => 'Search by number or customer';
+  String get bankReviewSearch => 'Search by name, number or amount';
 
   @override
   String bankReviewSet(int count, String amount) {
@@ -4698,6 +4698,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankSplitReviewTitle => 'Review the payment';
+
+  @override
+  String bankSpreadLine(int count, String allocated, String free) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invoices',
+      one: '$count invoice',
+    );
+    return '$_temp0 · $allocated allocated · $free free';
+  }
+
+  @override
+  String get bankSpreadPaid => 'Paid so far';
+
+  @override
+  String bankSpreadRestFree(String amount) {
+    return '$amount stays free on this movement. It can pay an invoice of any customer later.';
+  }
+
+  @override
+  String bankSpreadStillFree(String amount) {
+    return '$amount still free';
+  }
+
+  @override
+  String get bankSpreadUndoBody =>
+      'Only this part is undone: the invoice owes it again, and the money is free for any customer. The other invoices of this movement stay as they are. The part and why it was undone stay on record.';
 
   @override
   String bankStatementCounts(int count, int open) {

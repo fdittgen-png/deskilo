@@ -1,0 +1,8 @@
+{
+  "@@locale": "es",
+  "bankSpreadLine": "{count, plural, one{{count} factura} other{{count} facturas}} · {allocated} asignados · {free} libres",
+  "bankSpreadRestFree": "{amount} quedan libres en este movimiento. Podrá pagar con ellos una factura de cualquier cliente más adelante.",
+  "bankSpreadStillFree": "{amount} aún libres",
+  "bankSpreadUndoBody": "Solo se deshace esta parte: la factura vuelve a deberla y el dinero queda libre para cualquier cliente. Las demás facturas de este movimiento quedan como están. La parte y el motivo por el que se deshizo quedan registrados.",
+  "bankSpreadPaid": "Pagado hasta ahora"
+}

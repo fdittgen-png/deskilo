@@ -225,7 +225,7 @@ void main() {
     expect(key('bank-customer-group-m2'), findsOneWidget);
     await tap(tester, key('bank-match-invoice-id-B1'));
     await tap(tester, key('bank-review-add'));
-    expect(key('bank-match-invoice-id-A1'), findsNothing, reason: 'one payment pays one customer');
+    expect(key('bank-match-invoice-id-A1'), findsOneWidget, reason: 'an invoice of any customer can join');
     await tap(tester, key('bank-match-invoice-id-B2'));
     expect(find.text('Confirm €150.00 for 2 invoices'), findsOneWidget);
     await tap(tester, key('bank-review-change-customer'));

@@ -39,6 +39,7 @@ import 'bank_payer_dialog.dart';
 import 'bank_review_sending.dart';
 import 'bank_split_review.dart';
 import 'bank_split_review_parts.dart' show BankOtherEnd;
+import 'bank_spread_parts.dart' show bankPartName;
 import 'bank_supplier_refund_dialog.dart';
 import 'purchase_dialogs.dart' show showPurchaseBillDialog;
 import 'recurring_cost_form.dart';
@@ -166,7 +167,8 @@ Future<Future<void> Function()?> _undoPart(BuildContext context, BankLineAsk ask
     context,
     ask: BankUndoAsk(
       ofMatch: true,
-      part: (number: parts.first.number, amount: appFormatOf(context).moneyIn(line.currency).formatMinor(cents)),
+      ofSpread: line.isSpread,
+      part: (number: line.isSpread ? bankPartName(parts.first.customer, parts.first.number) : parts.first.number, amount: appFormatOf(context).moneyIn(line.currency).formatMinor(cents)),
     ),
   );
   if (undo == null) return null;
@@ -399,6 +401,9 @@ Future<Future<void> Function()?> _askOther(BuildContext context, BankLineAsk ask
       return () => commands.linkPayout(line, payout: payout, requestId: requestId);
     case BankOtherEnd.setAside:
       return _askSetAside(context, commands, line);
+    case BankOtherEnd.takeBack:
+      // Where it paid invoices the breakdown has the undo of each; else the payment itself goes.
+      return line.allocations.isEmpty ? _undoIn(context, ask, takeBack: true) : _askAllocated(context, ask);
   }
 }
 

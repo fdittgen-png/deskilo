@@ -6056,7 +6056,7 @@
       }
     }
   },
-  "bankReviewSearch": "Search by number or customer",
+  "bankReviewSearch": "Search by name, number or amount",
   "@bankReviewSearch": {
     "description": "Label of the search over invoices."
   },
@@ -6152,6 +6152,47 @@
   "bankSplitReviewTitle": "Review the payment",
   "@bankSplitReviewTitle": {
     "description": "Title of the review of a payment from the bank."
+  },
+  "bankSpreadLine": "{count, plural, one{{count} invoice} other{{count} invoices}} · {allocated} allocated · {free} free",
+  "@bankSpreadLine": {
+    "description": "A bank movement that several customers share, in the list: how many invoices it paid, how much of its money they took, and how much is free for any customer. {allocated} and {free} arrive formatted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "allocated": {
+        "type": "String"
+      },
+      "free": {
+        "type": "String"
+      }
+    }
+  },
+  "bankSpreadPaid": "Paid so far",
+  "@bankSpreadPaid": {
+    "description": "Heading over the invoices a bank movement paid already, in its review."
+  },
+  "bankSpreadRestFree": "{amount} stays free on this movement. It can pay an invoice of any customer later.",
+  "@bankSpreadRestFree": {
+    "description": "In the review of a bank movement with several customers: what no invoice takes stays on the movement and is no customer's credit. {amount} arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankSpreadStillFree": "{amount} still free",
+  "@bankSpreadStillFree": {
+    "description": "End of the message after a bank movement was given to several customers in part. {amount} arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankSpreadUndoBody": "Only this part is undone: the invoice owes it again, and the money is free for any customer. The other invoices of this movement stay as they are. The part and why it was undone stay on record.",
+  "@bankSpreadUndoBody": {
+    "description": "What undoing one part of a bank movement shared by several customers does."
   },
   "bankStatementCounts": "{count, plural, one{1 movement} other{{count} movements}}, {open, plural, one{{open} to do} other{{open} to do}}",
   "@bankStatementCounts": {

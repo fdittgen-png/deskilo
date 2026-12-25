@@ -6867,7 +6867,7 @@ abstract class AppLocalizations {
   /// Label of the search over invoices.
   ///
   /// In en, this message translates to:
-  /// **'Search by number or customer'**
+  /// **'Search by name, number or amount'**
   String get bankReviewSearch;
 
   /// Invoices that together owe exactly what was received. Every amount arrives formatted.
@@ -6977,6 +6977,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Review the payment'**
   String get bankSplitReviewTitle;
+
+  /// A bank movement that several customers share, in the list: how many invoices it paid, how much of its money they took, and how much is free for any customer. {allocated} and {free} arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} invoice} other{{count} invoices}} · {allocated} allocated · {free} free'**
+  String bankSpreadLine(int count, String allocated, String free);
+
+  /// Heading over the invoices a bank movement paid already, in its review.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid so far'**
+  String get bankSpreadPaid;
+
+  /// In the review of a bank movement with several customers: what no invoice takes stays on the movement and is no customer's credit. {amount} arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} stays free on this movement. It can pay an invoice of any customer later.'**
+  String bankSpreadRestFree(String amount);
+
+  /// End of the message after a bank movement was given to several customers in part. {amount} arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} still free'**
+  String bankSpreadStillFree(String amount);
+
+  /// What undoing one part of a bank movement shared by several customers does.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this part is undone: the invoice owes it again, and the money is free for any customer. The other invoices of this movement stay as they are. The part and why it was undone stay on record.'**
+  String get bankSpreadUndoBody;
 
   /// #2380 Bank statements: the movements of one statement and how many still wait.
   ///
