@@ -54,9 +54,9 @@ $as_owner
 select public.session_entitlement_sell_v1('$ws', '$(uid)', '$person', '$product', 'settled', null);
 commit;
 insert into public.invoice_matches (workspace_id, invoice_id, paid_cents, resolution, status)
-select '$ws', source_invoice_id, 10000, 'exact', 'confirmed' from public.session_entitlements where workspace_id = '$ws';
+select '$ws', source_invoice_id, 10000, 'exact', 'confirmed' from public.session_entitlements where workspace_id = '$ws' and source_kind = 'sale';
 SQL
-invoice=$(q "select source_invoice_id from public.session_entitlements where workspace_id = '$ws'")
+invoice=$(q "select source_invoice_id from public.session_entitlements where workspace_id = '$ws' and source_kind = 'sale'")
 line=$(q "select lines #>> '{0,commercial,line_id}' from public.invoices where id = '$invoice'")
 book() { echo "select public.book_session_once('$ws', '$(uid)', '$1', '$person')::text;"; }
 credit() { echo "select public.issue_invoice_credit_note_v1('$ws', '$invoice', '$(uid)', '[{\"line_id\": \"$line\", \"quantity\": \"$1\"}]'::jsonb)::text;"; }
@@ -108,7 +108,7 @@ SQL
 race uses "$(book "$first")" "$(book "$second")"
 expect "the first class has its share" "$(worth "$first")" "3333"
 expect "the second class has the share of a second one" "$(worth "$second")" "3333"
-expect "each booking took one class from the pass" "$(q "select sessions_left from public.session_entitlements where workspace_id = '$ws'")" "1"
+expect "each booking took one class from the pass" "$(q "select sessions_left from public.session_entitlements where workspace_id = '$ws' and source_kind = 'sale'")" "1"
 echo "uses: the second booking waited for the pass and took the next share"
 
 # (C) a credit under way, then a class
