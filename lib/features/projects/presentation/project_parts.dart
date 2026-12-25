@@ -9,6 +9,7 @@ import '../domain/project.dart';
 import '../domain/project_rules.dart';
 import 'project_contacts.dart';
 import 'project_entry_card.dart';
+import 'project_people_shown.dart';
 import 'project_words.dart';
 
 /// The open project as its page shows it.
@@ -18,7 +19,7 @@ class ProjectShown {
     required this.entries,
     required this.contacts,
     required this.today,
-    this.leadName,
+    this.people = const ProjectPeopleShown(),
   });
 
   final Project project;
@@ -30,8 +31,8 @@ class ProjectShown {
   /// The day in the business, `yyyy-mm-dd`.
   final String today;
 
-  /// Who leads it; null for nobody, and while the name is not known.
-  final String? leadName;
+  /// Who leads it and who does its work, by name.
+  final ProjectPeopleShown people;
 
   /// The supplier of [e] by name, when the person may see it.
   String? supplierOf(ProjectEntry e) => contacts.suppliers[e.supplier];
@@ -90,13 +91,13 @@ class ProjectWorkPart extends StatelessWidget {
           ],
         ),
         for (final e in projectWork(shown.entries))
-          ProjectEntryCard(entry: e, supplier: shown.supplierOf(e), actions: actions.entry),
+          ProjectEntryCard(entry: e, supplier: shown.supplierOf(e), people: shown.people, actions: actions.entry),
       ],
     );
   }
 }
 
-/// The people of a project: its customer, who leads it, and the partners with what they do.
+/// The people of a project: its customer, who leads it, the members and then the suppliers, each with what they do.
 class ProjectTeamPart extends StatelessWidget {
   const ProjectTeamPart({super.key, required this.shown, required this.actions});
 
@@ -109,15 +110,15 @@ class ProjectTeamPart extends StatelessWidget {
     final project = shown.project;
     // a name that is not known is left out: the page says when names could not be read
     final customer = projectCustomerText(l10n, project, shown.contacts.customers);
-    final lead = project.lead == null ? l10n.visibilityNobody : shown.leadName;
+    final lead = project.lead == null ? l10n.visibilityNobody : shown.people.leadName;
+    final team = shown.entries.where((e) => e.kind == ProjectKind.partner);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (customer.isNotEmpty) _Person(name: customer, role: l10n.invoicingColCustomer),
         if (lead != null) _Person(name: lead, role: l10n.projectsFieldLead),
-        for (final e in shown.entries)
-          if (e.kind == ProjectKind.partner)
-            ProjectEntryCard(entry: e, supplier: shown.supplierOf(e), actions: actions.entry),
+        for (final e in team.where((e) => e.worker != null).followedBy(team.where((e) => e.worker == null)))
+          ProjectEntryCard(entry: e, supplier: shown.supplierOf(e), people: shown.people, actions: actions.entry),
         const SizedBox(height: AppSpacing.sm),
         FilledButton.tonalIcon(
           key: const ValueKey('project-team-add'),

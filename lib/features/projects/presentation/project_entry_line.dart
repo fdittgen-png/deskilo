@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The line under an entry of a project: its day, what it sells for and how that comes about, and what it costs.
+// The line under an entry of a project: its day, what it sells for and how that comes about, what it costs, who does it
+// and when it was done.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies, ExactDecimal;
 
 import '../../../core/i18n/app_format.dart';
@@ -12,9 +13,17 @@ import 'project_time_words.dart';
 import 'project_words.dart';
 
 /// "12 Dec 2026 · 16 h × €80.00 = €1,280.00 · cost €840.00 (Atelier Plume)" for [e]; [supplier] is the name of who does
-/// it, when the person may see it. A cost from before, which holds the VAT, says so. An entry of a kind this app does not
+/// it, when the person may see it, and [who] says which member does it: "26 Dec 2026 · 09:00 · 1 h · Mia · done on
+/// 26 Dec 2026". A cost from before, which holds the VAT, says so. An entry of a kind this app does not
 /// know says its day alone: what its other values mean is not known.
-String projectEntryLine(AppLocalizations l10n, AppFormat format, WorkspaceCalendar? calendar, ProjectEntry e, String? supplier) {
+String projectEntryLine(
+  AppLocalizations l10n,
+  AppFormat format,
+  WorkspaceCalendar? calendar,
+  ProjectEntry e,
+  String? supplier, {
+  String? who,
+}) {
   final day = format.isoDay(e.day);
   if (e.kind == ProjectKind.unknown) return day;
   final digits = Currencies.minorDigits(format.currencyCode);
@@ -33,5 +42,7 @@ String projectEntryLine(AppLocalizations l10n, AppFormat format, WorkspaceCalend
       (final t, final price) => t ?? (price == null ? null : total(price)),
     },
     if (cost != null && supplier != null) l10n.projectsEntryCostOf(cost, supplier) else ?cost,
+    ?who,
+    if (e.doneOn case final on?) l10n.projectsDoneOn(format.isoDay(on)),
   ].nonNulls.join(' · ');
 }

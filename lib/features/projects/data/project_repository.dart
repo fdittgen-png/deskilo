@@ -90,11 +90,24 @@ class ProjectRepository {
     'supplier': d.supplier,
     'sell': d.sell,
     'cost_net': d.costNet,
+    // a key that is not there leaves it to the server who does it; null says nobody
+    if (d.doer case final doer?) 'worker': doer.member,
   });
 
   /// Makes the sales draft (and the supplier bill) of [entry].
   Future<void> bill(String workspace, ProjectEntry entry) =>
       _send(workspace, 'bill', _key(entry));
+
+  /// Gives the event [entry] to [member], or to nobody (null). The server refuses it when somebody else does the event now
+  /// than [entry] says.
+  Future<void> assign(String workspace, ProjectEntry entry, String? member) =>
+      _send(workspace, 'assign', {..._key(entry), 'worker': member, 'expected_worker': entry.worker});
+
+  /// Says that the event [entry] was done today, by the business's calendar. One that is done already keeps its day.
+  Future<void> done(String workspace, ProjectEntry entry) => _send(workspace, 'done', _key(entry));
+
+  /// Opens the event [entry] again after it was done.
+  Future<void> reopen(String workspace, ProjectEntry entry) => _send(workspace, 'reopen', _key(entry));
 
   /// Removes the entry [id] of [project], which no document was made from yet.
   Future<void> remove(String workspace, {required String id, required String? project}) =>
@@ -169,8 +182,9 @@ class ProjectRepository {
           id: e.string('id'),
           label: e.stringOr('label'),
           day: e.string('day'),
-          atTime: e.dateTime('at_time'),
+          atTime: e.dateTimeOrNull('at_time'),
           minutes: e.intOrNull('minutes') ?? 0,
+          worker: e.stringOrNull('worker'),
         ),
         null => null,
       },
@@ -206,6 +220,9 @@ class ProjectRepository {
       invoice: r.stringOrNull('invoice'),
       bill: r.stringOrNull('bill'),
       recordedBy: r.stringOrNull('created_by_user'),
+      // a server of before sends no such key; one that knows says null for nobody
+      doer: r.json.containsKey('worker') ? (member: r.stringOrNull('worker')) : null,
+      doneOn: r.stringOrNull('done_on'),
     );
   }
 }

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The people of the projects editor: the customer of a project, who leads it, and the supplier of an entry. Each field reads its
-// names itself while the form is open, so a list that answers late fills, and one that could not be read says why with
-// Try again; what was typed in the other fields stays.
+// The people of the projects editor: the customer of a project, who leads it, and who does an entry: a supplier or a
+// member. Each field reads its names itself while the form is open, so a list that answers late fills, and one that could
+// not be read says why with Try again; what was typed in the other fields stays.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,15 +13,18 @@ import '../../../core/state/settled_value.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/dropdown_new_item.dart';
+import '../../../core/ui/form_choice_controls.dart';
+import '../../../core/ui/form_kit.dart' show FormGap;
 import '../../money/presentation/widgets/new_billing_customer.dart';
 import '../../money/presentation/widgets/new_supplier.dart';
 import '../../money/providers/billing_customer_providers.dart';
 import '../../money/providers/supplier_providers.dart';
-import '../../workspace/domain/member.dart';
 import '../../workspace/providers/workspace_providers.dart';
+import '../domain/project.dart';
 import '../domain/project_rules.dart';
 import 'project_contacts.dart';
 import 'project_editor_state.dart';
+import 'project_worker_choice.dart';
 
 /// The customer of the project [editor] files: one of the active ones, the one the project holds, or a new one.
 class ProjectCustomerField extends ConsumerWidget {
@@ -73,12 +76,8 @@ bool projectLeadOffered(WidgetRef ref, ProjectEditorState editor) {
   return editor.lead != null ||
       editor.held?.lead != null ||
       read.hasError && !read.hasValue || // #4414 kept: the field itself says why, over the shared view
-      _mayLead(read.value).length > 1;
+      projectWorkers(read.value).length > 1;
 }
-
-/// Who of [members] may lead a project: the active ones, and no kiosk.
-Iterable<Member> _mayLead(List<Member>? members) =>
-    (members ?? const []).where((m) => m.status == MemberStatus.active && !m.isKiosk);
 
 /// Who leads the project [editor] files: nobody, or one of the active members. A lead who has left stays shown by name.
 class ProjectLeadField extends ConsumerWidget {
@@ -97,7 +96,7 @@ class ProjectLeadField extends ConsumerWidget {
         ref.watch(memberNamesProvider).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ??
         const {}; // empty-ok: a name that was not read is said to be missing
     final ids = {
-      for (final m in _mayLead(read.value)) m.id,
+      for (final m in projectWorkers(read.value)) m.id,
       ?editor.held?.lead,
       ?editor.lead,
     };
@@ -116,6 +115,95 @@ class ProjectLeadField extends ConsumerWidget {
         // recorder-key-exempt: the field is keyed where it is built
         onChanged: (id) {
           editor.lead = id;
+          onChosen();
+        },
+      ),
+    );
+  }
+}
+
+/// Who does the entry [editor] files, under [above] where the form has a field that decides it: a supplier, a member of the
+/// business, or for a place on the team the choice of the two. Only what is asked now stands there.
+class ProjectDoerFields extends ConsumerWidget {
+  const ProjectDoerFields({super.key, required this.editor, required this.onChosen, this.above});
+
+  final ProjectEditorState editor;
+
+  /// Told after a choice is kept, to draw the form again.
+  final VoidCallback onChosen;
+
+  /// The field that stands first; null for none.
+  final Widget? above;
+
+  /// Keeps whether a member joins the team, not a supplier.
+  void _choose(bool byMember) {
+    editor.byMember = byMember;
+    onChosen();
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final offer = ProjectWorkerOffer(editor, ref.watch(projectPeopleProvider));
+    final fields = [
+      ?above,
+      if (offer.sides)
+        AppSegmentedChoice<bool>(
+          key: const ValueKey('project-team-kind'),
+          choices: [
+            AppChoice(value: true, label: l10n.invoiceMemberLabel, key: const ValueKey('project-team-member')),
+            AppChoice(value: false, label: l10n.purchaseOrderSupplier, key: const ValueKey('project-team-supplier')),
+          ],
+          selected: offer.byMember,
+          onSelected: _choose,
+        ),
+      if (editor.supplied && !offer.byMember)
+        ProjectSupplierField(key: const ValueKey('project-field-supplier'), editor: editor, onChosen: onChosen),
+      if (offer.shown)
+        ProjectWorkerField(key: const ValueKey('project-field-worker'), editor: editor, onChosen: onChosen),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final (i, field) in fields.indexed) ...[if (i > 0) const FormGap(), field],
+      ],
+    );
+  }
+}
+
+/// Which member does the entry [editor] files, or joins the team by it, as [ProjectWorkerOffer] offers them. Who has left
+/// stays shown by name.
+class ProjectWorkerField extends ConsumerWidget {
+  const ProjectWorkerField({super.key, required this.editor, required this.onChosen});
+
+  final ProjectEditorState editor;
+
+  /// Told after the choice is kept, to draw the form again.
+  final VoidCallback onChosen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final offer = ProjectWorkerOffer(editor, ref.watch(projectPeopleProvider));
+    final names =
+        ref.watch(memberNamesProvider).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ??
+        const {}; // empty-ok: a name that was not read is said to be missing
+    return _NamesRead(
+      read: offer.read,
+      retryKey: const ValueKey('project-members-retry'),
+      onRetry: () => ref.invalidate(workspaceMembersProvider),
+      field: AppDropdownField<ProjectDoer>(
+        fieldKey: ProjectField.worker,
+        label: editor.kind == ProjectKind.partner ? l10n.invoiceMemberLabel : l10n.projectsFieldWorker,
+        value: offer.doer,
+        items: [
+          for (final doer in offer.offered)
+            (doer, doer.member == null ? l10n.visibilityNobody : customerNameText(l10n, names[doer.member])),
+        ],
+        // recorder-key-exempt: the field is keyed where it is built
+        onChanged: (doer) {
+          editor.doer = doer;
           onChosen();
         },
       ),

@@ -43,8 +43,10 @@ begin
    'sales_budget',round(p.budget*minor),'budget_state',case when s.done>p.budget*minor then 'over' when p.budget is not null then 'within' end,
    'sales',jsonb_build_object('planned',s.planned,'ready',s.ready,'in_review',s.in_review,'invoiced',s.invoiced,'paid',s.paid),
    'on_void_invoice',s.on_void_invoice,'unpaid',(select coalesce(sum(due),0) from issued where stands),
-   'next',(select jsonb_build_object('id',id,'label',label,'day',day,'at_time',at_time,'minutes',minutes)
-     from entry where kind='Event' and at_time>=now() order by at_time,id limit 1))
+   -- an event without an hour is a task of its whole day, and stands before the hours of that day
+   'next',(select jsonb_build_object('id',id,'label',label,'day',day,'at_time',at_time,'minutes',minutes,'worker',worker)
+     from entry where kind='Event' and done_on is null and case when at_time is null then day>=today else at_time>=now() end
+     order by day,at_time nulls first,id limit 1))
   ||case when buys then jsonb_build_object('cost_budget',round(p.cost_budget*minor),'cost',c.net,'costs_with_vat',c.with_vat,
    'margin',case when c.with_vat=0 then s.done-c.net end,
    'cost_state',case when c.net>p.cost_budget*minor then 'over' when p.cost_budget is not null then 'within' end) else '{}' end

@@ -41927,6 +41927,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsAmounts => 'Beträge ohne MwSt.';
 
   @override
+  String get projectsAssign => 'Zuweisen';
+
+  @override
+  String projectsAssignTitle(String label) {
+    return 'Wer macht „$label“?';
+  }
+
+  @override
   String get projectsBudget => 'Budget';
 
   @override
@@ -41953,6 +41961,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsChooseCustomer => 'Wählen Sie einen Kunden';
+
+  @override
+  String get projectsChooseMember => 'Wählen Sie ein Mitglied';
 
   @override
   String get projectsChooseProject => 'Wählen Sie ein Projekt';
@@ -42017,6 +42028,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Tag liegt außerhalb der Projektdaten';
 
   @override
+  String projectsDoneOn(String day) {
+    return 'erledigt am $day';
+  }
+
+  @override
   String get projectsDraftUnavailable =>
       'Dieser Entwurf lässt sich nicht mehr öffnen. Suchen Sie ihn bei Ihren Rechnungen.';
 
@@ -42075,6 +42091,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get projectsEventDone => 'Dieser Termin ist bereits erledigt.';
+
+  @override
+  String get projectsEventGone => 'Dieser Termin existiert nicht mehr.';
+
+  @override
   String get projectsEventLogged =>
       'Dieser Termin ist bereits als Zeit erfasst.';
 
@@ -42128,6 +42150,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsFieldWorkType => 'Tätigkeit';
+
+  @override
+  String get projectsFieldWorker => 'Wer macht es';
 
   @override
   String get projectsGone => 'Dieses Projekt existiert nicht mehr.';
@@ -42200,6 +42225,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsNewSupplier => 'Neuer Lieferant';
 
   @override
+  String projectsNextDayEvent(String label, String day, String length) {
+    return 'Als Nächstes: $label, $day, $length';
+  }
+
+  @override
   String projectsNextEvent(
     String label,
     String day,
@@ -42221,6 +42251,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsNoPlannedHours => 'keine Stunden geplant';
+
+  @override
+  String get projectsNobodyYet => 'noch niemand';
 
   @override
   String projectsOfPlanned(String planned) {
@@ -42304,6 +42337,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsShowOnCalendar => 'Im Kalender zeigen (optional)';
+
+  @override
+  String get projectsStartOptional => 'Startzeit (optional)';
+
+  @override
+  String get projectsStartRemove => 'Startzeit entfernen';
 
   @override
   String projectsStartsOn(String day) {
@@ -42390,6 +42429,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsWholeNumber => 'Geben Sie eine positive ganze Zahl ein';
+
+  @override
+  String projectsWorkerChanged(String name) {
+    return 'Inzwischen geändert. Wer es jetzt macht: $name. Zum Ändern speichern Sie noch einmal.';
+  }
+
+  @override
+  String get projectsWorkerGone =>
+      'Diese Person ist hier nicht mehr aktiv. Wählen Sie eine andere.';
 
   @override
   String provenanceFromTemplate(String name) {
