@@ -23,8 +23,9 @@ String templateDescription(AppLocalizations l10n, WorkspaceTemplate template) =>
 ({String name, String description}) templateWords(AppLocalizations l10n, WorkspaceTemplate template) =>
     (name: templateName(l10n, template), description: templateDescription(l10n, template));
 
-/// What [template] holds in numbers: "2 floors, 4 desks, 8 seats".
+/// What [template] holds in numbers: "2 floors, 4 desks, 8 seats"; in words when it holds no floor plan.
 String templateCounts(AppLocalizations l10n, WorkspaceTemplate template) {
+  if (template.floorPlan.isEmpty) return l10n.libraryNoFloorPlan;
   final (:levels, :desks, :seats) = template.counts;
   return l10n.libraryCounts(levels, desks, seats);
 }

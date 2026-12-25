@@ -15,6 +15,9 @@ class StartPlanCard extends ConsumerWidget {
 
   final WorkspaceTemplate? template;
 
+  /// How many lines the description of a stored plan may take. Its author writes it, so it has no other limit.
+  static const _descriptionLines = 3;
+
   /// Whether this is the plan the business starts from.
   final bool selected;
 
@@ -109,7 +112,7 @@ class StartPlanCard extends ConsumerWidget {
           Text(
             description,
             style: text.bodySmall,
-            maxLines: template == null ? null : 1,
+            maxLines: template == null ? null : _descriptionLines,
             overflow: template == null ? null : TextOverflow.ellipsis,
           ),
       ],

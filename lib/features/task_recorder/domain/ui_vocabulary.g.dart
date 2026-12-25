@@ -16617,6 +16617,7 @@ const Set<String> uiLabelKeys = {
   'libraryNeverPayment',
   'libraryNeverPublished',
   'libraryNeverSites',
+  'libraryNoFloorPlan',
   'libraryNotSupported',
   'libraryNothingToApply',
   'libraryPartial',

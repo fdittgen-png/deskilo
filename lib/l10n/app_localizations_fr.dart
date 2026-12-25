@@ -30019,6 +30019,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get libraryNeverSites => 'Les sites et leurs adresses';
 
   @override
+  String get libraryNoFloorPlan => 'Sans plan';
+
+  @override
   String get libraryNotSupported => 'Ce modèle ne peut pas être appliqué ici.';
 
   @override
@@ -64132,7 +64135,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get templateDetailSearch => 'Chercher un réglage dans ce modèle';
 
   @override
-  String get templateDetails => 'Ce qu’il contient';
+  String get templateDetails => 'Voir le contenu';
 
   @override
   String templateExportResults(String count) {

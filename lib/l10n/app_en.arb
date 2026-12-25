@@ -39432,6 +39432,10 @@
   "@libraryNeverSites": {
     "description": "Template publish flow (#1280): libraryNeverSites"
   },
+  "libraryNoFloorPlan": "Without a floor plan",
+  "@libraryNoFloorPlan": {
+    "description": "Shown in place of the floors, desks and seats of a template that holds no floor plan."
+  },
   "libraryNotSupported": "This template cannot be applied here.",
   "@libraryNotSupported": {
     "description": "Template apply preview (#1280): libraryNotSupported"
@@ -83003,7 +83007,7 @@
   "@templateDetailSearch": {
     "description": "#1660 template_why_match"
   },
-  "templateDetails": "What it holds",
+  "templateDetails": "See what is in it",
   "@templateDetails": {
     "description": "#1660 template_why_match"
   },

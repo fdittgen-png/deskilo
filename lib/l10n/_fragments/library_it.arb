@@ -6,6 +6,7 @@
   "libraryStartFrom": "Partire dalla biblioteca",
   "libraryYours": "I suoi modelli",
   "libraryEmpty": "Ancora niente qui. Salvi questo spazio come modello, o aspetti che qualcuno ne condivida uno con Lei.",
+  "libraryNoFloorPlan": "Senza pianta",
   "libraryCounts": "{levels, plural, one{1 piano} other{{levels} piani}}, {desks, plural, one{1 scrivania} other{{desks} scrivanie}}, {seats, plural, one{1 posto} other{{seats} posti}}",
   "@libraryCounts": {
     "placeholders": {

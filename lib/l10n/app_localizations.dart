@@ -45800,6 +45800,12 @@ abstract class AppLocalizations {
   /// **'Sites and their addresses'**
   String get libraryNeverSites;
 
+  /// Shown in place of the floors, desks and seats of a template that holds no floor plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a floor plan'**
+  String get libraryNoFloorPlan;
+
   /// Template apply preview (#1280): libraryNotSupported
   ///
   /// In en, this message translates to:
@@ -98281,7 +98287,7 @@ abstract class AppLocalizations {
   /// #1660 template_why_match
   ///
   /// In en, this message translates to:
-  /// **'What it holds'**
+  /// **'See what is in it'**
   String get templateDetails;
 
   /// #1661 template_workbook

@@ -29683,6 +29683,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryNeverSites => 'Sites and their addresses';
 
   @override
+  String get libraryNoFloorPlan => 'Without a floor plan';
+
+  @override
   String get libraryNotSupported => 'This template cannot be applied here.';
 
   @override
@@ -63343,7 +63346,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get templateDetailSearch => 'Find a setting in this template';
 
   @override
-  String get templateDetails => 'What it holds';
+  String get templateDetails => 'See what is in it';
 
   @override
   String templateExportResults(String count) {

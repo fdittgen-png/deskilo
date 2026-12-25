@@ -129,6 +129,8 @@ void main() {
     expect(find.byType(SetupPlanThumbnail), findsOneWidget, reason: 'a plan without geometry has no picture');
     expect(find.text('2 floors, 4 desks, 8 seats'), findsOneWidget);
     expect(find.text('Plan undrawn'), findsOneWidget);
+    expect(find.text('Without a floor plan'), findsOneWidget);
+    expect(find.textContaining('0 floors'), findsNothing);
     expect(find.bySemanticsLabel(RegExp('Plan of A tiny space: 2 floors, 4 desks, 8 seats')), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('template-tiny')));
@@ -138,13 +140,43 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('"What it holds" opens the plan without choosing it', (tester) async {
+  testWidgets('"See what is in it" opens the plan without choosing it', (tester) async {
     final chosen = await _pump(tester);
+    expect(find.text('See what is in it'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('template-details-tiny')));
     await tester.pumpAndSettle();
     expect(find.byType(TemplateDetailScreen), findsOneWidget);
     expect(chosen, isEmpty);
   });
+
+  for (final (length, lines) in [('two sentences', 3), ('far more than fits', 3), ('One line', 1)]) {
+    testWidgets('on a phone a description wraps, to three lines at most: $length', (tester) async {
+      final repo = FakeWorkspaceRepository();
+      repo.templates
+        ..clear()
+        ..add(
+          WorkspaceTemplate(
+            id: 'id-long',
+            key: 'long',
+            name: 'Long',
+            visibility: TemplateVisibility.public,
+            description: switch (length) {
+              'two sentences' => 'Two rooms and a kitchen with six desks. Every seat is booked by the half day.',
+              'far more than fits' => 'Two rooms and a kitchen with six desks. ' * 9,
+              _ => length,
+            },
+          ),
+        );
+      await _pump(tester, repo: repo, size: const Size(390, 900));
+      final card = find.byKey(const ValueKey('template-long'));
+      final description = tester.renderObject<RenderParagraph>(
+        find.descendant(of: card, matching: find.byType(RichText)).last,
+      );
+      final line = description.getFullHeightForCaret(const TextPosition(offset: 0));
+      expect((description.size.height / line).round(), lines);
+      expect(description.didExceedMaxLines, length == 'far more than fits');
+    });
+  }
 
   for (final (locale, tiny, association) in [
     ('de', 'Ein kleiner Coworking-Raum', 'Coworking-Verein (Frankreich)'),

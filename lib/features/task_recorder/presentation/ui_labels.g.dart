@@ -12649,6 +12649,7 @@ Map<String, _Getter> _part20() => {
   'legalIdentitySubtitle': (l) => l.legalIdentitySubtitle,
   'levelDetail': (l) => l.levelDetail,
   'lexiconWordAppointment': (l) => l.lexiconWordAppointment,
+  'libraryNoFloorPlan': (l) => l.libraryNoFloorPlan,
   'libraryPublishNothing': (l) => l.libraryPublishNothing,
   'libraryShareNobody': (l) => l.libraryShareNobody,
   'lineUnitAddConversion': (l) => l.lineUnitAddConversion,

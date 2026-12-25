@@ -29986,6 +29986,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get libraryNeverSites => 'Standorte und ihre Adressen';
 
   @override
+  String get libraryNoFloorPlan => 'Ohne Raumplan';
+
+  @override
   String get libraryNotSupported =>
       'Diese Vorlage kann hier nicht angewendet werden.';
 
@@ -35582,10 +35585,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get onboardingConfirmIntro => 'Das wird erstellt:';
 
   @override
-  String get onboardingCreateButton => 'Workspace erstellen';
+  String get onboardingCreateButton => 'Arbeitsbereich erstellen';
 
   @override
-  String get onboardingCreateTab => 'Workspace erstellen';
+  String get onboardingCreateTab => 'Arbeitsbereich erstellen';
 
   @override
   String get onboardingCreateWithoutTemplate => 'Ohne Vorlage erstellen';
@@ -35610,7 +35613,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get onboardingJoinButton => 'Beitreten';
 
   @override
-  String get onboardingJoinTab => 'Workspace beitreten';
+  String get onboardingJoinTab => 'Arbeitsbereich beitreten';
 
   @override
   String get onboardingKindMissing =>
@@ -35618,7 +35621,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onboardingKindsChanged =>
-      'Die Arten von Unternehmen wurden inzwischen aktualisiert und neu gelesen. Prüfen Sie, was dazukommt, und erstellen Sie dann den Workspace.';
+      'Die Arten von Unternehmen wurden inzwischen aktualisiert und neu gelesen. Prüfen Sie, was dazukommt, und erstellen Sie dann den Arbeitsbereich.';
 
   @override
   String get onboardingKindsUnread =>
@@ -64056,7 +64059,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Einstellung in dieser Vorlage finden';
 
   @override
-  String get templateDetails => 'Was sie enthält';
+  String get templateDetails => 'Inhalt ansehen';
 
   @override
   String templateExportResults(String count) {
@@ -69932,7 +69935,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get workspaceLanguageUnset => 'App-Sprache des Absenders';
 
   @override
-  String get workspaceNameLabel => 'Name des Workspace';
+  String get workspaceNameLabel => 'Name des Arbeitsbereichs';
 
   @override
   String get workspacePaperA4 => 'A4';

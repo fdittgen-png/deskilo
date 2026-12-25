@@ -24,6 +24,10 @@
   "@libraryEmpty": {
     "description": "Shown as a title in template gallery (workspace)."
   },
+  "libraryNoFloorPlan": "Without a floor plan",
+  "@libraryNoFloorPlan": {
+    "description": "Shown in place of the floors, desks and seats of a template that holds no floor plan."
+  },
   "libraryCounts": "{levels, plural, one{1 floor} other{{levels} floors}}, {desks, plural, one{1 desk} other{{desks} desks}}, {seats, plural, one{1 seat} other{{seats} seats}}",
   "@libraryCounts": {
     "description": "Shown as the line under a title in onboarding screen (workspace), and 1 other place. Placeholders: {levels} (int), {desks} (int), {seats} (int).",
