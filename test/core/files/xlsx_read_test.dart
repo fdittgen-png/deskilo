@@ -263,6 +263,25 @@ void main() {
       expect(() => readXlsx(bytes, limits: const XlsxReadLimits(unpackedBytes: 3200)), _refusal(XlsxReadProblem.tooLarge));
     });
 
+    test('the bytes of a part that was refused count as well: past the limit no further sheet is unpacked', () {
+      // An empty sheet is named only when nobody looked into it, so the empty ones that are named count what was left
+      // packed. The first of them stands before the large sheets and is looked into.
+      Uint8List book(String large) => _zip({
+        'xl/workbook.xml': '<workbook><sheets>${[for (var i = 1; i <= 41; i++) '<sheet name="S$i" r:id="r$i"/>'].join()}</sheets></workbook>',
+        'xl/_rels/workbook.xml.rels': _rels([for (var i = 1; i <= 41; i++) ('r$i', 'worksheet', 'worksheets/s$i.xml')]),
+        for (var i = 1; i <= 41; i++)
+          'xl/worksheets/s$i.xml': i == 1 ? _sheet('<row><c><v>1</v></c></row>') : i.isEven ? _sheet('') : _sheet(large),
+      });
+      const limits = XlsxReadLimits(unpackedBytes: 16000);
+      final behindTheLimit = [for (var i = 3; i <= 41; i++) 'S$i'];
+      final tooLarge = readXlsx(book('<row><c><v>${'7' * 20000}</v></c></row>'), limits: limits);
+      expect(_texts(tooLarge), {1: {0: '1'}});
+      expect(tooLarge.otherSheets, behindTheLimit);
+      // Each of these is small enough and does not match its checksum; three of them reach the limit together.
+      final damaged = _stored(book('<row><c><v>${'~' * 4000}</v></c></row>')).map((byte) => byte == 0x7E ? 0x21 : byte);
+      expect(readXlsx([...damaged], limits: limits).otherSheets, containsAll(behindTheLimit.skip(6)));
+    });
+
     test('too many rows with content, or a column too far to the right', () {
       final rows = _book('<row r="1"><c><v>1</v></c></row><row r="2"/><row r="900"><c r="C900"><v>1</v></c></row>');
       expect(readXlsx(rows, limits: const XlsxReadLimits(rows: 2, columns: 3)).rows, hasLength(2));

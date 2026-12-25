@@ -27,6 +27,8 @@ class XlsxParts {
   }
 
   final Map<String, ZipFileHeader> _headers;
+
+  /// How many bytes may still come out; below zero once a part went past the limit.
   int _left;
 
   static bool _begins(List<int> bytes, List<int> mark) {
@@ -52,7 +54,10 @@ class XlsxParts {
     return utf8.decode(bytes);
   }
 
+  /// The bytes of the part behind [header]. What came out counts also when the part is refused, so that a workbook of
+  /// many parts that each go past the limit costs the limit once and not once for each of them.
   Uint8List _unpack(ZipFileHeader header) {
+    if (_left < 0) throw const XlsxReadException(XlsxReadProblem.tooLarge, 'the limit was reached before this part');
     final file = header.file;
     final method = header.compressionMethod;
     final packed = method == ZipFile.zipCompressionStore || method == ZipFile.zipCompressionDeflate;
@@ -61,17 +66,20 @@ class XlsxParts {
     }
     final raw = file.getRawContent();
     final out = _CountedOutput(_left);
-    if (method == ZipFile.zipCompressionStore) {
-      out.writeBytes(raw);
-    } else {
-      Inflate.stream(InputMemoryStream(raw), output: out);
+    try {
+      if (method == ZipFile.zipCompressionStore) {
+        out.writeBytes(raw);
+      } else {
+        Inflate.stream(InputMemoryStream(raw), output: out);
+      }
+    } finally {
+      _left -= out.written;
     }
     final bytes = out.getBytes();
     // An inflater stops without a word where its input ends: the checksum is what tells a whole part from half of one.
     if (getCrc32(bytes) != header.crc32) {
       throw const XlsxReadException(XlsxReadProblem.damaged, 'a part that does not match its checksum');
     }
-    _left -= bytes.length;
     return bytes;
   }
 
@@ -86,12 +94,15 @@ class XlsxParts {
 class _CountedOutput extends OutputMemoryStream {
   _CountedOutput(this.limit);
 
+  /// How many bytes may come out.
   final int limit;
-  int _written = 0;
+
+  /// How many bytes came out, with the ones that went past the limit.
+  int written = 0;
 
   void _count(int bytes) {
-    _written += bytes;
-    if (_written > limit) throw XlsxReadException(XlsxReadProblem.tooLarge, 'more than $limit bytes unpacked');
+    written += bytes;
+    if (written > limit) throw XlsxReadException(XlsxReadProblem.tooLarge, 'more than $limit bytes unpacked');
   }
 
   @override
