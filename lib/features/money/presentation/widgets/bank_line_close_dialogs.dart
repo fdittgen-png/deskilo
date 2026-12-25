@@ -16,6 +16,7 @@ import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/radio_row.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../providers/bank_statement_providers.dart';
@@ -73,10 +74,9 @@ class _BankPayoutDialogState extends ConsumerState<_BankPayoutDialog> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 for (final p in widget.line.payoutCandidates)
-                  RadioListTile<String>(
+                  RadioRow<String>(
                     key: ValueKey('bank-payout-${p.id}'),
                     value: p.id,
-                    contentPadding: EdgeInsets.zero,
                     title: Text(
                       '${bankPayoutProviderLabel(p.provider)} · ${money.formatMinor(p.amountCents)}',
                     ),
@@ -235,10 +235,9 @@ class _BankPairDialogState extends State<_BankPairDialog> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   for (final p in widget.line.pairCandidates)
-                    RadioListTile<String>(
+                    RadioRow<String>(
                       key: ValueKey('bank-pair-${p.id}'),
                       value: p.id,
-                      contentPadding: EdgeInsets.zero,
                       title: Text(l10n.bankPairLine(p.account, day.format(p.valueDate))),
                       subtitle: Text(
                         [money.formatMinor(p.amountCents), ...BankMovementWords.ofPair(p)]
