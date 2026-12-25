@@ -72,6 +72,7 @@ String? pickRefusalReason(String? details) {
       _ => null,
     };
   } on FormatException {
+    // trace-exempt: a detail that is no JSON gives no reason; the refusal itself is traced and has its common sentence
     return null;
   }
 }
