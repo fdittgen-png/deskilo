@@ -7670,6 +7670,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingOnColumn => 'On sale';
 
   @override
+  String get billingOneFeeHint => 'What a member pays each month.';
+
+  @override
   String get billingPackageDays => 'Days';
 
   @override

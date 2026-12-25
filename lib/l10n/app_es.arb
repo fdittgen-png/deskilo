@@ -4213,6 +4213,7 @@
     "description": "Title above the new-day-pack form on the billing screen (#537)"
   },
   "billingOnColumn": "A la venta",
+  "billingOneFeeHint": "Lo que paga un miembro cada mes.",
   "billingPackageDays": "Días",
   "billingPackageDaysInvalid": "Un número entero de días, al menos 1.",
   "@billingPackageDaysInvalid": {

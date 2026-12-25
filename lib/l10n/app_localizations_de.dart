@@ -7749,6 +7749,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingOnColumn => 'Im Verkauf';
 
   @override
+  String get billingOneFeeHint => 'Was ein Mitglied jeden Monat zahlt.';
+
+  @override
   String get billingPackageDays => 'Tage';
 
   @override

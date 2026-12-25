@@ -10184,6 +10184,10 @@
   "@billingOnColumn": {
     "description": "#4689 the pricing page at the desk"
   },
+  "billingOneFeeHint": "What a member pays each month.",
+  "@billingOneFeeHint": {
+    "description": "Line under the one monthly fee of a business that books no places and asks everybody the same"
+  },
   "billingPackageDays": "Days",
   "@billingPackageDays": {
     "description": "Label of the new-package day-count field"

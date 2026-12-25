@@ -11518,6 +11518,12 @@ abstract class AppLocalizations {
   /// **'On sale'**
   String get billingOnColumn;
 
+  /// Line under the one monthly fee of a business that books no places and asks everybody the same
+  ///
+  /// In en, this message translates to:
+  /// **'What a member pays each month.'**
+  String get billingOneFeeHint;
+
   /// Label of the new-package day-count field
   ///
   /// In en, this message translates to:

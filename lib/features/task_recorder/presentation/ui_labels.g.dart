@@ -10545,6 +10545,7 @@ Map<String, _Getter> _part17() => {
   'billingCustomerStale': (l) => l.billingCustomerStale,
   'billingCustomersRetry': (l) => l.billingCustomersRetry,
   'billingLevelSuggested': (l) => l.billingLevelSuggested,
+  'billingOneFeeHint': (l) => l.billingOneFeeHint,
   'billingPlacePrices': (l) => l.billingPlacePrices,
   'blockedPeopleEmpty': (l) => l.blockedPeopleEmpty,
   'boardInstallNetworks': (l) => l.boardInstallNetworks,
