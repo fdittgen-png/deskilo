@@ -158,7 +158,10 @@ export default {
   people: ['owner', 'partner'],
   async run({ owner, partner, live, t }) {
     await signIn(owner, t);
-    await createBusiness(owner, t, BUSINESS, { country: t('countryNameFR') });
+    // With the coworking space came everything these two use; nothing is left to switch on.
+    await createBusiness(owner, t, BUSINESS, {
+      country: 'countryNameFR', kind: 'businessKindDescCoworking', plan: 'onboardingStartEmpty',
+    });
     await signIn(partner, t);
     await equipAdministrators(owner, t);
     const code = await inviteAdministrator(owner, t);

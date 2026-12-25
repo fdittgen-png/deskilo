@@ -24,14 +24,10 @@
      "click": "@onboardingCreateTab"
     },
     {
-     "at": [
-      195,
-      202
-     ],
-     "wait": 800
-    },
-    {
-     "type": "Studio Lumen"
+     "fill": [
+      "@workspaceNameLabel",
+      "Studio Lumen"
+     ]
     },
     {
      "click": "@wizardNext",
@@ -43,7 +39,7 @@
    "id": "setup-before-template",
    "persona": "owner",
    "full": false,
-   "shows": "creating a space: Start from, Empty space or a ready-made template",
+   "shows": "creating a space: Your plan, the empty plan or a ready-made one, for a coworking space",
    "steps": [
     {
      "hash": "#/onboarding?join=1"
@@ -52,14 +48,27 @@
      "click": "@onboardingCreateTab"
     },
     {
-     "at": [
-      195,
-      202
-     ],
-     "wait": 800
+     "fill": [
+      "@workspaceNameLabel",
+      "Studio Lumen"
+     ]
     },
     {
-     "type": "Studio Lumen"
+     "click": "@wizardNext",
+     "wait": 1800
+    },
+    {
+     "fill": [
+      "@workspaceCountryLabel",
+      "@countryNameFR"
+     ]
+    },
+    {
+     "click": "@wizardNext",
+     "wait": 1800
+    },
+    {
+     "click": "@businessKindDescCoworking"
     },
     {
      "click": "@wizardNext",
