@@ -60,6 +60,7 @@ void main() {
         ),
       ),
     );
+    await tapBill(tester, 'purchase-bill-same-date'); // the person states that the bill has the day of the debit
     await tapBill(tester, 'purchase-save');
     final sent = purchases.sent.single;
     expect((sent.sourceBankLineId, sent.supplierId, sent.reference), ('bank-1', 's-1', ''));

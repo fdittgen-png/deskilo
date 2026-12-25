@@ -98,6 +98,10 @@ class PurchaseOrderLine {
 
   /// The rate that was picked, when the line names one (#4479); a line stored before holds its percent alone.
   final String? vatRateId;
+
+  /// Whether the line names a VAT rate, also one of 0 percent; a line without VAT names none.
+  bool get statesVat => vatRateId != null || vatRatePercent != null;
+
   /// What arrived of the line, exactly (#4963).
   final ExactQuantity receivedQuantity;
 
@@ -233,6 +237,9 @@ class PurchaseOrder {
 
   /// What the accepted goods come to at the ordered prices, before VAT: what a bill is matched against (#4968).
   int get acceptedCents => acceptedGoodsCents([for (final l in lines) l.accepted]);
+
+  /// Whether any line names a VAT rate: else the order says nothing of VAT in a business that charges none.
+  bool get statesVat => lines.any((l) => l.statesVat);
 
   /// A draft whose recipient is an address it can be e-mailed to.
   bool get emailable =>

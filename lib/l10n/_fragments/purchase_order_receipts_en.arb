@@ -164,6 +164,10 @@
   "@purchaseOrderColumnInStock": {
     "description": "Column of an order's lines: the quantity put away into stock"
   },
+  "purchaseOrderColumnPriceWithTax": "Price including tax",
+  "@purchaseOrderColumnPriceWithTax": {
+    "description": "The price of one unit of an order in a business that is not registered for VAT: what it pays, tax included"
+  },
   "purchaseOrderColumnPrice": "Price before VAT",
   "@purchaseOrderColumnPrice": {
     "description": "Column of an order's lines: the price of one unit before VAT"

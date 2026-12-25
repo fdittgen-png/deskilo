@@ -269,8 +269,8 @@ void main() {
       _en.purchaseOrderColumnReceived,
       _en.purchaseOrderReceiveRejected,
       _en.purchaseOrderColumnInStock,
-      _en.purchaseOrderColumnPrice,
-      _en.purchaseOrderColumnTotal,
+      _en.purchaseOrderColumnPriceWithTax,
+      _en.purchasesGross,
     ]) {
       final lines = find.byKey(const ValueKey('purchase-order-lines-2026-0001'));
       expect(find.descendant(of: lines, matching: find.text(heading)), findsOneWidget, reason: heading);

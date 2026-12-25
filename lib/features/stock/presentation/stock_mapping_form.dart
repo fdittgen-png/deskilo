@@ -22,6 +22,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/kit_metrics.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/supplier_contact.dart' show SupplierTerms;
+import '../../money/providers/credit_providers.dart' show businessChargesVatProvider;
 import '../../money/providers/supplier_contact_providers.dart' show supplierTermsProvider;
 import '../application/stock_reads.dart';
 import '../domain/stock_config_commands.dart';
@@ -106,7 +107,7 @@ class _MappingFormState extends ConsumerState<_MappingForm> {
         ..._draft.termProblems(l10n),
       },
       onSubmit: () => _draft.save(l10n, _commands, widget.workspaceId, _saves),
-      builder: (context, refresh) => _draft.build(context, refresh: refresh, onSupplier: _choose),
+      builder: (context, refresh) => _draft.build(context, refresh: refresh, onSupplier: _choose, withVat: ref.watch(businessChargesVatProvider)),
     );
   }
 }
@@ -276,8 +277,9 @@ class _MappingDraft {
     return unit == null ? l10n.stockMappingUnitFollowsHelp : l10n.stockMappingUnitOwnHelp;
   }
 
-  /// The fields. [refresh] draws them again after a choice; [onSupplier] hears which supplier was chosen.
-  List<Widget> build(BuildContext context, {required VoidCallback refresh, required ValueChanged<String?> onSupplier}) {
+  /// The fields. [refresh] draws them again after a choice; [onSupplier] hears which supplier was chosen. The price is before VAT
+  /// in a business that charges it ([withVat]), else what is paid.
+  List<Widget> build(BuildContext context, {required VoidCallback refresh, required ValueChanged<String?> onSupplier, required bool withVat}) {
     final l10n = context.l10n;
     return [
       AppDropdownField<String?>(
@@ -335,7 +337,7 @@ class _MappingDraft {
         key: const ValueKey('stock-mapping-price'),
         controller: price,
         fieldKey: 'net_price_cents',
-        label: l10n.stockMappingPrice(stockUnitWord(l10n, boughtIn)),
+        label: withVat ? l10n.stockMappingPrice(stockUnitWord(l10n, boughtIn)) : l10n.stockMappingPriceWithTax(stockUnitWord(l10n, boughtIn)),
         currency: _priceCurrency,
         allowNegative: false,
       ),

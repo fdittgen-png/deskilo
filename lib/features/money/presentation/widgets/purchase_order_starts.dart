@@ -36,6 +36,7 @@ class LineStart {
     this.elsewhere,
     this.description,
     this.vatDecided = false,
+    this.statedVat = false,
     this.vatProposed,
     this.article,
     this.articleRead = false,
@@ -60,6 +61,9 @@ class LineStart {
 
   /// #5226 -- whether the line's VAT was decided: a rate, or "No VAT" picked on purpose (a stored line's is).
   final bool vatDecided;
+
+  /// Whether the line was stored with a rate: it keeps it, and the field to change it, also in a business that charges no VAT now.
+  final bool statedVat;
 
   /// The id of the rate the line was proposed, while it is still the one it holds: another item or supplier replaces it; a rate
   /// the person picked is kept.
@@ -90,6 +94,7 @@ class LineStart {
     elsewhere: elsewhere,
     description: text,
     vatDecided: vatDecided,
+    statedVat: statedVat,
     vatProposed: vatProposed,
     article: article,
     articleRead: articleRead,
@@ -119,6 +124,7 @@ class LineStart {
     elsewhere: elsewhere,
     description: description,
     vatDecided: vatDecided,
+    statedVat: statedVat,
     vatProposed: vatProposed,
     article: article == null ? this.article : article(),
     articleRead: article != null || articleRead,
@@ -129,12 +135,12 @@ class LineStart {
 
 /// What each line of a form was started from, parallel to its items; and the expected day, while it is still the one proposed.
 class PurchaseOrderStarts {
-  /// The starts of [lines] lines of [order], null for a new one. The VAT of an order already saved is decided, and the
-  /// address it goes to is given.
+  /// The starts of [lines] lines of [order], null for a new one. The VAT of an order already saved is decided: a line that
+  /// names a rate keeps it. The address it goes to is given.
   PurchaseOrderStarts.of(PurchaseOrder? order, int lines)
     : stored = order != null,
       given = order == null || order.recipientEmail.isEmpty ? null : (supplierId: order.supplierId, sent: order.recipientEmail),
-      _lines = List.generate(lines, (_) => order == null ? LineStart.none : const LineStart(vatDecided: true));
+      _lines = List.generate(lines, (i) => order == null ? LineStart.none : LineStart(vatDecided: true, statedVat: order.lines[i].statesVat));
 
   /// Whether the order was saved before: then it keeps its address when another supplier is chosen.
   final bool stored;
@@ -305,6 +311,7 @@ void _startLine(OrderStartScope scope, int i, SupplierItemTerms? terms, Supplier
     elsewhere: proposal.elsewhere,
     description: starts[i].description,
     vatDecided: starts[i].vatDecided,
+    statedVat: starts[i].statedVat,
     vatProposed: starts[i].vatProposed,
     article: terms,
     articleRead: scope.itemIds[i] != null,

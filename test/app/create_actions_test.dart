@@ -42,6 +42,7 @@ const _all = [
   'new-order',
   'new-purchase',
   'new-purchase-order',
+  'new-recurring-cost',
   'new-customer',
   'new-supplier',
   'new-item',
@@ -180,7 +181,7 @@ void main() {
     });
   }
 
-  testWidgets('with every function the owner is offered all ten, in one order', (tester) async {
+  testWidgets('with every function the owner is offered all eleven, in one order', (tester) async {
     expect(await _offered(tester, functions: WorkspaceFeature.values.toSet(), rights: _everyRight), _all);
   });
 

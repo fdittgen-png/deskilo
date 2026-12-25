@@ -22709,6 +22709,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'project': 'Apra il progetto desiderato.',
       'purchaseOrder': 'Apra l’ordine di acquisto desiderato.',
       'quote': 'Apra il preventivo desiderato.',
+      'recurringCost': 'Apra il costo ricorrente desiderato.',
       'report': 'Apra il rapporto desiderato.',
       'request': 'Apra la richiesta desiderata.',
       'session': 'Apra la sessione desiderata.',
@@ -22840,6 +22841,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'project': 'Progetto',
       'purchaseOrder': 'Ordine di acquisto',
       'quote': 'Preventivo',
+      'recurringCost': 'Costo ricorrente',
       'report': 'Rapporto',
       'request': 'Richiesta',
       'session': 'Sessione',
@@ -41155,6 +41157,18 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String purchaseBillForPeriod(String period, String day) {
+    return 'Per $period, previsto il $day';
+  }
+
+  @override
+  String get purchaseBillForPeriodDrop => 'Non abbinare a questa scadenza';
+
+  @override
+  String get purchaseBillForPeriodHint =>
+      'Dopo il salvataggio la fattura passa all’approvazione e viene abbinata a questa scadenza.';
+
+  @override
   String get purchaseBillLinesKept =>
       'Le righe inserite da Lei restano accanto a quelle dell’ordine. Rimuova ciò che sarebbe addebitato due volte.';
 
@@ -41175,6 +41189,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchaseBillNoOrder => 'Nessun ordine';
 
   @override
+  String get purchaseBillNotMatched =>
+      'La fattura è salvata, ma non è stata abbinata alla sua scadenza: solo una fattura con una riga, del fornitore del contratto, viene abbinata da sola. Se la fattura è ancora una bozza, la invii in approvazione. Poi apra il contratto e scelga la fattura alla sua scadenza.';
+
+  @override
   String purchaseBillOptional(String label) {
     return '$label (facoltativo)';
   }
@@ -41187,8 +41205,19 @@ class AppLocalizationsIt extends AppLocalizations {
       'L’ordine che questa fattura addebita: i suoi importi vengono ripresi e restano modificabili';
 
   @override
+  String purchaseBillPaidByBank(String day) {
+    return 'Pagata il $day, dalla banca';
+  }
+
+  @override
   String get purchaseBillReadFailed =>
       'Non è stato possibile leggere la bozza. Non è stato modificato nulla; riprovi.';
+
+  @override
+  String get purchaseBillReceivedOn => 'Ricevuta il';
+
+  @override
+  String get purchaseBillSameDate => 'La fattura ha la stessa data';
 
   @override
   String get purchaseBillSectionAccounting => 'Contabilità';
@@ -41210,6 +41239,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String purchaseBillTaxRange(String low, String high) {
     return 'Con questa aliquota l’IVA è compresa tra $low e $high.';
   }
+
+  @override
+  String get purchaseBillUndatedHint =>
+      'Senza la sua data la fattura resta una bozza. Le serve la data prima dell’invio.';
 
   @override
   String purchaseBillVatLine(String rate, String tax, String deductible) {
@@ -41396,6 +41429,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get purchaseOrderColumnPrice => 'Prezzo senza IVA';
+
+  @override
+  String get purchaseOrderColumnPriceWithTax => 'Prezzo imposte incluse';
 
   @override
   String get purchaseOrderColumnReceived => 'Ricevuto';
@@ -43728,6 +43764,191 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get recordsTryAgain => 'Riprova';
+
+  @override
+  String recurringCostAllMatched(String title) {
+    return 'Ogni scadenza di $title finora ha già la sua fattura.';
+  }
+
+  @override
+  String get recurringCostAmountRefused =>
+      'Inserisca un importo maggiore di zero e diverso dal prezzo attuale.';
+
+  @override
+  String get recurringCostAnotherOne => 'Un altro';
+
+  @override
+  String get recurringCostColNext => 'Prossima scadenza';
+
+  @override
+  String get recurringCostColWhat => 'Per che cosa';
+
+  @override
+  String get recurringCostComesBack => 'Questo si ripete regolarmente';
+
+  @override
+  String get recurringCostEnd => 'Termina';
+
+  @override
+  String get recurringCostEndHint =>
+      'Ciò che è atteso dopo l’ultimo giorno scompare. Le scadenze abbinate a una fattura restano.';
+
+  @override
+  String get recurringCostEndReason => 'Motivo (facoltativo)';
+
+  @override
+  String get recurringCostEndSaved => 'L’ultimo giorno è salvato.';
+
+  @override
+  String get recurringCostEndTitle => 'Termina questo costo ricorrente';
+
+  @override
+  String get recurringCostEndedChip => 'Terminati';
+
+  @override
+  String recurringCostEndedOn(String day) {
+    return 'Terminato il $day';
+  }
+
+  @override
+  String get recurringCostEndsDay => 'In un giorno';
+
+  @override
+  String get recurringCostEndsLabel => 'Fine';
+
+  @override
+  String get recurringCostEndsNever => 'Quando lo termina';
+
+  @override
+  String recurringCostEndsOn(String day) {
+    return 'Termina il $day';
+  }
+
+  @override
+  String get recurringCostEndsTimes => 'Dopo un numero di volte';
+
+  @override
+  String get recurringCostFromRefused =>
+      'Una scadenza in questo giorno o dopo è già abbinata a una fattura o ha un proprio prezzo. Scelga un giorno successivo.';
+
+  @override
+  String get recurringCostMatchFirst =>
+      'Questo fornitore ha già un contratto in corso. Ne fa parte?';
+
+  @override
+  String recurringCostMatchTo(String title, String amount) {
+    return 'Abbina a $title, $amount';
+  }
+
+  @override
+  String get recurringCostNew => 'Nuovo costo ricorrente';
+
+  @override
+  String get recurringCostNewPrice => 'Nuovo prezzo';
+
+  @override
+  String recurringCostNewPriceCounts(String day) {
+    return 'Il nuovo prezzo vale dalla scadenza del $day.';
+  }
+
+  @override
+  String get recurringCostNewPriceFrom => 'Valido dal';
+
+  @override
+  String recurringCostNext(String day) {
+    return 'Prossima scadenza il $day';
+  }
+
+  @override
+  String get recurringCostNoPeriodLeft =>
+      'Da questo giorno non è più atteso nulla.';
+
+  @override
+  String get recurringCostNotSaved =>
+      'Non è stato possibile salvare. I dati inseriti sono ancora qui: riprovi.';
+
+  @override
+  String recurringCostPastPeriods(int count, String first, String last) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Dopo il salvataggio saranno attese $count scadenze passate: dal $first al $last.',
+      one: 'Dopo il salvataggio sarà attesa una scadenza passata: $first.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurringCostPeriodsUnread =>
+      'Non è stato possibile leggere le scadenze di questo contratto. Riprovi.';
+
+  @override
+  String recurringCostPriceFrom(String amount, String day) {
+    return '$amount dal $day';
+  }
+
+  @override
+  String get recurringCostPriceSave => 'Salva il nuovo prezzo';
+
+  @override
+  String recurringCostPriceSaved(String day) {
+    return 'Il nuovo prezzo vale dal $day.';
+  }
+
+  @override
+  String get recurringCostPrices => 'Prezzi';
+
+  @override
+  String recurringCostReasonTooLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Al massimo $max caratteri.',
+      one: 'Al massimo un carattere.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurringCostRefused =>
+      'Questo contratto non può essere modificato qui. Non è stato cambiato nulla.';
+
+  @override
+  String get recurringCostRunning => 'In corso';
+
+  @override
+  String get recurringCostRunningUnread =>
+      'Non è stato possibile leggere i contratti in corso. Riprovi.';
+
+  @override
+  String get recurringCostSamePriceLive =>
+      'Un altro contratto in corso di questo fornitore ha già questo importo e questa frequenza.';
+
+  @override
+  String recurringCostSince(String day) {
+    return 'Dal $day';
+  }
+
+  @override
+  String get recurringCostTimesLabel => 'Numero di volte';
+
+  @override
+  String get recurringCostsIntro =>
+      'Inserisca qui ciò che l’azienda paga regolarmente ai suoi fornitori, come internet o un’assicurazione, e veda che cosa è atteso in ogni periodo.';
+
+  @override
+  String recurringCostsOff(String feature) {
+    return 'Per inserire ciò che l’azienda paga regolarmente, attivi «$feature».';
+  }
+
+  @override
+  String recurringCostsRentElsewhere(String lease) {
+    return 'Gli affitti non sono elencati qui. Li trova in «$lease» e tra le stanze affittate.';
+  }
+
+  @override
+  String get recurringCostsTitle => 'Costi ricorrenti';
 
   @override
   String get refFacetPerson => 'Persona';
@@ -48868,6 +49089,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get searchWordsActionNewQuote => 'offerta, stima, proposta';
 
   @override
+  String get searchWordsActionNewRecurringCost =>
+      'abbonamento, internet, telefono, assicurazione, contratto';
+
+  @override
   String get searchWordsActionNewSupplier =>
       'venditore, creditore, distributore';
 
@@ -48963,6 +49188,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionSalesOrders => 'ordinazione, prenotare merce';
+
+  @override
+  String get searchWordsFunctionScheduledExpenses =>
+      'abbonamento, internet, telefono, assicurazione, bolletta ricorrente';
 
   @override
   String get searchWordsFunctionSessionAppointments =>
@@ -59244,6 +59473,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String stockMappingPriceOf(String price, String unit) {
     return '$price per $unit';
+  }
+
+  @override
+  String stockMappingPriceWithTax(String unit) {
+    return 'Prezzo imposte incluse per $unit';
   }
 
   @override

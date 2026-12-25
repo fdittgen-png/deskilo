@@ -29,8 +29,8 @@ import 'bank_out_expected.dart';
 import 'bank_review_sending.dart';
 
 /// What the person does next from a movement out instead of saying what it paid: record the supplier's bill, open the
-/// bill recorded from it, undo one of its payments, or set the movement aside.
-enum BankOutNext { recordBill, openBill, undo, setAside }
+/// bill recorded from it, undo one of its payments, set the movement aside, or enter it as a cost that comes back regularly.
+enum BankOutNext { recordBill, openBill, undo, setAside, recurring }
 
 /// What the page asks next: the [next] act, the bill of what a contract [expected], or a [waiting] bill opened.
 typedef BankOutAnswer = ({BankOutNext? next, ExpectedOccurrence? expected, WaitingBill? waiting});
@@ -43,22 +43,26 @@ Future<BankOutAnswer?> showBankOutReview(
   required BankImportCommands commands,
   required BankReviewPage page,
   bool canRecordBill = false,
+  bool canStartRecurring = false,
 }) => showTask<BankOutAnswer>(
   context,
   size: TaskSize.standard,
-  builder: (_) => _BankOutReview(item: item, commands: commands, page: page, canRecordBill: canRecordBill),
+  builder: (_) => _BankOutReview(item: item, commands: commands, page: page, canRecordBill: canRecordBill, canStartRecurring: canStartRecurring),
 );
 
 /// The choice of [refund] across the lists. One credit note may be paid back in several parts, so the part counts too.
 String _refundChoice(RefundCandidate refund) => 'r:${refund.invoiceId}:${refund.refundId ?? ''}';
 
 class _BankOutReview extends StatefulWidget {
-  const _BankOutReview({required this.item, required this.commands, required this.page, required this.canRecordBill});
+  const _BankOutReview({required this.item, required this.commands, required this.page, required this.canRecordBill, required this.canStartRecurring});
 
   final BankWorkItem item;
   final BankImportCommands commands;
   final BankReviewPage page;
   final bool canRecordBill;
+
+  /// The person may enter a cost the business pays regularly.
+  final bool canStartRecurring;
 
   @override
   State<_BankOutReview> createState() => _BankOutReviewState();
@@ -366,6 +370,8 @@ class _BankOutReviewState extends State<_BankOutReview> with BankReviewSending<_
             act('bank-out-open-bill', l10n.bankOutOpenBill, BankOutNext.openBill)
           else if (widget.canRecordBill)
             act('bank-out-record-bill', l10n.bankOutRecordBill, BankOutNext.recordBill),
+          if (widget.canStartRecurring && _line.lineBill == null)
+            act('bank-out-recurring', l10n.recurringCostComesBack, BankOutNext.recurring),
           // A movement partly used is undone payment by payment; it is not set aside.
           if (_line.payments.isNotEmpty)
             act('bank-out-undo', l10n.bankOutUndoPayment, BankOutNext.undo)
