@@ -82476,6 +82476,27 @@
       }
     }
   },
+  "takeOnAlike": "{alike, select, name{Same name as {who}} email{Same e-mail address as {who}} other{Similar to {who}}}",
+  "@takeOnAlike": {
+    "description": "note at a line of a file: a customer or supplier that is there already has the same name or e-mail address; who is its name",
+    "placeholders": {
+      "alike": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnAlikeUnnamed": "{alike, select, name{Same name as one that is there already} email{Same e-mail address as one that is there already} other{Similar to one that is there already}}",
+  "@takeOnAlikeUnnamed": {
+    "description": "the same note while the name of the other record is not known",
+    "placeholders": {
+      "alike": {
+        "type": "String"
+      }
+    }
+  },
   "takeOnAlreadyThere": "{kind, select, customers{{count, plural, one{{shown} customer is there already} other{{shown} customers are there already}}} suppliers{{count, plural, one{{shown} supplier is there already} other{{shown} suppliers are there already}}} items{{count, plural, one{{shown} item is there already} other{{shown} items are there already}}} stock{{count, plural, one{{shown} item is in stock already} other{{shown} items are in stock already}}} other{{count, plural, one{{shown} line is there already} other{{shown} lines are there already}}}}",
   "@takeOnAlreadyThere": {
     "description": "part of a sentence about a checked file: the records that were brought before",
@@ -82790,6 +82811,10 @@
   "@takeOnIntro": {
     "description": "first sentence of the page that brings data from a file"
   },
+  "takeOnKeepFailed": "The file could not be made. Try again.",
+  "@takeOnKeepFailed": {
+    "description": "a table a person wanted to save could not be made"
+  },
   "takeOnKept": "What the lines say stays on the server for {days, plural, one{{shown} day} other{{shown} days}}. After that only the number in the old system, the result and the record stay.",
   "@takeOnKept": {
     "description": "how long the server keeps what a file says",
@@ -82813,6 +82838,47 @@
   "takeOnKindUnknown": "Other data",
   "@takeOnKindUnknown": {
     "description": "what a file holds when this version of the app does not know it"
+  },
+  "takeOnLineAddable": "Can be added",
+  "@takeOnLineAddable": {
+    "description": "what became of one line of a file: it can be added"
+  },
+  "takeOnLineAdded": "Added",
+  "@takeOnLineAdded": {
+    "description": "what became of one line of a file: its record was added"
+  },
+  "takeOnLineKnown": "Already there",
+  "@takeOnLineKnown": {
+    "description": "what became of one line of a file: its record was brought before"
+  },
+  "takeOnLineRow": "Row {row}",
+  "@takeOnLineRow": {
+    "description": "the row of a line in the person's own table",
+    "placeholders": {
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnLineUnchecked": "Not checked yet",
+  "@takeOnLineUnchecked": {
+    "description": "one line of a file without a result: checking stopped before it"
+  },
+  "takeOnLinesAddable": "Can be added",
+  "@takeOnLinesAddable": {
+    "description": "choice above the lines of a file: the lines that can be added"
+  },
+  "takeOnLinesAdded": "Added",
+  "@takeOnLinesAdded": {
+    "description": "choice above the lines of a file: the lines that were added"
+  },
+  "takeOnLinesKnown": "Already there",
+  "@takeOnLinesKnown": {
+    "description": "choice above the lines of a file: the lines whose record was brought before"
+  },
+  "takeOnLinesRemarked": "With a note",
+  "@takeOnLinesRemarked": {
+    "description": "choice above the lines of a file: the lines that resemble a record that is there"
   },
   "takeOnListMore": "{list} and {shown} more",
   "@takeOnListMore": {
@@ -82898,6 +82964,15 @@
   "takeOnNothingLost": "The connection dropped, but nothing is lost. Go on: it continues where it stopped, and nothing is added twice.",
   "@takeOnNothingLost": {
     "description": "the connection was lost while a file was checked or added; the button Go on stands below"
+  },
+  "takeOnNumbersFileName": "Old and new numbers {file}",
+  "@takeOnNumbersFileName": {
+    "description": "name of the saved table of old and new numbers; file is the name of the person's own file",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
   },
   "takeOnOldOrLocked": "This file has a password, or it was made by Excel 2003 or older. Open it in your spreadsheet, remove the password, save it as an Excel workbook (.xlsx) and choose that file.",
   "@takeOnOldOrLocked": {
@@ -83073,6 +83148,15 @@
       }
     }
   },
+  "takeOnRefusedFileName": "Refused lines {file}",
+  "@takeOnRefusedFileName": {
+    "description": "name of the saved table of refused lines; file is the name of the person's own file",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
   "takeOnRefusedLines": "{count, plural, one{{shown} line is refused} other{{shown} lines are refused}}",
   "@takeOnRefusedLines": {
     "description": "part of a sentence about a checked file: the lines that are refused",
@@ -83181,6 +83265,14 @@
   "takeOnRowNote": "Records from another system. Every line is checked first.",
   "@takeOnRowNote": {
     "description": "on the Master data page, under \"Bring data from a file\""
+  },
+  "takeOnSaveNumbers": "Save old and new numbers",
+  "@takeOnSaveNumbers": {
+    "description": "button: saves a table with the number in the old system beside the number here"
+  },
+  "takeOnSaveRefused": "Save the refused lines",
+  "@takeOnSaveRefused": {
+    "description": "button: saves a table with the lines that were refused and the reasons"
   },
   "takeOnShow": "{kind, select, customers{Show the customers} suppliers{Show the suppliers} items{Show the items} other{Show the stock}}",
   "@takeOnShow": {

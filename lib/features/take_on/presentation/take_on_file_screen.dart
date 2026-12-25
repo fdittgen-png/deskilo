@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The page of one file (Routes.takeOnFile): it checks the file as soon as it opens, adds its records when the person
-// says so, and tells where the file stands.
+// says so, tells where the file stands, and shows its lines.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -25,8 +25,11 @@ import '../application/take_on_run.dart';
 import '../domain/take_on_batch.dart';
 import '../domain/take_on_kind.dart';
 import '../providers/take_on_providers.dart';
+import '../providers/take_on_record_providers.dart';
 import 'take_on_bring.dart';
 import 'take_on_file_standing.dart';
+import 'take_on_keep_file.dart';
+import 'take_on_lines.dart';
 import 'take_on_texts.dart';
 
 /// The page of one file a business brought.
@@ -67,7 +70,7 @@ class TakeOnFileScreen extends ConsumerWidget {
   }
 }
 
-/// One file: its name, its kind and its day, and the card that says where it stands.
+/// One file: its name, its kind and its day, the card that says where it stands, and its lines.
 class _File extends ConsumerStatefulWidget {
   const _File({required this.batch, required this.workspaceId, super.key});
 
@@ -81,6 +84,9 @@ class _File extends ConsumerStatefulWidget {
 class _FileState extends ConsumerState<_File> {
   NotifierProvider<TakeOnRunner, TakeOnProgress?> get _run =>
       takeOnRunProvider((workspaceId: widget.workspaceId, batchId: widget.batch.id));
+
+  /// Whether the lines are shown: from the end of the first check on, and then as long as the page is there.
+  bool _lines = false;
 
   @override
   void initState() {
@@ -100,7 +106,7 @@ class _FileState extends ConsumerState<_File> {
   }
 
   /// Adds the records; the lists of the app that show such records are read again.
-  Future<void> _add() => _step((run) => run.add(), tables: _tablesOf(widget.batch.kind));
+  Future<void> _add() => _step((run) => run.add(), tables: takeOnTablesOf(widget.batch.kind));
 
   /// Goes on where it stopped. Adding goes on by itself only here: the person has said so before.
   Future<void> _goOn() {
@@ -128,28 +134,76 @@ class _FileState extends ConsumerState<_File> {
       final known? => takeOnKindText(l10n, known),
       null => l10n.takeOnKindUnknown,
     };
-    final standing = TakeOnFileStanding.of(l10n, batch, ref.watch(_run) ?? TakeOnProgress.first(batch), format.number);
-    return ListView(
+    final progress = ref.watch(_run);
+    final standing = TakeOnFileStanding.of(l10n, batch, progress ?? TakeOnProgress.first(batch), format.number);
+    // a file in a state this build does not know is never checked, but its lines can be read
+    _lines = _lines || batch.state == TakeOnState.unknown || (progress != null && !progress.working);
+    final now = progress?.standing ?? TakeOnStanding.ofBatch(batch);
+    final keep = _keep(now, progress);
+    return CustomScrollView(
       key: const ValueKey('take-on-file-page'),
-      padding: AppSpacing.gutterAll,
-      children: [
-        Semantics(header: true, child: Text(batch.fileName, style: theme.textTheme.titleLarge)),
-        const SizedBox(height: AppSpacing.xs),
-        Text(
-          l10n.commaPair(kind, format.date(batch.broughtAt)),
-          style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+      slivers: [
+        SliverPadding(
+          padding: AppSpacing.gutterAll,
+          sliver: SliverMainAxisGroup(
+            slivers: [
+              SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Semantics(header: true, child: Text(batch.fileName, style: theme.textTheme.titleLarge)),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      l10n.commaPair(kind, format.date(batch.broughtAt)),
+                      style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                    ),
+                    const SizedBox(height: AppSpacing.lg),
+                    if (standing.next == TakeOnNext.chooseAgain && batch.kind != null)
+                      TakeOnBringZone(
+                        kind: batch.kind!,
+                        workspaceId: widget.workspaceId,
+                        onHandedOver: _broughtAgain,
+                        builder: (choose) =>
+                            _Standing(standing, action: _action(standing.next, choose: choose), keep: keep),
+                      )
+                    else
+                      _Standing(standing, action: _action(standing.next), keep: keep),
+                    const SizedBox(height: AppSpacing.lg),
+                  ],
+                ),
+              ),
+              if (_lines)
+                TakeOnLinesList(
+                  batch: batch,
+                  workspaceId: widget.workspaceId,
+                  counts: now.counts,
+                  added: now.state == TakeOnState.applied && now.toWrite == 0,
+                ),
+            ],
+          ),
         ),
-        const SizedBox(height: AppSpacing.lg),
-        if (standing.next == TakeOnNext.chooseAgain && batch.kind != null)
-          TakeOnBringZone(
-            kind: batch.kind!,
-            workspaceId: widget.workspaceId,
-            onHandedOver: _broughtAgain,
-            builder: (choose) => _Standing(standing, action: _action(standing.next, choose: choose)),
-          )
-        else
-          _Standing(standing, action: _action(standing.next)),
       ],
+    );
+  }
+
+  /// The buttons for the files to keep, or null while there is none: the refused lines once every line has its verdict
+  /// or checking stopped, the numbers once everything is added. A movement of stock has no number.
+  Widget? _keep(TakeOnStanding now, TakeOnProgress? progress) {
+    final kind = widget.batch.kind;
+    if (kind == null || !_lines) return null;
+    final checking = (progress?.working ?? false) && now.left > 0;
+    final refused = now.counts.refused > 0 && !checking;
+    final numbers =
+        kind != TakeOnKind.stock &&
+        progress?.step == TakeOnStep.added &&
+        (now.written ?? now.counts.accepted) + now.counts.known > 0;
+    if (!refused && !numbers) return null;
+    return TakeOnKeepButtons(
+      batch: widget.batch,
+      kind: kind,
+      workspaceId: widget.workspaceId,
+      refused: refused,
+      numbers: numbers,
     );
   }
 
@@ -187,12 +241,14 @@ class _FileState extends ConsumerState<_File> {
   }
 }
 
-/// The card on top of the page: where the file stands, a bar while a step runs, and the button for what comes next.
+/// The card on top of the page: where the file stands, a bar while a step runs, the button for what comes next, and the
+/// files to keep.
 class _Standing extends StatelessWidget {
-  const _Standing(this.standing, {this.action});
+  const _Standing(this.standing, {this.action, this.keep});
 
   final TakeOnFileStanding standing;
   final Widget? action;
+  final Widget? keep;
 
   @override
   Widget build(BuildContext context) {
@@ -213,20 +269,12 @@ class _Standing extends StatelessWidget {
             LinearProgressIndicator(value: part, semanticsLabel: standing.headline),
           ],
           if (action case final action?) ...[const SizedBox(height: AppSpacing.md), action],
+          if (keep case final keep?) ...[const SizedBox(height: AppSpacing.md), keep],
         ],
       ),
     );
   }
 }
-
-/// The tables whose reads show the records of [kind], as the features that own them name them.
-List<String> _tablesOf(TakeOnKind? kind) => switch (kind) {
-  TakeOnKind.customers => const ['billing_customers'],
-  TakeOnKind.suppliers => const ['suppliers'],
-  TakeOnKind.items => const ['services'],
-  TakeOnKind.stock => const ['stock_movements'],
-  null => const [],
-};
 
 /// The page where the records of [kind] are.
 String _recordsOf(TakeOnKind kind) => switch (kind) {

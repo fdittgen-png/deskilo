@@ -63598,6 +63598,26 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String takeOnAlike(String alike, String who) {
+    String _temp0 = intl.Intl.selectLogic(alike, {
+      'name': 'Stesso nome di $who',
+      'email': 'Stesso indirizzo e-mail di $who',
+      'other': 'Simile a $who',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnAlikeUnnamed(String alike) {
+    String _temp0 = intl.Intl.selectLogic(alike, {
+      'name': 'Stesso nome di una registrazione già presente',
+      'email': 'Stesso indirizzo e-mail di una registrazione già presente',
+      'other': 'Simile a una registrazione già presente',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String takeOnAlreadyThere(String kind, int count, String shown) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -63888,6 +63908,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ogni riga viene prima controllata, e Lei vede che cosa sarebbe rifiutato prima che venga scritto qualcosa.';
 
   @override
+  String get takeOnKeepFailed =>
+      'Non è stato possibile creare il file. Riprovi.';
+
+  @override
   String takeOnKept(int days, String shown) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -63906,6 +63930,35 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get takeOnKindUnknown => 'Altri dati';
+
+  @override
+  String get takeOnLineAddable => 'Può essere importata';
+
+  @override
+  String get takeOnLineAdded => 'Importata';
+
+  @override
+  String get takeOnLineKnown => 'Già presente';
+
+  @override
+  String takeOnLineRow(String row) {
+    return 'Riga $row';
+  }
+
+  @override
+  String get takeOnLineUnchecked => 'Non ancora controllata';
+
+  @override
+  String get takeOnLinesAddable => 'Possono essere importate';
+
+  @override
+  String get takeOnLinesAdded => 'Importate';
+
+  @override
+  String get takeOnLinesKnown => 'Già presenti';
+
+  @override
+  String get takeOnLinesRemarked => 'Con una nota';
 
   @override
   String takeOnListMore(String list, String shown) {
@@ -63975,6 +64028,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get takeOnNothingLost =>
       'La connessione si è interrotta, ma nulla è andato perso. Continui: si riprende da dove si era fermato e nulla viene importato due volte.';
+
+  @override
+  String takeOnNumbersFileName(String file) {
+    return 'Numeri vecchi e nuovi $file';
+  }
 
   @override
   String get takeOnOldOrLocked =>
@@ -64113,6 +64171,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String takeOnRefusedFileName(String file) {
+    return 'Righe rifiutate $file';
+  }
+
+  @override
   String takeOnRefusedLines(int count, String shown) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -64206,6 +64269,12 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get takeOnRowNote =>
       'I dati di un altro sistema. Ogni riga viene prima controllata.';
+
+  @override
+  String get takeOnSaveNumbers => 'Salva i numeri vecchi e nuovi';
+
+  @override
+  String get takeOnSaveRefused => 'Salva le righe rifiutate';
 
   @override
   String takeOnShow(String kind) {

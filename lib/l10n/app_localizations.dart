@@ -97053,6 +97053,18 @@ abstract class AppLocalizations {
   /// **'Adding stopped at {done} of {shown} {kind, select, customers{{count, plural, one{customer} other{customers}}} suppliers{{count, plural, one{supplier} other{suppliers}}} items{{count, plural, one{item} other{items}}} stock{{count, plural, one{item} other{items}}} other{{count, plural, one{line} other{lines}}}}'**
   String takeOnAddingStopped(String kind, int count, String done, String shown);
 
+  /// note at a line of a file: a customer or supplier that is there already has the same name or e-mail address; who is its name
+  ///
+  /// In en, this message translates to:
+  /// **'{alike, select, name{Same name as {who}} email{Same e-mail address as {who}} other{Similar to {who}}}'**
+  String takeOnAlike(String alike, String who);
+
+  /// the same note while the name of the other record is not known
+  ///
+  /// In en, this message translates to:
+  /// **'{alike, select, name{Same name as one that is there already} email{Same e-mail address as one that is there already} other{Similar to one that is there already}}'**
+  String takeOnAlikeUnnamed(String alike);
+
   /// part of a sentence about a checked file: the records that were brought before
   ///
   /// In en, this message translates to:
@@ -97359,6 +97371,12 @@ abstract class AppLocalizations {
   /// **'Every line is checked first, and you see what would be refused before anything is written.'**
   String get takeOnIntro;
 
+  /// a table a person wanted to save could not be made
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be made. Try again.'**
+  String get takeOnKeepFailed;
+
   /// how long the server keeps what a file says
   ///
   /// In en, this message translates to:
@@ -97382,6 +97400,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other data'**
   String get takeOnKindUnknown;
+
+  /// what became of one line of a file: it can be added
+  ///
+  /// In en, this message translates to:
+  /// **'Can be added'**
+  String get takeOnLineAddable;
+
+  /// what became of one line of a file: its record was added
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get takeOnLineAdded;
+
+  /// what became of one line of a file: its record was brought before
+  ///
+  /// In en, this message translates to:
+  /// **'Already there'**
+  String get takeOnLineKnown;
+
+  /// the row of a line in the person's own table
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}'**
+  String takeOnLineRow(String row);
+
+  /// one line of a file without a result: checking stopped before it
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked yet'**
+  String get takeOnLineUnchecked;
+
+  /// choice above the lines of a file: the lines that can be added
+  ///
+  /// In en, this message translates to:
+  /// **'Can be added'**
+  String get takeOnLinesAddable;
+
+  /// choice above the lines of a file: the lines that were added
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get takeOnLinesAdded;
+
+  /// choice above the lines of a file: the lines whose record was brought before
+  ///
+  /// In en, this message translates to:
+  /// **'Already there'**
+  String get takeOnLinesKnown;
+
+  /// choice above the lines of a file: the lines that resemble a record that is there
+  ///
+  /// In en, this message translates to:
+  /// **'With a note'**
+  String get takeOnLinesRemarked;
 
   /// a list inside a sentence that names only the first ones
   ///
@@ -97478,6 +97550,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The connection dropped, but nothing is lost. Go on: it continues where it stopped, and nothing is added twice.'**
   String get takeOnNothingLost;
+
+  /// name of the saved table of old and new numbers; file is the name of the person's own file
+  ///
+  /// In en, this message translates to:
+  /// **'Old and new numbers {file}'**
+  String takeOnNumbersFileName(String file);
 
   /// a chosen workbook is of Excel 2003 or older, or has a password
   ///
@@ -97604,6 +97682,12 @@ abstract class AppLocalizations {
   /// **'“{column}” is too long.'**
   String takeOnReasonTooLong(String column);
 
+  /// name of the saved table of refused lines; file is the name of the person's own file
+  ///
+  /// In en, this message translates to:
+  /// **'Refused lines {file}'**
+  String takeOnRefusedFileName(String file);
+
   /// part of a sentence about a checked file: the lines that are refused
   ///
   /// In en, this message translates to:
@@ -97687,6 +97771,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Records from another system. Every line is checked first.'**
   String get takeOnRowNote;
+
+  /// button: saves a table with the number in the old system beside the number here
+  ///
+  /// In en, this message translates to:
+  /// **'Save old and new numbers'**
+  String get takeOnSaveNumbers;
+
+  /// button: saves a table with the lines that were refused and the reasons
+  ///
+  /// In en, this message translates to:
+  /// **'Save the refused lines'**
+  String get takeOnSaveRefused;
 
   /// button under an added file: opens the list of the records; kind is what the file brings
   ///

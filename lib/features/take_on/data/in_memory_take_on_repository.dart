@@ -117,15 +117,16 @@ class InMemoryTakeOnRepository implements TakeOnRepository {
     TakeOnFilter filter = TakeOnFilter.all,
   }) async => [
     for (final row in _of(workspaceId, batchId).rows)
-      if (switch (filter) {
-        TakeOnFilter.all => true,
-        TakeOnFilter.accepted => row.verdict == TakeOnVerdict.accepted,
-        TakeOnFilter.refused => row.verdict == TakeOnVerdict.refused,
-        TakeOnFilter.known => row.verdict == TakeOnVerdict.known,
-        TakeOnFilter.remarked => row.remarks.isNotEmpty,
-      })
-        row,
+      if (filter.holds(row)) row,
   ];
+
+  @override
+  Future<int?> remarked(String workspaceId, String batchId) async => _files[workspaceId]
+      ?.where((k) => k.id == batchId)
+      .firstOrNull
+      ?.rows
+      .where(TakeOnFilter.remarked.holds)
+      .length;
 
   String _newId() => '00000000-0000-4000-8000-${'${++_made}'.padLeft(12, '0')}';
 

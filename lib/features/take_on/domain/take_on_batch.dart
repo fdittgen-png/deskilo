@@ -253,6 +253,17 @@ class TakeOnRow {
     return {'item': parts.first, if (parts.length > 1 && parts[1].isNotEmpty) 'place': parts[1]};
   }
 
+  /// What the line calls the record of [kind]: the company of a customer or else the person, the name of a supplier or an
+  /// item. Empty for stock, whose lines are known by their key, and once the values are emptied.
+  String nameIn(TakeOnKind kind) => switch (kind) {
+    TakeOnKind.customers when _value('company').isNotEmpty => _value('company'),
+    TakeOnKind.customers => '${_value('first_name')} ${_value('last_name')}'.trim(),
+    TakeOnKind.suppliers || TakeOnKind.items => _value('name'),
+    TakeOnKind.stock => '',
+  };
+
+  String _value(String column) => (values?[column] ?? '').trim();
+
   /// The key of a line of stock: its [item] and its [place] together, as the server writes it.
   static String stockKey(String item, String place) => '["${_escaped(item)}", "${_escaped(place)}"]';
 

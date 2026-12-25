@@ -1,12 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/files/file_delivery.dart';
-import '../../../core/files/file_delivery_notice.dart';
-import '../../../core/files/file_names.dart';
 import '../../../core/files/file_saver.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -15,6 +11,7 @@ import '../../../core/ui/kit/kit_action_button.dart';
 import '../../stock/providers/workspace_units_providers.dart';
 import '../domain/take_on_kind.dart';
 import '../domain/take_on_workbook.dart';
+import 'take_on_keep_file.dart';
 import 'take_on_texts.dart';
 
 /// "Get the template": saves the empty table of one [kind], on its card and beside a file that cannot be read.
@@ -51,16 +48,11 @@ class TakeOnTemplateButton extends ConsumerWidget {
       errorText: told == null ? l10n.takeOnTemplateFailed : null,
       action: () async {
         final columns = await takeOnWords(l10n, locale: locale, units: await pickableUnitsOf(ref, workspaceId));
-        final bytes = Uint8List.fromList(takeOnTemplate(kind, takeOnFileWords(l10n, kind, columns)));
-        final name = '${safeFileSlug(l10n.takeOnTemplateFile(takeOnKindText(l10n, kind)))}.xlsx';
-        Future<void> deliver() async {
-          if (!context.mounted) return;
-          final delivery = await deliverFile(context, ref, bytes: bytes, fileName: name);
-          if (!context.mounted) return;
-          told == null ? announceFileDelivery(context, delivery, retry: deliver) : told(delivery);
-        }
-
-        await deliver();
+        if (!context.mounted) return;
+        await TakeOnKeptFile(
+          l10n.takeOnTemplateFile(takeOnKindText(l10n, kind)),
+          takeOnTemplate(kind, takeOnFileWords(l10n, kind, columns)),
+        ).deliver(context, ref, told: told);
       },
     );
     if (!done && context.mounted) told?.call(const DeliveryFailed(SaveFailure.unknown));

@@ -256,6 +256,15 @@ void main() {
     });
   });
 
+  test('the lines with a note are counted without a line, and a count that fails is no number', () async {
+    final counted = answering(null, headers: contentRange(0, total: 7));
+    expect(await counted.remarked('ws', 'b'), 7);
+    final asked = sent.single.url.queryParameters;
+    expect(sent.single.method, 'HEAD');
+    expect((asked['workspace_id'], asked['batch_id'], asked['remarks']), ('eq.ws', 'eq.b', 'neq.[]'));
+    expect(await answering(null, status: 500).remarked('ws', 'b'), isNull);
+  });
+
   test('reads the lines page by page and by filter', () async {
     Map<String, Object?> row(int line) => {
       'line': line,

@@ -3,6 +3,7 @@
 // A server in memory for the tests of a file on its way: it can lose the connection and hold an answer back.
 import 'dart:async';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/take_on/data/in_memory_take_on_repository.dart';
@@ -94,6 +95,117 @@ class TakeOnWire extends InMemoryTakeOnRepository {
   }
 }
 
+/// The line of a customer called [company]; [other] is the row that has the same number already.
+TakeOnRow customerRow(int line, String company, {int? other, List<TakeOnRemark> remarks = const [], String? recordId}) =>
+    TakeOnRow(
+      line: line,
+      key: '${1000 + line}',
+      values: {'key': '${1000 + line}', 'company': company},
+      verdict: other == null ? TakeOnVerdict.accepted : TakeOnVerdict.refused,
+      refusal: other == null
+          ? null
+          : TakeOnLineRefusal(code: DkCode.dkg11, field: 'key', reason: 'repeated', otherLine: other),
+      remarks: remarks,
+      recordId: recordId,
+    );
+
+/// A server that holds one file 'b' with [rows], and hears which lines are asked for.
+class KeptFile extends TakeOnWire {
+  KeptFile(this.rows, {this.kind = TakeOnKind.customers, this.emptiedAt});
+
+  List<TakeOnRow> rows;
+  final TakeOnKind? kind;
+  final DateTime? emptiedAt;
+
+  /// The parts asked for: which lines, behind which one, and how many.
+  final asked = <(TakeOnFilter, int, int)>[];
+
+  /// What reading a part, reading every line and counting the notes answer instead.
+  TakeOnFailure? partFails;
+  TakeOnFailure? allFails;
+  bool uncounted = false;
+
+  TakeOnState get _state => rows.any((r) => r.verdict == TakeOnVerdict.accepted && r.recordId != null)
+      ? TakeOnState.applied
+      : TakeOnState.staged;
+
+  TakeOnCounts get _counts => TakeOnCounts(
+    rows: rows.length,
+    accepted: rows.where(TakeOnFilter.accepted.holds).length,
+    refused: rows.where(TakeOnFilter.refused.holds).length,
+    known: rows.where(TakeOnFilter.known.holds).length,
+  );
+
+  /// Answers after [gate], as a server on its way.
+  Future<TakeOnStanding> _answer(String what) async {
+    calls.add(what);
+    await (gate?.future ?? Future<void>.delayed(Duration.zero));
+    if (what == 'apply') {
+      rows = [
+        for (final row in rows)
+          if (row.verdict == TakeOnVerdict.accepted)
+            customerRow(row.line, row.values!['company']!, recordId: 'r${row.line}')
+          else
+            row,
+      ];
+    }
+    return TakeOnStanding(
+      batchId: 'b',
+      kind: kind,
+      fileName: 'customers.xlsx',
+      state: _state,
+      counts: _counts,
+      left: 0,
+      toWrite: _state == TakeOnState.applied ? 0 : _counts.accepted,
+      written: _state == TakeOnState.applied ? _counts.accepted : 0,
+    );
+  }
+
+  @override
+  Future<TakeOnStanding> check(String workspaceId, String batchId) => _answer('check');
+
+  @override
+  Future<TakeOnStanding> apply(String workspaceId, String batchId) => _answer('apply');
+
+  @override
+  Future<List<TakeOnBatch>> batches(String workspaceId) async => [
+    TakeOnBatch(
+      id: 'b',
+      kind: kind,
+      fileName: 'customers.xlsx',
+      state: _state,
+      counts: _counts,
+      emptiedAt: emptiedAt,
+      broughtAt: DateTime.utc(2026, 12, 20, 9),
+    ),
+  ];
+
+  @override
+  Future<TakeOnPage> lines(
+    String workspaceId,
+    String batchId, {
+    TakeOnFilter filter = TakeOnFilter.all,
+    int after = 0,
+    int limit = TakeOnRepository.pageSize,
+  }) async {
+    asked.add((filter, after, limit));
+    if (partFails case final failure?) throw failure;
+    final behind = rows.where((r) => filter.holds(r) && r.line > after);
+    return TakeOnPage(behind.take(limit).toList(), more: behind.length > limit);
+  }
+
+  @override
+  Future<List<TakeOnRow>> allLines(
+    String workspaceId,
+    String batchId, {
+    TakeOnFilter filter = TakeOnFilter.all,
+  }) async => allFails == null ? rows.where(filter.holds).toList() : throw allFails!;
+
+  @override
+  Future<int?> remarked(String workspaceId, String batchId) async =>
+      uncounted ? null : rows.where(TakeOnFilter.remarked.holds).length;
+}
+
 /// The two pages of the feature under their addresses, with a page of customers and one for an unknown file.
 GoRouter takeOnRouter({String at = Routes.takeOn}) => GoRouter(
   initialLocation: at,
@@ -107,6 +219,12 @@ GoRouter takeOnRouter({String at = Routes.takeOn}) => GoRouter(
         missing: const Text('no such file'),
       ),
     ),
-    GoRoute(path: Routes.moneyCustomers, builder: (_, _) => const Text('the customers')),
+    GoRoute(
+      path: Routes.moneyCustomers,
+      builder: (_, state) => switch (state.uri.queryParameters.values.firstOrNull) {
+        null => const Text('the customers'),
+        final id => Text('customer $id'),
+      },
+    ),
   ],
 );

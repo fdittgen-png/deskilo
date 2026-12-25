@@ -858,7 +858,7 @@ List<Override> standardTestOverrides({
     ),
     ...memberRolesFromFeatures, // #4690
     countryChoiceNoticeFromMoney, usualVatRatesFromMoney, setupStepValuesFromFeatures, // the coverage beside a country choice, a new business's rates
-    takeOnKindsFromApp,
+    ...takeOnFromApp,
     ...overviewTodayFromFeatures, // #4935
     ...attentionFromFeatures, // what needs you, from the features that own the work
     // #4690 step 3 -- the teachers' and suppliers' business links, none asked

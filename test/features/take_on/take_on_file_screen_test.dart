@@ -17,6 +17,7 @@ import 'package:deskilo/features/take_on/application/take_on_run.dart';
 import 'package:deskilo/features/take_on/domain/take_on_batch.dart';
 import 'package:deskilo/features/take_on/domain/take_on_failure.dart';
 import 'package:deskilo/features/take_on/domain/take_on_kind.dart';
+import 'package:deskilo/features/take_on/presentation/take_on_keep_file.dart';
 import 'package:deskilo/features/take_on/providers/take_on_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -141,13 +142,17 @@ Future<void> _press(WidgetTester tester, Key key) async {
 Future<String> _handed(WidgetTester tester, TakeOnWire server, int rows) async =>
     (await tester.runAsync(() => TakeOnHandOver(server).handOver(_ws, customersFile(rows))))!;
 
-/// Every text of the card on top of the page.
-List<String?> _said(WidgetTester tester) => [
-  for (final text in tester.widgetList<Text>(
-    find.descendant(of: find.byKey(const ValueKey('take-on-standing')), matching: find.byType(Text)),
-  ))
-    text.data,
-];
+/// Every text of the card on top of the page, but for the files to keep: they are looked at with the lines
+/// (take_on_lines_test.dart).
+List<String?> _said(WidgetTester tester) {
+  final keep = find.descendant(of: find.byType(TakeOnKeepButtons), matching: find.byType(Text)).evaluate().toSet();
+  return [
+    for (final text in find
+        .descendant(of: find.byKey(const ValueKey('take-on-standing')), matching: find.byType(Text))
+        .evaluate())
+      if (!keep.contains(text)) (text.widget as Text).data,
+  ];
+}
 
 void main() {
   for (final size in [_phone, _desk]) {

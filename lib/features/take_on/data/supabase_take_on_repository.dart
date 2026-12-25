@@ -77,6 +77,21 @@ class SupabaseTakeOnRepository implements TakeOnRepository {
   }
 
   @override
+  Future<int?> remarked(String workspaceId, String batchId) async {
+    try {
+      return await _client
+          .from('take_on_rows')
+          .count()
+          .eq('workspace_id', workspaceId)
+          .eq('batch_id', batchId)
+          .neq('remarks', '[]');
+    } on Object catch (error, stack) {
+      TraceLogger.instance.warn(_area, 'the lines with a remark were not counted', error: error, stackTrace: stack);
+      return null;
+    }
+  }
+
+  @override
   Future<TakeOnPage> lines(
     String workspaceId,
     String batchId, {

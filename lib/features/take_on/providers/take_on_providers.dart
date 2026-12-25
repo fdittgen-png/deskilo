@@ -7,6 +7,7 @@ import '../../../core/settings/setting_defaults.g.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/take_on_choice.dart';
 import '../application/take_on_hand_over.dart';
+import '../application/take_on_keep.dart';
 import '../application/take_on_run.dart';
 import '../data/supabase_take_on_repository.dart';
 import '../domain/take_on_batch.dart';
@@ -25,6 +26,9 @@ final takeOnChooserProvider = Provider<TakeOnChooser>(
 
 /// Hands a file over to the server.
 final takeOnHandOverProvider = Provider<TakeOnHandOver>((ref) => TakeOnHandOver(ref.watch(takeOnRepositoryProvider)));
+
+/// Makes the files a person keeps.
+final takeOnKeepProvider = Provider<TakeOnKeep>((ref) => TakeOnKeep(ref.watch(takeOnRepositoryProvider)));
 
 /// The files of a business by its id, the newest first.
 final takeOnBatchesProvider = FutureProvider.autoDispose.family<List<TakeOnBatch>, String>(

@@ -17,7 +17,16 @@ enum TakeOnFilter {
   known,
 
   /// The ones that resemble a record that is there.
-  remarked,
+  remarked;
+
+  /// Whether [row] is one of them.
+  bool holds(TakeOnRow row) => switch (this) {
+    all => true,
+    accepted => row.verdict == TakeOnVerdict.accepted,
+    refused => row.verdict == TakeOnVerdict.refused,
+    known => row.verdict == TakeOnVerdict.known,
+    remarked => row.remarks.isNotEmpty,
+  };
 }
 
 /// The files a business brings from another system. Every call throws a TakeOnFailure and nothing else.
@@ -45,6 +54,10 @@ abstract interface class TakeOnRepository {
     int after = 0,
     int limit = pageSize,
   });
+
+  /// How many lines of [batchId] resemble a record that is there, or null when they could not be counted: no list waits
+  /// for this number, so it never fails with it.
+  Future<int?> remarked(String workspaceId, String batchId);
 
   /// Every line of [batchId], for a file to keep.
   Future<List<TakeOnRow>> allLines(String workspaceId, String batchId, {TakeOnFilter filter = TakeOnFilter.all});
