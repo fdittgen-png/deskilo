@@ -135,6 +135,9 @@ class DemoOrderRevision {
   String notes = '';
   int version = 1;
   bool confirmed = false;
+
+  /// When it was confirmed in this session; a seeded revision counts as confirmed the day it was ordered.
+  DateTime? confirmedAt;
   bool superseded = false;
   int totalCents = 0;
   String? termsProfileId;

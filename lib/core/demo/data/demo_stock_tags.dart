@@ -61,6 +61,21 @@ class DemoStockTags implements StockTags {
     for (final t in _active)
       if (t.pieceId != null && t.owner.itemId == itemId) (pieceId: t.pieceId!, code: t.code),
   ];
+
+  /// The pieces that left with a customer; their tags still name them.
+  final _left = <String>{};
+
+  /// Whether the piece [pieceId] left with a customer.
+  bool hasLeft(String pieceId) => _left.contains(pieceId);
+
+  /// Notes that the pieces [pieceIds] left with a customer.
+  void leave(Iterable<String> pieceIds) => _left.addAll(pieceIds);
+
+  /// The piece the tag [code] (already normalised) names and its item; null for no tag and for a tag of anything else.
+  ({String pieceId, String itemId})? pieceOf(String code) => switch (_active.where((t) => t.code == code).firstOrNull) {
+    _Bound(pieceId: final piece?, :final owner) => (pieceId: piece, itemId: owner.itemId!),
+    _ => null,
+  };
   final _answers = Replay<TagBound>();
   int _next = 10;
 

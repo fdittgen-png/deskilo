@@ -27,6 +27,7 @@ import '../data/demo_stock_tags.dart';
 import '../data/demo_unit_conversions.dart';
 import '../data/demo_workspace_units.dart';
 import '../data/money/demo_consumed_goods.dart';
+import '../data/money/demo_delivery_store.dart';
 import '../data/money/demo_goods_delivery.dart' show demoGoodsDeliveryOf;
 import '../demo_fixture.dart';
 import '../demo_space_orders.dart' show demoPromisedGoods, seedDemoOrderDelivery;
@@ -145,7 +146,7 @@ class DemoStock {
           DemoStockLedger.items.where((i) => i.id == item).firstOrNull?.name,
     );
     operations = DemoStockOperations(ledger, config: config, tags: tags, mayOpen: () => viewer.mayOpenStock);
-    codeResolver = DemoStockCodeResolver(id, config, registry, tags);
+    codeResolver = DemoStockCodeResolver(id, config, registry, tags, ledger);
     units = DemoStockHandlingUnits(ledger);
     receiving = DemoStockReceivingCommands(id, orders, config, ledger, tags: tags);
     cycleCounts = DemoStockCycleCounts(id, ledger, reversals, registry, tags, () => viewer.permissions, orders.now);
@@ -155,6 +156,14 @@ class DemoStock {
       itemsOfGroup: (item, group) async =>
           (await itemGroups.effective(id, item)).groupId == group,
     );
+    demoGoodsDeliveryOf(money, () => ledger, now).store = DemoDeliveryStore(ledger, tags, expiry, (item) async {
+      if (await config.item(id, item) == null) return null;
+      final params = (await itemGroups.effective(id, item)).params;
+      return (
+        tracking: params['tracking']?.value as String? ?? 'none',
+        tagMode: params['tag_mode']?.value as String? ?? 'none',
+      );
+    });
     // #4558, #4561; #4623 SO5: the orders deliver too
     seeded =
         (key == DemoSpaceKey.home

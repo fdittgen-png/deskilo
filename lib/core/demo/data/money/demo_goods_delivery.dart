@@ -22,6 +22,7 @@ import '../demo_order_delivery.dart';
 import '../demo_orders_domain.dart' show DocumentHandover, HandoverAddress, OrderDelivery;
 import '../demo_stock_ledger.dart' show DemoPromisedLine;
 import '../fake_customer_orders.dart' show DemoOrderLines, DemoOrderedLines;
+import 'demo_delivery_store.dart';
 import 'demo_frozen_terms.dart' show DemoNamedTerms;
 
 class DemoGoodsDelivery implements GoodsDeliveryPort {
@@ -32,6 +33,15 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
   final DateTime Function() _now;
 
   final _made = DemoTable<({String sourceId, GoodsDelivery delivery})>((m) => m.delivery.id);
+
+  /// What left on each line of a document, by the document.
+  final Map<String, Map<String, List<DeliveredGoods>>> _left = {};
+
+  /// The stock the deliveries take from; unset, nothing is followed and goods leave the main store.
+  DemoDeliveryStore? store;
+
+  /// The first day a delivery of an order may say: the one it was confirmed on.
+  DateTime? Function(String workspaceId, String orderId) orderSince = (_, _) => null;
 
   /// #4623 SO5 -- the lines of an order's revision in force (empty: an order this Demo does not hold).
   DemoOrderLines orderLines = (_, _) => const [];
@@ -140,7 +150,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     Map<String, ExactQuantity> lines, {
     required String requestId,
     required DateTime at,
-    DateTime? on,
+    DeliveryExtras extras = const DeliveryExtras(),
   }) async {
     // a request said again delivers nothing twice: a switch of persona seeds the same business a second time
     if (_requests[requestId] case final made?) return DeliveryMade(deliveryId: made.deliveryId, replayed: true);
@@ -160,13 +170,23 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
       }
     }
     final id = 'demo-delivery-${_made.length + 1}';
-    if (sold.isNotEmpty) await _goods()?.sellOnDelivery(id, sold);
+    if (sold.isNotEmpty) {
+      await _take(
+        workspaceId,
+        id,
+        (source: GoodsDeliverySource.order, id: orderId),
+        lines,
+        extras,
+        causes: {'goods_delivery': id},
+        otherwise: (goods) => goods.sellOnDelivery(id, sold),
+      );
+    }
     _made.add((
       sourceId: orderId,
       delivery: GoodsDelivery(
         id: id,
         deliveredAt: at,
-        deliveredOn: on,
+        deliveredOn: extras.day ?? DateTime(at.year, at.month, at.day),
         lines: Map.of(lines),
         handover: _went(workspaceId, orderId, lines.keys),
       ),
@@ -187,11 +207,11 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     if (_requests[requestId] case final made?) {
       return DeliveryMade(deliveryId: made.deliveryId, replayed: true);
     }
-    if (extras.day?.isAfter(_now()) ?? false) throw _refused(DkCode.dkj12);
+    _checkDay(extras.day, since: _sinceOf(workspaceId, source, sourceId));
     final to = destinations(workspaceId, sourceId)?.to ?? const <String, HandoverAddress>{};
     if (source == GoodsDeliverySource.order) {
       if (demoDeliveryStopped(orderDelivery(workspaceId, sourceId), lines, to) case final code?) throw _refused(code);
-      return _deliverOrder(workspaceId, sourceId, lines, requestId: requestId, at: _now(), on: extras.day);
+      return _deliverOrder(workspaceId, sourceId, lines, requestId: requestId, at: _now(), extras: extras);
     }
     final invoice = source == GoodsDeliverySource.invoice
         ? _money.invoices.where((i) => i.id == sourceId && !i.isVoided).firstOrNull
@@ -212,13 +232,23 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
       }
     }
     final id = 'demo-delivery-${_made.length + 1}';
-    if (sold.isNotEmpty) await _goods()?.sellOnInvoice(invoice.id, sold);
+    if (sold.isNotEmpty) {
+      await _take(
+        workspaceId,
+        id,
+        (source: source, id: sourceId),
+        lines,
+        extras,
+        causes: {'invoice': invoice.id},
+        otherwise: (goods) => goods.sellOnInvoice(invoice.id, sold),
+      );
+    }
     _made.add((
       sourceId: sourceId,
       delivery: GoodsDelivery(
         id: id,
         deliveredAt: _now(),
-        deliveredOn: extras.day,
+        deliveredOn: extras.day ?? _today,
         lines: Map.of(lines),
         handover: _went(workspaceId, sourceId, lines.keys),
       ),
@@ -226,11 +256,78 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     return _requests[requestId] = DeliveryMade(deliveryId: id, replayed: false);
   }
 
-  /// The day of the Demo's own clock; its seeds track none of the goods they sell, and they leave from its one store.
+  /// The day of the Demo's own clock.
+  DateTime get _today => switch (_now()) { final now => DateTime(now.year, now.month, now.day) };
+
+  /// The first day a delivery from the document may say; null when the Demo knows none.
+  DateTime? _sinceOf(String workspaceId, GoodsDeliverySource source, String sourceId) {
+    final at = switch (source) {
+      GoodsDeliverySource.order => orderSince(workspaceId, sourceId),
+      GoodsDeliverySource.invoice => _money.invoices.where((i) => i.id == sourceId).firstOrNull?.issuedAt,
+      GoodsDeliverySource.quote => null,
+    };
+    return at == null ? null : DateTime(at.year, at.month, at.day);
+  }
+
+  /// Refuses a [day] still to come or before [since].
+  void _checkDay(DateTime? day, {required DateTime? since}) {
+    if (day == null) return;
+    final future = day.isAfter(_today);
+    if (!future && !(since != null && day.isBefore(since))) return;
+    throw demoDeliveryRefused(DkCode.dkj12, {
+      'day': '$day'.substring(0, 10),
+      'reason': future ? 'future' : 'before',
+      if (since != null) 'since': '$since'.substring(0, 10),
+    });
+  }
+
+  /// The goods lines of a document that sell an item, as the stock reads them.
+  List<DemoDeliveryLine> _stockLines(String workspaceId, GoodsDeliverySource source, String sourceId) {
+    if (source == GoodsDeliverySource.order) {
+      return [
+        for (final l in orderLines(workspaceId, sourceId))
+          if ((l.lineId, l.itemId) case (final id?, final item?))
+            (lineId: id, itemId: item, unit: l.unitCode, variantId: l.variantId, named: l.pieceTags),
+      ];
+    }
+    final invoice = _money.invoices.where((i) => i.id == sourceId).firstOrNull;
+    return [
+      for (final l in goodsLinesOf(invoice?.lines ?? const []))
+        if (_money.standaloneInvoiceCommands.goodsLineOf(sourceId, l.lineId) case final item?)
+          (lineId: l.lineId, itemId: item.itemId, unit: item.unitCode, variantId: null, named: const <String>[]),
+    ];
+  }
+
+  /// Lets the goods of [lines] leave on the delivery [id] of the document [of] and keeps what left; [otherwise] sells them
+  /// where no stock follows them.
+  Future<void> _take(
+    String workspaceId,
+    String id,
+    ({GoodsDeliverySource source, String id}) of,
+    Map<String, ExactQuantity> lines,
+    DeliveryExtras extras, {
+    required Map<String, String> causes,
+    required Future<void> Function(DemoInvoiceGoods goods) otherwise,
+  }) async {
+    final stock = store;
+    if (stock == null) {
+      if (_goods() case final goods?) await otherwise(goods);
+      return;
+    }
+    final sold = [for (final l in _stockLines(workspaceId, of.source, of.id)) if (lines.containsKey(l.lineId)) l];
+    final took = await stock.take(id, sold, lines, extras: extras, today: _today, causes: causes);
+    final left = _left[of.id] ??= {};
+    for (final MapEntry(:key, :value) in took.entries) {
+      (left[key] ??= []).addAll(value);
+    }
+  }
+
   @override
   Future<DeliveryFacts> facts(String workspaceId, GoodsDeliverySource source, String sourceId) async {
-    final now = _now();
-    return DeliveryFacts(today: DateTime(now.year, now.month, now.day));
+    final (today, since) = (_today, _sinceOf(workspaceId, source, sourceId));
+    final delivered = _left[sourceId] ?? const <String, List<DeliveredGoods>>{};
+    return await store?.facts(_stockLines(workspaceId, source, sourceId), today: today, since: since, delivered: delivered) ??
+        DeliveryFacts(today: today, since: since);
   }
 
   @override
@@ -250,6 +347,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
       delivery: GoodsDelivery(
         id: delivery.id,
         deliveredAt: delivery.deliveredAt,
+        deliveredOn: delivery.deliveredOn,
         lines: delivery.lines,
         handover: delivery.handover,
         carriage: carriage,
@@ -266,7 +364,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     return 0;
   }
 
-  static PostgrestException _refused(String code) => PostgrestException(message: 'refused', code: code);
+  static PostgrestException _refused(String code) => demoDeliveryRefused(code);
 }
 
 final _deliveries = Expando<DemoGoodsDelivery>('demo goods deliveries');
