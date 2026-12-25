@@ -31,7 +31,7 @@ alter table public.command_request drop constraint command_request_command_check
     check (command in ('sell_credit', 'buy_package', 'submit_expense', 'distribute_expense', 'billing_customer_create',
                        'space_rental_book', 'service_charge', 'move_reservation', 'withdraw_event', 'stuck_decisions',
                        'absence_request', 'absence_withdraw', 'absence_report', 'absence_extend', 'absence_return',
-                       'project_create', 'project_add', 'project_convert', 'project_invoice'));
+                       'take_on_stage', 'project_create', 'project_add', 'project_convert', 'project_invoice'));
 
 create function public.project_fields_check(w uuid, op text, data jsonb)
  returns void language plpgsql stable set search_path to 'public'
