@@ -1338,3 +1338,5 @@ dataTakeOn:
   page closes: /settings/master-data/files -> /settings/master-data
   page closes: /settings/master-data/files/:id -> /settings/master-data
   search goes: page:take-on
+deliveryCharges:
+  (nothing seen)
