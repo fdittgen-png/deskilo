@@ -10758,7 +10758,7 @@
   "featureDataReportDesc": "Les données de l’espace dans un PDF lisible : membres, réservations par mois, registre des factures, paiements et soldes, achats et fournisseurs, et le plan avec ses prix. Les mêmes lignes que le classeur Excel, avec les totaux.",
   "featureDataReportTitle": "Rapport de données (PDF)",
   "featureDataTakeOnDesc": "Les clients, les fournisseurs, les articles et le stock initial viennent des fichiers d’un autre système. Chaque ligne est d’abord vérifiée, et l’on voit ce qui serait refusé avant que rien ne soit écrit.",
-  "featureDataTakeOnTitle": "Reprendre des données d’un fichier",
+  "featureDataTakeOnTitle": "Importer des données d’un fichier",
   "featureDecisionSurfaceDesc": "Un seul endroit qui répond à « est-ce que quelque chose m'attend ? », classé par ce que coûte le retard — l'argent qui part d'abord, puis quelqu'un qui attend une réponse. Une ligne n'apparaît que si une personne doit décider ou agir ; un chiffre sur lequel personne ne peut agir reste sur l'écran qui le porte.",
   "@featureDecisionSurfaceDesc": {
     "description": "#1247: featureDecisionSurfaceDesc"
@@ -28950,11 +28950,11 @@
   "@settingHintTakeOnKeepDays": {
     "description": "what the setting for the days such values are kept does"
   },
-  "settingHintTakeOnMaxBytes": "Quelle taille peut avoir un fichier de clients, de fournisseurs, d’articles ou de stock initial venu d’un autre système. Un fichier plus gros n’est pas ouvert ; partagez-le avant de l’apporter.",
+  "settingHintTakeOnMaxBytes": "Quelle taille peut avoir un fichier de clients, de fournisseurs, d’articles ou de stock initial venu d’un autre système. Un fichier plus gros n’est pas ouvert ; divisez-le avant de l’importer.",
   "@settingHintTakeOnMaxBytes": {
     "description": "What the setting of the size of a file from another system does"
   },
-  "settingHintTakeOnMaxRows": "Combien de lignes peut avoir un fichier de clients, de fournisseurs, d’articles ou de stock initial venu d’un autre système. Un fichier plus long n’est pas accepté ; partagez-le avant de l’apporter.",
+  "settingHintTakeOnMaxRows": "Combien de lignes peut avoir un fichier de clients, de fournisseurs, d’articles ou de stock initial venu d’un autre système. Un fichier plus long n’est pas accepté ; divisez-le avant de l’importer.",
   "@settingHintTakeOnMaxRows": {
     "description": "what the setting for the lines of a file brought from another system does"
   },
@@ -33785,14 +33785,14 @@
   "takeOnExampleItem": "Chaise",
   "takeOnFileEmpty": "Le fichier ne contient aucune ligne.",
   "takeOnFileFingerprint": "Le fichier n'a pas pu être identifié. Choisissez-le à nouveau.",
-  "takeOnFileKindUnknown": "Un fichier apporte des clients, des fournisseurs, des articles ou le stock initial.",
-  "takeOnFileLinesMalformed": "Les lignes de ce fichier n'ont pas pu être reprises. Enregistrez-le à nouveau et importez-le encore une fois.",
+  "takeOnFileKindUnknown": "Un fichier contient des clients, des fournisseurs, des articles ou le stock initial.",
+  "takeOnFileLinesMalformed": "Les lignes de ce fichier n'ont pas pu être lues. Enregistrez-le à nouveau et importez-le encore une fois.",
   "takeOnFileName": "Le fichier doit avoir un nom de 255 caractères au plus.",
-  "takeOnFileNothingWritten": "Rien de ce fichier n'a été ajouté : il n'y a rien à reprendre.",
+  "takeOnFileNothingWritten": "Rien de ce fichier n'a été ajouté : il n'y a rien à annuler.",
   "takeOnFileOther": "Ce fichier a déjà été importé avec d'autres lignes. Enregistrez votre tableau dans un nouveau fichier et importez celui-ci.",
   "takeOnFileTooMany": "Le fichier a plus de lignes qu'il n'en est accepté en une fois. Divisez-le.",
   "takeOnFileUnchecked": "Certaines lignes de ce fichier ne sont pas encore vérifiées.",
-  "takeOnFileUndone": "Ce fichier a été repris. Importez-le à nouveau pour continuer.",
+  "takeOnFileUndone": "L'import de ce fichier a été annulé. Importez-le à nouveau pour continuer.",
   "takeOnFileUnknown": "Ce fichier n'est pas connu ici.",
   "takeOnFileUnknownColumns": "Le fichier a des colonnes inconnues ici. Utilisez le modèle.",
   "takeOnFileValuesGone": "Les valeurs de ce fichier ne sont plus conservées. Importez à nouveau le fichier.",

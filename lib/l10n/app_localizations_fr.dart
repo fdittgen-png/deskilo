@@ -20048,7 +20048,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les clients, les fournisseurs, les articles et le stock initial viennent des fichiers d’un autre système. Chaque ligne est d’abord vérifiée, et l’on voit ce qui serait refusé avant que rien ne soit écrit.';
 
   @override
-  String get featureDataTakeOnTitle => 'Reprendre des données d’un fichier';
+  String get featureDataTakeOnTitle => 'Importer des données d’un fichier';
 
   @override
   String get featureDecisionSurfaceDesc =>
@@ -54477,11 +54477,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintTakeOnMaxBytes =>
-      'Quelle taille peut avoir un fichier de clients, de fournisseurs, d’articles ou de stock initial venu d’un autre système. Un fichier plus gros n’est pas ouvert ; partagez-le avant de l’apporter.';
+      'Quelle taille peut avoir un fichier de clients, de fournisseurs, d’articles ou de stock initial venu d’un autre système. Un fichier plus gros n’est pas ouvert ; divisez-le avant de l’importer.';
 
   @override
   String get settingHintTakeOnMaxRows =>
-      'Combien de lignes peut avoir un fichier de clients, de fournisseurs, d’articles ou de stock initial venu d’un autre système. Un fichier plus long n’est pas accepté ; partagez-le avant de l’apporter.';
+      'Combien de lignes peut avoir un fichier de clients, de fournisseurs, d’articles ou de stock initial venu d’un autre système. Un fichier plus long n’est pas accepté ; divisez-le avant de l’importer.';
 
   @override
   String get settingHintTraceReportMaxBytes =>
@@ -63375,11 +63375,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get takeOnFileKindUnknown =>
-      'Un fichier apporte des clients, des fournisseurs, des articles ou le stock initial.';
+      'Un fichier contient des clients, des fournisseurs, des articles ou le stock initial.';
 
   @override
   String get takeOnFileLinesMalformed =>
-      'Les lignes de ce fichier n\'ont pas pu être reprises. Enregistrez-le à nouveau et importez-le encore une fois.';
+      'Les lignes de ce fichier n\'ont pas pu être lues. Enregistrez-le à nouveau et importez-le encore une fois.';
 
   @override
   String get takeOnFileName =>
@@ -63387,7 +63387,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get takeOnFileNothingWritten =>
-      'Rien de ce fichier n\'a été ajouté : il n\'y a rien à reprendre.';
+      'Rien de ce fichier n\'a été ajouté : il n\'y a rien à annuler.';
 
   @override
   String get takeOnFileOther =>
@@ -63403,7 +63403,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get takeOnFileUndone =>
-      'Ce fichier a été repris. Importez-le à nouveau pour continuer.';
+      'L\'import de ce fichier a été annulé. Importez-le à nouveau pour continuer.';
 
   @override
   String get takeOnFileUnknown => 'Ce fichier n\'est pas connu ici.';

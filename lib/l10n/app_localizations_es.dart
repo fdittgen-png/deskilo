@@ -19955,7 +19955,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los clientes, los proveedores, los artículos y las existencias iniciales vienen de archivos de otro sistema. Cada línea se comprueba primero, y se ve lo que se rechazaría antes de que se escriba nada.';
 
   @override
-  String get featureDataTakeOnTitle => 'Traer datos de un archivo';
+  String get featureDataTakeOnTitle => 'Importar datos de un archivo';
 
   @override
   String get featureDecisionSurfaceDesc =>
@@ -54228,11 +54228,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingHintTakeOnMaxBytes =>
-      'Qué tamaño puede tener un archivo con clientes, proveedores, artículos o existencias iniciales de otro sistema. Un archivo más grande no se abre; divídalo antes de traerlo.';
+      'Qué tamaño puede tener un archivo con clientes, proveedores, artículos o existencias iniciales de otro sistema. Un archivo más grande no se abre; divídalo antes de importarlo.';
 
   @override
   String get settingHintTakeOnMaxRows =>
-      'Cuántas líneas puede tener un archivo con clientes, proveedores, artículos o existencias iniciales de otro sistema. Un archivo más largo no se acepta; divídalo antes de traerlo.';
+      'Cuántas líneas puede tener un archivo con clientes, proveedores, artículos o existencias iniciales de otro sistema. Un archivo más largo no se acepta; divídalo antes de importarlo.';
 
   @override
   String get settingHintTraceReportMaxBytes =>

@@ -10758,7 +10758,7 @@
   "featureDataReportDesc": "I dati dello spazio in un PDF leggibile: membri, prenotazioni per mese, registro delle fatture, pagamenti e saldi, acquisti e fornitori, e la pianta con i suoi prezzi. Le stesse righe della cartella Excel, con i totali.",
   "featureDataReportTitle": "Rapporto dati (PDF)",
   "featureDataTakeOnDesc": "Clienti, fornitori, articoli e giacenze iniziali arrivano dai file di un altro sistema. Ogni riga viene prima controllata, e si vede che cosa sarebbe rifiutato prima che venga scritto qualcosa.",
-  "featureDataTakeOnTitle": "Portare dati da un file",
+  "featureDataTakeOnTitle": "Importare dati da un file",
   "featureDecisionSurfaceDesc": "Un solo posto che risponde a «c’è qualcosa che mi aspetta?», ordinato per quanto costa il ritardo: prima il denaro che se ne va, poi qualcuno che aspetta una risposta. Una riga appare solo se una persona deve decidere o agire; un numero su cui nessuno può agire resta sullo schermo che lo possiede.",
   "@featureDecisionSurfaceDesc": {
     "description": "#1247: featureDecisionSurfaceDesc"
@@ -28950,11 +28950,11 @@
   "@settingHintTakeOnKeepDays": {
     "description": "what the setting for the days such values are kept does"
   },
-  "settingHintTakeOnMaxBytes": "Quanto può essere grande un file con clienti, fornitori, articoli o giacenze iniziali da un altro sistema. Un file più grande non viene aperto; lo divida prima di portarlo.",
+  "settingHintTakeOnMaxBytes": "Quanto può essere grande un file con clienti, fornitori, articoli o giacenze iniziali da un altro sistema. Un file più grande non viene aperto; lo divida prima di importarlo.",
   "@settingHintTakeOnMaxBytes": {
     "description": "What the setting of the size of a file from another system does"
   },
-  "settingHintTakeOnMaxRows": "Quante righe può avere un file con clienti, fornitori, articoli o giacenze iniziali da un altro sistema. Un file più lungo non viene accettato; lo divida prima di portarlo.",
+  "settingHintTakeOnMaxRows": "Quante righe può avere un file con clienti, fornitori, articoli o giacenze iniziali da un altro sistema. Un file più lungo non viene accettato; lo divida prima di importarlo.",
   "@settingHintTakeOnMaxRows": {
     "description": "what the setting for the lines of a file brought from another system does"
   },

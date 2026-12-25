@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.take_on_guard(p_workspace uuid, p_kind text)
  SET search_path TO 'public'
 AS $function$
 begin
-  perform public.take_on_function_guard(p_workspace);
   perform public.take_on_right_guard(p_workspace, p_kind);
+  perform public.take_on_function_guard(p_workspace);
 end;
 $function$

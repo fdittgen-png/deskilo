@@ -7,9 +7,6 @@ CREATE OR REPLACE FUNCTION public.take_on_function_guard(p_workspace uuid)
  SET search_path TO 'public'
 AS $function$
 begin
-  if auth.uid() is null then
-    perform public.refuse('DKN01', null, 'whoever brings a file is signed in');
-  end if;
   if not public.feature_effective(p_workspace, 'dataTakeOn') then
     perform public.refuse('DKN01', null, 'bringing files is switched off here');
   end if;

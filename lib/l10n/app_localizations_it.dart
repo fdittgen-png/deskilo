@@ -19987,7 +19987,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Clienti, fornitori, articoli e giacenze iniziali arrivano dai file di un altro sistema. Ogni riga viene prima controllata, e si vede che cosa sarebbe rifiutato prima che venga scritto qualcosa.';
 
   @override
-  String get featureDataTakeOnTitle => 'Portare dati da un file';
+  String get featureDataTakeOnTitle => 'Importare dati da un file';
 
   @override
   String get featureDecisionSurfaceDesc =>
@@ -54325,11 +54325,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingHintTakeOnMaxBytes =>
-      'Quanto può essere grande un file con clienti, fornitori, articoli o giacenze iniziali da un altro sistema. Un file più grande non viene aperto; lo divida prima di portarlo.';
+      'Quanto può essere grande un file con clienti, fornitori, articoli o giacenze iniziali da un altro sistema. Un file più grande non viene aperto; lo divida prima di importarlo.';
 
   @override
   String get settingHintTakeOnMaxRows =>
-      'Quante righe può avere un file con clienti, fornitori, articoli o giacenze iniziali da un altro sistema. Un file più lungo non viene accettato; lo divida prima di portarlo.';
+      'Quante righe può avere un file con clienti, fornitori, articoli o giacenze iniziali da un altro sistema. Un file più lungo non viene accettato; lo divida prima di importarlo.';
 
   @override
   String get settingHintTraceReportMaxBytes =>
