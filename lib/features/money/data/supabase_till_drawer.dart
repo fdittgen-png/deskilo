@@ -153,7 +153,7 @@ class SupabaseTillDrawer implements TillDrawerPort {
   /// #4931 -- the close marks a German sale left as a draft for its TSE cancellation; the sweep then closes it at the TSE
   /// without holding up the close.
   @override
-  Future<DrawerClosed> closeSession(String workspaceId, {required String requestId, required String sessionId, required DrawerCount count}) async {
+  Future<DrawerClosed> closeSession(String workspaceId, {required String requestId, required String sessionId, required DrawerCount count, String? approvalId}) async {
     final closed = DrawerClosed.fromJson(await _call('counter_session_close_v1', {
         'p_workspace_id': workspaceId,
         'p_request_id': requestId,
@@ -162,6 +162,7 @@ class SupabaseTillDrawer implements TillDrawerPort {
         'p_denominations': count.denominations?.toJson(),
         'p_difference_reason': count.differenceReason,
         'p_banked_minor': count.bankedMinor,
+        'p_approval_id': ?approvalId,
         if (count.unsent case final unsent?) ...{
           'p_closed_with_unsent': true,
           'p_unsent_count': unsent.count,

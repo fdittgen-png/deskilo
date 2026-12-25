@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 456,
-            "columns": 7327,
+            "tables": 459,
+            "columns": 7373,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1250
+            "foreignKeys": 1262
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "653ac6b28e316f91ebef5ffdd8bcfd0f453ee48cdbf504dc761425630ad083ff",
+        "checksum": "369292d23909bc871f083ce4c6a30d65c096aa05ec67e54b46b729ca0dc492cc",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1364,
+        "schemaMarker": 1370,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -35210,7 +35210,7 @@
                     "valid": true,
                     "unique": true,
                     "primary": false,
-                    "definition": "CREATE UNIQUE INDEX events_session_notice_once ON public.events USING btree (((payload ->> 'notice_id'::text))) WHERE (type = ANY (ARRAY['session_booked'::text, 'session_reminder'::text, 'session_place_offered'::text, 'session_called_off'::text, 'session_moved'::text, 'session_booked_late'::text, 'session_cancelled_late'::text, 'session_below_minimum'::text, 'session_pass_ending'::text, 'session_request_accepted'::text, 'session_request_declined'::text, 'session_room_reserved'::text, 'session_room_moved'::text]))"
+                    "definition": "CREATE UNIQUE INDEX events_session_notice_once ON public.events USING btree (((payload ->> 'notice_id'::text))) WHERE (type = ANY (ARRAY['session_place_offered'::text, 'session_called_off'::text, 'session_booked'::text, 'session_reminder'::text, 'session_moved'::text, 'session_booked_late'::text, 'session_cancelled_late'::text, 'session_below_minimum'::text, 'session_pass_ending'::text, 'session_request_accepted'::text, 'session_request_declined'::text, 'session_room_reserved'::text, 'session_room_moved'::text, 'session_teacher_account'::text]))"
                 },
                 {
                     "name": "events_session_substitute_pending",
@@ -35410,7 +35410,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK (((type = 'member_absence'::text) OR ((type = 'purchase_hold_ended'::text) OR ((type = 'purchase_tax_qualified'::text) OR ((type = 'sole_decision'::text) OR ((type = 'session_room_moved'::text) OR ((type = 'session_room_reserved'::text) OR ((type = 'session_room_reservation'::text) OR ((type = 'session_join_request'::text) OR ((type = 'session_request_declined'::text) OR ((type = 'session_request_accepted'::text) OR ((type = 'session_pass_ending'::text) OR ((type = 'session_below_minimum'::text) OR ((type = 'session_cancelled_late'::text) OR ((type = 'session_booked_late'::text) OR ((type = 'session_substitute'::text) OR ((type = 'session_late_check_in'::text) OR ((type = 'session_moved'::text) OR ((type = 'session_called_off'::text) OR ((type = 'session_place_offered'::text) OR ((type = 'session_reminder'::text) OR ((type = 'session_booked'::text) OR ((type = 'party_link_requested'::text) OR ((type = 'member_roles_left'::text) OR ((type = 'supplier_party_link'::text) OR ((type = 'billing_party_link_requested'::text) OR ((type = 'stock_count_overdue'::text) OR ((type = 'einvoice_outcome_unknown'::text) OR ((type = 'stock_low'::text) OR ((type = 'payment_attempt_unreadable'::text) OR ((type = 'credential_change'::text) OR ((type = 'kiosk_device'::text) OR ((type = 'invoice_issued'::text) OR ((type = 'settlement_review'::text) OR ((type = 'privacy_incident'::text) OR ((type = 'invoice_payment_reversed'::text) OR ((type = 'payment_instructions_change'::text) OR ((type = 'badge_security_alert'::text) OR (type = ANY (ARRAY['reservation'::text, 'payment'::text, 'expense'::text, 'adjustment'::text, 'service_charge'::text, 'quota'::text, 'role_change'::text, 'member_join'::text, 'space_reservation'::text, 'invoice_payment'::text, 'reservation_delete'::text, 'invoice_writeoff'::text, 'invoice_reminder'::text, 'price_negotiation'::text, 'expense_schedule'::text, 'expense_repartition'::text, 'usage_correction'::text, 'usage_record_delete'::text, 'payment_terms_change'::text, 'invoice_issue'::text, 'invoice_void'::text, 'refund'::text, 'member_status_change'::text, 'subscription_change'::text, 'matrix_change'::text, 'lease_change'::text, 'commitment_variance'::text]))))))))))))))))))))))))))))))))))))))))"
+                    "definition": "CHECK (((type = 'session_teacher_account'::text) OR ((type = 'member_absence'::text) OR ((type = 'purchase_hold_ended'::text) OR ((type = 'purchase_tax_qualified'::text) OR ((type = 'sole_decision'::text) OR ((type = 'session_room_moved'::text) OR ((type = 'session_room_reserved'::text) OR ((type = 'session_room_reservation'::text) OR ((type = 'session_join_request'::text) OR ((type = 'session_request_declined'::text) OR ((type = 'session_request_accepted'::text) OR ((type = 'session_pass_ending'::text) OR ((type = 'session_below_minimum'::text) OR ((type = 'session_cancelled_late'::text) OR ((type = 'session_booked_late'::text) OR ((type = 'session_substitute'::text) OR ((type = 'session_late_check_in'::text) OR ((type = 'session_moved'::text) OR ((type = 'session_called_off'::text) OR ((type = 'session_place_offered'::text) OR ((type = 'session_reminder'::text) OR ((type = 'session_booked'::text) OR ((type = 'party_link_requested'::text) OR ((type = 'member_roles_left'::text) OR ((type = 'supplier_party_link'::text) OR ((type = 'billing_party_link_requested'::text) OR ((type = 'stock_count_overdue'::text) OR ((type = 'einvoice_outcome_unknown'::text) OR ((type = 'stock_low'::text) OR ((type = 'payment_attempt_unreadable'::text) OR ((type = 'credential_change'::text) OR ((type = 'kiosk_device'::text) OR ((type = 'invoice_issued'::text) OR ((type = 'settlement_review'::text) OR ((type = 'privacy_incident'::text) OR ((type = 'invoice_payment_reversed'::text) OR ((type = 'payment_instructions_change'::text) OR ((type = 'badge_security_alert'::text) OR (type = ANY (ARRAY['reservation'::text, 'payment'::text, 'expense'::text, 'adjustment'::text, 'service_charge'::text, 'quota'::text, 'role_change'::text, 'member_join'::text, 'space_reservation'::text, 'invoice_payment'::text, 'reservation_delete'::text, 'invoice_writeoff'::text, 'invoice_reminder'::text, 'price_negotiation'::text, 'expense_schedule'::text, 'expense_repartition'::text, 'usage_correction'::text, 'usage_record_delete'::text, 'payment_terms_change'::text, 'invoice_issue'::text, 'invoice_void'::text, 'refund'::text, 'member_status_change'::text, 'subscription_change'::text, 'matrix_change'::text, 'lease_change'::text, 'commitment_variance'::text])))))))))))))))))))))))))))))))))))))))))"
                 },
                 {
                     "name": "events_workspace_id_fkey",
@@ -36706,6 +36706,28 @@
                     "type": "jsonb",
                     "notNull": false,
                     "position": 27
+                },
+                {
+                    "name": "anchor_on",
+                    "type": "date",
+                    "comment": "The day the due dates are counted from; null: starts_on. Set where a schedule continues another at a new price.",
+                    "notNull": false,
+                    "position": 28
+                },
+                {
+                    "name": "end_reason",
+                    "type": "text",
+                    "comment": "Why a contract of the business was ended, as typed; may be empty.",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 29
+                },
+                {
+                    "name": "ended_by_member_id",
+                    "type": "uuid",
+                    "comment": "Who ended a contract of the business.",
+                    "notNull": false,
+                    "position": 30
                 }
             ],
             "indexes": [
@@ -36754,6 +36776,43 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((ends_on IS NULL) OR (ends_on >= starts_on)))"
+                },
+                {
+                    "name": "expense_schedules_end_reason_check",
+                    "type": "check",
+                    "columns": [
+                        "end_reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(end_reason) <= 300))"
+                },
+                {
+                    "name": "expense_schedules_ended_by_same_workspace",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "ended_by_member_id"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, ended_by_member_id) REFERENCES members(workspace_id, id) ON DELETE SET NULL (ended_by_member_id)",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                        "ended_by_member_id"
+                    ]
                 },
                 {
                     "name": "expense_schedules_event_id_fkey",
@@ -92434,6 +92493,13 @@
                     "definition": "CREATE UNIQUE INDEX session_entitlements_pkey ON public.session_entitlements USING btree (id)"
                 },
                 {
+                    "name": "session_entitlements_source_invoice",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX session_entitlements_source_invoice ON public.session_entitlements USING btree (workspace_id, source_invoice_id) WHERE (source_invoice_id IS NOT NULL)"
+                },
+                {
                     "name": "session_entitlements_workspace_id_id_key",
                     "valid": true,
                     "unique": true,
@@ -96249,7 +96315,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((kind = ANY (ARRAY['session_place_offered'::text, 'session_called_off'::text, 'session_booked'::text, 'session_reminder'::text, 'session_moved'::text, 'session_booked_late'::text, 'session_cancelled_late'::text, 'session_below_minimum'::text, 'session_pass_ending'::text, 'session_request_accepted'::text, 'session_request_declined'::text, 'session_room_reserved'::text, 'session_room_moved'::text])))"
+                    "definition": "CHECK ((kind = ANY (ARRAY['session_place_offered'::text, 'session_called_off'::text, 'session_booked'::text, 'session_reminder'::text, 'session_moved'::text, 'session_booked_late'::text, 'session_cancelled_late'::text, 'session_below_minimum'::text, 'session_pass_ending'::text, 'session_request_accepted'::text, 'session_request_declined'::text, 'session_room_reserved'::text, 'session_room_moved'::text, 'session_teacher_account'::text])))"
                 },
                 {
                     "name": "session_notice_deliveries_notice_id_fkey",
@@ -96589,7 +96655,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK (((booking_id IS NOT NULL) OR (kind = ANY (ARRAY['session_below_minimum'::text, 'session_pass_ending'::text, 'session_request_declined'::text, 'session_room_reserved'::text, 'session_room_moved'::text]))))"
+                    "definition": "CHECK (((booking_id IS NOT NULL) OR (kind = ANY (ARRAY['session_below_minimum'::text, 'session_pass_ending'::text, 'session_request_declined'::text, 'session_room_reserved'::text, 'session_room_moved'::text, 'session_teacher_account'::text]))))"
                 },
                 {
                     "name": "session_notices_dropped_reason_check",
@@ -96648,7 +96714,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((kind = ANY (ARRAY['session_place_offered'::text, 'session_called_off'::text, 'session_booked'::text, 'session_reminder'::text, 'session_moved'::text, 'session_booked_late'::text, 'session_cancelled_late'::text, 'session_below_minimum'::text, 'session_pass_ending'::text, 'session_request_accepted'::text, 'session_request_declined'::text, 'session_room_reserved'::text, 'session_room_moved'::text])))"
+                    "definition": "CHECK ((kind = ANY (ARRAY['session_place_offered'::text, 'session_called_off'::text, 'session_booked'::text, 'session_reminder'::text, 'session_moved'::text, 'session_booked_late'::text, 'session_cancelled_late'::text, 'session_below_minimum'::text, 'session_pass_ending'::text, 'session_request_accepted'::text, 'session_request_declined'::text, 'session_room_reserved'::text, 'session_room_moved'::text, 'session_teacher_account'::text])))"
                 },
                 {
                     "name": "session_notices_pkey",
@@ -96698,7 +96764,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((((kind = ANY (ARRAY['session_pass_ending'::text, 'session_room_reserved'::text, 'session_room_moved'::text])) = (session_id IS NULL)) AND ((kind = 'session_pass_ending'::text) = (entitlement_id IS NOT NULL)) AND ((kind = ANY (ARRAY['session_room_reserved'::text, 'session_room_moved'::text])) = (room_reservation_id IS NOT NULL))))"
+                    "definition": "CHECK ((((kind = ANY (ARRAY['session_pass_ending'::text, 'session_room_reserved'::text, 'session_room_moved'::text, 'session_teacher_account'::text])) = (session_id IS NULL)) AND ((kind = 'session_pass_ending'::text) = (entitlement_id IS NOT NULL)) AND ((kind = ANY (ARRAY['session_room_reserved'::text, 'session_room_moved'::text])) = (room_reservation_id IS NOT NULL))))"
                 },
                 {
                     "name": "session_notices_state_check",
@@ -97462,6 +97528,208 @@
                     "definition": "FOREIGN KEY (workspace_id, session_id) REFERENCES sessions(workspace_id, id)",
                     "references": {
                         "table": "sessions",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "session_practitioner_accounts",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "practitioner_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "linked_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 4
+                },
+                {
+                    "name": "linked_at",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                }
+            ],
+            "comment": "Who linked a teacher to an account, and when. Written by the trigger on session_practitioners, read by client_record_access.",
+            "indexes": [
+                {
+                    "name": "session_practitioner_accounts_member",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX session_practitioner_accounts_member ON public.session_practitioner_accounts USING btree (workspace_id, member_id)"
+                },
+                {
+                    "name": "session_practitioner_accounts_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX session_practitioner_accounts_pkey ON public.session_practitioner_accounts USING btree (practitioner_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "session_practitioner_accounts_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "practitioner_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (practitioner_id)"
+                },
+                {
+                    "name": "session_practitioner_accounts_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_practitioner_accounts_workspace_id_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "member_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_practitioner_accounts_workspace_id_practitioner_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "practitioner_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, practitioner_id) REFERENCES session_practitioners(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "session_practitioners",
                         "schema": "public",
                         "columns": [
                             "workspace_id",
@@ -100456,6 +100724,176 @@
         },
         {
             "kind": "table",
+            "name": "session_room_kinds",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "name",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                }
+            ],
+            "comment": "The kinds of rooms of a business. A room and a service name one by its spelling here; the trigger on both keeps the list.",
+            "indexes": [
+                {
+                    "name": "session_room_kinds_name",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX session_room_kinds_name ON public.session_room_kinds USING btree (workspace_id, lower(name))"
+                },
+                {
+                    "name": "session_room_kinds_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX session_room_kinds_pkey ON public.session_room_kinds USING btree (id)"
+                },
+                {
+                    "name": "session_room_kinds_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX session_room_kinds_workspace_id_id_key ON public.session_room_kinds USING btree (workspace_id, id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "session_room_kinds_name_check",
+                    "type": "check",
+                    "columns": [
+                        "name"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((name = btrim(name)) AND ((char_length(name) >= 1) AND (char_length(name) <= 40))))"
+                },
+                {
+                    "name": "session_room_kinds_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "session_room_kinds_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_room_kinds_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "session_room_reservations",
             "schema": "public",
             "columns": [
@@ -101626,6 +102064,549 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "UNIQUE (workspace_id, service_id, version)"
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "session_sale_allocations",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "ord",
+                    "type": "bigint",
+                    "notNull": true,
+                    "identity": "a",
+                    "position": 3
+                },
+                {
+                    "name": "source",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "entitlement_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 5
+                },
+                {
+                    "name": "invoice_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "use_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "booking_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "session_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "service_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "kind",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "amount_minor",
+                    "type": "bigint",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "currency",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 13
+                },
+                {
+                    "name": "day",
+                    "type": "date",
+                    "notNull": true,
+                    "position": 14
+                },
+                {
+                    "name": "basis",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 15
+                },
+                {
+                    "name": "version",
+                    "type": "integer",
+                    "default": "1",
+                    "notNull": true,
+                    "position": 16
+                },
+                {
+                    "name": "written_at",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 17
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 18
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 19
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 20
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 21
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 22
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 23
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "session_sale_allocations_booking",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX session_sale_allocations_booking ON public.session_sale_allocations USING btree (workspace_id, booking_id)"
+                },
+                {
+                    "name": "session_sale_allocations_invoice",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX session_sale_allocations_invoice ON public.session_sale_allocations USING btree (workspace_id, invoice_id) WHERE (invoice_id IS NOT NULL)"
+                },
+                {
+                    "name": "session_sale_allocations_later",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX session_sale_allocations_later ON public.session_sale_allocations USING btree (workspace_id, written_at) WHERE (kind <> 'use'::text)"
+                },
+                {
+                    "name": "session_sale_allocations_one_place",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX session_sale_allocations_one_place ON public.session_sale_allocations USING btree (workspace_id, invoice_id, booking_id) WHERE ((kind = 'use'::text) AND (use_id IS NULL))"
+                },
+                {
+                    "name": "session_sale_allocations_one_use",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX session_sale_allocations_one_use ON public.session_sale_allocations USING btree (workspace_id, use_id) WHERE ((kind = 'use'::text) AND (use_id IS NOT NULL))"
+                },
+                {
+                    "name": "session_sale_allocations_pass",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX session_sale_allocations_pass ON public.session_sale_allocations USING btree (workspace_id, entitlement_id) WHERE (entitlement_id IS NOT NULL)"
+                },
+                {
+                    "name": "session_sale_allocations_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX session_sale_allocations_pkey ON public.session_sale_allocations USING btree (id)"
+                },
+                {
+                    "name": "session_sale_allocations_service",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX session_sale_allocations_service ON public.session_sale_allocations USING btree (workspace_id, service_id)"
+                },
+                {
+                    "name": "session_sale_allocations_session",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX session_sale_allocations_session ON public.session_sale_allocations USING btree (workspace_id, session_id)"
+                },
+                {
+                    "name": "session_sale_allocations_use",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX session_sale_allocations_use ON public.session_sale_allocations USING btree (workspace_id, use_id) WHERE (use_id IS NOT NULL)"
+                },
+                {
+                    "name": "session_sale_allocations_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX session_sale_allocations_workspace_id_id_key ON public.session_sale_allocations USING btree (workspace_id, id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "session_sale_allocations_basis_check",
+                    "type": "check",
+                    "columns": [
+                        "basis"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((basis = ANY (ARRAY['sale'::text, 'granted'::text, 'earlier'::text, 'open'::text])))"
+                },
+                {
+                    "name": "session_sale_allocations_check",
+                    "type": "check",
+                    "columns": [
+                        "source",
+                        "entitlement_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((source = 'pass'::text) = (entitlement_id IS NOT NULL)))"
+                },
+                {
+                    "name": "session_sale_allocations_check1",
+                    "type": "check",
+                    "columns": [
+                        "source",
+                        "use_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((source = 'pass'::text) = (use_id IS NOT NULL)))"
+                },
+                {
+                    "name": "session_sale_allocations_check2",
+                    "type": "check",
+                    "columns": [
+                        "source",
+                        "invoice_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((source = 'pass'::text) OR (invoice_id IS NOT NULL)))"
+                },
+                {
+                    "name": "session_sale_allocations_check3",
+                    "type": "check",
+                    "columns": [
+                        "kind",
+                        "amount_minor"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (\nCASE kind\n    WHEN 'use'::text THEN (amount_minor >= 0)\n    WHEN 'given_back'::text THEN (amount_minor <= 0)\n    ELSE true\nEND)"
+                },
+                {
+                    "name": "session_sale_allocations_currency_check",
+                    "type": "check",
+                    "columns": [
+                        "currency"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((currency ~ '^[A-Z]{3}$'::text))"
+                },
+                {
+                    "name": "session_sale_allocations_kind_check",
+                    "type": "check",
+                    "columns": [
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((kind = ANY (ARRAY['use'::text, 'given_back'::text, 'refund'::text, 'moved'::text])))"
+                },
+                {
+                    "name": "session_sale_allocations_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "session_sale_allocations_source_check",
+                    "type": "check",
+                    "columns": [
+                        "source"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((source = ANY (ARRAY['pass'::text, 'place'::text, 'course'::text, 'appointment'::text])))"
+                },
+                {
+                    "name": "session_sale_allocations_workspace_id_booking_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "booking_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, booking_id) REFERENCES session_bookings(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "session_bookings",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_sale_allocations_workspace_id_entitlement_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "entitlement_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, entitlement_id) REFERENCES session_entitlements(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "session_entitlements",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_sale_allocations_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_sale_allocations_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
+                },
+                {
+                    "name": "session_sale_allocations_workspace_id_invoice_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "invoice_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, invoice_id) REFERENCES invoices(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "invoices",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_sale_allocations_workspace_id_service_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "service_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, service_id) REFERENCES services(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "services",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_sale_allocations_workspace_id_session_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "session_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, session_id) REFERENCES sessions(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "sessions",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_sale_allocations_workspace_id_use_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "use_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, use_id) REFERENCES session_entitlement_uses(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "session_entitlement_uses",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "system_columns_order",
@@ -121384,7 +122365,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK (((event_type = 'member_absence'::text) OR ((event_type = 'purchase_hold_ended'::text) OR ((event_type = 'purchase_tax_qualified'::text) OR ((event_type = 'sole_decision'::text) OR ((event_type = 'session_room_moved'::text) OR ((event_type = 'session_room_reserved'::text) OR ((event_type = 'session_room_reservation'::text) OR ((event_type = 'session_join_request'::text) OR ((event_type = 'session_request_declined'::text) OR ((event_type = 'session_request_accepted'::text) OR ((event_type = 'session_pass_ending'::text) OR ((event_type = 'session_below_minimum'::text) OR ((event_type = 'session_cancelled_late'::text) OR ((event_type = 'session_booked_late'::text) OR ((event_type = 'session_substitute'::text) OR ((event_type = 'session_late_check_in'::text) OR ((event_type = 'session_moved'::text) OR ((event_type = 'session_called_off'::text) OR ((event_type = 'session_place_offered'::text) OR ((event_type = 'session_reminder'::text) OR ((event_type = 'session_booked'::text) OR ((event_type = 'party_link_requested'::text) OR ((event_type = 'member_roles_left'::text) OR ((event_type = 'supplier_party_link'::text) OR ((event_type = 'billing_party_link_requested'::text) OR ((event_type = 'stock_count_overdue'::text) OR ((event_type = 'einvoice_outcome_unknown'::text) OR ((event_type = 'stock_low'::text) OR ((event_type = 'payment_attempt_unreadable'::text) OR ((event_type = 'credential_change'::text) OR ((event_type = 'kiosk_device'::text) OR ((event_type = 'invoice_issued'::text) OR ((event_type = 'settlement_review'::text) OR ((event_type = 'privacy_incident'::text) OR ((event_type = 'payment_instructions_change'::text) OR ((event_type = 'badge_security_alert'::text) OR ((event_type IS NULL) OR (event_type = ANY (ARRAY['reservation'::text, 'payment'::text, 'expense'::text, 'adjustment'::text, 'service_charge'::text, 'quota'::text, 'role_change'::text, 'member_join'::text, 'space_reservation'::text, 'invoice_payment'::text, 'reservation_delete'::text, 'invoice_writeoff'::text, 'invoice_reminder'::text, 'price_negotiation'::text, 'expense_schedule'::text, 'expense_repartition'::text, 'usage_correction'::text, 'usage_record_delete'::text, 'payment_terms_change'::text, 'invoice_issue'::text, 'invoice_void'::text, 'refund'::text, 'member_status_change'::text, 'subscription_change'::text, 'matrix_change'::text, 'lease_change'::text, 'commitment_variance'::text]))))))))))))))))))))))))))))))))))))))))"
+                    "definition": "CHECK (((event_type = 'session_teacher_account'::text) OR ((event_type = 'member_absence'::text) OR ((event_type = 'purchase_hold_ended'::text) OR ((event_type = 'purchase_tax_qualified'::text) OR ((event_type = 'sole_decision'::text) OR ((event_type = 'session_room_moved'::text) OR ((event_type = 'session_room_reserved'::text) OR ((event_type = 'session_room_reservation'::text) OR ((event_type = 'session_join_request'::text) OR ((event_type = 'session_request_declined'::text) OR ((event_type = 'session_request_accepted'::text) OR ((event_type = 'session_pass_ending'::text) OR ((event_type = 'session_below_minimum'::text) OR ((event_type = 'session_cancelled_late'::text) OR ((event_type = 'session_booked_late'::text) OR ((event_type = 'session_substitute'::text) OR ((event_type = 'session_late_check_in'::text) OR ((event_type = 'session_moved'::text) OR ((event_type = 'session_called_off'::text) OR ((event_type = 'session_place_offered'::text) OR ((event_type = 'session_reminder'::text) OR ((event_type = 'session_booked'::text) OR ((event_type = 'party_link_requested'::text) OR ((event_type = 'member_roles_left'::text) OR ((event_type = 'supplier_party_link'::text) OR ((event_type = 'billing_party_link_requested'::text) OR ((event_type = 'stock_count_overdue'::text) OR ((event_type = 'einvoice_outcome_unknown'::text) OR ((event_type = 'stock_low'::text) OR ((event_type = 'payment_attempt_unreadable'::text) OR ((event_type = 'credential_change'::text) OR ((event_type = 'kiosk_device'::text) OR ((event_type = 'invoice_issued'::text) OR ((event_type = 'settlement_review'::text) OR ((event_type = 'privacy_incident'::text) OR ((event_type = 'payment_instructions_change'::text) OR ((event_type = 'badge_security_alert'::text) OR ((event_type IS NULL) OR (event_type = ANY (ARRAY['reservation'::text, 'payment'::text, 'expense'::text, 'adjustment'::text, 'service_charge'::text, 'quota'::text, 'role_change'::text, 'member_join'::text, 'space_reservation'::text, 'invoice_payment'::text, 'reservation_delete'::text, 'invoice_writeoff'::text, 'invoice_reminder'::text, 'price_negotiation'::text, 'expense_schedule'::text, 'expense_repartition'::text, 'usage_correction'::text, 'usage_record_delete'::text, 'payment_terms_change'::text, 'invoice_issue'::text, 'invoice_void'::text, 'refund'::text, 'member_status_change'::text, 'subscription_change'::text, 'matrix_change'::text, 'lease_change'::text, 'commitment_variance'::text])))))))))))))))))))))))))))))))))))))))))"
                 },
                 {
                     "name": "validation_policies_min_amount_check",

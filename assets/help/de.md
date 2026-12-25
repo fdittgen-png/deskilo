@@ -2483,6 +2483,7 @@ In diesem Kapitel:
 - [Finanzmeldungen](help:user.money.alerts), [Berichte](help:user.money.reports) und [Ihre verhandelten Preise](help:user.money.negotiation)
 - [Ein Dokument öffnen](help:user.money.documents.library) aus der Bibliothek
 - [Eine Ausgabe einreichen](help:user.money.expense) und [eine Ausgabe genehmigen oder ablehnen](help:user.money.expense.approve)
+- [Wiederkehrende Kosten](help:user.money.purchases.recurring): was das Unternehmen seinen Lieferanten regelmäßig zahlt
 - [Wie Beträge angezeigt werden](help:user.money.amounts) und [Ihre Finanzen in allen Workspaces](help:user.money.finances)
 - Für Abrechnungsadministrator:innen: [Rechnungsstellung im Überblick](help:user.money.invoicing)
 
@@ -2746,7 +2747,7 @@ Sie haben etwas für den Raum bezahlt und möchten, dass der Workspace es Ihnen 
 - Sie sehen „Ausgabe eingereicht – wartet auf Genehmigung“. Die Ausgabe zählt erst, wenn sie bestätigt ist.
 - Ein bestätigter Vorrat kommt als Service ins Regal: Mitglieder, die ihn nutzen, bezahlen dafür.
 - In einem umsatzsteuerpflichtigen Bereich mit eingeschalteter **Vorsteuer** wählen Sie **Umsatzsteuer auf diese Ausgabe** und den **Abziehbaren Anteil (%)** — 100 %, außer ein Teil der Ausgabe ist privat oder dient einer steuerfreien Tätigkeit. Sobald die Ausgabe genehmigt ist, wird ihre abziehbare Vorsteuer in der Umsatzsteuererklärung des Genehmigungsmonats abgezogen. Schalten Sie **Ein Anlagegut** für eine Ausstattung ein, die der Bereich behält und abschreibt: ihre Vorsteuer wird in einer eigenen Zeile erklärt. Eine geplante Ausgabe fragt dasselbe einmal, und jede Fälligkeit übernimmt es.
-- Wiederkehrende Kosten haben einen eigenen Zugang, **Geplante Ausgaben**, neben dieser Schaltfläche.
+- Was Sie regelmäßig auslegen, hat einen eigenen Zugang, **Geplante Ausgaben**, neben dieser Schaltfläche. Was das Unternehmen regelmäßig an einen Lieferanten zahlt, erfassen Sie unter [Wiederkehrende Kosten](help:user.money.purchases.recurring).
 
 **Siehe auch:** [Eine Ausgabe genehmigen oder ablehnen](help:user.money.expense.approve)
 
@@ -2866,7 +2867,7 @@ Sie haben etwas für den Raum gekauft, oder ein Lieferant hat eine Rechnung gesc
 **Gut zu wissen**
 
 - Ohne das Recht, Lieferantenrechnungen zu erfassen, entfällt die Frage, und das Ausgabenformular öffnet sich.
-- Die übrigen Schaltflächen der Seite öffnen **Lieferanten**, **Einkäufe** (die Liste der Einkaufsbelege), den Mietvertrag, die Ausstattung und die angemieteten Räume, jeweils wenn der Raum sie nutzt.
+- Die übrigen Schaltflächen der Seite öffnen **Lieferanten**, **Einkäufe** (die Liste der Einkaufsbelege), die [wiederkehrenden Kosten](help:user.money.purchases.recurring), den Mietvertrag, die Ausstattung und die angemieteten Räume, jeweils wenn der Raum sie nutzt.
 - **Einkäufe** listet Lieferantenrechnungen und die Belege, die Mitglieder für den Raum bezahlt haben, jeweils ein Beleg. Die Reiter heißen **Belege** und **Zu zahlen**.
 
 **Siehe auch:** [Eine Ausgabe einreichen](help:user.money.expense) · [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills)
@@ -2959,6 +2960,8 @@ Vor Ihnen liegt der Beleg des Lieferanten, und Sie wollen erfassen, was er berec
 - **Die Bestellung.** Die Beträge beginnen bei dem, was die angenommene Ware noch zu berechnen lässt, frühere Rechnungen abgezogen; solange nichts angenommen wurde, beim Gesamtbetrag der Bestellung. Korrigieren Sie sie auf das, was auf dem Beleg steht. Zeilen, die Sie vorher eingegeben haben, bleiben neben denen der Bestellung stehen: Entfernen Sie, was doppelt berechnet würde. Unter **Abgleich mit der Bestellung** bietet eine Zeile, die mehr berechnet als angenommen wurde, **Angenommene Menge übernehmen** an.
 - **Die Fälligkeit** wird aus dem Rechnungsdatum und dem Zahlungsziel des Lieferanten berechnet, sonst aus dem üblichen Zahlungsziel des Unternehmens. Ein Tag, den Sie selbst eingeben, bleibt.
 - Ein Unternehmen ohne Umsatzsteuer sieht keinen Satz, keinen Anteil und keine Steuersumme.
+- **Die Tage einer Rechnung.** Bei einer Lastschrift sagt das Formular, wann die Bank gezahlt hat, etwa **Bezahlt am 3. Januar 2027, durch die Bank**. Das ist noch nicht das Datum der Rechnung: Geben Sie das **Rechnungsdatum** ein oder tippen Sie auf **Die Rechnung hat dasselbe Datum**. Ohne ihr Datum bleibt die Rechnung ein Entwurf; so lange können Sie unter **Eingegangen am** festhalten, wann sie kam.
+- **Das kommt regelmäßig wieder** macht aus einer Rechnung wiederkehrende Kosten ihres Lieferanten: siehe [Wiederkehrende Kosten](help:user.money.purchases.recurring).
 
 **Siehe auch:** [Die Kategorie einer Lieferantenrechnung](help:user.money.purchases.category) · [Ausgabenkategorien](help:user.money.expense.categories) · [Eine Lieferung erfassen](help:user.money.purchases.delivery)
 
@@ -3000,13 +3003,13 @@ Die Ware einer Bestellung ist gekommen, und Sie wollen festhalten, was angekomme
 
 - **Ware, die Sie selbst eingekauft und mitgebracht haben**, braucht vorher keine Bestellung: Wählen Sie unter **Neue Bestellung** den Lieferanten, die Artikel und die Mengen und tippen Sie auf **Schon da**. Die Bestellung wird gespeichert und ohne E-Mail als gesendet markiert, und dieses Formular öffnet sich. Schließen Sie es, wartet die Bestellung auf ihre Lieferung.
 - **Eine Bestellung, die Sie selbst schon aufgegeben haben**, am Telefon oder im Shop des Lieferanten: Schließen Sie das Formular mit **Speichern und als gesendet markieren** ab. Die Bestellung wird in einem Schritt gespeichert und als gesendet markiert, ohne E-Mail, und ihre Seite öffnet sich. Gelingt das Markieren nicht, bleibt der Entwurf bestehen und die Seite nennt den Grund: Tippen Sie dort auf **Als gesendet markieren**.
-- Eine Zeile einer neuen Bestellung beginnt mit der Einheit, dem Preis und der MwSt., mit denen der Artikel eingekauft wird; bei einem Lieferanten im Ausland wählen Sie die MwSt. selbst. **Zuletzt bezahlt** zeigt den Preis der letzten Rechnung. Ändern Sie den Preis, behält **Für diesen Lieferanten merken** ihn für die nächste Bestellung, sobald diese gesendet ist.
+- Eine Zeile einer neuen Bestellung beginnt mit der Einheit, dem Preis und der MwSt., mit denen der Artikel eingekauft wird; bei einem Lieferanten im Ausland wählen Sie die MwSt. selbst. **Zuletzt bezahlt** zeigt den Preis der letzten Rechnung. Ändern Sie den Preis, behält **Für diesen Lieferanten merken** ihn für die nächste Bestellung, sobald diese gesendet ist. Ein Unternehmen, das nicht für die Umsatzsteuer registriert ist, wird nach keinem Satz gefragt: Der Preis einer Zeile ist, was es zahlt, inklusive Steuer.
 - Angenommen ist, was ankam, abzüglich des Abgelehnten. Abgelehnte Ware kommt nie ins Lager.
 - **Ware ins Lager legen** ist eingeschaltet, wenn der Betrieb einen Artikel der Bestellung im Lager führt. Die Ware geht an den Stammplatz jedes Artikels, zum Preis der Bestellung. Schalten Sie es aus, um nur die Lieferung zu erfassen.
 - **Platz für die ganze Lieferung** schickt jede Zeile an einen Platz. Bei nur einem Platz erscheint das Feld nicht.
 - Eine Bestellung in anderer Währung hat keine bekannten Kosten: Geben Sie den Gesamtbetrag in Ihrer Währung ein oder lassen Sie es.
 - Bricht die Verbindung beim Speichern ab, sagt das Formular, dass die Lieferung gespeichert sein kann. Tippen Sie auf **Prüfen**: Die Bestellung wird neu gelesen.
-- Die Seite der Bestellung zeigt jeden Artikel einmal: was bestellt, erhalten, abgelehnt und im Lager ist, den Preis und die Summe vor MwSt. Tippen Sie auf die Menge im Lager, um zu sehen, wohin die Ware ging.
+- Die Seite der Bestellung zeigt jeden Artikel einmal: was bestellt, erhalten, abgelehnt und im Lager ist, den Preis und die Summe vor MwSt. oder, wenn das Unternehmen nicht für die Umsatzsteuer registriert ist, inklusive Steuer. Tippen Sie auf die Menge im Lager, um zu sehen, wohin die Ware ging.
 - Ein Entwurf hat noch keine Nummer. Er nennt den Tag, an dem er begonnen wurde, seine Zeilen und seine Summe, damit Sie zwei Entwürfe unterscheiden.
 - Sobald Ware angenommen ist und keine Rechnung die Bestellung nennt, öffnet **Lieferantenrechnung erfassen** die Rechnung mit Lieferant und Bestellung.
 - Eine zur Bestellung erfasste Rechnung steht auf ihrer Seite mit Nummer, Status und Betrag, ebenso eine Gutschrift. Tippen Sie darauf, um sie zu öffnen; **Zurück** führt wieder zur Bestellung. Eine zurückgezogene Rechnung wird nicht genannt.
@@ -3083,6 +3086,72 @@ Sie möchten sehen, was der Raum noch schuldet, und erfassen, was bezahlt wurde.
 
 **Siehe auch:** [Die Seite Geld](help:user.money.cash)
 
+### Wiederkehrende Kosten
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Das Unternehmen zahlt regelmäßig an einen Lieferanten, etwa für das Internet oder eine Versicherung, und Sie wollen sehen, was jeweils erwartet wird.
+
+**Schritte**
+
+1. Öffnen Sie [Einkauf](app:/money/purchases) und tippen Sie auf [Wiederkehrende Kosten](app:/money/recurring-costs). Die Liste zeigt jeden laufenden Vertrag mit Lieferant, Preis und dem nächsten erwarteten Tag. **Beendet** zeigt die abgelaufenen.
+2. Tippen Sie auf **Neue wiederkehrende Kosten**. Eine Rechnung brauchen Sie dafür nicht.
+3. Wählen Sie den **Lieferant**, sagen Sie, wofür es ist, und geben Sie den **Betrag** und den Tag der ersten Zahlung ein.
+4. Stellen Sie unter **Alle** ein, wie oft es wiederkommt. Unter **Ende** sagen Sie, wann es aufhört: **Wenn Sie es beenden**, **Nach einer Anzahl von Malen** oder **An einem Tag**.
+5. Tippen Sie auf **Planen**.
+
+**Gut zu wissen**
+
+- **Von dort, wo Sie gerade sind.** **Das kommt regelmäßig wieder** öffnet dasselbe Formular mit dem, was dort bekannt ist: auf der Seite eines Lieferanten, in einer Lieferantenrechnung und bei einem Geldausgang der Bank. Eine genehmigte Rechnung, die per Lastschrift bezahlt wurde, bietet **Das kommt jeden Monat wieder** an.
+- **Ein erster Tag in der Vergangenheit.** Das Formular sagt, wie viele vergangene Termine nach dem Speichern erwartet werden. Deren Rechnungen ordnen Sie danach zu.
+- **Ein Lieferant mit laufendem Vertrag.** Bei einer Rechnung, einer Lastschrift oder dem Lieferanten fragt DesKilo zuerst, ob es eine seiner Rechnungen ist. Tippen Sie zum Zuordnen auf den Vertrag, etwa **Internet, 24,99 € zuordnen**, oder auf **Ein anderer**, um einen zweiten Vertrag zu erfassen.
+- Mieten stehen nicht hier: siehe [Der Mietvertrag der Räume](help:user.money.purchases.lease) und [Gemietete Räume](help:user.money.purchases.rented-rooms). Was Sie selbst auslegen und erstattet bekommen, ist etwas anderes: siehe [Geplante Ausgaben](help:user.money.expenses.schedule).
+- Es braucht **Lieferantenrechnungen erfassen**, und **Geplante Ausgaben** muss unter [Funktionen](help:user.features.switch) eingeschaltet sein.
+
+**Siehe auch:** [Die Rechnungen wiederkehrender Kosten zuordnen](help:user.money.purchases.recurring-bills) · [Den Preis wiederkehrender Kosten ändern oder sie beenden](help:user.money.purchases.recurring-change)
+
+### Die Rechnungen wiederkehrender Kosten zuordnen
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Eine Rechnung oder eine Lastschrift ist gekommen und soll an die Stelle dessen treten, was der Vertrag erwartet hat.
+
+**Schritte**
+
+1. Öffnen Sie [Wiederkehrende Kosten](app:/money/recurring-costs) und tippen Sie auf den Vertrag. Unter **Fälligkeiten** ist jeder Termin **Erwartet**, **Teilweise zugeordnet** oder **Zugeordnet**.
+2. Tippen Sie bei einem Termin auf **Rechnung zuordnen**. Wählen Sie die **Rechnung** und die **Zeile der Rechnung** und geben Sie unter **Gedeckter Betrag** die Summe ein.
+3. Ist nur die Lastschrift da, öffnen Sie ihre Bewegung unter [Kontoauszüge](app:/money/bank). Wählen Sie unter **Von einem Vertrag erwartet** den Termin, den sie bezahlt, und tippen Sie auf **Lieferantenrechnung erfassen**.
+4. Das Formular nennt den Termin. Nach dem Speichern geht die Rechnung zur Genehmigung und wird diesem Termin zugeordnet.
+
+**Gut zu wissen**
+
+- Eine zugeordnete Rechnung ersetzt, was erwartet wurde; sie fügt nie zweite Kosten hinzu.
+- **Diesem Termin nicht zuordnen** im Formular macht daraus eine Rechnung wie jede andere.
+- Wurde die Rechnung gespeichert, aber nicht zugeordnet, sagt DesKilo es. Ordnen Sie sie auf der Seite des Vertrags zu.
+- Eine Rechnung, die vom Preis abweicht, und eine falsche Zuordnung behandeln Sie wie bei einer Miete: siehe [Mietfälligkeiten und die Rechnungen, die sie decken](help:user.money.purchases.commitments).
+
+**Siehe auch:** [Eine Lieferantenrechnung ausfüllen](help:user.money.purchases.bill-form) · [Bankbewegungen zuordnen](help:user.money.bank.lines)
+
+### Den Preis wiederkehrender Kosten ändern oder sie beenden
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Der Lieferant berechnet einen neuen Preis, oder der Vertrag ist vorbei.
+
+**Schritte**
+
+1. Öffnen Sie [Wiederkehrende Kosten](app:/money/recurring-costs) und tippen Sie auf den Vertrag.
+2. Für einen anderen Preis tippen Sie auf **Neuer Preis**. Geben Sie den **Betrag** und unter **Gilt ab** den ersten Tag ein. Das Formular sagt, ab welchem Termin der Preis gilt. Tippen Sie auf **Neuen Preis speichern**.
+3. Um den Vertrag zu beenden, tippen Sie auf **Beenden**, wählen Sie den **Letzter Tag** und, wenn Sie wollen, einen Grund. Tippen Sie noch einmal auf **Beenden**.
+
+**Gut zu wissen**
+
+- Frühere Termine behalten ihren Preis. Die Seite des Vertrags listet alle Preise unter **Preise**.
+- Ein Termin, dem schon eine Rechnung zugeordnet ist oder der einen eigenen Preis hat, behält ihn: Wählen Sie für den neuen Preis einen späteren Tag.
+- Was nach dem letzten Tag erwartet wird, entfällt. Termine, denen eine Rechnung zugeordnet ist, bleiben.
+
+**Siehe auch:** [Wiederkehrende Kosten](help:user.money.purchases.recurring)
+
 ### Der Mietvertrag der Räume
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
@@ -3119,7 +3188,7 @@ Der Mietvertrag oder ein gemieteter Raum erwartet jeden Monat Miete, und Sie mö
 
 1. Tippen Sie in **Mietvertrag** oder **Gemietete Räume** auf **Fälligkeiten**.
 2. Lesen Sie jeden Monat: **Erwartet**, **Teilweise zugeordnet** oder **Zugeordnet**.
-3. Tippen Sie bei einem Monat auf **Rechnung zuordnen**. Wählen Sie die **Rechnung** und die **Zeile der Rechnung** und geben Sie den **Gedeckter Betrag** ein.
+3. Tippen Sie bei einem Monat auf **Rechnung zuordnen**. Wählen Sie die **Rechnung** und die **Zeile der Rechnung** und geben Sie unter **Gedeckter Betrag** die Summe ein.
 4. Weicht die Rechnung von dem ab, was der Monat erwartet, tippen Sie auf **Abweichung akzeptieren** und schreiben Sie **Warum die Rechnung abweicht**.
 5. Eine falsche Zuordnung machen Sie mit **Rückgängig** und Begründung rückgängig.
 
@@ -4028,6 +4097,8 @@ Tippen Sie auf **Kasse öffnen**, geben Sie das **Wechselgeld in der Schublade**
 
 Eine Zählung, die vom erwarteten Bargeld abweicht, wird nur mit ihrem Grund geschlossen, den die Kasse erfragt: einem der Gründe des Betriebs für eine **Zähldifferenz**. Nach dem Schließen nennt die Kasse das Erwartete, das Gezählte und die Differenz. Unbeantwortete Kartenzahlungen stehen getrennt und zählen nie als Bargeld. Eine geschlossene Zählung ändert sich nie: Später gefundenes Geld wird mit **Einlage oder Entnahme** in der nächsten Sitzung der Kasse erfasst.
 
+**Eine zweite Person bei einer Differenz.** Unter **Zweite Person bei einer Kassendifferenz** in den Einstellungen wählt der Betrieb **Nie**, **Immer** oder **Über der Grenze**, mit dem Betrag unter **Grenze der Kassendifferenz ohne zweite Person**; zu viel zählt wie zu wenig. Ein Abschluss, der eine braucht, wird abgelehnt und nichts davon gespeichert, bis jemand anders, der die Finanzen sehen darf, seine PIN eintippt; die Zählung und ihr Grund bleiben, wie Sie sie eingegeben haben. Der Abschluss und der Tagesbericht nennen dann, wer freigegeben hat, oder dass allein entschieden wurde, weil niemand sonst es durfte. Von Hand entnommenes Bargeld (**Einlage oder Entnahme**) hat eine eigene Grenze, **Größte Entnahme ohne Freigabe**: Darüber erfasst es nur, wer ausgehende Zahlungen erfassen darf.
+
 **Noch nicht gesendete Verkäufe**. Bargeld, das dieses Gerät in der Sitzung offline verkauft und noch nicht gesendet hat, steht nicht im erwarteten Bargeld. Das Schließen nennt, wie viele Verkäufe und wie viel Bargeld auf diesem Gerät warten und dass eine Differenz, die sie erklären, dieses Geld ist; **Jetzt senden** sendet sie und liest das erwartete Bargeld neu. Solange sie warten, schließt nur eine Leitung, mit **Trotzdem schließen: Die Verkäufe bleiben für eine Leitung auf diesem Gerät**. Das Schließen spricht nur von diesem Gerät: Ein anderes Gerät der Sitzung behält seine eigenen Verkäufe und sendet sie selbst.
 
 **Bargeldgründe**. Die Gründe stehen unter **Stammdaten** › **Bargeldgründe**, wo sie bearbeitet, wer die Kassen einrichten darf. Jeder Betrieb hat **Wechselgeld**, **Ausgabe**, **Zählfehler** und **Sonstiges**, von der App in jeder Sprache benannt. **Grund hinzufügen** legt einen eigenen mit seinem **Namen** (wie Sie ihn tippen) an und mit dem, wofür er **Verwendet für** wird: **Einlage**, **Entnahme** oder eine **Zähldifferenz**. Ein Grund mit **Archiviert** wird nicht mehr angeboten; die mit ihm erfassten Bewegungen behalten ihn. Die Gründe, die ein Betrieb früher als eine Liste tippte, wurden einmal zu seinen Gründen, seine eigenen Wörter so, wie er sie tippte. Ist die Funktion **Bargeldgründe** aus, bietet die Kasse die Gründe weiter an, wie sie sind, und keiner wird bearbeitet. Ein Grund kann auch für einen **Geänderter Preis** oder eine **Abweichung bei der Bestandszählung** dienen: **Kulanz** und **Beschädigt** kommen für einen geänderten Preis, und **Zählfehler** und **Sonstiges** dienen auch der Bestandszählung. Ist **Gründe für Bestandszählungen** eingeschaltet, nennt eine abweichende Zählung einen davon unter **Grund** neben ihren Worten.
@@ -4141,6 +4212,8 @@ Sie kassieren am Tresen mit Karte oder müssen einen Verkauf nachträglich korri
 **Mit Karte kassieren** fragt das Terminal nach dem Gesamtbetrag; die Antwort des Terminals entscheidet den Verkauf: **Angenommen** schließt ihn ab, **Abgelehnt** lässt den Warenkorb anders bezahlen, und bei **Keine Antwort** bleibt der Verkauf unter **Warten auf eine Kartenantwort** in den **Kassenbelegen** (über **Belege** an der Kasse), wo die Karte nie erneut angefragt wird. Wer die Finanzen sehen darf, erfasst, was das Terminal gezeigt hat, und der Verkauf wird einmal abgeschlossen.
 
  Die **Kassenbelege** listen, was die Kasse erstellt hat. **Diesen Verkauf korrigieren** stellt eine Korrektur als neuen Beleg aus, der das Original nennt, für die Menge jeder genannten Zeile (höchstens, was die Zeile noch hat) mit einem **Grund**. **Geld zurückgeben** zahlt den Betrag einer Korrektur zurück (höchstens, was sie gutschreibt), die zurückgenommene Ware wird dazu erfasst; nichts wird zweimal zurückgegeben.
+
+**Eine zweite Person bei einer Rückzahlung.** Ihr Betrieb kann verlangen, dass jemand anders zurückgegebenes Geld freigibt: Unter **Zweite Person bei einer Rückzahlung** in den Einstellungen steht **Nie** (solange niemand etwas anderes wählt), **Immer** oder **Über der Grenze**, mit dem Betrag unter **Rückzahlungsgrenze ohne zweite Person**. Es zählt alles, was für denselben Verkauf über alle Korrekturen zurückgegeben wurde, und bei einer zurückgenommenen Rechnungszahlung alles, was an der Kasse für diese Rechnung zurückgegeben wurde. Die Kasse öffnet dann die Freigabe: Wählen Sie, wer freigibt; diese Person tippt ihre PIN auf diesem Gerät ein. Die Rückzahlung läuft sofort weiter. **Abbrechen** lässt die Rückzahlung mit allen Eingaben offen. Angeboten werden nur Personen, die ausgehende Zahlungen erfassen dürfen, und nie Sie selbst; nach mehreren falschen PINs sind ihre Freigaben eine Zeit lang gesperrt. Darf niemand sonst freigeben, fahren Sie allein fort, und das Aktivitätsprotokoll und der Prüfpfad halten es fest. Eine Kasse ohne Verbindung gibt kein Geld zurück: Die Rückzahlung wartet, bis sie wieder online ist.
 
 ### Etikettierte Stücke an der Kasse
 
@@ -5648,15 +5721,16 @@ Ein Honorar ist, was eine freie Lehrkraft für einen Termin oder eine Stunde ver
 
 **Schritte**
 
-1. Öffnen Sie die Lehrkraft unter **Fachkräfte**. Tippen Sie bei einer Zusammenarbeit, die einen Lieferanten nennt, auf **Honorar festlegen** und wählen Sie **Je Termin** oder **Je Stunde**, den Betrag und den ersten Tag, für jede Leistung oder für eine. Es zählt das Honorar, das am Tag der Stunde gilt.
+1. Öffnen Sie die Lehrkraft unter **Fachkräfte**. Tippen Sie bei einer Zusammenarbeit, die einen Lieferanten nennt, auf **Honorar festlegen** und wählen Sie **Je Termin** oder **Je Stunde**, den Betrag und den ersten Tag, für jede Leistung oder für eine. Es zählt das Honorar, das am Tag der Stunde gilt. Mit **Anteil am Wert** geben Sie statt des Betrags einen Prozentsatz ein: Bei 60 % ergibt eine Stunde im Wert von 149,00, inkl. MwSt., ein Honorar von 89,40. Die Lehrkraft sieht auf ihrer Abrechnung, was jede dieser Stunden wert war.
 2. Öffnen Sie **Honorarabrechnungen** im Menü, wählen Sie Monat und Lieferant und tippen Sie auf **Abrechnung erstellen**. Jede Stunde ist eine Zeile mit Tag, Leistung, Minuten, Anwesenheit, Satz und Honorar; eine ausgefallene Stunde steht mit 0 da. **Aktualisieren** liest die Stunden und die Honorare neu.
-3. Sehen Sie unter **Zu klärende Stunden** nach: Dort steht eine Stunde ohne Zusammenarbeit, ohne Honorar oder mit offener Anwesenheit, mit der Schaltfläche, die zum Fehlenden führt. Klären Sie sie, oder lassen Sie sie für die nächste Abrechnung.
+3. Sehen Sie unter **Zu klärende Stunden** nach: Dort steht eine Stunde ohne Zusammenarbeit, ohne Honorar oder mit offener Anwesenheit, mit der Schaltfläche, die zum Fehlenden führt. Bei einem Anteil wartet dort auch eine Stunde, die noch jemand zu bezahlen hat oder die noch nicht berechnet ist. Klären Sie sie, oder lassen Sie sie für die nächste Abrechnung.
 4. Tippen Sie auf **Anpassung hinzufügen** für einen Betrag neben den Stunden, etwa Fahrtkosten. Mit einem Minuszeichen wird er abgezogen.
 5. Wenn der Monat vorbei ist, tippen Sie auf **Abrechnung bestätigen**. Die Frage sagt, was geschuldet wird. Danach ändern sich die Zeilen nicht mehr, und jede Lehrkraft liest ihre eigenen.
 6. Wenn die Rechnung des Lieferanten kommt, erfassen Sie sie unter **Einkäufe** und tippen Sie in der Abrechnung auf **Rechnung des Lieferanten verknüpfen**. Das geht vor und nach dem Bestätigen.
 
 **Gut zu wissen**
 
+- Wird nach der Bestätigung eine Zahlung erstattet oder eine Rechnung korrigiert, bleibt die bestätigte Abrechnung, wie sie ist. Die nächste offene nennt die Stunde unter **Stunden mit geändertem Wert**, mit Wert und Honorar damals und jetzt. **Differenz übernehmen** öffnet die ausgefüllte Korrektur; nichts wird korrigiert, bevor Sie sie speichern.
 - Was das Bestätigen bewirkt, legt die Einstellung **Honorare: beim Bestätigen einer Abrechnung** fest: Es entsteht sofort ein Beleg, oder es entsteht keiner und die Rechnung des Lieferanten wird erwartet. Ein hier erstellter Beleg ist Ihre eigene Aufzeichnung und keine Rechnung der Lehrkraft; er weist keine Steuer aus und wird erst geschuldet, wenn eine zweite Person ihn genehmigt hat.
 - Eine Rechnung, die vor der Genehmigung verknüpft wird, tritt an die Stelle des Belegs. Eine, die danach verknüpft wird, wird dazu abgelegt und muss denselben Betrag haben und keine Steuer ausweisen. In beiden Fällen werden die Honorare einmal geschuldet.
 - **Die Beträge weichen ab**: Lautet die Rechnung auf einen anderen Betrag, sehen Sie beide und die Differenz. Nehmen Sie sie an, wird die Rechnung geschuldet; gehen Sie zurück, ändert sich nichts. Wird eine verknüpfte Rechnung später geändert, zeigt die Abrechnung die Differenz: Korrigieren Sie den Beleg, solange er nicht genehmigt ist, oder übernehmen Sie die Differenz als Anpassung in die nächste Abrechnung.
@@ -7062,7 +7136,7 @@ Sie bezahlen etwas, das wiederkehrt, etwa Internet oder Strom. Sie beschreiben e
 - Ein neuer Plan ist **Wartet auf Validierung**, bis die Prüfenden ihn bestätigen, danach **Aktiv**. Er kann auch als **Abgelehnt** oder **Beendet** enden.
 - Jeder Fälligkeitstermin wird Ihnen dann vorgelegt, bevor er zählt: Bestätigen Sie ihn zum validierten Betrag oder zu einem anderen Betrag mit einer Erklärung, der erneut validiert wird.
 - Tippen Sie auf **Diesen Plan beenden**, um einen zu stoppen. Beendete stehen unter **Beendet und abgelehnt**.
-- Eine Rechnung, die das Unternehmen per Lastschrift bezahlt hat, bietet nach ihrer Freigabe in ihrem Detail **Das kommt jeden Monat wieder** an: Dieses Formular öffnet sich mit **Das Unternehmen zahlt den Lieferanten** gewählt und mit Lieferant, Betrag und Tag vorgeschlagen, monatlich ab einem Monat nach der Lastschrift. Das Angebot erscheint nicht mehr, sobald dieser Lieferant einen Vertrag über diesen Betrag hat.
+- Wenn Sie Lieferantenrechnungen erfassen dürfen, fragt das Formular **Wer zahlt**. **Ich lege es aus und bekomme es erstattet** ist der hier beschriebene Plan. **Das Unternehmen zahlt den Lieferanten** legt stattdessen einen Vertrag des Unternehmens an, den niemand validiert und dessen Rechnungen genehmigt werden: siehe [Wiederkehrende Kosten](help:user.money.purchases.recurring).
 - Die Funktion muss unter [Funktionen](help:user.features.switch) eingeschaltet sein.
 
 **Siehe auch:** [Validierungsregeln](help:user.validation.overview)
@@ -11094,6 +11168,28 @@ Sie möchten wissen, was die Umsatzsteuer von Ihnen verlangt, bevor Sie sie eins
 - Beim MwSt.-Satz sagt ein Satz von 0 %, ob er **Nullsatz**, **Steuerbefreit** oder **Nicht steuerbar** ist; ein befreiter oder nicht steuerbarer Satz wählt seinen **Befreiungsgrund** aus einer Liste; jede Leistung wählt einen der Sätze, und zwei Sätze tragen nie denselben Namen.
 
 **Siehe auch:** [Steuerregime](help:user.money.vat.regime) · [Wann die Umsatzsteuer fällig wird](help:user.money.vat.due)
+
+### Eine zweite Person an der Kasse
+
+**Zielgruppe:** Inhaber
+
+Sie entscheiden, wann Geld die Kasse nur mit einem zweiten Augenpaar verlässt oder in ihr fehlen darf.
+
+**Schritte**
+
+1. Öffnen Sie die Einstellungen und suchen Sie **Zweite Person**.
+2. Wählen Sie **Nie**, **Immer** oder **Über der Grenze** für **Zweite Person bei einer Rückzahlung** und für **Zweite Person bei einer Kassendifferenz**.
+3. Für **Über der Grenze** geben Sie **Rückzahlungsgrenze ohne zweite Person** und **Grenze der Kassendifferenz ohne zweite Person** in Cent ein.
+4. Geben Sie mindestens zwei Personen die PIN und das Recht: Eine Rückzahlung gibt frei, wer ausgehende Zahlungen erfassen darf, eine Differenz, wer die Finanzen sehen darf.
+
+**Gut zu wissen**
+
+- Beide stehen auf **Nie**, bis Sie etwas anderes wählen: Die Kasse arbeitet dann wie bisher.
+- Ein Betrag genau in Höhe der Grenze braucht niemanden.
+- Eine an der Kasse zurückgenommene Rechnungszahlung zählt wie eine Rückzahlung.
+- Von Hand entnommenes Bargeld gehört nicht dazu: Es hat eine eigene Grenze, **Größte Entnahme ohne Freigabe**.
+- Hat nur eine Person das Recht, fährt sie allein fort, und jeder solche Fall steht im Aktivitätsprotokoll und im Prüfpfad.
+- So sieht es an der Kasse aus: [Zähldifferenz](help:user.money.till-drawer.difference)
 
 ### Was sich nicht rückgängig machen lässt
 

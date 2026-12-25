@@ -31,6 +31,7 @@ begin
       using errcode = '22023';
   end if;
 
+  perform public.einvoice_require_own_account(p_workspace_id, v_provider, v_clean);
   for v_entry in select key, value from jsonb_each(v_clean) loop
     if public.einvoice_config_is_secret(v_entry.key) then
       v_stored := v_stored || jsonb_build_object(v_entry.key,

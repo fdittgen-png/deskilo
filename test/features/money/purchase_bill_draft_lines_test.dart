@@ -22,7 +22,7 @@ const _lines = [
 
 PurchaseDetail _detail({List<Map<String, Object?>> lines = _lines}) => PurchaseDetail.fromJson({
   'id': 'p-1', 'kind': 'bill', 'state': 'draft', 'revision': 3, 'category': 'car', 'category_id': 'cat-1', 'currency': 'EUR',
-  'original_reference': 'F-1', 'original_date': '2026-05-04', 'due_on': '2026-06-03',
+  'original_reference': 'F-1', 'original_date': '2026-05-04', 'received_on': '2026-05-06', 'due_on': '2026-06-03',
   'supplier': {'id': 'sup-1', 'supplier_number': '1', 'name': 'Atelier Plume'},
   'lines': lines, 'sources': <Object?>[], 'obligations': <Object?>[],
 });
@@ -32,7 +32,7 @@ void main() {
     final sent = PurchaseBillDraft.ofDetail(_detail(), businessCurrency: 'EUR').toPayload();
     expect(sent..remove('lines'), {
       'purchase_id': 'p-1', 'kind': 'bill', 'supplier_id': 'sup-1', 'original_reference': 'F-1', 'original_date': '2026-05-04',
-      'due_on': '2026-06-03', 'category_id': 'cat-1',
+      'received_on': '2026-05-06', 'due_on': '2026-06-03', 'category_id': 'cat-1',
     });
     final lines = PurchaseBillDraft.ofDetail(_detail(), businessCurrency: 'EUR').toPayload()['lines']! as List<Map<String, Object?>>;
     for (final (i, line) in lines.indexed) {

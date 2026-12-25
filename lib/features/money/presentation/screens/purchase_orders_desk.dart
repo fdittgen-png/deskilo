@@ -204,13 +204,21 @@ class _OrdersTable extends StatelessWidget {
         // which may be long: the chip keeps to its share and is cut there.
         trailing: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: _cardStateWidth),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(total(o)),
-              if (o.state != PurchaseOrderState.closed) purchaseOrderStateChip(l, o, format: format),
-            ],
+          // with large text both together are higher than the card: they shrink to it
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerEnd,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: _cardStateWidth),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(total(o)),
+                  if (o.state != PurchaseOrderState.closed) purchaseOrderStateChip(l, o, format: format),
+                ],
+              ),
+            ),
           ),
         ),
       ),

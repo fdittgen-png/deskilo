@@ -97,6 +97,8 @@ abstract final class DkCode {
   static const dki11 = 'DKI11';
   static const dki12 = 'DKI12';
   static const dki13 = 'DKI13';
+  static const dki14 = 'DKI14';
+  static const dki15 = 'DKI15';
   static const dkj01 = 'DKJ01';
   static const dkj02 = 'DKJ02';
   static const dkj03 = 'DKJ03';
@@ -175,6 +177,7 @@ abstract final class DkCode {
   static const dkl21 = 'DKL21';
   static const dkl22 = 'DKL22';
   static const dkl23 = 'DKL23';
+  static const dkl24 = 'DKL24';
   static const dkm01 = 'DKM01';
   static const dkn01 = 'DKN01';
   static const dkn02 = 'DKN02';

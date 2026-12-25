@@ -275,6 +275,7 @@ class PurchaseBillDraft implements PurchaseDraft {
     this.supplierId,
     this.reference = '',
     this.originalDate,
+    this.receivedOn,
     this.dueOn,
     this.currency,
     this.exchangeRate,
@@ -294,6 +295,7 @@ class PurchaseBillDraft implements PurchaseDraft {
       supplierId: d.summary.supplierId,
       reference: d.summary.reference,
       originalDate: d.summary.originalDate,
+      receivedOn: d.summary.receivedOn,
       dueOn: d.dueOn,
       currency: currency.isEmpty || currency == businessCurrency.toUpperCase() ? null : currency,
       exchangeRate: exchangeRate,
@@ -319,6 +321,9 @@ class PurchaseBillDraft implements PurchaseDraft {
   final String reference;
   @override
   final DateTime? originalDate;
+
+  /// The day the bill came in; null when nobody said it. A bill without a date of its own stands at this day in the lists.
+  final DateTime? receivedOn;
   @override
   final DateTime? dueOn;
 
@@ -344,6 +349,8 @@ class PurchaseBillDraft implements PurchaseDraft {
     'supplier_id': supplierId,
     'original_reference': reference,
     'original_date': _day(originalDate),
+    // left out of a new bill that says none; a saved draft is told when the day was taken away
+    if (receivedOn != null || purchaseId != null) 'received_on': _day(receivedOn),
     'due_on': _day(dueOn),
     'lines': [for (final l in lines) l.toJson()],
     'currency': ?currency,

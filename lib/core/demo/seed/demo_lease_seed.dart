@@ -116,7 +116,7 @@ FakeLeaseCommitmentRepository seedDemoCommitments(DateTime now) {
           purchaseId: 'demo-bill-phone-$k',
           lineNo: 1,
           allocatedCents: demoPhoneContractCents,
-          reference: 'TEL-${DateTime(now.year, now.month - k).month}',
+          reference: demoPhoneBillReference(DateTime(now.year, now.month - k)),
           lineGrossCents: demoPhoneContractCents,
         ),
       ]),
@@ -140,11 +140,15 @@ FakeLeaseCommitmentRepository seedDemoCommitments(DateTime now) {
 
 /// #5203 -- the telephone and internet the business pays Opale Télécom itself, 47.90 a month for three months: a
 /// contract of the space, its own contract. This month's occurrence is expected; the approved bill of the same
-/// supplier (demo_purchase_bills_seed.dart) is matched to it from its commitments.
+/// supplier (demo_purchase_bills_seed.dart) is matched to it from its commitments; those before have theirs
+/// (demo_purchase_history_seed.dart).
 const demoPhoneContractId = 'demo-contract-phone';
 
 /// How many months before this one the telephone contract began: each is matched to its bill.
 const demoPhoneMatchedMonths = 3;
+
+/// The number the supplier's bill of the telephone period due on [due] carries.
+String demoPhoneBillReference(DateTime due) => 'TEL-${yearMonth(due.year, due.month)}';
 
 /// The telephone contract's amount, a month.
 const demoPhoneContractCents = 4790;

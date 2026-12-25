@@ -10,6 +10,7 @@ In questo capitolo:
 - [Avvisi finanziari](help:user.money.alerts), [report](help:user.money.reports) e [i Suoi prezzi negoziati](help:user.money.negotiation)
 - [Aprire un documento](help:user.money.documents.library) della biblioteca
 - [Inviare una spesa](help:user.money.expense) e [approvarla o rifiutarla](help:user.money.expense.approve)
+- [Costi ricorrenti](help:user.money.purchases.recurring): ciò che l'azienda paga regolarmente ai suoi fornitori
 - [Come sono mostrati gli importi](help:user.money.amounts) e [le Sue finanze in tutti gli spazi](help:user.money.finances)
 - Per gli amministratori di fatturazione: [La fatturazione in sintesi](help:user.money.invoicing)
 
@@ -284,7 +285,7 @@ Ha pagato qualcosa per lo spazio e vuole che lo spazio Le rimborsi la somma.
 - Vede «Spesa inviata — in attesa di approvazione». La spesa conta solo dopo la conferma.
 - Una scorta confermata va a scaffale come servizio: i membri che la usano la pagano.
 - In uno spazio soggetto IVA con **IVA a credito** attivata, scelga l'**IVA su questa spesa** e la **Quota detraibile (%)** — 100 % salvo che una parte della spesa sia privata o serva un'attività esente. Una volta approvata la spesa, la sua IVA detraibile è sottratta nella dichiarazione IVA del mese dell'approvazione. Attivi **Un bene strumentale** per un'attrezzatura che lo spazio conserva e ammortizza: la sua IVA è dichiarata su una riga propria. Una spesa programmata chiede lo stesso una volta, e ogni scadenza lo riporta.
-- Le spese ricorrenti hanno una porta a parte, **Spese programmate**, accanto a questo pulsante.
+- Ciò che Lei anticipa regolarmente ha una porta a parte, **Spese programmate**, accanto a questo pulsante. Ciò che l'azienda paga regolarmente a un fornitore si inserisce in [Costi ricorrenti](help:user.money.purchases.recurring).
 
 **Vedi anche:** [Approvare o rifiutare una spesa](help:user.money.expense.approve)
 
@@ -416,7 +417,7 @@ Ha comprato qualcosa per lo spazio, o un fornitore ha mandato una fattura, e vuo
 **Da sapere**
 
 - Senza il diritto di registrare le fatture dei fornitori, la domanda viene saltata e si apre il modulo della spesa.
-- Gli altri pulsanti della pagina aprono **Fornitori**, **Acquisti** (l'elenco dei documenti di acquisto), la locazione, le attrezzature e le sale prese in affitto, ciascuno quando lo spazio lo usa.
+- Gli altri pulsanti della pagina aprono **Fornitori**, **Acquisti** (l'elenco dei documenti di acquisto), i [costi ricorrenti](help:user.money.purchases.recurring), la locazione, le attrezzature e le sale prese in affitto, ciascuno quando lo spazio lo usa.
 - **Acquisti** elenca le fatture dei fornitori e le ricevute che i soci hanno pagato per lo spazio, un documento ciascuna. Le schede sono **Documenti** e **Da pagare**.
 
 **Vedi anche:** [Inviare una spesa](help:user.money.expense) · [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills)
@@ -512,6 +513,8 @@ Ha davanti il documento del fornitore e vuole registrare ciò che addebita e l'I
 - **L'ordine.** Gli importi partono da ciò che la merce accettata lascia da fatturare, tolte le fatture precedenti; finché nulla è accettato, dal totale dell'ordine. Li corregga secondo il documento. Le righe che aveva già inserito restano accanto a quelle dell'ordine: rimuova ciò che sarebbe addebitato due volte. In **Confronto con l'ordine**, una riga che fattura più dell'accettato offre **Usa la quantità accettata**.
 - **La scadenza** si calcola dalla data della fattura e dal termine di pagamento del fornitore, altrimenti dal termine abituale dell'azienda. Un giorno inserito da Lei resta.
 - Un'azienda senza IVA non vede né aliquota, né quota, né totale IVA.
+- **I giorni di una fattura.** Da un addebito il modulo dice quando la banca ha pagato, per esempio **Pagata il 3 gennaio 2027, dalla banca**. Non è ancora la data della fattura: inserisca la **Data della fattura** o tocchi **La fattura ha la stessa data**. Senza la sua data la fattura resta una bozza; intanto può annotare quando è arrivata in **Ricevuta il**.
+- **Questo si ripete regolarmente** fa di una fattura un costo ricorrente del suo fornitore: veda [Costi ricorrenti](help:user.money.purchases.recurring).
 
 **Vedi anche:** [La categoria di una fattura fornitore](help:user.money.purchases.category) · [Categorie di spesa](help:user.money.expense.categories) · [Registrare una consegna](help:user.money.purchases.delivery)
 
@@ -555,13 +558,13 @@ La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo 
 
 - **La merce che hai comprato e portato tu** non ha bisogno di un ordine prima: in **Nuovo ordine** scegli il fornitore, gli articoli e le quantità, poi tocca **Già qui**. L’ordine è salvato e segnato come inviato, senza e-mail, e si apre questo modulo. Se lo chiudi, l’ordine aspetta la sua consegna.
 - **Un ordine che ha già fatto Lei**, per telefono o nel negozio del fornitore: concluda il modulo con **Salva e segna come inviato**. L’ordine viene salvato e segnato come inviato in un solo passo, senza e-mail, e si apre la sua pagina. Se non si riesce a segnarlo, la bozza resta e la pagina dice perché: tocchi lì **Segna come inviato**.
-- Una riga di un nuovo ordine parte con l’unità, il prezzo e l’IVA con cui si compra l’articolo; per un fornitore estero l’IVA la scegli tu. **Ultimo prezzo pagato** mostra il prezzo dell’ultima fattura. Se cambi il prezzo, **Ricorda per questo fornitore** lo conserva per il prossimo ordine, appena questo è inviato.
+- Una riga di un nuovo ordine parte con l’unità, il prezzo e l’IVA con cui si compra l’articolo; per un fornitore estero l’IVA la scegli tu. **Ultimo prezzo pagato** mostra il prezzo dell’ultima fattura. Se cambi il prezzo, **Ricorda per questo fornitore** lo conserva per il prossimo ordine, appena questo è inviato. A un’azienda non registrata ai fini IVA non viene chiesta alcuna aliquota: il prezzo di una riga è quanto paga, imposte incluse.
 - È accettato ciò che è arrivato meno ciò che è rifiutato. La merce rifiutata non entra mai a magazzino.
 - **Metti la merce a magazzino** è attivo quando l’attività tiene a magazzino un articolo dell’ordine. La merce va al posto abituale di ogni articolo, al prezzo dell’ordine. Disattivalo per registrare solo la consegna.
 - **Posto per tutta la consegna** manda ogni riga in un solo posto. Con un solo posto il campo non compare.
 - Un ordine in un’altra valuta non ha un costo noto: inserisci il totale nella tua valuta, o lascialo.
 - Se la connessione cade durante il salvataggio, il modulo dice che la consegna può essere salvata. Tocca **Controlla**: l’ordine viene riletto.
-- La pagina dell’ordine mostra ogni articolo una volta: quanto è ordinato, ricevuto, rifiutato e a magazzino, il prezzo e il totale senza IVA. Tocchi la quantità a magazzino per vedere dove è andata la merce.
+- La pagina dell’ordine mostra ogni articolo una volta: quanto è ordinato, ricevuto, rifiutato e a magazzino, il prezzo e il totale senza IVA, o imposte incluse se l’azienda non è registrata ai fini IVA. Tocchi la quantità a magazzino per vedere dove è andata la merce.
 - Una bozza non ha ancora un numero. Indica il giorno in cui è stata iniziata, le righe e il totale, per distinguere due bozze.
 - Quando della merce è stata accettata e nessuna fattura nomina l’ordine, **Registrare la fattura del fornitore** apre la fattura con il fornitore e l’ordine scelti.
 - Una fattura registrata per l’ordine sta nella sua pagina con numero, stato e importo, e così una nota di credito. La tocchi per aprirla; **Indietro** riporta all’ordine. Una fattura ritirata non viene nominata.
@@ -640,6 +643,75 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 - Registrare un pagamento richiede **Registrare i pagamenti ai soci**; una compensazione richiede **Emettere fatture e riconciliare pagamenti**.
 
 **Vedi anche:** [La pagina Cassa](help:user.money.cash)
+
+<!-- anchor: user.money.purchases.recurring -->
+### Costi ricorrenti
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+L'azienda paga regolarmente un fornitore, per internet o un'assicurazione, e Lei vuole vedere che cosa è atteso ogni volta.
+
+**Passaggi**
+
+1. Apra [Acquisti](app:/money/purchases) e tocchi [Costi ricorrenti](app:/money/recurring-costs). L'elenco mostra ogni contratto in corso con il fornitore, il prezzo e il prossimo giorno atteso. **Terminati** mostra quelli conclusi.
+2. Tocchi **Nuovo costo ricorrente**. Non serve alcuna fattura.
+3. Scelga il **Fornitore**, dica di che cosa si tratta e inserisca l'**Importo** e il giorno del primo pagamento.
+4. Indichi ogni quanto si ripete in **Ogni**. In **Fine** dica quando smette: **Quando lo termina**, **Dopo un numero di volte** o **In un giorno**.
+5. Tocchi **Programma**.
+
+**Da sapere**
+
+- **Da dove si trova.** **Questo si ripete regolarmente** apre lo stesso modulo con ciò che lì è noto: nella pagina di un fornitore, in una fattura fornitore e su un'uscita di denaro della banca. Una fattura approvata che un addebito bancario ha pagato offre **Questo torna ogni mese**.
+- **Un primo giorno nel passato.** Il modulo dice quante scadenze passate saranno attese dopo il salvataggio. Le loro fatture si abbinano in seguito.
+- **Un fornitore con un contratto in corso.** Da una fattura, da un addebito o dal fornitore, DesKilo chiede prima se è una delle sue fatture. Tocchi il contratto per abbinarla, per esempio **Abbina a Internet, 24,99 €**, oppure **Un altro** per inserire un secondo contratto.
+- Gli affitti non sono elencati qui: veda [Il contratto di locazione dei locali](help:user.money.purchases.lease) e [Sale in affitto](help:user.money.purchases.rented-rooms). Ciò che Lei anticipa e Le viene rimborsato è un'altra cosa: veda [Spese programmate](help:user.money.expenses.schedule).
+- Servono **Registrare le fatture dei fornitori** e **Spese programmate** attivata in [Funzionalità](help:user.features.switch).
+
+**Vedi anche:** [Abbinare le fatture di un costo ricorrente](help:user.money.purchases.recurring-bills) · [Cambiare il prezzo di un costo ricorrente o terminarlo](help:user.money.purchases.recurring-change)
+
+<!-- anchor: user.money.purchases.recurring-bills -->
+### Abbinare le fatture di un costo ricorrente
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+È arrivata una fattura o un addebito bancario e vuole che prenda il posto di ciò che il contratto attendeva.
+
+**Passaggi**
+
+1. Apra [Costi ricorrenti](app:/money/recurring-costs) e tocchi il contratto. Sotto **Scadenze** ogni scadenza è **Atteso**, **Parzialmente abbinato** o **Abbinato**.
+2. Tocchi **Abbina una fattura** su una scadenza. Scelga la **Fattura** e la **Riga della fattura**, e inserisca l'**Importo coperto**.
+3. Se c'è solo l'addebito, apra il suo movimento in [Estratti conto](app:/money/bank). Sotto **Previsto da un contratto** scelga la scadenza che paga, poi tocchi **Registrare la fattura del fornitore**.
+4. Il modulo nomina la scadenza. Una volta salvata, la fattura va in approvazione ed è abbinata a quella scadenza.
+
+**Da sapere**
+
+- Una fattura abbinata sostituisce ciò che era atteso; non aggiunge mai un secondo costo.
+- **Non abbinare a questa scadenza** nel modulo ne fa una fattura come le altre.
+- Se la fattura è stata salvata ma non abbinata, DesKilo lo dice. La abbini nella pagina del contratto.
+- Una fattura che differisce dal prezzo e un abbinamento errato si trattano come per un affitto: veda [Le scadenze del canone e le fatture che le coprono](help:user.money.purchases.commitments).
+
+**Vedi anche:** [Compilare una fattura fornitore](help:user.money.purchases.bill-form) · [Assegnare i movimenti bancari](help:user.money.bank.lines)
+
+<!-- anchor: user.money.purchases.recurring-change -->
+### Cambiare il prezzo di un costo ricorrente o terminarlo
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Il fornitore applica un nuovo prezzo, oppure il contratto è finito.
+
+**Passaggi**
+
+1. Apra [Costi ricorrenti](app:/money/recurring-costs) e tocchi il contratto.
+2. Per un altro prezzo tocchi **Nuovo prezzo**. Inserisca l'**Importo** e, sotto **Valido dal**, il primo giorno. Il modulo dice da quale scadenza conta il prezzo. Tocchi **Salva il nuovo prezzo**.
+3. Per chiudere il contratto tocchi **Termina**, scelga l'**Ultimo giorno** e, se vuole, un motivo. Tocchi di nuovo **Termina**.
+
+**Da sapere**
+
+- Le scadenze precedenti mantengono il loro prezzo. La pagina del contratto elenca tutti i prezzi sotto **Prezzi**.
+- Una scadenza già abbinata a una fattura, o con un prezzo proprio, lo mantiene: scelga un giorno successivo per il nuovo prezzo.
+- Ciò che è atteso dopo l'ultimo giorno scompare. Le scadenze abbinate a una fattura restano.
+
+**Vedi anche:** [Costi ricorrenti](help:user.money.purchases.recurring)
 
 <!-- anchor: user.money.purchases.lease -->
 ### Il contratto di locazione dei locali
@@ -1631,6 +1703,8 @@ Premere **Aprire la cassa**, digitare il **Fondo cassa nel cassetto** (o, se l'a
 
 Un conteggio che differisce dai contanti attesi si chiude solo con il suo motivo, che la cassa richiede: uno dei motivi dell'attività per una **Differenza di conteggio**. Dopo la chiusura la cassa indica quanto era atteso, quanto è stato contato e la differenza. I pagamenti con carta senza risposta sono elencati a parte e mai contati come contanti. Un conteggio chiuso non cambia mai: il denaro ritrovato dopo si registra con **Versamento o prelievo** nella sessione successiva della cassa.
 
+**Una seconda persona per una differenza.** In **Seconda persona per una differenza di cassa**, nelle impostazioni, l'attività sceglie **Mai**, **Sempre** oppure **Oltre il limite**, con l'importo in **Limite di differenza di cassa senza seconda persona**; in più conta come in meno. Una chiusura che la richiede viene rifiutata, e non se ne conserva nulla, finché un'altra persona che può vedere le finanze non inserisce il proprio PIN; il conteggio e il suo motivo restano come li ha inseriti. La chiusura e il rapporto del giorno indicano poi chi ha approvato, o che è stato deciso da solo perché nessun altro poteva. Il contante prelevato a mano con **Versamento o prelievo** ha un limite proprio, **Prelievo massimo senza autorizzazione**: oltre, lo registra solo chi può registrare pagamenti in uscita.
+
 **Vendite non ancora inviate**. Il contante che questo dispositivo ha venduto offline nella sessione e non ha ancora inviato non è nei contanti attesi. La chiusura dice quante vendite e quanto contante attendono su questo dispositivo, e che una differenza che spiegano è quel denaro; **Inviarle ora** le invia e rilegge i contanti attesi. Finché attendono, chiude solo un responsabile, con **Chiudere comunque: le vendite restano su questo dispositivo per un responsabile**. La chiusura parla solo di questo dispositivo: un altro dispositivo della sessione tiene le proprie vendite e le invia da sé.
 
 **Motivi di contante**. I motivi si gestiscono in **Dati anagrafici** › **Motivi di contante**, dove li modifica chi può configurare le casse. Ogni attività ha **Resto**, **Spesa**, **Errore di conteggio** e **Altro**, indicati dall'app in ogni lingua. **Aggiungere un motivo** ne crea uno proprio con il suo **Nome** (così come viene digitato) e ciò per cui è **Usato per**: **Versamento**, **Prelievo** o una **Differenza di conteggio**. Un motivo **Archiviato** non è più proposto; i movimenti registrati con esso lo conservano. I motivi che un'attività digitava come un elenco sono diventati i suoi motivi una volta, le sue parole così come erano state digitate. Con la funzione **Motivi di contante** disattivata, la cassa propone i motivi così come sono, e nessuno viene modificato. Un motivo può servire anche per un **Prezzo modificato** o una **Differenza del conteggio di magazzino**: **Gesto commerciale** e **Danneggiato** vengono per un prezzo modificato, e **Errore di conteggio** e **Altro** servono anche al conteggio di magazzino. Con **Motivi dei conteggi di magazzino** attivato, un conteggio che differisce ne indica uno in **Motivo** accanto alle sue parole.
@@ -1755,6 +1829,8 @@ Incassa con carta al banco, oppure una vendita va rettificata dopo, e vuole vede
 **Incassare con carta** chiede il totale al terminale; la risposta del terminale decide la vendita: **Accettata** la conclude, **Rifiutata** lascia il carrello da pagare in altro modo e **Nessuna risposta** lascia la vendita sotto **In attesa della risposta della carta** negli **Scontrini di cassa** (si aprono con **Scontrini** dalla cassa), dove la carta non viene mai richiesta di nuovo. Chi può vedere le finanze registra ciò che il terminale ha mostrato e la vendita viene conclusa una sola volta.
 
 Gli **Scontrini di cassa** elencano ciò che la cassa ha fatto. **Rettificare questa vendita** emette una rettifica come nuovo scontrino che cita l'originale, per la quantità di ogni riga indicata (al massimo quanto resta alla riga) con un **Motivo**. **Restituire denaro** restituisce l'importo di una rettifica (al massimo quanto accredita) e la merce ripresa viene registrata su di essa; nulla viene mai restituito due volte.
+
+**Una seconda persona per un rimborso.** La Sua attività può chiedere che un'altra persona approvi il denaro restituito: in **Seconda persona per un rimborso**, nelle impostazioni, c'è **Mai** (finché nessuno sceglie altro), **Sempre** oppure **Oltre il limite**, con l'importo in **Limite di rimborso senza seconda persona**. Conta tutto ciò che è stato restituito per la stessa vendita, con tutte le correzioni, e per il pagamento di una fattura restituito, tutto ciò che è stato restituito alla cassa per quella fattura. La cassa apre allora l'approvazione: scelga chi approva, e quella persona inserisce il proprio PIN su questo dispositivo. Il rimborso prosegue subito. **Annulla** lascia il rimborso aperto con tutto ciò che ha inserito. Sono proposte solo le persone che possono registrare pagamenti in uscita, e mai Lei; dopo più PIN errati le loro approvazioni restano bloccate per un po'. Se nessun altro può approvare, Lei prosegue da solo, e il registro delle attività e la traccia di controllo lo indicano. Una cassa senza connessione non restituisce denaro: il rimborso attende che torni in linea.
 
 <!-- anchor: user.money.till-tags -->
 ### Pezzi etichettati alla cassa

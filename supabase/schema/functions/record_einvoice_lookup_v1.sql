@@ -16,7 +16,8 @@ begin
       external_id = case when p_phase is null then external_id
         else coalesce(nullif(p_external_id, ''), external_id) end,
       receipt = case when p_receipt is null then receipt
-        when phase = 'accepted' and receipt <> '{}'::jsonb then receipt
+        when phase = 'accepted' and receipt <> '{}'::jsonb
+          then receipt || jsonb_strip_nulls(jsonb_build_object('acknowledgement', p_receipt -> 'acknowledgement'))
         else p_receipt end,
       receipt_at = case when p_receipt is null
           or (phase = 'accepted' and receipt <> '{}'::jsonb) then receipt_at

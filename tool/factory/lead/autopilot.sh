@@ -10,6 +10,15 @@ S=${LEAD_TOOLS:-$HOME/.claude/lead-tools}
 N=${1:?batch}
 cd "${FACTORY_ROOT:-$HOME/orgcowrk}" || exit 2
 log() { echo "$(date '+%H:%M') $*"; }
+# 25 Dec: reads a job's log and says which words of a runner fault stand in it, and in which line; exit 1 when none do.
+# The job's own printed script (colour mark 36;1m, and the "Run" line above it) is left out: "quality · database" prints a
+# grep for these very words, so every red of that job counted as a fault of the runner and ran again.
+runner_fault() {
+  awk '/\033\[36;1m/ || /##\[group\]Run / { next }
+    match($0, /did not finish \(cancelled|address already in use|failed to set up container networking|runner has received a shutdown signal/) {
+      print "\"" substr($0, RSTART, RLENGTH) "\" in line " NR; f = 1; exit }
+    END { exit !f }'
+}
 open_pr() { # $1 = batch
   local k=$1 h body
   git fetch -q origin --prune
@@ -89,10 +98,15 @@ while :; do
     run=$(gh pr checks "$PR" --json link,state --jq '[.[]|select(.state=="FAILURE")|.link]|first' | grep -oE "runs/[0-9]+" | cut -d/ -f2)
     # 9 Dec: the runner's Docker port clash (address already in use / container networking) is infrastructure, too
     # --log-failed misses the Docker start error; read each failed job's own log through the API
-    infra=0; for j in $(gh run view "$run" --json jobs --jq '.jobs[]|select(.conclusion=="failure")|.databaseId' 2>/dev/null); do
-      gh api "repos/{owner}/{repo}/actions/jobs/$j/logs" 2>/dev/null | grep -qE "did not finish \(cancelled|address already in use|failed to set up container networking|runner has received a shutdown signal" && infra=1; done
-    if [ -n "$run" ] && { [ $infra = 1 ] || gh run view "$run" --log-failed 2>/dev/null | grep -q "did not finish (cancelled"; }; then
-      touch "$S/autopilot_rerun_r$N"; gh run rerun "$run" --failed && { log "batch $N: a job hit its time limit or a runner's Docker port clash; rerun once"; sleep 120; continue; }
+    found=""; while IFS=$'\t' read -r j name; do
+      [ -n "$j" ] || continue
+      hit=$(gh api "repos/{owner}/{repo}/actions/jobs/$j/logs" 2>/dev/null | runner_fault) && { found="$hit of the log of '$name' (job $j)"; break; }
+    done < <([ -n "$run" ] && gh run view "$run" --json jobs --jq '.jobs[]|select(.conclusion=="failure")|"\(.databaseId)\t\(.name)"' 2>/dev/null)
+    if [ -n "$found" ]; then
+      touch "$S/autopilot_rerun_r$N"; gh run rerun "$run" --failed && {
+        # the Lead's message about the batch repeats this line, so that nobody looks for the reason again
+        echo "$(date '+%m-%d %H:%M') run $run was run again once: $found" >> "$S/autopilot_note_r$N"
+        log "batch $N: a job hit its time limit or a fault of the runner; rerun once: $found"; sleep 120; continue; }
     fi
   fi
   # 9 Dec (strategy): a red no longer stops the pipeline. Log it, then wait for the Lead's fix (a new head) and watch
@@ -106,13 +120,24 @@ while :; do
   fi
   now=$(gh pr view "$PR" --json headRefOid --jq .headRefOid)
   [ "$now" = "$head" ] || { log "head moved during checks; watching again"; continue; }
+  if [ -e "$S/autopilot_incomplete" ]; then
+    log "batch $N is green and waits: $(cat "$S/autopilot_incomplete")"
+    while [ -e "$S/autopilot_incomplete" ]; do sleep 30; done
+    log "batch $N: autopilot_incomplete is removed; checking again"; continue
+  fi
   # The squash commit text is the curated PR body, not GitHub's default (every commit message):
   # a reverted item's own "Closes #N" rode in through its commit text and closed its issue anyway.
   bf="$S/autopilot_squash_body_r$N.md"; gh pr view "$PR" --json body --jq .body > "$bf" 2>/dev/null
   [ -s "$bf" ] || { log "EMPTY PR BODY #$PR: not merging without the curated body"; exit 1; }
   gh pr merge "$PR" --squash --match-head-commit "$head" --body-file "$bf" || { log "MERGE FAILED #$PR"; exit 1; }
   log "MERGED batch $N PR #$PR"
-  ALLOW_OTHER=1 MS=v3 bash "$S/after_merge.sh" "$N" "$PR" > "$S/autopilot_after_r$N.log" 2>&1 || { log "AFTER_MERGE $N stopped"; tail -6 "$S/autopilot_after_r$N.log"; exit 1; }
+  ALLOW_OTHER=1 MS=v3 bash "$S/after_merge.sh" "$N" "$PR" > "$S/autopilot_after_r$N.log" 2>&1; am=$?
+  # 25 Dec: a step after the merge stayed undone. Trains and the next batch's PR go on; only its merge waits (autopilot_incomplete, above)
+  if [ $am = 6 ]; then
+    grep "AFTER_MERGE $N INCOMPLETE" "$S/autopilot_after_r$N.log" | tail -1 > "$S/autopilot_incomplete"
+    log "$(cat "$S/autopilot_incomplete"); the next merge into master waits until autopilot_incomplete is removed"; N=$((N+1)); continue
+  fi
+  [ $am = 0 ] || { log "AFTER_MERGE $N stopped"; tail -6 "$S/autopilot_after_r$N.log"; exit 1; }
   grep -q "AFTER_MERGE $N DONE" "$S/autopilot_after_r$N.log" || { log "AFTER_MERGE $N incomplete"; tail -6 "$S/autopilot_after_r$N.log"; exit 1; }
   log "AFTER_MERGE $N DONE: $(grep -E 'migrations added|bridged' "$S/autopilot_after_r$N.log" | tr '\n' ' ')"
   N=$((N+1))

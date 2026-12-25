@@ -25,6 +25,8 @@ class DaySession {
     required this.bankedMinor,
     required this.unresolvedCardMinor,
     this.closedWithUnsent = false,
+    this.approvedBy,
+    this.decidedAlone = false,
     this.unsentCount,
     this.unsentMinor,
   });
@@ -43,6 +45,12 @@ class DaySession {
   /// #4961 -- a manager closed the session while a device held offline sales of it that were not sent.
   final bool closedWithUnsent;
 
+  /// The second person who agreed to the difference, by name; null when nobody was asked.
+  final String? approvedBy;
+
+  /// Whether the difference was closed by the only person who may approve one.
+  final bool decidedAlone;
+
   /// What that device said it held; both null when it could not read its offline store.
   final int? unsentCount;
   final int? unsentMinor;
@@ -59,6 +67,8 @@ class DaySession {
       bankedMinor: _minor(r, 'banked_minor'),
       unresolvedCardMinor: _minor(r, 'unresolved_card_minor'),
       closedWithUnsent: r.isTrue('closed_with_unsent'),
+      approvedBy: r.textOrAbsent('approved_by'),
+      decidedAlone: r.isTrue('decided_alone'),
       unsentCount: int.tryParse(r.textOrAbsent('unsent_count') ?? ''),
       unsentMinor: int.tryParse(r.textOrAbsent('unsent_minor') ?? ''),
     );
