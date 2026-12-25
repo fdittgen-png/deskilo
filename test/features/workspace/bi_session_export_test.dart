@@ -40,6 +40,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/real_async.dart';
 import '../../helpers/unavailable_kpi_repository.dart';
 
 final _now = DateTime.utc(2026, 7, 10, 12);
@@ -265,10 +266,10 @@ void main() {
     final (_, saved) = await _open(tester, preview: false);
     await tester.runAsync(() async {
       await tester.tap(find.byKey(const ValueKey('bi-export-pdf')));
-      for (var i = 0; i < 100 && saved.isEmpty; i++) {
-        await Future<void>.delayed(const Duration(milliseconds: 100));
+      await untilReal(() async {
         await tester.pump();
-      }
+        return saved.isNotEmpty;
+      }, what: 'the PDF of the page');
     });
     await tester.pumpAndSettle();
     expect(saved.single, endsWith('-analytics-week-27-2026-jun-29-jul-5.pdf'));
