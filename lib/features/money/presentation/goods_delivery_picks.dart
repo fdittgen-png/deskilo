@@ -4,6 +4,7 @@
 // it. What a code is taken for is the domain's rule (delivery_picks.dart); the words are here.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 
 import '../../../core/format/decimal_input.dart' show exactQuantityFromInput;
 import '../../../core/i18n/app_format.dart';
@@ -16,7 +17,7 @@ import '../domain/goods_delivery_refusal.dart';
 import '../providers/goods_delivery_providers.dart' show DeliveryScanner;
 
 /// What [pick] is in words: its piece, else its lot, with the day it expires.
-String pickText(BuildContext context, AppLocalizations l10n, DeliveryPick pick) {
+String _pickText(BuildContext context, AppLocalizations l10n, DeliveryPick pick) {
   final goods = pick.goods;
   final name = pick.byPiece ? goods.code : l10n.goodsDeliverLot(goods.lot ?? goods.code);
   final expires = goods.expiresOn;
@@ -56,7 +57,7 @@ class DeliveryPickFields {
   }
 
   /// Why the goods scanned for [lineId] cannot be sent with [quantity], null when they can.
-  String? problem(AppLocalizations l10n, String lineId, LineTracking line, ExactQuantity quantity) {
+  String? problem(AppLocalizations l10n, AppFormat format, String lineId, LineTracking line, ExactQuantity quantity) {
     if (line.named) return null;
     if (line.byPiece) {
       return switch (_missing(lineId, line, quantity)) {
@@ -69,7 +70,7 @@ class DeliveryPickFields {
     final lots = picks.of(lineId);
     final named = lots.map(_typed).fold(ExactQuantity.zero, (a, b) => a + b);
     if (lots.isEmpty || (named == quantity && lots.every((p) => !_typed(p).isZero))) return null;
-    return l10n.goodsDeliverLotsDiffer(named.text, quantity.text);
+    return l10n.goodsDeliverLotsDiffer(format.quantity(named), format.quantity(quantity));
   }
 
   /// Takes back what does not lie in [place], and remembers to say so.
@@ -79,13 +80,12 @@ class DeliveryPickFields {
   }
 
   /// The scan field over [lines], the tracked ones that are delivered now, and the question which of several lines a code is
-  /// for. [quantityOf] is what a line delivers, [labelOf] its name, [placeId] where the goods leave from.
+  /// for. [about] answers what a line delivers and its name, [placeId] is where the goods leave from.
   List<Widget> scanFields(
     AppLocalizations l10n,
     DeliveryScanner scanner,
     Map<String, LineTracking> lines, {
-    required ExactQuantity? Function(String lineId) quantityOf,
-    required String Function(String lineId) labelOf,
+    required ({ExactQuantity? Function(String lineId) quantityOf, String Function(String lineId) labelOf}) about,
     required String? placeId,
     required VoidCallback refresh,
   }) => [
@@ -96,14 +96,14 @@ class DeliveryPickFields {
       final answer = picks.scan(
         goods,
         lines,
-        missing: (l) => _missing(l, lines[l]!, quantityOf(l)),
+        missing: (l) => _missing(l, lines[l]!, about.quantityOf(l)),
         placeId: placeId,
       );
       switch (answer) {
         case ScanTaken(:final pick):
-          _fill(pick, quantityOf(pick.lineId));
+          _fill(pick, about.quantityOf(pick.lineId));
         case ScanRefused(:final problem):
-          _error = pickProblemText(l10n, problem, goods.code);
+          _error = _pickProblemText(l10n, problem, goods.code);
         case ScanAsks():
           _asks = answer;
       }
@@ -118,9 +118,9 @@ class DeliveryPickFields {
           for (final line in asks.lineIds)
             ActionChip(
               key: ValueKey('goods-deliver-for-$line'),
-              label: Text(labelOf(line)),
+              label: Text(about.labelOf(line)),
               onPressed: () {
-                _fill(picks.take(asks.goods, line, byPiece: lines[line]!.byPiece), quantityOf(line));
+                _fill(picks.take(asks.goods, line, byPiece: lines[line]!.byPiece), about.quantityOf(line));
                 _asks = null;
                 refresh();
               },
@@ -167,17 +167,18 @@ class DeliveryPickFields {
           children: [
             Expanded(
               child: pick.byPiece
-                  ? Text(pickText(context, l10n, pick))
+                  ? Text(_pickText(context, l10n, pick))
                   : AppTextField(
                       key: ValueKey('goods-deliver-lot-$lineId-${pick.id}'),
                       controller: _quantityOf(pick),
-                      label: l10n.goodsDeliverLotQuantity(pickText(context, l10n, pick)),
+                      label: l10n.goodsDeliverLotQuantity(_pickText(context, l10n, pick)),
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                      inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[0-9.,]'))],
                     ),
             ),
             IconButton(
               key: ValueKey('goods-deliver-drop-$lineId-${pick.id}'),
-              tooltip: l10n.goodsDeliverTakeBack(pickText(context, l10n, pick)),
+              tooltip: l10n.goodsDeliverTakeBack(_pickText(context, l10n, pick)),
               icon: const Icon(Icons.close),
               onPressed: () {
                 picks.drop(pick);
@@ -198,25 +199,13 @@ class DeliveryPickFields {
     if (at == null) return null;
     final goods = picks.of(at.lineId).elementAtOrNull(at.pick - 1)?.goods;
     final name = goods?.lot ?? goods?.code;
-    final why = name == null ? null : _refusedText(l10n, at.reason, name);
-    return why == null ? null : l10n.goodsDeliverPickAt(labelOf(at.lineId), why);
+    final why = at.problem;
+    return name == null || why == null ? null : l10n.goodsDeliverPickAt(labelOf(at.lineId), _pickProblemText(l10n, why, name));
   }
 }
 
-/// The server's [reason] for refusing the goods [name]; null for one that has no words of its own.
-String? _refusedText(AppLocalizations l10n, String? reason, String name) => switch (reason) {
-  'unknown' => l10n.goodsDeliverPickUnknown(name),
-  'other_item' => l10n.goodsDeliverPickOther(name),
-  'twice' => l10n.goodsDeliverPickTwice(name),
-  'needs_piece' => l10n.goodsDeliverPickNeedsPiece(name),
-  'gone' || 'retired' => l10n.goodsDeliverPickGone(name),
-  'elsewhere' => l10n.goodsDeliverPickElsewhere(name),
-  'expired' => l10n.goodsDeliverPickExpired(name),
-  _ => null,
-};
-
 /// Why the scanned [code] was not taken.
-String pickProblemText(AppLocalizations l10n, PickProblem problem, String code) => switch (problem) {
+String _pickProblemText(AppLocalizations l10n, PickProblem problem, String code) => switch (problem) {
   PickProblem.unknown => l10n.goodsDeliverPickUnknown(code),
   PickProblem.itemOnly => l10n.goodsDeliverPickItemOnly(code),
   PickProblem.otherItem => l10n.goodsDeliverPickOther(code),
@@ -225,4 +214,5 @@ String pickProblemText(AppLocalizations l10n, PickProblem problem, String code) 
   PickProblem.needsPiece => l10n.goodsDeliverPickNeedsPiece(code),
   PickProblem.gone => l10n.goodsDeliverPickGone(code),
   PickProblem.elsewhere => l10n.goodsDeliverPickElsewhere(code),
+  PickProblem.expired => l10n.goodsDeliverPickExpired(code),
 };

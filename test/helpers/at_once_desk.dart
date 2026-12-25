@@ -7,6 +7,8 @@ import 'package:deskilo/features/money/application/customer_order_commands.dart'
 import 'package:deskilo/features/money/application/deliver_and_invoice.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
+import 'package:deskilo/features/money/domain/delivery_facts.dart';
+import 'package:deskilo/features/money/domain/delivery_picks.dart' show DeliveryExtras;
 import 'package:deskilo/features/money/domain/goods_delivery.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter_test/flutter_test.dart';

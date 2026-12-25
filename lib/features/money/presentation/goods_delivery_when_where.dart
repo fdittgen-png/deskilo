@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
-import '../../../core/ui/date_field.dart';
+import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
@@ -28,14 +28,14 @@ class DeliveryWhenWhere {
   /// The sentence, and once asked for the fields: the day from the server's first to its today, and the place among
   /// [choices]. [usual] names the place without a choice, null while it is not known.
   List<Widget> fields(
-    BuildContext context,
-    AppLocalizations l10n, {
+    BuildContext context, {
     required DeliveryFacts facts,
     required List<DeliveryPlace> choices,
     required String? usual,
     required VoidCallback refresh,
     required ValueChanged<DeliveryPlace> onPlace,
   }) {
+    final l10n = context.l10n;
     final from = place?.title ?? usual;
     final said = day == null ? null : appFormatOf(context).dates(DateShape.date).format(day!);
     return [

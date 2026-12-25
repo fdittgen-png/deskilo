@@ -71,7 +71,7 @@ void main() {
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pump(const Duration(milliseconds: 100));
     }
-    expect(read.map((g) => (g.kind, g.code, g.places)).toString(), [
+    expect(read.map((g) => (g.kind, g.code, g.places)).toList().toString(), [
       (ScannedGoodsKind.piece, 'A', {'p1': 'MAIN'}),
       (ScannedGoodsKind.piece, 'B', <String, String>{}),
       (ScannedGoodsKind.unknown, 'X', null),

@@ -2,6 +2,7 @@
 //
 // #4561 — why a delivery of goods was refused, read by the code the server raises (deliver_goods_v1, 1068).
 import '../../../core/codes/dk_code.dart';
+import 'delivery_picks.dart' show PickProblem, pickProblemsOfServer;
 
 /// The refusals of a delivery; [unknown] for a code this build does not know.
 enum GoodsDeliveryRefusal {
@@ -68,11 +69,11 @@ String? pickRefusalReason(String? details) => _reason.firstMatch(details ?? '')?
 final _reason = RegExp(r'"reason":\s*"([a-z_]+)"');
 
 /// Which line and which of its picks a refused pick ([details] of [GoodsDeliveryRefusal.pickRefused]) is, counted from one,
-/// with the server's word for the reason; null when the details name no line.
-({String lineId, int pick, String? reason})? refusedPick(String? details) {
+/// with why it was refused where the reason has words of its own; null when the details name no line.
+({String lineId, int pick, PickProblem? problem})? refusedPick(String? details) {
   final line = _line.firstMatch(details ?? '')?.group(1);
   if (line == null) return null;
-  return (lineId: line, pick: int.parse(_pick.firstMatch(details!)?.group(1) ?? '1'), reason: pickRefusalReason(details));
+  return (lineId: line, pick: int.parse(_pick.firstMatch(details!)?.group(1) ?? '1'), problem: pickProblemsOfServer[pickRefusalReason(details)]);
 }
 
 final _line = RegExp(r'"line_id":\s*"([^"]+)"');

@@ -12,6 +12,8 @@ import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/backend/sent_requests.dart';
+import '../../../core/i18n/app_format.dart';
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart' show SameIntent;
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/realtime/saved_to.dart';
@@ -40,6 +42,7 @@ Future<void> showGoodsDeliverySheet(
   Map<String, HandoverAddress> destinations = const {},
 }) async {
   final l10n = context.l10n;
+  final format = appFormatOf(context);
   final form = _DeliveryForm(document, open, delivery, deliveryGroups(open, destinations));
   final done = await showScopedFormSheet(
     context,
@@ -48,7 +51,7 @@ Future<void> showGoodsDeliverySheet(
       submitLabel: l10n.goodsDeliverAction,
       submitKey: const ValueKey('goods-deliver-submit'),
       onDispose: form.dispose,
-      validate: () => {..._deliveryFieldErrors(l10n, open, form.outcome), ...form.goodsErrors(ref, l10n)},
+      validate: () => {..._deliveryFieldErrors(l10n, open, form.outcome), ...form.goodsErrors(ref, l10n, format)},
       onSubmit: () => form.submit(ref, l10n),
       builder: (context, refresh) => [
         // the days, the places and the tracked lines are read while the sheet is open already
@@ -116,13 +119,13 @@ class _DeliveryForm {
   DeliveryFacts _facts(WidgetRef ref) => ref.read(goodsDeliveryFactsProvider(document)).value ?? const DeliveryFacts(); // empty-ok: the server decides without them
 
   /// The problems of the day and of the scanned goods, under their fields.
-  Map<String, String> goodsErrors(WidgetRef ref, AppLocalizations l10n) {
+  Map<String, String> goodsErrors(WidgetRef ref, AppLocalizations l10n, AppFormat format) {
     final sent = outcome.lines;
     return {
       deliveryDayField: ?_when.problem(l10n),
       if (ref.read(deliveryScannerProvider) != null)
         for (final MapEntry(:key, :value) in _tracked(_facts(ref)).entries)
-          if (sent[key] case final quantity?) key: ?_goods.problem(l10n, key, value, quantity),
+          if (sent[key] case final quantity?) key: ?_goods.problem(l10n, format, key, value, quantity),
     };
   }
 
@@ -193,7 +196,6 @@ class _DeliveryForm {
     return [
       ..._when.fields(
         context,
-        l10n,
         facts: facts,
         choices: facts.choicesFor(open.map((r) => r.lineId)),
         usual: ref.watch(goodsLeaveFromProvider),
@@ -209,8 +211,7 @@ class _DeliveryForm {
           l10n,
           scanner,
           tracked,
-          quantityOf: (line) => sent[line],
-          labelOf: _labelOf,
+          about: (quantityOf: (line) => sent[line], labelOf: _labelOf),
           placeId: _when.place?.id ?? facts.salePlace?.id,
           refresh: refresh,
         ),

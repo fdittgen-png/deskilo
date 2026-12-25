@@ -12437,7 +12437,7 @@
   },
   "goodsDeliverLotsDiffer": "Les lots font {named}, la ligne livre {quantity}.",
   "@goodsDeliverLotsDiffer": {
-    "description": "Problem of a line whose scanned lots are not as much as it delivers",
+    "description": "Problem of a line whose scanned lots are not as much as it delivers; both quantities arrive formatted",
     "placeholders": {
       "named": {
         "type": "String"

@@ -35391,7 +35391,7 @@ abstract class AppLocalizations {
   /// **'Without a scan, the lot that expires first leaves.'**
   String get goodsDeliverLotsByExpiry;
 
-  /// Problem of a line whose scanned lots are not as much as it delivers
+  /// Problem of a line whose scanned lots are not as much as it delivers; both quantities arrive formatted
   ///
   /// In en, this message translates to:
   /// **'The lots come to {named}, the line delivers {quantity}.'**

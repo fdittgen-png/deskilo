@@ -255,7 +255,7 @@
   },
   "goodsDeliverLotsDiffer": "Los lotes suman {named}, la línea entrega {quantity}.",
   "@goodsDeliverLotsDiffer": {
-    "description": "Problem of a line whose scanned lots are not as much as it delivers",
+    "description": "Problem of a line whose scanned lots are not as much as it delivers; both quantities arrive formatted",
     "placeholders": {
       "named": {
         "type": "String"

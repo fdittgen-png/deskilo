@@ -27,7 +27,9 @@ final deliveryScannerFromStock = deliveryScannerProvider.overrideWith((ref) {
   return (onGoods, {error}) => DeliveryScanField(onGoods: onGoods, error: error);
 });
 
-/// The scan bar and the field of one delivery; [error] is what the delivery says of the last code.
+/// The scan bar and the field of one delivery; [error] is what the delivery says of the last code. Drawn through the seam;
+/// a test mounts it alone.
+@visibleForTesting
 class DeliveryScanField extends ConsumerStatefulWidget {
   const DeliveryScanField({required this.onGoods, this.error, super.key});
 

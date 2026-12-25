@@ -36,8 +36,20 @@ class ScannedGoods {
   final Map<String, String>? places;
 }
 
-/// Why a scanned code is not taken.
-enum PickProblem { unknown, itemOnly, otherItem, twice, complete, needsPiece, gone, elsewhere }
+/// Why a scanned code is not taken; [expired] is said by the server alone.
+enum PickProblem { unknown, itemOnly, otherItem, twice, complete, needsPiece, gone, elsewhere, expired }
+
+/// The server's words for refusing a pick that name the goods themselves; any other has the general words.
+const pickProblemsOfServer = {
+  'unknown': PickProblem.unknown,
+  'other_item': PickProblem.otherItem,
+  'twice': PickProblem.twice,
+  'needs_piece': PickProblem.needsPiece,
+  'gone': PickProblem.gone,
+  'retired': PickProblem.gone,
+  'elsewhere': PickProblem.elsewhere,
+  'expired': PickProblem.expired,
+};
 
 /// A lot or a piece named for a line.
 class DeliveryPick {
