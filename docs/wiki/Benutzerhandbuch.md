@@ -3537,6 +3537,22 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 18. Geldausgang für eine Rechnung, die noch nicht bezahlt werden kann: Tippen Sie auf die Bewegung. DesKilo nennt die Rechnung dieses Lieferanten über denselben Betrag und sagt, warum sie wartet, etwa *FN-9, 49,90 €, ist angehalten: sie weicht von der angenommenen Ware ab*. Tippen Sie auf **Rechnung öffnen**, um sie zu lesen. Geben Sie sie im [Einkauf](https://fdittgen-png.github.io/deskilo/#/money/purchases) frei, genehmigen oder vervollständigen Sie sie dort und bestätigen Sie dann hier die Zahlung. **Lieferantenrechnung erfassen** ist für eine Rechnung, die Sie noch nicht erfasst haben.
 19. Geldausgang für eine Rechnung, die stimmt und bezahlt ist: Erfassen Sie sie von der Bewegung aus mit **Lieferantenrechnung erfassen**, oder öffnen Sie die Bewegung, von der aus sie erfasst wurde, und tippen Sie auf **Die Rechnung stimmt und ist bezahlt · 793,43 €**. Die Rechnung ist dann freigegeben und die Bewegung ihr zugeordnet. Die Schaltfläche erscheint, wenn Sie diese Rechnung freigeben dürfen und die Rechnung ihr Datum, die Währung der Bewegung und genau den Betrag hat, der von der Bewegung übrig ist. Sonst sagt DesKilo, warum, etwa *Die Rechnung ist 10,00 € höher.* oder *Wartet auf: Marc, um die Rechnung freizugeben*. Ändert jemand die Rechnung inzwischen, wird nichts freigegeben, und Sie sehen die Rechnung, wie sie jetzt ist.
 
+Eine Bankgebühr, die Kategorie ist schon gewählt:
+
+<p><img src="images/user-money-bank-cost--f.de.b7eabd466.jpg" width="280"></p>
+
+Eine Bewegung wie im letzten Monat, mit der Schaltfläche, die sie wieder so bucht:
+
+<p><img src="images/user-money-bank-list--f.de.b7eabd466.jpg" width="280"></p>
+
+Eine Bewegung, die noch zu klären ist, oben in der Liste:
+
+<p><img src="images/user-money-bank-clarify--f.de.b7eabd466.jpg" width="280"></p>
+
+Eine Kartenauszahlung mit der Gebühr, die die Bank einbehalten hat:
+
+<p><img src="images/user-money-bank-fee--f.de.b7eabd466.jpg" width="280"></p>
+
 **Gut zu wissen**
 
 - Über jedem Auszug sagt eine Zeile, ob er vollständig ist: *Anfang 100,00 € + Bewegungen 40,00 € = Ende 140,00 € · Die Rechnung geht auf*. Darunter steht **Schließt an den letzten Auszug an** oder wie viel fehlt, etwa *50,00 € fehlen zwischen zwei Auszügen*: Importieren Sie dann den Auszug dazwischen. *5 von 6 geklärt* zählt die Bewegungen, die auf niemanden mehr warten. Die Vorschau sagt dasselbe, bevor Sie eine Datei importieren.
@@ -9319,6 +9335,8 @@ Sie sehen sich an, wie der Workspace abschneidet.
 3. Lesen Sie die Analysen nach Bereich, etwa **Finanzen** (**Fakturiert**, **Eingenommen**) und **Flächen und Kapazität**.
 4. Speichern Sie unter **Ansichten** eine Ansicht oder tippen Sie auf **Als PDF exportieren**.
 
+<p><img src="images/user-invoicing-bi--week.de.b7eabd466.jpg" width="280"></p>
+
 **Angezeigte Analysen** wählt, welche Analysen die Seite zeigt und in welcher Reihenfolge: Haken Sie die gewünschten an und ziehen Sie den Griff einer Zeile, um sie zu verschieben (die Pfeile daneben tun dasselbe über die Tastatur). Ihre Auswahl wird für Sie in diesem Arbeitsbereich auf jedem Gerät gemerkt und beim nächsten Mal wieder geöffnet; eine Adresse, die Analysen nennt, oder eine geöffnete Ansicht hat für diesen Besuch Vorrang. **Zurück zum Standard** löscht sie.
 
 **Gut zu wissen**
@@ -9346,6 +9364,8 @@ Sie möchten wissen, wie voll Ihre Kurse waren, was sie eingebracht haben und wi
 4. Tippen Sie auf eine Zahl oder auf **Zeilen dahinter zeigen**, um die Kurse, Belege, Zahlungen oder Plätze zu sehen, aus denen sie besteht. Eine Zeile mit Pfeil öffnet ihren Kurs. Haben Sie mit freien Lehrkräften Honorare vereinbart, steht **Honorar für den Kurs** neben dem Wert eines Kurses; es wird nicht davon abgezogen.
 5. Wählen Sie **Lehrkraft** unter **Gruppieren nach**, um Lehrkräfte zu vergleichen.
 6. Tippen Sie unter **Auslastung der Kurse** auf **Gegebene Stunden je Lehrkraft**, um die Stunden jeder Lehrkraft im Zeitraum zu sehen.
+
+<p><img src="images/user-invoicing-bi-classes--rows.de.b7eabd466.jpg" width="280"></p>
 
 **Gut zu wissen**
 

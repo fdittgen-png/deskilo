@@ -3383,6 +3383,22 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 18. Denaro in uscita per una fattura che non si può ancora pagare: tocchi il movimento. DesKilo indica la fattura di quel fornitore dello stesso importo e dice perché attende, per esempio *FN-9, 49,90 €, è bloccata: differisce dalla merce accettata*. Tocchi **Aprire la fattura** per leggerla. La sblocchi, la approvi o la completi in [Acquisti](app:/money/purchases), poi confermi qui il pagamento. **Registrare la fattura del fornitore** serve per una fattura che non ha ancora registrato.
 19. Denaro in uscita per una fattura corretta e pagata: la registri dal movimento con **Registrare la fattura del fornitore**, oppure apra il movimento da cui è stata registrata, poi tocchi **La fattura è corretta e pagata · 793,43 €**. La fattura è approvata e il movimento le è abbinato. Il pulsante c'è quando Lei può approvare quella fattura e la fattura ha la sua data, la valuta del movimento ed esattamente l'importo che ne resta. Altrimenti DesKilo dice perché, per esempio *La fattura è più alta di 10,00 €.* o *In attesa di: Marc, per approvare la fattura*. Se qualcuno modifica la fattura nel frattempo, nulla è approvato e Lei vede la fattura com'è ora.
 
+Una commissione bancaria, con la categoria già scelta:
+
+![](assets/help/images/user-money-bank-cost--f.it.b7eabd466.jpg)
+
+Un movimento come quello del mese scorso, con il pulsante che lo registra allo stesso modo:
+
+![](assets/help/images/user-money-bank-list--f.it.b7eabd466.jpg)
+
+Un movimento ancora da chiarire, in cima all'elenco:
+
+![](assets/help/images/user-money-bank-clarify--f.it.b7eabd466.jpg)
+
+Un accredito di carte con la commissione che la banca ha trattenuto:
+
+![](assets/help/images/user-money-bank-fee--f.it.b7eabd466.jpg)
+
 **Da sapere**
 
 - Sopra ogni estratto una riga dice se è completo: *Iniziale 100,00 € + movimenti 40,00 € = finale 140,00 € · I conti tornano*. Sotto si legge **Segue l’ultimo estratto** oppure quanto manca, per esempio *Mancano 50,00 € tra due estratti*: importi allora l'estratto intermedio. *5 spiegati su 6* conta i movimenti che non attendono più nessuno. L'anteprima dice lo stesso prima di importare un file.
@@ -8832,6 +8848,8 @@ Guarda come funziona lo spazio.
 3. Legga le analisi per area, come **Finanze** (**Fatturato**, **Incassato**) e **Spazi e capacità**.
 4. Salvi una vista sotto **Viste**, oppure tocchi **Esporta in PDF**.
 
+![](assets/help/images/user-invoicing-bi--week.it.b7eabd466.jpg)
+
 **Analisi mostrate** sceglie quali analisi mostra la pagina e in che ordine: spunti quelle che vuole e trascini la maniglia di una riga per spostarla (le frecce accanto fanno lo stesso da tastiera). La Sua scelta viene ricordata per Lei in questo spazio, su qualsiasi dispositivo, e si riapre la volta successiva; un indirizzo che nomina analisi, o una vista che apre, prevale per quella visita. **Torna allo standard** la cancella.
 
 **Da sapere**
@@ -8858,6 +8876,8 @@ Vuole sapere quanto erano piene le lezioni, che cosa hanno reso e per quanto tem
 4. Tocchi una cifra, o **Mostra le righe dietro**, per vedere le lezioni, i documenti, i pagamenti o i posti che la formano. Una riga con la freccia apre la sua lezione. Se ha concordato compensi con insegnanti autonomi, **Compenso della lezione** sta accanto al valore di una lezione; non ne viene detratto.
 5. Scelga **Insegnante** in **Raggruppa per** per confrontare gli insegnanti.
 6. Sotto **Riempimento delle lezioni**, tocchi **Ore tenute per insegnante** per le ore di ogni insegnante nel periodo.
+
+![](assets/help/images/user-invoicing-bi-classes--rows.it.b7eabd466.jpg)
 
 **Da sapere**
 
