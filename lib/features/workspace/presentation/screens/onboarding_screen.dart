@@ -24,6 +24,7 @@ import '../../../directory/presentation/account_portal_entry.dart';
 import '../../application/creation_intent.dart';
 import '../../application/pending_invitation.dart';
 import '../../application/start_workspace.dart';
+import '../../domain/new_workspace.dart';
 import '../../domain/template_outline.dart';
 import '../../domain/workspace_template.dart';
 import '../../providers/workspace_providers.dart';
@@ -302,16 +303,18 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       _sent = intent;
       await ref.read(creationDraftsProvider).sent(intent);
       final result = await start.create(
-            name: intent.name,
-            countryCode: intent.countryCode,
-            currencyCode: intent.currencyCode,
-            timezone: intent.timezone,
-            requestId: intent.requestId,
-            environment: intent.shape.environment,
-            withTwin: intent.shape.withTwin,
-            templateId: intent.templateId,
-            outline: _outlines.valueFor(_templateId),
-          );
+        NewWorkspace(
+          name: intent.name,
+          countryCode: intent.countryCode,
+          currencyCode: intent.currencyCode,
+          timezone: intent.timezone,
+          requestId: intent.requestId,
+          environment: intent.shape.environment,
+          withTwin: intent.shape.withTwin,
+          templateId: intent.templateId,
+        ),
+        outline: _outlines.valueFor(_templateId),
+      );
       return result.outcome == StartOutcome.created ? result.workspaceId : null;
     });
   }

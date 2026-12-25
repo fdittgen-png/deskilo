@@ -8,6 +8,7 @@ import 'dart:io';
 import 'package:deskilo/app/demo_business_start_wiring.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
 import 'package:deskilo/core/demo/data/settings_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
@@ -16,8 +17,9 @@ import 'package:deskilo/features/workspace/application/start_workspace.dart';
 import 'package:deskilo/features/workspace/data/supabase_workspace_repository.dart';
 import 'package:deskilo/features/workspace/domain/business_kind.dart';
 import 'package:deskilo/features/workspace/domain/business_start.dart';
+import 'package:deskilo/features/workspace/domain/new_workspace.dart';
 import 'package:deskilo/features/workspace/domain/setup_journey.dart';
-import 'package:deskilo/features/workspace/domain/setup_recommendation.dart';
+import 'package:deskilo/features/workspace/domain/setup_question.dart';
 import 'package:deskilo/features/workspace/domain/workspace_repository.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -30,7 +32,7 @@ const _start = BusinessStart(
   shopType: 'bakery',
   flags: {'moneyTab': true, 'counterReceipts': true, 'placeBooking': false},
   setup: SetupProfile(
-    answers: SetupAnswers(vatRegistered: true),
+    answers: SetupAnswers({'vat_registered'}),
     levels: {},
     provenance: SetupProvenance(answerSources: {'vat_registered': SetupAnswerSource.owner}, undecided: {'keep_books'}),
   ),
@@ -55,13 +57,15 @@ const _unknown = (404, {'code': PgCode.pgrstFunctionNotFound, 'message': 'Could 
 /// The owner says Create, with [start].
 Future<({StartOutcome outcome, String? workspaceId})> _create(WorkspaceRepository workspaces, {BusinessStart? start = _start, String country = 'FR'}) =>
     WorkspaceStart(workspaces).create(
-      name: ' Corner ',
-      countryCode: country,
-      currencyCode: 'EUR',
-      timezone: 'Europe/Paris',
-      requestId: 'r-1',
-      withTwin: true,
-      start: start,
+      NewWorkspace(
+        name: ' Corner ',
+        countryCode: country,
+        currencyCode: 'EUR',
+        timezone: 'Europe/Paris',
+        requestId: 'r-1',
+        withTwin: true,
+        start: start,
+      ),
     );
 
 void main() {
@@ -150,18 +154,30 @@ void main() {
 
   test('in the Demo the business has its kind, its functions, its answers and its place in VAT', () async {
     final demo = FakeWorkspaceRepository.withWorkspace();
+    final money = DemoMoney();
     final settings = FakeSettingsRepository([
       for (final row in jsonDecode(File('assets/instance/settings_registry.json').readAsStringSync()) as List)
         SettingDefinition.fromJson(row as Map<String, Object?>),
     ]);
     final setup = FakeLocalSetupRepository();
-    demo.keepBusinessStart = (id, start, request) => keepDemoBusinessStart(settings, setup, id, start, request);
+    demo.keepBusinessStart = (id, start, request) => keepDemoBusinessStart(
+      settings,
+      setup,
+      id,
+      start,
+      request,
+      keepRates: money.keepRatesOfCreated,
+    );
     final id = (await _create(demo, country: 'PT')).workspaceId!;
     final made = (await demo.fetchMyWorkspaces()).singleWhere((w) => w.id == id);
     expect(made.vatRegime, 'vat_registered');
     expect(made.vatRegimeConfirmedAt, isNotNull);
     expect(made.featureFlags, {'moneyTab': true, 'placeBooking': false}, reason: 'Portugal has no till');
-    expect((await setup.setupJourney(id))!.answers.vatRegistered, isTrue);
+    expect((await setup.setupJourney(id))!.answers['vat_registered'], isTrue);
+    expect(money.vatRates, isEmpty, reason: 'the business beside it keeps its own rates');
+    final rates = await money.taxReporting.fetchVatRates(id);
+    expect(rates.where((r) => r.isDefault), hasLength(1));
+    expect(rates.map((r) => r.id), everyElement(isNotEmpty));
     expect((await _create(demo, country: 'PT')).workspaceId, id, reason: 'the same request, the same business');
     expect(demo.businessStarts, hasLength(1));
   });

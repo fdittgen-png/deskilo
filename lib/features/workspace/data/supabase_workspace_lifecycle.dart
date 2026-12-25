@@ -8,7 +8,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/data/server_names.dart';
-import '../domain/business_start.dart';
 import '../domain/feature_flags_write.dart';
 import '../domain/workspace.dart';
 import '../domain/workspace_feature.dart';
@@ -54,30 +53,24 @@ mixin SupabaseWorkspaceLifecycle on SupabaseWorkspaceRows
   }
 
   @override
-  Future<String> createWorkspace({
-    required String name,
-    required String countryCode,
-    required String currencyCode,
-    required String timezone,
-    WorkspaceEnvironment environment = WorkspaceEnvironment.development,
-    bool withTwin = true,
-    String? requestId,
-    String? templateId,
-    BusinessStart? start,
-  }) async {
+  Future<String> createWorkspace(NewWorkspace creation) async {
+    final NewWorkspace(:name, :countryCode, :currencyCode, :timezone, :environment) = creation;
+    final NewWorkspace(:withTwin, :requestId, :templateId, :start) = creation;
     if (start != null) {
       return _createWithStart(
         start,
         requestId: requestId ?? (throw ArgumentError.notNull('requestId')),
         withoutStart: () => createWorkspace(
-          name: name,
-          countryCode: countryCode,
-          currencyCode: currencyCode,
-          timezone: timezone,
-          environment: environment,
-          withTwin: withTwin,
-          requestId: requestId,
-          templateId: templateId,
+          NewWorkspace(
+            name: name,
+            countryCode: countryCode,
+            currencyCode: currencyCode,
+            timezone: timezone,
+            environment: environment,
+            withTwin: withTwin,
+            requestId: requestId,
+            templateId: templateId,
+          ),
         ),
         creation: {
           'p_client_request_id': requestId,
