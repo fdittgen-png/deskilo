@@ -72,7 +72,8 @@ class FakeMessengerRepository extends DemoMessengerBook
       _groups.messages(group);
 
   @override
-  Future<String> sendGroupMessage(String group, String body) async => _groups.send(group, body);
+  Future<String> sendGroupMessage(String group, String body, {required String requestId}) async =>
+      _groups.send(group, body, requestId);
 
   @override
   Future<void> markGroupRead(String group) async => _groups.markRead(group);
@@ -201,7 +202,8 @@ class FakeMessengerRepository extends DemoMessengerBook
       _direct.sendFirst(person, title, body);
 
   @override
-  Future<String> sendAccountMessage(String recipient, String body) async => _direct.sendAccount(recipient, body);
+  Future<String> sendAccountMessage(String recipient, String body, {required String requestId}) async =>
+      _direct.sendAccount(recipient, body, requestId);
 
   @override
   Future<void> markAccountConversationRead(String conversation) async => reads.add(conversation);
