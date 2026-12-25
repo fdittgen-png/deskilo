@@ -85253,7 +85253,7 @@ abstract class AppLocalizations {
   /// #2876 setup launch: setupLaunchCannot
   ///
   /// In en, this message translates to:
-  /// **'Go live becomes possible once every milestone is reached.'**
+  /// **'You can go live once everything under “What is ready” is done.'**
   String get setupLaunchCannot;
 
   /// #2876 setup launch: setupLaunchChange
@@ -85289,7 +85289,7 @@ abstract class AppLocalizations {
   /// #2876 setup launch: setupLaunchGoLiveBody
   ///
   /// In en, this message translates to:
-  /// **'Your configuration is copied to the real space of this pair, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. On the next screen you choose what to copy.'**
+  /// **'Your configuration is copied to your real business, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. On the next screen you choose what to copy.'**
   String get setupLaunchGoLiveBody;
 
   /// #2876 setup launch: setupLaunchGoLiveConfirm
@@ -85331,13 +85331,19 @@ abstract class AppLocalizations {
   /// #2876 setup launch: setupLaunchIsLive
   ///
   /// In en, this message translates to:
-  /// **'This is the real space: it is live.'**
+  /// **'This business is live.'**
   String get setupLaunchIsLive;
+
+  /// The check page of a real business that has steps left; the steps follow below, each with its way to fix it
+  ///
+  /// In en, this message translates to:
+  /// **'This business is live. Still open:'**
+  String get setupLaunchLiveOpen;
 
   /// #2876 setup launch: setupLaunchMilestones
   ///
   /// In en, this message translates to:
-  /// **'Milestones'**
+  /// **'What is ready'**
   String get setupLaunchMilestones;
 
   /// #3076 check page: opens at the nearest milestone reached when the goal is not
@@ -85355,7 +85361,7 @@ abstract class AppLocalizations {
   /// #2876 setup launch: setupLaunchPublicOff
   ///
   /// In en, this message translates to:
-  /// **'Nothing about your space is public yet.'**
+  /// **'Nothing about your business is public yet.'**
   String get setupLaunchPublicOff;
 
   /// #2876 setup launch: setupLaunchPublicOn
@@ -85367,7 +85373,7 @@ abstract class AppLocalizations {
   /// #2876 setup launch: setupLaunchReached
   ///
   /// In en, this message translates to:
-  /// **'Reached'**
+  /// **'Ready'**
   String get setupLaunchReached;
 
   /// #2876 setup launch: setupLaunchReport

@@ -29754,7 +29754,7 @@
   "@setupLaunchBlockers": {
     "description": "#2876 setup launch: setupLaunchBlockers"
   },
-  "setupLaunchCannot": "Live gehen ist möglich, sobald jeder Meilenstein erreicht ist.",
+  "setupLaunchCannot": "Sie können live gehen, sobald alles unter „Was bereit ist“ erledigt ist.",
   "@setupLaunchCannot": {
     "description": "#2876 setup launch: setupLaunchCannot"
   },
@@ -29778,7 +29778,7 @@
   "@setupLaunchGoLive": {
     "description": "#2876 setup launch: setupLaunchGoLive"
   },
-  "setupLaunchGoLiveBody": "Ihre Konfiguration wird in den echten Space dieses Paares kopiert, wo Mitglieder sie sofort sehen. Buchungen, Rechnungen und Zahlungen dort sind echt und lassen sich nicht zurücknehmen. Im nächsten Schritt wählen Sie, was kopiert wird.",
+  "setupLaunchGoLiveBody": "Ihre Konfiguration wird in Ihr echtes Unternehmen kopiert, wo Mitglieder sie sofort sehen. Buchungen, Rechnungen und Zahlungen dort sind echt und lassen sich nicht zurücknehmen. Im nächsten Schritt wählen Sie, was kopiert wird.",
   "@setupLaunchGoLiveBody": {
     "description": "#2876 setup launch: setupLaunchGoLiveBody"
   },
@@ -29794,11 +29794,15 @@
   "setupLaunchGroupLaunch": "Starten",
   "setupLaunchGroupOpen": "Öffnen",
   "setupLaunchGroupRun": "Betreiben",
-  "setupLaunchIsLive": "Dies ist der echte Space: er ist live.",
+  "setupLaunchIsLive": "Dieses Unternehmen ist live.",
   "@setupLaunchIsLive": {
     "description": "#2876 setup launch: setupLaunchIsLive"
   },
-  "setupLaunchMilestones": "Meilensteine",
+  "setupLaunchLiveOpen": "Dieses Unternehmen ist live. Noch offen:",
+  "@setupLaunchLiveOpen": {
+    "description": "The check page of a real business that has steps left; the steps follow below, each with its way to fix it"
+  },
+  "setupLaunchMilestones": "Was bereit ist",
   "@setupLaunchMilestones": {
     "description": "#2876 setup launch: setupLaunchMilestones"
   },
@@ -29807,7 +29811,7 @@
   "@setupLaunchOperator": {
     "description": "#2876 setup launch: setupLaunchOperator"
   },
-  "setupLaunchPublicOff": "Noch ist nichts von Ihrem Space öffentlich.",
+  "setupLaunchPublicOff": "Noch ist nichts von Ihrem Unternehmen öffentlich.",
   "@setupLaunchPublicOff": {
     "description": "#2876 setup launch: setupLaunchPublicOff"
   },
@@ -29815,7 +29819,7 @@
   "@setupLaunchPublicOn": {
     "description": "#2876 setup launch: setupLaunchPublicOn"
   },
-  "setupLaunchReached": "Erreicht",
+  "setupLaunchReached": "Bereit",
   "@setupLaunchReached": {
     "description": "#2876 setup launch: setupLaunchReached"
   },

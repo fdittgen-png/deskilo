@@ -3,11 +3,11 @@
   "@setupLaunchTitle": {
     "description": "#2876 setup launch: setupLaunchTitle"
   },
-  "setupLaunchMilestones": "Hitos",
+  "setupLaunchMilestones": "Lo que está listo",
   "@setupLaunchMilestones": {
     "description": "#2876 setup launch: setupLaunchMilestones"
   },
-  "setupLaunchReached": "Alcanzado",
+  "setupLaunchReached": "Listo",
   "@setupLaunchReached": {
     "description": "#2876 setup launch: setupLaunchReached"
   },
@@ -43,7 +43,7 @@
   "@setupLaunchPublicOn": {
     "description": "#2876 setup launch: setupLaunchPublicOn"
   },
-  "setupLaunchPublicOff": "Nada de su espacio es público todavía.",
+  "setupLaunchPublicOff": "Nada de su empresa es público todavía.",
   "@setupLaunchPublicOff": {
     "description": "#2876 setup launch: setupLaunchPublicOff"
   },
@@ -67,7 +67,7 @@
   "@setupLaunchGoLiveTitle": {
     "description": "#2876 setup launch: setupLaunchGoLiveTitle"
   },
-  "setupLaunchGoLiveBody": "Su configuración se copia al espacio real de este par, donde los miembros la ven de inmediato. Las reservas, facturas y pagos hechos allí son reales y no se pueden deshacer. En la siguiente pantalla elige qué copiar.",
+  "setupLaunchGoLiveBody": "Su configuración se copia a su empresa real, donde los miembros la ven de inmediato. Las reservas, facturas y pagos hechos allí son reales y no se pueden deshacer. En la siguiente pantalla elige qué copiar.",
   "@setupLaunchGoLiveBody": {
     "description": "#2876 setup launch: setupLaunchGoLiveBody"
   },
@@ -75,11 +75,15 @@
   "@setupLaunchGoLiveConfirm": {
     "description": "#2876 setup launch: setupLaunchGoLiveConfirm"
   },
-  "setupLaunchIsLive": "Este es el espacio real: está abierto.",
+  "setupLaunchIsLive": "Esta empresa está abierta.",
   "@setupLaunchIsLive": {
     "description": "#2876 setup launch: setupLaunchIsLive"
   },
-  "setupLaunchCannot": "Abrir será posible cuando se alcancen todos los hitos.",
+  "setupLaunchLiveOpen": "Esta empresa está abierta. Queda por hacer:",
+  "@setupLaunchLiveOpen": {
+    "description": "The check page of a real business that has steps left; the steps follow below, each with its way to fix it"
+  },
+  "setupLaunchCannot": "Podrá abrir cuando todo lo que figura en «Lo que está listo» esté hecho.",
   "@setupLaunchCannot": {
     "description": "#2876 setup launch: setupLaunchCannot"
   },

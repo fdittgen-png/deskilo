@@ -55295,7 +55295,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupLaunchCannot =>
-      'Go live becomes possible once every milestone is reached.';
+      'You can go live once everything under “What is ready” is done.';
 
   @override
   String get setupLaunchChange => 'Change';
@@ -55314,7 +55314,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupLaunchGoLiveBody =>
-      'Your configuration is copied to the real space of this pair, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. On the next screen you choose what to copy.';
+      'Your configuration is copied to your real business, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. On the next screen you choose what to copy.';
 
   @override
   String get setupLaunchGoLiveConfirm => 'Continue to the deployment';
@@ -55335,10 +55335,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupLaunchGroupRun => 'Run';
 
   @override
-  String get setupLaunchIsLive => 'This is the real space: it is live.';
+  String get setupLaunchIsLive => 'This business is live.';
 
   @override
-  String get setupLaunchMilestones => 'Milestones';
+  String get setupLaunchLiveOpen => 'This business is live. Still open:';
+
+  @override
+  String get setupLaunchMilestones => 'What is ready';
 
   @override
   String setupLaunchOpenLower(String milestone) {
@@ -55349,13 +55352,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupLaunchOperator => 'Only your operator can do these:';
 
   @override
-  String get setupLaunchPublicOff => 'Nothing about your space is public yet.';
+  String get setupLaunchPublicOff =>
+      'Nothing about your business is public yet.';
 
   @override
   String get setupLaunchPublicOn => 'Your public page is visible to everyone.';
 
   @override
-  String get setupLaunchReached => 'Reached';
+  String get setupLaunchReached => 'Ready';
 
   @override
   String get setupLaunchReport => 'Copy the readiness report';

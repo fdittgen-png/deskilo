@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #2876 — check the answers and go live. The milestones the space chose,
-// each with the steps that are its evidence; every answer by group with a
-// Change link; what is public; what only the operator can do, to forward;
-// and going live: possible only when every milestone is reached, named
-// step by step when it is not, and confirmed with its consequences before
-// the deployment screen copies anything to the real twin.
+// Check the answers and go live. What is ready, each with the steps that are
+// its evidence; every answer by group with a Change link; what is public; what
+// only the operator can do, to forward; and going live: a real business is live
+// and reads what is still open, a test one goes live only when everything is
+// ready, the steps that stop it named, and confirmed with its consequences
+// before the deployment screen copies anything to the real business.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -197,7 +197,8 @@ class _GoalBecause extends StatelessWidget {
   }
 }
 
-/// Going live: the blockers when it cannot, the button when it can.
+/// Going live: the open steps when some are left, the button when a test
+/// business can go live, and for a real business that it is live.
 class _GoLive extends StatelessWidget {
   const _GoLive({
     required this.workspace,
@@ -209,6 +210,16 @@ class _GoLive extends StatelessWidget {
   final LaunchReview review;
   final Future<void> Function(String) open;
 
+  /// Where a business with something left stands. A real one takes bookings and
+  /// invoices from its first day, so only a test one reads that it cannot go
+  /// live yet.
+  String _standing(AppLocalizations l10n) {
+    final nothingToName = review.blockers.isEmpty;
+    if (workspace.isDevelopment) return nothingToName ? l10n.setupLaunchCannot : l10n.setupLaunchBlockers;
+    return nothingToName ? l10n.setupLaunchIsLive : l10n.setupLaunchLiveOpen;
+  }
+
+  /// The banner with the open steps and their way to fix them, or the button.
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -218,11 +229,9 @@ class _GoLive extends StatelessWidget {
         children: [
           InlineBanner(
             key: const ValueKey('setup-launch-blocked'),
-            icon: Icons.block,
+            icon: workspace.isDevelopment ? Icons.block : Icons.info_outline,
             severity: InlineBannerSeverity.info,
-            text: review.blockers.isEmpty
-                ? l10n.setupLaunchCannot
-                : l10n.setupLaunchBlockers,
+            text: _standing(l10n),
           ),
           for (final s in review.blockers)
             _AnswerTile(
@@ -256,7 +265,7 @@ class _GoLive extends StatelessWidget {
         ],
       );
     }
-    // A real space that reached every milestone is live already.
+    // A real business with nothing left is live already.
     if (!workspace.isDevelopment) {
       return Text(
         l10n.setupLaunchIsLive,

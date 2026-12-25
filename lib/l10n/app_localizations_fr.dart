@@ -55968,7 +55968,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupLaunchCannot =>
-      'L’ouverture devient possible quand toutes les étapes clés sont atteintes.';
+      'Vous pourrez ouvrir dès que tout ce qui figure sous « Ce qui est prêt » sera fait.';
 
   @override
   String get setupLaunchChange => 'Modifier';
@@ -55987,7 +55987,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupLaunchGoLiveBody =>
-      'Votre configuration est copiée dans l’espace réel de cette paire, où les membres la voient aussitôt. Les réservations, factures et paiements qui y sont faits sont réels et ne peuvent pas être annulés. À l’écran suivant, vous choisissez ce qui est copié.';
+      'Votre configuration est copiée dans votre entreprise réelle, où les membres la voient aussitôt. Les réservations, factures et paiements qui y sont faits sont réels et ne peuvent pas être annulés. À l’écran suivant, vous choisissez ce qui est copié.';
 
   @override
   String get setupLaunchGoLiveConfirm => 'Continuer vers le déploiement';
@@ -56008,10 +56008,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupLaunchGroupRun => 'Faire tourner';
 
   @override
-  String get setupLaunchIsLive => 'C’est l’espace réel : il est ouvert.';
+  String get setupLaunchIsLive => 'Cette entreprise est ouverte.';
 
   @override
-  String get setupLaunchMilestones => 'Étapes clés';
+  String get setupLaunchLiveOpen =>
+      'Cette entreprise est ouverte. Reste à faire :';
+
+  @override
+  String get setupLaunchMilestones => 'Ce qui est prêt';
 
   @override
   String setupLaunchOpenLower(String milestone) {
@@ -56023,13 +56027,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupLaunchPublicOff =>
-      'Rien de votre espace n’est encore public.';
+      'Rien de votre entreprise n’est encore public.';
 
   @override
   String get setupLaunchPublicOn => 'Votre page publique est visible par tous.';
 
   @override
-  String get setupLaunchReached => 'Atteint';
+  String get setupLaunchReached => 'Prêt';
 
   @override
   String get setupLaunchReport => 'Copier le rapport de préparation';

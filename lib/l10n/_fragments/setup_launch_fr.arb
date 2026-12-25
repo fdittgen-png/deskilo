@@ -3,11 +3,11 @@
   "@setupLaunchTitle": {
     "description": "#2876 setup launch: setupLaunchTitle"
   },
-  "setupLaunchMilestones": "Étapes clés",
+  "setupLaunchMilestones": "Ce qui est prêt",
   "@setupLaunchMilestones": {
     "description": "#2876 setup launch: setupLaunchMilestones"
   },
-  "setupLaunchReached": "Atteint",
+  "setupLaunchReached": "Prêt",
   "@setupLaunchReached": {
     "description": "#2876 setup launch: setupLaunchReached"
   },
@@ -43,7 +43,7 @@
   "@setupLaunchPublicOn": {
     "description": "#2876 setup launch: setupLaunchPublicOn"
   },
-  "setupLaunchPublicOff": "Rien de votre espace n’est encore public.",
+  "setupLaunchPublicOff": "Rien de votre entreprise n’est encore public.",
   "@setupLaunchPublicOff": {
     "description": "#2876 setup launch: setupLaunchPublicOff"
   },
@@ -67,7 +67,7 @@
   "@setupLaunchGoLiveTitle": {
     "description": "#2876 setup launch: setupLaunchGoLiveTitle"
   },
-  "setupLaunchGoLiveBody": "Votre configuration est copiée dans l’espace réel de cette paire, où les membres la voient aussitôt. Les réservations, factures et paiements qui y sont faits sont réels et ne peuvent pas être annulés. À l’écran suivant, vous choisissez ce qui est copié.",
+  "setupLaunchGoLiveBody": "Votre configuration est copiée dans votre entreprise réelle, où les membres la voient aussitôt. Les réservations, factures et paiements qui y sont faits sont réels et ne peuvent pas être annulés. À l’écran suivant, vous choisissez ce qui est copié.",
   "@setupLaunchGoLiveBody": {
     "description": "#2876 setup launch: setupLaunchGoLiveBody"
   },
@@ -75,11 +75,15 @@
   "@setupLaunchGoLiveConfirm": {
     "description": "#2876 setup launch: setupLaunchGoLiveConfirm"
   },
-  "setupLaunchIsLive": "C’est l’espace réel : il est ouvert.",
+  "setupLaunchIsLive": "Cette entreprise est ouverte.",
   "@setupLaunchIsLive": {
     "description": "#2876 setup launch: setupLaunchIsLive"
   },
-  "setupLaunchCannot": "L’ouverture devient possible quand toutes les étapes clés sont atteintes.",
+  "setupLaunchLiveOpen": "Cette entreprise est ouverte. Reste à faire :",
+  "@setupLaunchLiveOpen": {
+    "description": "The check page of a real business that has steps left; the steps follow below, each with its way to fix it"
+  },
+  "setupLaunchCannot": "Vous pourrez ouvrir dès que tout ce qui figure sous « Ce qui est prêt » sera fait.",
   "@setupLaunchCannot": {
     "description": "#2876 setup launch: setupLaunchCannot"
   },
