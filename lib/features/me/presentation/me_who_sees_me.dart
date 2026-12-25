@@ -57,7 +57,7 @@ class MeWhoSeesMe extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(MeSpace.s4, 0, MeSpace.s4, MeSpace.s2),
+          padding: const EdgeInsets.only(left: MeSpace.s4, right: MeSpace.s4, bottom: MeSpace.s2),
           child: Text(l10n.visibilityIntro, style: text.bodySmall?.copyWith(color: t.secondaryText)),
         ),
         if (read.hasError)

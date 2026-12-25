@@ -193,7 +193,7 @@ class _ConfirmState extends ConsumerState<_Confirm> {
       ),
       child: ListView(
         shrinkWrap: true,
-        padding: const EdgeInsets.fromLTRB(MeSpace.s4, 0, MeSpace.s4, MeSpace.s4),
+        padding: const EdgeInsets.only(left: MeSpace.s4, right: MeSpace.s4, bottom: MeSpace.s4),
         children: [
           ...together ? _together(money) : _byMonth(money),
           if (declare) const SizedBox(height: MeSpace.s4),

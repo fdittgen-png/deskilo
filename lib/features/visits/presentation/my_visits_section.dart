@@ -49,7 +49,7 @@ class MyVisitsHeading extends StatelessWidget {
     children: [
       MeHeading(context.l10n.myVisitsTitle),
       Padding(
-        padding: const EdgeInsets.fromLTRB(MeSpace.s4, 0, MeSpace.s4, MeSpace.s1),
+        padding: const EdgeInsets.only(left: MeSpace.s4, right: MeSpace.s4, bottom: MeSpace.s1),
         child: Text(
           context.l10n.myVisitsHelp,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText),

@@ -27,7 +27,7 @@ String placeTownAndKind(AppLocalizations l10n, PublicWorkspace place) => [
 ].where((part) => part.isNotEmpty).join(' · ');
 
 /// The picture [place] published, where it can be shown; null otherwise.
-Uri? placePictureOf(PublicWorkspace place) {
+Uri? _placePictureOf(PublicWorkspace place) {
   final picture = Uri.tryParse(place.text('image_url'));
   return picture == null || picture.scheme != 'https' || picture.host.isEmpty || picture.userInfo.isNotEmpty
       ? null
@@ -52,7 +52,7 @@ class PlaceFace extends StatelessWidget {
       hue: placeHueOf(context, place),
       size: size,
     );
-    final picture = placePictureOf(place);
+    final picture = _placePictureOf(place);
     if (picture == null) return letters;
     return ClipRRect(
       borderRadius: MeRadius.controlAll,
@@ -80,10 +80,10 @@ class PlacePicture extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final picture = placePictureOf(place);
+    final picture = _placePictureOf(place);
     if (picture == null) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.fromLTRB(MeSpace.s4, 0, MeSpace.s4, MeSpace.s3),
+      padding: const EdgeInsets.only(left: MeSpace.s4, right: MeSpace.s4, bottom: MeSpace.s3),
       child: ClipRRect(
         borderRadius: MeRadius.cardAll,
         child: Image.network(

@@ -54,7 +54,7 @@ class ConnectionsScreen extends ConsumerWidget {
           children: [
             MeReadingColumn(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(MeSpace.s4, 0, MeSpace.s4, MeSpace.s2),
+                padding: const EdgeInsets.only(left: MeSpace.s4, right: MeSpace.s4, bottom: MeSpace.s2),
                 child: Text(
                   l.portalConnectionsHint,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText),

@@ -87,7 +87,7 @@ class _ClassOfferDetailsState extends ConsumerState<ClassOfferDetails> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(AppSpacing.lg, AppSpacing.sm, AppSpacing.sm, 0),
+              padding: const EdgeInsetsDirectional.only(start: AppSpacing.lg, top: AppSpacing.sm, end: AppSpacing.sm),
               child: Row(
                 children: [
                   Expanded(

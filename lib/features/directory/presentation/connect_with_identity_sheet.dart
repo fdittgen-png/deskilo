@@ -147,7 +147,7 @@ class _SheetState extends ConsumerState<ConnectWithIdentitySheet> {
     return MeSheet(
       title: l10n.identityConnectTitle(_host),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(MeSpace.s4, 0, MeSpace.s4, MeSpace.s4),
+        padding: const EdgeInsets.only(left: MeSpace.s4, right: MeSpace.s4, bottom: MeSpace.s4),
         child: FutureBuilder<IdentityConnectReadiness>(
           future: _readiness,
           builder: (context, snapshot) {

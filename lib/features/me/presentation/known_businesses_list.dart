@@ -50,7 +50,7 @@ class KnownBusinessesList extends ConsumerWidget {
         ) ??
         false;
     Widget quiet(String words, [String? key]) => Padding(
-      padding: const EdgeInsets.fromLTRB(MeSpace.s4, 0, MeSpace.s4, MeSpace.s2),
+      padding: const EdgeInsets.only(left: MeSpace.s4, right: MeSpace.s4, bottom: MeSpace.s2),
       child: Text(
         words,
         key: key == null ? null : ValueKey(key),
@@ -65,7 +65,7 @@ class KnownBusinessesList extends ConsumerWidget {
         quiet(l10n.meKnownIntro),
         switch (ref.watch(businessCapacitiesProvider).settledRead) {
           AsyncData(value: []) => Padding(
-            padding: const EdgeInsets.fromLTRB(MeSpace.s4, 0, MeSpace.s4, MeSpace.s2),
+            padding: const EdgeInsets.only(left: MeSpace.s4, right: MeSpace.s4, bottom: MeSpace.s2),
             child: Text(
               l10n.meKnownNone,
               key: const ValueKey('known-businesses-none'),

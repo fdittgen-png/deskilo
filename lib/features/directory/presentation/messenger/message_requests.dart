@@ -46,7 +46,7 @@ class MessageRequests extends ConsumerWidget {
       children: [
         MeHeading(l10n.messageRequestsTitle),
         Padding(
-          padding: const EdgeInsets.fromLTRB(MeSpace.s4, 0, MeSpace.s4, MeSpace.s1),
+          padding: const EdgeInsets.only(left: MeSpace.s4, right: MeSpace.s4, bottom: MeSpace.s1),
           child: Text(l10n.messageRequestsHint, style: text.bodySmall?.copyWith(color: t.secondaryText)),
         ),
         for (final request in requests)

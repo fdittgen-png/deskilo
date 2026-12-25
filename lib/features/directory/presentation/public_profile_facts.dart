@@ -98,7 +98,7 @@ class PublicProfileFacts extends StatelessWidget {
         for (final part in parts)
           if (part.value.isEmpty) _unknown(context, l10n, part),
         Padding(
-          padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s3, MeSpace.s4, 0),
+          padding: const EdgeInsets.only(left: MeSpace.s4, top: MeSpace.s3, right: MeSpace.s4),
           child: Text(l10n.publicProfilePublishedInfo, style: _quiet(context)),
         ),
       ],

@@ -292,7 +292,7 @@ class _FirstVisitState extends ConsumerState<PersonalFirstVisit> {
               ],
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(MeSpace.s1, MeSpace.s4, MeSpace.s1, 0),
+              padding: const EdgeInsets.only(left: MeSpace.s1, top: MeSpace.s4, right: MeSpace.s1),
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: TextButton(

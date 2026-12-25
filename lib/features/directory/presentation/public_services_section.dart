@@ -60,7 +60,7 @@ class PublicServicesSection extends StatelessWidget {
         for (final group in groups) ...[
           if (groups.length > 1 || group.category != null)
             Padding(
-              padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s2, MeSpace.s4, 0),
+              padding: const EdgeInsets.only(left: MeSpace.s4, top: MeSpace.s2, right: MeSpace.s4),
               child: Text(
                 group.category ?? l10n.placeServicesOther,
                 style: Theme.of(context).textTheme.labelMedium?.copyWith(color: MeTokens.of(context).secondaryText),

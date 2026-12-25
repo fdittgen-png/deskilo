@@ -80,7 +80,7 @@ class _MeFunctionsCardState extends ConsumerState<MeFunctionsCard> {
       children: [
         MeHeading(l10n.meFunctionsTitle),
         Padding(
-          padding: const EdgeInsets.fromLTRB(MeSpace.s4, 0, MeSpace.s4, MeSpace.s2),
+          padding: const EdgeInsets.only(left: MeSpace.s4, right: MeSpace.s4, bottom: MeSpace.s2),
           child: Text(
             l10n.meFunctionsIntro,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText),

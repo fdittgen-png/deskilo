@@ -125,7 +125,7 @@ class FinancesCoverage extends StatelessWidget {
         MeSignLine(icon, key: ValueKey<String>(key), child: Text(text));
     return Padding(
       key: const ValueKey('finances-coverage'),
-      padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s6, MeSpace.s4, 0),
+      padding: const EdgeInsets.only(left: MeSpace.s4, top: MeSpace.s6, right: MeSpace.s4),
       child: DefaultTextStyle.merge(
         style: Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText),
         child: Column(

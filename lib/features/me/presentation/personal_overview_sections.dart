@@ -267,7 +267,7 @@ class _Commitment extends StatelessWidget {
             ),
           ),
           button: Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(MeSpace.s4, 0, MeSpace.s4, MeSpace.s2),
+            padding: const EdgeInsetsDirectional.only(start: MeSpace.s4, end: MeSpace.s4, bottom: MeSpace.s2),
             child: Wrap(
               spacing: MeSpace.s2,
               runSpacing: MeSpace.s2,

@@ -243,11 +243,10 @@ class VisibilityHomeTile extends StatelessWidget {
       subtitle: Text(l10n.visibilityHomeDetails, style: ListTileTheme.of(context).subtitleTextStyle),
       // under the words of the line, and as quiet as what is said there
       expandedAlignment: AlignmentDirectional.centerStart,
-      childrenPadding: const EdgeInsetsDirectional.fromSTEB(
-        MeSpace.s4 + MeLayout.faceSize + MeSpace.s3,
-        0,
-        MeSpace.s4,
-        MeSpace.s2,
+      childrenPadding: const EdgeInsetsDirectional.only(
+        start: MeSpace.s4 + MeLayout.faceSize + MeSpace.s3,
+        end: MeSpace.s4,
+        bottom: MeSpace.s2,
       ),
       children: [
         Text(

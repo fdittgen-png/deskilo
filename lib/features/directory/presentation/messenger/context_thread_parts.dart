@@ -135,7 +135,7 @@ class ThreadRefsWorkspacePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s1, MeSpace.s4, 0),
+    padding: const EdgeInsets.only(left: MeSpace.s4, top: MeSpace.s1, right: MeSpace.s4),
     child: Row(
       children: [
         Icon(

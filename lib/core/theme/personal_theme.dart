@@ -188,6 +188,7 @@ class PersonalTheme extends ThemeExtension<PersonalTheme> {
 
 /// The logical dimensions of the personal shell. Existing tokens
 /// (AppSpacing, AppRadius) keep their values; these are the shell's own.
+@visibleForTesting
 abstract final class PersonalShellMetrics {
   /// A window at least this wide keeps the destinations in a sidebar.
   static const double sidebarMinWidth = WindowClass.largeMinWidth;

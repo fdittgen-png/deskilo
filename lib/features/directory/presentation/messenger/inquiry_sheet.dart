@@ -139,12 +139,7 @@ class _InquirySheetState extends ConsumerState<_InquirySheet> {
             shrinkWrap: true,
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.lg,
-                  0,
-                  AppSpacing.lg,
-                  AppSpacing.sm,
-                ),
+                padding: const EdgeInsets.only(left: AppSpacing.lg, right: AppSpacing.lg, bottom: AppSpacing.sm),
                 child: Text(l10n.messengerHostsIntro),
               ),
               for (final (i, host) in hosts.indexed)
