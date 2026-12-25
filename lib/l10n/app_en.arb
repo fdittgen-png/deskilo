@@ -10184,6 +10184,10 @@
   "@billingOnColumn": {
     "description": "#4689 the pricing page at the desk"
   },
+  "billingOneFeeHint": "What a member pays each month.",
+  "@billingOneFeeHint": {
+    "description": "Line under the one monthly fee of a business that books no places and asks everybody the same"
+  },
   "billingPackageDays": "Days",
   "@billingPackageDays": {
     "description": "Label of the new-package day-count field"
@@ -31438,6 +31442,10 @@
         "type": "String"
       }
     }
+  },
+  "houseNotRegistered": "This business is not registered for VAT: nothing to set here.",
+  "@houseNotRegistered": {
+    "description": "The house's first task: instead of the line about tax rates, where somebody said that the business is not registered for VAT."
   },
   "houseOwnFeeBands": "The fee bands",
   "@houseOwnFeeBands": {

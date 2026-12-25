@@ -3,8 +3,7 @@
 import 'dart:async';
 
 import 'package:deskilo/core/ui/wizard_navigation.dart';
-import 'package:deskilo/features/workspace/domain/business_start.dart';
-import 'package:deskilo/features/workspace/domain/workspace.dart';
+import 'package:deskilo/features/workspace/domain/new_workspace.dart';
 import 'package:deskilo/features/workspace/presentation/screens/onboarding_screen.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -19,15 +18,10 @@ class HeldCreation extends FakeWorkspaceRepository {
   Completer<void> gate = Completer<void>();
   final requests = <String?>[];
   @override
-  Future<String> createWorkspace({required String name, required String countryCode,
-    required String currencyCode, required String timezone,
-    WorkspaceEnvironment environment = WorkspaceEnvironment.development,
-    bool withTwin = true, String? requestId, String? templateId, BusinessStart? start}) async {
-    requests.add(requestId);
+  Future<String> createWorkspace(NewWorkspace creation) async {
+    requests.add(creation.requestId);
     await gate.future;
-    return super.createWorkspace(name: name, countryCode: countryCode,
-      currencyCode: currencyCode, timezone: timezone, environment: environment,
-      withTwin: withTwin, requestId: requestId, templateId: templateId, start: start);
+    return super.createWorkspace(creation);
   }
 }
 

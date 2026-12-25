@@ -14,11 +14,19 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/records_in_section.dart';
 import '../../../../core/ui/kit/records_table.dart';
+import '../../domain/fee_band.dart';
 
 /// One band as edited: its upper bound and its two prices. The lower bound is the previous band's upper one, so the
 /// bands tile (0, 100] once every `toPct` holds.
 class BillingBandDraft {
   BillingBandDraft({required this.toPct, required this.feeCents, required this.overageCents});
+
+  /// The draft a stored [band] starts as.
+  BillingBandDraft.of(FeeBand band) : this(toPct: band.toPct, feeCents: band.feeCents, overageCents: band.overageFeeCents);
+
+  /// A new draft with the same prices that ends at [toPct].
+  BillingBandDraft endingAt(int? toPct) =>
+      BillingBandDraft(toPct: toPct, feeCents: feeCents, overageCents: overageCents);
 
   int? toPct;
   int? feeCents;

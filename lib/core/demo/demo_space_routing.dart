@@ -34,6 +34,7 @@ import 'data/money/demo_invoice_issue_drafts.dart';
 import 'data/money/demo_invoice_original_repository.dart';
 import 'data/my_reservations_repository.dart';
 import 'data/series_previewer.dart';
+import 'data/workspace_repository.dart' show FakeWorkspaceRepository;
 import 'data/workspace_repository.dart' show FakeWorkspaceMembership;
 import 'demo_app_seams.dart';
 import 'demo_finance_commands.dart';
@@ -105,6 +106,10 @@ DemoFinanceKpiRepository _cityKpi(DemoFixture fixture, DemoMoney money, Future<v
 /// Whether the person looking at the open space holds [permission] there.
 bool _may(Ref ref, WorkspacePermission permission) => ref.read(myPermissionsProvider).contains(permission);
 
+/// The workspaces of [space], which keep everything a business made there starts with.
+FakeWorkspaceRepository _workspacesOf(Ref ref, DemoSpaceParts space) =>
+    space.workspaces..keepBusinessStart = demoStartKeeper(ref, keepRates: space.money.keepRatesOfCreated);
+
 /// The per-space overrides of a Demo scope over [fixture]. Each provider
 /// answers with the space being looked at, and that space is built when it is
 /// first read (#3846): nothing here builds the others.
@@ -135,7 +140,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
   );
   return [
     invoiceOriginalRepositoryProvider.overrideWith((ref) => originals),
-    workspaceRepositoryProvider.overrideWith((ref) => open(ref).workspaces..keepBusinessStart = demoStartKeeper(ref)),
+    workspaceRepositoryProvider.overrideWith((ref) => _workspacesOf(ref, open(ref))),
     floorPlanRepositoryProvider.overrideWith((ref) => open(ref).floorPlan),
     // #2631 — rooms, parking areas and chargers live in memory.
     planResourceRepositoryProvider.overrideWith(

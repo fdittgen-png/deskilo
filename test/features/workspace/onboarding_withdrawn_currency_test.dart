@@ -5,8 +5,7 @@
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/ui/wizard_navigation.dart';
 import 'package:deskilo/features/workspace/application/creation_intent.dart';
-import 'package:deskilo/features/workspace/domain/business_start.dart';
-import 'package:deskilo/features/workspace/domain/workspace.dart';
+import 'package:deskilo/features/workspace/domain/new_workspace.dart';
 import 'package:deskilo/features/workspace/presentation/screens/onboarding_screen.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -29,35 +28,15 @@ class _RefusingCreation extends FakeWorkspaceRepository {
       <({String? requestId, String name, String currency, String timezone})>[];
 
   @override
-  Future<String> createWorkspace({
-    required String name,
-    required String countryCode,
-    required String currencyCode,
-    required String timezone,
-    WorkspaceEnvironment environment = WorkspaceEnvironment.development,
-    bool withTwin = true,
-    String? requestId,
-    String? templateId,
-    BusinessStart? start,
-  }) async {
+  Future<String> createWorkspace(NewWorkspace creation) async {
     sent.add((
-      requestId: requestId,
-      name: name,
-      currency: currencyCode,
-      timezone: timezone,
+      requestId: creation.requestId,
+      name: creation.name,
+      currency: creation.currencyCode,
+      timezone: creation.timezone,
     ));
     if (refuse) throw _withdrawn;
-    return super.createWorkspace(
-      name: name,
-      countryCode: countryCode,
-      currencyCode: currencyCode,
-      timezone: timezone,
-      environment: environment,
-      withTwin: withTwin,
-      requestId: requestId,
-      templateId: templateId,
-      start: start,
-    );
+    return super.createWorkspace(creation);
   }
 }
 

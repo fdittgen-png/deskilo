@@ -4213,6 +4213,7 @@
     "description": "Title above the new-day-pack form on the billing screen (#537)"
   },
   "billingOnColumn": "Im Verkauf",
+  "billingOneFeeHint": "Was ein Mitglied jeden Monat zahlt.",
   "billingPackageDays": "Tage",
   "billingPackageDaysInvalid": "Eine ganze Zahl von Tagen, mindestens 1.",
   "@billingPackageDaysInvalid": {
@@ -12929,6 +12930,7 @@
   "houseNamePrices": "{count, plural, =0{Ihre Preise festlegen (keiner übrig)} one{Ihre Preise festlegen (1 übrig)} other{Ihre Preise festlegen ({count} übrig)}}",
   "houseNamePricesAfterRates": "Legen Sie zuerst die Steuersätze fest.",
   "houseNoVat": "{country} hat keine Mehrwertsteuer: Hier ist nichts festzulegen.",
+  "houseNotRegistered": "Dieser Betrieb ist nicht umsatzsteuerpflichtig: Hier ist nichts festzulegen.",
   "houseOwnFeeBands": "Die Beitragsstufen",
   "houseOwnLayout": "Das Dokumentlayout",
   "houseOwnLinks": "Die Dokumentlinks",

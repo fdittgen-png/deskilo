@@ -4213,6 +4213,7 @@
     "description": "Title above the new-day-pack form on the billing screen (#537)"
   },
   "billingOnColumn": "A la venta",
+  "billingOneFeeHint": "Lo que paga un miembro cada mes.",
   "billingPackageDays": "Días",
   "billingPackageDaysInvalid": "Un número entero de días, al menos 1.",
   "@billingPackageDaysInvalid": {
@@ -12929,6 +12930,7 @@
   "houseNamePrices": "{count, plural, =0{Ponga sus precios (ninguno pendiente)} one{Ponga sus precios (1 pendiente)} other{Ponga sus precios ({count} pendientes)}}",
   "houseNamePricesAfterRates": "Fije primero los tipos de impuesto.",
   "houseNoVat": "{country} no tiene IVA: no hay nada que fijar aquí.",
+  "houseNotRegistered": "Este negocio no está sujeto al IVA: no hay nada que fijar aquí.",
   "houseOwnFeeBands": "Los tramos de cuota",
   "houseOwnLayout": "El diseño de los documentos",
   "houseOwnLinks": "Los enlaces de los documentos",

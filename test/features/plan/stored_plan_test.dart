@@ -80,6 +80,113 @@ void main() {
     expect(plan.images.single.quarterTurns, 1);
   });
 
+  for (final (what, change) in const [
+    ('left of the grid', {'x': -1}),
+    ('above the grid', {'y': -1}),
+    ('without width', {'w': 0}),
+    ('with a height below zero', {'h': -3}),
+    ('that ends one cell too far to the right', {'x': 991, 'w': 10}),
+    ('that ends one cell too far down', {'y': 991, 'h': 10}),
+    ('as wide as no level is', {'w': 1e300}),
+    ('at no finite place', {'x': double.infinity}),
+    ('of no finite size', {'h': double.infinity}),
+  ]) {
+    test('a room, a table and a wall $what are left out, the rest is drawn', () {
+      final level = _level('Room', 1);
+      final room = (level['offices']! as List).single as Map<String, Object?>;
+      final desk = (room['desks']! as List).single as Map<String, Object?>;
+      const wall = {'x': 0, 'y': 0, 'w': 12, 'h': 1, 'kind': 'wall'};
+      final plan = storedFloorPlan([
+        {
+          'offices': [
+            {...room, ...change},
+            {
+              ...room,
+              'desks': [
+                {...desk, ...change},
+                desk,
+              ],
+            },
+          ],
+          'images': [
+            {...wall, ...change},
+            wall,
+          ],
+        },
+      ])!;
+      expect((plan.offices.length, plan.desks.length, plan.seats.length, plan.images.length), (1, 1, 1, 1));
+      expect(plan.offices.single.rect, const GridRect(x: 0, y: 0, w: 30, h: 20));
+      expect(plan.desks.single.rect, const GridRect(x: 1, y: 1, w: 20, h: 8));
+      expect(plan.images.single.rect, const GridRect(x: 0, y: 0, w: 12, h: 1));
+    });
+  }
+
+  test('an object that ends at the last cell of a level is drawn', () {
+    final plan = storedFloorPlan([
+      {
+        'offices': [
+          {'name': 'Hall', 'x': 0, 'y': 0, 'w': 1000, 'h': 1000},
+        ],
+      },
+    ])!;
+    expect(plan.offices.single.rect, const GridRect(x: 0, y: 0, w: 1000, h: 1000));
+  });
+
+  test('a seat off the grid or at no finite place is left out', () {
+    final level = _level('Room', 1);
+    final desk = ((level['offices']! as List).single as Map)['desks'] as List;
+    (desk.single as Map)['seats'] = [
+      for (final change in const [
+        {'x': -1},
+        {'y': -1},
+        {'x': 1000},
+        {'y': 1000},
+        {'x': double.infinity},
+        {'y': double.infinity},
+        {'x': 5},
+      ])
+        {..._seat(0), ...change},
+    ];
+    expect(storedFloorPlan([level])!.seats.single.x, 5);
+  });
+
+  test('a number written too large to be one (1e400) leaves its object out, whatever it says', () {
+    final plan = storedFloorPlan(
+      jsonDecode('[{"offices": ['
+          '{"name": "Far", "x": 1e400, "y": 0, "w": 9, "h": 9},'
+          '{"name": "Colour", "color": 1e400, "x": 0, "y": 0, "w": 9, "h": 9},'
+          '{"name": "Room", "x": 0, "y": 0, "w": 9, "h": 9}],'
+          '"images": [{"kind": "wall", "x": 0, "y": 0, "w": 9, "h": 1, "quarter_turns": -1e400}]}]') as List,
+    )!;
+    expect(plan.offices.single.name, 'Room');
+    expect(plan.images, isEmpty);
+  });
+
+  test('a level draws its first 2,000 objects: rooms, tables, seats and symbols together', () {
+    const wall = {'x': 0, 'y': 0, 'w': 12, 'h': 1, 'kind': 'wall'};
+    Map<String, Object?> level(int seats) => {..._level('Room', 0), 'images': List.filled(10, wall)}
+      ..update('offices', (offices) => [
+        {
+          ...(offices! as List).single as Map<String, Object?>,
+          'desks': [
+            {'name': 'Desk', 'x': 1, 'y': 1, 'w': 20, 'h': 8, 'seats': List.filled(seats, _seat(0))},
+          ],
+        },
+      ]);
+    (int, int) drawn(int seats) {
+      final plan = storedFloorPlan([level(seats)])!;
+      return (plan.seats.length, plan.images.length);
+    }
+
+    expect(drawn(1988), (1988, 10), reason: 'one room, one table, 1,988 seats and ten walls are 2,000');
+    expect(drawn(1995), (1995, 3));
+    expect(drawn(3000), (1998, 0));
+    final rooms = storedFloorPlan([
+      {'offices': List.filled(2500, (_level('Room', 0)['offices']! as List).single)},
+    ])!;
+    expect((rooms.offices.length, rooms.desks.length), (1000, 1000));
+  });
+
   test('a plan without geometry, an empty one and one of another shape cannot be drawn', () {
     expect(storedFloorPlan(const []), isNull);
     expect(

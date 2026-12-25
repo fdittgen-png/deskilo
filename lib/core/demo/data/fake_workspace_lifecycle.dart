@@ -105,17 +105,9 @@ mixin FakeWorkspaceLifecycle on FakeWorkspaceState
   }
 
   @override
-  Future<String> createWorkspace({
-    required String name,
-    required String countryCode,
-    required String currencyCode,
-    required String timezone,
-    WorkspaceEnvironment environment = WorkspaceEnvironment.development,
-    bool withTwin = true,
-    String? requestId,
-    String? templateId,
-    BusinessStart? start,
-  }) async {
+  Future<String> createWorkspace(NewWorkspace creation) async {
+    final NewWorkspace(:name, :countryCode, :currencyCode, :timezone, :environment) = creation;
+    final NewWorkspace(:withTwin, :requestId, :templateId, :start) = creation;
     // #1303 — the server's replay rule: one workspace per request id.
     final replayed = requestId == null ? null : createdByRequest[requestId];
     if (replayed != null) return replayed;

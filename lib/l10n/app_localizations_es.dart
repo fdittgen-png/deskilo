@@ -7723,6 +7723,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billingOnColumn => 'A la venta';
 
   @override
+  String get billingOneFeeHint => 'Lo que paga un miembro cada mes.';
+
+  @override
   String get billingPackageDays => 'Días';
 
   @override
@@ -23846,6 +23849,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String houseNoVat(String country) {
     return '$country no tiene IVA: no hay nada que fijar aquí.';
   }
+
+  @override
+  String get houseNotRegistered =>
+      'Este negocio no está sujeto al IVA: no hay nada que fijar aquí.';
 
   @override
   String get houseOwnFeeBands => 'Los tramos de cuota';

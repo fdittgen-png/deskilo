@@ -21,9 +21,9 @@ import '../../../core/i18n/time_zones.dart';
 import '../domain/business_start.dart';
 import '../domain/invitation_answer.dart';
 import '../domain/invite_uri.dart';
+import '../domain/new_workspace.dart';
 import '../domain/template_outline.dart';
 import '../domain/template_preview.dart';
-import '../domain/workspace.dart';
 import '../domain/workspace_repository.dart';
 
 /// What creating a workspace meant.
@@ -122,29 +122,14 @@ class WorkspaceStart {
 
   /// Creates the workspace, and says which outcome it was.
   ///
-  /// [requestId] identifies the CREATION, not the attempt: the caller
-  /// generates it once and sends the same one on every retry, so a
-  /// failure whose response was merely lost replays onto the workspace
-  /// that already exists instead of making a second one. Passing a
-  /// fresh id per attempt is the bug this parameter exists to prevent,
-  /// which is why it is required here and optional on the repository.
-  ///
-  /// [start] is everything else the owner answered; it is created with the workspace or not at all, and a kind that
-  /// changed since it was read is a [BusinessStartProfileChanged].
+  /// Its request id identifies the CREATION, not the attempt: the caller generates it once and sends the same one on
+  /// every retry. Its start is created with the workspace or not at all, and a kind that changed since it was read is a
+  /// [BusinessStartProfileChanged]. An [outline] that refuses the template refuses the creation.
   ///
   /// Nothing is written for any outcome but [StartOutcome.created].
-  Future<({StartOutcome outcome, String? workspaceId})> create({
-    required String name,
-    required String countryCode,
-    required String currencyCode,
-    required String timezone,
-    required String requestId,
-    WorkspaceEnvironment environment = WorkspaceEnvironment.development,
-    bool withTwin = false,
-    String? templateId,
-    TemplateOutline? outline,
-    BusinessStart? start,
-  }) async {
+  Future<({StartOutcome outcome, String? workspaceId})> create(NewWorkspace creation, {TemplateOutline? outline}) async {
+    final NewWorkspace(:name, :countryCode, :currencyCode, :timezone, :environment) = creation;
+    final NewWorkspace(:withTwin, :requestId, :templateId, :start) = creation;
     if (!isNameable(name)) {
       return (outcome: StartOutcome.unnamed, workspaceId: null);
     }
@@ -155,15 +140,17 @@ class WorkspaceStart {
       return (outcome: StartOutcome.templateRefused, workspaceId: null);
     }
     final id = await _workspaces.createWorkspace(
-      name: name.trim(),
-      countryCode: countryCode,
-      currencyCode: currencyCode.trim().toUpperCase(),
-      timezone: timezone.trim(),
-      environment: environment,
-      withTwin: withTwin,
-      requestId: requestId,
-      templateId: templateId,
-      start: start,
+      NewWorkspace(
+        name: name.trim(),
+        countryCode: countryCode,
+        currencyCode: currencyCode.trim().toUpperCase(),
+        timezone: timezone.trim(),
+        environment: environment,
+        withTwin: withTwin,
+        requestId: requestId,
+        templateId: templateId,
+        start: start,
+      ),
     );
     return (outcome: StartOutcome.created, workspaceId: id);
   }
