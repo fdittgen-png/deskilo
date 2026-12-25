@@ -51,7 +51,7 @@
   "searchWordsFunctionCounterReceipts": "tienda, vender, caja registradora",
   "searchWordsFunctionCounterTillSessions": "cuadrar la caja, arqueo, cerrar la caja",
   "searchWordsFunctionBillingCustomers": "agenda, libreta, fichero de clientes",
-  "searchWordsFunctionBankImport": "cuenta bancaria, transferencia",
+  "searchWordsFunctionBankImport": "cuenta bancaria, transferencia, comisión bancaria, gastos bancarios, comisión de la tarjeta, datáfono, intereses, por aclarar, pago sin identificar",
   "searchWordsFunctionAccountingBook": "gestoría, libro mayor",
   "searchWordsFunctionAccountingExportProfiles": "gestoría, asesor fiscal, contabilidad",
   "searchWordsFunctionSessionPasses": "bono de diez, diez clases, créditos, paquete",

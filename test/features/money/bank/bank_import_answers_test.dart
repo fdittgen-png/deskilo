@@ -256,6 +256,15 @@ void main() {
     });
   }
 
+  testWidgets('on a tablet the movements stand at the left and what the chosen one may settle at the right', (tester) async {
+    await _importThroughTheDoor(tester, _picked(_good), const Size(768, 1024));
+    await _pressImport(tester);
+    final movements = tester.getRect(find.byKey(const ValueKey('bank-check')));
+    final candidates = tester.getRect(find.byKey(const ValueKey('bank-candidates')));
+    expect(movements.right, lessThanOrEqualTo(candidates.left));
+    expect(find.byKey(const ValueKey('bank-import')), findsNothing, reason: 'the movements take the page');
+  });
+
   testWidgets('a file that cannot be opened says what happened, what to do and where to report it', (tester) async {
     await _importThroughTheDoor(tester, _GoneFile(), _desk);
     expect(find.text(_of(_unreadable)).hitTestable(), findsOneWidget);

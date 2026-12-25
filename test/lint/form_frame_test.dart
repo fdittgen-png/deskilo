@@ -21,7 +21,6 @@ import 'lint_sources.dart';
 const _today = <String, int>{
   'lib/features/money/presentation/vat_filing_facts_dialogs.dart': 1,
   'lib/features/money/presentation/widgets/asset_valuation_manual.dart': 1,
-  'lib/features/money/presentation/widgets/bank_line_close_dialogs.dart': 1,
   'lib/features/money/presentation/widgets/dunning_rules_dialog.dart': 1,
   'lib/features/money/presentation/widgets/lease_match_dialog.dart': 1,
   'lib/features/money/presentation/widgets/move_credit_dialog.dart': 1,

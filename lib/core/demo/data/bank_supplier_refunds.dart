@@ -143,7 +143,7 @@ mixin DemoBankSupplierRefunds
     if (!line.isMoneyIn) {
       throw _refusal(DkCode.dkb02, 'money out is no refund of a supplier', '{"field": "line", "reason": "money_out"}');
     }
-    if (line.status != BankLineStatus.open) {
+    if (line.status != BankLineStatus.open || line.booked.entries.isNotEmpty) {
       throw _refusal(DkCode.dkb01, 'this movement is not open', '{"field": "line", "reason": "not_open"}');
     }
     final credit = _money?.credits().where((c) => c.creditId == creditId).firstOrNull;
@@ -220,8 +220,12 @@ mixin DemoBankSupplierRefunds
     return changeLine(lineId, (l) => l.copyWith(status: BankLineStatus.open, supplierMoney: const BankSupplierMoney()));
   }
 
-  /// Refuses another decision on the movement [lineId] while it carries a supplier's refund.
+  /// Refuses another decision on the movement [lineId] while it carries a supplier's refund, or an entry and no payment
+  /// of a customer: what takes the whole movement has no place beside a cost or an income.
   void requireNoRefund(String lineId) {
+    if (lineOf(lineId).booked.entries.isNotEmpty && receiptsOf(lineOf(lineId)).isEmpty) {
+      throw _refusal(DkCode.dkb01, 'this movement carries a cost or an income: undo that first');
+    }
     if (lineOf(lineId).supplierMoney.refunds.isNotEmpty) {
       throw _refusal(DkCode.dkb01, 'this movement carries the refund of a supplier: undo that first');
     }

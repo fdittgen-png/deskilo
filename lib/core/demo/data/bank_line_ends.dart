@@ -376,6 +376,10 @@ typedef DemoBankClosure = ({String lineId, String? payoutId, BankSetAsideKind? k
 
 /// The three commands of checkpoint 4b over the Demo's bank repository.
 mixin DemoBankLineCloses implements BankStatementRepository {
+  DateTime get today;
+  String Function() get actingMemberId;
+  String customerName(String memberId);
+  BankLineStatus changeLine(String lineId, StoredBankLine Function(StoredBankLine line) change);
   StoredBankLine lineOf(String lineId);
   bool Function() get mayUnmatch;
   BankLineStatus setLine(
@@ -415,7 +419,9 @@ mixin DemoBankLineCloses implements BankStatementRepository {
     if (line.status == BankLineStatus.review || line.status == BankLineStatus.duplicate) {
       throw _demoBankRefusal(DkCode.dkb02, 'review this movement first');
     }
-    if (line.status != BankLineStatus.open) throw _demoBankRefusal(DkCode.dkb01, 'this movement is not open');
+    if (line.status != BankLineStatus.open || line.booked.entries.isNotEmpty) {
+      throw _demoBankRefusal(DkCode.dkb01, 'this movement is not open');
+    }
   }
 
   /// The answer to a request already answered; null for a new one.
@@ -460,7 +466,12 @@ mixin DemoBankLineCloses implements BankStatementRepository {
     }
     _requireOpen(line);
     closures[requestId] = (lineId: lineId, payoutId: null, kind: kind);
+    if (kind == BankSetAsideKind.toClarify) {
+      final waits = BankToClarify(day: today, note: said, by: customerName(actingMemberId()));
+      return changeLine(lineId, (l) => l.copyWith(booked: l.booked.waitingFor(waits)));
+    }
     final aside = BankSetAside(kind: kind, note: said);
+    changeLine(lineId, (l) => l.copyWith(booked: l.booked.waitingFor(null)));
     return setLine(lineId, BankLineStatus.setAside, end: (payout: null, setAside: aside));
   }
 
@@ -473,10 +484,11 @@ mixin DemoBankLineCloses implements BankStatementRepository {
       return line.status;
     }
     if (reason.trim().isEmpty) throw _demoBankRefusal(DkCode.dkb02, 'state why the movement is reopened');
-    if (!line.status.isClosed) {
+    if (!line.status.isClosed && line.booked.toClarify == null) {
       throw _demoBankRefusal(DkCode.dkb01, 'this movement is neither set aside nor a payout\'s arrival');
     }
     reopenings[requestId] = (lineId: lineId, reason: reason.trim());
+    changeLine(lineId, (l) => l.copyWith(booked: l.booked.waitingFor(null)));
     return setLine(lineId, BankLineStatus.open, end: (payout: null, setAside: null));
   }
 }

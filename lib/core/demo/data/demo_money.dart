@@ -24,6 +24,7 @@ import '../../time/calendar_days.dart';
 import '../demo_names.dart';
 import '../demo_space_ids.dart';
 import '../seed/demo_studio_course.dart' show demoStudioCoursePriceMinor, demoStudioCourseServiceId;
+import 'demo_bank_domain.dart' show BankEntryToPost;
 import 'event_repository.dart';
 import 'fixture_clock.dart';
 import 'lease_commitment_repository.dart';
@@ -350,6 +351,9 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   /// Told of each payment whose part was not approved, with the request that decided it: the bank gives its amount back
   /// to a movement spread over several customers.
   void Function(String paymentId, String requestId)? onPartNotApproved;
+
+  /// The costs and the income booked from movements of the bank, and their taking back, in the order they were written.
+  final bankEntries = <BankEntryToPost>[];
 
   /// The credits moved to another member: credit id → the credit that member got.
   final movedCredits = <String, String>{};

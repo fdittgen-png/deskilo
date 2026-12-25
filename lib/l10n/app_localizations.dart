@@ -5622,6 +5622,114 @@ abstract class AppLocalizations {
   /// **'Detach from the declared payment?'**
   String get bankDetachTitle;
 
+  /// The button that books what is left of a bank movement; {amount} arrives formatted, {what} is the name of its category, or that it is an income.
+  ///
+  /// In en, this message translates to:
+  /// **'Book {amount} as {what}'**
+  String bankEndsBook(String amount, String what);
+
+  /// What money out of the bank account was that no bill stands for.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank charge or other cost'**
+  String get bankEndsCost;
+
+  /// Beside interest booked from the bank: this way takes no VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'An income with VAT needs an invoice.'**
+  String get bankEndsIncomeVat;
+
+  /// Heading over the other things a bank movement can be.
+  ///
+  /// In en, this message translates to:
+  /// **'Or it is something else'**
+  String get bankEndsOther;
+
+  /// Why a cost was not booked from the bank movement, and what to do instead.
+  ///
+  /// In en, this message translates to:
+  /// **'A second person must approve a cost of this amount. Nothing was booked. Record it as a bill: a bill can wait for its approval.'**
+  String get bankEndsSecondPerson;
+
+  /// What money received on the bank account is that no customer owed: interest, for example.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest or other income'**
+  String get bankEntryIncome;
+
+  /// What undoing a cost or an income booked from a bank movement does.
+  ///
+  /// In en, this message translates to:
+  /// **'A counter-entry of the same day takes it out of the books, and the movement is to do again. Both entries and the reason stay on record.'**
+  String get bankEntryUndoBody;
+
+  /// Under the reason when none was given for undoing what was booked from a bank movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Say why it is undone.'**
+  String get bankEntryUndoReasonRequired;
+
+  /// Title of the page that asks why a cost or an income booked from a bank movement is undone; {amount} arrives formatted, {what} is the name of its category, or that it is an income.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo {amount} as {what}?'**
+  String bankEntryUndoTitle(String amount, String what);
+
+  /// Tooltip of the undo button beside what was booked from a bank movement; {what} is the name of its category, or that it is an income.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo {what}'**
+  String bankEntryUndoTooltip(String what);
+
+  /// Said after what was booked from a bank movement was undone.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone. The movement is to do again.'**
+  String get bankEntryUndone;
+
+  /// Only the first of two steps went through; why says what went wrong with the second.
+  ///
+  /// In en, this message translates to:
+  /// **'The fee is booked. The invoices are not paid yet. {why}'**
+  String bankFeeBookedNotPaid(String why);
+
+  /// Tick in the review of a card payout: the difference between the invoices and the money that arrived is the fee of the bank. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank kept a fee of {amount}'**
+  String bankFeeKept(String amount);
+
+  /// Somebody changed the bank movement after the person opened its review.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement has changed meanwhile. Review it again as it is now.'**
+  String get bankFeeLineChanged;
+
+  /// Reason kept on record when the fee is taken back in the review.
+  ///
+  /// In en, this message translates to:
+  /// **'The invoices were not paid'**
+  String get bankFeeNotPaidReason;
+
+  /// Button of the review with the fee ticked: pays the invoices and books the fee under its category.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Pay {count} invoice · book {fee} as {what}} other{Pay {count} invoices · book {fee} as {what}}}'**
+  String bankFeePay(int count, String fee, String what);
+
+  /// The fee is above what one person may approve alone.
+  ///
+  /// In en, this message translates to:
+  /// **'A second person must approve a fee of this amount. Nothing was booked or paid. Without the fee the invoices can be paid in part.'**
+  String get bankFeeSecondPerson;
+
+  /// Button: undoes the booked fee while no invoice needs it.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the fee back'**
+  String get bankFeeTakeBack;
+
   /// #5136 A result of a bank file import, said with the name of the file it is about. The placeholder message is a whole sentence with its full stop.
   ///
   /// In en, this message translates to:
@@ -5760,6 +5868,24 @@ abstract class AppLocalizations {
   /// **'{imported} The file itself could not be kept. Import the same file again to keep it.'**
   String bankImportedOriginalLost(String imported);
 
+  /// On an open bank movement: what an equal one was booked or set aside as; {day} arrives formatted, {what} is its category, that it was an income, or the kind it was set aside as.
+  ///
+  /// In en, this message translates to:
+  /// **'As last time ({day}): {what}'**
+  String bankLastTime(String day, String what);
+
+  /// On an open bank movement when the category of the equal one is retired; {day} arrives formatted, {what} is the name of the category.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time ({day}): {what}. This category is no longer in use: choose another one.'**
+  String bankLastTimeRetired(String day, String what);
+
+  /// The button that sets a bank movement aside as an equal one was last time; {amount} arrives formatted, {what} is the kind, such as Tax or Private.
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside {amount} as {what}'**
+  String bankLastTimeSetAside(String amount, String what);
+
   /// Movement status: money in that paid several invoices, or left a credit. count is the number of invoices, allocated what they took together, credit what is still credit; both are formatted amounts.
   ///
   /// In en, this message translates to:
@@ -5783,6 +5909,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bill awaiting approval'**
   String get bankLineBillAwaiting;
+
+  /// Where a bank movement stands that was booked without a bill or an invoice; {what} is the name of its category, or that it is an income.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked as {what}'**
+  String bankLineBookedAs(String what);
 
   /// #5286 Movement status: a payment out that came back; day arrives formatted, the value day of the money that brought it back.
   ///
@@ -5940,6 +6072,12 @@ abstract class AppLocalizations {
   /// **'Suggested: {number} ({why})'**
   String bankLineSuggested(String number, String why);
 
+  /// An open bank movement nobody can explain yet, in the list, with the note a person typed.
+  ///
+  /// In en, this message translates to:
+  /// **'To clarify: {note}'**
+  String bankLineToClarify(String note);
+
   /// Why an invoice fits, inside a list of reasons.
   ///
   /// In en, this message translates to:
@@ -6023,6 +6161,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Match {amount}'**
   String bankMatchTitle(String amount);
+
+  /// Under a bank movement: opens what else it can be, such as a cost of the bank, interest, a payment without an invoice, or set aside. Also the title of that page.
+  ///
+  /// In en, this message translates to:
+  /// **'Not an invoice'**
+  String get bankNotInvoice;
 
   /// #5136 Button under the confirmation of an import: opens the movements of the statement just imported, to map them.
   ///
@@ -6708,6 +6852,12 @@ abstract class AppLocalizations {
   /// **'Set aside ({count, plural, one{{count}} other{{count}}})'**
   String bankReportSetAside(int count);
 
+  /// Heading in the report of a bank statement and in the list of its movements: the open movements nobody can explain yet, with their number.
+  ///
+  /// In en, this message translates to:
+  /// **'To clarify ({count, plural, one{{count}} other{{count}}})'**
+  String bankReportToClarify(int count);
+
   /// #5286 Dialog text: what confirming a returned payment does.
   ///
   /// In en, this message translates to:
@@ -6927,7 +7077,7 @@ abstract class AppLocalizations {
   /// #5136 4b Dialog text: what setting a movement aside does and does not do.
   ///
   /// In en, this message translates to:
-  /// **'A movement set aside needs no match. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.'**
+  /// **'A movement set aside needs no match; one to clarify stays to do. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.'**
   String get bankSetAsideBody;
 
   /// #5136 4b Kind of a movement set aside: a fee the bank charged.
@@ -6971,6 +7121,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tax'**
   String get bankSetAsideKindTax;
+
+  /// A choice for a bank movement nobody can explain yet: it stays in the list of what is to do, with a note. Also the name of that part of the list.
+  ///
+  /// In en, this message translates to:
+  /// **'To clarify'**
+  String get bankSetAsideKindToClarify;
 
   /// #5136 4b Dialog field label: a note on the movement set aside.
   ///
@@ -7809,7 +7965,7 @@ abstract class AppLocalizations {
   /// #2582 cost figures
   ///
   /// In en, this message translates to:
-  /// **'Not a profit: no depreciation, payroll or bank charges are in it.'**
+  /// **'Not a profit: no depreciation or payroll is in it, and only the bank charges you recorded are.'**
   String get biContributionNotProfit;
 
   /// #2582 cost figures
@@ -68968,6 +69124,12 @@ abstract class AppLocalizations {
   /// **'A receipt is never changed or deleted: record a correction instead.'**
   String get refusalAppReceiptKept;
 
+  /// Refusal DKB04 when the fee the bank kept of money in is undone while payments or an income of the same movement use its amount.
+  ///
+  /// In en, this message translates to:
+  /// **'The payments or the income of this movement need this fee: undo one of them first. Nothing was changed.'**
+  String get refusalBankFeeNeeded;
+
   /// #2380 Refusal DKB03: the server refused the statement whole.
   ///
   /// In en, this message translates to:
@@ -76379,7 +76541,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Bank statements"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'reconciliation, incoming payments'**
+  /// **'reconciliation, incoming payments, bank charges, bank fee, account fee, card fee, card terminal, interest, to clarify, unclear payment'**
   String get searchWordsFunctionBankImport;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Billing customers"; words a person would type, not a translation

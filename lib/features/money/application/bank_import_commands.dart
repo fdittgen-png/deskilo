@@ -45,6 +45,12 @@ String _cut(String s, int width) => s.length <= width ? s : s.substring(0, width
 /// Whether [error] says that an invoice of a split owes another amount than the person saw.
 bool bankDueChanged(Object error) => serverErrorCode(error) == DkCode.dk409;
 
+/// Whether [error] says that a second person must approve what was to be booked.
+bool bankNeedsSecondPerson(Object error) => serverErrorCode(error) == DkCode.dkx11;
+
+/// Whether [error], met while an entry is undone, says that something of the movement still needs it.
+bool bankEntryIsNeeded(Object error) => serverErrorCode(error) == DkCode.dkb04;
+
 class BankImportCommands {
   BankImportCommands(this._repository, {BankRequestIds? requests, this._shownRefusal = _asAnswered})
     : _requests = requests ?? BankRequestIds();
@@ -336,6 +342,19 @@ class BankImportCommands {
       requestId: requestId,
     );
   }
+
+  /// Books what is left of [line] without a bill: a cost under [categoryId] with the rate [vatRateId] or none, or an
+  /// income. The server refuses what may not be booked.
+  Future<BankLineStatus?> book(StoredBankLine line, {required String note, required String requestId, String? categoryId, String? vatRateId}) =>
+      _repository.bookLine(line.id, note: _cut(note.trim(), bankSetAsideNoteWidth), requestId: requestId, categoryId: categoryId, vatRateId: vatRateId);
+
+  /// Books [feeCents] the bank kept of [line], money in, under [categoryId]: the invoices may take that much more.
+  Future<BankLineStatus?> bookFee(StoredBankLine line, {required int feeCents, required String categoryId, required String requestId}) =>
+      _repository.bookLine(line.id, note: '', requestId: requestId, categoryId: categoryId, feeCents: feeCents);
+
+  /// Takes [entry] of [line] back for [reason]. The server refuses while a payment needs it.
+  Future<BankLineStatus?> unbook(StoredBankLine line, BankLineEntry entry, {required String reason, required String requestId}) =>
+      _repository.unbookLine(line.id, reason: _cut(reason.trim(), bankSetAsideNoteWidth), requestId: requestId, entryId: entry.id);
 
   /// #5136 L9 -- [line], set aside or a payout's arrival, is opened again for
   /// [reason]; null when nothing was sent: it is neither, or no reason is

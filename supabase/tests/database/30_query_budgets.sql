@@ -26,7 +26,7 @@
 -- the budget is 400. Its job is to catch a 5x regression on a shared
 -- runner, not to measure the runner.
 begin;
-select plan(34);
+select plan(36);
 
 -- ------------------------------------------------------- the indexes
 select has_index('public', 'reservations', 'reservations_workspace_time_idx',
@@ -504,7 +504,7 @@ begin
   set local session_replication_role = replica;
   insert into public.bank_statements (id, workspace_id, format, account, currency, source_sha256, period_from, period_to)
   select md5('month ' || n)::uuid, ws, 'camt053', 'FR7630006000011234567890189', 'EUR', repeat(md5('month ' || n), 2),
-         date '2024-01-01' + n * 30, date '2024-01-30' + n * 30
+         (date '2025-01-01' + make_interval(months => n))::date, (date '2025-01-31' + make_interval(months => n))::date
     from generate_series(0, 23) n;
   create temp table way as
   select i, i % 12 as k, md5('way ' || i)::uuid as id, md5('way paid ' || i)::uuid as paid, md5('way ended ' || i)::uuid as ended,
@@ -531,7 +531,8 @@ begin
   insert into public.bank_statement_lines (id, statement_id, workspace_id, account, position, booking_date, value_date, amount_cents,
                                            currency, transaction_id, reference, line_hash, movement_hash, payment_ledger_id,
                                            outgoing_payment_id, state, closure_id, payout_id, paired_line_id, clarify_id, resembles_line_id)
-  select w.id, md5('month ' || (i - 1) / 100)::uuid, ws, 'FR7630006000011234567890189', i, date '2026-10-21', date '2026-10-21', cents, 'EUR',
+  select w.id, md5('month ' || (i - 1) / 100)::uuid, ws, 'FR7630006000011234567890189', i, (date '2025-01-01' + make_interval(months => (i - 1) / 100))::date,
+         (date '2025-01-01' + make_interval(months => (i - 1) / 100))::date, cents, 'EUR',
          'WAY' || i, '', lpad(i::text, 64, 'f'), lpad(i::text, 64, 'f'), case when k in (0, 1, 9) then w.paid end,
          case when k in (2, 3, 4) then w.paid end,
          case when k in (6, 8) then 'set_aside' when k = 7 then 'payout' when i % 36 = 23 then 'review' else 'open' end,
@@ -569,12 +570,19 @@ begin
   v := public.bank_statements_v1(current_setting('deskilo.scale.ws')::uuid);
   perform set_config('deskilo.scale.years_ms', round(extract(epoch from clock_timestamp() - t0) * 1000)::text, false);
   perform set_config('deskilo.scale.years', (select sum((x ->> 'lines')::int) || ' ' || sum((x ->> 'open')::int) from jsonb_array_elements(v) x), false);
+  t0 := clock_timestamp();
+  v := public.kpi_bank_movements(current_setting('deskilo.scale.ws')::uuid, '2025-01', '2026-12');
+  perform set_config('deskilo.scale.figures_ms', round(extract(epoch from clock_timestamp() - t0) * 1000)::text, false);
+  perform set_config('deskilo.scale.figures', (v #>> '{accounts,0,lines}') || ' ' || jsonb_array_length(v -> 'months'), false);
 end;
 $years$;
 select is(current_setting('deskilo.scale.years'), '10000 999',
   'the statements of three years hold 10 000 movements, and count the ones still to do');
 select cmp_ok(current_setting('deskilo.scale.years_ms')::int, '<', 1000,
   'and they are read about as fast as those of one month (the ceiling is loose on purpose)');
+select is(current_setting('deskilo.scale.figures'), '10000 24', 'the bank figures of 24 months count the same 10 000 movements');
+select cmp_ok(current_setting('deskilo.scale.figures_ms')::int, '<', 1000,
+  'and are worked out from sums as well (the ceiling is loose on purpose)');
 
 -- ------------------------------------------- a period of 2 000 customers
 -- The month before it is handed to the accountant: every customer owes an invoice of September, pays it on some day of

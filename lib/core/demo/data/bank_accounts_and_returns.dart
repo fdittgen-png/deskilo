@@ -15,12 +15,12 @@
 import 'package:meta/meta.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../features/money/domain/bank/bank_records.dart';
 import '../../codes/dk_code.dart';
 import '../../text/collation.dart';
 import '../demo_space_stores.dart';
 import 'bank_statement_demo_seed.dart' show DemoBankLinePairs, demoBankIban, demoSavingsIban;
 import 'bank_statement_repository.dart' show FakeBankStatementRepository;
+import 'demo_bank_domain.dart';
 import 'lease_commitment_repository.dart';
 import 'premises_lease_repository.dart';
 

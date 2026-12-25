@@ -27,6 +27,8 @@ export 'package:deskilo/features/money/providers/bank_statement_providers.dart';
 export 'package:deskilo/features/money/providers/counter_book_providers.dart';
 export 'package:deskilo/features/money/providers/credit_move_providers.dart';
 export 'package:deskilo/features/money/providers/credit_providers.dart';
+export 'package:deskilo/features/money/providers/expense_category_providers.dart'
+    show expenseCategoryRepositoryProvider;
 export 'package:deskilo/features/money/providers/guest_pass_providers.dart';
 export 'package:deskilo/features/money/providers/hmrc_providers.dart';
 export 'package:deskilo/features/money/providers/invoice_original_providers.dart';

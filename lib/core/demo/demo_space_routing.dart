@@ -43,6 +43,7 @@ import 'demo_fixture.dart';
 import 'demo_space_ids.dart';
 import 'demo_space_pick.dart';
 import 'demo_space_rentals.dart';
+import 'routing/demo_bank_entry_facts.dart';
 import 'routing/demo_routing_features.dart';
 import 'routing/demo_space_money_ports.dart';
 import 'routing/demo_space_routing_rules.dart';
@@ -198,7 +199,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     // space's one in-memory store; no provider serves the whole facade.
     // #2380 — the main space's last bank statement; the second has none yet.
     bankStatementRepositoryProvider.overrideWith((ref) {
-      return demoPickSpace<FakeBankStatementRepository>(ref, banks)
+      return demoBankWithEntries(ref, demoPickSpace(ref, banks), demoOpenPurchases(ref, fixture))
         ..actingMemberId = (() => fixture.activeMemberId)
         ..mayPaySuppliers = (() => _may(ref, WorkspacePermission.recordOutgoingPayments))
         ..mayOpenBills = (() =>

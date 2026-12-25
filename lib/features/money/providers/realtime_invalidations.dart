@@ -101,6 +101,11 @@ final moneyInvalidations = [
       supplierCreditsProvider,
     ],
   ),
+  // What a movement has become changes the work list, what an equal movement is offered, and the counts of its statement.
+  InvalidationContribution(
+    const ['bank_statement_lines'],
+    [bankWorkListProvider, bankLastTimeProvider, bankStatementsProvider],
+  ),
   // Money a supplier paid back changes what the credit note still has.
   InvalidationContribution(
     const ['purchase_supplier_refunds'],

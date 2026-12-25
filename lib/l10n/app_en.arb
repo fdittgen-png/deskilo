@@ -4788,6 +4788,125 @@
   "@bankDetachTitle": {
     "description": "BK1 #5213 Title of the dialog that detaches a movement from the payment a customer declared."
   },
+  "bankEndsBook": "Book {amount} as {what}",
+  "@bankEndsBook": {
+    "description": "The button that books what is left of a bank movement; {amount} arrives formatted, {what} is the name of its category, or that it is an income.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankEndsCost": "Bank charge or other cost",
+  "@bankEndsCost": {
+    "description": "What money out of the bank account was that no bill stands for."
+  },
+  "bankEndsIncomeVat": "An income with VAT needs an invoice.",
+  "@bankEndsIncomeVat": {
+    "description": "Beside interest booked from the bank: this way takes no VAT."
+  },
+  "bankEndsOther": "Or it is something else",
+  "@bankEndsOther": {
+    "description": "Heading over the other things a bank movement can be."
+  },
+  "bankEndsSecondPerson": "A second person must approve a cost of this amount. Nothing was booked. Record it as a bill: a bill can wait for its approval.",
+  "@bankEndsSecondPerson": {
+    "description": "Why a cost was not booked from the bank movement, and what to do instead."
+  },
+  "bankEntryIncome": "Interest or other income",
+  "@bankEntryIncome": {
+    "description": "What money received on the bank account is that no customer owed: interest, for example."
+  },
+  "bankEntryUndoBody": "A counter-entry of the same day takes it out of the books, and the movement is to do again. Both entries and the reason stay on record.",
+  "@bankEntryUndoBody": {
+    "description": "What undoing a cost or an income booked from a bank movement does."
+  },
+  "bankEntryUndoReasonRequired": "Say why it is undone.",
+  "@bankEntryUndoReasonRequired": {
+    "description": "Under the reason when none was given for undoing what was booked from a bank movement."
+  },
+  "bankEntryUndoTitle": "Undo {amount} as {what}?",
+  "@bankEntryUndoTitle": {
+    "description": "Title of the page that asks why a cost or an income booked from a bank movement is undone; {amount} arrives formatted, {what} is the name of its category, or that it is an income.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankEntryUndoTooltip": "Undo {what}",
+  "@bankEntryUndoTooltip": {
+    "description": "Tooltip of the undo button beside what was booked from a bank movement; {what} is the name of its category, or that it is an income.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankEntryUndone": "Undone. The movement is to do again.",
+  "@bankEntryUndone": {
+    "description": "Said after what was booked from a bank movement was undone."
+  },
+  "bankFeeBookedNotPaid": "The fee is booked. The invoices are not paid yet. {why}",
+  "@bankFeeBookedNotPaid": {
+    "description": "Only the first of two steps went through; why says what went wrong with the second.",
+    "placeholders": {
+      "why": {
+        "type": "String",
+        "example": "Not saved: no connection"
+      }
+    }
+  },
+  "bankFeeKept": "The bank kept a fee of {amount}",
+  "@bankFeeKept": {
+    "description": "Tick in the review of a card payout: the difference between the invoices and the money that arrived is the fee of the bank. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€5.00"
+      }
+    }
+  },
+  "bankFeeLineChanged": "The movement has changed meanwhile. Review it again as it is now.",
+  "@bankFeeLineChanged": {
+    "description": "Somebody changed the bank movement after the person opened its review."
+  },
+  "bankFeeNotPaidReason": "The invoices were not paid",
+  "@bankFeeNotPaidReason": {
+    "description": "Reason kept on record when the fee is taken back in the review."
+  },
+  "bankFeePay": "{count, plural, one{Pay {count} invoice · book {fee} as {what}} other{Pay {count} invoices · book {fee} as {what}}}",
+  "@bankFeePay": {
+    "description": "Button of the review with the fee ticked: pays the invoices and books the fee under its category.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      },
+      "fee": {
+        "type": "String",
+        "example": "€5.00"
+      },
+      "what": {
+        "type": "String",
+        "example": "Bank charges"
+      }
+    }
+  },
+  "bankFeeSecondPerson": "A second person must approve a fee of this amount. Nothing was booked or paid. Without the fee the invoices can be paid in part.",
+  "@bankFeeSecondPerson": {
+    "description": "The fee is above what one person may approve alone."
+  },
+  "bankFeeTakeBack": "Take the fee back",
+  "@bankFeeTakeBack": {
+    "description": "Button: undoes the booked fee while no invoice needs it."
+  },
   "bankFileSaid": "{file}: {message}",
   "@bankFileSaid": {
     "description": "#5136 A result of a bank file import, said with the name of the file it is about. The placeholder message is a whole sentence with its full stop.",
@@ -4904,6 +5023,42 @@
       }
     }
   },
+  "bankLastTime": "As last time ({day}): {what}",
+  "@bankLastTime": {
+    "description": "On an open bank movement: what an equal one was booked or set aside as; {day} arrives formatted, {what} is its category, that it was an income, or the kind it was set aside as.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankLastTimeRetired": "Last time ({day}): {what}. This category is no longer in use: choose another one.",
+  "@bankLastTimeRetired": {
+    "description": "On an open bank movement when the category of the equal one is retired; {day} arrives formatted, {what} is the name of the category.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankLastTimeSetAside": "Set aside {amount} as {what}",
+  "@bankLastTimeSetAside": {
+    "description": "The button that sets a bank movement aside as an equal one was last time; {amount} arrives formatted, {what} is the kind, such as Tax or Private.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
   "bankLineAllocated": "{count, plural, one{{count} invoice} other{{count} invoices}} · {allocated} allocated · {credit} credit",
   "@bankLineAllocated": {
     "description": "Movement status: money in that paid several invoices, or left a credit. count is the number of invoices, allocated what they took together, credit what is still credit; both are formatted amounts.",
@@ -4935,6 +5090,15 @@
   "bankLineBillAwaiting": "Bill awaiting approval",
   "@bankLineBillAwaiting": {
     "description": "#5201 Movement status: a supplier's bill was recorded from this debit and waits for its approval."
+  },
+  "bankLineBookedAs": "Booked as {what}",
+  "@bankLineBookedAs": {
+    "description": "Where a bank movement stands that was booked without a bill or an invoice; {what} is the name of its category, or that it is an income.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
   },
   "bankLineCameBack": "Came back on {day}",
   "@bankLineCameBack": {
@@ -5118,6 +5282,15 @@
       }
     }
   },
+  "bankLineToClarify": "To clarify: {note}",
+  "@bankLineToClarify": {
+    "description": "An open bank movement nobody can explain yet, in the list, with the note a person typed.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
   "bankMarkAmount": "amount equal",
   "@bankMarkAmount": {
     "description": "Why an invoice fits, inside a list of reasons."
@@ -5191,6 +5364,10 @@
         "type": "String"
       }
     }
+  },
+  "bankNotInvoice": "Not an invoice",
+  "@bankNotInvoice": {
+    "description": "Under a bank movement: opens what else it can be, such as a cost of the bank, interest, a payment without an invoice, or set aside. Also the title of that page."
   },
   "bankNoticeMap": "Map its movements",
   "@bankNoticeMap": {
@@ -5879,6 +6056,15 @@
       }
     }
   },
+  "bankReportToClarify": "To clarify ({count, plural, one{{count}} other{{count}}})",
+  "@bankReportToClarify": {
+    "description": "Heading in the report of a bank statement and in the list of its movements: the open movements nobody can explain yet, with their number.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "bankReturnBody": "This money in may bring back a payment out of the same account. Confirmed, each payment the movement out made is undone with your reason, a bill it paid is due again, and both movements name each other. Reopening either one reopens both; the payments stay undone.",
   "@bankReturnBody": {
     "description": "#5286 Dialog text: what confirming a returned payment does."
@@ -6117,7 +6303,7 @@
   "@bankSetAsideAction": {
     "description": "#5136 4b Match task and money-out dialog: the button that sets a movement aside (it needs no match)."
   },
-  "bankSetAsideBody": "A movement set aside needs no match. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.",
+  "bankSetAsideBody": "A movement set aside needs no match; one to clarify stays to do. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.",
   "@bankSetAsideBody": {
     "description": "#5136 4b Dialog text: what setting a movement aside does and does not do."
   },
@@ -6148,6 +6334,10 @@
   "bankSetAsideKindTax": "Tax",
   "@bankSetAsideKindTax": {
     "description": "#5136 4b Kind of a movement set aside: a tax paid or refunded."
+  },
+  "bankSetAsideKindToClarify": "To clarify",
+  "@bankSetAsideKindToClarify": {
+    "description": "A choice for a bank movement nobody can explain yet: it stays in the list of what is to do, with a note. Also the name of that part of the list."
   },
   "bankSetAsideNoteLabel": "Note",
   "@bankSetAsideNoteLabel": {
@@ -6951,7 +7141,7 @@
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
-  "biContributionNotProfit": "Not a profit: no depreciation, payroll or bank charges are in it.",
+  "biContributionNotProfit": "Not a profit: no depreciation or payroll is in it, and only the bank charges you recorded are.",
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },
@@ -59057,6 +59247,10 @@
   "@refusalAppReceiptKept": {
     "description": "#3732 Refusal DKY02: an availability receipt is append-only"
   },
+  "refusalBankFeeNeeded": "The payments or the income of this movement need this fee: undo one of them first. Nothing was changed.",
+  "@refusalBankFeeNeeded": {
+    "description": "Refusal DKB04 when the fee the bank kept of money in is undone while payments or an income of the same movement use its amount."
+  },
   "refusalBankFileRefused": "The server refused the statement whole (too large, too many movements, or several currencies). Nothing was imported.",
   "@refusalBankFileRefused": {
     "description": "#2380 Refusal DKB03: the server refused the statement whole."
@@ -65272,7 +65466,7 @@
   "@searchWordsFunctionBadgeSignIn": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Sign in with a badge\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionBankImport": "reconciliation, incoming payments",
+  "searchWordsFunctionBankImport": "reconciliation, incoming payments, bank charges, bank fee, account fee, card fee, card terminal, interest, to clarify, unclear payment",
   "@searchWordsFunctionBankImport": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bank statements\"; words a person would type, not a translation"
   },

@@ -147,14 +147,17 @@ enum BankSetAsideKind {
   other('other'),
 
   /// #5286 -- one of a payment out and the money that brought it back: set by the return alone, never chosen.
-  returned('returned');
+  returned('returned'),
+
+  /// Not set aside at all: the movement stays open and waits, with its note.
+  toClarify('to_clarify');
 
   const BankSetAsideKind(this.wire);
 
   final String wire;
 
-  /// The kinds a person sets a movement aside as; [returned] comes from a return.
-  static List<BankSetAsideKind> get chosen => [for (final k in values) if (k != returned) k];
+  /// The kinds a person chooses: [returned] comes from a return, and a [bankFee] is booked as a cost.
+  static const chosen = [toClarify, private, ownTransfer, tax, other];
 
   /// The kind [wire] names; [other] for one this build does not know.
   static BankSetAsideKind fromWire(String? wire) =>
