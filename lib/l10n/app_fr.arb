@@ -8050,6 +8050,7 @@
   "directoryLocate": "Localiser sur la carte",
   "directoryLocating": "Localisation de l’adresse publique…",
   "directoryLocationMissing": "Position indisponible. Le propriétaire peut publier des coordonnées précises.",
+  "directoryMapCredits": "Crédits de la carte",
   "directoryMapOpenFailed": "La carte n'a pas pu être ouverte.",
   "directoryNoUpcoming": "Aucune réservation à venir",
   "directoryNothingToPin": "Aucun de ces lieux n'a pu être placé sur la carte.",
@@ -12118,6 +12119,10 @@
   "financesNothingOwed": "Rien à payer — vous êtes à jour.",
   "@financesNothingOwed": {
     "description": "Me › Finances"
+  },
+  "financesNothingOwedAsMember": "Rien à payer en tant que membre.",
+  "@financesNothingOwedAsMember": {
+    "description": "Me › Finances, above open invoices billed to me as a customer"
   },
   "financesNothingPaid": "Aucune facture réglée pour l’instant.",
   "@financesNothingPaid": {
@@ -18036,7 +18041,7 @@
   "meCalendarFeedOnce": "Copiez-la maintenant : elle n'est montrée que cette fois.",
   "meCalendarFeedRevoke": "Supprimer l'adresse",
   "meCalendarFeedRotate": "Nouvelle adresse",
-  "meCalendarFeedRotateDesc": "L'adresse actuelle cesse de fonctionner : abonnez-vous de nouveau avec la nouvelle.",
+  "meCalendarFeedRotateDesc": "Avec une nouvelle adresse, celle-ci ne fonctionne plus.",
   "meCalendarFeedShowBusy": "Heures occupées seulement",
   "meCalendarFeedShowBusyDesc": "Votre autre agenda montre quand vous êtes pris, et rien d'autre.",
   "meCalendarFeedShowFull": "Chaque date en entier",

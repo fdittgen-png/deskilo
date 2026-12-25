@@ -7,6 +7,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../lies_over.dart';
 import 'page_title.dart';
 
 /// The back of a page that may have nothing below it.
@@ -22,8 +23,9 @@ class PageBackButton extends StatelessWidget {
     if (context.getInheritedWidgetOfExactType<DeskPlaceLabel>() != null) return null;
     if (context.findAncestorWidgetOfExactType<StatefulNavigationShell>() != null) return null;
     final route = ModalRoute.of(context);
-    // only the page on top needs one; a page under another (a step over its guide) has its own
-    if (route != null && (!route.isCurrent || route.impliesAppBarDismissal)) return null;
+    // only the page in front needs one, also while a sheet or a question lies over it; a page under another (a step over
+    // its guide) has its own
+    if (route != null && (!isPageInFront(route) || route.impliesAppBarDismissal)) return null;
     if (GoRouter.maybeOf(context) == null) return null;
     return PageBackButton(key: const ValueKey('page-back'), home: home);
   }

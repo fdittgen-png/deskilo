@@ -15582,6 +15582,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Standort nicht verfügbar. Der Eigentümer kann genaue Koordinaten veröffentlichen.';
 
   @override
+  String get directoryMapCredits => 'Quellen der Karte';
+
+  @override
   String get directoryMapOpenFailed =>
       'Die Karte konnte nicht geöffnet werden.';
 
@@ -22374,6 +22377,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get financesNothingOwed => 'Nichts zu zahlen — alles beglichen.';
+
+  @override
+  String get financesNothingOwedAsMember =>
+      'Als Mitglied ist nichts zu zahlen.';
 
   @override
   String get financesNothingPaid => 'Noch keine beglichene Rechnung.';
@@ -33210,7 +33217,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meCalendarFeedRotateDesc =>
-      'Die aktuelle Adresse funktioniert nicht mehr: Abonnieren Sie mit der neuen erneut.';
+      'Mit einer neuen Adresse funktioniert diese nicht mehr.';
 
   @override
   String get meCalendarFeedShowBusy => 'Nur belegte Zeiten';

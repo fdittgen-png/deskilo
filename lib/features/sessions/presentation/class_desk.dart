@@ -40,6 +40,9 @@ abstract interface class ClassDesk {
   /// The time on the clock of the business of [offer] where the reader's own shows another; null where they agree.
   String? otherClockOf(BuildContext context, WidgetRef ref, ClassOffer offer);
 
+  /// The hours of [offer] at its business, short enough for an entry of a list, where the reader's own clock shows others.
+  String? siteTimeOf(BuildContext context, WidgetRef ref, ClassOffer offer);
+
   /// Said in place of a board while there is no class to come.
   String nothing(BuildContext context, WidgetRef ref);
 

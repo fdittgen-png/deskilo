@@ -162,9 +162,12 @@ class _SpacePrefsNotifier extends AsyncNotifier<SpacePrefs> {
     await _set(_now.copyWith(folded: folded));
   }
 
-  Future<void> setSort(SpaceSort sort) async {
+  /// Follows [sort] from now on. The person's own order, chosen before they ever moved a place, starts with [page], every
+  /// place as they see it: the choice holds, and the first move goes on from there.
+  Future<void> setSort(SpaceSort sort, {List<String> page = const []}) async {
     if (!await _ready()) return;
-    await _set(_now.copyWith(sort: sort));
+    final starts = sort == SpaceSort.byHand && _now.order.isEmpty;
+    await _set(_now.copyWith(sort: sort, order: starts ? page : null));
   }
 
   /// I went into [key] just now.

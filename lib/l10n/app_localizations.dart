@@ -23363,6 +23363,12 @@ abstract class AppLocalizations {
   /// **'Location unavailable. The owner can publish precise map coordinates.'**
   String get directoryLocationMissing;
 
+  /// Tooltip of the button on the map that shows whose map it is
+  ///
+  /// In en, this message translates to:
+  /// **'Credits of the map'**
+  String get directoryMapCredits;
+
   /// Shown as an error snackbar in directory screen (directory) when the map could not be opened.
   ///
   /// In en, this message translates to:
@@ -34493,6 +34499,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing to pay — you are up to date.'**
   String get financesNothingOwed;
+
+  /// Me › Finances, above open invoices billed to me as a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pay as a member.'**
+  String get financesNothingOwedAsMember;
 
   /// Me › Finances
   ///
@@ -50883,7 +50895,7 @@ abstract class AppLocalizations {
   /// #4735 M2 what a new address does to the old one
   ///
   /// In en, this message translates to:
-  /// **'The current address stops working: subscribe again with the new one.'**
+  /// **'With a new address, this one stops working.'**
   String get meCalendarFeedRotateDesc;
 
   /// #4735 M2 what the address shows: the busy times only (default)
