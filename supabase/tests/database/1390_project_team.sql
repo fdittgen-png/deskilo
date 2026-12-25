@@ -6,7 +6,7 @@
 -- they are named. The personal calendar's own work is what names the person. None of it gives anybody a right, an
 -- account, an invitation or a message. Rolled back.
 begin;
-select plan(155);
+select plan(162);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001390' || lpad(n::text, 4, '0'))::uuid;
@@ -94,22 +94,23 @@ insert into public.freelance_projects (id, workspace_id, customer, title, starts
 
 -- ── what stood before: time and events get the member who recorded them ──
 alter table public.project_entries disable trigger zz_system_columns_stamp;
-insert into public.project_entries (id, workspace_id, company_id, project, kind, label, supplier, day, at_time, minutes, sell,
+insert into public.project_entries (id, workspace_id, company_id, project, kind, label, supplier, day, at_time, minutes, sell, cost,
                                     created_by_user, modified_by_user, created_datetime, modified_datetime)
 select pg_temp.u(n), pg_temp.u(101), pg_temp.u(101), pg_temp.u(401), kind, 'Old ' || n, pg_temp.u(supplier), '2026-02-10', '2026-02-10 10:00+01', 60,
-       case when kind in ('Time', 'Sale') then 80 end, pg_temp.u(who), pg_temp.u(who), '2026-02-10', '2026-02-11'
+       case when kind in ('Time', 'Sale') then 80 end, case when kind = 'Time' and supplier is not null then 50 end, pg_temp.u(who), pg_temp.u(who), '2026-02-10', '2026-02-11'
   from (values (501, 'Time', 2, null), (502, 'Event', 1, null), (503, 'Time', 4, null), (504, 'Event', 5, null), (505, 'Time', 8, null),
-    (506, 'Partner', 2, 601), (507, 'Sale', 2, null), (508, 'Time', null, null)) c(n, kind, who, supplier);
+    (506, 'Partner', 2, 601), (507, 'Sale', 2, null), (508, 'Time', null, null), (509, 'Time', 2, 601)) c(n, kind, who, supplier);
 insert into answers select 'old rows', md5(string_agg((to_jsonb(e) - 'worker')::text, '' order by id)) from public.project_entries e;
 -- the statement of the migration
 update public.project_entries e set worker = m.id from public.members m
  where m.workspace_id = e.workspace_id and m.user_id = e.created_by_user and m.status = 'active' and not m.is_kiosk
-   and e.kind in ('Time', 'Event') and e.worker is null;
+   and e.kind in ('Time', 'Event') and e.supplier is null and e.worker is null;
 alter table public.project_entries enable trigger zz_system_columns_stamp;
 select is(pg_temp.stands(n), stands, 'recorded before: ' || what)
   from (values (501, 'Time 202', 'time is its writer''s'), (502, 'Event 201', 'so is an event'), (503, 'Time nobody', 'not of a member who left'),
     (504, 'Event nobody', 'not of a kiosk'), (505, 'Time nobody', 'not of an account of another business'), (506, 'Partner nobody', 'a partner row stays'),
-    (507, 'Sale nobody', 'a sale is nobody''s work'), (508, 'Time nobody', 'what no account recorded stays')) c(n, stands, what) order by n;
+    (507, 'Sale nobody', 'a sale is nobody''s work'), (508, 'Time nobody', 'what no account recorded stays'),
+    (509, 'Time nobody', 'what a supplier did is no member''s work')) c(n, stands, what) order by n;
 select is((select md5(string_agg((to_jsonb(e) - 'worker')::text, '' order by id)) from public.project_entries e),
   (select got from answers where step = 'old rows'), 'nothing else of a row changes, its stamps neither');
 
@@ -145,20 +146,22 @@ select is(pg_temp.got('add', sent), 'DKG11 ' || detail, what || ' is refused') f
   (1, pg_temp.work(541, 'Time', '{"worker": null}'), '{"field": "worker", "reason": "missing"}', 'time of nobody'),
   (2, pg_temp.work(541, 'Partner', pg_temp.by(203, jsonb_build_object('supplier', pg_temp.u(601)))), '{"field": "worker", "reason": "not_both"}', 'a partner who is a supplier and a member'),
   (3, pg_temp.work(541, 'Partner'), '{"field": "supplier", "reason": "missing"}', 'a partner who is neither'),
+  (7, pg_temp.work(541, 'Time', pg_temp.by(203, jsonb_build_object('supplier', pg_temp.u(601), 'cost', 50))), '{"field": "worker", "reason": "not_both"}', 'the time of a supplier and a member'),
   (4, pg_temp.work(541, 'Sale', pg_temp.by(203)), '{"field": "worker", "reason": "unexpected"}', 'a sale with a worker'),
   (5, pg_temp.work(541, 'Purchase', pg_temp.by(203, jsonb_build_object('supplier', pg_temp.u(601), 'cost', 50))), '{"field": "worker", "reason": "unexpected"}', 'a purchase with a worker'),
   (6, pg_temp.work(541, 'Partner', jsonb_build_object('supplier', pg_temp.u(603))), '{"field": "supplier", "reason": "unknown"}', 'an archived supplier')) c(o, sent, detail, what) order by o;
 select throws_ok(format('insert into public.project_entries (id, workspace_id, project, kind, label, day, minutes, sell, supplier, cost, worker, done_on)
     values (%L, %L, %L, %L, ''x'', ''2026-03-10'', 60, %L, %L, %L, %L, %L)', pg_temp.u(541), pg_temp.u(101), pg_temp.u(401), kind, sell, pg_temp.u(supplier), cost, pg_temp.u(worker), done),
   code, null, 'the table itself holds no ' || what) from (values
-  ('Partner', null, 601, null, 203, null, '23514', 'partner with both'), ('Partner', null, null, null, null, null, '23514', 'partner with neither'),
+  ('Partner', null, 601, null, 203, null, '23514', 'partner with both'), ('Time', 80, 601, 50, 203, null, '23514', 'time with both'), ('Partner', null, null, null, null, null, '23514', 'partner with neither'),
   ('Sale', 80, null, null, 203, null, '23514', 'sale with a worker'), ('Purchase', null, 601, 50, 203, null, '23514', 'purchase with a worker'),
   ('Purchase', null, null, null, null, null, '23514', 'purchase without a supplier'), ('Time', 80, null, null, 203, '2026-03-10', '23514', 'time that is done'),
   ('Time', 80, null, null, 208, null, '23503', 'worker of another business')) c(kind, sell, supplier, cost, worker, done, code, what);
 do $$ begin update answers set got = pg_temp.people() where step = 'people'; end $$;
 select is(pg_temp.got('add', pg_temp.work(n, kind, jsonb_build_object('supplier', pg_temp.u(supplier)) || more)), '{}', what || ' is filed') from (values
   (521, 'Partner', 601, '{}'::jsonb, 'a supplier on the team'), (522, 'Partner', 602, '{}', 'another of the same name'),
-  (523, 'Purchase', 601, '{"cost": 50}', 'a purchase')) c(n, kind, supplier, more, what);
+  (523, 'Purchase', 601, '{"cost": 50}', 'a purchase'), (524, 'Time', 601, '{"cost": 50}', 'the time of a supplier')) c(n, kind, supplier, more, what);
+select is(pg_temp.stands(524), 'Time nobody', 'which is not the time of whoever files it');
 select is((select string_agg(right(supplier::text, 3), ' ' order by id) from public.project_entries where id in (pg_temp.u(521), pg_temp.u(522))), '601 602',
   'two suppliers of one name are two partners');
 select is(pg_temp.people(), (select got from answers where step = 'people'), 'a supplier on the team is no account, no invitation, no right and no event');
@@ -217,7 +220,7 @@ select is(pg_temp.got('bill', pg_temp.event(599)), 'P0002 query returned no rows
 select is(pg_temp.own(1, 501, 502, 506, 511, 512, 513, 514, 515, 516, 517, 521), '502 / 502', 'the owner''s own work is what names the owner');
 select is(pg_temp.own(2, 501, 502, 506, 511, 512, 513, 514, 515, 516, 517, 521), '501 511 512 / 501 511 512', 'a colleague''s what names the colleague, not what they recorded');
 select is(pg_temp.own(3, 501, 502, 506, 511, 512, 513, 514, 515, 516, 517, 521), '514 515 / 514 515', 'a place on the team is no work');
-select is(pg_temp.shown(1), '511 all day, 512, 513, 514 all day, 515 all day, 517 all day, 518 all day, 523 all day',
+select is(pg_temp.shown(1), '511 all day, 512, 513, 514 all day, 515 all day, 517 all day, 518 all day, 523 all day, 524 all day',
   'the calendar shows the dated work of the project, an event that is done too, and no partner');
 select is(pg_temp.shown(2), '511 all day, 512, 513, 514 all day, 515 all day, 517 all day, 518 all day', 'without the purchases for who may not see them');
 select is(pg_temp.shown(3), null, 'who may not read the project book sees nothing of it, also when an event names them');
@@ -236,6 +239,9 @@ select is(pg_temp.got('convert', pg_temp.work(512, 'Time', pg_temp.by(201))), '{
 select is(pg_temp.stands(512), 'Time 201', 'whoever it named before');
 do $$ begin perform pg_temp.act_as(1); end $$;
 select is(pg_temp.got('convert', pg_temp.work(512, 'Time')), 'DK409 {"reason": "event_changed"}', 'the second who converts it is told that it changed');
+do $$ begin perform pg_temp.got('add', pg_temp.work(525, 'Event', pg_temp.by(203))); end $$;
+select is(pg_temp.got('convert', pg_temp.work(525, 'Time', jsonb_build_object('supplier', pg_temp.u(601), 'cost', 50))), '{}', 'an event becomes the time of a supplier');
+select is(pg_temp.stands(525), 'Time nobody', 'and is no member''s work any more, whoever it named');
 
 -- ── the next event ──
 insert into public.project_entries (id, workspace_id, project, kind, label, day, at_time, minutes, worker)

@@ -8,7 +8,7 @@
 --
 --   * An entry names its worker, a member of the business. 'add' takes it for time, an event and a partner; time and an event
 --     that name none belong to the caller, so what an app of the last release files stays on its writer's calendar. An event may
---     be sent with nobody. The time an event becomes is of whom is sent, else of whom the event names, else of the caller.
+--     be sent with nobody. What a supplier did names the supplier and no member: it is not the work of whoever files it. The time an event becomes is of whom is sent, else of whom the event names, else of the caller.
 --   * A partner row names a supplier or a member, one of the two. Neither gets an account, an invitation or a right by it.
 --   * An event may have no hour: it is a task of that day.
 --   * 'assign', 'done' and 'reopen' say who does an event and when it was done. Each may be sent twice; whoever assigns on an
@@ -25,7 +25,8 @@ alter table public.project_entries
   drop constraint project_entries_check,
   drop constraint project_entries_check3,
   add constraint project_entries_purchase_supplier check (kind <> 'Purchase' or supplier is not null),
-  add constraint project_entries_one_partner check (kind <> 'Partner' or num_nonnulls(supplier, worker) = 1),
+  add constraint project_entries_one_doer check (supplier is null or worker is null),
+  add constraint project_entries_one_partner check (kind <> 'Partner' or supplier is not null or worker is not null),
   add constraint project_entries_no_worker check (kind not in ('Sale', 'Purchase') or worker is null),
   add constraint project_entries_event_supplier check (kind <> 'Event' or supplier is null),
   add constraint project_entries_event_done check (kind = 'Event' or done_on is null);
@@ -37,7 +38,7 @@ comment on column public.project_entries.done_on is 'The day an event was done; 
 alter table public.project_entries disable trigger zz_system_columns_stamp;
 update public.project_entries e set worker = m.id from public.members m
  where m.workspace_id = e.workspace_id and m.user_id = e.created_by_user and m.status = 'active' and not m.is_kiosk
-   and e.kind in ('Time', 'Event') and e.worker is null;
+   and e.kind in ('Time', 'Event') and e.supplier is null and e.worker is null;
 alter table public.project_entries enable trigger zz_system_columns_stamp;
 
 -- restates 1389
@@ -66,9 +67,9 @@ begin
   when entry and data->>'minutes' is null then '{"field": "minutes", "reason": "missing"}'
   when entry and data->>'kind' in ('Time','Sale') and data->>'sell' is null then '{"field": "sell", "reason": "missing"}'
   when entry and data->>'supplier' is null and (data->>'kind'='Purchase' or data->>'kind'='Partner' and data->>'worker' is null) then '{"field": "supplier", "reason": "missing"}'
-  when entry and data->>'kind'='Time' and data ? 'worker' and data->>'worker' is null then '{"field": "worker", "reason": "missing"}'
-  when entry and data->>'kind'='Partner' and data->>'worker' is not null and data->>'supplier' is not null then '{"field": "worker", "reason": "not_both"}'
+  when entry and data->>'kind'='Time' and data->>'supplier' is null and data ? 'worker' and data->>'worker' is null then '{"field": "worker", "reason": "missing"}'
   when entry and data->>'kind' in ('Sale','Purchase') and data->>'worker' is not null then '{"field": "worker", "reason": "unexpected"}'
+  when entry and data->>'worker' is not null and data->>'supplier' is not null then '{"field": "worker", "reason": "not_both"}'
   -- a category picked from the list replaces the text beside it, so only a typed one is measured
   when not entry and nullif(data->>'category_id','') is null and length(trim(data->>'category'))>60 then '{"field": "category", "reason": "too_long"}'
   when not entry and (data->>'ends')::date<(data->>'starts')::date then '{"field": "ends", "reason": "before_start"}'
@@ -284,7 +285,7 @@ begin
   perform public.project_fields_check(w,op,data);
   -- a worker who left may stay on the time their event becomes
   if wid is not null and wid is distinct from e.worker and not employed then perform public.refuse('DKG11', '{"field": "worker", "reason": "unknown"}'::jsonb, 'unknown worker'); end if;
-  if data->>'kind' in ('Time','Event') and not data ? 'worker' then wid:=coalesce(e.worker,case when not me.is_kiosk then me.id end); end if;
+  if data->>'kind' in ('Time','Event') and sid is null and not data ? 'worker' then wid:=coalesce(e.worker,case when not me.is_kiosk then me.id end); end if;
   insert into public.project_entries(id,workspace_id,project,kind,label,supplier,worker,day,at_time,minutes,sell,cost,cost_net)
    values(key_id,w,p.id,data->>'kind',data->>'label',sid,wid,(data->>'day')::date,(data->>'at_time')::timestamptz,
     (data->>'minutes')::int,(data->>'sell')::numeric,(data->>'cost')::numeric,(data->>'cost_net')::numeric)

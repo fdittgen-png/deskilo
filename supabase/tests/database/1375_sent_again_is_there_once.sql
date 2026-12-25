@@ -118,7 +118,7 @@ insert into public.freelance_projects (id, workspace_id, customer, title, catego
 create function pg_temp.work(p_id int, p_by int, p_kind text, p_hour int, p_supplier uuid default null) returns void language sql as $$
   select pg_temp.act(p_by);
   insert into public.project_entries (id, workspace_id, project, kind, label, supplier, worker, day, at_time, minutes, sell, cost)
-  select pg_temp.u(p_id), pg_temp.u(101), pg_temp.u(802), p_kind, 'Work ' || p_id, p_supplier, case when p_kind in ('Time', 'Event') then pg_temp.u(200 + p_by) end, (t at time zone 'Europe/Paris')::date, t, 60, case when p_kind in ('Time', 'Sale') then 80 end, case when p_supplier is not null then 50 end
+  select pg_temp.u(p_id), pg_temp.u(101), pg_temp.u(802), p_kind, 'Work ' || p_id, p_supplier, case when p_kind in ('Time', 'Event') and p_supplier is null then pg_temp.u(200 + p_by) end, (t at time zone 'Europe/Paris')::date, t, 60, case when p_kind in ('Time', 'Sale') then 80 end, case when p_supplier is not null then 50 end
     from (select date_trunc('day', now()) + make_interval(days => 20, hours => p_hour)) x(t) $$;
 select pg_temp.work(811, 2, 'Time', 8), pg_temp.work(812, 2, 'Event', 10), pg_temp.work(813, 1, 'Time', 12), pg_temp.work(814, 2, 'Time', 14, pg_temp.u(801)), pg_temp.work(815, 2, 'Sale', 16);
 select is((select count(*)::int from jsonb_array_elements(public.me_calendar_page(pg_temp.u(2), date_trunc('day', now()) + interval '20 days', date_trunc('day', now()) + interval '21 days', null, null, 500) -> 'items') i where i ->> 'kind' = 'project'),
