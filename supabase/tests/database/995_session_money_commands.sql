@@ -98,11 +98,11 @@ insert into public.session_practitioner_hours (workspace_id, practitioner_id, we
 select pg_temp.u(101), pg_temp.u(502), d, null, '09:00', '18:00', true from generate_series(1, 7) d;
 insert into public.session_entitlement_products (id, workspace_id, kind, name, sessions, validity_days, category_ids, price_minor, currency)
 values (pg_temp.u(901), pg_temp.u(101), 'session_pass', 'Three classes', 3, 180, '{}', 10000, 'EUR');
--- 701 to 706: classes at 20.00 on the days to come; 707 costs nothing
+-- 701 to 706: classes at 20.00 on the days to come, whatever the hour is now: the course below has the same room at 05.00; 707 costs nothing
 insert into public.sessions (id, workspace_id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, origin, state, offered_price_minor, currency)
 select pg_temp.u(700 + n), pg_temp.u(101), pg_temp.u(301), pg_temp.u(501), pg_temp.u(401), d.at, d.at + interval '1 hour', 12, 'single', 'scheduled',
        case when n < 7 then 2000 end, case when n < 7 then 'EUR' end
-  from generate_series(1, 7) n cross join lateral (select date_trunc('hour', now()) + make_interval(days => 3 + n) as at) d;
+  from generate_series(1, 7) n cross join lateral (select ((now() at time zone 'Europe/Paris')::date + 3 + n + time '20:00') at time zone 'Europe/Paris' as at) d;
 
 -- ── a place with an invoice of its own, moved by the desk ──
 do $$ declare v text; begin
