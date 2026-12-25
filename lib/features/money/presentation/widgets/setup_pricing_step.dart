@@ -37,8 +37,11 @@ import '../../domain/package.dart';
 import '../../domain/subscription_levels.dart';
 import '../../providers/credit_providers.dart';
 import '../../providers/money_providers.dart';
+import 'billing_one_fee.dart';
+import 'setup_one_fee_step.dart';
 import 'setup_price_list.dart';
 
+/// The step "prices": the levels a business with places offers, or the one fee of a business without.
 class SetupPricingStep extends ConsumerWidget {
   const SetupPricingStep({
     super.key,
@@ -65,6 +68,16 @@ class SetupPricingStep extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final bands = ref.watch(feeBandsProvider);
+    // whether one amount is all to ask is known from the fees alone, so nothing else is read before
+    if (!hasPlaces && bands.isLoading && !bands.hasValue) return const LoadingView();
+    if (bands.value case final stored? when BillingOneFee.asked(places: hasPlaces, bands: stored)) {
+      return SetupOneFeeStep(
+        workspaceId: workspaceId,
+        currencyCode: currencyCode,
+        stored: stored.firstOrNull,
+        draft: draft,
+      );
+    }
     final levels = ref.watch(subscriptionLevelsProvider);
     final packages = ref.watch(allPackagesProvider);
     final carnets = carnetsOn

@@ -146,7 +146,8 @@ void main() {
   testWidgets('a clean workspace reaches a first booking, reload included', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(900, 1600);
+    // narrow enough that a step opens as a page of its own, by the button on its card
+    tester.view.physicalSize = const Size(800, 1600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final space = _Space();

@@ -179,7 +179,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     financeHostsFromMe, financeHomeFromMe, demoFinanceCommands(fixture), demoBilledFinanceCommands(fixture),
     ...memberRolesFromFeatures, ...overviewTodayFromFeatures, // #4690 #4935
     ...attentionFromFeatures, // what needs you, from the features that own the work
-    countryChoiceNoticeFromMoney, usualVatRatesFromMoney, setupStepValuesFromFeatures, // a country's coverage, the guide's values
+    countryChoiceNoticeFromMoney, usualVatRatesFromMoney, setupStepValuesFromFeatures, // the guide's values
     // #4167 — My businesses names the person's production spaces.
     businessWorkspacesFromApp,
     // #4426 — the money screens offer the business's day.

@@ -357,8 +357,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
     final rates = ref.watch(vatRatesProvider).value ?? const <VatRate>[]; // empty-ok: an unread rate shows no "incl. VAT" helper, never a wrong one
     final features = ref.watch(enabledFeaturesSyncProvider);
     final places = features.contains(WorkspaceFeature.placeBooking);
-    // without places one stored fee is the same for everybody; several stay a table, so none is lost
-    final oneFee = !places && widget.bands.length <= 1 && _bands.length == 1;
+    final oneFee = BillingOneFee.asked(places: places, bands: widget.bands) && _bands.length == 1;
     // #537 -- the one VAT fact this whole page's prices share: they are GROSS, taxed at the tariff's rate
     // (#542: configurable, default = the workspace default).
     final vatHint = BillingVatHint(chargesVat: chargesVat, rates: rates, tariffRateId: _tariffVatRateId);
