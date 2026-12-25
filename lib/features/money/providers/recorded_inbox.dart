@@ -31,6 +31,34 @@ InboxDocument recordingInboxDocument(InboxDocument document, Map<String, String>
     taxCents: document.taxCents,
     dueDate: document.dueDate,
     purchaseId: document.purchaseId,
+    isDelivered: document.isDelivered,
+    isFile: document.isFile,
+    checkReasons: document.checkReasons,
+    origins: document.origins,
+  );
+}
+
+/// [entry] with its seller, its accounts and the numbers it names invented; the words of its lines, its days and its amounts stay. What is
+/// saved is made of the entry as the server sent it.
+LinkedInvoiceEntry recordingLinkedInvoice(LinkedInvoiceEntry entry, Map<String, String> keys, Map<String, String> parties) {
+  LinkedRecord? named(LinkedRecord? r) => r == null ? null : (id: r.id, number: recordingReference(r.number), state: r.state);
+  final document = recordingInboxDocument(entry.document, keys, parties);
+  // the first account is the one the supplier's own page invents
+  final key = keys[document.supplierId] ?? document.supplierId ?? document.supplierName;
+  return LinkedInvoiceEntry(
+    document: document,
+    lines: entry.lines,
+    supplierName: entry.supplierName.isEmpty ? '' : document.supplierName,
+    orderReference: recordingReference(entry.orderReference),
+    order: named(entry.order),
+    creditedNumber: recordingReference(entry.creditedNumber),
+    creditedPurchase: named(entry.creditedPurchase),
+    purchase: entry.purchase,
+    account: entry.account,
+    accounts: [
+      for (final (i, a) in entry.accounts.indexed)
+        (account: recordingAccount(i == 0 ? key : '$key $i', a.account), bankCode: a.bankCode.isEmpty ? '' : recordingReference(a.bankCode)),
+    ],
   );
 }
 

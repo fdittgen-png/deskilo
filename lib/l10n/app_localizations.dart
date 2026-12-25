@@ -3571,6 +3571,35 @@ abstract class AppLocalizations {
   /// **'Yours'**
   String get attentionKindYours;
 
+  /// Line of What needs you: one delivered credit note (number: a reference; amount: arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note {number} from {seller} · {amount}'**
+  String attentionLinkedCredit(String number, String seller, String amount);
+
+  /// Line of What needs you: one delivered invoice without a due day (number: a reference; amount: arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {number} from {seller} · {amount}'**
+  String attentionLinkedInvoice(String number, String seller, String amount);
+
+  /// Line of What needs you: one delivered invoice with its due day (number: a reference; amount: arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {number} from {seller} · {amount} · due {day}'**
+  String attentionLinkedInvoiceDue(
+    String number,
+    String seller,
+    String amount,
+    String day,
+  );
+
+  /// Line of What needs you: several delivered invoices wait
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Take over 1 invoice of a linked business} other{Take over {count} invoices of linked businesses}}'**
+  String attentionLinkedInvoices(int count);
+
   /// What needs you: the line for cycle counts whose due day has come
   ///
   /// In en, this message translates to:
@@ -3712,7 +3741,7 @@ abstract class AppLocalizations {
   /// What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed.
   ///
   /// In en, this message translates to:
-  /// **'{part, select, purchaseApprovals{The purchase documents to decide could not be read} settlementReviews{The settlement reports kept for review could not be read} eInvoiceInbox{The supplier e-invoices received could not be read} bankLines{The bank movements to match could not be read} vatReturns{The VAT returns could not be read} openClassPlaces{The class places still open could not be read} accountingConnections{The accounting connections could not be read} other{A part of this list could not be read}}'**
+  /// **'{part, select, linkedInvoices{The invoices of linked businesses could not be read} purchaseApprovals{The purchase documents to decide could not be read} settlementReviews{The settlement reports kept for review could not be read} eInvoiceInbox{The supplier e-invoices could not be read} bankLines{The bank movements to match could not be read} vatReturns{The VAT returns could not be read} openClassPlaces{The class places still open could not be read} accountingConnections{The accounting connections could not be read} other{A part of this list could not be read}}'**
   String attentionUnreadMoney(String part);
 
   /// What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id
@@ -24468,6 +24497,30 @@ abstract class AppLocalizations {
   /// **'Before sending through {channel}, add:'**
   String eInvoiceChannelGapsTitle(String channel);
 
+  /// To check: a reason this version of the app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Look at this invoice closely before you take it over.'**
+  String get eInvoiceCheckOther;
+
+  /// To check: the file and the delivered invoice name different accounts
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice came twice, with different accounts to pay to.'**
+  String get eInvoiceCheckPayTo;
+
+  /// To check: an entry of the inbox has the same number
+  ///
+  /// In en, this message translates to:
+  /// **'Another invoice with this number is already here.'**
+  String get eInvoiceCheckSameNumber;
+
+  /// To check: the tax number differs from the supplier record
+  ///
+  /// In en, this message translates to:
+  /// **'The tax number on this invoice is not the one you have recorded for this supplier.'**
+  String get eInvoiceCheckTaxNumber;
+
   /// #2358 field: seller contact e-mail
   ///
   /// In en, this message translates to:
@@ -24888,6 +24941,24 @@ abstract class AppLocalizations {
   /// **'E-invoicing obligations in your country:'**
   String get eInvoiceMandateTitle;
 
+  /// Where a received invoice came from: both ways
+  ///
+  /// In en, this message translates to:
+  /// **'From the linked business and as a file'**
+  String get eInvoiceOriginBoth;
+
+  /// Where a received invoice came from: a file
+  ///
+  /// In en, this message translates to:
+  /// **'As a file'**
+  String get eInvoiceOriginFile;
+
+  /// Where a received invoice came from: sent by the linked business
+  ///
+  /// In en, this message translates to:
+  /// **'From the linked business'**
+  String get eInvoiceOriginLinked;
+
   /// #3932 connector name
   ///
   /// In en, this message translates to:
@@ -25139,6 +25210,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Test environment (UAT)'**
   String get eInvoiceTestFieldsTitle;
+
+  /// Heading of what a person should look at on a received invoice
+  ///
+  /// In en, this message translates to:
+  /// **'To check'**
+  String get eInvoiceToCheck;
 
   /// the server could not store an uploaded PDF
   ///
@@ -48031,11 +48108,131 @@ abstract class AppLocalizations {
   /// **'Yours'**
   String get linkedDetailsYours;
 
+  /// A delivered credit note whose bill was not found (number: a reference)
+  ///
+  /// In en, this message translates to:
+  /// **'It corrects invoice {number}, and no approved bill of this seller has that number. Choose the bill.'**
+  String linkedInvoiceCreditBillMissing(String number);
+
+  /// A delivered credit note that names no invoice
+  ///
+  /// In en, this message translates to:
+  /// **'It names no invoice. Choose the bill it corrects.'**
+  String get linkedInvoiceCreditNoBill;
+
+  /// Title of the page of a delivered credit note (number: a reference)
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note {number} from {seller}'**
+  String linkedInvoiceCreditTitle(String number, String seller);
+
+  /// Beside an invoice of a linked business that names an account its seller was never paid on
+  ///
+  /// In en, this message translates to:
+  /// **'New account. Ask {seller} before you pay.'**
+  String linkedInvoiceNewAccount(String seller);
+
+  /// A delivered invoice was not read
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice could not be opened. Try again.'**
+  String get linkedInvoiceNotRead;
+
+  /// A refusal without a sentence of its own
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice was not taken over.'**
+  String get linkedInvoiceNotTaken;
+
+  /// Marks a delivered line whose VAT rate this business lacks (line: the words of the line; its place, already formatted, where it has none)
+  ///
+  /// In en, this message translates to:
+  /// **'{line}: your business has no VAT rate of {rate}. The seller’s amounts stay as they are; check this line.'**
+  String linkedInvoiceRateUnknown(String line, String rate);
+
+  /// For a person without the right to manage purchases
+  ///
+  /// In en, this message translates to:
+  /// **'You can read this invoice. A person who manages the purchases takes it over.'**
+  String get linkedInvoiceReadOnly;
+
+  /// Refusal: the request id conflicts
+  ///
+  /// In en, this message translates to:
+  /// **'This request was used for something else. Close the page and open the invoice again.'**
+  String get linkedInvoiceRefusedBusy;
+
+  /// Refusal: already decided
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody has already decided on this invoice.'**
+  String get linkedInvoiceRefusedDecided;
+
+  /// Refusal: unknown entry or missing right
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice is not here any more, or you may not manage the purchases.'**
+  String get linkedInvoiceRefusedGone;
+
+  /// Refusal: the purchases are off
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases are switched off in this business. Switch them on to take the invoice over.'**
+  String get linkedInvoiceRefusedPurchasesOff;
+
+  /// Refusal: the reference is recorded
+  ///
+  /// In en, this message translates to:
+  /// **'A purchase of this supplier with this number is recorded already. Look for it in the purchases.'**
+  String get linkedInvoiceRefusedRecorded;
+
+  /// Refusal: another supplier
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice belongs to another supplier.'**
+  String get linkedInvoiceRefusedSupplier;
+
   /// Sends an invoice issued before the link to the linked business, under More.
   ///
   /// In en, this message translates to:
   /// **'Send to {business}'**
   String linkedInvoiceSendTo(String business);
+
+  /// Button: the delivered invoice becomes a draft purchase
+  ///
+  /// In en, this message translates to:
+  /// **'Take over'**
+  String get linkedInvoiceTakeOver;
+
+  /// Said once a delivered invoice was taken over (number: a reference)
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {number} is now a draft purchase.'**
+  String linkedInvoiceTaken(String number);
+
+  /// Said when another person was first
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody has already taken this invoice over. This is the draft.'**
+  String get linkedInvoiceTakenAlready;
+
+  /// A delivered line that states VAT without a rate (line: the words of the line; its place, already formatted, where it has none)
+  ///
+  /// In en, this message translates to:
+  /// **'{line}: the seller states {tax} of VAT without its rates. It is kept as it stands.'**
+  String linkedInvoiceTaxWithoutRate(String line, String tax);
+
+  /// Title of the page of a delivered invoice (number: a reference)
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {number} from {seller}'**
+  String linkedInvoiceTitle(String number, String seller);
+
+  /// Heading of the delivered invoices on the page of purchases
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices from linked businesses'**
+  String get linkedInvoicesTitle;
 
   /// Stands where the charge of a rental would be while there is none.
   ///
@@ -48060,6 +48257,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{document}:'**
   String linkedWriteAbout(String document);
+
+  /// The button that leaves the invoice for the conversation the message went to.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the conversation'**
+  String get linkedWriteConversation;
 
   /// The door to write a message to the linked business while its name is hidden, and the title of that task.
   ///
@@ -48114,6 +48317,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send'**
   String get linkedWriteSend;
+
+  /// Said on an invoice of a linked business after a message about it was sent; the invoice stays open.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message was sent.'**
+  String get linkedWriteSent;
 
   /// The button and the title of the task that writes to the linked business.
   ///

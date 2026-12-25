@@ -1034,6 +1034,10 @@
   "attentionKindSpoken": "{kind}, {count, plural, one{{count} ligne} other{{count} lignes}}",
   "attentionKindWork": "Le travail qui attend",
   "attentionKindYours": "Pour vous",
+  "attentionLinkedCredit": "Avoir {number} de {seller} · {amount}",
+  "attentionLinkedInvoice": "Facture {number} de {seller} · {amount}",
+  "attentionLinkedInvoiceDue": "Facture {number} de {seller} · {amount} · échéance {day}",
+  "attentionLinkedInvoices": "{count, plural, one{Reprendre {count} facture d’une entreprise liée} other{Reprendre {count} factures d’entreprises liées}}",
   "attentionMakeStockCounts": "{count, plural, one{Faire {count} comptage tournant arrivé à échéance} other{Faire {count} comptages tournants arrivés à échéance}}",
   "@attentionMakeStockCounts": {
     "description": "What needs you: the line for cycle counts whose due day has come"
@@ -1107,7 +1111,7 @@
       }
     }
   },
-  "attentionUnreadMoney": "{part, select, purchaseApprovals{Les documents d’achat à décider n’ont pas pu être lus} settlementReviews{Les relevés de règlement mis en attente n’ont pas pu être lus} eInvoiceInbox{Les factures électroniques fournisseur reçues n’ont pas pu être lues} bankLines{Les mouvements bancaires à rapprocher n’ont pas pu être lus} vatReturns{Les déclarations de TVA n’ont pas pu être lues} openClassPlaces{Les places de cours à régler n’ont pas pu être lues} accountingConnections{Les liaisons comptables n’ont pas pu être lues} other{Une partie de cette liste n’a pas pu être lue}}",
+  "attentionUnreadMoney": "{part, select, linkedInvoices{Les factures des entreprises liées n’ont pas pu être lues} purchaseApprovals{Les documents d’achat à décider n’ont pas pu être lus} settlementReviews{Les relevés de règlement mis en attente n’ont pas pu être lus} eInvoiceInbox{Les factures électroniques fournisseur reçues n’ont pas pu être lues} bankLines{Les mouvements bancaires à rapprocher n’ont pas pu être lus} vatReturns{Les déclarations de TVA n’ont pas pu être lues} openClassPlaces{Les places de cours à régler n’ont pas pu être lues} accountingConnections{Les liaisons comptables n’ont pas pu être lues} other{Une partie de cette liste n’a pas pu être lue}}",
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
@@ -8483,6 +8487,10 @@
       }
     }
   },
+  "eInvoiceCheckOther": "Regardez bien cette facture avant de la reprendre.",
+  "eInvoiceCheckPayTo": "Cette facture est arrivée deux fois, avec des comptes à payer différents.",
+  "eInvoiceCheckSameNumber": "Une autre facture avec ce numéro est déjà là.",
+  "eInvoiceCheckTaxNumber": "Le numéro fiscal de cette facture n’est pas celui que vous avez enregistré pour ce fournisseur.",
   "eInvoiceContactEmailField": "E-mail du contact facturation",
   "@eInvoiceContactEmailField": {
     "description": "#2358 field: seller contact e-mail"
@@ -8749,6 +8757,9 @@
   "@eInvoiceMandateTitle": {
     "description": "#2358 e-invoice sheet: header above the mandate calendar"
   },
+  "eInvoiceOriginBoth": "De l’entreprise liée et par fichier",
+  "eInvoiceOriginFile": "Par fichier",
+  "eInvoiceOriginLinked": "De l’entreprise liée",
   "eInvoiceProviderEsVerifactu": "Verifactu (AEAT)",
   "@eInvoiceProviderEsVerifactu": {
     "description": "#3932 connector name"
@@ -8876,6 +8887,7 @@
   "@eInvoiceTestFieldsTitle": {
     "description": "#3882 e-invoice config: the test-environment fields of the chosen connector"
   },
+  "eInvoiceToCheck": "À vérifier",
   "eInvoiceUploadFailed": "Le PDF n’a pas pu être ajouté. Réessayez.",
   "eInvoiceUploadFeatureOff": "La facturation électronique est désactivée ici. Rien n’a été ajouté.",
   "eInvoiceUploadFileTypes": "Facture électronique (XML ou PDF)",
@@ -17427,11 +17439,32 @@
   "linkedDetailsUse": "Utiliser les siennes",
   "linkedDetailsVat": "Facture la TVA",
   "linkedDetailsYours": "Les vôtres",
+  "linkedInvoiceCreditBillMissing": "Il corrige la facture {number}, et aucune facture approuvée de ce vendeur ne porte ce numéro. Choisissez la facture.",
+  "linkedInvoiceCreditNoBill": "Il ne cite aucune facture. Choisissez la facture qu’il corrige.",
+  "linkedInvoiceCreditTitle": "Avoir {number} de {seller}",
+  "linkedInvoiceNewAccount": "Nouveau compte. Demandez à {seller} avant de payer.",
+  "linkedInvoiceNotRead": "La facture n’a pas pu être ouverte. Réessayez.",
+  "linkedInvoiceNotTaken": "La facture n’a pas été reprise.",
+  "linkedInvoiceRateUnknown": "{line} : votre entreprise n’a pas de taux de TVA de {rate}. Les montants du vendeur restent tels quels ; vérifiez cette ligne.",
+  "linkedInvoiceReadOnly": "Vous pouvez lire cette facture. Une personne qui gère les achats la reprend.",
+  "linkedInvoiceRefusedBusy": "Cette demande a déjà servi à autre chose. Fermez la page et rouvrez la facture.",
+  "linkedInvoiceRefusedDecided": "Une décision a déjà été prise sur cette facture.",
+  "linkedInvoiceRefusedGone": "Cette facture n’est plus là, ou vous ne pouvez pas gérer les achats.",
+  "linkedInvoiceRefusedPurchasesOff": "Les achats sont désactivés dans cette entreprise. Activez-les pour reprendre la facture.",
+  "linkedInvoiceRefusedRecorded": "Un achat chez ce fournisseur avec ce numéro est déjà enregistré. Cherchez-le dans les achats.",
+  "linkedInvoiceRefusedSupplier": "Cette facture appartient à un autre fournisseur.",
   "linkedInvoiceSendTo": "Envoyer à {business}",
+  "linkedInvoiceTakeOver": "Reprendre",
+  "linkedInvoiceTaken": "La facture {number} est maintenant un brouillon d’achat.",
+  "linkedInvoiceTakenAlready": "Quelqu’un a déjà repris cette facture. Voici le brouillon.",
+  "linkedInvoiceTaxWithoutRate": "{line} : le vendeur indique {tax} de TVA sans les taux. Elle est conservée telle quelle.",
+  "linkedInvoiceTitle": "Facture {number} de {seller}",
+  "linkedInvoicesTitle": "Factures d’entreprises liées",
   "linkedRentalsNoCharge": "pas encore de frais",
   "linkedRentalsSpan": "Du {from} au {until}",
   "linkedRentalsTitle": "Ce que vous louez aux entreprises liées",
   "linkedWriteAbout": "{document} :",
+  "linkedWriteConversation": "Ouvrir la conversation",
   "linkedWriteDoor": "Écrire",
   "linkedWriteEmpty": "Veuillez d’abord écrire un message.",
   "linkedWriteEnded": "Le lien avec cette entreprise a pris fin. Rien n’a été envoyé.",
@@ -17441,6 +17474,7 @@
   "linkedWriteLimit": "Vous avez envoyé beaucoup de messages en peu de temps. Rien n’a été envoyé. Veuillez réessayer plus tard.",
   "linkedWriteMaybeSent": "Aucune réponse n’est arrivée. Votre message est peut-être parvenu. Veuillez regarder dans vos messages avant de l’envoyer à nouveau.",
   "linkedWriteSend": "Envoyer",
+  "linkedWriteSent": "Votre message a été envoyé.",
   "linkedWriteTo": "Écrire à {business}",
   "linkedWriteUnreachable": "Vous ne pouvez pas écrire à cette personne. Rien n’a été envoyé.",
   "listCoversSeats": "{count, plural, one{{count} place} other{{count} places}}",

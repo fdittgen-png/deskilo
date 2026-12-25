@@ -3,9 +3,12 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'einvoice_delivery.dart';
 import 'einvoice_original.dart';
 import 'inbound_einvoice.dart';
+import 'linked_invoice.dart';
 
 export 'einvoice_delivery.dart';
 export 'einvoice_original.dart';
+export 'linked_invoice.dart';
+export 'purchase_draft.dart' show PurchaseDraft;
 
 /// #2358 — where a decision stands.
 enum InboxStatus {
@@ -15,6 +18,38 @@ enum InboxStatus {
 
   static InboxStatus of(String? s) =>
       values.firstWhere((v) => v.name == s, orElse: () => received);
+}
+
+/// How an invoice came into the inbox. One entry can have come both ways.
+enum InboxOrigin {
+  /// A linked business sent it when it issued it.
+  linked,
+
+  /// Somebody added its file, or the platform handed it over.
+  file,
+}
+
+/// What a person should look at before an invoice of the inbox is taken over.
+enum InboxCheck {
+  /// Another entry has this number.
+  sameNumber('same_number'),
+
+  /// Its tax number is not the one of the supplier's record.
+  taxNumber('tax_number'),
+
+  /// It came twice, with different accounts to pay to.
+  payTo('pay_to'),
+
+  /// A reason this version of the app does not know.
+  unknown('');
+
+  const InboxCheck(this.wire);
+
+  /// The server's word for it.
+  final String wire;
+
+  /// Reads the server's word.
+  static InboxCheck of(String word) => values.firstWhere((v) => v.wire == word, orElse: () => unknown);
 }
 
 /// One supplier invoice in the inbox (`einvoice_inbox`, 0415), without the
@@ -36,10 +71,19 @@ class InboxDocument {
     this.taxCents,
     this.dueDate,
     this.purchaseId,
+    this.isDelivered = false,
+    this.isFile = true,
+    this.checkReasons = const [],
+    this.origins = const {InboxOrigin.file},
   });
 
+  /// Reads a row of the inbox. A server without the linked channel gives neither its origin nor what is to be checked.
   factory InboxDocument.fromRow(Object? raw) {
     final r = JsonReader.of(raw, context: 'einvoice_inbox');
+    final origin = r.stringOrNull('origin');
+    final delivered = origin == 'linked' || r.stringOrNull('source_invoice_id') != null;
+    // the list reads the syntax of the file, the page is told that there is one
+    final hasFile = origin == 'file' || r.stringOrNull('syntax') != null || r.boolOr('has_file', fallback: false);
     return InboxDocument(
       id: r.string('id'),
       number: r.stringOr('invoice_number'),
@@ -56,6 +100,10 @@ class InboxDocument {
       netCents: r.intOrNull('net_cents'),
       taxCents: r.intOrNull('tax_cents'),
       dueDate: r.stringOrNull('due_date'),
+      isDelivered: delivered,
+      isFile: origin != 'linked',
+      checkReasons: [for (final word in r.strings('check_reasons')) InboxCheck.of(word)],
+      origins: origin == null ? const {} : {if (delivered) InboxOrigin.linked, if (hasFile) InboxOrigin.file},
     );
   }
 
@@ -86,6 +134,18 @@ class InboxDocument {
   /// (`purchase_sources`); null while it funds none.
   final String? purchaseId;
 
+  /// Whether a linked business sent it, also where the same invoice came as a file.
+  final bool isDelivered;
+
+  /// Whether it came as a file first; one that was sent first and got its file later is counted as sent.
+  final bool isFile;
+
+  /// What a person should look at before it is taken over; it blocks nothing.
+  final List<InboxCheck> checkReasons;
+
+  /// Where it came from, both ways where it came both ways; empty where the server does not say.
+  final Set<InboxOrigin> origins;
+
   /// A credit note (UNTDID 381 or 384), not an invoice.
   bool get isCreditNote => documentType == '381' || documentType == '384';
 
@@ -110,6 +170,10 @@ class InboxDocument {
     taxCents: taxCents,
     dueDate: dueDate,
     purchaseId: purchaseId ?? this.purchaseId,
+    isDelivered: isDelivered,
+    isFile: isFile,
+    checkReasons: checkReasons,
+    origins: origins,
   );
 }
 
@@ -142,7 +206,8 @@ class InboxCandidate {
 }
 
 /// The inbox of a business: its documents, the decisions on them, what the platform handed over for it, and the originals.
-abstract interface class EInvoiceInboxRepository implements EInvoiceDeliveryRepository, EInvoiceOriginalsRepository {
+abstract interface class EInvoiceInboxRepository
+    implements EInvoiceDeliveryRepository, EInvoiceOriginalsRepository, LinkedInvoiceInbox {
   Future<List<InboxDocument>> fetchInbox(String workspaceId);
 
   /// Stores [xml] with what the parser read; throws when the server

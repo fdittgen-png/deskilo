@@ -110,6 +110,17 @@ class FakePartyLinkRepository implements PartyLinkRepository, FakeLinkSide {
     ),
   );
 
+  /// The supplier of [host] that is the business [target] by a confirmed link; null without one. It asks nobody's right: a
+  /// delivery reads it for the seller, who sees nothing of it.
+  String? supplierLinkedTo(String host, String target) => [
+    for (final l in _links)
+      if (l.host == host &&
+          l.link.kind == PartyLinkKind.supplier &&
+          l.link.targetWorkspaceId == target &&
+          l.link.state == BillingPartyLinkState.confirmed)
+        l.link.subjectId,
+  ].firstOrNull;
+
   @override
   Future<List<PartyLink>> linksOf(String workspaceId, PartyLinkKind kind) async {
     if (!await mayManage(workspaceId, kind)) _refuse(BillingPartyLinkRefusalKind.notAllowed);

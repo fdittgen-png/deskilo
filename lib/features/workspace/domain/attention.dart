@@ -113,6 +113,9 @@ enum AttentionAction {
   /// Match or reject the supplier e-invoices received.
   reviewEInvoices,
 
+  /// Take over the invoices linked businesses sent; [Attention.document] names the one, when it is one.
+  takeOverInvoices,
+
   /// Match the bank movements still waiting for a person.
   matchBankLines,
 
@@ -191,6 +194,7 @@ class Attention {
     this.dueOn,
     this.waits = const {},
     this.owed,
+    this.document,
   });
 
   /// A row saying that the source [sourceId] could not be read, with a
@@ -243,6 +247,9 @@ class Attention {
   /// What the things the line counts owe together, for a line that says a sum
   /// beside its number; null for every other line.
   final AttentionSum? owed;
+
+  /// The one invoice or credit note the line is about, so that it names it; null for every other line.
+  final AttentionDocument? document;
 
   /// The stable identity of this line: its row key, and what tells two
   /// copies of it apart from two different lines.
@@ -318,6 +325,9 @@ typedef AttentionSubject = ({String memberId, int? amountMinor, DateTime? on});
 
 /// An amount a line says, in the minor units of its [currency].
 typedef AttentionSum = ({int minor, String currency});
+
+/// A document another business sent: its number, who sent it, what it comes to, when it is due and whether it is a credit note.
+typedef AttentionDocument = ({String number, String sender, AttentionSum total, DateTime? dueOn, bool isCredit});
 
 /// The lines in the order a person should meet them.
 ///

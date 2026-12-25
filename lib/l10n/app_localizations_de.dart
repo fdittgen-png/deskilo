@@ -2311,6 +2311,37 @@ class AppLocalizationsDe extends AppLocalizations {
   String get attentionKindYours => 'Für Sie';
 
   @override
+  String attentionLinkedCredit(String number, String seller, String amount) {
+    return 'Gutschrift $number von $seller · $amount';
+  }
+
+  @override
+  String attentionLinkedInvoice(String number, String seller, String amount) {
+    return 'Rechnung $number von $seller · $amount';
+  }
+
+  @override
+  String attentionLinkedInvoiceDue(
+    String number,
+    String seller,
+    String amount,
+    String day,
+  ) {
+    return 'Rechnung $number von $seller · $amount · fällig $day';
+  }
+
+  @override
+  String attentionLinkedInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Rechnungen verbundener Betriebe übernehmen',
+      one: '1 Rechnung eines verbundenen Betriebs übernehmen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionMakeStockCounts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2553,6 +2584,8 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String attentionUnreadMoney(String part) {
     String _temp0 = intl.Intl.selectLogic(part, {
+      'linkedInvoices':
+          'Die Rechnungen verbundener Betriebe konnten nicht gelesen werden',
       'purchaseApprovals':
           'Die zu entscheidenden Einkaufsbelege konnten nicht gelesen werden',
       'settlementReviews': 'Die zur Prüfung zurückgehaltenen Abrechnungen konnten nicht gelesen werden',
@@ -16292,6 +16325,22 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get eInvoiceCheckOther =>
+      'Sehen Sie sich diese Rechnung genau an, bevor Sie sie übernehmen.';
+
+  @override
+  String get eInvoiceCheckPayTo =>
+      'Diese Rechnung kam zweimal, mit verschiedenen Konten für die Zahlung.';
+
+  @override
+  String get eInvoiceCheckSameNumber =>
+      'Eine andere Rechnung mit dieser Nummer ist schon da.';
+
+  @override
+  String get eInvoiceCheckTaxNumber =>
+      'Die Steuernummer auf dieser Rechnung ist nicht die, die Sie für diesen Lieferanten erfasst haben.';
+
+  @override
   String get eInvoiceContactEmailField => 'Kontakt-E-Mail für Rechnungen';
 
   @override
@@ -16546,6 +16595,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get eInvoiceMandateTitle => 'E-Rechnungspflichten in Ihrem Land:';
 
   @override
+  String get eInvoiceOriginBoth => 'Vom verknüpften Unternehmen und als Datei';
+
+  @override
+  String get eInvoiceOriginFile => 'Als Datei';
+
+  @override
+  String get eInvoiceOriginLinked => 'Vom verknüpften Unternehmen';
+
+  @override
   String get eInvoiceProviderEsVerifactu => 'Verifactu (AEAT)';
 
   @override
@@ -16696,6 +16754,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eInvoiceTestFieldsTitle => 'Testumgebung (UAT)';
+
+  @override
+  String get eInvoiceToCheck => 'Zu prüfen';
 
   @override
   String get eInvoiceUploadFailed =>
@@ -31463,9 +31524,93 @@ class AppLocalizationsDe extends AppLocalizations {
   String get linkedDetailsYours => 'Ihre Angaben';
 
   @override
+  String linkedInvoiceCreditBillMissing(String number) {
+    return 'Sie korrigiert Rechnung $number, und keine freigegebene Rechnung dieses Verkäufers hat diese Nummer. Wählen Sie die Rechnung.';
+  }
+
+  @override
+  String get linkedInvoiceCreditNoBill =>
+      'Sie nennt keine Rechnung. Wählen Sie die Rechnung, die sie korrigiert.';
+
+  @override
+  String linkedInvoiceCreditTitle(String number, String seller) {
+    return 'Gutschrift $number von $seller';
+  }
+
+  @override
+  String linkedInvoiceNewAccount(String seller) {
+    return 'Neues Konto. Fragen Sie $seller, bevor Sie zahlen.';
+  }
+
+  @override
+  String get linkedInvoiceNotRead =>
+      'Die Rechnung konnte nicht geöffnet werden. Versuchen Sie es erneut.';
+
+  @override
+  String get linkedInvoiceNotTaken => 'Die Rechnung wurde nicht übernommen.';
+
+  @override
+  String linkedInvoiceRateUnknown(String line, String rate) {
+    return '$line: Ihr Betrieb hat keinen Mehrwertsteuersatz von $rate. Die Beträge des Verkäufers bleiben unverändert; prüfen Sie diese Position.';
+  }
+
+  @override
+  String get linkedInvoiceReadOnly =>
+      'Sie können diese Rechnung lesen. Wer die Einkäufe verwaltet, übernimmt sie.';
+
+  @override
+  String get linkedInvoiceRefusedBusy =>
+      'Diese Anfrage wurde schon für etwas anderes verwendet. Schließen Sie die Seite und öffnen Sie die Rechnung erneut.';
+
+  @override
+  String get linkedInvoiceRefusedDecided =>
+      'Über diese Rechnung wurde schon entschieden.';
+
+  @override
+  String get linkedInvoiceRefusedGone =>
+      'Diese Rechnung ist nicht mehr da, oder Sie dürfen die Einkäufe nicht verwalten.';
+
+  @override
+  String get linkedInvoiceRefusedPurchasesOff =>
+      'Einkäufe sind in diesem Betrieb ausgeschaltet. Schalten Sie sie ein, um die Rechnung zu übernehmen.';
+
+  @override
+  String get linkedInvoiceRefusedRecorded =>
+      'Ein Einkauf bei diesem Lieferanten mit dieser Nummer ist schon erfasst. Suchen Sie ihn in den Einkäufen.';
+
+  @override
+  String get linkedInvoiceRefusedSupplier =>
+      'Diese Rechnung gehört zu einem anderen Lieferanten.';
+
+  @override
   String linkedInvoiceSendTo(String business) {
     return 'An $business senden';
   }
+
+  @override
+  String get linkedInvoiceTakeOver => 'Übernehmen';
+
+  @override
+  String linkedInvoiceTaken(String number) {
+    return 'Rechnung $number ist jetzt ein Einkaufsentwurf.';
+  }
+
+  @override
+  String get linkedInvoiceTakenAlready =>
+      'Jemand hat diese Rechnung schon übernommen. Das ist der Entwurf.';
+
+  @override
+  String linkedInvoiceTaxWithoutRate(String line, String tax) {
+    return '$line: Der Verkäufer nennt $tax Mehrwertsteuer ohne die Sätze. Sie bleibt, wie sie ist.';
+  }
+
+  @override
+  String linkedInvoiceTitle(String number, String seller) {
+    return 'Rechnung $number von $seller';
+  }
+
+  @override
+  String get linkedInvoicesTitle => 'Rechnungen verbundener Betriebe';
 
   @override
   String get linkedRentalsNoCharge => 'noch keine Kosten';
@@ -31482,6 +31627,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String linkedWriteAbout(String document) {
     return '$document:';
   }
+
+  @override
+  String get linkedWriteConversation => 'Zur Unterhaltung';
 
   @override
   String get linkedWriteDoor => 'Schreiben';
@@ -31513,6 +31661,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get linkedWriteSend => 'Senden';
+
+  @override
+  String get linkedWriteSent => 'Ihre Nachricht wurde gesendet.';
 
   @override
   String linkedWriteTo(String business) {

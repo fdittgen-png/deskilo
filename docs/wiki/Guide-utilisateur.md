@@ -3246,6 +3246,31 @@ Un fournisseur reprend une partie d'une facture, par exemple des marchandises qu
 
 **Voir aussi:** [Une facture fournisseur, de la saisie à l'approbation](#une-facture-fournisseur-de-la-saisie-à-lapprobation) · [Enregistrer une livraison](#enregistrer-une-livraison)
 
+<!-- anchor: user.money.purchases.linked -->
+### Une facture d’une entreprise liée
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une entreprise liée qui vous fournit vous envoie sa facture directement. Personne ne la ressaisit : vous la regardez, vous la reprenez, et elle devient un brouillon dans vos achats.
+
+**Étapes**
+
+1. La facture figure sous [Ce qui vous attend](https://fdittgen-png.github.io/deskilo/#/attention), avec son numéro, l’entreprise et le montant. Plusieurs factures y tiennent sur une seule ligne. Dans [Achats](https://fdittgen-png.github.io/deskilo/#/money/purchases), elles attendent sous **Factures d’entreprises liées**.
+2. Touchez la facture. La page est remplie avec les lignes, la TVA et l’échéance telles que le vendeur les indique, et le fournisseur est votre propre fiche de cette entreprise.
+3. Lisez ce qui est dit en haut : **À vérifier** et **Nouveau compte**, quand il y a quelque chose.
+4. Choisissez **Reprendre**. La facture est maintenant un brouillon d’achat, et sa page s’ouvre. De là, elle est envoyée pour approbation et payée comme toute autre facture.
+
+**Bon à savoir**
+
+- **À vérifier** nomme ce qu’il faut regarder : une autre facture avec ce numéro est déjà là, le numéro fiscal n’est pas celui que vous avez enregistré, ou la facture est arrivée deux fois avec des comptes à payer différents. Vous pouvez tout de même reprendre la facture.
+- **Nouveau compte.** L’application dit **Nouveau compte. Demandez à … avant de payer** avec le nom de l’entreprise quand vous n’avez encore décidé d’aucune facture de cette entreprise avec ce compte. Demandez par un moyen que vous connaissez déjà, pas avec les coordonnées de la facture. **Écrire** envoie un message à l’entreprise : la facture reste ouverte telle que vous l’avez laissée, et **Ouvrir la conversation** vous y conduit. La fiche du fournisseur n’est pas modifiée. La mention figure aussi sur la page de l’achat jusqu’à son approbation ou son refus.
+- **Un avoir** s’ouvre avec la facture qu’il corrige. Si l’application ne trouve chez vous aucune facture approuvée, choisissez-la sous **Quelle facture corrige-t-il ?**. Enregistrez-le ensuite comme dans [Enregistrer l'avoir d'un fournisseur](#enregistrer-lavoir-dun-fournisseur).
+- **Reprise une seule fois.** Si quelqu’un a été plus rapide, l’application le dit et ouvre ce brouillon.
+- **Sans le droit d’enregistrer des achats** (**Saisir les factures fournisseur**), vous pouvez lire la facture, et une personne qui gère les achats la reprend. Pour la voir, il vous faut **Consulter les finances de l'espace**.
+- Rien n’est approuvé, comptabilisé ni payé tout seul, et le vendeur n’apprend pas ce que vous faites de la facture.
+
+**Voir aussi:** [Envoyer une facture directement à une entreprise liée](#envoyer-une-facture-directement-à-une-entreprise-liée) · [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée) · [Une facture fournisseur, de la saisie à l'approbation](#une-facture-fournisseur-de-la-saisie-à-lapprobation)
+
 <!-- anchor: user.money.purchases.category -->
 ### La catégorie d'une facture fournisseur
 
@@ -3813,7 +3838,7 @@ Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utili
 - Un code mal saisi, utilisé, expiré ou révoqué est refusé avec les mêmes mots. Redemander après une réponse perdue ne demande qu’une fois ; après un refus, utilisez un nouveau code.
 - Chaque partie met fin au lien avec **Mettre fin au lien**. Ses données, les messages depuis la fiche et la liste de ce qui est loué s’arrêtent alors. Vos fiches et vos documents restent.
 
-**Voir aussi:** [Clients facturés](#clients-facturés) · [Accès par compte d'un client facturé](#accès-par-compte-dun-client-facturé)
+**Voir aussi:** [Clients facturés](#clients-facturés) · [Accès par compte d'un client facturé](#accès-par-compte-dun-client-facturé) · [Une facture d’une entreprise liée](#une-facture-dune-entreprise-liée)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Envoyer une facture directement à une entreprise liée
@@ -3838,7 +3863,7 @@ Votre client est une entreprise liée, et votre facture doit y arriver sans pass
 - Vous voyez que la facture a été remise, et rien d'autre : si l'autre entreprise l'a lue, approuvée ou payée, c'est elle qui vous le dit.
 - La ligne manque tant que le lien attend sa réponse, et pour un client lié à plus d'une entreprise. Une facture annulée ne peut pas être envoyée.
 
-**Voir aussi:** [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée) · [Une facture client sans mois](#une-facture-client-sans-mois)
+**Voir aussi:** [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée) · [Une facture client sans mois](#une-facture-client-sans-mois) · [Une facture d’une entreprise liée](#une-facture-dune-entreprise-liée)
 
 <!-- anchor: user.money.invoices.standalone -->
 ### Une facture client sans mois
