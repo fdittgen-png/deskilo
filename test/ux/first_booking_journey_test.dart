@@ -216,9 +216,16 @@ void main() {
       reason: 'nothing completed falsely',
     );
     expect(await space.step('first_booking'), SetupStepState.blocked);
-    expect(find.byKey(const ValueKey('$_next-member_rights')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('$_next-pricing')),
+      findsOneWidget,
+      reason: 'the second step before the first goal, a place booked',
+    );
     expect(find.byKey(const ValueKey('$_next-places')), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('$_next-member_rights')));
+    // The steps beside the guide are open to the owner in any order.
+    final rights = find.byKey(const ValueKey('setup-desk-step-member_rights'));
+    await tester.ensureVisible(rights);
+    await tester.tap(rights);
     await tester.pumpAndSettle();
     expect(_path(tester), '/setup/step/member_rights');
 

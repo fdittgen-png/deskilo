@@ -27,6 +27,7 @@ language sql immutable set search_path = public as $fn$
 $fn$;
 revoke execute on function public.default_fee_bands() from public, anon, authenticated;
 
+-- restates 0015
 CREATE OR REPLACE FUNCTION public.seed_default_plans()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -399,60 +400,40 @@ $function$;
 revoke execute on function public.workspace_setup_status(uuid) from public, anon;
 grant execute on function public.workspace_setup_status(uuid) to authenticated;
 
-CREATE OR REPLACE FUNCTION public.setup_step_markable(p_workspace_id uuid, p_step text)
- RETURNS jsonb
- LANGUAGE plpgsql
- STABLE SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-declare
-  v_step jsonb;
+create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
+returns text language plpgsql as $f$
 begin
-  select e into v_step from jsonb_array_elements(public.workspace_setup_status(p_workspace_id)->'steps') e
-   where e->>'step' = p_step limit 1;
-  if v_step is null then
-    raise exception 'the setup guide has no step %', coalesce(p_step, '(none)')
-      using errcode = '22023';
-  end if;
-  -- The usual value of a step is kept by a person, never by an assistant in their name.
+  if position(p_old in p_def) = 0 then return null; end if;
+  return replace(p_def, p_old, p_new);
+end;
+$f$;
+revoke execute on function pg_temp.anchor_replace(text, text, text) from public, anon;
+
+do $migration$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.anchor_replace(
+    pg_get_functiondef('public.setup_step_markable(uuid, text)'::regprocedure),
+    $o$  if coalesce((v_step->>'required')::boolean, false)$o$,
+    $n$  -- the usual value of a step is kept by a person, never by an assistant in their name
   if v_step->>'value' = 'usual' and not public.mcp_is_delegated() then
     return v_step;
   end if;
-  if coalesce((v_step->>'required')::boolean, false)
-     and not coalesce((v_step->>'manual')::boolean, false) then
-    raise exception 'a required step cannot be set aside for later: it has to be set up'
-      using errcode = '22023';
-  end if;
-  if v_step->>'state' in ('ready', 'not_applicable', 'deferred') then
-    raise exception 'this step has nothing left to set aside' using errcode = '22023';
-  end if;
-  return v_step;
-end;
-$function$;
-revoke execute on function public.setup_step_markable(uuid, text) from public, anon, authenticated;
+  if coalesce((v_step->>'required')::boolean, false)$n$);
+  if v_def is null then raise exception '1370: setup_step_markable anchor missing' using errcode = 'P0001'; end if;
+  execute v_def;
 
-CREATE OR REPLACE FUNCTION public.clear_setup_step_acknowledgement(p_workspace_id uuid, p_step text)
- RETURNS boolean
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-begin
-  if auth.uid() is null or public.mcp_is_delegated()
-     or not public.has_permission(p_workspace_id, 'manageConfiguration') then
-    raise exception 'only someone who configures this workspace takes a step back'
-      using errcode = '42501';
-  end if;
-  delete from public.readiness_acknowledgements
-   where installation_id = public.installation_id() and workspace_id = p_workspace_id
-     and section = p_step
+  v_def := pg_temp.anchor_replace(
+    pg_get_functiondef('public.clear_setup_step_acknowledgement(uuid, text)'::regprocedure),
+    $o$     and user_id = auth.uid() and section = p_step;$o$,
+    $n$     and section = p_step
      -- a kept value counts for everybody, so everybody who may keep it may take it back
-     and (user_id = auth.uid() or material_revision = public.setup_step_kept_revision(p_step));
-  return found;
+     and (user_id = auth.uid() or material_revision = public.setup_step_kept_revision(p_step));$n$);
+  if v_def is null then raise exception '1370: clear_setup_step_acknowledgement anchor missing' using errcode = 'P0001'; end if;
+  execute v_def;
 end;
-$function$;
-revoke execute on function public.clear_setup_step_acknowledgement(uuid, text) from public, anon;
-grant execute on function public.clear_setup_step_acknowledgement(uuid, text) to authenticated;
+$migration$;
 
 -- restates 0761
 CREATE OR REPLACE FUNCTION public.mcp_op_get_setup_status(c mcp_call_context, p_args jsonb)

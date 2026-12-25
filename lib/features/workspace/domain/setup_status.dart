@@ -8,7 +8,10 @@
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'known_business_kind.dart';
 import 'setup_first_goal.dart';
+
+export 'setup_first_goal.dart' show SetupFirstGoal, SetupGoal;
 
 /// A time as the guide says it: a range, never a promise.
 typedef SetupEstimate = ({int low, int high});
@@ -360,11 +363,20 @@ class SetupStatus {
     );
   }
 
-  /// This status with [goal] as its first goal.
-  SetupStatus withFirstGoal(SetupFirstGoal? goal) => SetupStatus(
+  /// This status with the first goal of a business whose main kind is
+  /// [kindCode] (null: it has not said one), from the app's own table.
+  /// [reached] names the goals known to have happened.
+  SetupStatus withGoalOfKind(
+    String? kindCode, {
+    Set<SetupGoal> reached = const {},
+  }) => SetupStatus(
     steps: steps,
     milestones: milestones,
-    firstGoal: goal,
+    firstGoal: setupGoalFor(
+      KnownBusinessKind.fromCode(kindCode),
+      this,
+      reached: reached,
+    ),
   );
 
   /// #2869 — steps outside the levels the owner chose. The server marks a

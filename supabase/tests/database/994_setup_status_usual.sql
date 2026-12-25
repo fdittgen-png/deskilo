@@ -84,7 +84,7 @@ declare ws uuid := (select id from business where kind = 'service'); customer uu
 begin
   customer := public.billing_customer_create_v1(ws, '{"first_name": "Ada", "last_name": "Client", "street": "2 rue du Test", "city": "Paris", "postal_code": "75002", "country_code": "FR"}');
   service := to_jsonb(public.create_service_v1(ws, gen_random_uuid(), '{"name": "First service", "price_cents": 6000, "duration_minutes": 60, "supply_class": "general"}'));
-  draft := to_jsonb(public.save_standalone_invoice_draft_v1(ws, null, null, customer, current_date, current_date + 30, '', '', jsonb_build_array(jsonb_build_object(
+  draft := to_jsonb(public.save_standalone_invoice_draft_v1(ws, null, null, customer, public.workspace_today(ws), public.workspace_today(ws) + 30, '', '', jsonb_build_array(jsonb_build_object(
     'description', 'First service', 'quantity', '1', 'unit_price', '60', 'basis', 'gross', 'supply', 'general', 'base_quantity', '1', 'service_id', service ->> 'id',
     'unit', '{"code": "piece", "label": "pc", "un_ece_code": "H87"}'::jsonb))));
   perform set_config('t.draft', draft::text, true);

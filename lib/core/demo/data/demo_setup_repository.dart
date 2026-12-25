@@ -10,9 +10,7 @@ import '../../../features/events/domain/validation_policy.dart';
 import '../../../features/money/domain/dunning.dart';
 import '../../../features/money/domain/invoice_pdf_template.dart';
 import '../../../features/reservations/domain/reservation.dart';
-import '../../../features/workspace/domain/known_business_kind.dart';
 import '../../../features/workspace/domain/member.dart';
-import '../../../features/workspace/domain/setup_first_goal.dart';
 import '../../../features/workspace/domain/setup_status.dart';
 import '../../../features/workspace/domain/setup_steps.dart';
 import '../../../features/workspace/domain/workspace.dart';
@@ -122,8 +120,8 @@ class DemoSetupRepository extends FakeLocalSetupRepository {
   /// read, for the spaces [spaces] does not list.
   final DemoSetupSources? Function(String workspaceId)? sourcesOf;
 
-  /// The main kind of a space; null for one that has not said it.
-  final KnownBusinessKind? Function(String workspaceId)? kindOf;
+  /// The code of a space's main kind; null for one that has not said it.
+  final String? Function(String workspaceId)? kindOf;
   final Map<String, Set<String>> _acknowledged;
 
   @override

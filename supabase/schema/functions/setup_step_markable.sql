@@ -15,7 +15,7 @@ begin
     raise exception 'the setup guide has no step %', coalesce(p_step, '(none)')
       using errcode = '22023';
   end if;
-  -- The usual value of a step is kept by a person, never by an assistant in their name.
+  -- the usual value of a step is kept by a person, never by an assistant in their name
   if v_step->>'value' = 'usual' and not public.mcp_is_delegated() then
     return v_step;
   end if;

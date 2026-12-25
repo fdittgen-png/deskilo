@@ -7352,7 +7352,7 @@ routine public.setup_step_catalogue() -> jsonb | function | invoker | immutable 
 routine public.setup_step_drafts_step_known() -> trigger | function | invoker | volatile | exec:service_role | body:37c49c4ff5dc
 routine public.setup_step_holds_secret(p_step text) -> boolean | function | invoker | immutable | exec:service_role | body:a73e8cca762c
 routine public.setup_step_kept_revision(p_step text) -> text | function | invoker | immutable | exec:service_role | body:6269a26d4751
-routine public.setup_step_markable(p_workspace_id uuid, p_step text) -> jsonb | function | definer | stable | exec:service_role | body:a01511be6ba9
+routine public.setup_step_markable(p_workspace_id uuid, p_step text) -> jsonb | function | definer | stable | exec:service_role | body:037cc3c09f90
 routine public.setup_step_timing_ranges() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:5d70c452c717
 routine public.setup_step_timings_no_person() -> trigger | function | invoker | volatile | exec:service_role | body:b4dd7340afb2
 routine public.setup_usual_steps(p_workspace_id uuid) -> text[] | function | definer | stable | exec:service_role | body:d46ded76d2b2

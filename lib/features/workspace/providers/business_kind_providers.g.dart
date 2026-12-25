@@ -281,7 +281,7 @@ final class VisibleSetupStatusProvider
 }
 
 String _$visibleSetupStatusHash() =>
-    r'bbaec18b6a402eaa2a29abb1f0b80f2c0d0653eb';
+    r'98f62a87fdc72356b62588b70a89ee2301872998';
 
 /// #4223, #4232 — the setup status a business is shown: a business whose kind
 /// keeps places off has no place step in it, so no list, "Next" or resume line

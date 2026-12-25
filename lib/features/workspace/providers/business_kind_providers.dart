@@ -10,7 +10,6 @@ import '../domain/business_kind.dart';
 import '../domain/business_profile.dart';
 import '../domain/business_shape.dart';
 import '../domain/known_business_kind.dart';
-import '../domain/setup_first_goal.dart';
 import '../domain/setup_status.dart';
 import '../domain/setup_steps_for_kind.dart';
 import '../domain/switched_off_by_kind.dart';
@@ -79,7 +78,7 @@ AsyncValue<SetupStatus> visibleSetupStatus(Ref ref, String workspaceId) {
     final shown = noPlaces ? s.withoutSteps(setupStepsNeedingPlaces) : s;
     return switch (settings) {
       AsyncData(:final value) when shown.firstGoal == null =>
-        shown.withFirstGoal(setupGoalFor(saidMainKind(value), shown)),
+        shown.withGoalOfKind(saidMainKind(value)),
       _ => shown,
     };
   });

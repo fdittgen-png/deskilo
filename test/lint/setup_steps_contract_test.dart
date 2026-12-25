@@ -45,8 +45,8 @@ void main() {
       _latestDefining('setup_goal_table'),
       contains(setupGoalTableSql()),
       reason:
-          'paste the statement of setupGoalTableSql() unchanged into a new '
-          'migration',
+          'paste the output of dart run tool/build_setup_steps.dart '
+          'unchanged into a new migration',
     );
   });
 
