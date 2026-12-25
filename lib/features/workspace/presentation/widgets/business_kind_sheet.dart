@@ -121,7 +121,8 @@ class BusinessKindTile extends ConsumerWidget {
   ) async {
     final start = ref.read(sessionActivityStartProvider(workspaceId));
     if (activities.toMake.isEmpty || start == null) return null;
-    final held = start.held.value ?? const [];
+    // Not read: the boxes say so with Try again, and a name that is taken is still refused when it is saved.
+    final held = start.held.value ?? const []; // empty-ok: a box is only taken as there when the read says so
     final words = activityBoxWords(l10n);
     // there by now, by an answer that was lost or by somebody else: nothing is left to make of it
     activities.toMake.where((box) => activities.isThere(box, held, words)).forEach(activities.made);

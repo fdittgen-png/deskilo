@@ -16,7 +16,7 @@ typedef StartedActivity = ({String name, String? variant});
 typedef ActivityBoxWords = ({String Function(ActivityBox box) name, String Function(ActivityBox box) nameWithKind});
 
 /// The longest name a category can have.
-const int longestCategoryName = 40;
+const int _longestName = 40;
 
 /// Whether two names are one to the business: capitals and spaces around a name do not make another.
 bool _sameName(String a, String b) => a.trim().toLowerCase() == b.trim().toLowerCase();
@@ -84,7 +84,7 @@ class SessionActivityChoice {
         toMake
             .takeWhile((before) => _all.indexOf(before) < _all.indexOf(box))
             .any((before) => before.variant != box.variant && _sameName(words.name(before), name));
-    return taken && longer.length <= longestCategoryName ? longer : name;
+    return taken && longer.length <= _longestName ? longer : name;
   }
 
   /// Whether the business has [box]: made here, or among the categories [held]. A kind is there with any category of it, a

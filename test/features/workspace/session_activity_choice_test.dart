@@ -43,9 +43,9 @@ void main() {
   });
 
   test('a name that would be longer than a category can have stays as it is', () {
-    final ActivityBoxWords words = (name: _words.name, nameWithKind: (box) => 'x' * (longestCategoryName + 1));
+    final ActivityBoxWords words = (name: _words.name, nameWithKind: (box) => 'x' * 41);
     expect(_choice([_fighters]).nameOf(_fighters, const [(name: 'beginners', variant: null)], words), 'beginners');
-    final ActivityBoxWords fits = (name: _words.name, nameWithKind: (box) => 'x' * longestCategoryName);
+    final ActivityBoxWords fits = (name: _words.name, nameWithKind: (box) => 'x' * 40);
     expect(_choice([_fighters]).nameOf(_fighters, const [(name: 'beginners', variant: null)], fits), hasLength(40));
   });
 
