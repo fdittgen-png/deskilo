@@ -80,6 +80,7 @@ Behalten Sie das Modell im Kopf. Es liest sich von links nach rechts, und jeder 
 
 **Gut zu wissen**
 
+- Werden bei Ihnen keine Plätze gebucht, gibt es nichts zu entwerfen: Legen Sie eine [Monatsgebühr](help:user.money.billing.fee-bands) fest, also was ein Mitglied jeden Monat zahlt.
 - Die Rechenweise wird auf jedem ausgestellten Dokument eingefroren. Ein geänderter Preis gilt ab dem nächsten Monat, nie für einen bereits abgerechneten.
 - Öffnungszeiten und Schließtage bestimmen, wie viele Öffnungstage ein Monat hat, und damit die Größe des Kontingents. Legen Sie sie zuerst fest.
 - Ein Mitglied ohne Abo ist für Besucher gedacht, die Zehnerkarten kaufen; sie können nicht nach Verbrauch abgerechnet werden.
@@ -188,7 +189,7 @@ Der Bildschirm heißt [Rechtliche Identität & E-Rechnung](app:/legal-identity).
 - Ihre Antwort auf **Berechnen Sie Umsatzsteuer?**: **Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)**, **Wir liegen unter der Grenze für Kleinunternehmer** oder **Wir berechnen Umsatzsteuer**. DesKilo stellt in allen drei Fällen Rechnungen aus;
 - Ihre Registernummer und, falls vorhanden, Ihre Umsatzsteuer-Identifikationsnummer;
 - Ihre Postanschrift, wie sie in Ihrer Eintragung steht;
-- den Grund, warum keine Umsatzsteuer berechnet wird, falls Sie keine berechnen.
+- den Grund, warum keine Umsatzsteuer berechnet wird, falls Sie keine berechnen: Die App schlägt den Satz vor, und Sie können einen anderen angeben.
 
 > **Achtung** Das Steuerregime zu wählen ist eine steuerliche Entscheidung, keine Software-Einstellung. Ein Verein ohne wirtschaftliche Tätigkeit liegt normalerweise außerhalb der Umsatzsteuer, und der Bildschirm warnt Sie, wenn Sie für ihn „steuerfrei“ wählen. Bestätigen Sie die Wahl, bevor Sie die erste Rechnung ausstellen.
 

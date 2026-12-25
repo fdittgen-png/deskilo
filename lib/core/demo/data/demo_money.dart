@@ -347,6 +347,10 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   /// invoice_match_payments.credit_ledger_id keeps it.
   final creditsMade = <String, ({String paymentId, String invoiceId})>{};
 
+  /// Told of each payment whose part was not approved, with the request that decided it: the bank gives its amount back
+  /// to a movement spread over several customers.
+  void Function(String paymentId, String requestId)? onPartNotApproved;
+
   /// The credits moved to another member: credit id → the credit that member got.
   final movedCredits = <String, String>{};
 
@@ -523,6 +527,16 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   /// The workspace's rates (0072); empty models a workspace that has not
   /// turned VAT on — which is every workspace before this migration.
   List<VatRate> vatRates = [];
+
+  /// The rates of the businesses made in the Demo, by their id: such a business starts with its own country's, and
+  /// leaves those of the business beside it as they are.
+  final Map<String, List<VatRate>> vatRatesOfCreated = {};
+
+  /// Gives the business [workspaceId] made in the Demo the [rates] it starts with.
+  Future<void> keepRatesOfCreated(String workspaceId, List<VatRate> rates) {
+    vatRatesOfCreated[workspaceId] = const [];
+    return taxReporting.setVatRates(workspaceId, rates);
+  }
 
   /// Captured like [recordedPayments]: the real RPC only creates a pending
   /// event — nothing hits [ledger] until confirmation.

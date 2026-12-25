@@ -3528,8 +3528,8 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String bankBatchLineRefused(String invoice) {
-    return '$invoice: non confermata. Abbini questo movimento da solo.';
+  String bankBatchLineNotSaved(String invoice, String reason) {
+    return '$invoice: non confermata. $reason';
   }
 
   @override
@@ -3558,10 +3558,110 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String bankBillApprovedNotMatched(String why) {
+    return 'La fattura è approvata. Il movimento non è ancora abbinato alla fattura. $why';
+  }
+
+  @override
   String get bankBillBasisIban => 'suggerita: IBAN del fornitore';
 
   @override
   String get bankBillBasisName => 'suggerita: nome del fornitore';
+
+  @override
+  String get bankBillChanged =>
+      'La fattura è stata modificata nel frattempo. La ricontrolli.';
+
+  @override
+  String bankBillHigher(String amount) {
+    return 'La fattura è più alta di $amount.';
+  }
+
+  @override
+  String bankBillLower(String amount) {
+    return 'La fattura è più bassa di $amount.';
+  }
+
+  @override
+  String bankBillMatchNow(String amount) {
+    return 'Abbinare il movimento · $amount';
+  }
+
+  @override
+  String get bankBillOtherCurrency =>
+      'La fattura è in una valuta diversa da quella del movimento.';
+
+  @override
+  String bankBillRightAndPaid(String amount) {
+    return 'La fattura è corretta e pagata · $amount';
+  }
+
+  @override
+  String bankBillWaitsFor(String who) {
+    return 'In attesa di: $who, per approvare la fattura';
+  }
+
+  @override
+  String get bankCheckAddsUp => 'I conti tornano';
+
+  @override
+  String bankCheckDiffers(String amount) {
+    return 'I conti non tornano: $amount di differenza';
+  }
+
+  @override
+  String bankCheckExplained(int explained, int movements) {
+    String _temp0 = intl.Intl.pluralLogic(
+      explained,
+      locale: localeName,
+      other: '$explained spiegati',
+      one: '$explained spiegato',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      movements,
+      locale: localeName,
+      other: '$movements',
+      one: '$movements',
+    );
+    return '$_temp0 su $_temp1';
+  }
+
+  @override
+  String get bankCheckFirst => 'Il primo estratto di questo conto';
+
+  @override
+  String get bankCheckFollows => 'Segue l’ultimo estratto';
+
+  @override
+  String bankCheckMissing(String amount) {
+    return 'Mancano $amount tra due estratti';
+  }
+
+  @override
+  String get bankCheckOverlaps =>
+      'Ha giorni in comune con l’ultimo estratto: non si sa se ne manca uno.';
+
+  @override
+  String bankCheckSum(String opening, String movements, String closing) {
+    return 'Iniziale $opening + movimenti $movements = finale $closing';
+  }
+
+  @override
+  String get bankCheckSumShared =>
+      'Un altro estratto contiene alcuni degli stessi giorni: la somma non si può verificare.';
+
+  @override
+  String bankCheckSumUnknown(String movements) {
+    return 'Movimenti $movements. La banca non indica entrambi i saldi: la somma non si può verificare.';
+  }
+
+  @override
+  String get bankCheckUnknown =>
+      'Non si sa se manca un estratto prima: la banca non indica entrambi i saldi.';
+
+  @override
+  String get bankCheckWorkedOut =>
+      'Il saldo iniziale è calcolato dal saldo finale.';
 
   @override
   String get bankChooseMovement =>
@@ -3569,17 +3669,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankChooseOtherEnd => 'Non è una fattura: altre scelte';
-
-  @override
-  String bankConfirmReferences(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Confermi $count abbinamenti per riferimento',
-      one: 'Confermi 1 abbinamento per riferimento',
-    );
-    return '$_temp0';
-  }
 
   @override
   String bankConfirmedReferences(int count) {
@@ -4269,26 +4358,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankReconArithmeticDifference =>
-      'Differenza aritmetica del file (movimenti contabilizzati supportati)';
-
-  @override
-  String get bankReconBookingDate =>
-      'Data contabile registrata (può usare la data valuta)';
+      'Il file originale da solo non torna; differenza';
 
   @override
   String get bankReconBooksUnavailable =>
-      'Differenza con i libri non disponibile: mancano il saldo contabile iniziale del conto e le registrazioni complete.';
+      'Il rapporto non confronta il saldo della banca con la contabilità: lì manca il saldo iniziale di questo conto.';
 
   @override
   String get bankReconClearingUnavailable =>
-      'Saldo di compensazione non disponibile: mancano saldo iniziale e dati completi di regolamento.';
+      'Ciò che un fornitore di pagamenti trattiene ancora non è in questo rapporto.';
 
   @override
   String get bankReconClosing => 'Saldo finale indicato dalla banca';
 
   @override
   String get bankReconCoverage =>
-      'Copertura parziale: il periodo dichiarato dalla banca e la copertura completa del conto non sono accertati.';
+      'Non si sa se qui ci sono tutti i movimenti del conto: contano solo gli estratti importati.';
 
   @override
   String get bankReconCsvMappingUnavailable =>
@@ -4296,7 +4381,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankReconFileArithmeticScope =>
-      'Il calcolo del file confronta i suoi saldi con i movimenti contabilizzati supportati e accettati dall’analizzatore di importazione; non è una riconciliazione con la contabilità.';
+      'Il file originale contiene movimenti diversi da quelli conservati qui.';
 
   @override
   String get bankReconFormatUnavailable =>
@@ -4311,7 +4396,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'I rapporti di riconciliazione bancaria non sono disponibili per questa esportazione.';
 
   @override
-  String get bankReconObservedDates => 'Date dei movimenti registrati';
+  String get bankReconObservedDates => 'Movimenti';
 
   @override
   String get bankReconOpening => 'Saldo iniziale indicato dalla banca';
@@ -4329,7 +4414,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankReconSeparateReads =>
-      'Estratti, movimenti e fonte sono letti separatamente; non costituiscono una fotografia fissa.';
+      'Il rapporto mostra l’estratto com’era quando il rapporto è stato fatto.';
 
   @override
   String get bankReconSourceNotRetained =>
@@ -4355,8 +4440,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa versione non riesce a leggere alcuni movimenti di questo estratto, quindi il resoconto non viene creato. Aggiorna l\'app, poi riapri l\'estratto.';
 
   @override
-  String get bankReconValueDate =>
-      'Data valuta registrata (può usare la data contabile)';
+  String get bankReconValueDate => 'data valuta';
 
   @override
   String bankRecordedBody(String amount, String name) {
@@ -4436,6 +4520,39 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankReopenTitle => 'Riaprire questo movimento?';
+
+  @override
+  String bankReportMatched(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'Abbinati ($_temp0)';
+  }
+
+  @override
+  String bankReportOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'Aperti ($_temp0)';
+  }
+
+  @override
+  String bankReportSetAside(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'Messi da parte ($_temp0)';
+  }
 
   @override
   String get bankReturnBody =>
@@ -4560,7 +4677,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get bankReviewSearch => 'Cerca per numero o cliente';
+  String get bankReviewSearch => 'Cerca per nome, numero o importo';
 
   @override
   String bankReviewSet(int count, String amount) {
@@ -4631,6 +4748,34 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankSplitReviewTitle => 'Controlla il pagamento';
 
   @override
+  String bankSpreadLine(int count, String allocated, String free) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fatture',
+      one: '$count fattura',
+    );
+    return '$_temp0 · $allocated assegnati · $free liberi';
+  }
+
+  @override
+  String get bankSpreadPaid => 'Pagato finora';
+
+  @override
+  String bankSpreadRestFree(String amount) {
+    return '$amount restano liberi su questo movimento. Potrà usarli in seguito per una fattura di qualsiasi cliente.';
+  }
+
+  @override
+  String bankSpreadStillFree(String amount) {
+    return '$amount ancora liberi';
+  }
+
+  @override
+  String get bankSpreadUndoBody =>
+      'Si annulla solo questa parte: la fattura la deve di nuovo e il denaro è libero per qualsiasi cliente. Le altre fatture di questo movimento restano come sono. La parte e il motivo dell\'annullamento restano registrati.';
+
+  @override
   String bankStatementCounts(int count, int open) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -4683,6 +4828,17 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankSupplierRefundUndo => 'Annulla il rimborso';
+
+  @override
+  String bankSureConfirm(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Confermi i $count abbinamenti sicuri · $total',
+      one: 'Confermi l’abbinamento sicuro · $total',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get bankTakeBackBody =>
@@ -7743,6 +7899,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billingOnColumn => 'In vendita';
 
   @override
+  String get billingOneFeeHint => 'Quanto paga un membro ogni mese.';
+
+  @override
   String get billingPackageDays => 'Giorni';
 
   @override
@@ -9537,6 +9696,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non ancora stabile — attivata solo se la spunta';
 
   @override
+  String get businessKindDescAssociation =>
+      'Un club, un’associazione o una cooperativa con membri che pagano una quota e un direttivo che decide.';
+
+  @override
   String get businessKindDescCoworking =>
       'I membri prenotano posti, scrivanie e sale su una planimetria.';
 
@@ -9609,6 +9772,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get businessKindMoreTitle => 'È anche… (facoltativo)';
+
+  @override
+  String get businessKindNameAssociation => 'Associazione';
 
   @override
   String get businessKindNameCoworking => 'Spazio di coworking';
@@ -12239,6 +12405,26 @@ class AppLocalizationsIt extends AppLocalizations {
   String get countryNameUS => 'Stati Uniti';
 
   @override
+  String countrySummaryInvoicesOnly(String country) {
+    return '$country: le fatture sono pronte qui. Chieda al Suo consulente fiscale della dichiarazione IVA e delle fatture elettroniche; per questo paese l\'app non prepara ancora né l\'una né le altre.';
+  }
+
+  @override
+  String countrySummaryNoVatReturn(String country) {
+    return '$country: le fatture e le fatture elettroniche sono pronte qui. Non c\'è una dichiarazione IVA.';
+  }
+
+  @override
+  String countrySummaryOwnReturn(String country) {
+    return '$country: le fatture e le fatture elettroniche sono pronte qui. La dichiarazione IVA la compila Lei sul sito dell\'amministrazione fiscale.';
+  }
+
+  @override
+  String countrySummaryReady(String country) {
+    return '$country: le fatture, le fatture elettroniche e la dichiarazione IVA sono pronte qui. La dichiarazione la presenta Lei all\'amministrazione fiscale.';
+  }
+
+  @override
   String countryUnknownRecovery(String code) {
     return 'Il paese di questo spazio ($code) non è nell\'elenco dell\'app. I dati che ne dipendono non sono proposti: scelga il paese nelle impostazioni dello spazio.';
   }
@@ -12434,17 +12620,17 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String coverageCatalogueOnly(String operation, String country) {
-    return '$operation: solo a catalogo. $country è a catalogo, ma nessun suo modulo è installato. Verifichi ogni obbligo con il Suo consulente fiscale.';
+    return '$operation: l\'app non lo fa ancora per questo paese ($country). Chieda al Suo consulente fiscale che cosa deve fare.';
   }
 
   @override
   String coverageNeedsSetup(String operation, String subject) {
-    return '$operation: da configurare. $subject è installato e non configurato in questo spazio. Inserisca i suoi dati nelle impostazioni della piattaforma di fatturazione elettronica.';
+    return '$operation: l\'app può farlo ($subject), ma mancano i dati necessari. Li inserisca nelle impostazioni della piattaforma di fatturazione elettronica.';
   }
 
   @override
   String coverageNotApplicable(String operation, String country) {
-    return '$operation: non applicabile. La regola non si applica in $country.';
+    return '$operation: in questo paese ($country) non si applica. Non deve fare nulla.';
   }
 
   @override
@@ -12463,11 +12649,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get coverageOpDocumentFormat => 'Formato della fattura';
 
   @override
-  String get coverageOpEinvoiceGeneration => 'File della fattura elettronica';
+  String get coverageOpEinvoiceGeneration => 'Fattura elettronica';
 
   @override
   String get coverageOpEinvoiceTransmission =>
-      'Trasmissione della fattura elettronica';
+      'Invio delle fatture elettroniche';
 
   @override
   String get coverageOpFiscalCounterSale =>
@@ -12481,68 +12667,68 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String coverageQualified(String operation, String subject) {
-    return '$operation: qualificato. Segue $subject e la sua accettazione è registrata.';
+    return '$operation: l\'app può farlo ($subject), ed è confermato.';
   }
 
   @override
   String coverageStale(String operation, String subject) {
-    return '$operation: superato. La prova registrata non corrisponde più a $subject. Controlli il risultato prima di farvi affidamento.';
+    return '$operation: l\'app può farlo ($subject). Era confermato, ma da allora è cambiato; controlli il risultato prima di farvi affidamento.';
   }
 
   @override
   String get coverageSubjectCounterRegistry =>
-      'il registro delle casse del server';
+      'le regole di cassa del Suo paese';
 
   @override
   String coverageTestOnly(String operation, String subject) {
-    return '$operation: solo in prova. Segue $subject; è testato qui e non è registrata alcuna accettazione. Controlli il risultato prima di farvi affidamento.';
+    return '$operation: l\'app può farlo ($subject). Non c\'è ancora una conferma ufficiale; controlli il risultato prima di farvi affidamento.';
   }
 
   @override
   String coverageUnavailable(String operation, String country) {
-    return '$operation: non disponibile. $country lo richiede e nulla di installato qui lo copre. Usi il servizio dell\'amministrazione o di un fornitore.';
+    return '$operation: questo paese ($country) ha regole che l\'app non rispetta ancora. Usi il servizio dell\'amministrazione fiscale o di un altro fornitore.';
   }
 
   @override
   String coverageUnknown(String operation, String country) {
-    return '$operation: sconosciuto. Nulla qui indica se $country lo richiede, il che non lo rende facoltativo. Verifichi l\'obbligo con il Suo consulente fiscale.';
+    return '$operation: nulla qui indica se questo paese ($country) lo richiede. Chieda al Suo consulente fiscale; non lo consideri facoltativo.';
   }
 
   @override
   String coverageVatFilingCatalogueOnly(String country) {
-    return 'File della dichiarazione IVA: solo a catalogo. $country è nel catalogo, ma nessun suo modulo è installato: non viene scritto nulla di specifico del paese. Verifichi ogni obbligo con il Suo consulente fiscale.';
+    return 'Dichiarazione IVA: l\'app non ne prepara per questo paese ($country). Chieda al Suo consulente fiscale che cosa deve presentare.';
   }
 
   @override
   String coverageVatFilingNeedsSetup(String country) {
-    return 'File della dichiarazione IVA: da configurare. Completi l\'identità legale che il file di dichiarazione di $country richiede.';
+    return 'Dichiarazione IVA: l\'app la prepara non appena i dati legali della Sua azienda sono completi. Completi ciò che questo paese ($country) richiede.';
   }
 
   @override
   String coverageVatFilingNotApplicable(String country) {
-    return 'File della dichiarazione IVA: non applicabile. $country tassa le vendite, non il valore aggiunto: nessun file di dichiarazione IVA si applica.';
+    return 'Dichiarazione IVA: non esiste. Questo paese ($country) tassa le vendite, non il valore aggiunto. Chieda al Suo consulente fiscale quali dichiarazioni dell\'imposta sulle vendite deve presentare.';
   }
 
   @override
   String get coverageVatFilingQualified =>
-      'File della dichiarazione IVA: qualificato. La sua accettazione da parte dell\'amministrazione è registrata.';
+      'Dichiarazione IVA: l\'app la prepara, e l\'amministrazione fiscale ne ha già accettata una fatta con questa app. La invia Lei.';
 
   @override
   String get coverageVatFilingStale =>
-      'File della dichiarazione IVA: prova scaduta. La prova registrata non corrisponde più al file scritto qui. Controlli il file prima di presentarlo.';
+      'Dichiarazione IVA: l\'app la prepara. L\'amministrazione fiscale ne ha accettata una fatta con questa app, ma da allora la dichiarazione è cambiata; la rilegga prima di inviarla.';
 
   @override
   String get coverageVatFilingTestOnly =>
-      'File della dichiarazione IVA: solo in prova. È testato qui e non è registrata alcuna accettazione da parte dell\'amministrazione. Controlli il file prima di presentarlo.';
+      'Dichiarazione IVA: l\'app la prepara. L\'amministrazione fiscale non ne ha ancora confermata una fatta con questa app; la rilegga prima di inviarla.';
 
   @override
   String coverageVatFilingUnavailable(String country) {
-    return 'File della dichiarazione IVA: non disponibile. Nessun modulo installato scrive il file di dichiarazione di $country, anche se le sue aliquote IVA sono note. Prepari la dichiarazione qui sotto e la presenti sul portale dell\'amministrazione.';
+    return 'Dichiarazione IVA: l\'app calcola gli importi; Lei compila il modello ufficiale ($country) sul sito dell\'amministrazione fiscale.';
   }
 
   @override
   String coverageVatFilingUnknown(String country) {
-    return 'File della dichiarazione IVA: sconosciuto. Il riferimento fiscale non indica alcuna regola IVA per $country, quindi qui non si sa se una dichiarazione è dovuta. Verifichi l\'obbligo con il Suo consulente fiscale.';
+    return 'Dichiarazione IVA: nulla qui indica se questo paese ($country) la richiede. Chieda al Suo consulente fiscale; non la consideri facoltativa.';
   }
 
   @override
@@ -15234,6 +15420,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get discoveryKindAll => 'Tutti i tipi';
+
+  @override
+  String get discoveryKindAssociations => 'Associazioni';
 
   @override
   String get discoveryKindCoworking => 'Coworking';
@@ -21995,6 +22184,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get financesYourCredit => 'Il suo credito';
 
   @override
+  String firstPlanFee(String amount) {
+    return '$amount al mese';
+  }
+
+  @override
+  String firstPlanFeeVat(String amount) {
+    return '$amount al mese, IVA inclusa';
+  }
+
+  @override
   String get firstPlanHelper =>
       'La persona inizia con questo piano. Può cambiarlo in seguito.';
 
@@ -24153,6 +24352,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String houseNoVat(String country) {
     return '$country non ha IVA: qui non c’è nulla da impostare.';
   }
+
+  @override
+  String get houseNotRegistered =>
+      'Questa attività non è soggetta a IVA: qui non c’è nulla da impostare.';
 
   @override
   String get houseOwnFeeBands => 'Le fasce di quota';
@@ -30074,8 +30277,8 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       levels,
       locale: localeName,
-      other: '$levels livelli',
-      one: '1 livello',
+      other: '$levels piani',
+      one: '1 piano',
     );
     String _temp1 = intl.Intl.pluralLogic(
       desks,
@@ -30089,7 +30292,7 @@ class AppLocalizationsIt extends AppLocalizations {
       other: '$seats posti',
       one: '1 posto',
     );
-    return '$_temp0 · $_temp1 · $_temp2';
+    return '$_temp0, $_temp1, $_temp2';
   }
 
   @override
@@ -30181,6 +30384,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get libraryNeverSites => 'Le sedi e i loro indirizzi';
+
+  @override
+  String get libraryNoFloorPlan => 'Senza pianta';
 
   @override
   String get libraryNotSupported =>
@@ -35780,6 +35986,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get officeSupplementLabel => 'Prenotazioni di ufficio';
 
   @override
+  String get onboardingChange => 'Modifica';
+
+  @override
+  String onboardingChangeNamed(String what) {
+    return 'Modifica: $what';
+  }
+
+  @override
   String get onboardingConfirmIntro => 'Ecco cosa verrà creato:';
 
   @override
@@ -35814,6 +36028,35 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onboardingJoinTab => 'Unirsi a uno spazio';
 
   @override
+  String get onboardingKindMissing =>
+      'Scelga di cosa si occupa per continuare.';
+
+  @override
+  String get onboardingKindsChanged =>
+      'I tipi di attività sono stati aggiornati nel frattempo e riletti. Controlli che cosa si attiva, poi crei lo spazio.';
+
+  @override
+  String get onboardingKindsUnread =>
+      'Non è stato possibile leggere i tipi di attività.';
+
+  @override
+  String get onboardingMoreKinds => 'Facciamo anche …';
+
+  @override
+  String get onboardingNoVat => 'Non addebita l’IVA';
+
+  @override
+  String get onboardingOrdersProjects => 'Preventivi, ordini, progetti';
+
+  @override
+  String get onboardingPlansLoading => 'Caricamento delle piante…';
+
+  @override
+  String onboardingRateBecomesUsual(String rate) {
+    return '$rate diventa la Sua aliquota abituale.';
+  }
+
+  @override
   String get onboardingRetryAsSent => 'Riprova com\'era';
 
   @override
@@ -35840,23 +36083,57 @@ class AppLocalizationsIt extends AppLocalizations {
       'Sicuro per provare: ogni schermata e documento indica che è una prova. Nessuna fatturazione reale.';
 
   @override
-  String get onboardingStartEmpty => 'Spazio vuoto';
+  String onboardingShowAllFunctions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostra tutto ($count)',
+      one: 'Mostra tutto (1)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String onboardingShowAllPlans(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostrare tutte le piante ($count)',
+      one: 'Mostrare tutte le piante (1)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingStartEmpty => 'Pianta vuota';
 
   @override
   String get onboardingStartEmptyDesc =>
-      'Disegni la sua pianta su una tela vuota.';
+      'Lei disegna le Sue sale e le Sue scrivanie, oppure le aggiunge più tardi.';
 
   @override
   String get onboardingStartFrom => 'Partire da';
 
   @override
+  String get onboardingStaysOff => 'Resta disattivato';
+
+  @override
   String get onboardingStepConfirm => 'Conferma';
+
+  @override
+  String get onboardingStepKind => 'Di cosa si occupa?';
 
   @override
   String get onboardingStepName => 'Nome';
 
   @override
+  String get onboardingStepPlan => 'La Sua planimetria';
+
+  @override
   String get onboardingStepWhere => 'Dove';
+
+  @override
+  String get onboardingStepWork => 'Come lavora?';
 
   @override
   String get onboardingSummaryBillingOff =>
@@ -35888,10 +36165,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get onboardingTemplatesFailedEmpty =>
-      'Non è stato possibile caricare i modelli, quindi questo spazio partirebbe vuoto. Torni indietro per riprovare.';
-
-  @override
   String get onboardingTitle => 'Benvenuto su DesKilo';
 
   @override
@@ -35902,11 +36175,39 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onboardingUseSuggested => 'Usa le impostazioni proposte';
 
   @override
+  String onboardingUsualFor(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'coworking': 'consueto per uno spazio di coworking',
+      'studio': 'consueto per uno studio',
+      'practice': 'consueto per uno studio professionale',
+      'salon': 'consueto per un salone',
+      'freelancer': 'consueto per un libero professionista',
+      'shop': 'consueto per un negozio',
+      'service': 'consueto per un’impresa di servizi',
+      'association': 'consueto per un’associazione',
+      'other': 'consueto per la Sua attività',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String onboardingUsualVatRate(String rate) {
+    return 'La Sua aliquota IVA abituale: $rate';
+  }
+
+  @override
+  String get onboardingWhoBuys => 'Chi acquista da Lei';
+
+  @override
   String get onboardingWithTwin => 'Crea la coppia sviluppo e produzione';
 
   @override
   String get onboardingWithTwinHint =>
       'Due spazi con lo stesso nome: uno per provare, uno reale. Entrambi appartengono a Lei.';
+
+  @override
+  String get onboardingWorkIntro =>
+      'Compilato come di consueto. Modifichi ciò che per Lei è diverso.';
 
   @override
   String get orderAddressRefused =>
@@ -44421,6 +44722,15 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalBankMatchUndoLaterFirst =>
       'È il primo pagamento della fattura: annulla prima i pagamenti successivi. Nulla è stato modificato.';
+
+  @override
+  String refusalBankRecordedFor(String customer) {
+    return 'Questo pagamento è registrato per $customer. Lo annulli prima.';
+  }
+
+  @override
+  String get refusalBankRecordedForOther =>
+      'Questo pagamento è registrato per un altro cliente. Lo annulli prima.';
 
   @override
   String get refusalBooksClosedPeriodDated =>
@@ -56892,7 +57202,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Tiene traccia di ciò che acquista';
 
   @override
-  String get setupQuestionVatRegistered => 'L’attività è soggetta a IVA';
+  String get setupQuestionVatRegistered => 'Addebita l’IVA';
 
   @override
   String get setupReasonApproveBookings =>
@@ -56973,7 +57283,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Perché tiene traccia di ciò che acquista';
 
   @override
-  String get setupReasonVatRegistered => 'Perché l’attività è soggetta a IVA';
+  String get setupReasonVatRegistered => 'Perché addebita l’IVA';
 
   @override
   String get setupRightsApplied => 'I membri hanno già questi diritti.';
@@ -64511,6 +64821,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa richiesta è già stata usata per altro. Non è stato applicato nulla.';
 
   @override
+  String get templateAssociationFrDescription =>
+      'Per un\'associazione di coworking in Francia: mezze giornate dal lunedì al venerdì, giorni festivi, quote al 50% e al 100%, due carnet per chi non paga la quota, i ruoli del consiglio e due piani pronti da prenotare.';
+
+  @override
+  String get templateAssociationFrName => 'Associazione di coworking (Francia)';
+
+  @override
   String get templateChangedSinceReview =>
       'Questo modello è cambiato da quando l\'ha esaminato. Non è stato applicato nulla; lo riapra per esaminare la nuova versione.';
 
@@ -64524,7 +64841,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get templateDetailSearch => 'Trova un’impostazione in questo modello';
 
   @override
-  String get templateDetails => 'Cosa contiene';
+  String get templateDetails => 'Vedere il contenuto';
 
   @override
   String templateExportResults(String count) {
@@ -64539,6 +64856,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get templateNoMatch =>
       'Nessun modello corrisponde. Cambi le parole, un’etichetta o un requisito.';
+
+  @override
+  String templatePlanPictureLabel(String name, String contents) {
+    return 'Pianta di $name: $contents';
+  }
 
   @override
   String templatePrefer(String capability) {
@@ -64596,6 +64918,13 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get templateTinyDescription =>
+      'Quanto basta per prenotare, scansionare ed esplorare fin dal primo minuto.';
+
+  @override
+  String get templateTinyName => 'Un piccolo spazio';
 
   @override
   String templateValidatorsToChoose(String types) {
@@ -70027,6 +70356,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get wizardStepIssue => 'Emetti';
 
   @override
+  String wizardStepNumber(String number) {
+    return 'Passaggio $number';
+  }
+
+  @override
+  String wizardStepNumberOf(String number, String total) {
+    return 'Passaggio $number di $total';
+  }
+
+  @override
   String get wizardStepOpen => 'aperto ora';
 
   @override
@@ -70037,6 +70376,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String wizardStepPlace(String step, String number, String total) {
     return '$step, passaggio $number di $total';
+  }
+
+  @override
+  String wizardStepPlaceSoFar(String step, String number) {
+    return '$step, passaggio $number';
   }
 
   @override

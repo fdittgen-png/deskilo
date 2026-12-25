@@ -108,7 +108,7 @@ You want to try things without consequences, then run the real space. A space ca
 
 **Audience:** Owner
 
-You want a head start without being locked into someone else's choices. When you create a space, **Start from** offers **Empty space** or a ready-made template, and is preselected on *A tiny space*; choose *Empty space* if you want a blank canvas.
+You want a head start without being locked into someone else's choices. Where places are booked, the screen **Your plan** shows every plan as a picture. **Empty plan** comes first and is the one chosen: keep it to draw your own rooms, or tap a ready-made plan such as *A tiny space*. A business without places is not asked for a plan.
 
 <p><img src="images/setup-before-template.en.jpg" width="280"></p>
 

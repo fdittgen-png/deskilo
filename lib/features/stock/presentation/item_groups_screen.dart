@@ -86,7 +86,7 @@ class _GroupList extends ConsumerWidget {
     // what an item costs or sells for: only for someone who may manage services AND see the finances
     final held = ref.read(myPermissionsProvider);
     final finance = held.contains(WorkspacePermission.manageServices) && held.contains(WorkspacePermission.viewFinances);
-    final vat = finance ? await ref.read(stockServiceCreatorProvider)?.vatChoices(workspaceId) ?? const <StockVatChoice>[] : const <StockVatChoice>[];
+    final vat = finance ? await offeredVatChoices(ref.read(stockServiceCreatorProvider), workspaceId) : const <StockVatChoice>[];
     // the deposit item is a choice too
     final items = await guardRead(
       domain: 'stock',

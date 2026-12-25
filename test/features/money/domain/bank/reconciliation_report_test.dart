@@ -7,6 +7,25 @@ import 'package:deskilo/features/money/domain/bank/reconciliation_report.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  final words = BankReconciliationWords(
+    account: 'Account',
+    coverageUnavailable: 'Coverage not verified',
+    recordedDateRange: 'Stored movement dates',
+    requestedDateRange: 'Requested period',
+    valueDate: 'Value',
+    separateReadsNotice: 'Reads are not a snapshot',
+    sourceUnavailableOrInaccessible: 'Original unavailable or inaccessible',
+    sourceAssociationUnavailable: 'Source movements have no verified association',
+    opening: 'Opening',
+    closing: 'Closing',
+    statementDifference: 'Statement arithmetic difference',
+    clearingUnavailable: 'Provider clearing',
+    bookDifferenceUnavailable: 'Difference against books',
+    check: (check, money) => ['difference ${check.differenceCents}'],
+    section: (section, count) => '${section.name} $count',
+    total: 'Total',
+    status: (line, money, date) => line.status.name,
+  );
   final day = DateTime.utc(2026);
   StoredBankStatement statement({
     int? opening = 10000,
@@ -48,7 +67,7 @@ void main() {
       lines: [matched],
     );
     expect(baseline.statementDifferenceCents, 0);
-    expect(baseline.unresolved, isEmpty);
+    expect(baseline.linesOf(BankReportSection.open), isEmpty);
     // The second source records its own closing balance after this movement;
     // it is synthetic fixture evidence, not a derived real bank balance.
     final after = BankReconciliationReport(
@@ -57,7 +76,7 @@ void main() {
       lines: [matched, line('named unmatched', -2000, BankLineStatus.open)],
     );
     expect(after.statementDifferenceCents, 0);
-    expect(after.unresolved.single.remittance, 'named unmatched');
+    expect(after.linesOf(BankReportSection.open).single.remittance, 'named unmatched');
   });
 
   test(
@@ -82,26 +101,7 @@ void main() {
       );
       final data = bankReconciliationReportData(
         report,
-        words: BankReconciliationWords(
-          account: 'Account',
-          coverageUnavailable: 'Coverage not verified',
-          recordedDateRange: 'Stored movement dates',
-          requestedDateRange: 'Requested period',
-          bookingDate: 'Booking',
-          valueDate: 'Value',
-          separateReadsNotice: 'Reads are not a snapshot',
-          sourceUnavailableOrInaccessible:
-              'Original unavailable or inaccessible',
-          sourceAssociationUnavailable:
-              'Source movements have no verified association',
-          opening: 'Opening',
-          closing: 'Closing',
-          statementDifference: 'Statement arithmetic difference',
-          unavailable: 'Unavailable',
-          clearingUnavailable: 'Provider clearing',
-          bookDifferenceUnavailable: 'Difference against books',
-          status: (line) => line.status.name,
-        ),
+        words: words,
         money: (amount, currency) => '$amount $currency',
         date: (value) => value.toIso8601String().substring(0, 10),
       );
@@ -116,66 +116,30 @@ void main() {
       );
       expect(
         rows.singleWhere(
-          (row) => row['label'] == 'Booking: 2026-01-01 · Value: 2026-01-02',
+          (row) => row['label'] == '2026-01-01 · Value: 2026-01-02',
         )['detail'],
         contains('Named unmatched'),
       );
-      expect(
-        rows.singleWhere(
-          (row) => row['label'] == 'Statement arithmetic difference',
-        )['balance'],
-        '0 EUR',
-      );
-      expect(
-        rows.singleWhere(
-          (row) => row['label'] == 'Difference against books',
-        )['balance'],
-        'Unavailable',
-      );
-      expect(rows.last['balance'], 'Unavailable');
+      expect(rows.map((row) => row['label']), containsAllInOrder(['difference 0', 'open 1', 'Total']));
+      expect(rows.last['balance'], '3000 EUR');
     },
   );
 
-  test('source access ambiguity is visible in the report', () {
-    final report = BankReconciliationReport(
-      statement: statement(),
-      lines: [],
-      sourceUnavailableOrInaccessible: true,
-    );
+  test('a balance the bank stated alone keeps its row, and a reservation is no row', () {
     final data = bankReconciliationReportData(
-      report,
-      words: BankReconciliationWords(
-        account: 'Account',
-        coverageUnavailable: 'Coverage unknown',
-        recordedDateRange: 'Stored movement dates',
-        requestedDateRange: 'Requested period',
-        bookingDate: 'Booking',
-        valueDate: 'Value',
-        separateReadsNotice: 'Reads are not a snapshot',
-        sourceUnavailableOrInaccessible: 'Original unavailable or inaccessible',
-        sourceAssociationUnavailable:
-            'Source movements have no verified association',
-        opening: 'Opening',
-        closing: 'Closing',
-        statementDifference: 'Statement arithmetic difference',
-        unavailable: 'Unavailable',
-        clearingUnavailable: 'Provider clearing',
-        bookDifferenceUnavailable: 'Difference against books',
-        status: (line) => line.status.name,
+      BankReconciliationReport(
+        statement: statement(closing: null),
+        lines: [],
+        sourceUnavailableOrInaccessible: true,
       ),
+      words: words,
       money: (amount, currency) => '$amount $currency',
       date: (value) => value.toIso8601String(),
     );
-    final rows = data['book_rows'] as List<Map<String, Object?>>;
-    expect(
-      rows.any(
-        (row) =>
-            row['label'] == 'Original unavailable or inaccessible' &&
-            row['balance'] == 'Unavailable',
-      ),
-      isTrue,
-    );
-    expect(report.statementDifferenceCents, isNull);
+    final rows = data['book_rows']! as List<Map<String, Object?>>;
+    expect(rows.singleWhere((row) => row['label'] == 'Opening')['balance'], '10000 EUR');
+    expect(rows.where((row) => row['label'] == 'Closing'), isEmpty);
+    expect(rows.where((row) => row['label'] == 'Original unavailable or inaccessible'), isEmpty);
   });
 
   test('stored row count alone does not establish source completeness', () {

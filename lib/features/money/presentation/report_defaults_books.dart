@@ -42,7 +42,13 @@ ReportBands bankReconciliationBands(AppLocalizations l10n) {
   return ReportBands(
     header: '# {{ workspace }}\n> {{ workspace_address }}\n---\n# $title\n> {{ book_period }}',
     continuation: '{{ workspace }} — $title — {{ book_period }}\n---',
-    body: '{% for row in book_rows %}{{ row.label }}{% if row.detail != "" %} · {{ row.detail }}{% endif %} | {{ row.balance }}\n{% endfor %}',
+    body:
+        '{% for row in book_rows %}'
+        '{% if row.heading %}## {{ row.label }}\n'
+        '{% else %}{% if row.strong %}= {{ row.label }}'
+        '{% else %}{{ row.label }}{% if row.detail != "" %} · {{ row.detail }}{% endif %}'
+        '{% endif %} | {{ row.balance }}\n'
+        '{% endif %}{% endfor %}',
     footer: '> {{ workspace }}',
   );
 }

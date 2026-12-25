@@ -246,7 +246,7 @@ Un niveau est une étape dans un processus ; un ajout est une capacité que vous
 
 **Public:** Propriétaire
 
-Vous gérez une poignée de bureaux ou de salles que l’on réserve, et rien d’autre pour l’instant. Créez l’espace avec **Espace vide** ou avec le modèle « A tiny space » sous **Partir de** : deux niveaux, quatre tables et huit places, de quoi réserver, scanner et parcourir.
+Vous gérez une poignée de bureaux ou de salles que l’on réserve, et rien d’autre pour l’instant. Créez l’espace et, sous **Votre plan**, gardez **Plan vide** ou choisissez « Un petit espace » : deux niveaux, quatre tables et huit places, de quoi réserver, scanner et parcourir.
 
 Le modèle n’active aucune fonctionnalité : l’espace a donc exactement les 45 fonctionnalités de niveau Essentiel d’[Essentiel et Plateforme](help:setup.features.tiers). Rien n’est activé au-delà. Pour ce profil, laissez le reste de côté :
 

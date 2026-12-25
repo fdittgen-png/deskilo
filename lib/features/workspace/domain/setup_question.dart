@@ -26,6 +26,8 @@ class SetupQuestion {
     this.onlyAfter = const {},
     this.brings = const {},
     this.needsTill = false,
+    this.firstAskedOf = const {},
+    this.decidedYesFor = const {},
   });
 
   /// Stable id (`issue_invoices`, ...); what a journey, a file and the words store.
@@ -52,6 +54,12 @@ class SetupQuestion {
   /// Whether it is asked only in a country whose till this app has rules for.
   final bool needsTill;
 
+  /// The kinds that are asked it before their business exists, on the page "How do you work?".
+  final Set<KnownBusinessKind> firstAskedOf;
+
+  /// The kinds that do this by what they are: a new business of one of them is not asked, its answer is yes.
+  final Set<KnownBusinessKind> decidedYesFor;
+
   /// Whether [stored] says the business does this today, as far as its [country] offers it.
   bool isDoneBy(Set<WorkspaceFeature> stored, {String? country}) {
     final feature = standsFor;
@@ -72,6 +80,9 @@ const _all = {...KnownBusinessKind.values};
 const _placeKinds = {KnownBusinessKind.coworking, KnownBusinessKind.studio};
 const _orderKinds = {KnownBusinessKind.freelancer, KnownBusinessKind.service, KnownBusinessKind.shop};
 const _projectKinds = {KnownBusinessKind.freelancer, KnownBusinessKind.service};
+const _memberKinds = {..._placeKinds, KnownBusinessKind.association};
+const _appointmentKinds = {KnownBusinessKind.studio, KnownBusinessKind.practice, KnownBusinessKind.salon};
+const _counterKinds = {..._memberKinds, KnownBusinessKind.salon, KnownBusinessKind.shop};
 const _customersComeTo = {
   KnownBusinessKind.studio,
   KnownBusinessKind.practice,
@@ -87,6 +98,8 @@ final List<SetupQuestion> setupQuestionTable = [
     askedOf: _placeKinds,
     usualYes: {KnownBusinessKind.coworking},
     standsFor: WorkspaceFeature.placeBooking,
+    firstAskedOf: {KnownBusinessKind.studio},
+    decidedYesFor: {KnownBusinessKind.coworking},
   ),
   const SetupQuestion(
     'several_rooms_or_sites',
@@ -99,9 +112,16 @@ final List<SetupQuestion> setupQuestionTable = [
     'gives_sessions',
     area: SetupQuestionArea.bookings,
     askedOf: _allBut({KnownBusinessKind.shop}),
-    usualYes: const {KnownBusinessKind.studio, KnownBusinessKind.practice, KnownBusinessKind.salon},
+    usualYes: _appointmentKinds,
     standsFor: WorkspaceFeature.sessions,
     brings: const {'sessions'},
+    firstAskedOf: const {
+      KnownBusinessKind.coworking,
+      KnownBusinessKind.freelancer,
+      KnownBusinessKind.service,
+      KnownBusinessKind.association,
+    },
+    decidedYesFor: _appointmentKinds,
   ),
   const SetupQuestion(
     'approve_bookings',
@@ -128,27 +148,26 @@ final List<SetupQuestion> setupQuestionTable = [
     askedOf: _all,
     usualYes: _all,
     standsFor: WorkspaceFeature.invoicing,
+    firstAskedOf: _counterKinds,
+    decidedYesFor: {KnownBusinessKind.practice, ..._projectKinds},
   ),
   const SetupQuestion(
     'members_owe_money',
     area: SetupQuestionArea.money,
-    askedOf: _placeKinds,
-    usualYes: _placeKinds,
+    askedOf: _memberKinds,
+    usualYes: _memberKinds,
     brings: {'member_invoices'},
+    firstAskedOf: _memberKinds,
   ),
   const SetupQuestion(
     'sells_at_counter',
     area: SetupQuestionArea.money,
-    askedOf: {
-      KnownBusinessKind.shop,
-      KnownBusinessKind.salon,
-      KnownBusinessKind.studio,
-      KnownBusinessKind.coworking,
-    },
+    askedOf: _counterKinds,
     usualYes: {KnownBusinessKind.shop},
     standsFor: WorkspaceFeature.counterReceipts,
     brings: {'till'},
     needsTill: true,
+    firstAskedOf: _counterKinds,
   ),
   const SetupQuestion(
     'makes_quotes',
@@ -157,6 +176,7 @@ final List<SetupQuestion> setupQuestionTable = [
     usualYes: _projectKinds,
     standsFor: WorkspaceFeature.customerQuotes,
     brings: {'quotes'},
+    firstAskedOf: _orderKinds,
   ),
   const SetupQuestion(
     'takes_orders',
@@ -164,6 +184,7 @@ final List<SetupQuestion> setupQuestionTable = [
     askedOf: _orderKinds,
     standsFor: WorkspaceFeature.salesOrders,
     brings: {'orders'},
+    firstAskedOf: _orderKinds,
   ),
   const SetupQuestion(
     'runs_projects',
@@ -172,6 +193,7 @@ final List<SetupQuestion> setupQuestionTable = [
     usualYes: _projectKinds,
     standsFor: WorkspaceFeature.serviceFulfilment,
     brings: {'projects'},
+    firstAskedOf: _projectKinds,
   ),
   const SetupQuestion(
     'pay_online',
@@ -191,6 +213,7 @@ final List<SetupQuestion> setupQuestionTable = [
       KnownBusinessKind.shop,
       KnownBusinessKind.service,
     },
+    firstAskedOf: _all,
   ),
   const SetupQuestion(
     'tracks_purchases',
@@ -206,6 +229,7 @@ final List<SetupQuestion> setupQuestionTable = [
     usualYes: {KnownBusinessKind.shop},
     standsFor: WorkspaceFeature.stockManagement,
     brings: {'stock'},
+    firstAskedOf: {KnownBusinessKind.salon, KnownBusinessKind.shop, KnownBusinessKind.service},
   ),
   const SetupQuestion(
     'keep_books',

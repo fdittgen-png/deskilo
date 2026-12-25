@@ -28,6 +28,7 @@ import '../../providers/money_providers.dart';
 import '../widgets/billing_bands_table.dart';
 import '../widgets/billing_editor_sections.dart' show BillingVatHint;
 import '../widgets/billing_levels_table.dart';
+import '../widgets/billing_one_fee.dart';
 import '../widgets/billing_packages_section.dart';
 import '../widgets/billing_place_prices.dart';
 import '../widgets/carnets_editor.dart';
@@ -111,12 +112,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
     _bands = widget.bands.isEmpty
         ? [BillingBandDraft(toPct: 100, feeCents: 0, overageCents: 0)]
         : [
-            for (final band in widget.bands)
-              BillingBandDraft(
-                toPct: band.toPct,
-                feeCents: band.feeCents,
-                overageCents: band.overageFeeCents,
-              ),
+            for (final band in widget.bands) BillingBandDraft.of(band),
           ];
     _enabledPresets = {...widget.levels.enabledPresets};
     _extraLevels = [...widget.levels.extraLevels]..sort();
@@ -160,23 +156,16 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
 
   // ---- fee bands ----------------------------------------------------------
 
+  /// Puts the [corrected] draft in the place of band [index]; what was said about the old one goes with it.
+  void _setBand(int index, BillingBandDraft corrected) => setState(() => _bands[index] = corrected);
+
   void _addBand() {
     // Split the last band at its midpoint; the owner adjusts the boundary
     // in place afterwards.
     final from = _bands.length < 2 ? 0 : (_bands[_bands.length - 2].toPct ?? 0);
     final newTo = from + (100 - from) ~/ 2;
     if (newTo <= from || newTo >= 100) return;
-    final last = _bands.last;
-    setState(() {
-      _bands.insert(
-        _bands.length - 1,
-        BillingBandDraft(
-          toPct: newTo,
-          feeCents: last.feeCents,
-          overageCents: last.overageCents,
-        ),
-      );
-    });
+    setState(() => _bands.insert(_bands.length - 1, _bands.last.endingAt(newTo)));
   }
 
   void _removeBand(BillingBandDraft draft) {
@@ -194,11 +183,8 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
         // draft identity, so a fresh object rebuilds its boundary field
         // with the new initialValue.
         final previous = _bands[index - 1];
-        _bands[index - 1] = BillingBandDraft(
-          toPct: draft.toPct,
-          feeCents: previous.feeCents,
-          overageCents: previous.overageCents,
-        )..problems.addAll(previous.problems.difference({BillingBandField.to}));
+        _bands[index - 1] = previous.endingAt(draft.toPct)
+          ..problems.addAll(previous.problems.difference({BillingBandField.to}));
       }
       _bands.remove(draft);
     });
@@ -322,7 +308,8 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
       upTo: isLast ? 100 : (_bands[index + 1] == _bands.last ? 99 : (_bands[index + 1].toPct ?? 100) - 1),
       isLast: isLast,
       currencyCode: ref.read(currentWorkspaceProvider).value?.currencyCode ?? WorkspaceCurrency.code,
-      onDone: (corrected) => setState(() => _bands[index] = corrected),
+      overage: ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.placeBooking),
+      onDone: (corrected) => _setBand(index, corrected),
       onRemove: isLast ? null : () => _removeBand(draft), // #194 the last band ends at 100 % and stays
     ).open(context));
   }
@@ -369,13 +356,41 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
     final chargesVat = workspace != null && vatRegimeFromWire(workspace.vatRegime) == VatRegime.vatRegistered;
     final rates = ref.watch(vatRatesProvider).value ?? const <VatRate>[]; // empty-ok: an unread rate shows no "incl. VAT" helper, never a wrong one
     final features = ref.watch(enabledFeaturesSyncProvider);
+    final places = features.contains(WorkspaceFeature.placeBooking);
+    // without places one stored fee is the same for everybody; several stay a table, so none is lost
+    final oneFee = !places && widget.bands.length <= 1 && _bands.length == 1;
+    // #537 -- the one VAT fact this whole page's prices share: they are GROSS, taxed at the tariff's rate
+    // (#542: configurable, default = the workspace default).
+    final vatHint = BillingVatHint(chargesVat: chargesVat, rates: rates, tariffRateId: _tariffVatRateId);
+    // #542 -- the rate the tariff amounts tax at: a row of the fees' card.
+    final vatRate = VatRateField(
+      dropdownKey: const ValueKey('billing-tariff-vat'),
+      rates: rates,
+      value: _tariffVatRateId,
+      onChanged: (id) => setState(() => _tariffVatRateDraft = id),
+    );
     Widget help(String anchor) => HelpDot(l10n.helpTopicBilling, anchor: anchor);
     // #4644 -- the page's sections, each name beside its card at the desk; the one Save (#3072) in the page's action
     // bar, in view whatever the scroll; the add rows of packages and carnets create records of their own.
     final page = SectionedPage(
       id: 'billing',
       sections: [
-        PageSection(
+        if (oneFee) PageSection(
+          id: 'bands',
+          title: l10n.billingBandFee,
+          help: help(HelpAnchor.billingFeeBands),
+          padded: true,
+          children: [
+            BillingOneFee(
+              key: const ValueKey('billing-one-fee'),
+              draft: _bands.first,
+              currencyCode: workspace?.currencyCode ?? WorkspaceCurrency.code,
+              onChanged: (typed) => _setBand(0, typed),
+            ),
+            vatHint,
+            vatRate,
+          ],
+        ) else PageSection(
           id: 'bands',
           title: l10n.billingFeeBands,
           help: help(HelpAnchor.billingFeeBands),
@@ -387,31 +402,20 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
           ),
           padded: true,
           children: [
-            // #537 -- the one VAT fact this whole page's prices share: they are GROSS, taxed at the tariff's rate
-            // (#542: configurable, default = the workspace default).
-            BillingVatHint(
-              chargesVat: chargesVat,
-              rates: rates,
-              tariffRateId: _tariffVatRateId,
-            ),
+            vatHint,
             // #4689 -- the bands as a table; a band is corrected in a task beside it
             BillingBandsTable(
               bands: _bands,
               currencyCode: workspace?.currencyCode ?? WorkspaceCurrency.code,
               vatShare: (cents) => _vatShare(l10n, cents),
+              overage: places,
               onOpen: _openBand,
               onRemove: (i) => _removeBand(_bands[i]),
             ),
-            // #542 -- the rate the tariff amounts above tax at: a row of the bands' card.
-            VatRateField(
-              dropdownKey: const ValueKey('billing-tariff-vat'),
-              rates: rates,
-              value: _tariffVatRateId,
-              onChanged: (id) => setState(() => _tariffVatRateDraft = id),
-            ),
+            vatRate,
           ],
         ),
-        PageSection(
+        if (!oneFee) PageSection(
           id: 'levels',
           title: l10n.billingLevels,
           help: help(HelpAnchor.billingLevels),
@@ -437,7 +441,8 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
             ),
           ],
         ),
-        PageSection(
+        // days are used up by bookings of a place: without places there is nothing to buy more of
+        if (places) PageSection(
           id: 'packages',
           title: l10n.billingPackages,
           description: l10n.billingPackagesHint,
@@ -455,7 +460,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
           ],
         ),
         // #4916 -- each place's own price, read from its plan, so an invoice's line can be checked here.
-        if (features.contains(WorkspaceFeature.placeBooking))
+        if (places)
           PageSection(
             id: 'place-prices',
             title: l10n.billingPlacePrices,
@@ -464,7 +469,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
             children: [BillingPlacePrices(currencyCode: workspace?.currencyCode ?? WorkspaceCurrency.code)],
           ),
         // #3863 -- a carnet is spent by place bookings, so only with places.
-        if (features.contains(WorkspaceFeature.placeBooking) && features.contains(WorkspaceFeature.carnets))
+        if (places && features.contains(WorkspaceFeature.carnets))
           PageSection(
             id: 'carnets',
             title: l10n.carnetsTitle,

@@ -80,6 +80,7 @@ Tenga a mente il modello. Si legge da sinistra a destra e ogni passo alimenta il
 
 **Da sapere**
 
+- Se da Lei non si prenotano posti, non c'è nulla da progettare: fissi un solo [Canone mensile](help:user.money.billing.fee-bands), quanto paga un membro ogni mese.
 - Il calcolo è congelato su ogni documento emesso. Cambiare un prezzo cambia il mese successivo, mai un mese già fatturato.
 - Gli orari di apertura e i giorni di chiusura decidono quanti giorni di apertura ha un mese, e quindi la dimensione della quota. Li imposti per primi.
 - Un membro senza abbonamento è pensato per i visitatori che acquistano carnet; non può essere a consumo.
@@ -188,7 +189,7 @@ La schermata è [Identità legale e fatturazione elettronica](app:/legal-identit
 - la Sua risposta a **Addebita l’IVA?**: **La nostra attività è fuori campo IVA (associazione, ente pubblico)**, **Siamo sotto il limite delle piccole imprese** oppure **Addebitiamo l’IVA**. DesKilo emette fatture in tutti e tre i casi;
 - il numero di registrazione e, se ne ha uno, il numero di partita IVA;
 - il Suo indirizzo postale, come figura nella registrazione;
-- il motivo per cui non viene applicata l'IVA, se non ne applica.
+- il motivo per cui non viene applicata l'IVA, se non ne applica: l'app propone la frase e Lei può indicarne un'altra.
 
 > **Attenzione** Scegliere il regime è una decisione fiscale, non un'impostazione del software. Un'associazione senza attività commerciale è normalmente fuori campo IVA, e la schermata Le segnala se sceglie «esente» per una di esse. Confermi la scelta prima di emettere la prima fattura.
 

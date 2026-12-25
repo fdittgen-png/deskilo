@@ -10,7 +10,8 @@ AS $function$
     select jsonb_build_object('value_date', min(l.value_date))
            || case when min(l.reference) <> '' then jsonb_build_object('bank_reference', min(l.reference)) else '{}'::jsonb end
       from public.bank_statement_lines l
-     where l.workspace_id = p_workspace_id and l.payment_ledger_id = p_payment_ledger_id
+     where l.workspace_id = p_workspace_id and (l.payment_ledger_id = p_payment_ledger_id
+            or l.id = (select r.line_id from public.bank_line_receipts r where r.payment_ledger_id = p_payment_ledger_id))
        -- a payment named only by an old match never carried them
        and exists (select 1 from public.invoice_match_payments p
                     where p.workspace_id = p_workspace_id and p.invoice_id = p_invoice_id and p.payment_ledger_id = p_payment_ledger_id)

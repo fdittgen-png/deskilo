@@ -226,7 +226,7 @@
 13 test/features/workspace/member_notes_test.dart
 18 test/features/workspace/member_roles_card_test.dart
 18 test/features/workspace/my_badge_test.dart
-41 test/features/workspace/onboarding_flow_test.dart
+39 test/features/workspace/onboarding_flow_test.dart
 16 test/features/workspace/onboarding_handoff_test.dart
 19 test/features/workspace/organisation_sheet_test.dart
 25 test/features/workspace/process_overview_test.dart

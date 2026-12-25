@@ -17,6 +17,7 @@ const _sortOrders = {
   'freelancer': 45,
   'shop': 47,
   'service': 50,
+  'association': 60,
 };
 
 /// The Demo's kinds, as [DemoBusinessKindRepository.kinds] answers them.

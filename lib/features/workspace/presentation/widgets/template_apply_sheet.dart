@@ -22,6 +22,7 @@ import '../../domain/workspace_template.dart';
 import '../../providers/workspace_providers.dart';
 import '../feature_names.dart';
 import '../process_names.dart';
+import '../template_words.dart';
 import 'configuration_refusals_dialog.dart';
 import 'local_setup_views.dart';
 import 'template_group_label.dart';
@@ -216,7 +217,7 @@ class _TemplateApplySheetState extends ConsumerState<TemplateApplySheet> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  l10n.libraryPreviewTitle(widget.template.name),
+                  l10n.libraryPreviewTitle(templateName(l10n, widget.template)),
                   style: theme.textTheme.titleMedium,
                 ),
                 const SizedBox(height: AppSpacing.sm),

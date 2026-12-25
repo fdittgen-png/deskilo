@@ -75,6 +75,7 @@ You want the app to match your business before you set anything up. The first st
 | **Freelancer** | One person selling and invoicing their own services: customers, quotes and invoices, no premises. |
 | **Shop** | Goods bought, kept in stock and sold: an épicerie, a bakery, a butcher, a florist or a corner shop. |
 | **Service business** | Any other business that sells its services. |
+| **Association** | A club, an association or a cooperative with members who pay a fee and a board that decides. |
 
 **Steps**
 
@@ -92,6 +93,7 @@ You want the app to match your business before you set anything up. The first st
 - A **Studio**, a **Practice** and a **Salon** also propose **Classes and appointments**, **Session passes**, **Appointments** and **Session notices**; a studio **Classes on request** and **Room reservations** too. A studio offers its services as classes first, a practice or a salon as appointments ([Offered as a session](User-Guide#offered-as-a-session)).
 - With **Classes and appointments** on, members book the classes of the timetable ([Classes](User-Guide#classes)), whole courses, each with its title, its number of sessions and its price ([A course on the timetable](User-Guide#a-course-on-the-timetable)), and, with **Appointments** on, a free time ([Appointments](User-Guide#book-an-appointment)); you can also book for a client ([Book for a client](User-Guide#book-for-a-client)). With **Session passes** on, you sell passes, trials and single sessions with their invoice ([Passes and memberships](User-Guide#passes-and-memberships)).
 - A **Freelancer** and a **Service business** also propose **Customer quotes** and **Service fulfilment**. A **Shop** proposes its stock, its orders and its till. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till.
+- An **Association** also proposes messages, the **Members directory**, the **Member page**, the **Document library** and the **Events tab**, and no payment provider, public page or quotes.
 
 **See also:** [What kind of business is it? (User Guide)](User-Guide#what-kind-of-business-is-it) · [Switch features on and off](User-Guide#switch-whole-processes-on-or-off)
 
@@ -139,7 +141,7 @@ You want to see a whole setup for a business without places, from the kind to th
 1. **What kind of business is it?** Choose **Practice**. The proposal switches places off and keeps invoicing, online payment, messages and the public page on. Tap **Use this**.
 2. **Name, country and time zone.** Name it *Lindner Beratung*, country Germany, currency EUR, time zone Europe/Berlin (see [Country, currency, time zone and language](#country-currency-time-zone-and-language)).
 3. **Opening hours** and **What members may do.** The practice's clients are its members: set the days it is open and what a client may see of their own account. There is no **Places on the plan** step.
-4. **Services.** List what the practice sells, each with a name, a price and the VAT rate (see [A service](User-Guide#a-service)). There is no **Prices and plans** step: a service has its own price.
+4. **Services.** List what the practice sells, each with a name, a price and, if you charge VAT, the VAT rate (see [A service](User-Guide#a-service)). There is no **Prices and plans** step: a service has its own price.
 5. **Legal identity.** Choose the VAT regime **VAT-registered (charges VAT)**, enter the registration number and the address, Kastanienallee 12, 10435 Berlin (see [Your legal identity, and what to ask your accountant](#your-legal-identity-and-what-to-ask-your-accountant)).
 6. **VAT** and **Invoice numbering.** The practice charges German VAT of 19 % and keeps the invoice numbers the app proposes (see [VAT in outline](#vat-in-outline)).
 7. **The first invoice.** Open [Invoicing](https://fdittgen-png.github.io/deskilo/#/invoices), tap **New**, pick the client and the month, then tap **Issue invoice** (see [Issue an invoice](User-Guide#issue-an-invoice)).
@@ -241,7 +243,7 @@ Each of these can be set aside with **Later** and brought back; the list says wh
 
 You want to try things without consequences, then run the real space. A space can be a test, a real one, or a linked pair with the same name.
 
-<p><img src="images/setup-before-environment.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-before-environment.en.b03cfc0ae.jpg" width="280"></p>
 
 | Option | Choose it when | What happens |
 |---|---|---|
@@ -262,9 +264,9 @@ You want to try things without consequences, then run the real space. A space ca
 
 **Audience:** Owner
 
-You want a head start without being locked into someone else's choices. When you create a space, **Start from** offers **Empty space** or a ready-made template, and is preselected on *A tiny space*; choose *Empty space* if you want a blank canvas.
+You want a head start without being locked into someone else's choices. Where places are booked, the screen **Your plan** shows every plan as a picture. **Empty plan** comes first and is the one chosen: keep it to draw your own rooms, or tap a ready-made plan such as *A tiny space*. A business without places is not asked for a plan.
 
-<p><img src="images/setup-before-template.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-before-template.en.b03cfc0ae.jpg" width="280"></p>
 
 *The two built-in templates*
 
@@ -756,7 +758,7 @@ A level is a step inside one process; an addition is a capability you switch on 
 
 **Audience:** Owner
 
-You run a handful of desks or rooms that people book, and nothing else yet. Create the space with **Empty space** or the template "A tiny space" under **Start from**: two levels, four desks and eight seats, enough to book, scan and browse.
+You run a handful of desks or rooms that people book, and nothing else yet. Create the space and, under **Your plan**, keep **Empty plan** or choose "A tiny space": two levels, four desks and eight seats, enough to book, scan and browse.
 
 The template sets no features, so the space has exactly the 45 Core features of [Core and Platform](#core-and-platform-what-a-new-space-has). Nothing is switched on beyond that. For this profile, leave the rest alone:
 
@@ -1538,6 +1540,7 @@ Keep the model in mind. It reads from left to right, and each step feeds the nex
 
 **Good to know**
 
+- If people book no places with you, there is nothing to design: set one [Monthly fee](User-Guide#fee-bands), what a member pays each month.
 - The arithmetic is frozen on every issued document. Changing a price changes next month, never a month already invoiced.
 - Opening hours and closure days decide how many open days a month has, and so the size of the allowance. Set them first.
 - A member with no subscription is for visitors who buy carnets; they cannot be on pay-as-you-go.
@@ -1646,7 +1649,7 @@ The screen is [Legal identity & e-invoicing](https://fdittgen-png.github.io/desk
 - your answer to **Do you charge VAT?**: **Our activity is outside VAT (association, public body)**, **We are below the limit for small businesses** or **We charge VAT**. DesKilo issues invoices for all three;
 - your registration number, and your VAT number if you have one;
 - your postal address, as it appears on your registration;
-- the reason no VAT is charged, if you charge none.
+- the reason no VAT is charged, if you charge none: the app proposes the sentence, and you can give another.
 
 > **Careful** Choosing the regime is a tax decision, not a software setting. An association with no trading activity is normally outside VAT, and the screen warns you if you pick "exempt" for one. Confirm the choice before you issue the first invoice.
 

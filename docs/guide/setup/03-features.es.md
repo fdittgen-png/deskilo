@@ -246,7 +246,7 @@ Un nivel es un paso dentro de un proceso; un complemento es una capacidad que ac
 
 **Público:** Propietario
 
-Usted gestiona un puñado de mesas o salas que la gente reserva, y nada más por ahora. Cree el espacio con **Espacio vacío** o con la plantilla «A tiny space» en **Partir de**: dos plantas, cuatro mesas y ocho asientos, lo justo para reservar, escanear y explorar.
+Usted gestiona un puñado de mesas o salas que la gente reserva, y nada más por ahora. Cree el espacio y, en **Su plano**, conserve **Plano vacío** o elija «Un pequeño espacio»: dos plantas, cuatro mesas y ocho asientos, lo justo para reservar, escanear y explorar.
 
 La plantilla no fija ninguna función, de modo que el espacio tiene exactamente las 45 funciones Esenciales de [Esencial y Plataforma](help:setup.features.tiers). No se activa nada más. Para este perfil, deje el resto como está:
 

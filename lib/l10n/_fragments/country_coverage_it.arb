@@ -1,6 +1,42 @@
 {
   "@@locale": "it",
-  "coverageVatFilingNotApplicable": "File della dichiarazione IVA: non applicabile. {country} tassa le vendite, non il valore aggiunto: nessun file di dichiarazione IVA si applica.",
+  "countrySummaryReady": "{country}: le fatture, le fatture elettroniche e la dichiarazione IVA sono pronte qui. La dichiarazione la presenta Lei all'amministrazione fiscale.",
+  "@countrySummaryReady": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the VAT return and the e-invoice. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryOwnReturn": "{country}: le fatture e le fatture elettroniche sono pronte qui. La dichiarazione IVA la compila Lei sul sito dell'amministrazione fiscale.",
+  "@countrySummaryOwnReturn": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice, the VAT return is filled in on the official site. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryNoVatReturn": "{country}: le fatture e le fatture elettroniche sono pronte qui. Non c'è una dichiarazione IVA.",
+  "@countrySummaryNoVatReturn": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice and the country has no VAT return. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryInvoicesOnly": "{country}: le fatture sono pronte qui. Chieda al Suo consulente fiscale della dichiarazione IVA e delle fatture elettroniche; per questo paese l'app non prepara ancora né l'una né le altre.",
+  "@countrySummaryInvoicesOnly": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does only the invoices. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingNotApplicable": "Dichiarazione IVA: non esiste. Questo paese ({country}) tassa le vendite, non il valore aggiunto. Chieda al Suo consulente fiscale quali dichiarazioni dell'imposta sulle vendite deve presentare.",
   "@coverageVatFilingNotApplicable": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country code",
     "placeholders": {
@@ -9,7 +45,7 @@
       }
     }
   },
-  "coverageVatFilingUnknown": "File della dichiarazione IVA: sconosciuto. Il riferimento fiscale non indica alcuna regola IVA per {country}, quindi qui non si sa se una dichiarazione è dovuta. Verifichi l'obbligo con il Suo consulente fiscale.",
+  "coverageVatFilingUnknown": "Dichiarazione IVA: nulla qui indica se questo paese ({country}) la richiede. Chieda al Suo consulente fiscale; non la consideri facoltativa.",
   "@coverageVatFilingUnknown": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country code",
     "placeholders": {
@@ -18,7 +54,7 @@
       }
     }
   },
-  "coverageVatFilingUnavailable": "File della dichiarazione IVA: non disponibile. Nessun modulo installato scrive il file di dichiarazione di {country}, anche se le sue aliquote IVA sono note. Prepari la dichiarazione qui sotto e la presenti sul portale dell'amministrazione.",
+  "coverageVatFilingUnavailable": "Dichiarazione IVA: l'app calcola gli importi; Lei compila il modello ufficiale ({country}) sul sito dell'amministrazione fiscale.",
   "@coverageVatFilingUnavailable": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country code",
     "placeholders": {
@@ -27,7 +63,7 @@
       }
     }
   },
-  "coverageVatFilingNeedsSetup": "File della dichiarazione IVA: da configurare. Completi l'identità legale che il file di dichiarazione di {country} richiede.",
+  "coverageVatFilingNeedsSetup": "Dichiarazione IVA: l'app la prepara non appena i dati legali della Sua azienda sono completi. Completi ciò che questo paese ({country}) richiede.",
   "@coverageVatFilingNeedsSetup": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country code",
     "placeholders": {
@@ -36,19 +72,19 @@
       }
     }
   },
-  "coverageVatFilingTestOnly": "File della dichiarazione IVA: solo in prova. È testato qui e non è registrata alcuna accettazione da parte dell'amministrazione. Controlli il file prima di presentarlo.",
+  "coverageVatFilingTestOnly": "Dichiarazione IVA: l'app la prepara. L'amministrazione fiscale non ne ha ancora confermata una fatta con questa app; la rilegga prima di inviarla.",
   "@coverageVatFilingTestOnly": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded."
   },
-  "coverageVatFilingQualified": "File della dichiarazione IVA: qualificato. La sua accettazione da parte dell'amministrazione è registrata.",
+  "coverageVatFilingQualified": "Dichiarazione IVA: l'app la prepara, e l'amministrazione fiscale ne ha già accettata una fatta con questa app. La invia Lei.",
   "@coverageVatFilingQualified": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer."
   },
-  "coverageVatFilingStale": "File della dichiarazione IVA: prova scaduta. La prova registrata non corrisponde più al file scritto qui. Controlli il file prima di presentarlo.",
+  "coverageVatFilingStale": "Dichiarazione IVA: l'app la prepara. L'amministrazione fiscale ne ha accettata una fatta con questa app, ma da allora la dichiarazione è cambiata; la rilegga prima di inviarla.",
   "@coverageVatFilingStale": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module."
   },
-  "coverageVatFilingCatalogueOnly": "File della dichiarazione IVA: solo a catalogo. {country} è nel catalogo, ma nessun suo modulo è installato: non viene scritto nulla di specifico del paese. Verifichi ogni obbligo con il Suo consulente fiscale.",
+  "coverageVatFilingCatalogueOnly": "Dichiarazione IVA: l'app non ne prepara per questo paese ({country}). Chieda al Suo consulente fiscale che cosa deve presentare.",
   "@coverageVatFilingCatalogueOnly": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code",
     "placeholders": {
@@ -57,11 +93,11 @@
       }
     }
   },
-  "coverageOpEinvoiceGeneration": "File della fattura elettronica",
+  "coverageOpEinvoiceGeneration": "Fattura elettronica",
   "@coverageOpEinvoiceGeneration": {
     "description": "#5305 the operation name in a country coverage notice"
   },
-  "coverageOpEinvoiceTransmission": "Trasmissione della fattura elettronica",
+  "coverageOpEinvoiceTransmission": "Invio delle fatture elettroniche",
   "@coverageOpEinvoiceTransmission": {
     "description": "#5305 the operation name in a country coverage notice"
   },
@@ -97,11 +133,11 @@
   "@coverageOpPayments": {
     "description": "The operation name in a country coverage notice: the payment means the country uses"
   },
-  "coverageSubjectCounterRegistry": "il registro delle casse del server",
+  "coverageSubjectCounterRegistry": "le regole di cassa del Suo paese",
   "@coverageSubjectCounterRegistry": {
     "description": "#5305 what a till cell rests on, inserted as subject in the coverage sentences"
   },
-  "coverageNotApplicable": "{operation}: non applicabile. La regola non si applica in {country}.",
+  "coverageNotApplicable": "{operation}: in questo paese ({country}) non si applica. Non deve fare nulla.",
   "@coverageNotApplicable": {
     "description": "#5305 country coverage of an operation: the rule does not apply in the country. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -113,7 +149,7 @@
       }
     }
   },
-  "coverageUnknown": "{operation}: sconosciuto. Nulla qui indica se {country} lo richiede, il che non lo rende facoltativo. Verifichi l'obbligo con il Suo consulente fiscale.",
+  "coverageUnknown": "{operation}: nulla qui indica se questo paese ({country}) lo richiede. Chieda al Suo consulente fiscale; non lo consideri facoltativo.",
   "@coverageUnknown": {
     "description": "#5305 country coverage of an operation: nothing says whether the obligation exists; never optional. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -125,7 +161,7 @@
       }
     }
   },
-  "coverageUnavailable": "{operation}: non disponibile. {country} lo richiede e nulla di installato qui lo copre. Usi il servizio dell'amministrazione o di un fornitore.",
+  "coverageUnavailable": "{operation}: questo paese ({country}) ha regole che l'app non rispetta ancora. Usi il servizio dell'amministrazione fiscale o di un altro fornitore.",
   "@coverageUnavailable": {
     "description": "#5305 country coverage of an operation: the obligation is known and nothing installed carries it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -137,7 +173,7 @@
       }
     }
   },
-  "coverageNeedsSetup": "{operation}: da configurare. {subject} è installato e non configurato in questo spazio. Inserisca i suoi dati nelle impostazioni della piattaforma di fatturazione elettronica.",
+  "coverageNeedsSetup": "{operation}: l'app può farlo ({subject}), ma mancano i dati necessari. Li inserisca nelle impostazioni della piattaforma di fatturazione elettronica.",
   "@coverageNeedsSetup": {
     "description": "#5305 country coverage of an operation: the connector is installed and this space has not configured it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -149,7 +185,7 @@
       }
     }
   },
-  "coverageTestOnly": "{operation}: solo in prova. Segue {subject}; è testato qui e non è registrata alcuna accettazione. Controlli il risultato prima di farvi affidamento.",
+  "coverageTestOnly": "{operation}: l'app può farlo ({subject}). Non c'è ancora una conferma ufficiale; controlli il risultato prima di farvi affidamento.",
   "@coverageTestOnly": {
     "description": "#5305 country coverage of an operation: installed and tested; no acceptance recorded. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -161,7 +197,7 @@
       }
     }
   },
-  "coverageQualified": "{operation}: qualificato. Segue {subject} e la sua accettazione è registrata.",
+  "coverageQualified": "{operation}: l'app può farlo ({subject}), ed è confermato.",
   "@coverageQualified": {
     "description": "#5305 country coverage of an operation: a per-country record confirms it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -173,7 +209,7 @@
       }
     }
   },
-  "coverageStale": "{operation}: superato. La prova registrata non corrisponde più a {subject}. Controlli il risultato prima di farvi affidamento.",
+  "coverageStale": "{operation}: l'app può farlo ({subject}). Era confermato, ma da allora è cambiato; controlli il risultato prima di farvi affidamento.",
   "@coverageStale": {
     "description": "#5305 country coverage of an operation: the recorded proof no longer matches. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -185,7 +221,7 @@
       }
     }
   },
-  "coverageCatalogueOnly": "{operation}: solo a catalogo. {country} è a catalogo, ma nessun suo modulo è installato. Verifichi ogni obbligo con il Suo consulente fiscale.",
+  "coverageCatalogueOnly": "{operation}: l'app non lo fa ancora per questo paese ({country}). Chieda al Suo consulente fiscale che cosa deve fare.",
   "@coverageCatalogueOnly": {
     "description": "#5305 country coverage of an operation: the country is in the catalogue with no installed module. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {

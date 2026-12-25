@@ -45,7 +45,6 @@
   "bankBasisCreditorReference": "referencia RF",
   "bankBasisInvoiceNumber": "número de factura en el concepto",
   "bankBasisAmount": "mismo importe y pagador",
-  "bankConfirmReferences": "{count, plural, one{Confirmar 1 conciliación por referencia} other{Confirmar {count} conciliaciones por referencia}}",
   "bankConfirmedReferences": "{count, plural, one{1 pago conciliado.} other{{count} pagos conciliados.}}",
   "bankMatchTitle": "Conciliar {amount}",
   "bankMatchPick": "La factura que liquida este pago",

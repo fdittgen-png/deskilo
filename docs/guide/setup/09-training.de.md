@@ -63,7 +63,7 @@ Sie bauen den Ort und seine Öffnungszeiten in einem Test-Space auf, sodass ein 
 
 **Schritte**
 
-1. Legen Sie einen eigenen Test-Space an oder betreten Sie die Testseite Ihres Space. Siehe [Einen Workspace erstellen](help:user.start.create) und [Wofür ein Test-Space da ist](help:user.advanced.test-space).
+1. Legen Sie einen eigenen Test-Space an oder betreten Sie die Testseite Ihres Space. Siehe [Arbeitsbereich erstellen](help:user.start.create) und [Wofür ein Test-Space da ist](help:user.advanced.test-space).
 2. Legen Sie Land, Währung, Zeitzone und Sprache fest. Siehe [Land](help:user.workspace.settings.country).
 3. Zeichnen Sie im [Space-Editor](app:/editor) eine Ebene mit einem Raum und drei Plätzen. Siehe [Der Grundriss-Editor](help:user.space.overview).
 4. Wählen Sie die Öffnungstage, die Granularität und die Arbeitszeiten. Siehe [Öffnungstage](help:user.workspace.availability.open-weekdays).

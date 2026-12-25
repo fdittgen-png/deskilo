@@ -43,6 +43,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/mock_providers.dart';
 import '../helpers/reserve_view.dart';
+import '../helpers/screens/onboarding_flow.dart';
 
 /// Every workspace id reads the same sources: the one clean space under test.
 class _OneSpace extends MapBase<String, DemoSetupSources> {
@@ -102,7 +103,7 @@ class _Space {
 
   /// The app, started over this space's repositories.
   Widget app() => ProviderScope(
-    overrides: standardTestOverrides(
+    overrides: [...standardTestOverrides(
       workspace: workspace,
       floorPlan: plan,
       reservations: reservations,
@@ -111,7 +112,7 @@ class _Space {
       localSetup: setup,
       activeWorkspace: activeWorkspace,
       defaultWorkspace: defaultWorkspace,
-    ),
+    ), kindsOfServer],
     child: const DeskiloApp(),
   );
 }
@@ -172,6 +173,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('onboarding-use-suggested')));
     await tester.pumpAndSettle();
+    await goToConfirm(tester);
     await tester.ensureVisible(find.text('Create workspace'));
     await tester.tap(find.text('Create workspace'));
     await tester.pumpAndSettle();
@@ -286,6 +288,6 @@ void main() {
     expect(await space.reached('money'), isFalse);
     await _expectGoalProgress(tester, 'Take bookings · Done');
     expect(find.textContaining('Ready for money · 5 of 7 done'), findsOneWidget);
-    expect(find.textContaining('Live · 6 of 9 done'), findsOneWidget);
+    expect(find.textContaining('Live · 7 of 11 done'), findsOneWidget);
   });
 }

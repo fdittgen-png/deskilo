@@ -3,12 +3,17 @@
 // The bank movements as the pages show them while the app is being filmed, and the one place a page takes a movement's
 // text from. Everything here runs after the matching, which reads the bank's own words: what a page suggests does not
 // depend on filming, and nothing made here is stored, imported or exported.
+import 'dart:convert';
+
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 
+import '../../../core/data/server_error.dart';
+import '../../../core/failure/app_failure.dart';
 import '../../../core/privacy/recording_privacy.dart';
 import '../../../core/text/collation.dart';
 import '../application/bank_import_preview.dart';
 import '../domain/bank/bank_match.dart';
+import '../domain/bank/bank_recorded_for_from_json.dart';
 import '../domain/bank/bank_records.dart';
 import '../domain/bank/bank_statement.dart';
 
@@ -175,10 +180,31 @@ StoredBankLine _recordedLine(StoredBankLine line, _RecordedPeople people) {
     pairCandidates: [for (final p in line.pairCandidates) pair(p)],
     returnCandidates: [for (final p in line.returnCandidates) pair(p)],
     expectedCandidates: [for (final e in line.expectedCandidates) _recordedExpected(e, people)],
-    allocations: line.allocations,
+    // the name on an invoice stands for the person when the member is not known
+    allocations: [
+      for (final a in line.allocations) a.withCustomer(customer(a.memberId, a.invoiceId, a.customer)),
+    ],
     creditLeftCents: line.creditLeftCents,
+    leftOnLineCents: line.leftOnLineCents,
     refund: line.refund,
     supplierMoney: line.supplierMoney.called(people.named),
+  );
+}
+
+/// The refusal [error] as a recording may show it: whoever the movement is recorded for has the name the lists give
+/// that customer, and no name when the server does not say who it is. Every other error is as it was.
+Object recordingBankRefusal(Object error) {
+  final recorded = bankRecordedForFromJson(serverErrorDetails(error));
+  if (recorded == null) return error;
+  // Without its cause: that is the server's own error, with the real name in it.
+  return Refusal(
+    code: serverErrorCode(error),
+    message: serverErrorMessage(error),
+    details: jsonEncode({
+      'reason': 'recorded_for',
+      'member_id': recorded.memberId,
+      'customer': recorded.memberId.isEmpty ? '' : recordingName(recorded.memberId, recorded.customer),
+    }),
   );
 }
 
@@ -276,11 +302,11 @@ BankWorkList recordingBankWork(
     return BankWorkItem(
       _recordedLine(item.line, people),
       [for (final s in item.suggestions) ?_recordedSuggestion(s)],
-      _recordedSuggestion(item.referenceMatch),
+      _recordedSuggestion(item.sureMatch),
       suggestedBill: bill == null ? null : (bill: _recordedBill(bill.bill, people), basis: bill.basis),
       billProposal: proposal == null
           ? null
-          : BankBillProposal(lineId: proposal.lineId, grossCents: proposal.grossCents, day: proposal.day),
+          : BankBillProposal(lineId: proposal.lineId, grossCents: proposal.grossCents, day: proposal.day, currency: proposal.currency),
     );
   }
 
@@ -296,6 +322,7 @@ BankImportPreview recordingBankPreview(BankImportPreview preview, {Map<String, S
   return BankImportPreview(
     statement: preview.statement,
     account: preview.account,
+    check: preview.check,
     lines: [
       for (final l in preview.lines)
         BankPreviewLine(

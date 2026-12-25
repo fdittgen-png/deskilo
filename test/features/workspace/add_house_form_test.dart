@@ -9,6 +9,7 @@ import 'package:deskilo/core/country/country_catalog.dart';
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
 import 'package:deskilo/core/text/text_limits.dart';
 import 'package:deskilo/features/money/presentation/widgets/country_coverage_notice.dart';
+import 'package:deskilo/features/money/presentation/widgets/country_summary_notice.dart';
 import 'package:deskilo/features/workspace/domain/organisation.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/add_house_form.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/house_birth_view.dart';
@@ -133,7 +134,12 @@ void main() {
   testWidgets('the country chosen says what its filing and e-invoicing can do '
       'here, before the house exists', (tester) async {
     await _open(tester);
-    expect(find.byType(CountryCoverageNotices), findsOneWidget);
+    expect(find.byType(CountrySummaryNotice), findsOneWidget);
+    expect(find.byType(CoverageNotice), findsNothing, reason: 'one sentence until the person asks for more');
+    final more = find.byKey(const ValueKey('country-summary-toggle'));
+    await tester.ensureVisible(more);
+    await tester.tap(more);
+    await tester.pumpAndSettle();
     expect(find.byType(CoverageNotice), findsNWidgets(setupCoverageOperations.length));
   });
 
