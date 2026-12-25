@@ -33,7 +33,7 @@ String? _supplierRefundWords(AppLocalizations l10n, String code, String? details
 
 /// Why a movement is not given to an invoice, or what it paid not undone: the whole movement is the payment of another
 /// customer, who is named, or the match did more than link a payment.
-String _boundMatchWords(AppLocalizations l10n, String? details) => switch (bankRecordedForFromJson(details)) {
+String _boundMatchWords(AppLocalizations l10n, String? details) => switch (bankRecordedForFromJson(details)?.customer) {
   null => l10n.refusalBankMatchBeyondLink,
   '' => l10n.refusalBankRecordedForOther,
   final customer => l10n.refusalBankRecordedFor(customer),
