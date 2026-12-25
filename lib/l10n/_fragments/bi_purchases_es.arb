@@ -110,7 +110,7 @@
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
-  "biContributionNotProfit": "No es un beneficio: no incluye amortizaciones, nóminas ni gastos bancarios.",
+  "biContributionNotProfit": "No es un beneficio: no incluye amortizaciones ni nóminas, y solo los gastos bancarios que haya registrado.",
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },

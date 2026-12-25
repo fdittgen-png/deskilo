@@ -869,43 +869,51 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 
 1. Abra [Extractos bancarios](app:/money/bank) y toque un extracto: sus movimientos aparecen bajo **2 · Asignar los movimientos**.
 2. Dinero recibido: toque el movimiento y elija la factura que paga. Las probables aparecen primero, cada una con su motivo: *Importe igual, número en el texto, 2 días de diferencia*. Se abre **Revisar el pago**, que muestra para cada factura lo que está pendiente, lo que cubre este pago y lo que queda. Compruébelo y toque el botón que nombra el importe, por ejemplo **Confirmar 150,00 € para 2 facturas**. Si varias facturas suman exactamente el importe recibido, ya están elegidas. Cuando DesKilo está seguro de algunos movimientos, un botón los nombra con su total, por ejemplo **Confirmar las 3 conciliaciones seguras · 1.234,00 €**. Seguro quiere decir: el texto del banco nombra una sola factura abierta, por su número o su referencia, y el importe es exactamente lo que aún debe. La lista se abre antes de escribir nada; quite la marca de lo que no quiera y confirme. Una conciliación que falla se nombra con su motivo, las demás quedan hechas y **Reintentar** envía solo lo que falta.
-3. Dinero recibido de un cliente aún sin factura: toque **Aún sin factura: pago de un cliente**, elija el **Cliente** y toque **Registrar el pago**. El movimiento se lee entonces como el pago de ese cliente, por asignar en Facturas.
+3. Dinero recibido de un cliente aún sin factura: toque el movimiento, luego **No es una factura** y **Aún sin factura: pago de un cliente**, elija el **Cliente** y toque **Registrar el pago**. El movimiento se lee entonces como el pago de ese cliente, por asignar en Facturas.
 4. Un pago de cliente pendiente de asignar: tóquelo y luego **Abrir Facturas** para asignarlo en **Pendiente** a una o varias facturas, **Conciliar con una factura** para saldar aquí una factura, o **Retirar** si no es dinero de ese cliente.
 5. Dinero salido: toque el movimiento. Elija el pago ya registrado como hecho o, en **Facturas abiertas que paga**, la factura del proveedor. DesKilo muestra lo que la factura debe, lo que paga este movimiento y lo que queda por pagar. Toque el botón que indica el importe, por ejemplo **Confirmar 300,00 € para la factura F-2041**. Se sugiere una factura cuando el dinero fue al IBAN del proveedor, o el movimiento nombra al proveedor, y paga exactamente lo que queda.
 6. Un movimiento que se parece a uno de otro extracto: tóquelo y diga **Es un duplicado** o **Conservarlo**.
-7. Dinero recibido de un proveedor de pagos: toque el movimiento y luego **Ha llegado una liquidación de un proveedor**. Elija la liquidación y toque **Marcarla como recibida**. Se sugiere una liquidación del mismo importe cuando solo ella se espera dentro de los días de la ventana de conciliación.
-8. Una comisión bancaria, un impuesto, un traspaso entre cuentas propias o un movimiento privado: toque el movimiento y luego **Apartar**. Elija **Qué es**, añada una **Nota** (necesaria para **Otro**) y toque **Apartar**.
-9. Un cobro que un cliente ya declaró y usted aceptó: toque el movimiento. En **Pagos declarados por el cliente** aparece primero el pago del mismo importe, con el día en que dice haber pagado y cuántas facturas saldó; si es el único, ya está elegido. Toque **Confirmar**.
-10. Un pago saliente que devolvió una factura rectificativa reembolsada: toque el movimiento, elija la rectificativa en **Reembolsos de facturas rectificativas** y toque el botón que indica el importe. Una rectificativa reembolsada en varias partes aparece una vez por cada parte: cada movimiento reembolsa una parte, y DesKilo muestra lo que queda por reembolsar.
-11. Una transferencia entre sus propias cuentas: toque el movimiento que salió de una cuenta. **¿Una transferencia entre sus propias cuentas?** propone los movimientos de sus otras cuentas del mismo importe dentro de los días de la ventana de conciliación, las transferencias del banco primero, la primera elegida. Toque **Emparejarlos**, o **Decidir de otro modo** para pasar a las demás opciones.
-12. Dinero devuelto: toque el movimiento de entrada. **¿Un pago devuelto?** propone los pagos salidos de la misma cuenta del mismo importe, el día más cercano primero, y aparece primero cuando la etiqueta del banco indica un adeudo devuelto. Rellene **Por qué se devolvió** y toque **Confirmar la devolución**, o **Decidir de otro modo** para pasar a las demás opciones.
-13. Dinero recibido que un proveedor le devuelve: toque el movimiento. **¿Le devuelve dinero un proveedor?** muestra lo que sus proveedores aún deben por sus abonos, primero las de quien paga, cada una con su importe: *Reembolso de Fibre Nord, abono GS-7*. Toque la que se devuelve y el movimiento queda conciliado, o **Decidir de otro modo** para pasar a las demás opciones. En una ventana ancha, los mismos abonos aparecen junto al movimiento, encima de las facturas.
-14. Dinero pagado por una factura que aún no se puede pagar: toque el movimiento. DesKilo nombra la factura de ese proveedor por el mismo importe y dice por qué espera, por ejemplo *FN-9, 49,90 €, está retenida: difiere de la mercancía aceptada*. Toque **Abrir la factura** para leerla. Libérela, apruébela o complétela en [Compras](app:/money/purchases) y después confirme aquí el pago. **Registrar la factura del proveedor** sirve para una factura que usted aún no ha registrado.
-15. Dinero salido por una factura que es correcta y está pagada: regístrela desde el movimiento con **Registrar la factura del proveedor**, o abra el movimiento desde el que se registró, y toque **La factura es correcta y está pagada · 793,43 €**. La factura queda aprobada y el movimiento conciliado con ella. El botón aparece cuando usted puede aprobar esa factura y la factura tiene su fecha, la moneda del movimiento y exactamente el importe que queda de él. Si no, DesKilo dice por qué, por ejemplo *La factura es 10,00 € más alta.* o *A la espera de: Marc, para aprobar la factura*. Si alguien modifica la factura entretanto, no se aprueba nada y usted ve la factura como está ahora.
+7. Dinero recibido de un proveedor de pagos: toque el movimiento, luego **No es una factura** y **Ha llegado una liquidación de un proveedor**. Elija la liquidación y toque **Marcarla como recibida**. Se sugiere una liquidación del mismo importe cuando solo ella se espera dentro de los días de la ventana de conciliación.
+8. Dinero que sale sin factura, como una comisión bancaria: toque el movimiento y luego **No es una factura**. En **Comisión bancaria u otro gasto** ya están elegidas la categoría **Comisiones bancarias** y **Sin IVA**. Toque el botón que indica el importe, por ejemplo **Contabilizar 18,90 € como Comisiones bancarias**: el gasto queda en los libros con la fecha del banco. Para otro gasto elija antes su **Categoría**; si quiere, añada una **Nota**.
+9. Intereses u otro dinero recibido que no paga ninguna factura: toque el movimiento y luego **No es una factura**. En **Intereses u otro ingreso** toque el botón que indica el importe, por ejemplo **Contabilizar 4,20 € como Intereses u otro ingreso**. Un ingreso con IVA necesita una factura: **Abrir Facturas** le lleva allí.
+10. Un movimiento como otro anterior: debajo aparece *Como la última vez*, con el día y lo que fue entonces, y un botón que hace lo mismo, por ejemplo **Contabilizar 18,90 € como Comisiones bancarias**. Basta con tocarlo una vez, y sin ello no se contabiliza nada. Un gasto se contabiliza así sin IVA. Una categoría que ya no se usa solo se nombra: elija otra.
+11. Un movimiento que aún no puede explicar: tóquelo, luego **No es una factura** y **Apartar**. En **Qué es** ya figura **Por aclarar**. Escriba en la **Nota** lo que tiene que averiguar y toque **Apartar**. El movimiento sigue pendiente y aparece con su nota al principio de la lista. Cuando sepa qué es, tóquelo y decídalo como cualquier otro.
+12. Un impuesto, un traspaso entre cuentas propias o un movimiento privado: toque el movimiento, luego **No es una factura** y **Apartar**. En **Qué es** elija **Impuesto**, **Traspaso entre cuentas propias**, **Privado** u **Otro**, añada una **Nota** (necesaria para **Otro**) y toque **Apartar**. La nota que escribió un paso antes ya está ahí.
+13. Un cobro que un cliente ya declaró y usted aceptó: toque el movimiento. En **Pagos declarados por el cliente** aparece primero el pago del mismo importe, con el día en que dice haber pagado y cuántas facturas saldó; si es el único, ya está elegido. Toque **Confirmar**.
+14. Un pago saliente que devolvió una factura rectificativa reembolsada: toque el movimiento, elija la rectificativa en **Reembolsos de facturas rectificativas** y toque el botón que indica el importe. Una rectificativa reembolsada en varias partes aparece una vez por cada parte: cada movimiento reembolsa una parte, y DesKilo muestra lo que queda por reembolsar.
+15. Una transferencia entre sus propias cuentas: toque el movimiento que salió de una cuenta. **¿Una transferencia entre sus propias cuentas?** propone los movimientos de sus otras cuentas del mismo importe dentro de los días de la ventana de conciliación, las transferencias del banco primero, la primera elegida. Toque **Emparejarlos**, o **Decidir de otro modo** para pasar a las demás opciones.
+16. Dinero devuelto: toque el movimiento de entrada. **¿Un pago devuelto?** propone los pagos salidos de la misma cuenta del mismo importe, el día más cercano primero, y aparece primero cuando la etiqueta del banco indica un adeudo devuelto. Rellene **Por qué se devolvió** y toque **Confirmar la devolución**, o **Decidir de otro modo** para pasar a las demás opciones.
+17. Dinero recibido que un proveedor le devuelve: toque el movimiento. **¿Le devuelve dinero un proveedor?** muestra lo que sus proveedores aún deben por sus abonos, primero las de quien paga, cada una con su importe: *Reembolso de Fibre Nord, abono GS-7*. Toque la que se devuelve y el movimiento queda conciliado, o **Decidir de otro modo** para pasar a las demás opciones. En una ventana ancha, los mismos abonos aparecen junto al movimiento, encima de las facturas.
+18. Dinero pagado por una factura que aún no se puede pagar: toque el movimiento. DesKilo nombra la factura de ese proveedor por el mismo importe y dice por qué espera, por ejemplo *FN-9, 49,90 €, está retenida: difiere de la mercancía aceptada*. Toque **Abrir la factura** para leerla. Libérela, apruébela o complétela en [Compras](app:/money/purchases) y después confirme aquí el pago. **Registrar la factura del proveedor** sirve para una factura que usted aún no ha registrado.
+19. Dinero salido por una factura que es correcta y está pagada: regístrela desde el movimiento con **Registrar la factura del proveedor**, o abra el movimiento desde el que se registró, y toque **La factura es correcta y está pagada · 793,43 €**. La factura queda aprobada y el movimiento conciliado con ella. El botón aparece cuando usted puede aprobar esa factura y la factura tiene su fecha, la moneda del movimiento y exactamente el importe que queda de él. Si no, DesKilo dice por qué, por ejemplo *La factura es 10,00 € más alta.* o *A la espera de: Marc, para aprobar la factura*. Si alguien modifica la factura entretanto, no se aprueba nada y usted ve la factura como está ahora.
 
 **Conviene saber**
 
 - Encima de cada extracto una línea dice si está completo: *Inicial 100,00 € + movimientos 40,00 € = final 140,00 € · La suma cuadra*. Debajo aparece **Continúa el último extracto** o cuánto falta, por ejemplo *Faltan 50,00 € entre dos extractos*: importe entonces el extracto intermedio. *5 explicados de 6* cuenta los movimientos que ya no esperan a nadie. La vista previa dice lo mismo antes de importar un archivo.
-- El **Informe de conciliación bancaria** empieza con esa línea y enumera después los movimientos en **Conciliados**, **Apartados** y **Abiertos**, cada lista con su total. Lo que el informe no puede saber aparece una sola vez, al final.
+- El **Informe de conciliación bancaria** empieza con esa línea y enumera después los movimientos en **Conciliados**, **Apartados**, **Por aclarar** y **Abiertos**, cada lista con su total. Un gasto o un ingreso contabilizado está en **Conciliados**. Lo que el informe no puede saber aparece una sola vez, al final.
 - Al revisar un pago puede cambiar un importe, quitar una factura o tocar **Añadir otra factura**. **Cambiar factura** vuelve a la lista y **Cambiar cliente** empieza de nuevo con otro cliente.
 - Un pago que cubre menos que la factura deja el resto pendiente, sin pedir ninguna nota. Lo pagado por encima de las facturas queda como saldo a favor del cliente. Con una sola factura puede, en cambio, crear una nota de crédito por el exceso o aceptar el pago de todos modos con una justificación.
 - Si no se puede guardar, la revisión sigue abierta con todo lo que introdujo: toque **Reintentar**; el pago se registra una sola vez. Después de **Aún no hay respuesta**, toque **Comprobar de nuevo**: DesKilo lee el movimiento y dice si el pago está registrado.
 - Un cobro que pagó varias facturas, o dejó un saldo a favor, lo indica: *2 facturas · 150,00 € asignados · 0,00 € a favor*. Toque un movimiento asignado para ver cada factura que pagó, también mediante un abono, con su importe y lo que queda pendiente; toque una factura para abrirla. **Deshacer** es allí un botón aparte y pide un motivo.
 - **Un pago de varios clientes.** El abono de un terminal de tarjetas, por ejemplo 245,00 €, suele contener el dinero de varios clientes. Si las facturas de ese día o del día anterior suman el importe exacto de una sola manera, el movimiento las propone con todos los nombres: compruébelas y confirme una vez. Sin propuesta, elija la primera factura y añada las demás con **Añadir otra factura**; busque por nombre, número o importe. Lo que sobra queda libre en el movimiento: la lista indica *2 facturas · 235,00 € asignados · 10,00 € libres* y lo sigue contando como pendiente. Tóquelo para añadir la factura siguiente o deshacer la parte de un cliente. Un movimiento registrado como pago de un cliente debe retirarse antes de usarlo para otro.
+- **La comisión que el banco retuvo de un abono de tarjetas.** Los clientes pagaron 250,00 € con tarjeta y el banco abona 245,00 €. Elija las facturas de 250,00 € y marque **El banco retuvo una comisión de 5,00 €**: el importe es la diferencia, no se escribe. El botón indica entonces ambas cosas, por ejemplo **Pagar 3 facturas · contabilizar 5,00 € como Comisiones bancarias**. Las facturas quedan pagadas por completo y la comisión es un gasto. Sin la marca queda abierta una parte de las facturas. Si solo se registró la comisión, la página lo dice: vuelva a intentarlo con las facturas o toque **Anular la comisión**.
 - Una de varias facturas se deshace sola: toque el movimiento, luego el símbolo de deshacer junto a la factura, y diga por qué. Esa factura vuelve a deber el importe, las demás siguen pagadas y el dinero queda libre para otra factura del mismo cliente: **Asignar los … restantes**, con el importe, se lo asigna. Una conciliación que creó un abono no se deshace así.
 - Cada decisión se deshace desde el movimiento, con un motivo que queda registrado: **Deshacer** reabre la factura o el pago saliente. Deshacer una factura pagada desde un movimiento la deja pagada, salvo que active también **Anular también el pago de la factura: la factura vuelve a estar abierta**.
+- Lo que contabilizó como gasto, comisión o ingreso también se deshace desde el movimiento: tóquelo, luego el símbolo de deshacer junto al apunte, y diga por qué. Un contraasiento del mismo día lo saca de los libros, el motivo queda registrado y el movimiento vuelve a estar pendiente. Una comisión que necesitan los pagos del movimiento solo se deshace después de ellos. En un período cerrado de los libros no se contabiliza ni se deshace nada.
 - **Retirar** anula el pago de un cliente con una corrección en su cuenta y reabre el movimiento. Un pago ya asignado a una factura se deshace primero allí.
+- **El IVA de un gasto, y cuándo es mejor una factura.** Si el documento del banco lleva IVA y su negocio trabaja con IVA, elija el tipo en **IVA** antes de contabilizar: la parte deducible cuenta como IVA soportado. Si un proveedor le envía una factura por ese dinero, use **Registrar la factura del proveedor** en lugar de contabilizar un gasto, para que la propia factura esté en los libros.
+- **Una segunda persona para un gasto.** A partir del importe del ajuste **Una sola persona puede aprobar una factura de menos de** otra persona debe aprobar un gasto o una comisión, salvo que usted sea la única que puede hacerlo; con 0 son todos los gastos. DesKilo no contabiliza nada y lo dice. Toque **Registrar la factura del proveedor**: una factura puede esperar su aprobación. Sin la comisión, las facturas de un abono de tarjetas se pueden pagar en parte.
 - Una factura se paga desde un movimiento en la fecha valor del banco, por transferencia, y solo por un importe que la factura aún debe.
 - El número de movimientos por asignar no cuenta el pago de un cliente: cuenta en Facturas, **Pendiente**, hasta que se asigna.
 - Una liquidación marcada como recibida no registra nada en los libros: los pagos que contiene y la propia liquidación se registran desde el informe del proveedor. Una liquidación llega por un solo movimiento.
-- Un movimiento apartado tampoco registra nada: ni gasto, ni traspaso entre cuentas. Solo sale de los movimientos por asignar.
+- Un movimiento apartado tampoco registra nada: ni gasto, ni traspaso entre cuentas. Solo sale de los movimientos por asignar. **Por aclarar** es la excepción: el movimiento sigue pendiente. Una comisión bancaria se contabiliza como gasto y no se aparta. La que apartó antes como **Comisión bancaria** conserva ese nombre; para llevarla a los libros, ábrala de nuevo con **Reabrir** y contabilice el gasto.
 - **Reabrir** vuelve a abrir la llegada de una liquidación o un movimiento apartado, con un motivo que queda registrado.
 - Dos movimientos emparejados como transferencia entre sus propias cuentas no registran nada en la contabilidad: ambos se apartan como tal y se nombran entre sí. Emparejarlos requiere **Emitir facturas y conciliar pagos** y **Registrar pagos a miembros**. Reabrir uno reabre ambos.
 - Una devolución anula cada pago hecho por el movimiento de salida, con su motivo, y una factura que pagó vuelve a estar pendiente; ambos movimientos se apartan como pago devuelto y se nombran entre sí. Reabrir uno reabre ambos; los pagos siguen anulados.
 - Un movimiento unido a un pago declarado no registra nada nuevo: el pago ya saldó sus facturas. Dos pagos declarados del mismo importe se muestran ambos y ninguno se elige por usted. **Separar** vuelve a abrir el movimiento, con un motivo que queda registrado; el pago conserva sus facturas.
 - Una factura o un reembolso cuyo número figura en el texto del banco ya está elegido al abrir el movimiento: compruebe el importe antes de confirmar. Si solo coincide el importe, aparece como **Propuesto** y elige usted.
 - El movimiento de un reembolso tampoco registra nada nuevo: el reembolso ya está registrado en la rectificativa, y él, o una de sus partes, debe estar confirmado por ese importe. Deshacerlo vuelve a abrir el movimiento con un motivo; el reembolso queda.
-- Pagar una factura o deshacer ese pago requiere **Registrar pagos a miembros**; conciliar dinero recibido o registrar el pago de un cliente requiere **Emitir facturas y conciliar pagos**.
+- Pagar una factura o deshacer ese pago requiere **Registrar pagos a miembros**; conciliar dinero recibido o registrar el pago de un cliente requiere **Emitir facturas y conciliar pagos**. Contabilizar o deshacer un gasto requiere también **Registrar pagos a miembros**; un ingreso y la comisión retenida de un abono requieren **Emitir facturas y conciliar pagos**. Solo un movimiento en la moneda de su negocio se puede contabilizar como gasto o ingreso.
 - El reembolso de un proveedor toma el menor de los dos importes: lo que queda del movimiento o lo que queda del abono. Un movimiento mayor sigue abierto con el resto, para otro abono del mismo proveedor. No se registra ningún gasto ni IVA: ya lo hizo el abono. Para deshacerlo, toque el movimiento, luego **Deshacer el reembolso** si una parte sigue abierta, y diga por qué: el proveedor vuelve a deber el importe. Dentro de un periodo contable cerrado no es posible ninguna de las dos cosas. Ambas requieren **Registrar pagos a miembros**.
 
 <!-- anchor: user.money.use.catalogue -->
@@ -936,7 +944,7 @@ Todo lo que un cliente compra para usar la empresa aparece en una sola página: 
 
 **Público:** Administrador/a · Propietario
 
-Las categorías bajo las que se registra un gasto, un justificante o una factura de proveedor son la lista propia del negocio, con sus propias palabras. Un negocio empieza con cuatro: Café y cocina, Material, Equipamiento y Otro.
+Las categorías bajo las que se registra un gasto, un justificante o una factura de proveedor son la lista propia del negocio, con sus propias palabras. Un negocio empieza con siete: Café y cocina, Material, Equipamiento, Alquiler, Suscripciones, Comisiones bancarias y Otro.
 
 **Pasos**
 
@@ -2001,13 +2009,14 @@ Pertenece a varios espacios y quiere ver todas sus facturas, pagos y recordatori
 
 **Pasos**
 
-1. Abra [Mis finanzas](app:/money), elija **Pagos** o **Facturas**, y pulse **Abrir para** su espacio en la tarjeta **Sus finanzas en todos sus espacios**.
-2. Elija una pestaña: **Pendiente**, **Pagadas**, **Pagos** o **Recordatorios**.
-3. Si pertenece a varios espacios, filtre por espacio en la parte superior.
+1. Abra [Mis finanzas](app:/me/data?view=finances) en Yo: están en **Mis datos**, detrás de su foto. Desde las finanzas de un espacio, la tarjeta **Sus finanzas en todos sus espacios** también lleva allí.
+2. Elija **Pendiente**, **Pagadas**, **Pagos** o **Recordatorios**.
+3. Si pertenece a varios negocios, pulse uno en la misma línea para ver solo sus documentos. El periodo y el tipo de documento están encima, al final de la línea.
+4. Pulse una factura para abrirla en el negocio que la emitió. **Pagar** la paga en línea; **He pagado**, en su menú de los tres puntos, indica que la pagó de otra manera.
 
 **Conviene saber**
 
-- **Pendiente** muestra «Nada que pagar — está al día» cuando no debe nada.
+- **Pendiente** pone primero lo vencido y después lo que está por pagar. Dice «Nada que pagar — está al día» cuando no debe nada.
 - **Recordatorios** enumera los recordatorios que ha recibido, con su nivel.
 - Desde la misma pantalla se accede al historial completo, al uso y a otros servidores.
 - Una factura aún por pagar muestra **Referencia que indicar**: la referencia impresa en la factura, fijada al emitirla. Cópiela con el botón de copiar e indíquela en su transferencia, para que la empresa encuentre su pago en su extracto. Una factura más antigua, o de un servidor que no la indica, no muestra ninguna.
@@ -2024,18 +2033,18 @@ Una empresa que le factura puede darle un código para que lea lo que le factura
 
 **Pasos**
 
-1. Abra [Mis finanzas](app:/money) y, en **Pendiente**, elija **Usar un código de facturación**.
+1. Abra [Mis finanzas](app:/me/data?view=finances), toque los tres puntos de arriba y elija **Usar un código de facturación**.
 2. Introduzca el código y elija **Comprobar el código**. Verá qué empresa le invita y a nombre de quién emite sus facturas.
 3. Elija **Aceptar**. Las facturas aparecen en **Facturado como cliente**.
 
 **Conviene saber**
 
-- Una tarjeta por empresa y por deudor: quien compra a título personal y para una empresa tiene dos tarjetas, y dos deudores de una misma empresa nunca se suman. Los importes de monedas distintas tampoco se suman.
+- Las facturas se enumeran por empresa y por deudor: quien compra a título personal y para una empresa tiene dos listas, y dos deudores de una misma empresa nunca se suman. Los importes de monedas distintas tampoco se suman.
 - Estas facturas no se cuentan con lo que debe como miembro y no figuran en sus listas de miembro ni en sus exportaciones.
 - Un código que no puede usarse (erróneo, caducado, retirado o ya tomado por otra cuenta) recibe siempre la misma respuesta: pida uno nuevo a la empresa.
 - Aceptar no le hace miembro de la empresa. La empresa puede terminar el acceso, y usted también; al terminar no se borra nada.
-- Si ya pagó, elija **Declarar como pagado** en la tarjeta y confirme: sus facturas abiertas se declaran pagadas para ese deudor, y la empresa confirma el pago. Si la empresa lo rechaza, se muestra el motivo y no se registra nada; si la respuesta se pierde, declare de nuevo.
-- Para pagar en línea, elija **Pagar** en la tarjeta y confirme: el pago se abre para ese deudor por lo que aún deben sus facturas abiertas, con el proveedor de pagos de la empresa. Si la empresa no acepta pagos en línea, se le indica; un pago interrumpido puede continuarse desde las mismas facturas.
+- Si ya pagó, elija **Declarar como pagado** junto al deudor y confirme: las facturas abiertas se declaran pagadas para ese deudor, y la empresa confirma el pago. Si la empresa lo rechaza, se muestra el motivo y no se registra nada; si la respuesta se pierde, declare de nuevo.
+- Para pagar en línea, elija **Pagar** junto al deudor y confirme: el pago se abre para ese deudor por lo que aún deben sus facturas abiertas, con el proveedor de pagos de la empresa. Si la empresa no acepta pagos en línea, se le indica; un pago interrumpido puede continuarse desde las mismas facturas.
 
 **Véase también:** [Sus finanzas en todos sus espacios](help:user.money.finances)
 
@@ -2044,12 +2053,12 @@ Una empresa que le factura puede darle un código para que lea lo que le factura
 
 **Público:** Miembro
 
-Una empresa le ha emitido facturas que no pertenecen a ningún mes. Se pagan juntas, aparte.
+Una empresa le ha emitido facturas que no pertenecen a ningún mes. Cada una se paga con su propio **Pagar**, o varias juntas.
 
 **Pasos**
 
-1. Abra [Mis finanzas](app:/money) y marque las facturas sin mes que quiere pagar. Son de una empresa y una moneda.
-2. Una barra indica cuántas ha marcado y su total. Elija **Pagar** para pagar en línea, o **He pagado** si ya pagó de otra manera.
+1. Abra [Mis finanzas](app:/me/data?view=finances) y marque las facturas sin mes que quiere pagar juntas. Son de una empresa y una moneda.
+2. La página indica cuántas ha marcado y su total: junto a la lista en una pantalla ancha, debajo de ella en un teléfono. Elija **Pagar** para pagar en línea, o **He pagado** si ya pagó de otra manera.
 3. La confirmación enumera las facturas y un único total. Confirme: se abre un pago o se envía una sola declaración.
 
 **Conviene saber**
@@ -2071,8 +2080,8 @@ Usted dirige o gestiona uno o varios negocios y quiere ver, desde Yo, lo que cad
 
 **Pasos**
 
-1. Abra [Mis finanzas](app:/money). Si puede leer las finanzas de un negocio, un selector arriba ofrece **Personal** y **Mis negocios**.
-2. Elija **Mis negocios**. Cada negocio tiene una tarjeta con un bloque por moneda: **Por cobrar**, **Declarado, pendiente de confirmación**, **Recibido, aún sin conciliar** y **Pendiente de aprobación**.
+1. Abra [Mis finanzas](app:/me/data?view=finances) en Yo.
+2. Elija **Mis negocios**, junto a **Recordatorios**. Esta opción aparece si puede leer las finanzas de un negocio. Cada negocio tiene una tarjeta con un bloque por moneda: **Por cobrar**, **Declarado, pendiente de confirmación**, **Recibido, aún sin conciliar** y **Pendiente de aprobación**.
 3. Toque una cifra para ver las facturas que la forman, **Mostrar más** si hay más, y toque una factura para abrirla en su negocio.
 4. Bajo **Por pagar**, **Proveedores** y **Gastos debidos a miembros** se listan por separado; toque cualquiera para ver las obligaciones que lo forman.
 

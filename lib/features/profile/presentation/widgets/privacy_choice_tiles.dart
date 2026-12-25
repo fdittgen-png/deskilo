@@ -15,6 +15,7 @@ import '../../../../core/trace/trace_report_device.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/help_row.dart';
+import '../../../../core/ui/row_sign.dart';
 import '../../application/privacy_choices.dart';
 import '../../domain/privacy_notice.dart';
 import '../../providers/profile_providers.dart';
@@ -34,7 +35,7 @@ class SpaceNoticeTile extends ConsumerWidget {
     final acknowledged = notices!.acknowledgedWorkspace(workspaceId);
     return ListTile(
       key: const ValueKey('privacy-space-notice'),
-      leading: const Icon(Icons.article_outlined),
+      leading: const RowSign(Icons.article_outlined),
       title: Text(l10n.privacySpaceNotice),
       subtitle: Text(
         acknowledged
@@ -114,7 +115,7 @@ class ErrorReportsTile extends ConsumerWidget {
     final on = ref.watch(traceReportsSwitchProvider).value ?? true;
     return HelpRow.toggle(
       key: const ValueKey('privacy-error-reports'),
-      leading: const Icon(Icons.bug_report_outlined),
+      leading: const RowSign(Icons.bug_report_outlined),
       title: l10n.privacyErrorReports,
       topic: l10n.helpHintPrivacyTopic,
       anchor: HelpAnchor.privacyErrorReports,
@@ -142,7 +143,7 @@ class PushOptOutTile extends ConsumerWidget {
     final optedOut = ref.watch(pushOptedOutProvider).value ?? false;
     return SwitchListTile(
       key: const ValueKey('privacy-push-on-device'),
-      secondary: const Icon(Icons.notifications_outlined),
+      secondary: const RowSign(Icons.notifications_outlined),
       title: Text(
         l10n.privacyPushOnDevice,
       ),

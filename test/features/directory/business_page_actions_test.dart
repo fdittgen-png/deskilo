@@ -6,6 +6,7 @@
 // it — by name only — sent to a business the send button names. Never more
 // than two buttons, exactly one filled.
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
+import 'package:deskilo/core/ui/me_kit/me_entry.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
 import 'package:deskilo/features/directory/domain/public_workspace.dart';
@@ -137,8 +138,8 @@ void main() {
     expect(find.descendant(of: row, matching: find.text('Ask')), findsNothing);
     expect(
       tester
-          .widget<ListTile>(
-            find.descendant(of: row, matching: find.byType(ListTile)),
+          .widget<MeEntry>(
+            find.descendant(of: row, matching: find.byType(MeEntry)),
           )
           .onTap,
       isNull,

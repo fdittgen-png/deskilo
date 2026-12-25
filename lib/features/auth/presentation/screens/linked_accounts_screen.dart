@@ -13,6 +13,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/row_sign.dart';
 import '../../application/federation_handoff_controller.dart';
 import '../../domain/auth_outcome.dart';
 import '../../domain/social_provider.dart';
@@ -164,10 +165,13 @@ class _LinkedAccountsScreenState
                   children: [
                     for (final identity in identities)
                     ListTile(
-                      leading: const Icon(Icons.verified_user_outlined),
+                      leading: const RowSign(Icons.verified_user_outlined),
                       title: Text(
                         SocialProvider.fromWire(identity.provider)?.label ??
-                            identity.provider,
+                            switch (IdentityKind.fromWire(identity.provider)) {
+                              IdentityKind.email => l10n.authEmailLabel,
+                              IdentityKind.unknown => identity.provider,
+                            },
                       ),
                       subtitle: Text(
                         l10n.linkedAccountsLinked,
@@ -198,7 +202,7 @@ class _LinkedAccountsScreenState
                       )
                     else
                       ListTile(
-                        leading: const Icon(Icons.person_add_alt),
+                        leading: const RowSign(Icons.person_add_alt),
                         title: Text(provider.label),
                         trailing: FilledButton.tonal(
                           key: ValueKey('link-${provider.name}'),

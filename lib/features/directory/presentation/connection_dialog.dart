@@ -168,7 +168,8 @@ class _ConnectionState extends ConsumerState<ConnectionDialog> {
   List<Widget> _joinOrCreate(AppLocalizations l) => [
     Text(l.serverConnectIntro),
     Wrap(
-      spacing: 8,
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.sm,
       children: [
         ActionChip(
           key: const ValueKey('connection-dialog-reference'),
@@ -194,23 +195,19 @@ class _ConnectionState extends ConsumerState<ConnectionDialog> {
         .contains(WorkspaceFeature.instanceWizard);
     final candidate = _candidate;
     return [
-      const SizedBox(height: AppSpacing.sm),
       Text(
         l.serverConnectNoAccount,
         style: Theme.of(context).textTheme.bodySmall,
       ),
-      Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: TextButton(
-          key: const ValueKey('connection-dialog-use-here'),
-          onPressed: _busy || candidate == null
-              ? null
-              : () => _leaveFor(
-                  '/server',
-                  extra: BackendDescriptor(candidate),
-                ),
-          child: Text(l.serverConnectUseHere),
-        ),
+      TextButton(
+        key: const ValueKey('connection-dialog-use-here'),
+        onPressed: _busy || candidate == null
+            ? null
+            : () => _leaveFor(
+                '/server',
+                extra: BackendDescriptor(candidate),
+              ),
+        child: Text(l.serverConnectUseHere),
       ),
       if (wizard)
         OutlinedButton.icon(
@@ -229,6 +226,8 @@ class _ConnectionState extends ConsumerState<ConnectionDialog> {
       title: l.portalConnect,
       content: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: AppSpacing.sm,
           children: [
             ..._joinOrCreate(context.l10n),
             AppTextField(

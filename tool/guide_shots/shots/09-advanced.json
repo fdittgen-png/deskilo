@@ -4,10 +4,10 @@
    "id": "user-advanced-environments",
    "persona": "owner",
    "view": "phone",
-   "shows": "Me: the space card with its Open workspace button (a paired space shows a second Test space button)",
+   "shows": "My places: a place with its Open button (a paired one also has its test business)",
    "steps": [
     {
-     "hash": "#/me"
+     "hash": "#/me/spaces"
     }
    ]
   },

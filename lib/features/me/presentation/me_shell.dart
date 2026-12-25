@@ -24,6 +24,7 @@ import '../../../core/navigation/navigation_style.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/adaptive/window_class.dart';
+import '../../../core/ui/me_kit/me_page.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../directory/presentation/directory_screen.dart';
 import '../../directory/providers/messenger_providers.dart';
@@ -215,7 +216,7 @@ class _MeShellState extends ConsumerState<MeShell> {
 
   Widget _page(MeTab tab) => switch (tab) {
     MeTab.home => const MeHomeTab(),
-    MeTab.discover => const DirectoryScreen(embedded: true),
+    MeTab.discover => const DirectoryScreen(),
     MeTab.messages => MeMessagesTab(link: widget.link),
     MeTab.me => const MeAccountTab(),
     // Branches of the personal shell only; never a tab of this one.
@@ -307,7 +308,8 @@ class _MeShellState extends ConsumerState<MeShell> {
             child: navigation(permanent: true))),
           const VerticalDivider(width: 1),
         ],
-        Expanded(child: IndexedStack(
+        // the bar above says the name of the page
+        Expanded(child: MePageScope(titled: false, child: IndexedStack(
         index: selected,
         children: [
           for (final tab in MeTab.legacy)
@@ -318,7 +320,7 @@ class _MeShellState extends ConsumerState<MeShell> {
                   : const SizedBox.shrink(),
             ),
         ],
-      )),
+      ))),
       ]),
       bottomNavigationBar: menu
           ? null

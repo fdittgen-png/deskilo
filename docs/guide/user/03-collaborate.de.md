@@ -349,24 +349,24 @@ Sie möchten, dass Administratoren ihre eigenen Buchungen ohne Warten löschen.
 
 **Zielgruppe:** Alle
 
-Sie möchten alle Ihre Unterhaltungen in einer Liste, gleich zu welchem Space oder Server sie gehören.
+Sie möchten alle Ihre Unterhaltungen in einer Liste, gleich zu welchem Betrieb oder Server sie gehören.
 
 <p><img src="images/user-collaborate-messages.de.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie [Nachrichten](app:/me?tab=messages) in Ich.
-2. Lesen Sie jede Zeile: den Titel, den Zusammenhang (zum Beispiel „In“ einem Space, „Von Person zu Person“, „Gruppe“), die letzte Nachricht und die Zahl der ungelesenen.
-3. Filtern Sie mit **Alle**, **Ungelesen** oder **Archiviert**, öffnen Sie **Markiert** für die Nachrichten, die Sie markiert haben, oder tippen Sie auf die Lupe, um zu suchen.
-4. Halten Sie eine Zeile gedrückt, um sie mit **Oben anheften**, **Benachrichtigungen stumm**, **Als ungelesen markieren** oder **Archivieren** zu bearbeiten.
-5. Tippen Sie auf eine Zeile, um die Unterhaltung zu öffnen.
+1. Öffnen Sie [Nachrichten](app:/me/messages) in Ich.
+2. Lesen Sie jede Zeile: mit wem Sie schreiben, wohin die Unterhaltung gehört (ein Betrieb in seiner Farbe, „Von Person zu Person“ oder „Gruppe“), die letzte Nachricht und die Zahl der ungelesenen. Was Sie angeheftet haben, steht zuerst, dann folgen **Heute**, **Gestern** und **Früher**.
+3. Grenzen Sie die Liste ein: mit **Alle**, **Ungelesen** oder **Archiviert**, auf einen Betrieb oder auf **Von Person zu Person**. Tragen Sie bei **Suchen** etwas ein, um eine Unterhaltung oder Wörter in einer Nachricht zu finden.
+4. Halten Sie eine Zeile gedrückt oder klicken Sie mit der rechten Maustaste darauf, um sie mit **Oben anheften**, **Benachrichtigungen stumm**, **Als ungelesen markieren** oder **Archivieren** zu bearbeiten.
+5. Tippen Sie auf eine Zeile, um die Unterhaltung zu öffnen. Auf einem breiten Bildschirm öffnet sie sich neben der Liste. Halten Sie eine Nachricht gedrückt, um **Markieren** oder **Weiterleiten** zu wählen oder sie zu kopieren. Bei Ihren eigenen finden Sie dort auch **Bearbeiten** und das Löschen.
 
 **Gut zu wissen**
 
+- **Markiert**, hinter den drei Punkten oben, listet die Nachrichten auf, die Sie markiert haben.
 - Unterhaltungen von Ihren anderen verbundenen Servern erscheinen in derselben Liste, mit dem Namen des Servers.
-- Nur die Personen einer Unterhaltung können sie öffnen; Inhaber und Administratoren eines Space können sie nicht lesen. Nachrichten sind nicht Ende-zu-Ende-verschlüsselt: Wer den Server betreibt, auf dem eine Unterhaltung liegt, kann technisch darauf zugreifen. Siehe [Ihre Daten, Ihre Rechte](help:user.privacy.consent).
-- Eine Nachricht, die Sie geschrieben haben, zeigt einen Haken, wenn sie zugestellt ist, und einen blauen Doppelhaken, sobald sie gelesen wurde.
-- Eine archivierte Unterhaltung behält ihren Verlauf. Eine stummgeschaltete bleibt still, wird aber weiter mitgezählt.
+- Nur die Personen einer Unterhaltung können sie öffnen; Inhaber und Administratoren eines Betriebs können sie nicht lesen. Nachrichten sind nicht Ende-zu-Ende-verschlüsselt: Wer den Server betreibt, auf dem eine Unterhaltung liegt, kann technisch darauf zugreifen. Siehe [Ihre Daten, Ihre Rechte](help:user.privacy.consent).
+- Eine Nachricht, die Sie geschrieben haben, zeigt einen Haken, wenn sie zugestellt ist, und einen farbigen Doppelhaken, sobald sie gelesen wurde. Eine archivierte Unterhaltung behält ihren Verlauf. Eine stummgeschaltete bleibt still, wird aber weiter mitgezählt.
 - Aus dem Workspace führt **Meine Nachrichten öffnen** (in den Hinweisen) hierher.
 
 **Siehe auch:** [Einem Mitglied schreiben](help:user.collaborate.contact) · [Eine Unterhaltung oder eine Gruppe beginnen](help:user.collaborate.messages-new)
@@ -382,10 +382,10 @@ Sie möchten jemandem Neuen schreiben oder mehreren Personen auf einmal.
 
 **Schritte**
 
-1. Tippen Sie in [Nachrichten](app:/me?tab=messages) auf **Neue Unterhaltung**.
-2. Geben Sie unter **Erreichbare Personen suchen** einen Namen ein und tippen Sie auf die Lupe.
-3. Tippen Sie auf die Person; der Chat öffnet sich.
-4. Für eine Gruppe tippen Sie stattdessen auf **Neue Gruppe**, geben ihr einen **Gruppenname**, wählen **Personen hinzufügen** und tippen auf **Gruppe erstellen**.
+1. Tippen Sie in [Nachrichten](app:/me/messages) auf **Neue Unterhaltung**.
+2. Geben Sie einen Namen ein: Schon ab dem ersten Buchstaben erscheinen Personen.
+3. Tippen Sie auf die Person; die Unterhaltung öffnet sich.
+4. Für eine Gruppe wählen Sie oben hinter den drei Punkten **Neue Gruppe**, geben ihr einen **Gruppenname**, wählen **Personen hinzufügen** und tippen auf **Gruppe erstellen**.
 
 <p><img src="images/user-collaborate-messages-group.de.jpg" width="280"></p>
 
@@ -408,14 +408,14 @@ Jemand, von dem Sie nicht hören wollten, hat Ihnen geschrieben, und Sie entsche
 
 **Schritte**
 
-1. Öffnen Sie [Nachrichten](app:/me?tab=messages). Eine Karte **Nachrichtenanfragen** erscheint über Ihren Unterhaltungen, wenn es eine gibt.
+1. Öffnen Sie [Nachrichten](app:/me/messages). **Nachrichtenanfragen** steht über Ihren Unterhaltungen, wenn es eine gibt.
 2. Lesen Sie die erste Nachricht.
 3. Tippen Sie auf **Annehmen**, um daraus eine Unterhaltung zu machen, auf **Ignorieren**, um sie auszublenden, oder auf **Blockieren**, um jeden Kontakt zu beenden.
 
 **Gut zu wissen**
 
-- Die Karte sagt es deutlich: Diese Personen gehören nicht zu denen, von denen Sie sich ansprechen lassen wollten, und sie erfahren nicht, was Sie entscheiden.
-- Wer Ihnen zuerst schreiben darf, legen Sie in Ich unter **Wer ein Gespräch mit mir beginnen darf** fest.
+- Die Seite sagt es deutlich: Diese Personen gehören nicht zu denen, von denen Sie sich ansprechen lassen wollten, und sie erfahren nicht, was Sie entscheiden.
+- Wer Ihnen zuerst schreiben darf, legen Sie in [Privatsphäre und Konto](app:/me/account) bei **Wer ein Gespräch mit mir beginnen darf** fest.
 
 **Siehe auch:** [Jemanden blockieren](help:user.collaborate.block) · [Wer meine Daten sehen kann](help:user.privacy.visibility)
 
@@ -432,7 +432,7 @@ Sie möchten, dass eine Person Sie nicht mehr sieht und Ihnen nicht mehr schreib
 
 1. Tippen Sie bei einer Nachrichtenanfrage auf **Blockieren** oder in einer Unterhaltung auf **Person blockieren**.
 2. Bestätigen Sie.
-3. Um es rückgängig zu machen, öffnen Sie Ich, dann **Blockierte Personen**, und tippen Sie neben dem Namen auf **Blockierung aufheben**.
+3. Um es rückgängig zu machen, öffnen Sie [Privatsphäre und Konto](app:/me/account), gehen Sie zu **Blockierte Personen** und tippen Sie neben dem Namen auf **Blockierung aufheben**.
 
 **Gut zu wissen**
 
@@ -454,13 +454,13 @@ Sie möchten wissen, was Sie alarmiert, und auf diesem Gerät Benachrichtigungen
 
 1. Öffnen Sie [Datenschutz & Daten](app:/privacy).
 2. Schalten Sie mit **Push-Benachrichtigungen auf diesem Gerät** Push ein oder aus.
-3. Um eine Unterhaltung stummzuschalten, halten Sie sie in [Nachrichten](app:/me?tab=messages) gedrückt und wählen **Benachrichtigungen stumm**.
+3. Um eine Unterhaltung stummzuschalten, halten Sie sie in [Nachrichten](app:/me/messages) gedrückt und wählen **Benachrichtigungen stumm**.
 
 **Gut zu wissen**
 
 - Sie werden über Anfragen benachrichtigt, die auf Ihre Bestätigung warten, und über Nachrichten: im Feed und an der Glocke, per Push, wenn Ihre Installation Push eingerichtet hat, und in der installierten App (nicht im Browser) mit einer Erinnerung auf Ihrem Gerät 15 Minuten vor einer Buchung, für die Sie noch nicht eingecheckt haben.
 - DesKilo versendet keine eigenen E-Mails: Die einzigen E-Mails sind die Ihres Kontos (Bestätigung der Anmeldung, Zurücksetzen des Passworts).
-- Die Glocke und das App-Symbol zeigen dieselbe Zahl: Ihre ausstehenden Bestätigungen, die Neuigkeiten, die Sie noch nicht geöffnet haben, und ungelesene Nachrichten an den ganzen Space. Direktnachrichten werden unter [Nachrichten](app:/me?tab=messages) gezählt.
+- Die Glocke und das App-Symbol zeigen dieselbe Zahl: Ihre ausstehenden Bestätigungen, die Neuigkeiten, die Sie noch nicht geöffnet haben, und ungelesene Nachrichten an den ganzen Space. Direktnachrichten werden unter [Nachrichten](app:/me/messages) gezählt.
 - Ist es aus, funktioniert die App weiter; an dieses Gerät wird nichts gesendet. Es gibt keine getrennten Schalter je Kategorie. Blockiert Ihr System die Benachrichtigungen der App, erlauben Sie sie in den Systemeinstellungen. Ein Browser, der ein Nein bekommen hat, fragt nicht noch einmal: Erlauben Sie sie in den Einstellungen der Seite, neben ihrer Adresse.
 
 **Siehe auch:** [Ereignisse und Bestätigungen](help:user.collaborate.events) · [Ihre Daten, Ihre Rechte](help:user.privacy.consent)
@@ -470,27 +470,26 @@ Sie möchten wissen, was Sie alarmiert, und auf diesem Gerät Benachrichtigungen
 
 **Zielgruppe:** Alle
 
-Sie möchten Workspaces finden, die sich selbst veröffentlichen, und deren Gastgebern schreiben.
+Sie möchten Betriebe finden, die sich selbst veröffentlichen, und deren Gastgebern schreiben.
 
 <p><img src="images/user-collaborate-discover.de.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie [Entdecken](app:/me?tab=discover) in Ich. Es öffnet sich auf der Karte.
-2. Tippen Sie bei **Workspaces suchen** etwas ein und tippen Sie auf die Lupe.
-3. Wischen Sie durch die Karten unter der Karte oder tippen Sie auf das Pin-Symbol einer Karte, um **Auf der Karte anzeigen** zu wählen.
-4. Tippen Sie auf die Listen-Schaltfläche, um zu **Liste** zu wechseln, und auf die Karten-Schaltfläche, um zu **Karte** zurückzukehren.
-5. Tippen Sie auf einen Workspace, um seine öffentliche Seite zu lesen: Beschreibung, Adresse, Kontakte, Website, öffentlicher Raumplan.
-6. Nutzen Sie **An die Gastgeber schreiben**, die Chat-Schaltfläche neben einem Gastgeber, **Eintreten** oder **Workspace-Profil beantragen**, je nachdem, was der Workspace anbietet.
+1. Öffnen Sie [Entdecken](app:/me/discover) in Ich.
+2. Geben Sie oben im Suchfeld eine Stadt, eine Leistung oder einen Namen ein oder wählen Sie in der Zeile darunter eine Art von Betrieb.
+3. Wechseln Sie zwischen **Liste** und **Karte**. Tippen Sie auf der Karte auf eine Stecknadel oder wischen Sie durch die Kärtchen, um von Ort zu Ort zu gehen.
+4. Tippen Sie auf einen Ort, um seine öffentliche Seite zu lesen: Beschreibung, Adresse, Kontakte, Website, öffentlicher Raumplan. Auf einem breiten Bildschirm öffnet sie sich neben der Liste.
+5. Nutzen Sie **Nachricht senden**, die Chat-Schaltfläche neben einem Gastgeber, **Beitritt anfragen** oder **Eintreten**, je nachdem, was der Betrieb anbietet. Mit dem Lesezeichen merken Sie sich einen Ort für später: **Gespeichert** zeigt nur diese Orte.
 
 **Gut zu wissen**
 
-- Es erscheinen nur Workspaces, deren Inhaber **Im öffentlichen Verzeichnis sichtbar** gewählt hat. Passt keiner, sagt der Bildschirm **Keine veröffentlichten Workspaces gefunden.**
-- Wenn Sie jemandem schreiben oder um Aufnahme bitten, verbindet Sie die App zuerst mit dem Server dieses Workspace und fragt Sie, bevor etwas gesendet wird.
-- Ihre Nachrichten mit Personen auf anderen Servern erscheinen in [Nachrichten](help:user.collaborate.messages); verwalten Sie diese Server unter **Verbundene Server**.
+- Es erscheinen nur Betriebe, deren Inhaber **Im öffentlichen Verzeichnis sichtbar** gewählt hat. Passt keiner, sagt die Seite es und bietet den Weg zurück an.
+- Wenn Sie jemandem schreiben oder um Aufnahme bitten, verbindet Sie die App zuerst mit dem Server dieses Betriebs und fragt Sie, bevor etwas gesendet wird.
+- Ihre Nachrichten mit Personen auf anderen Servern erscheinen in [Nachrichten](help:user.collaborate.messages); verwalten Sie diese Server in [Privatsphäre und Konto](app:/me/account) unter **Verbundene Server**.
 - Inhaber veröffentlichen ihre Seite in ihren Einstellungen.
 
-**Siehe auch:** [Eine Unterhaltung oder eine Gruppe beginnen](help:user.collaborate.messages-new)
+**Siehe auch:** [Einen Workspace finden](help:user.start.find) · [Eine Unterhaltung oder eine Gruppe beginnen](help:user.collaborate.messages-new)
 
 <!-- anchor: user.collaborate.availability-search -->
 ### Verfügbarkeit suchen
@@ -501,11 +500,11 @@ Sie wollen wissen, welche der in Entdecken gelisteten Betriebe einen Arbeitsplat
 
 **Schritte**
 
-1. Suchen Sie in [Entdecken](app:/discover) die Betriebe, die Sie fragen wollen.
-2. Tippen Sie oben auf **Diese Betriebe nach Verfügbarkeit fragen**.
+1. Suchen Sie in [Entdecken](app:/me/discover) die Betriebe, die Sie fragen wollen.
+2. Tippen Sie oben auf die drei Punkte und wählen Sie **Diese Betriebe nach Verfügbarkeit fragen**.
 3. Wählen Sie **Was**, **Für wie viele Personen** und die Daten (morgen, wenn Sie sie nicht ändern), dann tippen Sie auf **Suchen**. Mit **Anhalten** behalten Sie nur, was bereits zurückkam.
 4. Lesen Sie die Antwort jedes Betriebs unter seinem Namen: **Verfügbar**, **Verfügbar, Listenpreis**, **Kein Platz an diesen Daten**, **Beantwortet diese Suche nicht**, **Hat nicht geantwortet** oder **Antwort abgelaufen: erneut suchen**.
-5. Tippen Sie neben einem Angebot auf **Öffnen**, um die Seite des Betriebs zu lesen und dort zu buchen.
+5. Tippen Sie neben einem Angebot auf **Öffnen**, um die Seite des Betriebs zu lesen und dort zu buchen. Die Antworten bleiben dahinter geöffnet.
 
 **Gut zu wissen**
 
@@ -525,7 +524,7 @@ Sie möchten, dass Menschen außerhalb Ihrer Spaces ein paar Worte über Sie les
 
 **Schritte**
 
-1. Öffnen Sie Ich, dann den Abschnitt **Datenschutz**.
+1. Öffnen Sie [Privatsphäre und Konto](app:/me/account) und gehen Sie zu **Wer mich sieht**.
 2. Schalten Sie **Öffentliches Profil** ein und bestätigen Sie **Veröffentlichen**.
 3. Tippen Sie auf **Link kopieren** und teilen Sie ihn.
 4. Schalten Sie es jederzeit aus, um es zurückzuziehen.
@@ -547,9 +546,9 @@ Sie haben darum gebeten, einen Space zu besuchen, ohne Mitglied zu werden, und m
 
 **Schritte**
 
-1. Öffnen Sie Ich, dann Home.
-2. Suchen Sie **Meine Besuche**: Jeder Besuch zeigt den Space, die Zeit und einen Status (**Angefragt**, **Bestätigt**, **Abgelehnt**, **Abgesagt** oder **Abgelaufen**).
-3. Um einen noch bevorstehenden zurückzuziehen, tippen Sie auf **Diesen Besuch absagen**.
+1. Öffnen Sie [Meine Orte](app:/me/spaces) und gehen Sie zu **Meine Besuche**. **Anfragen und Besuche** zeigt sie ohne die Orte.
+2. Lesen Sie jeden Besuch: den Betrieb, den Tag, die Uhrzeiten und seinen Stand (**Angefragt**, **Bestätigt**, **Abgelehnt**, **Abgesagt** oder **Abgelaufen**).
+3. Um einen noch bevorstehenden Besuch zurückzuziehen, tippen Sie ihn an, wählen Sie **Diesen Besuch absagen** und bestätigen Sie.
 
 **Gut zu wissen**
 

@@ -12,7 +12,5 @@
   "conversationSendUnconfirmed": "Zustellung nicht bestätigt: Die Nachricht ist vielleicht angekommen, vielleicht nicht. Lesen Sie die Unterhaltung erneut, bevor Sie sie noch einmal senden.",
   "conversationSendReview": "Erneut lesen",
   "conversationLinkRefused": "Diese Unterhaltung ist für Sie nicht verfügbar. Es wurde nichts geöffnet.",
-  "conversationLinkUnreachable": "Diese Unterhaltung konnte nicht geprüft werden, weil ihr Server nicht geantwortet hat. Es wurde nichts geöffnet.",
-  "inboxMoreActions": "Weitere Aktionen",
-  "inboxRequestsCount": "Anfragen: {count}"
+  "conversationLinkUnreachable": "Diese Unterhaltung konnte nicht geprüft werden, weil ihr Server nicht geantwortet hat. Es wurde nichts geöffnet."
 }

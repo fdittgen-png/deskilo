@@ -37,11 +37,36 @@ FinanceInvoice invoice(
   reminderCount: reminders,
 );
 
+/// Below 840, where others can see the screen, the sums wait ("EUR ••••"): the eye beside them shows them.
+Future<void> showSums(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey('finances-summary-eye')));
+  await tester.pumpAndSettle();
+}
+
+/// The menu behind the three dots of the document [id]: its export, my groups and what else is asked for less often.
+Future<void> openMenuOf(WidgetTester tester, String id) async {
+  final dots = find.byKey(ValueKey('finances-more-$id'));
+  await tester.ensureVisible(dots);
+  await tester.pumpAndSettle();
+  await tester.tap(dots);
+  await tester.pumpAndSettle();
+}
+
+/// A few frames, for a page that does not come to rest: while a business is still being read, the thin line under the
+/// tools keeps moving.
+Future<void> someFrames(WidgetTester tester) async {
+  for (var i = 0; i < 5; i++) {
+    await tester.pump(const Duration(milliseconds: 200));
+  }
+}
+
+/// [settles] is false where a business of [overview] is still being read.
 Future<void> show(
   WidgetTester tester,
   FinanceOverview overview, {
   String? workspaceId,
   FakeWorkspaceRepository? workspace,
+  bool settles = true,
 }) async {
   tester.view.physicalSize = const Size(800, 1400);
   tester.view.devicePixelRatio = 1;
@@ -61,5 +86,5 @@ Future<void> show(
       ),
     ),
   );
-  await tester.pumpAndSettle();
+  settles ? await tester.pumpAndSettle() : await someFrames(tester);
 }

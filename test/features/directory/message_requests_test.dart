@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Invariant (#2211): a first message held as a request is listed with its
-// words and sender, Accept and Ignore answer it on the server and the card
-// follows; with no request the card takes no room.
+// words and sender, Accept and Ignore answer it on the server and the list
+// follows; with no request nothing of it takes any room.
 import 'package:deskilo/features/directory/domain/messenger.dart';
-import 'package:deskilo/features/directory/presentation/messenger/message_requests_card.dart';
+import 'package:deskilo/features/directory/presentation/messenger/message_requests.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -16,15 +16,16 @@ Future<void> _pump(
   FakeMessengerRepository messenger,
 ) async {
   await pumpApp(tester, const Scaffold(
-          body: SingleChildScrollView(child: MessageRequestsCard()),
+          body: SingleChildScrollView(child: MessageRequests()),
         ), overrides: standardTestOverrides(messenger: messenger));
   await tester.pumpAndSettle();
 }
 
 void main() {
-  testWidgets('no request, no card', (tester) async {
+  testWidgets('no request, nothing in the list', (tester) async {
     await _pump(tester, FakeMessengerRepository());
     expect(find.byKey(const ValueKey('message-requests')), findsNothing);
+    expect(tester.getSize(find.byType(MessageRequests)).height, 0);
   });
 
   testWidgets('a request is listed and Accept answers it', (tester) async {

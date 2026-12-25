@@ -1,9 +1,5 @@
 {
   "@@locale": "en",
-  "myBusinessesFacePersonal": "Personal",
-  "@myBusinessesFacePersonal": {
-    "description": "Me › My businesses: the receivables of each business (#4167)"
-  },
   "myBusinessesFaceBusinesses": "My businesses",
   "@myBusinessesFaceBusinesses": {
     "description": "Me › My businesses: the receivables of each business (#4167)"

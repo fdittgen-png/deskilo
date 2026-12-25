@@ -11,8 +11,8 @@ In diesem Kapitel:
 - [Einem Workspace beitreten](help:user.start.join)
 - [Arbeitsbereich erstellen](help:user.start.create)
 - [Einen Workspace finden](help:user.start.find)
-- [Ich: Ihr Zuhause und Ihre Spaces](help:user.me.home)
-- [Ihre Spaces ordnen](help:user.me.organise)
+- [Ich: Ihr Tag und Ihre Orte](help:user.me.home)
+- [Ihre Orte ordnen](help:user.me.organise)
 - [Profile: ein Konto, mehrere Spaces](help:user.profile.profiles)
 - [Sich zurechtfinden](help:user.start.navigation)
 - [Die Karte „Erste Schritte“ und die Tipps](help:user.start.get-started)
@@ -121,7 +121,7 @@ Sie möchten wissen, was Sie von einem Space zum nächsten begleitet und warum d
 - Ein Space auf einem anderen Server braucht ein Konto auf diesem Server. Ihn zu öffnen wechselt den Server und bittet Sie, sich dort anzumelden; Ihr Konto auf dem ersten Server bleibt, wie es ist.
 - Ein Serverwechsel meldet Sie ab, weil Ihr Konto auf dem Server liegt, den Sie verlassen.
 
-**Siehe auch:** [Konto erstellen oder anmelden](help:user.start.account) · [Ich: Ihr Zuhause und Ihre Spaces](help:user.me.home) · [Ihr eigener Server](help:user.backend.server)
+**Siehe auch:** [Konto erstellen oder anmelden](help:user.start.account) · [Ich: Ihr Tag und Ihre Orte](help:user.me.home) · [Ihr eigener Server](help:user.backend.server)
 
 <!-- anchor: user.start.forgot-password -->
 ### Vergessenes Passwort zurücksetzen
@@ -186,7 +186,7 @@ Sie haben eine Workspace-ID, einen QR-Code oder eine Einladungsnachricht erhalte
 
 **Schritte**
 
-1. Melden Sie sich an und tippen Sie auf [Ich](app:/me) auf **Mit Code beitreten**. Vom Anmeldebildschirm bringt Sie **Mit Einladung beitreten** dorthin, sobald Sie ein Konto haben.
+1. Melden Sie sich an, öffnen Sie [Meine Orte](app:/me/spaces) und wählen Sie **Mit Code beitreten**. Mit einem neuen Konto finden Sie auf der ersten Seite **Ich habe einen Einladungscode**. Vom Anmeldebildschirm bringt Sie **Mit Einladung beitreten** dorthin, sobald Sie ein Konto haben.
 2. Lassen Sie auf **Willkommen bei DesKilo** die Auswahl **Workspace beitreten** stehen.
 3. Tragen Sie die Workspace-ID bei **Einladungscode** ein oder fügen Sie die ganze Einladungsnachricht ein: Die ID wird automatisch gefunden. **Einfügen** liest sie aus der Zwischenablage, und **QR-Code scannen** öffnet die Kamera für einen gedruckten Code.
 4. Tippen Sie auf **Einladung prüfen**. Die Karte **Vor dem Beitritt prüfen** nennt den Workspace, seinen Server, die angebotene Rolle und ob ein Administrator zustimmen muss.
@@ -200,7 +200,7 @@ Sie haben eine Workspace-ID, einen QR-Code oder eine Einladungsnachricht erhalte
 - Im Browser kann die Kamera nicht scannen: Tippen Sie die ID ein oder fügen Sie die Nachricht ein.
 - Nennt die Karte einen anderen Server, schaltet **Diesen Server verwenden** dieses Gerät darauf um.
 
-**Siehe auch:** [Die Workspace-ID](help:user.workspace.code) · [Ich: Ihr Zuhause und Ihre Spaces](help:user.me.home)
+**Siehe auch:** [Die Workspace-ID](help:user.workspace.code) · [Ich: Ihr Tag und Ihre Orte](help:user.me.home)
 
 <!-- anchor: user.start.create -->
 ### Arbeitsbereich erstellen
@@ -213,7 +213,7 @@ Sie führen ein kleines Unternehmen oder leiten eine Gemeinschaft und möchten e
 
 **Schritte**
 
-1. Öffnen Sie [Arbeitsbereich erstellen](app:/onboarding) über **Betrieb gründen** auf [Ich](app:/me).
+1. Öffnen Sie [Arbeitsbereich erstellen](app:/onboarding) oder wählen Sie in [Meine Orte](app:/me/spaces) hinter den drei Punkten **Betrieb gründen**.
 2. Beantworten Sie jeden Bildschirm und tippen Sie auf **Weiter**. Die Teile unten sagen, was jeder fragt; **Zurück** behält Ihre Eingaben.
 3. Lesen Sie auf dem letzten Bildschirm, was erstellt wird, und tippen Sie auf **Arbeitsbereich erstellen**.
 
@@ -286,84 +286,83 @@ Lesen Sie den Namen, den Ort, die Art, Ihre Antwort zur Umsatzsteuer, den Plan u
 
 **Zielgruppe:** Alle
 
-Sie haben keinen Code, möchten aber einen Space in Ihrer Nähe finden. Spaces, die eine Seite veröffentlichen, erscheinen in einem öffentlichen Verzeichnis.
+Sie haben keinen Code, möchten aber einen Ort in Ihrer Nähe finden. Betriebe, die eine Seite veröffentlichen, erscheinen in einem öffentlichen Verzeichnis.
 
 <p><img src="images/user-start-find.de.jpg" width="280"></p>
 
 **Schritte**
 
-1. Tippen Sie auf dem Anmeldebildschirm auf **Arbeitsplatz finden** oder öffnen Sie auf [Ich](app:/me) **Entdecken**.
-2. Tragen Sie einen Namen oder einen Ort bei **Workspaces suchen** ein.
-3. Wechseln Sie mit der Schaltfläche oben zwischen **Karte** und **Liste**.
-4. Wählen Sie auf einer Karte **Ansehen**, um die öffentliche Seite zu lesen. Die angebotenen Aktionen hängen vom Betrieb ab; **Beitritt anfragen** beantragt eine Mitgliedschaft und **Eintreten** öffnet einen Betrieb, dem Sie bereits angehören.
+1. Tippen Sie auf dem Anmeldebildschirm auf **Ort finden** oder öffnen Sie in Ich [Entdecken](app:/me/discover).
+2. Geben Sie oben im Suchfeld eine Stadt, eine Leistung oder einen Namen ein.
+3. Wählen Sie in der Zeile darunter eine Art von Betrieb oder lassen Sie **Alle Arten** stehen. Am Ende der Zeile darüber zeigt **Gespeichert** nur die Orte, die Sie sich gemerkt haben, und **Filter** grenzt nach Ausstattung und Barrierefreiheit ein.
+4. Wechseln Sie zwischen **Liste** und **Karte**.
+5. Tippen Sie auf einen Ort, um seine öffentliche Seite zu lesen. Auf einem breiten Bildschirm öffnet sie sich neben der Liste. Die angebotenen Aktionen hängen vom Betrieb ab; **Beitritt anfragen** beantragt eine Mitgliedschaft und **Eintreten** öffnet einen Betrieb, dem Sie bereits angehören.
 
-Die Karten zeigen veröffentlichte Ausstattung, Barrierefreiheit und reguläre Zeiten neben Bild, Ort und Betriebsart. Die Seite gliedert dieselben Angaben, den Überblick, weitere Angaben und Kontaktmöglichkeiten. **Nicht veröffentlicht** bedeutet unbekannt: Es bedeutet weder, dass eine Ausstattung fehlt, noch dass der Ort nicht barrierefrei ist. Die Zeiten gelten in der Zeitzone des Betriebs und garantieren keine aktuelle Verfügbarkeit. Scheitert die Aktualisierung, kennzeichnet ein Hinweis die beibehaltenen Angaben; **Erneut versuchen** fragt dieselbe Quelle erneut ab.
+Ein Ort zeigt sein Bild, seine Lage und die Art des Betriebs. Seine Seite gliedert die veröffentlichten Angaben: Überblick, Ausstattung, Barrierefreiheit, reguläre Zeiten, weitere Angaben und Kontaktmöglichkeiten. **Nicht veröffentlicht** bedeutet unbekannt: Es bedeutet weder, dass eine Ausstattung fehlt, noch dass der Ort nicht barrierefrei ist. Die Zeiten gelten in der Zeitzone des Betriebs und garantieren keine aktuelle Verfügbarkeit. Scheitert die Aktualisierung, kennzeichnet ein Hinweis die beibehaltenen Angaben; **Erneut versuchen** fragt dieselbe Quelle erneut ab.
 
-**Filter** grenzt Discover nach dem ein, was Unternehmen veröffentlichen: Ausstattung und Barrierefreiheit, zusammen mit der Art des Unternehmens und den eingegebenen Wörtern. Wählen Sie die Angaben, die Sie brauchen; ein Unternehmen erscheint nur, wenn es alle veröffentlicht. Ein Unternehmen, das zu einer Angabe nichts veröffentlicht, erscheint dafür nicht, denn Unveröffentlichtes ist unbekannt. Kann ein Verzeichnis nicht nach diesen Angaben filtern, sagt ein Hinweis, dass es nicht gefragt wurde: Seine Unternehmen fehlen im Ergebnis, sie sind nicht abwesend. Suche, Filter und Auswahl bleiben erhalten, wenn Sie eine Seite öffnen und zurückgehen oder den Tab wechseln und zurückkehren.
+**Filter** grenzt Entdecken nach dem ein, was Betriebe veröffentlichen: Ausstattung und Barrierefreiheit, zusammen mit der Art des Betriebs und den eingegebenen Wörtern. Wählen Sie die Angaben, die Sie brauchen; ein Betrieb erscheint nur, wenn er alle veröffentlicht. Ein Betrieb, der zu einer Angabe nichts veröffentlicht, erscheint dafür nicht, denn Unveröffentlichtes ist unbekannt. Kann ein Verzeichnis nicht nach diesen Angaben filtern, sagt ein Hinweis, dass es nicht gefragt wurde: Seine Betriebe fehlen im Ergebnis, sie sind nicht abwesend. Suche, Filter und Auswahl bleiben erhalten, wenn Sie eine Seite öffnen und zurückgehen oder auf eine andere Seite von Ich wechseln und zurückkehren.
 
 **Gut zu wissen**
 
-- Nur Spaces, die sichtbar sein wollten, werden aufgelistet. In der Demo zeigt die Karte den Demo-Space und zwei erfundene Nachbarn; ihre Seiten, eine Aufnahmeanfrage und eine Nachricht an ihre Gastgeber bleiben in der Demo.
+- Nur Betriebe, die sichtbar sein wollten, werden aufgelistet. In der Demo zeigt die Karte den Demo-Space und zwei erfundene Nachbarn; ihre Seiten, eine Aufnahmeanfrage und eine Nachricht an ihre Gastgeber bleiben in der Demo.
 - Sie können ohne Konto stöbern; zum Beitreten brauchen Sie eines.
 
 **Siehe auch:** [Einem Workspace beitreten](help:user.start.join)
 
 <!-- anchor: user.me.home -->
-### Ich: Ihr Zuhause und Ihre Spaces
+### Ich: Ihr Tag und Ihre Orte
 
 **Zielgruppe:** Alle
 
-Sie möchten einen Ort, der zeigt, wer Sie sind und welchen Spaces Sie angehören. **Ich** gehört Ihnen allein und übernimmt nie die Farben eines Spaces. Unter Ihrem Namen listet **Meine Spaces** jeden Space als eine Karte auf.
+Sie möchten an einer Stelle sehen, was als Nächstes kommt, was auf Sie wartet und was Sie schulden, über alle Betriebe hinweg, denen Sie angehören. **Ich** gehört Ihnen allein. Es übernimmt nie das Aussehen eines Betriebs; jeder Betrieb behält auf allen Seiten von Ich dieselbe Farbe.
 
 <p><img src="images/user-me-home.de.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie [Ich](app:/me). Schulden Sie irgendwo Geld, steht oben eine Karte mit **Zu zahlen**, die Ihre Finanzen öffnet.
-2. Suchen Sie Ihren Space unter **Meine Spaces**. Ein echter Space hat die Schaltfläche **Arbeitsbereich öffnen**; ein Space mit Testzwilling hat zusätzlich **Testbereich**.
-3. Tippen Sie auf die Schaltfläche, um einzutreten. Der Bildschirm füllt sich mit Farbe, Muster und Logo des Spaces, dann öffnet sich der Space.
-4. Tippen Sie unter der Liste auf **Mit Code beitreten** oder **Betrieb gründen**, um einen weiteren hinzuzufügen.
+1. Öffnen Sie [Ich](app:/me). Es beginnt mit **Heute**. **Als Nächstes** zeigt die Buchung oder den Kurs, der zuerst kommt, in der Farbe des Betriebs, und darunter die Kurse, für die Sie auf einer Warteliste stehen.
+2. Lesen Sie **Wartet auf Sie**: offene Rechnungen, wartende Anfragen und ungelesene Nachrichten, jeweils mit der Schaltfläche, die sie erledigt. **Geld** rechnet zusammen, was Sie zu zahlen haben, mit einer Summe je Währung; **Meine Finanzen** listet es auf.
+3. Öffnen Sie [Meine Orte](app:/me/spaces), um in einen Betrieb zu gehen. Tippen Sie auf **Öffnen** oder, für die Seite zum Üben, auf **Testbetrieb öffnen**. Der Bildschirm füllt sich mit Farbe, Muster und Logo des Betriebs, dann öffnet sich der Betrieb.
+4. Um einen Ort hinzuzufügen, wählen Sie oben **Mit Code beitreten** oder hinter den drei Punkten **Betrieb gründen**.
 
 <p><img src="images/user-me-home--card.de.jpg" width="280"></p>
 
+**Ich** besteht aus fünf Seiten: **Heute**, **Kalender**, **Meine Orte**, **Nachrichten** und **Entdecken**. Was Sie als Person betrifft, steht hinter Ihrem Bild, unter **Ihr Konto**: **Meine Daten**, **Privatsphäre und Konto** und **Hilfe und Assistent**. Jede Seite ist gleich aufgebaut: oben ihr Name und ihre Schaltflächen, darunter ein oder zwei Zeilen, mit denen Sie eingrenzen, was Sie sehen, dann die Einträge. Tippen Sie auf einen Eintrag, um ihn zu lesen. Auf einem breiten Bildschirm öffnet er sich neben der Seite, auf einem Smartphone über ihr.
+
 **Gut zu wissen**
 
-- Die kleine Uhr auf einer Schaltfläche markiert die Seite, die Sie zuletzt benutzt haben.
-- Die kleine Zahl auf einer Schaltfläche zählt, was dort auf Sie wartet, getrennt für den echten Space und seinen Testzwilling. Halten Sie die Schaltfläche gedrückt, um den ganzen Satz zu lesen.
-- Das Muster am linken Rand der Karte ist die Identität des Spaces. Sind Animationen ausgeschaltet, öffnet sich der Space einfach.
-- Ein Space, der noch **Wartet auf Freigabe**, zeigt das statt Ihrer Rolle.
-- Ein Space auf einem anderen Server zeigt *Auf … öffnen* mit dem Namen dieses Servers; beim Öffnen wechselt die App den Server und bittet Sie, sich dort anzumelden.
-- **Als Nächstes** zeigt auch einen gebuchten Kurs, nicht nur einen Platz. Solange der Betrieb die Erfassung öffnet, erfasst **Einchecken** Sie dort für den Kurs; lehnt er ab (zu früh, oder das Team hat Sie als nicht erschienen vermerkt), nennt die Meldung den Grund.
+- Solange ein Betrieb das Einchecken geöffnet hat, finden Sie **Einchecken** bei der Buchung oder beim Kurs unter **Als Nächstes**. Lehnt der Betrieb ab (zu früh, oder das Team hat Sie als nicht erschienen vermerkt), nennt die Meldung den Grund.
 - Gehören Sie zu mehreren Betrieben, nennt **Wartet auf Sie** auch jeden Betrieb, in dem etwas auf Sie wartet: wie viel zu entscheiden ist und seit wann. **Öffnen** führt zur Liste dieses Betriebs. Ein Testbetrieb ist so benannt und steht zuletzt.
+- Die Zahl bei einem Ort zählt, was dort auf Sie wartet. Ein Ort, an dem Ihre Anfrage noch offen ist, zeigt **Anfrage gesendet · wartet auf eine Antwort** statt Ihrer Rolle.
+- Ein Ort auf einem anderen Server steht unter dem Namen dieses Servers und öffnet sich auf ihm, mit Ihrem dortigen Konto.
 
-**Siehe auch:** [Ihre Spaces ordnen](help:user.me.organise) · [Profile: ein Konto, mehrere Spaces](help:user.profile.profiles)
+**Siehe auch:** [Ihre Orte ordnen](help:user.me.organise) · [Profile: ein Konto, mehrere Spaces](help:user.profile.profiles)
 
 <!-- anchor: user.me.organise -->
-### Ihre Spaces ordnen
+### Ihre Orte ordnen
 
 **Zielgruppe:** Alle
 
-Sie gehören mehreren Spaces an und möchten Ihre eigene Reihenfolge. Herzen, Gruppen, Sterne und die Reihenfolge gehören Ihnen und bleiben auf diesem Gerät.
+Sie gehören mehreren Betrieben an und möchten Ihre eigene Reihenfolge. Herzen, Gruppen, Sterne und die Reihenfolge gehören Ihnen allein: Kein Betrieb sieht sie.
 
 <p><img src="images/user-me-organise.de.jpg" width="280"></p>
 
 **Schritte**
 
-1. Tippen Sie auf [Ich](app:/me) auf die drei Punkte an der Karte eines Spaces.
-2. Wählen Sie **Zu den Favoriten hinzufügen**: Der Space wandert zu **Favoriten** und zeigt ein Herz.
-3. Wählen Sie **In Gruppe verschieben…**, um ihn in eine andere Gruppe zu legen, oder tippen Sie auf die Ordner-Schaltfläche über der Liste für **Neue Gruppe**.
-4. Tippen Sie auf einen der fünf Sterne, um den Space zu bewerten, oder auf **Keine Bewertung**, um die Bewertung zu entfernen.
-5. Tragen Sie bei **Meine Spaces durchsuchen** etwas ein, um zu filtern, und wählen Sie mit der Sortier-Schaltfläche **Meine Reihenfolge**, **Zuletzt genutzt**, **Am besten bewertet** oder **A–Z**.
+1. Öffnen Sie [Meine Orte](app:/me/spaces) und tippen Sie bei einem Ort auf die drei Punkte.
+2. Wählen Sie **Zu den Favoriten hinzufügen**: Der Ort wandert zu **Favoriten**, ganz oben in der Liste.
+3. Wählen Sie **In Gruppe verschieben…**, um ihn in eine andere Gruppe zu legen. **Neue Gruppe** finden Sie dort ebenfalls, außerdem hinter den drei Punkten oben auf der Seite.
+4. Wählen Sie **Meine Bewertung** und vergeben Sie einen bis fünf Sterne, oder **Keine Bewertung**, um sie zu entfernen.
+5. Tragen Sie bei **Meine Orte durchsuchen** etwas ein, um einen Ort zu finden. Die Sortier-Schaltfläche bietet **Meine Reihenfolge**, **Zuletzt genutzt**, **Am besten bewertet** und **A–Z**; mit **Alle**, **Aktiv**, **Anfragen und Besuche** und **Vergangen** wählen Sie aus, welche Sie sehen.
 
 <p><img src="images/user-me-organise--favourite.de.jpg" width="280"></p>
 
 **Gut zu wissen**
 
-- Solange Sie keine Karte selbst verschoben haben, stehen die zuletzt genutzten Spaces oben. Ihr erstes Verschieben behält die Reihenfolge, die Sie sehen, und macht sie zu **Meine Reihenfolge**.
-- Halten Sie in **Meine Reihenfolge** eine Karte eine Sekunde lang gedrückt, um sie zu ziehen, oder nutzen Sie **Nach oben** und **Nach unten**.
+- Solange Sie keinen Ort selbst verschoben haben, stehen die zuletzt genutzten Orte oben. Ihr erstes Verschieben behält die Reihenfolge, die Sie sehen, und macht sie zu **Meine Reihenfolge**.
+- Halten Sie in **Meine Reihenfolge** einen Ort eine Sekunde lang gedrückt, um ihn zu ziehen, oder nutzen Sie **Nach oben** und **Nach unten** in seinem Menü.
 - Tippen Sie auf den Namen einer Gruppe, um sie einzuklappen. Selbst angelegte Gruppen lassen sich über ihr Menü umbenennen oder löschen; **Favoriten** und **Andere** sind immer da.
-- **Diesen Space verlassen** steht im selben Menü. Sie sind dann kein Mitglied mehr; Buchungen, Rechnungen und Nachrichten bleiben beim Space. Inhaber übergeben den Space zuerst.
-- **Meine Spaces verwalten** ganz unten öffnet die Profilliste.
+- **Diesen Ort verlassen** steht im Menü eines Ortes ganz unten. Sie sind dann kein Mitglied mehr; Buchungen, Rechnungen und Nachrichten bleiben beim Betrieb. Inhaber übergeben den Betrieb zuerst.
 
 **Siehe auch:** [Profile: ein Konto, mehrere Spaces](help:user.profile.profiles) · [Meine Daten löschen](help:user.privacy.erase)
 
@@ -372,29 +371,29 @@ Sie gehören mehreren Spaces an und möchten Ihre eigene Reihenfolge. Herzen, Gr
 
 **Zielgruppe:** Alle
 
-Ein Kalender vereint die Termine aller Unternehmen, mit denen Sie verbunden sind: Ihre Buchungen und die Kurse, die Sie besuchen oder geben, Ihre wartenden Anträge und die getroffenen Entscheidungen sowie die Rechnungen und Mahnungen, die ein Unternehmen Ihnen geschickt hat, auch wenn Sie dort kein Mitglied sind. Er ist immer da. Wenn Sie ihn nicht nutzen, blenden Sie ihn für sich unter **Ich** → **Einstellungen** aus: Dort blenden Sie auch **Gemeinsame Besprechungen**, **Kalenderexport und Abonnement**, **Entdecken** und **Nachrichten** aus. Eine ausgeblendete Funktion verschwindet auf all Ihren Geräten aus Menü und Seiten und kommt unverändert zurück, wenn Sie sie wieder einblenden. **Start**, Ihre Bereiche und **Meine Daten**, wo die erhaltenen Rechnungen sind, bleiben immer da.
+Ein Kalender vereint die Termine aller Unternehmen, mit denen Sie verbunden sind: Ihre Buchungen und die Kurse, die Sie besuchen oder geben, Ihre wartenden Anträge und die getroffenen Entscheidungen sowie die Rechnungen und Mahnungen, die ein Unternehmen Ihnen geschickt hat, auch wenn Sie dort kein Mitglied sind. Er ist immer da. Wenn Sie ihn nicht nutzen, blenden Sie ihn für sich in [Privatsphäre und Konto](app:/me/account) unter **Was Ich zeigt** aus: Dort blenden Sie auch **Gemeinsame Besprechungen**, **Kalenderexport und Abonnement**, **Entdecken** und **Nachrichten** aus. Eine ausgeblendete Funktion verschwindet auf all Ihren Geräten aus Menü und Seiten und kommt unverändert zurück, wenn Sie sie wieder einblenden. **Heute**, **Meine Orte** und **Meine Daten**, wo die erhaltenen Rechnungen sind, bleiben immer da.
 
 [Interaktives Beispiel auf Englisch](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=de-calendar) · Sam bucht um 9 Uhr einen Schreibtisch und gibt um 18 Uhr einen Yogakurs. Vergleichen Sie Sams Kalender mit der Buchung bei North Desk.
 
 **Schritte**
 
-1. Öffnen Sie in Ich das Menü und wählen Sie **Kalender** (auch unter **Erweitert** in Ich › Ich).
+1. Öffnen Sie in Ich den [Kalender](app:/me/calendar).
 2. Wählen Sie **Tag**, **3 Tage**, **Woche** oder **Monat**, als **Kalender** oder als **Liste**, und blättern Sie mit den Pfeilen oder **Heute**.
 3. Jeder Termin nennt sein Unternehmen, in dessen Farbe. Eine Besprechung, auf die Sie noch nicht geantwortet haben, trägt **Noch nicht bestätigt**, eine abgesagte **Abgesagt**.
-4. Grenzen Sie mit **Unternehmen** (oder **Alle Unternehmen**) und mit **Buchungen & Anwesenheit**, **Hinweise & Nachrichten** oder **Finanzen** ein.
+4. Grenzen Sie die Termine auf einen Betrieb (oder **Alle Betriebe**) und mit **Buchungen & Anwesenheit**, **Hinweise & Nachrichten** oder **Finanzen** ein.
 5. Tippen Sie auf einen Termin, um sein Unternehmen, seine Uhrzeit und bei einem erhaltenen Dokument Nummer und Betrag zu lesen, und öffnen Sie ihn von dort: in seinem Unternehmen, oder in **Meine Finanzen**, wenn ein anderes Unternehmen ihn Ihnen gesendet hat.
 
 Ein Kurs, den Sie leiten, steht einmal da, als **Kurs, den Sie geben** oder **Kurs, den Sie organisieren**. In einem Unternehmen, dessen Projekte Sie lesen dürfen, stehen auch deren Termine: Arbeit mit Uhrzeit zu dieser Uhrzeit, andere Arbeit sowie der erste und der letzte Tag eines Projekts als **Ganztägig**, **Erster Tag** oder **Letzter Tag** oben am Tag. Jeder nennt den Titel und das Unternehmen, nie einen Betrag oder einen Kunden. **Projekte** grenzt den Kalender darauf ein, und ein geöffneter Termin führt zum Projekt in seinem Unternehmen. Ihre Kalenderadresse gibt solche Tage als Datum ohne Uhrzeit weiter und lässt sie weg, solange sie nur zeigt, wann Sie beschäftigt sind.
 
 **Eine Besprechung verschieben.** Ziehen Sie eine Besprechung, die Sie organisieren, auf ihre neue Zeit, oder ziehen Sie an ihrem Ende; jeder Gast wird erneut gefragt. Auf dem Smartphone halten Sie sie, bis sie sich löst, und bewegen sie dann. Jeder andere Termin wird in seinem Unternehmen verschoben. Mit der Tastatur geht T zu heute, D, W und M wählen Tag, Woche und Monat, A die Liste; die Pfeiltasten gehen von Termin zu Termin, und die Eingabetaste öffnet einen.
 
-**Ihr Kalender anderswo.** Die Download-Schaltfläche oben speichert die angezeigten Termine als Kalenderdatei (.ics), die Outlook, Apple Kalender oder Google Kalender importieren, jeden Termin vollständig. Um stattdessen einen anderen Kalender aktuell zu halten, tippen Sie auf **Aus einem anderen Kalender abonnieren** und **Meine Adresse erstellen**: Sie zeigt **Nur belegte Zeiten** (wann Sie belegt sind, als „Belegt“, und sonst nichts), außer Sie wählen **Jeder Termin vollständig**. Die Adresse wird nur einmal gezeigt: **Adresse kopieren** und als Abonnement in Ihrem anderen Kalender hinzufügen. Sie folgt dem, was sich hier ändert. **Neue Adresse** ersetzt sie (die aktuelle funktioniert nicht mehr), und **Adresse entfernen** beendet sie. Eine Adresse im Gebrauch auf alle Details umzustellen, eine neue Adresse zu erstellen oder sie zu entfernen, fragt jeweils zuerst nach und sagt, was sich ändert.
+**Ihr Kalender anderswo.** **Als Kalenderdatei speichern**, hinter den drei Punkten oben, speichert die angezeigten Termine als Kalenderdatei (.ics), die Outlook, Apple Kalender oder Google Kalender importieren, jeden Termin vollständig. Um stattdessen einen anderen Kalender aktuell zu halten, wählen Sie dort **Aus einem anderen Kalender abonnieren** und tippen Sie auf **Meine Adresse erstellen**: Sie zeigt **Nur belegte Zeiten** (wann Sie belegt sind, als „Belegt“, und sonst nichts), außer Sie wählen **Jeder Termin vollständig**. Die Adresse wird nur einmal gezeigt: **Adresse kopieren** und als Abonnement in Ihrem anderen Kalender hinzufügen. Sie folgt dem, was sich hier ändert. **Neue Adresse** ersetzt sie (die aktuelle funktioniert nicht mehr), und **Adresse entfernen** beendet sie. Eine Adresse im Gebrauch auf alle Details umzustellen, eine neue Adresse zu erstellen oder sie zu entfernen, fragt jeweils zuerst nach und sagt, was sich ändert.
 
-**Besprechungen.** Um Personen außerhalb eines Unternehmens zu treffen, tippen Sie auf **Neue Besprechung** (das Personensymbol oben): Geben Sie **Was**, den **Tag**, **Beginn** und **Ende**, **Wo** oder einen **Link zum Teilnehmen** (eine Adresse, die mit https:// beginnt), eine **Notiz** an und **Personen einladen**. Sie können die Personen einladen, mit denen Sie ein Unternehmen teilen und die es erlauben. Die Besprechung erscheint im Kalender jedes Gastes, der sie öffnet, um **Zusagen** oder **Ablehnen** zu wählen; eine abgelehnte Besprechung verlässt seinen Kalender. Öffnen Sie eine Besprechung, die Sie organisieren, um die Antwort jedes Gastes zu sehen, um die **Besprechung ändern** (eine neue Zeit fragt jeden Gast erneut) oder um **Absagen**: Sie bleibt im Kalender jedes Gastes, als **Abgesagt** markiert, bis der Gast sie ablehnt. Ein Gast sieht die anderen Gäste, deren Namen er sehen darf, und von den übrigen nur die Anzahl. Ihre Abonnement-Adresse enthält die Besprechungen, die Sie organisieren oder zugesagt haben. Eine Besprechung über Mitternacht oder mehrere Tage endet an dem Tag, den Sie unter **Endet am** wählen, höchstens eine Woche später.
+**Besprechungen.** Um Personen außerhalb eines Unternehmens zu treffen, tippen Sie oben auf **Neue Besprechung**: Geben Sie **Was**, den **Tag**, **Beginn** und **Ende**, **Wo** oder einen **Link zum Teilnehmen** (eine Adresse, die mit https:// beginnt), eine **Notiz** an und **Personen einladen**. Sie können die Personen einladen, mit denen Sie ein Unternehmen teilen und die es erlauben. Die Besprechung erscheint im Kalender jedes Gastes, der sie öffnet, um **Zusagen** oder **Ablehnen** zu wählen; eine abgelehnte Besprechung verlässt seinen Kalender. Öffnen Sie eine Besprechung, die Sie organisieren, um die Antwort jedes Gastes zu sehen, um die **Besprechung ändern** (eine neue Zeit fragt jeden Gast erneut) oder um **Absagen**: Sie bleibt im Kalender jedes Gastes, als **Abgesagt** markiert, bis der Gast sie ablehnt. Ein Gast sieht die anderen Gäste, deren Namen er sehen darf, und von den übrigen nur die Anzahl. Ihre Abonnement-Adresse enthält die Besprechungen, die Sie organisieren oder zugesagt haben. Eine Besprechung über Mitternacht oder mehrere Tage endet an dem Tag, den Sie unter **Endet am** wählen, höchstens eine Woche später.
 
 **Kurse.** In Ich › **Entdecken** zeigt **Kurse** die Kurse, die Sie buchen können, eine Woche nach der anderen, als **Liste** oder als **Kalender**. **Filter** grenzt sie auf einen Kurs, eine Fachkraft oder eine Stufe ein, wenn es eine Auswahl gibt. **Buchen** bucht Ihren Platz sofort; die Bestätigung nennt den Betrieb, die Uhrzeit in der Zeitzone dieses Betriebs und bis wann die Stornierung kostenlos ist, und **Zu meinem Kalender hinzufügen** speichert den Kurs als Kalenderdatei. Tippen Sie auf einen Kurs, um alles über ihn zu lesen und ihn erneut zu speichern. **Buchung stornieren** sagt zuerst, welcher Kurs, in welchem Betrieb und wann.
 
-**Ihre Kurse in Ihrer Liste.** Unter **Meine Daten** › **Buchungen** stehen Ihre Kurse unter Ihren Platzbuchungen, in **Kurse**, mit denselben Reitern **Anstehend**, **Vergangen** und **Storniert**, demselben Zeitraum und demselben Filter nach Betrieb. Jeder Kurs zeigt Tag und Uhrzeit in der Zeitzone seines Betriebs, wer ihn gibt, wo, und wo Sie stehen: gebucht (mit dem Ende der kostenlosen Stornierung), Ihre Nummer auf der Warteliste, ein für Sie bis zu einer Uhrzeit gehaltener Platz, **Teilgenommen** oder **Verpasst**. **Buchung stornieren**, **Verzichten** und **Platz nehmen** wirken in dem Betrieb, aus dem der Kurs gelesen wurde, nachdem gesagt wurde, welcher Kurs, in welchem Betrieb und wann; **Platz behalten** ändert nichts. Lehnt der Betrieb ab, sagt der Kurs warum, mit **Erneut versuchen**; kam die Antwort nicht an, sendet **Erneut senden** dieselbe Anfrage, nie eine zweite Buchung. Ein Betrieb, dessen Kurse nicht gelesen werden konnten, sagt es mit **Erneut versuchen**. Mit einem Bildschirmleser nennt jede Schaltfläche ihren Kurs, Tag, Uhrzeit und Betrieb.
+**Ihre Kurse in Ihrer Liste.** In [Meine Daten](app:/me/data?view=reservations) › **Buchungen** stehen Ihre Kurse unter Ihren Platzbuchungen, in **Kurse**. **Anstehend**, **Vergangen** und **Storniert**, der Zeitraum und der Betrieb grenzen beides ein. Jeder Kurs zeigt Tag und Uhrzeit in der Zeitzone seines Betriebs, wer ihn gibt, wo, und wo Sie stehen: gebucht (mit dem Ende der kostenlosen Stornierung), Ihre Nummer auf der Warteliste, ein für Sie bis zu einer Uhrzeit gehaltener Platz, **Teilgenommen** oder **Verpasst**. Tippen Sie auf einen Kurs, um ihn zu lesen und um **Buchung stornieren** oder **Verzichten** zu wählen; **Platz nehmen** steht direkt beim Kurs. Jedes davon wirkt in dem Betrieb, aus dem der Kurs gelesen wurde, nachdem gesagt wurde, welcher Kurs, in welchem Betrieb und wann; **Platz behalten** ändert nichts. Lehnt der Betrieb ab, sagt der Kurs warum, mit **Erneut versuchen**; kam die Antwort nicht an, sendet **Erneut senden** dieselbe Anfrage, nie eine zweite Buchung. Ein Betrieb, dessen Kurse nicht gelesen werden konnten, sagt es mit **Erneut versuchen**. Mit einem Bildschirmleser nennt jede Schaltfläche ihren Kurs, Tag, Uhrzeit und Betrieb.
 
 **Gut zu wissen**
 
@@ -403,7 +402,7 @@ Ein Kurs, den Sie leiten, steht einmal da, als **Kurs, den Sie geben** oder **Ku
 - Ein Assistent, der für Sie handelt, kann keine Besprechung anlegen, ändern oder beantworten.
 - Können die Termine nicht gelesen werden, sagt der Kalender es und bietet **Erneut versuchen** an.
 
-**Siehe auch:** [Ihre Spaces ordnen](help:user.me.organise)
+**Siehe auch:** [Ihre Orte ordnen](help:user.me.organise)
 
 <!-- anchor: user.sessions.absences -->
 ### Abwesenheit
@@ -412,7 +411,7 @@ Ein Kurs, den Sie leiten, steht einmal da, als **Kurs, den Sie geben** oder **Ku
 
 **Schritte**
 
-1. Öffnen Sie in **Ich** den **Kalender** und tippen Sie oben auf **Abwesenheit**. Wer Kurse gibt, findet dasselbe in der Woche der Anwesenheitsseite.
+1. Öffnen Sie in **Ich** den [Kalender](app:/me/calendar), tippen Sie oben auf die drei Punkte und wählen Sie **Abwesenheit**. Wer Kurse gibt, findet dasselbe in der Woche der Anwesenheitsseite.
 2. Tippen Sie auf **Abwesenheit anfragen**, wählen Sie die Tage oder den Vormittag oder Nachmittag eines Tages und einen Grund. Senden Sie die Anfrage.
 3. Wenn Sie jetzt nicht kommen können, tippen Sie auf **Melden, dass ich ab jetzt fehle**. Das gilt sofort und hat kein Ende, bis Sie auf **Ich bin zurück** tippen.
 4. Lesen Sie, wo jede Anfrage steht. **Länger wegbleiben** fragt weitere Tage an, **Zurückziehen** nimmt zurück, was noch nicht begonnen hat.
@@ -433,7 +432,7 @@ Eine freie Lehrkraft liest hier, was ihre Stunden eines Monats eingebracht haben
 
 **Schritte**
 
-1. Öffnen Sie unter **Ich** den **Kalender** und tippen Sie oben auf **Meine Honorare**. Die Schaltfläche erscheint, sobald eine Abrechnung mit Ihren Stunden bestätigt ist.
+1. Öffnen Sie in **Ich** den [Kalender](app:/me/calendar), tippen Sie oben auf die drei Punkte und wählen Sie **Meine Honorare**. Der Eintrag erscheint, sobald eine Abrechnung mit Ihren Stunden bestätigt ist.
 2. Lesen Sie jeden Monat, den neuesten zuerst: jede Stunde mit Tag, Leistung, Minuten, Anwesenheit, Satz und Honorar, und die Summe. Eine ausgefallene Stunde steht mit 0 da. Bei Anpassungen und Korrekturen steht, wofür sie sind.
 
 **Gut zu wissen**
@@ -452,11 +451,11 @@ Ein Konto kann zu vielen Spaces gehören. Jeder Space gibt Ihnen dort ein Profil
 
 **Schritte**
 
-1. Öffnen Sie [Profile](app:/profiles) oder tippen Sie auf [Ich](app:/me) auf **Meine Spaces verwalten**.
+1. Öffnen Sie [Profile](app:/profiles) oder wählen Sie in [Meine Orte](app:/me/spaces) hinter den drei Punkten **Betriebe auf diesem Server verwalten**.
 2. Lesen Sie jede Zeile: den Namen des Spaces, Ihre Rolle dort und die Umgebung, in der er liegt.
 3. Tippen Sie auf eine Zeile, um zu diesem Profil zu wechseln. Das Häkchen steht für **Aktives Profil**. Die App öffnet sich beim nächsten Mal damit, auf jedem Gerät.
 4. Um ein Profil zum Standard zu machen, ohne zu ihm zu wechseln, tippen Sie auf den Stern (**Beim Start als Standard verwenden**); ein zweiter Tipp hebt es wieder auf.
-5. Tippen Sie auf **Profil hinzufügen**, um einem weiteren Space beizutreten oder einen zu gründen.
+5. Für ein weiteres Profil treten Sie in [Meine Orte](app:/me/spaces) einem Betrieb bei oder gründen Sie einen.
 
 **Gut zu wissen**
 
@@ -464,7 +463,7 @@ Ein Konto kann zu vielen Spaces gehören. Jeder Space gibt Ihnen dort ein Profil
 - Alles, was Sie in der App sehen, gehört zum aktiven Space.
 - Ihr Konto, Ihr Foto und Ihre Sprache gehören nicht zu einem Profil: Sie liegen in Ich und sind überall gleich.
 
-**Siehe auch:** [Ich: Ihr Zuhause und Ihre Spaces](help:user.me.home) · [Einem Workspace beitreten](help:user.start.join)
+**Siehe auch:** [Ich: Ihr Tag und Ihre Orte](help:user.me.home) · [Einem Workspace beitreten](help:user.start.join)
 
 <!-- anchor: user.start.navigation -->
 ### Sich zurechtfinden
@@ -489,7 +488,7 @@ Sie sind in einem Space und möchten einen Bildschirm erreichen. Alles liegt in 
 
 - Die Ziele kommen und gehen mit den Funktionen, die der Inhaber eingeschaltet hat, und mit Ihrer Rolle. Ein einfaches Mitglied sieht keine der Verwaltungsgruppen.
 - Das Menü und die Leiste beginnen mit Ihren Hauptaktivitäten, in der Reihenfolge, in der Ihre Rolle arbeitet: ein Mitglied beginnt mit **Reservieren**, dann dem **Kalender** und den Kursen; das Team beginnt mit dem **Kalender**, dann **Reservieren**, den Kursen und der Kasse; die Inhaber beginnen mit der Übersicht. Wo das Menü auch **Kurse und Termine** zeigt, heißen die buchbaren Kurse **Kurs buchen**: Die Seite trägt diesen Namen und ist die erste Seite der Gruppe, ihr Pfad lautet also **Kurse und Termine › Kurs buchen**. Mit eingeschalteter **Hauptaktivität zuerst** wählt das Unternehmen in den Einstellungen, welche für sein Team und für seine Mitglieder zuerst kommt.
-- Ein Unternehmen öffnet mit der ersten dieser Aktivitäten, egal auf welchem Weg Sie hineingehen: von **Me**, von **Meine Unternehmen**, nachdem Sie es angelegt haben oder ihm beigetreten sind, oder beim Start der App. Wer ein Unternehmen mit eingeschalteter Übersicht führt, beginnt mit der Übersicht; ohne sie mit der nächsten Aktivität, die das Unternehmen hat. Ein Link, den Sie öffnen, geht vor, ebenso die Seite, die Sie auf diesem Gerät zuletzt verlassen haben.
+- Ein Unternehmen öffnet mit der ersten dieser Aktivitäten, egal auf welchem Weg Sie hineingehen: von **Ich**, von **Meine Unternehmen**, nachdem Sie es angelegt haben oder ihm beigetreten sind, oder beim Start der App. Wer ein Unternehmen mit eingeschalteter Übersicht führt, beginnt mit der Übersicht; ohne sie mit der nächsten Aktivität, die das Unternehmen hat. Ein Link, den Sie öffnen, geht vor, ebenso die Seite, die Sie auf diesem Gerät zuletzt verlassen haben.
 - Wenn Ihr Space Ereignisse eingeschaltet hat, sammelt **Ereignisse** oben rechts (das Ablagesymbol mit einer Zahl), was geschehen ist und was auf Ihre Entscheidung wartet; enthält der Kalender die Hinweise, nutzen Sie dessen Ansicht **Hinweise**. **Raumcode scannen** und **Workspace bearbeiten** erscheinen auf dem Reservieren-Bildschirm, wenn Sie sie nutzen dürfen.
 - In einem breiten Fenster bleibt das Menü als Seitenleiste offen. Ein schmales Fenster oder vergrößerte Schrift nutzt das Menü ☰.
 - In den Apps für Smartphones und Computer können Sie mit dem [Navigationsstil](help:user.profile.settings.navigation) in den Einstellungen die klassische untere Leiste mit der runden Schaltfläche **Reservieren** wählen. Wischen Sie diese Leiste nach unten für eine Vollbildansicht; wischen Sie nach oben oder drücken Sie lange auf die Schaltfläche **Reservieren**, um sie zurückzuholen. Ein Browser nutzt immer das Menü.
@@ -498,7 +497,7 @@ Sie sind in einem Space und möchten einen Bildschirm erreichen. Alles liegt in 
 
 <p><img src="images/user-start-navigation--sidebar.de.jpg" width="560"></p>
 
-**Siehe auch:** [Navigationsstil](help:user.profile.settings.navigation) · [Ich: Ihr Zuhause und Ihre Spaces](help:user.me.home)
+**Siehe auch:** [Navigationsstil](help:user.profile.settings.navigation) · [Ich: Ihr Tag und Ihre Orte](help:user.me.home)
 
 <!-- anchor: user.start.workspace-overview -->
 ### Der Überblick über den Raum
@@ -520,7 +519,7 @@ Sie öffnen den Raum und möchten zuerst sehen, was auf Sie wartet, dann die Zah
 
 **Gut zu wissen**
 
-- In einem Geschäft ohne Orte beginnt die Seite mit **Ihr Geschäft**: **Einem Kunden eine Rechnung stellen**, **Angebote**, **Kunden**, **Rechnungen** und **Me**, jeweils nur, wenn die Funktion eingeschaltet ist und Ihre Rolle sie nutzen darf.
+- In einem Geschäft ohne Orte beginnt die Seite mit **Ihr Geschäft**: **Einem Kunden eine Rechnung stellen**, **Angebote**, **Kunden**, **Rechnungen** und **Ich**, jeweils nur, wenn die Funktion eingeschaltet ist und Ihre Rolle sie nutzen darf.
 - Sie sehen nur die Zahlen, die Ihre Rolle lesen darf. Eine Zahl, die nicht gelesen werden konnte, sagt es und bietet **Erneut versuchen** an; eine, die der Raum nicht kennen kann, zeigt **Nicht verfügbar**. Keine davon ist je null.
 - Welche vier zuerst stehen, hängt von der gewählten Art des Geschäfts ab:
   - Studio: **Gebuchte Plätze der nächsten Tage**, **Bald endende Karten**, **Fakturiert**, **Noch zu bezahlen**.

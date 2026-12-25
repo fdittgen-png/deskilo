@@ -109,6 +109,25 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseExchangeRates, DemoPurch
     return (who: shown, more: names.length - shown.length);
   }
 
+  /// Refuses [step] with the server's [message] and who can take it.
+  Never _refuseOwn(DemoDecisionFacts facts, DemoOwnStep step, String message) {
+    final waits = _waits(facts, step);
+    throw PostgrestException(
+      message: message,
+      code: DkCode.dkx11,
+      details: jsonEncode({'problem': 'self', 'who': waits.who, 'more': waits.more, 'limit': facts.limitUnits}),
+    );
+  }
+
+  /// Refuses a cost of [cents] booked from the bank from the limit of the business on, when the actor may not approve
+  /// it alone as a bill; below the limit the right for the movement is enough.
+  Future<void> requireCostAlone(String workspaceId, int cents) async {
+    final facts = await decisionFacts?.call(workspaceId);
+    if (facts == null || cents < limitMinor(facts.limitUnits)) return;
+    final DemoOwnStep step = (right: _approve, also: null, amountCents: cents);
+    if (_rule(facts, step) == null) _refuseOwn(facts, step, 'another person must approve this cost');
+  }
+
   /// Does [act], a step on what is the actor's own when [step] is given: refused with the server's [message] and who
   /// can take it, or recorded as [record] when it was taken alone.
   Future<T> decideOwn<T>(
@@ -122,12 +141,7 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseExchangeRates, DemoPurch
     if (step == null || facts == null) return act();
     final rule = _rule(facts, step);
     if (rule == null) {
-      final waits = _waits(facts, step);
-      throw PostgrestException(
-        message: message,
-        code: DkCode.dkx11,
-        details: jsonEncode({'problem': 'self', 'who': waits.who, 'more': waits.more, 'limit': facts.limitUnits}),
-      );
+      _refuseOwn(facts, step, message);
     }
     final taken = rule.recorded ? record() : null;
     final done = act();

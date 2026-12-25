@@ -7,10 +7,11 @@
 // 330 px shows the loaded list beside the map at 53:47, and a narrower one
 // shows one view at a time; without the map chosen there is no map at any
 // width. A place selected on the map is selected and scrolled into view in
-// the list, and Locate on a card selects its pin. A manual pan or zoom is
-// kept when more places load and when the window crosses the split width;
-// only "Show all loaded places" (or Locate) moves the camera again, and it
-// fits every loaded place.
+// the list, and Locate on a card selects its pin. What narrows the list
+// narrows the map too: Saved leaves the saved places in both. A manual pan
+// or zoom is kept when more places load and when the window crosses the
+// split width; only "Show all loaded places" (or Locate) moves the camera
+// again, and it fits every loaded place.
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
 import 'package:deskilo/features/directory/domain/directory_location.dart';
 import 'package:deskilo/features/directory/domain/discovery_view.dart';
@@ -43,12 +44,15 @@ class _NoGeocoder implements DirectoryGeocoder {
   Future<DirectoryLocation?> locate(String address) async => null;
 }
 
+/// The signed-in person at their personal home.
+final _namespace = savedPlacesNamespaceOf(
+  issuer: 'https://test.local/auth/v1',
+  subject: 'user-1',
+  home: 'inst-test',
+);
+
 InMemoryDiscoveryViewStore _mapChosen() => InMemoryDiscoveryViewStore()
-  ..byNamespace[savedPlacesNamespaceOf(
-    issuer: 'https://test.local/auth/v1',
-    subject: 'user-1',
-    home: 'inst-test',
-  )] = DiscoveryViewPreference(
+  ..byNamespace[_namespace] = DiscoveryViewPreference(
     map: true,
     acceptedProvider: MapServices.configured.identity,
   );
@@ -58,6 +62,7 @@ Future<void> _show(
   required Size size,
   required FakeDirectoryRepository directory,
   InMemoryDiscoveryViewStore? store,
+  InMemorySavedPlacesStore? saved,
 }) async {
   await pumpApp(
     tester,
@@ -68,6 +73,7 @@ Future<void> _show(
         auth: FakeAuthRepository.signedIn(),
         directory: directory,
         discoveryView: store ?? _mapChosen(),
+        savedPlaces: saved,
       ),
       directoryGeocoderProvider.overrideWithValue(_NoGeocoder()),
     ],
@@ -88,6 +94,7 @@ MapCamera _camera(WidgetTester tester) =>
     MapController.of(tester.element(find.byType(TileLayer))).camera;
 
 Finder _row(String id) => find.byKey(ValueKey('directory-row-$_source/$id'));
+Finder _pin(String id) => find.byKey(ValueKey('directory-pin-$_source/$id'));
 
 bool _rowSelected(WidgetTester tester, String id) => tester
     .widget<DirectoryRow>(
@@ -118,9 +125,9 @@ void main() {
     expect(find.byKey(const ValueKey('directory-split')), findsOneWidget);
     expect(_row('a'), findsOneWidget);
     expect(find.byType(DirectoryMap), findsOneWidget);
-    final list = tester.getSize(find.byType(DirectoryMap)).width;
+    final map = tester.getSize(find.byKey(const ValueKey('directory-map-pane'))).width;
     final whole = tester.getSize(find.byKey(const ValueKey('directory-split')));
-    expect(list / whole.width, closeTo(.47, .01));
+    expect(map / whole.width, closeTo(.47, .01));
 
     await tester.pumpWidget(const SizedBox.shrink());
     await _show(tester, size: const Size(390, 800), directory: directory);
@@ -181,6 +188,56 @@ void main() {
       '$_source/last',
     );
     expect(_rowSelected(tester, 'last'), isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
+  for (final (name, size) in const [('beside the list', Size(1200, 800)), ('alone', Size(390, 800))]) {
+    testWidgets('Saved leaves only the saved places on the map $name too', (tester) async {
+      final paris = _place('paris', lat: 48.86, lng: 2.35);
+      final montpellier = _place('montpellier', lat: 43.61, lng: 3.88);
+      await _show(
+        tester,
+        size: size,
+        directory: FakeDirectoryRepository()..cards.addAll([paris, montpellier]),
+        saved: InMemorySavedPlacesStore()..byNamespace[_namespace] = [SavedPlace.of(montpellier)],
+      );
+      expect(_pin('paris'), findsOneWidget);
+      expect(_pin('montpellier'), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('directory-saved-filter')));
+      await _frames(tester);
+      expect(_pin('paris'), findsNothing);
+      expect(_pin('montpellier'), findsOneWidget);
+      expect(find.text('Office paris'), findsNothing, reason: 'nor in the list beside the map or on a card under it');
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('the map alone says why there is nothing on it, in the words of '
+      'the list, and offers the same way out', (tester) async {
+    await _show(
+      tester,
+      size: const Size(390, 800),
+      directory: FakeDirectoryRepository()..cards.add(_place('paris', lat: 48.86, lng: 2.35)),
+      saved: InMemorySavedPlacesStore(),
+    );
+    expect(_pin('paris'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('directory-saved-filter')));
+    await _frames(tester);
+    expect(find.byKey(const ValueKey('directory-empty-saved')), findsOneWidget);
+    expect(find.byType(DirectoryMap), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('directory-saved-filter')));
+    await _frames(tester);
+    expect(_pin('paris'), findsOneWidget, reason: 'the map comes back with its place');
+
+    await tester.enterText(find.byKey(const ValueKey('directory-portal-search-2')), 'nowhere');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await _frames(tester);
+    expect(find.byKey(const ValueKey('directory-no-match')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('directory-clear-search')));
+    await _frames(tester);
+    expect(_pin('paris'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

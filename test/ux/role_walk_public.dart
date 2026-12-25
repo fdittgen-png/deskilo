@@ -50,7 +50,8 @@ final publicWalks = [
     'the question before the map',
     row: 'lib/features/directory/presentation/map_disclosure_dialog.dart::MapDisclosureDialog.ask::showAppDialog>MapDisclosureDialog',
     page: '/discover',
-    taps: ['directory-view-switch'],
+    // where the two views have no room beside each other, they stand behind one button
+    taps: ['?me-choice-menu', 'directory-view-map'],
     facts: _mapHosts,
     last: 'directory-map-continue',
     leave: 'directory-map-stay',

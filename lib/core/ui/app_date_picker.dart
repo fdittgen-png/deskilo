@@ -7,6 +7,8 @@ import 'package:intl/intl.dart';
 import '../i18n/app_format.dart';
 import '../i18n/format_controller.dart';
 import '../i18n/week_start.dart';
+import 'adaptive/window_class.dart';
+import 'me_kit/me_tokens.dart';
 import 'open_modal.dart';
 
 /// #3648 — THE date picker of the app: the one place `showDatePicker` and
@@ -43,14 +45,32 @@ Future<DateTimeRange?> showAppDateRangePicker({
   required DateTime lastDate,
   AppFormat? format,
   DateTimeRange? initialDateRange,
+  String? helpText,
 }) =>
     openModal(context, kind: ModalKind.picker, () => showDateRangePicker(
       context: context,
       firstDate: firstDate,
       lastDate: lastDate,
       initialDateRange: initialDateRange,
-      builder: _weekStartBuilder(format ?? appFormatOf(context)),
+      helpText: helpText,
+      builder: _rangeBuilder(_weekStartBuilder(format ?? appFormatOf(context))),
     ));
+
+/// The framework's range picker takes the whole window, which is right on a phone. At the desk of Me it is a dialog like
+/// every other one: with their corners, and no higher than the two months that are read at once.
+TransitionBuilder _rangeBuilder(TransitionBuilder weekStart) => (context, picker) {
+  final theme = Theme.of(context), shown = weekStart(context, picker);
+  if (theme.extension<MeTokens>() == null || !WindowClass.of(context).atLeast(WindowClass.expanded)) return shown;
+  return Theme(
+    data: theme.copyWith(
+      datePickerTheme: theme.datePickerTheme.copyWith(
+        rangePickerShape: theme.dialogTheme.shape,
+        rangePickerBackgroundColor: theme.dialogTheme.backgroundColor,
+      ),
+    ),
+    child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxHeight: 720), child: shown)),
+  );
+};
 
 /// The picker builder that puts [format]'s week under a framework picker.
 TransitionBuilder _weekStartBuilder(AppFormat format) {

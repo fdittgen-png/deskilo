@@ -47,7 +47,7 @@
   "@privacyNoticeNotRecorded": {
     "description": "#1914 privacy notice: privacyNoticeNotRecorded"
   },
-  "privacyNoticeEssential": "Needed to run the account and the space",
+  "privacyNoticeEssential": "Needed to run the account and the business",
   "@privacyNoticeEssential": {
     "description": "#1914 privacy notice: privacyNoticeEssential"
   },
@@ -59,7 +59,7 @@
   "@privacyNoticeRightsRoute": {
     "description": "#1914 privacy notice: privacyNoticeRightsRoute"
   },
-  "privacySpaceNotice": "This space's privacy notice",
+  "privacySpaceNotice": "This business's privacy notice",
   "@privacySpaceNotice": {
     "description": "#1914 privacy notice: privacySpaceNotice"
   },

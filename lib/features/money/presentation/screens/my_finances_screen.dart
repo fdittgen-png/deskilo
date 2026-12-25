@@ -8,480 +8,332 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../../core/i18n/app_format.dart';
-import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/page_spec.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/status_colors.dart';
-import '../../../../core/ui/app_tab_bar.dart';
+import '../../../../core/navigation/routes.dart';
+import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/empty_state.dart';
-import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/board/board_tools.dart';
+import '../../../../core/ui/me_kit/me_narrow.dart';
+import '../../../../core/ui/me_kit/me_page.dart';
+import '../../../../core/ui/me_kit/me_says.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../domain/account_activity.dart';
 import '../../domain/business_payables.dart';
 import '../../domain/business_receivables.dart';
 import '../../domain/finance_filter.dart';
 import '../../domain/finance_overview.dart';
+import '../../domain/finance_selection.dart';
+import '../../domain/invoice_groups.dart';
 import '../../providers/account_activity_providers.dart';
+import '../../providers/billing_customer_providers.dart';
 import '../../providers/business_receivables_providers.dart';
 import '../../providers/finance_overview_provider.dart';
+import '../../providers/finance_selection_provider.dart';
 import '../../providers/invoice_group_providers.dart';
+import '../finance_paying.dart';
 import '../my_finances_open.dart';
+import '../own_finance_export.dart';
 import '../widgets/billed_section.dart';
+import '../widgets/billing_access_accept_sheet.dart';
 import '../widgets/business_detail_sheet.dart';
-import '../widgets/dev_label.dart';
-import '../widgets/finance_document_views.dart';
 import '../widgets/finance_selection_bar.dart';
+import '../widgets/finances_lists.dart';
+import '../widgets/finances_narrowing.dart';
 import '../widgets/finances_owed_summary.dart';
-import '../widgets/host_payment_pages.dart';
-import '../widgets/invoice_groups_bar.dart';
+import '../widgets/invoice_group_header.dart';
 import '../widgets/invoice_process_sheet.dart';
 import '../widgets/my_businesses_face.dart';
 import '../widgets/my_finances_parts.dart';
-import '../widgets/own_finance_export_menu.dart';
 import '../widgets/personal_payment_provider.dart';
-import '../widgets/session_holdings_button.dart';
+import '../widgets/session_holdings_button.dart' show offersSessionHoldings;
 import 'account_activity_screen.dart';
 
 class MyFinancesScreen extends ConsumerStatefulWidget {
   /// [workspaceId] narrows every list to one workspace — what a workspace's
   /// own screens link to ("my documents from this space").
-  const MyFinancesScreen({super.key, this.workspaceId});
+  const MyFinancesScreen({super.key, this.workspaceId, this.viewOf});
   final String? workspaceId;
+
+  /// What the page around it gives, where my finances are one view of several; null where they stand alone.
+  final MeViewOf? viewOf;
 
   @override
   ConsumerState<MyFinancesScreen> createState() => _MyFinancesState();
 }
 
-class _MyFinancesState extends ConsumerState<MyFinancesScreen> {
+class _MyFinancesState extends ConsumerState<MyFinancesScreen> with FinancePaying {
   late FinanceFilter _filter = FinanceFilter(workspaceId: widget.workspaceId);
 
   /// #3556 — one of my own groups, or none.
   String? _groupId;
+  FinancesShown _shown = FinancesShown.outstanding;
 
-  /// #4167 — Personal (everything above, unchanged) or My businesses.
-  FinancesFace _face = FinancesFace.personal;
+  @override
+  void didUpdateWidget(MyFinancesScreen old) {
+    super.didUpdateWidget(old);
+    // the page is kept while another one is open: a link that names a business narrows the page that is already there
+    if (widget.workspaceId != old.workspaceId) _filter = _filter.copyWith(workspaceId: () => widget.workspaceId);
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final overview = ref.watch(financeOverviewProvider);
-    final all = overview.value ?? const FinanceOverview(); // empty-ok: the body shows it only on data; loading and a failure have their own faces (below)
+    final all = overview.value ?? const FinanceOverview(); // empty-ok: the page shows it only on data; loading and a failure have their own faces (below)
     // Me is production. A development space's documents are test data:
     // shown apart, in the development colour, and never counted.
     final devIds = ref.watch(financeDevelopmentWorkspaceIdsProvider);
     final group = ref.watch(invoiceGroupViewsProvider)[_groupId];
-    final data = group == null ? _filter.apply(all) : _filter.apply(all).where(group.shows);
-    final (prod, dev) = (data.production(devIds), data.development(devIds));
-    final (owed, options) = (prod.payable.length, all.workspaces);
-    // #3682 — while a source has not answered, an empty list is not "none".
-    final partial = all.notAnswered.isNotEmpty;
+    final kept = group == null ? _filter.apply(all) : _filter.apply(all).where(group.shows);
+    final mine = kept.production(devIds), tests = kept.development(devIds);
+    final groups = ref.watch(invoiceGroupsProvider);
     // #4167 — My businesses is reachable only for a person who may read at least
     // one business's finances; being a customer of a business grants nothing.
     final businesses = ref.watch(myBusinessReceivablesProvider).value ?? // empty-ok: each business says its own failure in the face; with no list the face is not offered
         const <BusinessReceivablesSource>[];
-    final hasBusinesses = businesses.any((s) => s is BusinessReceivablesAnswered);
-    final payables = ref.watch(myBusinessPayablesProvider).value ?? const <BusinessPayables>[]; // empty-ok: each direction of each business says its own failure; nothing is invented for what was not read
-    Widget faceSwitch() => FinancesFaceSwitch(
-      key: const ValueKey('finances-face-switch'),
-      selected: _face,
-      onChanged: (f) => setState(() => _face = f),
-    );
-    if (hasBusinesses && _face == FinancesFace.businesses) {
-      return Scaffold(
-        appBar: pageBar(context, title: l10n.tabMoney),
-        body: Column(
-          children: [
-            faceSwitch(),
-            Expanded(
-              child: MyBusinessesFace(
-                sources: [
-                  for (final s in businesses)
-                    if (s is! BusinessReceivablesRefused) s,
-                ],
-                payables: payables,
-                onRetry: () => ref
-                  ..invalidate(myBusinessReceivablesProvider)
-                  ..invalidate(myBusinessPayablesProvider),
-                onDetail: (detail) => unawaited(showBusinessDetail(context, detail)),
-                onOpen: (workspaceId) {
-                  final s = businesses.firstWhere((s) => s.workspaceId == workspaceId);
-                  unawaited(openMyInvoice(context, ref, s.target, null, s.name));
+    final offersBusinesses = businesses.any((s) => s is BusinessReceivablesAnswered);
+    final shown = _shown == FinancesShown.businesses && !offersBusinesses ? FinancesShown.outstanding : _shown;
+    return MePage(
+      title: widget.viewOf?.title ?? l10n.tabMoney,
+      moreKey: const ValueKey('finances-page-more'),
+      tools: _tools(all, loaded: overview.hasValue),
+      narrowing: [
+        FinancesNarrowing(
+          views: widget.viewOf?.choice,
+          shown: shown,
+          offered: [
+            for (final of in FinancesShown.values)
+              if (of != FinancesShown.businesses || offersBusinesses) of,
+          ],
+          onShown: (to) => setState(() => _shown = to),
+          counts: {
+            FinancesShown.outstanding: mine.payable.length,
+            FinancesShown.reminders: mine.invoices.where((i) => i.state.owed && i.reminderCount > 0).length,
+          },
+          years: financeYears(all),
+          filter: _filter,
+          onFilter: (to) => setState(() => _filter = to),
+          workspaces: {for (final (id, name) in all.workspaces) id: name},
+          tests: devIds,
+          groups: groups.value ?? const <InvoiceGroup>[], // empty-ok: groups that could not be read are said below
+          group: group?.group.id,
+          onGroup: (id) => setState(() => _groupId = id),
+        ),
+      ],
+      said: [
+        if (FinancesSourceBanners.says(all)) FinancesSourceBanners(overview: all),
+        // a failed read is said, with Try again: never an absence of groups
+        if (groups case AsyncError(:final error) when !groups.hasValue)
+          ReadFailureBanner(
+            error: error,
+            retryKey: const ValueKey('finances-groups-retry'),
+            onRetry: () => ref.invalidate(invoiceGroupsProvider),
+          ),
+      ],
+      // while the whole is read again the body shows its own line
+      reading: overview.hasValue && !overview.isLoading && all.stillReading,
+      child: shown == FinancesShown.businesses
+          ? _businesses(businesses)
+          : AsyncReadBody<FinanceOverview>(
+              value: overview,
+              retryKey: const ValueKey('finances-retry'),
+              onRetry: () => ref.invalidate(financeOverviewProvider),
+              data: (_) => LayoutBuilder(
+                builder: (context, room) {
+                  final roomy = WindowClass.ofWidth(room.maxWidth).atLeast(WindowClass.expanded);
+                  final list = _list(context, shown, (all: all, mine: mine, tests: tests), group: group, roomy: roomy);
+                  return roomy ? _beside(list, mine) : _over(list);
                 },
               ),
             ),
-          ],
+    );
+  }
+
+  List<BoardTool> _tools(FinanceOverview all, {required bool loaded}) {
+    final l10n = context.l10n;
+    // A workspace I only paid in (no invoice) has its file too: its payments on a connected host, or on the personal home.
+    final home = ref.watch(accountActivityProvider(AccountActivityKind.payments)).value;
+    final workspaces = loaded ? all.workspacesWith(home ?? const []) : const <(String, String)>[];
+    return [
+      if (workspaces.isNotEmpty)
+        BoardTool.keyed(
+          key: const ValueKey('my-finances-export'),
+          icon: Icons.download_outlined,
+          label: l10n.myFinancesExport,
+          place: BoardToolPlace.beside,
+          onPressed: () => OwnFinanceExport.choose(context, ref, documents: all, workspaces: workspaces), // #2557 C3
         ),
-      );
-    }
-    return DefaultTabController(
-      length: 4,
-      child: Scaffold(
-        // #3556 — a selection's count, total, Pay and I have paid.
-        bottomNavigationBar: const FinanceSelectionBar(),
-        appBar: pageBar(context,
-          title: l10n.tabMoney,
-          actions: [const InvoiceProcessHelpButton(), const SessionHoldingsButton(), // #3633
-            if (overview.hasValue) OwnFinanceExportMenu(overview: all)], // #2557 C3
-          bottom: AppTabBar.bottom(
+      BoardTool.keyed(
+        key: const ValueKey('personal-invoice-process'),
+        icon: Icons.account_tree_outlined,
+        label: l10n.journeyHowTitle,
+        onPressed: () => showInvoiceProcessSheet(context, fromMe: true),
+      ),
+      if (offersSessionHoldings(ref)) // #3633
+        BoardTool.keyed(
+          key: const ValueKey('session-holdings-open'),
+          icon: Icons.confirmation_number_outlined,
+          label: l10n.sessionHoldingsTitle,
+          onPressed: () => context.push(Routes.sessionHoldings),
+        ),
+      BoardTool.keyed(
+        key: const ValueKey('billing-access-enter'), // #4164 B2
+        icon: Icons.key_outlined,
+        label: l10n.billingAccessEnter,
+        onPressed: () => unawaited(_enterCode()),
+      ),
+    ];
+  }
+
+  Future<void> _enterCode() async {
+    final accepted = await showBillingAccessAccept(context, commands: ref.read(billingAccessCommandProvider));
+    if (accepted && mounted) ref.invalidate(financeOverviewProvider);
+  }
+
+  /// The documents of the view that is [shown]: from what was read, those the page keeps, the test data of development spaces
+  /// apart.
+  Widget _list(
+    BuildContext context,
+    FinancesShown shown,
+    ({FinanceOverview all, FinanceOverview mine, FinanceOverview tests}) documents, {
+    required InvoiceGroupView? group,
+    required bool roomy,
+  }) {
+    final (:all, :mine, :tests) = documents;
+    final now = ref.watch(financeNowProvider), billed = mine.billedGroups;
+    final entries = FinancesEntries(
+      mine: mine,
+      tests: tests,
+      now: now,
+      roomy: roomy,
+      // #3682 — while a source has not answered, an empty list is not "none".
+      partial: all.notAnswered.isNotEmpty,
+      openReminder: (r, target) => unawaited(openMyInvoice(context, ref, target, r.invoiceId, r.workspaceName)),
+      acts: (
+        open: (i) => unawaited(openMyInvoice(context, ref, i.target, i.id, i.workspaceName)),
+        export: (i) => unawaited(
+          OwnFinanceExport.write(
             context,
-            barKey: const ValueKey('finances-tabs'),
-            tabs: [
-              AppTab(l10n.financesOutstanding,
-                  key: const ValueKey('finances-tab-outstanding'), badge: owed),
-              AppTab(l10n.financesPaid,
-                  key: const ValueKey('finances-tab-paid')),
-              AppTab(l10n.invoicePdfPayments,
-                  key: const ValueKey('finances-tab-payments')),
-              AppTab(l10n.financesReminders,
-                  key: const ValueKey('finances-tab-reminders'),
-                  badge: prod.invoices.where((i) => i.state.owed && i.reminderCount > 0).length),
-            ],
+            ref,
+            documents: all.where((of) => of.id == i.id && of.networkId == i.networkId),
+            label: '${i.workspaceName} ${i.number}',
           ),
         ),
-        body: switch (overview) {
-          AsyncError(:final error) => ReadFailureBanner(
-              error: error,
-              retryKey: const ValueKey('finances-retry'),
-              onRetry: () => ref.invalidate(financeOverviewProvider),
+        pay: payOnline,
+        declare: declarePaid,
+        busy: paying,
+      ),
+    );
+    return FinancesList(
+      key: ValueKey(shown),
+      overview: all,
+      onRefresh: () => Future.wait([
+        refreshMyFinances(ref),
+        if (shown == FinancesShown.payments) FinancesPayments.refresh(ref),
+      ]),
+      children: [
+        if (group != null) InvoiceGroupHeader(view: group, hides: !roomy, onDeleted: () => setState(() => _groupId = null)),
+        ...switch (shown) {
+          FinancesShown.outstanding => [
+            if (!roomy && FinancesOwedSummary.says(mine)) FinancesOwedSummary(data: mine, now: now, hides: true),
+            ...entries.outstanding(context),
+            // #4164 B2: invoiced to me as a customer, apart
+            if (billed.isNotEmpty) BilledSection(groups: billed, now: now, roomy: roomy),
+          ],
+          FinancesShown.paid => entries.paid(context),
+          FinancesShown.reminders => entries.reminders(context),
+          FinancesShown.payments || FinancesShown.businesses => [
+            if (!roomy) const PersonalPaymentProvider(),
+            FinancesPayments(
+              filter: _filter,
+              devIds: ref.watch(financeDevelopmentWorkspaceIdsProvider),
+              zones: financeZones(all),
+              hostPayments: all.payments,
+              roomy: roomy,
             ),
-          AsyncData() => Column(
-              children: [
-                if (hasBusinesses) faceSwitch(),
-                FinancesCoverage(overview: all), // #2557 C4
-                if (options.length > 1 || _filter.workspaceId != null)
-                  FinancesWorkspaceFilter(
-                    key: const ValueKey('my-finances-finances-workspace-filter'),
-                    options: options,
-                    devIds: devIds,
-                    selected: _filter.workspaceId,
-                    onSelected: (id) => setState(
-                        () => _filter = _filter.copyWith(workspaceId: () => id)),
-                  ),
-                InvoiceGroupsBar(
-                    key: const ValueKey('my-finances-groups'),
-                    selected: group?.group.id,
-                    onSelected: (id) => setState(() => _groupId = id)),
-                if (all.invoices.isNotEmpty)
-                  FinancesPeriodTypeFilter(
-                    key: const ValueKey('finances-period-type-filter'),
-                    years: financeYears(all),
-                    filter: _filter,
-                    onChanged: (f) => setState(() => _filter = f),
-                  ),
-                Expanded(
-                  child: TabBarView(
-                    children: [
-                      _Outstanding(data: prod, dev: dev, partial: partial, billed: prod.billedGroups),
-                      _Paid(data: prod, dev: dev, partial: partial),
-                      _Payments(
-                          filter: _filter,
-                          devIds: devIds,
-                          zones: financeZones(all),
-                          hostPayments: all.payments),
-                      _Reminders(data: prod, dev: dev, partial: partial),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          _ => const LoadingView(),
+          ],
         },
-      ),
-    );
-  }
-}
-
-/// An empty list: complete only when every source answered (#3682).
-Widget _empty(BuildContext context, String key, IconData icon, String none,
-        {required bool partial}) =>
-    EmptyState(key: ValueKey(key), icon: icon,
-        title: partial ? context.l10n.financesNothingSoFar : none);
-
-class _Outstanding extends ConsumerWidget {
-  const _Outstanding({required this.data, required this.dev, required this.partial, required this.billed});
-  final FinanceOverview data;
-  final bool partial;
-  final List<BilledSubject> billed; // #4164 B2: invoiced to me as a customer, apart
-
-  /// The development spaces' outstanding invoices, listed apart.
-  final FinanceOverview dev;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final now = ref.watch(financeNowProvider);
-    final list = newestFirst(data.outstanding);
-    return FinancesColumn(
-      onRefresh: () => refreshMyFinances(ref),
-      children: [
-        if (list.isEmpty)
-          _empty(context, 'finances-outstanding-empty',
-              Icons.check_circle_outline, l10n.financesNothingOwed,
-              partial: partial)
-        else ...[
-          FinancesOwedSummary(data: data, now: now),
-          const SizedBox(height: AppSpacing.sm),
-          FinanceDocumentList(invoices: list, documents: data, now: now,
-              onOpen: (i) => unawaited(
-                  openMyInvoice(context, ref, i.target, i.id, i.workspaceName))),
-        ],
-        if (dev.outstanding.isNotEmpty) ...[
-          const FinancesDevSection(),
-          FinanceDocumentList(
-              invoices: newestFirst(dev.outstanding),
-              documents: dev,
-              now: now,
-              isDev: true,
-              onOpen: (i) => unawaited(
-                  openMyInvoice(context, ref, i.target, i.id, i.workspaceName))),
-        ],
-        BilledPart(groups: billed, now: now), // #4164 B2
       ],
     );
   }
-}
 
-class _Paid extends ConsumerWidget {
-  const _Paid({required this.data, required this.dev, required this.partial});
-  final FinanceOverview data;
-  final FinanceOverview dev;
-  final bool partial;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final now = ref.watch(financeNowProvider);
-    final list = data.paid;
-    return FinancesColumn(
-      onRefresh: () => refreshMyFinances(ref),
-      children: [
-        if (list.isEmpty)
-          _empty(context, 'finances-paid-empty', Icons.receipt_long_outlined,
-              l10n.financesNothingPaid, partial: partial)
-        else
-          FinanceDocumentList(
-              invoices: newestFirst(list),
-              documents: data,
-              now: now,
-              onOpen: (i) => unawaited(
-                  openMyInvoice(context, ref, i.target, i.id, i.workspaceName))),
-        if (dev.paid.isNotEmpty) ...[
-          const FinancesDevSection(),
-          FinanceDocumentList(
-              invoices: newestFirst(dev.paid),
-              documents: dev,
-              now: now,
-              isDev: true,
-              onOpen: (i) => unawaited(
-                  openMyInvoice(context, ref, i.target, i.id, i.workspaceName))),
-        ],
-      ],
-    );
-  }
-}
-
-class _Reminders extends ConsumerWidget {
-  const _Reminders({required this.data, required this.dev, required this.partial});
-  final FinanceOverview data;
-  final FinanceOverview dev;
-  final bool partial;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final format = personalFormatOf(context).dates(DateShape.date);
-    final workspaceOf = {
-      for (final i in [...data.invoices, ...dev.invoices]) (i.networkId, i.id): i.target,
-    };
-    Widget row(FinanceReminder r, {bool isDev = false}) {
-      final tone = AppEnvironmentColors.developmentOf(theme.brightness);
-      // A reminder opens its invoice in the reminder's own workspace: an
-      // equal local invoice id on another host is another invoice.
-      final target = r.target ?? workspaceOf[(r.networkId, r.invoiceId)];
-      return KeyedSubtree(
-        key: ValueKey((r.networkId ?? r.workspaceName, r.id)),
-        child: Card(
-        key: ValueKey('finances-reminder-${r.id}'),
-        margin: const EdgeInsets.only(bottom: AppSpacing.sm),
-        color: isDev ? tone.withValues(alpha: .10) : null,
-        child: ListTile(
-          key: ValueKey('finances-reminder-open-${r.id}'),
-          leading: Icon(
-            Icons.notifications_active_outlined,
-            color: isDev ? tone : null,
+  /// The list, and beside it the white of the calendar's panels: what I owe, what is selected, how I pay.
+  Widget _beside(Widget list, FinanceOverview mine) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Expanded(flex: 3, child: list),
+      Expanded(
+        flex: 2,
+        child: MePanel(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(vertical: MeSpace.s2),
+            child: _MoneyBeside(mine: mine, busy: paying, onPay: payOnline, onDeclare: declarePaid),
           ),
-          title: Text(
-            '${l10n.financesReminderLevel(r.level)} · ${r.invoiceNumber}',
-          ),
-          subtitle: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (isDev) DevLabel(name: r.workspaceName, small: true),
-              Text(
-                [
-                  if (!isDev) r.workspaceName,
-                  format.format(personalFormatOf(context).wall(r.sentAt)),
-                  if (r.automatic) l10n.financesAutomatic,
-                ].join(' · '),
-                style: theme.textTheme.bodySmall,
-              ),
-            ],
-          ),
-          trailing: const Icon(Icons.chevron_right),
-          // A reminder opens the invoice it is about, in its own space.
-          onTap: target == null
-              ? null
-              : () => openMyInvoice(context, ref, target, r.invoiceId, r.workspaceName),
         ),
       ),
-      );
-    }
+    ],
+  );
 
-    return FinancesColumn(
-      onRefresh: () => refreshMyFinances(ref),
-      children: [
-        if (data.reminders.isEmpty && dev.reminders.isEmpty)
-          _empty(context, 'finances-reminders-empty',
-              Icons.notifications_none_outlined, l10n.financesNoReminders,
-              partial: partial),
-        for (final r in data.reminders) row(r),
-        if (dev.reminders.isNotEmpty) ...[
-          const FinancesDevSection(),
-          for (final r in dev.reminders) row(r, isDev: true),
-        ],
-      ],
-    );
-  }
+  /// The list of a phone, with what is selected over its end.
+  Widget _over(Widget list) => Column(
+    children: [
+      Expanded(child: list),
+      FinanceSelectionBar(floats: true, busy: paying, onPay: payOnline, onDeclare: declarePaid),
+    ],
+  );
+
+  Widget _businesses(List<BusinessReceivablesSource> businesses) => MyBusinessesFace(
+    sources: [
+      for (final s in businesses)
+        if (s is! BusinessReceivablesRefused) s,
+    ],
+    payables: ref.watch(myBusinessPayablesProvider).value ?? const <BusinessPayables>[], // empty-ok: each direction of each business says its own failure; nothing is invented for what was not read
+    onRetry: () => ref
+      ..invalidate(myBusinessReceivablesProvider)
+      ..invalidate(myBusinessPayablesProvider),
+    onDetail: (detail) => unawaited(showBusinessDetail(context, detail)),
+    onOpen: (workspaceId) {
+      final s = businesses.firstWhere((s) => s.workspaceId == workspaceId);
+      unawaited(openMyInvoice(context, ref, s.target, null, s.name));
+    },
+  );
 }
 
-class _Payments extends ConsumerWidget {
-  const _Payments({
-    required this.filter,
-    this.devIds = const {},
-    this.zones = const {},
-    this.hostPayments = const [],
-  });
+/// What stands beside my documents at the desk: the sums per currency, then the selection, or how one is made.
+class _MoneyBeside extends ConsumerWidget {
+  const _MoneyBeside({required this.mine, required this.busy, required this.onPay, required this.onDeclare});
 
-  /// The business zone of each workspace, so a payment's year is read on its business's calendar.
-  final Map<String, String?> zones;
-
-  /// C6 — my payments on the connected hosts, as they answer; beside the
-  /// personal home's own, each payment once by workspace and id.
-  final List<AccountActivity> hostPayments;
-
-  /// The space and the period the payments are narrowed to (#2557 C4).
-  final FinanceFilter filter;
-
-  /// My development spaces: their payments are tinted and labelled DEV.
-  final Set<String> devIds;
-
-  bool _kept(AccountActivity e) =>
-      (filter.workspaceId == null || e.networkId == filter.workspaceId) &&
-      filter.inPeriod(e.occurredAt, timezone: zones[e.networkId]);
+  final FinanceOverview mine;
+  final bool busy;
+  final ValueChanged<FinanceSelection> onPay;
+  final ValueChanged<FinanceSelection> onDeclare;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final home = ref.watch(accountActivityProvider(AccountActivityKind.payments));
-    final format = personalFormatOf(context).dates(DateShape.date);
-    Widget list(List<AccountActivity> all) => Column(
-              children: [
-                for (final e in all.where(_kept))
-                  KeyedSubtree(
-                    key: ValueKey((e.networkId, e.id)),
-                    child: Card(
-                    key: ValueKey('finances-payment-${e.id}'),
-                    margin: const EdgeInsets.only(bottom: AppSpacing.sm),
-                    color: devIds.contains(e.networkId)
-                        ? AppEnvironmentColors.developmentOf(
-                            Theme.of(context).brightness,
-                          ).withValues(alpha: .10)
-                        : null,
-                    child: ListTile(
-                      key: ValueKey('finances-payment-open-${e.id}'),
-                      leading: const Icon(Icons.payments_outlined),
-                      title: devIds.contains(e.networkId)
-                          ? DevLabel(name: e.workspaceName)
-                          : Text(e.workspaceName),
-                      onTap: () => openMyPayment(
-                        context,
-                        ref,
-                        e.target,
-                        e.occurredAt,
-                        e.workspaceName,
-                      ),
-                      subtitle: Text([
-                        if (e.description.isNotEmpty) e.description,
-                        format.format(personalFormatOf(context).wall(e.occurredAt)),
-                      ].join(' · ')),
-                      trailing: e.amountCents == null
-                          ? null
-                          : Text(personalFormatOf(context).moneyNamed(e.currency).formatMinor(e.amountCents!)),
-                    ),
-                  ),
-                  ),
-              ],
-            );
-    return FinancesColumn(
-      onRefresh: () async {
-        ref.invalidate(accountActivityProvider(AccountActivityKind.payments));
-        await Future.wait([
-          refreshMyFinances(ref),
-          ref.read(accountActivityProvider(AccountActivityKind.payments).future),
-        ]);
-      },
+    final l10n = context.l10n, sums = FinancesOwedSummary.says(mine);
+    final selected = !ref.watch(financeSelectionProvider).isEmpty;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (sums) ...[
+          MeHeading(l10n.meMoneyTitle),
+          FinancesOwedSummary(data: mine, now: ref.watch(financeNowProvider)),
+        ],
+        if (selected)
+          FinanceSelectionBar(busy: busy, onPay: onPay, onDeclare: onDeclare)
+        else if (mine.outstanding.any(FinanceSelection.selectable))
+          Padding(
+            padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s2, MeSpace.s4, MeSpace.s2),
+            child: Text(
+              l10n.financesSelectionHint,
+              key: const ValueKey('finances-selection-hint'),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText),
+            ),
+          ),
         const PersonalPaymentProvider(),
-        HostPaymentPages(
-          builder: (more) {
-            final away = [...hostPayments, ...more];
-            final rows = home.whenData(
-              (own) => FinanceOverview.newestFirst(
-                FinanceOverview(payments: own)
-                    .merge(FinanceOverview(payments: away))
-                    .payments,
-              ),
-            );
-            return switch (rows) {
-              AsyncData(value: final all) when all
-                  .where(_kept)
-                  .isEmpty => EmptyState(
-                  key: const ValueKey('finances-payments-empty'),
-                  icon: Icons.payments_outlined,
-                  title: l10n.accountActivityEmpty,
-                ),
-              AsyncData(value: final all) => list(all),
-              // The home did not answer: its Try again, and the connected
-              // hosts' payments stay.
-              AsyncError(:final error) => Column(
-                  children: [
-                    ReadFailureBanner(
-                      error: error,
-                      retryKey: const ValueKey('finances-payments-retry'),
-                      onRetry: () => ref.invalidate(
-                          accountActivityProvider(AccountActivityKind.payments)),
-                    ),
-                    list(FinanceOverview.newestFirst(away)),
-                  ],
-                ),
-              _ => const LoadingView(),
-            };
-          },
-        ),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: TextButton.icon(
-            key: const ValueKey('finances-full-history'),
-            icon: const Icon(Icons.history),
-            label: Text(l10n.financesFullHistory),
-            onPressed: () => accountActivityPage.open<void>(context, null),
-          ),
-        ),
       ],
     );
   }

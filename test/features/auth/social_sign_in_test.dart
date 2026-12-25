@@ -93,7 +93,7 @@ void main() {
     final auth = await pumpLinkedAccounts(tester);
 
     expect(find.byType(LinkedAccountsScreen), findsOneWidget);
-    expect(find.text('email'), findsOneWidget);
+    expect(find.text('Email'), findsOneWidget);
     for (final provider in auth.enabledSocialProviders) {
       expect(
         find.byKey(ValueKey('link-${provider.name}')),

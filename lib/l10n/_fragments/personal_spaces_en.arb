@@ -17,10 +17,6 @@
   "@mySpacesHostElsewhere": {
     "description": "#2554 My spaces: the space lives on another installation"
   },
-  "mySpacesVerified": "Membership verified",
-  "@mySpacesVerified": {
-    "description": "#2554 My spaces: the membership was read from the space's own server"
-  },
   "mySpacesOpen": "Open",
   "@mySpacesOpen": {
     "description": "#2554 My spaces: main action, enter an active space"

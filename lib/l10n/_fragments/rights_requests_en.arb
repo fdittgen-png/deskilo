@@ -4,7 +4,7 @@
   "@rightsRequestsTitle": {
     "description": "#1915 rights requests: rightsRequestsTitle"
   },
-  "rightsRequestsHint": "Ask the space for a copy, a correction, a restriction or erasure — answered within one calendar month.",
+  "rightsRequestsHint": "Ask the business for a copy, a correction, a restriction or erasure — answered within one calendar month.",
   "@rightsRequestsHint": {
     "description": "#1915 rights requests: rightsRequestsHint"
   },
@@ -73,7 +73,7 @@
       }
     }
   },
-  "rightsStatusCompleted": "Answered — the space recorded what it did",
+  "rightsStatusCompleted": "Answered — the business recorded what it did",
   "@rightsStatusCompleted": {
     "description": "#1915 rights requests: rightsStatusCompleted"
   },
@@ -106,11 +106,11 @@
   "@erasureStoreMessages": {
     "description": "#1915 rights requests: erasureStoreMessages"
   },
-  "erasureStoreAnswers": "Your answers to the space's questions",
+  "erasureStoreAnswers": "Your answers to the business's questions",
   "@erasureStoreAnswers": {
     "description": "#1915 rights requests: erasureStoreAnswers"
   },
-  "erasureStoreProfile": "Your profile (when this is your last space)",
+  "erasureStoreProfile": "Your profile (when this is your last business)",
   "@erasureStoreProfile": {
     "description": "#1915 rights requests: erasureStoreProfile"
   },
@@ -122,7 +122,7 @@
   "@erasureStoreAccounts": {
     "description": "#1915 rights requests: erasureStoreAccounts"
   },
-  "erasureStorePastBookings": "Past bookings — the space's occupancy record",
+  "erasureStorePastBookings": "Past bookings — the business's occupancy record",
   "@erasureStorePastBookings": {
     "description": "#1915 rights requests: erasureStorePastBookings"
   },
@@ -130,7 +130,7 @@
   "@erasureStoreMembership": {
     "description": "#1915 rights requests: erasureStoreMembership"
   },
-  "erasureStoreHeldAnswers": "Answers under a retention hold the space documented",
+  "erasureStoreHeldAnswers": "Answers under a retention hold the business documented",
   "@erasureStoreHeldAnswers": {
     "description": "#1915 rights requests: erasureStoreHeldAnswers"
   },
@@ -155,7 +155,7 @@
       }
     }
   },
-  "rightsRequestTargetUnknown": "To a space no longer in your list",
+  "rightsRequestTargetUnknown": "To a business no longer in your list",
   "@rightsRequestTargetUnknown": {
     "description": "#2558 account rights: exact target and retention honesty"
   },

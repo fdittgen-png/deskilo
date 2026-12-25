@@ -10,6 +10,7 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/demo/demo_space_routing.dart' show kDemoInstallationId;
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_shop_seed.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
@@ -29,7 +30,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/screens/demo_journeys.dart' show pumpDemo;
+import '../../helpers/screens/demo_journeys.dart' show enterFromMyPlaces, pumpDemo;
 
 /// The switches the ten steps need: the order, the stock with its lots, receiving, taking out, the units, the expiry
 /// report and the till.
@@ -58,11 +59,12 @@ Future<void> _frames(WidgetTester tester) async {
 /// Opens the Demo as [persona] on My spaces and answers the app's container and the spaces listed.
 Future<(ProviderContainer, Set<String>)> _open(WidgetTester tester, DemoPersona persona) async {
   await pumpDemo(tester, persona: persona, openHub: false, size: const Size(390, 2400));
-  GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/me');
+  GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/me/spaces');
   await _frames(tester);
+  const place = 'my-space-$kDemoInstallationId:';
   final listed = {
-    for (final e in find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('me-space-ws')).evaluate())
-      (e.widget.key! as ValueKey<String>).value.substring('me-space-'.length),
+    for (final e in find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith(place)).evaluate())
+      (e.widget.key! as ValueKey<String>).value.substring(place.length),
   };
   return (ProviderScope.containerOf(tester.element(find.byType(DeskiloApp))), listed);
 }
@@ -150,12 +152,7 @@ void main() {
     final (c, listed) = await _open(tester, DemoPersona.member);
     expect(listed, containsAll([demoFirstSpaceId, demoShopSpaceId]), reason: 'the member owns the shop and belongs to the reference business');
     expect(DemoSpaceKey.listedAtStart, isNot(contains(DemoSpaceKey.shop)));
-    final space = find.byKey(const ValueKey('me-space-$demoShopSpaceId'));
-    await tester.scrollUntilVisible(space, 300, scrollable: find.byType(Scrollable).first);
-    await tester.ensureVisible(space);
-    await tester.pump();
-    await tester.tap(space);
-    await _frames(tester);
+    await enterFromMyPlaces(tester, demoShopSpaceId);
     const ws = demoShopSpaceId;
     final on = resolveEnabledFeatures(demoShopSpace().featureFlags);
     expect(on, containsAll([WorkspaceFeature.purchaseOrders, WorkspaceFeature.stockManagement, WorkspaceFeature.stockLots, WorkspaceFeature.stockReceiving, WorkspaceFeature.stockTakeOut]));

@@ -46,12 +46,12 @@ begin
       from cover c
   ), lines as (
     select l.account, l.currency, to_char(l.booking_date, 'YYYY-MM') as month, l.amount_cents::bigint as amount,
-           public.bank_line_status(l) as status,
+           x.status,
            exists (select 1 from public.bank_line_closures c
                     where c.id = l.closure_id and c.ending = 'set_aside' and c.kind = 'own_transfer') as own_transfer,
-           least(public.bank_line_left_cents(l), abs(l.amount_cents)) as left_cents
-      from public.bank_statement_lines l
-     where l.workspace_id = p_workspace_id and l.booking_date between v_start and v_cut
+           least(x.left_cents, abs(l.amount_cents)) as left_cents
+      from public.bank_lines_standing(p_workspace_id, v_start, v_cut) x
+      join public.bank_statement_lines l on l.id = x.line_id
   ), per_month as (
     select x.account, x.currency, x.month,
            coalesce(sum(x.amount) filter (where x.amount > 0), 0) as in_c,

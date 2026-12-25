@@ -17,6 +17,8 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/me_kit/me_columns.dart';
+import '../../../../core/ui/me_kit/me_page.dart';
 import '../../../workspace/domain/workspace_field.dart';
 import '../../../workspace/presentation/widgets/workspace_fields_section.dart';
 import '../../../workspace/providers/workspace_fields_providers.dart';
@@ -27,7 +29,11 @@ import '../widgets/birthday_field.dart';
 import '../widgets/personal_info_form.dart';
 
 class PersonalInfoScreen extends ConsumerStatefulWidget {
-  const PersonalInfoScreen({super.key});
+  const PersonalInfoScreen({super.key, this.mine = false});
+
+  /// Opened from Me: what the account says of the person. What a business asks of its members is asked in that business,
+  /// and not in whichever of them was open last.
+  final bool mine;
 
   @override
   ConsumerState<PersonalInfoScreen> createState() => _PersonalInfoScreenState();
@@ -117,6 +123,7 @@ class _PersonalInfoScreenState extends ConsumerState<PersonalInfoScreen> {
   /// The workspace's own questions, or nothing while the feature is off,
   /// no question is defined, or either side is still loading.
   Widget? _questions() {
+    if (widget.mine) return null;
     final fields = ref.watch(workspaceFieldsProvider).value;
     final member = ref.watch(myMemberProvider).value;
     final workspace = ref.watch(currentWorkspaceProvider).value;
@@ -141,15 +148,7 @@ class _PersonalInfoScreenState extends ConsumerState<PersonalInfoScreen> {
     final profile = ref.watch(myProfileProvider);
     final workspaceCountry =
         ref.watch(currentWorkspaceProvider).value?.countryCode ?? '';
-    return Scaffold(
-      appBar: pageBar(
-        context,
-        title: l10n.personalInfoTitle,
-        actions: [
-          HelpDot(l10n.helpTopicSettings, anchor: HelpAnchor.profilePersonalInfo),
-        ],
-      ),
-      body: profile.when(
+    final body = profile.when(
         loading: () => const LoadingView(),
         error: (e, _) => ReadFailureBanner(
           error: e,
@@ -160,9 +159,7 @@ class _PersonalInfoScreenState extends ConsumerState<PersonalInfoScreen> {
             _birthday = p?.birthday;
             _birthdayLoaded = true;
           }
-          return SingleChildScrollView(
-          padding: AppSpacing.gutterAll,
-          child: PersonalInfoForm(
+          final form = PersonalInfoForm(
             initial: p?.identity ?? PersonalInfo.empty,
             workspaceCountry: workspaceCountry,
             saving: _saving,
@@ -180,10 +177,18 @@ class _PersonalInfoScreenState extends ConsumerState<PersonalInfoScreen> {
                 ?_questions(),
               ],
             ),
-          ),
-        );
+          );
+          return SingleChildScrollView(
+            padding: AppSpacing.gutterAll,
+            child: widget.mine ? MeReadingColumn(child: form) : form,
+          );
         },
-      ),
+      );
+    final help = HelpDot(l10n.helpTopicSettings, anchor: HelpAnchor.profilePersonalInfo);
+    if (widget.mine) return MePage(title: l10n.personalInfoTitle, mark: help, child: body);
+    return Scaffold(
+      appBar: pageBar(context, title: l10n.personalInfoTitle, actions: [help]),
+      body: body,
     );
   }
 }

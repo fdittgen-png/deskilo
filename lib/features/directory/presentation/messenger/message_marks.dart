@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/messenger.dart';
@@ -68,18 +67,13 @@ class MessageNoticeLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = Theme.of(context), quiet = theme.colorScheme.onSurfaceVariant;
     final text = _noticeText(context.l10n, notice);
     return Center(
-      child: Container(
-        margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+      child: Padding(
         padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.md,
-          vertical: AppSpacing.xs,
-        ),
-        decoration: BoxDecoration(
-          color: theme.colorScheme.surfaceContainerHighest,
-          borderRadius: AppRadius.lgAll,
+          horizontal: AppSpacing.lg,
+          vertical: AppSpacing.sm,
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -89,14 +83,14 @@ class MessageNoticeLine extends StatelessWidget {
                   ? Icons.screenshot_monitor_outlined
                   : Icons.shortcut,
               size: 14,
-              color: theme.colorScheme.onSurfaceVariant,
+              color: quiet,
             ),
             const SizedBox(width: AppSpacing.xs),
             Flexible(
               child: Text(
                 text,
                 textAlign: TextAlign.center,
-                style: theme.textTheme.labelSmall,
+                style: theme.textTheme.bodySmall?.copyWith(color: quiet),
               ),
             ),
           ],

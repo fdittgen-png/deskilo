@@ -110,7 +110,7 @@
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
-  "biContributionNotProfit": "Kein Gewinn: Abschreibungen, Löhne und Bankgebühren sind nicht enthalten.",
+  "biContributionNotProfit": "Kein Gewinn: Abschreibungen und Löhne sind nicht enthalten, Bankgebühren nur, soweit Sie sie erfasst haben.",
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },

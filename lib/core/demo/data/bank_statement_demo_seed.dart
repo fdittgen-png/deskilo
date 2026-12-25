@@ -8,7 +8,6 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../features/money/domain/bank/bank_file.dart';
 import '../../../features/money/domain/bank/bank_match.dart';
-import '../../../features/money/domain/bank/bank_records.dart';
 import '../../../features/money/domain/bank/bank_statement.dart';
 import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
@@ -16,6 +15,7 @@ import 'bank_line_ends.dart';
 import 'bank_reconciliation_fixture.dart';
 import 'bank_statement_repository.dart';
 import 'bank_unmatch_in.dart' show demoRequireIssueRight;
+import 'demo_bank_domain.dart';
 import 'demo_money.dart';
 
 // #5203 -- the bank of the reference organisation reads what its lease expects.
@@ -188,10 +188,53 @@ FakeBankStatementRepository seedDemoBankStatements(
       'demo-savings-camt054.xml',
     )
     ..accountNames.addAll({'name:$demoBankIban': 'Postfinance', 'name:$demoSavingsIban': 'Savings'});
+  _seedEntries(repo, day, currency);
+  return repo;
+}
+
+/// Imports into [repo] what the bank did last month without a bill: its charge, booked; interest received, still open;
+/// and a card payment nobody knows, to clarify. After it the two files of the reconciliation report.
+void _seedEntries(FakeBankStatementRepository repo, DateTime day, String currency) {
+  final last = DateTime.utc(day.year, day.month, 0);
+  BankLine line(int n, int cents, String text, String payer, {String iban = ''}) => BankLine(
+    position: n,
+    bookingDate: last,
+    valueDate: last,
+    amountCents: cents,
+    currency: currency,
+    transactionId: 'DEMO-ENTRY-$n',
+    counterpartyName: payer,
+    counterpartyIban: iban,
+    remittance: text,
+  );
+  final statement = BankStatement(
+    format: BankFileFormat.camt054,
+    account: demoBankIban,
+    currency: currency,
+    statementId: 'DEMO-NTFCTN-0',
+    lines: [
+      line(1, -_demoBankFeeCents, 'Monthly account fee', 'Postfinance'),
+      line(2, 320, 'Interest', 'Postfinance'),
+      line(3, -6400, 'CARD 4412 PARKING', 'City Parking'),
+    ],
+  );
+  final digest = sha256.convert(utf8.encode('demo-entries')).toString();
+  final lines = repo.allLinesOf(repo.seedStatement(statement, digest, 'demo-last-month-camt054.xml').statementId);
+  repo
+    ..seedCost(lines[0], const ExpenseCategory(
+      id: 'ws-1-cat-${BuiltInExpenseCategory.bankCharges}',
+      code: BuiltInExpenseCategory.bankCharges,
+      label: '',
+      sortOrder: 0,
+      builtIn: true,
+      retired: false,
+    ))
+    ..changeLine(lines[2], (l) => l.copyWith(
+      booked: BankLineBooked(toClarify: BankToClarify(day: day, note: 'Whose card was this?')),
+    ));
   _seedReportFile(repo, demoReconciliationStatementXml, 'demo-report-camt053.xml');
   // the next one of that account opens with 50.00 less: a statement between the two was never imported
   _seedReportFile(repo, demoLaterStatementXml, 'demo-report-2-camt053.xml');
-  return repo;
 }
 
 /// Imports the file [xml], whose balances are fixture facts, into [repo] and keeps its original.
@@ -266,6 +309,7 @@ Never _refusePair(String code, String message) =>
 
 /// The pair command and the undo of a pair over the Demo's bank repository.
 mixin DemoBankLinePairs on DemoBankLineCloses {
+  @override
   BankLineStatus changeLine(
     String lineId,
     StoredBankLine Function(StoredBankLine line) change,

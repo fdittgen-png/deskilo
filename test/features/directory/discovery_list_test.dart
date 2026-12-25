@@ -5,10 +5,11 @@
 //
 // Invariant: the list is the first face and the map a disclosure; every row
 // offers Bookmark and View as separate controls, met in reading order by a
-// screen reader and by Tab; a saved place is written under the namespace of
-// the canonical account at the personal home, is invisible to another
-// account on the same device, survives a restart over the same store, and
-// leaves at once when removed; at 360 dp the rows stack in one column.
+// screen reader and by Tab, and a tap on its words views it too; a saved
+// place is written under the namespace of the canonical account at the
+// personal home, is invisible to another account on the same device,
+// survives a restart over the same store, and leaves at once when removed;
+// at 360 dp the rows stack in one column.
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
 import 'package:deskilo/features/directory/domain/public_workspace.dart';
 import 'package:deskilo/features/directory/domain/saved_place.dart';
@@ -99,8 +100,6 @@ void main() {
     expect(find.byKey(_row(_one)), findsOneWidget);
     expect(find.byKey(_bookmark(_one)), findsOneWidget);
     expect(find.byKey(_view(_one)), findsOneWidget);
-    // The card is not a control: only its buttons are.
-    expect(find.byType(ListTile), findsNothing);
     await tester.tap(find.descendant(
       of: find.byKey(const ValueKey('directory-view-switch')),
       matching: find.text('Map'),
@@ -172,7 +171,6 @@ void main() {
       );
       expect(find.byTooltip('Remove bookmark'), findsOneWidget);
 
-      await revealDirectoryItem(tester, find.byKey(const ValueKey('directory-saved-filter')));
       await tester.tap(find.byKey(const ValueKey('directory-saved-filter')));
       await tester.pump();
       expect(find.byKey(_view(_two)), findsOneWidget);
@@ -215,6 +213,33 @@ void main() {
         ),
         findsOneWidget,
       );
+    },
+  );
+
+  testWidgets(
+    'a tap on the words of a row views it; a screen reader meets its buttons '
+    'beside the words, never inside another control',
+    (tester) async {
+      final semantics = tester.ensureSemantics();
+      await _show(tester, store: InMemorySavedPlacesStore());
+      for (SemanticsNode? around = tester.getSemantics(find.byKey(_bookmark(_one))).parent;
+          around != null;
+          around = around.parent) {
+        expect(around.getSemanticsData().hasAction(SemanticsAction.tap), isFalse, reason: '$around');
+      }
+      final words = find.descendant(
+        of: find.byKey(_row(_one)),
+        matching: find.text('Office one'),
+      );
+      expect(tester.getSemantics(words), isSemantics(isButton: false, hasTapAction: false, isFocusable: false));
+
+      await tester.tap(words);
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<PublicWorkspaceView>(find.byType(PublicWorkspaceView)).workspace.id,
+        'one',
+      );
+      semantics.dispose();
     },
   );
 
@@ -298,8 +323,9 @@ void main() {
         reason: spoken.join(' | '),
       );
 
-      // Tab reaches the first row's Bookmark, then its View, then Locate,
-      // then the next row's Bookmark: no card swallows the focus.
+      // Tab reaches the first row's Bookmark, then Locate, then its View, in
+      // the order they stand in, then the next row's Bookmark: no card
+      // swallows the focus.
       // #3554 — the kind chips stand between the search and the first row.
       var tabs = 0;
       while (!_focusWithin(tester, find.byKey(_bookmark(_one))) && tabs < 24) {
@@ -308,9 +334,9 @@ void main() {
       }
       expect(_focusWithin(tester, find.byKey(_bookmark(_one))), isTrue);
       await _tab(tester);
-      expect(_focusWithin(tester, find.byKey(_view(_one))), isTrue);
-      await _tab(tester);
       expect(_focusWithin(tester, find.byKey(_locate(_one))), isTrue);
+      await _tab(tester);
+      expect(_focusWithin(tester, find.byKey(_view(_one))), isTrue);
       await _tab(tester);
       expect(_focusWithin(tester, find.byKey(_bookmark(_two))), isTrue);
       semantics.dispose();

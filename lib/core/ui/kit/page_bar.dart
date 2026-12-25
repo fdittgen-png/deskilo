@@ -10,6 +10,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_spacing.dart';
+import '../me_kit/me_tokens.dart';
 import 'bar_title.dart';
 import 'page_back_button.dart';
 import 'page_title.dart';
@@ -52,10 +53,13 @@ PreferredSizeWidget titledPageBar(
       bottom == null &&
       !impliedBack;
   if (nothingToShow) return QuietPageBar(title: title.text);
+  // #4618 -- a page reached by a link has a way back where nothing implies one
+  final back = leading ?? (impliesBack ? PageBackButton.fallback(context) : null);
   return AppBar(
     title: PageTitle(title.text, whenCut: title.whenCut, loading: title.loading),
-    // #4618 -- a page reached by a link has a way back where nothing implies one
-    leading: leading ?? (impliesBack ? PageBackButton.fallback(context) : null),
+    // in Me a name follows the way back as closely as on the pages that draw their own head
+    titleSpacing: Theme.of(context).extension<MeTokens>() != null && (back != null || impliedBack) ? 0 : null,
+    leading: back,
     // #4795 -- a page standing beside its list has its own close, never a back arrow
     automaticallyImplyLeading: impliesBack,
     actions: actions,

@@ -9,7 +9,7 @@
   "houseJoinWelcomes": "Sie werden sofort Mitglied",
   "houseJoinSheetTitle": "{house} beitreten?",
   "houseJoinSheetProfile": "Ihr Profil wird für die Administratoren von {house} sichtbar: Ihr Name, Ihre E-Mail und was es von jedem Mitglied verlangt.",
-  "houseJoinSheetOwn": "{house} ist ein eigenes Unternehmen mit eigenen Bedingungen, Preisen und eigener Währung ({currency}).",
+  "houseJoinSheetOwn": "{house} ist ein eigener Betrieb mit eigenen Bedingungen, Preisen und eigener Währung ({currency}).",
   "houseJoinSheetApart": "Ihre Buchungen und Rechnungen dort bleiben von denen der anderen Häuser getrennt.",
   "houseJoinSheetDecides": "{house} entscheidet über Ihre Anfrage.",
   "houseJoinSheetWelcome": "{house} heißt die Mitglieder von {organisation} willkommen: Sie werden sofort Mitglied.",

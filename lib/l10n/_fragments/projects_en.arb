@@ -3,16 +3,7 @@
   "@projectsMenu": {
     "description": "Entry of the Sales menu that opens the freelance projects."
   },
-  "projectsTitle": "Projects · {currency}",
-  "@projectsTitle": {
-    "description": "Title of the projects page; currency is the workspace's currency code.",
-    "placeholders": {
-      "currency": {
-        "type": "String"
-      }
-    }
-  },
-  "projectsUnavailable": "Projects unavailable. Check the workspace update and invoice access.",
+  "projectsUnavailable": "Your projects cannot be shown. Ask the person who runs this business whether you may write its invoices.",
   "@projectsUnavailable": {
     "description": "Shown when the projects could not be read for a reason other than the connection."
   },
@@ -20,7 +11,7 @@
   "@projectsRefresh": {
     "description": "Tooltip of the button that reads the projects again."
   },
-  "projectsContactsPartial": "Some contacts could not be loaded.",
+  "projectsContactsPartial": "Some names of customers or suppliers could not be loaded.",
   "@projectsContactsPartial": {
     "description": "Shown above the projects when the customers or suppliers could not be read."
   },
@@ -44,32 +35,48 @@
   "@projectsColPeriod": {
     "description": "Column of the projects table: the project's start and end."
   },
-  "projectsNoValue": "—",
-  "@projectsNoValue": {
-    "description": "Stands for a value a project or entry does not have (no customer, no price)."
+  "projectsNoCustomer": "No customer",
+  "@projectsNoCustomer": {
+    "description": "Stands where the customer of a project is named, when the project has none."
   },
-  "projectsOpenEnd": "…",
-  "@projectsOpenEnd": {
-    "description": "Stands for the end of a project that has no end date."
-  },
-  "projectsUnlimited": "∞",
-  "@projectsUnlimited": {
-    "description": "Stands for a project limit (hours, budget) that was not set."
-  },
-  "projectsProgress": "Time {hours} / {plannedHours} h     Net sales {sales} / {budget}",
-  "@projectsProgress": {
-    "description": "An open project's figures: logged hours against planned hours, net sales against the budget.",
+  "projectsTimeOf": "Time: {time} of {planned}",
+  "@projectsTimeOf": {
+    "description": "An open project: the time recorded on it out of the time planned; both arrive as \"5 h 30 min\".",
     "placeholders": {
-      "hours": {
+      "time": {
         "type": "String"
       },
-      "plannedHours": {
+      "planned": {
         "type": "String"
-      },
+      }
+    }
+  },
+  "projectsTimeNoPlan": "Time: {time}, no planned hours",
+  "@projectsTimeNoPlan": {
+    "description": "An open project with no planned hours: the time recorded on it, as \"5 h 30 min\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsSalesOf": "Sales before VAT: {sales} of {budget}",
+  "@projectsSalesOf": {
+    "description": "An open project: what its time and sales come to before VAT, out of its budget; both amounts arrive formatted with their currency.",
+    "placeholders": {
       "sales": {
         "type": "String"
       },
       "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsSalesNoBudget": "Sales before VAT: {sales}, no budget",
+  "@projectsSalesNoBudget": {
+    "description": "An open project with no budget: what its time and sales come to before VAT; the amount arrives formatted with its currency.",
+    "placeholders": {
+      "sales": {
         "type": "String"
       }
     }
@@ -151,13 +158,13 @@
   "@projectsRemove": {
     "description": "Button that confirms removing a project entry."
   },
-  "projectsDraftUnavailable": "Draft unavailable. Check issued invoices.",
+  "projectsDraftUnavailable": "This draft can no longer be opened. Look for it among your invoices.",
   "@projectsDraftUnavailable": {
     "description": "Shown when the draft of a project entry could not be opened."
   },
-  "projectsChangeRefused": "Could not confirm changes. Check dates, permissions and rates, then refresh.",
+  "projectsChangeRefused": "Your change was not saved. Check the dates and the prices, then try again.",
   "@projectsChangeRefused": {
-    "description": "Shown when a project change was not confirmed by the server."
+    "description": "Shown when a change of a project or of an entry was refused for a reason that has no words of its own."
   },
   "projectsFieldWorkType": "Work type",
   "@projectsFieldWorkType": {
@@ -191,9 +198,9 @@
   "@projectsChooseStart": {
     "description": "Button choosing the start time of a scheduled event."
   },
-  "projectsTimeInvalid": "Choose a valid local time",
+  "projectsTimeInvalid": "Choose a start time that exists on this day",
   "@projectsTimeInvalid": {
-    "description": "Shown when the chosen start time is missing or does not exist on that day in the workspace's time zone."
+    "description": "Shown when no start time is chosen, or the clock skips the chosen one on that day."
   },
   "projectsFieldSupplier": "Supplier · Deskilo or external",
   "@projectsFieldSupplier": {
@@ -219,9 +226,43 @@
   "@projectsRequired": {
     "description": "Shown under a project field that must be filled."
   },
-  "projectsAmount": "Use a positive amount with up to two decimals",
+  "projectsTooLong": "{count, plural, one{At most {count} character} other{At most {count} characters}}",
+  "@projectsTooLong": {
+    "description": "Shown under a name or a category of a project that is longer than can be saved; count is the longest length.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectsTooLarge": "This number is too large",
+  "@projectsTooLarge": {
+    "description": "Shown under a number field of a project or an entry whose value is larger than can be saved."
+  },
+  "projectsDayOutside": "This day is outside the dates of the project",
+  "@projectsDayOutside": {
+    "description": "Shown under the day of a new entry that lies before the start or after the end of its project."
+  },
+  "projectsNoAnswer": "No answer came, so we do not know whether this was saved. Try again: nothing is saved twice.",
+  "@projectsNoAnswer": {
+    "description": "Shown when the connection was lost while a project, an entry or an invoice draft was being saved. What was typed stays in the form."
+  },
+  "projectsEventLogged": "This event is already logged as time.",
+  "@projectsEventLogged": {
+    "description": "Shown when an event of a project is to become billable time and that was already done, by another person or before."
+  },
+  "projectsEntryOnDocument": "This entry was saved before and is already on an invoice or a bill. Your change was not saved.",
+  "@projectsEntryOnDocument": {
+    "description": "Shown in the form of a new entry when it was already saved with other values and a sales invoice or a supplier bill was made from it since."
+  },
+  "projectsAmount": "{decimals, plural, =0{Enter a positive whole amount} one{Enter a positive amount with at most 1 decimal} other{Enter a positive amount with at most {decimals} decimals}}",
   "@projectsAmount": {
-    "description": "Shown under a project amount field whose value is not a positive amount with up to two decimals."
+    "description": "Shown under a project amount field whose value is not a positive amount, or has more decimals than the currency; decimals is how many it may have.",
+    "placeholders": {
+      "decimals": {
+        "type": "int"
+      }
+    }
   },
   "projectsChooseCustomer": "Select a customer",
   "@projectsChooseCustomer": {
@@ -235,14 +276,9 @@
   "@projectsChooseSupplier": {
     "description": "Shown under the supplier picker of a purchase or partner when none is chosen."
   },
-  "projectsCategoryNotListed": "{category} · not a category",
-  "@projectsCategoryNotListed": {
-    "description": "A project whose category text, kept from before, names none of the service categories.",
-    "placeholders": {
-      "category": {
-        "type": "String"
-      }
-    }
+  "projectsChooseCategory": "Choose a category",
+  "@projectsChooseCategory": {
+    "description": "Under the category of a project that holds a name from before which is none of the categories of the business; the field shows that name."
   },
   "projectsEditProject": "Edit project",
   "@projectsEditProject": {
@@ -273,14 +309,23 @@
   "@projectsNewSupplier": {
     "description": "Last choice of the supplier list: makes a new supplier"
   },
-  "projectsPeriod": "{starts} → {ends}",
+  "projectsPeriod": "{starts} – {ends}",
   "@projectsPeriod": {
-    "description": "The first and the last day of a project",
+    "description": "The first and the last day of a project; both arrive formatted.",
     "placeholders": {
       "starts": {
         "type": "String"
       },
       "ends": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsOpenEnd": "{starts}, open end",
+  "@projectsOpenEnd": {
+    "description": "The first day of a project that has no last day; the day arrives formatted.",
+    "placeholders": {
+      "starts": {
         "type": "String"
       }
     }

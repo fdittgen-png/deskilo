@@ -15,13 +15,16 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_face.dart';
+import '../../../core/ui/me_kit/me_peek.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../domain/business_capacities.dart';
 import '../domain/personal_workspace_refs.dart';
 import '../providers/business_capacities_provider.dart';
 import '../providers/me_providers.dart';
 import 'business_capacity_words.dart';
-import 'kit/me_peek.dart';
-import 'kit/me_tokens.dart';
 import 'known_business_peek.dart';
 
 /// The section: its title, the rows or why there are none, and what the list leaves out.
@@ -46,98 +49,62 @@ class KnownBusinessesList extends ConsumerWidget {
           (r) => !r.hostedHere && r.status == RefStatus.pending,
         ) ??
         false;
-    Widget note(String words, [String? key]) => Padding(
-      padding: const EdgeInsets.only(top: MeSpace.s2),
+    Widget quiet(String words, [String? key]) => Padding(
+      padding: const EdgeInsets.only(left: MeSpace.s4, right: MeSpace.s4, bottom: MeSpace.s2),
       child: Text(
         words,
         key: key == null ? null : ValueKey(key),
         style: text.bodySmall?.copyWith(color: t.secondaryText),
       ),
     );
-    return Padding(
+    return Column(
       key: const ValueKey('known-businesses'),
-      padding: const EdgeInsets.all(MeSpace.s4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  l10n.meKnownTitle,
-                  style: text.titleMedium?.copyWith(color: t.text),
-                ),
-              ),
-              HelpDot(l10n.meKnownTitle, anchor: HelpAnchor.privacyBusinessSees),
-            ],
-          ),
-          Text(
-            l10n.meKnownIntro,
-            style: text.bodyMedium?.copyWith(color: t.secondaryText),
-          ),
-          const SizedBox(height: MeSpace.s3),
-          switch (ref.watch(businessCapacitiesProvider).settledRead) {
-            AsyncData(value: []) => Text(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        MeHeading(l10n.meKnownTitle, end: HelpDot(l10n.meKnownTitle, anchor: HelpAnchor.privacyBusinessSees)),
+        quiet(l10n.meKnownIntro),
+        switch (ref.watch(businessCapacitiesProvider).settledRead) {
+          AsyncData(value: []) => Padding(
+            padding: const EdgeInsets.only(left: MeSpace.s4, right: MeSpace.s4, bottom: MeSpace.s2),
+            child: Text(
               l10n.meKnownNone,
               key: const ValueKey('known-businesses-none'),
               style: text.bodyMedium?.copyWith(color: t.text),
             ),
-            AsyncData(:final value) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [for (final b in value) _BusinessRow(b)],
-            ),
-            AsyncError(:final error) => ReadFailureBanner(
-              key: const ValueKey('known-businesses-unavailable'),
-              error: error,
-              retryKey: const ValueKey('known-businesses-retry'),
-              onRetry: () => ref.invalidate(businessCapacitiesProvider),
-            ),
-            _ => const LoadingView(),
-          },
-          note(l10n.meKnownGuests, 'known-businesses-guests'),
-          if (elsewhere)
-            note(l10n.meKnownElsewhere, 'known-businesses-elsewhere'),
-          if (onTheWay) note(l10n.meKnownOnTheWay, 'known-businesses-on-the-way'),
-          note(l10n.meKnownTerms),
-        ],
-      ),
+          ),
+          AsyncData(:final value) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [for (final business in value) _entry(context, business)],
+          ),
+          AsyncError(:final error) => ReadFailureBanner(
+            key: const ValueKey('known-businesses-unavailable'),
+            error: error,
+            retryKey: const ValueKey('known-businesses-retry'),
+            onRetry: () => ref.invalidate(businessCapacitiesProvider),
+          ),
+          _ => const LoadingView(),
+        },
+        const SizedBox(height: MeSpace.s2),
+        quiet(l10n.meKnownGuests, 'known-businesses-guests'),
+        if (elsewhere) quiet(l10n.meKnownElsewhere, 'known-businesses-elsewhere'),
+        if (onTheWay) quiet(l10n.meKnownOnTheWay, 'known-businesses-on-the-way'),
+        quiet(l10n.meKnownTerms),
+      ],
     );
   }
-}
 
-/// One business: its name, its capacities in words, and the way to its detail.
-class _BusinessRow extends StatelessWidget {
-  const _BusinessRow(this.business);
-
-  final KnowingBusiness business;
-
-  /// Draws the row; a tap opens the detail in the peek.
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final t = MeTokens.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: MeSpace.s2),
-      child: Material(
-        color: t.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: MeRadius.cardAll,
-          side: BorderSide(color: t.decorativeBorder),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: ListTile(
-          key: ValueKey('known-business-${business.workspaceId}'),
-          leading: const Icon(Icons.storefront_outlined),
-          title: Text(business.name ?? l10n.meRefUnnamed),
-          subtitle: Text(businessCapacitySummary(l10n, business)),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => unawaited(
-            MePeek.show<void>(
-              context,
-              builder: (_) => KnownBusinessPeek(business: business),
-            ),
-          ),
-        ),
+  /// One business in its own colour: its name and its capacities in words; a tap opens the detail in the peek.
+  Widget _entry(BuildContext context, KnowingBusiness business) {
+    final l10n = context.l10n, name = business.name ?? l10n.meRefUnnamed;
+    final hue = MeTokens.of(context).sourceHueOf(business.workspaceId);
+    return MeEntry(
+      key: ValueKey('known-business-${business.workspaceId}'),
+      title: name,
+      hue: hue,
+      face: MeFace.business(name, hue: hue),
+      lines: [Text(businessCapacitySummary(l10n, business))],
+      onTap: () => unawaited(
+        MePeek.show<void>(context, builder: (_) => KnownBusinessPeek(business: business)),
       ),
     );
   }

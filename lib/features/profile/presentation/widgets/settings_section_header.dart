@@ -2,6 +2,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/me_kit/me_says.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
 
 /// Material list-subheader for a titled settings section (#188). Matches
 /// the ListTile content inset so headers align with the tiles below them.
@@ -13,6 +15,7 @@ class SettingsSectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    if (theme.extension<MeTokens>() != null) return MeHeading(label);
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.lg,

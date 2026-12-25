@@ -47,15 +47,15 @@ Vuole aprire uno spazio dal lato che Le serve. Il Suo account vede entrambi i la
 
 **Passaggi**
 
-1. Apra [Io](app:/me) e trovi lo spazio sotto **I miei spazi**.
-2. Tocchi **Apri spazio** per il lato reale, oppure **Spazio di prova** per il lato su cui esercitarsi.
+1. Apra [I miei posti](app:/me/spaces) e trovi l'attività.
+2. Tocchi **Apri** per il lato reale, oppure **Apri l'attività di prova** per il lato su cui esercitarsi.
 3. Oppure apra [Profili](app:/profiles): la coppia è una sola scheda. La tocchi, poi **Scegli un ambiente** tra **DEV** e **PROD**.
 
 **Da sapere**
 
 - Un lato in cui non può entrare è in grigio e non fa nulla.
 - Chi è membro del lato reale è sempre membro anche del lato di prova.
-- Il pulsante di prova riporta il suggerimento «Spazio di prova: prenotazioni e fatture di prova»; quello reale «Prenotazioni e fatture reali».
+- Le prenotazioni e le fatture del lato di prova servono per esercitarsi. **Io** segnala ogni attività con dati di prova e non conta mai le sue fatture in ciò che Lei deve.
 
 **Vedi anche:** [Chi può distribuire](help:user.advanced.deploy-permissions)
 
@@ -68,7 +68,7 @@ Sta per cambiare prezzi, regole o la piantina e vuole vedere prima l'effetto. Lo
 
 **Passaggi**
 
-1. Entri nel lato di prova con **Spazio di prova**.
+1. Entri nel lato di prova con **Apri l'attività di prova**, in [I miei posti](app:/me/spaces).
 2. Configuri, importi un file dello spazio, inviti un collega, emetta una fattura di prova, sposti i posti, stampi.
 3. Quando tutto è a posto, [lo distribuisca sul lato reale](help:user.advanced.deploy).
 
@@ -162,11 +162,11 @@ Vuole i dati della Sua comunità su un server che controlla, oppure appartiene a
 
 1. Legga come si configura un server in [Come gestire il proprio](help:user.backend.how).
 2. Su ogni dispositivo, indirizzi l'app verso di esso: [Il Suo server](help:user.backend.server).
-3. Controlli [Io](app:/me) → **Dove si trovano i miei spazi**: elenca i server usati da questo account.
+3. Controlli [Privacy e account](app:/me/account) → **Server collegati**: elenca i server usati da questo account.
 
 **Da sapere**
 
-- L'app punta a un solo server per l'accesso; **Questo dispositivo usa** indica quale. Gli altri server a cui appartiene compaiono sotto **Dove si trovano i miei spazi**.
+- L'app punta a un solo server per l'accesso; **Questo dispositivo usa** indica quale. Gli altri server a cui appartiene compaiono sotto **Server collegati**.
 - Un invito viene verificato solo sul proprio server, quindi si unisca a uno spazio mentre l'app punta al server che lo ha emesso.
 - Un operatore può attivare gli assistenti per l'intera installazione — veda [Approvazioni](help:user.advanced.assistants-approve).
 
@@ -396,7 +396,7 @@ Vuole mostrare a qualcuno come si svolge un'attività, o che La si guidi. Regist
 
 **Passaggi**
 
-1. Apra la [Procedura guidata delle attività](app:/task-wizard): nel menu su uno schermo largo, oppure sotto **Avanzate** in [Io](app:/me).
+1. Apra l'[Assistente attività](app:/task-wizard): nel menu su uno schermo largo, oppure sotto **Aiuto** in [Privacy e account](app:/me/account).
 2. **Guide** contiene le Sue guide e quelle fornite con l'app, come **Prenota un posto**.
 3. **Registrazioni** elenca le attività che ha registrato e **Registra un'attività** ne avvia una nuova.
 4. **Strumenti** apre un file di attività senza account.
@@ -444,7 +444,7 @@ Vuole controllare ciò che è stato catturato prima di condividerlo.
 
 **Passaggi**
 
-1. Nella [Procedura guidata delle attività](app:/task-wizard), tocchi una registrazione sotto **Registrazioni**.
+1. Nell'[Assistente attività](app:/task-wizard), tocchi una registrazione sotto **Registrazioni**.
 2. Legga i passaggi. Tocchi **Escludi dall'esportazione** su ogni passaggio che non vuole; **Reinserisci** lo riporta.
 3. Guardi **Cosa conterrà il file**.
 4. Scelga **Esporta un file**, **Esporta un pacchetto dell'attività** o **Esporta come documento Word**.
@@ -467,7 +467,7 @@ Vuole che altri seguano un'attività che ha registrato.
 
 **Passaggi**
 
-1. Nella [Procedura guidata delle attività](app:/task-wizard), tocchi **Crea una guida** accanto a una registrazione. Oppure scelga **Aggiungi una guida** → **Da una delle mie registrazioni** o **Da un file o pacchetto di attività**.
+1. Nell'[Assistente attività](app:/task-wizard), tocchi **Crea una guida** accanto a una registrazione. Oppure scelga **Aggiungi una guida** → **Da una delle mie registrazioni** o **Da un file o pacchetto di attività**.
 2. Controlli la bozza. Ogni passaggio è scritto come lo vedrà il lettore.
 3. Le dia un nome sotto **Nome della guida**.
 4. Tocchi **Aggiungi alle mie guide**.
@@ -491,7 +491,7 @@ Vuole essere accompagnato in un'attività sulle schermate reali.
 
 **Passaggi**
 
-1. Nella [Procedura guidata delle attività](app:/task-wizard), tocchi **Avvia la guida** accanto a una delle guide.
+1. Nell'[Assistente attività](app:/task-wizard), tocchi **Avvia la guida** accanto a una delle guide.
 2. Un pannello mostra Passo 1 di … e che cosa fare, ad esempio «Tocca “Prenota”.» oppure «Compila “…”, poi esci dal campo.»
 3. Tocchi **Apri ed evidenzia** per andare alla schermata giusta e vedere il comando segnalato.
 4. Esegua il passaggio da sé. La guida se ne accorge e va avanti. Per un passaggio di sola lettura, tocchi **Fatto**.
@@ -538,7 +538,7 @@ Una guida si legge male, oppure un passaggio rimanda alla pagina sbagliata. La c
 
 **Passaggi**
 
-1. Nella [Procedura guidata delle attività](app:/task-wizard), tocchi **Modifica** accanto alla Sua guida.
+1. Nell'[Assistente attività](app:/task-wizard), tocchi **Modifica** accanto alla Sua guida.
 2. Su un passaggio, tocchi **Scrivi il testo** e digiti il Suo testo.
 3. Sotto **Destinazione del passaggio**, scelga la pagina a cui il passaggio si riferisce. Tocchi **Apri ed evidenzia** per verificare.
 4. Con i pulsanti di un passaggio può spostarlo su o giù, aggiungere una nota sotto, unirlo al passaggio successivo o eliminarlo. In **Se viene rifiutato** scriva che cosa fare in quel caso. **Annulla** ripristina l’ultima modifica.
@@ -682,7 +682,7 @@ Qualcosa sembra sbagliato. Provi questi passaggi, in ordine.
 **Passaggi**
 
 1. Cerchi un messaggio sulla schermata; la maggior parte dice che cosa fare. «Qualcosa è andato storto. Riprova.» merita un nuovo tentativo.
-2. Verifichi di trovarsi sul lato che crede: **Spazio di prova** o **Apri spazio** in [Io](app:/me).
+2. Verifichi di trovarsi sul lato che crede: **Apri** o **Apri l'attività di prova** in [I miei posti](app:/me/spaces).
 3. Controlli [Funzionalità](app:/features): una funzione assente dal menu è di solito una funzione disattivata. Solo un proprietario può cambiarla.
 4. Controlli il server sotto [Il Suo server](help:user.backend.server): **Questo dispositivo usa** lo indica.
 5. Prepari i [Dettagli per l'assistenza](help:user.advanced.support) e li invii.

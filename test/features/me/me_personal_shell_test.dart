@@ -12,17 +12,19 @@ import 'dart:io';
 
 import 'package:deskilo/app/shell/shell_screen.dart';
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
+import 'package:deskilo/core/navigation/navigation_style.dart';
 import 'package:deskilo/core/theme/personal_theme.dart';
+import 'package:deskilo/core/ui/me_kit/me_tokens.dart';
 import 'package:deskilo/features/directory/domain/public_workspace.dart';
 import 'package:deskilo/features/directory/presentation/account_messenger_screen.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
-import 'package:deskilo/features/me/presentation/kit/me_dock.dart';
-import 'package:deskilo/features/me/presentation/kit/me_tokens.dart';
+import 'package:deskilo/features/me/presentation/me_dock.dart';
 import 'package:deskilo/features/me/presentation/me_personal_shell.dart';
 import 'package:deskilo/features/me/presentation/me_shell.dart';
 import 'package:deskilo/features/me/providers/me_providers.dart' show meCalendarRepositoryProvider;
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -62,6 +64,18 @@ Future<void> _resize(WidgetTester tester, Size size) async {
 }
 
 Finder _key(String key) => find.byKey(ValueKey(key));
+
+/// Acts on what [finder] finds as a screen reader does: on its words, without a touch at its place.
+void _act(WidgetTester tester, Finder finder) {
+  final node = tester.getSemantics(finder);
+  tester.semantics.tap(find.semantics.byPredicate((found) => found.id == node.id));
+}
+
+/// Turns a page to its view [key]: it is in sight where all of them have room, behind the chosen one elsewhere.
+Future<void> _view(WidgetTester tester, String key) async {
+  if (_key(key).evaluate().isEmpty) await _tap(tester, _key('me-choice-menu'));
+  await _tap(tester, _key(key));
+}
 
 void main() {
   testWidgets('a phone has the five destinations in a bar; a switch restores '
@@ -169,15 +183,17 @@ void main() {
     expect(router.state.uri.path, '/me/account',
         reason: 'help opens outside; the page stays');
     expect(tester.takeException(), isNull);
-    final source =
-        File('lib/features/me/presentation/me_account_tab.dart').readAsStringSync();
-    for (final forbidden in [
-      'workspace_providers.dart',
-      'workspace_feature.dart',
-      'currentWorkspaceProvider',
-    ]) {
-      expect(source, isNot(contains(forbidden)),
-          reason: 'the account tab needs no workspace: $forbidden');
+    // the page of this shell, and the tab of the one it replaces
+    for (final file in ['me_account_page.dart', 'me_account_tab.dart']) {
+      final source = File('lib/features/me/presentation/$file').readAsStringSync();
+      for (final forbidden in [
+        'workspace_providers.dart',
+        'workspace_feature.dart',
+        'currentWorkspaceProvider',
+      ]) {
+        expect(source, isNot(contains(forbidden)),
+            reason: 'the account needs no workspace: $file, $forbidden');
+      }
     }
   });
 
@@ -245,6 +261,42 @@ void main() {
     expect(_key('me-drawer'), findsNothing);
   });
 
+  testWidgets('a second tap on a line of the menu, while it slides shut, keeps '
+      'the page the first one opened', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final router = await _pumpOn(tester);
+    // whoever chose the menu has it on a phone too, every line of it in sight
+    await ProviderScope.containerOf(tester.element(find.byType(MePersonalShell)))
+        .read(navigationStyleControllerProvider.notifier)
+        .set(NavigationStyle.menu);
+    await tester.pumpAndSettle();
+    expect(_key('me-bar'), findsNothing);
+    // a finger stops the menu where it touches it, a screen reader acts on a line without touching it
+    for (final spoken in [false, true]) {
+      Future<void> act(String line) async => spoken ? _act(tester, _key(line)) : await tester.tap(_key(line));
+      await goTo(tester, router, '/me');
+      for (final (line, path) in [
+        (MeTab.discover.destinationKey, MeTab.discover.path),
+        ('me-menu-data', MeTab.data.path),
+        ('me-menu-account', MeTab.me.path),
+      ]) {
+        await _tap(tester, _key('me-open-menu'));
+        await act(line);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 50));
+        expect(_key(line).hitTestable(), findsOneWidget,
+            reason: 'the menu is still on its way: $line');
+        await act(line);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: '$path, by a screen reader: $spoken');
+        expect(router.state.uri.path, path);
+        expect(_key('me-shell'), findsOneWidget, reason: 'the page stays: $path');
+        expect(_key('me-drawer'), findsNothing);
+      }
+    }
+    semantics.dispose();
+  });
+
   testWidgets('the Messages badge counts unread before the branch is opened',
       (tester) async {
     final messenger = FakeMessengerRepository()
@@ -297,9 +349,13 @@ void main() {
     await tester.scrollUntilVisible(
       bea,
       200,
+      // the page's own list: the head over it scrolls by itself where the window is low
       scrollable: find
           .descendant(
-            of: find.byType(AccountMessengerScreen),
+            of: find.descendant(
+              of: find.byType(AccountMessengerScreen),
+              matching: find.byType(ListView),
+            ),
             matching: find.byType(Scrollable),
           )
           .first,
@@ -316,10 +372,10 @@ void main() {
     final router = await _pumpOn(tester);
     expect(await goTo(tester, router, '/me/data'), '/me/data');
     expect(_key('finances-tabs'), findsOneWidget);
-    await _tap(tester, _key('me-data-view-reservations'));
+    await _view(tester, 'me-data-view-reservations');
     expect(router.state.uri.toString(), '/me/data?view=reservations');
     expect(_key('me-data-reservations'), findsOneWidget);
-    await _tap(tester, _key('me-data-view-profile'));
+    await _view(tester, 'me-data-view-profile');
     expect(router.state.uri.toString(), '/me/data?view=profile');
     expect(_key('settings-photo'), findsOneWidget);
     expect(await goTo(tester, router, '/me/data?view=finances'),

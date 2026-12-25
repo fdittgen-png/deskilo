@@ -65,7 +65,7 @@
      "wait": 1500
     },
     {
-     "hash": "#/me?tab=me"
+     "hash": "#/me/account"
     },
     {
      "wait": 1500
@@ -92,7 +92,7 @@
      "wait": 1500
     },
     {
-     "hash": "#/me?tab=me"
+     "hash": "#/me/account"
     },
     {
      "click": "@profilePhotoTitle"
@@ -117,7 +117,7 @@
      "wait": 1500
     },
     {
-     "hash": "#/me?tab=me"
+     "hash": "#/me/account"
     },
     {
      "click": "@whatsappTitle"
@@ -141,7 +141,7 @@
      "wait": 1500
     },
     {
-     "hash": "#/me?tab=me"
+     "hash": "#/me/account"
     },
     {
      "click": "@languageTitle"
@@ -166,7 +166,7 @@
      "wait": 1500
     },
     {
-     "hash": "#/me?tab=me"
+     "hash": "#/me/account"
     },
     {
      "click": "@themeTitle"
@@ -367,7 +367,7 @@
      "wait": 1500
     },
     {
-     "hash": "#/me?tab=me"
+     "hash": "#/me/account"
     },
     {
      "wait": 1500
@@ -507,7 +507,7 @@
      "wait": 1500
     },
     {
-     "hash": "#/linked-accounts"
+     "hash": "#/me/account/linked"
     },
     {
      "wait": 1500
@@ -703,7 +703,7 @@
      "wait": 1500
     },
     {
-     "hash": "#/me?tab=me"
+     "hash": "#/me/account"
     },
     {
      "wait": 1500
@@ -731,7 +731,7 @@
      "wait": 1500
     },
     {
-     "hash": "#/me?tab=me"
+     "hash": "#/me/account"
     },
     {
      "wait": 1500

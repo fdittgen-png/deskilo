@@ -1,6 +1,6 @@
 {
   "instanceOwnerTitle": "Instanzeigentümer",
-  "instanceOwnerHelp": "Diese Installation wird von allen ihren Arbeitsbereichen gemeinsam genutzt. Der Instanzeigentümer ist dafür verantwortlich: Wenden Sie sich an ihn bei allem, was die ganze Installation betrifft, etwa Assistenten.",
+  "instanceOwnerHelp": "Diese Installation wird von allen ihren Betrieben gemeinsam genutzt. Der Instanzeigentümer ist dafür verantwortlich: Wenden Sie sich an ihn bei allem, was die ganze Installation betrifft, etwa Assistenten.",
   "instanceOwnerNone": "Es ist noch kein Instanzeigentümer festgelegt.",
   "instanceOwnerCopyEmail": "E-Mail-Adresse kopieren",
   "instanceOwnerCopied": "E-Mail-Adresse kopiert.",
@@ -8,7 +8,7 @@
   "instanceYouAreDelegate": "Sie sind Stellvertreter des Instanzeigentümers.",
   "instanceDelegatesTitle": "Stellvertreter",
   "instanceDelegatesNone": "Keine Stellvertreter.",
-  "instanceDelegatesHelp": "Ein Stellvertreter kann die installationsweite Einrichtung der Assistenten durchführen. Er kann nicht weiter delegieren und sieht keinen anderen Arbeitsbereich.",
+  "instanceDelegatesHelp": "Ein Stellvertreter kann die installationsweite Einrichtung der Assistenten durchführen. Er kann nicht weiter delegieren und sieht keinen anderen Betrieb.",
   "instanceDelegateFieldLabel": "E-Mail-Adresse eines Kontos",
   "instanceDelegateAdd": "Rolle delegieren",
   "instanceDelegateWithdraw": "Delegation entziehen",

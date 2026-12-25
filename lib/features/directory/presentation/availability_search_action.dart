@@ -10,32 +10,22 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/ui/board/board_tools.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/instance_providers.dart';
 import '../domain/public_workspace.dart';
 import '../providers/availability_search_providers.dart';
 
-class AvailabilitySearchAction extends ConsumerWidget {
-  const AvailabilitySearchAction({super.key, required this.listed});
-
-  /// The businesses Discover lists now.
-  final List<PublicWorkspace> listed;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    if (!ref.watch(
-      installationFeatureOnProvider(WorkspaceFeature.availabilitySearch),
-    )) {
-      return const SizedBox.shrink();
-    }
-    return IconButton(
-      key: const ValueKey('discover-availability'),
-      tooltip: context.l10n.availabilitySearchAction,
-      icon: const Icon(Icons.event_available),
-      onPressed: () {
-        ref.read(availabilityHostsProvider.notifier).listed(listed);
-        unawaited(context.push(Routes.discoverAvailability));
-      },
-    );
-  }
-}
+/// The tool that asks the businesses [listed] now for a free place; null where the installation does not offer it.
+BoardTool? availabilitySearchTool(BuildContext context, WidgetRef ref, {required List<PublicWorkspace> listed}) =>
+    ref.watch(installationFeatureOnProvider(WorkspaceFeature.availabilitySearch))
+    ? BoardTool.keyed(
+        key: const ValueKey('discover-availability'),
+        icon: Icons.event_available_outlined,
+        label: context.l10n.availabilitySearchAction,
+        onPressed: () {
+          ref.read(availabilityHostsProvider.notifier).listed(listed);
+          unawaited(context.push(Routes.discoverAvailability));
+        },
+      )
+    : null;

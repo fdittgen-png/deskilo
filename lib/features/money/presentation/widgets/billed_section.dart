@@ -9,113 +9,83 @@
 // #4557: or pays them online, through the same flow as a member's own.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:schedule_board/schedule_board.dart' show WordsAndButton;
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/me_kit/me_columns.dart';
+import '../../../../core/ui/me_kit/me_entry.dart';
+import '../../../../core/ui/me_kit/me_face.dart';
+import '../../../../core/ui/me_kit/me_says.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
+import '../../../../core/ui/private_value.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/finance_overview.dart';
 import '../../domain/finance_selection.dart';
 import '../../domain/payment_claims.dart';
-import '../../providers/billing_customer_providers.dart';
 import '../../providers/finance_overview_provider.dart';
 import '../../providers/finance_selection_provider.dart';
 import '../claim_refusal_text.dart';
 import '../finance_host_unavailable.dart';
 import '../screens/money_online_payment.dart';
-import 'billing_access_accept_dialog.dart';
 import 'finance_document_views.dart'
-    show financeDueText, financePaymentStateText;
+    show FinanceAmount, financeDueText, financePaymentStateText;
 import 'finance_reference_row.dart';
 import 'finance_selection_confirm.dart';
 
-/// What closes the Outstanding tab: the documents read through a grant, when
-/// there are any, and the door to a code a business handed out.
-class BilledPart extends ConsumerWidget {
-  const BilledPart({super.key, required this.groups, required this.now});
-
-  final List<BilledSubject> groups;
-  final DateTime now;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      if (groups.isNotEmpty) ...[
-        const SizedBox(height: AppSpacing.md),
-        BilledSection(groups: groups, now: now),
-      ],
-      const SizedBox(height: AppSpacing.md),
-      OutlinedButton.icon(
-        key: const ValueKey('billing-access-enter'),
-        icon: const Icon(Icons.key_outlined),
-        label: Text(context.l10n.billingAccessEnter),
-        onPressed: () async {
-          final accepted = await showBillingAccessAcceptDialog(
-            context,
-            commands: ref.read(billingAccessCommandProvider),
-          );
-          if (accepted) ref.invalidate(financeOverviewProvider);
-        },
-      ),
-    ],
-  );
-}
-
 class BilledSection extends StatelessWidget {
-  const BilledSection({super.key, required this.groups, required this.now});
+  const BilledSection({super.key, required this.groups, required this.now, required this.roomy});
 
   final List<BilledSubject> groups;
   final DateTime now;
+
+  /// Whether the window is not read over a shoulder: amounts are then in plain sight.
+  final bool roomy;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     return Column(
       key: const ValueKey('billed-section'),
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                l10n.billingAccessSectionTitle,
-                style: theme.textTheme.titleMedium,
+        const SizedBox(height: MeSpace.s4),
+        MeHeading(
+          l10n.billingAccessSectionTitle,
+          end: HelpDot(l10n.billingAccessSectionTitle, anchor: MoneyHelpAnchor.moneyBilledToYou),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4),
+          child: MeReadingColumn(
+            child: DefaultTextStyle.merge(
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: MeSpace.s1,
+                children: [Text(l10n.billingAccessSectionNote), Text(l10n.billingAccessPaymentSoon)],
               ),
             ),
-            HelpDot(
-              l10n.billingAccessSectionTitle,
-              anchor: MoneyHelpAnchor.moneyBilledToYou,
-            ),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        Text(l10n.billingAccessSectionNote, style: theme.textTheme.bodySmall),
-        const SizedBox(height: AppSpacing.sm),
-        for (final g in groups)
-          _BilledCard(
-            key: ValueKey('billed-${g.networkId}-${g.subjectId}'),
-            group: g,
-            now: now,
           ),
-        Text(l10n.billingAccessPaymentSoon, style: theme.textTheme.bodySmall),
+        ),
+        for (final g in groups)
+          _BilledCard(key: ValueKey('billed-${g.networkId}-${g.subjectId}'), group: g, now: now, roomy: roomy),
       ],
     );
   }
 }
 
 class _BilledCard extends ConsumerStatefulWidget {
-  const _BilledCard({super.key, required this.group, required this.now});
+  const _BilledCard({super.key, required this.group, required this.now, required this.roomy});
 
   final BilledSubject group;
   final DateTime now;
+  final bool roomy;
 
   @override
   ConsumerState<_BilledCard> createState() => _BilledCardState();
@@ -221,86 +191,95 @@ class _BilledCardState extends ConsumerState<_BilledCard> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final money = personalFormatOf(context);
-    final declarable = _declarable;
-    final dates = money.dates(DateShape.date);
-    final open = group.openByCurrency;
-    return Card(
-      child: Padding(
-        padding: AppSpacing.mdAll,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              _title(l10n),
-              style: theme.textTheme.titleSmall,
+    final l10n = context.l10n, t = MeTokens.of(context), money = personalFormatOf(context);
+    final declarable = _declarable, dates = money.dates(DateShape.date), hue = t.sourceHueOf(group.networkId);
+    final id = '${group.networkId}-${group.subjectId}', hides = !widget.roomy;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        MeHeading(_title(l10n), hue: hue),
+        for (final i in group.invoices)
+          MeEntry(
+            key: ValueKey('billed-invoice-${i.id}'),
+            title: i.number,
+            hue: hue,
+            face: MeFace.sign(i.isCreditNote ? Icons.undo_rounded : Icons.receipt_long_outlined, hue: hue),
+            corner: FinanceAmount(
+              i.state.owed ? i.remainingCents : i.totalCents,
+              currency: i.currency,
+              id: i.id,
+              hides: hides,
             ),
-            Text(
-              open.isEmpty
-                  ? l10n.billingAccessGroupSettled
-                  : l10n.billingAccessGroupOpen(
-                      [
-                        for (final e in open.entries)
-                          money.moneyNamed(e.key).formatMinor(e.value),
-                      ].join(' · '),
-                    ),
-              key: ValueKey(
-                'billed-open-${group.networkId}-${group.subjectId}',
-              ),
-              style: theme.textTheme.bodyMedium,
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            for (final i in group.invoices) ...[
-              ListTile(
-                key: ValueKey('billed-invoice-${i.id}'),
-                contentPadding: EdgeInsets.zero,
-                dense: true,
-                title: Text(i.number),
-                subtitle: Text(
-                  i.state.owed && i.dueOn != null
-                      ? financeDueText(l10n, i, dates.format(i.dueOn!), now)
-                      : financePaymentStateText(l10n, i),
-                ),
-                trailing: Text(
-                  money
-                      .moneyNamed(i.currency)
-                      .formatMinor(
-                        i.state.owed ? i.remainingCents : i.totalCents,
-                      ),
-                ),
+            lines: [
+              Text(
+                i.state.owed && i.dueOn != null
+                    ? financeDueText(l10n, i, dates.format(i.dueOn!), now)
+                    : financePaymentStateText(l10n, i),
+                style: i.overdueAt(now) ? TextStyle(color: t.states.danger).meSelected : null,
               ),
               // #5212 — the reference to quote, with its copy action.
               FinanceReferenceRow(i),
             ],
-            if (!declarable.isEmpty)
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: Wrap(
-                  spacing: AppSpacing.sm,
-                  runSpacing: AppSpacing.xs,
-                  alignment: WrapAlignment.end,
-                  children: [
-                    TextButton.icon(
-                      key: ValueKey('billed-declare-${group.networkId}-${group.subjectId}'),
-                      icon: const Icon(Icons.task_alt_outlined),
-                      label: Text(l10n.billingAccessDeclare),
-                      onPressed: _busy ? null : () => _declare(declarable),
-                    ),
-                    FilledButton(
-                      key: ValueKey('billed-pay-${group.networkId}-${group.subjectId}'),
-                      onPressed: _busy ? null : () => _pay(declarable),
-                      child: Text(l10n.financesPayAmount(
-                        money.moneyNamed(declarable.currency ?? '').formatMinor(declarable.cents),
-                      )),
-                    ),
-                  ],
-                ),
-              ),
-          ],
+          ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4, vertical: MeSpace.s1),
+          child: WordsAndButton(
+            words: Padding(
+              key: ValueKey('billed-open-$id'),
+              padding: const EdgeInsets.symmetric(vertical: MeSpace.s2),
+              child: _open(context, id, hides: hides),
+            ),
+            button: declarable.isEmpty
+                ? null
+                : Wrap(
+                    spacing: MeSpace.s2,
+                    runSpacing: MeSpace.s2,
+                    children: [
+                      TextButton(
+                        key: ValueKey('billed-declare-$id'),
+                        onPressed: _busy ? null : () => _declare(declarable),
+                        child: Text(l10n.billingAccessDeclare),
+                      ),
+                      FilledButton.tonal(
+                        key: ValueKey('billed-pay-$id'),
+                        onPressed: _busy ? null : () => _pay(declarable),
+                        child: Text(
+                          hides
+                              ? l10n.meNeedsVerbPay
+                              : l10n.financesPayAmount(
+                                  money.moneyNamed(declarable.currency ?? '').formatMinor(declarable.cents),
+                                ),
+                        ),
+                      ),
+                    ],
+                  ),
+          ),
         ),
-      ),
+      ],
     );
+  }
+
+  /// What stays open with this subject, per currency; on a phone it waits until it is asked for, as its documents do.
+  Widget _open(BuildContext context, String id, {required bool hides}) {
+    final l10n = context.l10n, money = personalFormatOf(context), open = group.openByCurrency;
+    final quiet = Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText);
+    if (open.isEmpty) return Text(l10n.billingAccessGroupSettled, style: quiet);
+    final said = Text(
+      l10n.billingAccessGroupOpen(
+        [for (final e in open.entries) money.moneyNamed(e.key).formatMinor(e.value)].join(' · '),
+      ),
+      style: quiet,
+    );
+    return hides
+        ? PrivateValue(
+            revealKey: ValueKey('billed-open-show-$id'),
+            maskedText: l10n.billingAccessGroupOpen(open.keys.map(l10n.financesAmountMasked).join(' · ')),
+            hiddenLabel: l10n.financesAmountHidden,
+            showLabel: l10n.financesShowAmount,
+            hideLabel: l10n.financesHideAmount,
+            inLine: true,
+            child: said,
+          )
+        : said;
   }
 }

@@ -3,16 +3,21 @@
 // #4735 M2 -- the person's calendar elsewhere: the address another calendar subscribes to. It shows the busy times
 // until the person asks for every date in full; it is shown once, when it is made; a new one replaces it, and it can be
 // removed. The Demo has no server, so it has no address to copy.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/me_kit/me_dial.dart';
+import '../../../core/ui/me_kit/me_face.dart';
+import '../../../core/ui/me_kit/me_peek.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/open_modal.dart';
 import '../application/me_calendar_feed_commands.dart';
 import '../domain/me_calendar_feed.dart';
@@ -142,114 +147,115 @@ class _MeCalendarFeedSheetState extends ConsumerState<MeCalendarFeedSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final read = ref.watch(meCalendarFeedProvider);
-    return AsyncReadBody<MeCalendarFeed>(
-      value: read,
-      onRetry: () => ref.invalidate(meCalendarFeedProvider),
-      data: (feed) => _body(context, feed),
+    final read = ref.watch(meCalendarFeedProvider), known = read.value;
+    return MeSheet(
+      key: const ValueKey('me-calendar-feed'),
+      title: context.l10n.meCalendarFeedTitle,
+      face: const MeFace.sign(Icons.event_repeat_outlined),
+      closeKey: const ValueKey('me-calendar-feed-close'),
+      reading: _busy,
+      button: known == null ? null : _acts(context, known),
+      child: AsyncReadBody<MeCalendarFeed>(
+        value: read,
+        onRetry: () => ref.invalidate(meCalendarFeedProvider),
+        data: (feed) => _body(context, feed),
+      ),
     );
   }
 
+  /// Where the address just made is subscribed to; null once it is no longer shown.
+  String? get _address {
+    final uri = meCalendarFeedUri(ref.watch(meCalendarFeedBackendProvider), _made?.token);
+    return uri == null ? null : meCalendarWebcalUri(uri).toString();
+  }
+
   Widget _body(BuildContext context, MeCalendarFeed feed) {
-    final l10n = context.l10n;
-    final text = Theme.of(context).textTheme;
-    final busyWord = l10n.meCalendarFeedBusyWord;
-    final shown = feed.active ? feed.detail : _choice;
-    final address = meCalendarFeedUri(
-      ref.watch(meCalendarFeedBackendProvider),
-      _made?.token,
-    );
-    final served =
-        Uri.tryParse(ref.watch(meCalendarFeedBackendProvider))?.hasAuthority ??
-        false;
-    return ListView(
-      key: const ValueKey('me-calendar-feed'),
-      shrinkWrap: true,
-      padding: AppSpacing.lgAll,
-      children: [
-        Text(l10n.meCalendarFeedTitle, style: text.titleLarge),
-        const SizedBox(height: AppSpacing.sm),
-        Text(l10n.meCalendarFeedIntro),
-        if (!served) ...[
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            l10n.meCalendarFeedNoBackend,
-            key: const ValueKey('me-calendar-feed-no-backend'),
-            style: text.bodySmall,
+    final l10n = context.l10n, t = MeTokens.of(context), text = Theme.of(context).textTheme;
+    final quiet = text.bodySmall?.copyWith(color: t.secondaryText);
+    final busyWord = l10n.meCalendarFeedBusyWord, shown = feed.active ? feed.detail : _choice, address = _address;
+    final served = Uri.tryParse(ref.watch(meCalendarFeedBackendProvider))?.hasAuthority ?? false;
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s2, MeSpace.s4, MeSpace.s4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: MeSpace.s2,
+        children: [
+          Text(l10n.meCalendarFeedIntro),
+          if (!served) Text(l10n.meCalendarFeedNoBackend, key: const ValueKey('me-calendar-feed-no-backend'), style: quiet),
+          const SizedBox(height: MeSpace.s2),
+          MeDial<MeCalendarFeedDetail>(
+            id: 'me-calendar-feed-detail',
+            options: [
+              MeDialOption(MeCalendarFeedDetail.busy, l10n.meCalendarFeedShowBusy, Icons.visibility_off_outlined),
+              MeDialOption(MeCalendarFeedDetail.full, l10n.meCalendarFeedShowFull, Icons.visibility_outlined),
+            ],
+            selected: shown,
+            enabled: !_busy,
+            // recorder-key-exempt: the dial keys each choice <id>-<value>
+            onSelected: (detail) {
+              if (detail != shown) unawaited(_detail(feed, detail, busyWord));
+            },
           ),
-        ],
-        const SizedBox(height: AppSpacing.lg),
-        SegmentedButton<MeCalendarFeedDetail>(
-          key: const ValueKey('me-calendar-feed-detail'),
-          segments: [
-            ButtonSegment(
-              value: MeCalendarFeedDetail.busy,
-              label: Text(l10n.meCalendarFeedShowBusy),
+          Text(
+            shown == MeCalendarFeedDetail.busy ? l10n.meCalendarFeedShowBusyDesc : l10n.meCalendarFeedShowFullDesc,
+            style: quiet,
+          ),
+          // #4829 -- what the other calendar will call the busy times
+          if (shown == MeCalendarFeedDetail.busy)
+            Text(
+              l10n.meCalendarFeedBusyShown(busyWord),
+              key: const ValueKey('me-calendar-feed-busy-word'),
+              style: quiet,
             ),
-            ButtonSegment(
-              value: MeCalendarFeedDetail.full,
-              label: Text(l10n.meCalendarFeedShowFull),
+          if (address != null) ...[
+            const SizedBox(height: MeSpace.s2),
+            DecoratedBox(
+              decoration: ShapeDecoration(
+                color: t.subtle,
+                shape: const RoundedRectangleBorder(borderRadius: MeRadius.controlAll),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(MeSpace.s3),
+                child: SelectableText(address, key: const ValueKey('me-calendar-feed-address')),
+              ),
             ),
+            Text(l10n.meCalendarFeedOnce, style: quiet),
+          ] else if (feed.active) ...[
+            const SizedBox(height: MeSpace.s2),
+            Text(l10n.meCalendarFeedActive, key: const ValueKey('me-calendar-feed-active')),
           ],
-          selected: {shown},
-          onSelectionChanged: _busy
-              ? null
-              : (s) => _detail(feed, s.first, busyWord),
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        Text(
-          shown == MeCalendarFeedDetail.busy
-              ? l10n.meCalendarFeedShowBusyDesc
-              : l10n.meCalendarFeedShowFullDesc,
-          style: text.bodySmall,
-        ),
-        // #4829 -- what the other calendar will call the busy times
-        if (shown == MeCalendarFeedDetail.busy)
-          Text(
-            l10n.meCalendarFeedBusyShown(busyWord),
-            key: const ValueKey('me-calendar-feed-busy-word'),
-            style: text.bodySmall,
-          ),
-        const SizedBox(height: AppSpacing.lg),
-        if (address != null) ...[
-          SelectableText(
-            meCalendarWebcalUri(address).toString(),
-            key: const ValueKey('me-calendar-feed-address'),
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(l10n.meCalendarFeedOnce, style: text.bodySmall),
-          const SizedBox(height: AppSpacing.sm),
+          if (feed.active) Text(l10n.meCalendarFeedRotateDesc, style: quiet),
+        ],
+      ),
+    );
+  }
+
+  Widget _acts(BuildContext context, MeCalendarFeed feed) {
+    final l10n = context.l10n, busyWord = l10n.meCalendarFeedBusyWord, address = _address;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: MeSpace.s2,
+      children: [
+        if (address != null)
           FilledButton.icon(
             key: const ValueKey('me-calendar-feed-copy'),
-            icon: const Icon(Icons.copy),
+            icon: const Icon(Icons.copy_outlined),
             label: Text(l10n.meCalendarFeedCopy),
-            onPressed: () => _copy(meCalendarWebcalUri(address).toString()),
-          ),
-        ] else if (!feed.active)
+            onPressed: () => _copy(address),
+          )
+        else if (!feed.active)
           FilledButton(
             key: const ValueKey('me-calendar-feed-make'),
-            onPressed: _busy
-                ? null
-                : () => _run((c) => c.make(_choice, busyWord: busyWord)),
+            onPressed: _busy ? null : () => _run((c) => c.make(_choice, busyWord: busyWord)),
             child: Text(l10n.meCalendarFeedMake),
           ),
         if (feed.active) ...[
-          if (address == null)
-            Text(
-              l10n.meCalendarFeedActive,
-              key: const ValueKey('me-calendar-feed-active'),
-            ),
-          const SizedBox(height: AppSpacing.md),
           OutlinedButton(
             key: const ValueKey('me-calendar-feed-rotate'),
-            onPressed: _busy
-                ? null
-                : () => _renew(busyWord),
+            onPressed: _busy ? null : () => _renew(busyWord),
             child: Text(l10n.meCalendarFeedRotate),
           ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(l10n.meCalendarFeedRotateDesc, style: text.bodySmall),
-          const SizedBox(height: AppSpacing.sm),
           TextButton(
             key: const ValueKey('me-calendar-feed-revoke'),
             onPressed: _busy ? null : _remove,

@@ -8,6 +8,11 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/copy_value.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/me_kit/me_entry.dart';
+import '../../../../core/ui/me_kit/me_face.dart';
+import '../../../../core/ui/me_kit/me_peek.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/messenger.dart';
 import '../../domain/public_workspace.dart';
 import '../../providers/messenger_providers.dart';
@@ -49,6 +54,7 @@ Future<void> showInquirySheet(
       title: workspace.name,
       subtitle: l10n.messengerContextInquiryOut(workspace.name),
       source: workspace.source,
+      business: workspace.id,
     ),
   );
 }
@@ -114,98 +120,74 @@ class _InquirySheetState extends ConsumerState<_InquirySheet> {
     final l10n = context.l10n;
     final provider = hostRosterProvider(widget.workspace.id, source: _source);
     final roster = ref.watch(provider);
-    final media = MediaQuery.of(context);
-    final hosts = roster.value ?? const <HostRosterEntry>[];
+    final hosts = roster.value ?? const <HostRosterEntry>[], name = widget.workspace.name;
+    final hue = MeTokens.of(context).sourceHueOf(widget.workspace.id);
     return Padding(
-      padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
-      child: SafeArea(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: MeSheet(
         key: const ValueKey('inquiry-sheet'),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: media.size.height * .85),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+        title: l10n.messengerWriteToHosts,
+        face: MeFace.business(name, hue: hue),
+        about: Text(name),
+        closeKey: const ValueKey('inquiry-sheet-close'),
+        button: hosts.isEmpty ? null : _message(l10n),
+        child: switch (roster) {
+          AsyncData() when hosts.isEmpty => _NoHosts(
+            workspace: widget.workspace,
+          ),
+          AsyncData() => ListView(
+            shrinkWrap: true,
             children: [
               Padding(
-                padding: AppSpacing.lgAll,
-                child: Text(
-                  l10n.messengerWriteToHosts,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
+                padding: const EdgeInsets.only(left: AppSpacing.lg, right: AppSpacing.lg, bottom: AppSpacing.sm),
+                child: Text(l10n.messengerHostsIntro),
               ),
-              Flexible(
-                child: switch (roster) {
-                  AsyncData() when hosts.isEmpty => _NoHosts(
-                    workspace: widget.workspace,
-                  ),
-                  AsyncData() => ListView(
-                    shrinkWrap: true,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.lg,
-                        ),
-                        child: Text(
-                          l10n.messengerHostsIntro,
-                        ),
-                      ),
-                      for (final (i, host) in hosts.indexed)
-                        ListTile(
-                          key: ValueKey('inquiry-host-$i'),
-                          leading: const Icon(Icons.person_outline),
-                          title: Text(host.name),
-                          subtitle: Text(
-                            host.isOwner
-                                ? (l10n.portalOwner)
-                                : (l10n.portalAdmin),
-                          ),
-                        ),
-                    ],
-                  ),
-                  AsyncError(:final error) => Center(
-                    child: ReadFailureBanner(
-                      error: error,
-                      retryKey: const ValueKey('inquiry-roster-retry'),
-                      onRetry: () => ref.invalidate(provider),
-                    ),
-                  ),
-                  _ => const LoadingView(),
-                },
-              ),
-              if (hosts.isNotEmpty)
-                Padding(
-                  padding: AppSpacing.lgAll,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      TextField(
-                        key: const ValueKey('inquiry-body'),
-                        controller: _body,
-                        enabled: !_busy,
-                        maxLength: MessengerRules.maxBody,
-                        minLines: 2,
-                        maxLines: 5,
-                        decoration: InputDecoration(
-                          labelText: l10n.memberNoteHint,
-                        ),
-                      ),
-                      FilledButton.icon(
-                        key: const ValueKey('inquiry-send'),
-                        onPressed: _busy ? null : _send,
-                        icon: const Icon(Icons.send_outlined),
-                        label: Text(
-                          l10n.placeInquirySendTo(widget.workspace.name),
-                        ),
-                      ),
-                    ],
-                  ),
+              for (final (i, host) in hosts.indexed)
+                MeEntry(
+                  key: ValueKey('inquiry-host-$i'),
+                  title: host.name,
+                  hue: hue,
+                  face: MeFace.person(host.name),
+                  lines: [
+                    Text(host.isOwner ? l10n.portalOwner : l10n.portalAdmin),
+                  ],
                 ),
             ],
           ),
-        ),
+          AsyncError(:final error) => ReadFailureBanner(
+            error: error,
+            retryKey: const ValueKey('inquiry-roster-retry'),
+            onRetry: () => ref.invalidate(provider),
+          ),
+          _ => const LoadingView(),
+        },
       ),
     );
   }
+
+  /// What is written, and the button that names whom it goes to.
+  Widget _message(AppLocalizations l10n) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: AppSpacing.sm,
+    children: [
+      TextField(
+        key: const ValueKey('inquiry-body'),
+        controller: _body,
+        enabled: !_busy,
+        maxLength: MessengerRules.maxBody,
+        minLines: 2,
+        maxLines: 5,
+        decoration: InputDecoration(labelText: l10n.memberNoteHint),
+      ),
+      FilledButton.icon(
+        key: const ValueKey('inquiry-send'),
+        onPressed: _busy ? null : _send,
+        icon: const Icon(Icons.send_outlined),
+        label: Text(l10n.placeInquirySendTo(widget.workspace.name)),
+      ),
+    ],
+  );
 }
 
 /// #3554 — nobody answers messages for the business now: its published

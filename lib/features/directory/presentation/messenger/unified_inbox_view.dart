@@ -4,64 +4,61 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/settings/messaging_windows.dart';
-import '../../../../core/text/collation.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/kit/row_menu.dart';
-import '../../../../core/ui/kit/search_field.dart';
-import '../../../../core/ui/loading_view.dart';
+import '../../../../core/time/calendar_days.dart';
+import '../../../../core/time/clock.dart';
+import '../../../../core/ui/me_kit/me_page.dart';
+import '../../../../core/ui/me_kit/me_says.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/presentation/widgets/conversation_thread.dart' show showConversationThread;
+import '../../../workspace/providers/workspace_directory_providers.dart';
 import '../../domain/inbox_composition.dart';
-import '../../domain/inbox_sources.dart';
+import '../../domain/inbox_order.dart';
 import '../../domain/messenger.dart';
-import '../../providers/inbox_marks.dart';
 import '../../providers/messenger_providers.dart';
 import 'foreground_poll.dart';
-import 'inbox_header.dart';
+import 'inbox_head.dart';
+import 'inbox_list_row.dart';
+import 'inbox_marks_menu.dart';
 import 'inbox_message_matches.dart';
+import 'inbox_said.dart';
+import 'message_requests.dart';
 import 'open_inbox_entry.dart';
 
-/// #1824 — Me › Messages: every conversation I take part in, on every
-/// server I connected, in ONE list — each labelled with its context, the
-/// server named only when it is not this one, unread counted per row.
-///
-/// A body, not a screen: the Me shell owns the app bar around it.
+/// #1824 -- Me › Messages: every conversation the person takes part in, on every server they connected, in one line of time.
+/// It stands in the calendar's frame: the same head, the same line of businesses, their colours on every conversation.
 class UnifiedInboxView extends ConsumerStatefulWidget {
-  const UnifiedInboxView({
-    super.key,
-    this.onOpen,
-    this.selected,
-    this.requestsInHeader = false,
-  });
+  const UnifiedInboxView({super.key, this.onOpen, this.selected, this.beside});
 
-  /// Opens a row in the messenger's own pane; without it a row opens its
-  /// thread as a page of its own.
+  /// Opens a conversation in the messenger's own pane; without it one opens as a page of its own.
   final ValueChanged<InboxEntry>? onOpen;
 
   /// The [InboxEntry.key] of the conversation the pane shows.
   final String? selected;
 
-  /// The message requests are reached from the header's labelled count
-  /// rather than a card above the list.
-  final bool requestsInHeader;
+  /// What stands beside the list where the window has the room for both: the open conversation.
+  final Widget? beside;
+
+  /// The room of the list beside an open conversation: names and latest words stay readable in it.
+  // content-fit: the conversation list keeps names and previews readable
+  static const double listWidth = 360;
 
   @override
   ConsumerState<UnifiedInboxView> createState() => _UnifiedInboxState();
 }
 
 class _UnifiedInboxState extends ConsumerState<UnifiedInboxView> {
-  InboxView _view = InboxView.all;
-  bool get _unreadOnly => _view == InboxView.unread;
-  bool get _archived => _view == InboxView.archived;
-  bool _searching = false;
-  String _query = '';
+  /// The list keeps its place, and its scroll, when a conversation comes to stand beside it.
+  final _list = GlobalKey(debugLabel: 'inbox-list');
+  InboxNarrowing _by = (view: InboxView.all, place: null, words: '');
 
-  /// The inbox is read again only while it is on screen and the app in the
-  /// foreground; shown again, one read catches up.
+  /// The businesses met on this visit: a chip stays while its business has nothing to show.
+  final _businesses = <String, String>{};
+  bool _people = false;
+
+  /// The inbox is read again only while it is on screen and the app in the foreground; shown again, one read catches up.
   late final ForegroundPoll _poll = ForegroundPoll(
     period: ref.read(messagingWindowsProvider).inboxPoll,
     onTick: _reread,
@@ -84,7 +81,7 @@ class _UnifiedInboxState extends ConsumerState<UnifiedInboxView> {
     super.dispose();
   }
 
-  void _open(BuildContext context, InboxEntry entry) {
+  void _open(InboxEntry entry) {
     final open = widget.onOpen;
     if (open != null) {
       open(entry);
@@ -93,344 +90,150 @@ class _UnifiedInboxState extends ConsumerState<UnifiedInboxView> {
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final inbox = ref.watch(messengerInboxProvider);
-    final servers = ref.watch(serverLabelsProvider).value ?? const {};
-    final unread = inbox.value?.unread ?? 0;
-    return Material(
-      type: MaterialType.transparency,
-      child: Column(
-        key: const ValueKey('unified-inbox'),
-        children: [
-          InboxHeader(
-            view: _view,
-            unread: unread,
-            searching: _searching,
-            requests: widget.requestsInHeader,
-            onView: (view) => setState(() => _view = view),
-            onSearch: () => setState(() {
-              _searching = !_searching;
-              if (!_searching) _query = '';
-            }),
-          ),
-          if (_searching)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.sm,
-                AppSpacing.md,
-                0,
-              ),
-              child: AppSearchField(
-                fieldKey: const ValueKey('unified-inbox-search-field'),
-                clearKey: const ValueKey('unified-inbox-search-clear'),
-                autofocus: true,
-                hint: l10n.messageSearchTitle,
-                onChanged: (value) => setState(() => _query = value),
-              ),
-            ),
-          Expanded(
-            child: switch (inbox) {
-              // #2556 — nothing read yet from any source: still loading,
-              // never an empty inbox.
-              AsyncData(value: ComposedInbox(:final entries, :final reading))
-                  when entries.isEmpty && reading =>
-                const LoadingView(),
-              AsyncData(value: final value) => _list(
-                context,
-                value,
-                servers,
-                l10n,
-              ),
-              AsyncError(:final error) => Center(
-                child: ReadFailureBanner(
-                  error: error,
-                  retryKey: const ValueKey('unified-inbox-retry'),
-                  onRetry: () => ref.invalidate(messengerInboxProvider),
-                ),
-              ),
-              _ => const LoadingView(),
-            },
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _list(
-    BuildContext context,
-    UnifiedInbox inbox,
-    Map<String, String> servers,
-    AppLocalizations l10n,
-  ) {
-    final marks = ref.watch(inboxMarksProvider);
-    // A workspace conversation's pin / archive are the server's (0386); every
-    // other kind keeps this device's marks.
-    bool pinnedOf(InboxEntry e) =>
-        e.flags?.pinned ?? marks.pinned.contains(e.key);
-    bool archivedOf(InboxEntry e) =>
-        e.flags?.archived ?? marks.archived.contains(e.key);
-    final needle = foldForSearch(_query.trim());
-    bool matches(InboxEntry e) =>
-        needle.isEmpty ||
-        foldForSearch(e.title).contains(needle) ||
-        foldForSearch(e.lastBody).contains(needle) ||
-        foldForSearch(e.workspaceName).contains(needle);
-    // Pinned first, then newest activity (the merge already sorts by it).
-    final shown = [
-      for (final e in inbox.entries)
-        if (archivedOf(e) == _archived &&
-            (!_unreadOnly || e.unread > 0) &&
-            matches(e))
-          e,
-    ]..sort((a, b) {
-        final pa = pinnedOf(a) ? 0 : 1;
-        final pb = pinnedOf(b) ? 0 : 1;
-        return pa.compareTo(pb);
-      });
-    final before = _sourceStates(inbox, l10n);
-    final after = [
-      // #5153 -- under its own matches, the older messages that hold the words.
-      if (needle.isNotEmpty)
-        InboxMessageMatches(
-          query: _query,
-          conversationsMatched: shown.isNotEmpty,
-          onOpen: (id) => _openConversation(context, inbox, id),
-        ),
-      ..._showOlder(inbox, l10n),
-    ];
-    // Searching, "nothing found" is the matches' own to say.
-    final empty = shown.isEmpty && needle.isEmpty ? 1 : 0;
-    // Built as they scroll in: one row per conversation, nothing fetched
-    // for a row that is not on screen.
-    return RefreshIndicator(
-      onRefresh: () async => ref.invalidate(messengerInboxProvider),
-      child: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 760),
-          child: ListView.builder(
-            key: const ValueKey('unified-inbox-list'),
-            padding: AppSpacing.gutterAll,
-            itemCount: before.length + empty + shown.length + after.length,
-            itemBuilder: (context, index) {
-              if (index < before.length) return before[index];
-              index -= before.length;
-              if (index < empty) {
-                return Padding(
-                  padding: AppSpacing.lgAll,
-                  child: Text(
-                    _unreadOnly
-                        ? l10n.inboxNoUnread
-                        : _archived
-                        ? l10n.inboxNoArchived
-                        : l10n.messagesEmpty,
-                    key: const ValueKey('unified-inbox-empty'),
-                    textAlign: TextAlign.center,
-                  ),
-                );
-              }
-              index -= empty;
-              if (index >= shown.length) return after[index - shown.length];
-              final entry = shown[index];
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (index > 0) const Divider(height: 1),
-                  InboxListRow(
-                    entry: entry,
-                    servers: servers,
-                    pinned: pinnedOf(entry),
-                    selected: entry.key == widget.selected,
-                    onOpen: () => _open(context, entry),
-                    marks: _marks(context, entry),
-                  ),
-                ],
-              );
-            },
-          ),
-        ),
-      ),
-    );
-  }
-
   /// #5153 -- a found message opens its conversation: the inbox's row of it when there is one, else its thread.
-  void _openConversation(BuildContext context, UnifiedInbox inbox, String conversationId) {
+  void _openConversation(UnifiedInbox inbox, String conversationId) {
     final entry = inbox.entries
         .where((e) => e.kind == MessageContextKind.space && e.source.isEmpty && e.contextId == conversationId)
         .firstOrNull;
-    if (entry != null) return _open(context, entry);
+    if (entry != null) return _open(entry);
     unawaited(showConversationThread(context, ref, conversationId: conversationId));
   }
 
-  /// #2556 — the next page of every source that has more.
-  List<Widget> _showOlder(UnifiedInbox inbox, AppLocalizations l10n) => [
-        if (inbox case ComposedInbox(hasMore: true, :final loadingMore))
-          Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.sm),
-            child: Center(
-              child: TextButton(
-                key: const ValueKey('inbox-show-older'),
-                onPressed: loadingMore
-                    ? null
-                    : () => ref.read(messengerInboxProvider.notifier).more(),
-                child: Text(l10n.inboxShowOlder),
-              ),
-            ),
-          ),
-      ];
-
-  /// #2556 — one line per source that did not answer, by the name the
-  /// person knows it by: failed (Try again reads it alone again) or
-  /// unavailable with this sign-in. A source that answered says nothing.
-  List<Widget> _sourceStates(UnifiedInbox inbox, AppLocalizations l10n) {
-    String nameOf(InboxSlot slot) => slot.label.isNotEmpty
-        ? slot.label
-        : slot.role == InboxSourceRole.personalHome
-            ? l10n.inboxSourcePersonal
-            : l10n.inboxSourceWorkspaces;
-    final failed = <String, List<InboxSlot>>{};
-    final unavailable = <String, List<InboxSlot>>{};
-    final sources = inbox is ComposedInbox ? inbox.sources : const <InboxSlot>[];
-    for (final slot in sources) {
-      final into = switch (slot.state) {
-        InboxSlotState.failed => failed,
-        InboxSlotState.unavailable => unavailable,
-        _ => null,
-      };
-      (into?[nameOf(slot)] ??= [])?.add(slot);
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n, inbox = ref.watch(messengerInboxProvider), known = inbox.value, beside = widget.beside;
+    if (known != null) {
+      _businesses.addAll(inboxBusinesses(known.entries));
+      _people = _people || known.entries.any((entry) => inboxPlaceOf(entry) == betweenPeople);
     }
-    void retry(List<InboxSlot> slots) {
-      final notifier = ref.read(messengerInboxProvider.notifier);
-      for (final slot in slots) {
-        notifier.retry(slot.key);
-      }
-    }
-    return [
-      // A plain merge (no sources) names the servers that did not answer.
-      if (inbox.unavailable.isNotEmpty)
-        ListTile(
-          key: const ValueKey('unified-inbox-unavailable'),
-          leading: const Icon(Icons.cloud_off_outlined),
-          title: Text(
-            l10n.messengerInboxUnavailable(inbox.unavailable.join(', ')),
-          ),
-          onTap: () => ref.invalidate(messengerInboxProvider),
-        ),
-      for (final MapEntry(key: name, value: slots) in failed.entries)
-        ListTile(
-          key: ValueKey('inbox-source-failed-$name'),
-          leading: const Icon(Icons.error_outline),
-          title: Text(l10n.inboxSourceFailed(name)),
-          trailing: TextButton(
-            key: ValueKey('inbox-source-retry-$name'),
-            onPressed: () => retry(slots),
-            child: Text(l10n.commonRetry),
-          ),
-        ),
-      for (final MapEntry(key: name, value: slots) in unavailable.entries)
-        ListTile(
-          key: ValueKey('inbox-source-unavailable-$name'),
-          leading: const Icon(Icons.cloud_off_outlined),
-          title: Text(l10n.inboxSourceUnavailable(name)),
-          onTap: () => retry(slots),
-        ),
-    ];
-  }
-
-  /// #3611 — the row's marks, once: the long press, a right click, the
-  /// ⋯ and the context-menu key open them alike. Pin and archive always
-  /// (kept on this device when the source has no preference); mute and
-  /// mark-unread where the server keeps the conversation's flags.
-  List<RowAction> _marks(BuildContext context, InboxEntry entry) {
-    final l10n = context.l10n;
-    final marks = ref.read(inboxMarksProvider);
-    final flags = entry.flags;
-    final pinned = flags?.pinned ?? marks.pinned.contains(entry.key);
-    final archived = flags?.archived ?? marks.archived.contains(entry.key);
-    Future<void> apply(_Mark choice) => _applyMark(context, entry,
-        choice: choice, pinned: pinned, archived: archived);
-    return [
-      RowAction(
-        id: _Mark.pin.name,
-        label: pinned ? l10n.conversationUnpin : l10n.conversationPin,
-        icon: Icons.push_pin_outlined,
-        // recorder-key-exempt: the RowMenu keys this entry <keyPrefix>-<id>
-        onSelected: () => apply(_Mark.pin),
+    final list = KeyedSubtree(
+      key: _list,
+      child: known == null ? const SizedBox.expand() : _InboxList(state: this, inbox: known),
+    );
+    return MePage(
+      key: const ValueKey('unified-inbox'),
+      title: l10n.messagesTitle,
+      search: MeSearch(
+        hint: l10n.messageSearchTitle,
+        fieldKey: const ValueKey('unified-inbox-search-field'),
+        openKey: const ValueKey('unified-inbox-search'),
+        clearKey: const ValueKey('unified-inbox-search-clear'),
+        onChanged: (words) => setState(() => _by = (view: _by.view, place: _by.place, words: words)),
       ),
-      if (flags != null) ...[
-        RowAction(
-          id: _Mark.mute.name,
-          label: flags.muted
-              ? l10n.conversationUnmute
-              : l10n.conversationMute,
-          icon: flags.muted
-              ? Icons.notifications_active_outlined
-              : Icons.notifications_off_outlined,
-          // recorder-key-exempt: the RowMenu keys this entry <keyPrefix>-<id>
-          onSelected: () => apply(_Mark.mute),
+      tools: inboxTools(context),
+      moreKey: const ValueKey('unified-inbox-more'),
+      narrowing: [
+        InboxNarrowingLine(
+          by: _by,
+          unread: known?.unread ?? 0,
+          businesses: _businesses,
+          tests: ref.watch(myDevelopmentWorkspaceIdsProvider),
+          people: _people,
+          onView: (view) => setState(() => _by = (view: view, place: _by.place, words: _by.words)),
+          onPlace: (place) => setState(() => _by = (view: _by.view, place: place, words: _by.words)),
         ),
-        if (entry.unread == 0)
-          RowAction(
-            id: _Mark.unread.name,
-            label: l10n.conversationMarkUnread,
-            icon: Icons.mark_chat_unread_outlined,
-            // recorder-key-exempt: the RowMenu keys this entry <keyPrefix>-<id>
-            onSelected: () => apply(_Mark.unread),
-          ),
       ],
-      RowAction(
-        id: _Mark.archive.name,
-        label: archived
-            ? l10n.conversationUnarchive
-            : l10n.conversationArchive,
-        icon: Icons.archive_outlined,
-        // recorder-key-exempt: the RowMenu keys this entry <keyPrefix>-<id>
-        onSelected: () => apply(_Mark.archive),
-      ),
-    ];
-  }
-
-  /// One mark chosen from the row's menu.
-  Future<void> _applyMark(
-    BuildContext context,
-    InboxEntry entry, {
-    required _Mark choice,
-    required bool pinned,
-    required bool archived,
-  }) async {
-    final flags = entry.flags;
-    if (flags != null) {
-      // The server's preference: set it there, then read the inbox again.
-      final actions = ref.read(messengerActionsProvider(source: entry.source));
-      final id = entry.contextId;
-      if (!context.mounted) return;
-      await runGuarded(
-        context,
-        domain: 'messages',
-        message: 'conversation flags failed',
-        action: () => switch (choice) {
-          _Mark.pin => actions.setConversationFlags(id, pinned: !pinned),
-          _Mark.mute => actions.setConversationFlags(id, muted: !flags.muted),
-          _Mark.archive =>
-            actions.setConversationFlags(id, archived: !archived),
-          _Mark.unread => actions.markConversationUnread(id),
-        },
-      );
-      ref.invalidate(messengerInboxProvider);
-      return;
-    }
-    if (choice == _Mark.pin) {
-      ref.read(inboxMarksProvider.notifier).togglePin(entry.key);
-    }
-    if (choice == _Mark.archive) {
-      ref.read(inboxMarksProvider.notifier).toggleArchive(entry.key);
-    }
+      said: inboxSaid(context, ref, inbox),
+      // a second reading comes every few seconds and says nothing
+      reading: known == null ? inbox.isLoading : known is ComposedInbox && known.reading,
+      child: beside == null
+          ? list
+          : Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(width: UnifiedInboxView.listWidth, child: list),
+                Expanded(child: beside),
+              ],
+            ),
+    );
   }
 }
 
-/// #4418 -- a mark chosen from a conversation row's menu; its name is the
-/// row action's id.
-enum _Mark { pin, mute, unread, archive }
+/// The conversations [state]'s narrowing leaves, under their headings.
+class _InboxList extends ConsumerWidget {
+  const _InboxList({required this.state, required this.inbox});
+
+  final _UnifiedInboxState state;
+  final UnifiedInbox inbox;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n, by = state._by, marks = inboxMarksOf(ref), inbox = this.inbox;
+    final format = ref.watch(appFormatProvider), now = format.wall(ref.watch(clockProvider).now());
+    final servers = ref.watch(serverLabelsProvider).value ?? const {}, searched = by.words.trim().isNotEmpty;
+    final shown = inboxShown(inbox.entries, by, marks);
+    final under = inboxByHeading(shown, pinned: marks.pinned, daysAgo: (at) => calendarDaysBetween(format.wall(at), now));
+    // a heading or a conversation a line, built as it scrolls in: nothing is asked for a line that is not on screen
+    final lines = <Object>[
+      for (final MapEntry(key: heading, value: entries) in under.entries) ...[heading, ...entries],
+    ];
+    final before = <Widget>[if (by.view == InboxView.all && by.place == null && !searched) const MessageRequests()];
+    final after = <Widget>[
+      // an inbox that is still being read is not an empty one
+      if (shown.isEmpty && !searched && !(inbox is ComposedInbox && inbox.reading)) _nothing(context, l10n),
+      // #5153 -- under its own matches, the older messages that hold the words
+      if (searched)
+        InboxMessageMatches(
+          query: by.words,
+          conversationsMatched: shown.isNotEmpty,
+          onOpen: (id) => state._openConversation(inbox, id),
+        ),
+      // #2556 -- the next page of every source that has more
+      if (inbox case ComposedInbox(hasMore: true, :final loadingMore))
+        Center(
+          child: TextButton(
+            key: const ValueKey('inbox-show-older'),
+            onPressed: loadingMore ? null : () => ref.read(messengerInboxProvider.notifier).more(),
+            child: Text(l10n.inboxShowOlder),
+          ),
+        ),
+    ];
+    return RefreshIndicator(
+      onRefresh: () async => ref.invalidate(messengerInboxProvider),
+      child: ListView.builder(
+        key: const ValueKey('unified-inbox-list'),
+        padding: MePage.listPadding(context),
+        itemCount: before.length + lines.length + after.length,
+        itemBuilder: (context, index) {
+          if (index < before.length) return before[index];
+          index -= before.length;
+          if (index >= lines.length) return after[index - lines.length];
+          return switch (lines[index]) {
+            final InboxHeading heading => MeHeading(
+              key: ValueKey('inbox-heading-${heading.name}'),
+              _headingWords(l10n, heading),
+              now: heading == InboxHeading.today,
+            ),
+            final InboxEntry entry => InboxListRow(
+              entry: entry,
+              servers: servers,
+              pinned: marks.pinned(entry),
+              selected: entry.key == state.widget.selected,
+              onOpen: () => state._open(entry),
+              marks: inboxMarkActions(context, ref, entry, marks),
+            ),
+            _ => const SizedBox.shrink(),
+          };
+        },
+      ),
+    );
+  }
+
+  Widget _nothing(BuildContext context, AppLocalizations l10n) => MeNothing(
+    key: const ValueKey('unified-inbox-empty'),
+    icon: state._by.view == InboxView.unread ? Icons.done_all_rounded : Icons.forum_outlined,
+    text: switch (state._by) {
+      (view: InboxView.unread, place: _, words: _) => l10n.inboxNoUnread,
+      (view: InboxView.archived, place: _, words: _) => l10n.inboxNoArchived,
+      (view: _, place: null, words: _) => l10n.messagesEmpty,
+      _ => l10n.messageSearchNothing,
+    },
+  );
+
+  String _headingWords(AppLocalizations l10n, InboxHeading heading) => switch (heading) {
+    InboxHeading.pinned => l10n.inboxPinned,
+    InboxHeading.today => l10n.conversationToday,
+    InboxHeading.yesterday => l10n.conversationYesterday,
+    InboxHeading.earlier => l10n.inboxEarlier,
+  };
+}

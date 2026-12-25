@@ -25,6 +25,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/row_sign.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/rights_requests.dart';
 import '../../domain/rights_request.dart';
@@ -90,7 +91,7 @@ class RightsRequestsTile extends ConsumerWidget {
     final l10n = context.l10n;
     return ListTile(
       key: const ValueKey('privacy-rights-requests'),
-      leading: const Icon(Icons.gavel_outlined),
+      leading: const RowSign(Icons.gavel_outlined),
       title: Text(l10n.rightsRequestsTitle),
       subtitle: Text(
         l10n.rightsRequestsHint,

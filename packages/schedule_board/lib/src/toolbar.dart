@@ -194,20 +194,20 @@ class BoardToolbar<T> extends StatelessWidget {
     menuChildren: [
       if (periods.length > 1)
         for (final period in periods)
-          RadioMenuButton(
-            value: period,
-            groupValue: controller.period,
-            onChanged: (_) => controller.period = period,
-            child: Text(words.period(period)),
+          _MenuChoice(
+            name: words.period(period),
+            holds: period == controller.period,
+            first: period == periods.first,
+            onChosen: () => controller.period = period,
           ),
       if (periods.length > 1 && _looks.length > 1) const Divider(height: 1),
       if (_looks.length > 1)
         for (final look in _looks)
-          RadioMenuButton(
-            value: look,
-            groupValue: _look,
-            onChanged: (_) => _show(look),
-            child: Text(_name(words, look)),
+          _MenuChoice(
+            name: _name(words, look),
+            holds: look == _look,
+            first: periods.length < 2 && look == _looks.first,
+            onChosen: () => _show(look),
           ),
     ],
     builder: (context, menu, _) => IconButton(
@@ -235,4 +235,29 @@ class BoardToolbar<T> extends StatelessWidget {
     );
     if (picked != null) controller.goTo(Day.fromDate(picked));
   }
+}
+
+/// One of the choices of the menu a narrow line has for them. The first takes the focus: the arrows walk the menu from there,
+/// and Esc closes it.
+class _MenuChoice extends StatelessWidget {
+  const _MenuChoice({required this.name, required this.holds, required this.first, required this.onChosen});
+
+  final String name;
+  final bool holds;
+  final bool first;
+  final VoidCallback onChosen;
+
+  @override
+  Widget build(BuildContext context) => MergeSemantics(
+    child: Semantics(
+      inMutuallyExclusiveGroup: true,
+      checked: holds,
+      child: MenuItemButton(
+        autofocus: first,
+        leadingIcon: Icon(holds ? Icons.radio_button_checked_rounded : Icons.radio_button_unchecked_rounded),
+        onPressed: onChosen,
+        child: Text(name),
+      ),
+    ),
+  );
 }

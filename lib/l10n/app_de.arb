@@ -1231,6 +1231,7 @@
   "availabilityOutcomeUnreachable": "Hat nicht geantwortet",
   "availabilityOutcomeUnsupported": "Beantwortet diese Suche nicht",
   "availabilitySearchAction": "Diese Betriebe nach Verfügbarkeit fragen",
+  "availabilitySearchAnswers": "Was jeder Betrieb geantwortet hat",
   "availabilitySearchCheapest": "Am günstigsten",
   "availabilitySearchDates": "Daten",
   "availabilitySearchIncomplete": "{count, plural, one{1 Betrieb hat nicht geantwortet: Diese Suche ist unvollständig.} other{{count} Betriebe haben nicht geantwortet: Diese Suche ist unvollständig.}}",
@@ -1562,6 +1563,24 @@
   "bankDetachBody": "Die Buchung ist wieder offen. Die vom Kunden gemeldete Zahlung bleibt, wie sie ist, und behält die Rechnungen, die sie beglichen hat. Der Grund bleibt erfasst.",
   "bankDetachConfirm": "Lösen",
   "bankDetachTitle": "Von der gemeldeten Zahlung lösen?",
+  "bankEndsBook": "{amount} buchen als {what}",
+  "bankEndsCost": "Bankgebühr oder andere Kosten",
+  "bankEndsIncomeVat": "Ein Ertrag mit Mehrwertsteuer braucht eine Rechnung.",
+  "bankEndsOther": "Oder es ist etwas anderes",
+  "bankEndsSecondPerson": "Kosten in dieser Höhe muss eine zweite Person genehmigen. Es wurde nichts gebucht. Erfassen Sie sie als Rechnung: Eine Rechnung kann auf ihre Genehmigung warten.",
+  "bankEntryIncome": "Zinsen oder anderer Ertrag",
+  "bankEntryUndoBody": "Eine Gegenbuchung vom selben Tag nimmt den Betrag aus den Büchern, und die Bewegung ist wieder zu erledigen. Beide Buchungen und der Grund bleiben festgehalten.",
+  "bankEntryUndoReasonRequired": "Geben Sie an, warum die Buchung rückgängig gemacht wird.",
+  "bankEntryUndoTitle": "{amount} als {what} rückgängig machen?",
+  "bankEntryUndoTooltip": "{what} rückgängig machen",
+  "bankEntryUndone": "Rückgängig gemacht. Die Bewegung ist wieder zu erledigen.",
+  "bankFeeBookedNotPaid": "Die Gebühr ist gebucht. Die Rechnungen sind noch nicht bezahlt. {why}",
+  "bankFeeKept": "Die Bank hat eine Gebühr von {amount} einbehalten",
+  "bankFeeLineChanged": "Die Buchung hat sich inzwischen geändert. Prüfen Sie sie noch einmal, wie sie jetzt ist.",
+  "bankFeeNotPaidReason": "Die Rechnungen wurden nicht bezahlt",
+  "bankFeePay": "{count, plural, one{{count} Rechnung bezahlen · {fee} buchen als {what}} other{{count} Rechnungen bezahlen · {fee} buchen als {what}}}",
+  "bankFeeSecondPerson": "Eine Gebühr in dieser Höhe muss eine zweite Person genehmigen. Es wurde nichts gebucht und nichts bezahlt. Ohne die Gebühr können die Rechnungen teilweise bezahlt werden.",
+  "bankFeeTakeBack": "Gebühr zurücknehmen",
   "bankFileSaid": "{file}: {message}",
   "bankFileTypeLabel": "Kontoauszug",
   "bankFileUnreadable": "Die Datei konnte nicht geöffnet werden: Dieser Browser oder dieses Gerät hat sie nicht übergeben. Nichts wurde importiert. Wählen Sie die Datei erneut; geschieht es wieder, speichern Sie sie auf diesem Gerät und wählen Sie sie von dort.",
@@ -1585,10 +1604,14 @@
   "bankImportRepeated": "Diese Datei wurde bereits importiert. Nichts wurde hinzugefügt.",
   "bankImported": "Importiert: {created, plural, one{1 neuer Eintrag} other{{created} neue Einträge}}, {known, plural, one{1 bereits bekannt} other{{known} bereits bekannt}}, {review} zu prüfen.",
   "bankImportedOriginalLost": "{imported} Die Datei selbst konnte nicht aufbewahrt werden. Importieren Sie dieselbe Datei erneut, um sie aufzubewahren.",
+  "bankLastTime": "Wie beim letzten Mal ({day}): {what}",
+  "bankLastTimeRetired": "Beim letzten Mal ({day}): {what}. Diese Kategorie wird nicht mehr verwendet: Wählen Sie eine andere.",
+  "bankLastTimeSetAside": "{amount} beiseitelegen als {what}",
   "bankLineAllocated": "{count, plural, one{{count} Rechnung} other{{count} Rechnungen}} · {allocated} zugeordnet · {credit} Guthaben",
   "bankLineAllocatedPending": "{allocation}: wartet auf Freigabe",
   "bankLineBillApproved": "Freigegeben: mit dieser Buchung bezahlen",
   "bankLineBillAwaiting": "Rechnung wartet auf Freigabe",
+  "bankLineBookedAs": "Gebucht als {what}",
   "bankLineCameBack": "Zurückgekommen am {day}",
   "bankLineCustomerPayment": "Zahlung von {name}, in Rechnungen zuzuordnen",
   "bankLineDeclared": "Gemeldete Zahlung von {payer} · {count, plural, =0{keine Rechnung} one{{count} Rechnung} other{{count} Rechnungen}}",
@@ -1615,6 +1638,7 @@
   "bankLineReview": "Möglicherweise bereits importiert: prüfen",
   "bankLineSetAside": "Beiseitegelegt: {kind}",
   "bankLineSuggested": "Vorschlag: {number} ({why})",
+  "bankLineToClarify": "Zu klären: {note}",
   "bankMarkAmount": "Betrag gleich",
   "@bankMarkAmount": {
     "description": "Why an invoice fits, inside a list of reasons."
@@ -1649,6 +1673,7 @@
   "bankMatchNoInvoice": "Keine offene Rechnung in dieser Währung.",
   "bankMatchPick": "Die Rechnung, die diese Zahlung begleicht",
   "bankMatchTitle": "{amount} zuordnen",
+  "bankNotInvoice": "Keine Rechnung",
   "bankNoticeMap": "Bewegungen zuordnen",
   "bankOutBillDraft": "{number}, {amount}, ist noch ein Entwurf",
   "bankOutBillDue": "fällig am {day}",
@@ -1899,6 +1924,7 @@
   "bankReportMatched": "Zugeordnet ({count, plural, one{{count}} other{{count}}})",
   "bankReportOpen": "Offen ({count, plural, one{{count}} other{{count}}})",
   "bankReportSetAside": "Beiseitegelegt ({count, plural, one{{count}} other{{count}}})",
+  "bankReportToClarify": "Zu klären ({count, plural, one{{count}} other{{count}}})",
   "bankReturnBody": "Dieser Geldeingang bringt vielleicht eine Zahlung vom selben Konto zurück. Bestätigt, wird jede Zahlung des Ausgangs mit Ihrer Begründung rückgängig gemacht, eine damit bezahlte Rechnung ist wieder fällig, und beide Bewegungen nennen einander. Wird eine wieder geöffnet, öffnen sich beide; die Zahlungen bleiben rückgängig gemacht.",
   "bankReturnConfirm": "Rückkehr bestätigen",
   "bankReturnLine": "Ausgezahlt am {day}",
@@ -2098,7 +2124,7 @@
     }
   },
   "bankSetAsideAction": "Beiseitelegen",
-  "bankSetAsideBody": "Eine beiseitegelegte Bewegung braucht keine Zuordnung. Es wird nichts erfasst: keine Ausgabe, kein Übertrag zwischen Konten, nichts in den Büchern.",
+  "bankSetAsideBody": "Eine beiseitegelegte Bewegung braucht keine Zuordnung; eine zu klärende bleibt offen. Es wird nichts erfasst: keine Ausgabe, kein Übertrag zwischen Konten, nichts in den Büchern.",
   "bankSetAsideKindBankFee": "Bankgebühr",
   "bankSetAsideKindLabel": "Was es ist",
   "bankSetAsideKindOther": "Sonstiges",
@@ -2106,6 +2132,7 @@
   "bankSetAsideKindPrivate": "Privat",
   "bankSetAsideKindReturned": "Zurückgekommene Zahlung",
   "bankSetAsideKindTax": "Steuer",
+  "bankSetAsideKindToClarify": "Zu klären",
   "bankSetAsideNoteLabel": "Notiz",
   "bankSetAsideNoteRequired": "Sagen Sie, was diese Bewegung ist.",
   "bankSetAsideTitle": "Diese Bewegung beiseitelegen?",
@@ -2484,7 +2511,7 @@
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
-  "biContributionNotProfit": "Kein Gewinn: Abschreibungen, Löhne und Bankgebühren sind nicht enthalten.",
+  "biContributionNotProfit": "Kein Gewinn: Abschreibungen und Löhne sind nicht enthalten, Bankgebühren nur, soweit Sie sie erfasst haben.",
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },
@@ -8048,14 +8075,14 @@
   "discoveryFacetAmenityParking": "Autoparkplatz",
   "discoveryFacetAmenityPrinter": "Drucker",
   "discoveryFacetAmenityWifi": "WLAN",
-  "discoveryFacetNoMatch": "Kein Unternehmen, das geantwortet hat, veröffentlicht all dies.",
+  "discoveryFacetNoMatch": "Kein Betrieb, der geantwortet hat, veröffentlicht all dies.",
   "discoveryFacetsUncovered": "{count, plural, one{Ein Verzeichnis kann nicht nach diesen Angaben filtern und wurde nicht gefragt.} other{{count} Verzeichnisse können nicht nach diesen Angaben filtern und wurden nicht gefragt.}}",
   "discoveryFieldNotPublished": "Nicht veröffentlicht",
   "discoveryFiltersAccessibility": "Barrierefreiheit",
   "discoveryFiltersAmenities": "Ausstattung",
   "discoveryFiltersButtonCount": "{count, plural, one{Filter ({count})} other{Filter ({count})}}",
   "discoveryFiltersClear": "Filter zurücksetzen",
-  "discoveryFiltersNote": "Ein Unternehmen, das zu einer Angabe nichts veröffentlicht, erscheint dafür nicht: Unveröffentlichtes ist unbekannt, nicht abgelehnt.",
+  "discoveryFiltersNote": "Ein Betrieb, der zu einer Angabe nichts veröffentlicht, erscheint dafür nicht: Unveröffentlichtes ist unbekannt, nicht abgelehnt.",
   "discoveryFiltersShow": "Ergebnisse anzeigen",
   "discoveryFiltersTitle": "Nach Veröffentlichtem filtern",
   "discoveryHoursClosed": "Keine regelmäßigen Öffnungstage veröffentlicht",
@@ -8070,6 +8097,7 @@
   "discoveryKindShops": "Läden",
   "discoveryKindStudios": "Studios",
   "discoveryKindUncovered": "{count, plural, one{Ein Verzeichnis kann nicht nach Art filtern und wurde nicht gefragt.} other{{count} Verzeichnisse können nicht nach Art filtern und wurden nicht gefragt.}}",
+  "discoveryKindsLabel": "Art des Betriebs",
   "discoveryLoadedCount": "Geladene Orte: {loaded} · angezeigt: {shown} · antwortende Verzeichnisse: {answered} von {sources}",
   "discoveryMapContinue": "Weiter zur Karte",
   "discoveryMapDisclosureBody": "Die Karte wird von {tiles} gezeichnet, Adressen ohne Koordinaten platziert {geocoder}. Der Kartenanbieter erhält Verbindungsdaten und den angezeigten Kartenausschnitt: die IP-Adresse Ihres Geräts und den Teil der Karte, den Sie ansehen. Ohne Ihr Weiter wird ihm nichts gesendet.",
@@ -9682,7 +9710,7 @@
   "@erasureStoreAccounts": {
     "description": "#1915 rights requests: erasureStoreAccounts"
   },
-  "erasureStoreAnswers": "Ihre Antworten auf die Fragen des Bereichs",
+  "erasureStoreAnswers": "Ihre Antworten auf die Fragen des Betriebs",
   "@erasureStoreAnswers": {
     "description": "#1915 rights requests: erasureStoreAnswers"
   },
@@ -9690,14 +9718,14 @@
   "@erasureStoreBackups": {
     "description": "#1915 rights requests: erasureStoreBackups"
   },
-  "erasureStoreClientRecords": "Der Bereich behält, was er aus eigener Pflicht aufbewahren muss",
+  "erasureStoreClientRecords": "Der Betrieb behält, was er aus eigener Pflicht aufbewahren muss",
   "erasureStoreDeviceCaches": "Kopien auf Ihren Geräten — beim Abmelden auf jedem gelöscht",
   "@erasureStoreDeviceCaches": {
     "description": "#1915 rights requests: erasureStoreDeviceCaches"
   },
   "erasureStoreEmployeeBankAccount": "Das Bankkonto für Ihren Lohn, mit jedem früheren",
   "erasureStoreEmploymentTerms": "Ihre Anstellungsbedingungen, die der Betrieb behält",
-  "erasureStoreHeldAnswers": "Antworten unter einer vom Bereich dokumentierten Aufbewahrungspflicht",
+  "erasureStoreHeldAnswers": "Antworten unter einer vom Betrieb dokumentierten Aufbewahrungspflicht",
   "@erasureStoreHeldAnswers": {
     "description": "#1915 rights requests: erasureStoreHeldAnswers"
   },
@@ -9717,11 +9745,11 @@
   "@erasureStoreOtherInstallations": {
     "description": "#1915 rights requests: erasureStoreOtherInstallations"
   },
-  "erasureStorePastBookings": "Vergangene Buchungen — der Belegungsnachweis des Bereichs",
+  "erasureStorePastBookings": "Vergangene Buchungen — der Belegungsnachweis des Betriebs",
   "@erasureStorePastBookings": {
     "description": "#1915 rights requests: erasureStorePastBookings"
   },
-  "erasureStoreProfile": "Ihr Profil (wenn dies Ihr letzter Bereich ist)",
+  "erasureStoreProfile": "Ihr Profil (wenn dies Ihr letzter Betrieb ist)",
   "@erasureStoreProfile": {
     "description": "#1915 rights requests: erasureStoreProfile"
   },
@@ -10489,6 +10517,7 @@
   "exportSheetNameGuestParticipations": "Gästebesuche",
   "exportSheetNameInvoiceDunningHolds": "Mahnsperren",
   "exportSheetNameInvoiceLines": "Rechnungszeilen",
+  "exportSheetNameInvoiceLinkDeliveries": "An verknüpfte Kunden zugestellt",
   "exportSheetNameInvoiceMatches": "Rechnungsausgleich",
   "exportSheetNameInvoiceReminders": "Mahnungen",
   "exportSheetNameLeaseSettlements": "Mietabrechnungen",
@@ -11964,7 +11993,6 @@
   "@fileShowInFolder": {
     "description": "Notice action after a desktop save to a chosen place: open the folder that holds the file"
   },
-  "financesAllSpaces": "Alle Spaces",
   "financesAmountHidden": "Betrag ausgeblendet",
   "financesAmountMasked": "{currency} ••••",
   "financesAutomatic": "automatisch",
@@ -11982,9 +12010,6 @@
   "financesBusinessUnavailable": "{business} ist gerade nicht erreichbar oder nicht überprüfbar. Es wurde nichts gesendet.",
   "financesBusinessUnavailableOpen": "{business} ist gerade nicht erreichbar oder nicht überprüfbar.",
   "financesColumnAmount": "Betrag",
-  "financesColumnDocument": "Dokument und Zeitraum",
-  "financesColumnState": "Dokument und Zahlung",
-  "financesColumnWorkspace": "Ausgestellt von",
   "financesContinueFailed": "Die Zahlung konnte nicht fortgesetzt werden. Versuchen Sie es erneut.",
   "@financesContinueFailed": {
     "description": "#4147: continue an existing own payment (financesContinueFailed)"
@@ -12007,8 +12032,8 @@
   "financesDeclareTitle": "An {business} bezahlt",
   "financesDeclaredPart": "Erfasst: {recorded}. Nicht erfasst: {rest}. {reason}",
   "financesDeclaredSent": "Erfasst. {business} bestätigt es.",
-  "financesDevSection": "Entwicklungs-Spaces — Testdaten, oben nicht mitgezählt",
-  "financesDueCalendarUnknown": "Fällig am {date} · Kalender des Unternehmens unbekannt",
+  "financesDevSection": "Testbetriebe — Testdaten, oben nicht mitgezählt",
+  "financesDueCalendarUnknown": "Fällig am {date} · Kalender des Betriebs unbekannt",
   "@financesDueCalendarUnknown": {
     "description": "Me › Finances: the due line when the business's time zone is unknown, so lateness cannot be judged (#3659)",
     "placeholders": {
@@ -12191,14 +12216,14 @@
   },
   "financesSelectInvoice": "{number} auswählen",
   "financesSelectionClear": "Auswahl aufheben",
-  "financesSelectionInvoiceAmount": "{number} · {amount}",
+  "financesSelectionHint": "Wählen Sie Rechnungen eines Betriebs aus, um sie zusammen zu bezahlen.",
   "financesSelectionMonthAmount": "{month}: {amount}",
   "financesSelectionOneBusiness": "Eine Zahlung gilt einem Betrieb in einer Währung: {business}.",
   "financesSelectionOnlyMonthly": "Monatsrechnungen werden mit ihrem Monat bezahlt, getrennt von Rechnungen ohne Monat.",
   "financesSelectionOnlyStandalone": "Rechnungen ohne Monat werden zusammen bezahlt, getrennt von Monatsrechnungen.",
   "financesSelectionSummary": "{count, plural, one{1 Rechnung ausgewählt · {amount}} other{{count} Rechnungen ausgewählt · {amount}}}",
   "financesShowAmount": "Betrag anzeigen",
-  "financesSourceUnavailable": "Die Dokumente von {host} konnten gerade nicht gelesen werden; angezeigt wird, was aus Ihren anderen Räumen stammt.",
+  "financesSourceUnavailable": "Die Dokumente von {host} konnten gerade nicht gelesen werden; angezeigt wird, was aus den anderen Betrieben stammt.",
   "@financesSourceUnavailable": {
     "description": "Me › Finances: a connected host whose documents could not be read is named above the lists; the rest is complete",
     "placeholders": {
@@ -12219,7 +12244,7 @@
   },
   "financesStateUnpaid": "Unbezahlt",
   "financesTakeBack": "Zurücknehmen",
-  "financesTakeBackBody": "Sie haben gemeldet, {invoices} bezahlt zu haben. Zurückgenommen muss das Unternehmen sie nicht mehr bestätigen, und diese Rechnungen können wieder bezahlt werden.",
+  "financesTakeBackBody": "Sie haben gemeldet, {invoices} bezahlt zu haben. Nehmen Sie die Meldung zurück, muss der Betrieb sie nicht mehr bestätigen, und diese Rechnungen können wieder bezahlt werden.",
   "financesTakeBackFailed": "Die Meldung konnte nicht zurückgenommen werden. Versuchen Sie es erneut.",
   "financesTakeBackTitle": "Diese Meldung zurücknehmen?",
   "financesTakenBack": "Meldung zurückgenommen. Ihre Rechnungen können wieder bezahlt werden.",
@@ -13122,7 +13147,7 @@
   "houseJoinOthers": "Weitere Häuser von {organisation}",
   "houseJoinSheetApart": "Ihre Buchungen und Rechnungen dort bleiben von denen der anderen Häuser getrennt.",
   "houseJoinSheetDecides": "{house} entscheidet über Ihre Anfrage.",
-  "houseJoinSheetOwn": "{house} ist ein eigenes Unternehmen mit eigenen Bedingungen, Preisen und eigener Währung ({currency}).",
+  "houseJoinSheetOwn": "{house} ist ein eigener Betrieb mit eigenen Bedingungen, Preisen und eigener Währung ({currency}).",
   "houseJoinSheetProfile": "Ihr Profil wird für die Administratoren von {house} sichtbar: Ihr Name, Ihre E-Mail und was es von jedem Mitglied verlangt.",
   "houseJoinSheetTitle": "{house} beitreten?",
   "houseJoinSheetWelcome": "{house} heißt die Mitglieder von {organisation} willkommen: Sie werden sofort Mitglied.",
@@ -13197,6 +13222,7 @@
   "@inboxChatsTab": {
     "description": "#702 - the inbox tab that holds conversations"
   },
+  "inboxEarlier": "Früher",
   "inboxFilterAll": "Alle",
   "inboxFilterArchived": "Archiviert",
   "inboxFilterUnread": "Ungelesen",
@@ -13204,10 +13230,9 @@
   "@inboxMessengerDoor": {
     "description": "workspace inbox: door to the Me messenger"
   },
-  "inboxMoreActions": "Weitere Aktionen",
   "inboxNoArchived": "Keine archivierten Unterhaltungen.",
   "inboxNoUnread": "Nichts Ungelesenes — Sie sind auf dem Laufenden.",
-  "inboxRequestsCount": "Anfragen: {count}",
+  "inboxPinned": "Angeheftet",
   "inboxShowOlder": "Ältere Unterhaltungen anzeigen",
   "inboxSourceFailed": "{source} konnte nicht gelesen werden. Der Rest des Posteingangs wird angezeigt.",
   "inboxSourcePersonal": "Ihre persönlichen Nachrichten",
@@ -13282,7 +13307,7 @@
   "instanceDelegateWithdrawConfirm": "Entziehen",
   "instanceDelegateWithdrawTitle": "Diese Delegation entziehen?",
   "instanceDelegated": "Delegiert.",
-  "instanceDelegatesHelp": "Ein Stellvertreter kann die installationsweite Einrichtung der Assistenten durchführen. Er kann nicht weiter delegieren und sieht keinen anderen Arbeitsbereich.",
+  "instanceDelegatesHelp": "Ein Stellvertreter kann die installationsweite Einrichtung der Assistenten durchführen. Er kann nicht weiter delegieren und sieht keinen anderen Betrieb.",
   "instanceDelegatesNone": "Keine Stellvertreter.",
   "instanceDelegatesTitle": "Stellvertreter",
   "instanceDelegationWithdrawn": "Delegation entzogen.",
@@ -13433,7 +13458,7 @@
   "instanceOwnerClaimLabel": "E-Mail des Inhabers",
   "instanceOwnerCopied": "E-Mail-Adresse kopiert.",
   "instanceOwnerCopyEmail": "E-Mail-Adresse kopieren",
-  "instanceOwnerHelp": "Diese Installation wird von allen ihren Arbeitsbereichen gemeinsam genutzt. Der Instanzeigentümer ist dafür verantwortlich: Wenden Sie sich an ihn bei allem, was die ganze Installation betrifft, etwa Assistenten.",
+  "instanceOwnerHelp": "Diese Installation wird von allen ihren Betrieben gemeinsam genutzt. Der Instanzeigentümer ist dafür verantwortlich: Wenden Sie sich an ihn bei allem, was die ganze Installation betrifft, etwa Assistenten.",
   "instanceOwnerNone": "Es ist noch kein Instanzeigentümer festgelegt.",
   "instanceOwnerTitle": "Instanzeigentümer",
   "instanceProbeCheck": "Server prüfen",
@@ -15789,6 +15814,9 @@
   "journeyHowClosedWorkspace": "Bezahlt, Restbetrag ausgebucht oder erstattet: die Rechnung wandert ins Archiv. Eine falsche Rechnung wird als fehlerhaft markiert und ersetzt — vor der Zahlung, nie danach.",
   "journeyHowConfirmationMember": "Nichts zu tun — außer der Space hat die Zahlung für das Mitglied erfasst: dann bestätigt es sie unter Ereignisse, wenn es ein Konto hat.",
   "journeyHowConfirmationWorkspace": "Ein anderer Admin bestätigt die gemeldete Zahlung; der Aussteller ordnet die verbuchte Zahlung dann der Rechnung zu (Als bezahlt markieren) — eine Validierungsregel kann die Zuordnung den Prüfern übergeben. Zu viel gezahlt? Eine Gutschrift. Zu wenig? Teilweise bezahlt, der Rest bleibt geschuldet bis zur Zahlung oder Ausbuchung.",
+  "journeyHowInMeBusiness": "Betrieb",
+  "journeyHowInMeConfirmation": "Nichts zu tun — außer der Betrieb hat die Zahlung für das Mitglied erfasst: dann bestätigt es sie unter Ereignisse, wenn es ein Konto hat.",
+  "journeyHowInMePayment": "Zahlt online (sofort beglichen) oder per Überweisung und erfasst dann die Zahlung, damit der Betrieb Bescheid weiß.",
   "journeyHowIntro": "Vier Schritte, für jede Rechnung dieselben. Jeder sagt, wer am Zug ist.",
   "journeyHowIssuedMember": "Findet sie in der Ansicht Rechnungen: Positionen, Saldo, Fälligkeit.",
   "journeyHowIssuedWorkspace": "Stellt die Rechnung aus den erfassten Monatsdaten aus — nummeriert, signiert, unveränderlich — und teilt das PDF oder sendet die E-Rechnung.",
@@ -17894,18 +17922,19 @@
   "mcpUsageWorkspaceTitle": "Nutzung durch Assistenten, letzte 30 Tage",
   "meAccountInMe": "Mein Konto ist unter Ich",
   "meAccountInMeBody": "Foto, Sprache, Design und Anmeldungen gehören Ihnen – in jedem Space.",
+  "meAccountParts": "Teile dieser Seite",
   "meAddressSaveFailed": "Ihre Adresse konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
   "meAudienceAlways": "Die Betriebe, zu denen Sie gehören, sehen Ihren Namen und Ihr Foto immer. Diese Wahl gilt für alle anderen.",
   "@meAudienceAlways": {
     "description": "Who sees me, at Name and photo: whom the choice does not concern"
   },
   "meAvatarMenu": "Ihr Konto",
-  "meCalendarAllBusinesses": "Alle Unternehmen",
+  "meCalendarAllBusinesses": "Alle Betriebe",
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
   },
   "meCalendarAllDay": "Ganztägig",
-  "meCalendarBusinessFilter": "Unternehmen",
+  "meCalendarBusinessFilter": "Betrieb",
   "@meCalendarBusinessFilter": {
     "description": "#4735 the business filter's label"
   },
@@ -17936,7 +17965,7 @@
   "meCalendarFeedShowBusy": "Nur belegte Zeiten",
   "meCalendarFeedShowBusyDesc": "Ihr anderer Kalender zeigt, wann Sie belegt sind, und sonst nichts.",
   "meCalendarFeedShowFull": "Jeder Termin vollständig",
-  "meCalendarFeedShowFullDesc": "Jeder Termin mit seinem Titel und seinem Unternehmen.",
+  "meCalendarFeedShowFullDesc": "Jeder Termin mit seinem Titel und seinem Betrieb.",
   "meCalendarFeedTitle": "Ihr Kalender anderswo",
   "meCalendarInvoiceLine": "{number} · {amount}",
   "@meCalendarInvoiceLine": {
@@ -18017,7 +18046,7 @@
   "meDataWorkspaceSuperseded": "Das angemeldete Konto hat sich während des Exports geändert. Es wurde nichts angeboten.",
   "meDataWorkspaceUnnamed": "Betrieb {id}",
   "meDataWorkspacesEmpty": "Ihr Konto nennt noch keinen Betrieb.",
-  "meDataWorkspacesScope": "Jeder Betrieb exportiert, was er über Sie hält – Mitgliedschaft, Buchungen, Konto und Rechnungen – von seinem eigenen Server, eine Datei je Betrieb. Der Teil Ihres persönlichen Kontos ist die Karte oben.",
+  "meDataWorkspacesScope": "Jeder Betrieb exportiert, was er über Sie hält – Mitgliedschaft, Buchungen, Konto und Rechnungen – von seinem eigenen Server, eine Datei je Betrieb. Der Teil Ihres persönlichen Kontos steht darüber.",
   "meDataWorkspacesTitle": "Ihre Daten in jedem Betrieb",
   "meDemoSessionBadgeHint": "Sie erkunden einen Demonstrationsbetrieb. Nichts davon verlässt dieses Gerät.",
   "meDockHello": "Hey {name}",
@@ -18068,17 +18097,20 @@
   "meFunctionMessages": "Nachrichten",
   "meFunctionWithCalendar": "Mit dem Kalender ausgeblendet",
   "meFunctionsFailed": "Ihre Wahl konnte nicht gespeichert werden. Versuchen Sie es erneut.",
-  "meFunctionsIntro": "Was Ich zeigt. Blenden Sie aus, was Sie nicht nutzen: Es verschwindet auf all Ihren Geräten aus Menü und Seiten und kommt unverändert zurück, wenn Sie es wieder einblenden.",
+  "meFunctionsIntro": "Blenden Sie aus, was Sie nicht nutzen: Es verschwindet auf all Ihren Geräten aus Menü und Seiten und kommt unverändert zurück, wenn Sie es wieder einblenden.",
+  "meFunctionsTitle": "Was Ich zeigt",
   "meGreetingAfternoon": "Guten Tag, {name}",
   "meGreetingEvening": "Guten Abend, {name}",
   "meGreetingMorning": "Guten Morgen, {name}",
   "meGreetingNoName": "Willkommen",
   "meGroupAdd": "Neue Gruppe",
+  "meGroupConnections": "Verbindungen",
   "meGroupDelete": "Gruppe löschen",
   "meGroupEmptyOwn": "Verschieben Sie Orte über ihr Menü hierher.",
   "meGroupFavorites": "Favoriten",
   "meGroupInstallations": "Verbundene Installationen",
   "meGroupMove": "In Gruppe verschieben…",
+  "meGroupMoveTitle": "In eine Gruppe verschieben",
   "meGroupOther": "Andere",
   "meGroupProfile": "Mein Profil",
   "meGroupRename": "Umbenennen",
@@ -18272,7 +18304,18 @@
   "meLeaveBody": "Sie sind dann kein Mitglied mehr. Ihre Buchungen, Rechnungen und Nachrichten bleiben beim Betrieb. Um auch Ihre Daten zu löschen, nutzen Sie Datenschutz.",
   "meLeaveDone": "Sie haben {name} verlassen.",
   "meLeaveFailed": "Der Ort konnte nicht verlassen werden. Bitte versuchen Sie es erneut.",
-  "meLeaveOwner": "Eigentümer übergeben den Betrieb, bevor sie ihn verlassen",
+  "meLeaveOwner": "Inhaber übergeben den Betrieb, bevor sie ihn verlassen",
+  "meLeavePlace": "{sides, plural, one{Diesen Ort verlassen} other{{name} verlassen}}",
+  "@meLeavePlace": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "meLeaveSide": "{side} verlassen",
   "@meLeaveSide": {
     "placeholders": {
@@ -18285,10 +18328,20 @@
   "@meLeaveTeacher": {
     "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
   },
+  "meLeaveTestPlace": "{sides, plural, one{Diesen Ort verlassen} other{{name} (Testbetrieb) verlassen}}",
+  "@meLeaveTestPlace": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "meLeaveTitle": "{name} verlassen?",
   "meLinkedOpen": "Auf {host} öffnen",
   "meLinkedOpenBody": "Dieser Ort liegt auf {host}. Er öffnet sich hier über die eigene Verbindung zu diesem Server; nichts wird umgeschaltet und Ihr eigener Server wird dafür nicht verwendet.",
-  "meLinkedPendingOn": "Wartet auf Freigabe · {host}",
   "meLinkedUnavailable": "{host} hat nicht geantwortet: Diese Liste ist womöglich unvollständig.",
   "meManageSpaces": "Meine Orte verwalten",
   "meMeetingAccept": "Zusagen",
@@ -18320,7 +18373,7 @@
   "meMeetingLinkHttps": "Der Link beginnt mit https://.",
   "meMeetingMoveNotYours": "Nur die organisierende Person kann diesen Termin verschieben",
   "meMeetingNew": "Neue Besprechung",
-  "meMeetingNoOneToInvite": "Niemand einzuladen: Nur Personen, mit denen Sie ein Unternehmen teilen und die es erlauben, können eingeladen werden.",
+  "meMeetingNoOneToInvite": "Niemand einzuladen: Nur Personen, mit denen Sie einen Betrieb teilen und die es erlauben, können eingeladen werden.",
   "meMeetingNote": "Notiz",
   "meMeetingOrganisedBy": "Organisiert von {name}",
   "meMeetingOtherGuests": "{count, plural, one{{count} weiterer Gast} other{{count} weitere Gäste}}",
@@ -18344,10 +18397,10 @@
   "meMoneyUnavailable": "Nicht verfügbar: {names}",
   "meMySpaces": "Meine Orte",
   "meNeedsBusinessesCount": "{count, plural, one{{count} zu entscheiden} other{{count} zu entscheiden}}",
-  "meNeedsBusinessesPartial": "{count, plural, one{Nicht alles, was in {business} wartet, konnte gelesen werden.} other{In {count} Ihrer Unternehmen konnte nicht alles gelesen werden, was wartet.}}",
+  "meNeedsBusinessesPartial": "{count, plural, one{Nicht alles, was in {business} wartet, konnte gelesen werden.} other{In {count} Ihrer Betriebe konnte nicht alles gelesen werden, was wartet.}}",
   "meNeedsBusinessesSince": "seit {date}",
   "meNeedsBusinessesToday": "seit heute",
-  "meNeedsBusinessesUnavailable": "Was in Ihren Unternehmen wartet, konnte nicht gelesen werden.",
+  "meNeedsBusinessesUnavailable": "Was in Ihren Betrieben wartet, konnte nicht gelesen werden.",
   "meNeedsBusinessesYesterday": "seit gestern",
   "meNeedsVerbOpen": "Öffnen",
   "meNeedsVerbPay": "Bezahlen",
@@ -18437,7 +18490,7 @@
   "meRefUnnamed": "Ein Ort auf einem anderen Server",
   "meRefUnverified": "Mitgliedschaft noch nicht bestätigt",
   "meRefsTitle": "Orte anderswo",
-  "meRunASpace": "Sie führen selbst ein Geschäft?",
+  "meRunASpace": "Sie führen selbst einen Betrieb?",
   "meRunASpaceAction": "Einrichten",
   "meSectionMine": "Mein Verlauf und meine Daten",
   "meSnoozeTomorrow": "Morgen erinnern",
@@ -19191,20 +19244,19 @@
   "myBusinessHeld": "davon zurückgehalten",
   "myBusinessIssued": "Ausgestellt am {date}",
   "myBusinessMemberExpenses": "Ausgaben, die Mitgliedern zustehen",
-  "myBusinessNothingOwed": "Diesem Unternehmen wird nichts geschuldet.",
-  "myBusinessOpen": "Rechnungen dieses Unternehmens öffnen",
-  "myBusinessPayablesRefused": "Was dieses Unternehmen zu zahlen hat, ist für Sie nicht einsehbar.",
-  "myBusinessPayablesUnavailable": "Was dieses Unternehmen zu zahlen hat, konnte nicht gelesen werden. Das heißt nicht, dass nichts zu zahlen ist.",
+  "myBusinessNothingOwed": "Diesem Betrieb wird nichts geschuldet.",
+  "myBusinessOpen": "Rechnungen dieses Betriebs öffnen",
+  "myBusinessPayablesRefused": "Was dieser Betrieb zu zahlen hat, ist für Sie nicht einsehbar.",
+  "myBusinessPayablesUnavailable": "Was dieser Betrieb zu zahlen hat, konnte nicht gelesen werden. Das heißt nicht, dass nichts zu zahlen ist.",
   "myBusinessReceived": "Eingegangen, noch nicht zugeordnet",
   "myBusinessRefunds": "Rückerstattungen an Kunden",
   "myBusinessRetry": "Erneut versuchen",
   "myBusinessStillOwed": "Noch offen",
   "myBusinessSuppliers": "Lieferanten",
   "myBusinessToCollect": "Einzuziehen",
-  "myBusinessUnavailable": "Dieses Unternehmen konnte nicht gelesen werden. Das heißt nicht, dass nichts geschuldet wird.",
-  "myBusinessesFaceBusinesses": "Meine Unternehmen",
-  "myBusinessesFacePersonal": "Persönlich",
-  "myBusinessesIntro": "Was jedem Ihrer Unternehmen noch zusteht. Die Beträge werden je Unternehmen und je Währung geführt: Sie werden nie zusammengezählt und nie gegen das aufgerechnet, was das Unternehmen schuldet.",
+  "myBusinessUnavailable": "Dieser Betrieb konnte nicht gelesen werden. Das heißt nicht, dass nichts geschuldet wird.",
+  "myBusinessesFaceBusinesses": "Meine Betriebe",
+  "myBusinessesIntro": "Was jedem Ihrer Betriebe noch zusteht. Die Beträge werden je Betrieb und je Währung geführt: Sie werden nie zusammengezählt und nie gegen das aufgerechnet, was der Betrieb schuldet.",
   "myFinancesExport": "Meine Belege exportieren",
   "myFinancesExportWorkspace": "{workspace} – Belege (CSV)",
   "myInvoicesTitle": "Meine Rechnungen",
@@ -19215,7 +19267,7 @@
   "myMembershipPlanShare": "Ihr Tarif: ein Anteil von {share}",
   "myReservationsActionFailed": "Das hat nicht geklappt. Versuchen Sie es gleich noch einmal.",
   "myReservationsCancel": "Reservierung stornieren",
-  "myReservationsCancelBody": "Der Server seines Bereichs storniert sie. Der Platz ist dann für andere wieder frei.",
+  "myReservationsCancelBody": "Der Platz ist dann für andere wieder frei.",
   "myReservationsCancelDone": "Reservierung storniert.",
   "myReservationsCancelTitle": "Diese Reservierung stornieren?",
   "myReservationsChangePeriod": "Zeitraum ändern",
@@ -19225,9 +19277,7 @@
   "myReservationsCheckedOutAt": "Ausgecheckt um {time}",
   "myReservationsColumnActions": "Aktionen",
   "myReservationsColumnKind": "Art",
-  "myReservationsColumnStatus": "Status",
   "myReservationsColumnWhen": "Datum und Uhrzeit",
-  "myReservationsColumnWorkspace": "Workspace",
   "myReservationsEmpty": "Keine Reservierungen in diesem Zeitraum.",
   "myReservationsFailed": "Ihre Reservierungen konnten nicht gelesen werden. Versuchen Sie es gleich noch einmal.",
   "myReservationsForbidden": "Dieser Server hat es abgelehnt, Ihre Reservierungen aufzulisten.",
@@ -19243,13 +19293,12 @@
   "myReservationsLoadingMore": "Wird geladen…",
   "myReservationsMalformed": "Dieser Server hat in einer Form geantwortet, die diese App nicht versteht.",
   "myReservationsMisconfigured": "Dieser Server hat noch keine Einstellungen für persönliche Lesezugriffe.",
-  "myReservationsNoWorkspace": "Wählen Sie einen Space, um Ihre Reservierungen auf seinem Server zu sehen.",
+  "myReservationsNoWorkspace": "Wählen Sie einen Betrieb, um Ihre Reservierungen auf seinem Server zu sehen.",
   "myReservationsPeriodLimit": "{days, plural, one{Höchstens {days} Tag auf einmal.} other{Höchstens {days} Tage auf einmal.}}",
-  "myReservationsSourceAll": "Alle Server",
   "myReservationsSourceProblem": "{source}: {problem}",
   "myReservationsSourceReading": "{source} wird gelesen…",
   "myReservationsSourceStale": "So angezeigt, wie zuletzt gelesen; es kann sich seitdem geändert haben.",
-  "myReservationsSourceUnnamed": "Ein Space-Server",
+  "myReservationsSourceUnnamed": "Der Server eines Betriebs",
   "myReservationsStatusCancelled": "Storniert",
   "myReservationsStatusCheckedIn": "Eingecheckt",
   "myReservationsStatusCompleted": "Abgeschlossen",
@@ -19261,8 +19310,7 @@
   "myReservationsTimedOut": "Dieser Server hat nicht rechtzeitig geantwortet.",
   "myReservationsTimesIn": "Uhrzeiten in {zone}",
   "myReservationsUnnamedPlace": "(Platz ohne Namen)",
-  "myReservationsUnsupported": "Dieser Server listet Reservierungen für den persönlichen Bereich noch nicht auf.",
-  "myReservationsView": "Ansehen",
+  "myReservationsUnsupported": "Dieser Server listet Ihre eigenen Reservierungen noch nicht auf.",
   "mySessionFeesIntro": "Die bestätigten Abrechnungen der Stunden, die Sie gegeben haben, der neueste Monat zuerst.",
   "mySessionFeesNone": "Es wurde noch keine Abrechnung Ihrer Honorare bestätigt.",
   "mySessionFeesTitle": "Meine Honorare",
@@ -19307,7 +19355,6 @@
   "mySpacesReviewed": "Meine Bewertung: {stars} von 5",
   "mySpacesTestSpace": "Testbetrieb",
   "mySpacesUnavailable": "Ihre Orte konnten nicht gelesen werden.",
-  "mySpacesVerified": "Mitgliedschaft bestätigt",
   "myVisitsHelp": "Besuche, die Sie als Gast angefragt haben oder zu denen Sie zugelassen wurden. Ein Besuch ist keine Mitgliedschaft.",
   "@myVisitsHelp": {
     "description": "#1835 Me › Home: under the My visits heading"
@@ -21043,7 +21090,7 @@
   "permWriteClientRecords": "In Kundenakten schreiben",
   "personalBirthday": "Geburtstag",
   "personalBirthdayClear": "Geburtstag entfernen",
-  "personalBirthdayHelp": "Nur Sie, Personen mit Einsicht in die persönlichen Daten der Mitglieder und die Datenschutzverantwortlichen des Arbeitsbereichs können es lesen. Wer nur Rechnungen stellt, kann es nicht.",
+  "personalBirthdayHelp": "Nur Sie, Personen mit Einsicht in die persönlichen Daten der Mitglieder und die Datenschutzverantwortlichen des Betriebs können es lesen. Wer nur Rechnungen stellt, kann es nicht.",
   "personalBirthdaySaveFailed": "Ihre Angaben wurden gespeichert, der Geburtstag jedoch nicht.",
   "personalInfoCity": "Ort",
   "@personalInfoCity": {
@@ -21053,7 +21100,7 @@
   "@personalInfoCompany": {
     "description": "#886 personal-information form / feature: personalInfoCompany"
   },
-  "personalInfoCompanyScope": "Gilt für Ihr ganzes Konto, nicht für einen einzelnen Arbeitsbereich.",
+  "personalInfoCompanyScope": "Gilt für Ihr ganzes Konto, nicht für einen einzelnen Betrieb.",
   "personalInfoEmail": "E-Mail für Dokumente",
   "@personalInfoEmail": {
     "description": "#886 personal-information form / feature: personalInfoEmail"
@@ -21391,6 +21438,8 @@
   "portalConnectionFailed": "Verbindung fehlgeschlagen. Server und Anmeldedaten prüfen.",
   "portalConnections": "Verbundene Server",
   "portalConnectionsHint": "Jeder Server verwendet eine eigene Anmeldung. Trennen entfernt den gespeicherten Zugang dieses Kontos auf diesem Gerät.",
+  "portalConnectionsNone": "Kein anderer Server ist verbunden.",
+  "portalConnectionsNoneHint": "Ein Ort auf einem anderen Server erscheint in Ich, sobald Sie diesen Server verbinden.",
   "portalCopyEmail": "E-Mail kopieren",
   "portalCustomised": "Angepasst",
   "portalDescription": "Beschreibung",
@@ -21427,7 +21476,7 @@
   "portalOfferTaxNone": "ohne Steuer",
   "portalOfferTitle": "Was die Seite über Ihr Angebot sagt",
   "portalOpenMe": "Ich: mein Konto und meine Orte",
-  "portalOwner": "Eigentümer",
+  "portalOwner": "Inhaber",
   "portalPerson": "Privater Anbieter",
   "portalPersonHidden": "Person",
   "portalPhone": "Öffentliche Telefonnummer",
@@ -21462,7 +21511,6 @@
   "portalUseCode": "E-Mail-Code verwenden",
   "portalUseWorkspaceInfo": "Arbeitsbereichsangaben verwenden",
   "portalVisibilityLink": "Wer mich finden und mir schreiben darf",
-  "portalVisibilityLinkBody": "Festgelegt unter Ich › Wer mich sieht.",
   "portalWebsite": "Website",
   "portalWriteTo": "{name} schreiben",
   "preferencesSaveFailed": "Ihre Einstellungen konnten nicht gespeichert werden. Bitte versuchen Sie es erneut.",
@@ -21563,7 +21611,7 @@
   "privacyAdminRefuse": "Ablehnen",
   "privacyAdminStore": "Wo (ein Speicher oder eine Liste)",
   "privacyAdminTitle": "Persönliche Daten und Rechteanfragen",
-  "privacyErase": "Diesen Bereich verlassen und meine Daten löschen",
+  "privacyErase": "Diesen Betrieb verlassen und meine Daten löschen",
   "@privacyErase": {
     "description": "#719 - privacy & data"
   },
@@ -21588,7 +21636,7 @@
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
-  "privacyEraseOwner": "Ein Eigentümer übergibt den Bereich zuerst (Mitglieder & Tarife → Miteigentum).",
+  "privacyEraseOwner": "Ein Eigentümer übergibt den Betrieb zuerst (Mitglieder & Tarife → Miteigentum).",
   "@privacyEraseOwner": {
     "description": "#719 - privacy & data"
   },
@@ -21596,7 +21644,7 @@
   "@privacyErasePhraseLabel": {
     "description": "#4661 privacy: the label of the field where the erase phrase is typed."
   },
-  "privacyEraseTarget": "Dies löscht Ihre Daten nur in {space}. Ihre anderen Bereiche und andere Installationen behalten ihre eigenen Daten.",
+  "privacyEraseTarget": "Dies löscht Ihre Daten nur in {space}. Andere Betriebe und andere Installationen behalten ihre eigenen Daten.",
   "@privacyEraseTarget": {
     "description": "#2558 account rights: exact target and retention honesty",
     "placeholders": {
@@ -21605,7 +21653,7 @@
       }
     }
   },
-  "privacyErasedIn": "Ihre Daten in {space} sind gelöscht. Was der Bereich aufbewahren muss, bleibt für seine Aufbewahrungsfrist; andere Installationen sind nicht betroffen.",
+  "privacyErasedIn": "Ihre Daten in {space} sind gelöscht. Was der Betrieb aufbewahren muss, bleibt für seine Aufbewahrungsfrist; andere Installationen sind nicht betroffen.",
   "@privacyErasedIn": {
     "description": "#2558 account rights: exact target and retention honesty",
     "placeholders": {
@@ -21649,7 +21697,7 @@
       }
     }
   },
-  "privacyNoticeEssential": "Für Konto und Bereich erforderlich",
+  "privacyNoticeEssential": "Für Konto und Betrieb erforderlich",
   "@privacyNoticeEssential": {
     "description": "#1914 privacy notice: privacyNoticeEssential"
   },
@@ -21785,7 +21833,7 @@
   "privacySectionPolicy": "Einwilligung und Richtlinie",
   "privacySectionRequests": "Anträge zu Ihren Rechten",
   "privacySelfServiceOff": "Dieser Bereich bearbeitet Datenanfragen selbst. Stellen Sie eine Betroffenenanfrage; der oder die Verantwortliche für personenbezogene Daten beantwortet sie.",
-  "privacySpaceNotice": "Die Datenschutzhinweise dieses Bereichs",
+  "privacySpaceNotice": "Die Datenschutzhinweise dieses Betriebs",
   "@privacySpaceNotice": {
     "description": "#1914 privacy notice: privacySpaceNotice"
   },
@@ -21899,7 +21947,7 @@
   "profileStatusTitle": "Status",
   "profilesActive": "Aktives Profil",
   "profilesAdd": "Profil hinzufügen",
-  "profilesAllWorkspaces": "Alle Arbeitsbereiche (Plattformbetreiber)",
+  "profilesAllWorkspaces": "Alle Betriebe (Plattformbetreiber)",
   "@profilesAllWorkspaces": {
     "description": "#937 platform owner: profilesAllWorkspaces"
   },
@@ -21943,7 +21991,7 @@
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
-  "profilesSectionMine": "Ihre Arbeitsbereiche",
+  "profilesSectionMine": "Ihre Orte",
   "profilesSectionPlatform": "Plattform",
   "profilesSiteLine": "Standort: {site}",
   "@profilesSiteLine": {
@@ -21971,25 +22019,27 @@
   "projectScheduleFieldPhase": "Phase",
   "projectScheduleFieldPromised": "Zugesagt für",
   "projectScheduleFieldTitle": "Was zu tun ist",
+  "projectScheduleLinksUnread": "Einige Aufgaben warten auf eine Weise aufeinander, die diese Version der App nicht kennt. Die Tage unten berücksichtigen das nicht.",
   "projectScheduleNewTask": "Neue Aufgabe",
   "projectScheduleNone": "Noch keine Aufgabe. Mit den ersten sehen Sie, wann das Projekt enden kann.",
   "projectScheduleRemove": "Aufgabe entfernen",
   "projectScheduleTitle": "Zeitplan",
   "projectsAddKind": "+ {kind}",
-  "projectsAmount": "Verwenden Sie einen positiven Betrag mit höchstens zwei Nachkommastellen",
-  "projectsCategoryNotListed": "{category} · keine Kategorie",
-  "projectsChangeRefused": "Änderungen konnten nicht bestätigt werden. Prüfen Sie Daten, Berechtigungen und Sätze und aktualisieren Sie dann.",
+  "projectsAmount": "{decimals, plural, =0{Geben Sie einen positiven ganzen Betrag ein} one{Geben Sie einen positiven Betrag mit höchstens 1 Nachkommastelle ein} other{Geben Sie einen positiven Betrag mit höchstens {decimals} Nachkommastellen ein}}",
+  "projectsChangeRefused": "Ihre Änderung wurde nicht gespeichert. Prüfen Sie die Daten und die Preise und versuchen Sie es erneut.",
+  "projectsChooseCategory": "Wählen Sie eine Kategorie",
   "projectsChooseCustomer": "Wählen Sie einen Kunden",
   "projectsChooseProject": "Wählen Sie ein Projekt",
   "projectsChooseStart": "Startzeit wählen",
   "projectsChooseSupplier": "Wählen Sie einen Lieferanten",
   "projectsColPeriod": "Zeitraum",
-  "projectsContactsPartial": "Einige Kontakte konnten nicht geladen werden.",
+  "projectsContactsPartial": "Einige Namen von Kunden oder Lieferanten konnten nicht geladen werden.",
   "projectsCostHelper": "Die Rechnung des Lieferanten rechnet die MwSt. hinzu.",
   "projectsCreateBothDrafts": "Beide Entwürfe erstellen",
   "projectsCreateDraft": "Entwurf erstellen",
   "projectsCustomersLoading": "Kunden werden geladen…",
-  "projectsDraftUnavailable": "Entwurf nicht verfügbar. Prüfen Sie die ausgestellten Rechnungen.",
+  "projectsDayOutside": "Dieser Tag liegt außerhalb der Projektdaten",
+  "projectsDraftUnavailable": "Dieser Entwurf lässt sich nicht mehr öffnen. Suchen Sie ihn bei Ihren Rechnungen.",
   "projectsEditProject": "Projekt bearbeiten",
   "projectsEmpty": "Noch keine Projekte.",
   "projectsEndBeforeStart": "Das Ende liegt vor dem Beginn",
@@ -21997,8 +22047,10 @@
   "projectsEntryCost": "Kosten {amount}",
   "projectsEntryCostGross": "Kosten {amount} inkl. MwSt.",
   "projectsEntryCostOf": "{cost} ({supplier})",
+  "projectsEntryOnDocument": "Dieser Eintrag wurde vorher gespeichert und steht bereits auf einer Rechnung. Ihre Änderung wurde nicht gespeichert.",
   "projectsEntrySale": "{time} × {price} = {total}",
   "projectsEntryTitle": "{kind} · {label}",
+  "projectsEventLogged": "Dieser Termin ist bereits als Zeit erfasst.",
   "projectsFieldBudget": "Budget ohne MwSt.",
   "projectsFieldCost": "Kosten ohne MwSt.",
   "projectsFieldCostHourly": "Kosten ohne MwSt. / h",
@@ -22028,11 +22080,11 @@
   "projectsMore": "Mehr",
   "projectsNew": "Neues Projekt",
   "projectsNewSupplier": "Neuer Lieferant",
-  "projectsNoValue": "—",
-  "projectsOpenEnd": "…",
+  "projectsNoAnswer": "Es kam keine Antwort, daher ist nicht bekannt, ob dies gespeichert wurde. Versuchen Sie es erneut: Nichts wird doppelt gespeichert.",
+  "projectsNoCustomer": "Kein Kunde",
+  "projectsOpenEnd": "{starts}, offenes Ende",
   "projectsOwnWork": "Eigene Arbeit",
-  "projectsPeriod": "{starts} → {ends}",
-  "projectsProgress": "Zeit {hours} / {plannedHours} h     Nettoumsatz {sales} / {budget}",
+  "projectsPeriod": "{starts} – {ends}",
   "projectsRate": "{label} · {rate}/h",
   "projectsRefresh": "Projekte aktualisieren",
   "projectsRemove": "Entfernen",
@@ -22041,19 +22093,23 @@
   "projectsRequired": "Erforderlich",
   "projectsReviewBill": "Lieferantenrechnung prüfen",
   "projectsReviewInvoice": "Rechnung prüfen",
+  "projectsSalesNoBudget": "Umsatz ohne MwSt.: {sales}, kein Budget",
+  "projectsSalesOf": "Umsatz ohne MwSt.: {sales} von {budget}",
   "projectsScheduleEvent": "Neuer Termin",
   "projectsShowOnCalendar": "Im Kalender zeigen (optional)",
   "projectsSuppliersLoading": "Lieferanten werden geladen…",
   "projectsTimeHint": "Zum Beispiel 2 T, 7,5 h, 1:30 oder 90 min",
-  "projectsTimeInvalid": "Wählen Sie eine gültige Ortszeit",
+  "projectsTimeInvalid": "Wählen Sie eine Startzeit, die es an diesem Tag gibt",
+  "projectsTimeNoPlan": "Zeit: {time}, keine Stunden geplant",
+  "projectsTimeOf": "Zeit: {time} von {planned}",
   "projectsTimeRead": "= {time}",
   "projectsTimeReadDays": "{count, plural, one{{days} Tag} other{{days} Tage}} = {time}",
   "projectsTimeUnread": "Schreiben Sie die Zeit wie 2 T, 7,5 h, 1:30 oder 90 min",
-  "projectsTitle": "Projekte · {currency}",
-  "projectsUnavailable": "Projekte nicht verfügbar. Prüfen Sie die Aktualisierung des Bereichs und den Zugriff auf Rechnungen.",
+  "projectsTooLarge": "Diese Zahl ist zu groß",
+  "projectsTooLong": "{count, plural, one{Höchstens {count} Zeichen} other{Höchstens {count} Zeichen}}",
+  "projectsUnavailable": "Ihre Projekte können nicht angezeigt werden. Fragen Sie die Person, die dieses Unternehmen leitet, ob Sie Rechnungen schreiben dürfen.",
   "projectsUnitMonths": "Monate",
   "projectsUnitWeeks": "Wochen",
-  "projectsUnlimited": "∞",
   "projectsWholeNumber": "Geben Sie eine positive ganze Zahl ein",
   "provenanceFromTemplate": "Aus Vorlage „{name}“",
   "provenanceProductDefault": "Produktstandard",
@@ -22131,7 +22187,6 @@
   "publicProfilePublishBody": "Jede Person im Internet, angemeldet oder nicht, kann über Ihren Link Ihren Namen lesen, und Ihren Beruf und Ihre Vorstellung, solange „Über mich“ für „Alle Angemeldeten“ sichtbar ist. Kontaktdaten, Anwesenheit und Orte bleiben privat.",
   "publicProfilePublishTitle": "Öffentliches Profil veröffentlichen?",
   "publicProfilePublishedInfo": "Von diesem Betrieb veröffentlichte Angaben. Eine fehlende Angabe bedeutet nicht, dass eine Ausstattung nicht vorhanden ist.",
-  "publicProfileRefreshing": "Veröffentlichte Angaben werden aktualisiert…",
   "publicProfileRegularHours": "Reguläre Zeiten in der Zeitzone des Betriebs; Ausnahmen und aktuelle Verfügbarkeit können abweichen.",
   "publicProfileTakesInquiries": "Nimmt Anfragen an",
   "publicProfileTitle": "Öffentliches Profil",
@@ -23645,6 +23700,7 @@
   "refusalAppFloorNotYet": "Die älteste angenommene App kann noch nicht angehoben werden: Eine neuere App ist noch nicht während der Unterstützungsfrist auf jedem zugesagten Kanal verfügbar.",
   "refusalAppReceiptInvalid": "Der Nachweis kann nicht erfasst werden: Prüfen Sie Nummer, Kanal, Tag und Beleg.",
   "refusalAppReceiptKept": "Ein Nachweis wird nie geändert oder gelöscht: Erfassen Sie stattdessen eine Berichtigung.",
+  "refusalBankFeeNeeded": "Die Zahlungen oder der Ertrag dieser Bewegung brauchen diese Gebühr: Machen Sie zuerst eine davon rückgängig. Nichts wurde geändert.",
   "refusalBankFileRefused": "Der Server hat den Auszug vollständig abgelehnt (zu groß, zu viele Bewegungen oder mehrere Währungen). Nichts wurde importiert.",
   "refusalBankLineDecided": "Diese Bewegung wurde inzwischen entschieden (zugeordnet, abgeglichen oder geprüft). Die Liste zeigt den aktuellen Stand.",
   "refusalBankLineRefused": "Diese Bewegung kann das nicht begleichen: Richtung, Währung, Betrag oder Stand passen nicht. Nichts wurde geändert.",
@@ -24148,7 +24204,7 @@
   "@regionalDeviceZone": {
     "description": "#711 - globalization"
   },
-  "regionalDeviceZoneHint": "Aus: Zeiten in der Zone des Bereichs, in der gebucht wird. An: die Ihres Geräts, gekennzeichnet, wo sie abweicht.",
+  "regionalDeviceZoneHint": "Aus: Zeiten in der Zone des Betriebs, in der gebucht wird. An: die Ihres Geräts, gekennzeichnet, wo sie abweicht.",
   "@regionalDeviceZoneHint": {
     "description": "#711 - globalization"
   },
@@ -26203,7 +26259,7 @@
       }
     }
   },
-  "rightsRequestTargetUnknown": "An einen Bereich, der nicht mehr in Ihrer Liste steht",
+  "rightsRequestTargetUnknown": "An einen Betrieb, der nicht mehr in Ihrer Liste steht",
   "@rightsRequestTargetUnknown": {
     "description": "#2558 account rights: exact target and retention honesty"
   },
@@ -26211,7 +26267,7 @@
   "@rightsRequestsEmpty": {
     "description": "#1915 rights requests: rightsRequestsEmpty"
   },
-  "rightsRequestsHint": "Bitten Sie den Bereich um eine Kopie, Berichtigung, Einschränkung oder Löschung — Antwort innerhalb eines Kalendermonats.",
+  "rightsRequestsHint": "Bitten Sie den Betrieb um eine Kopie, Berichtigung, Einschränkung oder Löschung — Antwort innerhalb eines Kalendermonats.",
   "@rightsRequestsHint": {
     "description": "#1915 rights requests: rightsRequestsHint"
   },
@@ -26219,7 +26275,7 @@
   "@rightsRequestsTitle": {
     "description": "#1915 rights requests: rightsRequestsTitle"
   },
-  "rightsStatusCompleted": "Beantwortet — der Bereich hat festgehalten, was er getan hat",
+  "rightsStatusCompleted": "Beantwortet — der Betrieb hat festgehalten, was er getan hat",
   "@rightsStatusCompleted": {
     "description": "#1915 rights requests: rightsStatusCompleted"
   },
@@ -26957,7 +27013,7 @@
   "searchWordsFunctionAccountingBook": "steuerberater, hauptbuch",
   "searchWordsFunctionAccountingExportProfiles": "buchhalter, fec",
   "searchWordsFunctionBadgeSignIn": "karte, schlüssel, zugang, einloggen",
-  "searchWordsFunctionBankImport": "bankabgleich, zahlungseingang, umsätze",
+  "searchWordsFunctionBankImport": "bankabgleich, zahlungseingang, umsätze, bankspesen, bankgebühr, kontoführung, kartengebühr, kartenterminal, zinsen, zu klären, unklare zahlung",
   "searchWordsFunctionBillingCustomers": "adressbuch, kundenkartei, debitoren",
   "searchWordsFunctionCalendarFileExport": "ical, outlook, google kalender",
   "searchWordsFunctionCounterReceipts": "registrierkasse, laden, verkaufen, kassenbon",
@@ -27405,7 +27461,7 @@
   "@sessionBookingKeep": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingLateBody": "Die Frist für eine rechtzeitige Stornierung ist vorbei. Nach der Regel des Unternehmens kann die von dieser Buchung genutzte Sitzung verbraucht bleiben.",
+  "sessionBookingLateBody": "Die Frist für eine rechtzeitige Stornierung ist vorbei. Nach der Regel des Betriebs kann die von dieser Buchung genutzte Sitzung verbraucht bleiben.",
   "@sessionBookingLateBody": {
     "description": "#3632 the booking page"
   },
@@ -30680,6 +30736,8 @@
   "spaceMessageReserver": "Nachricht an {name}",
   "spaceMessageSpace": "Nachricht senden",
   "spaceMoveDown": "Nach unten",
+  "spaceMoveFirst": "Steht schon an erster Stelle",
+  "spaceMoveLast": "Steht schon an letzter Stelle",
   "spaceMoveUp": "Nach oben",
   "spaceNotBookable": "Dieser Raum ist nicht für Ganzraum-Reservierungen eingerichtet.",
   "spaceNotWholeBookable": "Dieser Bereich ist nicht für Ganzbuchung eingerichtet — der Inhaber aktiviert dafür „Als Ganzes buchbar“ im Editor.",
@@ -36198,7 +36256,6 @@
   "tipWorkspaceSettingsPay": "Mitgliedern sagen, wie sie bezahlen: die Zahlungsanweisungen ausfüllen.",
   "tipWorkspaceSettingsSave": "Ihre Änderungen behalten: vor dem Verlassen unten auf „Speichern“ tippen.",
   "tipWorkspaceSettingsWording": "Dinge auf Ihre Art benennen – Plätze, Ebenen, Buchungen: die Begriffe ändern.",
-  "titleAndBody": "{title}. {body}",
   "titleDashDetail": "{first} — {second}",
   "ukFacilitiesPackage": "Wir verkaufen ein Servicepaket (Serviced Office)",
   "@ukFacilitiesPackage": {
@@ -37761,10 +37818,12 @@
   "@visitCancel": {
     "description": "#1835 a visit row: the guest withdraws or cancels"
   },
+  "visitCancelDone": "Besuch abgesagt.",
   "visitCancelFailed": "Der Besuch konnte nicht abgesagt werden. Nichts wurde geändert; versuchen Sie es erneut.",
   "@visitCancelFailed": {
     "description": "#1835 a visit row: the cancel failed"
   },
+  "visitCancelTitle": "Diesen Besuch absagen?",
   "visitGuestNote": "Gastbesuch — keine Mitgliedschaft",
   "@visitGuestNote": {
     "description": "#1835 a visit row: the one line that keeps visit and membership apart"
@@ -37791,7 +37850,7 @@
   },
   "webMcpActed": "Ein Assistent in diesem Browser: {action}",
   "webMcpDeviceSwitch": "Assistenten in diesem Browser die App nutzen lassen",
-  "webMcpDeviceSwitchHint": "Standardmäßig aus. Eingeschaltet kann ein in diesen Browser eingebauter KI-Assistent Ihre Buchungen, Rechnungen und offenen Anfragen in diesem Bereich lesen, solange die Seite geöffnet ist. Die Wahl bleibt auf diesem Gerät.",
+  "webMcpDeviceSwitchHint": "Standardmäßig aus. Eingeschaltet kann ein in diesen Browser eingebauter KI-Assistent Ihre Buchungen, Rechnungen und offenen Anfragen in dem Betrieb lesen, in dem Sie gerade sind, solange die Seite geöffnet ist. Die Wahl bleibt auf diesem Gerät.",
   "weekHalfSlotLabel": "{seat}, {day}, {half, select, morning{Vormittag} other{Nachmittag}}, {state, select, free{frei} mine{Ihre Buchung} taken{belegt} blocked{gesperrt} other{geschlossen}}",
   "welcomeLinkAction": "Was ist DesKilo?",
   "@welcomeLinkAction": {
@@ -37844,7 +37903,7 @@
     "description": "#2085 giving roles: whatYouCanDoTitle"
   },
   "whatsappFieldLabel": "WhatsApp-Nummer",
-  "whatsappHelper": "Optional. Für Mitglieder Ihrer Workspaces sichtbar, damit sie Sie über WhatsApp erreichen. Leer lassen, um die Nummer nicht mehr zu teilen.",
+  "whatsappHelper": "Optional. Für Mitglieder Ihrer Orte sichtbar, damit sie Sie über WhatsApp erreichen. Leer lassen, um die Nummer nicht mehr zu teilen.",
   "whatsappHint": "+49 151 23456789",
   "whatsappNotShared": "Nicht geteilt",
   "whatsappSaveFailed": "WhatsApp-Nummer konnte nicht gespeichert werden",
@@ -38182,7 +38241,7 @@
   "@workspaceFieldsPersonalNote": {
     "description": "#1912 custom fields: every answer is personal data"
   },
-  "workspaceFieldsSaveFailed": "Ihre Antworten auf die Fragen dieses Bereichs wurden nicht gespeichert. Ihre übrigen Angaben schon.",
+  "workspaceFieldsSaveFailed": "Ihre Antworten auf die Fragen dieses Betriebs wurden nicht gespeichert. Ihre übrigen Angaben schon.",
   "@workspaceFieldsSaveFailed": {
     "description": "#1288 custom fields: workspaceFieldsSaveFailed"
   },

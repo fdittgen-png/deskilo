@@ -10,7 +10,9 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/me_kit/me_peek.dart';
 import '../../../workspace/domain/member_note_refs.dart';
+import '../../../workspace/providers/recorded_note_words.dart';
 import '../../domain/message_marks.dart';
 import '../../domain/messenger.dart';
 import '../../providers/messenger_providers.dart';
@@ -118,15 +120,24 @@ Widget _actionsBody(
   required bool hasDelete,
 }) {
   final l10n = sheet.l10n;
-  return SafeArea(
+  return MeSheet(
     key: const ValueKey('message-actions-sheet'),
+    title: l10n.messengerMessageActions,
+    // which message it is about: at the desk the panel stands beside it
+    about: message.body.isEmpty
+        ? null
+        : Text(
+            notePlainText(message.body, words: ref.read(noteWordsShownProvider)),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
     child: SingleChildScrollView(
       child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         if (!message.isNotice)
           Padding(
-            padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.xs),
+            padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.xs, AppSpacing.md, AppSpacing.sm),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -136,7 +147,7 @@ Widget _actionsBody(
                     radius: 24,
                     onTap: () => Navigator.of(sheet).pop((emoji: emoji)),
                     child: Container(
-                      padding: const EdgeInsets.all(6),
+                      padding: const EdgeInsets.all(AppSpacing.sm),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: message.myReaction == emoji

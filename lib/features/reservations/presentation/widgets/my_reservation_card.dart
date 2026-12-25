@@ -1,29 +1,29 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #2553 C3 -- one row of My reservations: its times on its workspace's own
-// wall clock (the zone named when it is not the device's), and View,
-// Check in and Cancel, each asked of the host the row was read from --
-// never the selected workspace's. A refused action says the host's reason
-// on the row with Try again; the row stays as it was until its host says
-// otherwise. View reads the booking again from its host.
+// One booking of mine, drawn as the calendar draws a date: its hours on its business's own clock (the zone named when it is
+// not the device's), the place, the business in its colour, where it stands. Check in stands on its line while it can be
+// done; a tap reads the booking again from its host and shows it in a sheet, with Check in and Cancel.
 //
-// C4: the #2551 card (radius 20, padding 24 expanded and 16 compact, body
-// 16/24 and metadata 13/18 from the personal type scale) and, on a wide
-// window, a table row: date and time, workspace, kind, status, actions.
+// Every act goes to the host the row was read from, never to the selected business's. A refusal is said where it was asked,
+// in the host's reason, with Try again; the booking stays as it is until its host says otherwise.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/inline_banner.dart';
+import '../../../../core/ui/me_kit/me_entry.dart';
+import '../../../../core/ui/me_kit/me_face.dart';
+import '../../../../core/ui/me_kit/me_peek.dart';
+import '../../../../core/ui/me_kit/me_says.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/my_reservations.dart';
@@ -50,74 +50,97 @@ String _actionWords(AppLocalizations l10n, Object error) =>
 
 enum _Act { checkIn, cancel }
 
-class MyReservationCard extends ConsumerStatefulWidget {
-  const MyReservationCard({
-    super.key,
-    required this.entry,
-    required this.query,
-    this.layout = MyReservationsLayout.compact,
-  });
+/// What a booking says of itself now, and what can be done about it.
+class _Facts {
+  /// Read for a build, which follows what changes in it.
+  _Facts(BuildContext context, WidgetRef ref, this.entry)
+    : l10n = context.l10n,
+      format = ref.watch(appFormatProvider),
+      now = ref.watch(clockProvider).now(),
+      _waiting = ref.watch(waitingBookingIdsProvider).contains(entry.item.id),
+      hue = MeTokens.of(context).sourceHueOf(entry.item.workspaceId);
+
+  _Facts._as(_Facts known, MyReservationItem item)
+    : l10n = known.l10n,
+      format = known.format,
+      now = known.now,
+      _waiting = known._waiting,
+      hue = known.hue,
+      entry = MyReservationEntry(item: item, source: known.entry.source, zone: known.entry.zone);
 
   final MyReservationEntry entry;
+  final AppLocalizations l10n;
+  final AppFormat format;
+  final DateTime now;
+  final Color hue;
+  final bool _waiting;
 
-  /// The composition the row belongs to: its actions go through it.
-  final MyReservationsQuery query;
+  /// The same booking as its host answers for it now.
+  _Facts with_(MyReservationItem? item) => item == null ? this : _Facts._as(this, item);
 
-  /// A card, or a row of the wide table.
-  final MyReservationsLayout layout;
+  MyReservationItem get item => entry.item;
 
-  @override
-  ConsumerState<MyReservationCard> createState() => _MyReservationCardState();
-}
+  String get place => item.placeLabel.isEmpty ? l10n.myReservationsUnnamedPlace : item.placeLabel;
 
-class _MyReservationCardState extends ConsumerState<MyReservationCard> {
-  _Act? _busy;
-  _Act? _failed;
-  Object? _error;
+  String get kind => myReservationKindWords(l10n, item.placeKind);
 
-  void _set({_Act? busy, _Act? failed, Object? error}) => setState(() {
-        _busy = busy;
-        _failed = failed;
-        _error = error;
-      });
+  String get stands => myReservationStatusWords(l10n, item.status, waiting: _waiting);
 
-  /// Asks before the booking is cancelled, and names the [invoice] its rent stands on.
-  Future<bool> _confirmCancel(String? invoice) async {
-    final l10n = context.l10n;
-    final agreed = await showAppDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.myReservationsCancelTitle),
-        content: invoice == null
-            ? Text(l10n.myReservationsCancelBody)
-            : Text(l10n.rentalCancelOnInvoice(invoice), key: const ValueKey('my-reservation-cancel-invoice')),
-        actions: [
-          TextButton(
-            key: const ValueKey('my-reservation-cancel-keep'),
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.myReservationsKeep),
-          ),
-          FilledButton(
-            key: const ValueKey('my-reservation-cancel-confirm'),
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(l10n.myReservationsCancel),
-          ),
-        ],
-      ),
-    );
-    return agreed ?? false;
+  MeStanding get standing => switch (item.status) {
+    ReservationStatus.cancelled => MeStanding.over,
+    ReservationStatus.reserved when _waiting => MeStanding.waiting,
+    _ when !item.endsAt.isAfter(now) => MeStanding.past,
+    ReservationStatus.checkedIn => MeStanding.here,
+    ReservationStatus.completed || ReservationStatus.released => MeStanding.past,
+    ReservationStatus.reserved => MeStanding.settled,
+  };
+
+  /// Whether it is still to come, so that it can be given back.
+  bool get open => item.status == ReservationStatus.reserved && item.endsAt.isAfter(now);
+
+  bool get canCheckIn => open && DateUtils.isSameDay(entry.day, entry.wall(now));
+
+  /// [instant] on the wall clock of its business.
+  String at(DateTime instant) => format.wallTime(entry.wall(instant));
+
+  /// Its last day, where that is another one than its first; a booking that ends at midnight ends on the day before.
+  DateTime? get lastDay {
+    final last = entry.wall(item.endsAt.subtract(const Duration(microseconds: 1)));
+    return DateUtils.isSameDay(last, entry.day) ? null : last;
   }
 
-  Future<void> _run(_Act act) async {
-    final e = widget.entry;
-    final composer = ref.read(myReservationsComposerProvider(widget.query).notifier);
+  /// Its day and its hours.
+  String get when => '${myReservationDay(format, entry.wall(item.startsAt))}, ${at(item.startsAt)} – $until';
+
+  /// When it ends, with the day where that is another one.
+  String get until => lastDay == null
+      ? at(item.endsAt)
+      : '${myReservationDay(format, entry.wall(item.endsAt))}, ${at(item.endsAt)}';
+}
+
+/// Asks an act of the host [entry] was read from. A refusal stays in sight where it was asked.
+mixin _Acting<W extends ConsumerStatefulWidget> on ConsumerState<W> {
+  MyReservationsQuery get query;
+  MyReservationEntry get entry;
+
+  bool busy = false;
+
+  /// What was refused, and why.
+  (_Act, Object)? refused;
+
+  /// Whether it was done.
+  Future<bool> run(_Act act) async {
+    final composer = ref.read(myReservationsComposerProvider(query).notifier), l10n = context.l10n;
+    // the row may have left its tab when the answer comes, and the sheet the page
     final page = AppSnack.pageOf(context);
-    final l10n = context.l10n;
-    _set(busy: act);
+    setState(() {
+      busy = true;
+      refused = null;
+    });
     try {
       await switch (act) {
-        _Act.checkIn => composer.checkIn(e.source, e.item.id),
-        _Act.cancel => composer.cancel(e.source, e.item.id),
+        _Act.checkIn => composer.checkIn(entry.source, entry.item.id),
+        _Act.cancel => composer.cancel(entry.source, entry.item.id),
       };
     } on Object catch (error, st) {
       TraceLogger.instance.warn(
@@ -126,161 +149,78 @@ class _MyReservationCardState extends ConsumerState<MyReservationCard> {
         error: error,
         stackTrace: st,
       );
-      if (mounted) _set(failed: act, error: error);
-      return;
+      if (!mounted) return false;
+      setState(() {
+        busy = false;
+        refused = (act, error);
+      });
+      return false;
     }
-    // The row may have left this tab: the page was taken before.
     if (page.mounted) {
       AppSnack.success(page, switch (act) {
         _Act.checkIn => l10n.myReservationsCheckInDone,
         _Act.cancel => l10n.myReservationsCancelDone,
       });
     }
-    if (mounted) _set();
-  }
-
-  Future<void> _cancel() async {
-    final e = widget.entry;
-    final invoice = await ref.read(myReservationsComposerProvider(widget.query).notifier).invoiceOf(e.source, e.item.id);
-    if (!mounted) return;
-    if (await _confirmCancel(invoice) && mounted) await _run(_Act.cancel);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final e = widget.entry;
-    final item = e.item;
-    final now = ref.watch(clockProvider).now();
-    final open = item.status == ReservationStatus.reserved && item.endsAt.isAfter(now);
-    final today = e.wall(now);
-    final canCheckIn = open &&
-        e.day == DateTime(today.year, today.month, today.day);
-    final failed = _failed;
-    final error = _error;
-    final busy = _busy != null;
-    final banner = failed != null && error != null
-        ? InlineBanner(
-            key: ValueKey('my-reservation-failed-${item.id}'),
-            icon: Icons.error_outline,
-            text: _actionWords(l10n, error),
-            actionLabel: l10n.commonRetry,
-            onAction: () => _run(failed),
-          )
-        : null;
-    final actions = Wrap(
-              spacing: AppSpacing.sm,
-              children: [
-                TextButton(
-                  key: ValueKey('my-reservation-view-${item.id}'),
-                  onPressed: () => _showSheet(
-                    context,
-                    query: widget.query,
-                    entry: e,
-                  ),
-                  child: Text(l10n.myReservationsView),
-                ),
-                if (canCheckIn)
-                  TextButton(
-                    key: ValueKey('my-reservation-checkin-${item.id}'),
-                    onPressed: busy ? null : () => _run(_Act.checkIn),
-                    child: Text(l10n.myReservationsCheckIn),
-                  ),
-                if (open)
-                  TextButton(
-                    key: ValueKey('my-reservation-cancel-${item.id}'),
-                    onPressed: busy ? null : _cancel,
-                    child: Text(l10n.myReservationsCancel),
-                  ),
-              ],
-            );
-    if (widget.layout == MyReservationsLayout.table) {
-      return MyReservationTableRow(
-        key: ValueKey('my-reservation-${item.id}'),
-        entry: e,
-        actions: actions,
-        banner: banner,
-      );
-    }
-    return Card(
-      key: ValueKey('my-reservation-${item.id}'),
-      shape: myReservationsCardShape(context),
-      elevation: 0,
-      margin: const EdgeInsets.only(bottom: AppSpacing.md),
-      child: Padding(
-        padding: widget.layout.cardPadding,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _Details(entry: e),
-            if (banner != null) ...[
-              const SizedBox(height: AppSpacing.sm),
-              banner,
-            ],
-            actions,
-          ],
-        ),
-      ),
-    );
+    if (mounted) setState(() => busy = false);
+    return true;
   }
 }
 
-/// What, where, when and where it stands; the times on the workspace's
-/// own wall clock, its zone named when the device's differs.
-class _Details extends ConsumerWidget {
-  const _Details({required this.entry});
+class MyReservationCard extends ConsumerStatefulWidget {
+  const MyReservationCard({super.key, required this.entry, required this.query});
 
   final MyReservationEntry entry;
 
+  /// The composition the row belongs to: its actions go through it.
+  final MyReservationsQuery query;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final format = ref.watch(appFormatProvider);
-    final theme = Theme.of(context);
-    final item = entry.item;
-    final label = item.placeLabel.isEmpty ? l10n.myReservationsUnnamedPlace : item.placeLabel;
-    final checkedIn = item.checkedInAt;
-    final checkedOut = item.checkedOutAt;
+  ConsumerState<MyReservationCard> createState() => _MyReservationCardState();
+}
+
+class _MyReservationCardState extends ConsumerState<MyReservationCard> with _Acting {
+  @override
+  MyReservationsQuery get query => widget.query;
+  @override
+  MyReservationEntry get entry => widget.entry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n, facts = _Facts(context, ref, entry), item = entry.item;
     final zone = entry.foreignZone;
-    String at(DateTime instant) => format.wallTime(entry.wall(instant));
-    // C4 -- a compact card says when first, then what and where.
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          '${myReservationDay(format, entry.day)} · ${at(item.startsAt)}–${at(item.endsAt)}',
-          key: ValueKey('my-reservation-times-${item.id}'),
-          style: theme.textTheme.bodyLarge,
-        ),
-        if (zone != null)
-          Text(
-            l10n.myReservationsTimesIn(zone),
-            key: ValueKey('my-reservation-zone-${item.id}'),
-            style: theme.textTheme.bodySmall,
-          ),
-        const SizedBox(height: AppSpacing.xs),
-        Row(
-          children: [
-            Icon(myReservationKindIcon(item.placeKind)),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(child: Text(label, style: theme.textTheme.titleMedium)),
-            Text(
-              myReservationStatusWords(l10n, item.status,
-                  waiting: ref.watch(waitingBookingIdsProvider).contains(item.id)),
-              key: ValueKey('my-reservation-status-${item.id}'),
-              style: theme.textTheme.labelLarge,
+    return KeyedSubtree(
+      key: ValueKey('my-reservation-${item.id}'),
+      child: MeEntry(
+        key: ValueKey('my-reservation-view-${item.id}'),
+        title: facts.place,
+        hue: facts.hue,
+        standing: facts.standing,
+        from: facts.at(item.startsAt),
+        to: facts.lastDay == null ? facts.until : null,
+        lines: [
+          if (facts.lastDay != null) Text(l10n.scheduleUntil(facts.until)),
+          Text([facts.kind, item.workspaceName].where((words) => words.isNotEmpty).join(' · ')),
+          MeStandingWords(facts.stands, key: ValueKey('my-reservation-status-${item.id}'), standing: facts.standing),
+          if (zone != null)
+            Text(l10n.myReservationsTimesIn(zone), key: ValueKey('my-reservation-zone-${item.id}')),
+          if (refused case (final act, final why))
+            MeLineProblem(
+              _actionWords(l10n, why),
+              key: ValueKey('my-reservation-failed-${item.id}'),
+              action: l10n.commonRetry,
+              onAction: () => run(act),
             ),
-          ],
-        ),
-        Text(
-          '${myReservationKindWords(l10n, item.placeKind)} · ${item.workspaceName}',
-          style: theme.textTheme.bodySmall,
-        ),
-        if (checkedIn != null)
-          Text(l10n.myReservationsCheckedInAt(at(checkedIn)), style: theme.textTheme.bodySmall),
-        if (checkedOut != null)
-          Text(l10n.myReservationsCheckedOutAt(at(checkedOut)), style: theme.textTheme.bodySmall),
-      ],
+        ],
+        button: facts.canCheckIn
+            ? FilledButton.tonal(
+                key: ValueKey('my-reservation-checkin-${item.id}'),
+                onPressed: busy ? null : () => run(_Act.checkIn),
+                child: Text(l10n.myReservationsCheckIn),
+              )
+            : null,
+        onTap: () => _showSheet(context, query: query, entry: entry),
+      ),
     );
   }
 }
@@ -308,52 +248,160 @@ class _ViewSheet extends ConsumerStatefulWidget {
   ConsumerState<_ViewSheet> createState() => _ViewSheetState();
 }
 
-class _ViewSheetState extends ConsumerState<_ViewSheet> {
+class _ViewSheetState extends ConsumerState<_ViewSheet> with _Acting {
   late Future<MyReservationItem> _read = _load();
 
+  @override
+  MyReservationsQuery get query => widget.query;
+  @override
+  MyReservationEntry get entry => widget.entry;
+
   Future<MyReservationItem> _load() => ref
-      .read(myReservationsComposerProvider(widget.query).notifier)
-      .view(widget.entry.source, widget.entry.item.id);
+      .read(myReservationsComposerProvider(query).notifier)
+      .view(entry.source, entry.item.id);
+
+  /// Does [act] and puts the sheet away: the list says what the booking is now.
+  Future<void> _do(_Act act) async {
+    if (await run(act) && mounted) Navigator.of(context).pop();
+  }
+
+  Future<void> _cancel(_Facts facts) async {
+    final invoice =
+        await ref.read(myReservationsComposerProvider(query).notifier).invoiceOf(entry.source, entry.item.id);
+    if (!mounted) return;
+    if (await _agrees(facts, invoice) && mounted) await _do(_Act.cancel);
+  }
+
+  /// Asks before the booking is cancelled: which one it is, and the [invoice] its rent stands on.
+  Future<bool> _agrees(_Facts facts, String? invoice) async {
+    final l10n = context.l10n;
+    final agreed = await showAppDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.myReservationsCancelTitle),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: MeSpace.s3,
+            children: [
+              Text(
+                '${[facts.place, facts.item.workspaceName].where((words) => words.isNotEmpty).join(' · ')}\n${facts.when}',
+              ),
+              if (invoice == null)
+                Text(l10n.myReservationsCancelBody)
+              else
+                Text(l10n.rentalCancelOnInvoice(invoice), key: const ValueKey('my-reservation-cancel-invoice')),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            key: const ValueKey('my-reservation-cancel-keep'),
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.myReservationsKeep),
+          ),
+          FilledButton(
+            key: const ValueKey('my-reservation-cancel-confirm'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.myReservationsCancel),
+          ),
+        ],
+      ),
+    );
+    return agreed ?? false;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return SafeArea(
-      child: Padding(
-        key: const ValueKey('my-reservation-sheet'),
-        padding: AppSpacing.gutterAll,
-        child: FutureBuilder<MyReservationItem>(
-          future: _read,
-          builder: (context, snapshot) {
-            final fresh = snapshot.data;
-            final error = snapshot.error;
-            if (fresh != null) {
-              return _Details(
-                entry: MyReservationEntry(
-                  item: fresh,
-                  source: widget.entry.source,
-                  zone: widget.entry.zone,
-                ),
-              );
-            }
-            if (error != null) {
-              return InlineBanner(
+    // what the list says of it, until its host has answered
+    final listed = _Facts(context, ref, entry);
+    return FutureBuilder<MyReservationItem>(
+      future: _read,
+      builder: (context, read) => _sheet(context, listed.with_(read.data), read),
+    );
+  }
+
+  Widget _sheet(BuildContext context, _Facts facts, AsyncSnapshot<MyReservationItem> read) {
+    final l10n = context.l10n, gone = read.error;
+    return MeSheet(
+      key: const ValueKey('my-reservation-sheet'),
+      title: facts.place,
+      face: MeFace.sign(myReservationKindIcon(facts.item.placeKind), hue: facts.hue),
+      closeKey: const ValueKey('my-reservation-sheet-close'),
+      reading: read.connectionState != ConnectionState.done,
+      button: gone == null && facts.open ? _acts(l10n, facts) : null,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(vertical: MeSpace.s2),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (gone != null)
+              MeNotice(
                 key: const ValueKey('my-reservation-sheet-failed'),
                 icon: Icons.error_outline,
-                text: _actionWords(l10n, error),
-                actionLabel: l10n.commonRetry,
+                text: _actionWords(l10n, gone),
+                action: l10n.commonRetry,
                 onAction: () {
                   final again = _load();
                   setState(() {
                     _read = again;
                   });
                 },
-              );
-            }
-            return const LinearProgressIndicator();
-          },
+              )
+            else
+              ..._said(l10n, facts),
+            if (refused case (final act, final why))
+              MeNotice(
+                key: ValueKey('my-reservation-failed-${entry.item.id}'),
+                icon: Icons.error_outline,
+                text: _actionWords(l10n, why),
+                action: l10n.commonRetry,
+                onAction: () => unawaited(_do(act)),
+              ),
+          ],
         ),
       ),
     );
   }
+
+  List<Widget> _said(AppLocalizations l10n, _Facts facts) {
+    final item = facts.item, zone = facts.entry.foreignZone, t = MeTokens.of(context);
+    return [
+      MeFact(
+        Icons.schedule,
+        facts.when,
+        key: ValueKey('my-reservation-times-${item.id}'),
+      ),
+      if (zone != null) MeFact(Icons.public, l10n.myReservationsTimesIn(zone)),
+      MeFact(Icons.storefront_outlined, item.workspaceName),
+      if (facts.kind.isNotEmpty) MeFact(Icons.label_outline, facts.kind),
+      MeFact(
+        facts.standing.sign ?? Icons.event_available_outlined,
+        facts.stands,
+        color: facts.standing == MeStanding.here ? t.states.success : null,
+      ),
+      if (item.checkedInAt case final at?) MeFact(Icons.login_rounded, l10n.myReservationsCheckedInAt(facts.at(at))),
+      if (item.checkedOutAt case final at?) MeFact(Icons.logout_rounded, l10n.myReservationsCheckedOutAt(facts.at(at))),
+    ];
+  }
+
+  Widget _acts(AppLocalizations l10n, _Facts facts) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: MeSpace.s2,
+    children: [
+      if (facts.canCheckIn)
+        FilledButton(
+          key: const ValueKey('my-reservation-sheet-checkin'),
+          onPressed: busy ? null : () => _do(_Act.checkIn),
+          child: Text(l10n.myReservationsCheckIn),
+        ),
+      OutlinedButton(
+        key: ValueKey('my-reservation-cancel-${entry.item.id}'),
+        onPressed: busy ? null : () => unawaited(_cancel(facts)),
+        child: Text(l10n.myReservationsCancel),
+      ),
+    ],
+  );
 }

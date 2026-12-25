@@ -4,6 +4,10 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/ui/me_kit/me_entry.dart';
+import '../../../../core/ui/me_kit/me_face.dart';
+import '../../../../core/ui/me_kit/me_source_chip.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../workspace/domain/workspace.dart';
 import '../../../workspace/presentation/widgets/workspace_avatar.dart';
 
@@ -55,6 +59,33 @@ class WorkspacePairCard extends StatelessWidget {
         ]),
       )),
     );
+    if (theme.extension<MeTokens>() case final t?) {
+      final hue = t.sourceHueOf(prod.id);
+      return MeEntry(
+        key: ValueKey('profile-pair-${dev.pairId}'),
+        title: dev.name,
+        hue: hue,
+        open: active,
+        face: MeFace.business(dev.name, hue: hue),
+        lines: [
+          if (roleLabel case final role?) Text(role),
+          MeChips(
+            children: [
+              for (final (side, word, key, here) in [
+                (prod, l10n.meRealBusiness, 'profile-pair-prod-${dev.pairId}', prodActive),
+                (dev, l10n.meTestBusiness, 'profile-pair-dev-${dev.pairId}', devActive),
+              ])
+                MeSourceChip(
+                  chipKey: ValueKey(key),
+                  label: word,
+                  selected: here,
+                  onSelected: () => onSelect(side.id),
+                ),
+            ],
+          ),
+        ],
+      );
+    }
     final devLabel = l10n.environmentDev;
     final prodLabel = l10n.environmentProd;
     return Card(

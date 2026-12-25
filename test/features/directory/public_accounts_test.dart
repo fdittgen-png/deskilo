@@ -8,6 +8,7 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
 import 'package:deskilo/core/public_network/public_network_negotiator.dart';
 import 'package:deskilo/core/ui/kit/form_scroll.dart';
+import 'package:deskilo/core/ui/me_kit/me_entry.dart';
 import 'package:deskilo/features/auth/presentation/screens/auth_screen.dart';
 import 'package:deskilo/features/directory/domain/directory_location.dart';
 import 'package:deskilo/features/directory/domain/discovery_paging.dart';
@@ -349,9 +350,9 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Run by a person'), findsOneWidget);
+      final told = find.descendant(of: find.byType(PublicWorkspaceView), matching: find.byType(ListView));
       await tester.scrollUntilVisible(find.text('Alice'), 200,
-          scrollable: find.descendant(of: find.byType(PublicWorkspaceView),
-              matching: find.byType(Scrollable)).first);
+          scrollable: find.descendant(of: told, matching: find.byType(Scrollable)).first);
       expect(find.text('Alice'), findsOneWidget);
       expect(find.text('Owner'), findsOneWidget);
     },
@@ -474,11 +475,17 @@ void main() {
       // #1823 — this server's opt-in became the audiences in Me; only a
       // linked server keeps a switch of its own.
       expect(find.byType(SwitchListTile), findsNothing);
+      final more = find.byKey(const ValueKey('account-messenger-more'));
+      await tester.tap(more);
+      await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('portal-visibility-link')), findsOneWidget);
+      expect(find.byType(Switch), findsNothing, reason: 'nor in the menu that leads there');
+      await tester.tap(more);
+      await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), 'Alice');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(ListTile, 'Alice'));
+      await tester.tap(find.widgetWithText(MeEntry, 'Alice'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), 'Hello from my account');
       await tester.tap(find.byTooltip('Send'));

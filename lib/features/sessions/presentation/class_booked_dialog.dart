@@ -50,11 +50,13 @@ DateTime? _zoneWall(DateTime instant, String? zone) {
   );
 }
 
-/// When [row] takes place on the clock of its business, where the reader of [format] has another; null where they agree or
-/// its zone is not known.
+/// When [row] takes place on the clock of its business, where the reader of [format] has another; null where both read the
+/// same or its zone is not known.
 String? classTimeThere(BuildContext context, AppFormat format, ClassListing row) {
-  final there = _zoneWall(row.start, row.timeZone), here = format.wall(row.start);
-  if (there == null || (there.day, there.hour, there.minute) == (here.day, here.hour, here.minute)) return null;
+  final there = _zoneWall(row.start, row.timeZone);
+  if (there == null) return null;
+  final sameDay = format.date(row.start) == format.calendarDay(there);
+  if (sameDay && format.time(row.start) == format.wallTime(there)) return null;
   final words = classBookedWords(context, format, row);
   return [words.when, ?words.zone].join('\n');
 }

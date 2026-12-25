@@ -560,15 +560,22 @@ Future<List<RoomClass>> _demoRoomClasses(
 ];
 
 /// Whether the Demo's person books for anyone, as the server decides it from their rights.
-bool _booksForAnyone(Ref ref) => ref.read(myPermissionsProvider).any(
+bool _booksForAnyone(Ref ref) => _allowsAnyone(ref.read(myPermissionsProvider));
+
+bool _allowsAnyone(Iterable<WorkspacePermission> held) => held.any(
   (p) => p == WorkspacePermission.manageReservations || p == WorkspacePermission.manageServices,
 );
 
 /// [booking] with its teachers named as the server names them to the Demo's person, from the practitioners as they are now.
-DemoSessionBooking _bookingNamedFor(Ref ref, DemoSessionBooking booking) => booking
-  ..namesEveryTeacher = (() => _booksForAnyone(ref))
-  ..booksForAnyone = (() => _booksForAnyone(ref))
-  ..practitionersNow = ((ws) => ref.read(sessionResourceRepositoryProvider).practitioners(ws));
+/// The book is kept while the providers that hand it out come and go: it asks their scope, never one of them.
+DemoSessionBooking _bookingNamedFor(Ref ref, DemoSessionBooking booking) {
+  final scope = ref.container;
+  bool anyone() => _allowsAnyone(scope.read(myPermissionsProvider));
+  return booking
+    ..namesEveryTeacher = anyone
+    ..booksForAnyone = anyone
+    ..practitionersNow = ((ws) => scope.read(sessionResourceRepositoryProvider).practitioners(ws));
+}
 
 /// The desk's sales and grants, in memory.
 InMemorySessionDeskTasks _demoDeskTasksOf(Ref ref) => switch (ref.watch(deskTasksPortProvider)) {
