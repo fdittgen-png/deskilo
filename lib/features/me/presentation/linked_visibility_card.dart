@@ -23,6 +23,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../core/ui/open_modal.dart';
+import '../../../core/ui/row_sign.dart';
 import '../../../core/ui/server_label.dart';
 import '../domain/visibility.dart';
 import '../providers/legacy_visibility_draft.dart';
@@ -42,13 +43,13 @@ class LinkedVisibilityCard extends ConsumerWidget {
     final draft = ref.watch(legacyVisibilityDraftProvider);
     final urls = [for (final source in sources) source.endpoint.url];
     final shown = urls.contains(draft.source) ? draft.source! : urls.first;
-    return Card(
+    return KeyedSubtree(
       key: const ValueKey('me-linked-visibility-card'),
-      margin: AppSpacing.gutterAll,
       child: ExpansionTile(
         key: const ValueKey('visibility-legacy'),
+        leading: const RowSign(Icons.dns_outlined),
         title: Text(words.visibilityLegacyTitle),
-        subtitle: Text(words.visibilityLegacyIntro),
+        subtitle: Text(words.visibilityLegacyIntro, style: ListTileTheme.of(context).subtitleTextStyle),
         childrenPadding: const EdgeInsets.only(bottom: AppSpacing.sm),
         expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -254,7 +255,7 @@ class _LegacyAccount extends ConsumerWidget {
           ])
             ListTile(
               key: ValueKey('linked-visibility-field-${field.wire}'),
-              leading: Icon(visibilityFieldIcon(field)),
+              leading: RowSign(visibilityFieldIcon(field)),
               title: Text(visibilityFieldLabel(words, field)),
               subtitle: Text(draft.field == field
                   ? words.visibilityLegacyUnsaved(

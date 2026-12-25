@@ -74,6 +74,14 @@ ThemeData meThemeFrom(ThemeData base) {
       titleTextStyle: text.bodyLarge?.copyWith(color: t.text),
       subtitleTextStyle: text.bodySmall?.copyWith(color: t.secondaryText),
     ),
+    // what stands behind a line opens under it, with no rule around the two
+    expansionTileTheme: ExpansionTileThemeData(
+      shape: const RoundedRectangleBorder(borderRadius: MeRadius.entryAll),
+      collapsedShape: const RoundedRectangleBorder(borderRadius: MeRadius.entryAll),
+      textColor: t.text,
+      iconColor: t.secondaryText,
+      collapsedIconColor: t.secondaryText,
+    ),
     // a field is a frame on the surface; a search, which says so itself, is a filled pill
     inputDecorationTheme: derived.inputDecorationTheme.copyWith(
       filled: true,

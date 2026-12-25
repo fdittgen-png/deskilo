@@ -19,12 +19,14 @@ import '../../../core/backend/backend_settings.dart';
 import '../../../core/backend/connected_installations.dart';
 import '../../../core/backend/identity_connect.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/inline_banner.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_face.dart';
+import '../../../core/ui/me_kit/me_peek.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../directory/presentation/connect_with_identity_sheet.dart';
 import '../../directory/presentation/connection_outcome_text.dart';
@@ -140,22 +142,19 @@ class _CreateHostSheetState extends ConsumerState<CreateHostSheet> {
     final hosts = ref.watch(workspaceHostsProvider);
     final here = ListTile(
       key: const ValueKey('create-host-here'),
-      leading: const Icon(Icons.home_work_outlined),
+      leading: const MeFace.sign(Icons.home_work_outlined),
       title: Text(l10n.createHostHere),
       subtitle: Text(l10n.createHostHereDetail),
       enabled: _busy == null,
       onTap: () => Navigator.of(context).pop('/onboarding'),
     );
-    return SafeArea(
+    return MeSheet(
+      title: l10n.createHostTitle,
       child: SingleChildScrollView(
-        padding: AppSpacing.lgAll,
+        padding: const EdgeInsets.only(bottom: MeSpace.s4),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.createHostTitle,
-                style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: AppSpacing.md),
             // #3913 — the hosts this version could not read, counted.
             UnreadableRowsNotice.area(workspaceHostsArea),
             if (_message case final message?)
@@ -198,7 +197,7 @@ class _CreateHostSheetState extends ConsumerState<CreateHostSheet> {
     final available = host.state == WorkspaceHostState.available;
     return ListTile(
       key: ValueKey('create-host-${host.installationId}'),
-      leading: const Icon(Icons.dns_outlined),
+      leading: const MeFace.sign(Icons.dns_outlined),
       title: Text(host.host),
       subtitle: Text(stateText(l10n, host.state)),
       enabled: available && _busy == null,

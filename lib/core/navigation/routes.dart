@@ -70,6 +70,8 @@ abstract final class Routes {
   static const legalIdentity = '/legal-identity';
   static const library = '/library';
   static const linkedAccounts = '/linked-accounts';
+  static const mePersonalInfo = '/me/account/personal';
+  static const meFormats = '/me/formats';
   static const me = '/me';
   static const meTabMe = '/me?tab=me';
   static const meTabMessages = '/me?tab=messages';

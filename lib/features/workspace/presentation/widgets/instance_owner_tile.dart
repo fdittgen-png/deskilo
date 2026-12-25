@@ -10,6 +10,7 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
+import '../../../../core/ui/row_sign.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/instance_responsibles.dart';
 import '../../providers/instance_providers.dart';
@@ -35,7 +36,7 @@ class InstanceOwnerTile extends ConsumerWidget {
         : info.owners.map((o) => o.name).join(', ');
     return ListTile(
       key: const ValueKey('instance-owner-tile'),
-      leading: const Icon(Icons.verified_user_outlined),
+      leading: const RowSign(Icons.verified_user_outlined),
       title: Text(l10n.instanceOwnerTitle),
       subtitle: Text(subtitle),
       trailing: const Icon(Icons.chevron_right),
@@ -174,7 +175,7 @@ class _InstanceOwnerSheetState extends ConsumerState<InstanceOwnerSheet> {
     return ListTile(
       key: ValueKey('instance-person-$keyId'),
       contentPadding: EdgeInsets.zero,
-      leading: const Icon(Icons.person_outline),
+      leading: const RowSign(Icons.person_outline),
       title: Text(who.name),
       subtitle: Text(who.email),
       trailing: Row(

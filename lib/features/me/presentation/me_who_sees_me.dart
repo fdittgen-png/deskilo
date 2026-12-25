@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4921 S5 -- Me › Who sees me: each part of the profile with its own dial of audiences, and the public card that
-// follows every saved change, for the viewer the person picks. Wide, the card stands beside the parts (60:40); narrow,
-// it follows them. A change goes through the one checked save of every "who sees me" editor (chooseAudience): widening
+// follows every saved change, for the viewer the person picks. Wide, the page has the card beside the parts; narrow, it
+// follows them. A change goes through the one checked save of every "who sees me" editor (chooseAudience): widening
 // asks first, a conflict shows the saved value beside the change, a home without the checked writer says so.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/backend/backend_settings.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_card.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../domain/visibility.dart';
 import '../providers/me_providers.dart';
@@ -23,7 +23,10 @@ import 'visibility_editing.dart';
 import 'visibility_flow.dart';
 
 class MeWhoSeesMe extends ConsumerWidget {
-  const MeWhoSeesMe({super.key});
+  const MeWhoSeesMe({super.key, this.card = true});
+
+  /// Whether the person as others see them follows the parts; where there is room for it the page shows them beside.
+  final bool card;
 
   /// The parts in the order a person thinks of them: who I am, what I do, how to reach me, where I am, who may
   /// write to me, and what a business I work for learns.
@@ -49,20 +52,14 @@ class MeWhoSeesMe extends ConsumerWidget {
     final editing = VisibilityEditing(ref);
     final spaceName = editing.spaceNamer(context, answered: answered);
 
-    final parts = Column(
+    return Column(
+      key: const ValueKey('me-who-sees-me'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l10n.visibilityTitle,
-          style: text.headlineSmall?.meDisplay.copyWith(color: t.text),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(MeSpace.s4, 0, MeSpace.s4, MeSpace.s2),
+          child: Text(l10n.visibilityIntro, style: text.bodySmall?.copyWith(color: t.secondaryText)),
         ),
-        const SizedBox(height: MeSpace.s1),
-        Text(
-          l10n.visibilityIntro,
-          style: text.bodyMedium?.copyWith(color: t.secondaryText),
-        ),
-        if (home != null && home.isNotEmpty) VisibilityHomeTile(home: home),
-        const SizedBox(height: MeSpace.s3),
         if (read.hasError)
           ReadFailureBanner(
             key: const ValueKey('visibility-unavailable'),
@@ -71,79 +68,33 @@ class MeWhoSeesMe extends ConsumerWidget {
           )
         else if (read.value case final visibility?)
           for (final field in _parts)
-            Padding(
-              padding: const EdgeInsets.only(bottom: MeSpace.s3),
-              child: MeAudienceDial(
-                field: field,
-                visibility: visibility,
-                question: switch (field) {
-                  VisibilityField.contactChannels => l10n.visibilityAskContact,
-                  VisibilityField.reachability => l10n.visibilityAskWrite,
-                  _ => null,
-                },
-                note: switch (field) {
-                  VisibilityField.identity => l10n.meAudienceAlways,
-                  VisibilityField.busyTimes => l10n.visibilityBusyTimesNote,
-                  _ => null,
-                },
-                onEditAbout: field == VisibilityField.about
-                    ? () => editing.editAbout(context, visibility)
-                    : null,
-                onPick: (audience) => _change(
-                  context,
-                  ref,
-                  visibility,
-                  field,
-                  audience,
-                  spaceName,
-                ),
-              ),
+            MeAudienceDial(
+              field: field,
+              visibility: visibility,
+              question: switch (field) {
+                VisibilityField.contactChannels => l10n.visibilityAskContact,
+                VisibilityField.reachability => l10n.visibilityAskWrite,
+                _ => null,
+              },
+              note: switch (field) {
+                VisibilityField.identity => l10n.meAudienceAlways,
+                VisibilityField.busyTimes => l10n.visibilityBusyTimesNote,
+                _ => null,
+              },
+              onEditAbout: field == VisibilityField.about ? () => editing.editAbout(context, visibility) : null,
+              onPick: (audience) => _change(context, ref, visibility, field, audience, spaceName),
             )
         else
           const LoadingView(),
         // #2211 -- the one switch that shows anything to people who are not signed in.
-        Padding(
-          padding: const EdgeInsets.only(top: MeSpace.s2),
-          child: Text(
-            l10n.visibilityAskPublic,
-            style: text.labelLarge?.copyWith(color: t.text),
-          ),
-        ),
         const PublicProfileTile(),
+        if (home != null && home.isNotEmpty) VisibilityHomeTile(home: home),
+        if (card && answered)
+          const Padding(
+            padding: EdgeInsets.all(MeSpace.s4),
+            child: MeCard(child: MePublicCard()),
+          ),
       ],
-    );
-    return Padding(
-      key: const ValueKey('me-who-sees-me'),
-      padding: const EdgeInsets.all(MeSpace.s4),
-      child: LayoutBuilder(
-        builder: (context, box) =>
-            answered &&
-                WindowClass.ofWidth(box.maxWidth).atLeast(WindowClass.expanded)
-            ? Row(
-                key: const ValueKey('visibility-wide'),
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(flex: 6, child: parts),
-                  const Expanded(
-                    flex: 4,
-                    child: Padding(
-                      padding: EdgeInsetsDirectional.only(start: MeSpace.s6),
-                      child: MePublicCard(),
-                    ),
-                  ),
-                ],
-              )
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  parts,
-                  if (answered) ...[
-                    const SizedBox(height: MeSpace.s6),
-                    const MePublicCard(),
-                  ],
-                ],
-              ),
-      ),
     );
   }
 

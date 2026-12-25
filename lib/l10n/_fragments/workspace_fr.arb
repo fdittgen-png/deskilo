@@ -302,7 +302,7 @@
   "@regionalDeviceZone": {
     "description": "#711 - globalization"
   },
-  "regionalDeviceZoneHint": "Désactivé : les heures s'affichent dans le fuseau de l'espace, celui des réservations. Activé : celui de votre appareil, signalé quand il diffère.",
+  "regionalDeviceZoneHint": "Désactivé : les heures s'affichent dans le fuseau de l'entreprise, celui des réservations. Activé : celui de votre appareil, signalé quand il diffère.",
   "@regionalDeviceZoneHint": {
     "description": "#711 - globalization"
   },

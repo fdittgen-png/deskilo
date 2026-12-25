@@ -11,7 +11,9 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_peek.dart';
 import '../../../core/ui/open_modal.dart';
+import '../../../core/ui/row_sign.dart';
 import '../../../core/ui/server_label.dart';
 import '../domain/audience_space.dart';
 import '../domain/visibility.dart';
@@ -173,50 +175,35 @@ class _AudienceSheetState extends ConsumerState<AudienceSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ListTile(
-            title: Text(visibilityFieldLabel(l10n, widget.field),
-                style: Theme.of(context).textTheme.titleMedium),
-          ),
-          Flexible(
-            child: ListView(
-              shrinkWrap: true,
-              children: [
-                RadioGroup<VisibilityAudience>(
-                  key: const ValueKey('visibility-card-radio-group'),
-                  groupValue: _audience,
-                  onChanged: (a) => setState(() => _audience = a ?? _audience),
-                  child: Column(
-                    children: [
-                      for (final audience in widget.field.allowedAudiences)
-                        RadioListTile<VisibilityAudience>(
-                          key: ValueKey('visibility-audience-${audience.wire}'),
-                          value: audience,
-                          title: Text(audienceLabel(l10n, audience)),
-                        ),
-                    ],
-                  ),
-                ),
-                if (_audience == VisibilityAudience.chosenSpaces)
-                  ..._spaces(context),
-              ],
+    return MeSheet(
+      title: visibilityFieldLabel(l10n, widget.field),
+      button: FilledButton(
+        key: const ValueKey('visibility-save'),
+        onPressed: _choice.incomplete ? null : () => Navigator.of(context).pop(_choice),
+        child: Text(l10n.commonSave),
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            RadioGroup<VisibilityAudience>(
+              key: const ValueKey('visibility-card-radio-group'),
+              groupValue: _audience,
+              onChanged: (a) => setState(() => _audience = a ?? _audience),
+              child: Column(
+                children: [
+                  for (final audience in widget.field.allowedAudiences)
+                    RadioListTile<VisibilityAudience>(
+                      key: ValueKey('visibility-audience-${audience.wire}'),
+                      value: audience,
+                      title: Text(audienceLabel(l10n, audience)),
+                    ),
+                ],
+              ),
             ),
-          ),
-          Padding(
-            padding: AppSpacing.gutterAll,
-            child: FilledButton(
-              key: const ValueKey('visibility-save'),
-              onPressed: _choice.incomplete
-                  ? null
-                  : () => Navigator.of(context).pop(_choice),
-              child: Text(l10n.commonSave),
-            ),
-          ),
-        ],
+            if (_audience == VisibilityAudience.chosenSpaces) ..._spaces(context),
+          ],
+        ),
       ),
     );
   }
@@ -233,9 +220,9 @@ class VisibilityHomeTile extends StatelessWidget {
     final l10n = context.l10n;
     return ExpansionTile(
       key: const ValueKey('visibility-home'),
-      leading: const Icon(Icons.home_outlined),
+      leading: const RowSign(Icons.home_outlined),
       title: Text(l10n.visibilityHomePlain),
-      subtitle: Text(l10n.visibilityHomeDetails),
+      subtitle: Text(l10n.visibilityHomeDetails, style: ListTileTheme.of(context).subtitleTextStyle),
       children: [
         ListTile(
           key: const ValueKey('visibility-home-detail'),

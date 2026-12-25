@@ -3,7 +3,7 @@
   "@instanceOwnerTitle": {
     "description": "#1829 instance owner"
   },
-  "instanceOwnerHelp": "This installation is shared by all its workspaces. The instance owner answers for it: contact them about anything that concerns the whole installation, such as assistants.",
+  "instanceOwnerHelp": "This installation is shared by all its businesses. The instance owner answers for it: contact them about anything that concerns the whole installation, such as assistants.",
   "@instanceOwnerHelp": {
     "description": "#1829 instance owner"
   },
@@ -35,7 +35,7 @@
   "@instanceDelegatesNone": {
     "description": "#1829 instance owner"
   },
-  "instanceDelegatesHelp": "A delegate can run the installation-wide setup for assistants. Delegates cannot delegate further and see no other workspace.",
+  "instanceDelegatesHelp": "A delegate can run the installation-wide setup for assistants. Delegates cannot delegate further and see no other business.",
   "@instanceDelegatesHelp": {
     "description": "#1829 instance owner"
   },

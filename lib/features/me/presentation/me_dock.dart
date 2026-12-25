@@ -14,8 +14,8 @@ import '../../profile/presentation/widgets/personal_avatar.dart';
 import '../../profile/providers/profile_providers.dart' show myProfileProvider;
 import 'me_shell.dart' show MeTab;
 
-/// One entry of the avatar menu: its key, icon, label and what it does.
-typedef MeMenuEntry = ({String key, IconData icon, String label, VoidCallback onSelected});
+/// One entry of the avatar menu: its key, icon, label, whether its page is open and what it does.
+typedef MeAvatarEntry = ({String key, IconData icon, String label, bool open, VoidCallback onSelected});
 
 /// The dock: [compact] is the rail of a medium window.
 class MeDock extends StatelessWidget {
@@ -40,7 +40,7 @@ class MeDock extends StatelessWidget {
   final bool avatarSelected;
   final int unread;
   final ValueChanged<MeTab> onOpen;
-  final List<MeMenuEntry> menu;
+  final List<MeAvatarEntry> menu;
   final bool compact;
 
   @override
@@ -85,7 +85,9 @@ class MeDock extends StatelessWidget {
                                   Padding(
                                     padding: const EdgeInsets.only(bottom: MeSpace.s1),
                                     child: _DockItem(
-                                      tab: tab,
+                                      itemKey: tab.destinationKey,
+                                      icon: tab.icon,
+                                      selectedIcon: tab.selectedIcon,
                                       label: compact ? tab.compactLabel(l10n) : tab.destinationLabel(l10n),
                                       height: itemHeight,
                                       selected: tab == current,
@@ -144,9 +146,10 @@ class _GlidingPill extends StatelessWidget {
 
 /// The destination's glyph, with the unread count on Messages, a little lift on hover and a pop when chosen.
 class _Glyph extends StatelessWidget {
-  const _Glyph({required this.tab, required this.selected, required this.unread, required this.lifted});
+  const _Glyph({required this.icon, required this.selectedIcon, required this.selected, required this.unread, required this.lifted});
 
-  final MeTab tab;
+  final IconData icon;
+  final IconData? selectedIcon;
   final bool selected;
   final int unread;
   final bool lifted;
@@ -154,31 +157,35 @@ class _Glyph extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = MeTokens.of(context);
-    final icon = Icon(selected ? tab.selectedIcon ?? tab.icon : tab.icon, color: selected ? t.accent : t.secondaryText);
+    final sign = Icon(selected ? selectedIcon ?? icon : icon, color: selected ? t.accent : t.secondaryText);
     return AnimatedScale(
       duration: MeMotion.quickOf(context),
       curve: MeMotion.playfulCurve,
       scale: selected || lifted ? MeMotion.liftScale : 1,
       child: unread > 0
-          ? Badge.count(count: unread, maxCount: 99, backgroundColor: t.accent, textColor: t.onAccent, child: icon)
-          : icon,
+          ? Badge.count(count: unread, maxCount: 99, backgroundColor: t.accent, textColor: t.onAccent, child: sign)
+          : sign,
     );
   }
 }
 
-/// A destination of the dock.
+/// A destination of the dock, or in the drawer an entry of the avatar's menu.
 class _DockItem extends StatefulWidget {
   const _DockItem({
-    required this.tab,
+    required this.itemKey,
+    required this.icon,
     required this.label,
-    required this.height,
     required this.selected,
-    required this.unread,
-    required this.compact,
     required this.onTap,
+    this.selectedIcon,
+    this.height = MeLayout.minTarget,
+    this.unread = 0,
+    this.compact = false,
   });
 
-  final MeTab tab;
+  final String itemKey;
+  final IconData icon;
+  final IconData? selectedIcon;
   final String label;
   final double height;
   final bool selected;
@@ -208,12 +215,12 @@ class _DockItemState extends State<_DockItem> {
       overflow: TextOverflow.ellipsis,
       maxLines: 1,
     );
-    final glyph = _Glyph(tab: widget.tab, selected: selected, unread: widget.unread, lifted: _lifted);
+    final glyph = _Glyph(icon: widget.icon, selectedIcon: widget.selectedIcon, selected: selected, unread: widget.unread, lifted: _lifted);
     return Semantics(
       selected: selected,
       button: true,
       child: InkWell(
-        key: ValueKey(widget.tab.destinationKey),
+        key: ValueKey(widget.itemKey),
         borderRadius: MeRadius.controlAll,
         hoverColor: t.subtle,
         onTap: widget.onTap,
@@ -227,6 +234,65 @@ class _DockItemState extends State<_DockItem> {
                 ? Column(mainAxisAlignment: MainAxisAlignment.center, children: [glyph, const SizedBox(height: MeSpace.s1), label])
                 : Row(children: [glyph, const SizedBox(width: MeSpace.s3), Expanded(child: label)]),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The dock of a phone window with a menu: it slides in over the page, and what the avatar's menu holds stands in it too.
+class MeDrawer extends StatelessWidget {
+  const MeDrawer({
+    super.key,
+    required this.tabs,
+    required this.current,
+    required this.unread,
+    required this.onOpen,
+    required this.menu,
+  });
+
+  final List<MeTab> tabs;
+
+  /// The open destination; null when an avatar-menu page is open.
+  final MeTab? current;
+  final int unread;
+  final ValueChanged<MeTab> onOpen;
+  final List<MeAvatarEntry> menu;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = MeTokens.of(context);
+    final l10n = context.l10n;
+    Widget item(Widget child) => Padding(padding: const EdgeInsets.only(bottom: MeSpace.s1), child: child);
+    return Drawer(
+      shape: const RoundedRectangleBorder(borderRadius: MeRadius.panelAll),
+      child: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.symmetric(horizontal: MeSpace.s3, vertical: MeSpace.s4),
+          children: [
+            const Padding(padding: EdgeInsets.all(MeSpace.s2), child: _Person(greet: true)),
+            const SizedBox(height: MeSpace.s6),
+            for (final tab in tabs)
+              item(DecoratedBox(
+                decoration: BoxDecoration(color: tab == current ? t.accentTint : null, borderRadius: MeRadius.controlAll),
+                child: _DockItem(
+                  itemKey: tab.destinationKey,
+                  icon: tab.icon,
+                  selectedIcon: tab.selectedIcon,
+                  label: tab.destinationLabel(l10n),
+                  selected: tab == current,
+                  unread: tab == MeTab.messages ? unread : 0,
+                  // recorder-key-exempt: the item keys its own InkWell with tab.destinationKey
+                  onTap: () => onOpen(tab),
+                ),
+              )),
+            const SizedBox(height: MeSpace.s6),
+            for (final e in menu)
+              item(DecoratedBox(
+                decoration: BoxDecoration(color: e.open ? t.accentTint : null, borderRadius: MeRadius.controlAll),
+                child: _DockItem(itemKey: e.key, icon: e.icon, label: e.label, selected: e.open, onTap: e.onSelected),
+              )),
+          ],
         ),
       ),
     );
@@ -292,7 +358,13 @@ class MeBar extends StatelessWidget {
                             borderRadius: MeRadius.controlAll,
                             onTap: () => onOpen(tab),
                             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                              _Glyph(tab: tab, selected: i == at, unread: tab == MeTab.messages ? unread : 0, lifted: false),
+                              _Glyph(
+                                icon: tab.icon,
+                                selectedIcon: tab.selectedIcon,
+                                selected: i == at,
+                                unread: tab == MeTab.messages ? unread : 0,
+                                lifted: false,
+                              ),
                               const SizedBox(height: MeSpace.s1),
                               Text(
                                 tab.compactLabel(l10n),
@@ -321,24 +393,16 @@ class MeBar extends StatelessWidget {
 /// How the person's avatar shows: the ring alone (the phone's header, the rail) or with the greeting (the dock's head).
 enum MeAvatarVariant { ring, greeting }
 
-/// The person, first: their avatar in the accent-gradient ring, and on the dock a greeting by their first name. It opens
-/// the avatar menu (the account, my data, help).
-class MeAvatarMenu extends ConsumerWidget {
-  const MeAvatarMenu({super.key, required this.entries, this.selected = false, this.variant = MeAvatarVariant.ring});
+/// The person: their avatar in the accent-gradient ring, and with [greet] their first name beside it.
+class _Person extends ConsumerWidget {
+  const _Person({required this.greet});
 
-  final List<MeMenuEntry> entries;
-
-  /// Whether an avatar-menu page is open: the avatar is then the selected item.
-  final bool selected;
-  final MeAvatarVariant variant;
+  final bool greet;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = MeTokens.of(context);
     final l10n = context.l10n;
-    final first = (ref.watch(myProfileProvider).value?.displayName ?? '').trim().split(RegExp(r'\s+')).first;
-    final greeting = first.isEmpty ? l10n.meDockHelloNoName : l10n.meDockHello(first);
-    final greet = variant == MeAvatarVariant.greeting;
     final ring = DecoratedBox(
       decoration: BoxDecoration(gradient: t.gradient, shape: BoxShape.circle),
       child: Padding(
@@ -352,6 +416,8 @@ class MeAvatarMenu extends ConsumerWidget {
         ),
       ),
     );
+    if (!greet) return Center(child: ring);
+    final first = (ref.watch(myProfileProvider).value?.displayName ?? '').trim().split(RegExp(r'\s+')).first;
     final text = Theme.of(context).textTheme;
     final chip = DecoratedBox(
       key: const ValueKey('me-scope-badge'),
@@ -365,6 +431,39 @@ class MeAvatarMenu extends ConsumerWidget {
         ),
       ),
     );
+    return Row(children: [
+      ring,
+      const SizedBox(width: MeSpace.s3),
+      Expanded(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+          Text(
+            first.isEmpty ? l10n.meDockHelloNoName : l10n.meDockHello(first),
+            style: text.titleMedium?.copyWith(color: t.text).meDisplay,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: MeSpace.s1),
+          chip,
+        ]),
+      ),
+    ]);
+  }
+}
+
+/// The person, first: their avatar, and on the dock a greeting by their first name. It opens the avatar menu (the
+/// account, my data, help).
+class MeAvatarMenu extends StatelessWidget {
+  const MeAvatarMenu({super.key, required this.entries, this.selected = false, this.variant = MeAvatarVariant.ring});
+
+  final List<MeAvatarEntry> entries;
+
+  /// Whether an avatar-menu page is open: the avatar is then the selected item.
+  final bool selected;
+  final MeAvatarVariant variant;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = MeTokens.of(context);
+    final greet = variant == MeAvatarVariant.greeting;
     return MenuAnchor(
       menuChildren: [
         for (final e in entries)
@@ -373,7 +472,7 @@ class MeAvatarMenu extends ConsumerWidget {
       builder: (context, controller, _) => Semantics(
         button: true,
         selected: selected,
-        label: l10n.meAvatarMenu,
+        label: context.l10n.meAvatarMenu,
         excludeSemantics: true,
         child: InkWell(
           key: const ValueKey('me-profile-settings'),
@@ -388,23 +487,7 @@ class MeAvatarMenu extends ConsumerWidget {
               color: selected ? t.accentTint : meClear(t.accentTint),
               borderRadius: MeRadius.cardAll,
             ),
-            child: greet
-                ? Row(children: [
-                    ring,
-                    const SizedBox(width: MeSpace.s3),
-                    Expanded(
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                        Text(
-                          greeting,
-                          style: text.titleMedium?.copyWith(color: t.text).meDisplay,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        const SizedBox(height: MeSpace.s1),
-                        chip,
-                      ]),
-                    ),
-                  ])
-                : Center(child: ring),
+            child: _Person(greet: greet),
           ),
         ),
       ),

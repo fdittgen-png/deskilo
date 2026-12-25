@@ -118,8 +118,8 @@ class MeNarrowing extends StatelessWidget {
   );
 }
 
-/// A line of chips that scrolls sideways, named by [label] for a screen reader. The [chosen] one is brought into sight when
-/// the line is first shown: a page that is opened narrowed says by what.
+/// A line of chips that scrolls sideways, named by [label] for a screen reader. The [chosen] one is kept in sight, so that a
+/// page always says what it is narrowed by.
 class MeChipLine extends StatefulWidget {
   const MeChipLine({super.key, required this.label, required this.chips, this.chosen});
 
@@ -134,33 +134,48 @@ class MeChipLine extends StatefulWidget {
 }
 
 class _MeChipLineState extends State<MeChipLine> {
-  final _chosen = GlobalKey();
+  /// Where each chip stands, by its place in the line.
+  final _places = <GlobalKey>[];
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_chosen.currentContext case final chip?) unawaited(Scrollable.ensureVisible(chip, alignment: 0.5));
-    });
+    _show(at: Duration.zero);
   }
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    label: widget.label,
-    container: true,
-    child: EdgeFadeScroll(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4, vertical: MeSpace.s1),
-        child: Row(
-          spacing: MeSpace.s2,
-          children: [
-            for (final (i, chip) in widget.chips.indexed)
-              i == widget.chosen ? KeyedSubtree(key: _chosen, child: chip) : chip,
-          ],
+  void didUpdateWidget(MeChipLine old) {
+    super.didUpdateWidget(old);
+    if (widget.chosen != old.chosen) _show(at: MeMotion.standardOf(context));
+  }
+
+  void _show({required Duration at}) => WidgetsBinding.instance.addPostFrameCallback((_) {
+    final chosen = widget.chosen;
+    if (!mounted || chosen == null || chosen >= _places.length) return;
+    if (_places[chosen].currentContext case final chip?) {
+      unawaited(Scrollable.ensureVisible(chip, alignment: 0.5, duration: at, curve: MeMotion.standardCurve));
+    }
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    while (_places.length < widget.chips.length) {
+      _places.add(GlobalKey());
+    }
+    return Semantics(
+      label: widget.label,
+      container: true,
+      child: EdgeFadeScroll(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4, vertical: MeSpace.s1),
+          child: Row(
+            spacing: MeSpace.s2,
+            children: [for (final (i, chip) in widget.chips.indexed) KeyedSubtree(key: _places[i], child: chip)],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// What stands between two kinds of chips on one line.

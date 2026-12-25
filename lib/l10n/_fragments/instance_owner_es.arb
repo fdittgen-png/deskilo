@@ -1,6 +1,6 @@
 {
   "instanceOwnerTitle": "Propietario de la instancia",
-  "instanceOwnerHelp": "Esta instalación la comparten todos sus espacios. El propietario de la instancia responde de ella: contáctelo para todo lo que afecte a toda la instalación, como los asistentes.",
+  "instanceOwnerHelp": "Esta instalación la comparten todos sus negocios. El propietario de la instancia responde de ella: contáctelo para todo lo que afecte a toda la instalación, como los asistentes.",
   "instanceOwnerNone": "Todavía no hay propietario de la instancia.",
   "instanceOwnerCopyEmail": "Copiar la dirección de correo",
   "instanceOwnerCopied": "Dirección de correo copiada.",
@@ -8,7 +8,7 @@
   "instanceYouAreDelegate": "Usted es delegado del propietario de la instancia.",
   "instanceDelegatesTitle": "Delegados",
   "instanceDelegatesNone": "Sin delegados.",
-  "instanceDelegatesHelp": "Un delegado puede realizar la configuración de los asistentes para toda la instalación. No puede delegar a su vez ni ve ningún otro espacio.",
+  "instanceDelegatesHelp": "Un delegado puede realizar la configuración de los asistentes para toda la instalación. No puede delegar a su vez ni ve ningún otro negocio.",
   "instanceDelegateFieldLabel": "Correo electrónico de una cuenta",
   "instanceDelegateAdd": "Delegar el rol",
   "instanceDelegateWithdraw": "Retirar la delegación",

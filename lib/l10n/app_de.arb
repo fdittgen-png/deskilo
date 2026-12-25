@@ -11790,7 +11790,7 @@
   "financesDeclareTitle": "An {business} bezahlt",
   "financesDeclaredPart": "Erfasst: {recorded}. Nicht erfasst: {rest}. {reason}",
   "financesDeclaredSent": "Erfasst. {business} bestätigt es.",
-  "financesDevSection": "Entwicklungs-Spaces — Testdaten, oben nicht mitgezählt",
+  "financesDevSection": "Testbetriebe — Testdaten, oben nicht mitgezählt",
   "financesDueCalendarUnknown": "Fällig am {date} · Kalender des Unternehmens unbekannt",
   "@financesDueCalendarUnknown": {
     "description": "Me › Finances: the due line when the business's time zone is unknown, so lateness cannot be judged (#3659)",
@@ -11981,7 +11981,7 @@
   "financesSelectionOnlyStandalone": "Rechnungen ohne Monat werden zusammen bezahlt, getrennt von Monatsrechnungen.",
   "financesSelectionSummary": "{count, plural, one{1 Rechnung ausgewählt · {amount}} other{{count} Rechnungen ausgewählt · {amount}}}",
   "financesShowAmount": "Betrag anzeigen",
-  "financesSourceUnavailable": "Die Dokumente von {host} konnten gerade nicht gelesen werden; angezeigt wird, was aus Ihren anderen Räumen stammt.",
+  "financesSourceUnavailable": "Die Dokumente von {host} konnten gerade nicht gelesen werden; angezeigt wird, was aus den anderen Betrieben stammt.",
   "@financesSourceUnavailable": {
     "description": "Me › Finances: a connected host whose documents could not be read is named above the lists; the rest is complete",
     "placeholders": {
@@ -13054,7 +13054,7 @@
   "instanceDelegateWithdrawConfirm": "Entziehen",
   "instanceDelegateWithdrawTitle": "Diese Delegation entziehen?",
   "instanceDelegated": "Delegiert.",
-  "instanceDelegatesHelp": "Ein Stellvertreter kann die installationsweite Einrichtung der Assistenten durchführen. Er kann nicht weiter delegieren und sieht keinen anderen Arbeitsbereich.",
+  "instanceDelegatesHelp": "Ein Stellvertreter kann die installationsweite Einrichtung der Assistenten durchführen. Er kann nicht weiter delegieren und sieht keinen anderen Betrieb.",
   "instanceDelegatesNone": "Keine Stellvertreter.",
   "instanceDelegatesTitle": "Stellvertreter",
   "instanceDelegationWithdrawn": "Delegation entzogen.",
@@ -13205,7 +13205,7 @@
   "instanceOwnerClaimLabel": "E-Mail des Inhabers",
   "instanceOwnerCopied": "E-Mail-Adresse kopiert.",
   "instanceOwnerCopyEmail": "E-Mail-Adresse kopieren",
-  "instanceOwnerHelp": "Diese Installation wird von allen ihren Arbeitsbereichen gemeinsam genutzt. Der Instanzeigentümer ist dafür verantwortlich: Wenden Sie sich an ihn bei allem, was die ganze Installation betrifft, etwa Assistenten.",
+  "instanceOwnerHelp": "Diese Installation wird von allen ihren Betrieben gemeinsam genutzt. Der Instanzeigentümer ist dafür verantwortlich: Wenden Sie sich an ihn bei allem, was die ganze Installation betrifft, etwa Assistenten.",
   "instanceOwnerNone": "Es ist noch kein Instanzeigentümer festgelegt.",
   "instanceOwnerTitle": "Instanzeigentümer",
   "instanceProbeCheck": "Server prüfen",
@@ -15559,16 +15559,16 @@
   "journeyHowButton": "So funktioniert es",
   "journeyHowClosedMember": "Der Monat gilt als beglichen und die Rechnung bleibt für immer lesbar: Schnellansicht, PDF, Teilen.",
   "journeyHowClosedWorkspace": "Bezahlt, Restbetrag ausgebucht oder erstattet: die Rechnung wandert ins Archiv. Eine falsche Rechnung wird als fehlerhaft markiert und ersetzt — vor der Zahlung, nie danach.",
-  "journeyHowConfirmationMember": "Nichts zu tun — außer der Space hat die Zahlung für das Mitglied erfasst: dann bestätigt es sie unter Ereignisse, wenn es ein Konto hat.",
+  "journeyHowConfirmationMember": "Nichts zu tun — außer der Betrieb hat die Zahlung für das Mitglied erfasst: dann bestätigt es sie unter Ereignisse, wenn es ein Konto hat.",
   "journeyHowConfirmationWorkspace": "Ein anderer Admin bestätigt die gemeldete Zahlung; der Aussteller ordnet die verbuchte Zahlung dann der Rechnung zu (Als bezahlt markieren) — eine Validierungsregel kann die Zuordnung den Prüfern übergeben. Zu viel gezahlt? Eine Gutschrift. Zu wenig? Teilweise bezahlt, der Rest bleibt geschuldet bis zur Zahlung oder Ausbuchung.",
   "journeyHowIntro": "Vier Schritte, für jede Rechnung dieselben. Jeder sagt, wer am Zug ist.",
   "journeyHowIssuedMember": "Findet sie in der Ansicht Rechnungen: Positionen, Saldo, Fälligkeit.",
   "journeyHowIssuedWorkspace": "Stellt die Rechnung aus den erfassten Monatsdaten aus — nummeriert, signiert, unveränderlich — und teilt das PDF oder sendet die E-Rechnung.",
   "journeyHowMemberLabel": "Mitglied",
-  "journeyHowPaymentMember": "Zahlt online (sofort beglichen) oder per Überweisung und erfasst dann die Zahlung, damit der Space Bescheid weiß.",
+  "journeyHowPaymentMember": "Zahlt online (sofort beglichen) oder per Überweisung und erfasst dann die Zahlung, damit der Betrieb Bescheid weiß.",
   "journeyHowPaymentWorkspace": "Wartet auf das Geld. Nach der Frist sendet er die konfigurierten Mahnstufen — von Hand oder automatisch.",
   "journeyHowTitle": "So funktioniert die Fakturierung",
-  "journeyHowWorkspaceLabel": "Space",
+  "journeyHowWorkspaceLabel": "Betrieb",
   "journeyIssuerAdminConfirms": "{name} hat eine Zahlung von {amount} gemeldet — ein anderer Admin bestätigt sie unter Ereignisse",
   "@journeyIssuerAdminConfirms": {
     "placeholders": {
@@ -17663,6 +17663,7 @@
   "mcpUsageWorkspaceTitle": "Nutzung durch Assistenten, letzte 30 Tage",
   "meAccountInMe": "Mein Konto ist unter Ich",
   "meAccountInMeBody": "Foto, Sprache, Design und Anmeldungen gehören Ihnen – in jedem Space.",
+  "meAccountParts": "Teile dieser Seite",
   "meAddressSaveFailed": "Ihre Adresse konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
   "meAudienceAlways": "Die Betriebe, zu denen Sie gehören, sehen Ihren Namen und Ihr Foto immer. Diese Wahl gilt für alle anderen.",
   "@meAudienceAlways": {
@@ -17837,7 +17838,8 @@
   "meFunctionMessages": "Nachrichten",
   "meFunctionWithCalendar": "Mit dem Kalender ausgeblendet",
   "meFunctionsFailed": "Ihre Wahl konnte nicht gespeichert werden. Versuchen Sie es erneut.",
-  "meFunctionsIntro": "Was Ich zeigt. Blenden Sie aus, was Sie nicht nutzen: Es verschwindet auf all Ihren Geräten aus Menü und Seiten und kommt unverändert zurück, wenn Sie es wieder einblenden.",
+  "meFunctionsIntro": "Blenden Sie aus, was Sie nicht nutzen: Es verschwindet auf all Ihren Geräten aus Menü und Seiten und kommt unverändert zurück, wenn Sie es wieder einblenden.",
+  "meFunctionsTitle": "Was Ich zeigt",
   "meGreetingAfternoon": "Guten Tag, {name}",
   "meGreetingEvening": "Guten Abend, {name}",
   "meGreetingMorning": "Guten Morgen, {name}",
@@ -18983,7 +18985,7 @@
   "myMembershipPlanShare": "Ihr Tarif: ein Anteil von {share}",
   "myReservationsActionFailed": "Das hat nicht geklappt. Versuchen Sie es gleich noch einmal.",
   "myReservationsCancel": "Reservierung stornieren",
-  "myReservationsCancelBody": "Der Server seines Bereichs storniert sie. Der Platz ist dann für andere wieder frei.",
+  "myReservationsCancelBody": "Der Server des Betriebs storniert sie. Der Platz ist dann für andere wieder frei.",
   "myReservationsCancelDone": "Reservierung storniert.",
   "myReservationsCancelTitle": "Diese Reservierung stornieren?",
   "myReservationsChangePeriod": "Zeitraum ändern",
@@ -19011,13 +19013,13 @@
   "myReservationsLoadingMore": "Wird geladen…",
   "myReservationsMalformed": "Dieser Server hat in einer Form geantwortet, die diese App nicht versteht.",
   "myReservationsMisconfigured": "Dieser Server hat noch keine Einstellungen für persönliche Lesezugriffe.",
-  "myReservationsNoWorkspace": "Wählen Sie einen Space, um Ihre Reservierungen auf seinem Server zu sehen.",
+  "myReservationsNoWorkspace": "Wählen Sie einen Betrieb, um Ihre Reservierungen auf seinem Server zu sehen.",
   "myReservationsPeriodLimit": "{days, plural, one{Höchstens {days} Tag auf einmal.} other{Höchstens {days} Tage auf einmal.}}",
   "myReservationsSourceAll": "Alle Server",
   "myReservationsSourceProblem": "{source}: {problem}",
   "myReservationsSourceReading": "{source} wird gelesen…",
   "myReservationsSourceStale": "So angezeigt, wie zuletzt gelesen; es kann sich seitdem geändert haben.",
-  "myReservationsSourceUnnamed": "Ein Space-Server",
+  "myReservationsSourceUnnamed": "Der Server eines Betriebs",
   "myReservationsStatusCancelled": "Storniert",
   "myReservationsStatusCheckedIn": "Eingecheckt",
   "myReservationsStatusCompleted": "Abgeschlossen",
@@ -19029,7 +19031,7 @@
   "myReservationsTimedOut": "Dieser Server hat nicht rechtzeitig geantwortet.",
   "myReservationsTimesIn": "Uhrzeiten in {zone}",
   "myReservationsUnnamedPlace": "(Platz ohne Namen)",
-  "myReservationsUnsupported": "Dieser Server listet Reservierungen für den persönlichen Bereich noch nicht auf.",
+  "myReservationsUnsupported": "Dieser Server listet Ihre eigenen Reservierungen noch nicht auf.",
   "myReservationsView": "Ansehen",
   "mySessionFeesIntro": "Die bestätigten Abrechnungen der Stunden, die Sie gegeben haben, der neueste Monat zuerst.",
   "mySessionFeesNone": "Es wurde noch keine Abrechnung Ihrer Honorare bestätigt.",
@@ -20796,7 +20798,7 @@
   "permWriteClientRecords": "In Kundenakten schreiben",
   "personalBirthday": "Geburtstag",
   "personalBirthdayClear": "Geburtstag entfernen",
-  "personalBirthdayHelp": "Nur Sie, Personen mit Einsicht in die persönlichen Daten der Mitglieder und die Datenschutzverantwortlichen des Arbeitsbereichs können es lesen. Wer nur Rechnungen stellt, kann es nicht.",
+  "personalBirthdayHelp": "Nur Sie, Personen mit Einsicht in die persönlichen Daten der Mitglieder und die Datenschutzverantwortlichen des Betriebs können es lesen. Wer nur Rechnungen stellt, kann es nicht.",
   "personalBirthdaySaveFailed": "Ihre Angaben wurden gespeichert, der Geburtstag jedoch nicht.",
   "personalInfoCity": "Ort",
   "@personalInfoCity": {
@@ -20806,7 +20808,7 @@
   "@personalInfoCompany": {
     "description": "#886 personal-information form / feature: personalInfoCompany"
   },
-  "personalInfoCompanyScope": "Gilt für Ihr ganzes Konto, nicht für einen einzelnen Arbeitsbereich.",
+  "personalInfoCompanyScope": "Gilt für Ihr ganzes Konto, nicht für einen einzelnen Betrieb.",
   "personalInfoEmail": "E-Mail für Dokumente",
   "@personalInfoEmail": {
     "description": "#886 personal-information form / feature: personalInfoEmail"
@@ -21144,6 +21146,8 @@
   "portalConnectionFailed": "Verbindung fehlgeschlagen. Server und Anmeldedaten prüfen.",
   "portalConnections": "Verbundene Server",
   "portalConnectionsHint": "Jeder Server verwendet eine eigene Anmeldung. Trennen entfernt den gespeicherten Zugang dieses Kontos auf diesem Gerät.",
+  "portalConnectionsNone": "Kein anderer Server ist verbunden.",
+  "portalConnectionsNoneHint": "Ein Ort auf einem anderen Server erscheint in Ich, sobald Sie diesen Server verbinden.",
   "portalCopyEmail": "E-Mail kopieren",
   "portalCustomised": "Angepasst",
   "portalDescription": "Beschreibung",
@@ -21316,7 +21320,7 @@
   "privacyAdminRefuse": "Ablehnen",
   "privacyAdminStore": "Wo (ein Speicher oder eine Liste)",
   "privacyAdminTitle": "Persönliche Daten und Rechteanfragen",
-  "privacyErase": "Diesen Bereich verlassen und meine Daten löschen",
+  "privacyErase": "Diesen Betrieb verlassen und meine Daten löschen",
   "@privacyErase": {
     "description": "#719 - privacy & data"
   },
@@ -21341,7 +21345,7 @@
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
-  "privacyEraseOwner": "Ein Eigentümer übergibt den Bereich zuerst (Mitglieder & Tarife → Miteigentum).",
+  "privacyEraseOwner": "Ein Eigentümer übergibt den Betrieb zuerst (Mitglieder & Tarife → Miteigentum).",
   "@privacyEraseOwner": {
     "description": "#719 - privacy & data"
   },
@@ -21349,7 +21353,7 @@
   "@privacyErasePhraseLabel": {
     "description": "#4661 privacy: the label of the field where the erase phrase is typed."
   },
-  "privacyEraseTarget": "Dies löscht Ihre Daten nur in {space}. Ihre anderen Bereiche und andere Installationen behalten ihre eigenen Daten.",
+  "privacyEraseTarget": "Dies löscht Ihre Daten nur in {space}. Andere Betriebe und andere Installationen behalten ihre eigenen Daten.",
   "@privacyEraseTarget": {
     "description": "#2558 account rights: exact target and retention honesty",
     "placeholders": {
@@ -21358,7 +21362,7 @@
       }
     }
   },
-  "privacyErasedIn": "Ihre Daten in {space} sind gelöscht. Was der Bereich aufbewahren muss, bleibt für seine Aufbewahrungsfrist; andere Installationen sind nicht betroffen.",
+  "privacyErasedIn": "Ihre Daten in {space} sind gelöscht. Was der Betrieb aufbewahren muss, bleibt für seine Aufbewahrungsfrist; andere Installationen sind nicht betroffen.",
   "@privacyErasedIn": {
     "description": "#2558 account rights: exact target and retention honesty",
     "placeholders": {
@@ -21696,7 +21700,7 @@
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
-  "profilesSectionMine": "Ihre Arbeitsbereiche",
+  "profilesSectionMine": "Ihre Orte",
   "profilesSectionPlatform": "Plattform",
   "profilesSiteLine": "Standort: {site}",
   "@profilesSiteLine": {
@@ -23813,7 +23817,7 @@
   "@regionalDeviceZone": {
     "description": "#711 - globalization"
   },
-  "regionalDeviceZoneHint": "Aus: Zeiten in der Zone des Bereichs, in der gebucht wird. An: die Ihres Geräts, gekennzeichnet, wo sie abweicht.",
+  "regionalDeviceZoneHint": "Aus: Zeiten in der Zone des Betriebs, in der gebucht wird. An: die Ihres Geräts, gekennzeichnet, wo sie abweicht.",
   "@regionalDeviceZoneHint": {
     "description": "#711 - globalization"
   },
@@ -37177,7 +37181,7 @@
   },
   "webMcpActed": "Ein Assistent in diesem Browser: {action}",
   "webMcpDeviceSwitch": "Assistenten in diesem Browser die App nutzen lassen",
-  "webMcpDeviceSwitchHint": "Standardmäßig aus. Eingeschaltet kann ein in diesen Browser eingebauter KI-Assistent Ihre Buchungen, Rechnungen und offenen Anfragen in diesem Bereich lesen, solange die Seite geöffnet ist. Die Wahl bleibt auf diesem Gerät.",
+  "webMcpDeviceSwitchHint": "Standardmäßig aus. Eingeschaltet kann ein in diesen Browser eingebauter KI-Assistent Ihre Buchungen, Rechnungen und offenen Anfragen in dem Betrieb lesen, in dem Sie gerade sind, solange die Seite geöffnet ist. Die Wahl bleibt auf diesem Gerät.",
   "weekHalfSlotLabel": "{seat}, {day}, {half, select, morning{Vormittag} other{Nachmittag}}, {state, select, free{frei} mine{Ihre Buchung} taken{belegt} blocked{gesperrt} other{geschlossen}}",
   "welcomeLinkAction": "Was ist DesKilo?",
   "@welcomeLinkAction": {
@@ -37230,7 +37234,7 @@
     "description": "#2085 giving roles: whatYouCanDoTitle"
   },
   "whatsappFieldLabel": "WhatsApp-Nummer",
-  "whatsappHelper": "Optional. Für Mitglieder Ihrer Workspaces sichtbar, damit sie Sie über WhatsApp erreichen. Leer lassen, um die Nummer nicht mehr zu teilen.",
+  "whatsappHelper": "Optional. Für Mitglieder Ihrer Orte sichtbar, damit sie Sie über WhatsApp erreichen. Leer lassen, um die Nummer nicht mehr zu teilen.",
   "whatsappHint": "+49 151 23456789",
   "whatsappNotShared": "Nicht geteilt",
   "whatsappSaveFailed": "WhatsApp-Nummer konnte nicht gespeichert werden",

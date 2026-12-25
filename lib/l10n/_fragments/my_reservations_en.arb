@@ -33,7 +33,7 @@
   "@myReservationsForbidden": {
     "description": "#2553 My reservations: the host refused the caller (42501)."
   },
-  "myReservationsUnsupported": "This server does not list reservations for the personal space yet.",
+  "myReservationsUnsupported": "This server does not list your own reservations yet.",
   "@myReservationsUnsupported": {
     "description": "#2553 My reservations: an older host without the read."
   },
@@ -49,7 +49,7 @@
   "@myReservationsMalformed": {
     "description": "#2553 My reservations: a malformed or incompatible answer."
   },
-  "myReservationsNoWorkspace": "Choose a space to see your reservations on its server.",
+  "myReservationsNoWorkspace": "Choose a business to see your reservations on its server.",
   "@myReservationsNoWorkspace": {
     "description": "#2553 My reservations: no workspace context to read on."
   },
@@ -163,7 +163,7 @@
   "@myReservationsTimedOut": {
     "description": "#2553 C2 My reservations: one workspace host did not answer within the personal read timeout."
   },
-  "myReservationsSourceUnnamed": "A workspace server",
+  "myReservationsSourceUnnamed": "A business's server",
   "@myReservationsSourceUnnamed": {
     "description": "#2553 C2 My reservations: a workspace host whose spaces have no name the person may read."
   },
@@ -228,7 +228,7 @@
   "@myReservationsCancelTitle": {
     "description": "#2553 C3 My reservations: the question before a booking is cancelled."
   },
-  "myReservationsCancelBody": "The server of its space cancels it. The place is free again for others.",
+  "myReservationsCancelBody": "The business's server cancels it. The place is free again for others.",
   "@myReservationsCancelBody": {
     "description": "#2553 C3 My reservations: what cancelling does: the server of the booking's own space is asked."
   },

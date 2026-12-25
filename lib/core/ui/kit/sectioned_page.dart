@@ -21,10 +21,16 @@ import 'package:flutter/material.dart';
 import '../../theme/app_radius.dart';
 import '../../theme/app_spacing.dart';
 import '../adaptive/page_measures.dart';
+import '../me_kit/me_columns.dart';
+import '../me_kit/me_says.dart';
+import '../me_kit/me_tokens.dart';
 import 'bottom_action_bar.dart';
 import 'form_scroll.dart';
 import 'kit_card.dart';
 import 'kit_metrics.dart';
+
+//
+// In Me the sections stand on the page itself, as everything of the person's own does: a quiet name over its lines.
 
 /// The measures of a sectioned page.
 abstract final class SectionedPageMetrics {
@@ -140,6 +146,7 @@ class SectionedPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
+      final inMe = Theme.of(context).extension<MeTokens>() != null;
       final cards = layout == SectionLayout.cards;
       final beside = SectionedPageMetrics.beside(box.maxWidth);
       final gutter = beside ? AppSpacing.xl : AppSpacing.screenGutter;
@@ -157,14 +164,16 @@ class SectionedPage extends StatelessWidget {
             child: FormScroll(
               key: ValueKey('$id-sections'),
               controller: controller,
-              padding: EdgeInsets.fromLTRB(
+              padding: inMe
+                  ? const EdgeInsets.only(bottom: MeSpace.s6)
+                  : EdgeInsets.fromLTRB(
                 gutter,
                 AppSpacing.lg,
                 gutter,
                 AppSpacing.xl,
               ),
               children: [
-                Align(
+                if (inMe) _MeSections(page: this) else Align(
                   alignment: Alignment.topCenter,
                   child: SizedBox(
                     width: width,
@@ -203,6 +212,53 @@ class SectionedPage extends StatelessWidget {
       );
     },
   );
+}
+
+/// The sections of [page] in Me: each a heading, what it is for, and its lines on the page.
+class _MeSections extends StatelessWidget {
+  const _MeSections({required this.page});
+
+  final SectionedPage page;
+
+  @override
+  Widget build(BuildContext context) {
+    final quiet = Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText);
+    return MeReadingColumn(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final widget in page.header)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4),
+              child: DefaultTextStyle.merge(style: quiet, child: widget),
+            ),
+          for (final section in page.sections)
+            Column(
+              key: ValueKey('${page.id}-section-${section.id}'),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                MeHeading(
+                  section.title,
+                  end: section.help == null && section.action == null
+                      ? null
+                      : Row(mainAxisSize: MainAxisSize.min, children: [?section.help, ?section.action]),
+                ),
+                if (section.description case final words?)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(MeSpace.s4, 0, MeSpace.s4, MeSpace.s2),
+                    child: Text(words, style: quiet),
+                  ),
+                Padding(
+                  key: ValueKey('${page.id}-card-${section.id}'),
+                  padding: EdgeInsets.symmetric(horizontal: section.padded ? MeSpace.s4 : 0),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: section.children),
+                ),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
 }
 
 /// One section: its name and its card, in a row when [beside], stacked

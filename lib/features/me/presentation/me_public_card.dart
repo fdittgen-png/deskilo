@@ -11,6 +11,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../core/ui/me_kit/me_dial.dart';
+import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/private_value.dart';
 import '../domain/visibility.dart';
@@ -50,20 +51,17 @@ class _MePublicCardState extends ConsumerState<MePublicCard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l10n.visibilityPreviewTitle,
-          style: text.titleMedium?.meDisplay.copyWith(color: t.text),
+        Semantics(
+          header: true,
+          child: Text(l10n.visibilityPreviewTitle, style: text.titleLarge?.meDisplay.copyWith(color: t.text)),
         ),
         // #2558 -- what is saved, never a change still being made.
         Text(
           l10n.visibilitySavedPreview,
           key: const ValueKey('visibility-preview-saved'),
-          style: text.labelMedium?.copyWith(color: t.secondaryText),
+          style: text.bodySmall?.meSelected.copyWith(color: t.secondaryText),
         ),
-        Text(
-          l10n.visibilitySavedPreviewHint,
-          style: text.bodySmall?.copyWith(color: t.secondaryText),
-        ),
+        Text(l10n.visibilitySavedPreviewHint, style: text.bodySmall?.copyWith(color: t.secondaryText)),
         const SizedBox(height: MeSpace.s3),
         MeDial<PreviewAudience>(
           key: const ValueKey('me-public-card-viewer'),
@@ -138,22 +136,16 @@ class _Card extends StatelessWidget {
     return Container(
       key: const ValueKey('visibility-preview'),
       padding: const EdgeInsets.all(MeSpace.s5),
-      decoration: BoxDecoration(
-        color: t.surface,
-        borderRadius: MeRadius.panelAll,
-        border: Border.all(color: t.decorativeBorder),
-        boxShadow: MeElevation.e2(t),
-      ),
+      decoration: BoxDecoration(color: t.canvas, borderRadius: MeRadius.cardAll),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              _Avatar(
-                initial: name == null || name.isEmpty
-                    ? null
-                    : name.characters.first.toUpperCase(),
-              ),
+              if (name == null || name.isEmpty)
+                const MeFace.sign(Icons.lock_outline, size: MeSpace.s14)
+              else
+                MeFace.person(name, size: MeSpace.s14),
               const SizedBox(width: MeSpace.s4),
               Expanded(
                 child: Column(
@@ -225,37 +217,6 @@ class _Card extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// The person's initial on the accent gradient, the one place Me's gradient rings the person; a lock when the
-/// viewer does not see the name.
-class _Avatar extends StatelessWidget {
-  const _Avatar({required this.initial});
-
-  final String? initial;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = MeTokens.of(context);
-    final shown = initial;
-    return Container(
-      width: MeSpace.s14,
-      height: MeSpace.s14,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: shown == null ? null : t.gradient,
-        color: shown == null ? t.subtle : null,
-      ),
-      child: shown == null
-          ? Icon(Icons.lock_outline, color: t.secondaryText)
-          : Text(
-              shown,
-              style: Theme.of(context).textTheme.titleLarge?.meDisplay
-                  .copyWith(color: t.onAccent),
-            ),
     );
   }
 }

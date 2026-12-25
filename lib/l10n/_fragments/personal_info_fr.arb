@@ -68,5 +68,5 @@
   "@personalInfoPreview": {
     "description": "#886 personal-information form / feature: personalInfoPreview"
   },
-  "personalInfoCompanyScope": "Valable pour tout votre compte, pas pour un seul espace."
+  "personalInfoCompanyScope": "Valable pour tout votre compte, pas pour une seule entreprise."
 }

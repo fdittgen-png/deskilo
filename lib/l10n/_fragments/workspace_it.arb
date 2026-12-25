@@ -302,7 +302,7 @@
   "@regionalDeviceZone": {
     "description": "#711 - globalization"
   },
-  "regionalDeviceZoneHint": "Disattivato: gli orari nel fuso dello spazio, quello delle prenotazioni. Attivato: quello del suo dispositivo, segnalato dove differisce.",
+  "regionalDeviceZoneHint": "Disattivato: gli orari nel fuso dell'attività, quello delle prenotazioni. Attivato: quello del suo dispositivo, segnalato dove differisce.",
   "@regionalDeviceZoneHint": {
     "description": "#711 - globalization"
   },

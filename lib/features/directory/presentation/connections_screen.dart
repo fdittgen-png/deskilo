@@ -7,8 +7,14 @@ import '../../../core/backend/connected_installations.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/async_read_body.dart';
-import '../../../core/ui/kit/page_bar.dart';
+import '../../../core/ui/board/board_tools.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_columns.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_face.dart';
+import '../../../core/ui/me_kit/me_page.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import 'connection_dialog.dart';
 import 'connection_outcome_text.dart';
 
@@ -18,31 +24,30 @@ class ConnectionsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final sources = ref.watch(connectedSourcesProvider);
-    return Scaffold(
-      // #4795 slice 9 -- the page's one action, worded in its bar
-      appBar: pageBar(
-        context,
-        title: l.portalConnections,
-        actions: [
-          pageBarAction(
-            key: const ValueKey('connections-portal-connect'),
-            label: l.portalConnect,
-            onPressed: () => showConnectionTask(context),
-          ),
-        ],
-      ),
-      body: switch (sources) {
-        AsyncData(value: final rows) => ListView(
-          children: [
-            ListTile(
-              title: Text(
-                l.portalConnectionsHint,
-              ),
-            ),
-            for (final row in rows) _ConnectionTile(row),
-          ],
+    return MePage(
+      title: l.portalConnections,
+      about: Text(l.portalConnectionsHint),
+      tools: [
+        BoardTool.keyed(
+          key: const ValueKey('connections-portal-connect'),
+          icon: Icons.add_link_rounded,
+          label: l.portalConnect,
+          place: BoardToolPlace.primary,
+          onPressed: () => showConnectionTask(context),
         ),
-        AsyncError(:final error) => Center(
+      ],
+      child: switch (sources) {
+        AsyncData(value: []) => MeNothing(
+          text: l.portalConnectionsNone,
+          hint: l.portalConnectionsNoneHint,
+          icon: Icons.dns_outlined,
+        ),
+        AsyncData(value: final rows) => ListView(
+          padding: const EdgeInsets.only(bottom: MeSpace.s6),
+          children: [for (final row in rows) MeReadingColumn(child: _ConnectionTile(row))],
+        ),
+        AsyncError(:final error) => Align(
+          alignment: Alignment.topCenter,
           child: ReadFailureBanner(
             error: error,
             retryKey: const ValueKey('connections-retry'),
@@ -104,63 +109,64 @@ class _ConnectionTile extends ConsumerWidget {
       }
     }
 
-    return ListTile(
-      key: ValueKey('connection-$source'),
-      title: Text(row.endpoint.host),
-      subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(row.endpoint.url),
-          Text(
-            status,
-            key: ValueKey('connection-status-$key'),
-            style: failure == null
-                ? null
-                : TextStyle(color: Theme.of(context).colorScheme.error),
-          ),
-          if (recovery != ConnectionRecovery.none)
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: switch (recovery) {
-                ConnectionRecovery.signIn => TextButton(
-                  key: const ValueKey('connection-action-signin'),
-                  onPressed: reconnect,
-                  child: Text(l.connectionSignInAgain),
-                ),
-                ConnectionRecovery.verify => TextButton(
-                  key: const ValueKey('connection-action-verify'),
-                  onPressed: reconnect,
-                  child: Text(l.connectionVerifyAgain),
-                ),
-                _ => TextButton(
-                  key: const ValueKey('connection-action-retry'),
-                  onPressed: () =>
-                      ref.invalidate(connectionHealthProvider(source)),
-                  child: Text(l.connectionRetry),
-                ),
-              },
-            ),
-        ],
+    Future<void> disconnect() async {
+      final ok = await runGuarded(
+        context,
+        domain: 'account',
+        message: 'disconnect installation failed',
+        errorText: l.portalConnectionFailed,
+        action: () => ref
+            .read(connectedInstallationsProvider)
+            .disconnect(source),
+      );
+      if (ok && context.mounted) {
+        ref.invalidate(connectedSourcesProvider);
+      }
+    }
+
+    // what ends the connection before what brings it back: the button a person looks for is always the last of the line
+    final recover = switch (recovery) {
+      ConnectionRecovery.none => null,
+      ConnectionRecovery.signIn => OutlinedButton(
+        key: const ValueKey('connection-action-signin'),
+        onPressed: reconnect,
+        child: Text(l.connectionSignInAgain),
       ),
-      isThreeLine: true,
-      trailing: IconButton(
-        key: const ValueKey('connections-portal-disconnect'),
-        tooltip: l.portalDisconnect,
-        icon: const Icon(Icons.link_off),
-        onPressed: () async {
-          final ok = await runGuarded(
-            context,
-            domain: 'account',
-            message: 'disconnect installation failed',
-            errorText: l.portalConnectionFailed,
-            action: () => ref
-                .read(connectedInstallationsProvider)
-                .disconnect(source),
-          );
-          if (ok && context.mounted) {
-            ref.invalidate(connectedSourcesProvider);
-          }
-        },
+      ConnectionRecovery.verify => OutlinedButton(
+        key: const ValueKey('connection-action-verify'),
+        onPressed: reconnect,
+        child: Text(l.connectionVerifyAgain),
+      ),
+      _ => OutlinedButton(
+        key: const ValueKey('connection-action-retry'),
+        onPressed: () => ref.invalidate(connectionHealthProvider(source)),
+        child: Text(l.connectionRetry),
+      ),
+    };
+    return MeEntry(
+      key: ValueKey('connection-$source'),
+      title: row.endpoint.host,
+      face: const MeFace.sign(Icons.dns_outlined),
+      lines: [
+        Text(row.endpoint.url),
+        Text(
+          status,
+          key: ValueKey('connection-status-$key'),
+          style: failure == null ? null : TextStyle(color: MeTokens.of(context).states.danger),
+        ),
+      ],
+      button: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: MeSpace.s1,
+        children: [
+          IconButton(
+            key: const ValueKey('connections-portal-disconnect'),
+            tooltip: l.portalDisconnect,
+            icon: const Icon(Icons.link_off_rounded),
+            onPressed: disconnect,
+          ),
+          ?recover,
+        ],
       ),
     );
   }

@@ -5,6 +5,8 @@
   "portalDisconnect": "Disconnetti",
   "portalConnectionFailed": "Connessione non riuscita. Controlli il server e le credenziali.",
   "portalConnectionsHint": "Ogni server usa il proprio accesso. Disconnetterlo rimuove l’accesso salvato per questo account sul dispositivo.",
+  "portalConnectionsNone": "Nessun altro server è collegato.",
+  "portalConnectionsNoneHint": "Un posto su un altro server compare in Io appena collega quel server.",
   "portalEmailCode": "Codice di accesso via email",
   "portalUseCode": "Usa un codice via email",
   "portalSendCode": "Invia codice di accesso",

@@ -22,6 +22,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/open_modal.dart';
+import '../../../../core/ui/row_sign.dart';
 import '../../../auth/providers/sign_out.dart';
 import '../../../calendar/presentation/widgets/access_sheet.dart';
 import '../../../calendar/providers/calendar_providers.dart';
@@ -83,7 +84,7 @@ class PrivacyScreen extends ConsumerWidget {
             children: [
         ListTile(
           key: const ValueKey('privacy-who-can-see'),
-          leading: const Icon(Icons.shield_outlined),
+          leading: const RowSign(Icons.shield_outlined),
           title: HelpDotTitle(
             l10n.privacyWhoCanSee,
             l10n.helpHintPrivacyTopic,
@@ -95,7 +96,7 @@ class PrivacyScreen extends ConsumerWidget {
         if (myDataPath case final path?)
           ListTile(
             key: const ValueKey('privacy-export-my-data'),
-            leading: const Icon(Icons.download_outlined),
+            leading: const RowSign(Icons.download_outlined),
             title: HelpDotTitle(
               l10n.privacyExport,
               l10n.helpHintPrivacyTopic,
@@ -108,7 +109,7 @@ class PrivacyScreen extends ConsumerWidget {
         else if (exportOn)
           ListTile(
             key: const ValueKey('privacy-export'),
-            leading: const Icon(Icons.download_outlined),
+            leading: const RowSign(Icons.download_outlined),
             title: HelpDotTitle(
               l10n.privacyExport,
               l10n.helpHintPrivacyTopic,
@@ -130,7 +131,7 @@ class PrivacyScreen extends ConsumerWidget {
         if (exportOn && _decidesRightsRequests(ref))
           ListTile(
             key: const ValueKey('privacy-admin-open'),
-            leading: const Icon(Icons.admin_panel_settings_outlined),
+            leading: const RowSign(Icons.admin_panel_settings_outlined),
             title: Text(l10n.privacyAdminOpenTile),
             subtitle: Text(l10n.privacyAdminIntro),
             trailing: const Icon(Icons.chevron_right),
@@ -166,7 +167,7 @@ class PrivacyScreen extends ConsumerWidget {
             children: [
         ListTile(
           key: const ValueKey('privacy-consent'),
-          leading: const Icon(Icons.fact_check_outlined),
+          leading: const RowSign(Icons.fact_check_outlined),
           title: HelpDotTitle(
             l10n.consentTitle,
             l10n.helpHintPrivacyTopic,
@@ -178,7 +179,7 @@ class PrivacyScreen extends ConsumerWidget {
         ),
         ListTile(
           key: const ValueKey('privacy-policy'),
-          leading: const Icon(Icons.policy_outlined),
+          leading: const RowSign(Icons.policy_outlined),
           title: Text(l10n.privacyPolicy),
           subtitle: const Text(_kPrivacyPolicyUrl),
           trailing: const Icon(Icons.open_in_new, size: 18),
@@ -239,7 +240,7 @@ class _PrivacyEraseTileState extends ConsumerState<PrivacyEraseTile> {
     final isOwner = ref.watch(myMemberProvider).value?.isOwner ?? false;
     return ListTile(
       key: const ValueKey('privacy-erase'),
-      leading: Icon(Icons.person_remove_outlined, color: error),
+      leading: RowSign(Icons.person_remove_outlined, color: error),
       // #1185 — the destructive row keeps its error colour AND the shared title widget.
       title: HelpDotTitle(
         l10n.privacyErase,

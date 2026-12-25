@@ -16,6 +16,7 @@ class MeSourceChip extends StatelessWidget {
     this.hue,
     this.icon,
     this.iconColor,
+    this.whole = false,
   });
 
   final Key chipKey;
@@ -31,6 +32,9 @@ class MeSourceChip extends StatelessWidget {
   /// What stands in place of the dot when there is no hue, in a colour of its own where it has one.
   final IconData? icon;
   final Color? iconColor;
+
+  /// Whether its words go on in a second line rather than being cut: they are an answer and not a name.
+  final bool whole;
 
   @override
   Widget build(BuildContext context) {
@@ -51,10 +55,25 @@ class MeSourceChip extends StatelessWidget {
       key: chipKey,
       avatar: sign,
       showCheckmark: false,
-      label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+      label: Text(label, maxLines: whole ? 3 : 1, softWrap: whole, overflow: TextOverflow.ellipsis),
       labelStyle: selected ? style?.meSelected : style,
       selected: selected,
       onSelected: onSelected == null ? null : (_) => onSelected(),
     );
   }
+}
+
+/// Chips that go on in a next line, as far apart downwards as sideways: a chip that keeps a finger's room around itself
+/// brings that distance along.
+class MeChips extends StatelessWidget {
+  const MeChips({super.key, required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    spacing: MeSpace.s2,
+    runSpacing: Theme.of(context).materialTapTargetSize == MaterialTapTargetSize.padded ? 0 : MeSpace.s2,
+    children: children,
+  );
 }

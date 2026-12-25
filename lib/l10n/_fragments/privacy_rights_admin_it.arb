@@ -1,7 +1,7 @@
 {
   "@@locale": "it",
   "personalBirthday": "Data di nascita",
-  "personalBirthdayHelp": "Possono leggerla solo lei, le persone autorizzate a vedere i dati personali dei membri e l'amministratore dei dati personali dello spazio. Chi si limita a emettere fatture no.",
+  "personalBirthdayHelp": "Possono leggerla solo lei, le persone autorizzate a vedere i dati personali dei membri e l'amministratore dei dati personali dell'attività. Chi si limita a emettere fatture no.",
   "personalBirthdayClear": "Rimuovi la data di nascita",
   "personalBirthdaySaveFailed": "Le sue informazioni sono state salvate, ma non la data di nascita.",
   "privacyAdminTitle": "Dati personali e richieste di diritti",

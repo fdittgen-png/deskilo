@@ -3,6 +3,8 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../adaptive/page_measures.dart';
+
 /// Entries beside each other, in as many columns as give each the room its words need; one under the other on a phone, and
 /// for whoever reads large letters.
 class MeColumns extends StatelessWidget {
@@ -45,6 +47,22 @@ class MeColumns extends StatelessWidget {
     builder: (context, room) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: lines(children, fitting(context, room.maxWidth, least: least)),
+    ),
+  );
+}
+
+/// Lines to read or to fill in, no wider than an eye follows and a hand reaches; they begin where the page's name does.
+class MeReadingColumn extends StatelessWidget {
+  const MeReadingColumn({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: AlignmentDirectional.topStart,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
+      child: child,
     ),
   );
 }

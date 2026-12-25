@@ -83,9 +83,7 @@ class _FacetSheetState extends State<_FacetSheet> {
     MeHeading(title),
     Padding(
       padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4),
-      child: Wrap(
-        spacing: MeSpace.s2,
-        runSpacing: MeSpace.s1,
+      child: MeChips(
         children: [
           for (final id in PublicFacets.ids(field))
             MeSourceChip(

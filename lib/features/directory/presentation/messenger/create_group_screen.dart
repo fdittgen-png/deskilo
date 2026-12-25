@@ -9,6 +9,7 @@ import '../../../../core/ui/me_kit/me_card.dart';
 import '../../../../core/ui/me_kit/me_entry.dart';
 import '../../../../core/ui/me_kit/me_face.dart';
 import '../../../../core/ui/me_kit/me_page.dart';
+import '../../../../core/ui/me_kit/me_source_chip.dart';
 import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../domain/account_rows_from_json.dart';
 import '../../domain/messenger.dart';
@@ -104,9 +105,7 @@ class _CreateGroupState extends ConsumerState<CreateGroupScreen> {
                     if (_people.isEmpty)
                       Text(l10n.groupNeedsPeople, style: text.bodySmall?.copyWith(color: t.secondaryText))
                     else
-                      Wrap(
-                        spacing: MeSpace.s2,
-                        runSpacing: MeSpace.s1,
+                      MeChips(
                         children: [
                           for (final e in _people.entries)
                             InputChip(

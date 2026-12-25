@@ -7,6 +7,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/open_modal.dart';
+import '../../../../core/ui/row_sign.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/personal_preferences.dart';
 import '../../providers/personal_preferences_providers.dart';
@@ -29,7 +30,7 @@ class DocumentLanguageTile extends ConsumerWidget {
     );
     return ListTile(
       key: const ValueKey('document-language'),
-      leading: const Icon(Icons.mail_outline),
+      leading: const RowSign(Icons.mail_outline),
       title: Text(l10n.documentLanguageTitle),
       subtitle: Text(
         chosen == null

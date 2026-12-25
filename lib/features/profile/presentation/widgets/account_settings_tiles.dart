@@ -21,20 +21,21 @@ Future<void> _photoSheet(
   final l10n = context.l10n;
   final choice = await showAppSheet<_PhotoChoice>(
     context: context,
+    title: l10n.profilePhotoTitle,
     builder: (sheetContext) => SafeArea(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           ListTile(
             key: const ValueKey('account-settings-tiles-profile-photo-choose'),
-            leading: const Icon(Icons.add_a_photo_outlined),
+            leading: const RowSign(Icons.add_a_photo_outlined),
             title: Text(l10n.profilePhotoChoose),
             onTap: () => Navigator.of(sheetContext).pop(_PhotoChoice.choose),
           ),
           if (profile.hasAvatar)
             ListTile(
               key: const ValueKey('account-settings-tiles-profile-photo-remove'),
-              leading: const Icon(Icons.delete_outline),
+              leading: const RowSign(Icons.delete_outline),
               title: Text(l10n.profilePhotoRemove),
               onTap: () => Navigator.of(sheetContext).pop(_PhotoChoice.remove),
             ),
@@ -175,7 +176,7 @@ Widget _languageTile(BuildContext context, WidgetRef ref,
   final localeOverride = ref.watch(personalLocaleProvider);
   return HelpRow(
     key: const ValueKey('account-settings-tiles-language-title'),
-    leading: const Icon(Icons.language),
+    leading: const RowSign(Icons.language),
     title: l10n.languageTitle,
  topic: l10n.helpTopicSettings,
  anchor: HelpAnchor.profileLanguage,
@@ -198,7 +199,7 @@ Widget _themeTile(BuildContext context, WidgetRef ref,
   final l10n = context.l10n;
   return HelpRow(
     key: const ValueKey('account-settings-tiles-theme-title'),
-    leading: const Icon(Icons.brightness_6_outlined),
+    leading: const RowSign(Icons.brightness_6_outlined),
     title: l10n.themeTitle,
  topic: l10n.helpTopicSettings,
  anchor: HelpAnchor.profileTheme,
@@ -219,8 +220,9 @@ Widget _themeTile(BuildContext context, WidgetRef ref,
 /// one; a space's feature that is off keeps its row off, as in Settings.
 /// #1846 — the groups of Me: who others see (profile), what is private to
 /// the account, and the installations it is connected to. (My workspaces
-/// is its own door.)
-enum AccountTileGroup { profile, account, installations }
+/// is its own door.) What the account knows of the person themselves is a
+/// group of its own: Me's own data shows it too, and not their preferences.
+enum AccountTileGroup { profile, identity, account, installations }
 
 List<Widget> accountSettingsTiles(
   BuildContext context,
@@ -230,11 +232,13 @@ List<Widget> accountSettingsTiles(
   final l10n = context.l10n;
   bool show(AccountTileGroup g) => only == null || only == g;
   final profile = show(AccountTileGroup.profile);
+  final identity = show(AccountTileGroup.identity);
   final account = show(AccountTileGroup.account);
   final installations = show(AccountTileGroup.installations);
   final myProfile = ref.watch(myProfileProvider).value;
   final features = ref.watch(enabledFeaturesSyncProvider);
   final inSpace = ref.watch(currentWorkspaceProvider).value != null;
+  final inMe = Theme.of(context).extension<MeTokens>() != null;
   return [
     // Profile photo (0038): shown on my directory row and detail sheet.
     if (profile && myProfile != null)
@@ -248,13 +252,14 @@ List<Widget> accountSettingsTiles(
       const WebMcpDeviceSwitchTile(),
     // #3697 — the person's own Region & formats, whatever a business's
     // features say; a business's own screen stays behind its feature below.
-    if (account) const RegionalFormatsSection(route: '/me/formats'),
+    if (account) const RegionalFormatsSection(route: Routes.meFormats),
     // #886 — the structured identity: name, postal block, contacts. The
     // legacy free-text address dialog stays while the flag is off.
-    if (account && inSpace && features.contains(WorkspaceFeature.personalInfo))
+    // In Me it is the account's own page, whichever business was open last.
+    if (identity && (inSpace || inMe) && features.contains(WorkspaceFeature.personalInfo))
       HelpRow(
         key: const ValueKey('settings-personal-info'),
-        leading: const Icon(Icons.contact_mail_outlined),
+        leading: const RowSign(Icons.contact_mail_outlined),
         title: l10n.personalInfoTitle,
  topic: l10n.helpTopicSettings,
  anchor: HelpAnchor.profilePersonalInfo,
@@ -264,13 +269,13 @@ List<Widget> accountSettingsTiles(
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
-        onTap: () => context.push(Routes.settingsPersonalInfo),
+        onTap: () => context.push(inMe ? Routes.mePersonalInfo : Routes.settingsPersonalInfo),
       )
-    else if (account)
+    else if (identity)
       // Postal address (0060): printed on the member's invoices.
       HelpRow(
         key: const ValueKey('settings-address'),
-        leading: const Icon(Icons.home_outlined),
+        leading: const RowSign(Icons.home_outlined),
         title: l10n.addressTitle,
  topic: l10n.helpTopicSettings,
  anchor: HelpAnchor.profileAddress,
@@ -291,7 +296,7 @@ List<Widget> accountSettingsTiles(
     if (profile && features.contains(WorkspaceFeature.whatsappIntegration))
       HelpRow(
         key: ValueKey('account-settings-tiles-whatsapp-title-${only?.name}'),
-        leading: const Icon(Icons.chat_outlined),
+        leading: const RowSign(Icons.chat_outlined),
         title: l10n.whatsappTitle,
  topic: l10n.helpTopicSettings,
  anchor: HelpAnchor.profileWhatsapp,
@@ -306,9 +311,9 @@ List<Widget> accountSettingsTiles(
         ),
       ),
     // Linked accounts (0051): Google/Microsoft/Apple/Facebook sign-in.
-    if (account) ListTile(
+    if (identity) ListTile(
       key: const ValueKey('settings-linked-accounts'),
-      leading: const Icon(Icons.link),
+      leading: const RowSign(Icons.link),
       title: Text(l10n.linkedAccountsTitle),
       trailing: const Icon(Icons.chevron_right),
       onTap: () => context.push(Routes.linkedAccounts),
@@ -324,7 +329,7 @@ List<Widget> accountSettingsTiles(
     if (account && features.contains(WorkspaceFeature.formHelpHints))
       HelpRow(
         key: const ValueKey('settings-restore-hints'),
-        leading: const Icon(Icons.lightbulb_outline),
+        leading: const RowSign(Icons.lightbulb_outline),
         title: l10n.helpHintRestoreTitle,
  topic: l10n.helpTopicSettings,
  anchor: HelpAnchor.profileRestoreHints,
@@ -360,7 +365,7 @@ Widget? _navigationTile(BuildContext context, WidgetRef ref) {
   };
   return HelpRow(
     key: const ValueKey('settings-navigation'),
-    leading: const Icon(Icons.menu_open_outlined),
+    leading: const RowSign(Icons.menu_open_outlined),
     title: l10n.navigationTitle,
  topic: l10n.helpTopicSettings,
  anchor: HelpAnchor.profileNavigation,
@@ -408,7 +413,7 @@ List<Widget> spaceAccountTiles(BuildContext context, WidgetRef ref) {
   return [
     ListTile(
       key: const ValueKey('settings-open-me'),
-      leading: const Icon(Icons.person_outline),
+      leading: const RowSign(Icons.person_outline),
       title: Text(l10n.meAccountInMe),
       subtitle: Text(l10n.meAccountInMeBody),
       trailing: const Icon(Icons.chevron_right),
@@ -417,7 +422,7 @@ List<Widget> spaceAccountTiles(BuildContext context, WidgetRef ref) {
     if (named.isNotEmpty)
       ListTile(
         key: const ValueKey('settings-space-exception'),
-        leading: const Icon(Icons.rule_outlined),
+        leading: const RowSign(Icons.rule_outlined),
         title: Text(l10n.meSpaceException),
         subtitle: Text(exception),
       ),

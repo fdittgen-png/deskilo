@@ -21353,7 +21353,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get financesDevSection =>
-      'Spazi di sviluppo — dati di prova, non conteggiati sopra';
+      'Attività di prova — dati di prova, non conteggiati sopra';
 
   @override
   String financesDueCalendarUnknown(String date) {
@@ -21616,7 +21616,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String financesSourceUnavailable(String host) {
-    return 'I documenti di $host non sono stati letti per ora; quanto mostrato proviene dai Suoi altri spazi.';
+    return 'I documenti di $host non sono stati letti per ora; quanto mostrato proviene dalle altre attività.';
   }
 
   @override
@@ -24237,7 +24237,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get instanceDelegatesHelp =>
-      'Un delegato può eseguire la configurazione degli assistenti per l\'intera installazione. Non può delegare a sua volta e non vede altri spazi.';
+      'Un delegato può eseguire la configurazione degli assistenti per l\'intera installazione. Non può delegare a sua volta e non vede altre attività.';
 
   @override
   String get instanceDelegatesNone => 'Nessun delegato.';
@@ -24830,7 +24830,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get instanceOwnerHelp =>
-      'Questa installazione è condivisa da tutti i suoi spazi. Il proprietario dell\'istanza ne risponde: lo contatti per tutto ciò che riguarda l\'intera installazione, come gli assistenti.';
+      'Questa installazione è condivisa da tutte le sue attività. Il proprietario dell\'istanza ne risponde: lo contatti per tutto ciò che riguarda l\'intera installazione, come gli assistenti.';
 
   @override
   String get instanceOwnerNone =>
@@ -28136,7 +28136,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get journeyHowConfirmationMember =>
-      'Niente da fare — a meno che lo spazio abbia registrato il pagamento per lui: allora lo conferma in Eventi, se ha un account.';
+      'Niente da fare — a meno che l\'attività abbia registrato il pagamento per lui: allora lo conferma in Eventi, se ha un account.';
 
   @override
   String get journeyHowConfirmationWorkspace =>
@@ -28159,7 +28159,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get journeyHowPaymentMember =>
-      'Paga online (saldato subito) o con bonifico, poi registra il pagamento perché lo spazio lo sappia.';
+      'Paga online (saldato subito) o con bonifico, poi registra il pagamento perché l\'attività lo sappia.';
 
   @override
   String get journeyHowPaymentWorkspace =>
@@ -28169,7 +28169,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get journeyHowTitle => 'Come funziona la fatturazione';
 
   @override
-  String get journeyHowWorkspaceLabel => 'Spazio';
+  String get journeyHowWorkspaceLabel => 'Attività';
 
   @override
   String journeyIssuerAdminConfirms(String name, String amount) {
@@ -31885,6 +31885,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Foto, lingua, tema e accessi sono suoi in ogni spazio.';
 
   @override
+  String get meAccountParts => 'Parti di questa pagina';
+
+  @override
   String get meAddressSaveFailed =>
       'Impossibile salvare il suo indirizzo. Riprovi.';
 
@@ -32242,7 +32245,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meFunctionsIntro =>
-      'Ciò che mostra Io. Nasconda ciò che non usa: scompare dal menu e dalle pagine su tutti i Suoi dispositivi e torna com\'era quando lo mostra di nuovo.';
+      'Nasconda ciò che non usa: scompare dal menu e dalle pagine su tutti i Suoi dispositivi e torna com\'era quando lo mostra di nuovo.';
+
+  @override
+  String get meFunctionsTitle => 'Ciò che mostra Io';
 
   @override
   String meGreetingAfternoon(String name) {
@@ -34572,7 +34578,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get myReservationsCancelBody =>
-      'Il server del suo spazio la annulla. Il posto torna libero per gli altri.';
+      'Il server dell\'attività la annulla. Il posto torna libero per gli altri.';
 
   @override
   String get myReservationsCancelDone => 'Prenotazione annullata.';
@@ -34669,7 +34675,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get myReservationsNoWorkspace =>
-      'Scelga uno spazio per vedere le Sue prenotazioni sul suo server.';
+      'Scelga un\'attività per vedere le Sue prenotazioni sul suo server.';
 
   @override
   String myReservationsPeriodLimit(int days) {
@@ -34700,7 +34706,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Mostrato come letto l’ultima volta; potrebbe essere cambiato da allora.';
 
   @override
-  String get myReservationsSourceUnnamed => 'Un server di spazio';
+  String get myReservationsSourceUnnamed => 'Il server di un\'attività';
 
   @override
   String get myReservationsStatusCancelled => 'Annullata';
@@ -34740,7 +34746,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get myReservationsUnsupported =>
-      'Questo server non elenca ancora le prenotazioni per lo spazio personale.';
+      'Questo server non elenca ancora le Sue prenotazioni.';
 
   @override
   String get myReservationsView => 'Visualizza';
@@ -38640,7 +38646,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get personalBirthdayHelp =>
-      'Possono leggerla solo lei, le persone autorizzate a vedere i dati personali dei membri e l\'amministratore dei dati personali dello spazio. Chi si limita a emettere fatture no.';
+      'Possono leggerla solo lei, le persone autorizzate a vedere i dati personali dei membri e l\'amministratore dei dati personali dell\'attività. Chi si limita a emettere fatture no.';
 
   @override
   String get personalBirthdaySaveFailed =>
@@ -38654,7 +38660,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get personalInfoCompanyScope =>
-      'Vale per l\'intero account, non per un solo spazio.';
+      'Vale per l\'intero account, non per una sola attività.';
 
   @override
   String get personalInfoEmail => 'E-mail per i documenti';
@@ -39293,6 +39299,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ogni server usa il proprio accesso. Disconnetterlo rimuove l’accesso salvato per questo account sul dispositivo.';
 
   @override
+  String get portalConnectionsNone => 'Nessun altro server è collegato.';
+
+  @override
+  String get portalConnectionsNoneHint =>
+      'Un posto su un altro server compare in Io appena collega quel server.';
+
+  @override
   String get portalCopyEmail => 'Copia l\'e-mail';
 
   @override
@@ -39863,7 +39876,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get privacyAdminTitle => 'Dati personali e richieste di diritti';
 
   @override
-  String get privacyErase => 'Lasciare questo spazio e cancellare i miei dati';
+  String get privacyErase =>
+      'Lasciare questa attività e cancellare i miei dati';
 
   @override
   String get privacyEraseConfirmButton => 'Cancella';
@@ -39882,19 +39896,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacyEraseOwner =>
-      'Un proprietario prima cede lo spazio (Membri e piani → Comproprietà).';
+      'Un proprietario prima cede l\'attività (Membri e piani → Comproprietà).';
 
   @override
   String get privacyErasePhraseLabel => 'Parola di conferma';
 
   @override
   String privacyEraseTarget(String space) {
-    return 'Questo cancella i Suoi dati solo in $space. I Suoi altri spazi e le altre installazioni conservano i propri dati.';
+    return 'Questo cancella i Suoi dati solo in $space. Le altre attività e le altre installazioni conservano i propri dati.';
   }
 
   @override
   String privacyErasedIn(String space) {
-    return 'I Suoi dati in $space sono cancellati. Ciò che lo spazio deve conservare resta per il suo periodo di conservazione; le altre installazioni non sono interessate.';
+    return 'I Suoi dati in $space sono cancellati. Ciò che l\'attività deve conservare resta per il suo periodo di conservazione; le altre installazioni non sono interessate.';
   }
 
   @override
@@ -40486,7 +40500,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get profilesPairProd => 'PROD';
 
   @override
-  String get profilesSectionMine => 'I suoi spazi di lavoro';
+  String get profilesSectionMine => 'I suoi posti';
 
   @override
   String get profilesSectionPlatform => 'Piattaforma';
@@ -45102,7 +45116,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get regionalDeviceZoneHint =>
-      'Disattivato: gli orari nel fuso dello spazio, quello delle prenotazioni. Attivato: quello del suo dispositivo, segnalato dove differisce.';
+      'Disattivato: gli orari nel fuso dell\'attività, quello delle prenotazioni. Attivato: quello del suo dispositivo, segnalato dove differisce.';
 
   @override
   String get regionalFormatLocale => 'Numeri e date';
@@ -68476,7 +68490,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get webMcpDeviceSwitchHint =>
-      'Disattivato per impostazione predefinita. Attivato, un assistente IA integrato in questo browser può leggere le sue prenotazioni, fatture e richieste in sospeso in questo spazio mentre la pagina è aperta. La scelta resta solo su questo dispositivo.';
+      'Disattivato per impostazione predefinita. Attivato, un assistente IA integrato in questo browser può leggere le sue prenotazioni, fatture e richieste in sospeso nell\'attività in cui si trova, mentre la pagina è aperta. La scelta resta solo su questo dispositivo.';
 
   @override
   String weekHalfSlotLabel(String seat, String day, String half, String state) {
@@ -68534,7 +68548,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get whatsappHelper =>
-      'Facoltativo. Visibile ai membri dei suoi spazi per contattarla su WhatsApp. Lasci vuoto per smettere di condividerlo.';
+      'Facoltativo. Visibile ai membri dei suoi posti per contattarla su WhatsApp. Lasci vuoto per smettere di condividerlo.';
 
   @override
   String get whatsappHint => '+39 333 123 4567';

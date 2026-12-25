@@ -4,7 +4,7 @@
   "whatsappNotShared": "Nicht geteilt",
   "whatsappFieldLabel": "WhatsApp-Nummer",
   "whatsappHint": "+49 151 23456789",
-  "whatsappHelper": "Optional. Für Mitglieder Ihrer Workspaces sichtbar, damit sie Sie über WhatsApp erreichen. Leer lassen, um die Nummer nicht mehr zu teilen.",
+  "whatsappHelper": "Optional. Für Mitglieder Ihrer Orte sichtbar, damit sie Sie über WhatsApp erreichen. Leer lassen, um die Nummer nicht mehr zu teilen.",
   "whatsappSaved": "WhatsApp-Nummer gespeichert",
   "whatsappSaveFailed": "WhatsApp-Nummer konnte nicht gespeichert werden",
   "profileStatusTitle": "Status",
@@ -54,7 +54,7 @@
   "@privacyExportShareText": {
     "description": "#719 - privacy & data"
   },
-  "privacyErase": "Diesen Bereich verlassen und meine Daten löschen",
+  "privacyErase": "Diesen Betrieb verlassen und meine Daten löschen",
   "@privacyErase": {
     "description": "#719 - privacy & data"
   },
@@ -62,7 +62,7 @@
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
-  "privacyEraseOwner": "Ein Eigentümer übergibt den Bereich zuerst (Mitglieder & Tarife → Miteigentum).",
+  "privacyEraseOwner": "Ein Eigentümer übergibt den Betrieb zuerst (Mitglieder & Tarife → Miteigentum).",
   "@privacyEraseOwner": {
     "description": "#719 - privacy & data"
   },
@@ -188,7 +188,7 @@
   "backendPendingBody": "Diese Sitzung läuft noch auf {active}. {saved} übernimmt, wenn Sie die App schließen und wieder öffnen.",
   "backendPendingUndo": "Rückgängig",
   "backendPendingUndone": "Rückgängig gemacht — der vorherige Server ist zurück.",
-  "privacyEraseTarget": "Dies löscht Ihre Daten nur in {space}. Ihre anderen Bereiche und andere Installationen behalten ihre eigenen Daten.",
+  "privacyEraseTarget": "Dies löscht Ihre Daten nur in {space}. Andere Betriebe und andere Installationen behalten ihre eigenen Daten.",
   "@privacyEraseTarget": {
     "description": "#2558 account rights: exact target and retention honesty",
     "placeholders": {
@@ -197,7 +197,7 @@
       }
     }
   },
-  "privacyErasedIn": "Ihre Daten in {space} sind gelöscht. Was der Bereich aufbewahren muss, bleibt für seine Aufbewahrungsfrist; andere Installationen sind nicht betroffen.",
+  "privacyErasedIn": "Ihre Daten in {space} sind gelöscht. Was der Betrieb aufbewahren muss, bleibt für seine Aufbewahrungsfrist; andere Installationen sind nicht betroffen.",
   "@privacyErasedIn": {
     "description": "#2558 account rights: exact target and retention honesty",
     "placeholders": {

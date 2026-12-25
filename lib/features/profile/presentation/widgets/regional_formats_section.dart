@@ -12,9 +12,15 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/help_row.dart';
 import '../../../../core/ui/kit/choice_menu.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/me_kit/me_card.dart';
+import '../../../../core/ui/me_kit/me_columns.dart';
+import '../../../../core/ui/me_kit/me_page.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
+import '../../../../core/ui/row_sign.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/personal_preferences.dart';
 import '../../providers/personal_preferences_providers.dart';
@@ -39,7 +45,7 @@ class RegionalFormatsSection extends ConsumerWidget {
     final now = ref.watch(clockProvider).now();
     return ListTile(
       key: const ValueKey('regional-formats'),
-      leading: const Icon(Icons.language_outlined),
+      leading: const RowSign(Icons.language_outlined),
       title: Text(l10n.regionalFormatsTitle),
       subtitle: Text(
         '${format.money(123456)} · ${format.date(now)} · ${format.time(now)}',
@@ -56,13 +62,16 @@ class RegionalFormatsSection extends ConsumerWidget {
 /// full-width row; the format picker is a list with a check mark, the
 /// way a phone picks a language.
 class RegionalFormatsScreen extends ConsumerWidget {
-  const RegionalFormatsScreen({super.key});
+  const RegionalFormatsScreen({super.key, this.mine = false});
+
+  /// #3697 — the person's own, from Me: the account's defaults, whatever is chosen for the business that was open last.
+  final bool mine;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final scoped = ref.watch(workspacePreferenceEditingProvider);
+    final scoped = !mine && ref.watch(workspacePreferenceEditingProvider);
     final stored = ref.watch(personalSettingsProvider).value;
     final defaults = ref.watch(myProfileProvider).value?.formatPrefs ?? FormatPrefs.defaults;
     final prefs = (scoped ? stored : PersonalPreferences(defaults: stored?.defaults ?? {}))
@@ -92,30 +101,23 @@ class RegionalFormatsScreen extends ConsumerWidget {
         ? (l10n.regionalFormatLocaleAuto(formatLocaleLabel(l10n, format.locale)))
         : formatLocaleLabel(l10n, prefs.formatLocale);
 
-    return Scaffold(
-      appBar: pageBar(context, title: l10n.regionalFormatsTitle),
-      body: ListView(
-        children: [
-          const PreferenceScopeControls(),
-          // The preview: what the three choices below ADD UP to, on one
-          // line, updated as they change.
-          Card(
-            margin: AppSpacing.lgAll,
-            child: Padding(
-              padding: AppSpacing.mdAll,
-              child: Text(
-                '${format.money(123456)} · ${format.date(now)} · ${format.time(now)}',
-                key: const ValueKey('regional-sheet-preview'),
-                textAlign: TextAlign.center,
-                style: theme.textTheme.titleMedium,
-              ),
-            ),
-          ),
+    // The preview: what the choices below ADD UP to, on one line, updated as they change.
+    final preview = Text(
+      '${format.money(123456)} · ${format.date(now)} · ${format.time(now)}',
+      key: const ValueKey('regional-sheet-preview'),
+      textAlign: TextAlign.center,
+      style: theme.textTheme.titleMedium,
+    );
+    // in Me what is chosen stands under the words that ask for it, and on a phone at the page's edge
+    final asked = mine && WindowClass.of(context).atLeast(WindowClass.medium)
+        ? MeSpace.s4 + MeLayout.faceSize + MeSpace.s3
+        : AppSpacing.lg;
+    final choices = <Widget>[
           // #4795 slice 7 — the row is the menu's anchor at the desk.
           Builder(
             builder: (row) => HelpRow(
               key: const ValueKey('regional-locale'),
-              leading: const Icon(Icons.language_outlined),
+              leading: const RowSign(Icons.language_outlined),
               title: l10n.regionalFormatLocale,
               topic: l10n.helpTopicSettings,
               anchor: HelpAnchor.profileRegionalFormats,
@@ -126,15 +128,15 @@ class RegionalFormatsScreen extends ConsumerWidget {
           ),
           HelpRow(
             key: const ValueKey('regional-clock'),
-            leading: const Icon(Icons.schedule_outlined),
+            leading: const RowSign(Icons.schedule_outlined),
             title: l10n.regionalClock,
  topic: l10n.helpTopicSettings,
  anchor: HelpAnchor.profileClock,
           ),
           Padding(
-            padding: const EdgeInsets.only(
-              left: AppSpacing.lg,
-              right: AppSpacing.lg,
+            padding: EdgeInsetsDirectional.only(
+              start: asked,
+              end: AppSpacing.lg,
               bottom: AppSpacing.sm,
             ),
             child: SegmentedButton<ClockPref>(
@@ -159,7 +161,7 @@ class RegionalFormatsScreen extends ConsumerWidget {
           ),
           HelpRow.toggle(
             key: const ValueKey('regional-device-zone'),
-            leading: const Icon(Icons.public_outlined),
+            leading: const RowSign(Icons.public_outlined),
             title: l10n.regionalDeviceZone,
  topic: l10n.helpTopicSettings,
  anchor: HelpAnchor.profileDeviceZone,
@@ -177,7 +179,7 @@ class RegionalFormatsScreen extends ConsumerWidget {
           Builder(
             builder: (row) => HelpRow(
               key: const ValueKey('regional-week-start'),
-              leading: const Icon(Icons.calendar_view_week_outlined),
+              leading: const RowSign(Icons.calendar_view_week_outlined),
               title: l10n.regionalWeekStart,
               subtitle: Text(_weekStartLabel(l10n, format, prefs.weekStart)),
               trailing: const Icon(Icons.chevron_right),
@@ -187,6 +189,34 @@ class RegionalFormatsScreen extends ConsumerWidget {
           // #3647 — its own preference, on the account: the interface
           // language no longer decides it once the person chose one.
           const DocumentLanguageTile(),
+    ];
+    if (mine) {
+      return MePage(
+        title: l10n.regionalFormatsTitle,
+        child: ListView(
+          padding: const EdgeInsets.only(bottom: MeSpace.s6),
+          children: [
+            MeReadingColumn(
+              child: Padding(
+                padding: const EdgeInsets.all(MeSpace.s4),
+                child: SizedBox(width: double.infinity, child: MeCard(child: preview)),
+              ),
+            ),
+            for (final choice in choices) MeReadingColumn(child: choice),
+          ],
+        ),
+      );
+    }
+    return Scaffold(
+      appBar: pageBar(context, title: l10n.regionalFormatsTitle),
+      body: ListView(
+        children: [
+          const PreferenceScopeControls(),
+          Card(
+            margin: AppSpacing.lgAll,
+            child: Padding(padding: AppSpacing.mdAll, child: preview),
+          ),
+          ...choices,
         ],
       ),
     );

@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "profilesSectionMine": "Your workspaces",
+  "profilesSectionMine": "Your places",
   "@profilesSectionMine": {
     "description": "The name of the profiles page's section listing the workspaces the person belongs to (#4795)."
   },

@@ -11790,7 +11790,7 @@
   "financesDeclareTitle": "Payé à {business}",
   "financesDeclaredPart": "Enregistré : {recorded}. Non enregistré : {rest}. {reason}",
   "financesDeclaredSent": "Enregistré. {business} doit l’approuver.",
-  "financesDevSection": "Espaces de développement — données de test, non comptées ci-dessus",
+  "financesDevSection": "Entreprises de test — données de test, non comptées ci-dessus",
   "financesDueCalendarUnknown": "Échéance le {date} · calendrier de l'entreprise inconnu",
   "@financesDueCalendarUnknown": {
     "description": "Me › Finances: the due line when the business's time zone is unknown, so lateness cannot be judged (#3659)",
@@ -11981,7 +11981,7 @@
   "financesSelectionOnlyStandalone": "Les factures sans mois se règlent ensemble, séparément des factures mensuelles.",
   "financesSelectionSummary": "{count, plural, one{{count} facture sélectionnée · {amount}} other{{count} factures sélectionnées · {amount}}}",
   "financesShowAmount": "Afficher le montant",
-  "financesSourceUnavailable": "Les documents de {host} n'ont pas pu être lus pour l'instant ; ce qui est affiché vient de vos autres espaces.",
+  "financesSourceUnavailable": "Les documents de {host} n'ont pas pu être lus pour l'instant ; ce qui est affiché vient des autres entreprises.",
   "@financesSourceUnavailable": {
     "description": "Me › Finances: a connected host whose documents could not be read is named above the lists; the rest is complete",
     "placeholders": {
@@ -13054,7 +13054,7 @@
   "instanceDelegateWithdrawConfirm": "Retirer",
   "instanceDelegateWithdrawTitle": "Retirer cette délégation ?",
   "instanceDelegated": "Rôle délégué.",
-  "instanceDelegatesHelp": "Un délégué peut effectuer la configuration des assistants pour toute l'installation. Il ne peut pas déléguer à son tour et ne voit aucun autre espace.",
+  "instanceDelegatesHelp": "Un délégué peut effectuer la configuration des assistants pour toute l'installation. Il ne peut pas déléguer à son tour et ne voit aucune autre entreprise.",
   "instanceDelegatesNone": "Aucun délégué.",
   "instanceDelegatesTitle": "Délégués",
   "instanceDelegationWithdrawn": "Délégation retirée.",
@@ -13205,7 +13205,7 @@
   "instanceOwnerClaimLabel": "E-mail du propriétaire",
   "instanceOwnerCopied": "Adresse e-mail copiée.",
   "instanceOwnerCopyEmail": "Copier l'adresse e-mail",
-  "instanceOwnerHelp": "Cette installation est partagée par tous ses espaces. Le propriétaire de l'instance en est responsable : contactez-le pour tout ce qui concerne l'ensemble de l'installation, comme les assistants.",
+  "instanceOwnerHelp": "Cette installation est partagée par toutes ses entreprises. Le propriétaire de l'instance en est responsable : contactez-le pour tout ce qui concerne l'ensemble de l'installation, comme les assistants.",
   "instanceOwnerNone": "Aucun propriétaire d'instance n'est encore défini.",
   "instanceOwnerTitle": "Propriétaire de l'instance",
   "instanceProbeCheck": "Vérifier le serveur",
@@ -15559,16 +15559,16 @@
   "journeyHowButton": "Comment ça marche",
   "journeyHowClosedMember": "Le mois se lit soldé et la facture reste lisible pour toujours : aperçu, PDF, partage.",
   "journeyHowClosedWorkspace": "Payée, reliquat annulé ou remboursée : la facture passe aux archives. Une facture fausse est marquée erronée et remplacée — avant paiement, jamais après.",
-  "journeyHowConfirmationMember": "Rien à faire — sauf si l'espace a enregistré le paiement pour lui : il le confirme alors dans Événements, s'il a un compte.",
+  "journeyHowConfirmationMember": "Rien à faire — sauf si l'entreprise a enregistré le paiement pour lui : il le confirme alors dans Événements, s'il a un compte.",
   "journeyHowConfirmationWorkspace": "Un autre admin confirme le paiement déclaré ; l'émetteur rapproche ensuite le paiement enregistré de la facture (Marquer payée) — une règle de validation peut confier le rapprochement aux valideurs. Trop payé ? Un avoir. Pas assez ? Partiellement payée, le reste dû jusqu'au paiement ou à l'annulation.",
   "journeyHowIntro": "Quatre étapes, les mêmes pour chaque facture. Chacune dit à qui est le tour.",
   "journeyHowIssuedMember": "La trouve sur le volet Factures : positions, solde, échéance.",
   "journeyHowIssuedWorkspace": "Émet la facture à partir des données suivies du mois — numérotée, signée, immuable — et partage le PDF ou envoie la facture électronique.",
   "journeyHowMemberLabel": "Membre",
-  "journeyHowPaymentMember": "Paie en ligne (réglé aussitôt) ou par virement, puis enregistre le paiement pour que l'espace le sache.",
+  "journeyHowPaymentMember": "Paie en ligne (réglé aussitôt) ou par virement, puis enregistre le paiement pour que l'entreprise le sache.",
   "journeyHowPaymentWorkspace": "Attend l'argent. Passé le délai, il envoie les niveaux de relance configurés — à la main ou automatiquement.",
   "journeyHowTitle": "Comment fonctionne la facturation",
-  "journeyHowWorkspaceLabel": "Espace",
+  "journeyHowWorkspaceLabel": "Entreprise",
   "journeyIssuerAdminConfirms": "{name} a déclaré un paiement de {amount} — un autre admin le confirme dans Événements",
   "@journeyIssuerAdminConfirms": {
     "placeholders": {
@@ -17663,6 +17663,7 @@
   "mcpUsageWorkspaceTitle": "Utilisation des assistants, 30 derniers jours",
   "meAccountInMe": "Mon compte est dans Moi",
   "meAccountInMeBody": "Photo, langue, thème et connexions sont à vous, dans chaque espace.",
+  "meAccountParts": "Parties de cette page",
   "meAddressSaveFailed": "Impossible d'enregistrer votre adresse. Veuillez réessayer.",
   "meAudienceAlways": "Les entreprises dont vous faites partie voient toujours votre nom et votre photo. Ce choix concerne toutes les autres personnes.",
   "@meAudienceAlways": {
@@ -17837,7 +17838,8 @@
   "meFunctionMessages": "Messages",
   "meFunctionWithCalendar": "Masqué avec l'agenda",
   "meFunctionsFailed": "Votre choix n'a pas pu être enregistré. Réessayez.",
-  "meFunctionsIntro": "Ce que Moi affiche. Masquez ce que vous n'utilisez pas : il quitte votre menu et vos pages sur tous vos appareils, et revient tel quel quand vous l'affichez à nouveau.",
+  "meFunctionsIntro": "Masquez ce que vous n'utilisez pas : il quitte votre menu et vos pages sur tous vos appareils, et revient tel quel quand vous l'affichez à nouveau.",
+  "meFunctionsTitle": "Ce que Moi affiche",
   "meGreetingAfternoon": "Bon après-midi, {name}",
   "meGreetingEvening": "Bonsoir, {name}",
   "meGreetingMorning": "Bonjour, {name}",
@@ -18983,7 +18985,7 @@
   "myMembershipPlanShare": "Votre formule : une part de {share}",
   "myReservationsActionFailed": "Cela n’a pas pu être fait. Réessayez dans un instant.",
   "myReservationsCancel": "Annuler la réservation",
-  "myReservationsCancelBody": "Le serveur de son espace l’annule. La place est de nouveau libre pour les autres.",
+  "myReservationsCancelBody": "Le serveur de l’entreprise l’annule. La place est de nouveau libre pour les autres.",
   "myReservationsCancelDone": "Réservation annulée.",
   "myReservationsCancelTitle": "Annuler cette réservation ?",
   "myReservationsChangePeriod": "Changer de période",
@@ -19011,13 +19013,13 @@
   "myReservationsLoadingMore": "Chargement…",
   "myReservationsMalformed": "Ce serveur a répondu sous une forme que cette application ne comprend pas.",
   "myReservationsMisconfigured": "Ce serveur n'a pas encore de réglages pour les lectures personnelles.",
-  "myReservationsNoWorkspace": "Choisissez un espace pour voir vos réservations sur son serveur.",
+  "myReservationsNoWorkspace": "Choisissez une entreprise pour voir vos réservations sur son serveur.",
   "myReservationsPeriodLimit": "{days, plural, one{Au plus {days} jour à la fois.} other{Au plus {days} jours à la fois.}}",
   "myReservationsSourceAll": "Tous les serveurs",
   "myReservationsSourceProblem": "{source} : {problem}",
   "myReservationsSourceReading": "Lecture de {source}…",
   "myReservationsSourceStale": "Affiché tel que lu la dernière fois ; cela a pu changer depuis.",
-  "myReservationsSourceUnnamed": "Un serveur d'espace",
+  "myReservationsSourceUnnamed": "Le serveur d'une entreprise",
   "myReservationsStatusCancelled": "Annulée",
   "myReservationsStatusCheckedIn": "Arrivée enregistrée",
   "myReservationsStatusCompleted": "Terminée",
@@ -19029,7 +19031,7 @@
   "myReservationsTimedOut": "Ce serveur n'a pas répondu à temps.",
   "myReservationsTimesIn": "Heures de {zone}",
   "myReservationsUnnamedPlace": "(place sans nom)",
-  "myReservationsUnsupported": "Ce serveur ne liste pas encore les réservations pour l'espace personnel.",
+  "myReservationsUnsupported": "Ce serveur ne liste pas encore vos propres réservations.",
   "myReservationsView": "Voir",
   "mySessionFeesIntro": "Les relevés confirmés pour les séances que vous avez données, le mois le plus récent en premier.",
   "mySessionFeesNone": "Aucun relevé de vos honoraires n’a encore été confirmé.",
@@ -20796,7 +20798,7 @@
   "permWriteClientRecords": "Écrire dans les dossiers clients",
   "personalBirthday": "Date de naissance",
   "personalBirthdayClear": "Effacer la date de naissance",
-  "personalBirthdayHelp": "Seuls vous, les personnes autorisées à voir les données personnelles des membres et l'administrateur des données personnelles de l'espace peuvent la lire. Une personne qui ne fait que facturer ne le peut pas.",
+  "personalBirthdayHelp": "Seuls vous, les personnes autorisées à voir les données personnelles des membres et l'administrateur des données personnelles de l'entreprise peuvent la lire. Une personne qui ne fait que facturer ne le peut pas.",
   "personalBirthdaySaveFailed": "Vos informations sont enregistrées, mais pas la date de naissance.",
   "personalInfoCity": "Ville",
   "@personalInfoCity": {
@@ -20806,7 +20808,7 @@
   "@personalInfoCompany": {
     "description": "#886 personal-information form / feature: personalInfoCompany"
   },
-  "personalInfoCompanyScope": "Valable pour tout votre compte, pas pour un seul espace.",
+  "personalInfoCompanyScope": "Valable pour tout votre compte, pas pour une seule entreprise.",
   "personalInfoEmail": "E-mail pour les documents",
   "@personalInfoEmail": {
     "description": "#886 personal-information form / feature: personalInfoEmail"
@@ -21144,6 +21146,8 @@
   "portalConnectionFailed": "Connexion impossible. Vérifiez le serveur et vos identifiants.",
   "portalConnections": "Serveurs connectés",
   "portalConnectionsHint": "Chaque serveur utilise sa propre connexion. Le déconnecter supprime son accès enregistré pour ce compte sur cet appareil.",
+  "portalConnectionsNone": "Aucun autre serveur n'est connecté.",
+  "portalConnectionsNoneHint": "Un lieu sur un autre serveur apparaît dans Moi une fois ce serveur connecté.",
   "portalCopyEmail": "Copier l'e-mail",
   "portalCustomised": "Personnalisé",
   "portalDescription": "Description",
@@ -21316,7 +21320,7 @@
   "privacyAdminRefuse": "Refuser",
   "privacyAdminStore": "Où (un stockage ou une liste)",
   "privacyAdminTitle": "Données personnelles et demandes de droits",
-  "privacyErase": "Quitter cet espace et effacer mes données",
+  "privacyErase": "Quitter cette entreprise et effacer mes données",
   "@privacyErase": {
     "description": "#719 - privacy & data"
   },
@@ -21341,7 +21345,7 @@
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
-  "privacyEraseOwner": "Un propriétaire transmet d'abord l'espace (Membres et forfaits → Copropriété).",
+  "privacyEraseOwner": "Un propriétaire transmet d'abord l'entreprise (Membres et forfaits → Copropriété).",
   "@privacyEraseOwner": {
     "description": "#719 - privacy & data"
   },
@@ -21349,7 +21353,7 @@
   "@privacyErasePhraseLabel": {
     "description": "#4661 privacy: the label of the field where the erase phrase is typed."
   },
-  "privacyEraseTarget": "Ceci efface vos données dans {space} uniquement. Vos autres espaces et les autres installations gardent leurs propres données.",
+  "privacyEraseTarget": "Ceci efface vos données dans {space} uniquement. Les autres entreprises et les autres installations gardent leurs propres données.",
   "@privacyEraseTarget": {
     "description": "#2558 account rights: exact target and retention honesty",
     "placeholders": {
@@ -21358,7 +21362,7 @@
       }
     }
   },
-  "privacyErasedIn": "Vos données dans {space} sont effacées. Ce que l'espace doit conserver reste conservé pendant sa durée de conservation ; les autres installations ne sont pas concernées.",
+  "privacyErasedIn": "Vos données dans {space} sont effacées. Ce que l'entreprise doit conserver reste conservé pendant sa durée de conservation ; les autres installations ne sont pas concernées.",
   "@privacyErasedIn": {
     "description": "#2558 account rights: exact target and retention honesty",
     "placeholders": {
@@ -21696,7 +21700,7 @@
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
-  "profilesSectionMine": "Vos espaces de travail",
+  "profilesSectionMine": "Vos lieux",
   "profilesSectionPlatform": "Plateforme",
   "profilesSiteLine": "Site : {site}",
   "@profilesSiteLine": {
@@ -23813,7 +23817,7 @@
   "@regionalDeviceZone": {
     "description": "#711 - globalization"
   },
-  "regionalDeviceZoneHint": "Désactivé : les heures s'affichent dans le fuseau de l'espace, celui des réservations. Activé : celui de votre appareil, signalé quand il diffère.",
+  "regionalDeviceZoneHint": "Désactivé : les heures s'affichent dans le fuseau de l'entreprise, celui des réservations. Activé : celui de votre appareil, signalé quand il diffère.",
   "@regionalDeviceZoneHint": {
     "description": "#711 - globalization"
   },
@@ -37177,7 +37181,7 @@
   },
   "webMcpActed": "Un assistant de ce navigateur : {action}",
   "webMcpDeviceSwitch": "Autoriser les assistants de ce navigateur à utiliser l'application",
-  "webMcpDeviceSwitchHint": "Désactivé par défaut. Activé, un assistant IA intégré à ce navigateur peut lire vos réservations, vos factures et vos demandes en attente dans cet espace tant que la page est ouverte. Le choix reste sur cet appareil.",
+  "webMcpDeviceSwitchHint": "Désactivé par défaut. Activé, un assistant IA intégré à ce navigateur peut lire vos réservations, vos factures et vos demandes en attente dans l'entreprise où vous êtes, tant que la page est ouverte. Le choix reste sur cet appareil.",
   "weekHalfSlotLabel": "{seat}, {day}, {half, select, morning{matin} other{après-midi}}, {state, select, free{libre} mine{votre réservation} taken{réservé} blocked{bloqué} other{fermé}}",
   "welcomeLinkAction": "Qu’est-ce que DesKilo ?",
   "@welcomeLinkAction": {
@@ -37230,7 +37234,7 @@
     "description": "#2085 giving roles: whatYouCanDoTitle"
   },
   "whatsappFieldLabel": "Numéro WhatsApp",
-  "whatsappHelper": "Facultatif. Visible par les membres de vos espaces pour vous joindre sur WhatsApp. Laissez vide pour ne plus le partager.",
+  "whatsappHelper": "Facultatif. Visible par les membres de vos lieux pour vous joindre sur WhatsApp. Laissez vide pour ne plus le partager.",
   "whatsappHint": "+33 6 12 34 56 78",
   "whatsappNotShared": "Non partagé",
   "whatsappSaveFailed": "Impossible d'enregistrer le numéro WhatsApp",

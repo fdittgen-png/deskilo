@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/row_sign.dart';
 import '../../../auth/providers/auth_providers.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/domain/workspace_permission.dart';
@@ -43,7 +44,7 @@ class McpSettingsTiles extends ConsumerWidget {
         if (on)
           ListTile(
             key: const ValueKey('settings-assistants'),
-            leading: const Icon(Icons.smart_toy_outlined),
+            leading: const RowSign(Icons.smart_toy_outlined),
             title: Text(l10n.mcpAssistantsTitle),
             onTap: () => context.push(Routes.assistants),
           ),
@@ -51,7 +52,7 @@ class McpSettingsTiles extends ConsumerWidget {
         if (on)
           ListTile(
             key: const ValueKey('settings-connect-assistant'),
-            leading: const Icon(Icons.add_link),
+            leading: const RowSign(Icons.add_link),
             title: Text(l10n.mcpConnectTitle),
             onTap: () => context.push(connectAssistantRoute),
           ),
@@ -59,14 +60,14 @@ class McpSettingsTiles extends ConsumerWidget {
         if (manages)
           ListTile(
             key: const ValueKey('settings-assistant-setup'),
-            leading: const Icon(Icons.checklist_outlined),
+            leading: const RowSign(Icons.checklist_outlined),
             title: Text(l10n.assistantSetupTitle),
             onTap: () => context.push(Routes.settingsAssistantSetup),
           ),
         if (on && manages)
           ListTile(
             key: const ValueKey('settings-assistant-policy'),
-            leading: const Icon(Icons.admin_panel_settings_outlined),
+            leading: const RowSign(Icons.admin_panel_settings_outlined),
             title: Text(l10n.mcpPolicyTitle),
             onTap: () => context.push(Routes.settingsAssistants),
           ),
@@ -75,7 +76,7 @@ class McpSettingsTiles extends ConsumerWidget {
         if (admin)
           ListTile(
             key: const ValueKey('settings-assistant-review'),
-            leading: const Icon(Icons.how_to_reg_outlined),
+            leading: const RowSign(Icons.how_to_reg_outlined),
             title: Text(l10n.mcpReviewTitle),
             onTap: () => context.push(Routes.databaseAssistantApprovals),
           ),
@@ -117,7 +118,7 @@ class _InstanceConsoleTileState extends ConsumerState<_InstanceConsoleTile> {
       builder: (context, snap) => snap.data == true
           ? ListTile(
               key: const ValueKey('settings-instance-assistants'),
-              leading: const Icon(Icons.settings_input_antenna),
+              leading: const RowSign(Icons.settings_input_antenna),
               title: Text(l10n.instanceTitle),
               // #2145 — unread installation notices (a waiting assistant,
               // a grant) on the tile that opens them.

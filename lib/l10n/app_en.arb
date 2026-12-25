@@ -28203,7 +28203,7 @@
       }
     }
   },
-  "financesDevSection": "Development spaces — test data, not counted above",
+  "financesDevSection": "Test businesses — test data, not counted above",
   "@financesDevSection": {
     "description": "Shown as a text in my finances parts (money)."
   },
@@ -28592,7 +28592,7 @@
   "@financesShowAmount": {
     "description": "#2557 C5 Me › Finances: reveals one compact card's amount."
   },
-  "financesSourceUnavailable": "The documents of {host} could not be read right now; what is shown comes from your other spaces.",
+  "financesSourceUnavailable": "The documents of {host} could not be read right now; what is shown comes from the other businesses.",
   "@financesSourceUnavailable": {
     "description": "Me › Finances: a connected host whose documents could not be read is named above the lists; the rest is complete",
     "placeholders": {
@@ -31906,7 +31906,7 @@
   "@instanceDelegated": {
     "description": "#1829 instance owner"
   },
-  "instanceDelegatesHelp": "A delegate can run the installation-wide setup for assistants. Delegates cannot delegate further and see no other workspace.",
+  "instanceDelegatesHelp": "A delegate can run the installation-wide setup for assistants. Delegates cannot delegate further and see no other business.",
   "@instanceDelegatesHelp": {
     "description": "#1829 instance owner"
   },
@@ -32629,7 +32629,7 @@
   "@instanceOwnerCopyEmail": {
     "description": "#1829 instance owner"
   },
-  "instanceOwnerHelp": "This installation is shared by all its workspaces. The instance owner answers for it: contact them about anything that concerns the whole installation, such as assistants.",
+  "instanceOwnerHelp": "This installation is shared by all its businesses. The instance owner answers for it: contact them about anything that concerns the whole installation, such as assistants.",
   "@instanceOwnerHelp": {
     "description": "#1829 instance owner"
   },
@@ -36895,7 +36895,7 @@
   "@journeyHowClosedWorkspace": {
     "description": "Shown as a text in invoice process sheet (money)."
   },
-  "journeyHowConfirmationMember": "Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events, if they have an account.",
+  "journeyHowConfirmationMember": "Nothing to do — unless the business recorded the payment for them: then they confirm it in Events, if they have an account.",
   "@journeyHowConfirmationMember": {
     "description": "Shown as a text in invoice process sheet (money)."
   },
@@ -36919,7 +36919,7 @@
   "@journeyHowMemberLabel": {
     "description": "Shown as a button or chip label in invoice process sheet (money)."
   },
-  "journeyHowPaymentMember": "Pays online (settled at once) or by transfer, then records the payment so the workspace knows.",
+  "journeyHowPaymentMember": "Pays online (settled at once) or by transfer, then records the payment so the business knows.",
   "@journeyHowPaymentMember": {
     "description": "Shown as a text in invoice process sheet (money)."
   },
@@ -36931,7 +36931,7 @@
   "@journeyHowTitle": {
     "description": "Shown as a text in invoices screen (money), and 2 other places."
   },
-  "journeyHowWorkspaceLabel": "Workspace",
+  "journeyHowWorkspaceLabel": "Business",
   "@journeyHowWorkspaceLabel": {
     "description": "Shown as a button or chip label in invoice process sheet (money)."
   },
@@ -41983,6 +41983,10 @@
   "@meAccountInMeBody": {
     "description": "Subtitle: the account settings are the person's in every space."
   },
+  "meAccountParts": "Parts of this page",
+  "@meAccountParts": {
+    "description": "Name of the line of chips that lead to the parts of the page Privacy and account, for a screen reader."
+  },
   "meAddressSaveFailed": "Could not save your address. Please try again.",
   "@meAddressSaveFailed": {
     "description": "Error when saving the postal address from My account failed."
@@ -42460,9 +42464,13 @@
   "@meFunctionsFailed": {
     "description": "#4758 the switch could not be saved"
   },
-  "meFunctionsIntro": "What Me shows. Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.",
+  "meFunctionsIntro": "Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.",
   "@meFunctionsIntro": {
     "description": "#4758 the Me functions card: what it is for"
+  },
+  "meFunctionsTitle": "What Me shows",
+  "@meFunctionsTitle": {
+    "description": "#4758 heading over the switches of what the person's own Me shows"
   },
   "meGreetingAfternoon": "Good afternoon, {name}",
   "@meGreetingAfternoon": {
@@ -45601,7 +45609,7 @@
   "@myReservationsCancel": {
     "description": "#2553 C3 My reservations: cancels the booking on its own server."
   },
-  "myReservationsCancelBody": "The server of its space cancels it. The place is free again for others.",
+  "myReservationsCancelBody": "The business's server cancels it. The place is free again for others.",
   "@myReservationsCancelBody": {
     "description": "#2553 C3 My reservations: what cancelling does: the server of the booking's own space is asked."
   },
@@ -45723,7 +45731,7 @@
   "@myReservationsMisconfigured": {
     "description": "#2553 My reservations: the registry lacks the personal rows."
   },
-  "myReservationsNoWorkspace": "Choose a space to see your reservations on its server.",
+  "myReservationsNoWorkspace": "Choose a business to see your reservations on its server.",
   "@myReservationsNoWorkspace": {
     "description": "#2553 My reservations: no workspace context to read on."
   },
@@ -45765,7 +45773,7 @@
   "@myReservationsSourceStale": {
     "description": "#2553 C4 My reservations: a server did not answer a read again; its bookings stay on screen as they were last read."
   },
-  "myReservationsSourceUnnamed": "A workspace server",
+  "myReservationsSourceUnnamed": "A business's server",
   "@myReservationsSourceUnnamed": {
     "description": "#2553 C2 My reservations: a workspace host whose spaces have no name the person may read."
   },
@@ -45818,7 +45826,7 @@
   "@myReservationsUnnamedPlace": {
     "description": "#2553 My reservations: a booked place without a name."
   },
-  "myReservationsUnsupported": "This server does not list reservations for the personal space yet.",
+  "myReservationsUnsupported": "This server does not list your own reservations yet.",
   "@myReservationsUnsupported": {
     "description": "#2553 My reservations: an older host without the read."
   },
@@ -50958,7 +50966,7 @@
   "@personalBirthdayClear": {
     "description": "Shown as the tooltip in birthday field (profile)."
   },
-  "personalBirthdayHelp": "Only you, people allowed to see members' personal data and the workspace's privacy admin can read it. Someone who only issues invoices cannot.",
+  "personalBirthdayHelp": "Only you, people allowed to see members' personal data and the business's privacy admin can read it. Someone who only issues invoices cannot.",
   "@personalBirthdayHelp": {
     "description": "Shown as the helper text of a field in birthday field (profile)."
   },
@@ -50974,7 +50982,7 @@
   "@personalInfoCompany": {
     "description": "#886 personal-information form / feature: personalInfoCompany"
   },
-  "personalInfoCompanyScope": "Applies to your whole account, not to one workspace.",
+  "personalInfoCompanyScope": "Applies to your whole account, not to one business.",
   "@personalInfoCompanyScope": {
     "description": "#3281 personalInfoCompanyScope"
   },
@@ -51816,6 +51824,14 @@
   "@portalConnectionsHint": {
     "description": "Shown as the text in connections screen (directory)."
   },
+  "portalConnectionsNone": "No other server is connected.",
+  "@portalConnectionsNone": {
+    "description": "Connected servers: said where the person has connected no server but this one."
+  },
+  "portalConnectionsNoneHint": "A place on another server appears in Me once you connect that server.",
+  "@portalConnectionsNoneHint": {
+    "description": "Connected servers: under portalConnectionsNone, what connecting one is for."
+  },
   "portalCopyEmail": "Copy the e-mail",
   "@portalCopyEmail": {
     "description": "Button on a public space page: copy its e-mail address."
@@ -52493,7 +52509,7 @@
   "@privacyAdminTitle": {
     "description": "Shown as the title in privacy admin screen (members)."
   },
-  "privacyErase": "Leave this workspace and erase my data",
+  "privacyErase": "Leave this business and erase my data",
   "@privacyErase": {
     "description": "#719 - privacy & data"
   },
@@ -52518,7 +52534,7 @@
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
-  "privacyEraseOwner": "An owner hands the workspace over first (Members & plans → Co-ownership).",
+  "privacyEraseOwner": "An owner hands the business over first (Members & plans → Co-ownership).",
   "@privacyEraseOwner": {
     "description": "#719 - privacy & data"
   },
@@ -52526,7 +52542,7 @@
   "@privacyErasePhraseLabel": {
     "description": "#4661 privacy: the label of the field where the erase phrase is typed."
   },
-  "privacyEraseTarget": "This erases your data in {space} only. Your other spaces and other installations keep their own records.",
+  "privacyEraseTarget": "This erases your data in {space} only. Other businesses and other installations keep their own records.",
   "@privacyEraseTarget": {
     "description": "#2558 account rights: exact target and retention honesty",
     "placeholders": {
@@ -52535,7 +52551,7 @@
       }
     }
   },
-  "privacyErasedIn": "Your data in {space} is erased. What the space must keep stays for its retention period; other installations are not affected.",
+  "privacyErasedIn": "Your data in {space} is erased. What the business must keep stays for its retention period; other installations are not affected.",
   "@privacyErasedIn": {
     "description": "#2558 account rights: exact target and retention honesty",
     "placeholders": {
@@ -53286,7 +53302,7 @@
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
-  "profilesSectionMine": "Your workspaces",
+  "profilesSectionMine": "Your places",
   "@profilesSectionMine": {
     "description": "The name of the profiles page's section listing the workspaces the person belongs to (#4795)."
   },
@@ -59022,7 +59038,7 @@
   "@regionalDeviceZone": {
     "description": "#711 - globalization"
   },
-  "regionalDeviceZoneHint": "Off: times show in the workspace's zone, the one bookings are made in. On: your device's, labelled where it differs.",
+  "regionalDeviceZoneHint": "Off: times show in the business's zone, the one bookings are made in. On: your device's, labelled where it differs.",
   "@regionalDeviceZoneHint": {
     "description": "#711 - globalization"
   },
@@ -88942,7 +88958,7 @@
   "@webMcpDeviceSwitch": {
     "description": "#2504 Me > Account: the per-device switch for in-browser assistants (WebMCP)"
   },
-  "webMcpDeviceSwitchHint": "Off by default. On, an AI assistant built into this browser can read your bookings, invoices and pending requests in this space while the page is open. The choice stays on this device.",
+  "webMcpDeviceSwitchHint": "Off by default. On, an AI assistant built into this browser can read your bookings, invoices and pending requests at the business you are in, while the page is open. The choice stays on this device.",
   "@webMcpDeviceSwitchHint": {
     "description": "#2504 Me > Account: what the WebMCP device switch does"
   },
@@ -89018,7 +89034,7 @@
   "@whatsappFieldLabel": {
     "description": "Label of the WhatsApp number input"
   },
-  "whatsappHelper": "Optional. Visible to members of your workspaces so they can reach you on WhatsApp. Leave empty to stop sharing it.",
+  "whatsappHelper": "Optional. Visible to members of your places so they can reach you on WhatsApp. Leave empty to stop sharing it.",
   "@whatsappHelper": {
     "description": "Helper text under the WhatsApp input explaining opt-in visibility and how to clear"
   },

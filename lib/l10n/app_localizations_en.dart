@@ -21167,7 +21167,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get financesDevSection =>
-      'Development spaces — test data, not counted above';
+      'Test businesses — test data, not counted above';
 
   @override
   String financesDueCalendarUnknown(String date) {
@@ -21430,7 +21430,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String financesSourceUnavailable(String host) {
-    return 'The documents of $host could not be read right now; what is shown comes from your other spaces.';
+    return 'The documents of $host could not be read right now; what is shown comes from the other businesses.';
   }
 
   @override
@@ -24034,7 +24034,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get instanceDelegatesHelp =>
-      'A delegate can run the installation-wide setup for assistants. Delegates cannot delegate further and see no other workspace.';
+      'A delegate can run the installation-wide setup for assistants. Delegates cannot delegate further and see no other business.';
 
   @override
   String get instanceDelegatesNone => 'No delegates.';
@@ -24620,7 +24620,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get instanceOwnerHelp =>
-      'This installation is shared by all its workspaces. The instance owner answers for it: contact them about anything that concerns the whole installation, such as assistants.';
+      'This installation is shared by all its businesses. The instance owner answers for it: contact them about anything that concerns the whole installation, such as assistants.';
 
   @override
   String get instanceOwnerNone => 'No instance owner is set yet.';
@@ -27896,7 +27896,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journeyHowConfirmationMember =>
-      'Nothing to do — unless the workspace recorded the payment for them: then they confirm it in Events, if they have an account.';
+      'Nothing to do — unless the business recorded the payment for them: then they confirm it in Events, if they have an account.';
 
   @override
   String get journeyHowConfirmationWorkspace =>
@@ -27919,7 +27919,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journeyHowPaymentMember =>
-      'Pays online (settled at once) or by transfer, then records the payment so the workspace knows.';
+      'Pays online (settled at once) or by transfer, then records the payment so the business knows.';
 
   @override
   String get journeyHowPaymentWorkspace =>
@@ -27929,7 +27929,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get journeyHowTitle => 'How invoicing works';
 
   @override
-  String get journeyHowWorkspaceLabel => 'Workspace';
+  String get journeyHowWorkspaceLabel => 'Business';
 
   @override
   String journeyIssuerAdminConfirms(String name, String amount) {
@@ -31599,6 +31599,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Photo, language, theme and sign-ins are yours in every space.';
 
   @override
+  String get meAccountParts => 'Parts of this page';
+
+  @override
   String get meAddressSaveFailed =>
       'Could not save your address. Please try again.';
 
@@ -31952,7 +31955,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meFunctionsIntro =>
-      'What Me shows. Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.';
+      'Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.';
+
+  @override
+  String get meFunctionsTitle => 'What Me shows';
 
   @override
   String meGreetingAfternoon(String name) {
@@ -34269,7 +34275,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myReservationsCancelBody =>
-      'The server of its space cancels it. The place is free again for others.';
+      'The business\'s server cancels it. The place is free again for others.';
 
   @override
   String get myReservationsCancelDone => 'Reservation cancelled.';
@@ -34365,7 +34371,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myReservationsNoWorkspace =>
-      'Choose a space to see your reservations on its server.';
+      'Choose a business to see your reservations on its server.';
 
   @override
   String myReservationsPeriodLimit(int days) {
@@ -34396,7 +34402,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Shown as last read; it may have changed since.';
 
   @override
-  String get myReservationsSourceUnnamed => 'A workspace server';
+  String get myReservationsSourceUnnamed => 'A business\'s server';
 
   @override
   String get myReservationsStatusCancelled => 'Cancelled';
@@ -34435,7 +34441,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myReservationsUnsupported =>
-      'This server does not list reservations for the personal space yet.';
+      'This server does not list your own reservations yet.';
 
   @override
   String get myReservationsView => 'View';
@@ -38305,7 +38311,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get personalBirthdayHelp =>
-      'Only you, people allowed to see members\' personal data and the workspace\'s privacy admin can read it. Someone who only issues invoices cannot.';
+      'Only you, people allowed to see members\' personal data and the business\'s privacy admin can read it. Someone who only issues invoices cannot.';
 
   @override
   String get personalBirthdaySaveFailed =>
@@ -38319,7 +38325,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get personalInfoCompanyScope =>
-      'Applies to your whole account, not to one workspace.';
+      'Applies to your whole account, not to one business.';
 
   @override
   String get personalInfoEmail => 'E-mail for documents';
@@ -38953,6 +38959,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Each server uses its own sign-in. Disconnecting removes its saved access from this account on this device.';
 
   @override
+  String get portalConnectionsNone => 'No other server is connected.';
+
+  @override
+  String get portalConnectionsNoneHint =>
+      'A place on another server appears in Me once you connect that server.';
+
+  @override
   String get portalCopyEmail => 'Copy the e-mail';
 
   @override
@@ -39518,7 +39531,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyAdminTitle => 'Personal data and rights requests';
 
   @override
-  String get privacyErase => 'Leave this workspace and erase my data';
+  String get privacyErase => 'Leave this business and erase my data';
 
   @override
   String get privacyEraseConfirmButton => 'Erase';
@@ -39537,19 +39550,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyEraseOwner =>
-      'An owner hands the workspace over first (Members & plans → Co-ownership).';
+      'An owner hands the business over first (Members & plans → Co-ownership).';
 
   @override
   String get privacyErasePhraseLabel => 'Confirmation word';
 
   @override
   String privacyEraseTarget(String space) {
-    return 'This erases your data in $space only. Your other spaces and other installations keep their own records.';
+    return 'This erases your data in $space only. Other businesses and other installations keep their own records.';
   }
 
   @override
   String privacyErasedIn(String space) {
-    return 'Your data in $space is erased. What the space must keep stays for its retention period; other installations are not affected.';
+    return 'Your data in $space is erased. What the business must keep stays for its retention period; other installations are not affected.';
   }
 
   @override
@@ -40137,7 +40150,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilesPairProd => 'PROD';
 
   @override
-  String get profilesSectionMine => 'Your workspaces';
+  String get profilesSectionMine => 'Your places';
 
   @override
   String get profilesSectionPlatform => 'Platform';
@@ -44722,7 +44735,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get regionalDeviceZoneHint =>
-      'Off: times show in the workspace\'s zone, the one bookings are made in. On: your device\'s, labelled where it differs.';
+      'Off: times show in the business\'s zone, the one bookings are made in. On: your device\'s, labelled where it differs.';
 
   @override
   String get regionalFormatLocale => 'Numbers & dates';
@@ -67823,7 +67836,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get webMcpDeviceSwitchHint =>
-      'Off by default. On, an AI assistant built into this browser can read your bookings, invoices and pending requests in this space while the page is open. The choice stays on this device.';
+      'Off by default. On, an AI assistant built into this browser can read your bookings, invoices and pending requests at the business you are in, while the page is open. The choice stays on this device.';
 
   @override
   String weekHalfSlotLabel(String seat, String day, String half, String state) {
@@ -67881,7 +67894,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatsappHelper =>
-      'Optional. Visible to members of your workspaces so they can reach you on WhatsApp. Leave empty to stop sharing it.';
+      'Optional. Visible to members of your places so they can reach you on WhatsApp. Leave empty to stop sharing it.';
 
   @override
   String get whatsappHint => '+44 7912 345678';
