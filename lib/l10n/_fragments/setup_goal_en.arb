@@ -1,13 +1,4 @@
 {
-  "setupGoalLine": "Your goal: {milestone}",
-  "@setupGoalLine": {
-    "description": "#3076 — the hub states the goal the space chose, derived from the last milestone that applies.",
-    "placeholders": {
-      "milestone": {
-        "type": "String"
-      }
-    }
-  },
   "setupGoalChange": "Change",
   "@setupGoalChange": {
     "description": "#3076 — opens the screen where the space's levels, and so its goal, are chosen."

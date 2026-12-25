@@ -2132,6 +2132,7 @@ Vuole i suoi numeri in un foglio di calcolo per le sue analisi.
 **Da sapere**
 
 - Arriva come un unico ZIP: una cartella di lavoro con una scheda per prenotazioni, pagamenti, fatture, membri e piantina, un manifesto che conta le righe e i file conservati dello spazio.
+- L'originale di ogni fattura elettronica ricevuta è, invariato, come XML o PDF, nella cartella **e-invoices-received** dello ZIP. Se uno non si è potuto leggere, il file **manifest.json** lo nomina e dice perché.
 - Richiede la funzionalità **Esportazione dati (Excel)** e il permesso di esportare i dati. È solo un'esportazione: nulla la rilegge.
 
 **Vedi anche:** [Esportare lo spazio (XML)](help:user.workspace.export.space-xml)

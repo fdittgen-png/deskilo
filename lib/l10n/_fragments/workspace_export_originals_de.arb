@@ -1,0 +1,9 @@
+{
+  "@@locale": "de",
+  "workspaceExportOriginalsMissing": "Nicht jede empfangene E-Rechnung ist im Export. Die Datei manifest.json darin sagt, welche fehlt und warum.",
+  "workspaceExportOriginalsNotRead": "Die Datei konnte nicht gelesen werden. Machen Sie den Export noch einmal.",
+  "workspaceExportOriginalsGone": "Die Datei ist nicht mehr da, oder Sie dürfen sie nicht lesen.",
+  "workspaceExportOriginalsEmpty": "DesKilo hat zu diesem Dokument keine Datei.",
+  "workspaceExportOriginalsListNotRead": "Die Liste der empfangenen E-Rechnungen konnte nicht bis zum Ende gelesen werden. Es können weitere fehlen. Machen Sie den Export noch einmal.",
+  "workspaceExportOriginalsNotYet": "Empfangene E-Rechnungen können hier noch nicht für einen Export gelesen werden."
+}

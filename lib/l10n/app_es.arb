@@ -8400,7 +8400,7 @@
   "eInvoiceArrivedPlatformSite": "Ir a {platform}",
   "eInvoiceArrivedReading": "Leyendo lo que ha llegado…",
   "eInvoiceArrivedRejectThere": "Su proveedor solo lo sabrá en su plataforma. Rechácela también allí.",
-  "eInvoiceArrivedTitle": "Llegadas de su plataforma",
+  "eInvoiceArrivedTitle": "Llegadas, fuera de su bandeja",
   "eInvoiceArrivedTooLarge": "El archivo es demasiado grande para leerlo.",
   "eInvoiceArrivedTooManyDecimals": "Un importe tiene más decimales de los que permite su moneda.",
   "eInvoiceArrivedTotalsDiffer": "Los totales no cuadran: el neto más el impuesto no da el total.",
@@ -8570,7 +8570,7 @@
   "@eInvoiceIdentityTitle": {
     "description": "#2358 legal identity: the e-invoicing address section"
   },
-  "eInvoiceInboxAdd": "Añadir una factura de proveedor (XML)",
+  "eInvoiceInboxAdd": "Añadir una factura de proveedor (XML o PDF)",
   "@eInvoiceInboxAdd": {
     "description": "#2358 supplier e-invoice inbox"
   },
@@ -8590,7 +8590,7 @@
   "@eInvoiceInboxEmpty": {
     "description": "#2358 supplier e-invoice inbox"
   },
-  "eInvoiceInboxIntro": "Las facturas electrónicas que sus proveedores le envían. Añada el archivo XML (UBL o CII) y concílielo con un gasto registrado, o recházelo.",
+  "eInvoiceInboxIntro": "Las facturas electrónicas que sus proveedores le envían. Añada el archivo XML (UBL o CII) o el PDF que contiene la factura y concíliela con un gasto registrado, o rechácela.",
   "@eInvoiceInboxIntro": {
     "description": "#2358 supplier e-invoice inbox"
   },
@@ -8850,6 +8850,17 @@
   "@eInvoiceTestFieldsTitle": {
     "description": "#3882 e-invoice config: the test-environment fields of the chosen connector"
   },
+  "eInvoiceUploadFailed": "No se ha podido añadir el PDF. Inténtelo de nuevo.",
+  "eInvoiceUploadFeatureOff": "La facturación electrónica está desactivada aquí. No se ha añadido nada.",
+  "eInvoiceUploadFileTypes": "Factura electrónica (XML o PDF)",
+  "eInvoiceUploadNotAPdf": "Este archivo no es un PDF. No se ha añadido nada.",
+  "eInvoiceUploadNotAllowed": "No puede añadir facturas de proveedores aquí. Puede hacerlo quien aprueba gastos y ve las finanzas.",
+  "eInvoiceUploadNotProcessed": "La lectura de este PDF ha tardado demasiado. No se ha añadido nada y puede enviarlo de nuevo.",
+  "eInvoiceUploadNotYet": "Aquí aún no se puede añadir un PDF. No se ha añadido nada; un archivo XML sí se puede añadir.",
+  "eInvoiceUploadReading": "Leyendo el PDF…",
+  "eInvoiceUploadSendAgain": "Enviar de nuevo",
+  "eInvoiceUploadToDecide": "La factura está en su bandeja, por decidir.",
+  "eInvoiceUploadTooLarge": "Este PDF ocupa más de {megabytes} MB. No se ha añadido nada.",
   "editorAddLevel": "Añadir planta",
   "editorAmenitiesLabel": "Equipamiento",
   "editorAreaKindTitle": "¿Qué tipo de zona?",
@@ -29885,8 +29896,6 @@
   "setupAdditionUnsupported": "Desconocido para esta versión de la aplicación: se conserva tal cual.",
   "setupAdditionsTitle": "Complementos",
   "setupAdvancedSettings": "Ajustes avanzados",
-  "setupAllSteps": "Todos los pasos: {done} de {total}",
-  "setupAllStepsNote": "Incluye los pasos para más adelante",
   "setupAnswerSourceEarlier": "Respondido antes de que las respuestas dijeran su origen: confírmelo o cámbielo.",
   "setupAnswerSourceInferred": "Supuesto por lo que su negocio ya hace: confírmelo o cámbielo.",
   "setupAnswerSourceKind": "Propuesto por su tipo de negocio: confírmelo o cámbielo.",
@@ -29918,6 +29927,7 @@
   "setupBasicsPreviewTime": "La hora actual",
   "setupBasicsPreviewTimeIn": "{time} ({offset})",
   "setupBasicsSaveFailed": "No se han podido guardar los datos básicos. Inténtelo de nuevo.",
+  "setupCheckAndGoLive": "Revisar y abrir",
   "setupChoicesAdvanced": "Ajustar cada área",
   "setupChoicesBookings": "Personas y reservas",
   "setupChoicesDetails": "Ver todos los cambios",
@@ -29930,7 +29940,6 @@
   "setupChoicesSaving": "Guardando…",
   "setupChoicesSummary": "Ajustes que cambiarán: {count}",
   "setupChoicesUnsaved": "Solo vista previa: no se ha aplicado nada.",
-  "setupDeskProgress": "{total, plural, one{{total} paso} other{{total} pasos}}, {done, plural, =0{ninguno hecho} one{{done} hecho} other{{done} hechos}}",
   "setupDraftChanged": "Otra persona lo ha cambiado mientras usted editaba.",
   "setupDraftDiscard": "Descartar",
   "setupDraftKeepMine": "Conservar las mías",
@@ -29942,6 +29951,12 @@
   "setupEmployeesNoRight": "Aún no tiene ninguno de los dos derechos. La página del personal se abre en cuanto su rol tenga uno de ellos.",
   "setupEmployeesOpen": "Abrir el personal empleado",
   "setupEmployeesRoles": "Abrir los roles",
+  "setupFirstGoalBooking": "Reciba la primera reserva",
+  "setupFirstGoalCount": "{done} de {total} hechos",
+  "setupFirstGoalFee": "Cobre la primera cuota de socio",
+  "setupFirstGoalInvoice": "Envíe su primera factura",
+  "setupGoalBannerLine": "{goal}: {progress}",
+  "setupGoalBannerNext": "{done} de {total} hechos · Siguiente: {step}",
   "setupGoalBecause": "Porque su objetivo es: {milestone}.",
   "@setupGoalBecause": {
     "description": "#3076 — the check page says which goal decides what stops opening.",
@@ -29955,16 +29970,10 @@
   "@setupGoalChange": {
     "description": "#3076 — opens the screen where the space's levels, and so its goal, are chosen."
   },
-  "setupGoalChecks": "{required, plural, one{Este objetivo: {ready} de {required} comprobación hecha} other{Este objetivo: {ready} de {required} comprobaciones hechas}}",
-  "setupGoalLine": "Su objetivo: {milestone}",
-  "@setupGoalLine": {
-    "description": "#3076 — the hub states the goal the space chose, derived from the last milestone that applies.",
-    "placeholders": {
-      "milestone": {
-        "type": "String"
-      }
-    }
-  },
+  "setupGoalChargeFees": "Cobrar las cuotas",
+  "setupGoalOpenCalendar": "Abrir el calendario",
+  "setupGoalOpenPlan": "Abrir el plano",
+  "setupGoalReady": "Todo está listo",
   "setupGrowBooksAccrual": "Los ingresos cuentan al facturarse.",
   "setupGrowBooksCash": "Los ingresos cuentan al cobrarse.",
   "setupGrowBooksCurrency": "Los importes se llevan en {currency}.",
@@ -29996,7 +30005,7 @@
   "setupGrowLegalAskForm": "La forma jurídica y el capital social, tal como deben imprimirse.",
   "setupGrowLegalAskIntro": "Su asesor conoce estas respuestas. Pregúntele antes de rellenarlas:",
   "setupGrowLegalAskNumber": "Qué número deben llevar sus facturas: el número de IVA o el número de registro de la empresa.",
-  "setupGrowLegalAskRegime": "Qué régimen de IVA se aplica al espacio.",
+  "setupGrowLegalAskRegime": "Qué régimen de IVA se aplica al negocio.",
   "setupGrowLegalAskRegister": "El registro en el que está inscrita la empresa, con su número.",
   "setupGrowLegalAskTitle": "Pregunte a su asesor contable",
   "setupGrowLegalLock": "En cuanto se emite la primera factura, el país y la moneda ya no pueden cambiar, y cada factura emitida conserva la identidad con la que se emitió.",
@@ -30014,6 +30023,8 @@
   "setupGrowRemindersTerms": "Condiciones de pago y cláusulas de demora",
   "setupGrowRemindersTermsPrinted": "La carta recuerda sus condiciones de pago: {terms}",
   "setupGrowSampleBadge": "EJEMPLO: no es una factura real y no se toma ningún número",
+  "setupGrowSampleCustomer": "Un cliente",
+  "setupGrowSampleItem": "Línea de ejemplo",
   "setupGrowSampleLine": "Membresía",
   "setupGrowSampleMember": "Un miembro",
   "setupGrowSampleNumber": "EJEMPLO",
@@ -30027,29 +30038,17 @@
   "setupGrowVatUsualNote": "Un punto de partida, no un consejo fiscal: su asesor confirma qué tipo se aplica a lo que usted vende.",
   "setupGrowVatUsualTitle": "Los tipos habituales de su país",
   "setupGuidanceTitle": "Orientación y comprobaciones",
-  "setupGuideAddIt": "Añadirlo",
-  "setupGuideAddMore": "Añadir más a su espacio",
-  "setupGuideAllDone": "Su espacio tiene todo lo que eligió.",
-  "setupGuideBanner": "{milestone}: {ready} de {required} hechos · Siguiente: {step}",
-  "setupGuideDeferred": "Aparcado",
+  "setupGuideAfterGoal": "Más tarde",
   "setupGuideDone": "Hecho",
-  "setupGuideEstimate": "unos {low}–{high} min",
-  "setupGuideLater": "Para un hito posterior",
   "setupGuideLevelsLink": "Elegir lo que hace su empresa",
   "setupGuideMarkDone": "Marcar como hecho",
-  "setupGuideNext": "A continuación",
   "setupGuideNoInvoicing": "{money, select, statements{La facturación no está elegida: los miembros reciben extractos de lo que deben y pagan según ellos. No se necesita IVA, numeración ni facturación electrónica, así que la guía no los pide.} other{La facturación no está elegida: no se necesita IVA, numeración ni facturación electrónica, así que la guía no los pide.}}",
-  "setupGuideNotInSetup": "No está en su configuración",
-  "setupGuideOptional": "Más para su espacio",
   "setupGuideProgress": "{ready} de {required} hechos",
   "setupGuideResume": "Continuar",
   "setupGuideReturn": "Volver a la guía de configuración",
   "setupGuideTitle": "Guía de configuración",
-  "setupGuideToDo": "Lo que aún falta",
   "setupGuideTryDemo": "Probarlo en la demo",
   "setupGuideUnavailable": "No se pudo leer el estado de la configuración. Inténtelo de nuevo en un momento.",
-  "setupGuideUntil": "Unos {low}–{high} min hasta: {milestone}",
-  "setupGuideWaiting": "En espera",
   "setupGuideWaitsFor": "Espera: {steps}",
   "setupHoursClosed": "Cerrado",
   "setupHoursNextClosures": "Próximos cierres y festivos",
@@ -30076,7 +30075,7 @@
   "@setupLaunchBlockers": {
     "description": "#2876 setup launch: setupLaunchBlockers"
   },
-  "setupLaunchCannot": "Abrir será posible cuando se alcancen todos los hitos.",
+  "setupLaunchCannot": "Podrá abrir cuando todo lo que figura en «Lo que está listo» esté hecho.",
   "@setupLaunchCannot": {
     "description": "#2876 setup launch: setupLaunchCannot"
   },
@@ -30100,7 +30099,7 @@
   "@setupLaunchGoLive": {
     "description": "#2876 setup launch: setupLaunchGoLive"
   },
-  "setupLaunchGoLiveBody": "Su configuración se copia al espacio real de este par, donde los miembros la ven de inmediato. Las reservas, facturas y pagos hechos allí son reales y no se pueden deshacer. En la siguiente pantalla elige qué copiar.",
+  "setupLaunchGoLiveBody": "Su configuración se copia a su empresa real, donde los miembros la ven de inmediato. Las reservas, facturas y pagos hechos allí son reales y no se pueden deshacer. En la siguiente pantalla elige qué copiar.",
   "@setupLaunchGoLiveBody": {
     "description": "#2876 setup launch: setupLaunchGoLiveBody"
   },
@@ -30116,15 +30115,15 @@
   "setupLaunchGroupLaunch": "Lanzar",
   "setupLaunchGroupOpen": "Abrir",
   "setupLaunchGroupRun": "Operar",
-  "setupLaunchIsLive": "Este es el espacio real: está abierto.",
+  "setupLaunchIsLive": "Esta empresa está abierta.",
   "@setupLaunchIsLive": {
     "description": "#2876 setup launch: setupLaunchIsLive"
   },
-  "setupLaunchLink": "Revisar sus respuestas y abrir",
-  "@setupLaunchLink": {
-    "description": "#2876 setup launch: setupLaunchLink"
+  "setupLaunchLiveOpen": "Esta empresa está abierta. Queda por hacer:",
+  "@setupLaunchLiveOpen": {
+    "description": "The check page of a real business that has steps left; the steps follow below, each with its way to fix it"
   },
-  "setupLaunchMilestones": "Hitos",
+  "setupLaunchMilestones": "Lo que está listo",
   "@setupLaunchMilestones": {
     "description": "#2876 setup launch: setupLaunchMilestones"
   },
@@ -30133,17 +30132,13 @@
   "@setupLaunchOperator": {
     "description": "#2876 setup launch: setupLaunchOperator"
   },
-  "setupLaunchPublicOff": "Nada de su espacio es público todavía.",
+  "setupLaunchPublicOff": "Nada de su empresa es público todavía.",
   "@setupLaunchPublicOff": {
     "description": "#2876 setup launch: setupLaunchPublicOff"
   },
   "setupLaunchPublicOn": "Su página pública es visible para todos.",
   "@setupLaunchPublicOn": {
     "description": "#2876 setup launch: setupLaunchPublicOn"
-  },
-  "setupLaunchReached": "Alcanzado",
-  "@setupLaunchReached": {
-    "description": "#2876 setup launch: setupLaunchReached"
   },
   "setupLaunchReport": "Copiar el informe de preparación",
   "@setupLaunchReport": {
@@ -30247,7 +30242,6 @@
   "setupNewMembersPreviewStart": "Un nuevo miembro empieza con una suscripción al {pct} ({policy}).",
   "setupNewMembersQuestions": "Preguntas al unirse",
   "setupNewMembersSaveFailed": "No se han podido guardar los valores de los nuevos miembros. Inténtelo de nuevo.",
-  "setupNextIndependent": "Puede avanzar en esta tarea mientras el hito anterior está en espera.",
   "setupNextNamed": "Siguiente: {step}",
   "setupNotificationsAudienceDeciders": "Quien la decide",
   "setupNotificationsAudienceMembers": "Los miembros",
@@ -30292,13 +30286,8 @@
   "setupOnlineTestTestKeys": "Claves de prueba: el pago de un miembro no mueve dinero real.",
   "setupOnlineTestTitle": "Pago de prueba",
   "setupOnlineTestUnverified": "Estas claves no indican si son de prueba o reales. Compruébelas en el panel del proveedor.",
-  "setupOutcomeProgress": "Progreso por objetivo",
-  "setupOverviewChoose": "Elija lo que necesita su espacio para ver su plan de configuración.",
-  "setupOverviewReady": "Su objetivo está configurado. Puede revisarlo o cambiarlo aquí en cualquier momento.",
   "setupOverviewRemaining": "Tareas necesarias pendientes: {count}",
-  "setupOverviewTitle": "Estado del espacio",
   "setupOverviewUnchecked": "Algunas comprobaciones no están disponibles. Actualice el estado antes de dar por terminada la configuración.",
-  "setupOverviewWaiting": "Este hito está en espera. Las tareas indican quién puede desbloquearlo.",
   "setupPaymentsPreviewEmpty": "Los miembros no ven ninguna instrucción de pago hasta que usted rellene una.",
   "setupPaymentsPreviewNote": "En un extracto pendiente, debajo de lo que debe el miembro:",
   "setupPaymentsSaveFailed": "No se pudieron guardar las instrucciones de pago. Inténtelo de nuevo.",
@@ -30398,16 +30387,13 @@
   "setupServicesPreviewEmpty": "Todavía no hay servicios: los miembros no tienen nada que añadir a su factura.",
   "setupServicesPreviewNote": "Los miembros eligen en esta lista cuando añaden un consumo a su factura.",
   "setupServicesSaveFailed": "No se ha podido añadir el servicio. Inténtelo de nuevo.",
-  "setupStateEnabled": "Activado, aún por configurar",
-  "setupStateMarkedDone": "Configurado, marcado como hecho por usted",
   "setupStateNameBlocked": "Espera otro paso",
   "setupStateNameDeferred": "Aparcado",
   "setupStateNameNeedsConfiguration": "Por hacer",
   "setupStateNameNeedsOperator": "Actúa su operador",
   "setupStateNameNotApplicable": "No se usa",
   "setupStateNameReady": "Hecho",
-  "setupStateNeedsDecision": "Necesita su decisión",
-  "setupStateVerified": "Configurado y comprobado",
+  "setupStepContinue": "Continuar",
   "setupStepDone": "Hecho",
   "@setupStepDone": {
     "description": "#3076 — on the last step page of the guide: goes back to the guide, nothing is left."
@@ -30456,12 +30442,12 @@
   "setupStepLeave": "Salir",
   "setupStepLeaveMessage": "Sus respuestas aún no se han aplicado. Quedan guardadas como borrador y las encontrará aquí cuando vuelva.",
   "setupStepLeaveTitle": "¿Salir de este paso?",
+  "setupStepNeededFor": "Necesario para: {step}",
   "setupStepNext": "Siguiente paso",
   "@setupStepNext": {
     "description": "#3076 — on a step page of the guide: goes on to the next step still to do."
   },
   "setupStepOpenScreen": "Abrirlo",
-  "setupStepPosition": "Paso {number} de {total} · {name}",
   "setupStepPreviewTitle": "Lo que verán sus miembros",
   "setupStepTitleAccounting": "Contabilidad",
   "setupStepTitleApprovals": "Aprobaciones",
@@ -30484,7 +30470,7 @@
   "setupStepTitleNotifications": "Notificaciones",
   "setupStepTitleNumbering": "Numeración de facturas",
   "setupStepTitleOnlinePayments": "Pagos en línea",
-  "setupStepTitlePaymentMethods": "Cómo pagan los miembros",
+  "setupStepTitlePaymentMethods": "Cómo le pagan",
   "setupStepTitlePlaces": "Puestos en el plano",
   "setupStepTitlePricing": "Precios y planes",
   "setupStepTitlePublicPage": "Página pública",
@@ -30502,8 +30488,36 @@
   "setupStepTitleSharedRoom": "Una sala de clases compartida con el coworking",
   "setupStepTitleSpaceRental": "Espacios alquilados",
   "setupStepTitleVat": "IVA",
-  "setupTaskBreadcrumb": "{workspace} › Configurar el espacio › {task}",
-  "setupTaskSaved": "El estado refleja los ajustes guardados. Abrir una tarea no la completa.",
+  "setupValueApprovals": "{count, plural, one{{count} tipo de solicitud necesita una aprobación} other{{count} tipos de solicitud necesitan una aprobación}}",
+  "setupValueBasics": "{country}, {currency}, zona horaria {city}",
+  "setupValueChange": "Cambiar",
+  "setupValueDays": "{from} a {to}",
+  "setupValueEveryDay": "todos los días",
+  "setupValueFees": "{count, plural, one{{count} cuota} other{{count} cuotas}}, de {low} a {high} al mes",
+  "setupValueHours": "{days}, {from}–{to}",
+  "setupValueKeep": "Conservar",
+  "setupValueNoApprovals": "ninguna aprobación",
+  "setupValueNoVat": "no cobra IVA",
+  "setupValueUsual": "Valores habituales",
+  "setupValueUsualWith": "Valores habituales: {value}",
+  "setupZoneCityAmsterdam": "Ámsterdam",
+  "setupZoneCityAthens": "Atenas",
+  "setupZoneCityBerlin": "Berlín",
+  "setupZoneCityBrussels": "Bruselas",
+  "setupZoneCityBucharest": "Bucarest",
+  "setupZoneCityCopenhagen": "Copenhague",
+  "setupZoneCityDublin": "Dublín",
+  "setupZoneCityLisbon": "Lisboa",
+  "setupZoneCityLondon": "Londres",
+  "setupZoneCityLuxembourg": "Luxemburgo",
+  "setupZoneCityParis": "París",
+  "setupZoneCityPrague": "Praga",
+  "setupZoneCityRome": "Roma",
+  "setupZoneCityStockholm": "Estocolmo",
+  "setupZoneCityTokyo": "Tokio",
+  "setupZoneCityVienna": "Viena",
+  "setupZoneCityWarsaw": "Varsovia",
+  "setupZoneCityZurich": "Zúrich",
   "shellBarHiddenAnnounce": "Barra de navegación oculta",
   "shellBarHideAction": "Ocultar la barra de navegación",
   "shellBarHideHint": "Mantenga pulsado para la vista de pantalla completa",
@@ -38175,6 +38189,12 @@
   "workspaceDeskTransparencyTitle": "Transparencia de mesas",
   "workspaceExcelExport": "Exportar datos (Excel)",
   "workspaceExcelExportSubtitle": "Un ZIP: todos los datos en un libro (reservas, pagos, facturas, miembros, plano — una pestaña cada uno), un manifiesto que cuenta sus filas y los archivos guardados del espacio.",
+  "workspaceExportOriginalsEmpty": "DesKilo no tiene ningún archivo de este documento.",
+  "workspaceExportOriginalsGone": "El archivo ya no está, o usted no puede leerlo.",
+  "workspaceExportOriginalsListNotRead": "La lista de las facturas electrónicas recibidas no se ha podido leer hasta el final. Pueden faltar más. Haga la exportación de nuevo.",
+  "workspaceExportOriginalsMissing": "No todas las facturas electrónicas recibidas están en la exportación. El archivo manifest.json que contiene dice cuál falta y por qué.",
+  "workspaceExportOriginalsNotRead": "No se ha podido leer el archivo. Haga la exportación de nuevo.",
+  "workspaceExportOriginalsNotYet": "Aquí aún no se pueden leer las facturas electrónicas recibidas para una exportación.",
   "workspaceExportUnreadableBookings": "{count, plural, one{1 reserva no pudo ser leída por esta versión de la aplicación y no está en este archivo.} other{{count} reservas no pudieron ser leídas por esta versión de la aplicación y no están en este archivo.}}",
   "workspaceExportUnreadableLedger": "{count, plural, one{{count} movimiento de la cuenta no pudo ser leído por esta versión de la aplicación y no está en este archivo.} other{{count} movimientos de la cuenta no pudieron ser leídos por esta versión de la aplicación y no están en este archivo.}}",
   "workspaceFieldsOptional": "opcional",

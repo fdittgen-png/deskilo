@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/privacy/recording_privacy.dart';
 import '../../../core/privacy/recording_providers.dart';
 import '../application/einvoice_inbox.dart';
+import '../application/einvoice_originals.dart';
 import '../application/einvoice_purchase_draft.dart';
 import '../data/supabase_einvoice_inbox_repository.dart';
 import '../data/supabase_purchase_repository.dart';
@@ -23,6 +24,11 @@ final eInvoiceInboxRepositoryProvider = Provider<EInvoiceInboxRepository>(
     ref.watch(moneyClientProvider),
     SupabasePurchaseRepository(ref.watch(moneyClientProvider)),
   ),
+);
+
+/// Reads the originals of the received invoices for an archive of the business.
+final eInvoiceOriginalsProvider = Provider<EInvoiceOriginals>(
+  (ref) => EInvoiceOriginals(ref.watch(eInvoiceInboxRepositoryProvider)),
 );
 
 /// Receiving, matching and rejecting.

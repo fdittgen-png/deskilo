@@ -8,6 +8,56 @@ part of 'billing_invoice_sweep.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Whether the business charges its members fees by invoice, so that its
+/// papers speak of members and memberships.
+
+@ProviderFor(membershipFeesInvoiced)
+final membershipFeesInvoicedProvider = MembershipFeesInvoicedProvider._();
+
+/// Whether the business charges its members fees by invoice, so that its
+/// papers speak of members and memberships.
+
+final class MembershipFeesInvoicedProvider
+    extends $FunctionalProvider<bool, bool, bool>
+    with $Provider<bool> {
+  /// Whether the business charges its members fees by invoice, so that its
+  /// papers speak of members and memberships.
+  MembershipFeesInvoicedProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'membershipFeesInvoicedProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$membershipFeesInvoicedHash();
+
+  @$internal
+  @override
+  $ProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  bool create(Ref ref) {
+    return membershipFeesInvoiced(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
+  }
+}
+
+String _$membershipFeesInvoicedHash() =>
+    r'2b3cd30a43c2e13c7d63133c3f875ba597aa9146';
+
 /// #816 — the client-side clock for the billing cycle (#802): the first
 /// issuer who opens Finances in a session runs `sweep_billing_invoices`
 /// for the workspace, exactly as the reminder sweep runs (#726). The
