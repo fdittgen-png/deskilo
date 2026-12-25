@@ -50256,7 +50256,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionFeeGapUnreadable =>
-      'una venta que no se puede repartir entre sus clases';
+      'una venta que no se puede repartir entre sus sesiones';
 
   @override
   String get sessionFeeLabel => 'Motivo';
@@ -50399,7 +50399,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String sessionFeeShare(String share) {
-    return '$share del valor de la clase';
+    return '$share del valor de la sesión';
   }
 
   @override
@@ -50407,7 +50407,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String sessionFeeShareHelper(String worth, String share, String fee) {
-    return 'Del valor de la clase, IVA incluido. Una clase con un valor de $worth al $share da unos honorarios de $fee.';
+    return 'Del valor de la sesión, IVA incluido. Una sesión con un valor de $worth al $share da unos honorarios de $fee.';
   }
 
   @override
@@ -50421,7 +50421,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionFeeShareRead =>
-      'El profesor ve en su liquidación el valor de cada una de estas clases.';
+      'El profesor ve en su liquidación el valor de cada una de estas sesiones.';
 
   @override
   String get sessionFeeStandingApproved => 'Confirmada, cargo aprobado';
@@ -50487,11 +50487,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String sessionFeeWorthLabel(String then, String now) {
-    return 'La clase valía $now en lugar de $then';
+    return 'La sesión valía $now en lugar de $then';
   }
 
   @override
-  String get sessionFeeWorthSettled => 'Esta clase ya no necesita corrección.';
+  String get sessionFeeWorthSettled => 'Esta sesión ya no necesita corrección.';
 
   @override
   String get sessionFeeWorthTake => 'Incorporar la diferencia';
@@ -50507,7 +50507,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get sessionFeeWorthTitle => 'Clases cuyo valor ha cambiado';
+  String get sessionFeeWorthTitle => 'Sesiones cuyo valor ha cambiado';
 
   @override
   String sessionFeeWorthWithout(String what) {
