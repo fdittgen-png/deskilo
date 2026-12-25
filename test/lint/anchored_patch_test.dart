@@ -664,7 +664,7 @@ const _overPatchCeiling = <String, int>{
   // 1358 adds two figures and keeps version 1 of a third for an app already installed. That app knows a refusal of the
   // batch by 42501 alone; a restatement has to refuse with a DK code, which it would show as a broken read. 1361
   // adds six figures the same way, for the same app; 1367 the five on the classes held, with the second right a
-  // teacher's figure asks for, which that app too has to see as a refusal of the batch; 1368 the three amounts of the
+  // teacher's figure asks for, which that app too has to see as a refusal of the batch; 1369 the three amounts of the
   // classes, asked and refused the same way.
   'bi_query_batch_v1': 6,
   // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
