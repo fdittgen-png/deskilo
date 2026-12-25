@@ -35,7 +35,7 @@ Solo *Abrir* es obligatorio para empezar. Puede detenerse tras cualquier nivel: 
 
 *Dos compañeros de viaje*
 
-- **La guía de configuración de la aplicación** le permite configurar su negocio directamente en DesKilo. Siga las tareas recomendadas y compruebe el estado de preparación a partir de los ajustes guardados. Véase [Configurar un negocio con la guía de configuración de la aplicación](help:user.start.questionnaire).
+- **La guía de configuración de la aplicación** lleva su empresa a su primer objetivo en dos pasos como máximo y deja el resto para más tarde. Véase [Configurar un negocio con la guía de configuración de la aplicación](help:user.start.questionnaire).
 
 - El *espacio de demostración* le permite practicar primero, sin nada real en juego. Véase [El espacio de demostración](help:user.advanced.demo).
 

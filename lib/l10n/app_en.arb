@@ -72683,22 +72683,6 @@
   "@setupAdvancedSettings": {
     "description": "#3282 the collapsed section of the setup guide with the workspace settings, the feature switches and the plan editor."
   },
-  "setupAllSteps": "All steps: {done} of {total}",
-  "@setupAllSteps": {
-    "description": "#4074 the setup head's count of every step the space uses, named as all steps. The numbers are figures after a label and a colon, read as values. [not a count: done, total]",
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "setupAllStepsNote": "Includes steps for later",
-  "@setupAllStepsNote": {
-    "description": "#4074 the line under the all-steps count: it includes steps for later."
-  },
   "setupAnswerSourceEarlier": "Answered before answers said where they came from: confirm or change it.",
   "@setupAnswerSourceEarlier": {
     "description": "#3703 the setup questions: an answer saved before sources were kept, until the owner confirms it"
@@ -72896,6 +72880,10 @@
   "@setupBasicsSaveFailed": {
     "description": "#2870 setup steps: setupBasicsSaveFailed"
   },
+  "setupCheckAndGoLive": "Check and go live",
+  "@setupCheckAndGoLive": {
+    "description": "Link of the setup guide to the page that reviews the answers and opens the business."
+  },
   "setupChoicesAdvanced": "Adjust each area",
   "@setupChoicesAdvanced": {
     "description": "Workspace configuration guidance and status."
@@ -72954,18 +72942,6 @@
   "@setupChoicesUnsaved": {
     "description": "Workspace configuration guidance and status."
   },
-  "setupDeskProgress": "{total, plural, one{{total} step} other{{total} steps}}, {done, plural, =0{none done} one{{done} done} other{{done} done}}",
-  "@setupDeskProgress": {
-    "description": "#3629 the setup guide's steps beside a step on a large window: how many of the steps the space uses are done.",
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "setupDraftChanged": "Changed by someone else while you were editing.",
   "@setupDraftChanged": {
     "description": "#2869 setup drafts: another configurer changed the setup step's draft meanwhile"
@@ -73010,6 +72986,57 @@
   "@setupEmployeesRoles": {
     "description": "the button of the setup step to the page where a role gets a right"
   },
+  "setupFirstGoalBooking": "Take the first booking",
+  "@setupFirstGoalBooking": {
+    "description": "Heading of the setup guide while nobody has booked a place, a class or an appointment yet."
+  },
+  "setupFirstGoalCount": "{done} of {total} done",
+  "@setupFirstGoalCount": {
+    "description": "The one counter of the setup guide, under its heading: how many of the one or two steps before the first goal are done. Both numbers are figures read as values. [not a count: done, total]",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "setupFirstGoalFee": "Charge the first membership fee",
+  "@setupFirstGoalFee": {
+    "description": "Heading of the setup guide of an association that has not charged a membership fee yet."
+  },
+  "setupFirstGoalInvoice": "Send your first invoice",
+  "@setupFirstGoalInvoice": {
+    "description": "Heading of the setup guide while a business has not issued an invoice yet."
+  },
+  "setupGoalBannerLine": "{goal}: {progress}",
+  "@setupGoalBannerLine": {
+    "description": "The setup banner as one text, where it has no title: the first goal, such as Send your first invoice, then how far the business is, such as 1 of 2 done and the next step.",
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      },
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "setupGoalBannerNext": "{done} of {total} done · Next: {step}",
+  "@setupGoalBannerNext": {
+    "description": "Line of the setup banner on the overview, What needs you and Reserve: how many of the one or two steps before the first goal are done, and the step to do now. Both numbers are figures read as values. [not a count: done, total]",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "step": {
+        "type": "String"
+      }
+    }
+  },
   "setupGoalBecause": "Because your goal is {milestone}.",
   "@setupGoalBecause": {
     "description": "#3076 — the check page says which goal decides what stops opening.",
@@ -73023,26 +73050,21 @@
   "@setupGoalChange": {
     "description": "#3076 — opens the screen where the space's levels, and so its goal, are chosen."
   },
-  "setupGoalChecks": "{required, plural, one{This goal: {ready} of {required} check done} other{This goal: {ready} of {required} checks done}}",
-  "@setupGoalChecks": {
-    "description": "#4074 the setup head's count of the chosen goal's checks, named as the goal's. The count is of the checks (required); how many are done is a figure read as a value. [not a count: ready]",
-    "placeholders": {
-      "ready": {
-        "type": "int"
-      },
-      "required": {
-        "type": "int"
-      }
-    }
+  "setupGoalChargeFees": "Charge the fees",
+  "@setupGoalChargeFees": {
+    "description": "Button of the ready card: opens the page where the members' fees are charged."
   },
-  "setupGoalLine": "Your goal: {milestone}",
-  "@setupGoalLine": {
-    "description": "#3076 — the hub states the goal the space chose, derived from the last milestone that applies.",
-    "placeholders": {
-      "milestone": {
-        "type": "String"
-      }
-    }
+  "setupGoalOpenCalendar": "Open the calendar",
+  "@setupGoalOpenCalendar": {
+    "description": "Button of the ready card: opens the calendar, where a class or an appointment is booked."
+  },
+  "setupGoalOpenPlan": "Open the plan",
+  "@setupGoalOpenPlan": {
+    "description": "Button of the ready card: opens the plan, where a place is booked."
+  },
+  "setupGoalReady": "Everything is ready",
+  "@setupGoalReady": {
+    "description": "Card of the setup guide once the steps before the first goal are done."
   },
   "setupGrowBooksAccrual": "Income counts when it is invoiced.",
   "@setupGrowBooksAccrual": {
@@ -73193,7 +73215,7 @@
   "@setupGrowLegalAskNumber": {
     "description": "#2875 setup grow steps: setupGrowLegalAskNumber"
   },
-  "setupGrowLegalAskRegime": "Which VAT regime applies to the space.",
+  "setupGrowLegalAskRegime": "Which VAT regime applies to the business.",
   "@setupGrowLegalAskRegime": {
     "description": "#2875 setup grow steps: setupGrowLegalAskRegime"
   },
@@ -73283,6 +73305,14 @@
   "@setupGrowSampleBadge": {
     "description": "#2875 setup grow steps: setupGrowSampleBadge"
   },
+  "setupGrowSampleCustomer": "A customer",
+  "@setupGrowSampleCustomer": {
+    "description": "Buyer on the sample invoice of the setup guide, for a business that charges no membership fees."
+  },
+  "setupGrowSampleItem": "Example line",
+  "@setupGrowSampleItem": {
+    "description": "The one line of the sample invoice of the setup guide, for a business that charges no membership fees."
+  },
   "setupGrowSampleLine": "Membership",
   "@setupGrowSampleLine": {
     "description": "#2875 setup grow steps: setupGrowSampleLine"
@@ -73350,59 +73380,13 @@
   "@setupGuidanceTitle": {
     "description": "Workspace configuration guidance and status."
   },
-  "setupGuideAddIt": "Add it",
-  "@setupGuideAddIt": {
-    "description": "#2869 setup guide: opens the levels screen to add the step's part of the space"
-  },
-  "setupGuideAddMore": "Add more to your space",
-  "@setupGuideAddMore": {
-    "description": "#2869 setup guide: the folded group of steps whose feature is outside the levels the owner chose"
-  },
-  "setupGuideAllDone": "Your space has everything you chose.",
-  "@setupGuideAllDone": {
-    "description": "#2869 setup guide: setupGuideAllDone"
-  },
-  "setupGuideBanner": "{milestone}: {ready} of {required} done · Next: {step}",
-  "@setupGuideBanner": {
-    "description": "#2869 setup guide: setupGuideBanner. The number is not a count: it is a ratio or progress fraction of two numerals (a position). [not a count: ready, required]",
-    "placeholders": {
-      "milestone": {
-        "type": "String"
-      },
-      "ready": {
-        "type": "int"
-      },
-      "required": {
-        "type": "int"
-      },
-      "step": {
-        "type": "String"
-      }
-    }
-  },
-  "setupGuideDeferred": "Set aside",
-  "@setupGuideDeferred": {
-    "description": "#2869 setup guide: setupGuideDeferred"
+  "setupGuideAfterGoal": "Later",
+  "@setupGuideAfterGoal": {
+    "description": "Folded group of the setup guide: every step that can wait until after the first goal."
   },
   "setupGuideDone": "Done",
   "@setupGuideDone": {
     "description": "#2869 setup guide: setupGuideDone"
-  },
-  "setupGuideEstimate": "about {low}–{high} min",
-  "@setupGuideEstimate": {
-    "description": "#2869 setup guide: a step's time as a range (the catalogue estimate to twice it), never a promise. The number is not a count: it is a duration or size shown with an invariant unit symbol (h, min, s, MB). [not a count: low, high]",
-    "placeholders": {
-      "low": {
-        "type": "int"
-      },
-      "high": {
-        "type": "int"
-      }
-    }
-  },
-  "setupGuideLater": "For a later milestone",
-  "@setupGuideLater": {
-    "description": "#2869 setup guide: setupGuideLater"
   },
   "setupGuideLevelsLink": "Choose what your business does",
   "@setupGuideLevelsLink": {
@@ -73412,10 +73396,6 @@
   "@setupGuideMarkDone": {
     "description": "#2869 — marks a setup step the server cannot verify as done."
   },
-  "setupGuideNext": "Next",
-  "@setupGuideNext": {
-    "description": "#2869 setup guide: setupGuideNext"
-  },
   "setupGuideNoInvoicing": "{money, select, statements{Invoicing is not chosen: members get statements of what they owe and pay against them. No VAT, numbering or e-invoicing is needed, so the guide does not ask for them.} other{Invoicing is not chosen: no VAT, numbering or e-invoicing is needed, so the guide does not ask for them.}}",
   "@setupGuideNoInvoicing": {
     "description": "#2875 setup guide locks: setupGuideNoInvoicing",
@@ -73424,14 +73404,6 @@
         "type": "String"
       }
     }
-  },
-  "setupGuideNotInSetup": "Not in your setup",
-  "@setupGuideNotInSetup": {
-    "description": "#2869 setup guide: the state of a step outside the chosen levels"
-  },
-  "setupGuideOptional": "More for your space",
-  "@setupGuideOptional": {
-    "description": "#2869 setup guide: setupGuideOptional"
   },
   "setupGuideProgress": "{ready} of {required} done",
   "@setupGuideProgress": {
@@ -73457,10 +73429,6 @@
   "@setupGuideTitle": {
     "description": "#2869 setup guide: setupGuideTitle"
   },
-  "setupGuideToDo": "What it still needs",
-  "@setupGuideToDo": {
-    "description": "#2869 setup guide: setupGuideToDo"
-  },
   "setupGuideTryDemo": "Try it in the demo",
   "@setupGuideTryDemo": {
     "description": "#2872 — opens the public demo at the screen where this step is done, in a space where it is already set up."
@@ -73468,25 +73436,6 @@
   "setupGuideUnavailable": "The setup status could not be read. Try again in a moment.",
   "@setupGuideUnavailable": {
     "description": "#2869 setup guide: setupGuideUnavailable"
-  },
-  "setupGuideUntil": "About {low}–{high} min until: {milestone}",
-  "@setupGuideUntil": {
-    "description": "#2869 — the time the next milestone still needs, as a range summed from its open steps' estimates. The number is not a count: it is a duration or size shown with an invariant unit symbol (h, min, s, MB). [not a count: low, high]",
-    "placeholders": {
-      "low": {
-        "type": "int"
-      },
-      "high": {
-        "type": "int"
-      },
-      "milestone": {
-        "type": "String"
-      }
-    }
-  },
-  "setupGuideWaiting": "Waiting",
-  "@setupGuideWaiting": {
-    "description": "#2869 setup guide: setupGuideWaiting"
   },
   "setupGuideWaitsFor": "Waits for: {steps}",
   "@setupGuideWaitsFor": {
@@ -73591,7 +73540,7 @@
   "@setupLaunchBlockers": {
     "description": "#2876 setup launch: setupLaunchBlockers"
   },
-  "setupLaunchCannot": "Go live becomes possible once every milestone is reached.",
+  "setupLaunchCannot": "You can go live once everything under “What is ready” is done.",
   "@setupLaunchCannot": {
     "description": "#2876 setup launch: setupLaunchCannot"
   },
@@ -73615,7 +73564,7 @@
   "@setupLaunchGoLive": {
     "description": "#2876 setup launch: setupLaunchGoLive"
   },
-  "setupLaunchGoLiveBody": "Your configuration is copied to the real space of this pair, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. On the next screen you choose what to copy.",
+  "setupLaunchGoLiveBody": "Your configuration is copied to your real business, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. On the next screen you choose what to copy.",
   "@setupLaunchGoLiveBody": {
     "description": "#2876 setup launch: setupLaunchGoLiveBody"
   },
@@ -73643,15 +73592,15 @@
   "@setupLaunchGroupRun": {
     "description": "#3485 setupLaunchGroup: the label for case 'run'."
   },
-  "setupLaunchIsLive": "This is the real space: it is live.",
+  "setupLaunchIsLive": "This business is live.",
   "@setupLaunchIsLive": {
     "description": "#2876 setup launch: setupLaunchIsLive"
   },
-  "setupLaunchLink": "Check your answers and go live",
-  "@setupLaunchLink": {
-    "description": "#2876 setup launch: setupLaunchLink"
+  "setupLaunchLiveOpen": "This business is live. Still open:",
+  "@setupLaunchLiveOpen": {
+    "description": "The check page of a real business that has steps left; the steps follow below, each with its way to fix it"
   },
-  "setupLaunchMilestones": "Milestones",
+  "setupLaunchMilestones": "What is ready",
   "@setupLaunchMilestones": {
     "description": "#2876 setup launch: setupLaunchMilestones"
   },
@@ -73668,17 +73617,13 @@
   "@setupLaunchOperator": {
     "description": "#2876 setup launch: setupLaunchOperator"
   },
-  "setupLaunchPublicOff": "Nothing about your space is public yet.",
+  "setupLaunchPublicOff": "Nothing about your business is public yet.",
   "@setupLaunchPublicOff": {
     "description": "#2876 setup launch: setupLaunchPublicOff"
   },
   "setupLaunchPublicOn": "Your public page is visible to everyone.",
   "@setupLaunchPublicOn": {
     "description": "#2876 setup launch: setupLaunchPublicOn"
-  },
-  "setupLaunchReached": "Reached",
-  "@setupLaunchReached": {
-    "description": "#2876 setup launch: setupLaunchReached"
   },
   "setupLaunchReport": "Copy the readiness report",
   "@setupLaunchReport": {
@@ -74125,10 +74070,6 @@
   "@setupNewMembersSaveFailed": {
     "description": "#2871 setup run steps: setupNewMembersSaveFailed"
   },
-  "setupNextIndependent": "You can do this while the earlier milestone is waiting.",
-  "@setupNextIndependent": {
-    "description": "Workspace configuration guidance and status."
-  },
   "setupNextNamed": "Next: {step}",
   "@setupNextNamed": {
     "description": "Workspace configuration guidance and status.",
@@ -74346,18 +74287,6 @@
   "@setupOnlineTestUnverified": {
     "description": "#2871 setup run steps: setupOnlineTestUnverified"
   },
-  "setupOutcomeProgress": "Progress by outcome",
-  "@setupOutcomeProgress": {
-    "description": "Workspace configuration guidance and status."
-  },
-  "setupOverviewChoose": "Choose what your workspace needs to see its setup plan.",
-  "@setupOverviewChoose": {
-    "description": "Workspace configuration guidance and status."
-  },
-  "setupOverviewReady": "Your chosen goal is configured. You can review or change it here at any time.",
-  "@setupOverviewReady": {
-    "description": "Workspace configuration guidance and status."
-  },
   "setupOverviewRemaining": "Required tasks remaining: {count}",
   "@setupOverviewRemaining": {
     "description": "Workspace configuration guidance and status. The number is not a count: it is a figure after a label and a colon or in brackets, read as a value; the sentence has no noun to agree with. [not a count: count]",
@@ -74367,16 +74296,8 @@
       }
     }
   },
-  "setupOverviewTitle": "Workspace status",
-  "@setupOverviewTitle": {
-    "description": "Workspace configuration guidance and status."
-  },
   "setupOverviewUnchecked": "Some checks are unavailable. Refresh the status before considering setup complete.",
   "@setupOverviewUnchecked": {
-    "description": "Workspace configuration guidance and status."
-  },
-  "setupOverviewWaiting": "This milestone is waiting. The tasks below explain who can unblock it.",
-  "@setupOverviewWaiting": {
     "description": "Workspace configuration guidance and status."
   },
   "setupPaymentsPreviewEmpty": "Members see no payment instructions until you fill one in.",
@@ -74839,14 +74760,6 @@
   "@setupServicesSaveFailed": {
     "description": "#2871 setup run steps: setupServicesSaveFailed"
   },
-  "setupStateEnabled": "Switched on, still to configure",
-  "@setupStateEnabled": {
-    "description": "#3282 a setup step whose feature is on but not configured yet."
-  },
-  "setupStateMarkedDone": "Configured, marked done by you",
-  "@setupStateMarkedDone": {
-    "description": "#3282 a setup step the server cannot verify, which the owner marked done."
-  },
   "setupStateNameBlocked": "Waits for another step",
   "@setupStateNameBlocked": {
     "description": "#3485 setupStateName: the label for case 'blocked'."
@@ -74871,13 +74784,9 @@
   "@setupStateNameReady": {
     "description": "#3485 setupStateName: the label for case 'ready'."
   },
-  "setupStateNeedsDecision": "Needs your decision",
-  "@setupStateNeedsDecision": {
-    "description": "#3282 a setup step the server cannot verify, still open: the owner decides."
-  },
-  "setupStateVerified": "Configured and checked",
-  "@setupStateVerified": {
-    "description": "#3282 a setup step the server checked and found configured."
+  "setupStepContinue": "Continue",
+  "@setupStepContinue": {
+    "description": "The one button of the next step in the setup guide: opens it."
   },
   "setupStepDone": "Done",
   "@setupStepDone": {
@@ -75059,6 +74968,15 @@
   "@setupStepLeaveTitle": {
     "description": "#3629 asked when leaving a setup step whose answers are a draft not applied yet."
   },
+  "setupStepNeededFor": "Needed for: {step}",
+  "@setupStepNeededFor": {
+    "description": "Under a step of the setup guide that another step waits for: names that step.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
   "setupStepNext": "Next step",
   "@setupStepNext": {
     "description": "#3076 — on a step page of the guide: goes on to the next step still to do."
@@ -75066,21 +74984,6 @@
   "setupStepOpenScreen": "Open it",
   "@setupStepOpenScreen": {
     "description": "#2870 setup steps: setupStepOpenScreen"
-  },
-  "setupStepPosition": "Step {number} of {total} · {name}",
-  "@setupStepPosition": {
-    "description": "#4074 where a step stands in the guide and its name, beside its number. The numbers are positions, not a quantity. [not a count: number, total]",
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      },
-      "name": {
-        "type": "String"
-      }
-    }
   },
   "setupStepPreviewTitle": "What your members will see",
   "@setupStepPreviewTitle": {
@@ -75170,7 +75073,7 @@
   "@setupStepTitleOnlinePayments": {
     "description": "#3485 setupStepTitle: the label for case 'online_payments'."
   },
-  "setupStepTitlePaymentMethods": "How members pay",
+  "setupStepTitlePaymentMethods": "How you get paid",
   "@setupStepTitlePaymentMethods": {
     "description": "#3485 setupStepTitle: the label for case 'payment_methods'."
   },
@@ -75242,21 +75145,176 @@
   "@setupStepTitleVat": {
     "description": "#3485 setupStepTitle: the label for case 'vat'."
   },
-  "setupTaskBreadcrumb": "{workspace} › Configure workspace › {task}",
-  "@setupTaskBreadcrumb": {
-    "description": "#3282 the breadcrumb on a setup task: the workspace, the configuration home, the task.",
+  "setupValueApprovals": "{count, plural, one{{count} kind of request needs an approval} other{{count} kinds of request need an approval}}",
+  "@setupValueApprovals": {
+    "description": "Value of the step Approvals: for how many kinds of request a rule asks for an approval.",
     "placeholders": {
-      "workspace": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setupValueBasics": "{country}, {currency}, {city} time",
+  "@setupValueBasics": {
+    "description": "Value of the first setup step: the country, the currency code and the city of the time zone.",
+    "placeholders": {
+      "country": {
         "type": "String"
       },
-      "task": {
+      "currency": {
+        "type": "String"
+      },
+      "city": {
         "type": "String"
       }
     }
   },
-  "setupTaskSaved": "Status is based on saved settings. Opening a task does not complete it.",
-  "@setupTaskSaved": {
-    "description": "Workspace configuration guidance and status."
+  "setupValueChange": "Change",
+  "@setupValueChange": {
+    "description": "Button: opens a step that holds the usual values, to change them."
+  },
+  "setupValueDays": "{from} to {to}",
+  "@setupValueDays": {
+    "description": "Several open days in a row, by the names of the first and the last, for example: Monday to Friday.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "setupValueEveryDay": "every day",
+  "@setupValueEveryDay": {
+    "description": "Value of the step Opening hours: open on all seven days. Starts with a small letter; it can stand after a colon."
+  },
+  "setupValueFees": "{count, plural, one{{count} fee} other{{count} fees}}, from {low} to {high} a month",
+  "@setupValueFees": {
+    "description": "Value of the step Prices with several monthly fees: how many, the lowest and the highest amount.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "setupValueHours": "{days}, {from}–{to}",
+  "@setupValueHours": {
+    "description": "Value of the step Opening hours: the open days, then from when to when.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "setupValueKeep": "Keep",
+  "@setupValueKeep": {
+    "description": "Button: the usual values of this step are right for the business; the step counts as done."
+  },
+  "setupValueNoApprovals": "no approvals",
+  "@setupValueNoApprovals": {
+    "description": "Value of the step Approvals: no request needs one. Starts with a small letter; it can stand after a colon."
+  },
+  "setupValueNoVat": "you charge no VAT",
+  "@setupValueNoVat": {
+    "description": "Value of the step VAT for a business that charges none. Starts with a small letter; it can stand after a colon."
+  },
+  "setupValueUsual": "Usual values",
+  "@setupValueUsual": {
+    "description": "Under a step of the setup guide that still holds what every new business starts with."
+  },
+  "setupValueUsualWith": "Usual values: {value}",
+  "@setupValueUsualWith": {
+    "description": "A step of the setup guide that still holds what every new business starts with, and what that is, for example: Usual values: France, EUR, Paris time. The value starts with a small letter where the language allows it.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "setupZoneCityAmsterdam": "Amsterdam",
+  "@setupZoneCityAmsterdam": {
+    "description": "The city of the time zone Europe/Amsterdam, as the person's language writes it."
+  },
+  "setupZoneCityAthens": "Athens",
+  "@setupZoneCityAthens": {
+    "description": "The city of the time zone Europe/Athens, as the person's language writes it."
+  },
+  "setupZoneCityBerlin": "Berlin",
+  "@setupZoneCityBerlin": {
+    "description": "The city of the time zone Europe/Berlin, as the person's language writes it."
+  },
+  "setupZoneCityBrussels": "Brussels",
+  "@setupZoneCityBrussels": {
+    "description": "The city of the time zone Europe/Brussels, as the person's language writes it."
+  },
+  "setupZoneCityBucharest": "Bucharest",
+  "@setupZoneCityBucharest": {
+    "description": "The city of the time zone Europe/Bucharest, as the person's language writes it."
+  },
+  "setupZoneCityCopenhagen": "Copenhagen",
+  "@setupZoneCityCopenhagen": {
+    "description": "The city of the time zone Europe/Copenhagen, as the person's language writes it."
+  },
+  "setupZoneCityDublin": "Dublin",
+  "@setupZoneCityDublin": {
+    "description": "The city of the time zone Europe/Dublin, as the person's language writes it."
+  },
+  "setupZoneCityLisbon": "Lisbon",
+  "@setupZoneCityLisbon": {
+    "description": "The city of the time zone Europe/Lisbon, as the person's language writes it."
+  },
+  "setupZoneCityLondon": "London",
+  "@setupZoneCityLondon": {
+    "description": "The city of the time zone Europe/London, as the person's language writes it."
+  },
+  "setupZoneCityLuxembourg": "Luxembourg",
+  "@setupZoneCityLuxembourg": {
+    "description": "The city of the time zone Europe/Luxembourg, as the person's language writes it."
+  },
+  "setupZoneCityParis": "Paris",
+  "@setupZoneCityParis": {
+    "description": "The city of the time zone Europe/Paris, as the person's language writes it."
+  },
+  "setupZoneCityPrague": "Prague",
+  "@setupZoneCityPrague": {
+    "description": "The city of the time zone Europe/Prague, as the person's language writes it."
+  },
+  "setupZoneCityRome": "Rome",
+  "@setupZoneCityRome": {
+    "description": "The city of the time zone Europe/Rome, as the person's language writes it."
+  },
+  "setupZoneCityStockholm": "Stockholm",
+  "@setupZoneCityStockholm": {
+    "description": "The city of the time zone Europe/Stockholm, as the person's language writes it."
+  },
+  "setupZoneCityTokyo": "Tokyo",
+  "@setupZoneCityTokyo": {
+    "description": "The city of the time zone Asia/Tokyo, as the person's language writes it."
+  },
+  "setupZoneCityVienna": "Vienna",
+  "@setupZoneCityVienna": {
+    "description": "The city of the time zone Europe/Vienna, as the person's language writes it."
+  },
+  "setupZoneCityWarsaw": "Warsaw",
+  "@setupZoneCityWarsaw": {
+    "description": "The city of the time zone Europe/Warsaw, as the person's language writes it."
+  },
+  "setupZoneCityZurich": "Zurich",
+  "@setupZoneCityZurich": {
+    "description": "The city of the time zone Europe/Zurich, as the person's language writes it."
   },
   "shellBarHiddenAnnounce": "Navigation bar hidden",
   "@shellBarHiddenAnnounce": {

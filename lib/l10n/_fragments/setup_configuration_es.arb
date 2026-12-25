@@ -1,13 +1,6 @@
 {
-  "setupOverviewTitle": "Estado del espacio",
   "setupOverviewRemaining": "Tareas necesarias pendientes: {count}",
-  "setupOverviewWaiting": "Este hito está en espera. Las tareas indican quién puede desbloquearlo.",
   "setupOverviewUnchecked": "Algunas comprobaciones no están disponibles. Actualice el estado antes de dar por terminada la configuración.",
-  "setupOverviewReady": "Su objetivo está configurado. Puede revisarlo o cambiarlo aquí en cualquier momento.",
-  "setupOverviewChoose": "Elija lo que necesita su espacio para ver su plan de configuración.",
-  "setupOutcomeProgress": "Progreso por objetivo",
-  "setupNextIndependent": "Puede avanzar en esta tarea mientras el hito anterior está en espera.",
-  "setupTaskSaved": "El estado refleja los ajustes guardados. Abrir una tarea no la completa.",
   "setupNextNamed": "Siguiente: {step}",
   "setupGuidanceTitle": "Orientación y comprobaciones",
   "setupChoicesSummary": "Ajustes que cambiarán: {count}",
@@ -24,11 +17,6 @@
   "setupChoicesSaving": "Guardando…",
   "configureWorkspaceTitle": "Configurar el espacio",
   "setupAdvancedSettings": "Ajustes avanzados",
-  "setupStateVerified": "Configurado y comprobado",
-  "setupStateMarkedDone": "Configurado, marcado como hecho por usted",
-  "setupStateEnabled": "Activado, aún por configurar",
-  "setupStateNeedsDecision": "Necesita su decisión",
-  "setupTaskBreadcrumb": "{workspace} › Configurar el espacio › {task}",
   "businessExampleApproveBookings": "Por ejemplo: alguien pide el jueves a las 10:00 y la responsable lo confirma.",
   "businessExampleSeveralRoomsOrSites": "Por ejemplo: un espacio abierto y dos salas de reuniones.",
   "businessExamplePublicPage": "Por ejemplo: alguien de la zona encuentra su página y le escribe.",
@@ -51,9 +39,5 @@
   "businessExampleTracksPurchases": "Por ejemplo: el alquiler, la limpieza, la cafetera.",
   "businessExampleDoorTablet": "Por ejemplo: los miembros pasan su tarjeta por una tableta en la entrada al llegar.",
   "businessExampleOrganised": "Por ejemplo: un gasto por encima de un importe fijado necesita la aprobación de dos personas.",
-  "setupLevelsApplyFailed": "No se pudieron guardar las opciones. Inténtelo de nuevo.",
-  "setupGoalChecks": "{required, plural, one{Este objetivo: {ready} de {required} comprobación hecha} other{Este objetivo: {ready} de {required} comprobaciones hechas}}",
-  "setupAllSteps": "Todos los pasos: {done} de {total}",
-  "setupAllStepsNote": "Incluye los pasos para más adelante",
-  "setupStepPosition": "Paso {number} de {total} · {name}"
+  "setupLevelsApplyFailed": "No se pudieron guardar las opciones. Inténtelo de nuevo."
 }

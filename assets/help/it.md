@@ -329,7 +329,7 @@ Legga il nome, il luogo, l'attività, la Sua risposta sull'IVA, la pianta e gli 
 
 Non ha un codice ma vorrebbe trovare uno spazio vicino a Lei. Gli spazi che pubblicano una pagina compaiono in un elenco pubblico.
 
-![](assets/help/images/user-start-find.it.b8fa17aa9.jpg)
+![](assets/help/images/user-start-find.it.b13625c10.jpg)
 
 **Passaggi**
 
@@ -600,20 +600,41 @@ Apre uno spazio e non sa da dove cominciare. La scheda **Primi passi** le indica
 
 **Destinatari:** Proprietario
 
-Configuri la Sua attività direttamente in DesKilo. La configurazione guidata si adatta al tipo di attività, alle funzioni scelte e alle impostazioni salvate.
+La guida alla configurazione porta la Sua attività al suo primo obiettivo: la prima fattura, la prima prenotazione o la prima quota associativa. Prima ci sono al massimo due passi. Tutto il resto può aspettare.
+
+![](assets/help/images/user-start-guide-goal.it.b52c27427.jpg)
+
+![](assets/help/images/user-start-guide-goal--wide.it.b52c27427.jpg)
 
 **Passaggi**
 
-1. Crei o apra il Suo spazio nell'app.
-2. Apra la configurazione guidata dal menu dello spazio.
-3. Scelga l'obiettivo pertinente ed esamini le attività richieste.
-4. Segua l'azione consigliata per configurare le impostazioni pertinenti e le salvi.
-5. Verifichi lo stato di preparazione e risolva le attività bloccate o non verificate prima di iniziare a operare davvero.
+1. Crei o apra la Sua attività nell'app.
+2. Apra **Configurare lo spazio** > **Configurare lo spazio**. Il titolo indica il Suo primo obiettivo e sotto si legge a che punto è: «0 di 2 fatti».
+3. Il passo successivo si trova su una scheda. Tocchi **Continua**, compili la pagina e salvi.
+4. Dove la scheda mostra **Valori abituali**, l'app ha scelto ciò che prende la maggior parte delle attività del Suo tipo. Tocchi **Mantieni** per accettare o **Modifica** per indicare i Suoi.
+5. Faccia l'altro passo dell'obiettivo. Ora la riga dice «1 di 2 fatti».
+6. Quando la scheda dice **È tutto pronto**, tocchi il suo pulsante: apre una nuova fattura, il calendario, la pianta o le quote.
+
+*Il primo obiettivo di ogni tipo di attività*
+
+| Tipo di attività | Primo obiettivo | I suoi passi |
+|---|---|---|
+| **Spazio di coworking** | Riceva la prima prenotazione | **Posti sulla pianta** · **Prezzi e piani** |
+| **Studio** | Riceva la prima prenotazione | **Lezioni e appuntamenti** · **Orario settimanale** |
+| **Ambulatorio** · **Salone** | Riceva la prima prenotazione | **Lezioni e appuntamenti** · **Insegnanti e orari** |
+| **Negozio** · **Libero professionista** · **Impresa di servizi** | Invii la Sua prima fattura | **Identità legale** · **Come riceve i pagamenti** |
+| **Associazione** | Addebiti la prima quota associativa | **Prezzi e piani** · **Invitare membri** |
 
 **Da sapere**
 
-- L'avanzamento riflette la configurazione salvata, non la semplice visita a un'attività.
-- Le attività dipendono dal tipo di attività, dai processi attivati e dai permessi.
+- Un passo che ne aspetta un altro dice quale. Se una funzione è disattivata, i suoi passi scompaiono e subentra l'obiettivo successivo adatto alla Sua attività.
+- **Più tardi** contiene i passi che possono aspettare, **Fatto** quelli conclusi. Entrambi sono chiusi; il numero dopo il nome dice quanti sono.
+- Dopo **Mantieni**, **Annulla** ritira il Suo sì finché non chiude l'app.
+- Raggiunto l'obiettivo, il titolo scompare. I passi sotto **Più tardi** restano per quando Le serviranno.
+- Aprire un passo non lo conclude. Lo conclude ciò che salva.
+- Sotto l'elenco, **Che cosa fa la Sua attività** cambia le funzioni che usa e **Verifichi e apra** mostra che cosa è pronto, che cosa resta da fare e che cosa è pubblico. **Impostazioni avanzate** è chiuso più in basso.
+- Su un telefono, una barra in basso riporta alla guida e porta al passo successivo. In una finestra larga, l'elenco resta accanto alla pagina del passo.
+- Quando sceglie il paese, in **Nome, paese e fuso orario** o per un'altra attività, una frase dice se le fatture, le fatture elettroniche e la dichiarazione IVA sono pronte lì. **Altro** apre i dettagli.
 - La guida di avvio online è documentazione, non un modulo di configurazione separato.
 
 **Vedi anche:** [Creare uno spazio](help:user.start.create) · [Importare lo spazio (XML)](help:user.workspace.export.space-import)
@@ -1705,7 +1726,7 @@ Vuole sapere che cosa la avvisa e, se preferisce, disattivare gli avvisi su ques
 
 Vuole trovare gli spazi di lavoro che si pubblicano e scrivere ai loro gestori.
 
-![](assets/help/images/user-collaborate-discover.it.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-discover.it.b52c27427.jpg)
 
 **Passaggi**
 
@@ -9642,7 +9663,7 @@ Per cominciare è richiesto solo **Aprire**. Può fermarsi dopo qualsiasi livell
 
 *Due compagni di viaggio*
 
-- **La configurazione guidata dell'app** Le permette di configurare la Sua attività direttamente in DesKilo. Segua le attività consigliate e verifichi lo stato di preparazione dalle impostazioni salvate. Veda [Configurare un'attività con la configurazione guidata dell'app](help:user.start.questionnaire).
+- **La guida alla configurazione dell'app** porta la Sua attività al suo primo obiettivo in due passi al massimo e tiene il resto per dopo. Veda [Configurare un'attività con la configurazione guidata dell'app](help:user.start.questionnaire).
 
 - **Lo spazio dimostrativo** permette di fare pratica prima, senza rischi. Veda [Lo spazio dimostrativo](help:user.advanced.demo).
 
@@ -9665,7 +9686,7 @@ In questo capitolo:
 
 **Destinatari:** Proprietario · Comproprietario
 
-Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi cosa. Il primo passo della guida nell’app, **Nome, paese e fuso orario**, si apre con questa domanda.
+Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi cosa. L’app pone questa domanda quando crea l’attività. In seguito si trova nel passo **Nome, paese e fuso orario** della guida alla configurazione. La risposta decide anche il Suo [primo obiettivo](help:user.start.questionnaire).
 
 <!-- image: setup-kind-choose -->
 
@@ -9684,7 +9705,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](app:/workspace-settings?section=business), oppure faccia il primo passo della guida alla configurazione.
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=business) oppure il passo **Nome, paese e fuso orario** della guida alla configurazione.
 2. Tocchi **Che tipo di attività è?** e scelga un tipo. Se l’attività è più cose insieme, spunti altri tipi sotto **È anche… (facoltativo)**.
 3. Legga i due elenchi, **Si attiva** e **Si disattiva**. Ogni riga è spuntata: tolga la spunta a ciò che non vuole. Ciò di cui una riga ha bisogno, o ciò che cade con essa, è indicato sotto. Un **Negozio** sceglie qui anche il suo tipo. Poi tocchi **Usa questo**.
 
@@ -9713,7 +9734,7 @@ Gestisce un ambulatorio, uno studio, un salone, un’attività da libero profess
 | Passo | Perché non c’è |
 |---|---|
 | **Posti sulla pianta** | Non ci sono sale, scrivanie o sedute da disegnare. |
-| **Prezzi e piani** | Fissano il prezzo della presenza in un luogo, quindi servono i posti oltre alla fatturazione. |
+| **Prezzi e piani** | Senza posti non c’è una presenza a cui dare un prezzo. Il passo resta solo dove i membri pagano una quota, come in un’**Associazione**: chiede quell’unico importo. |
 | **Limiti di prenotazione** | Limitano con quanto anticipo, per quanto tempo e quanti posti alla volta i membri prenotano. |
 | **Chiosco e badge** | Un tablet all’ingresso e i badge dei membri appartengono a un luogo. |
 | **Una prima prenotazione** | Non c’è nessun posto da prenotare. |
@@ -9723,7 +9744,7 @@ Gestisce un ambulatorio, uno studio, un salone, un’attività da libero profess
 *I passi che non riguardano i posti restano, per esempio*
 
 - **Nome, paese e fuso orario**, **Orari di apertura** e **Cosa possono fare i membri**.
-- **Invitare membri**, **Servizi**, **Come pagano i membri** e **Pagamenti online**.
+- **Invitare membri**, **Servizi**, **Come riceve i pagamenti** e **Pagamenti online**.
 - I passi della fatturazione: **Identità legale**, **IVA**, **Numerazione delle fatture**, **Aspetto delle fatture**, **Fatturazione elettronica**, **Contabilità** e **Solleciti di pagamento**.
 
 **Da sapere**
@@ -9804,7 +9825,7 @@ Vuole avere un quadro d’insieme prima di scegliere qualsiasi cosa. DesKilo rag
 
 **Destinatari:** Proprietario · Comproprietario · Amministratore
 
-La guida alla configurazione resta disponibile nel menu dello spazio anche dopo la configurazione. Il riepilogo indica lo spazio, l’obiettivo scelto e il numero di attività obbligatorie ancora da completare. Apra i dettagli dei risultati per vedere ogni traguardo. L’azione consigliata porta a un’attività che può svolgere ora; quelle in attesa di un altro passaggio o dell’operatore lo indicano. Una verifica non disponibile non significa che l’attività sia conclusa. Il progresso dipende dalle impostazioni salvate: aprire un’attività non la completa. Ogni attività mantiene visibili spazio, obiettivo e stato, e indica la destinazione successiva.
+La guida alla configurazione resta nel menu, sotto **Configurare lo spazio** > **Configurare lo spazio**. Indica il primo obiettivo della Sua attività e i passi che lo precedono, al massimo due, con una riga come «1 di 2 fatti». Solo questi servono per cominciare. Ciò che può aspettare si trova sotto **Più tardi**, ciò che è concluso sotto **Fatto**. Raggiunto l’obiettivo, il suo titolo scompare. **Verifichi e apra** mostra che cosa è pronto e che cosa resta da fare. Veda [il primo obiettivo di ogni tipo di attività](help:user.start.questionnaire).
 
 Vuole conoscere la strada più breve verso uno spazio prenotabile. L’app tiene un elenco di preparazione chiamato **Configurazione di questo spazio** e, nella schermata Prenota, indica ai proprietari che cosa manca con «Prima che qualcuno possa prenotare qui».
 

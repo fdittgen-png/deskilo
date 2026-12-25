@@ -22,7 +22,7 @@ List<LaunchReportLine> launchReportLines(
     (
       label: l10n.setupMilestoneName(m.status.milestone),
       value: m.status.reached
-          ? l10n.setupLaunchReached
+          ? l10n.readinessStateReady
           : l10n.setupGuideProgress(m.status.ready, m.status.required),
       detail: m.evidence.map((s) => _stateOf(l10n, s)).join(' · '),
     ),

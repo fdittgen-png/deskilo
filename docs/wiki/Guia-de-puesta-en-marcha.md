@@ -35,7 +35,7 @@ Solo *Abrir* es obligatorio para empezar. Puede detenerse tras cualquier nivel: 
 
 *Dos compañeros de viaje*
 
-- **La guía de configuración de la aplicación** le permite configurar su negocio directamente en DesKilo. Siga las tareas recomendadas y compruebe el estado de preparación a partir de los ajustes guardados. Véase [Configurar un negocio con la guía de configuración de la aplicación](Guia-de-usuario#configurar-un-negocio-con-la-guía-de-configuración-de-la-aplicación).
+- **La guía de configuración de la aplicación** lleva su empresa a su primer objetivo en dos pasos como máximo y deja el resto para más tarde. Véase [Configurar un negocio con la guía de configuración de la aplicación](Guia-de-usuario#configurar-un-negocio-con-la-guía-de-configuración-de-la-aplicación).
 
 - El *espacio de demostración* le permite practicar primero, sin nada real en juego. Véase [El espacio de demostración](Guia-de-usuario#el-espacio-de-demostración).
 
@@ -60,7 +60,7 @@ En este capítulo:
 
 **Público:** Propietario · Copropietario
 
-Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El primer paso de la guía en la aplicación, **Nombre, país y zona horaria**, se abre con esta pregunta.
+Quiere que la aplicación se ajuste a su negocio antes de configurar nada. La aplicación hace esta pregunta cuando crea la empresa. Después está en el paso **Nombre, país y zona horaria** de la guía de configuración. La respuesta decide también su [primer objetivo](Guia-de-usuario#configurar-un-negocio-con-la-guía-de-configuración-de-la-aplicación).
 
 <!-- image: setup-kind-choose -->
 
@@ -79,7 +79,7 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El pr
 
 **Pasos**
 
-1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), o dé el primer paso de la guía de configuración.
+1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business) o el paso **Nombre, país y zona horaria** de la guía de configuración.
 2. Pulse **¿Qué tipo de negocio es?** y elija un tipo. Si el negocio es varias cosas, marque otros tipos en **También es… (opcional)**.
 3. Lea las dos listas, **Se activa** y **Se desactiva**. Todas las líneas están marcadas: desmarque lo que no quiera. Lo que una línea necesita, o lo que cae con ella, se indica debajo. Una **Tienda** elige aquí también su tipo. Después pulse **Usar esto**.
 
@@ -109,7 +109,7 @@ Lleva una consulta, un estudio, un salón, un negocio de profesional independien
 | Paso | Por qué no está |
 |---|---|
 | **Puestos en el plano** | No hay salas, mesas ni asientos que dibujar. |
-| **Precios y planes** | Ponen precio a la presencia en un lugar, así que necesitan las plazas además de la facturación. |
+| **Precios y planes** | Sin plazas no hay presencia a la que poner precio. El paso solo se queda donde los miembros pagan una cuota, como en una **Asociación**: pide ese único importe. |
 | **Límites de reserva** | Acotan con cuánta antelación, durante cuánto tiempo y cuántas plazas a la vez reservan los miembros. |
 | **Quiosco y tarjetas** | Una tableta en la puerta y las tarjetas de miembro pertenecen a un lugar. |
 | **Una primera reserva** | No hay ninguna plaza que reservar. |
@@ -119,7 +119,7 @@ Lleva una consulta, un estudio, un salón, un negocio de profesional independien
 *Los pasos que no tratan de plazas se quedan, por ejemplo*
 
 - **Nombre, país y zona horaria**, **Horario de apertura** y **Qué pueden hacer los miembros**.
-- **Invitar a miembros**, **Servicios**, **Cómo pagan los miembros** y **Pagos en línea**.
+- **Invitar a miembros**, **Servicios**, **Cómo le pagan** y **Pagos en línea**.
 - Los pasos de facturación: **Identidad legal**, **IVA**, **Numeración de facturas**, **Aspecto de las facturas**, **Facturación electrónica**, **Contabilidad** y **Recordatorios de pago**.
 
 **Conviene saber**
@@ -204,7 +204,7 @@ Usted quiere ver el conjunto antes de elegir nada. DesKilo agrupa sus funciones 
 
 **Público:** Propietario · Copropietario · Administrador/a
 
-La guía de configuración sigue disponible en el menú del espacio después de configurarlo. El resumen muestra el espacio, el objetivo elegido y el número de tareas obligatorias pendientes. Abra los detalles de los resultados para ver cada hito. La acción recomendada lleva a una tarea que puede realizar ahora; las que esperan otro paso o al operador lo indican. Una comprobación no disponible no significa que la tarea esté terminada. El progreso depende de los ajustes guardados: abrir una tarea no la completa. Cada tarea mantiene visibles el espacio, el objetivo y su estado, y nombra el siguiente destino.
+La guía de configuración sigue en el menú, en **Configurar el espacio** > **Configurar el espacio**. Nombra el primer objetivo de su empresa y los pasos previos, dos como máximo, con una línea como «1 de 2 hechos». Solo estos hacen falta para empezar. Lo que puede esperar está en **Más tarde** y lo terminado, en **Hecho**. Una vez alcanzado el objetivo, su título desaparece. **Revisar y abrir** muestra qué está listo y qué queda por hacer. Véase [el primer objetivo de cada tipo de negocio](Guia-de-usuario#configurar-un-negocio-con-la-guía-de-configuración-de-la-aplicación).
 
 Usted quiere conocer el camino más corto hacia un espacio que se pueda reservar. La aplicación mantiene una lista de preparación llamada **Configuración de este espacio** y, en la pantalla Reservar, dice a los propietarios **Antes de que alguien pueda reservar aquí** qué falta.
 

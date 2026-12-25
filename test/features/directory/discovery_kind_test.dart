@@ -132,6 +132,17 @@ void main() {
     expect(_chosen(tester, 'directory-kind-practice'), isTrue);
   });
 
+  testWidgets('the name of the page stands whole in its bar or not at all', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await _pumpDiscover(tester, _paged(), size: const Size(1200, 900));
+    expect(find.text('Discover'), findsOneWidget);
+
+    await _pumpDiscover(tester, _paged());
+    expect(find.text('Discover'), findsNothing, reason: 'no room for it beside the actions of a phone');
+    expect(find.bySemanticsLabel('Discover'), findsOneWidget, reason: 'it stays the name a screen reader hears');
+    semantics.dispose();
+  });
+
   testWidgets('the kinds are one row, and the one an address names is in '
       'sight', (tester) async {
     await _pumpDiscover(tester, _paged(), kind: 'association');

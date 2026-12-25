@@ -17,6 +17,8 @@ import 'package:deskilo/features/profile/presentation/screens/settings_screen.da
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/domain/setup_status.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_readiness.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -329,6 +331,59 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(EditorScreen), findsOneWidget);
   });
+
+  /// The setup of a space that has no place yet, its first booking taken or not.
+  FakeLocalSetupRepository setup({required bool reached}) => FakeLocalSetupRepository(
+    status: SetupStatus.fromJson({
+      'first_goal': {'goal': 'place_booking', 'steps': ['places'], 'reached': reached},
+      'steps': [
+        {
+          'step': 'places',
+          'milestone': 'bookable',
+          'required': true,
+          'state': 'needs_configuration',
+          'route': '/setup/step/places',
+        },
+      ],
+    }),
+    readinessSections: const [
+      ReadinessSection(
+        area: ReadinessArea.resources,
+        state: ReadinessState.needsConfiguration,
+        required: true,
+        route: '/editor',
+      ),
+    ],
+  );
+  final owner = kOrdinaryMember.copyWith(isOwner: true, isAdmin: true);
+
+  testWidgets("before the first goal the setup guide's banner names the next "
+      'step, and no card names another', (tester) async {
+    await pumpCard(
+      tester,
+      member: owner,
+      featureFlags: {WorkspaceFeature.setupGuide.dbKey: true},
+      localSetup: setup(reached: false),
+    );
+    expect(find.byKey(const ValueKey('setup-resume-banner')), findsOneWidget);
+    expect(find.textContaining('0 of 1 done · Next: '), findsOneWidget);
+    expect(find.byKey(_primary), findsNothing);
+  });
+
+  for (final guide in [true, false]) {
+    testWidgets('the first goal reached, an owner gets the task everybody '
+        'gets, the guide ${guide ? 'on' : 'off'}', (tester) async {
+      await pumpCard(
+        tester,
+        member: owner,
+        featureFlags: {WorkspaceFeature.setupGuide.dbKey: guide},
+        localSetup: setup(reached: true),
+      );
+      expect(find.byKey(const ValueKey('setup-resume-banner')), findsNothing);
+      expect(_primaryLabel(tester), 'Choose a time to book');
+      expect(find.text('Finish setting up'), findsNothing);
+    });
+  }
 
   testWidgets('#1636 a member of the same unfinished space keeps their own '
       'task', (tester) async {

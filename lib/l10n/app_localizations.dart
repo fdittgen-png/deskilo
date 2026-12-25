@@ -85417,18 +85417,6 @@ abstract class AppLocalizations {
   /// **'Advanced settings'**
   String get setupAdvancedSettings;
 
-  /// #4074 the setup head's count of every step the space uses, named as all steps. The numbers are figures after a label and a colon, read as values. [not a count: done, total]
-  ///
-  /// In en, this message translates to:
-  /// **'All steps: {done} of {total}'**
-  String setupAllSteps(int done, int total);
-
-  /// #4074 the line under the all-steps count: it includes steps for later.
-  ///
-  /// In en, this message translates to:
-  /// **'Includes steps for later'**
-  String get setupAllStepsNote;
-
   /// #3703 the setup questions: an answer saved before sources were kept, until the owner confirms it
   ///
   /// In en, this message translates to:
@@ -85615,6 +85603,12 @@ abstract class AppLocalizations {
   /// **'The basics could not be saved. Try again.'**
   String get setupBasicsSaveFailed;
 
+  /// Link of the setup guide to the page that reviews the answers and opens the business.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and go live'**
+  String get setupCheckAndGoLive;
+
   /// Workspace configuration guidance and status.
   ///
   /// In en, this message translates to:
@@ -85687,12 +85681,6 @@ abstract class AppLocalizations {
   /// **'Preview only — nothing has been applied.'**
   String get setupChoicesUnsaved;
 
-  /// #3629 the setup guide's steps beside a step on a large window: how many of the steps the space uses are done.
-  ///
-  /// In en, this message translates to:
-  /// **'{total, plural, one{{total} step} other{{total} steps}}, {done, plural, =0{none done} one{{done} done} other{{done} done}}'**
-  String setupDeskProgress(int done, int total);
-
   /// #2869 setup drafts: another configurer changed the setup step's draft meanwhile
   ///
   /// In en, this message translates to:
@@ -85759,6 +85747,42 @@ abstract class AppLocalizations {
   /// **'Open the roles'**
   String get setupEmployeesRoles;
 
+  /// Heading of the setup guide while nobody has booked a place, a class or an appointment yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the first booking'**
+  String get setupFirstGoalBooking;
+
+  /// The one counter of the setup guide, under its heading: how many of the one or two steps before the first goal are done. Both numbers are figures read as values. [not a count: done, total]
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String setupFirstGoalCount(int done, int total);
+
+  /// Heading of the setup guide of an association that has not charged a membership fee yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Charge the first membership fee'**
+  String get setupFirstGoalFee;
+
+  /// Heading of the setup guide while a business has not issued an invoice yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your first invoice'**
+  String get setupFirstGoalInvoice;
+
+  /// The setup banner as one text, where it has no title: the first goal, such as Send your first invoice, then how far the business is, such as 1 of 2 done and the next step.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal}: {progress}'**
+  String setupGoalBannerLine(String goal, String progress);
+
+  /// Line of the setup banner on the overview, What needs you and Reserve: how many of the one or two steps before the first goal are done, and the step to do now. Both numbers are figures read as values. [not a count: done, total]
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done · Next: {step}'**
+  String setupGoalBannerNext(int done, int total, String step);
+
   /// #3076 — the check page says which goal decides what stops opening.
   ///
   /// In en, this message translates to:
@@ -85771,17 +85795,29 @@ abstract class AppLocalizations {
   /// **'Change'**
   String get setupGoalChange;
 
-  /// #4074 the setup head's count of the chosen goal's checks, named as the goal's. The count is of the checks (required); how many are done is a figure read as a value. [not a count: ready]
+  /// Button of the ready card: opens the page where the members' fees are charged.
   ///
   /// In en, this message translates to:
-  /// **'{required, plural, one{This goal: {ready} of {required} check done} other{This goal: {ready} of {required} checks done}}'**
-  String setupGoalChecks(int ready, int required);
+  /// **'Charge the fees'**
+  String get setupGoalChargeFees;
 
-  /// #3076 — the hub states the goal the space chose, derived from the last milestone that applies.
+  /// Button of the ready card: opens the calendar, where a class or an appointment is booked.
   ///
   /// In en, this message translates to:
-  /// **'Your goal: {milestone}'**
-  String setupGoalLine(String milestone);
+  /// **'Open the calendar'**
+  String get setupGoalOpenCalendar;
+
+  /// Button of the ready card: opens the plan, where a place is booked.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the plan'**
+  String get setupGoalOpenPlan;
+
+  /// Card of the setup guide once the steps before the first goal are done.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is ready'**
+  String get setupGoalReady;
 
   /// #2875 setup grow steps: setupGrowBooksAccrual
   ///
@@ -85972,7 +86008,7 @@ abstract class AppLocalizations {
   /// #2875 setup grow steps: setupGrowLegalAskRegime
   ///
   /// In en, this message translates to:
-  /// **'Which VAT regime applies to the space.'**
+  /// **'Which VAT regime applies to the business.'**
   String get setupGrowLegalAskRegime;
 
   /// #2875 setup grow steps: setupGrowLegalAskRegister
@@ -86077,6 +86113,18 @@ abstract class AppLocalizations {
   /// **'SAMPLE: not a real invoice, and no number is taken'**
   String get setupGrowSampleBadge;
 
+  /// Buyer on the sample invoice of the setup guide, for a business that charges no membership fees.
+  ///
+  /// In en, this message translates to:
+  /// **'A customer'**
+  String get setupGrowSampleCustomer;
+
+  /// The one line of the sample invoice of the setup guide, for a business that charges no membership fees.
+  ///
+  /// In en, this message translates to:
+  /// **'Example line'**
+  String get setupGrowSampleItem;
+
   /// #2875 setup grow steps: setupGrowSampleLine
   ///
   /// In en, this message translates to:
@@ -86155,58 +86203,17 @@ abstract class AppLocalizations {
   /// **'Guidance and checks'**
   String get setupGuidanceTitle;
 
-  /// #2869 setup guide: opens the levels screen to add the step's part of the space
+  /// Folded group of the setup guide: every step that can wait until after the first goal.
   ///
   /// In en, this message translates to:
-  /// **'Add it'**
-  String get setupGuideAddIt;
-
-  /// #2869 setup guide: the folded group of steps whose feature is outside the levels the owner chose
-  ///
-  /// In en, this message translates to:
-  /// **'Add more to your space'**
-  String get setupGuideAddMore;
-
-  /// #2869 setup guide: setupGuideAllDone
-  ///
-  /// In en, this message translates to:
-  /// **'Your space has everything you chose.'**
-  String get setupGuideAllDone;
-
-  /// #2869 setup guide: setupGuideBanner. The number is not a count: it is a ratio or progress fraction of two numerals (a position). [not a count: ready, required]
-  ///
-  /// In en, this message translates to:
-  /// **'{milestone}: {ready} of {required} done · Next: {step}'**
-  String setupGuideBanner(
-    String milestone,
-    int ready,
-    int required,
-    String step,
-  );
-
-  /// #2869 setup guide: setupGuideDeferred
-  ///
-  /// In en, this message translates to:
-  /// **'Set aside'**
-  String get setupGuideDeferred;
+  /// **'Later'**
+  String get setupGuideAfterGoal;
 
   /// #2869 setup guide: setupGuideDone
   ///
   /// In en, this message translates to:
   /// **'Done'**
   String get setupGuideDone;
-
-  /// #2869 setup guide: a step's time as a range (the catalogue estimate to twice it), never a promise. The number is not a count: it is a duration or size shown with an invariant unit symbol (h, min, s, MB). [not a count: low, high]
-  ///
-  /// In en, this message translates to:
-  /// **'about {low}–{high} min'**
-  String setupGuideEstimate(int low, int high);
-
-  /// #2869 setup guide: setupGuideLater
-  ///
-  /// In en, this message translates to:
-  /// **'For a later milestone'**
-  String get setupGuideLater;
 
   /// #2868 setup levels: setupGuideLevelsLink
   ///
@@ -86220,29 +86227,11 @@ abstract class AppLocalizations {
   /// **'Mark as done'**
   String get setupGuideMarkDone;
 
-  /// #2869 setup guide: setupGuideNext
-  ///
-  /// In en, this message translates to:
-  /// **'Next'**
-  String get setupGuideNext;
-
   /// #2875 setup guide locks: setupGuideNoInvoicing
   ///
   /// In en, this message translates to:
   /// **'{money, select, statements{Invoicing is not chosen: members get statements of what they owe and pay against them. No VAT, numbering or e-invoicing is needed, so the guide does not ask for them.} other{Invoicing is not chosen: no VAT, numbering or e-invoicing is needed, so the guide does not ask for them.}}'**
   String setupGuideNoInvoicing(String money);
-
-  /// #2869 setup guide: the state of a step outside the chosen levels
-  ///
-  /// In en, this message translates to:
-  /// **'Not in your setup'**
-  String get setupGuideNotInSetup;
-
-  /// #2869 setup guide: setupGuideOptional
-  ///
-  /// In en, this message translates to:
-  /// **'More for your space'**
-  String get setupGuideOptional;
 
   /// #2869 setup guide: setupGuideProgress. The number is not a count: it is a ratio or progress fraction of two numerals (a position). [not a count: ready, required]
   ///
@@ -86268,12 +86257,6 @@ abstract class AppLocalizations {
   /// **'Setup guide'**
   String get setupGuideTitle;
 
-  /// #2869 setup guide: setupGuideToDo
-  ///
-  /// In en, this message translates to:
-  /// **'What it still needs'**
-  String get setupGuideToDo;
-
   /// #2872 — opens the public demo at the screen where this step is done, in a space where it is already set up.
   ///
   /// In en, this message translates to:
@@ -86285,18 +86268,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The setup status could not be read. Try again in a moment.'**
   String get setupGuideUnavailable;
-
-  /// #2869 — the time the next milestone still needs, as a range summed from its open steps' estimates. The number is not a count: it is a duration or size shown with an invariant unit symbol (h, min, s, MB). [not a count: low, high]
-  ///
-  /// In en, this message translates to:
-  /// **'About {low}–{high} min until: {milestone}'**
-  String setupGuideUntil(int low, int high, String milestone);
-
-  /// #2869 setup guide: setupGuideWaiting
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting'**
-  String get setupGuideWaiting;
 
   /// #2869 setup guide: setupGuideWaitsFor
   ///
@@ -86421,7 +86392,7 @@ abstract class AppLocalizations {
   /// #2876 setup launch: setupLaunchCannot
   ///
   /// In en, this message translates to:
-  /// **'Go live becomes possible once every milestone is reached.'**
+  /// **'You can go live once everything under “What is ready” is done.'**
   String get setupLaunchCannot;
 
   /// #2876 setup launch: setupLaunchChange
@@ -86457,7 +86428,7 @@ abstract class AppLocalizations {
   /// #2876 setup launch: setupLaunchGoLiveBody
   ///
   /// In en, this message translates to:
-  /// **'Your configuration is copied to the real space of this pair, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. On the next screen you choose what to copy.'**
+  /// **'Your configuration is copied to your real business, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. On the next screen you choose what to copy.'**
   String get setupLaunchGoLiveBody;
 
   /// #2876 setup launch: setupLaunchGoLiveConfirm
@@ -86499,19 +86470,19 @@ abstract class AppLocalizations {
   /// #2876 setup launch: setupLaunchIsLive
   ///
   /// In en, this message translates to:
-  /// **'This is the real space: it is live.'**
+  /// **'This business is live.'**
   String get setupLaunchIsLive;
 
-  /// #2876 setup launch: setupLaunchLink
+  /// The check page of a real business that has steps left; the steps follow below, each with its way to fix it
   ///
   /// In en, this message translates to:
-  /// **'Check your answers and go live'**
-  String get setupLaunchLink;
+  /// **'This business is live. Still open:'**
+  String get setupLaunchLiveOpen;
 
   /// #2876 setup launch: setupLaunchMilestones
   ///
   /// In en, this message translates to:
-  /// **'Milestones'**
+  /// **'What is ready'**
   String get setupLaunchMilestones;
 
   /// #3076 check page: opens at the nearest milestone reached when the goal is not
@@ -86529,7 +86500,7 @@ abstract class AppLocalizations {
   /// #2876 setup launch: setupLaunchPublicOff
   ///
   /// In en, this message translates to:
-  /// **'Nothing about your space is public yet.'**
+  /// **'Nothing about your business is public yet.'**
   String get setupLaunchPublicOff;
 
   /// #2876 setup launch: setupLaunchPublicOn
@@ -86537,12 +86508,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your public page is visible to everyone.'**
   String get setupLaunchPublicOn;
-
-  /// #2876 setup launch: setupLaunchReached
-  ///
-  /// In en, this message translates to:
-  /// **'Reached'**
-  String get setupLaunchReached;
 
   /// #2876 setup launch: setupLaunchReport
   ///
@@ -87105,12 +87070,6 @@ abstract class AppLocalizations {
   /// Workspace configuration guidance and status.
   ///
   /// In en, this message translates to:
-  /// **'You can do this while the earlier milestone is waiting.'**
-  String get setupNextIndependent;
-
-  /// Workspace configuration guidance and status.
-  ///
-  /// In en, this message translates to:
   /// **'Next: {step}'**
   String setupNextNamed(String step);
 
@@ -87372,24 +87331,6 @@ abstract class AppLocalizations {
   /// **'These keys do not show whether they are test or live keys. Check them in the provider\'s dashboard.'**
   String get setupOnlineTestUnverified;
 
-  /// Workspace configuration guidance and status.
-  ///
-  /// In en, this message translates to:
-  /// **'Progress by outcome'**
-  String get setupOutcomeProgress;
-
-  /// Workspace configuration guidance and status.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose what your workspace needs to see its setup plan.'**
-  String get setupOverviewChoose;
-
-  /// Workspace configuration guidance and status.
-  ///
-  /// In en, this message translates to:
-  /// **'Your chosen goal is configured. You can review or change it here at any time.'**
-  String get setupOverviewReady;
-
   /// Workspace configuration guidance and status. The number is not a count: it is a figure after a label and a colon or in brackets, read as a value; the sentence has no noun to agree with. [not a count: count]
   ///
   /// In en, this message translates to:
@@ -87399,20 +87340,8 @@ abstract class AppLocalizations {
   /// Workspace configuration guidance and status.
   ///
   /// In en, this message translates to:
-  /// **'Workspace status'**
-  String get setupOverviewTitle;
-
-  /// Workspace configuration guidance and status.
-  ///
-  /// In en, this message translates to:
   /// **'Some checks are unavailable. Refresh the status before considering setup complete.'**
   String get setupOverviewUnchecked;
-
-  /// Workspace configuration guidance and status.
-  ///
-  /// In en, this message translates to:
-  /// **'This milestone is waiting. The tasks below explain who can unblock it.'**
-  String get setupOverviewWaiting;
 
   /// #2871 setup run steps: setupPaymentsPreviewEmpty
   ///
@@ -88008,18 +87937,6 @@ abstract class AppLocalizations {
   /// **'The service could not be added. Try again.'**
   String get setupServicesSaveFailed;
 
-  /// #3282 a setup step whose feature is on but not configured yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Switched on, still to configure'**
-  String get setupStateEnabled;
-
-  /// #3282 a setup step the server cannot verify, which the owner marked done.
-  ///
-  /// In en, this message translates to:
-  /// **'Configured, marked done by you'**
-  String get setupStateMarkedDone;
-
   /// #3485 setupStateName: the label for case 'blocked'.
   ///
   /// In en, this message translates to:
@@ -88056,17 +87973,11 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get setupStateNameReady;
 
-  /// #3282 a setup step the server cannot verify, still open: the owner decides.
+  /// The one button of the next step in the setup guide: opens it.
   ///
   /// In en, this message translates to:
-  /// **'Needs your decision'**
-  String get setupStateNeedsDecision;
-
-  /// #3282 a setup step the server checked and found configured.
-  ///
-  /// In en, this message translates to:
-  /// **'Configured and checked'**
-  String get setupStateVerified;
+  /// **'Continue'**
+  String get setupStepContinue;
 
   /// #3076 — on the last step page of the guide: goes back to the guide, nothing is left.
   ///
@@ -88338,6 +88249,12 @@ abstract class AppLocalizations {
   /// **'Leave this step?'**
   String get setupStepLeaveTitle;
 
+  /// Under a step of the setup guide that another step waits for: names that step.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed for: {step}'**
+  String setupStepNeededFor(String step);
+
   /// #3076 — on a step page of the guide: goes on to the next step still to do.
   ///
   /// In en, this message translates to:
@@ -88349,12 +88266,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open it'**
   String get setupStepOpenScreen;
-
-  /// #4074 where a step stands in the guide and its name, beside its number. The numbers are positions, not a quantity. [not a count: number, total]
-  ///
-  /// In en, this message translates to:
-  /// **'Step {number} of {total} · {name}'**
-  String setupStepPosition(int number, int total, String name);
 
   /// #2870 setup steps: setupStepPreviewTitle
   ///
@@ -88491,7 +88402,7 @@ abstract class AppLocalizations {
   /// #3485 setupStepTitle: the label for case 'payment_methods'.
   ///
   /// In en, this message translates to:
-  /// **'How members pay'**
+  /// **'How you get paid'**
   String get setupStepTitlePaymentMethods;
 
   /// #3485 setupStepTitle: the label for case 'places'.
@@ -88596,17 +88507,185 @@ abstract class AppLocalizations {
   /// **'VAT'**
   String get setupStepTitleVat;
 
-  /// #3282 the breadcrumb on a setup task: the workspace, the configuration home, the task.
+  /// Value of the step Approvals: for how many kinds of request a rule asks for an approval.
   ///
   /// In en, this message translates to:
-  /// **'{workspace} › Configure workspace › {task}'**
-  String setupTaskBreadcrumb(String workspace, String task);
+  /// **'{count, plural, one{{count} kind of request needs an approval} other{{count} kinds of request need an approval}}'**
+  String setupValueApprovals(int count);
 
-  /// Workspace configuration guidance and status.
+  /// Value of the first setup step: the country, the currency code and the city of the time zone.
   ///
   /// In en, this message translates to:
-  /// **'Status is based on saved settings. Opening a task does not complete it.'**
-  String get setupTaskSaved;
+  /// **'{country}, {currency}, {city} time'**
+  String setupValueBasics(String country, String currency, String city);
+
+  /// Button: opens a step that holds the usual values, to change them.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get setupValueChange;
+
+  /// Several open days in a row, by the names of the first and the last, for example: Monday to Friday.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String setupValueDays(String from, String to);
+
+  /// Value of the step Opening hours: open on all seven days. Starts with a small letter; it can stand after a colon.
+  ///
+  /// In en, this message translates to:
+  /// **'every day'**
+  String get setupValueEveryDay;
+
+  /// Value of the step Prices with several monthly fees: how many, the lowest and the highest amount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} fee} other{{count} fees}}, from {low} to {high} a month'**
+  String setupValueFees(int count, String low, String high);
+
+  /// Value of the step Opening hours: the open days, then from when to when.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}, {from}–{to}'**
+  String setupValueHours(String days, String from, String to);
+
+  /// Button: the usual values of this step are right for the business; the step counts as done.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get setupValueKeep;
+
+  /// Value of the step Approvals: no request needs one. Starts with a small letter; it can stand after a colon.
+  ///
+  /// In en, this message translates to:
+  /// **'no approvals'**
+  String get setupValueNoApprovals;
+
+  /// Value of the step VAT for a business that charges none. Starts with a small letter; it can stand after a colon.
+  ///
+  /// In en, this message translates to:
+  /// **'you charge no VAT'**
+  String get setupValueNoVat;
+
+  /// Under a step of the setup guide that still holds what every new business starts with.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual values'**
+  String get setupValueUsual;
+
+  /// A step of the setup guide that still holds what every new business starts with, and what that is, for example: Usual values: France, EUR, Paris time. The value starts with a small letter where the language allows it.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual values: {value}'**
+  String setupValueUsualWith(String value);
+
+  /// The city of the time zone Europe/Amsterdam, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Amsterdam'**
+  String get setupZoneCityAmsterdam;
+
+  /// The city of the time zone Europe/Athens, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Athens'**
+  String get setupZoneCityAthens;
+
+  /// The city of the time zone Europe/Berlin, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Berlin'**
+  String get setupZoneCityBerlin;
+
+  /// The city of the time zone Europe/Brussels, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Brussels'**
+  String get setupZoneCityBrussels;
+
+  /// The city of the time zone Europe/Bucharest, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Bucharest'**
+  String get setupZoneCityBucharest;
+
+  /// The city of the time zone Europe/Copenhagen, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Copenhagen'**
+  String get setupZoneCityCopenhagen;
+
+  /// The city of the time zone Europe/Dublin, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Dublin'**
+  String get setupZoneCityDublin;
+
+  /// The city of the time zone Europe/Lisbon, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Lisbon'**
+  String get setupZoneCityLisbon;
+
+  /// The city of the time zone Europe/London, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'London'**
+  String get setupZoneCityLondon;
+
+  /// The city of the time zone Europe/Luxembourg, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Luxembourg'**
+  String get setupZoneCityLuxembourg;
+
+  /// The city of the time zone Europe/Paris, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Paris'**
+  String get setupZoneCityParis;
+
+  /// The city of the time zone Europe/Prague, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Prague'**
+  String get setupZoneCityPrague;
+
+  /// The city of the time zone Europe/Rome, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Rome'**
+  String get setupZoneCityRome;
+
+  /// The city of the time zone Europe/Stockholm, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Stockholm'**
+  String get setupZoneCityStockholm;
+
+  /// The city of the time zone Asia/Tokyo, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Tokyo'**
+  String get setupZoneCityTokyo;
+
+  /// The city of the time zone Europe/Vienna, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Vienna'**
+  String get setupZoneCityVienna;
+
+  /// The city of the time zone Europe/Warsaw, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Warsaw'**
+  String get setupZoneCityWarsaw;
+
+  /// The city of the time zone Europe/Zurich, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Zurich'**
+  String get setupZoneCityZurich;
 
   /// Screen-reader announcement when the bar is swiped away (#1173)
   ///

@@ -15,6 +15,10 @@ begin
     raise exception 'the setup guide has no step %', coalesce(p_step, '(none)')
       using errcode = '22023';
   end if;
+  -- the usual value of a step is kept by a person, never by an assistant in their name
+  if v_step->>'value' = 'usual' and not public.mcp_is_delegated() then
+    return v_step;
+  end if;
   if coalesce((v_step->>'required')::boolean, false)
      and not coalesce((v_step->>'manual')::boolean, false) then
     raise exception 'a required step cannot be set aside for later: it has to be set up'
