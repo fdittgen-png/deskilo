@@ -12,8 +12,9 @@
 #                                UTC. Empty is today.
 #
 #   scripts/tests_day.sh flutter ARGUMENTS
-#       The app's tests. Only their processes believe in the day (libfaketime):
-#       the machine keeps its own, and a wait takes as long as ever.
+#       The app's tests. Only their processes believe in the day
+#       (scripts/tests_clock.c): the machine keeps its own, and a wait takes as
+#       long as ever.
 #   scripts/tests_day.sh machine COMMAND
 #       COMMAND with the machine's clock on that day, for the database tests:
 #       their server runs in a container and reads no other clock. For minutes
@@ -39,12 +40,13 @@ case "$verb" in
     ;;
   flutter)
     [ -n "$day" ] || exec flutter test "$@"
-    command -v faketime > /dev/null || sudo apt-get install -y -qq faketime >&2
     target=$(believed)
-    ahead=$((target - $(date -u +%s)))
-    [ "$ahead" -lt 0 ] || ahead=+$ahead
+    LD_PRELOAD=$(mktemp -d)/tests_clock.so
+    cc -shared -fPIC -o "$LD_PRELOAD" "$(dirname "$0")/tests_clock.c"
+    TESTS_CLOCK_AHEAD=$((target - $(date -u +%s)))
     echo "the tests believe it is $(in_words "$target")" >&2
-    exec faketime --exclude-monotonic -f "$ahead" flutter test "$@"
+    export LD_PRELOAD TESTS_CLOCK_AHEAD
+    exec flutter test "$@"
     ;;
   machine)
     [ -n "$day" ] || exec "$@"

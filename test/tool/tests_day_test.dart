@@ -2,7 +2,7 @@
 //
 // A test that is green until a certain day stops everybody on that day, so the
 // nightly run believes it is two weeks later (scripts/tests_day.sh). Run here
-// with stand-ins for date, sudo, faketime and the test command, these pin:
+// with stand-ins for date, sudo, the compiler and the test command, these pin:
 // without a day the tests run as ever, the app's tests never touch the clock of
 // the machine, the clock is right again after the database tests whatever they
 // answered, and the nightly is the run that lives ahead.
@@ -36,8 +36,8 @@ Future<StandInRun> _onDay(String day, List<String> words, {int answer = 0}) {
     programs: {
       'date': _date,
       'sudo': '',
-      'faketime': '',
-      'flutter': '',
+      'cc': '',
+      'flutter': r'echo "$TESTS_CLOCK_AHEAD seconds ahead by ${LD_PRELOAD##*/}"',
       'checks': 'echo "540.75 990.00" > "${uptime.path}"; exit $answer',
     },
     environment: {'TESTS_DAY': day, 'UPTIME_FILE': uptime.path},
@@ -66,12 +66,19 @@ void main() {
   test("the app's tests believe in the day, the machine keeps its own", () async {
     final run = await _onDay('+14 days 23:20', ['flutter', 'a_test.dart']);
     expect(run.exitCode, 0, reason: run.output);
-    expect(
-      run.calls,
-      contains('faketime --exclude-monotonic -f +${_asked - _now} flutter test a_test.dart'),
-    );
+    expect(run.calls.last, 'flutter test a_test.dart');
+    expect(run.output, contains('${_asked - _now} seconds ahead by tests_clock.so'));
     expect(run.indexOf('sudo '), -1);
     expect(run.output, contains('the tests believe it is 8 January 2027'));
+  });
+
+  test('the process of this test believes in the day its run was asked for', () {
+    final dir = Directory.systemTemp.createTempSync('day_');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    // The file system keeps the time of the machine.
+    final machine = (File('${dir.path}/now')..writeAsStringSync('')).lastModifiedSync();
+    final ahead = int.parse(Platform.environment['TESTS_CLOCK_AHEAD'] ?? '0');
+    expect(DateTime.now().difference(machine).inSeconds, closeTo(ahead, 5));
   });
 
   test('the machine has the right time again, whatever its tests answered', () async {
@@ -118,13 +125,18 @@ void main() {
     );
   });
 
-  test('a database preview can be asked for any day', () {
-    final preview = _workflow('db-preview');
-    final on = (preview['on'] ?? preview[true]) as YamlMap;
-    final inputs = (on['workflow_dispatch'] as YamlMap)['inputs'] as YamlMap;
-    expect((inputs['day'] as YamlMap)['default'], '');
-    final step = _step(preview, 'preview', 'Database disciplines');
-    expect((step['env'] as YamlMap)['TESTS_DAY'], r'${{ inputs.day }}');
-    expect('${step['run']}', contains('scripts/tests_day.sh machine '));
+  test('a preview can be asked for any day', () {
+    for (final (name, job, step, script) in const [
+      ('db-preview', 'preview', 'Database disciplines', 'scripts/tests_day.sh machine '),
+      ('lint-preview', 'tests', 'The tests', 'scripts/test_shard_run.sh '),
+    ]) {
+      final preview = _workflow(name);
+      final on = (preview['on'] ?? preview[true]) as YamlMap;
+      final inputs = (on['workflow_dispatch'] as YamlMap)['inputs'] as YamlMap;
+      expect((inputs['day'] as YamlMap)['default'], '', reason: name);
+      final tests = _step(preview, job, step);
+      expect((tests['env'] as YamlMap)['TESTS_DAY'], r'${{ inputs.day }}', reason: name);
+      expect('${tests['run']}', contains(script), reason: name);
+    }
   });
 }
