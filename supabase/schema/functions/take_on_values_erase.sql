@@ -13,7 +13,8 @@ AS $function$
          refusal = (select jsonb_object_agg(e.key, e.value) from jsonb_each(r.refusal) e where e.key in ('code', 'field', 'reason', 'line'))
     from public.take_on_batches b
    where b.id = r.batch_id and r.workspace_id = p_workspace_id
-     and (r.record_id = p_member
+     and (p_member in (r.record_id, r.former_id)
           or (b.kind = 'customers' and r.key in (select o.key from public.take_on_rows o
-                                                  where o.workspace_id = p_workspace_id and o.record_id = p_member and o.key <> '')));
+                                                  where o.workspace_id = p_workspace_id and o.key <> ''
+                                                    and p_member in (o.record_id, o.former_id))));
 $function$

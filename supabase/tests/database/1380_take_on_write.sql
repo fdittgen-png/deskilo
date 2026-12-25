@@ -282,7 +282,7 @@ select is(pg_temp.told(pg_temp.applies(1, pg_temp.batch('customers', 'd'))) || '
 select is(pg_temp.stage(1, 14, 'customers', 'd', '[{"key": "E-1", "company": "First"}, {"key": "Z-9", "company": "Another"}, {"key": "E-3"}]') || ', ' || pg_temp.stage(1, 14, 'customers', 'd', '[{"key": "E-1"}]'),
   'ERR DKG11 rows/other_file, ERR DKG11 rows/other_file', 'other lines are not taken for the file');
 select is(pg_temp.stage(1, 14, 'customers', 'd', '[{"key": "E-1", "company": "First"}, {"key": "E-2", "company": "Second"}, {"key": "E-3", "email": "x@secret.test"}]')::jsonb - 'file_name' - 'kind',
-  jsonb_build_object('batch_id', pg_temp.batch('customers', 'd'), 'state', 'applying', 'counts', '{"rows": 3, "accepted": 1, "refused": 0, "known": 0}'::jsonb, 'left', 2, 'to_write', 0),
+  jsonb_build_object('batch_id', pg_temp.batch('customers', 'd'), 'state', 'applying', 'counts', '{"rows": 3, "accepted": 1, "refused": 0, "known": 0}'::jsonb, 'left', 2, 'to_write', 0, 'written', 1),
   'the same file brought again is the same batch, its lines without a record are to be checked anew');
 select is((select string_agg(concat_ws(' ', line, data ->> 'company', data ->> 'email', data is null), ', ' order by line) from public.take_on_rows where batch_id = pg_temp.batch('customers', 'd')),
   '1 t, 2 Second f, 3 x@secret.test f', 'and only they have their values back');

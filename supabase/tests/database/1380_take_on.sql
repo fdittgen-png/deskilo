@@ -189,7 +189,7 @@ update public.take_on_rows set record_id = (select id from had where what = 'cus
 do $d$ begin perform pg_temp.stage(1, 7, 'customers', 'e', '[{"key": "C-1", "company": "Acme again"}, {"key": "C-2", "company": "Never written"}]'); end $d$;
 select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'e'))), '2 1 0 1 0', 'a key brought before is known, one that was only checked is not');
 select is((select record_id from public.take_on_rows where batch_id = pg_temp.batch('customers', 'e') and line = 1), (select id from had where what = 'customer'), 'the known line names its record');
-update public.take_on_batches set state = 'undone' where id = pg_temp.batch('customers', 'a');
+do $$ begin perform pg_temp.run_as(1, format('select public.take_on_undo_v1(%L, %L)::text', pg_temp.u(101), pg_temp.batch('customers', 'a'))); end $$;
 do $d$ begin perform pg_temp.stage(1, 8, 'customers', 'f', '[{"key": "C-1", "company": "Acme anew"}]'); end $d$;
 select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'f'))), '1 1 0 0 0', 'a key of a file taken back is not known');
 
@@ -233,7 +233,7 @@ select is(pg_temp.run_as(1, format('insert into public.take_on_batches (workspac
   || ', ' || pg_temp.run_as(1, 'update public.take_on_rows set verdict = null returning id::text') || ', ' || pg_temp.run_as(1, 'delete from public.take_on_batches returning id::text'),
   'ERR 42501, ERR 42501, ERR 42501', 'no client writes a file or a line');
 select is((select string_agg(p.proname, ' ' order by p.proname collate "C") from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'take\_on\_%'
-    and has_function_privilege('authenticated', p.oid, 'execute')), 'take_on_apply_v1 take_on_check_v1 take_on_columns_v1 take_on_may take_on_stage_v1', 'the rest is internal');
+    and has_function_privilege('authenticated', p.oid, 'execute')), 'take_on_apply_v1 take_on_check_v1 take_on_columns_v1 take_on_may take_on_stage_v1 take_on_undo_v1', 'the rest is internal');
 select is((select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'take\_on\_%' and has_function_privilege('anon', p.oid, 'execute')), 0::bigint, 'nobody calls any of it without signing in');
 
 -- ── the two settings, and the end ──

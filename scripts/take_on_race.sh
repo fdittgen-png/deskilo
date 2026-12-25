@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# A file from another system is applied by two connections at once (1380). Suppliers are taken, because their writer has
+# A file from another system is applied by two connections at once (1380), and one is taken
+# back by two (1381). Suppliers are taken, because their writer has
 # no request id of its own: only the file's own record of what it wrote keeps a line from being written twice. (A) Both
 # apply the same file: the holder keeps its transaction open, the contender WAITS and then finds nothing left to write.
 # (B) Two files that both bring the key K-1 are applied at once: the contender WAITS and then knows the key, with the
-# holder's record. A holder that never took its lock, or a contender that never waited, fails the script. Fresh ids per
+# holder's record. (C) One stock file is taken back twice at once: the contender WAITS and finds nothing left to take
+# back, so each opening goes out once. A holder that never took its lock, or a contender that never waited, fails the script. Fresh ids per
 # run; the cleanup removes the business.
 set -euo pipefail
 url=${1:?usage: take_on_race.sh DATABASE_URL}
@@ -119,4 +121,33 @@ says holder b "said applied 1 0 0"
 says contender b "said applied 0 1 0"
 expect "a key two files bring is one supplier" "$(suppliers "'Left', 'Right'")" "1"
 expect "which both lines name" "$(q "select count(distinct record_id) from public.take_on_rows where batch_id in ('$two', '$three')")" "1"
+
+# (C) one stock file is taken back by two connections: each opening goes out once
+stock=$(psql "$url" -X -qAt -v ON_ERROR_STOP=1 -v ws="$ws" <<SQL | tail -1
+update public.workspaces set feature_flags = feature_flags || '{"stockManagement": true, "stockLots": true, "services": true}' where id = :'ws';
+insert into public.stock_locations (workspace_id, kind, code, name) values (:'ws', 'warehouse', 'RACE', 'Race');
+begin;
+$as_owner
+select public.take_on_stage_v1(:'ws', gen_random_uuid(), 'items', 'items.csv', repeat('d', 64),
+  '[{"key": "I-1", "name": "Tea", "unit": "piece"}, {"key": "I-2", "name": "Chair", "unit": "piece"}]') ->> 'batch_id' as items \gset
+select public.take_on_check_v1(:'ws', :'items') is null as checked \gset
+select public.take_on_apply_v1(:'ws', :'items') is null as applied \gset
+select public.take_on_stage_v1(:'ws', gen_random_uuid(), 'stock', 'stock.csv', repeat('e', 64),
+  '[{"item": "I-1", "place": "RACE", "quantity": "3"}, {"item": "I-2", "place": "RACE", "quantity": "4"}]') ->> 'batch_id' as stock \gset
+select public.take_on_check_v1(:'ws', :'stock') is null as checked \gset
+select public.take_on_apply_v1(:'ws', :'stock') is null as applied \gset
+reset role;
+commit;
+\echo :stock
+SQL
+)
+[[ "$stock" =~ ^[0-9a-f-]{36}$ ]] || { echo "::error::stock fixture incomplete: '$stock'" >&2; exit 1; }
+openings() { q "select count(*) from public.stock_movements m join public.stock_locations l on l.id = m.$1 where m.workspace_id = '$ws' and l.kind = 'opening'"; }
+expect "two openings came in" "$(openings from_location_id)" "2"
+undo="$as_owner select concat_ws(' ', 'said', a ->> 'state', a ->> 'written') from public.take_on_undo_v1('$ws', '$stock') a;"
+race c "$undo" "$undo"
+says holder c "said undone 0"
+says contender c "said undone 0"
+expect "each opening went out once" "$(openings to_location_id)" "2"
+expect "and no goods are left" "$(q "select coalesce(sum(b.quantity), 0)::int from public.stock_balances b join public.stock_locations l on l.id = b.location_id where b.workspace_id = '$ws' and l.code = 'RACE'")" "0"
 echo "take-on race: ok"

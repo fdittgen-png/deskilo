@@ -12,7 +12,7 @@ declare
   r public.take_on_rows;
   v_done record;
 begin
-  if b.state = 'undone' then
+  if b.state in ('undoing', 'undone') then
     perform public.refuse('DKG11', '{"field": "batch", "reason": "undone"}'::jsonb, 'this file was taken back');
   end if;
   perform public.take_on_values_guard(b.id);
