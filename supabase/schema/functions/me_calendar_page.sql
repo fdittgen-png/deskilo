@@ -87,7 +87,7 @@ begin
     select e.project, b.workspace_id, b.timezone, e.at_time, e.minutes, e.day, e.label as title, 'entry'::text as state,
            'project:' || e.id::text as key
       from public.project_entries e join books b on b.workspace_id = e.workspace_id
-     where e.supplier is null or b.purchases
+     where e.kind <> 'Partner' and (e.supplier is null or b.purchases)
     union all
     select p.id, b.workspace_id, b.timezone, null, null, p.starts, p.title, 'first', 'project:' || p.id::text || ':first'
       from public.freelance_projects p join books b on b.workspace_id = p.workspace_id

@@ -64177,6 +64177,18 @@ abstract class AppLocalizations {
   /// **'Amounts before VAT'**
   String get projectsAmounts;
 
+  /// Button on an event of a project: opens the short form that says who does it.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign'**
+  String get projectsAssign;
+
+  /// Title of the short form that gives an event of a project to somebody; label is what the event is called.
+  ///
+  /// In en, this message translates to:
+  /// **'Who does {label}?'**
+  String projectsAssignTitle(String label);
+
   /// A figure of a project: what was done, against its budget.
   ///
   /// In en, this message translates to:
@@ -64218,6 +64230,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select a customer'**
   String get projectsChooseCustomer;
+
+  /// Under the list of members when somebody is put on a project's team and nobody was chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Select a member'**
+  String get projectsChooseMember;
 
   /// Shown under the project picker of an event when none is chosen.
   ///
@@ -64309,6 +64327,12 @@ abstract class AppLocalizations {
   /// **'This day is outside the dates of the project'**
   String get projectsDayOutside;
 
+  /// In the line of an event of a project that was done; the day arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'done on {day}'**
+  String projectsDoneOn(String day);
+
   /// Shown when the draft of a project entry could not be opened.
   ///
   /// In en, this message translates to:
@@ -64380,6 +64404,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{kind} · {label}'**
   String projectsEntryTitle(String kind, String label);
+
+  /// Shown when an event of a project is to be given to somebody and was done meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'This event is already done.'**
+  String get projectsEventDone;
+
+  /// Shown when somebody took an event of a project out before a change of it arrived.
+  ///
+  /// In en, this message translates to:
+  /// **'This event no longer exists.'**
+  String get projectsEventGone;
 
   /// Shown when an event of a project is to become billable time and that was already done, by another person or before.
   ///
@@ -64488,6 +64524,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Work type'**
   String get projectsFieldWorkType;
+
+  /// Field on the form of time and of a scheduled event: the member who does the work
+  ///
+  /// In en, this message translates to:
+  /// **'Who does it'**
+  String get projectsFieldWorker;
 
   /// Shown on a project's page when the project it names is not among the business's projects.
   ///
@@ -64609,6 +64651,12 @@ abstract class AppLocalizations {
   /// **'New supplier'**
   String get projectsNewSupplier;
 
+  /// The next event of a project that has no hour; the day and how long it takes arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {label}, {day}, {length}'**
+  String projectsNextDayEvent(String label, String day, String length);
+
   /// The next event of a project; the day, the time and how long it takes arrive formatted.
   ///
   /// In en, this message translates to:
@@ -64643,6 +64691,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'no planned hours'**
   String get projectsNoPlannedHours;
+
+  /// In the line of an event of a project that nobody does yet, after its day and its length.
+  ///
+  /// In en, this message translates to:
+  /// **'nobody yet'**
+  String get projectsNobodyYet;
 
   /// Under the time recorded on a project: the planned hours.
   ///
@@ -64770,6 +64824,18 @@ abstract class AppLocalizations {
   /// **'Show on calendar (optional)'**
   String get projectsShowOnCalendar;
 
+  /// Button choosing the start time of a scheduled event that may have none
+  ///
+  /// In en, this message translates to:
+  /// **'Start time (optional)'**
+  String get projectsStartOptional;
+
+  /// Symbol beside a chosen start time that takes it away again
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the start time'**
+  String get projectsStartRemove;
+
   /// State of a project that has not begun.
   ///
   /// In en, this message translates to:
@@ -64889,6 +64955,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a positive whole number'**
   String get projectsWholeNumber;
+
+  /// In the form that gives an event of a project to somebody, when somebody else was faster; name is who does it now, or the word for nobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed meanwhile. Who does it now: {name}. Save again to change it.'**
+  String projectsWorkerChanged(String name);
+
+  /// Under the field "Who does it": the chosen member left meanwhile
+  ///
+  /// In en, this message translates to:
+  /// **'This person is no longer active here. Choose someone else.'**
+  String get projectsWorkerGone;
 
   /// #1307 S4 provenance chip
   ///

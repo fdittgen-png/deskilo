@@ -8390,7 +8390,7 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 
 **Gut zu wissen**
 
-- **Die Seite eines Projekts hat drei Tabs.** **Übersicht**: wo das Projekt steht. **Arbeit**: alles Erfasste, mit den Schaltflächen zum Hinzufügen. **Team**: der Kunde, wer das Projekt leitet, und die Partner. Auf einem breiten Bildschirm öffnet sich die Seite neben der Liste.
+- **Die Seite eines Projekts hat drei Tabs.** **Übersicht**: wo das Projekt steht. **Arbeit**: alles Erfasste, mit den Schaltflächen zum Hinzufügen. **Team**: der Kunde, wer das Projekt leitet, die Mitglieder und die Lieferanten. Auf einem breiten Bildschirm öffnet sich die Seite neben der Liste.
 
 ![](assets/help/images/user-invoicing-project-overview.de.b74cb7135.jpg)
 
@@ -8399,6 +8399,9 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 - Ein Eintrag, dessen Rechnung storniert oder ganz gutgeschrieben wurde, zählt nicht als Verkauf. Die Seite sagt, wie viele es sind.
 - Der **Verlauf** zeigt, was als Nächstes kommt und was zuletzt getan wurde. **Alle Arbeiten** öffnet den Tab **Arbeit**.
 - Tippen Sie im Tab **Arbeit** auf **+ Zeit**, **+ Verkauf**, **+ Einkauf**, **+ Person** oder **+ Termin**. Das Projekt ist schon gewählt. Mitten am Tag tippen Sie im [Kalender](app:/calendar) auf eine Arbeit: Das Projekt dazu öffnet sich in diesem Tab, dort, wo diese Arbeit steht.
+- **Wer was macht.** Sobald das Unternehmen mehrere aktive Mitglieder hat, steht bei einem Termin und bei einer Zeit, wer sie macht. Bei einem offenen Termin, den niemand macht, steht **noch niemand**. Im Formular heißt das Feld **Wer macht es**; mit **Zuweisen** geben Sie einen Termin jemand anderem.
+- **Erledigt** hält bei einem Termin den Tag fest, an dem er erledigt wurde; **Wieder öffnen** nimmt das zurück.
+- Im Tab **Team** nehmen Sie mit **Ins Team aufnehmen** ein Mitglied oder einen Lieferanten auf, mit der Aufgabe im Projekt. Ein Lieferant bekommt dadurch kein Konto. Wer bestellen darf, beginnt auf der Karte eines Lieferanten eine **Neue Bestellung**; der Lieferant ist schon gewählt.
 - Um ein Projekt abzurechnen, tippen Sie oben in der Übersicht auf **Zeit und Verkäufe abrechnen**. Zeit und Verkäufe, die noch nicht abgerechnet sind, kommen in einen Entwurf, auch die nach heute datierten; ein geplanter Termin nicht. Prüfen Sie den Entwurf und stellen Sie ihn aus wie jede Rechnung. Nichts wird zweimal abgerechnet.
 - Geben Sie eine Zeit so ein, wie Sie sie sagen: „2 T“, „7,5 h“, „1:30“ oder „90 min“. Ein Tag hat acht Stunden, und das Feld zeigt, wie es gelesen wurde, zum Beispiel „2 Tage = 16 h“. Eine Zahl allein sind Stunden.
 - Macht eine freie Mitarbeiterin oder ein freier Mitarbeiter die Arbeit, wählen Sie den Lieferanten und geben Sie neben Ihrem Preis die **Kosten ohne MwSt. / h** ein. Vorgeschlagen wird, was dieser Lieferant zuletzt in diesem Projekt verlangt hat, sonst in einem anderen.

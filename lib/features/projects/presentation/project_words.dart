@@ -10,6 +10,7 @@ import '../../../core/time/business_calendar.dart';
 import '../../../core/time/workspace_calendar.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../l10n/app_localizations.dart';
+import '../application/project_refusal.dart';
 import '../domain/project.dart';
 import '../domain/project_amount.dart';
 import '../domain/project_draft.dart' show ProjectPart;
@@ -68,6 +69,15 @@ String projectFailureText(AppLocalizations l10n, Object error) => writeMayBeSave
     ? l10n.projectsNoAnswer
     : guardedFailureText(l10n, error, otherwise: l10n.projectsChangeRefused);
 
+/// What to say of an act on an event that failed with [error] because somebody was faster: it was taken out, logged as
+/// time or done. Null for any other reason.
+String? projectEventFailureText(AppLocalizations l10n, Object error) => switch (error) {
+  _ when projectEntryGone(error) => l10n.projectsEventGone,
+  _ when projectEventLogged(error) => l10n.projectsEventLogged,
+  _ when projectEventDone(error) => l10n.projectsEventDone,
+  _ => null,
+};
+
 /// [amount] with the currency of [format]. One from before with more decimals than the currency has shows them all, with
 /// the currency's code.
 String projectMoney(AppFormat format, ExactDecimal amount) {
@@ -118,14 +128,14 @@ String projectStateText(AppLocalizations l10n, AppFormat format, Project project
   };
 }
 
-/// The next event of a project: "Next: Review, 26 Dec 2026, 09:00, 1 h".
-String projectNextText(AppLocalizations l10n, AppFormat format, WorkspaceCalendar? calendar, ProjectNextEvent next) =>
-    l10n.projectsNextEvent(
-      next.label,
-      format.isoDay(next.day),
-      format.wallTime(projectWall(calendar, next.atTime)),
-      projectTimeText(l10n, format, next.minutes),
-    );
+/// The next event of a project: "Next: Review, 26 Dec 2026, 09:00, 1 h", without the hour for an event that has none.
+String projectNextText(AppLocalizations l10n, AppFormat format, WorkspaceCalendar? calendar, ProjectNextEvent next) {
+  final day = format.isoDay(next.day), length = projectTimeText(l10n, format, next.minutes);
+  return switch (next.atTime) {
+    final at? => l10n.projectsNextEvent(next.label, day, format.wallTime(projectWall(calendar, at)), length),
+    null => l10n.projectsNextDayEvent(next.label, day, length),
+  };
+}
 
 /// What an entry is called: "Time · Illustration".
 String projectEntryName(AppLocalizations l10n, ProjectEntry e) =>

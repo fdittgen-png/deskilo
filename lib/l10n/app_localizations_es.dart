@@ -41802,6 +41802,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsAmounts => 'Importes sin IVA';
 
   @override
+  String get projectsAssign => 'Asignar';
+
+  @override
+  String projectsAssignTitle(String label) {
+    return '¿Quién hace «$label»?';
+  }
+
+  @override
   String get projectsBudget => 'Presupuesto';
 
   @override
@@ -41828,6 +41836,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectsChooseCustomer => 'Seleccione un cliente';
+
+  @override
+  String get projectsChooseMember => 'Seleccione un miembro';
 
   @override
   String get projectsChooseProject => 'Seleccione un proyecto';
@@ -41891,6 +41902,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este día queda fuera de las fechas del proyecto';
 
   @override
+  String projectsDoneOn(String day) {
+    return 'hecho el $day';
+  }
+
+  @override
   String get projectsDraftUnavailable =>
       'Este borrador ya no se puede abrir. Búsquelo entre sus facturas.';
 
@@ -41949,6 +41965,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get projectsEventDone => 'Este evento ya está hecho.';
+
+  @override
+  String get projectsEventGone => 'Este evento ya no existe.';
+
+  @override
   String get projectsEventLogged =>
       'Este evento ya está registrado como tiempo.';
 
@@ -42002,6 +42024,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectsFieldWorkType => 'Tipo de trabajo';
+
+  @override
+  String get projectsFieldWorker => 'Quién lo hace';
 
   @override
   String get projectsGone => 'Este proyecto ya no existe.';
@@ -42074,6 +42099,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsNewSupplier => 'Nuevo proveedor';
 
   @override
+  String projectsNextDayEvent(String label, String day, String length) {
+    return 'Próximo evento: $label, $day, $length';
+  }
+
+  @override
   String projectsNextEvent(
     String label,
     String day,
@@ -42095,6 +42125,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectsNoPlannedHours => 'sin horas previstas';
+
+  @override
+  String get projectsNobodyYet => 'nadie todavía';
 
   @override
   String projectsOfPlanned(String planned) {
@@ -42180,6 +42213,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsShowOnCalendar => 'Mostrar en el calendario (opcional)';
 
   @override
+  String get projectsStartOptional => 'Hora de inicio (opcional)';
+
+  @override
+  String get projectsStartRemove => 'Quitar la hora de inicio';
+
+  @override
   String projectsStartsOn(String day) {
     return 'Empieza el $day';
   }
@@ -42262,6 +42301,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectsWholeNumber => 'Introduzca un número entero positivo';
+
+  @override
+  String projectsWorkerChanged(String name) {
+    return 'Ha cambiado mientras tanto. Quién lo hace ahora: $name. Guarde otra vez para cambiarlo.';
+  }
+
+  @override
+  String get projectsWorkerGone =>
+      'Esta persona ya no está activa aquí. Elija a otra.';
 
   @override
   String provenanceFromTemplate(String name) {

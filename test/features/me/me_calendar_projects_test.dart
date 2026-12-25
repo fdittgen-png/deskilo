@@ -271,6 +271,21 @@ void main() {
     expect(items.every((i) => i.amountMinor == null && i.number == null), isTrue);
   });
 
+  test('a person on the team is no date', () {
+    ProjectEntry on(ProjectKind kind) => ProjectEntry(
+      id: kind.name,
+      project: 'p-1',
+      kind: kind,
+      label: kind.name,
+      day: '2026-05-14',
+      minutes: 60,
+      doer: (member: 'm-2'),
+    );
+    final book = ProjectBook(projects: const [], entries: [on(ProjectKind.partner), on(ProjectKind.event)]);
+    final items = meProjectItems(book, 'ws-1', 'Studio', DateTime(2026, 5, 11), DateTime(2026, 5, 18));
+    expect([for (final i in items) i.key], ['project:event']);
+  });
+
   test('in the Demo Bruno finds the projects of the business he owns, and Ada, who has no part in it, none', () async {
     Future<List<MeCalendarItem>> read(DemoPersona persona) async {
       final fixture = DemoFixture.build()..becomePersona(persona);

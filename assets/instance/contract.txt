@@ -2626,26 +2626,31 @@ constraint profiles.profiles_whatsapp_check CHECK (((whatsapp = ''::text) OR (wh
 constraint profiles.profiles_whatsapp_typed_check CHECK ((char_length(whatsapp_typed) <= 40))
 constraint profiles.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint project_entries.project_entries_bill_fkey FOREIGN KEY (bill) REFERENCES purchase_documents(id)
-constraint project_entries.project_entries_check CHECK (((kind <> ALL (ARRAY['Partner'::text, 'Purchase'::text])) OR (supplier IS NOT NULL)))
 constraint project_entries.project_entries_check1 CHECK (((kind <> ALL (ARRAY['Time'::text, 'Sale'::text])) OR (sell IS NOT NULL)))
-constraint project_entries.project_entries_check3 CHECK (((kind <> 'Event'::text) OR ((at_time IS NOT NULL) AND (supplier IS NULL))))
 constraint project_entries.project_entries_check4 CHECK (((kind = ANY (ARRAY['Time'::text, 'Sale'::text])) OR (sell IS NULL)))
 constraint project_entries.project_entries_check5 CHECK (((kind <> ALL (ARRAY['Partner'::text, 'Event'::text])) OR (cost IS NULL)))
 constraint project_entries.project_entries_cost_check CHECK ((cost > (0)::numeric))
 constraint project_entries.project_entries_cost_net_check CHECK ((cost_net > (0)::numeric))
+constraint project_entries.project_entries_event_done CHECK (((kind = 'Event'::text) OR (done_on IS NULL)))
+constraint project_entries.project_entries_event_supplier CHECK (((kind <> 'Event'::text) OR (supplier IS NULL)))
 constraint project_entries.project_entries_invoice_fkey FOREIGN KEY (invoice) REFERENCES standalone_invoice_drafts(id)
 constraint project_entries.project_entries_kind_check CHECK ((kind = ANY (ARRAY['Time'::text, 'Sale'::text, 'Purchase'::text, 'Event'::text, 'Partner'::text])))
 constraint project_entries.project_entries_label_check CHECK (((length(TRIM(BOTH FROM label)) >= 1) AND (length(TRIM(BOTH FROM label)) <= 180)))
 constraint project_entries.project_entries_minutes_check CHECK (((minutes >= 1) AND (minutes <= 525600)))
 constraint project_entries.project_entries_no_cost CHECK (((kind <> ALL (ARRAY['Partner'::text, 'Event'::text])) OR (cost_net IS NULL)))
+constraint project_entries.project_entries_no_worker CHECK (((kind <> ALL (ARRAY['Sale'::text, 'Purchase'::text])) OR (worker IS NULL)))
 constraint project_entries.project_entries_one_cost CHECK (((kind <> ALL (ARRAY['Purchase'::text, 'Time'::text, 'Sale'::text])) OR (num_nonnulls(cost, cost_net) =
 CASE
     WHEN (supplier IS NULL) THEN 0
     ELSE 1
 END)))
+constraint project_entries.project_entries_one_doer CHECK (((supplier IS NULL) OR (worker IS NULL)))
+constraint project_entries.project_entries_one_partner CHECK (((kind <> 'Partner'::text) OR (supplier IS NOT NULL) OR (worker IS NOT NULL)))
 constraint project_entries.project_entries_pkey PRIMARY KEY (id)
+constraint project_entries.project_entries_purchase_supplier CHECK (((kind <> 'Purchase'::text) OR (supplier IS NOT NULL)))
 constraint project_entries.project_entries_sell_check CHECK ((sell > (0)::numeric))
 constraint project_entries.project_entries_workspace_id_project_fkey FOREIGN KEY (workspace_id, project) REFERENCES freelance_projects(workspace_id, id)
+constraint project_entries.project_entries_workspace_id_worker_fkey FOREIGN KEY (workspace_id, worker) REFERENCES members(workspace_id, id)
 constraint project_entries.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint project_entries.system_company_present CHECK ((company_id IS NOT NULL))
 constraint project_task_links.project_task_links_check CHECK ((from_task <> to_task))
@@ -6407,7 +6412,7 @@ routine public.me_calendar_feed_revoke_v1() -> jsonb | function | definer | vola
 routine public.me_calendar_feed_rotate_v1(p_detail text, p_busy_label text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f832ae465b39
 routine public.me_calendar_feed_set_v1(p_detail text, p_busy_label text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7480d2dba6ad
 routine public.me_calendar_feed_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:afba9173f5db
-routine public.me_calendar_page(p_me uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:service_role | body:58479eda6bd3
+routine public.me_calendar_page(p_me uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:service_role | body:893b4b7848bc
 routine public.me_calendar_v1(p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3de9c4f4511d
 routine public.me_function_caller() -> uuid | function | definer | stable | exec:service_role | body:a0c8b2c8052c
 routine public.me_hideable_functions() -> text[] | function | invoker | immutable | exec:service_role | body:a992d64b4db9
@@ -6422,7 +6427,7 @@ routine public.me_meeting_save_core(p_me uuid, p_request uuid, p_meeting uuid, p
 routine public.me_meeting_save_v1(p_meeting uuid, p_title text, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_place text, p_link text, p_note text, p_guests uuid[]) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:03a854a99793
 routine public.me_meeting_save_v2(p_request uuid, p_meeting uuid, p_revision integer, p_title text, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_place text, p_link text, p_note text, p_guests uuid[]) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3660f3d80fe6
 routine public.me_meeting_v1(p_meeting uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:14d2f1712a80
-routine public.me_own_work(p_me uuid, p_key text) -> boolean | function | definer | stable | exec:service_role | body:46ca93442399
+routine public.me_own_work(p_me uuid, p_key text) -> boolean | function | definer | stable | exec:service_role | body:10b9fb29548d
 routine public.me_takes_time(p_me uuid, p_item jsonb) -> boolean | function | definer | stable | exec:service_role | body:61f4b4a1d4f7
 routine public.member_absence_decided() -> trigger | function | definer | volatile | exec:service_role | body:12e7723871f8
 routine public.member_absences_erase(p_workspace_id uuid, p_member uuid) -> void | function | definer | volatile | exec:service_role | body:8d88f5edbfa5
@@ -6789,10 +6794,10 @@ routine public.profiles_default_workspace_ref() -> trigger | function | definer 
 routine public.project_bill_line(title text, e project_entries) -> jsonb | function | invoker | stable | exec:service_role | body:a217f3c0ad50
 routine public.project_book_readable_by(p_member_id uuid) -> boolean | function | definer | stable | exec:service_role | body:710349739b5f
 routine public.project_draft_answer(w uuid, draft uuid) -> jsonb | function | invoker | stable | exec:service_role | body:d402eb62a42d
-routine public.project_fields_check(w uuid, op text, data jsonb) -> void | function | invoker | stable | exec:service_role | body:ff9f90634b30
-routine public.project_overview(w uuid, project uuid) -> jsonb | function | invoker | stable | exec:service_role | body:7a6b4f35f65f
+routine public.project_fields_check(w uuid, op text, data jsonb) -> void | function | invoker | stable | exec:service_role | body:eba3f0393f10
+routine public.project_overview(w uuid, project uuid) -> jsonb | function | invoker | stable | exec:service_role | body:f3a6cf3ba854
 routine public.project_schedule_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:44957ec638fa
-routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4368a63045e9
+routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f934670d9e24
 routine public.propose_price_negotiation(p_member_id uuid, p_fee_cents integer, p_overage_fee_cents integer, p_discount_percent numeric, p_note text, p_valid_from date, p_subscription_pct integer, p_items jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:629fe93a2903
 routine public.protect_enrolled_installation() -> trigger | function | invoker | volatile | exec: | body:1bfa66ade934
 routine public.protect_federation_history() -> trigger | function | invoker | volatile | exec: | body:c94e1c8518c3

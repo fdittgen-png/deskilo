@@ -198,6 +198,24 @@ void main() {
     });
   });
 
+  test('a done event is not the next; one without an hour is it for its whole day, before the hours of that day', () async {
+    final desk = _Desk();
+    await desk.start();
+    for (final (id, day, at, worker) in [
+      ('e-1', '2026-05-12', null, null),
+      ('e-2', _today, null, 'm-1'),
+      ('e-3', _tomorrow, '${_tomorrow}T08:00:00Z', 'm-2'),
+      ('e-4', _tomorrow, null, null),
+    ]) {
+      await desk.work(id, {'kind': 'Event', 'label': id, 'day': day, 'at_time': at, 'sell': null, 'worker': worker});
+    }
+    expect(await desk.says('next'), {'id': 'e-2', 'label': 'e-2', 'day': _today, 'minutes': 60, 'worker': 'm-1'});
+    await desk.door('w', 'done', {'project': 'p-1', 'id': 'e-2'});
+    expect(await desk.says('next'), {'id': 'e-4', 'label': 'e-4', 'day': _tomorrow, 'minutes': 60});
+    await desk.door('w', 'done', {'project': 'p-1', 'id': 'e-4'});
+    expect((await desk.says('next') as Map?)?['worker'], 'm-2');
+  });
+
   test('the freelancer buys from the printer its project names', () {
     final stores = DemoFixture.build().stores.at(DemoSpaceKey.freelancer);
     expect(stores.buying.suppliers.suppliers.map((s) => s.id), [demoKesslerPrinter.id]);

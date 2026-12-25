@@ -49,6 +49,7 @@ import '../orders/order_text.dart';
 import '../quotes/draft_lines_summary.dart';
 import '../standalone/document_buyer.dart';
 import '../standalone/document_composer.dart';
+import '../standalone/document_lines_room.dart';
 import '../standalone/line_asks.dart';
 import '../standalone/line_facts.dart';
 import '../standalone/line_pricing.dart';
@@ -257,29 +258,34 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
       body = _body(context, id, null);
     }
     // #4795 -- a long task: the form in its column, what the lines come to beside it at the desk
-    return LongTaskPage(
-      wideForm: true,
-      title: _isNew ? l10n.ordersNew : l10n.orderEditTitle,
-      closeKey: const ValueKey('order-editor-close'),
-      fallbackAddress: switch (_form.orderId) {
-        final orderId? => Routes.moneyOrder(orderId),
-        null => Routes.moneyOrders,
-      },
-      summary: ListenableBuilder(listenable: _form, builder: (context, _) => _summary()),
-      form: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (id != null && _isNew)
-            StartCustomer(
-              workspaceId: id,
-              customerId: widget.customerId,
-              isFree: () => _form.doc.subject == null && !_form.oneTime.on,
-              // recorder-key-exempt: draws nothing
-              onChoose: (customer) => _startFor(id, customer),
-            ),
-          Expanded(child: body),
-          if (id != null) ListenableBuilder(listenable: _form, builder: (context, _) => _actions(context, id)),
-        ],
+    return ListenableBuilder(
+      listenable: _form,
+      builder: (context, _) => LongTaskPage(
+        wideForm: true,
+        // what the lines come to stands beside them only where each keeps its one row
+        formMinWidth: documentFormMinWidth(context, ref, _form.doc, ofDocument: _form.doc.endDate),
+        title: _isNew ? l10n.ordersNew : l10n.orderEditTitle,
+        closeKey: const ValueKey('order-editor-close'),
+        fallbackAddress: switch (_form.orderId) {
+          final orderId? => Routes.moneyOrder(orderId),
+          null => Routes.moneyOrders,
+        },
+        summary: _summary(),
+        form: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (id != null && _isNew)
+              StartCustomer(
+                workspaceId: id,
+                customerId: widget.customerId,
+                isFree: () => _form.doc.subject == null && !_form.oneTime.on,
+                // recorder-key-exempt: draws nothing
+                onChoose: (customer) => _startFor(id, customer),
+              ),
+            Expanded(child: body),
+            if (id != null) ListenableBuilder(listenable: _form, builder: (context, _) => _actions(context, id)),
+          ],
+        ),
       ),
     );
   }
