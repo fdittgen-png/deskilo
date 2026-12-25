@@ -585,4 +585,4 @@ insert into public.export_tables (table_name, required_permission) values
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1369);
+select public.set_deskilo_schema_version(1371);
