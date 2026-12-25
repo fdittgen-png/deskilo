@@ -129,6 +129,7 @@ class RouteEnv implements AccessContext {
   /// start page.
   String closed(RouteRefusal reason, {WorkspaceFeature? feature, String? to}) {
     ref.read(closedPageNoticesProvider).hold(reason, feature: feature);
+    ref.read(resumeKeeperProvider).turnedAway();
     return to ?? startPage;
   }
 
