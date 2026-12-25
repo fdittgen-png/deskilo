@@ -15,6 +15,8 @@ import '../demo_clock.dart';
 import '../demo_fixture.dart';
 import '../demo_space_ids.dart';
 import '../routing/demo_viewer.dart';
+import '../seed/demo_freelancer_seed.dart' show demoKesslerPrinter;
+import 'demo_project_overview.dart';
 import 'money/demo_standalone_invoice_commands.dart';
 import 'money/standalone/demo_standalone_domain.dart';
 import 'purchases/demo_purchases_domain.dart';
@@ -56,6 +58,9 @@ demoProjects(
     if (op == 'list') {
       return _listed(book, buys: buys);
     }
+    if (op == 'overview') {
+      return _overview(book, visit, w, data['project'], sales, buys: buys);
+    }
     if (!buys) _checkNoCosts(op, data);
     if (const {'create', 'add', 'convert', 'remove'}.contains(op) && data['id'] == null) {
       throw _refused('id', 'missing');
@@ -71,19 +76,55 @@ demoProjects(
     if (op == 'update') {
       return _change(book, data);
     }
-    final documents = (sales: sales, purchases: purchases, vatPercent: vatPercent?.call() ?? 0);
+    final documents = (sales: sales, purchases: purchases, vatPercent: vatPercent?.call() ?? 0, buys: buys);
     return _onProject(book, w, op, data, documents);
   };
 }
 
-/// What the [book] answers a person: the cost budgets only when they manage purchases ([buys]).
+/// What the [book] answers a person: the cost budgets, and what suppliers do for it, only when they manage purchases
+/// ([buys]).
 _Row _listed(_Book book, {required bool buys}) => {
   'projects': [
     for (final p in book.projects)
       if (buys) p else {...p}..remove('cost_budget'),
   ],
-  'entries': book.entries,
+  'entries': [
+    for (final e in book.entries)
+      if (buys) e else if (e['supplier'] == null) {...e}..removeWhere((key, _) => _bought.contains(key)),
+  ],
 };
+
+/// What an entry says of its supplier and its cost.
+const _bought = {'supplier', 'cost', 'cost_net', 'bill'};
+
+/// Where the project [id] of the [book] stands on the day of its business [w]; one the book does not hold is refused.
+_Row _overview(
+  _Book book,
+  DemoFixture? visit,
+  String w,
+  Object? id,
+  StandaloneInvoiceCommands Function() sales, {
+  required bool buys,
+}) {
+  final project = book.projects.where((p) => p['id'] == id).firstOrNull;
+  if (project == null) throw _refused('project', 'unknown');
+  final now = demoSeedNow;
+  final zone = visit?.workspaces.target(w)?.timezone;
+  return demoProjectOverview(
+    project,
+    [
+      for (final e in book.entries)
+        if (e['project'] == id) e,
+    ],
+    at: (now: now, today: isoDay(zone == null ? demoDateOf(now) : demoWallClockOr(now, zone))),
+    decimals: _decimalsOf(visit, w),
+    sales: () => switch (sales()) {
+      final DemoStandaloneInvoiceCommands commands => commands,
+      _ => throw StateError('Unknown action'),
+    },
+    buys: buys,
+  );
+}
 
 /// Refuses that [op] files the cost budget of a project, for a person who does not manage purchases.
 void _checkNoCosts(String op, _Row data) {
@@ -131,11 +172,13 @@ void _checkFacts(DemoFixture? visit, String w, _Row? kept, _Row data) {
   }
 }
 
-/// Where the documents of a project are made, and the VAT a supplier's bill states.
+/// Where the documents of a project are made, the VAT a supplier's bill states, and whether the person manages
+/// purchases and so may bill the work of a supplier.
 typedef _Documents = ({
   StandaloneInvoiceCommands Function() sales,
   PurchaseRepository Function() purchases,
   double vatPercent,
+  bool buys,
 });
 
 /// The decimals of the currency of the business [w] of [visit]; two without a visit.
@@ -180,7 +223,7 @@ Future<_Row> _invoiceOnce(_Book book, String w, _Row project, _Row data, _Docume
     if (commands.drafts[draft] == null) throw _refused('draft', 'unknown');
     return {..._draft(commands, draft), ..._replayed};
   }
-  final made = await _invoice(commands, documents.purchases(), w, book, project, documents.vatPercent);
+  final made = await _invoice(commands, w, book, project, documents);
   if (data['request_id'] case final String id) {
     book.asked['invoice:$id'] = (content: '${data['project']}', draft: made['draft_id'] as String);
   }
@@ -229,8 +272,8 @@ void _checkDecimals(_Row data, int decimals) {
 }
 
 /// #5012 -- Kessler Conseil's project, for the freelancer's walk: the Domaine des Aires' website, two hours of design
-/// recorded two days ago at 10:00, a hosting sold yesterday, and a review planned tomorrow at 09:00 (on the calendar,
-/// not invoiced).
+/// recorded two days ago at 10:00, a hosting sold yesterday, the proofs bought from the printer yesterday, a review
+/// planned tomorrow at 09:00 (on the calendar, not invoiced) and three hours of writing planned for next week.
 _Book _kesslerBook() {
   final today = demoDateOf(demoSeedNow);
   String day(int offset) => isoDay(DateTime(today.year, today.month, today.day + offset));
@@ -253,8 +296,12 @@ _Book _kesslerBook() {
       },
     ],
     entries: <_Row>[
+      {'id': 'kessler-entry-texts', 'project': 'kessler-project-website', 'kind': 'Time', 'label': 'Page texts',
+        'day': day(7), 'minutes': 180, 'sell': 90},
       {'id': 'kessler-entry-review', 'project': 'kessler-project-website', 'kind': 'Event', 'label': 'Review',
         'day': day(1), 'at_time': at(1, 9), 'minutes': 60},
+      {'id': 'kessler-entry-proofs', 'project': 'kessler-project-website', 'kind': 'Purchase',
+        'label': 'Printed proofs', 'day': day(-1), 'minutes': 1, 'supplier': demoKesslerPrinter.id, 'cost_net': 45},
       {'id': 'kessler-entry-hosting', 'project': 'kessler-project-website', 'kind': 'Sale', 'label': 'Hosting',
         'day': day(-1), 'minutes': 1, 'sell': 120},
       {'id': 'kessler-entry-design', 'project': 'kessler-project-website', 'kind': 'Time', 'label': 'Design',
@@ -349,21 +396,20 @@ _Row _draft(DemoStandaloneInvoiceCommands commands, String id) {
   };
 }
 
-/// One sales draft of the open time and sales of [project], as the server makes it: the time first, then the sales,
-/// each in the order it was done and named after the project; a partner's time also makes its supplier bill. Nothing
-/// open is refused.
+/// One sales draft of the open time and sales of [project] the person may bill, as the server makes it: the time first,
+/// then the sales, each in the order it was done and named after the project; a partner's time also makes its supplier
+/// bill. Nothing open is refused.
 Future<_Row> _invoice(
   DemoStandaloneInvoiceCommands sales,
-  PurchaseRepository purchases,
   String w,
   _Book book,
   _Row project,
-  double vatPercent,
+  _Documents documents,
 ) async {
   final open = [
     for (final e in book.entries)
       if (e['project'] == project['id'] && (e['kind'] == 'Time' || e['kind'] == 'Sale') &&
-          e['invoice'] == null && e['bill'] == null)
+          e['invoice'] == null && e['bill'] == null && (documents.buys || e['supplier'] == null))
         e,
   ]..sort((a, b) {
       final kind = (b['kind'] as String).compareTo(a['kind'] as String);
@@ -387,7 +433,7 @@ Future<_Row> _invoice(
         for (final e in open)
           StandaloneLine(
             description: '${project["title"]} · ${e["label"]}',
-            quantity: e['kind'] == 'Time' ? _hours(e['minutes'] as int) : '1',
+            quantity: e['kind'] == 'Time' ? demoHours(e['minutes'] as int) : '1',
             unitCode: e['kind'] == 'Time' ? 'hour' : 'piece',
             unitLabel: e['kind'] == 'Time' ? 'h' : 'pc',
             unEceCode: e['kind'] == 'Time' ? 'HUR' : 'C62',
@@ -400,7 +446,7 @@ Future<_Row> _invoice(
   );
   for (final e in open) {
     e['invoice'] = saved.draftId;
-    await _bill(sales, purchases, w, project, e, vatPercent);
+    await _bill(sales, documents.purchases(), w, project, e, documents.vatPercent);
   }
   return _draft(sales, saved.draftId);
 }
@@ -431,7 +477,7 @@ Future<void> _bill(
         lines: [
           StandaloneLine(
             description: description,
-            quantity: _hours(minutes),
+            quantity: demoHours(minutes),
             unitCode: timed ? 'hour' : 'piece',
             unitLabel: timed ? 'h' : 'pc',
             unEceCode: timed ? 'HUR' : 'C62',
@@ -457,12 +503,4 @@ Future<void> _bill(
       ),
     );
   }
-}
-
-/// [minutes] as hours in decimal text with six places, as the server's
-/// `round(minutes / 60.0, 6)`.
-String _hours(int minutes) {
-  // millionths of an hour in the minutes past the hour: rem / 60 * 10^6, rounded
-  final rest = (minutes % 60 * 50000 + 1) ~/ 3;
-  return '${minutes ~/ 60}.${rest.toString().padLeft(6, '0')}';
 }

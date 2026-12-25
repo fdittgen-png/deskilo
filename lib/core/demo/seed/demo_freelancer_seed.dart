@@ -13,6 +13,7 @@
 // net + 20 % VAT = EUR 642.00. A2 is EUR 60.00 and nothing is paid; A3 is
 // EUR 108.00 and paid; the printer's bill is EUR 120.00 and unpaid. They are
 // arithmetic fixtures, not a tax treatment of any jurisdiction.
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 import 'package:meta/meta.dart';
@@ -33,6 +34,7 @@ import '../data/fake_billing_party_links.dart';
 import '../data/fake_customer_quotes.dart';
 import '../data/fake_service_fulfilments.dart';
 import '../data/purchase_repository.dart';
+import '../data/supplier_repository.dart';
 import '../data/workspace_repository.dart';
 import '../demo_fixture.dart';
 import '../demo_persona.dart';
@@ -337,8 +339,17 @@ void seedFreelancerInvoices(DemoMoney money, DateTime today) {
   money.claims[declaredId] = ['kessler-a2'];
 }
 
-/// What the business owes: the printer's bill, EUR 120.00, unpaid.
-void seedFreelancerPurchases(FakePurchaseRepository purchases, DateTime today) {
+/// The printer the business buys from: of its unpaid bill, and of the proofs on its project.
+const demoKesslerPrinter = Supplier(
+  id: 'kessler-supplier-printer',
+  number: '1',
+  name: 'Imprimerie du Pays d’Oc',
+  countryCode: _country,
+);
+
+/// Whom the business buys from and what it owes: the printer among its [suppliers], and its bill, EUR 120.00, unpaid.
+void seedFreelancerPurchases(FakeSupplierRepository suppliers, FakePurchaseRepository purchases, DateTime today) {
+  suppliers.suppliers.add(demoKesslerPrinter);
   final received = addCalendarDays(today, -6);
   purchases.addApprovedBill(
     PurchaseDetail(
@@ -366,10 +377,10 @@ void seedFreelancerPurchases(FakePurchaseRepository purchases, DateTime today) {
         ),
       ],
       sources: const [],
-      supplierName: 'Imprimerie du Pays d’Oc',
+      supplierName: demoKesslerPrinter.name,
       dueOn: addCalendarDays(today, 24),
     ),
-    'kessler-supplier-printer',
+    demoKesslerPrinter.id,
   );
 }
 

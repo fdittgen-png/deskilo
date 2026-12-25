@@ -266,11 +266,12 @@ DemoSpaceStores _shop(DemoFixture fixture) {
   return stores;
 }
 
-DemoSpaceStores _freelancer(DemoFixture fixture) => _withPurchases(
-  fixture,
-  DemoSpaceKey.freelancer,
-  seed: (purchases) => seedFreelancerPurchases(purchases, fixture.seededAt),
-);
+/// Kessler Conseil's stores: the printer it buys from, and that one's bill.
+DemoSpaceStores _freelancer(DemoFixture fixture) {
+  final stores = _withPurchases(fixture, DemoSpaceKey.freelancer);
+  seedFreelancerPurchases(stores.buying.suppliers, stores.buying.purchases, fixture.seededAt);
+  return stores;
+}
 
 /// #4005 — the house abroad's own purchases and books, empty: it is new.
 DemoSpaceStores _house(DemoFixture fixture) {

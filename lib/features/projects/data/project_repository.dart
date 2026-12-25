@@ -10,6 +10,7 @@ import '../domain/project.dart';
 import '../domain/project_amount.dart';
 import '../domain/project_dates.dart';
 import '../domain/project_draft.dart';
+import '../domain/project_overview.dart';
 import 'project_command.dart';
 
 const _context = 'project_work_v1';
@@ -40,6 +41,10 @@ class ProjectRepository {
       entries: r.objects('entries', _entry),
     );
   }
+
+  /// Where [project] stands: its hours, its sales by how far they are, what is unpaid, and its costs for who may see them.
+  Future<ProjectOverview> overview(String workspace, String project) async =>
+      _overview(JsonReader.of(await _run(workspace, 'overview', {'project': project}), context: _context));
 
   /// Files a new project.
   Future<void> create(String workspace, ProjectDraft d) =>
@@ -140,6 +145,47 @@ class ProjectRepository {
     costBudget: _amount(r, ProjectFact.costBudget.wire),
     revision: r.intOrNull('revision'),
   );
+
+  /// The figures as the door answers them. A figure every server gives has to be there: without it the read fails, so that
+  /// nobody takes what is not known for a zero.
+  static ProjectOverview _overview(JsonReader r) {
+    final sales = JsonReader.of(r.raw('sales'), context: '$_context.sales');
+    return ProjectOverview(
+      hoursPlanned: r.numOrNull('hours_planned'),
+      minutesPosted: r.integer('minutes_posted'),
+      sales: ProjectSales(
+        planned: sales.integer('planned'),
+        ready: sales.integer('ready'),
+        inReview: sales.integer('in_review'),
+        invoiced: sales.integer('invoiced'),
+        paid: sales.integer('paid'),
+      ),
+      salesBudget: r.intOrNull('sales_budget'),
+      budgetState: ProjectBudgetState.of(r.stringOrNull('budget_state')),
+      unpaid: r.integer('unpaid'),
+      onVoidInvoice: r.intOrNull('on_void_invoice') ?? 0,
+      next: switch (r.objectOrNull('next')) {
+        final e? => ProjectNextEvent(
+          id: e.string('id'),
+          label: e.stringOr('label'),
+          day: e.string('day'),
+          atTime: e.dateTime('at_time'),
+          minutes: e.intOrNull('minutes') ?? 0,
+        ),
+        null => null,
+      },
+      // the server names a cost only to a person who manages purchases
+      costs: r.raw('cost') == null
+          ? null
+          : ProjectCosts(
+              cost: r.integer('cost'),
+              withVat: r.integer('costs_with_vat'),
+              budget: r.intOrNull('cost_budget'),
+              margin: r.intOrNull('margin'),
+              budgetState: ProjectBudgetState.of(r.stringOrNull('cost_state')),
+            ),
+    );
+  }
 
   /// One entry as the door answers it. A kind this app does not know keeps the name the server gives it.
   static ProjectEntry _entry(JsonReader r) {
