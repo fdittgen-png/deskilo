@@ -430,9 +430,10 @@ void main() {
     for (final page in ['/reserve', '/calendar', '/money']) {
       await _go(tester, router, '/money/purchases');
       await tester.tap(_key(page == '/reserve' ? 'drawer-reserve' : 'drawer-tab-${page == '/money' ? ShellBranch.money : ShellBranch.calendar}'));
-      await tester.pumpAndSettle();
+      await tester.pump();
       expect(router.state.uri.path, page);
     }
+    await _go(tester, router, '/money/purchases'); // settles the page that was left
   });
 
   testWidgets('#3608: a form opened by a page at 1440 is a side panel; the '

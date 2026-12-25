@@ -9,7 +9,6 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/entry_intents.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/features/workspace/providers/instance_providers.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
