@@ -208,6 +208,25 @@ list that says something wins; nothing said anywhere is allowed.
 | The backlog is one row per line of a confirmed or invoiced order with something left | `order_backlog_v1` |
 | `delivery_charges` is accepted at the same levels and used by nothing yet | `sales_policies_valid` |
 
+## What leaves, from where and on which day
+
+| Rule | Where |
+|---|---|
+| Confirming an order freezes how each goods line is tracked: the mode, the tag mode and the level that says the mode, with the group's name. A later change of the item leaves the order as it was | `document_lines_tracking`, frozen key `line_tracking` |
+| A draft, and an order confirmed before this was kept, say what the item says today, and that it is today's | `customer_order_line_tracking` (`line_tracking_frozen`) |
+| A delivered line may name what leaves: `picks`, each a lot, a piece or a tag code with its quantity. A lot's quantity is in the unit of the line, a piece is one of the item's stock unit. The picks name exactly what the line delivers (DKJ11) | `goods_delivery_pick_parts` |
+| An item kept piece by piece names every piece, also in part, from an order, a quote and an invoice. With stock tags switched off nothing can name a piece, and it leaves as before | `goods_delivery_by_piece` |
+| A lot item without picks leaves by the earliest expiry | `stock_take` |
+| A pick on an untracked item, of another item, unknown, retired, expired, gone, in another place or named twice is refused with its line and number (DKJ10). One of another business is unknown. A piece named on an item that is not kept piece by piece is refused as well: its lot is named instead | `goods_delivery_pick_parts` |
+| Picks never turn into the choice by expiry, and what moves is exactly what the line says; else the whole delivery is refused | `deliver_goods_v1` |
+| A line of an invoice that names its lot or pieces keeps them: a pick may only say the same | `deliver_goods_v1` |
+| A delivery may say its day: not in the future, not before the order's first confirmation, the quote's acceptance or the invoice's issue (DKJ12). The movement keeps the moment of entry. Without one it is today | `goods_delivery_day`, `goods_deliveries.delivered_on` |
+| A delivery may say its place, one of the business's own that may sell (DKJ13). Too little there is refused with its name and never filled up from another one. Without one it is the sale place of the settings | `deliver_goods_v1` |
+| The same request answers the same delivery; the same request id with other lines, picks, day or place is refused (DKG30) | `goods_deliveries.request_digest` |
+| The lots and pieces that left are read from the movements, per line and delivery, and stored nowhere else | `goods_delivery_tracking`, key `delivered_tracking` |
+
+pgTAP 859 runs these rules.
+
 ## What is still needed
 
 An order says per goods line what it still needs, before and after it is confirmed. Asking reserves nothing and writes

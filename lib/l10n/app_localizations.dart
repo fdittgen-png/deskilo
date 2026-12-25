@@ -35421,6 +35421,12 @@ abstract class AppLocalizations {
   /// **'Deliveries'**
   String get goodsDeliveriesTitle;
 
+  /// Refusal of a delivery: its day is in the future or before the document was binding
+  ///
+  /// In en, this message translates to:
+  /// **'The day of a delivery is not in the future, and not before the order was confirmed, the quote accepted or the invoice issued.'**
+  String get goodsDeliveryRefusalDay;
+
   /// the refusal of a part of a line that may not leave in parts
   ///
   /// In en, this message translates to:
@@ -35451,11 +35457,35 @@ abstract class AppLocalizations {
   /// **'This order leaves in one delivery: a line still to deliver is missing.'**
   String get goodsDeliveryRefusalOrderWhole;
 
+  /// Refusal of a delivery: the pieces or lots named are not as many as the line delivers
+  ///
+  /// In en, this message translates to:
+  /// **'Name exactly as many pieces or lots as this line delivers.'**
+  String get goodsDeliveryRefusalPickCount;
+
+  /// Refusal of a delivery: a single piece was named for an item that is tracked by lot, not piece by piece
+  ///
+  /// In en, this message translates to:
+  /// **'This item is not kept piece by piece, so no single piece can be named. Name its lot instead.'**
+  String get goodsDeliveryRefusalPickNoPieces;
+
+  /// Refusal of a delivery: a lot, piece or tag named for a line cannot leave on it
+  ///
+  /// In en, this message translates to:
+  /// **'A lot or piece named here cannot leave on this line. Check that it is of this item, in stock and in the place the goods leave from.'**
+  String get goodsDeliveryRefusalPickRefused;
+
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:
   /// **'A line whose pieces are named is delivered whole.'**
   String get goodsDeliveryRefusalPiecesWhole;
+
+  /// Refusal of a delivery: goods are not sold from the place named
+  ///
+  /// In en, this message translates to:
+  /// **'Goods cannot be sold from this place. Choose one of your own stock places that is in use.'**
+  String get goodsDeliveryRefusalPlace;
 
   /// A delivery was refused: its lines go to several addresses.
   ///

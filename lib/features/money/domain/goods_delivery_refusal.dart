@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4561 — why a delivery of goods was refused, read by the code the server raises (deliver_goods_v1, 1068).
+import 'dart:convert' show jsonDecode;
+
 import '../../../core/codes/dk_code.dart';
 
 /// The refusals of a delivery; [unknown] for a code this build does not know.
@@ -32,6 +34,18 @@ enum GoodsDeliveryRefusal {
   /// The delivery is none of this business.
   unknownDelivery(DkCode.dkj09),
 
+  /// A lot, piece or tag named for a line cannot leave on it.
+  pickRefused(DkCode.dkj10),
+
+  /// What is named is not as much as the line delivers; an item kept piece by piece names every piece.
+  pickCount(DkCode.dkj11),
+
+  /// The day is in the future, or before the document was binding.
+  day(DkCode.dkj12),
+
+  /// The place is none the business sells from.
+  place(DkCode.dkj13),
+
   unknown('');
 
   const GoodsDeliveryRefusal(this.code);
@@ -44,4 +58,20 @@ enum GoodsDeliveryRefusal {
     (r) => r != unknown && r.code == code,
     orElse: () => unknown,
   );
+}
+
+/// The reason of a refused pick when the item is not kept piece by piece and a piece was named.
+const pickReasonNoPieces = 'no_pieces';
+
+/// The reason the server gives with a refused pick, from the refusal's [details]; null when they say none.
+String? pickRefusalReason(String? details) {
+  if (details == null || !details.startsWith('{')) return null;
+  try {
+    return switch (jsonDecode(details)) {
+      {'reason': final String reason} => reason,
+      _ => null,
+    };
+  } on FormatException {
+    return null;
+  }
 }
