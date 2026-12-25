@@ -17,7 +17,7 @@ const PRINTER = 'Imprimerie Dulac';
 
 // Before VAT, as the form asks it. 24 hours are planned.
 const PROJECT = { name: 'New visual identity', budget: '2000', hours: '24' };
-// Two days of 8 hours, 16 hours. The freelancer charges no VAT, so 52.50 is all an hour costs.
+// Two days of 8 hours, 16 hours. Price and cost of an hour are before VAT.
 const TIME = { label: 'Illustration', time: '2 d', price: '80.00', cost: '52.50' };
 const SALE = { label: 'Workshop day', price: '450.00' };
 // Before VAT, like every price and cost the form asks.
@@ -31,10 +31,9 @@ const BUDGET_USED = '1,730.00 / 2000';
 const NET = 173000;
 const VAT = 34600;
 const INVOICE = 207600;
-// 16 × 52.50 = 840.00 for the freelancer; the printer's 80.00. A bill drafted from a project carries the cost alone, so neither
-// states a VAT.
-const FREELANCER_BILL = 84000;
-const PRINTER_BILL = 8000;
+// 16 × 52.50 = 840.00 for the freelancer, and the printer's 80.00: a business that charges VAT expects 20 % on both bills.
+const FREELANCER_BILL = 100800;
+const PRINTER_BILL = 9600;
 
 /** The date that lies [days] from today in Paris, "2026-12-22". */
 const dayFromNow = (days) => clock(new Date(Date.now() + days * 86400000)).date;
