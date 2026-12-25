@@ -32856,7 +32856,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get meCalendarFeedRotateDesc =>
-      'La dirección actual deja de funcionar: suscríbase de nuevo con la nueva.';
+      'Con una dirección nueva, esta deja de funcionar.';
 
   @override
   String get meCalendarFeedShowBusy => 'Solo horas ocupadas';

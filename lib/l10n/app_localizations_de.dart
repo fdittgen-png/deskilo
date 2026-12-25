@@ -32973,7 +32973,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meCalendarFeedRotateDesc =>
-      'Die aktuelle Adresse funktioniert nicht mehr: Abonnieren Sie mit der neuen erneut.';
+      'Mit einer neuen Adresse funktioniert diese nicht mehr.';
 
   @override
   String get meCalendarFeedShowBusy => 'Nur belegte Zeiten';

@@ -17976,7 +17976,7 @@
   "meCalendarFeedOnce": "Lo copi ora: viene mostrato solo questa volta.",
   "meCalendarFeedRevoke": "Rimuovi l'indirizzo",
   "meCalendarFeedRotate": "Nuovo indirizzo",
-  "meCalendarFeedRotateDesc": "L'indirizzo attuale smette di funzionare: si abboni di nuovo con quello nuovo.",
+  "meCalendarFeedRotateDesc": "Con un nuovo indirizzo, questo smette di funzionare.",
   "meCalendarFeedShowBusy": "Solo orari occupati",
   "meCalendarFeedShowBusyDesc": "Il Suo altro calendario mostra quando è impegnato, e nient'altro.",
   "meCalendarFeedShowFull": "Ogni data per intero",

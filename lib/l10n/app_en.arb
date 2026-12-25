@@ -43335,7 +43335,7 @@
   "@meCalendarFeedRotate": {
     "description": "#4735 M2 button: replace the address with a new one"
   },
-  "meCalendarFeedRotateDesc": "The current address stops working: subscribe again with the new one.",
+  "meCalendarFeedRotateDesc": "With a new address, this one stops working.",
   "@meCalendarFeedRotateDesc": {
     "description": "#4735 M2 what a new address does to the old one"
   },

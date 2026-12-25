@@ -32921,7 +32921,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meCalendarFeedRotateDesc =>
-      'L\'indirizzo attuale smette di funzionare: si abboni di nuovo con quello nuovo.';
+      'Con un nuovo indirizzo, questo smette di funzionare.';
 
   @override
   String get meCalendarFeedShowBusy => 'Solo orari occupati';

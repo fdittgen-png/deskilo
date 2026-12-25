@@ -50500,7 +50500,7 @@ abstract class AppLocalizations {
   /// #4735 M2 what a new address does to the old one
   ///
   /// In en, this message translates to:
-  /// **'The current address stops working: subscribe again with the new one.'**
+  /// **'With a new address, this one stops working.'**
   String get meCalendarFeedRotateDesc;
 
   /// #4735 M2 what the address shows: the busy times only (default)
