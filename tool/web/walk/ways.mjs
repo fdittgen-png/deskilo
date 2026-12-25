@@ -26,7 +26,7 @@ export async function signIn(person, t) {
   await person.step('accepts the privacy notice', async (app) => {
     await app.tap(t('consentCheckbox'));
     await app.tap(t('consentAccept'));
-    await app.see(t('meNoSpaceTitle'));
+    await app.see(t('meRunASpace')); // the page of a person without a place
   });
   person.place = 'me';
 }
@@ -45,8 +45,8 @@ export async function arrive(app, t, person, { timeout = 60000 } = {}) {
       await app.tap(t('authSignInButton'));
       typed = true;
     }
-    if (person.place === 'me' && await says(t('meNoSpaceTitle'))) return;
-    if (person.place === 'business' && (await says(t('spaceBackToMe')) || await says(t('meTestBusiness')) || await says(t('mySpacesOpenTest')))) {
+    if (person.place === 'me' && await says(t('meRunASpace'))) return;
+    if (person.place === 'business' && (await says(t('spaceBackToMe')) || await says(t('mySpacesAll')) || await says(t('mySpacesOpenTest')))) {
       await enterBusiness(app, t);
       return void await app.idle();
     }
@@ -56,7 +56,7 @@ export async function arrive(app, t, person, { timeout = 60000 } = {}) {
 
 /** Opens the form for a new business and types its name. */
 export async function nameBusiness(app, t, business) {
-  await app.tap(t('meCreateSpace'));
+  await app.tap(t('meRunASpace'));
   await app.see(t('onboardingTitle'));
   await app.fill(t('workspaceNameLabel'), business);
 }
@@ -142,14 +142,18 @@ export async function startOver(person, t) {
 
 /**
  * Enters the business after the page was loaded again. The app opens the address it was at: some pages come back inside
- * the business, others lead to the person's own page first. The way back to that one is only offered inside.
+ * the business, others lead to the person's own page first. The way back to that one is only offered inside. Each of these
+ * businesses is for practice, and such a one is entered from the page with all places.
  */
 export async function enterBusiness(app, t, { timeout = 20000 } = {}) {
   const says = (words) => app.see(words, { timeout: 0 }).then(() => true, () => false);
   for (const end = Date.now() + timeout; ; await app.sleep(250)) {
     if (await says(t('spaceBackToMe'))) return;
-    if (await says(t('meTestBusiness'))) return app.tap(t('meTestBusiness')); // each of these businesses is for practice
-    if (await says(t('mySpacesOpenTest'))) return app.tap(t('mySpacesOpenTest')); // the same button in the new Me
+    if (await says(t('mySpacesOpenTest'))) return app.tap(t('mySpacesOpenTest'));
+    if (await says(t('mySpacesAll'))) {
+      await app.tap(t('mySpacesAll'));
+      return app.tap(t('mySpacesOpenTest'));
+    }
     if (Date.now() >= end) throw new Error('the page shows neither the business nor the way into it');
   }
 }

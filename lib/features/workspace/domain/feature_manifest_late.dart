@@ -367,7 +367,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> lateFeatureManifest = {
     feature: WorkspaceFeature.personalShell,
     surface: FeatureSurface.everywhere,
     tier: FeatureTier.platform,
-    defaultOn: true,
   ),
   // A supplier's bill in another currency than the space's: the rate is
   // recorded with the document, and the books read the space's currency.
