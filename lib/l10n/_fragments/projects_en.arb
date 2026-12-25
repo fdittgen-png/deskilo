@@ -11,7 +11,7 @@
   "@projectsRefresh": {
     "description": "Tooltip of the button that reads the projects again."
   },
-  "projectsContactsPartial": "Some names of customers or suppliers could not be loaded.",
+  "projectsContactsPartial": "Some names could not be loaded.",
   "@projectsContactsPartial": {
     "description": "Shown above the projects when the customers or suppliers could not be read."
   },
@@ -38,48 +38,6 @@
   "projectsNoCustomer": "No customer",
   "@projectsNoCustomer": {
     "description": "Stands where the customer of a project is named, when the project has none."
-  },
-  "projectsTimeOf": "Time: {time} of {planned}",
-  "@projectsTimeOf": {
-    "description": "An open project: the time recorded on it out of the time planned; both arrive as \"5 h 30 min\".",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      },
-      "planned": {
-        "type": "String"
-      }
-    }
-  },
-  "projectsTimeNoPlan": "Time: {time}, no planned hours",
-  "@projectsTimeNoPlan": {
-    "description": "An open project with no planned hours: the time recorded on it, as \"5 h 30 min\".",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "projectsSalesOf": "Sales before VAT: {sales} of {budget}",
-  "@projectsSalesOf": {
-    "description": "An open project: what its time and sales come to before VAT, out of its budget; both amounts arrive formatted with their currency.",
-    "placeholders": {
-      "sales": {
-        "type": "String"
-      },
-      "budget": {
-        "type": "String"
-      }
-    }
-  },
-  "projectsSalesNoBudget": "Sales before VAT: {sales}, no budget",
-  "@projectsSalesNoBudget": {
-    "description": "An open project with no budget: what its time and sales come to before VAT; the amount arrives formatted with its currency.",
-    "placeholders": {
-      "sales": {
-        "type": "String"
-      }
-    }
   },
   "projectsAddKind": "+ {kind}",
   "@projectsAddKind": {
@@ -537,5 +495,209 @@
   "projectsHoursPositive": "Enter more than 0 hours, or leave it empty.",
   "@projectsHoursPositive": {
     "description": "Under the field \"Planned hours\" of a project when 0 was typed."
+  },
+  "projectsTabWork": "Work",
+  "@projectsTabWork": {
+    "description": "The part of a project’s page with its work: time, sales, purchases and events."
+  },
+  "projectsTabTeam": "Team",
+  "@projectsTabTeam": {
+    "description": "The part of a project’s page with the people: customer, lead, partners."
+  },
+  "projectsStartsOn": "Starts on {day}",
+  "@projectsStartsOn": {
+    "description": "State of a project that has not begun.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsRunsUntil": "Runs until {day}",
+  "@projectsRunsUntil": {
+    "description": "State of a running project with a last day.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsRunsOpen": "Runs, open end",
+  "@projectsRunsOpen": {
+    "description": "State of a running project without a last day."
+  },
+  "projectsEndedOn": "Ended on {day}",
+  "@projectsEndedOn": {
+    "description": "State of a project whose last day is over.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsLedBy": "Led by {name}",
+  "@projectsLedBy": {
+    "description": "Who leads the project.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsNextEvent": "Next: {label}, {day}, {time}, {length}",
+  "@projectsNextEvent": {
+    "description": "The next event of a project; the day, the time and how long it takes arrive formatted.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsOfPlanned": "of {planned} planned",
+  "@projectsOfPlanned": {
+    "description": "Under the time recorded on a project: the planned hours.",
+    "placeholders": {
+      "planned": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsNoPlannedHours": "no planned hours",
+  "@projectsNoPlannedHours": {
+    "description": "Under the time recorded on a project without planned hours."
+  },
+  "projectsBudget": "Budget",
+  "@projectsBudget": {
+    "description": "A figure of a project: what was done, against its budget."
+  },
+  "projectsBudgetOf": "of {budget}",
+  "@projectsBudgetOf": {
+    "description": "Under a sum: the budget it counts against.",
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsBudgetWithin": "of {budget}, within the budget",
+  "@projectsBudgetWithin": {
+    "description": "Under a sum that stays within its budget.",
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsBudgetOver": "of {budget}, over the budget",
+  "@projectsBudgetOver": {
+    "description": "Under a sum that is more than its budget.",
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsNoBudget": "no budget",
+  "@projectsNoBudget": {
+    "description": "Under a sum without a budget."
+  },
+  "projectsMargin": "Margin",
+  "@projectsMargin": {
+    "description": "The sales of a project less its costs."
+  },
+  "projectsCostWithin": "cost {cost} of {budget}, within",
+  "@projectsCostWithin": {
+    "description": "Under the margin: the costs, within what the project may cost.",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsCostOver": "cost {cost} of {budget}, over",
+  "@projectsCostOver": {
+    "description": "Under the margin: the costs, more than the project may cost.",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsCostOf": "cost {cost} of {budget}",
+  "@projectsCostOf": {
+    "description": "Under the margin: the costs and what the project may cost.",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsCostsWithVat": "{count, plural, one{1 cost includes VAT} other{{count} costs include VAT}}",
+  "@projectsCostsWithVat": {
+    "description": "Why the margin of a project is not known.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectsOnVoidInvoice": "{count, plural, one{1 entry is on an invoice that was voided or credited in full} other{{count} entries are on an invoice that was voided or credited in full}}",
+  "@projectsOnVoidInvoice": {
+    "description": "Under the figures of a project: entries that count in none of them.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectsSales": "Sales before VAT",
+  "@projectsSales": {
+    "description": "Heading of the sales of a project by how far they are."
+  },
+  "projectsSalesPlanned": "Planned for later",
+  "@projectsSalesPlanned": {
+    "description": "Sales of a project dated after today."
+  },
+  "projectsSalesOnDraft": "On a draft",
+  "@projectsSalesOnDraft": {
+    "description": "Sales of a project on an invoice draft."
+  },
+  "projectsSalesInvoiced": "Invoiced, not paid",
+  "@projectsSalesInvoiced": {
+    "description": "Sales of a project on an invoice that is not paid in full."
+  },
+  "projectsCostSoFar": "Cost so far",
+  "@projectsCostSoFar": {
+    "description": "The costs of a project up to today."
+  },
+  "projectsAllWork": "All work",
+  "@projectsAllWork": {
+    "description": "Under the timeline of a project: opens its whole work."
+  },
+  "projectsTimelineEmpty": "Nothing recorded yet.",
+  "@projectsTimelineEmpty": {
+    "description": "In the timeline of a project without work."
+  },
+  "projectsAddToTeam": "Add to team",
+  "@projectsAddToTeam": {
+    "description": "Button that adds a partner to a project."
   }
 }

@@ -142,7 +142,7 @@ void main() {
   testWidgets('an event somebody else logged as time: the book is read again and the form says so', (tester) async {
     final door = FakeProjectDoor(entries: [entry('e-1', 'Event', sell: null, atTime: '2026-12-12T09:00:00Z')])
       ..failures['convert'] = _refusal(DkCode.dk409, {'reason': 'event_changed'});
-    await pumpProjects(tester, door, at: '${Routes.moneyProjects}/p-1');
+    await pumpProjects(tester, door, at: Routes.moneyProject('p-1', tab: ProjectTab.work));
     await tester.tap(find.text(en.projectsLogTime));
     await settle(tester);
     await _type(tester, 'sell', '80');

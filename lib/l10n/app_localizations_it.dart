@@ -41550,6 +41550,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get projectsAddToTeam => 'Aggiungi al team';
+
+  @override
+  String get projectsAllWork => 'Tutto il lavoro';
+
+  @override
   String projectsAlsoChanged(String fields) {
     return 'Nel frattempo qualcun altro ha modificato: $fields. Non è stato salvato nulla; ciò che Lei ha inserito è ancora qui.';
   }
@@ -41564,6 +41570,24 @@ class AppLocalizationsIt extends AppLocalizations {
       zero: 'Inserisca un importo intero positivo',
     );
     return '$_temp0';
+  }
+
+  @override
+  String get projectsBudget => 'Budget';
+
+  @override
+  String projectsBudgetOf(String budget) {
+    return 'su $budget';
+  }
+
+  @override
+  String projectsBudgetOver(String budget) {
+    return 'su $budget, oltre il budget';
+  }
+
+  @override
+  String projectsBudgetWithin(String budget) {
+    return 'su $budget, entro il budget';
   }
 
   @override
@@ -41589,11 +41613,39 @@ class AppLocalizationsIt extends AppLocalizations {
   String get projectsColPeriod => 'Periodo';
 
   @override
-  String get projectsContactsPartial =>
-      'Alcuni nomi di clienti o fornitori non sono stati caricati.';
+  String get projectsContactsPartial => 'Alcuni nomi non sono stati caricati.';
 
   @override
   String get projectsCostHelper => 'La fattura del fornitore aggiunge l’IVA.';
+
+  @override
+  String projectsCostOf(String cost, String budget) {
+    return 'costo $cost su $budget';
+  }
+
+  @override
+  String projectsCostOver(String cost, String budget) {
+    return 'costo $cost su $budget, oltre';
+  }
+
+  @override
+  String get projectsCostSoFar => 'Costo finora';
+
+  @override
+  String projectsCostWithin(String cost, String budget) {
+    return 'costo $cost su $budget, entro il limite';
+  }
+
+  @override
+  String projectsCostsWithVat(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count costi includono l’IVA',
+      one: '1 costo include l’IVA',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get projectsCreateBothDrafts => 'Creare entrambe le bozze';
@@ -41620,6 +41672,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get projectsEndBeforeStart => 'La fine è prima dell’inizio';
+
+  @override
+  String projectsEndedOn(String day) {
+    return 'Terminato il $day';
+  }
 
   @override
   String projectsEntriesOutside(int count) {
@@ -41756,10 +41813,18 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa persona non è più attiva qui. Ne scelga un’altra oppure «Nessuno».';
 
   @override
+  String projectsLedBy(String name) {
+    return 'Guidato da $name';
+  }
+
+  @override
   String get projectsLoadAgain => 'Ricarica il progetto';
 
   @override
   String get projectsLogTime => 'Registrare come tempo fatturabile';
+
+  @override
+  String get projectsMargin => 'Margine';
 
   @override
   String get projectsMenu => 'Progetti';
@@ -41779,11 +41844,43 @@ class AppLocalizationsIt extends AppLocalizations {
   String get projectsNewSupplier => 'Nuovo fornitore';
 
   @override
+  String projectsNextEvent(
+    String label,
+    String day,
+    String time,
+    String length,
+  ) {
+    return 'Prossimo evento: $label, $day, $time, $length';
+  }
+
+  @override
   String get projectsNoAnswer =>
       'Non è arrivata alcuna risposta, quindi non sappiamo se è stato salvato. Riprovi: nulla viene salvato due volte.';
 
   @override
+  String get projectsNoBudget => 'nessun budget';
+
+  @override
   String get projectsNoCustomer => 'Nessun cliente';
+
+  @override
+  String get projectsNoPlannedHours => 'nessuna ora prevista';
+
+  @override
+  String projectsOfPlanned(String planned) {
+    return 'su $planned previste';
+  }
+
+  @override
+  String projectsOnVoidInvoice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count voci sono su una fattura annullata o interamente stornata',
+      one: '1 voce è su una fattura annullata o interamente stornata',
+    );
+    return '$_temp0';
+  }
 
   @override
   String projectsOpenEnd(String starts) {
@@ -41829,20 +41926,35 @@ class AppLocalizationsIt extends AppLocalizations {
   String get projectsReviewInvoice => 'Controllare la fattura';
 
   @override
-  String projectsSalesNoBudget(String sales) {
-    return 'Vendite IVA esclusa: $sales, nessun budget';
+  String get projectsRunsOpen => 'In corso, senza data di fine';
+
+  @override
+  String projectsRunsUntil(String day) {
+    return 'In corso fino al $day';
   }
 
   @override
-  String projectsSalesOf(String sales, String budget) {
-    return 'Vendite IVA esclusa: $sales su $budget';
-  }
+  String get projectsSales => 'Vendite IVA esclusa';
+
+  @override
+  String get projectsSalesInvoiced => 'Fatturato, non pagato';
+
+  @override
+  String get projectsSalesOnDraft => 'In una bozza';
+
+  @override
+  String get projectsSalesPlanned => 'Previsto per dopo';
 
   @override
   String get projectsScheduleEvent => 'Nuovo evento';
 
   @override
   String get projectsShowOnCalendar => 'Mostrare nel calendario (facoltativo)';
+
+  @override
+  String projectsStartsOn(String day) {
+    return 'Inizia il $day';
+  }
 
   @override
   String get projectsSuppliersLoading => 'Caricamento dei fornitori…';
@@ -41861,21 +41973,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'Determina l’IVA di quale Paese si applica ai clienti all’estero.';
 
   @override
+  String get projectsTabTeam => 'Team';
+
+  @override
+  String get projectsTabWork => 'Lavoro';
+
+  @override
   String get projectsTimeHint => 'Per esempio 2 g, 7,5 h, 1:30 o 90 min';
 
   @override
   String get projectsTimeInvalid =>
       'Scelga un’ora di inizio che esista in quel giorno';
-
-  @override
-  String projectsTimeNoPlan(String time) {
-    return 'Tempo: $time, nessuna ora prevista';
-  }
-
-  @override
-  String projectsTimeOf(String time, String planned) {
-    return 'Tempo: $time su $planned';
-  }
 
   @override
   String projectsTimeRead(String time) {
@@ -41896,6 +42004,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get projectsTimeUnread =>
       'Scriva il tempo come 2 g, 7,5 h, 1:30 o 90 min';
+
+  @override
+  String get projectsTimelineEmpty => 'Ancora nulla di registrato.';
 
   @override
   String get projectsTooLarge => 'Questo numero è troppo grande';

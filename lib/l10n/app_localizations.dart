@@ -63676,6 +63676,18 @@ abstract class AppLocalizations {
   /// **'+ {kind}'**
   String projectsAddKind(String kind);
 
+  /// Button that adds a partner to a project.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to team'**
+  String get projectsAddToTeam;
+
+  /// Under the timeline of a project: opens its whole work.
+  ///
+  /// In en, this message translates to:
+  /// **'All work'**
+  String get projectsAllWork;
+
   /// Above the buttons of a project's form, when it was not saved: another person gave the same fields other values while the form was open. fields names them as the form does, one or several, separated by commas. Beside it stands the button "Load the project again"; pressing Save again files what was typed.
   ///
   /// In en, this message translates to:
@@ -63687,6 +63699,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{decimals, plural, =0{Enter a positive whole amount} one{Enter a positive amount with at most 1 decimal} other{Enter a positive amount with at most {decimals} decimals}}'**
   String projectsAmount(int decimals);
+
+  /// A figure of a project: what was done, against its budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get projectsBudget;
+
+  /// Under a sum: the budget it counts against.
+  ///
+  /// In en, this message translates to:
+  /// **'of {budget}'**
+  String projectsBudgetOf(String budget);
+
+  /// Under a sum that is more than its budget.
+  ///
+  /// In en, this message translates to:
+  /// **'of {budget}, over the budget'**
+  String projectsBudgetOver(String budget);
+
+  /// Under a sum that stays within its budget.
+  ///
+  /// In en, this message translates to:
+  /// **'of {budget}, within the budget'**
+  String projectsBudgetWithin(String budget);
 
   /// Shown when a change of a project or of an entry was refused for a reason that has no words of its own.
   ///
@@ -63733,7 +63769,7 @@ abstract class AppLocalizations {
   /// Shown above the projects when the customers or suppliers could not be read.
   ///
   /// In en, this message translates to:
-  /// **'Some names of customers or suppliers could not be loaded.'**
+  /// **'Some names could not be loaded.'**
   String get projectsContactsPartial;
 
   /// Under the cost before VAT
@@ -63741,6 +63777,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The supplier’s bill adds the VAT.'**
   String get projectsCostHelper;
+
+  /// Under the margin: the costs and what the project may cost.
+  ///
+  /// In en, this message translates to:
+  /// **'cost {cost} of {budget}'**
+  String projectsCostOf(String cost, String budget);
+
+  /// Under the margin: the costs, more than the project may cost.
+  ///
+  /// In en, this message translates to:
+  /// **'cost {cost} of {budget}, over'**
+  String projectsCostOver(String cost, String budget);
+
+  /// The costs of a project up to today.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost so far'**
+  String get projectsCostSoFar;
+
+  /// Under the margin: the costs, within what the project may cost.
+  ///
+  /// In en, this message translates to:
+  /// **'cost {cost} of {budget}, within'**
+  String projectsCostWithin(String cost, String budget);
+
+  /// Why the margin of a project is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 cost includes VAT} other{{count} costs include VAT}}'**
+  String projectsCostsWithVat(int count);
 
   /// Button that makes the sales draft and the supplier bill draft of a project entry.
   ///
@@ -63789,6 +63855,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The end is before the start'**
   String get projectsEndBeforeStart;
+
+  /// State of a project whose last day is over.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended on {day}'**
+  String projectsEndedOn(String day);
 
   /// A project's change of dates refused because entries of it would fall outside the new dates; count is how many. Shown above the form's buttons.
   ///
@@ -64006,6 +64078,12 @@ abstract class AppLocalizations {
   /// **'This person is no longer active here. Choose someone else, or Nobody.'**
   String get projectsLeadGone;
 
+  /// Who leads the project.
+  ///
+  /// In en, this message translates to:
+  /// **'Led by {name}'**
+  String projectsLedBy(String name);
+
   /// Button beside the message that somebody else changed the same fields of a project: the form then shows the project as it stands now, and what was typed is dropped.
   ///
   /// In en, this message translates to:
@@ -64017,6 +64095,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log as billable time'**
   String get projectsLogTime;
+
+  /// The sales of a project less its costs.
+  ///
+  /// In en, this message translates to:
+  /// **'Margin'**
+  String get projectsMargin;
 
   /// Entry of the Sales menu that opens the freelance projects.
   ///
@@ -64048,17 +64132,52 @@ abstract class AppLocalizations {
   /// **'New supplier'**
   String get projectsNewSupplier;
 
+  /// The next event of a project; the day, the time and how long it takes arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {label}, {day}, {time}, {length}'**
+  String projectsNextEvent(
+    String label,
+    String day,
+    String time,
+    String length,
+  );
+
   /// Shown when the connection was lost while a project, an entry or an invoice draft was being saved. What was typed stays in the form.
   ///
   /// In en, this message translates to:
   /// **'No answer came, so we do not know whether this was saved. Try again: nothing is saved twice.'**
   String get projectsNoAnswer;
 
+  /// Under a sum without a budget.
+  ///
+  /// In en, this message translates to:
+  /// **'no budget'**
+  String get projectsNoBudget;
+
   /// Stands where the customer of a project is named, when the project has none.
   ///
   /// In en, this message translates to:
   /// **'No customer'**
   String get projectsNoCustomer;
+
+  /// Under the time recorded on a project without planned hours.
+  ///
+  /// In en, this message translates to:
+  /// **'no planned hours'**
+  String get projectsNoPlannedHours;
+
+  /// Under the time recorded on a project: the planned hours.
+  ///
+  /// In en, this message translates to:
+  /// **'of {planned} planned'**
+  String projectsOfPlanned(String planned);
+
+  /// Under the figures of a project: entries that count in none of them.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 entry is on an invoice that was voided or credited in full} other{{count} entries are on an invoice that was voided or credited in full}}'**
+  String projectsOnVoidInvoice(int count);
 
   /// The first day of a project that has no last day; the day arrives formatted.
   ///
@@ -64132,17 +64251,41 @@ abstract class AppLocalizations {
   /// **'Review invoice'**
   String get projectsReviewInvoice;
 
-  /// An open project with no budget: what its time and sales come to before VAT; the amount arrives formatted with its currency.
+  /// State of a running project without a last day.
   ///
   /// In en, this message translates to:
-  /// **'Sales before VAT: {sales}, no budget'**
-  String projectsSalesNoBudget(String sales);
+  /// **'Runs, open end'**
+  String get projectsRunsOpen;
 
-  /// An open project: what its time and sales come to before VAT, out of its budget; both amounts arrive formatted with their currency.
+  /// State of a running project with a last day.
   ///
   /// In en, this message translates to:
-  /// **'Sales before VAT: {sales} of {budget}'**
-  String projectsSalesOf(String sales, String budget);
+  /// **'Runs until {day}'**
+  String projectsRunsUntil(String day);
+
+  /// Heading of the sales of a project by how far they are.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales before VAT'**
+  String get projectsSales;
+
+  /// Sales of a project on an invoice that is not paid in full.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced, not paid'**
+  String get projectsSalesInvoiced;
+
+  /// Sales of a project on an invoice draft.
+  ///
+  /// In en, this message translates to:
+  /// **'On a draft'**
+  String get projectsSalesOnDraft;
+
+  /// Sales of a project dated after today.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned for later'**
+  String get projectsSalesPlanned;
 
   /// Button that opens the editor of a scheduled event on a project.
   ///
@@ -64155,6 +64298,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show on calendar (optional)'**
   String get projectsShowOnCalendar;
+
+  /// State of a project that has not begun.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts on {day}'**
+  String projectsStartsOn(String day);
 
   /// Under the supplier list while it is read
   ///
@@ -64186,6 +64335,18 @@ abstract class AppLocalizations {
   /// **'It decides which country’s VAT applies for customers abroad.'**
   String get projectsSupplyWhy;
 
+  /// The part of a project’s page with the people: customer, lead, partners.
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get projectsTabTeam;
+
+  /// The part of a project’s page with its work: time, sales, purchases and events.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get projectsTabWork;
+
   /// Under the empty time field
   ///
   /// In en, this message translates to:
@@ -64197,18 +64358,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a start time that exists on this day'**
   String get projectsTimeInvalid;
-
-  /// An open project with no planned hours: the time recorded on it, as "5 h 30 min".
-  ///
-  /// In en, this message translates to:
-  /// **'Time: {time}, no planned hours'**
-  String projectsTimeNoPlan(String time);
-
-  /// An open project: the time recorded on it out of the time planned; both arrive as "5 h 30 min".
-  ///
-  /// In en, this message translates to:
-  /// **'Time: {time} of {planned}'**
-  String projectsTimeOf(String time, String planned);
 
   /// Under the time field: how it was read
   ///
@@ -64227,6 +64376,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Write the time like 2 d, 7.5 h, 1:30 or 90 min'**
   String get projectsTimeUnread;
+
+  /// In the timeline of a project without work.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded yet.'**
+  String get projectsTimelineEmpty;
 
   /// Shown under a number field of a project or an entry whose value is larger than can be saved.
   ///

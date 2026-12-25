@@ -71,7 +71,11 @@ String _typed(WidgetTester tester, String field) => tester.widget<TextField>(_fi
 Future<void> _press(WidgetTester tester) => _tap(tester, 'project-editor-save');
 
 /// The names of the calls so far, in their order.
-List<String> _ops(FakeProjectDoor door) => [for (final c in door.calls) c.$1];
+List<String> _ops(FakeProjectDoor door) => [
+  for (final (op, _) in door.calls)
+    // the figures of the page behind the form are a read of their own
+    if (op != 'overview') op,
+];
 
 /// The revisions the saves so far named.
 List<Object?> _revisions(FakeProjectDoor door) => [for (final c in door.callsOf('update')) c.$2['expected_revision']];

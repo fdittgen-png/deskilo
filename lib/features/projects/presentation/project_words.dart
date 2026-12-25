@@ -13,6 +13,7 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/project.dart';
 import '../domain/project_amount.dart';
 import '../domain/project_draft.dart' show ProjectPart;
+import '../domain/project_overview.dart' show ProjectNextEvent;
 import '../domain/project_rules.dart';
 import 'project_contacts.dart';
 import 'project_time_words.dart';
@@ -94,30 +95,41 @@ String projectPeriodText(AppLocalizations l10n, AppFormat format, Project projec
   null => l10n.projectsOpenEnd(format.isoDay(project.starts)),
 };
 
-/// One line about [project]: its customer, its category when it has one, and its period.
-String projectSummary(AppLocalizations l10n, AppFormat format, Project project, ProjectContacts contacts) => [
+/// Whom [project] is for: its customer, and its category when it has one.
+String projectWhoText(AppLocalizations l10n, Project project, ProjectContacts contacts) => [
   projectCustomerText(l10n, project, contacts.customers),
   project.category,
+].where((part) => part.isNotEmpty).join(' · ');
+
+/// One line about [project]: its customer, its category when it has one, and its period.
+String projectSummary(AppLocalizations l10n, AppFormat format, Project project, ProjectContacts contacts) => [
+  projectWhoText(l10n, project, contacts),
   projectPeriodText(l10n, format, project),
 ].where((part) => part.isNotEmpty).join(' · ');
 
-/// The time recorded on [project], [minutes], out of the hours planned for it: "Time: 5 h 30 min of 20 h".
-String projectTimeFigure(AppLocalizations l10n, AppFormat format, Project project, int minutes) {
-  final time = projectTimeText(l10n, format, minutes);
-  return switch (project.hours) {
-    final hours? => l10n.projectsTimeOf(time, projectTimeText(l10n, format, (hours * 60).round())),
-    null => l10n.projectsTimeNoPlan(time),
+/// Where [project] stands in time on the day [today]: "Starts on 3 Feb 2027", "Runs until 23 Feb 2027", "Runs, open
+/// end", "Ended on 30 Jun 2026".
+String projectStateText(AppLocalizations l10n, AppFormat format, Project project, String today) {
+  if (project.starts.compareTo(today) > 0) return l10n.projectsStartsOn(format.isoDay(project.starts));
+  return switch (project.ends) {
+    null => l10n.projectsRunsOpen,
+    final ends when ends.compareTo(today) < 0 => l10n.projectsEndedOn(format.isoDay(ends)),
+    final ends => l10n.projectsRunsUntil(format.isoDay(ends)),
   };
 }
 
-/// What the time and the sales on [project] come to, [sales], out of its budget: "€1,478.33 of €12,000.00".
-String projectSalesFigure(AppLocalizations l10n, AppFormat format, Project project, ExactDecimal sales) {
-  final shown = projectMoney(format, sales);
-  return switch (project.budget) {
-    final budget? => l10n.projectsSalesOf(shown, projectMoney(format, budget)),
-    null => l10n.projectsSalesNoBudget(shown),
-  };
-}
+/// The next event of a project: "Next: Review, 26 Dec 2026, 09:00, 1 h".
+String projectNextText(AppLocalizations l10n, AppFormat format, WorkspaceCalendar? calendar, ProjectNextEvent next) =>
+    l10n.projectsNextEvent(
+      next.label,
+      format.isoDay(next.day),
+      format.wallTime(projectWall(calendar, next.atTime)),
+      projectTimeText(l10n, format, next.minutes),
+    );
+
+/// What an entry is called: "Time · Illustration".
+String projectEntryName(AppLocalizations l10n, ProjectEntry e) =>
+    l10n.projectsEntryTitle(projectKindName(l10n, e.kind, given: e.kindName), e.label);
 
 /// [instant] on the business's wall clock ([calendar], from its context; UTC until it is read).
 DateTime projectWall(WorkspaceCalendar? calendar, DateTime instant) => businessWallOf(calendar, instant);

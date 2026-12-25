@@ -150,7 +150,8 @@ class LossyDoor extends FakeProjectDoor {
 }
 
 /// Pumps the Sales projects at [at] for a person who issues invoices, over
-/// [door], in a window of [size]; the paths they open show their address. [more] overrides what only one test needs.
+/// [door], in a window of [size]; the paths they open show their address. [more] overrides what only one test needs; another
+/// [locale] than English is loaded by the test first.
 Future<void> pumpProjects(
   WidgetTester tester,
   FakeProjectDoor door, {
@@ -168,6 +169,7 @@ Future<void> pumpProjects(
   },
   Clock? clock,
   String currency = 'EUR',
+  Locale locale = const Locale('en'),
   List<Override> more = const [],
 }) async {
   tester.view.physicalSize = size;
@@ -222,18 +224,24 @@ Future<void> pumpProjects(
         myPermissionsProvider.overrideWithValue(permissions),
         enabledFeaturesSyncProvider.overrideWithValue(features),
         appFormatProvider.overrideWithValue(
-          AppFormat(locale: 'en_US', currencyCode: currency, clock: ClockPref.h24, weekStart: WeekStartPref.monday),
+          AppFormat(locale: locale.languageCode == 'de' ? 'de_DE' : 'en_US', currencyCode: currency, clock: ClockPref.h24, weekStart: WeekStartPref.monday),
         ),
         ...more,
       ],
       child: MaterialApp.router(
-        locale: const Locale('en'),
+        locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         routerConfig: router,
       ),
     ),
   );
+  await settle(tester);
+}
+
+/// Opens the part of the project's page called [name].
+Future<void> openPart(WidgetTester tester, String name) async {
+  await tester.tap(find.descendant(of: find.byKey(const ValueKey('project-tabs')), matching: find.text(name)));
   await settle(tester);
 }
 
