@@ -312,6 +312,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/stock/counts', RouteClass.workspace, namesRole: true, place: 'drawer-stock-counts', measure: PageMeasure.work), // #4172
   RouteRule('/stock/reorder', RouteClass.workspace, namesRole: true, place: 'drawer-stock-reorder', measure: PageMeasure.work), // #4294
   RouteRule('/stock/value', RouteClass.workspace, namesRole: true, place: 'drawer-stock-value', measure: PageMeasure.work), // #4173
+  RouteRule('/stock/opening', RouteClass.workspace, namesRole: true, place: 'drawer-stock', measure: PageMeasure.work),
   RouteRule('/stock/expiry', RouteClass.workspace, namesRole: true, place: 'drawer-stock-expiry', measure: PageMeasure.work), // #4431
   RouteRule('/stock/units', RouteClass.workspace, namesRole: true, place: 'drawer-stock-units', measure: PageMeasure.work), // #4435
   RouteRule('/stock/groups', RouteClass.workspace, namesRole: true, place: 'drawer-stock-groups', measure: PageMeasure.work), // #4361

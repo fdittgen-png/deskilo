@@ -211,6 +211,11 @@ abstract final class Routes {
   static const stockPlaces = '/stock/places';
   static const stockPlacesAdd = '/stock/places?add=1';
   static const stockSettings = '/stock/settings';
+  static const stockOpening = '/stock/opening'; // what is on the shelves on the first day
+
+  /// The page of the opening stock, at the line of [itemId].
+  static String stockOpeningAt(String itemId) =>
+      Uri(path: stockOpening, queryParameters: {'item': itemId}).toString();
   static const stockCountsAdd = '/stock/counts?add=1'; // the page with a new count already asked
   static const stockTransfers = '/stock/transfers'; // #5225 -- the loads on the road, from "Where is it"
   static const tillReceipts = '/till/receipts';

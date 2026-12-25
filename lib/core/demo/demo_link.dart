@@ -28,6 +28,7 @@ const demoLinkRoutes = {
   '/sessions/roster',
   '/sessions/book',
   '/stock/expiry',
+  '/stock/opening',
 
   '/reserve',
   '/setup',

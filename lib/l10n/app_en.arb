@@ -77046,6 +77046,147 @@
   "@stockNoLot": {
     "description": "#4161 an on-hand row with no lot"
   },
+  "stockOpeningAddPlace": "Add a place",
+  "@stockOpeningAddPlace": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningAtLine": "{item}: {problem}",
+  "@stockOpeningAtLine": {
+    "description": "The page that enters the opening stock",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "problem": {
+        "type": "String"
+      }
+    }
+  },
+  "stockOpeningBooked": "{count, plural, one{{count} item is now in stock.} other{{count} items are now in stock.}}",
+  "@stockOpeningBooked": {
+    "description": "The page that enters the opening stock",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockOpeningConfirm": "Confirm",
+  "@stockOpeningConfirm": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningCostInvalid": "Enter an amount of at least zero, with at most six decimals.",
+  "@stockOpeningCostInvalid": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningCostUnknown": "Cost not known",
+  "@stockOpeningCostUnknown": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningEntered": "{count, plural, =0{No item entered yet} one{{count} item entered} other{{count} items entered}}",
+  "@stockOpeningEntered": {
+    "description": "The page that enters the opening stock",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockOpeningIntro": "These items have never moved. Enter how many you have and what one cost. Leave a line empty if you have none.",
+  "@stockOpeningIntro": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningLineValue": "Together {amount}",
+  "@stockOpeningLineValue": {
+    "description": "The page that enters the opening stock; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stockOpeningLotMissing": "Enter the lot code.",
+  "@stockOpeningLotMissing": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningMayBeSaved": "No answer came. {count, plural, one{{count} item may already be booked.} other{{count} items may already be booked.}} Press Confirm again: nothing is booked twice.",
+  "@stockOpeningMayBeSaved": {
+    "description": "The page that enters the opening stock",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockOpeningNoPlace": "First say where your goods stand: add a place.",
+  "@stockOpeningNoPlace": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningNone": "There is nothing left to enter: every item in stock has already moved.",
+  "@stockOpeningNone": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningNotBooked": "{count, plural, one{{count} item was not booked and is still here.} other{{count} items were not booked and are still here.}}",
+  "@stockOpeningNotBooked": {
+    "description": "The page that enters the opening stock",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockOpeningNotOpen": "The stock of your business is not set up yet. Turn the function “Stock” off and on again, then come back.",
+  "@stockOpeningNotOpen": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningNothing": "Enter a quantity in at least one line.",
+  "@stockOpeningNothing": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningPieces": "{count, plural, =0{No piece read yet} one{{count} piece read} other{{count} pieces read}}",
+  "@stockOpeningPieces": {
+    "description": "The page that enters the opening stock",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockOpeningQuantity": "Quantity ({unit})",
+  "@stockOpeningQuantity": {
+    "description": "The page that enters the opening stock",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockOpeningTitle": "Enter what is on your shelves",
+  "@stockOpeningTitle": {
+    "description": "The page that enters the opening stock: its title and every way to it"
+  },
+  "stockOpeningUnitCost": "Cost per unit before VAT",
+  "@stockOpeningUnitCost": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningValue": "Value {amount}",
+  "@stockOpeningValue": {
+    "description": "The page that enters the opening stock; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stockOpeningWithoutCost": "{count, plural, one{{count} of them without a known cost} other{{count} of them without a known cost}}",
+  "@stockOpeningWithoutCost": {
+    "description": "The page that enters the opening stock",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "stockOrderNothingInStock": "Nothing of this order is in stock.",
   "@stockOrderNothingInStock": {
     "description": "On a purchase order none of whose goods were put away"
