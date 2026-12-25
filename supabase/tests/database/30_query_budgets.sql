@@ -26,7 +26,7 @@
 -- the budget is 400. Its job is to catch a 5x regression on a shared
 -- runner, not to measure the runner.
 begin;
-select plan(24);
+select plan(32);
 
 -- ------------------------------------------------------- the indexes
 select has_index('public', 'reservations', 'reservations_workspace_time_idx',
@@ -394,6 +394,94 @@ select cmp_ok(current_setting('deskilo.scale.out_ms')::int, '<', 4000,
   'a statement of 200 open movements out is read beside 1 000 credit notes well inside the time a statement has');
 select cmp_ok(current_setting('deskilo.scale.part_ms')::int, '<', 1000,
   'and one of them pays back a part of a refund well inside its budget (the ceiling is loose on purpose)');
+
+-- ------------------------------------- the costs and the income booked from the bank
+-- Two statements of 200 movements beside the ones above: each of the first carries a cost, as 1 000 older ones do, and each of
+-- the second is still open. The page reads both, counts what is to do, and asks for the open ones what the newest movement
+-- like each ended as: half are found by the account of the other side, half by their text.
+create or replace function pg_temp.seed_entries() returns void language plpgsql as $entries$
+declare
+  ws uuid := current_setting('deskilo.scale.ws')::uuid;
+  m uuid := current_setting('deskilo.scale.member')::uuid;
+  cat uuid;
+  st uuid;
+begin
+  perform public.expense_categories_seed(ws);
+  select id into cat from public.expense_categories where workspace_id = ws and code = 'bank_charges';
+  alter table public.bank_line_entries enable always trigger zz_system_columns_stamp;
+  for n in 1..3 loop
+    insert into public.bank_statements (workspace_id, format, account, currency, source_sha256, period_from, period_to)
+    values (ws, 'camt053', 'FR7630006000011234567890189', 'EUR', repeat(n::text, 64), '2026-12-01', '2026-12-31')
+    returning id into st;
+    perform set_config('deskilo.scale.entries_' || n, st::text, false);
+  end loop;
+  set local session_replication_role = replica;
+  insert into public.bank_statement_lines (id, statement_id, workspace_id, account, position, booking_date, value_date,
+                                           amount_cents, currency, transaction_id, reference, line_hash, movement_hash,
+                                           counterparty_iban, remittance)
+  select md5('line booked ' || i)::uuid,
+         current_setting('deskilo.scale.entries_' || case when i <= 1000 then 1 when i <= 1200 then 2 else 3 end)::uuid,
+         ws, 'FR7630006000011234567890189', i, '2026-12-03', '2026-12-03', -1890, 'EUR', 'SE' || i, '',
+         lpad(i::text, 64, 'e'), lpad(i::text, 64, 'e'),
+         case when i % 2 = 0 then 'FR76' || lpad((i % 200)::text, 23, '0') else '' end,
+         -- a text without its digits: one of 100, in letters
+         'Card fee ' || translate((i % 200)::text, '0123456789', 'abcdefghij') || ' of day ' || i
+    from generate_series(1, 1400) i;
+  insert into public.bank_line_entries (id, workspace_id, line_id, direction, amount_cents, category_id, category, net_cents,
+                                        entry_day, request_id, actor_member_id)
+  select md5('entry ' || i)::uuid, ws, md5('line booked ' || i)::uuid, 'cost', 1890, cat, 'Bank charges', 1890, '2026-12-03',
+         md5('entry request ' || i)::uuid, m
+    from generate_series(1, 1200) i;
+  set local session_replication_role = origin;
+  analyze public.bank_statement_lines;
+  analyze public.bank_line_entries;
+end;
+$entries$;
+do $s$ begin perform pg_temp.seed_entries(); end $s$;
+
+select ok(
+  pg_temp.plan_for($$ select * from public.bank_line_entries where line_id = md5('line booked 7')::uuid $$)
+    not like '%Seq Scan on bank_line_entries%',
+  'the entries of a movement are found by an index');
+
+do $booked$
+declare
+  t0 timestamptz := clock_timestamp();
+  v jsonb;
+begin
+  v := public.bank_statement_lines_v1(current_setting('deskilo.scale.entries_2')::uuid);
+  perform set_config('deskilo.scale.booked_ms', round(extract(epoch from clock_timestamp() - t0) * 1000)::text, false);
+  perform set_config('deskilo.scale.booked', (select count(*) || ' ' || count(*) filter (where x ->> 'status' = 'reconciled'
+      and x #>> '{entries,0,amount_cents}' = '1890') from jsonb_array_elements(v) x), false);
+  t0 := clock_timestamp();
+  v := public.bank_line_last_time_v1(current_setting('deskilo.scale.entries_3')::uuid);
+  perform set_config('deskilo.scale.last_ms', round(extract(epoch from clock_timestamp() - t0) * 1000)::text, false);
+  perform set_config('deskilo.scale.last', (select count(*) filter (where x ->> 'reason' = 'iban') || ' '
+      || count(*) filter (where x ->> 'reason' = 'text') from jsonb_array_elements(v) x), false);
+  t0 := clock_timestamp();
+  v := public.bank_statements_v1(current_setting('deskilo.scale.ws')::uuid);
+  perform set_config('deskilo.scale.todo_ms', round(extract(epoch from clock_timestamp() - t0) * 1000)::text, false);
+  perform set_config('deskilo.scale.todo', (select string_agg(x ->> 'open', ' ' order by x ->> 'open') from jsonb_array_elements(v) x
+      where x ->> 'id' in (current_setting('deskilo.scale.entries_1'), current_setting('deskilo.scale.entries_2'),
+                           current_setting('deskilo.scale.entries_3'))), false);
+  t0 := clock_timestamp();
+  perform public.book_bank_line_v1(md5('line booked 1201')::uuid,
+    (select id from public.expense_categories where workspace_id = current_setting('deskilo.scale.ws')::uuid and code = 'bank_charges'),
+    null, 'scale', md5('book')::uuid);
+  perform set_config('deskilo.scale.book_ms', round(extract(epoch from clock_timestamp() - t0) * 1000)::text, false);
+end;
+$booked$;
+select is(current_setting('deskilo.scale.booked'), '200 200', 'a statement of 200 movements names the cost booked from each');
+select is(current_setting('deskilo.scale.last'), '100 100', 'each of 200 open movements finds the one like it among 1 200');
+select is(current_setting('deskilo.scale.todo'), '0 0 200', 'only the open ones are to do');
+select cmp_ok(current_setting('deskilo.scale.booked_ms')::int, '<', 4000,
+  'a statement of booked movements is read well inside the time a statement of a signed-in person has');
+select cmp_ok(current_setting('deskilo.scale.last_ms')::int, '<', 4000,
+  'and so is what happened last time');
+select cmp_ok(current_setting('deskilo.scale.todo_ms')::int, '<', 4000,
+  'and what is to do in every statement, 1 200 of the movements booked');
+select cmp_ok(current_setting('deskilo.scale.book_ms')::int, '<', 1000,
+  'a cost is booked well inside its budget (the ceiling is loose on purpose)');
 
 -- ------------------------------------------- a period of 2 000 customers
 -- The month before it is handed to the accountant: every customer owes an invoice of September, pays it on some day of
