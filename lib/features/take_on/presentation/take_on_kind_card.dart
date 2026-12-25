@@ -17,7 +17,7 @@ import 'take_on_template_button.dart';
 import 'take_on_texts.dart';
 
 /// One [kind] a person may bring into a business: its name, what a file of it holds, the choice of a file and
-/// the template. A file can also be dropped on the card.
+/// the template, and in the Demo an example. A file can also be dropped on the card.
 class TakeOnKindCard extends ConsumerWidget {
   /// The card of [kind] for the business [workspaceId].
   const TakeOnKindCard({required this.kind, required this.workspaceId, super.key});
@@ -36,7 +36,7 @@ class TakeOnKindCard extends ConsumerWidget {
       kind: kind,
       workspaceId: workspaceId,
       onHandedOver: (id) async => unawaited(context.push(Routes.takeOnFile(id))),
-      builder: (choose) => KitCard(
+      builder: (ways) => KitCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -53,8 +53,17 @@ class TakeOnKindCard extends ConsumerWidget {
                   label: l10n.takeOnChoose,
                   // the button waits for the person, in the picker and in the task
                   showProgress: false,
-                  onPressed: choose,
+                  onPressed: ways.choose,
                 ),
+                if (ways.example case final example?)
+                  KitActionButton(
+                    key: ValueKey('take-on-example-${kind.wire}'),
+                    label: l10n.takeOnExampleTake,
+                    tonal: true,
+                    // as above: the task that opens waits for the person
+                    showProgress: false,
+                    onPressed: example,
+                  ),
                 TakeOnTemplateButton(kind: kind, workspaceId: workspaceId),
               ],
             ),

@@ -6,11 +6,8 @@
 // is refused, and a content that is not valid is refused with its field and
 // reason as the server does (the same local check). Nothing leaves the
 // process. Another Demo business keeps no stock, so it reads nothing.
-import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_config_check.dart';
 import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
-import 'package:deskilo/features/stock/domain/stock_drafts.dart';
-import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 
@@ -18,6 +15,7 @@ import '../demo_names.dart';
 import '../seed/demo_party_seed.dart' show demoCustomerSupplier;
 import '../seed/purchasing/demo_purchase_suppliers.dart';
 import 'demo_stock_candidates.dart';
+import 'demo_stock_domain.dart';
 import 'demo_stock_ids.dart';
 import 'supplier_repository.dart';
 

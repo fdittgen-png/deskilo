@@ -14425,6 +14425,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get demoTakeOnCustomers =>
+      '1001;Tischlerei Ahrens;;;Lindenweg 4;21335;Lüneburg;DE\n1002;Bäckerei Hafengasse;;;Hafengasse 18;23552;Lübeck;DE\n1003;;Marlene;Voss;Obstgarten 7;18055;Rostock;DE\n1004;;;;Mühlenstraße 22;21335;Lüneburg;DE\n1005;Buchhandlung Federkiel;;;Schlosstreppe 3;19053;Schwerin;DE\n1006;;Tobias;Renner;Seeblick 51;23966;Wismar;DE\n1007;Atelier Kiesel und Kiefer;;;Kapellenweg 9;18439;Stralsund;DE\n1002;Bäckerei Hafengasse;;;Hafengasse 18;23552;Lübeck;DE';
+
+  @override
+  String get demoTakeOnItems =>
+      '2001;Klappstuhl;45;STUHL-01;MAIN\n2002;Schreibtischlampe;39.90;LAMPE-01;MAIN\n2003;Notizbuch A5;6.50;HEFT-01;MAIN\n2004;Wasserkrug;18;KRUG-01;MAIN\n2005;Garderobenständer;72;GARD-01;DACHBODEN';
+
+  @override
+  String get demoTakeOnSuppliers =>
+      '501;Papierhaus Weidenbach;Ines Hartwig;Steinbruch 12;21335;Lüneburg;DE\n502;Kaffeerösterei Fennmoor;Piet Fennmoor;Am Kai 5;23552;Lübeck;DE\n503;;Lena Marsch;Feldrain 40;18055;Rostock;DE\n504;Büromöbel Eichhorst;Karl Eichhorst;Bahnhofshof 27;19053;Schwerin;DE\n505;Reinigung Hellbrunn;Rosa Hellbrunn;Klostergang 8;23966;Wismar;DE';
+
+  @override
   String get deployEntityBookingRules => 'Buchungsregeln';
 
   @override
@@ -64156,7 +64168,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Datei ist beschädigt oder unvollständig. Öffnen Sie sie in Ihrer Tabellenkalkulation, speichern Sie sie unter einem neuen Namen und wählen Sie die neue Datei. Lässt sie sich auch dort nicht öffnen, exportieren Sie sie noch einmal aus dem alten System.';
 
   @override
+  String takeOnExampleFile(String kind) {
+    return 'Beispiel $kind';
+  }
+
+  @override
   String get takeOnExampleItem => 'Stuhl';
+
+  @override
+  String get takeOnExampleTake => 'Beispiel nehmen';
 
   @override
   String get takeOnFileEmpty => 'Die Datei hat keine Zeilen.';
@@ -64513,6 +64533,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String takeOnReasonRepeated(String column, String line) {
     return '„$column“ steht schon in Zeile $line.';
+  }
+
+  @override
+  String takeOnReasonTaken(String column) {
+    return '„$column“: Ein anderer Datensatz hat diese Angabe schon.';
   }
 
   @override

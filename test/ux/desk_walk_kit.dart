@@ -30,6 +30,7 @@ import 'package:deskilo/core/demo/data/space_rental_repository.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/core/demo/seed/demo_billing_customer_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_setup_status.dart';
+import 'package:deskilo/core/demo/seed/demo_take_on_seed.dart';
 import 'package:deskilo/core/devices/connected_boards_provider.dart';
 import 'package:deskilo/core/ui/adaptive/long_task_page.dart';
 import 'package:deskilo/core/ui/adaptive/window_class.dart';
@@ -73,6 +74,8 @@ import 'package:deskilo/features/projects/providers/project_providers.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/presentation/screens/period_reservation_rows.dart' show PeriodRow;
 import 'package:deskilo/features/sessions/providers/session_fee_providers.dart';
+import 'package:deskilo/features/take_on/data/in_memory_take_on_repository.dart';
+import 'package:deskilo/features/take_on/providers/take_on_providers.dart';
 import 'package:deskilo/features/workspace/domain/bi_query.dart';
 import 'package:deskilo/features/workspace/domain/bi_report_definition.dart';
 import 'package:deskilo/features/workspace/domain/bi_saved_view.dart';
@@ -400,6 +403,8 @@ Future<void> openWalkPage(
     'hours': 20,
     'budget': '2000',
   });
+  final files = InMemoryTakeOnRepository();
+  if (path.startsWith('/settings/master-data/files/')) standDemoPracticeFile(files, 'ws-1', kTestNow);
   // #3947 — a conversation with a message, for its page.
   final talk = path.startsWith('/conversation/');
   await pumpRoute(
@@ -408,6 +413,7 @@ Future<void> openWalkPage(
     size: size,
     overrides: [
       supplierRepositoryProvider.overrideWithValue(suppliers),
+      takeOnRepositoryProvider.overrideWithValue(files),
       projectCommandProvider.overrideWithValue(projects),
       purchaseOrderRepositoryProvider.overrideWithValue(orders),
       purchaseRepositoryProvider.overrideWithValue(purchases),

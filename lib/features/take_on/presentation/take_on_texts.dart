@@ -142,6 +142,7 @@ String? _columnText(AppLocalizations l10n, TakeOnLineRefusal refusal) {
   return switch ((refusal.field, refusal.reason)) {
     (_, 'missing') => l10n.takeOnReasonMissing(title),
     (_, 'too_long') => l10n.takeOnReasonTooLong(title),
+    ('number' || 'vat_id', 'taken') => l10n.takeOnReasonTaken(title),
     (_, 'repeated') when refusal.otherLine != null => l10n.takeOnReasonRepeated(title, '${refusal.otherLine}'),
     (final field, 'malformed') when TakeOnKind.numbers.contains(field) => l10n.takeOnReasonNotANumber(title),
     ('item', 'unknown') => l10n.takeOnReasonItemUnknown,

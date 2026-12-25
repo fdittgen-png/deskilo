@@ -14437,6 +14437,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get demoTakeOnCustomers =>
+      '1001;Menuiserie Ormeval;;;4 chemin des Tilleuls;34120;Pézenas;FR\n1002;Boulangerie du Vieux Quai;;;18 rue du Vieux Quai;34300;Agde;FR\n1003;;Marlène;Vossier;7 impasse du Verger;34500;Béziers;FR\n1004;;;;22 route du Moulin;34120;Pézenas;FR\n1005;Librairie Plumefine;;;3 montée du Château;34700;Lodève;FR\n1006;;Tobie;Renardet;51 allée des Embruns;34200;Sète;FR\n1007;Atelier Galet et Pin;;;9 rue de la Chapelle;34800;Clermont-l’Hérault;FR\n1002;Boulangerie du Vieux Quai;;;18 rue du Vieux Quai;34300;Agde;FR';
+
+  @override
+  String get demoTakeOnItems =>
+      '2001;Chaise pliante;45;CHAISE-01;MAIN\n2002;Lampe de bureau;39.90;LAMPE-01;MAIN\n2003;Carnet A5;6.50;CARNET-01;MAIN\n2004;Carafe à eau;18;CARAFE-01;MAIN\n2005;Portemanteau;72;PORTE-01;GRENIER';
+
+  @override
+  String get demoTakeOnSuppliers =>
+      '501;Papeterie Saulebrune;Inès Hartel;12 chemin de la Carrière;34120;Pézenas;FR\n502;Torréfaction Fenouillard;Pierre Fenouillard;5 quai des Barques;34200;Sète;FR\n503;;Léna Maresque;40 rue des Champs;34500;Béziers;FR\n504;Mobilier Chênevert;Karl Chênevert;27 cour de la Gare;34700;Lodève;FR\n505;Nettoyage Clairefont;Rosa Clairefont;8 rue du Prieuré;34300;Agde;FR';
+
+  @override
   String get deployEntityBookingRules => 'Règles de réservation';
 
   @override
@@ -64275,7 +64287,15 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce fichier est endommagé ou incomplet. Ouvrez-le dans votre tableur, enregistrez-le sous un nouveau nom et choisissez le nouveau fichier. S’il ne s’y ouvre pas non plus, exportez-le encore une fois de l’ancien système.';
 
   @override
+  String takeOnExampleFile(String kind) {
+    return 'Exemple $kind';
+  }
+
+  @override
   String get takeOnExampleItem => 'Chaise';
+
+  @override
+  String get takeOnExampleTake => 'Prendre un exemple';
 
   @override
   String get takeOnFileEmpty => 'Le fichier ne contient aucune ligne.';
@@ -64642,6 +64662,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String takeOnReasonRepeated(String column, String line) {
     return '« $column » figure déjà à la ligne $line.';
+  }
+
+  @override
+  String takeOnReasonTaken(String column) {
+    return '« $column » : une autre fiche porte déjà cette valeur.';
   }
 
   @override

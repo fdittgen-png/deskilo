@@ -7573,6 +7573,9 @@
       }
     }
   },
+  "demoTakeOnCustomers": "1001;Tischlerei Ahrens;;;Lindenweg 4;21335;Lüneburg;DE\n1002;Bäckerei Hafengasse;;;Hafengasse 18;23552;Lübeck;DE\n1003;;Marlene;Voss;Obstgarten 7;18055;Rostock;DE\n1004;;;;Mühlenstraße 22;21335;Lüneburg;DE\n1005;Buchhandlung Federkiel;;;Schlosstreppe 3;19053;Schwerin;DE\n1006;;Tobias;Renner;Seeblick 51;23966;Wismar;DE\n1007;Atelier Kiesel und Kiefer;;;Kapellenweg 9;18439;Stralsund;DE\n1002;Bäckerei Hafengasse;;;Hafengasse 18;23552;Lübeck;DE",
+  "demoTakeOnItems": "2001;Klappstuhl;45;STUHL-01;MAIN\n2002;Schreibtischlampe;39.90;LAMPE-01;MAIN\n2003;Notizbuch A5;6.50;HEFT-01;MAIN\n2004;Wasserkrug;18;KRUG-01;MAIN\n2005;Garderobenständer;72;GARD-01;DACHBODEN",
+  "demoTakeOnSuppliers": "501;Papierhaus Weidenbach;Ines Hartwig;Steinbruch 12;21335;Lüneburg;DE\n502;Kaffeerösterei Fennmoor;Piet Fennmoor;Am Kai 5;23552;Lübeck;DE\n503;;Lena Marsch;Feldrain 40;18055;Rostock;DE\n504;Büromöbel Eichhorst;Karl Eichhorst;Bahnhofshof 27;19053;Schwerin;DE\n505;Reinigung Hellbrunn;Rosa Hellbrunn;Klostergang 8;23966;Wismar;DE",
   "deployEntityBookingRules": "Buchungsregeln",
   "@deployEntityBookingRules": {
     "description": "#988/#990 deployments: deployEntityBookingRules"
@@ -34002,7 +34005,9 @@
   "takeOnColumnUnitCost": "Kosten je Stück ohne MwSt.",
   "takeOnColumnUntitled": "Spalte {letter}, ohne Überschrift",
   "takeOnDamaged": "Diese Datei ist beschädigt oder unvollständig. Öffnen Sie sie in Ihrer Tabellenkalkulation, speichern Sie sie unter einem neuen Namen und wählen Sie die neue Datei. Lässt sie sich auch dort nicht öffnen, exportieren Sie sie noch einmal aus dem alten System.",
+  "takeOnExampleFile": "Beispiel {kind}",
   "takeOnExampleItem": "Stuhl",
+  "takeOnExampleTake": "Beispiel nehmen",
   "takeOnFileEmpty": "Die Datei hat keine Zeilen.",
   "takeOnFileFingerprint": "Die Datei konnte nicht erkannt werden. Wählen Sie sie noch einmal.",
   "takeOnFileKindUnknown": "Eine Datei enthält Kunden, Lieferanten, Artikel oder den Anfangsbestand.",
@@ -34078,6 +34083,7 @@
   "takeOnReasonRateAmbiguous": "Das Unternehmen hat mehrere aktive MwSt.-Sätze mit diesem Prozentwert. Lassen Sie das Feld leer und wählen Sie den Satz am Artikel.",
   "takeOnReasonRateUnknown": "Das Unternehmen hat keinen aktiven MwSt.-Satz mit diesem Prozentwert.",
   "takeOnReasonRepeated": "„{column}“ steht schon in Zeile {line}.",
+  "takeOnReasonTaken": "„{column}“: Ein anderer Datensatz hat diese Angabe schon.",
   "takeOnReasonTooLong": "„{column}“ ist zu lang.",
   "takeOnRefusedFileName": "Abgelehnte Zeilen {file}",
   "takeOnRefusedLines": "{count, plural, one{{shown} Zeile ist abgelehnt} other{{shown} Zeilen sind abgelehnt}}",

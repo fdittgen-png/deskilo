@@ -163,8 +163,8 @@ class _FileState extends ConsumerState<_File> {
                         kind: batch.kind!,
                         workspaceId: widget.workspaceId,
                         onHandedOver: _broughtAgain,
-                        builder: (choose) =>
-                            _Standing(standing, action: _action(standing.next, choose: choose), keep: keep),
+                        builder: (ways) =>
+                            _Standing(standing, action: _action(standing.next, choose: ways.choose), keep: keep),
                       )
                     else
                       _Standing(standing, action: _action(standing.next), keep: keep),

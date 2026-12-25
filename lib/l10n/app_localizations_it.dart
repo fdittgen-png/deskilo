@@ -14395,6 +14395,18 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get demoTakeOnCustomers =>
+      '1001;Falegnameria Olmarini;;;Via dei Tigli 4;22100;Como;IT\n1002;Panificio Molo Vecchio;;;Via del Molo Vecchio 18;23900;Lecco;IT\n1003;;Marlena;Vossi;Vicolo del Frutteto 7;21100;Varese;IT\n1004;;;;Strada del Mulino 22;22100;Como;IT\n1005;Libreria Pennafina;;;Salita del Castello 3;24121;Bergamo;IT\n1006;;Tobia;Rennari;Viale della Brezza 51;28921;Verbania;IT\n1007;Studio Ciottolo e Pino;;;Via della Cappella 9;27100;Pavia;IT\n1002;Panificio Molo Vecchio;;;Via del Molo Vecchio 18;23900;Lecco;IT';
+
+  @override
+  String get demoTakeOnItems =>
+      '2001;Sedia pieghevole;45;SEDIA-01;MAIN\n2002;Lampada da scrivania;39.90;LAMPADA-01;MAIN\n2003;Quaderno A5;6.50;QUADERNO-01;MAIN\n2004;Brocca per acqua;18;BROCCA-01;MAIN\n2005;Appendiabiti;72;APPENDI-01;SOFFITTA';
+
+  @override
+  String get demoTakeOnSuppliers =>
+      '501;Cartoleria Salicebruno;Ines Artelli;Via della Cava 12;22100;Como;IT\n502;Torrefazione Finocchiara;Piero Finocchiara;Molo delle Barche 5;28921;Verbania;IT\n503;;Lena Maresca;Via dei Campi 40;21100;Varese;IT\n504;Mobili Querciaverde;Carlo Querciaverde;Cortile della Stazione 27;24121;Bergamo;IT\n505;Pulizie Fontechiara;Rosa Fontechiara;Via del Priorato 8;23900;Lecco;IT';
+
+  @override
   String get deployEntityBookingRules => 'Regole di prenotazione';
 
   @override
@@ -64049,7 +64061,15 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo file è danneggiato o incompleto. Lo apra nel Suo foglio di calcolo, lo salvi con un nuovo nome e scelga il nuovo file. Se non si apre nemmeno lì, lo esporti ancora una volta dal vecchio sistema.';
 
   @override
+  String takeOnExampleFile(String kind) {
+    return 'Esempio $kind';
+  }
+
+  @override
   String get takeOnExampleItem => 'Sedia';
+
+  @override
+  String get takeOnExampleTake => 'Prendere un esempio';
 
   @override
   String get takeOnFileEmpty => 'Il file non contiene righe.';
@@ -64407,6 +64427,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String takeOnReasonRepeated(String column, String line) {
     return '«$column» è già nella riga $line.';
+  }
+
+  @override
+  String takeOnReasonTaken(String column) {
+    return '«$column»: un’altra scheda ha già questo dato.';
   }
 
   @override

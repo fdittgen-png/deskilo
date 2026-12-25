@@ -8,15 +8,14 @@
 // moves nothing: less than asked on hand (named), a place of the wrong site, a
 // quantity that is not above zero, more received than was loaded. A retried
 // request id answers what it answered. Nothing leaves the process.
-import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_ledger.dart';
-import 'package:deskilo/features/stock/domain/stock_operations.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
 import '../../text/collation.dart';
 import 'demo_stock_config_commands.dart';
+import 'demo_stock_domain.dart';
 import 'demo_stock_ledger.dart';
 import 'demo_stock_tags.dart';
 

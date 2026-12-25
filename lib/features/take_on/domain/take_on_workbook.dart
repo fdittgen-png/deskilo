@@ -47,6 +47,16 @@ typedef TakeOnRecord = ({String number, String name});
 /// passes over.
 List<int> takeOnTemplate(TakeOnKind kind, TakeOnFileWords words) => _workbook(kind, words, kind.columns, const []);
 
+/// The example of [kind]: its template with [lines] in it, each by the machine names of its columns.
+List<int> takeOnExample(TakeOnKind kind, List<Map<String, String>> lines, TakeOnFileWords words) => _workbook(
+  kind,
+  words,
+  kind.columns,
+  [
+    for (final line in lines) [for (final column in kind.columns) _cell(column, line[column])],
+  ],
+);
+
 /// The refused [rows] of a file in the shape of its template, so that the person corrects them in it and brings it
 /// again. Beside the values stand the row in their own table and what [reasonOf] says of the refusal.
 List<int> takeOnRefusedFile(

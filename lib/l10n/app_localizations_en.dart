@@ -14289,6 +14289,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get demoTakeOnCustomers =>
+      '1001;Ashdown Joinery;;;4 Linden Way;BN7 2AA;Lewes;GB\n1002;Harbour Lane Bakery;;;18 Harbour Lane;TN34 3DW;Hastings;GB\n1003;;Marlene;Voss;7 Orchard Rise;BN1 6FA;Brighton;GB\n1004;;;;22 Mill Road;TN37 6AB;Hastings;GB\n1005;Quillfeather Books;;;3 Castle Steps;BN7 1YT;Lewes;GB\n1006;;Tobias;Renner;51 Seaview Terrace;BN25 1QB;Seaford;GB\n1007;Pebble & Pine Studio;;;9 Chapel Street;BN21 4QU;Eastbourne;GB\n1002;Harbour Lane Bakery;;;18 Harbour Lane;TN34 3DW;Hastings;GB';
+
+  @override
+  String get demoTakeOnItems =>
+      '2001;Folding chair;45;CHAIR-01;MAIN\n2002;Desk lamp;39.90;LAMP-01;MAIN\n2003;Notebook A5;6.50;NOTE-01;MAIN\n2004;Water jug;18;JUG-01;MAIN\n2005;Coat stand;72;STAND-01;ATTIC';
+
+  @override
+  String get demoTakeOnSuppliers =>
+      '501;Willowbrook Paper;Ines Hartwell;12 Quarry Lane;BN8 5AA;Lewes;GB\n502;Fennimore Coffee Roasters;Piet Fennimore;5 Dock Road;TN34 1AB;Hastings;GB\n503;;Lena Marsh;40 Field End;BN1 9QA;Brighton;GB\n504;Oakhurst Office Furniture;Karl Oakhurst;27 Station Yard;BN21 3XE;Eastbourne;GB\n505;Brightwell Cleaning;Rosa Brightwell;8 Priory Close;BN25 4AA;Seaford;GB';
+
+  @override
   String get deployEntityBookingRules => 'Booking rules';
 
   @override
@@ -63475,7 +63487,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'This file is damaged or incomplete. Open it in your spreadsheet, save it under a new name and choose the new file. If it does not open there either, export it once more from the old system.';
 
   @override
+  String takeOnExampleFile(String kind) {
+    return 'Example $kind';
+  }
+
+  @override
   String get takeOnExampleItem => 'Chair';
+
+  @override
+  String get takeOnExampleTake => 'Take an example';
 
   @override
   String get takeOnFileEmpty => 'The file has no lines.';
@@ -63831,6 +63851,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String takeOnReasonRepeated(String column, String line) {
     return '“$column” is already in row $line.';
+  }
+
+  @override
+  String takeOnReasonTaken(String column) {
+    return '“$column”: another record already has this one.';
   }
 
   @override

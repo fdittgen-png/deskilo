@@ -7573,6 +7573,9 @@
       }
     }
   },
+  "demoTakeOnCustomers": "1001;Falegnameria Olmarini;;;Via dei Tigli 4;22100;Como;IT\n1002;Panificio Molo Vecchio;;;Via del Molo Vecchio 18;23900;Lecco;IT\n1003;;Marlena;Vossi;Vicolo del Frutteto 7;21100;Varese;IT\n1004;;;;Strada del Mulino 22;22100;Como;IT\n1005;Libreria Pennafina;;;Salita del Castello 3;24121;Bergamo;IT\n1006;;Tobia;Rennari;Viale della Brezza 51;28921;Verbania;IT\n1007;Studio Ciottolo e Pino;;;Via della Cappella 9;27100;Pavia;IT\n1002;Panificio Molo Vecchio;;;Via del Molo Vecchio 18;23900;Lecco;IT",
+  "demoTakeOnItems": "2001;Sedia pieghevole;45;SEDIA-01;MAIN\n2002;Lampada da scrivania;39.90;LAMPADA-01;MAIN\n2003;Quaderno A5;6.50;QUADERNO-01;MAIN\n2004;Brocca per acqua;18;BROCCA-01;MAIN\n2005;Appendiabiti;72;APPENDI-01;SOFFITTA",
+  "demoTakeOnSuppliers": "501;Cartoleria Salicebruno;Ines Artelli;Via della Cava 12;22100;Como;IT\n502;Torrefazione Finocchiara;Piero Finocchiara;Molo delle Barche 5;28921;Verbania;IT\n503;;Lena Maresca;Via dei Campi 40;21100;Varese;IT\n504;Mobili Querciaverde;Carlo Querciaverde;Cortile della Stazione 27;24121;Bergamo;IT\n505;Pulizie Fontechiara;Rosa Fontechiara;Via del Priorato 8;23900;Lecco;IT",
   "deployEntityBookingRules": "Regole di prenotazione",
   "@deployEntityBookingRules": {
     "description": "#988/#990 deployments: deployEntityBookingRules"
@@ -34002,7 +34005,9 @@
   "takeOnColumnUnitCost": "Costo unitario IVA esclusa",
   "takeOnColumnUntitled": "Colonna {letter}, senza titolo",
   "takeOnDamaged": "Questo file è danneggiato o incompleto. Lo apra nel Suo foglio di calcolo, lo salvi con un nuovo nome e scelga il nuovo file. Se non si apre nemmeno lì, lo esporti ancora una volta dal vecchio sistema.",
+  "takeOnExampleFile": "Esempio {kind}",
   "takeOnExampleItem": "Sedia",
+  "takeOnExampleTake": "Prendere un esempio",
   "takeOnFileEmpty": "Il file non contiene righe.",
   "takeOnFileFingerprint": "Non è stato possibile identificare il file. Lo scelga di nuovo.",
   "takeOnFileKindUnknown": "Un file porta clienti, fornitori, articoli o giacenze iniziali.",
@@ -34078,6 +34083,7 @@
   "takeOnReasonRateAmbiguous": "L'azienda ha più aliquote IVA attive con questa percentuale. Lasci il campo vuoto e scelga l'aliquota nell'articolo.",
   "takeOnReasonRateUnknown": "L'azienda non ha un'aliquota IVA attiva con questa percentuale.",
   "takeOnReasonRepeated": "«{column}» è già nella riga {line}.",
+  "takeOnReasonTaken": "«{column}»: un’altra scheda ha già questo dato.",
   "takeOnReasonTooLong": "«{column}» è troppo lungo.",
   "takeOnRefusedFileName": "Righe rifiutate {file}",
   "takeOnRefusedLines": "{count, plural, one{{shown} riga è rifiutata} other{{shown} righe sono rifiutate}}",

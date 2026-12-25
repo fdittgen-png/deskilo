@@ -14370,6 +14370,18 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get demoTakeOnCustomers =>
+      '1001;Carpintería Olmedal;;;Camino de los Tilos 4;17600;Figueras;ES\n1002;Panadería Muelle Viejo;;;Calle del Muelle Viejo 18;17480;Rosas;ES\n1003;;Marlena;Vosa;Pasaje del Huerto 7;17001;Gerona;ES\n1004;;;;Carretera del Molino 22;17600;Figueras;ES\n1005;Librería Plumafina;;;Subida del Castillo 3;17800;Olot;ES\n1006;;Tobías;Renedal;Paseo de la Brisa 51;17300;Blanes;ES\n1007;Estudio Guijarro y Pino;;;Calle de la Capilla 9;17820;Bañolas;ES\n1002;Panadería Muelle Viejo;;;Calle del Muelle Viejo 18;17480;Rosas;ES';
+
+  @override
+  String get demoTakeOnItems =>
+      '2001;Silla plegable;45;SILLA-01;MAIN\n2002;Lámpara de escritorio;39.90;LAMPARA-01;MAIN\n2003;Cuaderno A5;6.50;CUADERNO-01;MAIN\n2004;Jarra de agua;18;JARRA-01;MAIN\n2005;Perchero;72;PERCHERO-01;DESVAN';
+
+  @override
+  String get demoTakeOnSuppliers =>
+      '501;Papelería Saucebruno;Inés Hartal;Camino de la Cantera 12;17600;Figueras;ES\n502;Tostadero Hinojal;Pedro Hinojal;Muelle de Barcas 5;17300;Blanes;ES\n503;;Lena Marisma;Calle de los Campos 40;17001;Gerona;ES\n504;Muebles Robleverde;Carlos Robleverde;Patio de la Estación 27;17800;Olot;ES\n505;Limpiezas Fuenteclara;Rosa Fuenteclara;Calle del Priorato 8;17480;Rosas;ES';
+
+  @override
   String get deployEntityBookingRules => 'Reglas de reserva';
 
   @override
@@ -63959,7 +63971,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este archivo está dañado o incompleto. Ábralo en su hoja de cálculo, guárdelo con otro nombre y elija el archivo nuevo. Si tampoco se abre ahí, expórtelo otra vez del sistema anterior.';
 
   @override
+  String takeOnExampleFile(String kind) {
+    return 'Ejemplo $kind';
+  }
+
+  @override
   String get takeOnExampleItem => 'Silla';
+
+  @override
+  String get takeOnExampleTake => 'Tomar un ejemplo';
 
   @override
   String get takeOnFileEmpty => 'El archivo no tiene líneas.';
@@ -64316,6 +64336,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String takeOnReasonRepeated(String column, String line) {
     return '«$column» ya está en la fila $line.';
+  }
+
+  @override
+  String takeOnReasonTaken(String column) {
+    return '«$column»: otra ficha ya tiene este dato.';
   }
 
   @override

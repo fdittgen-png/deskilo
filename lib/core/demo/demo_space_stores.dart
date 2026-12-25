@@ -60,6 +60,7 @@ import 'seed/demo_session_seed.dart' show demoStudioDaliaSupplier, demoStudioEmi
 import 'seed/demo_shop_seed.dart' show seedShopBillingCustomers;
 import 'seed/demo_studio_fees.dart' show seedStudioFeeBill;
 import 'seed/demo_studio_history_money.dart' show demoStudioHistoryOf;
+import 'seed/demo_take_on_seed.dart' show demoPracticeSuppliers;
 import 'seed/demo_trade_city_seed.dart';
 import 'seed/demo_valuation_seed.dart';
 import 'seed/purchasing/demo_arrived_einvoices_seed.dart';
@@ -216,10 +217,10 @@ DemoSpaceStores _leipzig(DemoFixture fixture) {
 }
 
 /// #3863 — the practice's own purchases and books, empty: it buys nothing
-/// in the Demo yet.
+/// in the Demo yet, and has the suppliers a file brought.
 DemoSpaceStores _practice(DemoFixture fixture) {
   final buying = DemoPurchasing(
-    suppliers: FakeSupplierRepository(),
+    suppliers: FakeSupplierRepository()..suppliers.addAll(demoPracticeSuppliers.values),
     inbox: FakeEInvoiceInboxRepository(),
     purchases: FakePurchaseRepository(
       actor: () => fixture.activeMemberId,

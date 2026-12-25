@@ -42,6 +42,13 @@ final takeOnBatchesProvider = FutureProvider.autoDispose.family<List<TakeOnBatch
 /// (lib/app/take_on_wiring.dart).
 final takeOnKindsProvider = Provider<List<TakeOnKind>>((ref) => const []);
 
+/// Answers the lines of the example of a kind for a business, in the language with the given code.
+typedef TakeOnExample =
+    Future<List<Map<String, String>>> Function(String workspaceId, TakeOnKind kind, String language);
+
+/// The example a person can take where nobody has a file at hand: the Demo sets it, everywhere else there is none.
+final takeOnExampleProvider = Provider<TakeOnExample?>((ref) => null);
+
 /// How many days the open business keeps what the lines of a file say.
 final takeOnKeepDaysProvider = Provider<int>((ref) {
   final settings = ref.watch(activeSettingsProvider);

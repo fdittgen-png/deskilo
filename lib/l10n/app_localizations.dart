@@ -21623,6 +21623,24 @@ abstract class AppLocalizations {
   /// **'You are in {space}, viewing it as: {persona}'**
   String demoSetupCardWhere(String space, String persona);
 
+  /// a table of the example, never shown as it is: one record per line, its cells separated by semicolons. Number; company; first name; last name; street; postal code; city; country code. Invented people and firms of a place where this language is spoken. The line 1004 has no name and 1002 stands there twice, on purpose.
+  ///
+  /// In en, this message translates to:
+  /// **'1001;Ashdown Joinery;;;4 Linden Way;BN7 2AA;Lewes;GB\n1002;Harbour Lane Bakery;;;18 Harbour Lane;TN34 3DW;Hastings;GB\n1003;;Marlene;Voss;7 Orchard Rise;BN1 6FA;Brighton;GB\n1004;;;;22 Mill Road;TN37 6AB;Hastings;GB\n1005;Quillfeather Books;;;3 Castle Steps;BN7 1YT;Lewes;GB\n1006;;Tobias;Renner;51 Seaview Terrace;BN25 1QB;Seaford;GB\n1007;Pebble & Pine Studio;;;9 Chapel Street;BN21 4QU;Eastbourne;GB\n1002;Harbour Lane Bakery;;;18 Harbour Lane;TN34 3DW;Hastings;GB'**
+  String get demoTakeOnCustomers;
+
+  /// a table of the example, never shown as it is: one record per line, its cells separated by semicolons. Number; name; price with a decimal point; barcode; code of the place. MAIN is a place of the Demo; the place of 2005, an attic, is not, on purpose.
+  ///
+  /// In en, this message translates to:
+  /// **'2001;Folding chair;45;CHAIR-01;MAIN\n2002;Desk lamp;39.90;LAMP-01;MAIN\n2003;Notebook A5;6.50;NOTE-01;MAIN\n2004;Water jug;18;JUG-01;MAIN\n2005;Coat stand;72;STAND-01;ATTIC'**
+  String get demoTakeOnItems;
+
+  /// a table of the example, never shown as it is: one record per line, its cells separated by semicolons. Number; firm; person to ask; street; postal code; city; country code. Invented firms. The line 503 has no name, on purpose.
+  ///
+  /// In en, this message translates to:
+  /// **'501;Willowbrook Paper;Ines Hartwell;12 Quarry Lane;BN8 5AA;Lewes;GB\n502;Fennimore Coffee Roasters;Piet Fennimore;5 Dock Road;TN34 1AB;Hastings;GB\n503;;Lena Marsh;40 Field End;BN1 9QA;Brighton;GB\n504;Oakhurst Office Furniture;Karl Oakhurst;27 Station Yard;BN21 3XE;Eastbourne;GB\n505;Brightwell Cleaning;Rosa Brightwell;8 Priory Close;BN25 4AA;Seaford;GB'**
+  String get demoTakeOnSuppliers;
+
   /// #988/#990 deployments: deployEntityBookingRules
   ///
   /// In en, this message translates to:
@@ -97492,11 +97510,23 @@ abstract class AppLocalizations {
   /// **'This file is damaged or incomplete. Open it in your spreadsheet, save it under a new name and choose the new file. If it does not open there either, export it once more from the old system.'**
   String get takeOnDamaged;
 
+  /// the name of the example file; {kind} is Customers, Suppliers, Items or Opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Example {kind}'**
+  String takeOnExampleFile(String kind);
+
   /// the name of an item in the example line of a template
   ///
   /// In en, this message translates to:
   /// **'Chair'**
   String get takeOnExampleItem;
+
+  /// button in the Demo beside "Choose a file": opens an example file, because nobody has one at hand
+  ///
+  /// In en, this message translates to:
+  /// **'Take an example'**
+  String get takeOnExampleTake;
 
   /// why a file is refused: no line
   ///
@@ -97958,6 +97988,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'“{column}” is already in row {line}.'**
   String takeOnReasonRepeated(String column, String line);
+
+  /// why a line is refused: another customer or supplier has the same VAT number or supplier number
+  ///
+  /// In en, this message translates to:
+  /// **'“{column}”: another record already has this one.'**
+  String takeOnReasonTaken(String column);
 
   /// why a line is refused: the value of the column is too long
   ///

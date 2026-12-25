@@ -4,21 +4,22 @@ import 'package:deskilo/features/money/providers/company_lookup_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_balance_provider.dart';
-import 'package:deskilo/features/take_on/data/in_memory_take_on_repository.dart';
-import 'package:deskilo/features/take_on/providers/take_on_providers.dart';
 import 'package:deskilo/features/workspace/providers/settings_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import 'data/company_lookup_repository.dart';
+import 'data/demo_take_on_domain.dart' show InMemoryTakeOnRepository, takeOnExampleProvider, takeOnRepositoryProvider;
 import 'data/purchase_approval_reads.dart';
 import 'data/supplier_balance_repository.dart';
+import 'demo_fixture.dart';
 import 'demo_space_ids.dart' show demoFreelancerSpaceId;
 import 'demo_space_pick.dart';
 import 'routing/demo_decision_facts.dart';
 import 'routing/demo_routing_features.dart'
     show InMemorySupplierContacts, supplierContactRepositoryProvider, supplierRepositoryProvider;
+import 'routing/demo_take_on.dart';
 import 'seed/demo_purchase_seed.dart';
 
 /// The space whose approvals are asked for; Leipzig has none to give.
@@ -31,10 +32,12 @@ String _approvalCurrency(Ref ref) => demoOpenSpace(ref).currency;
 
 /// Keep the supplier and purchase readers inside the same Demo fixture: each
 /// space reads its own (#3797), the main space's [purchasing] when [spaces]
-/// names none.
+/// names none. [fixture] is the session a visitor's files write into; without
+/// one a file is kept and nothing is made of it.
 List<Override> demoPurchasingOverrides(
   DemoPurchasing purchasing, {
   DemoSpaces<DemoPurchasing>? spaces,
+  DemoFixture? fixture,
 }) {
   final DemoSpaces<DemoPurchasing> all = spaces ?? DemoSpaces((_) => purchasing);
   return [
@@ -53,8 +56,11 @@ List<Override> demoPurchasingOverrides(
     // #4533 -- the business's VAT filing profiles, kept in memory: one for its own country
     vatFilingProfileRepositoryProvider.overrideWith((ref) => InMemoryVatFilingProfiles.starter(demoOpenSpace(ref).id, ref.watch(currentWorkspaceProvider).value?.countryCode ?? '')),
     supplierContactRepositoryProvider.overrideWith((ref) => InMemorySupplierContacts()),
-    // the files a business brings from another system: none yet, and none leaves the Demo
-    takeOnRepositoryProvider.overrideWith((ref) => InMemoryTakeOnRepository()),
+    // the files a business brings from another system, and an example of each kind: none leaves the Demo
+    takeOnRepositoryProvider.overrideWith(
+      (ref) => fixture == null ? InMemoryTakeOnRepository() : DemoTakeOns.of(ref, fixture).files,
+    ),
+    takeOnExampleProvider.overrideWith((ref) => fixture == null ? null : DemoTakeOns.of(ref, fixture).example),
     // #4522 -- the business's payment-term profiles, kept in memory; #4051 its default is net 10, as its invoices fall due
     paymentTermProfileRepositoryProvider.overrideWith(
       (ref) => InMemoryPaymentTermProfiles.starter(demoOpenSpace(ref).id, netTen: true),
