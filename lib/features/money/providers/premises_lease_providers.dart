@@ -48,4 +48,5 @@ final leaseCommitmentsProvider = FutureProvider.autoDispose
       (ref, key) => ref
           .watch(leaseCommitmentRepositoryProvider)
           .fetchCommitments(key.workspaceId, key.leaseId),
+      name: 'leaseCommitmentsProvider',
     );
