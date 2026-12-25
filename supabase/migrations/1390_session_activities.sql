@@ -16,7 +16,8 @@
 --     moved in time, called off or completed: narrowing an activity leaves what is planned as it is.
 --   * An engagement can name rooms and hours of its own: none means all rooms and the practitioner's own hours. The hours
 --     replace the practitioner's week for the services the engagement covers; dated exceptions, closures and time away
---     count in every case. A room outside it is refused at the same moments (DKO02 room_engagement).
+--     count in every case. A room outside it is refused at the same moments (DKO02 room_engagement), and so is choosing
+--     such an engagement for a session that stands in another room.
 --   * session_place_refusal is the one place that says whether a practitioner may give a service in a room, and
 --     session_service_places the one that lists where and when on a day. Free times, placing, reassigning and the rule on
 --     the sessions ask them.
@@ -492,6 +493,16 @@ $fn$;
 revoke execute on function public.session_practitioner_works(uuid, uuid, timestamptz, timestamptz, uuid) from public, anon, authenticated;
 comment on function public.session_practitioner_works(uuid, uuid, timestamptz, timestamptz, uuid) is 'Whether a practitioner works over the whole of a time; with a service, for that service';
 
+-- Whether engagement [p_engagement_id] is for room [p_room_id]: it names the room, or names none and is for all of them.
+create or replace function public.session_engagement_takes_room(p_engagement_id uuid, p_room_id uuid)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select not exists (select 1 from public.session_practitioner_engagement_rooms x where x.engagement_id = p_engagement_id)
+      or exists (select 1 from public.session_practitioner_engagement_rooms x
+                  where x.engagement_id = p_engagement_id and x.room_id = p_room_id)
+$fn$;
+revoke execute on function public.session_engagement_takes_room(uuid, uuid) from public, anon, authenticated;
+comment on function public.session_engagement_takes_room(uuid, uuid) is 'Whether an engagement is for a room: it names the room, or names none and is for all of them';
+
 -- Why practitioner [p_practitioner_id] does not give service [p_service_id] in room [p_room_id], or null when they may: the
 -- teachers of the service's activity, its rooms, and the rooms of the engagements [p_engagements], of which one that allows
 -- the room is enough. No room asks for the practitioner alone, no engagement for the activity alone. The only place that
@@ -508,10 +519,7 @@ returns text language sql stable security definer set search_path = public as $f
      and not exists (select 1 from public.service_category_rooms x
                       where x.category_id = s.category_id and x.room_id = p_room_id) then 'room_activity'
     when cardinality(p_engagements) > 0
-     and not exists (select 1 from unnest(p_engagements) e
-                      where not exists (select 1 from public.session_practitioner_engagement_rooms x where x.engagement_id = e)
-                         or exists (select 1 from public.session_practitioner_engagement_rooms x
-                                     where x.engagement_id = e and x.room_id = p_room_id)) then 'room_engagement'
+     and not exists (select 1 from unnest(p_engagements) e where public.session_engagement_takes_room(e, p_room_id)) then 'room_engagement'
   end
     from public.services s where s.workspace_id = p_workspace_id and s.id = p_service_id
 $fn$;
@@ -870,6 +878,48 @@ end;
 $fn$;
 revoke execute on function public.sessions_rules() from public, anon, authenticated;
 comment on function public.sessions_rules() is 'The rules on a session, whoever writes it: its service, its room and its practitioner, and that both are free';
+
+-- Chooses the engagement a session that stands is given under, for its lead or for the teacher [p_practitioner_id].
+-- restates 1331
+create or replace function public.session_engagement_set_v1(p_workspace_id uuid, p_session_id uuid, p_engagement_id uuid,
+  p_expected_revision integer default null, p_practitioner_id uuid default null)
+returns jsonb language plpgsql security definer set search_path = public as $fn$
+declare
+  v_s public.sessions;
+begin
+  perform public.command_actor(p_workspace_id, 'manageServices', 'sessions',
+    'only whoever manages the services chooses a session''s engagement');
+  if p_engagement_id is null then
+    raise exception 'a session is given under an engagement' using errcode = 'DKO01', detail = 'engagement_not_in_force';
+  end if;
+  select * into v_s from public.sessions s where s.workspace_id = p_workspace_id and s.id = p_session_id for update;
+  if v_s.id is null then
+    raise exception 'not a session of this business' using errcode = 'DKO01', detail = 'session_unknown';
+  end if;
+  if p_expected_revision is not null and v_s.revision <> p_expected_revision then
+    raise exception 'the session changed since it was read' using errcode = 'DKO05', detail = 'session_changed';
+  end if;
+  if coalesce(p_practitioner_id, v_s.practitioner_id) = v_s.practitioner_id then
+    update public.sessions set engagement_id = p_engagement_id, revision = revision + 1
+     where id = v_s.id returning * into v_s;
+  else
+    update public.session_leaders set engagement_id = p_engagement_id
+     where session_id = v_s.id and practitioner_id = p_practitioner_id and role = 'teacher';
+    if not found then
+      perform public.refuse('DKO01', '{"reason": "leader_unknown"}'::jsonb, 'this person does not teach this session');
+    end if;
+    update public.sessions set revision = revision + 1 where id = v_s.id returning * into v_s;
+  end if;
+  -- chosen by a person, it is for the room the session stands in; the rooms of the activity are not asked again
+  if v_s.room_id is not null and not public.session_engagement_takes_room(p_engagement_id, v_s.room_id) then
+    raise exception 'the room is not one of the practitioner''s engagement' using errcode = 'DKO02', detail = 'room_engagement';
+  end if;
+  return jsonb_build_object('session_id', v_s.id, 'engagement_id', p_engagement_id, 'revision', v_s.revision,
+                            'practitioner_id', coalesce(p_practitioner_id, v_s.practitioner_id));
+end;
+$fn$;
+revoke execute on function public.session_engagement_set_v1(uuid, uuid, uuid, integer, uuid) from public, anon;
+comment on function public.session_engagement_set_v1(uuid, uuid, uuid, integer, uuid) is 'Chooses the engagement a session is given under, for its lead or for one of its teachers; one with rooms names the room of the session';
 
 -- The leaders of a class as a request gives them, checked and in their order.
 -- restates 1331

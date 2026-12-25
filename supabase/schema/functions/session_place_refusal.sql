@@ -15,10 +15,7 @@ AS $function$
      and not exists (select 1 from public.service_category_rooms x
                       where x.category_id = s.category_id and x.room_id = p_room_id) then 'room_activity'
     when cardinality(p_engagements) > 0
-     and not exists (select 1 from unnest(p_engagements) e
-                      where not exists (select 1 from public.session_practitioner_engagement_rooms x where x.engagement_id = e)
-                         or exists (select 1 from public.session_practitioner_engagement_rooms x
-                                     where x.engagement_id = e and x.room_id = p_room_id)) then 'room_engagement'
+     and not exists (select 1 from unnest(p_engagements) e where public.session_engagement_takes_room(e, p_room_id)) then 'room_engagement'
   end
     from public.services s where s.workspace_id = p_workspace_id and s.id = p_service_id
 $function$

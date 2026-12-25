@@ -4,7 +4,7 @@
 -- offered only where one of them allows both the hour and a free room. Dated exceptions, closures, time away and the day
 -- the clocks change count as before, and an engagement that names nothing leaves everything as it was. Rolled back.
 begin;
-select plan(38);
+select plan(46);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00047331' || lpad(n::text, 4, '0'))::uuid;
@@ -68,6 +68,11 @@ $f$;
 create function pg_temp.read(p_engagement uuid) returns jsonb language sql as $f$
   select e from jsonb_array_elements(pg_temp.run_as(1, format('select public.session_practitioner_engagements_v1(%L)::text', pg_temp.u(101)))::jsonb) e
    where (e ->> 'id')::uuid = p_engagement
+$f$;
+-- as the owner: engagement p_engagement for session n, or for p_teacher in it; ok, or the refusal
+create function pg_temp.choose(n int, p_engagement uuid, p_teacher int default null) returns text language sql as $f$
+  select case when v like 'ERR%' then v else 'ok' end from pg_temp.run_as(1, format(
+    'select public.session_engagement_set_v1(%L, %L, %L, null, %L)::text', pg_temp.u(101), pg_temp.u(n), p_engagement, pg_temp.u(p_teacher))) v
 $f$;
 grant execute on all functions in schema pg_temp to authenticated;
 
@@ -142,6 +147,29 @@ delete from public.session_practitioner_engagement_hours where engagement_id = p
 select is(public.session_practitioner_open(pg_temp.u(101), pg_temp.u(501), pg_temp.d(), true, pg_temp.u(302)), tstzmultirange(tstzrange(pg_temp.at('09:00'), pg_temp.at('13:00'))),
           'an engagement without hours brings the practitioner''s own week');
 select is(pg_temp.times(), '09:00,10:00,11:00,12:00', 'in its own room, so 9:00 is offered again');
+
+-- ── choosing one for a session that stands ──
+select is(pg_temp.choose(701, pg_temp.u(602)), 'ERR DKO02 room_engagement', 'an engagement for another room is not chosen for a session in the blue room');
+select is(pg_temp.choose(701, (select id from a)), 'ok', 'the one for the blue room is');
+insert into public.service_categories (id, workspace_id, code, label) values (pg_temp.u(801), pg_temp.u(101), 'c_lessons', 'Lessons');
+insert into public.service_category_rooms (workspace_id, category_id, room_id) values (pg_temp.u(101), pg_temp.u(801), pg_temp.u(403));
+update public.services set category_id = pg_temp.u(801) where id = pg_temp.u(302);
+select is(pg_temp.choose(704, pg_temp.u(602)), 'ok', 'the rooms of the activity, named after the session was placed, are not asked');
+update public.services set category_id = null where id = pg_temp.u(302);
+-- a class, which can have a second teacher
+insert into public.services (id, workspace_id, name, price_cents, duration_minutes, offered_as, usual_capacity, delivery) values (pg_temp.u(304), pg_temp.u(101), 'Yoga', 0, 60, 'class', 8, 'on_site');
+insert into public.session_practitioner_services (workspace_id, practitioner_id, service_id) select pg_temp.u(101), pg_temp.u(p), pg_temp.u(304) from unnest(array[501, 502]) p;
+select is(pg_temp.server(format('insert into public.sessions (id, workspace_id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, origin, state)
+     values (%L, %L, %L, %L, %L, %L, %L, 8, ''single'', ''scheduled'')', pg_temp.u(705), pg_temp.u(101), pg_temp.u(304), pg_temp.u(502), pg_temp.u(401), pg_temp.at('20:00'), pg_temp.at('21:00')))
+  || ' ' || pg_temp.server(format('insert into public.session_leaders (workspace_id, session_id, practitioner_id, role, position) values (%L, %L, %L, ''teacher'', 1)', pg_temp.u(101), pg_temp.u(705), pg_temp.u(501))),
+  'ok ok', 'Ana teaches a class with Ben in the blue room');
+select is((select engagement_id from public.session_leaders where session_id = pg_temp.u(705) and practitioner_id = pg_temp.u(501)), pg_temp.u(602), 'her one engagement for it is taken without a question');
+select is(pg_temp.choose(705, pg_temp.u(602), 501), 'ERR DKO02 room_engagement', 'chosen by a person, it is held to its rooms for a second teacher as well');
+insert into public.session_practitioner_engagement_rooms (workspace_id, engagement_id, room_id) values (pg_temp.u(101), pg_temp.u(602), pg_temp.u(401));
+select is(pg_temp.choose(705, pg_temp.u(602), 501), 'ok', 'and is chosen once the blue room is one of them');
+delete from public.session_practitioner_engagement_rooms where engagement_id = pg_temp.u(602);
+select is(pg_temp.choose(701, pg_temp.u(602)), 'ok', 'an engagement that names no room is chosen for any');
+insert into public.session_practitioner_engagement_rooms (workspace_id, engagement_id, room_id) values (pg_temp.u(101), pg_temp.u(602), pg_temp.u(402));
 
 -- ── dated exceptions, time away, a closure ──
 insert into public.session_practitioner_hours (workspace_id, practitioner_id, on_date, starts, ends, available) values

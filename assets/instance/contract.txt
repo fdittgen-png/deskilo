@@ -7287,7 +7287,8 @@ routine public.session_deposits_on_settlement() -> trigger | function | definer 
 routine public.session_desk_books(p_workspace_id uuid, p_member_id uuid) -> boolean | function | definer | stable | exec:service_role | body:7f71129354ae
 routine public.session_desk_customers_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d7223a9194e5
 routine public.session_engagement_open_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e1deb5fc7059
-routine public.session_engagement_set_v1(p_workspace_id uuid, p_session_id uuid, p_engagement_id uuid, p_expected_revision integer, p_practitioner_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:77638d7b87a6
+routine public.session_engagement_set_v1(p_workspace_id uuid, p_session_id uuid, p_engagement_id uuid, p_expected_revision integer, p_practitioner_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ad864cb98d2a
+routine public.session_engagement_takes_room(p_engagement_id uuid, p_room_id uuid) -> boolean | function | definer | stable | exec:service_role | body:e1e93ec51e8d
 routine public.session_engagements_in_force(p_workspace_id uuid, p_practitioner_id uuid, p_service_id uuid, p_day date) -> uuid[] | function | definer | stable | exec:service_role | body:ab056a3a2d10
 routine public.session_enrolment_charged(p_enrolment_id uuid) -> SETOF uuid | function | definer | stable | exec:service_role | body:3efd77fb3c54
 routine public.session_enrolment_end(p_enrolment_id uuid, p_side text) -> void | function | definer | volatile | exec:service_role | body:bf9838b624e5
@@ -7433,7 +7434,7 @@ routine public.session_place_purchase_late(p_purchase uuid, p_kind text, p_ref u
 routine public.session_place_purchases_follow(p_invoice_id uuid) -> void | function | definer | volatile | exec:service_role | body:8a6c6e9dd90e
 routine public.session_place_purchases_on_capture() -> trigger | function | definer | volatile | exec:service_role | body:8c270298168d
 routine public.session_place_purchases_on_settlement() -> trigger | function | definer | volatile | exec:service_role | body:b3d5c9990004
-routine public.session_place_refusal(p_workspace_id uuid, p_service_id uuid, p_practitioner_id uuid, p_room_id uuid, p_engagements uuid[]) -> text | function | definer | stable | exec:service_role | body:267d4562faaa
+routine public.session_place_refusal(p_workspace_id uuid, p_service_id uuid, p_practitioner_id uuid, p_room_id uuid, p_engagements uuid[]) -> text | function | definer | stable | exec:service_role | body:e63284ef3cb2
 routine public.session_place_settle_v1(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid, p_how text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:94c6cff3211a
 routine public.session_place_take(p_workspace_id uuid, p_booking_id uuid, p_may_owe boolean) -> void | function | definer | volatile | exec:service_role | body:32bb1f2edba2
 routine public.session_places_core(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> TABLE(session_id uuid, taken integer, waiting integer) | function | definer | stable | exec:service_role | body:8915e812d818
