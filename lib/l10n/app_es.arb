@@ -31280,7 +31280,6 @@
     "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Todavía no hay nada en existencias.",
-  "stockEmptyCount": "Introducir lo que hay en sus estanterías",
   "stockEmptyFiltered": "Nada coincide con estos filtros.",
   "stockEmptyOrder": "Nuevo pedido de compra",
   "stockEnteredLabel": "Introducido",
@@ -31686,7 +31685,7 @@
   "stockOpeningNothing": "Anote una cantidad en al menos una línea.",
   "stockOpeningPieces": "{count, plural, =0{Ninguna pieza leída todavía} one{{count} pieza leída} other{{count} piezas leídas}}",
   "stockOpeningQuantity": "Cantidad ({unit})",
-  "stockOpeningTitle": "Anotar lo que hay en sus estanterías",
+  "stockOpeningTitle": "Introducir lo que hay en sus estanterías",
   "stockOpeningUnitCost": "Coste unitario sin IVA",
   "stockOpeningValue": "Valor {amount}",
   "stockOpeningWithoutCost": "{count, plural, one{{count} de ellos sin coste conocido} other{{count} de ellos sin coste conocido}}",

@@ -58923,9 +58923,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockEmpty => 'Es ist noch nichts auf Lager.';
 
   @override
-  String get stockEmptyCount => 'Eingeben, was in Ihren Regalen liegt';
-
-  @override
   String get stockEmptyFiltered => 'Zu diesen Filtern gibt es nichts.';
 
   @override
@@ -59549,7 +59546,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get stockOpeningTitle => 'Eintragen, was in Ihren Regalen steht';
+  String get stockOpeningTitle => 'Eingeben, was in Ihren Regalen liegt';
 
   @override
   String get stockOpeningUnitCost => 'Einheitskosten vor MwSt.';

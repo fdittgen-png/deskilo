@@ -31280,7 +31280,6 @@
     "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Non c’è ancora nulla in magazzino.",
-  "stockEmptyCount": "Inserisci ciò che è sui suoi scaffali",
   "stockEmptyFiltered": "Nulla corrisponde a questi filtri.",
   "stockEmptyOrder": "Nuovo ordine di acquisto",
   "stockEnteredLabel": "Inserito",

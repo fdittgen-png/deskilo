@@ -3635,7 +3635,6 @@ Map<String, _Getter> _part5() => {
   'stockCyclePlanName': (l) => l.stockCyclePlanName,
   'stockCycleTitle': (l) => l.stockCycleTitle,
   'stockEditShelfLife': (l) => l.stockEditShelfLife,
-  'stockEmptyCount': (l) => l.stockEmptyCount,
   'stockFirstRunItem': (l) => l.stockFirstRunItem,
   'stockGoodsTitle': (l) => l.stockGoodsTitle,
   'stockMappingStop': (l) => l.stockMappingStop,

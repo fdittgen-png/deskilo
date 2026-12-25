@@ -58750,9 +58750,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockEmpty => 'Todavía no hay nada en existencias.';
 
   @override
-  String get stockEmptyCount => 'Introducir lo que hay en sus estanterías';
-
-  @override
   String get stockEmptyFiltered => 'Nada coincide con estos filtros.';
 
   @override
@@ -59375,7 +59372,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get stockOpeningTitle => 'Anotar lo que hay en sus estanterías';
+  String get stockOpeningTitle => 'Introducir lo que hay en sus estanterías';
 
   @override
   String get stockOpeningUnitCost => 'Coste unitario sin IVA';

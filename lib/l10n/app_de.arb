@@ -31280,7 +31280,6 @@
     "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Es ist noch nichts auf Lager.",
-  "stockEmptyCount": "Eingeben, was in Ihren Regalen liegt",
   "stockEmptyFiltered": "Zu diesen Filtern gibt es nichts.",
   "stockEmptyOrder": "Neue Bestellung",
   "stockEnteredLabel": "Erfasst",
@@ -31686,7 +31685,7 @@
   "stockOpeningNothing": "Tragen Sie in mindestens einer Zeile eine Menge ein.",
   "stockOpeningPieces": "{count, plural, =0{Noch kein Stück gelesen} one{{count} Stück gelesen} other{{count} Stück gelesen}}",
   "stockOpeningQuantity": "Menge ({unit})",
-  "stockOpeningTitle": "Eintragen, was in Ihren Regalen steht",
+  "stockOpeningTitle": "Eingeben, was in Ihren Regalen liegt",
   "stockOpeningUnitCost": "Einheitskosten vor MwSt.",
   "stockOpeningValue": "Wert {amount}",
   "stockOpeningWithoutCost": "{count, plural, one{davon {count} ohne bekannte Kosten} other{davon {count} ohne bekannte Kosten}}",

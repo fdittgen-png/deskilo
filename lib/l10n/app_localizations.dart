@@ -89953,12 +89953,6 @@ abstract class AppLocalizations {
   /// **'Nothing is in stock yet.'**
   String get stockEmpty;
 
-  /// Empty stock page: opens a new count, the way goods come in that lie on the shelf without a purchase
-  ///
-  /// In en, this message translates to:
-  /// **'Enter what is on your shelves'**
-  String get stockEmptyCount;
-
   /// #4161 empty result under filters
   ///
   /// In en, this message translates to:
@@ -90955,7 +90949,7 @@ abstract class AppLocalizations {
   /// **'Quantity ({unit})'**
   String stockOpeningQuantity(String unit);
 
-  /// The page that enters the opening stock: its title and every way to it
+  /// The page that enters the opening stock: its title and the button that leads there. For who may not enter it the same button opens a stock count
   ///
   /// In en, this message translates to:
   /// **'Enter what is on your shelves'**

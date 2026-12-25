@@ -58298,9 +58298,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockEmpty => 'Nothing is in stock yet.';
 
   @override
-  String get stockEmptyCount => 'Enter what is on your shelves';
-
-  @override
   String get stockEmptyFiltered => 'Nothing matches these filters.';
 
   @override

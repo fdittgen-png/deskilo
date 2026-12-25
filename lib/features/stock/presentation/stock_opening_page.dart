@@ -19,6 +19,7 @@ import '../../../core/realtime/saved_to.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/adaptive/window_class.dart';
+import '../../../core/ui/kit/bar_title.dart';
 import '../../../core/ui/kit/master_list_page.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
@@ -73,7 +74,10 @@ class StockOpeningPage extends ConsumerWidget {
       );
     }
     return Scaffold(
-      appBar: pageBar(context, title: l10n.stockOpeningTitle),
+      appBar: titledPageBar(
+        context,
+        title: BarTitle(l10n.stockOpeningTitle, whenCut: l10n.stockMoveReasonOpening),
+      ),
       body: SafeArea(child: body),
     );
   }

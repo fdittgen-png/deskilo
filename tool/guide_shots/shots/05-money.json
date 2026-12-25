@@ -410,6 +410,41 @@
      ]
     }
    ]
+  },
+  {
+   "id": "user-stock-opening",
+   "persona": "owner",
+   "view": "phone",
+   "fresh": true,
+   "full": false,
+   "shows": "The items that have never moved, one line each, the first filled in with a quantity and a cost.",
+   "steps": [
+    {
+     "hash": "#/stock/opening",
+     "wait": 4500
+    },
+    {
+     "fill": [
+      "@stockOpeningUnitCost",
+      "9"
+     ]
+    },
+    {
+     "press": "Shift+Tab"
+    },
+    {
+     "type": "12"
+    },
+    {
+     "press": "Tab"
+    }
+   ],
+   "clip": [
+    0,
+    0,
+    390,
+    700
+   ]
   }
  ]
 }
