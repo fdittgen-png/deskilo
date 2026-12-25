@@ -1480,12 +1480,16 @@ constraint freelance_projects.freelance_projects_budget_check CHECK ((budget > (
 constraint freelance_projects.freelance_projects_category_check CHECK (((length(TRIM(BOTH FROM category)) >= 1) AND (length(TRIM(BOTH FROM category)) <= 60)))
 constraint freelance_projects.freelance_projects_category_id_fkey FOREIGN KEY (category_id) REFERENCES service_categories(id)
 constraint freelance_projects.freelance_projects_check CHECK ((ends >= starts))
+constraint freelance_projects.freelance_projects_cost_budget_check CHECK ((cost_budget > (0)::numeric))
 constraint freelance_projects.freelance_projects_hours_check CHECK ((hours > (0)::numeric))
 constraint freelance_projects.freelance_projects_pkey PRIMARY KEY (id)
+constraint freelance_projects.freelance_projects_supply_check CHECK ((supply = ANY (ARRAY['general'::text, 'property'::text])))
 constraint freelance_projects.freelance_projects_title_check CHECK (((length(TRIM(BOTH FROM title)) >= 1) AND (length(TRIM(BOTH FROM title)) <= 90)))
+constraint freelance_projects.freelance_projects_vat_rate_id_fkey FOREIGN KEY (vat_rate_id) REFERENCES vat_rates(id)
 constraint freelance_projects.freelance_projects_workspace_id_customer_fkey FOREIGN KEY (workspace_id, customer) REFERENCES members(workspace_id, id)
 constraint freelance_projects.freelance_projects_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id)
 constraint freelance_projects.freelance_projects_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint freelance_projects.freelance_projects_workspace_id_lead_fkey FOREIGN KEY (workspace_id, lead) REFERENCES members(workspace_id, id)
 constraint freelance_projects.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint freelance_projects.system_company_present CHECK ((company_id IS NOT NULL))
 constraint goods_deliveries.goods_deliveries_carrier_name_check CHECK (((char_length(carrier_name) >= 1) AND (char_length(carrier_name) <= 80)))
@@ -6698,9 +6702,9 @@ routine public.profiles_default_workspace_ref() -> trigger | function | definer 
 routine public.project_bill_line(title text, e project_entries) -> jsonb | function | invoker | stable | exec:service_role | body:a217f3c0ad50
 routine public.project_book_readable_by(p_member_id uuid) -> boolean | function | definer | stable | exec:service_role | body:710349739b5f
 routine public.project_draft_answer(w uuid, draft uuid) -> jsonb | function | invoker | stable | exec:service_role | body:d402eb62a42d
-routine public.project_fields_check(w uuid, op text, data jsonb) -> void | function | invoker | stable | exec:service_role | body:db0c5d1414d1
+routine public.project_fields_check(w uuid, op text, data jsonb) -> void | function | invoker | stable | exec:service_role | body:ff9f90634b30
 routine public.project_schedule_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:44957ec638fa
-routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:378e7303aeab
+routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8308bb607307
 routine public.propose_price_negotiation(p_member_id uuid, p_fee_cents integer, p_overage_fee_cents integer, p_discount_percent numeric, p_note text, p_valid_from date, p_subscription_pct integer, p_items jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:629fe93a2903
 routine public.protect_enrolled_installation() -> trigger | function | invoker | volatile | exec: | body:1bfa66ade934
 routine public.protect_federation_history() -> trigger | function | invoker | volatile | exec: | body:c94e1c8518c3
@@ -8445,6 +8449,7 @@ trigger fee_bands.realtime_deletion_signal CREATE TRIGGER realtime_deletion_sign
 trigger fee_bands.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.fee_bands FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger financial_command_receipts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.financial_command_receipts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger freelance_projects.freelance_projects_category_rules CREATE TRIGGER freelance_projects_category_rules BEFORE INSERT OR UPDATE OF category, category_id, workspace_id ON public.freelance_projects FOR EACH ROW EXECUTE FUNCTION freelance_projects_category_rules()
+trigger freelance_projects.vat_rate_in_business CREATE TRIGGER vat_rate_in_business BEFORE INSERT OR UPDATE OF vat_rate_id, workspace_id ON public.freelance_projects FOR EACH ROW EXECUTE FUNCTION vat_rate_in_business('vat_rate_id', 'workspace_id')
 trigger freelance_projects.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.freelance_projects FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger goods_deliveries.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.goods_deliveries FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger goods_delivery_lines.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.goods_delivery_lines FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
