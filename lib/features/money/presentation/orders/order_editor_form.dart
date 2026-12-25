@@ -24,7 +24,13 @@ class OrderEditorForm extends ChangeNotifier {
 
   /// The draft's header store, as read and as its fields changed it; saved whole, so no key it held is lost. It
   /// carries the order's kind too, which the server keeps on the order.
-  CustomerOrderHeader header = const CustomerOrderHeader();
+  CustomerOrderHeader get header => _header;
+  CustomerOrderHeader _header = const CustomerOrderHeader();
+  set header(CustomerOrderHeader header) {
+    // the order's own word on its charges changed: what a refusal said of it holds no longer
+    if (header.policies.deliveryCharges != _header.policies.deliveryCharges) doc.charges.refusedBy = null;
+    _header = header;
+  }
 
   /// Whether the order's kind is fixed: it is once the order was confirmed.
   bool typeFixed = false;

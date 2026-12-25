@@ -8006,6 +8006,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billingCustomerCourtesy => 'Tratamiento';
 
   @override
+  String get billingCustomerDeliveryChargesNotSaved =>
+      'El cliente se guardó, pero no sus gastos de entrega. Guarde de nuevo.';
+
+  @override
   String get billingCustomerEditTitle => 'Editar cliente facturado';
 
   @override
@@ -13460,6 +13464,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Otro grupo de clientes ya tiene este código.';
 
   @override
+  String get customerGroupDeliveryChargesNotSaved =>
+      'El grupo se guardó, pero no sus gastos de entrega. Guarde de nuevo.';
+
+  @override
   String get customerGroupEditTitle => 'Editar el grupo de clientes';
 
   @override
@@ -14052,6 +14060,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String deliveryCarrierLine(String carrier) {
     return 'Transportista: $carrier';
   }
+
+  @override
+  String get deliveryChargesPolicyAllow => 'Se cobran';
+
+  @override
+  String deliveryChargesPolicyInheritedAllowed(String source) {
+    return 'Heredado: se cobran ($source)';
+  }
+
+  @override
+  String deliveryChargesPolicyInheritedStopped(String source) {
+    return 'Heredado: no se cobran ($source)';
+  }
+
+  @override
+  String get deliveryChargesPolicyStop => 'No se cobran';
 
   @override
   String deliveryNoteDeliveredOn(String date) {

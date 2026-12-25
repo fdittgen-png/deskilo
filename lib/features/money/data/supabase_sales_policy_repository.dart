@@ -27,8 +27,9 @@ class SupabaseSalesPolicyRepository implements SalesPolicyRepository {
       });
 
   @override
-  Future<void> setPartialDelivery(
+  Future<void> setPolicy(
     String workspaceId,
+    SalesPolicy policy,
     SalesPolicyScope scope,
     String id, {
     required bool? allowed,
@@ -37,7 +38,7 @@ class SupabaseSalesPolicyRepository implements SalesPolicyRepository {
       'p_workspace_id': workspaceId,
       'p_scope': scope.name,
       'p_id': id,
-      'p_policy': SalesPolicies.partialDeliveryKey,
+      'p_policy': policy.wire,
       'p_allowed': allowed,
     });
   }

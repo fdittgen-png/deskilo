@@ -15,5 +15,11 @@
   "documentChargeVatFollows": "IVA come la merce",
   "documentChargeVatOwn": "IVA {rate}",
   "documentChargePart": "{amount} al {rate}",
-  "documentChargesSwitchedOff": "Le spese di consegna sono disattivate qui. Tolga la spesa per salvare il documento."
+  "documentChargesSwitchedOff": "Le spese di consegna sono disattivate qui. Tolga la spesa per salvare il documento.",
+  "deliveryChargesPolicyAllow": "Addebitate",
+  "deliveryChargesPolicyStop": "Non addebitate",
+  "deliveryChargesPolicyInheritedAllowed": "Ereditato: addebitate ({source})",
+  "deliveryChargesPolicyInheritedStopped": "Ereditato: non addebitate ({source})",
+  "billingCustomerDeliveryChargesNotSaved": "Il cliente è stato salvato, ma non le sue spese di consegna. Salvi di nuovo.",
+  "customerGroupDeliveryChargesNotSaved": "Il gruppo è stato salvato, ma non le sue spese di consegna. Salvi di nuovo."
 }

@@ -142,6 +142,8 @@ class DocumentComposer extends ConsumerWidget {
       onChanged: (id) {
         draft
           ..takeRentalsOff(id)
+          // another customer, another word on the charges
+          ..charges.refusedBy = null
           ..subject = id;
         onChanged();
       },
@@ -243,7 +245,7 @@ class DocumentComposer extends ConsumerWidget {
           label: Text(l.standaloneInvoiceAddLine),
         ),
         if (draft.numberStep != null) NumberedLinesFooter(key: ValueKey('$p-line-numbers'), keyPrefix: p, draft: draft, enabled: !locked, onChanged: onChanged),
-        if (charges case final said? when draft.charges.on || draft.charges.shown.isNotEmpty)
+        if (charges case final said? when draft.charges.hasBlock)
           DocumentChargesBlock(
             key: ValueKey('$p-charges-block'),
             workspaceId: workspaceId,

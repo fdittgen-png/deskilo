@@ -26,6 +26,7 @@ import 'package:deskilo/features/money/domain/customer_quote.dart' show Customer
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_obligation.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
+import 'package:deskilo/features/money/domain/sales_policy.dart' show SalesPolicy;
 import 'package:deskilo/features/money/domain/standalone_invoice.dart' show StandaloneLine;
 import 'package:deskilo/features/money/presentation/quotes/quote_conversion_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/billing_customer_sheet.dart';
@@ -78,7 +79,7 @@ const _mayAll = (
   change: true, capacity: true,
   vatLookup: true,
   paymentMethod: true,
-  partialDelivery: true,
+  policies: {SalesPolicy.partialDelivery, SalesPolicy.deliveryCharges},
   groups: (groups: <CustomerGroup>[], failure: null),
 );
 

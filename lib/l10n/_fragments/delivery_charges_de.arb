@@ -15,5 +15,11 @@
   "documentChargeVatFollows": "MwSt. wie bei der Ware",
   "documentChargeVatOwn": "MwSt. {rate}",
   "documentChargePart": "{amount} zu {rate}",
-  "documentChargesSwitchedOff": "Lieferkosten sind hier ausgeschaltet. Entfernen Sie die Kosten, um den Beleg zu speichern."
+  "documentChargesSwitchedOff": "Lieferkosten sind hier ausgeschaltet. Entfernen Sie die Kosten, um den Beleg zu speichern.",
+  "deliveryChargesPolicyAllow": "Wird berechnet",
+  "deliveryChargesPolicyStop": "Wird nicht berechnet",
+  "deliveryChargesPolicyInheritedAllowed": "Übernommen: wird berechnet ({source})",
+  "deliveryChargesPolicyInheritedStopped": "Übernommen: wird nicht berechnet ({source})",
+  "billingCustomerDeliveryChargesNotSaved": "Der Kunde wurde gespeichert, seine Lieferkosten nicht. Speichern Sie noch einmal.",
+  "customerGroupDeliveryChargesNotSaved": "Die Gruppe wurde gespeichert, ihre Lieferkosten nicht. Speichern Sie noch einmal."
 }

@@ -7950,6 +7950,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingCustomerCourtesy => 'Title';
 
   @override
+  String get billingCustomerDeliveryChargesNotSaved =>
+      'The customer was saved, but not its delivery charges. Save again.';
+
+  @override
   String get billingCustomerEditTitle => 'Edit billing customer';
 
   @override
@@ -13381,6 +13385,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Another customer group already has this code.';
 
   @override
+  String get customerGroupDeliveryChargesNotSaved =>
+      'The group was saved, but not its delivery charges. Save again.';
+
+  @override
   String get customerGroupEditTitle => 'Edit customer group';
 
   @override
@@ -13972,6 +13980,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String deliveryCarrierLine(String carrier) {
     return 'Carrier: $carrier';
   }
+
+  @override
+  String get deliveryChargesPolicyAllow => 'Charged';
+
+  @override
+  String deliveryChargesPolicyInheritedAllowed(String source) {
+    return 'Inherited: charged ($source)';
+  }
+
+  @override
+  String deliveryChargesPolicyInheritedStopped(String source) {
+    return 'Inherited: not charged ($source)';
+  }
+
+  @override
+  String get deliveryChargesPolicyStop => 'Not charged';
 
   @override
   String deliveryNoteDeliveredOn(String date) {

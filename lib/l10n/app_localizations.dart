@@ -11793,6 +11793,12 @@ abstract class AppLocalizations {
   /// **'Title'**
   String get billingCustomerCourtesy;
 
+  /// The customer was saved, its word on the delivery charges was not
+  ///
+  /// In en, this message translates to:
+  /// **'The customer was saved, but not its delivery charges. Save again.'**
+  String get billingCustomerDeliveryChargesNotSaved;
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
@@ -20118,6 +20124,12 @@ abstract class AppLocalizations {
   /// **'Another customer group already has this code.'**
   String get customerGroupCodeTaken;
 
+  /// The customer group was saved, its word on the delivery charges was not
+  ///
+  /// In en, this message translates to:
+  /// **'The group was saved, but not its delivery charges. Save again.'**
+  String get customerGroupDeliveryChargesNotSaved;
+
   /// the page of the customer groups: a label, a hint or a refusal
   ///
   /// In en, this message translates to:
@@ -21059,6 +21071,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Carrier: {carrier}'**
   String deliveryCarrierLine(String carrier);
+
+  /// Choice of an order, a customer or a customer group: its orders get delivery charges
+  ///
+  /// In en, this message translates to:
+  /// **'Charged'**
+  String get deliveryChargesPolicyAllow;
+
+  /// First choice of the delivery charges of a line, an order, a customer or a customer group: the level above charges them; source is that level
+  ///
+  /// In en, this message translates to:
+  /// **'Inherited: charged ({source})'**
+  String deliveryChargesPolicyInheritedAllowed(String source);
+
+  /// First choice of the delivery charges of a line, an order, a customer or a customer group: the level above stops them; source is that level
+  ///
+  /// In en, this message translates to:
+  /// **'Inherited: not charged ({source})'**
+  String deliveryChargesPolicyInheritedStopped(String source);
+
+  /// Choice of a line, an order, a customer or a customer group: no delivery charges
+  ///
+  /// In en, this message translates to:
+  /// **'Not charged'**
+  String get deliveryChargesPolicyStop;
 
   /// #4561 the delivery note
   ///

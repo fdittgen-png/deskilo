@@ -249,6 +249,57 @@ void main() {
     expect((holds().allowed, holds().source), (true, SalesPolicySource.standard));
   });
 
+  testWidgets('the order stops its delivery charges at once in the block, and a goods line is taken out', (tester) async {
+    final customers = _customers();
+    final orders = _orders(customers)
+      ..seedDraft(_ws, subjectId: 'c-1', lines: const [_beans], orderedOn: _now);
+    await _pump(tester, const CustomerOrderEditorScreen(orderId: 'order-2'), customers: customers, orders: orders);
+    await openLine(tester, 0);
+    final charged = _en.deliveryChargesPolicyInheritedAllowed(_en.partialDeliverySourceDefault);
+    expect(find.text(charged), findsNWidgets(2), reason: 'on the order and on its line');
+    expect(find.byKey(const ValueKey('order-charges-stopped')), findsNothing);
+
+    await _tap(tester, const ValueKey('order-delivery-charges'));
+    await _tap(tester, const ValueKey('order-delivery-charges-stop'));
+    expect(find.text(_en.documentChargesStoppedBy(_en.partialDeliverySourceOrder)), findsOneWidget);
+    expect(find.text(_en.deliveryChargesPolicyInheritedStopped(_en.partialDeliverySourceOrder)), findsOneWidget);
+
+    await _tap(tester, const ValueKey('order-line-0-delivery-charges'));
+    expect(find.byKey(const ValueKey('order-line-0-delivery-charges-allow')), findsNothing, reason: 'a line cannot ask for them');
+    await _tap(tester, const ValueKey('order-line-0-delivery-charges-stop'));
+    await _tap(tester, const ValueKey('order-save-draft'));
+    final saved = (await orders.orderById(_ws, 'order-2')).draft!;
+    expect((saved.header.policies.deliveryCharges, saved.header.policies.partialDelivery), (false, null));
+    expect((saved.lines.single.policies.deliveryCharges, saved.lines.single.policies.partialDelivery), (false, null));
+  });
+
+  testWidgets('a customer and a group stop the delivery charges; one not kept is said and saved again', (tester) async {
+    final customers = _customers();
+    Future<PartialDelivery> holds() => customers.policies.deliveryCharges(_ws, SalesPolicyScope.customer, 'c-1');
+    await _pump(tester, const CustomerGroupsScreen(), customers: customers);
+    await _tap(tester, const ValueKey('customer-group-open-g-1'));
+    await _tap(tester, const ValueKey('group-delivery-charges'));
+    await _tap(tester, const ValueKey('group-delivery-charges-stop'));
+    await _tap(tester, const ValueKey('customer-group-save'));
+    expect(((await holds()).allowed, (await holds()).source), (false, SalesPolicySource.group));
+
+    await _pump(tester, const BillingCustomersScreen(), customers: customers);
+    await _tap(tester, const ValueKey('billing-customer-row-c-1'));
+    await _tap(tester, const ValueKey('billing-customer-edit'));
+    await tester.ensureVisible(find.byKey(const ValueKey('customer-delivery-charges'), skipOffstage: false));
+    await tester.pumpAndSettle();
+    expect(find.text(_en.deliveryChargesPolicyInheritedStopped(_en.partialDeliverySourceGroup)), findsOneWidget);
+    await _tap(tester, const ValueKey('customer-delivery-charges'));
+    await _tap(tester, const ValueKey('customer-delivery-charges-allow'));
+    customers.policies.failNext = StateError('no answer');
+    await _tap(tester, const ValueKey('billing-customer-save'));
+    expect(find.text(_en.billingCustomerDeliveryChargesNotSaved), findsOneWidget);
+    expect((await holds()).source, SalesPolicySource.group);
+    await _tap(tester, const ValueKey('billing-customer-save'));
+    expect(((await holds()).allowed, (await holds()).source), (true, SalesPolicySource.customer));
+    expect(customers.policies.holds(_ws, SalesPolicyScope.customer, 'c-1').source, SalesPolicySource.group);
+  });
+
   testWidgets('an order stopped as a whole: every line is filled and locked, and says why', (tester) async {
     final port = await _sheet(tester, _stopped(SalesPolicySource.group, lines: {'l1', 'l2'}, together: true));
     expect((_field(tester, 'l1').readOnly, _field(tester, 'l1').controller.text), (true, '5'));

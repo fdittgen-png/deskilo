@@ -31,6 +31,23 @@ enum SalesPolicySource {
       : values.where((s) => s != unknown && s.wire == wire).firstOrNull ?? unknown;
 }
 
+/// What a business, a customer group, a customer, an order and a line of it can each allow or stop.
+enum SalesPolicy {
+  /// Whether an order may be delivered in parts.
+  partialDelivery(SalesPolicies.partialDeliveryKey, 'partial-delivery'),
+
+  /// Whether an order gets delivery charges.
+  deliveryCharges(SalesPolicies.deliveryChargesKey, 'delivery-charges');
+
+  const SalesPolicy(this.wire, this.slug);
+
+  /// The server's word.
+  final String wire;
+
+  /// The word the keys of its controls hold.
+  final String slug;
+}
+
 /// What holds at one level: whether partial delivery is [allowed], which level says so, and what the level itself says
 /// ([own]; null when it inherits).
 @immutable
@@ -105,12 +122,18 @@ class SalesPolicies {
   /// Whether delivery charges are allowed or stopped here; null: the level above says.
   bool? get deliveryCharges => _said[deliveryChargesKey];
 
-  /// These policies with partial delivery [allowed], stopped, or left to the level above (null).
-  SalesPolicies withPartialDelivery({required bool? allowed}) => SalesPolicies({
+  /// Whether [policy] is allowed or stopped here; null: the level above says.
+  bool? said(SalesPolicy policy) => _said[policy.wire];
+
+  /// These policies with [policy] [allowed], stopped, or left to the level above (null).
+  SalesPolicies withPolicy(SalesPolicy policy, {required bool? allowed}) => SalesPolicies({
     for (final MapEntry(:key, :value) in _said.entries)
-      if (key != partialDeliveryKey) key: value,
-    partialDeliveryKey: ?allowed,
+      if (key != policy.wire) key: value,
+    policy.wire: ?allowed,
   });
+
+  /// These policies with partial delivery [allowed], stopped, or left to the level above (null).
+  SalesPolicies withPartialDelivery({required bool? allowed}) => withPolicy(SalesPolicy.partialDelivery, allowed: allowed);
 
   /// The policies as a save sends them; null, which removes them, when nothing is said.
   Map<String, bool>? toWire() => _said.isEmpty ? null : {..._said};
@@ -135,6 +158,12 @@ abstract interface class SalesPolicyRepository {
   /// What holds for the delivery charges at [scope], in the same shape as the partial delivery.
   Future<PartialDelivery> deliveryCharges(String workspaceId, SalesPolicyScope scope, String? id);
 
-  /// Allows or stops partial delivery for the group or the customer [id], or leaves it to the level above (null).
-  Future<void> setPartialDelivery(String workspaceId, SalesPolicyScope scope, String id, {required bool? allowed});
+  /// Allows or stops [policy] for the group or the customer [id], or leaves it to the level above (null).
+  Future<void> setPolicy(
+    String workspaceId,
+    SalesPolicy policy,
+    SalesPolicyScope scope,
+    String id, {
+    required bool? allowed,
+  });
 }

@@ -139,6 +139,7 @@ class StandaloneLineEditor extends ConsumerWidget {
     if (day != null && !dated && form.requestedOn != null) l.orderFieldRequestedOn,
     if (form.deliveryAddress != null) l.lineAddressField,
     if (form.policies.partialDelivery != null) l.lineMoreParts,
+    if (form.policies.deliveryCharges != null) l.documentChargesTitle,
     if (form.gross) l.standaloneInvoiceLineGross,
     ?_priceBase(context, l),
     if (form.priced?.percent != null) for (final fact in priceFacts) fact.text,

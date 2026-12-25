@@ -8039,6 +8039,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingCustomerCourtesy => 'Civilité';
 
   @override
+  String get billingCustomerDeliveryChargesNotSaved =>
+      'Le client a été enregistré, mais pas ses frais de livraison. Enregistrez à nouveau.';
+
+  @override
   String get billingCustomerEditTitle => 'Modifier le client facturé';
 
   @override
@@ -13519,6 +13523,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un autre groupe de clients a déjà ce code.';
 
   @override
+  String get customerGroupDeliveryChargesNotSaved =>
+      'Le groupe a été enregistré, mais pas ses frais de livraison. Enregistrez à nouveau.';
+
+  @override
   String get customerGroupEditTitle => 'Modifier le groupe de clients';
 
   @override
@@ -14115,6 +14123,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String deliveryCarrierLine(String carrier) {
     return 'Transporteur : $carrier';
   }
+
+  @override
+  String get deliveryChargesPolicyAllow => 'Facturés';
+
+  @override
+  String deliveryChargesPolicyInheritedAllowed(String source) {
+    return 'Hérité : facturés ($source)';
+  }
+
+  @override
+  String deliveryChargesPolicyInheritedStopped(String source) {
+    return 'Hérité : non facturés ($source)';
+  }
+
+  @override
+  String get deliveryChargesPolicyStop => 'Non facturés';
 
   @override
   String deliveryNoteDeliveredOn(String date) {

@@ -75,6 +75,9 @@ class DocumentCharges {
   /// typed must not disappear unseen, so it stands there until it is removed. Those that came by themselves go.
   List<DocumentChargeRow> get shown => [for (final row in rows) if (on || !row.charge.auto) row];
 
+  /// Whether the document has a block of charges: always with the function on, else while it holds a typed one.
+  bool get hasBlock => on || shown.isNotEmpty;
+
   /// The codes that stay away from the document; null while its header never said any.
   List<String>? declined;
 

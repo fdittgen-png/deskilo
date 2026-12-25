@@ -10,18 +10,19 @@ class SalesPolicyCommands {
 
   final SalesPolicyRepository _repository;
 
-  /// Allows or stops partial delivery for the group or the customer [id], or leaves it to the level above (null).
+  /// Allows or stops [policy] for the group or the customer [id], or leaves it to the level above (null).
   /// Whether it was kept.
-  Future<bool> setPartialDelivery(
+  Future<bool> setPolicy(
     String workspaceId,
+    SalesPolicy policy,
     SalesPolicyScope scope,
     String id, {
     required bool? allowed,
   }) async =>
       await guardSave(
         domain: 'money',
-        message: 'set partial delivery failed',
-        action: () => _repository.setPartialDelivery(workspaceId, scope, id, allowed: allowed),
+        message: 'set sales policy ${policy.slug} failed',
+        action: () => _repository.setPolicy(workspaceId, policy, scope, id, allowed: allowed),
         problem: (_) => _failed,
       ) ==
       null;

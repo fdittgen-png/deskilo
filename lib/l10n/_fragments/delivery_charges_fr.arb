@@ -15,5 +15,11 @@
   "documentChargeVatFollows": "TVA comme les marchandises",
   "documentChargeVatOwn": "TVA {rate}",
   "documentChargePart": "{amount} à {rate}",
-  "documentChargesSwitchedOff": "Les frais de livraison sont désactivés ici. Retirez les frais pour enregistrer le document."
+  "documentChargesSwitchedOff": "Les frais de livraison sont désactivés ici. Retirez les frais pour enregistrer le document.",
+  "deliveryChargesPolicyAllow": "Facturés",
+  "deliveryChargesPolicyStop": "Non facturés",
+  "deliveryChargesPolicyInheritedAllowed": "Hérité : facturés ({source})",
+  "deliveryChargesPolicyInheritedStopped": "Hérité : non facturés ({source})",
+  "billingCustomerDeliveryChargesNotSaved": "Le client a été enregistré, mais pas ses frais de livraison. Enregistrez à nouveau.",
+  "customerGroupDeliveryChargesNotSaved": "Le groupe a été enregistré, mais pas ses frais de livraison. Enregistrez à nouveau."
 }

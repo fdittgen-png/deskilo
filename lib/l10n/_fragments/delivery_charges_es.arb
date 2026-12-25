@@ -15,5 +15,11 @@
   "documentChargeVatFollows": "IVA como la mercancía",
   "documentChargeVatOwn": "IVA {rate}",
   "documentChargePart": "{amount} al {rate}",
-  "documentChargesSwitchedOff": "Los gastos de entrega están desactivados aquí. Quite el gasto para guardar el documento."
+  "documentChargesSwitchedOff": "Los gastos de entrega están desactivados aquí. Quite el gasto para guardar el documento.",
+  "deliveryChargesPolicyAllow": "Se cobran",
+  "deliveryChargesPolicyStop": "No se cobran",
+  "deliveryChargesPolicyInheritedAllowed": "Heredado: se cobran ({source})",
+  "deliveryChargesPolicyInheritedStopped": "Heredado: no se cobran ({source})",
+  "billingCustomerDeliveryChargesNotSaved": "El cliente se guardó, pero no sus gastos de entrega. Guarde de nuevo.",
+  "customerGroupDeliveryChargesNotSaved": "El grupo se guardó, pero no sus gastos de entrega. Guarde de nuevo."
 }

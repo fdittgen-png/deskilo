@@ -10615,6 +10615,10 @@
   "@billingCustomerCourtesy": {
     "description": "the billing customers screen and editor (#4164)"
   },
+  "billingCustomerDeliveryChargesNotSaved": "The customer was saved, but not its delivery charges. Save again.",
+  "@billingCustomerDeliveryChargesNotSaved": {
+    "description": "The customer was saved, its word on the delivery charges was not"
+  },
   "billingCustomerEditTitle": "Edit billing customer",
   "@billingCustomerEditTitle": {
     "description": "the billing customers screen and editor (#4164)"
@@ -17899,6 +17903,10 @@
   "@customerGroupCodeTaken": {
     "description": "the page of the customer groups: a label, a hint or a refusal"
   },
+  "customerGroupDeliveryChargesNotSaved": "The group was saved, but not its delivery charges. Save again.",
+  "@customerGroupDeliveryChargesNotSaved": {
+    "description": "The customer group was saved, its word on the delivery charges was not"
+  },
   "customerGroupEditTitle": "Edit customer group",
   "@customerGroupEditTitle": {
     "description": "the page of the customer groups: a label, a hint or a refusal"
@@ -18754,6 +18762,32 @@
         "description": "the name of the carrier"
       }
     }
+  },
+  "deliveryChargesPolicyAllow": "Charged",
+  "@deliveryChargesPolicyAllow": {
+    "description": "Choice of an order, a customer or a customer group: its orders get delivery charges"
+  },
+  "deliveryChargesPolicyInheritedAllowed": "Inherited: charged ({source})",
+  "@deliveryChargesPolicyInheritedAllowed": {
+    "description": "First choice of the delivery charges of a line, an order, a customer or a customer group: the level above charges them; source is that level",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryChargesPolicyInheritedStopped": "Inherited: not charged ({source})",
+  "@deliveryChargesPolicyInheritedStopped": {
+    "description": "First choice of the delivery charges of a line, an order, a customer or a customer group: the level above stops them; source is that level",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryChargesPolicyStop": "Not charged",
+  "@deliveryChargesPolicyStop": {
+    "description": "Choice of a line, an order, a customer or a customer group: no delivery charges"
   },
   "deliveryNoteDeliveredOn": "Delivered on {date}",
   "@deliveryNoteDeliveredOn": {

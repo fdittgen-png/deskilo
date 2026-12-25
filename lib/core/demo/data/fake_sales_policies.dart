@@ -71,15 +71,20 @@ class FakeSalesPolicyRepository implements SalesPolicyRepository {
   Future<PartialDelivery> deliveryCharges(String workspaceId, SalesPolicyScope scope, String? id) async {
     _check();
     final group = scope == SalesPolicyScope.customer && id != null ? groupIdOf(workspaceId, id) : id;
-    return PartialDelivery.standard
-        .under(SalesPolicySource.workspace, own: businessCharges())
-        .under(SalesPolicySource.group, own: charges[(SalesPolicyScope.group, group ?? '')])
-        .under(SalesPolicySource.customer, own: scope == SalesPolicyScope.customer ? charges[(scope, id ?? '')] : null);
+    // each level reads what holds above it, never that level's own word as if it were its own
+    PartialDelivery below(PartialDelivery held, SalesPolicySource source, {required bool? own}) =>
+        PartialDelivery(allowed: held.allowed, source: held.source).under(source, own: own);
+    final business = PartialDelivery.standard.under(SalesPolicySource.workspace, own: businessCharges());
+    final ofGroup = below(business, SalesPolicySource.group, own: charges[(SalesPolicyScope.group, group ?? '')]);
+    return scope == SalesPolicyScope.customer
+        ? below(ofGroup, SalesPolicySource.customer, own: charges[(scope, id ?? '')])
+        : ofGroup;
   }
 
   @override
-  Future<void> setPartialDelivery(
+  Future<void> setPolicy(
     String workspaceId,
+    SalesPolicy policy,
     SalesPolicyScope scope,
     String id, {
     required bool? allowed,
@@ -89,6 +94,13 @@ class FakeSalesPolicyRepository implements SalesPolicyRepository {
     if (scope == SalesPolicyScope.customer && !isCustomer(workspaceId, id)) {
       throw const PostgrestException(message: 'refused', code: DkCode.dku04);
     }
-    say(scope, id, allowed: allowed);
+    switch (policy) {
+      case SalesPolicy.partialDelivery:
+        say(scope, id, allowed: allowed);
+      case SalesPolicy.deliveryCharges when allowed == null:
+        charges.remove((scope, id));
+      case SalesPolicy.deliveryCharges:
+        charges[(scope, id)] = allowed!;
+    }
   }
 }
