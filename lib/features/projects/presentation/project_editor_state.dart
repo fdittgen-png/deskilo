@@ -110,7 +110,7 @@ class ProjectEditorState {
   ({String id, String label})? category;
 
   /// The text a changed project kept from before that names no category:
-  /// said as not a category, and filed again until a category is picked.
+  /// shown in the field, and filed again until a category is picked.
   String? unlinked;
   ProjectDurationUnit unit = ProjectDurationUnit.days;
 

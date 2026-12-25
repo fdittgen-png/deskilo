@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/cache/read_failure.dart';
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/list_detail_route.dart';
 import '../../../core/navigation/routes.dart';
@@ -75,8 +76,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final space = ref.watch(currentWorkspaceProvider).value;
-    final w = space?.id;
+    final w = ref.watch(currentWorkspaceProvider).value?.id;
     // the doors open on a book that was read: a new record is checked against it
     final book = w == null ? null : ref.watch(projectBookProvider(w)).value;
     final contacts = w == null ? null : watchProjectContacts(ref, w);
@@ -85,7 +85,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
     return Scaffold(
       appBar: pageBar(
         context,
-        title: space == null ? l10n.projectsMenu : l10n.projectsTitle(space.currencyCode),
+        title: l10n.projectsMenu,
         actions: [
           if (w != null) ...[
             IconButton(
@@ -197,14 +197,14 @@ class _ProjectsTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    String customer(Project p) => projectLineParts(l10n, p, contacts.customers).customer;
-    String period(Project p) => l10n.projectsPeriod(p.starts, projectLineParts(l10n, p, contacts.customers).ends);
+    final format = appFormatOf(context);
+    String customer(Project p) => projectCustomerText(l10n, p, contacts.customers);
     return RecordsTable<Project>(
       tableId: 'projects',
       rows: projects,
       state: state,
       keyOf: (p) => p.id,
-      searchText: (p) => '${p.title} ${customer(p)} ${projectCategoryText(l10n, p)}',
+      searchText: (p) => '${p.title} ${customer(p)} ${p.category}',
       onOpen: (p) => openRecord(context, Routes.moneyProjects, p.id),
       empty: EmptyState(
         key: const ValueKey('projects-empty'),
@@ -231,8 +231,8 @@ class _ProjectsTable extends StatelessWidget {
           id: 'category',
           label: l10n.servicesCategory,
           flex: 3,
-          sortKey: (p) => projectCategoryText(l10n, p).toLowerCase(),
-          cell: (_, p) => Text(projectCategoryText(l10n, p), overflow: TextOverflow.ellipsis),
+          sortKey: (p) => p.category.toLowerCase(),
+          cell: (_, p) => Text(p.category, overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(
           id: 'period',
@@ -240,14 +240,14 @@ class _ProjectsTable extends StatelessWidget {
           staysBeside: false,
           flex: 3,
           sortKey: (p) => p.starts,
-          cell: (_, p) => Text(period(p)),
+          cell: (_, p) => Text(projectPeriodText(l10n, format, p)),
         ),
       ],
       cardBuilder: (context, p) => ListTile(
         key: ValueKey('project-${p.id}'),
         leading: const Icon(Icons.folder_outlined),
         title: Text(p.title),
-        subtitle: Text(projectSummary(l10n, p, contacts)),
+        subtitle: Text(projectSummary(l10n, format, p, contacts)),
       ),
     );
   }

@@ -63160,6 +63160,12 @@ abstract class AppLocalizations {
   /// **'What is to be done'**
   String get projectScheduleFieldTitle;
 
+  /// Above the schedule of a project when a newer app linked two of its tasks in a way this app does not know.
+  ///
+  /// In en, this message translates to:
+  /// **'Some tasks wait for each other in a way this version of the app does not know. The days below do not count that.'**
+  String get projectScheduleLinksUnread;
+
   /// calendar: button and title: adds a task to a project schedule
   ///
   /// In en, this message translates to:
@@ -63196,17 +63202,17 @@ abstract class AppLocalizations {
   /// **'{decimals, plural, =0{Enter a positive whole amount} one{Enter a positive amount with at most 1 decimal} other{Enter a positive amount with at most {decimals} decimals}}'**
   String projectsAmount(int decimals);
 
-  /// A project whose category text, kept from before, names none of the service categories.
+  /// Shown when a change of a project or of an entry was refused for a reason that has no words of its own.
   ///
   /// In en, this message translates to:
-  /// **'{category} · not a category'**
-  String projectsCategoryNotListed(String category);
-
-  /// Shown when a project change was not confirmed by the server.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not confirm changes. Check dates, permissions and rates, then refresh.'**
+  /// **'Your change was not saved. Check the dates and the prices, then try again.'**
   String get projectsChangeRefused;
+
+  /// Under the category of a project that holds a name from before which is none of the categories of the business; the field shows that name.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get projectsChooseCategory;
 
   /// Shown under the customer picker of a project when none is chosen.
   ///
@@ -63241,7 +63247,7 @@ abstract class AppLocalizations {
   /// Shown above the projects when the customers or suppliers could not be read.
   ///
   /// In en, this message translates to:
-  /// **'Some contacts could not be loaded.'**
+  /// **'Some names of customers or suppliers could not be loaded.'**
   String get projectsContactsPartial;
 
   /// Under the cost before VAT
@@ -63277,7 +63283,7 @@ abstract class AppLocalizations {
   /// Shown when the draft of a project entry could not be opened.
   ///
   /// In en, this message translates to:
-  /// **'Draft unavailable. Check issued invoices.'**
+  /// **'This draft can no longer be opened. Look for it among your invoices.'**
   String get projectsDraftUnavailable;
 
   /// The action on an open project, and the title of its form, that changes the project on the form it was created with.
@@ -63526,17 +63532,17 @@ abstract class AppLocalizations {
   /// **'No answer came, so we do not know whether this was saved. Try again: nothing is saved twice.'**
   String get projectsNoAnswer;
 
-  /// Stands for a value a project or entry does not have (no customer, no price).
+  /// Stands where the customer of a project is named, when the project has none.
   ///
   /// In en, this message translates to:
-  /// **'—'**
-  String get projectsNoValue;
+  /// **'No customer'**
+  String get projectsNoCustomer;
 
-  /// Stands for the end of a project that has no end date.
+  /// The first day of a project that has no last day; the day arrives formatted.
   ///
   /// In en, this message translates to:
-  /// **'…'**
-  String get projectsOpenEnd;
+  /// **'{starts}, open end'**
+  String projectsOpenEnd(String starts);
 
   /// Choice of the supplier picker meaning no supplier: the person's own work.
   ///
@@ -63544,22 +63550,11 @@ abstract class AppLocalizations {
   /// **'Own work'**
   String get projectsOwnWork;
 
-  /// The first and the last day of a project
+  /// The first and the last day of a project; both arrive formatted.
   ///
   /// In en, this message translates to:
-  /// **'{starts} → {ends}'**
+  /// **'{starts} – {ends}'**
   String projectsPeriod(String starts, String ends);
-
-  /// An open project's figures: logged hours against planned hours, net sales against the budget.
-  ///
-  /// In en, this message translates to:
-  /// **'Time {hours} / {plannedHours} h     Net sales {sales} / {budget}'**
-  String projectsProgress(
-    String hours,
-    String plannedHours,
-    String sales,
-    String budget,
-  );
 
   /// Chip offering a rate already used on the project: the kind of work and its hourly price.
   ///
@@ -63609,6 +63604,18 @@ abstract class AppLocalizations {
   /// **'Review invoice'**
   String get projectsReviewInvoice;
 
+  /// An open project with no budget: what its time and sales come to before VAT; the amount arrives formatted with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales before VAT: {sales}, no budget'**
+  String projectsSalesNoBudget(String sales);
+
+  /// An open project: what its time and sales come to before VAT, out of its budget; both amounts arrive formatted with their currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales before VAT: {sales} of {budget}'**
+  String projectsSalesOf(String sales, String budget);
+
   /// Button that opens the editor of a scheduled event on a project.
   ///
   /// In en, this message translates to:
@@ -63633,11 +63640,23 @@ abstract class AppLocalizations {
   /// **'For example 2 d, 7.5 h, 1:30 or 90 min'**
   String get projectsTimeHint;
 
-  /// Shown when the chosen start time is missing or does not exist on that day in the workspace's time zone.
+  /// Shown when no start time is chosen, or the clock skips the chosen one on that day.
   ///
   /// In en, this message translates to:
-  /// **'Choose a valid local time'**
+  /// **'Choose a start time that exists on this day'**
   String get projectsTimeInvalid;
+
+  /// An open project with no planned hours: the time recorded on it, as "5 h 30 min".
+  ///
+  /// In en, this message translates to:
+  /// **'Time: {time}, no planned hours'**
+  String projectsTimeNoPlan(String time);
+
+  /// An open project: the time recorded on it out of the time planned; both arrive as "5 h 30 min".
+  ///
+  /// In en, this message translates to:
+  /// **'Time: {time} of {planned}'**
+  String projectsTimeOf(String time, String planned);
 
   /// Under the time field: how it was read
   ///
@@ -63657,12 +63676,6 @@ abstract class AppLocalizations {
   /// **'Write the time like 2 d, 7.5 h, 1:30 or 90 min'**
   String get projectsTimeUnread;
 
-  /// Title of the projects page; currency is the workspace's currency code.
-  ///
-  /// In en, this message translates to:
-  /// **'Projects · {currency}'**
-  String projectsTitle(String currency);
-
   /// Shown under a number field of a project or an entry whose value is larger than can be saved.
   ///
   /// In en, this message translates to:
@@ -63678,7 +63691,7 @@ abstract class AppLocalizations {
   /// Shown when the projects could not be read for a reason other than the connection.
   ///
   /// In en, this message translates to:
-  /// **'Projects unavailable. Check the workspace update and invoice access.'**
+  /// **'Your projects cannot be shown. Ask the person who runs this business whether you may write its invoices.'**
   String get projectsUnavailable;
 
   /// Unit of a project's length: months.
@@ -63692,12 +63705,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Weeks'**
   String get projectsUnitWeeks;
-
-  /// Stands for a project limit (hours, budget) that was not set.
-  ///
-  /// In en, this message translates to:
-  /// **'∞'**
-  String get projectsUnlimited;
 
   /// The problem under a number that must be whole
   ///

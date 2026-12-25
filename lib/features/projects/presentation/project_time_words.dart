@@ -5,15 +5,14 @@ import '../../../core/i18n/app_format.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/project_time.dart';
 
-/// [minutes] in hours ("7.5 h"), or in minutes and in hours and minutes where two decimals would not be exact ("10 min", "1 h 10 min").
-String projectTimeText(AppLocalizations l10n, AppFormat format, int minutes) {
-  // three minutes are exactly 0.05 h, so only multiples of three have an exact two-decimal form
-  if (minutes % 3 == 0) return l10n.projectsHours(format.number(minutes / 60));
-  if (minutes < 60) return l10n.projectsMinutes('$minutes');
-  return l10n.projectsHoursMinutes(format.number(minutes ~/ 60), '${minutes % 60}');
-}
+/// [minutes] as people say them: "5 h", "5 h 30 min", "45 min"; no time at all is "0 h".
+String projectTimeText(AppLocalizations l10n, AppFormat format, int minutes) => switch ((minutes ~/ 60, minutes % 60)) {
+  (final hours, 0) => l10n.projectsHours(format.number(hours)),
+  (0, final rest) => l10n.projectsMinutes('$rest'),
+  (final hours, final rest) => l10n.projectsHoursMinutes(format.number(hours), '$rest'),
+};
 
-/// How the time field reads [text]: "2 days = 16 h" for days, "= 1.5 h" otherwise, and examples while it is empty or
+/// How the time field reads [text]: "2 days = 16 h" for days, "= 1 h 30 min" otherwise, and examples while it is empty or
 /// not understood.
 String projectTimeReading(AppLocalizations l10n, AppFormat format, String text) {
   final minutes = readProjectMinutes(text);

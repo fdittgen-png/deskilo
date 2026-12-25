@@ -13,7 +13,7 @@ import 'project_words.dart';
 
 export 'project_contacts.dart';
 
-/// One open [project]: its customer and period, which [onEdit] changes on
+/// One open [project], under the bar that names it: its customer and period, which [onEdit] changes on
 /// the form it was created with, its figures against its limits, the kinds
 /// of entry [onAdd] adds, and its [entries].
 class ProjectDetail extends StatelessWidget {
@@ -47,15 +47,12 @@ class ProjectDetail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final minutes = projectMinutes(entries);
     final format = appFormatOf(context);
+    final digits = Currencies.minorDigits(format.currencyCode);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(project.title, style: Theme.of(context).textTheme.headlineSmall),
-        Text(
-          projectSummary(l10n, project, contacts),
-        ),
+        Text(projectSummary(l10n, format, project, contacts)),
         Wrap(
           children: [
             TextButton.icon(
@@ -78,16 +75,13 @@ class ProjectDetail extends StatelessWidget {
           child: Card(
             child: Padding(
               padding: AppSpacing.mdAll,
-              child: Text(
-                l10n.projectsProgress(
-                  format.number(minutes / 60, decimals: 2),
-                  project.hours?.toString() ?? l10n.projectsUnlimited,
-                  projectMoney(format, projectNetSales(entries, Currencies.minorDigits(format.currencyCode))),
-                  switch (project.budget) {
-                    final b? => projectMoney(format, b),
-                    null => l10n.projectsUnlimited,
-                  },
-                ),
+              child: Wrap(
+                spacing: AppSpacing.lg,
+                runSpacing: AppSpacing.xs,
+                children: [
+                  Text(projectTimeFigure(l10n, format, project, projectMinutes(entries))),
+                  Text(projectSalesFigure(l10n, format, project, projectNetSales(entries, digits))),
+                ],
               ),
             ),
           ),

@@ -13,24 +13,18 @@ enum ProjectKind {
   time('Time'),
   sale('Sale'),
   purchase('Purchase'),
-  partner('Partner');
+  partner('Partner'),
+
+  /// A kind of entry a newer server names and this app does not know: it is shown and offers nothing.
+  unknown('');
 
   const ProjectKind(this.wire);
 
-  /// The server's name of the kind.
+  /// The server's name of the kind; of an entry it is the name of the value with a capital.
   final String wire;
 
   /// The kinds a person adds to an open project, in the order offered.
   static const added = [time, sale, purchase, partner, event];
-
-  /// The entry kind the server named [wire], or null for one this app does
-  /// not know.
-  static ProjectKind? fromWire(String wire) {
-    for (final kind in values) {
-      if (kind.wire == wire) return kind;
-    }
-    return null;
-  }
 }
 
 /// The unit a project's planned length is given in.
@@ -88,9 +82,13 @@ class ProjectEntry {
     this.invoice,
     this.bill,
     this.recordedBy,
+    this.kindName = '',
   });
 
   final String id, project, label, day;
+
+  /// The kind as the server names it: what an entry of a kind this app does not know is called.
+  final String kindName;
 
   /// The account of the person who recorded it (the server's stamp of who filed the entry); null when not known.
   final String? recordedBy;
@@ -117,8 +115,10 @@ class ProjectEntry {
   bool get open => invoice == null && bill == null;
 
   /// A draft may be made from it: time, a sale or a purchase.
-  bool get billable =>
-      open && kind != ProjectKind.partner && kind != ProjectKind.event;
+  bool get billable => removable && kind != ProjectKind.partner && kind != ProjectKind.event;
+
+  /// It may be taken out again: no document was made from it, and this app knows what it is.
+  bool get removable => open && kind != ProjectKind.unknown;
 
   /// A scheduled event that may become billable time.
   bool get loggable => open && kind == ProjectKind.event;

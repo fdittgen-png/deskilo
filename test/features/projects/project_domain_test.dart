@@ -89,7 +89,7 @@ void main() {
   });
 
   test(
-    'the book is read from the door; an unknown kind fails the read',
+    'the book is read from the door; an unknown kind keeps its name, offers nothing and counts in no total',
     () async {
       final door = FakeProjectDoor(
         entries: [entry('t', 'Time', atTime: '2026-12-12T09:00:00Z')],
@@ -102,11 +102,14 @@ void main() {
       expect(book.timedBetween(DateTime.utc(2026, 12, 12), DateTime.utc(2026, 12, 13)), [time]);
       expect(book.timedBetween(DateTime.utc(2026, 12, 12, 10), DateTime.utc(2026, 12, 13)), isEmpty, reason: 'half-open range');
 
-      door.entries.add(entry('x', 'Mystery'));
-      await expectLater(
-        ProjectRepository(door.call).book(ws),
-        throwsA(isA<FormatException>()),
-      );
+      door.entries.add(entry('x', 'Mystery', supplier: 's-1'));
+      final entries = (await ProjectRepository(door.call).book(ws)).entries;
+      final x = entries.last;
+      expect((x.kind, x.kindName, x.label), (ProjectKind.unknown, 'Mystery', 'Design'));
+      expect([x.billable, x.loggable, x.removable, x.timed], everyElement(isFalse));
+      expect(projectInvoiceable(entries), [entries.first]);
+      expect(projectMinutes(entries), 90);
+      expect(projectNetSales(entries, 2), projectAmount(120));
     },
   );
 }

@@ -14,9 +14,10 @@ import '../domain/project.dart';
 import '../domain/project_amount.dart';
 import '../domain/project_rules.dart';
 import 'project_contacts.dart';
+import 'project_time_words.dart';
 
-/// The name of [kind].
-String projectKindName(AppLocalizations l10n, ProjectKind kind) =>
+/// The name of [kind]; [given] is what the server calls a kind this app does not know.
+String projectKindName(AppLocalizations l10n, ProjectKind kind, {String given = ''}) =>
     switch (kind) {
       ProjectKind.project => l10n.projectsKindProject,
       ProjectKind.event => l10n.projectsKindEvent,
@@ -24,6 +25,7 @@ String projectKindName(AppLocalizations l10n, ProjectKind kind) =>
       ProjectKind.sale => l10n.projectsKindSale,
       ProjectKind.purchase => l10n.projectsKindPurchase,
       ProjectKind.partner => l10n.refFacetPerson,
+      ProjectKind.unknown => given,
     };
 
 /// The name of [unit].
@@ -64,31 +66,40 @@ String projectEntryClock(WorkspaceCalendar? calendar, ProjectEntry entry) => swi
   null => '',
 };
 
-/// A project's category: its service category's label, or the text kept from before marked as not a category.
-String projectCategoryText(AppLocalizations l10n, Project project) =>
-    project.categoryId == null && project.category.isNotEmpty
-    ? l10n.projectsCategoryNotListed(project.category)
-    : project.category;
+/// The name of the customer of [project], from [customers]: that it has none is said, and a name that could not be read
+/// is left out.
+String projectCustomerText(AppLocalizations l10n, Project project, Map<String, String> customers) =>
+    project.customer == null ? l10n.projectsNoCustomer : customers[project.customer] ?? '';
 
-/// A project's customer, its period and the words for what is missing.
-({String customer, String ends}) projectLineParts(
-  AppLocalizations l10n,
-  Project project,
-  Map<String, String> customers,
-) => (
-  customer: customers[project.customer] ?? l10n.projectsNoValue,
-  ends: project.ends ?? l10n.projectsOpenEnd,
-);
+/// When [project] runs, its days as [format] writes them: "13 Dec 2026 – 20 Jan 2027", "13 Dec 2026, open end".
+String projectPeriodText(AppLocalizations l10n, AppFormat format, Project project) => switch (project.ends) {
+  final ends? => l10n.projectsPeriod(format.isoDay(project.starts), format.isoDay(ends)),
+  null => l10n.projectsOpenEnd(format.isoDay(project.starts)),
+};
 
 /// One line about [project]: its customer, its category when it has one, and its period.
-String projectSummary(AppLocalizations l10n, Project project, ProjectContacts contacts) {
-  final parts = projectLineParts(l10n, project, contacts.customers);
-  final category = projectCategoryText(l10n, project);
-  return [
-    parts.customer,
-    if (category.isNotEmpty) category,
-    l10n.projectsPeriod(project.starts, parts.ends),
-  ].join(' · ');
+String projectSummary(AppLocalizations l10n, AppFormat format, Project project, ProjectContacts contacts) => [
+  projectCustomerText(l10n, project, contacts.customers),
+  project.category,
+  projectPeriodText(l10n, format, project),
+].where((part) => part.isNotEmpty).join(' · ');
+
+/// The time recorded on [project], [minutes], out of the hours planned for it: "Time: 5 h 30 min of 20 h".
+String projectTimeFigure(AppLocalizations l10n, AppFormat format, Project project, int minutes) {
+  final time = projectTimeText(l10n, format, minutes);
+  return switch (project.hours) {
+    final hours? => l10n.projectsTimeOf(time, projectTimeText(l10n, format, (hours * 60).round())),
+    null => l10n.projectsTimeNoPlan(time),
+  };
+}
+
+/// What the time and the sales on [project] come to, [sales], out of its budget: "€1,478.33 of €12,000.00".
+String projectSalesFigure(AppLocalizations l10n, AppFormat format, Project project, ExactDecimal sales) {
+  final shown = projectMoney(format, sales);
+  return switch (project.budget) {
+    final budget? => l10n.projectsSalesOf(shown, projectMoney(format, budget)),
+    null => l10n.projectsSalesNoBudget(shown),
+  };
 }
 
 /// [instant] on the business's wall clock ([calendar], from its context; UTC until it is read).

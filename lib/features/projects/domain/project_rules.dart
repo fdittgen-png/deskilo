@@ -71,9 +71,10 @@ int projectMinutes(List<ProjectEntry> entries) => entries
     .where((e) => e.kind == ProjectKind.time)
     .fold<int>(0, (n, e) => n + e.minutes);
 
-/// The net sales of [entries]: the sum of what each of them shows, so the total is the sum of its lines.
+/// The net sales of [entries]: the sum of what each of them shows, so the total is the sum of its lines. An entry of a
+/// kind this app does not know counts for nothing.
 ExactDecimal projectNetSales(List<ProjectEntry> entries, int digits) => projectAmountSum([
-  for (final e in entries)
+  for (final e in entries.where((e) => e.kind != ProjectKind.unknown))
     if (e.sell case final price?) projectEntryTotal(e, price, digits),
 ]);
 

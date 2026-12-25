@@ -41298,6 +41298,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectScheduleFieldTitle => 'Ce qu\'il y a à faire';
 
   @override
+  String get projectScheduleLinksUnread =>
+      'Certaines tâches s’attendent d’une manière que cette version de l’application ne connaît pas. Les jours ci-dessous n’en tiennent pas compte.';
+
+  @override
   String get projectScheduleNewTask => 'Nouvelle tâche';
 
   @override
@@ -41328,13 +41332,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String projectsCategoryNotListed(String category) {
-    return '$category · pas une catégorie';
-  }
+  String get projectsChangeRefused =>
+      'Votre modification n’est pas enregistrée. Vérifiez les dates et les prix, puis réessayez.';
 
   @override
-  String get projectsChangeRefused =>
-      'Impossible de confirmer les modifications. Vérifiez les dates, les droits et les tarifs, puis actualisez.';
+  String get projectsChooseCategory => 'Choisissez une catégorie';
 
   @override
   String get projectsChooseCustomer => 'Sélectionnez un client';
@@ -41353,7 +41355,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsContactsPartial =>
-      'Certains contacts n’ont pas pu être chargés.';
+      'Certains noms de clients ou de fournisseurs n’ont pas pu être chargés.';
 
   @override
   String get projectsCostHelper => 'La facture du fournisseur ajoute la TVA.';
@@ -41372,7 +41374,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsDraftUnavailable =>
-      'Brouillon indisponible. Vérifiez les factures émises.';
+      'Ce brouillon ne peut plus être ouvert. Cherchez-le parmi vos factures.';
 
   @override
   String get projectsEditProject => 'Modifier le projet';
@@ -41525,27 +41527,19 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucune réponse n’est arrivée : nous ne savons pas si c’est enregistré. Réessayez : rien n’est enregistré deux fois.';
 
   @override
-  String get projectsNoValue => '—';
+  String get projectsNoCustomer => 'Sans client';
 
   @override
-  String get projectsOpenEnd => '…';
+  String projectsOpenEnd(String starts) {
+    return '$starts, sans date de fin';
+  }
 
   @override
   String get projectsOwnWork => 'Travail personnel';
 
   @override
   String projectsPeriod(String starts, String ends) {
-    return '$starts → $ends';
-  }
-
-  @override
-  String projectsProgress(
-    String hours,
-    String plannedHours,
-    String sales,
-    String budget,
-  ) {
-    return 'Temps $hours / $plannedHours h     Ventes nettes $sales / $budget';
+    return '$starts – $ends';
   }
 
   @override
@@ -41575,6 +41569,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsReviewInvoice => 'Vérifier la facture';
 
   @override
+  String projectsSalesNoBudget(String sales) {
+    return 'Ventes HT : $sales, sans budget';
+  }
+
+  @override
+  String projectsSalesOf(String sales, String budget) {
+    return 'Ventes HT : $sales sur $budget';
+  }
+
+  @override
   String get projectsScheduleEvent => 'Nouvel événement';
 
   @override
@@ -41588,7 +41592,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsTimeHint => 'Par exemple 2 j, 7,5 h, 1:30 ou 90 min';
 
   @override
-  String get projectsTimeInvalid => 'Choisissez une heure locale valide';
+  String get projectsTimeInvalid =>
+      'Choisissez une heure de début qui existe ce jour-là';
+
+  @override
+  String projectsTimeNoPlan(String time) {
+    return 'Temps : $time, aucune heure prévue';
+  }
+
+  @override
+  String projectsTimeOf(String time, String planned) {
+    return 'Temps : $time sur $planned';
+  }
 
   @override
   String projectsTimeRead(String time) {
@@ -41612,11 +41627,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Écrivez la durée comme 2 j, 7,5 h, 1:30 ou 90 min';
 
   @override
-  String projectsTitle(String currency) {
-    return 'Projets · $currency';
-  }
-
-  @override
   String get projectsTooLarge => 'Ce nombre est trop grand';
 
   @override
@@ -41632,16 +41642,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsUnavailable =>
-      'Projets indisponibles. Vérifiez la mise à jour de l’espace et l’accès aux factures.';
+      'Vos projets ne peuvent pas être affichés. Demandez à la personne qui dirige cette entreprise si vous pouvez établir ses factures.';
 
   @override
   String get projectsUnitMonths => 'Mois';
 
   @override
   String get projectsUnitWeeks => 'Semaines';
-
-  @override
-  String get projectsUnlimited => '∞';
 
   @override
   String get projectsWholeNumber => 'Saisissez un nombre entier positif';

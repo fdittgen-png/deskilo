@@ -38,12 +38,15 @@ ExactDecimal projectTimeAmount(ExactDecimal hourly, int minutes, int decimals) {
   final scale = math.max(decimals, projectAmountDecimals(hourly));
   // An invoice line holds its hours with six decimals and is priced from those: 50 minutes are 0.833333 h there, and the
   // exact five sixths would come to a cent more at some prices.
-  final millionths = _halfUp(BigInt.from(minutes) * _million, BigInt.from(60));
-  return _decimal(_halfUp(projectAmountUnits(hourly, scale) * millionths, _million), scale);
+  final parts = _halfUp(BigInt.from(minutes) * _hourParts, BigInt.from(60));
+  return _decimal(_halfUp(projectAmountUnits(hourly, scale) * parts, _hourParts), scale);
 }
 
-/// The millionths of one hour, the smallest part of an hour an invoice line holds.
-final _million = BigInt.from(1000000);
+/// How many decimals of an hour an invoice line holds.
+const _hourDecimals = 6;
+
+/// The parts of one hour an invoice line counts in, a million.
+final _hourParts = BigInt.from(10).pow(_hourDecimals);
 
 /// [amount] / [by], none of them negative, rounded half up to a whole number.
 BigInt _halfUp(BigInt amount, BigInt by) => (amount * BigInt.two + by) ~/ (by * BigInt.two);

@@ -6,6 +6,7 @@
 // cost; everything but a project and an event its supplier.
 import 'package:flutter/material.dart';
 
+import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/dropdown_field.dart';
@@ -20,7 +21,7 @@ import 'project_editor_state.dart';
 import 'project_form_fields.dart';
 import 'project_people_fields.dart';
 import 'project_time_words.dart';
-
+import 'project_words.dart';
 
 /// The fields of [editor]; [refresh] redraws them after a choice.
 List<Widget> projectEditorFields(
@@ -37,7 +38,7 @@ List<Widget> projectEditorFields(
       ProjectKind.partner => l10n.projectsFieldRole,
       _ => l10n.projectsFieldName,
     }),
-    if (kind == ProjectKind.time) _rates(l10n, editor),
+    if (kind == ProjectKind.time) _rates(l10n, appFormatOf(context), editor),
     if (kind == ProjectKind.event) _projectPicker(l10n, editor, refresh),
     if (kind != ProjectKind.partner) _day(context, editor, refresh),
     if (editor.timed) ..._timeFields(context, editor, refresh),
@@ -68,13 +69,13 @@ Widget _cost(AppLocalizations l10n, ProjectEditorState editor) => projectNumberF
 );
 
 /// The rates used on the project, one tap filling the work type and price.
-Widget _rates(AppLocalizations l10n, ProjectEditorState editor) => Wrap(
+Widget _rates(AppLocalizations l10n, AppFormat format, ProjectEditorState editor) => Wrap(
   children: [
     for (final e in projectRates(editor.request.scope.book.entriesOf(editor.project)))
       if (e.sell case final price?)
         ActionChip(
           key: ValueKey('project-rate-${e.id}'),
-          label: Text(l10n.projectsRate(e.label, projectAmountText(price))),
+          label: Text(l10n.projectsRate(e.label, projectMoney(format, price))),
           onPressed: () {
             editor.fields[ProjectField.label].text = e.label;
             editor.fields[ProjectField.sell].text = projectAmountText(price);

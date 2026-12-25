@@ -4,6 +4,7 @@
 // editor's records filed, an entry billed, removed or its sales draft opened.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecimal, JsonReader;
 
+import '../../../core/data/enum_wire.dart';
 import '../../../core/data/retry.dart';
 import '../domain/project.dart';
 import '../domain/project_amount.dart';
@@ -127,15 +128,14 @@ class ProjectRepository {
     budget: _amount(r, 'budget'),
   );
 
+  /// One entry as the door answers it. A kind this app does not know keeps the name the server gives it.
   static ProjectEntry _entry(JsonReader r) {
     final wire = r.string('kind');
-    final kind =
-        ProjectKind.fromWire(wire) ??
-        (throw FormatException('$_context: unknown entry kind', wire));
     return ProjectEntry(
       id: r.string('id'),
       project: r.string('project'),
-      kind: kind,
+      kind: enumOr(ProjectKind.added, wire.toLowerCase(), ProjectKind.unknown, area: 'projects'),
+      kindName: wire,
       label: r.stringOr('label'),
       day: r.string('day'),
       minutes: r.intOrNull('minutes') ?? 0,
