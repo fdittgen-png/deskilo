@@ -22,7 +22,14 @@ begin
                                 'valid_from', e.valid_from, 'valid_until', e.valid_until,
                                 'service_ids', coalesce((select jsonb_agg(x.service_id order by x.service_id)
                                                            from public.session_practitioner_engagement_services x
-                                                          where x.engagement_id = e.id), '[]'::jsonb))
+                                                          where x.engagement_id = e.id), '[]'::jsonb),
+                                'room_ids', coalesce((select jsonb_agg(x.room_id order by x.room_id)
+                                                        from public.session_practitioner_engagement_rooms x
+                                                       where x.engagement_id = e.id), '[]'::jsonb),
+                                'hours', coalesce((select jsonb_agg(jsonb_build_object('weekday', x.weekday, 'starts', x.starts, 'ends', x.ends)
+                                                                    order by x.weekday, x.starts, x.ends)
+                                                     from public.session_practitioner_engagement_hours x
+                                                    where x.engagement_id = e.id), '[]'::jsonb))
              || case when v_suppliers and l_s.supplier_id is not null then jsonb_build_object(
                   'supplier_id', l_s.supplier_id,
                   'supplier_name', (select s.name from public.suppliers s where s.workspace_id = e.workspace_id and s.id = l_s.supplier_id))

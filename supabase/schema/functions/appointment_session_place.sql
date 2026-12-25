@@ -21,13 +21,11 @@ begin
      order by x.rank
   loop
     for r in
-      select rm.id, rm.name from public.session_rooms rm join public.services s on s.workspace_id = rm.workspace_id and s.id = p_service_id
-       where rm.workspace_id = p_workspace_id and rm.retired_at is null and coalesce(s.delivery, 'on_site') <> 'online'
-         and (s.room_kind is null or lower(btrim(rm.kind)) = lower(btrim(s.room_kind)))
-      union all
-      select null::uuid, null::text from public.services s
-       where s.workspace_id = p_workspace_id and s.id = p_service_id and s.delivery = 'online'
-      order by 2 nulls first, 1
+      select distinct x.room_id as id, x.room_name
+        from public.session_service_places(p_workspace_id, p_service_id, f.practitioner_id,
+               (p_starts_at at time zone (select w.timezone from public.workspaces w where w.id = p_workspace_id))::date) x
+       where x.open_hours @> tstzrange(f.starts_at, f.ends_at, '[)')
+       order by 2 nulls first, 1
     loop
       begin
         insert into public.sessions (workspace_id, service_id, practitioner_id, room_id, starts_at, ends_at,
