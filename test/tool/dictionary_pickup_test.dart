@@ -149,9 +149,8 @@ void main() {
   });
 
   test('after_merge runs it, and a failure there does not stop the batch', () {
-    expect(
-      File('tool/factory/lead/after_merge.sh').readAsStringSync(),
-      matches(RegExp(r'dictionary_pickup\.sh" "int/\S+" \|\| echo ')),
-    );
+    final script = File('tool/factory/lead/after_merge.sh').readAsStringSync();
+    expect(script, contains(r'bash "$S/dictionary_pickup.sh" "$IB"'));
+    expect(script, contains('|| echo "dictionary step skipped"'));
   });
 }
