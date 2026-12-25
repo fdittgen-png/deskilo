@@ -72637,10 +72637,6 @@
   "@setupLaunchPublicOn": {
     "description": "#2876 setup launch: setupLaunchPublicOn"
   },
-  "setupLaunchReached": "Ready",
-  "@setupLaunchReached": {
-    "description": "#2876 setup launch: setupLaunchReached"
-  },
   "setupLaunchReport": "Copy the readiness report",
   "@setupLaunchReport": {
     "description": "#2876 setup launch: setupLaunchReport"

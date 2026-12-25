@@ -630,20 +630,41 @@ Usted abre un espacio y no sabe por dónde empezar. La tarjeta **Primeros pasos*
 
 **Público:** Propietario
 
-Configure su negocio directamente en DesKilo. La guía de configuración se adapta al tipo de negocio, a las funciones elegidas y a los ajustes guardados.
+La guía de configuración lleva su empresa a su primer objetivo: la primera factura, la primera reserva o la primera cuota de socio. Antes hay dos pasos como máximo. Todo lo demás puede esperar.
+
+<!-- image: user-start-guide-goal -->
+
+<!-- image: user-start-guide-goal--wide -->
 
 **Pasos**
 
-1. Cree o abra su espacio en la aplicación.
-2. Abra la guía de configuración desde el menú del espacio.
-3. Elija el objetivo que le corresponde y revise las tareas necesarias.
-4. Siga la acción recomendada para configurar los ajustes correspondientes y guárdelos.
-5. Revise el estado de preparación y resuelva las tareas bloqueadas o sin verificar antes de empezar a operar de verdad.
+1. Cree o abra su empresa en la aplicación.
+2. Abra **Configurar el espacio** > **Configurar el espacio**. El título nombra su primer objetivo y debajo se lee hasta dónde ha llegado: «0 de 2 hechos».
+3. El siguiente paso está en una tarjeta. Toque **Continuar**, rellene la página y guarde.
+4. Donde la tarjeta muestra **Valores habituales**, la aplicación ha elegido lo que toma la mayoría de las empresas de su tipo. Toque **Conservar** para aceptar o **Cambiar** para poner los suyos.
+5. Haga el otro paso del objetivo. La línea dice ahora «1 de 2 hechos».
+6. Cuando la tarjeta diga **Todo está listo**, toque su botón: abre una factura nueva, el calendario, el plano o las cuotas.
+
+*El primer objetivo de cada tipo de negocio*
+
+| Tipo de negocio | Primer objetivo | Sus pasos |
+|---|---|---|
+| **Espacio de coworking** | Reciba la primera reserva | **Puestos en el plano** · **Precios y planes** |
+| **Estudio** | Reciba la primera reserva | **Clases y citas** · **Horario semanal** |
+| **Consulta** · **Salón** | Reciba la primera reserva | **Clases y citas** · **Profesores y horarios** |
+| **Tienda** · **Profesional independiente** · **Empresa de servicios** | Envíe su primera factura | **Identidad legal** · **Cómo le pagan** |
+| **Asociación** | Cobre la primera cuota de socio | **Precios y planes** · **Invitar a miembros** |
 
 **Conviene saber**
 
-- El progreso refleja la configuración guardada, no la simple visita a una tarea.
-- Las tareas dependen del tipo de negocio, los procesos activados y los permisos.
+- Un paso que espera a otro dice a cuál. Si una función está desactivada, sus pasos desaparecen y ocupa su lugar el siguiente objetivo que encaja con su empresa.
+- **Más tarde** contiene los pasos que pueden esperar y **Hecho**, los terminados. Ambos están plegados; el número tras el nombre dice cuántos hay.
+- Después de **Conservar**, **Deshacer** retira su sí hasta que cierre la aplicación.
+- Una vez alcanzado el objetivo, el título desaparece. Los pasos de **Más tarde** siguen ahí para cuando los necesite.
+- Abrir un paso no lo termina. Lo que usted guarda, sí.
+- Debajo de la lista, **Lo que hace su empresa** cambia las funciones que usa, y **Revisar y abrir** muestra qué está listo, qué queda por hacer y qué es público. **Ajustes avanzados** está plegado debajo.
+- En un teléfono, una barra al pie lleva de vuelta a la guía y al paso siguiente. En una ventana ancha, la lista permanece junto a la página del paso.
+- Cuando elige el país, en **Nombre, país y zona horaria** o para otra empresa, una frase dice si las facturas, las facturas electrónicas y la declaración de IVA están listas allí. **Más** abre los detalles.
 - La guía de puesta en marcha en línea es documentación, no un formulario de configuración aparte.
 
 **Véase también:** [Crear un espacio](#crear-un-espacio) · [Importar el espacio (XML)](#importar-el-espacio-xml)

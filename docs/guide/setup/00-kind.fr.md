@@ -13,7 +13,7 @@ Dans ce chapitre :
 
 **Public:** Propriétaire · Copropriétaire
 
-Vous voulez que l’application corresponde à votre activité avant de configurer quoi que ce soit. La première étape du guide dans l’application, **Nom, pays et fuseau horaire**, s’ouvre sur cette question.
+Vous voulez que l’application corresponde à votre activité avant de configurer quoi que ce soit. L’application pose cette question quand vous créez l’entreprise. Ensuite, elle se trouve dans l’étape **Nom, pays et fuseau horaire** du guide de mise en place. La réponse décide aussi de votre [premier objectif](help:user.start.questionnaire).
 
 <!-- image: setup-kind-choose -->
 
@@ -32,7 +32,7 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings?section=business), ou suivez la première étape du guide de configuration.
+1. Ouvrez [Espace](app:/workspace-settings?section=business), ou l’étape **Nom, pays et fuseau horaire** du guide de mise en place.
 2. Touchez **Quel genre d’activité est-ce ?** et choisissez un genre. Si l’activité est plusieurs choses à la fois, cochez d’autres genres sous **C’est aussi… (facultatif)**.
 3. Lisez les deux listes, **S’active** et **Se désactive**. Chaque ligne est cochée : décochez ce que vous ne voulez pas. Ce dont une ligne a besoin, ou ce qui part avec elle, est indiqué dessous. Un **Commerce** choisit aussi son type ici. Touchez ensuite **Utiliser cela**.
 
@@ -62,7 +62,7 @@ Vous tenez un cabinet, un studio, un salon, une activité d’indépendant·e ou
 | Étape | Pourquoi elle n’y est pas |
 |---|---|
 | **Places sur le plan** | Il n’y a ni salles, ni bureaux, ni sièges à dessiner. |
-| **Tarifs et formules** | Ils tarifent la présence dans un lieu : il leur faut les places autant que la facturation. |
+| **Tarifs et formules** | Sans places, il n’y a pas de présence à tarifer. L’étape ne reste que là où les membres paient une cotisation, comme dans une **Association** : elle demande ce seul montant. |
 | **Limites de réservation** | Elles bornent à quelle distance, combien de temps et combien de places à la fois les membres réservent. |
 | **Borne et badges** | Une tablette à l’entrée et des badges de membre relèvent d’un lieu. |
 | **Une première réservation** | Il n’y a pas de place à réserver. |

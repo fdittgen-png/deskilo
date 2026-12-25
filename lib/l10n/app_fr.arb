@@ -29819,10 +29819,6 @@
   "@setupLaunchPublicOn": {
     "description": "#2876 setup launch: setupLaunchPublicOn"
   },
-  "setupLaunchReached": "Prêt",
-  "@setupLaunchReached": {
-    "description": "#2876 setup launch: setupLaunchReached"
-  },
   "setupLaunchReport": "Copier le rapport de préparation",
   "@setupLaunchReport": {
     "description": "#2876 setup launch: setupLaunchReport"

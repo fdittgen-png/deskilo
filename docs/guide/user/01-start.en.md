@@ -569,20 +569,41 @@ You open a space and are not sure what to do first. The **Get started** card nam
 
 **Audience:** Owner
 
-Configure your business directly in DesKilo. The setup guide adapts to the business kind, selected features and saved settings.
+The setup guide leads your business to its first goal: the first invoice, the first booking or the first membership fee. At most two steps stand before it. Everything else can wait.
+
+<!-- image: user-start-guide-goal -->
+
+<!-- image: user-start-guide-goal--wide -->
 
 **Steps**
 
-1. Create or open your workspace in the app.
-2. Open the setup guide from the workspace menu.
-3. Choose the relevant business goal and review the required tasks.
-4. Follow the recommended action to configure the relevant settings and save them.
-5. Review readiness and resolve blocked or unverified tasks before starting real operations.
+1. Create or open your business in the app.
+2. Open **Workspace setup** > **Configure workspace**. The heading names your first goal, and under it stands how far you are: "0 of 2 done".
+3. The next step stands on a card. Tap **Continue**, fill in the page and save.
+4. Where the card shows **Usual values**, the app has chosen what most businesses of your kind take. Tap **Keep** to say yes, or **Change** to set your own.
+5. Do the other step of the goal. The line now says "1 of 2 done".
+6. When the card says **Everything is ready**, tap its button: it opens a new invoice, the calendar, the plan or the fees.
+
+*The first goal of each kind of business*
+
+| Kind of business | First goal | Its steps |
+|---|---|---|
+| **Coworking space** | Take the first booking | **Places on the plan** · **Prices and plans** |
+| **Studio** | Take the first booking | **Classes and appointments** · **Weekly timetable** |
+| **Practice** · **Salon** | Take the first booking | **Classes and appointments** · **Teachers and their hours** |
+| **Shop** · **Freelancer** · **Service business** | Send your first invoice | **Legal identity** · **How you get paid** |
+| **Association** | Charge the first membership fee | **Prices and plans** · **Invite members** |
 
 **Good to know**
 
-- Progress reflects saved configuration, not merely visiting a task.
-- Tasks depend on the business kind, enabled processes and permissions.
+- A step that waits for another one says which. If a function is off, its steps fall away and the next goal that fits your business takes its place.
+- **Later** holds the steps that can wait, **Done** the ones that are finished. Both are folded; the number behind the name says how many there are.
+- After **Keep**, **Undo** takes your yes back until you close the app.
+- Once the goal is reached, the heading goes. The steps under **Later** stay for whenever you need them.
+- Opening a step does not finish it. What you save does.
+- Below the list, **What your business does** changes the functions you use, and **Check and go live** shows what is ready, what is still open and what is public. **Advanced settings** is folded under them.
+- On a phone, a bar at the foot leads back to the guide and on to the next step. In a wide window, the list stays beside the page of the step.
+- When you choose the country, in **Name, country and time zone** or for a further business, one sentence says whether invoices, e-invoices and the VAT return are ready there. **More** opens the details.
 - The online Setup Guide is documentation, not a separate configuration form.
 
 **See also:** [Create a workspace](help:user.start.create) · [Import the space (XML)](help:user.workspace.export.space-import)

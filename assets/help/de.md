@@ -600,20 +600,41 @@ Sie öffnen einen Space und wissen nicht, was Sie zuerst tun sollen. Die Karte *
 
 **Zielgruppe:** Inhaber
 
-Richten Sie Ihr Unternehmen direkt in DesKilo ein. Die Einrichtungsführung passt sich der Art des Unternehmens, den gewählten Funktionen und den gespeicherten Einstellungen an.
+Der Einrichtungsassistent führt Ihr Unternehmen zu seinem ersten Ziel: der ersten Rechnung, der ersten Buchung oder dem ersten Mitgliedsbeitrag. Davor stehen höchstens zwei Schritte. Alles andere kann warten.
+
+<!-- image: user-start-guide-goal -->
+
+<!-- image: user-start-guide-goal--wide -->
 
 **Schritte**
 
-1. Legen Sie Ihren Space in der App an oder öffnen Sie ihn.
-2. Öffnen Sie die Einrichtungsführung über das Menü des Space.
-3. Wählen Sie das passende Ziel und sehen Sie sich die nötigen Aufgaben an.
-4. Folgen Sie der empfohlenen Aktion, nehmen Sie die betreffenden Einstellungen vor und speichern Sie sie.
-5. Prüfen Sie die Bereitschaft und klären Sie blockierte oder ungeprüfte Aufgaben, bevor Sie den echten Betrieb aufnehmen.
+1. Legen Sie Ihr Unternehmen in der App an oder öffnen Sie es.
+2. Öffnen Sie **Workspace einrichten** > **Bereich konfigurieren**. Die Überschrift nennt Ihr erstes Ziel, darunter steht, wie weit Sie sind: „0 von 2 erledigt“.
+3. Der nächste Schritt steht auf einer Karte. Tippen Sie auf **Weiter**, füllen Sie die Seite aus und speichern Sie.
+4. Wo die Karte **Übliche Werte** zeigt, hat die App gewählt, was die meisten Unternehmen Ihrer Art nehmen. Tippen Sie auf **Beibehalten**, um zuzustimmen, oder auf **Ändern**, um eigene Werte zu setzen.
+5. Erledigen Sie den anderen Schritt des Ziels. Jetzt steht dort „1 von 2 erledigt“.
+6. Wenn auf der Karte **Alles ist bereit** steht, tippen Sie auf ihren Knopf: Er öffnet eine neue Rechnung, den Kalender, den Plan oder die Beiträge.
+
+*Das erste Ziel jeder Art von Unternehmen*
+
+| Art des Unternehmens | Erstes Ziel | Seine Schritte |
+|---|---|---|
+| **Coworking-Space** | Nehmen Sie die erste Buchung an | **Plätze auf dem Plan** · **Preise und Tarife** |
+| **Studio** | Nehmen Sie die erste Buchung an | **Kurse und Termine** · **Wochenplan** |
+| **Praxis** · **Salon** | Nehmen Sie die erste Buchung an | **Kurse und Termine** · **Kursleitung und Zeiten** |
+| **Laden** · **Freiberufler:in** · **Dienstleistungsunternehmen** | Verschicken Sie Ihre erste Rechnung | **Rechtliche Angaben** · **Wie Sie bezahlt werden** |
+| **Verein** | Berechnen Sie den ersten Mitgliedsbeitrag | **Preise und Tarife** · **Mitglieder einladen** |
 
 **Gut zu wissen**
 
-- Der Fortschritt zeigt die gespeicherte Konfiguration, nicht den bloßen Besuch einer Aufgabe.
-- Die Aufgaben hängen von der Art des Unternehmens, den aktivierten Prozessen und den Berechtigungen ab.
+- Ein Schritt, der auf einen anderen wartet, sagt, auf welchen. Ist eine Funktion aus, fallen ihre Schritte weg, und das nächste Ziel, das zu Ihrem Unternehmen passt, tritt an die Stelle.
+- Unter **Später** stehen die Schritte, die warten können, unter **Erledigt** die fertigen. Beide sind zugeklappt; die Zahl hinter dem Namen sagt, wie viele es sind.
+- Nach **Beibehalten** nimmt **Rückgängig** Ihr Ja zurück, bis Sie die App schließen.
+- Ist das Ziel erreicht, verschwindet die Überschrift. Die Schritte unter **Später** bleiben, bis Sie sie brauchen.
+- Einen Schritt zu öffnen, erledigt ihn nicht. Das tut erst, was Sie speichern.
+- Unter der Liste ändert **Was Ihr Unternehmen tut** die Funktionen, die Sie nutzen, und **Prüfen und live gehen** zeigt, was bereit ist, was noch offen ist und was öffentlich ist. Darunter sind **Erweiterte Einstellungen** zugeklappt.
+- Auf dem Telefon führt eine Leiste am unteren Rand zurück zum Assistenten und weiter zum nächsten Schritt. In einem breiten Fenster bleibt die Liste neben der Seite des Schritts stehen.
+- Wenn Sie das Land wählen, in **Name, Land und Zeitzone** oder für ein weiteres Unternehmen, sagt ein Satz, ob Rechnungen, E-Rechnungen und die Umsatzsteuererklärung dort bereit sind. **Mehr** öffnet die Einzelheiten.
 - Die Online-Einrichtungsanleitung ist Dokumentation, kein eigenes Konfigurationsformular.
 
 **Siehe auch:** [Arbeitsbereich erstellen](help:user.start.create) · [Den Space importieren (XML)](help:user.workspace.export.space-import)
@@ -9555,7 +9576,7 @@ Nur die Stufe *Öffnen* ist zum Start nötig. Sie können nach jeder Stufe aufh�
 
 *Zwei Begleiter*
 
-- **Die Einrichtungsführung der App** lässt Sie Ihr Unternehmen direkt in DesKilo einrichten. Folgen Sie den empfohlenen Aufgaben und prüfen Sie die Bereitschaft anhand der gespeicherten Einstellungen. Siehe [Ein Unternehmen mit der Einrichtungsführung der App einrichten](help:user.start.questionnaire).
+- **Der Einrichtungsassistent der App** führt Ihr Unternehmen in höchstens zwei Schritten zu seinem ersten Ziel und hebt den Rest für später auf. Siehe [Ein Unternehmen mit der Einrichtungsführung der App einrichten](help:user.start.questionnaire).
 
 - **Der Demobereich** lässt Sie zuerst üben, ohne dass etwas Echtes auf dem Spiel steht. Siehe [Der Demobereich](help:user.advanced.demo).
 
@@ -9578,7 +9599,7 @@ In diesem Kapitel:
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
-Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichten. Der erste Schritt des Leitfadens in der App, **Name, Land und Zeitzone**, beginnt mit dieser Frage.
+Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichten. Die App stellt diese Frage, wenn Sie das Unternehmen anlegen. Später steht sie im Schritt **Name, Land und Zeitzone** des Einrichtungsassistenten. Die Antwort bestimmt auch Ihr [erstes Ziel](help:user.start.questionnaire).
 
 <!-- image: setup-kind-choose -->
 
@@ -9597,7 +9618,7 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings?section=business) oder gehen Sie den ersten Schritt des Einrichtungsleitfadens.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=business) oder den Schritt **Name, Land und Zeitzone** des Einrichtungsassistenten.
 2. Tippen Sie auf **Was für ein Unternehmen ist es?** und wählen Sie eine Art. Ist das Unternehmen mehreres, kreuzen Sie unter **Es ist auch … (optional)** weitere Arten an.
 3. Lesen Sie die beiden Listen **Kommt dazu** und **Fällt weg**. Jede Zeile ist angekreuzt: Nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten. Was eine Zeile braucht oder was mit ihr wegfällt, steht darunter. Ein **Laden** wählt hier auch seine Art. Tippen Sie dann auf **Das nehmen**.
 
@@ -9626,7 +9647,7 @@ Sie führen eine Praxis, ein Studio, einen Salon, eine freiberufliche Tätigkeit
 | Schritt | Warum er fehlt |
 |---|---|
 | **Plätze auf dem Plan** | Es gibt keine Räume, Tische oder Sitzplätze zu zeichnen. |
-| **Preise und Tarife** | Sie bepreisen die Anwesenheit an einem Ort, brauchen also die Plätze ebenso wie die Abrechnung. |
+| **Preise und Tarife** | Ohne Plätze gibt es keine Anwesenheit zu bepreisen. Nur wo Mitglieder einen Beitrag zahlen, etwa in einem **Verein**, bleibt der Schritt: Er fragt nach diesem einen Betrag. |
 | **Buchungsgrenzen** | Sie begrenzen, wie weit im Voraus, wie lange und wie viele Plätze gleichzeitig Mitglieder buchen. |
 | **Kiosk und Ausweise** | Ein Tablet am Eingang und Mitgliedsausweise gehören zu einem Ort. |
 | **Eine erste Buchung** | Es gibt keinen Platz zu buchen. |
@@ -9717,7 +9738,7 @@ Sie möchten das Ganze überblicken, bevor Sie etwas auswählen. DesKilo glieder
 
 **Zielgruppe:** Inhaber · Mitinhaber · Administrator:in
 
-Der Einrichtungsleitfaden bleibt nach der Einrichtung im Menü des Arbeitsbereichs erreichbar. Die Übersicht nennt den Arbeitsbereich, das gewählte Ziel und die verbleibenden Pflichtaufgaben. Öffnen Sie die Ergebnisdetails, um die einzelnen Meilensteine zu sehen. Die empfohlene Aktion führt zu einer Aufgabe, die Sie jetzt erledigen können; Aufgaben, die auf einen anderen Schritt oder den Betreiber warten, sind entsprechend gekennzeichnet. Eine nicht verfügbare Prüfung bedeutet nicht, dass die Aufgabe erledigt ist. Der Fortschritt beruht auf gespeicherten Einstellungen: Das Öffnen einer Aufgabe schließt sie nicht ab. Jede Aufgabe zeigt weiterhin Arbeitsbereich, Ziel und Status sowie das nächste Ziel.
+Der Einrichtungsassistent bleibt im Menü unter **Workspace einrichten** > **Bereich konfigurieren**. Er nennt das erste Ziel Ihres Unternehmens und die Schritte davor, höchstens zwei, mit einer Zeile wie „1 von 2 erledigt“. Nur diese sind für den Anfang nötig. Was warten kann, steht unter **Später**, was fertig ist, unter **Erledigt**. Ist das Ziel erreicht, verschwindet seine Überschrift. **Prüfen und live gehen** zeigt, was bereit ist und was noch offen ist. Siehe [das erste Ziel jeder Art von Unternehmen](help:user.start.questionnaire).
 
 Sie möchten den kürzesten Weg zu einem Space, den man buchen kann. Die App führt eine Bereitschaftsliste namens **Einrichtung dieses Workspace** und sagt Inhabern auf dem Bildschirm Reservieren unter *Bevor hier jemand buchen kann*, was noch fehlt.
 

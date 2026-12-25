@@ -85370,12 +85370,6 @@ abstract class AppLocalizations {
   /// **'Your public page is visible to everyone.'**
   String get setupLaunchPublicOn;
 
-  /// #2876 setup launch: setupLaunchReached
-  ///
-  /// In en, this message translates to:
-  /// **'Ready'**
-  String get setupLaunchReached;
-
   /// #2876 setup launch: setupLaunchReport
   ///
   /// In en, this message translates to:

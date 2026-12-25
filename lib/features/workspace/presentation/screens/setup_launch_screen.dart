@@ -327,7 +327,7 @@ class _MilestoneTile extends StatelessWidget {
         l10n.titleDashDetail(
           l10n.setupMilestoneName(m.milestone),
           m.reached
-              ? l10n.setupLaunchReached
+              ? l10n.readinessStateReady
               : l10n.setupGuideProgress(m.ready, m.required),
         ),
       ),

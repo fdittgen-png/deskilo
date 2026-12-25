@@ -35,7 +35,7 @@ Per cominciare è richiesto solo **Aprire**. Può fermarsi dopo qualsiasi livell
 
 *Due compagni di viaggio*
 
-- **La configurazione guidata dell'app** Le permette di configurare la Sua attività direttamente in DesKilo. Segua le attività consigliate e verifichi lo stato di preparazione dalle impostazioni salvate. Veda [Configurare un'attività con la configurazione guidata dell'app](help:user.start.questionnaire).
+- **La guida alla configurazione dell'app** porta la Sua attività al suo primo obiettivo in due passi al massimo e tiene il resto per dopo. Veda [Configurare un'attività con la configurazione guidata dell'app](help:user.start.questionnaire).
 
 - **Lo spazio dimostrativo** permette di fare pratica prima, senza rischi. Veda [Lo spazio dimostrativo](help:user.advanced.demo).
 

@@ -7,10 +7,6 @@
   "@setupLaunchMilestones": {
     "description": "#2876 setup launch: setupLaunchMilestones"
   },
-  "setupLaunchReached": "Pronto",
-  "@setupLaunchReached": {
-    "description": "#2876 setup launch: setupLaunchReached"
-  },
   "setupLaunchBlockers": "Non è ancora possibile aprire. Questi passaggi lo impediscono:",
   "@setupLaunchBlockers": {
     "description": "#2876 setup launch: setupLaunchBlockers"

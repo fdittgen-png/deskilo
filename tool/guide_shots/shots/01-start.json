@@ -495,6 +495,50 @@
     }
    ],
    "keepTips": true
+  },
+  {
+   "id": "user-start-guide-goal",
+   "fresh": true,
+   "persona": "owner",
+   "view": "phone",
+   "shows": "the setup guide of a new freelancer: the first goal, its next step and the other one",
+   "full": false,
+   "steps": [
+    {"hash": "#/onboarding?join=1"},
+    {"click": "@onboardingCreateTab"},
+    {"fill": ["@workspaceNameLabel", "Studio Lumen"]},
+    {"click": "@wizardNext", "wait": 1800},
+    {"fill": ["@workspaceCountryLabel", "@countryNameFR"], "wait": 900},
+    {"press": "Tab", "wait": 900},
+    {"click": "@wizardNext", "wait": 1800},
+    {"click": "@businessKindDescFreelancer", "wait": 900},
+    {"click": "@wizardNext", "wait": 1800},
+    {"click": "@wizardNext", "wait": 1800},
+    {"click": "@onboardingCreateButton", "wait": 6000},
+    {"hash": "#/setup", "wait": 4000}
+   ]
+  },
+  {
+   "id": "user-start-guide-goal--wide",
+   "fresh": true,
+   "persona": "owner",
+   "view": "desktop",
+   "shows": "the same guide in a wide window: the list beside the page of the step",
+   "full": false,
+   "steps": [
+    {"hash": "#/onboarding?join=1"},
+    {"click": "@onboardingCreateTab"},
+    {"fill": ["@workspaceNameLabel", "Studio Lumen"]},
+    {"click": "@wizardNext", "wait": 1800},
+    {"fill": ["@workspaceCountryLabel", "@countryNameFR"], "wait": 900},
+    {"press": "Tab", "wait": 900},
+    {"click": "@wizardNext", "wait": 1800},
+    {"click": "@businessKindDescFreelancer", "wait": 900},
+    {"click": "@wizardNext", "wait": 1800},
+    {"click": "@wizardNext", "wait": 1800},
+    {"click": "@onboardingCreateButton", "wait": 6000},
+    {"hash": "#/setup", "wait": 4000}
+   ]
   }
  ]
 }

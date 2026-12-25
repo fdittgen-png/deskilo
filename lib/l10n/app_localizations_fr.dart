@@ -56033,9 +56033,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupLaunchPublicOn => 'Votre page publique est visible par tous.';
 
   @override
-  String get setupLaunchReached => 'Prêt';
-
-  @override
   String get setupLaunchReport => 'Copier le rapport de préparation';
 
   @override

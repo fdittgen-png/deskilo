@@ -7,10 +7,6 @@
   "@setupLaunchMilestones": {
     "description": "#2876 setup launch: setupLaunchMilestones"
   },
-  "setupLaunchReached": "Bereit",
-  "@setupLaunchReached": {
-    "description": "#2876 setup launch: setupLaunchReached"
-  },
   "setupLaunchBlockers": "Noch nicht live möglich. Diese Schritte fehlen:",
   "@setupLaunchBlockers": {
     "description": "#2876 setup launch: setupLaunchBlockers"

@@ -55784,9 +55784,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get setupLaunchPublicOn => 'Su página pública es visible para todos.';
 
   @override
-  String get setupLaunchReached => 'Listo';
-
-  @override
   String get setupLaunchReport => 'Copiar el informe de preparación';
 
   @override

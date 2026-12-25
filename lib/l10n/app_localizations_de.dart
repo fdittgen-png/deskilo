@@ -55939,9 +55939,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ihre öffentliche Seite ist für alle sichtbar.';
 
   @override
-  String get setupLaunchReached => 'Bereit';
-
-  @override
   String get setupLaunchReport => 'Bereitschaftsbericht kopieren';
 
   @override
