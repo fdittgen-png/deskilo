@@ -5,7 +5,9 @@
 // not be read, and that the figures follow every write.
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
 import 'package:deskilo/features/projects/providers/project_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart' show memberNamesProvider;
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -35,6 +37,12 @@ const ProjectRow _whole = {
   'costs_with_vat': 0,
   'margin': 118000,
   'cost_state': 'within',
+};
+
+/// The sales draft the project's work was put into, as the server answers it.
+const ProjectRow _draft = {
+  ...{'draft_id': 'd-1', 'revision': 1, 'customer': 'c-1', 'day': '2026-12-25', 'due': '2027-01-24'},
+  ...{'reference': '', 'order': '', 'lines': <Object?>[]},
 };
 
 /// [_whole] with [change]; a key changed to null is left out.
@@ -332,6 +340,46 @@ void main() {
     await settle(tester);
     await _tab(tester, 'Overview');
     _says(tester, ['€1.00']);
+  });
+
+  for (final (from, part, button, op) in [
+    ('the button of the overview', '', 'project-invoice', 'invoice'),
+    ('its entry', '?part=work', 'project-entry-invoice-t-1', 'draft'),
+  ]) {
+    testWidgets('the figures are read again when the person comes back from the draft opened by $from', (tester) async {
+      final door = _door(entries: [entry('t-1', 'Time', invoice: op == 'draft' ? 'd-1' : null)])..answers[op] = _draft;
+      await _open(tester, door, at: '$_page$part');
+      await _press(tester, button);
+      expect(find.byType(StandaloneInvoiceScreen), findsOneWidget);
+      // issued and paid in part meanwhile
+      door.answers['overview'] = _answer({'unpaid': 100});
+      Navigator.of(tester.element(find.byType(StandaloneInvoiceScreen))).pop();
+      await settle(tester);
+      expect(find.byType(StandaloneInvoiceScreen), findsNothing);
+      if (part.isNotEmpty) await _tab(tester, 'Overview');
+      _says(tester, ['€1.00']);
+      _never(tester, ['€252.00']);
+    });
+  }
+
+  testWidgets('who leads the project is said; names that cannot be read leave the line out and say so', (tester) async {
+    var fail = true;
+    await pumpProjects(
+      tester,
+      _door(of: {'lead': 'm-1'}),
+      at: _page,
+      size: _sizes['phone']!,
+      clock: _clock,
+      more: [
+        memberNamesProvider.overrideWith((ref) async => fail ? throw StateError('no answer') : const {'m-1': 'Mia'}),
+      ],
+    );
+    _never(tester, ['Led by']);
+    _says(tester, ['Atelier Lumi · Design', 'Some names could not be loaded.', '€252.00']);
+    fail = false;
+    await _press(tester, 'project-names-retry');
+    expect(_key('project-names-retry'), findsNothing);
+    _says(tester, ['Led by Mia']);
   });
 
   testWidgets('the figures are read again after a write', (tester) async {
