@@ -72,7 +72,7 @@ jobs:
         with:
           fetch-depth: 0
           filter: blob:none # every commit, file contents only when read
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
@@ -163,7 +163,7 @@ jobs:
           done < <(grep -E '^lib/.*\.dart$' "$changed")
           echo "codegen=$codegen" >> "$GITHUB_OUTPUT"
           echo "base $base; packages: ${pk:-none}; browser start: $startup; generated code: $codegen"
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
