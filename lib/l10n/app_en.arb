@@ -16454,7 +16454,7 @@
   "@courtesyNone": {
     "description": "#912 courtesy title: courtesyNone"
   },
-  "coverageCatalogueOnly": "{operation}: catalogue only. {country} is in the catalogue, but no module of it is installed. Check each obligation with your tax adviser.",
+  "coverageCatalogueOnly": "{operation}: the app does not do this for {country} yet. Ask your tax adviser what you have to do.",
   "@coverageCatalogueOnly": {
     "description": "#5305 country coverage of an operation: the country is in the catalogue with no installed module. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -16466,7 +16466,7 @@
       }
     }
   },
-  "coverageNeedsSetup": "{operation}: needs setup. {subject} is installed and not configured in this space. Enter its details in the e-invoicing platform settings.",
+  "coverageNeedsSetup": "{operation}: the app can do this ({subject}), but the details it needs are missing. Enter them in the e-invoicing platform settings.",
   "@coverageNeedsSetup": {
     "description": "#5305 country coverage of an operation: the connector is installed and this space has not configured it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -16478,7 +16478,7 @@
       }
     }
   },
-  "coverageNotApplicable": "{operation}: not applicable. The rule does not apply in {country}.",
+  "coverageNotApplicable": "{operation}: this does not apply in {country}. There is nothing for you to do.",
   "@coverageNotApplicable": {
     "description": "#5305 country coverage of an operation: the rule does not apply in the country. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -16510,11 +16510,11 @@
   "@coverageOpDocumentFormat": {
     "description": "The operation name in a country coverage notice: the printed invoice format the country requires"
   },
-  "coverageOpEinvoiceGeneration": "E-invoice file",
+  "coverageOpEinvoiceGeneration": "E-invoice",
   "@coverageOpEinvoiceGeneration": {
     "description": "#5305 the operation name in a country coverage notice"
   },
-  "coverageOpEinvoiceTransmission": "E-invoice transmission",
+  "coverageOpEinvoiceTransmission": "Sending e-invoices",
   "@coverageOpEinvoiceTransmission": {
     "description": "#5305 the operation name in a country coverage notice"
   },
@@ -16530,7 +16530,7 @@
   "@coverageOpPayments": {
     "description": "The operation name in a country coverage notice: the payment means the country uses"
   },
-  "coverageQualified": "{operation}: qualified. It follows {subject}, and its acceptance is recorded.",
+  "coverageQualified": "{operation}: the app can do this ({subject}), and it has been confirmed.",
   "@coverageQualified": {
     "description": "#5305 country coverage of an operation: a per-country record confirms it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -16542,7 +16542,7 @@
       }
     }
   },
-  "coverageStale": "{operation}: stale. The recorded proof no longer matches {subject}. Check the result before you rely on it.",
+  "coverageStale": "{operation}: the app can do this ({subject}). It was confirmed once and has changed since, so check the result before you rely on it.",
   "@coverageStale": {
     "description": "#5305 country coverage of an operation: the recorded proof no longer matches. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -16554,11 +16554,11 @@
       }
     }
   },
-  "coverageSubjectCounterRegistry": "the server's till registry",
+  "coverageSubjectCounterRegistry": "the till rules of your country",
   "@coverageSubjectCounterRegistry": {
     "description": "#5305 what a till cell rests on, inserted as subject in the coverage sentences"
   },
-  "coverageTestOnly": "{operation}: test only. It follows {subject}; it is tested here, and no acceptance is recorded. Check the result before you rely on it.",
+  "coverageTestOnly": "{operation}: the app can do this ({subject}). Nobody official has confirmed it yet, so check the result before you rely on it.",
   "@coverageTestOnly": {
     "description": "#5305 country coverage of an operation: installed and tested; no acceptance recorded. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -16570,7 +16570,7 @@
       }
     }
   },
-  "coverageUnavailable": "{operation}: unavailable. {country} asks for it, and nothing installed here carries it. Use the authority's or a provider's own service for it.",
+  "coverageUnavailable": "{operation}: {country} has rules for it that the app does not meet yet. Use the service of the tax office or of another provider.",
   "@coverageUnavailable": {
     "description": "#5305 country coverage of an operation: the obligation is known and nothing installed carries it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -16582,7 +16582,7 @@
       }
     }
   },
-  "coverageUnknown": "{operation}: unknown. Nothing here says whether {country} requires it, which does not make it optional. Check the obligation with your tax adviser.",
+  "coverageUnknown": "{operation}: nothing here says whether {country} asks for it. Ask your tax adviser; do not take it as optional.",
   "@coverageUnknown": {
     "description": "#5305 country coverage of an operation: nothing says whether the obligation exists; never optional. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -16594,57 +16594,57 @@
       }
     }
   },
-  "coverageVatFilingCatalogueOnly": "VAT return file: catalogue only. {country} is in the catalogue, but no module of it is installed: nothing country-specific is written. Check each obligation with your tax adviser.",
+  "coverageVatFilingCatalogueOnly": "VAT return: the app writes none for {country}. Ask your tax adviser what you have to file.",
   "@coverageVatFilingCatalogueOnly": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code",
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country's name",
     "placeholders": {
       "country": {
         "type": "String"
       }
     }
   },
-  "coverageVatFilingNeedsSetup": "VAT return file: needs setup. Complete the legal identity the return file of {country} asks for.",
+  "coverageVatFilingNeedsSetup": "VAT return: the app writes it once the legal details of your business are complete. Fill in what {country} asks for.",
   "@coverageVatFilingNeedsSetup": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country code",
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country's name",
     "placeholders": {
       "country": {
         "type": "String"
       }
     }
   },
-  "coverageVatFilingNotApplicable": "VAT return file: not applicable. {country} taxes sales, not value added: no VAT return file applies.",
+  "coverageVatFilingNotApplicable": "VAT return: there is none. {country} taxes sales, not value added. Ask your tax adviser which sales tax returns you have to file.",
   "@coverageVatFilingNotApplicable": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country code",
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country's name",
     "placeholders": {
       "country": {
         "type": "String"
       }
     }
   },
-  "coverageVatFilingQualified": "VAT return file: qualified. Its acceptance by the authority is recorded.",
+  "coverageVatFilingQualified": "VAT return: the app writes it, and the tax office has accepted one from this app. You send it yourself.",
   "@coverageVatFilingQualified": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer."
   },
-  "coverageVatFilingStale": "VAT return file: stale. The recorded proof no longer matches the file written here. Check the file before you file it.",
+  "coverageVatFilingStale": "VAT return: the app writes it. The tax office accepted one from this app, but the return has changed since, so read it through before you send it.",
   "@coverageVatFilingStale": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module."
   },
-  "coverageVatFilingTestOnly": "VAT return file: test only. It is tested here, and no acceptance by the authority is recorded. Check the file before you file it.",
+  "coverageVatFilingTestOnly": "VAT return: the app writes it. The tax office has not confirmed one from this app yet, so read it through before you send it.",
   "@coverageVatFilingTestOnly": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded."
   },
-  "coverageVatFilingUnavailable": "VAT return file: unavailable. No installed module writes the return file of {country}, although its VAT rates are known. Prepare the return below and file it on the authority's own portal.",
+  "coverageVatFilingUnavailable": "VAT return: the app works out the figures; you fill in the form of {country} on the tax office's own site.",
   "@coverageVatFilingUnavailable": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country code",
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country's name",
     "placeholders": {
       "country": {
         "type": "String"
       }
     }
   },
-  "coverageVatFilingUnknown": "VAT return file: unknown. The tax reference states no VAT rule for {country}, so whether a return is due is not known here. Check the obligation with your tax adviser.",
+  "coverageVatFilingUnknown": "VAT return: nothing here says whether {country} asks for one. Ask your tax adviser; do not take it as optional.",
   "@coverageVatFilingUnknown": {
-    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country code",
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country's name",
     "placeholders": {
       "country": {
         "type": "String"

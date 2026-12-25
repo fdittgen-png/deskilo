@@ -4,6 +4,7 @@
 // runs: its status, why, and what to do next. One sentence per operation, the same on the VAT returns, in setup, in
 // Add house, in the connector settings, at the till and beside e-invoice sending. It informs; it never disables
 // anything (a missing writer leaves reservations alone) and an unknown obligation never reads as optional.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show EInvoiceFormat;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -30,7 +31,7 @@ const setupCoverageOperations = [
 /// The sentence for [coverage]'s VAT filing: its status, the reason, the next action.
 String vatFilingCoverageText(AppLocalizations l10n, CountryCoverage coverage) {
   final cell = coverage[CoverageOperation.vatFiling];
-  final country = coverage.country;
+  final country = localizedCountryName(l10n, coverage.country);
   return switch (cell.status) {
     CoverageStatus.notApplicable => l10n.coverageVatFilingNotApplicable(
       country,
@@ -47,8 +48,8 @@ String vatFilingCoverageText(AppLocalizations l10n, CountryCoverage coverage) {
   };
 }
 
-/// The operation's name as the generic sentences start with it. VAT filing has none: its own sentences, which name
-/// the writer and where the return goes, are read through [vatFilingCoverageText] instead.
+/// The operation's name as the generic sentences start with it. VAT filing has none: its own sentences, which say
+/// where the return goes, are read through [vatFilingCoverageText] instead.
 String _operationName(AppLocalizations l10n, CoverageOperation op) =>
     switch (op) {
       CoverageOperation.vatFiling => '',
@@ -65,8 +66,21 @@ String _operationName(AppLocalizations l10n, CoverageOperation op) =>
       CoverageOperation.payments => l10n.coverageOpPayments,
     };
 
+/// The formats of an e-invoice as the trade names them: proper names, the same in every language.
+const Map<EInvoiceFormat, String> _formatNames = {
+  EInvoiceFormat.facturX: 'Factur-X',
+  EInvoiceFormat.en16931Ubl: 'EN 16931, UBL',
+  EInvoiceFormat.en16931Cii: 'EN 16931, CII',
+  EInvoiceFormat.peppolBis: 'Peppol BIS',
+  EInvoiceFormat.xrechnung: 'XRechnung',
+  EInvoiceFormat.ciusRo: 'CIUS-RO',
+  EInvoiceFormat.fatturaPa: 'FatturaPA',
+  EInvoiceFormat.ksefFa3: 'KSeF FA(3)',
+  EInvoiceFormat.verifactu: 'Verifactu',
+};
+
 /// What a cell rests on, in words: the connector by its name (the cell's detail starts with its stored name), the
-/// till registry, or the format as the model names it.
+/// format of an e-invoice by the name the trade gives it, the till rules, or the detail as the model gives it.
 String _subject(AppLocalizations l10n, CoverageOperation op, String detail) =>
     switch (op) {
       // The model's detail for a connector is its stored name, followed for Peppol by the mandate's first day in plain
@@ -75,6 +89,9 @@ String _subject(AppLocalizations l10n, CoverageOperation op, String detail) =>
         l10n,
         EInvoiceProvider.fromWire(detail.split(',').first.trim()),
       ),
+      // A record of its acceptance may follow the format in the detail; the name alone is shown, as for a connector.
+      CoverageOperation.einvoiceGeneration =>
+        _formatNames[EInvoiceFormat.values.asNameMap()[detail.split(',').first.trim()]] ?? detail,
       CoverageOperation.counterSale || CoverageOperation.fiscalCounterSale =>
         l10n.coverageSubjectCounterRegistry,
       _ => detail,
