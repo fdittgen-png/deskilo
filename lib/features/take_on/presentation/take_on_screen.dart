@@ -40,7 +40,7 @@ class TakeOnScreen extends ConsumerWidget {
       appBar: titledPageBar(
         context,
         title: BarTitle(title, whenCut: l10n.takeOnTitleShort),
-        actions: [HelpDot(title, anchor: HelpAnchor.masterData)],
+        actions: [HelpDot(title, anchor: MoneyHelpAnchor.moneyFromFile)],
       ),
       body: ListView(
         key: const ValueKey('take-on-page'),

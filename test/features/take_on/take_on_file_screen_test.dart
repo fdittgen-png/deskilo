@@ -7,6 +7,8 @@ import 'dart:convert';
 
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/files/file_picker.dart';
+import 'package:deskilo/core/help/help_anchors.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
@@ -165,6 +167,8 @@ void main() {
       await tester.tap(find.text('Check 3 lines'));
       await tester.pumpAndSettle();
 
+      // the help symbol leads to the section about files, not to the one about all lists
+      expect(tester.widget<HelpDot>(find.byType(HelpDot)).anchor, MoneyHelpAnchor.moneyFromFile);
       expect(find.text('customers.csv'), findsOneWidget);
       expect(_said(tester), [
         '2 customers can be added',

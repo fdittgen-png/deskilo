@@ -170,6 +170,7 @@
   "user.money.lines.service": "Choisir une ligne parmi vos services",
   "user.money.goods-delivery": "Livrer les marchandises à part de la facture",
   "user.money.engagements": "Prestations suivies",
+  "user.money.from-file": "Importer des données d’un fichier",
   "user.money.stock": "Stock",
   "user.money.stock.places": "Emplacements et adresses",
   "user.money.stock.reorder": "Réapprovisionnement : ce qui est bas et ce qu'il faut commander",

@@ -83,6 +83,8 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 2. Tocchi **Che tipo di attività è?** e scelga un tipo. Se l’attività è più cose insieme, spunti altri tipi sotto **È anche… (facoltativo)**.
 3. Legga i due elenchi, **Si attiva** e **Si disattiva**. Ogni riga è spuntata: tolga la spunta a ciò che non vuole. Ciò di cui una riga ha bisogno, o ciò che cade con essa, è indicato sotto. Un **Negozio** sceglie qui anche il suo tipo. Poi tocchi **Usa questo**.
 
+**Elenchi da un altro programma?** La guida alla configurazione lo chiede alla fine, quando Lei può importare qualcosa. Da lì si arriva a [Importare dati da un file](https://fdittgen-png.github.io/deskilo/#/settings/master-data/files): i Suoi clienti, i Suoi fornitori e le Sue merci vengono da tabelle, e ogni riga viene controllata prima che sia scritto qualcosa ([come funziona](Guida-utente#importare-dati-da-un-file)). Le fatture che i Suoi clienti non hanno ancora pagato non si importano. Le incassi nel vecchio sistema finché non sono pagate; in DesKilo comincia con un elenco di fatture vuoto.
+
 **Da sapere**
 
 - Nulla cambia prima di **Usa questo**; allora il tipo di attività, il tipo di negozio e le funzioni vengono salvati insieme. Scegliere un tipo più tardi propone di nuovo e non cambia mai nulla in silenzio.

@@ -8,6 +8,8 @@ import 'package:deskilo/app/route_access.dart';
 import 'package:deskilo/app/routes/take_on_routes.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/files/file_saver.dart';
+import 'package:deskilo/core/help/help_anchors.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/stock/domain/workspace_units.dart';
 import 'package:deskilo/features/stock/providers/workspace_units_providers.dart';
@@ -192,6 +194,8 @@ void main() {
     ];
     expect((customers.dy, items.dy), (suppliers.dy, stock.dy));
     expect(customers.dx < suppliers.dx && customers.dy < items.dy, isTrue);
+    // the help symbol leads to the section about files, not to the one about all lists
+    expect(tester.widget<HelpDot>(find.byType(HelpDot)).anchor, MoneyHelpAnchor.moneyFromFile);
   });
 
   testWidgets('no right, or the function switched off: no row', (tester) async {

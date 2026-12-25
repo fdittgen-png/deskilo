@@ -61,7 +61,7 @@ class TakeOnFileScreen extends ConsumerWidget {
         context,
         title: BarTitle(title, whenCut: l10n.takeOnTitleShort),
         actions: [
-          HelpDot(title, anchor: HelpAnchor.masterData),
+          HelpDot(title, anchor: MoneyHelpAnchor.moneyFromFile),
           if (file != null) TakeOnFileMenu(batch: file, workspaceId: workspaceId!),
         ],
       ),

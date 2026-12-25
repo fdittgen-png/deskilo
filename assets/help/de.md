@@ -2548,6 +2548,7 @@ In diesem Kapitel:
 - [Ein Dokument öffnen](help:user.money.documents.library) aus der Bibliothek
 - [Eine Ausgabe einreichen](help:user.money.expense) und [eine Ausgabe genehmigen oder ablehnen](help:user.money.expense.approve)
 - [Wiederkehrende Kosten](help:user.money.purchases.recurring): was das Unternehmen seinen Lieferanten regelmäßig zahlt
+- [Daten aus einer Datei übernehmen](help:user.money.from-file): Kunden, Lieferanten, Artikel und Anfangsbestand aus einem anderen Programm
 - [Wie Beträge angezeigt werden](help:user.money.amounts) und [Ihre Finanzen in allen Workspaces](help:user.money.finances)
 - Für Abrechnungsadministrator:innen: [Rechnungsstellung im Überblick](help:user.money.invoicing)
 
@@ -3907,6 +3908,49 @@ Ein direkt erfasster Auftrag wird von seiner Seite aus abgerechnet. **Abrechnen*
 
 Wird ein Schritt abgelehnt, weil sich der Auftrag inzwischen geändert hat, wird er neu gelesen und Sie versuchen es noch einmal; kam keine Antwort, wird dieselbe Anfrage erneut gesendet und der Server beantwortet sie nur einmal.
 
+### Daten aus einer Datei übernehmen
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Sie kommen von einem anderen Programm und möchten Kunden, Lieferanten und Waren hier haben, ohne sie einzeln einzutippen.
+
+<!-- image: user-money-from-file -->
+
+**Schritte**
+
+1. Öffnen Sie **Stammdaten** und tippen Sie auf [Daten aus einer Datei übernehmen](app:/settings/master-data/files).
+2. Tippen Sie auf der Karte dessen, was Sie übernehmen, auf **Vorlage holen**.
+3. Schreiben Sie eine Zeile je Eintrag und speichern Sie die Tabelle als Excel-Datei (.xlsx) oder als CSV.
+4. Tippen Sie auf derselben Karte auf **Datei wählen** und wählen Sie Ihre Tabelle.
+5. Tippen Sie auf die Schaltfläche, die sagt, wie viele Zeilen gelesen wurden, zum Beispiel **8 Zeilen prüfen**.
+6. Lesen Sie das Ergebnis: was übernommen werden kann, was schon da ist und welche Zeilen abgelehnt sind. Geschrieben ist noch nichts.
+7. Tippen Sie auf die Schaltfläche, die sagt, wie viele Einträge übernommen werden, zum Beispiel **6 Kunden übernehmen** oder **5 Artikel in den Bestand übernehmen**.
+
+<!-- image: user-money-from-file-checked -->
+
+<!-- image: user-money-from-file-checked--wide -->
+
+**Die Reihenfolge.** Die Seite zeigt vier Arten in der Reihenfolge, in der Sie sie übernehmen: **Kunden**, **Lieferanten**, **Artikel**, **Anfangsbestand**. Die Artikel kommen vor dem Bestand, weil eine Bestandszeile ihren Artikel mit seiner Nummer im alten System nennt.
+
+**Die Vorlage.** Ihre erste Zeile benennt die Spalten; lassen Sie sie, wie sie ist. Die zwei Zeilen darunter beginnen mit # und werden nicht gelesen: die Titel in Ihrer Sprache und ein Beispiel. Schreiben Sie Ihre eigenen Zeilen darunter.
+
+**Abgelehnte Zeilen.** Jede sagt, warum, zum Beispiel weil ein Name fehlt oder eine Nummer zweimal vorkommt. Die anderen Zeilen lassen sich ohne sie übernehmen. **Abgelehnte Zeilen speichern** gibt Ihnen eine Tabelle nur mit diesen Zeilen, jede mit ihrer Zeile in Ihrer Datei und dem Grund. Korrigieren Sie sie dort und übernehmen Sie diese Tabelle wie jede andere.
+
+**Alte und neue Nummern.** Sind Kunden, Lieferanten oder Artikel übernommen, gibt Ihnen **Alte und neue Nummern speichern** eine Tabelle mit der Nummer im alten System neben der Nummer von jetzt. Bei einem Artikel ist das der Barcode.
+
+**Eine Datei zurücknehmen.** Öffnen Sie die Datei unter **Bisherige Dateien** und wählen Sie **Mehr** → **Diese Datei zurücknehmen**. Die App fragt **Diese Datei zurücknehmen?** und sagt, was geschieht. Wählen Sie **Zurücknehmen** oder **So lassen**. Kunden und Lieferanten kommen ins Archiv, Artikel werden ausgeschaltet, und Mengen verlassen das Lager wieder mit einer eigenen Bewegung. Es wird nichts gelöscht, und dieselbe Datei kann wieder übernommen werden. Solange einer der Einträge verwendet wird, zum Beispiel ein Kunde mit einer Rechnung, wird die Datei nicht zurückgenommen, und die Seite listet auf, was im Weg steht.
+
+**Gut zu wissen**
+
+- Sie sehen die Karten dessen, was Sie auch von Hand anlegen dürfen: Kunden mit **Rechnungskunden verwalten**, Lieferanten mit **Lieferantenrechnungen erfassen**, Artikel mit **Waren ein- und auslagern**, den Anfangsbestand mit diesem Recht und **Bestandskorrekturen genehmigen**.
+- Mitglieder, Buchungen, Rechnungen und Preislisten werden nicht aus einer Datei übernommen, und die Spalten sind die der Vorlage.
+- Eine Datei hat üblicherweise höchstens 10.000 Zeilen; teilen Sie eine längere auf. Was in den Zeilen steht, bleibt üblicherweise 30 Tage auf dem Server; danach bleiben nur die Nummer im alten System, das Ergebnis und der Eintrag. Wer **Workspace-Einstellungen bearbeiten** hat, ändert beides unter [Workspace](app:/workspace-settings?section=business): **Zeilen einer Datei aus einem anderen System** und **Tage, die die Werte einer solchen Datei bleiben**.
+- Bricht die Verbindung ab, geht nichts verloren: **Fortfahren** macht dort weiter, wo es aufgehört hat, und nichts wird doppelt übernommen.
+
+> **Tipp** In der Demo bringt **Beispiel nehmen** auf jeder Karte eine Tabelle, die schon ausgefüllt ist.
+
+**Siehe auch:** [Stammdaten](help:user.workspace.settings.master-data) · [Lager](help:user.money.stock)
+
 ### Lager
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -5201,6 +5245,8 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 
 - Sie sehen eine Karte nur, wenn Sie ihren Bildschirm öffnen dürfen: Ihre Funktion ist eingeschaltet und Sie haben ihre Berechtigung.
 - Eine Anzahl, die nicht gelesen werden kann, sagt es, mit **Erneut versuchen**; sie wird nie als 0 angezeigt.
+
+**Siehe auch:** [Daten aus einer Datei übernehmen](help:user.money.from-file)
 
 #### Maße und Steuern
 
@@ -9739,6 +9785,8 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 1. Öffnen Sie [Workspace](app:/workspace-settings?section=business) oder den Schritt **Name, Land und Zeitzone** des Einrichtungsassistenten.
 2. Tippen Sie auf **Was für ein Unternehmen ist es?** und wählen Sie eine Art. Ist das Unternehmen mehreres, kreuzen Sie unter **Es ist auch … (optional)** weitere Arten an.
 3. Lesen Sie die beiden Listen **Kommt dazu** und **Fällt weg**. Jede Zeile ist angekreuzt: Nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten. Was eine Zeile braucht oder was mit ihr wegfällt, steht darunter. Ein **Laden** wählt hier auch seine Art. Tippen Sie dann auf **Das nehmen**.
+
+**Listen aus einem anderen Programm?** Das fragt der Einrichtungsassistent an seinem Ende, wenn Sie etwas übernehmen dürfen. Von dort geht es zu [Daten aus einer Datei übernehmen](app:/settings/master-data/files): Ihre Kunden, Lieferanten und Waren kommen aus Tabellen, und jede Zeile wird geprüft, bevor etwas geschrieben wird ([so geht es](help:user.money.from-file)). Rechnungen, die Ihre Kunden noch nicht bezahlt haben, werden nicht übernommen. Ziehen Sie sie im alten System ein, bis sie bezahlt sind; in DesKilo beginnen Sie mit einer leeren Liste der Rechnungen.
 
 **Gut zu wissen**
 

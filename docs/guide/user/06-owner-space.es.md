@@ -652,6 +652,8 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 - Solo ve una tarjeta si puede abrir su pantalla: su función está activada y tiene su permiso.
 - Un número que no se puede leer lo dice, con **Reintentar**; nunca se muestra como 0.
 
+**Véase también:** [Importar datos de un archivo](help:user.money.from-file)
+
 <!-- anchor: user.workspace.master-data.measures -->
 #### Medidas e impuestos
 
