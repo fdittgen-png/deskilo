@@ -398,6 +398,7 @@ class _OpeningState extends ConsumerState<_Opening> {
           return Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(
+              // content-fit: the fields of one line stay close enough to be read as a row
               constraints: const BoxConstraints(maxWidth: _widest),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
