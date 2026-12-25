@@ -23,6 +23,7 @@ import 'demo_spaces.dart';
 import 'seed/demo_billing_customer_seed.dart' show demoKesslerCustomerId;
 import 'seed/demo_session_facts.dart' show demoStudioARoomId, demoTreatmentRoomId;
 import 'seed/demo_space_seed.dart';
+import 'seed/demo_studio_given_by.dart' show demoStudioDaliaId;
 
 /// The time zone the Demo's home space counts its rental units in.
 const _timezone = 'Europe/Paris';
@@ -33,7 +34,7 @@ const Duration _lastInstant = Duration(seconds: 1);
 /// [_timezone] as the clock the days of a rental are counted on.
 tz.Location get _location => tz.timeZoneDatabase.locations[_timezone] ?? tz.UTC;
 
-/// Studio Brighton's rate cards, in pence: one price an hour for each room it hires out.
+/// Studio Brighton's rate cards for everybody, in pence: one price an hour for each room it hires out.
 final demoStudioRates = <PriceRuleLine>[
   for (final (room, price) in const [(demoTreatmentRoomId, 1800), (demoStudioARoomId, 3000)])
     PriceRuleLine(
@@ -42,6 +43,18 @@ final demoStudioRates = <PriceRuleLine>[
       unit: PriceUnit.hour,
       priceMinor: price,
     ),
+];
+
+/// What Dalia pays for a room she hires for clients of her own: she is a member of the studio, and has the member's rate, in
+/// pence an hour, where everybody else pays [demoStudioRates].
+const demoStudioMemberRates = <PriceRuleLine>[
+  PriceRuleLine(
+    id: 'demo-rate-member-dalia',
+    place: (kind: RentalPlaceKind.sessionRoom, id: demoTreatmentRoomId),
+    practitionerId: demoStudioDaliaId,
+    unit: PriceUnit.hour,
+    priceMinor: 1200,
+  ),
 ];
 
 final _made = Expando<Map<DemoSpaceKey, FakeRentalSeriesRepository>>('demo rentals');
@@ -255,7 +268,9 @@ FakeRentalSeriesRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey ke
       }
       if (key.id == demoStudioSpaceId) {
         // the rooms the studio hires out to the practitioners who give their own classes there
-        rentals.prices.addAll([for (final line in demoStudioRates) (workspaceId: key.id, line: line)]);
+        rentals.prices.addAll([
+          for (final line in demoStudioRates.followedBy(demoStudioMemberRates)) (workspaceId: key.id, line: line),
+        ]);
       }
       return rentals;
     });

@@ -2,26 +2,40 @@
 //
 // Studio Brighton gives two activities in the Demo, yoga with Pilates and French, each with its own room, people, prices
 // and passes. A class says who gives it in the word of its activity, a private French lesson is given in the language room
-// alone, the passes stand under the activity they are for, and each pays for its own classes. On a phone (390) and at the
-// desk (1440).
+// alone, the passes stand under the activity they are for, and each pays for its own classes. Two practitioners hire a room:
+// Dalia, a member who teaches there, at the member's rate, Emil, who has a business of his own, at the rate for everybody.
+// On a phone (390) and at the desk (1440).
+import 'dart:async';
+
+import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
+import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
-import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show demoStudioHeldBy;
+import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_studio_history_money.dart' show demoStudioHistoryOf;
+import 'package:deskilo/core/demo/seed/demo_studio_seed.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/core/time/workspace_calendar.dart' show workspaceLocationOf;
 import 'package:deskilo/features/money/domain/service_item.dart';
+import 'package:deskilo/features/money/domain/space_rental.dart';
 import 'package:deskilo/features/money/providers/service_category_providers.dart';
+import 'package:deskilo/features/money/providers/space_rental_providers.dart' show spaceRentalRepositoryProvider;
 import 'package:deskilo/features/sessions/providers/class_price_providers.dart' show classPricesProvider;
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:timezone/timezone.dart' as tz;
 
+import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/demo_studio.dart';
 
 const _yoga = 'Yoga Flow', _mat = 'Pilates Mat', _french = 'French for beginners', _lesson = 'Private French lesson';
@@ -69,6 +83,52 @@ Future<({ProviderContainer read, DemoFixture fixture})> _studio() async {
 /// The service of the studio called [name].
 ServiceItem _service(DemoFixture fixture, String name) =>
     fixture.space(DemoSpaceKey.studio).money.services.singleWhere((s) => s.name == name);
+
+/// Taps [finder] once it can be seen.
+Future<void> _tap(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+/// The rooms of the studio as [practitionerId] asks for them, at the studio's [rates] and over what it has [kept].
+InMemorySessionRoomHire _roomsFor(String practitionerId, InMemorySessionRoomHire kept, List<PriceRuleLine> rates) =>
+    demoRoomHire(
+      caller: (_) => (manages: false, reserves: true, practitionerId: practitionerId),
+      now: () => kTestNow,
+      wall: (at) => tz.TZDateTime.from(at, workspaceLocationOf(demoStudioZone)),
+      store: kept.reservations.store,
+      hiredOut: (
+        terms: (_) => demoHireRules('GBP', demoStudioZone),
+        lines: (_) async => rates,
+        finance: (_) => false,
+        kept: kept.store,
+        issue: null,
+        bills: (_) => false,
+      ),
+    );
+
+/// Opens the own rooms of the member [memberId] of the studio, who asks for [rooms].
+Future<void> _asPractitioner(WidgetTester tester, String memberId, InMemorySessionRoomHire rooms) async {
+  final studio = FakeWorkspaceRepository(workspaces: [demoStudioSpace()]);
+  seedStudioPeople(studio, kTestNow);
+  studio
+    ..serverDefaultWorkspaceId = demoStudioSpaceId
+    ..myMember = studio.otherMembers.singleWhere((m) => m.id == memberId);
+  await tester.pumpWidget(ProviderScope(
+    key: UniqueKey(),
+    overrides: [
+      ...standardTestOverrides(workspace: studio, sessionRoomReservations: rooms),
+      enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+      myPermissionsProvider.overrideWithValue({WorkspacePermission.reserveRooms}),
+    ],
+    child: const DeskiloApp(),
+  ));
+  await tester.pumpAndSettle();
+  unawaited(GoRouter.of(tester.element(find.byType(Scaffold).first)).push(Routes.sessionMyRooms));
+  await tester.pumpAndSettle();
+}
 
 void main() {
   for (final size in const [Size(390, 844), Size(1440, 1000)]) {
@@ -128,6 +188,65 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  for (final size in const [Size(390, 844), Size(1440, 1000)]) {
+    testWidgets('at ${size.width.toInt()} Dalia hires a room at the member\'s rate, Emil at the rate for everybody', (tester) async {
+      tester.view
+        ..physicalSize = size
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      // Ada's studio: its rates, what is reserved there and at which price
+      final outer = await enterDemoStudio(tester);
+      final ada = await pumpDemoStudio(tester, outer);
+      final kept = ada.read(sessionRoomReservationPortProvider) as InMemorySessionRoomHire;
+      final rates = await ada.read(spaceRentalRepositoryProvider).lines(demoStudioSpaceId);
+
+      final hired = <(String, String, String, int)>[];
+      for (final (memberId, practitionerId, price, weeks) in const [
+        (demoStudioDaliaMemberId, 'demo-studio-dalia', 1200, 1),
+        (demoStudioEmilMemberId, 'demo-studio-emil', 1800, 2),
+      ]) {
+        // what is reserved now, not what the studio starts with
+        List<RoomHoldDetails> reserved() => [
+          for (final k in kept.reservations.store.kept)
+            if (k.details.reservationId.startsWith('room-reservation-')) k.details,
+        ];
+        final before = {for (final r in reserved()) r.reservationId};
+        await _asPractitioner(tester, memberId, _roomsFor(practitionerId, kept, rates));
+        for (var n = 0; n < weeks; n++) {
+          await _tap(tester, _key('my-rooms-week-after'));
+        }
+        await _tap(tester, _key('room-reserve-open'));
+        await _tap(tester, _key('room-reserve-purpose-own_work'));
+        await _tap(tester, _key('room-reserve-room-$demoTreatmentRoomId'));
+        expect(find.descendant(of: _key('room-hire-price'), matching: find.text('Price: £${price ~/ 100}.00')), findsOneWidget,
+            reason: practitionerId);
+        await _tap(tester, _key('room-reserve-submit'));
+
+        final made = reserved().singleWhere((r) => !before.contains(r.reservationId));
+        expect(made.practitionerId, practitionerId);
+        hired.add((made.reservationId, practitionerId, memberId, price));
+      }
+
+      // Ada reads both prices with the reservations, and whom each is invoiced to
+      final again = await pumpDemoStudio(tester, outer);
+      final hire = again.read(sessionRoomHirePortProvider);
+      for (final (reservationId, practitionerId, memberId, price) in hired) {
+        final terms = (await hire.record(demoStudioSpaceId, reservationId)).terms!;
+        expect((terms.unit, terms.units, terms.unitPriceMinor, terms.amountMinor), (PriceUnit.hour, 1, price, price));
+        expect(kept.store.customers[practitionerId], memberId, reason: 'the member the room is invoiced to');
+      }
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  test('a price asked for nobody in particular is the rate for everybody, never the member\'s', () async {
+    final (:read, fixture: _) = await _studio();
+    final from = DateTime.utc(2027, 3, 1, 9);
+    final quote = await read.read(spaceRentalRepositoryProvider).quote(demoStudioSpaceId,
+        (kind: RentalPlaceKind.sessionRoom, id: demoTreatmentRoomId), from, from.add(const Duration(hours: 2)));
+    expect((quote!.unitPriceMinor, quote.amountMinor), (1800, 3600));
+  });
 
   for (final (pass, yoga, french) in const [
     (_frenchPass, false, true),

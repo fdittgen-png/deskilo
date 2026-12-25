@@ -155,7 +155,8 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
       final here = at;
       final own = [
         for (final p in prices)
-          if (p.workspaceId == workspaceId && p.line.place.id == here.id) p.line,
+          // a line of one practitioner is their price alone: the server quotes it to nobody else
+          if (p.workspaceId == workspaceId && p.line.place.id == here.id && p.line.practitionerId == null) p.line,
       ];
       if (own.isNotEmpty || !takesParent.contains((workspaceId: workspaceId, placeId: here.id))) return own;
       at = parentOf?.call(here) ?? _parents[here.id];
