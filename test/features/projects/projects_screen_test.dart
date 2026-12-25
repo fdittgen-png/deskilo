@@ -40,7 +40,7 @@ void main() {
 
     await _openProject(tester);
     expect(
-      find.text(en.projectsProgress('1.50', '10', '170.00', '1000')),
+      find.text(en.projectsProgress('1.50', '10', '€170.00', '€1,000.00')),
       findsOneWidget,
     );
     expect(find.text(en.projectsEntryTitle('Time', 'Design')), findsOneWidget);

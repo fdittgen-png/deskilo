@@ -63190,11 +63190,11 @@ abstract class AppLocalizations {
   /// **'+ {kind}'**
   String projectsAddKind(String kind);
 
-  /// Shown under a project amount field whose value is not a positive amount with up to two decimals.
+  /// Shown under a project amount field whose value is not a positive amount, or has more decimals than the currency; decimals is how many it may have.
   ///
   /// In en, this message translates to:
-  /// **'Use a positive amount with up to two decimals'**
-  String get projectsAmount;
+  /// **'{decimals, plural, =0{Enter a positive whole amount} one{Enter a positive amount with at most 1 decimal} other{Enter a positive amount with at most {decimals} decimals}}'**
+  String projectsAmount(int decimals);
 
   /// A project whose category text, kept from before, names none of the service categories.
   ///
@@ -63268,6 +63268,12 @@ abstract class AppLocalizations {
   /// **'Loading customers…'**
   String get projectsCustomersLoading;
 
+  /// Shown under the day of a new entry that lies before the start or after the end of its project.
+  ///
+  /// In en, this message translates to:
+  /// **'This day is outside the dates of the project'**
+  String get projectsDayOutside;
+
   /// Shown when the draft of a project entry could not be opened.
   ///
   /// In en, this message translates to:
@@ -63316,6 +63322,12 @@ abstract class AppLocalizations {
   /// **'{cost} ({supplier})'**
   String projectsEntryCostOf(String cost, String supplier);
 
+  /// Shown in the form of a new entry when it was already saved with other values and a sales invoice or a supplier bill was made from it since.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry was saved before and is already on an invoice or a bill. Your change was not saved.'**
+  String get projectsEntryOnDocument;
+
   /// How the price of a time entry comes about
   ///
   /// In en, this message translates to:
@@ -63327,6 +63339,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{kind} · {label}'**
   String projectsEntryTitle(String kind, String label);
+
+  /// Shown when an event of a project is to become billable time and that was already done, by another person or before.
+  ///
+  /// In en, this message translates to:
+  /// **'This event is already logged as time.'**
+  String get projectsEventLogged;
 
   /// What a project may come to, before VAT
   ///
@@ -63502,6 +63520,12 @@ abstract class AppLocalizations {
   /// **'New supplier'**
   String get projectsNewSupplier;
 
+  /// Shown when the connection was lost while a project, an entry or an invoice draft was being saved. What was typed stays in the form.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came, so we do not know whether this was saved. Try again: nothing is saved twice.'**
+  String get projectsNoAnswer;
+
   /// Stands for a value a project or entry does not have (no customer, no price).
   ///
   /// In en, this message translates to:
@@ -63638,6 +63662,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Projects · {currency}'**
   String projectsTitle(String currency);
+
+  /// Shown under a number field of a project or an entry whose value is larger than can be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'This number is too large'**
+  String get projectsTooLarge;
+
+  /// Shown under a name or a category of a project that is longer than can be saved; count is the longest length.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{At most {count} character} other{At most {count} characters}}'**
+  String projectsTooLong(int count);
 
   /// Shown when the projects could not be read for a reason other than the connection.
   ///

@@ -14,6 +14,7 @@ import '../../../core/ui/kit/field_pair.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/project.dart';
+import '../domain/project_amount.dart';
 import '../domain/project_rules.dart';
 import 'project_editor_state.dart';
 import 'project_form_fields.dart';
@@ -69,17 +70,16 @@ Widget _cost(AppLocalizations l10n, ProjectEditorState editor) => projectNumberF
 /// The rates used on the project, one tap filling the work type and price.
 Widget _rates(AppLocalizations l10n, ProjectEditorState editor) => Wrap(
   children: [
-    for (final e in projectRates(
-      editor.request.scope.book.entriesOf(editor.project),
-    ))
-      ActionChip(
-        key: ValueKey('project-rate-${e.id}'),
-        label: Text(l10n.projectsRate(e.label, projectNumberInput(e.sell ?? 0))),
-        onPressed: () {
-          editor.fields[ProjectField.label].text = e.label;
-          editor.fields[ProjectField.sell].text = projectNumberInput(e.sell ?? 0);
-        },
-      ),
+    for (final e in projectRates(editor.request.scope.book.entriesOf(editor.project)))
+      if (e.sell case final price?)
+        ActionChip(
+          key: ValueKey('project-rate-${e.id}'),
+          label: Text(l10n.projectsRate(e.label, projectAmountText(price))),
+          onPressed: () {
+            editor.fields[ProjectField.label].text = e.label;
+            editor.fields[ProjectField.sell].text = projectAmountText(price);
+          },
+        ),
   ],
 );
 

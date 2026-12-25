@@ -9,7 +9,10 @@ import '../../../core/ids/request_id.dart';
 import '../../../core/time/workspace_calendar.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
+import '../application/project_filing.dart';
+import '../application/project_refusal.dart';
 import '../domain/project.dart';
+import '../domain/project_amount.dart';
 import '../domain/project_dates.dart';
 import '../domain/project_draft.dart';
 import '../domain/project_rules.dart';
@@ -63,7 +66,10 @@ class ProjectEditorRequest {
 
 /// What the editor holds while it is open: the typed fields and the choices.
 class ProjectEditorState {
-  ProjectEditorState(this.request, this.calendar) : day = request.day, project = request.scope.active {
+  ProjectEditorState(this.request, this.calendar, {required this.decimals})
+    : filing = ProjectFiling(request.id),
+      day = request.day,
+      project = request.scope.active {
     final changed = request.project;
     if (changed != null) _fill(changed);
     final event = request.event;
@@ -76,6 +82,15 @@ class ProjectEditorState {
   }
 
   final ProjectEditorRequest request;
+
+  /// The decimals of the business's currency: the most an amount may have.
+  final int decimals;
+
+  /// What earlier presses of Save came to, kept while the form is open.
+  final ProjectFiling filing;
+
+  /// The fields the server refused at the last press of Save, by their key.
+  FieldErrors refused = const {};
 
   /// The business's calendar, from its context: a start and its wall time are on its clock.
   final WorkspaceCalendar? calendar;
@@ -124,7 +139,7 @@ class ProjectEditorState {
       fields[ProjectField.hours].text = projectNumberInput(h);
     }
     if (p.budget case final b?) {
-      fields[ProjectField.budget].text = projectNumberInput(b);
+      fields[ProjectField.budget].text = projectAmountText(b);
     }
   }
 
@@ -196,7 +211,7 @@ class ProjectEditorState {
     final cost = fields[ProjectField.cost];
     if (kind != ProjectKind.time || cost.text != _suggestedCost) return;
     final last = id == null ? null : request.scope.book.lastHourlyCost(id, project: project);
-    cost.text = _suggestedCost = last == null ? '' : projectNumberInput(last);
+    cost.text = _suggestedCost = last == null ? '' : projectAmountText(last);
   }
 
   /// Whether the last day lies before the first.
@@ -220,9 +235,9 @@ class ProjectEditorState {
   /// customer was archived since is given another.
   FieldErrors problems(AppLocalizations l10n, {Set<String>? customers}) {
     final errors = <String, String>{};
-    void check(String key, {bool optional = false, bool whole = false, bool money = false}) {
-      final problem = projectFieldProblem(fields[key].text, optional: optional, whole: whole, money: money);
-      if (problem != null) errors[key] = projectProblemText(l10n, problem);
+    void check(String key, {bool optional = false, bool whole = false, int? decimals}) {
+      final problem = projectFieldProblem(fields[key].text, optional: optional, whole: whole, decimals: decimals);
+      if (problem != null) errors[key] = projectProblemText(l10n, problem, decimals: decimals ?? 0);
     }
 
     check(ProjectField.label);
@@ -240,9 +255,9 @@ class ProjectEditorState {
       if (customer == null || customers?.contains(customer) == false) {
         errors[ProjectField.customer] = l10n.projectsChooseCustomer;
       }
-      check(ProjectField.budget, optional: true, money: true);
+      check(ProjectField.budget, optional: true, decimals: decimals);
       check(ProjectField.duration, optional: true, whole: true);
-      check(ProjectField.hours, optional: true, money: true);
+      check(ProjectField.hours, optional: true, decimals: _hourDecimals);
     }
     if (kind == ProjectKind.event && project == null) {
       errors[ProjectField.project] = l10n.projectsChooseProject;
@@ -250,15 +265,64 @@ class ProjectEditorState {
     if (timed && readProjectMinutes(fields.text(ProjectField.minutes)) == null) {
       errors[ProjectField.minutes] = l10n.projectsTimeUnread;
     }
-    if (sold) check(ProjectField.sell, money: true);
+    if (sold) check(ProjectField.sell, decimals: decimals);
     // a cost is somebody's: the person's own work has none
     if (supplier == null && (kind == ProjectKind.partner || costed && (!sold || _amount(ProjectField.cost) != null))) {
       errors[ProjectField.supplier] = l10n.projectsChooseSupplier;
     }
-    if (costed) check(ProjectField.cost, optional: supplier == null, money: true);
+    if (costed) check(ProjectField.cost, optional: supplier == null, decimals: decimals);
     if (!timeValid) errors[ProjectField.at] = l10n.projectsTimeInvalid;
     return errors;
   }
+
+  /// The field [refusal] is about and what to say under it; empty when the form shows no such field.
+  FieldErrors refusalAt(AppLocalizations l10n, ProjectRefusal? refusal) {
+    final key = _fieldOf[refusal?.field];
+    if (refusal == null || key == null) return const {};
+    final text = _refusalText(l10n, key, refusal);
+    return text == null ? const {} : {key: text};
+  }
+
+  /// The server's names of what a person types, and the field each is typed in.
+  static const _fieldOf = {
+    RefusedField.title: ProjectField.label,
+    RefusedField.label: ProjectField.label,
+    RefusedField.starts: ProjectField.start,
+    RefusedField.day: ProjectField.start,
+    RefusedField.ends: ProjectField.end,
+    RefusedField.atTime: ProjectField.at,
+    RefusedField.minutes: ProjectField.minutes,
+    RefusedField.hours: ProjectField.hours,
+    RefusedField.budget: ProjectField.budget,
+    RefusedField.sell: ProjectField.sell,
+    RefusedField.cost: ProjectField.cost,
+    RefusedField.costNet: ProjectField.cost,
+    RefusedField.supplier: ProjectField.supplier,
+    RefusedField.category: ProjectField.category,
+  };
+
+  /// What to say of [refusal] under the field [key], in the words the form's own check uses where it has one; null for
+  /// a reason it does not know.
+  String? _refusalText(AppLocalizations l10n, String key, ProjectRefusal refusal) => switch ((key, refusal.reason)) {
+    (ProjectField.minutes, _) => l10n.projectsTimeUnread,
+    (ProjectField.at, _) => l10n.projectsTimeInvalid,
+    (ProjectField.supplier, _) => l10n.projectsChooseSupplier,
+    (ProjectField.start, 'missing') => l10n.dateFieldRequired,
+    (_, 'outside_project') => l10n.projectsDayOutside,
+    (_, 'missing') => l10n.projectsRequired,
+    (_, 'before_start') => l10n.projectsEndBeforeStart,
+    (_, 'too_long') => l10n.projectsTooLong(_longest(key)),
+    (_, 'too_large') => l10n.projectsTooLarge,
+    (ProjectField.hours, 'not_positive') => l10n.projectsAmount(_hourDecimals),
+    (_, 'not_positive' || 'precision') => l10n.projectsAmount(refusal.digits ?? decimals),
+    _ => null,
+  };
+
+  /// The most characters the text field [key] may hold: a category's name, a project's or an entry's.
+  int _longest(String key) => key == ProjectField.category ? 60 : (kind == ProjectKind.project ? 90 : 180);
+
+  /// The decimals planned hours are kept with.
+  static const _hourDecimals = 2;
 
   String? _amount(String key) {
     final v = fields.text(key);

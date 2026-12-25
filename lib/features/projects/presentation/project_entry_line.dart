@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The line under an entry of a project: its day, what it sells for and how that comes about, and what it costs.
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies, ExactDecimal;
 
 import '../../../core/i18n/app_format.dart';
 import '../../../core/time/workspace_calendar.dart';
@@ -15,7 +15,7 @@ import 'project_words.dart';
 /// it, when the person may see it. A cost from before, which holds the VAT, says so.
 String projectEntryLine(AppLocalizations l10n, AppFormat format, WorkspaceCalendar? calendar, ProjectEntry e, String? supplier) {
   final digits = Currencies.minorDigits(format.currencyCode);
-  String total(num price) => format.money(projectEntryTotal(e, price, digits));
+  String total(ExactDecimal price) => projectMoney(format, projectEntryTotal(e, price, digits));
   final time = e.timed ? projectTimeText(l10n, format, e.minutes) : null;
   final cost = switch ((e.costNet, e.cost)) {
     (final net?, _) => l10n.projectsEntryCost(total(net)),
@@ -26,7 +26,7 @@ String projectEntryLine(AppLocalizations l10n, AppFormat format, WorkspaceCalend
     e.day,
     if (e.atTime != null) projectEntryClock(calendar, e),
     switch ((time, e.sell)) {
-      (final t?, final price?) => l10n.projectsEntrySale(t, format.money(projectMinor(price, digits)), total(price)),
+      (final t?, final price?) => l10n.projectsEntrySale(t, projectMoney(format, price), total(price)),
       (final t, final price) => t ?? (price == null ? null : total(price)),
     },
     if (cost != null && supplier != null) l10n.projectsEntryCostOf(cost, supplier) else ?cost,

@@ -2,9 +2,11 @@
 //
 // The projects of a workspace through `project_work_v1`: the book read, the
 // editor's records filed, an entry billed, removed or its sales draft opened.
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecimal, JsonReader;
 
+import '../../../core/data/retry.dart';
 import '../domain/project.dart';
+import '../domain/project_amount.dart';
 import '../domain/project_dates.dart';
 import '../domain/project_draft.dart';
 import 'project_command.dart';
@@ -16,6 +18,15 @@ class ProjectRepository {
   const ProjectRepository(this._run);
 
   final ProjectCommand _run;
+
+  /// Sends the write [op], and once more at once when the connection dropped before an answer came: the server knows a
+  /// request it has carried out by its id and does it only once.
+  Future<ProjectRow> _send(String workspace, String op, ProjectRow data) => retryTransient(
+    'project $op',
+    () => _run(workspace, op, data),
+    // the shortest delay its jitter can halve
+    delays: const [Duration(milliseconds: 1)],
+  );
 
   /// Every project and every entry the person may see.
   Future<ProjectBook> book(String workspace) async {
@@ -31,7 +42,7 @@ class ProjectRepository {
 
   /// Files a new project.
   Future<void> create(String workspace, ProjectDraft d) =>
-      _run(workspace, 'create', _projectRow(d));
+      _send(workspace, 'create', _projectRow(d));
 
   /// Files the change of the project with the draft's id.
   Future<void> update(String workspace, ProjectDraft d) =>
@@ -55,7 +66,7 @@ class ProjectRepository {
     String workspace,
     ProjectEntryDraft d, {
     required bool converting,
-  }) => _run(workspace, converting ? 'convert' : 'add', {
+  }) => _send(workspace, converting ? 'convert' : 'add', {
     'id': d.id,
     'kind': d.kind.wire,
     'project': d.project,
@@ -70,11 +81,11 @@ class ProjectRepository {
 
   /// Makes the sales draft (and the supplier bill) of [entry].
   Future<void> bill(String workspace, ProjectEntry entry) =>
-      _run(workspace, 'bill', _key(entry));
+      _send(workspace, 'bill', _key(entry));
 
-  /// Removes [entry], which no document was made from yet.
-  Future<void> remove(String workspace, ProjectEntry entry) =>
-      _run(workspace, 'remove', _key(entry));
+  /// Removes the entry [id] of [project], which no document was made from yet.
+  Future<void> remove(String workspace, {required String id, required String? project}) =>
+      _send(workspace, 'remove', {'id': id, 'project': project});
 
   /// The sales draft made from [entry]: the invoice it was issued as, or
   /// the draft itself for the invoice editor.
@@ -90,13 +101,19 @@ class ProjectRepository {
   }
 
   /// Makes one sales draft of the open time and sales of [project] (each a line, named after the project) and
-  /// answers it, for the invoice editor.
-  Future<ProjectDraftOpening> invoice(String workspace, String project) async {
-    final row = await _run(workspace, 'invoice', {'project': project});
+  /// answers it, for the invoice editor. The same [requestId] again answers the draft it made.
+  Future<ProjectDraftOpening> invoice(String workspace, String project, {required String requestId}) async {
+    final row = await _send(workspace, 'invoice', {'project': project, 'request_id': requestId});
     return (issued: JsonReader.of(row, context: _context).stringOrNull('issued'), draft: row);
   }
 
   static ProjectRow _key(ProjectEntry e) => {'id': e.id, 'project': e.project};
+
+  /// The amount under [key], exactly; null when there is none.
+  static ExactDecimal? _amount(JsonReader r, String key) => switch (r.numOrNull(key)) {
+    final n? => projectAmount(n),
+    null => null,
+  };
 
   static Project _project(JsonReader r) => Project(
     id: r.string('id'),
@@ -107,7 +124,7 @@ class ProjectRepository {
     starts: r.string('starts'),
     ends: r.stringOrNull('ends'),
     hours: r.numOrNull('hours'),
-    budget: r.numOrNull('budget'),
+    budget: _amount(r, 'budget'),
   );
 
   static ProjectEntry _entry(JsonReader r) {
@@ -124,9 +141,9 @@ class ProjectRepository {
       minutes: r.intOrNull('minutes') ?? 0,
       atTime: r.dateTimeOrNull('at_time'),
       supplier: r.stringOrNull('supplier'),
-      sell: r.numOrNull('sell'),
-      cost: r.numOrNull('cost'),
-      costNet: r.numOrNull('cost_net'),
+      sell: _amount(r, 'sell'),
+      cost: _amount(r, 'cost'),
+      costNet: _amount(r, 'cost_net'),
       invoice: r.stringOrNull('invoice'),
       bill: r.stringOrNull('bill'),
       recordedBy: r.stringOrNull('created_by_user'),

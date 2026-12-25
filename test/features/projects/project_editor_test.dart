@@ -251,7 +251,7 @@ void main() {
     await _type(tester, 'sell', '80.123');
     await _tap(tester, 'project-editor-save');
     expect(find.text(en.projectsTimeUnread), findsOneWidget);
-    expect(find.text(en.projectsAmount), findsOneWidget);
+    expect(find.text(en.projectsAmount(2)), findsOneWidget);
     expect(door.callsOf('add'), isEmpty);
 
     await _type(tester, 'minutes', '90 min');

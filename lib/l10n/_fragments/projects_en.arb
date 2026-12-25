@@ -219,9 +219,43 @@
   "@projectsRequired": {
     "description": "Shown under a project field that must be filled."
   },
-  "projectsAmount": "Use a positive amount with up to two decimals",
+  "projectsTooLong": "{count, plural, one{At most {count} character} other{At most {count} characters}}",
+  "@projectsTooLong": {
+    "description": "Shown under a name or a category of a project that is longer than can be saved; count is the longest length.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectsTooLarge": "This number is too large",
+  "@projectsTooLarge": {
+    "description": "Shown under a number field of a project or an entry whose value is larger than can be saved."
+  },
+  "projectsDayOutside": "This day is outside the dates of the project",
+  "@projectsDayOutside": {
+    "description": "Shown under the day of a new entry that lies before the start or after the end of its project."
+  },
+  "projectsNoAnswer": "No answer came, so we do not know whether this was saved. Try again: nothing is saved twice.",
+  "@projectsNoAnswer": {
+    "description": "Shown when the connection was lost while a project, an entry or an invoice draft was being saved. What was typed stays in the form."
+  },
+  "projectsEventLogged": "This event is already logged as time.",
+  "@projectsEventLogged": {
+    "description": "Shown when an event of a project is to become billable time and that was already done, by another person or before."
+  },
+  "projectsEntryOnDocument": "This entry was saved before and is already on an invoice or a bill. Your change was not saved.",
+  "@projectsEntryOnDocument": {
+    "description": "Shown in the form of a new entry when it was already saved with other values and a sales invoice or a supplier bill was made from it since."
+  },
+  "projectsAmount": "{decimals, plural, =0{Enter a positive whole amount} one{Enter a positive amount with at most 1 decimal} other{Enter a positive amount with at most {decimals} decimals}}",
   "@projectsAmount": {
-    "description": "Shown under a project amount field whose value is not a positive amount with up to two decimals."
+    "description": "Shown under a project amount field whose value is not a positive amount, or has more decimals than the currency; decimals is how many it may have.",
+    "placeholders": {
+      "decimals": {
+        "type": "int"
+      }
+    }
   },
   "projectsChooseCustomer": "Select a customer",
   "@projectsChooseCustomer": {

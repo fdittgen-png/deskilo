@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies;
 import 'package:flutter/material.dart';
 
 import '../../../core/i18n/format_controller.dart';
@@ -81,8 +82,11 @@ class ProjectDetail extends StatelessWidget {
                 l10n.projectsProgress(
                   format.number(minutes / 60, decimals: 2),
                   project.hours?.toString() ?? l10n.projectsUnlimited,
-                  format.number(projectNetSales(entries), decimals: 2),
-                  project.budget?.toString() ?? l10n.projectsUnlimited,
+                  projectMoney(format, projectNetSales(entries, Currencies.minorDigits(format.currencyCode))),
+                  switch (project.budget) {
+                    final b? => projectMoney(format, b),
+                    null => l10n.projectsUnlimited,
+                  },
                 ),
               ),
             ),

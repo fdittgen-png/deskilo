@@ -6,6 +6,7 @@
 // never a dropped row).
 import 'package:deskilo/features/projects/data/project_repository.dart';
 import 'package:deskilo/features/projects/domain/project.dart';
+import 'package:deskilo/features/projects/domain/project_amount.dart';
 import 'package:deskilo/features/projects/domain/project_dates.dart';
 import 'package:deskilo/features/projects/domain/project_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -28,7 +29,7 @@ ProjectEntry _entry(ProjectKind kind, {int minutes = 60, num? sell}) =>
       label: 'Design',
       day: '2026-12-12',
       minutes: minutes,
-      sell: sell,
+      sell: sell == null ? null : projectAmount(sell),
     );
 
 void main() {
@@ -40,12 +41,12 @@ void main() {
       ProjectFieldProblem.wholeNumber,
     );
     expect(projectFieldProblem('12', whole: true), isNull);
-    expect(projectFieldProblem('1,25', money: true), isNull);
+    expect(projectFieldProblem('1,25', decimals: 2), isNull);
     expect(
-      projectFieldProblem('1.255', money: true),
+      projectFieldProblem('1.255', decimals: 2),
       ProjectFieldProblem.amount,
     );
-    expect(projectFieldProblem('0', money: true), ProjectFieldProblem.amount);
+    expect(projectFieldProblem('0', decimals: 2), ProjectFieldProblem.amount);
     expect(projectNumberText(' 1,5 '), '1.5');
   });
 
@@ -71,7 +72,7 @@ void main() {
       _entry(ProjectKind.event, minutes: 30),
     ];
     expect(projectMinutes(entries), 90);
-    expect(projectNetSales(entries), 170);
+    expect(projectNetSales(entries, 2), projectAmount(170));
   });
 
   test('a period is counted in a unit only where it is a whole number of it', () {
@@ -94,7 +95,7 @@ void main() {
         entries: [entry('t', 'Time', atTime: '2026-12-12T09:00:00Z')],
       );
       final book = await ProjectRepository(door.call).book(ws);
-      expect(book.projects.single.budget, 1000);
+      expect(book.projects.single.budget, projectAmount(1000));
       final time = book.entries.single;
       expect(time.kind, ProjectKind.time);
       expect(time.billable, isTrue);

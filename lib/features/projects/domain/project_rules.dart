@@ -3,10 +3,11 @@
 // The rules of the projects editor and of a project's figures, without
 // widgets: what a typed value must be, which day an editor opens on and
 // what a project adds up to.
-import 'dart:math' as math;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecimal;
 
 import '../../../core/format/decimal_input.dart';
 import 'project.dart';
+import 'project_amount.dart';
 import 'project_dates.dart' show projectDay;
 
 /// What is wrong with one typed value.
@@ -20,23 +21,29 @@ String projectNumberText(String raw) =>
 /// [value] as a field holds it: a whole number without decimals.
 String projectNumberInput(num value) => value == value.roundToDouble() ? '${value.round()}' : '$value';
 
-final _amount = RegExp(r'^\d+([.]\d{1,2})?$');
+final _amount = RegExp(r'^\d+(?:[.](\d+))?$');
+
+/// Whether [text] is a positive amount with at most [decimals] decimals.
+bool _amountFits(String text, int decimals) {
+  final read = _amount.firstMatch(text);
+  return read != null && (read[1]?.length ?? 0) <= decimals && text.contains(RegExp('[1-9]'));
+}
 
 /// The problem of [raw] in a field that must be filled unless [optional],
 /// and must then be a positive whole number ([whole]) or a positive amount
-/// with up to two decimals ([money]); null when it is fine.
+/// with at most [decimals] decimals; null when it is fine.
 ProjectFieldProblem? projectFieldProblem(
   String raw, {
   bool optional = false,
   bool whole = false,
-  bool money = false,
+  int? decimals,
 }) {
   final v = projectNumberText(raw);
   if (v.isEmpty) return optional ? null : ProjectFieldProblem.required;
   if (whole && (int.tryParse(v) ?? 0) <= 0) {
     return ProjectFieldProblem.wholeNumber;
   }
-  if (money && (!_amount.hasMatch(v) || num.parse(v) <= 0)) {
+  if (decimals != null && !_amountFits(v, decimals)) {
     return ProjectFieldProblem.amount;
   }
   return null;
@@ -64,22 +71,16 @@ int projectMinutes(List<ProjectEntry> entries) => entries
     .where((e) => e.kind == ProjectKind.time)
     .fold<int>(0, (n, e) => n + e.minutes);
 
-/// The net sales of [entries]: time at its hourly price, the rest once.
-num projectNetSales(List<ProjectEntry> entries) => entries.fold<num>(
-  0,
-  (n, e) =>
-      n + (e.sell ?? 0) * (e.kind == ProjectKind.time ? e.minutes / 60 : 1),
-);
+/// The net sales of [entries]: the sum of what each of them shows, so the total is the sum of its lines.
+ExactDecimal projectNetSales(List<ProjectEntry> entries, int digits) => projectAmountSum([
+  for (final e in entries)
+    if (e.sell case final price?) projectEntryTotal(e, price, digits),
+]);
 
-/// [price] in the smallest unit of a currency with [digits] decimals.
-int projectMinor(num price, int digits) => (price * math.pow(10, digits)).round();
-
-/// What [entry] comes to at [price], in the smallest unit of a currency with [digits] decimals: a time's price is for an
-/// hour, anything else's for the whole.
-int projectEntryTotal(ProjectEntry entry, num price, int digits) {
-  final unit = projectMinor(price, digits);
-  return entry.kind == ProjectKind.time ? (unit * entry.minutes / 60).round() : unit;
-}
+/// What [entry] comes to at [price] in a currency with [digits] decimals: a time's price is for an hour, anything else's
+/// for the whole. A price from before with more decimals than the currency has keeps them.
+ExactDecimal projectEntryTotal(ProjectEntry entry, ExactDecimal price, int digits) =>
+    entry.kind == ProjectKind.time ? projectTimeAmount(price, entry.minutes, digits) : price;
 
 /// The hourly rates already used on [entries], one per kind of work (the
 /// newest entry's): offered again when time is logged.

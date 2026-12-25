@@ -4,6 +4,8 @@
 // time, sales, purchases and the partners who work on it. Days are the
 // server's `yyyy-mm-dd` strings, so they compare as text.
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecimal;
+
 /// What one editor files: a project, or one kind of entry on a project.
 enum ProjectKind {
   project('Project'),
@@ -62,8 +64,11 @@ class Project {
   /// The last day, included; null while the project is open-ended.
   final String? ends;
 
-  /// The planned hours and the net sales budget; null means no limit.
-  final num? hours, budget;
+  /// The planned hours; null means no limit.
+  final num? hours;
+
+  /// The net sales budget; null means no limit.
+  final ExactDecimal? budget;
 }
 
 /// One entry on a project.
@@ -97,10 +102,10 @@ class ProjectEntry {
   final String? supplier;
 
   /// The customer's price before VAT, per hour for time.
-  final num? sell;
+  final ExactDecimal? sell;
 
   /// What the supplier asks, per hour for time: [costNet] before VAT, or [cost] with VAT on an entry from before.
-  final num? cost, costNet;
+  final ExactDecimal? cost, costNet;
 
   /// The sales draft and the supplier bill made from it, once made.
   final String? invoice, bill;
@@ -136,7 +141,7 @@ class ProjectBook {
       entries.where((e) => e.project == project).toList();
 
   /// What [supplier] asked last for an hour before VAT: on [project] when there is such an entry, else on any.
-  num? lastHourlyCost(String supplier, {required String? project}) {
+  ExactDecimal? lastHourlyCost(String supplier, {required String? project}) {
     final costs = [
       for (final e in entries)
         if (e.kind == ProjectKind.time && e.supplier == supplier && e.costNet != null) e,

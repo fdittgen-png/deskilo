@@ -6,6 +6,7 @@
 import '../data/project_repository.dart';
 import '../domain/project.dart';
 import '../domain/project_draft.dart';
+import 'project_filing.dart';
 
 /// The projects' acts in one workspace, over [_repository].
 class ProjectActions {
@@ -13,9 +14,9 @@ class ProjectActions {
 
   final ProjectRepository _repository;
 
-  /// Files [draft] as a new project.
-  Future<void> create(String workspace, ProjectDraft draft) =>
-      _repository.create(workspace, draft);
+  /// Files [draft] as a new project; [filing] knows what earlier presses of Save came to.
+  Future<void> create(String workspace, ProjectDraft draft, ProjectFiling filing) =>
+      filing.project(_repository, workspace, draft);
 
   /// Files what [draft] changes of [opened], the project its form opened on. The project is read once more first, so a
   /// field the person left alone is filed as it stands now, not as it stood when the form opened. When it cannot be
@@ -25,13 +26,13 @@ class ProjectActions {
     await _repository.update(workspace, draft.changedOn(opened: opened, now: now));
   }
 
-  /// Files [draft] as a new entry, or ([converting]) as the time the
-  /// scheduled event with its id becomes.
-  Future<void> add(
-    String workspace,
-    ProjectEntryDraft draft, {
-    required bool converting,
-  }) => _repository.add(workspace, draft, converting: converting);
+  /// Files [draft] as a new entry; [filing] knows what earlier presses of Save came to.
+  Future<void> add(String workspace, ProjectEntryDraft draft, ProjectFiling filing) =>
+      filing.entry(_repository, workspace, draft);
+
+  /// Files [draft] as the time the scheduled event with its id becomes.
+  Future<void> convert(String workspace, ProjectEntryDraft draft) =>
+      _repository.add(workspace, draft, converting: true);
 
   /// Makes the draft documents of [entry].
   Future<void> bill(String workspace, ProjectEntry entry) =>
@@ -39,11 +40,12 @@ class ProjectActions {
 
   /// Removes [entry], which no document was made from yet.
   Future<void> remove(String workspace, ProjectEntry entry) =>
-      _repository.remove(workspace, entry);
+      _repository.remove(workspace, id: entry.id, project: entry.project);
 
-  /// One sales draft of the open time and sales of [project], to review in the invoice editor.
-  Future<ProjectDraftOpening> invoice(String workspace, String project) =>
-      _repository.invoice(workspace, project);
+  /// One sales draft of the open time and sales of [project], to review in the invoice editor. Asked again under the same
+  /// [requestId] it is the same draft.
+  Future<ProjectDraftOpening> invoice(String workspace, String project, {required String requestId}) =>
+      _repository.invoice(workspace, project, requestId: requestId);
 
   /// The sales draft of [entry], or the invoice it was issued as.
   Future<ProjectDraftOpening> draft(String workspace, ProjectEntry entry) =>

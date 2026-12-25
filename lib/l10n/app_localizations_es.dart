@@ -41127,8 +41127,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get projectsAmount =>
-      'Use un importe positivo con dos decimales como máximo';
+  String projectsAmount(int decimals) {
+    String _temp0 = intl.Intl.pluralLogic(
+      decimals,
+      locale: localeName,
+      other:
+          'Introduzca un importe positivo con $decimals decimales como máximo',
+      one: 'Introduzca un importe positivo con 1 decimal como máximo',
+      zero: 'Introduzca un importe entero positivo',
+    );
+    return '$_temp0';
+  }
 
   @override
   String projectsCategoryNotListed(String category) {
@@ -41171,6 +41180,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsCustomersLoading => 'Cargando clientes…';
 
   @override
+  String get projectsDayOutside =>
+      'Este día queda fuera de las fechas del proyecto';
+
+  @override
   String get projectsDraftUnavailable =>
       'Borrador no disponible. Compruebe las facturas emitidas.';
 
@@ -41210,6 +41223,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get projectsEntryOnDocument =>
+      'Esta entrada se guardó antes y ya figura en una factura. Su cambio no se ha guardado.';
+
+  @override
   String projectsEntrySale(String time, String price, String total) {
     return '$time × $price = $total';
   }
@@ -41218,6 +41235,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String projectsEntryTitle(String kind, String label) {
     return '$kind · $label';
   }
+
+  @override
+  String get projectsEventLogged =>
+      'Este evento ya está registrado como tiempo.';
 
   @override
   String get projectsFieldBudget => 'Presupuesto sin IVA';
@@ -41313,6 +41334,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsNewSupplier => 'Nuevo proveedor';
 
   @override
+  String get projectsNoAnswer =>
+      'No llegó ninguna respuesta, así que no sabemos si se ha guardado. Inténtelo de nuevo: nada se guarda dos veces.';
+
+  @override
   String get projectsNoValue => '—';
 
   @override
@@ -41400,6 +41425,20 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String projectsTitle(String currency) {
     return 'Proyectos · $currency';
+  }
+
+  @override
+  String get projectsTooLarge => 'Este número es demasiado grande';
+
+  @override
+  String projectsTooLong(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count caracteres como máximo',
+      one: '$count carácter como máximo',
+    );
+    return '$_temp0';
   }
 
   @override
