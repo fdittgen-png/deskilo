@@ -6,15 +6,17 @@
 // later. Absent when that supplier already has a live contract of that amount and rhythm, for a bill not recorded from a debit, for a
 // bill not approved, and without the form's own gate (scheduled expenses on, managePurchases held).
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/features/money/domain/bank/bank_line_parts.dart';
 import 'package:deskilo/features/money/domain/business_contract.dart';
 import 'package:deskilo/features/money/domain/expense_schedule.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_recurring_offer.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
-import 'package:deskilo/features/money/providers/expense_category_providers.dart';
 import 'package:deskilo/features/money/providers/expense_schedule_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/premises_lease_providers.dart';
+import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -104,6 +106,8 @@ Future<void> _pump(
         scheduleSuppliersProvider(workspace.id).overrideWith((ref) async => const [_phone]),
         suppliersProvider(workspace.id).overrideWith((ref) async => const [_phone]),
         purchaseBankLinesProvider.overrideWith((ref, key) async => lines ?? _debit),
+        purchaseRepositoryProvider.overrideWithValue(_OneBill(detail)),
+        leaseCommitmentRepositoryProvider.overrideWithValue(money.contractPeriods),
       ],
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -115,6 +119,16 @@ Future<void> _pump(
     ),
   );
   await tester.pumpAndSettle();
+}
+
+/// The purchases of a business that has this one bill.
+class _OneBill extends FakePurchaseRepository {
+  _OneBill(this.bill);
+
+  final PurchaseDetail bill;
+
+  @override
+  Future<PurchaseDetail> fetchDetail(String workspaceId, String purchaseId) async => bill;
 }
 
 final _offer = find.byKey(const ValueKey('purchase-recurring-offer'));
@@ -164,6 +178,32 @@ void main() {
     expect(_offer, findsNothing);
     await _pump(tester, DemoMoney(), managePurchases: false);
     expect(_offer, findsNothing);
+  });
+
+  testWidgets('for a running contract of another amount the bill is matched to its period, and no second contract is made', (
+    tester,
+  ) async {
+    final money = DemoMoney();
+    money.expenseSchedules.add(_contract(3990));
+    for (final month in [10, 11, 12]) {
+      money.contractPeriods.addPeriod(
+        'contract-9',
+        scheduleId: 'contract-9',
+        dueOn: DateTime(2026, month, 3),
+        cents: 3990,
+        label: 'Telephone',
+      );
+    }
+    await _pump(tester, money);
+    await tester.tap(_offer);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('recurring-match-contract-9')));
+    await tester.pumpAndSettle();
+    expect(
+      [for (final p in money.contractPeriods.periodsOf('contract-9')) (p.dueOn.month, p.matchedCents)],
+      [(10, 0), (11, 0), (12, 3990)],
+    );
+    expect(money.expenseSchedules, hasLength(1));
   });
 
   testWidgets('opened, the form proposes the business, the supplier, the amount and the day; saved, the offer goes', (

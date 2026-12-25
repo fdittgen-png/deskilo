@@ -5,6 +5,8 @@
 import 'dart:async';
 
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/demo/data/lease_commitment_repository.dart';
+import 'package:deskilo/features/money/application/recurring_cost_matching.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart' show BankBillProposal;
 import 'package:deskilo/features/money/domain/business_contract.dart';
 import 'package:deskilo/features/money/domain/expense_schedule.dart';
@@ -17,6 +19,7 @@ import 'package:deskilo/features/money/presentation/widgets/recurring_cost_exist
 import 'package:deskilo/features/money/presentation/widgets/recurring_cost_form.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart';
+import 'package:deskilo/features/money/providers/expense_schedule_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/premises_lease_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -76,12 +79,41 @@ class _Books {
   }
 }
 
+/// Contracts that are not read the first time.
+class _UnreadOnce extends RunningCosts {
+  _UnreadOnce(super._expenses);
+
+  var _asked = 0;
+
+  @override
+  Future<List<RecurringCost>> runningOf(String workspaceId, String supplierId) async =>
+      _asked++ == 0 ? throw StateError('offline') : await super.runningOf(workspaceId, supplierId);
+}
+
+/// The periods of a contract on several pages, the newest first, and how many pages were read.
+class _Pages extends FakeLeaseCommitmentRepository {
+  _Pages(this.pages);
+
+  final List<List<CommitmentOccurrence>> pages;
+  int read = 0;
+
+  @override
+  Future<CommitmentPage> fetchCommitments(String workspaceId, String leaseId, {DateTime? before}) async {
+    final page = pages[read++];
+    return CommitmentPage(occurrences: page, nextBefore: read < pages.length ? page.last.dueOn : null);
+  }
+}
+
 /// A debit of [cents] on [day] to the supplier of the bill form.
 BankBillProposal _debit(DateTime day, {int cents = 2499}) =>
     BankBillProposal(lineId: 'l-${day.month}', grossCents: cents, day: day, counterpartyName: 'Agence Numa');
 
 /// Pumps a page that starts a recurring cost from the [debit].
-Future<void> _pumpDebit(WidgetTester tester, _Books books, BankBillProposal debit, {Size size = const Size(1440, 900), double scale = 1}) async {
+Future<void> _pumpDebit(WidgetTester tester, _Books books, BankBillProposal debit, {
+  Size size = const Size(1440, 900),
+  double scale = 1,
+  List<Override> more = const [],
+}) async {
   await pumpBill(
     tester,
     Consumer(
@@ -97,7 +129,7 @@ Future<void> _pumpDebit(WidgetTester tester, _Books books, BankBillProposal debi
     purchases: books.purchases,
     size: size,
     scale: scale,
-    overrides: books.overrides,
+    overrides: [...books.overrides, ...more],
   );
   await tapBill(tester, 'start');
 }
@@ -229,6 +261,36 @@ void main() {
     expect(_key('purchase-not-matched'), findsOneWidget);
     await tapBill(tester, 'purchase-not-matched-close');
     expect(_key('purchase-save'), findsNothing, reason: 'the bill is saved');
+  });
+
+  testWidgets('contracts that cannot be read open nothing and are said; the next press asks', (tester) async {
+    final books = _Books();
+    await books.contract('Telephone', 2499);
+    final unread = _UnreadOnce(books.money.expenses);
+    await _pumpDebit(tester, books, _debit(DateTime(2026, 10, 22)), more: [runningCostsProvider.overrideWithValue(unread)]);
+    expect(find.textContaining('running contracts could not be read'), findsOneWidget);
+    expect(_key('schedule-title'), findsNothing);
+    await tapBill(tester, 'start');
+    expect(find.textContaining('Match to Telephone'), findsOneWidget);
+  });
+
+  test('the older pages are read until none can hold a nearer open period', () async {
+    CommitmentOccurrence period(int year, int month, {bool matched = false}) => CommitmentOccurrence(
+      id: '$year-$month',
+      dueOn: DateTime(year, month, 22),
+      expectedCents: 2499,
+      matchedCents: matched ? 2499 : 0,
+    );
+    final pages = _Pages([
+      [period(2026, 12), period(2026, 11)],
+      [period(2026, 6, matched: true), period(2026, 5)],
+      [period(2025, 12)],
+    ]);
+    final schedules = _Books();
+    await schedules.contract('Telephone', 2499);
+    final cost = recurringCosts(schedules.money.expenseSchedules).single;
+    final near = await RecurringCostMatching(BillPurchases(), pages).openPeriod(cost, DateTime(2026, 6, 23));
+    expect((near?.id, pages.read), ('2026-5', 2));
   });
 
   testWidgets('when every period has its bill, that is said and nothing opens', (tester) async {
