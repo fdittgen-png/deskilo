@@ -15,6 +15,7 @@ import 'package:deskilo/features/directory/domain/public_workspace.dart';
 import 'package:deskilo/features/directory/presentation/directory_screen.dart';
 import 'package:deskilo/features/directory/providers/discovery_listing_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -134,14 +135,16 @@ void main() {
     expect(_chosen(tester, 'directory-kind-practice'), isTrue);
   });
 
-  testWidgets('the name of the page stands whole in its bar or not at all', (tester) async {
+  testWidgets('the name of the page stands whole in its head, on a phone as at the desk', (tester) async {
     final semantics = tester.ensureSemantics();
-    await _pumpDiscover(tester, _paged(), size: const Size(1200, 900));
-    expect(find.text('Discover'), findsOneWidget);
-
-    await _pumpDiscover(tester, _paged());
-    expect(find.text('Discover'), findsNothing, reason: 'no room for it beside the actions of a phone');
-    expect(find.bySemanticsLabel('Discover'), findsOneWidget, reason: 'it stays the name a screen reader hears');
+    // the head every page of Me has gives the name its room; what else there is to do stands behind the dots
+    for (final size in const [Size(1200, 900), Size(390, 844)]) {
+      await _pumpDiscover(tester, _paged(), size: size);
+      final name = find.text('Discover');
+      expect(name, findsOneWidget, reason: 'at ${size.width}');
+      expect(tester.renderObject<RenderParagraph>(name).didExceedMaxLines, isFalse, reason: 'cut at ${size.width}');
+      expect(find.bySemanticsLabel('Discover'), findsOneWidget, reason: 'the name a screen reader hears');
+    }
     semantics.dispose();
   });
 
