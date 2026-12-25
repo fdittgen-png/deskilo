@@ -11,6 +11,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/app_date_picker.dart';
@@ -24,6 +25,7 @@ import '../domain/seller_address.dart';
 import '../providers/customer_statement_providers.dart';
 import '../providers/money_providers.dart';
 import '../providers/money_workspace_seam.dart';
+import 'business_shown.dart';
 import 'invoice_documents.dart';
 import 'report_actions.dart';
 import 'report_facts_of.dart';
@@ -101,26 +103,35 @@ class CustomerStatementPeriodPrint {
         ? ''
         : await customerDocumentLanguage(ref, latest);
     if (!context.mounted) return;
-    await _print(period, one, latest, space, language, now);
+    await _print(period, one, latest, (workspaceId: workspaceId, last: space), language, now);
   });
 
+  /// Prints what the business of [space] answered, and only while that one is
+  /// shown; its last invoice is how the paper names it.
   Future<void> _print(
     CustomerStatementPeriod period,
     PeriodCurrency one,
     Invoice? customer,
-    Invoice? space,
-    String language,
+    ({String workspaceId, Invoice? last}) space,
+    String customerLanguage,
     DateTime now,
   ) async {
-    final l10n = language.isEmpty ? context.l10n : l10nForLanguage(language);
+    // Without a customer it is the reader's, also while the page stands in English for a language that is not here.
+    final language = customerLanguage.isEmpty
+        ? AppLanguage.missingOf(context)?.languageCode ?? ''
+        : customerLanguage;
+    final l10n = language.isEmpty ? context.l10n : await wordsForThisBusiness(ref, language, of: space.workspaceId);
+    if (l10n == null || !context.mounted) return;
+    stopUnlessShown(ref, space.workspaceId); // the reader's words are not waited for
+    final last = space.last;
     final data = customerStatementPeriodReportData(
       one,
       StatementLetter(
         customerName: customer?.memberName ?? '',
         customerAddress: customer?.memberAddress ?? '',
         issued: now,
-        issuedBy: space == null ? '' : invoicePrintPeopleOf(ref, space).issuedBy,
-        letterhead: sellerLetterhead(ref.read(currentWorkspaceProvider).value, issued: space),
+        issuedBy: last == null ? '' : invoicePrintPeopleOf(ref, last).issuedBy,
+        letterhead: sellerLetterhead(ref.read(currentWorkspaceProvider).value, issued: last),
       ),
       period: period,
       locale: language.isEmpty ? l10n.localeName : language,

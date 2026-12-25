@@ -15,6 +15,7 @@ import 'package:deskilo/core/demo/demo_loader.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/help/presentation/help_gate.dart';
 import 'package:deskilo/features/task_recorder/presentation/recorder_gate.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -36,6 +37,10 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   await loadHelpLibrary();
   // And so is the task recorder with its two packages.
   await loadRecorder();
+  // #3828 — every language besides English is a deferred library too.
+  for (final locale in AppLocalizations.supportedLocales) {
+    await loadAppLocalizations(locale);
+  }
   // #4413 — the features' refusal words, as main.dart registers them.
   registerFeatureRefusals();
   // Without this the app of every test stays in memory until the last test of the process has ended.

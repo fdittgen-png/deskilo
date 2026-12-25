@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart' show Locale;
 import 'package:intl/intl.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../l10n/context_l10n.dart';
 
 /// A currency formatter that knows its code (#711).
 ///
@@ -38,15 +39,14 @@ String requireCurrency(String? code, {String where = ''}) {
   return code!;
 }
 
-/// "Currency unavailable" in [locale]'s language (English when the app has
-/// none for it): what stands in place of an amount whose currency is not
-/// known. The stored units are never shown as an amount.
+/// "Currency unavailable" in [locale]'s language (English without a locale,
+/// and where the app has no such language or has not fetched it: this cannot
+/// wait): what stands in place of an amount whose currency is not known. The
+/// stored units are never shown as an amount.
 String currencyUnavailableText(String? locale) {
   final language = (locale ?? '').split(RegExp('[_-]')).first;
-  final supported = AppLocalizations.supportedLocales
-      .any((l) => l.languageCode == language);
-  return lookupAppLocalizations(Locale(supported ? language : 'en'))
-      .moneyCurrencyUnavailable;
+  final words = language.isEmpty ? null : loadedAppLocalizations(Locale(language));
+  return (words ?? englishL10n).moneyCurrencyUnavailable;
 }
 
 class MoneyFormat {

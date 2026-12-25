@@ -48,7 +48,7 @@ class PurchaseOrderPrint {
   }
 
   /// The letter of [order] under [letterhead], and whom it is written to; null
-  /// once the screen is gone.
+  /// once the screen is gone or shows another business.
   Future<({PreparedLetter letter, String contact})?>
   _document(
     String workspaceId,
@@ -64,7 +64,8 @@ class PurchaseOrderPrint {
     final locale = _locale;
     final contact = await _contact(workspaceId, order.supplierId);
     if (!context.mounted) return null;
-    final l10n = l10nForLanguage(locale.language);
+    final l10n = await wordsForThisBusiness(ref, locale.language, of: workspaceId);
+    if (l10n == null || !context.mounted) return null;
     final money = moneyFormat(order.currency, locale: locale.formatLocale);
     final day = DateFormat.yMMMd(locale.language);
     final quantity = NumberFormat.decimalPattern(locale.formatLocale);

@@ -17,6 +17,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/features/enabled_feature_keys.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/l10n/language_words.dart';
 import '../../../core/privacy/recording_providers.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -29,7 +30,6 @@ import '../domain/reminder_mail.dart';
 import '../providers/money_providers.dart';
 import '../providers/reminder_evidence_providers.dart';
 import '../providers/reminder_mail_providers.dart';
-import 'invoice_documents.dart' show l10nForLanguage;
 import 'mail_refusal_text.dart';
 import 'sent_invoice.dart';
 import 'widgets/test_side_mail_note.dart';
@@ -169,7 +169,8 @@ class ReminderEmailFlow {
   }) async {
     // #3850 — the language of the invoice it reminds of, never the sender's.
     final letter = _commands.letter(
-      l10n: l10nForLanguage(pdf.language),
+      // the letter was written in this language, so its words are here
+      l10n: wordsInMemory(pdf.language),
       document: (
         title: pdf.title,
         language: pdf.language,

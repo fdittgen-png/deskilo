@@ -1,0 +1,4 @@
+{
+  "languageNotFetched": "No se pudo cargar DesKilo en este idioma: {language}. Por ahora se muestra en inglés.",
+  "languageBeingFetched": "Cargando el idioma: {language} …"
+}

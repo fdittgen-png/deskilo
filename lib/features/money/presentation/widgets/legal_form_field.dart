@@ -15,11 +15,14 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/jurisdiction/installed_legal_forms.dart';
 import '../../../../core/jurisdiction/legal_mention.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/l10n/language_words.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../invoice_documents.dart' show l10nForLanguage, resolveMemberReportLanguage;
+import '../../providers/money_workspace_seam.dart' show currentWorkspaceProvider;
+import '../invoice_documents.dart' show resolveMemberReportLanguage;
 
 /// What the owner has chosen for the legal form: the mention (composed for a picked form, typed for "Other"), the code
 /// of the picked form and the share capital in whole units of the business's currency.
@@ -118,7 +121,7 @@ class _LegalFormFieldState extends ConsumerState<LegalFormField> {
   String _compose(LegalFormEntry e, int? capitalCents) {
     // the seller's language, for the phrase and for the amount: the mention is the seller's legal designation
     final language = resolveMemberReportLanguage(ref);
-    final words = l10nForLanguage(language);
+    final words = wordsInMemory(language);
     final format = AppFormat(locale: language, currencyCode: widget.currency);
     return composeLegalMention(
       e,
@@ -160,6 +163,10 @@ class _LegalFormFieldState extends ConsumerState<LegalFormField> {
   Widget build(BuildContext context) {
     final entries = _entries;
     if (entries.isEmpty) return widget.textField;
+    // The mention is written in the seller's language, so that is here before a form can be picked.
+    ref.watch(currentWorkspaceProvider);
+    final standIn = readsStandIn(ref, [languageWordsProvider(resolveMemberReportLanguage(ref))]);
+    if (standIn != null) return standIn;
     final l10n = context.l10n;
     final s = widget.state;
     final picked = _entry(s.code);

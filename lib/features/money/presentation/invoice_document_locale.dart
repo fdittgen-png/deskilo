@@ -62,9 +62,14 @@ DocumentLocale invoiceDocumentLocaleOf(
 
 /// The words and formats a document in [locale] is built with: its own
 /// language's bundle, its dates in that language and its amounts in its
-/// conventions. Nothing of the person printing it.
-ReportStrings documentStringsOf(DocumentLocale locale) => reportStringsOf(
-  lookupAppLocalizations(Locale(locale.language)),
+/// conventions. Nothing of the person printing it. Throws when its language
+/// cannot be fetched.
+Future<ReportStrings> documentStringsOf(DocumentLocale locale) async =>
+    documentStringsIn(await loadAppLocalizations(Locale(locale.language)), locale);
+
+/// [documentStringsOf] with the [words] of the document's language at hand.
+ReportStrings documentStringsIn(AppLocalizations words, DocumentLocale locale) => reportStringsOf(
+  words,
   dateLocale: locale.language,
   formatLocale: locale.formatLocale,
 );

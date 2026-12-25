@@ -15970,6 +15970,7 @@
   "kitScrollForward": "Weiter scrollen",
   "labelWithValue": "{label}: {value}",
   "languageAvailableHint": "DesKilo gibt es in den folgenden Sprachen. Auf einem Gerät in einer anderen Sprache erscheint es auf {fallback}.",
+  "languageBeingFetched": "{language} wird geladen …",
   "languageNameCS": "Tschechisch",
   "@languageNameCS": {
     "description": "#713 - language name in the format picker"
@@ -16038,6 +16039,7 @@
   "@languageNameSV": {
     "description": "#713 - language name in the format picker"
   },
+  "languageNotFetched": "DesKilo konnte nicht auf {language} geladen werden. Vorerst sehen Sie es auf Englisch.",
   "languageSystemDefault": "Systemstandard",
   "languageTitle": "Sprache",
   "lateDepositAmounts": "{late} erhalten für die Anzahlung {number} über {deposit}",

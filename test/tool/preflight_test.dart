@@ -40,11 +40,11 @@ void main() {
     expect(commands, contains('dart run tool/build_builtin_templates.dart'));
   });
 
-  test('an ARB fragment selects the aggregate before gen-l10n reads it', () {
+  test('an ARB fragment selects the aggregate before the localizations read it', () {
     final commands = _commands(['lib/l10n/_fragments/custom_roles_fr.arb']);
     expect(
       commands.indexOf('dart run tool/build_arb.dart'),
-      lessThan(commands.indexOf('flutter gen-l10n')),
+      lessThan(commands.indexOf('dart run tool/build_l10n.dart')),
     );
   });
 
@@ -201,7 +201,7 @@ void main() {
     ]);
     expect(commands, [
         'dart run tool/build_arb.dart',
-        'flutter gen-l10n',
+        'dart run tool/build_l10n.dart',
         'dart run tool/recorder_vocabulary.dart',
       ]);
   });

@@ -4,11 +4,13 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../core/demo/demo_entry.dart';
 import '../core/demo/demo_loader.dart';
 import '../core/demo/presentation/demo_environment.dart';
 import '../core/files/pdf_glyph_gap_notice.dart';
+import '../core/l10n/app_language.dart';
 import '../core/l10n/context_l10n.dart';
 import '../core/motion/motion.dart';
 import '../core/privacy/recording_banner.dart';
@@ -92,7 +94,12 @@ class DeskiloApp extends ConsumerWidget {
     // is on; null derives the product's own palette, pixel for pixel.
     final seed = ref.watch(workspaceBrandSeedProvider);
     final brand = seed == null ? null : Color(seed);
-    return MaterialApp.router(
+    // The app is built in a language that is in memory: on the web every one
+    // but English is fetched first.
+    return AppLanguage(
+      // null keeps the standard system-locale resolution (#147).
+      chosen: ref.watch(personalLocaleProvider),
+      builder: (context, locale) => MaterialApp.router(
       onGenerateTitle: (context) =>
           context.l10n.appTitle,
       localizationsDelegates: const [
@@ -103,8 +110,7 @@ class DeskiloApp extends ConsumerWidget {
       ],
       supportedLocales: AppLocalizations.supportedLocales,
       scrollBehavior: const AppScrollBehavior(),
-      // null keeps the standard system-locale resolution (#147).
-      locale: ref.watch(personalLocaleProvider),
+      locale: locale,
       theme: DeskiloTheme.light(animations: animations, brand: brand),
       darkTheme: DeskiloTheme.dark(animations: animations, brand: brand),
       // null follows the system brightness (#160).
@@ -160,10 +166,7 @@ class DeskiloApp extends ConsumerWidget {
                           ref.watch(currentWorkspaceProvider).value != null,
                     );
                     // #2869 — the way back to the setup guide.
-                    final page = SetupReturnBar(
-                      router: router,
-                      child: child ?? const SizedBox.shrink(),
-                    );
+                    final page = _withBars(router, child);
                     // #3610 — the app's keys and search, in a business
                     // page while search and keys are on.
                     final keys =
@@ -208,9 +211,17 @@ class DeskiloApp extends ConsumerWidget {
         ),
       ),
       routerConfig: ref.watch(appRouterConfigProvider),
+      ),
     );
   }
 }
+
+/// The open page with what may stand around it: the line about a language that
+/// could not be fetched, and the way back to the setup guide.
+Widget _withBars(GoRouter router, Widget? child) => SetupReturnBar(
+  router: router,
+  child: LanguageNotice(child: child ?? const SizedBox.shrink()),
+);
 
 /// #3604 — off the desk, [page] in the measure its route declares; #4034 —
 /// walked by Tab as the desk's page area is ([PageTraversalPolicy]).

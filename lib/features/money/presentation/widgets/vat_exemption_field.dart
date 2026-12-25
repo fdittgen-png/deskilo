@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/l10n/language_words.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/vat_exemption_reasons.dart';
@@ -38,9 +40,9 @@ String vatExemptionWording(AppLocalizations l10n, String code) => switch (vatexA
   _ => l10n.vatexOLabel,
 };
 
-/// [code]'s wording in every language the app ships.
+/// [code]'s wording in every language the app ships, all of them in memory.
 Iterable<String> _wordingsOf(String code) => [
-  for (final locale in AppLocalizations.supportedLocales) vatExemptionWording(lookupAppLocalizations(locale), code),
+  for (final locale in AppLocalizations.supportedLocales) vatExemptionWording(wordsInMemory(locale.languageCode), code),
 ];
 
 /// The exemption reason of a rate of [category], stored as [value]; [onChanged] receives the picked code's wording.
@@ -62,6 +64,9 @@ class VatExemptionField extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     ref.watch(currentWorkspaceProvider); // the business is read, so a pick writes its document language
+    // A stored wording is looked up in every language: with one missing it would show as free text.
+    final standIn = readsStandIn(ref, [everyLanguageWordsProvider]);
+    if (standIn != null) return standIn;
     final code = vatExemptionCodeOfWording(category, value, _wordingsOf);
     final stored = value.trim();
     return Padding(
@@ -77,7 +82,7 @@ class VatExemptionField extends ConsumerWidget {
         onChanged: (picked) {
           if (picked == null || picked == stored) return;
           // the wording is written in the business's document language, read when the code is picked
-          onChanged(vatExemptionWording(lookupAppLocalizations(_supported(resolveMemberReportLanguage(ref))), picked));
+          onChanged(vatExemptionWording(wordsInMemory(_supported(resolveMemberReportLanguage(ref)).languageCode), picked));
         },
       ),
     );
