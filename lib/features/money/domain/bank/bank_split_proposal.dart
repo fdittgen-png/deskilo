@@ -8,6 +8,7 @@ import '../../../../core/text/collation.dart';
 import 'bank_match.dart';
 import 'bank_records.dart';
 import 'bank_split_plan.dart';
+import 'bank_spread_proposal.dart';
 
 /// Why a document fits a movement; the page writes the words.
 enum BankCandidateMark { amountEqual, numberInText, referenceEqual, samePayer }
@@ -46,6 +47,8 @@ class BankSplitProposal {
   /// What [line] could pay of [open]. Invoices it names by number or reference
   /// come first, then the others of the same payer, each oldest first. The
   /// plan holds a set of them only when it adds up to exactly what is free.
+  /// Where the bank names no customer of the business, that set may be of
+  /// several ([bankSpreadSet]).
   factory BankSplitProposal.of(StoredBankLine line, List<OpenInvoice> open) {
     final empty = BankSplitPlan.of(line);
     final free = empty.freeCents;
@@ -68,9 +71,13 @@ class BankSplitProposal {
         if (payers.contains(i.memberId) && !named.contains(i)) i,
     ];
     // two customers of one name, or numbers of two customers: a person decides who paid
-    final chosen = payers.length == 1 ? _exactSet(named, others, free) : const <OpenInvoice>[];
+    final chosen = switch (payers.length) {
+      0 => bankSpreadSet(line, payable, freeCents: free),
+      1 => _exactSet(named, others, free),
+      _ => const <OpenInvoice>[],
+    };
     return BankSplitProposal(
-      candidates: [...named, ...others],
+      candidates: [...named, ...others, if (payers.isEmpty) ...chosen],
       plan: chosen.fold(empty, (plan, i) => plan.add(i)),
     );
   }
