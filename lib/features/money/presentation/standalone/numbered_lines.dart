@@ -8,7 +8,6 @@ import 'package:flutter/services.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/headed_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/line_numbering.dart';
 import '../../domain/standalone_invoice.dart';
@@ -144,9 +143,9 @@ extension NumberedLines on CommercialDocumentDraft {
   }
 }
 
-/// The number of line [index] and its move up and down controls, for the head of its card or the end of its row.
-class LineNumberBar extends StatelessWidget {
-  const LineNumberBar({
+/// The number of line [index], which the person may type over: at the start of its row, or beside its arrows.
+class LineNumberField extends StatelessWidget {
+  const LineNumberField({
     super.key,
     required this.keyPrefix,
     required this.draft,
@@ -172,39 +171,58 @@ class LineNumberBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final number = draft.lines[index].lineNo.text.trim();
     final problem = draft.problemAt(index);
+    return SizedBox(
+      width: width,
+      child: AppTextField(
+        key: ValueKey('$keyPrefix-line-$index-no'),
+        controller: draft.lines[index].lineNo,
+        label: l.lineNumberLabel,
+        error: problem == null ? null : _lineNumberProblemText(l, problem),
+        keyboardType: TextInputType.number,
+        inputFormatters: [
+          LengthLimitingTextInputFormatter(lineNumberWidth + 1),
+        ],
+        counter: false,
+        enabled: enabled,
+        onChanged: (_) => onChanged(),
+        onSubmitted: switch (onEnter) {
+          final enter? => (_) => enter(),
+          null => null,
+        },
+      ),
+    );
+  }
+}
+
+/// The two arrows that move line [index] up and down among the lines.
+class LineMoveArrows extends StatelessWidget {
+  const LineMoveArrows({
+    super.key,
+    required this.keyPrefix,
+    required this.draft,
+    required this.index,
+    required this.enabled,
+    required this.onChanged,
+  });
+
+  final String keyPrefix;
+  final CommercialDocumentDraft draft;
+  final int index;
+  final bool enabled;
+  final VoidCallback onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final number = draft.lines[index].lineNo.text.trim();
     void move(int delta) {
       if (draft.moveLine(index, delta)) onChanged();
     }
 
     return Row(
       mainAxisSize: MainAxisSize.min,
-      // level with the fields of the row under headings; beside a field with its own label, in the middle of it
-      crossAxisAlignment: HeadedField.of(context) ? CrossAxisAlignment.start : CrossAxisAlignment.center,
       children: [
-        Flexible(
-          child: SizedBox(
-            width: width,
-            child: AppTextField(
-              key: ValueKey('$keyPrefix-line-$index-no'),
-              controller: draft.lines[index].lineNo,
-              label: l.lineNumberLabel,
-              error: problem == null ? null : _lineNumberProblemText(l, problem),
-              keyboardType: TextInputType.number,
-              inputFormatters: [
-                LengthLimitingTextInputFormatter(lineNumberWidth + 1),
-              ],
-              counter: false,
-              enabled: enabled,
-              onChanged: (_) => onChanged(),
-              onSubmitted: switch (onEnter) {
-                final enter? => (_) => enter(),
-                null => null,
-              },
-            ),
-          ),
-        ),
         IconButton(
           key: ValueKey('$keyPrefix-line-$index-up'),
           tooltip: l.lineNumberMoveUp(number),

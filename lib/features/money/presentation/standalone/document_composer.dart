@@ -3,7 +3,6 @@
 // #4405 -- what a quote and a standalone invoice share while they are written: one draft (the subject, two dates, the buyer's
 // reference and order, optional notes, the lines) and one widget that shows it. What differs is data: the words, the keys of the
 // date fields, the people to choose from and the dates proposed. A change to how a commercial document is composed is made once.
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -17,14 +16,13 @@ import '../../domain/invoice_goods.dart';
 import '../../domain/invoice_services.dart';
 import '../../domain/line_unit.dart';
 import '../../domain/standalone_invoice.dart';
-import '../../domain/vat_rates_in_force.dart';
-import '../../providers/credit_providers.dart' show businessChargesVatProvider, businessNoVatProvider;
+import '../../providers/credit_providers.dart' show businessNoVatProvider;
 import '../../providers/line_unit_offer.dart';
-import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
 import '../screens/money_view_data.dart';
 import 'document_composer_words.dart';
 import 'document_customer_field.dart';
+import 'document_lines_room.dart';
 import 'document_section_head.dart';
 import 'document_terms_field.dart';
 import 'line_facts.dart';
@@ -206,14 +204,6 @@ class DocumentComposer extends ConsumerWidget {
   /// Shown above the lines, for what a screen offers to put on them (an invoice's open rentals); null: nothing.
   final Widget? linesLead;
 
-  /// The VAT rates a line may pick: those in force, and a switched-off one a line already charges. A business that charges
-  /// no VAT has none to pick, since the server would drop it.
-  List<VatRate> _ratesOffered(WidgetRef ref) {
-    final rates = (ref.watch(vatRatesProvider).value ?? const <VatRate>[]) // empty-ok: the rates only offer a choice; none leaves the business's default
-        .inForceOr(draft.lines.map((line) => line.rateId));
-    return ref.watch(businessChargesVatProvider) ? rates : const [];
-  }
-
   /// Why the business charges no VAT, in its own legal wording where it has one; null when it charges it.
   String? _noVat(BuildContext context, WidgetRef ref) {
     final untaxed = ref.watch(businessNoVatProvider);
@@ -247,7 +237,7 @@ class DocumentComposer extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final p = words.keyPrefix;
-    final rates = _ratesOffered(ref);
+    final rates = documentLineRates(ref, draft);
     final noVat = _noVat(context, ref);
     // #4433 -- with the goods ledger on, a line may sell an item kept in stock, and name its pieces where they are tagged
     final keys = ref.watch(enabledFeatureKeysProvider);
@@ -298,7 +288,7 @@ class DocumentComposer extends ConsumerWidget {
             pricing: pricing,
             priceFacts: [...?lineFacts?.call(line), ...?priceFacts?.call(line)],
             factsKey: '$p-line-$i-facts',
-            number: draft.numberStep == null ? null : (width, onEnter) => _number(i, width, onEnter),
+            number: draft.numberStep == null ? null : _number(i),
             day: switch (lineDay) {
               final day? => KeyedSubtree(key: line.dayPlace, child: day.field(i, line)),
               null => null,
@@ -378,7 +368,7 @@ class DocumentComposer extends ConsumerWidget {
           if (customerLead case final lead?) ...[lead, const FormGap.small()],
           // what decides the document follows its customer, two to a line; a customer entered on it takes the whole width
           if (customerOverride case final entered?) ...[entered, const FormGap()],
-          ..._pairs([if (customerOverride == null) customer, ?kind?.type, ?kind?.names, if (terms.isNotEmpty) payment]),
+          ..._pairs(context, [if (customerOverride == null) customer, ?kind?.type, ?kind?.names, if (terms.isNotEmpty) payment]),
           if (dateField case final field?)
             // three dates on one line where each is as wide as in a pair
             FieldPair(
@@ -392,60 +382,85 @@ class DocumentComposer extends ConsumerWidget {
             _dates(),
           const FormGap(),
           if (words.orderLabel case final orderLabel?)
-            FieldPair(
-              first: reference,
-              second: AppTextField(
-                key: ValueKey('$p-order'),
-                controller: draft.order,
-                label: orderLabel,
-                enabled: !locked,
-                onChanged: (_) => typed(),
+            _withThird(
+              context,
+              FieldPair(
+                first: reference,
+                second: AppTextField(
+                  key: ValueKey('$p-order'),
+                  controller: draft.order,
+                  label: orderLabel,
+                  enabled: !locked,
+                  onChanged: (_) => typed(),
+                ),
               ),
+              notes,
             )
           else if (notes != null)
             FieldPair(first: reference, second: notes)
           else
             reference,
-          if (words.orderLabel != null && notes != null) ...[const FormGap(), notes],
         ]),
       ),
     );
   }
 
-  /// [fields] two to a line, each line with the gap under it; the last stands alone when their number is odd.
-  List<Widget> _pairs(List<Widget> fields) => [
-    for (var i = 0; i < fields.length; i += 2) ...[
-      if (i + 1 < fields.length) FieldPair(first: fields[i], second: fields[i + 1]) else fields[i],
-      const FormGap(),
-    ],
-  ];
+  // content-fit: three fields on one line, each as wide as the name of a customer or a project needs
+  static const double _threeMinRoom = 880;
+
+  /// [pair] with [third] on its line where the page is wide enough for three, so that the lines begin higher up; under it
+  /// otherwise.
+  Widget _withThird(BuildContext context, FieldPair pair, Widget? third) => third == null
+      ? pair
+      : FieldPair(labels: ('', ''), minRoom: MediaQuery.textScalerOf(context).scale(_threeMinRoom), firstFlex: 2, first: pair, second: third);
+
+  /// [fields] two to a line, each line with the gap under it; the third of three joins them where there is room, and a
+  /// single one has the line for itself.
+  List<Widget> _pairs(BuildContext context, List<Widget> fields) => fields.length == 3
+      ? [_withThird(context, FieldPair(first: fields[0], second: fields[1]), fields[2]), const FormGap()]
+      : [
+          for (var i = 0; i < fields.length; i += 2) ...[
+            if (i + 1 < fields.length) FieldPair(first: fields[i], second: fields[i + 1]) else fields[i],
+            const FormGap(),
+          ],
+        ];
 
   /// The headings above the lines where they are rows of a table, under the reason why the business charges no VAT;
   /// nothing where they are cards, which name their own fields.
   Widget _tableHead({required bool dated, required bool taxed, required String? noVat}) => LayoutBuilder(
     builder: (context, box) {
-      final table = LineTable.of(context, box.maxWidth, numbered: draft.numberStep != null, dated: dated);
+      final table = LineTable.of(context, box.maxWidth, numbered: draft.numberStep != null, dated: dated, taxed: taxed);
       if (!table.rows || draft.lines.every((line) => line.rental != null)) return const SizedBox.shrink();
       return Padding(
         padding: const EdgeInsets.only(bottom: AppSpacing.xs),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: AppSpacing.sm, children: [
           if (noVat != null) Text(context.l10n.standaloneNoVatCharged(noVat), key: ValueKey('${words.keyPrefix}-lines-no-vat')),
-          LineTableHead(key: ValueKey('${words.keyPrefix}-lines-head'), table: table, taxed: taxed),
+          LineTableHead(key: ValueKey('${words.keyPrefix}-lines-head'), table: table),
         ]),
       );
     },
   );
 
-  /// The number of line [i] and its arrows, in a field [width] wide, for a quotation or an order.
-  Widget _number(int i, double width, VoidCallback? onEnter) => LineNumberBar(
-    key: ValueKey('${words.keyPrefix}-line-number-$i'),
-    keyPrefix: words.keyPrefix,
-    draft: draft,
-    index: i,
-    enabled: !locked,
-    onChanged: onChanged,
-    width: width,
-    onEnter: onEnter,
+  /// The number of line [i] and its arrows, for a quotation or an order.
+  ({Widget Function(double width, VoidCallback? onEnter) field, Widget arrows}) _number(int i) => (
+    field: (width, onEnter) => LineNumberField(
+      key: ValueKey('${words.keyPrefix}-line-number-$i'),
+      keyPrefix: words.keyPrefix,
+      draft: draft,
+      index: i,
+      enabled: !locked,
+      onChanged: onChanged,
+      width: width,
+      onEnter: onEnter,
+    ),
+    arrows: LineMoveArrows(
+      key: ValueKey('${words.keyPrefix}-line-arrows-$i'),
+      keyPrefix: words.keyPrefix,
+      draft: draft,
+      index: i,
+      enabled: !locked,
+      onChanged: onChanged,
+    ),
   );
 
   /// The document's two dates, side by side.
