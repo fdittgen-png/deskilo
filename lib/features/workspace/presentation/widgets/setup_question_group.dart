@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/dictionary_labels.dart';
 import '../../domain/setup_journey.dart';
 import '../../domain/setup_levels.dart';
-import '../../providers/business_kind_providers.dart';
+import '../../domain/workspace_feature.dart';
+import 'setup_needs_first.dart';
 
 /// One collapsible group of the setup questions (#3317): each question with
 /// a business example (#3283), its yes/no switch and its "Not sure yet".
 /// The group names its unresolved questions while folded; [controller]
 /// unfolds it and [focusOf] gives each question's switch its focus, so the
 /// error summary can take the owner to the first open one.
-class SetupQuestionGroup extends ConsumerWidget {
+class SetupQuestionGroup extends StatelessWidget {
   const SetupQuestionGroup({
     super.key,
     required this.id,
@@ -28,7 +28,11 @@ class SetupQuestionGroup extends ConsumerWidget {
     required this.onAnswer,
     this.open = false,
     this.sources = const {},
+    this.neededFirst = const {},
   });
+
+  /// What the addition behind a question answered yes needs before it can come, by question.
+  final Map<String, List<WorkspaceFeature>> neededFirst;
 
   /// #3703 -- where each answer came from: an answer not said by the owner says so under its switch.
   final Map<String, SetupAnswerSource> sources;
@@ -48,12 +52,8 @@ class SetupQuestionGroup extends ConsumerWidget {
   onAnswer;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
-    // #4223 — a business whose kind keeps places off reads its own examples.
-    final hasPlaces = ref.watch(businessShapeProvider).places;
-    String question(String key) =>
-        l10n.setupQuestionFor(key, hasPlaces: hasPlaces);
     return Card(
       child: ExpansionTile(
         key: ValueKey('setup-questions-${id.name}'),
@@ -69,25 +69,27 @@ class SetupQuestionGroup extends ConsumerWidget {
             ? Text(
                 questions
                     .where(unknown.contains)
-                    .map(question)
+                    .map(l10n.setupQuestion)
                     .join(' · '),
               )
             : null,
         childrenPadding: AppSpacing.mdAll,
+        // the short lines under a question start where it does, also on a wide screen
+        expandedCrossAxisAlignment: CrossAxisAlignment.start,
         children: [
           for (final key in questions) ...[
             SwitchListTile(
               key: ValueKey('setup-question-$key'),
               focusNode: focusOf(key),
               contentPadding: EdgeInsets.zero,
-              title: Text(question(key)),
+              title: Text(l10n.setupQuestion(key)),
               value: answers[key],
               onChanged: busy ? null : (v) => onAnswer(key, yes: v),
               // #3283 — the question in business terms, with an example.
               subtitle: Text(
                 unknown.contains(key)
                     ? l10n.setupAnswerUnknown
-                    : l10n.businessExampleFor(key, hasPlaces: hasPlaces),
+                    : l10n.businessExample(key),
                 key: ValueKey('setup-question-$key-example'),
               ),
             ),
@@ -104,18 +106,24 @@ class SetupQuestionGroup extends ConsumerWidget {
                 key: ValueKey('setup-question-$key-source'),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
+            if (neededFirst[key] case final missing?)
+              Text(
+                setupNeedsFirst(l10n, missing),
+                key: ValueKey('setup-question-$key-needs'),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
             // #3076 — the third answer: the safe level, and what stays there.
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: FilterChip(
                 key: ValueKey('setup-question-$key-unknown'),
                 label: Semantics(
-                  label: l10n.setupChoicesQuestionUnknown(question(key)),
+                  label: l10n.setupChoicesQuestionUnknown(l10n.setupQuestion(key)),
                   excludeSemantics: true,
                   child: Text(l10n.setupAnswerUnknown),
                 ),
                 selected: unknown.contains(key),
-                tooltip: l10n.setupChoicesQuestionUnknown(question(key)),
+                tooltip: l10n.setupChoicesQuestionUnknown(l10n.setupQuestion(key)),
                 onSelected: busy
                     ? null
                     : (on) => onAnswer(key, yes: answers[key], unknown: on),
@@ -132,6 +140,3 @@ class SetupQuestionGroup extends ConsumerWidget {
     );
   }
 }
-
-/// #4418 -- the groups the setup questions unfold in.
-enum SetupQuestionArea { bookings, money, operations }

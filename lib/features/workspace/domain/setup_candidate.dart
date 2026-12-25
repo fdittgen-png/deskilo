@@ -6,7 +6,8 @@
 import 'setup_levels.dart';
 
 /// The candidate vector and the levels kept up because another level needs
-/// them ([holdRecomputedAtNeeds]).
+/// them ([holdRecomputedAtNeeds]). Only the processes in [recompute] follow
+/// the recommendation.
 ({
   SetupLevelVector vector,
   Map<SetupProcess, ({SetupProcess by, String level})> held,
@@ -15,20 +16,14 @@ setupCandidate({
   required SetupLevelVector current,
   required Map<SetupProcess, SetupRecommendation> recommended,
   required Map<SetupProcess, String> chosen,
-  required Set<String> touched,
-  required bool answered,
-}) {
-  final recompute = setupProcessesNaming(touched);
-  final candidate = {
+  required Set<SetupProcess> recompute,
+}) => holdRecomputedAtNeeds(
+  {
     for (final p in SetupProcess.values)
-      p:
-          chosen[p] ??
-          (answered && recompute.contains(p)
-              ? recommended[p]!.level
-              : current[p]!),
-  };
-  return holdRecomputedAtNeeds(candidate, {
+      p: chosen[p] ?? (recompute.contains(p) ? recommended[p]!.level : current[p]!),
+  },
+  {
     for (final p in recompute)
-      if (chosen[p] == null && answered) p,
-  });
-}
+      if (chosen[p] == null) p,
+  },
+);
