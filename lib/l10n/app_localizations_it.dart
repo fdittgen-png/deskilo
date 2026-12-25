@@ -35584,7 +35584,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onboardingMoreKinds => 'Facciamo anche …';
 
   @override
-  String get onboardingNoVat => 'Non registrata ai fini IVA';
+  String get onboardingNoVat => 'Non addebita l’IVA';
 
   @override
   String get onboardingOrdersProjects => 'Preventivi, ordini, progetti';
@@ -56311,7 +56311,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Tiene traccia di ciò che acquista';
 
   @override
-  String get setupQuestionVatRegistered => 'L’attività è soggetta a IVA';
+  String get setupQuestionVatRegistered => 'Addebita l’IVA';
 
   @override
   String get setupReasonApproveBookings =>
@@ -56392,7 +56392,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Perché tiene traccia di ciò che acquista';
 
   @override
-  String get setupReasonVatRegistered => 'Perché l’attività è soggetta a IVA';
+  String get setupReasonVatRegistered => 'Perché addebita l’IVA';
 
   @override
   String get setupRightsApplied => 'I membri hanno già questi diritti.';

@@ -35628,7 +35628,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get onboardingMoreKinds => 'Wir machen auch …';
 
   @override
-  String get onboardingNoVat => 'Nicht umsatzsteuerlich registriert';
+  String get onboardingNoVat => 'Sie berechnen keine Umsatzsteuer';
 
   @override
   String get onboardingOrdersProjects => 'Angebote, Aufträge, Projekte';
@@ -56385,8 +56385,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupQuestionTracksPurchases => 'Sie verfolgen, was Sie einkaufen';
 
   @override
-  String get setupQuestionVatRegistered =>
-      'Das Unternehmen ist umsatzsteuerpflichtig';
+  String get setupQuestionVatRegistered => 'Sie berechnen Umsatzsteuer';
 
   @override
   String get setupReasonApproveBookings =>
@@ -56466,8 +56465,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Weil Sie verfolgen, was Sie einkaufen';
 
   @override
-  String get setupReasonVatRegistered =>
-      'Weil das Unternehmen umsatzsteuerpflichtig ist';
+  String get setupReasonVatRegistered => 'Weil Sie Umsatzsteuer berechnen';
 
   @override
   String get setupRightsApplied => 'Mitglieder haben diese Rechte bereits.';

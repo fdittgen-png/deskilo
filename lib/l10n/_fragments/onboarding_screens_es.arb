@@ -15,7 +15,7 @@
   "onboardingOrdersProjects": "Presupuestos, pedidos, proyectos",
   "onboardingRateBecomesUsual": "{rate} pasa a ser su tipo habitual.",
   "onboardingUsualVatRate": "Su tipo de IVA habitual: {rate}",
-  "onboardingNoVat": "Sin registro de IVA",
+  "onboardingNoVat": "No cobra IVA",
   "onboardingStaysOff": "Sigue desactivado",
   "onboardingShowAllFunctions": "{count, plural, one{Mostrar todo (1)} other{Mostrar todo ({count})}}",
   "onboardingChange": "Cambiar",

@@ -54845,7 +54845,7 @@ abstract class AppLocalizations {
   /// On the last screen of the creation
   ///
   /// In en, this message translates to:
-  /// **'Not registered for VAT'**
+  /// **'You charge no VAT'**
   String get onboardingNoVat;
 
   /// Heading over the boxes for quotes, orders and projects
@@ -86009,7 +86009,7 @@ abstract class AppLocalizations {
   /// #3485 setupQuestion: the label for case 'vat_registered'.
   ///
   /// In en, this message translates to:
-  /// **'The business is registered for VAT'**
+  /// **'You charge VAT'**
   String get setupQuestionVatRegistered;
 
   /// #3485 setupReason: the label for case 'approve_bookings'.
@@ -86153,7 +86153,7 @@ abstract class AppLocalizations {
   /// #3485 setupReason: the label for case 'vat_registered'.
   ///
   /// In en, this message translates to:
-  /// **'Because the business is registered for VAT'**
+  /// **'Because you charge VAT'**
   String get setupReasonVatRegistered;
 
   /// #2870 setup steps: setupRightsApplied

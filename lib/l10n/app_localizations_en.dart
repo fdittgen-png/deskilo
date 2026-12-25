@@ -35271,7 +35271,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingMoreKinds => 'We also do …';
 
   @override
-  String get onboardingNoVat => 'Not registered for VAT';
+  String get onboardingNoVat => 'You charge no VAT';
 
   @override
   String get onboardingOrdersProjects => 'Quotes, orders, projects';
@@ -55797,7 +55797,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupQuestionTracksPurchases => 'You track what you buy';
 
   @override
-  String get setupQuestionVatRegistered => 'The business is registered for VAT';
+  String get setupQuestionVatRegistered => 'You charge VAT';
 
   @override
   String get setupReasonApproveBookings =>
@@ -55876,8 +55876,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupReasonTracksPurchases => 'Because you track what you buy';
 
   @override
-  String get setupReasonVatRegistered =>
-      'Because the business is registered for VAT';
+  String get setupReasonVatRegistered => 'Because you charge VAT';
 
   @override
   String get setupRightsApplied => 'Members already hold these rights.';

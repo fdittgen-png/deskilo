@@ -15,7 +15,7 @@
   "onboardingOrdersProjects": "Devis, commandes, projets",
   "onboardingRateBecomesUsual": "{rate} devient votre taux habituel.",
   "onboardingUsualVatRate": "Votre taux de TVA habituel : {rate}",
-  "onboardingNoVat": "Non assujetti à la TVA",
+  "onboardingNoVat": "Vous ne facturez pas la TVA",
   "onboardingStaysOff": "Reste désactivé",
   "onboardingShowAllFunctions": "{count, plural, one{Tout afficher ({count})} other{Tout afficher ({count})}}",
   "onboardingChange": "Modifier",

@@ -35510,7 +35510,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get onboardingMoreKinds => 'También hacemos …';
 
   @override
-  String get onboardingNoVat => 'Sin registro de IVA';
+  String get onboardingNoVat => 'No cobra IVA';
 
   @override
   String get onboardingOrdersProjects => 'Presupuestos, pedidos, proyectos';
@@ -56226,7 +56226,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Lleva el control de lo que compra';
 
   @override
-  String get setupQuestionVatRegistered => 'La empresa está sujeta al IVA';
+  String get setupQuestionVatRegistered => 'Cobra IVA';
 
   @override
   String get setupReasonApproveBookings =>
@@ -56307,7 +56307,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Porque lleva el control de lo que compra';
 
   @override
-  String get setupReasonVatRegistered => 'Porque la empresa está sujeta al IVA';
+  String get setupReasonVatRegistered => 'Porque cobra IVA';
 
   @override
   String get setupRightsApplied => 'Los miembros ya tienen estos derechos.';

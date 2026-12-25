@@ -44,9 +44,20 @@ void main() {
     expect(yes.start.tax!.rates.singleWhere((r) => r.isDefault).percent, 20);
     expect(yes.comesOn, contains(WorkspaceFeature.vatDeclarations));
     final no = _plan(freelancer);
-    expect(no.start.tax!.regime, VatRegime.notSubject);
     expect(no.start.tax!.rates, isEmpty);
     expect(no.comesOn, isNot(contains(WorkspaceFeature.vatDeclarations)));
+  });
+
+  test('without VAT a business starts as a small one, and an association as outside VAT', () {
+    // Each invoice prints the sentence of this reason: a small business that said it is outside VAT would state a falsehood.
+    for (final kind in KnownBusinessKind.values) {
+      final plan = _plan(BusinessStartDraft(kind: kind).withAnswer('vat_registered', yes: false));
+      expect(
+        plan.start.tax!.regime,
+        kind == KnownBusinessKind.association ? VatRegime.notSubject : VatRegime.exempt,
+        reason: kind.code,
+      );
+    }
   });
 
   test('a country without VAT leaves the place in VAT unsaid', () {

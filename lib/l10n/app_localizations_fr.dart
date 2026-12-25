@@ -35672,7 +35672,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get onboardingMoreKinds => 'Nous faisons aussi …';
 
   @override
-  String get onboardingNoVat => 'Non assujetti à la TVA';
+  String get onboardingNoVat => 'Vous ne facturez pas la TVA';
 
   @override
   String get onboardingOrdersProjects => 'Devis, commandes, projets';
@@ -56480,8 +56480,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupQuestionTracksPurchases => 'Vous suivez vos achats';
 
   @override
-  String get setupQuestionVatRegistered =>
-      'L’entreprise est assujettie à la TVA';
+  String get setupQuestionVatRegistered => 'Vous facturez la TVA';
 
   @override
   String get setupReasonApproveBookings =>
@@ -56568,8 +56567,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupReasonTracksPurchases => 'Parce que vous suivez vos achats';
 
   @override
-  String get setupReasonVatRegistered =>
-      'Parce que l’entreprise est assujettie à la TVA';
+  String get setupReasonVatRegistered => 'Parce que vous facturez la TVA';
 
   @override
   String get setupRightsApplied => 'Les membres ont déjà ces droits.';

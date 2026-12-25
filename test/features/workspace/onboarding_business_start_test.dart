@@ -133,12 +133,12 @@ void main() {
     await _toWork(tester, 'freelancer');
     await _next(tester);
     expect(
-      find.descendant(of: _key('onboarding-confirm-vat'), matching: find.text('Not registered for VAT')),
+      find.descendant(of: _key('onboarding-confirm-vat'), matching: find.text('You charge no VAT')),
       findsOneWidget,
     );
 
     final tax = (await _create(tester, repo)).tax!;
-    expect(tax.regime, VatRegime.notSubject);
+    expect(tax.regime, VatRegime.exempt, reason: 'the scheme of small businesses, whose sentence the invoices print');
     expect(tax.rates, isEmpty);
   });
 

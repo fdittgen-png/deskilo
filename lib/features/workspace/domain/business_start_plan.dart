@@ -11,6 +11,7 @@ import 'business_kind.dart';
 import 'business_kind_choice.dart';
 import 'business_start.dart';
 import 'business_start_draft.dart';
+import 'known_business_kind.dart';
 import 'setup_answer_plan.dart';
 import 'setup_journey.dart';
 import 'setup_levels.dart';
@@ -97,7 +98,7 @@ BusinessStartPlan planBusinessStart(
         levels: plan.vector,
         provenance: _sourcesOf(ofKind, byOwner: asked.intersection(draft.given.keys.toSet())),
       ),
-      tax: asked.contains('vat_registered') ? _taxOf(rates, registered: answers.yes.contains('vat_registered')) : null,
+      tax: asked.contains('vat_registered') ? _taxOf(draft.kind!, rates, charges: answers.yes.contains('vat_registered')) : null,
     ),
     comesOn: _comesOn(
       works,
@@ -110,9 +111,13 @@ BusinessStartPlan planBusinessStart(
   );
 }
 
-/// The place in VAT of a business that said whether it is [registered], with the [rates] it then charges.
-BusinessStartTax _taxOf(List<VatRate> rates, {required bool registered}) =>
-    registered ? BusinessStartTax.registered(rates) : const BusinessStartTax.notRegistered();
+/// The place in VAT of a business of [kind] that said whether it [charges] VAT, with the [rates] it then charges. Nobody
+/// is asked for the reason here: without VAT the usual one of its kind stands until the step for the legal details.
+BusinessStartTax _taxOf(KnownBusinessKind kind, List<VatRate> rates, {required bool charges}) => switch (kind) {
+  _ when charges => BusinessStartTax.registered(rates),
+  KnownBusinessKind.association => const BusinessStartTax.outsideVat(),
+  _ => const BusinessStartTax.smallBusiness(),
+};
 
 /// Who said each answer: the owner those in [byOwner], the kind the other ones of [questions].
 SetupProvenance _sourcesOf(Set<String> questions, {required Set<String> byOwner}) => SetupProvenance(
