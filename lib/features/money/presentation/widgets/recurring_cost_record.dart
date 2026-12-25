@@ -16,6 +16,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../workspace/domain/feature_resolution.dart' show suppliersOpenWith;
 import '../../domain/recurring_cost.dart';
 import '../../providers/bank_statement_providers.dart';
 import '../../providers/expense_schedule_providers.dart';
@@ -106,8 +107,8 @@ class _CostBody extends ConsumerWidget {
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.storefront_outlined),
             title: Text(supplier),
-            trailing: features.contains(WorkspaceFeature.supplyExpenses) ? const Icon(Icons.chevron_right) : null,
-            onTap: features.contains(WorkspaceFeature.supplyExpenses)
+            trailing: suppliersOpenWith(features) ? const Icon(Icons.chevron_right) : null,
+            onTap: suppliersOpenWith(features)
                 ? () => openRecordFrom(context, '${Routes.moneySuppliers}/${Uri.encodeComponent(cost.supplierId!)}')
                 : null,
           ),
