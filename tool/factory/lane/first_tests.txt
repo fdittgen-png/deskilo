@@ -12,3 +12,6 @@ lib/l10n/_fragments/  test/i18n/arb_icu_test.dart
 # 24 Dec: of the 22 red previews of a day 6 had no other red than a rule file that rules.py leaves to CI: the route registry
 # twice (above), the table of Me's pages once, the literals audit once (rules_first.txt), the refreshes by hand twice (split).
 lib/features/me/presentation/  test/lint/me_scaffold_table_test.dart
+# 25 Dec: a script a database job runs, changed so that the proof of what it runs could not follow it (found by a whole run).
+scripts/  test/tool/ci_classify_closure_test.dart
+.github/workflows/quality.yml  test/tool/ci_classify_closure_test.dart
