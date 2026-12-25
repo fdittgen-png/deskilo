@@ -21,7 +21,6 @@ import '../../../core/ui/board/board_file.dart';
 import '../../../core/ui/board/board_tools.dart';
 import '../../../core/ui/board/board_words.dart';
 import '../../../core/ui/board/board_zones.dart';
-import '../../../core/ui/kit/page_back_button.dart';
 import '../../../core/ui/me_kit/me_page.dart';
 import '../../../core/ui/me_kit/me_peek.dart';
 import '../../sessions/presentation/class_directory_panel.dart';
@@ -111,7 +110,6 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
           ];
     return MePage(
       title: l10n.meCalendarTitle,
-      back: PageBackButton.fallback(context),
       moreKey: const ValueKey('me-calendar-more'),
       tools: [
         if (meetings)

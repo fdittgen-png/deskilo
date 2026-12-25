@@ -12,7 +12,6 @@ import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/board/board_tools.dart';
-import '../../../core/ui/kit/page_back_button.dart';
 import '../../../core/ui/me_kit/me_page.dart';
 import '../../../core/ui/me_kit/me_says.dart';
 import '../../auth/providers/auth_providers.dart';
@@ -39,15 +38,11 @@ import 'public_workspace_view.dart';
 class DirectoryScreen extends ConsumerStatefulWidget {
   const DirectoryScreen({
     super.key,
-    this.embedded = false,
     this.focusSearch = false,
     this.initialKind,
     this.onOpenPlace,
     this.tools = const [],
   });
-
-  /// Whether it stands in Me's shell, which has the way to the other pages; on its own it brings a way back.
-  final bool embedded;
 
   /// What else there is to find here beside the places: Me's classes.
   final List<BoardTool> tools;
@@ -323,8 +318,6 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
     final failed = rows.hasError && !rows.isLoading, result = failed ? null : rows.value;
     return MePage(
       title: l10n.meTabDiscover,
-      // #4618 -- a page reached by a link has a way back
-      back: widget.embedded ? null : PageBackButton.fallback(context),
       search: MeSearch(
         typed: _search,
         leads: true,
