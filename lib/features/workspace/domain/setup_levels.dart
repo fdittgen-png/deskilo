@@ -12,6 +12,8 @@
 // processes (setup_process.dart), a level and a choice of levels (setup_level.dart), each process's levels as data
 // (levels/), the quick starts (setup_presets.dart), and the rules that read a level table (setup_level_rules.dart).
 
+import 'package:meta/meta.dart';
+
 import 'levels/setup_level_table.dart';
 import 'setup_level.dart';
 import 'setup_level_rules.dart';
@@ -24,6 +26,7 @@ export 'setup_level.dart';
 export 'setup_presets.dart';
 export 'setup_process.dart';
 // The plain questions and the rules that turn them into levels.
+export 'setup_question.dart';
 export 'setup_recommendation.dart';
 
 /// The rules of the app's own level table (`SetupLevelRules(setupLevels)`; tests read a level's rank there).
@@ -37,7 +40,18 @@ const _rules = SetupLevelRules(setupLevels);
 
 /// What [vector] lacks: each level whose [SetupLevel.needs] the vector
 /// does not meet, as `process.level → process.minimum`.
+@visibleForTesting
 List<String> setupVectorGaps(SetupLevelVector vector) => _rules.gaps(vector);
+
+/// What choosing [vector] over [current] would lack anew. A business whose stored features already leave a gap is not
+/// kept from every other choice by it: the change neither makes it nor widens it.
+List<String> setupChangeGaps({required SetupLevelVector current, required SetupLevelVector vector}) {
+  final before = setupVectorGaps(current).toSet();
+  return [
+    for (final gap in setupVectorGaps(vector))
+      if (!before.contains(gap)) gap,
+  ];
+}
 
 /// #3702 — [candidate] with the [recomputed] processes never below what a kept level needs; see
 /// [SetupLevelRules.holdRecomputedAtNeeds].
