@@ -50,6 +50,7 @@ import 'sent_invoice.dart';
 import 'widgets/e_invoice_sheet.dart';
 import 'widgets/einvoice_environment_picker.dart';
 import 'widgets/einvoice_today_values.dart';
+
 /// Whom an e-invoice names, and the account it is paid to.
 typedef EInvoiceParties = ({InvoiceParty seller, InvoiceParty buyer, String iban});
 

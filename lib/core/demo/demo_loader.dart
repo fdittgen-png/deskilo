@@ -19,7 +19,6 @@ import '../browser/page_reload.dart';
 import '../l10n/app_language.dart';
 import '../l10n/context_l10n.dart';
 import '../locale/locale_controller.dart';
-import '../trace/trace_logger.dart';
 import 'demo_persona.dart';
 import 'demo_runtime.dart' deferred as runtime;
 
@@ -70,16 +69,11 @@ Future<void> startDemoSession(WidgetRef ref, DemoPersona? persona) async {
 /// Fetches what a Demo session is built from: its library, and the language its
 /// places and goods are named in. Without that language they are in English.
 Future<void> _loadForDemo(WidgetRef ref) async {
-  final chosen = ref.read(localeControllerProvider.future)..ignore();
+  // As the app knows it now: it is shown in this language already. A choice that was not read is not waited for, and the
+  // device's language stands in.
+  final chosen = ref.read(localeControllerProvider).value;
   await ref.read(demoLibraryLoaderProvider)();
-  Locale? language;
-  try {
-    language = await chosen;
-  } on Object catch (e, st) {
-    // an unread choice is no reason to refuse the Demo: the device's language stands in
-    TraceLogger.instance.warn('demo', 'the chosen language was not read', error: e, stackTrace: st);
-  }
-  await fetchFirstLanguage(language);
+  await fetchFirstLanguage(chosen);
 }
 
 /// The Demo environment around [child], once its library is fetched.
