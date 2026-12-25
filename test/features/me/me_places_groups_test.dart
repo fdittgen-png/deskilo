@@ -104,9 +104,15 @@ Future<void> _carry(
   await tester.pump();
   await gesture.moveTo(to);
   await tester.pump();
+  expect(_key('me-place-carried').evaluate().isEmpty || _covers(tester), isTrue);
   await gesture.up();
   await tester.pumpAndSettle();
 }
+
+/// Whether a carried place has a ground of its own, so what it passes over does not show through it.
+bool _covers(WidgetTester tester) => tester
+    .widgetList<Material>(find.ancestor(of: _atelier, matching: find.byType(Material)))
+    .any((m) => m.key == const ValueKey('me-place-carried') && (m.color?.a ?? 0) == 1);
 
 /// Opens what the person keeps about the Atelier, behind its three dots.
 Future<void> _more(WidgetTester tester) async {

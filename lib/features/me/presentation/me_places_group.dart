@@ -64,17 +64,16 @@ class MePlacesGroup extends ConsumerWidget {
     final actions = MeSpaceGroupActions(ref);
     final notifier = ref.read(spacePrefsProvider.notifier);
     final (:id, :rows) = group;
-    final folded = prefs.folded.contains(id), house = organisation;
+    final folded = prefs.folded.contains(id), house = organisation, tokens = MeTokens.of(context);
     final places = [
       // they arrive one after the other the first time
       for (final (i, row) in rows.indexed)
         MeStagger(
           key: ValueKey('me-stagger-${row.key}'),
           index: i,
-          child: house == null ? _carried(row) : place(row),
+          child: house == null ? _carried(row, tokens) : place(row),
         ),
     ];
-    final tokens = MeTokens.of(context);
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -127,11 +126,21 @@ class MePlacesGroup extends ConsumerWidget {
     );
   }
 
-  Widget _carried(PersonalSpaceRow row) {
+  /// The place of [row], which can be taken up and carried onto another group.
+  Widget _carried(PersonalSpaceRow row, MeTokens tokens) {
     final drawn = place(row);
     final feedback = SizedBox(
       width: _carriedWidth,
-      child: Material(type: MaterialType.transparency, child: place(row)),
+      // on a ground of its own: what it passes over does not show through its words
+      child: DecoratedBox(
+        decoration: BoxDecoration(borderRadius: MeRadius.cardAll, boxShadow: MeElevation.e2(tokens)),
+        child: Material(
+          key: const ValueKey('me-place-carried'),
+          color: tokens.surface,
+          borderRadius: MeRadius.cardAll,
+          child: Padding(padding: const EdgeInsets.all(MeSpace.s2), child: place(row)),
+        ),
+      ),
     );
     final left = Opacity(opacity: MeMotion.draggedOpacity, child: drawn);
     return hold
