@@ -16,8 +16,6 @@
 // rule and the number of matrix cells (width x scale x theme) in which it
 // fails. The list only falls: each of steps A-F of #3545 lowers it for the
 // screens it touches, and it is EMPTY when step F closes #3545.
-import 'package:deskilo/core/i18n/format_prefs.dart';
-import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/me/presentation/me_dock.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +23,6 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:schedule_board/schedule_board.dart';
 
-import '../features/me/me_app.dart';
 import 'experience_guards.dart' show deskRowMinHeight;
 import 'me_screens.dart';
 
@@ -107,15 +104,17 @@ Iterable<Element> _visibleFilled(WidgetTester tester) => find
     .evaluate()
     .where((e) => _isFilled(tester, e));
 
-void main() {
-  for (final screen in meScreens) {
+void main() => guardMeScreens(meScreens);
+
+/// Walks [screens] in every state through the rules above, a test for each state.
+void guardMeScreens(List<MeScreen> screens) {
+  for (final screen in screens) {
     for (final state in screen.states.entries) {
       testWidgets('${screen.id} · ${state.key}', (tester) async {
         final semantics = tester.ensureSemantics();
         final problems = <String, Set<String>>{}, small = <String>{};
         void flag(String rule, String tag) =>
             problems.putIfAbsent(rule, () => {}).add(tag);
-        final scenario = state.value();
         for (final dark in [false, true]) {
           for (final scale in _scales) {
             for (final width in _widths) {
@@ -130,22 +129,12 @@ void main() {
               addTearDown(() => WorkspaceTime.install(null));
               tester.platformDispatcher.localesTestValue = const [Locale('en')];
               tester.platformDispatcher.localeTestValue = const Locale('en');
-              final router = await pumpMeApp(
-                tester,
-                workspace: scenario.workspace,
-                me: scenario.me,
-                accountActivity: scenario.documents,
-                messenger: scenario.messenger,
-                directory: scenario.directory,
-                timeZoneMode: TimeZoneMode.workspace,
-                clock: FixedClock(meGuardNow),
-                // Tall enough that no row is cut by the viewport: a clipped row's
-                // semantics rect is shorter than the row and would read as a
-                // target under 48 dp.
-                size: Size(width, 9000),
-                extraOverrides: scenario.overrides,
-              );
-              final at = await goTo(tester, router, screen.route, extra: screen.extra?.call());
+              // Each pass reaches its state from the start: what the pass before pressed is not there yet.
+              final scenario = state.value();
+              // Tall enough that no row is cut by the viewport: a clipped row's
+              // semantics rect is shorter than the row and would read as a
+              // target under 48 dp.
+              final at = await pumpMeScreen(tester, screen, scenario, size: Size(width, 9000));
               var thrown = false;
               while (tester.takeException() != null) {
                 thrown = true;
@@ -153,7 +142,7 @@ void main() {
               if (thrown) flag('overflow or exception', tag);
               // #4795 slice 9c -- the screen is drawn at its own address, and on the desk beside Me's dock.
               if (Uri.parse(at).path != Uri.parse(screen.route).path ||
-                  (width >= 1280 && find.byType(MeDock).evaluate().isEmpty)) {
+                  (screen.inShell && width >= 1280 && find.byType(MeDock).evaluate().isEmpty)) {
                 flag("not in Me's shell", tag);
               }
               if (width < 600 && _visibleFilled(tester).length > 1) {
@@ -208,19 +197,7 @@ void main() {
                 dark ? Brightness.dark : Brightness.light;
             tester.platformDispatcher.textScaleFactorTestValue = scale;
             WorkspaceTime.install('Europe/Paris');
-            final router = await pumpMeApp(
-              tester,
-              workspace: scenario.workspace,
-              me: scenario.me,
-              accountActivity: scenario.documents,
-              messenger: scenario.messenger,
-              directory: scenario.directory,
-              timeZoneMode: TimeZoneMode.workspace,
-              clock: FixedClock(meGuardNow),
-              size: const Size(390, 844),
-              extraOverrides: scenario.overrides,
-            );
-            await goTo(tester, router, screen.route, extra: screen.extra?.call());
+            await pumpMeScreen(tester, screen, state.value(), size: const Size(390, 844));
             var thrown = false;
             while (tester.takeException() != null) {
               thrown = true;
