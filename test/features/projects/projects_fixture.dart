@@ -160,6 +160,7 @@ Future<void> pumpProjects(
     WorkspacePermission.issueInvoices,
   },
   ServiceCategoryRepository? serviceCategories,
+  List<BillingParty> customers = const [customer],
   Future<List<Supplier>> Function()? suppliers,
   Set<WorkspaceFeature> features = const {
     WorkspaceFeature.standaloneInvoicing,
@@ -216,7 +217,7 @@ Future<void> pumpProjects(
       overrides: [
         ...standardTestOverrides(serviceCategories: serviceCategories ?? categories(), clock: clock, pinFormats: false),
         projectCommandProvider.overrideWithValue(door.call),
-        billingCustomersProvider.overrideWith((ref, w) async => [customer]),
+        billingCustomersProvider.overrideWith((ref, w) async => customers),
         suppliersProvider.overrideWith((ref, w) => suppliers?.call() ?? Future.value([supplier])),
         myPermissionsProvider.overrideWithValue(permissions),
         enabledFeaturesSyncProvider.overrideWithValue(features),

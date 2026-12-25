@@ -41655,6 +41655,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get projectsHoursPositive =>
+      'Saisissez plus de 0 heure, ou laissez le champ vide.';
+
+  @override
   String get projectsInvoice => 'Facturer le temps et les ventes';
 
   @override

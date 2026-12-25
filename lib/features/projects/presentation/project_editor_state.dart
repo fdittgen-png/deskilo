@@ -270,8 +270,8 @@ class ProjectEditorState {
     return projectWall(calendar, s) == DateTime(day.year, day.month, day.day, t.hour, t.minute);
   }
 
-  /// The problem of every shown field, by its key. [customers] are the ids offered, once they were read: a project whose
-  /// customer was archived since is given another.
+  /// The problem of every shown field, by its key. [customers] are the ids offered, once they were read: a customer archived
+  /// while the form was open is chosen again.
   FieldErrors problems(AppLocalizations l10n, {Set<String>? customers}) {
     final errors = <String, String>{};
     void check(String key, {bool optional = false, bool whole = false, int? decimals}) {
@@ -297,7 +297,8 @@ class ProjectEditorState {
       check(ProjectField.budget, optional: true, decimals: decimals);
       check(ProjectField.costBudget, optional: true, decimals: decimals);
       check(ProjectField.duration, optional: true, whole: true);
-      check(ProjectField.hours, optional: true, decimals: _hourDecimals);
+      final hours = plannedHoursProblem(fields[ProjectField.hours].text, decimals: _hourDecimals);
+      if (hours != null) errors[ProjectField.hours] = projectProblemText(l10n, hours);
     }
     if (kind == ProjectKind.event && project == null) {
       errors[ProjectField.project] = l10n.projectsChooseProject;
@@ -360,7 +361,7 @@ class ProjectEditorState {
     (_, 'before_start') => l10n.projectsEndBeforeStart,
     (_, 'too_long') => l10n.projectsTooLong(_longest(key)),
     (_, 'too_large') => l10n.projectsTooLarge,
-    (ProjectField.hours, 'not_positive') => l10n.projectsAmount(_hourDecimals),
+    (ProjectField.hours, 'not_positive') => l10n.projectsHoursPositive,
     (_, 'not_positive' || 'precision') => l10n.projectsAmount(refusal.digits ?? decimals),
     _ => null,
   };

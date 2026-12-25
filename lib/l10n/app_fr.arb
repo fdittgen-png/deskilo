@@ -22013,6 +22013,7 @@
   "projectsGone": "Ce projet n’existe plus.",
   "projectsHours": "{hours} h",
   "projectsHoursMinutes": "{hours} h {minutes} min",
+  "projectsHoursPositive": "Saisissez plus de 0 heure, ou laissez le champ vide.",
   "projectsInvoice": "Facturer le temps et les ventes",
   "projectsKindEvent": "Événement",
   "projectsKindProject": "Projet",

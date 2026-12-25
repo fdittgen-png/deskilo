@@ -23,7 +23,7 @@ import '../domain/project_rules.dart';
 import 'project_contacts.dart';
 import 'project_editor_state.dart';
 
-/// The customer of the project [editor] files, one of the active ones or a new one.
+/// The customer of the project [editor] files: one of the active ones, the one the project holds, or a new one.
 class ProjectCustomerField extends ConsumerWidget {
   const ProjectCustomerField({super.key, required this.editor, required this.onChosen});
 
@@ -42,8 +42,8 @@ class ProjectCustomerField extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final w = editor.request.workspaceId;
-    final read = ref.watch(projectCustomerNamesProvider(w));
-    final names = {...?read.value};
+    final read = ref.watch(projectCustomersProvider(w));
+    final names = offeredContacts({...?read.value}, held: editor.held?.customer);
     return _NamesRead(
       read: read,
       retryKey: const ValueKey('project-customers-retry'),
@@ -123,7 +123,8 @@ class ProjectLeadField extends ConsumerWidget {
   }
 }
 
-/// The supplier of the entry [editor] files: one of the active ones, a new one, or nobody for the person's own work.
+/// The supplier of the entry [editor] files: one of the active ones, the one the event it logs holds, a new one, or nobody
+/// for the person's own work.
 class ProjectSupplierField extends ConsumerWidget {
   const ProjectSupplierField({super.key, required this.editor, required this.onChosen});
 
@@ -142,8 +143,8 @@ class ProjectSupplierField extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final w = editor.request.workspaceId;
-    final read = ref.watch(projectSupplierNamesProvider(w));
-    final names = {...?read.value};
+    final read = ref.watch(projectSuppliersProvider(w));
+    final names = offeredContacts({...?read.value}, held: editor.request.event?.supplier);
     final entries = editor.request.scope.book.entriesOf(editor.project);
     final nobody = editor.sold ? '' : null;
     return _NamesRead(

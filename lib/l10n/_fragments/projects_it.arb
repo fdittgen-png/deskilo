@@ -96,5 +96,6 @@
   "projectsSupplyUnknown": "Scelga uno dei due tipi di prestazione.",
   "projectsRateGone": "Questa aliquota non è più in uso. Ne scelga un’altra o quella abituale.",
   "projectsAlsoChanged": "Nel frattempo qualcun altro ha modificato: {fields}. Non è stato salvato nulla; ciò che Lei ha inserito è ancora qui.",
-  "projectsLoadAgain": "Ricaricare il progetto"
+  "projectsLoadAgain": "Ricaricare il progetto",
+  "projectsHoursPositive": "Inserisca più di 0 ore oppure lasci vuoto il campo."
 }

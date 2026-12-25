@@ -96,5 +96,6 @@
   "projectsSupplyUnknown": "Elija uno de los dos tipos de servicio.",
   "projectsRateGone": "Este tipo ya no se usa. Elija otro o el tipo habitual.",
   "projectsAlsoChanged": "Entretanto, otra persona ha cambiado: {fields}. No se ha guardado nada; lo que usted escribió sigue aquí.",
-  "projectsLoadAgain": "Volver a cargar el proyecto"
+  "projectsLoadAgain": "Volver a cargar el proyecto",
+  "projectsHoursPositive": "Introduzca más de 0 horas o deje el campo vacío."
 }

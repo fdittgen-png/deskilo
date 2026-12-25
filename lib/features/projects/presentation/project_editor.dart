@@ -48,7 +48,10 @@ Future<bool> openProjectEditor(
       onDispose: editor.fields.dispose,
       validate: () => editor.problems(
         ref.context.l10n,
-        customers: ref.read(projectCustomerNamesProvider(request.workspaceId)).value?.keys.toSet(),
+        customers: switch (ref.read(projectCustomersProvider(request.workspaceId)).value) {
+          final all? => offeredContacts(all, held: editor.held?.customer).keys.toSet(),
+          null => null,
+        },
       ),
       onSubmit: () => _file(ref, editor),
       refusedFields: () => editor.refused,

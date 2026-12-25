@@ -58,6 +58,7 @@ String projectProblemText(AppLocalizations l10n, ProjectFieldProblem problem, {i
       ProjectFieldProblem.required => l10n.projectsRequired,
       ProjectFieldProblem.wholeNumber => l10n.projectsWholeNumber,
       ProjectFieldProblem.amount => l10n.projectsAmount(decimals),
+      ProjectFieldProblem.hours => l10n.projectsHoursPositive,
     };
 
 /// What to say of a write that failed with [error]: that it is not known to be saved when no answer came, else that it

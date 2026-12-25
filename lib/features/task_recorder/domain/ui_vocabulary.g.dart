@@ -19238,6 +19238,7 @@ const Set<String> uiLabelKeys = {
   'projectsFieldTime',
   'projectsFieldWorkType',
   'projectsGone',
+  'projectsHoursPositive',
   'projectsInvoice',
   'projectsKindEvent',
   'projectsKindProject',

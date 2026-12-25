@@ -11,7 +11,7 @@ import 'project_amount.dart';
 import 'project_dates.dart' show projectDay;
 
 /// What is wrong with one typed value.
-enum ProjectFieldProblem { required, wholeNumber, amount }
+enum ProjectFieldProblem { required, wholeNumber, amount, hours }
 
 /// The number typed in [raw] as point-decimal text (`1,5` is `1.5`), or
 /// [raw] trimmed when it is no number.
@@ -48,6 +48,14 @@ ProjectFieldProblem? projectFieldProblem(
   }
   return null;
 }
+
+/// The problem of [raw] as a project's planned hours, which may be left empty and have at most [decimals] decimals; null
+/// when they are fine.
+ProjectFieldProblem? plannedHoursProblem(String raw, {required int decimals}) =>
+    switch (num.tryParse(projectNumberText(raw))) {
+      final hours? when hours <= 0 => ProjectFieldProblem.hours,
+      _ => projectFieldProblem(raw, optional: true, decimals: decimals),
+    };
 
 /// The day an editor of [kind] opens on: the chosen [day], or the start of
 /// the open [project] when that day lies before it — and always for a

@@ -96,5 +96,6 @@
   "projectsSupplyUnknown": "Wählen Sie eine der beiden Arten der Leistung.",
   "projectsRateGone": "Dieser Satz wird nicht mehr verwendet. Wählen Sie einen anderen oder den üblichen Satz.",
   "projectsAlsoChanged": "Inzwischen hat jemand anderes geändert: {fields} – es wurde nichts gespeichert; Ihre Eingaben stehen noch hier.",
-  "projectsLoadAgain": "Projekt neu laden"
+  "projectsLoadAgain": "Projekt neu laden",
+  "projectsHoursPositive": "Geben Sie mehr als 0 Stunden ein oder lassen Sie das Feld leer."
 }

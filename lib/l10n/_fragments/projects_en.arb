@@ -533,5 +533,9 @@
   "projectsLoadAgain": "Load the project again",
   "@projectsLoadAgain": {
     "description": "Button beside the message that somebody else changed the same fields of a project: the form then shows the project as it stands now, and what was typed is dropped."
+  },
+  "projectsHoursPositive": "Enter more than 0 hours, or leave it empty.",
+  "@projectsHoursPositive": {
+    "description": "Under the field \"Planned hours\" of a project when 0 was typed."
   }
 }

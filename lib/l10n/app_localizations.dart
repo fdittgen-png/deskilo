@@ -63724,6 +63724,12 @@ abstract class AppLocalizations {
   /// **'{hours} h {minutes} min'**
   String projectsHoursMinutes(String hours, String minutes);
 
+  /// Under the field "Planned hours" of a project when 0 was typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter more than 0 hours, or leave it empty.'**
+  String get projectsHoursPositive;
+
   /// Button of a project that puts its open recorded time and sales into one invoice draft and opens it.
   ///
   /// In en, this message translates to:
