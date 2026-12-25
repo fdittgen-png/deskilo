@@ -54,7 +54,7 @@ Future<void> showBusinessContractCommitmentsSheet(
   size: TaskSize.standard,
   builder: (context) => LeaseCommitmentsView(
     workspaceId: contract.workspaceId,
-    leaseId: contract.id,
+    leaseId: contract.contractId ?? contract.id, // every price of a contract is listed under the contract
     currencyCode: currencyCode,
     canMatch: canMatch,
     lessorSupplierId: contract.supplierId,

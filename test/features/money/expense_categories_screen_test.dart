@@ -23,6 +23,9 @@ const _workspace = Workspace(
   inviteCode: 'x',
 );
 
+/// A phone's width, high enough that every category is on the screen: the list builds only the rows it shows.
+const _phone = Size(390, 1200);
+
 Future<InMemoryExpenseCategories> _pump(WidgetTester tester, Size size, {bool chargesVat = false}) async {
   final repo = InMemoryExpenseCategories();
   await pumpApp(
@@ -64,11 +67,11 @@ Future<ExpenseCategory> _category(InMemoryExpenseCategories repo, String code) a
 
 void main() {
   testWidgets('a business without VAT is asked for none, and what a category holds stays', (tester) async {
-    final repo = await _pump(tester, const Size(390, 844));
+    final repo = await _pump(tester, _phone);
     final made = await repo.save('ws-1', label: 'Fuel', vat: (ratePercent: 20, deductiblePercent: 80), requestId: 'r');
     await _tap(tester, const ValueKey('expense-category-add'));
     expect(find.byKey(const ValueKey('expense-category-vat-rate')), findsNothing);
-    await _name(tester, 'Rent');
+    await _name(tester, 'Cleaning');
     await _tap(tester, const ValueKey('expense-category-save'));
     await tester.tap(find.text('Fuel'));
     await tester.pumpAndSettle();
@@ -78,7 +81,7 @@ void main() {
     expect((after.label, after.vatRatePercent, after.deductiblePercent), ('Diesel', 20.0, 80.0));
   });
 
-  for (final (name, size) in [('phone', const Size(390, 844)), ('desk', const Size(1440, 900))]) {
+  for (final (name, size) in [('phone', _phone), ('desk', const Size(1440, 900))]) {
     group('on a $name', () {
       testWidgets('a category keeps its usual VAT: a percent out of range is refused under its field, then saved', (tester) async {
         final repo = await _pump(tester, size, chargesVat: true);
@@ -108,9 +111,9 @@ void main() {
         expect(tester.takeException(), isNull);
       });
 
-      testWidgets('a business starts with four categories in the app\'s words, and scheduled retired', (tester) async {
+      testWidgets('a business starts with six categories in the app\'s words, and scheduled retired', (tester) async {
         await _pump(tester, size);
-        for (final words in ['Coffee & kitchen', 'Supplies', 'Equipment', 'Other']) {
+        for (final words in ['Coffee & kitchen', 'Supplies', 'Equipment', 'Rent', 'Subscriptions', 'Other']) {
           expect(find.text(words), findsOneWidget);
         }
         // #4795 -- the retired ones after those in use, marked, with a chip of their own
@@ -162,7 +165,7 @@ void main() {
         final other = await _category(repo, 'other');
         await tapRowAction(tester, 'expense-category', 'up', other.id);
         final order = [for (final c in await repo.categories('ws-1')) if (!c.retired) c.code];
-        expect(order, ['coffee', 'supplies', 'other', 'equipment']);
+        expect(order, ['coffee', 'supplies', 'equipment', 'rent', 'other', 'subscriptions']);
 
         await tapRowAction(tester, 'expense-category', 'retire', other.id);
         expect((await _category(repo, 'other')).retired, isTrue);

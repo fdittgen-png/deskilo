@@ -27,6 +27,10 @@ declare
   v_want boolean;
   v_add_on text[] := '{}';
   v_add_off text[] := '{}';
+  -- what the caller names and, under it, what the preset brings
+  v_args jsonb := p_args;
+  v_places boolean;
+  v_named text[] := '{}';
   a jsonb;
   p jsonb;
   l jsonb;
@@ -42,14 +46,22 @@ begin
     from jsonb_array_elements(public.setup_current_levels(v_flags, v_country)) e;
   v_chosen := v_current;
   if p_args ? 'preset' then
-    select pr->'levels' into v_preset from jsonb_array_elements(v_cat->'presets') pr
+    select pr into v_preset from jsonb_array_elements(v_cat->'presets') pr
      where pr->>'preset' = p_args->>'preset';
     if v_preset is null then
       perform public.refuse('DKS02', jsonb_build_object('reason', 'preset_unknown', 'preset', p_args->>'preset'),
         'unknown preset');
     end if;
     select v_chosen || coalesce(jsonb_object_agg(e->>'process', e->>'level'), '{}'::jsonb) into v_chosen
-      from jsonb_array_elements(v_preset) e;
+      from jsonb_array_elements(v_preset->'levels') e;
+    -- a preset respects places: a business that books none keeps bookings at none and gets no addition for places
+    v_places := public.feature_raw(v_flags, 'placeBooking');
+    if not v_places then
+      v_chosen := v_chosen || jsonb_build_object('bookings', 'none');
+    end if;
+    select coalesce(jsonb_object_agg(x.item->>'addition', true), '{}'::jsonb) || p_args into v_args
+      from jsonb_array_elements(v_cat->'additions') x(item)
+     where v_preset->'additions' ? (x.item->>'addition') and (v_places or not x.item ? 'for_places');
   end if;
   for p in select x from jsonb_array_elements(v_cat->'processes') x loop
     v_process := p->>'process';
@@ -76,7 +88,11 @@ begin
           select jsonb_agg(jsonb_build_object('process', v_process, 'level', l->>'level', 'needs', n))
             from jsonb_array_elements(l->'needs') n
            where public.setup_level_rank(n->>'process', v_chosen->>(n->>'process'))
-                 < public.setup_level_rank(n->>'process', n->>'level')), '[]'::jsonb);
+                 < public.setup_level_rank(n->>'process', n->>'level')
+             -- a gap the business already has is not this change's doing and keeps it from nothing
+             and not (public.setup_level_rank(v_process, v_current->>v_process) >= i
+                      and public.setup_level_rank(n->>'process', v_current->>(n->>'process'))
+                          < public.setup_level_rank(n->>'process', n->>'level'))), '[]'::jsonb);
       end if;
       if v_changed then
         if i <= v_rank then
@@ -87,30 +103,39 @@ begin
       end if;
     end loop;
   end loop;
-  -- #3704 -- an addition named true or false is switched whole, whatever the levels carried; one already so is no
-  -- change; one whose process stays below the level it needs is a gap, never applied; a value that is not a boolean
-  -- is a gap too.
+  -- an addition named true or false is switched whole, beside the levels; one already so is no change; one whose
+  -- process stays below the level it needs is a gap, never applied (one only the preset brings is left out: what the
+  -- caller names wins over it); a value that is not a boolean is a gap too.
   select coalesce(jsonb_object_agg(e->>'addition', e->>'state'), '{}'::jsonb) into v_states
     from jsonb_array_elements(public.setup_current_additions(v_flags, v_country)) e;
   for a in select x from jsonb_array_elements(coalesce(v_cat->'additions', '[]'::jsonb)) x loop
-    continue when not p_args ? (a->>'addition');
-    if jsonb_typeof(p_args->(a->>'addition')) is distinct from 'boolean' then
+    continue when not v_args ? (a->>'addition');
+    if jsonb_typeof(v_args->(a->>'addition')) is distinct from 'boolean' then
       v_gaps := v_gaps || jsonb_build_array(jsonb_build_object('addition', a->>'addition', 'needs', 'true or false'));
       continue;
     end if;
-    v_want := (p_args->>(a->>'addition'))::boolean;
+    v_want := (v_args->>(a->>'addition'))::boolean;
     if v_want and public.setup_level_rank(a->>'process', v_chosen->>(a->>'process'))
                   < public.setup_level_rank(a->>'process', a->>'needs')
        -- the feature standing in for that level (the door tablet: sessions) keeps the addition offered while it is on
-       -- after the change: stored on or switched on by a level, and not switched off by one (off wins, as in the app)
+       -- after the change: stored on or switched on by a level or its own addition, and not switched off by one (off
+       -- wins, as in the app)
        and not (a ? 'or_feature'
-                and (public.feature_raw(v_flags, a->>'or_feature') or (a->>'or_feature') = any (v_on))
-                and not (a->>'or_feature') = any (v_off)) then
+                and (public.feature_raw(v_flags, a->>'or_feature') or (a->>'or_feature') = any (v_on)
+                     or exists (select 1 from jsonb_array_elements(v_cat->'additions') x(item)
+                                 where x.item->'features' ? (a->>'or_feature')
+                                   and v_args->(x.item->>'addition') = 'true'::jsonb))
+                and not (a->>'or_feature') = any (v_off)
+                and not exists (select 1 from jsonb_array_elements(v_cat->'additions') x(item)
+                                 where x.item->'features' ? (a->>'or_feature')
+                                   and v_args->(x.item->>'addition') = 'false'::jsonb)) then
+      continue when not p_args ? (a->>'addition');
       v_gaps := v_gaps || jsonb_build_array(jsonb_build_object('addition', a->>'addition',
         'needs', jsonb_build_object('process', a->>'process', 'level', a->>'needs')));
       continue;
     end if;
     if v_want then
+      v_named := v_named || (a->>'addition');
       v_add_on := v_add_on || array(select jsonb_array_elements_text(a->'features'));
     else
       v_add_off := v_add_off || array(select jsonb_array_elements_text(a->'features'));
@@ -118,6 +143,20 @@ begin
   end loop;
   v_on := array(select f from unnest(v_on) f where not f = any (v_add_off)) || v_add_on;
   v_off := array(select f from unnest(v_off) f where not f = any (v_add_on)) || v_add_off;
+  -- an addition may rest on another one (the teachers' rooms on the classes): a feature it would switch on whose parent
+  -- stays off is a gap naming that parent, as the app's conflict does
+  v_gaps := v_gaps || coalesce((
+    select jsonb_agg(jsonb_build_object('addition', m.addition, 'needs', jsonb_build_object('feature', m.parent))
+                     order by m.addition, m.parent)
+      from (select distinct x.item->>'addition' as addition, e.parent
+              from jsonb_array_elements(v_cat->'additions') x(item)
+              cross join lateral jsonb_array_elements_text(x.item->'features') k(feature)
+              join public.feature_registry_entries e on e.feature_key = k.feature
+             where x.item->>'addition' = any (v_named)
+               and e.parent is not null and not x.item->'features' ? e.parent
+               and not public.feature_raw(v_flags, k.feature)
+               and not ((public.feature_raw(v_flags, e.parent) or e.parent = any (v_on))
+                        and not e.parent = any (v_off))) m), '[]'::jsonb);
   v_switch_on := array(select f from unnest(v_on) with ordinality u(f, o)
                         where not public.feature_raw(v_flags, f) and public.feature_available_in(v_country, f)
                         group by f order by min(o));

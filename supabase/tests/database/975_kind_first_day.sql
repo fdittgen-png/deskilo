@@ -53,6 +53,10 @@ create function pg_temp.today() returns date language sql stable as $$ select (n
 create function pg_temp.day_on(p_days int, p_time time default '10:00') returns timestamptz language sql stable as $$
   select (((now() at time zone 'Europe/Paris')::date + p_days) + p_time) at time zone 'Europe/Paris'
 $$;
+-- in how many days the next day from Monday to Friday is: a new coworking space is closed at the weekend
+create function pg_temp.to_working_day() returns int language sql stable as $$
+  select case extract(isodow from pg_temp.today())::int when 5 then 3 when 6 then 2 else 1 end
+$$;
 
 -- the business of the day: made, given its kind, and who it is, registered for VAT with its rate or [not p_registered]
 create function pg_temp.opens(p_place text, p_kind text, p_country text default 'FR', p_registered boolean default true) returns void language plpgsql as $f$
@@ -237,7 +241,7 @@ begin
   d := pg_temp.act(p_place, 'desk', format('insert into public.desks (workspace_id, office_id, x, y, w, h) values (%L, %L, 1, 1, 4, 2) returning id::text', ws, o));
   s := pg_temp.act(p_place, 'place', format('insert into public.seats (workspace_id, desk_id, x, y) values (%L, %L, 1, 1) returning id::text', ws, d));
   perform pg_temp.act(p_place, 'booking', format('select public.create_reservation_once(%L, %L, p_seat_id => %L, p_starts_at => %L, p_ends_at => %L)::text', gen_random_uuid(), ws, s,
-    pg_temp.day_on(1), pg_temp.day_on(1, '12:00')));
+    pg_temp.day_on(pg_temp.to_working_day()), pg_temp.day_on(pg_temp.to_working_day(), '12:00')));
 end
 $f$;
 grant execute on all functions in schema pg_temp to authenticated;

@@ -81,21 +81,28 @@ _additionsInto(
   }
   final after = {...stored, ...delta.on}..removeAll(delta.off);
   final conflicts = <String, List<WorkspaceFeature>>{};
-  for (final a in [
-    for (final MapEntry(key: a, value: want) in asked.entries)
-      if (want) a,
-  ]) {
-    final missing = _missingParents(a, after, country: country);
-    if (missing.isEmpty) continue;
-    conflicts[a.id] = missing;
-    delta.on.removeAll(a.features.where((f) => !stored.contains(f)));
+  // an addition may rest on another one (the teachers' rooms on the classes): one that is refused can refuse the next,
+  // so the round is repeated until it finds nothing new
+  for (var found = true; found;) {
+    found = false;
+    for (final MapEntry(key: a, value: want) in asked.entries) {
+      if (!want || conflicts.containsKey(a.id)) continue;
+      final missing = _missingParents(a, after, country: country);
+      if (missing.isEmpty) continue;
+      conflicts[a.id] = missing;
+      final refused = a.features.where((f) => !stored.contains(f)).toSet();
+      delta.on.removeAll(refused);
+      after.removeAll(refused);
+      found = true;
+    }
   }
   return (asked: asked, conflicts: conflicts);
 }
 
 /// The parents outside [a] its features need that [after] leaves off, and the features of the level of its process
 /// that [a] needs (and of the levels below it) that [after] leaves off, unless [after] keeps its
-/// [SetupAddition.orFeature] on. Returns them in that order; empty when the addition can be applied.
+/// [SetupAddition.orFeature] on. The lowest level of a process is no condition: no business stands below it. Returns
+/// them in that order; empty when the addition can be applied.
 List<WorkspaceFeature> _missingParents(
   SetupAddition a,
   Set<WorkspaceFeature> after, {
@@ -107,12 +114,15 @@ List<WorkspaceFeature> _missingParents(
   final standsIn = a.orFeature != null && after.contains(a.orFeature);
   final levels = standsIn ? const <SetupLevel>[] : setupLevels[a.process] ?? const <SetupLevel>[];
   final upTo = levels.indexWhere((l) => l.id == a.needs);
+  // a business that switched one feature of the lowest level off (forwarding a message) still stands at that level, for
+  // the server too: asking for it here would refuse client records for a reason that has nothing to do with them
+  final asked = upTo < 1 ? const <SetupLevel>[] : levels.take(upTo + 1);
   return {
     for (final f in a.features)
       if (featureManifest[f]?.requires case final parent?
           when !a.features.contains(parent) && !after.contains(parent))
         parent,
-    for (final level in levels.take(upTo + 1))
+    for (final level in asked)
       for (final f in level.features)
         if (!after.contains(f) && !a.features.contains(f) && _offered(f, country)) f,
   }.toList();
@@ -157,17 +167,23 @@ class SetupLevelChange {
 }
 
 /// The change from [current] to [chosen], given the RAW stored [stored]
-/// features: only processes whose level differs take part.
+/// features: only processes whose level differs take part, and the [lowered]
+/// ones, which the owner just said no to. A business with half a level on
+/// stands at the level below it, so for it a no would otherwise change nothing
+/// and leave that half on.
 SetupLevelChange planSetupLevels({
   required Set<WorkspaceFeature> stored,
   required SetupLevelVector current,
   required SetupLevelVector chosen,
   String? country,
   Map<String, bool> additions = const {},
+  Set<SetupProcess> lowered = const {},
 }) {
   final changed = {
     for (final MapEntry(key: process, value: level) in chosen.entries)
-      if (current[process] != level) process,
+      if (current[process] != level ||
+          (lowered.contains(process) && setupFeatureDelta({process: level}).off.any(stored.contains)))
+        process,
   };
   final delta = setupFeatureDelta({for (final p in changed) p: chosen[p]!});
   final (:asked, :conflicts) = _additionsInto(

@@ -193,6 +193,15 @@ void main() {
     expect(page.mounted, isFalse, reason: 'the page beneath was built anew');
   }
 
+  testWidgets('the page is titled credit note, never invoice; on a phone the number alone is read', (tester) async {
+    await pump(tester, size: const Size(1440, 1200));
+    expect(find.text('Credit note ${note.number}'), findsOneWidget);
+    expect(find.text('Invoice ${note.number}'), findsNothing);
+    await turn(tester, const Size(390, 1600));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Credit note ${note.number}'), findsOneWidget);
+  });
+
   testWidgets('whole: the form proposes all that is due, today, by transfer', (tester) async {
     await pump(tester);
     await open(tester);

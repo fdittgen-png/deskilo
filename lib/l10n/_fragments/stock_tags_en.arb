@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "settingLabelStockTagRebindGraceDays": "Days before a retired tag is bound again",
+  "settingLabelStockTagRebindGraceDays": "A retired tag can be used again after",
   "@settingLabelStockTagRebindGraceDays": {
     "description": "#4362/#4359 setting label/hint"
   },

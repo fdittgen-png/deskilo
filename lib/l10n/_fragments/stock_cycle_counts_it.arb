@@ -1,7 +1,7 @@
 {
-  "settingLabelStockCycleCountHighValueMinor": "Inventario ciclico: soglia di alto valore",
+  "settingLabelStockCycleCountHighValueMinor": "Gli articoli sono considerati di valore a partire da",
   "settingHintStockCycleCountHighValueMinor": "Il valore, in unità minori della valuta dell’azienda, da cui ciò che un luogo contiene di un articolo conta come di alto valore per un piano di inventario ciclico senza soglia propria.",
-  "settingLabelStockExpiryHorizonDays": "Rapporto di scadenza: orizzonte",
+  "settingLabelStockExpiryHorizonDays": "Il rapporto di scadenza copre i prossimi",
   "@settingLabelStockExpiryHorizonDays": {
     "description": "#4431 setting label"
   },
@@ -9,6 +9,6 @@
   "@settingHintStockExpiryHorizonDays": {
     "description": "#4431 setting hint"
   },
-  "settingLabelStockCycleCountOverdueDays": "Inventario ciclico: in ritardo dopo",
+  "settingLabelStockCycleCountOverdueDays": "Un conteggio scaduto viene segnalato dopo",
   "settingHintStockCycleCountOverdueDays": "Quanti giorni un compito di inventario ciclico può restare aperto dopo la scadenza prima che la posta lo dichiari in ritardo."
 }

@@ -374,7 +374,7 @@ In questo capitolo:
 
 Vuole che lo spazio sappia dove si trova. Queste quattro scelte determinano più cose di quanto sembri.
 
-<p><img src="images/setup-place-country.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-place-country.it.b800f8256.jpg" width="280"></p>
 
 *Che cosa determina ciascuna scelta*
 
@@ -697,7 +697,7 @@ Al momento in cui scriviamo, la maggior parte delle funzionalità risulta **Non 
 
 **Destinatari:** Proprietario · Comproprietario
 
-Scelga cosa fa lo spazio rispondendo alle domande raggruppate su prenotazioni, denaro e attività quotidiane. I comandi per verificare e applicare restano visibili durante lo scorrimento. Controlli quanti parametri cambierebbero e gli effetti concreti prima di applicare; rispondere non modifica lo spazio. I livelli dettagliati e gli avvii rapidi sono nella sezione avanzata. Un livello scelto esplicitamente resta invariato quando risponde ad altre domande; l’azione per i livelli consigliati ripristina le raccomandazioni. «Non so ancora» mantiene la risposta precedente e impedisce di applicare finché non la chiarisce; questa scelta viene salvata con le Sue risposte. Una risposta che non ha dato Lei stesso indica la sua origine sotto la domanda (supposta da ciò che l’attività già fa, data prima che le risposte conservassero la loro origine, proposta dal Suo tipo di attività o letta dalla scheda dell’attività) finché non la conferma o la cambia. Una volta salvato il regime IVA nella pagina dell’identità legale, è esso a dire se l’attività è soggetta a IVA. Le risposte portate da un file (quello di uno spazio importato, per esempio) arrivano da confermare, mai come Sue.
+Scelga che cosa fa la Sua attività rispondendo alle domande raggruppate su prenotazioni, denaro e lavoro quotidiano. Le viene chiesto solo ciò che si addice al Suo tipo di attività o che essa già fa; un’attività che non ha detto il suo tipo vede tutte le domande. Quando un sì non può ancora valere, la riga sotto la domanda dice che cosa serve prima. I comandi per verificare e applicare restano visibili durante lo scorrimento. Controlli quanti parametri cambierebbero e gli effetti concreti prima di applicare; rispondere non modifica nulla. I livelli dettagliati e gli avvii rapidi sono nella sezione avanzata. Un livello scelto esplicitamente resta invariato quando risponde ad altre domande; l’azione per i livelli consigliati ripristina le raccomandazioni. «Non so ancora» mantiene la risposta precedente e impedisce di applicare finché non la chiarisce; questa scelta viene salvata con le Sue risposte. Una risposta che non ha dato Lei stesso indica la sua origine sotto la domanda (supposta da ciò che l’attività già fa, data prima che le risposte conservassero la loro origine, proposta dal Suo tipo di attività o letta dalla scheda dell’attività) finché non la conferma o la cambia. Una volta salvato il regime IVA nella pagina dell’identità legale, è esso a dire se l’attività è soggetta a IVA. Le risposte portate da un file (quello di uno spazio importato, per esempio) arrivano da confermare, mai come Sue.
 
 Non vuole decidere cento cose. Ecco tre punti di partenza realistici; ciascuno elenca esattamente che cosa è attivo. Scelga il più vicino, poi adatti.
 
@@ -708,12 +708,48 @@ Il primo non richiede alcun modello. Il secondo è il modello già pronto dell�
 
 **Destinatari:** Proprietario · Comproprietario
 
-Un livello è un passo dentro un processo; un'aggiunta è una capacità che si attiva o disattiva da sola, una volta che il suo processo ha raggiunto il livello richiesto. Sono sei: **Un tablet all'ingresso** (prenotazioni, dal livello semplice, oppure con **Lezioni e appuntamenti** attivo, con o senza posti), **Solleciti di pagamento**, **Carnet**, **Pass ospiti** e **Impaginazione dei documenti** (denaro, dalle fatture), e **Magazzino** (acquisti, dalle spese). Si trovano nella sezione avanzata, ciascuna sotto il suo processo, con il suo interruttore e una frase su ciò che fa.
+Un livello è un passo dentro un processo; un'aggiunta è una capacità che si attiva o disattiva da sola, una volta che il suo processo ha raggiunto il livello richiesto. Sono diciassette, nella sezione avanzata, ciascuna sotto il suo processo, con il suo interruttore e una frase su ciò che fa.
 
+*Persone e posti*
+
+- **Un tablet all'ingresso**: i membri si identificano con un badge, un codice QR o la loro foto.
+- **Carnet**: Lei vende visite in anticipo e ogni visita ne consuma una.
+- **Pass ospiti**: i membri portano ospiti con un pass.
+- **Schede clienti**: note su un cliente e i consensi che ha dato, leggibili solo da chi ne ha il diritto.
+- **Personale**: chi è dipendente da quando e a quali condizioni, e chi è assente.
+
+*Lezioni*
+
+- **Lezioni e appuntamenti**: i clienti prenotano una lezione o un orario libero, e pagano con un pass se Lei ne vende.
+- **Sale e compensi degli insegnanti**: gli insegnanti prenotano una sala, e ciò che guadagna un insegnante autonomo diventa un estratto al mese.
+
+*Vendite*
+
+- **Preventivi**: un'offerta diventa una fattura quando il cliente la accetta.
+- **Ordini clienti**: quanto un cliente ha ordinato viene consegnato e fatturato in una o più volte.
+- **Progetti**: un servizio ordinato è seguito dall'inizio alla fine, con attività e tappe.
+- **Vendita alla cassa**: Lei vende al banco, con scontrini, contanti e chiusura della giornata.
+- **Abbonamenti in fattura**: l'abbonamento è fatturato in anticipo, l'uso oltre l'abbonamento a fine mese.
+- **Solleciti di pagamento**: le fatture non pagate sono sollecitate per e-mail, secondo un calendario.
+
+*Acquisti e magazzino*
+
+- **Magazzino**: merci con i loro lotti, conteggi, etichette e consegne.
+
+*L'azienda stessa*
+
+- **Più indirizzi**: ogni indirizzo ha i propri dati, e un documento indica quello a cui si riferisce.
+- **Locazione e attrezzature**: il contratto di locazione dei Suoi locali con i suoi pagamenti, e un registro di ciò che possiede.
+- **Impaginazione dei documenti**: le Sue impaginazioni e i Suoi testi per fatture e lettere.
+
+**Da sapere**
+
+- **Che cosa serve a ciascuna.** Le aggiunte sotto *Vendite*, **Carnet**, **Pass ospiti** e **Impaginazione dei documenti** richiedono il denaro al livello delle fatture; le due sotto *Lezioni* lo richiedono al livello degli estratti. **Magazzino** richiede gli acquisti al livello delle spese, **Locazione e attrezzature** il livello **Acquisti completi**. **Un tablet all'ingresso** richiede le prenotazioni al livello semplice, oppure **Lezioni e appuntamenti** attivo. **Schede clienti**, **Personale** e **Più indirizzi** non richiedono nulla prima.
+- **Che cosa porta un avvio rapido.** **Essenziale** non porta alcuna aggiunta. **Standard** porta **Solleciti di pagamento**, **Carnet**, **Pass ospiti**, **Impaginazione dei documenti** e **Abbonamenti in fattura**. **Completo** porta queste e inoltre **Un tablet all'ingresso**, **Magazzino**, **Più indirizzi**, **Schede clienti** e **Personale**. Un'azienda che non prenota posti non riceve da un avvio rapido né posti, né tablet, né carnet, né pass ospiti.
+- **Resta attiva.** Un'aggiunta attiva resta attiva quando cambia un livello o sceglie un avvio rapido che non la nomina.
 - **Personalizzato.** Quando solo alcune funzioni di un'aggiunta sono attive, lo indica e resta così finché non la cambia: rispondere alle domande o cambiare un livello non la tocca mai.
-- **Proposto.** Emettere fatture propone le quattro aggiunte del denaro; ciascuna resta disattivata finché non la attiva.
-- **Serve prima.** Un'aggiunta la cui funzione principale resta disattivata non viene applicata; indica ciò che serve prima.
-- **Scelte precedenti.** Uno spazio, un file o un modello creato prima delle aggiunte conserva tutto ciò che aveva: i suoi livelli sono letti come erano intesi allora, comprese le aggiunte che portavano, e un avvio rapido attiva quelle aggiunte con i suoi livelli.
+- **Proposto.** Emettere fatture propone **Solleciti di pagamento**, **Carnet**, **Pass ospiti** e **Impaginazione dei documenti**, e anche **Abbonamenti in fattura** se i membri Le devono denaro; ciascuna resta disattivata finché non la attiva.
+- **Serve prima.** Un'aggiunta a cui manca il livello o la funzione principale non viene applicata; una riga indica che cosa scegliere prima: l'area e il suo livello, come «Serve prima: Prenotazioni, Posti condivisi», oppure al massimo tre funzioni e quante altre ce ne sono. **Sale e compensi degli insegnanti** richiede **Lezioni e appuntamenti**.
 - **L'assistente.** Un assistente collegato può anch'esso attivare o disattivare un'aggiunta, con il suo nome; come per i livelli, Lei conferma prima la modifica nell'app.
 - **File.** Un file di spazio importato indica lo stato di ogni aggiunta; un'aggiunta sconosciuta a quest'app è conservata così com'è.
 
@@ -1231,7 +1267,7 @@ Vuole un invito che suoni come il suo spazio, nella lingua di chi lo riceve. Ogn
 
 <p><img src="images/setup-people-invite.it.b8fa17aa9.jpg" width="280"></p>
 
-<p><img src="images/setup-people-invitation-message--message.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-people-invitation-message--message.it.b254ff59b.jpg" width="280"></p>
 
 **Passaggi**
 

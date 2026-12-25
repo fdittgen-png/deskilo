@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/navigation.dart' show tapTab;
 import '../../helpers/screens/settings_sections.dart' show pumpSettingsAs;
 import '../../helpers/section_jump.dart';
 import '../../helpers/settings_sections.dart';
@@ -32,11 +33,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Status'), findsOneWidget);
     expect(find.text('Workspace'), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('settings-workspace-tab')));
+    await tapTab(tester, 'settings-workspace-tab');
     await tester.pumpAndSettle();
     expect(find.text('Workspace'), findsOneWidget);
     expect(find.text('Status'), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('settings-personal-tab')));
+    await tapTab(tester, 'settings-personal-tab');
     await tester.pumpAndSettle();
     expect(find.text('Status'), findsOneWidget);
     expect(tester.takeException(), isNull);

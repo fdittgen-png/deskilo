@@ -16,7 +16,7 @@
   "@permAllowsCheckInSessions": {
     "description": "#3635 the roles page: what checking people in allows"
   },
-  "settingLabelSessionsCheckInOpensMinutes": "Classes: check-in opens (minutes before)",
+  "settingLabelSessionsCheckInOpensMinutes": "Classes: check-in opens before the start by",
   "@settingLabelSessionsCheckInOpensMinutes": {
     "description": "#3635 settings: label of sessions.check_in_opens_minutes"
   },
@@ -24,7 +24,7 @@
   "@settingHintSessionsCheckInOpensMinutes": {
     "description": "#3635 settings: hint of sessions.check_in_opens_minutes"
   },
-  "settingLabelSessionsSelfCheckInMinutes": "Classes: self check-in (minutes before)",
+  "settingLabelSessionsSelfCheckInMinutes": "Classes: self check-in opens before the start by",
   "@settingLabelSessionsSelfCheckInMinutes": {
     "description": "#3635 settings: label of sessions.self_check_in_minutes"
   },
@@ -32,7 +32,7 @@
   "@settingHintSessionsSelfCheckInMinutes": {
     "description": "#3635 settings: hint of sessions.self_check_in_minutes"
   },
-  "settingLabelSessionsAttendanceCloseMinutes": "Classes: attendance closes (minutes after)",
+  "settingLabelSessionsAttendanceCloseMinutes": "Classes: attendance stays open after the end for",
   "@settingLabelSessionsAttendanceCloseMinutes": {
     "description": "#3635 settings: label of sessions.attendance_close_minutes"
   },

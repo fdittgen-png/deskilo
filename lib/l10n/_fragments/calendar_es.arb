@@ -180,7 +180,7 @@
     }
   },
   "calendarGroupBookings": "Reservas y presencia",
-  "calendarGroupActivity": "Alertas y mensajes",
+  "calendarGroupActivity": "Avisos y mensajes",
   "calendarGroupMoney": "Finanzas",
   "calendarKindValidation": "Validaciones",
   "calendarValidationValidated": "Validado: {what}",

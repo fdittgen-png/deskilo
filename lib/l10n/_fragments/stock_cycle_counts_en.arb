@@ -1,5 +1,5 @@
 {
-  "settingLabelStockCycleCountHighValueMinor": "Cycle count: high-value threshold",
+  "settingLabelStockCycleCountHighValueMinor": "Goods count as valuable from",
   "@settingLabelStockCycleCountHighValueMinor": {
     "description": "#4295 settings: Setting label."
   },
@@ -7,7 +7,7 @@
   "@settingHintStockCycleCountHighValueMinor": {
     "description": "#4295 settings: Setting hint."
   },
-  "settingLabelStockExpiryHorizonDays": "Expiry report: look ahead",
+  "settingLabelStockExpiryHorizonDays": "The expiry report looks ahead",
   "@settingLabelStockExpiryHorizonDays": {
     "description": "#4431 setting label"
   },
@@ -15,7 +15,7 @@
   "@settingHintStockExpiryHorizonDays": {
     "description": "#4431 setting hint"
   },
-  "settingLabelStockCycleCountOverdueDays": "Cycle count: overdue after",
+  "settingLabelStockCycleCountOverdueDays": "A count past its due date is reported after",
   "@settingLabelStockCycleCountOverdueDays": {
     "description": "#4295 settings: Setting label."
   },

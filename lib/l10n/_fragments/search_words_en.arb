@@ -137,7 +137,7 @@
   },
   "searchWordsSettingClientRecordsAccessWindowMonths": "notes, health",
   "@searchWordsSettingClientRecordsAccessWindowMonths": {
-    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Client records: months after the last appointment\"; words a person would type, not a translation"
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Client records: readable after the last appointment for\"; words a person would type, not a translation"
   },
   "searchWordsSettingMenuMemberFirstActivity": "home page, start page",
   "@searchWordsSettingMenuMemberFirstActivity": {

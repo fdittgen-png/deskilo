@@ -9,6 +9,7 @@ import '../data/supabase_business_kind_repository.dart';
 import '../domain/business_kind.dart';
 import '../domain/business_profile.dart';
 import '../domain/business_shape.dart';
+import '../domain/known_business_kind.dart';
 import '../domain/setup_status.dart';
 import '../domain/setup_steps_for_kind.dart';
 import '../domain/switched_off_by_kind.dart';
@@ -34,6 +35,11 @@ Future<BusinessProfile> businessProfile(Ref ref) async =>
     BusinessProfile.fromSettings(
       await ref.watch(currentSettingsProvider.future),
     );
+
+/// The kinds the selected workspace itself said it is ([saidBusinessKinds]); null while it never said one.
+final saidBusinessKindsProvider = FutureProvider.autoDispose<Set<KnownBusinessKind>?>(
+  (ref) async => saidBusinessKinds(await ref.watch(currentSettingsProvider.future)),
+);
 
 /// What the kind chooser does.
 @riverpod

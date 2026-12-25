@@ -10,7 +10,7 @@
   "stockReasonGroupItemUnknown": "Questo articolo non è di questa attività.",
   "settingLabelStockGroupDefaultTagMode": "Modalità etichetta predefinita degli articoli",
   "settingHintStockGroupDefaultTagMode": "Se un articolo che né un gruppo né un'impostazione propria riguarda porta un'etichetta RFID: nessuna, una etichetta che indica un lotto o una etichetta per unità (che richiede la tracciabilità per pezzo).",
-  "settingLabelStockGroupDefaultCountDays": "Ciclo di conteggio predefinito (giorni)",
+  "settingLabelStockGroupDefaultCountDays": "Gli articoli si contano ogni",
   "settingHintStockGroupDefaultCountDays": "Ogni quanti giorni un articolo che né un gruppo né un'impostazione propria riguarda è proposto per un conteggio ciclico. 0 significa non programmato.",
   "settingLabelStockPriceRounding": "Arrotondamento dei prezzi",
   "settingHintStockPriceRounding": "Come si arrotonda un prezzo di vendita proposto: al 0,05 o 0,10 più vicino, o a un prezzo che finisce per 0,99. Serve solo a proporre un prezzo."

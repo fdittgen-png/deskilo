@@ -12345,7 +12345,7 @@
   "@businessEntryNewInvoice": {
     "description": "#4168 the entry that opens a new invoice for a customer of a business without places"
   },
-  "businessExampleApproveBookings": "For example: a member asks for Thursday's meeting room and the manager confirms it.",
+  "businessExampleApproveBookings": "For example: somebody asks for Thursday at 10:00 and the manager confirms it.",
   "@businessExampleApproveBookings": {
     "description": "#3283 a business example under the setup question approve_bookings."
   },
@@ -12353,11 +12353,23 @@
   "@businessExampleAssociation": {
     "description": "#3283 a business example under the setup question association."
   },
+  "businessExampleBooksPlaces": "For example: a member takes desk A3 for Thursday morning.",
+  "@businessExampleBooksPlaces": {
+    "description": "The example under the setup question 'books_places'; it holds for every kind of business that is asked it."
+  },
   "businessExampleDoorTablet": "For example: members tap their badge on a tablet by the entrance as they arrive.",
   "@businessExampleDoorTablet": {
     "description": "#3283 a business example under the setup question door_tablet."
   },
-  "businessExampleIssueInvoices": "For example: a company member needs a numbered invoice for its accounts each month.",
+  "businessExampleEmploysPeople": "For example: a receptionist since March, with their contract and their holidays.",
+  "@businessExampleEmploysPeople": {
+    "description": "The example under the setup question 'employs_people'; it holds for every kind of business that is asked it."
+  },
+  "businessExampleGivesSessions": "For example: a yoga class on Tuesday at 18:00 or a haircut on Friday at 10:00.",
+  "@businessExampleGivesSessions": {
+    "description": "The example under the setup question 'gives_sessions'; it holds for every kind of business that is asked it."
+  },
+  "businessExampleIssueInvoices": "For example: a customer needs a numbered invoice for their accounts.",
   "@businessExampleIssueInvoices": {
     "description": "#3283 a business example under the setup question issue_invoices."
   },
@@ -12365,27 +12377,55 @@
   "@businessExampleKeepBooks": {
     "description": "#3283 a business example under the setup question keep_books."
   },
+  "businessExampleKeepsClientRecords": "For example: what was agreed with a client last time, for those who may read it.",
+  "@businessExampleKeepsClientRecords": {
+    "description": "The example under the setup question 'keeps_client_records'; it holds for every kind of business that is asked it."
+  },
+  "businessExampleKeepsStock": "For example: how many mugs are left, and when to order more.",
+  "@businessExampleKeepsStock": {
+    "description": "The example under the setup question 'keeps_stock'; it holds for every kind of business that is asked it."
+  },
+  "businessExampleMakesQuotes": "For example: a customer asks what the work costs before they say yes.",
+  "@businessExampleMakesQuotes": {
+    "description": "The example under the setup question 'makes_quotes'; it holds for every kind of business that is asked it."
+  },
   "businessExampleMembersOweMoney": "For example: a monthly membership, a day pass or coffee and printing on the bill.",
   "@businessExampleMembersOweMoney": {
     "description": "#3283 a business example under the setup question members_owe_money."
   },
-  "businessExampleOrganised": "For example: an expense over a set amount needs the approval of two board members.",
+  "businessExampleOrganised": "For example: an expense over a set amount needs the approval of two people.",
   "@businessExampleOrganised": {
     "description": "#3283 a business example under the setup question organised."
   },
-  "businessExamplePayOnline": "For example: a member pays this month's statement by card from their phone.",
+  "businessExamplePayOnline": "For example: an invoice is paid by card from a phone.",
   "@businessExamplePayOnline": {
     "description": "#3283 a business example under the setup question pay_online."
   },
-  "businessExamplePublicPage": "For example: someone looking for a desk nearby finds your page and writes to you.",
+  "businessExamplePublicPage": "For example: somebody nearby finds your page and writes to you.",
   "@businessExamplePublicPage": {
     "description": "#3283 a business example under the setup question public_page."
   },
-  "businessExampleSeveralRoomsOrSites": "For example: an open space, two meeting rooms and a second address across town.",
+  "businessExampleRunsProjects": "For example: a new kitchen, with its tasks and the day it is finished.",
+  "@businessExampleRunsProjects": {
+    "description": "The example under the setup question 'runs_projects'; it holds for every kind of business that is asked it."
+  },
+  "businessExampleSellsAtCounter": "For example: a customer pays for a coffee and takes the receipt.",
+  "@businessExampleSellsAtCounter": {
+    "description": "The example under the setup question 'sells_at_counter'; it holds for every kind of business that is asked it."
+  },
+  "businessExampleSeveralRoomsOrSites": "For example: an open space and two meeting rooms.",
   "@businessExampleSeveralRoomsOrSites": {
     "description": "#3283 a business example under the setup question several_rooms_or_sites."
   },
-  "businessExampleTracksPurchases": "For example: the rent, the cleaning and the coffee machine you buy for the space.",
+  "businessExampleSeveralSites": "For example: a main address and a second one across town.",
+  "@businessExampleSeveralSites": {
+    "description": "The example under the setup question 'several_sites'; it holds for every kind of business that is asked it."
+  },
+  "businessExampleTakesOrders": "For example: twenty chairs are ordered, eight are delivered today and the rest next week.",
+  "@businessExampleTakesOrders": {
+    "description": "The example under the setup question 'takes_orders'; it holds for every kind of business that is asked it."
+  },
+  "businessExampleTracksPurchases": "For example: the rent, the cleaning, the coffee machine.",
   "@businessExampleTracksPurchases": {
     "description": "#3283 a business example under the setup question tracks_purchases."
   },
@@ -16742,6 +16782,15 @@
   "creditMoveTitle": "Move this payment",
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
+  },
+  "creditNotePageTitle": "Credit note {number}",
+  "@creditNotePageTitle": {
+    "description": "the title of the page of one credit note; number is its number, a reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
   },
   "creditOffAsk": "A credit note corrects an issued invoice and lowers what is still to pay. Switch credit notes on for your business and go on?",
   "@creditOffAsk": {
@@ -24300,6 +24349,10 @@
   "@expenseCategoryOther": {
     "description": "Expense category option"
   },
+  "expenseCategoryRent": "Rent",
+  "@expenseCategoryRent": {
+    "description": "Expense category option: the rent of the premises"
+  },
   "expenseCategoryRestore": "Bring back",
   "@expenseCategoryRestore": {
     "description": "#4512 expense categories: expenseCategoryRestore"
@@ -24323,6 +24376,10 @@
   "expenseCategoryScheduled": "Scheduled expenses",
   "@expenseCategoryScheduled": {
     "description": "#4512 expense categories: the built-in category scheduled occurrences are filed under"
+  },
+  "expenseCategorySubscriptions": "Subscriptions",
+  "@expenseCategorySubscriptions": {
+    "description": "Expense category option: costs that come back, such as internet or software"
   },
   "expenseCategorySupplies": "Supplies",
   "@expenseCategorySupplies": {
@@ -46377,18 +46434,6 @@
   "@nfcConfigTitle": {
     "description": "Owner NFC configuration screen title (0046)"
   },
-  "noPlacesBusinessExampleApproveBookings": "For example: a client asks for Thursday and the manager confirms it.",
-  "@noPlacesBusinessExampleApproveBookings": {
-    "description": "#4223 the example under the approve-bookings question, for a business without places"
-  },
-  "noPlacesBusinessExamplePublicPage": "For example: someone looking for a consultation nearby finds your page and writes to you.",
-  "@noPlacesBusinessExamplePublicPage": {
-    "description": "#4223 the example under the public-page question, for a business without places"
-  },
-  "noPlacesBusinessExampleSeveralSites": "For example: a main address and a second one across town.",
-  "@noPlacesBusinessExampleSeveralSites": {
-    "description": "#4223 the example under the several-sites question, for a business without places"
-  },
   "noPlacesSetupHoursHint": "The days your business is open, and its closures.",
   "@noPlacesSetupHoursHint": {
     "description": "#4223 setupStepHint: the label for case 'hours' of a business without bookable places."
@@ -46396,10 +46441,6 @@
   "noPlacesSetupPricingHint": "What your offer costs: prices and plans.",
   "@noPlacesSetupPricingHint": {
     "description": "#3547 setupStepHint: the label for case 'pricing' of a business without bookable places."
-  },
-  "noPlacesSetupQuestionSeveralSites": "Several sites or addresses",
-  "@noPlacesSetupQuestionSeveralSites": {
-    "description": "#4223 the several rooms or sites question, for a business without places"
   },
   "noPlacesSetupServicesHint": "What you offer your customers: each service, how long it takes and what it costs.",
   "@noPlacesSetupServicesHint": {
@@ -63991,7 +64032,7 @@
   },
   "searchWordsSettingClientRecordsAccessWindowMonths": "notes, health",
   "@searchWordsSettingClientRecordsAccessWindowMonths": {
-    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Client records: months after the last appointment\"; words a person would type, not a translation"
+    "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Client records: readable after the last appointment for\"; words a person would type, not a translation"
   },
   "searchWordsSettingCounterBlindCount": "cash up, close the till, end of day",
   "@searchWordsSettingCounterBlindCount": {
@@ -68367,6 +68408,26 @@
   "@settingChoiceCounterCommissioningModeWarn": {
     "description": "#4932 till commissioning"
   },
+  "settingChoiceCounterCustomerlessSalesAllowed": "Allowed",
+  "@settingChoiceCounterCustomerlessSalesAllowed": {
+    "description": "a choice of the setting \"Sales without a named customer\", in a list of settings and in its form; about two words"
+  },
+  "settingChoiceCounterCustomerlessSalesRefused": "Refused",
+  "@settingChoiceCounterCustomerlessSalesRefused": {
+    "description": "a choice of the setting \"Sales without a named customer\", in a list of settings and in its form; about two words"
+  },
+  "settingChoiceCounterDocumentChannelBoth": "Shared and printed",
+  "@settingChoiceCounterDocumentChannelBoth": {
+    "description": "a choice of the setting \"How a counter receipt leaves the counter\", in a list of settings and in its form; about two words"
+  },
+  "settingChoiceCounterDocumentChannelPrint": "Printed",
+  "@settingChoiceCounterDocumentChannelPrint": {
+    "description": "a choice of the setting \"How a counter receipt leaves the counter\", in a list of settings and in its form; about two words"
+  },
+  "settingChoiceCounterDocumentChannelShare": "Shared",
+  "@settingChoiceCounterDocumentChannelShare": {
+    "description": "a choice of the setting \"How a counter receipt leaves the counter\", in a list of settings and in its form; about two words"
+  },
   "settingChoiceCounterFiscalObligationNone": "No fiscal register obligation",
   "@settingChoiceCounterFiscalObligationNone": {
     "description": "#5230 the counter.fiscal_obligation choice none"
@@ -68374,6 +68435,22 @@
   "settingChoiceCounterFiscalObligationRegister": "Fiscal register required",
   "@settingChoiceCounterFiscalObligationRegister": {
     "description": "#5230 the counter.fiscal_obligation choice register_required"
+  },
+  "settingChoicePurchaseItemCostMethodAverage": "The average of its purchases",
+  "@settingChoicePurchaseItemCostMethodAverage": {
+    "description": "a choice of the setting \"The cost of an item in the margins is\", in a list of settings and in its form; it goes on from the name of the setting"
+  },
+  "settingChoicePurchaseItemCostMethodLast": "That of its last purchase",
+  "@settingChoicePurchaseItemCostMethodLast": {
+    "description": "a choice of the setting \"The cost of an item in the margins is\", in a list of settings and in its form; it goes on from the name of the setting"
+  },
+  "settingChoiceSessionsCostCredit": "The session it used",
+  "@settingChoiceSessionsCostCredit": {
+    "description": "a choice of the settings \"Classes: what a late cancellation costs\" and \"Classes: what a booking nobody came to costs\": the session of a card or subscription that the booking used stays spent"
+  },
+  "settingChoiceSessionsCostNothing": "Nothing",
+  "@settingChoiceSessionsCostNothing": {
+    "description": "the other choice of the same two settings: the session comes back"
   },
   "settingChoiceSessionsFeeOnConfirmAwait": "Wait for the teacher’s invoice",
   "@settingChoiceSessionsFeeOnConfirmAwait": {
@@ -68459,30 +68536,9 @@
   "@settingCouldNotSave": {
     "description": "#2484 settings: Snackbar."
   },
-  "settingCurrentValue": "Now: {value} {unit}",
-  "@settingCurrentValue": {
-    "description": "#2484 settings: Current value.",
-    "placeholders": {
-      "value": {
-        "type": "String"
-      },
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
-  "settingEdit": "Change",
-  "@settingEdit": {
-    "description": "#2484 settings: Edit button."
-  },
-  "settingEditOf": "Change {setting}",
-  "@settingEditOf": {
-    "description": "#5229 settings: the accessible name of a setting's Change button",
-    "placeholders": {
-      "setting": {
-        "type": "String"
-      }
-    }
+  "settingEarlierValues": "Earlier values",
+  "@settingEarlierValues": {
+    "description": "the button and the title of the values a setting has had"
   },
   "settingEditWithheld": "Changed by whoever holds the right: {right}",
   "@settingEditWithheld": {
@@ -68897,11 +68953,11 @@
   "@settingHintMcpReadRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
-  "settingHintMenuMemberFirstActivity": "reserve, calendar or classes: the main activity that opens the menu and the bar for a member. The others follow in the usual order.",
+  "settingHintMenuMemberFirstActivity": "The main activity that opens the menu and the bar for a member. The others follow in the usual order.",
   "@settingHintMenuMemberFirstActivity": {
     "description": "#4620 a setting: a member's first main activity"
   },
-  "settingHintMenuStaffFirstActivity": "calendar, reserve, classes or till: the main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.",
+  "settingHintMenuStaffFirstActivity": "The main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.",
   "@settingHintMenuStaffFirstActivity": {
     "description": "#4620 a setting: the staff's first main activity"
   },
@@ -68985,7 +69041,7 @@
   "@settingHintPrivacyMemberSelfService": {
     "description": "Shown as the text in settings labels (workspace)."
   },
-  "settingHintPurchaseItemCostMethod": "average: every approved purchase of the item up to the end of the period, weighed by its units. last: the latest purchase dated by then. It changes no document, only the margin figures.",
+  "settingHintPurchaseItemCostMethod": "The average: every approved purchase of the item up to the end of the period, weighed by its units. The last purchase: the latest one dated by then. It changes no document, only the margin figures.",
   "@settingHintPurchaseItemCostMethod": {
     "description": "#3294 step 4 items on purchase lines"
   },
@@ -69081,7 +69137,7 @@
   "@settingHintSecurityBadgePinMinLength": {
     "description": "#3091 settings: Setting hint."
   },
-  "settingHintSecurityBadgeSigninWhere": "enrolled_kiosks: only on the devices this business enrolled as kiosks, which greet each person by name. any_device: on any device, where nobody is named before the PIN.",
+  "settingHintSecurityBadgeSigninWhere": "Enrolled kiosks only: the devices this business enrolled as kiosks, which greet each person by name. Any device: nobody is named before the PIN.",
   "@settingHintSecurityBadgeSigninWhere": {
     "description": "Shown as a text in settings labels (workspace)."
   },
@@ -69165,7 +69221,7 @@
   "@settingHintSessionsKeptDepositTreatment": {
     "description": "#3637 the setting's hint"
   },
-  "settingHintSessionsLateCancelCost": "credit: the session the booking used stays spent; nothing: it comes back.",
+  "settingHintSessionsLateCancelCost": "The session it used: it stays spent. Nothing: it comes back.",
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -69185,7 +69241,7 @@
   "@settingHintSessionsMinParticipantsCheckHours": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingHintSessionsNoShowCost": "credit: the session it used stays spent; nothing: it comes back.",
+  "settingHintSessionsNoShowCost": "The session it used: it stays spent. Nothing: it comes back.",
   "@settingHintSessionsNoShowCost": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -69377,15 +69433,6 @@
   "@settingHistoryEmpty": {
     "description": "#2484 settings: History empty."
   },
-  "settingHistoryOf": "History of {setting}",
-  "@settingHistoryOf": {
-    "description": "#5229 settings: the accessible name of a setting's History button",
-    "placeholders": {
-      "setting": {
-        "type": "String"
-      }
-    }
-  },
   "settingLabelAppsPromisesAndroidFdroid": "Promised on F-Droid",
   "@settingLabelAppsPromisesAndroidFdroid": {
     "description": "#3732 Platform setting apps.promises_android_fdroid: its name in the settings editor"
@@ -69430,7 +69477,7 @@
   "@settingLabelBankImportMaxLines": {
     "description": "#2380 Settings: the most movements per import."
   },
-  "settingLabelBankMatchWindowDays": "Invoice window for a payment without reference",
+  "settingLabelBankMatchWindowDays": "A payment without a reference may match invoices of the last",
   "@settingLabelBankMatchWindowDays": {
     "description": "#2380 Settings: the window of a suggestion by amount."
   },
@@ -69458,15 +69505,15 @@
   "@settingLabelBiReportMaxVisuals": {
     "description": "#2579 report limits"
   },
-  "settingLabelBiSeriesMonths": "Monthly evolution length",
+  "settingLabelBiSeriesMonths": "A chart by month shows",
   "@settingLabelBiSeriesMonths": {
     "description": "#2578 settings: Setting label."
   },
-  "settingLabelBiSeriesQuarters": "Quarterly evolution length",
+  "settingLabelBiSeriesQuarters": "A chart by quarter shows",
   "@settingLabelBiSeriesQuarters": {
     "description": "#2578 settings: Setting label."
   },
-  "settingLabelBiSeriesYears": "Yearly evolution length",
+  "settingLabelBiSeriesYears": "A chart by year shows",
   "@settingLabelBiSeriesYears": {
     "description": "#2578 settings: Setting label."
   },
@@ -69478,11 +69525,11 @@
   "@settingLabelBookingCheckInLeewayMinutes": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelBookingCheckInReminderLeadMinutes": "Check-in reminder lead time",
+  "settingLabelBookingCheckInReminderLeadMinutes": "The reminder to check in comes before the start by",
   "@settingLabelBookingCheckInReminderLeadMinutes": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelBookingCheckInReminderLookaheadDays": "Check-in reminder horizon",
+  "settingLabelBookingCheckInReminderLookaheadDays": "A device prepares check-in reminders for the next",
   "@settingLabelBookingCheckInReminderLookaheadDays": {
     "description": "#2486 settings: Setting label."
   },
@@ -69490,11 +69537,11 @@
   "@settingLabelBookingIntentLedgerCap": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelBookingWalkUpFloorMinutes": "Shortest on-the-spot stay",
+  "settingLabelBookingWalkUpFloorMinutes": "A stay taken on the spot lasts at least",
   "@settingLabelBookingWalkUpFloorMinutes": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelBookingWalkUpWindowMinutes": "On-the-spot stay",
+  "settingLabelBookingWalkUpWindowMinutes": "A stay taken on the spot lasts",
   "@settingLabelBookingWalkUpWindowMinutes": {
     "description": "#2486 settings: Setting label."
   },
@@ -69554,11 +69601,11 @@
   "@settingLabelCalendarWeekdays": {
     "description": "calendar: calendar.weekdays"
   },
-  "settingLabelClientRecordsAccessWindowMonths": "Client records: months after the last appointment",
+  "settingLabelClientRecordsAccessWindowMonths": "Client records: readable after the last appointment for",
   "@settingLabelClientRecordsAccessWindowMonths": {
     "description": "#4182 the setting: the window after a practitioner's last appointment"
   },
-  "settingLabelCounterBlindCount": "Count the drawer blind",
+  "settingLabelCounterBlindCount": "The count does not show what is expected",
   "@settingLabelCounterBlindCount": {
     "description": "#4367 setting label/hint or refusal"
   },
@@ -69598,15 +69645,15 @@
   "@settingLabelCounterMaxDiscount": {
     "description": "#4476 the setting counter.max_discount_percent"
   },
-  "settingLabelCounterOfflineMaxMinutes": "Longest offline period (minutes)",
+  "settingLabelCounterOfflineMaxMinutes": "The till may sell without a connection for",
   "@settingLabelCounterOfflineMaxMinutes": {
     "description": "#4373 setting label"
   },
-  "settingLabelCounterOfflineMaxSales": "Most offline sales per till session",
+  "settingLabelCounterOfflineMaxSales": "Sales without a connection per till session at most",
   "@settingLabelCounterOfflineMaxSales": {
     "description": "#4373 setting label"
   },
-  "settingLabelCounterOfflinePriceTolerance": "Price difference allowed offline (%)",
+  "settingLabelCounterOfflinePriceTolerance": "The price of a sale without a connection may differ by",
   "@settingLabelCounterOfflinePriceTolerance": {
     "description": "#4373 setting label"
   },
@@ -69618,7 +69665,7 @@
   "@settingLabelCounterSellingPlace": {
     "description": "#4492 the place a till sells from: the setting counter.selling_place"
   },
-  "settingLabelCounterTerminalOperatorMinutes": "Board cashier: minutes",
+  "settingLabelCounterTerminalOperatorMinutes": "A cashier stays signed in at a board for",
   "@settingLabelCounterTerminalOperatorMinutes": {
     "description": "#4454 the setting counter.terminal_operator_minutes in the business settings"
   },
@@ -69630,7 +69677,7 @@
   "@settingLabelCounterTerminalPairMinutes": {
     "description": "#4454 the setting counter.terminal_pair_minutes in the business settings"
   },
-  "settingLabelCounterTseOutageCutoffHours": "TSE outage cutoff (hours)",
+  "settingLabelCounterTseOutageCutoffHours": "The till goes on without its TSE for",
   "@settingLabelCounterTseOutageCutoffHours": {
     "description": "#4932 till commissioning"
   },
@@ -69642,11 +69689,11 @@
   "@settingLabelDirectoryTileUrlTemplate": {
     "description": "#2488 Setting label."
   },
-  "settingLabelDirectoryUpcomingWindowDays": "Directory look-ahead",
+  "settingLabelDirectoryUpcomingWindowDays": "The list of members shows who comes in the next",
   "@settingLabelDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelDunningFirstAfterDays": "Days to pay before the first reminder",
+  "settingLabelDunningFirstAfterDays": "The first reminder is due after",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
@@ -69654,7 +69701,7 @@
   "@settingLabelEinvoiceInboxMaxBytes": {
     "description": "#5145 Settings: the largest supplier e-invoice the inbox reads."
   },
-  "settingLabelEinvoiceStuckAttemptMinutes": "E-invoice attempt left half-way",
+  "settingLabelEinvoiceStuckAttemptMinutes": "An e-invoice that was not sent is reported after",
   "@settingLabelEinvoiceStuckAttemptMinutes": {
     "description": "#4325 settings: Setting label."
   },
@@ -69730,7 +69777,7 @@
   "@settingLabelMenuStaffFirstActivity": {
     "description": "#4620 a setting: the staff's first main activity"
   },
-  "settingLabelMessagingEditWindowMinutes": "Message edit window",
+  "settingLabelMessagingEditWindowMinutes": "A sent message can be changed for",
   "@settingLabelMessagingEditWindowMinutes": {
     "description": "#2487 settings: Setting label."
   },
@@ -69798,7 +69845,7 @@
   "@settingLabelPersonalReservationWindowDays": {
     "description": "#2553 settings: Setting label."
   },
-  "settingLabelPresenceOnlineWindowMinutes": "Online window",
+  "settingLabelPresenceOnlineWindowMinutes": "Somebody counts as online for",
   "@settingLabelPresenceOnlineWindowMinutes": {
     "description": "#2486 settings: Setting label."
   },
@@ -69810,15 +69857,15 @@
   "@settingLabelPrivacyMemberSelfService": {
     "description": "Shown as the text in settings labels (workspace)."
   },
-  "settingLabelPurchaseItemCostMethod": "How an item's unit cost is read in the margins",
+  "settingLabelPurchaseItemCostMethod": "The cost of an item in the margins is",
   "@settingLabelPurchaseItemCostMethod": {
     "description": "#3294 step 4 items on purchase lines"
   },
-  "settingLabelPurchasePaymentChecker": "Payments a second person records from (currency units)",
+  "settingLabelPurchasePaymentChecker": "A second person records payments from",
   "@settingLabelPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingLabelPurchaseSingleApproval": "Amount below which one person may decide their own bills and reimbursements (currency units)",
+  "settingLabelPurchaseSingleApproval": "One person may approve a bill below",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -69826,27 +69873,27 @@
   "@settingLabelPurchaseSupplierLookupPerMinute": {
     "description": "#2863 supplier lookup"
   },
-  "settingLabelPurchaseSupplierLookupTimeoutSeconds": "Supplier lookup wait (seconds)",
+  "settingLabelPurchaseSupplierLookupTimeoutSeconds": "A supplier lookup gives up after",
   "@settingLabelPurchaseSupplierLookupTimeoutSeconds": {
     "description": "#2863 supplier lookup"
   },
-  "settingLabelPurchaseVarianceTolerance": "Bill variance tolerance",
+  "settingLabelPurchaseVarianceTolerance": "A bill may differ from its order by",
   "@settingLabelPurchaseVarianceTolerance": {
     "description": "#4968 purchase controls"
   },
-  "settingLabelQuoteDefaultValidity": "Default validity of a quote",
+  "settingLabelQuoteDefaultValidity": "A new quote is valid for",
   "@settingLabelQuoteDefaultValidity": {
     "description": "#4291 label of the setting quotes.default_validity_days"
   },
-  "settingLabelQuoteLineNumberStep": "Line number step of quotes and orders",
+  "settingLabelQuoteLineNumberStep": "Lines of quotes and orders are numbered in steps of",
   "@settingLabelQuoteLineNumberStep": {
     "description": "#4996 label of the setting quotes.line_number_step"
   },
-  "settingLabelQuoteMaxValidity": "Longest validity of a quote",
+  "settingLabelQuoteMaxValidity": "A quote may be valid for at most",
   "@settingLabelQuoteMaxValidity": {
     "description": "#4291 label of the setting quotes.max_validity_days"
   },
-  "settingLabelReadinessRecentExportDays": "Recent export window",
+  "settingLabelReadinessRecentExportDays": "An export of the data counts as recent for",
   "@settingLabelReadinessRecentExportDays": {
     "description": "#2487 settings: Setting label."
   },
@@ -69866,7 +69913,7 @@
   "@settingLabelReportsDesignImportMaxBytes": {
     "description": "#5145 Settings: the largest report design or layout file an import reads."
   },
-  "settingLabelRetentionUsYears": "Record retention, US state (years)",
+  "settingLabelRetentionUsYears": "The US state asks to keep records for",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
@@ -69878,7 +69925,7 @@
   "@settingLabelSalesDeliveryCharges": {
     "description": "the name of the setting sales.delivery_charges"
   },
-  "settingLabelSalesMaxOrderDiscount": "Largest discount on an order (%)",
+  "settingLabelSalesMaxOrderDiscount": "Largest discount on an order",
   "@settingLabelSalesMaxOrderDiscount": {
     "description": "the name of the setting sales.max_order_discount_percent"
   },
@@ -69910,11 +69957,11 @@
   "@settingLabelSecurityBadgeSigninWhere": {
     "description": "Shown as a text in settings labels (workspace)."
   },
-  "settingLabelSecurityBadgeWorkspaceFailureLimit": "Workspace badge failure ceiling",
+  "settingLabelSecurityBadgeWorkspaceFailureLimit": "Wrong PINs that pause the badges for everybody",
   "@settingLabelSecurityBadgeWorkspaceFailureLimit": {
     "description": "Shown as a text in settings labels (workspace)."
   },
-  "settingLabelSecurityInvitationExpiryDays": "Invitation validity",
+  "settingLabelSecurityInvitationExpiryDays": "An invitation is valid for",
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
@@ -69926,7 +69973,7 @@
   "@settingLabelSessionsAppointmentBufferBeforeMinutes": {
     "description": "#3637 the setting: the buffer before an appointment"
   },
-  "settingLabelSessionsAppointmentDepositPercent": "Appointments: deposit (% of the price)",
+  "settingLabelSessionsAppointmentDepositPercent": "Appointments: deposit, as a share of the price",
   "@settingLabelSessionsAppointmentDepositPercent": {
     "description": "#3637 the setting: the share of the price asked as a deposit"
   },
@@ -69942,23 +69989,23 @@
   "@settingLabelSessionsAppointmentStepMinutes": {
     "description": "#3637 the setting: the step between two free times"
   },
-  "settingLabelSessionsAttendanceCloseMinutes": "Classes: attendance closes (minutes after)",
+  "settingLabelSessionsAttendanceCloseMinutes": "Classes: attendance stays open after the end for",
   "@settingLabelSessionsAttendanceCloseMinutes": {
     "description": "#3635 settings: label of sessions.attendance_close_minutes"
   },
-  "settingLabelSessionsBookingClosesMinutes": "Classes: booking closes (minutes before)",
+  "settingLabelSessionsBookingClosesMinutes": "Classes: booking closes before the start by",
   "@settingLabelSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsBookingOpensDays": "Classes: booking opens (days before)",
+  "settingLabelSessionsBookingOpensDays": "Classes: booking opens before the start by",
   "@settingLabelSessionsBookingOpensDays": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsCancelDeadlineHours": "Classes: cancel in time until (hours before)",
+  "settingLabelSessionsCancelDeadlineHours": "Classes: cancelling in time ends before the start by",
   "@settingLabelSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsCheckInOpensMinutes": "Classes: check-in opens (minutes before)",
+  "settingLabelSessionsCheckInOpensMinutes": "Classes: check-in opens before the start by",
   "@settingLabelSessionsCheckInOpensMinutes": {
     "description": "#3635 settings: label of sessions.check_in_opens_minutes"
   },
@@ -70006,7 +70053,7 @@
   "@settingLabelSessionsMinParticipants": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsMinParticipantsCheckHours": "Classes: the smallest class is checked (hours before)",
+  "settingLabelSessionsMinParticipantsCheckHours": "Classes: the smallest class is checked before the start by",
   "@settingLabelSessionsMinParticipantsCheckHours": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -70026,7 +70073,7 @@
   "@settingLabelSessionsReminderLeadMinutes": {
     "description": "#3639 the setting: how long before a session its reminder is sent"
   },
-  "settingLabelSessionsRequestCloseHours": "Classes: requests close before the start",
+  "settingLabelSessionsRequestCloseHours": "Classes: requests close before the start by",
   "@settingLabelSessionsRequestCloseHours": {
     "description": "label of the setting sessions.request_close_hours"
   },
@@ -70090,7 +70137,7 @@
   "@settingLabelSessionsRoomReserveUntilMinute": {
     "description": "label of the setting sessions.room_reserve_until_minute"
   },
-  "settingLabelSessionsSelfCheckInMinutes": "Classes: self check-in (minutes before)",
+  "settingLabelSessionsSelfCheckInMinutes": "Classes: self check-in opens before the start by",
   "@settingLabelSessionsSelfCheckInMinutes": {
     "description": "#3635 settings: label of sessions.self_check_in_minutes"
   },
@@ -70098,7 +70145,7 @@
   "@settingLabelSessionsWaitingList": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsWaitingPromoteUntilMinutes": "Classes: a freed place moves someone in until (minutes before)",
+  "settingLabelSessionsWaitingPromoteUntilMinutes": "Classes: the waiting list stops moving up before the start by",
   "@settingLabelSessionsWaitingPromoteUntilMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -70110,19 +70157,19 @@
   "@settingLabelStockAllowNegative": {
     "description": "a workspace setting's label (#3824)"
   },
-  "settingLabelStockCycleCountHighValueMinor": "Cycle count: high-value threshold",
+  "settingLabelStockCycleCountHighValueMinor": "Goods count as valuable from",
   "@settingLabelStockCycleCountHighValueMinor": {
     "description": "#4295 settings: Setting label."
   },
-  "settingLabelStockCycleCountOverdueDays": "Cycle count: overdue after",
+  "settingLabelStockCycleCountOverdueDays": "A count past its due date is reported after",
   "@settingLabelStockCycleCountOverdueDays": {
     "description": "#4295 settings: Setting label."
   },
-  "settingLabelStockExpiryHorizonDays": "Expiry report: look ahead",
+  "settingLabelStockExpiryHorizonDays": "The expiry report looks ahead",
   "@settingLabelStockExpiryHorizonDays": {
     "description": "#4431 setting label"
   },
-  "settingLabelStockGroupDefaultCountDays": "Default count cycle (days)",
+  "settingLabelStockGroupDefaultCountDays": "Goods are counted every",
   "@settingLabelStockGroupDefaultCountDays": {
     "description": "#4361 setting label/hint"
   },
@@ -70150,7 +70197,7 @@
   "@settingLabelStockTagReadUnitAsQuantity": {
     "description": "#4364 setting label/hint"
   },
-  "settingLabelStockTagRebindGraceDays": "Days before a retired tag is bound again",
+  "settingLabelStockTagRebindGraceDays": "A retired tag can be used again after",
   "@settingLabelStockTagRebindGraceDays": {
     "description": "#4362/#4359 setting label/hint"
   },
@@ -70186,7 +70233,7 @@
   "@settingLabelTraceTimingsRetentionDays": {
     "description": "#4731 Platform setting trace.timings_retention_days: its name in the settings editor"
   },
-  "settingLabelVatViesEvidenceDays": "VAT-number check freshness",
+  "settingLabelVatViesEvidenceDays": "A checked VAT number counts for",
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
@@ -70233,6 +70280,10 @@
   "settingOriginWorkspace": "Set for this workspace",
   "@settingOriginWorkspace": {
     "description": "#2484 settings: Origin."
+  },
+  "settingPartFees": "Teachers’ fees",
+  "@settingPartFees": {
+    "description": "a small heading among the settings values"
   },
   "settingPlaceAmbiguous": "The code {code} is carried by several places: pick one. Invoices with goods are refused until you do.",
   "@settingPlaceAmbiguous": {
@@ -70318,6 +70369,22 @@
   "settingSaved": "Setting saved",
   "@settingSaved": {
     "description": "#2484 settings: Snackbar."
+  },
+  "settingSectionPeople": "Messages and people",
+  "@settingSectionPeople": {
+    "description": "the section of the settings values about messages, presence and the directory"
+  },
+  "settingSectionSecurity": "Security and records",
+  "@settingSectionSecurity": {
+    "description": "the section of the settings values about access, privacy and records"
+  },
+  "settingSectionSessions": "Classes, appointments and rooms",
+  "@settingSectionSessions": {
+    "description": "the section of the settings values about classes, appointments, rooms and teachers’ fees"
+  },
+  "settingSectionTechnical": "Technical",
+  "@settingSectionTechnical": {
+    "description": "the last section of the settings values: what only tunes the program"
   },
   "settingServiceGone": "The service chosen is no longer on offer. Choose another.",
   "@settingServiceGone": {
@@ -70504,6 +70571,10 @@
   "@settingsEmpty": {
     "description": "#2484 settings: Empty editor."
   },
+  "settingsFind": "Find a value",
+  "@settingsFind": {
+    "description": "the hint of the filter over the settings values"
+  },
   "settingsFrontCamera": "Scan with the front camera",
   "@settingsFrontCamera": {
     "description": "Settings switch: badge QR scanning uses the screen-side camera (default on)"
@@ -70511,6 +70582,19 @@
   "settingsFrontCameraDesc": "Badges are read with the screen-side camera — turn off to use the back camera.",
   "@settingsFrontCameraDesc": {
     "description": "Subtitle of the front-camera switch"
+  },
+  "settingsInstallationOnly": "Only the operator of this installation can see its values.",
+  "@settingsInstallationOnly": {
+    "description": "the page of the installation’s values, opened by somebody else"
+  },
+  "settingsNoMatch": "No value matches “{query}”.",
+  "@settingsNoMatch": {
+    "description": "the filter over the settings values found nothing",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
   },
   "settingsOfflineRegistry": "Showing the built-in defaults: the server could not be reached, so nothing can be changed now.",
   "@settingsOfflineRegistry": {
@@ -70660,6 +70744,10 @@
   "@setupAdditionCarnetsDesc": {
     "description": "#3704 its sentence"
   },
+  "setupAdditionClientRecordsDesc": "Notes on a customer in their own record, with the consents they gave, read only by those with the right to.",
+  "@setupAdditionClientRecordsDesc": {
+    "description": "setup additions: what 'Client records' lets the business do"
+  },
   "setupAdditionConflict": "It needs first: {features}",
   "@setupAdditionConflict": {
     "description": "#3704 an addition switched on whose parent feature is off: what it needs first",
@@ -70689,6 +70777,22 @@
   "@setupAdditionGuestPassesDesc": {
     "description": "#3704 its sentence"
   },
+  "setupAdditionMemberInvoices": "Memberships on invoices",
+  "@setupAdditionMemberInvoices": {
+    "description": "setup additions: the name of 'Memberships on invoices'"
+  },
+  "setupAdditionMemberInvoicesDesc": "The membership is invoiced ahead and the use beyond it at the end of the month, with the records behind it; a cost can be shared among the members.",
+  "@setupAdditionMemberInvoicesDesc": {
+    "description": "setup additions: what 'Memberships on invoices' lets the business do"
+  },
+  "setupAdditionOrders": "Orders from customers",
+  "@setupAdditionOrders": {
+    "description": "setup additions: the name of 'Orders from customers'"
+  },
+  "setupAdditionOrdersDesc": "What a customer ordered, delivered and invoiced at once or in several steps.",
+  "@setupAdditionOrdersDesc": {
+    "description": "setup additions: what 'Orders from customers' lets the business do"
+  },
   "setupAdditionPaymentReminders": "Payment reminders",
   "@setupAdditionPaymentReminders": {
     "description": "#3704 the payment reminders addition's name"
@@ -70696,6 +70800,30 @@
   "setupAdditionPaymentRemindersDesc": "Reminders for unpaid invoices, on a schedule, by e-mail.",
   "@setupAdditionPaymentRemindersDesc": {
     "description": "#3704 its sentence"
+  },
+  "setupAdditionPremises": "Lease and assets",
+  "@setupAdditionPremises": {
+    "description": "setup additions: the name of 'Lease and assets'"
+  },
+  "setupAdditionPremisesDesc": "The lease of your premises with its payments, and a register of what the business owns.",
+  "@setupAdditionPremisesDesc": {
+    "description": "setup additions: what 'Lease and assets' lets the business do"
+  },
+  "setupAdditionProjects": "Projects",
+  "@setupAdditionProjects": {
+    "description": "setup additions: the name of 'Projects'"
+  },
+  "setupAdditionProjectsDesc": "An ordered service followed from its start to its end, with tasks and milestones.",
+  "@setupAdditionProjectsDesc": {
+    "description": "setup additions: what 'Projects' lets the business do"
+  },
+  "setupAdditionQuotes": "Quotes",
+  "@setupAdditionQuotes": {
+    "description": "setup additions: the name of 'Quotes'"
+  },
+  "setupAdditionQuotesDesc": "An offer for a customer that becomes an invoice once it is accepted.",
+  "@setupAdditionQuotesDesc": {
+    "description": "setup additions: what 'Quotes' lets the business do"
   },
   "setupAdditionReportDesign": "Report design",
   "@setupAdditionReportDesign": {
@@ -70705,6 +70833,26 @@
   "@setupAdditionReportDesignDesc": {
     "description": "#3704 its sentence"
   },
+  "setupAdditionSessionsDesc": "Classes on a timetable and appointments at free times, booked by your customers, and the passes that pay for them.",
+  "@setupAdditionSessionsDesc": {
+    "description": "setup additions: what 'Classes and appointments' lets the business do"
+  },
+  "setupAdditionSites": "Several addresses",
+  "@setupAdditionSites": {
+    "description": "setup additions: the name of 'Several addresses'"
+  },
+  "setupAdditionSitesDesc": "Each address with its own details and registration, and documents that name the one they concern.",
+  "@setupAdditionSitesDesc": {
+    "description": "setup additions: what 'Several addresses' lets the business do"
+  },
+  "setupAdditionStaff": "Staff",
+  "@setupAdditionStaff": {
+    "description": "setup additions: the name of 'Staff'"
+  },
+  "setupAdditionStaffDesc": "Who is employed since when and on what terms, and who is away.",
+  "@setupAdditionStaffDesc": {
+    "description": "setup additions: what 'Staff' lets the business do"
+  },
   "setupAdditionStock": "Stock",
   "@setupAdditionStock": {
     "description": "#3704 the stock addition's name"
@@ -70713,9 +70861,25 @@
   "@setupAdditionStockDesc": {
     "description": "#3704 its sentence"
   },
-  "setupAdditionSuggested": "Suggested with your invoices: switch it on if you need it.",
+  "setupAdditionSuggested": "Suggested by your answers: switch it on if you need it.",
   "@setupAdditionSuggested": {
-    "description": "#3704 an addition suggested by the invoices, left off"
+    "description": "#3704 an addition the answers suggest, left off"
+  },
+  "setupAdditionTeachers": "Teachers’ rooms and fees",
+  "@setupAdditionTeachers": {
+    "description": "setup additions: the name of 'Teachers’ rooms and fees'"
+  },
+  "setupAdditionTeachersDesc": "Teachers reserve a room, also for their own work, and what a freelance teacher earns becomes one statement a month.",
+  "@setupAdditionTeachersDesc": {
+    "description": "setup additions: what 'Teachers’ rooms and fees' lets the business do"
+  },
+  "setupAdditionTill": "Sales at a till",
+  "@setupAdditionTill": {
+    "description": "setup additions: the name of 'Sales at a till'"
+  },
+  "setupAdditionTillDesc": "Sell at the counter: receipts, cash, the day's closing and the printer.",
+  "@setupAdditionTillDesc": {
+    "description": "setup additions: what 'Sales at a till' lets the business do"
   },
   "setupAdditionUnsupported": "Not known to this version of the app: kept as it is.",
   "@setupAdditionUnsupported": {
@@ -71450,7 +71614,7 @@
   "@setupGuideLater": {
     "description": "#2869 setup guide: setupGuideLater"
   },
-  "setupGuideLevelsLink": "Choose what your space does",
+  "setupGuideLevelsLink": "Choose what your business does",
   "@setupGuideLevelsLink": {
     "description": "#2868 setup levels: setupGuideLevelsLink"
   },
@@ -71834,11 +71998,11 @@
   "@setupLevelNameTaxVat": {
     "description": "#3485 setupLevelName: the label for case 'tax_vat'."
   },
-  "setupLevelOutcomeAssistantOff": "You will be able to run the space without any assistant reaching its data.",
+  "setupLevelOutcomeAssistantOff": "You will be able to run the business without any assistant reaching its data.",
   "@setupLevelOutcomeAssistantOff": {
     "description": "#3283 the setup review: what the level assistant_off lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeAssistantOn": "You will be able to let an assistant you choose act in the space for you, and record tasks that guide others.",
+  "setupLevelOutcomeAssistantOn": "You will be able to let an assistant you choose act for you, and record tasks that guide others.",
   "@setupLevelOutcomeAssistantOn": {
     "description": "#3283 the setup review: what the level assistant_on lets the business do, one truthful sentence."
   },
@@ -71866,11 +72030,11 @@
   "@setupLevelOutcomeCommunityOrganised": {
     "description": "#3283 the setup review: what the level community_organised lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeMoneyInvoices": "You will be able to issue numbered invoices for memberships and usage, send payment reminders and design your documents.",
+  "setupLevelOutcomeMoneyInvoices": "You will be able to issue numbered invoices to your customers, send them by e-mail and follow them until they are paid.",
   "@setupLevelOutcomeMoneyInvoices": {
     "description": "#3283 the setup review: what the level money_invoices lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeMoneyNone": "You will be able to run the space without any money in the app.",
+  "setupLevelOutcomeMoneyNone": "You will be able to run the business without any money in the app.",
   "@setupLevelOutcomeMoneyNone": {
     "description": "#3283 the setup review: what the level money_none lets the business do, one truthful sentence."
   },
@@ -71878,7 +72042,7 @@
   "@setupLevelOutcomeMoneyStatements": {
     "description": "#3283 the setup review: what the level money_statements lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeOperationsAdvanced": "You will be able to try changes in a development copy, deploy them and move configuration between spaces.",
+  "setupLevelOutcomeOperationsAdvanced": "You will be able to try changes in a development copy, deploy them and move configuration between businesses.",
   "@setupLevelOutcomeOperationsAdvanced": {
     "description": "#3283 the setup review: what the level operations_advanced lets the business do, one truthful sentence."
   },
@@ -71886,7 +72050,7 @@
   "@setupLevelOutcomeOperationsBasic": {
     "description": "#3283 the setup review: what the level operations_basic lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeOperationsInsight": "You will be able to see an overview of the space and design your own reports.",
+  "setupLevelOutcomeOperationsInsight": "You will be able to see an overview of the business and design your own reports.",
   "@setupLevelOutcomeOperationsInsight": {
     "description": "#3283 the setup review: what the level operations_insight lets the business do, one truthful sentence."
   },
@@ -71902,7 +72066,7 @@
   "@setupLevelOutcomePresentationBasic": {
     "description": "#3283 the setup review: what the level presentation_basic lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomePresentationBranded": "You will be able to give the space your own colours and your own words.",
+  "setupLevelOutcomePresentationBranded": "You will be able to give the business your own colours and your own words.",
   "@setupLevelOutcomePresentationBranded": {
     "description": "#3283 the setup review: what the level presentation_branded lets the business do, one truthful sentence."
   },
@@ -71910,15 +72074,15 @@
   "@setupLevelOutcomePresentationPublic": {
     "description": "#3283 the setup review: what the level presentation_public lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomePurchasesExpenses": "You will be able to record your expenses, repeat them each month and share them among members.",
+  "setupLevelOutcomePurchasesExpenses": "You will be able to record your expenses by category and supplier, and repeat them each month.",
   "@setupLevelOutcomePurchasesExpenses": {
     "description": "#3283 the setup review: what the level purchases_expenses lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomePurchasesFull": "You will be able to order from suppliers, record bills and leases, keep an asset register and analyse what you buy.",
+  "setupLevelOutcomePurchasesFull": "You will be able to order from suppliers, record their bills, also in another currency, and analyse what you buy.",
   "@setupLevelOutcomePurchasesFull": {
     "description": "#3283 the setup review: what the level purchases_full lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomePurchasesNone": "You will be able to run the space without recording your own purchases.",
+  "setupLevelOutcomePurchasesNone": "You will be able to run the business without recording your own purchases.",
   "@setupLevelOutcomePurchasesNone": {
     "description": "#3283 the setup review: what the level purchases_none lets the business do, one truthful sentence."
   },
@@ -71934,7 +72098,7 @@
   "@setupLevelOutcomeTaxVat": {
     "description": "#3283 the setup review: what the level tax_vat lets the business do, one truthful sentence."
   },
-  "setupLevelsApplied": "Your space now does what you chose.",
+  "setupLevelsApplied": "Your business now does what you chose.",
   "@setupLevelsApplied": {
     "description": "#2868 setup levels: setupLevelsApplied"
   },
@@ -71970,11 +72134,11 @@
       }
     }
   },
-  "setupLevelsIntro": "Tell us how your workspace works. Review what will change before applying your choices.",
+  "setupLevelsIntro": "Tell us how your business works. Review what will change before applying your choices.",
   "@setupLevelsIntro": {
     "description": "#2868 setup levels: setupLevelsIntro"
   },
-  "setupLevelsNoChange": "Nothing changes: the space already does this.",
+  "setupLevelsNoChange": "Nothing changes: your business already does this.",
   "@setupLevelsNoChange": {
     "description": "#2868 setup levels: setupLevelsNoChange"
   },
@@ -71986,7 +72150,7 @@
   "@setupLevelsPresets": {
     "description": "#2868 setup levels: setupLevelsPresets"
   },
-  "setupLevelsQuestions": "About your space",
+  "setupLevelsQuestions": "About your business",
   "@setupLevelsQuestions": {
     "description": "#2868 setup levels: setupLevelsQuestions"
   },
@@ -72003,15 +72167,15 @@
       }
     }
   },
-  "setupLevelsSwitchOff": "Your space no longer gets:",
+  "setupLevelsSwitchOff": "Your business no longer gets:",
   "@setupLevelsSwitchOff": {
     "description": "#3076 setup levels preview: setupLevelsSwitchOff"
   },
-  "setupLevelsSwitchOn": "Your space gets:",
+  "setupLevelsSwitchOn": "Your business gets:",
   "@setupLevelsSwitchOn": {
     "description": "#3076 setup levels preview: setupLevelsSwitchOn"
   },
-  "setupLevelsTitle": "What your space does",
+  "setupLevelsTitle": "What your business does",
   "@setupLevelsTitle": {
     "description": "#2868 setup levels: setupLevelsTitle"
   },
@@ -72110,6 +72274,30 @@
   "setupMilestoneNameMoney": "Ready for money",
   "@setupMilestoneNameMoney": {
     "description": "#3485 setupMilestoneName: the label for case 'money'."
+  },
+  "setupNeedsFeaturesAndMore": "It needs first: {features} and {count, plural, one{1 more} other{{count} more}}",
+  "@setupNeedsFeaturesAndMore": {
+    "description": "An addition that lacks features from several places: the first three by name and how many more",
+    "placeholders": {
+      "features": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setupNeedsLevel": "It needs first: {process}, {level}",
+  "@setupNeedsLevel": {
+    "description": "An addition that lacks a whole level of a process: the process and the level to choose first, by the names the page gives them",
+    "placeholders": {
+      "process": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
   },
   "setupNewMembersEditQuestions": "Write the questions",
   "@setupNewMembersEditQuestions": {
@@ -72608,17 +72796,29 @@
   "@setupPurchaseSidePreview": {
     "description": "#2871 setup run steps: setupPurchaseSidePreview"
   },
-  "setupQuestionApproveBookings": "Bookings wait for an approval; members do not book directly",
+  "setupQuestionApproveBookings": "Bookings wait until somebody approves them",
   "@setupQuestionApproveBookings": {
     "description": "#3485 setupQuestion: the label for case 'approve_bookings'."
   },
-  "setupQuestionAssociation": "The space is run by an association, a cooperative or a club",
+  "setupQuestionAssociation": "An association, a cooperative or a club runs the business",
   "@setupQuestionAssociation": {
     "description": "#3485 setupQuestion: the label for case 'association'."
+  },
+  "setupQuestionBooksPlaces": "People book a place with you",
+  "@setupQuestionBooksPlaces": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'books_places'."
   },
   "setupQuestionDoorTablet": "A tablet at the door checks people in",
   "@setupQuestionDoorTablet": {
     "description": "#3485 setupQuestion: the label for case 'door_tablet'."
+  },
+  "setupQuestionEmploysPeople": "You employ people",
+  "@setupQuestionEmploysPeople": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'employs_people'."
+  },
+  "setupQuestionGivesSessions": "You give classes or appointments",
+  "@setupQuestionGivesSessions": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'gives_sessions'."
   },
   "setupQuestionIssueInvoices": "You issue invoices",
   "@setupQuestionIssueInvoices": {
@@ -72628,7 +72828,19 @@
   "@setupQuestionKeepBooks": {
     "description": "#3485 setupQuestion: the label for case 'keep_books'."
   },
-  "setupQuestionMembersOweMoney": "Members owe the space money (rent, passes, extras)",
+  "setupQuestionKeepsClientRecords": "You keep a record for each client",
+  "@setupQuestionKeepsClientRecords": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'keeps_client_records'."
+  },
+  "setupQuestionKeepsStock": "You keep goods in stock",
+  "@setupQuestionKeepsStock": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'keeps_stock'."
+  },
+  "setupQuestionMakesQuotes": "You make quotes",
+  "@setupQuestionMakesQuotes": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'makes_quotes'."
+  },
+  "setupQuestionMembersOweMoney": "Members owe you money (rent, passes, extras)",
   "@setupQuestionMembersOweMoney": {
     "description": "#3485 setupQuestion: the label for case 'members_owe_money'."
   },
@@ -72636,23 +72848,39 @@
   "@setupQuestionOrganised": {
     "description": "#3485 setupQuestion: the label for case 'organised'."
   },
-  "setupQuestionPayOnline": "Members pay online",
+  "setupQuestionPayOnline": "People pay you online",
   "@setupQuestionPayOnline": {
     "description": "#3485 setupQuestion: the label for case 'pay_online'."
   },
-  "setupQuestionPublicPage": "A public page shows the space",
+  "setupQuestionPublicPage": "A public page shows your business",
   "@setupQuestionPublicPage": {
     "description": "#3485 setupQuestion: the label for case 'public_page'."
   },
-  "setupQuestionSeveralRoomsOrSites": "Several rooms, a meeting room or several sites",
+  "setupQuestionRunsProjects": "You run projects for customers",
+  "@setupQuestionRunsProjects": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'runs_projects'."
+  },
+  "setupQuestionSellsAtCounter": "You sell at the counter",
+  "@setupQuestionSellsAtCounter": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'sells_at_counter'."
+  },
+  "setupQuestionSeveralRoomsOrSites": "Several rooms or a meeting room",
   "@setupQuestionSeveralRoomsOrSites": {
     "description": "#3485 setupQuestion: the label for case 'several_rooms_or_sites'."
   },
-  "setupQuestionTracksPurchases": "You track what the space buys",
+  "setupQuestionSeveralSites": "You work at several addresses",
+  "@setupQuestionSeveralSites": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'several_sites'."
+  },
+  "setupQuestionTakesOrders": "You take orders",
+  "@setupQuestionTakesOrders": {
+    "description": "A setup question the owner answers with yes or no, said as a fact about the business: 'takes_orders'."
+  },
+  "setupQuestionTracksPurchases": "You track what you buy",
   "@setupQuestionTracksPurchases": {
     "description": "#3485 setupQuestion: the label for case 'tracks_purchases'."
   },
-  "setupQuestionVatRegistered": "The space is registered for VAT",
+  "setupQuestionVatRegistered": "The business is registered for VAT",
   "@setupQuestionVatRegistered": {
     "description": "#3485 setupQuestion: the label for case 'vat_registered'."
   },
@@ -72668,9 +72896,9 @@
   "@setupReasonBooksNoPlaces": {
     "description": "#3702 setupReason: the label for case 'books_no_places' — the business (its kind, or a choice already made) books no places, so an unrelated answer does not switch place booking on."
   },
-  "setupReasonDoorTablet": "Because a tablet at the door checks people in",
-  "@setupReasonDoorTablet": {
-    "description": "#3485 setupReason: the label for case 'door_tablet'."
+  "setupReasonGivesSessions": "Because you give classes or appointments",
+  "@setupReasonGivesSessions": {
+    "description": "Why the setup suggests a level, as a whole sentence: 'gives_sessions'."
   },
   "setupReasonIssuesInvoices": "Because you issue invoices",
   "@setupReasonIssuesInvoices": {
@@ -72680,15 +72908,19 @@
   "@setupReasonKeepsBooks": {
     "description": "#3485 setupReason: the label for case 'keeps_books'."
   },
+  "setupReasonKeepsStock": "Because you keep goods in stock",
+  "@setupReasonKeepsStock": {
+    "description": "Why the setup suggests a level, as a whole sentence: 'keeps_stock'."
+  },
   "setupReasonLater": "Because an assistant can come later",
   "@setupReasonLater": {
     "description": "#3485 setupReason: the label for case 'later'."
   },
-  "setupReasonMembersOnly": "Because only members see the space",
+  "setupReasonMembersOnly": "Because there is no public page",
   "@setupReasonMembersOnly": {
     "description": "#3485 setupReason: the label for case 'members_only'."
   },
-  "setupReasonMembersOwe": "Because members owe the space money",
+  "setupReasonMembersOwe": "Because members owe you money",
   "@setupReasonMembersOwe": {
     "description": "#3485 setupReason: the label for case 'members_owe'."
   },
@@ -72696,11 +72928,11 @@
   "@setupReasonNoMoney": {
     "description": "#3485 setupReason: the label for case 'no_money'."
   },
-  "setupReasonNoPurchases": "Because the space buys nothing it tracks",
+  "setupReasonNoPurchases": "Because you do not track what you buy",
   "@setupReasonNoPurchases": {
     "description": "#3485 setupReason: the label for case 'no_purchases'."
   },
-  "setupReasonNoVat": "Because the space is not registered for VAT",
+  "setupReasonNoVat": "Because the business is not registered for VAT",
   "@setupReasonNoVat": {
     "description": "#3485 setupReason: the label for case 'no_vat'."
   },
@@ -72708,19 +72940,23 @@
   "@setupReasonOrganised": {
     "description": "#3485 setupReason: the label for case 'organised'."
   },
-  "setupReasonPayByTransfer": "Because members pay by transfer",
+  "setupReasonPayByTransfer": "Because people pay you by transfer or in cash",
   "@setupReasonPayByTransfer": {
     "description": "#3485 setupReason: the label for case 'pay_by_transfer'."
   },
-  "setupReasonPayOnline": "Because members pay online",
+  "setupReasonPayOnline": "Because people pay you online",
   "@setupReasonPayOnline": {
     "description": "#3485 setupReason: the label for case 'pay_online'."
   },
-  "setupReasonPublicPage": "Because the space has a public page",
+  "setupReasonPublicPage": "Because the business has a public page",
   "@setupReasonPublicPage": {
     "description": "#3485 setupReason: the label for case 'public_page'."
   },
-  "setupReasonSeveralRooms": "Because there are several rooms or sites",
+  "setupReasonSellsToCustomers": "Because you sell to customers",
+  "@setupReasonSellsToCustomers": {
+    "description": "Why the setup suggests a level, as a whole sentence: 'sells_to_customers'."
+  },
+  "setupReasonSeveralRooms": "Because there are several rooms",
   "@setupReasonSeveralRooms": {
     "description": "#3485 setupReason: the label for case 'several_rooms'."
   },
@@ -72728,7 +72964,7 @@
   "@setupReasonSharedPlaces": {
     "description": "#3485 setupReason: the label for case 'shared_places'."
   },
-  "setupReasonSmallCommunity": "Because the community is small",
+  "setupReasonSmallCommunity": "Because there are no committees and no approvals by several people",
   "@setupReasonSmallCommunity": {
     "description": "#3485 setupReason: the label for case 'small_community'."
   },
@@ -72736,11 +72972,11 @@
   "@setupReasonStartSimple": {
     "description": "#3485 setupReason: the label for case 'start_simple'."
   },
-  "setupReasonTracksPurchases": "Because you track what the space buys",
+  "setupReasonTracksPurchases": "Because you track what you buy",
   "@setupReasonTracksPurchases": {
     "description": "#3485 setupReason: the label for case 'tracks_purchases'."
   },
-  "setupReasonVatRegistered": "Because the space is registered for VAT",
+  "setupReasonVatRegistered": "Because the business is registered for VAT",
   "@setupReasonVatRegistered": {
     "description": "#3485 setupReason: the label for case 'vat_registered'."
   },

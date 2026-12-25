@@ -8,7 +8,11 @@ CREATE OR REPLACE FUNCTION public.expense_categories_seed(p_workspace_id uuid)
 AS $function$
   insert into public.expense_categories (workspace_id, code, built_in, sort_order, retired_at)
   select p_workspace_id, b.code, true, b.ord, case when b.retired then now() end
-    from (values ('coffee', 10, false), ('supplies', 20, false), ('equipment', 30, false), ('other', 40, false),
-                 ('scheduled', 50, true)) as b (code, ord, retired)
+    from (values ('coffee', 10, false, '{}'::text[]), ('supplies', 20, false, '{}'), ('equipment', 30, false, '{}'),
+                 ('rent', 34, false, '{rent,miete,loyer,alquiler,affitto}'),
+                 ('subscriptions', 36, false, '{subscriptions,abonnements,suscripciones,abbonamenti}'),
+                 ('other', 40, false, '{}'), ('scheduled', 50, true, '{}')) as b (code, ord, retired, names)
+   where not exists (select 1 from public.expense_categories c
+                      where c.workspace_id = p_workspace_id and lower(btrim(c.label)) = any (b.names))
   on conflict (workspace_id, code) do nothing;
 $function$

@@ -168,13 +168,16 @@ do $$ begin perform pg_temp.class(706, 101, pg_temp.today() + 6 + time '23:30', 
 select is(pg_temp.fig(1, 'kpi_class_places') ->> 'places', '22', 'a class at 23:30 of the seventh day counts');
 select is(pg_temp.fig(2, 'class_places_ahead_v1') #> '{classes,0}' ->> 'taken', '4', 'the list names each class with its places');
 select is((select sum((c ->> 'places')::int)::int from jsonb_array_elements(pg_temp.fig(2, 'class_places_ahead_v1') -> 'classes') c), 22, 'and adds up to the figure');
--- the clock of Paris goes forward on 28 March 2027 and back on 31 October 2027: the seventh day is whole in both weeks
-do $$ begin
-  perform pg_temp.class(711, 101, '2027-03-31 23:30', 5); perform pg_temp.class(712, 101, '2027-04-01 00:30', 6);
-  perform pg_temp.class(713, 101, '2027-11-03 23:30', 5); perform pg_temp.class(714, 101, '2027-11-04 00:30', 6);
+-- The clock of Paris goes forward on the last Sunday of March and back on the last Sunday of October: the seventh day is
+-- whole in both weeks. Next year's Sundays, so that no class of the days around today is among them.
+create function pg_temp.clock_change(p_month int) returns date language sql stable as $$
+  select m - extract(dow from m)::int from (select make_date(extract(year from pg_temp.today())::int + 1, p_month, 31) as m) x $$;
+do $$ declare v_spring date := pg_temp.clock_change(3); v_autumn date := pg_temp.clock_change(10); begin
+  perform pg_temp.class(711, 101, v_spring + 3 + time '23:30', 5); perform pg_temp.class(712, 101, v_spring + 4 + time '00:30', 6);
+  perform pg_temp.class(713, 101, v_autumn + 3 + time '23:30', 5); perform pg_temp.class(714, 101, v_autumn + 4 + time '00:30', 6);
 end $$;
-select is((select array_agg(c.session_id) from public.class_places_on_days(pg_temp.u(101), '2027-03-25', 7) c), array[pg_temp.u(711)], 'over the change to summer time the seventh day ends at its own midnight');
-select is((select array_agg(c.session_id) from public.class_places_on_days(pg_temp.u(101), '2027-10-28', 7) c), array[pg_temp.u(713)], 'and over the change back');
+select is((select array_agg(c.session_id) from public.class_places_on_days(pg_temp.u(101), pg_temp.clock_change(3) - 3, 7) c), array[pg_temp.u(711)], 'over the change to summer time the seventh day ends at its own midnight');
+select is((select array_agg(c.session_id) from public.class_places_on_days(pg_temp.u(101), pg_temp.clock_change(10) - 3, 7) c), array[pg_temp.u(713)], 'and over the change back');
 
 -- ── the passes that end soon ──
 do $$ begin
