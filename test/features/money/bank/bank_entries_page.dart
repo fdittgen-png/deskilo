@@ -20,8 +20,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// The business of the statement.
-const _workspace = Workspace(id: 'ws-1', name: 'Space', countryCode: 'FR', currencyCode: 'EUR', timezone: 'Europe/Paris', inviteCode: 'x');
+/// The business of the statement: its days read as they do without one.
+const _workspace = Workspace(id: 'ws-1', name: 'Space', countryCode: 'US', currencyCode: 'EUR', timezone: 'America/New_York', inviteCode: 'x');
 
 /// The category of the bank's charges.
 const bankCharges = ExpenseCategory(id: 'c1', code: 'bank_charges', label: '', sortOrder: 1, builtIn: true, retired: false);
