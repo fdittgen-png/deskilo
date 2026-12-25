@@ -1,0 +1,7 @@
+# Restates bank_line_returnable (1220, patched by 1378) and bank_statement_lines_v1 (1281, patched by 1330, 1344 and 1378) from
+# their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry those patches. Against
+# them the change is: the first reads the entries of a debit itself and not through bank_line_entries_of; the second takes its
+# declared payments, refunds, pairs and returned payments from bank_statement_candidates, joined to each movement. pgTAP 1387
+# compares both with the answers they had.
+bank_line_returnable@1387
+bank_statement_lines_v1@1387
