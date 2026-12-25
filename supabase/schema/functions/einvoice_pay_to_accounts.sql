@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.einvoice_pay_to_accounts(p_pay_to jsonb)
  IMMUTABLE
  SET search_path TO ''
 AS $function$
-  select coalesce(array_agg(a.said) filter (where a.said <> ''), '{}')
-    from (select upper(regexp_replace(p_pay_to ->> k, '\s', '', 'g')) as said
+  select coalesce(array_agg(distinct a.said collate "C") filter (where a.said is not null), '{}')
+    from (select public.einvoice_account_form(p_pay_to ->> k, coalesce(nullif(p_pay_to ->> 'bank_code', ''), p_pay_to ->> 'bic')) as said
             from unnest(array['iban', 'qr_iban', 'account_number']) k) a;
 $function$

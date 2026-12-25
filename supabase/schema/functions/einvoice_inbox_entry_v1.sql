@@ -21,7 +21,9 @@ begin
     'lines', v.lines, 'check_reasons', to_jsonb(v.check_reasons),
     'supplier', (select jsonb_build_object('id', s.id, 'number', s.supplier_number, 'name', s.name, 'status', s.status)
                    from public.suppliers s where s.id = v.supplier_id),
-    'account', public.einvoice_account_to_pay(v), 'accounts', to_jsonb(public.einvoice_entry_accounts(v)),
+    'account', public.einvoice_account_to_pay(v),
+    'accounts', (select jsonb_agg(jsonb_build_object('account', split_part(a, ' ', 1), 'bank_code', nullif(split_part(a, ' ', 2), '')) order by n)
+                   from unnest(public.einvoice_entry_accounts(v)) with ordinality z(a, n)),
     'order_reference', v.order_reference, 'order', public.einvoice_entry_order(v),
     'credited_number', v.credited_number,
     'credited_purchase', (select jsonb_build_object('id', d.id, 'reference', d.original_reference, 'state', d.state)

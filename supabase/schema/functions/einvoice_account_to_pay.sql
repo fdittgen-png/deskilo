@@ -24,12 +24,7 @@ begin
     exit when v_bill.issue_date < v_day;
     continue when coalesce(public.einvoice_entry_accounts(v_bill), '{}') = '{}';
     v_day := v_bill.issue_date;
-    if 'pay_to' = any (p_entry.check_reasons) or not coalesce(case
-         when p_entry.source_xml is null and v_bill.source_xml is not null
-           then public.einvoice_file_agrees_on_account(v_bill.source_xml, p_entry.pay_to)
-         when p_entry.source_xml is not null and v_bill.source_xml is null
-           then public.einvoice_file_agrees_on_account(p_entry.source_xml, v_bill.pay_to)
-         else v_accounts <@ public.einvoice_entry_accounts(v_bill) end, false) then
+    if 'pay_to' = any (p_entry.check_reasons) or not coalesce(v_accounts <@ public.einvoice_entry_accounts(v_bill), false) then
       return 'changed';
     end if;
   end loop;

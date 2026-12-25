@@ -2,7 +2,7 @@
 -- What the buyer reads of an entry of its inbox, and what becomes of it: one reader with the supplier, the order, the credited
 -- bill and whether the account to pay to is known. Rolled back.
 begin;
-select plan(48);
+select plan(64);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8001-%s', lpad(n::text, 12, '0'))::uuid
@@ -31,13 +31,14 @@ $f$;
 create or replace function pg_temp.entry(p_number text) returns public.einvoice_inbox language sql as $f$
   select i.* from public.einvoice_inbox i where i.workspace_id = pg_temp.u(102) and i.invoice_number = p_number order by i.origin, i.gross_cents limit 1
 $f$;
--- a file with this note, and this account to pay to in its own element ('' for none)
+-- a file with this note, and this account to pay to in its own element ('' for none), as number/bank with its bank
 create or replace function pg_temp.file(p_note text, p_iban text) returns text language sql as $f$
   select '<?xml version="1.0" encoding="UTF-8"?><Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"'
     || ' xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"'
     || ' xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"><cbc:Note>' || p_note || '</cbc:Note>'
-    || case when p_iban = '' then '' else '<cac:PaymentMeans><cac:PayeeFinancialAccount><cbc:ID>' || p_iban
-         || '</cbc:ID></cac:PayeeFinancialAccount></cac:PaymentMeans>' end || '</Invoice>'
+    || case when p_iban = '' then '' else '<cac:PaymentMeans><cac:PayeeFinancialAccount><cbc:ID>' || split_part(p_iban, '/', 1) || '</cbc:ID>'
+         || case when p_iban like '%/%' then '<cac:FinancialInstitutionBranch><cbc:ID>' || split_part(p_iban, '/', 2) || '</cbc:ID></cac:FinancialInstitutionBranch>' else '' end
+         || '</cac:PayeeFinancialAccount></cac:PaymentMeans>' end || '</Invoice>'
 $f$;
 -- the entry of that number that came as a file is matched with an expense of the buyer
 create or replace function pg_temp.match(p_number text, p_event int) returns text language plpgsql as $f$
@@ -87,6 +88,9 @@ $f$;
 -- the seller asks to be paid to this account from now on ('' for none)
 create or replace function pg_temp.account(p_iban text) returns void language sql as $f$
   update public.workspaces set payment_instructions = case when p_iban = '' then '{}'::jsonb else jsonb_build_object('iban', p_iban) end where id = pg_temp.u(101)
+$f$;
+create or replace function pg_temp.pay(p_block jsonb) returns void language sql as $f$
+  update public.workspaces set payment_instructions = p_block where id = pg_temp.u(101)
 $f$;
 -- an invoice of 120.00 is issued and delivered
 create or replace function pg_temp.arrives(p_id int, p_number text, p_day date default '2026-12-01', p_order text default '') returns void language plpgsql as $f$
@@ -230,6 +234,57 @@ do $do$ begin
 end $do$;
 select is(pg_temp.said('V-2', 'account'), 'first', 'a file in a draft is not decided');
 select is(pg_temp.decided(current_setting('t.v'), true) || ' ' || pg_temp.said('V-2', 'account'), 'pending approved same', 'once its bill is approved it is the measure');
+
+-- every account of the new entry has to be one of the last bill's, and a number that is no IBAN is one with its bank
+do $do$ begin
+  perform pg_temp.upload('B-1', 10000, 2000, p_day => '2026-12-10'), pg_temp.match('B-1', 805);
+  perform pg_temp.pay('{"iban": "DE02120300000000202051", "account_number": "DE89 3704 0044 0532 0130 00"}'), pg_temp.arrives(641, 'B-2', '2026-12-10');
+end $do$;
+select is(pg_temp.said('B-2', 'account'), 'changed', 'one account more than on the last bill, a file, is another account');
+do $do$ begin perform pg_temp.match('B-2', 806), pg_temp.arrives(642, 'B-3', '2026-12-11'), pg_temp.match('B-3', 807), pg_temp.upload('B-4', 10000, 2000, p_day => '2026-12-11'); end $do$;
+select is(pg_temp.said('B-4', 'account'), 'same', 'one account less, in a file, is a known one');
+do $do$ begin perform pg_temp.pay('{"iban": "DE02120300000000202051", "bank_code": "12030000"}'), pg_temp.arrives(643, 'B-5', '2026-12-11'); end $do$;
+select is(pg_temp.said('B-5', 'account'), 'same', 'the bank code of an IBAN does not count');
+do $do$ begin
+  perform pg_temp.pay('{"account_number": "0012 345678", "bank_code": "20-20-20"}'), pg_temp.arrives(644, 'C-1', '2026-12-12'), pg_temp.match('C-1', 808), pg_temp.arrives(645, 'C-2', '2026-12-12');
+  perform pg_temp.pay('{"account_number": "0012345678", "bank_code": "303030"}'), pg_temp.arrives(646, 'C-3', '2026-12-12');
+  perform pg_temp.pay('{"account_number": "0012345678"}'), pg_temp.arrives(647, 'C-4', '2026-12-12');
+  perform pg_temp.upload('D-1', 10000, 2000, p_iban => '0012345678/202020'), pg_temp.upload('D-2', 10000, 2000, p_iban => '0012345678/303030'),
+    pg_temp.upload('D-3', 10000, 2000, p_iban => '0012345678'), pg_temp.upload('D-4', 10000, 2000, p_iban => '0012345678/COBADEFF');
+end $do$;
+select is(pg_temp.said('C-2', 'account'), 'same', 'the same number at the same bank');
+select is(pg_temp.said('C-3', 'account'), 'changed', 'the same number at another bank');
+select is(pg_temp.said('C-4', 'account'), 'changed', 'the same number without its bank');
+select is(pg_temp.said('D-1', 'account'), 'same', 'a file with that number and bank');
+select is(pg_temp.said('D-2', 'account'), 'changed', 'a file with another bank');
+select is(pg_temp.said('D-3', 'account'), 'changed', 'a file without the bank');
+select is(pg_temp.said('D-4', 'account'), 'changed', 'a file that names the bank by its BIC');
+select is(pg_temp.said('C-2', 'accounts') || pg_temp.said('D-2', 'accounts') || pg_temp.said('B-5', 'accounts'),
+          '[{"account": "0012345678", "bank_code": "202020"}][{"account": "0012345678", "bank_code": "303030"}][{"account": "DE02120300000000202051", "bank_code": null}]',
+          'the reader names each account with the code of its bank');
+do $do$ begin
+  perform pg_temp.pay('{"account_number": "0012345678", "bank_code": "202020"}');
+  perform pg_temp.arrives(648, 'E-1', '2026-12-13'), pg_temp.upload('E-1', 10000, 2000, p_iban => '0012345678', p_day => '2026-12-13');
+  perform pg_temp.arrives(649, 'E-2', '2026-12-13'), pg_temp.upload('E-2', 10000, 2000, p_iban => '0012345678/202020', p_day => '2026-12-13');
+  perform pg_temp.upload('E-3', 10000, 2000, p_iban => '0012345678/303030', p_day => '2026-12-13'), pg_temp.arrives(650, 'E-3', '2026-12-13');
+end $do$;
+select is(pg_temp.said('E-1', 'check_reasons') || pg_temp.said('E-2', 'check_reasons') || pg_temp.said('E-3', 'check_reasons'), '["pay_to"][]["pay_to"]',
+          'a file and the delivered invoice agree on the number and its bank, or the entry is marked');
+select is(public.einvoice_file_accounts('<r:I xmlns:r="urn:r"><r:M><r:PayeePartyCreditorFinancialAccount><r:ProprietaryID>77 1</r:ProprietaryID></r:PayeePartyCreditorFinancialAccount>'
+            || '<r:PayeeSpecifiedCreditorFinancialInstitution><r:BICID>COBADEFF</r:BICID><r:GermanBankleitzahlID>370 400 44</r:GermanBankleitzahlID></r:PayeeSpecifiedCreditorFinancialInstitution></r:M>'
+            || '<r:M><r:PayeePartyCreditorFinancialAccount><r:IBANID>de02 1203 0000 0000 2020 51</r:IBANID></r:PayeePartyCreditorFinancialAccount>'
+            || '<r:PayeeSpecifiedCreditorFinancialInstitution><r:BICID>BYLADEM1001</r:BICID></r:PayeeSpecifiedCreditorFinancialInstitution></r:M></r:I>'),
+          array['771 37040044', 'DE02120300000000202051'], 'a CII file names the bank beside each of its accounts');
+select is(public.einvoice_pay_to_accounts('{"account_number": "12 3", "bic": "COBA DEFF"}') || public.einvoice_pay_to_accounts('{"account_number": "12 3", "bic": "COBADEFF", "bank_code": "37-04"}'),
+          array['123 COBADEFF', '123 3704'], 'an invoice names the bank by its code, or by its BIC when it states no code');
+select is(array[public.einvoice_file_agrees_on_account(pg_temp.file('a', '5/COBADEFF'), '{"account_number": "5", "bic": "COBADEFF"}'),
+                public.einvoice_file_agrees_on_account(pg_temp.file('a', '5'), '{"account_number": "5"}'),
+                public.einvoice_file_agrees_on_account(pg_temp.file('a', '5'), '{"account_number": "5", "bank_code": "1"}'),
+                public.einvoice_file_agrees_on_account(pg_temp.file('a', '5/1'), '{"account_number": "5"}')],
+          array[true, true, false, false], 'a number is the same account with the same bank, or where neither side names one');
+select is(public.einvoice_file_accounts('<I><A><PayeePartyCreditorFinancialAccount><ProprietaryID>5</ProprietaryID></PayeePartyCreditorFinancialAccount><PayeeSpecifiedCreditorFinancialInstitution><BICID>COBADEFF</BICID></PayeeSpecifiedCreditorFinancialInstitution></A>'
+            || '<PayeeFinancialAccount><ID>6</ID><FinancialInstitutionBranch><FinancialInstitution><ID>BYLADEM1001</ID></FinancialInstitution></FinancialInstitutionBranch></PayeeFinancialAccount></I>'),
+          array['5 COBADEFF', '6 BYLADEM1001'], 'by its BIC where a file names nothing else');
 
 select * from finish();
 rollback;

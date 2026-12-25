@@ -5657,7 +5657,8 @@ routine public.edit_message(p_kind text, p_message_id uuid, p_body text) -> void
 routine public.effective_payment_terms(p_member_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7541cf6a1fbe
 routine public.effective_validation_policy(p_workspace_id uuid, p_type text) -> SETOF validation_policies | function | invoker | stable | exec:service_role | body:6c45fe6093c5
 routine public.einvoice_account_address(p_base_url text) -> text | function | invoker | immutable | exec:service_role | body:b15609287491
-routine public.einvoice_account_to_pay(p_entry einvoice_inbox) -> text | function | definer | stable | exec:service_role | body:951b5c3774c2
+routine public.einvoice_account_form(p_number text, p_bank text) -> text | function | invoker | immutable | exec:service_role | body:4fd0c2275c6d
+routine public.einvoice_account_to_pay(p_entry einvoice_inbox) -> text | function | definer | stable | exec:service_role | body:b8fe49f2687c
 routine public.einvoice_address_refusal(p_scheme text, p_id text, p_stored_scheme text, p_stored_id text) -> text | function | invoker | immutable | exec:service_role | body:0692be8ea7ef
 routine public.einvoice_aside_reason(p_workspace_id uuid, p_parsed jsonb) -> text | function | definer | stable | exec:service_role | body:6e59e0c4b7da
 routine public.einvoice_company_keys(p_vat_ids text[], p_legal_ids text[]) -> text[] | function | invoker | immutable | exec:service_role | body:4bff4e92e18c
@@ -5672,9 +5673,9 @@ routine public.einvoice_document_accepted(p_phase text, p_verdict jsonb) -> bool
 routine public.einvoice_entry_accounts(p_entry einvoice_inbox) -> text[] | function | invoker | stable | exec:service_role | body:d9d16a06a10c
 routine public.einvoice_entry_credited_bill(p_entry einvoice_inbox) -> uuid | function | definer | stable | exec:service_role | body:7472c4ed9ff5
 routine public.einvoice_entry_order(p_entry einvoice_inbox) -> jsonb | function | definer | stable | exec:service_role | body:048061d7c3ce
-routine public.einvoice_file_accounts(p_xml text) -> text[] | function | invoker | stable | exec:service_role | body:f29c82287673
+routine public.einvoice_file_accounts(p_xml text) -> text[] | function | invoker | stable | exec:service_role | body:d3a67678e9c7
 routine public.einvoice_file_agrees_on_account(p_xml text, p_pay_to jsonb) -> boolean | function | invoker | stable | exec:service_role | body:fcdabee48cbf
-routine public.einvoice_inbox_entry_v1(p_inbox_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:941ca8b630c4
+routine public.einvoice_inbox_entry_v1(p_inbox_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b9fb4b84ff26
 routine public.einvoice_inbox_file_v1(p_inbox_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d6d324dcd19a
 routine public.einvoice_inbox_put_linked(p_invoice invoices, p_buyer uuid, p_link_id uuid) -> void | function | definer | volatile | exec:service_role | body:10659ff24227
 routine public.einvoice_inbox_same_content(p_entry einvoice_inbox, p_parsed jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:9afa7fdae639
@@ -5684,7 +5685,7 @@ routine public.einvoice_match_candidates(p_inbox_id uuid) -> TABLE(event_id uuid
 routine public.einvoice_may_read_original(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:ed9d35aacbbc
 routine public.einvoice_originals_v1(p_workspace_id uuid, p_after_table text, p_after_id uuid, p_limit integer) -> TABLE(record_table text, record_id uuid, kind text) | function | definer | stable | exec:authenticated,service_role | body:485e874a66de
 routine public.einvoice_own_company_v1(p_workspace_id uuid, p_vat_id text, p_legal_id text) -> boolean | function | definer | stable | exec:service_role | body:19708a170d21
-routine public.einvoice_pay_to_accounts(p_pay_to jsonb) -> text[] | function | invoker | immutable | exec:service_role | body:a8f864e4677d
+routine public.einvoice_pay_to_accounts(p_pay_to jsonb) -> text[] | function | invoker | immutable | exec:service_role | body:108ccd197b33
 routine public.einvoice_read_by_another(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:b29f6a264fc3
 routine public.einvoice_receive_claim_v1(p_run uuid, p_lease_seconds integer) -> TABLE(workspace_id uuid, lease_token uuid, config jsonb, read_position timestamp with time zone, search_cursor text, undelivered jsonb, server_now timestamp with time zone) | function | definer | volatile | exec:service_role | body:97311ce91e99
 routine public.einvoice_receive_finish_v1(p_workspace_id uuid, p_lease_token uuid, p_result jsonb) -> boolean | function | definer | volatile | exec:service_role | body:69b6319faa12

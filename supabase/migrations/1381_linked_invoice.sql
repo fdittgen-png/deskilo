@@ -121,35 +121,51 @@ returns boolean language sql stable security definer set search_path = '' as $fn
 $fn$;
 revoke execute on function public.supplier_record_has_tax_number(uuid, uuid, text) from public, anon, authenticated;
 
+-- One account to pay to in the form in which two are compared: capitals without spaces; an IBAN alone, any other number
+-- followed by a space and the code of its bank when one is named. Null without a number.
+create or replace function public.einvoice_account_form(p_number text, p_bank text)
+returns text language sql immutable set search_path = '' as $fn$
+  select case when a.iban ~ '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' then a.iban
+              when a.number <> '' then concat_ws(' ', a.number, nullif(a.bank, '')) end
+    from (select upper(regexp_replace(p_number, '[\s-]', '', 'g')) as iban, upper(regexp_replace(p_number, '\s', '', 'g')) as number,
+                 upper(regexp_replace(p_bank, '[\s-]', '', 'g')) as bank) a;
+$fn$;
+revoke execute on function public.einvoice_account_form(text, text) from public, anon, authenticated;
+
 -- The accounts to pay to that a file names in their own elements, UBL's PayeeFinancialAccount or CII's
--- PayeePartyCreditorFinancialAccount, in capitals without spaces; none is an empty list, null a file that cannot be read.
+-- PayeePartyCreditorFinancialAccount, each with the bank named beside it, as einvoice_account_form writes them. Where CII
+-- names a bank by its BIC and by a clearing number, the number counts. None is an empty list, null a file that cannot be read.
 create or replace function public.einvoice_file_accounts(p_xml text)
 returns text[] language plpgsql stable set search_path = '' as $fn$
 begin
   return (
-    select coalesce(array_agg(distinct a.said collate "C"), '{}')
-      from (select upper(regexp_replace(x.id, '\s', '', 'g')) as said
+    select coalesce(array_agg(distinct a.said collate "C") filter (where a.said is not null), '{}')
+      from (select public.einvoice_account_form(x.id, coalesce(nullif(x.branch, ''), nullif(x.institution, ''), nullif(x.clearing, ''), x.bic)) as said
               from xmltable('//*[local-name()="PayeeFinancialAccount"]/*[local-name()="ID"]
                              | //*[local-name()="PayeePartyCreditorFinancialAccount"]/*[local-name()="IBANID" or local-name()="ProprietaryID"]'
-                            passing xmlparse(document p_xml) columns id text path 'string(.)') x) a
-     where a.said <> '');
+                            passing xmlparse(document p_xml) columns id text path 'string(.)',
+                            branch text path 'string(../*[local-name()="FinancialInstitutionBranch"]/*[local-name()="ID"])',
+                            institution text path 'string(../*[local-name()="FinancialInstitutionBranch"]/*[local-name()="FinancialInstitution"]/*[local-name()="ID"])',
+                            clearing text path 'string(../../*[local-name()="PayeeSpecifiedCreditorFinancialInstitution"]/*[local-name()!="BICID" and substring(local-name(), string-length(local-name()) - 1)="ID"])',
+                            bic text path 'string(../../*[local-name()="PayeeSpecifiedCreditorFinancialInstitution"]/*[local-name()="BICID"])') x) a);
 exception when data_exception or internal_error then
   return null;
 end;
 $fn$;
 revoke execute on function public.einvoice_file_accounts(text) from public, anon, authenticated;
 
--- The accounts an invoice as issued asks to pay to, written as einvoice_file_accounts writes them; none is an empty list.
+-- The accounts an invoice as issued asks to pay to, in the same form: the bank is its bank code, or its BIC when it states
+-- no code. None is an empty list.
 create or replace function public.einvoice_pay_to_accounts(p_pay_to jsonb)
 returns text[] language sql immutable set search_path = '' as $fn$
-  select coalesce(array_agg(a.said) filter (where a.said <> ''), '{}')
-    from (select upper(regexp_replace(p_pay_to ->> k, '\s', '', 'g')) as said
+  select coalesce(array_agg(distinct a.said collate "C") filter (where a.said is not null), '{}')
+    from (select public.einvoice_account_form(p_pay_to ->> k, coalesce(nullif(p_pay_to ->> 'bank_code', ''), p_pay_to ->> 'bic')) as said
             from unnest(array['iban', 'qr_iban', 'account_number']) k) a;
 $fn$;
 revoke execute on function public.einvoice_pay_to_accounts(jsonb) from public, anon, authenticated;
 
 -- Whether a file and an invoice agree on the account to pay to: neither names one, or every account of the file is one of
--- the invoice's. A file that cannot be read agrees with nothing.
+-- the invoice's, a number that is no IBAN with the same bank. A file that cannot be read agrees with nothing.
 create or replace function public.einvoice_file_agrees_on_account(p_xml text, p_pay_to jsonb)
 returns boolean language sql stable set search_path = '' as $fn$
   select coalesce(f.accounts <@ i.accounts and (f.accounts = '{}') = (i.accounts = '{}'), false)
@@ -463,7 +479,8 @@ revoke execute on function public.einvoice_entry_accounts(public.einvoice_inbox)
 -- What a person is told of the account to pay to: 'none' (the bill names none), 'first' (no decided bill of this supplier
 -- names one), 'same' or 'changed' against the last decided bill of the supplier that names one. Decided is a bill that is
 -- matched or in an approved purchase, never a rejected one; the last is the one of the latest day, and where that day has
--- several, the account has to be the one of each. An entry marked 'pay_to' is never 'same'.
+-- several, it is compared with each. 'same' is said when every account the entry names is one that bill named, whichever of
+-- the two has a file; one more, or another bank, is 'changed', and so is an entry marked 'pay_to'.
 create or replace function public.einvoice_account_to_pay(p_entry public.einvoice_inbox)
 returns text language plpgsql stable security definer set search_path = '' as $fn$
 declare
@@ -484,12 +501,7 @@ begin
     exit when v_bill.issue_date < v_day;
     continue when coalesce(public.einvoice_entry_accounts(v_bill), '{}') = '{}';
     v_day := v_bill.issue_date;
-    if 'pay_to' = any (p_entry.check_reasons) or not coalesce(case
-         when p_entry.source_xml is null and v_bill.source_xml is not null
-           then public.einvoice_file_agrees_on_account(v_bill.source_xml, p_entry.pay_to)
-         when p_entry.source_xml is not null and v_bill.source_xml is null
-           then public.einvoice_file_agrees_on_account(p_entry.source_xml, v_bill.pay_to)
-         else v_accounts <@ public.einvoice_entry_accounts(v_bill) end, false) then
+    if 'pay_to' = any (p_entry.check_reasons) or not coalesce(v_accounts <@ public.einvoice_entry_accounts(v_bill), false) then
       return 'changed';
     end if;
   end loop;
@@ -549,7 +561,9 @@ begin
     'lines', v.lines, 'check_reasons', to_jsonb(v.check_reasons),
     'supplier', (select jsonb_build_object('id', s.id, 'number', s.supplier_number, 'name', s.name, 'status', s.status)
                    from public.suppliers s where s.id = v.supplier_id),
-    'account', public.einvoice_account_to_pay(v), 'accounts', to_jsonb(public.einvoice_entry_accounts(v)),
+    'account', public.einvoice_account_to_pay(v),
+    'accounts', (select jsonb_agg(jsonb_build_object('account', split_part(a, ' ', 1), 'bank_code', nullif(split_part(a, ' ', 2), '')) order by n)
+                   from unnest(public.einvoice_entry_accounts(v)) with ordinality z(a, n)),
     'order_reference', v.order_reference, 'order', public.einvoice_entry_order(v),
     'credited_number', v.credited_number,
     'credited_purchase', (select jsonb_build_object('id', d.id, 'reference', d.original_reference, 'state', d.state)
