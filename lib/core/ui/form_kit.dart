@@ -286,17 +286,7 @@ class _AppFormSheetState extends State<AppFormSheet> {
       _showFieldErrors(errors);
       return;
     }
-    setState(() {
-      _fieldErrors = const {};
-      _saving = true;
-      _alternativeRuns = alternative?.key;
-      _problem = null;
-    });
-    final problem = await guardSubmit(
-      context,
-      alternative?.onSubmit ?? widget.onSubmit,
-      form: widget.title,
-    );
+    final problem = await _run(alternative?.onSubmit ?? widget.onSubmit, button: alternative?.key);
     if (!mounted) return;
     if (problem == null) {
       TaskSession.maybeOf(context)?.completed();
@@ -309,26 +299,32 @@ class _AppFormSheetState extends State<AppFormSheet> {
       _showFieldErrors(refused);
       return;
     }
-    setState(() {
-      _saving = false;
-      _problem = problem;
-    });
+    _ended(problem);
   }
 
   /// Runs what helps with the refusal shown: the refusal goes once it did, or says why it could not.
   Future<void> _help(FormRemedy remedy) async {
     if (_saving) return;
-    setState(() {
-      _saving = true;
-      _alternativeRuns = remedy.key;
-    });
-    final problem = await guardSubmit(context, remedy.run, form: widget.title);
-    if (!mounted) return;
-    setState(() {
-      _saving = false;
-      _problem = problem;
-    });
+    final problem = await _run(remedy.run, button: remedy.key);
+    if (mounted) _ended(problem);
   }
+
+  /// Starts [work], behind the button of the key [button] (null: the primary one); no button works meanwhile.
+  Future<String?> _run(Future<String?> Function() work, {Key? button}) {
+    setState(() {
+      _fieldErrors = const {};
+      _saving = true;
+      _alternativeRuns = button;
+      _problem = null;
+    });
+    return guardSubmit(context, work, form: widget.title);
+  }
+
+  /// The form can be used again and shows [problem], or nothing.
+  void _ended(String? problem) => setState(() {
+    _saving = false;
+    _problem = problem;
+  });
 
   /// Shows [errors] under their fields, focuses the first and announces it.
   void _showFieldErrors(FieldErrors errors) {

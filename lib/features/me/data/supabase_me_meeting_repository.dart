@@ -5,9 +5,9 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/backend/released_call.dart';
 import '../../../core/codes/dk_code.dart';
 import '../../../core/data/app_failure_from.dart';
+import '../../../core/data/released_call.dart';
 import '../../../core/failure/app_failure.dart';
 import '../domain/me_meeting.dart';
 

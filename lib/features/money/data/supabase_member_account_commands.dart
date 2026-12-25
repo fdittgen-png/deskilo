@@ -39,10 +39,10 @@ class SupabaseMemberAccountCommands implements MemberAccountCommands {
       );
       _attempts.remove(key);
       return result! as String;
-    } on PostgrestException catch (e) {
-      // trace-exempt: the server answered; the caller reads its refusal
+    } on PostgrestException catch (e, st) {
+      // trace-exempt: carried on with its stack; the caller reads its refusal
       if (!leftOutcomeUnknown(e)) _attempts.remove(key);
-      rethrow;
+      Error.throwWithStackTrace(e, st);
     }
     // Any other failure is a lost answer: the id stays for the next try.
   }

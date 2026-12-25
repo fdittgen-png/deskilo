@@ -2,10 +2,11 @@
 //
 // An installation takes its migrations when its operator does, so this app also meets a server from before a function
 // it prefers. PostgREST then answers PGRST202, before anything ran.
-import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException, SupabaseClient;
+import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 import '../codes/pg_code.dart';
 import '../trace/trace_logger.dart';
+import 'server_error.dart';
 
 /// The functions each client was already said to be without, so that the trace says it once.
 final _missing = Expando<Set<String>>();
@@ -23,8 +24,8 @@ Future<T> callOrReleased<T>(
 }) async {
   try {
     return await call();
-  } on PostgrestException catch (e, st) {
-    if (e.code != PgCode.pgrstFunctionNotFound) rethrow;
+  } on Object catch (e, st) {
+    if (serverErrorCode(e) != PgCode.pgrstFunctionNotFound) rethrow;
     if ((_missing[client] ??= {}).add(function)) {
       TraceLogger.instance.log(
         TraceLevel.info,

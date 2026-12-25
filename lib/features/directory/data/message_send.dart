@@ -4,7 +4,7 @@
 // once. A server from before these functions gets the message as released apps send it, without the id.
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
-import '../../../core/backend/released_call.dart';
+import '../../../core/data/released_call.dart';
 
 /// Sends [body] to [recipient] through [client] under [requestId]: the conversation it landed in.
 Future<String> sendAccountMessageOnce(
