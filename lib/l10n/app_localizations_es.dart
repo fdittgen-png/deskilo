@@ -21832,6 +21832,53 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get frenchPlatformAddressMissing =>
+      'Introduzca la dirección. Se la da su plataforma.';
+
+  @override
+  String get frenchPlatformLabel => 'Plataforma francesa';
+
+  @override
+  String frenchPlatformNotOpened(String address) {
+    return 'No se pudo abrir la página. Vaya a $address en su navegador.';
+  }
+
+  @override
+  String get frenchPlatformOpen => 'Abrir una cuenta en SUPER PDP';
+
+  @override
+  String get frenchPlatformOther => 'Otra plataforma con la interfaz estándar';
+
+  @override
+  String frenchPlatformPrice(
+    String perInvoice,
+    String perYear,
+    String identity,
+    String date,
+  ) {
+    return 'SUPER PDP cobra $perInvoice por factura, al menos $perYear al año, y $identity por la verificación de identidad. Precios del $date, fijados por SUPER PDP.';
+  }
+
+  @override
+  String get frenchPlatformSecretAgain =>
+      'Introduzca de nuevo el secreto de cliente: el guardado pertenece a la plataforma anterior.';
+
+  @override
+  String get frenchPlatformStepAccess =>
+      'En esa cuenta, cree un acceso para DesKilo. Recibirá un identificador de cliente y un secreto de cliente.';
+
+  @override
+  String get frenchPlatformStepAccount =>
+      'Abra una cuenta para su empresa en SUPER PDP y confirme allí su identidad.';
+
+  @override
+  String get frenchPlatformStepSave =>
+      'Introduzca ambos aquí abajo y guarde. DesKilo ya conoce las direcciones.';
+
+  @override
+  String get frenchPlatformSuperPdp => 'SUPER PDP';
+
+  @override
   String get gebuevProcedureAccessBody =>
       'Cada exportación contable y cada descarga de un archivo queda registrada en el registro de exportaciones: quién, cuándo, qué archivo y su huella. La pista de auditoría enumera estos accesos junto a los documentos.';
 
@@ -43011,6 +43058,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'No hubo inversión del sujeto pasivo en este periodo.';
 
   @override
+  String get receivingDutyLine =>
+      'Desde septiembre de 2026 debe poder recibir facturas electrónicas. Elija una plataforma.';
+
+  @override
   String recordDisposalAhead(String day) {
     return 'Esto solo mira adelante, al $day. Desde aquí no se puede eliminar nada.';
   }
@@ -44393,6 +44444,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String refusalReceiptRejectionReason(String line) {
     return 'Indique por qué se rechazan las mercancías de la línea $line.';
   }
+
+  @override
+  String refusalReceivingFeatureOff(String function) {
+    return 'Las facturas de proveedores no se pueden recibir mientras la función «$function» esté desactivada. Actívela primero en los ajustes.';
+  }
+
+  @override
+  String get refusalReceivingIncomplete =>
+      'El acceso a su plataforma no está completo. Rellene todos los campos y guarde.';
+
+  @override
+  String get refusalReceivingNotReady =>
+      'Aún no se pueden recibir facturas de proveedores. Revise el acceso a su plataforma y guárdelo de nuevo.';
+
+  @override
+  String get refusalReceivingProvider =>
+      'Solo una plataforma francesa puede traerle las facturas de sus proveedores. Elíjala como canal y guarde.';
 
   @override
   String get refusalRequestOfAnother =>

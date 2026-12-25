@@ -1,0 +1,18 @@
+{
+  "frenchPlatformLabel": "Plataforma francesa",
+  "frenchPlatformSuperPdp": "SUPER PDP",
+  "frenchPlatformOther": "Otra plataforma con la interfaz estándar",
+  "frenchPlatformStepAccount": "Abra una cuenta para su empresa en SUPER PDP y confirme allí su identidad.",
+  "frenchPlatformStepAccess": "En esa cuenta, cree un acceso para DesKilo. Recibirá un identificador de cliente y un secreto de cliente.",
+  "frenchPlatformStepSave": "Introduzca ambos aquí abajo y guarde. DesKilo ya conoce las direcciones.",
+  "frenchPlatformPrice": "SUPER PDP cobra {perInvoice} por factura, al menos {perYear} al año, y {identity} por la verificación de identidad. Precios del {date}, fijados por SUPER PDP.",
+  "frenchPlatformOpen": "Abrir una cuenta en SUPER PDP",
+  "frenchPlatformNotOpened": "No se pudo abrir la página. Vaya a {address} en su navegador.",
+  "frenchPlatformAddressMissing": "Introduzca la dirección. Se la da su plataforma.",
+  "frenchPlatformSecretAgain": "Introduzca de nuevo el secreto de cliente: el guardado pertenece a la plataforma anterior.",
+  "receivingDutyLine": "Desde septiembre de 2026 debe poder recibir facturas electrónicas. Elija una plataforma.",
+  "refusalReceivingFeatureOff": "Las facturas de proveedores no se pueden recibir mientras la función «{function}» esté desactivada. Actívela primero en los ajustes.",
+  "refusalReceivingProvider": "Solo una plataforma francesa puede traerle las facturas de sus proveedores. Elíjala como canal y guarde.",
+  "refusalReceivingIncomplete": "El acceso a su plataforma no está completo. Rellene todos los campos y guarde.",
+  "refusalReceivingNotReady": "Aún no se pueden recibir facturas de proveedores. Revise el acceso a su plataforma y guárdelo de nuevo."
+}

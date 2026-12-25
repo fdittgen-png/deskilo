@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
+import 'package:deskilo/features/money/domain/einvoice_providers.dart' show EInvoiceField;
 import 'package:deskilo/features/money/domain/einvoice_transmissions.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart'
     show EInvoiceFormat;
@@ -17,10 +18,22 @@ class DemoEInvoiceTransmissions implements EInvoiceTransmissions {
 
   final DemoMoney _m;
 
+  /// The keys that are never shown again, of the live and of the test environment.
+  static final _secretKeys = {
+    for (final f in EInvoiceField.values)
+      if (f.secret) ...[f.wire, f.testKey],
+  };
+
+  /// The keys that say where a French platform is.
+  static final _addressKeys = {EInvoiceField.baseUrl.wire, EInvoiceField.tokenUrl.wire};
+
   /// #3883 — the demo's latest sandbox test document.
   EInvoiceTestVerdict testVerdict = EInvoiceTestVerdict.none;
   String testId = '';
   int tests = 0;
+
+  /// What the demo server refuses the next saving of the platform with, or null where it takes it; a test sets it.
+  Exception? credentialsRefusal;
 
   /// #4120 — the Demo's invoices are sent as they were issued: nothing of a
   /// sending is today's.
@@ -52,11 +65,15 @@ class DemoEInvoiceTransmissions implements EInvoiceTransmissions {
     String workspaceId,
   ) async => EInvoiceProviderStatus(
     configured: _m.einvoiceConfig.isNotEmpty,
+    provider: switch (_m.einvoiceConfig['provider']) {
+      final stored? => EInvoiceProvider.fromWire(stored),
+      null => EInvoiceProvider.generic,
+    },
     fields: {
       for (final entry in _m.einvoiceConfig.entries)
-        if (entry.key != 'auth_value') entry.key: entry.value,
+        if (!_secretKeys.contains(entry.key)) entry.key: entry.value,
     },
-    secretsSet: [if (_m.einvoiceConfig.containsKey('auth_value')) 'auth_value'],
+    secretsSet: [for (final key in _m.einvoiceConfig.keys) if (_secretKeys.contains(key)) key],
   );
 
   @override
@@ -155,6 +172,10 @@ class DemoEInvoiceTransmissions implements EInvoiceTransmissions {
     String workspaceId,
     Map<String, String> config,
   ) async {
+    if (credentialsRefusal case final refusal?) throw refusal;
+    // Mirrors the RPC: a stored secret stays only while the connection stays at its addresses.
+    final moved = _addressKeys.any((k) => (config[k] ?? '').trim().isNotEmpty && config[k]!.trim() != _m.einvoiceConfig[k]);
+    if (moved) _m.einvoiceConfig.remove(EInvoiceField.clientSecret.wire);
     // Mirrors the RPC: blank fields keep their stored value.
     config.forEach((key, value) {
       if (value.trim().isNotEmpty) _m.einvoiceConfig[key] = value.trim();

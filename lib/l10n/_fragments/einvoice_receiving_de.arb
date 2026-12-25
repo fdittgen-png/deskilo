@@ -1,0 +1,18 @@
+{
+  "frenchPlatformLabel": "Französische Plattform",
+  "frenchPlatformSuperPdp": "SUPER PDP",
+  "frenchPlatformOther": "Eine andere Plattform mit der Standardschnittstelle",
+  "frenchPlatformStepAccount": "Eröffnen Sie bei SUPER PDP ein Konto für Ihr Unternehmen und weisen Sie sich dort aus.",
+  "frenchPlatformStepAccess": "Legen Sie in diesem Konto einen Zugang für DesKilo an. Sie erhalten eine Client-ID und ein Client-Geheimnis.",
+  "frenchPlatformStepSave": "Tragen Sie beides unten ein und speichern Sie. Die Adressen kennt DesKilo schon.",
+  "frenchPlatformPrice": "SUPER PDP berechnet {perInvoice} pro Rechnung, mindestens {perYear} im Jahr, und {identity} für die Identitätsprüfung. Preise vom {date}, festgelegt von SUPER PDP.",
+  "frenchPlatformOpen": "Konto bei SUPER PDP eröffnen",
+  "frenchPlatformNotOpened": "Die Seite konnte nicht geöffnet werden. Gehen Sie im Browser zu {address}.",
+  "frenchPlatformAddressMissing": "Tragen Sie die Adresse ein. Sie bekommen sie von Ihrer Plattform.",
+  "frenchPlatformSecretAgain": "Tragen Sie das Client-Geheimnis noch einmal ein: Das gespeicherte gehört zur bisherigen Plattform.",
+  "receivingDutyLine": "Seit September 2026 müssen Sie elektronische Rechnungen empfangen können. Wählen Sie eine Plattform.",
+  "refusalReceivingFeatureOff": "Rechnungen von Lieferanten können nicht empfangen werden, solange die Funktion „{function}“ aus ist. Schalten Sie sie zuerst in den Einstellungen ein.",
+  "refusalReceivingProvider": "Nur eine französische Plattform kann Ihnen die Rechnungen Ihrer Lieferanten bringen. Wählen Sie sie als Kanal und speichern Sie.",
+  "refusalReceivingIncomplete": "Der Zugang zu Ihrer Plattform ist nicht vollständig. Füllen Sie alle Felder aus und speichern Sie.",
+  "refusalReceivingNotReady": "Rechnungen von Lieferanten können noch nicht empfangen werden. Prüfen Sie den Zugang zu Ihrer Plattform und speichern Sie ihn noch einmal."
+}

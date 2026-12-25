@@ -33805,6 +33805,77 @@ abstract class AppLocalizations {
   /// **'{number}: a line this version cannot read'**
   String frEReportingDocumentUnsupportedCommercialLine(String number);
 
+  /// under an address field of another French platform that is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the address. You get it from your platform.'**
+  String get frenchPlatformAddressMissing;
+
+  /// the choice of the French e-invoicing platform
+  ///
+  /// In en, this message translates to:
+  /// **'French platform'**
+  String get frenchPlatformLabel;
+
+  /// the site could not be opened from the app; address is where to go
+  ///
+  /// In en, this message translates to:
+  /// **'The page could not be opened. Go to {address} in your browser.'**
+  String frenchPlatformNotOpened(String address);
+
+  /// button that opens the site of SUPER PDP
+  ///
+  /// In en, this message translates to:
+  /// **'Open an account at SUPER PDP'**
+  String get frenchPlatformOpen;
+
+  /// choice: a French platform other than SUPER PDP that speaks the standard interface
+  ///
+  /// In en, this message translates to:
+  /// **'Another platform with the standard interface'**
+  String get frenchPlatformOther;
+
+  /// what SUPER PDP charges, said before the link to it; the amounts are formatted, date is the day the prices were read
+  ///
+  /// In en, this message translates to:
+  /// **'SUPER PDP charges {perInvoice} per invoice, at least {perYear} a year, and {identity} for the identity check. Prices of {date}, set by SUPER PDP.'**
+  String frenchPlatformPrice(
+    String perInvoice,
+    String perYear,
+    String identity,
+    String date,
+  );
+
+  /// under the client secret when the platform changed
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the client secret again: the stored one belongs to the platform you used before.'**
+  String get frenchPlatformSecretAgain;
+
+  /// second of three steps to connect SUPER PDP
+  ///
+  /// In en, this message translates to:
+  /// **'In that account, create an access for DesKilo. You receive a client id and a client secret.'**
+  String get frenchPlatformStepAccess;
+
+  /// first of three steps to connect SUPER PDP
+  ///
+  /// In en, this message translates to:
+  /// **'Open an account for your business at SUPER PDP and confirm there who you are.'**
+  String get frenchPlatformStepAccount;
+
+  /// third of three steps to connect SUPER PDP
+  ///
+  /// In en, this message translates to:
+  /// **'Enter both below and save. DesKilo already knows the addresses.'**
+  String get frenchPlatformStepSave;
+
+  /// the name of the French platform SUPER PDP, never translated
+  ///
+  /// In en, this message translates to:
+  /// **'SUPER PDP'**
+  String get frenchPlatformSuperPdp;
+
   /// #2377 The Swiss archive's procedures document: access logging (GeBüV art. 8).
   ///
   /// In en, this message translates to:
@@ -66443,6 +66514,12 @@ abstract class AppLocalizations {
   /// **'Nothing was reverse-charged in this period.'**
   String get recapEmpty;
 
+  /// one line a French business without an e-invoicing platform reads
+  ///
+  /// In en, this message translates to:
+  /// **'Since September 2026 you must be able to receive electronic invoices. Choose a platform.'**
+  String get receivingDutyLine;
+
   /// Banner while the list is of a later day
   ///
   /// In en, this message translates to:
@@ -68320,6 +68397,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Say why the goods of line {line} are rejected.'**
   String refusalReceiptRejectionReason(String line);
+
+  /// refusal DKI14, detail feature_off; function is the name of the function that is off
+  ///
+  /// In en, this message translates to:
+  /// **'Suppliers’ invoices cannot be received while the function “{function}” is off. Turn it on in the settings first.'**
+  String refusalReceivingFeatureOff(String function);
+
+  /// refusal DKI14, detail incomplete: a field of the access is missing
+  ///
+  /// In en, this message translates to:
+  /// **'The access to your platform is not complete. Fill in every field and save.'**
+  String get refusalReceivingIncomplete;
+
+  /// refusal DKI14 with a reason this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Suppliers’ invoices cannot be received yet. Check the access to your platform and save it again.'**
+  String get refusalReceivingNotReady;
+
+  /// refusal DKI14, detail provider: the stored channel cannot receive
+  ///
+  /// In en, this message translates to:
+  /// **'Only a French platform can bring you your suppliers’ invoices. Choose it as the channel and save.'**
+  String get refusalReceivingProvider;
 
   /// #4456 DKG31: a request id sent again by a person other than the one who sent it first; nothing happened
   ///

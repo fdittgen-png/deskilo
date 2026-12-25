@@ -21679,6 +21679,54 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get frenchPlatformAddressMissing =>
+      'Enter the address. You get it from your platform.';
+
+  @override
+  String get frenchPlatformLabel => 'French platform';
+
+  @override
+  String frenchPlatformNotOpened(String address) {
+    return 'The page could not be opened. Go to $address in your browser.';
+  }
+
+  @override
+  String get frenchPlatformOpen => 'Open an account at SUPER PDP';
+
+  @override
+  String get frenchPlatformOther =>
+      'Another platform with the standard interface';
+
+  @override
+  String frenchPlatformPrice(
+    String perInvoice,
+    String perYear,
+    String identity,
+    String date,
+  ) {
+    return 'SUPER PDP charges $perInvoice per invoice, at least $perYear a year, and $identity for the identity check. Prices of $date, set by SUPER PDP.';
+  }
+
+  @override
+  String get frenchPlatformSecretAgain =>
+      'Enter the client secret again: the stored one belongs to the platform you used before.';
+
+  @override
+  String get frenchPlatformStepAccess =>
+      'In that account, create an access for DesKilo. You receive a client id and a client secret.';
+
+  @override
+  String get frenchPlatformStepAccount =>
+      'Open an account for your business at SUPER PDP and confirm there who you are.';
+
+  @override
+  String get frenchPlatformStepSave =>
+      'Enter both below and save. DesKilo already knows the addresses.';
+
+  @override
+  String get frenchPlatformSuperPdp => 'SUPER PDP';
+
+  @override
   String get gebuevProcedureAccessBody =>
       'Each accounting export and each archive download is written to the export log: who made it, when, which file and its digest. The audit trail lists these accesses beside the documents.';
 
@@ -42711,6 +42759,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recapEmpty => 'Nothing was reverse-charged in this period.';
 
   @override
+  String get receivingDutyLine =>
+      'Since September 2026 you must be able to receive electronic invoices. Choose a platform.';
+
+  @override
   String recordDisposalAhead(String day) {
     return 'This only looks ahead to $day. Nothing can be disposed of from here.';
   }
@@ -44086,6 +44138,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String refusalReceiptRejectionReason(String line) {
     return 'Say why the goods of line $line are rejected.';
   }
+
+  @override
+  String refusalReceivingFeatureOff(String function) {
+    return 'Suppliers’ invoices cannot be received while the function “$function” is off. Turn it on in the settings first.';
+  }
+
+  @override
+  String get refusalReceivingIncomplete =>
+      'The access to your platform is not complete. Fill in every field and save.';
+
+  @override
+  String get refusalReceivingNotReady =>
+      'Suppliers’ invoices cannot be received yet. Check the access to your platform and save it again.';
+
+  @override
+  String get refusalReceivingProvider =>
+      'Only a French platform can bring you your suppliers’ invoices. Choose it as the channel and save.';
 
   @override
   String get refusalRequestOfAnother =>

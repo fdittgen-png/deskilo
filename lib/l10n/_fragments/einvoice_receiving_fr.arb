@@ -1,0 +1,18 @@
+{
+  "frenchPlatformLabel": "Plateforme française",
+  "frenchPlatformSuperPdp": "SUPER PDP",
+  "frenchPlatformOther": "Une autre plateforme avec l’interface standard",
+  "frenchPlatformStepAccount": "Ouvrez un compte pour votre entreprise chez SUPER PDP et confirmez-y votre identité.",
+  "frenchPlatformStepAccess": "Dans ce compte, créez un accès pour DesKilo. Vous recevez un identifiant client et un secret client.",
+  "frenchPlatformStepSave": "Saisissez les deux ci-dessous et enregistrez. DesKilo connaît déjà les adresses.",
+  "frenchPlatformPrice": "SUPER PDP facture {perInvoice} par facture, au moins {perYear} par an, et {identity} pour la vérification d’identité. Prix du {date}, fixés par SUPER PDP.",
+  "frenchPlatformOpen": "Ouvrir un compte chez SUPER PDP",
+  "frenchPlatformNotOpened": "La page n’a pas pu s’ouvrir. Allez sur {address} dans votre navigateur.",
+  "frenchPlatformAddressMissing": "Saisissez l’adresse. Votre plateforme vous la donne.",
+  "frenchPlatformSecretAgain": "Saisissez à nouveau le secret client : celui qui est enregistré appartient à la plateforme précédente.",
+  "receivingDutyLine": "Depuis septembre 2026, vous devez pouvoir recevoir des factures électroniques. Choisissez une plateforme.",
+  "refusalReceivingFeatureOff": "Les factures des fournisseurs ne peuvent pas être reçues tant que la fonction « {function} » est désactivée. Activez-la d’abord dans les réglages.",
+  "refusalReceivingProvider": "Seule une plateforme française peut vous apporter les factures de vos fournisseurs. Choisissez-la comme canal et enregistrez.",
+  "refusalReceivingIncomplete": "L’accès à votre plateforme n’est pas complet. Remplissez tous les champs et enregistrez.",
+  "refusalReceivingNotReady": "Les factures des fournisseurs ne peuvent pas encore être reçues. Vérifiez l’accès à votre plateforme et enregistrez-le à nouveau."
+}

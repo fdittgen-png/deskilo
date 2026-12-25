@@ -23,6 +23,7 @@ import '../../providers/money_providers.dart';
 import '../widgets/country_coverage_notice.dart';
 import '../widgets/einvoice_inbox_section.dart';
 import '../widgets/einvoice_provider_section.dart';
+import '../widgets/french_platform_fields.dart';
 
 /// Where the workspace's invoices are POSTED (0073) — owner-only.
 ///
@@ -121,6 +122,12 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
     final l10n = context.l10n;
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (workspace == null) return;
+    final problem = _providerForm.check(ref.read(eInvoiceStatusProvider).value?.secretsSet ?? const []);
+    if (problem != null) {
+      setState(() {});
+      AppSnack.error(context, frenchPlatformProblemText(l10n, problem));
+      return;
+    }
     setState(() => _saving = true);
     final saved = await runGuarded(
       context,
@@ -136,7 +143,7 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
     _uatToken.clear();
     _devToken.clear();
     _customerToken.clear();
-    _providerForm.clearSecrets();
+    _providerForm.saved();
     _stored = _values();
     ref
       ..invalidate(eInvoiceStatusProvider)
@@ -438,7 +445,7 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
                     .watch(enabledFeaturesSyncProvider)
                     .contains(WorkspaceFeature.einvoiceCustomerDelivery))
                   ..._customerFields(l10n, status),
-                ..._testEnvFields(l10n, status),
+                if (_providerForm.showsTestFields) ..._testEnvFields(l10n, status),
                 const SizedBox(height: AppSpacing.lg),
                 FilledButton(
                   key: const ValueKey('einvoice-save'),
