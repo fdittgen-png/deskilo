@@ -13956,6 +13956,7 @@ Map<String, _Getter> _part22() => {
   'projectsKindSale': (l) => l.projectsKindSale,
   'projectsReviewInvoice': (l) => l.projectsReviewInvoice,
   'purchaseApprovalsRefused': (l) => l.purchaseApprovalsRefused,
+  'purchaseOrderColumnPriceWithTax': (l) => l.purchaseOrderColumnPriceWithTax,
   'purchaseOrderEdit': (l) => l.purchaseOrderEdit,
   'purchaseOrderEmail': (l) => l.purchaseOrderEmail,
   'purchaseOrderReceiveRejectionReason': (l) => l.purchaseOrderReceiveRejectionReason,

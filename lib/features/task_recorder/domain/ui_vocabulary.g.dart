@@ -19070,6 +19070,7 @@ const Set<String> uiLabelKeys = {
   'purchaseOrderColumnInStock',
   'purchaseOrderColumnOrdered',
   'purchaseOrderColumnPrice',
+  'purchaseOrderColumnPriceWithTax',
   'purchaseOrderColumnReceived',
   'purchaseOrderColumnTotal',
   'purchaseOrderDescription',

@@ -41042,6 +41042,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseOrderColumnPrice => 'Price before VAT';
 
   @override
+  String get purchaseOrderColumnPriceWithTax => 'Price including tax';
+
+  @override
   String get purchaseOrderColumnReceived => 'Received';
 
   @override
@@ -58687,6 +58690,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String stockMappingPriceOf(String price, String unit) {
     return '$price per $unit';
+  }
+
+  @override
+  String stockMappingPriceWithTax(String unit) {
+    return 'Price including tax per $unit';
   }
 
   @override

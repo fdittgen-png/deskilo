@@ -63621,6 +63621,12 @@ abstract class AppLocalizations {
   /// **'Price before VAT'**
   String get purchaseOrderColumnPrice;
 
+  /// The price of one unit of an order in a business that is not registered for VAT: what it pays, tax included
+  ///
+  /// In en, this message translates to:
+  /// **'Price including tax'**
+  String get purchaseOrderColumnPriceWithTax;
+
   /// Column of an order's lines: the quantity accepted so far
   ///
   /// In en, this message translates to:
@@ -90618,6 +90624,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{price} per {unit}'**
   String stockMappingPriceOf(String price, String unit);
+
+  /// the price of a supplier article in a business that is not registered for VAT, tax included, for one of the unit it is bought in
+  ///
+  /// In en, this message translates to:
+  /// **'Price including tax per {unit}'**
+  String stockMappingPriceWithTax(String unit);
 
   /// the button under a supplier article that is not to be bought any more
   ///

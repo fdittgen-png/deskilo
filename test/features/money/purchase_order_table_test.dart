@@ -33,7 +33,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/screens/purchase_orders_app.dart';
 
-const _workspace = Workspace(id: 'ws', name: 'Bar', countryCode: 'FR', currencyCode: 'EUR', timezone: 'Europe/Paris', inviteCode: 'x');
+const _workspace = Workspace(id: 'ws', name: 'Bar', countryCode: 'FR', currencyCode: 'EUR', timezone: 'Europe/Paris', inviteCode: 'x', vatRegime: 'vat_registered');
 
 ServiceItem _item(String id, String name, String rate) =>
     ServiceItem(id: id, workspaceId: 'ws', name: name, priceCents: 900, active: true, vatRateId: rate);

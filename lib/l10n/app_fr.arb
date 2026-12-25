@@ -22051,6 +22051,7 @@
   "purchaseOrderColumnInStock": "En stock",
   "purchaseOrderColumnOrdered": "Commandé",
   "purchaseOrderColumnPrice": "Prix hors TVA",
+  "purchaseOrderColumnPriceWithTax": "Prix TTC",
   "purchaseOrderColumnReceived": "Reçu",
   "purchaseOrderColumnTotal": "Total hors TVA",
   "purchaseOrderDescription": "Ce qui est commandé",
@@ -31525,6 +31526,15 @@
       "price": {
         "type": "String"
       },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingPriceWithTax": "Prix TTC par {unit}",
+  "@stockMappingPriceWithTax": {
+    "description": "the price of a supplier article in a business that is not registered for VAT, tax included, for one of the unit it is bought in",
+    "placeholders": {
       "unit": {
         "type": "String"
       }

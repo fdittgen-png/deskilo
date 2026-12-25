@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/features/money/domain/supplier_contact.dart';
+import 'package:deskilo/features/money/providers/credit_providers.dart' show businessChargesVatProvider;
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_drafts.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
@@ -65,7 +66,8 @@ class RecordedArticles extends DemoStockConfigCommands {
   Future<SupplierItemMapping> kept(String id) async => (await mappings('ws-1')).singleWhere((m) => m.id == id);
 }
 
-/// Opens the articles of the mugs over [config]; [suppliers] answers what a supplier's orders are placed in.
+/// Opens the articles of the mugs over [config]; [suppliers] answers what a supplier's orders are placed in, [chargesVat] whether the
+/// business is registered for VAT.
 Future<void> openArticles(
   WidgetTester tester,
   RecordedArticles config, {
@@ -73,6 +75,7 @@ Future<void> openArticles(
   Size size = const Size(390, 844),
   Locale? locale,
   double textScale = 1,
+  bool chargesVat = true,
 }) async {
   await pumpApp(
     tester,
@@ -87,6 +90,7 @@ Future<void> openArticles(
     textScale: textScale,
     overrides: [
       ...standardTestOverrides(supplierContacts: suppliers),
+      businessChargesVatProvider.overrideWithValue(chargesVat),
       stockConfigCommandsProvider.overrideWithValue(config),
       enabledFeaturesSyncProvider.overrideWithValue(const {WorkspaceFeature.stockManagement}),
     ],

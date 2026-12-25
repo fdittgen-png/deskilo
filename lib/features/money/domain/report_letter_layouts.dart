@@ -427,7 +427,7 @@ $linesTable
     <rule/>
     <table>
 $_valueColumns
-      <row><cell>${_esc(s.net)}</cell><cell>{{ net_total }}</cell></row>
+      {% if net_total != "" %}<row><cell>${_esc(s.net)}</cell><cell>{{ net_total }}</cell></row>{% endif %}
       {% if has_vat %}<row><cell>${_esc(s.vat)}</cell><cell>{{ vat_total }}</cell></row>{% endif %}
       <row bold="true"><cell>${_esc(s.total)}</cell><cell>{{ total }}</cell></row>
     </table>

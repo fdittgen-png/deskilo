@@ -54552,6 +54552,10 @@
   "@purchaseOrderColumnPrice": {
     "description": "Column of an order's lines: the price of one unit before VAT"
   },
+  "purchaseOrderColumnPriceWithTax": "Price including tax",
+  "@purchaseOrderColumnPriceWithTax": {
+    "description": "The price of one unit of an order in a business that is not registered for VAT: what it pays, tax included"
+  },
   "purchaseOrderColumnReceived": "Received",
   "@purchaseOrderColumnReceived": {
     "description": "Column of an order's lines: the quantity accepted so far"
@@ -76938,6 +76942,15 @@
       "price": {
         "type": "String"
       },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingPriceWithTax": "Price including tax per {unit}",
+  "@stockMappingPriceWithTax": {
+    "description": "the price of a supplier article in a business that is not registered for VAT, tax included, for one of the unit it is bought in",
+    "placeholders": {
       "unit": {
         "type": "String"
       }

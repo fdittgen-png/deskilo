@@ -22051,6 +22051,7 @@
   "purchaseOrderColumnInStock": "Im Lager",
   "purchaseOrderColumnOrdered": "Bestellt",
   "purchaseOrderColumnPrice": "Preis vor MwSt.",
+  "purchaseOrderColumnPriceWithTax": "Preis inkl. Steuer",
   "purchaseOrderColumnReceived": "Erhalten",
   "purchaseOrderColumnTotal": "Summe vor MwSt.",
   "purchaseOrderDescription": "Was bestellt wird",
@@ -31525,6 +31526,15 @@
       "price": {
         "type": "String"
       },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingPriceWithTax": "Preis inkl. Steuer je {unit}",
+  "@stockMappingPriceWithTax": {
+    "description": "the price of a supplier article in a business that is not registered for VAT, tax included, for one of the unit it is bought in",
+    "placeholders": {
       "unit": {
         "type": "String"
       }
