@@ -168,11 +168,12 @@ void main() {
       final business = PaidBillBusiness()..bank.refuseMatch = true;
       await business.open(tester, size: Size(width, 1200 * scale), scale: scale);
       await _fill(tester, business);
-      expect(tester.getSize(billField('purchase-right-and-paid')).height, greaterThanOrEqualTo(40));
+      expect(tester.getSize(billField('purchase-right-and-paid')).height, greaterThanOrEqualTo(48));
       await tapBill(tester, 'purchase-right-and-paid');
       await tester.ensureVisible(billField('bank-bill-paid'));
       expect(tester.takeException(), isNull);
-      final press = tester.getRect(billField('bank-bill-paid'));      expect((press.left >= 0, press.right <= width), (true, true));
+      final press = tester.getRect(billField('bank-bill-paid'));
+      expect(press.height, greaterThanOrEqualTo(48));      expect((press.left >= 0, press.right <= width), (true, true));
     });
   }
 }
