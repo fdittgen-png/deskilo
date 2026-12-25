@@ -184,7 +184,9 @@ void main() {
     expect(find.byKey(const ValueKey('bank-ends-second-person')), findsOneWidget);
     expect(money.bankEntries, isEmpty);
     expect(find.byKey(const ValueKey('bank-ends-book')), findsNothing);
-    expect(find.byKey(const ValueKey('bank-ends-record-bill')), findsOneWidget);
+    await press(tester, 'bank-ends-record-bill');
+    expect(find.byKey(const ValueKey('purchase-invoice-date')), findsOneWidget, reason: 'the form of the bill');
+    expect(find.byKey(const ValueKey('bank-ends')), findsNothing);
   });
 
   testWidgets('a cost that was not saved keeps what was typed and is booked once by the next try', (tester) async {

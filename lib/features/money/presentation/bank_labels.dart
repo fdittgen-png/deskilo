@@ -39,13 +39,26 @@ String bankFormatLabel(AppLocalizations l10n, BankFileFormat f) => switch (f) {
 /// Where [line] stands, in words; an open movement out says it is money
 /// out, an open movement in says what it is waiting for. #5202 -- [money]
 /// writes an amount of the line's currency: a debit partly mapped says how
-/// much is left.
+/// much is left. Beside payments or something still open the entries booked from it are named with their amounts.
 String bankLineStatusLabel(
   AppLocalizations l10n,
   StoredBankLine line, {
   Map<String, String> names = const {},
   String Function(int cents)? money,
   String Function(DateTime day)? date,
+}) => [
+  _standing(l10n, line, names: names, money: money, date: date),
+  if (money != null && !_isBookedAlone(line))
+    for (final e in line.booked.entries) '${bankEntryName(l10n, e)} ${money(e.amountCents)}',
+].join(' · ');
+
+/// Where [line] stands, without what else was booked from it.
+String _standing(
+  AppLocalizations l10n,
+  StoredBankLine line, {
+  required Map<String, String> names,
+  required String Function(int cents)? money,
+  required String Function(DateTime day)? date,
 }) =>
     switch (line.status) {
       // A supplier's refund: whose, on which credit note, and what is still free of a movement partly used.
@@ -69,7 +82,7 @@ String bankLineStatusLabel(
       BankLineStatus.recorded => l10n.bankLineRecorded,
       BankLineStatus.pending => l10n.bankLinePending(_oneInvoice(line)),
       BankLineStatus.matched || BankLineStatus.reconciled when _isBookedAlone(line) =>
-        l10n.bankLineBookedAs(bankEntryName(l10n, line.booked.entries.first)),
+        l10n.bankLineBookedAs([for (final e in line.booked.entries) bankEntryName(l10n, e)].join(', ')),
       BankLineStatus.matched => l10n.bankLineMatched(_oneInvoice(line)),
       // BK1 (#5204) -- the refund paid on a credit note.
       BankLineStatus.reconciled when line.isRefund => _refundLabel(l10n, line, money: money, date: date),
