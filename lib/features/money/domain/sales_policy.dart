@@ -89,10 +89,16 @@ class SalesPolicies {
   /// The server's word for partial delivery.
   static const partialDeliveryKey = 'partial_delivery';
 
+  /// The server's word for delivery charges.
+  static const deliveryChargesKey = 'delivery_charges';
+
   final Map<String, bool> _said;
 
   /// Whether partial delivery is allowed or stopped here; null: the level above says.
   bool? get partialDelivery => _said[partialDeliveryKey];
+
+  /// Whether delivery charges are allowed or stopped here; null: the level above says.
+  bool? get deliveryCharges => _said[deliveryChargesKey];
 
   /// These policies with partial delivery [allowed], stopped, or left to the level above (null).
   SalesPolicies withPartialDelivery({required bool? allowed}) => SalesPolicies({

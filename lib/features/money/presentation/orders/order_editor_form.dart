@@ -72,6 +72,7 @@ class OrderEditorForm extends ChangeNotifier {
     origins = draft.lineOrigins;
     dates = draft.lineDates;
     doc.replaceLines(draft.lines);
+    doc.charges.declined = header.chargesDeclined;
     acceptPrices(doc.lines, draft.acceptedLines, discount: header.discountPercent);
     // #4996 -- the lines read in the order of their numbers; a line without one is numbered
     if (doc.numberStep case final step?) doc.startNumbering(step);
@@ -101,7 +102,10 @@ class OrderEditorForm extends ChangeNotifier {
       notes: doc.notesText,
       lines: doc.toLines(context),
       terms: namesTerms ? DocumentTerms(doc.termsProfileId) : null,
-      header: header,
+      header: switch (doc.charges.declined) {
+        final codes? => header.withChargesDeclined(codes),
+        null => header,
+      },
     );
   }
 
