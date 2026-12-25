@@ -6,6 +6,8 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/dictionary_labels.dart';
 import '../../domain/setup_journey.dart';
 import '../../domain/setup_levels.dart';
+import '../../domain/workspace_feature.dart';
+import 'setup_needs_first.dart';
 
 /// One collapsible group of the setup questions (#3317): each question with
 /// a business example (#3283), its yes/no switch and its "Not sure yet".
@@ -26,7 +28,11 @@ class SetupQuestionGroup extends StatelessWidget {
     required this.onAnswer,
     this.open = false,
     this.sources = const {},
+    this.neededFirst = const {},
   });
+
+  /// What the addition behind a question answered yes needs before it can come, by question.
+  final Map<String, List<WorkspaceFeature>> neededFirst;
 
   /// #3703 -- where each answer came from: an answer not said by the owner says so under its switch.
   final Map<String, SetupAnswerSource> sources;
@@ -68,6 +74,8 @@ class SetupQuestionGroup extends StatelessWidget {
               )
             : null,
         childrenPadding: AppSpacing.mdAll,
+        // the short lines under a question start where it does, also on a wide screen
+        expandedCrossAxisAlignment: CrossAxisAlignment.start,
         children: [
           for (final key in questions) ...[
             SwitchListTile(
@@ -96,6 +104,12 @@ class SetupQuestionGroup extends StatelessWidget {
               Text(
                 from,
                 key: ValueKey('setup-question-$key-source'),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            if (neededFirst[key] case final missing?)
+              Text(
+                setupNeedsFirst(l10n, missing),
+                key: ValueKey('setup-question-$key-needs'),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             // #3076 — the third answer: the safe level, and what stays there.

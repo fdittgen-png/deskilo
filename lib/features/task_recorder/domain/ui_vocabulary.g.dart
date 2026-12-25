@@ -9171,6 +9171,7 @@ const List<String> uiKeyPatterns = [
   'setup-public-page-{}',
   'setup-question-{}',
   'setup-question-{}-example',
+  'setup-question-{}-needs',
   'setup-question-{}-note',
   'setup-question-{}-source',
   'setup-question-{}-unknown',

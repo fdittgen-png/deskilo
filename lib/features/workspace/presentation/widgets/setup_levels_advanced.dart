@@ -13,7 +13,7 @@ import '../../../../l10n/dictionary_labels.dart';
 import '../../domain/setup_level_change.dart';
 import '../../domain/setup_levels.dart';
 import '../../domain/workspace_feature.dart';
-import '../feature_names.dart';
+import 'setup_needs_first.dart';
 import 'setup_process_choice.dart';
 
 class SetupLevelsAdvanced extends StatelessWidget {
@@ -116,9 +116,7 @@ class SetupLevelsAdvanced extends StatelessWidget {
     final on = requested[a.id] ?? state == SetupAdditionState.on;
     final conflict = conflicts[a.id];
     final note = conflict != null
-        ? l10n.setupAdditionConflict(
-            conflict.map((f) => featureName(l10n, f)).join(', '),
-          )
+        ? setupNeedsFirst(l10n, conflict)
         : !requested.containsKey(a.id) && state == SetupAdditionState.partial
         ? l10n.setupAdditionCustom
         : suggested.contains(a.id) && !on

@@ -27,9 +27,7 @@ import '../../../../core/ui/form_error_summary.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../../l10n/dictionary_labels.dart';
 import '../../application/process_activation.dart';
 import '../../application/setup_journey_save.dart';
 import '../../domain/feature_flags_write.dart';
@@ -46,6 +44,7 @@ import '../../providers/held_setup_choices.dart';
 import '../../providers/local_setup_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/setup_choices_bar.dart';
+import '../widgets/setup_confirm_off.dart';
 import '../widgets/setup_held_notes.dart';
 import '../widgets/setup_level_preview.dart';
 import '../widgets/setup_levels_advanced.dart';
@@ -57,21 +56,6 @@ class SetupLevelsScreen extends ConsumerStatefulWidget {
 
   @override
   ConsumerState<SetupLevelsScreen> createState() => _SetupLevelsScreenState();
-}
-
-/// `tax.vat → money.invoices` in the reader's words.
-String _gapWords(AppLocalizations l10n, String gap) {
-  final [from, to] = gap.split(' → ');
-  String words(String pair) {
-    final [process, level] = pair.split('.');
-    final p = SetupProcess.values.byName(process);
-    return l10n.labelWithValue(
-      l10n.setupProcessName(process),
-      l10n.setupLevelName('${p.name}_$level'),
-    );
-  }
-
-  return l10n.setupLevelsGap(words(from), words(to));
 }
 
 class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
@@ -197,7 +181,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
                   count: open.length,
                   onGoToFirst: () => _goToFirstUnknown(plan.shown),
                 ),
-                for (final MapEntry(key: id, value: questions) in _byArea(plan.shown).entries)
+                for (final MapEntry(key: id, value: questions) in plan.shownByArea.entries)
                   SetupQuestionGroup(
                     id: id,
                     title: switch (id) {
@@ -210,6 +194,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
                     answers: plan.answers,
                     unknown: open,
                     sources: _sources,
+                    neededFirst: plan.neededFirst,
                     busy: _busy,
                     open: id == SetupQuestionArea.bookings,
                     controller: _groups[id]!,
@@ -240,9 +225,9 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
                 for (final gap in plan.gaps)
                   InlineBanner(
                     icon: Icons.link_off,
-                    text: _gapWords(l10n, gap),
+                    text: setupGapWords(l10n, gap),
                   ),
-                ...setupHeldNotes(plan.held, plan.vector, (String gap) => _gapWords(l10n, gap)),
+                ...setupHeldNotes(plan.held, plan.vector, (String gap) => setupGapWords(l10n, gap)),
                 Container(
                   key: _reviewKey,
                   child: SetupLevelPreview(change: change),
@@ -264,16 +249,6 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
       ],
     );
   }
-
-  /// The [shown] questions by their group; a group without one is left out.
-  Map<SetupQuestionArea, List<String>> _byArea(List<SetupQuestion> shown) => {
-    for (final area in SetupQuestionArea.values)
-      if (shown.any((q) => q.area == area))
-        area: [
-          for (final q in shown)
-            if (q.area == area) q.id,
-        ],
-  };
 
   /// One choice of the advanced section: a level or an addition (never while saving).
   void _edit(VoidCallback change) {
@@ -423,7 +398,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
   Future<void> _apply(Workspace workspace, SetupAnswerPlan plan, int? journeyVersion) async {
     final l10n = context.l10n;
     final SetupAnswerPlan(:change, :vector, :answers) = plan;
-    if (change.switchOff.isNotEmpty && !await _confirmOff(l10n)) return;
+    if (change.switchOff.isNotEmpty && !await confirmSetupSwitchOff(context)) return;
     if (!mounted) return;
     setState(() => _busy = true);
     final page = AppSnack.pageOf(context);
@@ -471,26 +446,4 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
     );
     if (mounted) setState(() => _busy = false);
   }
-
-  Future<bool> _confirmOff(AppLocalizations l10n) async =>
-      await showAppDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          key: const ValueKey('setup-levels-confirm-off'),
-          content: Text(l10n.setupLevelsConfirmOff),
-          actions: [
-            TextButton(
-              key: const ValueKey('setup-levels-confirm-off-no'),
-              onPressed: () => Navigator.of(context).pop(false),
-              child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-            ),
-            FilledButton(
-              key: const ValueKey('setup-levels-confirm-off-yes'),
-              onPressed: () => Navigator.of(context).pop(true),
-              child: Text(l10n.setupLevelsApply),
-            ),
-          ],
-        ),
-      ) ??
-      false;
 }

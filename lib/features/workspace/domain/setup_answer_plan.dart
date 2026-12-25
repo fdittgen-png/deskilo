@@ -64,6 +64,24 @@ class SetupAnswerPlan {
 
   /// What the levels would lack that they do not lack today.
   final List<String> gaps;
+
+  /// The ids of the [shown] questions by the group they unfold in; a group without one is left out.
+  Map<SetupQuestionArea, List<String>> get shownByArea => {
+    for (final area in SetupQuestionArea.values)
+      if (shown.any((q) => q.area == area))
+        area: [
+          for (final q in shown)
+            if (q.area == area) q.id,
+        ],
+  };
+
+  /// What the addition behind a question answered yes needs before it can come, by the question's id; a question whose
+  /// addition can come is not in it.
+  Map<String, List<WorkspaceFeature>> get neededFirst => {
+    for (final q in shown)
+      if (answers[q.id])
+        for (final id in q.brings) q.id: ?change.conflicts[id],
+  };
 }
 
 /// The questions in [touched] whose answer counts as given although it is the one the page opened with: no feature says
