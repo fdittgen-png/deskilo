@@ -879,6 +879,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acctKindAcquisitionTax => 'Acquisition tax';
 
   @override
+  String get acctKindBankCost => 'Cost from a bank movement';
+
+  @override
+  String get acctKindBankIncome => 'Income from a bank movement';
+
+  @override
   String get acctKindCreditNote => 'Credit note';
 
   @override
@@ -9003,6 +9009,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Mapped to an account this version of the app cannot read.';
 
   @override
+  String get bookRoleOtherIncome => 'Other income';
+
+  @override
   String get bookRolePrepayments => 'Prepaid expenses';
 
   @override
@@ -15695,6 +15704,116 @@ class AppLocalizationsEn extends AppLocalizations {
       'Pick the address scheme from the list.';
 
   @override
+  String get eInvoiceArrivedAllTheSame => 'File it all the same';
+
+  @override
+  String get eInvoiceArrivedAllTheSameAsk =>
+      'Look at the file first. The invoice then stands in your inbox, to be matched or rejected; nothing is paid.';
+
+  @override
+  String get eInvoiceArrivedAlreadyHere =>
+      'Already here: an invoice of this supplier with this number is in DesKilo.';
+
+  @override
+  String get eInvoiceArrivedEmpty => 'The file is empty.';
+
+  @override
+  String get eInvoiceArrivedEncoding =>
+      'The letters in this file cannot be read.';
+
+  @override
+  String get eInvoiceArrivedFileStem => 'received invoice';
+
+  @override
+  String get eInvoiceArrivedFiled => 'The invoice is in your inbox.';
+
+  @override
+  String get eInvoiceArrivedMissingField =>
+      'A detail every invoice needs is missing, such as its number, its date or its total.';
+
+  @override
+  String get eInvoiceArrivedNoData =>
+      'This PDF has no invoice data in it. Open it and enter the invoice by hand.';
+
+  @override
+  String get eInvoiceArrivedNoName => 'Document without a name';
+
+  @override
+  String get eInvoiceArrivedNotAvailable =>
+      'Your platform does not have this file. Look for the invoice there.';
+
+  @override
+  String get eInvoiceArrivedNotDelivered =>
+      'Your platform did not hand over the file. Look for the invoice there.';
+
+  @override
+  String get eInvoiceArrivedNotFiled =>
+      'The invoice could not be filed. Try again.';
+
+  @override
+  String get eInvoiceArrivedNotProcessed =>
+      'Your platform could not read the invoice in this PDF. Open it and enter the invoice by hand.';
+
+  @override
+  String get eInvoiceArrivedNotXml => 'The file is damaged and cannot be read.';
+
+  @override
+  String get eInvoiceArrivedOpen => 'Save the file';
+
+  @override
+  String get eInvoiceArrivedOpenFailed =>
+      'The file could not be fetched. Try again.';
+
+  @override
+  String get eInvoiceArrivedOtherCompany => 'Addressed to another company';
+
+  @override
+  String get eInvoiceArrivedOtherReason =>
+      'It cannot be read, for a reason this version of the app does not know.';
+
+  @override
+  String eInvoiceArrivedPlatformSite(String platform) {
+    return 'Go to $platform';
+  }
+
+  @override
+  String get eInvoiceArrivedReading => 'Reading what arrived…';
+
+  @override
+  String get eInvoiceArrivedRejectThere =>
+      'Your supplier learns this only on your platform. Refuse it there too.';
+
+  @override
+  String get eInvoiceArrivedTitle => 'Arrived from your platform';
+
+  @override
+  String get eInvoiceArrivedTooLarge => 'The file is too large to be read.';
+
+  @override
+  String get eInvoiceArrivedTooManyDecimals =>
+      'An amount has more decimals than its currency allows.';
+
+  @override
+  String get eInvoiceArrivedTotalsDiffer =>
+      'The totals do not add up: net plus tax is not the total.';
+
+  @override
+  String get eInvoiceArrivedUnknownType =>
+      'The file is neither an XML nor a PDF.';
+
+  @override
+  String get eInvoiceArrivedUnsupportedRoot =>
+      'The file is not an electronic invoice.';
+
+  @override
+  String get eInvoiceArrivedWaiting =>
+      'Not read yet. It is tried again the next time this page is opened.';
+
+  @override
+  String get eInvoiceArrivedWaitingForOthers =>
+      'Not read yet. Someone who approves expenses and sees the finances files it by opening this page.';
+
+  @override
   String get eInvoiceChannelGapBuyerEndpoint =>
       'the customer’s electronic address (BT-49) on their profile';
 
@@ -15901,6 +16020,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eInvoiceInboxNoCandidate => 'No filed expense has this amount.';
 
   @override
+  String get eInvoiceInboxPageTitle => 'Received e-invoices';
+
+  @override
+  String get eInvoiceInboxReadIntro =>
+      'E-invoices your suppliers send you. Someone who approves expenses matches or rejects them.';
+
+  @override
   String get eInvoiceInboxReason => 'Reason';
 
   @override
@@ -16104,6 +16230,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get eInvoiceSentNotIntact =>
       'The stored copy of what was sent is not intact: it was not handed out.';
+
+  @override
+  String eInvoiceSentRefusedByPlatform(String reasons) {
+    return 'The platform refused it: $reasons';
+  }
+
+  @override
+  String get eInvoiceSentTakenByPlatform =>
+      'Taken by the platform, no answer from the customer yet.';
 
   @override
   String get eInvoiceSubdivisionField => 'County or province (e.g. RO-B, MI)';
@@ -16496,6 +16631,52 @@ class AppLocalizationsEn extends AppLocalizations {
       'A token is stored (type a new one to replace it).';
 
   @override
+  String get einvoiceConnectionAccessRefused =>
+      'The platform refused the access. Copy the client id and the client secret again from your account there, save, and check again.';
+
+  @override
+  String einvoiceConnectionAs(String company) {
+    return 'Connected as $company.';
+  }
+
+  @override
+  String get einvoiceConnectionCheck => 'Check the connection';
+
+  @override
+  String get einvoiceConnectionCheckFailed =>
+      'The connection was not checked. Try again.';
+
+  @override
+  String get einvoiceConnectionConnected => 'Connected.';
+
+  @override
+  String get einvoiceConnectionLive => 'Live account.';
+
+  @override
+  String get einvoiceConnectionNotReachable =>
+      'The platform does not answer. Try again in a few minutes; if it stays like this, ask the platform.';
+
+  @override
+  String get einvoiceConnectionNotYet =>
+      'The connection cannot be checked yet.';
+
+  @override
+  String get einvoiceConnectionOtherCompany =>
+      'The company number of this account is not the one of your business. Use the account of your own business, or correct the number in your business details.';
+
+  @override
+  String get einvoiceConnectionSaveFirst =>
+      'Save first: the check uses the access that is saved.';
+
+  @override
+  String get einvoiceConnectionTest =>
+      'Test account: for trying out only, no real invoices.';
+
+  @override
+  String get einvoiceConnectionUnexpected =>
+      'The answer does not come from a platform with the standard interface. Check the addresses you got from your platform, save, and check again.';
+
+  @override
   String get einvoiceCustomerSectionHelp =>
       'Where invoices go for the customer: their Peppol access point, portal or agreed upload API — separate from the government platform.';
 
@@ -16525,6 +16706,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get einvoiceEnvUat => 'UAT (test platform)';
+
+  @override
+  String get einvoiceReceivingCopy =>
+      'This is the test side of your business. Receiving does not come along from the live side: it is off here until you turn it on.';
+
+  @override
+  String einvoiceReceivingLastAsked(String when) {
+    return 'Last asked: $when';
+  }
+
+  @override
+  String get einvoiceReceivingNoRight =>
+      'Only someone who may manage the integrations can check the connection or change this.';
+
+  @override
+  String get einvoiceReceivingNotAskedYet =>
+      'Not asked yet: the first time is within the hour.';
+
+  @override
+  String get einvoiceReceivingNotChanged =>
+      'The switch was not changed. Try again.';
+
+  @override
+  String get einvoiceReceivingProblemAccess =>
+      'The last time, the platform refused the access. Check the connection above.';
+
+  @override
+  String get einvoiceReceivingProblemAddress =>
+      'DesKilo cannot use the address of the platform. Ask the platform for the right address, save it, and check the connection.';
+
+  @override
+  String get einvoiceReceivingProblemReach =>
+      'The last time, the platform did not answer. DesKilo tries again by itself.';
+
+  @override
+  String get einvoiceReceivingProblemUnfinished =>
+      'The last time, not everything could be fetched. DesKilo tries again by itself.';
+
+  @override
+  String get einvoiceReceivingSwitch => 'Receive suppliers’ invoices';
+
+  @override
+  String get einvoiceReceivingSwitchHelp =>
+      'DesKilo asks your platform for new invoices every hour.';
+
+  @override
+  String get einvoiceReceivingTitle => 'Connection and receiving';
+
+  @override
+  String get einvoiceReceivingTurnedOn =>
+      'Receiving suppliers’ invoices is on now. You can turn it off again with the switch below.';
 
   @override
   String get einvoiceTestAccepted =>
@@ -18229,6 +18461,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseCategoryBadVatRate => 'Enter a rate between 0 and 100.';
 
   @override
+  String get expenseCategoryBankCharges => 'Bank charges';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Built in';
 
   @override
@@ -18844,6 +19079,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportSheetNameAssetValuationRows => 'Asset valuation lines';
+
+  @override
+  String get exportSheetNameBankLineEntries => 'Bank costs and income';
 
   @override
   String get exportSheetNameBookAccounts => 'Chart of accounts';
@@ -21876,6 +22114,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String frEReportingDocumentUnsupportedCommercialLine(String number) {
     return '$number: a line this version cannot read';
   }
+
+  @override
+  String get frenchPlatformAddressMissing =>
+      'Enter the address. You get it from your platform.';
+
+  @override
+  String get frenchPlatformLabel => 'French platform';
+
+  @override
+  String frenchPlatformNotOpened(String address) {
+    return 'The page could not be opened. Go to $address in your browser.';
+  }
+
+  @override
+  String get frenchPlatformOpen => 'Open an account at SUPER PDP';
+
+  @override
+  String get frenchPlatformOther =>
+      'Another platform with the standard interface';
+
+  @override
+  String frenchPlatformPrice(
+    String perInvoice,
+    String perYear,
+    String identity,
+    String date,
+  ) {
+    return 'SUPER PDP charges $perInvoice per invoice, at least $perYear a year, and $identity for the identity check. Prices of $date, set by SUPER PDP.';
+  }
+
+  @override
+  String get frenchPlatformSecretAgain =>
+      'Enter the client secret again: the stored one belongs to the platform you used before.';
+
+  @override
+  String get frenchPlatformStepAccess =>
+      'In that account, create an access for DesKilo. You receive a client id and a client secret.';
+
+  @override
+  String get frenchPlatformStepAccount =>
+      'Open an account for your business at SUPER PDP and confirm there who you are.';
+
+  @override
+  String get frenchPlatformStepSave =>
+      'Enter both below and save. DesKilo already knows the addresses.';
 
   @override
   String get gebuevProcedureAccessBody =>
@@ -43018,6 +43301,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recapEmpty => 'Nothing was reverse-charged in this period.';
 
   @override
+  String get receivingDutyLine =>
+      'Since September 2026 you must be able to receive electronic invoices. Choose a platform.';
+
+  @override
   String recordDisposalAhead(String day) {
     return 'This only looks ahead to $day. Nothing can be disposed of from here.';
   }
@@ -44331,6 +44618,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'The VAT of this expense is not accepted: pick a VAT rate of this business, and enter the VAT a supplier abroad charged only as the rate and amount on its document.';
 
   @override
+  String get refusalInboxAlreadyHere => 'This invoice is already in the inbox.';
+
+  @override
   String refusalMainStoreExpired(String held, String asked) {
     return 'The main store holds only $held of the $asked this sale asks for that is fit to sell: the rest is past its date. Nothing was taken and the sale was not confirmed.';
   }
@@ -44402,6 +44692,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String refusalReceiptRejectionReason(String line) {
     return 'Say why the goods of line $line are rejected.';
   }
+
+  @override
+  String refusalReceivingFeatureOff(String function) {
+    return 'Suppliers’ invoices cannot be received while the function “$function” is off. Turn it on in the settings first.';
+  }
+
+  @override
+  String get refusalReceivingIncomplete =>
+      'The access to your platform is not complete. Fill in every field and save.';
+
+  @override
+  String get refusalReceivingNotReady =>
+      'Suppliers’ invoices cannot be received yet. Check the access to your platform and save it again.';
+
+  @override
+  String get refusalReceivingProvider =>
+      'Only a French platform can bring you your suppliers’ invoices. Choose it as the channel and save.';
 
   @override
   String get refusalRequestOfAnother =>
@@ -49019,6 +49326,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionDunning => 'unpaid, overdue, chase';
+
+  @override
+  String get searchWordsFunctionEinvoiceCustomerDelivery =>
+      'receive invoices, supplier invoices, incoming bills, electronic invoice, platform';
 
   @override
   String get searchWordsFunctionEmployees =>

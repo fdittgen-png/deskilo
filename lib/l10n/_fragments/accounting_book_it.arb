@@ -121,5 +121,8 @@
   "exportFixPaymentMethods": "Aprire le istruzioni di pagamento",
   "exportFixAgain": "Inserire di nuovo i dati",
   "exportFixClosed": "{why} La pagina in cui si inserisce questo dato è chiusa per lei: la sua funzione è disattivata oppure richiede un diritto che lei non ha.",
-  "exportFixNone": "{why} Nessun dato inserito nell'app cambia questo. Lo segnali su {url} o scriva a {email}."
+  "exportFixNone": "{why} Nessun dato inserito nell'app cambia questo. Lo segnali su {url} o scriva a {email}.",
+  "bookRoleOtherIncome": "Altri proventi",
+  "acctKindBankCost": "Costo da un movimento bancario",
+  "acctKindBankIncome": "Provento da un movimento bancario"
 }

@@ -691,7 +691,7 @@ Indica a DesKilo dove inviare le Sue fatture come file leggibili dalle macchine.
 - Inviare il file è il secondo di tre passi: veda [Che cosa emette l'app e che cosa resta al Suo commercialista](help:user.invoicing.scope).
 - In Italia, Spagna, Polonia e Romania nessuna fattura reale viene emessa prima che l'operatore dell'installazione abbia registrato l'autorizzazione di produzione della piattaforma nazionale (in Italia lo SdI): il suo riferimento e il suo giorno, in **Canali nazionali di fatturazione elettronica** nella sua pagina **I miei spazi**. Verifichi prima la connessione: **Inviare un documento di prova** nel passo fatturazione elettronica della guida di configurazione: la proforma del mese in corso di un membro, con un numero di prova, va all'ambiente di prova della piattaforma con le sue credenziali di prova. Nulla viene emesso, numerato o registrato. Quando la piattaforma lo accetta, il passo dice che la prova è accettata; non apre l'emissione reale. Nuove credenziali o un'altra identità del venditore richiedono una nuova prova e una nuova registrazione. Uno spazio che già emetteva su una prova continua a emettere finché l'operatore non registra la sua autorizzazione.
 
-**Vedi anche:** [Inviare una fattura elettronica](help:user.money.einvoice.send) · [Identità legale](help:user.money.legal.identity)
+**Vedi anche:** [Inviare una fattura elettronica](help:user.money.einvoice.send) · [Ricevere le fatture elettroniche dei Suoi fornitori](help:user.money.einvoice.receive) · [Identità legale](help:user.money.legal.identity)
 
 <!-- anchor: user.money.einvoice.endpoint -->
 ### URL di caricamento
@@ -863,6 +863,52 @@ Vuole consegnare una fattura emessa nella sua forma leggibile dalle macchine.
 - Se la risposta della piattaforma si perde quando il documento potrebbe essere partito, la fattura mostra **esito sconosciuto** e **Invia** non viene più proposto. Verifichi la registrazione della piattaforma, poi tocchi **Registrare cosa è successo** e indichi ciò che ha trovato, perché ne è sicuro e cosa ha verificato. Chi può emettere fatture può farlo una volta; con questo non viene inviato nulla.
 
 **Vedi anche:** [La piattaforma di fatturazione elettronica](help:user.money.einvoice.overview) · [La schermata Fatturazione](help:user.invoicing.hub)
+
+<!-- anchor: user.money.einvoice.receive -->
+### Ricevere le fatture elettroniche dei Suoi fornitori
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Collega la Sua piattaforma francese una sola volta. Da quel momento le fatture elettroniche dei Suoi fornitori arrivano da sole in DesKilo.
+
+**Passaggi**
+
+1. Apra [Piattaforma di fatturazione elettronica](app:/einvoice-config) e scelga **Piattaforma accreditata francese (PA)** in **Canale**.
+2. In **Piattaforma francese**, scelga SUPER PDP e inserisca l'**ID client** e il **Segreto client** del Suo conto. **Apri un conto presso SUPER PDP** La porta alla sua pagina. Con **Un’altra piattaforma con l’interfaccia standard**, inserisca anche i suoi indirizzi.
+3. Tocchi **Salva**, poi **Controlla la connessione**. Legge a quale azienda appartiene il conto e se è un conto reale o di prova.
+4. Guardi **Ricevi le fatture dei fornitori**. Il primo controllo riuscito del Suo conto reale lo attiva. Con un conto di prova, lo attivi Lei.
+
+**Da sapere**
+
+- Finché è attivo, DesKilo chiede ogni ora alla piattaforma se ci sono nuove fatture. Sotto l'interruttore legge quando ha chiesto l'ultima volta e, se qualcosa è andato storto, che cosa.
+- Se disattiva l'interruttore, resta disattivato: un controllo successivo non lo riattiva. Dal lato di prova di un'azienda è disattivato finché non lo attiva lì.
+- Se il controllo dice che il numero dell'azienda non è il Suo, usi il conto della Sua azienda o corregga il numero nella Sua identità legale.
+- La ricezione funziona non appena il server della Sua azienda ha questa funzione; fino ad allora il controllo dice che la connessione non si può ancora controllare. **Recapito delle fatture al cliente** deve essere attivo, e solo chi ha il permesso **Gestire le integrazioni** può collegare la piattaforma.
+
+**Vedi anche:** [Fatture elettroniche ricevute](help:user.money.einvoice.received) · [La piattaforma di fatturazione elettronica](help:user.money.einvoice.overview)
+
+<!-- anchor: user.money.einvoice.received -->
+### Fatture elettroniche ricevute
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Trova le fatture elettroniche dei Suoi fornitori in un solo posto e decide su ognuna.
+
+**Passaggi**
+
+1. Apra **Fatture elettroniche ricevute** da [Contabilità e IVA](app:/money/accounting), o tocchi la riga sulle fatture elettroniche dei fornitori in **Cosa la aspetta**. Se si occupa anche delle connessioni, la pagina si chiama **Piattaforma di fatturazione elettronica** e le fatture stanno sotto le impostazioni.
+2. Guardi sotto **Fatture dei fornitori**. Ciò che la Sua piattaforma ha consegnato viene letto all'apertura della pagina e sta lì come **Da decidere**. Con questo nulla viene approvato o pagato.
+3. Tocchi **Abbina a una spesa** se la spesa è già stata presentata, oppure **Respingi** e indichi un motivo.
+4. Guardi anche sotto **Arrivate dalla sua piattaforma**: ciò che sta lì non è ancora tra le Sue fatture, e dice perché. Tocchi **Salva il file** per guardarlo, e **Archivia comunque** se la fattura è davvero per Lei.
+
+**Da sapere**
+
+- Una fattura indirizzata a un'altra azienda viene messa da parte, come una già presente: lo stesso fornitore, lo stesso numero. Aspetta lì finché una persona non decide.
+- Un file che non si può leggere resta lì con il suo motivo: un PDF senza dati di fattura, un file danneggiato, totali che non tornano. Salvi il file e inserisca la fattura a mano.
+- Il Suo fornitore non viene a sapere da DesKilo che ha respinto una fattura. La rifiuti anche sulla Sua piattaforma.
+- Chi vede le finanze può leggere questa pagina senza occuparsi delle connessioni. Per archiviare, abbinare e respingere serve anche il permesso **Approvare le spese**: ciò che è arrivato aspetta finché qualcuno con entrambi non apre la pagina.
+
+**Vedi anche:** [Ricevere le fatture elettroniche dei Suoi fornitori](help:user.money.einvoice.receive) · [La piattaforma di fatturazione elettronica](help:user.money.einvoice.overview)
 
 <!-- anchor: user.money.reports.invoice-template -->
 ### Il modello PDF della fattura

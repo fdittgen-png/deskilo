@@ -1080,7 +1080,7 @@ Vous voulez un seul endroit qui dise, pour les principales fonctionnalités, ce 
 | **Enregistreur de tâches** | Enregistrer et rejouer les étapes d’une tâche. | | Personne |
 | **Notifications push** | Les confirmations en attente sur le téléphone. | Le service de notifications de l’installation | Opérateur·rice |
 | **Intégration WhatsApp** | Une conversation avec un membre en un geste, le lien du groupe. | **Annuaire des membres** | Propriétaire |
-| **Remise des factures au client** | L’envoi vers la propre plateforme du client (Bêta). | **Factures**, un compte | Administrateur·rice facturation |
+| **Remise des factures au client** | L’envoi vers la propre plateforme du client, et la réception des factures électroniques de vos fournisseurs (Bêta). | **Factures**, un compte | Administrateur·rice facturation |
 | **Interface MCP** | Un assistant peut être connecté. | Une autorisation par personne, approuvée par l’installation | Propriétaire, puis Opérateur·rice |
 
 **Bon à savoir**
@@ -1681,6 +1681,35 @@ L'écran est [Identité légale et facturation électronique](https://fdittgen-p
 - La personne qui ne peut pas modifier les réglages de l'entreprise lit ce qui manque et qui peut le saisir.
 
 **Voir aussi:** [Régime de TVA](Guide-utilisateur#régime-de-tva) · [La plateforme de facturation électronique](Guide-utilisateur#la-plateforme-de-facturation-électronique) · [Type d'organisation](Guide-utilisateur#type-dorganisation)
+
+<!-- anchor: setup.money.einvoice-receive -->
+### Recevoir les factures électroniques de vos fournisseurs (France)
+
+**Public:** Propriétaire
+
+Depuis septembre 2026, une entreprise en France doit pouvoir recevoir des factures électroniques. Vous choisissez une plateforme une seule fois, et les factures arrivent d'elles-mêmes dans DesKilo.
+
+**Avant de commencer**
+
+Préparez :
+
+- un compte de votre propre entreprise auprès d'une plateforme française, avec son **Identifiant client** et son **Secret client** ;
+- votre **Numéro d'immatriculation** dans votre [identité légale](https://fdittgen-png.github.io/deskilo/#/legal-identity) : c'est lui qui dit si une facture vous est adressée.
+
+**Étapes**
+
+1. Activez **Remise des factures au client** dans [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features).
+2. Ouvrez [Plateforme de facturation électronique](https://fdittgen-png.github.io/deskilo/#/einvoice-config), connectez votre plateforme et touchez **Vérifier la connexion** (voir [Recevoir les factures électroniques de vos fournisseurs](Guide-utilisateur#recevoir-les-factures-électroniques-de-vos-fournisseurs)).
+3. Vérifiez que **Recevoir les factures des fournisseurs** est activé. Une heure plus tard, la ligne en dessous dit quand la plateforme a été interrogée pour la dernière fois.
+4. Décidez qui regarde les factures qui arrivent : cette personne a besoin des autorisations **Approuver les dépenses** et **Consulter les finances de l'espace**.
+
+**Bon à savoir**
+
+- Recevoir ne dépend pas d'envoyer : vous pouvez recevoir des factures électroniques avant d'envoyer la première.
+- Un compte de test sert à essayer : aucune vraie facture n'arrive par lui.
+- La réception fonctionne dès que le serveur de votre entreprise dispose de cette fonction.
+
+**Voir aussi:** [Factures électroniques reçues](Guide-utilisateur#factures-électroniques-reçues) · [Recevoir les factures électroniques de vos fournisseurs](Guide-utilisateur#recevoir-les-factures-électroniques-de-vos-fournisseurs)
 
 <!-- anchor: setup.money.invoicing -->
 ### Facturer à la main ou automatiquement

@@ -1490,7 +1490,7 @@ admin on  /discover/workspace -> /discover
 admin on  /documents -> (open)
 admin on  /editor -> (open)
 admin on  /editor/level/:levelId -> (open)
-admin on  /einvoice-config -> /calendar
+admin on  /einvoice-config -> (open)
 admin on  /events -> /calendar
 admin on  /features -> /calendar
 admin on  /formats -> (open)

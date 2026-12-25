@@ -621,5 +621,17 @@
         "type": "String"
       }
     }
+  },
+  "bookRoleOtherIncome": "Other income",
+  "@bookRoleOtherIncome": {
+    "description": "Accounting: the booking role of an income without an invoice, such as the interest of the bank."
+  },
+  "acctKindBankCost": "Cost from a bank movement",
+  "@acctKindBankCost": {
+    "description": "Accounting: the posting kind of a cost booked from a movement of the bank, without a bill."
+  },
+  "acctKindBankIncome": "Income from a bank movement",
+  "@acctKindBankIncome": {
+    "description": "Accounting: the posting kind of an income booked from a movement of the bank, without an invoice."
   }
 }

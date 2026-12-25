@@ -568,7 +568,7 @@ You want one place that says, for the main features, what members get, what it n
 | **Task recorder** | Record and replay the steps of a task. | | Nobody |
 | **Push notifications** | Pending confirmations on the phone. | The push service of the installation | Operator |
 | **WhatsApp integration** | A chat with a member in one tap, the group link. | **Members directory** | Owner |
-| **E-invoice delivery to customers** | Sending to the customer's own platform (Beta). | **Invoices**, an account | Billing administrator |
+| **E-invoice delivery to customers** | Sending to the customer's own platform, and receiving your suppliers' e-invoices (Beta). | **Invoices**, an account | Billing administrator |
 | **MCP interface** | An assistant can be connected. | A grant per person, approved by the installation | Owner, then Operator |
 
 **Good to know**

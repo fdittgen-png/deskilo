@@ -1080,7 +1080,7 @@ Sie möchten einen Ort, der für die wichtigsten Funktionen sagt, was Mitglieder
 | **Aufgabenrekorder** | Die Schritte einer Aufgabe aufzeichnen und wiedergeben. | | Niemand |
 | **Push-Benachrichtigungen** | Ausstehende Bestätigungen auf dem Telefon. | Der Push-Dienst der Installation | Betreiber:in |
 | **WhatsApp-Integration** | Ein Chat mit einem Mitglied mit einem Tipp, der Gruppenlink. | **Mitgliederverzeichnis** | Inhaber |
-| **E-Rechnungszustellung an Kunden** | Versand an die eigene Plattform des Kunden (Beta). | **Rechnungen**, ein Konto | Abrechnungsadministrator:in |
+| **E-Rechnungszustellung an Kunden** | Versand an die eigene Plattform des Kunden und Empfang der E-Rechnungen Ihrer Lieferanten (Beta). | **Rechnungen**, ein Konto | Abrechnungsadministrator:in |
 | **MCP-Schnittstelle** | Ein Assistent kann angebunden werden. | Eine Freigabe je Person, von der Installation genehmigt | Inhaber, dann Betreiber:in |
 
 **Gut zu wissen**
@@ -1681,6 +1681,35 @@ Der Bildschirm heißt [Rechtliche Identität & E-Rechnung](https://fdittgen-png.
 - Wer die Einstellungen des Unternehmens nicht ändern darf, liest, was fehlt und wer es eintragen kann.
 
 **Siehe auch:** [Steuerregime](Benutzerhandbuch#steuerregime) · [Die E-Rechnungs-Plattform](Benutzerhandbuch#die-e-rechnungs-plattform) · [Art der Organisation](Benutzerhandbuch#art-der-organisation)
+
+<!-- anchor: setup.money.einvoice-receive -->
+### E-Rechnungen Ihrer Lieferanten empfangen (Frankreich)
+
+**Zielgruppe:** Inhaber
+
+Seit September 2026 muss ein Unternehmen in Frankreich elektronische Rechnungen empfangen können. Sie wählen einmal eine Plattform, und die Rechnungen kommen von selbst in DesKilo an.
+
+**Bevor Sie beginnen**
+
+Halten Sie bereit:
+
+- ein Konto Ihres eigenen Unternehmens bei einer französischen Plattform, mit **Client-ID** und **Client-Geheimnis**;
+- Ihre **Registernummer** in Ihrer [rechtlichen Identität](https://fdittgen-png.github.io/deskilo/#/legal-identity): An ihr ist zu erkennen, ob eine Rechnung an Sie gerichtet ist.
+
+**Schritte**
+
+1. Schalten Sie **E-Rechnungszustellung an Kunden** in den [Funktionen](https://fdittgen-png.github.io/deskilo/#/features) ein.
+2. Öffnen Sie die [E-Rechnungs-Plattform](https://fdittgen-png.github.io/deskilo/#/einvoice-config), verbinden Sie Ihre Plattform und tippen Sie auf **Verbindung prüfen** (siehe [E-Rechnungen Ihrer Lieferanten empfangen](Benutzerhandbuch#e-rechnungen-ihrer-lieferanten-empfangen)).
+3. Vergewissern Sie sich, dass **Rechnungen von Lieferanten empfangen** eingeschaltet ist. Eine Stunde später sagt die Zeile darunter, wann die Plattform zuletzt gefragt wurde.
+4. Entscheiden Sie, wer die ankommenden Rechnungen ansieht: Diese Person braucht die Berechtigungen **Ausgaben genehmigen** und **Workspace-Finanzen einsehen**.
+
+**Gut zu wissen**
+
+- Empfangen hängt nicht vom Senden ab: Sie können E-Rechnungen empfangen, bevor Sie Ihre erste senden.
+- Ein Testkonto ist zum Ausprobieren da: Echte Rechnungen kommen darüber nicht an.
+- Der Empfang funktioniert, sobald der Server Ihres Unternehmens diese Funktion hat.
+
+**Siehe auch:** [Empfangene E-Rechnungen](Benutzerhandbuch#empfangene-e-rechnungen) · [E-Rechnungen Ihrer Lieferanten empfangen](Benutzerhandbuch#e-rechnungen-ihrer-lieferanten-empfangen)
 
 <!-- anchor: setup.money.invoicing -->
 ### Rechnungen von Hand oder automatisch

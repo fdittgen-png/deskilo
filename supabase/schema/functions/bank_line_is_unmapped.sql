@@ -7,5 +7,6 @@ CREATE OR REPLACE FUNCTION public.bank_line_is_unmapped(l bank_statement_lines)
  SET search_path TO 'public'
 AS $function$
   select l.outgoing_payment_id is null and public.bank_line_refunded_cents(l.id) = 0
-     and not exists (select 1 from public.bank_line_payments b where b.line_id = l.id);
+     and not exists (select 1 from public.bank_line_payments b where b.line_id = l.id)
+     and not exists (select 1 from public.bank_line_entries_of(l.id));
 $function$

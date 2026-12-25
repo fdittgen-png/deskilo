@@ -7909,7 +7909,7 @@ Indica a DesKilo dónde enviar sus facturas como archivos legibles por máquina.
 - Enviar el archivo es el segundo de tres pasos: véase [Lo que emite la aplicación y lo que queda en manos de su gestor](help:user.invoicing.scope).
 - En Italia, España, Polonia y Rumanía no se emite ninguna factura real antes de que el operador de la instalación haya registrado la autorización de producción de la plataforma nacional (en Italia el SdI): su referencia y su día, en **Canales nacionales de factura electrónica** de su página **Mis espacios**. Compruebe antes la conexión: **Enviar un documento de prueba** en el paso de facturación electrónica de la guía de configuración: la proforma del mes en curso de un miembro, con un número de prueba, va al entorno de pruebas de la plataforma con sus credenciales de prueba. Nada se emite, numera ni contabiliza. Cuando la plataforma lo acepta, el paso dice que la prueba está aceptada; no abre la emisión real. Unas credenciales nuevas u otra identidad del vendedor piden una nueva prueba y un nuevo registro. Un espacio que ya emitía con una prueba sigue emitiendo hasta que el operador registre su autorización.
 
-**Véase también:** [Enviar una factura electrónica](help:user.money.einvoice.send) · [Identidad legal](help:user.money.legal.identity)
+**Véase también:** [Enviar una factura electrónica](help:user.money.einvoice.send) · [Recibir las facturas electrónicas de sus proveedores](help:user.money.einvoice.receive) · [Identidad legal](help:user.money.legal.identity)
 
 ### URL de subida
 
@@ -8073,6 +8073,50 @@ Quiere entregar una factura emitida en su forma legible por máquina.
 - Si se pierde la respuesta de la plataforma cuando el documento pudo haberse enviado, la factura muestra **resultado desconocido** y ya no se ofrece **Enviar**. Compruebe el registro de la plataforma, pulse **Registrar lo ocurrido** e indique lo que encontró, por qué está seguro y qué comprobó. Quien pueda emitir facturas puede hacerlo una vez; no se envía nada con ello.
 
 **Véase también:** [La plataforma de facturación electrónica](help:user.money.einvoice.overview) · [La pantalla de Facturación](help:user.invoicing.hub)
+
+### Recibir las facturas electrónicas de sus proveedores
+
+**Público:** Propietario · Administrador/a con el permiso
+
+Conecta su plataforma francesa una sola vez. A partir de ahí, las facturas electrónicas de sus proveedores llegan solas a DesKilo.
+
+**Pasos**
+
+1. Abra [Plataforma de facturación electrónica](app:/einvoice-config) y elija **Plataforma acreditada francesa (PA)** en **Canal**.
+2. En **Plataforma francesa**, elija SUPER PDP e introduzca el **Identificador de cliente** y el **Secreto de cliente** de su cuenta. **Abrir una cuenta en SUPER PDP** le lleva a su página. Con **Otra plataforma con la interfaz estándar**, introduzca también sus direcciones.
+3. Pulse **Guardar** y después **Comprobar la conexión**. Leerá a qué empresa pertenece la cuenta y si es una cuenta real o de prueba.
+4. Mire **Recibir facturas de proveedores**. La primera comprobación correcta de su propia cuenta real lo activa. Con una cuenta de prueba, actívelo usted.
+
+**Conviene saber**
+
+- Mientras está activado, DesKilo pregunta cada hora a la plataforma si hay facturas nuevas. Debajo del interruptor lee cuándo preguntó por última vez y qué falló, si algo falló.
+- Si desactiva el interruptor, se queda así: una comprobación posterior no lo vuelve a activar. En el lado de pruebas de una empresa está desactivado hasta que lo active allí.
+- Si la comprobación dice que el número de empresa no es el suyo, use la cuenta de su propia empresa o corrija el número en su identidad legal.
+- La recepción funciona en cuanto el servidor de su empresa tiene esta función; hasta entonces, la comprobación dice que la conexión aún no se puede comprobar. **Entrega de facturas al cliente** debe estar activada, y solo quien tiene el permiso **Gestionar integraciones** puede conectar la plataforma.
+
+**Véase también:** [Facturas electrónicas recibidas](help:user.money.einvoice.received) · [La plataforma de facturación electrónica](help:user.money.einvoice.overview)
+
+### Facturas electrónicas recibidas
+
+**Público:** Propietario · Administrador/a de facturación
+
+Encuentra las facturas electrónicas de sus proveedores en un solo lugar y decide sobre cada una.
+
+**Pasos**
+
+1. Abra **Facturas electrónicas recibidas** desde [Contabilidad e IVA](app:/money/accounting), o pulse la línea sobre las facturas electrónicas de proveedores en **Lo que le espera**. Si también se ocupa de las conexiones, la página se llama **Plataforma de facturación electrónica** y las facturas están debajo de los ajustes.
+2. Mire en **Facturas de proveedores**. Lo que su plataforma ha entregado se lee al abrir la página y aparece ahí como **Por decidir**. Con eso no se aprueba ni se paga nada.
+3. Pulse **Conciliar con un gasto** si el gasto ya se presentó, o **Rechazar** e indique un motivo.
+4. Mire también en **Llegadas de su plataforma**: lo que hay ahí aún no está entre sus facturas, y dice por qué. Pulse **Guardar el archivo** para verlo, y **Archivar de todos modos** si la factura es para usted.
+
+**Conviene saber**
+
+- Una factura dirigida a otra empresa se aparta, igual que una que ya está aquí: el mismo proveedor, el mismo número. Espera ahí hasta que una persona decida.
+- Un archivo que no se puede leer se queda ahí con su motivo: un PDF sin datos de factura, un archivo dañado, totales que no cuadran. Guarde el archivo e introduzca la factura a mano.
+- Su proveedor no sabe por DesKilo que usted ha rechazado una factura. Rechácela también en su plataforma.
+- Quien ve las finanzas puede leer esta página sin ocuparse de las conexiones. Para archivar, conciliar y rechazar hace falta también el permiso **Aprobar gastos**: lo que ha llegado espera hasta que alguien con los dos abra la página.
+
+**Véase también:** [Recibir las facturas electrónicas de sus proveedores](help:user.money.einvoice.receive) · [La plataforma de facturación electrónica](help:user.money.einvoice.overview)
 
 ### La plantilla PDF de factura
 
@@ -10591,7 +10635,7 @@ Usted quiere un lugar que diga, para las funciones principales, qué obtienen lo
 | **Grabador de tareas** | Grabar y reproducir los pasos de una tarea. | | Nadie |
 | **Notificaciones push** | Confirmaciones pendientes en el teléfono. | El servicio push de la instalación | Operador/a |
 | **Integración con WhatsApp** | Un chat con un miembro con un toque, el enlace del grupo. | **Directorio de miembros** | Propietario |
-| **Entrega de facturas al cliente** | Envío a la plataforma propia del cliente (Beta). | **Facturas**, una cuenta | Administrador/a de facturación |
+| **Entrega de facturas al cliente** | Envío a la plataforma propia del cliente y recepción de las facturas electrónicas de sus proveedores (Beta). | **Facturas**, una cuenta | Administrador/a de facturación |
 | **Interfaz MCP** | Se puede conectar un asistente. | Una autorización por persona, aprobada por la instalación | Propietario, y después operador/a |
 
 **Conviene saber**
@@ -11174,6 +11218,34 @@ La pantalla es [Identidad legal y facturación electrónica](app:/legal-identity
 - Quien no puede cambiar los ajustes de la empresa lee qué falta y quién puede introducirlo.
 
 **Véase también:** [Régimen de IVA](help:user.money.vat.regime) · [La plataforma de facturación electrónica](help:user.money.einvoice.overview) · [Tipo de organización](help:user.money.legal.seller-kind)
+
+### Recibir facturas electrónicas de sus proveedores (Francia)
+
+**Público:** Propietario
+
+Desde septiembre de 2026, una empresa en Francia debe poder recibir facturas electrónicas. Elige una plataforma una sola vez y las facturas llegan solas a DesKilo.
+
+**Antes de empezar**
+
+Tenga preparado:
+
+- una cuenta de su propia empresa en una plataforma francesa, con su **Identificador de cliente** y su **Secreto de cliente**;
+- su **Número de registro** en su [identidad legal](app:/legal-identity): indica si una factura está dirigida a usted.
+
+**Pasos**
+
+1. Active **Entrega de facturas al cliente** en [Funciones](app:/features).
+2. Abra [Plataforma de facturación electrónica](app:/einvoice-config), conecte su plataforma y pulse **Comprobar la conexión** (véase [Recibir las facturas electrónicas de sus proveedores](help:user.money.einvoice.receive)).
+3. Compruebe que **Recibir facturas de proveedores** está activado. Una hora después, la línea de debajo dice cuándo se preguntó a la plataforma por última vez.
+4. Decida quién mira las facturas que llegan: esa persona necesita los permisos **Aprobar gastos** y **Ver las finanzas del espacio**.
+
+**Conviene saber**
+
+- Recibir no depende de enviar: puede recibir facturas electrónicas antes de enviar la primera.
+- Una cuenta de prueba sirve para probar: por ella no llegan facturas reales.
+- La recepción funciona en cuanto el servidor de su empresa tiene esta función.
+
+**Véase también:** [Facturas electrónicas recibidas](help:user.money.einvoice.received) · [Recibir las facturas electrónicas de sus proveedores](help:user.money.einvoice.receive)
 
 ### Facturar a mano o automáticamente
 

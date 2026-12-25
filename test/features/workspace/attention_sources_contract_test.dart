@@ -42,6 +42,7 @@ import 'package:deskilo/features/money/providers/bank_statement_providers.dart'
     show bankStatementsProvider;
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_rentals_providers.dart';
+import 'package:deskilo/features/money/providers/einvoice_arrival_providers.dart';
 import 'package:deskilo/features/money/providers/einvoice_inbox_providers.dart';
 import 'package:deskilo/features/money/providers/finance_overview_provider.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
@@ -381,6 +382,10 @@ final _fixtures = <String, _Fixture>{
     (n) => [
       ...standardTestOverrides(
         workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      // one that cannot be read asks nothing of anybody
+      eInvoiceDeliveriesProvider.overrideWith(
+        (ref, id) async => const [EInvoiceDelivery(id: 'd1', state: DeliveryState.unreadable)],
       ),
       eInvoiceInboxProvider.overrideWith(
         (ref, id) async => [

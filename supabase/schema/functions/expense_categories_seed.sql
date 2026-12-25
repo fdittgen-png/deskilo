@@ -11,6 +11,7 @@ AS $function$
     from (values ('coffee', 10, false, '{}'::text[]), ('supplies', 20, false, '{}'), ('equipment', 30, false, '{}'),
                  ('rent', 34, false, '{rent,miete,loyer,alquiler,affitto}'),
                  ('subscriptions', 36, false, '{subscriptions,abonnements,suscripciones,abbonamenti}'),
+                 ('bank_charges', 38, false, '{bank charges,bank fees,bankspesen,bankgebühren,frais bancaires,gastos bancarios,comisiones bancarias,spese bancarie,commissioni bancarie}'),
                  ('other', 40, false, '{}'), ('scheduled', 50, true, '{}')) as b (code, ord, retired, names)
    where not exists (select 1 from public.expense_categories c
                       where c.workspace_id = p_workspace_id and lower(btrim(c.label)) = any (b.names))

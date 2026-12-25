@@ -408,8 +408,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
           .overrideWithValue(fixture.prefs.defaultWorkspace),
       defaultLevelStoreProvider.overrideWithValue(fixture.prefs.defaultLevel),
       defaultPeriodStoreProvider.overrideWithValue(fixture.prefs.defaultPeriod),
-      notificationFilterStoreProvider
-          .overrideWithValue(fixture.prefs.notificationFilters),
+      notificationFilterStoreProvider.overrideWithValue(fixture.prefs.notificationFilters),
       helpHintStoreProvider.overrideWithValue(fixture.prefs.helpHints),
       spacePrefsStoreProvider.overrideWithValue(fixture.prefs.spacePrefs),
       noteSeenStoreProvider.overrideWithValue(fixture.prefs.noteSeen),

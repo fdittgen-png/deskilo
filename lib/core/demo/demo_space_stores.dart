@@ -62,6 +62,7 @@ import 'seed/demo_studio_fees.dart' show seedStudioFeeBill;
 import 'seed/demo_studio_history_money.dart' show demoStudioHistoryOf;
 import 'seed/demo_trade_city_seed.dart';
 import 'seed/demo_valuation_seed.dart';
+import 'seed/purchasing/demo_arrived_einvoices_seed.dart';
 
 /// One space's session stores.
 class DemoSpaceStores {
@@ -86,6 +87,19 @@ class DemoSpaceStores {
   /// The bank names a customer who is no member, as the server does; the page knows the members' names itself.
   void _nameBankCustomers() => bank.memberName = (id) =>
       billingCustomers.of(key.id).where((p) => p.subjectId == id).map((p) => p.displayName).firstOrNull ?? '';
+
+  /// The inbox tells whose an arrived invoice is by the numbers the business holds when it is filed; the reference
+  /// business's platform has handed two over.
+  void _receiveEInvoices() {
+    ({String vatId, String legalId}) own() {
+      final row = fixture.workspaces.workspaces.where((w) => w.id == key.id).firstOrNull;
+      return (vatId: row?.vatId ?? '', legalId: row?.legalId ?? '');
+    }
+
+    buying.inbox.ownNumbers = own;
+    if (key != DemoSpaceKey.home) return;
+    seedDemoArrivedEInvoices(buying.inbox, fixture.seededAt, legalId: own().legalId);
+  }
 
   final DemoFixture fixture;
   final DemoSpaceKey key;
@@ -136,7 +150,8 @@ class DemoSpaceStores {
 DemoSpaceStores buildDemoSpaceStores(DemoFixture fixture, DemoSpaceKey key) =>
     _storesOf(fixture, key)
       .._nameBankCustomers()
-      .._shareContractPeriods();
+      .._shareContractPeriods()
+      .._receiveEInvoices();
 
 /// The stores of [key] as its seed makes them.
 DemoSpaceStores _storesOf(DemoFixture fixture, DemoSpaceKey key) =>

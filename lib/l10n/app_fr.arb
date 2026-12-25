@@ -414,6 +414,8 @@
   "acctEntraTitle": "Connecter {target} avec une application Microsoft Entra",
   "acctJournalLogged": "{logged, plural, =0{Aucune nouvelle pièce enregistrée} one{Une pièce enregistrée} other{{logged} pièces enregistrées}}, {unchanged, plural, one{{unchanged} inchangée} other{{unchanged} inchangées}}",
   "acctKindAcquisitionTax": "Impôt sur les acquisitions",
+  "acctKindBankCost": "Charge d'un mouvement bancaire",
+  "acctKindBankIncome": "Produit d'un mouvement bancaire",
   "acctKindCreditNote": "Avoir",
   "acctKindExpense": "Dépense",
   "acctKindMemberReceipt": "Justificatif de membre",
@@ -4673,6 +4675,7 @@
   "bookRoleFees": "Frais du prestataire de paiement",
   "bookRoleFixedAssets": "Immobilisations (équipements)",
   "bookRoleMappedUnreadable": "Associé à un compte que cette version de l'application ne peut pas lire.",
+  "bookRoleOtherIncome": "Autres produits",
   "bookRolePrepayments": "Charges constatées d'avance",
   "bookRolePurchasesGoods": "Achats de marchandises à revendre",
   "bookRoleRevenue": "Produits",
@@ -8334,6 +8337,36 @@
   "dunningSettingsTitle": "Règles de relance",
   "eInvoiceAddressIdentifierRefused": "Cet identifiant n’a pas la forme du schéma {scheme}.",
   "eInvoiceAddressSchemeRefused": "Choisissez le schéma de l’adresse dans la liste.",
+  "eInvoiceArrivedAllTheSame": "Classer quand même",
+  "eInvoiceArrivedAllTheSameAsk": "Regardez d’abord le fichier. La facture sera ensuite dans votre boîte, à rattacher ou à refuser ; rien n’est payé.",
+  "eInvoiceArrivedAlreadyHere": "Déjà là : une facture de ce fournisseur avec ce numéro est dans DesKilo.",
+  "eInvoiceArrivedEmpty": "Le fichier est vide.",
+  "eInvoiceArrivedEncoding": "Les caractères de ce fichier ne sont pas lisibles.",
+  "eInvoiceArrivedFileStem": "facture fournisseur",
+  "eInvoiceArrivedFiled": "La facture est dans votre boîte.",
+  "eInvoiceArrivedMissingField": "Il manque une donnée nécessaire à toute facture, comme son numéro, sa date ou son total.",
+  "eInvoiceArrivedNoData": "Ce PDF ne contient pas de données de facture. Ouvrez-le et saisissez la facture à la main.",
+  "eInvoiceArrivedNoName": "Document sans nom",
+  "eInvoiceArrivedNotAvailable": "Votre plateforme n’a pas ce fichier. Cherchez la facture sur la plateforme.",
+  "eInvoiceArrivedNotDelivered": "Votre plateforme n’a pas transmis le fichier. Cherchez la facture sur la plateforme.",
+  "eInvoiceArrivedNotFiled": "La facture n’a pas pu être classée. Réessayez.",
+  "eInvoiceArrivedNotProcessed": "Votre plateforme n’a pas pu lire la facture de ce PDF. Ouvrez-le et saisissez la facture à la main.",
+  "eInvoiceArrivedNotXml": "Le fichier est endommagé et illisible.",
+  "eInvoiceArrivedOpen": "Enregistrer le fichier",
+  "eInvoiceArrivedOpenFailed": "Le fichier n’a pas pu être récupéré. Réessayez.",
+  "eInvoiceArrivedOtherCompany": "Adressée à une autre entreprise",
+  "eInvoiceArrivedOtherReason": "Illisible, pour une raison que cette version de l’application ne connaît pas.",
+  "eInvoiceArrivedPlatformSite": "Aller sur {platform}",
+  "eInvoiceArrivedReading": "Lecture des factures arrivées…",
+  "eInvoiceArrivedRejectThere": "Votre fournisseur ne l’apprend que sur votre plateforme. Refusez-la là-bas aussi.",
+  "eInvoiceArrivedTitle": "Arrivées de votre plateforme",
+  "eInvoiceArrivedTooLarge": "Le fichier est trop volumineux pour être lu.",
+  "eInvoiceArrivedTooManyDecimals": "Un montant a plus de décimales que sa monnaie n’en permet.",
+  "eInvoiceArrivedTotalsDiffer": "Les totaux ne concordent pas : le net plus la taxe ne donne pas le total.",
+  "eInvoiceArrivedUnknownType": "Le fichier n’est ni un XML ni un PDF.",
+  "eInvoiceArrivedUnsupportedRoot": "Le fichier n’est pas une facture électronique.",
+  "eInvoiceArrivedWaiting": "Pas encore lue. Un nouvel essai a lieu à la prochaine ouverture de cette page.",
+  "eInvoiceArrivedWaitingForOthers": "Pas encore lue. Une personne qui approuve les dépenses et voit les finances la classe en ouvrant cette page.",
   "eInvoiceChannelGapBuyerEndpoint": "l’adresse électronique du client (BT-49) sur son profil",
   "@eInvoiceChannelGapBuyerEndpoint": {
     "description": "#2358 channel gap"
@@ -8541,6 +8574,14 @@
   "@eInvoiceInboxNoCandidate": {
     "description": "#2358 supplier e-invoice inbox"
   },
+  "eInvoiceInboxPageTitle": "Factures électroniques reçues",
+  "@eInvoiceInboxPageTitle": {
+    "description": "title of the page with the received invoices alone, and of the door to it"
+  },
+  "eInvoiceInboxReadIntro": "Les factures électroniques que vos fournisseurs vous envoient. Une personne qui approuve les dépenses les rapproche ou les rejette.",
+  "@eInvoiceInboxReadIntro": {
+    "description": "above the received invoices, for somebody who reads them and does not decide on them"
+  },
   "eInvoiceInboxReason": "Motif",
   "@eInvoiceInboxReason": {
     "description": "#2358 supplier e-invoice inbox"
@@ -8745,6 +8786,8 @@
   "@eInvoiceSentNotIntact": {
     "description": "#4120 refusal DKI09: the stored sent document no longer matches its hash"
   },
+  "eInvoiceSentRefusedByPlatform": "La plateforme l’a refusée : {reasons}",
+  "eInvoiceSentTakenByPlatform": "Prise en charge par la plateforme, pas encore de réponse du client.",
   "eInvoiceSubdivisionField": "Département, județ ou province (p. ex. RO-B, MI)",
   "@eInvoiceSubdivisionField": {
     "description": "#2358 field: county or province"
@@ -8989,6 +9032,18 @@
   "einvoiceConfigTitle": "Plateforme de facturation électronique",
   "einvoiceConfigToken": "Jeton ou identifiant",
   "einvoiceConfigTokenSet": "Un jeton est enregistré (saisissez-en un nouveau pour le remplacer).",
+  "einvoiceConnectionAccessRefused": "La plateforme a refusé l’accès. Copiez à nouveau l’identifiant client et le secret client depuis votre compte, enregistrez, puis vérifiez encore.",
+  "einvoiceConnectionAs": "Connecté en tant que {company}.",
+  "einvoiceConnectionCheck": "Vérifier la connexion",
+  "einvoiceConnectionCheckFailed": "La connexion n’a pas été vérifiée. Réessayez.",
+  "einvoiceConnectionConnected": "Connecté.",
+  "einvoiceConnectionLive": "Compte réel.",
+  "einvoiceConnectionNotReachable": "La plateforme ne répond pas. Réessayez dans quelques minutes ; si cela continue, demandez à la plateforme.",
+  "einvoiceConnectionNotYet": "La connexion ne peut pas encore être vérifiée.",
+  "einvoiceConnectionOtherCompany": "Le numéro d’entreprise de ce compte n’est pas celui de votre entreprise. Utilisez le compte de votre propre entreprise ou corrigez le numéro dans les données de votre entreprise.",
+  "einvoiceConnectionSaveFirst": "Enregistrez d’abord : la vérification utilise l’accès enregistré.",
+  "einvoiceConnectionTest": "Compte de test : pour essayer seulement, sans vraies factures.",
+  "einvoiceConnectionUnexpected": "La réponse ne vient pas d’une plateforme avec l’interface standard. Vérifiez les adresses données par votre plateforme, enregistrez, puis vérifiez encore.",
   "einvoiceCustomerSectionHelp": "Où partent les factures destinées au client : son point d’accès Peppol, son portail ou l’API convenue — distinct de la plateforme gouvernementale.",
   "@einvoiceCustomerSectionHelp": {
     "description": "E-invoicing config: customer delivery section help (#568)"
@@ -9005,6 +9060,19 @@
   "einvoiceEnvTestHint": "Une répétition — journalisée comme envoi de test.",
   "einvoiceEnvTitle": "Envoyer vers quelle plateforme ?",
   "einvoiceEnvUat": "UAT (plateforme de test)",
+  "einvoiceReceivingCopy": "Ceci est le côté test de votre entreprise. La réception ne suit pas depuis le côté réel : elle est désactivée ici jusqu’à ce que vous l’activiez.",
+  "einvoiceReceivingLastAsked": "Dernière demande : {when}",
+  "einvoiceReceivingNoRight": "Seule une personne autorisée à gérer les intégrations peut vérifier la connexion ou modifier ceci.",
+  "einvoiceReceivingNotAskedYet": "Pas encore demandé : la première fois sera dans l’heure.",
+  "einvoiceReceivingNotChanged": "L’interrupteur n’a pas été modifié. Réessayez.",
+  "einvoiceReceivingProblemAccess": "La dernière fois, la plateforme a refusé l’accès. Vérifiez la connexion ci-dessus.",
+  "einvoiceReceivingProblemAddress": "DesKilo ne peut pas utiliser l’adresse de la plateforme. Demandez la bonne adresse à la plateforme, enregistrez-la et vérifiez la connexion.",
+  "einvoiceReceivingProblemReach": "La dernière fois, la plateforme n’a pas répondu. DesKilo réessaie tout seul.",
+  "einvoiceReceivingProblemUnfinished": "La dernière fois, tout n’a pas pu être récupéré. DesKilo réessaie tout seul.",
+  "einvoiceReceivingSwitch": "Recevoir les factures des fournisseurs",
+  "einvoiceReceivingSwitchHelp": "DesKilo demande chaque heure à votre plateforme s’il y a de nouvelles factures.",
+  "einvoiceReceivingTitle": "Connexion et réception",
+  "einvoiceReceivingTurnedOn": "La réception des factures des fournisseurs est maintenant activée. Vous pouvez la désactiver avec l’interrupteur ci-dessous.",
   "einvoiceTestAccepted": "La plateforme a accepté le document de test : cet espace est prêt à passer en réel. Les factures réelles attendent l'autorisation de production.",
   "einvoiceTestAwaiting": "Un document de test attend le verdict de la plateforme. Interrogez-la de nouveau dans quelques minutes.",
   "einvoiceTestEnvsHelp": "Points d'accès et jetons distincts pour les répétitions. Le choix apparaît à l'envoi uniquement quand le mode développeur est actif.",
@@ -10029,6 +10097,7 @@
   "@expenseCategoryBadVatRate": {
     "description": "expense categories: a usual VAT rate outside 0 to 100"
   },
+  "expenseCategoryBankCharges": "Frais bancaires",
   "expenseCategoryBuiltInMark": "Intégrée",
   "@expenseCategoryBuiltInMark": {
     "description": "#4512 expense categories: expenseCategoryBuiltInMark"
@@ -10350,6 +10419,7 @@
   "exportSheetNameAbout": "À propos de cet export",
   "exportSheetNameAssetValuationBatches": "Évaluations d'actifs",
   "exportSheetNameAssetValuationRows": "Lignes d'évaluation",
+  "exportSheetNameBankLineEntries": "Frais et produits bancaires",
   "exportSheetNameBookAccounts": "Plan comptable",
   "exportSheetNameBookMappings": "Correspondances de comptes",
   "exportSheetNameBookProfiles": "Profils comptables",
@@ -12152,6 +12222,16 @@
   "frEReportingDocumentMissingReceiptAllocation": "{number}: biens et services avec un paiement : le paiement n’a pas de ventilation certaine entre eux",
   "frEReportingDocumentNoFrozenCapacity": "{number}: émise avant que la qualité du client soit figée",
   "frEReportingDocumentUnsupportedCommercialLine": "{number}: une ligne que cette version ne sait pas lire",
+  "frenchPlatformAddressMissing": "Saisissez l’adresse. Votre plateforme vous la donne.",
+  "frenchPlatformLabel": "Plateforme française",
+  "frenchPlatformNotOpened": "La page n’a pas pu s’ouvrir. Allez sur {address} dans votre navigateur.",
+  "frenchPlatformOpen": "Ouvrir un compte chez SUPER PDP",
+  "frenchPlatformOther": "Une autre plateforme avec l’interface standard",
+  "frenchPlatformPrice": "SUPER PDP facture {perInvoice} par facture, au moins {perYear} par an, et {identity} pour la vérification d’identité. Prix du {date}, fixés par SUPER PDP.",
+  "frenchPlatformSecretAgain": "Saisissez à nouveau le secret client : celui qui est enregistré appartient à la plateforme précédente.",
+  "frenchPlatformStepAccess": "Dans ce compte, créez un accès pour DesKilo. Vous recevez un identifiant client et un secret client.",
+  "frenchPlatformStepAccount": "Ouvrez un compte pour votre entreprise chez SUPER PDP et confirmez-y votre identité.",
+  "frenchPlatformStepSave": "Saisissez les deux ci-dessous et enregistrez. DesKilo connaît déjà les adresses.",
   "gebuevProcedureAccessBody": "Chaque export comptable et chaque téléchargement d'archive est inscrit au journal des exports : qui, quand, quel fichier et son empreinte. La piste d'audit liste ces accès à côté des documents.",
   "gebuevProcedureAccessHeading": "Accès (art. 8)",
   "gebuevProcedureCarriersBody": "Cette archive se lit avec n'importe quel outil zip et éditeur de texte. Une copie de tout l'espace est prouvée par un export de l'espace terminé, inscrit avec son empreinte : la liste de préparation indique la date du dernier et en demande un nouveau lorsqu'il est ancien.",
@@ -23247,6 +23327,7 @@
     }
   },
   "recapEmpty": "Rien n'a été autoliquidé sur cette période.",
+  "receivingDutyLine": "Depuis septembre 2026, vous devez pouvoir recevoir des factures électroniques. Choisissez une plateforme.",
   "recordDisposalAhead": "Ceci n’est qu’un aperçu au {day}. Rien ne peut être éliminé d’ici.",
   "recordDisposalAskAgain": "Redemander",
   "recordDisposalChooseAll": "{count, plural, one{Choisir le dossier ({count}) qui peut partir} other{Choisir les {count} dossiers qui peuvent partir}}",
@@ -23621,6 +23702,7 @@
   "@refusalExpenseVat": {
     "description": "#4479 (0994) DKV02: the VAT treatment of an expense is refused"
   },
+  "refusalInboxAlreadyHere": "Cette facture est déjà dans la boîte.",
   "refusalMainStoreExpired": "Le magasin principal ne contient que {held} sur les {asked} que cette vente demande qui soient vendables : le reste a dépassé sa date. Rien n’a été prélevé et la vente n’a pas été confirmée.",
   "@refusalMainStoreExpired": {
     "description": "#4170 a sale refused for what the main store holds",
@@ -23678,6 +23760,10 @@
   "refusalReceiptLineTwice": "La ligne {line} figure deux fois dans cette livraison : saisissez-la une seule fois.",
   "refusalReceiptQuantities": "Ligne {line} : acceptés et refusés ensemble ne dépassent pas ce qui reste à recevoir, et quelque chose doit arriver.",
   "refusalReceiptRejectionReason": "Indiquez pourquoi les marchandises de la ligne {line} sont refusées.",
+  "refusalReceivingFeatureOff": "Les factures des fournisseurs ne peuvent pas être reçues tant que la fonction « {function} » est désactivée. Activez-la d’abord dans les réglages.",
+  "refusalReceivingIncomplete": "L’accès à votre plateforme n’est pas complet. Remplissez tous les champs et enregistrez.",
+  "refusalReceivingNotReady": "Les factures des fournisseurs ne peuvent pas encore être reçues. Vérifiez l’accès à votre plateforme et enregistrez-le à nouveau.",
+  "refusalReceivingProvider": "Seule une plateforme française peut vous apporter les factures de vos fournisseurs. Choisissez-la comme canal et enregistrez.",
   "refusalRequestOfAnother": "Cette demande a été envoyée par quelqu’un d’autre. Rien n’a été modifié ; recommencez-la vous-même.",
   "refusalRetentionHold": "Ce gel n'a pas été posé : son émetteur, sa catégorie de documents ou son motif a été refusé.",
   "@refusalRetentionHold": {
@@ -26828,6 +26914,7 @@
   "searchWordsFunctionCustomerQuotes": "estimation, proposition",
   "searchWordsFunctionDocuments": "fichiers, contrats, dossier",
   "searchWordsFunctionDunning": "impayé, relancer",
+  "searchWordsFunctionEinvoiceCustomerDelivery": "recevoir factures, facture fournisseur, facture reçue, facture électronique, plateforme agréée",
   "searchWordsFunctionEmployees": "employé, personnel, salaire, contrat de travail",
   "searchWordsFunctionInvoiceCreditNotes": "remboursement, rembourser, annuler une facture",
   "searchWordsFunctionMemberDataExport": "supprimer mes données, supprimer mon compte",

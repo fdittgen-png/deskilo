@@ -98,8 +98,16 @@ Future<void> _open(
       eInvoiceInboxRepositoryProvider.overrideWithValue(b.inbox),
       purchaseRepositoryProvider.overrideWithValue(b.purchases),
       supplierRepositoryProvider.overrideWithValue(b.suppliers),
-      enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.purchases}),
-      myPermissionsProvider.overrideWithValue(const {WorkspacePermission.managePurchases}),
+      enabledFeaturesSyncProvider.overrideWithValue({
+        WorkspaceFeature.purchases,
+        WorkspaceFeature.einvoiceCustomerDelivery,
+      }),
+      // somebody who works with the inbox: adds, matches, rejects, and makes purchases of what came
+      myPermissionsProvider.overrideWithValue(const {
+        WorkspacePermission.managePurchases,
+        WorkspacePermission.approveExpenses,
+        WorkspacePermission.viewFinances,
+      }),
       filePickerProvider.overrideWithValue((_) async => picked),
       ...FakeFileDrop().overrides(),
     ],

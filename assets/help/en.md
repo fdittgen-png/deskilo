@@ -7909,7 +7909,7 @@ You tell DesKilo where to post your invoices as machine-readable files.
 - Posting the file is the second of three steps: see [What the app issues, and what stays with your accountant](help:user.invoicing.scope).
 - In Italy, Spain, Poland and Romania no live invoice is issued before the installation's operator has recorded the production authorisation of the national platform (in Italy the SdI): its reference and its day, under **National e-invoicing channels** on the operator's **My spaces** page. Check the connection first: **Send a test document** in the setup guide's e-invoicing step: the proforma of a member's current month, with a test number, goes to the platform's test environment with its test credentials. Nothing is issued, numbered or booked. Once the platform accepts it, the setup step says the test is accepted; it does not open live issuing. New credentials or another seller identity ask for a new test and a new record. A workspace that already issued on a test keeps issuing until the operator records its authorisation.
 
-**See also:** [Sending an e-invoice](help:user.money.einvoice.send) · [Legal identity](help:user.money.legal.identity)
+**See also:** [Sending an e-invoice](help:user.money.einvoice.send) · [Receive your suppliers' e-invoices](help:user.money.einvoice.receive) · [Legal identity](help:user.money.legal.identity)
 
 ### Upload URL
 
@@ -8073,6 +8073,50 @@ You want to hand an issued invoice over in its machine-readable form.
 - If the platform's answer is lost after the document may have left, the invoice shows **outcome unknown** and **Send** is not offered again. Check the platform's own record, then tap **Record what happened** and say what you found, why you are sure and what you checked. Someone who may issue invoices can do this once; nothing is sent by it.
 
 **See also:** [The e-invoicing platform](help:user.money.einvoice.overview) · [The Invoicing screen](help:user.invoicing.hub)
+
+### Receive your suppliers' e-invoices
+
+**Audience:** Owner · Administrator with the permission
+
+You connect your French platform once. From then on your suppliers' electronic invoices arrive in DesKilo by themselves.
+
+**Steps**
+
+1. Open [E-invoicing platform](app:/einvoice-config) and choose **French accredited platform (PA)** under **Channel**.
+2. Under **French platform**, choose SUPER PDP and enter the **Client id** and the **Client secret** from your account there. **Open an account at SUPER PDP** takes you to its page. With **Another platform with the standard interface**, enter its addresses as well.
+3. Tap **Save**, then **Check the connection**. It says which company the account belongs to, and whether it is a live account or a test account.
+4. Look at **Receive suppliers’ invoices**. The first good check of your own live account turns it on. With a test account, turn it on yourself.
+
+**Good to know**
+
+- While it is on, DesKilo asks the platform for new invoices every hour. Below the switch you read when it last asked, and what went wrong if something did.
+- If you turn the switch off, it stays off: a later check does not turn it on again. On the test side of a business it is off until you turn it on there.
+- If the check says that the company number is not yours, use the account of your own business, or correct the number in your legal identity.
+- Receiving works once the server of your business has this function; until then the check says that the connection cannot be checked yet. **E-invoice delivery to customers** must be switched on, and only someone with the permission **Manage integrations** can connect the platform.
+
+**See also:** [Received e-invoices](help:user.money.einvoice.received) · [The e-invoicing platform](help:user.money.einvoice.overview)
+
+### Received e-invoices
+
+**Audience:** Owner · Billing administrator
+
+You find the electronic invoices of your suppliers in one place and decide about each of them.
+
+**Steps**
+
+1. Open **Received e-invoices** from [Accounting & VAT](app:/money/accounting), or tap the line about supplier e-invoices in **What needs you**. If you also look after the connections, the page is called **E-invoicing platform** and the invoices stand below the settings.
+2. Look under **Supplier invoices**. What your platform handed over is read while the page opens and stands there as **To decide**. Nothing is approved or paid by that.
+3. Tap **Match to an expense** if the expense was filed already, or **Reject** and give a reason.
+4. Look under **Arrived from your platform** too: what stands there is not among your invoices yet, and says why. Tap **Save the file** to look at it, and **File it all the same** if it is yours after all.
+
+**Good to know**
+
+- An invoice addressed to another company is set aside, and so is one that is already here: the same supplier, the same number. It waits there until a person decides.
+- A file that cannot be read stays there with its reason: a PDF without invoice data, a damaged file, totals that do not add up. Save the file and enter the invoice by hand.
+- Your supplier does not learn from DesKilo that you rejected an invoice. Refuse it on your platform too.
+- Whoever sees the finances can read this page without looking after the connections. Filing, matching and rejecting also needs the permission **Approve expenses**: what arrived waits until someone who has both opens the page.
+
+**See also:** [Receive your suppliers' e-invoices](help:user.money.einvoice.receive) · [The e-invoicing platform](help:user.money.einvoice.overview)
 
 ### The invoice PDF template
 
@@ -10591,7 +10635,7 @@ You want one place that says, for the main features, what members get, what it n
 | **Task recorder** | Record and replay the steps of a task. | | Nobody |
 | **Push notifications** | Pending confirmations on the phone. | The push service of the installation | Operator |
 | **WhatsApp integration** | A chat with a member in one tap, the group link. | **Members directory** | Owner |
-| **E-invoice delivery to customers** | Sending to the customer's own platform (Beta). | **Invoices**, an account | Billing administrator |
+| **E-invoice delivery to customers** | Sending to the customer's own platform, and receiving your suppliers' e-invoices (Beta). | **Invoices**, an account | Billing administrator |
 | **MCP interface** | An assistant can be connected. | A grant per person, approved by the installation | Owner, then Operator |
 
 **Good to know**
@@ -11174,6 +11218,34 @@ The screen is [Legal identity & e-invoicing](app:/legal-identity). Have these re
 - Someone who may not change the settings of the business reads what is missing and who can enter it.
 
 **See also:** [VAT regime](help:user.money.vat.regime) · [The e-invoicing platform](help:user.money.einvoice.overview) · [Organisation type](help:user.money.legal.seller-kind)
+
+### Receive e-invoices from your suppliers (France)
+
+**Audience:** Owner
+
+Since September 2026 a business in France must be able to receive electronic invoices. You choose a platform once, and the invoices come to DesKilo by themselves.
+
+**Before you start**
+
+Have these ready:
+
+- an account of your own business at a French platform, with its **Client id** and **Client secret**;
+- your **Company registration number** in your [legal identity](app:/legal-identity): it tells whether an invoice is addressed to you.
+
+**Steps**
+
+1. Switch on **E-invoice delivery to customers** in [Features](app:/features).
+2. Open [E-invoicing platform](app:/einvoice-config), connect your platform and tap **Check the connection** (see [Receive your suppliers' e-invoices](help:user.money.einvoice.receive)).
+3. Check that **Receive suppliers’ invoices** is on. An hour later, the line below it says when the platform was last asked.
+4. Decide who looks at the invoices that arrive: that person needs the permissions **Approve expenses** and **View workspace finances**.
+
+**Good to know**
+
+- Receiving does not depend on sending: you can receive e-invoices before you send your first one.
+- A test account is for trying out: no real invoices arrive through it.
+- Receiving works once the server of your business has this function.
+
+**See also:** [Received e-invoices](help:user.money.einvoice.received) · [Receive your suppliers' e-invoices](help:user.money.einvoice.receive)
 
 ### Invoice by hand or automatically
 
