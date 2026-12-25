@@ -7,10 +7,12 @@ import 'package:deskilo/core/demo/data/bank_line_ends.dart';
 import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
 import 'package:deskilo/core/demo/data/bank_supplier_refunds.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
 import 'package:deskilo/features/money/domain/supplier_credit.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_lines_sheet.dart';
+import 'package:deskilo/features/money/presentation/widgets/purchases_sheet.dart' show PurchaseRecord;
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -18,6 +20,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 /// One credit of 97.59 and one held bill of 49.90, both of Fibre Nord.
 class RefundPurchases implements DemoBankBills, DemoBankSupplierMoney {
@@ -89,6 +92,25 @@ Future<void> pumpRefundPage(
     ..devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final statement = (await bank.fetchStatements('ws-1')).single;
+  final router = GoRouter(
+    routes: [
+      GoRoute(
+        path: '/',
+        builder: (_, _) => Scaffold(
+          body: BankLinesView(
+            workspaceId: 'ws-1', statement: statement, canMatch: true, canReconcile: true, canRecordBill: true,
+            panes: width > 1000, onClose: () {},
+          ),
+        ),
+      ),
+      // the page of a bill, which the review of a movement leads to
+      GoRoute(
+        path: '${Routes.moneyPurchases}/doc/:id',
+        builder: (_, state) => PurchaseRecord(workspaceId: 'ws-1', purchaseId: state.pathParameters['id']!, held: const {}),
+      ),
+    ],
+  );
+  addTearDown(router.dispose);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -97,16 +119,11 @@ Future<void> pumpRefundPage(
         invoiceMatchesProvider.overrideWith((ref) async => const {}),
         ...overrides,
       ],
-      child: MaterialApp(
+      child: MaterialApp.router(
         locale: Locale(language),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(
-          body: BankLinesView(
-            workspaceId: 'ws-1', statement: statement, canMatch: true, canReconcile: true, canRecordBill: true,
-            panes: width > 1000, onClose: () {},
-          ),
-        ),
+        routerConfig: router,
       ),
     ),
   );

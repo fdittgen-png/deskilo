@@ -21,6 +21,7 @@ import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../application/bank_import_commands.dart';
 import '../../domain/bank/bank_match.dart';
@@ -39,7 +40,6 @@ import 'bank_split_review.dart';
 import 'bank_split_review_parts.dart' show BankOtherEnd;
 import 'bank_supplier_refund_dialog.dart';
 import 'purchase_dialogs.dart' show showPurchaseBillDialog;
-import 'purchases_sheet.dart' show showPurchaseDetail;
 import 'recurring_cost_form.dart';
 
 /// What a decision on a line reads: the [item], the [commands] that write it,
@@ -77,6 +77,17 @@ class BankLineAsk {
   final RecurringCostFlow? recurring;
 
   StoredBankLine get line => item.line;
+
+  /// The same question about [now], the movement as it was read again.
+  BankLineAsk about(BankWorkItem now) => BankLineAsk(
+    commands: commands,
+    item: now,
+    page: page,
+    names: names,
+    bills: bills,
+    canMatch: canMatch,
+    recurring: recurring,
+  );
 }
 
 /// The write the person decided for the line of [ask], or null when they
@@ -313,9 +324,7 @@ Future<Future<void> Function()?> _askOut(BuildContext context, BankLineAsk ask) 
   }
   // A bill that waits: released, approved or completed on its own page, then the movements are read again.
   if (answer.waiting case final bill?) {
-    await showPurchaseDetail(context, workspaceId, bill.purchaseId);
-    await ask.page.readAgain();
-    return null;
+    return _openBill(context, ask, bill.purchaseId);
   }
   switch (answer.next) {
     case BankOutNext.recordBill:
@@ -323,8 +332,8 @@ Future<Future<void> Function()?> _askOut(BuildContext context, BankLineAsk ask) 
       // The bill is saved by its own dialog: the list is read again.
       return saved == true ? () async {} : null;
     case BankOutNext.openBill:
-      if (line.lineBill case final bill?) await showPurchaseDetail(context, workspaceId, bill.purchaseId);
-      return null;
+      final bill = line.lineBill;
+      return bill == null ? null : _openBill(context, ask, bill.purchaseId);
     case BankOutNext.recurring:
       // once saved, the movement is offered the periods the contract expects: the list is read again
       final started = await ask.recurring?.addFrom(
@@ -340,6 +349,24 @@ Future<Future<void> Function()?> _askOut(BuildContext context, BankLineAsk ask) 
     case null:
       return null;
   }
+}
+
+/// Opens the page of the bill [purchaseId]. Back returns to the movement: its review opens again on what it reads now,
+/// for as long as the movement is open.
+Future<Future<void> Function()?> _openBill(BuildContext context, BankLineAsk ask, String purchaseId) async {
+  await visitRecordOver(context, Routes.purchase(purchaseId));
+  if (!context.mounted) return null;
+  final BankWorkItem? now;
+  try {
+    final work = await ask.page.readAgain();
+    now = work.items.where((i) => i.line.id == ask.line.id).firstOrNull;
+  } on Object catch (e, st) {
+    // the list of the movements says itself that it could not be read
+    TraceLogger.instance.warn('money', 'the movement was not read again after its bill', error: e, stackTrace: st);
+    return null;
+  }
+  if (now == null || now.line.status != BankLineStatus.open || !context.mounted) return null;
+  return _askOut(context, ask.about(now));
 }
 
 /// #5136 -- money in that settles no invoice: a customer's payment (L3), a payout's arrival (L6) or set aside (L8).

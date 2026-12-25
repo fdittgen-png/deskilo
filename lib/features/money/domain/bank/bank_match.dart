@@ -14,6 +14,7 @@ import 'package:meta/meta.dart';
 
 import '../invoice_balance.dart';
 import 'bank_records.dart';
+import 'bank_text.dart';
 import 'structured_reference.dart';
 
 /// Why an invoice is suggested for a movement, strongest first.
@@ -171,7 +172,7 @@ class _OpenIndex {
     final text = _textOf(line);
     for (final i in candidates) {
       final n = numbers[i.id];
-      if (n != null && _names(text, n)) add(i, BankMatchBasis.invoiceNumber);
+      if (n != null && namesWholeWord(text, n)) add(i, BankMatchBasis.invoiceNumber);
     }
     final b = line.bookingDate;
     final earliest = DateTime.utc(b.year, b.month, b.day - windowDays);
@@ -287,21 +288,6 @@ class BankWorkList {
   ];
 }
 
-/// Whether [text] (upper case) names [number] (upper case) as a whole
-/// word: a number inside a longer one ("2026-00421" for "2026-0042") does
-/// not count.
-bool _names(String text, String number) {
-  bool alnum(int c) =>
-      (c >= 48 && c <= 57) || (c >= 65 && c <= 90);
-  for (var at = text.indexOf(number); at >= 0; at = text.indexOf(number, at + 1)) {
-    final end = at + number.length;
-    final before = at == 0 || !alnum(text.codeUnitAt(at - 1));
-    final after = end == text.length || !alnum(text.codeUnitAt(end));
-    if (before && after) return true;
-  }
-  return false;
-}
-
 /// The shortest word of a name that tells two people apart; shorter ones
 /// ("de", "SA", initials) are shared by too many.
 const int _nameWordMin = 3;
@@ -348,10 +334,7 @@ String _textOf(StoredBankLine line) => '${line.remittance} ${line.reference} ${l
 
 /// Whether the text of [line] holds the document number [number] as a word of its own. A number without a digit is no
 /// document number: it would be found in any sentence.
-bool bankTextNames(StoredBankLine line, String number) {
-  final n = number.trim().toUpperCase();
-  return n.contains(RegExp('[0-9]')) && _names(_textOf(line), n);
-}
+bool bankTextNames(StoredBankLine line, String number) => bankWordsName(_textOf(line), number);
 
 /// Whether [line] carries the structured reference that [invoice] printed.
 bool bankReferenceNames(StoredBankLine line, OpenInvoice invoice) {

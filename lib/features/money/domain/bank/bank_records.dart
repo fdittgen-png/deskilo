@@ -262,6 +262,7 @@ class StoredBankLine implements StoredBankLineFacts {
   final String counterpartyIban;
   @override
   final String reference;
+  @override
   final String endToEndId;
   @override
   final String remittance;
