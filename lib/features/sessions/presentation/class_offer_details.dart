@@ -86,14 +86,21 @@ class _ClassOfferDetailsState extends ConsumerState<ClassOfferDetails> {
       body: SafeArea(
         child: Column(
           children: [
-            ListTile(
-              leading: const CloseButton(),
-              title: offer == null
-                  ? null
-                  : Semantics(
-                      header: true,
-                      child: Text(offer.session.serviceName, style: Theme.of(context).textTheme.titleLarge),
-                    ),
+            Padding(
+              padding: const EdgeInsetsDirectional.only(start: AppSpacing.lg, top: AppSpacing.sm, end: AppSpacing.sm),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: offer == null
+                        ? const SizedBox.shrink()
+                        : Semantics(
+                            header: true,
+                            child: Text(offer.session.serviceName, style: Theme.of(context).textTheme.titleLarge),
+                          ),
+                  ),
+                  const CloseButton(),
+                ],
+              ),
             ),
             Expanded(
               child: offer == null

@@ -123,17 +123,16 @@ class _CaptureShieldState extends ConsumerState<CaptureShield> {
     final reader = ref.watch(captureReaderNameProvider);
     return Column(
       children: [
-        Container(
+        Padding(
           key: const ValueKey('capture-web-notice'),
-          width: double.infinity,
-          color: theme.colorScheme.surfaceContainerHighest,
           padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.md,
+            horizontal: AppSpacing.lg,
             vertical: AppSpacing.xs,
           ),
           child: Text(
             l10n.captureWebNotice,
-            style: theme.textTheme.labelSmall,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
           ),
         ),
         Expanded(

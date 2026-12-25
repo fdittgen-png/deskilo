@@ -103,12 +103,20 @@ void main() {
 
   testWidgets('My finances offers it only while the session passes are on', (tester) async {
     await _pump(tester, route: '/account-activity');
+    await tester.tap(_key('finances-page-more'));
+    await tester.pumpAndSettle();
     expect(_key('session-holdings-open'), findsOneWidget);
+    await tester.tap(_key('session-holdings-open'));
+    await tester.pumpAndSettle();
+    expect(_key('session-held-demo-held-ten'), findsOneWidget);
     await _pump(
       tester,
       route: '/account-activity',
       features: {...WorkspaceFeature.values}..remove(WorkspaceFeature.sessionPasses),
     );
+    await tester.tap(_key('finances-page-more'));
+    await tester.pumpAndSettle();
+    expect(_key('personal-invoice-process'), findsOneWidget, reason: 'the menu is open');
     expect(_key('session-holdings-open'), findsNothing);
   });
 

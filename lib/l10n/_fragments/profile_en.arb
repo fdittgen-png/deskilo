@@ -16,7 +16,7 @@
   "@whatsappHint": {
     "description": "Example number in international format; localized to a plausible local example"
   },
-  "whatsappHelper": "Optional. Visible to members of your workspaces so they can reach you on WhatsApp. Leave empty to stop sharing it.",
+  "whatsappHelper": "Optional. Visible to members of your places so they can reach you on WhatsApp. Leave empty to stop sharing it.",
   "@whatsappHelper": {
     "description": "Helper text under the WhatsApp input explaining opt-in visibility and how to clear"
   },
@@ -137,7 +137,7 @@
   "@privacyExportShareText": {
     "description": "#719 - privacy & data"
   },
-  "privacyErase": "Leave this workspace and erase my data",
+  "privacyErase": "Leave this business and erase my data",
   "@privacyErase": {
     "description": "#719 - privacy & data"
   },
@@ -145,7 +145,7 @@
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
-  "privacyEraseOwner": "An owner hands the workspace over first (Members & plans → Co-ownership).",
+  "privacyEraseOwner": "An owner hands the business over first (Members & plans → Co-ownership).",
   "@privacyEraseOwner": {
     "description": "#719 - privacy & data"
   },
@@ -639,7 +639,7 @@
   "@backendPendingUndone": {
     "description": "Shown as the text in backend screen (profile)."
   },
-  "privacyEraseTarget": "This erases your data in {space} only. Your other spaces and other installations keep their own records.",
+  "privacyEraseTarget": "This erases your data in {space} only. Other businesses and other installations keep their own records.",
   "@privacyEraseTarget": {
     "description": "#2558 account rights: exact target and retention honesty",
     "placeholders": {
@@ -648,7 +648,7 @@
       }
     }
   },
-  "privacyErasedIn": "Your data in {space} is erased. What the space must keep stays for its retention period; other installations are not affected.",
+  "privacyErasedIn": "Your data in {space} is erased. What the business must keep stays for its retention period; other installations are not affected.",
   "@privacyErasedIn": {
     "description": "#2558 account rights: exact target and retention honesty",
     "placeholders": {

@@ -349,24 +349,24 @@ Usted quiere que los administradores eliminen sus propias reservas sin esperar.
 
 **Público:** Todos
 
-Usted quiere todas sus conversaciones en una sola lista, sea cual sea el espacio o el servidor al que pertenezcan.
+Usted quiere todas sus conversaciones en una sola lista, sea cual sea el negocio o el servidor al que pertenezcan.
 
 <p><img src="images/user-collaborate-messages.es.jpg" width="280"></p>
 
 **Pasos**
 
-1. Abra [Mensajes](app:/me?tab=messages) en Yo.
-2. Lea cada fila: el título, el contexto (por ejemplo «En» un espacio, «De persona a persona», «Grupo»), el último mensaje y el contador de no leídos.
-3. Filtre con **Todos**, **No leídos** o **Archivados**, abra **Destacados** para los mensajes que ha destacado, o toque la lupa para buscar.
-4. Mantenga pulsada una fila para **Fijar arriba**, **Silenciar notificaciones**, **Marcar como no leído** o **Archivar**.
-5. Toque una fila para abrir la conversación.
+1. Abra [Mensajes](app:/me/messages) en Yo.
+2. Lea cada línea: con quién habla, a qué pertenece la conversación (un negocio con su color, «De persona a persona» o «Grupo»), el último mensaje y el contador de no leídos. Primero va lo que ha fijado; después, **Hoy**, **Ayer** y **Antes**.
+3. Acote la lista con **Todos**, **No leídos** o **Archivados**, a un solo negocio o a **De persona a persona**. Escriba en **Buscar** para encontrar una conversación o palabras de un mensaje.
+4. Mantenga pulsada una línea, o haga clic en ella con el botón derecho del ratón, para **Fijar arriba**, **Silenciar notificaciones**, **Marcar como no leído** o **Archivar**.
+5. Toque una línea para abrir la conversación. En una pantalla ancha se abre junto a la lista. Mantenga pulsado un mensaje para **Destacar**, **Reenviar** o copiarlo, y para **Editar** o eliminar los suyos.
 
 **Conviene saber**
 
+- **Destacados**, en el menú de los tres puntos de arriba, enumera los mensajes que ha destacado.
 - Las conversaciones de sus otros servidores conectados aparecen en la misma lista, con el servidor indicado.
-- Solo las personas de una conversación pueden abrirla; los propietarios y administradores de un espacio no pueden leerla. Los mensajes no están cifrados de extremo a extremo: quien gestiona el servidor donde vive una conversación puede acceder a ella técnicamente. Vea [Sus datos, sus derechos](help:user.privacy.consent).
-- Un mensaje que ha escrito muestra una marca cuando se entrega y una doble marca azul cuando se lee.
-- Una conversación archivada conserva su historial. Una silenciada permanece callada, pero se sigue contando.
+- Solo las personas de una conversación pueden abrirla; los propietarios y administradores de un negocio no pueden leerla. Los mensajes no están cifrados de extremo a extremo: quien gestiona el servidor donde vive una conversación puede acceder a ella técnicamente. Vea [Sus datos, sus derechos](help:user.privacy.consent).
+- Un mensaje que ha escrito muestra una marca cuando se entrega y una doble marca de color cuando se lee. Una conversación archivada conserva su historial. Una silenciada permanece callada, pero se sigue contando.
 - Desde el espacio, **Abrir mi mensajería** (en Avisos) conduce hasta aquí.
 
 **Véase también:** [Escribir a un miembro](help:user.collaborate.contact) · [Iniciar una conversación o un grupo](help:user.collaborate.messages-new)
@@ -382,10 +382,10 @@ Usted quiere escribir a alguien nuevo, o a varias personas a la vez.
 
 **Pasos**
 
-1. En [Mensajes](app:/me?tab=messages), toque **Nueva conversación**.
-2. Escriba un nombre bajo **Buscar personas disponibles** y toque la lupa.
-3. Toque a la persona; se abre el chat.
-4. Para un grupo, toque en su lugar **Nuevo grupo**, póngale un **Nombre del grupo**, **Añadir personas** y toque **Crear grupo**.
+1. En [Mensajes](app:/me/messages), toque **Nueva conversación**.
+2. Escriba un nombre: las personas aparecen desde la primera letra.
+3. Toque a la persona; se abre la conversación.
+4. Para un grupo, elija **Nuevo grupo** en el menú de los tres puntos de arriba, póngale un **Nombre del grupo**, **Añadir personas** y toque **Crear grupo**.
 
 <p><img src="images/user-collaborate-messages-group.es.jpg" width="280"></p>
 
@@ -408,14 +408,14 @@ Alguien de quien usted no eligió recibir noticias le ha escrito, y usted decide
 
 **Pasos**
 
-1. Abra [Mensajes](app:/me?tab=messages). Una tarjeta **Solicitudes de mensaje** aparece sobre sus conversaciones cuando hay alguna.
+1. Abra [Mensajes](app:/me/messages). **Solicitudes de mensaje** aparece sobre sus conversaciones cuando hay alguna.
 2. Lea el primer mensaje.
 3. Toque **Aceptar** para convertirlo en una conversación, **Ignorar** para ocultarlo o **Bloquear** para cortar todo contacto.
 
 **Conviene saber**
 
-- La tarjeta lo dice claramente: estas personas están fuera de aquellas por las que usted eligió ser localizable, y no se les informa de lo que usted decida.
-- Quién puede escribirle primero se fija en Yo, en **Quién puede iniciar una conversación conmigo**.
+- La página lo dice claramente: estas personas están fuera de aquellas por las que usted eligió ser localizable, y no se les informa de lo que usted decida.
+- Quién puede escribirle primero se fija en [Privacidad y cuenta](app:/me/account), en **Quién puede iniciar una conversación conmigo**.
 
 **Véase también:** [Bloquear a alguien](help:user.collaborate.block) · [Quién puede ver mis datos](help:user.privacy.visibility)
 
@@ -432,7 +432,7 @@ Usted quiere que una persona deje de verle y de escribirle.
 
 1. Toque **Bloquear** en una solicitud de mensaje, o **Bloquear a esta persona** en una conversación.
 2. Confirme.
-3. Para deshacerlo, abra Yo, después **Personas bloqueadas**, y toque **Desbloquear** junto al nombre.
+3. Para deshacerlo, abra [Privacidad y cuenta](app:/me/account), vaya a **Personas bloqueadas** y toque **Desbloquear** junto al nombre.
 
 **Conviene saber**
 
@@ -454,13 +454,13 @@ Usted quiere saber qué le avisa y, si lo prefiere, desactivar los avisos en est
 
 1. Abra [Privacidad y datos](app:/privacy).
 2. Use el interruptor **Notificaciones push en este dispositivo** para activar o desactivar las notificaciones push.
-3. Para silenciar una conversación, manténgala pulsada en [Mensajes](app:/me?tab=messages) y elija **Silenciar notificaciones**.
+3. Para silenciar una conversación, manténgala pulsada en [Mensajes](app:/me/messages) y elija **Silenciar notificaciones**.
 
 **Conviene saber**
 
 - Se le avisa de las solicitudes que esperan su confirmación y de los mensajes: en el feed y en la campana, por push cuando su instalación tiene el push configurado y, en la app instalada (no en el navegador), con un recordatorio en su dispositivo 15 minutos antes de una reserva en la que aún no ha registrado su entrada.
 - DesKilo no envía correos electrónicos propios: los únicos son los de su cuenta (confirmación de alta, restablecimiento de contraseña).
-- La campana y el icono de la app muestran el mismo número: sus confirmaciones pendientes, las novedades que aún no ha abierto y los mensajes sin leer dirigidos a todo el espacio. Los mensajes directos se cuentan en [Mensajes](app:/me?tab=messages).
+- La campana y el icono de la app muestran el mismo número: sus confirmaciones pendientes, las novedades que aún no ha abierto y los mensajes sin leer dirigidos a todo el espacio. Los mensajes directos se cuentan en [Mensajes](app:/me/messages).
 - Desactivado, la app sigue funcionando; no se envía nada a este dispositivo. No hay interruptores distintos por categoría. Si su sistema bloquea las notificaciones de la app, permítalas en los ajustes del sistema. Un navegador que recibió un no ya no vuelve a preguntar: permítalas en los ajustes de la página, junto a su dirección.
 
 **Véase también:** [Eventos y confirmaciones](help:user.collaborate.events) · [Tus datos, tus derechos](help:user.privacy.consent)
@@ -470,27 +470,26 @@ Usted quiere saber qué le avisa y, si lo prefiere, desactivar los avisos en est
 
 **Público:** Todos
 
-Usted quiere encontrar espacios que se publican a sí mismos y escribir a sus anfitriones.
+Usted quiere encontrar negocios que se publican a sí mismos y escribir a sus anfitriones.
 
 <p><img src="images/user-collaborate-discover.es.jpg" width="280"></p>
 
 **Pasos**
 
-1. Abra [Descubrir](app:/me?tab=discover) en Yo. Se abre en el mapa.
-2. Escriba en **Buscar espacios** y toque la lupa.
-3. Deslice las tarjetas bajo el mapa, o toque el símbolo de la chincheta de una tarjeta para **Localizar en el mapa**.
-4. Toque el botón de lista para pasar a **Lista**, y el botón de mapa para volver a **Mapa**.
-5. Toque un espacio para leer su página pública: descripción, dirección, contactos, sitio web, plano público.
-6. Use **Escribir a los anfitriones**, el botón de chat junto a un anfitrión, **Entrar** o **Solicitar un perfil en este espacio**, según lo que ofrezca el espacio.
+1. Abra [Descubrir](app:/me/discover) en Yo.
+2. Escriba una ciudad, un servicio o un nombre en el campo de búsqueda de arriba, o elija un tipo de negocio en la línea de debajo.
+3. Alterne entre **Lista** y **Mapa**. En el mapa, toque una chincheta o deslice las tarjetas para ir de un lugar a otro.
+4. Toque un lugar para leer su página pública: descripción, dirección, contactos, sitio web, plano público. En una pantalla ancha se abre junto a la lista.
+5. Use **Enviar un mensaje**, el botón de chat junto a un anfitrión, **Pedir unirme** o **Entrar**, según lo que ofrezca el negocio. El marcador guarda un lugar para más tarde: **Guardados** muestra solo esos.
 
 **Conviene saber**
 
-- Solo aparecen los espacios cuyo propietario eligió **Visible en el directorio público**. Si ninguno coincide, la pantalla dice **No se encontraron espacios publicados.**
-- Escribir a alguien o pedir unirse le conecta primero con el servidor de ese espacio, y se lo consulta antes de enviar nada.
-- Sus mensajes con personas de otros servidores aparecen en [Mensajes](help:user.collaborate.messages); gestione esos servidores en **Servidores conectados**.
+- Solo aparecen los negocios cuyo propietario eligió **Visible en el directorio público**. Si ninguno coincide, la página lo dice y ofrece el camino de vuelta.
+- Escribir a alguien o pedir unirse le conecta primero con el servidor de ese negocio, y se lo consulta antes de enviar nada.
+- Sus mensajes con personas de otros servidores aparecen en [Mensajes](help:user.collaborate.messages); gestione esos servidores en **Servidores conectados**, dentro de [Privacidad y cuenta](app:/me/account).
 - Los propietarios publican su página desde sus ajustes.
 
-**Véase también:** [Iniciar una conversación o un grupo](help:user.collaborate.messages-new)
+**Véase también:** [Buscar un espacio](help:user.start.find) · [Iniciar una conversación o un grupo](help:user.collaborate.messages-new)
 
 <!-- anchor: user.collaborate.availability-search -->
 ### Buscar disponibilidad
@@ -501,11 +500,11 @@ Quiere saber cuáles de los negocios que lista Descubrir tienen un puesto, una s
 
 **Pasos**
 
-1. Busque en [Descubrir](app:/discover) los negocios a los que quiere preguntar.
-2. Toque **Buscar disponibilidad en estos negocios** arriba.
+1. Busque en [Descubrir](app:/me/discover) los negocios a los que quiere preguntar.
+2. Toque los tres puntos de arriba y elija **Buscar disponibilidad en estos negocios**.
 3. Elija **Qué**, **Para cuántas personas** y las fechas (mañana si no las cambia), y toque **Buscar**. Toque **Detener** para quedarse solo con lo que ya ha llegado.
 4. Lea la respuesta de cada negocio bajo su nombre: **Disponible**, **Disponible, precio de lista**, **Sin sitio en esas fechas**, **No responde a esta búsqueda**, **No respondió** o **Respuesta caducada: busque de nuevo**.
-5. Toque **Abrir** junto a una oferta para leer la página del negocio y reservar allí.
+5. Toque **Abrir** junto a una oferta para leer la página del negocio y reservar allí. Las respuestas siguen abiertas detrás.
 
 **Conviene saber**
 
@@ -525,7 +524,7 @@ Usted quiere que las personas ajenas a sus espacios puedan leer unas palabras so
 
 **Pasos**
 
-1. Abra Yo y después la sección **Privacidad**.
+1. Abra [Privacidad y cuenta](app:/me/account) y vaya a **Quién me ve**.
 2. Active **Perfil público** y confirme **Publicar**.
 3. Toque **Copiar el enlace** y compártalo.
 4. Desactívelo en cualquier momento para retirarlo.
@@ -547,9 +546,9 @@ Usted pidió visitar un espacio sin hacerse miembro y quiere seguir esa visita.
 
 **Pasos**
 
-1. Abra Yo y después Inicio.
-2. Busque **Mis visitas**: cada visita muestra el espacio, la hora y un estado (**Solicitada**, **Confirmada**, **Rechazada**, **Cancelada** o **Caducada**).
-3. Para retirar una que todavía está por llegar, toque **Cancelar esta visita**.
+1. Abra [Mis lugares](app:/me/spaces) y vaya a **Mis visitas**. **Solicitudes y visitas** las muestra sin los lugares.
+2. Lea cada visita: el negocio, el día, las horas y su estado (**Solicitada**, **Confirmada**, **Rechazada**, **Cancelada** o **Caducada**).
+3. Para retirar una que todavía está por llegar, tóquela, elija **Cancelar esta visita** y confirme.
 
 **Conviene saber**
 

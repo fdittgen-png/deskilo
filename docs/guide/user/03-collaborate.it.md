@@ -349,24 +349,24 @@ Vuole che gli amministratori eliminino le proprie prenotazioni senza attendere.
 
 **Destinatari:** Tutti
 
-Vuole tutte le sue conversazioni in un unico elenco, a qualunque spazio o server appartengano.
+Vuole tutte le sue conversazioni in un unico elenco, a qualunque attività o server appartengano.
 
 <p><img src="images/user-collaborate-messages.it.jpg" width="280"></p>
 
 **Passaggi**
 
-1. Apra [Messaggi](app:/me?tab=messages) in Io.
-2. Legga ogni riga: il titolo, il contesto (per esempio « In » uno spazio, « Da persona a persona », « Gruppo »), l'ultimo messaggio e il conteggio dei non letti.
-3. Filtri con **Tutti**, **Non letti** o **Archiviati**, apra **Contrassegnati** per i messaggi che ha contrassegnato con una stella, oppure tocchi la lente per cercare.
-4. Tenga premuta una riga per **Fissa in alto**, **Silenzia le notifiche**, **Segna come non letto** o **Archivia**.
-5. Tocchi una riga per aprire la conversazione.
+1. Apra [Messaggi](app:/me/messages) in Io.
+2. Legga ogni riga: con chi è la conversazione, a che cosa appartiene (un'attività nel suo colore, « Da persona a persona » o « Gruppo »), l'ultimo messaggio e il conteggio dei non letti. In cima sta ciò che ha fissato, poi vengono **Oggi**, **Ieri** e **Prima**.
+3. Restringa l'elenco con **Tutti**, **Non letti** o **Archiviati**, con una sola attività, oppure con **Da persona a persona**. Digiti qualche lettera in **Cerca** per trovare una conversazione o le parole di un messaggio.
+4. Tenga premuta una riga, oppure ci faccia clic con il tasto destro del mouse, per **Fissa in alto**, **Silenzia le notifiche**, **Segna come non letto** o **Archivia**.
+5. Tocchi una riga per aprire la conversazione. Su uno schermo largo si apre accanto all'elenco. Tenga premuto un messaggio per usare **Contrassegna** o **Inoltra** o per copiarlo; i suoi può anche cambiarli con **Modifica** o eliminarli.
 
 **Da sapere**
 
+- **Contrassegnati**, nel menu a tre puntini in alto, elenca i messaggi che ha contrassegnato con una stella.
 - Le conversazioni dei suoi altri server collegati compaiono nello stesso elenco, con il nome del server.
-- Solo le persone di una conversazione possono aprirla; i proprietari e gli amministratori di uno spazio non possono leggerla. I messaggi non sono cifrati end-to-end: chi gestisce il server su cui vive una conversazione può tecnicamente accedervi. Veda [I suoi dati, i suoi diritti](help:user.privacy.consent).
-- Un messaggio che ha scritto mostra una spunta quando è consegnato e una doppia spunta blu una volta letto.
-- Una conversazione archiviata conserva la sua cronologia. Una silenziata resta muta ma viene comunque conteggiata.
+- Solo le persone di una conversazione possono aprirla; i proprietari e gli amministratori di un'attività non possono leggerla. I messaggi non sono cifrati end-to-end: chi gestisce il server su cui vive una conversazione può tecnicamente accedervi. Veda [I suoi dati, i suoi diritti](help:user.privacy.consent).
+- Un messaggio che ha scritto mostra una spunta quando è consegnato e una doppia spunta colorata una volta letto. Una conversazione archiviata conserva la sua cronologia. Una silenziata resta muta ma viene comunque conteggiata.
 - Dallo spazio di lavoro, **Apri i miei messaggi** (in Avvisi) porta qui.
 
 **Vedi anche:** [Scrivere a un membro](help:user.collaborate.contact) · [Avviare una conversazione o un gruppo](help:user.collaborate.messages-new)
@@ -382,10 +382,10 @@ Vuole scrivere a qualcuno di nuovo, o a più persone insieme.
 
 **Passaggi**
 
-1. In [Messaggi](app:/me?tab=messages), tocchi **Nuova conversazione**.
-2. Digiti un nome sotto **Trova persone disponibili** e tocchi la lente.
-3. Tocchi la persona; la chat si apre.
-4. Per un gruppo, tocchi invece **Nuovo gruppo**, gli dia un **Nome del gruppo**, **Aggiungi persone** e tocchi **Crea gruppo**.
+1. In [Messaggi](app:/me/messages), tocchi **Nuova conversazione**.
+2. Digiti un nome: le persone compaiono fin dalla prima lettera.
+3. Tocchi la persona; la conversazione si apre.
+4. Per un gruppo, scelga **Nuovo gruppo** nel menu a tre puntini in alto, gli dia un **Nome del gruppo**, **Aggiungi persone** e tocchi **Crea gruppo**.
 
 <p><img src="images/user-collaborate-messages-group.it.jpg" width="280"></p>
 
@@ -408,14 +408,14 @@ Qualcuno da cui non aveva scelto di ricevere messaggi Le ha scritto, e Lei decid
 
 **Passaggi**
 
-1. Apra [Messaggi](app:/me?tab=messages). Una scheda **Richieste di messaggio** compare sopra le sue conversazioni quando ce n'è una.
+1. Apra [Messaggi](app:/me/messages). **Richieste di messaggio** compare sopra le sue conversazioni quando ce n'è una.
 2. Legga il primo messaggio.
 3. Tocchi **Accetta** per trasformarlo in una conversazione, **Ignora** per nasconderlo, oppure **Blocca** per interrompere ogni contatto.
 
 **Da sapere**
 
-- La scheda lo dice chiaramente: queste persone sono al di fuori di quelle da cui ha scelto di essere raggiungibile e non vengono informate di ciò che decide.
-- Chi può scriverle per primo si imposta in Io, sotto **Chi può iniziare una conversazione con me**.
+- La pagina lo dice chiaramente: queste persone sono al di fuori di quelle da cui ha scelto di essere raggiungibile e non vengono informate di ciò che decide.
+- Chi può scriverle per primo si imposta in [Privacy e account](app:/me/account), sotto **Chi può iniziare una conversazione con me**.
 
 **Vedi anche:** [Bloccare qualcuno](help:user.collaborate.block) · [Chi può vedere i miei dati](help:user.privacy.visibility)
 
@@ -432,7 +432,7 @@ Vuole che una persona smetta di vederla e di scriverle.
 
 1. Tocchi **Blocca** su una richiesta di messaggio, oppure **Blocca questa persona** in una conversazione.
 2. Confermi.
-3. Per annullare, apra Io, poi **Persone bloccate**, e tocchi **Sblocca** accanto al nome.
+3. Per annullare, apra [Privacy e account](app:/me/account), vada a **Persone bloccate** e tocchi **Sblocca** accanto al nome.
 
 **Da sapere**
 
@@ -454,13 +454,13 @@ Vuole sapere che cosa la avvisa e, se preferisce, disattivare gli avvisi su ques
 
 1. Apra [Privacy e dati](app:/privacy).
 2. Usi l'interruttore **Notifiche push su questo dispositivo** per attivare o disattivare le notifiche push.
-3. Per silenziare una conversazione, la tenga premuta in [Messaggi](app:/me?tab=messages) e scelga **Silenzia le notifiche**.
+3. Per silenziare una conversazione, la tenga premuta in [Messaggi](app:/me/messages) e scelga **Silenzia le notifiche**.
 
 **Da sapere**
 
 - Viene avvisato delle richieste in attesa della sua conferma e dei messaggi: nel feed e sulla campanella, con una push quando la sua installazione ha configurato le push e, nell'app installata (non nel browser), con un promemoria sul suo dispositivo 15 minuti prima di una prenotazione per la quale non ha ancora fatto il check-in.
 - DesKilo non invia e-mail proprie: le sole e-mail sono quelle del suo account (conferma di iscrizione, reimpostazione della password).
-- La campanella e l'icona dell'app mostrano lo stesso numero: le sue conferme in sospeso, le novità che non ha ancora aperto e i messaggi non letti rivolti a tutto lo spazio. I messaggi diretti sono contati in [Messaggi](app:/me?tab=messages).
+- La campanella e l'icona dell'app mostrano lo stesso numero: le sue conferme in sospeso, le novità che non ha ancora aperto e i messaggi non letti rivolti a tutto lo spazio. I messaggi diretti sono contati in [Messaggi](app:/me/messages).
 - Disattivate, l'app continua a funzionare; nulla viene inviato a questo dispositivo. Non ci sono interruttori separati per categoria. Se il suo sistema blocca le notifiche dell'app, le consenta nelle impostazioni di sistema. Un browser che ha ricevuto un no non lo chiede più: le consenta nelle impostazioni della pagina, accanto al suo indirizzo.
 
 **Vedi anche:** [Eventi e conferme](help:user.collaborate.events) · [I suoi dati, i suoi diritti](help:user.privacy.consent)
@@ -470,27 +470,26 @@ Vuole sapere che cosa la avvisa e, se preferisce, disattivare gli avvisi su ques
 
 **Destinatari:** Tutti
 
-Vuole trovare gli spazi di lavoro che si pubblicano e scrivere ai loro gestori.
+Vuole trovare le attività che si pubblicano e scrivere ai loro gestori.
 
 <p><img src="images/user-collaborate-discover.it.jpg" width="280"></p>
 
 **Passaggi**
 
-1. Apra [Scopri](app:/me?tab=discover) in Io. Si apre sulla mappa.
-2. Digiti in **Cerca spazi** e tocchi la lente.
-3. Faccia scorrere le schede sotto la mappa, oppure tocchi il simbolo del segnaposto su una scheda per **Localizza sulla mappa**.
-4. Tocchi il pulsante dell'elenco per passare a **Elenco**, e il pulsante della mappa per tornare a **Mappa**.
-5. Tocchi uno spazio di lavoro per leggerne la pagina pubblica: descrizione, indirizzo, contatti, sito web, piantina pubblica.
-6. Usi **Scrivi agli host**, il pulsante della chat accanto a un gestore, **Entra** o **Richiedi un profilo nello spazio**, secondo ciò che lo spazio offre.
+1. Apra [Scopri](app:/me/discover) in Io.
+2. Digiti una città, un servizio o un nome nel campo di ricerca in alto, oppure scelga un tipo di attività sulla riga sottostante.
+3. Passi dall'**Elenco** alla **Mappa** e viceversa. Sulla mappa, tocchi un segnaposto o faccia scorrere le schede per andare da un posto all'altro.
+4. Tocchi un posto per leggerne la pagina pubblica: descrizione, indirizzo, contatti, sito web, piantina pubblica. Su uno schermo largo si apre accanto all'elenco.
+5. Usi **Invia un messaggio**, il pulsante della chat accanto a un gestore, **Chiedi di entrare** o **Entra**, secondo ciò che l'attività offre. Il segnalibro conserva un posto per dopo: **Salvati** mostra solo quei posti.
 
 **Da sapere**
 
-- Compaiono solo gli spazi di lavoro il cui proprietario ha scelto **Visibile nella directory pubblica**. Se nessuno corrisponde, la schermata indica **Nessuno spazio pubblicato trovato.**
-- Scrivere a qualcuno o chiedere di aderire la collega prima al server di quello spazio e le chiede conferma prima di inviare qualsiasi cosa.
-- I suoi messaggi con persone su altri server compaiono in [Messaggi](help:user.collaborate.messages); gestisca quei server sotto **Server collegati**.
+- Compaiono solo le attività il cui proprietario ha scelto **Visibile nella directory pubblica**. Se nessuna corrisponde, la pagina lo dice e propone di tornare indietro.
+- Scrivere a qualcuno o chiedere di aderire la collega prima al server di quell'attività e le chiede conferma prima di inviare qualsiasi cosa.
+- I suoi messaggi con persone su altri server compaiono in [Messaggi](help:user.collaborate.messages); gestisca quei server sotto **Server collegati** in [Privacy e account](app:/me/account).
 - I proprietari pubblicano la propria pagina dalle proprie impostazioni.
 
-**Vedi anche:** [Avviare una conversazione o un gruppo](help:user.collaborate.messages-new)
+**Vedi anche:** [Trovare uno spazio](help:user.start.find) · [Avviare una conversazione o un gruppo](help:user.collaborate.messages-new)
 
 <!-- anchor: user.collaborate.availability-search -->
 ### Cerca disponibilità
@@ -501,11 +500,11 @@ Vuole sapere quali delle attività elencate in Scopri hanno una postazione, una 
 
 **Passaggi**
 
-1. Cerchi in [Scopri](app:/discover) le attività da interpellare.
-2. Tocchi **Cerca disponibilità presso queste attività** in alto.
+1. Cerchi in [Scopri](app:/me/discover) le attività da interpellare.
+2. Tocchi i tre puntini in alto e scelga **Cerca disponibilità presso queste attività**.
 3. Scelga **Cosa**, **Per quante persone** e le date (domani, se non le cambia), poi tocchi **Cerca**. Tocchi **Interrompi** per tenere solo ciò che è già arrivato.
 4. Legga la risposta di ogni attività sotto il suo nome: **Disponibile**, **Disponibile, prezzo di listino**, **Nessun posto in queste date**, **Non risponde a questa ricerca**, **Non ha risposto** o **Risposta scaduta: cerchi di nuovo**.
-5. Tocchi **Apri** accanto a un'offerta per leggere la pagina dell'attività e prenotare lì.
+5. Tocchi **Apri** accanto a un'offerta per leggere la pagina dell'attività e prenotare lì. Le risposte restano aperte dietro quella pagina.
 
 **Da sapere**
 
@@ -525,7 +524,7 @@ Vuole che le persone esterne ai suoi spazi possano leggere qualche parola su di 
 
 **Passaggi**
 
-1. Apra Io, poi la sezione **Privacy**.
+1. Apra [Privacy e account](app:/me/account) e vada a **Chi mi vede**.
 2. Attivi **Profilo pubblico** e confermi **Pubblica**.
 3. Tocchi **Copia il link** e lo condivida.
 4. Lo disattivi in qualsiasi momento per ritirarlo.
@@ -547,9 +546,9 @@ Ha chiesto di visitare uno spazio senza diventarne membro e vuole seguirne l'and
 
 **Passaggi**
 
-1. Apra Io, poi **Home**.
-2. Trovi **Le mie visite**: ogni visita mostra lo spazio, l'ora e uno stato (**Richiesta**, **Confermata**, **Rifiutata**, **Annullata** o **Scaduta**).
-3. Per ritirarne una ancora futura, tocchi **Annulla questa visita**.
+1. Apra [I miei posti](app:/me/spaces) e vada a **Le mie visite**. Con **Richieste e visite** compaiono senza i posti.
+2. Legga ogni visita: l'attività, il giorno e gli orari, e a che punto è (**Richiesta**, **Confermata**, **Rifiutata**, **Annullata** o **Scaduta**).
+3. Per ritirarne una ancora futura, la tocchi, scelga **Annulla questa visita** e confermi.
 
 **Da sapere**
 

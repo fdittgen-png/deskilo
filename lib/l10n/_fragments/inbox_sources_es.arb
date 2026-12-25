@@ -12,7 +12,5 @@
   "conversationSendUnconfirmed": "Entrega no confirmada: puede que el mensaje haya llegado o no. Vuelva a leer la conversación antes de enviarlo de nuevo.",
   "conversationSendReview": "Volver a leer",
   "conversationLinkRefused": "Esta conversación no está disponible para usted. No se ha abierto nada.",
-  "conversationLinkUnreachable": "No se pudo comprobar esta conversación porque su servidor no respondió. No se ha abierto nada.",
-  "inboxMoreActions": "Más acciones",
-  "inboxRequestsCount": "Solicitudes: {count}"
+  "conversationLinkUnreachable": "No se pudo comprobar esta conversación porque su servidor no respondió. No se ha abierto nada."
 }

@@ -16,7 +16,7 @@ begin
      or not public.has_permission(v_doc.workspace_id, 'approveExpenses') then
     raise exception 'unknown inbox document';
   end if;
-  if v_doc.status <> 'received' then
+  if v_doc.status <> 'received' or public.einvoice_entry_held(v_doc, null) then
     raise exception 'this invoice was already decided' using errcode = 'DKD01';
   end if;
   if char_length(v_reason) not between 1 and 500 then

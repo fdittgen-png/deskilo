@@ -12,10 +12,11 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/time_zones.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_typography.dart';
-import '../../../core/theme/personal_theme.dart';
+import '../../../core/time/clock.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/open_modal.dart';
 import '../application/personal_commitments.dart';
 import '../domain/personal_commitment.dart';
@@ -33,13 +34,11 @@ class PersonalWaitingPlaces extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (places.isEmpty) return const SizedBox.shrink();
-    final theme = Theme.of(context);
     return Column(
       key: const ValueKey('me-waiting-places'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: AppSpacing.md),
-        Text(context.l10n.meWaitingTitle, style: theme.textTheme.titleSmall?.strong),
+        MeHeading(context.l10n.meWaitingTitle),
         for (final p in places) _WaitingRow(place: p, format: format, afterChange: afterChange),
       ],
     );
@@ -67,9 +66,15 @@ class _WaitingRowState extends ConsumerState<_WaitingRow> {
         : personalFormatOf(context).wall(instant);
   }
 
-  String get _when {
-    final start = _wall(widget.place.startsAt);
-    return '${widget.format.dates(DateShape.weekdayMonthDay).format(start)} ${widget.format.wallTime(start)}';
+  String get _when => _day(_wall(widget.place.startsAt));
+
+  String _day(DateTime wall) =>
+      '${widget.format.dates(DateShape.weekdayMonthDay).format(wall)} ${widget.format.wallTime(wall)}';
+
+  /// Until when an offered place is kept, with the day where that is not today.
+  String _until(DateTime instant) {
+    final at = _wall(instant), today = DateUtils.isSameDay(at, _wall(ref.watch(clockProvider).now()));
+    return today ? widget.format.wallTime(at) : _day(at);
   }
 
   Future<void> _giveUp() async {
@@ -130,42 +135,43 @@ class _WaitingRowState extends ConsumerState<_WaitingRow> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final p = widget.place;
-    final secondary = theme.textTheme.bodySmall?.copyWith(color: PersonalTheme.of(context).secondaryText);
+    final l10n = context.l10n, p = widget.place;
     // #4951 -- each act names its class to a screen reader, and is keyed by its host and booking
     final spoken = '${p.label}, $_when, ${p.businessName}';
     final key = '${p.host.installationId}-${p.id}';
     final status = p.offered
-        ? l10n.meWaitingOfferedUntil(widget.format.wallTime(_wall(p.offeredUntil!)))
+        ? l10n.meWaitingOfferedUntil(_until(p.offeredUntil!))
         : l10n.meWaitingPosition('${p.position ?? ''}');
-    return Padding(
+    final start = _wall(p.startsAt);
+    final (:from, :to) = meDayColumn(widget.format, start);
+    return MeEntry(
       key: ValueKey('me-waiting-$key'),
-      padding: const EdgeInsets.only(top: AppSpacing.sm),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      title: p.label,
+      hue: MeTokens.of(context).sourceHueOf(p.businessId),
+      standing: MeStanding.waiting,
+      from: from,
+      to: to,
+      lines: [
+        Text(
+          '${widget.format.dates(DateShape.weekday).format(start)}, ${widget.format.wallTime(start)} · ${p.businessName}',
+        ),
+        MeStandingWords(status, standing: MeStanding.waiting),
+      ],
+      // one under the other where large letters leave no room for both
+      button: Wrap(
+        alignment: WrapAlignment.end,
         children: [
-          Text(p.label, style: theme.textTheme.titleSmall),
-          Text('$_when · ${p.businessName}', style: secondary),
-          Text(status, style: secondary),
-          Wrap(
-            alignment: WrapAlignment.end,
-            spacing: AppSpacing.sm,
-            children: [
-              TextButton(
-                key: ValueKey('me-waiting-give-up-$key'),
-                onPressed: _busy ? null : _giveUp,
-                child: Text(l10n.meWaitingGiveUp, semanticsLabel: l10n.sessionActOn(l10n.meWaitingGiveUp, spoken)),
-              ),
-              if (p.offered && p.memberId != null)
-                FilledButton(
-                  key: ValueKey('me-waiting-take-$key'),
-                  onPressed: _busy ? null : _take,
-                  child: Text(l10n.meWaitingTake, semanticsLabel: l10n.sessionActOn(l10n.meWaitingTake, spoken)),
-                ),
-            ],
+          TextButton(
+            key: ValueKey('me-waiting-give-up-$key'),
+            onPressed: _busy ? null : _giveUp,
+            child: Text(l10n.meWaitingGiveUp, semanticsLabel: l10n.sessionActOn(l10n.meWaitingGiveUp, spoken)),
           ),
+          if (p.offered && p.memberId != null)
+            FilledButton(
+              key: ValueKey('me-waiting-take-$key'),
+              onPressed: _busy ? null : _take,
+              child: Text(l10n.meWaitingTake, semanticsLabel: l10n.sessionActOn(l10n.meWaitingTake, spoken)),
+            ),
         ],
       ),
     );

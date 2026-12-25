@@ -2,6 +2,7 @@
   "@@locale": "fr",
   "projectScheduleTitle": "Planning",
   "projectScheduleNone": "Aucune tâche pour l'instant. Dès les premières, vous voyez quand le projet peut se terminer.",
+  "projectScheduleLinksUnread": "Certaines tâches s’attendent d’une manière que cette version de l’application ne connaît pas. Les jours ci-dessous n’en tiennent pas compte.",
   "projectScheduleNewTask": "Nouvelle tâche",
   "projectScheduleChangeTask": "Modifier la tâche",
   "projectScheduleFieldTitle": "Ce qu'il y a à faire",

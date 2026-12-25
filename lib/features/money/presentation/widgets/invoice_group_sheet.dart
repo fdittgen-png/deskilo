@@ -7,13 +7,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/me_kit/me_peek.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/finance_overview.dart';
 import '../../domain/invoice_groups.dart';
@@ -139,23 +140,24 @@ class _InvoiceGroupSheetState extends ConsumerState<_InvoiceGroupSheet> {
     final l10n = context.l10n;
     final read = ref.watch(invoiceGroupsProvider);
     final groups = read.value;
-    final media = MediaQuery.of(context);
     return Padding(
       key: const ValueKey('invoice-group-sheet'),
-      padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
-      child: SafeArea(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: MeSheet(
+        title: l10n.financesGroupAddTitle(
+          widget.items.length == 1
+              ? widget.items.single.$1.number
+              : l10n.invoicingInvoiceCount(widget.items.length),
+        ),
+        button: FilledButton(
+          key: const ValueKey('invoice-group-create'),
+          onPressed: _busy ? null : _create,
+          child: Text(l10n.financesGroupCreate),
+        ),
         child: ListView(
           shrinkWrap: true,
-          padding: AppSpacing.lgAll,
+          padding: const EdgeInsets.symmetric(vertical: MeSpace.s2),
           children: [
-            Text(
-              l10n.financesGroupAddTitle(
-                widget.items.length == 1
-                    ? widget.items.single.$1.number
-                    : l10n.invoicingInvoiceCount(widget.items.length),
-              ),
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
             if (read case AsyncError(:final error) when !read.hasValue)
               ReadFailureBanner(
                 error: error,
@@ -170,26 +172,21 @@ class _InvoiceGroupSheetState extends ConsumerState<_InvoiceGroupSheet> {
                     ? null
                     : (_) => _write((groups) => _toggle(groups, g)),
               ),
-            const FormGap(),
-            AppTextField(
-              controller: _name,
-              key: const ValueKey('invoice-group-new-name'),
-              label: l10n.financesGroupNewName,
-              error: _error,
-              maxLength: invoiceGroupNameMax,
-              textInputAction: TextInputAction.done,
-              enabled: !_busy,
-              onChanged: (_) {
-                if (_error != null) setState(() => _error = null);
-              },
-              onSubmitted: (_) => _create(),
-            ),
-            const FormGap.small(),
-            FilledButton.icon(
-              key: const ValueKey('invoice-group-create'),
-              icon: const Icon(Icons.create_new_folder_outlined),
-              label: Text(l10n.financesGroupCreate),
-              onPressed: _busy ? null : _create,
+            Padding(
+              padding: const EdgeInsets.all(MeSpace.s4),
+              child: AppTextField(
+                controller: _name,
+                key: const ValueKey('invoice-group-new-name'),
+                label: l10n.financesGroupNewName,
+                error: _error,
+                maxLength: invoiceGroupNameMax,
+                textInputAction: TextInputAction.done,
+                enabled: !_busy,
+                onChanged: (_) {
+                  if (_error != null) setState(() => _error = null);
+                },
+                onSubmitted: (_) => _create(),
+              ),
             ),
           ],
         ),

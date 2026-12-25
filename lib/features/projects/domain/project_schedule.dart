@@ -124,6 +124,7 @@ class ProjectSchedule {
     required this.ends,
     required this.tasks,
     required this.links,
+    this.linksUnread = false,
   });
 
   /// The project's.
@@ -136,6 +137,10 @@ class ProjectSchedule {
   /// In the order they were made.
   final List<ScheduleTask> tasks;
   final List<TaskLink> links;
+
+  /// Whether the server holds links of a kind this app does not know. They are not among [links], so the plan does not
+  /// count them and no change made here touches them.
+  final bool linksUnread;
 
   /// The task [id], or null.
   ScheduleTask? task(String id) => tasks.where((task) => task.id == id).firstOrNull;

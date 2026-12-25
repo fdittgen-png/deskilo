@@ -1,5 +1,7 @@
 {
-  "meFunctionsIntro": "Ce que Moi affiche. Masquez ce que vous n'utilisez pas : il quitte votre menu et vos pages sur tous vos appareils, et revient tel quel quand vous l'affichez à nouveau.",
+  "meFunctionsIntro": "Masquez ce que vous n'utilisez pas : il quitte votre menu et vos pages sur tous vos appareils, et revient tel quel quand vous l'affichez à nouveau.",
+  "meFunctionsTitle": "Ce que Moi affiche",
+  "meAccountParts": "Parties de cette page",
   "meFunctionCalendar": "Agenda",
   "meFunctionMeetings": "Réunions partagées",
   "meFunctionCalendarFeed": "Export et abonnement de l'agenda",

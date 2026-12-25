@@ -4,7 +4,7 @@
   "@rightsRequestsTitle": {
     "description": "#1915 rights requests: rightsRequestsTitle"
   },
-  "rightsRequestsHint": "Pida al espacio una copia, una rectificación, una limitación o la supresión — respuesta en un mes natural.",
+  "rightsRequestsHint": "Pida al negocio una copia, una rectificación, una limitación o la supresión — respuesta en un mes natural.",
   "@rightsRequestsHint": {
     "description": "#1915 rights requests: rightsRequestsHint"
   },
@@ -73,7 +73,7 @@
       }
     }
   },
-  "rightsStatusCompleted": "Atendida — el espacio registró lo que hizo",
+  "rightsStatusCompleted": "Atendida — el negocio registró lo que hizo",
   "@rightsStatusCompleted": {
     "description": "#1915 rights requests: rightsStatusCompleted"
   },
@@ -106,11 +106,11 @@
   "@erasureStoreMessages": {
     "description": "#1915 rights requests: erasureStoreMessages"
   },
-  "erasureStoreAnswers": "Sus respuestas a las preguntas del espacio",
+  "erasureStoreAnswers": "Sus respuestas a las preguntas del negocio",
   "@erasureStoreAnswers": {
     "description": "#1915 rights requests: erasureStoreAnswers"
   },
-  "erasureStoreProfile": "Su perfil (si es su último espacio)",
+  "erasureStoreProfile": "Su perfil (si es su último negocio)",
   "@erasureStoreProfile": {
     "description": "#1915 rights requests: erasureStoreProfile"
   },
@@ -122,7 +122,7 @@
   "@erasureStoreAccounts": {
     "description": "#1915 rights requests: erasureStoreAccounts"
   },
-  "erasureStorePastBookings": "Reservas pasadas — el registro de ocupación del espacio",
+  "erasureStorePastBookings": "Reservas pasadas — el registro de ocupación del negocio",
   "@erasureStorePastBookings": {
     "description": "#1915 rights requests: erasureStorePastBookings"
   },
@@ -130,7 +130,7 @@
   "@erasureStoreMembership": {
     "description": "#1915 rights requests: erasureStoreMembership"
   },
-  "erasureStoreHeldAnswers": "Respuestas bajo una obligación de conservación documentada por el espacio",
+  "erasureStoreHeldAnswers": "Respuestas bajo una obligación de conservación documentada por el negocio",
   "@erasureStoreHeldAnswers": {
     "description": "#1915 rights requests: erasureStoreHeldAnswers"
   },
@@ -155,7 +155,7 @@
       }
     }
   },
-  "rightsRequestTargetUnknown": "Para un espacio que ya no está en su lista",
+  "rightsRequestTargetUnknown": "Para un negocio que ya no está en su lista",
   "@rightsRequestTargetUnknown": {
     "description": "#2558 account rights: exact target and retention honesty"
   },

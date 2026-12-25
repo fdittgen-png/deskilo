@@ -44,13 +44,14 @@ class Agenda<T> extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, room) {
         final columns = AgendaLine.sideBySide(context, room.maxWidth) ? parts : null;
+        final hours = AgendaLine.hoursIn(context);
         Widget section(List<Day> days, {Key? key}) => SliverPadding(
           key: key,
           padding: EdgeInsetsDirectional.only(end: math.max(0, room.maxWidth - BoardLook.grown(context, _longest))),
           sliver: SliverList.builder(
             itemCount: days.length,
             itemBuilder: (context, i) =>
-                _AgendaDay<T>(board: board, day: days[i], items: byDay[days[i]]!, columns: columns),
+                _AgendaDay<T>(board: board, day: days[i], items: byDay[days[i]]!, hours: hours, columns: columns),
           ),
         );
         return CustomScrollView(
@@ -115,11 +116,18 @@ class _Nothing<T> extends StatelessWidget {
 }
 
 class _AgendaDay<T> extends StatelessWidget {
-  const _AgendaDay({required this.board, required this.day, required this.items, required this.columns});
+  const _AgendaDay({
+    required this.board,
+    required this.day,
+    required this.items,
+    required this.hours,
+    required this.columns,
+  });
 
   final Board<T> board;
   final Day day;
   final List<BoardItem<T>> items;
+  final double hours;
   final int? columns;
 
   @override
@@ -149,7 +157,7 @@ class _AgendaDay<T> extends StatelessWidget {
           ),
         ),
         for (final item in items)
-          AgendaLine<T>(key: ValueKey(item.id), board: board, item: item, day: day, columns: columns),
+          AgendaLine<T>(key: ValueKey(item.id), board: board, item: item, day: day, hours: hours, columns: columns),
       ],
     );
   }

@@ -210,7 +210,13 @@ void main() {
 
   test('the privacy surfaces read no selected workspace', () {
     for (final path in [
+      'lib/features/me/presentation/me_account_page.dart',
       'lib/features/me/presentation/me_account_tab.dart',
+      'lib/features/me/presentation/me_who_sees_me.dart',
+      'lib/features/me/presentation/me_audience_dial.dart',
+      'lib/features/me/presentation/me_public_card.dart',
+      'lib/features/me/presentation/visibility_editing.dart',
+      'lib/features/me/presentation/known_businesses_list.dart',
       'lib/features/me/presentation/visibility_card.dart',
       'lib/features/me/presentation/visibility_flow.dart',
       'lib/features/me/presentation/visibility_preview.dart',

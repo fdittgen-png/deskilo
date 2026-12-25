@@ -6,6 +6,7 @@
 // that cannot be read is a source that did not answer, with Try again,
 // never "none"; and an invoice whose payment is being validated is paid on
 // my side — never to pay, never late, said on its own line per currency.
+import 'package:deskilo/core/ui/me_kit/me_says.dart' show MeHeading;
 import 'package:deskilo/features/money/domain/finance_hosts.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/presentation/screens/my_finances_screen.dart';
@@ -15,7 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
-import '../../helpers/screens/my_finances_screen.dart' show invoice, show;
+import '../../helpers/screens/my_finances_screen.dart' show invoice, show, showSums, someFrames;
 
 const _lyon = FinanceHost(
   installationId: 'inst-b',
@@ -38,15 +39,15 @@ FinanceInvoice _validating(String id, {String currency = 'EUR'}) => invoice(
   due: DateTime(2020),
 );
 
-/// Each tab's empty state says [text].
-Future<void> _everyEmptyStateSays(WidgetTester tester, String text) async {
+/// Each view's empty state says [text]; [settles] is false while a business is still being read.
+Future<void> _everyEmptyStateSays(WidgetTester tester, String text, {required bool settles}) async {
   for (final (tab, empty) in [
     ('finances-tab-outstanding', 'finances-outstanding-empty'),
     ('finances-tab-paid', 'finances-paid-empty'),
     ('finances-tab-reminders', 'finances-reminders-empty'),
   ]) {
     await tester.tap(_key(tab));
-    await tester.pumpAndSettle();
+    settles ? await tester.pumpAndSettle() : await someFrames(tester);
     expect(
       find.descendant(of: _key(empty), matching: find.text(text)),
       findsOneWidget,
@@ -78,14 +79,18 @@ void main() {
     ]) {
       testWidgets('a connected host ${status.name}: no list says it is '
           'complete', (tester) async {
+        final settles = status != FinanceHostStatus.reading;
         await show(
           tester,
           const FinanceOverview(
             hosts: [FinanceHostRead(_lyon, FinanceHostStatus.reading)],
           ).hostSettled(_lyon, status),
+          settles: settles,
         );
+        // that something is still read is said under the tools, for as long as it lasts
+        expect(find.byType(LinearProgressIndicator), settles ? findsNothing : findsOneWidget);
         expect(find.text(_upToDate), findsNothing);
-        await _everyEmptyStateSays(tester, _soFar);
+        await _everyEmptyStateSays(tester, _soFar, settles: settles);
       });
     }
 
@@ -176,6 +181,7 @@ void main() {
           invoices: [_validating('v'), invoice('a', total: 3000)],
         ),
       );
+      await showSums(tester);
       expect(
         tester.widget<Text>(_key('finances-to-pay-EUR')).data,
         contains('30'),
@@ -184,12 +190,18 @@ void main() {
         tester.widget<Text>(_key('finances-being-validated-EUR')).data,
         contains('120'),
       );
-      expect(find.text('Being validated'), findsOneWidget);
+      expect(
+        find.descendant(of: _key('finances-summary'), matching: find.text('Being validated')),
+        findsOneWidget,
+      );
+      // and over its document in the list, apart from what is to pay and from what is late
+      expect(find.widgetWithText(MeHeading, 'Being validated'), findsOneWidget);
+      expect(find.widgetWithText(MeHeading, 'Overdue'), findsNothing);
       expect(_key('finances-overdue'), findsNothing);
       expect(
         find.descendant(
           of: _key('finances-invoice-v'),
-          matching: find.text('Payment being validated'),
+          matching: find.text('Invoice · Payment being validated'),
         ),
         findsOneWidget,
       );

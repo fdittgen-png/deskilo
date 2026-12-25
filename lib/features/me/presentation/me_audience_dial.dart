@@ -7,9 +7,11 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/ui/adaptive/window_class.dart';
+import '../../../core/ui/me_kit/me_dial.dart';
+import '../../../core/ui/me_kit/me_face.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../domain/visibility.dart';
-import 'kit/me_dial.dart';
-import 'kit/me_tokens.dart';
 import 'visibility_labels.dart';
 
 class MeAudienceDial extends StatelessWidget {
@@ -55,93 +57,74 @@ class MeAudienceDial extends StatelessWidget {
       visibility.profession,
       visibility.bio,
     ].where((s) => s.isNotEmpty).join(' · ');
-    return Container(
+    final quiet = text.bodySmall?.copyWith(color: t.secondaryText);
+    // On a phone the answers begin at the page's edge: two lines of them instead of one under the other.
+    final under = WindowClass.of(context).atLeast(WindowClass.medium) ? MeLayout.faceSize + MeSpace.s3 : 0.0;
+    return Padding(
       key: ValueKey('visibility-field-${field.wire}'),
-      padding: const EdgeInsets.all(MeSpace.s4),
-      decoration: BoxDecoration(
-        color: t.surface,
-        borderRadius: MeRadius.cardAll,
-        border: Border.all(color: t.decorativeBorder),
-        boxShadow: MeElevation.e1(t),
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4, vertical: MeSpace.s2),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              Container(
-                width: MeSpace.s10,
-                height: MeSpace.s10,
-                decoration: BoxDecoration(
-                  color: t.accentTint,
-                  borderRadius: MeRadius.controlAll,
-                ),
-                child: Icon(
-                  visibilityFieldIcon(field),
-                  color: t.accent,
-                  size: MeSpace.s5,
-                ),
-              ),
+              MeFace.sign(visibilityFieldIcon(field)),
               const SizedBox(width: MeSpace.s3),
               Expanded(
-                child: Text(
-                  question ?? visibilityFieldLabel(l10n, field),
-                  style: text.titleSmall?.meSelected.copyWith(color: t.text),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      question ?? visibilityFieldLabel(l10n, field),
+                      style: text.bodyLarge?.copyWith(color: t.text),
+                    ),
+                    if (onEditAbout != null)
+                      Text(
+                        about.isEmpty ? l10n.visibilityAboutEmpty : about,
+                        key: const ValueKey('me-audience-about-text'),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: quiet,
+                      ),
+                  ],
                 ),
               ),
               if (onEditAbout case final edit?)
                 IconButton(
                   key: const ValueKey('visibility-about-edit'),
                   tooltip: l10n.visibilityAboutMe,
-                  icon: Icon(Icons.edit_outlined, color: t.accent),
+                  icon: const Icon(Icons.edit_outlined),
                   onPressed: edit,
                 ),
             ],
           ),
-          if (onEditAbout != null)
-            Padding(
-              padding: const EdgeInsets.only(top: MeSpace.s2),
-              child: Text(
-                about.isEmpty ? l10n.visibilityAboutEmpty : about,
-                key: const ValueKey('me-audience-about-text'),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: text.bodySmall?.copyWith(color: t.secondaryText),
-              ),
-            ),
-          const SizedBox(height: MeSpace.s3),
-          MeDial<VisibilityAudience>(
-            key: ValueKey('me-audience-${field.wire}'),
-            id: 'me-audience-${field.wire}',
-            options: [
-              for (final audience in _audiences)
-                MeDialOption(
-                  audience,
-                  audienceLabel(l10n, audience),
-                  audienceIcon(audience),
+          Padding(
+            padding: EdgeInsetsDirectional.only(start: under, top: MeSpace.s1),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: MeSpace.s1,
+              children: [
+                MeDial<VisibilityAudience>(
+                  key: ValueKey('me-audience-${field.wire}'),
+                  id: 'me-audience-${field.wire}',
+                  options: [
+                    for (final audience in _audiences)
+                      MeDialOption(audience, audienceLabel(l10n, audience), audienceIcon(audience)),
+                  ],
+                  selected: choice.audience,
+                  onSelected: onPick,
                 ),
-            ],
-            selected: choice.audience,
-            onSelected: onPick,
+                if (choice.audience == VisibilityAudience.chosenSpaces)
+                  Text(
+                    audienceSummary(l10n, choice),
+                    key: ValueKey('me-audience-${field.wire}-places'),
+                    style: quiet,
+                  ),
+                if (note case final words?)
+                  Text(words, key: ValueKey('me-audience-note-${field.wire}'), style: quiet),
+              ],
+            ),
           ),
-          if (choice.audience == VisibilityAudience.chosenSpaces)
-            Padding(
-              padding: const EdgeInsets.only(top: MeSpace.s2),
-              child: Text(
-                audienceSummary(l10n, choice),
-                key: ValueKey('me-audience-${field.wire}-places'),
-                style: text.bodySmall?.copyWith(color: t.secondaryText),
-              ),
-            ),
-          if (note case final words?)
-            Padding(
-              padding: const EdgeInsets.only(top: MeSpace.s2),
-              child: Text(
-                words,
-                key: ValueKey('me-audience-note-${field.wire}'),
-                style: text.bodySmall?.copyWith(color: t.secondaryText),
-              ),
-            ),
         ],
       ),
     );

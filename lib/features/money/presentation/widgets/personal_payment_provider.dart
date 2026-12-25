@@ -23,7 +23,7 @@ class PersonalPaymentProvider extends ConsumerWidget {
     final value =
         preferences.value?.defaults[PersonalPreference.paymentProvider] ?? '';
     return Padding(
-      padding: AppSpacing.mdAll,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
       child: AppDropdownField<String>(
         key: ValueKey('personal-payment-$value'),
         value: value,

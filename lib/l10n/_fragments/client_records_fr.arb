@@ -76,5 +76,5 @@
   "clientRecordExportKept": "Le motif est conservé avec l’export, et le client peut le lire dans l’export de ses propres données.",
   "clientRecordExportNotReached": "Aucun fichier n’a été créé : la réponse n’est pas arrivée. Exportez à nouveau : cela reste un seul export.",
   "clientRecordExportNotDelivered": "Le fichier n’a été ni enregistré ni transmis. Exportez à nouveau pour l’obtenir : cela reste un seul export.",
-  "erasureStoreClientRecords": "L’espace conserve ce qu’il doit conserver par obligation propre"
+  "erasureStoreClientRecords": "L’entreprise conserve ce qu’elle doit conserver par obligation propre"
 }

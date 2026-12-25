@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/row_sign.dart';
 import '../../../../core/webmcp/webmcp_device_switch.dart';
 
 class WebMcpDeviceSwitchTile extends ConsumerWidget {
@@ -18,7 +19,7 @@ class WebMcpDeviceSwitchTile extends ConsumerWidget {
     final on = ref.watch(webMcpDeviceSwitchProvider).value ?? false;
     return SwitchListTile(
       key: const ValueKey('settings-webmcp-device-switch'),
-      secondary: const Icon(Icons.smart_toy_outlined),
+      secondary: const RowSign(Icons.smart_toy_outlined),
       title: Text(l10n.webMcpDeviceSwitch),
       subtitle: Text(l10n.webMcpDeviceSwitchHint),
       value: on,

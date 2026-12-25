@@ -19,6 +19,7 @@ import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_fulfilments.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/demo/demo_space_routing.dart' show kDemoInstallationId;
 import 'package:deskilo/core/demo/demo_space_stores.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
@@ -434,19 +435,19 @@ void main() {
     expect([own.currency, own.declaredCents], ['EUR', 6000]);
   });
 
-  testWidgets('Me names Kessler Conseil with the kind its owner set, beside '
-      'the country and currency', (tester) async {
+  testWidgets('My places names Kessler Conseil with the kind its owner set, '
+      'beside his role there, the country and the currency', (tester) async {
     await pumpDemo(tester, persona: DemoPersona.member, openHub: false);
     ProviderScope.containerOf(tester.element(find.byType(MaterialApp)))
         .read(routerProvider)
-        .go('/me');
+        .go('/me/spaces');
     await tester.pumpAndSettle();
 
-    final row = find.textContaining('Kessler Conseil');
-    expect(row, findsWidgets);
-    expect(
-      find.textContaining(AppLocalizationsEn().businessKindNameFreelancer),
-      findsOneWidget,
-    );
+    final l10n = AppLocalizationsEn(), kind = l10n.businessKindNameFreelancer;
+    final place = find.byKey(const ValueKey('my-space-$kDemoInstallationId:$demoFreelancerSpaceId'));
+    expect(find.descendant(of: place, matching: find.text('Kessler Conseil')), findsOneWidget);
+    expect(find.descendant(of: place, matching: find.text('${l10n.memberRoleOwner} · $kind')), findsOneWidget);
+    expect(find.descendant(of: place, matching: find.text('France · EUR')), findsOneWidget);
+    expect(find.textContaining(kind), findsOneWidget, reason: 'it is the kind of no other place');
   });
 }

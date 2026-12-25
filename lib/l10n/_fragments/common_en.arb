@@ -1,16 +1,4 @@
 {
-  "titleAndBody": "{title}. {body}",
-  "@titleAndBody": {
-    "description": "#3652 A title and its body read as two sentences, e.g. for a screen reader.",
-    "placeholders": {
-      "title": {
-        "type": "String"
-      },
-      "body": {
-        "type": "String"
-      }
-    }
-  },
   "commaPair": "{first}, {second}",
   "@commaPair": {
     "description": "#3652 Two short phrases separated by a comma, e.g. a label and its state.",

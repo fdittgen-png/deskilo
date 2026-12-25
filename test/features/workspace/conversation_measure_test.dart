@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4060 — a conversation keeps the reading measure: a bubble is never wider
-// than the reading column, at desk width the composer's attach menu, field and
-// send are one row (on a phone the field stands above them), and the desk's
-// top bar names the person the conversation is with.
+// than the reading column, the composer's attach menu, field and send are one
+// row at every width, and the desk's top bar names the person the conversation
+// is with.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/route_classes.dart';
 import 'package:deskilo/app/router.dart';
@@ -96,12 +96,17 @@ void main() {
     expect(send.top, lessThan(field.bottom));
   });
 
-  testWidgets('at 390 the field stands above the controls, which stay '
-      'reachable', (tester) async {
+  testWidgets('at 390 too they are one row: the field has most of it, and the '
+      'controls stay reachable', (tester) async {
     await _pumpThread(tester, const Size(390, 800));
+    final attach = tester.getRect(_k('composer-attach'));
     final field = tester.getRect(_k('member-note-body'));
     final send = tester.getRect(_k('member-note-send'));
-    expect(send.top, greaterThanOrEqualTo(field.bottom - 1));
+    expect(attach.right, lessThanOrEqualTo(field.left + 1));
+    expect(field.right, lessThanOrEqualTo(send.left + 1));
+    expect(attach.top, lessThan(field.bottom));
+    expect(send.top, lessThan(field.bottom));
+    expect(field.width, greaterThan(390 / 2), reason: 'there is room to write');
     expect(send.bottom, lessThanOrEqualTo(800));
     expect(send.width, greaterThanOrEqualTo(kMinInteractiveDimension));
   });

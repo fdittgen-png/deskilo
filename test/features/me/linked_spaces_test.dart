@@ -103,12 +103,12 @@ void main() {
     );
     await goTo(tester, router, '/me');
     expect(find.text('COWORKONTI'), findsOneWidget);
-    expect(find.text('Test business'), findsOneWidget);
     expect(find.descendant(
       of: find.byKey(const ValueKey('linked-space-coworkonti.example-prod')),
-      matching: find.text('Open business')), findsOneWidget);
-    expect(tester.getCenter(find.byKey(const ValueKey('linked-space-coworkonti.example-prod'))).dy,
-      tester.getCenter(find.byKey(const ValueKey('linked-space-coworkonti.example-dev'))).dy);
+      matching: find.text('Open')), findsOneWidget);
+    expect(find.descendant(
+      of: find.byKey(const ValueKey('linked-space-coworkonti.example-dev')),
+      matching: find.text('Open test business')), findsOneWidget);
     await tester.tap(
       find.byKey(const ValueKey('linked-space-coworkonti.example-prod')),
     );
@@ -126,6 +126,7 @@ void main() {
           id: 'remote-2',
           name: 'Atelier',
           standing: MySpaceStanding.pending,
+          environment: WorkspaceEnvironment.production,
         ),
       ]
       ..unavailable.add(_down);
@@ -139,10 +140,7 @@ void main() {
     expect(find.text('Test Space'), findsOneWidget, reason: 'this server');
     expect(find.text('COWORKONTI'), findsOneWidget);
     expect(find.text('coworkonti.example'), findsOneWidget);
-    expect(
-      find.text('Waiting for approval · coworkonti.example'),
-      findsOneWidget,
-    );
+    expect(find.text('Request sent · waiting for an answer'), findsOneWidget);
     expect(
       find.byKey(const ValueKey('linked-unavailable-down.example')),
       findsOneWidget,

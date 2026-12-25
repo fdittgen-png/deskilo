@@ -71,10 +71,16 @@ Future<T?> showAppDialog<T>({
   required BuildContext context,
   required WidgetBuilder builder,
   bool barrierDismissible = true,
+  Color? barrierColor,
   Object? id,
 }) => openModal<T>(
   context,
-  () => showDialog<T>(context: context, builder: builder, barrierDismissible: barrierDismissible),
+  () => showDialog<T>(
+    context: context,
+    builder: builder,
+    barrierDismissible: barrierDismissible,
+    barrierColor: barrierColor,
+  ),
   id: id,
 );
 

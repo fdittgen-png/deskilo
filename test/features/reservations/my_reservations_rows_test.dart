@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #2553 C3 — My reservations by tab and source, each card's times on its
-// workspace's wall clock, and View, Check in and Cancel from a row: each
+// #2553 C3 — My reservations by tab and business, each row's times on its
+// business's wall clock, Check in on the row and Cancel in its details: each
 // action goes to the host the row was read from, never the first or the
-// selected one; a refused action says why on its row with Try again, and
-// a row its host no longer lists leaves the list. Hidden, no read starts;
+// selected one; a refused action says why where it was asked, with Try again,
+// and a row its host no longer lists leaves the list. Hidden, no read starts;
 // on resume each host is read once.
 import 'dart:async';
 
@@ -189,6 +189,20 @@ List<Override> _overrides(
 
 Finder _card(String id) => find.byKey(ValueKey('my-reservation-$id'));
 
+/// What a row says of how its booking stands.
+String? _status(WidgetTester tester, String id) => tester
+    .widget<Text>(
+      find.descendant(of: find.byKey(ValueKey('my-reservation-status-$id')), matching: find.byType(Text)),
+    )
+    .data;
+
+/// Opens the details of a booking: where it can be cancelled.
+Future<void> _open(WidgetTester tester, String id) async {
+  await tester.ensureVisible(find.byKey(ValueKey('my-reservation-view-$id')));
+  await tester.tap(find.byKey(ValueKey('my-reservation-view-$id')));
+  await _frames(tester);
+}
+
 /// A few frames, enough for a chip, a dialog or a sheet route to finish
 /// and for the fakes' answers to land; nothing here animates forever.
 Future<void> _frames(WidgetTester tester) async {
@@ -208,7 +222,7 @@ void main() {
   final tomorrow9 = today9.add(const Duration(days: 1));
   final yesterday9 = today9.subtract(const Duration(days: 1));
 
-  group('tabs and sources', () {
+  group('tabs and businesses', () {
     testWidgets('Upcoming, Past and Cancelled follow the actual status; Past has its own period, newest first',
         (tester) async {
       final hosts = _Hosts()
@@ -243,7 +257,7 @@ void main() {
           reason: 'newest first');
     });
 
-    testWidgets('one source alone: the other host\'s rows and notices leave, the choice stays',
+    testWidgets('one business alone: the other one\'s rows leave, the choice stays',
         (tester) async {
       final hosts = _Hosts()
         ..first['inst-a'] = _page('inst-a', [_item('a1', today9)])
@@ -252,19 +266,23 @@ void main() {
       expect(_card('a1'), findsOneWidget);
       expect(_card('b1'), findsOneWidget);
 
-      await tester.tap(find.byKey(const ValueKey('my-reservations-source-inst-b')));
-      await _frames(tester);
+      // the chips are one line that scrolls sideways
+      Future<void> choose(String chip) async {
+        await tester.ensureVisible(find.byKey(ValueKey(chip)));
+        await _frames(tester);
+        await tester.tap(find.byKey(ValueKey(chip)));
+        await _frames(tester);
+      }
+
+      await choose('my-reservations-business-inst-b:ws-b');
       expect(_card('a1'), findsNothing);
       expect(_card('b1'), findsOneWidget);
 
-      await tester.tap(find.byKey(const ValueKey('my-reservations-tab-cancelled')));
-      await _frames(tester);
-      await tester.tap(find.byKey(const ValueKey('my-reservations-tab-upcoming')));
-      await _frames(tester);
-      expect(_card('a1'), findsNothing, reason: 'the source filter survives a tab change');
+      await choose('my-reservations-tab-cancelled');
+      await choose('my-reservations-tab-upcoming');
+      expect(_card('a1'), findsNothing, reason: 'the chosen business survives a tab change');
 
-      await tester.tap(find.byKey(const ValueKey('my-reservations-source-all')));
-      await _frames(tester);
+      await choose('my-reservations-business-all');
       expect(_card('a1'), findsOneWidget);
     });
 
@@ -278,8 +296,8 @@ void main() {
     });
   });
 
-  group('the zone of a card', () {
-    testWidgets('times are the workspace\'s wall clock, and its zone is named when it differs',
+  group('the zone of a row', () {
+    testWidgets('times are the business\'s wall clock, and its zone is named when it differs',
         (tester) async {
       // +14:00 all year: no device a test runs on shares it.
       const far = 'Pacific/Kiritimati';
@@ -296,9 +314,9 @@ void main() {
       final container = ProviderScope.containerOf(tester.element(find.byType(MyReservationsBody)));
       final format = container.read(appFormatProvider);
       final there = tz.TZDateTime.from(tomorrow9, tz.getLocation(far));
-      final times = tester.widget<Text>(find.byKey(const ValueKey('my-reservation-times-far'))).data!;
-      expect(times, contains(format.wallTime(there)), reason: 'the start on the workspace\'s clock');
-      expect(times, isNot(contains(format.wallTime(tomorrow9))));
+      Finder says(DateTime wall) => find.descendant(of: _card('far'), matching: find.text(format.wallTime(wall)));
+      expect(says(there), findsOneWidget, reason: 'the start on the business\'s clock');
+      expect(says(tomorrow9), findsNothing);
     });
   });
 
@@ -315,10 +333,7 @@ void main() {
       expect(actions.sent.first, ('checkIn', 'inst-b', 'b1'),
           reason: 'the source the row was read from; inst-a is the selected one');
       expect(actions.sent.last, ('view', 'inst-b', 'b1'), reason: 'read again on the same host');
-      expect(
-        tester.widget<Text>(find.byKey(const ValueKey('my-reservation-status-b1'))).data,
-        _l10n.myReservationsStatusCheckedIn,
-      );
+      expect(_status(tester, 'b1'), _l10n.myReservationsStatusCheckedIn);
       expect(find.text(_l10n.myReservationsCheckInDone), findsOneWidget);
       expect(actions.sent.where((s) => s.$2 == 'inst-a'), isEmpty);
     });
@@ -337,7 +352,7 @@ void main() {
       await _show(tester, _overrides(hosts, actions: actions));
 
       for (final (id, invoice) in const [('b2', null), ('a1', null), ('b1', 'INV-7')]) {
-        await tester.ensureVisible(find.byKey(ValueKey('my-reservation-cancel-$id')));
+        await _open(tester, id);
         await tester.tap(find.byKey(ValueKey('my-reservation-cancel-$id')));
         await _frames(tester);
         final named = find.byKey(const ValueKey('my-reservation-cancel-invoice'));
@@ -349,10 +364,12 @@ void main() {
         expect(actions.sent.where((s) => s.$1 == 'cancel'), isEmpty, reason: 'nothing is cancelled before the answer');
         await tester.tap(find.byKey(const ValueKey('my-reservation-cancel-keep')));
         await _frames(tester);
+        await tester.tap(find.byKey(const ValueKey('my-reservation-sheet-close')));
+        await _frames(tester);
       }
     });
 
-    testWidgets('a refused Cancel says the host\'s reason on its row; Try again cancels it',
+    testWidgets('a refused Cancel says the host\'s reason where it was asked; Try again cancels it',
         (tester) async {
       final hosts = _Hosts()
         ..first['inst-a'] = _page('inst-a', [_item('a1', today9)])
@@ -361,12 +378,19 @@ void main() {
         ..refusals.add(const MyReservationsRefused(MyReservationsFailure.hostUnavailable));
       await _show(tester, _overrides(hosts, actions: actions));
 
+      await _open(tester, 'b1');
       await tester.tap(find.byKey(const ValueKey('my-reservation-cancel-b1')));
       await _frames(tester);
       await tester.tap(find.byKey(const ValueKey('my-reservation-cancel-confirm')));
       await _frames(tester);
 
-      expect(find.byKey(const ValueKey('my-reservation-failed-b1')), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('my-reservation-sheet')),
+          matching: find.byKey(const ValueKey('my-reservation-failed-b1')),
+        ),
+        findsOneWidget,
+      );
       expect(find.text(_l10n.myReservationsHostUnavailable), findsOneWidget);
       expect(_card('b1'), findsOneWidget, reason: 'the row stays as its host still holds it');
       expect(_card('a1'), findsOneWidget);
@@ -377,6 +401,7 @@ void main() {
       ));
       await _frames(tester);
       expect(actions.sent.where((s) => s.$1 == 'cancel'), [('cancel', 'inst-b', 'b1'), ('cancel', 'inst-b', 'b1')]);
+      expect(find.byKey(const ValueKey('my-reservation-sheet')), findsNothing, reason: 'done: the details are put away');
       expect(_card('b1'), findsNothing, reason: 'cancelled: it left Upcoming');
       expect(find.text(_l10n.myReservationsCancelDone), findsOneWidget);
 
@@ -386,7 +411,7 @@ void main() {
     });
 
     // #4315 — the sentence is the host's reason in the reader's language: the refusal reaches the
-    // card typed (as the real adapter now delivers it), and the card words it, never the plain failure.
+    // row typed (as the real adapter now delivers it), and the row words it, never the plain failure.
     for (final (language, code) in [('en', DkCode.dkk17), ('de', DkCode.dkk17), ('fr', DkCode.dkk18)]) {
       testWidgets('a host\'s own refusal of Check in ($code) is its reason in $language, never a generic one',
           (tester) async {
@@ -406,22 +431,25 @@ void main() {
             reason: 'the host\'s reason, worded in $language');
         expect(find.descendant(of: banner, matching: find.text(l10n.myReservationsActionFailed)), findsNothing,
             reason: 'never the generic sentence');
-        expect(
-          tester.widget<Text>(find.byKey(const ValueKey('my-reservation-status-b1'))).data,
-          l10n.myReservationsStatusReserved,
-        );
+        expect(_status(tester, 'b1'), l10n.myReservationsStatusReserved);
       });
     }
 
-    testWidgets('Cancel asked and kept changes nothing', (tester) async {
+    testWidgets('Cancel says which booking it asks about; kept, nothing changes', (tester) async {
       final hosts = _Hosts()..first['inst-b'] = _page('inst-b', [_item('b1', tomorrow9, workspace: 'ws-b')]);
       final actions = _Actions(hosts);
       await _show(tester, _overrides(hosts, actions: actions, sources: const [_b]));
+      expect(find.byKey(const ValueKey('my-reservation-cancel-b1')), findsNothing,
+          reason: 'on the row there is only what is wanted of it now');
+      await _open(tester, 'b1');
       await tester.tap(find.byKey(const ValueKey('my-reservation-cancel-b1')));
       await _frames(tester);
+      final format = ProviderScope.containerOf(tester.element(find.byType(MyReservationsBody))).read(appFormatProvider);
+      final asked = find.descendant(of: find.byType(AlertDialog), matching: find.textContaining('Desk b1 · ws-b'));
+      expect(tester.widget<Text>(asked).data, contains(format.wallTime(tomorrow9)));
       await tester.tap(find.text(_l10n.myReservationsKeep));
       await _frames(tester);
-      expect(actions.sent, isEmpty);
+      expect(actions.sent.where((s) => s.$1 != 'view'), isEmpty);
       expect(_card('b1'), findsOneWidget);
     });
 

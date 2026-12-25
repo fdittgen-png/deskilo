@@ -51,8 +51,8 @@ class _Door {
     return _answers(w, op, data);
   }
 
-  /// Another person makes the task [waits] wait for [first], as their own form files it.
-  Future<void> linkedByAnother({required String first, required String waits}) async {
+  /// Another person makes the task [waits] wait for [first], as their own form files it: by a link of [kind].
+  Future<void> linkedByAnother({required String first, required String waits, String kind = 'finish_start'}) async {
     final read = await _answers('ws-1', 'read', const {'project': _website});
     final links = [
       for (final link in read['links']! as List<ProjectRow>)
@@ -64,7 +64,7 @@ class _Door {
       'links_before': links,
       'links': [
         ...links,
-        {'from': 'website-$first', 'to': 'website-$waits', 'kind': 'finish_start', 'lag': 0},
+        {'from': 'website-$first', 'to': 'website-$waits', 'kind': kind, 'lag': 0},
       ],
     });
   }
@@ -446,6 +446,20 @@ void main() {
     await save(tester);
     expect((await door.task('pages'))['title'], 'Pages');
     expect(boardEntryWords(tester, 'Pages'), isNot(contains('Starts after')));
+  });
+
+  testWidgets('a kind of link this app does not know is told of over the chart, and a change keeps it', (tester) async {
+    final door = await _pump(tester);
+    final note = find.byKey(const ValueKey('project-schedule-links-unread'));
+    expect(note, findsNothing);
+    await door.linkedByAnother(first: 'pages', waits: 'photos', kind: 'someday');
+    await press(tester, boardEntry('Pages and texts'));
+    await tester.enterText(field('title'), 'Pages');
+    await save(tester);
+    expect(note, findsOneWidget);
+    expect(boardEntry('Pages'), findsWidgets);
+    final links = (await door('ws-1', 'read', const {'project': _website}))['links']! as List<ProjectRow>;
+    expect(links.map((link) => link['kind']), contains('someday'));
   });
 
   testWidgets('a form that would close a circle over a link it did not know says so, and changes nothing', (

@@ -4,14 +4,24 @@
 // currencies that share a symbol are told apart by their code, only the
 // currency of a late invoice is marked late, and a credit a business holds
 // for me is said apart from what I owe.
+import 'package:deskilo/core/ui/me_kit/me_card.dart' show MeSum;
+import 'package:deskilo/core/ui/me_kit/me_says.dart' show MeHeading;
+import 'package:deskilo/core/ui/me_kit/me_tokens.dart' show MeTokens;
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/screens/my_finances_screen.dart' show invoice, show;
+import '../../helpers/screens/my_finances_screen.dart' show invoice, show, showSums;
 
 Text _text(WidgetTester tester, String key) =>
     tester.widget<Text>(find.byKey(ValueKey(key)));
+
+/// The sum the amount [key] stands in, under its sign and its word.
+Finder _sum(String key) => find.ancestor(of: find.byKey(ValueKey(key)), matching: find.byType(MeSum));
+
+/// The colour that marks the sum of [key]: its sign has it.
+Color? _mark(WidgetTester tester, String key) =>
+    tester.widget<Icon>(find.descendant(of: _sum(key), matching: find.byType(Icon))).color;
 
 void main() {
   testWidgets('two dollars are two currencies: each total names its code', (
@@ -26,6 +36,7 @@ void main() {
         ],
       ),
     );
+    await showSums(tester);
     final usd = _text(tester, 'finances-to-pay-USD').data!;
     final cad = _text(tester, 'finances-to-pay-CAD').data!;
     expect(usd, contains('USD'));
@@ -48,6 +59,7 @@ void main() {
         ],
       ),
     );
+    await showSums(tester);
     expect(_text(tester, 'finances-to-pay-EUR').data, contains('€'));
     expect(_text(tester, 'finances-to-pay-GBP').data, contains('£'));
   });
@@ -64,11 +76,11 @@ void main() {
         ],
       ),
     );
-    final error = Theme.of(
+    final danger = MeTokens.of(
       tester.element(find.byKey(const ValueKey('finances-summary'))),
-    ).colorScheme.error;
-    expect(_text(tester, 'finances-to-pay-EUR').style?.color, error);
-    expect(_text(tester, 'finances-to-pay-GBP').style?.color, isNot(error));
+    ).states.danger;
+    expect(_mark(tester, 'finances-to-pay-EUR'), danger);
+    expect(_mark(tester, 'finances-to-pay-GBP'), isNot(danger));
   });
 
   testWidgets('a credit of another business is said apart, never taken off', (
@@ -83,10 +95,20 @@ void main() {
         ],
       ),
     );
+    await showSums(tester);
     expect(_text(tester, 'finances-to-pay-EUR').data, contains('400'));
     expect(_text(tester, 'finances-credit-EUR').data, contains('20'));
-    expect(find.text('Your credit'), findsOneWidget);
-    expect(find.text('Credit not used yet'), findsOneWidget);
+    // said over its sum, and over its document in the list
+    expect(find.descendant(of: _sum('finances-credit-EUR'), matching: find.text('Your credit')), findsOneWidget);
+    expect(find.widgetWithText(MeHeading, 'Your credit'), findsOneWidget);
+    expect(find.text('Your credit'), findsNWidgets(2));
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('finances-invoice-c')),
+        matching: find.text('Credit note · Credit not used yet'),
+      ),
+      findsOneWidget,
+    );
     expect(
       find.byKey(const ValueKey('finances-overdue')),
       findsNothing,

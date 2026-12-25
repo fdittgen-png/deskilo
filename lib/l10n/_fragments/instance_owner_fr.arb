@@ -1,6 +1,6 @@
 {
   "instanceOwnerTitle": "Propriétaire de l'instance",
-  "instanceOwnerHelp": "Cette installation est partagée par tous ses espaces. Le propriétaire de l'instance en est responsable : contactez-le pour tout ce qui concerne l'ensemble de l'installation, comme les assistants.",
+  "instanceOwnerHelp": "Cette installation est partagée par toutes ses entreprises. Le propriétaire de l'instance en est responsable : contactez-le pour tout ce qui concerne l'ensemble de l'installation, comme les assistants.",
   "instanceOwnerNone": "Aucun propriétaire d'instance n'est encore défini.",
   "instanceOwnerCopyEmail": "Copier l'adresse e-mail",
   "instanceOwnerCopied": "Adresse e-mail copiée.",
@@ -8,7 +8,7 @@
   "instanceYouAreDelegate": "Vous êtes délégué du propriétaire de l'instance.",
   "instanceDelegatesTitle": "Délégués",
   "instanceDelegatesNone": "Aucun délégué.",
-  "instanceDelegatesHelp": "Un délégué peut effectuer la configuration des assistants pour toute l'installation. Il ne peut pas déléguer à son tour et ne voit aucun autre espace.",
+  "instanceDelegatesHelp": "Un délégué peut effectuer la configuration des assistants pour toute l'installation. Il ne peut pas déléguer à son tour et ne voit aucune autre entreprise.",
   "instanceDelegateFieldLabel": "Adresse e-mail d'un compte",
   "instanceDelegateAdd": "Déléguer le rôle",
   "instanceDelegateWithdraw": "Retirer la délégation",

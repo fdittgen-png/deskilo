@@ -18,9 +18,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/shell/space_entry.dart';
 import '../../../core/backend/connected_installation_providers.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../../workspace/domain/workspace.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -50,6 +50,9 @@ class SpaceOffers extends ConsumerStatefulWidget {
 }
 
 class _SpaceOffersState extends ConsumerState<SpaceOffers> {
+  /// The room from which on the two buttons stand beside each other.
+  static const double _beside = 480;
+
   bool _sending = false;
   bool _pending = false;
 
@@ -85,10 +88,46 @@ class _SpaceOffersState extends ConsumerState<SpaceOffers> {
     return (unknown: reads.any((r) => !r.hasValue), failure: failed?.error);
   }
 
+  Widget _contact(({String label, VoidCallback open, bool primary}) contact, {required bool filled}) => _way(
+    key: const ValueKey('write-to-hosts'),
+    filled: filled,
+    icon: Icons.contact_support_outlined,
+    label: contact.label,
+    onPressed: contact.open,
+  );
+
+  Widget _join({required bool filled, required bool pending, required bool known}) => _way(
+    key: const ValueKey('portal-request-membership'),
+    filled: filled,
+    icon: pending ? Icons.hourglass_top : Icons.person_add_outlined,
+    label: pending ? context.l10n.portalRequestPending : context.l10n.portalRequestProfile,
+    onPressed: !known || _sending || pending ? null : _request,
+  );
+
+  Widget _copyEmail(String email) => TextButton.icon(
+    key: const ValueKey('portal-copy-email'),
+    icon: const Icon(Icons.copy_outlined),
+    label: Text(context.l10n.portalCopyEmail),
+    onPressed: () async {
+      await Clipboard.setData(ClipboardData(text: email));
+      if (mounted) AppSnack.success(context, context.l10n.portalEmailCopied);
+    },
+  );
+
+  /// One of the ways there are, filled where it is the first.
+  static Widget _way({
+    required Key key,
+    required bool filled,
+    required IconData icon,
+    required String label,
+    required VoidCallback? onPressed,
+  }) => filled
+      ? FilledButton.icon(key: key, icon: Icon(icon), label: Text(label), onPressed: onPressed)
+      : OutlinedButton.icon(key: key, icon: Icon(icon), label: Text(label), onPressed: onPressed);
+
   @override
   Widget build(BuildContext context) {
-    final workspace = widget.workspace;
-    final l = context.l10n;
+    final workspace = widget.workspace, contact = widget.contact;
     final signedIn = ref.watch(authStateProvider).value != null;
     // A membership can only be recognised on this server: the page's id
     // is that server's own workspace id.
@@ -108,81 +147,39 @@ class _SpaceOffersState extends ConsumerState<SpaceOffers> {
         (ref.watch(pendingAdmissionsProvider).value?.contains(workspace.id) ??
             false);
     final email = workspace.text('email').trim();
-    final contact = widget.contact;
-    Widget contactButton({required bool filled}) {
-      const icon = Icon(Icons.contact_support_outlined);
-      final label = Text(contact!.label);
-      return filled
-          ? FilledButton.icon(
-              key: const ValueKey('write-to-hosts'),
-              icon: icon,
-              label: label,
-              onPressed: contact.open,
-            )
-          : OutlinedButton.icon(
-              key: const ValueKey('write-to-hosts'),
-              icon: icon,
-              label: label,
-              onPressed: contact.open,
-            );
-    }
-
     final contactFirst = mine == null && (contact?.primary ?? false);
-    final joinIcon = Icon(
-      pending ? Icons.hourglass_top : Icons.person_add_outlined,
-    );
-    final joinLabel = Text(
-      pending ? l.portalRequestPending : l.portalRequestProfile,
-    );
-    final onJoin = unknown || _sending || pending ? null : _request;
+    final failed = mine == null && failure != null;
+    final ways = [
+      if (contactFirst) _contact(contact!, filled: true),
+      if (mine != null)
+        FilledButton.icon(
+          key: const ValueKey('portal-enter'),
+          icon: const Icon(Icons.login_rounded),
+          label: Text(context.l10n.portalEnterSpace),
+          onPressed: () => enterSpace(context, ref, mine),
+        )
+      else if (failed)
+        ReadFailureBanner(
+          error: failure,
+          onRetry: () => ref
+            ..invalidate(myWorkspacesProvider)
+            ..invalidate(pendingAdmissionsProvider),
+        )
+      else
+        _join(filled: !contactFirst, pending: pending, known: !unknown),
+      if (contact != null && !contactFirst) _contact(contact, filled: false),
+      if (contact == null && email.isNotEmpty) _copyEmail(email),
+    ];
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.sm,
-        children: [
-          if (contactFirst) contactButton(filled: true),
-          if (mine != null)
-            FilledButton.icon(
-              key: const ValueKey('portal-enter'),
-              icon: const Icon(Icons.login),
-              label: Text(l.portalEnterSpace),
-              onPressed: () => enterSpace(context, ref, mine),
-            )
-          else if (failure != null)
-            ReadFailureBanner(
-              error: failure,
-              onRetry: () => ref
-                ..invalidate(myWorkspacesProvider)
-                ..invalidate(pendingAdmissionsProvider),
-            )
-          else if (contactFirst)
-            OutlinedButton.icon(
-              key: const ValueKey('portal-request-membership'),
-              icon: joinIcon,
-              label: joinLabel,
-              onPressed: onJoin,
-            )
-          else
-            FilledButton.icon(
-              key: const ValueKey('portal-request-membership'),
-              icon: joinIcon,
-              label: joinLabel,
-              onPressed: onJoin,
-            ),
-          if (contact != null && !contactFirst) contactButton(filled: false),
-          if (contact == null && email.isNotEmpty)
-            TextButton.icon(
-              key: const ValueKey('portal-copy-email'),
-              icon: const Icon(Icons.copy_outlined),
-              label: Text(l.portalCopyEmail),
-              onPressed: () async {
-                await Clipboard.setData(ClipboardData(text: email));
-                if (!context.mounted) return;
-                AppSnack.success(context, l.portalEmailCopied);
-              },
-            ),
-        ],
+      padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s3, MeSpace.s4, MeSpace.s2),
+      child: LayoutBuilder(
+        builder: (context, room) => !failed && room.maxWidth >= MediaQuery.textScalerOf(context).scale(_beside)
+            ? Row(spacing: MeSpace.s2, children: [for (final way in ways) Expanded(child: way)])
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: MeSpace.s2,
+                children: ways,
+              ),
       ),
     );
   }

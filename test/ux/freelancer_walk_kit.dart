@@ -14,7 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../helpers/screens/demo_journeys.dart' show pumpDemo;
+import '../helpers/screens/demo_journeys.dart' show enterFromMyPlaces, pumpDemo;
 
 Future<void> _settle(WidgetTester tester) async {
   for (var i = 0; i < 20; i++) {
@@ -32,17 +32,8 @@ Future<void> walkKessler(WidgetTester tester, Size size) async {
     openHub: false,
     size: size,
   );
-  final router = GoRouter.of(tester.element(find.byType(Scaffold).first))
-    ..go('/me');
-  await _settle(tester);
-  final tile = find.byKey(const ValueKey('me-space-ws-10'));
-  await tester.scrollUntilVisible(
-    tile,
-    300,
-    scrollable: find.byType(Scrollable).first,
-  );
-  await tester.pump();
-  await tester.tap(tile);
+  final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
+  await enterFromMyPlaces(tester, 'ws-10');
   await _settle(tester);
 
   expect(

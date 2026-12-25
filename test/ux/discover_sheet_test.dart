@@ -177,7 +177,7 @@ void main() {
               ThemeData(brightness: Brightness.dark),
             ),
             themeMode: dark ? ThemeMode.dark : ThemeMode.light,
-            home: PublicWorkspaceView(workspace: _atelier, personal: true),
+            home: PublicWorkspaceView(workspace: _atelier, inPeek: true),
           ),
         ),
       );

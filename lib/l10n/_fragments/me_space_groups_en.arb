@@ -23,6 +23,10 @@
   "@meGroupMove": {
     "description": "Shown as a text in space row controls (me)."
   },
+  "meGroupMoveTitle": "Move to a group",
+  "@meGroupMoveTitle": {
+    "description": "The title over the groups a place can be moved to (me)."
+  },
   "meGroupEmptyOwn": "Move places here from their menu.",
   "@meGroupEmptyOwn": {
     "description": "Shown as a text in me spaces list (me)."

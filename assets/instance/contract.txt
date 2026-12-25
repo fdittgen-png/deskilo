@@ -680,7 +680,7 @@ constraint closure_days.closure_days_workspace_id_day_key UNIQUE (workspace_id, 
 constraint closure_days.closure_days_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint closure_days.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint closure_days.system_company_present CHECK ((company_id IS NOT NULL))
-constraint command_request.command_request_command_check CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text])))
+constraint command_request.command_request_command_check CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))
 constraint command_request.command_request_pkey PRIMARY KEY (workspace_id, request_id)
 constraint command_request.command_request_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint command_request.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -1291,14 +1291,23 @@ constraint einvoice_deliveries.einvoice_deliveries_workspace_id_fkey FOREIGN KEY
 constraint einvoice_deliveries.einvoice_deliveries_workspace_id_provider_account_hash_flow_key UNIQUE (workspace_id, provider, account_hash, flow_id)
 constraint einvoice_deliveries.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint einvoice_deliveries.system_company_present CHECK ((company_id IS NOT NULL))
-constraint einvoice_inbox.einvoice_inbox_check CHECK (((status = 'matched'::text) = (matched_event_id IS NOT NULL)))
 constraint einvoice_inbox.einvoice_inbox_check1 CHECK (((status = 'received'::text) = (decided_at IS NULL)))
+constraint einvoice_inbox.einvoice_inbox_check_reasons_check CHECK ((check_reasons <@ ARRAY['same_number'::text, 'tax_number'::text, 'pay_to'::text]))
+constraint einvoice_inbox.einvoice_inbox_credited_number_check CHECK ((char_length(credited_number) <= 200))
 constraint einvoice_inbox.einvoice_inbox_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
 constraint einvoice_inbox.einvoice_inbox_decided_by_fkey FOREIGN KEY (decided_by) REFERENCES members(id)
 constraint einvoice_inbox.einvoice_inbox_document_hash_check CHECK ((document_hash ~ '^[0-9a-f]{64}$'::text))
 constraint einvoice_inbox.einvoice_inbox_document_type_check CHECK (((char_length(document_type) >= 1) AND (char_length(document_type) <= 10)))
+constraint einvoice_inbox.einvoice_inbox_file_has_original CHECK (((origin <> 'file'::text) OR ((source_xml IS NOT NULL) AND (syntax IS NOT NULL) AND (document_hash IS NOT NULL))))
 constraint einvoice_inbox.einvoice_inbox_invoice_number_check CHECK (((char_length(invoice_number) >= 1) AND (char_length(invoice_number) <= 200)))
+constraint einvoice_inbox.einvoice_inbox_lines_check CHECK ((jsonb_typeof(lines) = 'array'::text))
+constraint einvoice_inbox.einvoice_inbox_linked_has_source CHECK (((origin <> 'linked'::text) OR ((source_invoice_id IS NOT NULL) AND (link_id IS NOT NULL) AND (lines IS NOT NULL))))
+constraint einvoice_inbox.einvoice_inbox_matched_by CHECK ((((matched_event_id IS NULL) OR (status = 'matched'::text)) AND ((status <> 'matched'::text) OR (matched_event_id IS NOT NULL) OR (source_invoice_id IS NOT NULL))))
 constraint einvoice_inbox.einvoice_inbox_matched_event_id_fkey FOREIGN KEY (matched_event_id) REFERENCES events(id)
+constraint einvoice_inbox.einvoice_inbox_order_reference_check CHECK ((char_length(order_reference) <= 120))
+constraint einvoice_inbox.einvoice_inbox_origin_check CHECK ((origin = ANY (ARRAY['file'::text, 'linked'::text])))
+constraint einvoice_inbox.einvoice_inbox_original_whole CHECK ((((source_xml IS NULL) = (document_hash IS NULL)) AND ((source_xml IS NULL) = (syntax IS NULL))))
+constraint einvoice_inbox.einvoice_inbox_pay_to_check CHECK ((jsonb_typeof(pay_to) = 'object'::text))
 constraint einvoice_inbox.einvoice_inbox_pkey PRIMARY KEY (id)
 constraint einvoice_inbox.einvoice_inbox_reject_reason_check CHECK ((char_length(reject_reason) <= 500))
 constraint einvoice_inbox.einvoice_inbox_source_xml_check CHECK (((char_length(source_xml) >= 1) AND (char_length(source_xml) <= 5000000)))
@@ -1666,6 +1675,13 @@ constraint invoice_line_tracks.invoice_line_tracks_tracks_check CHECK (((jsonb_t
 constraint invoice_line_tracks.invoice_line_tracks_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint invoice_line_tracks.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint invoice_line_tracks.system_company_present CHECK ((company_id IS NOT NULL))
+constraint invoice_link_deliveries.invoice_link_deliveries_invoice_id_fkey FOREIGN KEY (invoice_id) REFERENCES invoices(id) ON DELETE CASCADE
+constraint invoice_link_deliveries.invoice_link_deliveries_invoice_id_link_id_key UNIQUE (invoice_id, link_id)
+constraint invoice_link_deliveries.invoice_link_deliveries_pkey PRIMARY KEY (id)
+constraint invoice_link_deliveries.invoice_link_deliveries_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint invoice_link_deliveries.invoice_link_deliveries_workspace_id_request_id_key UNIQUE (workspace_id, request_id)
+constraint invoice_link_deliveries.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint invoice_link_deliveries.system_company_present CHECK ((company_id IS NOT NULL))
 constraint invoice_match_history.invoice_match_history_op_check CHECK ((op = ANY (ARRAY['insert'::text, 'update'::text, 'delete'::text, 'status'::text, 'start'::text])))
 constraint invoice_match_history.invoice_match_history_pkey PRIMARY KEY (id)
 constraint invoice_match_history.invoice_match_history_subject_check CHECK ((subject = ANY (ARRAY['match'::text, 'part'::text, 'event'::text, 'history'::text])))
@@ -5615,6 +5631,7 @@ routine public.delete_revoked_badge(p_badge_id uuid) -> void | function | define
 routine public.delete_site(p_site_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:655bbbf503a5
 routine public.delete_workspace_template(p_template_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:9df2586e6a5e
 routine public.deliver_goods_v1(p_workspace_id uuid, p_source_kind text, p_source_id uuid, p_lines jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:14647c26c851
+routine public.deliver_linked_invoice_v1(p_invoice_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:cee3792de658
 routine public.deploy_entities(p_from uuid, p_to uuid, p_entities text[]) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7ad66808509d
 routine public.deployable_entities() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:f7ebbed8fedf
 routine public.deployment_direction(p_from uuid, p_to uuid) -> text | function | definer | stable | exec:service_role | body:cb650fe1e2aa
@@ -5673,8 +5690,10 @@ routine public.edit_message(p_kind text, p_message_id uuid, p_body text) -> void
 routine public.effective_payment_terms(p_member_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7541cf6a1fbe
 routine public.effective_validation_policy(p_workspace_id uuid, p_type text) -> SETOF validation_policies | function | invoker | stable | exec:service_role | body:6c45fe6093c5
 routine public.einvoice_account_address(p_base_url text) -> text | function | invoker | immutable | exec:service_role | body:b15609287491
+routine public.einvoice_account_form(p_number text, p_bank text) -> text | function | invoker | immutable | exec:service_role | body:4fd0c2275c6d
+routine public.einvoice_account_to_pay(p_entry einvoice_inbox) -> text | function | definer | stable | exec:service_role | body:f72feee4f8ff
 routine public.einvoice_address_refusal(p_scheme text, p_id text, p_stored_scheme text, p_stored_id text) -> text | function | invoker | immutable | exec:service_role | body:0692be8ea7ef
-routine public.einvoice_aside_reason(p_workspace_id uuid, p_parsed jsonb) -> text | function | definer | stable | exec:service_role | body:ee56f6877c33
+routine public.einvoice_aside_reason(p_workspace_id uuid, p_parsed jsonb) -> text | function | definer | stable | exec:service_role | body:6e59e0c4b7da
 routine public.einvoice_company_keys(p_vat_ids text[], p_legal_ids text[]) -> text[] | function | invoker | immutable | exec:service_role | body:4bff4e92e18c
 routine public.einvoice_config_is_secret(p_key text) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:7b9035a41e2d
 routine public.einvoice_credentials_resolved(p_workspace_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:77e05a44c17e
@@ -5684,12 +5703,26 @@ routine public.einvoice_delivery_open_to_file(p_delivery_id uuid) -> einvoice_de
 routine public.einvoice_delivery_unreadable_v1(p_delivery_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b08ecbfefeda
 routine public.einvoice_delivery_xml(p_delivery einvoice_deliveries) -> text | function | invoker | stable | exec:service_role | body:db226bb8a62a
 routine public.einvoice_document_accepted(p_phase text, p_verdict jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:eafb190010a5
-routine public.einvoice_inbox_file_v1(p_inbox_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ec3611eb37c9
-routine public.einvoice_inbox_take(p_workspace_id uuid, p_syntax text, p_xml text, p_parsed jsonb, p_compare boolean, OUT inbox_id uuid, OUT outcome text) -> record | function | definer | volatile | exec:service_role | body:6767b692863d
+routine public.einvoice_entry_accounts(p_entry einvoice_inbox) -> text[] | function | invoker | stable | exec:service_role | body:d9d16a06a10c
+routine public.einvoice_entry_credited_bill(p_entry einvoice_inbox) -> uuid | function | definer | stable | exec:service_role | body:7472c4ed9ff5
+routine public.einvoice_entry_follow_approval() -> trigger | function | definer | volatile | exec:service_role | body:b9a7bc154dec
+routine public.einvoice_entry_follow_link() -> trigger | function | definer | volatile | exec:service_role | body:7d298ebf7285
+routine public.einvoice_entry_held(p_entry einvoice_inbox, p_event_id uuid) -> boolean | function | definer | stable | exec:service_role | body:772effa265d1
+routine public.einvoice_entry_order(p_entry einvoice_inbox) -> jsonb | function | definer | stable | exec:service_role | body:048061d7c3ce
+routine public.einvoice_file_accounts(p_xml text) -> text[] | function | invoker | stable | exec:service_role | body:d3a67678e9c7
+routine public.einvoice_file_agrees_on_account(p_xml text, p_pay_to jsonb) -> boolean | function | invoker | stable | exec:service_role | body:fcdabee48cbf
+routine public.einvoice_inbox_entry_v1(p_inbox_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b9fb4b84ff26
+routine public.einvoice_inbox_file_v1(p_inbox_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d6d324dcd19a
+routine public.einvoice_inbox_put_linked(p_invoice invoices, p_buyer uuid, p_link_id uuid) -> void | function | definer | volatile | exec:service_role | body:10659ff24227
+routine public.einvoice_inbox_rights(p_workspace_id uuid, OUT files boolean, OUT linked boolean) -> record | function | definer | stable | exec:service_role | body:c55bc4781ab3
+routine public.einvoice_inbox_same_content(p_entry einvoice_inbox, p_parsed jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:9afa7fdae639
+routine public.einvoice_inbox_same_number(p_workspace_id uuid, p_parsed jsonb, p_supplier_id uuid) -> SETOF einvoice_inbox | function | definer | stable | exec:service_role | body:98f8cb252192
+routine public.einvoice_inbox_take(p_workspace_id uuid, p_syntax text, p_xml text, p_parsed jsonb, p_compare boolean, OUT inbox_id uuid, OUT outcome text) -> record | function | definer | volatile | exec:service_role | body:904e5efe8037
 routine public.einvoice_match_candidates(p_inbox_id uuid) -> TABLE(event_id uuid, filed_on date, category text, note text, amount_cents bigint, status text) | function | definer | stable | exec:authenticated,service_role | body:6bb909710ea4
 routine public.einvoice_may_read_original(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:ed9d35aacbbc
-routine public.einvoice_originals_v1(p_workspace_id uuid, p_after_table text, p_after_id uuid, p_limit integer) -> TABLE(record_table text, record_id uuid, kind text) | function | definer | stable | exec:authenticated,service_role | body:1f2dbff01399
+routine public.einvoice_originals_v1(p_workspace_id uuid, p_after_table text, p_after_id uuid, p_limit integer) -> TABLE(record_table text, record_id uuid, kind text) | function | definer | stable | exec:authenticated,service_role | body:485e874a66de
 routine public.einvoice_own_company_v1(p_workspace_id uuid, p_vat_id text, p_legal_id text) -> boolean | function | definer | stable | exec:service_role | body:19708a170d21
+routine public.einvoice_pay_to_accounts(p_pay_to jsonb) -> text[] | function | invoker | immutable | exec:service_role | body:108ccd197b33
 routine public.einvoice_read_by_another(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:b29f6a264fc3
 routine public.einvoice_receive_claim_v1(p_run uuid, p_lease_seconds integer) -> TABLE(workspace_id uuid, lease_token uuid, config jsonb, read_position timestamp with time zone, search_cursor text, undelivered jsonb, server_now timestamp with time zone) | function | definer | volatile | exec:service_role | body:97311ce91e99
 routine public.einvoice_receive_finish_v1(p_workspace_id uuid, p_lease_token uuid, p_result jsonb) -> boolean | function | definer | volatile | exec:service_role | body:69b6319faa12
@@ -5934,6 +5967,7 @@ routine public.invoice_line_net_cents(p_line jsonb) -> bigint | function | invok
 routine public.invoice_line_tracks_frozen_guard() -> trigger | function | invoker | volatile | exec:service_role | body:080930b693d8
 routine public.invoice_lines_for(p_member_id uuid, p_period text) -> jsonb | function | definer | stable | exec:service_role | body:3dca36f74a45
 routine public.invoice_lines_for(p_member_id uuid, p_period text, p_kind text) -> jsonb | function | definer | stable | exec:service_role | body:4ab86eeb0aaa
+routine public.invoice_link_deliveries_v1(p_workspace_id uuid) -> TABLE(invoice_id uuid, delivered_at timestamp with time zone) | function | definer | stable | exec:authenticated,service_role | body:cd71d25ab8b0
 routine public.invoice_match_blocker(p_invoice uuid) -> text | function | definer | stable | exec:service_role | body:6002dc9d4b2e
 routine public.invoice_match_event_status_at(p_event_id uuid, p_cutoff timestamp with time zone) -> text | function | definer | stable | exec:service_role | body:3b256535288c
 routine public.invoice_match_history_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:1234672ab8da
@@ -6102,9 +6136,10 @@ routine public.level_visible(p_level uuid) -> boolean | function | definer | sta
 routine public.lexicon_allowed_keys() -> TABLE(key text, placeholders text[]) | function | invoker | stable | exec:authenticated,service_role | body:f89ae9a15f49
 routine public.link_bank_line_payout_v1(p_line_id uuid, p_payout_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d54f8dbe4898
 routine public.link_new_record_by_code_v1(p_workspace_id uuid, p_kind text, p_code text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:80ced88d5a3b
-routine public.link_purchase_source_v1(p_workspace_id uuid, p_purchase_id uuid, p_source_kind text, p_source_id uuid, p_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ab220816c28f
+routine public.link_purchase_source_v1(p_workspace_id uuid, p_purchase_id uuid, p_source_kind text, p_source_id uuid, p_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:859cafa3fa8e
 routine public.link_purchase_to_order_v1(p_workspace_id uuid, p_purchase_id uuid, p_order_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1351cc277140
 routine public.link_service_fulfilment_invoice_v1(p_workspace_id uuid, p_fulfilment_id uuid, p_invoice_id uuid, p_line_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b1484a639483
+routine public.linked_invoice_lines(p_invoice invoices) -> jsonb | function | definer | stable | exec:service_role | body:1d185297bce2
 routine public.linked_rentals_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ea8ca34257cc
 routine public.list_all_workspaces() -> TABLE(id uuid, name text, environment text, pair_id uuid, member_count bigint, owner_count bigint, is_member boolean) | function | definer | stable | exec:authenticated,service_role | body:ad87ae14c060
 routine public.list_mcp_eligibility_requests() -> TABLE(request_id uuid, local_user_id uuid, email text, revision integer, requested_at timestamp with time zone) | function | definer | stable | exec:authenticated,service_role | body:bc03809b5ee0
@@ -6136,7 +6171,7 @@ routine public.match_bank_line_supplier_credit_v1(p_line_id uuid, p_credit_id uu
 routine public.match_bank_line_v1(p_line_id uuid, p_invoice_id uuid, p_resolution text, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:77672486b542
 routine public.match_credit_taken_by(p_event_id uuid) -> text | function | definer | stable | exec:service_role | body:12f7e0c882a6
 routine public.match_credit_waits(p_ledger_id uuid) -> boolean | function | definer | stable | exec:service_role | body:36f6d1a32cc1
-routine public.match_einvoice(p_inbox_id uuid, p_event_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:6ac76b36f56c
+routine public.match_einvoice(p_inbox_id uuid, p_event_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:e9cec73f5017
 routine public.match_invoice(p_invoice_id uuid, p_payment_ledger_id uuid, p_resolution text, p_note text, p_amount_cents integer) -> void | function | definer | volatile | exec:authenticated,service_role | body:f8a8056a6729
 routine public.match_invoice_part(p_actor members, p_invoice_id uuid, p_payment_ledger_id uuid, p_resolution text, p_note text, p_amount_cents integer, p_claim_source uuid) -> void | function | definer | volatile | exec:service_role | body:5ac171301581
 routine public.match_purchase_commitments_v1(p_workspace_id uuid, p_purchase_id uuid, p_revision integer, p_matches jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f70b676c0780
@@ -6477,7 +6512,7 @@ routine public.my_settings(p_workspace uuid) -> jsonb | function | definer | sta
 routine public.my_starred_messages() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6910f2684291
 routine public.my_visibility() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c2c7385c78e7
 routine public.my_visibility_network_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:780dba879d48
-routine public.my_waiting_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:573765cdaa49
+routine public.my_waiting_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8456d456dff9
 routine public.my_workspace_applications(p_before_at timestamp with time zone, p_before_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dce9aefcef2b
 routine public.my_workspace_hosts_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fd101ad4aefc
 routine public.my_workspace_inbox_v1(p_before_at timestamp with time zone, p_before_key text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c3dd6d3ba4e1
@@ -6702,8 +6737,10 @@ routine public.profiles_auth_locale() -> trigger | function | definer | volatile
 routine public.profiles_default_workspace_ref() -> trigger | function | definer | volatile | exec:service_role | body:8ca04a9d8556
 routine public.project_bill_line(title text, e project_entries) -> jsonb | function | invoker | stable | exec:service_role | body:a217f3c0ad50
 routine public.project_book_readable_by(p_member_id uuid) -> boolean | function | definer | stable | exec:service_role | body:710349739b5f
+routine public.project_draft_answer(w uuid, draft uuid) -> jsonb | function | invoker | stable | exec:service_role | body:d402eb62a42d
+routine public.project_fields_check(w uuid, op text, data jsonb) -> void | function | invoker | stable | exec:service_role | body:db0c5d1414d1
 routine public.project_schedule_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:44957ec638fa
-routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6bd8696229c9
+routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:378e7303aeab
 routine public.propose_price_negotiation(p_member_id uuid, p_fee_cents integer, p_overage_fee_cents integer, p_discount_percent numeric, p_note text, p_valid_from date, p_subscription_pct integer, p_items jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:629fe93a2903
 routine public.protect_enrolled_installation() -> trigger | function | invoker | volatile | exec: | body:1bfa66ade934
 routine public.protect_federation_history() -> trigger | function | invoker | volatile | exec: | body:c94e1c8518c3
@@ -6744,7 +6781,7 @@ routine public.purchase_approval_eligible(p_workspace_id uuid, p_member_id uuid)
 routine public.purchase_approval_page_v1(p_workspace_id uuid, p_after_created timestamp with time zone, p_after_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:afd6084e1b29
 routine public.purchase_bank_lines_v1(p_workspace_id uuid, p_purchase_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:883b2ad01860
 routine public.purchase_billed_net_cents(p_purchase_id uuid) -> bigint | function | definer | stable | exec:service_role | body:eeaf024bcdf4
-routine public.purchase_bridge_expense(p_event events) -> uuid | function | definer | volatile | exec:service_role | body:0f3850d27cee
+routine public.purchase_bridge_expense(p_event events) -> uuid | function | definer | volatile | exec:service_role | body:98ac3d6d4aaa
 routine public.purchase_check_rates(p_purchase_id uuid) -> void | function | definer | stable | exec:service_role | body:78c805f63cc5
 routine public.purchase_commitment_matches_guard() -> trigger | function | invoker | volatile | exec:service_role | body:b34b8aa95a2b
 routine public.purchase_commitment_page_v1(p_workspace_id uuid, p_lease_id uuid, p_before date, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:296eb99c3b59
@@ -6760,7 +6797,7 @@ routine public.purchase_expense_event_bridge() -> trigger | function | definer |
 routine public.purchase_expense_event_stamp() -> trigger | function | invoker | volatile | exec:service_role | body:10b0109747a5
 routine public.purchase_expense_event_state() -> trigger | function | definer | volatile | exec:service_role | body:f22428af16bf
 routine public.purchase_gross_functional(p_purchase_id uuid, p_member_id uuid) -> bigint | function | definer | stable | exec:service_role | body:1e2776aeaf54
-routine public.purchase_inbox_match_link() -> trigger | function | definer | volatile | exec:service_role | body:4c5506576f93
+routine public.purchase_inbox_match_link() -> trigger | function | definer | volatile | exec:service_role | body:b812d8a0d69e
 routine public.purchase_lines_guard() -> trigger | function | definer | volatile | exec:service_role | body:4027b9abb41d
 routine public.purchase_needs_other_payer(p_ob purchase_obligations, p_member_id uuid) -> boolean | function | definer | stable | exec:service_role | body:17ab3bbff477
 routine public.purchase_obligation_credit_link() -> trigger | function | definer | volatile | exec:service_role | body:72014b7ada91
@@ -6875,7 +6912,7 @@ routine public.register_my_nfc_badge(p_workspace_id uuid, p_uid text, p_label te
 routine public.register_nfc_badge(p_workspace_id uuid, p_member_id uuid, p_uid text, p_label text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:ab8f791d3d32
 routine public.register_public_directory(p_origin text, p_key text) -> void | function | definer | volatile | exec:authenticated,service_role | body:8e68c4d88fab
 routine public.reject_customer_subject() -> trigger | function | definer | volatile | exec:service_role | body:ad993b61b659
-routine public.reject_einvoice(p_inbox_id uuid, p_reason text) -> void | function | definer | volatile | exec:authenticated,service_role | body:1664f7f4a9ef
+routine public.reject_einvoice(p_inbox_id uuid, p_reason text) -> void | function | definer | volatile | exec:authenticated,service_role | body:b96a4d470f1e
 routine public.release_accounting_refresh_lease(p_connection_id uuid, p_holder text) -> void | function | definer | volatile | exec:service_role | body:da04280e64af
 routine public.release_dunning_hold(p_invoice_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:2de18bb4860c
 routine public.release_hmrc_submission(p_declaration_id uuid, p_holder text, p_sent boolean) -> void | function | definer | volatile | exec:service_role | body:874a88020fb2
@@ -7839,6 +7876,7 @@ routine public.supplier_party_members_v1(p_workspace_id uuid) -> jsonb | functio
 routine public.supplier_party_unlink_v1(p_supplier_id uuid, p_expected_person_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8b0890db6ec4
 routine public.supplier_payables_page_v1(p_workspace_id uuid, p_supplier_id uuid, p_after_created timestamp with time zone, p_after_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7ad940b7a493
 routine public.supplier_payment_term_days(p_supplier_id uuid) -> integer | function | definer | stable | exec:authenticated,service_role | body:e9bbbb168b70
+routine public.supplier_record_has_tax_number(p_workspace_id uuid, p_supplier_id uuid, p_vat_id text) -> boolean | function | definer | stable | exec:service_role | body:e9872f72a633
 routine public.supplier_tax_identifier(p_raw text) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:7ee1c14ed5c0
 routine public.suppliers_payment_term_profile_follow() -> trigger | function | definer | volatile | exec:service_role | body:22bd8549bcdc
 routine public.suppliers_person_by_command() -> trigger | function | invoker | volatile | exec:service_role | body:7f14ed3bcedd
@@ -7900,6 +7938,7 @@ routine public.take_on_withdrawn(p_workspace uuid, p_kind text, p_ids uuid[]) ->
 routine public.take_on_write(p_row take_on_rows) -> uuid | function | definer | volatile | exec:service_role | body:14f8685c7906
 routine public.take_on_write_item(p_row take_on_rows) -> uuid | function | definer | volatile | exec:service_role | body:4356afeb690a
 routine public.take_on_write_stock(p_row take_on_rows) -> uuid | function | definer | volatile | exec:service_role | body:99c252f85cee
+routine public.take_over_einvoice_v1(p_workspace_id uuid, p_inbox_id uuid, p_payload jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2371e7c05f24
 routine public.tax_reference(p_domain text, p_country text, p_on date) -> TABLE(id uuid, domain text, country text, key text, valid_from date, valid_to date, value jsonb, source text, confirmed boolean) | function | definer | stable | exec:authenticated,service_role | body:7a175f70fb39
 routine public.tax_reference_code_refusal(p_domain text, p_value jsonb, p_stored jsonb) -> text | function | invoker | stable | exec:service_role | body:7994378ada0a
 routine public.tax_reference_history(p_domain text, p_country text, p_key text) -> TABLE(id uuid, domain text, country text, key text, valid_from date, valid_to date, value jsonb, source text, confirmed boolean) | function | definer | stable | exec:authenticated,service_role | body:6d2fb6df5d0a
@@ -8498,6 +8537,7 @@ trigger invoice_issue_notices.zz_system_columns_stamp CREATE TRIGGER zz_system_c
 trigger invoice_line_tracks.invoice_line_tracks_frozen CREATE TRIGGER invoice_line_tracks_frozen BEFORE DELETE OR UPDATE ON public.invoice_line_tracks FOR EACH ROW EXECUTE FUNCTION invoice_line_tracks_frozen_guard()
 trigger invoice_line_tracks.posted_rows_no_truncate CREATE TRIGGER posted_rows_no_truncate BEFORE TRUNCATE ON public.invoice_line_tracks FOR EACH STATEMENT EXECUTE FUNCTION posted_rows_no_truncate()
 trigger invoice_line_tracks.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.invoice_line_tracks FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger invoice_link_deliveries.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.invoice_link_deliveries FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger invoice_match_history.invoice_match_history_append_only CREATE TRIGGER invoice_match_history_append_only BEFORE DELETE OR UPDATE ON public.invoice_match_history FOR EACH ROW EXECUTE FUNCTION invoice_match_history_append_only()
 trigger invoice_match_history.posted_rows_no_truncate CREATE TRIGGER posted_rows_no_truncate BEFORE TRUNCATE ON public.invoice_match_history FOR EACH STATEMENT EXECUTE FUNCTION posted_rows_no_truncate()
 trigger invoice_match_history.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.invoice_match_history FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -8741,6 +8781,7 @@ trigger public_person_cards.zz_system_columns_stamp CREATE TRIGGER zz_system_col
 trigger public_workspace_cards.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.public_workspace_cards FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger purchase_commitment_matches.purchase_commitment_matches_guard CREATE TRIGGER purchase_commitment_matches_guard BEFORE DELETE OR UPDATE ON public.purchase_commitment_matches FOR EACH ROW EXECUTE FUNCTION purchase_commitment_matches_guard()
 trigger purchase_commitment_matches.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.purchase_commitment_matches FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger purchase_documents.einvoice_entry_follow_approval CREATE TRIGGER einvoice_entry_follow_approval AFTER UPDATE OF state ON public.purchase_documents FOR EACH ROW WHEN (((new.state = 'approved'::text) AND (old.state <> 'approved'::text))) EXECUTE FUNCTION einvoice_entry_follow_approval()
 trigger purchase_documents.purchase_documents_guard CREATE TRIGGER purchase_documents_guard BEFORE UPDATE ON public.purchase_documents FOR EACH ROW EXECUTE FUNCTION purchase_documents_guard()
 trigger purchase_documents.purchase_documents_reference_unique CREATE TRIGGER purchase_documents_reference_unique BEFORE INSERT OR UPDATE OF original_reference, supplier_id, kind ON public.purchase_documents FOR EACH ROW EXECUTE FUNCTION purchase_documents_reference_unique()
 trigger purchase_documents.purchase_rate_required CREATE TRIGGER purchase_rate_required BEFORE UPDATE OF state ON public.purchase_documents FOR EACH ROW EXECUTE FUNCTION purchase_rate_required()
@@ -8768,6 +8809,7 @@ trigger purchase_requests.zz_system_columns_stamp CREATE TRIGGER zz_system_colum
 trigger purchase_settlement_allocations.purchase_allocation_credit_check CREATE TRIGGER purchase_allocation_credit_check BEFORE INSERT ON public.purchase_settlement_allocations FOR EACH ROW EXECUTE FUNCTION purchase_allocation_credit_check()
 trigger purchase_settlement_allocations.purchase_allocations_guard CREATE TRIGGER purchase_allocations_guard BEFORE DELETE OR UPDATE ON public.purchase_settlement_allocations FOR EACH ROW EXECUTE FUNCTION purchase_allocations_guard()
 trigger purchase_settlement_allocations.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.purchase_settlement_allocations FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger purchase_sources.einvoice_entry_follow_link CREATE TRIGGER einvoice_entry_follow_link BEFORE INSERT ON public.purchase_sources FOR EACH ROW WHEN ((new.source_kind = 'inbox'::text)) EXECUTE FUNCTION einvoice_entry_follow_link()
 trigger purchase_sources.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.purchase_sources FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger purchase_supplier_credits.purchase_supplier_credits_guard CREATE TRIGGER purchase_supplier_credits_guard BEFORE UPDATE ON public.purchase_supplier_credits FOR EACH ROW EXECUTE FUNCTION purchase_supplier_credits_guard()
 trigger purchase_supplier_credits.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.purchase_supplier_credits FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()

@@ -11,6 +11,7 @@ export 'src/growing.dart';
 export 'src/look.dart';
 export 'src/plan_chart.dart';
 export 'src/schedule_board.dart';
+export 'src/tile_shape.dart';
 export 'src/toolbar.dart';
 export 'src/words.dart';
 export 'src/words_and_button.dart';

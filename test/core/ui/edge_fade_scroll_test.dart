@@ -53,6 +53,31 @@ void main() {
             'there was more');
   });
 
+  testWidgets('a row brought to a place as it opens stays there when it '
+      'begins to fade', (tester) async {
+    final controller = ScrollController();
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Center(
+          child: SizedBox(
+            width: 300,
+            height: 40,
+            child: EdgeFadeScroll(
+              controller: controller,
+              child: const SizedBox(width: 2000, height: 40),
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(_fade, findsNothing);
+    controller.jumpTo(600);
+    await tester.pumpAndSettle();
+    expect(_fade, findsOneWidget);
+    expect(controller.offset, 600);
+  });
+
   testWidgets('scrolled to the end, the fade moves to the side there is '
       'still content on', (tester) async {
     await pumpRow(tester, 8);

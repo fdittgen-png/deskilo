@@ -67,8 +67,8 @@ Dans ce chapitre :
 - [Rejoindre un espace](help:user.start.join)
 - [Créer un espace](help:user.start.create)
 - [Trouver un espace](help:user.start.find)
-- [Moi : votre accueil et vos espaces](help:user.me.home)
-- [Mettre de l'ordre dans vos espaces](help:user.me.organise)
+- [Moi : votre journée et vos lieux](help:user.me.home)
+- [Mettre de l'ordre dans vos lieux](help:user.me.organise)
 - [Profils : un compte, plusieurs espaces](help:user.profile.profiles)
 - [S'orienter dans l'application](help:user.start.navigation)
 - [La carte Premiers pas et les astuces](help:user.start.get-started)
@@ -173,7 +173,7 @@ Vous voulez savoir ce qui vous suit d'un espace à l'autre, et pourquoi l'applic
 - Un espace conservé sur un autre serveur demande un compte sur ce serveur. L'ouvrir change de serveur et vous demande de vous y connecter ; votre compte sur le premier serveur reste tel quel.
 - Changer de serveur vous déconnecte, parce que votre compte réside sur le serveur que vous quittez.
 
-**Voir aussi:** [Créer un compte ou se connecter](help:user.start.account) · [Moi : votre accueil et vos espaces](help:user.me.home) · [Votre propre serveur](help:user.backend.server)
+**Voir aussi:** [Créer un compte ou se connecter](help:user.start.account) · [Moi : votre journée et vos lieux](help:user.me.home) · [Votre propre serveur](help:user.backend.server)
 
 ### Réinitialiser un mot de passe oublié
 
@@ -235,7 +235,7 @@ On vous a donné un identifiant d'espace, un QR code ou un message d'invitation,
 
 **Étapes**
 
-1. Connectez-vous, puis touchez **Rejoindre avec un code** sur [Moi](app:/me). Depuis l'écran de connexion, **Rejoindre sur invitation** vous y mène dès que vous avez un compte.
+1. Connectez-vous et ouvrez [Mes lieux](app:/me/spaces), puis choisissez **Rejoindre avec un code**. Un nouveau compte trouve **J'ai un code d'invitation** sur sa première page. Depuis l'écran de connexion, **Rejoindre sur invitation** vous y mène dès que vous avez un compte.
 2. Sur **Bienvenue sur DesKilo**, laissez **Rejoindre un espace** sélectionné.
 3. Saisissez l'identifiant de l'espace dans **Code d'invitation**, ou collez tout le message d'invitation : l'identifiant est trouvé automatiquement. **Coller** le lit dans le presse-papiers, et **Scanner un QR code** ouvre l'appareil photo sur un code imprimé.
 4. Touchez **Vérifier l’invitation**. La carte **Vérifiez avant d’adhérer** indique l'espace, son serveur, le rôle proposé et si un administrateur doit approuver.
@@ -249,7 +249,7 @@ On vous a donné un identifiant d'espace, un QR code ou un message d'invitation,
 - Dans un navigateur, l'appareil photo ne peut pas scanner : saisissez l'identifiant ou collez le message à la place.
 - Si la carte indique un autre serveur, **Utiliser ce serveur** y bascule cet appareil.
 
-**Voir aussi:** [L'identifiant de l'espace](help:user.workspace.code) · [Moi : votre accueil et vos espaces](help:user.me.home)
+**Voir aussi:** [L'identifiant de l'espace](help:user.workspace.code) · [Moi : votre journée et vos lieux](help:user.me.home)
 
 ### Créer un espace
 
@@ -261,7 +261,7 @@ Vous dirigez une petite entreprise ou animez une communauté et voulez un espace
 
 **Étapes**
 
-1. Ouvrez [Créer un espace](app:/onboarding) depuis **Créer une entreprise** sur [Moi](app:/me).
+1. Ouvrez [Créer un espace](app:/onboarding), ou choisissez **Créer une entreprise** dans le menu à trois points de [Mes lieux](app:/me/spaces).
 2. Répondez à chaque écran et touchez **Suivant**. Les parties ci-dessous disent ce que chacun demande ; **Retour** garde votre saisie.
 3. Sur le dernier écran, lisez ce qui va être créé et touchez **Créer l'espace**.
 
@@ -327,82 +327,81 @@ Lisez le nom, le lieu, l'activité, votre réponse sur la TVA, le plan, et les l
 
 **Public:** Tout le monde
 
-Vous n'avez pas de code mais aimeriez trouver un espace près de chez vous. Les espaces qui publient une page figurent dans un annuaire public.
+Vous n'avez pas de code mais aimeriez trouver un lieu près de chez vous. Les entreprises qui publient une page figurent dans un annuaire public.
 
 ![](assets/help/images/user-start-find.fr.b13625c10.jpg)
 
 **Étapes**
 
-1. Touchez **Trouver un espace de travail** sur l'écran de connexion, ou ouvrez **Découvrir** sur [Moi](app:/me).
-2. Saisissez un nom ou un lieu dans **Rechercher des espaces**.
-3. Passez de la **Carte** à la **Liste** avec le bouton en haut.
-4. Choisissez **Voir** sur une fiche pour lire sa page publique. Les actions proposées dépendent de ce que l’entreprise prend en charge ; **Demander à rejoindre** sollicite une adhésion et **Entrer** ouvre une entreprise dont vous faites déjà partie.
+1. Touchez **Trouver un lieu** sur l'écran de connexion, ou ouvrez [Découvrir](app:/me/discover) dans Moi.
+2. Saisissez une ville, un service ou un nom dans le champ de recherche en haut.
+3. Choisissez un type d'entreprise sur la ligne en dessous, ou gardez **Tous les types**. Au bout de la ligne du dessus, **Enregistrés** n'affiche que les lieux que vous avez gardés, et **Filtres** sert à choisir les équipements et l'accessibilité.
+4. Passez de la **Liste** à la **Carte** et inversement.
+5. Touchez un lieu pour lire sa page publique. Sur un grand écran, elle s’ouvre à côté de la liste. Les actions proposées dépendent de ce que l’entreprise prend en charge ; **Demander à rejoindre** sollicite une adhésion et **Entrer** ouvre une entreprise dont vous faites déjà partie.
 
-Les fiches montrent les équipements, l’accessibilité et les horaires habituels publiés, avec l’image, le lieu et le type d’activité. La page regroupe ces mêmes informations, la présentation, les informations complémentaires et les moyens de contact. **Non publié** signifie inconnu : cela ne veut pas dire qu’un équipement est absent ou que le lieu est inaccessible. Les horaires utilisent le fuseau de l’entreprise et ne garantissent pas une disponibilité réelle. Si l’actualisation échoue, un avis signale les informations conservées et **Réessayer** interroge à nouveau la même source.
+De chaque lieu, vous voyez l’image, l’emplacement et le type d’activité. Sa page regroupe les informations publiées : la présentation, les équipements, l’accessibilité, les horaires habituels, les informations complémentaires et les moyens de contact. **Non publié** signifie inconnu : cela ne veut pas dire qu’un équipement est absent ou que le lieu est inaccessible. Les horaires utilisent le fuseau de l’entreprise et ne garantissent pas une disponibilité réelle. Si l’actualisation échoue, un avis signale les informations conservées et **Réessayer** interroge à nouveau la même source.
 
-**Filtres** affine Discover selon ce que les entreprises publient : équipements et accessibilité, avec le type d’entreprise et les mots saisis. Choisissez les points qui vous importent ; une entreprise n’apparaît que si elle les publie tous. Une entreprise qui ne publie rien sur un point n’apparaît pas pour ce critère, car ce qui n’est pas publié est inconnu. Si un annuaire ne sait pas filtrer selon ces critères, un avis dit qu’il n’a pas été interrogé : ses entreprises manquent au résultat, elles n’en sont pas absentes. Votre recherche, vos filtres et votre sélection restent quand vous ouvrez une page puis revenez, ou quand vous changez d’onglet et revenez.
+**Filtres** affine Découvrir selon ce que les entreprises publient : équipements et accessibilité, avec le type d’entreprise et les mots saisis. Choisissez les points qui vous importent ; une entreprise n’apparaît que si elle les publie tous. Une entreprise qui ne publie rien sur un point n’apparaît pas pour ce critère, car ce qui n’est pas publié est inconnu. Si un annuaire ne sait pas filtrer selon ces critères, un avis dit qu’il n’a pas été interrogé : ses entreprises manquent au résultat, elles n’en sont pas absentes. Votre recherche, vos filtres et votre sélection restent quand vous ouvrez une page puis revenez, ou quand vous passez à une autre page de Moi et revenez.
 
 **Bon à savoir**
 
-- Seuls les espaces qui ont choisi d'être visibles sont listés. Dans la démo, la carte montre l'espace de démonstration et deux voisins inventés ; leur page, une demande pour les rejoindre et un message à leurs hôtes restent dans la démo.
+- Seules les entreprises qui ont choisi d'être visibles sont listées. Dans la démo, la carte montre l'espace de démonstration et deux voisins inventés ; leur page, une demande pour les rejoindre et un message à leurs hôtes restent dans la démo.
 - Vous pouvez regarder sans compte ; pour rejoindre un espace, il en faut un.
 
 **Voir aussi:** [Rejoindre un espace](help:user.start.join)
 
-### Moi : votre accueil et vos espaces
+### Moi : votre journée et vos lieux
 
 **Public:** Tout le monde
 
-Vous voulez un endroit unique qui montre qui vous êtes et tous les espaces dont vous faites partie. **Moi** est à vous seul et ne prend jamais les couleurs d'un espace. Sous votre nom, **Mes espaces** liste chaque espace sous forme d'une carte.
+Vous voulez un endroit unique qui montre ce qui vient ensuite, ce qui vous attend et ce que vous devez, dans toutes les entreprises dont vous faites partie. **Moi** est à vous seul. Il ne prend jamais l'apparence d'une entreprise ; chaque entreprise garde une seule couleur sur toutes les pages de Moi.
 
 ![](assets/help/images/user-me-home.fr.b8fa17aa9.jpg)
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me). Si vous devez de l'argent quelque part, une carte en haut indique **À payer** et ouvre vos finances.
-2. Repérez votre espace sous **Mes espaces**. Un espace réel a un bouton **Ouvrir l’espace** ; un espace qui a un jumeau de test a aussi **Espace de test**.
-3. Touchez le bouton pour entrer. L'écran se remplit de la couleur, du motif et du logo de l'espace, puis l'espace s'ouvre.
-4. Touchez **Rejoindre avec un code** ou **Créer une entreprise** sous la liste pour en ajouter un autre.
+1. Ouvrez [Moi](app:/me). Vous arrivez sur **Aujourd'hui**. **À venir** montre la réservation ou le cours qui vient en premier, avec la couleur de l'entreprise, et en dessous les cours pour lesquels vous êtes sur liste d'attente.
+2. Lisez **Vous attend** : les factures à payer, les demandes en attente et les messages non lus, chacun avec le bouton pour s'en occuper. **Argent** additionne ce que vous avez à payer, une somme par devise ; la liste se trouve dans **Mes finances**.
+3. Ouvrez [Mes lieux](app:/me/spaces) pour entrer dans une entreprise. Touchez **Ouvrir**, ou **Ouvrir l'entreprise de test** pour le côté où s'entraîner. L'écran se remplit de la couleur, du motif et du logo de l'entreprise, puis l'entreprise s'ouvre.
+4. Pour ajouter un lieu, choisissez **Rejoindre avec un code** en haut, ou **Créer une entreprise** dans le menu à trois points.
 
 ![](assets/help/images/user-me-home--card.fr.b8fa17aa9.jpg)
 
+Moi compte cinq pages : **Aujourd'hui**, **Agenda**, **Mes lieux**, **Messages** et **Découvrir**. Ce qui vous concerne en tant que personne s'ouvre depuis votre photo, sous **Votre compte** : **Mes données**, **Confidentialité et compte**, et **Aide et assistant**. Toutes les pages sont construites de la même façon : leur nom et leurs boutons en haut, en dessous une ou deux lignes pour affiner ce que vous voyez, puis les entrées. Touchez une entrée pour la lire. Sur un grand écran, elle s'ouvre à côté de la page ; sur un téléphone, par-dessus.
+
 **Bon à savoir**
 
-- La petite horloge sur un bouton indique le côté que vous avez utilisé en dernier.
-- Le petit nombre sur un bouton compte ce qui vous attend là-bas, côte à côte pour l'espace réel et son jumeau de test. Maintenez le bouton appuyé pour lire la phrase complète.
-- Le motif sur le bord gauche de la carte est l'identité propre de l'espace. Si les animations sont désactivées, l'espace s'ouvre simplement.
-- Un espace encore **En attente d'approbation** affiche cette mention à la place de votre rôle.
-- Un espace hébergé sur un autre serveur affiche **Ouvrir sur** ce serveur ; l'ouvrir change de serveur et vous demande de vous y connecter.
-- **À venir** montre aussi un cours réservé, pas seulement une place. Tant que l'établissement ouvre le pointage, **S'installer** vous pointe à ce cours ; s'il le refuse (trop tôt, ou l'équipe vous a noté absent), le message dit pourquoi.
+- Tant qu'une entreprise ouvre le pointage, **S'installer** figure à côté de la réservation ou du cours dans **À venir**. Si l'entreprise le refuse (trop tôt, ou l'équipe vous a noté absent), le message dit pourquoi.
 - Si vous faites partie de plusieurs entreprises, **Vous attend** nomme aussi chacune de celles où quelque chose vous attend : combien de choses à décider et depuis quand. **Ouvrir** mène à la liste de cette entreprise. Une entreprise de test est signalée comme telle et vient en dernier.
+- Le nombre à côté d'un lieu compte ce qui vous y attend. Un lieu où votre demande est encore ouverte affiche **Demande envoyée · en attente de réponse** à la place de votre rôle.
+- Un lieu hébergé sur un autre serveur figure sous le nom de ce serveur et s'ouvre là-bas, avec le compte que vous y avez.
 
-**Voir aussi:** [Mettre de l'ordre dans vos espaces](help:user.me.organise) · [Profils : un compte, plusieurs espaces](help:user.profile.profiles)
+**Voir aussi:** [Mettre de l'ordre dans vos lieux](help:user.me.organise) · [Profils : un compte, plusieurs espaces](help:user.profile.profiles)
 
-### Mettre de l'ordre dans vos espaces
+### Mettre de l'ordre dans vos lieux
 
 **Public:** Tout le monde
 
-Vous appartenez à plusieurs espaces et voulez votre propre ordre. Les cœurs, les groupes, les étoiles et l'ordre sont à vous et restent sur cet appareil.
+Vous appartenez à plusieurs entreprises et voulez votre propre ordre. Les cœurs, les groupes, les étoiles et l'ordre n'appartiennent qu'à vous : aucune entreprise ne les voit.
 
 ![](assets/help/images/user-me-organise.fr.b8fa17aa9.jpg)
 
 **Étapes**
 
-1. Sur [Moi](app:/me), touchez les trois points sur la carte d'un espace.
-2. Choisissez **Ajouter aux favoris** : l'espace passe dans **Favoris** et affiche un cœur.
-3. Choisissez **Déplacer vers un groupe…** pour le ranger dans un autre groupe, ou touchez le bouton en forme de dossier au-dessus de la liste pour **Nouveau groupe**.
-4. Touchez l'une des cinq étoiles pour noter l'espace, ou **Aucune note** pour l'effacer.
-5. Saisissez dans **Rechercher mes espaces** pour filtrer, et utilisez le bouton de tri pour choisir **Mon ordre**, **Utilisés récemment**, **Mieux notés** ou **A–Z**.
+1. Ouvrez [Mes lieux](app:/me/spaces) et touchez les trois points à côté d'un lieu.
+2. Choisissez **Ajouter aux favoris** : le lieu passe dans **Favoris**, en haut de la liste.
+3. Choisissez **Déplacer vers un groupe…** pour le ranger dans un autre groupe. **Nouveau groupe** s'y trouve aussi, ainsi que dans le menu à trois points en haut de la page.
+4. Choisissez **Mon avis** et donnez une à cinq étoiles, ou **Aucune note** pour les effacer.
+5. Saisissez quelques lettres dans **Rechercher mes lieux** pour en trouver un. Le bouton de tri propose **Mon ordre**, **Utilisés récemment**, **Mieux notés** et **A–Z** ; **Tous**, **Actifs**, **Demandes et visites** et **Passés** choisissent lesquels s'affichent.
 
 ![](assets/help/images/user-me-organise--favourite.fr.b8fa17aa9.jpg)
 
 **Bon à savoir**
 
-- Tant que vous n'avez déplacé aucune carte, les espaces utilisés en dernier sont en tête. Votre premier déplacement garde l'ordre que vous voyez et en fait **Mon ordre**.
-- Dans **Mon ordre**, maintenez une carte appuyée une seconde pour la faire glisser, ou utilisez **Monter** et **Descendre**.
+- Tant que vous n'avez déplacé aucun lieu, les lieux utilisés en dernier sont en tête. Votre premier déplacement garde l'ordre que vous voyez et en fait **Mon ordre**.
+- Dans **Mon ordre**, maintenez un lieu appuyé une seconde pour le faire glisser, ou utilisez **Monter** et **Descendre** dans son menu.
 - Touchez le nom d'un groupe pour le replier. Les groupes que vous avez créés peuvent être renommés ou supprimés depuis leur menu ; **Favoris** et **Autres** sont toujours là.
-- **Quitter cet espace** se trouve dans le même menu. Vous cessez d'être membre ; les réservations, les factures et les messages restent dans l'espace. Les propriétaires transmettent d'abord l'espace.
-- **Gérer mes espaces**, en bas, ouvre la liste des profils.
+- **Quitter ce lieu** se trouve à la fin du menu d'un lieu. Vous cessez d'être membre ; les réservations, les factures et les messages restent dans l'entreprise. Les propriétaires transmettent d'abord l'entreprise.
 
 **Voir aussi:** [Profils : un compte, plusieurs espaces](help:user.profile.profiles) · [Effacer mes données](help:user.privacy.erase)
 
@@ -410,29 +409,29 @@ Vous appartenez à plusieurs espaces et voulez votre propre ordre. Les cœurs, l
 
 **Public:** Tout le monde
 
-Un seul agenda réunit les dates de toutes les entreprises auxquelles vous êtes lié : vos réservations et les cours que vous suivez ou donnez, les demandes en attente et les décisions prises, et les factures et relances qu'une entreprise vous a envoyées, même si vous n'en êtes pas membre. Il est toujours là. Si vous ne l'utilisez pas, masquez-le pour vous-même dans **Moi** → **Préférences** : au même endroit se masquent **Réunions partagées**, **Export et abonnement de l'agenda**, **Découvrir** et **Messages**. Une fonction masquée quitte votre menu et vos pages sur tous vos appareils, et revient telle quelle quand vous l'affichez à nouveau. L'**Accueil**, vos espaces et **Mes données**, où se trouvent les factures reçues, restent toujours là.
+Un seul agenda réunit les dates de toutes les entreprises auxquelles vous êtes lié : vos réservations et les cours que vous suivez ou donnez, les demandes en attente et les décisions prises, et les factures et relances qu'une entreprise vous a envoyées, même si vous n'en êtes pas membre. Il est toujours là. Si vous ne l'utilisez pas, masquez-le pour vous-même dans [Confidentialité et compte](app:/me/account), sous **Ce que Moi affiche** : au même endroit se masquent **Réunions partagées**, **Export et abonnement de l'agenda**, **Découvrir** et **Messages**. Une fonction masquée quitte votre menu et vos pages sur tous vos appareils, et revient telle quelle quand vous l'affichez à nouveau. **Aujourd'hui**, **Mes lieux** et **Mes données**, où se trouvent les factures reçues, restent toujours là.
 
 [Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-calendar) · Sam réserve un bureau à 9 h et donne un cours de yoga à 18 h. Comparez son agenda avec la réservation visible chez North Desk.
 
 **Étapes**
 
-1. Dans Moi, ouvrez le menu et choisissez **Agenda** (aussi sous **Avancé** dans Moi › Moi).
+1. Dans Moi, ouvrez l'[Agenda](app:/me/calendar).
 2. Choisissez **Jour**, **3 jours**, **Semaine** ou **Mois**, en **Calendrier** ou en **Liste**, et avancez avec les flèches ou **Aujourd'hui**.
 3. Chaque date nomme son entreprise, dans la couleur de celle-ci. Une réunion à laquelle vous n'avez pas répondu porte **Pas encore confirmé**, une réunion annulée **Annulé**.
-4. Affinez avec **Entreprise** (ou **Toutes les entreprises**) et avec **Réservations et présence**, **Alertes et messages** ou **Finances**.
+4. Limitez les dates à une seule entreprise (ou **Toutes les entreprises**), et affinez avec **Réservations et présence**, **Alertes et messages** ou **Finances**.
 5. Touchez une date pour lire son entreprise, son heure et, pour un document reçu, son numéro et son montant, puis ouvrez-la de là : dans son entreprise, ou dans **Mes finances** quand une autre entreprise vous l'a envoyée.
 
 Un cours que vous animez y figure une fois, comme **Cours que vous donnez** ou **Cours que vous organisez**. Dans une entreprise dont vous pouvez lire les projets, leurs dates y figurent aussi : un travail avec une heure à cette heure, un autre travail ainsi que le premier et le dernier jour d'un projet en tête de la journée, comme **Toute la journée**, **Premier jour** ou **Dernier jour**. Chacune donne le titre et l'entreprise, jamais un montant ni un client. **Projets** affine l'agenda sur ces dates, et en ouvrir une mène au projet dans son entreprise. Votre adresse d'agenda transmet ces jours comme des dates sans heure, et les laisse de côté tant qu'elle montre seulement quand vous êtes occupé.
 
 **Déplacer une réunion.** Faites glisser une réunion que vous organisez vers sa nouvelle heure, ou tirez sur sa fin ; chaque invité est interrogé de nouveau. Sur un téléphone, gardez le doigt dessus jusqu'à ce qu'elle se soulève, puis déplacez-la. Toute autre date se déplace dans son entreprise. Au clavier, T va à aujourd'hui, D, W et M choisissent le jour, la semaine et le mois, A la liste ; les flèches vont d'une date à l'autre et Entrée en ouvre une.
 
-**Votre agenda ailleurs.** Le bouton de téléchargement en haut enregistre les dates affichées dans un fichier d'agenda (.ics) qu'Outlook, Calendrier Apple ou Google Agenda importent, chaque date en entier. Pour tenir un autre agenda à jour, touchez **S'abonner depuis un autre agenda** puis **Créer mon adresse** : elle montre les **Heures occupées seulement** (quand vous êtes pris, sous le mot « Occupé », et rien d'autre), sauf si vous choisissez **Chaque date en entier**. L'adresse n'est montrée qu'une fois : **Copier l'adresse**, puis ajoutez-la comme abonnement dans votre autre agenda. Elle suit ce qui change ici. **Nouvelle adresse** la remplace (l'actuelle cesse de fonctionner), et **Supprimer l'adresse** y met fin. Passer une adresse en service à tous les détails, créer une nouvelle adresse ou la supprimer demande d’abord confirmation, en disant ce qui change.
+**Votre agenda ailleurs.** **Enregistrer comme fichier d'agenda**, dans le menu à trois points en haut, enregistre les dates affichées dans un fichier d'agenda (.ics) qu'Outlook, Calendrier Apple ou Google Agenda importent, chaque date en entier. Pour tenir un autre agenda à jour, choisissez au même endroit **S'abonner depuis un autre agenda**, puis touchez **Créer mon adresse** : elle montre les **Heures occupées seulement** (quand vous êtes pris, sous le mot « Occupé », et rien d'autre), sauf si vous choisissez **Chaque date en entier**. L'adresse n'est montrée qu'une fois : **Copier l'adresse**, puis ajoutez-la comme abonnement dans votre autre agenda. Elle suit ce qui change ici. **Nouvelle adresse** la remplace (l'actuelle cesse de fonctionner), et **Supprimer l'adresse** y met fin. Passer une adresse en service à tous les détails, créer une nouvelle adresse ou la supprimer demande d’abord confirmation, en disant ce qui change.
 
-**Réunions.** Pour rencontrer des personnes hors de toute entreprise, touchez **Nouvelle réunion** (l'icône de personnes en haut) : indiquez **Quoi**, le **Jour**, le **Début** et la **Fin**, **Où** ou un **Lien pour rejoindre** (une adresse commençant par https://), une **Remarque**, puis **Inviter des personnes**. Vous pouvez inviter les personnes avec qui vous partagez une entreprise et qui l'acceptent. La réunion entre dans l'agenda de chaque invité, qui l'ouvre pour l'**Accepter** ou la **Refuser** ; une réunion refusée quitte son agenda. Ouvrez une réunion que vous organisez pour voir la réponse de chaque invité, pour **Modifier la réunion** (un nouvel horaire redemande à chaque invité) ou pour l'**Annuler** : elle reste dans l'agenda de chaque invité, marquée **Annulée**, jusqu'à ce que l'invité la refuse. Un invité voit les autres invités dont il peut voir le nom, et seulement le nombre des autres. Votre adresse d'abonnement porte les réunions que vous organisez ou avez acceptées. Une réunion qui passe minuit ou dure plusieurs jours se termine le jour choisi dans **Se termine le**, une semaine au plus.
+**Réunions.** Pour rencontrer des personnes hors de toute entreprise, touchez **Nouvelle réunion** en haut : indiquez **Quoi**, le **Jour**, le **Début** et la **Fin**, **Où** ou un **Lien pour rejoindre** (une adresse commençant par https://), une **Remarque**, puis **Inviter des personnes**. Vous pouvez inviter les personnes avec qui vous partagez une entreprise et qui l'acceptent. La réunion entre dans l'agenda de chaque invité, qui l'ouvre pour l'**Accepter** ou la **Refuser** ; une réunion refusée quitte son agenda. Ouvrez une réunion que vous organisez pour voir la réponse de chaque invité, pour **Modifier la réunion** (un nouvel horaire redemande à chaque invité) ou pour l'**Annuler** : elle reste dans l'agenda de chaque invité, marquée **Annulée**, jusqu'à ce que l'invité la refuse. Un invité voit les autres invités dont il peut voir le nom, et seulement le nombre des autres. Votre adresse d'abonnement porte les réunions que vous organisez ou avez acceptées. Une réunion qui passe minuit ou dure plusieurs jours se termine le jour choisi dans **Se termine le**, une semaine au plus.
 
 **Cours.** Dans Moi › **Découvrir**, **Cours** montre les cours que vous pouvez réserver, une semaine à la fois, en **Liste** ou en **Calendrier**. **Filtres** les réduit à un cours, un intervenant ou un niveau, quand il y a un choix. **Réserver** réserve votre place aussitôt ; la confirmation nomme l’établissement, l’heure dans le fuseau horaire de cet établissement et jusqu’à quand l’annulation est sans frais, et **Ajouter à mon agenda** enregistre le cours comme fichier d’agenda. Touchez un cours pour tout lire à son sujet et pour l’enregistrer de nouveau. **Annuler la réservation** dit d’abord quel cours, dans quel établissement et quand.
 
-**Vos cours dans votre liste.** Dans **Mes données** › **Réservations**, vos cours figurent sous vos réservations de places, dans **Cours**, avec les mêmes onglets **À venir**, **Passées** et **Annulées**, la même période et le même filtre par établissement. Chaque cours indique son jour et ses heures dans le fuseau horaire de son établissement, qui le donne, où, et où vous en êtes : réservé (avec jusqu’à quand l’annulation est sans frais), votre rang sur la liste d’attente, une place gardée pour vous jusqu’à une heure, **Suivi** ou **Manqué**. **Annuler la réservation**, **Renoncer** et **Prendre la place** agissent dans l’établissement où le cours a été lu, après avoir dit quel cours, dans quel établissement et quand ; **Garder ma place** ne change rien. Si l’établissement refuse, le cours dit pourquoi avec **Réessayer** ; si la réponse n’est pas arrivée, **Renvoyer** renvoie la même demande, jamais une seconde réservation. Un établissement dont les cours n’ont pas pu être lus le dit avec **Réessayer**. Avec un lecteur d’écran, chaque bouton nomme son cours, son jour, son heure et son établissement.
+**Vos cours dans votre liste.** Dans [Mes données](app:/me/data?view=reservations) › **Réservations**, vos cours figurent sous vos réservations de places, dans **Cours**. **À venir**, **Passées** et **Annulées**, la période et l’établissement affinent les deux listes. Chaque cours indique son jour et ses heures dans le fuseau horaire de son établissement, qui le donne, où, et où vous en êtes : réservé (avec jusqu’à quand l’annulation est sans frais), votre rang sur la liste d’attente, une place gardée pour vous jusqu’à une heure, **Suivi** ou **Manqué**. Touchez un cours pour le lire et pour utiliser **Annuler la réservation** ou **Renoncer** ; **Prendre la place** figure sur le cours lui-même. Les trois agissent dans l’établissement où le cours a été lu, après avoir dit quel cours, dans quel établissement et quand ; **Garder ma place** ne change rien. Si l’établissement refuse, le cours dit pourquoi avec **Réessayer** ; si la réponse n’est pas arrivée, **Renvoyer** renvoie la même demande, jamais une seconde réservation. Un établissement dont les cours n’ont pas pu être lus le dit avec **Réessayer**. Avec un lecteur d’écran, chaque bouton nomme son cours, son jour, son heure et son établissement.
 
 **Bon à savoir**
 
@@ -441,7 +440,7 @@ Un cours que vous animez y figure une fois, comme **Cours que vous donnez** ou *
 - Un assistant qui agit pour vous ne peut ni créer, ni modifier, ni répondre à une réunion.
 - Si les dates ne peuvent pas être lues, l'agenda le dit et propose **Réessayer**.
 
-**Voir aussi :** [Mettre de l'ordre dans vos espaces](help:user.me.organise)
+**Voir aussi :** [Mettre de l'ordre dans vos lieux](help:user.me.organise)
 
 ### Absences
 
@@ -449,7 +448,7 @@ Un cours que vous animez y figure une fois, comme **Cours que vous donnez** ou *
 
 **Étapes**
 
-1. Dans **Moi**, ouvrez le **Calendrier** et touchez **Absences** en haut. Qui donne des cours trouve la même chose dans la semaine de la page des présences.
+1. Dans **Moi**, ouvrez l’[Agenda](app:/me/calendar), touchez les trois points en haut et choisissez **Absences**. Qui donne des cours trouve la même chose dans la semaine de la page des présences.
 2. Touchez **Demander une absence**, choisissez les jours, ou le matin ou l’après-midi d’un jour, et un motif. Envoyez.
 3. Si vous ne pouvez pas venir, touchez **Signaler que je suis absent**. Cela vaut aussitôt, sans fin, jusqu’à ce que vous touchiez **Je suis de retour**.
 4. Lisez où en est chaque demande. **Prolonger l’absence** demande d’autres jours, **Retirer** reprend ce qui n’a pas commencé.
@@ -469,7 +468,7 @@ Un intervenant indépendant lit ici ce que ses séances d'un mois lui ont rappor
 
 **Étapes**
 
-1. Dans **Moi**, ouvrez l'**Agenda** et touchez **Mes honoraires** en haut. Le bouton apparaît dès qu'un relevé avec vos séances est confirmé.
+1. Dans **Moi**, ouvrez l'[Agenda](app:/me/calendar), touchez les trois points en haut et choisissez **Mes honoraires**. L'entrée apparaît dès qu'un relevé avec vos séances est confirmé.
 2. Lisez chaque mois, le plus récent en premier : chaque séance avec son jour, sa prestation, ses minutes, les présences, le tarif et les honoraires, puis le total. Une séance annulée figure à 0. Les ajustements et les corrections indiquent leur raison.
 
 **Bon à savoir**
@@ -487,11 +486,11 @@ Un compte peut appartenir à de nombreux espaces. Chaque espace vous donne un pr
 
 **Étapes**
 
-1. Ouvrez [Profils](app:/profiles), ou touchez **Gérer mes espaces** sur [Moi](app:/me).
+1. Ouvrez [Profils](app:/profiles), ou choisissez **Gérer les entreprises de ce serveur** dans le menu à trois points de [Mes lieux](app:/me/spaces).
 2. Lisez chaque ligne : le nom de l'espace, votre rôle et l'environnement concerné.
 3. Touchez une ligne pour basculer sur ce profil. La coche indique le **Profil actif**. L'application s'ouvrira avec lui la prochaine fois, sur tous vos appareils.
 4. Pour faire d'un profil le profil par défaut sans y passer, touchez l'étoile (**Utiliser par défaut au démarrage**) ; touchez-la encore pour l'annuler.
-5. Touchez **Ajouter un profil** pour rejoindre ou créer un espace de plus.
+5. Pour rejoindre ou créer un espace de plus, passez par [Mes lieux](app:/me/spaces).
 
 **Bon à savoir**
 
@@ -499,7 +498,7 @@ Un compte peut appartenir à de nombreux espaces. Chaque espace vous donne un pr
 - Tout ce que vous voyez dans l'application appartient à l'espace actif.
 - Votre compte, votre photo et votre langue ne font pas partie d'un profil : ils se trouvent dans Moi et sont les mêmes partout.
 
-**Voir aussi:** [Moi : votre accueil et vos espaces](help:user.me.home) · [Rejoindre un espace](help:user.start.join)
+**Voir aussi:** [Moi : votre journée et vos lieux](help:user.me.home) · [Rejoindre un espace](help:user.start.join)
 
 ### S'orienter dans l'application
 
@@ -523,7 +522,7 @@ Vous êtes dans un espace et voulez atteindre un écran. Tout est dans un seul m
 
 - Les destinations vont et viennent selon les fonctionnalités que le propriétaire a activées et selon votre rôle. Un simple membre ne voit aucun des groupes d'administration.
 - Le menu et la barre commencent par vos activités principales, dans l'ordre où votre rôle travaille : un membre commence par **Réserver**, puis le **Calendrier** et les cours ; l'équipe commence par le **Calendrier**, puis **Réserver**, les cours et la caisse ; les propriétaires commencent par la vue d'ensemble. Là où le menu montre aussi **Cours et rendez-vous**, les cours à réserver s'appellent **Réserver un cours** : la page porte ce nom et c'est la première page du groupe, son chemin se lit donc **Cours et rendez-vous › Réserver un cours**. Avec **Activité principale en tête** activé, l'entreprise choisit dans les paramètres celle qui vient en premier pour son équipe et pour ses membres.
-- Une entreprise s'ouvre sur la première de ces activités, quel que soit le chemin par lequel vous y entrez : depuis **Me**, depuis **Mes entreprises**, après l'avoir créée ou rejointe, ou au démarrage de l'application. Qui gère une entreprise dont la vue d'ensemble est activée commence par la vue d'ensemble ; sans elle, par l'activité suivante de l'entreprise. Un lien que vous ouvrez passe avant, de même que la dernière page quittée sur cet appareil.
+- Une entreprise s'ouvre sur la première de ces activités, quel que soit le chemin par lequel vous y entrez : depuis **Moi**, depuis **Mes entreprises**, après l'avoir créée ou rejointe, ou au démarrage de l'application. Qui gère une entreprise dont la vue d'ensemble est activée commence par la vue d'ensemble ; sans elle, par l'activité suivante de l'entreprise. Un lien que vous ouvrez passe avant, de même que la dernière page quittée sur cet appareil.
 - Lorsque votre espace a activé Événements, **Événements** en haut à droite (l'icône de plateau avec un compteur) rassemble ce qui s'est passé et ce qui attend votre décision ; lorsque le Calendrier contient les alertes, utilisez sa vue **Alertes**. **Scanner un code d'espace** et **Modifier l'espace** apparaissent sur l'écran Réserver quand vous pouvez les utiliser.
 - Sur une fenêtre large, le menu reste ouvert en barre latérale. Une fenêtre étroite ou un texte agrandi utilisent le menu ☰.
 - Dans les applications pour téléphones et ordinateurs, le [Style de navigation](help:user.profile.settings.navigation) dans Réglages permet de choisir la barre classique en bas avec le bouton rond **Réserver**. Faites glisser cette barre vers le bas pour un affichage plein écran ; faites glisser vers le haut, ou appuyez longuement sur le bouton **Réserver**, pour la faire revenir. Un navigateur utilise toujours le menu.
@@ -532,7 +531,7 @@ Vous êtes dans un espace et voulez atteindre un écran. Tout est dans un seul m
 
 ![](assets/help/images/user-start-navigation--sidebar.fr.b5d6c3db6.jpg)
 
-**Voir aussi:** [Style de navigation](help:user.profile.settings.navigation) · [Moi : votre accueil et vos espaces](help:user.me.home)
+**Voir aussi:** [Style de navigation](help:user.profile.settings.navigation) · [Moi : votre journée et vos lieux](help:user.me.home)
 
 ### La vue d'ensemble de l'espace
 
@@ -553,7 +552,7 @@ Vous ouvrez l'espace et voulez voir d'abord ce qui vous attend, puis les chiffre
 
 **Bon à savoir**
 
-- Dans une activité sans lieux, la page commence par **Votre activité** : **Facturer un client**, **Devis**, **Clients**, **Factures** et **Me**, chacun seulement quand sa fonction est activée et que votre rôle peut l’utiliser.
+- Dans une activité sans lieux, la page commence par **Votre activité** : **Facturer un client**, **Devis**, **Clients**, **Factures** et **Moi**, chacun seulement quand sa fonction est activée et que votre rôle peut l’utiliser.
 - Vous ne voyez que les chiffres que votre rôle peut lire. Un chiffre qui n'a pas pu être lu le dit et propose **Réessayer** ; un chiffre que l'espace ne peut pas connaître affiche **Non disponible**. Aucun des deux n'est jamais zéro.
 - Les quatre premiers dépendent du type d'activité choisi :
   - Studio : **Places réservées ces prochains jours**, **Cartes bientôt terminées**, **Facturé**, **Reste à encaisser**.
@@ -1608,24 +1607,24 @@ Vous voulez que les administrateurs suppriment leurs propres réservations sans 
 
 **Public:** Tout le monde
 
-Vous voulez toutes vos conversations dans une seule liste, quel que soit l'espace ou le serveur dont elles dépendent.
+Vous voulez toutes vos conversations dans une seule liste, quelle que soit l'entreprise ou le serveur dont elles dépendent.
 
 ![](assets/help/images/user-collaborate-messages.fr.b8fa17aa9.jpg)
 
 **Étapes**
 
-1. Ouvrez [Messages](app:/me?tab=messages) dans Moi.
-2. Lisez chaque ligne : le titre, le contexte (par exemple « Dans » un espace, « De personne à personne », « Groupe »), le dernier message et le nombre de non lus.
-3. Filtrez avec **Tous**, **Non lus** ou **Archivés**, ouvrez **Favoris** pour les messages que vous avez mis en favori, ou touchez la loupe pour chercher.
-4. Maintenez une ligne appuyée pour **Épingler en haut**, **Couper les notifications**, **Marquer comme non lu** ou **Archiver**.
-5. Touchez une ligne pour ouvrir la conversation.
+1. Ouvrez [Messages](app:/me/messages) dans Moi.
+2. Lisez chaque ligne : avec qui vous échangez, où se tient la conversation (une entreprise dans sa couleur, « De personne à personne » ou « Groupe »), le dernier message et le nombre de non lus. Ce que vous avez épinglé vient en premier, puis **Aujourd'hui**, **Hier** et **Plus tôt**.
+3. Affinez la liste avec **Tous**, **Non lus** ou **Archivés**, avec une seule entreprise, ou avec **De personne à personne**. Saisissez quelques lettres dans **Rechercher** pour trouver une conversation ou les mots d'un message.
+4. Maintenez une ligne appuyée, ou cliquez dessus avec le bouton droit de la souris, pour **Épingler en haut**, **Couper les notifications**, **Marquer comme non lu** ou **Archiver**.
+5. Touchez une ligne pour ouvrir la conversation. Sur un grand écran, elle s'ouvre à côté de la liste. Maintenez un message appuyé pour le **Mettre en favori**, le **Transférer** ou le copier, et pour **Modifier** ou supprimer les vôtres.
 
 **Bon à savoir**
 
+- **Favoris**, dans le menu à trois points en haut, réunit les messages que vous avez mis en favori.
 - Les conversations de vos autres serveurs connectés apparaissent dans la même liste, avec le serveur nommé.
-- Seules les personnes d'une conversation peuvent l'ouvrir ; les propriétaires et les administrateurs d'un espace ne peuvent pas la lire. Les messages ne sont pas chiffrés de bout en bout : la personne qui fait tourner le serveur où vit une conversation peut techniquement y accéder. Voir [Vos données, vos droits](help:user.privacy.consent).
-- Un message que vous avez écrit affiche une coche lorsqu'il est remis et une double coche bleue une fois lu.
-- Une conversation archivée garde son historique. Une conversation en sourdine reste silencieuse mais est toujours comptée.
+- Seules les personnes d'une conversation peuvent l'ouvrir ; les propriétaires et les administrateurs d'une entreprise ne peuvent pas la lire. Les messages ne sont pas chiffrés de bout en bout : la personne qui fait tourner le serveur où vit une conversation peut techniquement y accéder. Voir [Vos données, vos droits](help:user.privacy.consent).
+- Un message que vous avez écrit affiche une coche lorsqu'il est remis et une double coche en couleur une fois lu. Une conversation archivée garde son historique. Une conversation en sourdine reste silencieuse mais est toujours comptée.
 - Depuis l'espace, **Ouvrir ma messagerie** (dans Alertes) mène ici.
 
 **Voir aussi:** [Écrire à un membre](help:user.collaborate.contact) · [Démarrer une conversation ou un groupe](help:user.collaborate.messages-new)
@@ -1640,10 +1639,10 @@ Vous voulez écrire à quelqu'un de nouveau, ou à plusieurs personnes à la foi
 
 **Étapes**
 
-1. Dans [Messages](app:/me?tab=messages), touchez **Nouvelle conversation**.
-2. Saisissez un nom sous **Rechercher des personnes disponibles** et touchez la loupe.
-3. Touchez la personne ; la discussion s'ouvre.
-4. Pour un groupe, touchez plutôt **Nouveau groupe**, donnez-lui un **Nom du groupe**, ajoutez des personnes avec **Ajouter des personnes** et touchez **Créer le groupe**.
+1. Dans [Messages](app:/me/messages), touchez **Nouvelle conversation**.
+2. Saisissez un nom : des personnes apparaissent dès la première lettre.
+3. Touchez la personne ; la conversation s'ouvre.
+4. Pour un groupe, choisissez **Nouveau groupe** dans le menu à trois points en haut, donnez-lui un **Nom du groupe**, ajoutez des personnes avec **Ajouter des personnes** et touchez **Créer le groupe**.
 
 ![](assets/help/images/user-collaborate-messages-group.fr.b8fa17aa9.jpg)
 
@@ -1665,14 +1664,14 @@ Quelqu'un dont vous n'aviez pas choisi de recevoir des nouvelles vous a écrit, 
 
 **Étapes**
 
-1. Ouvrez [Messages](app:/me?tab=messages). Une carte **Demandes de message** apparaît au-dessus de vos conversations lorsqu'il y en a une.
+1. Ouvrez [Messages](app:/me/messages). **Demandes de message** figure au-dessus de vos conversations lorsqu'il y en a une.
 2. Lisez le premier message.
 3. Touchez **Accepter** pour en faire une conversation, **Ignorer** pour la masquer, ou **Bloquer** pour mettre fin à tout contact.
 
 **Bon à savoir**
 
-- La carte le dit clairement : ces personnes ne font pas partie de celles par qui vous avez choisi d'être joignable, et elles ne sont pas informées de votre décision.
-- Qui peut vous écrire en premier se règle dans Moi, sous **Qui peut démarrer une conversation avec moi**.
+- La page le dit clairement : ces personnes ne font pas partie de celles par qui vous avez choisi d'être joignable, et elles ne sont pas informées de votre décision.
+- Qui peut vous écrire en premier se règle dans [Confidentialité et compte](app:/me/account), sous **Qui peut démarrer une conversation avec moi**.
 
 **Voir aussi:** [Bloquer quelqu'un](help:user.collaborate.block) · [Qui peut voir mes données](help:user.privacy.visibility)
 
@@ -1688,7 +1687,7 @@ Vous voulez qu'une personne cesse de vous voir et de vous écrire.
 
 1. Touchez **Bloquer** sur une demande de message, ou **Bloquer cette personne** dans une conversation.
 2. Confirmez.
-3. Pour annuler, ouvrez Moi, puis **Personnes bloquées**, et touchez **Débloquer** à côté du nom.
+3. Pour annuler, ouvrez [Confidentialité et compte](app:/me/account), allez à **Personnes bloquées** et touchez **Débloquer** à côté du nom.
 
 **Bon à savoir**
 
@@ -1709,13 +1708,13 @@ Vous voulez savoir ce qui vous alerte, et couper les alertes sur cet appareil si
 
 1. Ouvrez [Confidentialité et données](app:/privacy).
 2. Utilisez l'interrupteur **Notifications push sur cet appareil** pour activer ou désactiver les notifications push.
-3. Pour faire taire une seule conversation, maintenez-la appuyée dans [Messages](app:/me?tab=messages) et choisissez **Couper les notifications**.
+3. Pour faire taire une seule conversation, maintenez-la appuyée dans [Messages](app:/me/messages) et choisissez **Couper les notifications**.
 
 **Bon à savoir**
 
 - Vous êtes alerté des demandes qui attendent votre confirmation et des messages : dans le fil et sur la cloche, par push si votre installation a configuré le push et, dans l'application installée (pas dans le navigateur), par un rappel sur votre appareil 15 minutes avant une réservation pour laquelle vous ne vous êtes pas encore enregistré.
 - DesKilo n'envoie aucun e-mail de lui-même : les seuls e-mails sont ceux de votre compte (confirmation d'inscription, réinitialisation du mot de passe).
-- La cloche et l'icône de l'application affichent le même nombre : vos confirmations en attente, les nouveautés que vous n'avez pas encore ouvertes et les messages non lus adressés à tout l'espace. Les messages directs sont comptés dans [Messages](app:/me?tab=messages).
+- La cloche et l'icône de l'application affichent le même nombre : vos confirmations en attente, les nouveautés que vous n'avez pas encore ouvertes et les messages non lus adressés à tout l'espace. Les messages directs sont comptés dans [Messages](app:/me/messages).
 - Désactivé, l'application continue de fonctionner ; rien n'est envoyé à cet appareil. Il n'y a pas d'interrupteurs séparés par catégorie. Si votre système bloque les notifications de l'application, autorisez-les dans les réglages du système. Un navigateur qui a reçu un non ne pose plus la question : autorisez-les dans les réglages de la page, à côté de son adresse.
 
 **Voir aussi:** [Événements et confirmations](help:user.collaborate.events) · [Vos données, vos droits](help:user.privacy.consent)
@@ -1724,27 +1723,26 @@ Vous voulez savoir ce qui vous alerte, et couper les alertes sur cet appareil si
 
 **Public:** Tout le monde
 
-Vous voulez trouver des espaces qui se publient, et écrire à leurs hôtes.
+Vous voulez trouver des entreprises qui se publient, et écrire à leurs hôtes.
 
 ![](assets/help/images/user-collaborate-discover.fr.b52c27427.jpg)
 
 **Étapes**
 
-1. Ouvrez [Découvrir](app:/me?tab=discover) dans Moi. Il s'ouvre sur la carte.
-2. Saisissez un terme dans **Rechercher des espaces** et touchez la loupe.
-3. Faites défiler les cartes sous la carte géographique, ou touchez le symbole d'épingle sur une carte pour **Localiser sur la carte**.
-4. Touchez le bouton de liste pour passer à **Liste**, et le bouton de carte pour revenir à **Carte**.
-5. Touchez un espace pour lire sa page publique : description, adresse, contacts, site web, plan public.
-6. Utilisez **Écrire aux hôtes**, le bouton de discussion à côté d'un hôte, **Entrer** ou **Demander un profil dans cet espace**, selon ce que l'espace propose.
+1. Ouvrez [Découvrir](app:/me/discover) dans Moi.
+2. Saisissez une ville, un service ou un nom dans le champ de recherche en haut, ou choisissez un type d'entreprise sur la ligne en dessous.
+3. Passez de la **Liste** à la **Carte** et inversement. Sur la carte, touchez une épingle ou faites défiler les fiches pour aller d'un lieu à l'autre.
+4. Touchez un lieu pour lire sa page publique : description, adresse, contacts, site web, plan public. Sur un grand écran, elle s'ouvre à côté de la liste.
+5. Utilisez **Envoyer un message**, le bouton de discussion à côté d'un hôte, **Demander à rejoindre** ou **Entrer**, selon ce que l'entreprise propose. Le signet garde un lieu pour plus tard : **Enregistrés** n'affiche que ces lieux-là.
 
 **Bon à savoir**
 
-- Seuls les espaces dont le propriétaire a choisi **Visible dans l’annuaire public** apparaissent. Si aucun ne correspond, l'écran indique **Aucun espace publié trouvé.**
-- Écrire à quelqu'un ou demander à rejoindre vous connecte d'abord au serveur de cet espace, et vous demande votre accord avant que quoi que ce soit soit envoyé.
-- Vos messages avec des personnes d'autres serveurs apparaissent dans [Messages](help:user.collaborate.messages) ; gérez ces serveurs sous **Serveurs connectés**.
+- Seules les entreprises dont le propriétaire a choisi **Visible dans l’annuaire public** apparaissent. Si aucune ne correspond, la page le dit et propose de revenir en arrière.
+- Écrire à quelqu'un ou demander à rejoindre vous connecte d'abord au serveur de cette entreprise, et vous demande votre accord avant que quoi que ce soit soit envoyé.
+- Vos messages avec des personnes d'autres serveurs apparaissent dans [Messages](help:user.collaborate.messages) ; gérez ces serveurs sous **Serveurs connectés** dans [Confidentialité et compte](app:/me/account).
 - Les propriétaires publient leur page depuis leurs réglages.
 
-**Voir aussi:** [Démarrer une conversation ou un groupe](help:user.collaborate.messages-new)
+**Voir aussi:** [Trouver un espace](help:user.start.find) · [Démarrer une conversation ou un groupe](help:user.collaborate.messages-new)
 
 ### Recherche de disponibilités
 
@@ -1754,11 +1752,11 @@ Vous voulez savoir lesquelles des entreprises listées dans Découvrir ont un po
 
 **Étapes**
 
-1. Cherchez dans [Découvrir](app:/discover) les entreprises à interroger.
-2. Touchez **Rechercher des disponibilités chez ces entreprises** en haut.
+1. Cherchez dans [Découvrir](app:/me/discover) les entreprises à interroger.
+2. Touchez les trois points en haut et choisissez **Rechercher des disponibilités chez ces entreprises**.
 3. Choisissez **Quoi**, **Pour combien de personnes** et les dates (demain si vous ne les changez pas), puis touchez **Rechercher**. Touchez **Arrêter** pour ne garder que ce qui est déjà revenu.
 4. Lisez la réponse de chaque entreprise sous son nom : **Disponible**, **Disponible, prix catalogue**, **Pas de place à ces dates**, **Ne répond pas à cette recherche**, **N’a pas répondu** ou **Réponse expirée : recherchez à nouveau**.
-5. Touchez **Ouvrir** à côté d’une offre pour lire la page de l’entreprise et y réserver.
+5. Touchez **Ouvrir** à côté d’une offre pour lire la page de l’entreprise et y réserver. Les réponses restent ouvertes derrière cette page.
 
 **Bon à savoir**
 
@@ -1777,7 +1775,7 @@ Vous voulez que des personnes extérieures à vos espaces puissent lire quelques
 
 **Étapes**
 
-1. Ouvrez Moi, puis la section **Confidentialité**.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et allez à **Qui me voit**.
 2. Activez **Profil public** et confirmez **Publier**.
 3. Touchez **Copier le lien** et partagez-le.
 4. Désactivez-le à tout moment pour le retirer.
@@ -1798,9 +1796,9 @@ Vous avez demandé à visiter un espace sans en devenir membre, et vous voulez s
 
 **Étapes**
 
-1. Ouvrez Moi, puis Accueil.
-2. Trouvez **Mes visites** : chaque visite indique l'espace, l'heure et un statut (**Demandée**, **Confirmée**, **Refusée**, **Annulée** ou **Expirée**).
-3. Pour retirer une visite encore à venir, touchez **Annuler cette visite**.
+1. Ouvrez [Mes lieux](app:/me/spaces) et allez à **Mes visites**. Avec **Demandes et visites**, elles s'affichent sans les lieux.
+2. Lisez chaque visite : l'entreprise, le jour et les heures, et où elle en est (**Demandée**, **Confirmée**, **Refusée**, **Annulée** ou **Expirée**).
+3. Pour retirer une visite encore à venir, touchez-la, choisissez **Annuler cette visite** et confirmez.
 
 **Bon à savoir**
 
@@ -1811,7 +1809,7 @@ Vous avez demandé à visiter un espace sans en devenir membre, et vous voulez s
 
 ## Réglages et profil, et vos données
 
-Tout ce qui est personnel dans DesKilo se trouve à deux endroits : **Moi**, qui est à vous dans chaque espace, et **Réglages**, où un espace donné conserve ce qui est propre à votre adhésion. Ce chapitre parcourt les deux, puis vos droits en matière de confidentialité et la possibilité de faire tourner votre propre serveur.
+Tout ce qui est personnel dans DesKilo se trouve à deux endroits : **Moi**, qui est à vous dans chaque espace, et **Réglages**, où un espace donné conserve ce qui est propre à votre adhésion. Ce qui est à vous tient sur une seule page de Moi, [Confidentialité et compte](app:/me/account), qui s'ouvre depuis votre photo. Ce chapitre parcourt les deux, puis vos droits en matière de confidentialité et la possibilité de faire tourner votre propre serveur.
 
 Dans ce chapitre :
 - [Comment les Réglages sont organisés](help:user.settings.organisation) et [l'interrupteur propre à un espace](help:user.settings.scope)
@@ -1880,7 +1878,7 @@ Vous voulez que l'on vous reconnaisse dans l'annuaire, sur le plan et dans les m
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me). Votre compte, ce sont les blocs **Profil**, **Préférences**, **Avancé** et **Confidentialité** de cette page.
+1. Ouvrez [Confidentialité et compte](app:/me/account) dans Moi. La page a cinq parties : **Profil**, **Qui me voit**, **Préférences**, **Connexions** et **Aide**. La ligne en haut mène à chacune.
 2. Touchez **Photo**.
 3. Choisissez **Choisir une photo** et sélectionnez une image, ou choisissez **Supprimer la photo**.
 
@@ -1902,7 +1900,7 @@ Vous voulez que vos factures et vos courriers portent correctement votre nom et 
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et touchez **Informations personnelles**.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et touchez **Informations personnelles**.
 2. Choisissez une **Formule d’appel** si vous en voulez une imprimée avant votre nom, puis remplissez **Prénom**, **Nom**, **Société (facultatif)**, l'adresse, **Téléphone** et **E-mail pour les documents**.
 3. Vérifiez **Sur vos documents**, qui montre comment cela sera imprimé.
 4. Répondez aux éventuelles questions que votre espace ajoute sous son propre titre, puis touchez **Enregistrer**.
@@ -1925,13 +1923,13 @@ Vous voulez que les factures soient envoyées au bon endroit.
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et touchez **Informations personnelles**.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et touchez **Informations personnelles**.
 2. Remplissez **Rue et numéro**, **Code postal** et **Ville**.
 3. Choisissez votre **Pays**, puis touchez **Enregistrer**.
 
 **Bon à savoir**
 
-- Lorsque votre espace n'utilise pas le formulaire d'informations personnelles, Moi affiche à la place une ligne **Adresse** plus simple avec un choix de **Pays**.
+- Lorsque votre espace n'utilise pas le formulaire d'informations personnelles, la page affiche à la place une ligne **Adresse** plus simple avec un choix de **Pays**.
 - L'adresse est imprimée sur vos factures.
 
 **Voir aussi:** [Informations personnelles](help:user.profile.settings.personal-info)
@@ -1946,7 +1944,7 @@ Vous êtes facturé en tant qu'entreprise et voulez que la facture indique votre
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et touchez **Informations personnelles**.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et touchez **Informations personnelles**.
 2. Saisissez votre numéro dans **N° de TVA (facultatif)**.
 3. Ajoutez votre **SIRET / identifiant (facultatif)** si vous en avez un, puis touchez **Enregistrer**.
 
@@ -1988,7 +1986,7 @@ Vous voulez que vos collègues puissent vous joindre sur WhatsApp, ou cesser de 
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et touchez **WhatsApp**.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et touchez **WhatsApp**.
 2. Saisissez votre numéro dans **Numéro WhatsApp**, avec l'indicatif du pays.
 3. Touchez **Enregistrer**. Pour cesser de le partager, videz le champ et enregistrez.
 
@@ -2096,7 +2094,7 @@ Vous voulez l'application dans votre langue.
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et touchez **Langue**.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et touchez **Langue**.
 2. Choisissez une langue, ou **Par défaut du système** pour suivre votre téléphone.
 
 **Bon à savoir**
@@ -2116,7 +2114,7 @@ Vous voulez l'application plus claire ou plus sombre.
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et touchez **Thème**.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et touchez **Thème**.
 2. Choisissez **Par défaut du système**, **Clair** ou **Sombre**.
 
 **Bon à savoir**
@@ -2134,7 +2132,7 @@ Vous préférez la barre du bas, ou le menu que vous connaissez du web.
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et touchez **Navigation**.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et touchez **Navigation**.
 2. Choisissez **Par défaut pour cet appareil**, **Classique : la barre du bas et le bouton rond** ou **Menu : le hamburger, comme sur le web**.
 
 **Bon à savoir**
@@ -2218,7 +2216,7 @@ Vous avez masqué les astuces d'aide et vous voulez les retrouver.
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me).
+1. Ouvrez [Confidentialité et compte](app:/me/account) et allez à **Préférences**.
 2. Touchez **Réafficher les astuces d'aide**.
 
 **Bon à savoir**
@@ -2258,7 +2256,7 @@ Vous voulez vous connecter avec une autre identité, comme un compte Google, en 
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et touchez **Comptes liés**.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et touchez **Comptes liés**.
 2. Touchez **Lier** à côté d'un fournisseur et terminez dans le navigateur.
 3. Pour en retirer un, touchez **Délier**.
 
@@ -2301,17 +2299,17 @@ Vous voulez décider, élément par élément, qui voit votre nom, votre présen
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et faites défiler jusqu'à **Confidentialité**, à la carte **Qui me voit**.
-2. Touchez un élément : **À propos de moi**, **Nom et photo**, **Métier et présentation**, **WhatsApp et e-mail**, **Présent dans l'espace aujourd'hui** ou **Qui peut démarrer une conversation avec moi**.
-3. Choisissez un public, par exemple **Personne**, **Membres de mes espaces** ou **Membres d'espaces choisis**, cochez des espaces si vous en avez choisi, et touchez **Enregistrer**.
-4. Vérifiez **Comment les autres me voient** au bas de la carte.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et allez à **Qui me voit**.
+2. Touchez un élément : **À propos de moi**, **Nom et photo**, **Métier et présentation**, **WhatsApp et e-mail**, **Présent sur place aujourd'hui** ou **Qui peut démarrer une conversation avec moi**.
+3. Choisissez un public, par exemple **Personne**, **Membres de mes lieux** ou **Membres de lieux choisis**, cochez des lieux si vous en avez choisi, et touchez **Enregistrer**.
+4. Vérifiez **Comment les autres me voient** : votre profil y apparaît tel que chacun d'eux le lit.
 
 **Bon à savoir**
 
 - Rien n'est public tant que vous ne le choisissez pas.
 - Élargir un public vous demande d'abord de confirmer.
-- **Personnes bloquées**, sous la carte, liste les personnes que vous avez bloquées ; elles ne peuvent ni vous voir ni vous joindre, et vous ne pouvez pas les joindre. Touchez **Débloquer** pour annuler.
-- **Toute personne connectée** n'est proposé que pour certains éléments, comme **Nom et photo** et **Métier et présentation**. **WhatsApp et e-mail** et **Présent dans l'espace aujourd'hui** ne vont jamais au-delà de vos propres espaces.
+- **Personnes bloquées**, plus bas, liste les personnes que vous avez bloquées ; elles ne peuvent ni vous voir ni vous joindre, et vous ne pouvez pas les joindre. Touchez **Débloquer** pour annuler.
+- **Toute personne connectée** n'est proposé que pour certains éléments, comme **Nom et photo** et **Métier et présentation**. **WhatsApp et e-mail** et **Présent sur place aujourd'hui** ne vont jamais au-delà de vos propres lieux.
 
 **Voir aussi:** [Profil public](help:user.privacy.public-profile) · [Qui peut voir mes données](help:user.privacy.visibility)
 
@@ -2323,7 +2321,7 @@ Vous voulez savoir quelles entreprises vous connaissent, à quel titre et depuis
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et faites défiler jusqu'à **Confidentialité**.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et allez à **Qui me voit**.
 2. Allez à **Entreprises qui me connaissent**. Chaque entreprise y figure une fois, avec ce que vous êtes pour elle : **Membre**, **Demande à rejoindre**, **Intervenant**, **Accès aux factures** ou **Invité d’un cours**.
 3. Touchez une entreprise. **À quel titre elle vous connaît** donne les jours de chaque titre, **Ce qui lui parvient de votre profil** les parties qu'elle peut lire.
 4. Mettez fin à ce qui dépend de vous : **Quitter ce lieu** pour une adhésion, **Mettre fin à cet accès** pour un accès aux factures, **Retirer** pour une partie dont vous avez choisi l'entreprise. La question indique les places que vous y avez réservées et les factures ouvertes, ou dit qu'on ne les connaît pas. Si vous y enseignez, quitter le lieu met aussi fin au lien avec votre fiche d'enseignant, qui reste chez l'entreprise. Confirmez.
@@ -2354,7 +2352,7 @@ Vous voulez une page avec votre nom et quelques mots que l'on puisse lire sans c
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et trouvez **Profil public** dans la carte **Qui me voit**.
+1. Ouvrez [Confidentialité et compte](app:/me/account), allez à **Qui me voit** et trouvez **Profil public**.
 2. Activez-le et confirmez avec **Publier**.
 3. Touchez **Copier le lien** pour le partager.
 
@@ -4448,13 +4446,14 @@ Vous appartenez à plusieurs espaces et vous voulez toutes vos factures, vos pai
 
 **Étapes**
 
-1. Ouvrez [Mes finances](app:/money), choisissez **Paiements** ou **Factures**, et touchez **Ouvrir pour** votre espace sur la carte **Vos finances dans tous vos espaces**.
-2. Choisissez un onglet : **À payer**, **Payées**, **Paiements** ou **Rappels**.
-3. Si vous appartenez à plusieurs espaces, filtrez par espace en haut.
+1. Ouvrez [Mes finances](app:/me/data?view=finances) dans Moi : elles se trouvent sur la page **Mes données**, qui s'ouvre depuis votre photo. Depuis les finances d'un espace, la carte **Vos finances dans tous vos espaces** y mène aussi.
+2. Choisissez **À payer**, **Payées**, **Paiements** ou **Rappels**.
+3. Si vous appartenez à plusieurs entreprises, touchez-en une sur la même ligne pour ne voir que ses documents. La période et le type de document se trouvent au-dessus, au bout de la ligne.
+4. Touchez une facture pour l'ouvrir dans son entreprise. **Payer** sert à la régler en ligne ; dans son menu à trois points, **J’ai payé** signale que vous l'avez payée autrement.
 
 **Bon à savoir**
 
-- **À payer** affiche « Rien à payer — vous êtes à jour » quand vous ne devez rien.
+- **À payer** met en premier ce qui est en retard, puis ce qui reste à payer. « Rien à payer — vous êtes à jour » s'affiche quand vous ne devez rien.
 - **Rappels** liste les rappels que vous avez reçus, avec leur niveau.
 - L'historique complet, l'usage et les autres serveurs sont accessibles depuis le même écran.
 - Une facture encore à payer affiche **Référence à indiquer** : la référence imprimée sur la facture, fixée à son émission. Copiez-la avec le bouton de copie et indiquez-la dans votre virement, pour que l'entreprise retrouve votre paiement sur son relevé. Une facture plus ancienne, ou venant d'un serveur qui ne la donne pas, n'en affiche aucune.
@@ -4470,18 +4469,18 @@ Une entreprise qui vous facture peut vous remettre un code, pour que vous lisiez
 
 **Étapes**
 
-1. Ouvrez [Mes finances](app:/money) et, sous **À payer**, choisissez **Utiliser un code de facturation**.
+1. Ouvrez [Mes finances](app:/me/data?view=finances), touchez les trois points en haut et choisissez **Utiliser un code de facturation**.
 2. Saisissez le code et choisissez **Vérifier le code**. Vous voyez quelle entreprise vous invite et à quel nom ses factures sont établies.
 3. Choisissez **Accepter**. Les factures apparaissent sous **Facturé en tant que client**.
 
 **Bon à savoir**
 
-- Une carte par entreprise et par débiteur : une personne qui achète pour elle-même et pour une entreprise a deux cartes, et deux débiteurs d'une même entreprise ne sont jamais additionnés. Les montants de devises différentes ne le sont pas non plus.
+- Les factures sont listées par entreprise et par débiteur : une personne qui achète pour elle-même et pour une entreprise a deux listes, et deux débiteurs d'une même entreprise ne sont jamais additionnés. Les montants de devises différentes ne le sont pas non plus.
 - Ces factures ne sont pas comptées avec ce que vous devez en tant que membre, et ne figurent ni dans vos listes de membre ni dans vos exports.
 - Un code inutilisable (erroné, expiré, retiré ou déjà pris par un autre compte) reçoit toujours la même réponse : demandez-en un nouveau à l'entreprise.
 - Accepter ne fait pas de vous un membre de l'entreprise. L'entreprise peut mettre fin à l'accès, et vous aussi ; rien n'est effacé à la fin.
-- Si vous avez payé, choisissez **Déclarer comme payé** sur la carte et confirmez : ses factures ouvertes sont déclarées payées pour ce débiteur, et l'entreprise confirme le paiement. Si l'entreprise refuse, la raison s'affiche et rien n'est enregistré ; si la réponse se perd, déclarez à nouveau.
-- Pour payer en ligne, choisissez **Payer** sur la carte et confirmez : le paiement s'ouvre pour ce débiteur au montant que ses factures ouvertes doivent encore, chez le prestataire de paiement de l'entreprise. Si l'entreprise ne prend pas de paiements en ligne, cela vous est dit ; un paiement interrompu peut être repris depuis les mêmes factures.
+- Si vous avez payé, choisissez **Déclarer comme payé** à côté du débiteur et confirmez : les factures ouvertes sont déclarées payées pour ce débiteur, et l'entreprise confirme le paiement. Si l'entreprise refuse, la raison s'affiche et rien n'est enregistré ; si la réponse se perd, déclarez à nouveau.
+- Pour payer en ligne, choisissez **Payer** à côté du débiteur et confirmez : le paiement s'ouvre pour ce débiteur au montant que ses factures ouvertes doivent encore, chez le prestataire de paiement de l'entreprise. Si l'entreprise ne prend pas de paiements en ligne, cela vous est dit ; un paiement interrompu peut être repris depuis les mêmes factures.
 
 **Voir aussi:** [Vos finances dans tous vos espaces](help:user.money.finances)
 
@@ -4489,12 +4488,12 @@ Une entreprise qui vous facture peut vous remettre un code, pour que vous lisiez
 
 **Public:** Membre
 
-Une entreprise vous a émis des factures qui n'appartiennent à aucun mois. Elles se règlent ensemble, à part.
+Une entreprise vous a émis des factures qui n'appartiennent à aucun mois. Réglez chacune avec son propre bouton **Payer**, ou plusieurs ensemble.
 
 **Étapes**
 
-1. Ouvrez [Mes finances](app:/money) et cochez les factures sans mois à payer. Elles relèvent d'une seule entreprise et d'une seule devise.
-2. Une barre indique combien vous en avez cochées et leur total. Choisissez **Payer** pour payer en ligne, ou **J’ai payé** si vous avez déjà payé autrement.
+1. Ouvrez [Mes finances](app:/me/data?view=finances) et cochez les factures sans mois que vous voulez payer ensemble. Elles relèvent d'une seule entreprise et d'une seule devise.
+2. La page indique combien vous en avez cochées et leur total : à côté de la liste sur un grand écran, en dessous sur un téléphone. Choisissez **Payer** pour payer en ligne, ou **J’ai payé** si vous avez déjà payé autrement.
 3. La confirmation liste les factures et un seul total. Confirmez : un paiement en ligne s'ouvre, ou une seule déclaration est envoyée.
 
 **Bon à savoir**
@@ -4507,25 +4506,25 @@ Une entreprise vous a émis des factures qui n'appartiennent à aucun mois. Elle
 
 **Voir aussi:** [Vos finances entre espaces](help:user.money.finances)
 
-### Vos activités en un coup d'œil
+### Vos entreprises en un coup d'œil
 
 **Public:** Administrateur·rice · Propriétaire
 
-Vous dirigez ou gérez une ou plusieurs activités et vous voulez voir, depuis Moi, ce que chacune doit encore recevoir et ce que chacune doit payer.
+Vous dirigez ou gérez une ou plusieurs entreprises et vous voulez voir, depuis Moi, ce que chacune doit encore recevoir et ce que chacune doit payer.
 
 **Étapes**
 
-1. Ouvrez [Mes finances](app:/money). Si vous pouvez lire les finances d'une activité, un sélecteur en haut propose **Personnel** et **Mes activités**.
-2. Choisissez **Mes activités**. Chaque activité a une carte avec un bloc par devise : **À encaisser**, **Déclaré, en attente de confirmation**, **Reçu, pas encore rapproché** et **En attente d'approbation**.
-3. Touchez un montant pour voir les factures qui le composent, **Afficher plus** s'il y en a davantage, et touchez une facture pour l'ouvrir dans son activité.
+1. Ouvrez [Mes finances](app:/me/data?view=finances) dans Moi.
+2. Choisissez **Mes entreprises**, à côté de **Rappels**. Ce choix apparaît si vous pouvez lire les finances d'une entreprise. Chaque entreprise a une carte avec un bloc par devise : **À encaisser**, **Déclaré, en attente de confirmation**, **Reçu, pas encore rapproché** et **En attente d'approbation**.
+3. Touchez un montant pour voir les factures qui le composent, **Afficher plus** s'il y en a davantage, et touchez une facture pour l'ouvrir dans son entreprise.
 4. Sous **À payer**, **Fournisseurs** et **Notes de frais dues aux membres** sont listés à part ; touchez l'un ou l'autre pour voir les obligations qui le composent.
 
 **Bon à savoir**
 
-- Les devises ne sont jamais additionnées, et rien n'est compensé avec ce que l'activité doit. Un remboursement dû aux clients (**Remboursements dus aux clients**) est une ligne à part.
+- Les devises ne sont jamais additionnées, et rien n'est compensé avec ce que l'entreprise doit. Un remboursement dû aux clients (**Remboursements dus aux clients**) est une ligne à part.
 - Un montant à payer mis en attente fait partie de ce qui reste, il ne s'y ajoute pas.
-- Une activité qui n'a pas pu être lue le dit, avec **Réessayer** ; cela ne veut pas dire que rien n'est dû. Une activité dont vous ne pouvez pas lire les finances n'apparaît pas.
-- Être client d'une activité ne donne aucun accès à ses chiffres. Ouvrir une ligne vous amène seulement à l'activité : ce que vous pouvez y faire dépend de votre rôle.
+- Une entreprise qui n'a pas pu être lue le dit, avec **Réessayer** ; cela ne veut pas dire que rien n'est dû. Une entreprise dont vous ne pouvez pas lire les finances n'apparaît pas.
+- Être client d'une entreprise ne donne aucun accès à ses chiffres. Ouvrir une ligne vous amène seulement à l'entreprise : ce que vous pouvez y faire dépend de votre rôle.
 
 **Voir aussi:** [Vos finances dans tous vos espaces](help:user.money.finances)
 
@@ -5461,7 +5460,7 @@ Vos cartes, cours d'essai, séances à l'unité et abonnements dans l'entreprise
 
 **Étapes**
 
-1. Ouvrez **Cours** et touchez **Mes cartes et abonnements**, ou touchez-le dans **Mes finances**.
+1. Ouvrez **Cours** et touchez **Mes cartes et abonnements**, ou choisissez-le dans le menu à trois points de [Mes finances](app:/me/data?view=finances).
 2. Chaque carte montre les séances restantes sur celles vendues, et le jour jusqu'auquel elle est valable ; un abonnement avec un quota montre les séances utilisées cette semaine ou ce mois-ci.
 3. Sous **Abonnements mensuels**, chacun montre son prix par mois, le prochain mois facturé, et le jour où une suspension, une résiliation ou une fin prend effet.
 
@@ -5977,8 +5976,8 @@ Votre entreprise a des sites à l'étranger, dans un autre pays ou une autre dev
 **Bon à savoir**
 
 - Chaque maison indique son pays, sa devise et votre propre rôle. Qui d'autre en est propriétaire se lit dans la maison elle-même.
-- Un membre d'une maison voit les autres maisons de l'organisation sur Moi, sous **Autres maisons de** l'organisation, et touche **Demander à rejoindre**. Une question dit d'abord ce que cela implique : son profil devient visible pour cette maison, qui est une activité à part entière avec ses propres conditions, prix et devise.
-- Dans Moi, les maisons sont regroupées sous le nom de l'organisation : la tête d'abord, puis par pays.
+- Un membre d'une maison voit les autres maisons de l'organisation dans [Mes lieux](app:/me/spaces), sous **Autres maisons de** l'organisation, et touche **Demander à rejoindre**. Une question dit d'abord ce que cela implique : son profil devient visible pour cette maison, qui est une activité à part entière avec ses propres conditions, prix et devise.
+- Dans Mes lieux, les maisons sont regroupées sous le nom de l'organisation : la tête d'abord, puis par pays.
 - Dans une maison, touchez le nom de l'entreprise en haut pour passer à une autre maison de l'organisation.
 - Les montants dans des devises différentes sont affichés côte à côte et jamais additionnés.
 - La tête part en dernier : retirez d'abord les autres maisons.
@@ -6178,7 +6177,7 @@ Vous voulez que votre espace se distingue facilement des autres auxquels une per
 
 **Bon à savoir**
 
-- Le motif dessine votre couleur sur la carte de cet espace dans Moi, sur sa pastille et pendant l'ouverture de l'espace.
+- Le motif dessine votre couleur sur la pastille de cet espace et pendant l'ouverture de l'espace. Dans Moi, en revanche, chaque entreprise porte l'une de quelques couleurs fixes, pour que l'on distingue les dates des unes et des autres.
 - Il s'enregistre dès que vous le touchez.
 
 **Voir aussi:** [Couleurs](help:user.workspace.settings.colours)
@@ -7922,7 +7921,7 @@ Vous indiquez à DesKilo où déposer vos factures sous forme de fichiers lisibl
 - Le jeton est stocké sur le serveur et n'est plus jamais affiché.
 - Le fichier valide est une facture EN 16931. Savoir si votre pays impose une plateforme, et laquelle, est à confirmer avec votre comptable.
 - Déposer le fichier est la deuxième de trois étapes : voir [Ce que l'application émet, et ce qui reste chez votre comptable](help:user.invoicing.scope).
-- En Italie, en Espagne, en Pologne et en Roumanie, aucune facture réelle n'est émise avant que l'opérateur de l'installation ait enregistré l'autorisation de production de la plateforme nationale (en Italie le SdI) : sa référence et son jour, sous **Canaux nationaux de facturation électronique** sur sa page **Mes espaces**. Vérifiez d'abord la connexion : **Envoyer un document de test** dans l'étape facturation électronique du guide de configuration : la facture pro forma du mois en cours d'un membre, avec un numéro de test, part vers l'environnement de test de la plateforme avec ses identifiants de test. Rien n'est émis, numéroté ni comptabilisé. Une fois la plateforme d'accord, l'étape dit que le test est accepté ; il n'ouvre pas l'émission réelle. De nouveaux identifiants ou une autre identité du vendeur demandent un nouveau test et un nouvel enregistrement. Un espace qui émettait déjà sur un test continue d'émettre jusqu'à ce que l'opérateur enregistre son autorisation.
+- En Italie, en Espagne, en Pologne et en Roumanie, aucune facture réelle n'est émise avant que l'opérateur de l'installation ait enregistré l'autorisation de production de la plateforme nationale (en Italie le SdI) : sa référence et son jour, sous **Canaux nationaux de facturation électronique**, que l'opérateur trouve derrière les trois points de [Mes lieux](app:/me/spaces). Vérifiez d'abord la connexion : **Envoyer un document de test** dans l'étape facturation électronique du guide de configuration : la facture pro forma du mois en cours d'un membre, avec un numéro de test, part vers l'environnement de test de la plateforme avec ses identifiants de test. Rien n'est émis, numéroté ni comptabilisé. Une fois la plateforme d'accord, l'étape dit que le test est accepté ; il n'ouvre pas l'émission réelle. De nouveaux identifiants ou une autre identité du vendeur demandent un nouveau test et un nouvel enregistrement. Un espace qui émettait déjà sur un test continue d'émettre jusqu'à ce que l'opérateur enregistre son autorisation.
 
 **Voir aussi:** [Envoyer une facture électronique](help:user.money.einvoice.send) · [Recevoir les factures électroniques de vos fournisseurs](help:user.money.einvoice.receive) · [Identité légale](help:user.money.legal.identity)
 
@@ -8334,8 +8333,8 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 - La facture du fournisseur créée à partir d'une entrée ajoute la TVA, au taux de la dernière facture de ce fournisseur, sinon à votre propre taux normal. Comparez-la au document avant de la soumettre. Une entrée plus ancienne marquée « TTC » garde son montant.
 - La liste est la vôtre : ouvrez **Paramètres**, puis **Données de référence**, puis **Catégories de services** pour en ajouter ou en renommer une. Un nouveau nom apparaît sur tous les projets qui y sont classés.
 - Une catégorie retirée n'est pas proposée pour un nouveau projet.
-- Un projet créé avant le choix des catégories garde les mots qu'on lui a donnés. Quand ces mots sont le nom de l'une de vos catégories, le projet y est classé ; sinon il affiche ses mots suivis de « pas une catégorie ».
-- Pour modifier un projet, ouvrez-le et touchez **Modifier le projet** : le formulaire de sa création s'ouvre, rempli avec son nom, son client, sa catégorie, ses dates et ses limites. Des mots qui ne sont pas une catégorie s'affichent sous le sélecteur suivis de « pas une catégorie » jusqu'à ce que vous en choisissiez une ; enregistré sans choix, le projet garde ses mots.
+- Un projet créé avant le choix des catégories garde les mots qu'on lui a donnés. Quand ces mots sont le nom de l'une de vos catégories, le projet y est classé ; sinon il affiche ses propres mots.
+- Pour modifier un projet, ouvrez-le et touchez **Modifier le projet** : le formulaire de sa création s'ouvre, rempli avec son nom, son client, sa catégorie, ses dates et ses limites. Des mots qui ne sont aucune de vos catégories restent dans le champ, avec « Choisissez une catégorie » en dessous, jusqu'à ce que vous en choisissiez une ; enregistré sans choix, le projet garde ses mots.
 - Si la modification est refusée, par exemple parce qu'une nouvelle période laisserait du travail enregistré en dehors, le formulaire reste ouvert avec ce que vous avez saisi et le dit.
 - Si les catégories, les clients ou les fournisseurs ne peuvent pas être lus, le formulaire dit pourquoi et propose **Réessayer** ; votre saisie reste.
 - Les projets se trouvent dans **Ventes et encaissements**, à côté des devis et des commandes. Sur un grand écran, un projet s'ouvre à côté de la liste.
@@ -8941,15 +8940,15 @@ Vous voulez ouvrir un espace du côté dont vous avez besoin. Votre compte voit 
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me) et repérez l'espace sous **Mes espaces**.
-2. Touchez **Ouvrir l’espace** pour le côté réel, ou **Espace de test** pour le côté où s'entraîner.
+1. Ouvrez [Mes lieux](app:/me/spaces) et repérez l'entreprise.
+2. Touchez **Ouvrir** pour le côté réel, ou **Ouvrir l'entreprise de test** pour le côté où s'entraîner.
 3. Ou ouvrez [Profils](app:/profiles) : la paire forme une seule carte. Touchez-la, puis **Choisir un environnement** entre **DEV** et **PROD**.
 
 **Bon à savoir**
 
 - Un côté où vous n'avez pas le droit d'entrer est grisé et ne fait rien.
 - Une personne membre du côté réel est toujours membre du côté test aussi.
-- Le bouton de test porte l'indication « Espace de test : réservations et factures d’essai » ; le bouton réel « Réservations et factures réelles ».
+- Les réservations et les factures du côté test sont des essais. **Moi** signale chaque entreprise qui contient des données de test et ne compte jamais ses factures dans ce que vous devez.
 
 **Voir aussi:** [Qui peut déployer](help:user.advanced.deploy-permissions)
 
@@ -8961,7 +8960,7 @@ Vous allez changer des prix, des règles ou le plan et vous voulez d'abord voir 
 
 **Étapes**
 
-1. Entrez côté test avec **Espace de test**.
+1. Entrez côté test avec **Ouvrir l'entreprise de test**, dans [Mes lieux](app:/me/spaces).
 2. Configurez, importez un fichier d'espace, invitez un collègue, émettez une facture d'essai, déplacez des places, imprimez.
 3. Quand c'est bon, [déployez-le côté réel](help:user.advanced.deploy).
 
@@ -9051,11 +9050,11 @@ Vous voulez les données de votre communauté sur un serveur que vous maîtrisez
 
 1. Lisez comment un serveur est installé dans [Comment faire tourner le vôtre](help:user.backend.how).
 2. Sur chaque appareil, pointez l'app vers lui : [Votre propre serveur](help:user.backend.server).
-3. Vérifiez dans [Moi](app:/me) → **Où vivent mes espaces** : la liste indique les serveurs que ce compte utilise.
+3. Vérifiez dans [Confidentialité et compte](app:/me/account) → **Serveurs connectés** : la liste indique les serveurs que ce compte utilise.
 
 **Bon à savoir**
 
-- L'app pointe vers un seul serveur pour la connexion ; **Cet appareil utilise** indique lequel. Les autres serveurs auxquels vous appartenez apparaissent sous **Où vivent mes espaces**.
+- L'app pointe vers un seul serveur pour la connexion ; **Cet appareil utilise** indique lequel. Les autres serveurs auxquels vous appartenez apparaissent sous **Serveurs connectés**.
 - Une invitation n'est vérifiée que sur son propre serveur : rejoignez donc un espace pendant que l'app pointe vers le serveur qui l'a émise.
 - Un opérateur peut activer les assistants pour toute l'installation — voir [Les autorisations](help:user.advanced.assistants-approve).
 
@@ -9275,7 +9274,7 @@ Vous voulez montrer à quelqu'un comment se fait une tâche, ou qu'on vous la mo
 
 **Étapes**
 
-1. Ouvrez l'[Assistant de tâches](app:/task-wizard) : dans le menu sur un grand écran, ou sous **Avancé** dans [Moi](app:/me).
+1. Ouvrez l'[Assistant de tâches](app:/task-wizard) : dans le menu sur un grand écran, ou sous **Aide** dans [Confidentialité et compte](app:/me/account).
 2. **Guides** contient vos propres guides et ceux qui viennent avec l'app, comme **Réserver une place**.
 3. **Enregistrements** liste les tâches que vous avez enregistrées, et **Enregistrer une tâche** en commence une nouvelle.
 4. **Outils** ouvre un fichier de tâche sans compte.
@@ -9549,7 +9548,7 @@ Quelque chose semble anormal. Essayez ceci, dans l'ordre.
 **Étapes**
 
 1. Cherchez un message à l'écran ; la plupart disent quoi faire. « Une erreur est survenue. Veuillez réessayer. » mérite un nouvel essai.
-2. Vérifiez que vous êtes du côté que vous croyez : **Espace de test** ou **Ouvrir l’espace** dans [Moi](app:/me).
+2. Vérifiez que vous êtes du côté que vous croyez : **Ouvrir** ou **Ouvrir l'entreprise de test** dans [Mes lieux](app:/me/spaces).
 3. Vérifiez [Fonctionnalités](app:/features) : une fonction absente du menu est généralement une fonctionnalité désactivée. Seul un propriétaire peut la changer.
 4. Vérifiez le serveur sous [Votre propre serveur](help:user.backend.server) : **Cet appareil utilise** le nomme.
 5. Préparez les [Détails pour l'assistance](help:user.advanced.support) et envoyez-les.

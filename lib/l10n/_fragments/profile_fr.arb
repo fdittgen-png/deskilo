@@ -4,7 +4,7 @@
   "whatsappNotShared": "Non partagé",
   "whatsappFieldLabel": "Numéro WhatsApp",
   "whatsappHint": "+33 6 12 34 56 78",
-  "whatsappHelper": "Facultatif. Visible par les membres de vos espaces pour vous joindre sur WhatsApp. Laissez vide pour ne plus le partager.",
+  "whatsappHelper": "Facultatif. Visible par les membres de vos lieux pour vous joindre sur WhatsApp. Laissez vide pour ne plus le partager.",
   "whatsappSaved": "Numéro WhatsApp enregistré",
   "whatsappSaveFailed": "Impossible d'enregistrer le numéro WhatsApp",
   "profileStatusTitle": "Statut",
@@ -54,7 +54,7 @@
   "@privacyExportShareText": {
     "description": "#719 - privacy & data"
   },
-  "privacyErase": "Quitter cet espace et effacer mes données",
+  "privacyErase": "Quitter cette entreprise et effacer mes données",
   "@privacyErase": {
     "description": "#719 - privacy & data"
   },
@@ -62,7 +62,7 @@
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
-  "privacyEraseOwner": "Un propriétaire transmet d'abord l'espace (Membres et forfaits → Copropriété).",
+  "privacyEraseOwner": "Un propriétaire transmet d'abord l'entreprise (Membres et forfaits → Copropriété).",
   "@privacyEraseOwner": {
     "description": "#719 - privacy & data"
   },
@@ -188,7 +188,7 @@
   "backendPendingBody": "Cette session tourne encore sur {active}. {saved} prendra le relais quand vous fermerez et rouvrirez l'app.",
   "backendPendingUndo": "Annuler",
   "backendPendingUndone": "Annulé — le serveur précédent est de retour.",
-  "privacyEraseTarget": "Ceci efface vos données dans {space} uniquement. Vos autres espaces et les autres installations gardent leurs propres données.",
+  "privacyEraseTarget": "Ceci efface vos données dans {space} uniquement. Les autres entreprises et les autres installations gardent leurs propres données.",
   "@privacyEraseTarget": {
     "description": "#2558 account rights: exact target and retention honesty",
     "placeholders": {
@@ -197,7 +197,7 @@
       }
     }
   },
-  "privacyErasedIn": "Vos données dans {space} sont effacées. Ce que l'espace doit conserver reste conservé pendant sa durée de conservation ; les autres installations ne sont pas concernées.",
+  "privacyErasedIn": "Vos données dans {space} sont effacées. Ce que l'entreprise doit conserver reste conservé pendant sa durée de conservation ; les autres installations ne sont pas concernées.",
   "@privacyErasedIn": {
     "description": "#2558 account rights: exact target and retention honesty",
     "placeholders": {

@@ -75,14 +75,17 @@ GoRouter router(Ref ref) {
   // worked out from several providers, some of which still hold what was before.
   // Read then, they are built from it and built again in the same round, which
   // Riverpod refuses. So every change is asked about once, after the round.
-  var asking = false;
+  var asking = false, gone = false;
   void reask() {
     if (asking) return;
     asking = true;
     scheduleMicrotask(() {
       asking = false;
       if (!ref.mounted) return;
-      final keeper = ref.read(resumeKeeperProvider)..reasking = true;
+      final keeper = ref.read(resumeKeeperProvider);
+      // That read may end this router; its provider counts as mounted until it is built again.
+      if (gone) return;
+      keeper.reasking = true;
       reaskRedirect(router);
       keeper.reasking = false;
       // Whoever may stay where they already are has arrived there only now.
@@ -184,7 +187,10 @@ GoRouter router(Ref ref) {
       ...serviceFulfilmentRoutes(env),
     ],
   );
-  ref.onDispose(router.dispose);
+  ref.onDispose(() {
+    gone = true;
+    router.dispose();
+  });
   TracePlace.pattern = () => currentPatternOf(router);
   // #1650 — the continuation is spent where the person arrives, and the
   // account's places are kept from there.

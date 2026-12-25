@@ -4225,6 +4225,12 @@ abstract class AppLocalizations {
   /// **'Search these businesses for availability'**
   String get availabilitySearchAction;
 
+  /// Heading over what each business that was asked answered.
+  ///
+  /// In en, this message translates to:
+  /// **'What each business answered'**
+  String get availabilitySearchAnswers;
+
   /// #2833 marks the cheapest quoted current offer of a comparable group.
   ///
   /// In en, this message translates to:
@@ -23634,6 +23640,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{One directory cannot narrow by kind: it was not asked.} other{{count} directories cannot narrow by kind: they were not asked.}}'**
   String discoveryKindUncovered(int count);
 
+  /// What the line of kinds in Discover is, for a screen reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of business'**
+  String get discoveryKindsLabel;
+
   /// Shown as a text in discovery list view (directory). Placeholders: {loaded} (int), {shown} (int), {answered} (int), {sources} (int). The number is not a count: it is a figure after a label and a colon or in brackets, read as a value; the sentence has no noun to agree with. [not a count: loaded, shown, answered, sources]
   ///
   /// In en, this message translates to:
@@ -27381,7 +27393,7 @@ abstract class AppLocalizations {
   /// #1915 rights requests: erasureStoreAnswers
   ///
   /// In en, this message translates to:
-  /// **'Your answers to the space\'s questions'**
+  /// **'Your answers to the business\'s questions'**
   String get erasureStoreAnswers;
 
   /// #1915 rights requests: erasureStoreBackups
@@ -27393,7 +27405,7 @@ abstract class AppLocalizations {
   /// an erasure preview, under what is kept: one fixed sentence, said to everyone, whether or not the space keeps a client record of the person
   ///
   /// In en, this message translates to:
-  /// **'The space keeps what it must keep by its own duty'**
+  /// **'The business keeps what it must keep by its own duty'**
   String get erasureStoreClientRecords;
 
   /// #1915 rights requests: erasureStoreDeviceCaches
@@ -27417,7 +27429,7 @@ abstract class AppLocalizations {
   /// #1915 rights requests: erasureStoreHeldAnswers
   ///
   /// In en, this message translates to:
-  /// **'Answers under a retention hold the space documented'**
+  /// **'Answers under a retention hold the business documented'**
   String get erasureStoreHeldAnswers;
 
   /// #1915 rights requests: erasureStoreMembership
@@ -27447,13 +27459,13 @@ abstract class AppLocalizations {
   /// #1915 rights requests: erasureStorePastBookings
   ///
   /// In en, this message translates to:
-  /// **'Past bookings — the space\'s occupancy record'**
+  /// **'Past bookings — the business\'s occupancy record'**
   String get erasureStorePastBookings;
 
   /// #1915 rights requests: erasureStoreProfile
   ///
   /// In en, this message translates to:
-  /// **'Your profile (when this is your last space)'**
+  /// **'Your profile (when this is your last business)'**
   String get erasureStoreProfile;
 
   /// #1241 a request that never reached the server — the attempt was not made, which is a different thing from a failure
@@ -29970,6 +29982,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invoice lines'**
   String get exportSheetNameInvoiceLines;
+
+  /// exportSheetName: the label for case 'invoice_link_deliveries', which invoices reached a linked customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered to linked customers'**
+  String get exportSheetNameInvoiceLinkDeliveries;
 
   /// #3485 exportSheetName: the label for case 'invoice_matches'.
   ///
@@ -34081,12 +34099,6 @@ abstract class AppLocalizations {
   /// **'Show in folder'**
   String get fileShowInFolder;
 
-  /// Shown as a button or chip label in my finances parts (money).
-  ///
-  /// In en, this message translates to:
-  /// **'All spaces'**
-  String get financesAllSpaces;
-
   /// #2557 C5 Me › Finances: what a screen reader says for a hidden amount on a compact card.
   ///
   /// In en, this message translates to:
@@ -34134,24 +34146,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Amount'**
   String get financesColumnAmount;
-
-  /// #2557 C4 Me › Finances: the rows header, document and period.
-  ///
-  /// In en, this message translates to:
-  /// **'Document and period'**
-  String get financesColumnDocument;
-
-  /// #2557 C4 Me › Finances: the rows header, document and payment state.
-  ///
-  /// In en, this message translates to:
-  /// **'Document and payment'**
-  String get financesColumnState;
-
-  /// #2557 C4 Me › Finances: the rows header, the issuing workspace.
-  ///
-  /// In en, this message translates to:
-  /// **'Issued by'**
-  String get financesColumnWorkspace;
 
   /// #4147: continue an existing own payment (financesContinueFailed)
   ///
@@ -34252,7 +34246,7 @@ abstract class AppLocalizations {
   /// Shown as a text in my finances parts (money).
   ///
   /// In en, this message translates to:
-  /// **'Development spaces — test data, not counted above'**
+  /// **'Test businesses — test data, not counted above'**
   String get financesDevSection;
 
   /// Me › Finances: the due line when the business's time zone is unknown, so lateness cannot be judged (#3659)
@@ -34585,11 +34579,11 @@ abstract class AppLocalizations {
   /// **'Clear the selection'**
   String get financesSelectionClear;
 
-  /// #3556 Confirmation: one invoice and what it still owes
+  /// Beside my open invoices, while none is selected: what the boxes before them are for.
   ///
   /// In en, this message translates to:
-  /// **'{number} · {amount}'**
-  String financesSelectionInvoiceAmount(String number, String amount);
+  /// **'Tick invoices of one business to pay them together.'**
+  String get financesSelectionHint;
 
   /// #3556 Confirmation: one month of the selection and what its invoices still owe
   ///
@@ -34630,7 +34624,7 @@ abstract class AppLocalizations {
   /// Me › Finances: a connected host whose documents could not be read is named above the lists; the rest is complete
   ///
   /// In en, this message translates to:
-  /// **'The documents of {host} could not be read right now; what is shown comes from your other spaces.'**
+  /// **'The documents of {host} could not be read right now; what is shown comes from the other businesses.'**
   String financesSourceUnavailable(String host);
 
   /// #4165 the one amount paid or declared for invoices without a month; amount: formatted money
@@ -38165,6 +38159,12 @@ abstract class AppLocalizations {
   /// **'Chats'**
   String get inboxChatsTab;
 
+  /// #5540 Me › Messages: the heading over the conversations whose last message is older than yesterday. Short: it stands where Today and Yesterday stand.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get inboxEarlier;
+
   /// Shown as a text in inbox header (directory).
   ///
   /// In en, this message translates to:
@@ -38189,12 +38189,6 @@ abstract class AppLocalizations {
   /// **'Open my messenger'**
   String get inboxMessengerDoor;
 
-  /// #2556 inbox header: Tooltip of the secondary menu holding New group and Starred.
-  ///
-  /// In en, this message translates to:
-  /// **'More actions'**
-  String get inboxMoreActions;
-
   /// Shown as a text in unified inbox view (directory).
   ///
   /// In en, this message translates to:
@@ -38207,11 +38201,11 @@ abstract class AppLocalizations {
   /// **'Nothing unread — you are up to date.'**
   String get inboxNoUnread;
 
-  /// #2556 inbox header: The labelled count of message requests waiting; tapping it shows them. The number is not a count: it is a figure after a label and a colon or in brackets, read as a value; the sentence has no noun to agree with. [not a count: count]
+  /// #5540 Me › Messages: the heading over the conversations the person pinned to the top of the list.
   ///
   /// In en, this message translates to:
-  /// **'Requests: {count}'**
-  String inboxRequestsCount(int count);
+  /// **'Pinned'**
+  String get inboxPinned;
 
   /// #2556 inbox sources: Loads the next page of every inbox source that has more.
   ///
@@ -38552,7 +38546,7 @@ abstract class AppLocalizations {
   /// #1829 instance owner
   ///
   /// In en, this message translates to:
-  /// **'A delegate can run the installation-wide setup for assistants. Delegates cannot delegate further and see no other workspace.'**
+  /// **'A delegate can run the installation-wide setup for assistants. Delegates cannot delegate further and see no other business.'**
   String get instanceDelegatesHelp;
 
   /// #1829 instance owner
@@ -39331,7 +39325,7 @@ abstract class AppLocalizations {
   /// #1829 instance owner
   ///
   /// In en, this message translates to:
-  /// **'This installation is shared by all its workspaces. The instance owner answers for it: contact them about anything that concerns the whole installation, such as assistants.'**
+  /// **'This installation is shared by all its businesses. The instance owner answers for it: contact them about anything that concerns the whole installation, such as assistants.'**
   String get instanceOwnerHelp;
 
   /// #1829 instance owner
@@ -44221,6 +44215,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Another admin confirms the declared payment; the issuer then matches the registered payment to the invoice (Mark as paid) — a validation rule may hand the match to the validators. Paid more? A credit note. Paid less? Partially paid, the rest owed until paid or written off.'**
   String get journeyHowConfirmationWorkspace;
+
+  /// Label of the side that issues the invoice, in the explanation of invoicing opened in Me.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get journeyHowInMeBusiness;
+
+  /// What the member does at the confirmation step, in the explanation of invoicing opened in Me.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to do — unless the business recorded the payment for them: then they confirm it in Events, if they have an account.'**
+  String get journeyHowInMeConfirmation;
+
+  /// What the member does at the payment step, in the explanation of invoicing opened in Me.
+  ///
+  /// In en, this message translates to:
+  /// **'Pays online (settled at once) or by transfer, then records the payment so the business knows.'**
+  String get journeyHowInMePayment;
 
   /// Shown as a text in invoice process sheet (money).
   ///
@@ -50251,6 +50263,12 @@ abstract class AppLocalizations {
   /// **'Photo, language, theme and sign-ins are yours in every space.'**
   String get meAccountInMeBody;
 
+  /// Name of the line of chips that lead to the parts of the page Privacy and account, for a screen reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts of this page'**
+  String get meAccountParts;
+
   /// Error when saving the postal address from My account failed.
   ///
   /// In en, this message translates to:
@@ -50710,7 +50728,7 @@ abstract class AppLocalizations {
   /// #2557 C3 what each workspace's export covers.
   ///
   /// In en, this message translates to:
-  /// **'Each business exports what it holds about you — membership, reservations, ledger and invoices — from its own server, one file per business. Your personal account\'s part is the card above.'**
+  /// **'Each business exports what it holds about you — membership, reservations, ledger and invoices — from its own server, one file per business. Your personal account\'s part is above.'**
   String get meDataWorkspacesScope;
 
   /// #2557 C3 the per-workspace export card title.
@@ -50848,8 +50866,14 @@ abstract class AppLocalizations {
   /// #4758 the Me functions card: what it is for
   ///
   /// In en, this message translates to:
-  /// **'What Me shows. Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.'**
+  /// **'Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.'**
   String get meFunctionsIntro;
+
+  /// #4758 heading over the switches of what the person's own Me shows
+  ///
+  /// In en, this message translates to:
+  /// **'What Me shows'**
+  String get meFunctionsTitle;
 
   /// #3545 The Home greeting from noon until 6 pm; {name} is the first name of the account.
   ///
@@ -50881,6 +50905,12 @@ abstract class AppLocalizations {
   /// **'New group'**
   String get meGroupAdd;
 
+  /// Heading of the account page: the servers the person is connected to, and the assistants that may act for them
+  ///
+  /// In en, this message translates to:
+  /// **'Connections'**
+  String get meGroupConnections;
+
   /// Shown as a text in me spaces chrome (me).
   ///
   /// In en, this message translates to:
@@ -50910,6 +50940,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Move to group…'**
   String get meGroupMove;
+
+  /// The title over the groups a place can be moved to (me).
+  ///
+  /// In en, this message translates to:
+  /// **'Move to a group'**
+  String get meGroupMoveTitle;
 
   /// Shown as a text in me spaces list (me).
   ///
@@ -51205,6 +51241,12 @@ abstract class AppLocalizations {
   /// **'Owners hand the business over before leaving'**
   String get meLeaveOwner;
 
+  /// The entry of a place's menu that leaves it. A place is one business, or a business with its side for test data (sides = 2); where there are two, the entry names the one that is left. Placeholders: {sides} (int), {name} (String).
+  ///
+  /// In en, this message translates to:
+  /// **'{sides, plural, one{Leave this place} other{Leave {name}}}'**
+  String meLeavePlace(int sides, String name);
+
   /// Shown as a text in me spaces list (me). Placeholders: {side} (String).
   ///
   /// In en, this message translates to:
@@ -51216,6 +51258,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'If you teach there, your teacher\'s record stays with the business and is no longer linked to you.'**
   String get meLeaveTeacher;
+
+  /// The same entry for the side for test data: where the business itself stands beside it, both have one name and the words in brackets tell them apart. Placeholders: {sides} (int), {name} (String).
+  ///
+  /// In en, this message translates to:
+  /// **'{sides, plural, one{Leave this place} other{Leave {name} (Test business)}}'**
+  String meLeaveTestPlace(int sides, String name);
 
   /// Title of the confirmation before leaving a space.
   ///
@@ -51234,12 +51282,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This place lives on {host}. It opens here, on that server\'s own connection; nothing is switched and your own server is not used for it.'**
   String meLinkedOpenBody(String host);
-
-  /// Subtitle of a pending space on another server.
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting for approval · {host}'**
-  String meLinkedPendingOn(String host);
 
   /// Banner when a linked server did not answer.
   ///
@@ -54340,12 +54382,6 @@ abstract class AppLocalizations {
   /// Me › My businesses: the receivables of each business (#4167)
   ///
   /// In en, this message translates to:
-  /// **'Personal'**
-  String get myBusinessesFacePersonal;
-
-  /// Me › My businesses: the receivables of each business (#4167)
-  ///
-  /// In en, this message translates to:
   /// **'What each of your businesses is still owed. The figures are kept per business and per currency: they are never added together and never set against what the business owes.'**
   String get myBusinessesIntro;
 
@@ -54394,7 +54430,7 @@ abstract class AppLocalizations {
   /// #2553 C3 My reservations: what cancelling does: the server of the booking's own space is asked.
   ///
   /// In en, this message translates to:
-  /// **'The server of its space cancels it. The place is free again for others.'**
+  /// **'The place becomes free for others again.'**
   String get myReservationsCancelBody;
 
   /// #2553 C3 My reservations: the booking was cancelled on its server.
@@ -54451,23 +54487,11 @@ abstract class AppLocalizations {
   /// **'Kind'**
   String get myReservationsColumnKind;
 
-  /// #2553 C4 My reservations: the wide table's column of where the booking stands.
-  ///
-  /// In en, this message translates to:
-  /// **'Status'**
-  String get myReservationsColumnStatus;
-
   /// #2553 C4 My reservations: the wide table's column of a booking's day and times.
   ///
   /// In en, this message translates to:
   /// **'Date and time'**
   String get myReservationsColumnWhen;
-
-  /// #2553 C4 My reservations: the wide table's column of the booking's workspace and place.
-  ///
-  /// In en, this message translates to:
-  /// **'Workspace'**
-  String get myReservationsColumnWorkspace;
 
   /// #2553 My reservations: the window was read and holds nothing.
   ///
@@ -54562,7 +54586,7 @@ abstract class AppLocalizations {
   /// #2553 My reservations: no workspace context to read on.
   ///
   /// In en, this message translates to:
-  /// **'Choose a space to see your reservations on its server.'**
+  /// **'Choose a business to see your reservations on its server.'**
   String get myReservationsNoWorkspace;
 
   /// #2553 My reservations: the ceiling of one read, under the period.
@@ -54570,12 +54594,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{days, plural, one{At most {days} day at a time.} other{At most {days} days at a time.}}'**
   String myReservationsPeriodLimit(int days);
-
-  /// #2553 C3 My reservations: the source filter that shows every workspace server.
-  ///
-  /// In en, this message translates to:
-  /// **'All servers'**
-  String get myReservationsSourceAll;
 
   /// #2553 C2 My reservations: one host's read failed; source is the names of its spaces, problem the sentence saying why.
   ///
@@ -54598,7 +54616,7 @@ abstract class AppLocalizations {
   /// #2553 C2 My reservations: a workspace host whose spaces have no name the person may read.
   ///
   /// In en, this message translates to:
-  /// **'A workspace server'**
+  /// **'A business\'s server'**
   String get myReservationsSourceUnnamed;
 
   /// #2553 My reservations: booking status.
@@ -54670,14 +54688,8 @@ abstract class AppLocalizations {
   /// #2553 My reservations: an older host without the read.
   ///
   /// In en, this message translates to:
-  /// **'This server does not list reservations for the personal space yet.'**
+  /// **'This server does not list your own reservations yet.'**
   String get myReservationsUnsupported;
-
-  /// #2553 C3 My reservations: reads one booking again from its own server and shows it.
-  ///
-  /// In en, this message translates to:
-  /// **'View'**
-  String get myReservationsView;
 
   /// sentence above a teacher’s own fee statements
   ///
@@ -54840,12 +54852,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your places could not be read.'**
   String get mySpacesUnavailable;
-
-  /// #2554 My spaces: the membership was read from the space's own server
-  ///
-  /// In en, this message translates to:
-  /// **'Membership verified'**
-  String get mySpacesVerified;
 
   /// #1835 Me › Home: under the My visits heading
   ///
@@ -60739,7 +60745,7 @@ abstract class AppLocalizations {
   /// Shown as the helper text of a field in birthday field (profile).
   ///
   /// In en, this message translates to:
-  /// **'Only you, people allowed to see members\' personal data and the workspace\'s privacy admin can read it. Someone who only issues invoices cannot.'**
+  /// **'Only you, people allowed to see members\' personal data and the business\'s privacy admin can read it. Someone who only issues invoices cannot.'**
   String get personalBirthdayHelp;
 
   /// Shown as the error text of a field in personal info screen (profile).
@@ -60763,7 +60769,7 @@ abstract class AppLocalizations {
   /// #3281 personalInfoCompanyScope
   ///
   /// In en, this message translates to:
-  /// **'Applies to your whole account, not to one workspace.'**
+  /// **'Applies to your whole account, not to one business.'**
   String get personalInfoCompanyScope;
 
   /// #886 personal-information form / feature: personalInfoEmail
@@ -61744,6 +61750,18 @@ abstract class AppLocalizations {
   /// **'Each server uses its own sign-in. Disconnecting removes its saved access from this account on this device.'**
   String get portalConnectionsHint;
 
+  /// Connected servers: said where the person has connected no server but this one.
+  ///
+  /// In en, this message translates to:
+  /// **'No other server is connected.'**
+  String get portalConnectionsNone;
+
+  /// Connected servers: under portalConnectionsNone, what connecting one is for.
+  ///
+  /// In en, this message translates to:
+  /// **'A place on another server appears in Me once you connect that server.'**
+  String get portalConnectionsNoneHint;
+
   /// Button on a public space page: copy its e-mail address.
   ///
   /// In en, this message translates to:
@@ -62170,12 +62188,6 @@ abstract class AppLocalizations {
   /// **'Who can find and message me'**
   String get portalVisibilityLink;
 
-  /// Subtitle: where that choice is made.
-  ///
-  /// In en, this message translates to:
-  /// **'Chosen in Me, under Who sees me.'**
-  String get portalVisibilityLinkBody;
-
   /// Shown as the text in public workspace view (directory), and 2 other places.
   ///
   /// In en, this message translates to:
@@ -62569,7 +62581,7 @@ abstract class AppLocalizations {
   /// #719 - privacy & data
   ///
   /// In en, this message translates to:
-  /// **'Leave this workspace and erase my data'**
+  /// **'Leave this business and erase my data'**
   String get privacyErase;
 
   /// #719 - privacy & data
@@ -62599,7 +62611,7 @@ abstract class AppLocalizations {
   /// #719 - privacy & data
   ///
   /// In en, this message translates to:
-  /// **'An owner hands the workspace over first (Members & plans → Co-ownership).'**
+  /// **'An owner hands the business over first (Members & plans → Co-ownership).'**
   String get privacyEraseOwner;
 
   /// #4661 privacy: the label of the field where the erase phrase is typed.
@@ -62611,13 +62623,13 @@ abstract class AppLocalizations {
   /// #2558 account rights: exact target and retention honesty
   ///
   /// In en, this message translates to:
-  /// **'This erases your data in {space} only. Your other spaces and other installations keep their own records.'**
+  /// **'This erases your data in {space} only. Other businesses and other installations keep their own records.'**
   String privacyEraseTarget(String space);
 
   /// #2558 account rights: exact target and retention honesty
   ///
   /// In en, this message translates to:
-  /// **'Your data in {space} is erased. What the space must keep stays for its retention period; other installations are not affected.'**
+  /// **'Your data in {space} is erased. What the business must keep stays for its retention period; other installations are not affected.'**
   String privacyErasedIn(String space);
 
   /// #4416 Privacy switch: send the errors the app records to the installation
@@ -62695,7 +62707,7 @@ abstract class AppLocalizations {
   /// #1914 privacy notice: privacyNoticeEssential
   ///
   /// In en, this message translates to:
-  /// **'Needed to run the account and the space'**
+  /// **'Needed to run the account and the business'**
   String get privacyNoticeEssential;
 
   /// #1914 privacy notice: privacyNoticeNotRecorded
@@ -62929,7 +62941,7 @@ abstract class AppLocalizations {
   /// #1914 privacy notice: privacySpaceNotice
   ///
   /// In en, this message translates to:
-  /// **'This space\'s privacy notice'**
+  /// **'This business\'s privacy notice'**
   String get privacySpaceNotice;
 
   /// #1914 privacy notice: privacySpaceNoticeAcknowledge
@@ -63469,7 +63481,7 @@ abstract class AppLocalizations {
   /// #937 platform owner: profilesAllWorkspaces
   ///
   /// In en, this message translates to:
-  /// **'Every workspace (platform owner)'**
+  /// **'Every business (platform owner)'**
   String get profilesAllWorkspaces;
 
   /// #937 platform owner: profilesCopyEmail
@@ -63529,7 +63541,7 @@ abstract class AppLocalizations {
   /// The name of the profiles page's section listing the workspaces the person belongs to (#4795).
   ///
   /// In en, this message translates to:
-  /// **'Your workspaces'**
+  /// **'Your places'**
   String get profilesSectionMine;
 
   /// The name of the profiles page's section with the platform owner's tools and every workspace (#4795).
@@ -63628,6 +63640,12 @@ abstract class AppLocalizations {
   /// **'What is to be done'**
   String get projectScheduleFieldTitle;
 
+  /// Above the schedule of a project when a newer app linked two of its tasks in a way this app does not know.
+  ///
+  /// In en, this message translates to:
+  /// **'Some tasks wait for each other in a way this version of the app does not know. The days below do not count that.'**
+  String get projectScheduleLinksUnread;
+
   /// calendar: button and title: adds a task to a project schedule
   ///
   /// In en, this message translates to:
@@ -63658,23 +63676,23 @@ abstract class AppLocalizations {
   /// **'+ {kind}'**
   String projectsAddKind(String kind);
 
-  /// Shown under a project amount field whose value is not a positive amount with up to two decimals.
+  /// Shown under a project amount field whose value is not a positive amount, or has more decimals than the currency; decimals is how many it may have.
   ///
   /// In en, this message translates to:
-  /// **'Use a positive amount with up to two decimals'**
-  String get projectsAmount;
+  /// **'{decimals, plural, =0{Enter a positive whole amount} one{Enter a positive amount with at most 1 decimal} other{Enter a positive amount with at most {decimals} decimals}}'**
+  String projectsAmount(int decimals);
 
-  /// A project whose category text, kept from before, names none of the service categories.
+  /// Shown when a change of a project or of an entry was refused for a reason that has no words of its own.
   ///
   /// In en, this message translates to:
-  /// **'{category} · not a category'**
-  String projectsCategoryNotListed(String category);
-
-  /// Shown when a project change was not confirmed by the server.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not confirm changes. Check dates, permissions and rates, then refresh.'**
+  /// **'Your change was not saved. Check the dates and the prices, then try again.'**
   String get projectsChangeRefused;
+
+  /// Under the category of a project that holds a name from before which is none of the categories of the business; the field shows that name.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get projectsChooseCategory;
 
   /// Shown under the customer picker of a project when none is chosen.
   ///
@@ -63709,7 +63727,7 @@ abstract class AppLocalizations {
   /// Shown above the projects when the customers or suppliers could not be read.
   ///
   /// In en, this message translates to:
-  /// **'Some contacts could not be loaded.'**
+  /// **'Some names of customers or suppliers could not be loaded.'**
   String get projectsContactsPartial;
 
   /// Under the cost before VAT
@@ -63736,10 +63754,16 @@ abstract class AppLocalizations {
   /// **'Loading customers…'**
   String get projectsCustomersLoading;
 
+  /// Shown under the day of a new entry that lies before the start or after the end of its project.
+  ///
+  /// In en, this message translates to:
+  /// **'This day is outside the dates of the project'**
+  String get projectsDayOutside;
+
   /// Shown when the draft of a project entry could not be opened.
   ///
   /// In en, this message translates to:
-  /// **'Draft unavailable. Check issued invoices.'**
+  /// **'This draft can no longer be opened. Look for it among your invoices.'**
   String get projectsDraftUnavailable;
 
   /// The action on an open project, and the title of its form, that changes the project on the form it was created with.
@@ -63784,6 +63808,12 @@ abstract class AppLocalizations {
   /// **'{cost} ({supplier})'**
   String projectsEntryCostOf(String cost, String supplier);
 
+  /// Shown in the form of a new entry when it was already saved with other values and a sales invoice or a supplier bill was made from it since.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry was saved before and is already on an invoice or a bill. Your change was not saved.'**
+  String get projectsEntryOnDocument;
+
   /// How the price of a time entry comes about
   ///
   /// In en, this message translates to:
@@ -63795,6 +63825,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{kind} · {label}'**
   String projectsEntryTitle(String kind, String label);
+
+  /// Shown when an event of a project is to become billable time and that was already done, by another person or before.
+  ///
+  /// In en, this message translates to:
+  /// **'This event is already logged as time.'**
+  String get projectsEventLogged;
 
   /// What a project may come to, before VAT
   ///
@@ -63970,17 +64006,23 @@ abstract class AppLocalizations {
   /// **'New supplier'**
   String get projectsNewSupplier;
 
-  /// Stands for a value a project or entry does not have (no customer, no price).
+  /// Shown when the connection was lost while a project, an entry or an invoice draft was being saved. What was typed stays in the form.
   ///
   /// In en, this message translates to:
-  /// **'—'**
-  String get projectsNoValue;
+  /// **'No answer came, so we do not know whether this was saved. Try again: nothing is saved twice.'**
+  String get projectsNoAnswer;
 
-  /// Stands for the end of a project that has no end date.
+  /// Stands where the customer of a project is named, when the project has none.
   ///
   /// In en, this message translates to:
-  /// **'…'**
-  String get projectsOpenEnd;
+  /// **'No customer'**
+  String get projectsNoCustomer;
+
+  /// The first day of a project that has no last day; the day arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{starts}, open end'**
+  String projectsOpenEnd(String starts);
 
   /// Choice of the supplier picker meaning no supplier: the person's own work.
   ///
@@ -63988,22 +64030,11 @@ abstract class AppLocalizations {
   /// **'Own work'**
   String get projectsOwnWork;
 
-  /// The first and the last day of a project
+  /// The first and the last day of a project; both arrive formatted.
   ///
   /// In en, this message translates to:
-  /// **'{starts} → {ends}'**
+  /// **'{starts} – {ends}'**
   String projectsPeriod(String starts, String ends);
-
-  /// An open project's figures: logged hours against planned hours, net sales against the budget.
-  ///
-  /// In en, this message translates to:
-  /// **'Time {hours} / {plannedHours} h     Net sales {sales} / {budget}'**
-  String projectsProgress(
-    String hours,
-    String plannedHours,
-    String sales,
-    String budget,
-  );
 
   /// Chip offering a rate already used on the project: the kind of work and its hourly price.
   ///
@@ -64053,6 +64084,18 @@ abstract class AppLocalizations {
   /// **'Review invoice'**
   String get projectsReviewInvoice;
 
+  /// An open project with no budget: what its time and sales come to before VAT; the amount arrives formatted with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales before VAT: {sales}, no budget'**
+  String projectsSalesNoBudget(String sales);
+
+  /// An open project: what its time and sales come to before VAT, out of its budget; both amounts arrive formatted with their currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales before VAT: {sales} of {budget}'**
+  String projectsSalesOf(String sales, String budget);
+
   /// Button that opens the editor of a scheduled event on a project.
   ///
   /// In en, this message translates to:
@@ -64077,11 +64120,23 @@ abstract class AppLocalizations {
   /// **'For example 2 d, 7.5 h, 1:30 or 90 min'**
   String get projectsTimeHint;
 
-  /// Shown when the chosen start time is missing or does not exist on that day in the workspace's time zone.
+  /// Shown when no start time is chosen, or the clock skips the chosen one on that day.
   ///
   /// In en, this message translates to:
-  /// **'Choose a valid local time'**
+  /// **'Choose a start time that exists on this day'**
   String get projectsTimeInvalid;
+
+  /// An open project with no planned hours: the time recorded on it, as "5 h 30 min".
+  ///
+  /// In en, this message translates to:
+  /// **'Time: {time}, no planned hours'**
+  String projectsTimeNoPlan(String time);
+
+  /// An open project: the time recorded on it out of the time planned; both arrive as "5 h 30 min".
+  ///
+  /// In en, this message translates to:
+  /// **'Time: {time} of {planned}'**
+  String projectsTimeOf(String time, String planned);
 
   /// Under the time field: how it was read
   ///
@@ -64101,16 +64156,22 @@ abstract class AppLocalizations {
   /// **'Write the time like 2 d, 7.5 h, 1:30 or 90 min'**
   String get projectsTimeUnread;
 
-  /// Title of the projects page; currency is the workspace's currency code.
+  /// Shown under a number field of a project or an entry whose value is larger than can be saved.
   ///
   /// In en, this message translates to:
-  /// **'Projects · {currency}'**
-  String projectsTitle(String currency);
+  /// **'This number is too large'**
+  String get projectsTooLarge;
+
+  /// Shown under a name or a category of a project that is longer than can be saved; count is the longest length.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{At most {count} character} other{At most {count} characters}}'**
+  String projectsTooLong(int count);
 
   /// Shown when the projects could not be read for a reason other than the connection.
   ///
   /// In en, this message translates to:
-  /// **'Projects unavailable. Check the workspace update and invoice access.'**
+  /// **'Your projects cannot be shown. Ask the person who runs this business whether you may write its invoices.'**
   String get projectsUnavailable;
 
   /// Unit of a project's length: months.
@@ -64124,12 +64185,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Weeks'**
   String get projectsUnitWeeks;
-
-  /// Stands for a project limit (hours, budget) that was not set.
-  ///
-  /// In en, this message translates to:
-  /// **'∞'**
-  String get projectsUnlimited;
 
   /// The problem under a number that must be whole
   ///
@@ -64340,12 +64395,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Information published by this business. Missing information does not mean that a facility is absent.'**
   String get publicProfilePublishedInfo;
-
-  /// Public profile: Refreshing.
-  ///
-  /// In en, this message translates to:
-  /// **'Refreshing published information…'**
-  String get publicProfileRefreshing;
 
   /// Public profile: RegularHours.
   ///
@@ -70915,7 +70964,7 @@ abstract class AppLocalizations {
   /// #711 - globalization
   ///
   /// In en, this message translates to:
-  /// **'Off: times show in the workspace\'s zone, the one bookings are made in. On: your device\'s, labelled where it differs.'**
+  /// **'Off: times show in the business\'s zone, the one bookings are made in. On: your device\'s, labelled where it differs.'**
   String get regionalDeviceZoneHint;
 
   /// #711 - globalization
@@ -74765,7 +74814,7 @@ abstract class AppLocalizations {
   /// #2558 account rights: exact target and retention honesty
   ///
   /// In en, this message translates to:
-  /// **'To a space no longer in your list'**
+  /// **'To a business no longer in your list'**
   String get rightsRequestTargetUnknown;
 
   /// #1915 rights requests: rightsRequestsEmpty
@@ -74777,7 +74826,7 @@ abstract class AppLocalizations {
   /// #1915 rights requests: rightsRequestsHint
   ///
   /// In en, this message translates to:
-  /// **'Ask the space for a copy, a correction, a restriction or erasure — answered within one calendar month.'**
+  /// **'Ask the business for a copy, a correction, a restriction or erasure — answered within one calendar month.'**
   String get rightsRequestsHint;
 
   /// #1915 rights requests: rightsRequestsTitle
@@ -74789,7 +74838,7 @@ abstract class AppLocalizations {
   /// #1915 rights requests: rightsStatusCompleted
   ///
   /// In en, this message translates to:
-  /// **'Answered — the space recorded what it did'**
+  /// **'Answered — the business recorded what it did'**
   String get rightsStatusCompleted;
 
   /// #1915 rights requests: rightsStatusExtended
@@ -89382,6 +89431,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Move down'**
   String get spaceMoveDown;
+
+  /// Why a place cannot be moved up in the menu of a place (me).
+  ///
+  /// In en, this message translates to:
+  /// **'It is the first already'**
+  String get spaceMoveFirst;
+
+  /// Why a place cannot be moved down in the menu of a place (me).
+  ///
+  /// In en, this message translates to:
+  /// **'It is the last already'**
+  String get spaceMoveLast;
 
   /// Shown as the text in space row controls (me), and 1 other place.
   ///
@@ -104854,12 +104915,6 @@ abstract class AppLocalizations {
   /// **'To call things your own way — seats, levels, bookings: change the wording.'**
   String get tipWorkspaceSettingsWording;
 
-  /// #3652 A title and its body read as two sentences, e.g. for a screen reader.
-  ///
-  /// In en, this message translates to:
-  /// **'{title}. {body}'**
-  String titleAndBody(String title, String body);
-
   /// #3652 Two parts of one title joined by a dash, e.g. "Desk 4 — Desk reservations".
   ///
   /// In en, this message translates to:
@@ -108111,11 +108166,23 @@ abstract class AppLocalizations {
   /// **'Cancel this visit'**
   String get visitCancel;
 
+  /// The notice once a guest visit has been called off.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit cancelled.'**
+  String get visitCancelDone;
+
   /// #1835 a visit row: the cancel failed
   ///
   /// In en, this message translates to:
   /// **'Could not cancel the visit. Nothing changed; try again.'**
   String get visitCancelFailed;
+
+  /// The question before a guest visit is called off.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this visit?'**
+  String get visitCancelTitle;
 
   /// #1835 a visit row: the one line that keeps visit and membership apart
   ///
@@ -108168,7 +108235,7 @@ abstract class AppLocalizations {
   /// #2504 Me > Account: what the WebMCP device switch does
   ///
   /// In en, this message translates to:
-  /// **'Off by default. On, an AI assistant built into this browser can read your bookings, invoices and pending requests in this space while the page is open. The choice stays on this device.'**
+  /// **'Off by default. On, an AI assistant built into this browser can read your bookings, invoices and pending requests at the business you are in, while the page is open. The choice stays on this device.'**
   String get webMcpDeviceSwitchHint;
 
   /// #3817 what a screen reader says for one half of a Week grid day cell: the seat, the day, morning or afternoon, and its state
@@ -108246,7 +108313,7 @@ abstract class AppLocalizations {
   /// Helper text under the WhatsApp input explaining opt-in visibility and how to clear
   ///
   /// In en, this message translates to:
-  /// **'Optional. Visible to members of your workspaces so they can reach you on WhatsApp. Leave empty to stop sharing it.'**
+  /// **'Optional. Visible to members of your places so they can reach you on WhatsApp. Leave empty to stop sharing it.'**
   String get whatsappHelper;
 
   /// Example number in international format; localized to a plausible local example
@@ -109494,7 +109561,7 @@ abstract class AppLocalizations {
   /// #1288 custom fields: workspaceFieldsSaveFailed
   ///
   /// In en, this message translates to:
-  /// **'Your answers to this space\'s questions were not saved. Your other details were.'**
+  /// **'Your answers to this business\'s questions were not saved. Your other details were.'**
   String get workspaceFieldsSaveFailed;
 
   /// #1288 custom fields: workspaceFieldsTitle

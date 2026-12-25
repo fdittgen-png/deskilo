@@ -3,6 +3,9 @@
 // The projects screens over a scripted projects door: one customer, one
 // supplier, a book the test writes, every call recorded, and the operations
 // the server refuses.
+import 'package:deskilo/core/i18n/app_format.dart';
+import 'package:deskilo/core/i18n/format_controller.dart';
+import 'package:deskilo/core/i18n/format_prefs.dart';
 import 'package:deskilo/core/navigation/list_detail_route.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/time/clock.dart';
@@ -135,6 +138,7 @@ Future<void> pumpProjects(
     WorkspaceFeature.serviceCategories,
   },
   Clock? clock,
+  String currency = 'EUR',
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -181,12 +185,15 @@ Future<void> pumpProjects(
       // A failed read stays failed until the person asks again.
       retry: (_, _) => null,
       overrides: [
-        ...standardTestOverrides(serviceCategories: serviceCategories ?? categories(), clock: clock),
+        ...standardTestOverrides(serviceCategories: serviceCategories ?? categories(), clock: clock, pinFormats: false),
         projectCommandProvider.overrideWithValue(door.call),
         billingCustomersProvider.overrideWith((ref, w) async => [customer]),
         suppliersProvider.overrideWith((ref, w) => suppliers?.call() ?? Future.value([supplier])),
         myPermissionsProvider.overrideWithValue(permissions),
         enabledFeaturesSyncProvider.overrideWithValue(features),
+        appFormatProvider.overrideWithValue(
+          AppFormat(locale: 'en_US', currencyCode: currency, clock: ClockPref.h24, weekStart: WeekStartPref.monday),
+        ),
       ],
       child: MaterialApp.router(
         locale: const Locale('en'),

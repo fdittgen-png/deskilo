@@ -8,9 +8,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/me_kit/me_source_chip.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../directory/providers/inbox_marks.dart';
-import 'kit/me_source_chip.dart';
-import 'kit/me_tokens.dart';
 
 class MeSharedBusinesses extends ConsumerWidget {
   const MeSharedBusinesses({super.key, required this.peer});

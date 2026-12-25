@@ -1,7 +1,7 @@
 {
   "@@locale": "de",
   "personalBirthday": "Geburtstag",
-  "personalBirthdayHelp": "Nur Sie, Personen mit Einsicht in die persönlichen Daten der Mitglieder und die Datenschutzverantwortlichen des Arbeitsbereichs können es lesen. Wer nur Rechnungen stellt, kann es nicht.",
+  "personalBirthdayHelp": "Nur Sie, Personen mit Einsicht in die persönlichen Daten der Mitglieder und die Datenschutzverantwortlichen des Betriebs können es lesen. Wer nur Rechnungen stellt, kann es nicht.",
   "personalBirthdayClear": "Geburtstag entfernen",
   "personalBirthdaySaveFailed": "Ihre Angaben wurden gespeichert, der Geburtstag jedoch nicht.",
   "privacyAdminTitle": "Persönliche Daten und Rechteanfragen",

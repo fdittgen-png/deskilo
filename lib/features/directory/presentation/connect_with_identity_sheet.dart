@@ -18,12 +18,13 @@ import '../../../core/backend/connected_installation_providers.dart';
 import '../../../core/backend/federation_handoff.dart';
 import '../../../core/backend/secondary_federation.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/inline_banner.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_peek.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import 'connection_dialog.dart';
 
@@ -143,10 +144,10 @@ class _SheetState extends ConsumerState<ConnectWithIdentitySheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
-    return SafeArea(
-      child: Padding(
-        padding: AppSpacing.gutterAll,
+    return MeSheet(
+      title: l10n.identityConnectTitle(_host),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.only(left: MeSpace.s4, right: MeSpace.s4, bottom: MeSpace.s4),
         child: FutureBuilder<IdentityConnectReadiness>(
           future: _readiness,
           builder: (context, snapshot) {
@@ -160,11 +161,6 @@ class _SheetState extends ConsumerState<ConnectWithIdentitySheet> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  l10n.identityConnectTitle(_host),
-                  style: theme.textTheme.titleLarge,
-                ),
-                const SizedBox(height: AppSpacing.sm),
                 if (snapshot.connectionState != ConnectionState.done)
                   const LoadingView()
                 else if (unsupported != null)
@@ -181,13 +177,13 @@ class _SheetState extends ConsumerState<ConnectWithIdentitySheet> {
                     key: const ValueKey('identity-connect-explain'),
                     l10n.identityConnectExplain(_host),
                   ),
-                  const SizedBox(height: AppSpacing.md),
+                  const SizedBox(height: MeSpace.s4),
                   if (_flow != null) ...[
                     Text(
                       key: const ValueKey('identity-connect-waiting'),
                       l10n.identityConnectWaiting,
                     ),
-                    const SizedBox(height: AppSpacing.sm),
+                    const SizedBox(height: MeSpace.s2),
                     OutlinedButton(
                       key: const ValueKey('identity-connect-cancel'),
                       onPressed: () => _connector.cancel(_flow!),
@@ -207,14 +203,14 @@ class _SheetState extends ConsumerState<ConnectWithIdentitySheet> {
                     ),
                 ],
                 if (_message != null) ...[
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: MeSpace.s2),
                   InlineBanner(
                     key: const ValueKey('identity-connect-message'),
                     icon: Icons.error_outline,
                     text: _message!,
                   ),
                 ],
-                const SizedBox(height: AppSpacing.sm),
+                const SizedBox(height: MeSpace.s2),
                 if (_flow == null &&
                     snapshot.connectionState == ConnectionState.done)
                   TextButton(

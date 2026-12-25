@@ -7,6 +7,7 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/country/country_catalog.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/i18n/format_prefs.dart';
+import 'package:deskilo/core/ui/me_kit/me_page.dart';
 import 'package:deskilo/features/money/presentation/widgets/how_to_pay_tiles.dart';
 import 'package:deskilo/features/workspace/domain/payment_instructions.dart';
 import 'package:flutter/material.dart';
@@ -75,8 +76,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(tile);
     await tester.pumpAndSettle();
-    // A screen with its own app bar — nothing under the status bar.
-    expect(find.widgetWithText(AppBar, 'Region & formats'), findsOneWidget);
+    // A page of Me with its own head — nothing under the status bar.
+    expect(find.widgetWithText(MePage, 'Region & formats'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('regional-locale')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('regional-locale-option-auto')),
@@ -99,7 +100,7 @@ void main() {
     await tester.tap(tile);
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));
-    expect(find.widgetWithText(AppBar, 'Region & formats'), findsOneWidget);
+    expect(find.widgetWithText(MePage, 'Region & formats'), findsOneWidget);
     await tester.ensureVisible(find.text('12h'));
     await tester.tap(find.text('12h'));
     await tester.pump();

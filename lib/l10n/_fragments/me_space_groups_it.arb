@@ -5,6 +5,7 @@
   "meGroupRename": "Rinomina",
   "meGroupDelete": "Elimina gruppo",
   "meGroupMove": "Sposta in un gruppo…",
+  "meGroupMoveTitle": "Sposta in un gruppo",
   "meGroupEmptyOwn": "Sposti qui i posti dal loro menu.",
   "meSortHand": "Il mio ordine",
   "meSortRecent": "Usati di recente",

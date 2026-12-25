@@ -1,7 +1,7 @@
 <!-- anchor: user.settings.overview -->
 ## Réglages et profil, et vos données
 
-Tout ce qui est personnel dans DesKilo se trouve à deux endroits : **Moi**, qui est à vous dans chaque espace, et **Réglages**, où un espace donné conserve ce qui est propre à votre adhésion. Ce chapitre parcourt les deux, puis vos droits en matière de confidentialité et la possibilité de faire tourner votre propre serveur.
+Tout ce qui est personnel dans DesKilo se trouve à deux endroits : **Moi**, qui est à vous dans chaque espace, et **Réglages**, où un espace donné conserve ce qui est propre à votre adhésion. Ce qui est à vous tient sur une seule page de Moi, [Confidentialité et compte](app:/me/account), qui s'ouvre depuis votre photo. Ce chapitre parcourt les deux, puis vos droits en matière de confidentialité et la possibilité de faire tourner votre propre serveur.
 
 Dans ce chapitre :
 - [Comment les Réglages sont organisés](help:user.settings.organisation) et [l'interrupteur propre à un espace](help:user.settings.scope)
@@ -72,7 +72,7 @@ Vous voulez que l'on vous reconnaisse dans l'annuaire, sur le plan et dans les m
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me). Votre compte, ce sont les blocs **Profil**, **Préférences**, **Avancé** et **Confidentialité** de cette page.
+1. Ouvrez [Confidentialité et compte](app:/me/account) dans Moi. La page a cinq parties : **Profil**, **Qui me voit**, **Préférences**, **Connexions** et **Aide**. La ligne en haut mène à chacune.
 2. Touchez **Photo**.
 3. Choisissez **Choisir une photo** et sélectionnez une image, ou choisissez **Supprimer la photo**.
 
@@ -95,7 +95,7 @@ Vous voulez que vos factures et vos courriers portent correctement votre nom et 
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et touchez **Informations personnelles**.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et touchez **Informations personnelles**.
 2. Choisissez une **Formule d’appel** si vous en voulez une imprimée avant votre nom, puis remplissez **Prénom**, **Nom**, **Société (facultatif)**, l'adresse, **Téléphone** et **E-mail pour les documents**.
 3. Vérifiez **Sur vos documents**, qui montre comment cela sera imprimé.
 4. Répondez aux éventuelles questions que votre espace ajoute sous son propre titre, puis touchez **Enregistrer**.
@@ -119,13 +119,13 @@ Vous voulez que les factures soient envoyées au bon endroit.
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et touchez **Informations personnelles**.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et touchez **Informations personnelles**.
 2. Remplissez **Rue et numéro**, **Code postal** et **Ville**.
 3. Choisissez votre **Pays**, puis touchez **Enregistrer**.
 
 **Bon à savoir**
 
-- Lorsque votre espace n'utilise pas le formulaire d'informations personnelles, Moi affiche à la place une ligne **Adresse** plus simple avec un choix de **Pays**.
+- Lorsque votre espace n'utilise pas le formulaire d'informations personnelles, la page affiche à la place une ligne **Adresse** plus simple avec un choix de **Pays**.
 - L'adresse est imprimée sur vos factures.
 
 **Voir aussi:** [Informations personnelles](help:user.profile.settings.personal-info)
@@ -141,7 +141,7 @@ Vous êtes facturé en tant qu'entreprise et voulez que la facture indique votre
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et touchez **Informations personnelles**.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et touchez **Informations personnelles**.
 2. Saisissez votre numéro dans **N° de TVA (facultatif)**.
 3. Ajoutez votre **SIRET / identifiant (facultatif)** si vous en avez un, puis touchez **Enregistrer**.
 
@@ -185,7 +185,7 @@ Vous voulez que vos collègues puissent vous joindre sur WhatsApp, ou cesser de 
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et touchez **WhatsApp**.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et touchez **WhatsApp**.
 2. Saisissez votre numéro dans **Numéro WhatsApp**, avec l'indicatif du pays.
 3. Touchez **Enregistrer**. Pour cesser de le partager, videz le champ et enregistrez.
 
@@ -298,7 +298,7 @@ Vous voulez l'application dans votre langue.
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et touchez **Langue**.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et touchez **Langue**.
 2. Choisissez une langue, ou **Par défaut du système** pour suivre votre téléphone.
 
 **Bon à savoir**
@@ -319,7 +319,7 @@ Vous voulez l'application plus claire ou plus sombre.
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et touchez **Thème**.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et touchez **Thème**.
 2. Choisissez **Par défaut du système**, **Clair** ou **Sombre**.
 
 **Bon à savoir**
@@ -338,7 +338,7 @@ Vous préférez la barre du bas, ou le menu que vous connaissez du web.
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et touchez **Navigation**.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et touchez **Navigation**.
 2. Choisissez **Par défaut pour cet appareil**, **Classique : la barre du bas et le bouton rond** ou **Menu : le hamburger, comme sur le web**.
 
 **Bon à savoir**
@@ -426,7 +426,7 @@ Vous avez masqué les astuces d'aide et vous voulez les retrouver.
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me).
+1. Ouvrez [Confidentialité et compte](app:/me/account) et allez à **Préférences**.
 2. Touchez **Réafficher les astuces d'aide**.
 
 **Bon à savoir**
@@ -468,7 +468,7 @@ Vous voulez vous connecter avec une autre identité, comme un compte Google, en 
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et touchez **Comptes liés**.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et touchez **Comptes liés**.
 2. Touchez **Lier** à côté d'un fournisseur et terminez dans le navigateur.
 3. Pour en retirer un, touchez **Délier**.
 
@@ -512,17 +512,17 @@ Vous voulez décider, élément par élément, qui voit votre nom, votre présen
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et faites défiler jusqu'à **Confidentialité**, à la carte **Qui me voit**.
-2. Touchez un élément : **À propos de moi**, **Nom et photo**, **Métier et présentation**, **WhatsApp et e-mail**, **Présent dans l'espace aujourd'hui** ou **Qui peut démarrer une conversation avec moi**.
-3. Choisissez un public, par exemple **Personne**, **Membres de mes espaces** ou **Membres d'espaces choisis**, cochez des espaces si vous en avez choisi, et touchez **Enregistrer**.
-4. Vérifiez **Comment les autres me voient** au bas de la carte.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et allez à **Qui me voit**.
+2. Touchez un élément : **À propos de moi**, **Nom et photo**, **Métier et présentation**, **WhatsApp et e-mail**, **Présent sur place aujourd'hui** ou **Qui peut démarrer une conversation avec moi**.
+3. Choisissez un public, par exemple **Personne**, **Membres de mes lieux** ou **Membres de lieux choisis**, cochez des lieux si vous en avez choisi, et touchez **Enregistrer**.
+4. Vérifiez **Comment les autres me voient** : votre profil y apparaît tel que chacun d'eux le lit.
 
 **Bon à savoir**
 
 - Rien n'est public tant que vous ne le choisissez pas.
 - Élargir un public vous demande d'abord de confirmer.
-- **Personnes bloquées**, sous la carte, liste les personnes que vous avez bloquées ; elles ne peuvent ni vous voir ni vous joindre, et vous ne pouvez pas les joindre. Touchez **Débloquer** pour annuler.
-- **Toute personne connectée** n'est proposé que pour certains éléments, comme **Nom et photo** et **Métier et présentation**. **WhatsApp et e-mail** et **Présent dans l'espace aujourd'hui** ne vont jamais au-delà de vos propres espaces.
+- **Personnes bloquées**, plus bas, liste les personnes que vous avez bloquées ; elles ne peuvent ni vous voir ni vous joindre, et vous ne pouvez pas les joindre. Touchez **Débloquer** pour annuler.
+- **Toute personne connectée** n'est proposé que pour certains éléments, comme **Nom et photo** et **Métier et présentation**. **WhatsApp et e-mail** et **Présent sur place aujourd'hui** ne vont jamais au-delà de vos propres lieux.
 
 **Voir aussi:** [Profil public](help:user.privacy.public-profile) · [Qui peut voir mes données](help:user.privacy.visibility)
 
@@ -535,7 +535,7 @@ Vous voulez savoir quelles entreprises vous connaissent, à quel titre et depuis
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et faites défiler jusqu'à **Confidentialité**.
+1. Ouvrez [Confidentialité et compte](app:/me/account) et allez à **Qui me voit**.
 2. Allez à **Entreprises qui me connaissent**. Chaque entreprise y figure une fois, avec ce que vous êtes pour elle : **Membre**, **Demande à rejoindre**, **Intervenant**, **Accès aux factures** ou **Invité d’un cours**.
 3. Touchez une entreprise. **À quel titre elle vous connaît** donne les jours de chaque titre, **Ce qui lui parvient de votre profil** les parties qu'elle peut lire.
 4. Mettez fin à ce qui dépend de vous : **Quitter ce lieu** pour une adhésion, **Mettre fin à cet accès** pour un accès aux factures, **Retirer** pour une partie dont vous avez choisi l'entreprise. La question indique les places que vous y avez réservées et les factures ouvertes, ou dit qu'on ne les connaît pas. Si vous y enseignez, quitter le lieu met aussi fin au lien avec votre fiche d'enseignant, qui reste chez l'entreprise. Confirmez.
@@ -567,7 +567,7 @@ Vous voulez une page avec votre nom et quelques mots que l'on puisse lire sans c
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me?tab=me) et trouvez **Profil public** dans la carte **Qui me voit**.
+1. Ouvrez [Confidentialité et compte](app:/me/account), allez à **Qui me voit** et trouvez **Profil public**.
 2. Activez-le et confirmez avec **Publier**.
 3. Touchez **Copier le lien** pour le partager.
 

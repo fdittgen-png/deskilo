@@ -27,6 +27,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/screens/my_finances_screen.dart' show openMenuOf;
 
 /// An invoice of ONE business, [period] null for one without a month.
 FinanceInvoice _invoice(
@@ -222,6 +223,8 @@ void main() {
           findsOneWidget,
         );
         await _select(tester, 's2');
+        // on a phone the amount waits until it is asked for
+        if (size.width < 840) await _tap(tester, 'finances-selection-reveal');
         expect(
           tester.widget<Text>(find.byKey(const ValueKey('finances-selection-summary'))).data,
           allOf(startsWith('2 invoices selected'), contains('165.00')),
@@ -272,6 +275,25 @@ void main() {
         expect(money.paymentGateway.requestIds, hasLength(1));
         expect(money.paymentGateway.requestIds.single, isNotNull);
         expect(find.byKey(const ValueKey('finances-selection-bar')), findsNothing);
+      });
+
+      testWidgets('one invoice is paid, or said to be paid, from its own line: '
+          'Pay beside it in a wide window, on a phone behind its three dots', (tester) async {
+        final money = await _show(tester, size), wide = size.width >= 840;
+        // how several are paid together is said where their sum will stand, which a phone has no room for
+        expect(find.byKey(const ValueKey('finances-selection-hint')), wide ? findsOneWidget : findsNothing);
+        if (!wide) await openMenuOf(tester, 's1');
+        await _tap(tester, 'finances-pay-s1');
+        expect(money.paymentGateway.requestIds, isEmpty, reason: 'nothing before the confirmation');
+        await _tap(tester, 'finances-confirm-send');
+        expect(_approved, hasLength(1));
+        expect(money.paymentOrders, [(PaymentProvider.stripe, 12000)]);
+
+        await openMenuOf(tester, 's2');
+        await _tap(tester, 'finances-declare-s2');
+        await _tap(tester, 'finances-confirm-send');
+        expect(money.recordedPayments.map((p) => p.amountCents), [4500]);
+        expect(find.byKey(const ValueKey('finances-selection-bar')), findsNothing, reason: 'nothing was selected');
       });
 
       for (final (refusal, words) in [

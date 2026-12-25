@@ -8,6 +8,8 @@
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_me_meetings.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/i18n/app_format.dart';
+import 'package:deskilo/core/i18n/format_prefs.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/me/application/me_meeting_commands.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
@@ -91,11 +93,11 @@ class _Calendar implements MeCalendarRepository {
       ]);
 }
 
-MeMeeting _meeting({bool mine = false, List<MeMeetingPerson>? guests}) => MeMeeting(
+MeMeeting _meeting({bool mine = false, List<MeMeetingPerson>? guests, DateTime? ends}) => MeMeeting(
   id: 'm-1',
   title: 'Coffee and planning',
   startsAt: DateTime(2026, 5, 13, 10),
-  endsAt: DateTime(2026, 5, 13, 11),
+  endsAt: ends ?? DateTime(2026, 5, 13, 11),
   mine: mine,
   organiser: mine ? 'Me' : 'Ana Weber',
   answer: mine ? null : MeMeetingAnswer.pending,
@@ -239,6 +241,34 @@ void main() {
     expect(find.byKey(const ValueKey('me-meeting-end-day')), findsNothing, reason: 'the sheet closed on save');
   });
 
+  testWidgets('a name typed in the search for guests is asked for before it is lost; the meeting stays as it was', (
+    tester,
+  ) async {
+    await _screen(tester, _Meetings(_meeting()));
+    await tester.tap(find.byKey(const ValueKey('me-calendar-new-meeting')));
+    await _settle(tester);
+    await tester.enterText(find.byKey(const ValueKey('me-meeting-title')), 'Project review');
+    await tester.ensureVisible(find.byKey(const ValueKey('me-meeting-add-guests')));
+    await tester.tap(find.byKey(const ValueKey('me-meeting-add-guests')));
+    await _settle(tester);
+    final query = find.byKey(const ValueKey('me-meeting-guest-query'));
+    final close = find.byKey(const ValueKey('me-meeting-guest-search-close'));
+    await tester.enterText(query, 'Ana');
+    await _settle(tester);
+    await tester.tap(close);
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('unsaved-changes-keep')));
+    await _settle(tester);
+    expect(find.descendant(of: query, matching: find.text('Ana')), findsOneWidget);
+
+    await tester.tap(close);
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('unsaved-changes-discard')));
+    await _settle(tester);
+    expect(query, findsNothing);
+    expect(find.text('Project review'), findsOneWidget, reason: 'the meeting being set is still open');
+  });
+
   testWidgets('a guest opens the meeting and accepts it; the others are named only where they may be', (tester) async {
     final meetings = _Meetings(_meeting());
     await _screen(tester, meetings);
@@ -251,6 +281,30 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('me-meeting-accept')));
     await _settle(tester);
     expect(meetings.answers, [MeMeetingAnswer.accepted]);
+  });
+
+  testWidgets('a meeting says its day with the weekday, and its last day the same way where that is another one', (
+    tester,
+  ) async {
+    const format = AppFormat(locale: 'en_US', currencyCode: 'EUR', timeZoneMode: TimeZoneMode.device);
+    final ends = DateTime(2026, 5, 14, 1), noon = DateTime(2026, 5, 13, 12);
+    for (final (last, until) in [
+      (noon, format.time(noon)),
+      (ends, 'Thu, May 14, 2026 ${format.time(ends)}'),
+    ]) {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await _screen(tester, _Meetings(_meeting(ends: last)));
+      await tester.tap(boardEntry('Coffee and planning'));
+      await _settle(tester);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('me-meeting')),
+          matching: find.text('Wed, May 13, 2026\n${format.time(DateTime(2026, 5, 13, 10))} – $until'),
+        ),
+        findsOneWidget,
+        reason: 'ends $last',
+      );
+    }
   });
 
   // #4921 S8 -- an invitation's keys: E accepts it, X declines it.
@@ -314,7 +368,10 @@ void main() {
       expect(find.text('Avery Cedar'), findsNWidgets(2), reason: 'each once, by account');
       expect(find.text('Atelier Nord, Atelier Sud'), findsOneWidget);
       expect(find.text('Hudson Cooperative'), findsOneWidget);
-      final first = tester.getSemantics(find.byKey(const ValueKey('me-meeting-invite-u-a1')));
+      final first = tester.getSemantics(find.descendant(
+        of: find.byKey(const ValueKey('me-meeting-invite-u-a1')),
+        matching: find.text('Avery Cedar'),
+      ));
       expect(first.label, contains('Atelier Nord'), reason: 'read out, not only seen');
       await tester.tap(find.byKey(const ValueKey('me-meeting-guest-search-close')));
       await _settle(tester);

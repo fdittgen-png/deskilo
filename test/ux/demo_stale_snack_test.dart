@@ -13,7 +13,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../helpers/screens/demo_journeys.dart' show pumpDemo;
+import '../helpers/screens/demo_journeys.dart' show openPlace, pumpDemo;
 import '../helpers/screens/reserve_hub.dart' show seatCenter;
 
 const _open = ValueKey('booking-feedback-open-details');
@@ -43,7 +43,11 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('shell-back-to-me')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('me-space-$demoSecondSpaceId')));
+    await tester.tap(find.byKey(const ValueKey('me-tab-spaces')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(openPlace(demoSecondSpaceId));
+    await tester.pumpAndSettle();
+    await tester.tap(openPlace(demoSecondSpaceId));
     await tester.pumpAndSettle();
 
     expect(

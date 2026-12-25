@@ -9,6 +9,14 @@ import 'package:schedule_board/schedule_board.dart';
 
 import 'support.dart';
 
+/// A clock of twelve hours, whose times are longer than those of a day's twenty-four.
+class _HalfDays extends BoardWords {
+  const _HalfDays(super.dates);
+
+  @override
+  String time(int minute) => '${minute ~/ 60 % 12}:${'${minute % 60}'.padLeft(2, '0')} ${minute < 720 ? 'AM' : 'PM'}';
+}
+
 /// "All day" in one long word, as in German.
 class _OneWord extends BoardWords {
   const _OneWord(super.dates);
@@ -78,6 +86,52 @@ void main() {
       final button = tester.getRect(find.widgetWithText(TextButton, 'Join the waiting list'));
       expect(button.top, greaterThanOrEqualTo(tester.getBottomLeft(find.text('full')).dy));
       expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('an hour stands on one line in the words of the reader\'s clock, and the bars in one line', (tester) async {
+    final controller = BoardController(anchor: tuesday, period: BoardPeriod.week, form: BoardForm.list);
+    addTearDown(controller.dispose);
+    final late = item('Late', place(tuesday, 22 * 60 + 45, 23 * 60));
+    await pumpBoard(
+      tester,
+      BoardScope(
+        words: (context) => _HalfDays(MaterialLocalizations.of(context)),
+        now: () => now,
+        child: ScheduleBoard<String>(controller: controller, items: [yoga, late]),
+      ),
+      size: const Size(390, 700),
+    );
+    final early = tester.getRect(find.text('10:00 AM')), evening = tester.getRect(find.text('10:45 PM'));
+    expect(evening.height, early.height);
+    expect(early.height, lessThan(24), reason: 'on one line');
+    expect(tester.getTopLeft(find.text('Late')).dx, tester.getTopLeft(find.text('Yoga')).dx);
+    expect(tester.takeException(), isNull);
+  });
+
+  for (final width in const [390.0, 1100.0]) {
+    testWidgets('at $width: a line opens on its words, and all of it lights up, with its button', (tester) async {
+      final done = <String>[];
+      final controller = BoardController(anchor: tuesday, period: BoardPeriod.week, form: BoardForm.list);
+      addTearDown(controller.dispose);
+      await pumpBoard(
+        tester,
+        ScheduleBoard<String>(
+          controller: controller,
+          items: [yoga],
+          onOpen: (item) => done.add('open ${item.id}'),
+          action: (_, item) => TextButton(onPressed: () => done.add('book ${item.id}'), child: const Text('Book')),
+        ),
+        size: Size(width, 700),
+      );
+      await tester.tap(find.text('Yoga'));
+      expect(done, ['open Yoga']);
+      await tester.tap(find.text('Book'));
+      expect(done, ['open Yoga', 'book Yoga'], reason: 'its button does its own thing');
+      final ink = find.byType(LineInk), box = tester.renderObject<RenderBox>(ink);
+      final lit = tester.widget<LineInk>(ink).getRectCallback(box)();
+      final button = tester.getRect(find.widgetWithText(TextButton, 'Book'));
+      expect(lit.contains(box.globalToLocal(button.center)), isTrue);
     });
   }
 

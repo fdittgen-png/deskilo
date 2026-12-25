@@ -47,15 +47,15 @@ You want to open a space on the side you need. Your account sees both sides of a
 
 **Steps**
 
-1. Open [Me](app:/me) and find the space under **My spaces**.
-2. Tap **Open workspace** for the real side, or **Test space** for the side to practise on.
+1. Open [My places](app:/me/spaces) and find the business.
+2. Tap **Open** for the real side, or **Open test business** for the side to practise on.
 3. Or open [Profiles](app:/profiles): the pair is one card. Tap it, then **Choose an environment** between **DEV** and **PROD**.
 
 **Good to know**
 
 - A side you may not enter is greyed out and does nothing.
 - A person who is a member of the real side is always a member of the test side too.
-- The test button carries the hint "Test space: practice bookings and invoices"; the real one "Real bookings and invoices".
+- Bookings and invoices on the test side are for practice. **Me** marks each business that holds test data and never counts its invoices in what you owe.
 
 **See also:** [Who may deploy](help:user.advanced.deploy-permissions)
 
@@ -68,7 +68,7 @@ You are about to change prices, rules or the plan and want to see the effect fir
 
 **Steps**
 
-1. Enter the test side with **Test space**.
+1. Enter the test side with **Open test business**, on [My places](app:/me/spaces).
 2. Configure, import a space file, invite a colleague, issue a trial invoice, move seats, print.
 3. When it is right, [deploy it to the real side](help:user.advanced.deploy).
 
@@ -162,11 +162,11 @@ You want your community's data on a server you control, or you belong to an orga
 
 1. Read how a server is set up in [How to run your own](help:user.backend.how).
 2. On each device, point the app at it: [Your own server](help:user.backend.server).
-3. Check [Me](app:/me) → **Where my spaces live**: it lists the servers this account uses.
+3. Check [Privacy and account](app:/me/account) → **Connected servers**: it lists the servers this account uses.
 
 **Good to know**
 
-- The app points at one server for sign-in; **This device uses** shows which. The other servers you belong to appear under **Where my spaces live**.
+- The app points at one server for sign-in; **This device uses** shows which. The other servers you belong to appear under **Connected servers**.
 - An invitation is only checked on its own server, so join a space while the app points at the server that issued it.
 - An operator can switch assistants on for the whole installation — see [Approvals](help:user.advanced.assistants-approve).
 
@@ -396,7 +396,7 @@ You want to show someone how a task is done, or be shown. Record the task once, 
 
 **Steps**
 
-1. Open the [Task wizard](app:/task-wizard): in the menu on a wide screen, or under **Advanced** in [Me](app:/me).
+1. Open the [Task wizard](app:/task-wizard): in the menu on a wide screen, or under **Help** in [Privacy and account](app:/me/account).
 2. **Guides** holds your own guides and the ones that come with the app, such as **Book a place**.
 3. **Recordings** lists the tasks you recorded, and **Record a task** starts a new one.
 4. **Tools** opens a task file without an account.
@@ -682,7 +682,7 @@ Something looks wrong. Try these, in order.
 **Steps**
 
 1. Look for a message on the screen; most say what to do. "Something went wrong. Please try again." is worth one retry.
-2. Check you are on the side you think: **Test space** or **Open workspace** in [Me](app:/me).
+2. Check you are on the side you think: **Open** or **Open test business** in [My places](app:/me/spaces).
 3. Check [Features](app:/features): a function missing from the menu is usually a feature that is off. Only an owner can change it.
 4. Check the server under [Your own server](help:user.backend.server): **This device uses** names it.
 5. Prepare [Support details](help:user.advanced.support) and send them.
