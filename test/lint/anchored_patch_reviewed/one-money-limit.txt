@@ -1,0 +1,4 @@
+# restates purchase_approval_eligible from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed
+# schema), which carries the earlier patches; against it the change is the exchange rate read in the join and the amount
+# compared in the currency of the business. pgTAP 340, 342 and 1368 run it.
+purchase_approval_eligible@1368

@@ -1,0 +1,20 @@
+{
+  "languageNotFetched": "DesKilo could not be loaded in {language}. For now you see it in English.",
+  "@languageNotFetched": {
+    "description": "One line above the page: the app is shown in English because the person's language could not be fetched. The button beside it says Try again.",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "languageBeingFetched": "Loading {language} …",
+  "@languageBeingFetched": {
+    "description": "The same line while the language is fetched again.",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  }
+}

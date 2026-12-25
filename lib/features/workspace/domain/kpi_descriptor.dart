@@ -34,6 +34,9 @@ enum KpiDateBasis {
   /// The booked time itself, cut at the period's edges.
   reservationTime,
 
+  /// The start of a class: the class's own time, not when its places were booked.
+  sessionTime,
+
   /// The month an invoice belongs to.
   invoiceMonth,
 
@@ -69,6 +72,7 @@ enum KpiDateBasis {
 
   String get wire => switch (this) {
     reservationTime => 'reservation_time',
+    sessionTime => 'session_time',
     invoiceMonth => 'invoice_month',
     paymentMatchedAt => 'payment_matched_at',
     paymentReportedPaid => 'payment_reported_paid',

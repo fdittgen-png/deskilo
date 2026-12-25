@@ -20,6 +20,7 @@ import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/domain/report_letter_layouts.dart';
+import 'package:deskilo/features/money/presentation/document_pictures.dart';
 import 'package:deskilo/features/money/presentation/letter_doc_pdf.dart';
 import 'package:deskilo/features/money/presentation/printed_design.dart';
 import 'package:deskilo/features/money/presentation/report_layout_actions.dart';
@@ -219,7 +220,7 @@ Future<Uint8List> _letter(WidgetTester tester, String country, String kind,
   ));
   await tester.pump();
   final made = await tester.runAsync(() => letterPdfOf(
-    captured!,
+    DocumentPictures(captured!),
     (
       report: const InvoiceReport(header: [], body: [ReportText(_recipient)], footer: []),
       title: kind,

@@ -50,6 +50,8 @@ String? eventDestination(WorkspaceEvent event) =>
         (:final reservationId?, :final startsAt, endsAt: _) => Routes.sessionMyRoomsOn(reservationId, startsAt),
         _ => Routes.sessionMyRooms,
       },
+      // Whoever was linked to a teacher finds their classes on their own day list; a link taken back leads nowhere.
+      (EventType.sessionTeacherAccount, _) when teacherAccountOf(event).linked => Routes.sessionRoster,
       // time away opens that absence, with the sessions it touches
       (EventType.memberAbsence, _) when askedAbsenceIdOf(event) != null => Routes.absenceOf(askedAbsenceIdOf(event)!),
       // A pass that ends soon opens what the person holds, where it is renewed.

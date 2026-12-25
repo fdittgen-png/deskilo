@@ -8,9 +8,10 @@ import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart' show ReportBandPart;
 import 'package:deskilo/features/money/domain/report_kind.dart';
 import 'package:deskilo/features/money/presentation/design_trial.dart';
-import 'package:deskilo/features/money/presentation/invoice_documents.dart' show l10nForLanguage;
 import 'package:deskilo/features/money/presentation/report_defaults.dart';
 import 'package:deskilo/features/money/presentation/report_layout_defaults.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 
 /// The trial of [kind] with [bands] and [layout], on the sample and on no data.
@@ -21,7 +22,7 @@ DesignTrial _trial(ReportKind kind, {String lang = 'en', ReportBands bands = Rep
       layout: layout,
       paper: null,
       data: [
-        withOwnerTexts(sampleReportData(l10nForLanguage(lang)), const {}),
+        withOwnerTexts(sampleReportData(lookupAppLocalizations(Locale(lang))), const {}),
         withOwnerTexts(const <String, Object?>{}, const {}),
       ],
     );
@@ -36,14 +37,14 @@ void main() {
           template: InvoicePdfTemplate.empty,
           kindId: kind.id,
           letterStandard: true,
-          l10n: l10nForLanguage(lang)) ??
+          l10n: lookupAppLocalizations(Locale(lang))) ??
       '';
 
   test('every design the app ships passes, in five languages', () async {
     for (final lang in ['en', 'fr', 'de', 'es', 'it']) {
       for (final kind in reportKinds(reminderLevels: 2)) {
         final refused = await tryDesigns([
-          _trial(kind, lang: lang, bands: defaultBandsForDoc(kind.id, l10nForLanguage(lang)), layout: letterOf(kind, lang)),
+          _trial(kind, lang: lang, bands: defaultBandsForDoc(kind.id, lookupAppLocalizations(Locale(lang))), layout: letterOf(kind, lang)),
         ]);
         expect(refused?.sentence(englishL10n), isNull, reason: '${kind.id} in $lang');
       }

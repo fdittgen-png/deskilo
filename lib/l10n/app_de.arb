@@ -2360,6 +2360,10 @@
   "@biBasisReservationTime": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biBasisSessionTime": "Zeit des Kurses",
+  "@biBasisSessionTime": {
+    "description": "What places a class in a period of the analysis: the time the class itself starts, on an export"
+  },
   "biBookingBasis": "Reservierte Kapazität misst Buchungen, nicht die tatsächliche Anwesenheit.",
   "biCards": "Angezeigte Analysen",
   "biCardsDragHandle": "Zum Umsortieren ziehen",
@@ -2638,6 +2642,10 @@
   "biEditorBasisReservationTime": "nach gebuchter Zeit",
   "@biEditorBasisReservationTime": {
     "description": "#2580 BI report editor"
+  },
+  "biEditorBasisSessionTime": "nach Zeit des Kurses",
+  "@biEditorBasisSessionTime": {
+    "description": "The same in the report editor, after the name of a figure"
   },
   "biEditorChangeFigure": "Ändern",
   "@biEditorChangeFigure": {
@@ -9800,6 +9808,8 @@
     "description": "notice to a practitioner: the business reserved a room for them"
   },
   "eventSessionSubstituteLine": "{actor} fragt eine Vertretung für {service} an",
+  "eventSessionTeacherLinked": "Sie sind jetzt die Fachkraft {name}: Diese Stunden stehen unter Ihren eigenen",
+  "eventSessionTeacherUnlinked": "Sie sind nicht mehr mit der Fachkraft {name} verknüpft",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{Der Anbieter hat die Kosten nach der Erfassung geändert} amount_changed{Der Anbieter hat den Betrag nach der Erfassung geändert} currency_mismatch{Ein Kostenposten ist in einer anderen Währung als die Abrechnung} other{Die Meldung weicht vom Erfassten ab}}. Nichts davon wurde gebucht; sie wartet auf Prüfung.",
   "eventSoleDecision": "{actor} hat als einzige dazu berechtigte Person entschieden: {what} · {amount}",
   "eventSoleDecisionPlain": "{actor} hat als einzige dazu berechtigte Person entschieden: {what}",
@@ -9896,6 +9906,7 @@
   "eventTypeSessionRequestDeclined": "Anfrage abgelehnt",
   "eventTypeSessionRoomReservation": "Raumreservierung",
   "eventTypeSessionSubstitute": "Vertretung für eine Einheit",
+  "eventTypeSessionTeacherAccount": "Ihr Konto als Fachkraft",
   "eventTypeSettlementReview": "Zu prüfende Abrechnung",
   "eventTypeSoleDecision": "Allein entschieden",
   "eventTypeSpaceReservation": "Ganzraum-Reservierungen",
@@ -15970,6 +15981,7 @@
   "kitScrollForward": "Weiter scrollen",
   "labelWithValue": "{label}: {value}",
   "languageAvailableHint": "DesKilo gibt es in den folgenden Sprachen. Auf einem Gerät in einer anderen Sprache erscheint es auf {fallback}.",
+  "languageBeingFetched": "{language} wird geladen …",
   "languageNameCS": "Tschechisch",
   "@languageNameCS": {
     "description": "#713 - language name in the format picker"
@@ -16038,6 +16050,7 @@
   "@languageNameSV": {
     "description": "#713 - language name in the format picker"
   },
+  "languageNotFetched": "DesKilo konnte nicht auf {language} geladen werden. Vorerst sehen Sie es auf Englisch.",
   "languageSystemDefault": "Systemstandard",
   "languageTitle": "Sprache",
   "lateDepositAmounts": "{late} erhalten für die Anzahlung {number} über {deposit}",
@@ -26167,6 +26180,9 @@
   "@rolesYourRole": {
     "description": "Chip on the reader's own role card (#513)"
   },
+  "roomKindAny": "Jeder Raum",
+  "roomKindNew": "Neue Raumart",
+  "roomKindNone": "Keine Raumart",
   "roomOfferFee": "{amount} pro {unit}",
   "@roomOfferFee": {
     "description": "#2575 rented room offer",
@@ -26726,7 +26742,7 @@
   "searchWordsFunctionSessionAppointments": "behandlung, beratung, sprechstunde",
   "searchWordsFunctionSessionPasses": "zehnerkarte, mehrfachkarte, guthaben",
   "searchWordsFunctionSessionRoomHire": "raum mieten, kursraum, studio mieten",
-  "searchWordsFunctionSessions": "stundenplan, unterricht, yoga, training",
+  "searchWordsFunctionSessions": "stundenplan, unterricht, yoga, training, lehrkraft, kursleitung",
   "searchWordsFunctionSpaceRental": "raum mieten, saal",
   "searchWordsFunctionStockManagement": "inventar, inventur, produkte",
   "searchWordsFunctionStockReorder": "nachbestellen, ausverkauft",
@@ -26759,7 +26775,7 @@
   "searchWordsSettingSecurityBadgeLockoutFailures": "gesperrt, blockiert",
   "searchWordsSettingSecurityBadgePinMinLength": "passwort, kennwort, code, geheimzahl",
   "searchWordsSettingSecurityInvitationExpiryDays": "einladen, link, neues mitglied",
-  "searchWordsSettingSessionsAppointmentDepositPercent": "vorauszahlung, vorkasse, im voraus",
+  "searchWordsSettingSessionsAppointmentDepositPercent": "vorauszahlung, vorkasse, im voraus, einbehaltene anzahlung",
   "searchWordsSettingSessionsBookingOpensDays": "anmelden, anmeldung, im voraus, einschreiben",
   "searchWordsSettingSessionsCancelDeadlineHours": "absagen, abmelden, stornofrist",
   "searchWordsSettingSessionsFeePeriod": "trainer, lohn, gehalt, vergütung",
@@ -26909,6 +26925,8 @@
       }
     }
   },
+  "serviceLevelNew": "Neue Stufe",
+  "serviceLevelNone": "Keine Stufe",
   "serviceOfferEligibility": "Wer es nutzen darf",
   "serviceOfferEligibilityAnyone": "Alle",
   "serviceOfferEligibilityMembers": "Nur Mitglieder",
@@ -26962,7 +26980,11 @@
   "@servicePromoUntilBeforeFrom": {
     "description": "#4681 promotional prices: servicePromoUntilBeforeFrom"
   },
+  "serviceRoomKindChoose": "Raumart wählen",
+  "serviceRoomKindUnmetAppointment": "Kein Raum dieser Art: Dieser Termin kann nicht gebucht werden.",
+  "serviceRoomKindUnmetClass": "Noch kein Raum dieser Art.",
   "serviceStockCount": "{count} auf Lager",
+  "serviceSupplyLine": "Leistungsort: {place}",
   "servicesActive": "Aktiv",
   "servicesAppointmentStep": "Minuten zwischen freien Zeiten (leer: die des Betriebs)",
   "servicesAppointmentTimes": "Terminzeiten",
@@ -28089,6 +28111,15 @@
   "sessionSubstituteNoteHelper": "Optional: was die Planung wissen sollte.",
   "sessionSubstituteSend": "Anfrage senden",
   "sessionSubstituteSent": "Ihre Anfrage nach einer Vertretung wurde gesendet. Sie bleiben die leitende Person dieser Einheit, bis die Planung dies ändert.",
+  "sessionTeacherAccount": "Konto",
+  "sessionTeacherAccountChange": "Ändern",
+  "sessionTeacherAccountChoose": "Mitglied wählen",
+  "sessionTeacherAccountHint": "Mit einem Konto findet die Person die Stunden, die sie gibt, unter ihren eigenen.",
+  "sessionTeacherAccountNobody": "Kein aktives Mitglied, das nicht schon Fachkraft ist.",
+  "sessionTeacherAccountNone": "Kein Konto",
+  "sessionTeacherAccountTakeBack": "Verknüpfung aufheben",
+  "sessionTeacherAccountTakeBackAsk": "{name} sieht diese Stunden nicht mehr unter den eigenen. Für die Person bestätigte Abrechnungen bleiben ihre.",
+  "sessionTeacherAccountUnknown": "Diese Person ist kein aktives Mitglied mehr. Wählen Sie jemand anderen.",
   "sessionTeacherNameShown": "Kunden sehen jetzt Ihren Namen.",
   "sessionTeacherShowName": "Meinen Namen den Kunden zeigen",
   "sessionTeacherShowNameNote": "Bis dahin lesen Kunden, dass die Fachkraft nicht genannt ist.",
@@ -28493,11 +28524,11 @@
   "settingHintPresenceResyncAfterAwayMinutes": "Minuten, die die App außer Sicht gewesen sein muss (im Hintergrund, verdeckter Tab, schlafendes Kiosk-Gerät), bevor sie beim Zurückkehren alles neu lädt, was sie zeigt. Ein Fensterwechsel lädt nie neu; eine verlorene Live-Verbindung immer.",
   "settingHintPrivacyMemberSelfService": "true: Ein Mitglied kann seine Daten in der App selbst exportieren und löschen. false: Es stellt eine Betroffenenanfrage, die der oder die Verantwortliche für personenbezogene Daten bearbeitet. Inhaber:innen und diese Rolle werden nie blockiert, und eine Anfrage kann immer gestellt werden.",
   "settingHintPurchaseItemCostMethod": "Der Durchschnitt: jeder genehmigte Einkauf des Artikels bis zum Ende des Zeitraums, nach Stückzahl gewichtet. Der letzte Einkauf: der jüngste bis dahin. Es ändert keinen Beleg, nur die Margen.",
-  "settingHintPurchasePaymentChecker": "Eine Zahlung ab diesem Betrag darf nicht von der Person erfasst werden, die die zugehörige Rechnung freigegeben hat. 0 schaltet die Regel aus.",
+  "settingHintPurchasePaymentChecker": "Eine Zahlung ab diesem Betrag darf nicht von der Person erfasst werden, die die zugehörige Rechnung freigegeben hat. Ein Betrag in einer anderen Währung zählt mit dem Wechselkurs, den eine andere Person dafür erfasst hat; sonst erfasst eine andere Person die Zahlung. 0 schaltet die Regel aus.",
   "@settingHintPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingHintPurchaseSingleApproval": "Unter diesem Betrag darf eine Person mit dem nötigen Recht über Eigenes entscheiden: eine Lieferantenrechnung genehmigen, die sie erfasst oder gesendet hat, sie freigeben, wenn sie gesperrt ist, eine von ihr erfasste Gutschrift anwenden und die eigene Erstattung bezahlen, verrechnen oder deren Zahlung stornieren. Außer bei der Genehmigung einer Rechnung zählen nur Beträge in der eigenen Währung des Unternehmens. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen erfordert immer eine andere Person. Wer als Einziger entscheiden kann, wird von dieser Regel nicht aufgehalten; jede solche Entscheidung wird festgehalten.",
+  "settingHintPurchaseSingleApproval": "Unter diesem Betrag darf eine Person mit dem nötigen Recht über Eigenes entscheiden: eine Lieferantenrechnung genehmigen, die sie erfasst oder gesendet hat, sie freigeben, wenn sie gesperrt ist, eine von ihr erfasste Gutschrift anwenden und die eigene Erstattung bezahlen, verrechnen oder deren Zahlung stornieren. Ein Betrag in einer anderen Währung zählt mit dem Wechselkurs, den eine andere Person dafür erfasst hat; sonst entscheidet eine andere Person. 0 behält die Regel bei, dass eine andere Person entscheidet. Eigenes abzulehnen erfordert immer eine andere Person. Wer als Einziger entscheiden kann, wird von dieser Regel nicht aufgehalten; jede solche Entscheidung wird festgehalten.",
   "@settingHintPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },

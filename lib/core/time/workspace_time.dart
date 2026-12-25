@@ -1,13 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// #711 — latest_ALL, links included. The trimmed database dropped every
-// zone tzdata 2022b turned into a link — Europe/Amsterdam, Luxembourg,
-// Copenhagen, Stockholm, Oslo among them — so a workspace in any of
-// those silently kept time on the device clock.
-import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 
 import '../trace/trace_logger.dart';
+import 'zone_database.dart';
 
 /// The active workspace's wall clock. Day-based booking windows must
 /// anchor to the WORKSPACE timezone — the server enforces canonical
@@ -23,7 +19,6 @@ import '../trace/trace_logger.dart';
 /// behavior.
 abstract final class WorkspaceTime {
   static tz.Location? _location;
-  static bool _tzReady = false;
 
   /// Installs [timezoneName] (IANA) as the ambient workspace clock.
   /// Null or unknown names fall back to device-local.
@@ -32,10 +27,7 @@ abstract final class WorkspaceTime {
       _location = null;
       return;
     }
-    if (!_tzReady) {
-      tzdata.initializeTimeZones();
-      _tzReady = true;
-    }
+    loadTimeZones();
     try {
       _location = tz.getLocation(timezoneName);
     } on Object catch (e, st) {

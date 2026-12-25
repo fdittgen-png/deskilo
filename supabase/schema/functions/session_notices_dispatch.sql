@@ -77,13 +77,14 @@ begin
               'entitlement_id', v_n.entitlement_id, 'pass', v_n.facts ->> 'pass',
               'valid_until', v_n.facts ->> 'valid_until',
               'request', case when v_n.kind in ('session_request_accepted', 'session_request_declined') then v_n.facts end)
-              || public.session_room_notice_entry(v_n)),
+              || public.session_room_notice_entry(v_n)
+              || case when v_n.kind = 'session_teacher_account' then v_n.facts else '{}'::jsonb end),
             'applied')
     on conflict ((payload ->> 'notice_id'))
       where type in ('session_booked', 'session_reminder', 'session_place_offered', 'session_called_off', 'session_moved',
                      'session_booked_late', 'session_cancelled_late', 'session_below_minimum', 'session_pass_ending',
                      'session_request_accepted', 'session_request_declined', 'session_room_reserved',
-                     'session_room_moved')
+                     'session_room_moved', 'session_teacher_account')
       do nothing
     returning id into v_event;
     insert into public.session_notice_deliveries (workspace_id, notice_id, member_id, kind, channel, revision, state, event_id)

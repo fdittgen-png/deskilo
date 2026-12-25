@@ -700,7 +700,7 @@ Tiene le sale in cui si svolgono le sessioni: il loro tipo e quante persone acco
 
 - La scheda compare quando la funzione **Lezioni e appuntamenti** è attiva e può gestire i servizi.
 - Due sale in uso non hanno mai lo stesso nome. Una sala non si elimina mai: la ritiri e la ripristini dall'elenco delle ritirate.
-- Il **Tipo di sala** si confronta con il tipo di sala che un servizio richiede; lo lasci vuoto per qualsiasi tipo.
+- Il **Tipo di sala** si confronta con il tipo di sala che un servizio richiede; lo lasci vuoto per qualsiasi tipo. Ne scelga uno dall’elenco o ne crei un altro con **Nuovo tipo**; due grafie della stessa parola sono un solo tipo.
 
 **Vedi anche:** [Professionisti](help:user.sessions.practitioners)
 
@@ -722,6 +722,7 @@ Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
 - Si possono scegliere solo servizi offerti come sessione: se non ce ne sono, la scheda lo dice.
 - La pagina pubblica mostra un professionista solo dopo che ha acconsentito lui stesso; cambiare il nome o le righe lo richiede di nuovo.
 - Un professionista non si elimina mai: lo ritiri e lo ripristini dall'elenco dei ritirati.
+- **Account del membro** collega la persona alla sua iscrizione: la apra, tocchi **Cambia** e scelga un membro attivo che non sia ancora un professionista. La persona trova allora le lezioni che tiene tra le proprie e viene avvisata; **Togli il collegamento** lo termina, e i rendiconti confermati per lei restano suoi. È scritto subito, non con **Salva**, e richiede il diritto di gestire i servizi e il diritto di gestire i membri.
 - Un insegnante con una propria attività nell'app può esservi collegato, con il suo consenso: apra l'insegnante e usi **Azienda collegata** (per il codice, veda [Lavorare con un’azienda collegata](help:user.money.customers.link)).
 
 <!-- anchor: user.sessions.practitioners.hours -->
@@ -1034,7 +1035,7 @@ Quando l’attività offre appuntamenti (un massaggio, una lezione privata), ne 
 - Il Suo appuntamento compare poi in **Lezioni** come una lezione di una persona. Finché dura la cancellazione gratuita, **Spostare** accanto apre gli orari liberi dello stesso servizio: ne scelga uno e tocchi **Spostare a**. Un acconto, pagato o ancora trattenuto, e il prezzo seguono l’appuntamento, e l’orario precedente torna libero.
 - **Annullare** libera l’orario. Annullato in tempo, un acconto pagato è restituito con una nota di credito; uno non pagato è stornato con una nota di credito, come alla fine della sua prenotazione. Annullato dopo la cancellazione gratuita, o se non si presenta, le regole del servizio possono trattenere l’acconto: l’attività lo tratta come ha scelto il titolare.
 - Quando l’appuntamento ha avuto luogo, Le viene fatturato il resto del prezzo (il prezzo meno l’acconto), citando la fattura di acconto; le due danno il prezzo.
-- Per l’attività: nella pagina **Servizi**, **Acconti trattenuti su una cancellazione tardiva** stabilisce come viene trattato un acconto trattenuto: trattenuto come fatturato, stornato con una nota di credito e un indennizzo di cancellazione fuori campo IVA, oppure restituito con una nota di credito. Il trattamento suggerito per il suo paese è preselezionato; lo confermi con il suo commercialista, poi tocchi **Confermare questa scelta**. Finché non lo fa, ogni acconto viene restituito. La cronologia delle impostazioni conserva chi ha scelto e quando. Una nota di credito si regola con la persona come ogni nota di credito (rimborsata o compensata con una fattura); nulla è rimborsato automaticamente.
+- Per l’attività: in **Valori delle impostazioni**, sotto le impostazioni degli appuntamenti e finché è chiesto un acconto (dall’attività o da uno dei suoi servizi), **Acconti trattenuti su una cancellazione tardiva** stabilisce come viene trattato un acconto trattenuto: trattenuto come fatturato, stornato con una nota di credito e un indennizzo di cancellazione fuori campo IVA, oppure restituito con una nota di credito. Il trattamento suggerito per il suo paese è preselezionato; lo confermi con il suo commercialista, poi tocchi **Confermare questa scelta**. Finché non lo fa, ogni acconto viene restituito. La cronologia delle impostazioni conserva chi ha scelto e quando. Una nota di credito si regola con la persona come ogni nota di credito (rimborsata o compensata con una fattura); nulla è rimborsato automaticamente.
 - In **Io**, un appuntamento compare come tale, accanto alle Sue lezioni e ai Suoi posti. Un assistente che ha collegato può prenotare un appuntamento per Lei, con le stesse regole.
 
 <!-- anchor: user.members.client-records -->

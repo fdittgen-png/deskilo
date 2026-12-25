@@ -4,7 +4,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/backend/backend_settings.dart';
+import '../../../../core/l10n/app_language.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/l10n/language_words.dart';
 import '../../../../core/links/link_launcher.dart';
 import '../../../../core/phone/phone_entry.dart';
 import '../../../../core/share/text_sharer.dart';
@@ -42,8 +44,8 @@ const inviteLanguages = <String, String>{
 ///
 /// [monospaceCode] wraps the code in WhatsApp's ```…``` monospace markers
 /// (#318) so it renders as a visually distinct code; [InviteUriCodec.
-/// extractCode] strips the markers back out when the whole message is
-/// pasted into the join field.
+/// extractCode] strips them back out when the whole message is pasted into
+/// the join field. The caller has waited for the words of [languageCode].
 String buildInvitationMessage({
   required Workspace workspace,
   required String code,
@@ -58,7 +60,7 @@ String buildInvitationMessage({
   // #1652 — with [target], the link names the server it was issued on.
   final link = InviteUriCodec.encode(code: code, role: role, target: target);
   final shownCode = monospaceCode ? '```$code```' : code;
-  final l10n = lookupAppLocalizations(Locale(languageCode));
+  final l10n = wordsInMemory(languageCode);
   // #486 — the chosen language's own template wins; the legacy single
   // template is the fallback for every language; else the built-in.
   final perLocale =
@@ -171,7 +173,7 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
   String _defaultLanguage(BuildContext context) {
     final configured = widget.workspace.defaultLocale;
     if (inviteLanguages.containsKey(configured)) return configured;
-    return Localizations.localeOf(context).languageCode;
+    return readerLocaleOf(context)?.languageCode ?? 'en';
   }
 
   @override
@@ -201,6 +203,11 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
   /// Null when minting failed (already traced + snackbarred).
   Future<String?> _composeWithFreshCode({required bool monospace}) async {
     final l10n = context.l10n;
+    final language = _language ?? _defaultLanguage(context);
+    // As they stand at the tap: the fields stay open while the language is fetched and the code is made.
+    final (firstName, lastName, alsoProd) = (_firstName.text.trim(), _lastName.text.trim(), _alsoProd);
+    final roleKeys = _offersRoles ? _roleKeys : const <String>{};
+    final phone = _phone.text.trim();
     String? code;
     if (!await runGuarded(
       context,
@@ -208,32 +215,34 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
       message: 'create invitation failed',
       errorText: l10n.inviteCreateFailed,
       action: () async {
+        // Before the code is made: one without its message would be lost.
+        await loadAppLocalizations(Locale(language));
+        if (!mounted) return;
         code = await ref.read(workspaceRepositoryProvider).createInvitation(
               widget.workspace.id,
               isAdmin: widget.role == InviteRole.admin,
-              firstName: _firstName.text.trim(),
-              lastName: _lastName.text.trim(),
+              firstName: firstName,
+              lastName: lastName,
               memberId: widget.memberId,
-              alsoProd: _alsoProd,
+              alsoProd: alsoProd,
             );
         await setInvitationRoles(ref,
             workspaceId: widget.workspace.id,
             code: code!,
-            roleKeys: _offersRoles ? _roleKeys : const {});
+            roleKeys: roleKeys);
       },
     )) {
       return null;
     }
-    if (!mounted) return null;
+    if (!mounted || code == null) return null;
     return buildInvitationMessage(
       workspace: widget.workspace,
       code: code!,
       role: widget.role,
-      languageCode:
-          _language ?? _defaultLanguage(context),
-      firstName: _firstName.text.trim(),
-      lastName: _lastName.text.trim(),
-      phone: _phone.text.trim(),
+      languageCode: language,
+      firstName: firstName,
+      lastName: lastName,
+      phone: phone,
       monospaceCode: monospace,
       target: ref.read(activeBackendProvider).value,
     );

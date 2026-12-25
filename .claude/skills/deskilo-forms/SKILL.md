@@ -110,7 +110,7 @@ the real failing width and state in a regression test before changing layout.
 - [ ] The seven questions above are answered; each new field has its first value, or only the
       person can know it.
 - [ ] Every label, helper, error and button in ARB ×5 (`lib/l10n/_fragments`,
-      then `dart run tool/build_arb.dart` + `flutter gen-l10n` +
+      then `dart run tool/build_arb.dart` + `dart run tool/build_l10n.dart` +
       `dart run tool/recorder_vocabulary.dart`).
 - [ ] A help dot (and its anchor in the guides) on anything a person could misread
       (`deskilo-documentation`).

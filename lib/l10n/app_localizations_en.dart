@@ -4956,6 +4956,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biBasisReservationTime => 'booked time';
 
   @override
+  String get biBasisSessionTime => 'time of the class';
+
+  @override
   String get biBookingBasis =>
       'Reserved capacity measures bookings, not actual attendance.';
 
@@ -5471,6 +5474,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biEditorBasisReservationTime => 'by time booked';
+
+  @override
+  String get biEditorBasisSessionTime => 'by time of the class';
 
   @override
   String get biEditorChangeFigure => 'Change';
@@ -17629,6 +17635,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventSessionTeacherLinked(String name) {
+    return 'You are now the practitioner $name: these classes stand under your own';
+  }
+
+  @override
+  String eventSessionTeacherUnlinked(String name) {
+    return 'You are no longer linked to the practitioner $name';
+  }
+
+  @override
   String eventSettlementReview(String settlement, String reason) {
     String _temp0 = intl.Intl.selectLogic(reason, {
       'costs_changed': 'the provider changed its costs after it was recorded',
@@ -17848,6 +17864,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypeSessionSubstitute => 'Substitute for a session';
+
+  @override
+  String get eventTypeSessionTeacherAccount => 'Your account as a teacher';
 
   @override
   String get eventTypeSettlementReview => 'Settlement to review';
@@ -28755,6 +28774,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String languageBeingFetched(String language) {
+    return 'Loading $language …';
+  }
+
+  @override
   String get languageNameCS => 'Czech';
 
   @override
@@ -28804,6 +28828,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageNameSV => 'Swedish';
+
+  @override
+  String languageNotFetched(String language) {
+    return 'DesKilo could not be loaded in $language. For now you see it in English.';
+  }
 
   @override
   String get languageSystemDefault => 'System default';
@@ -47575,6 +47604,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rolesYourRole => 'Your role';
 
   @override
+  String get roomKindAny => 'Any room';
+
+  @override
+  String get roomKindNew => 'New kind';
+
+  @override
+  String get roomKindNone => 'No kind';
+
+  @override
   String roomOfferFee(String amount, String unit) {
     return '$amount per $unit';
   }
@@ -48687,7 +48725,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchWordsFunctionSessionRoomHire => 'rent a room';
 
   @override
-  String get searchWordsFunctionSessions => 'lesson, timetable, yoga';
+  String get searchWordsFunctionSessions =>
+      'lesson, timetable, yoga, teacher, kind of room';
 
   @override
   String get searchWordsFunctionSpaceRental => 'rent a room';
@@ -48803,7 +48842,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsSettingSessionsAppointmentDepositPercent =>
-      'down payment, prepayment';
+      'down payment, prepayment, forfeited deposit';
 
   @override
   String get searchWordsSettingSessionsBookingOpensDays =>
@@ -49058,6 +49097,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get serviceLevelNew => 'New level';
+
+  @override
+  String get serviceLevelNone => 'No level';
+
+  @override
   String get serviceOfferEligibility => 'Who may take it';
 
   @override
@@ -49155,8 +49200,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get servicePromoUntilBeforeFrom => 'The end is on or after the start.';
 
   @override
+  String get serviceRoomKindChoose => 'Choose a room kind';
+
+  @override
+  String get serviceRoomKindUnmetAppointment =>
+      'No room of this kind: this appointment cannot be booked.';
+
+  @override
+  String get serviceRoomKindUnmetClass => 'No room of this kind yet.';
+
+  @override
   String serviceStockCount(int count) {
     return '$count in stock';
+  }
+
+  @override
+  String serviceSupplyLine(String place) {
+    return 'Place of supply: $place';
   }
 
   @override
@@ -51732,6 +51792,38 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your request for a substitute was sent. You remain the practitioner of this session until a planner changes it.';
 
   @override
+  String get sessionTeacherAccount => 'Account';
+
+  @override
+  String get sessionTeacherAccountChange => 'Change';
+
+  @override
+  String get sessionTeacherAccountChoose => 'Choose a member';
+
+  @override
+  String get sessionTeacherAccountHint =>
+      'With an account, the person finds the classes they give under their own classes.';
+
+  @override
+  String get sessionTeacherAccountNobody =>
+      'No active member who is not a practitioner already.';
+
+  @override
+  String get sessionTeacherAccountNone => 'No account';
+
+  @override
+  String get sessionTeacherAccountTakeBack => 'Take the link back';
+
+  @override
+  String sessionTeacherAccountTakeBackAsk(String name) {
+    return '$name no longer sees these classes under their own. Statements confirmed for them stay theirs.';
+  }
+
+  @override
+  String get sessionTeacherAccountUnknown =>
+      'This person is no longer an active member. Choose somebody else.';
+
+  @override
   String get sessionTeacherNameShown => 'Clients now see your name.';
 
   @override
@@ -52579,11 +52671,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHintPurchasePaymentChecker =>
-      'A payment of at least this amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off.';
+      'A payment of at least this amount cannot be recorded by the person who approved the bill it pays. An amount in another currency counts at the exchange rate another person recorded for it; otherwise another person records the payment. 0 switches the rule off.';
 
   @override
   String get settingHintPurchaseSingleApproval =>
-      'Below this amount a person who holds the right may decide what is their own: approve a supplier bill they drafted or sent, release it when it is held, apply a credit note they captured, and pay, offset or reverse the payment of their own reimbursement. Apart from the approval of a bill, only amounts in the business\'s own currency are measured. 0 keeps the rule that another person decides. Rejecting one\'s own always takes another person. Whoever is the only one who can decide is not held up by this rule; each such decision is recorded.';
+      'Below this amount whoever has the right may decide what is their own: approve a supplier bill they drafted or sent, release it when it is held, apply a credit note they captured, and pay, offset or reverse the payment of their own reimbursement. An amount in another currency counts at the exchange rate another person recorded for it; otherwise another person decides. 0 keeps the rule that another person decides. Rejecting one\'s own always takes another person. Whoever is the only one who can decide is not held up by this rule; each such decision is recorded.';
 
   @override
   String get settingHintPurchaseSupplierLookupPerMinute =>

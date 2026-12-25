@@ -177,6 +177,7 @@ String eventLine(
       _recordOrLeaseLine(l10n, event, actor, currency),
     (EventType.sessionPassEnding, _) => passEndingLine(l10n, event, format),
     (EventType.sessionRoomReserved || EventType.sessionRoomMoved, _) => sessionRoomNoticeLine(l10n, event, format),
+    (EventType.sessionTeacherAccount, _) => teacherAccountLine(l10n, event),
     (EventType.sessionRequestAccepted || EventType.sessionRequestDeclined || EventType.sessionJoinRequest, _) =>
       sessionRequestLine(l10n, event, actor),
     _ => _otherLine(l10n, event, actor, names, currency, target),

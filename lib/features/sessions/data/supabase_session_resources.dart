@@ -9,10 +9,12 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/paged_fetch.dart' show fetchAllPages;
 import '../../../core/data/server_error.dart' show serverErrorCode;
+import '../../../core/text/collation.dart' show compareNames;
 import '../../../core/trace/trace_logger.dart';
 import '../domain/session_resources.dart';
 
 const _rooms = 'session_rooms';
+const _roomKinds = 'session_room_kinds';
 const _practitioners = 'session_practitioners';
 const _services = 'session_practitioner_services';
 const _hours = 'session_practitioner_hours';
@@ -29,6 +31,23 @@ class SupabaseSessionResources implements SessionResourceRepository {
         table: _rooms,
         build: () => _client.from(_rooms).select().eq('workspace_id', workspaceId).order('name', ascending: true));
     return [for (final row in rows) SessionRoom.fromRow(row)];
+  }
+
+  /// The list the server keeps. A server from before it answers the kinds its rooms are written with.
+  @override
+  Future<List<String>> roomKinds(String workspaceId) async {
+    try {
+      final rows = await fetchAllPages(
+          table: _roomKinds,
+          build: () => _client.from(_roomKinds).select('name').eq('workspace_id', workspaceId).order('name', ascending: true));
+      return [for (final row in rows) JsonReader.of(row, context: _roomKinds).string('name')]..sort(compareNames);
+    } on Object catch (e, st) {
+      if (serverErrorCode(e) case PgCode.pgrstTableNotFound || PgCode.undefinedTable) {
+        TraceLogger.instance.log(TraceLevel.debug, 'sessions', 'the server keeps no list of the kinds of rooms', error: e, stackTrace: st);
+        return ({for (final r in await rooms(workspaceId)) if (r.kind.isNotEmpty) r.kind}.toList())..sort(compareNames);
+      }
+      rethrow;
+    }
   }
 
   @override
@@ -194,6 +213,21 @@ class SupabaseSessionResources implements SessionResourceRepository {
       .update({'public_consent': true})
       .eq('id', id)
       .eq('workspace_id', workspaceId);
+
+  @override
+  Future<PractitionerAccount> setPractitionerAccount(String workspaceId, String id,
+      {required String? memberId, required int expectedRevision}) async {
+    final answer = JsonReader.of(
+      await _client.rpc<Object?>('session_practitioner_account_v1', params: {
+        'p_workspace_id': workspaceId,
+        'p_practitioner_id': id,
+        'p_member_id': memberId,
+        'p_expected_revision': expectedRevision,
+      }),
+      context: 'session_practitioner_account_v1',
+    );
+    return (memberId: answer.stringOrNull('member_id'), revision: answer.integer('revision'));
+  }
 
   @override
   Future<void> setPractitionerRetired(String workspaceId, String id, {required DateTime? retiredAt}) => _client

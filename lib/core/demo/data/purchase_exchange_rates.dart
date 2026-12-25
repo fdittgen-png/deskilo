@@ -15,6 +15,12 @@ mixin DemoPurchaseExchangeRates implements PurchaseRepository {
 
   final Map<String, DocumentExchangeRate> exchangeRates = {};
 
+  /// Who acts in the Demo, and so records a rate.
+  String Function() get actor;
+
+  /// Who recorded the rate each document has, by purchase: a limit measures a person only by a rate of somebody else.
+  final Map<String, String> rateRecorder = {};
+
   @override
   Future<DocumentExchangeRate?> fetchExchangeRate(
     String workspaceId,
@@ -28,10 +34,14 @@ mixin DemoPurchaseExchangeRates implements PurchaseRepository {
     ExchangeRateEntry entry,
   ) async {
     final s = (await fetchDetail(workspaceId, purchaseId)).summary;
-    return rememberRate(s, entry);
+    final recorded = rememberRate(s, entry);
+    // who states a rate is its recorder, also when it is the one already there
+    rateRecorder[purchaseId] = actor();
+    return recorded;
   }
 
-  /// [entry] recorded for [s], under the server's rules.
+  /// [entry] recorded for [s], under the server's rules: the recorder goes with the value, so a rate saved again as it is
+  /// keeps the person who recorded it.
   DocumentExchangeRate rememberRate(
     PurchaseSummary s,
     ExchangeRateEntry entry,
@@ -46,6 +56,8 @@ mixin DemoPurchaseExchangeRates implements PurchaseRepository {
     if (held != null && s.state == PurchaseState.approved) {
       throw StateError('the rate of an approved purchase is fixed');
     }
+    if (held != null && held.currency == s.currency && held.entry == entry) return held;
+    rateRecorder[s.id] = actor();
     return exchangeRates[s.id] = DocumentExchangeRate(
       documentId: s.id,
       currency: s.currency,
