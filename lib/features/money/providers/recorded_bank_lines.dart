@@ -296,6 +296,7 @@ BankImportPreview recordingBankPreview(BankImportPreview preview, {Map<String, S
   return BankImportPreview(
     statement: preview.statement,
     account: preview.account,
+    check: preview.check,
     lines: [
       for (final l in preview.lines)
         BankPreviewLine(

@@ -3574,6 +3574,68 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankBillBasisName => 'vorgeschlagen: Name des Lieferanten';
 
   @override
+  String get bankCheckAddsUp => 'Die Rechnung geht auf';
+
+  @override
+  String bankCheckDiffers(String amount) {
+    return 'Die Rechnung geht nicht auf: $amount Unterschied';
+  }
+
+  @override
+  String bankCheckExplained(int explained, int movements) {
+    String _temp0 = intl.Intl.pluralLogic(
+      explained,
+      locale: localeName,
+      other: '$explained',
+      one: '$explained',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      movements,
+      locale: localeName,
+      other: '$movements',
+      one: '$movements',
+    );
+    return '$_temp0 von $_temp1 geklärt';
+  }
+
+  @override
+  String get bankCheckFirst => 'Der erste Auszug dieses Kontos';
+
+  @override
+  String get bankCheckFollows => 'Schließt an den letzten Auszug an';
+
+  @override
+  String bankCheckMissing(String amount) {
+    return '$amount fehlen zwischen zwei Auszügen';
+  }
+
+  @override
+  String get bankCheckOverlaps =>
+      'Hat Tage mit dem letzten Auszug gemeinsam: Ob einer fehlt, ist nicht bekannt.';
+
+  @override
+  String bankCheckSum(String opening, String movements, String closing) {
+    return 'Anfang $opening + Bewegungen $movements = Ende $closing';
+  }
+
+  @override
+  String get bankCheckSumShared =>
+      'Ein anderer Auszug enthält einige derselben Tage, daher lässt sich die Summe nicht prüfen.';
+
+  @override
+  String bankCheckSumUnknown(String movements) {
+    return 'Bewegungen $movements. Die Bank nennt nicht beide Salden, daher lässt sich die Summe nicht prüfen.';
+  }
+
+  @override
+  String get bankCheckUnknown =>
+      'Ob davor ein Auszug fehlt, ist nicht bekannt: Die Bank nennt nicht beide Salden.';
+
+  @override
+  String get bankCheckWorkedOut =>
+      'Der Anfangssaldo ist aus dem Endsaldo errechnet.';
+
+  @override
   String get bankChooseMovement =>
       'Wählen Sie links einen Zahlungseingang: seine offenen Rechnungen stehen dann hier.';
 

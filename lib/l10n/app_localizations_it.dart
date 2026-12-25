@@ -3564,6 +3564,68 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankBillBasisName => 'suggerita: nome del fornitore';
 
   @override
+  String get bankCheckAddsUp => 'I conti tornano';
+
+  @override
+  String bankCheckDiffers(String amount) {
+    return 'I conti non tornano: $amount di differenza';
+  }
+
+  @override
+  String bankCheckExplained(int explained, int movements) {
+    String _temp0 = intl.Intl.pluralLogic(
+      explained,
+      locale: localeName,
+      other: '$explained spiegati',
+      one: '$explained spiegato',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      movements,
+      locale: localeName,
+      other: '$movements',
+      one: '$movements',
+    );
+    return '$_temp0 su $_temp1';
+  }
+
+  @override
+  String get bankCheckFirst => 'Il primo estratto di questo conto';
+
+  @override
+  String get bankCheckFollows => 'Segue l’ultimo estratto';
+
+  @override
+  String bankCheckMissing(String amount) {
+    return 'Mancano $amount tra due estratti';
+  }
+
+  @override
+  String get bankCheckOverlaps =>
+      'Ha giorni in comune con l’ultimo estratto: non si sa se ne manca uno.';
+
+  @override
+  String bankCheckSum(String opening, String movements, String closing) {
+    return 'Iniziale $opening + movimenti $movements = finale $closing';
+  }
+
+  @override
+  String get bankCheckSumShared =>
+      'Un altro estratto contiene alcuni degli stessi giorni: la somma non si può verificare.';
+
+  @override
+  String bankCheckSumUnknown(String movements) {
+    return 'Movimenti $movements. La banca non indica entrambi i saldi: la somma non si può verificare.';
+  }
+
+  @override
+  String get bankCheckUnknown =>
+      'Non si sa se manca un estratto prima: la banca non indica entrambi i saldi.';
+
+  @override
+  String get bankCheckWorkedOut =>
+      'Il saldo iniziale è calcolato dal saldo finale.';
+
+  @override
   String get bankChooseMovement =>
       'Scelga a sinistra un movimento in entrata: qui sono elencate le sue fatture aperte.';
 

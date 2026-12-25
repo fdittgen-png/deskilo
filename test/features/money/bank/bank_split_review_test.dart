@@ -473,6 +473,7 @@ void main() {
     final row = key('bank-line-tile-${(await line(25)).id}');
     final rows = find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first;
     await tester.scrollUntilVisible(row, 300, scrollable: rows);
+    await tester.pump(); // the row stands in its place only once the scrolled frame is drawn
     await tap(tester, row);
     final before = tester.getTopLeft(row);
     await tap(tester, key('bank-candidate-id-N10'));

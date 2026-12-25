@@ -3524,6 +3524,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankBillBasisName => 'suggested: the supplier\'s name';
 
   @override
+  String get bankCheckAddsUp => 'It adds up';
+
+  @override
+  String bankCheckDiffers(String amount) {
+    return 'It does not add up: $amount apart';
+  }
+
+  @override
+  String bankCheckExplained(int explained, int movements) {
+    String _temp0 = intl.Intl.pluralLogic(
+      explained,
+      locale: localeName,
+      other: '$explained',
+      one: '$explained',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      movements,
+      locale: localeName,
+      other: '$movements',
+      one: '$movements',
+    );
+    return '$_temp0 of $_temp1 explained';
+  }
+
+  @override
+  String get bankCheckFirst => 'The first statement of this account';
+
+  @override
+  String get bankCheckFollows => 'Follows the last statement';
+
+  @override
+  String bankCheckMissing(String amount) {
+    return '$amount missing between two statements';
+  }
+
+  @override
+  String get bankCheckOverlaps =>
+      'Shares days with the last statement: whether one is missing is not known.';
+
+  @override
+  String bankCheckSum(String opening, String movements, String closing) {
+    return 'Opening $opening + movements $movements = closing $closing';
+  }
+
+  @override
+  String get bankCheckSumShared =>
+      'Another statement holds some of the same days, so the sum cannot be checked.';
+
+  @override
+  String bankCheckSumUnknown(String movements) {
+    return 'Movements $movements. The bank does not state both balances, so the sum cannot be checked.';
+  }
+
+  @override
+  String get bankCheckUnknown =>
+      'Whether a statement is missing before it is not known: the bank does not state both balances.';
+
+  @override
+  String get bankCheckWorkedOut =>
+      'The opening balance is worked out from the closing balance.';
+
+  @override
   String get bankChooseMovement =>
       'Choose a movement of money in on the left: its open invoices are listed here.';
 

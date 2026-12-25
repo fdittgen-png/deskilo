@@ -3560,6 +3560,68 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankBillBasisName => 'sugerida: nombre del proveedor';
 
   @override
+  String get bankCheckAddsUp => 'La suma cuadra';
+
+  @override
+  String bankCheckDiffers(String amount) {
+    return 'La suma no cuadra: $amount de diferencia';
+  }
+
+  @override
+  String bankCheckExplained(int explained, int movements) {
+    String _temp0 = intl.Intl.pluralLogic(
+      explained,
+      locale: localeName,
+      other: '$explained explicados',
+      one: '$explained explicado',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      movements,
+      locale: localeName,
+      other: '$movements',
+      one: '$movements',
+    );
+    return '$_temp0 de $_temp1';
+  }
+
+  @override
+  String get bankCheckFirst => 'El primer extracto de esta cuenta';
+
+  @override
+  String get bankCheckFollows => 'Continúa el último extracto';
+
+  @override
+  String bankCheckMissing(String amount) {
+    return 'Faltan $amount entre dos extractos';
+  }
+
+  @override
+  String get bankCheckOverlaps =>
+      'Comparte días con el último extracto: no se sabe si falta alguno.';
+
+  @override
+  String bankCheckSum(String opening, String movements, String closing) {
+    return 'Inicial $opening + movimientos $movements = final $closing';
+  }
+
+  @override
+  String get bankCheckSumShared =>
+      'Otro extracto contiene algunos de los mismos días, por lo que no se puede comprobar la suma.';
+
+  @override
+  String bankCheckSumUnknown(String movements) {
+    return 'Movimientos $movements. El banco no indica los dos saldos, por lo que no se puede comprobar la suma.';
+  }
+
+  @override
+  String get bankCheckUnknown =>
+      'No se sabe si falta un extracto antes: el banco no indica los dos saldos.';
+
+  @override
+  String get bankCheckWorkedOut =>
+      'El saldo inicial se ha calculado a partir del saldo final.';
+
+  @override
   String get bankChooseMovement =>
       'Elija a la izquierda un movimiento de entrada: aquí se listan sus facturas abiertas.';
 

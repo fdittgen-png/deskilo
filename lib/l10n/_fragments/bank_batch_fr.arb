@@ -5,6 +5,6 @@
   "bankBatchTotal": "Total en {currency} : {amount}",
   "bankBatchLineConfirmed": "{invoice} : confirmé",
   "bankBatchResultTitle": "{count, plural, =0{Aucun rapprochement n’a été confirmé} one{1 rapprochement a été confirmé} other{{count} rapprochements ont été confirmés}}",
-  "bankSureConfirm": "{count, plural, one{Confirmer le rapprochement sûr · {total}} other{Confirmer les {count} rapprochements sûrs · {total}}}",
+  "bankSureConfirm": "{count, plural, one{Confirmer {count} rapprochement sûr · {total}} other{Confirmer les {count} rapprochements sûrs · {total}}}",
   "bankBatchLineNotSaved": "{invoice} : non confirmé. {reason}"
 }

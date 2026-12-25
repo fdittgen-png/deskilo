@@ -32,6 +32,7 @@ import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_split_plan.dart';
 import '../../domain/bank/bank_split_proposal.dart';
+import '../../domain/bank/bank_statement_check.dart';
 import '../../providers/bank_statement_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/money_workspace_seam.dart' show memberNamesProvider;
@@ -44,6 +45,7 @@ import 'bank_line_decisions.dart';
 import 'bank_reconciliation_button.dart';
 import 'bank_review_sending.dart';
 import 'bank_split_review.dart';
+import 'bank_statement_check_note.dart';
 import 'bank_supplier_refund_dialog.dart';
 import 'recurring_cost_form.dart';
 
@@ -319,30 +321,57 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
       _chosen ??
       list.items.where((i) => _matchable(i.line)).firstOrNull?.line.id;
 
-  Widget _lines(BankWorkList list) => ListView.builder(
-    itemCount: list.items.length,
-    itemBuilder: (_, i) {
-      // #5136 L3 -- the name of the customer a payment is, when the line names none.
-      final names = ref.watch(memberNamesProvider).value ?? const <String, String>{}; // empty-ok: names are labels, never a figure
-      final item = list.items[i];
-      final open = !_busy && _actionable(item.line);
-      return _LineTile(
-        key: ValueKey('bank-line-${item.line.id}'),
-        item: item,
-        names: names,
-        selected: widget.panes && item.line.id == _chosenIn(list),
-        onTap: !open
-            ? null
-            : widget.panes && _matchable(item.line)
-            ? () {
-                setState(() => _chosen = item.line.id);
-                // What a movement partly used paid already, and its undo, are in its breakdown.
-                if (item.line.allocations.isNotEmpty) unawaited(_decide(list, item));
-              }
-            : () => _decide(list, item),
-      );
-    },
-  );
+  /// What the statement says about itself; nothing until the other statements are read.
+  Widget _check(BankWorkList list) {
+    final others = ref.watch(bankStatementsProvider(widget.workspaceId)).value;
+    if (others == null) return const SizedBox.shrink();
+    final statement = widget.statement;
+    final accounts = ref.watch(bankAccountsProvider(widget.workspaceId)).value ?? const []; // empty-ok: other names of the account alone
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+      child: BankStatementCheckNote(
+        currency: statement.currency,
+        check: BankStatementCheck.of(
+          statement,
+          [for (final i in list.items) i.line],
+          others,
+          sameAccount: accounts.where((a) => a.knownBy(statement.account)).firstOrNull?.knownBy,
+        ),
+      ),
+    );
+  }
+
+  /// The movements, under what the statement says about itself.
+  Widget _lines(BankWorkList list) {
+    // Read here and not by its row: scrolled out of sight, the row would let the statements go.
+    final check = _check(list);
+    return ListView.builder(
+      itemCount: list.items.length + 1,
+      itemBuilder: (_, row) {
+        if (row == 0) return check;
+        final i = row - 1;
+        // #5136 L3 -- the name of the customer a payment is, when the line names none.
+        final names = ref.watch(memberNamesProvider).value ?? const <String, String>{}; // empty-ok: names are labels, never a figure
+        final item = list.items[i];
+        final open = !_busy && _actionable(item.line);
+        return _LineTile(
+          key: ValueKey('bank-line-${item.line.id}'),
+          item: item,
+          names: names,
+          selected: widget.panes && item.line.id == _chosenIn(list),
+          onTap: !open
+              ? null
+              : widget.panes && _matchable(item.line)
+              ? () {
+                  setState(() => _chosen = item.line.id);
+                  // What a movement partly used paid already, and its undo, are in its breakdown.
+                  if (item.line.allocations.isNotEmpty) unawaited(_decide(list, item));
+                }
+              : () => _decide(list, item),
+        );
+      },
+    );
+  }
 
   /// #3616 — two panes: the movements, and the open invoices of the one
   /// chosen, its suggestions first.

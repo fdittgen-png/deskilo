@@ -5298,6 +5298,78 @@ abstract class AppLocalizations {
   /// **'suggested: the supplier\'s name'**
   String get bankBillBasisName;
 
+  /// The figures of the statement add up.
+  ///
+  /// In en, this message translates to:
+  /// **'It adds up'**
+  String get bankCheckAddsUp;
+
+  /// The closing balance differs from opening plus movements by {amount}. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'It does not add up: {amount} apart'**
+  String bankCheckDiffers(String amount);
+
+  /// How many movements of the statement wait for nobody any more.
+  ///
+  /// In en, this message translates to:
+  /// **'{explained, plural, one{{explained}} other{{explained}}} of {movements, plural, one{{movements}} other{{movements}}} explained'**
+  String bankCheckExplained(int explained, int movements);
+
+  /// No earlier statement of this account was imported.
+  ///
+  /// In en, this message translates to:
+  /// **'The first statement of this account'**
+  String get bankCheckFirst;
+
+  /// The statement opens with the closing balance of the one before.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows the last statement'**
+  String get bankCheckFollows;
+
+  /// The closing balance of the last statement and the opening balance of this one differ by {amount}. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} missing between two statements'**
+  String bankCheckMissing(String amount);
+
+  /// The statement shares days with the one before, so the balances are not compared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares days with the last statement: whether one is missing is not known.'**
+  String get bankCheckOverlaps;
+
+  /// The figures of a bank statement: opening balance, the sum of its movements, closing balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening {opening} + movements {movements} = closing {closing}'**
+  String bankCheckSum(String opening, String movements, String closing);
+
+  /// The sum cannot be checked because an earlier statement holds some of the same days.
+  ///
+  /// In en, this message translates to:
+  /// **'Another statement holds some of the same days, so the sum cannot be checked.'**
+  String get bankCheckSumShared;
+
+  /// The bank stated no opening or closing balance; the sum of the movements.
+  ///
+  /// In en, this message translates to:
+  /// **'Movements {movements}. The bank does not state both balances, so the sum cannot be checked.'**
+  String bankCheckSumUnknown(String movements);
+
+  /// One balance is not stated by the bank, so a gap between two statements cannot be seen.
+  ///
+  /// In en, this message translates to:
+  /// **'Whether a statement is missing before it is not known: the bank does not state both balances.'**
+  String get bankCheckUnknown;
+
+  /// The bank stated no opening balance; the app worked it out.
+  ///
+  /// In en, this message translates to:
+  /// **'The opening balance is worked out from the closing balance.'**
+  String get bankCheckWorkedOut;
+
   /// #3616 the bank statement's right pane at the desk before a movement is chosen
   ///
   /// In en, this message translates to:

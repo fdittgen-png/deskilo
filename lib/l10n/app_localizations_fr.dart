@@ -3574,6 +3574,68 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankBillBasisName => 'suggérée : nom du fournisseur';
 
   @override
+  String get bankCheckAddsUp => 'Le compte est juste';
+
+  @override
+  String bankCheckDiffers(String amount) {
+    return 'Le compte n’est pas juste : $amount d’écart';
+  }
+
+  @override
+  String bankCheckExplained(int explained, int movements) {
+    String _temp0 = intl.Intl.pluralLogic(
+      explained,
+      locale: localeName,
+      other: '$explained expliqués',
+      one: '$explained expliqué',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      movements,
+      locale: localeName,
+      other: '$movements',
+      one: '$movements',
+    );
+    return '$_temp0 sur $_temp1';
+  }
+
+  @override
+  String get bankCheckFirst => 'Le premier relevé de ce compte';
+
+  @override
+  String get bankCheckFollows => 'Fait suite au dernier relevé';
+
+  @override
+  String bankCheckMissing(String amount) {
+    return '$amount manquent entre deux relevés';
+  }
+
+  @override
+  String get bankCheckOverlaps =>
+      'A des jours en commun avec le dernier relevé : on ne sait pas s’il en manque un.';
+
+  @override
+  String bankCheckSum(String opening, String movements, String closing) {
+    return 'Début $opening + mouvements $movements = fin $closing';
+  }
+
+  @override
+  String get bankCheckSumShared =>
+      'Un autre relevé contient une partie des mêmes jours : la somme ne peut pas être vérifiée.';
+
+  @override
+  String bankCheckSumUnknown(String movements) {
+    return 'Mouvements $movements. La banque n’indique pas les deux soldes : la somme ne peut pas être vérifiée.';
+  }
+
+  @override
+  String get bankCheckUnknown =>
+      'On ne sait pas s’il manque un relevé avant celui-ci : la banque n’indique pas les deux soldes.';
+
+  @override
+  String get bankCheckWorkedOut =>
+      'Le solde de début est calculé à partir du solde de fin.';
+
+  @override
   String get bankChooseMovement =>
       'Choisissez à gauche un mouvement entrant : ses factures ouvertes sont listées ici.';
 
@@ -4689,7 +4751,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Confirmer les $count rapprochements sûrs · $total',
-      one: 'Confirmer le rapprochement sûr · $total',
+      one: 'Confirmer $count rapprochement sûr · $total',
     );
     return '$_temp0';
   }
