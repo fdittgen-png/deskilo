@@ -207,20 +207,15 @@ On vous a donné un identifiant d'espace, un QR code ou un message d'invitation,
 
 **Public:** Tout le monde
 
-Vous animez une communauté et voulez un espace bien à vous. Vous en devenez aussitôt le propriétaire.
+Vous dirigez une petite entreprise ou animez une communauté et voulez un espace bien à vous. Vous en devenez aussitôt le propriétaire. L'application demande une chose par écran : le nom, le lieu, ce que vous faites, comment vous travaillez, votre plan si l'on réserve des places chez vous, puis montre tout une dernière fois avant de créer quoi que ce soit.
 
 <p><img src="images/user-start-create.fr.jpg" width="280"></p>
 
 **Étapes**
 
-1. Ouvrez [Créer un espace](app:/onboarding) depuis **Créer un espace** sur [Moi](app:/me).
-2. Saisissez un **Nom de l'espace**, puis touchez **Suivant**. **Utiliser les réglages proposés** passe directement à la dernière étape.
-3. À l'étape **Où**, choisissez le **Pays** ; la **Devise** et le **Fuseau horaire** s'y adaptent, et vous pouvez les modifier.
-4. Sur le même écran, sous **Que créer**, choisissez **Un espace de test**, **Un espace réel** ou **Une paire liée test et réel**.
-5. À l'étape **Partir de**, choisissez **Espace vide** pour dessiner votre propre plan, ou un modèle prêt à l'emploi.
-6. À l'étape **Confirmer**, lisez ce qui va être créé et touchez **Créer l'espace**.
-
-<p><img src="images/user-start-create--where.fr.jpg" width="280"></p>
+1. Ouvrez [Créer un espace](app:/onboarding) depuis **Créer une entreprise** sur [Moi](app:/me).
+2. Répondez à chaque écran et touchez **Suivant**. Les parties ci-dessous disent ce que chacun demande ; **Retour** garde votre saisie.
+3. Sur le dernier écran, lisez ce qui va être créé et touchez **Créer l'espace**.
 
 **Bon à savoir**
 
@@ -230,6 +225,61 @@ Vous animez une communauté et voulez un espace bien à vous. Vous en devenez au
 - Le nouvel espace s'ouvre dès qu'il existe. Sa mise en place est détaillée dans les chapitres destinés aux propriétaires.
 
 **Voir aussi:** [Configurer une entreprise avec le guide de configuration de l'application](help:user.start.questionnaire) · [L'identifiant de l'espace](help:user.workspace.code)
+
+<!-- anchor: user.start.create.name -->
+#### Nom
+
+Saisissez le **Nom de l'espace**. **Utiliser les réglages proposés** garde le pays, la devise et le fuseau horaire proposés par l'application et mène directement à **Que faites-vous ?** : vous seul pouvez y répondre.
+
+<!-- anchor: user.start.create.where -->
+#### Où
+
+Choisissez le **Pays** ; la **Devise** et le **Fuseau horaire** s'y adaptent, et vous pouvez les modifier. Sous **Que créer**, choisissez **Un espace de test**, **Un espace réel** ou **Une paire liée test et réel**.
+
+<p><img src="images/user-start-create--where.fr.jpg" width="280"></p>
+
+<!-- anchor: user.start.create.kind -->
+#### Que faites-vous ?
+
+Choisissez l'activité qui vous décrit le mieux. Un commerce indique aussi son type. Si vous faites plusieurs choses, ouvrez **Nous faisons aussi …** et cochez les autres : chacune apporte ses propres questions.
+
+<!-- image: user-start-kind -->
+
+<!-- anchor: user.start.create.work -->
+#### Comment travaillez-vous ?
+
+Les questions sont remplies avec ce qui est habituel pour votre activité. Changez ce qui est différent chez vous. Le tableau dit ce que l'on demande à chaque activité ; **Vous facturez la TVA** est demandé à toutes, dans un pays qui a la TVA.
+
+<!-- image: user-start-work -->
+
+| Activité | Ce qui lui est demandé, en plus de la TVA |
+|---|---|
+| Espace de coworking | Vous donnez des cours ou des rendez-vous · Vous émettez des factures · Les membres vous doivent de l’argent (loyer, carnets, extras) · Vous vendez au comptoir |
+| Studio | On réserve une place chez vous · Vous émettez des factures · Les membres vous doivent de l’argent (loyer, carnets, extras) · Vous vendez au comptoir |
+| Cabinet | Rien d’autre |
+| Salon | Vous émettez des factures · Vous vendez au comptoir · Vous gardez des marchandises en stock |
+| Indépendant·e | Vous donnez des cours ou des rendez-vous · Vous faites des devis · Vous prenez des commandes · Vous menez des projets pour des clients |
+| Commerce | Vous émettez des factures · Vous vendez au comptoir · Vous faites des devis · Vous prenez des commandes · Vous gardez des marchandises en stock |
+| Entreprise de services | Vous donnez des cours ou des rendez-vous · Vous faites des devis · Vous prenez des commandes · Vous menez des projets pour des clients · Vous gardez des marchandises en stock |
+| Association | Vous donnez des cours ou des rendez-vous · Vous émettez des factures · Les membres vous doivent de l’argent (loyer, carnets, extras) · Vous vendez au comptoir |
+
+**Vous vendez au comptoir** n'est demandé que dans un pays dont l'application connaît les règles de caisse. Quand il ne reste rien à demander, cet écran n'apparaît pas.
+
+Si vous répondez oui à **Vous facturez la TVA**, le taux habituel de votre pays devient le vôtre. Si vous répondez non, vous commencez comme petite entreprise sous le seuil de votre pays, une association comme hors du champ de la TVA, et vos factures impriment la phrase de ce motif. L'étape **Identité légale** du [guide de configuration](help:user.start.questionnaire) vous montre cette phrase avant la première facture et vous laisse donner un autre motif.
+
+<!-- anchor: user.start.create.plan -->
+#### Votre plan
+
+Vous ne voyez cet écran que là où l'on réserve des places : dans un espace de coworking, et dans une entreprise qui répond oui à **On réserve une place chez vous**. Chaque plan est une image. **Plan vide** vient en premier et c'est lui qui est choisi ; touchez un autre plan pour partir de celui-ci. **Voir le contenu** montre ce qu'un plan apporte.
+
+<!-- image: user-start-plan -->
+
+<!-- anchor: user.start.create.confirm -->
+#### Confirmer
+
+Lisez le nom, le lieu, l'activité, votre réponse sur la TVA, le plan, et les listes **S’active** et **Reste désactivé**. **Modifier**, à côté du nom, du lieu ou de l'activité, vous ramène à cet écran, et **Suivant** vous fait revenir ici. Rien n'est créé avant que vous touchiez **Créer l'espace**.
+
+<!-- image: user-start-confirm -->
 
 <!-- anchor: user.start.find -->
 ### Trouver un espace
@@ -272,7 +322,7 @@ Vous voulez un endroit unique qui montre qui vous êtes et tous les espaces dont
 1. Ouvrez [Moi](app:/me). Si vous devez de l'argent quelque part, une carte en haut indique **À payer** et ouvre vos finances.
 2. Repérez votre espace sous **Mes espaces**. Un espace réel a un bouton **Ouvrir l’espace** ; un espace qui a un jumeau de test a aussi **Espace de test**.
 3. Touchez le bouton pour entrer. L'écran se remplit de la couleur, du motif et du logo de l'espace, puis l'espace s'ouvre.
-4. Touchez **Rejoindre avec un code** ou **Créer un espace** sous la liste pour en ajouter un autre.
+4. Touchez **Rejoindre avec un code** ou **Créer une entreprise** sous la liste pour en ajouter un autre.
 
 <p><img src="images/user-me-home--card.fr.jpg" width="280"></p>
 

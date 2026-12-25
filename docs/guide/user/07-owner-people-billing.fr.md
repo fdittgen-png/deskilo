@@ -329,6 +329,8 @@ Vous voulez que quelqu'un partage la propriété avec vous, ou la reprenne si vo
 
 Vous voulez fixer le prix de vos formules : ce que coûte un mois pour chaque part des jours, et ce que coûte une demi-journée en plus.
 
+**Sans places**, la page demande un seul montant : **Tarif mensuel**, ce qu'un membre paie chaque mois. Il n'y a alors ni parts ni niveaux d'abonnement. **Forfaits de jours** et le prix d'une demi-journée supplémentaire n'apparaissent que là où l'on réserve des places. Une entreprise qui a déjà plusieurs paliers garde son tableau.
+
 <p><img src="images/user-money-billing-fee-bands--bands.fr.jpg" width="280"></p>
 
 **Étapes**
@@ -336,7 +338,7 @@ Vous voulez fixer le prix de vos formules : ce que coûte un mois pour chaque pa
 1. Ouvrez [Facturation](app:/billing) depuis le menu.
 2. Sous **Paliers tarifaires**, le tableau montre la plage, l'abonnement mensuel et le dépassement de chaque palier. Touchez un palier pour régler **Jusqu'à %**, **Abonnement mensuel** et **Dépassement** à côté du tableau, puis touchez **Appliquer**.
 3. Touchez **Ajouter un palier** pour scinder le dernier palier. Pour retirer un palier, ouvrez-le et touchez **Supprimer le palier**.
-4. Choisissez le **Taux de TVA** auquel le tarif est taxé. Il est enregistré avec la page.
+4. Si vous facturez la TVA, choisissez le **Taux de TVA** auquel le tarif est taxé. Il est enregistré avec la page. Une entreprise non assujettie à la TVA n'est interrogée sur aucun taux, nulle part.
 5. Touchez **Enregistrer** pour enregistrer les paliers.
 
 **Bon à savoir**
@@ -380,6 +382,7 @@ Vous voulez choisir les pourcentages que vous proposez quand vous donnez une for
 
 **Bon à savoir**
 
+- Une entreprise sans places, où tout le monde paie la même chose, n'a pas de niveaux : elle fixe un seul [Tarif mensuel](help:user.money.billing.fee-bands).
 - Les niveaux que vous retenez sont ceux proposés dans l'[Abonnement](help:user.members.subscription) d'un membre.
 - Pour retirer un niveau que vous avez ajouté, ouvrez-le et touchez **Retirer le niveau**.
 
@@ -412,6 +415,7 @@ Vous voulez vendre des blocs de jours aux membres qui épuisent leur quota.
 
 **Bon à savoir**
 
+- **Forfaits de jours** n'apparaît que là où l'on réserve des places.
 - Les membres dont la règle est **Exiger l'achat d'un forfait** achètent ceux-ci quand leurs jours sont épuisés.
 - Un forfait déjà vendu conserve son prix, ses jours et son taux. Pour les changer, désactivez-le et ajoutez-en un nouveau.
 
@@ -429,7 +433,7 @@ Vous voulez ajouter un bloc de jours à votre grille de prix.
 **Étapes**
 
 1. Dans [Facturation](app:/billing), sous **Forfaits de jours**, touchez **Ajouter un forfait**. Saisissez le nom, les jours et le prix.
-2. Choisissez son **Taux de TVA**.
+2. Si vous facturez la TVA, choisissez son **Taux de TVA**.
 3. Touchez **Ajouter un forfait** pour l'ajouter.
 
 **Bon à savoir**

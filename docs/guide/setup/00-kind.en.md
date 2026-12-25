@@ -94,7 +94,7 @@ You want to see a whole setup for a business without places, from the kind to th
 1. **What kind of business is it?** Choose **Practice**. The proposal switches places off and keeps invoicing, online payment, messages and the public page on. Tap **Use this**.
 2. **Name, country and time zone.** Name it *Lindner Beratung*, country Germany, currency EUR, time zone Europe/Berlin (see [Country, currency, time zone and language](help:setup.place.where)).
 3. **Opening hours** and **What members may do.** The practice's clients are its members: set the days it is open and what a client may see of their own account. There is no **Places on the plan** step.
-4. **Services.** List what the practice sells, each with a name, a price and the VAT rate (see [A service](help:user.money.services.overview)). There is no **Prices and plans** step: a service has its own price.
+4. **Services.** List what the practice sells, each with a name, a price and, if you charge VAT, the VAT rate (see [A service](help:user.money.services.overview)). There is no **Prices and plans** step: a service has its own price.
 5. **Legal identity.** Choose the VAT regime **VAT-registered (charges VAT)**, enter the registration number and the address, Kastanienallee 12, 10435 Berlin (see [Your legal identity, and what to ask your accountant](help:setup.money.identity)).
 6. **VAT** and **Invoice numbering.** The practice charges German VAT of 19 % and keeps the invoice numbers the app proposes (see [VAT in outline](help:setup.money.vat)).
 7. **The first invoice.** Open [Invoicing](app:/invoices), tap **New**, pick the client and the month, then tap **Issue invoice** (see [Issue an invoice](help:user.invoicing.new-invoice)).

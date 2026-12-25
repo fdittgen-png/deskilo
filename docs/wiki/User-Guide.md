@@ -268,20 +268,15 @@ You were given a workspace ID, a QR code or an invitation message, and you want 
 
 **Audience:** Everyone
 
-You run a small business or community and want a workspace of your own. You become its owner at once.
+You run a small business or community and want a workspace of your own. You become its owner at once. The app asks one thing per screen: the name, the place, what you do, how you work, your plan if people book places with you, and a last look before anything is made.
 
 <p><img src="images/user-start-create.en.b8fa17aa9.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Create a workspace](https://fdittgen-png.github.io/deskilo/#/onboarding) from **Create a space** on [Me](https://fdittgen-png.github.io/deskilo/#/me).
-2. Type a **Workspace name**, then tap **Next**. **Use the suggested settings** skips straight to the last step.
-3. On **Where**, choose the **Country**; the **Currency** and **Time zone** follow it, and you can change them.
-4. On the same screen, under **What to create**, pick **One test workspace**, **One real workspace** or **A linked test and real pair**.
-5. On **Start from**, choose **Empty space** to draw your own plan, or a ready-made template.
-6. On **Confirm**, read what will be created and tap **Create workspace**.
-
-<p><img src="images/user-start-create--where.en.b8fa17aa9.jpg" width="280"></p>
+1. Open [Create a workspace](https://fdittgen-png.github.io/deskilo/#/onboarding) from **Create a business** on [Me](https://fdittgen-png.github.io/deskilo/#/me).
+2. Answer each screen and tap **Next**. The parts below say what each one asks; **Back** keeps what you entered.
+3. On the last screen, read what will be created and tap **Create workspace**.
 
 **Good to know**
 
@@ -291,6 +286,61 @@ You run a small business or community and want a workspace of your own. You beco
 - The new space opens as soon as it exists. Setting it up is covered in the owner chapters.
 
 **See also:** [Configure a business with the in-app setup guide](#configure-a-business-with-the-in-app-setup-guide) · [The workspace ID](#the-workspace-id)
+
+<!-- anchor: user.start.create.name -->
+#### Name
+
+Type the **Workspace name**. **Use the suggested settings** keeps the country, the currency and the time zone the app proposes, and goes straight to **What do you do?**: only you can answer that.
+
+<!-- anchor: user.start.create.where -->
+#### Where
+
+Choose the **Country**; the **Currency** and **Time zone** follow it, and you can change them. Under **What to create**, pick **One test workspace**, **One real workspace** or **A linked test and real pair**.
+
+<p><img src="images/user-start-create--where.en.b8fa17aa9.jpg" width="280"></p>
+
+<!-- anchor: user.start.create.kind -->
+#### What do you do?
+
+Choose the kind that describes you best. A shop also says what type of shop it is. If you do more than one thing, open **We also do …** and tick the others: each one brings its own questions.
+
+<!-- image: user-start-kind -->
+
+<!-- anchor: user.start.create.work -->
+#### How do you work?
+
+The questions are filled in with what is usual for your kind. Change what is different. The table names what each kind is asked; **You charge VAT** is asked of every kind, in a country that has VAT.
+
+<!-- image: user-start-work -->
+
+| Kind | What it is asked, beside VAT |
+|---|---|
+| Coworking space | You give classes or appointments · You issue invoices · Members owe you money (rent, passes, extras) · You sell at the counter |
+| Studio | People book a place with you · You issue invoices · Members owe you money (rent, passes, extras) · You sell at the counter |
+| Practice | Nothing else |
+| Salon | You issue invoices · You sell at the counter · You keep goods in stock |
+| Freelancer | You give classes or appointments · You make quotes · You take orders · You run projects for customers |
+| Shop | You issue invoices · You sell at the counter · You make quotes · You take orders · You keep goods in stock |
+| Service business | You give classes or appointments · You make quotes · You take orders · You run projects for customers · You keep goods in stock |
+| Association | You give classes or appointments · You issue invoices · Members owe you money (rent, passes, extras) · You sell at the counter |
+
+**You sell at the counter** is asked only in a country whose till rules the app knows. Where nothing is left to ask, this screen is left out.
+
+If you answer yes to **You charge VAT**, your country's usual rate becomes yours. If you answer no, you start as a small business under your country's limit, an association as outside VAT, and your invoices print the sentence of that reason. The step **Legal identity** of the [setup guide](#configure-a-business-with-the-in-app-setup-guide) shows you the sentence before the first invoice and lets you give another reason.
+
+<!-- anchor: user.start.create.plan -->
+#### Your plan
+
+You see this screen only where places are booked: in a coworking space, and in a business that says **People book a place with you**. Each plan is a picture. **Empty plan** comes first and is the one chosen; tap another plan to start from it. **See what is in it** lists what a plan brings.
+
+<!-- image: user-start-plan -->
+
+<!-- anchor: user.start.create.confirm -->
+#### Confirm
+
+Read the name, the place, the kind, your answer about VAT, the plan, and what **Comes on** and what **Stays off**. **Change** beside the name, the place or the kind takes you back to that screen, and **Next** returns you here. Nothing is made until you tap **Create workspace**.
+
+<!-- image: user-start-confirm -->
 
 <!-- anchor: user.start.find -->
 ### Find a workspace
@@ -333,7 +383,7 @@ You want one place that shows who you are and every space you belong to. **Me** 
 1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me). If you owe money somewhere, a card at the top says **To pay** and opens your finances.
 2. Find your space under **My spaces**. A real space has an **Open workspace** button; a space with a test twin also has **Test space**.
 3. Tap the button to enter. The screen fills with the space's colour, pattern and logo, then the space opens.
-4. Tap **Join with a code** or **Create a space** below the list to add another.
+4. Tap **Join with a code** or **Create a business** below the list to add another.
 
 <p><img src="images/user-me-home--card.en.b8fa17aa9.jpg" width="280"></p>
 
@@ -7101,6 +7151,8 @@ You want someone to share ownership with you, or to take over if you leave.
 
 You want to price your plans: what a month costs for each share of the days, and what an extra half-day costs.
 
+**Without places**, the page asks for one amount instead: **Monthly fee**, what a member pays each month. There are no shares and no subscription levels. **Day packages** and the price of an extra half-day are there only where places are booked. A business that already has several bands keeps its table.
+
 <p><img src="images/user-money-billing-fee-bands--bands.en.b8fa17aa9.jpg" width="280"></p>
 
 **Steps**
@@ -7108,7 +7160,7 @@ You want to price your plans: what a month costs for each share of the days, and
 1. Open [Billing](https://fdittgen-png.github.io/deskilo/#/billing) from the menu.
 2. Under **Fee bands**, the table shows each band's range, monthly fee and overage. Tap a band to set its **To %**, **Monthly fee** and **Overage** beside the table, then tap **Apply**.
 3. Tap **Add band** to split the last band. To remove a band, open it and tap **Remove band**.
-4. Choose the **VAT rate** the tariff is taxed at. It is saved with the page.
+4. If you charge VAT, choose the **VAT rate** the tariff is taxed at. It is saved with the page. A business that is not registered for VAT is asked for no rate anywhere.
 5. Tap **Save** to store the bands.
 
 **Good to know**
@@ -7152,6 +7204,7 @@ You want to choose which percentages you offer when you give someone a plan.
 
 **Good to know**
 
+- A business without places, where everybody pays the same, has no levels: it sets one [Monthly fee](#fee-bands).
 - The levels you pick are the ones offered in a member's [Subscription](#a-members-subscription).
 - To remove a level you added, open it and tap **Remove level**.
 
@@ -7184,6 +7237,7 @@ You want to sell blocks of days to members who run out of their allowance.
 
 **Good to know**
 
+- **Day packages** is there only where places are booked.
 - Members whose policy is **Require buying a package** buy these when their days run out.
 - A package that has been sold keeps its price, days and rate. To change them, switch it off and add a new one.
 
@@ -7201,7 +7255,7 @@ You want to add a block of days to your price list.
 **Steps**
 
 1. In [Billing](https://fdittgen-png.github.io/deskilo/#/billing), under **Day packages**, tap **Add package**. Type the name, the days and the price.
-2. Choose its **VAT rate**.
+2. If you charge VAT, choose its **VAT rate**.
 3. Tap **Add package** to add it.
 
 **Good to know**
@@ -7485,10 +7539,9 @@ You want to know, before you rely on it, which invoices DesKilo issues itself an
 
 | Situation | In the app | Outside the app |
 |---|---|---|
-| A space in the European Union, the United Kingdom, Switzerland or Canada, VAT-registered or outside the scope of VAT | Invoices issued, numbered, sent and followed up | — |
+| A space in the European Union, the United Kingdom, Switzerland or Canada, whether it charges VAT or not | Invoices issued, numbered, sent and followed up | — |
 | A desk, an office or a room, whoever the customer is, also abroad | Issued with your VAT: the place of supply is the building | — |
 | A space in another country | Bookings, statements and payments | The invoices, with your accountant |
-| The VAT-exempt regime | — | The invoices, with your accountant |
 | Reverse charge, export, exempt buyer | Recorded on the member | The invoices, with your accountant |
 | E-invoicing | The EN 16931 file, posted to the platform you configure | The choice of platform and what the national scheme asks of you |
 | Accounting | Exports rebuilt from invoices and payments | The ledger, the closing and the accounts |
@@ -7903,7 +7956,7 @@ Your VAT identification number appears on your invoices and e-invoices.
 
 **Good to know**
 
-- The field appears for the exempt and registered regimes. Outside the scope of VAT it is replaced by the company registration number.
+- The field stands beside the company registration number, whatever you answer about VAT. Outside VAT, the registration number identifies you.
 - Your members have their own VAT number in their settings, for their documents.
 
 **See also:** [Company registration number](#company-registration-number)
@@ -7920,13 +7973,14 @@ When no VAT is charged, the law usually wants the reason printed on the invoice.
 **Steps**
 
 1. Open [Legal identity & e-invoicing](https://fdittgen-png.github.io/deskilo/#/legal-identity).
-2. Type the legal basis in **Why no VAT is charged**, for instance "TVA non applicable, art. 293 B du CGI".
-3. Tap **Save**.
+2. Under **Do you charge VAT?**, read the sentence your invoices print. The app takes it from your answer and your country.
+3. For another reason, tap **Use another text** and type it in **Why no VAT is charged**.
+4. Tap **Save**.
 
 **Good to know**
 
-- The app cannot know which basis applies to you. Take the exact wording from your accountant.
-- The wording is printed on the invoice. For now the app does not issue invoices under the exempt regime itself: they are issued outside the app with your accountant.
+- The app proposes the usual sentence. Your accountant confirms that it is the one that applies to you.
+- The sentence is printed on every invoice without VAT, also on those of a small business. The app issues these invoices itself.
 
 **See also:** [VAT regime](#vat-regime)
 
@@ -7941,13 +7995,13 @@ If you are outside the scope of VAT, your registration number identifies you on 
 
 **Steps**
 
-1. Set **VAT regime** to **Outside the scope of VAT**.
+1. Under **Do you charge VAT?**, choose **Our activity is outside VAT (association, public body)**.
 2. Type the number in **Company registration number**.
 3. Tap **Save**.
 
 **Good to know**
 
-- Under the other regimes this field is replaced by the VAT number.
+- The field stands beside the VAT number, whatever you answer about VAT.
 - An association usually uses its registration (for instance RNA, or SIRET if assigned).
 
 **See also:** [Trade register](#trade-register)
