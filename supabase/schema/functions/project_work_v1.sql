@@ -30,7 +30,7 @@ declare
 begin
  perform public.issuing_member(w);
  if not public.feature_effective(w,'standaloneInvoicing') then perform public.refuse('DKN01', '{"reason": "feature"}'::jsonb, 'invoicing is off'); end if;
- if op not in ('list','draft') then perform public.command_actor(w,'issueInvoices','standaloneInvoicing'); end if;
+ if op not in ('list','draft','overview') then perform public.command_actor(w,'issueInvoices','standaloneInvoicing'); end if;
  if op in ('create','update') and data ? 'cost_budget' and not public.has_permission(w,'managePurchases') then perform public.refuse('DKN01', '{"reason": "purchases"}'::jsonb, 'purchase access required'); end if;
  if op in ('create','add','convert','remove') and key_id is null then
   perform public.refuse('DKG11', '{"field": "id", "reason": "missing"}'::jsonb, 'an id is required');
@@ -40,6 +40,8 @@ begin
       else to_jsonb(a)-'cost_budget' end order by starts desc),'[]') from public.freelance_projects a where workspace_id=w),
    'entries',(select coalesce(jsonb_agg(case when public.has_permission(w,'managePurchases') then to_jsonb(b)
       else to_jsonb(b)-'bill'-'cost'-'cost_net'-'supplier' end order by day desc,at_time),'[]') from public.project_entries b where workspace_id=w and (b.supplier is null or public.has_permission(w,'managePurchases'))));
+ elsif op='overview' then
+  return public.project_overview(w,(data->>'project')::uuid);
  elsif op='create' then
   if public.command_request_begin(w,asked,'project_create',content) is not null then return '{"replayed": true}'; end if;
   perform public.standalone_invoice_subject(w,(data->>'customer')::uuid);

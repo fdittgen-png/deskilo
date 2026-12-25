@@ -19,6 +19,8 @@
 --     one; without one the business's default rate applies, as before. A project computes no VAT, and the bill to a supplier
 --     is what it was.
 --   * Only whoever may manage purchases sends or reads the cost budget.
+--   * 'overview' answers where a project stands: hours, sales by how far they are, what is unpaid, the next event, and cost
+--     and margin for whoever may manage purchases. It writes nothing; an assistant may read it, as it may read the list.
 
 alter table public.freelance_projects
   add column lead uuid,
@@ -86,8 +88,59 @@ begin
 end $function$;
 comment on function public.project_fields_check(uuid, text, jsonb) is
  'Refuses a project or an entry that cannot be filed, by the name of the field and the reason: DKG11, with the decimals of the currency when an amount has too many. The lead and the rate a project already has may stay after they left the lists.';
+revoke execute on function public.project_fields_check(uuid, text, jsonb) from public, anon, authenticated;
 
--- restates 1385: 37 of 165 lines change
+create function public.project_overview(w uuid, project uuid)
+ returns jsonb language plpgsql stable set search_path to 'public'
+as $function$
+declare
+ p public.freelance_projects;
+ minor numeric := power(10, public.currency_minor_digits((select currency_code from public.workspaces where id=w)));
+ today date := public.workspace_today(w);
+ buys boolean := public.has_permission(w,'managePurchases');
+ answer jsonb;
+begin
+ select * into p from public.freelance_projects where workspace_id=w and id=project_overview.project;
+ if p.id is null then perform public.refuse('DKG11', '{"field": "project", "reason": "unknown"}'::jsonb, 'unknown project'); end if;
+ with entry as (
+  -- an amount is the one its line on a draft comes to: hours to six places times the price, rounded once
+  select x.*,round(q.qty*x.sell*minor)::bigint sale,round(q.qty*x.cost_net*minor)::bigint net_cost,d.issued_invoice_id
+   from public.project_entries x
+   cross join lateral (select case when x.kind='Time' then round(x.minutes/60.0,6) else 1 end qty) q
+   left join public.standalone_invoice_drafts d on d.workspace_id=w and d.id=x.invoice
+   where x.workspace_id=w and x.project=p.id
+ ), issued as materialized (
+  select i.id,i.voided_at is null and i.settled_by_invoice_id is null stands,public.invoice_still_due_cents(i.id) due
+   from public.invoices i where i.workspace_id=w and i.id in (select issued_invoice_id from entry)
+ ), sold as (
+  select e.sale,case when e.invoice is null then case when e.day>today then 'planned' else 'ready' end
+    when i.id is null then 'in_review' when not i.stands then 'void' when i.due>0 then 'invoiced' else 'paid' end state
+   from entry e left join issued i on i.id=e.issued_invoice_id where e.kind in ('Time','Sale')
+ ), sales as (
+  select coalesce(sum(sale) filter (where state='planned'),0) planned,coalesce(sum(sale) filter (where state='ready'),0) ready,
+    coalesce(sum(sale) filter (where state='in_review'),0) in_review,coalesce(sum(sale) filter (where state='invoiced'),0) invoiced,
+    coalesce(sum(sale) filter (where state='paid'),0) paid,coalesce(sum(sale) filter (where state not in ('planned','void')),0) done,
+    nullif(count(*) filter (where state='void'),0) on_void_invoice from sold
+ ), costs as (
+  select coalesce(sum(net_cost),0) net,count(cost) with_vat from entry where kind in ('Time','Sale','Purchase') and day<=today
+ )
+ select jsonb_build_object('hours_planned',p.hours,'minutes_posted',(select coalesce(sum(minutes),0) from entry where kind='Time'),
+   'sales_budget',round(p.budget*minor),'budget_state',case when s.done>p.budget*minor then 'over' when p.budget is not null then 'within' end,
+   'sales',jsonb_build_object('planned',s.planned,'ready',s.ready,'in_review',s.in_review,'invoiced',s.invoiced,'paid',s.paid),
+   'on_void_invoice',s.on_void_invoice,'unpaid',(select coalesce(sum(due),0) from issued where stands),
+   'next',(select jsonb_build_object('id',id,'label',label,'day',day,'at_time',at_time,'minutes',minutes)
+     from entry where kind='Event' and at_time>=now() order by at_time,id limit 1))
+  ||case when buys then jsonb_build_object('cost_budget',round(p.cost_budget*minor),'cost',c.net,'costs_with_vat',c.with_vat,
+   'margin',case when c.with_vat=0 then s.done-c.net end,
+   'cost_state',case when c.net>p.cost_budget*minor then 'over' when p.cost_budget is not null then 'within' end) else '{}' end
+  into answer from sales s,costs c;
+ return jsonb_strip_nulls(answer); -- what nobody planned, and a margin that would be wrong, have no key
+end $function$;
+comment on function public.project_overview(uuid, uuid) is
+ 'Where a project stands: hours, sales by how far they are, what is unpaid, the next event and, only for whoever may manage purchases, cost and margin. Amounts are whole minor units before VAT; only unpaid includes it. Unpaid is what the receivables still expect on the invoices the project''s work is on: an invoice that carries lines of something else as well counts whole. The sales count a partner''s work too, also for somebody the list does not show it to. For project_work_v1, which checks the right to ask; it writes nothing and takes no lock.';
+revoke execute on function public.project_overview(uuid, uuid) from public, anon, authenticated;
+
+-- restates 1385: 40 of 167 lines change
 CREATE OR REPLACE FUNCTION public.project_work_v1(w uuid, op text, data jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -118,7 +171,7 @@ declare
 begin
  perform public.issuing_member(w);
  if not public.feature_effective(w,'standaloneInvoicing') then perform public.refuse('DKN01', '{"reason": "feature"}'::jsonb, 'invoicing is off'); end if;
- if op not in ('list','draft') then perform public.command_actor(w,'issueInvoices','standaloneInvoicing'); end if;
+ if op not in ('list','draft','overview') then perform public.command_actor(w,'issueInvoices','standaloneInvoicing'); end if;
  if op in ('create','update') and data ? 'cost_budget' and not public.has_permission(w,'managePurchases') then perform public.refuse('DKN01', '{"reason": "purchases"}'::jsonb, 'purchase access required'); end if;
  if op in ('create','add','convert','remove') and key_id is null then
   perform public.refuse('DKG11', '{"field": "id", "reason": "missing"}'::jsonb, 'an id is required');
@@ -128,6 +181,8 @@ begin
       else to_jsonb(a)-'cost_budget' end order by starts desc),'[]') from public.freelance_projects a where workspace_id=w),
    'entries',(select coalesce(jsonb_agg(case when public.has_permission(w,'managePurchases') then to_jsonb(b)
       else to_jsonb(b)-'bill'-'cost'-'cost_net'-'supplier' end order by day desc,at_time),'[]') from public.project_entries b where workspace_id=w and (b.supplier is null or public.has_permission(w,'managePurchases'))));
+ elsif op='overview' then
+  return public.project_overview(w,(data->>'project')::uuid);
  elsif op='create' then
   if public.command_request_begin(w,asked,'project_create',content) is not null then return '{"replayed": true}'; end if;
   perform public.standalone_invoice_subject(w,(data->>'customer')::uuid);
@@ -253,7 +308,8 @@ begin
  update public.project_entries set invoice=(sale->>'draft_id')::uuid,bill=(buy->>'purchase_id')::uuid where id=e.id;
  return '{}';
 end $function$;
+revoke execute on function public.project_work_v1(uuid, text, jsonb) from public, anon;
 comment on function public.project_work_v1(uuid, text, jsonb) is
- 'The one door of the project book: reads it, and files, changes, bills and removes projects and entries. A request sent again after a lost answer is answered as replayed and changes nothing; a save on an older state of the project is refused. A draft states the project''s kind of service and rate on each line.';
+ 'The one door of the project book: reads it, says where a project stands, and files, changes, bills and removes projects and entries. A request sent again after a lost answer is answered as replayed and changes nothing; a save on an older state of the project is refused. A draft states the project''s kind of service and rate on each line.';
 
 select public.set_deskilo_schema_version(1386);
