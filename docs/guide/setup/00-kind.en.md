@@ -36,6 +36,8 @@ You want the app to match your business before you set anything up. The app asks
 2. Tap **What kind of business is it?** and choose a kind. If the business is several things, tick further kinds under **It is also… (optional)**.
 3. Read the two lists, **Comes on** and **Goes off**. Every line is ticked: untick what you do not want. What a line needs, or what falls with it, is named under it. A **Shop** also chooses its type here. Then tap **Use this**.
 
+**Lists from another program?** The setup guide asks this at its foot when you may bring something. It leads to [Bring data from a file](app:/settings/master-data/files): your customers, suppliers and goods come from tables, and every line is checked before anything is written ([how it works](help:user.money.from-file)). Invoices your customers have not paid yet are not brought. Collect them in the old system until they are paid; in DesKilo you start with an empty list of invoices.
+
 **Good to know**
 
 - Nothing changes until **Use this**; then the kind, the type of shop and the functions are saved together. Choosing a kind later proposes again and never switches anything silently.

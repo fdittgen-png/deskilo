@@ -1,0 +1,9 @@
+{
+  "@@locale": "de",
+  "featureDataTakeOnTitle": "Daten aus einer Datei übernehmen",
+  "featureDataTakeOnDesc": "Kunden, Lieferanten, Artikel und Anfangsbestand kommen aus Dateien eines anderen Systems. Jede Zeile wird zuerst geprüft, und man sieht, was abgelehnt würde, bevor etwas geschrieben wird.",
+  "searchWordsFunctionDataTakeOn": "Import, importieren, CSV, Excel, Tabelle, Umzug, Umstieg, Übernahme, Migration, Softwarewechsel",
+  "@searchWordsFunctionDataTakeOn": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
+  }
+}

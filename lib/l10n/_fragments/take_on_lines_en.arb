@@ -1,0 +1,94 @@
+{
+  "takeOnLinesAddable": "Can be added",
+  "@takeOnLinesAddable": {
+    "description": "choice above the lines of a file: the lines that can be added"
+  },
+  "takeOnLinesAdded": "Added",
+  "@takeOnLinesAdded": {
+    "description": "choice above the lines of a file: the lines that were added"
+  },
+  "takeOnLinesKnown": "Already there",
+  "@takeOnLinesKnown": {
+    "description": "choice above the lines of a file: the lines whose record was brought before"
+  },
+  "takeOnLinesRemarked": "With a note",
+  "@takeOnLinesRemarked": {
+    "description": "choice above the lines of a file: the lines that resemble a record that is there"
+  },
+  "takeOnLineRow": "Row {row}",
+  "@takeOnLineRow": {
+    "description": "the row of a line in the person's own table",
+    "placeholders": {
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnLineAddable": "Can be added",
+  "@takeOnLineAddable": {
+    "description": "what became of one line of a file: it can be added"
+  },
+  "takeOnLineAdded": "Added",
+  "@takeOnLineAdded": {
+    "description": "what became of one line of a file: its record was added"
+  },
+  "takeOnLineKnown": "Already there",
+  "@takeOnLineKnown": {
+    "description": "what became of one line of a file: its record was brought before"
+  },
+  "takeOnLineUnchecked": "Not checked yet",
+  "@takeOnLineUnchecked": {
+    "description": "one line of a file without a result: checking stopped before it"
+  },
+  "takeOnAlike": "{alike, select, name{Same name as {who}} email{Same e-mail address as {who}} other{Similar to {who}}}",
+  "@takeOnAlike": {
+    "description": "note at a line of a file: a customer or supplier that is there already has the same name or e-mail address; who is its name",
+    "placeholders": {
+      "alike": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnAlikeUnnamed": "{alike, select, name{Same name as one that is there already} email{Same e-mail address as one that is there already} other{Similar to one that is there already}}",
+  "@takeOnAlikeUnnamed": {
+    "description": "the same note while the name of the other record is not known",
+    "placeholders": {
+      "alike": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnSaveRefused": "Save the refused lines",
+  "@takeOnSaveRefused": {
+    "description": "button: saves a table with the lines that were refused and the reasons"
+  },
+  "takeOnSaveNumbers": "Save old and new numbers",
+  "@takeOnSaveNumbers": {
+    "description": "button: saves a table with the number in the old system beside the number here"
+  },
+  "takeOnRefusedFileName": "Refused lines {file}",
+  "@takeOnRefusedFileName": {
+    "description": "name of the saved table of refused lines; file is the name of the person's own file",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnNumbersFileName": "Old and new numbers {file}",
+  "@takeOnNumbersFileName": {
+    "description": "name of the saved table of old and new numbers; file is the name of the person's own file",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnKeepFailed": "The file could not be made. Try again.",
+  "@takeOnKeepFailed": {
+    "description": "a table a person wanted to save could not be made"
+  }
+}

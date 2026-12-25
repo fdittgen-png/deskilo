@@ -63,4 +63,29 @@ void main() {
       );
     });
   });
+
+  group('csvRecords', () {
+    /// Each record of [text] as its number, its line and its cells.
+    List<(int, int, String)> read(String text, {bool quotesAnywhere = false}) => [
+      for (final r in csvRecords(text, ';', quotesAnywhere: quotesAnywhere)) (r.number, r.line, r.cells.join('|')),
+    ];
+
+    test('a record knows its number and the line it starts on, blank ones counted', () {
+      expect(read('a;b\r\n"x\ny";2\n\n;3'), [(1, 1, 'a|b'), (2, 2, 'x\ny|2'), (3, 4, ''), (4, 5, '|3')]);
+    });
+
+    test('a quote opens at the start of a value, or anywhere for a caller that says so', () {
+      expect(read('24";a\n"""b""";""\n'), [(1, 1, '24"|a'), (2, 2, '"b"|')]);
+      expect(read('N"a;b"\n', quotesAnywhere: true), [(1, 1, 'Na;b')]);
+    });
+
+    test('a quote that is never closed names its record and its line, after the records before it', () {
+      final seen = <int>[];
+      expect(
+        () => csvRecords('"a\nb"\n"c\n', ';').forEach((r) => seen.add(r.number)),
+        throwsA(isA<CsvOpenQuote>().having((e) => (e.record, e.line), 'place', (2, 3))),
+      );
+      expect(seen, [1]);
+    });
+  });
 }

@@ -36,6 +36,8 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 2. Tippen Sie auf **Was für ein Unternehmen ist es?** und wählen Sie eine Art. Ist das Unternehmen mehreres, kreuzen Sie unter **Es ist auch … (optional)** weitere Arten an.
 3. Lesen Sie die beiden Listen **Kommt dazu** und **Fällt weg**. Jede Zeile ist angekreuzt: Nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten. Was eine Zeile braucht oder was mit ihr wegfällt, steht darunter. Ein **Laden** wählt hier auch seine Art. Tippen Sie dann auf **Das nehmen**.
 
+**Listen aus einem anderen Programm?** Das fragt der Einrichtungsassistent an seinem Ende, wenn Sie etwas übernehmen dürfen. Von dort geht es zu [Daten aus einer Datei übernehmen](app:/settings/master-data/files): Ihre Kunden, Lieferanten und Waren kommen aus Tabellen, und jede Zeile wird geprüft, bevor etwas geschrieben wird ([so geht es](help:user.money.from-file)). Rechnungen, die Ihre Kunden noch nicht bezahlt haben, werden nicht übernommen. Ziehen Sie sie im alten System ein, bis sie bezahlt sind; in DesKilo beginnen Sie mit einer leeren Liste der Rechnungen.
+
 **Gut zu wissen**
 
 - Bis **Das nehmen** ändert sich nichts; dann werden die Art, die Art des Ladens und die Funktionen zusammen gespeichert. Eine später gewählte Art schlägt neu vor und schaltet nie etwas stillschweigend um.

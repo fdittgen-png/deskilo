@@ -22,7 +22,7 @@ import 'walked_routes.dart';
 
 /// #3619 — how many workspace routes the guards above hold; it only rises
 /// (the follow-up guards the rest, the most used modules first).
-const _guardedWorkspaceRoutes = 125; // the recurring costs and one of them open
+const _guardedWorkspaceRoutes = 127; // the files a business brings from another system
 
 void main() {
   test('the guarded workspace routes only rise', () {

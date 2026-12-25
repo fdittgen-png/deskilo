@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/demo/presentation/demo_setup_card.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/from_file_page.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
@@ -157,6 +158,7 @@ class _GuideList extends ConsumerWidget {
                 )),
                 _fold(context, ref, (id: 'done', open: false, title: l10n.setupGuideDone, steps: plan.done)),
                 const SizedBox(height: AppSpacing.sm),
+                _FromFileRow(reload: reload),
                 for (final (page, icon, label) in [
                   (Routes.setupLevels, Icons.tune_outlined, l10n.setupLevelsTitle),
                   (Routes.setupLaunch, Icons.fact_check_outlined, l10n.setupCheckAndGoLive),
@@ -247,6 +249,33 @@ class _GuideList extends ConsumerWidget {
     if (beside case final pane?) return pane.onOpen(_addressOf(page));
     await context.push(page);
     if (context.mounted) await reload();
+  }
+}
+
+/// The way to the page that brings records from a file, for whoever may bring any. It is no step: nothing is counted or
+/// ticked here.
+class _FromFileRow extends ConsumerWidget {
+  const _FromFileRow({required this.reload});
+
+  /// Reads the guide again.
+  final Future<void> Function() reload;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final page = ref.watch(fromFilePageProvider(FromFile.anything));
+    if (page == null) return const SizedBox.shrink();
+    return ListTile(
+      key: const ValueKey('setup-guide-from-file'),
+      contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+      leading: const Icon(Icons.upload_file_outlined),
+      title: Text(context.l10n.setupGuideFromFile),
+      subtitle: Text(context.l10n.featureDataTakeOnTitle),
+      // over the guide on a wide window too: the page is none of the guide's own
+      onTap: () async {
+        await context.push(page);
+        if (context.mounted) await reload();
+      },
+    );
   }
 }
 

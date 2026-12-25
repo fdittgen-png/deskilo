@@ -9,5 +9,5 @@
 layers:
   - [auth, help, visits, profile]
   - [workspace]
-  - [calendar, directory, editor, events, kiosk, members, mcp, money, plan, projects, reservations, search, sessions, stock, task_recorder]
+  - [calendar, directory, editor, events, kiosk, members, mcp, money, plan, projects, reservations, search, sessions, stock, take_on, task_recorder]
   - [me]

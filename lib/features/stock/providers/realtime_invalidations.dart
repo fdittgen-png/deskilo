@@ -19,4 +19,7 @@ final stockInvalidations = [
   ]),
   // An item is a service that is kept in stock: a new one has never moved, so its opening stock can be entered.
   InvalidationContribution(const ['services'], [stockItemsProvider, stockOpeningOfferProvider]),
+  // The list of items shows the barcodes. It starts again at its first page, so not with every change of a service that
+  // the change feed tells: whoever makes or removes items names this table too.
+  InvalidationContribution(const ['item_codes'], [stockRegistryWalkProvider]),
 ];
