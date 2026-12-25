@@ -8,6 +8,7 @@
 // [BiSnapshotPrinter] prints an exported report's snapshot instead: its own
 // print layout, inside the workspace's positioned analytics layout when one
 // is designed, else inside its analytics header and footer bands.
+import 'dart:async' show unawaited;
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -19,6 +20,7 @@ import 'package:pdf/widgets.dart' as pw;
 import '../../../../core/files/file_names.dart';
 import '../../../../core/files/file_saver.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/settings/active_settings.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/workspace_time.dart';
@@ -123,7 +125,8 @@ class _PageSections {
 }
 
 /// Builds and saves the report of [cards] for [query]: each figure under its own filter, which stands beside its title.
-/// The groups of a grouped page are not in it, except the levels, and each card says so.
+/// The groups of a grouped page are not in it, except the levels, and each card says so. When filming begins before it is
+/// handed over it counts as not made, because it carries the names read before.
 Future<void> exportBiPdf(
   BuildContext context,
   WidgetRef ref, {
@@ -136,6 +139,7 @@ Future<void> exportBiPdf(
   final locale = Localizations.localeOf(context).toString();
   final now = ref.read(clockProvider).now();
   final today = WorkspaceTime.dateOf(now);
+  final filmed = ref.read(recordingPrivacyProvider);
   try {
     await readDocumentPolicies(ref); // #3742 — the owner's template texts
     final sections = <BiDashboardContent>[];
@@ -190,6 +194,8 @@ Future<void> exportBiPdf(
       baseFont: pw.Font.ttf(regular), boldFont: pw.Font.ttf(bold),
     )));
     if (!context.mounted || ref.read(currentWorkspaceProvider).value?.id != workspaceId) return;
+    // the names were read before the filming began: this copy is not handed over
+    if (!filmed && ref.read(recordingPrivacyProvider)) throw StateError('filming began');
     final path = await ref.read(fileSaverProvider)(
       bytes: bytes,
       fileName: '${safeFileSlug(workspaceName)}-analytics-${biPeriodFileName(period, l10n, locale)}.pdf',
@@ -212,6 +218,23 @@ Future<void> exportBiPdf(
       AppSnack.error(
         context,
         l10n.biPdfFailed,
+        action: SnackBarAction(
+          key: const ValueKey('bi-export-pdf-retry'),
+          label: l10n.commonRetry,
+          onPressed: () {
+            if (!context.mounted) return;
+            unawaited(
+              exportBiPdf(
+                context,
+                ref,
+                workspaceId: workspaceId,
+                workspaceName: workspaceName,
+                cards: cards,
+                query: query,
+              ),
+            );
+          },
+        ),
       );
     }
   }

@@ -84,6 +84,7 @@ class SessionRows extends _$SessionRows {
         (people && !rights.contains(WorkspacePermission.viewPersonalData))) {
       throw const KpiForbidden();
     }
+    _built++;
     _names = ref.watch(biTeacherNamesShownProvider(question.workspaceId).future);
     return _from(null, const []);
   }
@@ -91,13 +92,18 @@ class SessionRows extends _$SessionRows {
   /// How the rows name their teachers.
   late Future<BiTeacherName?> _names;
 
-  /// Reads the next page behind the rows already here; a failure keeps them.
+  /// How often the first page was asked: a page asked before the last time belongs to rows that are gone.
+  var _built = 0;
+
+  /// Reads the next page behind the rows already here; a failure keeps them. When the rows were read anew meanwhile (a
+  /// right changed, filming began), the page is dropped: it may carry what these rows no longer show.
   Future<void> more() async {
     final now = state.value;
-    if (now == null || now.next == null || now.reading) return;
+    if (state.isLoading || now == null || now.next == null || now.reading) return;
+    final built = _built;
     state = AsyncData(SessionRowsRead(rows: now.rows, next: now.next, reading: true));
     final read = await AsyncValue.guard(() => _from(now.next, now.rows));
-    if (!ref.mounted) return;
+    if (!ref.mounted || built != _built) return;
     state = switch (read) {
       AsyncError(:final error) => AsyncData(SessionRowsRead(rows: now.rows, next: now.next, failure: error)),
       _ => read,

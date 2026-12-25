@@ -3,6 +3,7 @@
 // The analysis of the classes while the app is being filmed: a teacher stands under the invented name of the
 // practitioners' own page in the groups, in the title of the rows and in the rows, in the line under a card, on the
 // printed page and in every file. The numbers of documents and the amounts stay.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -122,6 +123,12 @@ class _Server implements KpiBatchReader, BiExportRepository {
 
 /// One class of Ana's behind a figure, one invoice behind an amount.
 class _Rows implements SessionRowsRepository {
+  /// Whether a second page of classes follows the first.
+  bool more = false;
+
+  /// Holds the next page back until it completes.
+  Completer<void>? gate;
+
   @override
   Future<SessionRowsPage> page(
     String workspaceId,
@@ -130,7 +137,13 @@ class _Rows implements SessionRowsRepository {
     required DateTime to,
     BiFigureFilter? filter,
     Object? after,
-  }) async => sessionRowsFromJson({
+  }) async {
+    if (after != null) await gate?.future;
+    return _page(metricId, last: !more || after != null);
+  }
+
+  /// A page with one row; the [last] one names no next.
+  SessionRowsPage _page(String metricId, {required bool last}) => sessionRowsFromJson({
     'rows': [
       if (isSessionSalesKpi(metricId))
         {
@@ -158,7 +171,7 @@ class _Rows implements SessionRowsRepository {
           'teachers_withheld': false,
         },
     ],
-    'next': null,
+    'next': last ? null : {'starts_at': '2026-07-01T09:00:00Z', 'id': 'c1'},
     'withheld': false,
   }, metricId);
 }
@@ -169,6 +182,10 @@ class _Page {
 
   final WidgetTester tester;
   final RecordingOverride _film;
+  final rows = _Rows();
+
+  /// How a file leaves the app here.
+  FileDeliveryMode delivery = FileDeliveryMode.direct;
 
   /// The files saved, in order.
   final saved = <Uint8List>[];
@@ -229,7 +246,7 @@ class _Page {
           classFilterNamesFromApp,
           biBatchReaderProvider.overrideWithValue(server),
           biExportRepositoryProvider.overrideWithValue(server),
-          sessionRowsRepositoryProvider.overrideWithValue(_Rows()),
+          sessionRowsRepositoryProvider.overrideWithValue(rows),
           myPermissionsProvider.overrideWithValue(WorkspacePermission.values.toSet()),
           enabledFeaturesSyncProvider.overrideWithValue(const {
             WorkspaceFeature.workspaceOverview,
@@ -241,7 +258,7 @@ class _Page {
             saved.add(bytes);
             return fileName;
           }),
-          fileDeliveryModeProvider.overrideWithValue(FileDeliveryMode.direct),
+          fileDeliveryModeProvider.overrideWithValue(delivery),
           typedFileSaverProvider.overrideWithValue(({required bytes, required fileName}) async {
             saved.add(bytes);
             return SavedFile(fileName);
@@ -288,6 +305,12 @@ class _Page {
     await tester.ensureVisible(find.byKey(ValueKey(key)).first);
     await tester.tap(find.byKey(ValueKey(key)).first);
     await tester.pumpAndSettle();
+  }
+
+  /// Presses [key], and filming begins while the file it asks for is being made.
+  Future<void> filmWhileMaking(String key) async {
+    await tester.runAsync(() => tester.tap(find.byKey(ValueKey(key))));
+    await film(on: true);
   }
 
   /// Presses [key] and waits for the file it saves.
@@ -415,5 +438,76 @@ void main() {
     await page.tap('bi-export-take');
     _onlyInvented();
     expect(_previewed(_invented), findsWidgets);
+  });
+
+  testWidgets('filming begins while the next page is on its way: no true name comes back with it', (tester) async {
+    final page = _Page(tester, filming: false);
+    page.rows.more = true;
+    await page.open(const [attendanceKpiId]);
+    await page.tap('bi-session-rows-$attendanceKpiId');
+    final gate = page.rows.gate = Completer<void>();
+    await tester.tap(find.byKey(const ValueKey('session-rows-more')));
+    await tester.pump();
+    await page.film(on: true);
+    await tester.pumpAndSettle();
+    gate.complete();
+    await tester.pumpAndSettle();
+    _onlyInvented(shown: findsOneWidget);
+    await page.tap('session-rows-more');
+    _onlyInvented(shown: findsNWidgets(2));
+    expect(find.byKey(const ValueKey('session-rows-more')), findsNothing);
+  });
+
+  testWidgets('filming begins while a PDF is being made: it is neither kept nor handed over, the next one is', (tester) async {
+    final page = _Page(tester, filming: false);
+    await page.open(const [fillRateKpiId], filter: _onlyAna);
+    await page.tap('bi-export-report');
+    await page.tap('bi-export-format-pdf');
+    await page.tap('bi-export-take');
+    await page.filmWhileMaking('bi-export-save');
+    await tester.pumpAndSettle();
+    await page.tap('bi-export-take');
+    final paper = _paper(await page.file('bi-export-save'));
+    expect(page.saved, hasLength(1), reason: 'the file begun before the filming is not handed over');
+    expect(paper, contains(_invented));
+    expect(paper, isNot(contains(_real)));
+  });
+
+  testWidgets('filming begins while a person chooses where a file goes: it goes nowhere', (tester) async {
+    final page = _Page(tester, filming: false)..delivery = FileDeliveryMode.exportChooser;
+    await page.open(const [fillRateKpiId], filter: _onlyAna);
+    await page.tap('bi-export-report');
+    await page.tap('bi-export-format-csv');
+    await page.tap('bi-export-take');
+    await tester.tap(find.byKey(const ValueKey('bi-export-save')));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await page.film(on: true);
+    await tester.tap(find.byKey(const ValueKey('file-export-keep')));
+    await tester.pumpAndSettle();
+    expect(page.saved, isEmpty);
+    expect(find.byKey(const ValueKey('bi-export-take')), findsOneWidget);
+  });
+
+  testWidgets("filming begins while the page's own PDF is being made: it is said to be not made, and Try again makes it", (
+    tester,
+  ) async {
+    final page = _Page(tester, filming: false);
+    await page.open(const [fillRateKpiId], filter: _onlyAna);
+    await page.filmWhileMaking('bi-export-pdf');
+    await untilRealAndPumped(
+      tester,
+      () => page.saved.isNotEmpty || find.text('The PDF could not be made.').evaluate().isNotEmpty,
+      what: 'the answer to the press',
+    );
+    expect(page.saved, isEmpty);
+    await tester.pumpAndSettle();
+    expect(find.text('The PDF could not be made.'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('bi-export-pdf-retry')));
+    await untilRealAndPumped(tester, () => page.saved.isNotEmpty, what: 'the second PDF');
+    await tester.pumpAndSettle();
+    final paper = _paper(page.saved.single);
+    expect(paper, contains('Teacher: $_invented'));
+    expect(paper, isNot(contains(_real)));
   });
 }

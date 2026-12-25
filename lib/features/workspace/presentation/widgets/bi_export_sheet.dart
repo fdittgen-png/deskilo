@@ -267,6 +267,9 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
     for (final i in plan.items) (metricId: i.visual.metricId!, filter: i.filter),
   ], ref.read(myPermissionsProvider));
 
+  /// Whether the sheet still shows [snapshot]: a file made from another one, or from one dropped since, goes nowhere.
+  bool _shows(BiReportSnapshot snapshot) => mounted && identical(_snapshot, snapshot);
+
   /// Writes the snapshot as its file. A right taken away since the preview refuses it and drops the figures.
   Future<void> _save() async {
     final snapshot = _snapshot;
@@ -276,12 +279,14 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
     final words = biPrintStringsFor(context, ref);
     BiExportFailure? failure;
     try {
-      _bytes ??= switch (snapshot.format) {
+      final bytes = _bytes ?? switch (snapshot.format) {
         BiExportFormat.pdf => await BiSnapshotPrinter(context, ref).pdf(snapshot),
         BiExportFormat.csv => biExportCsv(snapshot, _title, words: words),
         BiExportFormat.xlsx => biExportWorkbook(snapshot, _title, words: words),
       };
-      if (mounted) await _deliver(snapshot, _bytes!);
+      if (!_shows(snapshot)) return;
+      _bytes = bytes;
+      await _deliver(snapshot, bytes);
     } on Object catch (e, st) {
       TraceLogger.instance.warn(
         'bi',
@@ -290,7 +295,8 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
       );
       failure = BiExportFailure.invalid;
     } finally {
-      if (mounted) {
+      // a dropped snapshot ended the busy state itself, and another read may be on its way by now
+      if (_shows(snapshot)) {
         setState(() {
           _busy = false;
           _failure = failure ?? _failure;
@@ -299,7 +305,9 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
     }
   }
 
+  /// Hands [bytes] over as the file of [snapshot], while the sheet still shows it.
   Future<void> _deliver(BiReportSnapshot snapshot, Uint8List bytes) async {
+    if (!_shows(snapshot)) return;
     final name = biExportFileName(
       snapshot,
       safeFileSlug(snapshot.source.workspaceName),
@@ -310,6 +318,7 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
       ref,
       bytes: bytes,
       fileName: name,
+      stillWanted: () => _shows(snapshot),
     );
     if (!mounted) return;
     announceFileDelivery(
