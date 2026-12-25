@@ -227,7 +227,11 @@ DemoSpaceStores _leipzig(DemoFixture fixture) {
 /// brought.
 DemoSpaceStores _practice(DemoFixture fixture) {
   final buying = DemoPurchasing(
-    suppliers: FakeSupplierRepository()..suppliers.addAll([demoPracticeKesslerSupplier(), ...demoPracticeSuppliers.values]),
+    suppliers: FakeSupplierRepository()
+      ..suppliers.addAll([
+        demoPracticeKesslerSupplier(),
+        ...demoPracticeSuppliers.values,
+      ]),
     inbox: FakeEInvoiceInboxRepository(),
     purchases: FakePurchaseRepository(
       actor: () => fixture.activeMemberId,
