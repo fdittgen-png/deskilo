@@ -16,6 +16,7 @@
 --     address, client id and client secret another business of this installation is connected with.
 --   * einvoice_receive_claim_v1, _known_v1, _opening_v1, _store_v1, _page_v1 and _finish_v1 serve the function
 --     receive-e-invoice (the service role only). Whatever is written needs the live lease.
+--   * record_einvoice_lookup_v1 keeps what the platform says of a sent document beside the receipt of its upload.
 --   * einvoice_receive_tick is what the schedule runs, hourly at :13. While no business has receiving on it does nothing
 --     at all; without the functions URL or the shared secret it does nothing and says so.
 --
@@ -551,6 +552,17 @@ begin
   if v_def is null then raise exception 'set_einvoice_credentials: the loop over the fields is not where it was' using errcode = 'DKG07'; end if;
   execute v_def;
 
+  -- The receipt of an upload stays as it was given. What a platform says of the document later stands beside it under the
+  -- key "acknowledgement", the last answer in place of the one before: a refusal without its reasons helps nobody.
+  -- restates 0689
+  v_def := pg_temp.anchor_replace(
+    pg_get_functiondef('public.record_einvoice_lookup_v1(uuid, text, text, jsonb, jsonb, text)'::regprocedure),
+    $o$when phase = 'accepted' and receipt <> '{}'::jsonb then receipt$o$,
+    $n$when phase = 'accepted' and receipt <> '{}'::jsonb
+          then receipt || jsonb_strip_nulls(jsonb_build_object('acknowledgement', p_receipt -> 'acknowledgement'))$n$);
+  if v_def is null then raise exception 'record_einvoice_lookup_v1: the receipt that stays is not where it was' using errcode = 'DKG07'; end if;
+  execute v_def;
+
   -- The workbook leaves the original bytes out, as it leaves out source_xml: a file is not one cell of a sheet.
   -- restates 1048
   v_def := pg_temp.anchor_replace(
@@ -564,6 +576,7 @@ $migration$;
 revoke execute on function public.clear_einvoice_credentials(uuid) from public, anon;
 revoke execute on function public.set_einvoice_credentials(uuid, jsonb) from public, anon;
 revoke execute on function public.export_workspace_records(uuid) from public, anon;
+revoke execute on function public.record_einvoice_lookup_v1(uuid, text, text, jsonb, jsonb, text) from public, anon, authenticated;
 
 -- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
 insert into public.export_tables (table_name, required_permission) values

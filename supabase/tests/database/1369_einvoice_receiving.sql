@@ -3,7 +3,7 @@
 -- states that hold together, the lease that guards every write, how far an account is read, the switch and its refusals,
 -- the schedule's quiet cases, the export and the deletion of a business. Rolled back.
 begin;
-select plan(123);
+select plan(127);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select ('00000000-0000-4000-8000-0013690000' || lpad(n::text, 2, '0'))::uuid
@@ -361,6 +361,29 @@ select is((select string_agg(p.proname, ',' order by p.proname collate "C") from
 select is((select count(*)::int from pg_proc p
             where p.pronamespace = 'public'::regnamespace and (p.proname like '%einvoice\_rec%' or p.proname = 'einvoice_delivery_file_v1')
               and has_function_privilege('anon', p.oid, 'execute')), 0, 'without an account none');
+
+-- ── what the platform says later of a document it was sent ──
+insert into public.invoice_transmissions (id, workspace_id, invoice_id, kind, provider, status, phase, environment, destination, external_id, receipt)
+values (pg_temp.u(51), pg_temp.u(11), null, 'test', 'fr_pa', 'accepted', 'accepted', 'uat', 'government', 'FL-7', '{"flowId": "FL-7", "trackingId": "T"}');
+create or replace function pg_temp.said(p_receipt jsonb, p_verdict jsonb default null) returns jsonb language plpgsql as $f$
+begin
+  perform public.record_einvoice_lookup_v1(pg_temp.u(51), null, 'FL-7', p_receipt, p_verdict, '');
+  return (select receipt || jsonb_build_object('verdict', verdict) from public.invoice_transmissions where id = pg_temp.u(51));
+end;
+$f$;
+select is(pg_temp.said('{"flowId": "other", "acknowledgement": {"status": "Pending"}}'),
+  '{"flowId": "FL-7", "trackingId": "T", "acknowledgement": {"status": "Pending"}, "verdict": {}}'::jsonb,
+  'the receipt of the upload stays, and what the platform says of the document stands beside it');
+select is(pg_temp.said('{"flowId": "FL-7", "acknowledgement": {"status": "Ok"}}'),
+  '{"flowId": "FL-7", "trackingId": "T", "acknowledgement": {"status": "Ok"}, "verdict": {}}'::jsonb,
+  'its last word counts, and that it took the document is no verdict');
+select is(pg_temp.said('{"flowId": "FL-7", "notifications": []}'),
+  '{"flowId": "FL-7", "trackingId": "T", "acknowledgement": {"status": "Ok"}, "verdict": {}}'::jsonb,
+  'an answer without such a word changes nothing');
+select is(pg_temp.said('{"acknowledgement": {"status": "Error", "reasons": [{"reasonCode": "InvalidSchema"}]}}', '{"status": "rejected"}'),
+  '{"flowId": "FL-7", "trackingId": "T", "acknowledgement": {"status": "Error", "reasons": [{"reasonCode": "InvalidSchema"}]},
+    "verdict": {"status": "rejected"}}'::jsonb,
+  'a refusal keeps its reasons');
 
 -- ── the export and the end of a business ──
 select pg_temp.as_user(1);
