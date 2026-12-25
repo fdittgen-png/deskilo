@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- A second person at the till (1371): a refund and a cash difference below, at and above the limit; whose approval counts, for
+-- A second person at the till (1372): a refund and a cash difference below, at and above the limit; whose approval counts, for
 -- what and how long; two corrections of one sale count together; the only holder of the right decides alone and the log
 -- says so; wrong PINs of every kind of approval lock together; the refusal of a close names no figure; off changes nothing.
 begin;
