@@ -85,6 +85,7 @@ class TakeOnBatch {
     required this.counts,
     required this.broughtAt,
     this.emptiedAt,
+    this.waiting,
   });
 
   /// The id the server knows the file by.
@@ -107,6 +108,10 @@ class TakeOnBatch {
 
   /// When the values of its lines were emptied, or null while they are kept.
   final DateTime? emptiedAt;
+
+  /// The accepted lines that are not written yet, or null when it was not asked: only a file whose adding stopped is
+  /// asked, and the question may have failed.
+  final int? waiting;
 }
 
 /// The answer of every call about a file: where the server stands with it.

@@ -63223,10 +63223,50 @@ class AppLocalizationsIt extends AppLocalizations {
       'I valori di questo file non sono più conservati. Importi di nuovo il file.';
 
   @override
+  String get takeOnFilesNone => 'Nessun file è stato ancora inviato.';
+
+  @override
+  String get takeOnFilesTitle => 'File inviati finora';
+
+  @override
+  String get takeOnHoldsCustomers =>
+      'Un cliente per riga, con indirizzo, partita IVA e contatto.';
+
+  @override
+  String get takeOnHoldsItems =>
+      'Un articolo per riga, con unità, prezzo, aliquota IVA e codice a barre.';
+
+  @override
+  String get takeOnHoldsStock =>
+      'Importi prima gli articoli: una riga indica il suo articolo con il numero nel vecchio sistema.';
+
+  @override
+  String get takeOnHoldsSuppliers =>
+      'Un fornitore per riga, con indirizzo, partita IVA e contatto.';
+
+  @override
+  String get takeOnIntro =>
+      'Ogni riga viene prima controllata, e Lei vede che cosa sarebbe rifiutato prima che venga scritto qualcosa.';
+
+  @override
+  String takeOnKept(int days, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$shown giorni',
+      one: '$shown giorno',
+    );
+    return 'Il contenuto delle righe resta sul server per $_temp0. Poi restano solo il numero nel vecchio sistema, il risultato e la scheda creata.';
+  }
+
+  @override
   String get takeOnKindItems => 'Articoli';
 
   @override
   String get takeOnKindStock => 'Giacenze iniziali';
+
+  @override
+  String get takeOnKindUnknown => 'Altri dati';
 
   @override
   String get takeOnReasonItemUnknown =>
@@ -63282,6 +63322,105 @@ class AppLocalizationsIt extends AppLocalizations {
   String takeOnReasonTooLong(String column) {
     return '«$column» è troppo lungo.';
   }
+
+  @override
+  String takeOnResultAddable(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown possono essere aggiunte',
+      one: '$shown può essere aggiunta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnResultAdded(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown aggiunte',
+      one: '$shown aggiunta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnResultChecked(String parts) {
+    return 'Controllato, ancora nulla è stato aggiunto: $parts';
+  }
+
+  @override
+  String takeOnResultKnown(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown c’erano già',
+      one: '$shown c’era già',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnResultNothing => 'Non è stato aggiunto nulla';
+
+  @override
+  String takeOnResultRefused(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown rifiutate',
+      one: '$shown rifiutata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnResultUnchecked => 'Controllo non terminato';
+
+  @override
+  String get takeOnResultUndoing => 'Annullamento interrotto';
+
+  @override
+  String get takeOnResultUndone => 'Importazione annullata';
+
+  @override
+  String get takeOnResultUnknown =>
+      'Questa versione dell’app non conosce lo stato di questo file';
+
+  @override
+  String takeOnResultWaiting(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Aggiunta interrotta, $shown righe sono ancora in attesa',
+      one: 'Aggiunta interrotta, $shown riga è ancora in attesa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnResultWaitingSome =>
+      'Aggiunta interrotta, alcune righe sono ancora in attesa';
+
+  @override
+  String get takeOnRowNote =>
+      'I dati di un altro sistema. Ogni riga viene prima controllata.';
+
+  @override
+  String get takeOnTemplateFailed =>
+      'Non è stato possibile creare il modello. Riprovi.';
+
+  @override
+  String takeOnTemplateFile(String kind) {
+    return 'Modello $kind';
+  }
+
+  @override
+  String get takeOnTemplateGet => 'Scarica il modello';
+
+  @override
+  String get takeOnTitleShort => 'Importare';
 
   @override
   String get takeOnValuesGoneNote =>

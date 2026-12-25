@@ -91,6 +91,7 @@ class InMemoryTakeOnRepository implements TakeOnRepository {
         state: kept.state,
         counts: kept.counts,
         broughtAt: kept.broughtAt,
+        waiting: kept.state == TakeOnState.applying ? kept.rows.where(_unwritten).length : null,
       ),
   ];
 

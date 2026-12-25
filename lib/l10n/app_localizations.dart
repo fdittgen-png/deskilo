@@ -96680,6 +96680,54 @@ abstract class AppLocalizations {
   /// **'The values of this file are not kept any more. Bring the file again.'**
   String get takeOnFileValuesGone;
 
+  /// said in place of the list while there is no file
+  ///
+  /// In en, this message translates to:
+  /// **'No file has been brought yet.'**
+  String get takeOnFilesNone;
+
+  /// heading of the list of files a business brought
+  ///
+  /// In en, this message translates to:
+  /// **'Files brought so far'**
+  String get takeOnFilesTitle;
+
+  /// what a file of customers holds
+  ///
+  /// In en, this message translates to:
+  /// **'One customer per line, with address, VAT number and contact.'**
+  String get takeOnHoldsCustomers;
+
+  /// what a file of items holds
+  ///
+  /// In en, this message translates to:
+  /// **'One item per line, with unit, price, VAT rate and barcode.'**
+  String get takeOnHoldsItems;
+
+  /// what a file of opening stock needs first
+  ///
+  /// In en, this message translates to:
+  /// **'Bring the items first: a line names its item by its number in the old system.'**
+  String get takeOnHoldsStock;
+
+  /// what a file of suppliers holds
+  ///
+  /// In en, this message translates to:
+  /// **'One supplier per line, with address, VAT number and contact.'**
+  String get takeOnHoldsSuppliers;
+
+  /// first sentence of the page that brings data from a file
+  ///
+  /// In en, this message translates to:
+  /// **'Every line is checked first, and you see what would be refused before anything is written.'**
+  String get takeOnIntro;
+
+  /// how long the server keeps what a file says
+  ///
+  /// In en, this message translates to:
+  /// **'What the lines say stays on the server for {days, plural, one{{shown} day} other{{shown} days}}. After that only the number in the old system, the result and the record stay.'**
+  String takeOnKept(int days, String shown);
+
   /// name of the sheet and of the kind of file: items
   ///
   /// In en, this message translates to:
@@ -96691,6 +96739,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Opening stock'**
   String get takeOnKindStock;
+
+  /// what a file holds when this version of the app does not know it
+  ///
+  /// In en, this message translates to:
+  /// **'Other data'**
+  String get takeOnKindUnknown;
 
   /// why a line of stock is refused: its item is not known
   ///
@@ -96763,6 +96817,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'“{column}” is too long.'**
   String takeOnReasonTooLong(String column);
+
+  /// part of the result of a checked file: how many lines can be added
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{shown} can be added} other{{shown} can be added}}'**
+  String takeOnResultAddable(int count, String shown);
+
+  /// part of the result of a file: how many lines were added
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{shown} added} other{{shown} added}}'**
+  String takeOnResultAdded(int count, String shown);
+
+  /// the result of a file that is checked and of which nothing is written; {parts} are the counts
+  ///
+  /// In en, this message translates to:
+  /// **'Checked, nothing added yet: {parts}'**
+  String takeOnResultChecked(String parts);
+
+  /// part of the result of a file: how many lines had their record already
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{shown} was there already} other{{shown} were there already}}'**
+  String takeOnResultKnown(int count, String shown);
+
+  /// the result of a file of which no line was added, refused or there before
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was added'**
+  String get takeOnResultNothing;
+
+  /// part of the result of a file: how many lines were refused
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{shown} refused} other{{shown} refused}}'**
+  String takeOnResultRefused(int count, String shown);
+
+  /// the result of a file whose check stopped before its end
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked to the end'**
+  String get takeOnResultUnchecked;
+
+  /// the result of a file that was being taken back when it stopped
+  ///
+  /// In en, this message translates to:
+  /// **'Taking back stopped'**
+  String get takeOnResultUndoing;
+
+  /// the result of a file whose records were taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Taken back'**
+  String get takeOnResultUndone;
+
+  /// the result of a file in a state this version of the app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'This version of the app does not know how far this file is'**
+  String get takeOnResultUnknown;
+
+  /// the result of a file whose adding stopped, with the lines that are left
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Adding stopped, {shown} line still waits} other{Adding stopped, {shown} lines still wait}}'**
+  String takeOnResultWaiting(int count, String shown);
+
+  /// the result of a file whose adding stopped when the lines that are left could not be counted
+  ///
+  /// In en, this message translates to:
+  /// **'Adding stopped, some lines still wait'**
+  String get takeOnResultWaitingSome;
+
+  /// on the Master data page, under "Bring data from a file"
+  ///
+  /// In en, this message translates to:
+  /// **'Records from another system. Every line is checked first.'**
+  String get takeOnRowNote;
+
+  /// said when the template could not be made
+  ///
+  /// In en, this message translates to:
+  /// **'The template could not be made. Try again.'**
+  String get takeOnTemplateFailed;
+
+  /// name of the saved file: the template for one kind of records
+  ///
+  /// In en, this message translates to:
+  /// **'Template {kind}'**
+  String takeOnTemplateFile(String kind);
+
+  /// button that saves an empty table to fill in
+  ///
+  /// In en, this message translates to:
+  /// **'Get the template'**
+  String get takeOnTemplateGet;
+
+  /// the page title on a phone where "Bring data from a file" does not fit
+  ///
+  /// In en, this message translates to:
+  /// **'From a file'**
+  String get takeOnTitleShort;
 
   /// a note in the file of refused lines when the values were deleted after the days they are kept
   ///

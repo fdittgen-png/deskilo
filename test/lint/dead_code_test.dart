@@ -21,15 +21,9 @@ const Map<String, String> _allowed = {
   // The reader of a file a person brings, one step before its page.
   'lib/features/take_on/domain/read_take_on_file.dart::readTakeOnFile':
       '#4492 — the page that brings a file from another system calls it',
-  'lib/features/take_on/domain/take_on_workbook.dart::takeOnTemplate':
-      '#4492 — the page that brings a file from another system calls it',
   'lib/features/take_on/domain/take_on_workbook.dart::takeOnRefusedFile':
       '#4492 — the page that brings a file from another system calls it',
   'lib/features/take_on/domain/take_on_workbook.dart::takeOnNumbersFile':
-      '#4492 — the page that brings a file from another system calls it',
-  'lib/features/take_on/presentation/take_on_texts.dart::takeOnWords':
-      '#4492 — the page that brings a file from another system calls it',
-  'lib/features/take_on/presentation/take_on_texts.dart::takeOnFileWords':
       '#4492 — the page that brings a file from another system calls it',
   'lib/features/take_on/presentation/take_on_texts.dart::takeOnReasonText':
       '#4492 — the page that brings a file from another system calls it',

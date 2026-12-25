@@ -129,8 +129,9 @@ void main() {
 
   test('the states and the verdicts are the ones of the server', () {
     final migrations = [
-      for (final name in ['1382_take_on', '1383_take_on_undo'])
-        File('supabase/migrations/$name.sql').readAsStringSync(),
+      // found by its name: the number is given when the migration is handed in
+      for (final file in Directory('supabase/migrations').listSync().whereType<File>())
+        if (RegExp(r'_take_on(_undo)?\.sql$').hasMatch(file.path)) file.readAsStringSync(),
     ].join();
     Set<String> of(String column) => {
       for (final m in RegExp('$column in \\(([^)]*)\\)\\)').allMatches(migrations))
@@ -205,6 +206,54 @@ void main() {
     );
     final asked = sent.first.url.queryParameters;
     expect((asked['workspace_id'], asked['order']), ('eq.ws', 'brought_at.desc.nullslast,id.asc.nullslast'));
+  });
+
+  group('the lines that wait of a file whose adding stopped', () {
+    /// The list of two files, the first one in the state applying, with [count] as the server's answer to the count.
+    Future<List<TakeOnBatch>> read(http.Response Function(http.Request request) count) {
+      sent = [];
+      final client = SupabaseClient(
+        'http://localhost:54321',
+        'anon',
+        httpClient: MockClient((request) async {
+          sent.add(request);
+          if (request.url.path.endsWith('take_on_rows')) return count(request);
+          return http.Response(
+            jsonEncode([
+              for (final state in ['applying', 'applied'])
+                {
+                  'id': state,
+                  'kind': 'items',
+                  'file_name': '$state.csv',
+                  'state': state,
+                  'counts': {'rows': 9, 'accepted': 9},
+                  'brought_at': '2026-12-20T08:00:00Z',
+                  'emptied_at': null,
+                },
+            ]),
+            200,
+            request: request,
+            headers: {'content-type': 'application/json', ...contentRange(2)},
+          );
+        }),
+      );
+      addTearDown(client.dispose);
+      return SupabaseTakeOnRepository(client).batches('ws');
+    }
+
+    test('are counted for it and for no other, without a line', () async {
+      final files = await read((r) => http.Response('', 200, request: r, headers: contentRange(0, total: 780)));
+      expect([for (final file in files) file.waiting], [780, null]);
+      final counted = sent.where((r) => r.url.path.endsWith('take_on_rows')).single;
+      final asked = counted.url.queryParameters;
+      expect(counted.method, 'HEAD');
+      expect((asked['batch_id'], asked['verdict'], asked['record_id']), ('eq.applying', 'eq.accepted', 'is.null'));
+    });
+
+    test('are not known when they could not be counted, and the list stays', () async {
+      final files = await read((r) => http.Response('', 500, request: r));
+      expect([for (final file in files) (file.fileName, file.waiting)], [('applying.csv', null), ('applied.csv', null)]);
+    });
   });
 
   test('reads the lines page by page and by filter', () async {

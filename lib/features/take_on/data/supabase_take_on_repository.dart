@@ -54,8 +54,27 @@ class SupabaseTakeOnRepository implements TakeOnRepository {
           .order('brought_at', ascending: false)
           .order('id', ascending: true),
     );
-    return [for (final row in rows) _batch(JsonReader.of(row, context: 'take_on_batches'))];
+    return Future.wait([
+      for (final row in rows) _batch(workspaceId, JsonReader.of(row, context: 'take_on_batches')),
+    ]);
   });
+
+  /// How many accepted lines of [batchId] are not written yet, or null when they could not be counted: the list of files
+  /// is worth more than this number, so it never fails with it.
+  Future<int?> _waiting(String workspaceId, String batchId) async {
+    try {
+      return await _client
+          .from('take_on_rows')
+          .count()
+          .eq('workspace_id', workspaceId)
+          .eq('batch_id', batchId)
+          .eq('verdict', TakeOnVerdict.accepted.name)
+          .isFilter('record_id', null);
+    } on Object catch (error, stack) {
+      TraceLogger.instance.warn(_area, 'the waiting lines were not counted', error: error, stackTrace: stack);
+      return null;
+    }
+  }
 
   @override
   Future<TakeOnPage> lines(
@@ -128,15 +147,21 @@ class SupabaseTakeOnRepository implements TakeOnRepository {
     }
   }
 
-  static TakeOnBatch _batch(JsonReader row) => TakeOnBatch(
-    id: row.string('id'),
-    kind: _kind(row),
-    fileName: row.string('file_name'),
-    state: _state(row),
-    counts: _counts(row),
-    broughtAt: row.dateTime('brought_at'),
-    emptiedAt: row.dateTimeOrNull('emptied_at'),
-  );
+  /// The file [row] tells of. Only one whose adding stopped is asked for the lines that wait.
+  Future<TakeOnBatch> _batch(String workspaceId, JsonReader row) async {
+    final id = row.string('id');
+    final state = _state(row);
+    return TakeOnBatch(
+      id: id,
+      kind: _kind(row),
+      fileName: row.string('file_name'),
+      state: state,
+      counts: _counts(row),
+      broughtAt: row.dateTime('brought_at'),
+      emptiedAt: row.dateTimeOrNull('emptied_at'),
+      waiting: state == TakeOnState.applying ? await _waiting(workspaceId, id) : null,
+    );
+  }
 
   /// The kind [json] names. A kind of a newer server has no columns here, so it is null and said in the trace.
   static TakeOnKind? _kind(JsonReader json) {

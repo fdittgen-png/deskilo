@@ -62652,10 +62652,50 @@ class AppLocalizationsEn extends AppLocalizations {
       'The values of this file are not kept any more. Bring the file again.';
 
   @override
+  String get takeOnFilesNone => 'No file has been brought yet.';
+
+  @override
+  String get takeOnFilesTitle => 'Files brought so far';
+
+  @override
+  String get takeOnHoldsCustomers =>
+      'One customer per line, with address, VAT number and contact.';
+
+  @override
+  String get takeOnHoldsItems =>
+      'One item per line, with unit, price, VAT rate and barcode.';
+
+  @override
+  String get takeOnHoldsStock =>
+      'Bring the items first: a line names its item by its number in the old system.';
+
+  @override
+  String get takeOnHoldsSuppliers =>
+      'One supplier per line, with address, VAT number and contact.';
+
+  @override
+  String get takeOnIntro =>
+      'Every line is checked first, and you see what would be refused before anything is written.';
+
+  @override
+  String takeOnKept(int days, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$shown days',
+      one: '$shown day',
+    );
+    return 'What the lines say stays on the server for $_temp0. After that only the number in the old system, the result and the record stay.';
+  }
+
+  @override
   String get takeOnKindItems => 'Items';
 
   @override
   String get takeOnKindStock => 'Opening stock';
+
+  @override
+  String get takeOnKindUnknown => 'Other data';
 
   @override
   String get takeOnReasonItemUnknown =>
@@ -62711,6 +62751,104 @@ class AppLocalizationsEn extends AppLocalizations {
   String takeOnReasonTooLong(String column) {
     return '“$column” is too long.';
   }
+
+  @override
+  String takeOnResultAddable(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown can be added',
+      one: '$shown can be added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnResultAdded(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown added',
+      one: '$shown added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnResultChecked(String parts) {
+    return 'Checked, nothing added yet: $parts';
+  }
+
+  @override
+  String takeOnResultKnown(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown were there already',
+      one: '$shown was there already',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnResultNothing => 'Nothing was added';
+
+  @override
+  String takeOnResultRefused(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown refused',
+      one: '$shown refused',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnResultUnchecked => 'Not checked to the end';
+
+  @override
+  String get takeOnResultUndoing => 'Taking back stopped';
+
+  @override
+  String get takeOnResultUndone => 'Taken back';
+
+  @override
+  String get takeOnResultUnknown =>
+      'This version of the app does not know how far this file is';
+
+  @override
+  String takeOnResultWaiting(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Adding stopped, $shown lines still wait',
+      one: 'Adding stopped, $shown line still waits',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnResultWaitingSome => 'Adding stopped, some lines still wait';
+
+  @override
+  String get takeOnRowNote =>
+      'Records from another system. Every line is checked first.';
+
+  @override
+  String get takeOnTemplateFailed =>
+      'The template could not be made. Try again.';
+
+  @override
+  String takeOnTemplateFile(String kind) {
+    return 'Template $kind';
+  }
+
+  @override
+  String get takeOnTemplateGet => 'Get the template';
+
+  @override
+  String get takeOnTitleShort => 'From a file';
 
   @override
   String get takeOnValuesGoneNote =>

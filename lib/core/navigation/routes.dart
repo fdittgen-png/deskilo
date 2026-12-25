@@ -189,6 +189,10 @@ abstract final class Routes {
   static const settingsColours = '/settings/colours';
   static const settingsDevices = '/settings/devices';
   static const settingsMasterData = '/settings/master-data';
+
+  /// The page that brings records from the files of another system.
+  static const takeOn = '/settings/master-data/files';
+
   /// #4534 -- the retention policies and data stores the business keeps on record.
   static const settingsRetentionPolicies = '/settings/retention-policies';
   static const settingsDataStores = '/settings/data-stores';

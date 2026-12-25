@@ -30,6 +30,7 @@ import 'app/space_rental/place_rate_card.dart' show openPlaceRateCardFromApp;
 import 'app/space_rental/rentable_places.dart' show rentOutPlacesFromApp;
 import 'app/space_rental/rented_rooms_way.dart' show openRentedRoomsFromApp;
 import 'app/space_rental/room_rate_card.dart' show openRoomRateCardFromApp;
+import 'app/take_on_wiring.dart';
 import 'app/till_wiring.dart';
 import 'core/cache/read_retry.dart';
 import 'core/files/file_saver.dart';
@@ -152,7 +153,7 @@ Future<void> main() async {
         audienceMembersFromReservations, // #2575
         myReservationsSourcesFromMe, ...mySessionsFromMe, // #2553, #3634
         pendingAdmissionsFromMe, // #3696
-        financeHostsFromMe, ...memberRolesFromFeatures, ...overviewTodayFromFeatures, ...attentionFromFeatures, countryChoiceNoticeFromMoney, usualVatRatesFromMoney, // #2557, #4690, #4935; the coverage beside a country choice
+        financeHostsFromMe, ...memberRolesFromFeatures, ...overviewTodayFromFeatures, ...attentionFromFeatures, countryChoiceNoticeFromMoney, usualVatRatesFromMoney, takeOnKindsFromApp, // #2557, #4690, #4935; the coverage beside a country choice
         financeHomeFromMe, ...meMoneyFromApp, // #3556; the open invoices of a business and ending an access, for Me
         financeWorkspaceEntryFromApp, // #3556 1b
         financeBilledEntryFromApp, // #4165

@@ -397,6 +397,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/settings/devices', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4466
   RouteRule('/settings/customer-links', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4168; #4795 a records page
   RouteRule('/settings/master-data', RouteClass.workspace, namesRole: true, place: 'drawer-master-data', measure: PageMeasure.work), // #4485
+  RouteRule('/settings/master-data/files', RouteClass.workspace, namesRole: true, place: 'drawer-master-data', measure: PageMeasure.work),
   RouteRule('/attention', RouteClass.workspace, place: 'drawer-attention', measure: PageMeasure.reading),
   RouteRule('/reservations/period', RouteClass.workspace, place: 'drawer-bi', measure: PageMeasure.work),
   RouteRule(

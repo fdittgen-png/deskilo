@@ -20,7 +20,7 @@ import '../domain/take_on_words.dart';
 import '../domain/take_on_workbook.dart';
 
 /// What the app calls [kind].
-String _kindText(AppLocalizations l10n, TakeOnKind kind) => switch (kind) {
+String takeOnKindText(AppLocalizations l10n, TakeOnKind kind) => switch (kind) {
   TakeOnKind.customers => l10n.fecAccountCustomers,
   TakeOnKind.suppliers => l10n.bookRoleSuppliers,
   TakeOnKind.items => l10n.takeOnKindItems,
@@ -95,7 +95,7 @@ Future<TakeOnWords> takeOnWords(
 /// The words of the files a person keeps of [kind], with [columns] from [takeOnWords].
 TakeOnFileWords takeOnFileWords(AppLocalizations l10n, TakeOnKind kind, TakeOnWords columns) => TakeOnFileWords(
   columns: columns,
-  sheet: _kindText(l10n, kind),
+  sheet: takeOnKindText(l10n, kind),
   exampleItem: l10n.takeOnExampleItem,
   valuesGone: l10n.takeOnValuesGoneNote,
   newNumber: l10n.takeOnColumnNewNumber,

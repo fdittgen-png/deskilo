@@ -15,6 +15,7 @@ import 'package:deskilo/app/shell/desk_navigation.dart';
 import 'package:deskilo/app/shell/main_activity_device.dart';
 import 'package:deskilo/app/shell/shell_bar_visibility.dart';
 import 'package:deskilo/app/shell/shell_drawer.dart' show navigationDefaultProvider;
+import 'package:deskilo/app/take_on_wiring.dart';
 import 'package:deskilo/core/backend/app_floor.dart';
 import 'package:deskilo/core/backend/backend_settings.dart';
 import 'package:deskilo/core/backend/connected_installation_providers.dart';
@@ -855,7 +856,7 @@ List<Override> standardTestOverrides({
               FileShareOutcome.sent,
     ),
     ...memberRolesFromFeatures, // #4690
-    countryChoiceNoticeFromMoney, usualVatRatesFromMoney, // the coverage beside a country choice, a new business's rates
+    countryChoiceNoticeFromMoney, usualVatRatesFromMoney, takeOnKindsFromApp, // the coverage beside a country choice, a new business's rates
     ...overviewTodayFromFeatures, // #4935
     ...attentionFromFeatures, // what needs you, from the features that own the work
     // #4690 step 3 -- the teachers' and suppliers' business links, none asked

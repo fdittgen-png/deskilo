@@ -52,6 +52,7 @@ import 'routes/reservations_routes.dart';
 import 'routes/service_fulfilment_routes.dart';
 import 'routes/session_routes.dart';
 import 'routes/stock_routes.dart';
+import 'routes/take_on_routes.dart';
 import 'routes/task_recorder_routes.dart';
 import 'routes/vat_filing_profile_routes.dart';
 import 'routes/workspace_routes.dart';
@@ -175,6 +176,7 @@ GoRouter router(Ref ref) {
       ...billingCustomerRoutes(env),
       ...accountingExportProfileRoutes(env),
       ...privacyRecordRoutes(env),
+      ...takeOnRoutes(env),
       ...vatFilingProfileRoutes(env),
       ...sessionRoutes(env), // #3630
       ...stockRoutes(env),

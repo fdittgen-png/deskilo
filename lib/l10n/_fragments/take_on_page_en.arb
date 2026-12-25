@@ -1,0 +1,164 @@
+{
+  "takeOnTitleShort": "From a file",
+  "@takeOnTitleShort": {
+    "description": "the page title on a phone where \"Bring data from a file\" does not fit"
+  },
+  "takeOnRowNote": "Records from another system. Every line is checked first.",
+  "@takeOnRowNote": {
+    "description": "on the Master data page, under \"Bring data from a file\""
+  },
+  "takeOnIntro": "Every line is checked first, and you see what would be refused before anything is written.",
+  "@takeOnIntro": {
+    "description": "first sentence of the page that brings data from a file"
+  },
+  "takeOnKept": "What the lines say stays on the server for {days, plural, one{{shown} day} other{{shown} days}}. After that only the number in the old system, the result and the record stay.",
+  "@takeOnKept": {
+    "description": "how long the server keeps what a file says",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnHoldsCustomers": "One customer per line, with address, VAT number and contact.",
+  "@takeOnHoldsCustomers": {
+    "description": "what a file of customers holds"
+  },
+  "takeOnHoldsSuppliers": "One supplier per line, with address, VAT number and contact.",
+  "@takeOnHoldsSuppliers": {
+    "description": "what a file of suppliers holds"
+  },
+  "takeOnHoldsItems": "One item per line, with unit, price, VAT rate and barcode.",
+  "@takeOnHoldsItems": {
+    "description": "what a file of items holds"
+  },
+  "takeOnHoldsStock": "Bring the items first: a line names its item by its number in the old system.",
+  "@takeOnHoldsStock": {
+    "description": "what a file of opening stock needs first"
+  },
+  "takeOnTemplateGet": "Get the template",
+  "@takeOnTemplateGet": {
+    "description": "button that saves an empty table to fill in"
+  },
+  "takeOnTemplateFile": "Template {kind}",
+  "@takeOnTemplateFile": {
+    "description": "name of the saved file: the template for one kind of records",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTemplateFailed": "The template could not be made. Try again.",
+  "@takeOnTemplateFailed": {
+    "description": "said when the template could not be made"
+  },
+  "takeOnFilesTitle": "Files brought so far",
+  "@takeOnFilesTitle": {
+    "description": "heading of the list of files a business brought"
+  },
+  "takeOnFilesNone": "No file has been brought yet.",
+  "@takeOnFilesNone": {
+    "description": "said in place of the list while there is no file"
+  },
+  "takeOnKindUnknown": "Other data",
+  "@takeOnKindUnknown": {
+    "description": "what a file holds when this version of the app does not know it"
+  },
+  "takeOnResultAdded": "{count, plural, one{{shown} added} other{{shown} added}}",
+  "@takeOnResultAdded": {
+    "description": "part of the result of a file: how many lines were added",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnResultAddable": "{count, plural, one{{shown} can be added} other{{shown} can be added}}",
+  "@takeOnResultAddable": {
+    "description": "part of the result of a checked file: how many lines can be added",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnResultRefused": "{count, plural, one{{shown} refused} other{{shown} refused}}",
+  "@takeOnResultRefused": {
+    "description": "part of the result of a file: how many lines were refused",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnResultKnown": "{count, plural, one{{shown} was there already} other{{shown} were there already}}",
+  "@takeOnResultKnown": {
+    "description": "part of the result of a file: how many lines had their record already",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnResultChecked": "Checked, nothing added yet: {parts}",
+  "@takeOnResultChecked": {
+    "description": "the result of a file that is checked and of which nothing is written; {parts} are the counts",
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnResultUnchecked": "Not checked to the end",
+  "@takeOnResultUnchecked": {
+    "description": "the result of a file whose check stopped before its end"
+  },
+  "takeOnResultWaiting": "{count, plural, one{Adding stopped, {shown} line still waits} other{Adding stopped, {shown} lines still wait}}",
+  "@takeOnResultWaiting": {
+    "description": "the result of a file whose adding stopped, with the lines that are left",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnResultWaitingSome": "Adding stopped, some lines still wait",
+  "@takeOnResultWaitingSome": {
+    "description": "the result of a file whose adding stopped when the lines that are left could not be counted"
+  },
+  "takeOnResultNothing": "Nothing was added",
+  "@takeOnResultNothing": {
+    "description": "the result of a file of which no line was added, refused or there before"
+  },
+  "takeOnResultUndoing": "Taking back stopped",
+  "@takeOnResultUndoing": {
+    "description": "the result of a file that was being taken back when it stopped"
+  },
+  "takeOnResultUndone": "Taken back",
+  "@takeOnResultUndone": {
+    "description": "the result of a file whose records were taken back"
+  },
+  "takeOnResultUnknown": "This version of the app does not know how far this file is",
+  "@takeOnResultUnknown": {
+    "description": "the result of a file in a state this version of the app does not know"
+  }
+}

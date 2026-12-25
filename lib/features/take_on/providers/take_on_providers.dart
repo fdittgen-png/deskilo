@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/settings/active_settings.dart';
+import '../../../core/settings/setting_defaults.g.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/take_on_run.dart';
 import '../data/supabase_take_on_repository.dart';
 import '../domain/take_on_batch.dart';
 import '../domain/take_on_file.dart';
+import '../domain/take_on_kind.dart';
 import '../domain/take_on_repository.dart';
 
 /// The files the selected business brings from another system. The Demo and the tests replace it.
@@ -16,7 +19,24 @@ final takeOnRepositoryProvider = Provider<TakeOnRepository>(
 /// The files of a business by its id, the newest first.
 final takeOnBatchesProvider = FutureProvider.autoDispose.family<List<TakeOnBatch>, String>(
   (ref, workspaceId) => ref.watch(takeOnRepositoryProvider).batches(workspaceId),
+  // the page says that the list could not be read and offers to read it again
+  retry: (_, _) => null,
 );
+
+/// The kinds of files the person may bring into the open business, in the order they are brought; none while the function
+/// is off. Who may write a record is told by the features that own it, so the app sets this
+/// (lib/app/take_on_wiring.dart).
+final takeOnKindsProvider = Provider<List<TakeOnKind>>((ref) => const []);
+
+/// How many days the open business keeps what the lines of a file say.
+final takeOnKeepDaysProvider = Provider<int>((ref) {
+  final settings = ref.watch(activeSettingsProvider);
+  return settings != null && settings.definitions.containsKey(_keepDays)
+      ? settings.read<int>(_keepDays)
+      : SettingDefaults.takeOnKeepDays;
+});
+
+const _keepDays = 'take_on.keep_days';
 
 /// The file a person is bringing into a business, by the id of the business.
 final takeOnRunProvider = NotifierProvider.autoDispose.family<TakeOnRunner, TakeOnProgress?, String>(TakeOnRunner.new);
