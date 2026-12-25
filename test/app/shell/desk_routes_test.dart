@@ -28,6 +28,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/which_me.dart';
 
 final _en = AppLocalizationsEn();
 
@@ -422,6 +423,16 @@ void main() {
     await tester.tap(_key('drawer-reserve'));
     await tester.pumpAndSettle();
     expect(router.state.uri.path, '/reserve');
+  });
+
+  testWidgets('with the new Me, the menu beside a page outside the tabs leads to the pages of the business', (tester) async {
+    final router = await _pump(tester, extra: [newMe()]);
+    for (final page in ['/reserve', '/calendar', '/money']) {
+      await _go(tester, router, '/money/purchases');
+      await tester.tap(_key(page == '/reserve' ? 'drawer-reserve' : 'drawer-tab-${page == '/money' ? ShellBranch.money : ShellBranch.calendar}'));
+      await tester.pumpAndSettle();
+      expect(router.state.uri.path, page);
+    }
   });
 
   testWidgets('#3608: a form opened by a page at 1440 is a side panel; the '

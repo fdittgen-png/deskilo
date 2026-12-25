@@ -77,19 +77,21 @@ class DeskModalObserver extends NavigatorObserver {
 @Riverpod(keepAlive: true)
 DeskModalObserver deskModalObserver(Ref ref) => DeskModalObserver();
 
-/// The paths of each tab, read from the router's own stateful shell (the
-/// one place they are registered): index = the tab's [ShellBranch].
+/// The paths of each tab of the business, read from the router's own stateful
+/// shell (the one place they are registered): index = the tab's [ShellBranch].
+/// The new Me is a stateful shell as well and stands before it in the table, so
+/// a shell of the person's own pages is passed over.
 List<List<String>> _tabPaths(GoRouter router) {
   for (final route in router.configuration.routes) {
-    if (route is StatefulShellRoute) {
-      return [
-        for (final branch in route.branches)
-          [
-            for (final r in branch.routes)
-              if (r is GoRoute) r.path,
-          ],
-      ];
-    }
+    if (route is! StatefulShellRoute) continue;
+    final tabs = [
+      for (final branch in route.branches)
+        [
+          for (final r in branch.routes)
+            if (r is GoRoute) r.path,
+        ],
+    ];
+    if (!isPersonalLayer(tabs.first.first)) return tabs;
   }
   return const [];
 }
