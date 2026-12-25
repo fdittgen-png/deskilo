@@ -8802,7 +8802,7 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 
 <!-- image: user-invoicing-project-overview -->
 
-- **Ce que disent les cinq chiffres.** **Temps** : travaillé jusqu'à aujourd'hui, sur les **Heures prévues**. **Budget** : prêt à facturer, sur un brouillon ou facturé, sur le **Budget HT**. **À facturer** : ce que vous pouvez facturer maintenant. **Non payée** : facturé et non payé, TVA comprise ; tous les autres sont hors TVA. **Marge** : les ventes moins les coûts.
+- **Ce que disent les cinq chiffres.** **Temps** : travaillé jusqu'à aujourd'hui, sur les **Heures prévues**. **Budget** : prêt à facturer, sur un brouillon ou facturé, sur le **Budget HT**. **À facturer** : ce que vous pouvez facturer maintenant. **Non réglé** : facturé et non payé, TVA comprise ; tous les autres sont hors TVA. **Marge** : les ventes moins les coûts.
 - Le coût et la marge ne sont visibles qu'avec le droit **Saisir les factures fournisseur**. Quand un coût a été saisi avec la TVA, **Inconnu** remplace la marge.
 - Une entrée dont la facture a été annulée ou entièrement créditée ne compte pas comme vente. La page dit combien il y en a.
 - La **Chronologie** montre ce qui vient ensuite et ce qui a été fait en dernier. **Tout le travail** ouvre l'onglet **Travail**.
@@ -8816,7 +8816,7 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 
 <!-- image: user-invoicing-project-more -->
 
-- **Nouvelle catégorie**, sous **Plus**, crée une catégorie, pour qui peut modifier les paramètres de l'entreprise. Pour en ajouter ou en renommer une plus tard, ouvrez **Paramètres**, puis **Données de référence**, puis **Catégories de services**. Un projet plus ancien garde ses propres mots jusqu'à ce que vous choisissiez une catégorie.
+- **Nouvelle catégorie**, sous **Plus**, crée une catégorie, pour qui peut modifier les paramètres de l'entreprise. Pour en ajouter ou en renommer une plus tard, ouvrez **Paramètres**, puis **Données de base**, puis **Catégories de services**. Un projet plus ancien garde ses propres mots jusqu'à ce que vous choisissiez une catégorie.
 - Pour modifier un projet, touchez **Modifier le projet** dans l'aperçu. Si la modification est refusée, par exemple parce qu'une nouvelle période laisserait du travail enregistré en dehors, le formulaire dit pourquoi et garde votre saisie.
 - **Quand quelqu'un d'autre a modifié le projet entre-temps.** Des modifications de champs différents restent toutes les deux. Si vous avez modifié le même champ, le formulaire le nomme et n'enregistre rien. Touchez de nouveau **Enregistrer** pour garder votre saisie, ou **Recharger le projet** pour voir l'état actuel ; votre saisie est alors perdue.
 

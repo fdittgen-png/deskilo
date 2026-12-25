@@ -115,7 +115,7 @@
   "projectsCostOf": "coste {cost} de {budget}",
   "projectsCostsWithVat": "{count, plural, one{1 coste incluye el IVA} other{{count} costes incluyen el IVA}}",
   "projectsOnVoidInvoice": "{count, plural, one{1 entrada está en una factura anulada o abonada por completo} other{{count} entradas están en una factura anulada o abonada por completo}}",
-  "projectsSales": "Ventas sin IVA",
+  "projectsAmounts": "Importes sin IVA",
   "projectsSalesPlanned": "Previsto para más tarde",
   "projectsSalesOnDraft": "En un borrador",
   "projectsSalesInvoiced": "Facturado, sin pagar",

@@ -1126,7 +1126,7 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 
 **Gut zu wissen**
 
-- **Die Seite eines Projekts hat drei Tabs.** **Übersicht**: wo das Projekt steht. **Arbeit**: alles Erfasste, mit den Schaltflächen zum Hinzufügen. **Team**: der Kunde, wer das Projekt leitet und die Partner. Auf einem breiten Bildschirm öffnet sich die Seite neben der Liste.
+- **Die Seite eines Projekts hat drei Tabs.** **Übersicht**: wo das Projekt steht. **Arbeit**: alles Erfasste, mit den Schaltflächen zum Hinzufügen. **Team**: der Kunde, wer das Projekt leitet, und die Partner. Auf einem breiten Bildschirm öffnet sich die Seite neben der Liste.
 
 <!-- image: user-invoicing-project-overview -->
 
@@ -1134,7 +1134,7 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 - Kosten und Marge sieht nur, wer das Recht **Lieferantenrechnungen erfassen** hat. Wurden Kosten mit MwSt. eingegeben, steht statt der Marge **Unbekannt**.
 - Ein Eintrag, dessen Rechnung storniert oder ganz gutgeschrieben wurde, zählt nicht als Verkauf. Die Seite sagt, wie viele es sind.
 - Der **Verlauf** zeigt, was als Nächstes kommt und was zuletzt getan wurde. **Alle Arbeiten** öffnet den Tab **Arbeit**.
-- Tippen Sie im Tab **Arbeit** auf **+ Zeit**, **+ Verkauf**, **+ Einkauf**, **+ Person** oder **+ Termin**. Das Projekt ist schon gewählt. Mitten am Tag tippen Sie im [Kalender](app:/calendar) auf eine Arbeit: Ihr Projekt öffnet sich in diesem Tab, dort, wo diese Arbeit steht.
+- Tippen Sie im Tab **Arbeit** auf **+ Zeit**, **+ Verkauf**, **+ Einkauf**, **+ Person** oder **+ Termin**. Das Projekt ist schon gewählt. Mitten am Tag tippen Sie im [Kalender](app:/calendar) auf eine Arbeit: Das Projekt dazu öffnet sich in diesem Tab, dort, wo diese Arbeit steht.
 - Um ein Projekt abzurechnen, tippen Sie oben in der Übersicht auf **Zeit und Verkäufe abrechnen**. Zeit und Verkäufe, die noch nicht abgerechnet sind, kommen in einen Entwurf, auch die nach heute datierten; ein geplanter Termin nicht. Prüfen Sie den Entwurf und stellen Sie ihn aus wie jede Rechnung. Nichts wird zweimal abgerechnet.
 - Geben Sie eine Zeit so ein, wie Sie sie sagen: „2 T“, „7,5 h“, „1:30“ oder „90 min“. Ein Tag hat acht Stunden, und das Feld zeigt, wie es gelesen wurde, zum Beispiel „2 Tage = 16 h“. Eine Zahl allein sind Stunden.
 - Macht eine freie Mitarbeiterin oder ein freier Mitarbeiter die Arbeit, wählen Sie den Lieferanten und geben Sie neben Ihrem Preis die **Kosten ohne MwSt. / h** ein. Vorgeschlagen wird, was dieser Lieferant zuletzt in diesem Projekt verlangt hat, sonst in einem anderen.

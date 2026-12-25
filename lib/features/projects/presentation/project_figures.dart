@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The figures of a project as the server reckons them: five of them, and the sales by how far they are. What the server
-// did not answer is neither shown nor named.
+// The figures of a project as the server reckons them: five of them, then its sales by how far they are, its cost and its
+// margin. What the server did not answer is neither shown nor named.
 import 'package:flutter/material.dart';
 
 import '../../../core/i18n/app_format.dart';
@@ -44,7 +44,7 @@ class ProjectFigures extends StatelessWidget {
             ),
             KpiTile(label: l10n.invoiceTabToInvoice, figure: format.money(o.sales.ready)),
             KpiTile(
-              label: l10n.financesStateUnpaid,
+              label: l10n.purchaseSettlementUnpaid,
               figure: format.money(o.unpaid),
               lines: [l10n.standaloneInvoiceLineGrossMark],
             ),
@@ -67,13 +67,13 @@ class ProjectFigures extends StatelessWidget {
             child: Text(l10n.projectsOnVoidInvoice(o.onVoidInvoice)),
           ),
         const SizedBox(height: AppSpacing.md),
-        Text(l10n.projectsSales, style: Theme.of(context).textTheme.titleSmall),
+        Text(l10n.projectsAmounts, style: Theme.of(context).textTheme.titleSmall),
         _Amounts([
           (l10n.projectsSalesPlanned, o.sales.planned),
           (l10n.invoiceTabToInvoice, o.sales.ready),
           (l10n.projectsSalesOnDraft, o.sales.inReview),
           (l10n.projectsSalesInvoiced, o.sales.invoiced),
-          (l10n.billStatePaid, o.sales.paid),
+          (l10n.dataReportColumnPaid, o.sales.paid),
           if (costs != null) (l10n.projectsCostSoFar, costs.cost),
           if (costs?.margin case final margin?) (l10n.projectsMargin, margin),
         ]),

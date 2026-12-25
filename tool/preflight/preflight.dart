@@ -74,7 +74,7 @@ const List<({String command, String owns})> _order = [
   ),
   (
     command: 'dart run tool/build_business_kinds.dart',
-    owns: 'the profiles of the kinds the Demo reads, and the countries with a till',
+    owns: 'the profiles of the kinds the Demo reads, the countries with a till, and the kinds of activity',
   ),
   // The recorder names a control by its key, and by the message it shows.
   (

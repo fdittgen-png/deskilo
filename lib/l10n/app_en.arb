@@ -40258,9 +40258,109 @@
   "@lexiconWordAppointments": {
     "description": "#3641 the word a business kind gives its sessions"
   },
+  "lexiconWordBarber": "Barber",
+  "@lexiconWordBarber": {
+    "description": "One person or session, in the words of a kind of activity: who works in a barber shop"
+  },
+  "lexiconWordBarbers": "Barbers",
+  "@lexiconWordBarbers": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who works in a barber shop"
+  },
+  "lexiconWordBeautician": "Beautician",
+  "@lexiconWordBeautician": {
+    "description": "One person or session, in the words of a kind of activity: who gives beauty treatments"
+  },
+  "lexiconWordBeauticians": "Beauticians",
+  "@lexiconWordBeauticians": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who gives beauty treatments"
+  },
+  "lexiconWordClient": "Client",
+  "@lexiconWordClient": {
+    "description": "One person or session, in the words of a kind of activity: who comes to an appointment"
+  },
   "lexiconWordClients": "Clients",
   "@lexiconWordClients": {
     "description": "#3635 a practice's and a salon's word for the people of a session"
+  },
+  "lexiconWordCoach": "Coach",
+  "@lexiconWordCoach": {
+    "description": "One person or session, in the words of a kind of activity: who coaches people in their life or their work"
+  },
+  "lexiconWordCoaches": "Coaches",
+  "@lexiconWordCoaches": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who coaches people in their life or their work"
+  },
+  "lexiconWordInstructor": "Instructor",
+  "@lexiconWordInstructor": {
+    "description": "One person or session, in the words of a kind of activity: who gives the theory lessons of a driving school"
+  },
+  "lexiconWordInstructors": "Instructors",
+  "@lexiconWordInstructors": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who gives the theory lessons of a driving school"
+  },
+  "lexiconWordLesson": "Lesson",
+  "@lexiconWordLesson": {
+    "description": "One person or session, in the words of a kind of activity: a session of a school, a tutor or a music teacher"
+  },
+  "lexiconWordLessons": "Lessons",
+  "@lexiconWordLessons": {
+    "description": "Several persons or sessions, in the words of a kind of activity: a session of a school, a tutor or a music teacher"
+  },
+  "lexiconWordNailTechnician": "Nail technician",
+  "@lexiconWordNailTechnician": {
+    "description": "One person or session, in the words of a kind of activity: who does nails"
+  },
+  "lexiconWordNailTechnicians": "Nail technicians",
+  "@lexiconWordNailTechnicians": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who does nails"
+  },
+  "lexiconWordNutritionist": "Nutritionist",
+  "@lexiconWordNutritionist": {
+    "description": "One person or session, in the words of a kind of activity: who advises people about what they eat"
+  },
+  "lexiconWordNutritionists": "Nutritionists",
+  "@lexiconWordNutritionists": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who advises people about what they eat"
+  },
+  "lexiconWordOsteopath": "Osteopath",
+  "@lexiconWordOsteopath": {
+    "description": "One person or session, in the words of a kind of activity: who treats people with osteopathy"
+  },
+  "lexiconWordOsteopaths": "Osteopaths",
+  "@lexiconWordOsteopaths": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who treats people with osteopathy"
+  },
+  "lexiconWordPatient": "Patient",
+  "@lexiconWordPatient": {
+    "description": "One person or session, in the words of a kind of activity: who comes to a treatment"
+  },
+  "lexiconWordPatients": "Patients",
+  "@lexiconWordPatients": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who comes to a treatment"
+  },
+  "lexiconWordPhysiotherapist": "Physiotherapist",
+  "@lexiconWordPhysiotherapist": {
+    "description": "One person or session, in the words of a kind of activity: who treats people with physiotherapy"
+  },
+  "lexiconWordPhysiotherapists": "Physiotherapists",
+  "@lexiconWordPhysiotherapists": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who treats people with physiotherapy"
+  },
+  "lexiconWordSpeechTherapist": "Speech therapist",
+  "@lexiconWordSpeechTherapist": {
+    "description": "One person or session, in the words of a kind of activity: who treats people with speech therapy"
+  },
+  "lexiconWordSpeechTherapists": "Speech therapists",
+  "@lexiconWordSpeechTherapists": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who treats people with speech therapy"
+  },
+  "lexiconWordStudent": "Student",
+  "@lexiconWordStudent": {
+    "description": "One person or session, in the words of a kind of activity: who comes to lessons"
+  },
+  "lexiconWordStudents": "Students",
+  "@lexiconWordStudents": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who comes to lessons"
   },
   "lexiconWordStylist": "Stylist",
   "@lexiconWordStylist": {
@@ -40285,6 +40385,30 @@
   "lexiconWordTherapists": "Therapists",
   "@lexiconWordTherapists": {
     "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordTrainer": "Trainer",
+  "@lexiconWordTrainer": {
+    "description": "One person or session, in the words of a kind of activity: who trains people in fitness or a martial art"
+  },
+  "lexiconWordTrainers": "Trainers",
+  "@lexiconWordTrainers": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who trains people in fitness or a martial art"
+  },
+  "lexiconWordTutor": "Tutor",
+  "@lexiconWordTutor": {
+    "description": "One person or session, in the words of a kind of activity: who gives private tuition"
+  },
+  "lexiconWordTutors": "Tutors",
+  "@lexiconWordTutors": {
+    "description": "Several persons or sessions, in the words of a kind of activity: who gives private tuition"
+  },
+  "lexiconWordWorkshop": "Workshop",
+  "@lexiconWordWorkshop": {
+    "description": "One person or session, in the words of a kind of activity: a session of art or craft"
+  },
+  "lexiconWordWorkshops": "Workshops",
+  "@lexiconWordWorkshops": {
+    "description": "Several persons or sessions, in the words of a kind of activity: a session of art or craft"
   },
   "libraryAppliedChanges": "{count, plural, one{1 change applied.} other{{count} changes applied.}}",
   "@libraryAppliedChanges": {
@@ -54750,6 +54874,10 @@
       }
     }
   },
+  "projectsAmounts": "Amounts before VAT",
+  "@projectsAmounts": {
+    "description": "Heading of a project's amounts: its sales by how far they are, its cost and its margin."
+  },
   "projectsBudget": "Budget",
   "@projectsBudget": {
     "description": "A figure of a project: what was done, against its budget."
@@ -55285,10 +55413,6 @@
         "type": "String"
       }
     }
-  },
-  "projectsSales": "Sales before VAT",
-  "@projectsSales": {
-    "description": "Heading of the sales of a project by how far they are."
   },
   "projectsSalesInvoiced": "Invoiced, not paid",
   "@projectsSalesInvoiced": {
@@ -68577,6 +68701,14 @@
   "sessionPlannerBookedNotNotifiedClients": "Clients are not notified: notices are off.",
   "@sessionPlannerBookedNotNotifiedClients": {
     "description": "The same warning in a business whose people are clients (a practice, a salon): kind_words.dart"
+  },
+  "sessionPlannerBookedNotNotifiedPatients": "Patients are not notified: notices are off.",
+  "@sessionPlannerBookedNotNotifiedPatients": {
+    "description": "As sessionPlannerBookedNotNotified, for a business whose people are patients"
+  },
+  "sessionPlannerBookedNotNotifiedStudents": "Students are not notified: notices are off.",
+  "@sessionPlannerBookedNotNotifiedStudents": {
+    "description": "As sessionPlannerBookedNotNotified, for a business whose people are students"
   },
   "sessionPlannerBookedQuestion": "Somebody booked this class. What becomes of them?",
   "@sessionPlannerBookedQuestion": {
