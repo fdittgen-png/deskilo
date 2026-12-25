@@ -41579,6 +41579,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchaseOrderSave => 'Salva la bozza';
 
   @override
+  String get purchaseOrderSaveSent => 'Salva e segna come inviato';
+
+  @override
+  String purchaseOrderSavedNotSent(String reason) {
+    return 'La bozza è salvata, ma non è stata segnata come inviata. $reason';
+  }
+
+  @override
+  String get purchaseOrderSendAgain =>
+      'Prema «Segna come inviato» per riprovare.';
+
+  @override
   String get purchaseOrderSendArrived => 'È arrivata';
 
   @override

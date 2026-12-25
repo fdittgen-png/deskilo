@@ -554,6 +554,7 @@ La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en
 **Conviene saber**
 
 - **La mercancía que usted mismo compró y trajo** no necesita un pedido previo: en **Nuevo pedido** elija el proveedor, los artículos y las cantidades, y toque **Ya está aquí**. El pedido se guarda y se marca como enviado, sin correo, y se abre este formulario. Si lo cierra, el pedido espera su entrega.
+- **Un pedido que usted ya ha hecho**, por teléfono o en la tienda del proveedor: termine el formulario con **Guardar y marcar como enviado**. El pedido se guarda y se marca como enviado en un solo paso, sin correo, y se abre su página. Si no se puede marcar, el borrador se conserva y la página dice por qué: toque allí **Marcar como enviado**.
 - Una línea de un pedido nuevo empieza con la unidad, el precio y el IVA con que se compra el artículo; con un proveedor extranjero, el IVA lo elige usted. **Último pago** muestra el precio de la última factura. Si cambia el precio, **Recordar para este proveedor** lo guarda para el próximo pedido en cuanto este se envía.
 - Se acepta lo que llegó menos lo rechazado. La mercancía rechazada nunca entra en existencias.
 - **Poner la mercancía en existencias** está activado cuando el negocio lleva en existencias un artículo del pedido. La mercancía va al lugar habitual de cada artículo, al precio del pedido. Desactívelo para registrar solo la entrega.
@@ -563,6 +564,7 @@ La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en
 - La página del pedido muestra cada artículo una vez: lo pedido, lo recibido, lo rechazado y lo que está en existencias, su precio y su total sin IVA. Toque la cantidad en existencias para ver adónde fue la mercancía.
 - Un borrador aún no tiene número. Indica el día en que se empezó, sus líneas y su total, para distinguir dos borradores.
 - Cuando se ha aceptado mercancía y ninguna factura nombra el pedido, **Registrar la factura del proveedor** abre la factura con el proveedor y el pedido elegidos.
+- Una factura registrada para el pedido figura en su página con su número, su estado y su importe, igual que un abono. Tóquela para abrirla; **Atrás** vuelve al pedido. Una factura retirada no se nombra.
 - ¿El proveedor facturó mercancía rechazada? Una vez aprobada esa factura, el pedido muestra **Registrar el abono**: véase [Registrar el abono de un proveedor](help:user.money.purchases.credit-note).
 
 **Véase también:** [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills)
@@ -994,7 +996,7 @@ Un proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto
 
 **Público:** Administrador/a · Propietario
 
-Abra **Compras** y después **Proveedores**. El saldo pendiente de cada proveedor es distinto del gasto anual en documentos de compra; las monedas se muestran por separado. Un importe en espera forma parte del saldo pendiente, pero no se puede pagar actualmente.
+**Proveedores** está en el menú en cuanto se activa **Compras** o **Suministros desde gastos**. Abra **Compras** y después **Proveedores**. El saldo pendiente de cada proveedor es distinto del gasto anual en documentos de compra; las monedas se muestran por separado. Un importe en espera forma parte del saldo pendiente, pero no se puede pagar actualmente.
 
 Elija **Ver pagos pendientes del proveedor** para consultar sus facturas y los importes restantes. Use **Cargar más** cuando aparezca. Si el saldo o la lista no están disponibles, vuelva a intentarlo en lugar de suponer que son cero. Compras debe estar activado y necesita permiso para ver las finanzas o gestionar compras.
 

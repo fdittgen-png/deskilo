@@ -41690,6 +41690,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseOrderSave => 'Enregistrer le brouillon';
 
   @override
+  String get purchaseOrderSaveSent => 'Enregistrer et marquer comme envoyée';
+
+  @override
+  String purchaseOrderSavedNotSent(String reason) {
+    return 'Le brouillon est enregistré, mais la commande n\'est pas marquée comme envoyée. $reason';
+  }
+
+  @override
+  String get purchaseOrderSendAgain =>
+      'Appuyez sur « Marquer comme envoyée » pour réessayer.';
+
+  @override
   String get purchaseOrderSendArrived => 'Il est arrivé';
 
   @override

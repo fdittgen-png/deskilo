@@ -22148,6 +22148,23 @@
   },
   "purchaseOrderRemoveLine": "Rimuovi la riga",
   "purchaseOrderSave": "Salva la bozza",
+  "purchaseOrderSaveSent": "Salva e segna come inviato",
+  "@purchaseOrderSaveSent": {
+    "description": "Order form: the button beside Save that saves and marks the order as sent (purchaseOrderSaveSent)"
+  },
+  "purchaseOrderSavedNotSent": "La bozza è salvata, ma non è stata segnata come inviata. {reason}",
+  "@purchaseOrderSavedNotSent": {
+    "description": "Order form: the draft was saved, marking it as sent was refused; {reason} is a whole sentence (purchaseOrderSavedNotSent)",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSendAgain": "Prema «Segna come inviato» per riprovare.",
+  "@purchaseOrderSendAgain": {
+    "description": "The reason after purchaseOrderSavedNotSent when none is known: what to press (purchaseOrderSendAgain)"
+  },
   "purchaseOrderSendArrived": "È arrivata",
   "purchaseOrderSendAwaits": "Un’e-mail a {recipient} non ha un esito confermato. È arrivata?",
   "purchaseOrderSendDecideFirst": "Un'e-mail precedente di questo ordine non ha un esito confermato. Indica qui sotto se è arrivata prima di inviare di nuovo.",

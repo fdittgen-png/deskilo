@@ -2,6 +2,7 @@
 //
 // A purchase order typed in a table: the supplier, the items and the quantities are enough, unit, price and VAT stand there. Goods
 // that are already here are ordered, marked as sent and received in one go; what fails on the way loses nothing and doubles nothing.
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
@@ -28,6 +29,7 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/screens/purchase_orders_app.dart';
 
@@ -54,13 +56,16 @@ class _Orders extends FakePurchaseOrderRepository {
   bool failsToSave = false;
   bool failsToSend = false;
 
+  /// What the server says where an order is not marked as sent.
+  Object sendRefusal = StateError('refused');
+
   @override
   Future<PurchaseOrder> save(String workspaceId, String requestId, PurchaseOrderDraft draft) =>
       failsToSave ? Future.error(StateError('refused')) : super.save(workspaceId, requestId, draft);
 
   @override
   Future<PurchaseOrder> markSent(String workspaceId, String orderId, int expectedRevision, String requestId) =>
-      failsToSend ? Future.error(StateError('refused')) : super.markSent(workspaceId, orderId, expectedRevision, requestId);
+      failsToSend ? Future.error(sendRefusal) : super.markSent(workspaceId, orderId, expectedRevision, requestId);
 }
 
 /// Pumps the form of a new order in a window of [size]; [remembered] receives the articles written, or refuses them when null.
@@ -216,6 +221,79 @@ void main() {
     await _tap(tester, 'purchase-order-add-line');
     expect([for (final field in ['desc', 'qty', 'price']) _text(tester, 'purchase-order-$field-1')], ['', '', '']);
     expect(_text(tester, 'purchase-order-qty-0'), '6');
+  });
+
+  group('saved and marked as sent with one press', () {
+    testWidgets('the order is sent, its new price is remembered, and its page follows without the form of a delivery', (tester) async {
+      final remembered = <AgreedArticle>[];
+      final orders = await _open(tester, const Size(1440, 900), remembered: remembered);
+      await _typeOrder(tester, {'Beer': '6'});
+      await _type(tester, 'purchase-order-price-0', '11.00');
+      await _tap(tester, 'purchase-order-save-sent');
+      final order = orders.orders.single;
+      expect((order.state, order.lines.single.unitPriceCents), (PurchaseOrderState.sent, 1100));
+      expect(remembered.single.netPriceCents, 1100);
+      expect(_key('purchase-order-panel-${order.reference}'), findsOneWidget, reason: 'the page of the order');
+      expect(_key('purchase-order-receive-usual'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('an order that was not saved keeps its page and its entries; the second press makes one order', (tester) async {
+      final orders = await _open(tester, const Size(1440, 900), remembered: []);
+      await _typeOrder(tester, {'Beer': '6'});
+      orders.failsToSave = true;
+      await _tap(tester, 'purchase-order-save-sent');
+      expect(orders.orders, isEmpty);
+      expect(_text(tester, 'purchase-order-qty-0'), '6');
+      orders.failsToSave = false;
+      await tester.pump(const Duration(seconds: 6)); // the message over the buttons leaves
+      await _settle(tester);
+      await _tap(tester, 'purchase-order-save-sent');
+      expect(orders.orders.single.state, PurchaseOrderState.sent);
+    });
+
+    for (final (refusal, why) in [
+      (StateError('refused'), 'Press "Mark as sent" to try again.'),
+      (const PostgrestException(message: 'an e-mail of this order may be on its way', code: PgCode.objectNotInPrerequisiteState), 'An earlier e-mail of this order'),
+      (const PostgrestException(message: 'stale revision', code: PgCode.serializationFailure), 'This changed in the meantime.'),
+    ]) {
+      testWidgets('a draft that was not marked as sent stands and says why ("$why"); the next press makes no second order', (tester) async {
+        final remembered = <AgreedArticle>[];
+        final orders = await _open(tester, const Size(390, 844), remembered: remembered);
+        await _typeOrder(tester, {'Beer': '6'});
+        await _type(tester, 'purchase-order-price-0', '11.00');
+        orders
+          ..failsToSend = true
+          ..sendRefusal = refusal;
+        await _tap(tester, 'purchase-order-save-sent');
+        final order = orders.orders.single;
+        expect(order.state, PurchaseOrderState.draft);
+        expect(find.textContaining('The draft is saved, but it was not marked as sent.'), findsOneWidget);
+        expect(find.textContaining(why), findsOneWidget);
+        expect(_key('purchase-order-form'), findsNothing, reason: 'the page of the order stands, not the form');
+        expect(remembered, isEmpty);
+        orders.failsToSend = false;
+        await tester.pump(const Duration(seconds: 6)); // the message over the buttons leaves
+        await _settle(tester);
+        await _tap(tester, 'purchase-order-sent-${order.reference}');
+        expect(orders.orders.single.state, PurchaseOrderState.sent);
+        expect(remembered.single.netPriceCents, 1100, reason: 'what was agreed waited for the order to be sent');
+      });
+    }
+
+    testWidgets('on a phone with text twice as large both buttons are whole and can be pressed', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await _open(tester, const Size(390, 844), remembered: []);
+      const screen = Rect.fromLTWH(0, 0, 390, 844);
+      for (final key in ['purchase-order-save', 'purchase-order-save-sent']) {
+        final button = tester.getRect(_key(key));
+        expect(screen.contains(button.topLeft) && screen.contains(button.bottomRight - const Offset(1, 1)), isTrue, reason: '$key at $button');
+        expect(button.height, greaterThanOrEqualTo(48));
+        expect(_key(key).hitTestable(), findsOneWidget);
+      }
+      expect(tester.takeException(), isNull);
+    });
   });
 
   group('goods that are already here', () {

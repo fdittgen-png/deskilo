@@ -54812,6 +54812,23 @@
   "@purchaseOrderSave": {
     "description": "#3307 purchase orders"
   },
+  "purchaseOrderSaveSent": "Save and mark as sent",
+  "@purchaseOrderSaveSent": {
+    "description": "Order form: the button beside Save that saves and marks the order as sent (purchaseOrderSaveSent)"
+  },
+  "purchaseOrderSavedNotSent": "The draft is saved, but it was not marked as sent. {reason}",
+  "@purchaseOrderSavedNotSent": {
+    "description": "Order form: the draft was saved, marking it as sent was refused; {reason} is a whole sentence (purchaseOrderSavedNotSent)",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSendAgain": "Press \"Mark as sent\" to try again.",
+  "@purchaseOrderSendAgain": {
+    "description": "The reason after purchaseOrderSavedNotSent when none is known: what to press (purchaseOrderSendAgain)"
+  },
   "purchaseOrderSendArrived": "It arrived",
   "@purchaseOrderSendArrived": {
     "description": "#3307 purchase order e-mail"

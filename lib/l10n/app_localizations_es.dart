@@ -41502,6 +41502,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseOrderSave => 'Guardar el borrador';
 
   @override
+  String get purchaseOrderSaveSent => 'Guardar y marcar como enviado';
+
+  @override
+  String purchaseOrderSavedNotSent(String reason) {
+    return 'El borrador está guardado, pero no se marcó como enviado. $reason';
+  }
+
+  @override
+  String get purchaseOrderSendAgain =>
+      'Pulse «Marcar como enviado» para intentarlo de nuevo.';
+
+  @override
   String get purchaseOrderSendArrived => 'Llegó';
 
   @override
