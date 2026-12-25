@@ -2035,7 +2035,7 @@
       }
     }
   },
-  "bankReviewSearch": "Nach Nummer oder Kunde suchen",
+  "bankReviewSearch": "Nach Name, Nummer oder Betrag suchen",
   "@bankReviewSearch": {
     "description": "Label of the search over invoices."
   },
@@ -2093,6 +2093,11 @@
   "@bankSplitReviewTitle": {
     "description": "Title of the review of a payment from the bank."
   },
+  "bankSpreadLine": "{count, plural, one{{count} Rechnung} other{{count} Rechnungen}} · {allocated} zugeordnet · {free} frei",
+  "bankSpreadPaid": "Bisher bezahlt",
+  "bankSpreadRestFree": "{amount} bleiben auf dieser Bewegung frei. Damit können Sie später eine Rechnung jedes Kunden bezahlen.",
+  "bankSpreadStillFree": "{amount} noch frei",
+  "bankSpreadUndoBody": "Nur dieser Teil wird zurückgenommen: Die Rechnung ist um diesen Betrag wieder offen, und das Geld ist für jeden Kunden frei. Die übrigen Rechnungen dieser Bewegung bleiben, wie sie sind. Der Teil und der Grund der Rücknahme bleiben festgehalten.",
   "bankStatementCounts": "{count, plural, one{1 Bewegung} other{{count} Bewegungen}}, {open, plural, one{{open} offen} other{{open} offen}}",
   "bankStatementOriginal": "Originaldatei herunterladen",
   "bankStatementPeriod": "{account} · {from} – {to}",

@@ -2035,7 +2035,7 @@
       }
     }
   },
-  "bankReviewSearch": "Buscar por número o cliente",
+  "bankReviewSearch": "Buscar por nombre, número o importe",
   "@bankReviewSearch": {
     "description": "Label of the search over invoices."
   },
@@ -2093,6 +2093,11 @@
   "@bankSplitReviewTitle": {
     "description": "Title of the review of a payment from the bank."
   },
+  "bankSpreadLine": "{count, plural, one{{count} factura} other{{count} facturas}} · {allocated} asignados · {free} libres",
+  "bankSpreadPaid": "Pagado hasta ahora",
+  "bankSpreadRestFree": "{amount} quedan libres en este movimiento. Podrá pagar con ellos una factura de cualquier cliente más adelante.",
+  "bankSpreadStillFree": "{amount} aún libres",
+  "bankSpreadUndoBody": "Solo se deshace esta parte: la factura vuelve a deberla y el dinero queda libre para cualquier cliente. Las demás facturas de este movimiento quedan como están. La parte y el motivo por el que se deshizo quedan registrados.",
   "bankStatementCounts": "{count, plural, one{1 movimiento} other{{count} movimientos}}, {open, plural, one{{open} pendiente} other{{open} pendientes}}",
   "bankStatementOriginal": "Descargar el archivo original",
   "bankStatementPeriod": "{account} · {from} – {to}",

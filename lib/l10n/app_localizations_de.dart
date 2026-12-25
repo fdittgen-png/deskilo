@@ -4568,7 +4568,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get bankReviewSearch => 'Nach Nummer oder Kunde suchen';
+  String get bankReviewSearch => 'Nach Name, Nummer oder Betrag suchen';
 
   @override
   String bankReviewSet(int count, String amount) {
@@ -4637,6 +4637,34 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankSplitReviewTitle => 'Zahlung prüfen';
+
+  @override
+  String bankSpreadLine(int count, String allocated, String free) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Rechnungen',
+      one: '$count Rechnung',
+    );
+    return '$_temp0 · $allocated zugeordnet · $free frei';
+  }
+
+  @override
+  String get bankSpreadPaid => 'Bisher bezahlt';
+
+  @override
+  String bankSpreadRestFree(String amount) {
+    return '$amount bleiben auf dieser Bewegung frei. Damit können Sie später eine Rechnung jedes Kunden bezahlen.';
+  }
+
+  @override
+  String bankSpreadStillFree(String amount) {
+    return '$amount noch frei';
+  }
+
+  @override
+  String get bankSpreadUndoBody =>
+      'Nur dieser Teil wird zurückgenommen: Die Rechnung ist um diesen Betrag wieder offen, und das Geld ist für jeden Kunden frei. Die übrigen Rechnungen dieser Bewegung bleiben, wie sie sind. Der Teil und der Grund der Rücknahme bleiben festgehalten.';
 
   @override
   String bankStatementCounts(int count, int open) {

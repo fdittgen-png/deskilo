@@ -44,6 +44,7 @@ import 'bank_line_decisions.dart';
 import 'bank_reconciliation_button.dart';
 import 'bank_review_sending.dart';
 import 'bank_split_review.dart';
+import 'bank_spread_parts.dart';
 import 'bank_supplier_refund_dialog.dart';
 import 'recurring_cost_form.dart';
 
@@ -406,7 +407,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
                         key: const ValueKey('bank-candidate-set'),
                         leading: const Icon(Icons.auto_awesome_outlined),
                         title: Text(l10n.bankReviewSet(set.length, appFormatOf(context).moneyIn(item.line.currency).formatMinor(proposal!.appliedCents))),
-                        subtitle: Text(set.map((p) => p.number).join(', ')),
+                        subtitle: Text(bankSetNames(proposal)),
                         onTap: _busy ? null : () => _decide(list, item),
                       ),
                     for (final i in bankInvoicesFor(item, list.open))

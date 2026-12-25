@@ -4570,7 +4570,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get bankReviewSearch => 'Chercher par numéro ou client';
+  String get bankReviewSearch => 'Chercher par nom, numéro ou montant';
 
   @override
   String bankReviewSet(int count, String amount) {
@@ -4639,6 +4639,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankSplitReviewTitle => 'Vérifier le paiement';
+
+  @override
+  String bankSpreadLine(int count, String allocated, String free) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count factures',
+      one: '$count facture',
+    );
+    return '$_temp0 · $allocated affectés · $free libres';
+  }
+
+  @override
+  String get bankSpreadPaid => 'Payé jusqu\'ici';
+
+  @override
+  String bankSpreadRestFree(String amount) {
+    return '$amount restent libres sur ce mouvement. Vous pourrez payer avec eux une facture de n\'importe quel client plus tard.';
+  }
+
+  @override
+  String bankSpreadStillFree(String amount) {
+    return '$amount encore libres';
+  }
+
+  @override
+  String get bankSpreadUndoBody =>
+      'Seule cette part est annulée : la facture la doit de nouveau, et l\'argent est libre pour n\'importe quel client. Les autres factures de ce mouvement restent comme elles sont. La part et la raison de son annulation restent conservées.';
 
   @override
   String bankStatementCounts(int count, int open) {

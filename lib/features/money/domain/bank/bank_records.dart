@@ -367,6 +367,10 @@ class StoredBankLine implements StoredBankLineFacts {
   /// free after it was spread over several customers.
   bool get isToDo => status.isOpen || leftOnLineCents > 0;
 
+  /// Whether several customers share money in: parts of more than one, or something nobody has yet beside a part.
+  bool get isSpread =>
+      allocations.isNotEmpty && (leftOnLineCents > 0 || {for (final a in allocations) ?a.memberId}.length > 1);
+
   /// #5202 -- what is left of a movement out to map: all of it while it is
   /// open and nothing once reconciled, unless the server says otherwise.
   @override

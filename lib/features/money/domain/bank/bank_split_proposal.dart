@@ -135,14 +135,20 @@ List<OpenInvoice> _oldestFirst(Iterable<OpenInvoice> invoices) => invoices.toLis
 typedef BankCustomerInvoices = ({String customerId, String customerName, List<OpenInvoice> invoices});
 
 /// What 'Add another invoice' lists for [plan]: the invoices of [open] that can
-/// join it and whose number or customer holds [query], oldest first. They are
+/// join it and whose number or customer holds [query], or whose amount starts
+/// with it as [amountsOf] writes it, oldest first. They are
 /// grouped by the customer's id: two customers of one name are two groups.
-List<BankCustomerInvoices> addableInvoices(BankSplitPlan plan, List<OpenInvoice> open, {String query = ''}) {
+List<BankCustomerInvoices> addableInvoices(BankSplitPlan plan, List<OpenInvoice> open, {
+  String query = '',
+  List<String> Function(OpenInvoice invoice)? amountsOf,
+}) {
   final wanted = foldForSearch(query.trim());
   final groups = <String, List<OpenInvoice>>{};
   for (final i in _oldestFirst(open)) {
     if (plan.refusalOf(i) != null) continue;
-    if (foldForSearch(i.number).contains(wanted) || foldForSearch(i.memberName).contains(wanted)) {
+    if (foldForSearch(i.number).contains(wanted) ||
+        foldForSearch(i.memberName).contains(wanted) ||
+        (amountsOf?.call(i) ?? const []).any((amount) => amount.startsWith(query.trim()))) {
       (groups[i.memberId] ??= []).add(i);
     }
   }
