@@ -28,7 +28,7 @@ class ServiceActivityWords {
     // a retired category still speaks for the services that hold it
     final words = {
       for (final c in categories)
-        if (c.isActivity)
+        if (c.speaks)
           c.id: ActivityWords(
             own: c.activity.words,
             kind: switch (c.activity.variant) {
@@ -68,7 +68,7 @@ final serviceActivityWordsProvider = Provider.autoDispose.family<ServiceActivity
   // a business that gives no sessions has no activities, and nothing is read for them
   if (business == null) return ServiceActivityWords.none;
   final categories = ref.watch(serviceCategoriesProvider(workspaceId)).value;
-  if (categories == null || !categories.any((c) => c.isActivity)) return ServiceActivityWords.none;
+  if (categories == null || !categories.any((c) => c.speaks)) return ServiceActivityWords.none;
   final services = ref.watch(allServicesProvider).value;
   return services == null ? ServiceActivityWords.none : ServiceActivityWords.of(services, categories, business);
 });

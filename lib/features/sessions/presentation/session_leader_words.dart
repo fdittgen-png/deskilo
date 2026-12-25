@@ -48,7 +48,7 @@ String _withRole(AppLocalizations l10n, SessionLeader leader, ActivityWords? act
 
 /// Where a session is and who leads it, for staff: the [room] and the one person's name on a line, or the room and then
 /// a line for each of several [leaders] with their role. [practitioner] is the name read without leaders. A session of an
-/// [activity] says who gives it in the activity's word.
+/// [activity] says who teaches it in the activity's word; one organiser alone stays a name.
 String sessionWhereAndWho(
   AppLocalizations l10n, {
   required String? room,
@@ -58,8 +58,8 @@ String sessionWhereAndWho(
 }) {
   final named = [for (final l in leaders) if (l.name.isNotEmpty) l];
   if (named.length > 1) return [?room, for (final l in named) _withRole(l10n, l, activity)].where(_said).join('\n');
-  final one = named.firstOrNull?.name ?? practitioner;
-  final who = one.isEmpty ? one : activityLeaderText(l10n, activity, [one]) ?? one;
+  final one = named.firstOrNull?.name ?? practitioner, teaches = named.firstOrNull?.teaches ?? true;
+  final who = one.isEmpty || !teaches ? one : activityLeaderText(l10n, activity, [one]) ?? one;
   return [?room, who].where(_said).join(' · ');
 }
 

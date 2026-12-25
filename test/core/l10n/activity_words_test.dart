@@ -92,6 +92,24 @@ void main() {
     expect(shown, kindWordsOf('languages')!(await AppLocalizations.delegate.load(const Locale('de')), _key));
   });
 
+  test('a category that only names a room is an activity and leaves every word to the business', () {
+    const category = ServiceCategory(
+      id: 'a',
+      code: 'a',
+      label: 'a',
+      sortOrder: 0,
+      retired: false,
+      activity: ServiceActivity(roomIds: {'hall'}),
+    );
+    expect((category.isActivity, category.speaks), (true, false));
+    final words = ServiceActivityWords.of(
+      const [ServiceItem(id: '1', workspaceId: 'w', name: 'Flow', priceCents: 0, active: true, categoryId: 'a')],
+      const [category],
+      _business,
+    );
+    expect(words.of('1'), isNull);
+  });
+
   test('a name in two activities, and services of two, leave the word to the business', () {
     ServiceCategory category(String id, String variant) => ServiceCategory(
       id: id,

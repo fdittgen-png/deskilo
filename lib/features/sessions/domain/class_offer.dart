@@ -77,6 +77,10 @@ class ClassOffer {
   /// Those of them who teach it: it is found under each.
   final List<({String id, String name})> teachers;
 
+  /// Whether everybody named teaches it: only then does the word for a teacher fit the names. An organiser among them, or
+  /// named alone because the teacher did not agree to be, makes it false.
+  bool get onlyTeachersNamed => leaders.length == teachers.length;
+
   /// The business that gives it, where the classes of several stand together.
   final ({String id, String name})? business;
 

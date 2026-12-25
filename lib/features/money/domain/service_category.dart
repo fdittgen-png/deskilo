@@ -46,8 +46,17 @@ class ServiceCategory {
   /// What makes it an activity: its kind, words, booking rules, rooms and teachers.
   final ServiceActivity activity;
 
-  /// Whether it is an activity: it names a kind, or has words of its own.
-  bool get isActivity => activity.variant != null || activity.words.values.any((words) => words.isNotEmpty);
+  /// Whether it is an activity: any part of its sheet is filled in, a kind, a word, a rule, a room or a teacher. Rooms or
+  /// teachers that could not be read count as none.
+  bool get isActivity =>
+      speaks ||
+      activity.rules.isNotEmpty ||
+      (activity.roomIds?.isNotEmpty ?? false) ||
+      (activity.practitionerIds?.isNotEmpty ?? false);
+
+  /// Whether it has something to say in the words of a page: a kind, or words of its own. An activity that only names
+  /// rooms changes no sentence.
+  bool get speaks => activity.variant != null || activity.words.values.any((words) => words.isNotEmpty);
 
   /// The same category with what is given changed.
   ServiceCategory copyWith({String? label, int? sortOrder, bool? retired, ServiceActivity? activity}) => ServiceCategory(

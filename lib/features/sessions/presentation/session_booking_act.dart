@@ -21,9 +21,10 @@ String sessionWhenText(AppFormat format, BookableSession session, {DateShape day
     '${format.dates(day).format(format.wall(session.startsAt))}, '
     '${format.time(session.startsAt)}–${format.time(session.endsAt)}';
 
-/// Who leads the class of [offer], or that nobody of them agreed to be named; in the words of its [activity], if any.
+/// Who leads the class of [offer], or that nobody of them agreed to be named; after its [activity]'s word for a teacher
+/// when everybody named is one.
 String classLeadersText(AppLocalizations l10n, ClassOffer offer, {ActivityWords? activity}) =>
-    activityLeaderText(l10n, activity, offer.leaders) ??
+    activityLeaderText(l10n, offer.onlyTeachersNamed ? activity : null, offer.leaders) ??
     (offer.leaders.isEmpty ? l10n.sessionBookingTeacherNotNamed : leaderNamesJoined(l10n, offer.leaders));
 
 /// The class of [offer] in words a screen reader says with each act: its name, day, time, room and who leads it.

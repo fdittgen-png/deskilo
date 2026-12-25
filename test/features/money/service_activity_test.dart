@@ -26,7 +26,26 @@ class _Recorded extends InMemoryServiceCategories {
   }
 }
 
+/// A category that says [activity] of itself.
+ServiceCategory _saying(ServiceActivity activity) =>
+    ServiceCategory(id: 'c', code: 'c', label: 'C', sortOrder: 0, retired: false, activity: activity);
+
 void main() {
+  test('any part of the sheet filled in makes a category an activity; lists that were not read do not', () {
+    for (final (part, activity) in const [
+      ('a kind', ServiceActivity(variant: 'languages')),
+      ('a word', ServiceActivity(words: {'en': {'sessionPractitionersTitle': 'Tutors'}})),
+      ('a rule', ServiceActivity(rules: {ActivityRule.waitingList: false})),
+      ('a room', ServiceActivity(roomIds: {'r1'})),
+      ('a teacher', ServiceActivity(practitionerIds: {'p1'})),
+    ]) {
+      expect(_saying(activity).isActivity, isTrue, reason: part);
+    }
+    expect(_saying(const ServiceActivity()).isActivity, isFalse);
+    expect(_saying(const ServiceActivity(words: {'en': {}})).isActivity, isFalse);
+    expect(_saying(const ServiceActivity(roomIds: null, practitionerIds: null)).isActivity, isFalse);
+  });
+
   const held = ServiceActivity(
     variant: 'languages',
     words: {
