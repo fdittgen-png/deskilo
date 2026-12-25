@@ -8,6 +8,7 @@ test/lint/business_date_source_test.dart
 test/lint/business_literals_census_test.dart
 test/lint/code_health_test.dart
 test/lint/command_boilerplate_test.dart
+test/lint/controlled_fields_test.dart
 test/lint/country_literals_test.dart
 test/lint/data_names_test.dart
 test/lint/dead_code_test.dart
@@ -27,6 +28,7 @@ test/lint/generic_error_test.dart
 test/lint/guide_webmcp_test.dart
 test/lint/help_generated_test.dart
 test/lint/json_decoding_test.dart
+test/lint/l10n_audit_test.dart
 test/lint/layering_test.dart
 test/lint/lint_sources_test.dart
 test/lint/master_upgrade_fixtures_test.dart
@@ -61,6 +63,6 @@ test/lint/test_inventory_test.dart
 test/lint/unknown_wire_value_test.dart
 test/lint/unreached_files_test.dart
 test/lint/user_guide_test.dart
+test/lint/window_class_test.dart
 test/lint/wire_literal_compare_test.dart
 test/lint/workspace_export_coverage_test.dart
-test/lint/window_class_test.dart

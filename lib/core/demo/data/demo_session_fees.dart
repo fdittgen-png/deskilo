@@ -2,7 +2,7 @@
 //
 // The fees of freelance teachers in every Demo business, answered in memory: what the sessions given, the engagements
 // and the suppliers of the open business say, and a bill that is one of its own purchases. Studio Brighton starts with a
-// statement; every other business starts with none.
+// statement, and its classes are worth what the sales behind it say; every other business starts with none.
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show SupplierStatus;
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -13,6 +13,7 @@ import '../routing/demo_routing_features.dart';
 import '../seed/demo_course_features.dart';
 import '../seed/demo_session_seed.dart';
 import '../seed/demo_studio_fees.dart';
+import '../seed/demo_studio_history_money.dart' show demoStudioHistoryOf;
 import '../seed/purchasing/demo_purchasing_domain.dart';
 import 'demo_money.dart';
 import 'purchase_repository.dart';
@@ -102,12 +103,12 @@ Override demoSessionFeesOverride(DemoMoney Function(Ref ref) money) => sessionFe
   final suppliers = ref.watch(supplierRepositoryProvider) as FakeSupplierRepository;
   final engagements = ref.watch(practitionerEngagementReaderProvider) as InMemoryPractitionerEngagements;
   final practitioners = demoSessionPractitioners[workspaceId] ?? const <SessionPractitioner>[];
-  final studio = workspaceId == demoStudioSpaceId;
-  DateTime today() => demoDateOf(owner.clock());
+  // the years behind the studio: null in every other business, which gave no session anybody is paid for
+  final years = workspaceId == demoStudioSpaceId ? demoStudioHistoryOf(owner) : null;
   final books = FeeBooks(
     currency: workspace?.currencyCode ?? 'EUR',
-    today: today,
-    sessions: () => studio ? demoStudioGivenSessions(today()) : const [],
+    today: () => years?.today ?? demoDateOf(owner.clock()),
+    sessions: () => years == null ? const [] : demoStudioGivenSessions(years),
     engagements: () => engagements.held(workspaceId),
     suppliers: () => [
       for (final s in suppliers.suppliers)
@@ -121,21 +122,13 @@ Override demoSessionFeesOverride(DemoMoney Function(Ref ref) money) => sessionFe
       for (final p in practitioners)
         if (me != null && p.memberId == me) p.id,
     },
+    worthOf: (id) =>
+        years == null ? (minor: 0, missing: const [FeeWorthGap.unreadable]) : demoStudioSessionWorth(years, id),
   );
   return InMemorySessionFees(
     books,
     mayRead: held.contains(WorkspacePermission.managePurchases) && held.contains(WorkspacePermission.viewFinances),
     // nothing is kept for a business that is not known yet
-    store: workspace == null ? null : _feesKept[owner] ??= studio ? _studioFees(books, today()) : SessionFeeStore(),
+    store: workspace == null ? null : _feesKept[owner] ??= years == null ? SessionFeeStore() : demoStudioFees(years),
   );
 });
-
-/// What Studio Brighton starts with: Emil's fee and his statement of last month.
-SessionFeeStore _studioFees(FeeBooks books, DateTime today) => SessionFeeStore([demoStudioFeeRule(today)])
-  ..keepConfirmed(
-    books,
-    supplierId: demoStudioEmilSupplier.id,
-    month: demoStudioFeeMonth(today),
-    confirmedAt: DateTime(today.year, today.month),
-    documentId: demoStudioFeeBillId,
-  );

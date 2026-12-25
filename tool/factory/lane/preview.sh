@@ -94,7 +94,9 @@ rules_red() { # waits for the source rules and the inventory tests and says what
 }
 # 27 of the 44 red previews of 19 to 21 December were a generated file nobody had rebuilt, or the code-health baseline.
 if [ "${PREVIEW_NOREGEN:-0}" != 1 ]; then
-  bash "$T/regen.sh" "$mb" || { echo "preview: nothing dispatched; commit what regen.sh rebuilt (or fix what it names), then run this again" >&2; exit 4; }
+  bash "$T/regen.sh" "$mb"; g=$?
+  case $g in (0) ;; (75|99) echo "preview: no room for the generators on this Mac: no verdict, nothing dispatched; run this again" >&2; exit 75 ;;
+    (*) echo "preview: nothing dispatched; commit what regen.sh rebuilt (or fix what it names), then run this again" >&2; exit 4 ;; esac
 fi
 sha=$(git rev-parse HEAD)
 if ! tl=$(BASE=$mb HEAD=$sha bash scripts/tool_lines_check.sh 2>&1); then

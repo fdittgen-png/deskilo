@@ -35139,7 +35139,7 @@ abstract class AppLocalizations {
   /// A guide step on the page of one record, while none is open; the kind comes from the page.
   ///
   /// In en, this message translates to:
-  /// **'Open the {kind, select, absence{absence} bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.'**
+  /// **'Open the {kind, select, absence{absence} bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} recurringCost{recurring cost} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.'**
   String guideHostOpenRecord(String kind);
 
   /// #1867 live guide host
@@ -35307,7 +35307,7 @@ abstract class AppLocalizations {
   /// The page of one record, named after the kind of record it shows.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, absence{Absence} bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}'**
+  /// **'{kind, select, absence{Absence} bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} recurringCost{Recurring cost} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}'**
   String guideRecordKind(String kind);
 
   /// The guides and their editor: guideSecondBody
@@ -77257,6 +77257,12 @@ abstract class AppLocalizations {
   /// **'Per session'**
   String get sessionFeeBasisSession;
 
+  /// how a fee is counted, as a choice: a share of what the class was worth
+  ///
+  /// In en, this message translates to:
+  /// **'Share of the worth'**
+  String get sessionFeeBasisShare;
+
   /// button: makes the bill of a confirmed statement again after it was rejected
   ///
   /// In en, this message translates to:
@@ -77507,6 +77513,42 @@ abstract class AppLocalizations {
   /// **'from {from} to {until}'**
   String sessionFeeFromTo(String from, String until);
 
+  /// in a list: what the worth of a class leaves out
+  ///
+  /// In en, this message translates to:
+  /// **'payments in another currency'**
+  String get sessionFeeGapCurrency;
+
+  /// in a list: what the worth of a class leaves out
+  ///
+  /// In en, this message translates to:
+  /// **'visits by membership'**
+  String get sessionFeeGapMembership;
+
+  /// in a list: what the worth of a class waits for
+  ///
+  /// In en, this message translates to:
+  /// **'places not invoiced yet'**
+  String get sessionFeeGapNotInvoiced;
+
+  /// in a list: a gap a newer server names
+  ///
+  /// In en, this message translates to:
+  /// **'something this version of the app cannot name'**
+  String get sessionFeeGapOther;
+
+  /// in a list: what the worth of a class waits for
+  ///
+  /// In en, this message translates to:
+  /// **'places still to be paid'**
+  String get sessionFeeGapToPay;
+
+  /// in a list: what the worth of a class leaves out
+  ///
+  /// In en, this message translates to:
+  /// **'a sale that cannot be shared out over its classes'**
+  String get sessionFeeGapUnreadable;
+
   /// field: what an adjustment or a correction is for
   ///
   /// In en, this message translates to:
@@ -77705,6 +77747,48 @@ abstract class AppLocalizations {
   /// **'Sessions to settle'**
   String get sessionFeeSettleTitle;
 
+  /// why a class waits: its fee is a share and its worth is not known yet
+  ///
+  /// In en, this message translates to:
+  /// **'What it was worth is not known yet: {what}.'**
+  String sessionFeeSettleWorth(String what);
+
+  /// the rate of a fee by share; {share} is a percentage with its sign
+  ///
+  /// In en, this message translates to:
+  /// **'{share} of what the class was worth'**
+  String sessionFeeShare(String share);
+
+  /// the field for the share, in percent
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get sessionFeeShareField;
+
+  /// below the share field: one worked example
+  ///
+  /// In en, this message translates to:
+  /// **'Of what the class was worth, VAT included. A class worth {worth} at {share} earns {fee}.'**
+  String sessionFeeShareHelper(String worth, String share, String fee);
+
+  /// the share typed is none
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a percentage from 0 to 100, with up to two decimals.'**
+  String get sessionFeeShareMissing;
+
+  /// on a line of a statement: the share and the amount it was reckoned from
+  ///
+  /// In en, this message translates to:
+  /// **'{share} of {worth}, VAT included'**
+  String sessionFeeShareOfWorth(String share, String worth);
+
+  /// below the share field: what the teacher will read when a share is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'The teacher sees on their statement what each of these classes was worth.'**
+  String get sessionFeeShareRead;
+
   /// the state of a confirmed statement whose bill is approved
   ///
   /// In en, this message translates to:
@@ -77794,6 +77878,53 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bring up to date'**
   String get sessionFeeUpdate;
+
+  /// below sessionFeeWorthTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Their statement is confirmed and stays as it is. Nothing is corrected until you take a difference over.'**
+  String get sessionFeeWorthHint;
+
+  /// the wording filled in for the correction; at most 120 characters
+  ///
+  /// In en, this message translates to:
+  /// **'The class was worth {now} instead of {then}'**
+  String sessionFeeWorthLabel(String then, String now);
+
+  /// on the correction sheet: the class was settled elsewhere meanwhile
+  ///
+  /// In en, this message translates to:
+  /// **'This class no longer needs a correction.'**
+  String get sessionFeeWorthSettled;
+
+  /// opens the correction, filled in
+  ///
+  /// In en, this message translates to:
+  /// **'Take the difference over'**
+  String get sessionFeeWorthTake;
+
+  /// one class whose worth changed: both worths and both fees
+  ///
+  /// In en, this message translates to:
+  /// **'Worth {then} then, {now} now. Fee {paid} then, {fee} now.'**
+  String sessionFeeWorthThenNow(
+    String then,
+    String now,
+    String paid,
+    String fee,
+  );
+
+  /// above the confirmed classes whose worth changed since
+  ///
+  /// In en, this message translates to:
+  /// **'Classes whose worth changed'**
+  String get sessionFeeWorthTitle;
+
+  /// on a line of a statement: what the worth leaves out; {what} is a list of the names below
+  ///
+  /// In en, this message translates to:
+  /// **'Not in it: {what}'**
+  String sessionFeeWorthWithout(String what);
 
   /// the empty table of the fee statements: no supplier sends a teacher
   ///
