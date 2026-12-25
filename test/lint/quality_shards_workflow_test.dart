@@ -47,6 +47,24 @@ const _timeouts = {
   coreShard: '40',
 };
 
+/// The cap of the five longest shards when every file runs alone (the nightly, or a dispatch with bundle=off): on a
+/// slow day (25 December 2026) the caps above cut three of them off before their last files, and the other two came
+/// close. Every other run keeps [_timeouts].
+const _aloneTimeouts = {
+  gateShard: '60',
+  moneyShard: '60',
+  money2Shard: '60',
+  restShard: '60',
+  coreShard: '60',
+};
+
+/// What the workflow says for the cap of [shard]: one number, or one for files that run alone and one for bundles.
+String _timeoutOf(String shard) {
+  final alone = _aloneTimeouts[shard];
+  if (alone == null) return _timeouts[shard]!;
+  return "\${{ (github.event_name == 'schedule' || inputs.bundle == 'off') && $alone || ${_timeouts[shard]} }}";
+}
+
 /// Every job with a database of its own, each stood down by the verdict of its
 /// group ([DatabaseJobs]).
 const _databaseJobs = [
@@ -85,7 +103,7 @@ void main() {
         isNot(contains('cp coverage/lcov.info')),
         reason: 'the runner writes shard/lcov.info (the union of both runs)',
       );
-      expect('${job['timeout-minutes']}', _timeouts[shard], reason: shard);
+      expect('${job['timeout-minutes']}', _timeoutOf(shard), reason: shard);
       final uploads = [
         for (final s in job['steps'] as YamlList)
           if ('${(s as YamlMap)['uses']}'.startsWith('actions/upload-artifact'))
