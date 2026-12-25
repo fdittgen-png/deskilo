@@ -29,6 +29,7 @@ import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/presentation/bi_print_strings_l10n.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/bi_export_sheet.dart';
 import 'package:deskilo/features/workspace/providers/bi_providers.dart';
+import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/workbook_export_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -139,7 +140,7 @@ class _Rights extends Notifier<Set<WorkspacePermission>> {
 final _rights = NotifierProvider<_Rights, Set<WorkspacePermission>>(_Rights.new);
 
 /// Opens the export of the page showing the week grouped by service, and takes its preview as a CSV.
-Future<(ProviderContainer, List<String>)> _open(WidgetTester tester, {double width = 768}) async {
+Future<(ProviderContainer, List<String>)> _open(WidgetTester tester, {double width = 768, bool preview = true}) async {
   tester.view
     ..physicalSize = Size(width, 2400)
     ..devicePixelRatio = 1;
@@ -150,7 +151,16 @@ Future<(ProviderContainer, List<String>)> _open(WidgetTester tester, {double wid
       overrides: [
         ...standardTestOverrides(clock: FixedClock(_now)),
         myPermissionsProvider.overrideWith((ref) => ref.watch(_rights)),
-        enabledFeaturesSyncProvider.overrideWithValue(const {WorkspaceFeature.dataExport}),
+        enabledFeaturesSyncProvider.overrideWithValue({
+          WorkspaceFeature.workspaceOverview,
+          WorkspaceFeature.sessions,
+          if (preview) WorkspaceFeature.dataExport else WorkspaceFeature.pdfExport,
+        }),
+        biBatchReaderProvider.overrideWithValue(const FanOutBatchReader(UnavailableKpiRepository(), null, null, _read)),
+        fileSaverProvider.overrideWithValue(({required bytes, required fileName}) async {
+          saved.add(fileName);
+          return fileName;
+        }),
         biExportRepositoryProvider.overrideWithValue(_exports()),
         fileDeliveryModeProvider.overrideWithValue(FileDeliveryMode.direct),
         typedFileSaverProvider.overrideWithValue(({required bytes, required fileName}) async {
@@ -175,7 +185,7 @@ Future<(ProviderContainer, List<String>)> _open(WidgetTester tester, {double wid
     ),
   );
   await tester.pumpAndSettle();
-  for (final key in ['bi-export-report', 'bi-export-take']) {
+  for (final key in [if (preview) ...['bi-export-report', 'bi-export-take']]) {
     await tester.tap(find.byKey(ValueKey(key)));
     await tester.pumpAndSettle();
   }
@@ -250,6 +260,22 @@ void main() {
       expect(saved.single, contains('-analytics-week-27-2026-jun-29-jul-5-'));
     });
   }
+
+  testWidgets("the page's own PDF holds the five cards of a week, none left out, and is named by it", (tester) async {
+    final (_, saved) = await _open(tester, preview: false);
+    await tester.runAsync(() async {
+      await tester.tap(find.byKey(const ValueKey('bi-export-pdf')));
+      for (var i = 0; i < 100 && saved.isEmpty; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        await tester.pump();
+      }
+    });
+    await tester.pumpAndSettle();
+    expect(saved.single, endsWith('-analytics-week-27-2026-jun-29-jul-5.pdf'));
+    for (var left = 1; left <= 5; left++) {
+      expect(find.text(AppLocalizationsEn().biCardsUnavailable(left)), findsNothing);
+    }
+  });
 
   for (final gone in [WorkspacePermission.viewRoster, WorkspacePermission.exportData]) {
     testWidgets('${gone.name} taken away after the preview: nothing is written, and nothing is read again', (tester) async {
