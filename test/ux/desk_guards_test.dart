@@ -59,8 +59,12 @@ void main() {
       const SizedBox(
         width: 1200,
         child: Text(
+          // long enough to wrap here in a real font too: one that an earlier file loaded stays for the whole process
           'A sentence as wide as the window, with nothing to '
-          'hold it to a reading measure, running on and on and on.',
+          'hold it to a reading measure, running on and on and on, '
+          'past the end of the first line and well into the next, '
+          'and from there still further, because nobody gave it a '
+          'width at which a person can comfortably read it.',
         ),
       ),
     );
