@@ -1,0 +1,130 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// How the five figures of the classes held are said: their titles, how each is counted, why there is none, and the names
+// of the parts they are cut into.
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../domain/bi_result.dart';
+import '../../domain/kpi_classes.dart';
+import '../../domain/kpi_sessions.dart';
+import '../../providers/bi_session_reader.dart';
+import 'bi_module_section.dart';
+import 'bi_overview_views.dart' show overviewCountCell;
+
+/// The words one of these figures takes from the language.
+typedef _Words = String Function(AppLocalizations l10n);
+
+/// The answer behind [m]; null for a measure of another kind.
+SessionMeasure? _behind(BiMeasure m) => switch (m.detail) {
+  final SessionMeasure s => s,
+  _ => null,
+};
+
+/// What changes the meaning of [m], the weightiest first: that there is none and why, attendance nobody marked, a period
+/// that is still running. [marks] is true for the figures made from attendance.
+List<String> _meaning(BiMeasure m, AppLocalizations l10n, {required bool marks}) => [
+  if (m.reasons.contains('nothing_offered'))
+    l10n.biSessionsNothingHeld
+  else if (marks && m.denominator == 0)
+    l10n.biSessionsNothingMarked,
+  if (marks && m.denominator != 0 && m.reasons.contains('attendance_open')) l10n.biSessionsAttendanceOpen,
+  if (m.reasons.contains('period_not_over')) l10n.biFinancePartial,
+];
+
+/// How many classes stand behind a count: "in 5 classes".
+String _inClasses(BiMeasure m, AppLocalizations l10n, String locale) => switch (_behind(m)?.figures) {
+  SessionKpiFigures(:final sessions) when sessions > 0 => l10n.biSessionsInClasses(sessions),
+  _ => '',
+};
+
+/// The name of the part [row] in the reader's language; null leaves the name the business gave it.
+String? _partName(BiRow row, AppLocalizations l10n, String locale) {
+  if (row.key == SessionKpiQuery.others) return l10n.biSessionsOthers;
+  final cut = _behind(row.current)?.answer.cut;
+  if (row.key == SessionKpiQuery.noRoom) {
+    return cut == SessionKpiDimension.practitioner ? l10n.biSessionsNoTeacher : l10n.biSessionsNoRoom;
+  }
+  final number = int.tryParse(row.key);
+  if (number == null) return null;
+  return switch (cut) {
+    // 1 January 2024 was a Monday
+    SessionKpiDimension.weekday => DateFormat.EEEE(locale).format(DateTime(2024, 1, number)),
+    SessionKpiDimension.hour => DateFormat.j(locale).format(DateTime(2024, 1, 1, number)),
+    _ => null,
+  };
+}
+
+/// The lines under a cut by teacher: that small groups are not shown one by one, and that a class of two stands twice.
+Widget _cutLines(BuildContext context, BiResult result) {
+  final answer = _behind(result.total.current)?.answer;
+  final l10n = context.l10n;
+  final small = Theme.of(context).textTheme.bodySmall;
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      if (answer != null && answer.reasons.contains('group_too_small'))
+        Text(l10n.biSessionsFewCustomers, key: const ValueKey('bi-sessions-few'), style: small),
+      if (answer != null && answer.partsOverlap)
+        Text(l10n.biSessionsTwoTeachers, key: const ValueKey('bi-sessions-two'), style: small),
+    ],
+  );
+}
+
+/// The view of one of the five figures under [title], explained by [counted].
+BiModuleView _view(
+  _Words title,
+  _Words counted, {
+  required String Function(num? value, String locale, String? currency) value,
+  required String Function(BiMeasure m, AppLocalizations l10n, String locale) basis,
+  bool marks = false,
+}) => BiModuleView(
+  title: title,
+  value: value,
+  basis: basis,
+  note: (m, l10n, locale) => _meaning(m, l10n, marks: marks).firstOrNull,
+  counted: (m, l10n, locale) => [..._meaning(m, l10n, marks: marks).skip(1), counted(l10n)],
+  details: (m, l10n, format) => const [],
+  action: _cutLines,
+  rowLabel: _partName,
+);
+
+/// The views of the five figures, by module.
+final sessionModuleViews = <String, BiModuleView>{
+  fillRateKpiId: _view(
+    (l10n) => l10n.biSessionsFillRate,
+    (l10n) => l10n.biSessionsFillRateCounted,
+    value: biPercentCell,
+    basis: (m, l10n, locale) =>
+        (m.denominator ?? 0) == 0 ? '' : l10n.biSessionsPlacesTaken('${m.numerator}', '${m.denominator}'),
+  ),
+  attendanceKpiId: _view(
+    (l10n) => l10n.biSessionsAttendance,
+    (l10n) => l10n.biSessionsAttendanceCounted,
+    value: biPercentCell,
+    marks: true,
+    basis: (m, l10n, locale) =>
+        (m.denominator ?? 0) == 0 ? '' : l10n.biSessionsCame('${m.numerator}', '${m.denominator}'),
+  ),
+  noShowsKpiId: _view(
+    (l10n) => l10n.biSessionsNoShows,
+    (l10n) => l10n.biSessionsNoShowsCounted,
+    value: overviewCountCell,
+    marks: true,
+    basis: _inClasses,
+  ),
+  lateCancellationsKpiId: _view(
+    (l10n) => l10n.biSessionsLate,
+    (l10n) => l10n.biSessionsLateCounted,
+    value: overviewCountCell,
+    basis: _inClasses,
+  ),
+  waitingLengthKpiId: _view(
+    (l10n) => l10n.biSessionsWaiting,
+    (l10n) => l10n.biSessionsWaitingCounted,
+    value: overviewCountCell,
+    basis: _inClasses,
+  ),
+};

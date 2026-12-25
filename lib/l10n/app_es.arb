@@ -2563,7 +2563,10 @@
   "biDepreciationIncomplete": "Ningún valor contable confirmado cubre exactamente estos meses: la amortización es desconocida, nunca 0.",
   "biDepreciationNoCash": "Una amortización no mueve dinero.",
   "biDepreciationTitle": "Amortización contable (registrada)",
+  "biDimensionHour": "Hora del día",
   "biDimensionLevel": "Planta",
+  "biDimensionTeacher": "Profesor",
+  "biDimensionWeekday": "Día de la semana",
   "biEditorAddPage": "Añadir una página",
   "@biEditorAddPage": {
     "description": "#2580 BI report editor"
@@ -3874,6 +3877,27 @@
   "@biSeatReserved": {
     "description": "Business analytics dashboard: biSeatReserved"
   },
+  "biSessionsAttendance": "Asistencia",
+  "biSessionsAttendanceCounted": "Personas que vinieron ÷ personas con asistencia marcada, en las clases terminadas.",
+  "biSessionsAttendanceOpen": "La asistencia no está marcada en todas partes.",
+  "biSessionsCame": "Vinieron {came} de {marked} personas",
+  "biSessionsFewCustomers": "Las cifras de pocos clientes no se muestran una por una.",
+  "biSessionsFillRate": "Ocupación de las clases",
+  "biSessionsFillRateCounted": "Plazas ocupadas ÷ plazas ofrecidas, en las clases terminadas. Una plaza cuenta como ocupada si alguien la tenía al empezar, viniera o no, o si la canceló tarde y nadie la tomó.",
+  "biSessionsInClasses": "{count, plural, one{en {count} clase} other{en {count} clases}}",
+  "biSessionsLate": "Cancelaciones tardías",
+  "biSessionsLateCounted": "Las cancelaciones tardías cuya plaza nadie tomó, sumadas en las clases terminadas.",
+  "biSessionsNoRoom": "Sin sala",
+  "biSessionsNoShows": "No vinieron",
+  "biSessionsNoShowsCounted": "Las personas marcadas como ausentes, sumadas en las clases terminadas.",
+  "biSessionsNoTeacher": "Sin profesor",
+  "biSessionsNothingHeld": "No hubo ninguna clase en este período: no hay nada que contar, no es 0.",
+  "biSessionsNothingMarked": "No hay asistencia marcada en las clases de este período.",
+  "biSessionsOthers": "Otros",
+  "biSessionsPlacesTaken": "{taken} de {offered} plazas ocupadas",
+  "biSessionsTwoTeachers": "Una clase dada por dos profesores figura en ambos: las filas suman más que el total.",
+  "biSessionsWaiting": "Aún en espera al empezar",
+  "biSessionsWaitingCounted": "Las personas aún en lista de espera al empezar la clase, sumadas en las clases terminadas.",
   "biShareByLevel": "Tiempo reservado por planta",
   "@biShareByLevel": {
     "description": "Business analytics dashboard: biShareByLevel"

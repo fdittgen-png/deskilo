@@ -2563,7 +2563,10 @@
   "biDepreciationIncomplete": "Aucune valeur comptable confirmée ne couvre exactement ces mois : l'amortissement est inconnu, jamais 0.",
   "biDepreciationNoCash": "Un amortissement ne déplace pas d'argent.",
   "biDepreciationTitle": "Amortissements comptables (enregistrés)",
+  "biDimensionHour": "Heure de la journée",
   "biDimensionLevel": "Niveau",
+  "biDimensionTeacher": "Enseignant",
+  "biDimensionWeekday": "Jour de la semaine",
   "biEditorAddPage": "Ajouter une page",
   "@biEditorAddPage": {
     "description": "#2580 BI report editor"
@@ -3874,6 +3877,27 @@
   "@biSeatReserved": {
     "description": "Business analytics dashboard: biSeatReserved"
   },
+  "biSessionsAttendance": "Présence",
+  "biSessionsAttendanceCounted": "Personnes venues ÷ personnes dont la présence est notée, sur les cours terminés.",
+  "biSessionsAttendanceOpen": "La présence n'est pas notée partout.",
+  "biSessionsCame": "{came} personnes venues sur {marked}",
+  "biSessionsFewCustomers": "Les chiffres de quelques clients ne sont pas montrés un par un.",
+  "biSessionsFillRate": "Remplissage des cours",
+  "biSessionsFillRateCounted": "Places prises ÷ places offertes, sur les cours terminés. Une place est prise si quelqu'un l'avait au début, venu ou non, ou l'a annulée tard sans que personne ne la reprenne.",
+  "biSessionsInClasses": "{count, plural, one{sur {count} cours} other{sur {count} cours}}",
+  "biSessionsLate": "Annulations tardives",
+  "biSessionsLateCounted": "Les annulations tardives dont personne n'a repris la place, additionnées sur les cours terminés.",
+  "biSessionsNoRoom": "Sans salle",
+  "biSessionsNoShows": "Absents",
+  "biSessionsNoShowsCounted": "Les personnes notées absentes, additionnées sur les cours terminés.",
+  "biSessionsNoTeacher": "Sans enseignant",
+  "biSessionsNothingHeld": "Aucun cours n'a eu lieu sur cette période : il n'y a rien à compter, ce n'est pas 0.",
+  "biSessionsNothingMarked": "Aucune présence n'est notée pour les cours de cette période.",
+  "biSessionsOthers": "Autres",
+  "biSessionsPlacesTaken": "{taken} places prises sur {offered}",
+  "biSessionsTwoTeachers": "Un cours donné par deux enseignants figure sous les deux : les lignes dépassent donc le total.",
+  "biSessionsWaiting": "Encore en attente au début",
+  "biSessionsWaitingCounted": "Les personnes encore sur la liste d'attente au début du cours, additionnées sur les cours terminés.",
   "biShareByLevel": "Temps réservé par étage",
   "@biShareByLevel": {
     "description": "Business analytics dashboard: biShareByLevel"

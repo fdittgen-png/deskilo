@@ -58,11 +58,14 @@ BiModule? biModuleOf(String? metricId) =>
     biModules.where((m) => m.id == metricId).firstOrNull;
 
 /// The groupings [module] answers in a report: the dimensions its metric
-/// declares that the module can actually group by.
+/// declares that the module can actually group by, of those a report and its export carry ([_reportDimensions]).
 Set<String> biDimensionsOf(BiModule module) => {
   for (final d in module.metric.dimensions)
-    if (module.groupings.contains(d)) d,
+    if (_reportDimensions.contains(d) && module.groupings.contains(d)) d,
 };
+
+/// The groupings a report has a filter and an export for. The cuts of the classes are read on the analysis page only.
+const _reportDimensions = {'level'};
 
 /// #4418 -- whether [module]'s figure is a percentage (its metric's `unit`).
 bool biIsPercent(BiModule module) => module.metric.unit == 'percent';

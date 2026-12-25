@@ -59,7 +59,7 @@ final class BiModuleResultProvider
   }
 }
 
-String _$biModuleResultHash() => r'62577ac77e6b7aaa2f2569c3fec69d93034acf03';
+String _$biModuleResultHash() => r'c9de9e15a10dd05f3c6054f9ad9410d18265aa24';
 
 final class BiModuleResultFamily extends $Family
     with
@@ -163,7 +163,7 @@ final class BiModuleSeriesProvider
   }
 }
 
-String _$biModuleSeriesHash() => r'9ba117fa8d48021ebe520b875468969bcdc15df0';
+String _$biModuleSeriesHash() => r'8bd3edfcc605516ff9cc93291631b5249dc4431c';
 
 /// The module's own figure for each of the [count] periods ending at
 /// [end], oldest first, in one read however many periods there are. A period
@@ -278,7 +278,7 @@ final class BiWindowedSeriesProvider
   }
 }
 
-String _$biWindowedSeriesHash() => r'31bad750627c1629e891b3107f78fec4afaefed5';
+String _$biWindowedSeriesHash() => r'73048b4aa0d24b4cb384af6bf246f11bfa6d14be';
 
 /// The whole answers of [figure]'s function for the [count] periods ending at
 /// [end], oldest first: one read, shared by every module drawn from them.

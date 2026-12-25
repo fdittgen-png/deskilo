@@ -6,5 +6,29 @@
   "biEditorBasisSessionTime": "par heure du cours",
   "@biEditorBasisSessionTime": {
     "description": "The same in the report editor, after the name of a figure"
-  }
+  },
+  "biDimensionWeekday": "Jour de la semaine",
+  "biDimensionHour": "Heure de la journée",
+  "biDimensionTeacher": "Enseignant",
+  "biSessionsFillRate": "Remplissage des cours",
+  "biSessionsAttendance": "Présence",
+  "biSessionsNoShows": "Absents",
+  "biSessionsLate": "Annulations tardives",
+  "biSessionsWaiting": "Encore en attente au début",
+  "biSessionsFillRateCounted": "Places prises ÷ places offertes, sur les cours terminés. Une place est prise si quelqu'un l'avait au début, venu ou non, ou l'a annulée tard sans que personne ne la reprenne.",
+  "biSessionsAttendanceCounted": "Personnes venues ÷ personnes dont la présence est notée, sur les cours terminés.",
+  "biSessionsNoShowsCounted": "Les personnes notées absentes, additionnées sur les cours terminés.",
+  "biSessionsLateCounted": "Les annulations tardives dont personne n'a repris la place, additionnées sur les cours terminés.",
+  "biSessionsWaitingCounted": "Les personnes encore sur la liste d'attente au début du cours, additionnées sur les cours terminés.",
+  "biSessionsPlacesTaken": "{taken} places prises sur {offered}",
+  "biSessionsCame": "{came} personnes venues sur {marked}",
+  "biSessionsInClasses": "{count, plural, one{sur {count} cours} other{sur {count} cours}}",
+  "biSessionsNothingHeld": "Aucun cours n'a eu lieu sur cette période : il n'y a rien à compter, ce n'est pas 0.",
+  "biSessionsNothingMarked": "Aucune présence n'est notée pour les cours de cette période.",
+  "biSessionsAttendanceOpen": "La présence n'est pas notée partout.",
+  "biSessionsOthers": "Autres",
+  "biSessionsNoRoom": "Sans salle",
+  "biSessionsNoTeacher": "Sans enseignant",
+  "biSessionsFewCustomers": "Les chiffres de quelques clients ne sont pas montrés un par un.",
+  "biSessionsTwoTeachers": "Un cours donné par deux enseignants figure sous les deux : les lignes dépassent donc le total."
 }

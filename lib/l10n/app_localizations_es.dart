@@ -5457,7 +5457,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get biDepreciationTitle => 'Amortización contable (registrada)';
 
   @override
+  String get biDimensionHour => 'Hora del día';
+
+  @override
   String get biDimensionLevel => 'Planta';
+
+  @override
+  String get biDimensionTeacher => 'Profesor';
+
+  @override
+  String get biDimensionWeekday => 'Día de la semana';
 
   @override
   String get biEditorAddPage => 'Añadir una página';
@@ -6757,6 +6766,91 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biSeatReserved => 'Reservado';
+
+  @override
+  String get biSessionsAttendance => 'Asistencia';
+
+  @override
+  String get biSessionsAttendanceCounted =>
+      'Personas que vinieron ÷ personas con asistencia marcada, en las clases terminadas.';
+
+  @override
+  String get biSessionsAttendanceOpen =>
+      'La asistencia no está marcada en todas partes.';
+
+  @override
+  String biSessionsCame(String came, String marked) {
+    return 'Vinieron $came de $marked personas';
+  }
+
+  @override
+  String get biSessionsFewCustomers =>
+      'Las cifras de pocos clientes no se muestran una por una.';
+
+  @override
+  String get biSessionsFillRate => 'Ocupación de las clases';
+
+  @override
+  String get biSessionsFillRateCounted =>
+      'Plazas ocupadas ÷ plazas ofrecidas, en las clases terminadas. Una plaza cuenta como ocupada si alguien la tenía al empezar, viniera o no, o si la canceló tarde y nadie la tomó.';
+
+  @override
+  String biSessionsInClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'en $count clases',
+      one: 'en $count clase',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get biSessionsLate => 'Cancelaciones tardías';
+
+  @override
+  String get biSessionsLateCounted =>
+      'Las cancelaciones tardías cuya plaza nadie tomó, sumadas en las clases terminadas.';
+
+  @override
+  String get biSessionsNoRoom => 'Sin sala';
+
+  @override
+  String get biSessionsNoShows => 'No vinieron';
+
+  @override
+  String get biSessionsNoShowsCounted =>
+      'Las personas marcadas como ausentes, sumadas en las clases terminadas.';
+
+  @override
+  String get biSessionsNoTeacher => 'Sin profesor';
+
+  @override
+  String get biSessionsNothingHeld =>
+      'No hubo ninguna clase en este período: no hay nada que contar, no es 0.';
+
+  @override
+  String get biSessionsNothingMarked =>
+      'No hay asistencia marcada en las clases de este período.';
+
+  @override
+  String get biSessionsOthers => 'Otros';
+
+  @override
+  String biSessionsPlacesTaken(String taken, String offered) {
+    return '$taken de $offered plazas ocupadas';
+  }
+
+  @override
+  String get biSessionsTwoTeachers =>
+      'Una clase dada por dos profesores figura en ambos: las filas suman más que el total.';
+
+  @override
+  String get biSessionsWaiting => 'Aún en espera al empezar';
+
+  @override
+  String get biSessionsWaitingCounted =>
+      'Las personas aún en lista de espera al empezar la clase, sumadas en las clases terminadas.';
 
   @override
   String get biShareByLevel => 'Tiempo reservado por planta';

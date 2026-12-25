@@ -28,6 +28,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
 import '../../domain/bi_saved_view.dart';
+import '../../domain/workspace_permission.dart';
 import '../../providers/bi_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/bi_export_sheet.dart';
@@ -159,6 +160,7 @@ class BiScreen extends ConsumerWidget {
                   query: query,
                   modules: modules,
                   today: today,
+                  showsPeople: ref.watch(myPermissionsProvider).contains(WorkspacePermission.viewPersonalData),
                   onChanged: ask,
                   cardTitle: (id) => biModuleViews[id]?.title(l10n) ?? id,
                 ),

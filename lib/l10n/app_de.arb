@@ -2563,7 +2563,10 @@
   "biDepreciationIncomplete": "Keine bestätigten Buchwerte decken genau diese Monate ab: die Abschreibung ist unbekannt, nie 0.",
   "biDepreciationNoCash": "Eine Abschreibung bewegt kein Geld.",
   "biDepreciationTitle": "Bilanzielle Abschreibungen (erfasst)",
+  "biDimensionHour": "Uhrzeit",
   "biDimensionLevel": "Ebene",
+  "biDimensionTeacher": "Lehrkraft",
+  "biDimensionWeekday": "Wochentag",
   "biEditorAddPage": "Seite hinzufügen",
   "@biEditorAddPage": {
     "description": "#2580 BI report editor"
@@ -3874,6 +3877,27 @@
   "@biSeatReserved": {
     "description": "Business analytics dashboard: biSeatReserved"
   },
+  "biSessionsAttendance": "Anwesenheit",
+  "biSessionsAttendanceCounted": "Erschienene ÷ Personen mit erfasster Anwesenheit, über die beendeten Kurse.",
+  "biSessionsAttendanceOpen": "Die Anwesenheit ist nicht überall erfasst.",
+  "biSessionsCame": "{came} von {marked} Personen erschienen",
+  "biSessionsFewCustomers": "Zahlen zu wenigen Kunden werden nicht einzeln gezeigt.",
+  "biSessionsFillRate": "Auslastung der Kurse",
+  "biSessionsFillRateCounted": "Belegte Plätze ÷ angebotene Plätze, über die beendeten Kurse. Ein Platz gilt als belegt, wenn ihn bei Beginn jemand hatte, ob erschienen oder nicht, oder wenn jemand spät abgesagt und niemand ihn übernommen hat.",
+  "biSessionsInClasses": "{count, plural, one{in {count} Kurs} other{in {count} Kursen}}",
+  "biSessionsLate": "Spät abgesagt",
+  "biSessionsLateCounted": "Die späten Absagen, deren Platz niemand übernommen hat, summiert über die beendeten Kurse.",
+  "biSessionsNoRoom": "Ohne Raum",
+  "biSessionsNoShows": "Nicht erschienen",
+  "biSessionsNoShowsCounted": "Die als nicht erschienen erfassten Personen, summiert über die beendeten Kurse.",
+  "biSessionsNoTeacher": "Ohne Lehrkraft",
+  "biSessionsNothingHeld": "In diesem Zeitraum fand kein Kurs statt, es gibt also nichts zu zählen: Das ist nicht 0.",
+  "biSessionsNothingMarked": "Für die Kurse dieses Zeitraums ist keine Anwesenheit erfasst.",
+  "biSessionsOthers": "Übrige",
+  "biSessionsPlacesTaken": "{taken} von {offered} Plätzen belegt",
+  "biSessionsTwoTeachers": "Ein von zwei Lehrkräften gegebener Kurs steht bei beiden, die Zeilen ergeben also mehr als die Summe.",
+  "biSessionsWaiting": "Bei Beginn noch auf der Warteliste",
+  "biSessionsWaitingCounted": "Die Personen, die bei Kursbeginn noch auf der Warteliste standen, summiert über die beendeten Kurse.",
   "biShareByLevel": "Reservierte Zeit je Ebene",
   "@biShareByLevel": {
     "description": "Business analytics dashboard: biShareByLevel"

@@ -4,6 +4,8 @@ import '../../../core/trace/trace_logger.dart';
 import '../domain/bi_batch.dart';
 import '../domain/bi_windowed_figure.dart';
 import '../domain/kpi_contract.dart';
+import '../domain/kpi_session_sales.dart';
+import '../domain/kpi_sessions.dart';
 
 /// Reads the whole answer of one function for whole months, on its own.
 typedef WindowedFigureReader = Future<Object> Function(
@@ -13,15 +15,24 @@ typedef WindowedFigureReader = Future<Object> Function(
   required String toMonth,
 });
 
+/// Reads the five figures of the classes that start in `[from, to)`, on their own.
+typedef SessionFiguresReader = Future<SessionsHeldKpi> Function(
+  String workspaceId, {
+  required DateTime from,
+  required DateTime to,
+  required SessionKpiQuery query,
+});
+
 /// The batch for readers that only know one figure at a time: each request
 /// is asked on its own, a failure is that request's alone, a refusal refuses
 /// the batch. No snapshot guarantee — only the server's batch has one.
 class FanOutBatchReader implements KpiBatchReader {
-  const FanOutBatchReader(this._seat, [this._finance, this._windowed]);
+  const FanOutBatchReader(this._seat, [this._finance, this._windowed, this._sessions]);
 
   final KpiRepository _seat;
   final FinanceKpiRepository? _finance;
   final WindowedFigureReader? _windowed;
+  final SessionFiguresReader? _sessions;
 
   @override
   Future<List<BiBatchEntry>> read(
@@ -40,8 +51,12 @@ class FanOutBatchReader implements KpiBatchReader {
         );
         return BiBatchEntry.seat(r.key, k);
       }
-      // The classes held have no single-figure reader: the Demo answers that they are not available here yet.
-      if (r.sessions != null) {
+      if (r.sessions case final query?) {
+        final sessions = _sessions;
+        if (sessions != null && !isSessionSalesKpi(r.metricId)) {
+          return BiBatchEntry.windowed(r.key, await sessions(workspaceId, from: r.from!, to: r.to!, query: query));
+        }
+        // the amounts of the classes have no reader here
         return BiBatchEntry.failed(r.key, code: PgCode.featureNotSupported, message: 'not available here yet');
       }
       if ((r.figure, _windowed) case (final figure?, final windowed?)) {

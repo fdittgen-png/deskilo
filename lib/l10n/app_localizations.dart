@@ -7995,11 +7995,29 @@ abstract class AppLocalizations {
   /// **'Book depreciation (recorded)'**
   String get biDepreciationTitle;
 
+  /// A cut of the figures on classes
+  ///
+  /// In en, this message translates to:
+  /// **'Hour of the day'**
+  String get biDimensionHour;
+
   /// #1923 B Web-BI toolbar and module section
   ///
   /// In en, this message translates to:
   /// **'Level'**
   String get biDimensionLevel;
+
+  /// A cut of the figures on classes, offered to who may see people
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get biDimensionTeacher;
+
+  /// A cut of the figures on classes
+  ///
+  /// In en, this message translates to:
+  /// **'Day of the week'**
+  String get biDimensionWeekday;
 
   /// #2580 BI report editor
   ///
@@ -10039,6 +10057,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reserved'**
   String get biSeatReserved;
+
+  /// Title of an analysis card
+  ///
+  /// In en, this message translates to:
+  /// **'Who came'**
+  String get biSessionsAttendance;
+
+  /// How attendance is counted
+  ///
+  /// In en, this message translates to:
+  /// **'People who came ÷ people whose attendance is marked, over the classes that are over.'**
+  String get biSessionsAttendanceCounted;
+
+  /// Beside a figure on attendance
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance is not marked everywhere.'**
+  String get biSessionsAttendanceOpen;
+
+  /// The two sides of attendance
+  ///
+  /// In en, this message translates to:
+  /// **'{came} of {marked} people came'**
+  String biSessionsCame(String came, String marked);
+
+  /// Under the figures cut by teacher
+  ///
+  /// In en, this message translates to:
+  /// **'Figures of a few customers are not shown one by one.'**
+  String get biSessionsFewCustomers;
+
+  /// Title of an analysis card
+  ///
+  /// In en, this message translates to:
+  /// **'How full the classes were'**
+  String get biSessionsFillRate;
+
+  /// How the fill rate is counted
+  ///
+  /// In en, this message translates to:
+  /// **'Places taken ÷ places offered, over the classes that are over. A place counts as taken when somebody had it at the start, came or not, or cancelled late and nobody took it.'**
+  String get biSessionsFillRateCounted;
+
+  /// How many classes stand behind a count of people
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{in {count} class} other{in {count} classes}}'**
+  String biSessionsInClasses(int count);
+
+  /// Title of an analysis card
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled late'**
+  String get biSessionsLate;
+
+  /// How late cancellations are counted
+  ///
+  /// In en, this message translates to:
+  /// **'The late cancellations whose place nobody took again, added up over the classes that are over.'**
+  String get biSessionsLateCounted;
+
+  /// The row of the classes that take place in no room
+  ///
+  /// In en, this message translates to:
+  /// **'No room'**
+  String get biSessionsNoRoom;
+
+  /// Title of an analysis card
+  ///
+  /// In en, this message translates to:
+  /// **'Did not come'**
+  String get biSessionsNoShows;
+
+  /// How no-shows are counted
+  ///
+  /// In en, this message translates to:
+  /// **'The people marked as not having come, added up over the classes that are over.'**
+  String get biSessionsNoShowsCounted;
+
+  /// The row of the classes nobody is named for
+  ///
+  /// In en, this message translates to:
+  /// **'No teacher'**
+  String get biSessionsNoTeacher;
+
+  /// Why a figure on classes is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No class was held in this period, so there is nothing to count: this is not 0.'**
+  String get biSessionsNothingHeld;
+
+  /// Why a figure on attendance is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No attendance is marked for the classes of this period.'**
+  String get biSessionsNothingMarked;
+
+  /// The row of the teachers whose figures are not shown one by one
+  ///
+  /// In en, this message translates to:
+  /// **'Others'**
+  String get biSessionsOthers;
+
+  /// The two sides of the fill rate
+  ///
+  /// In en, this message translates to:
+  /// **'{taken} of {offered} places taken'**
+  String biSessionsPlacesTaken(String taken, String offered);
+
+  /// Under the figures cut by teacher
+  ///
+  /// In en, this message translates to:
+  /// **'A class given by two teachers stands under both, so the rows add up to more than the total.'**
+  String get biSessionsTwoTeachers;
+
+  /// Title of an analysis card
+  ///
+  /// In en, this message translates to:
+  /// **'Still waiting at the start'**
+  String get biSessionsWaiting;
+
+  /// How the waiting list is counted
+  ///
+  /// In en, this message translates to:
+  /// **'The people still on the waiting list when the class began, added up over the classes that are over.'**
+  String get biSessionsWaitingCounted;
 
   /// Business analytics dashboard: biShareByLevel
   ///

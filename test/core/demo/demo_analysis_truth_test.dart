@@ -14,10 +14,14 @@
 //     operating costs of a month are the operating lines of the documents
 //     the purchases page lists for it, per currency.
 import 'package:deskilo/core/calendar/calendar_item.dart';
+import 'package:deskilo/core/demo/data/demo_class_week.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
+import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/core/demo/seed/demo_studio_history_money.dart';
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/money/application/receivables_answers.dart';
@@ -38,16 +42,20 @@ import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/premises_lease_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/room_rental_providers.dart';
+import 'package:deskilo/features/sessions/domain/session_roster.dart';
+import 'package:deskilo/features/sessions/providers/session_roster_providers.dart';
 import 'package:deskilo/features/workspace/domain/bi_modules.dart';
 import 'package:deskilo/features/workspace/domain/bi_query.dart';
 import 'package:deskilo/features/workspace/domain/bi_result.dart';
 import 'package:deskilo/features/workspace/domain/kpi_contract.dart';
 import 'package:deskilo/features/workspace/domain/kpi_overview.dart';
 import 'package:deskilo/features/workspace/domain/kpi_purchases.dart';
+import 'package:deskilo/features/workspace/domain/kpi_sessions.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/bi_providers.dart';
+import 'package:deskilo/features/workspace/providers/bi_session_reader.dart';
 import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/overview_kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -743,5 +751,49 @@ void main() {
     final (homeCosts, homePeople) = await read('ws-1');
     expect(homeCosts.reasons, isNot(contains('period_not_over')));
     expect(homePeople.quality, contains(KpiQuality.notRecorded));
+  });
+
+  test("Studio Brighton: how full a week was, from the rosters its class pages show", () async {
+    final visit = DemoFixture.build()..revealStudio();
+    final (container, _) = await _open(visit, demoStudioSpaceId);
+    Future<SessionKpiFigures> held(BiGrain grain, String at) async {
+      final read = biModuleResultProvider(
+        demoStudioSpaceId,
+        fillRateKpiId,
+        BiQueryContext(grain: grain, period: BiPeriodRef.fixed(BiPeriod.parse(grain, at)!)),
+      );
+      container.listen(read, (_, _) {});
+      final result = await container.read(read.future);
+      return (result.total.current.detail! as SessionMeasure).figures!;
+    }
+
+    // Monday 27 April to Friday 1 May: 12 + 8 + 12 + 8 + 12 = 52 places. 8 + 6 + 5 + 7 + 3 = 29 came, everybody who had
+    // a place. On Friday one person cancelled late and nobody took the place: 29 + 1 = 30 taken, 57.7 %.
+    final week = await held(BiGrain.week, '2026-W18');
+    ({int numerator, int denominator}) of(String id) => week.amounts[id]!;
+    expect(week.sessions, 5);
+    expect(of(fillRateKpiId), (numerator: 30, denominator: 52));
+    expect(of(attendanceKpiId), (numerator: 29, denominator: 29));
+    expect(week.countOf(noShowsKpiId), 0);
+    expect(week.countOf(lateCancellationsKpiId), 1);
+    expect(week.countOf(waitingLengthKpiId), 0);
+
+    // A whole year against the lists behind it: the places on the rosters, and who waited in vain.
+    final year = await held(BiGrain.year, '2025');
+    final roster = container.read(sessionRosterPortProvider) as DemoSessionRoster;
+    final of2025 = [
+      for (final s in roster.sessions)
+        if (WorkspaceTime.dateOf(s.startsAt).year == 2025) s,
+    ];
+    final waits = demoStudioHistoryOf(visit.space(DemoSpaceKey.studio).money)!.waits;
+    expect(year.sessions, of2025.length);
+    expect(year.amounts[fillRateKpiId]!.denominator, of2025.fold<int>(0, (n, s) => n + s.capacity));
+    expect(
+      year.amounts[attendanceKpiId]!.numerator,
+      of2025.fold<int>(0, (n, s) => n + s.places.where((p) => p.state == RosterPlaceState.attended).length),
+    );
+    final inVain = waits.where((w) => !w.placed && w.held.day.year == 2025).length;
+    expect(inVain, isPositive);
+    expect(year.countOf(waitingLengthKpiId), inVain);
   });
 }

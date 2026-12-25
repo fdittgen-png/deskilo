@@ -15,6 +15,7 @@ import '../domain/kpi_items.dart';
 import '../domain/kpi_overview.dart';
 import '../domain/kpi_purchases.dart';
 import '../domain/kpi_sales.dart';
+import '../domain/kpi_sessions.dart';
 import '../domain/kpi_vendors.dart';
 import 'bi_bank_reader.dart';
 import 'bi_cost_allocation_reader.dart';
@@ -23,6 +24,7 @@ import 'bi_item_reader.dart';
 import 'bi_overview_reader.dart';
 import 'bi_purchase_reader.dart';
 import 'bi_sales_reader.dart';
+import 'bi_session_reader.dart';
 import 'bi_vendor_reader.dart';
 import 'cost_allocation_providers.dart';
 import 'customer_kpi_providers.dart';
@@ -96,5 +98,6 @@ BiMeasure? windowedMeasure(Object? answer, String moduleId, {required String cur
     moduleId,
     currencyCompatible: {for (final a in k.accounts) a.currency}.length == 1,
   ),
+  final SessionsHeldKpi k => sessionMeasure(k, k.whole, moduleId),
   _ => null,
 };

@@ -26,6 +26,7 @@ import '../domain/bi_report_snapshot.dart' show biPeriodMonths;
 import '../domain/bi_result.dart';
 import '../domain/bi_saved_view.dart';
 import '../domain/bi_windowed_figure.dart';
+import '../domain/kpi_classes.dart';
 import '../domain/kpi_contract.dart';
 import 'bi_bank_reader.dart';
 import 'bi_cost_allocation_reader.dart';
@@ -35,6 +36,7 @@ import 'bi_item_reader.dart';
 import 'bi_overview_reader.dart';
 import 'bi_purchase_reader.dart';
 import 'bi_sales_reader.dart';
+import 'bi_session_reader.dart';
 import 'bi_vendor_reader.dart';
 import 'bi_view_actions.dart';
 import 'bi_windowed_reader.dart';
@@ -183,6 +185,7 @@ Future<BiResult> biModuleResult(
       period,
       compared,
     ),
+    _ when heldKpiIds.contains(moduleId) => biSessionResult(ref, workspaceId, moduleId, context, period, compared),
     'finance.cost_allocation' => biCostAllocationResult(
       ref,
       workspaceId,
@@ -226,16 +229,18 @@ Future<BiSeries> biModuleSeries(
   final module = _readable(ref, moduleId);
   final now = ref.read(clockProvider).now();
   final figure = BiWindowedFigure.ofModule(moduleId);
-  final entries = await (figure == null
-      ? _readSeries(
+  final held = heldKpiIds.contains(moduleId);
+  final entries = await (figure == null && !held
+      ? biReadSeries(
           ref,
           workspaceId,
           end,
           count,
           (key, p) => BiBatchRequest.capacity(key: key, from: biInterval(p).from, to: biInterval(p).to),
         )
-      : ref
-            .watch(biWindowedSeriesProvider(workspaceId, figure, end, count).future)
+      : (held
+                ? ref.watch(biSessionsSeriesProvider(workspaceId, end, count).future)
+                : ref.watch(biWindowedSeriesProvider(workspaceId, figure!, end, count).future))
             // A read that failed as a whole is a gap in every period: the
             // page keeps the figure it already shows, with its details.
             .then(
@@ -278,7 +283,7 @@ Future<List<BiBatchEntry>> biWindowedSeries(
   int count,
 ) {
   watchReaderRights(ref);
-  return _readSeries(
+  return biReadSeries(
     ref,
     workspaceId,
     end,
@@ -292,7 +297,7 @@ Future<List<BiBatchEntry>> biWindowedSeries(
 /// [end]. The newest is asked first, because the server answers in order until
 /// its time is spent: what it does not reach is the oldest. Each is keyed by
 /// its place in the series, and answered oldest first, as a series is drawn.
-Future<List<BiBatchEntry>> _readSeries(
+Future<List<BiBatchEntry>> biReadSeries(
   Ref ref,
   String workspaceId,
   BiPeriod end,

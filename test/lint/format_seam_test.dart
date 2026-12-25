@@ -94,7 +94,8 @@ const _allowed = <String, (int, String)>{
     "BI renderers shared by the screens and the printed export: they format in the locale they are handed, and every screen hands them the member's format locale (appFormatOf(context).locale)",
   ),
   'lib/features/workspace/presentation/widgets/bi_dashboard_content.dart': (
-    3,
+    // the fourth is the Monday that labels a week on the axis
+    4,
     "BI renderers shared by the screens and the printed export: they format in the locale they are handed, and every screen hands them the member's format locale (appFormatOf(context).locale)",
   ),
   'lib/features/workspace/presentation/widgets/bi_export.dart': (
@@ -103,6 +104,11 @@ const _allowed = <String, (int, String)>{
   ),
   'lib/features/workspace/presentation/widgets/bi_module_section.dart': (
     3,
+    "BI renderers shared by the screens and the printed export: they format in the locale they are handed, and every screen hands them the member's format locale (appFormatOf(context).locale)",
+  ),
+  'lib/features/workspace/presentation/widgets/bi_session_views.dart': (
+    // the names of the weekdays and of the hours the classes are cut into
+    2,
     "BI renderers shared by the screens and the printed export: they format in the locale they are handed, and every screen hands them the member's format locale (appFormatOf(context).locale)",
   ),
   'lib/features/workspace/presentation/widgets/bi_overview_views.dart': (
@@ -114,7 +120,8 @@ const _allowed = <String, (int, String)>{
     "BI renderers shared by the screens and the printed export: they format in the locale they are handed, and every screen hands them the member's format locale (appFormatOf(context).locale)",
   ),
   'lib/features/workspace/presentation/widgets/bi_toolbar.dart': (
-    1,
+    // the second gives the first and last day of a week beside its number
+    2,
     "BI renderers shared by the screens and the printed export: they format in the locale they are handed, and every screen hands them the member's format locale (appFormatOf(context).locale)",
   ),
   'lib/features/workspace/presentation/widgets/bi_vendor_views.dart': (

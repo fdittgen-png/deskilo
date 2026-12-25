@@ -14,6 +14,8 @@
 // Pure Dart.
 library;
 
+import '../../../core/time/calendar_days.dart';
+import '../../../core/time/iso_week.dart';
 import '../../../core/trace/trace_logger.dart';
 
 /// How long one period is.
@@ -65,7 +67,10 @@ enum BiSort { natural, valueDescending, valueAscending }
 enum BiView { dashboard, table, chart }
 
 /// The dimensions a module may be grouped by. A name, never an id.
-const biDimensions = <String>{'level'};
+const biDimensions = <String>{'level', 'service', 'room', 'weekday', 'hour', biTeacherDimension};
+
+/// The grouping by who gave the class: it names people, so it is offered only to who has the right to them.
+const biTeacherDimension = 'practitioner';
 
 /// One calendar period on the workspace clock: [index] counts from 1
 /// within [year] (month 1–12, quarter 1–4, year always 1). For a week, [year]
@@ -79,43 +84,35 @@ class BiPeriod {
 
   /// The period containing the workspace date [today].
   factory BiPeriod.containing(BiGrain grain, DateTime today) => grain == BiGrain.week
-      ? BiPeriod._week(DateTime.utc(today.year, today.month, today.day))
+      ? BiPeriod._week(today)
       : BiPeriod(grain, today.year, (today.month - 1) ~/ grain.months + 1);
 
-  /// The week [day] is in, [day] being a date at midnight UTC. Its Thursday decides the year, as ISO 8601 has it.
+  /// The week the date [day] is in.
   factory BiPeriod._week(DateTime day) {
-    final thursday = day.add(Duration(days: DateTime.thursday - day.weekday));
-    final days = thursday.difference(DateTime.utc(thursday.year)).inDays;
-    return BiPeriod(BiGrain.week, thursday.year, days ~/ DateTime.daysPerWeek + 1);
+    final (:year, :week) = isoWeekOf(day);
+    return BiPeriod(BiGrain.week, year, week);
   }
-
-  /// How many weeks the ISO year [year] has. 28 December is always in the last one.
-  static int _weeksIn(int year) => BiPeriod._week(DateTime.utc(year, 12, 28)).index;
 
   /// The first day of the period, as a date at midnight UTC: it names a day, not an instant.
-  DateTime get firstDay {
-    if (grain != BiGrain.week) return DateTime.utc(year, startMonth);
-    // 4 January is always in week 1
-    final early = DateTime.utc(year, 1, 4);
-    return early.add(Duration(days: DateTime.monday - early.weekday + (index - 1) * DateTime.daysPerWeek));
-  }
+  DateTime get firstDay =>
+      grain == BiGrain.week ? isoWeekFirstDay(year, index) : DateTime.utc(year, startMonth);
 
   /// [by] periods later (negative: earlier).
   BiPeriod shift(int by) {
-    if (grain == BiGrain.week) return BiPeriod._week(firstDay.add(Duration(days: by * DateTime.daysPerWeek)));
+    if (grain == BiGrain.week) return BiPeriod._week(isoWeekFirstDay(year, index + by));
     final n = year * grain.perYear + (index - 1) + by;
     return BiPeriod(grain, n ~/ grain.perYear, n % grain.perYear + 1);
   }
 
   /// How many periods [other] lies after this one.
   int distanceTo(BiPeriod other) => grain == BiGrain.week
-      ? other.firstDay.difference(firstDay).inDays ~/ DateTime.daysPerWeek
+      ? calendarDaysBetween(firstDay, other.firstDay) ~/ DateTime.daysPerWeek
       : (other.year * grain.perYear + other.index) - (year * grain.perYear + index);
 
   /// The same period one year earlier: the week of the same number for a week. Null for week 53 when the year before has
   /// none; another week is never put in its place.
   BiPeriod? get yearEarlier =>
-      grain == BiGrain.week && index > _weeksIn(year - 1) ? null : BiPeriod(grain, year - 1, index);
+      grain == BiGrain.week && index > isoWeeksIn(year - 1) ? null : BiPeriod(grain, year - 1, index);
 
   /// The first calendar month (1–12) of the period. A week has none and refuses ([BiGrain.months]).
   int get startMonth => (index - 1) * grain.months + 1;
@@ -140,7 +137,7 @@ class BiPeriod {
     if (m == null) return null;
     final year = int.parse(m.group(1)!);
     final index = grain == BiGrain.year ? 1 : int.parse(m.group(2)!);
-    final last = grain == BiGrain.week ? _weeksIn(year) : grain.perYear;
+    final last = grain == BiGrain.week ? isoWeeksIn(year) : grain.perYear;
     if (year < 2000 || year > 2999 || index < 1 || index > last) {
       return null;
     }

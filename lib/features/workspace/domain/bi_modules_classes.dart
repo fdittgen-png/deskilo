@@ -5,11 +5,18 @@
 library;
 
 import 'bi_modules.dart';
+import 'bi_query.dart';
 import 'kpi_classes.dart';
 import 'workspace_feature.dart';
 import 'workspace_permission.dart';
 
-/// The places booked in the coming days, and the passes that end soon.
+/// The lengths of period the figures on the classes held answer: an exact interval, so a week too.
+const _heldGrains = {BiGrain.week, BiGrain.month, BiGrain.quarter, BiGrain.year};
+
+/// How the classes held are cut: the names of the server.
+const _heldCuts = {'service', 'room', 'weekday', 'hour', biTeacherDimension};
+
+/// The places booked in the coming days, the passes that end soon, and how full the classes held were.
 const classBiModules = <BiModule>[
   BiModule(
     id: classPlacesKpiId,
@@ -26,5 +33,50 @@ const classBiModules = <BiModule>[
     alsoRequires: {WorkspaceFeature.sessions, WorkspaceFeature.sessionPasses},
     permissions: {WorkspacePermission.viewAnalytics, WorkspacePermission.manageServices},
     drill: BiDrill(route: '/bi/passes', permission: WorkspacePermission.manageServices, fromTile: true),
+  ),
+  BiModule(
+    id: fillRateKpiId,
+    area: BiArea.capacity,
+    feature: WorkspaceFeature.workspaceOverview,
+    alsoRequires: {WorkspaceFeature.sessions},
+    permissions: {WorkspacePermission.viewAnalytics, WorkspacePermission.viewRoster},
+    grains: _heldGrains,
+    groupings: _heldCuts,
+  ),
+  BiModule(
+    id: attendanceKpiId,
+    area: BiArea.capacity,
+    feature: WorkspaceFeature.workspaceOverview,
+    alsoRequires: {WorkspaceFeature.sessions},
+    permissions: {WorkspacePermission.viewAnalytics, WorkspacePermission.viewRoster},
+    grains: _heldGrains,
+    groupings: _heldCuts,
+  ),
+  BiModule(
+    id: noShowsKpiId,
+    area: BiArea.capacity,
+    feature: WorkspaceFeature.workspaceOverview,
+    alsoRequires: {WorkspaceFeature.sessions},
+    permissions: {WorkspacePermission.viewAnalytics, WorkspacePermission.viewRoster},
+    grains: _heldGrains,
+    groupings: _heldCuts,
+  ),
+  BiModule(
+    id: lateCancellationsKpiId,
+    area: BiArea.capacity,
+    feature: WorkspaceFeature.workspaceOverview,
+    alsoRequires: {WorkspaceFeature.sessions},
+    permissions: {WorkspacePermission.viewAnalytics, WorkspacePermission.viewRoster},
+    grains: _heldGrains,
+    groupings: _heldCuts,
+  ),
+  BiModule(
+    id: waitingLengthKpiId,
+    area: BiArea.capacity,
+    feature: WorkspaceFeature.workspaceOverview,
+    alsoRequires: {WorkspaceFeature.sessions},
+    permissions: {WorkspacePermission.viewAnalytics, WorkspacePermission.viewRoster},
+    grains: _heldGrains,
+    groupings: _heldCuts,
   ),
 ];
