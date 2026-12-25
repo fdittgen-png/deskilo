@@ -57155,30 +57155,58 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String setupValueZoneCity(String zone) {
-    String _temp0 = intl.Intl.selectLogic(zone, {
-      'Rome': 'Rome',
-      'Vienna': 'Vienna',
-      'Brussels': 'Brussels',
-      'Paris': 'Paris',
-      'Berlin': 'Berlin',
-      'London': 'London',
-      'Zurich': 'Zurich',
-      'Lisbon': 'Lisbon',
-      'Athens': 'Athens',
-      'Copenhagen': 'Copenhagen',
-      'Prague': 'Prague',
-      'Warsaw': 'Warsaw',
-      'Bucharest': 'Bucharest',
-      'Dublin': 'Dublin',
-      'Luxembourg': 'Luxembourg',
-      'Amsterdam': 'Amsterdam',
-      'Stockholm': 'Stockholm',
-      'Tokyo': 'Tokyo',
-      'other': '$zone',
-    });
-    return '$_temp0';
-  }
+  String get setupZoneCityAmsterdam => 'Amsterdam';
+
+  @override
+  String get setupZoneCityAthens => 'Athens';
+
+  @override
+  String get setupZoneCityBerlin => 'Berlin';
+
+  @override
+  String get setupZoneCityBrussels => 'Brussels';
+
+  @override
+  String get setupZoneCityBucharest => 'Bucharest';
+
+  @override
+  String get setupZoneCityCopenhagen => 'Copenhagen';
+
+  @override
+  String get setupZoneCityDublin => 'Dublin';
+
+  @override
+  String get setupZoneCityLisbon => 'Lisbon';
+
+  @override
+  String get setupZoneCityLondon => 'London';
+
+  @override
+  String get setupZoneCityLuxembourg => 'Luxembourg';
+
+  @override
+  String get setupZoneCityParis => 'Paris';
+
+  @override
+  String get setupZoneCityPrague => 'Prague';
+
+  @override
+  String get setupZoneCityRome => 'Rome';
+
+  @override
+  String get setupZoneCityStockholm => 'Stockholm';
+
+  @override
+  String get setupZoneCityTokyo => 'Tokyo';
+
+  @override
+  String get setupZoneCityVienna => 'Vienna';
+
+  @override
+  String get setupZoneCityWarsaw => 'Warsaw';
+
+  @override
+  String get setupZoneCityZurich => 'Zurich';
 
   @override
   String get shellBarHiddenAnnounce => 'Navigation bar hidden';

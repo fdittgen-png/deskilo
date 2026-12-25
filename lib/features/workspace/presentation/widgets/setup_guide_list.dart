@@ -157,17 +157,17 @@ class _GuideList extends ConsumerWidget {
                 )),
                 _fold(context, ref, (id: 'done', open: false, title: l10n.setupGuideDone, steps: plan.done)),
                 const SizedBox(height: AppSpacing.sm),
-                for (final (address, icon, label) in [
-                  ('levels', Icons.tune_outlined, l10n.setupLevelsTitle),
-                  ('launch', Icons.fact_check_outlined, l10n.setupCheckAndGoLive),
+                for (final (page, icon, label) in [
+                  (Routes.setupLevels, Icons.tune_outlined, l10n.setupLevelsTitle),
+                  (Routes.setupLaunch, Icons.fact_check_outlined, l10n.setupCheckAndGoLive),
                 ])
                   ListTile(
-                    key: ValueKey('setup-guide-$address'),
+                    key: ValueKey('setup-guide-${_addressOf(page)}'),
                     contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
                     leading: Icon(icon),
                     title: Text(label),
-                    selected: beside?.open == address,
-                    onTap: () => _openPage(context, address),
+                    selected: beside?.open == _addressOf(page),
+                    onTap: () => _openPage(context, page),
                   ),
                 SetupNoInvoicingBanner(reload: reload),
                 SampleDataCard(workspaceId: workspaceId),
@@ -239,10 +239,13 @@ class _GuideList extends ConsumerWidget {
     await openStepScreen(container, GoRouter.of(context), step: step.step, route: step.route);
   }
 
-  /// Opens the guide's page at [address], beside the list or over it.
-  Future<void> _openPage(BuildContext context, String address) async {
-    if (beside case final pane?) return pane.onOpen(address);
-    await context.push('${Routes.setup}/$address');
+  /// The address of [page] under the guide: `launch` for `/setup/launch`.
+  static String _addressOf(String page) => page.substring('${Routes.setup}/'.length);
+
+  /// Opens [page], one of the guide's own: beside the list, or over it.
+  Future<void> _openPage(BuildContext context, String page) async {
+    if (beside case final pane?) return pane.onOpen(_addressOf(page));
+    await context.push(page);
     if (context.mounted) await reload();
   }
 }

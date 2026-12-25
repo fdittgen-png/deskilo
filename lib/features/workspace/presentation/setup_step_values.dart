@@ -10,6 +10,7 @@ import '../../../core/i18n/country_names.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../l10n/dictionary_labels.dart';
 import '../domain/setup_status.dart';
 import '../domain/setup_step_id.dart';
 import '../domain/workspace.dart';
@@ -37,7 +38,7 @@ String? setupStepValueOf(BuildContext context, WidgetRef ref, SetupStepStatus st
 String _basicsValue(AppLocalizations l10n, Workspace workspace) => l10n.setupValueBasics(
   localizedCountryName(l10n, workspace.countryCode),
   workspace.currencyCode,
-  l10n.setupValueZoneCity(workspace.timezone.split('/').last.replaceAll('_', ' ')),
+  l10n.setupZoneCity(workspace.timezone.split('/').last.replaceAll('_', ' ')),
 );
 
 /// The open days, and with bookable places the working day; null until both are read.

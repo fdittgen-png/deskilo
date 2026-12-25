@@ -15,6 +15,8 @@ class SetupGuideScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: pageBar(context, title: context.l10n.setupGuideTitle),
-    body: const SetupGuideList(),
+    // Built when it is first drawn: under a step opened by its address the list
+    // was never laid out, and an arrow key measures every control there is.
+    body: LayoutBuilder(builder: (context, _) => const SetupGuideList()),
   );
 }

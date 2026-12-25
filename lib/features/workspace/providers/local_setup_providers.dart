@@ -45,18 +45,23 @@ Future<List<LocalSlot>> workspaceLocalSlots(Ref ref, String workspaceId) async =
 @riverpod
 Future<SetupStatus> workspaceSetupStatus(Ref ref, String workspaceId) async {
   final repository = ref.watch(localSetupRepositoryProvider);
+  // Reaching the goal is no save of the setup: the first invoice or the first
+  // booking is what ends the banner. Both are heard while the status is read,
+  // since nobody knows the goal yet; then only the one of the goal ahead, so a
+  // busy business does not read its setup again with every document.
+  var heard = {for (final goal in SetupGoal.values) _tableOf(goal)};
+  for (final table in heard) {
+    ref.listen(attentionChangeProvider(table), (_, _) {
+      if (heard.contains(table)) ref.invalidateSelf();
+    });
+  }
   final status = await repository.setupStatus(workspaceId);
+  heard = {
+    if (status.firstGoal case final first? when !first.reached) _tableOf(first.goal),
+  };
   // Whoever asked, a page of the setup or What needs you, the answer kept
   // before no longer stands; What needs you marks it again from this one.
-  if (ref.mounted) {
-    ref.read(finishedSetupProvider).known = false;
-    // Reaching the goal is no save of the setup: the first invoice or the
-    // first booking is what ends the banner. Heard only until then, so a busy
-    // business does not read its setup again with every document.
-    if (status.firstGoal case final first? when !first.reached) {
-      ref.listen(attentionChangeProvider(_tableOf(first.goal)), (_, _) => ref.invalidateSelf());
-    }
-  }
+  if (ref.mounted) ref.read(finishedSetupProvider).known = false;
   return status;
 }
 

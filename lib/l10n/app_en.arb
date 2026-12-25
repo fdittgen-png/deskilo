@@ -74887,14 +74887,77 @@
       }
     }
   },
-  "setupValueZoneCity": "{zone, select, Rome{Rome} Vienna{Vienna} Brussels{Brussels} Paris{Paris} Berlin{Berlin} London{London} Zurich{Zurich} Lisbon{Lisbon} Athens{Athens} Copenhagen{Copenhagen} Prague{Prague} Warsaw{Warsaw} Bucharest{Bucharest} Dublin{Dublin} Luxembourg{Luxembourg} Amsterdam{Amsterdam} Stockholm{Stockholm} Tokyo{Tokyo} other{{zone}}}",
-  "@setupValueZoneCity": {
-    "description": "The city of a time zone in the language of the person; other cities stay as the zone names them.",
-    "placeholders": {
-      "zone": {
-        "type": "String"
-      }
-    }
+  "setupZoneCityAmsterdam": "Amsterdam",
+  "@setupZoneCityAmsterdam": {
+    "description": "The city of the time zone Europe/Amsterdam, as the person's language writes it."
+  },
+  "setupZoneCityAthens": "Athens",
+  "@setupZoneCityAthens": {
+    "description": "The city of the time zone Europe/Athens, as the person's language writes it."
+  },
+  "setupZoneCityBerlin": "Berlin",
+  "@setupZoneCityBerlin": {
+    "description": "The city of the time zone Europe/Berlin, as the person's language writes it."
+  },
+  "setupZoneCityBrussels": "Brussels",
+  "@setupZoneCityBrussels": {
+    "description": "The city of the time zone Europe/Brussels, as the person's language writes it."
+  },
+  "setupZoneCityBucharest": "Bucharest",
+  "@setupZoneCityBucharest": {
+    "description": "The city of the time zone Europe/Bucharest, as the person's language writes it."
+  },
+  "setupZoneCityCopenhagen": "Copenhagen",
+  "@setupZoneCityCopenhagen": {
+    "description": "The city of the time zone Europe/Copenhagen, as the person's language writes it."
+  },
+  "setupZoneCityDublin": "Dublin",
+  "@setupZoneCityDublin": {
+    "description": "The city of the time zone Europe/Dublin, as the person's language writes it."
+  },
+  "setupZoneCityLisbon": "Lisbon",
+  "@setupZoneCityLisbon": {
+    "description": "The city of the time zone Europe/Lisbon, as the person's language writes it."
+  },
+  "setupZoneCityLondon": "London",
+  "@setupZoneCityLondon": {
+    "description": "The city of the time zone Europe/London, as the person's language writes it."
+  },
+  "setupZoneCityLuxembourg": "Luxembourg",
+  "@setupZoneCityLuxembourg": {
+    "description": "The city of the time zone Europe/Luxembourg, as the person's language writes it."
+  },
+  "setupZoneCityParis": "Paris",
+  "@setupZoneCityParis": {
+    "description": "The city of the time zone Europe/Paris, as the person's language writes it."
+  },
+  "setupZoneCityPrague": "Prague",
+  "@setupZoneCityPrague": {
+    "description": "The city of the time zone Europe/Prague, as the person's language writes it."
+  },
+  "setupZoneCityRome": "Rome",
+  "@setupZoneCityRome": {
+    "description": "The city of the time zone Europe/Rome, as the person's language writes it."
+  },
+  "setupZoneCityStockholm": "Stockholm",
+  "@setupZoneCityStockholm": {
+    "description": "The city of the time zone Europe/Stockholm, as the person's language writes it."
+  },
+  "setupZoneCityTokyo": "Tokyo",
+  "@setupZoneCityTokyo": {
+    "description": "The city of the time zone Asia/Tokyo, as the person's language writes it."
+  },
+  "setupZoneCityVienna": "Vienna",
+  "@setupZoneCityVienna": {
+    "description": "The city of the time zone Europe/Vienna, as the person's language writes it."
+  },
+  "setupZoneCityWarsaw": "Warsaw",
+  "@setupZoneCityWarsaw": {
+    "description": "The city of the time zone Europe/Warsaw, as the person's language writes it."
+  },
+  "setupZoneCityZurich": "Zurich",
+  "@setupZoneCityZurich": {
+    "description": "The city of the time zone Europe/Zurich, as the person's language writes it."
   },
   "shellBarHiddenAnnounce": "Navigation bar hidden",
   "@shellBarHiddenAnnounce": {

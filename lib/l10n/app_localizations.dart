@@ -88129,11 +88129,113 @@ abstract class AppLocalizations {
   /// **'Usual values: {value}'**
   String setupValueUsualWith(String value);
 
-  /// The city of a time zone in the language of the person; other cities stay as the zone names them.
+  /// The city of the time zone Europe/Amsterdam, as the person's language writes it.
   ///
   /// In en, this message translates to:
-  /// **'{zone, select, Rome{Rome} Vienna{Vienna} Brussels{Brussels} Paris{Paris} Berlin{Berlin} London{London} Zurich{Zurich} Lisbon{Lisbon} Athens{Athens} Copenhagen{Copenhagen} Prague{Prague} Warsaw{Warsaw} Bucharest{Bucharest} Dublin{Dublin} Luxembourg{Luxembourg} Amsterdam{Amsterdam} Stockholm{Stockholm} Tokyo{Tokyo} other{{zone}}}'**
-  String setupValueZoneCity(String zone);
+  /// **'Amsterdam'**
+  String get setupZoneCityAmsterdam;
+
+  /// The city of the time zone Europe/Athens, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Athens'**
+  String get setupZoneCityAthens;
+
+  /// The city of the time zone Europe/Berlin, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Berlin'**
+  String get setupZoneCityBerlin;
+
+  /// The city of the time zone Europe/Brussels, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Brussels'**
+  String get setupZoneCityBrussels;
+
+  /// The city of the time zone Europe/Bucharest, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Bucharest'**
+  String get setupZoneCityBucharest;
+
+  /// The city of the time zone Europe/Copenhagen, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Copenhagen'**
+  String get setupZoneCityCopenhagen;
+
+  /// The city of the time zone Europe/Dublin, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Dublin'**
+  String get setupZoneCityDublin;
+
+  /// The city of the time zone Europe/Lisbon, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Lisbon'**
+  String get setupZoneCityLisbon;
+
+  /// The city of the time zone Europe/London, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'London'**
+  String get setupZoneCityLondon;
+
+  /// The city of the time zone Europe/Luxembourg, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Luxembourg'**
+  String get setupZoneCityLuxembourg;
+
+  /// The city of the time zone Europe/Paris, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Paris'**
+  String get setupZoneCityParis;
+
+  /// The city of the time zone Europe/Prague, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Prague'**
+  String get setupZoneCityPrague;
+
+  /// The city of the time zone Europe/Rome, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Rome'**
+  String get setupZoneCityRome;
+
+  /// The city of the time zone Europe/Stockholm, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Stockholm'**
+  String get setupZoneCityStockholm;
+
+  /// The city of the time zone Asia/Tokyo, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Tokyo'**
+  String get setupZoneCityTokyo;
+
+  /// The city of the time zone Europe/Vienna, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Vienna'**
+  String get setupZoneCityVienna;
+
+  /// The city of the time zone Europe/Warsaw, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Warsaw'**
+  String get setupZoneCityWarsaw;
+
+  /// The city of the time zone Europe/Zurich, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Zurich'**
+  String get setupZoneCityZurich;
 
   /// Screen-reader announcement when the bar is swiped away (#1173)
   ///

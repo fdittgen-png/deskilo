@@ -373,7 +373,7 @@ final class WorkspaceSetupStatusProvider
 }
 
 String _$workspaceSetupStatusHash() =>
-    r'883014d15356aabe04b95b47cffe003a7eb519a5';
+    r'b035c0333bf5b49b454774c183cf1b1a45154a10';
 
 /// #2869 — the setup guide's status: every step and the four milestones.
 
