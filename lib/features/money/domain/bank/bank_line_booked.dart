@@ -209,8 +209,20 @@ class BankLastTime {
   final String categoryCode;
   final String category;
 
-  /// Whether one press may do the same again: the category of a cost is still in use.
-  bool get canRepeat => kind != BankEntryKind.cost || categoryId != null;
+  /// The category of the cost was retired since: it is named, and another one is chosen.
+  bool get isRetired => kind == BankEntryKind.cost && categoryId == null;
+
+  /// Whether one press may do the same again: a cost whose category is still in use, an income, or a kind of set aside a
+  /// person still chooses and that says enough without a note.
+  bool get canRepeat => switch (kind) {
+    BankEntryKind.cost => categoryId != null,
+    BankEntryKind.income => true,
+    BankEntryKind.fee => false,
+    null => switch (setAside) {
+      BankSetAsideKind.private || BankSetAsideKind.ownTransfer || BankSetAsideKind.tax => true,
+      _ => false,
+    },
+  };
 }
 
 /// The words of [text] two movements are compared by: its letters alone, without digits, dates and signs; empty when

@@ -94,17 +94,28 @@ bool _isBookedAlone(StoredBankLine line) =>
 /// What [entry] was booked as: the name of its category in the reader's language, or interest and other income.
 String bankEntryName(AppLocalizations l10n, BankLineEntry entry) => entry.kind == BankEntryKind.income
     ? l10n.bankEntryIncome
-    : expenseCategoryName(
-        l10n,
-        ExpenseCategory(
-          id: entry.categoryId ?? '',
-          code: entry.categoryCode,
-          label: BuiltInExpenseCategory.codes.contains(entry.category) ? '' : entry.category,
-          sortOrder: 0,
-          builtIn: false,
-          retired: false,
-        ),
-      );
+    : _filedName(l10n, id: entry.categoryId, code: entry.categoryCode, filed: entry.category);
+
+/// What an equal movement ended as last time: the category of its cost, interest and other income, or the kind it was set
+/// aside as.
+String bankLastTimeName(AppLocalizations l10n, BankLastTime last) => switch (last) {
+  BankLastTime(:final setAside?) => bankSetAsideKindLabel(l10n, setAside),
+  BankLastTime(kind: BankEntryKind.income) => l10n.bankEntryIncome,
+  _ => _filedName(l10n, id: last.categoryId, code: last.categoryCode, filed: last.category),
+};
+
+/// The name of a category as it was [filed] with an entry, in the reader's language where the app brings the category.
+String _filedName(AppLocalizations l10n, {required String? id, required String code, required String filed}) => expenseCategoryName(
+  l10n,
+  ExpenseCategory(
+    id: id ?? '',
+    code: code,
+    label: BuiltInExpenseCategory.codes.contains(filed) ? '' : filed,
+    sortOrder: 0,
+    builtIn: false,
+    retired: false,
+  ),
+);
 
 /// Why the open [line] waits, with the note when there is one; null when nobody put it aside to clarify.
 String? bankToClarifyLabel(AppLocalizations l10n, StoredBankLine line) {

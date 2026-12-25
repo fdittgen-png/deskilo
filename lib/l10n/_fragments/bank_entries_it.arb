@@ -14,5 +14,8 @@
   "bankEntryUndoBody": "Una registrazione contraria dello stesso giorno lo toglie dalla contabilità e il movimento è di nuovo da trattare. Entrambe le registrazioni e il motivo restano conservati.",
   "bankEntryUndoReasonRequired": "Indichi perché viene annullato.",
   "bankEntryUndone": "Annullato. Il movimento è di nuovo da trattare.",
-  "refusalBankFeeNeeded": "I pagamenti o il ricavo di questo movimento richiedono questa commissione: ne annulli prima uno. Nulla è stato modificato."
+  "refusalBankFeeNeeded": "I pagamenti o il ricavo di questo movimento richiedono questa commissione: ne annulli prima uno. Nulla è stato modificato.",
+  "bankLastTime": "Come l’ultima volta ({day}): {what}",
+  "bankLastTimeRetired": "L’ultima volta ({day}): {what}. Questa categoria non è più in uso: ne scelga un’altra.",
+  "bankLastTimeSetAside": "Mettere da parte {amount} come {what}"
 }

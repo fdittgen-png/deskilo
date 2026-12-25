@@ -62,6 +62,7 @@ class BankLineAsk {
     this.canMatch = true,
     this.credit,
     this.recurring,
+    this.before,
   });
 
   final BankImportCommands commands;
@@ -80,6 +81,9 @@ class BankLineAsk {
   /// The way to a new recurring cost; null when the person may not enter one.
   final RecurringCostFlow? recurring;
 
+  /// What an equal movement ended as last time; null when nothing is offered.
+  final BankEndBefore? before;
+
   StoredBankLine get line => item.line;
 
   /// What the undoing of an entry of the movement needs.
@@ -94,6 +98,7 @@ class BankLineAsk {
     bills: bills,
     canMatch: canMatch,
     recurring: recurring,
+    before: before,
   );
 }
 
@@ -101,16 +106,28 @@ class BankLineAsk {
 /// decided nothing (or went to Invoices).
 Future<Future<void> Function()?> askBankLineDecision(BuildContext context, BankLineAsk ask) async {
   final line = ask.line;
-  // What was booked from the movement is seen first, and undone there; only what is left of it goes on.
-  if (line.booked.entries.isNotEmpty && ask.proposed == null && !_showsAllocations(line)) {
-    if (!await showBankLineEntries(context, line: line, undoing: ask.undoing) || !context.mounted) return null;
-  }
+  if (ask.before?.pressed ?? false) return _askEnds(context, ask);
+  if (!await _goesOnFromEntries(context, ask) || !context.mounted) return null;
   final refund = await _askSupplierRefund(context, ask);
   if (refund.decided || !context.mounted) return refund.write;
   final proposed = await _askProposals(context, ask);
   if (proposed.decided || !context.mounted) return proposed.write;
   // An invoice chosen beside the movement at the desk is matched at once.
   if (_showsAllocations(line) && ask.proposed == null) return _askAllocated(context, ask);
+  return _askByStatus(context, ask);
+}
+
+/// Whether the decision goes on: what was booked from the movement is seen first, and undone there. Where it paid
+/// invoices too, their breakdown shows both.
+Future<bool> _goesOnFromEntries(BuildContext context, BankLineAsk ask) async =>
+    ask.line.booked.entries.isEmpty ||
+    ask.proposed != null ||
+    _showsAllocations(ask.line) ||
+    await showBankLineEntries(context, line: ask.line, undoing: ask.undoing);
+
+/// What is decided for the line of [ask] where it stands, once nothing else was proposed or shown for it.
+Future<Future<void> Function()?> _askByStatus(BuildContext context, BankLineAsk ask) async {
+  final line = ask.line;
   switch (line.status) {
     case BankLineStatus.review:
       final duplicate = await showBankReviewDialog(context);
@@ -413,8 +430,8 @@ Future<Future<void> Function()?> _askEnds(BuildContext context, BankLineAsk ask)
     line: line,
     commands: commands,
     page: ask.page,
-    workspaceId: workspaceId,
-    canRecordBill: (ask.bills?.canRecordBill ?? false) && workspaceId.isNotEmpty,
+    business: (workspaceId: workspaceId, canRecordBill: (ask.bills?.canRecordBill ?? false) && workspaceId.isNotEmpty),
+    before: ask.before,
   );
   if (chosen == null || !context.mounted) return null;
   final requestId = newRequestId();

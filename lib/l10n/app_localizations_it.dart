@@ -3924,6 +3924,21 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String bankLastTime(String day, String what) {
+    return 'Come l’ultima volta ($day): $what';
+  }
+
+  @override
+  String bankLastTimeRetired(String day, String what) {
+    return 'L’ultima volta ($day): $what. Questa categoria non è più in uso: ne scelga un’altra.';
+  }
+
+  @override
+  String bankLastTimeSetAside(String amount, String what) {
+    return 'Mettere da parte $amount come $what';
+  }
+
+  @override
   String bankLineAllocated(int count, String allocated, String credit) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

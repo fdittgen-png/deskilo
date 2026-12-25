@@ -5820,6 +5820,24 @@ abstract class AppLocalizations {
   /// **'{imported} The file itself could not be kept. Import the same file again to keep it.'**
   String bankImportedOriginalLost(String imported);
 
+  /// On an open bank movement: what an equal one was booked or set aside as; {day} arrives formatted, {what} is its category, that it was an income, or the kind it was set aside as.
+  ///
+  /// In en, this message translates to:
+  /// **'As last time ({day}): {what}'**
+  String bankLastTime(String day, String what);
+
+  /// On an open bank movement when the category of the equal one is retired; {day} arrives formatted, {what} is the name of the category.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time ({day}): {what}. This category is no longer in use: choose another one.'**
+  String bankLastTimeRetired(String day, String what);
+
+  /// The button that sets a bank movement aside as an equal one was last time; {amount} arrives formatted, {what} is the kind, such as Tax or Private.
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside {amount} as {what}'**
+  String bankLastTimeSetAside(String amount, String what);
+
   /// Movement status: money in that paid several invoices, or left a credit. count is the number of invoices, allocated what they took together, credit what is still credit; both are formatted amounts.
   ///
   /// In en, this message translates to:

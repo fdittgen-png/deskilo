@@ -90,5 +90,41 @@
   "refusalBankFeeNeeded": "The payments or the income of this movement need this fee: undo one of them first. Nothing was changed.",
   "@refusalBankFeeNeeded": {
     "description": "Refusal DKB04 when the fee the bank kept of money in is undone while payments or an income of the same movement use its amount."
+  },
+  "bankLastTime": "As last time ({day}): {what}",
+  "@bankLastTime": {
+    "description": "On an open bank movement: what an equal one was booked or set aside as; {day} arrives formatted, {what} is its category, that it was an income, or the kind it was set aside as.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankLastTimeRetired": "Last time ({day}): {what}. This category is no longer in use: choose another one.",
+  "@bankLastTimeRetired": {
+    "description": "On an open bank movement when the category of the equal one is retired; {day} arrives formatted, {what} is the name of the category.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankLastTimeSetAside": "Set aside {amount} as {what}",
+  "@bankLastTimeSetAside": {
+    "description": "The button that sets a bank movement aside as an equal one was last time; {amount} arrives formatted, {what} is the kind, such as Tax or Private.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -14,5 +14,8 @@
   "bankEntryUndoBody": "Un asiento contrario del mismo día lo retira de la contabilidad, y el movimiento vuelve a estar pendiente. Ambos asientos y el motivo quedan registrados.",
   "bankEntryUndoReasonRequired": "Indique por qué se deshace.",
   "bankEntryUndone": "Deshecho. El movimiento vuelve a estar pendiente.",
-  "refusalBankFeeNeeded": "Los pagos o el ingreso de este movimiento necesitan esta comisión: deshaga primero uno de ellos. No se cambió nada."
+  "refusalBankFeeNeeded": "Los pagos o el ingreso de este movimiento necesitan esta comisión: deshaga primero uno de ellos. No se cambió nada.",
+  "bankLastTime": "Como la última vez ({day}): {what}",
+  "bankLastTimeRetired": "La última vez ({day}): {what}. Esta categoría ya no se usa: elija otra.",
+  "bankLastTimeSetAside": "Apartar {amount} como {what}"
 }

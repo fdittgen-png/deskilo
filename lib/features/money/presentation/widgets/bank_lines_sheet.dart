@@ -102,6 +102,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
 
   void _changed() => ref
     ..invalidate(bankWorkListProvider(_statementId))
+    ..invalidate(bankLastTimeProvider(_statementId))
     ..invalidate(bankStatementsProvider(widget.workspaceId))
     ..invalidate(invoiceMatchesProvider)
     ..invalidate(invoicesProvider);
@@ -164,7 +165,9 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
     BankWorkItem item, {
     String? proposed,
     SupplierRefund? credit,
+    bool repeats = false,
   }) async {
+    final last = ref.read(bankLastTimeProvider(_statementId)).value?[item.line.id];
     final action = await askBankLineDecision(
       context,
       BankLineAsk(
@@ -183,6 +186,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
         names: ref.read(memberNamesProvider).value ?? const {}, // empty-ok: names are labels, never a figure
         bills: (workspaceId: widget.workspaceId, canRecordBill: widget.canRecordBill),
         recurring: RecurringCostFlow.allowed(ref),
+        before: last == null ? null : (last: last, pressed: repeats),
       ),
     );
     if (action == null) return;
@@ -314,6 +318,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
   Widget _lines(BankWorkList list) {
     // Read here and not by its row: scrolled out of sight, the row would let the statements go.
     final check = _check(list);
+    final last = ref.watch(bankLastTimeProvider(_statementId)).value ?? const <String, BankLastTime>{}; // empty-ok: without the offer the movement is decided as before
     return ListView.builder(
       itemCount: list.items.length + 1,
       itemBuilder: (_, row) {
@@ -322,19 +327,22 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
         // #5136 L3 -- the name of the customer a payment is, when the line names none.
         final names = ref.watch(memberNamesProvider).value ?? const <String, String>{}; // empty-ok: names are labels, never a figure
         final item = list.items[i];
-        final open = !_busy && _rights.actionable(item.line);
+        final mine = _rights.actionable(item.line);
+        final open = !_busy && mine;
         return BankLineTile(
           key: ValueKey('bank-line-${item.line.id}'),
           item: item,
           names: names,
           selected: widget.panes && item.line.id == _chosenIn(list),
+          last: mine ? last[item.line.id] : null,
+          onRepeat: open ? () => _decide(list, item, repeats: true) : null,
           onTap: !open
               ? null
               : widget.panes && _rights.matchable(item.line)
               ? () {
                   setState(() => _chosen = item.line.id);
                   // What a movement partly used paid already, and its undo, are in its breakdown.
-                  if (item.line.allocations.isNotEmpty) unawaited(_decide(list, item));
+                  if (item.line.allocations.isNotEmpty || item.line.booked.entries.isNotEmpty) unawaited(_decide(list, item));
                 }
               : () => _decide(list, item),
         );

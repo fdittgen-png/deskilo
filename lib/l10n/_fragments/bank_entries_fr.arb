@@ -14,5 +14,8 @@
   "bankEntryUndoBody": "Une écriture inverse du même jour le retire de la comptabilité, et le mouvement est de nouveau à traiter. Les deux écritures et la raison restent conservées.",
   "bankEntryUndoReasonRequired": "Indiquez pourquoi vous l’annulez.",
   "bankEntryUndone": "Annulé. Le mouvement est de nouveau à traiter.",
-  "refusalBankFeeNeeded": "Les paiements ou le produit de ce mouvement ont besoin de ces frais : annulez d’abord l’un d’eux. Rien n’a été modifié."
+  "refusalBankFeeNeeded": "Les paiements ou le produit de ce mouvement ont besoin de ces frais : annulez d’abord l’un d’eux. Rien n’a été modifié.",
+  "bankLastTime": "Comme la dernière fois ({day}) : {what}",
+  "bankLastTimeRetired": "La dernière fois ({day}) : {what}. Cette catégorie n’est plus utilisée : choisissez-en une autre.",
+  "bankLastTimeSetAside": "Mettre {amount} de côté : {what}"
 }

@@ -24,8 +24,10 @@ import '../../domain/bank/bank_records.dart';
 import '../../domain/expense_category.dart';
 import '../../providers/expense_category_providers.dart';
 import '../../providers/money_providers.dart' show vatRatesInForceProvider;
+import '../bank_labels.dart' show bankLastTimeName;
 import '../expense_category_names.dart';
 import 'bank_invoice_list.dart' show BankMovementFacts;
+import 'bank_last_time.dart';
 import 'bank_line_close_dialogs.dart';
 import 'bank_review_sending.dart';
 
@@ -36,15 +38,21 @@ enum BankEnd { payment, payout, recordBill, invoices, setAside }
 /// The [end] chosen; for a movement set aside also what it is.
 typedef BankEndChoice = ({BankEnd end, BankSetAsideChoice? aside});
 
-/// Opens the ends of [line] that are no invoice, as a task. [canRecordBill]: the person may record a supplier's bill.
+/// What an equal movement ended as [last] time; [pressed]: the person took it on the movement already, so it is sent at
+/// once and the page of the ends stays only for what the server says against it.
+typedef BankEndBefore = ({BankLastTime last, bool pressed});
+
+/// Opens the ends of [line] that are no invoice, as a task. [business]: whose it is, and whether the person may record a
+/// supplier's bill there.
+/// [before]: the end of an equal movement, offered on top.
 /// Null when the person left, or when what is left of the movement was booked here.
 Future<BankEndChoice?> showBankLineEnds(
   BuildContext context, {
   required StoredBankLine line,
   required BankImportCommands commands,
   required BankReviewPage page,
-  required String workspaceId,
-  bool canRecordBill = false,
+  required ({String workspaceId, bool canRecordBill}) business,
+  BankEndBefore? before,
 }) => showTask<BankEndChoice>(
   context,
   size: TaskSize.standard,
@@ -52,8 +60,8 @@ Future<BankEndChoice?> showBankLineEnds(
     line: line,
     commands: commands,
     page: page,
-    workspaceId: workspaceId,
-    canRecordBill: canRecordBill,
+    business: business,
+    before: before,
   ),
 );
 
@@ -63,15 +71,15 @@ class _BankLineEnds extends ConsumerStatefulWidget {
     required this.line,
     required this.commands,
     required this.page,
-    required this.workspaceId,
-    required this.canRecordBill,
+    required this.business,
+    required this.before,
   });
 
   final StoredBankLine line;
   final BankImportCommands commands;
   final BankReviewPage page;
-  final String workspaceId;
-  final bool canRecordBill;
+  final ({String workspaceId, bool canRecordBill}) business;
+  final BankEndBefore? before;
 
   @override
   ConsumerState<_BankLineEnds> createState() => _BankLineEndsState();
@@ -100,7 +108,7 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
 
   /// The categories a cost may be filed under; none until they are read.
   List<ExpenseCategory> get _categories =>
-      activeExpenseCategories(ref.watch(expenseCategoriesProvider(widget.workspaceId)).value ?? const []); // empty-ok: a failed read is said above the button
+      activeExpenseCategories(ref.watch(expenseCategoriesProvider(widget.business.workspaceId)).value ?? const []); // empty-ok: a failed read is said above the button
 
   /// The category of the entry: the chosen one, else the bank's charges while the business uses that one.
   ExpenseCategory? get _category => _categories
@@ -114,6 +122,24 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
   BankReviewPage get page => widget.page;
 
   @override
+  void initState() {
+    super.initState();
+    if (widget.before?.pressed ?? false) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _repeat() : null);
+  }
+
+  /// Ends the movement as an equal one ended last time: a cost under its category and without VAT, an income, or set aside.
+  void _repeat() {
+    final last = widget.before?.last;
+    if (last == null || sending != BankSending.no) return;
+    if (last.setAside case final kind?) return _leave(BankEnd.setAside, aside: (kind: kind, note: _note.text.trim()));
+    _change(() {
+      _categoryId = last.categoryId;
+      _rateId = null;
+    });
+    unawaited(send());
+  }
+
+  @override
   void dispose() {
     _note.dispose();
     super.dispose();
@@ -123,13 +149,15 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
   String get _name {
     final l10n = context.l10n;
     if (!_isCost) return l10n.bankEntryIncome;
-    final category = _category;
-    return category == null ? l10n.bankEndsCost : expenseCategoryName(l10n, category);
+    final (category, last) = (_category, widget.before?.last);
+    if (category != null) return expenseCategoryName(l10n, category);
+    // Pressed on the movement, it is sent before the categories are read.
+    return last != null && _categoryId != null && _categoryId == last.categoryId ? bankLastTimeName(l10n, last) : l10n.bankEndsCost;
   }
 
   @override
   Future<BankLineStatus?> book() async {
-    final (category, note) = (_isCost ? _category?.id : null, _note.text.trim());
+    final (category, note) = (_isCost ? _categoryId ?? _category?.id : null, _note.text.trim());
     try {
       return await widget.commands.book(
         _line,
@@ -177,6 +205,15 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
         children: [
           BankMovementFacts(line: _line),
           const FormGap(),
+          if (widget.before?.last case final last? when _isWhole && !_needsSecond) ...[
+            BankLastTimeOffer(
+              line: _line,
+              last: last,
+              onRepeat: idle ? _repeat : null,
+              buttonKey: const ValueKey('bank-ends-last-time'),
+            ),
+            const FormGap(),
+          ],
           Text(_isCost ? l10n.bankEndsCost : l10n.bankEntryIncome, style: Theme.of(context).textTheme.titleSmall),
           const FormGap.small(),
           ..._isCost ? _costFields(enabled: idle) : _incomeWords(enabled: idle),
@@ -213,14 +250,14 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
   /// The category and the rate of a cost; changing either asks the server anew.
   List<Widget> _costFields({required bool enabled}) {
     final l10n = context.l10n;
-    final categories = ref.watch(expenseCategoriesProvider(widget.workspaceId));
+    final categories = ref.watch(expenseCategoriesProvider(widget.business.workspaceId));
     final rates = ref.watch(vatRatesInForceProvider).value ?? const <VatRate>[]; // empty-ok: without rates a cost is booked without VAT
     if (categories.hasError && !categories.hasValue) {
       return [
         ReadFailureBanner(
           key: const ValueKey('bank-ends-categories-failed'),
           error: categories.error!,
-          onRetry: () => ref.invalidate(expenseCategoriesProvider(widget.workspaceId)),
+          onRetry: () => ref.invalidate(expenseCategoriesProvider(widget.business.workspaceId)),
         ),
       ];
     }
@@ -297,7 +334,7 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
   Widget? _mainButton() {
     final l10n = context.l10n;
     if (_needsSecond) {
-      if (!widget.canRecordBill) return null;
+      if (!widget.business.canRecordBill) return null;
       return FilledButton(
         key: const ValueKey('bank-ends-record-bill'),
         onPressed: () => _leave(BankEnd.recordBill),
@@ -308,7 +345,7 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
     return sendingButton(
       key: 'bank-ends-book',
       label: l10n.bankEndsBook(amount, _name),
-      act: _isCost && _category == null ? null : () => unawaited(send()),
+      act: _isCost && _categoryId == null && _category == null ? null : () => unawaited(send()),
     );
   }
 }
