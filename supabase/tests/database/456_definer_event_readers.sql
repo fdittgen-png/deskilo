@@ -44,6 +44,8 @@ insert into listed (sig, reason) values
    'hands the decision to respond_to_event, which applies its own checks; returns nothing'),
   ('distribute_expense(uuid,text,integer,text,text,jsonb,uuid)',
    'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on'),
+  ('einvoice_account_to_pay(einvoice_inbox)',
+   'callable by the service role only: one word on the account to pay to, for which it compares when an expense was decided; no event'),
   ('einvoice_match_candidates(uuid)',
    'expense rows only, to holders of approveExpenses, the expense''s reading right'),
   ('move_reservation(uuid,uuid,uuid,uuid,uuid,uuid,timestamp with time zone,timestamp with time zone)',
