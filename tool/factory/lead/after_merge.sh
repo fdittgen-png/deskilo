@@ -10,6 +10,8 @@
 #      diff against master is r(N+1)'s items only. The bridge is refused unless r(N+1) holds rN's merged head.
 #      Otherwise r(N+1) opens at master;
 #   5. APPLIED.sha256 records the applied numbers on r(N+1);
+#   Steps 4 and 5 start from r(N+1) as it is at that moment and try three times; one that stays undone ends the script with
+#      "AFTER_MERGE N INCOMPLETE: <steps>" and exit 6.
 #   6. r(N+1) takes the refreshed data dictionary (dictionary_pickup.sh); a failure there never stops the batch.
 set -u
 N=${1:?batch}; PR=${2:?pr}; M=$((N+1))
@@ -35,35 +37,63 @@ for f in $migs; do
   echo "== apply $f"
   q --file "$f" >/dev/null 2>${TMPDIR:-/tmp}/deskilo_apply_err.txt || { echo "APPLY FAILED $f"; head -5 ${TMPDIR:-/tmp}/deskilo_apply_err.txt; exit 1; }
 done
-gh workflow run web.yml -f ref=master -f deploy=true && echo "pages dispatched"
+MISSING=""
+gh workflow run web.yml -f ref=master -f deploy=true && echo "pages dispatched" || MISSING=", publishing of the web app"
 for b in "int/${MS:-v2.2}-r$N" "milestone/${MS:-v2.2}-r$N" $(cat "$S/branches_r$N.txt" 2>/dev/null); do
   for r in "$b" "rescue/$b"; do
     git ls-remote --exit-code --heads origin "$r" >/dev/null 2>&1 && git push -q origin --delete "$r" && echo "deleted $r"
   done
 done
-if git rev-parse -q --verify "origin/int/${MS:-v2.2}-r$M" >/dev/null; then
-  git merge-base --is-ancestor "$merged_head" "origin/int/${MS:-v2.2}-r$M" || { echo "r$M lacks r$N's merged head ${merged_head:0:9}: merge it into r$M first"; exit 4; }
+# 25 Dec (batch 274): the queue merged an item into r(N+1) in the minute this script wrote there; three pushes were refused
+# and it still said DONE. Each step now starts from the branch as it is at that moment, tries three times, and a step that
+# stays undone is named: INCOMPLETE. The autopilot then holds the next merge into master until the Lead has looked.
+IB="int/${MS:-v2.2}-r$M"
+onto() { # WHAT BUILDER: BUILDER makes its commits on the fresh tip of r(N+1), then they are pushed; it answers 9 for "nothing to do"
+  local what=$1 i rc
+  for i in 1 2 3; do
+    git fetch -q origin --prune || { sleep 5; continue; }
+    if git rev-parse -q --verify "origin/$IB" >/dev/null; then git checkout -q -B "$IB" "origin/$IB"; else git checkout -q -B "$IB" origin/master; fi || break
+    "$2"; rc=$?
+    [ $rc = 9 ] && { echo "$what: nothing to do"; return 0; }
+    [ $rc = 0 ] || break
+    git push -q origin "HEAD:refs/heads/$IB" 2>/dev/null && return 0
+    echo "$what: r$M moved while this was written (try $i of 3)"; sleep "${AM_WAIT:-5}"
+  done
+  git reset -q --hard; echo "$what: NOT DONE"; MISSING="$MISSING, $what"; return 1
+}
+bridge() {
+  local c
+  git rev-parse -q --verify "origin/$IB" >/dev/null || return 0   # r(N+1) opens at master
+  git merge-base --is-ancestor "$merged_head" HEAD || { echo "r$M lacks r$N's merged head ${merged_head:0:9}: merge it into r$M first"; exit 4; }
+  git merge-base --is-ancestor origin/master HEAD && return 9
   if [ $REALMERGE = 1 ]; then
     # Apply only what master has beyond the batch (the other PRs) onto r(N+1); a plain merge would bring back lines
     # r(N+1) deleted after rN (4 Dec, v3 r5). The commit gets master as second parent, as the bridge does.
-    git checkout -q -B "int/${MS:-v2.2}-r$M" "origin/int/${MS:-v2.2}-r$M" && git diff --binary "$merged_head" origin/master | git apply --3way --index || { echo "OTHER-PR PATCH CONFLICT in r$M: resolve (git status), then commit with master as second parent and record APPLIED by hand"; exit 5; }
-    c=$(git commit-tree "$(git write-tree)" -p HEAD -p origin/master -m "merge: batch $N squashed into master (#$PR) with master's other merges, batch $M continues on it") && git reset -q --hard "$c"
-    git push -q origin "int/${MS:-v2.2}-r$M" && echo "r$M merged with master at $(git rev-parse --short=9 HEAD)"
+    git diff --binary "$merged_head" origin/master | git apply --3way --index || { echo "OTHER-PR PATCH CONFLICT in r$M: resolve (git status), then commit with master as second parent and record APPLIED by hand"; exit 5; }
+    c=$(git commit-tree "$(git write-tree)" -p HEAD -p origin/master -m "merge: batch $N squashed into master (#$PR) with master's other merges, batch $M continues on it")
   else
-  c=$(git commit-tree "origin/int/${MS:-v2.2}-r$M^{tree}" -p "origin/int/${MS:-v2.2}-r$M" -p origin/master -m "merge: batch $N squashed into master (#$PR), batch $M continues on it")
-  git checkout -q -B "int/${MS:-v2.2}-r$M" "$c" && git push -q origin "int/${MS:-v2.2}-r$M" && echo "r$M bridged onto master at $(git rev-parse --short=9 HEAD)"
+    c=$(git commit-tree "HEAD^{tree}" -p HEAD -p origin/master -m "merge: batch $N squashed into master (#$PR), batch $M continues on it")
   fi
-else
-  git checkout -q -B "int/${MS:-v2.2}-r$M" origin/master && git push -q -u origin "int/${MS:-v2.2}-r$M" && echo "r$M open at $(git rev-parse --short=9 HEAD)"
-fi
+  [ -n "$c" ] && git reset -q --hard "$c"
+}
+applied() {
+  dart run tool/record_applied_migrations.dart --through "$last" >/dev/null 2>&1 || return 1
+  git add supabase/APPLIED.sha256; git diff --cached --quiet && return 9
+  git commit -qm "chore(db): the applied-migrations baseline records $nums, applied to the reference project"
+}
+onto "link of r$M to master" bridge && echo "r$M bridged onto master at $(git rev-parse --short=9 HEAD)"
 if [ -n "$migs" ]; then
   last=$(basename "$(echo "$migs" | tail -1)" | cut -d_ -f1)
   nums=$(for f in $migs; do basename "$f" | cut -d_ -f1; done | paste -sd, - | sed 's/,\([^,]*\)$/ and \1/')
-  dart run tool/record_applied_migrations.dart --through "$last" >/dev/null 2>&1 && git add supabase/APPLIED.sha256 && git commit -qm "chore(db): the applied-migrations baseline records $nums, applied to the reference project" && git push -q origin "int/${MS:-v2.2}-r$M" && echo "APPLIED recorded through $last"
+  onto "record of the applied migrations" applied && echo "APPLIED recorded through $last"
 fi
-bash "$S/dictionary_pickup.sh" "int/${MS:-v2.2}-r$M" || echo "dictionary step skipped"
+# The dictionary is documentation and the next batch takes it up again: it is tried three times too, but holds nothing.
+dic=1; for i in 1 2 3; do
+  git fetch -q origin && git checkout -q -B "$IB" "origin/$IB" && bash "$S/dictionary_pickup.sh" "$IB" && { dic=0; break; }; sleep "${AM_WAIT:-5}"; done
+[ $dic = 0 ] || echo "dictionary step skipped"
 # 1 Dec (owner yes): the root checkout every session starts in follows master, so CLAUDE.md, AGENT_RULES and the skills
 # are current; a local edit that would be overwritten stops this step and is reported, never discarded.
 if git -C "${FACTORY_ROOT:-$HOME/orgcowrk}" checkout -q --detach origin/master 2>${TMPDIR:-/tmp}/deskilo_root_co.txt; then echo "root checkout at $(git -C "${FACTORY_ROOT:-$HOME/orgcowrk}" rev-parse --short=9 HEAD)"
 else echo "ROOT NOT MOVED: $(head -3 ${TMPDIR:-/tmp}/deskilo_root_co.txt | tr '\n' ' ')"; fi
+if [ -n "$MISSING" ]; then echo "AFTER_MERGE $N INCOMPLETE: ${MISSING#, }"; exit 6; fi
 echo "AFTER_MERGE $N DONE"
