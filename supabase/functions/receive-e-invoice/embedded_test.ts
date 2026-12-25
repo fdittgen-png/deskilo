@@ -81,6 +81,40 @@ Deno.test("two different invoices and no valid name for one of them: the file do
   assertEquals(await found(new Pdf().stream(6, one).stream(7, cut).named(9, "factur-x.xml", 7).end()), null);
 });
 
+Deno.test("whatever was seen and not read makes the file unclear, unless the only standard's name calls an invoice read whole", async () => {
+  const invoice = await deflated(cii("F-1"));
+  const late = "<!--" + "x".repeat(70_000) + "-->" + ublInvoice("late");
+  const unread: Record<string, (file: Pdf) => Pdf> = {
+    "a packing not read here": (file) => file.stream(7, invoice, { filter: "/LZWDecode" }),
+    "a predictor": (file) => file.stream(7, invoice, { more: " /DecodeParms << /Predictor 12 >>" }),
+    "data in another file": (file) => file.stream(7, invoice, { more: " /F (elsewhere.xml)" }),
+    "broken from its beginning": (file) => file.stream(7, bytes("no Deflate at all")),
+    "cut off before its root": (file) => file.stream(7, bytes("<?xml version='1.0'?><rsm:Cross"), { filter: "" }),
+    "a root that stands too late": (file) => file.stream(7, bytes(late), { filter: "" }),
+    "spaces and no end": (file) => file.stream(7, bytes(" ".repeat(70_000)), { filter: "" }),
+    "data that nothing ends": (file) => file.raw("7 0 obj\n<</Type/EmbeddedFile>>\nstream\n<note/>"),
+  };
+  for (const [what, add] of Object.entries(unread)) {
+    assertEquals(await found(add(new Pdf().stream(6, invoice)).end()), null, what);
+    assertEquals(await found(add(new Pdf().stream(6, invoice).named(9, "factur-x.xml", 6)).end()), cii("F-1"), what + ", and a name");
+  }
+  const lost = () => new Pdf().stream(6, invoice).named(9, "factur-x.xml", 77);
+  assertEquals(await found(lost().end()), null, "a name whose object is missing");
+  assertEquals(await found(lost().named(10, "xrechnung.xml", 6).end()), null, "one name is right, the other's object is missing");
+  // the same invoice twice uses up most of what one file may unpack to: what no longer fits is not known
+  const long = (n: number, mb: number) => deflated(cii("F-" + n).replace("<Name>", "<Name>" + " ".repeat(mb * 1024 * 1024)));
+  const twice = async () => new Pdf().stream(6, await long(2, 4)).stream(7, await long(2, 4));
+  assertEquals((await found((await twice()).end()))?.includes("F-2"), true);
+  assertEquals(await found((await twice()).stream(8, await long(3, 3)).end()), null);
+  // what plainly is another kind of file is read: it is no invoice
+  const known = new Pdf().stream(6, invoice);
+  for (const [i, start] of ["%PDF-1.4 a delivery note", "\x89PNG\r\n", "PK\x03\x04", "Dear customer", "<html><body>", "<note/>", "{}"].entries()) {
+    const more = start[0] === "<" ? "<!-- text -->" : "\xff\x00".repeat(200);
+    known.stream(20 + i, Uint8Array.from(start + more, (c) => c.charCodeAt(0)), { subtype: "", filter: "" });
+  }
+  assertEquals(await found(known.end()), cii("F-1"));
+});
+
 Deno.test("no part of a file is unpacked twice: twenty attachments over the same bytes cost what one does", async () => {
   // blocks of Deflate that hold nothing: all of the work and no output
   const blocks = new Uint8Array(9 * 1024 * 1024);
@@ -161,7 +195,6 @@ Deno.test("what follows the data does no harm; data that is cut short or broken 
   assertEquals(await found(new Pdf().stream(5, bytes(xml.slice(0, -9)), { filter: "" }).end()), null, "cut short, not packed");
   const broken = whole.map((b, i) => (i > 900 && i < 950 ? b ^ 0xff : b));
   assertEquals(await found(new Pdf().stream(5, broken).end()), null, "broken in the middle");
-  assertEquals(await found(new Pdf().stream(5, bytes("no Deflate at all")).stream(6, packed).end()), xml, "and the next one is looked at");
   assertEquals(await found(new Pdf().stream(5, bytes("no Deflate at all")).end()), null);
 });
 
@@ -222,7 +255,7 @@ Deno.test("too long: the unpacking stops at the limit, and the other attachments
   const spaces = await deflated(new Uint8Array(100 * 1024 * 1024).fill(32));
   const begun = await deflated(cii("F-1").slice(0, 200) + repeated(" ", 100));
   const together = XML_CHARS_A_FILE / XML_CHARS;
-  for (const [bomb, times, name, xml] of [[spaces, CANDIDATES - 1, "", cii("F-2")], [begun, together, "factur-x.xml", cii("F-2")], [begun, 1, "", null]] as const) {
+  for (const [bomb, times, name, xml] of [[spaces, CANDIDATES - 1, "factur-x.xml", cii("F-2")], [spaces, 1, "", null], [begun, together, "factur-x.xml", cii("F-2")], [begun, 1, "", null]] as const) {
     const file = new Pdf();
     for (let i = 0; i < times; i++) file.stream(10 + i, bomb);
     const started = performance.now();

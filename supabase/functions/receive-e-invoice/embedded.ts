@@ -41,8 +41,9 @@ const UBL_ROOTS: Record<string, string> = {
 
 // ── the XML ──
 
-/** The root element of [xml] as it is written (with its prefix), or null when it is no invoice. */
-function invoiceRoot(xml: string): string | null {
+/** The root element of [xml] as it is written (with its prefix); false when it is known to be no invoice, null when the
+ * root does not stand within the first characters, or not whole. */
+function invoiceRoot(xml: string): string | false | null {
   const start = xml.slice(0, ROOT_CHARS);
   let at = 0;
   while (true) {
@@ -53,19 +54,31 @@ function invoiceRoot(xml: string): string | null {
     if (past < 0) return null;
     at = past + end.length;
   }
-  const tag = /<(?:([\w.-]+):)?([\w.-]+)/y;
+  const tag = /<(?:([\w.-]+):)?([\w.-]+)(?=[\s/>])/y;
   tag.lastIndex = at;
   const named = tag.exec(start);
   if (named === null) return null;
   const [written, prefix, name] = named;
   if (name === "CrossIndustryInvoice") return written.slice(1);
+  if (!Object.hasOwn(UBL_ROOTS, name)) return false;
   const attribute = /\s+([^\s=<>"'/]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/y;
-  attribute.lastIndex = tag.lastIndex;
   const wanted = prefix === undefined ? "xmlns" : "xmlns:" + prefix;
-  for (let a = attribute.exec(start); a !== null; a = attribute.exec(start)) {
-    if (a[1] === wanted) return Object.hasOwn(UBL_ROOTS, name) && UBL_ROOTS[name] === (a[2] ?? a[3]) ? written.slice(1) : null;
+  at = tag.lastIndex;
+  while (true) {
+    attribute.lastIndex = at;
+    const a = attribute.exec(start);
+    if (a === null) return /^\s*\/?>/.test(start.slice(at)) ? false : null;
+    if (a[1] === wanted) return UBL_ROOTS[name] === (a[2] ?? a[3]) ? written.slice(1) : false;
+    at = attribute.lastIndex;
   }
-  return null;
+}
+
+/** Whether a file that begins with [head] plainly is no XML: its first character, past a byte order mark and spaces, is
+ * another one than the "<" of every XML. */
+function isOther(head: Uint8Array): boolean {
+  const passed = [0, 9, 10, 13, 32, 0xef, 0xbb, 0xbf, 0xfe, 0xff];
+  const first = head.find((byte) => !passed.includes(byte));
+  return first !== undefined && first !== 0x3c;
 }
 
 /** Whether [xml] ends with the end of its [root]: a file cut short begins like a whole one. */
@@ -102,9 +115,10 @@ async function* withHead(parts: AsyncIterable<Uint8Array>): AsyncGenerator<Uint8
   if (head !== null) yield head;
 }
 
-/** What a file inside another one is: the invoice's XML, an invoice nobody can use (too long, cut short, with bytes that
- * are no text), something else, or not known because the time was over. */
-type Read = { xml: string } | "unusable" | "other" | "out_of_time";
+/** What a file inside another one is: the invoice's XML, something that is known to be no invoice, something unclear (an
+ * invoice nobody can use, being too long, cut short or no text, or a file whose root was not reached), or not known
+ * because the time was over. */
+type Read = { xml: string } | "other" | "unclear" | "out_of_time";
 
 /** What [parts] make together. What begins like an invoice uses up the [room]; once [spent] says so, the parts stop
  * coming, and only what is whole by then is an answer. */
@@ -112,26 +126,32 @@ async function xmlOf(parts: AsyncIterable<Uint8Array>, room = { chars: XML_CHARS
   const limit = Math.min(XML_CHARS, room.chars);
   let decoder: TextDecoder | null = null;
   let xml = "";
-  let root: string | null = null;
+  let root: string | false | null = null;
   try {
     for await (const part of withHead(parts)) {
+      if (decoder === null && isOther(part)) return "other";
       decoder ??= decoderFor(part);
       xml += decoder.decode(part, { stream: true });
-      if (root === null && xml.length >= ROOT_CHARS && (root = invoiceRoot(xml)) === null) return "other";
-      if (xml.length > limit) return root === null ? "other" : "unusable";
+      if (root === null && (xml.length >= ROOT_CHARS || xml.length > limit)) {
+        root = invoiceRoot(xml);
+        if (root === null) return "unclear";
+      }
+      if (root === false) return "other";
+      if (xml.length > limit) return "unclear";
     }
     xml += decoder?.decode() ?? "";
   } catch (error) {
     // handled: an encoding nobody knows, or bytes that are no text in it, make no invoice anybody can use
-    if (error instanceof TypeError || error instanceof RangeError) return (root ?? invoiceRoot(xml)) === null ? "other" : "unusable";
+    if (error instanceof TypeError || error instanceof RangeError) return (root ?? invoiceRoot(xml)) === false ? "other" : "unclear";
     throw error;
   } finally {
-    if (root !== null) room.chars -= Math.min(xml.length, limit);
+    if (typeof root === "string") room.chars -= Math.min(xml.length, limit);
   }
   root ??= invoiceRoot(xml);
+  if (root === false) return "other";
   // the database takes no NUL, and XML has none
   if (root !== null && isWhole(xml, root) && !xml.includes("\0")) return { xml };
-  return spent() ? "out_of_time" : root === null ? "other" : "unusable";
+  return spent() ? "out_of_time" : "unclear";
 }
 
 /** The [bytes] of a file that is the invoice's XML itself, or null. */
@@ -180,8 +200,8 @@ type Value = null | boolean | number | string | { text: string } | { ref: number
 type Dictionary = Map<string, Value>;
 
 /** An attachment: where its data begins, the next end of a stream after it (-1 when there is none), the length it
- * states, and whether it is packed. */
-type Candidate = { at: number; end: number; length: Value; packed: boolean };
+ * states, and whether it is packed (null: in a way not read here). */
+type Candidate = { at: number; end: number; length: Value; packed: boolean | null };
 
 const isSpace = (code: number) => code === 32 || code === 10 || code === 13 || code === 9 || code === 12 || code === 0;
 /** A character that ends a word: a space, or one of ( ) < > [ ] { } / %. */
@@ -359,8 +379,7 @@ function contentsOf(pdf: string): Contents | null {
     if (end < 0 && !noMoreEnds) end = pdf.indexOf("endstream", begin);
     if (end < 0) noMoreEnds = true;
     word.lastIndex = end < 0 ? begin : end;
-    const packed = mayBeXml(value) ? packing(value) : null;
-    if (packed !== null) contents.attachments.set(id, { at: begin, end, length, packed });
+    if (mayBeXml(value)) contents.attachments.set(id, { at: begin, end, length, packed: packing(value) });
   }
   return contents;
 }
@@ -391,10 +410,10 @@ function rangeOf(pdf: string, candidate: Candidate, numbers: Map<number, number>
   return { from: at, to: Math.max(at, end - line) };
 }
 
-/** The invoice's XML attached to the PDF [bytes]: the only one, or among several the only one a standard's name calls;
- * the same XML twice is one. Null when none is found, or the file does not say which one it is: an invoice that cannot be
- * used, and an attachment that was not looked at, could be another one. Undefined when the time was [spent] before the
- * answer: that says nothing about the file. */
+/** The invoice's XML attached to the PDF [bytes], or null when it is not clear which one that is. It is clear when every
+ * attachment was read and is known, and one invoice is among them (the same XML twice is one). It is clear too when all
+ * valid names of the standards call one invoice that was read whole: the others do not matter then. Undefined when the
+ * time was [spent] before the answer: that says nothing about the file. */
 export async function embeddedInvoice(bytes: Uint8Array, spent = () => false): Promise<string | null | undefined> {
   // one character per byte, so that a place in the text is the place in the file
   const pdf = new TextDecoder("latin1").decode(bytes);
@@ -407,28 +426,27 @@ export async function embeddedInvoice(bytes: Uint8Array, spent = () => false): P
   const room = { chars: XML_CHARS_A_FILE };
   let packedLeft = bytes.length;
   const done: Array<{ from: number; to: number }> = [];
-  const invoices: Array<{ xml: string | null; named: boolean }> = [];
-  const passed = order.slice(CANDIDATES).map(([id]) => named.has(id));
-  for (const [id, candidate] of order.slice(0, CANDIDATES)) {
-    const range = rangeOf(pdf, candidate, numbers);
-    if (range === null) continue;
-    const { from, to } = range;
-    if (to - from > packedLeft || done.some((d) => from < d.to && d.from < to)) {
-      passed.push(named.has(id));
-      continue;
+  // the invoices by their XML, and whether each is called by a name
+  const invoices = new Map<string, boolean>();
+  // whether something was seen and not read: with a name, or without one
+  let unclearNamed = [...named].some((id) => !attachments.has(id));
+  let unclear = unclearNamed;
+  for (const [i, [id, candidate]] of order.entries()) {
+    const range = i < CANDIDATES && candidate.packed !== null ? rangeOf(pdf, candidate, numbers) : null;
+    let read: Read = "unclear";
+    if (range !== null && range.to - range.from <= packedLeft && !done.some((d) => range.from < d.to && d.from < range.to)) {
+      packedLeft -= range.to - range.from;
+      done.push(range);
+      const data = bytes.subarray(range.from, range.to);
+      read = await xmlOf(candidate.packed ? inflated(data, spent) : stored(data), room, spent);
     }
-    packedLeft -= to - from;
-    done.push(range);
-    const data = bytes.subarray(from, to);
-    const read = await xmlOf(candidate.packed ? inflated(data, spent) : stored(data), room, spent);
     if (read === "out_of_time") return undefined;
-    if (read === "other") continue;
-    const xml = read === "unusable" ? null : read.xml;
-    const same = xml === null ? undefined : invoices.find((i) => i.xml === xml);
-    if (same === undefined) invoices.push({ xml, named: named.has(id) });
-    else same.named ||= named.has(id);
+    if (read === "unclear") {
+      unclear = true;
+      unclearNamed ||= named.has(id);
+    } else if (read !== "other") invoices.set(read.xml, invoices.get(read.xml) || named.has(id));
   }
-  if (invoices.length === 1 && passed.length === 0) return invoices[0].xml;
-  const called = invoices.filter((i) => i.named);
-  return called.length === 1 && !passed.includes(true) ? called[0].xml : null;
+  if (!unclear && invoices.size === 1) return [...invoices.keys()][0];
+  const called = [...invoices].filter(([, byName]) => byName);
+  return called.length === 1 && !unclearNamed ? called[0][0] : null;
 }
