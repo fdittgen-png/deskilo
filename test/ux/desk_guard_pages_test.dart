@@ -10,9 +10,11 @@
 // the desk_guard_more_pages* files walk the second list, and the checks that
 // hold for every list are here.
 import 'package:deskilo/app/route_classes.dart';
+import 'package:deskilo/core/ui/me_kit/me_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../core/ui/me_kit/me_host.dart';
 import 'desk_guard_parts.dart';
 import 'desk_walk_kit.dart';
 import 'experience_guards.dart';
@@ -162,6 +164,24 @@ void main() {
       MaterialApp(home: Scaffold(appBar: AppBar(leading: const BackButton(), title: const Text('Free')))),
     );
     expect(wayBackProblem(tester), isNull);
+  });
+
+  // Me's head begins with its content, which stands in the middle of a wide window.
+  testWidgets('the way-back guard measures the head of a page of Me from where the page begins', (tester) async {
+    tester.view
+      ..physicalSize = const Size(1440, 900)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    Widget narrowPage(MePage page) => MaterialApp(
+      theme: meTheme(),
+      home: Center(child: SizedBox(width: 720, child: page)),
+    );
+    await tester.pumpWidget(narrowPage(const MePage(title: 'Stuck', child: SizedBox())));
+    expect(wayBackProblem(tester), isNotNull);
+    await tester.pumpWidget(narrowPage(const MePage(title: 'Free', back: BackButton(), child: SizedBox())));
+    expect(wayBackProblem(tester), isNull);
+    await tester.pumpWidget(narrowPage(const MePage(title: 'Late', mark: CloseButton(), child: SizedBox())));
+    expect(wayBackProblem(tester), isNotNull, reason: 'at the end of the head it is no way back');
   });
 
   // #4095 -- a control half scrolled out is measured as the control it is:

@@ -6,7 +6,9 @@
 import 'package:flutter/material.dart';
 import 'package:schedule_board/schedule_board.dart' show FirstThatFits, ToolbarRoom;
 
+import '../../navigation/routes.dart';
 import '../board/board_tools.dart';
+import '../kit/page_back_button.dart';
 import '../kit/search_field.dart';
 import '../under_tools.dart';
 import 'me_tokens.dart';
@@ -105,7 +107,8 @@ class MePage extends StatelessWidget {
   /// The key of the name, or of the control it is.
   final Key? titleKey;
 
-  /// The way back from a page that stands over another. A page that was opened over another one has it without saying so.
+  /// The way back from a page that stands over another. A page that was opened over another one has it without saying so,
+  /// and so has one a link opened with nothing below it.
   final Widget? back;
 
   /// Whether it stands in a [MePanel] beside a list, which keeps the way to the other pages.
@@ -266,12 +269,15 @@ class _HeadState extends State<_Head> {
   /// The shell's own controls, which a page in a panel leaves to the page beside it.
   MePageScope? _scope(BuildContext context) => widget.page.inPanel ? null : MePageScope.maybeOf(context);
 
+  /// The way back at the start of the line: the page's own, else to the page below it, else the one of a page a link opened
+  /// with nothing below, which leads to Me. A page in a panel has only its own.
   Widget? _back(BuildContext context) {
     final page = widget.page;
     if (page.back != null || page.inPanel) return page.back;
-    return ModalRoute.of(context)?.impliesAppBarDismissal ?? false
-        ? const BackButton(key: ValueKey('me-page-back'))
-        : null;
+    if (ModalRoute.of(context)?.impliesAppBarDismissal ?? false) return const BackButton(key: ValueKey('me-page-back'));
+    // a shell around the page has the way to the others in sight; the one with four tabs is a page like any other to the
+    // router, so only its scope tells
+    return _scope(context) == null ? PageBackButton.fallback(context, home: Routes.me) : null;
   }
 
   Widget _line(BuildContext context, ToolbarRoom room, MeSearch? search) {

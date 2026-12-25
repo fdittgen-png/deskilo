@@ -18,7 +18,6 @@ import '../../../core/time/personal_day.dart';
 import '../../../core/ui/app_date_picker.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
-import '../../../core/ui/kit/page_back_button.dart';
 import '../../../core/ui/me_kit/me_card.dart';
 import '../../../core/ui/me_kit/me_page.dart';
 import '../../../core/ui/me_kit/me_says.dart';
@@ -133,7 +132,6 @@ class _AvailabilitySearchScreenState
     final l = context.l10n, hosts = ref.watch(availabilityHostsProvider);
     return MePage(
       title: l.availabilitySearchTitle,
-      back: PageBackButton.fallback(context),
       reading: _running != null,
       child: hosts.isEmpty
           ? MeNothing(icon: Icons.travel_explore_outlined, text: l.availabilitySearchNoHosts)

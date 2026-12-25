@@ -216,7 +216,7 @@ class _MeShellState extends ConsumerState<MeShell> {
 
   Widget _page(MeTab tab) => switch (tab) {
     MeTab.home => const MeHomeTab(),
-    MeTab.discover => const DirectoryScreen(embedded: true),
+    MeTab.discover => const DirectoryScreen(),
     MeTab.messages => MeMessagesTab(link: widget.link),
     MeTab.me => const MeAccountTab(),
     // Branches of the personal shell only; never a tab of this one.

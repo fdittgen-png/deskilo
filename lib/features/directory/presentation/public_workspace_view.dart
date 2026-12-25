@@ -16,7 +16,6 @@ import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/kit/copy_value.dart';
-import '../../../core/ui/kit/page_back_button.dart';
 import '../../../core/ui/me_kit/me_page.dart';
 import '../../../core/ui/me_kit/me_peek.dart';
 import '../../../core/ui/me_kit/me_says.dart';
@@ -395,7 +394,6 @@ class PublicWorkspaceView extends ConsumerWidget {
             face: face,
             about: about,
             mark: mark,
-            back: PageBackButton.fallback(context),
             said: [
               // only a preview says what it is
               if (preview)

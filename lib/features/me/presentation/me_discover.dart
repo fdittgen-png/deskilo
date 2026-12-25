@@ -197,7 +197,6 @@ class _MeDiscoverState extends ConsumerState<MeDiscover> {
 
   @override
   Widget build(BuildContext context) => DirectoryScreen(
-    embedded: true,
     focusSearch: widget.focusSearch,
     initialKind: widget.initialKind,
     onOpenPlace: (context, place) => _open(place),

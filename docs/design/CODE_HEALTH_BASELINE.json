@@ -688,7 +688,6 @@
     {"id":"lib/core/public_network/public_network_codec.dart#_decodeValue(String schema,String name,PublicField field,Object value)","cog":39,"cyc":45,"len":94,"params":4},
     {"id":"lib/core/storage/space_prefs_store.dart#SpacePrefs.copyWith({List<String>? order,Set<String>? favorites,Map<String, int>? ratings,List<SpaceGroup>? groups,Map<String, String>? groupOf,Set<String>? folded,Map<String, int>? lastUsed,SpaceSort? sort})","cog":0,"cyc":9,"len":19,"params":8},
     {"id":"lib/core/storage/space_prefs_store.dart#SpacePrefs.fromJson(Object? raw)","cog":32,"cyc":26,"len":48,"params":1},
-    {"id":"lib/core/ui/app_sheet.dart#showAppSheet({required BuildContext context,required WidgetBuilder builder,bool isScrollControlled,bool? showDragHandle,bool useSafeArea,BoxConstraints? constraints,AnimationStyle? sheetAnimationStyle})","cog":0,"cyc":1,"len":25,"params":7},
     {"id":"lib/core/ui/wizard_scaffold.dart#WizardScaffold.build(BuildContext context)","cog":43,"cyc":21,"len":118,"params":1},
     {"id":"lib/features/auth/presentation/oauth_consent_screen.dart#_OAuthConsentScreenState.build(BuildContext context)","cog":31,"cyc":14,"len":77,"params":1},
     {"id":"lib/features/directory/presentation/messenger/account_group_sheet.dart#_GroupSheet.build(BuildContext context,WidgetRef ref)","cog":35,"cyc":30,"len":132,"params":2},
