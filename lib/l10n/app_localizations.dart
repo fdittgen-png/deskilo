@@ -6852,7 +6852,7 @@ abstract class AppLocalizations {
   /// **'Review the payment'**
   String get bankSplitReviewTitle;
 
-  /// A bank movement that several customers share, in the list: how many invoices it paid, how much of its money they took, and how much is free for any customer.
+  /// A bank movement that several customers share, in the list: how many invoices it paid, how much of its money they took, and how much is free for any customer. {allocated} and {free} arrive formatted.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} invoice} other{{count} invoices}} · {allocated} allocated · {free} free'**
@@ -6864,13 +6864,13 @@ abstract class AppLocalizations {
   /// **'Paid so far'**
   String get bankSpreadPaid;
 
-  /// In the review of a bank movement with several customers: what no invoice takes stays on the movement and is no customer's credit.
+  /// In the review of a bank movement with several customers: what no invoice takes stays on the movement and is no customer's credit. {amount} arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'{amount} stays free on this movement. It can pay an invoice of any customer later.'**
   String bankSpreadRestFree(String amount);
 
-  /// End of the message after a bank movement was given to several customers in part.
+  /// End of the message after a bank movement was given to several customers in part. {amount} arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'{amount} still free'**

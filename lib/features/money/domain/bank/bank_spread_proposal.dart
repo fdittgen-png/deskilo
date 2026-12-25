@@ -7,10 +7,10 @@ import 'bank_records.dart';
 
 /// How many invoices a set is looked for in. All sets of 24 are compared as two halves of 12, 4,096 sums each, which a
 /// phone adds up while it draws the page. Of more invoices nothing is proposed: with them a sum fits in several ways.
-const int bankSpreadSearched = 24;
+const int _searchedInvoices = 24;
 
 /// How many invoices one proposal may hold: more than eight names are not checked with one look before Confirm.
-const int bankSpreadLargest = 8;
+const int _proposedInvoices = 8;
 
 /// The two or more invoices of [open] that together owe exactly the [freeCents] of [line]: of its currency, issued on
 /// its day or the day before, each with all it still owes. Empty unless there is exactly one way to add up, and for a
@@ -24,9 +24,9 @@ List<OpenInvoice> bankSpreadSet(StoredBankLine line, List<OpenInvoice> open, {re
     for (final i in open)
       if (i.currency == line.currency && i.dueCents > 0 && i.dueCents <= freeCents && !paid.contains(i.id) && _isOfTheDay(i, line)) i,
   ];
-  if (pool.length < 2 || pool.length > bankSpreadSearched) return const [];
+  if (pool.length < 2 || pool.length > _searchedInvoices) return const [];
   final found = _onlySet(pool, freeCents);
-  return found.length < 2 || found.length > bankSpreadLargest ? const [] : found;
+  return found.length < 2 || found.length > _proposedInvoices ? const [] : found;
 }
 
 /// Whether [invoice] was issued on the day of [line] or the day before.

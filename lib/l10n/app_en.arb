@@ -5994,7 +5994,7 @@
   },
   "bankSpreadLine": "{count, plural, one{{count} invoice} other{{count} invoices}} · {allocated} allocated · {free} free",
   "@bankSpreadLine": {
-    "description": "A bank movement that several customers share, in the list: how many invoices it paid, how much of its money they took, and how much is free for any customer.",
+    "description": "A bank movement that several customers share, in the list: how many invoices it paid, how much of its money they took, and how much is free for any customer. {allocated} and {free} arrive formatted.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -6013,7 +6013,7 @@
   },
   "bankSpreadRestFree": "{amount} stays free on this movement. It can pay an invoice of any customer later.",
   "@bankSpreadRestFree": {
-    "description": "In the review of a bank movement with several customers: what no invoice takes stays on the movement and is no customer's credit.",
+    "description": "In the review of a bank movement with several customers: what no invoice takes stays on the movement and is no customer's credit. {amount} arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -6022,7 +6022,7 @@
   },
   "bankSpreadStillFree": "{amount} still free",
   "@bankSpreadStillFree": {
-    "description": "End of the message after a bank movement was given to several customers in part.",
+    "description": "End of the message after a bank movement was given to several customers in part. {amount} arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String"

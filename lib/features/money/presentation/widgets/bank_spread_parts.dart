@@ -16,7 +16,8 @@ String bankPartName(String customer, String number) => customer.isEmpty ? number
 
 /// The invoices of a proposed set in one line: with the names where they are of [plan]'s several customers.
 String bankSetNames(BankSplitPlan plan) => [
-  for (final p in plan.parts) plan.hasSeveralCustomers ? bankPartName(p.customerName, p.number) : p.number,
+  for (final p in plan.parts)
+    if (plan.hasSeveralCustomers) bankPartName(p.customerName, p.number) else p.number,
 ].join(', ');
 
 /// Above the parts of a review: what [line] paid so far, by customer, and that the parts of [plan] are exactly what is
