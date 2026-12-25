@@ -568,7 +568,7 @@ Vous voulez un seul endroit qui dise, pour les principales fonctionnalités, ce 
 | **Enregistreur de tâches** | Enregistrer et rejouer les étapes d’une tâche. | | Personne |
 | **Notifications push** | Les confirmations en attente sur le téléphone. | Le service de notifications de l’installation | Opérateur·rice |
 | **Intégration WhatsApp** | Une conversation avec un membre en un geste, le lien du groupe. | **Annuaire des membres** | Propriétaire |
-| **Remise des factures au client** | L’envoi vers la propre plateforme du client (Bêta). | **Factures**, un compte | Administrateur·rice facturation |
+| **Remise des factures au client** | L’envoi vers la propre plateforme du client, et la réception des factures électroniques de vos fournisseurs (Bêta). | **Factures**, un compte | Administrateur·rice facturation |
 | **Interface MCP** | Un assistant peut être connecté. | Une autorisation par personne, approuvée par l’installation | Propriétaire, puis Opérateur·rice |
 
 **Bon à savoir**

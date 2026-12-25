@@ -235,7 +235,7 @@ class _ReceivingSwitch extends ConsumerWidget {
           key: const ValueKey('einvoice-receiving-switch'),
           title: l10n.einvoiceReceivingSwitch,
           topic: l10n.helpTopicEinvoice,
-          anchor: HelpAnchor.einvoiceOverview,
+          anchor: HelpAnchor.einvoiceReceive,
           contentPadding: EdgeInsets.zero,
           subtitle: Text(
             deliveryOn

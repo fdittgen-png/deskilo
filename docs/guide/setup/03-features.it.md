@@ -568,7 +568,7 @@ Vuole un unico punto che dica, per le funzionalità principali, che cosa ricevon
 | **Registratore di attività** | Registrare e riprodurre i passaggi di un’attività. | | Nessuno |
 | **Notifiche push** | Conferme in sospeso sul telefono. | Il servizio push dell’installazione | Operatore |
 | **Integrazione WhatsApp** | Una chat con un membro con un tocco, il link del gruppo. | **Elenco dei membri** | Proprietario |
-| **Recapito delle fatture al cliente** | Invio alla piattaforma del cliente (Beta). | **Fatture**, un account | Amministratore fatturazione |
+| **Recapito delle fatture al cliente** | Invio alla piattaforma del cliente e ricezione delle fatture elettroniche dei Suoi fornitori (Beta). | **Fatture**, un account | Amministratore fatturazione |
 | **Interfaccia MCP** | Si può collegare un assistente. | Un’autorizzazione per persona, approvata dall’installazione | Proprietario, poi Operatore |
 
 **Da sapere**

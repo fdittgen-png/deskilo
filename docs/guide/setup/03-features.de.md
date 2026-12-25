@@ -568,7 +568,7 @@ Sie möchten einen Ort, der für die wichtigsten Funktionen sagt, was Mitglieder
 | **Aufgabenrekorder** | Die Schritte einer Aufgabe aufzeichnen und wiedergeben. | | Niemand |
 | **Push-Benachrichtigungen** | Ausstehende Bestätigungen auf dem Telefon. | Der Push-Dienst der Installation | Betreiber:in |
 | **WhatsApp-Integration** | Ein Chat mit einem Mitglied mit einem Tipp, der Gruppenlink. | **Mitgliederverzeichnis** | Inhaber |
-| **E-Rechnungszustellung an Kunden** | Versand an die eigene Plattform des Kunden (Beta). | **Rechnungen**, ein Konto | Abrechnungsadministrator:in |
+| **E-Rechnungszustellung an Kunden** | Versand an die eigene Plattform des Kunden und Empfang der E-Rechnungen Ihrer Lieferanten (Beta). | **Rechnungen**, ein Konto | Abrechnungsadministrator:in |
 | **MCP-Schnittstelle** | Ein Assistent kann angebunden werden. | Eine Freigabe je Person, von der Installation genehmigt | Inhaber, dann Betreiber:in |
 
 **Gut zu wissen**

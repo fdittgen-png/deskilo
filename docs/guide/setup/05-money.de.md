@@ -221,6 +221,35 @@ Der Bildschirm heißt [Rechtliche Identität & E-Rechnung](app:/legal-identity).
 
 **Siehe auch:** [Steuerregime](help:user.money.vat.regime) · [Die E-Rechnungs-Plattform](help:user.money.einvoice.overview) · [Art der Organisation](help:user.money.legal.seller-kind)
 
+<!-- anchor: setup.money.einvoice-receive -->
+### E-Rechnungen Ihrer Lieferanten empfangen (Frankreich)
+
+**Zielgruppe:** Inhaber
+
+Seit September 2026 muss ein Unternehmen in Frankreich elektronische Rechnungen empfangen können. Sie wählen einmal eine Plattform, und die Rechnungen kommen von selbst in DesKilo an.
+
+**Bevor Sie beginnen**
+
+Halten Sie bereit:
+
+- ein Konto Ihres eigenen Unternehmens bei einer französischen Plattform, mit **Client-ID** und **Client-Geheimnis**;
+- Ihre **Registernummer** in Ihrer [rechtlichen Identität](app:/legal-identity): An ihr ist zu erkennen, ob eine Rechnung an Sie gerichtet ist.
+
+**Schritte**
+
+1. Schalten Sie **E-Rechnungszustellung an Kunden** in den [Funktionen](app:/features) ein.
+2. Öffnen Sie die [E-Rechnungs-Plattform](app:/einvoice-config), verbinden Sie Ihre Plattform und tippen Sie auf **Verbindung prüfen** (siehe [E-Rechnungen Ihrer Lieferanten empfangen](help:user.money.einvoice.receive)).
+3. Vergewissern Sie sich, dass **Rechnungen von Lieferanten empfangen** eingeschaltet ist. Eine Stunde später sagt die Zeile darunter, wann die Plattform zuletzt gefragt wurde.
+4. Entscheiden Sie, wer die ankommenden Rechnungen ansieht: Diese Person braucht die Berechtigungen **Ausgaben genehmigen** und **Workspace-Finanzen einsehen**.
+
+**Gut zu wissen**
+
+- Empfangen hängt nicht vom Senden ab: Sie können E-Rechnungen empfangen, bevor Sie Ihre erste senden.
+- Ein Testkonto ist zum Ausprobieren da: Echte Rechnungen kommen darüber nicht an.
+- Der Empfang funktioniert, sobald der Server Ihres Unternehmens diese Funktion hat.
+
+**Siehe auch:** [Empfangene E-Rechnungen](help:user.money.einvoice.received) · [E-Rechnungen Ihrer Lieferanten empfangen](help:user.money.einvoice.receive)
+
 <!-- anchor: setup.money.invoicing -->
 ### Rechnungen von Hand oder automatisch
 

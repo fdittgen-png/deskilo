@@ -1078,7 +1078,7 @@ You want one place that says, for the main features, what members get, what it n
 | **Task recorder** | Record and replay the steps of a task. | | Nobody |
 | **Push notifications** | Pending confirmations on the phone. | The push service of the installation | Operator |
 | **WhatsApp integration** | A chat with a member in one tap, the group link. | **Members directory** | Owner |
-| **E-invoice delivery to customers** | Sending to the customer's own platform (Beta). | **Invoices**, an account | Billing administrator |
+| **E-invoice delivery to customers** | Sending to the customer's own platform, and receiving your suppliers' e-invoices (Beta). | **Invoices**, an account | Billing administrator |
 | **MCP interface** | An assistant can be connected. | A grant per person, approved by the installation | Owner, then Operator |
 
 **Good to know**
@@ -1678,6 +1678,35 @@ The screen is [Legal identity & e-invoicing](https://fdittgen-png.github.io/desk
 - Someone who may not change the settings of the business reads what is missing and who can enter it.
 
 **See also:** [VAT regime](User-Guide#vat-regime) · [The e-invoicing platform](User-Guide#the-e-invoicing-platform) · [Organisation type](User-Guide#organisation-type)
+
+<!-- anchor: setup.money.einvoice-receive -->
+### Receive e-invoices from your suppliers (France)
+
+**Audience:** Owner
+
+Since September 2026 a business in France must be able to receive electronic invoices. You choose a platform once, and the invoices come to DesKilo by themselves.
+
+**Before you start**
+
+Have these ready:
+
+- an account of your own business at a French platform, with its **Client id** and **Client secret**;
+- your **Company registration number** in your [legal identity](https://fdittgen-png.github.io/deskilo/#/legal-identity): it tells whether an invoice is addressed to you.
+
+**Steps**
+
+1. Switch on **E-invoice delivery to customers** in [Features](https://fdittgen-png.github.io/deskilo/#/features).
+2. Open [E-invoicing platform](https://fdittgen-png.github.io/deskilo/#/einvoice-config), connect your platform and tap **Check the connection** (see [Receive your suppliers' e-invoices](User-Guide#receive-your-suppliers-e-invoices)).
+3. Check that **Receive suppliers’ invoices** is on. An hour later, the line below it says when the platform was last asked.
+4. Decide who looks at the invoices that arrive: that person needs the permissions **Approve expenses** and **View workspace finances**.
+
+**Good to know**
+
+- Receiving does not depend on sending: you can receive e-invoices before you send your first one.
+- A test account is for trying out: no real invoices arrive through it.
+- Receiving works once the server of your business has this function.
+
+**See also:** [Received e-invoices](User-Guide#received-e-invoices) · [Receive your suppliers' e-invoices](User-Guide#receive-your-suppliers-e-invoices)
 
 <!-- anchor: setup.money.invoicing -->
 ### Invoice by hand or automatically

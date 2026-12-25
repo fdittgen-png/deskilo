@@ -7,6 +7,7 @@ import 'dart:convert';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/features/money/data/einvoice_receiving_rows.dart';
 import 'package:deskilo/features/money/data/supabase_einvoice_transmissions.dart';
 import 'package:deskilo/features/money/domain/einvoice_receiving.dart';
@@ -110,6 +111,12 @@ Future<void> _press(WidgetTester tester, String key) async {
 Future<void> _check(WidgetTester tester) => _press(tester, 'einvoice-connection-check');
 
 void main() {
+  testWidgets('the help symbol of the switch opens the guide where receiving is described', (tester) async {
+    await _open(tester, _connected(_live));
+    final symbol = find.descendant(of: _by('einvoice-receiving-switch'), matching: find.byType(HelpDot));
+    expect(tester.widget<HelpDot>(symbol).anchor, 'user.money.einvoice.receive');
+  });
+
   for (final width in const [390.0, 1440.0]) {
     testWidgets('at ${width.toInt()} px a good check of the live account turns receiving on once; off stays off', (tester) async {
       final money = _connected(_live);
