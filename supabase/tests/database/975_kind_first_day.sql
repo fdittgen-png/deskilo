@@ -63,6 +63,8 @@ create function pg_temp.opens(p_place text, p_kind text, p_country text default 
 declare k public.business_kinds; ws text;
 begin
   select * into k from public.business_kinds where code = p_kind;
+  -- the usual answer of an association: its members pay a fee, and it invoices the fee
+  if p_kind = 'association' then k.feature_profile := k.feature_profile || '{"subscriptionInvoices": true}'; end if;
   ws := pg_temp.act(p_place, 'business', format('select public.create_workspace_once(%L, %L, %L, ''EUR'', ''Europe/Paris'')::text',
     gen_random_uuid(), 'First day ' || p_place, p_country));
   perform pg_temp.keep(p_place, 'ws', ws);

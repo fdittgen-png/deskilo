@@ -13,14 +13,16 @@ create function pg_temp.is_person(p_who int) returns void language sql as $$
   select set_config('request.jwt.claims', case when p_who is null then ''
     else jsonb_build_object('sub', pg_temp.u(p_who), 'role', 'authenticated', 'aal', 'aal2')::text end, true)
 $$;
--- the business of person 1 of the kind [p_kind], made with the profile of the kind and its usual answers
+-- the business of person 1 of the kind [p_kind], made with the profile of the kind; an association also gives its usual
+-- answer that its members pay a fee
 create function pg_temp.opens(p_kind text) returns uuid language plpgsql as $f$
 declare v uuid;
 begin
   perform pg_temp.is_person(1);
   v := (public.create_business_v1(gen_random_uuid(), 'Usual ' || p_kind, 'FR', 'EUR', 'Europe/Paris', 'prod', false, null, '{}'::jsonb,
     (select jsonb_build_object('kind', k.code, 'more_kinds', '', 'shop_type', case when k.code = 'shop' then 'bakery' end,
-       'profile_version', k.profile_version, 'profile_digest', k.profile_digest, 'flags', k.feature_profile)
+       'profile_version', k.profile_version, 'profile_digest', k.profile_digest,
+       'flags', k.feature_profile || case when k.code = 'association' then '{"subscriptionInvoices": true}'::jsonb else '{}'::jsonb end)
        from public.business_kinds k where k.code = p_kind),
     '{"answers": {}, "levels": {}, "answer_sources": {}, "level_sources": {}, "undecided": [], "catalogue_version": 1}'::jsonb,
     '{"regime": "vat_registered", "rates": [{"label": "Standard", "percent": 20, "category": "S", "is_default": true}]}'::jsonb) ->> 'workspace_id')::uuid;
