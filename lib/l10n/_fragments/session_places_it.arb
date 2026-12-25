@@ -1,0 +1,13 @@
+{
+  "sessionEngagementPlace": "Sale e orari",
+  "sessionEngagementHoursNone": "Nessun orario proprio: vale quello del professionista.",
+  "sessionEngagementOwnRooms": "sale proprie",
+  "sessionEngagementOwnHours": "orari propri",
+  "refusalSessionEngagementRooms": "Una sala di questo rapporto non è più in uso qui. Scelga di nuovo le sale.",
+  "refusalSessionEngagementHours": "Gli orari di questo rapporto si sovrappongono o finiscono prima di iniziare.",
+  "refusalSessionRoomActivity": "Questa sala non è tra le sale di questa attività.",
+  "refusalSessionPractitionerActivity": "Questo professionista non insegna in questa attività.",
+  "refusalSessionRoomEngagement": "Il rapporto di questo professionista non vale per questa sala.",
+  "refusalSessionLeaderActivity": "Uno degli insegnanti non insegna in questa attività. Lo nomini organizzatore, oppure lo aggiunga all’attività.",
+  "refusalSessionDoesNotFit": "L’ora, la sala o il professionista non vanno bene qui. Scelga altro."
+}

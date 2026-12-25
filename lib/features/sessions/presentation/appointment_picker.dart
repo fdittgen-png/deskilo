@@ -12,6 +12,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/l10n/lexicon.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/refusal_text.dart';
@@ -19,6 +20,7 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../money/providers/activity_words_provider.dart';
 import '../../money/providers/business_day_provider.dart';
 import '../../workspace/providers/workspace_providers.dart' show myMemberProvider;
 import '../application/session_booking_commands.dart';
@@ -151,7 +153,19 @@ class _PickerState extends ConsumerState<AppointmentPicker> {
           ],
         ),
         const FormGap(),
-        Text(l10n.appointmentPractitioner, style: Theme.of(context).textTheme.titleSmall),
+        Text(
+          switch (ref.watch(serviceActivityWordsProvider(widget.workspaceId)).of(_service.id)) {
+            final activity? => lexiconText(
+              context,
+              key: 'sessionTimetablePractitioner',
+              fallback: l10n.sessionTimetablePractitioner,
+              activity: activity,
+            ),
+            null => l10n.appointmentPractitioner,
+          },
+          key: const ValueKey('appointment-practitioner-title'),
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
         Wrap(
           spacing: AppSpacing.sm,
           children: [

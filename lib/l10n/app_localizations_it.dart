@@ -1699,6 +1699,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get appointmentReassignMissingActivity => 'Scelga chi se ne occupa.';
+
+  @override
   String appointmentReassignNoRoom(String time) {
     return 'Nessuna sala è libera alle $time';
   }
@@ -1719,6 +1722,15 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String appointmentReassignNote(String service, String day, String time) {
     return '$service del $day alle $time passa a un altro professionista, alla stessa ora. Il cliente mantiene la sua prenotazione.';
+  }
+
+  @override
+  String appointmentReassignNoteActivity(
+    String service,
+    String day,
+    String time,
+  ) {
+    return '$service del $day alle $time passa a un’altra persona, alla stessa ora. La prenotazione resta.';
   }
 
   @override
@@ -46136,6 +46148,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo appuntamento chiede un acconto e qui non se ne può fatturare. Prenoti un servizio senza acconto o si rivolga all’azienda.';
 
   @override
+  String get refusalSessionDoesNotFit =>
+      'L’ora, la sala o il professionista non vanno bene qui. Scelga altro.';
+
+  @override
   String get refusalSessionEmployeeWithoutTerms =>
       'Questa persona non ha condizioni di impiego in vigore il primo giorno dell’incarico';
 
@@ -46148,6 +46164,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Una sessione completata mantiene il rapporto in cui è stata tenuta';
 
   @override
+  String get refusalSessionEngagementHours =>
+      'Gli orari di questo rapporto si sovrappongono o finiscono prima di iniziare.';
+
+  @override
   String get refusalSessionEngagementLink =>
       'Un dipendente è collegato a un membro, un libero professionista o una persona messa a disposizione a un fornitore';
 
@@ -46158,6 +46178,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSessionEngagementOverlap =>
       'Questa persona ha già un rapporto di questo tipo in quelle date';
+
+  @override
+  String get refusalSessionEngagementRooms =>
+      'Una sala di questo rapporto non è più in uso qui. Scelga di nuovo le sale.';
 
   @override
   String get refusalSessionEntryChanged =>
@@ -46270,6 +46294,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un corso è guidato da un insegnante. Metta un insegnante al primo posto.';
 
   @override
+  String get refusalSessionLeaderActivity =>
+      'Uno degli insegnanti non insegna in questa attività. Lo nomini organizzatore, oppure lo aggiunga all’attività.';
+
+  @override
   String get refusalSessionLeaderAppointment =>
       'Un appuntamento è dato da una sola persona.';
 
@@ -46364,6 +46392,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get refusalSessionPractitionerActivity =>
+      'Questo professionista non insegna in questa attività.';
+
+  @override
   String get refusalSessionPractitionerBusy =>
       'Questo professionista non è libero a quell’ora.';
 
@@ -46455,8 +46487,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get refusalSessionRoomActivity =>
+      'Questa sala non è tra le sale di questa attività.';
+
+  @override
   String get refusalSessionRoomCustomerUnknown =>
       'Questo cliente non può essere fatturato qui';
+
+  @override
+  String get refusalSessionRoomEngagement =>
+      'Il rapporto di questo professionista non vale per questa sala.';
 
   @override
   String get refusalSessionRoomHireNotDue =>
@@ -51098,6 +51138,70 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get serviceActivityAllRooms => 'Tutte le sale';
+
+  @override
+  String get serviceActivityEverybody =>
+      'Tutte le persone che danno i suoi servizi';
+
+  @override
+  String get serviceActivityKind => 'Tipo di attività';
+
+  @override
+  String get serviceActivityKindNone => 'Nessuno: una categoria come le altre';
+
+  @override
+  String get serviceActivityKindUnknown =>
+      'Un tipo che questa versione non conosce';
+
+  @override
+  String get serviceActivityNotRead =>
+      'Non è stato possibile leggere le sale e gli insegnanti di questa categoria. Restano come sono.';
+
+  @override
+  String get serviceActivityPersonRefused =>
+      'Una di queste persone non tiene più sessioni qui. Le scelga di nuovo.';
+
+  @override
+  String get serviceActivityPlaces => 'Sale e insegnanti';
+
+  @override
+  String get serviceActivityRoomRefused =>
+      'Una di queste sale non è più in uso. Scelga di nuovo le sale.';
+
+  @override
+  String serviceActivityRuleBusiness(String value) {
+    return 'Come l’azienda: $value';
+  }
+
+  @override
+  String get serviceActivityRulesHint =>
+      'Compili solo ciò che qui è diverso. Una regola vuota è quella dell’azienda.';
+
+  @override
+  String get serviceActivityRulesRefused =>
+      'Una di queste regole non è stata accettata. Controlli i numeri.';
+
+  @override
+  String get serviceActivitySessionsOff =>
+      'L’azienda al momento non dà lezioni né appuntamenti, quindi la categoria non è stata salvata come attività.';
+
+  @override
+  String get serviceActivityVariantRefused =>
+      'Questo tipo di attività non è più offerto. Ne scelga un altro.';
+
+  @override
+  String get serviceActivityWords => 'Parole proprie';
+
+  @override
+  String get serviceActivityWordsHint =>
+      'Come questa attività chiama le sue lezioni, chi le tiene e chi viene. Un campo vuoto mantiene la parola che mostra.';
+
+  @override
+  String get serviceActivityWordsRefused =>
+      'Una di queste parole non è stata accettata. Scriva una parola breve, senza parentesi graffe.';
+
+  @override
   String get serviceCategoriesEmpty => 'Ancora nessuna categoria.';
 
   @override
@@ -51835,6 +51939,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get sessionEngagementHoursNone =>
+      'Nessun orario proprio: vale quello del professionista.';
+
+  @override
   String get sessionEngagementKind => 'Come lavora qui';
 
   @override
@@ -51869,6 +51977,15 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get sessionEngagementOverlap =>
       'Si sovrappone a un altro rapporto dello stesso tipo';
+
+  @override
+  String get sessionEngagementOwnHours => 'orari propri';
+
+  @override
+  String get sessionEngagementOwnRooms => 'sale proprie';
+
+  @override
+  String get sessionEngagementPlace => 'Sale e orari';
 
   @override
   String get sessionEngagementServices => 'Servizi di questo rapporto';
@@ -52567,6 +52684,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionJoinModeSession => 'Modo di partecipare a questa sessione';
 
   @override
+  String sessionLeaderNotNamed(String role) {
+    return '$role: nome non indicato';
+  }
+
+  @override
+  String sessionLeaderSaid(String role, String names) {
+    return '$role: $names';
+  }
+
+  @override
   String sessionLeadersAsOrganiser(String name) {
     return '$name come organizzatore';
   }
@@ -52725,6 +52852,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionNoticesTitle => 'Avvisi che ricevo';
+
+  @override
+  String get sessionPassesAllActivities => 'Tutte le attività';
+
+  @override
+  String get sessionPassesSeveralActivities => 'Più attività';
 
   @override
   String get sessionPlannerAddToDraft => 'Aggiungi alla bozza';
@@ -54019,6 +54152,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String sessionSubstituteLeadActivity(String service, String when) {
+    return 'Chi pianifica le sessioni riceve la Sua richiesta per $service del $when e decide. Finché la pianificazione non cambia, la sessione resta a Lei.';
+  }
+
+  @override
   String get sessionSubstituteLost =>
       'La risposta non è arrivata. Reinviare è sicuro: la richiesta viene inviata una sola volta.';
 
@@ -54035,6 +54173,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get sessionSubstituteSent =>
       'La Sua richiesta di un sostituto è stata inviata. Lei resta l\'insegnante di questa sessione finché la pianificazione non lo cambia.';
+
+  @override
+  String get sessionSubstituteSentActivity =>
+      'La Sua richiesta di sostituzione è stata inviata. La sessione resta a Lei finché la pianificazione non cambia.';
 
   @override
   String get sessionTeacherAccount => 'Account del membro';
@@ -54268,6 +54410,67 @@ class AppLocalizationsIt extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'Da $min a $max settimane.';
   }
+
+  @override
+  String get sessionVariantNameArtCraft => 'Laboratorio d’arte e artigianato';
+
+  @override
+  String get sessionVariantNameBarber => 'Barbiere';
+
+  @override
+  String get sessionVariantNameBeauty => 'Centro estetico';
+
+  @override
+  String get sessionVariantNameCoaching => 'Coaching';
+
+  @override
+  String get sessionVariantNameCooking => 'Scuola di cucina';
+
+  @override
+  String get sessionVariantNameDance => 'Scuola di danza';
+
+  @override
+  String get sessionVariantNameDrivingTheory =>
+      'Lezioni di teoria per la patente';
+
+  @override
+  String get sessionVariantNameFitness => 'Fitness e allenamento personale';
+
+  @override
+  String get sessionVariantNameHair => 'Parrucchiere';
+
+  @override
+  String get sessionVariantNameLanguages => 'Scuola di lingue';
+
+  @override
+  String get sessionVariantNameMartialArts => 'Scuola di arti marziali';
+
+  @override
+  String get sessionVariantNameMassage => 'Studio di massaggi';
+
+  @override
+  String get sessionVariantNameMusic => 'Scuola di musica';
+
+  @override
+  String get sessionVariantNameNails => 'Studio per unghie';
+
+  @override
+  String get sessionVariantNameNutrition => 'Consulenza nutrizionale';
+
+  @override
+  String get sessionVariantNameOsteopathy => 'Studio di osteopatia';
+
+  @override
+  String get sessionVariantNamePhysiotherapy => 'Studio di fisioterapia';
+
+  @override
+  String get sessionVariantNameSpeechTherapy => 'Studio di logopedia';
+
+  @override
+  String get sessionVariantNameTherapy => 'Studio di terapia';
+
+  @override
+  String get sessionVariantNameTutoring => 'Ripetizioni';
 
   @override
   String sessionWalkInDone(String name) {

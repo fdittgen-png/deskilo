@@ -9,6 +9,9 @@ const List<ExportSource> workspaceSessionExportSources = [
   // #3630 -- the studio's session model: rooms, practitioners with their services and hours, courses, sessions, enrolments, bookings
   ExportSource.everyColumn('session_rooms'), ExportSource.everyColumn('session_room_kinds'), ExportSource.everyColumn('session_practitioners'),
   ExportSource.everyColumn('session_practitioner_services'), ExportSource.everyColumn('session_practitioner_hours'), ExportSource.everyColumn('session_practitioner_engagements'), ExportSource.everyColumn('session_practitioner_engagement_members'), ExportSource.everyColumn('session_practitioner_engagement_suppliers'), ExportSource.everyColumn('session_practitioner_engagement_services'), // #4352
+  ExportSource.everyColumn('session_practitioner_engagement_rooms'), ExportSource.everyColumn('session_practitioner_engagement_hours'),
+  // the rooms and the teachers of an activity, a category of services
+  ExportSource.everyColumn('service_category_rooms'), ExportSource.everyColumn('service_category_practitioners'),
   ExportSource.everyColumn('session_practitioner_travel'),
   ExportSource.everyColumn('session_course_series'), ExportSource.everyColumn('sessions'),
   ExportSource.everyColumn('session_enrolments'), ExportSource.everyColumn('session_bookings'),

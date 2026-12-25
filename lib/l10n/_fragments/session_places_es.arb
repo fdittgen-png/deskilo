@@ -1,0 +1,13 @@
+{
+  "sessionEngagementPlace": "Salas y horario",
+  "sessionEngagementHoursNone": "Sin horario propio: vale el del profesional.",
+  "sessionEngagementOwnRooms": "salas propias",
+  "sessionEngagementOwnHours": "horario propio",
+  "refusalSessionEngagementRooms": "Una sala de este vínculo ya no se usa aquí. Elija de nuevo sus salas.",
+  "refusalSessionEngagementHours": "El horario de este vínculo se solapa o termina antes de empezar.",
+  "refusalSessionRoomActivity": "Esta sala no es una de las salas de esta actividad.",
+  "refusalSessionPractitionerActivity": "Este profesional no imparte en esta actividad.",
+  "refusalSessionRoomEngagement": "El vínculo de este profesional no vale para esta sala.",
+  "refusalSessionLeaderActivity": "Uno de los docentes no imparte en esta actividad. Nómbrelo organizador, o añádalo a la actividad.",
+  "refusalSessionDoesNotFit": "La hora, la sala o el profesional no encajan aquí. Elija otra opción."
+}

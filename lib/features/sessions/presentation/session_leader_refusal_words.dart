@@ -22,6 +22,7 @@ String sessionLeaderRefusalText(AppLocalizations l10n, SessionLeaderRefusal refu
   SessionLeaderRefusalReason.tooMany => l10n.refusalSessionLeadersTooMany(refusal.count),
   SessionLeaderRefusalReason.notActive => l10n.refusalSessionLeaderNotActive,
   SessionLeaderRefusalReason.service => l10n.refusalSessionLeaderService,
+  SessionLeaderRefusalReason.activity => l10n.refusalSessionLeaderActivity,
   SessionLeaderRefusalReason.notTeaching => l10n.refusalSessionLeaderUnknown,
   SessionLeaderRefusalReason.appointment => l10n.refusalSessionLeaderAppointment,
   SessionLeaderRefusalReason.frozen => l10n.refusalSessionLeadersFrozen,

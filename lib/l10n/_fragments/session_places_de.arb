@@ -1,0 +1,13 @@
+{
+  "sessionEngagementPlace": "Räume und Zeiten",
+  "sessionEngagementHoursNone": "Keine eigenen Zeiten: Es gelten die Zeiten der Fachkraft.",
+  "sessionEngagementOwnRooms": "eigene Räume",
+  "sessionEngagementOwnHours": "eigene Zeiten",
+  "refusalSessionEngagementRooms": "Ein Raum dieses Tätigkeitsverhältnisses wird hier nicht mehr genutzt. Wählen Sie die Räume neu.",
+  "refusalSessionEngagementHours": "Die Zeiten dieses Tätigkeitsverhältnisses überschneiden sich oder enden vor ihrem Beginn.",
+  "refusalSessionRoomActivity": "Dieser Raum gehört nicht zu den Räumen dieser Aktivität.",
+  "refusalSessionPractitionerActivity": "Diese Fachkraft unterrichtet nicht in dieser Aktivität.",
+  "refusalSessionRoomEngagement": "Das Tätigkeitsverhältnis dieser Fachkraft gilt nicht für diesen Raum.",
+  "refusalSessionLeaderActivity": "Eine der Lehrpersonen unterrichtet nicht in dieser Aktivität. Nennen Sie sie als Organisierende, oder fügen Sie sie der Aktivität hinzu.",
+  "refusalSessionDoesNotFit": "Zeit, Raum oder Fachkraft passen hier nicht. Wählen Sie etwas anderes."
+}

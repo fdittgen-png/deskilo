@@ -10,14 +10,18 @@ import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/kit/master_list_page.dart';
+import '../../money/providers/service_category_providers.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
+import '../domain/passes_by_activity.dart';
 import '../providers/session_product_providers.dart';
 import 'session_product_sheet.dart';
 import 'session_product_words.dart';
 import 'session_refused_text.dart';
+import 'widgets/pass_group_heading.dart';
 import 'widgets/session_setup_grid.dart';
 
 class SessionProductsScreen extends ConsumerWidget {
@@ -49,6 +53,7 @@ class SessionProductsScreen extends ConsumerWidget {
   }
 }
 
+/// The products as cards: those on sale under the activity they are for, the archived ones after them.
 class _Products extends ConsumerWidget {
   const _Products({required this.workspaceId, required this.currency, required this.all});
 
@@ -98,9 +103,16 @@ class _Products extends ConsumerWidget {
       ),
     );
     final archived = [for (final p in all) if (!p.active) p];
-    return SessionSetupGrid(
-      active: [
-        for (final p in all) if (p.active) card(p),
+    // a heading is not worth an error: while the categories are not read, the products stand in one list
+    final groups = passesByActivity(
+      [for (final p in all) if (p.active) p],
+      ref.watch(serviceCategoriesProvider(workspaceId)).settled,
+      (p) => p.categoryIds,
+    );
+    return SessionSetupGrid.grouped(
+      groups: [
+        for (final group in groups)
+          (heading: passGroupTitle(l10n, group), cards: [for (final p in group.passes) card(p)]),
       ],
       retired: [
         for (final p in archived) card(p),

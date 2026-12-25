@@ -671,6 +671,15 @@ class DemoAppointments implements AppointmentPort, AppointmentReassignPort {
   /// Whether a practitioner is away at any time between two moments: they are offered to nobody then.
   bool Function(String practitionerId, DateTime from, DateTime to) away = (_, _, _) => false;
 
+  /// The rooms and the teachers of an activity and the rooms and the hours of an engagement; null asks nothing of them.
+  SessionPlaces? places;
+
+  /// Whether [practitionerId] may give [s] in the room called [room] on [day], under [under] or whichever engagement.
+  bool _allowed(String ws, DemoAppt s, String practitionerId, String? room, DateTime day,
+          {PractitionerEngagement? under}) =>
+      places?.refusal(ws, serviceId: s.id, practitionerId: practitionerId, day: day, under: under,
+          roomId: (demoSessionRooms[ws] ?? const <SessionRoom>[]).where((r) => r.name == room).firstOrNull?.id) == null;
+
   /// The members [practitionerId] has an appointment with in the business [ws].
   Future<Set<String>> clientsOf(String ws, String practitionerId) async {
     await _services(ws);
@@ -721,14 +730,18 @@ class DemoAppointments implements AppointmentPort, AppointmentReassignPort {
   bool _clear(bool Function(_Held h) whose, DateTime from, DateTime to) =>
       !_held.any((h) => whose(h) && h.from.isBefore(to) && from.isBefore(h.to));
 
-  /// The starts on the step inside [p]'s hours of [day], within the booking window.
-  Iterable<DateTime> _starts(SessionPractitioner p, DemoAppt s, DateTime day) sync* {
+  /// The starts on the step inside [p]'s hours of [day] for [s], within the booking window, each with the engagement it
+  /// would be given under.
+  Iterable<({DateTime at, PractitionerEngagement? under})> _starts(
+      String ws, SessionPractitioner p, DemoAppt s, DateTime day) sync* {
     final now = _money.clock();
     final latest = now.add(const Duration(days: SettingDefaults.sessionsBookingOpensDays));
-    for (final h in p.hours.where((h) => h.weekday == day.weekday)) {
+    final worked = places?.worked(ws, p, s.id, day) ??
+        [for (final h in p.hours) if (h.weekday == day.weekday) (span: h, under: null)];
+    for (final (span: h, :under) in worked) {
       for (var m = h.startMinute; m + s.minutes <= h.endMinute; m += s.step) {
         final start = demoAt(day.year, day.month, day.day, m ~/ 60, m % 60);
-        if (!start.isBefore(now) && !start.isAfter(latest)) yield start;
+        if (!start.isBefore(now) && !start.isAfter(latest)) yield (at: start, under: under);
       }
     }
   }
@@ -740,10 +753,13 @@ class DemoAppointments implements AppointmentPort, AppointmentReassignPort {
     final out = <_Free>[];
     for (var rank = 0; rank < givers.length; rank++) {
       final p = givers[rank];
-      for (final start in _starts(p, s, day)) {
+      for (final (at: start, :under) in _starts(ws, p, s, day)) {
         final from = start.subtract(Duration(minutes: s.before));
         final to = start.add(Duration(minutes: s.minutes + s.after));
-        final free = [for (final r in rooms) if (r == null || _clear((x) => x.room == r, from, to)) r];
+        final free = [
+          for (final r in rooms)
+            if (_allowed(ws, s, p.id, r, day, under: under) && (r == null || _clear((x) => x.room == r, from, to))) r,
+        ];
         if (free.isEmpty || away(p.id, from, to) || !_clear((x) => x.practitionerId == p.id, from, to)) continue;
         final time = FreeTime(practitionerId: p.id, startsAt: start, endsAt: start.add(Duration(minutes: s.minutes)));
         out.add((time: time, rank: rank, rooms: free));
@@ -830,14 +846,23 @@ class DemoAppointments implements AppointmentPort, AppointmentReassignPort {
     }
     final giver = _givers(workspaceId, s.id, practitionerId).firstOrNull;
     if (giver == null) throw _refused({'reason': SessionBookingRefusal.notDelivered.wire});
-    final works = _starts(giver, s, demoDateOf(drawn.startsAt)).contains(drawn.startsAt);
-    if (!works || away(giver.id, h.from, h.to) ||
+    final day = demoDateOf(drawn.startsAt);
+    if (!_allowed(workspaceId, s, giver.id, null, day)) {
+      throw _refused({'reason': SessionBookingRefusal.notDelivered.wire});
+    }
+    final room = roomId == null ? h.room : _roomNamed(workspaceId, s, roomId);
+    if (roomId != null && room == null || !_allowed(workspaceId, s, giver.id, room, day)) {
+      throw _refused({'reason': SessionBookingRefusal.noRoom.wire});
+    }
+    final works = _starts(workspaceId, giver, s, day).where((t) => t.at == drawn.startsAt).toList();
+    if (works.isEmpty || away(giver.id, h.from, h.to) ||
         !_clear((x) => x.practitionerId == giver.id && x.sessionId != sessionId, h.from, h.to)) {
       throw _refused({'reason': SessionBookingRefusal.practitionerBusy.wire,
           'next': _next(workspaceId, s, giver.id, drawn.startsAt).take(1).toList()});
     }
-    final room = roomId == null ? h.room : _roomNamed(workspaceId, s, roomId);
-    if (room != h.room && (room == null || !_clear((x) => x.room == room && x.sessionId != sessionId, h.from, h.to))) {
+    // one and the same engagement allows the hour and the room
+    if (!works.any((t) => _allowed(workspaceId, s, giver.id, room, day, under: t.under)) ||
+        room != h.room && !_clear((x) => x.room == room && x.sessionId != sessionId, h.from, h.to)) {
       throw _refused({'reason': SessionBookingRefusal.noRoom.wire});
     }
     _held

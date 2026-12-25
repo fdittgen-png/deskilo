@@ -16,6 +16,9 @@ import '../../app/session_wiring.dart'
         classFilterNamesFromDemo,
         placeClassSpansFromDemo,
         planClassInRoomFromApp,
+        serviceActivityBusinessFromApp,
+        serviceActivityPeopleFromApp,
+        serviceActivityRoomsFromApp,
         serviceDepositsFromApp,
         serviceRoomKindsFromApp,
         sessionRoomPlacesFromApp;
@@ -49,6 +52,9 @@ final List<Override> demoAppSeams = [
   biTeacherNamesFromApp, // how the figures of the classes name a teacher while the app is filmed
   classFilterNamesFromDemo, // the names a filter on the figures of the classes chooses from
   serviceRoomKindsFromApp, // the kinds of rooms a service chooses from
+  serviceActivityBusinessFromApp, // the kinds, the words and the booking rules an activity chooses from
+  serviceActivityRoomsFromApp, // the rooms an activity names
+  serviceActivityPeopleFromApp, // the people an activity names
   sessionRoomPlacesFromApp, // #4690 the places a class room may be
   // #4690 1b in place of placeClassSpansFromApp: the classes on placed rooms from the Demo's own timetable
   placeClassSpansFromDemo,
