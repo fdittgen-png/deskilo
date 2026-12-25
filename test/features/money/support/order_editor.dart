@@ -18,10 +18,9 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../helpers/mock_providers.dart';
-import '../../../helpers/pump_app.dart';
+import 'document_page.dart';
 import 'four_line_quote.dart' show settleLines;
 
 /// A project of [customer] as the project book answers it, running since long ago unless its days say otherwise.
@@ -46,7 +45,7 @@ class TestProjectBook {
 typedef OpenOrder = ({FakeCustomerOrderRepository orders, String workspaceId});
 
 /// Opens the editor on a page of [size] over the project [book]: a new order, or the draft [saved], read in [locale] at the
-/// text [scale]. Its customers are Atelier Lumi (c-1) and Boulangerie Noor (c-2).
+/// text [scale], beside the menu of the business with [shell]. Its customers are Atelier Lumi (c-1) and Boulangerie Noor (c-2).
 Future<OpenOrder> openOrderEditor(
   WidgetTester tester, {
   required TestProjectBook book,
@@ -54,24 +53,19 @@ Future<OpenOrder> openOrderEditor(
   Size size = const Size(1440, 900),
   String locale = 'en',
   double scale = 1,
+  bool shell = false,
 }) async {
-  tester.view
-    ..physicalSize = size
-    ..devicePixelRatio = 1;
-  tester.platformDispatcher.textScaleFactorTestValue = scale;
-  addTearDown(tester.view.reset);
-  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   final orders = FakeCustomerOrderRepository(clock: () => DateTime(2026, 12, 20, 9));
   final customers = FakeBillingCustomerRepository();
-  await pumpApp(
+  final id = saved == null ? newOrderId : 'order-1';
+  await pumpDocumentPage(
     tester,
-    null,
-    locale: Locale(locale),
-    router: GoRouter(
-      routes: [
-        GoRoute(path: '/', builder: (_, _) => CustomerOrderEditorScreen(orderId: saved == null ? newOrderId : 'order-1')),
-      ],
-    ),
+    path: '/money/orders/$id/edit',
+    screen: CustomerOrderEditorScreen(orderId: id),
+    size: size,
+    locale: locale,
+    scale: scale,
+    shell: shell,
     overrides: [
       ...standardTestOverrides(),
       customerOrderRepositoryProvider.overrideWithValue(orders),

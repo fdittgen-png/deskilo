@@ -10095,6 +10095,7 @@ const List<String> uiKeyPatterns = [
   '{}-level-menu',
   '{}-level-{}',
   '{}-line-amount-{}',
+  '{}-line-arrows-{}',
   '{}-line-editor-{}',
   '{}-line-number-{}',
   '{}-line-numbers',

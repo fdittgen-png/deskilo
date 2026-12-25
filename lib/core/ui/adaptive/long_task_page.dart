@@ -63,6 +63,7 @@ class LongTaskPage extends StatefulWidget {
     required this.fallbackAddress,
     this.summary,
     this.wideForm = false,
+    this.formMinWidth,
     this.closeKey = const ValueKey('long-task-close'),
     super.key,
   });
@@ -78,6 +79,10 @@ class LongTaskPage extends StatefulWidget {
 
   /// Commercial documents have several related fields per row.
   final bool wideForm;
+
+  /// The width the [form] needs to keep its layout: the [summary] stands beside it only where that much is left, and after
+  /// its fields otherwise. Null: the window class alone decides.
+  final double? formMinWidth;
 
   /// What the page shows beside the form, from the expanded class; below it
   /// the form draws the summary itself (it reads [LongTaskLayout]).
@@ -184,10 +189,13 @@ class _LongTaskPageState extends State<LongTaskPage> {
               top: false,
               child: LayoutBuilder(
                 builder: (context, box) {
+                  final formFlex = widget.wideForm ? 7 : 5;
                   final beside =
                       summary != null &&
                       WindowClass.ofWidth(box.maxWidth)
-                          .atLeast(WindowClass.expanded);
+                          .atLeast(WindowClass.expanded) &&
+                      (box.maxWidth - 1) * formFlex / (formFlex + 3) >=
+                          (widget.formMinWidth ?? 0);
                   return LongTaskLayout(
                     summaryBeside: beside,
                     child: beside
@@ -199,7 +207,7 @@ class _LongTaskPageState extends State<LongTaskPage> {
                               // groups, or the reading order would weave
                               // between them row by row.
                               Expanded(
-                                flex: widget.wideForm ? 7 : 5,
+                                flex: formFlex,
                                 child: FocusTraversalGroup(
                                   child: measured,
                                 ),
