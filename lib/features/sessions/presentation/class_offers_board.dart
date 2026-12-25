@@ -91,7 +91,10 @@ class _ClassOffersBoardState extends ConsumerState<ClassOffersBoard> {
       key: const ValueKey('session-booking'),
       controller: board,
       read: offers.read,
-      items: [for (final offer in shown) classOfferItem(l10n, format, offer, colour: _ground.colour)],
+      items: [
+        for (final offer in shown)
+          classOfferItem(l10n, format, offer, siteTime: desk.siteTimeOf(context, ref, offer), colour: _ground.colour),
+      ],
       onRetry: again,
       zone: _ground.zone,
       words: desk.wordsOf,

@@ -68,16 +68,22 @@ class ProjectNextEvent {
     required this.id,
     required this.label,
     required this.day,
-    required this.atTime,
     required this.minutes,
+    this.atTime,
+    this.worker,
   });
 
   final String id, label;
 
   /// Its day in the business, `yyyy-mm-dd`.
   final String day;
-  final DateTime atTime;
+
+  /// When it starts; null for an event of the whole day.
+  final DateTime? atTime;
   final int minutes;
+
+  /// The id of the member who does it; null for nobody.
+  final String? worker;
 }
 
 /// The figures of one project.

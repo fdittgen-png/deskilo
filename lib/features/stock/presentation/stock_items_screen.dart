@@ -23,6 +23,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/from_file_page.dart';
 import '../../../core/navigation/list_detail_route.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/scan/scan_scope.dart';
@@ -31,6 +32,7 @@ import '../../../core/text/collation.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/from_file_button.dart';
 import '../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/kit/records_table_model.dart';
@@ -365,7 +367,7 @@ class _ItemsState extends ConsumerState<_Items> {
   }
 
   /// What a list without a row says: that the filters keep nothing, or that there is no item yet, with the button that
-  /// makes the first one ([add], null for who may not).
+  /// makes the first one ([add], null for who may not) and the one that brings them from a file.
   Widget _empty(AppLocalizations l10n, {required bool filtered, required VoidCallback? add}) => Center(
     child: SingleChildScrollView(
       child: Column(
@@ -383,6 +385,7 @@ class _ItemsState extends ConsumerState<_Items> {
               label: Text(l10n.stockItemAddButton),
               onPressed: add,
             ),
+          if (!filtered) const FromFileButton(FromFile.items),
         ],
       ),
     ),

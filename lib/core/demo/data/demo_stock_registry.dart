@@ -20,6 +20,10 @@ class DemoStockRegistry implements StockRegistry {
   final DemoStockLedger _ledger;
   final DemoStockConfigCommands _config;
 
+  /// What the services of the business cost in cents, by their ids. An item made in this session has its price there:
+  /// the [catalogue] holds only the items the business starts with.
+  Future<Map<String, int>> Function()? prices;
+
   /// Item id -> (barcode, price in cents, cost in minor units of one inventory unit).
   static const catalogue = <String, (String, int, String?)>{
     'demo-item-beans': ('3017620422003', 2400, '1650'),
@@ -32,6 +36,12 @@ class DemoStockRegistry implements StockRegistry {
   };
 
   Future<List<StockPlaceConfig>> _places() => _config.places(_workspaceId);
+
+  /// The first barcode the settings of an item made in this session give its inventory unit.
+  Future<String?> _barcodeOf(String itemId) async => (await _config.item(_workspaceId, itemId))?.codes
+      .where((code) => code.unit == null && code.variantId == null)
+      .firstOrNull
+      ?.code;
 
   /// [place] and every place inside it.
   Set<String> _within(List<StockPlaceConfig> all, String place) {
@@ -59,6 +69,8 @@ class DemoStockRegistry implements StockRegistry {
     final byId = {for (final p in places) p.id: p};
     final scope = placeId == null ? null : _within(places, placeId);
     final onHand = await _ledger.onHand();
+    final made = {...?_ledger.candidates?.added.map((item) => item.id)};
+    final costs = made.isEmpty ? const <String, int>{} : (await prices?.call() ?? const <String, int>{});
     final rows = <StockRegistryRow>[];
     for (final item in _ledger.itemList) {
       final entry = catalogue[item.id];
@@ -74,8 +86,8 @@ class DemoStockRegistry implements StockRegistry {
           itemId: item.id,
           itemName: item.name,
           unit: item.unit,
-          barcode: entry?.$1,
-          priceCents: entry?.$2,
+          barcode: entry?.$1 ?? (made.contains(item.id) ? await _barcodeOf(item.id) : null),
+          priceCents: entry?.$2 ?? (made.contains(item.id) ? costs[item.id] : null),
           cost: entry?.$3,
           costVisible: true,
           homeLocationId: home?.id,

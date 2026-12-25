@@ -41,4 +41,12 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     defaultOn: false,
     since: 1360,
   ),
+  // Customers, suppliers, items and opening stock come from files of another system. Every line is checked first, and a
+  // person sees what would be refused before anything is written.
+  WorkspaceFeature.dataTakeOn: FeatureManifestEntry(
+    feature: WorkspaceFeature.dataTakeOn,
+    surface: FeatureSurface.settings,
+    tier: FeatureTier.core,
+    since: 1393,
+  ),
 };

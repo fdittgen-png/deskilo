@@ -652,6 +652,8 @@ Master data is the lists your business is set up with and that its pickers read:
 - You see a card only when you may open its screen: its feature is on and you hold its permission.
 - A count that cannot be read says so, with **Try again**; it is never shown as 0.
 
+**See also:** [Bring data from a file](help:user.money.from-file)
+
 <!-- anchor: user.workspace.master-data.measures -->
 #### Measures and taxes
 

@@ -1,0 +1,178 @@
+{
+  "takeOnCheckingLines": "{count, plural, one{Checking {done} of {shown} line} other{Checking {done} of {shown} lines}}",
+  "@takeOnCheckingLines": {
+    "description": "the lines of a file are being checked: how many are done of how many",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "done": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnCheckingStopped": "{count, plural, one{Checking stopped at {done} of {shown} line} other{Checking stopped at {done} of {shown} lines}}",
+  "@takeOnCheckingStopped": {
+    "description": "checking a file stopped: how far it came",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "done": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnAddingOf": "Adding {done} of {shown} {kind, select, customers{{count, plural, one{customer} other{customers}}} suppliers{{count, plural, one{supplier} other{suppliers}}} items{{count, plural, one{item} other{items}}} stock{{count, plural, one{item} other{items}}} other{{count, plural, one{line} other{lines}}}}",
+  "@takeOnAddingOf": {
+    "description": "the records of a file are being added: how many are done of how many; kind is what the file brings",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "done": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnAddingStopped": "Adding stopped at {done} of {shown} {kind, select, customers{{count, plural, one{customer} other{customers}}} suppliers{{count, plural, one{supplier} other{suppliers}}} items{{count, plural, one{item} other{items}}} stock{{count, plural, one{item} other{items}}} other{{count, plural, one{line} other{lines}}}}",
+  "@takeOnAddingStopped": {
+    "description": "adding the records of a file stopped: how far it came",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "done": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnCanAdd": "{kind, select, customers{{count, plural, one{{shown} customer can be added} other{{shown} customers can be added}}} suppliers{{count, plural, one{{shown} supplier can be added} other{{shown} suppliers can be added}}} items{{count, plural, one{{shown} item can be added} other{{shown} items can be added}}} stock{{count, plural, one{{shown} item can be put in stock} other{{shown} items can be put in stock}}} other{{count, plural, one{{shown} line can be added} other{{shown} lines can be added}}}}",
+  "@takeOnCanAdd": {
+    "description": "a file is checked: how many records can be added; for stock, how many items get an opening stock",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnCanAddNone": "Nothing of this file can be added",
+  "@takeOnCanAddNone": {
+    "description": "a file is checked, and none of its records can be added"
+  },
+  "takeOnAdd": "{kind, select, customers{{count, plural, one{Add {shown} customer} other{Add {shown} customers}}} suppliers{{count, plural, one{Add {shown} supplier} other{Add {shown} suppliers}}} items{{count, plural, one{Add {shown} item} other{Add {shown} items}}} stock{{count, plural, one{Put {shown} item in stock} other{Put {shown} items in stock}}} other{{count, plural, one{Add {shown} line} other{Add {shown} lines}}}}",
+  "@takeOnAdd": {
+    "description": "button: adds the records of a checked file",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnAdded": "{kind, select, customers{{count, plural, one{{shown} customer was added.} other{{shown} customers were added.}}} suppliers{{count, plural, one{{shown} supplier was added.} other{{shown} suppliers were added.}}} items{{count, plural, one{{shown} item was added.} other{{shown} items were added.}}} stock{{count, plural, one{{shown} item is now in stock.} other{{shown} items are now in stock.}}} other{{count, plural, one{{shown} line was added.} other{{shown} lines were added.}}}}",
+  "@takeOnAdded": {
+    "description": "a file is added: how many records were made",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnRefusedLines": "{count, plural, one{{shown} line is refused} other{{shown} lines are refused}}",
+  "@takeOnRefusedLines": {
+    "description": "part of a sentence about a checked file: the lines that are refused",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnAlreadyThere": "{kind, select, customers{{count, plural, one{{shown} customer is there already} other{{shown} customers are there already}}} suppliers{{count, plural, one{{shown} supplier is there already} other{{shown} suppliers are there already}}} items{{count, plural, one{{shown} item is there already} other{{shown} items are there already}}} stock{{count, plural, one{{shown} item is in stock already} other{{shown} items are in stock already}}} other{{count, plural, one{{shown} line is there already} other{{shown} lines are there already}}}}",
+  "@takeOnAlreadyThere": {
+    "description": "part of a sentence about a checked file: the records that were brought before",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnNotYetAfter": "{parts}. Nothing has been written yet.",
+  "@takeOnNotYetAfter": {
+    "description": "what else was found in a checked file, and that nothing is written; parts is a list like: 15 lines are refused, 5 customers are there already",
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnNotYet": "Nothing has been written yet.",
+  "@takeOnNotYet": {
+    "description": "a file is checked and nothing is written"
+  },
+  "takeOnNothingLost": "The connection dropped, but nothing is lost. Go on: it continues where it stopped, and nothing is added twice.",
+  "@takeOnNothingLost": {
+    "description": "the connection was lost while a file was checked or added; the button Go on stands below"
+  },
+  "takeOnChooseAgain": "Choose the file again",
+  "@takeOnChooseAgain": {
+    "description": "button: choose the same file once more, because its values are not kept any more or it was taken back"
+  },
+  "takeOnGoOn": "Go on",
+  "@takeOnGoOn": {
+    "description": "button: checking or adding goes on where it stopped"
+  },
+  "takeOnShow": "{kind, select, customers{Show the customers} suppliers{Show the suppliers} items{Show the items} other{Show the stock}}",
+  "@takeOnShow": {
+    "description": "button under an added file: opens the list of the records; kind is what the file brings",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  }
+}

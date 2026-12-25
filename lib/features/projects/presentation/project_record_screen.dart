@@ -18,11 +18,9 @@ import '../../../core/backend/write_may_be_saved.dart';
 import '../../../core/cache/read_failure.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/l10n/customer_name_text.dart';
 import '../../../core/navigation/list_detail_route.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/realtime/saved_to.dart';
-import '../../../core/state/keeps_shown_people.dart';
 import '../../../core/state/kept_unless_refused.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -40,9 +38,13 @@ import '../../../core/ui/kit/form_scroll.dart' show PageTraversalPolicy;
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/kit/record_pane_bar.dart';
 import '../../../core/ui/open_modal.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../money/presentation/screens/purchases_desk.dart' show purchaseDocPath;
+import '../../money/presentation/widgets/purchase_order_sheet.dart';
 import '../../workspace/domain/workspace_feature.dart';
+import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
+import '../application/project_actions.dart';
 import '../application/project_refusal.dart';
 import '../domain/project.dart';
 import '../domain/project_dates.dart' show projectDay;
@@ -51,11 +53,13 @@ import '../domain/project_overview.dart';
 import '../domain/project_rules.dart';
 import '../providers/project_name_reads.dart';
 import '../providers/project_providers.dart';
+import 'project_assign.dart';
 import 'project_contacts.dart';
 import 'project_editor.dart';
 import 'project_figures.dart';
 import 'project_overview_head.dart';
 import 'project_parts.dart';
+import 'project_people_shown.dart';
 import 'project_words.dart';
 import 'projects_pages.dart';
 
@@ -138,9 +142,14 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
     }
   }
 
-  /// Runs the write [action]; true when it is done. A failure is said, a lost answer as not known to be saved, and handed
-  /// to [onFailure].
-  Future<bool> _guarded(String what, Future<void> Function() action, {void Function(Object error)? onFailure}) async {
+  /// Runs the write [action]; true when it is done. A failure is said, in [words] where they have some for it and a lost
+  /// answer as not known to be saved, and handed to [onFailure].
+  Future<bool> _guarded(
+    String what,
+    Future<void> Function() action, {
+    void Function(Object error)? onFailure,
+    String? Function(AppLocalizations l10n, Object error)? words,
+  }) async {
     final l10n = context.l10n;
     RefusalAction? wayOut;
     final problem = await guardSave(
@@ -150,7 +159,8 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
       problem: (e) {
         onFailure?.call(e);
         if (!writeMayBeSaved(e)) wayOut = refusalLinkOf(l10n, e);
-        return projectDraftGone(e) ? l10n.projectsDraftUnavailable : projectFailureText(l10n, e);
+        if (projectDraftGone(e)) return l10n.projectsDraftUnavailable;
+        return words?.call(l10n, e) ?? projectFailureText(l10n, e);
       },
     );
     if (problem != null && mounted) AppSnack.error(context, problem, wayOut: wayOut);
@@ -162,6 +172,18 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
     final repo = ref.read(projectActionsProvider);
     if (!await _guarded('bill', () => repo.bill(w, entry)) || !mounted) return;
     await savedTo(ref, const ['project_entries', 'purchase_documents']);
+  });
+
+  /// Runs [act] on an event and reads the project and its figures again, also when somebody else was faster.
+  Future<void> _onEvent(String w, String what, Future<void> Function(ProjectActions acts) act) => _busyWith(w, () async {
+    var overtaken = false;
+    final done = await _guarded(
+      what,
+      () => act(ref.read(projectActionsProvider)),
+      words: projectEventFailureText,
+      onFailure: (e) => overtaken = projectEventOvertaken(e),
+    );
+    if ((done || overtaken) && mounted) await savedTo(ref, const ['project_entries']);
   });
 
   Future<void> _remove(String w, ProjectEntry entry) async {
@@ -365,13 +387,13 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
     final project = book.project(widget.projectId);
     if (project == null) return Text(l10n.projectsGone, key: const ValueKey('project-gone'));
     final contacts = watchProjectContacts(ref, w);
-    final lead = _leadOf(project);
+    final people = watchProjectPeople(ref, l10n, book, project);
     final shown = ProjectShown(
       project: project,
       entries: book.entriesOf(project.id),
       contacts: contacts,
       today: projectDay(projectToday(ref.watch(businessCalendarProvider), ref.watch(clockProvider).now())),
-      leadName: lead.name,
+      people: people,
     );
     final actions = _actions(w, book, project, current: current);
     // only what changes the project waits; what is read stays in reach
@@ -379,7 +401,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (contacts.partial || lead.failed)
+        if (contacts.partial || people.failed)
           InlineBanner(
             icon: Icons.person_off_outlined,
             text: l10n.projectsContactsPartial,
@@ -409,24 +431,20 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
     );
   }
 
-  /// The name of who leads [project], null for nobody and until it was read, and whether that read failed.
-  ({String? name, bool failed}) _leadOf(Project project) {
-    final lead = project.lead;
-    if (lead == null) return (name: null, failed: false);
-    final read = ref.watch(memberNamesProvider).shownRead(keep: ref.watch(keepsShownPeopleProvider));
-    final names = read.value;
-    // #4414 kept: the page's banner says that names are missing, with its retry
-    return (name: names == null ? null : customerNameText(context.l10n, names[lead]), failed: read.hasError);
-  }
-
   /// What can be done with [project] of [book]; the project itself is changed only on [current] values.
   ProjectPageActions _actions(String w, ProjectBook book, Project project, {required bool current}) {
     final scope = ProjectEditorScope(book: book, active: project.id);
     void add(ProjectKind kind, {ProjectEntry? event}) => _edit(w, kind, scope, project, event: event);
+    final features = ref.watch(enabledFeaturesSyncProvider);
+    // who may order from the menu of new records may order from here
+    final orders =
+        features.contains(WorkspaceFeature.purchases) &&
+        features.contains(WorkspaceFeature.purchaseOrders) &&
+        ref.watch(myPermissionsProvider).contains(WorkspacePermission.managePurchases);
     return ProjectPageActions(
       add: add,
       invoice: () => _invoice(w, project),
-      schedule: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.projectSchedule)
+      schedule: features.contains(WorkspaceFeature.projectSchedule)
           ? () => unawaited(context.push(Routes.projectSchedule(project.id)))
           : null,
       edit: current && !_busy ? () => _edit(w, ProjectKind.project, scope, project, change: true) : null,
@@ -437,6 +455,12 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
         remove: (e) => _remove(w, e),
         openDraft: (e) => _openDraft(w, e),
         openBill: (e) => openRecordFrom(context, '$purchaseDocPath/${e.bill}'),
+        done: (e) => _onEvent(w, 'done', (acts) => acts.done(w, e)),
+        reopen: (e) => _onEvent(w, 'reopen', (acts) => acts.reopen(w, e)),
+        assign: (e) {
+          if (!_busy && current) unawaited(openProjectAssign(context, workspaceId: w, book: book, event: e));
+        },
+        order: orders ? (e) => PurchaseOrderSheet(context, ref).open(workspaceId: w, supplierId: e.supplier) : null,
       ),
     );
   }

@@ -181,8 +181,12 @@ class _MeChipLineState extends State<MeChipLine> {
   void _show({required Duration at}) => WidgetsBinding.instance.addPostFrameCallback((_) {
     final chosen = widget.chosen;
     if (!mounted || chosen == null || chosen >= _places.length) return;
-    if (_places[chosen].currentContext case final chip?) {
-      unawaited(Scrollable.ensureVisible(chip, alignment: 0.5, duration: at, curve: MeMotion.standardCurve));
+    final chip = _places[chosen].currentContext, shown = chip?.findRenderObject();
+    if (chip == null || shown == null) return;
+    // its own line alone: `Scrollable.ensureVisible` would ask the page around it to move as well
+    final line = Scrollable.maybeOf(chip, axis: Axis.horizontal)?.position;
+    if (line != null) {
+      unawaited(line.ensureVisible(shown, alignment: 0.5, duration: at, curve: MeMotion.standardCurve));
     }
   });
 

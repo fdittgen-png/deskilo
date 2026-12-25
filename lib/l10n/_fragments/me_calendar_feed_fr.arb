@@ -13,7 +13,7 @@
   "meCalendarFeedCopied": "Adresse copiée",
   "meCalendarFeedActive": "Votre adresse est active.",
   "meCalendarFeedRotate": "Nouvelle adresse",
-  "meCalendarFeedRotateDesc": "L'adresse actuelle cesse de fonctionner : abonnez-vous de nouveau avec la nouvelle.",
+  "meCalendarFeedRotateDesc": "Avec une nouvelle adresse, celle-ci ne fonctionne plus.",
   "meCalendarFeedRevoke": "Supprimer l'adresse",
   "meCalendarFeedNoBackend": "Cette installation fonctionne sans serveur : il n'y a pas d'adresse à laquelle s'abonner.",
   "meCalendarFeedBusyWord": "Occupé",

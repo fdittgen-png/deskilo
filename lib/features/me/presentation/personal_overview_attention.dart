@@ -49,6 +49,12 @@ import 'personal_overview_sections.dart';
 /// a composition choice of this page, not a limit on what is read.
 const int _attentionPreview = 5;
 
+/// The read of my documents for the first-visit decision, and whether a business is [missing] from it although all is read.
+({AsyncValue<Object?> read, bool missing}) financesAnswer(WidgetRef ref) {
+  final read = ref.watch(financeOverviewProvider), documents = read.value;
+  return (read: read, missing: documents != null && documents.notAnswered.isNotEmpty && !documents.stillReading);
+}
+
 /// What waits for me, or null while a source is not read yet: the first visit
 /// decides "nothing here" from the same sources the section shows.
 List<AttentionItem>? attentionItemsOf(

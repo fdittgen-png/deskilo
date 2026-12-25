@@ -43,7 +43,8 @@ Future<T?> showAppSheet<T>({
     showDragHandle: showDragHandle ?? (inMe ? true : null),
     useSafeArea: useSafeArea,
     useRootNavigator: inMe,
-    constraints: constraints,
+    // one that only says how high it may be would else be as wide as a tablet
+    constraints: inMe ? constraints?.enforce(const BoxConstraints(maxWidth: MeLayout.sheetWidth)) : constraints,
     sheetAnimationStyle: sheetAnimationStyle,
   ));
 }

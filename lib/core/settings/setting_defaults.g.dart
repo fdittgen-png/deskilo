@@ -404,6 +404,8 @@ abstract final class SettingDefaults {
   static const bool stockWeighedGoods = false;
   /// `take_on.keep_days`
   static const int takeOnKeepDays = 30;
+  /// `take_on.max_bytes`
+  static const int takeOnMaxBytes = 10000000;
   /// `take_on.max_rows`
   static const int takeOnMaxRows = 10000;
   /// `trace.report_max_bytes`

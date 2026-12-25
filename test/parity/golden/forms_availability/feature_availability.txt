@@ -220,3 +220,4 @@ sessionFreelanceFees | everywhere | y y y y y y y y y y
 memberAbsences | everywhere | y y y y y y y y y y
 employees | everywhere | y y y y y y y y y y
 projectSchedule | everywhere | y y y y y y y y y y
+dataTakeOn | everywhere | y y y y y y y y y y

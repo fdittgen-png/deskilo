@@ -11,6 +11,7 @@ In questo capitolo:
 - [Aprire un documento](help:user.money.documents.library) della biblioteca
 - [Inviare una spesa](help:user.money.expense) e [approvarla o rifiutarla](help:user.money.expense.approve)
 - [Costi ricorrenti](help:user.money.purchases.recurring): ciò che l'azienda paga regolarmente ai suoi fornitori
+- [Importare dati da un file](help:user.money.from-file): clienti, fornitori, articoli e giacenze iniziali da un altro programma
 - [Come sono mostrati gli importi](help:user.money.amounts) e [le Sue finanze in tutti gli spazi](help:user.money.finances)
 - Per gli amministratori di fatturazione: [La fatturazione in sintesi](help:user.money.invoicing)
 
@@ -1472,6 +1473,51 @@ Il preventivo, la fattura e i pagamenti restano esattamente come sono: il serviz
 Un servizio impegnato direttamente si fattura dalla sua pagina. **Fatturarlo** apre una nuova fattura con il cliente e la riga del servizio già scritti: indica il prezzo, controllala e **Emettere la fattura**; la riga emessa viene collegata al servizio, che si riapre con la fattura sotto **Fatturato su**. Se l'hai fatturato in altro modo, **Collega una fattura** elenca le righe delle fatture emesse a quel cliente: scegli quella che l'ha fatturato. Una riga già collegata a un altro servizio, o quella di un altro cliente, viene rifiutata e nulla viene collegato.
 
 Se un passaggio viene rifiutato perché il servizio è cambiato nel frattempo, viene riletto e riprovate; se non è arrivata risposta, la stessa richiesta viene reinviata e il server la soddisfa una volta sola.
+
+<!-- anchor: user.money.from-file -->
+### Importare dati da un file
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Viene da un altro programma e vuole avere qui i Suoi clienti, i Suoi fornitori e le Sue merci senza scriverli uno a uno.
+
+<p><img src="images/user-money-from-file.it.jpg" width="280"></p>
+
+**Passaggi**
+
+1. Apra **Dati anagrafici** e tocchi [Importare dati da un file](app:/settings/master-data/files).
+2. Sulla scheda di ciò che importa, tocchi **Scarica il modello**.
+3. Scriva una riga per ogni voce e salvi la tabella come cartella di Excel (.xlsx) o come CSV.
+4. Sulla stessa scheda, tocchi **Scegli un file** e prenda la Sua tabella.
+5. Tocchi il pulsante che dice quante righe sono state lette, per esempio **Controlla 8 righe**.
+6. Legga il risultato: che cosa si può importare, che cosa c’è già e quali righe sono rifiutate. Non è stato ancora scritto nulla.
+7. Tocchi il pulsante che dice quante voci si importano, per esempio **Importa 6 clienti** o **Metti 5 articoli in magazzino**.
+
+<p><img src="images/user-money-from-file-checked.it.jpg" width="280"></p>
+
+<p><img src="images/user-money-from-file-checked--wide.it.jpg" width="560"></p>
+
+**L’ordine.** La pagina mostra quattro tipi di dati nell’ordine in cui si importano: **Clienti**, **Fornitori**, **Articoli**, **Giacenze iniziali**. Gli articoli vengono prima delle giacenze, perché una riga di giacenza indica il suo articolo con il numero nel vecchio sistema.
+
+**Il modello.** La prima riga dà il nome alle colonne; la lasci com’è. Le due righe seguenti cominciano con # e non vengono lette: i titoli nella Sua lingua e un esempio. Scriva le Sue righe sotto di esse.
+
+**Le righe rifiutate.** Ognuna dice perché, per esempio perché manca un nome o perché un numero compare due volte. Le altre righe si possono importare senza di essa. **Salva le righe rifiutate** Le dà una tabella con queste sole righe, ognuna con la sua riga nel file e il motivo. Le corregga in quella tabella e la importi come ogni altra.
+
+**Numeri vecchi e nuovi.** Quando clienti, fornitori o articoli sono stati importati, **Salva i numeri vecchi e nuovi** Le dà una tabella con il numero nel vecchio sistema accanto al numero attuale. Per un articolo è il codice a barre.
+
+**Annullare l’importazione di un file.** Apra il file sotto **File importati finora** e scelga **Altro** → **Annulla l’importazione di questo file**. L’app chiede **Annullare l’importazione di questo file?** e dice che cosa succede. Scelga **Annulla l’importazione** o **Lasciare com’è**. Clienti e fornitori passano in archivio, gli articoli vengono disattivati e le quantità escono di nuovo dal magazzino con un movimento proprio. Nulla viene eliminato, e lo stesso file si può importare di nuovo. Finché una delle voci è in uso, per esempio un cliente che ha una fattura, l’importazione non viene annullata, e la pagina elenca che cosa lo impedisce.
+
+**Da sapere**
+
+- Vede le schede di ciò che può creare anche a mano: i clienti con **Gestire i clienti fatturati**, i fornitori con **Registrare le fatture dei fornitori**, gli articoli con **Movimentare la merce in entrata e in uscita**, le giacenze iniziali con questo diritto e **Approvare le rettifiche di magazzino**.
+- Membri, prenotazioni, fatture e listini prezzi non si importano da un file, e le colonne sono quelle del modello.
+- Un file ha di solito al massimo 10.000 righe; divida un file più lungo. Il contenuto delle righe resta di solito 30 giorni sul server; poi restano solo il numero nel vecchio sistema, il risultato e la voce creata. Chi ha **Modificare le impostazioni dello spazio** cambia entrambi in [Spazio di lavoro](app:/workspace-settings?section=business): **Righe di un file da un altro sistema** e **Giorni in cui si conservano i valori di un tale file**.
+- Se la connessione si interrompe, nulla va perso: **Continua** riprende da dove si era fermato, e nulla viene importato due volte.
+
+> **Consiglio** Nella Demo, **Prendere un esempio** su ogni scheda porta una tabella già compilata.
+
+**Vedi anche:** [Dati anagrafici](help:user.workspace.settings.master-data) · [Magazzino](help:user.money.stock)
+
 <!-- anchor: user.money.stock -->
 ### Magazzino
 

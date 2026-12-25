@@ -12,49 +12,42 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../helpers/mock_providers.dart';
-import '../../../helpers/pump_app.dart';
+import 'document_page.dart';
 import 'four_line_quote.dart' show settleLines;
 
-/// Opens an invoice made out to Atelier Lumi, with four lines of two days at 450.00, on a page of [size].
-Future<void> openFourLineInvoice(WidgetTester tester, Size size) async {
-  tester.view
-    ..physicalSize = size
-    ..devicePixelRatio = 1;
-  addTearDown(tester.view.reset);
+/// Opens an invoice made out to Atelier Lumi, with four lines of two days at 450.00, on a page of [size], read in [locale]
+/// at the text [scale]. With [shell] it stands beside the menu of the business.
+Future<void> openFourLineInvoice(WidgetTester tester, Size size, {String locale = 'en', double scale = 1, bool shell = false}) async {
   final customers = FakeBillingCustomerRepository();
-  await pumpApp(
+  await pumpDocumentPage(
     tester,
-    null,
-    router: GoRouter(
-      routes: [
-        GoRoute(
-          path: '/',
-          builder: (_, _) => StandaloneInvoiceScreen(
-            projectDraft: {
-              'draft_id': 'd-1',
-              'revision': 1,
-              'customer': 'c-1',
-              'day': '2026-11-21',
-              'due': '2026-12-21',
-              'reference': '',
-              'order': '',
-              'lines': [
-                for (var i = 1; i <= 4; i++)
-                  {
-                    'line_id': 'l-$i',
-                    'description': 'Consulting $i',
-                    'quantity': '2',
-                    'unit': {'code': 'day', 'label': 'day'},
-                    'unit_price': '450.00',
-                  },
-              ],
+    path: '/invoicing/standalone/new',
+    size: size,
+    locale: locale,
+    scale: scale,
+    shell: shell,
+    screen: StandaloneInvoiceScreen(
+      projectDraft: {
+        'draft_id': 'd-1',
+        'revision': 1,
+        'customer': 'c-1',
+        'day': '2026-11-21',
+        'due': '2026-12-21',
+        'reference': '',
+        'order': '',
+        'lines': [
+          for (var i = 1; i <= 4; i++)
+            {
+              'line_id': 'l-$i',
+              'description': 'Consulting $i',
+              'quantity': '2',
+              'unit': {'code': 'day', 'label': 'day'},
+              'unit_price': '450.00',
             },
-          ),
-        ),
-      ],
+        ],
+      },
     ),
     overrides: [
       ...standardTestOverrides(),

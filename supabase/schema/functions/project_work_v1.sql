@@ -12,7 +12,10 @@ declare
  seen int := (data->>'expected_revision')::int;
  buys boolean := public.has_permission(w,'managePurchases'); -- asked once, also for a book of thousands of entries
  e public.project_entries;
+ me public.members;
  sid uuid := (data->>'supplier')::uuid;
+ wid uuid := (data->>'worker')::uuid;
+ employed boolean := exists(select from public.members m where m.workspace_id=w and m.id=wid and m.status='active' and not m.is_kiosk);
  key_id uuid := (data->>'id')::uuid;
  qty numeric;
  sale jsonb;
@@ -29,7 +32,7 @@ declare
   when 'convert' then md5(op||':'||key_id||':'||content)::uuid else md5(op||':'||key_id)::uuid end;
  kept jsonb;
 begin
- perform public.issuing_member(w);
+ me:=public.issuing_member(w);
  if not public.feature_effective(w,'standaloneInvoicing') then perform public.refuse('DKN01', '{"reason": "feature"}'::jsonb, 'invoicing is off'); end if;
  if op not in ('list','draft','overview') then perform public.command_actor(w,'issueInvoices','standaloneInvoicing'); end if;
  if op in ('create','update') and data ? 'cost_budget' and not buys then perform public.refuse('DKN01', '{"reason": "purchases"}'::jsonb, 'purchase access required'); end if;
@@ -121,13 +124,16 @@ begin
   if sid is not null and not buys then perform public.refuse('DKN01', '{"reason": "purchases"}'::jsonb, 'purchase access required'); end if;
   if public.command_request_begin(w,asked,'project_'||op,content) is not null then return '{"replayed": true}'; end if;
   if op='convert' then
-   delete from public.project_entries where workspace_id=w and project=p.id and id=key_id and kind='Event' and supplier is null and data->>'kind'='Time';
+   delete from public.project_entries where workspace_id=w and project=p.id and id=key_id and kind='Event' and supplier is null and data->>'kind'='Time' returning * into e;
    if not found then raise exception 'the event changed' using errcode = 'DK409', detail = '{"reason": "event_changed"}'; end if;
   end if;
   if sid is not null and not exists(select from public.suppliers where workspace_id=w and id=sid and status='active') then perform public.refuse('DKG11', '{"field": "supplier", "reason": "unknown"}'::jsonb, 'unknown supplier'); end if;
   perform public.project_fields_check(w,op,data);
-  insert into public.project_entries(id,workspace_id,project,kind,label,supplier,day,at_time,minutes,sell,cost,cost_net)
-   values(key_id,w,p.id,data->>'kind',data->>'label',sid,(data->>'day')::date,(data->>'at_time')::timestamptz,
+  -- a worker who left may stay on the time their event becomes
+  if wid is not null and wid is distinct from e.worker and not employed then perform public.refuse('DKG11', '{"field": "worker", "reason": "unknown"}'::jsonb, 'unknown worker'); end if;
+  if data->>'kind' in ('Time','Event') and sid is null and not data ? 'worker' then wid:=coalesce(e.worker,case when not me.is_kiosk then me.id end); end if;
+  insert into public.project_entries(id,workspace_id,project,kind,label,supplier,worker,day,at_time,minutes,sell,cost,cost_net)
+   values(key_id,w,p.id,data->>'kind',data->>'label',sid,wid,(data->>'day')::date,(data->>'at_time')::timestamptz,
     (data->>'minutes')::int,(data->>'sell')::numeric,(data->>'cost')::numeric,(data->>'cost_net')::numeric)
    on conflict do nothing returning * into e;
   if e.id is null then perform public.refuse('DKG30', null, 'this id already holds another entry'); end if;
@@ -143,6 +149,26 @@ begin
  end if;
  select * into strict e from public.project_entries where workspace_id=w and project=p.id and id=key_id for update;
  if e.supplier is not null and not buys then perform public.refuse('DKN01', '{"reason": "purchases"}'::jsonb, 'purchase access required'); end if;
+ if op in ('assign','done','reopen') then
+  if e.kind<>'Event' then perform public.refuse('DKG11', '{"field": "id", "reason": "not_an_event"}'::jsonb, 'not an event'); end if;
+  if op='assign' then
+   if not data ? 'worker' then perform public.refuse('DKG11', '{"field": "worker", "reason": "missing"}'::jsonb, 'a worker, or nobody, is required'); end if;
+   -- first what stands already: a request sent again finds its own answer, also after the event was done or the member left
+   if wid is not distinct from e.worker then return '{"replayed": true}'; end if;
+   if e.done_on is not null then perform public.refuse('DKG11', '{"field": "id", "reason": "done"}'::jsonb, 'the event is done'); end if;
+   if data ? 'expected_worker' and (data->>'expected_worker')::uuid is distinct from e.worker then
+    raise exception 'the event changed' using errcode = 'DK409', detail = '{"reason": "event_changed"}';
+   end if;
+   if wid is not null and not employed then perform public.refuse('DKG11', '{"field": "worker", "reason": "unknown"}'::jsonb, 'unknown worker'); end if;
+   update public.project_entries set worker=wid where id=e.id;
+   return '{}';
+  end if;
+  last_day:=case when op='done' then coalesce((data->>'day')::date,public.workspace_today(w)) end;
+  if last_day>public.workspace_today(w) then perform public.refuse('DKG11', '{"field": "day", "reason": "in_future"}'::jsonb, 'the day is still to come'); end if;
+  if (e.done_on is null)=(last_day is null) then return '{"replayed": true}'; end if; -- the first day stays
+  update public.project_entries set done_on=last_day where id=e.id;
+  return '{}';
+ end if;
  if op='remove' and e.invoice is null and e.bill is null then
   delete from public.project_entries where id=e.id;
   return '{}';

@@ -25,6 +25,8 @@ import 'package:go_router/go_router.dart';
 /// - [size] (logical) with [pixelRatio]: the test view; restored at teardown.
 /// - [textScale]: wraps the app in a `TextScaler.linear`.
 /// - [router]: pumps `MaterialApp.router`; then [home] must be null.
+/// - [theme]: the app's theme; null leaves the MaterialApp default.
+/// - [frame]: stands around every page of the [router], as the shell does.
 Future<void> pumpApp(
   WidgetTester tester,
   Widget? home, {
@@ -34,6 +36,8 @@ Future<void> pumpApp(
   double pixelRatio = 1,
   double? textScale,
   GoRouter? router,
+  ThemeData? theme,
+  Widget Function(Widget page)? frame,
 }) async {
   assert(
     (home == null) != (router == null),
@@ -57,6 +61,7 @@ Future<void> pumpApp(
       overrides: overrides,
       child: router == null
           ? MaterialApp(
+              theme: theme,
               locale: locale,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -64,10 +69,11 @@ Future<void> pumpApp(
               home: home,
             )
           : MaterialApp.router(
+              theme: theme,
               locale: locale,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
-              builder: scaled,
+              builder: frame == null ? scaled : (context, page) => frame(scaled(context, page)),
               routerConfig: router,
             ),
     ),

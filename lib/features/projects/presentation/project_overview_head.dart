@@ -38,8 +38,14 @@ class ProjectHead extends ConsumerWidget {
       children: [
         if (who.isNotEmpty) Text(who, style: Theme.of(context).textTheme.titleMedium),
         Text(projectStateText(l10n, format, project, shown.today)),
-        if (shown.leadName case final lead?) Text(l10n.projectsLedBy(lead)),
-        if (next case final next?) Text(projectNextText(l10n, format, ref.watch(businessCalendarProvider), next)),
+        if (shown.people.leadName case final lead?) Text(l10n.projectsLedBy(lead)),
+        if (next case final next?)
+          Text(
+            [
+              projectNextText(l10n, format, ref.watch(businessCalendarProvider), next),
+              ?shown.people.whoIsNext(l10n, next),
+            ].join(' · '),
+          ),
         Wrap(
           children: [
             TextButton.icon(
@@ -99,7 +105,9 @@ class ProjectTimelinePart extends ConsumerWidget {
       dense: true,
       contentPadding: EdgeInsets.zero,
       title: Text(projectEntryName(l10n, e)),
-      subtitle: Text(projectEntryLine(l10n, format, calendar, e, shown.supplierOf(e))),
+      subtitle: Text(
+          projectEntryLine(l10n, format, calendar, e, shown.supplierOf(e), who: shown.people.whoDoes(l10n, e)),
+        ),
     );
     return Column(
       key: const ValueKey('project-timeline'),

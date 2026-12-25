@@ -42,6 +42,7 @@ import '../quotes/quote_editor_form.dart';
 import '../quotes/quote_line_fields.dart';
 import '../quotes/quote_text.dart';
 import '../standalone/document_composer.dart';
+import '../standalone/document_lines_room.dart';
 import '../standalone/line_asks.dart';
 import '../standalone/line_pricing.dart';
 import '../standalone/line_wanted_field.dart';
@@ -258,29 +259,34 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     return UnsavedChangesGuard(
       isDirty: () => _form.dirty(context),
       refreshOn: _form,
-      child: LongTaskPage(
-        wideForm: true,
-        title: _isNew ? l10n.quoteNewTitle : l10n.quoteEditTitle,
-        closeKey: const ValueKey('quote-editor-close'),
-        fallbackAddress: switch (_form.quoteId) {
-          final quoteId? => Routes.moneyQuote(quoteId),
-          null => Routes.moneyQuotes,
-        },
-        summary: ListenableBuilder(listenable: _form, builder: (context, _) => _summary()),
-        form: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (id != null && _isNew)
-              StartCustomer(
-                workspaceId: id,
-                customerId: widget.customerId,
-                isFree: () => _form.doc.subject == null,
-                // recorder-key-exempt: draws nothing
-                onChoose: (customer) => _startFor(id, customer),
-              ),
-            Expanded(child: body),
-            if (id != null) ListenableBuilder(listenable: _form, builder: (context, _) => _actions(context, id)),
-          ],
+      child: ListenableBuilder(
+        listenable: _form,
+        builder: (context, _) => LongTaskPage(
+          wideForm: true,
+          // what the lines come to stands beside them only where each keeps its one row
+          formMinWidth: documentFormMinWidth(context, ref, _form.doc, ofDocument: _form.wantedOn),
+          title: _isNew ? l10n.quoteNewTitle : l10n.quoteEditTitle,
+          closeKey: const ValueKey('quote-editor-close'),
+          fallbackAddress: switch (_form.quoteId) {
+            final quoteId? => Routes.moneyQuote(quoteId),
+            null => Routes.moneyQuotes,
+          },
+          summary: _summary(),
+          form: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (id != null && _isNew)
+                StartCustomer(
+                  workspaceId: id,
+                  customerId: widget.customerId,
+                  isFree: () => _form.doc.subject == null,
+                  // recorder-key-exempt: draws nothing
+                  onChoose: (customer) => _startFor(id, customer),
+                ),
+              Expanded(child: body),
+              if (id != null) ListenableBuilder(listenable: _form, builder: (context, _) => _actions(context, id)),
+            ],
+          ),
         ),
       ),
     );

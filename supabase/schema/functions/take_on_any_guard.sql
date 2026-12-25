@@ -10,5 +10,6 @@ begin
   if not exists (select 1 from unnest(array['customers', 'suppliers', 'items', 'stock']) k where public.take_on_may(p_workspace, k)) then
     perform public.refuse('DKN01', null, 'not allowed to bring a file here');
   end if;
+  perform public.take_on_function_guard(p_workspace);
 end;
 $function$

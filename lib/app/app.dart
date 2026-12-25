@@ -20,6 +20,7 @@ import '../core/ui/app_scroll_behavior.dart';
 import '../core/ui/kit/form_scroll.dart';
 import '../core/ui/kit/page_title.dart';
 import '../core/ui/system_insets_guard.dart';
+import '../core/ui/view_focus_keeper.dart';
 import '../features/profile/providers/personal_appearance_providers.dart';
 import '../features/profile/providers/presence_providers.dart';
 import '../features/task_recorder/presentation/recorder_gate.dart';
@@ -166,7 +167,8 @@ class DeskiloApp extends ConsumerWidget {
                           ref.watch(currentWorkspaceProvider).value != null,
                     );
                     // #2869 — the way back to the setup guide.
-                    final page = _withBars(router, child);
+                    // The keyboard stays in what lies in front of it.
+                    final page = ViewFocusKeeper(child: _withBars(router, child));
                     // #3610 — the app's keys and search, in a business
                     // page while search and keys are on.
                     final keys =

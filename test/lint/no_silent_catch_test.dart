@@ -163,9 +163,11 @@ const _exemptCeiling = <String, int>{
   'features/me': 9,
   'features/money': 25, // #4645 the books' writes answer through one helper
   'features/reservations': 8,
+  'features/take_on': 2, // two trials whose failure is the answer: is it UTF-8, is this the separator
   'features/workspace': 32,
   'packages/deskilo_task_recording': 1,
   'packages/deskilo_tax_reference': 2,
+  'packages/deskilo_xlsx': 1, // a sheet that is only named, readable or not
 };
 
 Map<String, int> _perArea(Iterable<(String, int)> hits) {

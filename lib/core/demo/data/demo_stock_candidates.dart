@@ -20,6 +20,24 @@ class DemoStockCandidates {
   /// The services turned into items in this session, in the order they were.
   final List<StockItem> added = [];
 
+  /// Switches the item [id] off or on again, on under the [name] it has now. It stays in the ledger either way.
+  void switchItem(String id, {required bool on, String? name}) {
+    final item = added.where((item) => item.id == id).firstOrNull;
+    if (item == null) return;
+    added[added.indexOf(item)] = StockItem(
+      id: item.id,
+      name: name ?? item.name,
+      unit: item.unit,
+      active: on,
+      tillCategory: item.tillCategory,
+      quickKeyColour: item.quickKeyColour,
+      minAge: item.minAge,
+      soldByWeight: item.soldByWeight,
+      tillShowsStock: item.tillShowsStock,
+      depositItemId: item.depositItemId,
+    );
+  }
+
   /// A service the owner may start keeping in stock, in the inventory unit a new item gets.
   Future<List<StockItem>> unstocked() async => [
     for (final s in await _services())

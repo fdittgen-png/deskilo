@@ -1126,7 +1126,7 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 
 **Da sapere**
 
-- **La pagina di un progetto ha tre schede.** **Panoramica**: a che punto è il progetto. **Lavoro**: tutto ciò che è stato registrato, con i pulsanti per aggiungere. **Team**: il cliente, chi guida il progetto e i partner. Su uno schermo ampio la pagina si apre accanto all'elenco.
+- **La pagina di un progetto ha tre schede.** **Panoramica**: a che punto è il progetto. **Lavoro**: tutto ciò che è stato registrato, con i pulsanti per aggiungere. **Team**: il cliente, chi guida il progetto, i membri e i fornitori. Su uno schermo ampio la pagina si apre accanto all'elenco.
 
 <p><img src="images/user-invoicing-project-overview.it.jpg" width="280"></p>
 
@@ -1135,6 +1135,9 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 - Una voce la cui fattura è stata annullata o interamente stornata non conta come vendita. La pagina dice quante sono.
 - La **Cronologia** mostra che cosa viene dopo e che cosa è stato fatto per ultimo. **Tutto il lavoro** apre la scheda **Lavoro**.
 - Nella scheda **Lavoro**, toccare **+ Tempo**, **+ Vendita**, **+ Acquisto**, **+ Persona** o **+ Evento**. Il progetto è già scelto. Nel mezzo della Sua giornata, toccare un lavoro nel [Calendario](app:/calendar): il suo progetto si apre in questa scheda, dove si trova quel lavoro.
+- **Chi fa che cosa.** Quando l'azienda ha più membri attivi, un evento e un tempo dicono chi se ne occupa. Un evento aperto di cui non si occupa nessuno riporta **ancora nessuno**. Nel modulo il campo si chiama **Chi se ne occupa**; con **Assegna** si affida un evento a un'altra persona.
+- **Fatto** conserva, su un evento, il giorno in cui è stato svolto; **Riapri** lo annulla.
+- Nella scheda **Team**, **Aggiungi al team** inserisce un membro o un fornitore, con ciò che fa. Un fornitore non riceve per questo un account. Chi può ordinare apre un **Nuovo ordine di acquisto** dalla voce di un fornitore del team; il fornitore è già scelto.
 - Per fatturare un progetto, toccare **Fatturare tempo e vendite** in alto nella panoramica. Il tempo e le vendite non ancora fatturati entrano in una sola bozza, anche con una data dopo oggi; un evento pianificato no. Verificare ed emettere la bozza come ogni fattura. Nulla viene fatturato due volte.
 - Scrivere un tempo come lo si dice: «2 g», «7,5 h», «1:30» o «90 min». Un giorno vale otto ore, e il campo mostra come lo ha letto, per esempio «2 giorni = 16 h». Un numero da solo indica le ore.
 - Quando il lavoro è svolto da un libero professionista, scegliere il fornitore e inserire il **Costo IVA esclusa / h** accanto al prezzo. Il campo parte da quanto quel fornitore ha chiesto l'ultima volta in questo progetto, altrimenti in un altro.

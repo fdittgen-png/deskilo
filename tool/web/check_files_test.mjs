@@ -37,12 +37,15 @@ const listOf = (files) => Object.entries(files)
 const noteOf = (list) => `mode: pages + web app\nfiles: ${list.split('\n').length - 1} sha256:${sha256(list)}\n`;
 
 /// Checks a server that holds [served] against [list] and [note]; answers the exit code, what
-/// was printed and the addresses that were asked for. The first [dropped] requests get no answer.
-async function check({served = built, list = listOf(built), note = noteOf(list), args = [], base = null, dropped = 0}) {
+/// was printed and the addresses that were asked for. The first [dropped] requests get no answer, the first [refused]
+/// ones are too many for the server, which asks for a rest of [rest] seconds.
+async function check({served = built, list = listOf(built), note = noteOf(list), args = [], base = null, dropped = 0,
+  refused = 0, rest = '0'}) {
   const dir = mkdtempSync(join(tmpdir(), 'check-files-'));
   const asked = [];
   const server = createServer((req, res) => {
     if (dropped-- > 0) return req.socket.destroy();
+    if (refused-- > 0) return res.writeHead(429, {'Retry-After': rest}).end('Too many requests');
     asked.push(req.url);
     // The files of the app lie at the root of the package and answer under /app/ too.
     const content = served[decodeURIComponent(req.url).replace(/^\/(app\/)?/, '')];
@@ -121,4 +124,20 @@ test('an empty list, a line that is no file and a wrong call check nothing and s
 test('a connection that breaks once is tried again', async () => {
   const run = await check({dropped: 1, args: ['--at-once', '1']});
   assert.equal(run.status, 0, run.output);
+});
+
+test('a server that asks for a rest gets it, and its files are no fault', async () => {
+  const start = Date.now();
+  const run = await check({refused: 3, rest: '1', args: ['--at-once', '2']});
+  assert.equal(run.status, 0, run.output);
+  assert.match(run.output, /asks for a rest of 1 s/);
+  assert.match(run.output, /5 files are served/);
+  assert.ok(Date.now() - start >= 1000, 'it waited as long as it was asked to');
+});
+
+test('a server that refuses without an end is not waited for without an end', async () => {
+  const run = await check({refused: Infinity});
+  assert.equal(run.status, 1, run.output);
+  assert.match(run.output, /index\.html: still refused as one request too many after 10 rests/);
+  assert.match(run.output, /5 of 5 files/);
 });

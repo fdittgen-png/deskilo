@@ -195,6 +195,7 @@ class SeatLegend extends StatelessWidget {
               : Icon(icon, size: 9, color: Colors.white),
         ),
         const SizedBox(width: 3),
-        Text(label, style: Theme.of(context).textTheme.labelSmall),
+        // with large letters on a small phone one entry is wider than the page: its words take a second line
+        Flexible(child: Text(label, style: Theme.of(context).textTheme.labelSmall)),
       ]);
 }

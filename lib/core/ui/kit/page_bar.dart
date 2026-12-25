@@ -10,6 +10,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_spacing.dart';
+import '../me_kit/me_page.dart';
 import '../me_kit/me_tokens.dart';
 import 'bar_title.dart';
 import 'page_back_button.dart';
@@ -46,15 +47,18 @@ PreferredSizeWidget titledPageBar(
       impliesBack &&
       leading == null &&
       (ModalRoute.of(context)?.impliesAppBarDismissal ?? false);
+  // the first page of all of Me opened over a business has nothing below it in Me: the way back is the shell's
+  final shells = impliesBack && leading == null && !impliedBack ? MePageScope.maybeOf(context)?.start : null;
   final nothingToShow =
       PageTitle.repeatsPlace(context, title.text) &&
       leading == null &&
+      shells == null &&
       actions.isEmpty &&
       bottom == null &&
       !impliedBack;
   if (nothingToShow) return QuietPageBar(title: title.text);
   // #4618 -- a page reached by a link has a way back where nothing implies one
-  final back = leading ?? (impliesBack ? PageBackButton.fallback(context) : null);
+  final back = leading ?? shells ?? (impliesBack ? PageBackButton.fallback(context) : null);
   return AppBar(
     title: PageTitle(title.text, whenCut: title.whenCut, loading: title.loading),
     // in Me a name follows the way back as closely as on the pages that draw their own head

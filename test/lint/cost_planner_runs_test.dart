@@ -66,7 +66,7 @@ void main() {
     ('versioned_entry_test.mjs', 3),
     ('site_builder_test.mjs', 13),
     ('site_smoke_test.mjs', 7),
-    ('check_files_test.mjs', 8),
+    ('check_files_test.mjs', 10),
     ('live_site_check_test.mjs', 4),
   ]) {
     test('the web builds side by side: $script', () {
