@@ -7983,7 +7983,7 @@ routine public.swiss_uid_valid(p_uid text, p_require_suffix boolean) -> boolean 
 routine public.sync_auth_locale(p_user uuid) -> void | function | definer | volatile | exec:service_role | body:ebeb2640c9fd
 routine public.sync_person_preferences() -> trigger | function | definer | volatile | exec:service_role | body:7deaaebe6dfa
 routine public.system_column_names() -> text[] | function | invoker | immutable | exec:authenticated,service_role | body:a9f38911774d
-routine public.system_columns_stamp() -> trigger | function | invoker | volatile | exec:authenticated,service_role | body:300c2d072fc0
+routine public.system_columns_stamp() -> trigger | function | invoker | volatile | exec:authenticated,service_role | body:2b7e86221cdb
 routine public.take_bank_line_payment_v1(p_line_id uuid, p_member_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:caff8a32bcec
 routine public.take_invoice_payment_v1(p_workspace_id uuid, p_invoice_id uuid, p_amount_cents integer, p_method text, p_paid_on date, p_note text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2340647571a8
 routine public.take_on_alike(p_name text) -> text | function | invoker | immutable | exec:service_role | body:546f4a399d76
