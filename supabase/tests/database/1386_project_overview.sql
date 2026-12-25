@@ -142,9 +142,11 @@ insert into made (what, facts) values ('today', pg_temp.over(402));
 do $$ begin
   perform pg_temp.must('add', pg_temp.work(512, 402, jsonb_build_object('kind', 'Sale', 'day', public.workspace_today(pg_temp.u(101)) + 1, 'sell', 500,
     'supplier', pg_temp.u(601), 'cost_net', 100)));
+  perform pg_temp.must('add', pg_temp.work(515, 402, jsonb_build_object('day', public.workspace_today(pg_temp.u(101)) + 1, 'supplier', pg_temp.u(601),
+    'cost_net', 50)));
 end $$;
-select is(pg_temp.over(402), (select jsonb_set(facts, '{sales,planned}', '50000') from made where what = 'today'),
-  'a sale of tomorrow is planned and in no other figure, neither its price nor its cost');
+select is(pg_temp.over(402), (select jsonb_set(facts, '{sales,planned}', '58000') from made where what = 'today'),
+  'a sale and an hour of tomorrow are planned and in no other figure: not their price, their cost nor the time');
 do $$ begin perform pg_temp.must('add', pg_temp.work(513, 402, jsonb_build_object('supplier', pg_temp.u(601), 'cost', 60))); end $$;
 select ok((select o -> 'costs_with_vat' = '1' and not o ? 'margin' and o -> 'cost' = '84000' and o -> 'sales' -> 'ready' = '136000'
   from pg_temp.over(402) o), 'a cost typed with VAT is counted, stands in no sum and takes the margin away');
@@ -152,7 +154,7 @@ do $$ begin perform pg_temp.must('add', pg_temp.work(514, 402, jsonb_build_objec
 select ok((select o -> 'cost' = '84001' and o ->> 'cost_state' = 'over' from pg_temp.over(402) o), 'a purchase is cost; a cent above the cost budget is over');
 do $$ begin perform pg_temp.act_as(2); end $$;
 select is(pg_temp.over(402), (select jsonb_build_object('minutes_posted', 1020, 'sales_budget', 127999, 'budget_state', 'over', 'unpaid', 0,
-  'sales', '{"planned": 50000, "ready": 136000, "in_review": 0, "invoiced": 0, "paid": 0}'::jsonb)),
+  'sales', '{"planned": 58000, "ready": 136000, "in_review": 0, "invoiced": 0, "paid": 0}'::jsonb)),
   'who invoices but does not manage purchases gets no key about cost');
 
 -- ── each amount is the one of its line, and a voided invoice is counted apart ──

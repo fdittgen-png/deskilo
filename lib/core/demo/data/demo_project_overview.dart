@@ -35,7 +35,9 @@ Map<String, Object?> demoProjectOverview(
   final budget = _minorOf(project['budget'], decimals);
   return {
     'hours_planned': ?project['hours'],
-    'minutes_posted': work.where((e) => e['kind'] == 'Time').fold<int>(0, (sum, e) => sum + (e['minutes']! as int)),
+    'minutes_posted': work
+        .where((e) => e['kind'] == 'Time' && !_isPlanned(e, at.today))
+        .fold<int>(0, (sum, e) => sum + (e['minutes']! as int)),
     'sales_budget': ?budget,
     'budget_state': ?_budgetState(done, budget),
     'sales': {

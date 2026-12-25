@@ -126,7 +126,7 @@ begin
  ), costs as (
   select coalesce(sum(net_cost),0) net,count(cost) with_vat from entry where kind in ('Time','Sale','Purchase') and day<=today
  )
- select jsonb_build_object('hours_planned',p.hours,'minutes_posted',(select coalesce(sum(minutes),0) from entry where kind='Time'),
+ select jsonb_build_object('hours_planned',p.hours,'minutes_posted',(select coalesce(sum(minutes),0) from entry where kind='Time' and day<=today),
    'sales_budget',round(p.budget*minor),'budget_state',case when s.done>p.budget*minor then 'over' when p.budget is not null then 'within' end,
    'sales',jsonb_build_object('planned',s.planned,'ready',s.ready,'in_review',s.in_review,'invoiced',s.invoiced,'paid',s.paid),
    'on_void_invoice',s.on_void_invoice,'unpaid',(select coalesce(sum(due),0) from issued where stands),
@@ -139,7 +139,7 @@ begin
  return jsonb_strip_nulls(answer); -- what nobody planned, and a margin that would be wrong, have no key
 end $function$;
 comment on function public.project_overview(uuid, uuid) is
- 'Where a project stands: hours, sales by how far they are, what is unpaid, the next event and, only for whoever may manage purchases, cost and margin. Amounts are whole minor units before VAT; only unpaid includes it. Unpaid is what the receivables still expect on the invoices the project''s work is on: an invoice that carries lines of something else as well counts whole. Work on an invoice that was voided or credited whole is in no sum and counted apart; one credited in part stays as it is. The sales count a partner''s work too, also for somebody the list does not show it to. For project_work_v1, which checks the right to ask; it writes nothing and takes no lock.';
+ 'Where a project stands: the hours up to today, sales by how far they are, what is unpaid, the next event and, only for whoever may manage purchases, cost and margin. Amounts are whole minor units before VAT; only unpaid includes it. Unpaid is what the receivables still expect on the invoices the project''s work is on: an invoice that carries lines of something else as well counts whole. Work on an invoice that was voided or credited whole is in no sum and counted apart; one credited in part stays as it is. The sales count a partner''s work too, also for somebody the list does not show it to. For project_work_v1, which checks the right to ask; it writes nothing and takes no lock.';
 revoke execute on function public.project_overview(uuid, uuid) from public, anon, authenticated;
 
 -- restates 1385: 47 of 168 lines change

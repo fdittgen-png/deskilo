@@ -113,7 +113,8 @@ void main() {
     expect(await desk.overview(), before);
 
     await desk.work('s-1', {'kind': 'Sale', 'day': _tomorrow, 'minutes': 1, 'sell': '500', 'supplier': 's-1', 'cost_net': '100'});
-    expect(await desk.overview(), {...before, 'sales': _sales(ready: 128000, planned: 50000)}, reason: 'planned, and no more');
+    await desk.work('t-9', {'day': _tomorrow, 'supplier': 's-1', 'cost_net': '50'});
+    expect(await desk.overview(), {...before, 'sales': _sales(ready: 128000, planned: 58000)}, reason: 'planned, and no more');
 
     await desk.work('b-1', {'kind': 'Purchase', 'minutes': 1, 'sell': null, 'supplier': 's-1', 'cost_net': '0.01'});
     expect([await desk.says('cost'), await desk.says('cost_state')], [84001, 'over']);
@@ -210,7 +211,7 @@ void main() {
     final seen = await door(w, 'overview', website);
     expect(
       [for (final k in ['hours_planned', 'minutes_posted', 'sales_budget', 'budget_state', 'sales', 'unpaid']) seen[k]],
-      [20, 300, 200000, 'within', _sales(planned: 27000, ready: 30000), 0],
+      [20, 120, 200000, 'within', _sales(planned: 27000, ready: 30000), 0],
     );
     expect([seen['cost'], seen['costs_with_vat'], seen['margin']], [4500, 0, 25500]);
     expect((seen['next']! as Map)['label'], 'Review');

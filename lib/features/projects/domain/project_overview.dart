@@ -94,7 +94,7 @@ class ProjectOverview {
     this.costs,
   });
 
-  /// The minutes of every time recorded, the planned ones too.
+  /// The minutes of the time up to today; what is planned for later is not among them.
   final int minutesPosted;
 
   /// The planned hours; null for none.
