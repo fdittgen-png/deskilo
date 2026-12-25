@@ -29,6 +29,18 @@ import 'shell_nav_entries.dart';
 
 export 'shell_drawer_entry.dart';
 
+/// Closes the drawer [context] lies in, before a line of the menu opens its page; the menu beside the page
+/// ([permanent]) stays. It never pops the navigator: a second tap while the drawer slides shut would take the page
+/// the first one opened.
+void leaveDrawer(BuildContext context, {required bool permanent}) {
+  if (permanent) return;
+  final frame = Scaffold.of(context);
+  // A finger on the closing drawer holds it and takes a step of Back for it, and closeDrawer does nothing for a drawer
+  // already on its way. Opened first, it closes from where it is and gives that step back.
+  if (!frame.isDrawerOpen) frame.openDrawer();
+  frame.closeDrawer();
+}
+
 /// The drawer's entries for one person in one workspace.
 class DrawerEntries {
   DrawerEntries({
@@ -108,7 +120,7 @@ class DrawerEntries {
       if (!permanent && features.contains(WorkspaceFeature.quickSearch))
         DrawerEntry('drawer-search', Icons.search, l10n.invoicingSearch, () {
           final open = ShortcutHost.searchOf(context);
-          Navigator.of(context).pop();
+          leaveDrawer(context, permanent: permanent);
           open?.call();
         }),
       ...main,
@@ -130,7 +142,7 @@ class DrawerEntries {
             fallback: l10n.shellReserveButton,
           ),
           () {
-            if (!permanent) Navigator.of(context).pop();
+            leaveDrawer(context, permanent: permanent);
             onBranch(ShellBranch.reserve);
           },
           selected: currentIndex == ShellBranch.reserve,

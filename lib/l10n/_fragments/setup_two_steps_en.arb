@@ -1,0 +1,261 @@
+{
+  "setupFirstGoalInvoice": "Send your first invoice",
+  "@setupFirstGoalInvoice": {
+    "description": "Heading of the setup guide while a business has not issued an invoice yet."
+  },
+  "setupFirstGoalBooking": "Take the first booking",
+  "@setupFirstGoalBooking": {
+    "description": "Heading of the setup guide while nobody has booked a place, a class or an appointment yet."
+  },
+  "setupFirstGoalFee": "Charge the first membership fee",
+  "@setupFirstGoalFee": {
+    "description": "Heading of the setup guide of an association that has not charged a membership fee yet."
+  },
+  "setupFirstGoalCount": "{done} of {total} done",
+  "@setupFirstGoalCount": {
+    "description": "The one counter of the setup guide, under its heading: how many of the one or two steps before the first goal are done. Both numbers are figures read as values. [not a count: done, total]",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "setupValueUsual": "Usual values",
+  "@setupValueUsual": {
+    "description": "Under a step of the setup guide that still holds what every new business starts with."
+  },
+  "setupValueKeep": "Keep",
+  "@setupValueKeep": {
+    "description": "Button: the usual values of this step are right for the business; the step counts as done."
+  },
+  "setupValueChange": "Change",
+  "@setupValueChange": {
+    "description": "Button: opens a step that holds the usual values, to change them."
+  },
+  "setupStepContinue": "Continue",
+  "@setupStepContinue": {
+    "description": "The one button of the next step in the setup guide: opens it."
+  },
+  "setupStepNeededFor": "Needed for: {step}",
+  "@setupStepNeededFor": {
+    "description": "Under a step of the setup guide that another step waits for: names that step.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "setupGuideAfterGoal": "Later",
+  "@setupGuideAfterGoal": {
+    "description": "Folded group of the setup guide: every step that can wait until after the first goal."
+  },
+  "setupGoalBannerNext": "{done} of {total} done · Next: {step}",
+  "@setupGoalBannerNext": {
+    "description": "Line of the setup banner on the overview, What needs you and Reserve: how many of the one or two steps before the first goal are done, and the step to do now. Both numbers are figures read as values. [not a count: done, total]",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "setupGoalBannerLine": "{goal}: {progress}",
+  "@setupGoalBannerLine": {
+    "description": "The setup banner as one text, where it has no title: the first goal, such as Send your first invoice, then how far the business is, such as 1 of 2 done and the next step.",
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      },
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "setupGoalReady": "Everything is ready",
+  "@setupGoalReady": {
+    "description": "Card of the setup guide once the steps before the first goal are done."
+  },
+  "setupGoalOpenCalendar": "Open the calendar",
+  "@setupGoalOpenCalendar": {
+    "description": "Button of the ready card: opens the calendar, where a class or an appointment is booked."
+  },
+  "setupGoalOpenPlan": "Open the plan",
+  "@setupGoalOpenPlan": {
+    "description": "Button of the ready card: opens the plan, where a place is booked."
+  },
+  "setupGoalChargeFees": "Charge the fees",
+  "@setupGoalChargeFees": {
+    "description": "Button of the ready card: opens the page where the members' fees are charged."
+  },
+  "setupCheckAndGoLive": "Check and go live",
+  "@setupCheckAndGoLive": {
+    "description": "Link of the setup guide to the page that reviews the answers and opens the business."
+  },
+  "setupValueUsualWith": "Usual values: {value}",
+  "@setupValueUsualWith": {
+    "description": "A step of the setup guide that still holds what every new business starts with, and what that is, for example: Usual values: France, EUR, Paris time. The value starts with a small letter where the language allows it.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "setupValueBasics": "{country}, {currency}, {city} time",
+  "@setupValueBasics": {
+    "description": "Value of the first setup step: the country, the currency code and the city of the time zone.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "setupZoneCityRome": "Rome",
+  "@setupZoneCityRome": {
+    "description": "The city of the time zone Europe/Rome, as the person's language writes it."
+  },
+  "setupZoneCityVienna": "Vienna",
+  "@setupZoneCityVienna": {
+    "description": "The city of the time zone Europe/Vienna, as the person's language writes it."
+  },
+  "setupZoneCityBrussels": "Brussels",
+  "@setupZoneCityBrussels": {
+    "description": "The city of the time zone Europe/Brussels, as the person's language writes it."
+  },
+  "setupZoneCityParis": "Paris",
+  "@setupZoneCityParis": {
+    "description": "The city of the time zone Europe/Paris, as the person's language writes it."
+  },
+  "setupZoneCityBerlin": "Berlin",
+  "@setupZoneCityBerlin": {
+    "description": "The city of the time zone Europe/Berlin, as the person's language writes it."
+  },
+  "setupZoneCityLondon": "London",
+  "@setupZoneCityLondon": {
+    "description": "The city of the time zone Europe/London, as the person's language writes it."
+  },
+  "setupZoneCityZurich": "Zurich",
+  "@setupZoneCityZurich": {
+    "description": "The city of the time zone Europe/Zurich, as the person's language writes it."
+  },
+  "setupZoneCityLisbon": "Lisbon",
+  "@setupZoneCityLisbon": {
+    "description": "The city of the time zone Europe/Lisbon, as the person's language writes it."
+  },
+  "setupZoneCityAthens": "Athens",
+  "@setupZoneCityAthens": {
+    "description": "The city of the time zone Europe/Athens, as the person's language writes it."
+  },
+  "setupZoneCityCopenhagen": "Copenhagen",
+  "@setupZoneCityCopenhagen": {
+    "description": "The city of the time zone Europe/Copenhagen, as the person's language writes it."
+  },
+  "setupZoneCityPrague": "Prague",
+  "@setupZoneCityPrague": {
+    "description": "The city of the time zone Europe/Prague, as the person's language writes it."
+  },
+  "setupZoneCityWarsaw": "Warsaw",
+  "@setupZoneCityWarsaw": {
+    "description": "The city of the time zone Europe/Warsaw, as the person's language writes it."
+  },
+  "setupZoneCityBucharest": "Bucharest",
+  "@setupZoneCityBucharest": {
+    "description": "The city of the time zone Europe/Bucharest, as the person's language writes it."
+  },
+  "setupZoneCityDublin": "Dublin",
+  "@setupZoneCityDublin": {
+    "description": "The city of the time zone Europe/Dublin, as the person's language writes it."
+  },
+  "setupZoneCityLuxembourg": "Luxembourg",
+  "@setupZoneCityLuxembourg": {
+    "description": "The city of the time zone Europe/Luxembourg, as the person's language writes it."
+  },
+  "setupZoneCityAmsterdam": "Amsterdam",
+  "@setupZoneCityAmsterdam": {
+    "description": "The city of the time zone Europe/Amsterdam, as the person's language writes it."
+  },
+  "setupZoneCityStockholm": "Stockholm",
+  "@setupZoneCityStockholm": {
+    "description": "The city of the time zone Europe/Stockholm, as the person's language writes it."
+  },
+  "setupZoneCityTokyo": "Tokyo",
+  "@setupZoneCityTokyo": {
+    "description": "The city of the time zone Asia/Tokyo, as the person's language writes it."
+  },
+  "setupValueHours": "{days}, {from}–{to}",
+  "@setupValueHours": {
+    "description": "Value of the step Opening hours: the open days, then from when to when.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "setupValueDays": "{from} to {to}",
+  "@setupValueDays": {
+    "description": "Several open days in a row, by the names of the first and the last, for example: Monday to Friday.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "setupValueEveryDay": "every day",
+  "@setupValueEveryDay": {
+    "description": "Value of the step Opening hours: open on all seven days. Starts with a small letter; it can stand after a colon."
+  },
+  "setupValueFees": "{count, plural, one{{count} fee} other{{count} fees}}, from {low} to {high} a month",
+  "@setupValueFees": {
+    "description": "Value of the step Prices with several monthly fees: how many, the lowest and the highest amount.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "setupValueNoVat": "you charge no VAT",
+  "@setupValueNoVat": {
+    "description": "Value of the step VAT for a business that charges none. Starts with a small letter; it can stand after a colon."
+  },
+  "setupValueNoApprovals": "no approvals",
+  "@setupValueNoApprovals": {
+    "description": "Value of the step Approvals: no request needs one. Starts with a small letter; it can stand after a colon."
+  },
+  "setupValueApprovals": "{count, plural, one{{count} kind of request needs an approval} other{{count} kinds of request need an approval}}",
+  "@setupValueApprovals": {
+    "description": "Value of the step Approvals: for how many kinds of request a rule asks for an approval.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

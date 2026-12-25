@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #2869 (ADR 0047 §6) — with the setup guide on, one compact banner takes
-// the place of the two settings cards: the next milestone, how far the
-// space is from it, the next step, and Resume. Nothing once every milestone
-// the owner chose is reached.
+// the place of the two settings cards: the first goal of the business, how
+// many of the steps before it are done, the next one, and Resume. Nothing
+// once the goal is reached.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,13 +11,16 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../l10n/dictionary_labels.dart';
+import '../../domain/setup_guide_plan.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_readiness.dart';
 import '../../providers/business_kind_providers.dart';
 import '../../providers/local_setup_providers.dart';
 import '../../providers/workspace_providers.dart';
+import '../setup_step_words.dart';
 
+/// The way back to the setup guide of [workspaceId], in the words of the
+/// guide's own page: the first goal, "1 of 2 done" and the step to do now.
 class SetupResumeBanner extends ConsumerWidget {
   const SetupResumeBanner({
     super.key,
@@ -26,18 +29,18 @@ class SetupResumeBanner extends ConsumerWidget {
   });
   final String workspaceId;
 
-  /// One dense line, for a screen whose content must stay in view (Reserve).
+  /// One dense text without a title, for a screen whose content must stay in
+  /// view (Reserve); on a phone its three lines hold the next step too.
   final bool compact;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final status = ref.watch(visibleSetupStatusProvider(workspaceId)).value;
-    final milestone = status?.nextMilestone;
-    final step = status?.nextStep;
-    if (status == null || milestone == null) {
-      return const SizedBox.shrink();
-    }
+    final plan = _watchPlan(ref, workspaceId);
+    final goal = plan?.goal;
+    if (plan == null || goal == null) return const SizedBox.shrink();
+    final title = setupGoalTitle(l10n, goal.goal);
+    final progress = setupGoalProgressLine(l10n, goal, plan.next);
     final card = Card(
       key: const ValueKey('setup-resume-banner'),
       margin: EdgeInsets.symmetric(
@@ -46,27 +49,15 @@ class SetupResumeBanner extends ConsumerWidget {
       child: ListTile(
         dense: compact,
         leading: const Icon(Icons.checklist_outlined),
-        title: compact ? null : Text(l10n.setupGuideTitle),
+        title: compact ? null : Text(title),
         subtitle: Text(
-          step == null
-              ? '${l10n.setupMilestoneName(milestone.milestone)} · '
-                    '${l10n.setupGuideProgress(milestone.ready, milestone.required)} · '
-                    '${l10n.setupOverviewWaiting}'
-              : l10n.setupGuideBanner(
-                  l10n.setupMilestoneName(milestone.milestone),
-                  milestone.ready,
-                  milestone.required,
-                  l10n.setupStepTitle(step.step),
-                ),
-          maxLines: compact ? 1 : null,
+          compact ? l10n.setupGoalBannerLine(title, progress) : progress,
+          maxLines: compact ? 3 : null,
           overflow: compact ? TextOverflow.ellipsis : null,
         ),
         trailing: TextButton(
           key: const ValueKey('setup-resume-open'),
-          onPressed: () async {
-            await context.push(Routes.setup);
-            ref.invalidate(workspaceSetupStatusProvider(workspaceId));
-          },
+          onPressed: () => context.push(Routes.setup),
           child: Text(l10n.setupGuideResume),
         ),
       ),
@@ -76,33 +67,41 @@ class SetupResumeBanner extends ConsumerWidget {
   }
 }
 
+/// What the setup guide of [workspaceId] shows; null until its status is read.
+SetupGuidePlan? _watchPlan(WidgetRef ref, String workspaceId) {
+  final status = ref.watch(visibleSetupStatusProvider(workspaceId)).value;
+  return status == null ? null : SetupGuidePlan.of(status);
+}
+
 /// The guide's banner for [workspaceId] when the guide is on, the reader
-/// [configures] the space and a milestone is still open; null otherwise.
+/// [configures] the space and its first goal is still ahead; null otherwise.
 Widget? setupResumeBannerFor(
   WidgetRef ref,
   String? workspaceId, {
   required bool configures,
   bool compact = false,
 }) {
-  if (workspaceId == null ||
-      !configures ||
-      !ref
-          .watch(enabledFeaturesSyncProvider)
-          .contains(WorkspaceFeature.setupGuide)) {
-    return null;
-  }
-  final status = ref.watch(visibleSetupStatusProvider(workspaceId)).value;
-  return status?.nextMilestone == null
+  if (workspaceId == null || !configures || !setupGuideOpenFor(ref, workspaceId)) return null;
+  return _watchPlan(ref, workspaceId)?.goal == null
       ? null
       : SetupResumeBanner(workspaceId: workspaceId, compact: compact);
 }
 
 /// The readiness sections of [workspaceId], for a surface outside this
-/// feature that guides by them (Reserve's get-started card).
-List<ReadinessSection>? watchWorkspaceReadiness(
+/// feature that guides by them (Reserve's get-started card). They follow the
+/// first goal: null once it is reached, null while the setup guide's banner
+/// names the step before it, so that no second one stands beside it, and null
+/// until it is known which of these holds.
+List<ReadinessSection>? watchGuidingReadiness(
   WidgetRef ref,
   String workspaceId,
-) => ref.watch(workspaceReadinessProvider(workspaceId)).value;
+) {
+  final status = ref.watch(visibleSetupStatusProvider(workspaceId));
+  if (status.isLoading && !status.hasValue) return null;
+  final goal = status.value?.firstGoal;
+  if (goal != null && (goal.reached || setupGuideOpenFor(ref, workspaceId))) return null;
+  return ref.watch(workspaceReadinessProvider(workspaceId)).value;
+}
 
 /// Configuration stays reachable after setup, while its feature is enabled.
 bool setupGuideOpenFor(WidgetRef ref, String? workspaceId) {

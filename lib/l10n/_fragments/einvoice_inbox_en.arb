@@ -4,7 +4,7 @@
   "@eInvoiceInboxTitle": {
     "description": "#2358 supplier e-invoice inbox"
   },
-  "eInvoiceInboxIntro": "E-invoices your suppliers send you. Add the XML file (UBL or CII), then match it to an expense that was filed, or reject it.",
+  "eInvoiceInboxIntro": "E-invoices your suppliers send you. Add the XML file (UBL or CII) or the PDF with the invoice in it, then match it to an expense that was filed, or reject it.",
   "@eInvoiceInboxIntro": {
     "description": "#2358 supplier e-invoice inbox"
   },
@@ -16,7 +16,7 @@
   "@eInvoiceInboxReadIntro": {
     "description": "above the received invoices, for somebody who reads them and does not decide on them"
   },
-  "eInvoiceInboxAdd": "Add a supplier invoice (XML)",
+  "eInvoiceInboxAdd": "Add a supplier invoice (XML or PDF)",
   "@eInvoiceInboxAdd": {
     "description": "#2358 supplier e-invoice inbox"
   },

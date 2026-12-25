@@ -3,17 +3,9 @@
   "@setupLaunchTitle": {
     "description": "#2876 setup launch: setupLaunchTitle"
   },
-  "setupLaunchLink": "Check your answers and go live",
-  "@setupLaunchLink": {
-    "description": "#2876 setup launch: setupLaunchLink"
-  },
-  "setupLaunchMilestones": "Milestones",
+  "setupLaunchMilestones": "What is ready",
   "@setupLaunchMilestones": {
     "description": "#2876 setup launch: setupLaunchMilestones"
-  },
-  "setupLaunchReached": "Reached",
-  "@setupLaunchReached": {
-    "description": "#2876 setup launch: setupLaunchReached"
   },
   "setupLaunchBlockers": "Cannot go live yet. These steps stop it:",
   "@setupLaunchBlockers": {
@@ -59,7 +51,7 @@
   "@setupLaunchPublicOn": {
     "description": "#2876 setup launch: setupLaunchPublicOn"
   },
-  "setupLaunchPublicOff": "Nothing about your space is public yet.",
+  "setupLaunchPublicOff": "Nothing about your business is public yet.",
   "@setupLaunchPublicOff": {
     "description": "#2876 setup launch: setupLaunchPublicOff"
   },
@@ -83,7 +75,7 @@
   "@setupLaunchGoLiveTitle": {
     "description": "#2876 setup launch: setupLaunchGoLiveTitle"
   },
-  "setupLaunchGoLiveBody": "Your configuration is copied to the real space of this pair, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. On the next screen you choose what to copy.",
+  "setupLaunchGoLiveBody": "Your configuration is copied to your real business, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. On the next screen you choose what to copy.",
   "@setupLaunchGoLiveBody": {
     "description": "#2876 setup launch: setupLaunchGoLiveBody"
   },
@@ -91,11 +83,15 @@
   "@setupLaunchGoLiveConfirm": {
     "description": "#2876 setup launch: setupLaunchGoLiveConfirm"
   },
-  "setupLaunchIsLive": "This is the real space: it is live.",
+  "setupLaunchIsLive": "This business is live.",
   "@setupLaunchIsLive": {
     "description": "#2876 setup launch: setupLaunchIsLive"
   },
-  "setupLaunchCannot": "Go live becomes possible once every milestone is reached.",
+  "setupLaunchLiveOpen": "This business is live. Still open:",
+  "@setupLaunchLiveOpen": {
+    "description": "The check page of a real business that has steps left; the steps follow below, each with its way to fix it"
+  },
+  "setupLaunchCannot": "You can go live once everything under “What is ready” is done.",
   "@setupLaunchCannot": {
     "description": "#2876 setup launch: setupLaunchCannot"
   },

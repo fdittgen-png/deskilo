@@ -871,6 +871,8 @@ You want to hand an issued invoice over in its machine-readable form.
 
 You connect your French platform once. From then on your suppliers' electronic invoices arrive in DesKilo by themselves.
 
+<p><img src="images/user-money-einvoice-receive--f.en.jpg" width="280"></p>
+
 **Steps**
 
 1. Open [E-invoicing platform](app:/einvoice-config) and choose **French accredited platform (PA)** under **Channel**.
@@ -894,17 +896,21 @@ You connect your French platform once. From then on your suppliers' electronic i
 
 You find the electronic invoices of your suppliers in one place and decide about each of them.
 
+<p><img src="images/user-money-einvoice-received--f.en.jpg" width="280"></p>
+
 **Steps**
 
 1. Open **Received e-invoices** from [Accounting & VAT](app:/money/accounting), or tap the line about supplier e-invoices in **What needs you**. If you also look after the connections, the page is called **E-invoicing platform** and the invoices stand below the settings.
 2. Look under **Supplier invoices**. What your platform handed over is read while the page opens and stands there as **To decide**. Nothing is approved or paid by that.
-3. Tap **Match to an expense** if the expense was filed already, or **Reject** and give a reason.
-4. Look under **Arrived from your platform** too: what stands there is not among your invoices yet, and says why. Tap **Save the file** to look at it, and **File it all the same** if it is yours after all.
+3. To add an invoice you received yourself, tap **Add a supplier invoice (XML or PDF)**, or drop the file on the page. DesKilo reads an XML file at once; in a PDF it looks for the invoice data that comes with it. It then says whether the invoice is in your inbox, was there already, or was set aside.
+4. Tap **Match to an expense** if the expense was filed already, or **Reject** and give a reason.
+5. Look under **Arrived, not in your inbox** too: what stands there is not among your invoices yet, and says why. Tap **Save the file** to look at it, and **File it all the same** if it is yours after all.
 
 **Good to know**
 
 - An invoice addressed to another company is set aside, and so is one that is already here: the same supplier, the same number. It waits there until a person decides.
 - A file that cannot be read stays there with its reason: a PDF without invoice data, a damaged file, totals that do not add up. Save the file and enter the invoice by hand.
+- A PDF may be 10 MB at the most. If you add the same PDF again, it is not stored twice.
 - Your supplier does not learn from DesKilo that you rejected an invoice. Refuse it on your platform too.
 - Whoever sees the finances can read this page without looking after the connections. Filing, matching and rejecting also needs the permission **Approve expenses**: what arrived waits until someone who has both opens the page.
 

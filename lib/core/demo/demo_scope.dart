@@ -197,6 +197,7 @@ import 'seed/demo_reachable_seed.dart';
 /// sources are made when its guide is read (#3846).
 DemoSetupRepository _setupGuide(DemoFixture fixture) => DemoSetupRepository(
   rows: fixture.workspaces,
+  kindOf: demoSeedKind,
   sourcesOf: (id) {
     final key = DemoSpaceKey.values.where((k) => k.id == id).firstOrNull;
     if (key == null) return null;

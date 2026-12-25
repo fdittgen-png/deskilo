@@ -164,6 +164,8 @@ insert into listed (sig, tables, reason) values
    'the caller''s own businesses that have no external level; no place'),
   ('workspace_has_external_level(uuid)', 'levels',
    'one yes or no for the business, to its members; no place'),
+  ('setup_price_stored(uuid)', 'desks,levels,offices',
+   'callable by the service role only: whether the business has stored a price anywhere, yes or no; no place is named'),
   ('workspace_readiness(uuid)', 'reservations,seats',
    'counts under the configuration right; no place'),
   ('linked_rentals_v1(uuid)', 'reservations',
@@ -217,7 +219,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 79, 'the list holds 79 reasoned exceptions');
+select ok((select count(*) from listed) = 80, 'the list holds 80 reasoned exceptions');
 
 select * from finish();
 rollback;

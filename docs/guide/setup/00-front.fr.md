@@ -35,7 +35,7 @@ Seul le niveau *Ouvrir* est indispensable pour démarrer. Arrêtez-vous après n
 
 *Deux compagnons*
 
-- **Le guide de configuration de l'application** vous permet de configurer votre entreprise directement dans DesKilo. Suivez les tâches recommandées et vérifiez l'état de préparation à partir des réglages enregistrés. Voir [Configurer une entreprise avec le guide de configuration de l'application](help:user.start.questionnaire).
+- **Le guide de mise en place de l’application** mène votre entreprise à son premier objectif en deux étapes au plus et garde le reste pour plus tard. Voir [Configurer une entreprise avec le guide de configuration de l'application](help:user.start.questionnaire).
 
 - L’**espace de démonstration** vous laisse vous exercer d’abord, sans rien risquer de réel. Voir [L’espace de démonstration](help:user.advanced.demo).
 

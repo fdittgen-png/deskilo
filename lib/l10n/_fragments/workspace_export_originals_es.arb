@@ -1,0 +1,9 @@
+{
+  "@@locale": "es",
+  "workspaceExportOriginalsMissing": "No todas las facturas electrónicas recibidas están en la exportación. El archivo manifest.json que contiene dice cuál falta y por qué.",
+  "workspaceExportOriginalsNotRead": "No se ha podido leer el archivo. Haga la exportación de nuevo.",
+  "workspaceExportOriginalsGone": "El archivo ya no está, o usted no puede leerlo.",
+  "workspaceExportOriginalsEmpty": "DesKilo no tiene ningún archivo de este documento.",
+  "workspaceExportOriginalsListNotRead": "La lista de las facturas electrónicas recibidas no se ha podido leer hasta el final. Pueden faltar más. Haga la exportación de nuevo.",
+  "workspaceExportOriginalsNotYet": "Aquí aún no se pueden leer las facturas electrónicas recibidas para una exportación."
+}

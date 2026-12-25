@@ -13,7 +13,7 @@ In this chapter:
 
 **Audience:** Owner · Co-owner
 
-You want the app to match your business before you set anything up. The first step of the in-app guide, **Name, country and time zone**, opens with this question.
+You want the app to match your business before you set anything up. The app asks this question when you create the business. Later it stands in the step **Name, country and time zone** of the setup guide. The answer also decides your [first goal](help:user.start.questionnaire).
 
 <!-- image: setup-kind-choose -->
 
@@ -32,7 +32,7 @@ You want the app to match your business before you set anything up. The first st
 
 **Steps**
 
-1. Open [Workspace](app:/workspace-settings?section=business), or take the first step of the setup guide.
+1. Open [Workspace](app:/workspace-settings?section=business), or the step **Name, country and time zone** of the setup guide.
 2. Tap **What kind of business is it?** and choose a kind. If the business is several things, tick further kinds under **It is also… (optional)**.
 3. Read the two lists, **Comes on** and **Goes off**. Every line is ticked: untick what you do not want. What a line needs, or what falls with it, is named under it. A **Shop** also chooses its type here. Then tap **Use this**.
 
@@ -62,7 +62,7 @@ You run a practice, a studio, a salon, a freelancer's business or another servic
 | Step | Why it is not there |
 |---|---|
 | **Places on the plan** | There are no rooms, desks or seats to draw. |
-| **Prices and plans** | They price presence in a place, so they need the places as well as billing. |
+| **Prices and plans** | A kind without places has no presence to price. Only where members pay a fee, as in an **Association**, does the step stay: it asks for that one amount. |
 | **Booking limits** | They bound how far ahead, how long and how many places at once members book. |
 | **Kiosk and badges** | A tablet at the door and member badges belong to a place. |
 | **A first booking** | There is no place to book. |
@@ -72,7 +72,7 @@ You run a practice, a studio, a salon, a freelancer's business or another servic
 *Steps that are not about places stay, for instance*
 
 - **Name, country and time zone**, **Opening hours** and **What members may do**.
-- **Invite members**, **Services**, **How members pay** and **Online payments**.
+- **Invite members**, **Services**, **How you get paid** and **Online payments**.
 - The invoicing steps: **Legal identity**, **VAT**, **Invoice numbering**, **Invoice look**, **E-invoicing**, **Accounting** and **Payment reminders**.
 
 **Good to know**

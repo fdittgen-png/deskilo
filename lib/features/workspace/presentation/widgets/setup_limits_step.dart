@@ -6,11 +6,14 @@
 // values the server falls back to) and saved together through
 // [SaveBookingLimits]. The preview is what a member reads: the limits in
 // plain sentences, as they will meet them when they book.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -50,6 +53,7 @@ class _SetupLimitsStepState extends ConsumerState<SetupLimitsStep> {
   Future<void> _save(BookingPolicies stored, BookingPolicies limits) async {
     final l10n = context.l10n;
     _busy.value = true;
+    final saves = SavedTables(ref, const ['workspaces']);
     final ok = await runGuarded(
       context,
       domain: 'workspace',
@@ -59,7 +63,7 @@ class _SetupLimitsStepState extends ConsumerState<SetupLimitsStep> {
           .read(saveBookingLimitsProvider)
           .save(widget.workspace.id, from: stored, to: limits),
     );
-    ref.invalidate(bookingPoliciesProvider);
+    unawaited(saves.refresh());
     if (!mounted) return;
     _busy.value = false;
     if (!ok) return;

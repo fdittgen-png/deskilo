@@ -11,6 +11,8 @@
 // document or recorded money the country and the currency are fixed
 // (0399): both show as stored, cannot be picked, and say why; before that,
 // saving a new country or currency first names what will become fixed.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -18,6 +20,7 @@ import '../../../../core/country/country_catalog.dart';
 import '../../../../core/i18n/country_names.dart';
 import '../../../../core/i18n/workspace_locale_fields.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -201,6 +204,7 @@ class _SetupBasicsStepState extends ConsumerState<SetupBasicsStep> {
     final answers = _answers;
     if (!await _confirmLocale(answers) || !mounted) return;
     _busy.value = true;
+    final saves = SavedTables(ref, const ['workspaces']);
     final ok = await runGuarded(
       context,
       domain: 'workspace',
@@ -211,7 +215,7 @@ class _SetupBasicsStepState extends ConsumerState<SetupBasicsStep> {
     );
     // Every surface that formats money or time watches the workspace
     // chain: it reads the row again whether or not both writes landed.
-    ref.invalidate(myWorkspacesProvider);
+    unawaited(saves.refresh());
     if (!mounted) return;
     _busy.value = false;
     if (!ok) return;

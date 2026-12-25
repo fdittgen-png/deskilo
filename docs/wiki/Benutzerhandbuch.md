@@ -349,7 +349,7 @@ Lesen Sie den Namen, den Ort, die Art, Ihre Antwort zur Umsatzsteuer, den Plan u
 
 Sie haben keinen Code, möchten aber einen Space in Ihrer Nähe finden. Spaces, die eine Seite veröffentlichen, erscheinen in einem öffentlichen Verzeichnis.
 
-<p><img src="images/user-start-find.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-find.de.b13625c10.jpg" width="280"></p>
 
 **Schritte**
 
@@ -630,20 +630,41 @@ Sie öffnen einen Space und wissen nicht, was Sie zuerst tun sollen. Die Karte *
 
 **Zielgruppe:** Inhaber
 
-Richten Sie Ihr Unternehmen direkt in DesKilo ein. Die Einrichtungsführung passt sich der Art des Unternehmens, den gewählten Funktionen und den gespeicherten Einstellungen an.
+Der Einrichtungsassistent führt Ihr Unternehmen zu seinem ersten Ziel: der ersten Rechnung, der ersten Buchung oder dem ersten Mitgliedsbeitrag. Davor stehen höchstens zwei Schritte. Alles andere kann warten.
+
+<p><img src="images/user-start-guide-goal.de.b52c27427.jpg" width="280"></p>
+
+<p><img src="images/user-start-guide-goal--wide.de.b52c27427.jpg" width="560"></p>
 
 **Schritte**
 
-1. Legen Sie Ihren Space in der App an oder öffnen Sie ihn.
-2. Öffnen Sie die Einrichtungsführung über das Menü des Space.
-3. Wählen Sie das passende Ziel und sehen Sie sich die nötigen Aufgaben an.
-4. Folgen Sie der empfohlenen Aktion, nehmen Sie die betreffenden Einstellungen vor und speichern Sie sie.
-5. Prüfen Sie die Bereitschaft und klären Sie blockierte oder ungeprüfte Aufgaben, bevor Sie den echten Betrieb aufnehmen.
+1. Legen Sie Ihr Unternehmen in der App an oder öffnen Sie es.
+2. Öffnen Sie **Workspace einrichten** > **Bereich konfigurieren**. Die Überschrift nennt Ihr erstes Ziel, darunter steht, wie weit Sie sind: „0 von 2 erledigt“.
+3. Der nächste Schritt steht auf einer Karte. Tippen Sie auf **Weiter**, füllen Sie die Seite aus und speichern Sie.
+4. Wo die Karte **Übliche Werte** zeigt, hat die App gewählt, was die meisten Unternehmen Ihrer Art nehmen. Tippen Sie auf **Beibehalten**, um zuzustimmen, oder auf **Ändern**, um eigene Werte zu setzen.
+5. Erledigen Sie den anderen Schritt des Ziels. Jetzt steht dort „1 von 2 erledigt“.
+6. Wenn auf der Karte **Alles ist bereit** steht, tippen Sie auf ihren Knopf: Er öffnet eine neue Rechnung, den Kalender, den Plan oder die Beiträge.
+
+*Das erste Ziel jeder Art von Unternehmen*
+
+| Art des Unternehmens | Erstes Ziel | Seine Schritte |
+|---|---|---|
+| **Coworking-Space** | Nehmen Sie die erste Buchung an | **Plätze auf dem Plan** · **Preise und Tarife** |
+| **Studio** | Nehmen Sie die erste Buchung an | **Kurse und Termine** · **Wochenplan** |
+| **Praxis** · **Salon** | Nehmen Sie die erste Buchung an | **Kurse und Termine** · **Kursleitung und Zeiten** |
+| **Laden** · **Freiberufler:in** · **Dienstleistungsunternehmen** | Verschicken Sie Ihre erste Rechnung | **Rechtliche Angaben** · **Wie Sie bezahlt werden** |
+| **Verein** | Berechnen Sie den ersten Mitgliedsbeitrag | **Preise und Tarife** · **Mitglieder einladen** |
 
 **Gut zu wissen**
 
-- Der Fortschritt zeigt die gespeicherte Konfiguration, nicht den bloßen Besuch einer Aufgabe.
-- Die Aufgaben hängen von der Art des Unternehmens, den aktivierten Prozessen und den Berechtigungen ab.
+- Ein Schritt, der auf einen anderen wartet, sagt, auf welchen. Ist eine Funktion aus, fallen ihre Schritte weg, und das nächste Ziel, das zu Ihrem Unternehmen passt, tritt an die Stelle.
+- Unter **Später** stehen die Schritte, die warten können, unter **Erledigt** die fertigen. Beide sind zugeklappt; die Zahl hinter dem Namen sagt, wie viele es sind.
+- Nach **Beibehalten** nimmt **Rückgängig** Ihr Ja zurück, bis Sie die App schließen.
+- Ist das Ziel erreicht, verschwindet die Überschrift. Die Schritte unter **Später** bleiben, bis Sie sie brauchen.
+- Einen Schritt zu öffnen, erledigt ihn nicht. Das tut erst, was Sie speichern.
+- Unter der Liste ändert **Was Ihr Unternehmen tut** die Funktionen, die Sie nutzen, und **Prüfen und live gehen** zeigt, was bereit ist, was noch offen ist und was öffentlich ist. Darunter sind **Erweiterte Einstellungen** zugeklappt.
+- Auf dem Telefon führt eine Leiste am unteren Rand zurück zum Assistenten und weiter zum nächsten Schritt. In einem breiten Fenster bleibt die Liste neben der Seite des Schritts stehen.
+- Wenn Sie das Land wählen, in **Name, Land und Zeitzone** oder für ein weiteres Unternehmen, sagt ein Satz, ob Rechnungen, E-Rechnungen und die Umsatzsteuererklärung dort bereit sind. **Mehr** öffnet die Einzelheiten.
 - Die Online-Einrichtungsanleitung ist Dokumentation, kein eigenes Konfigurationsformular.
 
 **Siehe auch:** [Arbeitsbereich erstellen](#arbeitsbereich-erstellen) · [Den Space importieren (XML)](#den-space-importieren-xml)
@@ -1782,7 +1803,7 @@ Sie möchten wissen, was Sie alarmiert, und auf diesem Gerät Benachrichtigungen
 
 Sie möchten Workspaces finden, die sich selbst veröffentlichen, und deren Gastgebern schreiben.
 
-<p><img src="images/user-collaborate-discover.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-discover.de.b52c27427.jpg" width="280"></p>
 
 **Schritte**
 
@@ -6882,6 +6903,7 @@ Sie möchten Ihre Zahlen für eigene Auswertungen in einer Tabelle.
 **Gut zu wissen**
 
 - Sie kommt als eine ZIP-Datei: eine Arbeitsmappe mit einem Tab für Buchungen, Zahlungen, Rechnungen, Mitglieder und Etagenplan, ein Verzeichnis, das die Zeilen zählt, und die gespeicherten Dateien des Spaces.
+- Das Original jeder empfangenen E-Rechnung liegt unverändert als XML oder PDF im Ordner **e-invoices-received** der ZIP-Datei. Konnte eines nicht gelesen werden, nennt die Datei **manifest.json** es mit dem Grund.
 - Es braucht die Funktion **Datenexport (Excel)** und die Berechtigung, Daten zu exportieren. Es ist nur ein Export: Nichts liest ihn wieder ein.
 
 **Siehe auch:** [Den Space exportieren (XML)](#den-space-exportieren-xml)
@@ -8277,7 +8299,7 @@ Sie möchten, dass jede genehmigte Lieferantenrechnung in der Umsatzsteuer-Voran
 
 Sie sagen DesKilo, wohin es Ihre Rechnungen als maschinenlesbare Dateien senden soll.
 
-<p><img src="images/user-money-einvoice-overview--f.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-overview--f.de.bf4131303.jpg" width="280"></p>
 
 **Schritte**
 
@@ -8302,7 +8324,7 @@ Sie sagen DesKilo, wohin es Ihre Rechnungen als maschinenlesbare Dateien senden 
 
 Die Adresse, unter der Ihre Plattform Rechnungen entgegennimmt.
 
-<p><img src="images/user-money-einvoice-endpoint--f.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-endpoint--f.de.bf4131303.jpg" width="280"></p>
 
 **Schritte**
 
@@ -8323,7 +8345,7 @@ Die Adresse, unter der Ihre Plattform Rechnungen entgegennimmt.
 
 Das Geheimnis, das der Plattform beweist, dass der Upload von Ihnen stammt.
 
-<p><img src="images/user-money-einvoice-token--f.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-token--f.de.bf4131303.jpg" width="280"></p>
 
 **Schritte**
 
@@ -8345,7 +8367,7 @@ Das Geheimnis, das der Plattform beweist, dass der Upload von Ihnen stammt.
 
 Der Name des Headers, der den Token trägt.
 
-<p><img src="images/user-money-einvoice-auth-header--f.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-auth-header--f.de.bf4131303.jpg" width="280"></p>
 
 **Schritte**
 
@@ -8366,7 +8388,7 @@ Der Name des Headers, der den Token trägt.
 
 Der Name des Formularfelds, das die Rechnungsdatei trägt.
 
-<p><img src="images/user-money-einvoice-file-field--f.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-file-field--f.de.bf4131303.jpg" width="280"></p>
 
 **Schritte**
 
@@ -8387,7 +8409,7 @@ Der Name des Formularfelds, das die Rechnungsdatei trägt.
 
 Ihr Kunde erhält seine Rechnungen vielleicht nicht über eine staatliche Plattform, sondern über seinen eigenen Peppol-Zugangspunkt, ein Portal oder einen vereinbarten Upload-Dienst.
 
-<p><img src="images/user-money-einvoice-customer-delivery--f.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-customer-delivery--f.de.bf4131303.jpg" width="280"></p>
 
 **Schritte**
 
@@ -8408,7 +8430,7 @@ Ihr Kunde erhält seine Rechnungen vielleicht nicht über eine staatliche Plattf
 
 Sie möchten üben, bevor Sie echte Rechnungen senden.
 
-<p><img src="images/user-money-einvoice-uat--f.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-uat--f.de.bf4131303.jpg" width="280"></p>
 
 **Schritte**
 
@@ -8430,7 +8452,7 @@ Sie möchten üben, bevor Sie echte Rechnungen senden.
 
 Ein zweiter Test-Endpunkt, für die Entwicklung.
 
-<p><img src="images/user-money-einvoice-dev--f.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-dev--f.de.bf4131303.jpg" width="280"></p>
 
 **Schritte**
 
@@ -8473,6 +8495,8 @@ Sie möchten eine ausgestellte Rechnung in ihrer maschinenlesbaren Form übergeb
 
 Sie verbinden Ihre französische Plattform einmal. Danach kommen die elektronischen Rechnungen Ihrer Lieferanten von selbst in DesKilo an.
 
+<p><img src="images/user-money-einvoice-receive--f.de.bf4131303.jpg" width="280"></p>
+
 **Schritte**
 
 1. Öffnen Sie die [E-Rechnungs-Plattform](https://fdittgen-png.github.io/deskilo/#/einvoice-config) und wählen Sie unter **Kanal** die **Französische zugelassene Plattform (PA)**.
@@ -8496,17 +8520,21 @@ Sie verbinden Ihre französische Plattform einmal. Danach kommen die elektronisc
 
 Sie finden die elektronischen Rechnungen Ihrer Lieferanten an einem Ort und entscheiden über jede.
 
+<p><img src="images/user-money-einvoice-received--f.de.bf4131303.jpg" width="280"></p>
+
 **Schritte**
 
 1. Öffnen Sie **Empfangene E-Rechnungen** über [Buchhaltung & MwSt](https://fdittgen-png.github.io/deskilo/#/money/accounting) oder tippen Sie in **Was auf Sie wartet** auf die Zeile zu den E-Rechnungen der Lieferanten. Kümmern Sie sich auch um die Verbindungen, heißt die Seite **E-Rechnungs-Plattform** und die Rechnungen stehen unter den Einstellungen.
 2. Sehen Sie unter **Lieferantenrechnungen** nach. Was Ihre Plattform übergeben hat, wird beim Öffnen der Seite gelesen und steht dort als **Zu entscheiden**. Genehmigt oder bezahlt wird dadurch nichts.
-3. Tippen Sie auf **Einer Ausgabe zuordnen**, wenn die Ausgabe schon eingereicht ist, oder auf **Ablehnen** und nennen Sie einen Grund.
-4. Sehen Sie auch unter **Von Ihrer Plattform angekommen** nach: Was dort steht, ist noch nicht unter Ihren Rechnungen, und der Grund steht dabei. Tippen Sie auf **Datei speichern**, um es anzusehen, und auf **Trotzdem ablegen**, wenn die Rechnung doch für Sie ist.
+3. Haben Sie eine Rechnung selbst erhalten, tippen Sie auf **Lieferantenrechnung hinzufügen (XML oder PDF)** oder ziehen Sie die Datei auf die Seite. Eine XML-Datei liest DesKilo sofort; in einem PDF sucht es die mitgelieferten Rechnungsdaten. Danach steht da, ob die Rechnung in Ihrem Eingang ist, schon da war oder beiseitegelegt wurde.
+4. Tippen Sie auf **Einer Ausgabe zuordnen**, wenn die Ausgabe schon eingereicht ist, oder auf **Ablehnen** und nennen Sie einen Grund.
+5. Sehen Sie auch unter **Angekommen, nicht in Ihrem Eingang** nach: Was dort steht, ist noch nicht unter Ihren Rechnungen, und der Grund steht dabei. Tippen Sie auf **Datei speichern**, um es anzusehen, und auf **Trotzdem ablegen**, wenn die Rechnung doch für Sie ist.
 
 **Gut zu wissen**
 
 - Eine Rechnung an ein anderes Unternehmen wird beiseitegelegt, ebenso eine, die schon da ist: derselbe Lieferant, dieselbe Nummer. Sie wartet dort, bis jemand entscheidet.
 - Eine Datei, die sich nicht lesen lässt, bleibt mit ihrem Grund dort: ein PDF ohne Rechnungsdaten, eine beschädigte Datei, Summen, die nicht stimmen. Speichern Sie die Datei und geben Sie die Rechnung von Hand ein.
+- Ein PDF darf höchstens 10 MB groß sein. Fügen Sie dasselbe PDF noch einmal hinzu, wird es nicht zweimal abgelegt.
 - Ihr Lieferant erfährt nicht durch DesKilo, dass Sie eine Rechnung abgelehnt haben. Lehnen Sie sie auch auf Ihrer Plattform ab.
 - Wer die Finanzen sieht, kann diese Seite lesen, ohne sich um die Verbindungen zu kümmern. Zum Ablegen, Zuordnen und Ablehnen braucht es auch die Berechtigung **Ausgaben genehmigen**: Was angekommen ist, wartet, bis jemand mit beiden die Seite öffnet.
 

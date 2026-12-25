@@ -1,0 +1,14 @@
+{
+  "@@locale": "it",
+  "eInvoiceUploadFileTypes": "Fattura elettronica (XML o PDF)",
+  "eInvoiceUploadReading": "Lettura del PDF…",
+  "eInvoiceUploadToDecide": "La fattura è nella sua casella, da decidere.",
+  "eInvoiceUploadNotAPdf": "Questo file non è un PDF. Non è stato aggiunto nulla.",
+  "eInvoiceUploadTooLarge": "Questo PDF supera {megabytes} MB. Non è stato aggiunto nulla.",
+  "eInvoiceUploadNotProcessed": "La lettura di questo PDF ha richiesto troppo tempo. Non è stato aggiunto nulla e può inviarlo di nuovo.",
+  "eInvoiceUploadSendAgain": "Invia di nuovo",
+  "eInvoiceUploadNotAllowed": "Qui non può aggiungere fatture dei fornitori. Può farlo chi approva le spese e vede le finanze.",
+  "eInvoiceUploadFeatureOff": "La fatturazione elettronica qui è disattivata. Non è stato aggiunto nulla.",
+  "eInvoiceUploadFailed": "Non è stato possibile aggiungere il PDF. Riprovi.",
+  "eInvoiceUploadNotYet": "Qui non è ancora possibile aggiungere un PDF. Non è stato aggiunto nulla; un file XML si può aggiungere."
+}
