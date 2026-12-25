@@ -38,6 +38,14 @@ void main() {
             x.state != SetupStepState.ready)
           x.step: x.state,
     }, isEmpty);
+    expect({
+      for (final x in s.steps)
+        if (x.value !=
+            (x.state == SetupStepState.notApplicable
+                ? null
+                : SetupStepValue.set))
+          x.step: x.value,
+    }, isEmpty, reason: 'its owner set up everything it holds');
     expect(s.nextMilestone, isNull);
     expect(s.milestones.where((m) => m.applies), hasLength(4));
     expect(

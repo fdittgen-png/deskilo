@@ -40,6 +40,23 @@ enum SetupStepState {
   };
 }
 
+/// What stands behind a step that applies: nothing yet, what every new business
+/// starts with, or what a person set or chose to keep.
+enum SetupStepValue {
+  missing,
+  usual,
+  set;
+
+  /// The value the server names; null when it names none, as a server from
+  /// before the values does, or one this app does not know.
+  static SetupStepValue? fromJson(Object? value) => switch (value) {
+    'missing' => missing,
+    'usual' => usual,
+    'set' => set,
+    _ => null,
+  };
+}
+
 /// One step and where it stands.
 class SetupStepStatus {
   const SetupStepStatus({
@@ -48,6 +65,7 @@ class SetupStepStatus {
     required this.required,
     required this.state,
     required this.route,
+    this.value,
     this.blockedBy = const [],
     this.manual = false,
     this.estimateMinutes = 5,
@@ -58,6 +76,10 @@ class SetupStepStatus {
   final String milestone;
   final bool required;
   final SetupStepState state;
+
+  /// Whether a person has set what the step is about; null for a step that
+  /// does not apply and from a server that does not say it.
+  final SetupStepValue? value;
 
   /// The in-app screen where it is done.
   final String route;
@@ -84,11 +106,18 @@ class SetupStepStatus {
     required: required,
     state: state,
     route: route,
+    value: value,
     blockedBy: blockedBy,
     manual: manual,
     estimateMinutes: estimateMinutes,
     observed: range,
   );
+
+  /// Whether the step counts as done: a person set it or keeps its usual
+  /// value. Where the server does not say that, a ready step counts.
+  bool get settled => value == null
+      ? state == SetupStepState.ready
+      : value == SetupStepValue.set;
 
   bool get open =>
       state == SetupStepState.needsConfiguration ||
@@ -142,6 +171,7 @@ class SetupStatus {
       milestone: s.stringOr('milestone'),
       required: s.boolOr('required', fallback: false),
       state: SetupStepState.fromJson(s.stringOrNull('state')),
+      value: SetupStepValue.fromJson(s.stringOrNull('value')),
       // Only an in-app route is followed.
       route: route.startsWith('/') ? route : '/workspace-settings',
       blockedBy: s.strings('blocked_by'),

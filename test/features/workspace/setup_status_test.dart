@@ -125,6 +125,28 @@ void main() {
     expect(_ids(observed.toDo), _ids(status.toDo), reason: 'nothing moved');
   });
 
+  test('a step says whether a person has set it, and counts as done only '
+      'then', () {
+    SetupStepStatus read(String state, [Object? value]) =>
+        SetupStatus.fromJson({
+          'steps': [
+            {..._step('hours', 'bookable', state), 'value': ?value},
+          ],
+        }).steps.single;
+    expect(read('ready', 'set').settled, isTrue);
+    expect(read('ready', 'usual').value, SetupStepValue.usual);
+    expect(read('ready', 'usual').settled, isFalse);
+    expect(read('ready', 'missing').settled, isFalse, reason: 'no price yet');
+    expect(read('ready').value, isNull, reason: 'an older server');
+    expect(read('ready').settled, isTrue);
+    expect(read('needs_configuration').settled, isFalse);
+    expect(read('ready', 'a later word').value, isNull);
+    expect(
+      read('ready', 'usual').withObserved((low: 1, high: 2)).value,
+      SetupStepValue.usual,
+    );
+  });
+
   test('a route that is not in the app is never followed', () {
     final s = SetupStatus.fromJson({
       'steps': [
