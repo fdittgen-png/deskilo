@@ -7,6 +7,7 @@ import '../data/supabase_bi_export_repository.dart';
 import '../data/supabase_workbook_origin_repository.dart';
 import '../domain/bi_report_snapshot.dart';
 import '../domain/workbook_origin.dart';
+import 'bi_teacher_names.dart';
 import 'workspace_providers.dart';
 
 part 'workbook_export_providers.g.dart';
@@ -43,6 +44,7 @@ BiSnapshotExport biSnapshotExport(Ref ref) {
   ref.onDispose(() => current = false);
   return BiSnapshotExport(
     ref.watch(biExportRepositoryProvider),
+    teacherName: (workspaceId) async => ref.mounted ? biTeacherNameNow(ref, workspaceId) : null,
     isCurrent: () => current && ref.mounted && ref.read(currentAccountIdProvider) == account,
   );
 }

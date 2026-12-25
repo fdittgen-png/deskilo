@@ -16,6 +16,7 @@
 // Pure Dart.
 library;
 
+import 'bi_class_scope.dart';
 import 'bi_report_definition.dart';
 import 'bi_report_rules.dart';
 import 'bi_result.dart';
@@ -114,16 +115,24 @@ class BiReadPlan {
     required this.groupBy,
     required this.applied,
     required this.unapplied,
+    this.held,
   });
 
   final String? groupBy;
   final List<BiReportFilter> applied;
   final List<BiReportFilter> unapplied;
+
+  /// What the filters come to for a figure of the classes, which the server narrows itself; null for every other.
+  final BiClassScope? held;
 }
 
 /// The plan of [visual] under [scope] (report ∩ page ∩ visual ∩ selection).
 BiReadPlan biReadPlanOf(BiReportVisual visual, List<BiReportFilter> scope) {
   final module = biModuleOf(visual.metricId);
+  if (module != null && module.groupings.any(biIsClassDimension)) {
+    final held = biClassScopeOf(scope);
+    return BiReadPlan(groupBy: null, applied: const [], unapplied: held.unapplied, held: held);
+  }
   final answered = module == null || visual.type == BiVisualType.line
       ? const <String>{}
       : biDimensionsOf(module);

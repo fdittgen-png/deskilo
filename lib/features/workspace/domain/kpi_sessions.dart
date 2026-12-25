@@ -118,9 +118,6 @@ class SessionsHeldKpi {
   final DateTime computedAt;
 }
 
-/// The ids of the figures one answer holds.
-const _heldKpiIds = [fillRateKpiId, attendanceKpiId, noShowsKpiId, lateCancellationsKpiId, waitingLengthKpiId];
-
 /// Parses one answer. A figure that is missing or below 0 refuses the answer: it is never read as 0.
 SessionsHeldKpi sessionsHeldFromJson(Map<String, Object?> json) {
   final r = JsonReader(json, context: 'kpi_sessions');
@@ -150,7 +147,7 @@ SessionKpiFigures _figuresOf(JsonReader r) {
   final figures = JsonReader.of(r.raw('figures'), context: 'kpi_sessions figures');
   return SessionKpiFigures(
     sessions: _count(r, 'sessions'),
-    amounts: {for (final id in _heldKpiIds) id: _amountOf(JsonReader.of(figures.raw(id), context: 'kpi_sessions $id'))},
+    amounts: {for (final id in heldKpiIds) id: _amountOf(JsonReader.of(figures.raw(id), context: 'kpi_sessions $id'))},
   );
 }
 

@@ -8793,7 +8793,7 @@ Observa cómo rinde el espacio.
 **Pasos**
 
 1. Abra [Análisis de negocio](app:/bi), o **Informes** en el menú.
-2. Elija la **Duración del periodo** (**Mes**, **Trimestre**, **Año**), una comparación y, cuando se ofrezca, una agrupación.
+2. Elija la **Duración del periodo** (**Semana**, **Mes**, **Trimestre**, **Año**), una comparación y, cuando se ofrezca, una agrupación.
 3. Lea los análisis por área, como **Finanzas** (**Facturado**, **Cobrado**) y **Espacios y capacidad**.
 4. Guarde una vista en **Vistas**, o pulse **Exportar a PDF**.
 
@@ -8808,6 +8808,32 @@ Observa cómo rinde el espacio.
 - **Cómo se cuenta**, al final de la página, abre todo lo demás: primero, una sola vez, lo que las cifras tienen en común, y después las notas propias de cada cifra bajo su nombre. El PDF imprime las notas junto a cada cifra.
 
 **Véase también:** [La pantalla de Facturación](help:user.invoicing.hub)
+
+### Las clases en el análisis
+
+**Público:** Propietario · Administrador/a de facturación
+
+Quiere saber si sus clases estaban llenas, qué ingresaron y cuánto tiempo dio clase cada profesor.
+
+**Pasos**
+
+1. Abra [Análisis de negocio](app:/bi) y elija el periodo. **Semana** va de lunes a domingo.
+2. En el área de espacio y capacidad, lea **Ocupación de las clases**, **Asistencia**, **No vinieron**, **Cancelaciones tardías** y **Aún en espera al empezar**.
+3. En el área de finanzas, lea **Facturado por las clases**, **Cobrado por las clases** y **Valor de las clases**.
+4. Toque una cifra, o **Mostrar las filas de detrás**, para ver las clases, documentos, pagos o plazas que la forman. Una fila con flecha abre su clase.
+5. Elija **Profesor** en **Agrupar por** para comparar profesores.
+6. En **Ocupación de las clases**, toque **Horas impartidas por profesor** para ver las horas de cada profesor en el periodo.
+
+**Conviene saber**
+
+- **Valor de las clases** es lo que habían costado las plazas usadas. No es un segundo ingreso, y no se le resta ningún coste.
+- Un profesor que cobra un porcentaje ve lo que valía la clase.
+- Las cifras de pocos clientes no se muestran una por una.
+- Las horas van del principio al final de cada clase dada. Una clase con dos profesores cuenta entera para ambos; las citas no se cuentan. Los nombres van en orden alfabético.
+- Los importes requieren el derecho de ver las finanzas; los profesores y sus horas, el de ver datos personales.
+- Un archivo contiene las cifras del periodo con sus notas: **Exportar a PDF** para la página, y un informe guardado también como **CSV (datos)** o **Libro (XLSX)**. Las filas de detrás de una cifra y las horas por profesor se leen en la página y no están en ningún archivo. Una semana no se puede exportar.
+
+**Véase también:** [Análisis de negocio](help:user.invoicing.bi)
 
 ### Costes, vencimientos y costes compartidos en el análisis
 

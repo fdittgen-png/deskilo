@@ -67,11 +67,14 @@ enum _ExportChoice { keep, share }
 /// about: the local saver where downloads have a place (Android, desktop,
 /// browser), the Export… choice on an iPhone. A local save never opens a
 /// share sheet on its own: the sheet is reached only by the person's choice.
+/// Once the choice is made [stillWanted] is asked, and a file nobody wants
+/// any more goes nowhere.
 Future<FileDelivery> deliverFile(
   BuildContext context,
   WidgetRef ref, {
   required Uint8List bytes,
   required String fileName,
+  bool Function()? stillWanted,
 }) async {
   final save = ref.read(typedFileSaverProvider);
   if (ref.read(fileDeliveryModeProvider) == FileDeliveryMode.direct) {
@@ -82,6 +85,7 @@ Future<FileDelivery> deliverFile(
     isScrollControlled: true,
     builder: (_) => const _ExportSheet(),
   );
+  if (!(stillWanted?.call() ?? true)) return const DeliveryCancelled();
   return switch (choice) {
     null => const DeliveryCancelled(),
     _ExportChoice.keep => LocalSave(

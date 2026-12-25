@@ -2589,7 +2589,10 @@
   "biDepreciationIncomplete": "Aucune valeur comptable confirmée ne couvre exactement ces mois : l'amortissement est inconnu, jamais 0.",
   "biDepreciationNoCash": "Un amortissement ne déplace pas d'argent.",
   "biDepreciationTitle": "Amortissements comptables (enregistrés)",
+  "biDimensionHour": "Heure de la journée",
   "biDimensionLevel": "Niveau",
+  "biDimensionTeacher": "Enseignant",
+  "biDimensionWeekday": "Jour de la semaine",
   "biEditorAddPage": "Ajouter une page",
   "@biEditorAddPage": {
     "description": "#2580 BI report editor"
@@ -3304,6 +3307,7 @@
   "@biExportFailedUnavailable": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biExportFailedWeek": "Une semaine ne peut pas être exportée. Choisissez un mois, un trimestre ou une année.",
   "biExportFormatCsv": "CSV (données)",
   "@biExportFormatCsv": {
     "description": "#2581 analytical report print layout and exports"
@@ -3325,6 +3329,7 @@
       }
     }
   },
+  "biExportNotGrouped": "Pas dans cet export : le regroupement par « {dimension} ». Il ne contient que les totaux.",
   "biExportPdf": "Exporter en PDF",
   "@biExportPdf": {
     "description": "Business analytics dashboard: biExportPdf"
@@ -3354,6 +3359,7 @@
   "@biExportSave": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biExportScopeUnnamed": "comme choisi dans le rapport",
   "biExportTaking": "Lecture des chiffres pour cet export…",
   "@biExportTaking": {
     "description": "#2581 analytical report print layout and exports"
@@ -3363,6 +3369,13 @@
     "description": "#2581 analytical report print layout and exports"
   },
   "biExposureDiffers": "Les deux périodes n’offrent pas la même base ; le taux en tient compte, les chiffres bruts ne se comparent pas directement.",
+  "biFilterApply": "Appliquer le filtre",
+  "biFilterBy": "Filtrer par",
+  "biFilterChooseValue": "Choisissez ce que le filtre montre.",
+  "biFilterClasses": "Filtrer les cours",
+  "biFilterNotReached": "Un filtre du rapport ne restreint pas ce chiffre.",
+  "biFilterOneAtATime": "Plusieurs filtres sur les cours se rencontrent ici, et ce chiffre n’en suit qu’un à la fois. Retirez-en un pour le voir.",
+  "biFilterWhere": "Où il s’applique",
   "biFinanceCollected": "Encaissé",
   "biFinanceCollectedBasis": "{count, plural, one{Sur {count} paiement rapproché de factures} other{Sur {count} paiements rapprochés de factures}}",
   "biFinanceCollectedDefinition": "Paiements rapprochés de factures, selon le mois du rapprochement à l’heure de l’espace.",
@@ -3451,6 +3464,7 @@
   "@biNoDataLabel": {
     "description": "Business analytics dashboard: biNoDataLabel"
   },
+  "biNoSameWeek": "L'année précédente n'a pas de semaine 53 : il n'y a pas de même semaine à comparer.",
   "biNotOffered": "non proposé par les analyses affichées",
   "biOnPace": "au rythme actuel",
   "@biOnPace": {
@@ -3549,6 +3563,8 @@
   "@biPrintLeftOut": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biPrintLeftOutGrouped": "pas dans cet export : un chiffre par groupes ne peut pas encore être exporté",
+  "biPrintLeftOutWeek": "pas dans cet export : ce chiffre n’existe pas pour une semaine. Choisissez un mois, un trimestre ou une année.",
   "biPrintLineHelper": "Texte simple, imprimé sur chaque feuille.",
   "@biPrintLineHelper": {
     "description": "#2581 analytical report print layout and exports"
@@ -3828,6 +3844,7 @@
   "@biReportSaveFailed": {
     "description": "#2579 analytical reports"
   },
+  "biReportWeekNotKept": "Un rapport couvre un mois, un trimestre ou une année, pas une semaine. Choisissez une autre durée ou enregistrez une vue.",
   "biReset": "Afficher la vue standard",
   "biRunRate": "Au rythme actuel, cette période finirait autour de {value}.",
   "@biRunRate": {
@@ -3897,6 +3914,27 @@
   "@biSeatReserved": {
     "description": "Business analytics dashboard: biSeatReserved"
   },
+  "biSessionsAttendance": "Présence",
+  "biSessionsAttendanceCounted": "Personnes venues ÷ personnes dont la présence est notée, sur les cours terminés.",
+  "biSessionsAttendanceOpen": "La présence n'est pas notée partout.",
+  "biSessionsCame": "{came} personnes venues sur {marked}",
+  "biSessionsFewCustomers": "Les chiffres de quelques clients ne sont pas montrés un par un.",
+  "biSessionsFillRate": "Remplissage des cours",
+  "biSessionsFillRateCounted": "Places prises ÷ places offertes, sur les cours terminés. Une place est prise si quelqu'un l'avait au début, venu ou non, ou l'a annulée tard sans que personne ne la reprenne.",
+  "biSessionsInClasses": "{count, plural, one{sur {count} cours} other{sur {count} cours}}",
+  "biSessionsLate": "Annulations tardives",
+  "biSessionsLateCounted": "Les annulations tardives dont personne n'a repris la place, additionnées sur les cours terminés.",
+  "biSessionsNoRoom": "Sans salle",
+  "biSessionsNoShows": "Absents",
+  "biSessionsNoShowsCounted": "Les personnes notées absentes, additionnées sur les cours terminés.",
+  "biSessionsNoTeacher": "Sans enseignant",
+  "biSessionsNothingHeld": "Aucun cours n'a eu lieu sur cette période : il n'y a rien à compter, ce n'est pas 0.",
+  "biSessionsNothingMarked": "Aucune présence n'est notée pour les cours de cette période.",
+  "biSessionsOthers": "Autres",
+  "biSessionsPlacesTaken": "{taken} places prises sur {offered}",
+  "biSessionsTwoTeachers": "Un cours donné par deux enseignants figure sous les deux : les lignes dépassent donc le total.",
+  "biSessionsWaiting": "Encore en attente au début",
+  "biSessionsWaitingCounted": "Les personnes encore sur la liste d'attente au début du cours, additionnées sur les cours terminés.",
   "biShareByLevel": "Temps réservé par étage",
   "@biShareByLevel": {
     "description": "Business analytics dashboard: biShareByLevel"
@@ -3998,6 +4036,7 @@
   "biViews": "Vues",
   "biViewsMine": "Mes vues",
   "biViewsTeam": "Vues de l’équipe",
+  "biWeek": "Semaine {week}, {year} ({from} – {to})",
   "billAccessorySupplements": "Suppléments d'accessoires",
   "billBalanceIncomplete": "Un document du mois est en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ce solde.",
   "@billBalanceIncomplete": {
@@ -28266,6 +28305,46 @@
   "sessionRosterUndo": "Annuler",
   "sessionRosterViaDoor": "Pointé à l'accueil",
   "sessionRosterViaMe": "Pointé depuis l'app",
+  "sessionRowsCourse": "Stage",
+  "@sessionRowsCourse": {
+    "description": "What was sold: a place in a course of several dates"
+  },
+  "sessionRowsMembership": "Adhésion",
+  "@sessionRowsMembership": {
+    "description": "What was sold: a membership"
+  },
+  "sessionRowsMore": "Afficher plus",
+  "@sessionRowsMore": {
+    "description": "Button that reads the next page of a list"
+  },
+  "sessionRowsNone": "Aucune ligne pour cette période.",
+  "@sessionRowsNone": {
+    "description": "The list behind a figure is empty"
+  },
+  "sessionRowsOneFilter": "Les lignes d'un groupe s'ouvrent quand la page n'est pas limitée autrement.",
+  "@sessionRowsOneFilter": {
+    "description": "Why a row of a cut opens nothing while the page is filtered by something else"
+  },
+  "sessionRowsOpen": "Encore ouvert",
+  "@sessionRowsOpen": {
+    "description": "Mark of a row whose amount is not settled"
+  },
+  "sessionRowsPass": "Carte",
+  "@sessionRowsPass": {
+    "description": "What was sold: a pass for several classes"
+  },
+  "sessionRowsPeople": "La valeur de chaque place n'est montrée qu'aux personnes autorisées à voir les données des clients.",
+  "@sessionRowsPeople": {
+    "description": "Refusal in place of the list of what each place was worth"
+  },
+  "sessionRowsPlace": "Place à l'unité",
+  "@sessionRowsPlace": {
+    "description": "What was sold: one place in a class"
+  },
+  "sessionRowsShow": "Afficher les lignes derrière",
+  "@sessionRowsShow": {
+    "description": "Button that opens the list behind a figure of the classes"
+  },
   "sessionSaleClientNeeded": "Choisissez le client.",
   "sessionSaleInvoicesOff": "Une vente établit une facture, et les factures aux clients sont désactivées.",
   "sessionSaleNewClientNote": "Une nouvelle personne devient cliente avec sa première réservation. Vous pouvez ensuite lui vendre une carte.",
@@ -28278,6 +28357,38 @@
   "@sessionSalesInvoicedTitle": {
     "description": "Name of a figure: what was invoiced for classes less what was credited. Never a word for revenue or turnover"
   },
+  "sessionSalesMembership": "Pour des adhésions, non réparti par visite : {amount}",
+  "@sessionSalesMembership": {
+    "description": "Line under what was invoiced for classes: the part for memberships, which has no share per visit; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "60.00 GBP"
+      }
+    }
+  },
+  "sessionSalesNotAllocated": "D'aucun en particulier",
+  "@sessionSalesNotAllocated": {
+    "description": "Name of the row of a cut by service, room, day, hour or teacher that holds amounts belonging to no single one of them"
+  },
+  "sessionSalesNotHere": "Ce n'est pas encore affiché ici.",
+  "@sessionSalesNotHere": {
+    "description": "Said in place of a figure or its rows where they are not available, as in the demonstration"
+  },
+  "sessionSalesNotUsed": "Vendu, pas encore utilisé : {amount}",
+  "@sessionSalesNotUsed": {
+    "description": "Line under what was invoiced for classes: the part no class has used yet; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "60.00 GBP"
+      }
+    }
+  },
+  "sessionSalesNothing": "Rien n'a été vendu ni utilisé pendant cette période.",
+  "@sessionSalesNothing": {
+    "description": "Why an amount of the classes is missing"
+  },
   "sessionSalesReceivedCounted": "Les paiements rapprochés de ces factures sur la période et ce qui a été payé au comptoir, moins l'argent remboursé. Un montant gardé pour une facture suivante y reste.",
   "@sessionSalesReceivedCounted": {
     "description": "How the figure sessionSalesReceivedTitle is counted"
@@ -28289,6 +28400,10 @@
   "sessionSalesWorthCounted": "Pour chaque place, sa part de la vente qui l'a payée, le jour du cours. Une correction ultérieure compte le jour où elle est faite. Une visite d'un abonnement n'a pas de part.",
   "@sessionSalesWorthCounted": {
     "description": "How the figure sessionSalesWorthTitle is counted"
+  },
+  "sessionSalesWorthOpen": "La valeur de certaines places n'est pas encore fixée, ce montant peut changer.",
+  "@sessionSalesWorthOpen": {
+    "description": "Note under the worth of the classes"
   },
   "sessionSalesWorthTitle": "Valeur des cours",
   "@sessionSalesWorthTitle": {
@@ -34686,6 +34801,11 @@
   "@taxRefYears": {
     "description": "#2571 retention: taxRefYears"
   },
+  "teacherHoursCounted": "Les cours donnés pendant cette période, du début à la fin. Les rendez-vous ne sont pas comptés.",
+  "teacherHoursNone": "Aucun cours n’a eu lieu pendant cette période.",
+  "teacherHoursShared": "Un cours donné par deux enseignants compte en entier pour les deux.",
+  "teacherHoursTitle": "Heures données par enseignant",
+  "teacherHoursUnreadable": "Les heures ne peuvent pas être affichées : le serveur n’a pas indiqué la fin de chaque cours.",
   "templateApplyConflict": "Cette demande a déjà servi pour autre chose. Rien n'a été appliqué.",
   "templateAssociationFrDescription": "Pour une association de coworking en France : demi-journées du lundi au vendredi, jours fériés, cotisations à 50 % et 100 %, deux carnets pour qui ne cotise pas, les rôles du bureau et deux étages prêts à réserver.",
   "templateAssociationFrName": "Association de coworking (France)",

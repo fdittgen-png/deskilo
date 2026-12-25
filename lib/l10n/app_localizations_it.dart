@@ -5629,7 +5629,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biDepreciationTitle => 'Ammortamenti contabili (registrati)';
 
   @override
+  String get biDimensionHour => 'Ora del giorno';
+
+  @override
   String get biDimensionLevel => 'Piano';
+
+  @override
+  String get biDimensionTeacher => 'Insegnante';
+
+  @override
+  String get biDimensionWeekday => 'Giorno della settimana';
 
   @override
   String get biEditorAddPage => 'Aggiunga una pagina';
@@ -6165,6 +6174,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il server non ha risposto. Non è stato esportato nulla; riprovi.';
 
   @override
+  String get biExportFailedWeek =>
+      'Una settimana non si può esportare. Scelga un mese, un trimestre o un anno.';
+
+  @override
   String get biExportFormatCsv => 'CSV (dati)';
 
   @override
@@ -6183,6 +6196,11 @@ class AppLocalizationsIt extends AppLocalizations {
       one: '1 scheda non è in questa esportazione: la sua cifra, i suoi filtri o il suo raggruppamento non sono ancora esportabili.',
     );
     return '$_temp0';
+  }
+
+  @override
+  String biExportNotGrouped(String dimension) {
+    return 'Non in questa esportazione: il raggruppamento per «$dimension». Contiene solo i totali.';
   }
 
   @override
@@ -6207,6 +6225,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biExportSave => 'Salva il file';
 
   @override
+  String get biExportScopeUnnamed => 'come scelto nel report';
+
+  @override
   String get biExportTaking => 'Lettura delle cifre per questa esportazione…';
 
   @override
@@ -6215,6 +6236,29 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get biExposureDiffers =>
       'I due periodi non hanno la stessa base; il tasso ne tiene conto, i valori grezzi non si confrontano direttamente.';
+
+  @override
+  String get biFilterApply => 'Applica il filtro';
+
+  @override
+  String get biFilterBy => 'Filtra per';
+
+  @override
+  String get biFilterChooseValue => 'Scelga che cosa mostra il filtro.';
+
+  @override
+  String get biFilterClasses => 'Filtra le lezioni';
+
+  @override
+  String get biFilterNotReached =>
+      'Un filtro del report non restringe questo dato.';
+
+  @override
+  String get biFilterOneAtATime =>
+      'Qui si incontrano più filtri sulle lezioni e questo dato risponde a uno alla volta. Ne tolga uno per vederlo.';
+
+  @override
+  String get biFilterWhere => 'Dove si applica';
 
   @override
   String get biFinanceCollected => 'Incassato';
@@ -6425,6 +6469,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biNoDataLabel => 'nessun dato';
 
   @override
+  String get biNoSameWeek =>
+      'L\'anno precedente non ha la settimana 53: non c\'è una stessa settimana con cui confrontare.';
+
+  @override
   String get biNotOffered => 'non offerto dalle analisi mostrate';
 
   @override
@@ -6513,6 +6561,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biPrintLeftOut => 'non in questa esportazione';
+
+  @override
+  String get biPrintLeftOutGrouped =>
+      'non in questa esportazione: un dato per gruppi non si può ancora esportare';
+
+  @override
+  String get biPrintLeftOutWeek =>
+      'non in questa esportazione: questo dato non esiste per una settimana. Scelga un mese, un trimestre o un anno.';
 
   @override
   String get biPrintLineHelper => 'Testo semplice, stampato su ogni foglio.';
@@ -6782,6 +6838,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non è stato possibile salvare il report: non è arrivata alcuna risposta. Le Sue modifiche restano; riprovando invia lo stesso salvataggio, che non viene mai applicato due volte.';
 
   @override
+  String get biReportWeekNotKept =>
+      'Un report copre un mese, un trimestre o un anno, non una settimana. Scelga un’altra durata o salvi una vista.';
+
+  @override
   String get biReset => 'Mostra la vista standard';
 
   @override
@@ -6919,6 +6979,91 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biSeatReserved => 'Prenotato';
+
+  @override
+  String get biSessionsAttendance => 'Presenze';
+
+  @override
+  String get biSessionsAttendanceCounted =>
+      'Persone venute ÷ persone con presenza registrata, sulle lezioni concluse.';
+
+  @override
+  String get biSessionsAttendanceOpen =>
+      'La presenza non è registrata ovunque.';
+
+  @override
+  String biSessionsCame(String came, String marked) {
+    return '$came persone venute su $marked';
+  }
+
+  @override
+  String get biSessionsFewCustomers =>
+      'I dati di pochi clienti non sono mostrati uno per uno.';
+
+  @override
+  String get biSessionsFillRate => 'Riempimento delle lezioni';
+
+  @override
+  String get biSessionsFillRateCounted =>
+      'Posti occupati ÷ posti offerti, sulle lezioni concluse. Un posto è occupato se qualcuno lo aveva all’inizio, venuto o no, o se lo ha disdetto tardi e nessuno lo ha preso.';
+
+  @override
+  String biSessionsInClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count lezioni',
+      one: 'in $count lezione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get biSessionsLate => 'Disdette tardive';
+
+  @override
+  String get biSessionsLateCounted =>
+      'Le disdette tardive il cui posto nessuno ha ripreso, sommate sulle lezioni concluse.';
+
+  @override
+  String get biSessionsNoRoom => 'Senza sala';
+
+  @override
+  String get biSessionsNoShows => 'Non si sono presentati';
+
+  @override
+  String get biSessionsNoShowsCounted =>
+      'Le persone segnate come assenti, sommate sulle lezioni concluse.';
+
+  @override
+  String get biSessionsNoTeacher => 'Senza insegnante';
+
+  @override
+  String get biSessionsNothingHeld =>
+      'Nessuna lezione si è tenuta in questo periodo: non c’è nulla da contare, non è 0.';
+
+  @override
+  String get biSessionsNothingMarked =>
+      'Nessuna presenza è registrata per le lezioni di questo periodo.';
+
+  @override
+  String get biSessionsOthers => 'Altri';
+
+  @override
+  String biSessionsPlacesTaken(String taken, String offered) {
+    return '$taken posti occupati su $offered';
+  }
+
+  @override
+  String get biSessionsTwoTeachers =>
+      'Una lezione tenuta da due insegnanti figura sotto entrambi: le righe superano quindi il totale.';
+
+  @override
+  String get biSessionsWaiting => 'Ancora in attesa all’inizio';
+
+  @override
+  String get biSessionsWaitingCounted =>
+      'Le persone ancora in lista d’attesa all’inizio della lezione, sommate sulle lezioni concluse.';
 
   @override
   String get biShareByLevel => 'Tempo prenotato per piano';
@@ -7266,6 +7411,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biViewsTeam => 'Viste del team';
+
+  @override
+  String biWeek(String week, String year, String from, String to) {
+    return 'Settimana $week, $year ($from – $to)';
+  }
 
   @override
   String get billAccessorySupplements => 'Supplementi accessori';
@@ -52961,6 +53111,38 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionRosterViaMe => 'Registrato dall\'app';
 
   @override
+  String get sessionRowsCourse => 'Corso';
+
+  @override
+  String get sessionRowsMembership => 'Iscrizione';
+
+  @override
+  String get sessionRowsMore => 'Mostra altro';
+
+  @override
+  String get sessionRowsNone => 'Non ci sono righe per questo periodo.';
+
+  @override
+  String get sessionRowsOneFilter =>
+      'Le righe di un gruppo si aprono quando la pagina non è limitata in altro modo.';
+
+  @override
+  String get sessionRowsOpen => 'Ancora aperto';
+
+  @override
+  String get sessionRowsPass => 'Carnet';
+
+  @override
+  String get sessionRowsPeople =>
+      'Quanto valeva ogni posto lo vede solo chi può vedere i dati dei clienti.';
+
+  @override
+  String get sessionRowsPlace => 'Posto singolo';
+
+  @override
+  String get sessionRowsShow => 'Mostra le righe dietro';
+
+  @override
   String get sessionSaleClientNeeded => 'Scelga il cliente.';
 
   @override
@@ -52982,6 +53164,26 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionSalesInvoicedTitle => 'Importi in fattura per i corsi';
 
   @override
+  String sessionSalesMembership(String amount) {
+    return 'Per iscrizioni, non ripartito per visita: $amount';
+  }
+
+  @override
+  String get sessionSalesNotAllocated => 'Di nessuno in particolare';
+
+  @override
+  String get sessionSalesNotHere => 'Qui non viene ancora mostrato.';
+
+  @override
+  String sessionSalesNotUsed(String amount) {
+    return 'Venduto, non ancora usato: $amount';
+  }
+
+  @override
+  String get sessionSalesNothing =>
+      'In questo periodo non è stato venduto né usato nulla.';
+
+  @override
   String get sessionSalesReceivedCounted =>
       'I pagamenti abbinati a queste fatture nel periodo e quanto è stato pagato alla cassa, meno il denaro rimborsato. Un importo tenuto per una fattura successiva resta compreso.';
 
@@ -52991,6 +53193,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get sessionSalesWorthCounted =>
       'Per ogni posto la sua quota della vendita che l\'ha pagato, nel giorno del corso. Una correzione successiva conta nel giorno in cui è fatta. Una visita con un abbonamento non ha quota.';
+
+  @override
+  String get sessionSalesWorthOpen =>
+      'Il valore di alcuni posti non è ancora definito, questo importo può cambiare.';
 
   @override
   String get sessionSalesWorthTitle => 'Valore dei corsi';
@@ -64987,6 +65193,25 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get taxRefYears => 'Anni di conservazione';
+
+  @override
+  String get teacherHoursCounted =>
+      'Le lezioni tenute in questo periodo, dall’inizio alla fine. Gli appuntamenti non sono contati.';
+
+  @override
+  String get teacherHoursNone =>
+      'In questo periodo non si è tenuta nessuna lezione.';
+
+  @override
+  String get teacherHoursShared =>
+      'Una lezione con due insegnanti conta per intero per entrambi.';
+
+  @override
+  String get teacherHoursTitle => 'Ore tenute per insegnante';
+
+  @override
+  String get teacherHoursUnreadable =>
+      'Le ore non possono essere mostrate: il server non ha indicato la fine di ogni lezione.';
 
   @override
   String get templateApplyConflict =>

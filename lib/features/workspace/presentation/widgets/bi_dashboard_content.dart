@@ -14,23 +14,37 @@ import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
 import '../../domain/bi_report_content.dart';
 import '../../domain/bi_result.dart';
+import '../../domain/kpi_classes.dart' show heldKpiIds;
 import '../../domain/kpi_contract.dart';
+import '../../domain/kpi_session_sales.dart' show isSessionSalesKpi;
 import 'bi_comparison_label.dart';
 import 'bi_module_section.dart' show BiModuleView, biChangeLabel;
-import 'bi_toolbar.dart' show biPeriodLabel;
+import 'bi_session_views.dart' show sessionNoneText;
+import 'bi_toolbar.dart' show biDimensionName, biPeriodLabel;
 
 export '../../domain/bi_report_content.dart';
 
-/// The short axis label of [p]: "Oct", "Q3", "2026".
+/// The short axis label of [p]: the Monday of a week, "Oct", "Q3", "2026".
 String _biShortPeriodLabel(BiPeriod p, String locale) => switch (p.grain) {
+  BiGrain.week => DateFormat.Md(locale).format(p.firstDay),
   BiGrain.month => DateFormat.MMM(locale).format(DateTime(p.year, p.index)),
   BiGrain.quarter => 'Q${p.index}',
   BiGrain.year => '${p.year}',
 };
 
-/// The extra reads a composition needs, already awaited.
+/// What a dashboard says beyond its module's own answers: the extra reads a composition needs, already awaited, and what
+/// the page around the card did to it.
 class BiDashboardExtras {
-  const BiDashboardExtras({this.groupedByLevel, this.invoiced});
+  const BiDashboardExtras({this.groupedByLevel, this.invoiced, this.scope, this.missingGroups, this.beside = const []});
+
+  /// What stands under the figure as lines of its own, for paper only: the page on screen draws them itself.
+  final List<String> beside;
+
+  /// What the figures are narrowed to, in words; null for the whole business.
+  final String? scope;
+
+  /// The dimension the page is grouped by when its groups are not in this content.
+  final String? missingGroups;
 
   /// The module's result grouped by level (seat time).
   final BiResult? groupedByLevel;
@@ -279,6 +293,11 @@ class _DashboardBuilder {
     );
   }
 
+  /// Why a figure of the classes has no number, which the page says beside its card.
+  String? get _whyNone => (heldKpiIds.contains(module.id) || isSessionSalesKpi(module.id)) && result.total.current.value(agg) == null
+      ? sessionNoneText(l10n, module.id, result.total.current)
+      : null;
+
   BiDashboardContent build() {
     final chipList = chips();
     final forecast = forecastOf(series, aggregation: agg);
@@ -286,6 +305,7 @@ class _DashboardBuilder {
     final rate = this.rate;
     return BiDashboardContent(
       title: view.title(l10n),
+      scope: extras.scope,
       period: periodLabel(result.period),
       figure: view.value(
         result.total.current.value(agg),
@@ -300,8 +320,17 @@ class _DashboardBuilder {
       compositions: compositions(),
       // paper has nothing to open: it prints both sorts of note
       notes: [
-        ?view.note(result.total.current, l10n, locale),
-        ...view.counted(result.total.current, l10n, locale),
+        ?_whyNone,
+        // a further currency is named by its own amount, never added
+        for (final other in result.further) view.value(other.total.current.value(agg), locale, other.currency),
+        ...extras.beside,
+        if (extras.missingGroups case final by?) l10n.biExportNotGrouped(biDimensionName(l10n, by)),
+        // why there is no number is said once; two accounts may well say the same line
+        for (final line in [
+          ?view.note(result.total.current, l10n, locale),
+          ...view.counted(result.total.current, l10n, locale),
+        ])
+          if (line != _whyNone) line,
       ],
       narrative: narrative(),
       provisionalNote: chipList.isNotEmpty && provisional

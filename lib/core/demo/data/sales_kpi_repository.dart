@@ -14,9 +14,9 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../features/money/domain/billing_rules.dart';
 import '../../../features/money/domain/room_rental.dart';
 import '../../../features/reservations/domain/reservation.dart';
-import '../../../features/workspace/domain/kpi_contract.dart';
 import '../../../features/workspace/domain/kpi_sales.dart';
 import '../../text/collation.dart';
+import 'demo_kpi_domain.dart';
 import 'room_rental_repository.dart';
 
 class DemoSalesKpiRepository implements SalesKpiRepository {
