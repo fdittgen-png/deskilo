@@ -112,6 +112,7 @@ String biSnapshotValueText(BiSnapshotFigure f, String locale) {
 
 String _basis(AppLocalizations l10n, KpiDateBasis b) => switch (b) {
   KpiDateBasis.reservationTime => l10n.biBasisReservationTime,
+  KpiDateBasis.sessionTime => l10n.biBasisSessionTime,
   KpiDateBasis.invoiceMonth => l10n.biBasisInvoiceMonth,
   KpiDateBasis.paymentMatchedAt => l10n.biBasisPaymentMatchedAt,
   KpiDateBasis.paymentReportedPaid => l10n.biBasisPaymentReportedPaid,

@@ -444,7 +444,7 @@ Un proveedor envió una factura y quiere que el espacio la deba, con la aprobaci
 - Otra persona decide una factura que usted registró o envió: su página muestra **A la espera de:** y los nombres de quienes pueden.
 - Si nadie más puede decidir, decide usted: el botón dice **Aprobar (usted es la única persona que puede)**. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. La decisión queda en la página de la factura, en **Decidido por la única persona que podía**, y en los eventos. En cuanto una segunda persona puede decidir, su próxima factura la espera.
 - En un lado de prueba que nunca fue real, el propietario aprueba y paga en solitario su propia factura, aunque otra persona pudiera hacerlo. La página dice quién decidiría en el lado real: véase [Para qué sirve un espacio de prueba](help:user.advanced.test-space).
-- **Permitírselo hasta un importe**, en una factura en espera, abre el ajuste **Una sola persona puede aprobar una factura de menos de**. Por debajo, usted decide sobre sus propias facturas, notas de crédito y reembolsos, si tiene el derecho. 0 mantiene la regla de que decida otra persona. Rechazar lo propio siempre requiere otra persona, salvo que usted sea la única.
+- **Permitírselo hasta un importe**, en una factura en espera, abre el ajuste **Una sola persona puede aprobar una factura de menos de**. Por debajo, usted decide sobre sus propias facturas, notas de crédito y reembolsos, si tiene el derecho. Un importe en otra moneda cuenta al tipo de cambio que otra persona registró para él; si no lo hay, decide otra persona. 0 mantiene la regla de que decida otra persona. Rechazar lo propio siempre requiere otra persona, salvo que usted sea la única.
 - Una palabra dice en qué estado está la factura, en su página y en la lista: vea [En qué estado está una factura de proveedor](help:user.money.purchases.bill-state).
 - Una factura que cobra más que la mercancía aceptada queda **En espera** una vez aprobada. Cuando el proveedor la corrija, toque **Registrar el abono** en su página: véase [Registrar el abono de un proveedor](help:user.money.purchases.credit-note).
 - Registrar una factura requiere **Registrar facturas de proveedor**. Decidirla requiere **Aprobar gastos**.
@@ -554,6 +554,7 @@ La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en
 **Conviene saber**
 
 - **La mercancía que usted mismo compró y trajo** no necesita un pedido previo: en **Nuevo pedido** elija el proveedor, los artículos y las cantidades, y toque **Ya está aquí**. El pedido se guarda y se marca como enviado, sin correo, y se abre este formulario. Si lo cierra, el pedido espera su entrega.
+- **Un pedido que usted ya ha hecho**, por teléfono o en la tienda del proveedor: termine el formulario con **Guardar y marcar como enviado**. El pedido se guarda y se marca como enviado en un solo paso, sin correo, y se abre su página. Si no se puede marcar, el borrador se conserva y la página dice por qué: toque allí **Marcar como enviado**.
 - Una línea de un pedido nuevo empieza con la unidad, el precio y el IVA con que se compra el artículo; con un proveedor extranjero, el IVA lo elige usted. **Último pago** muestra el precio de la última factura. Si cambia el precio, **Recordar para este proveedor** lo guarda para el próximo pedido en cuanto este se envía.
 - Se acepta lo que llegó menos lo rechazado. La mercancía rechazada nunca entra en existencias.
 - **Poner la mercancía en existencias** está activado cuando el negocio lleva en existencias un artículo del pedido. La mercancía va al lugar habitual de cada artículo, al precio del pedido. Desactívelo para registrar solo la entrega.
@@ -563,6 +564,7 @@ La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en
 - La página del pedido muestra cada artículo una vez: lo pedido, lo recibido, lo rechazado y lo que está en existencias, su precio y su total sin IVA. Toque la cantidad en existencias para ver adónde fue la mercancía.
 - Un borrador aún no tiene número. Indica el día en que se empezó, sus líneas y su total, para distinguir dos borradores.
 - Cuando se ha aceptado mercancía y ninguna factura nombra el pedido, **Registrar la factura del proveedor** abre la factura con el proveedor y el pedido elegidos.
+- Una factura registrada para el pedido figura en su página con su número, su estado y su importe, igual que un abono. Tóquela para abrirla; **Atrás** vuelve al pedido. Una factura retirada no se nombra.
 - ¿El proveedor facturó mercancía rechazada? Una vez aprobada esa factura, el pedido muestra **Registrar el abono**: véase [Registrar el abono de un proveedor](help:user.money.purchases.credit-note).
 
 **Véase también:** [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills)
@@ -633,8 +635,8 @@ Quiere ver lo que el espacio todavía debe y registrar lo que se pagó.
 - Registre solo el dinero realmente pagado. El pago lo declara usted; el banco no lo confirma.
 - Un pago erróneo nunca se borra. Toque **Revertir** e indique el motivo. Un pago ya aplicado a una factura no puede revertirse.
 - Una compensación mantiene las ventas y el IVA de la factura; solo se explica su pago.
-- Un abono se aplica a una factura aprobada del mismo proveedor, también a una en espera o pagada, y nunca devuelve más de lo que la factura cobró. Lo que supere el importe pendiente se lo debe el proveedor: vea [En qué estado está una factura de proveedor](help:user.money.purchases.bill-state). Lo aplica una persona distinta de quien lo registró, y una persona distinta del miembro a quien se le debe paga, compensa o revierte un reembolso, salvo que nadie más pueda o el importe sea inferior al del ajuste **Una sola persona puede aprobar una factura de menos de**. Ese importe está en la moneda del espacio; un reembolso o un abono en otra moneda no se mide con él.
-- En los ajustes del espacio, **Una segunda persona registra los pagos desde** significa que un pago de al menos ese importe no puede registrarlo la persona que aprobó la factura que paga. 0 desactiva la regla. Si quien aprobó es la única persona que puede registrar pagos, lo registra, y eso queda en los eventos.
+- Un abono se aplica a una factura aprobada del mismo proveedor, también a una en espera o pagada, y nunca devuelve más de lo que la factura cobró. Lo que supere el importe pendiente se lo debe el proveedor: vea [En qué estado está una factura de proveedor](help:user.money.purchases.bill-state). Lo aplica una persona distinta de quien lo registró, y una persona distinta del miembro a quien se le debe paga, compensa o revierte un reembolso, salvo que nadie más pueda o el importe sea inferior al del ajuste **Una sola persona puede aprobar una factura de menos de**. Ese importe está en la moneda del espacio; un reembolso o un abono en otra moneda cuenta al tipo de cambio que otra persona registró para él.
+- En los ajustes del espacio, **Una segunda persona registra los pagos desde** significa que un pago de al menos ese importe no puede registrarlo la persona que aprobó la factura que paga. Un importe en otra moneda cuenta al tipo de cambio que otra persona registró para él; si no lo hay, otra persona registra el pago. 0 desactiva la regla. Si quien aprobó es la única persona que puede registrar pagos, lo registra, y eso queda en los eventos.
 - Registrar un pago requiere **Registrar pagos a miembros**; una compensación requiere **Emitir facturas y conciliar pagos**.
 
 **Véase también:** [La página Tesorería](help:user.money.cash)
@@ -994,7 +996,7 @@ Un proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto
 
 **Público:** Administrador/a · Propietario
 
-Abra **Compras** y después **Proveedores**. El saldo pendiente de cada proveedor es distinto del gasto anual en documentos de compra; las monedas se muestran por separado. Un importe en espera forma parte del saldo pendiente, pero no se puede pagar actualmente.
+**Proveedores** está en el menú en cuanto se activa **Compras** o **Suministros desde gastos**. Abra **Compras** y después **Proveedores**. El saldo pendiente de cada proveedor es distinto del gasto anual en documentos de compra; las monedas se muestran por separado. Un importe en espera forma parte del saldo pendiente, pero no se puede pagar actualmente.
 
 Elija **Ver pagos pendientes del proveedor** para consultar sus facturas y los importes restantes. Use **Cargar más** cuando aparezca. Si el saldo o la lista no están disponibles, vuelva a intentarlo en lugar de suponer que son cero. Compras debe estar activado y necesita permiso para ver las finanzas o gestionar compras.
 

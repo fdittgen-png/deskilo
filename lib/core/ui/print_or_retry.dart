@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../failure/action_stopped.dart';
 import '../l10n/context_l10n.dart';
 import '../trace/trace_logger.dart';
 import 'app_snack.dart';
@@ -12,6 +13,7 @@ import 'app_snack.dart';
 /// message with Retry, which calls [refresh] (the action's sources are
 /// asked again, not their remembered failure) and runs the same action.
 /// Never an uncaught error, and never a document built from a missing source.
+/// An action the person left ([ActionStopped]) ends without a word.
 Future<void> printOrRetry(
   BuildContext context,
   String what,
@@ -20,6 +22,8 @@ Future<void> printOrRetry(
 }) async {
   try {
     await run();
+  } on ActionStopped catch (e, st) {
+    TraceLogger.instance.log(TraceLevel.info, 'money', '$what: $e', stackTrace: st);
   } on Object catch (e, st) {
     TraceLogger.instance.error('money', '$what read failed', error: e, stackTrace: st);
     if (!context.mounted) return;

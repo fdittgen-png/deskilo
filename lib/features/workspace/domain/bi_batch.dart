@@ -10,10 +10,13 @@ library;
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'bi_windowed_figure.dart';
+import 'kpi_classes.dart';
 import 'kpi_contract.dart';
+import 'kpi_sessions.dart';
 
 /// One figure asked for. A capacity figure has a window `[from, to)` and an
-/// optional level; a finance figure has whole months, both inclusive.
+/// optional level; a finance figure has whole months, both inclusive; the
+/// classes held have a window and may be cut and filtered.
 class BiBatchRequest {
   const BiBatchRequest.capacity({
     required this.key,
@@ -22,6 +25,7 @@ class BiBatchRequest {
     this.levelId,
   }) : metricId = 'capacity.seat_utilisation',
        figure = null,
+       sessions = null,
        fromMonth = null,
        toMonth = null;
 
@@ -31,6 +35,7 @@ class BiBatchRequest {
     required String this.fromMonth,
     required String this.toMonth,
   }) : figure = null,
+       sessions = null,
        from = null,
        to = null,
        levelId = null;
@@ -45,12 +50,27 @@ class BiBatchRequest {
   }) : metricId = figure.metricId,
        from = null,
        to = null,
-       levelId = null;
+       levelId = null,
+       sessions = null;
+
+  /// The five figures of the classes that start in `[from, to)`, in one answer.
+  const BiBatchRequest.sessions({
+    required this.key,
+    required DateTime this.from,
+    required DateTime this.to,
+    SessionKpiQuery query = const SessionKpiQuery(),
+  }) : metricId = fillRateKpiId,
+       sessions = query,
+       figure = null,
+       levelId = null,
+       fromMonth = null,
+       toMonth = null;
 
   const BiBatchRequest._(
     this.key,
     this.metricId,
     this.figure,
+    this.sessions,
     this.from,
     this.to,
     this.levelId,
@@ -64,6 +84,9 @@ class BiBatchRequest {
 
   /// The function asked for its whole answer; null for one metric's figure.
   final BiWindowedFigure? figure;
+
+  /// How the classes held are cut and filtered; null for every other figure.
+  final SessionKpiQuery? sessions;
   final DateTime? from;
   final DateTime? to;
   final String? levelId;
@@ -81,6 +104,7 @@ class BiBatchRequest {
     toMonth,
     // The whole answer of a function is not the answer of one of its metrics.
     ?figure?.function,
+    ?sessions?.identity,
   ].join('|');
 
   /// The same question under another handle.
@@ -88,6 +112,7 @@ class BiBatchRequest {
     other,
     metricId,
     figure,
+    sessions,
     from,
     to,
     levelId,
@@ -102,6 +127,7 @@ class BiBatchRequest {
     // server answers a metric without it as it always did, so an older app
     // is never handed an answer it would misread.
     if (figure case final f?) 'function': f.function,
+    if (sessions case final s?) ...{'function': SessionKpiQuery.function, ...s.toJson()},
     // The version this client reads; the server answers its own beside it.
     if (kpiDefinitionOf(metricId) case final d?) 'metric_version': d.version,
     if (from != null) 'from': from!.toUtc().toIso8601String(),
@@ -126,7 +152,7 @@ class BiBatchEntry {
       code = null,
       message = null;
 
-  /// The whole answer of a windowed figure, typed as its single read is.
+  /// The whole answer of a windowed figure, typed as its single read is, or of the classes held.
   const BiBatchEntry.windowed(this.key, Object this.figure)
     : seatCapacity = null,
       financeSummary = null,
@@ -151,7 +177,7 @@ class BiBatchEntry {
   final SeatCapacityKpi? seatCapacity;
   final FinanceSummaryKpi? financeSummary;
 
-  /// What a [BiBatchRequest.windowed] was answered with.
+  /// What a [BiBatchRequest.windowed] or a [BiBatchRequest.sessions] was answered with.
   final Object? figure;
 
   /// The SQLSTATE of the failure (`22023` bad request, `0A000` unsupported).
@@ -222,6 +248,9 @@ BiBatchEntry biBatchEntryFromJson(
   }
   if (request.figure case final figure?) {
     return BiBatchEntry.windowed(request.key, figure.parse(result.json));
+  }
+  if (request.sessions != null) {
+    return BiBatchEntry.windowed(request.key, sessionsHeldFromJson(result.json));
   }
   return request.metricId == 'capacity.seat_utilisation'
       ? BiBatchEntry.seat(request.key, seatCapacityFromJson(result.json))

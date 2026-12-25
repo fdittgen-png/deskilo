@@ -177,10 +177,15 @@ select is(pg_temp.decide(pg_temp.u(1), current_setting('t.p1'), pg_temp.rev(curr
 select set_config('t.p2', pg_temp.draft_and_submit('NC-2', 30000, 110), true);
 select ok((pg_temp.decide(pg_temp.u(1), current_setting('t.p2'), pg_temp.rev(current_setting('t.p2')), true, '', 112)::text) like '%another person must decide%',
   'a 300.00 bill is above the limit: another person is needed');
--- #4938 -- the limit is in whole units of the space's currency, at that currency's own grain (0, 2 or 3 decimals)
+-- #4938 -- the limit is in whole units of the space's currency, at that currency's own grain (0, 2 or 3 decimals); the
+-- bill is in that currency too, as one in another currency is compared at its rate
 create function pg_temp.maker_may(p_currency text, p_units text) returns boolean language plpgsql as $$
 begin
   update public.workspaces set currency_code = p_currency where id = current_setting('t.a')::uuid;
+  -- a sent bill cannot be edited: the guard is passed by, so that the same bill turns to the other currency and back
+  set local session_replication_role = replica;
+  update public.purchase_documents set currency = p_currency where id = current_setting('t.p2')::uuid;
+  set local session_replication_role = origin;
   perform pg_temp.setting('purchase.single_approval_below_units', p_units);
   return exists (select 1 from public.purchase_approval_eligible(current_setting('t.a')::uuid, pg_temp.mem(1, 't.a')) e
                   where e.id = current_setting('t.p2')::uuid and e.can_approve);

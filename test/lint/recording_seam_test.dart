@@ -67,6 +67,7 @@ const Map<String, String> _trueInvoices = {
   'vat_report_actions.dart': 'the VAT report',
   'invoice_factur_x_xml.dart': 'an e-invoice',
   'invoice_einvoice_actions.dart': 'an e-invoice',
+  'invoice_channel_xml.dart': 'an e-invoice',
   'report_facts_of.dart': 'the facts of a printed document',
   'customer_statement_period_print.dart': 'a printed statement',
   'customer_statement_print.dart': 'a printed statement',

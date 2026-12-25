@@ -14,10 +14,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/l10n/language_words.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/workspace_time.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/dashboard_grid.dart';
 import '../../../../core/ui/kit/page_bar.dart';
@@ -57,6 +59,9 @@ class BiScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    // Fetched as the page opens: a changed choice of analyses looks for the
+    // person's own view under its name in every language.
+    ref.watch(everyLanguageWordsProvider);
     final modules = visibleBiModules(
       ref.watch(enabledFeaturesSyncProvider),
       ref.watch(myPermissionsProvider),
@@ -189,9 +194,10 @@ List<BiModule> _shownModules(List<String> cards, List<BiModule> modules) => card
     : [for (final c in cards) ...modules.where((m) => m.id == c)];
 
 /// #4340 -- the names the person's own default view goes by, in each language: found again whatever
-/// language it was made in.
-Set<String> _defaultNames() => {
-  for (final l in AppLocalizations.supportedLocales) lookupAppLocalizations(l).biDefaultViewName,
+/// language it was made in. Throws while one of them cannot be fetched: asked without its name, the
+/// view would be made a second time.
+Future<Set<String>> _defaultNames() async => {
+  for (final words in await loadEveryLanguage()) words.biDefaultViewName,
 };
 
 /// #4340 -- keeps the person's own default in step with the analyses they chose, and says when it
@@ -200,19 +206,26 @@ abstract final class _AnalysesDefault {
   static void keep(BuildContext context, WidgetRef ref, String? workspaceId, List<String>? before, List<String> after) {
     if (workspaceId == null) return;
     final l10n = context.l10n;
+    final actions = ref.read(biViewActionsProvider);
+    Future<bool> keepThem() async {
+      try {
+        return await actions.keepCards(
+          workspaceId,
+          before: before ?? const [],
+          after: after,
+          name: l10n.biDefaultViewName,
+          knownNames: await _defaultNames(),
+        );
+      } on Object catch (e, st) {
+        TraceLogger.instance.error('workspace', 'the default view was not kept', error: e, stackTrace: st);
+        return false;
+      }
+    }
+
     unawaited(
-      ref
-          .read(biViewActionsProvider)
-          .keepCards(
-            workspaceId,
-            before: before ?? const [],
-            after: after,
-            name: l10n.biDefaultViewName,
-            knownNames: _defaultNames(),
-          )
-          .then((kept) {
-            if (!kept && context.mounted) AppSnack.error(context, l10n.commonSaveFailed);
-          }),
+      keepThem().then((kept) {
+        if (!kept && context.mounted) AppSnack.error(context, l10n.commonSaveFailed);
+      }),
     );
   }
 }

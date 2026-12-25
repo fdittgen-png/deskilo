@@ -44,5 +44,22 @@
   "purchaseOrderHereNotSent": "El pedido está guardado, pero no se marcó como enviado. Márquelo aquí como enviado y registre después la entrega.",
   "@purchaseOrderHereNotSent": {
     "description": "Goods already here: the order was saved, marking it as sent failed (purchaseOrderHereNotSent)"
+  },
+  "purchaseOrderSaveSent": "Guardar y marcar como enviado",
+  "@purchaseOrderSaveSent": {
+    "description": "Order form: the button beside Save that saves and marks the order as sent (purchaseOrderSaveSent)"
+  },
+  "purchaseOrderSavedNotSent": "El borrador está guardado, pero no se marcó como enviado. {reason}",
+  "@purchaseOrderSavedNotSent": {
+    "description": "Order form: the draft was saved, marking it as sent was refused; {reason} is a whole sentence (purchaseOrderSavedNotSent)",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSendAgain": "Pulse «Marcar como enviado» para intentarlo de nuevo.",
+  "@purchaseOrderSendAgain": {
+    "description": "The reason after purchaseOrderSavedNotSent when none is known: what to press (purchaseOrderSendAgain)"
   }
 }

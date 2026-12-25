@@ -49,7 +49,6 @@ const _alsoCheck = [
   'ios/fastlane/Matchfile',
   'windows/installer/deskilo.wxs',
   'flutter_launcher_icons.yaml',
-  'l10n.yaml',
   'analysis_options.yaml',
 ];
 

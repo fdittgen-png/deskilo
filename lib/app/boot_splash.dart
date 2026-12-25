@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/l10n/app_language.dart';
 import '../core/l10n/context_l10n.dart';
 import '../core/theme/app_radius.dart';
 import '../core/theme/app_spacing.dart';
@@ -17,21 +18,34 @@ import 'boot.dart';
 ///
 /// Sits in [MaterialApp.builder], so it covers every route (including
 /// the router's own startup redirects) and inherits the app theme.
-class BootSplash extends ConsumerWidget {
+class BootSplash extends ConsumerStatefulWidget {
   const BootSplash({super.key, required this.child});
 
   /// The routed app, handed in by [MaterialApp.builder].
   final Widget? child;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<BootSplash> createState() => _BootSplashState();
+}
+
+/// Remembers that the app was shown, for the languages that come later.
+class _BootSplashState extends ConsumerState<BootSplash> {
+  bool _seen = false;
+
+  @override
+  Widget build(BuildContext context) {
     // Error counts as ready — the warm-up is best-effort by contract
     // (boot.dart caps and tolerates everything).
-    final ready = !ref.watch(bootReadyProvider).isLoading;
+    final warm = !ref.watch(bootReadyProvider).isLoading;
+    // The account's language is known only during the warm-up. While it is
+    // fetched the splash stays, so nobody sees the first page in another one;
+    // a change of language later never brings the splash back.
+    final ready = warm && (!AppLanguage.comingOf(context) || _seen);
+    if (ready) _seen = true;
     return AnimatedSwitcher(
       duration: AppMotion.viewSwitchOf(context),
       child: ready
-          ? (child ?? const SizedBox.shrink())
+          ? (widget.child ?? const SizedBox.shrink())
           : const _SplashScreen(),
     );
   }

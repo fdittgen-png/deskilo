@@ -134,6 +134,18 @@ void main() {
     expect(approvals.requests, isNotEmpty);
   });
 
+  for (final (flags, permissions, shown, why) in [
+    (const {'purchases': true, 'supplyExpenses': false}, null, true, 'whoever buys needs the suppliers'),
+    (const {'purchases': false, 'supplyExpenses': false}, null, false, 'no function has suppliers'),
+    (const {'purchases': true, 'supplyExpenses': false}, const {WorkspacePermission.viewMyMoney}, false, 'the right is missing'),
+  ]) {
+    testWidgets('the menu ${shown ? 'has' : 'has no'} Suppliers: $why', (tester) async {
+      await _open(tester, flags: flags, manager: permissions == null, approvals: _ApprovalReads(), permissions: permissions);
+      if (find.text('Purchases & suppliers').evaluate().isNotEmpty) await _expandGroup(tester);
+      expect(find.byKey(const ValueKey('drawer-suppliers')), shown ? findsOneWidget : findsNothing);
+    });
+  }
+
   testWidgets('a refused approval count shows unavailable, not zero', (
     tester,
   ) async {

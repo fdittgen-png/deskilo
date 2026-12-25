@@ -2360,6 +2360,10 @@
   "@biBasisReservationTime": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biBasisSessionTime": "hora de la clase",
+  "@biBasisSessionTime": {
+    "description": "What places a class in a period of the analysis: the time the class itself starts, on an export"
+  },
   "biBookingBasis": "La capacidad reservada mide reservas, no la asistencia real.",
   "biCards": "Análisis mostrados",
   "biCardsDragHandle": "Arrastrar para reordenar",
@@ -2638,6 +2642,10 @@
   "biEditorBasisReservationTime": "según el tiempo reservado",
   "@biEditorBasisReservationTime": {
     "description": "#2580 BI report editor"
+  },
+  "biEditorBasisSessionTime": "por hora de la clase",
+  "@biEditorBasisSessionTime": {
+    "description": "The same in the report editor, after the name of a figure"
   },
   "biEditorChangeFigure": "Cambiar",
   "@biEditorChangeFigure": {
@@ -9810,6 +9818,8 @@
     "description": "notice to a practitioner: the business reserved a room for them"
   },
   "eventSessionSubstituteLine": "{actor} pide un sustituto para {service}",
+  "eventSessionTeacherLinked": "Ahora usted es el profesional {name}: estas clases figuran entre las suyas",
+  "eventSessionTeacherUnlinked": "Ya no está vinculado al profesional {name}",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{el proveedor cambió sus costes después de registrarse} amount_changed{el proveedor cambió su importe después de registrarse} currency_mismatch{un coste está en otra moneda que la liquidación} other{el informe difiere de lo registrado}}. No se contabilizó nada; espera revisión.",
   "eventSoleDecision": "{actor} ha decidido por ser la única persona que podía: {what} · {amount}",
   "eventSoleDecisionPlain": "{actor} ha decidido por ser la única persona que podía: {what}",
@@ -9906,6 +9916,7 @@
   "eventTypeSessionRequestDeclined": "Solicitud rechazada",
   "eventTypeSessionRoomReservation": "Reserva de sala",
   "eventTypeSessionSubstitute": "Sustituto para una sesión",
+  "eventTypeSessionTeacherAccount": "Su cuenta como profesional",
   "eventTypeSettlementReview": "Liquidación por revisar",
   "eventTypeSoleDecision": "Decidido a solas",
   "eventTypeSpaceReservation": "Reservas de espacios enteros",
@@ -15980,6 +15991,7 @@
   "kitScrollForward": "Desplazar hacia adelante",
   "labelWithValue": "{label}: {value}",
   "languageAvailableHint": "DesKilo está disponible en los idiomas siguientes. En un dispositivo configurado en otro idioma, se muestra en {fallback}.",
+  "languageBeingFetched": "Cargando el idioma: {language} …",
   "languageNameCS": "Checo",
   "@languageNameCS": {
     "description": "#713 - language name in the format picker"
@@ -16048,6 +16060,7 @@
   "@languageNameSV": {
     "description": "#713 - language name in the format picker"
   },
+  "languageNotFetched": "No se pudo cargar DesKilo en este idioma: {language}. Por ahora se muestra en inglés.",
   "languageSystemDefault": "Predeterminado del sistema",
   "languageTitle": "Idioma",
   "lateDepositAmounts": "{late} recibidos por el anticipo {number} de {deposit}",
@@ -22152,6 +22165,23 @@
   },
   "purchaseOrderRemoveLine": "Quitar la línea",
   "purchaseOrderSave": "Guardar el borrador",
+  "purchaseOrderSaveSent": "Guardar y marcar como enviado",
+  "@purchaseOrderSaveSent": {
+    "description": "Order form: the button beside Save that saves and marks the order as sent (purchaseOrderSaveSent)"
+  },
+  "purchaseOrderSavedNotSent": "El borrador está guardado, pero no se marcó como enviado. {reason}",
+  "@purchaseOrderSavedNotSent": {
+    "description": "Order form: the draft was saved, marking it as sent was refused; {reason} is a whole sentence (purchaseOrderSavedNotSent)",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSendAgain": "Pulse «Marcar como enviado» para intentarlo de nuevo.",
+  "@purchaseOrderSendAgain": {
+    "description": "The reason after purchaseOrderSavedNotSent when none is known: what to press (purchaseOrderSendAgain)"
+  },
   "purchaseOrderSendArrived": "Llegó",
   "purchaseOrderSendAwaits": "Un correo a {recipient} no tiene un resultado confirmado. ¿Llegó?",
   "purchaseOrderSendDecideFirst": "Un correo anterior de este pedido no tiene un resultado confirmado. Indique abajo si llegó antes de volver a enviar.",
@@ -26103,6 +26133,9 @@
   "@rolesYourRole": {
     "description": "Chip on the reader's own role card (#513)"
   },
+  "roomKindAny": "Cualquier sala",
+  "roomKindNew": "Nuevo tipo",
+  "roomKindNone": "Ningún tipo",
   "roomOfferFee": "{amount} por {unit}",
   "@roomOfferFee": {
     "description": "#2575 rented room offer",
@@ -26660,7 +26693,7 @@
   "searchWordsFunctionSessionAppointments": "consulta, tratamiento, masaje",
   "searchWordsFunctionSessionPasses": "bono de diez, diez clases, créditos, paquete",
   "searchWordsFunctionSessionRoomHire": "alquilar una sala, alquilar, estudio",
-  "searchWordsFunctionSessions": "horario, yoga, taller",
+  "searchWordsFunctionSessions": "horario, yoga, taller, profesor, maestra",
   "searchWordsFunctionSpaceRental": "alquilar una sala, alquilar, arrendar",
   "searchWordsFunctionStockManagement": "inventario, almacén, productos",
   "searchWordsFunctionStockReorder": "stock mínimo, agotado, reponer",
@@ -26693,7 +26726,7 @@
   "searchWordsSettingSecurityBadgeLockoutFailures": "pin incorrecto, código erróneo, bloqueado",
   "searchWordsSettingSecurityBadgePinMinLength": "contraseña, clave, código",
   "searchWordsSettingSecurityInvitationExpiryDays": "invitar, enlace, nuevo miembro",
-  "searchWordsSettingSessionsAppointmentDepositPercent": "señal, depósito, adelanto",
+  "searchWordsSettingSessionsAppointmentDepositPercent": "señal, depósito, adelanto, anticipo retenido",
   "searchWordsSettingSessionsBookingOpensDays": "inscribirse, inscripción, apuntarse, con antelación",
   "searchWordsSettingSessionsCancelDeadlineHours": "anular, darse de baja",
   "searchWordsSettingSessionsFeePeriod": "profesor, monitor, sueldo, nómina",
@@ -26843,6 +26876,8 @@
       }
     }
   },
+  "serviceLevelNew": "Nuevo nivel",
+  "serviceLevelNone": "Ningún nivel",
   "serviceOfferEligibility": "Quién puede contratarlo",
   "serviceOfferEligibilityAnyone": "Cualquiera",
   "serviceOfferEligibilityMembers": "Solo miembros",
@@ -26896,7 +26931,11 @@
   "@servicePromoUntilBeforeFrom": {
     "description": "#4681 promotional prices: servicePromoUntilBeforeFrom"
   },
+  "serviceRoomKindChoose": "Elegir un tipo de sala",
+  "serviceRoomKindUnmetAppointment": "No hay ninguna sala de este tipo: esta cita no se puede reservar.",
+  "serviceRoomKindUnmetClass": "Todavía no hay ninguna sala de este tipo.",
   "serviceStockCount": "{count} en stock",
+  "serviceSupplyLine": "Lugar de prestación: {place}",
   "servicesActive": "Activo",
   "servicesAppointmentStep": "Minutos entre horas libres (vacío: los del negocio)",
   "servicesAppointmentTimes": "Tiempos de la cita",
@@ -28023,6 +28062,15 @@
   "sessionSubstituteNoteHelper": "Opcional: lo que deben saber las personas que planifican las sesiones.",
   "sessionSubstituteSend": "Enviar la solicitud",
   "sessionSubstituteSent": "Su solicitud de un sustituto se ha enviado. Usted sigue siendo quien imparte esta sesión hasta que la planificación lo cambie.",
+  "sessionTeacherAccount": "Cuenta",
+  "sessionTeacherAccountChange": "Cambiar",
+  "sessionTeacherAccountChoose": "Elegir un miembro",
+  "sessionTeacherAccountHint": "Con una cuenta, la persona encuentra las clases que da entre sus propias clases.",
+  "sessionTeacherAccountNobody": "No hay ningún miembro activo que no sea ya profesional.",
+  "sessionTeacherAccountNone": "Sin cuenta",
+  "sessionTeacherAccountTakeBack": "Retirar el vínculo",
+  "sessionTeacherAccountTakeBackAsk": "{name} ya no ve estas clases entre las suyas. Las liquidaciones confirmadas para esta persona siguen siendo suyas.",
+  "sessionTeacherAccountUnknown": "Esta persona ya no es un miembro activo. Elija a otra.",
   "sessionTeacherNameShown": "Los clientes ven ahora su nombre.",
   "sessionTeacherShowName": "Mostrar mi nombre a los clientes",
   "sessionTeacherShowNameNote": "Hasta entonces, los clientes leen que el profesional no está indicado.",
@@ -28427,11 +28475,11 @@
   "settingHintPresenceResyncAfterAwayMinutes": "Minutos que la aplicación debe haber estado fuera de la vista (en segundo plano, una pestaña oculta, un quiosco en reposo) antes de volver a leer todo lo que muestra al regresar. Cambiar de ventana nunca vuelve a leer; una conexión en directo perdida siempre lo hace.",
   "settingHintPrivacyMemberSelfService": "true: un miembro puede exportar y borrar sus datos desde la aplicación. false: presenta una solicitud de derechos, que gestiona el administrador de datos personales. Los propietarios y el administrador de datos personales nunca quedan bloqueados, y presentar una solicitud siempre está abierto.",
   "settingHintPurchaseItemCostMethod": "La media: todas las compras aprobadas del artículo hasta el final del periodo, ponderadas por sus unidades. La última compra: la más reciente fechada hasta entonces. No cambia ningún documento, solo los márgenes.",
-  "settingHintPurchasePaymentChecker": "Un pago de al menos este importe no puede registrarlo la persona que aprobó la factura que paga. 0 desactiva la regla.",
+  "settingHintPurchasePaymentChecker": "Un pago de al menos este importe no puede registrarlo la persona que aprobó la factura que paga. Un importe en otra moneda cuenta al tipo de cambio que otra persona registró para él; si no lo hay, otra persona registra el pago. 0 desactiva la regla.",
   "@settingHintPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingHintPurchaseSingleApproval": "Por debajo de este importe, quien tiene el derecho puede decidir sobre lo suyo: aprobar una factura de proveedor que redactó o envió, liberarla cuando está retenida, aplicar una nota de crédito que registró, y pagar, compensar o anular el pago de su propio reembolso. Salvo la aprobación de una factura, solo se miden los importes en la moneda propia de la empresa. 0 mantiene la regla de que decida otra persona. Rechazar lo propio siempre requiere a otra persona. Quien es la única persona que puede decidir no queda detenida por esta regla; cada una de esas decisiones queda registrada.",
+  "settingHintPurchaseSingleApproval": "Por debajo de este importe, quien tiene el derecho puede decidir sobre lo suyo: aprobar una factura de proveedor que redactó o envió, liberarla cuando está retenida, aplicar una nota de crédito que registró, y pagar, compensar o anular el pago de su propio reembolso. Un importe en otra moneda cuenta al tipo de cambio que otra persona registró para él; si no lo hay, decide otra persona. 0 mantiene la regla de que decida otra persona. Rechazar lo propio siempre requiere a otra persona. Quien es la única persona que puede decidir no queda detenida por esta regla; cada una de esas decisiones queda registrada.",
   "@settingHintPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },

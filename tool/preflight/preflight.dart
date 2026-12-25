@@ -41,13 +41,13 @@ class Step {
 }
 
 /// Ordered so a generator that reads another's output runs after it:
-/// the ARB aggregate is built before `flutter gen-l10n` reads it.
+/// the ARB aggregate is built before tool/build_l10n.dart reads it.
 const List<({String command, String owns})> _order = [
   // First: the capability page fingerprints the generated siblings, so
   // they must be current before it is rendered (#1446 C5a).
   (command: _buildRunner, owns: '*.g.dart and *.freezed.dart'),
   (command: 'dart run tool/build_arb.dart', owns: 'lib/l10n/app_*.arb'),
-  (command: 'flutter gen-l10n', owns: 'lib/l10n/app_localizations*.dart'),
+  (command: 'dart run tool/build_l10n.dart', owns: 'lib/l10n/app_localizations*.dart'),
   (
     command: 'dart run tool/build_feature_registry_sql.dart',
     owns: 'the feature registry rows a new migration carries (never the function)',
@@ -156,7 +156,7 @@ List<Step> preflightSteps(
     }
     if (p.startsWith('lib/l10n/_fragments/')) {
       select('dart run tool/build_arb.dart', p);
-      select('flutter gen-l10n', p);
+      select('dart run tool/build_l10n.dart', p);
       select('dart run tool/recorder_vocabulary.dart', p);
     }
     if (_isFeatureRegistry(p)) {

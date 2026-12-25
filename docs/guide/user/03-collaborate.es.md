@@ -296,7 +296,7 @@ Usted quiere que las confirmaciones se recojan en orden, de modo que la segunda 
 
 - La siguiente validación se solicita cuando la anterior ha pasado, y el rastro de validación numera cada paso.
 - Es más lento; úselo cuando el orden importa.
-- En las reglas de dinero también puede fijar **Solo por encima de este importe**: los importes menores se aplican de inmediato.
+- En las reglas de dinero también puede fijar **Solo por encima de este importe**: los importes menores se aplican de inmediato. El importe está en la moneda de su espacio, con sus decimales. Un texto que no es un importe no se guarda.
 
 **Véase también:** [Validaciones requeridas](help:user.validation.required-count)
 

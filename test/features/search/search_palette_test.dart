@@ -62,6 +62,7 @@ Future<_App> _pump(
   String path = '/invoices',
   bool menu = false,
   bool filmed = false,
+  Set<WorkspaceFeature> off = const {},
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -75,7 +76,7 @@ Future<_App> _pump(
   // Everything is on but the recording, which shows invented names: a test asks for that one by itself.
   final features = {
     for (final f in WorkspaceFeature.values)
-      if (filmed || f != WorkspaceFeature.recordingPrivacy) f,
+      if ((filmed || f != WorkspaceFeature.recordingPrivacy) && !off.contains(f)) f,
   };
   await tester.pumpWidget(
     ProviderScope(
@@ -266,6 +267,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(_k('search-record-unreadable'), findsOneWidget);
   });
+
+  for (final (off, found) in const [
+    ({WorkspaceFeature.supplyExpenses}, true),
+    ({WorkspaceFeature.purchases}, true),
+    ({WorkspaceFeature.supplyExpenses, WorkspaceFeature.purchases}, false),
+  ]) {
+    testWidgets('the search ${found ? 'finds' : 'does not find'} a supplier and their page without ${off.map((f) => f.name).join(' and ')}', (tester) async {
+      final suppliers = FakeSupplierRepository();
+      final id = await suppliers.save('ws-1', const SupplierDraft(name: 'ACME'));
+      await _pump(tester, suppliers: suppliers, off: off);
+      await _ctrlK(tester);
+      await _type(tester, 'acme');
+      expect(_k('search-result-supplier:$id'), found ? findsOneWidget : findsNothing);
+      await _type(tester, 'suppliers');
+      expect(_k('search-result-page:drawer-suppliers'), found ? findsOneWidget : findsNothing);
+    });
+  }
 
   testWidgets('while the app is being filmed the search knows a customer and a supplier by the invented name '
       'their pages show, and by no other', (tester) async {
