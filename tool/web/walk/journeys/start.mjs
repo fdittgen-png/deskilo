@@ -2,7 +2,7 @@
 //
 // A new person signs in, accepts the privacy notice, creates a business and follows its setup guide to the first class
 // they can offer. It is a studio that also books places, because that one passes through every screen of the creation.
-import { checkBusiness, createBusiness, describeBusiness, open, SAVE, signIn, typeLogin } from '../ways.mjs';
+import { checkBusiness, createBusiness, describeBusiness, SAVE, signIn, typeLogin } from '../ways.mjs';
 
 const CLASS = 'Yin yoga';
 const TEACHER = 'Mila Soler';
@@ -16,10 +16,11 @@ async function openStep(owner, t, title) {
   });
 }
 
-/** Comes back to the guide from the menu and finds [done] of its two steps done. */
+/** Comes back to the guide by the bar at the foot of the page and finds [done] of its two steps done. */
 async function backToGuide(owner, t, done) {
   await owner.step('comes back to the guide', async (app) => {
-    await open(app, [t('uxNavWorkspace')], t('configureWorkspaceTitle'));
+    await app.tap(t('setupGuideReturn'));
+    await app.idle();
     await app.see(t('setupFirstGoalCount', { done, total: 2 }));
   });
 }

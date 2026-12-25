@@ -4,7 +4,7 @@
 //
 //
 //
-// #1376 — what makes a `ProviderScope` the Demo environment.
+// #1373 — what makes a `ProviderScope` the Demo environment.
 // #1564 finished the list. "The repositories" was not the whole of what
 // ADR 0028: Demo is the repository seam, with no backend behind it. This
 // Everything a member could change in Demo lives in the fixture, so

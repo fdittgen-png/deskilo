@@ -38,6 +38,28 @@ class SetupOpenStep extends _$SetupOpenStep {
   void set(String? step) => state = step;
 }
 
+/// Opens [route], the screen [step] is done on, over the page on top, or in
+/// its place when [replace]: the way back to the guide stands under that screen
+/// until it is left, and what was saved there is read again. The guide's own
+/// list, the button to the next step and the page of a step without a form all
+/// open a screen here, so none forgets either.
+Future<void> openStepScreen(
+  ProviderContainer container,
+  GoRouter router, {
+  required String step,
+  required String route,
+  bool replace = false,
+}) async {
+  final pending = container.read(setupReturnPendingProvider.notifier)..set(open: true);
+  container.read(setupOpenStepProvider.notifier).set(step);
+  try {
+    await (replace ? router.pushReplacement<void>(route) : router.push<void>(route));
+  } finally {
+    pending.set(open: false);
+    container.invalidate(workspaceSetupStatusProvider);
+  }
+}
+
 /// [child], with the way back to the guide under it while a step is open.
 class SetupReturnBar extends ConsumerStatefulWidget {
   const SetupReturnBar({required this.router, required this.child, super.key});

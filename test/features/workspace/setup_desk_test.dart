@@ -48,6 +48,20 @@ const _onlyLook = SetupStatus(
   ],
 );
 
+/// A business with only its services left to do, a step without a page in the guide.
+const _onlyServices = SetupStatus(
+  steps: [
+    SetupStepStatus(
+      step: 'session_services',
+      milestone: 'bookable',
+      required: true,
+      state: SetupStepState.needsConfiguration,
+      route: '/services',
+    ),
+  ],
+);
+
+final _returnBar = find.byKey(const ValueKey('setup-return-bar'));
 final _steps = find.byKey(const ValueKey('setup-desk-steps'));
 final _keep = find.byKey(const ValueKey('wizard-keep-draft'));
 final _leave = find.byKey(const ValueKey('wizard-discard-draft'));
@@ -153,6 +167,32 @@ void main() {
     expect(find.byKey(const ValueKey('setup-look-hex')), findsNothing);
     expect(tester.takeException(), isNull);
   });
+
+  // The guide's own address draws the step to do now; a step's address is one entry above it. Leaving either for the
+  // screen of the step keeps the guide under that screen, and its status is read again on the way back.
+  for (final from in ['/setup', '/setup/step/session_services']) {
+    testWidgets('a step done on a screen of its own, opened from $from, leads back to the guide', (tester) async {
+      final server = await _pump(tester, size: const Size(1440, 1000), at: from, status: _onlyServices);
+      expect(_returnBar, findsNothing, reason: 'the list beside the page is the way back');
+      await _press(tester, find.text(_l10n.setupStepOpenScreen));
+      expect(_at(tester), '/services');
+      expect(_returnBar, findsOneWidget);
+
+      final before = server.statusReads;
+      await _then(tester, () => _router(tester).pop());
+      expect(_at(tester), '/setup');
+      expect(_steps, findsOneWidget);
+      expect(_returnBar, findsNothing);
+      expect(server.statusReads, greaterThan(before), reason: 'the step may be done now');
+
+      await _press(tester, find.text(_l10n.setupStepOpenScreen));
+      await _press(tester, find.byKey(const ValueKey('setup-return')));
+      expect(_at(tester), '/setup');
+      expect(_steps, findsOneWidget);
+      expect(_returnBar, findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('the menu asks once before it leaves a step with a draft, on the guide\'s own address and on the step\'s', (
     tester,

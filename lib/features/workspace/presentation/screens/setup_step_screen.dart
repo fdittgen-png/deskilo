@@ -5,12 +5,15 @@
 // of its own says so and opens the screen the catalogue names for it.
 // Nothing here decides readiness: the server computes it from what the
 // step applied, and the guide reads it again on the way back.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/backend/context_client_providers.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/session/session_source.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/inline_banner.dart';
@@ -39,6 +42,7 @@ import '../widgets/setup_look_step.dart';
 import '../widgets/setup_member_rights_step.dart';
 import '../widgets/setup_new_members_step.dart';
 import '../widgets/setup_notifications_step.dart';
+import '../widgets/setup_return_bar.dart' show openStepScreen;
 import '../widgets/setup_run_pages.dart';
 
 /// The page of one step, with one title: the step's own.
@@ -255,6 +259,15 @@ class _Elsewhere extends StatelessWidget {
   const _Elsewhere({required this.stepId});
   final String stepId;
 
+  /// Opens [route] with the way back to the guide. The guide stays under it; a
+  /// page of the step's own, which only led there, gives it its place.
+  void _open(BuildContext context, String route) {
+    final container = ProviderScope.containerOf(context, listen: false);
+    final router = GoRouter.of(context);
+    final onGuide = router.state.uri.path == Routes.setup;
+    unawaited(openStepScreen(container, router, step: stepId, route: route, replace: !onGuide));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -271,7 +284,7 @@ class _Elsewhere extends StatelessWidget {
           severity: InlineBannerSeverity.info,
           text: l10n.setupStepElsewhere,
           actionLabel: l10n.setupStepOpenScreen,
-          onAction: () => context.pushReplacement(route ?? '/setup'),
+          onAction: () => route == null ? context.go(Routes.setup) : _open(context, route),
         ),
       ],
     );

@@ -59,17 +59,10 @@ class SetupNextStepButton extends ConsumerWidget {
       ref.invalidate(status);
       return;
     }
-    final pending = ref.read(setupReturnPendingProvider.notifier)
-      ..set(open: true);
-    ref.read(setupOpenStepProvider.notifier).set(next.step);
+    final container = ProviderScope.containerOf(ref.context, listen: false);
     router.go('/setup');
-    // The guide's own push was dropped by `go`: this one reads the status
-    // again on the way back and lowers the bar, as the guide's does.
-    unawaited(
-      router.push(route).whenComplete(() {
-        pending.set(open: false);
-        ref.invalidate(status);
-      }),
-    );
+    // The guide's own push was dropped by `go`: this one lowers the bar and
+    // reads the guide again on the way back.
+    unawaited(openStepScreen(container, router, step: next.step, route: route));
   }
 }

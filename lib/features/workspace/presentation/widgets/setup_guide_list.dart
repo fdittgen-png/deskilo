@@ -236,14 +236,7 @@ class _GuideList extends ConsumerWidget {
   Future<void> _open(BuildContext context, SetupStepStatus step) async {
     if (beside case final pane?) return pane.onOpen('step/${step.step}');
     final container = ProviderScope.containerOf(context, listen: false);
-    final pending = container.read(setupReturnPendingProvider.notifier)..set(open: true);
-    container.read(setupOpenStepProvider.notifier).set(step.step);
-    try {
-      await context.push(step.route);
-    } finally {
-      pending.set(open: false);
-    }
-    if (context.mounted) await reload();
+    await openStepScreen(container, GoRouter.of(context), step: step.step, route: step.route);
   }
 
   /// Opens the guide's page at [address], beside the list or over it.

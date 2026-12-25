@@ -269,8 +269,14 @@ class FakeLocalSetupRepository implements LocalSetupRepository {
     );
   }
 
+  /// How often [setupStatus] was asked.
+  int statusReads = 0;
+
   @override
-  Future<SetupStatus> setupStatus(String workspaceId) async => status;
+  Future<SetupStatus> setupStatus(String workspaceId) async {
+    statusReads++;
+    return status;
+  }
 
   /// 9999 — every session reported, in order; like the server, the same
   /// session (workspace, step, opened at) is kept once.
