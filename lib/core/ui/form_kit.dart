@@ -33,13 +33,14 @@ import '../trace/guarded.dart' show guardSubmit;
 import 'adaptive/long_task_page.dart' show LongTaskLayout;
 import 'adaptive/task_surface.dart';
 import 'form_error_summary.dart';
+import 'form_refusal.dart';
 import 'form_submit_keys.dart';
-import 'inline_banner.dart';
 
 export 'amount_field.dart';
 export 'app_text_field.dart';
 export 'date_field.dart';
 export 'form_controllers.dart';
+export 'form_refusal.dart' show FormRemedy;
 export 'scoped_form_sheet.dart';
 
 /// Per-field problems: the field's key → the localized sentence shown
@@ -183,6 +184,7 @@ class AppFormSheet extends StatefulWidget {
     this.summary,
     this.pinned,
     this.refusedFields,
+    this.remedy,
     this.submitLabelNow,
   });
 
@@ -221,6 +223,9 @@ class AppFormSheet extends StatefulWidget {
   /// names (a server detail that names one). When it names any, they are
   /// shown under their fields like [validate]'s, not above the buttons.
   final FieldErrors Function()? refusedFields;
+
+  /// Asked while a refusal is shown above the buttons: what helps with it; null: its words stand alone.
+  final FormRemedy? Function()? remedy;
   final Key? submitKey;
   final Key errorKey;
 
@@ -268,6 +273,8 @@ class _AppFormSheetState extends State<AppFormSheet> {
 
   // content-fit: the most of the room above the keyboard the pinned part takes; more than that scrolls inside it
   static const double _pinnedShare = 0.4;
+  // content-fit: the same for a refusal that has no pinned part above it
+  static const double _refusalShare = 0.5;
 
   /// Checks the form and submits it, by the way of [alternative] where one is given.
   Future<void> _submit({FormAlternative? alternative}) async {
@@ -302,6 +309,21 @@ class _AppFormSheetState extends State<AppFormSheet> {
       _showFieldErrors(refused);
       return;
     }
+    setState(() {
+      _saving = false;
+      _problem = problem;
+    });
+  }
+
+  /// Runs what helps with the refusal shown: the refusal goes once it did, or says why it could not.
+  Future<void> _help(FormRemedy remedy) async {
+    if (_saving) return;
+    setState(() {
+      _saving = true;
+      _alternativeRuns = remedy.key;
+    });
+    final problem = await guardSubmit(context, remedy.run, form: widget.title);
+    if (!mounted) return;
     setState(() {
       _saving = false;
       _problem = problem;
@@ -417,11 +439,14 @@ class _AppFormSheetState extends State<AppFormSheet> {
                   ),
                   const FormGap(),
                 ],
-                if (_problem != null) ...[
-                  InlineBanner(
-                    key: widget.errorKey,
-                    icon: Icons.error_outline,
-                    text: _problem!,
+                if (_problem case final problem?) ...[
+                  FormRefusal(
+                    bannerKey: widget.errorKey,
+                    text: problem,
+                    maxHeight: (media.size.height - media.viewInsets.bottom) *
+                        (widget.pinned == null ? _refusalShare : _pinnedShare),
+                    remedy: widget.remedy?.call(),
+                    onHelp: _help,
                   ),
                   const FormGap(),
                 ],
