@@ -24,10 +24,9 @@ You want to know, before you rely on it, which invoices DesKilo issues itself an
 
 | Situation | In the app | Outside the app |
 |---|---|---|
-| A space in the European Union, the United Kingdom, Switzerland or Canada, VAT-registered or outside the scope of VAT | Invoices issued, numbered, sent and followed up | — |
+| A space in the European Union, the United Kingdom, Switzerland or Canada, whether it charges VAT or not | Invoices issued, numbered, sent and followed up | — |
 | A desk, an office or a room, whoever the customer is, also abroad | Issued with your VAT: the place of supply is the building | — |
 | A space in another country | Bookings, statements and payments | The invoices, with your accountant |
-| The VAT-exempt regime | — | The invoices, with your accountant |
 | Reverse charge, export, exempt buyer | Recorded on the member | The invoices, with your accountant |
 | E-invoicing | The EN 16931 file, posted to the platform you configure | The choice of platform and what the national scheme asks of you |
 | Accounting | Exports rebuilt from invoices and payments | The ledger, the closing and the accounts |
@@ -442,7 +441,7 @@ Your VAT identification number appears on your invoices and e-invoices.
 
 **Good to know**
 
-- The field appears for the exempt and registered regimes. Outside the scope of VAT it is replaced by the company registration number.
+- The field stands beside the company registration number, whatever you answer about VAT. Outside VAT, the registration number identifies you.
 - Your members have their own VAT number in their settings, for their documents.
 
 **See also:** [Company registration number](help:user.money.legal.legal-id)
@@ -459,13 +458,14 @@ When no VAT is charged, the law usually wants the reason printed on the invoice.
 **Steps**
 
 1. Open [Legal identity & e-invoicing](app:/legal-identity).
-2. Type the legal basis in **Why no VAT is charged**, for instance "TVA non applicable, art. 293 B du CGI".
-3. Tap **Save**.
+2. Under **Do you charge VAT?**, read the sentence your invoices print. The app takes it from your answer and your country.
+3. For another reason, tap **Use another text** and type it in **Why no VAT is charged**.
+4. Tap **Save**.
 
 **Good to know**
 
-- The app cannot know which basis applies to you. Take the exact wording from your accountant.
-- The wording is printed on the invoice. For now the app does not issue invoices under the exempt regime itself: they are issued outside the app with your accountant.
+- The app proposes the usual sentence. Your accountant confirms that it is the one that applies to you.
+- The sentence is printed on every invoice without VAT, also on those of a small business. The app issues these invoices itself.
 
 **See also:** [VAT regime](help:user.money.vat.regime)
 
@@ -480,13 +480,13 @@ If you are outside the scope of VAT, your registration number identifies you on 
 
 **Steps**
 
-1. Set **VAT regime** to **Outside the scope of VAT**.
+1. Under **Do you charge VAT?**, choose **Our activity is outside VAT (association, public body)**.
 2. Type the number in **Company registration number**.
 3. Tap **Save**.
 
 **Good to know**
 
-- Under the other regimes this field is replaced by the VAT number.
+- The field stands beside the VAT number, whatever you answer about VAT.
 - An association usually uses its registration (for instance RNA, or SIRET if assigned).
 
 **See also:** [Trade register](help:user.money.legal.registration)
@@ -691,7 +691,7 @@ You tell DesKilo where to post your invoices as machine-readable files.
 - Posting the file is the second of three steps: see [What the app issues, and what stays with your accountant](help:user.invoicing.scope).
 - In Italy, Spain, Poland and Romania no live invoice is issued before the installation's operator has recorded the production authorisation of the national platform (in Italy the SdI): its reference and its day, under **National e-invoicing channels** on the operator's **My spaces** page. Check the connection first: **Send a test document** in the setup guide's e-invoicing step: the proforma of a member's current month, with a test number, goes to the platform's test environment with its test credentials. Nothing is issued, numbered or booked. Once the platform accepts it, the setup step says the test is accepted; it does not open live issuing. New credentials or another seller identity ask for a new test and a new record. A workspace that already issued on a test keeps issuing until the operator records its authorisation.
 
-**See also:** [Sending an e-invoice](help:user.money.einvoice.send) · [Legal identity](help:user.money.legal.identity)
+**See also:** [Sending an e-invoice](help:user.money.einvoice.send) · [Receive your suppliers' e-invoices](help:user.money.einvoice.receive) · [Legal identity](help:user.money.legal.identity)
 
 <!-- anchor: user.money.einvoice.endpoint -->
 ### Upload URL
@@ -863,6 +863,52 @@ You want to hand an issued invoice over in its machine-readable form.
 - If the platform's answer is lost after the document may have left, the invoice shows **outcome unknown** and **Send** is not offered again. Check the platform's own record, then tap **Record what happened** and say what you found, why you are sure and what you checked. Someone who may issue invoices can do this once; nothing is sent by it.
 
 **See also:** [The e-invoicing platform](help:user.money.einvoice.overview) · [The Invoicing screen](help:user.invoicing.hub)
+
+<!-- anchor: user.money.einvoice.receive -->
+### Receive your suppliers' e-invoices
+
+**Audience:** Owner · Administrator with the permission
+
+You connect your French platform once. From then on your suppliers' electronic invoices arrive in DesKilo by themselves.
+
+**Steps**
+
+1. Open [E-invoicing platform](app:/einvoice-config) and choose **French accredited platform (PA)** under **Channel**.
+2. Under **French platform**, choose SUPER PDP and enter the **Client id** and the **Client secret** from your account there. **Open an account at SUPER PDP** takes you to its page. With **Another platform with the standard interface**, enter its addresses as well.
+3. Tap **Save**, then **Check the connection**. It says which company the account belongs to, and whether it is a live account or a test account.
+4. Look at **Receive suppliers’ invoices**. The first good check of your own live account turns it on. With a test account, turn it on yourself.
+
+**Good to know**
+
+- While it is on, DesKilo asks the platform for new invoices every hour. Below the switch you read when it last asked, and what went wrong if something did.
+- If you turn the switch off, it stays off: a later check does not turn it on again. On the test side of a business it is off until you turn it on there.
+- If the check says that the company number is not yours, use the account of your own business, or correct the number in your legal identity.
+- Receiving works once the server of your business has this function; until then the check says that the connection cannot be checked yet. **E-invoice delivery to customers** must be switched on, and only someone with the permission **Manage integrations** can connect the platform.
+
+**See also:** [Received e-invoices](help:user.money.einvoice.received) · [The e-invoicing platform](help:user.money.einvoice.overview)
+
+<!-- anchor: user.money.einvoice.received -->
+### Received e-invoices
+
+**Audience:** Owner · Billing administrator
+
+You find the electronic invoices of your suppliers in one place and decide about each of them.
+
+**Steps**
+
+1. Open **Received e-invoices** from [Accounting & VAT](app:/money/accounting), or tap the line about supplier e-invoices in **What needs you**. If you also look after the connections, the page is called **E-invoicing platform** and the invoices stand below the settings.
+2. Look under **Supplier invoices**. What your platform handed over is read while the page opens and stands there as **To decide**. Nothing is approved or paid by that.
+3. Tap **Match to an expense** if the expense was filed already, or **Reject** and give a reason.
+4. Look under **Arrived from your platform** too: what stands there is not among your invoices yet, and says why. Tap **Save the file** to look at it, and **File it all the same** if it is yours after all.
+
+**Good to know**
+
+- An invoice addressed to another company is set aside, and so is one that is already here: the same supplier, the same number. It waits there until a person decides.
+- A file that cannot be read stays there with its reason: a PDF without invoice data, a damaged file, totals that do not add up. Save the file and enter the invoice by hand.
+- Your supplier does not learn from DesKilo that you rejected an invoice. Refuse it on your platform too.
+- Whoever sees the finances can read this page without looking after the connections. Filing, matching and rejecting also needs the permission **Approve expenses**: what arrived waits until someone who has both opens the page.
+
+**See also:** [Receive your suppliers' e-invoices](help:user.money.einvoice.receive) · [The e-invoicing platform](help:user.money.einvoice.overview)
 
 <!-- anchor: user.money.reports.invoice-template -->
 ### The invoice PDF template

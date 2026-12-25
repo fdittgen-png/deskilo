@@ -39,6 +39,7 @@
   "exportSheetNamePurchaseLines": "Einkaufszeilen",
   "exportSheetNamePurchaseSupplierCredits": "Von Lieferanten geschuldet",
   "exportSheetNamePurchaseSupplierRefunds": "Rückzahlungen von Lieferanten",
+  "exportSheetNameBankLineEntries": "Bankkosten und -erträge",
   "exportSheetNamePurchaseObligations": "Zu zahlende Beträge",
   "exportSheetNamePurchaseOrders": "Bestellungen",
   "exportSheetNamePurchaseOrderLines": "Bestellpositionen",

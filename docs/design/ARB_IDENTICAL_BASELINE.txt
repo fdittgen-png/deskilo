@@ -310,6 +310,7 @@ fr billParticipation
 fr bookReportTotal
 fr bookingPriceCarnet
 fr bookingPricePass
+fr businessKindNameAssociation
 fr businessKindNameSalon
 fr businessKindNameStudio
 fr calendarDeskColumnPlace
@@ -329,6 +330,7 @@ fr decorTable
 fr deployEntityServices
 fr deploymentJournal
 fr deploymentKindConfiguration
+fr discoveryKindAssociations
 fr discoveryKindCoworking
 fr discoveryKindSalons
 fr discoveryKindStudios

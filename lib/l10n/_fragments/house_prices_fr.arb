@@ -18,5 +18,6 @@
   "houseDone": "Terminé",
   "houseLater": "Je terminerai plus tard",
   "houseKindService": "Service",
-  "houseKindPackage": "Forfait"
+  "houseKindPackage": "Forfait",
+  "houseNotRegistered": "Cette entreprise n’est pas assujettie à la TVA : rien à définir ici."
 }

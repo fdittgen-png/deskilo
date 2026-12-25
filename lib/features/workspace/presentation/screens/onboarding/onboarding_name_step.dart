@@ -39,6 +39,7 @@ class OnboardingNameStep extends StatelessWidget {
           key: const ValueKey('onboarding-name'),
           controller: name.controller,
           focusNode: name.focus,
+          autofocus: true,
           label: l10n.workspaceNameLabel,
           onChanged: (_) => onEdited(),
           validator: (v) => (v == null || v.trim().isEmpty) ? (l10n.taxRefRequired) : null,

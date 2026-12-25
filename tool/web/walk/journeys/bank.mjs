@@ -48,9 +48,8 @@ const plain = (cents) => amountText(cents).replaceAll(',', '');
 
 /** The business, its two customers and their four invoices. */
 async function sell(owner, t) {
-  // Quotes do not bring the list of customers with them, so that is switched on by itself.
-  await switchOn(owner, t, ['featureBillingCustomersTitle', 'featureCustomerQuotesTitle',
-    'featureInvoiceCreditNotesTitle', 'featureVatManagementTitle', 'featureBankImportTitle']);
+  // With the service business came its customers, quotes, invoices with credit notes and VAT.
+  await switchOn(owner, t, ['featureBankImportTitle']);
   await registerForVat(owner, t);
   await addCustomer(owner, t, {
     name: RIVOLI, street: '5 rue de Rivoli', postalCode: '75004', city: 'Paris', vatId: 'FR96552100554',
@@ -82,7 +81,7 @@ async function takePayments(owner, t) {
   });
   await readStatement(owner, t, statement);
   await owner.step('confirms the payment that names its invoice and has its amount', async (app) => {
-    const confirm = t('bankConfirmReferences', { count: 1 }); // the other three wait for a decision of their own
+    const confirm = t('bankSureConfirm', { count: 1, total: euros(INVOICES[0].total) }); // the other three wait for a decision of their own
     await app.tap(confirm);
     await app.see(t('bankBatchTitle'));
     await app.tap(confirm); // the question's own button says the same
@@ -205,7 +204,7 @@ export default {
   people: ['owner'],
   async run({ owner, t }) {
     await signIn(owner, t);
-    await createBusiness(owner, t, 'Atelier du Quai', { country: t('countryNameFR') });
+    await createBusiness(owner, t, 'Atelier du Quai', { country: 'countryNameFR', kind: 'businessKindDescService' });
     await sell(owner, t);
     await takePayments(owner, t);
     await settleSecond(owner, t);

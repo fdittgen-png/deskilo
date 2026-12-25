@@ -2,8 +2,8 @@
 //
 // #4480 -- Stock › Items at the addresses the app gives them: the list at `/stock/items` and an item at
 // `/stock/items/<id>` (beside the list on a wide window, a page of its own on a phone), with the page it links to
-// (where an item is). The item tests pump [stockItemsRouter] and open an item with [openStockItem] before they use
-// its sections; at the desk an item is selected in the grid and opened from its toolbar (#4483).
+// (where an item is) and the page of the opening stock. The item tests pump [stockItemsRouter] and open an item with
+// [openStockItem] before they use its sections; at the desk an item is selected in the grid and opened from its toolbar (#4483).
 import 'package:deskilo/features/stock/presentation/stock_item_page.dart';
 import 'package:deskilo/features/stock/presentation/stock_items_screen.dart';
 import 'package:flutter/material.dart';
@@ -29,6 +29,7 @@ GoRouter stockItemsRouter({
       builder: (context, state) =>
           Scaffold(key: ValueKey('where-${state.pathParameters['itemId']}')),
     ),
+    GoRoute(path: '/stock/opening', builder: (context, state) => Scaffold(body: Text('opened ${state.uri}'))),
   ],
 );
 

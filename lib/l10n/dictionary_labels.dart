@@ -221,6 +221,7 @@ extension DictionaryLabels on AppLocalizations {
     'purchase_obligations' => exportSheetNamePurchaseObligations,
     'purchase_supplier_credits' => exportSheetNamePurchaseSupplierCredits,
     'purchase_supplier_refunds' => exportSheetNamePurchaseSupplierRefunds,
+    'bank_line_entries' => exportSheetNameBankLineEntries,
     'purchase_orders' => exportSheetNamePurchaseOrders,
     'purchase_order_lines' => exportSheetNamePurchaseOrderLines,
     'purchase_order_sends' => exportSheetNamePurchaseOrderSends,

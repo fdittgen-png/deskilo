@@ -68,6 +68,12 @@ SettingsSet _limit(int maxBytes) {
   return SettingsSet({d.key: d}, {d.key: maxBytes});
 }
 
+/// Somebody who may decide on the invoices: both rights, and e-invoicing on.
+final _decides = [
+  enabledFeaturesSyncProvider.overrideWithValue(const {WorkspaceFeature.einvoiceCustomerDelivery}),
+  myPermissionsProvider.overrideWithValue(const {WorkspacePermission.approveExpenses, WorkspacePermission.viewFinances}),
+];
+
 Future<void> _pumpInbox(
   WidgetTester tester,
   FakeEInvoiceInboxRepository repo, {
@@ -79,6 +85,7 @@ Future<void> _pumpInbox(
     ProviderScope(
       overrides: [
         eInvoiceInboxRepositoryProvider.overrideWithValue(repo),
+        ..._decides,
         if (settings != null) activeSettingsProvider.overrideWithValue(settings),
         filePickerProvider.overrideWithValue((_) async => picked),
         ...drop.overrides(),
@@ -212,7 +219,7 @@ void main() {
       expect(draft.summary.supplierId, supplier);
       expect(draft.summary.reference, 'R-2026-0012');
       expect(draft.summary.currency, 'EUR');
-      expect(draft.summary.receivedOn, DateTime(2026, 12)); // the 1st
+      expect(draft.summary.originalDate, DateTime(2026, 12)); // the 1st
       expect(draft.dueOn, DateTime(2026, 12, 31));
       final line = draft.lines.single;
       expect(line.grossCents, 125000);
@@ -373,9 +380,11 @@ void main() {
         ProviderScope(
           overrides: [
             eInvoiceInboxRepositoryProvider.overrideWithValue(repo),
-            enabledFeaturesSyncProvider.overrideWithValue(const {}),
+            enabledFeaturesSyncProvider.overrideWithValue(const {WorkspaceFeature.einvoiceCustomerDelivery}),
             myPermissionsProvider.overrideWithValue(const {
               WorkspacePermission.managePurchases,
+              WorkspacePermission.approveExpenses,
+              WorkspacePermission.viewFinances,
             }),
           ],
           child: const MaterialApp(
@@ -406,7 +415,7 @@ void main() {
       );
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [eInvoiceInboxRepositoryProvider.overrideWithValue(repo)],
+        overrides: [eInvoiceInboxRepositoryProvider.overrideWithValue(repo), ..._decides],
         child: const MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,

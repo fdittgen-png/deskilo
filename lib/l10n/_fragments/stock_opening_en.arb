@@ -1,7 +1,7 @@
 {
   "stockOpeningTitle": "Enter what is on your shelves",
   "@stockOpeningTitle": {
-    "description": "The page that enters the opening stock: its title and every way to it"
+    "description": "The page that enters the opening stock: its title and the button that leads there. For who may not enter it the same button opens a stock count"
   },
   "stockOpeningIntro": "These items have never moved. Enter how many you have and what one cost. Leave a line empty if you have none.",
   "@stockOpeningIntro": {

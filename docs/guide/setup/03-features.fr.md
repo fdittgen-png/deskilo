@@ -246,7 +246,7 @@ Un niveau est une étape dans un processus ; un ajout est une capacité que vous
 
 **Public:** Propriétaire
 
-Vous gérez une poignée de bureaux ou de salles que l’on réserve, et rien d’autre pour l’instant. Créez l’espace avec **Espace vide** ou avec le modèle « A tiny space » sous **Partir de** : deux niveaux, quatre tables et huit places, de quoi réserver, scanner et parcourir.
+Vous gérez une poignée de bureaux ou de salles que l’on réserve, et rien d’autre pour l’instant. Créez l’espace et, sous **Votre plan**, gardez **Plan vide** ou choisissez « Un petit espace » : deux niveaux, quatre tables et huit places, de quoi réserver, scanner et parcourir.
 
 Le modèle n’active aucune fonctionnalité : l’espace a donc exactement les 45 fonctionnalités de niveau Essentiel d’[Essentiel et Plateforme](help:setup.features.tiers). Rien n’est activé au-delà. Pour ce profil, laissez le reste de côté :
 
@@ -568,7 +568,7 @@ Vous voulez un seul endroit qui dise, pour les principales fonctionnalités, ce 
 | **Enregistreur de tâches** | Enregistrer et rejouer les étapes d’une tâche. | | Personne |
 | **Notifications push** | Les confirmations en attente sur le téléphone. | Le service de notifications de l’installation | Opérateur·rice |
 | **Intégration WhatsApp** | Une conversation avec un membre en un geste, le lien du groupe. | **Annuaire des membres** | Propriétaire |
-| **Remise des factures au client** | L’envoi vers la propre plateforme du client (Bêta). | **Factures**, un compte | Administrateur·rice facturation |
+| **Remise des factures au client** | L’envoi vers la propre plateforme du client, et la réception des factures électroniques de vos fournisseurs (Bêta). | **Factures**, un compte | Administrateur·rice facturation |
 | **Interface MCP** | Un assistant peut être connecté. | Une autorisation par personne, approuvée par l’installation | Propriétaire, puis Opérateur·rice |
 
 **Bon à savoir**

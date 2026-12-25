@@ -228,7 +228,7 @@ void main() {
       for (final l in lines)
         if (l.status == BankLineStatus.matched) l,
     ];
-    expect(matched, hasLength(2), reason: 'the two payments that carry their invoice reference');
+    expect(matched, hasLength(3), reason: 'the three payments that name their invoice');
     for (final l in matched) {
       expect(money.invoiceMatchesStore[l.invoiceId], isNotNull, reason: 'its invoice now reads paid');
     }

@@ -18,6 +18,7 @@ import '../../../core/ui/print_or_retry.dart';
 import '../domain/purchase_order.dart';
 import '../domain/purchase_order_report.dart';
 import '../domain/supplier_contact.dart';
+import '../providers/credit_providers.dart' show businessChargesVatProvider;
 import '../providers/supplier_providers.dart';
 import 'invoice_document_locale.dart';
 import 'invoice_documents.dart';
@@ -77,7 +78,7 @@ class PurchaseOrderPrint {
         date: day.format,
         quantity: quantity.format,
       ),
-      issued: (on: ref.read(clockProvider).now(), by: letterhead.name),
+      issued: (on: ref.read(clockProvider).now(), by: letterhead.name, chargesVat: ref.read(businessChargesVatProvider)),
       contactName: contact?.name ?? '',
       letterhead: letterhead.data,
     );

@@ -42,7 +42,7 @@ select lives_ok($$select public.block_account('00000000-0000-4000-8000-000022110
 select is(jsonb_array_length(public.my_blocks()),1,'recipient sees their block');
 select pg_temp.actor('a1');
 select throws_ok($$select public.send_account_message('00000000-0000-4000-8000-0000221100b1',
- 'Blocked',auth.uid())$$,'P0001','recipient unavailable','direct send is refused opaquely');
+ 'Blocked',auth.uid())$$,'DKN03','recipient unavailable','direct send is refused opaquely');
 select throws_ok($$select public.forward_message('account_message',pg_temp.ref('message'),
  'account_conversation',pg_temp.ref('target'),auth.uid())$$,'P0001','recipient unavailable','forward cannot bypass a recipient block');
 select throws_ok($$select public.record_screen_capture('account_conversation',pg_temp.ref('target'))$$,

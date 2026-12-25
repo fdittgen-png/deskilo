@@ -13,7 +13,6 @@
   "stockCostUnknown": "Kosten nicht erfasst",
   "stockEmpty": "Es ist noch nichts auf Lager.",
   "stockEmptyFiltered": "Zu diesen Filtern gibt es nichts.",
-  "stockEmptyCount": "Eingeben, was in Ihren Regalen liegt",
   "stockEmptyOrder": "Neue Bestellung",
   "stockMovementsEmpty": "Hier steht künftig jede Lieferung, jede Umlagerung, jeder Verkauf und jede Korrektur Ihrer Ware.",
   "stockReadFailed": "Der Bestand konnte nicht gelesen werden. Nichts wird als leer angezeigt: Versuchen Sie es erneut.",

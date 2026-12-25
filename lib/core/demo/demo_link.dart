@@ -18,6 +18,7 @@ part 'demo_link.g.dart';
 @visibleForTesting
 const demoLinkRoutes = {
   '/money/purchase-orders',
+  '/money/recurring-costs',
   '/money/quotes',
   '/money/orders',
   '/money/purchases/approvals',

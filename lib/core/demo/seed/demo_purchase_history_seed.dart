@@ -14,7 +14,8 @@
 // equipment the register holds is an asset, the rest an operating cost.
 // The lessor's bills carry the service charge advance as their second line
 // (matched to the lease's second term), the studio's lessor bills each month
-// of the rental, and this month's meeting-room screen is capitalised.
+// of the rental, and this month's meeting-room screen is capitalised. The telephone's
+// three matched months have their bills as well.
 //
 // #4367 -- the oat milk the shop bought on its Saturday and paid in cash out of the front counter's drawer
 // (demo_till_saturday.dart's paid-out names the bill): an approved bill of the coffee supplier, paid the same day.
@@ -141,6 +142,7 @@ void seedDemoPurchaseHistory(FakePurchaseRepository purchases, DateTime now) {
     );
   }
   _seedStudioBills(purchases, now);
+  _seedPhoneBills(purchases, now);
   final inUse = demoEquipmentInUseOn(now);
   final today = DateTime(now.year, now.month, now.day);
   // The register states the machine at 1,200.00 net, its VAT recovered.
@@ -187,6 +189,23 @@ void seedDemoPurchaseHistory(FakePurchaseRepository purchases, DateTime now) {
     supplierName: 'Bureau Plus',
   );
   _seedSaturdayMilk(purchases, now);
+}
+
+/// The telephone's bills of the months its contract shows as matched (demo_lease_seed.dart), each debited on its due day.
+void _seedPhoneBills(FakePurchaseRepository purchases, DateTime now) {
+  for (var k = 1; k <= demoPhoneMatchedMonths; k++) {
+    final due = DateTime(now.year, now.month - k);
+    _paidBill(
+      purchases,
+      id: 'demo-bill-phone-$k',
+      reference: demoPhoneBillReference(due),
+      received: addCalendarDays(due, -5),
+      paidOn: due,
+      lines: [_line(1, 'Internet and phone, month', demoPhoneContractCents, 20)],
+      supplierId: 'demo-supplier-telecom',
+      supplierName: 'Opale Télécom',
+    );
+  }
 }
 
 void _seedSaturdayMilk(FakePurchaseRepository purchases, DateTime now) {

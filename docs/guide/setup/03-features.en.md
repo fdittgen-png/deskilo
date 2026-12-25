@@ -246,7 +246,7 @@ A level is a step inside one process; an addition is a capability you switch on 
 
 **Audience:** Owner
 
-You run a handful of desks or rooms that people book, and nothing else yet. Create the space with **Empty space** or the template "A tiny space" under **Start from**: two levels, four desks and eight seats, enough to book, scan and browse.
+You run a handful of desks or rooms that people book, and nothing else yet. Create the space and, under **Your plan**, keep **Empty plan** or choose "A tiny space": two levels, four desks and eight seats, enough to book, scan and browse.
 
 The template sets no features, so the space has exactly the 45 Core features of [Core and Platform](help:setup.features.tiers). Nothing is switched on beyond that. For this profile, leave the rest alone:
 
@@ -568,7 +568,7 @@ You want one place that says, for the main features, what members get, what it n
 | **Task recorder** | Record and replay the steps of a task. | | Nobody |
 | **Push notifications** | Pending confirmations on the phone. | The push service of the installation | Operator |
 | **WhatsApp integration** | A chat with a member in one tap, the group link. | **Members directory** | Owner |
-| **E-invoice delivery to customers** | Sending to the customer's own platform (Beta). | **Invoices**, an account | Billing administrator |
+| **E-invoice delivery to customers** | Sending to the customer's own platform, and receiving your suppliers' e-invoices (Beta). | **Invoices**, an account | Billing administrator |
 | **MCP interface** | An assistant can be connected. | A grant per person, approved by the installation | Owner, then Operator |
 
 **Good to know**

@@ -20,6 +20,9 @@ AS $function$
        and d.kind in ('bill', 'credit_note', 'member_receipt')
        and l.recognition_kind = 'operating'
        and coalesce(d.original_date, d.received_on) between p_start and p_cut
+    union all
+    select b.entry_id, null, b.category, b.currency, b.dated, null, null, null, b.cost
+      from public.bank_line_costs(p_workspace_id, p_start, p_cut) b
   ), governing as (
     -- For each line and rule: the rule's highest revision in force that day.
     select distinct on (ln.id, r.rule_id) ln.id as line_id, r.id, r.rule_id, r.purchase_line_id, r.retired

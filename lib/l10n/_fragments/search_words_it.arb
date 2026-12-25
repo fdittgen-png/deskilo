@@ -77,10 +77,13 @@
   "searchWordsActionNewQuote": "offerta, stima, proposta",
   "searchWordsActionNewOrder": "vendita, vendere, commessa",
   "searchWordsActionNewPurchase": "spesa, ricevuta, scontrino",
+  "searchWordsActionNewRecurringCost": "abbonamento, internet, telefono, assicurazione, contratto",
+  "searchWordsFunctionScheduledExpenses": "abbonamento, internet, telefono, assicurazione, bolletta ricorrente",
   "searchWordsActionNewPurchaseOrder": "comprare, rifornire, ordinare",
   "searchWordsActionNewCustomer": "acquirente, contatto, committente",
   "searchWordsActionNewSupplier": "venditore, creditore, distributore",
   "searchWordsActionNewItem": "prodotto, merce, referenza",
   "searchWordsActionNewProject": "incarico, commessa, lavoro",
-  "searchWordsActionInvite": "nuova persona, collega, squadra"
+  "searchWordsActionInvite": "nuova persona, collega, squadra",
+  "searchWordsFunctionEinvoiceCustomerDelivery": "ricevere fatture, fattura fornitore, fattura ricevuta, fattura elettronica, piattaforma"
 }

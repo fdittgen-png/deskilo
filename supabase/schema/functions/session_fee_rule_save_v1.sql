@@ -42,10 +42,17 @@ begin
   r.basis := p_rule ->> 'basis';
   -- read as a number only once it looks like one
   r.amount_minor := case when p_rule ->> 'amount_minor' ~ '^[0-9]{1,10}$' then (p_rule ->> 'amount_minor')::bigint end;
+  if r.basis = 'share' then
+    r.amount_minor := 0;
+    r.share_points := case when p_rule ->> 'share_points' ~ '^[0-9]{1,5}$' then (p_rule ->> 'share_points')::int end;
+  end if;
   r.valid_from := nullif(p_rule ->> 'valid_from', '')::date;
   r.valid_until := nullif(p_rule ->> 'valid_until', '')::date;
-  if coalesce(r.basis, '') not in ('session', 'hour') then
-    perform public.refuse('DKO18', '{"reason": "basis"}'::jsonb, 'a fee is per session or per hour');
+  if coalesce(r.basis, '') not in ('session', 'hour', 'share') then
+    perform public.refuse('DKO18', '{"reason": "basis"}'::jsonb, 'a fee is per session, per hour or a share of what the class was worth');
+  end if;
+  if r.basis = 'share' and coalesce(r.share_points, -1) not between 0 and 10000 then
+    perform public.refuse('DKO18', '{"reason": "share"}'::jsonb, 'a share is between nothing and the whole, in hundredths of a percent');
   end if;
   if coalesce(r.amount_minor, -1) not between 0 and 2147483647 then
     perform public.refuse('DKO18', '{"reason": "amount"}'::jsonb, 'a fee is an amount of zero or more');
@@ -68,8 +75,8 @@ begin
                         where x.engagement_id = r.engagement_id and x.service_id = r.service_id))) then
     perform public.refuse('DKO18', '{"reason": "service_unknown"}'::jsonb, 'this engagement does not cover the service');
   end if;
-  if v_used is not null and ((o.engagement_id, o.service_id, o.basis, o.amount_minor, o.valid_from)
-                             is distinct from (r.engagement_id, r.service_id, r.basis, r.amount_minor, r.valid_from)
+  if v_used is not null and ((o.engagement_id, o.service_id, o.basis, o.amount_minor, o.share_points, o.valid_from)
+                             is distinct from (r.engagement_id, r.service_id, r.basis, r.amount_minor, r.share_points, r.valid_from)
                              or r.valid_until <= v_used) then
     perform public.refuse('DKO18', jsonb_build_object('reason', 'rule_used', 'used_until', v_used), 'a confirmed statement was made with this rule');
   end if;
@@ -80,13 +87,13 @@ begin
     perform public.refuse('DKO18', '{"reason": "rule_overlap"}'::jsonb, 'another rule is in force on these days');
   end if;
   if o.id is null then
-    insert into public.session_fee_rules (workspace_id, engagement_id, service_id, basis, amount_minor, currency, valid_from, valid_until)
-    values (p_workspace_id, r.engagement_id, r.service_id, r.basis, r.amount_minor,
+    insert into public.session_fee_rules (workspace_id, engagement_id, service_id, basis, amount_minor, share_points, currency, valid_from, valid_until)
+    values (p_workspace_id, r.engagement_id, r.service_id, r.basis, r.amount_minor, r.share_points,
             (select w.currency_code from public.workspaces w where w.id = p_workspace_id), r.valid_from, r.valid_until)
     returning * into o;
   else
     update public.session_fee_rules x
-       set engagement_id = r.engagement_id, service_id = r.service_id, basis = r.basis, amount_minor = r.amount_minor,
+       set engagement_id = r.engagement_id, service_id = r.service_id, basis = r.basis, amount_minor = r.amount_minor, share_points = r.share_points,
            -- a changed amount is said in the business's currency of today; an ended rule keeps the one it paid in
            currency = case when v_used is null then (select w.currency_code from public.workspaces w where w.id = p_workspace_id) else x.currency end,
            valid_from = r.valid_from, valid_until = r.valid_until

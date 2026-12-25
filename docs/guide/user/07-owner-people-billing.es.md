@@ -329,6 +329,8 @@ Quiere que alguien comparta la propiedad con usted, o que le sustituya si se va.
 
 Quiere fijar el precio de sus planes: lo que cuesta un mes para cada parte de los días y lo que cuesta una media jornada extra.
 
+**Sin plazas**, la página pide un solo importe: **Cuota mensual**, lo que paga un miembro cada mes. Entonces no hay partes ni niveles de suscripción. **Paquetes de días** y el precio de una media jornada extra solo aparecen donde se reservan plazas. Un negocio que ya tiene varios tramos conserva su tabla.
+
 <p><img src="images/user-money-billing-fee-bands--bands.es.jpg" width="280"></p>
 
 **Pasos**
@@ -336,7 +338,7 @@ Quiere fijar el precio de sus planes: lo que cuesta un mes para cada parte de lo
 1. Abra [Facturación](app:/billing) desde el menú.
 2. Bajo **Tramos de tarifas**, la tabla muestra el rango, la cuota mensual y el exceso de cada tramo. Pulse un tramo para definir **Hasta %**, **Cuota mensual** y **Exceso** junto a la tabla, y pulse **Aplicar**.
 3. Pulse **Añadir tramo** para dividir el último tramo. Para quitar un tramo, ábralo y pulse **Eliminar tramo**.
-4. Elija el **Tipo de IVA** con el que se grava la tarifa. Se guarda con la página.
+4. Si cobra IVA, elija el **Tipo de IVA** con el que se grava la tarifa. Se guarda con la página. A un negocio que no está registrado a efectos del IVA no se le pide ningún tipo en ninguna parte.
 5. Pulse **Guardar** para guardar los tramos.
 
 **Conviene saber**
@@ -380,6 +382,7 @@ Quiere elegir qué porcentajes ofrece cuando asigna un plan a alguien.
 
 **Conviene saber**
 
+- Un negocio sin plazas, donde todos pagan lo mismo, no tiene niveles: fija una sola [Cuota mensual](help:user.money.billing.fee-bands).
 - Los niveles que elija son los que se ofrecen en la [Suscripción](help:user.members.subscription) de un miembro.
 - Para quitar un nivel que haya añadido, ábralo y pulse **Quitar el nivel**.
 
@@ -412,6 +415,7 @@ Quiere vender bloques de días a los miembros que agotan su cupo.
 
 **Conviene saber**
 
+- **Paquetes de días** solo aparece donde se reservan plazas.
 - Los miembros cuya política es **Exigir comprar un paquete** compran estos cuando se les acaban los días.
 - Un paquete que ya se ha vendido conserva su precio, sus días y su tipo. Para cambiarlos, desactívelo y añada uno nuevo.
 
@@ -429,7 +433,7 @@ Quiere añadir un bloque de días a su lista de precios.
 **Pasos**
 
 1. En [Facturación](app:/billing), bajo **Paquetes de días**, pulse **Añadir paquete**. Escriba el nombre, los días y el precio.
-2. Elija su **Tipo de IVA**.
+2. Si cobra IVA, elija su **Tipo de IVA**.
 3. Pulse **Añadir paquete** para añadirlo.
 
 **Conviene saber**
@@ -645,7 +649,7 @@ Paga algo que se repite, como internet o la electricidad. Lo describe una sola v
 - Una programación nueva está **Pendiente de validación** hasta que los validadores la confirman, y después **Activa**. También puede acabar **Rechazada** o **Terminada**.
 - Cada vencimiento se le presenta después, antes de que cuente: confírmelo con el importe validado, o con otro importe y una explicación, que se valida de nuevo.
 - Pulse **Terminar esta programación** para detener una. Las finalizadas figuran en **Finalizadas y rechazadas**.
-- Una factura que la empresa pagó con un cargo bancario, una vez aprobada, ofrece **Esto se repite cada mes** en su detalle: abre este formulario con **La empresa paga al proveedor** elegido y el proveedor, el importe y el día propuestos, cada mes desde un mes después del cargo. La oferta deja de mostrarse en cuanto ese proveedor tiene un contrato de ese importe.
+- Si puede registrar facturas de proveedor, el formulario pregunta **Quién paga**. **Lo adelanto y me lo reembolsan** es la programación que se describe aquí. **La empresa paga al proveedor** crea en su lugar un contrato de la empresa, que nadie valida y cuyas facturas se aprueban: véase [Costes recurrentes](help:user.money.purchases.recurring).
 - La función debe estar activada en [Funciones](help:user.features.switch).
 
 **Véase también:** [Reglas de validación](help:user.validation.overview)

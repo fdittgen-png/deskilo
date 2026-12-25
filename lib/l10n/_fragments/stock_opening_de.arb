@@ -1,5 +1,5 @@
 {
-  "stockOpeningTitle": "Eintragen, was in Ihren Regalen steht",
+  "stockOpeningTitle": "Eingeben, was in Ihren Regalen liegt",
   "stockOpeningIntro": "Diese Artikel wurden noch nie bewegt. Tragen Sie ein, wie viele Sie haben und was einer gekostet hat. Lassen Sie eine Zeile leer, wenn Sie nichts davon haben.",
   "stockOpeningQuantity": "Menge ({unit})",
   "stockOpeningUnitCost": "Einheitskosten vor MwSt.",

@@ -177,7 +177,7 @@ void main() {
       acceptedSourceLinesMatch: verify(lines, bytes),
     );
     expect(report.statementDifferenceCents, 0);
-    expect(report.unresolved, hasLength(lines.length));
+    expect(report.linesOf(BankReportSection.open), hasLength(lines.length));
     expect(verify([changed, ...lines.skip(1)], bytes), isFalse);
 
     StoredBankLine variant({

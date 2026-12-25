@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4735 M3 -- the person's meetings on the server: me_meeting_invitable_v1, me_meeting_v1, me_meeting_save_v1,
-// me_meeting_cancel_v1 and me_meeting_answer_v1 (1134).
+// #4735 M3 -- the person's meetings on the server: me_meeting_invitable_v1, me_meeting_v1, me_meeting_save_v2,
+// me_meeting_cancel_v1 and me_meeting_answer_v1. A server from before me_meeting_save_v2 gets me_meeting_save_v1.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/codes/dk_code.dart';
 import '../../../core/data/app_failure_from.dart';
+import '../../../core/data/released_call.dart';
 import '../../../core/failure/app_failure.dart';
 import '../domain/me_meeting.dart';
 
@@ -60,25 +61,39 @@ class SupabaseMeMeetingRepository implements MeMeetingRepository {
             ),
       ],
       otherGuests: r.intOrNull('other_guests') ?? 0,
+      revision: r.intOrNull('revision'),
     );
   }
 
   @override
-  Future<String> save(MeMeetingDraft draft) async {
-    final answer = await _client.rpc<Object?>(
-      'me_meeting_save_v1',
-      params: {
-        'p_meeting': draft.id,
-        'p_title': draft.title.trim(),
-        'p_starts_at': draft.startsAt.toUtc().toIso8601String(),
-        'p_ends_at': draft.endsAt.toUtc().toIso8601String(),
-        'p_place': draft.place.trim(),
-        'p_link': draft.link.trim(),
-        'p_note': draft.note.trim(),
-        'p_guests': draft.guests,
+  Future<MeMeetingSaveAnswer> save(MeMeetingDraft draft) {
+    final content = {
+      'p_meeting': draft.id,
+      'p_title': draft.title.trim(),
+      'p_starts_at': draft.startsAt.toUtc().toIso8601String(),
+      'p_ends_at': draft.endsAt.toUtc().toIso8601String(),
+      'p_place': draft.place.trim(),
+      'p_link': draft.link.trim(),
+      'p_note': draft.note.trim(),
+      'p_guests': draft.guests,
+    };
+    return callOrReleased(
+      _client,
+      function: 'me_meeting_save_v2',
+      call: () async {
+        final answer = await _client.rpc<Object?>(
+          'me_meeting_save_v2',
+          params: {...content, 'p_request': draft.requestId, 'p_revision': draft.revision},
+        );
+        final saved = JsonReader.of(answer, context: 'meeting saved');
+        return (id: saved.string('id'), revision: saved.intOrNull('revision'), dropped: saved.strings('dropped'));
+      },
+      released: () async {
+        final answer = await _client.rpc<Object?>('me_meeting_save_v1', params: content);
+        // it answers the id alone
+        return (id: JsonReader.of(answer, context: 'meeting saved').string('id'), revision: null, dropped: null);
       },
     );
-    return JsonReader.of(answer, context: 'meeting saved').string('id');
   }
 
   @override

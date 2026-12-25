@@ -246,7 +246,7 @@ Eine Stufe ist ein Schritt innerhalb eines Prozesses; eine Ergänzung ist eine F
 
 **Zielgruppe:** Inhaber
 
-Sie betreiben eine Handvoll Tische oder Räume, die gebucht werden, und sonst noch nichts. Erstellen Sie den Space unter **Beginnen mit** mit **Leerer Raum** oder mit der Vorlage „A tiny space“: zwei Etagen, vier Tische und acht Plätze, genug zum Buchen, Scannen und Stöbern.
+Sie betreiben eine Handvoll Tische oder Räume, die gebucht werden, und sonst noch nichts. Erstellen Sie den Space und behalten Sie unter **Ihr Raumplan** **Leerer Plan** oder wählen Sie „Ein kleiner Raum“: zwei Etagen, vier Tische und acht Plätze, genug zum Buchen, Scannen und Stöbern.
 
 Die Vorlage schaltet keine Funktionen, der Space hat also genau die 45 Kernfunktionen aus [Kern und Plattform](help:setup.features.tiers). Darüber hinaus ist nichts eingeschaltet. Lassen Sie für dieses Profil den Rest in Ruhe:
 
@@ -568,7 +568,7 @@ Sie möchten einen Ort, der für die wichtigsten Funktionen sagt, was Mitglieder
 | **Aufgabenrekorder** | Die Schritte einer Aufgabe aufzeichnen und wiedergeben. | | Niemand |
 | **Push-Benachrichtigungen** | Ausstehende Bestätigungen auf dem Telefon. | Der Push-Dienst der Installation | Betreiber:in |
 | **WhatsApp-Integration** | Ein Chat mit einem Mitglied mit einem Tipp, der Gruppenlink. | **Mitgliederverzeichnis** | Inhaber |
-| **E-Rechnungszustellung an Kunden** | Versand an die eigene Plattform des Kunden (Beta). | **Rechnungen**, ein Konto | Abrechnungsadministrator:in |
+| **E-Rechnungszustellung an Kunden** | Versand an die eigene Plattform des Kunden und Empfang der E-Rechnungen Ihrer Lieferanten (Beta). | **Rechnungen**, ein Konto | Abrechnungsadministrator:in |
 | **MCP-Schnittstelle** | Ein Assistent kann angebunden werden. | Eine Freigabe je Person, von der Installation genehmigt | Inhaber, dann Betreiber:in |
 
 **Gut zu wissen**

@@ -26,6 +26,7 @@ import '../../domain/bank/bank_split_proposal.dart';
 import 'bank_invoice_list.dart';
 import 'bank_review_sending.dart';
 import 'bank_split_review_parts.dart';
+import 'bank_spread_parts.dart';
 
 /// What the page asks next when the person chose no invoice: the [other] end, or the [declared] payment it is.
 typedef BankReviewNext = ({BankOtherEnd? other, DeclaredPayment? declared});
@@ -190,7 +191,7 @@ class _BankSplitReviewState extends State<_BankSplitReview> with BankReviewSendi
   /// The rest goes another way than staying as credit.
   bool get _resolves => _mayResolve && _rest != null && _rest != BankRest.credit;
 
-  bool get _ready => _plan.isReady && (_plan.unallocatedCents == 0 || _rest != null);
+  bool get _ready => _plan.isReady && (_plan.unallocatedCents == 0 || _plan.restStaysFree || _rest != null);
 
   /// Books the plan. [BankImportCommands] keeps the request id of a split until it is answered, so the same plan sent
   /// again is booked once; the other two ways have none, so the movement is read before they are sent again.
@@ -220,7 +221,10 @@ class _BankSplitReviewState extends State<_BankSplitReview> with BankReviewSendi
     final due = _plan.parts.fold(0, (sum, p) => sum + p.stillDueCents);
     return [
       if (due > 0) l10n.bankReviewPays(numbers, _amount(due)) else l10n.bankReviewSettles(numbers),
-      if (_plan.unallocatedCents > 0 && !_resolves) l10n.bankReviewCreditLeft(_amount(_plan.unallocatedCents)),
+      if (_plan.restStaysFree)
+        l10n.bankSpreadStillFree(_amount(_plan.unallocatedCents))
+      else if (_plan.unallocatedCents > 0 && !_resolves)
+        l10n.bankReviewCreditLeft(_amount(_plan.unallocatedCents)),
     ].join(', ');
   }
 
@@ -366,7 +370,7 @@ class _BankSplitReviewState extends State<_BankSplitReview> with BankReviewSendi
             plan: _plan,
             open: [
               for (final i in bankInvoicesFor(_item, _open))
-                if (_customer == null || i.memberId == _customer) i,
+                if (adds || _customer == null || i.memberId == _customer) i,
             ],
             onChosen: _choose,
           ),
@@ -409,7 +413,8 @@ class _BankSplitReviewState extends State<_BankSplitReview> with BankReviewSendi
                 if (declared == null && addableInvoices(_plan, _open).isNotEmpty)
                   TextButton(key: const ValueKey('bank-review-add'), onPressed: idle ? () => _go(_Step.add) : null, child: Text(l10n.bankReviewAdd)),
                 TextButton(key: const ValueKey('bank-review-change-invoice'), onPressed: idle ? _changeInvoice : null, child: Text(l10n.bankReviewChangeInvoice)),
-                TextButton(key: const ValueKey('bank-review-change-customer'), onPressed: idle ? _changeCustomer : null, child: Text(l10n.bankReviewChangeCustomer)),
+                if (!_plan.hasSeveralCustomers)
+                  TextButton(key: const ValueKey('bank-review-change-customer'), onPressed: idle ? _changeCustomer : null, child: Text(l10n.bankReviewChangeCustomer)),
               ],
             ),
             ..._otherEnds(),
@@ -428,7 +433,8 @@ class _BankSplitReviewState extends State<_BankSplitReview> with BankReviewSendi
     if (parts.isEmpty) return const [];
     final last = parts.any((p) => p.invoiceId == _edited) ? _edited : parts.last.invoiceId;
     return [
-      for (final p in parts)
+      BankSpreadHead(line: _line, plan: _plan),
+      for (final p in _plan.byCustomer)
         BankPlanPartEditor(
           key: ValueKey('bank-review-part-${p.invoiceId}'),
           part: p,
@@ -449,7 +455,12 @@ class _BankSplitReviewState extends State<_BankSplitReview> with BankReviewSendi
       ),
       if (parts.length == 1 && parts.single.stillDueCents > 0)
         Text(l10n.bankReviewRestOpen(_amount(parts.single.stillDueCents)), key: const ValueKey('bank-review-rest-open')),
-      if (_plan.unallocatedCents > 0)
+      BankSpreadFoot(
+        line: _line,
+        plan: _plan,
+        onTakeBack: enabled ? () => Navigator.of(context).pop<BankReviewNext>((other: BankOtherEnd.takeBack, declared: null)) : null,
+      ),
+      if (_plan.unallocatedCents > 0 && !_plan.restStaysFree && !_plan.isOfAnother)
         BankRestChoice(
           key: const ValueKey('bank-review-rest'),
           restText: _amount(_plan.unallocatedCents),

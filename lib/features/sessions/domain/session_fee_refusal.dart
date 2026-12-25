@@ -24,6 +24,9 @@ enum SessionFeeRefusalReason {
   engagementNotFreelance('engagement_not_freelance'),
   basis('basis'),
   amount('amount'),
+
+  /// The share is not between nothing and the whole.
+  share('share'),
   dates('dates'),
   label('label'),
   lineKind('line_kind'),

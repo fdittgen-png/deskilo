@@ -80,6 +80,7 @@ Keep the model in mind. It reads from left to right, and each step feeds the nex
 
 **Good to know**
 
+- If people book no places with you, there is nothing to design: set one [Monthly fee](help:user.money.billing.fee-bands), what a member pays each month.
 - The arithmetic is frozen on every issued document. Changing a price changes next month, never a month already invoiced.
 - Opening hours and closure days decide how many open days a month has, and so the size of the allowance. Set them first.
 - A member with no subscription is for visitors who buy carnets; they cannot be on pay-as-you-go.
@@ -188,7 +189,7 @@ The screen is [Legal identity & e-invoicing](app:/legal-identity). Have these re
 - your answer to **Do you charge VAT?**: **Our activity is outside VAT (association, public body)**, **We are below the limit for small businesses** or **We charge VAT**. DesKilo issues invoices for all three;
 - your registration number, and your VAT number if you have one;
 - your postal address, as it appears on your registration;
-- the reason no VAT is charged, if you charge none.
+- the reason no VAT is charged, if you charge none: the app proposes the sentence, and you can give another.
 
 > **Careful** Choosing the regime is a tax decision, not a software setting. An association with no trading activity is normally outside VAT, and the screen warns you if you pick "exempt" for one. Confirm the choice before you issue the first invoice.
 
@@ -220,6 +221,35 @@ The screen is [Legal identity & e-invoicing](app:/legal-identity). Have these re
 - Someone who may not change the settings of the business reads what is missing and who can enter it.
 
 **See also:** [VAT regime](help:user.money.vat.regime) · [The e-invoicing platform](help:user.money.einvoice.overview) · [Organisation type](help:user.money.legal.seller-kind)
+
+<!-- anchor: setup.money.einvoice-receive -->
+### Receive e-invoices from your suppliers (France)
+
+**Audience:** Owner
+
+Since September 2026 a business in France must be able to receive electronic invoices. You choose a platform once, and the invoices come to DesKilo by themselves.
+
+**Before you start**
+
+Have these ready:
+
+- an account of your own business at a French platform, with its **Client id** and **Client secret**;
+- your **Company registration number** in your [legal identity](app:/legal-identity): it tells whether an invoice is addressed to you.
+
+**Steps**
+
+1. Switch on **E-invoice delivery to customers** in [Features](app:/features).
+2. Open [E-invoicing platform](app:/einvoice-config), connect your platform and tap **Check the connection** (see [Receive your suppliers' e-invoices](help:user.money.einvoice.receive)).
+3. Check that **Receive suppliers’ invoices** is on. An hour later, the line below it says when the platform was last asked.
+4. Decide who looks at the invoices that arrive: that person needs the permissions **Approve expenses** and **View workspace finances**.
+
+**Good to know**
+
+- Receiving does not depend on sending: you can receive e-invoices before you send your first one.
+- A test account is for trying out: no real invoices arrive through it.
+- Receiving works once the server of your business has this function.
+
+**See also:** [Received e-invoices](help:user.money.einvoice.received) · [Receive your suppliers' e-invoices](help:user.money.einvoice.receive)
 
 <!-- anchor: setup.money.invoicing -->
 ### Invoice by hand or automatically

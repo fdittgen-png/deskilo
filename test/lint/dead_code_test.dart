@@ -35,6 +35,8 @@ const Map<String, String> _allowed = {
       '#4492 — the page that brings a file from another system calls it',
   'lib/features/take_on/providers/take_on_providers.dart::takeOnRunProvider':
       '#4492 — the page that brings a file from another system calls it',
+  'lib/features/money/domain/posting_rules_bank_entries.dart::bankEntryPostingsOf':
+      '#5457 — the books of the Demo read it as soon as the Demo books a movement without a bill',
   // The registry as JSON and the keys a rows block writes: the generator's own checks read them (feature_registry_sql,
   // feature_countries, feature_registry tests) while the registry moves to rows; #4396 removes them with its last table.
   'lib/features/workspace/domain/feature_registry_sql.dart::featureRegistryJson':

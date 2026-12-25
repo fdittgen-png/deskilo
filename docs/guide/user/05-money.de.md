@@ -10,6 +10,7 @@ In diesem Kapitel:
 - [Finanzmeldungen](help:user.money.alerts), [Berichte](help:user.money.reports) und [Ihre verhandelten Preise](help:user.money.negotiation)
 - [Ein Dokument öffnen](help:user.money.documents.library) aus der Bibliothek
 - [Eine Ausgabe einreichen](help:user.money.expense) und [eine Ausgabe genehmigen oder ablehnen](help:user.money.expense.approve)
+- [Wiederkehrende Kosten](help:user.money.purchases.recurring): was das Unternehmen seinen Lieferanten regelmäßig zahlt
 - [Wie Beträge angezeigt werden](help:user.money.amounts) und [Ihre Finanzen in allen Workspaces](help:user.money.finances)
 - Für Abrechnungsadministrator:innen: [Rechnungsstellung im Überblick](help:user.money.invoicing)
 
@@ -284,7 +285,7 @@ Sie haben etwas für den Raum bezahlt und möchten, dass der Workspace es Ihnen 
 - Sie sehen „Ausgabe eingereicht – wartet auf Genehmigung“. Die Ausgabe zählt erst, wenn sie bestätigt ist.
 - Ein bestätigter Vorrat kommt als Service ins Regal: Mitglieder, die ihn nutzen, bezahlen dafür.
 - In einem umsatzsteuerpflichtigen Bereich mit eingeschalteter **Vorsteuer** wählen Sie **Umsatzsteuer auf diese Ausgabe** und den **Abziehbaren Anteil (%)** — 100 %, außer ein Teil der Ausgabe ist privat oder dient einer steuerfreien Tätigkeit. Sobald die Ausgabe genehmigt ist, wird ihre abziehbare Vorsteuer in der Umsatzsteuererklärung des Genehmigungsmonats abgezogen. Schalten Sie **Ein Anlagegut** für eine Ausstattung ein, die der Bereich behält und abschreibt: ihre Vorsteuer wird in einer eigenen Zeile erklärt. Eine geplante Ausgabe fragt dasselbe einmal, und jede Fälligkeit übernimmt es.
-- Wiederkehrende Kosten haben einen eigenen Zugang, **Geplante Ausgaben**, neben dieser Schaltfläche.
+- Was Sie regelmäßig auslegen, hat einen eigenen Zugang, **Geplante Ausgaben**, neben dieser Schaltfläche. Was das Unternehmen regelmäßig an einen Lieferanten zahlt, erfassen Sie unter [Wiederkehrende Kosten](help:user.money.purchases.recurring).
 
 **Siehe auch:** [Eine Ausgabe genehmigen oder ablehnen](help:user.money.expense.approve)
 
@@ -416,7 +417,7 @@ Sie haben etwas für den Raum gekauft, oder ein Lieferant hat eine Rechnung gesc
 **Gut zu wissen**
 
 - Ohne das Recht, Lieferantenrechnungen zu erfassen, entfällt die Frage, und das Ausgabenformular öffnet sich.
-- Die übrigen Schaltflächen der Seite öffnen **Lieferanten**, **Einkäufe** (die Liste der Einkaufsbelege), den Mietvertrag, die Ausstattung und die angemieteten Räume, jeweils wenn der Raum sie nutzt.
+- Die übrigen Schaltflächen der Seite öffnen **Lieferanten**, **Einkäufe** (die Liste der Einkaufsbelege), die [wiederkehrenden Kosten](help:user.money.purchases.recurring), den Mietvertrag, die Ausstattung und die angemieteten Räume, jeweils wenn der Raum sie nutzt.
 - **Einkäufe** listet Lieferantenrechnungen und die Belege, die Mitglieder für den Raum bezahlt haben, jeweils ein Beleg. Die Reiter heißen **Belege** und **Zu zahlen**.
 
 **Siehe auch:** [Eine Ausgabe einreichen](help:user.money.expense) · [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills)
@@ -512,6 +513,8 @@ Vor Ihnen liegt der Beleg des Lieferanten, und Sie wollen erfassen, was er berec
 - **Die Bestellung.** Die Beträge beginnen bei dem, was die angenommene Ware noch zu berechnen lässt, frühere Rechnungen abgezogen; solange nichts angenommen wurde, beim Gesamtbetrag der Bestellung. Korrigieren Sie sie auf das, was auf dem Beleg steht. Zeilen, die Sie vorher eingegeben haben, bleiben neben denen der Bestellung stehen: Entfernen Sie, was doppelt berechnet würde. Unter **Abgleich mit der Bestellung** bietet eine Zeile, die mehr berechnet als angenommen wurde, **Angenommene Menge übernehmen** an.
 - **Die Fälligkeit** wird aus dem Rechnungsdatum und dem Zahlungsziel des Lieferanten berechnet, sonst aus dem üblichen Zahlungsziel des Unternehmens. Ein Tag, den Sie selbst eingeben, bleibt.
 - Ein Unternehmen ohne Umsatzsteuer sieht keinen Satz, keinen Anteil und keine Steuersumme.
+- **Die Tage einer Rechnung.** Bei einer Lastschrift sagt das Formular, wann die Bank gezahlt hat, etwa **Bezahlt am 3. Januar 2027, durch die Bank**. Das ist noch nicht das Datum der Rechnung: Geben Sie das **Rechnungsdatum** ein oder tippen Sie auf **Die Rechnung hat dasselbe Datum**. Ohne ihr Datum bleibt die Rechnung ein Entwurf; so lange können Sie unter **Eingegangen am** festhalten, wann sie kam.
+- **Das kommt regelmäßig wieder** macht aus einer Rechnung wiederkehrende Kosten ihres Lieferanten: siehe [Wiederkehrende Kosten](help:user.money.purchases.recurring).
 
 **Siehe auch:** [Die Kategorie einer Lieferantenrechnung](help:user.money.purchases.category) · [Ausgabenkategorien](help:user.money.expense.categories) · [Eine Lieferung erfassen](help:user.money.purchases.delivery)
 
@@ -555,13 +558,13 @@ Die Ware einer Bestellung ist gekommen, und Sie wollen festhalten, was angekomme
 
 - **Ware, die Sie selbst eingekauft und mitgebracht haben**, braucht vorher keine Bestellung: Wählen Sie unter **Neue Bestellung** den Lieferanten, die Artikel und die Mengen und tippen Sie auf **Schon da**. Die Bestellung wird gespeichert und ohne E-Mail als gesendet markiert, und dieses Formular öffnet sich. Schließen Sie es, wartet die Bestellung auf ihre Lieferung.
 - **Eine Bestellung, die Sie selbst schon aufgegeben haben**, am Telefon oder im Shop des Lieferanten: Schließen Sie das Formular mit **Speichern und als gesendet markieren** ab. Die Bestellung wird in einem Schritt gespeichert und als gesendet markiert, ohne E-Mail, und ihre Seite öffnet sich. Gelingt das Markieren nicht, bleibt der Entwurf bestehen und die Seite nennt den Grund: Tippen Sie dort auf **Als gesendet markieren**.
-- Eine Zeile einer neuen Bestellung beginnt mit der Einheit, dem Preis und der MwSt., mit denen der Artikel eingekauft wird; bei einem Lieferanten im Ausland wählen Sie die MwSt. selbst. **Zuletzt bezahlt** zeigt den Preis der letzten Rechnung. Ändern Sie den Preis, behält **Für diesen Lieferanten merken** ihn für die nächste Bestellung, sobald diese gesendet ist.
+- Eine Zeile einer neuen Bestellung beginnt mit der Einheit, dem Preis und der MwSt., mit denen der Artikel eingekauft wird; bei einem Lieferanten im Ausland wählen Sie die MwSt. selbst. **Zuletzt bezahlt** zeigt den Preis der letzten Rechnung. Ändern Sie den Preis, behält **Für diesen Lieferanten merken** ihn für die nächste Bestellung, sobald diese gesendet ist. Ein Unternehmen, das nicht für die Umsatzsteuer registriert ist, wird nach keinem Satz gefragt: Der Preis einer Zeile ist, was es zahlt, inklusive Steuer.
 - Angenommen ist, was ankam, abzüglich des Abgelehnten. Abgelehnte Ware kommt nie ins Lager.
 - **Ware ins Lager legen** ist eingeschaltet, wenn der Betrieb einen Artikel der Bestellung im Lager führt. Die Ware geht an den Stammplatz jedes Artikels, zum Preis der Bestellung. Schalten Sie es aus, um nur die Lieferung zu erfassen.
 - **Platz für die ganze Lieferung** schickt jede Zeile an einen Platz. Bei nur einem Platz erscheint das Feld nicht.
 - Eine Bestellung in anderer Währung hat keine bekannten Kosten: Geben Sie den Gesamtbetrag in Ihrer Währung ein oder lassen Sie es.
 - Bricht die Verbindung beim Speichern ab, sagt das Formular, dass die Lieferung gespeichert sein kann. Tippen Sie auf **Prüfen**: Die Bestellung wird neu gelesen.
-- Die Seite der Bestellung zeigt jeden Artikel einmal: was bestellt, erhalten, abgelehnt und im Lager ist, den Preis und die Summe vor MwSt. Tippen Sie auf die Menge im Lager, um zu sehen, wohin die Ware ging.
+- Die Seite der Bestellung zeigt jeden Artikel einmal: was bestellt, erhalten, abgelehnt und im Lager ist, den Preis und die Summe vor MwSt. oder, wenn das Unternehmen nicht für die Umsatzsteuer registriert ist, inklusive Steuer. Tippen Sie auf die Menge im Lager, um zu sehen, wohin die Ware ging.
 - Ein Entwurf hat noch keine Nummer. Er nennt den Tag, an dem er begonnen wurde, seine Zeilen und seine Summe, damit Sie zwei Entwürfe unterscheiden.
 - Sobald Ware angenommen ist und keine Rechnung die Bestellung nennt, öffnet **Lieferantenrechnung erfassen** die Rechnung mit Lieferant und Bestellung.
 - Eine zur Bestellung erfasste Rechnung steht auf ihrer Seite mit Nummer, Status und Betrag, ebenso eine Gutschrift. Tippen Sie darauf, um sie zu öffnen; **Zurück** führt wieder zur Bestellung. Eine zurückgezogene Rechnung wird nicht genannt.
@@ -641,6 +644,75 @@ Sie möchten sehen, was der Raum noch schuldet, und erfassen, was bezahlt wurde.
 
 **Siehe auch:** [Die Seite Geld](help:user.money.cash)
 
+<!-- anchor: user.money.purchases.recurring -->
+### Wiederkehrende Kosten
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Das Unternehmen zahlt regelmäßig an einen Lieferanten, etwa für das Internet oder eine Versicherung, und Sie wollen sehen, was jeweils erwartet wird.
+
+**Schritte**
+
+1. Öffnen Sie [Einkauf](app:/money/purchases) und tippen Sie auf [Wiederkehrende Kosten](app:/money/recurring-costs). Die Liste zeigt jeden laufenden Vertrag mit Lieferant, Preis und dem nächsten erwarteten Tag. **Beendet** zeigt die abgelaufenen.
+2. Tippen Sie auf **Neue wiederkehrende Kosten**. Eine Rechnung brauchen Sie dafür nicht.
+3. Wählen Sie den **Lieferant**, sagen Sie, wofür es ist, und geben Sie den **Betrag** und den Tag der ersten Zahlung ein.
+4. Stellen Sie unter **Alle** ein, wie oft es wiederkommt. Unter **Ende** sagen Sie, wann es aufhört: **Wenn Sie es beenden**, **Nach einer Anzahl von Malen** oder **An einem Tag**.
+5. Tippen Sie auf **Planen**.
+
+**Gut zu wissen**
+
+- **Von dort, wo Sie gerade sind.** **Das kommt regelmäßig wieder** öffnet dasselbe Formular mit dem, was dort bekannt ist: auf der Seite eines Lieferanten, in einer Lieferantenrechnung und bei einem Geldausgang der Bank. Eine genehmigte Rechnung, die per Lastschrift bezahlt wurde, bietet **Das kommt jeden Monat wieder** an.
+- **Ein erster Tag in der Vergangenheit.** Das Formular sagt, wie viele vergangene Termine nach dem Speichern erwartet werden. Deren Rechnungen ordnen Sie danach zu.
+- **Ein Lieferant mit laufendem Vertrag.** Bei einer Rechnung, einer Lastschrift oder dem Lieferanten fragt DesKilo zuerst, ob es eine seiner Rechnungen ist. Tippen Sie zum Zuordnen auf den Vertrag, etwa **Internet, 24,99 € zuordnen**, oder auf **Ein anderer**, um einen zweiten Vertrag zu erfassen.
+- Mieten stehen nicht hier: siehe [Der Mietvertrag der Räume](help:user.money.purchases.lease) und [Gemietete Räume](help:user.money.purchases.rented-rooms). Was Sie selbst auslegen und erstattet bekommen, ist etwas anderes: siehe [Geplante Ausgaben](help:user.money.expenses.schedule).
+- Es braucht **Lieferantenrechnungen erfassen**, und **Geplante Ausgaben** muss unter [Funktionen](help:user.features.switch) eingeschaltet sein.
+
+**Siehe auch:** [Die Rechnungen wiederkehrender Kosten zuordnen](help:user.money.purchases.recurring-bills) · [Den Preis wiederkehrender Kosten ändern oder sie beenden](help:user.money.purchases.recurring-change)
+
+<!-- anchor: user.money.purchases.recurring-bills -->
+### Die Rechnungen wiederkehrender Kosten zuordnen
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Eine Rechnung oder eine Lastschrift ist gekommen und soll an die Stelle dessen treten, was der Vertrag erwartet hat.
+
+**Schritte**
+
+1. Öffnen Sie [Wiederkehrende Kosten](app:/money/recurring-costs) und tippen Sie auf den Vertrag. Unter **Fälligkeiten** ist jeder Termin **Erwartet**, **Teilweise zugeordnet** oder **Zugeordnet**.
+2. Tippen Sie bei einem Termin auf **Rechnung zuordnen**. Wählen Sie die **Rechnung** und die **Zeile der Rechnung** und geben Sie unter **Gedeckter Betrag** die Summe ein.
+3. Ist nur die Lastschrift da, öffnen Sie ihre Bewegung unter [Kontoauszüge](app:/money/bank). Wählen Sie unter **Von einem Vertrag erwartet** den Termin, den sie bezahlt, und tippen Sie auf **Lieferantenrechnung erfassen**.
+4. Das Formular nennt den Termin. Nach dem Speichern geht die Rechnung zur Genehmigung und wird diesem Termin zugeordnet.
+
+**Gut zu wissen**
+
+- Eine zugeordnete Rechnung ersetzt, was erwartet wurde; sie fügt nie zweite Kosten hinzu.
+- **Diesem Termin nicht zuordnen** im Formular macht daraus eine Rechnung wie jede andere.
+- Wurde die Rechnung gespeichert, aber nicht zugeordnet, sagt DesKilo es. Ordnen Sie sie auf der Seite des Vertrags zu.
+- Eine Rechnung, die vom Preis abweicht, und eine falsche Zuordnung behandeln Sie wie bei einer Miete: siehe [Mietfälligkeiten und die Rechnungen, die sie decken](help:user.money.purchases.commitments).
+
+**Siehe auch:** [Eine Lieferantenrechnung ausfüllen](help:user.money.purchases.bill-form) · [Bankbewegungen zuordnen](help:user.money.bank.lines)
+
+<!-- anchor: user.money.purchases.recurring-change -->
+### Den Preis wiederkehrender Kosten ändern oder sie beenden
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Der Lieferant berechnet einen neuen Preis, oder der Vertrag ist vorbei.
+
+**Schritte**
+
+1. Öffnen Sie [Wiederkehrende Kosten](app:/money/recurring-costs) und tippen Sie auf den Vertrag.
+2. Für einen anderen Preis tippen Sie auf **Neuer Preis**. Geben Sie den **Betrag** und unter **Gilt ab** den ersten Tag ein. Das Formular sagt, ab welchem Termin der Preis gilt. Tippen Sie auf **Neuen Preis speichern**.
+3. Um den Vertrag zu beenden, tippen Sie auf **Beenden**, wählen Sie den **Letzter Tag** und, wenn Sie wollen, einen Grund. Tippen Sie noch einmal auf **Beenden**.
+
+**Gut zu wissen**
+
+- Frühere Termine behalten ihren Preis. Die Seite des Vertrags listet alle Preise unter **Preise**.
+- Ein Termin, dem schon eine Rechnung zugeordnet ist oder der einen eigenen Preis hat, behält ihn: Wählen Sie für den neuen Preis einen späteren Tag.
+- Was nach dem letzten Tag erwartet wird, entfällt. Termine, denen eine Rechnung zugeordnet ist, bleiben.
+
+**Siehe auch:** [Wiederkehrende Kosten](help:user.money.purchases.recurring)
+
 <!-- anchor: user.money.purchases.lease -->
 ### Der Mietvertrag der Räume
 
@@ -679,7 +751,7 @@ Der Mietvertrag oder ein gemieteter Raum erwartet jeden Monat Miete, und Sie mö
 
 1. Tippen Sie in **Mietvertrag** oder **Gemietete Räume** auf **Fälligkeiten**.
 2. Lesen Sie jeden Monat: **Erwartet**, **Teilweise zugeordnet** oder **Zugeordnet**.
-3. Tippen Sie bei einem Monat auf **Rechnung zuordnen**. Wählen Sie die **Rechnung** und die **Zeile der Rechnung** und geben Sie den **Gedeckter Betrag** ein.
+3. Tippen Sie bei einem Monat auf **Rechnung zuordnen**. Wählen Sie die **Rechnung** und die **Zeile der Rechnung** und geben Sie unter **Gedeckter Betrag** die Summe ein.
 4. Weicht die Rechnung von dem ab, was der Monat erwartet, tippen Sie auf **Abweichung akzeptieren** und schreiben Sie **Warum die Rechnung abweicht**.
 5. Eine falsche Zuordnung machen Sie mit **Rückgängig** und Begründung rückgängig.
 
@@ -796,7 +868,7 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 **Schritte**
 
 1. Öffnen Sie [Kontoauszüge](app:/money/bank) und tippen Sie auf einen Auszug: Seine Bewegungen stehen unter **2 · Bewegungen zuordnen**.
-2. Geldeingang: Tippen Sie auf die Bewegung und wählen Sie die Rechnung, die sie bezahlt. Die wahrscheinlichen stehen zuerst, jede mit ihrem Grund: *Betrag gleich, Nummer im Text, 2 Tage Abstand*. **Zahlung prüfen** öffnet sich und zeigt je Rechnung, was offen ist, was diese Zahlung deckt und was noch offen bleibt. Prüfen Sie es und tippen Sie auf die Schaltfläche, die den Betrag nennt, etwa **150,00 € für 2 Rechnungen bestätigen**. Ergeben Rechnungen zusammen genau den eingegangenen Betrag, sind sie schon gewählt. **1 Zuordnung per Referenz bestätigen** bestätigt in einem Schritt die Bewegungen, deren Referenz eine Rechnung über genau den offenen Betrag nennt.
+2. Geldeingang: Tippen Sie auf die Bewegung und wählen Sie die Rechnung, die sie bezahlt. Die wahrscheinlichen stehen zuerst, jede mit ihrem Grund: *Betrag gleich, Nummer im Text, 2 Tage Abstand*. **Zahlung prüfen** öffnet sich und zeigt je Rechnung, was offen ist, was diese Zahlung deckt und was noch offen bleibt. Prüfen Sie es und tippen Sie auf die Schaltfläche, die den Betrag nennt, etwa **150,00 € für 2 Rechnungen bestätigen**. Ergeben Rechnungen zusammen genau den eingegangenen Betrag, sind sie schon gewählt. Ist sich DesKilo bei Bewegungen sicher, nennt eine Schaltfläche sie mit ihrer Summe, etwa **Die 3 sicheren Zuordnungen bestätigen · 1.234,00 €**. Sicher heißt: Der Text der Bank nennt eine offene Rechnung mit ihrer Nummer oder Referenz, und der Betrag ist genau das, was sie noch schuldet. Bevor etwas geschrieben wird, öffnet sich die Liste; nehmen Sie den Haken weg, wo Sie nicht zustimmen, und bestätigen Sie. Eine Zuordnung, die nicht gelingt, wird mit ihrem Grund genannt, die anderen bleiben erledigt, und **Erneut versuchen** sendet nur den Rest.
 3. Geldeingang eines Kunden ohne Rechnung: Tippen Sie auf **Noch keine Rechnung: Zahlung eines Kunden**, wählen Sie den **Kunden** und tippen Sie auf **Zahlung erfassen**. Die Bewegung gilt dann als Zahlung dieses Kunden, in Rechnungen zuzuordnen.
 4. Eine Zahlung eines Kunden, die auf ihre Zuordnung wartet: Tippen Sie darauf, dann auf **Rechnungen öffnen**, um sie unter **Zu tun** einer oder mehreren Rechnungen zuzuordnen, auf **Mit einer Rechnung abgleichen**, um hier eine Rechnung zu begleichen, oder auf **Zurücknehmen**, wenn es nicht das Geld dieses Kunden ist.
 5. Geldausgang: Tippen Sie auf die Bewegung. Wählen Sie die bereits als geleistet erfasste Zahlung oder unter **Offene Rechnungen, die sie bezahlt** die Rechnung des Lieferanten. DesKilo zeigt, was die Rechnung noch schuldet, was diese Bewegung bezahlt und was danach offen bleibt. Tippen Sie auf die Schaltfläche, die den Betrag nennt, etwa **300,00 € für Rechnung F-2041 bestätigen**. Eine Rechnung wird vorgeschlagen, wenn das Geld an die IBAN des Lieferanten ging oder die Bewegung den Lieferanten nennt und genau den offenen Betrag bezahlt.
@@ -809,13 +881,17 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 12. Zurückgekommenes Geld: Tippen Sie auf die eingehende Bewegung. **Eine zurückgekommene Zahlung?** schlägt die Zahlungen vom selben Konto über denselben Betrag vor, den nächsten Tag zuerst, und kommt zuerst, wenn der Text der Bank eine zurückgegebene Lastschrift nennt. Füllen Sie **Warum sie zurückkam** aus und tippen Sie auf **Rückkehr bestätigen** oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen.
 13. Geldeingang, mit dem ein Lieferant Geld zurückzahlt: Tippen Sie auf die Bewegung. **Zahlt ein Lieferant Geld zurück?** zeigt, was Ihre Lieferanten aus Gutschriften noch schulden, die des Zahlenden zuerst, jede mit ihrem Betrag: *Erstattung von Fibre Nord, Gutschrift GS-7*. Tippen Sie auf die Gutschrift, die zurückgezahlt wird, und die Bewegung ist zugeordnet, oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen. In einem breiten Fenster stehen dieselben Gutschriften neben der Bewegung, über den Rechnungen.
 14. Geldausgang für eine Rechnung, die noch nicht bezahlt werden kann: Tippen Sie auf die Bewegung. DesKilo nennt die Rechnung dieses Lieferanten über denselben Betrag und sagt, warum sie wartet, etwa *FN-9, 49,90 €, ist angehalten: sie weicht von der angenommenen Ware ab*. Tippen Sie auf **Rechnung öffnen**, um sie zu lesen. Geben Sie sie im [Einkauf](app:/money/purchases) frei, genehmigen oder vervollständigen Sie sie dort und bestätigen Sie dann hier die Zahlung. **Lieferantenrechnung erfassen** ist für eine Rechnung, die Sie noch nicht erfasst haben.
+15. Geldausgang für eine Rechnung, die stimmt und bezahlt ist: Erfassen Sie sie von der Bewegung aus mit **Lieferantenrechnung erfassen**, oder öffnen Sie die Bewegung, von der aus sie erfasst wurde, und tippen Sie auf **Die Rechnung stimmt und ist bezahlt · 793,43 €**. Die Rechnung ist dann freigegeben und die Bewegung ihr zugeordnet. Die Schaltfläche erscheint, wenn Sie diese Rechnung freigeben dürfen und die Rechnung ihr Datum, die Währung der Bewegung und genau den Betrag hat, der von der Bewegung übrig ist. Sonst sagt DesKilo, warum, etwa *Die Rechnung ist 10,00 € höher.* oder *Wartet auf: Marc, um die Rechnung freizugeben*. Ändert jemand die Rechnung inzwischen, wird nichts freigegeben, und Sie sehen die Rechnung, wie sie jetzt ist.
 
 **Gut zu wissen**
 
+- Über jedem Auszug sagt eine Zeile, ob er vollständig ist: *Anfang 100,00 € + Bewegungen 40,00 € = Ende 140,00 € · Die Rechnung geht auf*. Darunter steht **Schließt an den letzten Auszug an** oder wie viel fehlt, etwa *50,00 € fehlen zwischen zwei Auszügen*: Importieren Sie dann den Auszug dazwischen. *5 von 6 geklärt* zählt die Bewegungen, die auf niemanden mehr warten. Die Vorschau sagt dasselbe, bevor Sie eine Datei importieren.
+- Der **Bankabstimmungsbericht** beginnt mit dieser Zeile und nennt dann die Bewegungen unter **Zugeordnet**, **Beiseitegelegt** und **Offen**, jede Liste mit ihrer Summe. Was der Bericht nicht wissen kann, steht einmal an seinem Ende.
 - Beim Prüfen einer Zahlung können Sie einen Betrag ändern, eine Rechnung entfernen oder auf **Weitere Rechnung hinzufügen** tippen. **Rechnung ändern** führt zurück zur Liste, **Kunden ändern** beginnt mit einem anderen Kunden von vorn.
 - Deckt eine Zahlung weniger als die Rechnung, bleibt der Rest offen; eine Notiz ist nicht nötig. Was über die Rechnungen hinaus gezahlt wurde, bleibt als Guthaben des Kunden. Bei einer einzelnen Rechnung können Sie stattdessen eine Gutschrift über den Überschuss erstellen oder die Zahlung trotzdem mit Begründung akzeptieren.
 - Schlägt das Speichern fehl, bleibt die Prüfung offen, mit allem, was Sie eingegeben haben: Tippen Sie auf **Erneut versuchen**, die Zahlung wird trotzdem nur einmal gebucht. Nach **Noch keine Antwort** tippen Sie auf **Erneut prüfen**: DesKilo liest die Bewegung und sagt, ob die Zahlung gebucht ist.
 - Ein Geldeingang, der mehrere Rechnungen bezahlt oder ein Guthaben hinterlassen hat, zeigt es: *2 Rechnungen · 150,00 € zugeordnet · 0,00 € Guthaben*. Tippen Sie auf eine zugeordnete Bewegung, um jede bezahlte Rechnung zu sehen, auch über eine Gutschrift, mit ihrem Betrag und dem noch offenen Rest; tippen Sie auf eine Rechnung, um sie zu öffnen. **Rückgängig machen** ist dort eine eigene Schaltfläche und fragt nach einem Grund.
+- **Eine Zahlung für mehrere Kunden.** Die Auszahlung eines Kartenterminals, zum Beispiel 245,00 €, enthält oft das Geld mehrerer Kunden. Ergeben die Rechnungen dieses Tages oder des Vortags auf genau eine Weise den Betrag, schlägt die Bewegung sie mit allen Namen vor: Prüfen Sie sie und bestätigen Sie einmal. Ohne Vorschlag wählen Sie die erste Rechnung und fügen die anderen mit **Weitere Rechnung hinzufügen** hinzu; suchen Sie nach Name, Nummer oder Betrag. Was übrig bleibt, ist auf der Bewegung frei: Die Liste zeigt *2 Rechnungen · 235,00 € zugeordnet · 10,00 € frei* und zählt sie weiter als offen. Tippen Sie darauf, um die nächste Rechnung hinzuzufügen oder den Teil eines Kunden rückgängig zu machen. Eine Bewegung, die als Zahlung eines Kunden erfasst ist, müssen Sie zuerst zurücknehmen, bevor ein anderer Kunde sie nutzen kann.
 - Eine von mehreren Rechnungen lässt sich einzeln zurücknehmen: Tippen Sie auf die Bewegung, dann auf das Symbol zum Rückgängigmachen neben der Rechnung, und nennen Sie den Grund. Diese Rechnung ist um den Betrag wieder offen, die übrigen bleiben bezahlt, und das Geld ist für eine andere Rechnung desselben Kunden frei: **Restliche … zuordnen**, mit dem Betrag, ordnet es einer zu. Eine Zuordnung, die eine Gutschrift erzeugt hat, wird so nicht zurückgenommen.
 - Jede Entscheidung wird an der Bewegung zurückgenommen, mit einem Grund, der festgehalten bleibt: **Rückgängig machen** öffnet die Rechnung oder die ausgehende Zahlung wieder. Wird eine aus einer Bewegung bezahlte Rechnung zurückgenommen, bleibt sie bezahlt, außer Sie schalten auch **Auch die Zahlung der Rechnung aufheben: Die Rechnung ist wieder offen** ein.
 - **Zurücknehmen** hebt die Zahlung eines Kunden durch eine Korrektur auf seinem Konto auf und öffnet die Bewegung wieder. Eine bereits einer Rechnung zugeordnete Zahlung wird zuerst dort zurückgenommen.
@@ -1335,7 +1411,13 @@ Wird ein Schritt abgelehnt, weil sich der Auftrag inzwischen geändert hat, wird
 - **Lagerorte** enthält die Standorte, Zonen, Regale und Fächer mit ihren Adressen.
 - **Lagereinstellungen** hält jeden Lagerparameter auf einer Seite: die Lagerfunktionen mit ihren Schaltern und die Lagerregeln. Eine Lagereinstellung, die Sie anderswo finden, verweist hierher. Jede Regel ändert, wer ihr eigenes Recht hat (die meisten **Workspace-Einstellungen bearbeiten**, die Zähl- und Ablaufregeln **Waren ein- und auslagern**); eine Regel, die Sie nicht ändern dürfen, zeigt ihren Wert und nennt das Recht, das sie ändert.
 
-**Wenn noch nichts auf Lager ist.** Ohne Ort oder ohne Artikel bietet die Seite **Lager** an: **Ersten Ort hinzufügen** und **Ersten Artikel hinzufügen**. Gibt es beides, sagt sie *Es ist noch nichts auf Lager.* und bietet zwei Wege für den Anfang. **Eingeben, was in Ihren Regalen liegt** öffnet eine neue Bestandszählung: Wählen Sie Artikel und Ort, geben Sie ein, wie viel dort liegt, und erfassen Sie es. Sobald die Zählung angewendet ist, ist die Ware auf Lager. Ein Artikel, der nach Chargen geführt wird oder Varianten hat, kommt stattdessen mit einer Lieferung herein. **Neue Bestellung** bestellt Ware bei einem Lieferanten. Jede Schaltfläche erscheint nur, wo ihre Funktion eingeschaltet ist (*Bestandszählungen*, *Bei Lieferanten bestellen*) und Ihre Rolle es erlaubt. Der leere Reiter **Bewegungen** sagt *Hier steht künftig jede Lieferung, jede Umlagerung, jeder Verkauf und jede Korrektur Ihrer Ware.*
+**Wenn noch nichts auf Lager ist.** Ohne Ort oder ohne Artikel bietet die Seite **Lager** an: **Ersten Ort hinzufügen** und **Ersten Artikel hinzufügen**. Gibt es beides, sagt sie *Es ist noch nichts auf Lager.* und bietet zwei Wege für den Anfang: **Eingeben, was in Ihren Regalen liegt** für die Ware, die Sie schon haben, und **Neue Bestellung**, um Ware bei einem Lieferanten zu bestellen. Jede Schaltfläche erscheint nur, wo Ihre Rolle es erlaubt, die Bestellung nur, wo *Bei Lieferanten bestellen* eingeschaltet ist. Der leere Reiter **Bewegungen** sagt *Hier steht künftig jede Lieferung, jede Umlagerung, jeder Verkauf und jede Korrektur Ihrer Ware.*
+
+**Was am ersten Tag in Ihren Regalen liegt.** **Eingeben, was in Ihren Regalen liegt** zeigt jeden Artikel, der noch nie bewegt wurde, in einer eigenen Zeile. Tragen Sie ein, an welchem Ort er liegt, wie viel davon da ist und was eine Einheit vor MwSt. gekostet hat. Lassen Sie die Kosten leer, wenn niemand sie kennt: Die Ware ist trotzdem auf Lager, und der Lagerwert nennt sie unter *Kosten unbekannt*. Ein Artikel, der nach Charge oder Ablaufdatum geführt wird oder an jedem Stück einen Tag trägt, fragt in seiner Zeile danach, und jede Variante hat eine eigene Zeile. **Bestätigen** bucht, was Sie eingetragen haben; eine Zeile, die sich nicht buchen lässt, bleibt stehen und sagt, warum. Ein Artikel, den Sie später hinzufügen, bietet unter **Artikel** den **Anfangsbestand** an, solange er noch nie bewegt wurde.
+
+<p><img src="images/user-stock-opening.de.jpg" width="280"></p>
+
+Für den Anfangsbestand brauchen Sie zwei Rechte, **Waren ein- und auslagern** und **Bestandskorrekturen genehmigen**. Haben Sie nur das erste, öffnet die Schaltfläche eine neue Bestandszählung, wo *Bestandszählungen* eingeschaltet ist: Wählen Sie Artikel und Ort, geben Sie ein, wie viel dort liegt, und erfassen Sie es. Sobald die Zählung angewendet ist, ist die Ware auf Lager. Eine Zählung fragt nicht nach den Kosten, und ein Artikel, der nach Chargen geführt wird oder Varianten hat, kommt stattdessen mit einer Lieferung herein.
 
 **Ware umlagern.** Unter **Umlagerungen** nimmt **Ware umlagern** einen Artikel von einem Platz und legt ihn auf einen anderen. Zwei Plätze desselben Standorts bewegen die Ware sofort; Plätze verschiedener Standorte verladen sie auf den Weg, und sie bleibt dort, sichtbar unter **Umlagerungen**, bis der andere Standort sie empfängt. **Empfangen** bei einer Ladung nimmt alles oder einen Teil davon auf einen Platz des Zielstandorts; was Sie auslassen, bleibt unterwegs. Eine Menge gilt genau so, wie Sie sie eingeben, und eine Anfrage über mehr als vorrätig ist, wird ganz abgelehnt: nichts bewegt sich.
 

@@ -682,9 +682,6 @@ const _overPatchCeiling = <String, int>{
   'settle_invoices': 3,
   'sweep_billing_invoices': 3,
   'template_publication_rules': 5,
-  // Step 2 of #5386 moves its body for one invoice into the core both undos share, its answers unchanged for installed
-  // apps; #5457 restates it with coded refusals and removes this entry.
-  'unmatch_bank_line_in_v1': 3,
 };
 
 /// For each patched function, the in-place patches it has taken since its last whole definition. [sources] maps a migration's

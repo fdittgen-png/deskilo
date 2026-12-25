@@ -134,6 +134,43 @@ void main() {
     );
   });
 
+  for (final (rights, title) in const [
+    ({WorkspacePermission.viewFinances, WorkspacePermission.approveExpenses}, 'Received e-invoices'),
+    ({WorkspacePermission.viewFinances}, 'Received e-invoices'),
+    ({WorkspacePermission.manageIntegrations}, 'E-invoicing platform'),
+    (
+      {WorkspacePermission.viewFinances, WorkspacePermission.approveExpenses, WorkspacePermission.manageIntegrations},
+      'E-invoicing platform',
+    ),
+    ({WorkspacePermission.approveExpenses}, null),
+  ]) {
+    testWidgets('the door to e-invoicing for ${rights.map((r) => r.name).join(', ')}', (tester) async {
+      final door = find.byKey(const ValueKey('accounting-hub-einvoice'));
+      await _pump(
+        tester,
+        const AccountingHubScreen(),
+        features: {WorkspaceFeature.invoicing, WorkspaceFeature.einvoiceCustomerDelivery},
+        rights: rights,
+        owner: false,
+      );
+      await tester.pump();
+      expect(door, title == null ? findsNothing : findsOneWidget);
+      if (title != null) expect(find.descendant(of: door, matching: find.text(title)), findsOneWidget);
+    });
+  }
+
+  testWidgets('whoever only sees the finances has no door while receiving is off', (tester) async {
+    await _pump(
+      tester,
+      const AccountingHubScreen(),
+      features: {WorkspaceFeature.invoicing},
+      rights: {WorkspacePermission.viewFinances},
+      owner: false,
+    );
+    await tester.pump();
+    expect(find.byKey(const ValueKey('accounting-hub-einvoice')), findsNothing);
+  });
+
   testWidgets('the accounting page opens a door only with its flag on', (
     tester,
   ) async {

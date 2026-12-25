@@ -297,6 +297,7 @@ _none — all ids are new_
 - `user.money.einvoice.file-field` (File field name)
 - `user.money.einvoice.uat` (UAT endpoint and token)
 - `user.money.einvoice.dev` (Dev endpoint and token)
+- `user.money.einvoice.receive` (Receive your suppliers' e-invoices)
 - `user.money.reports.invoice-template` (The invoice PDF template)
 - `user.money.reports.editor` (The report editor)
 - `user.money.vat.groups` (VAT groups (#947))

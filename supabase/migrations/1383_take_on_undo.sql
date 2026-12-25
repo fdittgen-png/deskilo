@@ -76,14 +76,16 @@ $fn$;
 revoke execute on function public.take_on_former(uuid, text, text[]) from public, anon, authenticated;
 
 -- The records of a kind that a file brought, that were taken back and that still stand in the archive; with p_ids only
--- those of them. A record that a line brought back, or that somebody archived by hand, is none of them.
+-- those of them. A record that a line brought back, or that somebody archived by hand, is none of them. Both questions
+-- are asked by a list of ids, so that the index on them answers and not every line the business ever brought is read.
 create function public.take_on_withdrawn(p_workspace uuid, p_kind text, p_ids uuid[] default null)
 returns setof uuid language sql stable security definer set search_path = public as $fn$
   with had as (
     select distinct r.former_id id
       from public.take_on_rows r join public.take_on_batches b on b.id = r.batch_id
      where r.workspace_id = p_workspace and b.kind = p_kind and r.former_id is not null
-       and (p_ids is null or r.former_id = any (p_ids))
+       and r.former_id = any (coalesce(p_ids,
+             array(select a.former_id from public.take_on_rows a where a.workspace_id = p_workspace and a.former_id is not null)))
        and not exists (select 1 from public.take_on_rows s where s.record_id = r.former_id and s.verdict = 'accepted')
   )
   select s.id from public.take_on_standing(p_kind, (select array_agg(id) from had)) s where s.archived;
@@ -356,6 +358,8 @@ revoke execute on function public.take_on_request(public.take_on_rows, text) fro
 -- Makes room for a line: its VAT number, supplier number or barcode, when a record holds it that was taken back and
 -- still stands in the archive, is given free there through that record's own command. p_keep is the record the line
 -- itself brings back. A supplier has always a number, so the archived one keeps its own with a mark behind it.
+-- The records that hold the value are looked up first; nearly always there is none, and then nothing more is asked. (Asked
+-- for each record of the business, what was taken back takes minutes for one call once there are some thousand items.)
 create function public.take_on_give_free(p_row public.take_on_rows, p_kind text, p_keep uuid)
 returns void language plpgsql security definer set search_path = public as $fn$
 declare
@@ -363,24 +367,29 @@ declare
   v_vat text := coalesce(public.supplier_tax_identifier(p_row.data ->> 'vat_id') ->> 'value', '');
   v_number text := btrim(coalesce(p_row.data ->> 'number', ''));
   v_code text := btrim(coalesce(p_row.data ->> 'barcode', ''));
+  v_holders uuid[];
   s public.suppliers;
   i public.services;
 begin
   if p_kind = 'suppliers' then
-    for s in select x.* from public.suppliers x
-              where x.workspace_id = w and x.id is distinct from p_keep
-                and ((v_vat <> '' and x.tax_identifier = v_vat) or (v_number <> '' and x.supplier_number = v_number))
-                and x.id in (select public.take_on_withdrawn(w, 'suppliers', array[x.id])) loop
+    v_holders := array(select x.id from public.suppliers x
+                        where x.workspace_id = w and x.id is distinct from p_keep
+                          and ((v_vat <> '' and x.tax_identifier = v_vat) or (v_number <> '' and x.supplier_number = v_number)));
+  elsif p_kind = 'items' and v_code <> '' then
+    v_holders := array(select c.item_id from public.item_codes c
+                        where c.workspace_id = w and c.code = v_code and c.item_id is distinct from p_keep);
+  end if;
+  if coalesce(cardinality(v_holders), 0) = 0 then return; end if;
+  if p_kind = 'suppliers' then
+    for s in select x.* from public.suppliers x where x.id in (select public.take_on_withdrawn(w, 'suppliers', v_holders)) loop
       perform public.save_supplier(w, s.id, s.name, case when s.tax_identifier is distinct from v_vat then s.tax_id_entered end,
         s.tax_id_kind, s.street, s.postal_code, s.city, s.country_code, s.contact,
         -- a number has at most 20 signs
         case when s.supplier_number = v_number then left(s.supplier_number, 15) || ' ' || left(s.id::text, 4) else s.supplier_number end,
         s.subdivision);
     end loop;
-  elsif p_kind = 'items' and v_code <> '' then
-    for i in select x.* from public.services x join public.item_codes c on c.item_id = x.id
-              where c.workspace_id = w and c.code = v_code and x.id is distinct from p_keep
-                and x.id in (select public.take_on_withdrawn(w, 'items', array[x.id])) loop
+  else
+    for i in select x.* from public.services x where x.id in (select public.take_on_withdrawn(w, 'items', v_holders)) loop
       perform public.save_stock_item_v1(w, i.id, i.stock_revision, public.take_on_request(p_row, 'free:' || i.id || ':' || i.stock_revision),
         jsonb_build_object('codes', (select coalesce(jsonb_agg(jsonb_build_object('code', c.code, 'kind', c.kind, 'unit', c.unit,
                                               'variant_id', c.variant_id) order by c.code collate "C"), '[]'::jsonb)

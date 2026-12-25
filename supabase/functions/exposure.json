@@ -23,7 +23,7 @@
     },
     "send-e-invoice": {
       "class": "user_facing",
-      "authority": "a workspace admin's native session"
+      "authority": "a workspace admin's native session; for a supplier's invoice uploaded as a PDF (upload_pdf) the native session of whoever approves expenses and sees the finances, judged by the database (einvoice_upload_store_v1)"
     },
     "maintenance": {
       "class": "system",

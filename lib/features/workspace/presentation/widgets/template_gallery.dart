@@ -12,6 +12,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/debouncer.dart';
 import '../../../../core/ui/empty_state.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/template_compare.dart';
 import '../../application/template_search.dart';
 import '../../application/template_workbook.dart';
@@ -20,11 +21,11 @@ import '../../domain/workspace_template.dart';
 import '../capability_labels.dart';
 import '../screens/template_compare_screen.dart';
 import '../screens/template_detail_screen.dart';
+import '../template_words.dart';
 import '../workbook_labels.dart';
 import '../workspace_pages.dart';
 import 'template_capability_browser.dart';
 import 'template_card.dart';
-import 'template_empty_space.dart';
 import 'template_gallery/template_gallery_rules.dart';
 import 'template_gallery/template_search_field.dart';
 import 'template_gallery/template_search_status.dart';
@@ -49,8 +50,7 @@ class TemplateGallerySection {
   final Widget? Function(WorkspaceTemplate template)? trailingFor;
 }
 
-/// #1280 S1 — the ONE template gallery, hosted by onboarding and by the
-/// library, built for a hundred templates rather than three.
+/// #1280 S1 — the template gallery of the library, built for a hundred templates rather than three.
 ///
 /// The picker was a `Wrap` of chips and the library a flat list; both built
 /// every card up front and neither could be searched. Here:
@@ -63,27 +63,15 @@ class TemplateGallerySection {
 ///   * a card says what the template GIVES: its plan in numbers, and
 ///     whether settings travel with it.
 ///
-/// It reads nothing itself: hosts pass the templates they were given by the
-/// server, so the same widget serves a person with no workspace yet.
+/// It reads nothing itself: its page passes the templates the server gave.
 class TemplateGallery extends ConsumerStatefulWidget {
   const TemplateGallery({
     super.key,
     required this.sections,
-    this.selectedId,
-    this.onSelected,
-    this.offerEmpty = false,
     this.padding = EdgeInsets.zero,
   });
 
   final List<TemplateGallerySection> sections;
-
-  /// Selection mode (onboarding): the chosen template, null for the empty
-  /// space when [offerEmpty] is set.
-  final String? selectedId;
-  final ValueChanged<String?>? onSelected;
-
-  /// Adds the "Empty space" card after the templates (onboarding).
-  final bool offerEmpty;
 
   /// Padding of the scrolling list (the library ends above its FAB).
   final EdgeInsets padding;
@@ -99,25 +87,26 @@ class TemplateGallery extends ConsumerStatefulWidget {
         TemplateVisibility.unknown => 4,
       };
 
-  /// Builtin → public → shared → private, then name.
-  static List<WorkspaceTemplate> ordered(Iterable<WorkspaceTemplate> all) =>
+  /// Builtin → public → shared → private, then the name [l10n] shows.
+  static List<WorkspaceTemplate> ordered(AppLocalizations l10n, Iterable<WorkspaceTemplate> all) =>
       [...all]..sort((a, b) {
           final byRank = _visibilityRank(a.visibility)
               .compareTo(_visibilityRank(b.visibility));
           return byRank != 0
               ? byRank
-              : compareNames(a.name, b.name);
+              : compareNames(templateName(l10n, a), templateName(l10n, b));
         });
 
-  /// Whether [t] matches the search [query] and carries every tag in
-  /// [tags]. Both compose; an empty query and no tags match everything.
-  static bool matches(
-      WorkspaceTemplate t, String query, Set<String> tags) {
+  /// Whether [t] matches the search [query] in the words [l10n] shows and
+  /// carries every tag in [tags]. Both compose; an empty query and no tags
+  /// match everything.
+  static bool matches(AppLocalizations l10n, WorkspaceTemplate t, String query, Set<String> tags) {
     if (!tags.every(t.tags.contains)) return false;
     final q = foldForSearch(query.trim());
     if (q.isEmpty) return true;
-    return foldForSearch(t.name).contains(q) ||
-        foldForSearch(t.description).contains(q) ||
+    final words = templateWords(l10n, t);
+    return foldForSearch(words.name).contains(q) ||
+        foldForSearch(words.description).contains(q) ||
         t.tags.any((tag) => foldForSearch(tag).contains(q));
   }
 
@@ -268,13 +257,15 @@ class _TemplateGalleryState extends ConsumerState<TemplateGallery> {
     });
   }
 
-  bool _anyTemplateText(String word) => widget.sections.any((s) => s.templates.any(
-      (t) => normalizeSearch('${t.name} ${t.description} ${t.tags.join(' ')}')
-          .contains(word)));
+  /// Whether a template says [word] in its shown name, its description or a tag.
+  bool _anyTemplateText(String word) => widget.sections.any((s) => s.templates.any((t) {
+        final words = templateWords(context.l10n, t);
+        return normalizeSearch('${words.name} ${words.description} ${t.tags.join(' ')}').contains(word);
+      }));
 
   /// Capability search answered: its matches decide; otherwise the words.
   bool _shows(WorkspaceTemplate t) => galleryShows(t,
-      tags: _tags, checking: _checking, capability: _capability, byWords: () => TemplateGallery.matches(t, _query, _tags));
+      tags: _tags, checking: _checking, capability: _capability, byWords: () => TemplateGallery.matches(context.l10n, t, _query, _tags));
 
   @override
   Widget build(BuildContext context) {
@@ -340,9 +331,7 @@ class _TemplateGalleryState extends ConsumerState<TemplateGallery> {
                     ),
           ),
         ],
-        // Browsing the library only: a picker is for choosing one.
-        if (widget.onSelected == null &&
-            (_query.trim().isNotEmpty || _tags.isNotEmpty ||
+        if ((_query.trim().isNotEmpty || _tags.isNotEmpty ||
                 _required.isNotEmpty) &&
             shownAll.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.sm),
@@ -368,7 +357,7 @@ extension on _TemplateGalleryState {
     var anyTemplate = false;
     for (final section in widget.sections) {
       final shown = [
-        for (final t in TemplateGallery.ordered(section.templates))
+        for (final t in TemplateGallery.ordered(context.l10n, section.templates))
           if (_shows(t)) t,
       ];
       // #1660 — a capability search lists its matches in the order it
@@ -386,7 +375,6 @@ extension on _TemplateGalleryState {
       shownAll.addAll(shown);
       anyTemplate = anyTemplate || shown.isNotEmpty;
     }
-    if (widget.offerEmpty) rows.add(const TemplateEmptySpace());
     return (rows: rows, shownAll: shownAll, anyTemplate: anyTemplate);
   }
 
@@ -403,7 +391,7 @@ extension on _TemplateGalleryState {
 
   Widget _results(List<Object> rows, bool anyTemplate) {
     final l10n = context.l10n;
-    return !anyTemplate && !widget.offerEmpty && _narrowed && !_checking
+    return !anyTemplate && _narrowed && !_checking
     // #1660 — the library HAS templates; this search just
     // matches none of them. Never "nothing here yet".
     ? Column(key: const ValueKey('template-no-match'), children: [
@@ -417,7 +405,7 @@ extension on _TemplateGalleryState {
           child: Text(l10n.templateClearFilters),
         ),
       ])
-    : !anyTemplate && !widget.offerEmpty
+    : !anyTemplate
     ? EmptyState(
         key: const ValueKey('template-gallery-empty'),
         icon: Icons.grid_view_outlined,
@@ -446,12 +434,6 @@ extension on _TemplateGalleryState {
             TemplateCard(
               key: ValueKey('template-gallery-template-card-$i'),
               template: t,
-              selected: widget.onSelected == null
-                  ? null
-                  : t.id == widget.selectedId,
-              onTap: widget.onSelected == null
-                  ? null
-                  : () => widget.onSelected!(t.id),
               trailing: s.trailingFor?.call(t),
               shortlisted: _shortlist.any((x) => x.id == t.id),
               evidence: _capability?.matched
@@ -459,18 +441,12 @@ extension on _TemplateGalleryState {
                   .firstOrNull
                   ?.evidence,
               onShortlist: () => _toggleShortlist(t),
-              onDetails: widget.onSelected != null
-                  ? null
-                  : () => templateDetailPage.open<void>(
+              onDetails: () => templateDetailPage.open<void>(
                       context,
                       TemplateDetailScreen(template: t),
                     ),
             ),
-          _ => TemplateEmptySpaceCard(
-              key: ValueKey('template-gallery-empty-space-card-$i'),
-              selected: widget.selectedId == null,
-              onTap: () => widget.onSelected?.call(null),
-            ),
+          _ => const SizedBox.shrink(),
     };
   }
 }

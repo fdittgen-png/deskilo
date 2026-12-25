@@ -39,6 +39,7 @@
   "exportSheetNamePurchaseLines": "Righe d'acquisto",
   "exportSheetNamePurchaseSupplierCredits": "Dovuto dai fornitori",
   "exportSheetNamePurchaseSupplierRefunds": "Rimborsi dai fornitori",
+  "exportSheetNameBankLineEntries": "Costi e proventi bancari",
   "exportSheetNamePurchaseObligations": "Importi da pagare",
   "exportSheetNamePurchaseOrders": "Ordini di acquisto",
   "exportSheetNamePurchaseOrderLines": "Righe d'ordine",

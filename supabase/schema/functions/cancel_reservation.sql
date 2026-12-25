@@ -17,7 +17,8 @@ begin
     order by e.id for update;
   select r.* into v_res from public.reservations r
     where r.id = p_reservation_id for update;
-  if v_res.id is null or not public.reservation_place_visible(
+  if v_res.id is null or not exists (select 1 from public.members m where m.id = v_res.member_id and m.user_id = auth.uid())
+     and not public.reservation_place_visible(
        v_res.workspace_id, v_res.member_id, v_res.seat_id, v_res.desk_id, v_res.office_id, v_res.level_id, v_res.removed_place_hidden) then
     raise exception 'not your reservation' using errcode = 'DKK29';
   end if;

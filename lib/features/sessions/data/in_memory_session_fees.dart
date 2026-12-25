@@ -16,6 +16,7 @@ import '../domain/session_fee_rules.dart';
 import '../domain/session_fee_statements.dart';
 import 'in_memory_fee_books.dart';
 import 'in_memory_fee_lines.dart';
+import 'in_memory_fee_worth.dart';
 
 /// The [SessionFeePort] of the Demo and the tests.
 class InMemorySessionFees implements SessionFeePort {
@@ -74,6 +75,7 @@ class InMemorySessionFees implements SessionFeePort {
       serviceName: rule.serviceId == null ? null : books.serviceNames[rule.serviceId],
       basis: rule.basis,
       amountMinor: rule.amountMinor,
+      sharePoints: rule.sharePoints,
       currency: rule.currency,
       validFrom: rule.validFrom,
       validUntil: rule.validUntil,
@@ -111,6 +113,8 @@ class InMemorySessionFees implements SessionFeePort {
         switch (feeRuleProblem(draft, held)) {
           case FeeRuleProblem.amount:
             throw _refused(SessionFeeRefusalReason.amount);
+          case FeeRuleProblem.share:
+            throw _refused(SessionFeeRefusalReason.share);
           case FeeRuleProblem.start || FeeRuleProblem.end:
             throw _refused(SessionFeeRefusalReason.dates);
           case FeeRuleProblem.overlap:
@@ -123,7 +127,8 @@ class InMemorySessionFees implements SessionFeePort {
           practitionerId: engagement.practitionerId,
           serviceId: service,
           basis: draft.basis,
-          amountMinor: draft.amountMinor!,
+          amountMinor: draft.basis == FeeBasis.share ? 0 : draft.amountMinor!,
+          sharePoints: draft.basis == FeeBasis.share ? draft.sharePoints : null,
           currency: used == null ? books.currency : changed!.currency,
           validFrom: draft.validFrom!,
           validUntil: draft.validUntil,
@@ -168,6 +173,7 @@ class InMemorySessionFees implements SessionFeePort {
       lines: [...s.lines],
       totalMinor: s.totalMinor,
       toSettle: feeSessionsToSettle(books, _rules, s, _statements),
+      worthChanged: feeWorthChanges(books, s, _statements),
       document: document,
       generated: s.generated,
       invoice: invoice,
@@ -288,10 +294,17 @@ class InMemorySessionFees implements SessionFeePort {
     final paid = confirmed
         .where((l) => l.id == line.id || l.correctsLineId == line.id)
         .fold<int>(0, (sum, l) => sum + l.feeMinor);
-    if (change.feeMinor == paid) throw _refused(SessionFeeRefusalReason.nothingToCorrect);
-    s.lines
-      ..removeWhere((l) => l.correctsLineId == line.id)
-      ..add(
+    final worth = line.basis == FeeBasis.share ? books.worthOf(line.sessionId!).minor : null;
+    // the amount was reckoned from a worth that is no longer the one of now
+    if (worth != null && change.worthMinor != null && change.worthMinor != worth) throw _linesChanged(s);
+    final replaces = s.lines.any((l) => l.correctsLineId == line.id);
+    if (change.feeMinor == paid && !(replaces && worth != null)) {
+      throw _refused(SessionFeeRefusalReason.nothingToCorrect);
+    }
+    s.lines.removeWhere((l) => l.correctsLineId == line.id);
+    // a worth that is again what was paid for takes the correction off
+    if (change.feeMinor == paid) return;
+    s.lines.add(
         SessionFeeLine(
           id: 'fee-line-${_store.next++}',
           kind: FeeLineKind.correction,
@@ -304,11 +317,19 @@ class InMemorySessionFees implements SessionFeePort {
           startsAt: line.startsAt,
           minutes: line.minutes,
           feeMinor: change.feeMinor - paid,
+          worthMinor: worth,
           label: change.label.trim(),
           correctsLineId: line.id,
         ),
       );
   }
+
+  /// The refusal of a command read from what the sessions of [s] no longer say.
+  static PostgrestException _linesChanged(KeptFeeStatement s) => PostgrestException(
+    message: 'the sessions changed since the statement was proposed',
+    code: DkCode.dk409,
+    details: jsonEncode({'revision': s.revision, 'reason': 'lines_changed'}),
+  );
 
   /// Makes the bill of [s] and sends it to approval.
   Future<String> _makeBill(KeptFeeStatement s) async {
@@ -380,11 +401,7 @@ class InMemorySessionFees implements SessionFeePort {
     }
     // a session closed or a rule set since the lines were read: refused, and the lines stay as they were read
     if (refreshFeeLines(books, _rules, s, _statements, dryRun: true)) {
-      throw PostgrestException(
-        message: 'the sessions changed since the statement was proposed',
-        code: DkCode.dk409,
-        details: jsonEncode({'revision': s.revision, 'reason': 'lines_changed'}),
-      );
+      throw _linesChanged(s);
     }
     final open = feeSessionsToSettle(books, _rules, s, _statements).length;
     if (open > 0 && !leaveOpen) throw _refused(SessionFeeRefusalReason.toSettle, {'count': open});

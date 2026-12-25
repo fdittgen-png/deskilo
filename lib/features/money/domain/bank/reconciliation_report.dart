@@ -2,6 +2,28 @@
 // A read-only description of one imported statement. This is not proof that
 // the bank account's entire period or any provider clearing account is complete.
 import 'bank_records.dart';
+import 'bank_statement_check.dart';
+
+/// Where the movements of a statement ended, in the order the report lists
+/// them. An empty list is not printed.
+enum BankReportSection {
+  matched,
+  setAside,
+  open;
+
+  /// The list [line] stands in: open is what [BankStatementCheck] does not count as explained, also a movement of which
+  /// something is free.
+  static BankReportSection of(StoredBankLine line) => switch (line.status) {
+    _ when line.isToDo => open,
+    BankLineStatus.open || BankLineStatus.review => open,
+    BankLineStatus.setAside || BankLineStatus.duplicate => setAside,
+    BankLineStatus.recorded ||
+    BankLineStatus.pending ||
+    BankLineStatus.matched ||
+    BankLineStatus.reconciled ||
+    BankLineStatus.payout => matched,
+  };
+}
 
 enum BankSourceIssue {
   notRetained,
@@ -12,10 +34,13 @@ enum BankSourceIssue {
   readUnavailable,
 }
 
+/// One statement, its movements, and what is known about its original file.
 class BankReconciliationReport {
+  /// Without [check] the statement is checked alone, as the first of its account.
   BankReconciliationReport({
     required this.statement,
     required List<StoredBankLine> lines,
+    BankStatementCheck? check,
     this.acceptedSourceLinesMatch = false,
     this.sourceUnavailableOrInaccessible = false,
     this.sourceAssociationUnavailable = false,
@@ -24,10 +49,14 @@ class BankReconciliationReport {
     this.sourceIssue,
     this.requestedFrom,
     this.requestedTo,
-  }) : lines = List.unmodifiable(lines);
+  }) : lines = List.unmodifiable(lines),
+       check = check ?? BankStatementCheck.of(statement, lines, const []);
 
   final StoredBankStatement statement;
   final List<StoredBankLine> lines;
+
+  /// Whether the figures add up and a statement is missing before it: the same answers as on the page.
+  final BankStatementCheck check;
 
   /// Explicit user-selected range, distinct from stored movement dates.
   /// Source movements may have been suppressed; their status is not linked.
@@ -72,18 +101,10 @@ class BankReconciliationReport {
         lines.fold(0, (sum, line) => sum + line.amountCents);
   }
 
-  /// Only completed bank matching states are called matched; a recorded or
-  /// pending payment still needs reconciliation or validation. #5136 -- a
-  /// payout's arrival names the payout its report recorded; a movement set
-  /// aside recorded nothing, so it stays unresolved here.
-  static bool isMatched(StoredBankLine line) =>
-      line.status == BankLineStatus.matched ||
-      line.status == BankLineStatus.reconciled ||
-      line.status == BankLineStatus.payout;
-
-  List<StoredBankLine> get unresolved => [
+  /// The movements that stand in [section].
+  List<StoredBankLine> linesOf(BankReportSection section) => [
     for (final line in lines)
-      if (!isMatched(line)) line,
+      if (BankReportSection.of(line) == section) line,
   ];
 }
 
@@ -95,7 +116,6 @@ class BankReconciliationWords {
     required this.coverageUnavailable,
     required this.recordedDateRange,
     required this.requestedDateRange,
-    required this.bookingDate,
     required this.valueDate,
     required this.separateReadsNotice,
     required this.sourceUnavailableOrInaccessible,
@@ -103,9 +123,11 @@ class BankReconciliationWords {
     required this.opening,
     required this.closing,
     required this.statementDifference,
-    required this.unavailable,
     required this.clearingUnavailable,
     required this.bookDifferenceUnavailable,
+    required this.check,
+    required this.section,
+    required this.total,
     required this.status,
     this.sourceIssueText = _emptySourceIssue,
     this.unmappedLabel = '',
@@ -115,7 +137,6 @@ class BankReconciliationWords {
   final String coverageUnavailable;
   final String recordedDateRange;
   final String requestedDateRange;
-  final String bookingDate;
   final String valueDate;
   final String separateReadsNotice;
   final String sourceUnavailableOrInaccessible;
@@ -123,10 +144,19 @@ class BankReconciliationWords {
   final String opening;
   final String closing;
   final String statementDifference;
-  final String unavailable;
   final String clearingUnavailable;
   final String bookDifferenceUnavailable;
-  final String Function(StoredBankLine) status;
+
+  /// The sentences on top of the statement, as the page says them.
+  final List<String> Function(BankStatementCheck check, String Function(int cents) money) check;
+
+  /// The heading of a list with [count] movements.
+  final String Function(BankReportSection section, int count) section;
+  final String total;
+
+  /// Where a movement stands, with its amounts and days in the reader's format.
+  final String Function(StoredBankLine line, String Function(int cents) money, String Function(DateTime day) date)
+  status;
   final String Function(BankSourceIssue) sourceIssueText;
   final String unmappedLabel;
   final String fileArithmeticScope;
@@ -134,8 +164,9 @@ class BankReconciliationWords {
 
 String _emptySourceIssue(BankSourceIssue issue) => '';
 
-/// Designer data for the selected imported statement. The arithmetic check
-/// is labelled as such and never claims a reconciliation against the books.
+/// The rows of the report: what the statement says about itself, then every
+/// movement under where it ended, each list with its total. The reservations
+/// are no rows: they stand once at the foot, outside the editable template.
 Map<String, Object?> bankReconciliationReportData(
   BankReconciliationReport report, {
   required BankReconciliationWords words,
@@ -143,62 +174,49 @@ Map<String, Object?> bankReconciliationReportData(
   required String Function(DateTime) date,
 }) {
   final statement = report.statement;
-  String amount(int? value) =>
-      value == null ? words.unavailable : money(value, statement.currency);
-  Map<String, Object?> row(String label, String detail, String value) => {
-    'heading': false,
-    'strong': false,
+  final check = report.check;
+  String amount(int cents) => money(cents, statement.currency);
+  Map<String, Object?> row(String label, {String detail = '', String value = '', bool heading = false, bool strong = false}) => {
+    'heading': heading,
+    'strong': strong,
     'label': label,
     'detail': detail,
     'debit': '',
     'credit': '',
     'balance': value,
   };
+  String days(StoredBankLine line) => line.valueDate == line.bookingDate
+      ? date(line.bookingDate)
+      : '${date(line.bookingDate)} · ${words.valueDate}: ${date(line.valueDate)}';
+  // The sentence of the sum names both balances, or none of them.
+  final summed = check.openingCents != null && check.closingCents != null;
   return {
     'bank_account': statement.account,
     'bank_currency': statement.currency,
-    'book_period':
-        '${words.recordedDateRange}: ${date(statement.from)} – ${date(statement.to)}',
+    'book_period': '${words.recordedDateRange}: ${date(statement.from)} – ${date(statement.to)}',
     'book_rows': [
-      row(words.account, '${statement.account} · ${statement.currency}', ''),
+      row(words.account, detail: '${statement.account} · ${statement.currency}'),
       if (report.requestedFrom != null && report.requestedTo != null)
-        row(
-          words.requestedDateRange,
-          '${date(report.requestedFrom!)} – ${date(report.requestedTo!)}',
-          '',
-        ),
-      row(words.coverageUnavailable, '', words.unavailable),
-      row(words.separateReadsNotice, '', ''),
-      if (words.fileArithmeticScope.isNotEmpty)
-        row(words.fileArithmeticScope, '', ''),
-      if (report.sourceIssue != null)
-        row(words.sourceIssueText(report.sourceIssue!), '', words.unavailable),
-      if (report.unmappedSourceCount != null)
-        row(words.unmappedLabel, '', '${report.unmappedSourceCount}'),
-      if (report.sourceUnavailableOrInaccessible)
-        row(words.sourceUnavailableOrInaccessible, '', words.unavailable),
-      if (report.sourceAssociationUnavailable)
-        row(words.sourceAssociationUnavailable, '', words.unavailable),
-      row(words.opening, '', amount(statement.openingCents)),
-      for (final line in report.lines)
-        row(
-          '${words.bookingDate}: ${date(line.bookingDate)} · ${words.valueDate}: ${date(line.valueDate)}',
-          [
-            words.status(line),
-            line.counterpartyName,
-            line.reference,
-            line.remittance,
-          ].where((s) => s.isNotEmpty).join(' · '),
-          money(line.amountCents, line.currency),
-        ),
-      row(words.closing, '', amount(statement.closingCents)),
-      row(
-        words.statementDifference,
-        '',
-        amount(report.statementDifferenceCents),
-      ),
-      row(words.bookDifferenceUnavailable, '', words.unavailable),
-      row(words.clearingUnavailable, '', words.unavailable),
+        row(words.requestedDateRange, detail: '${date(report.requestedFrom!)} – ${date(report.requestedTo!)}'),
+      for (final sentence in words.check(check, amount)) row(sentence),
+      if (!summed && check.openingCents != null) row(words.opening, value: amount(check.openingCents!)),
+      if (!summed && check.closingCents != null) row(words.closing, value: amount(check.closingCents!)),
+      for (final section in BankReportSection.values)
+        if (report.linesOf(section) case final lines when lines.isNotEmpty) ...[
+          row(words.section(section, lines.length), heading: true),
+          for (final line in lines)
+            row(
+              days(line),
+              detail: [
+                words.status(line, amount, date),
+                line.counterpartyName,
+                line.reference,
+                line.remittance,
+              ].where((s) => s.isNotEmpty).join(' · '),
+              value: money(line.amountCents, line.currency),
+            ),
+          row(words.total, value: amount(lines.fold(0, (sum, l) => sum + l.amountCents)), strong: true),
+        ],
     ],
   };
 }

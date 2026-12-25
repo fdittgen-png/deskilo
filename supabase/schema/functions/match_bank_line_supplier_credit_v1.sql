@@ -35,7 +35,8 @@ begin
   if v_line.amount_cents <= 0 then
     perform public.refuse('DKB02', '{"field": "line", "reason": "money_out"}'::jsonb, 'money out is no refund of a supplier');
   end if;
-  if v_line.state <> 'open' or public.bank_line_status(v_line) <> 'open' then
+  if v_line.state <> 'open' or public.bank_line_status(v_line) <> 'open'
+     or exists (select 1 from public.bank_line_entries_of(v_line.id)) then
     perform public.refuse('DKB01', '{"field": "line", "reason": "not_open"}'::jsonb, 'this movement is not open');
   end if;
   perform pg_advisory_xact_lock(hashtext(v_ws::text));

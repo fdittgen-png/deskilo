@@ -14,6 +14,8 @@ import 'package:deskilo/core/demo/data/reservation_repository.dart';
 import 'package:deskilo/core/ui/async_read_body.dart';
 import 'package:deskilo/features/events/domain/validation_policy.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
+import 'package:deskilo/features/money/domain/fee_band.dart';
+import 'package:deskilo/features/money/domain/subscription_levels.dart';
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
@@ -189,6 +191,34 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('50% · €150.00 a month'), findsWidgets);
     });
+
+    for (final (:places, :levels, :read, :share) in const [
+      (places: false, levels: [25, 50, 75, 100], read: ['€50.00 a month'], share: 100),
+      (places: true, levels: [100], read: ['€50.00 a month'], share: 100),
+      (places: true, levels: [50, 100], read: ['50% · €50.00 a month', '100% · €50.00 a month'], share: 50),
+    ]) {
+      testWidgets('with one fee for everybody, ${levels.length} levels ${places ? 'and' : 'without'} places, it reads ${read.first}', (tester) async {
+        final workspace = await _pumpMembers(tester,
+            repository: FakeWorkspaceRepository.withWorkspace(featureFlags: {WorkspaceFeature.placeBooking.dbKey: places}),
+            money: DemoMoney()
+              ..subscriptionLevels = SubscriptionLevels(enabledPresets: levels)
+              ..feeBands.replaceRange(0, 3, const [FeeBand(id: 'b', workspaceId: 'ws-1', fromPct: 0, toPct: 100, feeCents: 5000, overageFeeCents: 0)]));
+        await _openAdd(tester);
+        await tester.ensureVisible(plan);
+        await tester.tap(plan);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+        for (final text in read) {
+          expect(find.text(text), findsOneWidget);
+        }
+        expect(find.textContaining('a month'), findsNWidgets(read.length));
+        await tester.tap(find.text(read.first));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+        await _saveAs(tester, 'Lena', 'Vogt');
+        expect(workspace.otherMembers.last.subscriptionPct, share);
+      });
+    }
 
     testWidgets('is not asked in a business without places', (tester) async {
       final workspace = await _pumpMembers(tester,

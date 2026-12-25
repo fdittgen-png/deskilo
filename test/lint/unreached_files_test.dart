@@ -15,6 +15,8 @@ import '../../tool/dead_code/scan.dart';
 
 /// Path → who reads it, or the issue that wires it in or removes it.
 const Map<String, String> _reviewed = {
+  'lib/features/money/domain/posting_rules_bank_entries.dart':
+      '#5457 — the books of the Demo read it as soon as the Demo books a movement without a bill',
   'lib/core/diagnostics/doctor_support.dart':
       'tool/instance/support_doctor.dart',
   'lib/core/instance/mcp_auth_checks.dart':
