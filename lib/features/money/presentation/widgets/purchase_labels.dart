@@ -16,9 +16,12 @@ String purchaseKindLabel(AppLocalizations l10n, PurchaseKind kind) =>
     };
 
 /// What a document is and its number ("Supplier bill INV-2026-0002"); only what it is while it has no number.
-String purchaseNumberTitle(AppLocalizations l10n, PurchaseSummary doc) => doc.reference.isEmpty
-    ? purchaseKindLabel(l10n, doc.kind)
-    : l10n.purchaseTitleNumber(purchaseKindLabel(l10n, doc.kind), doc.reference);
+String purchaseNumberTitle(AppLocalizations l10n, PurchaseSummary doc) => purchaseNumberText(l10n, doc.kind, doc.reference);
+
+/// What a document of [kind] is and its number [reference], for a page that holds no more of it.
+String purchaseNumberText(AppLocalizations l10n, PurchaseKind kind, String reference) => reference.isEmpty
+    ? purchaseKindLabel(l10n, kind)
+    : l10n.purchaseTitleNumber(purchaseKindLabel(l10n, kind), reference);
 
 /// The title of the page of [detail]: what it is, its number and its supplier.
 String purchaseTitle(AppLocalizations l10n, PurchaseDetail detail) =>

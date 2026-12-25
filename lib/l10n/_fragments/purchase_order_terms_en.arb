@@ -44,5 +44,22 @@
   "purchaseOrderHereNotSent": "The order is saved, but it was not marked as sent. Mark it as sent here, then record the delivery.",
   "@purchaseOrderHereNotSent": {
     "description": "Goods already here: the order was saved, marking it as sent failed (purchaseOrderHereNotSent)"
+  },
+  "purchaseOrderSaveSent": "Save and mark as sent",
+  "@purchaseOrderSaveSent": {
+    "description": "Order form: the button beside Save that saves and marks the order as sent (purchaseOrderSaveSent)"
+  },
+  "purchaseOrderSavedNotSent": "The draft is saved, but it was not marked as sent. {reason}",
+  "@purchaseOrderSavedNotSent": {
+    "description": "Order form: the draft was saved, marking it as sent was refused; {reason} is a whole sentence (purchaseOrderSavedNotSent)",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSendAgain": "Press \"Mark as sent\" to try again.",
+  "@purchaseOrderSendAgain": {
+    "description": "The reason after purchaseOrderSavedNotSent when none is known: what to press (purchaseOrderSendAgain)"
   }
 }

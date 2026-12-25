@@ -13,7 +13,7 @@ import '../../../../l10n/dictionary_labels.dart';
 import '../../domain/setup_level_change.dart';
 import '../../domain/setup_levels.dart';
 import '../../domain/workspace_feature.dart';
-import '../feature_names.dart';
+import 'setup_needs_first.dart';
 import 'setup_process_choice.dart';
 
 class SetupLevelsAdvanced extends StatelessWidget {
@@ -40,8 +40,8 @@ class SetupLevelsAdvanced extends StatelessWidget {
   /// Whether the owner chose a level by hand: the way back to the recommendation shows.
   final bool chosenAny;
 
-  /// A preset's levels, or null to go back to the recommendation.
-  final ValueChanged<SetupLevelVector?> onPreset;
+  /// A quick start, or null to go back to the recommendation.
+  final ValueChanged<SetupPreset?> onPreset;
   final void Function(SetupProcess process, String level) onLevel;
   final Future<void> Function(String route) onSeeDemo;
 
@@ -73,7 +73,7 @@ class SetupLevelsAdvanced extends StatelessWidget {
               ActionChip(
                 key: ValueKey('setup-preset-${preset.name}'),
                 label: Text(l10n.setupPresetName(preset.name)),
-                onPressed: busy ? null : () => onPreset(setupPresets[preset]),
+                onPressed: busy ? null : () => onPreset(preset),
               ),
           ],
         ),
@@ -116,9 +116,7 @@ class SetupLevelsAdvanced extends StatelessWidget {
     final on = requested[a.id] ?? state == SetupAdditionState.on;
     final conflict = conflicts[a.id];
     final note = conflict != null
-        ? l10n.setupAdditionConflict(
-            conflict.map((f) => featureName(l10n, f)).join(', '),
-          )
+        ? setupNeedsFirst(l10n, conflict)
         : !requested.containsKey(a.id) && state == SetupAdditionState.partial
         ? l10n.setupAdditionCustom
         : suggested.contains(a.id) && !on
@@ -143,6 +141,17 @@ final Map<String, (String Function(AppLocalizations) name, String Function(AppLo
   'guest_passes': ((l) => l.setupAdditionGuestPasses, (l) => l.setupAdditionGuestPassesDesc),
   'report_design': ((l) => l.setupAdditionReportDesign, (l) => l.setupAdditionReportDesignDesc),
   'stock': ((l) => l.setupAdditionStock, (l) => l.setupAdditionStockDesc),
+  'sessions': ((l) => l.featureSessionsTitle, (l) => l.setupAdditionSessionsDesc),
+  'teachers': ((l) => l.setupAdditionTeachers, (l) => l.setupAdditionTeachersDesc),
+  'member_invoices': ((l) => l.setupAdditionMemberInvoices, (l) => l.setupAdditionMemberInvoicesDesc),
+  'quotes': ((l) => l.setupAdditionQuotes, (l) => l.setupAdditionQuotesDesc),
+  'orders': ((l) => l.setupAdditionOrders, (l) => l.setupAdditionOrdersDesc),
+  'projects': ((l) => l.setupAdditionProjects, (l) => l.setupAdditionProjectsDesc),
+  'till': ((l) => l.setupAdditionTill, (l) => l.setupAdditionTillDesc),
+  'premises': ((l) => l.setupAdditionPremises, (l) => l.setupAdditionPremisesDesc),
+  'sites': ((l) => l.setupAdditionSites, (l) => l.setupAdditionSitesDesc),
+  'client_records': ((l) => l.featureClientRecordsTitle, (l) => l.setupAdditionClientRecordsDesc),
+  'staff': ((l) => l.setupAdditionStaff, (l) => l.setupAdditionStaffDesc),
 };
 
 String _name(AppLocalizations l10n, String id) => _words[id]?.$1(l10n) ?? l10n.setupAdditionUnsupported;

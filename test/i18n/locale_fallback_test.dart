@@ -2,7 +2,7 @@
 //
 // #3483 -- a device in a language the app does not ship opens it in English,
 // the canonical locale (ADR 0007), not in the alphabetically first one.
-// `l10n.yaml` lists `en` first; Flutter's standard resolution falls back to
+// `tool/build_l10n.dart` puts `en` first; Flutter's standard resolution falls back to
 // the first supported locale, on all three MaterialApps at once.
 import 'dart:io';
 

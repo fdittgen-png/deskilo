@@ -20,12 +20,12 @@ import 'docx_export.dart';
 import 'task_document.dart';
 
 /// The app localizations for [code], English when the code is not one of
-/// the app's languages.
-AppLocalizations _outputLocalizations(String code) {
+/// the app's languages. Throws when they cannot be fetched.
+Future<AppLocalizations> _outputLocalizations(String code) {
   final supported = AppLocalizations.supportedLocales.any(
     (l) => l.languageCode == code,
   );
-  return lookupAppLocalizations(Locale(supported ? code : 'en'));
+  return loadAppLocalizations(Locale(supported ? code : 'en'));
 }
 
 /// Generates the `.docx` of a recording.
@@ -51,7 +51,7 @@ class DocxOutputGenerator implements TaskOutputGenerator {
     void Function(double fraction)? onProgress,
     TaskOutputCancel? cancel,
   }) async {
-    final l = _outputLocalizations(request.languageCode);
+    final l = await _outputLocalizations(request.languageCode);
     final recording = request.recording;
     final storyboard = request.storyboard;
     if (storyboard != null &&

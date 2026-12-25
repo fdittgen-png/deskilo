@@ -444,7 +444,7 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 - Un'altra persona decide una fattura che Lei ha registrato o inviato: la sua pagina mostra **In attesa di:** e i nomi di chi può.
 - Se nessun altro può decidere, decide Lei: il pulsante dice **Approva (Lei è l'unica persona che può farlo)**. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. La decisione resta nella pagina della fattura, sotto **Deciso dall'unica persona che poteva**, e negli eventi. Appena una seconda persona può decidere, la Sua prossima fattura la aspetta.
 - Su un lato di prova che non è mai stato reale, il proprietario approva e paga da solo la propria fattura, anche se un'altra persona potrebbe farlo. La pagina dice chi deciderebbe sul lato reale: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
-- **Consentirselo fino a un importo**, su una fattura in attesa, apre l'impostazione **Una sola persona può approvare una fattura sotto**. Al di sotto Lei decide sulle proprie fatture, note di credito e rimborsi, se ne ha il diritto. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona, a meno che Lei sia l'unica.
+- **Consentirselo fino a un importo**, su una fattura in attesa, apre l'impostazione **Una sola persona può approvare una fattura sotto**. Al di sotto Lei decide sulle proprie fatture, note di credito e rimborsi, se ne ha il diritto. Un importo in un'altra valuta conta al cambio che un'altra persona ha registrato per esso; altrimenti decide un'altra persona. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona, a meno che Lei sia l'unica.
 - Una parola dice a che punto è la fattura, sulla sua pagina e nella lista: veda [A che punto è una fattura fornitore](help:user.money.purchases.bill-state).
 - Una fattura che addebita più della merce accettata è **In sospeso** una volta approvata. Quando il fornitore la corregge, tocchi **Registra la nota di credito** nella sua pagina: veda [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
 - Registrare una fattura richiede **Registrare le fatture dei fornitori**. Deciderla richiede **Approvare le spese**.
@@ -554,6 +554,7 @@ La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo 
 **Da sapere**
 
 - **La merce che hai comprato e portato tu** non ha bisogno di un ordine prima: in **Nuovo ordine** scegli il fornitore, gli articoli e le quantità, poi tocca **Già qui**. L’ordine è salvato e segnato come inviato, senza e-mail, e si apre questo modulo. Se lo chiudi, l’ordine aspetta la sua consegna.
+- **Un ordine che ha già fatto Lei**, per telefono o nel negozio del fornitore: concluda il modulo con **Salva e segna come inviato**. L’ordine viene salvato e segnato come inviato in un solo passo, senza e-mail, e si apre la sua pagina. Se non si riesce a segnarlo, la bozza resta e la pagina dice perché: tocchi lì **Segna come inviato**.
 - Una riga di un nuovo ordine parte con l’unità, il prezzo e l’IVA con cui si compra l’articolo; per un fornitore estero l’IVA la scegli tu. **Ultimo prezzo pagato** mostra il prezzo dell’ultima fattura. Se cambi il prezzo, **Ricorda per questo fornitore** lo conserva per il prossimo ordine, appena questo è inviato.
 - È accettato ciò che è arrivato meno ciò che è rifiutato. La merce rifiutata non entra mai a magazzino.
 - **Metti la merce a magazzino** è attivo quando l’attività tiene a magazzino un articolo dell’ordine. La merce va al posto abituale di ogni articolo, al prezzo dell’ordine. Disattivalo per registrare solo la consegna.
@@ -563,6 +564,7 @@ La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo 
 - La pagina dell’ordine mostra ogni articolo una volta: quanto è ordinato, ricevuto, rifiutato e a magazzino, il prezzo e il totale senza IVA. Tocchi la quantità a magazzino per vedere dove è andata la merce.
 - Una bozza non ha ancora un numero. Indica il giorno in cui è stata iniziata, le righe e il totale, per distinguere due bozze.
 - Quando della merce è stata accettata e nessuna fattura nomina l’ordine, **Registrare la fattura del fornitore** apre la fattura con il fornitore e l’ordine scelti.
+- Una fattura registrata per l’ordine sta nella sua pagina con numero, stato e importo, e così una nota di credito. La tocchi per aprirla; **Indietro** riporta all’ordine. Una fattura ritirata non viene nominata.
 - Il fornitore ha fatturato merce rifiutata? Una volta approvata quella fattura, l’ordine mostra **Registra la nota di credito**: veda [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
 
 **Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills)
@@ -633,8 +635,8 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 - Registri solo il denaro effettivamente pagato. Il pagamento è dichiarato da Lei; la banca non lo conferma.
 - Un pagamento errato non viene mai cancellato. Tocchi **Storna** e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato.
 - Una compensazione mantiene le vendite e l'IVA della fattura; ne spiega solo il pagamento.
-- Una nota di credito si applica a una fattura approvata dello stesso fornitore, anche in sospeso o pagata, e non storna mai più di quanto la fattura ha addebitato. Ciò che supera l'importo aperto glielo deve il fornitore: veda [A che punto è una fattura fornitore](help:user.money.purchases.bill-state). La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto quello dell'impostazione **Una sola persona può approvare una fattura sotto**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta non viene misurato con esso.
-- Nelle impostazioni dello spazio, **Una seconda persona registra i pagamenti a partire da** significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. 0 disattiva la regola. Se chi ha approvato è l'unica persona che può registrare pagamenti, lo registra, e ciò resta negli eventi.
+- Una nota di credito si applica a una fattura approvata dello stesso fornitore, anche in sospeso o pagata, e non storna mai più di quanto la fattura ha addebitato. Ciò che supera l'importo aperto glielo deve il fornitore: veda [A che punto è una fattura fornitore](help:user.money.purchases.bill-state). La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto quello dell'impostazione **Una sola persona può approvare una fattura sotto**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta conta al cambio che un'altra persona ha registrato per esso.
+- Nelle impostazioni dello spazio, **Una seconda persona registra i pagamenti a partire da** significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. Un importo in un'altra valuta conta al cambio che un'altra persona ha registrato per esso; altrimenti un'altra persona registra il pagamento. 0 disattiva la regola. Se chi ha approvato è l'unica persona che può registrare pagamenti, lo registra, e ciò resta negli eventi.
 - Registrare un pagamento richiede **Registrare i pagamenti ai soci**; una compensazione richiede **Emettere fatture e riconciliare pagamenti**.
 
 **Vedi anche:** [La pagina Cassa](help:user.money.cash)
@@ -994,7 +996,7 @@ Un fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatt
 
 **Destinatari:** Amministratore · Proprietario
 
-Apra **Acquisti** e poi **Fornitori**. Il saldo da pagare a ciascun fornitore è distinto dalla spesa annuale dei documenti di acquisto; le valute sono mostrate separatamente. Un importo in sospeso fa parte del saldo, ma non è attualmente pagabile.
+**Fornitori** è nel menu non appena è attivo **Acquisti** o **Scorte dalle spese**. Apra **Acquisti** e poi **Fornitori**. Il saldo da pagare a ciascun fornitore è distinto dalla spesa annuale dei documenti di acquisto; le valute sono mostrate separatamente. Un importo in sospeso fa parte del saldo, ma non è attualmente pagabile.
 
 Scelga **Vedi debiti verso il fornitore** per consultare le sue fatture e gli importi residui. Usi **Carica altro** quando disponibile. Se il saldo o l'elenco non sono disponibili, riprovi invece di considerarli zero. Acquisti deve essere attivo e serve il permesso di vedere le finanze o gestire gli acquisti.
 

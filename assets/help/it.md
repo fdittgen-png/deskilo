@@ -1492,7 +1492,7 @@ Vuole che le conferme vengano raccolte in ordine, così che la seconda persona v
 
 - La convalida successiva viene richiesta una volta superata la precedente, e il percorso di convalida numera ogni passaggio.
 - È più lento; lo usi quando l'ordine conta.
-- Sulle regole di denaro può anche impostare **Solo oltre questo importo**: gli importi inferiori si applicano subito.
+- Sulle regole di denaro può anche impostare **Solo oltre questo importo**: gli importi inferiori si applicano subito. L'importo è nella valuta del Suo spazio, con i suoi decimali. Un testo che non è un importo non viene salvato.
 
 **Vedi anche:** [Validazioni richieste](help:user.validation.required-count)
 
@@ -2893,7 +2893,7 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 - Un'altra persona decide una fattura che Lei ha registrato o inviato: la sua pagina mostra **In attesa di:** e i nomi di chi può.
 - Se nessun altro può decidere, decide Lei: il pulsante dice **Approva (Lei è l'unica persona che può farlo)**. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. La decisione resta nella pagina della fattura, sotto **Deciso dall'unica persona che poteva**, e negli eventi. Appena una seconda persona può decidere, la Sua prossima fattura la aspetta.
 - Su un lato di prova che non è mai stato reale, il proprietario approva e paga da solo la propria fattura, anche se un'altra persona potrebbe farlo. La pagina dice chi deciderebbe sul lato reale: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
-- **Consentirselo fino a un importo**, su una fattura in attesa, apre l'impostazione **Una sola persona può approvare una fattura sotto**. Al di sotto Lei decide sulle proprie fatture, note di credito e rimborsi, se ne ha il diritto. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona, a meno che Lei sia l'unica.
+- **Consentirselo fino a un importo**, su una fattura in attesa, apre l'impostazione **Una sola persona può approvare una fattura sotto**. Al di sotto Lei decide sulle proprie fatture, note di credito e rimborsi, se ne ha il diritto. Un importo in un'altra valuta conta al cambio che un'altra persona ha registrato per esso; altrimenti decide un'altra persona. 0 mantiene la regola per cui decide un'altra persona. Respingere ciò che è proprio richiede sempre un'altra persona, a meno che Lei sia l'unica.
 - Una parola dice a che punto è la fattura, sulla sua pagina e nella lista: veda [A che punto è una fattura fornitore](help:user.money.purchases.bill-state).
 - Una fattura che addebita più della merce accettata è **In sospeso** una volta approvata. Quando il fornitore la corregge, tocchi **Registra la nota di credito** nella sua pagina: veda [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
 - Registrare una fattura richiede **Registrare le fatture dei fornitori**. Deciderla richiede **Approvare le spese**.
@@ -2999,6 +2999,7 @@ La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo 
 **Da sapere**
 
 - **La merce che hai comprato e portato tu** non ha bisogno di un ordine prima: in **Nuovo ordine** scegli il fornitore, gli articoli e le quantità, poi tocca **Già qui**. L’ordine è salvato e segnato come inviato, senza e-mail, e si apre questo modulo. Se lo chiudi, l’ordine aspetta la sua consegna.
+- **Un ordine che ha già fatto Lei**, per telefono o nel negozio del fornitore: concluda il modulo con **Salva e segna come inviato**. L’ordine viene salvato e segnato come inviato in un solo passo, senza e-mail, e si apre la sua pagina. Se non si riesce a segnarlo, la bozza resta e la pagina dice perché: tocchi lì **Segna come inviato**.
 - Una riga di un nuovo ordine parte con l’unità, il prezzo e l’IVA con cui si compra l’articolo; per un fornitore estero l’IVA la scegli tu. **Ultimo prezzo pagato** mostra il prezzo dell’ultima fattura. Se cambi il prezzo, **Ricorda per questo fornitore** lo conserva per il prossimo ordine, appena questo è inviato.
 - È accettato ciò che è arrivato meno ciò che è rifiutato. La merce rifiutata non entra mai a magazzino.
 - **Metti la merce a magazzino** è attivo quando l’attività tiene a magazzino un articolo dell’ordine. La merce va al posto abituale di ogni articolo, al prezzo dell’ordine. Disattivalo per registrare solo la consegna.
@@ -3008,6 +3009,7 @@ La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo 
 - La pagina dell’ordine mostra ogni articolo una volta: quanto è ordinato, ricevuto, rifiutato e a magazzino, il prezzo e il totale senza IVA. Tocchi la quantità a magazzino per vedere dove è andata la merce.
 - Una bozza non ha ancora un numero. Indica il giorno in cui è stata iniziata, le righe e il totale, per distinguere due bozze.
 - Quando della merce è stata accettata e nessuna fattura nomina l’ordine, **Registrare la fattura del fornitore** apre la fattura con il fornitore e l’ordine scelti.
+- Una fattura registrata per l’ordine sta nella sua pagina con numero, stato e importo, e così una nota di credito. La tocchi per aprirla; **Indietro** riporta all’ordine. Una fattura ritirata non viene nominata.
 - Il fornitore ha fatturato merce rifiutata? Una volta approvata quella fattura, l’ordine mostra **Registra la nota di credito**: veda [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
 
 **Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills)
@@ -3075,8 +3077,8 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 - Registri solo il denaro effettivamente pagato. Il pagamento è dichiarato da Lei; la banca non lo conferma.
 - Un pagamento errato non viene mai cancellato. Tocchi **Storna** e indichi il motivo. Un pagamento già applicato a una fattura non può essere stornato.
 - Una compensazione mantiene le vendite e l'IVA della fattura; ne spiega solo il pagamento.
-- Una nota di credito si applica a una fattura approvata dello stesso fornitore, anche in sospeso o pagata, e non storna mai più di quanto la fattura ha addebitato. Ciò che supera l'importo aperto glielo deve il fornitore: veda [A che punto è una fattura fornitore](help:user.money.purchases.bill-state). La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto quello dell'impostazione **Una sola persona può approvare una fattura sotto**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta non viene misurato con esso.
-- Nelle impostazioni dello spazio, **Una seconda persona registra i pagamenti a partire da** significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. 0 disattiva la regola. Se chi ha approvato è l'unica persona che può registrare pagamenti, lo registra, e ciò resta negli eventi.
+- Una nota di credito si applica a una fattura approvata dello stesso fornitore, anche in sospeso o pagata, e non storna mai più di quanto la fattura ha addebitato. Ciò che supera l'importo aperto glielo deve il fornitore: veda [A che punto è una fattura fornitore](help:user.money.purchases.bill-state). La applica una persona diversa da chi l'ha registrata, e una persona diversa dal membro a cui è dovuto paga, compensa o storna un rimborso, salvo che nessun altro possa o che l'importo sia sotto quello dell'impostazione **Una sola persona può approvare una fattura sotto**. Questo importo è nella valuta dello spazio; un rimborso o una nota di credito in un'altra valuta conta al cambio che un'altra persona ha registrato per esso.
+- Nelle impostazioni dello spazio, **Una seconda persona registra i pagamenti a partire da** significa che un pagamento di almeno quell'importo non può essere registrato dalla persona che ha approvato la fattura che paga. Un importo in un'altra valuta conta al cambio che un'altra persona ha registrato per esso; altrimenti un'altra persona registra il pagamento. 0 disattiva la regola. Se chi ha approvato è l'unica persona che può registrare pagamenti, lo registra, e ciò resta negli eventi.
 - Registrare un pagamento richiede **Registrare i pagamenti ai soci**; una compensazione richiede **Emettere fatture e riconciliare pagamenti**.
 
 **Vedi anche:** [La pagina Cassa](help:user.money.cash)
@@ -3422,7 +3424,7 @@ Un fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatt
 
 **Destinatari:** Amministratore · Proprietario
 
-Apra **Acquisti** e poi **Fornitori**. Il saldo da pagare a ciascun fornitore è distinto dalla spesa annuale dei documenti di acquisto; le valute sono mostrate separatamente. Un importo in sospeso fa parte del saldo, ma non è attualmente pagabile.
+**Fornitori** è nel menu non appena è attivo **Acquisti** o **Scorte dalle spese**. Apra **Acquisti** e poi **Fornitori**. Il saldo da pagare a ciascun fornitore è distinto dalla spesa annuale dei documenti di acquisto; le valute sono mostrate separatamente. Un importo in sospeso fa parte del saldo, ma non è attualmente pagabile.
 
 Scelga **Vedi debiti verso il fornitore** per consultare le sue fatture e gli importi residui. Usi **Carica altro** quando disponibile. Se il saldo o l'elenco non sono disponibili, riprovi invece di considerarli zero. Acquisti deve essere attivo e serve il permesso di vedere le finanze o gestire gli acquisti.
 
@@ -5062,7 +5064,7 @@ Tiene le sale in cui si svolgono le sessioni: il loro tipo e quante persone acco
 
 - La scheda compare quando la funzione **Lezioni e appuntamenti** è attiva e può gestire i servizi.
 - Due sale in uso non hanno mai lo stesso nome. Una sala non si elimina mai: la ritiri e la ripristini dall'elenco delle ritirate.
-- Il **Tipo di sala** si confronta con il tipo di sala che un servizio richiede; lo lasci vuoto per qualsiasi tipo.
+- Il **Tipo di sala** si confronta con il tipo di sala che un servizio richiede; lo lasci vuoto per qualsiasi tipo. Ne scelga uno dall’elenco o ne crei un altro con **Nuovo tipo**; due grafie della stessa parola sono un solo tipo.
 
 **Vedi anche:** [Professionisti](help:user.sessions.practitioners)
 
@@ -5083,6 +5085,7 @@ Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
 - Si possono scegliere solo servizi offerti come sessione: se non ce ne sono, la scheda lo dice.
 - La pagina pubblica mostra un professionista solo dopo che ha acconsentito lui stesso; cambiare il nome o le righe lo richiede di nuovo.
 - Un professionista non si elimina mai: lo ritiri e lo ripristini dall'elenco dei ritirati.
+- **Account del membro** collega la persona alla sua iscrizione: la apra, tocchi **Cambia** e scelga un membro attivo che non sia ancora un professionista. La persona trova allora le lezioni che tiene tra le proprie e viene avvisata; **Togli il collegamento** lo termina, e i rendiconti confermati per lei restano suoi. È scritto subito, non con **Salva**, e richiede il diritto di gestire i servizi e il diritto di gestire i membri.
 - Un insegnante con una propria attività nell'app può esservi collegato, con il suo consenso: apra l'insegnante e usi **Azienda collegata** (per il codice, veda [Lavorare con un’azienda collegata](help:user.money.customers.link)).
 
 #### Orari ed eccezioni
@@ -5379,7 +5382,7 @@ Quando l’attività offre appuntamenti (un massaggio, una lezione privata), ne 
 - Il Suo appuntamento compare poi in **Lezioni** come una lezione di una persona. Finché dura la cancellazione gratuita, **Spostare** accanto apre gli orari liberi dello stesso servizio: ne scelga uno e tocchi **Spostare a**. Un acconto, pagato o ancora trattenuto, e il prezzo seguono l’appuntamento, e l’orario precedente torna libero.
 - **Annullare** libera l’orario. Annullato in tempo, un acconto pagato è restituito con una nota di credito; uno non pagato è stornato con una nota di credito, come alla fine della sua prenotazione. Annullato dopo la cancellazione gratuita, o se non si presenta, le regole del servizio possono trattenere l’acconto: l’attività lo tratta come ha scelto il titolare.
 - Quando l’appuntamento ha avuto luogo, Le viene fatturato il resto del prezzo (il prezzo meno l’acconto), citando la fattura di acconto; le due danno il prezzo.
-- Per l’attività: nella pagina **Servizi**, **Acconti trattenuti su una cancellazione tardiva** stabilisce come viene trattato un acconto trattenuto: trattenuto come fatturato, stornato con una nota di credito e un indennizzo di cancellazione fuori campo IVA, oppure restituito con una nota di credito. Il trattamento suggerito per il suo paese è preselezionato; lo confermi con il suo commercialista, poi tocchi **Confermare questa scelta**. Finché non lo fa, ogni acconto viene restituito. La cronologia delle impostazioni conserva chi ha scelto e quando. Una nota di credito si regola con la persona come ogni nota di credito (rimborsata o compensata con una fattura); nulla è rimborsato automaticamente.
+- Per l’attività: in **Valori delle impostazioni**, sotto le impostazioni degli appuntamenti e finché è chiesto un acconto (dall’attività o da uno dei suoi servizi), **Acconti trattenuti su una cancellazione tardiva** stabilisce come viene trattato un acconto trattenuto: trattenuto come fatturato, stornato con una nota di credito e un indennizzo di cancellazione fuori campo IVA, oppure restituito con una nota di credito. Il trattamento suggerito per il suo paese è preselezionato; lo confermi con il suo commercialista, poi tocchi **Confermare questa scelta**. Finché non lo fa, ogni acconto viene restituito. La cronologia delle impostazioni conserva chi ha scelto e quando. Una nota di credito si regola con la persona come ogni nota di credito (rimborsata o compensata con una fattura); nulla è rimborsato automaticamente.
 - In **Io**, un appuntamento compare come tale, accanto alle Sue lezioni e ai Suoi posti. Un assistente che ha collegato può prenotare un appuntamento per Lei, con le stesse regole.
 
 ### Tenere la scheda di un cliente
@@ -6939,7 +6942,7 @@ Il prezzo di un'unità, lordo: il membro paga esattamente questo importo e l'IVA
 
 #### Luogo della prestazione di un servizio
 
-Dove è dovuta l'IVA su questo servizio. **Connesso ai locali**, il valore predefinito di un'attività che prenota spazi, mantiene la Sua IVA per qualsiasi cliente: una postazione, un ufficio, una sala e ciò che si usa sul posto sono tassati dove si trova l'immobile. Scelga **Servizio generico (non connesso ai locali)** solo per ciò che non è legato all'edificio, come la gestione della posta o un ufficio virtuale: per un'impresa di un altro Paese UE quella riga va allora in inversione contabile, e per un'impresa fuori dall'UE è fuori campo; un consumatore paga sempre la Sua IVA. Ogni addebito registrato conserva la scelta valida in quel momento. Un'attività che non prenota spazi inizia invece un nuovo servizio come servizio generico, un valore predefinito che Lei conferma: ogni scelta dell'elenco dice come è tassata. Un servizio esistente conserva la sua classe quando Lei attiva o disattiva la prenotazione degli spazi. Il campo compare quando Lei applica l'IVA e la funzione **Luogo della prestazione per servizio** è attiva, oppure quando la Sua attività non prenota spazi.
+Dove è dovuta l'IVA su questo servizio. **Connesso ai locali**, il valore predefinito di un'attività che prenota spazi, mantiene la Sua IVA per qualsiasi cliente: una postazione, un ufficio, una sala e ciò che si usa sul posto sono tassati dove si trova l'immobile. Scelga **Servizio generico (non connesso ai locali)** solo per ciò che non è legato all'edificio, come la gestione della posta o un ufficio virtuale: per un'impresa di un altro Paese UE quella riga va allora in inversione contabile, e per un'impresa fuori dall'UE è fuori campo; un consumatore paga sempre la Sua IVA. Ogni addebito registrato conserva la scelta valida in quel momento. Un'attività che non prenota spazi inizia invece un nuovo servizio come servizio generico, un valore predefinito che Lei conferma: ogni scelta dell'elenco dice come è tassata. Un servizio esistente conserva la sua classe quando Lei attiva o disattiva la prenotazione degli spazi. Il campo compare quando Lei applica l'IVA e la funzione **Luogo della prestazione per servizio** è attiva, oppure quando la Sua attività non prenota spazi. Si trova dietro **Altro**, la cui riga dice la scelta attuale.
 
 #### Attivo
 
@@ -6947,7 +6950,7 @@ Quando modifica un servizio, l'interruttore **Attivo** decide se può ancora ess
 
 #### Offerto come sessione
 
-Con la funzione **Lezioni e appuntamenti** attiva, **Offerto come** dice se il servizio è **Una lezione**, **Un appuntamento** o **Un corso**, oppure **Non è una sessione**. Il tipo di attività decide quale viene per primo: uno **Studio** mostra prima **Una lezione**, un **Ambulatorio** o un **Salone** **Un appuntamento**. Una sessione ha una durata, e la **Capienza abituale** va da 1 a 1000. **Livello**, **Tipo di sala** e **Erogato online** sono facoltativi. Un modo di offrire che questa versione non conosce appare come **Offerto in altro modo** e resta com'è.
+Con la funzione **Lezioni e appuntamenti** attiva, **Offerto come** dice se il servizio è **Una lezione**, **Un appuntamento** o **Un corso**, oppure **Non è una sessione**. Il tipo di attività decide quale viene per primo: uno **Studio** mostra prima **Una lezione**, un **Ambulatorio** o un **Salone** **Un appuntamento**. Una sessione ha una durata, e la **Capienza abituale** va da 1 a 1000. **Livello**, **Tipo di sala** e **Erogato online** sono facoltativi. Un modo di offrire che questa versione non conosce appare come **Offerto in altro modo** e resta com'è. Un nuovo servizio comincia con quel modo; ne scelga un altro nell’elenco. **Livello** e **Tipo di sala** si scelgono tra quelli in uso, con **Nuovo livello** e **Nuovo tipo** in fondo all’elenco; **Qualsiasi sala** non ne chiede nessuno. Quando nessuna sala in uso è di quel tipo, il servizio lo dice, nell’elenco e nel suo modulo, con **Scegli un tipo di sala**: un appuntamento allora non si può prenotare, una lezione si può comunque pianificare senza sala.
 
 Una lezione dell'orario costa quanto costa il suo servizio, IVA inclusa: un carnet, un abbonamento o una lezione di prova paga il posto. Un nuovo prezzo vale per le lezioni future che nessuno ha prenotato; una lezione prenotata conserva il prezzo a cui è stata prenotata. Una lezione a 0 è gratuita, e una sessione di un corso non ha un prezzo proprio. Chi prenota legge questo prezzo accanto alla lezione, con la sua aliquota IVA, o che il suo carnet la copre. I posti ancora non pagati stanno in **Cosa la aspetta** per chi gestisce la fatturazione.
 
@@ -10063,7 +10066,7 @@ Al momento in cui scriviamo, la maggior parte delle funzionalità risulta **Non 
 
 **Destinatari:** Proprietario · Comproprietario
 
-Scelga cosa fa lo spazio rispondendo alle domande raggruppate su prenotazioni, denaro e attività quotidiane. I comandi per verificare e applicare restano visibili durante lo scorrimento. Controlli quanti parametri cambierebbero e gli effetti concreti prima di applicare; rispondere non modifica lo spazio. I livelli dettagliati e gli avvii rapidi sono nella sezione avanzata. Un livello scelto esplicitamente resta invariato quando risponde ad altre domande; l’azione per i livelli consigliati ripristina le raccomandazioni. «Non so ancora» mantiene la risposta precedente e impedisce di applicare finché non la chiarisce; questa scelta viene salvata con le Sue risposte. Una risposta che non ha dato Lei stesso indica la sua origine sotto la domanda (supposta da ciò che l’attività già fa, data prima che le risposte conservassero la loro origine, proposta dal Suo tipo di attività o letta dalla scheda dell’attività) finché non la conferma o la cambia. Una volta salvato il regime IVA nella pagina dell’identità legale, è esso a dire se l’attività è soggetta a IVA. Le risposte portate da un file (quello di uno spazio importato, per esempio) arrivano da confermare, mai come Sue.
+Scelga che cosa fa la Sua attività rispondendo alle domande raggruppate su prenotazioni, denaro e lavoro quotidiano. Le viene chiesto solo ciò che si addice al Suo tipo di attività o che essa già fa; un’attività che non ha detto il suo tipo vede tutte le domande. Quando un sì non può ancora valere, la riga sotto la domanda dice che cosa serve prima. I comandi per verificare e applicare restano visibili durante lo scorrimento. Controlli quanti parametri cambierebbero e gli effetti concreti prima di applicare; rispondere non modifica nulla. I livelli dettagliati e gli avvii rapidi sono nella sezione avanzata. Un livello scelto esplicitamente resta invariato quando risponde ad altre domande; l’azione per i livelli consigliati ripristina le raccomandazioni. «Non so ancora» mantiene la risposta precedente e impedisce di applicare finché non la chiarisce; questa scelta viene salvata con le Sue risposte. Una risposta che non ha dato Lei stesso indica la sua origine sotto la domanda (supposta da ciò che l’attività già fa, data prima che le risposte conservassero la loro origine, proposta dal Suo tipo di attività o letta dalla scheda dell’attività) finché non la conferma o la cambia. Una volta salvato il regime IVA nella pagina dell’identità legale, è esso a dire se l’attività è soggetta a IVA. Le risposte portate da un file (quello di uno spazio importato, per esempio) arrivano da confermare, mai come Sue.
 
 Non vuole decidere cento cose. Ecco tre punti di partenza realistici; ciascuno elenca esattamente che cosa è attivo. Scelga il più vicino, poi adatti.
 
@@ -10073,12 +10076,48 @@ Il primo non richiede alcun modello. Il secondo è il modello già pronto dell�
 
 **Destinatari:** Proprietario · Comproprietario
 
-Un livello è un passo dentro un processo; un'aggiunta è una capacità che si attiva o disattiva da sola, una volta che il suo processo ha raggiunto il livello richiesto. Sono sei: **Un tablet all'ingresso** (prenotazioni, dal livello semplice, oppure con **Lezioni e appuntamenti** attivo, con o senza posti), **Solleciti di pagamento**, **Carnet**, **Pass ospiti** e **Impaginazione dei documenti** (denaro, dalle fatture), e **Magazzino** (acquisti, dalle spese). Si trovano nella sezione avanzata, ciascuna sotto il suo processo, con il suo interruttore e una frase su ciò che fa.
+Un livello è un passo dentro un processo; un'aggiunta è una capacità che si attiva o disattiva da sola, una volta che il suo processo ha raggiunto il livello richiesto. Sono diciassette, nella sezione avanzata, ciascuna sotto il suo processo, con il suo interruttore e una frase su ciò che fa.
 
+*Persone e posti*
+
+- **Un tablet all'ingresso**: i membri si identificano con un badge, un codice QR o la loro foto.
+- **Carnet**: Lei vende visite in anticipo e ogni visita ne consuma una.
+- **Pass ospiti**: i membri portano ospiti con un pass.
+- **Schede clienti**: note su un cliente e i consensi che ha dato, leggibili solo da chi ne ha il diritto.
+- **Personale**: chi è dipendente da quando e a quali condizioni, e chi è assente.
+
+*Lezioni*
+
+- **Lezioni e appuntamenti**: i clienti prenotano una lezione o un orario libero, e pagano con un pass se Lei ne vende.
+- **Sale e compensi degli insegnanti**: gli insegnanti prenotano una sala, e ciò che guadagna un insegnante autonomo diventa un estratto al mese.
+
+*Vendite*
+
+- **Preventivi**: un'offerta diventa una fattura quando il cliente la accetta.
+- **Ordini clienti**: quanto un cliente ha ordinato viene consegnato e fatturato in una o più volte.
+- **Progetti**: un servizio ordinato è seguito dall'inizio alla fine, con attività e tappe.
+- **Vendita alla cassa**: Lei vende al banco, con scontrini, contanti e chiusura della giornata.
+- **Abbonamenti in fattura**: l'abbonamento è fatturato in anticipo, l'uso oltre l'abbonamento a fine mese.
+- **Solleciti di pagamento**: le fatture non pagate sono sollecitate per e-mail, secondo un calendario.
+
+*Acquisti e magazzino*
+
+- **Magazzino**: merci con i loro lotti, conteggi, etichette e consegne.
+
+*L'azienda stessa*
+
+- **Più indirizzi**: ogni indirizzo ha i propri dati, e un documento indica quello a cui si riferisce.
+- **Locazione e attrezzature**: il contratto di locazione dei Suoi locali con i suoi pagamenti, e un registro di ciò che possiede.
+- **Impaginazione dei documenti**: le Sue impaginazioni e i Suoi testi per fatture e lettere.
+
+**Da sapere**
+
+- **Che cosa serve a ciascuna.** Le aggiunte sotto *Vendite*, **Carnet**, **Pass ospiti** e **Impaginazione dei documenti** richiedono il denaro al livello delle fatture; le due sotto *Lezioni* lo richiedono al livello degli estratti. **Magazzino** richiede gli acquisti al livello delle spese, **Locazione e attrezzature** il livello **Acquisti completi**. **Un tablet all'ingresso** richiede le prenotazioni al livello semplice, oppure **Lezioni e appuntamenti** attivo. **Schede clienti**, **Personale** e **Più indirizzi** non richiedono nulla prima.
+- **Che cosa porta un avvio rapido.** **Essenziale** non porta alcuna aggiunta. **Standard** porta **Solleciti di pagamento**, **Carnet**, **Pass ospiti**, **Impaginazione dei documenti** e **Abbonamenti in fattura**. **Completo** porta queste e inoltre **Un tablet all'ingresso**, **Magazzino**, **Più indirizzi**, **Schede clienti** e **Personale**. Un'azienda che non prenota posti non riceve da un avvio rapido né posti, né tablet, né carnet, né pass ospiti.
+- **Resta attiva.** Un'aggiunta attiva resta attiva quando cambia un livello o sceglie un avvio rapido che non la nomina.
 - **Personalizzato.** Quando solo alcune funzioni di un'aggiunta sono attive, lo indica e resta così finché non la cambia: rispondere alle domande o cambiare un livello non la tocca mai.
-- **Proposto.** Emettere fatture propone le quattro aggiunte del denaro; ciascuna resta disattivata finché non la attiva.
-- **Serve prima.** Un'aggiunta la cui funzione principale resta disattivata non viene applicata; indica ciò che serve prima.
-- **Scelte precedenti.** Uno spazio, un file o un modello creato prima delle aggiunte conserva tutto ciò che aveva: i suoi livelli sono letti come erano intesi allora, comprese le aggiunte che portavano, e un avvio rapido attiva quelle aggiunte con i suoi livelli.
+- **Proposto.** Emettere fatture propone **Solleciti di pagamento**, **Carnet**, **Pass ospiti** e **Impaginazione dei documenti**, e anche **Abbonamenti in fattura** se i membri Le devono denaro; ciascuna resta disattivata finché non la attiva.
+- **Serve prima.** Un'aggiunta a cui manca il livello o la funzione principale non viene applicata; una riga indica che cosa scegliere prima: l'area e il suo livello, come «Serve prima: Prenotazioni, Posti condivisi», oppure al massimo tre funzioni e quante altre ce ne sono. **Sale e compensi degli insegnanti** richiede **Lezioni e appuntamenti**.
 - **L'assistente.** Un assistente collegato può anch'esso attivare o disattivare un'aggiunta, con il suo nome; come per i livelli, Lei conferma prima la modifica nell'app.
 - **File.** Un file di spazio importato indica lo stato di ogni aggiunta; un'aggiunta sconosciuta a quest'app è conservata così com'è.
 
@@ -10658,7 +10697,7 @@ Ogni ambito parte con **Eredita la predefinita**: una convalida da parte di un q
 | **Il proprietario deve sempre validare** | Uno dei sì deve venire da un proprietario. | |
 | **La proprietà può convalidare il proprio** | La richiesta del proprietario stesso non resta in attesa di qualcun altro. Un amministratore non lo ottiene mai. | **Convalide concatenate** |
 | **Una dopo l’altra** | La seconda viene chiesta quando la prima ha detto sì. | **Convalide concatenate** |
-| **Solo oltre questo importo** | Al di sotto, l’atto si applica subito. Solo per gli ambiti di denaro. | **Convalide concatenate** |
+| **Solo oltre questo importo** | Al di sotto, l’atto si applica subito. L’importo è nella valuta dello spazio. Solo per gli ambiti di denaro. | **Convalide concatenate** |
 | **Gli admin eliminano senza validazione** / **I proprietari eliminano senza validazione** | La loro **Eliminazione prenotazione** si regola da sola e resta contrassegnata come convalidata automaticamente. Disattivata per impostazione predefinita. | |
 
 ![](assets/help/images/setup-people-validation-sheet.it.b8fa17aa9.jpg)

@@ -21,6 +21,7 @@ import 'package:deskilo/features/money/presentation/widgets/report_page_style.da
 import 'package:deskilo/features/money/presentation/widgets/report_preview.dart';
 import 'package:deskilo/features/money/presentation/widgets/setup_sample_invoice.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_document_model/deskilo_document_model.dart';
 import 'package:flutter/material.dart';
@@ -274,16 +275,19 @@ void main() {
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Consumer(
-              builder: (context, ref, _) => TextButton(
-                key: const ValueKey('go'),
-                onPressed: () => quickViewInvoice(context, ref, invoice),
-                child: const Text('go'),
-              ),
+              builder: (context, ref, _) {
+                ref.watch(currentWorkspaceProvider); // shown before its invoice is asked for
+                return TextButton(
+                  key: const ValueKey('go'),
+                  onPressed: () => quickViewInvoice(context, ref, invoice),
+                  child: const Text('go'),
+                );
+              },
             ),
           ),
         ),
       );
-      await tester.pump();
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('go')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));

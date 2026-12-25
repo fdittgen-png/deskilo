@@ -99,6 +99,32 @@ class ValidationSettingsScreen extends ConsumerWidget {
     ..invalidate(validationPoliciesProvider)
     ..invalidate(decisionOverviewProvider);
 
+  /// The rule for [eventType] as its editor opens it: what applies now, by [base], in the row [own] when there is one.
+  /// The editor starts at what is stored, so that saving one part leaves the others as they were.
+  static ValidationPolicy _draftOf(
+    ValidationPolicy base, {
+    required ValidationPolicy? own,
+    required String? eventType,
+    required String workspaceId,
+  }) =>
+      ValidationPolicy(
+        id: own?.id,
+        workspaceId: workspaceId,
+        eventType: eventType,
+        requiredCount: base.requiredCount,
+        adminsMayValidate: base.adminsMayValidate,
+        eligibleAdminIds: base.eligibleAdminIds,
+        ownerRequired: base.ownerRequired,
+        validatorScope: base.validatorScope,
+        ownerMaySelfValidate: base.ownerMaySelfValidate,
+        sequential: base.sequential,
+        minAmountCents: base.minAmountCents,
+        // never inherited: the exception is per-row and only ever
+        // means anything on the reservation_delete row.
+        autoValidateAdmin: own?.autoValidateAdmin ?? false,
+        autoValidateOwner: own?.autoValidateOwner ?? false,
+      );
+
   Future<void> _edit(
     BuildContext context,
     WidgetRef ref, {
@@ -120,19 +146,7 @@ class ValidationSettingsScreen extends ConsumerWidget {
         (eventType == null
             ? ValidationPolicy.defaults(workspace.id, null)
             : policyFor(eventType, policies));
-    final draft = ValidationPolicy(
-      id: own?.id,
-      workspaceId: workspace.id,
-      eventType: eventType,
-      requiredCount: base.requiredCount,
-      adminsMayValidate: base.adminsMayValidate,
-      eligibleAdminIds: base.eligibleAdminIds,
-      ownerRequired: base.ownerRequired,
-      // #629 — never inherited: the exception is per-row and only ever
-      // means anything on the reservation_delete row.
-      autoValidateAdmin: own?.autoValidateAdmin ?? false,
-      autoValidateOwner: own?.autoValidateOwner ?? false,
-    );
+    final draft = _draftOf(base, own: own, eventType: eventType, workspaceId: workspace.id);
     final admins = <AdminChoice>[
       for (final m in members)
         if (m.isAdmin && !m.isOwner && m.status == MemberStatus.active)
@@ -160,6 +174,7 @@ class ValidationSettingsScreen extends ConsumerWidget {
         admins: admins,
         people: people,
         ownerCount: ownerCount,
+        currency: workspace.currencyCode,
         scopesOn: scopesOn,
         chainOn: chainOn,
       ),

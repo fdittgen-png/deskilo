@@ -4,7 +4,7 @@
 // and until this test nothing compared the two.
 //
 // The repository already treats the OTHER generated tree as a hard rule:
-// `quality.yml` re-runs `build_arb` + `gen-l10n` and fails the build on
+// `quality.yml` re-runs `build_arb` + `build_l10n` and fails the build on
 // any diff (HARD RULE #4). `build_help` had no equivalent, so the two
 // generated trees sat in the same position with only one of them
 // guarded, and a guide edited without a regeneration shipped in-app help

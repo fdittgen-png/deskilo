@@ -63,6 +63,24 @@ void main() {
     }
   });
 
+  test('the additions of the MCP contract are the additions table, each with a sentence and the level it needs', () {
+    for (final id in ['preview_setup_levels', 'apply_setup_levels']) {
+      final switches = {
+        for (final MapEntry(:key, :value) in (_operation(id)['input'] as Map<String, dynamic>).entries)
+          if ((value as Map)['type'] == 'boolean') key: value['description'] as String,
+      };
+      expect(switches.keys, [for (final a in setupAdditions) a.id], reason: id);
+      for (final a in setupAdditions) {
+        final asksALevel = setupLevels[a.process]!.first.id != a.needs;
+        expect(
+          switches[a.id],
+          asksALevel ? contains('needs ${a.process.name} at ${a.needs}') : isNot(contains('needs')),
+          reason: '$id.${a.id}',
+        );
+      }
+    }
+  });
+
   test('an assistant may name only the steps anyone may mark, never one '
       'holding a credential', () {
     expect(_values(_operation('mark_setup_step'), 'step'), [

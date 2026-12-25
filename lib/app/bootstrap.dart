@@ -12,6 +12,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../core/l10n/app_language.dart';
 import '../core/l10n/context_l10n.dart';
 import '../core/theme/app_spacing.dart';
 import '../core/ui/kit/kit_metrics.dart';
@@ -106,12 +107,16 @@ class _BootRecoveryAppState extends State<BootRecoveryApp> {
   }
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    localizationsDelegates: AppLocalizations.localizationsDelegates,
-    supportedLocales: AppLocalizations.supportedLocales,
-    home: _BootRecoveryScreen(
-      failed: widget.boot.state.value == BootState.failed,
+  Widget build(BuildContext context) => AppLanguage(
+    builder: (context, locale) => MaterialApp(
+      debugShowCheckedModeBanner: false,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: locale,
+      builder: (context, child) => LanguageNotice(child: child ?? const SizedBox.shrink()),
+      home: _BootRecoveryScreen(
+        failed: widget.boot.state.value == BootState.failed,
+      ),
     ),
   );
 }

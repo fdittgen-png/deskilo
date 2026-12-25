@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import '../core/backend/backend_settings.dart';
+import '../core/l10n/app_language.dart';
 import '../core/l10n/context_l10n.dart';
 import '../features/profile/presentation/screens/server_choice_screen.dart';
 import '../features/workspace/domain/workspace_feature.dart';
@@ -50,19 +51,22 @@ class _ServerChoiceAppState extends State<ServerChoiceApp> {
   }
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    onGenerateTitle: (context) =>
-        context.l10n.appTitle,
-    localizationsDelegates: const [
-      AppLocalizations.delegate,
-      GlobalMaterialLocalizations.delegate,
-      GlobalWidgetsLocalizations.delegate,
-      GlobalCupertinoLocalizations.delegate,
-    ],
-    supportedLocales: AppLocalizations.supportedLocales,
-    theme: DeskiloTheme.light(),
-    darkTheme: DeskiloTheme.dark(),
-    home: ServerChoiceScreen(onChosen: _choose),
+  Widget build(BuildContext context) => AppLanguage(
+    builder: (context, locale) => MaterialApp(
+      debugShowCheckedModeBanner: false,
+      onGenerateTitle: (context) => context.l10n.appTitle,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: locale,
+      theme: DeskiloTheme.light(),
+      darkTheme: DeskiloTheme.dark(),
+      builder: (context, child) => LanguageNotice(child: child ?? const SizedBox.shrink()),
+      home: ServerChoiceScreen(onChosen: _choose),
+    ),
   );
 }

@@ -1,0 +1,20 @@
+{
+ "roomKindNone": "Aucun type",
+ "roomKindAny": "Toutes les salles",
+ "roomKindNew": "Nouveau type",
+ "serviceLevelNone": "Aucun niveau",
+ "serviceLevelNew": "Nouveau niveau",
+ "serviceRoomKindUnmetAppointment": "Aucune salle de ce type : ce rendez-vous ne peut pas être réservé.",
+ "serviceRoomKindUnmetClass": "Pas encore de salle de ce type.",
+ "serviceRoomKindChoose": "Choisir un type de salle",
+ "serviceSupplyLine": "Lieu de prestation : {place}",
+ "sessionTeacherAccount": "Compte",
+ "sessionTeacherAccountNone": "Aucun compte",
+ "sessionTeacherAccountHint": "Avec un compte, la personne retrouve les cours qu’elle donne parmi ses propres cours.",
+ "sessionTeacherAccountChange": "Modifier",
+ "sessionTeacherAccountChoose": "Choisir un membre",
+ "sessionTeacherAccountNobody": "Aucun membre actif qui ne soit déjà intervenant.",
+ "sessionTeacherAccountTakeBack": "Retirer le lien",
+ "sessionTeacherAccountTakeBackAsk": "{name} ne voit plus ces cours parmi les siens. Les relevés confirmés pour cette personne restent les siens.",
+ "sessionTeacherAccountUnknown": "Cette personne n’est plus un membre actif. Choisissez quelqu’un d’autre."
+}

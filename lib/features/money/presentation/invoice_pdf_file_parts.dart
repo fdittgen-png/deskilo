@@ -2,10 +2,8 @@
 import 'dart:typed_data';
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/l10n/context_l10n.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/invoice_national_mentions.dart' show creditReasonLine;
 import '../domain/invoice_pdf.dart';
@@ -13,20 +11,17 @@ import '../domain/invoice_report.dart';
 import 'period_label.dart';
 import 'report_strings_l10n.dart' show reportStringsOf;
 
-/// The words the invoice PDF prints, resolved in the document's language:
-/// [l10n] and [localeName] when the caller names one (#3673, the
-/// customer's), else the interface's.
+/// The words the invoice PDF prints, in the document's language: [l10n] and
+/// its [localeName], never the interface's.
 InvoicePdfStrings invoicePdfStringsOf(
-  BuildContext context,
   Invoice invoice, {
   required String settledIn,
   required bool development,
-  AppLocalizations? l10n,
-  String? localeName,
+  required AppLocalizations l10n,
+  required String localeName,
 }) {
-  final words = l10n ?? context.l10n;
-  final printLocale =
-      localeName ?? Localizations.maybeLocaleOf(context)?.toString();
+  final words = l10n;
+  final printLocale = localeName;
   final dateFormat = DateFormat.yMMMd(printLocale);
   final voidedAt = invoice.voidedAt;
   final voidedLabel = voidedAt == null
@@ -88,21 +83,18 @@ InvoicePdfStrings invoicePdfStringsOf(
 /// #837 — every appended invoice keeps its OWN issue date and period;
 /// only the stamp is about where it went.
 List<InvoiceAnnex> invoiceAnnexesOf(
-  BuildContext context,
   Invoice invoice,
   List<Invoice> annexInvoices,
   DateFormat dateFormat, {
-  AppLocalizations? l10n,
-  String? localeName,
+  required AppLocalizations l10n,
+  required String localeName,
 }) => [
   for (final source in annexInvoices)
     (
       invoice: source,
       dateLabel: dateFormat.format(source.issuedAt),
-      periodLabel: localeName == null
-          ? invoicePeriodLabel(context, source)
-          : invoicePeriodLabelOf(localeName, source),
-      watermark: (l10n ?? context.l10n).invoicePdfSettledIn(invoice.number),
+      periodLabel: invoicePeriodLabelOf(localeName, source),
+      watermark: l10n.invoicePdfSettledIn(invoice.number),
     ),
 ];
 

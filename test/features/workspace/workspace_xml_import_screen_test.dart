@@ -357,7 +357,7 @@ void main() {
     final local = FakeLocalSetupRepository();
     await local.saveSetupJourney(
       'ws-1',
-      answers: const SetupAnswers(organised: true),
+      answers: const SetupAnswers({'organised'}),
       levels: const {},
       expectedVersion: null,
       requestId: 'earlier',
@@ -389,7 +389,7 @@ void main() {
     expect(find.text('Workspace imported.'), findsOneWidget);
     final journey = (await local.setupJourney('ws-1'))!;
     expect(journey.version, 2, reason: 'one save, against version 1');
-    expect(journey.answers, const SetupAnswers(issueInvoices: true));
+    expect(journey.answers, const SetupAnswers({'issue_invoices'}));
     expect(journey.levels, {SetupProcess.money: 'invoices'});
   });
 
@@ -416,7 +416,7 @@ void main() {
     expect(find.text('Workspace imported.'), findsOneWidget);
     final sent = workspace.imports.single;
     expect((sent.countryCode, sent.currencyCode, sent.timezone), ('FR', 'EUR', 'Europe/Paris'));
-    expect(sent.profile?.answers, const SetupAnswers(issueInvoices: true));
+    expect(sent.profile?.answers, const SetupAnswers({'issue_invoices'}));
     expect(await local.setupJourney('ws-1'), isNull, reason: 'the journey went with the settings, not saved apart');
     expect(workspace.flagWrites, isEmpty, reason: 'no feature written apart');
   });

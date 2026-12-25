@@ -30,6 +30,7 @@ String biUnitLabel(AppLocalizations l10n, String unit) =>
 String biDateBasisLabel(AppLocalizations l10n, KpiDateBasis basis) =>
     switch (basis) {
       KpiDateBasis.reservationTime => l10n.biEditorBasisReservationTime,
+      KpiDateBasis.sessionTime => l10n.biEditorBasisSessionTime,
       KpiDateBasis.invoiceMonth => l10n.biEditorBasisInvoiceMonth,
       KpiDateBasis.paymentMatchedAt => l10n.biEditorBasisPaymentMatched,
       KpiDateBasis.paymentReportedPaid => l10n.biEditorBasisReportedPaid,

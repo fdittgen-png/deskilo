@@ -109,6 +109,8 @@ String _latestExportBody() {
 /// Tables with a member or user column that `export_my_data` does not
 /// return, and why each is right to leave out.
 const Map<String, String> _notExported = {
+  'session_practitioner_accounts': 'who linked a teacher to the person\'s account, and since when: kept for the server\'s own rule '
+      'on client records; the classes the person gives are read as their own, and the notice of the link is in their account',
   // #4735 M3 -- the person's meetings belong to their account, not to a business.
   'me_meeting_guests': 'in export_my_personal_data_v1 (meeting_invitations)',
   // #4735 M2 -- the person's calendar address: the hash of a secret nobody can read back, and what it shows.

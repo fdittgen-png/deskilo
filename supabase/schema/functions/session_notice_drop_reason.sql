@@ -21,6 +21,15 @@ begin
   if p_n.kind = 'session_pass_ending' then
     return public.session_pass_ending_drop_reason(p_n);
   end if;
+  if p_n.kind = 'session_teacher_account' then
+    return case when exists (select 1 from public.session_practitioners p
+                              where p.workspace_id = p_n.workspace_id and p.id = (p_n.facts ->> 'practitioner_id')::uuid
+                                and p.member_id = p_n.member_id) is distinct from (p_n.facts ->> 'linked')::boolean
+                  or exists (select 1 from public.session_notices n
+                              where n.workspace_id = p_n.workspace_id and n.kind = p_n.kind and n.member_id = p_n.member_id
+                                and n.facts ->> 'practitioner_id' = p_n.facts ->> 'practitioner_id' and n.revision > p_n.revision)
+                then 'superseded' end;
+  end if;
   if p_n.room_reservation_id is not null then
     return public.session_room_notice_drop_reason(p_n);
   end if;

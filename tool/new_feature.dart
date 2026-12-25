@@ -130,7 +130,7 @@ String _leftToDo(FeatureRequest request, String statements) {
   final sections = [
     'Left to do',
     '1. Translate these eight strings (test/i18n/arb_identical_test.dart is red until then), then run\n'
-        '   dart run tool/build_arb.dart && flutter gen-l10n\n'
+        '   dart run tool/build_arb.dart && dart run tool/build_l10n.dart\n'
         '${translations.join('\n')}',
     '2. The Demo scenario: complete this entry and put it before the closing brace of _scenarios in\n'
         '   test/core/demo/demo_scenarios_test.dart. Use _state for something the seeds hold. A house other than the\n'

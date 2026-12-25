@@ -110,6 +110,7 @@ const Map<String, List<String>> _viewers = {
   'session_request_declined': [],
   'session_room_moved': [],
   'session_room_reserved': [],
+  'session_teacher_account': [],
   'session_join_request': ['manageReservations', 'manageServices'],
   'session_place_offered': [],
   'session_reminder': [],

@@ -8,6 +8,7 @@ import 'package:deskilo/features/money/domain/bank/reconciliation_report.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/presentation/bank_reconciliation_words.dart';
+import 'package:deskilo/features/money/presentation/document_pictures.dart';
 import 'package:deskilo/features/money/presentation/letter_doc_pdf.dart';
 import 'package:deskilo/features/money/presentation/printed_design.dart';
 import 'package:deskilo/features/money/presentation/report_defaults.dart';
@@ -112,7 +113,7 @@ void main() {
           : banded;
       final result = await tester.runAsync(
         () => letterPdfOf(
-          captured!,
+          DocumentPictures(captured!),
           (
             report: rendered,
             title: name,

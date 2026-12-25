@@ -6,5 +6,5 @@ CREATE OR REPLACE FUNCTION public.bi_report_dimensions()
  IMMUTABLE
  SET search_path TO 'public'
 AS $function$
-  select array['level', 'resource']::text[];
+  select array['level', 'resource', 'service', 'room', 'weekday', 'hour', 'practitioner']::text[];
 $function$

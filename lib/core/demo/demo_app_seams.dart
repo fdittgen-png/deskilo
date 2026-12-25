@@ -10,7 +10,13 @@ import '../../app/desk_members/demo_client_record_disposal.dart'
     show clientRecordDisposalFromDemo, clientRecordHoldsFromDemo;
 import '../../app/desk_members/demo_client_records.dart' show clientRecordsFromDemo;
 import '../../app/desk_members/demo_employment.dart' show employmentFromDemo;
-import '../../app/session_wiring.dart' show placeClassSpansFromDemo, planClassInRoomFromApp, sessionRoomPlacesFromApp;
+import '../../app/session_wiring.dart'
+    show
+        placeClassSpansFromDemo,
+        planClassInRoomFromApp,
+        serviceDepositsFromApp,
+        serviceRoomKindsFromApp,
+        sessionRoomPlacesFromApp;
 import '../../app/space_rental/place_rate_card.dart' show openPlaceRateCardFromApp;
 import '../../app/space_rental/rentable_places.dart' show rentOutPlacesFromApp;
 import '../../app/space_rental/rented_rooms_way.dart' show openRentedRoomsFromApp;
@@ -37,6 +43,8 @@ import 'seed/demo_session_facts.dart' show demoStudioDaliaMemberId;
 /// channel, printer, layouts and the business it prints for. The audience and the active settings are wired beside
 /// this list in demo_space_routing.dart, whose imports already reach them.
 final List<Override> demoAppSeams = [
+  serviceDepositsFromApp, // whether a service asks a deposit of its own
+  serviceRoomKindsFromApp, // the kinds of rooms a service chooses from
   sessionRoomPlacesFromApp, // #4690 the places a class room may be
   // #4690 1b in place of placeClassSpansFromApp: the classes on placed rooms from the Demo's own timetable
   placeClassSpansFromDemo,

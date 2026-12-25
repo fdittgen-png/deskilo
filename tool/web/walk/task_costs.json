@@ -7,8 +7,7 @@
         "orders \"Tea cup\"": { "typed": 1, "chosen": 1 },
         "orders \"Glass carafe\"": { "typed": 1, "chosen": 1, "pressed": 1 },
         "orders \"Serving tray\"": { "typed": 1, "chosen": 1, "pressed": 1 },
-        "keeps the order and opens it": { "pressed": 2, "pages": 2 },
-        "sends it": { "pressed": 1 }
+        "saves the order and marks it as sent": { "pressed": 1, "pages": 1 }
       }
     },
     "The goods arrived.": {
@@ -21,7 +20,7 @@
       "aim": { "typed": 1, "pressed": 3 },
       "steps": {
         "records the supplier's bill": { "typed": 1, "pressed": 2, "sheets": 1 },
-        "opens the bill": { "pressed": 2, "pages": 2 },
+        "opens the bill from the order": { "pressed": 1, "pages": 1 },
         "sends the bill for approval": { "pressed": 1 },
         "approves the bill alone": { "pressed": 1 },
         "records that it is paid": { "pressed": 2, "sheets": 1 }

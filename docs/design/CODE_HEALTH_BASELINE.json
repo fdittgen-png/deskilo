@@ -170,7 +170,7 @@
 
       "money -> profile": 9,
 
-      "money -> workspace": 137,
+      "money -> workspace": 136,
 
       "plan -> money": 3,
 
@@ -725,8 +725,7 @@
     {"id":"lib/features/directory/presentation/messenger/message_actions_sheet.dart#showMessageActions(BuildContext context,WidgetRef ref,MessageRef message,{bool forwarding,Future<void> Function()? onDelete,VoidCallback? onChanged,VoidCallback? onInfo})","cog":2,"cyc":3,"len":39,"params":7},
     {"id":"lib/features/editor/presentation/widgets/seat_properties_sheet.dart#showSeatPropertiesSheet(BuildContext context,WidgetRef ref,{required String levelId,required FloorPlan plan,required Seat seat})","cog":39,"cyc":20,"len":217,"params":5},
     {"id":"lib/features/editor/presentation/widgets/space_properties_sheet.dart#showSpacePropertiesSheet(BuildContext context,{required String title,required String nameLabel,required String name,required bool bookable,required int priceCents,required String keyPrefix})","cog":6,"cyc":6,"len":95,"params":7},
-    {"id":"lib/features/events/presentation/screens/validation_settings_screen.dart#ValidationSettingsScreen._edit(BuildContext context,WidgetRef ref,{required String? eventType,required String label})","cog":18,"cyc":26,"len":91,"params":4},
-    {"id":"lib/features/events/presentation/widgets/policy_editor_sheet.dart#PolicyEditorSheetState.build(BuildContext context)","cog":21,"cyc":15,"len":227,"params":1},
+    {"id":"lib/features/events/presentation/widgets/policy_editor_sheet.dart#PolicyEditorSheetState.build(BuildContext context)","cog":21,"cyc":15,"len":217,"params":1},
     {"id":"lib/features/kiosk/presentation/widgets/kiosk_act_sheet.dart#showKioskActSheet(BuildContext context,{required String targetName,required BookingGranularity granularity,required DateTime now,required NfcUidReader reader,required bool nfcEnabled,QrScanWidgetBuilder? scanBuilder,BookingRefusal? Function(SpaceActChoice choice)? refusalOf,String Function(BookingRefusal refusal)? refusalTextOf,bool explainNoCamera})","cog":0,"cyc":1,"len":40,"params":10},
     {"id":"lib/features/mcp/application/assistant_setup.dart#AssistantSetup.new.derive({required String workspaceId,required IdentityBindingStatus? identity,required DatabaseCapabilities? capabilities,required McpPolicy? policy,required List<McpConnectionInfo>? connections,required bool featureOn,required bool canConfigure,required bool canManageIntegrations})","cog":32,"cyc":28,"len":104,"params":8},
     {"id":"lib/features/mcp/application/connect_checklist.dart#ConnectChecklist.new.derive({required McpAccessStatus status,required DatabaseCapabilities? capabilities,required DateTime now,bool isOperator,bool canManageIntegrations,bool workspaceOn})","cog":45,"cyc":39,"len":198,"params":6},
@@ -761,7 +760,6 @@
     {"id":"lib/features/money/domain/swiss_qr_bill_pdf.dart#swissQrBillPage({required SwissQrBill bill,required SwissQrBillStrings strings,required pw.Font baseFont,required pw.Font boldFont})","cog":12,"cyc":8,"len":274,"params":4},
     {"id":"lib/features/money/domain/vat_declaration_report.dart#vatDeclarationReportData({required VatDeclaration declaration,required TaxReferenceSet reference,required String workspaceName,required String vatId,required String countryCode,required String disclaimer,required String statusLabel,required String Function(double) rate,String Function(VatDeclarationLine line)? lineNote,required String Function(int) money,required String Function(DateTime) date})","cog":10,"cyc":8,"len":53,"params":11},
     {"id":"lib/features/money/domain/vat_report.dart#buildVatReport(Iterable<Invoice> invoices,{required DateTime start,required DateTime end,required String zeroCategory,required TaxReferenceSet reference,required DateTime Function(DateTime instant) dayOf,Map<String, InvoiceMatch> matches,Map<String, List<TaxPointPayment>> instalments,VatTaxPointBasis basis})","cog":15,"cyc":11,"len":89,"params":9},
-    {"id":"lib/features/money/presentation/invoice_einvoice_actions.dart#sendEInvoice(BuildContext context,WidgetRef ref,Invoice invoice,{required InvoiceParty seller,required InvoiceParty buyer,required String iban,required String workspaceId,String environment,String destination,String provider})","cog":8,"cyc":6,"len":64,"params":10},
     {"id":"lib/features/money/presentation/invoice_journey.dart#InvoiceJourney.of({required Invoice invoice,required InvoiceMatch? match,required ({int count, DateTime last})? reminder,required DunningRules rules,required BusinessMoment at,InvoiceJourneyFacts facts,String replacedByNumber})","cog":9,"cyc":16,"len":63,"params":7},
     {"id":"lib/features/money/presentation/report_design_actions.dart#exportReportDesign(BuildContext context,WidgetRef ref,{required ReportKind kind,required String language,required String workspaceName,required ReportBands bands,required DateTime exportedAt})","cog":3,"cyc":3,"len":37,"params":7},
     {"id":"lib/features/money/presentation/report_layout_design_actions.dart#exportReportLayout(BuildContext context,WidgetRef ref,{required ReportKind kind,required String language,required String workspaceName,required String layoutXml,required DateTime exportedAt,Map<String, String> texts})","cog":3,"cyc":3,"len":34,"params":8},
