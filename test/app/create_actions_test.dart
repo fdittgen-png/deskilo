@@ -193,6 +193,19 @@ void main() {
     expect(ids, ['new-invoice', 'new-quote', 'new-order', 'new-project']);
   });
 
+  testWidgets('whoever buys starts a new supplier, with either function that has suppliers and not without both', (tester) async {
+    for (final (functions, offered) in const [
+      ({WorkspaceFeature.purchases}, true),
+      ({WorkspaceFeature.supplyExpenses}, true),
+      (<WorkspaceFeature>{}, false),
+    ]) {
+      final ids = await _offered(tester, functions: functions, rights: const {WorkspacePermission.managePurchases});
+      expect(ids.contains('new-supplier'), offered, reason: '$functions');
+    }
+    final without = await _offered(tester, functions: const {WorkspaceFeature.purchases}, rights: const {WorkspacePermission.viewFinances});
+    expect(without, isNot(contains('new-supplier')), reason: 'the right is missing');
+  });
+
   testWidgets('who holds no right is offered nothing', (tester) async {
     expect(await _offered(tester, functions: WorkspaceFeature.values.toSet(), rights: const {}), isEmpty);
   });

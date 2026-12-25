@@ -37,6 +37,16 @@ Future<DemoMoney> pumpServices(
   return money;
 }
 
+/// Opens "More" of the service's sheet, where the place of supply stands.
+Future<void> _openMore(WidgetTester tester) async {
+  final more = find.byKey(const ValueKey('services-more'));
+  await tester.ensureVisible(more);
+  await tester.pump();
+  await tester.tap(find.descendant(of: more, matching: find.text('More')));
+  await tester.pump();
+  await tester.pump(const Duration(seconds: 1));
+}
+
 void main() {
   testWidgets('the catalog lists every service with price, inactive marked',
       (tester) async {
@@ -295,6 +305,7 @@ void main() {
 
     await tester.tap(find.text('Coffee'));
     await tester.pumpAndSettle();
+    await _openMore(tester);
     final field = find.byKey(const ValueKey('supply-class-field'));
     await tester.ensureVisible(field);
     expect(find.text('Connected with the premises'), findsOneWidget,
@@ -338,9 +349,9 @@ void main() {
     await tester.enterText(find.widgetWithText(TextField, 'Name'), 'Day pass');
     await tester.enterText(find.widgetWithText(TextField, 'Price'), '2.50');
     if (expectShown != null) {
-      final field = find.byKey(const ValueKey('supply-class-field'));
-      await tester.ensureVisible(field);
-      expect(find.text(expectShown), findsOneWidget);
+      // closed, with one line that says the value
+      expect(find.byKey(const ValueKey('supply-class-field')), findsNothing);
+      expect(find.text('Place of supply: $expectShown'), findsOneWidget);
     }
     final save = find.byKey(const ValueKey('services-save'));
     await tester.ensureVisible(save);
@@ -374,6 +385,7 @@ void main() {
     await pumpVatServices(tester, flags: const {'placeBooking': false});
     await tester.tap(find.byKey(const ValueKey('services-new')));
     await tester.pumpAndSettle();
+    await _openMore(tester);
     final field = find.byKey(const ValueKey('supply-class-field'));
     await tester.ensureVisible(field);
     await tester.tap(field);
@@ -392,10 +404,13 @@ void main() {
 
     await tester.tap(find.text('Coffee'));
     await tester.pumpAndSettle();
+    await _openMore(tester);
     final field = find.byKey(const ValueKey('supply-class-field'));
     await tester.ensureVisible(field);
     expect(find.text('Connected with the premises'), findsOneWidget,
         reason: 'the class it was saved with, not the new default');
+    await tester.ensureVisible(find.byKey(const ValueKey('services-save')));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('services-save')));
     await tester.pumpAndSettle();
 
@@ -422,6 +437,7 @@ void main() {
     await tester.tap(find.text('Coffee'));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
+    await _openMore(tester);
     final unknown = find.byKey(const ValueKey('supply-class-unknown'));
     await tester.ensureVisible(unknown);
     expect(unknown, findsOneWidget);

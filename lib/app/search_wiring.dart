@@ -219,8 +219,7 @@ List<SearchSource> _sources(BuildContext context, WidgetRef ref) {
     if (money && readsInvoices) _InvoiceSource(ref, l10n.invoicingColInvoice),
     ...customerSearchSources(context, ref),
     if (wsId != null &&
-        features.contains(_F.supplyExpenses) &&
-        features.contains(_F.purchases) &&
+        suppliersOpenWith(features) &&
         perms.any({_P.viewFinances, _P.managePurchases}.contains))
       _SupplierSource(ref, wsId, l10n.purchasesSupplier),
     ...recordSearchSources(context, ref),

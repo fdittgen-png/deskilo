@@ -44,5 +44,22 @@
   "purchaseOrderHereNotSent": "L'ordine è salvato, ma non è stato segnato come inviato. Lo segni qui come inviato, poi registri la consegna.",
   "@purchaseOrderHereNotSent": {
     "description": "Goods already here: the order was saved, marking it as sent failed (purchaseOrderHereNotSent)"
+  },
+  "purchaseOrderSaveSent": "Salva e segna come inviato",
+  "@purchaseOrderSaveSent": {
+    "description": "Order form: the button beside Save that saves and marks the order as sent (purchaseOrderSaveSent)"
+  },
+  "purchaseOrderSavedNotSent": "La bozza è salvata, ma non è stata segnata come inviata. {reason}",
+  "@purchaseOrderSavedNotSent": {
+    "description": "Order form: the draft was saved, marking it as sent was refused; {reason} is a whole sentence (purchaseOrderSavedNotSent)",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSendAgain": "Prema «Segna come inviato» per riprovare.",
+  "@purchaseOrderSendAgain": {
+    "description": "The reason after purchaseOrderSavedNotSent when none is known: what to press (purchaseOrderSendAgain)"
   }
 }

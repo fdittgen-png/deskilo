@@ -2,7 +2,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/l10n/context_l10n.dart';
+import '../../../core/l10n/app_language.dart';
 import '../../../l10n/app_localizations.dart';
 import '../providers/workspace_providers.dart';
 
@@ -27,7 +27,7 @@ String? referenceLocale(WidgetRef ref, BuildContext context) {
   final workspace = ref.read(currentWorkspaceProvider).value;
   final chosen = workspace?.defaultLocale.trim() ?? '';
   if (chosen.isNotEmpty) return chosen;
-  return Localizations.maybeLocaleOf(context)?.toString();
+  return readerLocaleOf(context)?.toString();
 }
 
 /// #1179 — the translations a baked-in reference label is written with.
@@ -36,12 +36,13 @@ String? referenceLocale(WidgetRef ref, BuildContext context) {
 /// Ana · 14 Sept" carries a translated noun as well as a formatted
 /// date, and both are frozen into the message. This resolves the same
 /// language [referenceLocale] picks, falling back to the reader's own
-/// whenever the workspace names a language the app does not ship.
-AppLocalizations referenceL10n(WidgetRef ref, BuildContext context) {
-  final mine = context.l10n;
-  final name = referenceLocale(ref, context);
-  if (name == null || name.isEmpty) return mine;
-  final locale = Locale(name.split(RegExp('[_-]')).first);
-  if (!AppLocalizations.delegate.isSupported(locale)) return mine;
-  return lookupAppLocalizations(locale);
+/// whenever the workspace names a language the app does not ship. Throws when
+/// that language cannot be fetched: the label is stored, so it is not written
+/// in another one. [ref] and [context] are read before the wait.
+Future<AppLocalizations> referenceL10n(WidgetRef ref, BuildContext context) {
+  final name = referenceLocale(ref, context) ?? '';
+  final locale = Locale(name.isEmpty ? 'en' : name.split(RegExp('[_-]')).first);
+  return name.isNotEmpty && AppLocalizations.delegate.isSupported(locale)
+      ? loadAppLocalizations(locale)
+      : readerWords(context);
 }

@@ -5,11 +5,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
-import 'app_localizations_de.dart';
+import 'app_localizations_de.dart' deferred as in_de;
 import 'app_localizations_en.dart';
-import 'app_localizations_es.dart';
-import 'app_localizations_fr.dart';
-import 'app_localizations_it.dart';
+import 'app_localizations_es.dart' deferred as in_es;
+import 'app_localizations_fr.dart' deferred as in_fr;
+import 'app_localizations_it.dart' deferred as in_it;
 
 // ignore_for_file: type=lint
 
@@ -7392,6 +7392,12 @@ abstract class AppLocalizations {
   /// **'booked time'**
   String get biBasisReservationTime;
 
+  /// What places a class in a period of the analysis: the time the class itself starts, on an export
+  ///
+  /// In en, this message translates to:
+  /// **'time of the class'**
+  String get biBasisSessionTime;
+
   /// Shown as a text in capacity evidence (workspace).
   ///
   /// In en, this message translates to:
@@ -8114,6 +8120,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'by time booked'**
   String get biEditorBasisReservationTime;
+
+  /// The same in the report editor, after the name of a figure
+  ///
+  /// In en, this message translates to:
+  /// **'by time of the class'**
+  String get biEditorBasisSessionTime;
 
   /// #2580 BI report editor
   ///
@@ -27001,6 +27013,18 @@ abstract class AppLocalizations {
   /// **'{actor} asks for a substitute for {service}'**
   String eventSessionSubstituteLine(String actor, String service);
 
+  /// notice: the reader was linked to a teacher; name is the teacher shown
+  ///
+  /// In en, this message translates to:
+  /// **'You are now the practitioner {name}: these classes stand under your own'**
+  String eventSessionTeacherLinked(String name);
+
+  /// notice: the link of the reader to a teacher was taken back
+  ///
+  /// In en, this message translates to:
+  /// **'You are no longer linked to the practitioner {name}'**
+  String eventSessionTeacherUnlinked(String name);
+
   /// #3510 the alert that a settlement report waits for review
   ///
   /// In en, this message translates to:
@@ -27396,6 +27420,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Substitute for a session'**
   String get eventTypeSessionSubstitute;
+
+  /// type of the notice that a person was linked to a teacher, or no longer is
+  ///
+  /// In en, this message translates to:
+  /// **'Your account as a teacher'**
+  String get eventTypeSessionTeacherAccount;
 
   /// #3510 the alert that a settlement report waits for review
   ///
@@ -44295,6 +44325,12 @@ abstract class AppLocalizations {
   /// **'DesKilo is available in the languages below. A device set to any other language shows it in {fallback}.'**
   String languageAvailableHint(String fallback);
 
+  /// The same line while the language is fetched again.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading {language} …'**
+  String languageBeingFetched(String language);
+
   /// #713 - language name in the format picker
   ///
   /// In en, this message translates to:
@@ -44396,6 +44432,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Swedish'**
   String get languageNameSV;
+
+  /// One line above the page: the app is shown in English because the person's language could not be fetched. The button beside it says Try again.
+  ///
+  /// In en, this message translates to:
+  /// **'DesKilo could not be loaded in {language}. For now you see it in English.'**
+  String languageNotFetched(String language);
 
   /// Language option that follows the device locale instead of an override
   ///
@@ -63887,6 +63929,24 @@ abstract class AppLocalizations {
   /// **'Save the draft'**
   String get purchaseOrderSave;
 
+  /// Order form: the button beside Save that saves and marks the order as sent (purchaseOrderSaveSent)
+  ///
+  /// In en, this message translates to:
+  /// **'Save and mark as sent'**
+  String get purchaseOrderSaveSent;
+
+  /// Order form: the draft was saved, marking it as sent was refused; {reason} is a whole sentence (purchaseOrderSavedNotSent)
+  ///
+  /// In en, this message translates to:
+  /// **'The draft is saved, but it was not marked as sent. {reason}'**
+  String purchaseOrderSavedNotSent(String reason);
+
+  /// The reason after purchaseOrderSavedNotSent when none is known: what to press (purchaseOrderSendAgain)
+  ///
+  /// In en, this message translates to:
+  /// **'Press \"Mark as sent\" to try again.'**
+  String get purchaseOrderSendAgain;
+
   /// #3307 purchase order e-mail
   ///
   /// In en, this message translates to:
@@ -73323,6 +73383,24 @@ abstract class AppLocalizations {
   /// **'Your role'**
   String get rolesYourRole;
 
+  /// a service that needs no kind of room: the first choice of its list
+  ///
+  /// In en, this message translates to:
+  /// **'Any room'**
+  String get roomKindAny;
+
+  /// the last choice of the kinds of rooms, and the title of the question for its name
+  ///
+  /// In en, this message translates to:
+  /// **'New kind'**
+  String get roomKindNew;
+
+  /// a room without a kind: the first choice of its list
+  ///
+  /// In en, this message translates to:
+  /// **'No kind'**
+  String get roomKindNone;
+
   /// #2575 rented room offer
   ///
   /// In en, this message translates to:
@@ -74916,7 +74994,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Classes and appointments"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'lesson, timetable, yoga'**
+  /// **'lesson, timetable, yoga, teacher, kind of room'**
   String get searchWordsFunctionSessions;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Renting out spaces"; words a person would type, not a translation
@@ -75114,7 +75192,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Appointments: deposit (% of the price)"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'down payment, prepayment'**
+  /// **'down payment, prepayment, forfeited deposit'**
   String get searchWordsSettingSessionsAppointmentDepositPercent;
 
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Classes: booking opens (days before)"; words a person would type, not a translation
@@ -75519,6 +75597,18 @@ abstract class AppLocalizations {
   /// **'Service charge settlement — {supplier}'**
   String serviceChargeSettlementOf(String supplier);
 
+  /// the last choice of the levels, and the title of the question for its name
+  ///
+  /// In en, this message translates to:
+  /// **'New level'**
+  String get serviceLevelNew;
+
+  /// a service without a level: the first choice of its list
+  ///
+  /// In en, this message translates to:
+  /// **'No level'**
+  String get serviceLevelNone;
+
   /// #2833 the service sheet: the terms a public price is compared by
   ///
   /// In en, this message translates to:
@@ -75699,11 +75789,35 @@ abstract class AppLocalizations {
   /// **'The end is on or after the start.'**
   String get servicePromoUntilBeforeFrom;
 
+  /// button beside the sentence that no room has the kind of a service
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a room kind'**
+  String get serviceRoomKindChoose;
+
+  /// on an appointment whose kind of room no room in use has
+  ///
+  /// In en, this message translates to:
+  /// **'No room of this kind: this appointment cannot be booked.'**
+  String get serviceRoomKindUnmetAppointment;
+
+  /// on a class or a course whose kind of room no room in use has
+  ///
+  /// In en, this message translates to:
+  /// **'No room of this kind yet.'**
+  String get serviceRoomKindUnmetClass;
+
   /// Shown as a text in services screen (money), and 1 other place. Placeholders: {count} (int). The number is not a count: it is a bare figure before a phrase that never changes with the number, so the sentence has no noun to inflect. [not a count: count]
   ///
   /// In en, this message translates to:
   /// **'{count} in stock'**
   String serviceStockCount(int count);
+
+  /// the closed line of a service: where it is taxed; place is the name of the choice
+  ///
+  /// In en, this message translates to:
+  /// **'Place of supply: {place}'**
+  String serviceSupplyLine(String place);
 
   /// Label of the activate/deactivate switch in the edit sheet
   ///
@@ -79413,6 +79527,60 @@ abstract class AppLocalizations {
   /// **'Your request for a substitute was sent. You remain the practitioner of this session until a planner changes it.'**
   String get sessionSubstituteSent;
 
+  /// label: the member account a practitioner is linked to
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get sessionTeacherAccount;
+
+  /// button: choose another account for the practitioner, or none
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get sessionTeacherAccountChange;
+
+  /// title of the list of members to link to a practitioner
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a member'**
+  String get sessionTeacherAccountChoose;
+
+  /// what linking a practitioner to an account does
+  ///
+  /// In en, this message translates to:
+  /// **'With an account, the person finds the classes they give under their own classes.'**
+  String get sessionTeacherAccountHint;
+
+  /// the list of members to link is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No active member who is not a practitioner already.'**
+  String get sessionTeacherAccountNobody;
+
+  /// the practitioner is linked to no member
+  ///
+  /// In en, this message translates to:
+  /// **'No account'**
+  String get sessionTeacherAccountNone;
+
+  /// button and title: the practitioner is linked to no member any more
+  ///
+  /// In en, this message translates to:
+  /// **'Take the link back'**
+  String get sessionTeacherAccountTakeBack;
+
+  /// the question before a link is taken back; name is the member
+  ///
+  /// In en, this message translates to:
+  /// **'{name} no longer sees these classes under their own. Statements confirmed for them stay theirs.'**
+  String sessionTeacherAccountTakeBackAsk(String name);
+
+  /// refusal: the chosen member has left the business
+  ///
+  /// In en, this message translates to:
+  /// **'This person is no longer an active member. Choose somebody else.'**
+  String get sessionTeacherAccountUnknown;
+
   /// said after a teacher agreed to be named
   ///
   /// In en, this message translates to:
@@ -80712,13 +80880,13 @@ abstract class AppLocalizations {
   /// #2574 maker-checker settings
   ///
   /// In en, this message translates to:
-  /// **'A payment of at least this amount cannot be recorded by the person who approved the bill it pays. 0 switches the rule off.'**
+  /// **'A payment of at least this amount cannot be recorded by the person who approved the bill it pays. An amount in another currency counts at the exchange rate another person recorded for it; otherwise another person records the payment. 0 switches the rule off.'**
   String get settingHintPurchasePaymentChecker;
 
   /// #2574 maker-checker settings
   ///
   /// In en, this message translates to:
-  /// **'Below this amount a person who holds the right may decide what is their own: approve a supplier bill they drafted or sent, release it when it is held, apply a credit note they captured, and pay, offset or reverse the payment of their own reimbursement. Apart from the approval of a bill, only amounts in the business\'s own currency are measured. 0 keeps the rule that another person decides. Rejecting one\'s own always takes another person. Whoever is the only one who can decide is not held up by this rule; each such decision is recorded.'**
+  /// **'Below this amount whoever has the right may decide what is their own: approve a supplier bill they drafted or sent, release it when it is held, apply a credit note they captured, and pay, offset or reverse the payment of their own reimbursement. An amount in another currency counts at the exchange rate another person recorded for it; otherwise another person decides. 0 keeps the rule that another person decides. Rejecting one\'s own always takes another person. Whoever is the only one who can decide is not held up by this rule; each such decision is recorded.'**
   String get settingHintPurchaseSingleApproval;
 
   /// #2863 supplier lookup
@@ -107132,7 +107300,10 @@ class _AppLocalizationsDelegate
 
   @override
   Future<AppLocalizations> load(Locale locale) {
-    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+    final inMemory = loadedAppLocalizations(locale);
+    return inMemory != null
+        ? SynchronousFuture<AppLocalizations>(inMemory)
+        : loadAppLocalizations(locale);
   }
 
   @override
@@ -107143,25 +107314,69 @@ class _AppLocalizationsDelegate
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
-AppLocalizations lookupAppLocalizations(Locale locale) {
-  // Lookup logic when only language code is specified.
-  switch (locale.languageCode) {
-    case 'de':
-      return AppLocalizationsDe();
-    case 'en':
-      return AppLocalizationsEn();
-    case 'es':
-      return AppLocalizationsEs();
-    case 'fr':
-      return AppLocalizationsFr();
-    case 'it':
-      return AppLocalizationsIt();
-  }
+/// The languages in memory (tool/build_l10n.dart). English is part of the
+/// program, the others are entered when they are first asked for.
+final Map<String, AppLocalizations> _inMemory = <String, AppLocalizations>{
+  'en': AppLocalizationsEn(),
+};
 
-  throw FlutterError(
-    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-    'an issue with the localizations generation tool. Please file an issue '
-    'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
-  );
+/// Runs before each fetch in a test; null in the app.
+Future<void> Function(String languageCode)? _beforeFetch;
+
+/// The strings in the language of [locale], fetched when they are not in memory
+/// yet. Throws when they cannot be fetched; the next call then asks again.
+Future<AppLocalizations> loadAppLocalizations(Locale locale) async {
+  final language = locale.languageCode;
+  final known = _inMemory[language];
+  if (known != null) return known;
+  if (!AppLocalizations.delegate.isSupported(locale)) throw _unsupported(locale);
+  await _beforeFetch?.call(language);
+  final AppLocalizations fetched;
+  switch (language) {
+    case 'de':
+      await in_de.loadLibrary();
+      fetched = in_de.AppLocalizationsDe();
+    case 'es':
+      await in_es.loadLibrary();
+      fetched = in_es.AppLocalizationsEs();
+    case 'fr':
+      await in_fr.loadLibrary();
+      fetched = in_fr.AppLocalizationsFr();
+    case 'it':
+      await in_it.loadLibrary();
+      fetched = in_it.AppLocalizationsIt();
+    default:
+      throw _unsupported(locale);
+  }
+  return _inMemory[language] = fetched;
 }
+
+/// The strings in the language of [locale] when they are in memory, else null:
+/// for a place that cannot wait and has something to say without them.
+AppLocalizations? loadedAppLocalizations(Locale locale) =>
+    _inMemory[locale.languageCode];
+
+/// The strings in the language of [locale], at once. For tests, which have
+/// every language in memory before they begin; the app waits with
+/// [loadAppLocalizations].
+@visibleForTesting
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  final known = _inMemory[locale.languageCode];
+  if (known != null) return known;
+  if (!AppLocalizations.delegate.isSupported(locale)) throw _unsupported(locale);
+  throw StateError('"$locale" is not in memory: loadAppLocalizations waits for it.');
+}
+
+/// Leaves English alone in memory, as when the web app starts. [beforeFetch]
+/// then runs before each fetch: what it throws is a fetch that fails, what it
+/// waits for is a slow one.
+@visibleForTesting
+void forgetFetchedLanguages({
+  Future<void> Function(String languageCode)? beforeFetch,
+}) {
+  _inMemory.removeWhere((language, _) => language != 'en');
+  _beforeFetch = beforeFetch;
+}
+
+FlutterError _unsupported(Locale locale) =>
+    FlutterError('The app has no strings in "$locale".');

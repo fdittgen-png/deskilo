@@ -4,10 +4,12 @@
 // else can or the amount is below what the business lets one person decide. What was decided alone is recorded once.
 import 'dart:convert';
 
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart'
+    show AccountingAmount, Currencies, FxRate, RoundingPolicy, convert;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
+import '../purchase_exchange_rates.dart';
 import '../purchase_maker_tracking.dart';
 import 'demo_purchase_book.dart';
 import 'demo_purchases_domain.dart';
@@ -29,9 +31,9 @@ typedef DemoDecisionFacts = ({
   DateTime now,
 });
 
-/// One step on what is the actor's own: the right it asks for ([also] a second one), the amount the limit is compared
-/// with (null: none lifts it) in [currency] (null: the bare number, as for the approval of a bill).
-typedef DemoOwnStep = ({String right, String? also, int? amountCents, String? currency});
+/// One step on what is the actor's own: the right it asks for ([also] a second one) and the amount the limit is compared
+/// with, in the currency of the business (null: nothing says how large it is, or none lifts the rule).
+typedef DemoOwnStep = ({String right, String? also, int? amountCents});
 
 /// What is recorded when the step was taken alone.
 typedef DemoSoleRecord = ({
@@ -50,7 +52,8 @@ const _invoice = 'issueInvoices';
 const _namesShown = 5;
 
 /// The rule on one's own, over the Demo's purchases and who made them.
-mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements PurchaseDecisionReads {
+mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseExchangeRates, DemoPurchaseMakerTracking
+    implements PurchaseDecisionReads {
   /// Who can decide, read at the moment of the decision. Null (a test that wires none): nothing is anybody's own.
   Future<DemoDecisionFacts> Function(String workspaceId)? decisionFacts;
 
@@ -63,6 +66,29 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
   /// Who approved each bill, for the rule on who records its payment.
   final Map<String, String> billDecider = {};
 
+  /// The rate from [currency] into the business's own by which a limit measures the actor: the one recorded with the
+  /// document [purchaseId], when somebody else recorded it; null otherwise. The books use the rate whoever wrote it.
+  FxRate? _rateForLimit(String purchaseId, String currency) {
+    final held = exchangeRates[purchaseId]?.fxRate;
+    final recorder = rateRecorder[purchaseId];
+    if (held == null || recorder == null || recorder == actor()) return null;
+    return held.base == currency && held.quote == functionalCurrency ? held : null;
+  }
+
+  bool _isOurs(String currency) => currency.isEmpty || currency == functionalCurrency;
+
+  /// [cents] of the document [purchaseId], which is in [currency], as a limit measures the actor by them: as they are in
+  /// the business's own currency, otherwise at the rate somebody else recorded; null without one. The server's
+  /// purchase_amount_functional.
+  int? inOurCurrency(String purchaseId, int cents, String currency) {
+    if (_isOurs(currency)) return cents;
+    final rate = _rateForLimit(purchaseId, currency);
+    return rate == null ? null : convert(AccountingAmount(currency, cents), rate, RoundingPolicy.halfUp).minor;
+  }
+
+  /// [units], as a setting of the business keeps an amount, in the smallest unit of its currency.
+  int limitMinor(int units) => units * Currencies.minorPerMajor(functionalCurrency);
+
   List<DemoDecider> _others(DemoDecisionFacts facts, DemoOwnStep step) => [
     for (final p in facts.people)
       if (p.id != actor() && p.rights.contains(step.right) && (step.also == null || p.rights.contains(step.also))) p,
@@ -73,11 +99,7 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
     if (!mine.contains(step.right) || (step.also != null && !mine.contains(step.also))) return null;
     if (_others(facts, step).isEmpty) return OwnDecisionRule.sole;
     final cents = step.amountCents;
-    // the limit is in the business's own currency: a foreign amount is not measured against it
-    final measured = step.currency == null || step.currency!.isEmpty || step.currency == functionalCurrency;
-    if (cents != null && measured && cents < facts.limitUnits * Currencies.minorPerMajor(functionalCurrency)) {
-      return OwnDecisionRule.limit;
-    }
+    if (cents != null && cents < limitMinor(facts.limitUnits)) return OwnDecisionRule.limit;
     return facts.practises ? OwnDecisionRule.testSide : null;
   }
 
@@ -132,12 +154,15 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
 
   /// The approval or the rejection of the bill [d] when the actor captured or sent it.
   DemoOwnStep? billStep(PurchaseDetail d, {required bool approve}) => isDemoMaker(d.summary.id)
-      ? (right: _approve, also: null, amountCents: approve ? d.grossCents : null, currency: null)
+      ? (right: _approve, also: null, amountCents: approve ? _grossOf(d) : null)
       : null;
+
+  /// What the document [d] comes to in the currency of the business; null when no rate counts.
+  int? _grossOf(PurchaseDetail d) => inOurCurrency(d.summary.id, d.grossCents, d.summary.currency);
 
   /// The application of the credit note [d], or the tax stated on the approved bill [d], when the actor captured it.
   DemoOwnStep? creditStep(PurchaseDetail d) => isDemoMaker(d.summary.id)
-      ? (right: _approve, also: null, amountCents: d.grossCents, currency: d.summary.currency)
+      ? (right: _approve, also: null, amountCents: _grossOf(d))
       : null;
 
   /// Who may apply a note recorded for the approved bill [d], asked before the note is written; null for every other
@@ -150,12 +175,12 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
     final rights = facts?.people.where((p) => p.id == actor()).firstOrNull?.rights;
     final decides = mayDecide?.call(workspaceId) != false && (rights == null || rights.contains(_approve));
     if (facts == null) return CreditNoteRule(decides: decides, anyAmount: decides);
-    final step = (right: _approve, also: null, amountCents: null, currency: s.currency);
-    final ours = s.currency.isEmpty || s.currency == functionalCurrency;
+    const step = (right: _approve, also: null, amountCents: null);
     return CreditNoteRule(
       decides: decides,
       anyAmount: _rule(facts, step) != null,
-      belowCents: ours ? facts.limitUnits * Currencies.minorPerMajor(functionalCurrency) : 0,
+      // a note in another currency has the rate of the person who records it, which does not count for them
+      belowCents: _isOurs(s.currency) ? limitMinor(facts.limitUnits) : 0,
       waits: _waits(facts, step),
     );
   }
@@ -172,22 +197,25 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
   /// A payment of the claim [o] (its reversal, or its offset when [offset]) when it is owed to the actor. The amount is
   /// the whole claim, so that a payment in parts is judged as one.
   DemoOwnStep? claimStep(PurchaseObligation o, {bool offset = false}) => _mine(o)
-      ? (right: _pay, also: offset ? _invoice : null, amountCents: o.amountCents, currency: o.currency)
+      ? (right: _pay, also: offset ? _invoice : null, amountCents: _amountOf(o))
       : null;
+
+  /// The whole of [o] in the currency of the business; null when no rate counts.
+  int? _amountOf(PurchaseObligation o) => inOurCurrency(o.purchaseId, o.amountCents, o.currency);
 
   /// The release of the held payable [o] when the actor captured or sent its bill.
   DemoOwnStep? releaseStep(PurchaseObligation o) => isDemoMaker(o.purchaseId)
-      ? (right: _approve, also: null, amountCents: o.amountCents, currency: o.currency)
+      ? (right: _approve, also: null, amountCents: _amountOf(o))
       : null;
 
   /// The payment of the supplier's payable [o] when the actor approved it and the business wants another person to
-  /// record payments from its size on; no amount lifts that.
+  /// record payments from its size on; no amount lifts that, and a payable without a rate that counts is large.
   Future<DemoOwnStep?> supplierPaymentStep(String workspaceId, PurchaseObligation o) async {
     if (o.creditorKind != CreditorKind.supplier || billDecider[o.purchaseId] != actor()) return null;
     final units = (await decisionFacts?.call(workspaceId))?.checkerUnits ?? 0;
-    return units > 0 && o.amountCents >= units * Currencies.minorPerMajor(functionalCurrency)
-        ? (right: _pay, also: null, amountCents: null, currency: null)
-        : null;
+    if (units <= 0) return null;
+    final amount = _amountOf(o);
+    return amount == null || amount >= limitMinor(units) ? (right: _pay, also: null, amountCents: null) : null;
   }
 
   /// [o] as the actor reads it: whether it is owed to them, and what they may do with their own.
@@ -215,13 +243,13 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
   Future<bool> decidesBillsAlone(String workspaceId) async {
     final facts = await decisionFacts?.call(workspaceId);
     return facts != null &&
-        _rule(facts, (right: _approve, also: null, amountCents: null, currency: null)) == OwnDecisionRule.sole;
+        _rule(facts, (right: _approve, also: null, amountCents: null)) == OwnDecisionRule.sole;
   }
 
   /// Whether the amount below which one person decides their own can be offered: to who may change it, while the
-  /// settings are used, and only where it would help, so not for a document in another [currency].
-  bool _maySetLimit(DemoDecisionFacts facts, Set<String> rights, String currency) =>
-      facts.settingsOn && rights.contains('manageBilling') && (currency.isEmpty || currency == functionalCurrency);
+  /// settings are used, and only where it would help, so not for a document nobody can measure.
+  bool _maySetLimit(DemoDecisionFacts facts, Set<String> rights, PurchaseDetail d) =>
+      facts.settingsOn && rights.contains('manageBilling') && _grossOf(d) != null;
 
   @override
   Future<PurchaseDecisionState> decision(String workspaceId, String purchaseId) async {
@@ -247,10 +275,10 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
       rule: rule,
       canApprove: can,
       canReject: !credit && decides && (own == null || (rule?.recorded ?? false)),
-      maySetLimit: own != null && decides && _maySetLimit(facts!, rights!, credit ? s.currency : ''),
+      maySetLimit: own != null && decides && _maySetLimit(facts!, rights!, d),
       waits: can || facts == null
           ? noDecisionWaits
-          : _waits(facts, (right: _approve, also: null, amountCents: null, currency: null)),
+          : _waits(facts, (right: _approve, also: null, amountCents: null)),
       live: rule == OwnDecisionRule.testSide ? _waits(facts!, own!) : noDecisionWaits,
       history: history,
     );

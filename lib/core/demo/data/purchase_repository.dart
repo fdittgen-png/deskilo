@@ -437,6 +437,9 @@ class FakePurchaseRepository extends DemoPurchaseBook
     pending: d.summary.state == PurchaseState.pending,
     credit: d.summary.kind == PurchaseKind.creditNote,
     withdrawn: const {PurchaseState.cancelled, PurchaseState.rejected}.contains(d.summary.state),
+    stateWire: d.summary.stateWire.isEmpty ? d.summary.state.name : d.summary.stateWire,
+    grossCents: d.summary.grossCents,
+    currency: d.summary.currency,
     lines: [
       for (final l in d.lines)
         MatchBillLine(

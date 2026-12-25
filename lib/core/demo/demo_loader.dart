@@ -16,7 +16,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../browser/page_reload.dart';
+import '../l10n/app_language.dart';
 import '../l10n/context_l10n.dart';
+import '../locale/locale_controller.dart';
 import 'demo_persona.dart';
 import 'demo_runtime.dart' deferred as runtime;
 
@@ -60,8 +62,18 @@ bool demoNeedsReload(WidgetRef ref, Object error) =>
 /// through [persona] when one is named. The entry sheet calls it before
 /// anything is committed, so a Demo that cannot start changes nothing.
 Future<void> startDemoSession(WidgetRef ref, DemoPersona? persona) async {
-  await ref.read(demoLibraryLoaderProvider)();
+  await _loadForDemo(ref);
   runtime.startDemoSession(ref, persona);
+}
+
+/// Fetches what a Demo session is built from: its library, and the language its
+/// places and goods are named in. Without that language they are in English.
+Future<void> _loadForDemo(WidgetRef ref) async {
+  // As the app knows it now: it is shown in this language already. A choice that was not read is not waited for, and the
+  // device's language stands in.
+  final chosen = ref.read(localeControllerProvider).value;
+  await ref.read(demoLibraryLoaderProvider)();
+  await fetchFirstLanguage(chosen);
 }
 
 /// The Demo environment around [child], once its library is fetched.
@@ -82,10 +94,17 @@ class DemoGate extends ConsumerStatefulWidget {
 }
 
 class _DemoGateState extends ConsumerState<DemoGate> {
-  late Future<void> _load = ref.read(demoLibraryLoaderProvider)();
+  late Future<void> _load = _loadForGate();
+
+  /// The Demo's library, and the device's language. No provider is read for the language a person chose: the container
+  /// here is the live app's, and the app's start has fetched that one.
+  Future<void> _loadForGate() async {
+    await ref.read(demoLibraryLoaderProvider)();
+    await fetchFirstLanguage(null);
+  }
 
   void _retry() {
-    final again = ref.read(demoLibraryLoaderProvider)();
+    final again = _loadForGate();
     setState(() {
       _load = again;
     });
@@ -158,20 +177,23 @@ class _GateFrame extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    localizationsDelegates: const [
-      AppLocalizations.delegate,
-      GlobalMaterialLocalizations.delegate,
-      GlobalWidgetsLocalizations.delegate,
-      GlobalCupertinoLocalizations.delegate,
-    ],
-    supportedLocales: AppLocalizations.supportedLocales,
-    theme: DeskiloTheme.light(),
-    darkTheme: DeskiloTheme.dark(),
-    // No navigator: the address the visitor arrived on belongs to the Demo's
-    // own router, which takes it once the library is there. A `home` would
-    // make this frame try that address itself and report it as unknown.
-    builder: (context, _) => Scaffold(body: child),
+  Widget build(BuildContext context) => AppLanguage(
+    builder: (context, locale) => MaterialApp(
+      debugShowCheckedModeBanner: false,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: locale,
+      theme: DeskiloTheme.light(),
+      darkTheme: DeskiloTheme.dark(),
+      // No navigator: the address the visitor arrived on belongs to the Demo's
+      // own router, which takes it once the library is there. A `home` would
+      // make this frame try that address itself and report it as unknown.
+      builder: (context, _) => Scaffold(body: LanguageNotice(child: child)),
+    ),
   );
 }

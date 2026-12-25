@@ -46,6 +46,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xml/xml.dart';
 
+import '../../helpers/document_words.dart';
 import '../../helpers/pdf_geometry.dart';
 import '../../helpers/real_async.dart';
 
@@ -272,7 +273,7 @@ void main() {
     );
 
     // ── 3. the PDF: its data states the measure and the amounts, and it prints ──
-    final strings = documentStringsOf(
+    final strings = documentWords(
       invoiceDocumentLocaleOf(
         invoice,
         country: workspace.countryCode,
@@ -305,7 +306,7 @@ void main() {
     // ── 4. the structured invoices: the CII a Factur-X embeds, and the UBL ──
     final seller = sellerOf(invoice, workspace);
     final buyer = buyerOf(invoice, workspace);
-    String cii(Invoice i) => facturXmlOf(
+    Future<String> cii(Invoice i) => facturXmlOf(
       ref,
       i,
       seller: sellerOf(i, workspace),
@@ -335,7 +336,7 @@ void main() {
     );
     expect(seller.country, 'FR');
     expect(buyer.name, isNotEmpty);
-    final c = XmlDocument.parse(cii(invoice));
+    final c = XmlDocument.parse(await cii(invoice));
     expect(_one(c, 'BilledQuantity'), '1.5');
     expect(_attr(c, 'BilledQuantity', 'unitCode'), 'HUR');
     expect(_one(c, 'ChargeAmount'), '80.00');
@@ -370,7 +371,7 @@ void main() {
       isNotNull,
       reason: 'a credit note is due the day it is issued',
     );
-    final cc = XmlDocument.parse(cii(credit));
+    final cc = XmlDocument.parse(await cii(credit));
     expect(_one(cc, 'TypeCode'), '381');
     expect(_one(cc, 'BilledQuantity'), '0.5');
     expect(_one(cc, 'LineTotalAmount'), '40.00');
@@ -407,7 +408,7 @@ void main() {
     );
 
     // ── 6. a later change of the business's tax rate leaves the issued invoice as it was ──
-    final ciiBefore = cii(invoice);
+    final ciiBefore = await cii(invoice);
     final ublBefore = ubl(invoice);
     final dataBefore = dataOf(invoice).toString();
     final money = fixture.space(DemoSpaceKey.freelancer).money;
@@ -422,7 +423,7 @@ void main() {
     });
     expect(reread.lines.single.exactFacts!.amounts.taxMinor, 2400);
     expect(reread.lines.single.vatPercent, 20);
-    expect(cii(reread), ciiBefore);
+    expect(await cii(reread), ciiBefore);
     expect(ubl(reread), ublBefore);
     expect(dataOf(reread).toString(), dataBefore);
   });

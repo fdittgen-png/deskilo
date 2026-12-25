@@ -64,6 +64,7 @@ begin
     execute format('alter table public.%I enable trigger user', v_t);
   end loop;
   update public.session_teacher_placements set placed_at = placed_at - interval '1 hour' where workspace_id = pg_temp.u(101);
+  update public.session_practitioner_accounts set linked_at = linked_at - interval '1 hour' where workspace_id = pg_temp.u(101);
 end $f$;
 -- An hour later, person n hands the appointment of customer c to a practitioner: who gives it then, or the refusal
 create function pg_temp.hand(n int, p_req int, c int, p_practitioner uuid) returns text language plpgsql as $f$
@@ -266,6 +267,9 @@ select is(pg_temp.hand(3, 943, 10, pg_temp.nils()) || ' ' || coalesce(pg_temp.wa
 update public.session_practitioners set member_id = null where id = pg_temp.u(502);
 select is(concat_ws(' ', pg_temp.way(2, 4), pg_temp.way(2, 5), pg_temp.way(2, 11)), '', 'Rita, no longer linked, reads none of them');
 update public.session_practitioners set member_id = pg_temp.u(202) where id = pg_temp.u(502);
+-- the link stands as it did before: what a link made anew counts for is said in 899_account_since
+update public.session_practitioner_accounts a set linked_at = p.created_datetime - interval '30 days'
+  from public.session_practitioners p where p.id = a.practitioner_id and a.practitioner_id = pg_temp.u(502);
 
 -- ── the table is the server's own ──
 select is(pg_temp.run_as(n, 'select count(*)::text from public.session_teacher_placements'), 'ERR 42501', who || ' cannot read it')

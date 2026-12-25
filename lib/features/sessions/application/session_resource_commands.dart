@@ -19,6 +19,9 @@ enum SessionResourceProblem {
   /// #4800 -- the member is already a practitioner: one practitioner per member (session_practitioners_one_member).
   memberTaken,
 
+  /// The member chosen as a practitioner's account is not an active member of the business.
+  accountUnknown,
+
   /// #4801 -- another manager changed it since it was read: nothing was saved, it is read again.
   changed,
 
@@ -60,6 +63,16 @@ class SessionResourceCommands {
   Future<SessionRefused<SessionResourceProblem>?> agreeToBeNamed(String workspaceId, String id) =>
       _do('agree to be named failed', () => _repository.agreeToBeNamed(workspaceId, id));
 
+  /// Links the practitioner [id] to the member [memberId], or takes the link back when it is null; answers the account they
+  /// have now with their new revision, or what was refused.
+  Future<({PractitionerAccount? saved, SessionRefused<SessionResourceProblem>? refused})> setPractitionerAccount(
+      String workspaceId, String id, {required String? memberId, required int expectedRevision}) async {
+    PractitionerAccount? saved;
+    final refused = await _do('set the account of a practitioner failed', () async => saved = await _repository
+        .setPractitionerAccount(workspaceId, id, memberId: memberId, expectedRevision: expectedRevision));
+    return (saved: refused == null ? saved : null, refused: refused);
+  }
+
   Future<SessionRefused<SessionResourceProblem>?> _do(String message, Future<Object?> Function() action) async {
     Object? refused;
     final problem = await guardSave(
@@ -73,6 +86,7 @@ class SessionResourceCommands {
         _ when serverErrorCode(e) == PgCode.uniqueViolation && _names(e, _oneMemberIndex) =>
           SessionResourceProblem.memberTaken.name,
         _ when serverErrorCode(e) == PgCode.uniqueViolation => SessionResourceProblem.nameTaken.name,
+        _ when _accountProblems[serverErrorDetails(e)] != null => _accountProblems[serverErrorDetails(e)]!.name,
         _ when serverErrorCode(e) == DkCode.dko05 => SessionResourceProblem.changed.name,
         _ => SessionResourceProblem.failed.name,
       },
@@ -80,6 +94,12 @@ class SessionResourceCommands {
     return problem == null ? null : SessionRefused(SessionResourceProblem.values.byName(problem), refused);
   }
 }
+
+/// What the server's detail says of an account that cannot be linked (1366).
+const _accountProblems = {
+  'account_taken': SessionResourceProblem.memberTaken,
+  'account_unknown': SessionResourceProblem.accountUnknown,
+};
 
 /// The unique index of one practitioner per member (1065).
 const _oneMemberIndex = 'session_practitioners_one_member';

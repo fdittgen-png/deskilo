@@ -296,7 +296,7 @@ Sie möchten die Bestätigungen der Reihe nach einholen, damit die zweite Person
 
 - Die nächste Validierung wird erbeten, sobald die vorherige durch ist, und der Validierungsverlauf nummeriert jeden Schritt.
 - Es ist langsamer; nutzen Sie es, wenn die Reihenfolge zählt.
-- Bei Geldregeln können Sie zusätzlich **Nur über diesem Betrag** festlegen: Kleinere Beträge gelten sofort.
+- Bei Geldregeln können Sie zusätzlich **Nur über diesem Betrag** festlegen: Kleinere Beträge gelten sofort. Der Betrag steht in der Währung Ihres Raums, mit deren Nachkommastellen. Ein Text, der kein Betrag ist, wird nicht gespeichert.
 
 **Siehe auch:** [Erforderliche Validierungen](help:user.validation.required-count)
 

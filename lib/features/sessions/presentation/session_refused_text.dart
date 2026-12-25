@@ -27,6 +27,7 @@ String sessionResourceRefusalText(
 }) => switch (refused.reason) {
   SessionResourceProblem.nameTaken => nameTaken,
   SessionResourceProblem.memberTaken => l10n.sessionPractitionerMemberTaken,
+  SessionResourceProblem.accountUnknown => l10n.sessionTeacherAccountUnknown,
   SessionResourceProblem.changed => l10n.sessionResourceChanged,
   SessionResourceProblem.failed => _failed(l10n, refused.error),
 };

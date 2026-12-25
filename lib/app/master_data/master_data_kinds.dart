@@ -138,7 +138,8 @@ enum MasterDataKind {
     MasterDataGroup.partners,
     Routes.moneySuppliers,
     Icons.storefront_outlined,
-    [WorkspaceFeature.supplyExpenses],
+    [],
+    anyOf: supplierFeatures,
   ),
   supplierContactRoles(
     MasterDataGroup.partners,
@@ -241,7 +242,7 @@ enum MasterDataKind {
     [WorkspaceFeature.multiSite],
   );
 
-  const MasterDataKind(this.group, this.route, this.icon, this.features);
+  const MasterDataKind(this.group, this.route, this.icon, this.features, {this.anyOf = const []});
 
   final MasterDataGroup group;
 
@@ -251,6 +252,9 @@ enum MasterDataKind {
 
   /// Every feature the route's guard asks.
   final List<WorkspaceFeature> features;
+
+  /// The functions that share the screen: one of them is enough. Empty where [features] says it all.
+  final List<WorkspaceFeature> anyOf;
 
   /// The kind's name, as its screen is titled.
   String title(AppLocalizations l10n) => switch (this) {
@@ -336,7 +340,7 @@ enum MasterDataKind {
     Set<WorkspacePermission> held,
   ) => this == spaceRentalFees
       ? seesRentedOut(featureOn, held)
-      : features.every(featureOn) && mayOpen(route, held);
+      : features.every(featureOn) && (anyOf.isEmpty || anyOf.any(featureOn)) && mayOpen(route, held);
 }
 
 /// The kinds whose screens open for this person in this business, in order.

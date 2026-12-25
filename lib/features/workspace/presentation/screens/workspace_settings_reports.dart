@@ -84,6 +84,8 @@ class WorkspaceSettingsReports {
   Future<void> exportWorkspaceReport() async {
     final context = this.context;
     final l10n = context.l10n;
+    // the report is this business's, whatever is shown once its facts are read
+    final business = ref.read(currentWorkspaceProvider).value?.id;
     await host.runTool('workspace report export failed', () async {
         await readDocumentPolicies(ref); // #3742 — the template and rules, read
         await warmLetterDocProviders(ref, 'workspace');
@@ -91,10 +93,11 @@ class WorkspaceSettingsReports {
         // #496 — the workspace report prints in the workspace's own
         // language chain (no member involved).
         final language = resolveMemberReportLanguage(ref);
-        final docL10n = l10nForLanguage(language);
+        final docL10n = await wordsForThisBusiness(ref, language, of: business);
+        if (docL10n == null || !context.mounted) return;
         // #3680 — the workspace's facts as read, awaited.
         final facts = await readWorkspaceFacts(ref, docL10n);
-        if (!context.mounted) return;
+        if (!context.mounted || ref.read(currentWorkspaceProvider).value?.id != business) return;
         final data = workspaceReportData(
             reportStringsFor(context, l10n: docL10n, localeName: language),
             facts, reference: requireWorkspaceTaxReference(ref));

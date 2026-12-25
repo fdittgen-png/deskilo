@@ -7,6 +7,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_kit.dart' show FormGap;
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -102,19 +103,19 @@ class SupplyClassField extends ConsumerWidget {
   final SupplyClass value;
   final ValueChanged<SupplyClass> onChanged;
 
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final regime = vatRegimeFromWire(
-      ref.watch(currentWorkspaceProvider).value?.vatRegime,
-    );
+  /// Whether the business of [ref] chooses a place of supply at all.
+  static bool _asked(WidgetRef ref) {
     final enabled = ref.watch(enabledFeaturesSyncProvider);
-    if (!asksSupplyClass(
-      vatRegistered: regime == VatRegime.vatRegistered,
+    return asksSupplyClass(
+      vatRegistered: vatRegimeFromWire(ref.watch(currentWorkspaceProvider).value?.vatRegime) == VatRegime.vatRegistered,
       classifies: enabled.contains(WorkspaceFeature.supplyClassification),
       booksPlaces: enabled.contains(WorkspaceFeature.placeBooking),
-    )) {
-      return const SizedBox.shrink();
-    }
+    );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!_asked(ref)) return const SizedBox.shrink();
     final l10n =
         context.l10n;
     // #4441 — a class this app does not know is shown as such and kept: it
@@ -149,10 +150,38 @@ class SupplyClassField extends ConsumerWidget {
   /// The classes a person may choose: never one this app does not know.
   static const _offered = [SupplyClass.property, SupplyClass.general];
 
+  /// The name of [supply] as the choice shows it.
   static String _label(AppLocalizations l10n, SupplyClass supply) =>
       switch (supply) {
         SupplyClass.property => l10n.supplyClassProperty,
         SupplyClass.general => l10n.supplyClassGeneral,
         SupplyClass.unknown => l10n.supplyClassUnknown,
       };
+}
+
+/// The place of supply behind "More": closed, with one line that says its value, since it is derived and seldom changed.
+/// Nothing where [SupplyClassField] asks nothing.
+class SupplyClassMore extends ConsumerWidget {
+  const SupplyClassMore({super.key, required this.value, required this.onChanged});
+
+  final SupplyClass value;
+  final ValueChanged<SupplyClass> onChanged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!SupplyClassField._asked(ref)) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    return ExpansionTile(
+      key: const ValueKey('services-more'),
+      title: Text(l10n.featureMore),
+      subtitle: Text(l10n.serviceSupplyLine(SupplyClassField._label(l10n, value))),
+      tilePadding: EdgeInsets.zero,
+      expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // room for the label, which stands above the field's line
+        const FormGap.small(),
+        SupplyClassField(key: const ValueKey('services-supply-class-field'), value: value, onChanged: onChanged),
+      ],
+    );
+  }
 }

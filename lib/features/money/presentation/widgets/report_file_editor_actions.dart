@@ -5,12 +5,12 @@
 import 'package:file_selector/file_selector.dart' show XFile;
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/l10n/language_words.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../domain/invoice_pdf_template.dart';
 import '../../domain/report_kind.dart';
 import '../../domain/report_template_assembly.dart';
-import '../invoice_documents.dart' show l10nForLanguage;
 import '../report_design_actions.dart';
 import '../report_edit_history.dart' show ReportDraft;
 import '../report_layout_defaults.dart';
@@ -63,7 +63,7 @@ mixin ReportFileEditorActions on ReportTemplateEditorActions {
       template: InvoicePdfTemplate(addressWindow: widget.initial.addressWindow),
       kindId: editorDoc,
       letterStandard: true,
-      l10n: editorLang.isEmpty ? context.l10n : l10nForLanguage(editorLang),
+      l10n: editorLang.isEmpty ? context.l10n : wordsInMemory(editorLang),
       countryCode: editorBusiness.countryCode,
     );
   }
