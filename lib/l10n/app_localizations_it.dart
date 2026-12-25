@@ -41756,7 +41756,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa persona non è più attiva qui. Ne scelga un’altra oppure «Nessuno».';
 
   @override
-  String get projectsLoadAgain => 'Ricaricare il progetto';
+  String get projectsLoadAgain => 'Ricarica il progetto';
 
   @override
   String get projectsLogTime => 'Registrare come tempo fatturabile';
