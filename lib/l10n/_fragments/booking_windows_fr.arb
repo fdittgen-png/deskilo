@@ -24,7 +24,7 @@
   "@settingHintBookingCheckInLeewayMinutes": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingLabelBookingCheckInReminderLeadMinutes": "Délai du rappel d'enregistrement",
+  "settingLabelBookingCheckInReminderLeadMinutes": "Le rappel d'enregistrement précède le début de",
   "@settingLabelBookingCheckInReminderLeadMinutes": {
     "description": "#2486 settings: Setting label."
   },
@@ -32,7 +32,7 @@
   "@settingHintBookingCheckInReminderLeadMinutes": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingLabelBookingCheckInReminderLookaheadDays": "Horizon du rappel d'enregistrement",
+  "settingLabelBookingCheckInReminderLookaheadDays": "Un appareil prépare les rappels d'enregistrement des prochains",
   "@settingLabelBookingCheckInReminderLookaheadDays": {
     "description": "#2486 settings: Setting label."
   },
@@ -40,7 +40,7 @@
   "@settingHintBookingCheckInReminderLookaheadDays": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingLabelBookingWalkUpWindowMinutes": "Séjour sur place",
+  "settingLabelBookingWalkUpWindowMinutes": "Un séjour pris sur place dure",
   "@settingLabelBookingWalkUpWindowMinutes": {
     "description": "#2486 settings: Setting label."
   },
@@ -48,7 +48,7 @@
   "@settingHintBookingWalkUpWindowMinutes": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingLabelBookingWalkUpFloorMinutes": "Séjour sur place le plus court",
+  "settingLabelBookingWalkUpFloorMinutes": "Un séjour pris sur place dure au moins",
   "@settingLabelBookingWalkUpFloorMinutes": {
     "description": "#2486 settings: Setting label."
   },
@@ -72,7 +72,7 @@
   "@settingHintBillingMaxAdvanceDays": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingLabelDirectoryUpcomingWindowDays": "Aperçu de l'annuaire",
+  "settingLabelDirectoryUpcomingWindowDays": "L'annuaire montre qui vient dans les prochains",
   "@settingLabelDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting label."
   },
@@ -80,7 +80,7 @@
   "@settingHintDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingLabelPresenceOnlineWindowMinutes": "Fenêtre en ligne",
+  "settingLabelPresenceOnlineWindowMinutes": "Une personne est considérée en ligne pendant",
   "@settingLabelPresenceOnlineWindowMinutes": {
     "description": "#2486 settings: Setting label."
   },

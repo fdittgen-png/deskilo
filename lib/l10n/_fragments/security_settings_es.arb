@@ -20,7 +20,7 @@
   "@settingHintSecurityBadgeLockoutMinutes": {
     "description": "#2485 settings: Setting hint."
   },
-  "settingLabelSecurityInvitationExpiryDays": "Validez de una invitación",
+  "settingLabelSecurityInvitationExpiryDays": "Una invitación es válida durante",
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },

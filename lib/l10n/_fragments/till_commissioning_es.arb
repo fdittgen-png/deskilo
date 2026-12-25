@@ -1,5 +1,5 @@
 {
-  "settingLabelCounterTseOutageCutoffHours": "Plazo de avería de la TSE (horas)",
+  "settingLabelCounterTseOutageCutoffHours": "La caja sigue sin su TSE durante",
   "settingHintCounterTseOutageCutoffHours": "Cuánto tiempo sigue vendiendo una caja en Alemania mientras su TSE no responde, contado desde el inicio de la avería. Después, las nuevas ventas esperan a la TSE o a la decisión motivada del propietario. 48 horas es un valor por defecto del producto, no un umbral legal: haga que lo confirme un asesor fiscal.",
   "tillCommissioningTitle": "Puesta en servicio",
   "tillCommissioningCommissioned": "Puesta en servicio: las pruebas que pide este país están registradas.",

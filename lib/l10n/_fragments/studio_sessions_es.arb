@@ -158,7 +158,7 @@
   "sessionTimetableDurationRange": "De {min} a {max} minutos.",
   "sessionTimetableRefusedOn": "{words} ({day})",
   "masterDataSessionTimetableDesc": "Las clases de la semana y sus sesiones.",
-  "settingLabelSessionsBookingOpensDays": "Clases: apertura de reservas (días antes)",
+  "settingLabelSessionsBookingOpensDays": "Clases: apertura de reservas antes del inicio",
   "@settingLabelSessionsBookingOpensDays": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -166,7 +166,7 @@
   "@settingHintSessionsBookingOpensDays": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsBookingClosesMinutes": "Clases: cierre de reservas (minutos antes)",
+  "settingLabelSessionsBookingClosesMinutes": "Clases: cierre de reservas antes del inicio",
   "@settingLabelSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -174,7 +174,7 @@
   "@settingHintSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsCancelDeadlineHours": "Clases: cancelar a tiempo hasta (horas antes)",
+  "settingLabelSessionsCancelDeadlineHours": "Clases: cancelar a tiempo antes del inicio",
   "@settingLabelSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -186,7 +186,7 @@
   "@settingLabelSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingHintSessionsLateCancelCost": "credit: la sesión usada queda gastada; nothing: se devuelve.",
+  "settingHintSessionsLateCancelCost": "La sesión usada: queda gastada. Nada: se devuelve.",
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -194,9 +194,17 @@
   "@settingLabelSessionsNoShowCost": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingHintSessionsNoShowCost": "credit: la sesión usada queda gastada; nothing: se devuelve.",
+  "settingHintSessionsNoShowCost": "La sesión usada: queda gastada. Nada: se devuelve.",
   "@settingHintSessionsNoShowCost": {
     "description": "#3632 a booking rule in the settings"
+  },
+  "settingChoiceSessionsCostCredit": "La sesión usada",
+  "@settingChoiceSessionsCostCredit": {
+    "description": "a choice of the settings \"Classes: what a late cancellation costs\" and \"Classes: what a booking nobody came to costs\": the session of a card or subscription that the booking used stays spent"
+  },
+  "settingChoiceSessionsCostNothing": "Nada",
+  "@settingChoiceSessionsCostNothing": {
+    "description": "the other choice of the same two settings: the session comes back"
   },
   "settingLabelSessionsMaxPlacesPerPerson": "Clases: plazas por persona",
   "@settingLabelSessionsMaxPlacesPerPerson": {
@@ -214,7 +222,7 @@
   "@settingHintSessionsWaitingList": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsWaitingPromoteUntilMinutes": "Clases: una plaza liberada se asigna hasta (minutos antes)",
+  "settingLabelSessionsWaitingPromoteUntilMinutes": "Clases: la lista de espera deja de avanzar antes del inicio",
   "@settingLabelSessionsWaitingPromoteUntilMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
@@ -238,7 +246,7 @@
   "@settingHintSessionsMinParticipants": {
     "description": "#3632 a booking rule in the settings"
   },
-  "settingLabelSessionsMinParticipantsCheckHours": "Clases: el mínimo se comprueba (horas antes)",
+  "settingLabelSessionsMinParticipantsCheckHours": "Clases: comprobación del mínimo antes del inicio",
   "@settingLabelSessionsMinParticipantsCheckHours": {
     "description": "#3632 a booking rule in the settings"
   },

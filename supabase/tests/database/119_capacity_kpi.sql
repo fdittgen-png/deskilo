@@ -151,10 +151,12 @@ update public.workspaces
    set booking_rules = booking_rules
      || '{"open_weekdays": [1,2,3,4,5,6,7], "work_start_minutes": 0, "work_end_minutes": 1440}'
  where id = current_setting('kpi.ws')::uuid;
+-- the last Sunday of March of next year: always ahead, so that every seat is there for the whole day
 select is((public.kpi_seat_capacity(current_setting('kpi.ws')::uuid,
-            '2027-03-28'::timestamp at time zone 'Europe/Paris',
-            '2027-03-29'::timestamp at time zone 'Europe/Paris') ->> 'physical_seat_hours')::numeric,
-  230.00, 'the spring-forward day has 23 hours: 10 seats x 23');
+            y.d::timestamp at time zone 'Europe/Paris',
+            (y.d + 1)::timestamp at time zone 'Europe/Paris') ->> 'physical_seat_hours')::numeric,
+  230.00, 'the spring-forward day has 23 hours: 10 seats x 23')
+  from (select m - extract(dow from m)::int as d from (select make_date(extract(year from now())::int + 1, 3, 31) as m) x) y;
 
 -- ------------------------------------------------------ the switch
 update public.workspaces set feature_flags = feature_flags || '{"capacityKpi": false}'

@@ -1,7 +1,7 @@
 {
   "settingLabelSessionsAppointmentHoldMinutes": "Rendez-vous : durée de réservation le temps de payer l’acompte",
   "settingHintSessionsAppointmentHoldMinutes": "Le nombre de minutes pendant lesquelles un rendez-vous qui demande un acompte reste réservé le temps que la personne le paie. S’il n’est pas payé d’ici là, le créneau redevient libre et la facture d’acompte est annulée par un avoir. La réservation se termine avant la fin de l’annulation gratuite.",
-  "settingLabelSessionsAppointmentDepositPercent": "Rendez-vous : acompte (% du prix)",
+  "settingLabelSessionsAppointmentDepositPercent": "Rendez-vous : acompte, en part du prix",
   "settingHintSessionsAppointmentDepositPercent": "La part du prix d’un rendez-vous payée en acompte à la réservation ; 0 n’en demande aucun. Un acompte n’est demandé que là où le pays de l’entreprise le facture (aujourd’hui la France et le Royaume-Uni) ; ailleurs, une prestation qui en demande un ne peut pas être réservée. Une prestation peut fixer la sienne.",
   "settingLabelSessionsAppointmentMaxUnpaidDeposits": "Rendez-vous : acomptes impayés qu’une personne peut avoir",
   "settingHintSessionsAppointmentMaxUnpaidDeposits": "Le nombre de rendez-vous dont l’acompte n’est pas encore payé qu’une même personne peut avoir en même temps. Un autre est refusé tant que l’un n’est pas payé ou que sa réservation n’est pas terminée.",

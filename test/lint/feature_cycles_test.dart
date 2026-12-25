@@ -54,7 +54,7 @@ const Map<String, int> _upwardImports = {
   'profile -> directory': 1,
   'profile -> mcp': 1,
   'profile -> reservations': 4,
-  'profile -> workspace': 43,
+  'profile -> workspace': 42,
   'workspace -> directory': 21,
   'workspace -> events': 13,
   'workspace -> money': 14, // #4766 money's printing door, its settings sheets as feature sheets, the messenger's money records behind a contract

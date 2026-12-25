@@ -44,9 +44,11 @@ import 'invoicing_reads.dart';
 import 'withdrawal_notices_card.dart';
 
 /// #4094 -- the bar's title: the words and the number, or the number alone
-/// when the bar has not the width for both.
-BarTitle _numberTitle(AppLocalizations l, Invoice invoice) =>
-    BarTitle(l.invoicePageTitle(invoice.number), whenCut: invoice.number);
+/// when the bar has not the width for both. A credit note is called one.
+BarTitle _numberTitle(AppLocalizations l, Invoice invoice) => BarTitle(
+  invoice.isCreditNote ? l.creditNotePageTitle(invoice.number) : l.invoicePageTitle(invoice.number),
+  whenCut: invoice.number,
+);
 
 class InvoicePage extends ConsumerWidget {
   const InvoicePage({super.key, required this.invoiceId, this.onClose});
