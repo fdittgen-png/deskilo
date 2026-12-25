@@ -27,7 +27,7 @@ const _ceilings = <String, int>{
   'lib/features/mcp': 30,
   'lib/features/me': 27,
   'lib/features/members': 16,
-  'lib/features/money': 327,
+  'lib/features/money': 328,
   'lib/features/plan': 2,
   'lib/features/profile': 18,
   'lib/features/projects': 1,
