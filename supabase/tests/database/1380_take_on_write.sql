@@ -4,7 +4,7 @@
 -- changed since the check is refused or known; the values go after the days the business set, or with the customer, and
 -- the file brought again gets them back for the lines that were never written. Rolled back.
 begin;
-select plan(71);
+select plan(75);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-1380%s', lpad(n::text, 8, '0'))::uuid $f$;
@@ -302,6 +302,22 @@ select is(public.one_time_customer_release(pg_temp.u(101), (select id from gone)
 select is((select string_agg(concat_ws(' ', b.sha256 = repeat('1', 64), r.key, r.verdict, r.record_id = (select id from gone), r.data is null, r.remarks is null), ', ' order by b.sha256, r.line)
   from public.take_on_rows r join public.take_on_batches b on b.id = r.batch_id where b.sha256 in (repeat('1', 64), repeat('2', 64)) and b.workspace_id = pg_temp.u(101)),
   't G-1 accepted t t t, t G-2 accepted f f f, f G-1 known t t t', 'and the values of every line that brought it are gone at once, those of others not');
+-- a line with the same old key in a file that is checked and not written yet speaks of the same person
+do $d$ begin
+  perform pg_temp.brought(1, 18, 'customers', '3', '[{"key": "H-1", "company": "Passer-by"}, {"key": "H-2", "company": "Waits"}, {"key": "H-1", "company": "Twice"}]');
+  perform pg_temp.brought(1, 19, 'customers', '4', '[{"key": "H-1", "company": "Passer-by"}]');
+  perform pg_temp.applies(1, pg_temp.batch('customers', '4'));
+end $d$;
+create temp table also_gone on commit drop as select record_id id from public.take_on_rows where batch_id = pg_temp.batch('customers', '4') and line = 1;
+update public.members set one_time = true where id = (select id from also_gone);
+do $d$ begin perform public.one_time_customer_release(pg_temp.u(101), (select id from also_gone)); end $d$;
+select is((select string_agg(concat_ws(' ', r.key, r.verdict, r.record_id = (select id from also_gone), r.data is null, r.refusal ? 'message'), ', ' order by r.line)
+  from public.take_on_rows r where r.batch_id = pg_temp.batch('customers', '3')),
+  'H-1 known t t, H-2 accepted f, H-1 refused t f', 'a line with the same old key in a file not written yet is known, and what it said is gone with the person');
+select is(pg_temp.told(pg_temp.applies(1, pg_temp.batch('customers', '3'))), '3 1 1 1 0 0 applied', 'the rest of that file is written as before');
+select is(pg_temp.brought(1, 20, 'customers', '5', '[{"key": "H-1", "company": "Passer-by"}, {"key": "H-2", "company": "Waits"}]'), '2 0 0 2 0', 'a file that names both again finds them there already');
+select is((select string_agg(concat_ws(' ', key, data is null, remarks is null), ', ' order by line) from public.take_on_rows where batch_id = pg_temp.batch('customers', '5')),
+  'H-1 t t, H-2 f f', 'and keeps nothing it says about the person who left');
 update public.take_on_rows set record_id = pg_temp.u(204) where batch_id = pg_temp.batch('customers', '1') and line = 2;
 select is(pg_temp.run_as(4, format('select public.erase_my_membership(%L)::text', pg_temp.u(101))), '', 'a person leaves and erases the membership');
 select is((select concat_ws(' ', key, data is null, remarks is null) from public.take_on_rows where batch_id = pg_temp.batch('customers', '1') and line = 2), 'G-2 t t', 'the values of the person''s line are gone at once');

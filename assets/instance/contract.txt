@@ -7772,7 +7772,7 @@ routine public.take_on_decimal(p_text text, p_field text, p_decimals integer) ->
 routine public.take_on_file_guard(p_workspace uuid, p_kind text, p_rows jsonb) -> void | function | definer | volatile | exec:service_role | body:54878e5f1e8c
 routine public.take_on_guard(p_workspace uuid, p_kind text) -> void | function | definer | volatile | exec:service_role | body:294ea11ff721
 routine public.take_on_item(p_workspace uuid, p_text text, OUT item_id uuid, OUT variant_id uuid) -> record | function | definer | stable | exec:service_role | body:108bde149c47
-routine public.take_on_known(p_batch take_on_batches, p_rows uuid[]) -> void | function | definer | volatile | exec:service_role | body:c6d778f3814d
+routine public.take_on_known(p_batch take_on_batches, p_rows uuid[]) -> void | function | definer | volatile | exec:service_role | body:a50ea4e70b5c
 routine public.take_on_may(p_workspace uuid, p_kind text) -> boolean | function | definer | stable | exec:authenticated,service_role | body:e7ae1d0a274a
 routine public.take_on_money_digits(p_workspace uuid) -> integer | function | definer | stable | exec:service_role | body:f55f3507480d
 routine public.take_on_place(p_workspace uuid, p_text text, p_field text) -> uuid | function | definer | stable | exec:service_role | body:61e3541a22c9
@@ -7782,7 +7782,7 @@ routine public.take_on_rows_refill(p_batch take_on_batches, p_rows jsonb) -> voi
 routine public.take_on_rows_store(p_batch take_on_batches, p_rows jsonb) -> void | function | definer | volatile | exec:service_role | body:4dae921d8120
 routine public.take_on_run(p_row take_on_rows, p_keep boolean, OUT made uuid, OUT refusal jsonb) -> record | function | definer | volatile | exec:service_role | body:4baeb5f8f7b0
 routine public.take_on_stage_v1(p_workspace uuid, p_request_id uuid, p_kind text, p_file_name text, p_sha256 text, p_rows jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a7db55949ae0
-routine public.take_on_values_erase(p_workspace_id uuid, p_member uuid) -> void | function | definer | volatile | exec:service_role | body:8652bb343ca2
+routine public.take_on_values_erase(p_workspace_id uuid, p_member uuid) -> void | function | definer | volatile | exec:service_role | body:eaea8596765b
 routine public.take_on_values_guard(p_batch uuid) -> void | function | definer | volatile | exec:service_role | body:c2db551646d3
 routine public.take_on_values_purge() -> integer | function | definer | volatile | exec:service_role | body:5afaee87766d
 routine public.take_on_vat_rate(p_workspace uuid, p_text text) -> uuid | function | definer | stable | exec:service_role | body:29a30c3dc193

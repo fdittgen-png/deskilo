@@ -245,11 +245,15 @@ $fn$;
 revoke execute on function public.take_on_batch_held(uuid, uuid, boolean) from public, anon, authenticated;
 
 -- Marks those of the named lines as known whose key another file of the business has brought, with the record made then.
--- A file that was taken back brought nothing.
+-- A file that was taken back brought nothing. What a file says once more about a customer who has left is not kept.
 create function public.take_on_known(p_batch public.take_on_batches, p_rows uuid[])
 returns void language sql security definer set search_path = public as $fn$
-  update public.take_on_rows n set verdict = 'known', record_id = k.record_id
-    from (select distinct on (o.key) o.key, o.record_id
+  update public.take_on_rows n
+     set verdict = 'known', record_id = k.record_id,
+         data = case when not k.gone then n.data end, remarks = case when not k.gone then n.remarks end
+    from (select distinct on (o.key) o.key, o.record_id,
+                 p_batch.kind = 'customers' and not exists (select 1 from public.members m
+                                                             where m.id = o.record_id and m.status <> 'exited') gone
             from public.take_on_rows o join public.take_on_batches ob on ob.id = o.batch_id
            where o.workspace_id = p_batch.workspace_id and o.verdict = 'accepted' and o.record_id is not null
              and o.batch_id <> p_batch.id and ob.kind = p_batch.kind and ob.state <> 'undone'
@@ -799,10 +803,20 @@ end
 $cron$;
 
 -- What the files said about a customer goes with the customer, not after the days: the values and remarks of every line
--- that brought the customer or named it again. The old key and the record's id stay.
+-- that brought the customer or named it again, and of every line of another customer file with the same old key. A line of
+-- those that nobody wrote yet is known from now on, so the rest of its file goes on. The old key and the record's id stay.
 create function public.take_on_values_erase(p_workspace_id uuid, p_member uuid)
 returns void language sql security definer set search_path = public as $fn$
-  update public.take_on_rows set data = null, remarks = null where record_id = p_member and workspace_id = p_workspace_id;
+  update public.take_on_rows r
+     set data = null, remarks = null,
+         verdict = case when r.record_id is null and r.refusal is null then 'known' else r.verdict end,
+         record_id = case when r.refusal is null then coalesce(r.record_id, p_member) end,
+         refusal = (select jsonb_object_agg(e.key, e.value) from jsonb_each(r.refusal) e where e.key in ('code', 'field', 'reason', 'line'))
+    from public.take_on_batches b
+   where b.id = r.batch_id and r.workspace_id = p_workspace_id
+     and (r.record_id = p_member
+          or (b.kind = 'customers' and r.key in (select o.key from public.take_on_rows o
+                                                  where o.workspace_id = p_workspace_id and o.record_id = p_member and o.key <> '')));
 $fn$;
 revoke execute on function public.take_on_values_erase(uuid, uuid) from public, anon, authenticated;
 

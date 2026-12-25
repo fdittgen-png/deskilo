@@ -6,5 +6,14 @@ CREATE OR REPLACE FUNCTION public.take_on_values_erase(p_workspace_id uuid, p_me
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  update public.take_on_rows set data = null, remarks = null where record_id = p_member and workspace_id = p_workspace_id;
+  update public.take_on_rows r
+     set data = null, remarks = null,
+         verdict = case when r.record_id is null and r.refusal is null then 'known' else r.verdict end,
+         record_id = case when r.refusal is null then coalesce(r.record_id, p_member) end,
+         refusal = (select jsonb_object_agg(e.key, e.value) from jsonb_each(r.refusal) e where e.key in ('code', 'field', 'reason', 'line'))
+    from public.take_on_batches b
+   where b.id = r.batch_id and r.workspace_id = p_workspace_id
+     and (r.record_id = p_member
+          or (b.kind = 'customers' and r.key in (select o.key from public.take_on_rows o
+                                                  where o.workspace_id = p_workspace_id and o.record_id = p_member and o.key <> '')));
 $function$
