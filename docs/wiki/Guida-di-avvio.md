@@ -243,7 +243,7 @@ Ognuno di questi passaggi può essere messo da parte con **Più tardi** e ripres
 
 Vuole provare senza conseguenze e poi gestire lo spazio reale. Uno spazio può essere di prova, reale oppure una coppia collegata con lo stesso nome.
 
-<p><img src="images/setup-before-environment.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-before-environment.it.b03cfc0ae.jpg" width="280"></p>
 
 | Opzione | La scelga quando | Che cosa succede |
 |---|---|---|
@@ -266,7 +266,7 @@ Vuole provare senza conseguenze e poi gestire lo spazio reale. Uno spazio può e
 
 Vuole un vantaggio iniziale senza essere vincolato alle scelte di altri. Dove si prenotano posti, la schermata **La Sua planimetria** mostra ogni pianta come immagine. **Pianta vuota** viene per prima ed è quella scelta: la tenga per disegnare le Sue sale, oppure tocchi una pianta pronta come *Un piccolo spazio di coworking*. A un'attività senza posti non si chiede alcuna pianta.
 
-<p><img src="images/setup-before-template.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-before-template.it.b03cfc0ae.jpg" width="280"></p>
 
 *I due modelli integrati*
 

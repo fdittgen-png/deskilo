@@ -257,7 +257,7 @@ You were given a workspace ID, a QR code or an invitation message, and you want 
 
 You run a small business or community and want a workspace of your own. You become its owner at once. The app asks one thing per screen: the name, the place, what you do, how you work, your plan if people book places with you, and a last look before anything is made.
 
-![](assets/help/images/user-start-create.en.b8fa17aa9.jpg)
+![](assets/help/images/user-start-create.en.b03cfc0ae.jpg)
 
 **Steps**
 
@@ -282,19 +282,19 @@ Type the **Workspace name**. **Use the suggested settings** keeps the country, t
 
 Choose the **Country**; the **Currency** and **Time zone** follow it, and you can change them. Under **What to create**, pick **One test workspace**, **One real workspace** or **A linked test and real pair**.
 
-![](assets/help/images/user-start-create--where.en.b8fa17aa9.jpg)
+![](assets/help/images/user-start-create--where.en.b03cfc0ae.jpg)
 
 #### What do you do?
 
 Choose the kind that describes you best. A shop also says what type of shop it is. If you do more than one thing, open **We also do …** and tick the others: each one brings its own questions.
 
-<!-- image: user-start-kind -->
+![](assets/help/images/user-start-kind.en.b03cfc0ae.jpg)
 
 #### How do you work?
 
 The questions are filled in with what is usual for your kind. Change what is different. The table names what each kind is asked; **You charge VAT** is asked of every kind, in a country that has VAT.
 
-<!-- image: user-start-work -->
+![](assets/help/images/user-start-work.en.b03cfc0ae.jpg)
 
 | Kind | What it is asked, beside VAT |
 |---|---|
@@ -315,13 +315,13 @@ If you answer yes to **You charge VAT**, your country's usual rate becomes yours
 
 You see this screen only where places are booked: in a coworking space, and in a business that says **People book a place with you**. Each plan is a picture. **Empty plan** comes first and is the one chosen; tap another plan to start from it. **See what is in it** lists what a plan brings.
 
-<!-- image: user-start-plan -->
+![](assets/help/images/user-start-plan.en.b03cfc0ae.jpg)
 
 #### Confirm
 
 Read the name, the place, the kind, your answer about VAT, the plan, and what **Comes on** and what **Stays off**. **Change** beside the name, the place or the kind takes you back to that screen, and **Next** returns you here. Nothing is made until you tap **Create workspace**.
 
-<!-- image: user-start-confirm -->
+![](assets/help/images/user-start-confirm.en.b03cfc0ae.jpg)
 
 ### Find a workspace
 
@@ -9754,7 +9754,7 @@ Each of these can be set aside with **Later** and brought back; the list says wh
 
 You want to try things without consequences, then run the real space. A space can be a test, a real one, or a linked pair with the same name.
 
-![](assets/help/images/setup-before-environment.en.b8fa17aa9.jpg)
+![](assets/help/images/setup-before-environment.en.b03cfc0ae.jpg)
 
 | Option | Choose it when | What happens |
 |---|---|---|
@@ -9776,7 +9776,7 @@ You want to try things without consequences, then run the real space. A space ca
 
 You want a head start without being locked into someone else's choices. Where places are booked, the screen **Your plan** shows every plan as a picture. **Empty plan** comes first and is the one chosen: keep it to draw your own rooms, or tap a ready-made plan such as *A tiny space*. A business without places is not asked for a plan.
 
-![](assets/help/images/setup-before-template.en.b8fa17aa9.jpg)
+![](assets/help/images/setup-before-template.en.b03cfc0ae.jpg)
 
 *The two built-in templates*
 

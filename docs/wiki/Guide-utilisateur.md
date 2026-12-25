@@ -270,7 +270,7 @@ On vous a donné un identifiant d'espace, un QR code ou un message d'invitation,
 
 Vous dirigez une petite entreprise ou animez une communauté et voulez un espace bien à vous. Vous en devenez aussitôt le propriétaire. L'application demande une chose par écran : le nom, le lieu, ce que vous faites, comment vous travaillez, votre plan si l'on réserve des places chez vous, puis montre tout une dernière fois avant de créer quoi que ce soit.
 
-<p><img src="images/user-start-create.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-create.fr.b03cfc0ae.jpg" width="280"></p>
 
 **Étapes**
 
@@ -297,21 +297,21 @@ Saisissez le **Nom de l'espace**. **Utiliser les réglages proposés** garde le 
 
 Choisissez le **Pays** ; la **Devise** et le **Fuseau horaire** s'y adaptent, et vous pouvez les modifier. Sous **Que créer**, choisissez **Un espace de test**, **Un espace réel** ou **Une paire liée test et réel**.
 
-<p><img src="images/user-start-create--where.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-create--where.fr.b03cfc0ae.jpg" width="280"></p>
 
 <!-- anchor: user.start.create.kind -->
 #### Que faites-vous ?
 
 Choisissez l'activité qui vous décrit le mieux. Un commerce indique aussi son type. Si vous faites plusieurs choses, ouvrez **Nous faisons aussi …** et cochez les autres : chacune apporte ses propres questions.
 
-<!-- image: user-start-kind -->
+<p><img src="images/user-start-kind.fr.b03cfc0ae.jpg" width="280"></p>
 
 <!-- anchor: user.start.create.work -->
 #### Comment travaillez-vous ?
 
 Les questions sont remplies avec ce qui est habituel pour votre activité. Changez ce qui est différent chez vous. Le tableau dit ce que l'on demande à chaque activité ; **Vous facturez la TVA** est demandé à toutes, dans un pays qui a la TVA.
 
-<!-- image: user-start-work -->
+<p><img src="images/user-start-work.fr.b03cfc0ae.jpg" width="280"></p>
 
 | Activité | Ce qui lui est demandé, en plus de la TVA |
 |---|---|
@@ -333,14 +333,14 @@ Si vous répondez oui à **Vous facturez la TVA**, le taux habituel de votre pay
 
 Vous ne voyez cet écran que là où l'on réserve des places : dans un espace de coworking, et dans une entreprise qui répond oui à **On réserve une place chez vous**. Chaque plan est une image. **Plan vide** vient en premier et c'est lui qui est choisi ; touchez un autre plan pour partir de celui-ci. **Voir le contenu** montre ce qu'un plan apporte.
 
-<!-- image: user-start-plan -->
+<p><img src="images/user-start-plan.fr.b03cfc0ae.jpg" width="280"></p>
 
 <!-- anchor: user.start.create.confirm -->
 #### Confirmer
 
 Lisez le nom, le lieu, l'activité, votre réponse sur la TVA, le plan, et les listes **S’active** et **Reste désactivé**. **Modifier**, à côté du nom, du lieu ou de l'activité, vous ramène à cet écran, et **Suivant** vous fait revenir ici. Rien n'est créé avant que vous touchiez **Créer l'espace**.
 
-<!-- image: user-start-confirm -->
+<p><img src="images/user-start-confirm.fr.b03cfc0ae.jpg" width="280"></p>
 
 <!-- anchor: user.start.find -->
 ### Trouver un espace

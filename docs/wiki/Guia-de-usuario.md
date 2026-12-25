@@ -270,7 +270,7 @@ Le han dado un identificador de espacio, un código QR o un mensaje de invitaci�
 
 Usted lleva un pequeño negocio o dirige una comunidad y quiere un espacio propio. Se convierte en su propietario de inmediato. La aplicación pregunta una cosa por pantalla: el nombre, el lugar, a qué se dedica, cómo trabaja, su plano si se reservan plazas con usted, y lo muestra todo una última vez antes de crear nada.
 
-<p><img src="images/user-start-create.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-create.es.b03cfc0ae.jpg" width="280"></p>
 
 **Pasos**
 
@@ -297,21 +297,21 @@ Escriba el **Nombre del espacio**. **Usar los ajustes propuestos** conserva el p
 
 Elija el **País**; la **Moneda** y la **Zona horaria** lo siguen, y usted puede cambiarlas. En **Qué crear**, elija **Un espacio de prueba**, **Un espacio real** o **Un par vinculado de prueba y real**.
 
-<p><img src="images/user-start-create--where.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-create--where.es.b03cfc0ae.jpg" width="280"></p>
 
 <!-- anchor: user.start.create.kind -->
 #### ¿A qué se dedica?
 
 Elija la actividad que mejor le describe. Una tienda indica también de qué tipo es. Si hace más de una cosa, abra **También hacemos …** y marque las demás: cada una trae sus propias preguntas.
 
-<!-- image: user-start-kind -->
+<p><img src="images/user-start-kind.es.b03cfc0ae.jpg" width="280"></p>
 
 <!-- anchor: user.start.create.work -->
 #### ¿Cómo trabaja?
 
 Las preguntas vienen rellenadas con lo habitual para su actividad. Cambie lo que sea diferente. La tabla dice qué se pregunta a cada actividad; **Cobra IVA** se pregunta a todas, en un país que tiene IVA.
 
-<!-- image: user-start-work -->
+<p><img src="images/user-start-work.es.b03cfc0ae.jpg" width="280"></p>
 
 | Actividad | Qué se le pregunta, además del IVA |
 |---|---|
@@ -333,14 +333,14 @@ Si responde que sí a **Cobra IVA**, el tipo habitual de su país pasa a ser el 
 
 Esta pantalla solo aparece donde se reservan plazas: en un espacio de coworking y en un negocio que responde que sí a **Se reservan plazas con usted**. Cada plano es una imagen. **Plano vacío** va primero y es el que está elegido; toque otro plano para partir de él. **Ver el contenido** muestra lo que trae un plano.
 
-<!-- image: user-start-plan -->
+<p><img src="images/user-start-plan.es.b03cfc0ae.jpg" width="280"></p>
 
 <!-- anchor: user.start.create.confirm -->
 #### Confirmar
 
 Lea el nombre, el lugar, la actividad, su respuesta sobre el IVA, el plano y las listas **Se activa** y **Sigue desactivado**. **Cambiar**, junto al nombre, el lugar o la actividad, le lleva de vuelta a esa pantalla, y **Siguiente** le trae de nuevo aquí. No se crea nada hasta que toque **Crear espacio**.
 
-<!-- image: user-start-confirm -->
+<p><img src="images/user-start-confirm.es.b03cfc0ae.jpg" width="280"></p>
 
 <!-- anchor: user.start.find -->
 ### Buscar un espacio

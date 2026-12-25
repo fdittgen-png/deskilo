@@ -243,7 +243,7 @@ Cada uno de estos pasos puede aplazarse con **Más adelante** y recuperarse desp
 
 Usted quiere probar sin consecuencias y después llevar el espacio real. Un espacio puede ser de prueba, real, o un par vinculado con el mismo nombre.
 
-<p><img src="images/setup-before-environment.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-before-environment.es.b03cfc0ae.jpg" width="280"></p>
 
 | Opción | Elíjala cuando | Qué ocurre |
 |---|---|---|
@@ -266,7 +266,7 @@ Usted quiere probar sin consecuencias y después llevar el espacio real. Un espa
 
 Usted quiere una ventaja inicial sin quedar atado a las decisiones de otros. Donde se reservan plazas, la pantalla **Su plano** muestra cada plano como una imagen. **Plano vacío** va primero y es el que está elegido: consérvelo para dibujar sus propias salas, o toque un plano ya preparado como *Un pequeño espacio de coworking*. A un negocio sin plazas no se le pide ningún plano.
 
-<p><img src="images/setup-before-template.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-before-template.es.b03cfc0ae.jpg" width="280"></p>
 
 *Las dos plantillas incluidas*
 

@@ -257,7 +257,7 @@ On vous a donné un identifiant d'espace, un QR code ou un message d'invitation,
 
 Vous dirigez une petite entreprise ou animez une communauté et voulez un espace bien à vous. Vous en devenez aussitôt le propriétaire. L'application demande une chose par écran : le nom, le lieu, ce que vous faites, comment vous travaillez, votre plan si l'on réserve des places chez vous, puis montre tout une dernière fois avant de créer quoi que ce soit.
 
-![](assets/help/images/user-start-create.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-start-create.fr.b03cfc0ae.jpg)
 
 **Étapes**
 
@@ -282,19 +282,19 @@ Saisissez le **Nom de l'espace**. **Utiliser les réglages proposés** garde le 
 
 Choisissez le **Pays** ; la **Devise** et le **Fuseau horaire** s'y adaptent, et vous pouvez les modifier. Sous **Que créer**, choisissez **Un espace de test**, **Un espace réel** ou **Une paire liée test et réel**.
 
-![](assets/help/images/user-start-create--where.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-start-create--where.fr.b03cfc0ae.jpg)
 
 #### Que faites-vous ?
 
 Choisissez l'activité qui vous décrit le mieux. Un commerce indique aussi son type. Si vous faites plusieurs choses, ouvrez **Nous faisons aussi …** et cochez les autres : chacune apporte ses propres questions.
 
-<!-- image: user-start-kind -->
+![](assets/help/images/user-start-kind.fr.b03cfc0ae.jpg)
 
 #### Comment travaillez-vous ?
 
 Les questions sont remplies avec ce qui est habituel pour votre activité. Changez ce qui est différent chez vous. Le tableau dit ce que l'on demande à chaque activité ; **Vous facturez la TVA** est demandé à toutes, dans un pays qui a la TVA.
 
-<!-- image: user-start-work -->
+![](assets/help/images/user-start-work.fr.b03cfc0ae.jpg)
 
 | Activité | Ce qui lui est demandé, en plus de la TVA |
 |---|---|
@@ -315,13 +315,13 @@ Si vous répondez oui à **Vous facturez la TVA**, le taux habituel de votre pay
 
 Vous ne voyez cet écran que là où l'on réserve des places : dans un espace de coworking, et dans une entreprise qui répond oui à **On réserve une place chez vous**. Chaque plan est une image. **Plan vide** vient en premier et c'est lui qui est choisi ; touchez un autre plan pour partir de celui-ci. **Voir le contenu** montre ce qu'un plan apporte.
 
-<!-- image: user-start-plan -->
+![](assets/help/images/user-start-plan.fr.b03cfc0ae.jpg)
 
 #### Confirmer
 
 Lisez le nom, le lieu, l'activité, votre réponse sur la TVA, le plan, et les listes **S’active** et **Reste désactivé**. **Modifier**, à côté du nom, du lieu ou de l'activité, vous ramène à cet écran, et **Suivant** vous fait revenir ici. Rien n'est créé avant que vous touchiez **Créer l'espace**.
 
-<!-- image: user-start-confirm -->
+![](assets/help/images/user-start-confirm.fr.b03cfc0ae.jpg)
 
 ### Trouver un espace
 
@@ -9754,7 +9754,7 @@ Chacune de ces étapes peut être mise de côté avec **Plus tard** et reprise e
 
 Vous voulez essayer sans conséquence, puis faire tourner l’espace réel. Un espace peut être un test, un espace réel, ou une paire liée portant le même nom.
 
-![](assets/help/images/setup-before-environment.fr.b8fa17aa9.jpg)
+![](assets/help/images/setup-before-environment.fr.b03cfc0ae.jpg)
 
 | Option | À choisir quand | Ce qui se passe |
 |---|---|---|
@@ -9776,7 +9776,7 @@ Vous voulez essayer sans conséquence, puis faire tourner l’espace réel. Un e
 
 Vous voulez prendre de l’avance sans être enfermé dans les choix de quelqu’un d’autre. Là où l’on réserve des places, l’écran **Votre plan** montre chaque plan en image. **Plan vide** vient en premier et c’est lui qui est choisi : gardez-le pour dessiner vos propres salles, ou touchez un plan prêt à l’emploi comme *Un petit espace de coworking*. Une entreprise sans places n’a pas de plan à choisir.
 
-![](assets/help/images/setup-before-template.fr.b8fa17aa9.jpg)
+![](assets/help/images/setup-before-template.fr.b03cfc0ae.jpg)
 
 *Les deux modèles fournis*
 

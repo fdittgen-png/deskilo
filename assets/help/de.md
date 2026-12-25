@@ -257,7 +257,7 @@ Sie haben eine Workspace-ID, einen QR-Code oder eine Einladungsnachricht erhalte
 
 Sie führen ein kleines Unternehmen oder leiten eine Gemeinschaft und möchten einen eigenen Arbeitsbereich. Sie werden sofort dessen Inhaber. Die App fragt auf jedem Bildschirm eine Sache: den Namen, den Ort, was Sie machen, wie Sie arbeiten, Ihren Raumplan, falls bei Ihnen Plätze gebucht werden, und zeigt alles noch einmal, bevor etwas entsteht.
 
-![](assets/help/images/user-start-create.de.b8fa17aa9.jpg)
+![](assets/help/images/user-start-create.de.b03cfc0ae.jpg)
 
 **Schritte**
 
@@ -282,19 +282,19 @@ Geben Sie bei **Name des Arbeitsbereichs** einen Namen ein. **Vorgeschlagene Ein
 
 Wählen Sie das **Land**; **Währung** und **Zeitzone** folgen daraus, und Sie können sie ändern. Wählen Sie unter **Was erstellt wird** zwischen **Ein Test-Arbeitsbereich**, **Ein echter Arbeitsbereich** und **Ein verknüpftes Test- und Echt-Paar**.
 
-![](assets/help/images/user-start-create--where.de.b8fa17aa9.jpg)
+![](assets/help/images/user-start-create--where.de.b03cfc0ae.jpg)
 
 #### Was machen Sie?
 
 Wählen Sie die Art, die Sie am besten beschreibt. Ein Laden gibt auch an, was für ein Laden er ist. Machen Sie mehr als eines, öffnen Sie **Wir machen auch …** und haken Sie die anderen an: Jede Art bringt ihre eigenen Fragen mit.
 
-<!-- image: user-start-kind -->
+![](assets/help/images/user-start-kind.de.b03cfc0ae.jpg)
 
 #### Wie arbeiten Sie?
 
 Die Fragen sind so ausgefüllt, wie es für Ihre Art üblich ist. Ändern Sie, was bei Ihnen anders ist. Die Tabelle nennt, was jede Art gefragt wird; **Sie berechnen Umsatzsteuer** wird jede Art gefragt, in einem Land mit Umsatzsteuer.
 
-<!-- image: user-start-work -->
+![](assets/help/images/user-start-work.de.b03cfc0ae.jpg)
 
 | Art | Was sie neben der Umsatzsteuer gefragt wird |
 |---|---|
@@ -315,13 +315,13 @@ Antworten Sie bei **Sie berechnen Umsatzsteuer** mit Ja, wird der übliche Satz 
 
 Diesen Bildschirm sehen Sie nur, wo Plätze gebucht werden: in einem Coworking-Space und in einem Unternehmen, das **Bei Ihnen werden Plätze gebucht** bejaht. Jeder Plan steht als Bild da. **Leerer Plan** kommt zuerst und ist gewählt; tippen Sie auf einen anderen Plan, um mit ihm zu beginnen. **Inhalt ansehen** zeigt, was ein Plan mitbringt.
 
-<!-- image: user-start-plan -->
+![](assets/help/images/user-start-plan.de.b03cfc0ae.jpg)
 
 #### Bestätigen
 
 Lesen Sie den Namen, den Ort, die Art, Ihre Antwort zur Umsatzsteuer, den Plan und die Listen **Kommt dazu** und **Bleibt aus**. **Ändern** neben dem Namen, dem Ort oder der Art führt zu diesem Bildschirm zurück, und **Weiter** bringt Sie wieder hierher. Nichts entsteht, bevor Sie auf **Arbeitsbereich erstellen** tippen.
 
-<!-- image: user-start-confirm -->
+![](assets/help/images/user-start-confirm.de.b03cfc0ae.jpg)
 
 ### Einen Workspace finden
 
@@ -9754,7 +9754,7 @@ Jeden dieser Punkte können Sie mit **Später** zurückstellen und wieder hervor
 
 Sie möchten Dinge ohne Folgen ausprobieren und danach den echten Space betreiben. Ein Space kann ein Test sein, ein echter oder ein verknüpftes Paar mit demselben Namen.
 
-![](assets/help/images/setup-before-environment.de.b8fa17aa9.jpg)
+![](assets/help/images/setup-before-environment.de.b03cfc0ae.jpg)
 
 | Option | Wählen Sie sie, wenn … | Was passiert |
 |---|---|---|
@@ -9776,7 +9776,7 @@ Sie möchten Dinge ohne Folgen ausprobieren und danach den echten Space betreibe
 
 Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Wo Plätze gebucht werden, zeigt der Bildschirm **Ihr Raumplan** jeden Plan als Bild. **Leerer Plan** kommt zuerst und ist gewählt: Behalten Sie ihn, um Ihre Räume selbst zu zeichnen, oder tippen Sie auf einen fertigen Plan wie *Ein kleiner Coworking-Raum*. Ein Unternehmen ohne Plätze wird nicht nach einem Plan gefragt.
 
-![](assets/help/images/setup-before-template.de.b8fa17aa9.jpg)
+![](assets/help/images/setup-before-template.de.b03cfc0ae.jpg)
 
 *Die zwei eingebauten Vorlagen*
 

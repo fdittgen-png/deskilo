@@ -270,7 +270,7 @@ Ha ricevuto un ID dello spazio, un codice QR o un messaggio di invito e vuole en
 
 Gestisce una piccola attività o dirige una comunità e vuole uno spazio tutto Suo. Ne diventa subito il proprietario. L'app chiede una cosa per schermata: il nome, il luogo, di cosa si occupa, come lavora, la Sua planimetria se da Lei si prenotano posti, e mostra tutto un'ultima volta prima di creare qualcosa.
 
-<p><img src="images/user-start-create.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-create.it.b03cfc0ae.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -297,21 +297,21 @@ Digiti il **Nome dello spazio**. **Usa le impostazioni proposte** mantiene il pa
 
 Scelga il **Paese**; la **Valuta** e il **Fuso orario** ne conseguono e può modificarli. Sotto **Cosa creare**, scelga **Uno spazio di prova**, **Uno spazio reale** o **Una coppia collegata di prova e reale**.
 
-<p><img src="images/user-start-create--where.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-create--where.it.b03cfc0ae.jpg" width="280"></p>
 
 <!-- anchor: user.start.create.kind -->
 #### Di cosa si occupa?
 
 Scelga l'attività che La descrive meglio. Un negozio indica anche di che tipo è. Se fa più di una cosa, apra **Facciamo anche …** e spunti le altre: ognuna porta le proprie domande.
 
-<!-- image: user-start-kind -->
+<p><img src="images/user-start-kind.it.b03cfc0ae.jpg" width="280"></p>
 
 <!-- anchor: user.start.create.work -->
 #### Come lavora?
 
 Le domande sono compilate con ciò che è consueto per la Sua attività. Modifichi ciò che per Lei è diverso. La tabella dice che cosa si chiede a ogni attività; **Addebita l’IVA** si chiede a tutte, in un paese che ha l'IVA.
 
-<!-- image: user-start-work -->
+<p><img src="images/user-start-work.it.b03cfc0ae.jpg" width="280"></p>
 
 | Attività | Che cosa le si chiede, oltre all'IVA |
 |---|---|
@@ -333,14 +333,14 @@ Se risponde sì a **Addebita l’IVA**, l'aliquota abituale del Suo paese divent
 
 Vede questa schermata solo dove si prenotano posti: in uno spazio di coworking e in un'attività che risponde sì a **Da Lei si prenotano posti**. Ogni pianta è un'immagine. **Pianta vuota** viene per prima ed è quella scelta; tocchi un'altra pianta per partire da quella. **Vedere il contenuto** mostra che cosa porta una pianta.
 
-<!-- image: user-start-plan -->
+<p><img src="images/user-start-plan.it.b03cfc0ae.jpg" width="280"></p>
 
 <!-- anchor: user.start.create.confirm -->
 #### Conferma
 
 Legga il nome, il luogo, l'attività, la Sua risposta sull'IVA, la pianta e gli elenchi **Si attiva** e **Resta disattivato**. **Modifica**, accanto al nome, al luogo o all'attività, La riporta a quella schermata, e **Avanti** La fa tornare qui. Non si crea nulla finché non tocca **Crea spazio**.
 
-<!-- image: user-start-confirm -->
+<p><img src="images/user-start-confirm.it.b03cfc0ae.jpg" width="280"></p>
 
 <!-- anchor: user.start.find -->
 ### Trovare uno spazio
