@@ -37,6 +37,7 @@ import 'invoice_correction_reason_field.dart';
 import 'invoice_issue_runner.dart';
 import 'invoice_missing_banner.dart';
 import 'invoice_preview_body.dart';
+import 'linked_delivery.dart';
 
 /// Issues an invoice — plain, or a REPLACEMENT (0061) of [replaces]. Since
 /// 0062 nothing is typed: the issuer picks the member and the MONTH, the
@@ -67,6 +68,7 @@ Future<void> showInvoiceIssueSheet(
   // period must not straddle a midnight (or month) tick.
   // #4949 -- the business's today (its calendar), for the preselected month and the picker's bounds
   final now = ref.read(businessDateOfProvider)(ref.read(clockProvider).now());
+  final straight = LinkedDeliveryChoice.of(ref, workspace.id);
   // #4058 — a task: a sheet on a phone, a side task at the desk; what was
   // chosen survives a resize, and leaving with changes asks.
   final result = await showTask<
@@ -76,6 +78,7 @@ Future<void> showInvoiceIssueSheet(
     size: TaskSize.standard,
     sessionKey: ('invoice-issue', workspace.id, replaces?.id),
     builder: (context) => _InvoiceForm(
+      straight: (memberId) => LinkedDeliveryLine(workspaceId: workspace.id, memberId: memberId, choice: straight),
       canEmail: featureOn(ref.read(enabledFeatureKeysProvider), invoiceEmailKey, byDefault: false),
       countryCode: workspace.countryCode,
       association: ref.read(sellerIsAssociationProvider),
@@ -110,6 +113,7 @@ Future<void> showInvoiceIssueSheet(
   );
   if (result == null || !context.mounted) return;
 
+  final delivery = LinkedDeliveryRun(ref, context, straight, workspace.id, customer: result.memberId);
   // The context is captured here: a later workspace never receives this command or its look.
   await runInvoiceIssue(
     context,
@@ -130,8 +134,12 @@ Future<void> showInvoiceIssueSheet(
       correctionReason: result.correctionReason,
       requestId: newRequestId(),
     ),
-    // #3853 — its original is kept in the same flow.
-    afterIssue: (id) => InvoiceDocumentFlow(context, ref).keep([id]),
+    onAnswered: () => straight.answered(result.memberId),
+    // it goes to a linked customer, and its original is kept, in the same flow
+    afterIssue: (id) => Future.wait([
+      delivery.deliver({result.memberId: id}),
+      InvoiceDocumentFlow(context, ref).keep([id]),
+    ]),
   );
   ref.invalidate(invoicesProvider);
 }
@@ -141,6 +149,7 @@ Future<void> showInvoiceIssueSheet(
 /// no way to type a position — that is the point.
 class _InvoiceForm extends StatefulWidget {
   const _InvoiceForm({
+    required this.straight,
     required this.canEmail,
     required this.countryCode,
     required this.association,
@@ -155,6 +164,9 @@ class _InvoiceForm extends StatefulWidget {
     this.initialDetailed = false,
     this.replacesNumber,
   });
+
+  /// The line that sends the invoice of a customer straight to its business.
+  final Widget Function(String? memberId) straight;
 
   /// #4058 — whether an issued invoice can then be sent by e-mail.
   final bool canEmail;
@@ -468,6 +480,7 @@ class _InvoiceFormState extends State<_InvoiceForm> {
           _missingBanner(_readiness(lines).block)
         else if (_judged.gaps.isNotEmpty)
           EInvoiceGapsWarning(l10n: widget.l10n, gaps: _judged.gaps),
+        widget.straight(_memberId),
         const SizedBox(height: AppSpacing.xs),
         _submitButton(context, lines),
         // #4058 — what issuing means, said before it is done.

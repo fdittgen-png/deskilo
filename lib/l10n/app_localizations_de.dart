@@ -31280,6 +31280,52 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String linkedDelivered(String business) {
+    return 'Zugestellt an $business';
+  }
+
+  @override
+  String linkedDeliveredOn(String business, String day) {
+    return 'Zugestellt an $business · $day';
+  }
+
+  @override
+  String get linkedDeliveryCopy =>
+      'Nicht zugestellt: Die Kopie eines Betriebs stellt nichts zu';
+
+  @override
+  String linkedDeliveryCount(int done) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done Rechnungen zugestellt',
+      one: '$done Rechnung zugestellt',
+      zero: 'Keine Rechnung zugestellt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get linkedDeliveryNoLink =>
+      'Nicht zugestellt: Die beiden Betriebe sind nicht in beide Richtungen verknüpft';
+
+  @override
+  String linkedDeliveryNoPurchases(String business) {
+    return '$business nimmt hier keine Rechnungen an';
+  }
+
+  @override
+  String get linkedDeliveryNotDelivered => 'Nicht zugestellt';
+
+  @override
+  String get linkedDeliverySendAgain => 'Erneut senden';
+
+  @override
+  String linkedDeliveryTo(String business) {
+    return 'Geht direkt an $business';
+  }
+
+  @override
   String get linkedDetailsChanged =>
       'Dieser Lieferant wurde inzwischen geändert. Vergleichen Sie die Angaben erneut.';
 
@@ -31322,6 +31368,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get linkedDetailsYours => 'Ihre Angaben';
+
+  @override
+  String linkedInvoiceSendTo(String business) {
+    return 'An $business senden';
+  }
 
   @override
   String get linkedRentalsNoCharge => 'noch keine Kosten';

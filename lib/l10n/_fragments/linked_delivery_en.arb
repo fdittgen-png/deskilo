@@ -1,0 +1,75 @@
+{
+  "linkedDeliveryTo": "Goes straight to {business}",
+  "@linkedDeliveryTo": {
+    "description": "The ticked line of the check step of an invoice: once issued it goes to the linked business.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedDelivered": "Delivered to {business}",
+  "@linkedDelivered": {
+    "description": "The other business has the invoice.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedDeliveryNoPurchases": "{business} does not take invoices here",
+  "@linkedDeliveryNoPurchases": {
+    "description": "The invoice was not delivered; it is sent as a PDF as ever.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedDeliveryNoLink": "Not delivered: the two businesses are not linked both ways",
+  "@linkedDeliveryNoLink": {
+    "description": "Why an invoice was not delivered."
+  },
+  "linkedDeliveryCopy": "Not delivered: a copy of a business delivers nothing",
+  "@linkedDeliveryCopy": {
+    "description": "Why an invoice was not delivered."
+  },
+  "linkedDeliveryNotDelivered": "Not delivered",
+  "@linkedDeliveryNotDelivered": {
+    "description": "No answer, or an error; Send again stands beside it."
+  },
+  "linkedDeliverySendAgain": "Send again",
+  "@linkedDeliverySendAgain": {
+    "description": "Sends the invoice to the linked business once more."
+  },
+  "linkedDeliveryCount": "{done, plural, =0{No invoice delivered} one{{done} invoice delivered} other{{done} invoices delivered}}",
+  "@linkedDeliveryCount": {
+    "description": "The result of several invoices issued in one go; those not delivered are named below it.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      }
+    }
+  },
+  "linkedDeliveredOn": "Delivered to {business} · {day}",
+  "@linkedDeliveredOn": {
+    "description": "On an issued invoice: the other business has it, and since which day.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedInvoiceSendTo": "Send to {business}",
+  "@linkedInvoiceSendTo": {
+    "description": "Sends an invoice issued before the link to the linked business, under More.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  }
+}

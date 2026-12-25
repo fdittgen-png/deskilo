@@ -1165,6 +1165,31 @@ Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utili
 
 **Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Accès par compte d'un client facturé](help:user.money.customers.access)
 
+<!-- anchor: user.money.invoices.linked -->
+### Envoyer une facture directement à une entreprise liée
+
+**Public:** Administrateur·rice · Propriétaire
+
+Votre client est une entreprise liée, et votre facture doit y arriver sans passer par un PDF. Il vous faut le droit d'émettre des factures, et le lien doit être confirmé.
+
+**Étapes**
+
+1. Préparez la facture ou l'avoir comme d'habitude, jusqu'à la dernière étape avant l'émission.
+2. Regardez la ligne cochée **Va directement à** avec le nom de l'entreprise. Laissez-la cochée pour remettre la facture ; décochez-la pour l'envoyer vous-même.
+3. Émettez la facture. Elle est remise aussitôt après, et l'application affiche **Remise à** avec le nom de l'entreprise.
+4. Ouvrez la facture plus tard pour savoir où elle en est : **Remise à** avec le nom et le jour, ou **Non remise** avec **Renvoyer**.
+
+**Bon à savoir**
+
+- **Non remise.** La facture est émise et reste telle quelle ; seul le chemin vers l'autre entreprise n'a pas abouti, ou la ligne a été décochée. **Renvoyer** la remet ; quel que soit le nombre d'envois, l'autre entreprise ne l'a qu'une fois.
+- **Pas de factures reçues là-bas.** Si l'autre entreprise ne tient pas ses achats dans DesKilo, l'application dit qu'elle ne reçoit pas de factures ici. Envoyez le PDF comme avant.
+- **Une facture plus ancienne.** Une facture émise avant la confirmation du lien ne part pas d'elle-même. Ouvrez-la, choisissez **Plus**, puis **Envoyer à** avec le nom de l'entreprise.
+- **Plusieurs factures à la fois.** Chaque client a sa propre ligne, et les factures sont remises l'une après l'autre. Celles qui n'ont pas été remises sont nommées.
+- Vous voyez que la facture a été remise, et rien d'autre : si l'autre entreprise l'a lue, approuvée ou payée, c'est elle qui vous le dit.
+- La ligne manque tant que le lien attend sa réponse, et pour un client lié à plus d'une entreprise. Une facture annulée ne peut pas être envoyée.
+
+**Voir aussi:** [Travailler avec une entreprise liée](help:user.money.customers.link) · [Une facture client sans mois](help:user.money.invoices.standalone)
+
 <!-- anchor: user.money.invoices.standalone -->
 ### Une facture client sans mois
 

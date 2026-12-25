@@ -41210,6 +41210,70 @@
       }
     }
   },
+  "linkedDelivered": "Delivered to {business}",
+  "@linkedDelivered": {
+    "description": "The other business has the invoice.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedDeliveredOn": "Delivered to {business} · {day}",
+  "@linkedDeliveredOn": {
+    "description": "On an issued invoice: the other business has it, and since which day.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedDeliveryCopy": "Not delivered: a copy of a business delivers nothing",
+  "@linkedDeliveryCopy": {
+    "description": "Why an invoice was not delivered."
+  },
+  "linkedDeliveryCount": "{done, plural, =0{No invoice delivered} one{{done} invoice delivered} other{{done} invoices delivered}}",
+  "@linkedDeliveryCount": {
+    "description": "The result of several invoices issued in one go; those not delivered are named below it.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      }
+    }
+  },
+  "linkedDeliveryNoLink": "Not delivered: the two businesses are not linked both ways",
+  "@linkedDeliveryNoLink": {
+    "description": "Why an invoice was not delivered."
+  },
+  "linkedDeliveryNoPurchases": "{business} does not take invoices here",
+  "@linkedDeliveryNoPurchases": {
+    "description": "The invoice was not delivered; it is sent as a PDF as ever.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedDeliveryNotDelivered": "Not delivered",
+  "@linkedDeliveryNotDelivered": {
+    "description": "No answer, or an error; Send again stands beside it."
+  },
+  "linkedDeliverySendAgain": "Send again",
+  "@linkedDeliverySendAgain": {
+    "description": "Sends the invoice to the linked business once more."
+  },
+  "linkedDeliveryTo": "Goes straight to {business}",
+  "@linkedDeliveryTo": {
+    "description": "The ticked line of the check step of an invoice: once issued it goes to the linked business.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "linkedDetailsChanged": "This supplier was changed in the meantime. Compare the details again.",
   "@linkedDetailsChanged": {
     "description": "Use theirs was refused: somebody changed the supplier since it was read."
@@ -41267,6 +41331,15 @@
   "linkedDetailsYours": "Yours",
   "@linkedDetailsYours": {
     "description": "Column: what this business has on the record."
+  },
+  "linkedInvoiceSendTo": "Send to {business}",
+  "@linkedInvoiceSendTo": {
+    "description": "Sends an invoice issued before the link to the linked business, under More.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
   },
   "linkedRentalsNoCharge": "no charge yet",
   "@linkedRentalsNoCharge": {

@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,6 +22,7 @@ import '../invoice_actions.dart';
 import '../period_label.dart';
 import '../report_strings_l10n.dart';
 import 'command_unknown_dialog.dart';
+import 'linked_delivery.dart';
 import 'wizard_context.dart';
 
 /// #827 — step 1: which run, which period, and what the workspace holds
@@ -123,6 +126,9 @@ class _WizardIssueStepState extends ConsumerState<WizardIssueStep> {
   /// Which of those requests had an answer that did not come.
   final _sent = SentRequests();
 
+  /// Which linked customers get their invoice straight away.
+  final _straight = LinkedDeliveryChoice();
+
   Future<void> _issueAll(List<WizardIssueItem> todo) async {
     final l10n = context.l10n;
     // #2585 C2 — the run's target is captured before the first await: a
@@ -134,6 +140,8 @@ class _WizardIssueStepState extends ConsumerState<WizardIssueStep> {
     final period = wiz.period;
     final kind = wiz.kind;
     setState(() => _busy = true);
+    final delivery = LinkedDeliveryRun(ref, context, _straight, workspaceId);
+    final issued = <String, String>{};
     final issuance = InvoiceIssuance(
       ref.read(invoiceCommandsProvider),
       ref.read(invoiceQueriesProvider),
@@ -168,7 +176,12 @@ class _WizardIssueStepState extends ConsumerState<WizardIssueStep> {
         );
         if (resolved != null) outcome = resolved;
       }
-      if (!mounted) return;
+      if (outcome case CommandDone(:final value)) issued[item.memberId] = value;
+      if (!mounted) {
+        // the person left: what was issued so far still goes to its businesses
+        unawaited(delivery.deliver(issued));
+        return;
+      }
       switch (outcome) {
         case CommandDone():
           done++;
@@ -197,6 +210,7 @@ class _WizardIssueStepState extends ConsumerState<WizardIssueStep> {
         .read(invoicingWizardControllerProvider.notifier)
         .bump((t) => t.copyWith(issued: t.issued + done));
     if (mounted) setState(() => _busy = false);
+    await delivery.deliver(issued);
   }
 
   @override
@@ -238,7 +252,7 @@ class _WizardIssueStepState extends ConsumerState<WizardIssueStep> {
                     trailing: Text(
                         wiz.currency.formatMinor(item.issued!.totalCents)),
                   )
-                : CheckboxListTile(
+                : Column(children: [CheckboxListTile(
                     key: ValueKey('wizard-issue-${item.memberId}'),
                     value: !_skipped.contains(item.memberId),
                     onChanged: _busy
@@ -252,6 +266,13 @@ class _WizardIssueStepState extends ConsumerState<WizardIssueStep> {
                     secondary: Text(wiz.currency.formatMinor(item.totalCents),
                         style: theme.textTheme.titleSmall),
                   ),
+                  if (!_skipped.contains(item.memberId))
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                      child: LinkedDeliveryLine(
+                        workspaceId: wiz.workspaceId, memberId: item.memberId, choice: _straight, enabled: !_busy),
+                    ),
+                  ]),
           ),
         const SizedBox(height: AppSpacing.md),
         if (todo.isNotEmpty)
