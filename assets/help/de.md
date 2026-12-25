@@ -329,7 +329,7 @@ Lesen Sie den Namen, den Ort, die Art, Ihre Antwort zur Umsatzsteuer, den Plan u
 
 Sie haben keinen Code, möchten aber einen Space in Ihrer Nähe finden. Spaces, die eine Seite veröffentlichen, erscheinen in einem öffentlichen Verzeichnis.
 
-![](assets/help/images/user-start-find.de.b8fa17aa9.jpg)
+![](assets/help/images/user-start-find.de.b13625c10.jpg)
 
 **Schritte**
 
@@ -600,20 +600,41 @@ Sie öffnen einen Space und wissen nicht, was Sie zuerst tun sollen. Die Karte *
 
 **Zielgruppe:** Inhaber
 
-Richten Sie Ihr Unternehmen direkt in DesKilo ein. Die Einrichtungsführung passt sich der Art des Unternehmens, den gewählten Funktionen und den gespeicherten Einstellungen an.
+Der Einrichtungsassistent führt Ihr Unternehmen zu seinem ersten Ziel: der ersten Rechnung, der ersten Buchung oder dem ersten Mitgliedsbeitrag. Davor stehen höchstens zwei Schritte. Alles andere kann warten.
+
+![](assets/help/images/user-start-guide-goal.de.b52c27427.jpg)
+
+![](assets/help/images/user-start-guide-goal--wide.de.b52c27427.jpg)
 
 **Schritte**
 
-1. Legen Sie Ihren Space in der App an oder öffnen Sie ihn.
-2. Öffnen Sie die Einrichtungsführung über das Menü des Space.
-3. Wählen Sie das passende Ziel und sehen Sie sich die nötigen Aufgaben an.
-4. Folgen Sie der empfohlenen Aktion, nehmen Sie die betreffenden Einstellungen vor und speichern Sie sie.
-5. Prüfen Sie die Bereitschaft und klären Sie blockierte oder ungeprüfte Aufgaben, bevor Sie den echten Betrieb aufnehmen.
+1. Legen Sie Ihr Unternehmen in der App an oder öffnen Sie es.
+2. Öffnen Sie **Workspace einrichten** > **Bereich konfigurieren**. Die Überschrift nennt Ihr erstes Ziel, darunter steht, wie weit Sie sind: „0 von 2 erledigt“.
+3. Der nächste Schritt steht auf einer Karte. Tippen Sie auf **Weiter**, füllen Sie die Seite aus und speichern Sie.
+4. Wo die Karte **Übliche Werte** zeigt, hat die App gewählt, was die meisten Unternehmen Ihrer Art nehmen. Tippen Sie auf **Beibehalten**, um zuzustimmen, oder auf **Ändern**, um eigene Werte zu setzen.
+5. Erledigen Sie den anderen Schritt des Ziels. Jetzt steht dort „1 von 2 erledigt“.
+6. Wenn auf der Karte **Alles ist bereit** steht, tippen Sie auf ihren Knopf: Er öffnet eine neue Rechnung, den Kalender, den Plan oder die Beiträge.
+
+*Das erste Ziel jeder Art von Unternehmen*
+
+| Art des Unternehmens | Erstes Ziel | Seine Schritte |
+|---|---|---|
+| **Coworking-Space** | Nehmen Sie die erste Buchung an | **Plätze auf dem Plan** · **Preise und Tarife** |
+| **Studio** | Nehmen Sie die erste Buchung an | **Kurse und Termine** · **Wochenplan** |
+| **Praxis** · **Salon** | Nehmen Sie die erste Buchung an | **Kurse und Termine** · **Kursleitung und Zeiten** |
+| **Laden** · **Freiberufler:in** · **Dienstleistungsunternehmen** | Verschicken Sie Ihre erste Rechnung | **Rechtliche Angaben** · **Wie Sie bezahlt werden** |
+| **Verein** | Berechnen Sie den ersten Mitgliedsbeitrag | **Preise und Tarife** · **Mitglieder einladen** |
 
 **Gut zu wissen**
 
-- Der Fortschritt zeigt die gespeicherte Konfiguration, nicht den bloßen Besuch einer Aufgabe.
-- Die Aufgaben hängen von der Art des Unternehmens, den aktivierten Prozessen und den Berechtigungen ab.
+- Ein Schritt, der auf einen anderen wartet, sagt, auf welchen. Ist eine Funktion aus, fallen ihre Schritte weg, und das nächste Ziel, das zu Ihrem Unternehmen passt, tritt an die Stelle.
+- Unter **Später** stehen die Schritte, die warten können, unter **Erledigt** die fertigen. Beide sind zugeklappt; die Zahl hinter dem Namen sagt, wie viele es sind.
+- Nach **Beibehalten** nimmt **Rückgängig** Ihr Ja zurück, bis Sie die App schließen.
+- Ist das Ziel erreicht, verschwindet die Überschrift. Die Schritte unter **Später** bleiben, bis Sie sie brauchen.
+- Einen Schritt zu öffnen, erledigt ihn nicht. Das tut erst, was Sie speichern.
+- Unter der Liste ändert **Was Ihr Unternehmen tut** die Funktionen, die Sie nutzen, und **Prüfen und live gehen** zeigt, was bereit ist, was noch offen ist und was öffentlich ist. Darunter sind **Erweiterte Einstellungen** zugeklappt.
+- Auf dem Telefon führt eine Leiste am unteren Rand zurück zum Assistenten und weiter zum nächsten Schritt. In einem breiten Fenster bleibt die Liste neben der Seite des Schritts stehen.
+- Wenn Sie das Land wählen, in **Name, Land und Zeitzone** oder für ein weiteres Unternehmen, sagt ein Satz, ob Rechnungen, E-Rechnungen und die Umsatzsteuererklärung dort bereit sind. **Mehr** öffnet die Einzelheiten.
 - Die Online-Einrichtungsanleitung ist Dokumentation, kein eigenes Konfigurationsformular.
 
 **Siehe auch:** [Arbeitsbereich erstellen](help:user.start.create) · [Den Space importieren (XML)](help:user.workspace.export.space-import)
@@ -1705,7 +1726,7 @@ Sie möchten wissen, was Sie alarmiert, und auf diesem Gerät Benachrichtigungen
 
 Sie möchten Workspaces finden, die sich selbst veröffentlichen, und deren Gastgebern schreiben.
 
-![](assets/help/images/user-collaborate-discover.de.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-discover.de.b52c27427.jpg)
 
 **Schritte**
 
@@ -3346,43 +3367,51 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 
 1. Öffnen Sie [Kontoauszüge](app:/money/bank) und tippen Sie auf einen Auszug: Seine Bewegungen stehen unter **2 · Bewegungen zuordnen**.
 2. Geldeingang: Tippen Sie auf die Bewegung und wählen Sie die Rechnung, die sie bezahlt. Die wahrscheinlichen stehen zuerst, jede mit ihrem Grund: *Betrag gleich, Nummer im Text, 2 Tage Abstand*. **Zahlung prüfen** öffnet sich und zeigt je Rechnung, was offen ist, was diese Zahlung deckt und was noch offen bleibt. Prüfen Sie es und tippen Sie auf die Schaltfläche, die den Betrag nennt, etwa **150,00 € für 2 Rechnungen bestätigen**. Ergeben Rechnungen zusammen genau den eingegangenen Betrag, sind sie schon gewählt. Ist sich DesKilo bei Bewegungen sicher, nennt eine Schaltfläche sie mit ihrer Summe, etwa **Die 3 sicheren Zuordnungen bestätigen · 1.234,00 €**. Sicher heißt: Der Text der Bank nennt eine offene Rechnung mit ihrer Nummer oder Referenz, und der Betrag ist genau das, was sie noch schuldet. Bevor etwas geschrieben wird, öffnet sich die Liste; nehmen Sie den Haken weg, wo Sie nicht zustimmen, und bestätigen Sie. Eine Zuordnung, die nicht gelingt, wird mit ihrem Grund genannt, die anderen bleiben erledigt, und **Erneut versuchen** sendet nur den Rest.
-3. Geldeingang eines Kunden ohne Rechnung: Tippen Sie auf **Noch keine Rechnung: Zahlung eines Kunden**, wählen Sie den **Kunden** und tippen Sie auf **Zahlung erfassen**. Die Bewegung gilt dann als Zahlung dieses Kunden, in Rechnungen zuzuordnen.
+3. Geldeingang eines Kunden ohne Rechnung: Tippen Sie auf die Bewegung, dann auf **Keine Rechnung** und **Noch keine Rechnung: Zahlung eines Kunden**, wählen Sie den **Kunden** und tippen Sie auf **Zahlung erfassen**. Die Bewegung gilt dann als Zahlung dieses Kunden, in Rechnungen zuzuordnen.
 4. Eine Zahlung eines Kunden, die auf ihre Zuordnung wartet: Tippen Sie darauf, dann auf **Rechnungen öffnen**, um sie unter **Zu tun** einer oder mehreren Rechnungen zuzuordnen, auf **Mit einer Rechnung abgleichen**, um hier eine Rechnung zu begleichen, oder auf **Zurücknehmen**, wenn es nicht das Geld dieses Kunden ist.
 5. Geldausgang: Tippen Sie auf die Bewegung. Wählen Sie die bereits als geleistet erfasste Zahlung oder unter **Offene Rechnungen, die sie bezahlt** die Rechnung des Lieferanten. DesKilo zeigt, was die Rechnung noch schuldet, was diese Bewegung bezahlt und was danach offen bleibt. Tippen Sie auf die Schaltfläche, die den Betrag nennt, etwa **300,00 € für Rechnung F-2041 bestätigen**. Eine Rechnung wird vorgeschlagen, wenn das Geld an die IBAN des Lieferanten ging oder die Bewegung den Lieferanten nennt und genau den offenen Betrag bezahlt.
 6. Eine Bewegung, die einer eines anderen Auszugs gleicht: Tippen Sie darauf und wählen Sie **Es ist ein Duplikat** oder **Behalten**.
-7. Geldeingang von einem Zahlungsanbieter: Tippen Sie auf die Bewegung, dann auf **Eine Auszahlung eines Anbieters ist eingegangen**. Wählen Sie die Auszahlung und tippen Sie auf **Als eingegangen markieren**. Eine Auszahlung über denselben Betrag wird vorgeschlagen, wenn nur sie innerhalb der Tage des Zuordnungsfensters erwartet wird.
-8. Eine Bankgebühr, eine Steuer, ein Übertrag zwischen eigenen Konten oder eine private Bewegung: Tippen Sie auf die Bewegung, dann auf **Beiseitelegen**. Wählen Sie **Was es ist**, fügen Sie eine **Notiz** hinzu (nötig bei **Sonstiges**) und tippen Sie auf **Beiseitelegen**.
-9. Geldeingang, den ein Kunde bereits gemeldet und Sie angenommen haben: Tippen Sie auf die Bewegung. Unter **Vom Kunden gemeldete Zahlungen** steht die Zahlung desselben Betrags zuerst, mit dem Tag, an dem der Kunde bezahlt haben will, und der Zahl der beglichenen Rechnungen; ist sie die einzige, ist sie schon gewählt. Tippen Sie auf **Bestätigen**.
-10. Geldausgang, der eine erstattete Gutschrift zurückbezahlt hat: Tippen Sie auf die Bewegung, wählen Sie die Gutschrift unter **Erstattungen auf Gutschriften** und tippen Sie auf die Schaltfläche, die den Betrag nennt. Eine in mehreren Teilen erstattete Gutschrift steht für jeden Teil einmal in der Liste: Jede Bewegung bezahlt einen Teil zurück, und DesKilo zeigt, was noch zu erstatten ist.
-11. Ein Übertrag zwischen eigenen Konten: Tippen Sie auf die Bewegung, die ein Konto verlassen hat. **Ein Übertrag zwischen eigenen Konten?** schlägt die Bewegungen Ihrer anderen Konten über denselben Betrag innerhalb der Tage des Zuordnungsfensters vor, die Überweisungen der Bank zuerst, die erste gewählt. Tippen Sie auf **Paaren** oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen.
-12. Zurückgekommenes Geld: Tippen Sie auf die eingehende Bewegung. **Eine zurückgekommene Zahlung?** schlägt die Zahlungen vom selben Konto über denselben Betrag vor, den nächsten Tag zuerst, und kommt zuerst, wenn der Text der Bank eine zurückgegebene Lastschrift nennt. Füllen Sie **Warum sie zurückkam** aus und tippen Sie auf **Rückkehr bestätigen** oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen.
-13. Geldeingang, mit dem ein Lieferant Geld zurückzahlt: Tippen Sie auf die Bewegung. **Zahlt ein Lieferant Geld zurück?** zeigt, was Ihre Lieferanten aus Gutschriften noch schulden, die des Zahlenden zuerst, jede mit ihrem Betrag: *Erstattung von Fibre Nord, Gutschrift GS-7*. Tippen Sie auf die Gutschrift, die zurückgezahlt wird, und die Bewegung ist zugeordnet, oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen. In einem breiten Fenster stehen dieselben Gutschriften neben der Bewegung, über den Rechnungen.
-14. Geldausgang für eine Rechnung, die noch nicht bezahlt werden kann: Tippen Sie auf die Bewegung. DesKilo nennt die Rechnung dieses Lieferanten über denselben Betrag und sagt, warum sie wartet, etwa *FN-9, 49,90 €, ist angehalten: sie weicht von der angenommenen Ware ab*. Tippen Sie auf **Rechnung öffnen**, um sie zu lesen. Geben Sie sie im [Einkauf](app:/money/purchases) frei, genehmigen oder vervollständigen Sie sie dort und bestätigen Sie dann hier die Zahlung. **Lieferantenrechnung erfassen** ist für eine Rechnung, die Sie noch nicht erfasst haben.
-15. Geldausgang für eine Rechnung, die stimmt und bezahlt ist: Erfassen Sie sie von der Bewegung aus mit **Lieferantenrechnung erfassen**, oder öffnen Sie die Bewegung, von der aus sie erfasst wurde, und tippen Sie auf **Die Rechnung stimmt und ist bezahlt · 793,43 €**. Die Rechnung ist dann freigegeben und die Bewegung ihr zugeordnet. Die Schaltfläche erscheint, wenn Sie diese Rechnung freigeben dürfen und die Rechnung ihr Datum, die Währung der Bewegung und genau den Betrag hat, der von der Bewegung übrig ist. Sonst sagt DesKilo, warum, etwa *Die Rechnung ist 10,00 € höher.* oder *Wartet auf: Marc, um die Rechnung freizugeben*. Ändert jemand die Rechnung inzwischen, wird nichts freigegeben, und Sie sehen die Rechnung, wie sie jetzt ist.
+7. Geldeingang von einem Zahlungsanbieter: Tippen Sie auf die Bewegung, dann auf **Keine Rechnung** und **Eine Auszahlung eines Anbieters ist eingegangen**. Wählen Sie die Auszahlung und tippen Sie auf **Als eingegangen markieren**. Eine Auszahlung über denselben Betrag wird vorgeschlagen, wenn nur sie innerhalb der Tage des Zuordnungsfensters erwartet wird.
+8. Geldausgang ohne Rechnung, zum Beispiel eine Bankgebühr: Tippen Sie auf die Bewegung, dann auf **Keine Rechnung**. Unter **Bankgebühr oder andere Kosten** sind die Kategorie **Bankspesen** und **Ohne Umsatzsteuer** schon gewählt. Tippen Sie auf die Schaltfläche mit dem Betrag, zum Beispiel **18,90 € buchen als Bankspesen**: Die Kosten stehen mit dem Tag der Bank in den Büchern. Für andere Kosten wählen Sie zuerst die **Kategorie**; eine **Notiz** können Sie hinzufügen.
+9. Zinsen oder anderer Geldeingang, der keine Rechnung bezahlt: Tippen Sie auf die Bewegung, dann auf **Keine Rechnung**. Tippen Sie unter **Zinsen oder anderer Ertrag** auf die Schaltfläche mit dem Betrag, zum Beispiel **4,20 € buchen als Zinsen oder anderer Ertrag**. Ein Ertrag mit Mehrwertsteuer braucht eine Rechnung: **Rechnungen öffnen** führt Sie dorthin.
+10. Eine Bewegung wie eine frühere: Darunter steht *Wie beim letzten Mal*, mit dem Tag und dem, was sie damals war, und eine Schaltfläche, die dasselbe noch einmal tut, zum Beispiel **18,90 € buchen als Bankspesen**. Ein Druck genügt, und ohne ihn wird nichts gebucht. Kosten werden so ohne Umsatzsteuer gebucht. Eine Kategorie, die nicht mehr verwendet wird, wird nur genannt: Wählen Sie eine andere.
+11. Eine Bewegung, die Sie noch nicht erklären können: Tippen Sie darauf, dann auf **Keine Rechnung** und **Beiseitelegen**. Bei **Was es ist** steht schon **Zu klären**. Schreiben Sie in die **Notiz**, was Sie herausfinden müssen, und tippen Sie auf **Beiseitelegen**. Die Bewegung bleibt zu tun und steht mit ihrer Notiz oben in der Liste. Sobald Sie wissen, was sie ist, tippen Sie darauf und entscheiden wie bei jeder anderen.
+12. Eine Steuer, ein Übertrag zwischen eigenen Konten oder eine private Bewegung: Tippen Sie auf die Bewegung, dann auf **Keine Rechnung** und **Beiseitelegen**. Wählen Sie bei **Was es ist** **Steuer**, **Übertrag zwischen eigenen Konten**, **Privat** oder **Sonstiges**, fügen Sie eine **Notiz** hinzu (nötig bei **Sonstiges**) und tippen Sie auf **Beiseitelegen**. Eine Notiz, die Sie einen Schritt vorher geschrieben haben, steht schon da.
+13. Geldeingang, den ein Kunde bereits gemeldet und Sie angenommen haben: Tippen Sie auf die Bewegung. Unter **Vom Kunden gemeldete Zahlungen** steht die Zahlung desselben Betrags zuerst, mit dem Tag, an dem der Kunde bezahlt haben will, und der Zahl der beglichenen Rechnungen; ist sie die einzige, ist sie schon gewählt. Tippen Sie auf **Bestätigen**.
+14. Geldausgang, der eine erstattete Gutschrift zurückbezahlt hat: Tippen Sie auf die Bewegung, wählen Sie die Gutschrift unter **Erstattungen auf Gutschriften** und tippen Sie auf die Schaltfläche, die den Betrag nennt. Eine in mehreren Teilen erstattete Gutschrift steht für jeden Teil einmal in der Liste: Jede Bewegung bezahlt einen Teil zurück, und DesKilo zeigt, was noch zu erstatten ist.
+15. Ein Übertrag zwischen eigenen Konten: Tippen Sie auf die Bewegung, die ein Konto verlassen hat. **Ein Übertrag zwischen eigenen Konten?** schlägt die Bewegungen Ihrer anderen Konten über denselben Betrag innerhalb der Tage des Zuordnungsfensters vor, die Überweisungen der Bank zuerst, die erste gewählt. Tippen Sie auf **Paaren** oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen.
+16. Zurückgekommenes Geld: Tippen Sie auf die eingehende Bewegung. **Eine zurückgekommene Zahlung?** schlägt die Zahlungen vom selben Konto über denselben Betrag vor, den nächsten Tag zuerst, und kommt zuerst, wenn der Text der Bank eine zurückgegebene Lastschrift nennt. Füllen Sie **Warum sie zurückkam** aus und tippen Sie auf **Rückkehr bestätigen** oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen.
+17. Geldeingang, mit dem ein Lieferant Geld zurückzahlt: Tippen Sie auf die Bewegung. **Zahlt ein Lieferant Geld zurück?** zeigt, was Ihre Lieferanten aus Gutschriften noch schulden, die des Zahlenden zuerst, jede mit ihrem Betrag: *Erstattung von Fibre Nord, Gutschrift GS-7*. Tippen Sie auf die Gutschrift, die zurückgezahlt wird, und die Bewegung ist zugeordnet, oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen. In einem breiten Fenster stehen dieselben Gutschriften neben der Bewegung, über den Rechnungen.
+18. Geldausgang für eine Rechnung, die noch nicht bezahlt werden kann: Tippen Sie auf die Bewegung. DesKilo nennt die Rechnung dieses Lieferanten über denselben Betrag und sagt, warum sie wartet, etwa *FN-9, 49,90 €, ist angehalten: sie weicht von der angenommenen Ware ab*. Tippen Sie auf **Rechnung öffnen**, um sie zu lesen. Geben Sie sie im [Einkauf](app:/money/purchases) frei, genehmigen oder vervollständigen Sie sie dort und bestätigen Sie dann hier die Zahlung. **Lieferantenrechnung erfassen** ist für eine Rechnung, die Sie noch nicht erfasst haben.
+19. Geldausgang für eine Rechnung, die stimmt und bezahlt ist: Erfassen Sie sie von der Bewegung aus mit **Lieferantenrechnung erfassen**, oder öffnen Sie die Bewegung, von der aus sie erfasst wurde, und tippen Sie auf **Die Rechnung stimmt und ist bezahlt · 793,43 €**. Die Rechnung ist dann freigegeben und die Bewegung ihr zugeordnet. Die Schaltfläche erscheint, wenn Sie diese Rechnung freigeben dürfen und die Rechnung ihr Datum, die Währung der Bewegung und genau den Betrag hat, der von der Bewegung übrig ist. Sonst sagt DesKilo, warum, etwa *Die Rechnung ist 10,00 € höher.* oder *Wartet auf: Marc, um die Rechnung freizugeben*. Ändert jemand die Rechnung inzwischen, wird nichts freigegeben, und Sie sehen die Rechnung, wie sie jetzt ist.
 
 **Gut zu wissen**
 
 - Über jedem Auszug sagt eine Zeile, ob er vollständig ist: *Anfang 100,00 € + Bewegungen 40,00 € = Ende 140,00 € · Die Rechnung geht auf*. Darunter steht **Schließt an den letzten Auszug an** oder wie viel fehlt, etwa *50,00 € fehlen zwischen zwei Auszügen*: Importieren Sie dann den Auszug dazwischen. *5 von 6 geklärt* zählt die Bewegungen, die auf niemanden mehr warten. Die Vorschau sagt dasselbe, bevor Sie eine Datei importieren.
-- Der **Bankabstimmungsbericht** beginnt mit dieser Zeile und nennt dann die Bewegungen unter **Zugeordnet**, **Beiseitegelegt** und **Offen**, jede Liste mit ihrer Summe. Was der Bericht nicht wissen kann, steht einmal an seinem Ende.
+- Der **Bankabstimmungsbericht** beginnt mit dieser Zeile und nennt dann die Bewegungen unter **Zugeordnet**, **Beiseitegelegt**, **Zu klären** und **Offen**, jede Liste mit ihrer Summe. Gebuchte Kosten und Erträge stehen unter **Zugeordnet**. Was der Bericht nicht wissen kann, steht einmal an seinem Ende.
 - Beim Prüfen einer Zahlung können Sie einen Betrag ändern, eine Rechnung entfernen oder auf **Weitere Rechnung hinzufügen** tippen. **Rechnung ändern** führt zurück zur Liste, **Kunden ändern** beginnt mit einem anderen Kunden von vorn.
 - Deckt eine Zahlung weniger als die Rechnung, bleibt der Rest offen; eine Notiz ist nicht nötig. Was über die Rechnungen hinaus gezahlt wurde, bleibt als Guthaben des Kunden. Bei einer einzelnen Rechnung können Sie stattdessen eine Gutschrift über den Überschuss erstellen oder die Zahlung trotzdem mit Begründung akzeptieren.
 - Schlägt das Speichern fehl, bleibt die Prüfung offen, mit allem, was Sie eingegeben haben: Tippen Sie auf **Erneut versuchen**, die Zahlung wird trotzdem nur einmal gebucht. Nach **Noch keine Antwort** tippen Sie auf **Erneut prüfen**: DesKilo liest die Bewegung und sagt, ob die Zahlung gebucht ist.
 - Ein Geldeingang, der mehrere Rechnungen bezahlt oder ein Guthaben hinterlassen hat, zeigt es: *2 Rechnungen · 150,00 € zugeordnet · 0,00 € Guthaben*. Tippen Sie auf eine zugeordnete Bewegung, um jede bezahlte Rechnung zu sehen, auch über eine Gutschrift, mit ihrem Betrag und dem noch offenen Rest; tippen Sie auf eine Rechnung, um sie zu öffnen. **Rückgängig machen** ist dort eine eigene Schaltfläche und fragt nach einem Grund.
 - **Eine Zahlung für mehrere Kunden.** Die Auszahlung eines Kartenterminals, zum Beispiel 245,00 €, enthält oft das Geld mehrerer Kunden. Ergeben die Rechnungen dieses Tages oder des Vortags auf genau eine Weise den Betrag, schlägt die Bewegung sie mit allen Namen vor: Prüfen Sie sie und bestätigen Sie einmal. Ohne Vorschlag wählen Sie die erste Rechnung und fügen die anderen mit **Weitere Rechnung hinzufügen** hinzu; suchen Sie nach Name, Nummer oder Betrag. Was übrig bleibt, ist auf der Bewegung frei: Die Liste zeigt *2 Rechnungen · 235,00 € zugeordnet · 10,00 € frei* und zählt sie weiter als offen. Tippen Sie darauf, um die nächste Rechnung hinzuzufügen oder den Teil eines Kunden rückgängig zu machen. Eine Bewegung, die als Zahlung eines Kunden erfasst ist, müssen Sie zuerst zurücknehmen, bevor ein anderer Kunde sie nutzen kann.
+- **Die Gebühr, die die Bank von einer Kartenauszahlung einbehält.** Die Kunden haben 250,00 € mit Karte bezahlt, die Bank zahlt 245,00 € aus. Wählen Sie die Rechnungen über 250,00 € und setzen Sie das Häkchen bei **Die Bank hat eine Gebühr von 5,00 € einbehalten**: Der Betrag ist die Differenz, Sie tippen ihn nicht. Die Schaltfläche nennt dann beides, zum Beispiel **3 Rechnungen bezahlen · 5,00 € buchen als Bankspesen**. Die Rechnungen sind ganz bezahlt, und die Gebühr sind Kosten. Ohne das Häkchen bleibt ein Teil der Rechnungen offen. Ging nur die Gebühr durch, sagt die Seite es: Versuchen Sie es mit den Rechnungen noch einmal, oder tippen Sie auf **Gebühr zurücknehmen**.
 - Eine von mehreren Rechnungen lässt sich einzeln zurücknehmen: Tippen Sie auf die Bewegung, dann auf das Symbol zum Rückgängigmachen neben der Rechnung, und nennen Sie den Grund. Diese Rechnung ist um den Betrag wieder offen, die übrigen bleiben bezahlt, und das Geld ist für eine andere Rechnung desselben Kunden frei: **Restliche … zuordnen**, mit dem Betrag, ordnet es einer zu. Eine Zuordnung, die eine Gutschrift erzeugt hat, wird so nicht zurückgenommen.
 - Jede Entscheidung wird an der Bewegung zurückgenommen, mit einem Grund, der festgehalten bleibt: **Rückgängig machen** öffnet die Rechnung oder die ausgehende Zahlung wieder. Wird eine aus einer Bewegung bezahlte Rechnung zurückgenommen, bleibt sie bezahlt, außer Sie schalten auch **Auch die Zahlung der Rechnung aufheben: Die Rechnung ist wieder offen** ein.
+- Auch gebuchte Kosten, eine Gebühr oder ein Ertrag werden an der Bewegung zurückgenommen: Tippen Sie darauf, dann auf das Symbol zum Rückgängigmachen neben der Buchung, und sagen Sie, warum. Eine Gegenbuchung vom selben Tag nimmt sie aus den Büchern, der Grund bleibt festgehalten, und die Bewegung ist wieder zu tun. Eine Gebühr, die die Zahlungen der Bewegung brauchen, lässt sich erst nach ihnen zurücknehmen. In einem abgeschlossenen Zeitraum der Bücher wird nichts gebucht und nichts zurückgenommen.
 - **Zurücknehmen** hebt die Zahlung eines Kunden durch eine Korrektur auf seinem Konto auf und öffnet die Bewegung wieder. Eine bereits einer Rechnung zugeordnete Zahlung wird zuerst dort zurückgenommen.
+- **Umsatzsteuer auf Kosten, und wann eine Rechnung besser ist.** Weist der Beleg der Bank Umsatzsteuer aus und arbeitet Ihr Unternehmen mit Umsatzsteuer, wählen Sie vor dem Buchen den Satz unter **Umsatzsteuer**: Der abziehbare Teil zählt als Vorsteuer. Schickt Ihnen ein Lieferant eine Rechnung über das Geld, nehmen Sie **Lieferantenrechnung erfassen**, statt Kosten zu buchen, damit die Rechnung selbst in den Büchern steht.
+- **Eine zweite Person für Kosten.** Ab dem Betrag der Einstellung **Eine Person darf Rechnungen allein genehmigen unter** muss eine andere Person Kosten oder eine Gebühr genehmigen, außer Sie sind die einzige, die es kann; bei 0 sind das alle Kosten. DesKilo bucht dann nichts und sagt es. Tippen Sie auf **Lieferantenrechnung erfassen**: Eine Rechnung kann auf ihre Genehmigung warten. Ohne die Gebühr lassen sich die Rechnungen einer Kartenauszahlung trotzdem teilweise bezahlen.
 - Eine Rechnung wird aus einer Bewegung mit dem Valutadatum der Bank per Überweisung bezahlt, und nur für einen Betrag, den die Rechnung noch schuldet.
 - Die Zahl der noch zuzuordnenden Bewegungen lässt die Zahlung eines Kunden aus: Sie zählt in Rechnungen unter **Zu tun**, bis sie zugeordnet ist.
 - Eine als eingegangen markierte Auszahlung trägt nichts in die Bücher ein: Die enthaltenen Zahlungen und die Auszahlung selbst werden aus der Abrechnung des Anbieters erfasst. Eine Auszahlung geht über eine einzige Bewegung ein.
-- Auch eine beiseitegelegte Bewegung trägt nichts ein: keine Ausgabe, keinen Übertrag zwischen Konten. Sie verlässt nur die noch zuzuordnenden Bewegungen.
+- Auch eine beiseitegelegte Bewegung trägt nichts ein: keine Ausgabe, keinen Übertrag zwischen Konten. Sie verlässt nur die noch zuzuordnenden Bewegungen. **Zu klären** ist die Ausnahme: Die Bewegung bleibt zu tun. Eine Bankgebühr wird als Kosten gebucht und nicht beiseitegelegt. Eine früher als **Bankgebühr** beiseitegelegte behält diesen Namen; soll sie in die Bücher, öffnen Sie sie mit **Wieder öffnen** und buchen Sie die Kosten.
 - **Wieder öffnen** öffnet den Eingang einer Auszahlung oder eine beiseitegelegte Bewegung wieder, mit einem Grund, der festgehalten bleibt.
 - Zwei als Übertrag zwischen eigenen Konten gepaarte Bewegungen tragen nichts in die Bücher ein: Beide werden als solcher beiseitegelegt und nennen einander. Das Paaren erfordert sowohl **Rechnungen ausstellen & Zahlungen zuordnen** als auch **Zahlungen an Mitglieder erfassen**. Wird eine wieder geöffnet, öffnen sich beide.
 - Eine Rückkehr macht jede Zahlung der ausgehenden Bewegung mit Ihrer Begründung rückgängig, und eine damit bezahlte Rechnung ist wieder fällig; beide Bewegungen werden als zurückgekommene Zahlung beiseitegelegt und nennen einander. Wird eine wieder geöffnet, öffnen sich beide; die Zahlungen bleiben rückgängig gemacht.
 - Eine einer gemeldeten Zahlung zugeordnete Bewegung trägt nichts Neues ein: Die Zahlung hat ihre Rechnungen schon beglichen. Zwei gemeldete Zahlungen desselben Betrags werden beide gezeigt, keine ist vorgewählt. **Lösen** öffnet die Bewegung wieder, mit einem Grund, der festgehalten bleibt; die Zahlung behält ihre Rechnungen.
 - Eine Rechnung oder Erstattung, deren Nummer im Text der Bank steht, ist beim Öffnen der Bewegung schon gewählt: Prüfen Sie den Betrag, bevor Sie bestätigen. Passt nur der Betrag, steht **Vorgeschlagen** dabei, und Sie wählen selbst.
 - Auch die Bewegung einer Erstattung trägt nichts Neues ein: Die Erstattung ist auf der Gutschrift schon erfasst, und sie oder einer ihrer Teile muss über diesen Betrag bestätigt sein. Die Rücknahme öffnet die Bewegung mit einem Grund wieder; die Erstattung bleibt.
-- Eine Rechnung bezahlen oder diese Zahlung zurücknehmen erfordert **Zahlungen an Mitglieder erfassen**; einen Geldeingang zuordnen oder als Zahlung eines Kunden erfassen erfordert **Rechnungen ausstellen & Zahlungen zuordnen**.
+- Eine Rechnung bezahlen oder diese Zahlung zurücknehmen erfordert **Zahlungen an Mitglieder erfassen**; einen Geldeingang zuordnen oder als Zahlung eines Kunden erfassen erfordert **Rechnungen ausstellen & Zahlungen zuordnen**. Auch Kosten zu buchen oder zurückzunehmen erfordert **Zahlungen an Mitglieder erfassen**; ein Ertrag und die einbehaltene Gebühr einer Auszahlung erfordern **Rechnungen ausstellen & Zahlungen zuordnen**. Nur eine Bewegung in der Währung Ihres Unternehmens lässt sich als Kosten oder Ertrag buchen.
 - Die Erstattung eines Lieferanten nimmt den kleineren Betrag: was von der Bewegung oder was von der Gutschrift übrig ist. Eine größere Bewegung bleibt mit dem Rest offen, für eine andere Gutschrift desselben Lieferanten. Kosten und Umsatzsteuer werden nicht gebucht: Das hat die Gutschrift schon getan. Zum Zurücknehmen tippen Sie auf die Bewegung, auf **Erstattung rückgängig machen**, falls ein Teil noch offen ist, und nennen den Grund: Der Lieferant schuldet den Betrag wieder. In einem abgeschlossenen Buchungszeitraum geht beides nicht. Beides erfordert **Zahlungen an Mitglieder erfassen**.
 
 ### Katalog der Mitgliedschaften und Karten
@@ -3411,7 +3440,7 @@ Alles, was ein Kunde kauft, um das Unternehmen zu nutzen, steht auf einer Seite:
 
 **Zielgruppe:** Administrator:in · Inhaber
 
-Die Kategorien, unter denen eine Ausgabe, ein Beleg oder eine Lieferantenrechnung erfasst wird, sind die eigene Liste des Unternehmens, in seinen eigenen Worten. Ein Unternehmen beginnt mit vier: Kaffee & Küche, Verbrauchsmaterial, Ausstattung und Sonstiges.
+Die Kategorien, unter denen eine Ausgabe, ein Beleg oder eine Lieferantenrechnung erfasst wird, sind die eigene Liste des Unternehmens, in seinen eigenen Worten. Ein Unternehmen beginnt mit sieben: Kaffee & Küche, Verbrauchsmaterial, Ausstattung, Miete, Abonnements, Bankspesen und Sonstiges.
 
 **Schritte**
 
@@ -8882,7 +8911,7 @@ Sie möchten die Einkaufsseite der Analyse: was der Raum ausgegeben hat, noch sc
 
 **Gut zu wissen**
 
-- Die Zahlen sagen, was sie zählen. **Fakturiert abzüglich erfasstem Betriebsaufwand** ist kein Gewinn: Abschreibungen, Löhne und Bankgebühren fehlen. **Ausgezahlt (erfasst)** sind erfasste Zahlungen, kein abgestimmter Kontostand. Darunter sagt die Karte, wie viel davon die Bank bestätigt hat: der Teil dieser Zahlungen, den importierte Kontoauszugszeilen tragen, gezählt im Monat, in dem die Zahlung gemeldet wurde, auch wenn die Bank sie später gebucht hat. Eine zurückgekommene Zahlung ist nicht bestätigt.
+- Die Zahlen sagen, was sie zählen. **Fakturiert abzüglich erfasstem Betriebsaufwand** ist kein Gewinn: Abschreibungen und Löhne fehlen, und von den Bankgebühren zählen nur die erfassten. **Ausgezahlt (erfasst)** sind erfasste Zahlungen, kein abgestimmter Kontostand. Darunter sagt die Karte, wie viel davon die Bank bestätigt hat: der Teil dieser Zahlungen, den importierte Kontoauszugszeilen tragen, gezählt im Monat, in dem die Zahlung gemeldet wurde, auch wenn die Bank sie später gebucht hat. Eine zurückgekommene Zahlung ist nicht bestätigt.
 - Abschreibungen sind nur bekannt, wenn bestätigte Buchwerte Ihrer Steuerberatung genau die gewählten Monate abdecken; sonst unbekannt, nie 0.
 - Kosten, die keine Regel verteilt, bleiben unverteilt, nie gleichmäßig geteilt. Die Verteilung ist eine Analyse: Kein Mitglied wird belastet und kein Beleg ändert sich.
 - Jede Kostenzeile wird einmal verteilt, ein Quartal ist also auf den Cent die Summe seiner Monate. Eine Einkaufszeile, die ihren Schreibtisch, ihr Büro oder ihre Etage nennt, zählt dort vor jeder Kategorieregel; eine, die nur ihren Standort nennt und die keine Regel verteilt, zählt beim Standort. **Zeilen hinter den Beträgen** öffnet für jede Ressource und jeden Standort die Kostenzeilen hinter dem Betrag, mit der Regel und der Fassung, die jede verteilt hat.
@@ -9666,7 +9695,7 @@ Nur die Stufe *Öffnen* ist zum Start nötig. Sie können nach jeder Stufe aufh�
 
 *Zwei Begleiter*
 
-- **Die Einrichtungsführung der App** lässt Sie Ihr Unternehmen direkt in DesKilo einrichten. Folgen Sie den empfohlenen Aufgaben und prüfen Sie die Bereitschaft anhand der gespeicherten Einstellungen. Siehe [Ein Unternehmen mit der Einrichtungsführung der App einrichten](help:user.start.questionnaire).
+- **Der Einrichtungsassistent der App** führt Ihr Unternehmen in höchstens zwei Schritten zu seinem ersten Ziel und hebt den Rest für später auf. Siehe [Ein Unternehmen mit der Einrichtungsführung der App einrichten](help:user.start.questionnaire).
 
 - **Der Demobereich** lässt Sie zuerst üben, ohne dass etwas Echtes auf dem Spiel steht. Siehe [Der Demobereich](help:user.advanced.demo).
 
@@ -9689,7 +9718,7 @@ In diesem Kapitel:
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
-Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichten. Der erste Schritt des Leitfadens in der App, **Name, Land und Zeitzone**, beginnt mit dieser Frage.
+Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichten. Die App stellt diese Frage, wenn Sie das Unternehmen anlegen. Später steht sie im Schritt **Name, Land und Zeitzone** des Einrichtungsassistenten. Die Antwort bestimmt auch Ihr [erstes Ziel](help:user.start.questionnaire).
 
 <!-- image: setup-kind-choose -->
 
@@ -9708,7 +9737,7 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings?section=business) oder gehen Sie den ersten Schritt des Einrichtungsleitfadens.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=business) oder den Schritt **Name, Land und Zeitzone** des Einrichtungsassistenten.
 2. Tippen Sie auf **Was für ein Unternehmen ist es?** und wählen Sie eine Art. Ist das Unternehmen mehreres, kreuzen Sie unter **Es ist auch … (optional)** weitere Arten an.
 3. Lesen Sie die beiden Listen **Kommt dazu** und **Fällt weg**. Jede Zeile ist angekreuzt: Nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten. Was eine Zeile braucht oder was mit ihr wegfällt, steht darunter. Ein **Laden** wählt hier auch seine Art. Tippen Sie dann auf **Das nehmen**.
 
@@ -9737,7 +9766,7 @@ Sie führen eine Praxis, ein Studio, einen Salon, eine freiberufliche Tätigkeit
 | Schritt | Warum er fehlt |
 |---|---|
 | **Plätze auf dem Plan** | Es gibt keine Räume, Tische oder Sitzplätze zu zeichnen. |
-| **Preise und Tarife** | Sie bepreisen die Anwesenheit an einem Ort, brauchen also die Plätze ebenso wie die Abrechnung. |
+| **Preise und Tarife** | Ohne Plätze gibt es keine Anwesenheit zu bepreisen. Nur wo Mitglieder einen Beitrag zahlen, etwa in einem **Verein**, bleibt der Schritt: Er fragt nach diesem einen Betrag. |
 | **Buchungsgrenzen** | Sie begrenzen, wie weit im Voraus, wie lange und wie viele Plätze gleichzeitig Mitglieder buchen. |
 | **Kiosk und Ausweise** | Ein Tablet am Eingang und Mitgliedsausweise gehören zu einem Ort. |
 | **Eine erste Buchung** | Es gibt keinen Platz zu buchen. |
@@ -9747,7 +9776,7 @@ Sie führen eine Praxis, ein Studio, einen Salon, eine freiberufliche Tätigkeit
 *Schritte, die nicht um Plätze gehen, bleiben, zum Beispiel*
 
 - **Name, Land und Zeitzone**, **Öffnungszeiten** und **Was Mitglieder dürfen**.
-- **Mitglieder einladen**, **Leistungen**, **Wie Mitglieder zahlen** und **Online-Zahlung**.
+- **Mitglieder einladen**, **Leistungen**, **Wie Sie bezahlt werden** und **Online-Zahlung**.
 - Die Schritte der Rechnungsstellung: **Rechtliche Angaben**, **Umsatzsteuer**, **Rechnungsnummern**, **Rechnungsbild**, **E-Rechnung**, **Buchhaltung** und **Zahlungserinnerungen**.
 
 **Gut zu wissen**
@@ -9828,7 +9857,7 @@ Sie möchten das Ganze überblicken, bevor Sie etwas auswählen. DesKilo glieder
 
 **Zielgruppe:** Inhaber · Mitinhaber · Administrator:in
 
-Der Einrichtungsleitfaden bleibt nach der Einrichtung im Menü des Arbeitsbereichs erreichbar. Die Übersicht nennt den Arbeitsbereich, das gewählte Ziel und die verbleibenden Pflichtaufgaben. Öffnen Sie die Ergebnisdetails, um die einzelnen Meilensteine zu sehen. Die empfohlene Aktion führt zu einer Aufgabe, die Sie jetzt erledigen können; Aufgaben, die auf einen anderen Schritt oder den Betreiber warten, sind entsprechend gekennzeichnet. Eine nicht verfügbare Prüfung bedeutet nicht, dass die Aufgabe erledigt ist. Der Fortschritt beruht auf gespeicherten Einstellungen: Das Öffnen einer Aufgabe schließt sie nicht ab. Jede Aufgabe zeigt weiterhin Arbeitsbereich, Ziel und Status sowie das nächste Ziel.
+Der Einrichtungsassistent bleibt im Menü unter **Workspace einrichten** > **Bereich konfigurieren**. Er nennt das erste Ziel Ihres Unternehmens und die Schritte davor, höchstens zwei, mit einer Zeile wie „1 von 2 erledigt“. Nur diese sind für den Anfang nötig. Was warten kann, steht unter **Später**, was fertig ist, unter **Erledigt**. Ist das Ziel erreicht, verschwindet seine Überschrift. **Prüfen und live gehen** zeigt, was bereit ist und was noch offen ist. Siehe [das erste Ziel jeder Art von Unternehmen](help:user.start.questionnaire).
 
 Sie möchten den kürzesten Weg zu einem Space, den man buchen kann. Die App führt eine Bereitschaftsliste namens **Einrichtung dieses Workspace** und sagt Inhabern auf dem Bildschirm Reservieren unter *Bevor hier jemand buchen kann*, was noch fehlt.
 

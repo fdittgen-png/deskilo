@@ -58,7 +58,7 @@ mixin DemoBankLineSplit on DemoBankLineReceipts {
 
     String? named;
     await allOrNone(lineId, () async {
-      final whole = shares.length == 1 && credits.isEmpty;
+      final whole = shares.length == 1 && credits.isEmpty && !isSpread(line);
       final fresh = [for (final s in shares) if (s.fresh > 0) (memberId: s.memberId, cents: s.fresh)];
       final booked = whole ? [bookReceipt(line, shares.single.memberId)] : bookShares(line, fresh);
       final receipt = receiptsOf(line).first;
@@ -133,6 +133,9 @@ mixin DemoBankLineSplit on DemoBankLineReceipts {
       demoBankRefuse(DkCode.dkb01, 'this movement carries the refund of a supplier: undo that first');
     }
     if (!line.isMoneyIn) demoBankRefuse(DkCode.dkb02, 'money out settles no invoice');
+    if (receiptsOf(line).isEmpty && line.status == BankLineStatus.matched) {
+      demoBankRefuse(DkCode.dkb01, 'this movement is booked as an income: undo that first');
+    }
     switch (line.status) {
       case BankLineStatus.review || BankLineStatus.duplicate:
         demoBankRefuse(DkCode.dkb02, 'this movement is to review, or a duplicate: it settles nothing');
@@ -192,7 +195,7 @@ mixin DemoBankLineSplit on DemoBankLineReceipts {
       final customer = money.invoices.firstWhere((i) => i.id == part.invoiceId).memberId;
       (byCustomer[customer] ??= []).add(part);
     }
-    final whole = credits.isEmpty && byCustomer.length == 1;
+    final whole = credits.isEmpty && byCustomer.length == 1 && !isSpread(line);
     var left = leftOnLine(line);
     final shares = <_Share>[];
     for (final MapEntry(key: customer, value: mine) in byCustomer.entries) {
@@ -243,10 +246,6 @@ mixin DemoBankLineSplit on DemoBankLineReceipts {
     if (why.isEmpty) demoBankRefuse(DkCode.dkb02, 'state why the part is undone');
     final line = lineOf(lineId);
     if (!line.isMoneyIn) demoBankRefuse(DkCode.dkb02, 'money out settles no invoice: undo its reconciliation');
-    // A part the customer's own declaration made belongs to that payment.
-    if (line.declaredPayment != null) {
-      demoBankRefuse(DkCode.dkb04, 'the customer declared this part: detach the movement instead');
-    }
     final receiptOf = {for (final c in creditsOf(line)) c.id: c.receiptId};
     final match = money.invoiceMatchesStore[invoiceId];
     // The latest part first: the first payment of an invoice goes last.
@@ -255,6 +254,11 @@ mixin DemoBankLineSplit on DemoBankLineReceipts {
         if (receiptOf.containsKey(row.paymentLedgerId)) row.paymentLedgerId!,
     ];
     if (paid.isEmpty) demoBankRefuse(DkCode.dkb01, 'this movement does not pay this invoice');
+    // A part the customer's own declaration made belongs to that payment.
+    final number = money.invoices.where((i) => i.id == invoiceId).firstOrNull?.number;
+    if (line.declaredPayment case final declared? when declared.invoiceNumbers.contains(number)) {
+      demoBankRefuse(DkCode.dkb04, 'the customer declared this part: detach the movement instead');
+    }
     await allOrNone(lineId, () async {
       for (final paymentId in paid) {
         final target = demoUnmatchPart(

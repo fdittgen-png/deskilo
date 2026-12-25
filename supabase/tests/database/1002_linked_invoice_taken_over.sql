@@ -486,5 +486,8 @@ select is(pg_temp.without(102, 'select pg_temp.holds(102)'), 'null', 'and nothin
 select is(pg_temp.without(102, format('select pg_temp.as_user(6, %L)', format('select count(*)::text from public.invoice_link_deliveries_v1(%L)', pg_temp.u(101)))),
           (select count(*)::text from public.invoice_link_deliveries where workspace_id = pg_temp.u(101)), 'the seller still reads what it delivered');
 
+-- the guards stand again: whatever runs after the last assertion meets them as they are
+alter table public.invoices enable trigger invoices_no_mutation;
+alter table public.members enable trigger members_protect_last_owner;
 select * from finish();
 rollback;

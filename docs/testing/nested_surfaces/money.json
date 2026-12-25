@@ -74,8 +74,6 @@
     "lib/features/money/presentation/widgets/asset_valuation_dialogs.dart::showTask>_ImportDialog": 1,
     "lib/features/money/presentation/widgets/asset_valuation_manual.dart::showAppDialog>_ManualDialog": 1,
     "lib/features/money/presentation/widgets/asset_valuations_sheet.dart::showAppSheet>_RowsView": 1,
-    "lib/features/money/presentation/widgets/bank_batch_dialog.dart::showAppDialog>_BankBatchDialog": 1,
-    "lib/features/money/presentation/widgets/bank_batch_dialog.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/widgets/bank_import_flow.dart::showAppDialog>_BankAccountDialog": 1,
     "lib/features/money/presentation/widgets/bank_import_flow.dart::showAppDialog>_BankFormatDialog": 1,
     "lib/features/money/presentation/widgets/bank_import_preview_flow.dart::showScopedFormSheet>inline": 1,

@@ -18,7 +18,14 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/test_workspace_context.dart';
 
-final _status = SetupStatus.fromJson({
+/// The setup of a business that has [set] of the steps before its first goal
+/// behind it, a booking, and has [reached] it or not.
+SetupStatus _status({Set<String> set = const {}, bool reached = false}) => SetupStatus.fromJson({
+  'first_goal': {
+    'goal': 'place_booking',
+    'steps': ['places', 'pricing'],
+    'reached': reached,
+  },
   'steps': [
     {
       'step': 'basics',
@@ -31,8 +38,17 @@ final _status = SetupStatus.fromJson({
       'step': 'places',
       'milestone': 'bookable',
       'required': true,
-      'state': 'needs_configuration',
+      'state': set.contains('places') ? 'ready' : 'needs_configuration',
       'route': '/editor',
+    },
+    {
+      'step': 'pricing',
+      'milestone': 'money',
+      'required': true,
+      // the usual prices serve, and nobody has looked at them yet
+      'state': 'ready',
+      'value': set.contains('pricing') ? 'set' : 'usual',
+      'route': '/setup/step/pricing',
     },
     {
       'step': 'invite',
@@ -64,6 +80,7 @@ const _sections = [
 
 Future<List<Attention>> _lines({
   required bool guide,
+  SetupStatus? status,
   Workspace Function(Workspace)? shape,
 }) async {
   final repo = FakeWorkspaceRepository.withWorkspace();
@@ -73,7 +90,7 @@ Future<List<Attention>> _lines({
       ...standardTestOverrides(
         workspace: repo,
         localSetup: FakeLocalSetupRepository(
-          status: _status,
+          status: status ?? _status(),
           readinessSections: _sections,
         ),
       ),
@@ -102,14 +119,27 @@ Future<List<Attention>> _lines({
 }
 
 void main() {
-  test('with the guide on, the lines are the steps the next milestone can '
-      'take now', () async {
+  test('with the guide on, the lines are the open steps before the first '
+      'goal, two at most', () async {
     final lines = await _lines(guide: true);
     expect(
       [for (final l in lines) (l.action, l.subject, l.route)],
-      [(AttentionAction.setUpStep, 'places', '/editor')],
-      reason: 'basics is done and invite is optional',
+      [
+        (AttentionAction.setUpStep, 'places', '/editor'),
+        (AttentionAction.setUpStep, 'pricing', '/setup/step/pricing'),
+      ],
+      reason: 'basics and invite are open or done, and not before the goal',
     );
+  });
+
+  test('one of the two done leaves one line, both done none', () async {
+    final one = await _lines(guide: true, status: _status(set: {'places'}));
+    expect([for (final l in one) l.subject], ['pricing']);
+    expect(await _lines(guide: true, status: _status(set: {'places', 'pricing'})), isEmpty);
+  });
+
+  test('once the goal is reached nothing is counted, whatever is open', () async {
+    expect(await _lines(guide: true, status: _status(reached: true)), isEmpty);
   });
 
   test('with the guide off, the lines stay the readiness sections', () async {

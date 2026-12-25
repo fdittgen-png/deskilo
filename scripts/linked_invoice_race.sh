@@ -34,7 +34,8 @@ trap cleanup EXIT
     insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
       ('$me', '$seller', '$owner', true, true, 'active'), ('$(uid)', '$buyer', '$clerk', true, true, 'active');
     insert into public.members (id, workspace_id, status) values ('$customer', '$seller', 'customer');
-    insert into public.suppliers (id, workspace_id, supplier_number, name) values ('$supplier', '$buyer', '1', 'Linked seller');
+    insert into public.suppliers (id, workspace_id, supplier_number, name, tax_id_entered, tax_identifier)
+      values ('$supplier', '$buyer', '1', 'Linked seller', 'DE123456789', 'DE123456789');
     insert into public.billing_party_links (workspace_id, member_id, target_workspace_id, state, request_id, requested_by, decided_at)
       values ('$seller', '$customer', '$buyer', 'confirmed', gen_random_uuid(), '$me', now());"
 } | psql "$url" -X -q -v ON_ERROR_STOP=1
@@ -109,7 +110,7 @@ for ((i = 0; i < n; i++)); do
     \"lines\": [{\"gross_cents\": 12000, \"net_cents\": 10000, \"tax_cents\": 2000, \"tax_rate_percent\": 20}]}', gen_random_uuid()) ->> 'state'" || true; } >"$scratch/r.$i" 2>&1 & pids+=($!)
   { as_person "$clerk" "select public.reject_einvoice('$entry', 'not ours')" || true; } >"$scratch/no.$i" 2>&1 & pids+=($!)
   all_ended
-  expect "(R) refused of entry $i" "$(cat "$scratch/r.$i" "$scratch/no.$i" | grep -c 'already decided' || true)" 1
+  expect "(R) refused of entry $i" "$(cat "$scratch/r.$i" "$scratch/no.$i" | grep -c 'ERROR: .*already decided' || true)" 1
   expect "(R) entry $i and its drafts" "$(q "select i.status || ' ' || (select count(*) from public.purchase_documents d where d.workspace_id = '$buyer' and d.original_reference = 'R-$i')
     from public.einvoice_inbox i where i.id = '$entry'")" "$(grep -q '^draft' "$scratch/r.$i" && echo 'received 1' || echo 'rejected 0')"
 done

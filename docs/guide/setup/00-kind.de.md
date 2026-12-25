@@ -13,7 +13,7 @@ In diesem Kapitel:
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
-Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichten. Der erste Schritt des Leitfadens in der App, **Name, Land und Zeitzone**, beginnt mit dieser Frage.
+Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichten. Die App stellt diese Frage, wenn Sie das Unternehmen anlegen. Später steht sie im Schritt **Name, Land und Zeitzone** des Einrichtungsassistenten. Die Antwort bestimmt auch Ihr [erstes Ziel](help:user.start.questionnaire).
 
 <!-- image: setup-kind-choose -->
 
@@ -32,7 +32,7 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 
 **Schritte**
 
-1. Öffnen Sie [Workspace](app:/workspace-settings?section=business) oder gehen Sie den ersten Schritt des Einrichtungsleitfadens.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=business) oder den Schritt **Name, Land und Zeitzone** des Einrichtungsassistenten.
 2. Tippen Sie auf **Was für ein Unternehmen ist es?** und wählen Sie eine Art. Ist das Unternehmen mehreres, kreuzen Sie unter **Es ist auch … (optional)** weitere Arten an.
 3. Lesen Sie die beiden Listen **Kommt dazu** und **Fällt weg**. Jede Zeile ist angekreuzt: Nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten. Was eine Zeile braucht oder was mit ihr wegfällt, steht darunter. Ein **Laden** wählt hier auch seine Art. Tippen Sie dann auf **Das nehmen**.
 
@@ -62,7 +62,7 @@ Sie führen eine Praxis, ein Studio, einen Salon, eine freiberufliche Tätigkeit
 | Schritt | Warum er fehlt |
 |---|---|
 | **Plätze auf dem Plan** | Es gibt keine Räume, Tische oder Sitzplätze zu zeichnen. |
-| **Preise und Tarife** | Sie bepreisen die Anwesenheit an einem Ort, brauchen also die Plätze ebenso wie die Abrechnung. |
+| **Preise und Tarife** | Ohne Plätze gibt es keine Anwesenheit zu bepreisen. Nur wo Mitglieder einen Beitrag zahlen, etwa in einem **Verein**, bleibt der Schritt: Er fragt nach diesem einen Betrag. |
 | **Buchungsgrenzen** | Sie begrenzen, wie weit im Voraus, wie lange und wie viele Plätze gleichzeitig Mitglieder buchen. |
 | **Kiosk und Ausweise** | Ein Tablet am Eingang und Mitgliedsausweise gehören zu einem Ort. |
 | **Eine erste Buchung** | Es gibt keinen Platz zu buchen. |
@@ -72,7 +72,7 @@ Sie führen eine Praxis, ein Studio, einen Salon, eine freiberufliche Tätigkeit
 *Schritte, die nicht um Plätze gehen, bleiben, zum Beispiel*
 
 - **Name, Land und Zeitzone**, **Öffnungszeiten** und **Was Mitglieder dürfen**.
-- **Mitglieder einladen**, **Leistungen**, **Wie Mitglieder zahlen** und **Online-Zahlung**.
+- **Mitglieder einladen**, **Leistungen**, **Wie Sie bezahlt werden** und **Online-Zahlung**.
 - Die Schritte der Rechnungsstellung: **Rechtliche Angaben**, **Umsatzsteuer**, **Rechnungsnummern**, **Rechnungsbild**, **E-Rechnung**, **Buchhaltung** und **Zahlungserinnerungen**.
 
 **Gut zu wissen**

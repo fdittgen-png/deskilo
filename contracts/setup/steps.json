@@ -78,6 +78,10 @@
     "evidence": "pricing",
     "feature": "moneyTab",
     "also_needs": "placeBooking",
+    "also_for": {
+      "kind": "association",
+      "needs": "subscriptionInvoices"
+    },
     "required": true,
     "depends_on": [],
     "actor": "owner",

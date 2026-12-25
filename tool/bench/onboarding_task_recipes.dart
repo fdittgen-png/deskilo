@@ -78,11 +78,12 @@ Future<void> _asCoworkingSpace(RecipeProbe probe, {String? plan}) async {
   await probe.arrive('confirm', () => probe.shows(_create));
 }
 
-/// What a new owner passes through. #2869 — the setup guide opens over
-/// Reserve, so Reserve is seen again when its back arrow returns there.
-/// The pages a new owner may stand on: the business opens on its calendar, its
-/// first main activity, under the setup guide, and the plan is asked for.
-const _ownerStops = ['/me', '/onboarding', '/calendar', '/setup', '/reserve'];
+/// The page a new business opens on: its overview, the first main activity of an owner.
+const _startPage = '/workspace-overview';
+
+/// The pages a new owner may stand on: the business opens on its start page, under the setup guide, whose back arrow
+/// returns there, and the plan is asked for.
+const _ownerStops = ['/me', '/onboarding', _startPage, '/setup', '/reserve'];
 
 Future<void> _pastTheGuide(RecipeProbe probe) async {
   await probe.arrive(
@@ -107,7 +108,7 @@ Future<RecipeRun> ownerFirstBooking(
   final meter = BackendMeter();
   final run = RecipeRun('owner_first_booking', meter)
     ..stops.addAll(_ownerStops)
-    ..allowedReturns.add('/calendar');
+    ..allowedReturns.add(_startPage);
   sizeView(tester, const Size(800, 1400));
   final ws = (workspace ?? MeteredWorkspace.new)(meter)
     ..openWeekdays[kCreatedSpace] = const [1, 2, 3, 4, 5, 6, 7];
@@ -288,7 +289,7 @@ Future<RecipeRun> wizardKeyboardBackEdit(
   final meter = BackendMeter();
   final run = RecipeRun('wizard_keyboard_back_edit', meter)
     ..stops.addAll(_ownerStops)
-    ..allowedReturns.add('/calendar');
+    ..allowedReturns.add(_startPage);
   const size = Size(400, 800);
   sizeView(tester, size);
   if (!motion) {

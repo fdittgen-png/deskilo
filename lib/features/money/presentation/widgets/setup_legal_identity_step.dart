@@ -11,6 +11,8 @@
 // (#2869), through the frame the guide hands in. Every invoice keeps the
 // VAT regime it is issued with, so a new regime is confirmed before it is
 // saved.
+import 'dart:async';
+
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,6 +20,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -153,6 +156,7 @@ class _SetupLegalIdentityStepState
     if (stored == null || template == null) return;
     if (!await _confirmRegime(stored.vatRegime) || !mounted) return;
     _busy.value = true;
+    final saves = SavedTables(ref, const ['workspaces', 'vat_rates']);
     final ok = await runGuarded(
       context,
       domain: 'money',
@@ -179,7 +183,7 @@ class _SetupLegalIdentityStepState
         addressWindow: template.addressWindow,
       ), currentTemplate: template, usualRates: usualVatRatesOf(ref, stored.countryCode)),
     );
-    ref.invalidate(vatRatesProvider);
+    unawaited(saves.refresh());
     widget.onSaved();
     if (!mounted) return;
     _busy.value = false;

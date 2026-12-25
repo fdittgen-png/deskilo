@@ -70,7 +70,7 @@ class _WizardNavigationState extends State<WizardNavigation> {
     if (_leaving || widget.controller?.completed == true) return true;
     if (widget.busy || _asking) return false;
     if (widget.onStepBack != null) { widget.onStepBack!(); return false; }
-    if (!(widget.draftNow?.call() ?? widget.hasDraft)) { _leaving = true; return true; }
+    if (!(widget.draftNow?.call() ?? widget.hasDraft)) return true;
     _asking = true;
     final l10n = context.l10n;
     final leave = await showAppDialog<bool>(context: context,

@@ -51,7 +51,7 @@
   "searchWordsFunctionCounterReceipts": "registrierkasse, laden, verkaufen, kassenbon",
   "searchWordsFunctionCounterTillSessions": "kassensturz, feierabend",
   "searchWordsFunctionBillingCustomers": "adressbuch, kundenkartei, debitoren",
-  "searchWordsFunctionBankImport": "bankabgleich, zahlungseingang, umsätze",
+  "searchWordsFunctionBankImport": "bankabgleich, zahlungseingang, umsätze, bankspesen, bankgebühr, kontoführung, kartengebühr, kartenterminal, zinsen, zu klären, unklare zahlung",
   "searchWordsFunctionAccountingBook": "steuerberater, hauptbuch",
   "searchWordsFunctionAccountingExportProfiles": "buchhalter, fec",
   "searchWordsFunctionSessionPasses": "zehnerkarte, mehrfachkarte, guthaben",

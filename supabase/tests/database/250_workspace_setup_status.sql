@@ -39,7 +39,7 @@ select throws_ok($$select public.workspace_setup_status('00000000-0000-4000-8000
 
 -- The owner, before anything is placed.
 select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-0000002867a1","role":"authenticated"}',true);
-select is((public.workspace_setup_status('00000000-0000-4000-8000-0000002867b1')->>'version')::int, 8, 'version 8');
+select is((public.workspace_setup_status('00000000-0000-4000-8000-0000002867b1')->>'version')::int, 9, 'version 9');
 select is(pg_temp.step('basics')->>'state', 'ready', 'basics: time zone and currency set');
 select is(pg_temp.step('places')->>'state', 'needs_configuration', 'places: no seat yet');
 select is(pg_temp.step('first_booking')->>'state', 'blocked', 'the first booking waits for places and member rights');

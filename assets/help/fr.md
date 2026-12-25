@@ -329,7 +329,7 @@ Lisez le nom, le lieu, l'activité, votre réponse sur la TVA, le plan, et les l
 
 Vous n'avez pas de code mais aimeriez trouver un espace près de chez vous. Les espaces qui publient une page figurent dans un annuaire public.
 
-![](assets/help/images/user-start-find.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-start-find.fr.b13625c10.jpg)
 
 **Étapes**
 
@@ -600,20 +600,41 @@ Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas
 
 **Public:** Propriétaire
 
-Configurez votre entreprise directement dans DesKilo. Le guide de configuration s'adapte au type d'activité, aux fonctionnalités choisies et aux réglages enregistrés.
+Le guide de mise en place mène votre entreprise à son premier objectif : la première facture, la première réservation ou la première cotisation. Deux étapes au plus l’en séparent. Tout le reste peut attendre.
+
+![](assets/help/images/user-start-guide-goal.fr.b13625c10.jpg)
+
+![](assets/help/images/user-start-guide-goal--wide.fr.b13625c10.jpg)
 
 **Étapes**
 
-1. Créez ou ouvrez votre espace dans l'application.
-2. Ouvrez le guide de configuration depuis le menu de l'espace.
-3. Choisissez l'objectif qui vous concerne et passez en revue les tâches requises.
-4. Suivez l'action recommandée pour configurer les réglages concernés, puis enregistrez-les.
-5. Vérifiez l'état de préparation et résolvez les tâches bloquées ou non vérifiées avant de commencer pour de vrai.
+1. Créez ou ouvrez votre entreprise dans l’application.
+2. Ouvrez **Configurer l’espace** > **Configurer l’espace**. Le titre nomme votre premier objectif et, dessous, une ligne dit où vous en êtes : « 0 sur 2 fait ».
+3. La prochaine étape figure sur une carte. Touchez **Continuer**, remplissez la page et enregistrez.
+4. Quand la carte affiche **Valeurs habituelles**, l’application a choisi ce que prennent la plupart des entreprises de votre genre. Touchez **Garder** pour accepter, ou **Modifier** pour indiquer les vôtres.
+5. Faites l’autre étape de l’objectif. La ligne dit maintenant « 1 sur 2 fait ».
+6. Quand la carte affiche **Tout est prêt**, touchez son bouton : il ouvre une nouvelle facture, le calendrier, le plan ou les cotisations.
+
+*Le premier objectif de chaque genre d’activité*
+
+| Genre d’activité | Premier objectif | Ses étapes |
+|---|---|---|
+| **Espace de coworking** | Prenez la première réservation | **Places sur le plan** · **Tarifs et formules** |
+| **Studio** | Prenez la première réservation | **Cours et rendez-vous** · **Planning hebdomadaire** |
+| **Cabinet** · **Salon** | Prenez la première réservation | **Cours et rendez-vous** · **Intervenants et horaires** |
+| **Commerce** · **Indépendant·e** · **Entreprise de services** | Envoyez votre première facture | **Identité légale** · **Comment recevoir vos paiements** |
+| **Association** | Facturez la première cotisation | **Tarifs et formules** · **Inviter des membres** |
 
 **Bon à savoir**
 
-- La progression reflète la configuration enregistrée, pas la simple visite d'une tâche.
-- Les tâches dépendent du type d'activité, des processus activés et des droits.
+- Une étape qui en attend une autre dit laquelle. Si une fonctionnalité est désactivée, ses étapes disparaissent et l’objectif suivant qui convient à votre entreprise prend la place.
+- **Plus tard** contient les étapes qui peuvent attendre, **Fait** celles qui sont terminées. Les deux sont repliés ; le nombre après le nom dit combien il y en a.
+- Après **Garder**, **Annuler** retire votre accord jusqu’à la fermeture de l’application.
+- Une fois l’objectif atteint, le titre disparaît. Les étapes sous **Plus tard** restent là pour le jour où vous en aurez besoin.
+- Ouvrir une étape ne la termine pas. Ce que vous enregistrez, si.
+- Sous la liste, **Ce que fait votre entreprise** change les fonctionnalités que vous utilisez, et **Vérifier et ouvrir** montre ce qui est prêt, ce qui reste à faire et ce qui est public. **Réglages avancés** se trouve replié en dessous.
+- Sur un téléphone, une barre en bas ramène au guide et mène à l’étape suivante. Dans une fenêtre large, la liste reste à côté de la page de l’étape.
+- Quand vous choisissez le pays, dans **Nom, pays et fuseau horaire** ou pour une autre entreprise, une phrase dit si les factures, les factures électroniques et la déclaration de TVA y sont prêtes. **Plus** ouvre les détails.
 - Le guide de mise en place en ligne est une documentation, pas un formulaire de configuration séparé.
 
 **Voir aussi:** [Créer un espace](help:user.start.create) · [Importer l'espace (XML)](help:user.workspace.export.space-import)
@@ -1705,7 +1726,7 @@ Vous voulez savoir ce qui vous alerte, et couper les alertes sur cet appareil si
 
 Vous voulez trouver des espaces qui se publient, et écrire à leurs hôtes.
 
-![](assets/help/images/user-collaborate-discover.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-discover.fr.b52c27427.jpg)
 
 **Étapes**
 
@@ -3346,43 +3367,51 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 
 1. Ouvrez [Relevés bancaires](app:/money/bank) et touchez un relevé : ses mouvements sont listés sous **2 · Affecter les mouvements**.
 2. Argent reçu : touchez le mouvement et choisissez la facture qu'il règle. Les plus probables viennent d'abord, chacune avec sa raison : *Montant égal, numéro dans le texte, 2 jours d'écart*. **Vérifier le paiement** s'ouvre et montre, pour chaque facture, ce qui est dû, ce que ce paiement couvre et ce qui reste dû. Vérifiez et touchez le bouton qui nomme le montant, par exemple **Confirmer 150,00 € pour 2 factures**. Si des factures font ensemble exactement le montant reçu, elles sont déjà choisies. Quand DesKilo est sûr de certains mouvements, un bouton les nomme avec leur total, par exemple **Confirmer les 3 rapprochements sûrs · 1 234,00 €**. Sûr veut dire : le texte de la banque nomme une seule facture ouverte, par son numéro ou sa référence, et le montant est exactement ce qu'elle doit encore. La liste s'ouvre avant que rien ne soit écrit ; décochez ce que vous ne voulez pas et confirmez. Un rapprochement qui échoue est nommé avec sa raison, les autres restent faits, et **Réessayer** n'envoie que ce qui reste.
-3. Argent reçu d'un client sans facture pour l'instant : touchez **Pas encore de facture : paiement d'un client**, choisissez le **Client** et touchez **Enregistrer le paiement**. Le mouvement se lit alors comme le paiement de ce client, à affecter dans Factures.
+3. Argent reçu d'un client sans facture pour l'instant : touchez le mouvement, puis **Pas une facture** et **Pas encore de facture : paiement d'un client**, choisissez le **Client** et touchez **Enregistrer le paiement**. Le mouvement se lit alors comme le paiement de ce client, à affecter dans Factures.
 4. Un paiement de client en attente d'affectation : touchez-le, puis **Ouvrir Factures** pour l'affecter sous **À faire** à une ou plusieurs factures, **Rapprocher d'une facture** pour régler ici une facture, ou **Reprendre** si ce n'est pas l'argent de ce client.
 5. Argent sorti : touchez le mouvement. Choisissez le paiement déjà enregistré comme effectué ou, sous **Factures ouvertes qu'il règle**, la facture du fournisseur. DesKilo montre ce que la facture doit, ce que ce mouvement paie et ce qui reste dû. Touchez le bouton qui nomme le montant, par exemple **Confirmer 300,00 € pour la facture F-2041**. Une facture est suggérée quand l'argent est allé à l'IBAN du fournisseur, ou que le mouvement nomme le fournisseur, et qu'il paie exactement ce qui reste dû.
 6. Un mouvement qui ressemble à celui d'un autre relevé : touchez-le et dites **C'est un doublon** ou **Le conserver**.
-7. Argent reçu d'un prestataire de paiement : touchez le mouvement, puis **Un versement d'un prestataire est arrivé**. Choisissez le versement et touchez **Le marquer arrivé**. Un versement du même montant est suggéré quand lui seul est attendu dans les jours de la fenêtre de rapprochement.
-8. Des frais bancaires, un impôt, un virement entre comptes propres ou un mouvement privé : touchez le mouvement, puis **Mettre de côté**. Choisissez **Ce que c'est**, ajoutez une **Remarque** (nécessaire pour **Autre**) et touchez **Mettre de côté**.
-9. Un encaissement déjà déclaré par un client, et que vous avez accepté : touchez le mouvement. Sous **Paiements déclarés par le client**, le paiement du même montant apparaît en premier, avec le jour où il dit avoir payé et le nombre de factures qu'il a réglées ; il est déjà choisi s'il est le seul. Touchez **Confirmer**.
-10. Un décaissement qui a remboursé un avoir : touchez le mouvement, choisissez l'avoir sous **Remboursements d'avoirs** et touchez le bouton qui nomme le montant. Un avoir remboursé en plusieurs parts figure une fois pour chaque part : chaque mouvement rembourse une part, et DesKilo montre ce qui reste à rembourser.
-11. Un virement entre vos propres comptes : touchez le mouvement qui a quitté un compte. **Un virement entre vos propres comptes ?** propose les mouvements de vos autres comptes du même montant dans les jours de la fenêtre de rapprochement, les virements de la banque d'abord, le premier choisi. Touchez **Les apparier**, ou **Décider autrement** pour passer aux autres choix.
-12. De l'argent revenu : touchez le mouvement entrant. **Un paiement revenu ?** propose les paiements sortis du même compte du même montant, le jour le plus proche d'abord, et vient en premier quand le libellé de la banque indique un prélèvement retourné. Remplissez **Pourquoi il est revenu** et touchez **Confirmer le retour**, ou **Décider autrement** pour passer aux autres choix.
-13. Argent reçu qu'un fournisseur vous rembourse : touchez le mouvement. **Un fournisseur vous rembourse ?** liste ce que vos fournisseurs doivent encore à la suite de leurs avoirs, ceux du payeur d'abord, chacun avec son montant : *Remboursement de Fibre Nord, avoir GS-7*. Touchez celui qui est remboursé et le mouvement est rapproché, ou **Décider autrement** pour passer aux autres choix. Dans une fenêtre large, les mêmes avoirs figurent à côté du mouvement, au-dessus des factures.
-14. Argent sorti pour une facture qui ne peut pas encore être payée : touchez le mouvement. DesKilo nomme la facture de ce fournisseur pour le même montant et dit pourquoi elle attend, par exemple *FN-9, 49,90 €, est bloquée : elle diffère des marchandises acceptées*. Touchez **Ouvrir la facture** pour la lire. Débloquez-la, approuvez-la ou complétez-la dans [Achats](app:/money/purchases), puis confirmez le paiement ici. **Saisir la facture du fournisseur** sert pour une facture que vous n'avez pas encore saisie.
-15. Argent sorti pour une facture juste et payée : enregistrez-la depuis le mouvement avec **Saisir la facture du fournisseur**, ou ouvrez le mouvement depuis lequel elle a été saisie, puis touchez **La facture est juste et payée · 793,43 €**. La facture est approuvée et le mouvement en est rapproché. Le bouton est là quand vous pouvez approuver cette facture et que la facture a sa date, la devise du mouvement et exactement le montant qui en reste. Sinon, DesKilo dit pourquoi, par exemple *La facture est plus élevée de 10,00 €.* ou *En attente de : Marc, pour approuver la facture*. Si quelqu'un modifie la facture entre-temps, rien n'est approuvé et vous voyez la facture telle qu'elle est maintenant.
+7. Argent reçu d'un prestataire de paiement : touchez le mouvement, puis **Pas une facture** et **Un versement d'un prestataire est arrivé**. Choisissez le versement et touchez **Le marquer arrivé**. Un versement du même montant est suggéré quand lui seul est attendu dans les jours de la fenêtre de rapprochement.
+8. Une sortie d'argent sans facture, comme des frais bancaires : touchez le mouvement, puis **Pas une facture**. Sous **Frais bancaires ou autre charge**, la catégorie **Frais bancaires** et **Sans TVA** sont déjà choisies. Touchez le bouton qui indique le montant, par exemple **Comptabiliser 18,90 € en Frais bancaires** : la charge est dans les livres à la date de la banque. Pour une autre charge, choisissez d'abord sa **Catégorie** ; ajoutez une **Remarque** si vous le souhaitez.
+9. Des intérêts, ou un autre encaissement qui ne paie aucune facture : touchez le mouvement, puis **Pas une facture**. Sous **Intérêts ou autre produit**, touchez le bouton qui indique le montant, par exemple **Comptabiliser 4,20 € en Intérêts ou autre produit**. Un produit avec TVA demande une facture : **Ouvrir Factures** vous y mène.
+10. Un mouvement semblable à un précédent : en dessous figure *Comme la dernière fois*, avec le jour et ce qu'il était alors, et un bouton qui refait la même chose, par exemple **Comptabiliser 18,90 € en Frais bancaires**. Une seule pression suffit, et rien n'est comptabilisé sans elle. Une charge est ainsi comptabilisée sans TVA. Une catégorie qui n'est plus utilisée est seulement nommée : choisissez-en une autre.
+11. Un mouvement que vous ne pouvez pas encore expliquer : touchez-le, puis **Pas une facture** et **Mettre de côté**. **Ce que c'est** indique déjà **À éclaircir**. Écrivez dans la **Remarque** ce que vous devez trouver et touchez **Mettre de côté**. Le mouvement reste à faire et figure avec sa remarque en haut de la liste. Quand vous savez ce que c'est, touchez-le et décidez comme pour tout autre.
+12. Un impôt, un virement entre comptes propres ou un mouvement privé : touchez le mouvement, puis **Pas une facture** et **Mettre de côté**. Sous **Ce que c'est**, choisissez **Impôt ou taxe**, **Virement entre comptes propres**, **Privé** ou **Autre**, ajoutez une **Remarque** (nécessaire pour **Autre**) et touchez **Mettre de côté**. La remarque saisie à l'étape précédente est déjà là.
+13. Un encaissement déjà déclaré par un client, et que vous avez accepté : touchez le mouvement. Sous **Paiements déclarés par le client**, le paiement du même montant apparaît en premier, avec le jour où il dit avoir payé et le nombre de factures qu'il a réglées ; il est déjà choisi s'il est le seul. Touchez **Confirmer**.
+14. Un décaissement qui a remboursé un avoir : touchez le mouvement, choisissez l'avoir sous **Remboursements d'avoirs** et touchez le bouton qui nomme le montant. Un avoir remboursé en plusieurs parts figure une fois pour chaque part : chaque mouvement rembourse une part, et DesKilo montre ce qui reste à rembourser.
+15. Un virement entre vos propres comptes : touchez le mouvement qui a quitté un compte. **Un virement entre vos propres comptes ?** propose les mouvements de vos autres comptes du même montant dans les jours de la fenêtre de rapprochement, les virements de la banque d'abord, le premier choisi. Touchez **Les apparier**, ou **Décider autrement** pour passer aux autres choix.
+16. De l'argent revenu : touchez le mouvement entrant. **Un paiement revenu ?** propose les paiements sortis du même compte du même montant, le jour le plus proche d'abord, et vient en premier quand le libellé de la banque indique un prélèvement retourné. Remplissez **Pourquoi il est revenu** et touchez **Confirmer le retour**, ou **Décider autrement** pour passer aux autres choix.
+17. Argent reçu qu'un fournisseur vous rembourse : touchez le mouvement. **Un fournisseur vous rembourse ?** liste ce que vos fournisseurs doivent encore à la suite de leurs avoirs, ceux du payeur d'abord, chacun avec son montant : *Remboursement de Fibre Nord, avoir GS-7*. Touchez celui qui est remboursé et le mouvement est rapproché, ou **Décider autrement** pour passer aux autres choix. Dans une fenêtre large, les mêmes avoirs figurent à côté du mouvement, au-dessus des factures.
+18. Argent sorti pour une facture qui ne peut pas encore être payée : touchez le mouvement. DesKilo nomme la facture de ce fournisseur pour le même montant et dit pourquoi elle attend, par exemple *FN-9, 49,90 €, est bloquée : elle diffère des marchandises acceptées*. Touchez **Ouvrir la facture** pour la lire. Débloquez-la, approuvez-la ou complétez-la dans [Achats](app:/money/purchases), puis confirmez le paiement ici. **Saisir la facture du fournisseur** sert pour une facture que vous n'avez pas encore saisie.
+19. Argent sorti pour une facture juste et payée : enregistrez-la depuis le mouvement avec **Saisir la facture du fournisseur**, ou ouvrez le mouvement depuis lequel elle a été saisie, puis touchez **La facture est juste et payée · 793,43 €**. La facture est approuvée et le mouvement en est rapproché. Le bouton est là quand vous pouvez approuver cette facture et que la facture a sa date, la devise du mouvement et exactement le montant qui en reste. Sinon, DesKilo dit pourquoi, par exemple *La facture est plus élevée de 10,00 €.* ou *En attente de : Marc, pour approuver la facture*. Si quelqu'un modifie la facture entre-temps, rien n'est approuvé et vous voyez la facture telle qu'elle est maintenant.
 
 **Bon à savoir**
 
 - Au-dessus de chaque relevé, une ligne dit s'il est complet : *Début 100,00 € + mouvements 40,00 € = fin 140,00 € · Le compte est juste*. En dessous figure **Fait suite au dernier relevé** ou combien il manque, par exemple *50,00 € manquent entre deux relevés* : importez alors le relevé entre les deux. *5 expliqués sur 6* compte les mouvements qui n'attendent plus personne. L'aperçu dit la même chose avant l'import d'un fichier.
-- Le **Rapport de rapprochement bancaire** commence par cette ligne, puis liste les mouvements sous **Rapprochés**, **Mis de côté** et **Ouverts**, chaque liste avec son total. Ce que le rapport ne peut pas savoir figure une seule fois, à la fin.
+- Le **Rapport de rapprochement bancaire** commence par cette ligne, puis liste les mouvements sous **Rapprochés**, **Mis de côté**, **À éclaircir** et **Ouverts**, chaque liste avec son total. Une charge ou un produit comptabilisé figure sous **Rapprochés**. Ce que le rapport ne peut pas savoir figure une seule fois, à la fin.
 - Pendant la vérification d'un paiement, vous pouvez modifier un montant, retirer une facture ou toucher **Ajouter une autre facture**. **Changer de facture** revient à la liste, **Changer de client** recommence avec un autre client.
 - Un paiement qui couvre moins que la facture laisse le reste dû, sans demander de remarque. Ce qui est payé au-delà des factures reste en avoir du client. Pour une seule facture, vous pouvez aussi créer un avoir pour l'excédent, ou accepter quand même le paiement en le justifiant.
 - Si l'enregistrement échoue, la vérification reste ouverte avec tout ce que vous avez saisi : touchez **Réessayer**, le paiement n'est tout de même enregistré qu'une fois. Après **Pas encore de réponse**, touchez **Vérifier à nouveau** : DesKilo relit le mouvement et dit si le paiement est enregistré.
 - Un encaissement qui a payé plusieurs factures, ou laissé un avoir, l'indique : *2 factures · 150,00 € affectés · 0,00 € en avoir*. Touchez un mouvement affecté pour voir chaque facture qu'il a payée, y compris par un avoir, avec son montant et ce qui reste dû ; touchez une facture pour l'ouvrir. **Annuler le rapprochement** y est un bouton à part et demande une raison.
 - **Un paiement pour plusieurs clients.** Le versement d'un terminal de carte, par exemple 245,00 €, contient souvent l'argent de plusieurs clients. Quand les factures de ce jour ou de la veille donnent le montant exact d'une seule façon, le mouvement les propose avec tous les noms : vérifiez-les et confirmez une fois. Sans proposition, choisissez la première facture et ajoutez les autres avec **Ajouter une autre facture** ; cherchez par nom, numéro ou montant. Ce qui reste est libre sur le mouvement : la liste indique *2 factures · 235,00 € affectés · 10,00 € libres* et le compte toujours comme à faire. Touchez-le pour ajouter la facture suivante ou annuler la part d'un client. Un mouvement enregistré comme paiement d'un client doit être repris avant de servir à un autre.
+- **Les frais que la banque a retenus d'un versement de cartes.** Les clients ont payé 250,00 € par carte et la banque verse 245,00 €. Choisissez les factures de 250,00 € et cochez **La banque a retenu des frais de 5,00 €** : le montant est la différence, vous ne le saisissez pas. Le bouton indique alors les deux, par exemple **Régler 3 factures · comptabiliser 5,00 € en Frais bancaires**. Les factures sont payées en entier et les frais sont une charge. Sans la coche, une partie des factures reste ouverte. Si seuls les frais sont passés, la page le dit : réessayez avec les factures, ou touchez **Annuler les frais**.
 - Une facture parmi plusieurs s'annule seule : touchez le mouvement, puis le symbole d'annulation à côté de la facture, et dites pourquoi. Cette facture doit de nouveau le montant, les autres restent payées, et l'argent est libre pour une autre facture du même client : **Affecter les … restants**, avec le montant, le lui affecte. Un rapprochement qui a créé un avoir ne s'annule pas ainsi.
 - Chaque décision s'annule depuis le mouvement, avec une raison qui reste consignée : **Annuler le rapprochement** rouvre la facture ou le paiement sortant. Annuler une facture payée depuis un mouvement la laisse payée, sauf si vous activez aussi **Annuler aussi le paiement de la facture : la facture est de nouveau ouverte**.
+- Ce que vous avez comptabilisé en charge, en frais ou en produit s'annule aussi depuis le mouvement : touchez-le, puis le symbole d'annulation à côté de l'écriture, et dites pourquoi. Une contre-écriture du même jour le retire des livres, la raison reste consignée et le mouvement est de nouveau à faire. Des frais dont les paiements du mouvement ont besoin ne s'annulent qu'après eux. Rien n'est comptabilisé ni annulé dans une période close des livres.
 - **Reprendre** annule le paiement d'un client par une correction sur son compte et rouvre le mouvement. Un paiement déjà affecté à une facture s'annule d'abord là-bas.
+- **La TVA d'une charge, et quand une facture vaut mieux.** Si le document de la banque porte de la TVA et que votre entreprise travaille avec la TVA, choisissez le taux sous **TVA** avant de comptabiliser : la part récupérable compte comme TVA déductible. Si un fournisseur vous envoie une facture pour cet argent, utilisez **Saisir la facture du fournisseur** au lieu de comptabiliser une charge, afin que la facture elle-même soit dans les livres.
+- **Une deuxième personne pour une charge.** À partir du montant du réglage **Une seule personne peut approuver une facture de moins de**, une autre personne doit approuver une charge ou des frais, sauf si vous êtes la seule à pouvoir le faire ; à 0, ce sont toutes les charges. DesKilo ne comptabilise alors rien et le dit. Touchez **Saisir la facture du fournisseur** : une facture peut attendre son approbation. Sans les frais, les factures d'un versement de cartes peuvent tout de même être payées en partie.
 - Une facture est payée depuis un mouvement à la date de valeur de la banque, par virement, et seulement pour un montant qu'elle doit encore.
 - Le nombre de mouvements à affecter ne compte pas le paiement d'un client : il compte dans Factures, **À faire**, jusqu'à son affectation.
 - Un versement marqué arrivé n'inscrit rien dans les livres : les paiements qu'il porte et le versement lui-même sont enregistrés depuis le relevé du prestataire. Un versement arrive par un seul mouvement.
-- Un mouvement mis de côté n'inscrit rien non plus : ni dépense, ni virement entre comptes. Il quitte seulement les mouvements à affecter.
+- Un mouvement mis de côté n'inscrit rien non plus : ni dépense, ni virement entre comptes. Il quitte seulement les mouvements à affecter. **À éclaircir** est l'exception : le mouvement reste à faire. Des frais bancaires sont comptabilisés en charge et non mis de côté. Ceux que vous avez mis de côté auparavant comme **Frais bancaires** gardent ce nom ; pour les avoir dans les livres, rouvrez-les avec **Rouvrir** et comptabilisez la charge.
 - **Rouvrir** rouvre l'arrivée d'un versement ou un mouvement mis de côté, avec une raison qui reste consignée.
 - Deux mouvements appariés comme virement entre vos propres comptes n'enregistrent rien en comptabilité : les deux sont mis de côté comme tel et se nomment l'un l'autre. Les apparier demande à la fois **Émettre les factures et rapprocher les paiements** et **Enregistrer les paiements aux membres**. Rouvrir l'un rouvre les deux.
 - Un retour annule chaque paiement fait par le mouvement sortant, avec votre motif, et une facture qu'il a payée est de nouveau due ; les deux mouvements sont mis de côté comme paiement revenu et se nomment l'un l'autre. Rouvrir l'un rouvre les deux ; les paiements restent annulés.
 - Un mouvement rattaché à un paiement déclaré n'enregistre rien de nouveau : le paiement a déjà réglé ses factures. Deux paiements déclarés du même montant sont tous deux affichés et aucun n'est choisi pour vous. **Détacher** rouvre le mouvement, avec une raison qui reste enregistrée ; le paiement garde ses factures.
 - Une facture ou un remboursement dont le numéro figure dans le libellé de la banque est déjà choisi à l'ouverture du mouvement : vérifiez le montant avant de confirmer. Si seul le montant correspond, la mention **Proposé** l'indique et le choix vous revient.
 - Le mouvement d'un remboursement n'enregistre rien de nouveau non plus : le remboursement est déjà enregistré sur l'avoir, et lui-même, ou l'une de ses parts, doit être confirmé pour ce montant. L'annulation rouvre le mouvement avec une raison ; le remboursement reste.
-- Payer une facture ou annuler ce paiement demande **Enregistrer les paiements aux membres** ; rapprocher l'argent reçu ou enregistrer le paiement d'un client demande **Émettre les factures et rapprocher les paiements**.
+- Payer une facture ou annuler ce paiement demande **Enregistrer les paiements aux membres** ; rapprocher l'argent reçu ou enregistrer le paiement d'un client demande **Émettre les factures et rapprocher les paiements**. Comptabiliser ou annuler une charge demande aussi **Enregistrer les paiements aux membres** ; un produit et les frais retenus d'un versement demandent **Émettre les factures et rapprocher les paiements**. Seul un mouvement dans la monnaie de votre entreprise peut être comptabilisé en charge ou en produit.
 - Le remboursement d'un fournisseur prend le plus petit des deux montants : ce qui reste du mouvement ou ce qui reste de l'avoir. Un mouvement plus grand reste ouvert avec le reste, pour un autre avoir du même fournisseur. Aucune charge ni TVA n'est comptabilisée : l'avoir l'a déjà fait. Pour revenir en arrière, touchez le mouvement, puis **Annuler le remboursement** si une partie est encore ouverte, et dites pourquoi : le fournisseur doit de nouveau le montant. Dans une période comptable clôturée, ni l'un ni l'autre n'est possible. Les deux demandent **Enregistrer les paiements aux membres**.
 
 ### Catalogue des abonnements et carnets
@@ -3411,7 +3440,7 @@ Tout ce qu'un client achète pour utiliser l'entreprise figure sur une seule pag
 
 **Public:** Administrateur·rice · Propriétaire
 
-Les catégories sous lesquelles une dépense, un justificatif ou une facture fournisseur est classé forment la liste propre de l’entreprise, avec ses propres mots. Une entreprise commence avec quatre : Café et cuisine, Fournitures, Équipement et Autre.
+Les catégories sous lesquelles une dépense, un justificatif ou une facture fournisseur est classé forment la liste propre de l’entreprise, avec ses propres mots. Une entreprise commence avec sept : Café et cuisine, Fournitures, Équipement, Loyer, Abonnements, Frais bancaires et Autre.
 
 **Étapes**
 
@@ -8882,7 +8911,7 @@ Vous voulez le côté achats de l'analyse : ce que l'espace a dépensé, doit en
 
 **Bon à savoir**
 
-- Les chiffres disent ce qu'ils comptent. **Facturé moins charges d'exploitation enregistrées** n'est pas un bénéfice : ni amortissements, ni salaires, ni frais bancaires. **Payé (enregistré)** reprend les paiements enregistrés, pas un solde bancaire rapproché. En dessous, la carte dit combien en a confirmé la banque : la part de ces paiements que portent les lignes bancaires importées, comptée dans le mois où chaque paiement a été déclaré, même si la banque l'a comptabilisé plus tard. Un paiement revenu n'est pas confirmé.
+- Les chiffres disent ce qu'ils comptent. **Facturé moins charges d'exploitation enregistrées** n'est pas un bénéfice : ni amortissements, ni salaires, et seulement les frais bancaires que vous avez enregistrés. **Payé (enregistré)** reprend les paiements enregistrés, pas un solde bancaire rapproché. En dessous, la carte dit combien en a confirmé la banque : la part de ces paiements que portent les lignes bancaires importées, comptée dans le mois où chaque paiement a été déclaré, même si la banque l'a comptabilisé plus tard. Un paiement revenu n'est pas confirmé.
 - Les amortissements ne sont connus que si les valeurs comptables confirmées par votre expert-comptable couvrent exactement les mois choisis ; sinon ils sont inconnus, jamais 0.
 - Une charge qu'aucune règle ne répartit reste non affectée, jamais partagée à parts égales. La répartition est une analyse : aucun membre n'est facturé et aucun document ne change.
 - Chaque ligne de coût est répartie une seule fois : un trimestre est donc, au centime près, la somme de ses mois. Une ligne d'achat qui nomme son poste, son bureau ou son étage y est comptée avant toute règle de catégorie ; une ligne qui ne nomme que son site et qu'aucune règle ne répartit est comptée sur le site. **Lignes derrière les montants** ouvre, pour chaque ressource et chaque site, les lignes de coût qui font son montant, avec la règle et la révision qui ont réparti chacune.
@@ -9666,7 +9695,7 @@ Seul le niveau *Ouvrir* est indispensable pour démarrer. Arrêtez-vous après n
 
 *Deux compagnons*
 
-- **Le guide de configuration de l'application** vous permet de configurer votre entreprise directement dans DesKilo. Suivez les tâches recommandées et vérifiez l'état de préparation à partir des réglages enregistrés. Voir [Configurer une entreprise avec le guide de configuration de l'application](help:user.start.questionnaire).
+- **Le guide de mise en place de l’application** mène votre entreprise à son premier objectif en deux étapes au plus et garde le reste pour plus tard. Voir [Configurer une entreprise avec le guide de configuration de l'application](help:user.start.questionnaire).
 
 - L’**espace de démonstration** vous laisse vous exercer d’abord, sans rien risquer de réel. Voir [L’espace de démonstration](help:user.advanced.demo).
 
@@ -9689,7 +9718,7 @@ Dans ce chapitre :
 
 **Public:** Propriétaire · Copropriétaire
 
-Vous voulez que l’application corresponde à votre activité avant de configurer quoi que ce soit. La première étape du guide dans l’application, **Nom, pays et fuseau horaire**, s’ouvre sur cette question.
+Vous voulez que l’application corresponde à votre activité avant de configurer quoi que ce soit. L’application pose cette question quand vous créez l’entreprise. Ensuite, elle se trouve dans l’étape **Nom, pays et fuseau horaire** du guide de mise en place. La réponse décide aussi de votre [premier objectif](help:user.start.questionnaire).
 
 <!-- image: setup-kind-choose -->
 
@@ -9708,7 +9737,7 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings?section=business), ou suivez la première étape du guide de configuration.
+1. Ouvrez [Espace](app:/workspace-settings?section=business), ou l’étape **Nom, pays et fuseau horaire** du guide de mise en place.
 2. Touchez **Quel genre d’activité est-ce ?** et choisissez un genre. Si l’activité est plusieurs choses à la fois, cochez d’autres genres sous **C’est aussi… (facultatif)**.
 3. Lisez les deux listes, **S’active** et **Se désactive**. Chaque ligne est cochée : décochez ce que vous ne voulez pas. Ce dont une ligne a besoin, ou ce qui part avec elle, est indiqué dessous. Un **Commerce** choisit aussi son type ici. Touchez ensuite **Utiliser cela**.
 
@@ -9737,7 +9766,7 @@ Vous tenez un cabinet, un studio, un salon, une activité d’indépendant·e ou
 | Étape | Pourquoi elle n’y est pas |
 |---|---|
 | **Places sur le plan** | Il n’y a ni salles, ni bureaux, ni sièges à dessiner. |
-| **Tarifs et formules** | Ils tarifent la présence dans un lieu : il leur faut les places autant que la facturation. |
+| **Tarifs et formules** | Sans places, il n’y a pas de présence à tarifer. L’étape ne reste que là où les membres paient une cotisation, comme dans une **Association** : elle demande ce seul montant. |
 | **Limites de réservation** | Elles bornent à quelle distance, combien de temps et combien de places à la fois les membres réservent. |
 | **Borne et badges** | Une tablette à l’entrée et des badges de membre relèvent d’un lieu. |
 | **Une première réservation** | Il n’y a pas de place à réserver. |
@@ -9747,7 +9776,7 @@ Vous tenez un cabinet, un studio, un salon, une activité d’indépendant·e ou
 *Les étapes qui ne concernent pas les places restent, par exemple*
 
 - **Nom, pays et fuseau horaire**, **Horaires d’ouverture** et **Ce que les membres peuvent faire**.
-- **Inviter des membres**, **Services**, **Comment les membres paient** et **Paiement en ligne**.
+- **Inviter des membres**, **Services**, **Comment recevoir vos paiements** et **Paiement en ligne**.
 - Les étapes de facturation : **Identité légale**, **TVA**, **Numérotation des factures**, **Présentation des factures**, **Facturation électronique**, **Comptabilité** et **Relances**.
 
 **Bon à savoir**
@@ -9828,7 +9857,7 @@ Vous voulez une vue d’ensemble avant de choisir quoi que ce soit. DesKilo regr
 
 **Public:** Propriétaire · Copropriétaire · Administrateur·rice
 
-Le guide de mise en place reste accessible dans le menu de l’espace après la configuration. Son récapitulatif indique l’espace, l’objectif choisi et le nombre de tâches obligatoires restantes. Ouvrez le détail des résultats pour voir chaque jalon. L’action conseillée mène à une tâche réalisable maintenant ; les tâches en attente d’une autre étape ou de l’opérateur le précisent. Une vérification indisponible ne signifie pas que la tâche est terminée. La progression dépend des réglages enregistrés : ouvrir une tâche ne la termine pas. Chaque tâche garde l’espace, l’objectif et son état visibles, et nomme la destination suivante.
+Le guide de mise en place reste dans le menu, sous **Configurer l’espace** > **Configurer l’espace**. Il nomme le premier objectif de votre entreprise et les étapes qui le précèdent, deux au plus, avec une ligne comme « 1 sur 2 fait ». Elles seules sont nécessaires pour commencer. Ce qui peut attendre se trouve sous **Plus tard**, ce qui est terminé sous **Fait**. Une fois l’objectif atteint, son titre disparaît. **Vérifier et ouvrir** montre ce qui est prêt et ce qui reste à faire. Voir [le premier objectif de chaque genre d’activité](help:user.start.questionnaire).
 
 Vous voulez connaître le chemin le plus court vers un espace que l’on peut réserver. L’application tient une liste de préparation, **Mise en place de cet espace**, et, sur l’écran Réserver, dit aux propriétaires ce qui manque : *Avant que quiconque puisse réserver ici*.
 

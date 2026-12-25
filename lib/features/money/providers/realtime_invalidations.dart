@@ -75,9 +75,11 @@ final moneyInvalidations = [
   // A workspaces-row change reaches the money settings derived from it.
   InvalidationContribution(
     const ['workspaces'],
-    [invoicePdfTemplateProvider, dunningRulesProvider],
+    [invoicePdfTemplateProvider, dunningRulesProvider, subscriptionLevelsProvider],
   ),
   // The tables below are not on the change feed: they serve this app's own writes (savedTo).
+  InvalidationContribution(const ['vat_rates'], [vatRatesProvider]),
+  InvalidationContribution(const ['number_sequences'], [numberSequencesProvider]),
   InvalidationContribution(const ['suppliers'], [suppliersProvider, supplierReviewsProvider, supplierBankHistoryProvider]),
   // A contract of the business shows its price, its state and its periods with the bills matched to them.
   InvalidationContribution(const ['expense_schedules'], [expenseSchedulesProvider, leaseCommitmentsProvider]),
@@ -98,6 +100,11 @@ final moneyInvalidations = [
       purchaseExchangeRateProvider,
       supplierCreditsProvider,
     ],
+  ),
+  // What a movement has become changes the work list, what an equal movement is offered, and the counts of its statement.
+  InvalidationContribution(
+    const ['bank_statement_lines'],
+    [bankWorkListProvider, bankLastTimeProvider, bankStatementsProvider],
   ),
   // Money a supplier paid back changes what the credit note still has.
   InvalidationContribution(

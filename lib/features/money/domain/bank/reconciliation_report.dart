@@ -9,11 +9,15 @@ import 'bank_statement_check.dart';
 enum BankReportSection {
   matched,
   setAside,
+
+  /// Open, with a note of why: somebody still has to find out what it is.
+  toClarify,
   open;
 
   /// The list [line] stands in: open is what [BankStatementCheck] does not count as explained, also a movement of which
   /// something is free.
   static BankReportSection of(StoredBankLine line) => switch (line.status) {
+    _ when line.booked.toClarify != null => toClarify,
     _ when line.isToDo => open,
     BankLineStatus.open || BankLineStatus.review => open,
     BankLineStatus.setAside || BankLineStatus.duplicate => setAside,

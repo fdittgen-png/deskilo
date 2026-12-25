@@ -5,12 +5,15 @@
 // of its own says so and opens the screen the catalogue names for it.
 // Nothing here decides readiness: the server computes it from what the
 // step applied, and the guide reads it again on the way back.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/backend/context_client_providers.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/session/session_source.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/inline_banner.dart';
@@ -27,9 +30,9 @@ import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
 import '../../providers/business_kind_providers.dart';
 import '../../providers/workspace_providers.dart';
+import '../setup_step_words.dart';
 import '../widgets/setup_basics_step.dart';
 import '../widgets/setup_client_records_step.dart';
-import '../widgets/setup_configuration_overview.dart';
 import '../widgets/setup_employees_step.dart';
 import '../widgets/setup_grow_pages.dart';
 import '../widgets/setup_hours_step.dart';
@@ -39,8 +42,10 @@ import '../widgets/setup_look_step.dart';
 import '../widgets/setup_member_rights_step.dart';
 import '../widgets/setup_new_members_step.dart';
 import '../widgets/setup_notifications_step.dart';
+import '../widgets/setup_return_bar.dart' show openStepScreen;
 import '../widgets/setup_run_pages.dart';
 
+/// The page of one step, with one title: the step's own.
 class SetupStepScreen extends ConsumerWidget {
   const SetupStepScreen({
     super.key,
@@ -106,13 +111,7 @@ class SetupStepScreen extends ConsumerWidget {
             ? const LoadingView()
             : Column(
                 children: [
-                  SetupTaskContext(
-                    workspaceName: workspace.name,
-                    stepId: stepId,
-                    status: ref
-                        .watch(visibleSetupStatusProvider(workspace.id))
-                        .value,
-                  ),
+                  _WaitsFor(workspaceId: workspace.id, stepId: stepId),
                   Expanded(
                     child: _Session(
                       key: ValueKey('setup-step-session|$scope'),
@@ -167,6 +166,26 @@ class SetupStepScreen extends ConsumerWidget {
 
 /// Watches whether the space [workspaceId] has recorded money.
 typedef SetupMoneyRecorded = bool Function(WidgetRef ref, String workspaceId);
+
+/// What the step waits for, over its form; nothing when it waits for nothing.
+class _WaitsFor extends ConsumerWidget {
+  const _WaitsFor({required this.workspaceId, required this.stepId});
+  final String workspaceId;
+  final String stepId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final status = ref.watch(visibleSetupStatusProvider(workspaceId)).value;
+    final step = status?.steps.where((s) => s.step == stepId).firstOrNull;
+    final waits = step == null ? null : setupStepWaitsLine(context.l10n, step);
+    if (waits == null) return const SizedBox.shrink();
+    return Padding(
+      key: const ValueKey('setup-step-waits'),
+      padding: AppSpacing.mdAll,
+      child: Align(alignment: AlignmentDirectional.centerStart, child: Text(waits)),
+    );
+  }
+}
 
 /// The page's opening and leaving, told to the recorder (9999): the
 /// guide's observed times are these sessions, settled by the status the
@@ -240,6 +259,15 @@ class _Elsewhere extends StatelessWidget {
   const _Elsewhere({required this.stepId});
   final String stepId;
 
+  /// Opens [route] with the way back to the guide. The guide stays under it; a
+  /// page of the step's own, which only led there, gives it its place.
+  void _open(BuildContext context, String route) {
+    final container = ProviderScope.containerOf(context, listen: false);
+    final router = GoRouter.of(context);
+    final onGuide = router.state.uri.path == Routes.setup;
+    unawaited(openStepScreen(container, router, step: stepId, route: route, replace: !onGuide));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -256,7 +284,7 @@ class _Elsewhere extends StatelessWidget {
           severity: InlineBannerSeverity.info,
           text: l10n.setupStepElsewhere,
           actionLabel: l10n.setupStepOpenScreen,
-          onAction: () => context.pushReplacement(route ?? '/setup'),
+          onAction: () => route == null ? context.go(Routes.setup) : _open(context, route),
         ),
       ],
     );

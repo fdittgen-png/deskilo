@@ -3801,6 +3801,83 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankDetachTitle => 'Détacher du paiement déclaré ?';
 
   @override
+  String bankEndsBook(String amount, String what) {
+    return 'Comptabiliser $amount en $what';
+  }
+
+  @override
+  String get bankEndsCost => 'Frais bancaires ou autre charge';
+
+  @override
+  String get bankEndsIncomeVat => 'Un produit avec TVA demande une facture.';
+
+  @override
+  String get bankEndsOther => 'Ou il s’agit d’autre chose';
+
+  @override
+  String get bankEndsSecondPerson =>
+      'Une charge de ce montant doit être approuvée par une deuxième personne. Rien n’a été comptabilisé. Saisissez-la comme facture : une facture peut attendre son approbation.';
+
+  @override
+  String get bankEntryIncome => 'Intérêts ou autre produit';
+
+  @override
+  String get bankEntryUndoBody =>
+      'Une écriture inverse du même jour le retire de la comptabilité, et le mouvement est de nouveau à traiter. Les deux écritures et la raison restent conservées.';
+
+  @override
+  String get bankEntryUndoReasonRequired => 'Indiquez pourquoi vous l’annulez.';
+
+  @override
+  String bankEntryUndoTitle(String amount, String what) {
+    return 'Annuler $amount en $what ?';
+  }
+
+  @override
+  String bankEntryUndoTooltip(String what) {
+    return 'Annuler $what';
+  }
+
+  @override
+  String get bankEntryUndone =>
+      'Annulé. Le mouvement est de nouveau à traiter.';
+
+  @override
+  String bankFeeBookedNotPaid(String why) {
+    return 'Les frais sont comptabilisés. Les factures ne sont pas encore réglées. $why';
+  }
+
+  @override
+  String bankFeeKept(String amount) {
+    return 'La banque a retenu des frais de $amount';
+  }
+
+  @override
+  String get bankFeeLineChanged =>
+      'Le mouvement a changé entre-temps. Vérifiez-le à nouveau tel qu’il est maintenant.';
+
+  @override
+  String get bankFeeNotPaidReason => 'Les factures n’ont pas été réglées';
+
+  @override
+  String bankFeePay(int count, String fee, String what) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Régler $count factures · comptabiliser $fee en $what',
+      one: 'Régler $count facture · comptabiliser $fee en $what',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankFeeSecondPerson =>
+      'Des frais de ce montant doivent être approuvés par une deuxième personne. Rien n’a été comptabilisé ni réglé. Sans les frais, les factures peuvent être réglées en partie.';
+
+  @override
+  String get bankFeeTakeBack => 'Annuler les frais';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file : $message';
   }
@@ -3893,6 +3970,21 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String bankLastTime(String day, String what) {
+    return 'Comme la dernière fois ($day) : $what';
+  }
+
+  @override
+  String bankLastTimeRetired(String day, String what) {
+    return 'La dernière fois ($day) : $what. Cette catégorie n’est plus utilisée : choisissez-en une autre.';
+  }
+
+  @override
+  String bankLastTimeSetAside(String amount, String what) {
+    return 'Mettre $amount de côté : $what';
+  }
+
+  @override
   String bankLineAllocated(int count, String allocated, String credit) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3913,6 +4005,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankLineBillAwaiting => 'Facture en attente d\'approbation';
+
+  @override
+  String bankLineBookedAs(String what) {
+    return 'Comptabilisé en $what';
+  }
 
   @override
   String bankLineCameBack(String day) {
@@ -4024,6 +4121,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String bankLineToClarify(String note) {
+    return 'À éclaircir : $note';
+  }
+
+  @override
   String get bankMarkAmount => 'montant égal';
 
   @override
@@ -4086,6 +4188,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String bankMatchTitle(String amount) {
     return 'Rapprocher $amount';
   }
+
+  @override
+  String get bankNotInvoice => 'Pas une facture';
 
   @override
   String get bankNoticeMap => 'Affecter ses mouvements';
@@ -4571,6 +4676,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String bankReportToClarify(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'À éclaircir ($_temp0)';
+  }
+
+  @override
   String get bankReturnBody =>
       'Cette entrée d\'argent rapporte peut-être un paiement sorti du même compte. Confirmé, chaque paiement fait par la sortie est annulé avec votre motif, une facture qu\'elle a payée est de nouveau due, et les deux mouvements se nomment l\'un l\'autre. Rouvrir l\'un rouvre les deux ; les paiements restent annulés.';
 
@@ -4728,7 +4844,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankSetAsideBody =>
-      'Un mouvement mis de côté n\'a pas besoin d\'être rapproché. Rien n\'est enregistré : ni dépense, ni virement entre comptes, rien dans les livres.';
+      'Un mouvement mis de côté n\'a pas besoin d\'être rapproché ; un mouvement à éclaircir reste à traiter. Rien n\'est enregistré : ni dépense, ni virement entre comptes, rien dans les livres.';
 
   @override
   String get bankSetAsideKindBankFee => 'Frais bancaires';
@@ -4750,6 +4866,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankSetAsideKindTax => 'Impôt ou taxe';
+
+  @override
+  String get bankSetAsideKindToClarify => 'À éclaircir';
 
   @override
   String get bankSetAsideNoteLabel => 'Remarque';
@@ -5346,7 +5465,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get biContributionNotProfit =>
-      'Pas un bénéfice : ni amortissements, ni salaires, ni frais bancaires n\'y figurent.';
+      'Pas un bénéfice : ni amortissements ni salaires n\'y figurent, et les frais bancaires seulement si vous les avez enregistrés.';
 
   @override
   String get biContributionTitle =>
@@ -11904,7 +12023,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get configurationRefusedTitle => 'Non appliqué';
 
   @override
-  String get configureWorkspaceTitle => 'Configurer l\'espace';
+  String get configureWorkspaceTitle => 'Configurer l’espace';
 
   @override
   String get connectionCancelled =>
@@ -45083,6 +45202,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un justificatif n\'est jamais modifié ni supprimé : enregistrez plutôt une correction.';
 
   @override
+  String get refusalBankFeeNeeded =>
+      'Les paiements ou le produit de ce mouvement ont besoin de ces frais : annulez d’abord l’un d’eux. Rien n’a été modifié.';
+
+  @override
   String get refusalBankFileRefused =>
       'Le serveur a refusé le relevé en entier (trop grand, trop de mouvements ou plusieurs devises). Rien n\'a été importé.';
 
@@ -50107,7 +50230,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchWordsFunctionBadgeSignIn => 'carte, clé, accès';
 
   @override
-  String get searchWordsFunctionBankImport => 'compte bancaire, virement';
+  String get searchWordsFunctionBankImport =>
+      'compte bancaire, virement, frais bancaires, commission bancaire, agios, frais de carte, terminal de paiement, intérêts, à éclaircir, paiement non identifié';
 
   @override
   String get searchWordsFunctionBillingCustomers =>
@@ -56091,14 +56215,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupAdvancedSettings => 'Réglages avancés';
 
   @override
-  String setupAllSteps(int done, int total) {
-    return 'Toutes les étapes : $done sur $total';
-  }
-
-  @override
-  String get setupAllStepsNote => 'Avec les étapes pour plus tard';
-
-  @override
   String get setupAnswerSourceEarlier =>
       'Répondu avant que les réponses disent leur origine : confirmez ou modifiez.';
 
@@ -56310,6 +56426,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les informations de base n’ont pas pu être enregistrées. Réessayez.';
 
   @override
+  String get setupCheckAndGoLive => 'Vérifier et ouvrir';
+
+  @override
   String get setupChoicesAdvanced => 'Ajuster chaque domaine';
 
   @override
@@ -56353,24 +56472,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aperçu uniquement : rien n’a été appliqué.';
 
   @override
-  String setupDeskProgress(int done, int total) {
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: '$total étapes',
-      one: '$total étape',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      done,
-      locale: localeName,
-      other: '$done faites',
-      one: '$done faite',
-      zero: 'aucune faite',
-    );
-    return '$_temp0, $_temp1';
-  }
-
-  @override
   String get setupDraftChanged =>
       'Modifié par quelqu’un d’autre pendant votre saisie.';
 
@@ -56408,6 +56509,30 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupEmployeesRoles => 'Ouvrir les rôles';
 
   @override
+  String get setupFirstGoalBooking => 'Prenez la première réservation';
+
+  @override
+  String setupFirstGoalCount(int done, int total) {
+    return '$done sur $total fait';
+  }
+
+  @override
+  String get setupFirstGoalFee => 'Facturez la première cotisation';
+
+  @override
+  String get setupFirstGoalInvoice => 'Envoyez votre première facture';
+
+  @override
+  String setupGoalBannerLine(String goal, String progress) {
+    return '$goal : $progress';
+  }
+
+  @override
+  String setupGoalBannerNext(int done, int total, String step) {
+    return '$done sur $total fait · Ensuite : $step';
+  }
+
+  @override
   String setupGoalBecause(String milestone) {
     return 'Parce que votre objectif est : $milestone.';
   }
@@ -56416,20 +56541,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupGoalChange => 'Changer';
 
   @override
-  String setupGoalChecks(int ready, int required) {
-    String _temp0 = intl.Intl.pluralLogic(
-      required,
-      locale: localeName,
-      other: 'Cet objectif : $ready contrôles sur $required terminés',
-      one: 'Cet objectif : $ready contrôle sur $required terminé',
-    );
-    return '$_temp0';
-  }
+  String get setupGoalChargeFees => 'Facturer les cotisations';
 
   @override
-  String setupGoalLine(String milestone) {
-    return 'Votre objectif : $milestone';
-  }
+  String get setupGoalOpenCalendar => 'Ouvrir le calendrier';
+
+  @override
+  String get setupGoalOpenPlan => 'Ouvrir le plan';
+
+  @override
+  String get setupGoalReady => 'Tout est prêt';
 
   @override
   String get setupGrowBooksAccrual => 'Les produits comptent à la facturation.';
@@ -56554,7 +56675,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupGrowLegalAskRegime =>
-      'Quel régime de TVA s\'applique à l\'espace.';
+      'Quel régime de TVA s\'applique à l\'entreprise.';
 
   @override
   String get setupGrowLegalAskRegister =>
@@ -56627,6 +56748,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'EXEMPLE : ce n\'est pas une vraie facture, et aucun numéro n\'est pris';
 
   @override
+  String get setupGrowSampleCustomer => 'Un client';
+
+  @override
+  String get setupGrowSampleItem => 'Ligne d\'exemple';
+
+  @override
   String get setupGrowSampleLine => 'Abonnement';
 
   @override
@@ -56675,47 +56802,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupGuidanceTitle => 'Conseils et vérifications';
 
   @override
-  String get setupGuideAddIt => 'L\'ajouter';
-
-  @override
-  String get setupGuideAddMore => 'Ajouter à votre espace';
-
-  @override
-  String get setupGuideAllDone =>
-      'Votre espace a tout ce que vous avez choisi.';
-
-  @override
-  String setupGuideBanner(
-    String milestone,
-    int ready,
-    int required,
-    String step,
-  ) {
-    return '$milestone : $ready sur $required faits · Ensuite : $step';
-  }
-
-  @override
-  String get setupGuideDeferred => 'Mis de côté';
+  String get setupGuideAfterGoal => 'Plus tard';
 
   @override
   String get setupGuideDone => 'Fait';
-
-  @override
-  String setupGuideEstimate(int low, int high) {
-    return 'environ $low à $high min';
-  }
-
-  @override
-  String get setupGuideLater => 'Pour une étape suivante';
 
   @override
   String get setupGuideLevelsLink => 'Choisir ce que fait votre entreprise';
 
   @override
   String get setupGuideMarkDone => 'Marquer comme fait';
-
-  @override
-  String get setupGuideNext => 'Ensuite';
 
   @override
   String setupGuideNoInvoicing(String money) {
@@ -56725,12 +56821,6 @@ class AppLocalizationsFr extends AppLocalizations {
     });
     return '$_temp0';
   }
-
-  @override
-  String get setupGuideNotInSetup => 'Pas dans votre configuration';
-
-  @override
-  String get setupGuideOptional => 'Plus pour votre espace';
 
   @override
   String setupGuideProgress(int ready, int required) {
@@ -56747,22 +56837,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupGuideTitle => 'Guide de mise en place';
 
   @override
-  String get setupGuideToDo => 'Ce qu\'il reste à faire';
-
-  @override
   String get setupGuideTryDemo => 'L’essayer dans la démo';
 
   @override
   String get setupGuideUnavailable =>
       'L\'état de la mise en place n\'a pas pu être lu. Réessayez dans un instant.';
-
-  @override
-  String setupGuideUntil(int low, int high, String milestone) {
-    return 'Environ $low à $high min avant : $milestone';
-  }
-
-  @override
-  String get setupGuideWaiting => 'En attente';
 
   @override
   String setupGuideWaitsFor(String steps) {
@@ -56843,7 +56922,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupLaunchCannot =>
-      'L’ouverture devient possible quand toutes les étapes clés sont atteintes.';
+      'Vous pourrez ouvrir dès que tout ce qui figure sous « Ce qui est prêt » sera fait.';
 
   @override
   String get setupLaunchChange => 'Modifier';
@@ -56862,7 +56941,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupLaunchGoLiveBody =>
-      'Votre configuration est copiée dans l’espace réel de cette paire, où les membres la voient aussitôt. Les réservations, factures et paiements qui y sont faits sont réels et ne peuvent pas être annulés. À l’écran suivant, vous choisissez ce qui est copié.';
+      'Votre configuration est copiée dans votre entreprise réelle, où les membres la voient aussitôt. Les réservations, factures et paiements qui y sont faits sont réels et ne peuvent pas être annulés. À l’écran suivant, vous choisissez ce qui est copié.';
 
   @override
   String get setupLaunchGoLiveConfirm => 'Continuer vers le déploiement';
@@ -56883,13 +56962,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupLaunchGroupRun => 'Faire tourner';
 
   @override
-  String get setupLaunchIsLive => 'C’est l’espace réel : il est ouvert.';
+  String get setupLaunchIsLive => 'Cette entreprise est ouverte.';
 
   @override
-  String get setupLaunchLink => 'Vérifier vos réponses et ouvrir';
+  String get setupLaunchLiveOpen =>
+      'Cette entreprise est ouverte. Reste à faire :';
 
   @override
-  String get setupLaunchMilestones => 'Étapes clés';
+  String get setupLaunchMilestones => 'Ce qui est prêt';
 
   @override
   String setupLaunchOpenLower(String milestone) {
@@ -56901,13 +56981,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupLaunchPublicOff =>
-      'Rien de votre espace n’est encore public.';
+      'Rien de votre entreprise n’est encore public.';
 
   @override
   String get setupLaunchPublicOn => 'Votre page publique est visible par tous.';
-
-  @override
-  String get setupLaunchReached => 'Atteint';
 
   @override
   String get setupLaunchReport => 'Copier le rapport de préparation';
@@ -57269,10 +57346,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les réglages des nouveaux membres n’ont pas pu être enregistrés. Réessayez.';
 
   @override
-  String get setupNextIndependent =>
-      'Vous pouvez avancer sur cette tâche pendant que l’étape précédente est en attente.';
-
-  @override
   String setupNextNamed(String step) {
     return 'Ensuite : $step';
   }
@@ -57449,31 +57522,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ces clés n’indiquent pas si ce sont des clés de test ou de production. Vérifiez-les dans le tableau de bord du prestataire.';
 
   @override
-  String get setupOutcomeProgress => 'Avancement par objectif';
-
-  @override
-  String get setupOverviewChoose =>
-      'Choisissez ce dont votre espace a besoin pour voir son parcours de mise en place.';
-
-  @override
-  String get setupOverviewReady =>
-      'Votre objectif est configuré. Vous pouvez le vérifier ou le modifier ici à tout moment.';
-
-  @override
   String setupOverviewRemaining(int count) {
     return 'Tâches indispensables restantes : $count';
   }
 
   @override
-  String get setupOverviewTitle => 'État de l’espace';
-
-  @override
   String get setupOverviewUnchecked =>
       'Certaines vérifications sont indisponibles. Actualisez l’état avant de considérer la mise en place terminée.';
-
-  @override
-  String get setupOverviewWaiting =>
-      'Cette étape est en attente. Les tâches ci-dessous indiquent qui peut la débloquer.';
 
   @override
   String get setupPaymentsPreviewEmpty =>
@@ -57870,12 +57925,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le service n’a pas pu être ajouté. Réessayez.';
 
   @override
-  String get setupStateEnabled => 'Activé, encore à configurer';
-
-  @override
-  String get setupStateMarkedDone => 'Configuré, marqué fait par vous';
-
-  @override
   String get setupStateNameBlocked => 'Attend une autre étape';
 
   @override
@@ -57894,10 +57943,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupStateNameReady => 'Fait';
 
   @override
-  String get setupStateNeedsDecision => 'Attend votre décision';
-
-  @override
-  String get setupStateVerified => 'Configuré et vérifié';
+  String get setupStepContinue => 'Continuer';
 
   @override
   String get setupStepDone => 'Terminé';
@@ -58076,15 +58122,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupStepLeaveTitle => 'Quitter cette étape ?';
 
   @override
+  String setupStepNeededFor(String step) {
+    return 'Nécessaire pour : $step';
+  }
+
+  @override
   String get setupStepNext => 'Étape suivante';
 
   @override
   String get setupStepOpenScreen => 'L’ouvrir';
-
-  @override
-  String setupStepPosition(int number, int total, String name) {
-    return 'Étape $number sur $total · $name';
-  }
 
   @override
   String get setupStepPreviewTitle => 'Ce que verront vos membres';
@@ -58154,7 +58200,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupStepTitleOnlinePayments => 'Paiement en ligne';
 
   @override
-  String get setupStepTitlePaymentMethods => 'Comment les membres paient';
+  String get setupStepTitlePaymentMethods => 'Comment recevoir vos paiements';
 
   @override
   String get setupStepTitlePlaces => 'Places sur le plan';
@@ -58211,13 +58257,118 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupStepTitleVat => 'TVA';
 
   @override
-  String setupTaskBreadcrumb(String workspace, String task) {
-    return '$workspace › Configurer l\'espace › $task';
+  String setupValueApprovals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count types de demandes nécessitent une validation',
+      one: '$count type de demande nécessite une validation',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get setupTaskSaved =>
-      'L’état repose sur les réglages enregistrés. Ouvrir une tâche ne la termine pas.';
+  String setupValueBasics(String country, String currency, String city) {
+    return '$country, $currency, fuseau horaire $city';
+  }
+
+  @override
+  String get setupValueChange => 'Modifier';
+
+  @override
+  String setupValueDays(String from, String to) {
+    return '$from à $to';
+  }
+
+  @override
+  String get setupValueEveryDay => 'tous les jours';
+
+  @override
+  String setupValueFees(int count, String low, String high) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tarifs',
+      one: '$count tarif',
+    );
+    return '$_temp0, de $low à $high par mois';
+  }
+
+  @override
+  String setupValueHours(String days, String from, String to) {
+    return '$days, $from–$to';
+  }
+
+  @override
+  String get setupValueKeep => 'Garder';
+
+  @override
+  String get setupValueNoApprovals => 'aucune validation';
+
+  @override
+  String get setupValueNoVat => 'vous ne facturez pas de TVA';
+
+  @override
+  String get setupValueUsual => 'Valeurs habituelles';
+
+  @override
+  String setupValueUsualWith(String value) {
+    return 'Valeurs habituelles : $value';
+  }
+
+  @override
+  String get setupZoneCityAmsterdam => 'Amsterdam';
+
+  @override
+  String get setupZoneCityAthens => 'Athènes';
+
+  @override
+  String get setupZoneCityBerlin => 'Berlin';
+
+  @override
+  String get setupZoneCityBrussels => 'Bruxelles';
+
+  @override
+  String get setupZoneCityBucharest => 'Bucarest';
+
+  @override
+  String get setupZoneCityCopenhagen => 'Copenhague';
+
+  @override
+  String get setupZoneCityDublin => 'Dublin';
+
+  @override
+  String get setupZoneCityLisbon => 'Lisbonne';
+
+  @override
+  String get setupZoneCityLondon => 'Londres';
+
+  @override
+  String get setupZoneCityLuxembourg => 'Luxembourg';
+
+  @override
+  String get setupZoneCityParis => 'Paris';
+
+  @override
+  String get setupZoneCityPrague => 'Prague';
+
+  @override
+  String get setupZoneCityRome => 'Rome';
+
+  @override
+  String get setupZoneCityStockholm => 'Stockholm';
+
+  @override
+  String get setupZoneCityTokyo => 'Tokyo';
+
+  @override
+  String get setupZoneCityVienna => 'Vienne';
+
+  @override
+  String get setupZoneCityWarsaw => 'Varsovie';
+
+  @override
+  String get setupZoneCityZurich => 'Zurich';
 
   @override
   String get shellBarHiddenAnnounce => 'Barre de navigation masquée';

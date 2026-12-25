@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "bankFeeKept": "Die Bank hat eine Gebühr von {amount} einbehalten",
+  "bankFeePay": "{count, plural, one{{count} Rechnung bezahlen · {fee} buchen als {what}} other{{count} Rechnungen bezahlen · {fee} buchen als {what}}}",
+  "bankFeeBookedNotPaid": "Die Gebühr ist gebucht. Die Rechnungen sind noch nicht bezahlt. {why}",
+  "bankFeeSecondPerson": "Eine Gebühr in dieser Höhe muss eine zweite Person genehmigen. Es wurde nichts gebucht und nichts bezahlt. Ohne die Gebühr können die Rechnungen teilweise bezahlt werden.",
+  "bankFeeLineChanged": "Die Buchung hat sich inzwischen geändert. Prüfen Sie sie noch einmal, wie sie jetzt ist.",
+  "bankFeeTakeBack": "Gebühr zurücknehmen",
+  "bankFeeNotPaidReason": "Die Rechnungen wurden nicht bezahlt"
+}
