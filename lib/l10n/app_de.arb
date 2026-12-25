@@ -22211,6 +22211,7 @@
   "projectsOnVoidInvoice": "{count, plural, one{1 Eintrag steht auf einer Rechnung, die storniert oder ganz gutgeschrieben wurde} other{{count} Einträge stehen auf einer Rechnung, die storniert oder ganz gutgeschrieben wurde}}",
   "projectsOpenEnd": "{starts}, offenes Ende",
   "projectsOwnWork": "Eigene Arbeit",
+  "projectsPerUnit": "Preis und Kosten gelten für eine Einheit.",
   "projectsPeriod": "{starts} – {ends}",
   "projectsRate": "{label} · {rate}/h",
   "projectsRateGone": "Dieser Satz wird nicht mehr verwendet. Wählen Sie einen anderen oder den üblichen Satz.",

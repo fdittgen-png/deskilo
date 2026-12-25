@@ -22211,6 +22211,7 @@
   "projectsOnVoidInvoice": "{count, plural, one{{count} entrée figure sur une facture annulée ou entièrement créditée} other{{count} entrées figurent sur une facture annulée ou entièrement créditée}}",
   "projectsOpenEnd": "{starts}, sans date de fin",
   "projectsOwnWork": "Travail personnel",
+  "projectsPerUnit": "Le prix et le coût valent pour une unité.",
   "projectsPeriod": "{starts} – {ends}",
   "projectsRate": "{label} · {rate}/h",
   "projectsRateGone": "Ce taux n’est plus utilisé. Choisissez-en un autre ou le taux habituel.",

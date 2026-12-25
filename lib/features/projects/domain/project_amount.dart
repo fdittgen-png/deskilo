@@ -43,6 +43,14 @@ ExactDecimal projectQuantityAmount(ExactDecimal price, ExactDecimal quantity, in
   return _decimal(_halfUp(projectAmountUnits(price, scale) * quantity.units, quantity.denominator), scale);
 }
 
+/// [gross] without the VAT of [percent] it holds, rounded half up to [decimals].
+ExactDecimal projectNetOf(ExactDecimal gross, ExactDecimal percent, int decimals) {
+  final parts = math.max(projectAmountDecimals(gross), projectAmountDecimals(percent));
+  final hundred = BigInt.from(100) * BigInt.from(10).pow(parts);
+  final amount = projectAmountUnits(gross, parts) * BigInt.from(10).pow(decimals) * BigInt.from(100);
+  return _decimal(_halfUp(amount, hundred + projectAmountUnits(percent, parts)), decimals);
+}
+
 /// The sum of [amounts], none of them negative, with the decimals of the most exact of them; zero for none.
 ExactDecimal projectAmountSum(List<ExactDecimal> amounts) {
   final scale = amounts.map(projectAmountDecimals).fold(0, math.max);

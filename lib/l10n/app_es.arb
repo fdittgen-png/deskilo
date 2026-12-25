@@ -22211,6 +22211,7 @@
   "projectsOnVoidInvoice": "{count, plural, one{1 entrada está en una factura anulada o abonada por completo} other{{count} entradas están en una factura anulada o abonada por completo}}",
   "projectsOpenEnd": "{starts}, sin fecha de fin",
   "projectsOwnWork": "Trabajo propio",
+  "projectsPerUnit": "El precio y el coste son por una unidad.",
   "projectsPeriod": "{starts} – {ends}",
   "projectsRate": "{label} · {rate}/h",
   "projectsRateGone": "Este tipo ya no se usa. Elija otro o el tipo habitual.",

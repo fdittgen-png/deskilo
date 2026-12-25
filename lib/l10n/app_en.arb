@@ -55741,6 +55741,10 @@
   "@projectsOwnWork": {
     "description": "Choice of the supplier picker meaning no supplier: the person's own work."
   },
+  "projectsPerUnit": "Price and cost are for one unit.",
+  "@projectsPerUnit": {
+    "description": "Under the price and the cost of a sale that has a quantity"
+  },
   "projectsPeriod": "{starts} – {ends}",
   "@projectsPeriod": {
     "description": "The first and the last day of a project; both arrive formatted.",

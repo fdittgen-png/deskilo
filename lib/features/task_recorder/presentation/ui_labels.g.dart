@@ -5422,6 +5422,7 @@ Map<String, _Getter> _part8() => {
   'profilesAllWorkspaces': (l) => l.profilesAllWorkspaces,
   'projectScheduleFieldDoneTo': (l) => l.projectScheduleFieldDoneTo,
   'projectsEditProject': (l) => l.projectsEditProject,
+  'projectsPerUnit': (l) => l.projectsPerUnit,
   'purchaseBillNoCategory': (l) => l.purchaseBillNoCategory,
   'purchaseBillOrderHint': (l) => l.purchaseBillOrderHint,
   'purchaseBillSectionDescription': (l) => l.purchaseBillSectionDescription,

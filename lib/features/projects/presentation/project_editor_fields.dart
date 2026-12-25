@@ -21,6 +21,7 @@ import '../domain/project_amount.dart';
 import '../domain/project_rules.dart';
 import 'project_editor_state.dart';
 import 'project_form_fields.dart';
+import 'project_goods_fields.dart';
 import 'project_people_fields.dart';
 import 'project_time_words.dart';
 import 'project_words.dart';
@@ -50,7 +51,14 @@ List<Widget> projectEditorFields(
       ProjectDoerFields(editor: editor, onChosen: refresh, above: _projectPicker(l10n, editor, refresh)),
     if (kind != ProjectKind.partner) _day(context, editor, refresh),
     if (editor.timed) ..._timeFields(context, editor, refresh),
-    if (editor.sold) FieldPair(first: _price(l10n, editor), second: _cost(l10n, editor)),
+    if (editor.counted) ProjectGoodsFields(key: const ValueKey('project-goods'), editor: editor, onChanged: refresh),
+    if (editor.sold)
+      FieldPair(
+        // recorder-key-exempt: projectNumberField keys the field by its name
+        first: _price(l10n, editor, onChanged: editor.counted ? refresh : null),
+        second: _cost(l10n, editor),
+      ),
+    if (editor.counted) ProjectSaleTotal(editor: editor),
     if (kind == ProjectKind.time || kind == ProjectKind.partner)
       ProjectDoerFields(editor: editor, onChosen: refresh)
     else if (editor.supplied)
@@ -63,11 +71,13 @@ List<Widget> projectEditorFields(
   ];
 }
 
-/// What the customer pays, before VAT.
-Widget _price(AppLocalizations l10n, ProjectEditorState editor) => projectNumberField(
+/// What the customer pays, before VAT; [onChanged] redraws what is worked out from it.
+Widget _price(AppLocalizations l10n, ProjectEditorState editor, {VoidCallback? onChanged}) => projectNumberField(
   editor,
   ProjectField.sell,
   editor.kind == ProjectKind.time ? l10n.projectsFieldSellHourly : l10n.projectsFieldSell,
+  // recorder-key-exempt: projectNumberField keys the field by its name
+  onChanged: onChanged,
 );
 
 /// What the supplier asks, before VAT.

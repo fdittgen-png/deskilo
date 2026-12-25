@@ -242,6 +242,39 @@ void main() {
     expect(ids.take(4).toSet(), hasLength(1), reason: 'two presses for one choice');
   });
 
+  testWidgets('no answer, closed and opened again: the same choice still asks for the same draft', (tester) async {
+    final door = FakeProjectDoor(entries: [_sale('a'), _sale('b')]);
+    door.failures['invoice'] = Exception('SocketException: Connection reset by peer');
+    await _open(tester, door);
+    await _press(tester, 'project-choice-create');
+    expect(find.text(en.projectsNoAnswer), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('form-sheet-cancel')));
+    await settle(tester);
+    expect(find.byKey(const ValueKey('project-choice-create')), findsNothing);
+    await _press(tester, 'project-invoice');
+    await _press(tester, 'project-choice-create');
+    final ids = {for (final c in door.callsOf('invoice')) c.$2['request_id']};
+    expect(door.callsOf('invoice').length, greaterThan(2), reason: 'asked before and after');
+    expect(ids, hasLength(1));
+  });
+
+  testWidgets('a press on a line that stands on a draft opens that draft', (tester) async {
+    final door = FakeProjectDoor(entries: [_sale('a'), _sale('b', state: 'in_review', invoice: 'd-1')])
+      ..refused.add('draft');
+    await _open(tester, door);
+    await _press(tester, 'project-held-b');
+    expect(find.byKey(const ValueKey('project-choice-create')), findsNothing, reason: 'the choice is left');
+    expect(door.callsOf('draft').single.$2, {'id': 'b', 'project': 'p-1'});
+    expect(door.callsOf('invoice'), isEmpty);
+  });
+
+  testWidgets('a cost from before that holds its VAT is said beside the bill', (tester) async {
+    final old = {..._sale('a', supplier: 's-1'), 'cost': 72, 'cost_net': null};
+    await _open(tester, FakeProjectDoor(entries: [old, _sale('b', supplier: 's-1')]));
+    expect(_foot(en.projectsChoiceBillWithVat('Studio Nord', '€132.00', 1)), findsOneWidget);
+    expect(_foot(en.projectsChoiceBill('Studio Nord', '€132.00')), findsNothing);
+  });
+
   testWidgets('a hundred and first line is refused in words', (tester) async {
     final door = FakeProjectDoor(entries: [for (var i = 0; i < 101; i++) _sale('e${'$i'.padLeft(3, '0')}')]);
     await _open(tester, door);

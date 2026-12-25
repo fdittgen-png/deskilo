@@ -382,6 +382,10 @@
   "@projectsCostHelper": {
     "description": "Under the cost before VAT"
   },
+  "projectsPerUnit": "Price and cost are for one unit.",
+  "@projectsPerUnit": {
+    "description": "Under the price and the cost of a sale that has a quantity"
+  },
   "projectsEntrySale": "{time} × {price} = {total}",
   "@projectsEntrySale": {
     "description": "How the price of a time entry comes about",

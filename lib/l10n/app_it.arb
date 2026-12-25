@@ -22211,6 +22211,7 @@
   "projectsOnVoidInvoice": "{count, plural, one{1 voce è su una fattura annullata o interamente stornata} other{{count} voci sono su una fattura annullata o interamente stornata}}",
   "projectsOpenEnd": "{starts}, senza data di fine",
   "projectsOwnWork": "Lavoro proprio",
+  "projectsPerUnit": "Il prezzo e il costo valgono per una unità.",
   "projectsPeriod": "{starts} – {ends}",
   "projectsRate": "{label} · {rate}/h",
   "projectsRateGone": "Questa aliquota non è più in uso. Ne scelga un’altra o quella abituale.",

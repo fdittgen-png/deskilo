@@ -64802,6 +64802,12 @@ abstract class AppLocalizations {
   /// **'Own work'**
   String get projectsOwnWork;
 
+  /// Under the price and the cost of a sale that has a quantity
+  ///
+  /// In en, this message translates to:
+  /// **'Price and cost are for one unit.'**
+  String get projectsPerUnit;
+
   /// The first and the last day of a project; both arrive formatted.
   ///
   /// In en, this message translates to:

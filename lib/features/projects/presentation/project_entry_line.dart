@@ -53,10 +53,14 @@ String projectEntryLine(
 }
 
 /// How much the sale [e] is of, with its unit: "4 pieces"; null for an entry without a quantity.
-String? _quantityText(AppLocalizations l10n, AppFormat format, ProjectEntry e) {
-  final quantity = e.quantity;
-  if (quantity == null) return null;
-  final text = projectAmountText(quantity), unit = e.unit ?? lineUnitPiece;
+String? _quantityText(AppLocalizations l10n, AppFormat format, ProjectEntry e) => switch (e.quantity) {
+  final quantity? => projectQuantityText(l10n, format, quantity, e.unit),
+  null => null,
+};
+
+/// "4 pieces" for [quantity] of the unit with the code [of]; without one it counts pieces.
+String projectQuantityText(AppLocalizations l10n, AppFormat format, ExactDecimal quantity, String? of) {
+  final text = projectAmountText(quantity), unit = of ?? lineUnitPiece;
   final word = freeLineUnitName(l10n, LineUnit(code: unit));
   return stockQuantityText(l10n, ExactQuantity.parse(text), format.quantityText(text), unit, word: word);
 }

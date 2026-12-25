@@ -74,6 +74,7 @@
   "projectsFieldCost": "Coste sin IVA",
   "projectsFieldCostHourly": "Coste sin IVA / h",
   "projectsCostHelper": "La factura del proveedor añade el IVA.",
+  "projectsPerUnit": "El precio y el coste son por una unidad.",
   "projectsEntrySale": "{time} × {price} = {total}",
   "projectsEntryCost": "coste {amount}",
   "projectsEntryCostGross": "coste {amount} con IVA",

@@ -42378,6 +42378,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsOwnWork => 'Eigene Arbeit';
 
   @override
+  String get projectsPerUnit => 'Preis und Kosten gelten für eine Einheit.';
+
+  @override
   String projectsPeriod(String starts, String ends) {
     return '$starts – $ends';
   }

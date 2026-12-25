@@ -74,6 +74,7 @@
   "projectsFieldCost": "Kosten ohne MwSt.",
   "projectsFieldCostHourly": "Kosten ohne MwSt. / h",
   "projectsCostHelper": "Die Rechnung des Lieferanten rechnet die MwSt. hinzu.",
+  "projectsPerUnit": "Preis und Kosten gelten für eine Einheit.",
   "projectsEntrySale": "{time} × {price} = {total}",
   "projectsEntryCost": "Kosten {amount}",
   "projectsEntryCostGross": "Kosten {amount} inkl. MwSt.",

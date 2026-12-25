@@ -74,6 +74,7 @@
   "projectsFieldCost": "Coût HT",
   "projectsFieldCostHourly": "Coût HT / h",
   "projectsCostHelper": "La facture du fournisseur ajoute la TVA.",
+  "projectsPerUnit": "Le prix et le coût valent pour une unité.",
   "projectsEntrySale": "{time} × {price} = {total}",
   "projectsEntryCost": "coût {amount}",
   "projectsEntryCostGross": "coût {amount} TTC",
