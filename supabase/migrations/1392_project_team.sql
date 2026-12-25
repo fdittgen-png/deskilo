@@ -41,7 +41,7 @@ update public.project_entries e set worker = m.id from public.members m
    and e.kind in ('Time', 'Event') and e.supplier is null and e.worker is null;
 alter table public.project_entries enable trigger zz_system_columns_stamp;
 
--- restates 1389
+-- restates 1391
 CREATE OR REPLACE FUNCTION public.project_fields_check(w uuid, op text, data jsonb)
  RETURNS void
  LANGUAGE plpgsql
@@ -95,7 +95,7 @@ revoke execute on function public.project_fields_check(uuid, text, jsonb) from p
 comment on function public.project_fields_check(uuid, text, jsonb) is
  'Refuses a project or an entry that cannot be filed, by the name of the field and the reason: DKG11, with the decimals of the currency when an amount has too many. The lead and the rate a project already has may stay after they left the lists. Of a worker it says whether one belongs on that kind of entry; project_work_v1 says who may be named.';
 
--- restates 1389
+-- restates 1391
 CREATE OR REPLACE FUNCTION public.project_overview(w uuid, project uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -153,7 +153,7 @@ revoke execute on function public.project_overview(uuid, uuid) from public, anon
 comment on function public.project_overview(uuid, uuid) is
  'Where a project stands: the hours up to today, sales by how far they are, what is unpaid, the next event that is not done and, only for whoever may manage purchases, cost and margin. Amounts are whole minor units before VAT; only unpaid includes it. Unpaid is what the receivables still expect on the invoices the project''s work is on: an invoice that carries lines of something else as well counts whole. Work on an invoice that was voided or credited whole is in no sum and counted apart; one credited in part stays as it is. The sales count a partner''s work too, also for somebody the list does not show it to. An event without an hour is next for its whole day. For project_work_v1, which checks the right to ask; it writes nothing and takes no lock.';
 
--- restates 1389: 30 of 194 lines change
+-- restates 1391: 30 of 194 lines change
 CREATE OR REPLACE FUNCTION public.project_work_v1(w uuid, op text, data jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
