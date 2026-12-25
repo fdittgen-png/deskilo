@@ -10,10 +10,12 @@
 import 'dart:async';
 
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/core/ui/me_kit/me_entry.dart';
 import 'package:deskilo/features/reservations/domain/my_reservations.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/my_reservations_body.dart';
+import 'package:deskilo/features/reservations/presentation/widgets/my_reservations_narrowing.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:deskilo/features/visits/providers/visits_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -246,6 +248,29 @@ void main() {
     expect(asked.to, DateTime(first.year, first.month, first.day + 60),
         reason: 'the ceiling of 60 days, from the settings, cuts the chosen period');
     expect(repository.asked, hasLength(2), reason: 'a new window is a new read');
+  });
+
+  testWidgets('the period leaves out the year it is where the person reads the time', (tester) async {
+    WorkspaceTime.install('Pacific/Auckland');
+    addTearDown(WorkspaceTime.reset);
+    await pumpApp(
+      tester,
+      Scaffold(
+        body: MyReservationsNarrowing(
+          views: null,
+          filter: const MyReservationsFilter(),
+          period: MyReservationsWindow.fromToday(DateTime(2032), defaultDays: 7, maxDays: 60),
+          businesses: const {},
+          tests: const {},
+        ),
+      ),
+      // the last evening of 2031 in London is New Year's Day in Auckland
+      overrides: [clockProvider.overrideWithValue(FixedClock(DateTime.utc(2031, 12, 31, 22)))],
+      size: const Size(1280, 900),
+    );
+    await tester.pump();
+    expect(find.textContaining('Jan 1'), findsWidgets);
+    expect(find.textContaining('2032'), findsNothing);
   });
 
   testWidgets('a business of test data says so among the businesses, and only on the server it is a test on', (tester) async {

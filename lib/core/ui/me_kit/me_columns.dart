@@ -15,9 +15,11 @@ class MeColumns extends StatelessWidget {
   /// The least a column takes, at the reader's normal size.
   final double least;
 
-  /// What a face, a name and a short line of an entry need, and what one needs that has more to say or to do.
-  static const double entry = 300;
-  static const double wide = 400;
+  /// What a face, a name and a short line of an entry need.
+  static const double entry = 300; // content-fit: a face, a name and a short line stand beside each other
+
+  /// What an entry needs that has more to say or to do.
+  static const double wide = 400; // content-fit: the words of an entry and its button stand on one line
 
   /// How many columns of [least] there are in [room].
   static int fitting(BuildContext context, double room, {double least = entry}) =>

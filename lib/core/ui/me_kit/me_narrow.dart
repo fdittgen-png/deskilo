@@ -98,7 +98,7 @@ class MeNarrowing extends StatelessWidget {
   final bool apart;
 
   /// The room from which on both stand on one line.
-  static const double _together = 720;
+  static const double _together = 720; // content-fit: the views take half of it and leave the other to several businesses
 
   static Widget _padded(Widget child) => Padding(
     padding: const EdgeInsetsDirectional.only(start: MeSpace.s4, end: MeSpace.s2),
