@@ -8,12 +8,14 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/l10n/lexicon.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/state/keeps_shown_people.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../money/providers/activity_words_provider.dart';
 import '../domain/session_roster.dart';
 import '../providers/session_roster_providers.dart';
 import 'session_leader_words.dart';
@@ -43,6 +45,7 @@ class RosterDayList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final key = (workspaceId: workspaceId, day: day, mine: mine);
+    final words = ref.watch(serviceActivityWordsProvider(workspaceId));
     final now = ref.watch(clockProvider).now();
     return AsyncReadBody<List<RosterDaySession>>.part(
       value: ref.watch(rosterDayProvider(key)).shownRead(keep: ref.watch(keepsShownPeopleProvider)),
@@ -59,6 +62,7 @@ class RosterDayList extends ConsumerWidget {
                     session: s,
                     selected: s.id == selected,
                     onOpen: onOpen,
+                    activity: words.named(s.service),
                     // #5255 -- a session the reader leads, still planned and not yet started
                     onSubstitute: mine && s.state == RosterSessionState.scheduled && s.startsAt.isAfter(now)
                         ? () => showSubstituteSheet(context, workspaceId: workspaceId, session: s)
@@ -76,12 +80,16 @@ class _SessionTile extends StatelessWidget {
     required this.session,
     required this.selected,
     required this.onOpen,
+    this.activity,
     this.onSubstitute,
   });
 
   final RosterDaySession session;
   final bool selected;
   final ValueChanged<String>? onOpen;
+
+  /// The activity its service belongs to, for the words; null for none.
+  final ActivityWords? activity;
 
   /// Asks for a substitute; null when the session is not one the reader leads, still to come.
   final VoidCallback? onSubstitute;
@@ -95,6 +103,7 @@ class _SessionTile extends StatelessWidget {
       room: session.room,
       leaders: session.leaders,
       practitioner: session.practitioner,
+      activity: activity,
     );
     void open() => switch (onOpen) {
       final open? => open(session.id),

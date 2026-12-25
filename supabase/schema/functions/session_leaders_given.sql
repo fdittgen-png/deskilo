@@ -49,6 +49,14 @@ begin
     perform public.refuse('DKO01', jsonb_build_object('reason', 'leader_service', 'practitioner_id', v_who),
       'a teacher gives the service');
   end if;
+  select x ->> 'practitioner_id' into v_who from jsonb_array_elements(v_leaders) with ordinality y(x, o)
+   where x ->> 'role' = 'teacher'
+     and public.session_place_refusal(p_workspace_id, p_service_id, (x ->> 'practitioner_id')::uuid) is not null
+   order by o limit 1;
+  if v_who is not null then
+    perform public.refuse('DKO01', jsonb_build_object('reason', 'leader_activity', 'practitioner_id', v_who),
+      'a teacher teaches in the activity of the class');
+  end if;
   return v_leaders;
 end;
 $function$

@@ -192,7 +192,7 @@ Vous voulez que vos collègues puissent vous joindre sur WhatsApp, ou cesser de 
 **Bon à savoir**
 
 - La ligne indique **Non partagé** tant que vous ne l'avez pas renseigné.
-- Qui voit le numéro se règle sous **WhatsApp et e-mail** dans [Qui me voit](help:user.privacy.audiences).
+- Qui voit le numéro se règle sous **Qui peut voir mes coordonnées ?** dans [Qui me voit](help:user.privacy.audiences).
 - La ligne n'apparaît que si votre espace utilise WhatsApp.
 
 **Voir aussi:** [Qui me voit](help:user.privacy.audiences)
@@ -513,8 +513,8 @@ Vous voulez décider, élément par élément, qui voit votre nom, votre présen
 **Étapes**
 
 1. Ouvrez [Confidentialité et compte](app:/me/account) et allez à **Qui me voit**.
-2. Touchez un élément : **À propos de moi**, **Nom et photo**, **Métier et présentation**, **WhatsApp et e-mail**, **Présent sur place aujourd'hui** ou **Qui peut démarrer une conversation avec moi**.
-3. Choisissez un public, par exemple **Personne**, **Membres de mes lieux** ou **Membres de lieux choisis**, cochez des lieux si vous en avez choisi, et touchez **Enregistrer**.
+2. Sous chaque élément se trouvent ses publics : **Nom et photo**, **Métier et présentation**, **Qui peut voir mes coordonnées ?**, **Présent sur place aujourd'hui**, **Qui peut m’écrire ?** et **Mes heures prises**.
+3. Touchez un public, par exemple **Personne** ou **Membres de mes lieux** : il s'applique aussitôt. **Membres de lieux choisis** ouvre la liste de vos lieux ; cochez-en et touchez **Enregistrer**.
 4. Vérifiez **Comment les autres me voient** : votre profil y apparaît tel que chacun d'eux le lit.
 
 **Bon à savoir**
@@ -522,7 +522,7 @@ Vous voulez décider, élément par élément, qui voit votre nom, votre présen
 - Rien n'est public tant que vous ne le choisissez pas.
 - Élargir un public vous demande d'abord de confirmer.
 - **Personnes bloquées**, plus bas, liste les personnes que vous avez bloquées ; elles ne peuvent ni vous voir ni vous joindre, et vous ne pouvez pas les joindre. Touchez **Débloquer** pour annuler.
-- **Toute personne connectée** n'est proposé que pour certains éléments, comme **Nom et photo** et **Métier et présentation**. **WhatsApp et e-mail** et **Présent sur place aujourd'hui** ne vont jamais au-delà de vos propres lieux.
+- **Toute personne connectée** n'est proposé que pour certains éléments, comme **Nom et photo** et **Métier et présentation**. **Qui peut voir mes coordonnées ?** et **Présent sur place aujourd'hui** ne vont jamais au-delà de vos propres lieux.
 
 **Voir aussi:** [Profil public](help:user.privacy.public-profile) · [Qui peut voir mes données](help:user.privacy.visibility)
 

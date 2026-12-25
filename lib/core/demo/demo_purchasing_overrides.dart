@@ -30,6 +30,15 @@ String _approvalSpace(Ref ref) => switch (demoOpenSpace(ref)) {
 
 String _approvalCurrency(Ref ref) => demoOpenSpace(ref).currency;
 
+/// The rooms and the teachers the category [categoryId] of the business [ws] names as an activity, as its sheet left them.
+({Set<String> roomIds, Set<String> practitionerIds}) demoActivityPlaces(Ref ref, String ws, String? categoryId) {
+  final activity = switch (ref.read(serviceCategoryRepositoryProvider)) {
+    final InMemoryServiceCategories all => all.held(ws).where((c) => c.id == categoryId).firstOrNull?.activity,
+    _ => null,
+  };
+  return (roomIds: activity?.roomIds ?? const {}, practitionerIds: activity?.practitionerIds ?? const {});
+}
+
 /// Keep the supplier and purchase readers inside the same Demo fixture: each
 /// space reads its own (#3797), the main space's [purchasing] when [spaces]
 /// names none. [fixture] is the session a visitor's files write into; without

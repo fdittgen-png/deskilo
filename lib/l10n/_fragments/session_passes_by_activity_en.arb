@@ -1,0 +1,11 @@
+{
+  "@@locale": "en",
+  "sessionPassesSeveralActivities": "Several activities",
+  "@sessionPassesSeveralActivities": {
+    "description": "Heading over the passes that are for more than one activity of the business, such as yoga and languages"
+  },
+  "sessionPassesAllActivities": "All activities",
+  "@sessionPassesAllActivities": {
+    "description": "Heading over the passes that are for everything the business gives"
+  }
+}

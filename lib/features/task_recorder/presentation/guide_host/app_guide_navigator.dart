@@ -28,7 +28,7 @@ class AppGuideNavigator implements GuideNavigator {
 
   @override
   bool isOpen(String page) =>
-      _router.state.uri.toString() == page ||
+      isAtGuideAddress(_router.state, page) ||
       isPagePattern(page) && isOnGuidePage(_router.state, page);
 
   @override

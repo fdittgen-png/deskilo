@@ -391,7 +391,7 @@ Usted quiere escribir a alguien nuevo, o a varias personas a la vez.
 
 **Conviene saber**
 
-- Encuentra a las personas que han elegido ser localizables: cada persona decide en **Quién puede iniciar una conversación conmigo**.
+- Encuentra a las personas que han elegido ser localizables: cada persona decide en **¿Quién puede escribirme?**.
 - En un grupo, toque su nombre para ver los miembros; un administrador puede añadir o quitar personas, cambiarle el nombre o permitir que solo escriban los administradores (**Solo los admins pueden escribir**). Cualquiera puede **Salir del grupo**.
 - Un mensaje largo está limitado a 4000 caracteres.
 - Un espacio aparece una sola vez. Si usted solo comparte su lado de prueba, su nombre lleva la marca **DEV**, igual que cada conversación dentro de él.
@@ -415,7 +415,7 @@ Alguien de quien usted no eligió recibir noticias le ha escrito, y usted decide
 **Conviene saber**
 
 - La página lo dice claramente: estas personas están fuera de aquellas por las que usted eligió ser localizable, y no se les informa de lo que usted decida.
-- Quién puede escribirle primero se fija en [Privacidad y cuenta](app:/me/account), en **Quién puede iniciar una conversación conmigo**.
+- Quién puede escribirle primero se fija en [Privacidad y cuenta](app:/me/account), en **¿Quién puede escribirme?**.
 
 **Véase también:** [Bloquear a alguien](help:user.collaborate.block) · [Quién puede ver mis datos](help:user.privacy.visibility)
 
@@ -531,7 +531,7 @@ Usted quiere que las personas ajenas a sus espacios puedan leer unas palabras so
 
 **Conviene saber**
 
-- Cualquiera que tenga el enlace, con sesión iniciada o no, lee su nombre. Su profesión y su presentación solo aparecen mientras **Sobre mí** se muestre a **Cualquiera con sesión iniciada**. Los datos de contacto, la presencia y los espacios siguen siendo privados.
+- Cualquiera que tenga el enlace, con sesión iniciada o no, lee su nombre. Su profesión y su presentación solo aparecen mientras **Profesión y biografía** se muestre a **Cualquiera con sesión iniciada**. Los datos de contacto, la presencia y los espacios siguen siendo privados.
 - Un enlace a un perfil retirado o desconocido dice **Este perfil no es público.**
 - **Cómo me ven los demás** muestra una vista previa de lo que ve cada público.
 

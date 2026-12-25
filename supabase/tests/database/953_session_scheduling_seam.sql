@@ -138,7 +138,7 @@ select is((select count(*)::int from public.session_given_by(pg_temp.u(799))), 0
 -- ── one place for the hours, and no client's to call ──
 select is((select string_agg(p.proname, ', ' order by p.proname) from pg_proc p
             where p.pronamespace = 'public'::regnamespace and p.prosrc ~ '\msession_practitioner_hours\M'),
-          'session_practitioner_open, session_practitioner_save_v1, workspace_setup_status',
+          'session_practitioner_save_v1, session_practitioner_ways, workspace_setup_status',
           'the hours are saved by the practitioner''s save, counted by the setup status and computed in one function');
 select is((select count(*)::int from pg_proc p
             cross join unnest(array['anon', 'authenticated']) r

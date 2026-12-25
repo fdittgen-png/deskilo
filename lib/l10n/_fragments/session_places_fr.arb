@@ -1,0 +1,13 @@
+{
+  "sessionEngagementPlace": "Salles et horaires",
+  "sessionEngagementHoursNone": "Pas d’horaires propres : ceux de l’intervenant s’appliquent.",
+  "sessionEngagementOwnRooms": "salles propres",
+  "sessionEngagementOwnHours": "horaires propres",
+  "refusalSessionEngagementRooms": "Une salle de cet engagement n’est plus utilisée ici. Choisissez à nouveau ses salles.",
+  "refusalSessionEngagementHours": "Les horaires de cet engagement se chevauchent ou finissent avant de commencer.",
+  "refusalSessionRoomActivity": "Cette salle ne fait pas partie des salles de cette activité.",
+  "refusalSessionPractitionerActivity": "Cet intervenant n’enseigne pas dans cette activité.",
+  "refusalSessionRoomEngagement": "L’engagement de cet intervenant ne vaut pas pour cette salle.",
+  "refusalSessionLeaderActivity": "L’un des enseignants n’enseigne pas dans cette activité. Nommez-le organisateur, ou ajoutez-le à l’activité.",
+  "refusalSessionDoesNotFit": "L’heure, la salle ou l’intervenant ne convient pas ici. Choisissez autre chose."
+}

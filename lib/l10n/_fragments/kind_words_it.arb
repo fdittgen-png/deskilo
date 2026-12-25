@@ -43,5 +43,25 @@
   "wordingKindDefaultLabel": "Parola del suo tipo di attività",
   "@wordingKindDefaultLabel": {
     "description": "#3641 the wording editor: the word the business kind gives a term, shown under it in place of the product's"
-  }
+  },
+  "sessionVariantNameLanguages": "Scuola di lingue",
+  "sessionVariantNameTutoring": "Ripetizioni",
+  "sessionVariantNameMusic": "Scuola di musica",
+  "sessionVariantNameDance": "Scuola di danza",
+  "sessionVariantNameFitness": "Fitness e allenamento personale",
+  "sessionVariantNameMartialArts": "Scuola di arti marziali",
+  "sessionVariantNameArtCraft": "Laboratorio d’arte e artigianato",
+  "sessionVariantNameCooking": "Scuola di cucina",
+  "sessionVariantNameDrivingTheory": "Lezioni di teoria per la patente",
+  "sessionVariantNameTherapy": "Studio di terapia",
+  "sessionVariantNamePhysiotherapy": "Studio di fisioterapia",
+  "sessionVariantNameOsteopathy": "Studio di osteopatia",
+  "sessionVariantNameCoaching": "Coaching",
+  "sessionVariantNameNutrition": "Consulenza nutrizionale",
+  "sessionVariantNameSpeechTherapy": "Studio di logopedia",
+  "sessionVariantNameHair": "Parrucchiere",
+  "sessionVariantNameBeauty": "Centro estetico",
+  "sessionVariantNameNails": "Studio per unghie",
+  "sessionVariantNameBarber": "Barbiere",
+  "sessionVariantNameMassage": "Studio di massaggi"
 }

@@ -300,29 +300,38 @@
    "persona": "owner",
    "fresh": true,
    "view": "phone",
-   "full": true,
    "id": "user-collaborate-me-privacy",
    "shows": "Me: who sees me, public profile and blocked people",
    "steps": [
     {
      "hash": "#/me/account",
      "wait": 5000
+    },
+    {
+     "show": "@publicProfileTitle"
     }
    ],
-   "clip": false,
+   "full": false,
    "parts": [
     {
      "id": "public-profile",
-     "from": "@visibilityReachability",
-     "to": "@blockedPeopleTitle"
+     "from": "@publicProfileTitle",
+     "below": "@visibilityHomePlain",
+     "pad": 6
     },
     {
      "id": "blocked",
+     "steps": [
+      {
+       "show": "@blockedPeopleTitle"
+      }
+     ],
      "from": "@blockedPeopleTitle",
-     "to": "@privacyTitle",
-     "pad": 0
+     "below": "@blockedPeopleTitle",
+     "pad": 6
     }
-   ]
+   ],
+   "clip": false
   },
   {
    "persona": "owner",
