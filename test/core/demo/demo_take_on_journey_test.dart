@@ -202,6 +202,9 @@ void main() {
       );
       final names = {for (final i in await container.read(stockItemsProvider(ws).future)) i.id: i.name};
       expect(names[items.first.recordId], 'Folding chair');
+      final listed = (await container.read(stockRegistryProvider).page(ws)).rows;
+      final chair = listed.singleWhere((row) => row.itemId == items.first.recordId);
+      expect((chair.priceCents, chair.barcode), (4500, 'CHAIR-01'), reason: 'the list shows what the file said');
 
       final before = (await container.read(stockTraceReaderProvider).valuation(ws)).knownTotalMinor;
       final shelves = await _bring(container, ws, TakeOnKind.stock, await example(TakeOnKind.stock));
