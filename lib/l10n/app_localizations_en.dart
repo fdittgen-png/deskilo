@@ -12336,6 +12336,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get countryNameUS => 'United States';
 
   @override
+  String countrySummaryInvoicesOnly(String country) {
+    return '$country: invoices are ready here. Ask your tax adviser about the VAT return and e-invoices; the app writes neither for this country yet.';
+  }
+
+  @override
+  String countrySummaryNoVatReturn(String country) {
+    return '$country: invoices and e-invoices are ready here. There is no VAT return.';
+  }
+
+  @override
+  String countrySummaryOwnReturn(String country) {
+    return '$country: invoices and e-invoices are ready here. You fill in the VAT return on the tax office\'s own site.';
+  }
+
+  @override
+  String countrySummaryReady(String country) {
+    return '$country: invoices, e-invoices and the VAT return are ready here. You send the return to the tax office yourself.';
+  }
+
+  @override
   String countryUnknownRecovery(String code) {
     return 'This workspace\'s country ($code) is not in this app\'s list. The details that depend on it are not offered: choose the country in the workspace settings.';
   }
@@ -12531,17 +12551,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String coverageCatalogueOnly(String operation, String country) {
-    return '$operation: catalogue only. $country is in the catalogue, but no module of it is installed. Check each obligation with your tax adviser.';
+    return '$operation: the app does not do this for $country yet. Ask your tax adviser what you have to do.';
   }
 
   @override
   String coverageNeedsSetup(String operation, String subject) {
-    return '$operation: needs setup. $subject is installed and not configured in this space. Enter its details in the e-invoicing platform settings.';
+    return '$operation: the app can do this ($subject), but the details it needs are missing. Enter them in the e-invoicing platform settings.';
   }
 
   @override
   String coverageNotApplicable(String operation, String country) {
-    return '$operation: not applicable. The rule does not apply in $country.';
+    return '$operation: this does not apply in $country. There is nothing for you to do.';
   }
 
   @override
@@ -12560,10 +12580,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coverageOpDocumentFormat => 'Invoice document format';
 
   @override
-  String get coverageOpEinvoiceGeneration => 'E-invoice file';
+  String get coverageOpEinvoiceGeneration => 'E-invoice';
 
   @override
-  String get coverageOpEinvoiceTransmission => 'E-invoice transmission';
+  String get coverageOpEinvoiceTransmission => 'Sending e-invoices';
 
   @override
   String get coverageOpFiscalCounterSale =>
@@ -12577,67 +12597,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String coverageQualified(String operation, String subject) {
-    return '$operation: qualified. It follows $subject, and its acceptance is recorded.';
+    return '$operation: the app can do this ($subject), and it has been confirmed.';
   }
 
   @override
   String coverageStale(String operation, String subject) {
-    return '$operation: stale. The recorded proof no longer matches $subject. Check the result before you rely on it.';
+    return '$operation: the app can do this ($subject). It was confirmed once and has changed since, so check the result before you rely on it.';
   }
 
   @override
-  String get coverageSubjectCounterRegistry => 'the server\'s till registry';
+  String get coverageSubjectCounterRegistry => 'the till rules of your country';
 
   @override
   String coverageTestOnly(String operation, String subject) {
-    return '$operation: test only. It follows $subject; it is tested here, and no acceptance is recorded. Check the result before you rely on it.';
+    return '$operation: the app can do this ($subject). Nobody official has confirmed it yet, so check the result before you rely on it.';
   }
 
   @override
   String coverageUnavailable(String operation, String country) {
-    return '$operation: unavailable. $country asks for it, and nothing installed here carries it. Use the authority\'s or a provider\'s own service for it.';
+    return '$operation: $country has rules for it that the app does not meet yet. Use the service of the tax office or of another provider.';
   }
 
   @override
   String coverageUnknown(String operation, String country) {
-    return '$operation: unknown. Nothing here says whether $country requires it, which does not make it optional. Check the obligation with your tax adviser.';
+    return '$operation: nothing here says whether $country asks for it. Ask your tax adviser; do not take it as optional.';
   }
 
   @override
   String coverageVatFilingCatalogueOnly(String country) {
-    return 'VAT return file: catalogue only. $country is in the catalogue, but no module of it is installed: nothing country-specific is written. Check each obligation with your tax adviser.';
+    return 'VAT return: the app writes none for $country. Ask your tax adviser what you have to file.';
   }
 
   @override
   String coverageVatFilingNeedsSetup(String country) {
-    return 'VAT return file: needs setup. Complete the legal identity the return file of $country asks for.';
+    return 'VAT return: the app writes it once the legal details of your business are complete. Fill in what $country asks for.';
   }
 
   @override
   String coverageVatFilingNotApplicable(String country) {
-    return 'VAT return file: not applicable. $country taxes sales, not value added: no VAT return file applies.';
+    return 'VAT return: there is none. $country taxes sales, not value added. Ask your tax adviser which sales tax returns you have to file.';
   }
 
   @override
   String get coverageVatFilingQualified =>
-      'VAT return file: qualified. Its acceptance by the authority is recorded.';
+      'VAT return: the app writes it, and the tax office has accepted one from this app. You send it yourself.';
 
   @override
   String get coverageVatFilingStale =>
-      'VAT return file: stale. The recorded proof no longer matches the file written here. Check the file before you file it.';
+      'VAT return: the app writes it. The tax office accepted one from this app, but the return has changed since, so read it through before you send it.';
 
   @override
   String get coverageVatFilingTestOnly =>
-      'VAT return file: test only. It is tested here, and no acceptance by the authority is recorded. Check the file before you file it.';
+      'VAT return: the app writes it. The tax office has not confirmed one from this app yet, so read it through before you send it.';
 
   @override
   String coverageVatFilingUnavailable(String country) {
-    return 'VAT return file: unavailable. No installed module writes the return file of $country, although its VAT rates are known. Prepare the return below and file it on the authority\'s own portal.';
+    return 'VAT return: the app works out the figures; you fill in the form of $country on the tax office\'s own site.';
   }
 
   @override
   String coverageVatFilingUnknown(String country) {
-    return 'VAT return file: unknown. The tax reference states no VAT rule for $country, so whether a return is due is not known here. Check the obligation with your tax adviser.';
+    return 'VAT return: nothing here says whether $country asks for one. Ask your tax adviser; do not take it as optional.';
   }
 
   @override

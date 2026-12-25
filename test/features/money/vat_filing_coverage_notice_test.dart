@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #5116 -- the VAT returns say what the country's return file is in this build and what to do next: a writer tested
-// only here says no acceptance is recorded, a country with no writer says where the return goes, and a country with
-// no installed module says it is in the catalogue only.
+// #5116 -- the VAT returns say what the country's return file is in this build and what to do next: a return
+// the app writes says that no tax office has confirmed one yet, a country whose return it only works out says where to
+// fill it in, and a country it writes nothing for says whom to ask.
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
@@ -44,7 +44,7 @@ String _text(WidgetTester tester) => tester
 void main() {
   testWidgets('a French space reads a writer tested here, with no acceptance recorded', (tester) async {
     await _pump(tester, 'FR');
-    expect(_text(tester), allOf(contains('test only'), contains('no acceptance'), isNot(contains('vat_filing'))));
+    expect(_text(tester), allOf(contains('the app writes it'), contains('has not confirmed'), isNot(contains('vat_filing'))));
   });
 
   testWidgets('what period and what basis a declaration covers are facts, not errors', (tester) async {
@@ -54,13 +54,13 @@ void main() {
     }
   });
 
-  testWidgets('an Irish space reads that no module writes its return, and where to file it', (tester) async {
+  testWidgets('an Irish space reads that it fills in its return itself, and where', (tester) async {
     await _pump(tester, 'IE');
-    expect(_text(tester), allOf(contains('unavailable'), contains("authority's own portal")));
+    expect(_text(tester), allOf(contains('the form of Ireland'), contains("the tax office's own site")));
   });
 
-  testWidgets('a Belgian space reads that its country is in the catalogue only', (tester) async {
+  testWidgets('a Belgian space reads that the app writes no return, and whom to ask', (tester) async {
     await _pump(tester, 'BE');
-    expect(_text(tester), allOf(contains('catalogue only'), contains('BE')));
+    expect(_text(tester), allOf(contains('none for Belgium'), contains('tax adviser')));
   });
 }

@@ -18535,6 +18535,30 @@ abstract class AppLocalizations {
   /// **'United States'**
   String get countryNameUS;
 
+  /// The one sentence beside a country being chosen (setup, Add house): the app does only the invoices. The placeholder is the country's name, first and with a colon so that no article is needed
+  ///
+  /// In en, this message translates to:
+  /// **'{country}: invoices are ready here. Ask your tax adviser about the VAT return and e-invoices; the app writes neither for this country yet.'**
+  String countrySummaryInvoicesOnly(String country);
+
+  /// The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice and the country has no VAT return. The placeholder is the country's name, first and with a colon so that no article is needed
+  ///
+  /// In en, this message translates to:
+  /// **'{country}: invoices and e-invoices are ready here. There is no VAT return.'**
+  String countrySummaryNoVatReturn(String country);
+
+  /// The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice, the VAT return is filled in on the official site. The placeholder is the country's name, first and with a colon so that no article is needed
+  ///
+  /// In en, this message translates to:
+  /// **'{country}: invoices and e-invoices are ready here. You fill in the VAT return on the tax office\'s own site.'**
+  String countrySummaryOwnReturn(String country);
+
+  /// The one sentence beside a country being chosen (setup, Add house): the app does the VAT return and the e-invoice. The placeholder is the country's name, first and with a colon so that no article is needed
+  ///
+  /// In en, this message translates to:
+  /// **'{country}: invoices, e-invoices and the VAT return are ready here. You send the return to the tax office yourself.'**
+  String countrySummaryReady(String country);
+
   /// #5115 a setting that depends on the workspace's country, whose stored code the app does not list; code is the stored value as is
   ///
   /// In en, this message translates to:
@@ -18826,19 +18850,19 @@ abstract class AppLocalizations {
   /// #5305 country coverage of an operation: the country is in the catalogue with no installed module. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
   ///
   /// In en, this message translates to:
-  /// **'{operation}: catalogue only. {country} is in the catalogue, but no module of it is installed. Check each obligation with your tax adviser.'**
+  /// **'{operation}: the app does not do this for {country} yet. Ask your tax adviser what you have to do.'**
   String coverageCatalogueOnly(String operation, String country);
 
   /// #5305 country coverage of an operation: the connector is installed and this space has not configured it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
   ///
   /// In en, this message translates to:
-  /// **'{operation}: needs setup. {subject} is installed and not configured in this space. Enter its details in the e-invoicing platform settings.'**
+  /// **'{operation}: the app can do this ({subject}), but the details it needs are missing. Enter them in the e-invoicing platform settings.'**
   String coverageNeedsSetup(String operation, String subject);
 
   /// #5305 country coverage of an operation: the rule does not apply in the country. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
   ///
   /// In en, this message translates to:
-  /// **'{operation}: not applicable. The rule does not apply in {country}.'**
+  /// **'{operation}: this does not apply in {country}. There is nothing for you to do.'**
   String coverageNotApplicable(String operation, String country);
 
   /// The operation name in a country coverage notice: the export to the accountant
@@ -18874,13 +18898,13 @@ abstract class AppLocalizations {
   /// #5305 the operation name in a country coverage notice
   ///
   /// In en, this message translates to:
-  /// **'E-invoice file'**
+  /// **'E-invoice'**
   String get coverageOpEinvoiceGeneration;
 
   /// #5305 the operation name in a country coverage notice
   ///
   /// In en, this message translates to:
-  /// **'E-invoice transmission'**
+  /// **'Sending e-invoices'**
   String get coverageOpEinvoiceTransmission;
 
   /// #5305 the operation name in a country coverage notice: a sale at the till where a fiscal register is required
@@ -18904,85 +18928,85 @@ abstract class AppLocalizations {
   /// #5305 country coverage of an operation: a per-country record confirms it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
   ///
   /// In en, this message translates to:
-  /// **'{operation}: qualified. It follows {subject}, and its acceptance is recorded.'**
+  /// **'{operation}: the app can do this ({subject}), and it has been confirmed.'**
   String coverageQualified(String operation, String subject);
 
   /// #5305 country coverage of an operation: the recorded proof no longer matches. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
   ///
   /// In en, this message translates to:
-  /// **'{operation}: stale. The recorded proof no longer matches {subject}. Check the result before you rely on it.'**
+  /// **'{operation}: the app can do this ({subject}). It was confirmed once and has changed since, so check the result before you rely on it.'**
   String coverageStale(String operation, String subject);
 
   /// #5305 what a till cell rests on, inserted as subject in the coverage sentences
   ///
   /// In en, this message translates to:
-  /// **'the server\'s till registry'**
+  /// **'the till rules of your country'**
   String get coverageSubjectCounterRegistry;
 
   /// #5305 country coverage of an operation: installed and tested; no acceptance recorded. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
   ///
   /// In en, this message translates to:
-  /// **'{operation}: test only. It follows {subject}; it is tested here, and no acceptance is recorded. Check the result before you rely on it.'**
+  /// **'{operation}: the app can do this ({subject}). Nobody official has confirmed it yet, so check the result before you rely on it.'**
   String coverageTestOnly(String operation, String subject);
 
   /// #5305 country coverage of an operation: the obligation is known and nothing installed carries it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
   ///
   /// In en, this message translates to:
-  /// **'{operation}: unavailable. {country} asks for it, and nothing installed here carries it. Use the authority\'s or a provider\'s own service for it.'**
+  /// **'{operation}: {country} has rules for it that the app does not meet yet. Use the service of the tax office or of another provider.'**
   String coverageUnavailable(String operation, String country);
 
   /// #5305 country coverage of an operation: nothing says whether the obligation exists; never optional. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
   ///
   /// In en, this message translates to:
-  /// **'{operation}: unknown. Nothing here says whether {country} requires it, which does not make it optional. Check the obligation with your tax adviser.'**
+  /// **'{operation}: nothing here says whether {country} asks for it. Ask your tax adviser; do not take it as optional.'**
   String coverageUnknown(String operation, String country);
 
-  /// #5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country's name
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: catalogue only. {country} is in the catalogue, but no module of it is installed: nothing country-specific is written. Check each obligation with your tax adviser.'**
+  /// **'VAT return: the app writes none for {country}. Ask your tax adviser what you have to file.'**
   String coverageVatFilingCatalogueOnly(String country);
 
-  /// #5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country code
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country's name
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: needs setup. Complete the legal identity the return file of {country} asks for.'**
+  /// **'VAT return: the app writes it once the legal details of your business are complete. Fill in what {country} asks for.'**
   String coverageVatFilingNeedsSetup(String country);
 
-  /// #5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country code
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country's name
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: not applicable. {country} taxes sales, not value added: no VAT return file applies.'**
+  /// **'VAT return: there is none. {country} taxes sales, not value added. Ask your tax adviser which sales tax returns you have to file.'**
   String coverageVatFilingNotApplicable(String country);
 
   /// #5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer.
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: qualified. Its acceptance by the authority is recorded.'**
+  /// **'VAT return: the app writes it, and the tax office has accepted one from this app. You send it yourself.'**
   String get coverageVatFilingQualified;
 
   /// #5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module.
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: stale. The recorded proof no longer matches the file written here. Check the file before you file it.'**
+  /// **'VAT return: the app writes it. The tax office accepted one from this app, but the return has changed since, so read it through before you send it.'**
   String get coverageVatFilingStale;
 
   /// #5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded.
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: test only. It is tested here, and no acceptance by the authority is recorded. Check the file before you file it.'**
+  /// **'VAT return: the app writes it. The tax office has not confirmed one from this app yet, so read it through before you send it.'**
   String get coverageVatFilingTestOnly;
 
-  /// #5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country code
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country's name
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: unavailable. No installed module writes the return file of {country}, although its VAT rates are known. Prepare the return below and file it on the authority\'s own portal.'**
+  /// **'VAT return: the app works out the figures; you fill in the form of {country} on the tax office\'s own site.'**
   String coverageVatFilingUnavailable(String country);
 
-  /// #5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country code
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country's name
   ///
   /// In en, this message translates to:
-  /// **'VAT return file: unknown. The tax reference states no VAT rule for {country}, so whether a return is due is not known here. Check the obligation with your tax adviser.'**
+  /// **'VAT return: nothing here says whether {country} asks for one. Ask your tax adviser; do not take it as optional.'**
   String coverageVatFilingUnknown(String country);
 
   /// #2562 C2c Create: an enrolled server that accepts new spaces

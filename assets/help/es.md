@@ -9779,7 +9779,7 @@ Usted quiere probar sin consecuencias y después llevar el espacio real. Un espa
 
 **Público:** Propietario
 
-Usted quiere una ventaja inicial sin quedar atado a las decisiones de otros. Donde se reservan plazas, la pantalla **Su plano** muestra cada plano como una imagen. **Plano vacío** va primero y es el que está elegido: consérvelo para dibujar sus propias salas, o toque un plano ya preparado como *Un pequeño espacio de coworking*. A un negocio sin plazas no se le pide ningún plano.
+Usted quiere una ventaja inicial sin quedar atado a las decisiones de otros. Donde se reservan plazas, la pantalla **Su plano** muestra cada plano como una imagen. **Plano vacío** va primero y es el que está elegido: consérvelo para dibujar sus propias salas, o toque un plano ya preparado como *Un pequeño espacio*. A un negocio sin plazas no se le pide ningún plano.
 
 ![](assets/help/images/setup-before-template.es.b03cfc0ae.jpg)
 
@@ -9787,7 +9787,7 @@ Usted quiere una ventaja inicial sin quedar atado a las decisiones de otros. Don
 
 | Plantilla | Qué configura |
 |---|---|
-| Un pequeño espacio de coworking | Dos plantas, cuatro mesas, ocho asientos y nada más: lo justo para reservar, escanear y explorar desde el primer minuto. |
+| Un pequeño espacio | Dos plantas, cuatro mesas, ocho asientos y nada más: lo justo para reservar, escanear y explorar desde el primer minuto. |
 | Association de coworking (France) | Medias jornadas de 7:00 a 13:00 y de 13:00 a 19:00, de lunes a viernes, días festivos, membresías al 50 % y al 100 %, dos bonos prepago de medias jornadas (10 y 20), roles de junta (tesorero, secretario, responsable de sala), un calendario para las validaciones y dos plantas listas para reservar. También fija el idioma del espacio en francés y el régimen de IVA en *no sujeto al IVA*; solo se renombran tres palabras (Place, Étage, Réservations). El nombre de la plantilla es francés en todos los idiomas de la aplicación. |
 
 **Conviene saber**
@@ -10255,7 +10255,7 @@ Un nivel es un paso dentro de un proceso; un complemento es una capacidad que ac
 
 **Público:** Propietario
 
-Usted gestiona un puñado de mesas o salas que la gente reserva, y nada más por ahora. Cree el espacio y, en **Su plano**, conserve **Plano vacío** o elija «Un pequeño espacio de coworking»: dos plantas, cuatro mesas y ocho asientos, lo justo para reservar, escanear y explorar.
+Usted gestiona un puñado de mesas o salas que la gente reserva, y nada más por ahora. Cree el espacio y, en **Su plano**, conserve **Plano vacío** o elija «Un pequeño espacio»: dos plantas, cuatro mesas y ocho asientos, lo justo para reservar, escanear y explorar.
 
 La plantilla no fija ninguna función, de modo que el espacio tiene exactamente las 45 funciones Esenciales de [Esencial y Plataforma](help:setup.features.tiers). No se activa nada más. Para este perfil, deje el resto como está:
 

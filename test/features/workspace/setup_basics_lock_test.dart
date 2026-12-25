@@ -128,6 +128,10 @@ void main() {
   testWidgets('the country being chosen says what its filing and e-invoicing '
       'can do here, before it is saved', (tester) async {
     await _open(tester, moneyRecorded: false);
+    expect(find.byKey(const ValueKey('country-summary-ready')), findsOneWidget);
+    expect(find.byType(CoverageNotice), findsNothing, reason: 'one sentence until the person asks for more');
+    await tester.tap(find.byKey(const ValueKey('country-summary-toggle')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('coverage-notices-FR')), findsOneWidget);
     expect(
       find.byType(CoverageNotice),

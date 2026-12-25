@@ -2,7 +2,8 @@
 -- risk: transforming
 -- apps: additive
 -- (one table, one column, one built-in category; four new functions for apps, helpers; the functions that write on a
---  movement patched; bank_line_left_cents, bank_line_is_spread, bank_line_status and bank_line_is_unmapped restated)
+--  movement patched; bank_line_left_cents, bank_line_is_spread, bank_line_status, bank_line_is_unmapped and
+--  bank_statements_v1 restated)
 --
 -- A movement of the bank is booked as a cost or as an income where it is seen, without a bill or an invoice.
 --   book_bank_line_v1 books what is left of a movement: a bank charge of 18.90 as a cost of a category, with the input tax
@@ -13,6 +14,8 @@
 --   The charge of a bank and the fee it kept follow the same limit, its default included.
 -- A movement can be marked "to clarify" (set_aside_bank_line_v1, kind to_clarify): it keeps its note and stays open.
 -- bank_line_last_time_v1 reads what an earlier movement like an open one ended as. It books nothing.
+-- The list of statements (bank_statements_v1) counts what is to do from sums (bank_statement_counts), so three years of
+-- movements open like one month. No figure of it changes.
 --
 -- An app of the last release reads a movement that carries an entry as reconciled or matched. Its undoing meets DKB01, and
 -- the ends that would take the whole movement refuse. A movement to clarify is open to it, with every end it knows.
@@ -166,6 +169,87 @@ returns text language sql stable security definer set search_path = public as $f
 $fn$;
 revoke execute on function public.bank_line_status(public.bank_statement_lines) from public, anon;
 
+-- How many movements each statement of the business [p_workspace_id] holds, and how many of them are still to do: open, to
+-- review, or with money left over by the customers it was given to.
+-- It says for every movement what bank_line_status and bank_line_left_cents say for one, but reads each kind of record
+-- once for all of them: a list of statements counts every movement ever imported. A new way to settle a movement goes into
+-- both; the pgTAP file of the statement counts compares them movement by movement.
+create or replace function public.bank_statement_counts(p_workspace_id uuid)
+returns table (statement_id uuid, lines bigint, open bigint)
+language sql stable security definer set search_path = public as $fn$
+  with moved as materialized (
+    select l.id, l.statement_id, l.amount_cents, l.state, l.payment_ledger_id, l.outgoing_payment_id, l.invoice_id,
+           -- set aside, a payout or a duplicate, and no payment on it: its own row says that nothing is to do
+           l.payment_ledger_id is not null or l.state in ('open', 'review') as asked
+      from public.bank_statements s join public.bank_statement_lines l on l.statement_id = s.id
+     where s.workspace_id = p_workspace_id
+  ), firsts as (
+    -- the payment a movement names itself: one of a customer for money in, one to a supplier or a member for money out
+    select m.id, le.amount_cents::bigint as cents from moved m join public.ledger_entries le on le.id = m.payment_ledger_id
+     union all
+    select m.id, p.amount_cents from moved m join public.outgoing_payments p on p.id = m.outgoing_payment_id
+  ), others as (
+    -- the payments beside it
+    select r.line_id, sum(le.amount_cents)::bigint as cents
+      from public.bank_line_receipts r join public.ledger_entries le on le.id = r.payment_ledger_id
+     where r.line_id in (select id from moved where asked and amount_cents > 0) group by r.line_id
+     union all
+    select b.line_id, sum(b.amount_cents)::bigint from public.bank_line_payments b
+     where b.line_id in (select id from moved where asked and amount_cents < 0) group by b.line_id
+  ), refunds as (
+    select r.line_id, sum(r.amount_cents)::bigint as cents from public.purchase_supplier_refunds r
+     where r.line_id in (select id from moved where asked and amount_cents > 0) group by r.line_id
+  ), booked as (
+    -- the entries that stand: an income of money in and a cost of money out take their amount, a fee gives it
+    select e.line_id, sum(case when (e.direction = 'income') = (m.amount_cents > 0) then e.amount_cents else -e.amount_cents end)::bigint as cents
+      from public.bank_line_entries e join moved m on m.id = e.line_id
+     where m.asked and e.undoes_entry_id is null
+       and not exists (select 1 from public.bank_line_entries u where u.undoes_entry_id = e.id) group by e.line_id
+  ), summed as (
+    select m.*, b.line_id is not null as has_entry, coalesce(r.cents, 0) as refunded,
+           abs(m.amount_cents) - coalesce(f.cents, 0) - coalesce(o.cents, 0) - coalesce(r.cents, 0) - coalesce(b.cents, 0) as left_cents
+      from moved m
+      left join firsts f on f.id = m.id
+      left join others o on o.line_id = m.id
+      left join refunds r on r.line_id = m.id
+      left join booked b on b.line_id = m.id
+  )
+  select x.statement_id, count(*), count(*) filter (where x.asked and case
+           -- given to customers: it is to do as long as money is left over, for that is nobody's credit
+           when x.payment_ledger_id is not null then x.left_cents > 0
+           when x.outgoing_payment_id is not null or (x.amount_cents < 0 and x.has_entry) then x.left_cents > 0
+           -- money out that names a credit note paid it back
+           when x.amount_cents < 0 then x.invoice_id is null
+           when x.refunded >= x.amount_cents then false
+           else x.state = 'review' or x.left_cents > 0 end)
+    from summed x group by x.statement_id;
+$fn$;
+revoke execute on function public.bank_statement_counts(uuid) from public, anon, authenticated;
+
+-- The statements of a business, the newest first, each with its movements and how many are still to do.
+-- restates 1377
+create or replace function public.bank_statements_v1(p_workspace_id uuid)
+returns jsonb language plpgsql stable security definer set search_path = public as $fn$
+begin
+  perform public.bank_import_actor(p_workspace_id, 'read');
+  return coalesce((
+    select jsonb_agg(jsonb_build_object(
+      'id', s.id, 'format', s.format, 'account', s.account, 'currency', s.currency,
+      'statement_ref', s.statement_ref, 'file_name', s.file_name,
+      'source_sha256', s.source_sha256,
+      'period_from', s.period_from, 'period_to', s.period_to,
+      'opening_cents', s.opening_cents, 'closing_cents', s.closing_cents,
+      'imported_at', s.imported_at,
+      -- A customer's payment without an invoice waits in the list of the invoices, not here.
+      'lines', coalesce(c.lines, 0), 'open', coalesce(c.open, 0))
+      order by s.period_to desc, s.imported_at desc)
+      from public.bank_statements s left join public.bank_statement_counts(p_workspace_id) c on c.statement_id = s.id
+     where s.workspace_id = p_workspace_id), '[]'::jsonb);
+end;
+$fn$;
+revoke execute on function public.bank_statements_v1(uuid) from public, anon;
+grant execute on function public.bank_statements_v1(uuid) to authenticated;
+
 -- The name of the member who wrote a record of a movement, empty when none is known.
 create or replace function public.bank_line_by_name(p_member_id uuid)
 returns text language sql stable security definer set search_path = public as $fn$
@@ -204,7 +288,9 @@ declare
   v_cost boolean;
   v_amount bigint;
   v_costs bigint;
-  v_category record;
+  -- plain variables, not a record: the insert below names them for an income too, which never reads a category
+  v_category_id uuid;
+  v_category text := '';
   v_vat jsonb;
   v_net bigint;
   v_deductible bigint := 0;
@@ -269,7 +355,7 @@ begin
 
   v_net := v_amount;
   if v_cost then
-    select * into v_category from public.expense_category_resolve(v_ws, p_category_id, null, null);
+    select c.category_id, c.snapshot into v_category_id, v_category from public.expense_category_resolve(v_ws, p_category_id, null, null) c;
     if p_vat_rate_id is not null then
       v_vat := public.expense_vat_payload(v_ws, jsonb_build_object('vat_rate_id', p_vat_rate_id));
       select s.net_cents, s.deductible_cents into v_net, v_deductible
@@ -294,8 +380,7 @@ begin
 
   insert into public.bank_line_entries (workspace_id, line_id, direction, amount_cents, category_id, category, vat_rate_id,
     vat_percent, net_cents, tax_cents, deductible_cents, entry_day, note, request_id, actor_member_id)
-  values (v_ws, v_line.id, case when v_cost then 'cost' else 'income' end, v_amount, case when v_cost then v_category.category_id end,
-    case when v_cost then v_category.snapshot else '' end, p_vat_rate_id, (v_vat ->> 'percent')::numeric, v_net, v_amount - v_net,
+  values (v_ws, v_line.id, case when v_cost then 'cost' else 'income' end, v_amount, v_category_id, v_category, p_vat_rate_id, (v_vat ->> 'percent')::numeric, v_net, v_amount - v_net,
     v_deductible, v_line.value_date, v_note, p_request_id, v_me)
   returning id into v_entry;
   return public.request_finish(v_ws, p_request_id, 'book_bank_line_v1', v_digest, jsonb_build_object(
