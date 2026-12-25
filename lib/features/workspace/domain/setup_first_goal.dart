@@ -9,19 +9,23 @@ import 'dart:convert';
 import 'known_business_kind.dart';
 import 'setup_status.dart';
 import 'setup_step_id.dart';
+import 'workspace_feature.dart';
 
 /// A first goal, with the [steps] that come before it.
 enum SetupGoal {
-  invoice('invoice', [SetupStepId.legalIdentity, SetupStepId.paymentMethods]),
-  classBooking('class_booking', [SetupStepId.sessionServices, SetupStepId.sessionTimetable]),
-  appointment('appointment', [SetupStepId.sessionServices, SetupStepId.sessionPractitioners]),
-  placeBooking('place_booking', [SetupStepId.places, SetupStepId.pricing]),
-  membershipFee('membership_fee', [SetupStepId.pricing, SetupStepId.invite]);
+  invoice('invoice', WorkspaceFeature.invoicing, [SetupStepId.legalIdentity, SetupStepId.paymentMethods]),
+  classBooking('class_booking', WorkspaceFeature.sessions, [SetupStepId.sessionServices, SetupStepId.sessionTimetable]),
+  appointment('appointment', WorkspaceFeature.sessionAppointments, [SetupStepId.sessionServices, SetupStepId.sessionPractitioners]),
+  placeBooking('place_booking', WorkspaceFeature.placeBooking, [SetupStepId.places, SetupStepId.pricing]),
+  membershipFee('membership_fee', WorkspaceFeature.subscriptionInvoices, [SetupStepId.pricing, SetupStepId.invite]);
 
-  const SetupGoal(this.code, this.steps);
+  const SetupGoal(this.code, this.needs, this.steps);
 
   /// The goal as the server names it.
   final String code;
+
+  /// The function the goal is about; a business without it has another goal.
+  final WorkspaceFeature needs;
 
   /// What has to be set before the goal can be reached, in order.
   final List<SetupStepId> steps;
@@ -84,16 +88,22 @@ List<SetupGoal> _orderOf(KnownBusinessKind? kind) => switch (kind) {
 };
 
 /// The first goal of a business of the main kind [kind] whose guide stands at
-/// [status]: the first of the kind's goals with a step that applies; null when
-/// none has one. [reached] names the goals known to have happened; a place
-/// booked is read from the guide itself.
-SetupFirstGoal? setupGoalFor(KnownBusinessKind? kind, SetupStatus status, {Set<SetupGoal> reached = const {}}) {
+/// [status]: the first of the kind's goals whose function is among [features]
+/// and that has a step that applies; null when none is. [reached] names the
+/// goals known to have happened; a place booked is read from the guide itself.
+SetupFirstGoal? setupGoalFor(
+  KnownBusinessKind? kind,
+  SetupStatus status, {
+  required Set<WorkspaceFeature> features,
+  Set<SetupGoal> reached = const {},
+}) {
   final applying = [
     for (final s in status.steps)
       if (s.state != SetupStepState.notApplicable) s,
   ];
   bool ready(SetupStepId id) => applying.any((s) => s.step == id.wire && s.state == SetupStepState.ready);
   for (final goal in _orderOf(kind)) {
+    if (!features.contains(goal.needs)) continue;
     final steps = [
       for (final id in goal.steps)
         for (final s in applying)
@@ -112,6 +122,7 @@ String setupGoalTableSql() {
     'steps': {
       for (final goal in SetupGoal.values) goal.code: [for (final id in goal.steps) id.wire],
     },
+    'needs': {for (final goal in SetupGoal.values) goal.code: goal.needs.dbKey},
     'order': {
       for (final kind in KnownBusinessKind.values) kind.code: [for (final goal in _orderOf(kind)) goal.code],
     },

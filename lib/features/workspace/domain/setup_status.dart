@@ -10,6 +10,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'known_business_kind.dart';
 import 'setup_first_goal.dart';
+import 'workspace_feature.dart';
 
 export 'setup_first_goal.dart' show SetupFirstGoal, SetupGoal;
 
@@ -364,10 +365,11 @@ class SetupStatus {
   }
 
   /// This status with the first goal of a business whose main kind is
-  /// [kindCode] (null: it has not said one), from the app's own table.
-  /// [reached] names the goals known to have happened.
+  /// [kindCode] (null: it has not said one) with [features], from the app's
+  /// own table. [reached] names the goals known to have happened.
   SetupStatus withGoalOfKind(
     String? kindCode, {
+    required Set<WorkspaceFeature> features,
     Set<SetupGoal> reached = const {},
   }) => SetupStatus(
     steps: steps,
@@ -375,6 +377,7 @@ class SetupStatus {
     firstGoal: setupGoalFor(
       KnownBusinessKind.fromCode(kindCode),
       this,
+      features: features,
       reached: reached,
     ),
   );

@@ -202,7 +202,8 @@ String _$businessKindCommandsHash() =>
 
 /// #4223, #4232 — the setup status a business is shown: a business whose kind
 /// keeps places off has no place step in it, so no list, "Next" or resume line
-/// can name one. Every reader of the guide's status reads this one. A server
+/// can name one; an association keeps the step for its fee. Every reader of the
+/// guide's status reads this one. A server
 /// that names no first goal leaves it to the app's own table, once the
 /// settings say what kind of business it is.
 
@@ -211,7 +212,8 @@ final visibleSetupStatusProvider = VisibleSetupStatusFamily._();
 
 /// #4223, #4232 — the setup status a business is shown: a business whose kind
 /// keeps places off has no place step in it, so no list, "Next" or resume line
-/// can name one. Every reader of the guide's status reads this one. A server
+/// can name one; an association keeps the step for its fee. Every reader of the
+/// guide's status reads this one. A server
 /// that names no first goal leaves it to the app's own table, once the
 /// settings say what kind of business it is.
 
@@ -225,7 +227,8 @@ final class VisibleSetupStatusProvider
     with $Provider<AsyncValue<SetupStatus>> {
   /// #4223, #4232 — the setup status a business is shown: a business whose kind
   /// keeps places off has no place step in it, so no list, "Next" or resume line
-  /// can name one. Every reader of the guide's status reads this one. A server
+  /// can name one; an association keeps the step for its fee. Every reader of the
+  /// guide's status reads this one. A server
   /// that names no first goal leaves it to the app's own table, once the
   /// settings say what kind of business it is.
   VisibleSetupStatusProvider._({
@@ -281,11 +284,12 @@ final class VisibleSetupStatusProvider
 }
 
 String _$visibleSetupStatusHash() =>
-    r'98f62a87fdc72356b62588b70a89ee2301872998';
+    r'33fcd6943d0e05ec004b667d8a20548c01841a6b';
 
 /// #4223, #4232 — the setup status a business is shown: a business whose kind
 /// keeps places off has no place step in it, so no list, "Next" or resume line
-/// can name one. Every reader of the guide's status reads this one. A server
+/// can name one; an association keeps the step for its fee. Every reader of the
+/// guide's status reads this one. A server
 /// that names no first goal leaves it to the app's own table, once the
 /// settings say what kind of business it is.
 
@@ -302,7 +306,8 @@ final class VisibleSetupStatusFamily extends $Family
 
   /// #4223, #4232 — the setup status a business is shown: a business whose kind
   /// keeps places off has no place step in it, so no list, "Next" or resume line
-  /// can name one. Every reader of the guide's status reads this one. A server
+  /// can name one; an association keeps the step for its fee. Every reader of the
+  /// guide's status reads this one. A server
   /// that names no first goal leaves it to the app's own table, once the
   /// settings say what kind of business it is.
 

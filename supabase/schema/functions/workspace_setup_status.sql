@@ -26,6 +26,7 @@ declare
   v_kept boolean;
   v_usual text[] := public.setup_usual_steps(p_workspace_id);
   v_priced boolean := public.setup_price_stored(p_workspace_id);
+  v_kind text := public.setup_main_kind(p_workspace_id);
   v_order text[] := array['bookable', 'money', 'invoice', 'live'];
   v_rank int;
 begin
@@ -114,7 +115,9 @@ begin
     v_applies := (v_step->>'feature' is null
                   or public.feature_effective(p_workspace_id, v_step->>'feature'))
                  and (v_step->>'also_needs' is null
-                  or public.feature_effective(p_workspace_id, v_step->>'also_needs'));
+                  or public.feature_effective(p_workspace_id, v_step->>'also_needs')
+                  or case when v_step->'also_for'->>'kind' = v_kind
+                          then public.feature_effective(p_workspace_id, v_step->'also_for'->>'needs') else false end);
     v_acknowledged := exists (
       select 1 from public.readiness_acknowledgements a
        where a.installation_id = public.installation_id()

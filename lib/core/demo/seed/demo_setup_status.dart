@@ -32,9 +32,7 @@ SetupStatus demoSetupStatus(
     resolveEnabledFeatures(flags),
     country: country,
   );
-  bool applies(SetupStep s) =>
-      (s.feature == null || effective.contains(s.feature)) &&
-      (s.alsoNeeds == null || effective.contains(s.alsoNeeds));
+  bool applies(SetupStep s) => s.appliesTo(kind, effective);
   bool done(SetupStep s) => s.evidence == 'manual'
       ? acknowledged.contains(s.id)
       : ready.contains(s.id);
@@ -62,7 +60,7 @@ SetupStatus demoSetupStatus(
         ]),
     ],
   );
-  return status.withGoalOfKind(kind, reached: reached);
+  return status.withGoalOfKind(kind, features: effective, reached: reached);
 }
 
 SetupStepStatus _stepStatus(

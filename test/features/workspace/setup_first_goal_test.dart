@@ -11,11 +11,16 @@ import 'package:deskilo/features/workspace/domain/known_business_kind.dart';
 import 'package:deskilo/features/workspace/domain/setup_first_goal.dart';
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
 import 'package:deskilo/features/workspace/domain/setup_steps_for_kind.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/business_kind_providers.dart';
 import 'package:deskilo/features/workspace/providers/local_setup_providers.dart';
 import 'package:deskilo/features/workspace/providers/settings_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+/// Every function on.
+final _all = WorkspaceFeature.values.toSet();
 
 /// A step of the answer; [value] left out as an older server leaves it out.
 Map<String, Object?> _step(
@@ -72,7 +77,7 @@ void main() {
   test('each kind has its own first goal; without one, a place booked', () {
     expect(
       {
-        for (final k in [...KnownBusinessKind.values, null]) k?.code: setupGoalFor(k, everything)?.goal,
+        for (final k in [...KnownBusinessKind.values, null]) k?.code: setupGoalFor(k, everything, features: _all)?.goal,
       },
       {
         'coworking': SetupGoal.placeBooking,
@@ -95,10 +100,19 @@ void main() {
       _step('legal_identity', 'ready', value: 'set'),
       _step('payment_methods', 'needs_configuration', value: 'missing'),
     ]);
-    final goal = setupGoalFor(KnownBusinessKind.studio, noSessions);
+    final goal = setupGoalFor(KnownBusinessKind.studio, noSessions, features: _all);
     expect(goal?.goal, SetupGoal.invoice);
     expect(goal?.done, 1);
-    expect(setupGoalFor(KnownBusinessKind.shop, _answer([_step('basics', 'ready')])), isNull);
+    expect(setupGoalFor(KnownBusinessKind.shop, _answer([_step('basics', 'ready')]), features: _all), isNull);
+  });
+
+  test('a goal whose function is off gives way to the next one', () {
+    SetupGoal? without(KnownBusinessKind? kind, Set<WorkspaceFeature> off) =>
+        setupGoalFor(kind, everything, features: _all.difference(off))?.goal;
+    expect(without(KnownBusinessKind.association, {WorkspaceFeature.subscriptionInvoices}), SetupGoal.invoice);
+    expect(without(KnownBusinessKind.practice, {WorkspaceFeature.sessionAppointments}), SetupGoal.classBooking);
+    expect(without(null, {WorkspaceFeature.placeBooking}), SetupGoal.classBooking);
+    expect(without(KnownBusinessKind.shop, {WorkspaceFeature.invoicing}), isNull);
   });
 
   test('next is the first step before the goal that nobody has set', () {
@@ -161,6 +175,7 @@ void main() {
       overrides: [
         localSetupRepositoryProvider.overrideWithValue(FakeLocalSetupRepository(status: everything)),
         currentSettingsProvider.overrideWith((ref) async => _said(KnownBusinessKind.practice.code)),
+        enabledFeaturesSyncProvider.overrideWithValue(_all),
         businessShapeProvider.overrideWithValue(
           BusinessShape.of(features: const {}, kindKeepsPlacesOff: false, kinds: const []),
         ),

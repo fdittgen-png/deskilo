@@ -3,7 +3,7 @@
 -- a person set; what is changed is set, what is changed back is usual again, and a person can keep the usual value: that
 -- counts for everybody who configures the business, until it is taken back. Rolled back.
 begin;
-select plan(47);
+select plan(49);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009941' || lpad(n::text, 4, '0'))::uuid;
@@ -61,16 +61,23 @@ select is(pg_temp.goal('studio'), 'class_booking session_services+session_timeta
 select is(pg_temp.goal('practice'), 'appointment session_services+session_practitioners 0 false next session_services', 'a practice: an appointment');
 select is(pg_temp.goal('salon'), 'appointment session_services+session_practitioners 0 false next session_services', 'a salon: an appointment');
 select is(pg_temp.goal('coworking'), 'place_booking places+pricing 0 false next places', 'a coworking space: a place booked');
-select is(pg_temp.goal('association'), 'membership_fee invite 0 false next member_rights',
-  'an association: a membership fee; without places the guide has no fees step, and the invitation waits for the members'' rights');
+select is(pg_temp.goal('association'), 'membership_fee pricing+invite 0 false next pricing', 'an association: a membership fee; it has the fees step without having places');
+
+-- the fees step belongs to a business with places, and to an association that charges its members
+update public.workspaces set feature_flags = feature_flags || '{"subscriptionInvoices": true}' where id = (select id from business where kind = 'practice');
+select is(pg_temp.says('practice', 'pricing', 'state'), 'not_applicable', 'a practice has no fees step, also when it invoices by the month');
+update public.workspaces set feature_flags = feature_flags || '{"subscriptionInvoices": false}' where id = (select id from business where kind = 'association');
+select is(pg_temp.says('association', 'pricing', 'state') || ' ' || pg_temp.goal('association'),
+  'not_applicable invoice legal_identity+payment_methods 0 false next legal_identity', 'an association that charges its members nothing has no fees step, and an invoice comes first');
 
 -- a studio that gives no sessions has the next goal of its kind
 update public.workspaces set feature_flags = feature_flags || '{"sessions": false}' where id = (select id from business where kind = 'studio');
 select is(pg_temp.goal('studio'), 'invoice legal_identity+payment_methods 0 false next legal_identity', 'a studio without classes: an invoice');
 -- a business that never said its kind, and one of a kind this table does not know
-select is(public.setup_first_goal(gen_random_uuid(), '[{"step": "session_services", "state": "blocked", "value": "missing"}, {"step": "places", "state": "not_applicable"}]') ->> 'goal',
-  'class_booking', 'without a kind, the first goal with a step that applies');
-select is(public.setup_first_goal(gen_random_uuid(), '[{"step": "basics", "state": "ready", "value": "usual"}]'), null, 'no goal where none has a step');
+delete from public.setting_values where workspace_id = (select id from business where kind = 'practice') and key = 'business.kind';
+select is(public.setup_first_goal((select id from business where kind = 'practice'), '[{"step": "session_services", "state": "blocked", "value": "missing"}, {"step": "places", "state": "not_applicable"}]') ->> 'goal',
+  'class_booking', 'without a kind, the first goal of the usual order that has its function and a step that applies');
+select is(public.setup_first_goal((select id from business where kind = 'practice'), '[{"step": "basics", "state": "ready", "value": "usual"}]'), null, 'no goal where none has a step');
 
 -- the service company on its way to the first invoice
 update public.workspaces set legal_id = '30326504500017', vat_id = 'FR40303265045', street = '1 rue du Test', city = 'Paris', postal_code = '75001'

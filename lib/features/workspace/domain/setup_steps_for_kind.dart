@@ -6,6 +6,7 @@
 // steps whose feature is `placeBooking` or needs it. They come back when the
 // business is of a kind that has places, or places are switched on; nothing is
 // written and no stored choice is removed. Pure Dart.
+import 'known_business_kind.dart';
 import 'setup_status.dart';
 import 'setup_steps.dart';
 import 'workspace_feature.dart';
@@ -14,6 +15,15 @@ import 'workspace_feature.dart';
 final Set<String> setupStepsNeedingPlaces = {
   for (final step in setupSteps)
     if (_needsPlaces(step)) step.id,
+};
+
+/// The steps for places a business of the main kind [kind] is not offered
+/// while its places are off: all of [setupStepsNeedingPlaces] but those its
+/// kind has for a reason of its own ([SetupStep.alsoFor]).
+Set<String> setupStepsHiddenWithoutPlaces(KnownBusinessKind? kind) => {
+  for (final step in setupSteps)
+    if (_needsPlaces(step) && (kind == null || step.alsoFor?.kind != kind))
+      step.id,
 };
 
 bool _needsPlaces(SetupStep step) {

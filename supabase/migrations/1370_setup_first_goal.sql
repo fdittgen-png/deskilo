@@ -13,9 +13,11 @@
 --   * A person keeps the usual value of a step with acknowledge_setup_step and takes that back with
 --     clear_setup_step_acknowledgement. It counts for everybody who configures the business. Only a yes given while the
 --     step was ready counts: a step set aside for later is not a yes to its values. An assistant cannot say it.
+--   * The step for the fees applies to an association that charges its members, too: it has no places.
 --   * setup_first_goal: the first thing a business of this kind wants to have done (an invoice, a class booked, a place
---     booked), the one or two steps before it, how many of them a person set, and whether it has happened. The table
---     of the goals is setup_goal_table, generated from the app's. workspace_setup_status carries it as first_goal.
+--     booked) and has the function for, the one or two steps before it, how many of them a person set, and whether it has
+--     happened. The table of the goals is setup_goal_table, generated from the app's. workspace_setup_status carries it as
+--     first_goal.
 --   * get_setup_status: an assistant reads the value of each step and the first goal, and its next step leads there.
 -- Refusals: as before (DKN01 without manageConfiguration, 22023 for a step with nothing to set aside or to keep).
 
@@ -116,10 +118,28 @@ returns text language sql immutable set search_path = public as $fn$
 $fn$;
 revoke execute on function public.setup_step_kept_revision(text) from public, anon, authenticated;
 
--- the first goals: the steps before each, and the order of the goals for each kind of business
+-- the main kind the business itself said it is; the setting's default is no answer
+create or replace function public.setup_main_kind(p_workspace_id uuid)
+returns text language sql stable security definer set search_path = public as $fn$
+  select v.value #>> '{}' from public.setting_values v
+   where v.scope = 'workspace' and v.workspace_id = p_workspace_id and v.key = 'business.kind' and v.valid_to is null
+$fn$;
+revoke execute on function public.setup_main_kind(uuid) from public, anon, authenticated;
+
+-- the steps, as before but for one: the fees belong to a business with places and, new here, to an association that
+-- charges its members, which has none (also_for)
+-- restates 1356
+create or replace function public.setup_step_catalogue()
+returns jsonb language sql immutable set search_path = public as $fn$
+  select $json$[{"id":"basics","group":"open","milestone":"bookable","route":"/setup/step/basics","evidence":"basics","feature":null,"required":true,"depends_on":[],"actor":"owner","estimate_minutes":3,"secret":false},{"id":"hours","group":"open","milestone":"bookable","route":"/setup/step/hours","evidence":"hours","feature":null,"required":true,"depends_on":["basics"],"actor":"owner","estimate_minutes":5,"secret":false},{"id":"places","group":"open","milestone":"bookable","route":"/setup/step/places","evidence":"places","feature":"placeBooking","required":true,"depends_on":["basics"],"actor":"owner","estimate_minutes":10,"secret":false},{"id":"member_rights","group":"open","milestone":"bookable","route":"/setup/step/member_rights","evidence":"member_rights","feature":null,"required":true,"depends_on":[],"actor":"owner","estimate_minutes":1,"secret":false},{"id":"invite","group":"open","milestone":"bookable","route":"/setup/step/invite","evidence":"invite","feature":null,"required":false,"depends_on":["member_rights"],"actor":"owner","estimate_minutes":3,"secret":false},{"id":"pricing","group":"run","milestone":"money","route":"/setup/step/pricing","evidence":"pricing","feature":"moneyTab","also_needs":"placeBooking","also_for":{"kind":"association","needs":"subscriptionInvoices"},"required":true,"depends_on":[],"actor":"owner","estimate_minutes":10,"secret":false},{"id":"services","group":"run","milestone":"money","route":"/setup/step/services","evidence":"services","feature":"services","required":false,"depends_on":[],"actor":"owner","estimate_minutes":5,"secret":false},{"id":"session_services","group":"run","milestone":"bookable","route":"/services","evidence":"session_services","feature":"sessions","required":true,"depends_on":["basics"],"actor":"owner","estimate_minutes":5,"secret":false},{"id":"session_practitioners","group":"run","milestone":"bookable","route":"/sessions/practitioners","evidence":"session_practitioners","feature":"sessions","required":true,"depends_on":["session_services"],"actor":"owner","estimate_minutes":5,"secret":false},{"id":"session_rooms","group":"run","milestone":"bookable","route":"/sessions/rooms","evidence":"session_rooms","feature":"sessions","required":false,"depends_on":[],"actor":"owner","estimate_minutes":3,"secret":false},{"id":"session_timetable","group":"run","milestone":"bookable","route":"/sessions/timetable","evidence":"session_timetable","feature":"sessions","required":true,"depends_on":["session_practitioners"],"actor":"owner","estimate_minutes":10,"secret":false},{"id":"session_passes","group":"run","milestone":"money","route":"/sessions/products","evidence":"session_passes","feature":"sessionPasses","required":false,"depends_on":["session_services"],"actor":"owner","estimate_minutes":5,"secret":false},{"id":"session_rules","group":"run","milestone":"bookable","route":"/services","evidence":"manual","feature":"sessions","required":false,"depends_on":["session_services"],"actor":"owner","estimate_minutes":3,"secret":false},{"id":"shared_roles","group":"run","milestone":"bookable","route":"/sessions/practitioners","evidence":"shared_roles","feature":"sessions","required":false,"depends_on":["session_practitioners"],"actor":"owner","estimate_minutes":3,"secret":false},{"id":"shared_room","group":"run","milestone":"bookable","route":"/sessions/rooms","evidence":"shared_room","feature":"sessions","also_needs":"placeBooking","required":false,"depends_on":[],"actor":"owner","estimate_minutes":3,"secret":false},{"id":"space_rental","group":"run","milestone":"money","route":"/money/space-rental","evidence":"space_rental","feature":"spaceRental","required":false,"depends_on":[],"actor":"owner","estimate_minutes":5,"secret":false},{"id":"payment_methods","group":"run","milestone":"money","route":"/setup/step/payment_methods","evidence":"payment_methods","feature":"moneyTab","required":true,"depends_on":["pricing"],"actor":"owner","estimate_minutes":5,"secret":false},{"id":"online_payments","group":"run","milestone":"money","route":"/setup/step/online_payments","evidence":"online_payments","feature":"onlinePayments","required":true,"depends_on":["payment_methods"],"actor":"operator","estimate_minutes":5,"secret":true},{"id":"approvals","group":"run","milestone":"money","route":"/setup/step/approvals","evidence":"approvals","feature":null,"required":true,"depends_on":["invite"],"actor":"owner","estimate_minutes":5,"secret":false},{"id":"new_members","group":"run","milestone":"live","route":"/setup/step/new_members","evidence":"manual","feature":null,"required":false,"depends_on":[],"actor":"owner","estimate_minutes":3,"secret":false},{"id":"notifications","group":"run","milestone":"live","route":"/setup/step/notifications","evidence":"manual","feature":null,"required":false,"depends_on":[],"actor":"owner","estimate_minutes":3,"secret":false},{"id":"limits","group":"run","milestone":"live","route":"/setup/step/limits","evidence":"manual","feature":"bookingPolicies","required":false,"depends_on":[],"actor":"owner","estimate_minutes":3,"secret":false},{"id":"kiosk","group":"run","milestone":"live","route":"/setup/step/kiosk","evidence":"kiosk","feature":"kioskMode","required":false,"depends_on":[],"actor":"owner","estimate_minutes":5,"secret":false},{"id":"purchases","group":"run","milestone":"money","route":"/setup/step/purchases","evidence":"purchases","feature":"purchases","required":false,"depends_on":[],"actor":"owner","estimate_minutes":5,"secret":false},{"id":"lease","group":"run","milestone":"money","route":"/setup/step/lease","evidence":"lease","feature":"premisesLease","required":false,"depends_on":[],"actor":"owner","estimate_minutes":5,"secret":false},{"id":"assets","group":"run","milestone":"money","route":"/setup/step/assets","evidence":"assets","feature":"assetRegister","required":false,"depends_on":[],"actor":"owner","estimate_minutes":5,"secret":false},{"id":"look","group":"run","milestone":"live","route":"/setup/step/look","evidence":"look","feature":"workspaceBranding","required":false,"depends_on":[],"actor":"owner","estimate_minutes":5,"secret":false},{"id":"public_page","group":"run","milestone":"live","route":"/setup/step/public_page","evidence":"public_page","feature":"publicListings","required":false,"depends_on":[],"actor":"owner","estimate_minutes":5,"secret":false},{"id":"client_records","group":"run","milestone":"live","route":"/setup/step/client_records","evidence":"manual","feature":"clientRecords","required":false,"depends_on":[],"actor":"owner","estimate_minutes":2,"secret":false},{"id":"employees","group":"run","milestone":"live","route":"/setup/step/employees","evidence":"manual","feature":"employees","required":false,"depends_on":[],"actor":"owner","estimate_minutes":5,"secret":false},{"id":"legal_identity","group":"grow","milestone":"invoice","route":"/setup/step/legal_identity","evidence":"legal_identity","feature":"invoicing","required":true,"depends_on":[],"actor":"owner","estimate_minutes":5,"secret":false},{"id":"vat","group":"grow","milestone":"invoice","route":"/setup/step/vat","evidence":"vat","feature":"vatManagement","required":true,"depends_on":["legal_identity"],"actor":"owner","estimate_minutes":5,"secret":false},{"id":"numbering","group":"grow","milestone":"invoice","route":"/setup/step/numbering","evidence":"numbering","feature":"numberSequences","required":true,"depends_on":["legal_identity"],"actor":"owner","estimate_minutes":3,"secret":false},{"id":"documents","group":"grow","milestone":"invoice","route":"/setup/step/documents","evidence":"documents","feature":"invoicePdfTemplate","required":false,"depends_on":["legal_identity"],"actor":"owner","estimate_minutes":5,"secret":false},{"id":"einvoicing","group":"grow","milestone":"invoice","route":"/setup/step/einvoicing","evidence":"einvoicing","feature":"einvoiceCustomerDelivery","required":true,"depends_on":["legal_identity","numbering"],"actor":"owner","estimate_minutes":15,"secret":true},{"id":"accounting","group":"grow","milestone":"invoice","route":"/setup/step/accounting","evidence":"accounting","feature":"accountingBook","required":true,"depends_on":["vat"],"actor":"owner","estimate_minutes":10,"secret":false},{"id":"reminders","group":"grow","milestone":"invoice","route":"/setup/step/reminders","evidence":"reminders","feature":"dunning","required":false,"depends_on":[],"actor":"owner","estimate_minutes":5,"secret":false},{"id":"first_booking","group":"launch","milestone":"live","route":"/reserve","evidence":"first_booking","feature":"placeBooking","required":true,"depends_on":["places","member_rights"],"actor":"owner","estimate_minutes":5,"secret":false},{"id":"recovery","group":"launch","milestone":"live","route":"/workspace-settings","evidence":"recovery","feature":null,"required":false,"depends_on":[],"actor":"owner","estimate_minutes":2,"secret":false},{"id":"assistant","group":"launch","milestone":"live","route":"/settings/assistant-setup","evidence":"assistant","feature":"mcpAccess","required":false,"depends_on":[],"actor":"operator","estimate_minutes":5,"secret":false}]$json$::jsonb;
+$fn$;
+revoke execute on function public.setup_step_catalogue() from public, anon;
+grant execute on function public.setup_step_catalogue() to authenticated;
+
+-- the first goals: the steps before each, the function each is about, and the order of the goals for each kind of business
 create or replace function public.setup_goal_table()
 returns jsonb language sql immutable set search_path = public as $fn$
-  select $json${"steps":{"invoice":["legal_identity","payment_methods"],"class_booking":["session_services","session_timetable"],"appointment":["session_services","session_practitioners"],"place_booking":["places","pricing"],"membership_fee":["pricing","invite"]},"order":{"coworking":["place_booking","membership_fee","invoice"],"studio":["class_booking","appointment","invoice"],"practice":["appointment","class_booking","invoice"],"salon":["appointment","class_booking","invoice"],"freelancer":["invoice"],"shop":["invoice"],"service":["invoice"],"association":["membership_fee","invoice","place_booking"]},"usual_order":["place_booking","class_booking","appointment","invoice","membership_fee"]}$json$::jsonb;
+  select $json${"steps":{"invoice":["legal_identity","payment_methods"],"class_booking":["session_services","session_timetable"],"appointment":["session_services","session_practitioners"],"place_booking":["places","pricing"],"membership_fee":["pricing","invite"]},"needs":{"invoice":"invoicing","class_booking":"sessions","appointment":"sessionAppointments","place_booking":"placeBooking","membership_fee":"subscriptionInvoices"},"order":{"coworking":["place_booking","membership_fee","invoice"],"studio":["class_booking","appointment","invoice"],"practice":["appointment","class_booking","invoice"],"salon":["appointment","class_booking","invoice"],"freelancer":["invoice"],"shop":["invoice"],"service":["invoice"],"association":["membership_fee","invoice","place_booking"]},"usual_order":["place_booking","class_booking","appointment","invoice","membership_fee"]}$json$::jsonb;
 $fn$;
 revoke execute on function public.setup_goal_table() from public, anon, authenticated;
 
@@ -158,25 +178,22 @@ returns boolean language sql stable security definer set search_path = public as
 $fn$;
 revoke execute on function public.setup_goal_reached(uuid, text, jsonb) from public, anon, authenticated;
 
--- the first goal of a business with the steps [p_steps]: the first of its kind's order with a step that applies; null
--- when none has one
+-- the first goal of a business with the steps [p_steps]: the first of its kind's order whose function is on and that has
+-- a step that applies; null when none is
 create or replace function public.setup_first_goal(p_workspace_id uuid, p_steps jsonb)
 returns jsonb language sql stable security definer set search_path = public as $fn$
-  with kind as (
-    -- only what the business said: the setting's default is no answer
-    select (select v.value #>> '{}' from public.setting_values v
-             where v.scope = 'workspace' and v.workspace_id = p_workspace_id and v.key = 'business.kind' and v.valid_to is null) as code
-  ), goals as (
-    select g.goal, g.rank,
+  with goals as (
+    select g.goal, g.rank, t.v -> 'needs' ->> g.goal as needs,
            (select jsonb_agg(s -> 'step' order by x.i) from jsonb_array_elements_text(t.v -> 'steps' -> g.goal) with ordinality x(id, i)
               join jsonb_array_elements(p_steps) s on s ->> 'step' = x.id and s ->> 'state' <> 'not_applicable') as steps
-      from (select public.setup_goal_table() as v) t cross join kind k
-     cross join lateral jsonb_array_elements_text(coalesce(t.v -> 'order' -> k.code, t.v -> 'usual_order')) with ordinality g(goal, rank)
+      from (select public.setup_goal_table() as v) t
+     cross join lateral jsonb_array_elements_text(coalesce(t.v -> 'order' -> public.setup_main_kind(p_workspace_id), t.v -> 'usual_order'))
+       with ordinality g(goal, rank)
   )
   select jsonb_build_object('goal', g.goal, 'steps', g.steps,
            'done', (select count(*) from jsonb_array_elements(p_steps) s where g.steps ? (s ->> 'step') and s ->> 'value' = 'set'),
            'reached', public.setup_goal_reached(p_workspace_id, g.goal, p_steps))
-    from goals g where g.steps is not null order by g.rank limit 1
+    from goals g where g.steps is not null and public.feature_effective(p_workspace_id, g.needs) order by g.rank limit 1
 $fn$;
 revoke execute on function public.setup_first_goal(uuid, jsonb) from public, anon, authenticated;
 
@@ -201,7 +218,7 @@ returns text language sql stable set search_path = public as $fn$
 $fn$;
 revoke execute on function public.setup_goal_next_step(jsonb) from public, anon, authenticated;
 
--- restates 1113: 18 of 195 lines change
+-- restates 1113: 22 of 198 lines change
 CREATE OR REPLACE FUNCTION public.workspace_setup_status(p_workspace_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -228,6 +245,7 @@ declare
   v_kept boolean;
   v_usual text[] := public.setup_usual_steps(p_workspace_id);
   v_priced boolean := public.setup_price_stored(p_workspace_id);
+  v_kind text := public.setup_main_kind(p_workspace_id);
   v_order text[] := array['bookable', 'money', 'invoice', 'live'];
   v_rank int;
 begin
@@ -316,7 +334,9 @@ begin
     v_applies := (v_step->>'feature' is null
                   or public.feature_effective(p_workspace_id, v_step->>'feature'))
                  and (v_step->>'also_needs' is null
-                  or public.feature_effective(p_workspace_id, v_step->>'also_needs'));
+                  or public.feature_effective(p_workspace_id, v_step->>'also_needs')
+                  or case when v_step->'also_for'->>'kind' = v_kind
+                          then public.feature_effective(p_workspace_id, v_step->'also_for'->>'needs') else false end);
     v_acknowledged := exists (
       select 1 from public.readiness_acknowledgements a
        where a.installation_id = public.installation_id()
