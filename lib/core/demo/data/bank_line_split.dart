@@ -28,7 +28,9 @@ mixin DemoBankLineSplit on DemoBankLineReceipts {
   BankLineStatus? _answered(String requestId, String content) {
     final done = splits[requestId];
     if (done == null) return null;
-    if (done.content != content) demoBankRefuse(DkCode.dkg30, 'this request id was already used for a different request');
+    if (done.content != content) {
+      demoBankRefuse(DkCode.dkg30, 'this request id was already used for a different request');
+    }
     return done.status;
   }
 
@@ -78,7 +80,9 @@ mixin DemoBankLineSplit on DemoBankLineReceipts {
   void _requireParts(List<BankSplitPart> parts) {
     if (parts.isEmpty) demoBankRefuse(DkCode.dkb02, 'no invoice to pay');
     if (parts.any((p) => p.amountCents <= 0)) demoBankRefuse(DkCode.dkb02, 'each part is a positive amount');
-    if ({for (final p in parts) p.invoiceId}.length < parts.length) demoBankRefuse(DkCode.dkb02, 'an invoice appears twice');
+    if ({for (final p in parts) p.invoiceId}.length < parts.length) {
+      demoBankRefuse(DkCode.dkb02, 'an invoice appears twice');
+    }
   }
 
   /// Pays the [parts] in order from what is [free], each credit used up before the next; the last invoice the
@@ -175,8 +179,8 @@ mixin DemoBankLineSplit on DemoBankLineReceipts {
   /// The customer whose ledger holds credit [id]; null when the ledger has no such entry.
   String? _customerOf(String id) => money.ledger.where((e) => e.id == id).firstOrNull?.memberId;
 
-  /// What each customer of [parts] pays with, in the order of their first part: what their own [credits] of [line] still
-  /// hold, then a further payment of what is missing, made of what the movement has left. One customer on a movement
+  /// What each customer of [parts] pays with, in the order of their first part: what their own [credits] of [line]
+  /// still hold, then a further payment of what is missing, made of what the movement has left. One customer on a movement
   /// without a payment takes it whole.
   List<_Share> _sharesOf(StoredBankLine line, List<BankSplitPart> parts, List<DemoReceiptCredit> credits) {
     final byCustomer = <String, List<BankSplitPart>>{};
@@ -190,7 +194,8 @@ mixin DemoBankLineSplit on DemoBankLineReceipts {
     for (final MapEntry(key: customer, value: mine) in byCustomer.entries) {
       final own = [
         for (final c in credits)
-          if (_customerOf(c.id) == customer) (id: c.id, isReceipt: c.id == c.receiptId, waiting: c.waiting, cents: demoLeftOf(money, c.id)),
+          if (_customerOf(c.id) == customer)
+            (id: c.id, isReceipt: c.id == c.receiptId, waiting: c.waiting, cents: demoLeftOf(money, c.id)),
       ];
       int free({required bool waiting}) =>
           own.where((c) => c.waiting == waiting).fold(0, (sum, c) => sum + c.cents);

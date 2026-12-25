@@ -26,7 +26,7 @@ Never demoBankRefuse(String code, String message, {Map<String, Object?>? detail}
 typedef DemoReceiptCredit = ({String id, String receiptId, bool waiting});
 
 /// The payment [receiptId] and every credit a part of it made, step by step, as bank_receipt_credits lists them.
-List<DemoReceiptCredit> demoReceiptCredits(DemoMoney money, String receiptId) {
+List<DemoReceiptCredit> _receiptCredits(DemoMoney money, String receiptId) {
   final credits = [(id: receiptId, receiptId: receiptId, waiting: false)];
   for (var i = 0; i < credits.length; i++) {
     for (final part in demoPartsOf(money, credits[i].id)) {
@@ -114,7 +114,7 @@ mixin DemoBankLineReceipts implements BankStatementRepository {
 
   /// Every credit that holds money of [line], payment by payment.
   List<DemoReceiptCredit> creditsOf(StoredBankLine line) => [
-    for (final id in receiptsOf(line)) ...demoReceiptCredits(money, id),
+    for (final id in receiptsOf(line)) ..._receiptCredits(money, id),
   ];
 
   /// The amount of the ledger entry [id]; null when the ledger has none.
@@ -141,8 +141,8 @@ mixin DemoBankLineReceipts implements BankStatementRepository {
     return taken < line.amountCents ? line.amountCents - taken : 0;
   }
 
-  /// Where a movement with payments stands: pending while a part of any of them waits, matched once the parts of all add
-  /// up to the movement, else recorded.
+  /// Where a movement with payments stands: pending while a part of any of them waits, matched once the parts of all
+  /// add up to the movement, else recorded.
   BankLineStatus standingOf(StoredBankLine line) {
     final parts = [for (final id in receiptsOf(line)) ...demoPartsOf(money, id)];
     if (parts.any((p) => p.row.pending)) return BankLineStatus.pending;
@@ -271,8 +271,8 @@ mixin DemoBankLineReceipts implements BankStatementRepository {
     }
   }
 
-  /// Takes the payment [paymentId] of the movement [lineId] back for [reason]: its amount is free on the movement. When it
-  /// was the first, the next one takes its place; without another the movement is open.
+  /// Takes the payment [paymentId] of the movement [lineId] back for [reason]: its amount is free on the movement. When
+  /// it was the first, the next one takes its place; without another the movement is open.
   BankLineStatus takeBack(String lineId, String paymentId, String reason, String requestId) {
     _requireIdle(paymentId);
     _forget(lineId, paymentId, reason, requestId);
@@ -305,9 +305,9 @@ mixin DemoBankLineReceipts implements BankStatementRepository {
     return setLine(lineId, line.status, invoice: (id: next, number: number), payment: (memberId: null));
   }
 
-  /// Takes back those of [payments], whose parts were just undone or refused, that pay nothing any more, so their amount
-  /// is free on the spread movement [lineId]. Another payment that pays nothing stays: it is a credit for a reason of its
-  /// own. Does nothing on a movement recorded whole for one customer.
+  /// Takes back those of [payments], whose parts were just undone or refused, that pay nothing any more, so their
+  /// amount is free on the spread movement [lineId]. Another payment that pays nothing stays: it is a credit for a
+  /// reason of its own. Does nothing on a movement recorded whole for one customer.
   void takeBackIdle(String lineId, Iterable<String> payments, String reason, String requestId) {
     final line = lineOf(lineId);
     if (!isSpread(line)) return;
