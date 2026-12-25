@@ -55,8 +55,8 @@ Future<void> showPublished(
           if (!notified)
             Consumer(
               builder: (context, ref, _) => Text(
-                lexiconText(
-                  context,
+                kindSentence(
+                  l10n,
                   key: 'sessionPlannerBookedNotNotified',
                   fallback: l10n.sessionPlannerBookedNotNotified,
                   // classes of several activities are told in the words of the business

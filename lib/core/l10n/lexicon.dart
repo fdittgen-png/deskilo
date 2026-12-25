@@ -193,6 +193,18 @@ String lexiconWord(
   ActivityWords? activity,
 }) => _resolved(l10n, l10n.localeName.split('_').first, key, activity) ?? fallback;
 
+/// The sentence for [key] where the kinds have one of their own: that of the
+/// [activity]'s kind, then the kind of business's, then [fallback], the
+/// product's. A business cannot reword a sentence, so its own words are not
+/// asked.
+String kindSentence(
+  AppLocalizations l10n, {
+  required String key,
+  required String fallback,
+  ActivityWords? activity,
+}) =>
+    activity?.kind?.call(l10n, key) ?? Lexicon.kindWord(l10n, key) ?? fallback;
+
 /// The one order of the words, null where only the product's is left: the
 /// activity's own, its kind's, the business's own, the kind of business's.
 String? _resolved(
