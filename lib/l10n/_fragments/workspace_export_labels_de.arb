@@ -63,6 +63,8 @@
   "exportSheetNameVatDeclarations": "USt.-Voranmeldungen",
   "exportSheetNameEinvoiceInbox": "Empfangene E-Rechnungen",
   "exportSheetNameEinvoiceDeliveries": "Eingänge der Plattform",
+  "exportSheetNameTakeOnBatches": "Übernommene Dateien",
+  "exportSheetNameTakeOnRows": "Übernommene Zeilen",
   "exportSheetNameGuestParticipations": "Gästebesuche",
   "exportSheetNameRightsRequests": "Datenschutzanfragen",
   "exportSheetNameOverview": "Überblick",

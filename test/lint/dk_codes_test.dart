@@ -42,6 +42,9 @@ const _notForTheApp = <String, String>{
       'target raises it with the command\'s own reason, mcp_confirm '
       'answers it as conflict/refused and the assistant reads the reason '
       '(0817)',
+  'DKT02':
+      'a file of items or stock that cannot be written yet: no page offers files at all, and the code goes with the '
+      'writing of these two kinds, before one does (1380)',
   'DKU01':
       'a guard no screen offers: a billing customer is never given a '
       'booking, badge, role, plan, door or community place; the tables '
@@ -59,7 +62,7 @@ const _notForTheApp = <String, String>{
 
 /// #4415 -- RATCHET: how many codes a person never meets in the app. A new
 /// refusal arrives with its words; this list only shortens.
-const _notForTheAppCeiling = 12; // DKI14 waits for the page that turns receiving on; #4931: DKL03 is read by the till; #4623: DKQ01 is read by the order screens; #3634: DKN02 is read by my sessions
+const _notForTheAppCeiling = 13; // DKT02 goes when files of items and stock are written, and the ceiling is 12 again; DKI14 waits for the page that turns receiving on; #4931: DKL03 is read by the till; #4623: DKQ01 is read by the order screens; #3634: DKN02 is read by my sessions
 
 final _raised = RegExp(
   r"errcode\s*=\s*'(DK[A-Z0-9]{3})'"

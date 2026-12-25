@@ -29131,6 +29131,18 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get exportSheetNameSettingValues;
 
+  /// exportSheetName: the label for case 'take_on_batches', the files brought from another system.
+  ///
+  /// In en, this message translates to:
+  /// **'Files taken over'**
+  String get exportSheetNameTakeOnBatches;
+
+  /// exportSheetName: the label for case 'take_on_rows', the lines of the files brought from another system.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines taken over'**
+  String get exportSheetNameTakeOnRows;
+
   /// #3485 exportSheetName: the label for case 'tax_exemption_certificates'.
   ///
   /// In en, this message translates to:
@@ -75315,6 +75327,18 @@ abstract class AppLocalizations {
   /// **'scales'**
   String get searchWordsSettingStockWeighedGoods;
 
+  /// other words the setting for the days the values are kept is found by, comma separated
+  ///
+  /// In en, this message translates to:
+  /// **'import, csv, move, migration, old data, delete, privacy, retention'**
+  String get searchWordsSettingTakeOnKeepDays;
+
+  /// other words the setting for the lines of a file is found by, comma separated
+  ///
+  /// In en, this message translates to:
+  /// **'import, csv, excel, spreadsheet, file size, move, migration, switch software'**
+  String get searchWordsSettingTakeOnMaxRows;
+
   /// #903 seat day timeline: seatDayAhead
   ///
   /// In en, this message translates to:
@@ -81519,6 +81543,18 @@ abstract class AppLocalizations {
   /// **'On: a new stock item is proposed in kilograms instead of pieces (a butcher, a bakery, a grocery counter). Any item can still be given another unit.'**
   String get settingHintStockWeighedGoods;
 
+  /// what the setting for the days such values are kept does
+  ///
+  /// In en, this message translates to:
+  /// **'How many days the values of each line of a file from another system are kept. After that they are emptied; the key in the old system, the outcome and the record made of it stay.'**
+  String get settingHintTakeOnKeepDays;
+
+  /// what the setting for the lines of a file brought from another system does
+  ///
+  /// In en, this message translates to:
+  /// **'How many lines a file with customers, suppliers, items or opening stock from another system may have. A longer file is not taken; split it before you bring it.'**
+  String get settingHintTakeOnMaxRows;
+
   /// #4416 Platform setting trace.report_max_bytes: what it decides, under its name
   ///
   /// In en, this message translates to:
@@ -82772,6 +82808,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Goods are sold by weight'**
   String get settingLabelStockWeighedGoods;
+
+  /// the name of the setting for how many days the values of a file brought from another system are kept
+  ///
+  /// In en, this message translates to:
+  /// **'Days the values of such a file are kept'**
+  String get settingLabelTakeOnKeepDays;
+
+  /// the name of the setting for how many lines a file brought from another system may have
+  ///
+  /// In en, this message translates to:
+  /// **'Lines in a file from another system'**
+  String get settingLabelTakeOnMaxRows;
 
   /// #4416 Platform setting trace.report_max_bytes: its name in the settings editor
   ///

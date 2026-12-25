@@ -63,6 +63,8 @@
   "exportSheetNameVatDeclarations": "Déclarations de TVA",
   "exportSheetNameEinvoiceInbox": "Factures électroniques reçues",
   "exportSheetNameEinvoiceDeliveries": "Réceptions de la plateforme",
+  "exportSheetNameTakeOnBatches": "Fichiers repris",
+  "exportSheetNameTakeOnRows": "Lignes reprises",
   "exportSheetNameGuestParticipations": "Visites d'invités",
   "exportSheetNameRightsRequests": "Demandes RGPD",
   "exportSheetNameOverview": "Vue d'ensemble",

@@ -245,6 +245,8 @@ extension DictionaryLabels on AppLocalizations {
     'vat_declarations' => exportSheetNameVatDeclarations,
     'einvoice_inbox' => exportSheetNameEinvoiceInbox,
     'einvoice_deliveries' => exportSheetNameEinvoiceDeliveries,
+    'take_on_batches' => exportSheetNameTakeOnBatches,
+    'take_on_rows' => exportSheetNameTakeOnRows,
     'guest_participations' => exportSheetNameGuestParticipations,
     'rights_requests' => exportSheetNameRightsRequests,
     'overview' => exportSheetNameOverview,

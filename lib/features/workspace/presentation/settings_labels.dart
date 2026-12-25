@@ -11,6 +11,7 @@ import '../../../l10n/app_localizations.dart';
 import 'calendar_setting_words.dart';
 import 'file_limit_setting_words.dart';
 import 'quote_setting_words.dart';
+import 'take_on_setting_words.dart';
 import 'till_second_person_setting_words.dart';
 
 String settingLabel(AppLocalizations l10n, String key) => switch (key) {
@@ -106,7 +107,7 @@ String _counterSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'counter.offline_price_tolerance_percent' => l10n.settingLabelCounterOfflinePriceTolerance,
       'counter.selling_place' => l10n.settingLabelCounterSellingPlace,
       'counter.tse_outage_cutoff_hours' => l10n.settingLabelCounterTseOutageCutoffHours, 'counter.commissioning_mode' => l10n.settingLabelCounterCommissioningMode, 'counter.fiscal_year_start_month' => l10n.settingLabelCounterFiscalYearStartMonth, // #4932, #4929
-      _ => tillCashSettingLabel(l10n, key, _itemGroupSettingLabel),
+      _ => tillCashSettingLabel(l10n, key, (l, k) => takeOnSettingLabel(l, k, _itemGroupSettingLabel)),
     };
 
 /// #4361 -- the defaults an item group falls back to.
@@ -290,7 +291,7 @@ String? _counterSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'counter.offline_max_sales' => l10n.settingHintCounterOfflineMaxSales,
       'counter.offline_price_tolerance_percent' => l10n.settingHintCounterOfflinePriceTolerance,
       'counter.selling_place' => l10n.settingHintCounterSellingPlace, 'counter.tse_outage_cutoff_hours' => l10n.settingHintCounterTseOutageCutoffHours, 'counter.commissioning_mode' => l10n.settingHintCounterCommissioningMode, 'counter.fiscal_year_start_month' => l10n.settingHintCounterFiscalYearStartMonth, // #4932, #4929
-      _ => tillCashSettingHint(l10n, key, _itemGroupSettingHint),
+      _ => tillCashSettingHint(l10n, key, (l, k) => takeOnSettingHint(l, k, _itemGroupSettingHint)),
     };
 
 /// #4361 -- the defaults an item group falls back to.

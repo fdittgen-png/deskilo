@@ -18819,6 +18819,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportSheetNameSettingValues => 'Settings';
 
   @override
+  String get exportSheetNameTakeOnBatches => 'Files taken over';
+
+  @override
+  String get exportSheetNameTakeOnRows => 'Lines taken over';
+
+  @override
   String get exportSheetNameTaxExemptionCertificates =>
       'Exemption certificates';
 
@@ -48702,6 +48708,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchWordsSettingStockWeighedGoods => 'scales';
 
   @override
+  String get searchWordsSettingTakeOnKeepDays =>
+      'import, csv, move, migration, old data, delete, privacy, retention';
+
+  @override
+  String get searchWordsSettingTakeOnMaxRows =>
+      'import, csv, excel, spreadsheet, file size, move, migration, switch software';
+
+  @override
   String get seatDayAhead => 'Ahead';
 
   @override
@@ -52877,6 +52891,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'On: a new stock item is proposed in kilograms instead of pieces (a butcher, a bakery, a grocery counter). Any item can still be given another unit.';
 
   @override
+  String get settingHintTakeOnKeepDays =>
+      'How many days the values of each line of a file from another system are kept. After that they are emptied; the key in the old system, the outcome and the record made of it stay.';
+
+  @override
+  String get settingHintTakeOnMaxRows =>
+      'How many lines a file with customers, suppliers, items or opening stock from another system may have. A longer file is not taken; split it before you bring it.';
+
+  @override
   String get settingHintTraceReportMaxBytes =>
       'The largest error report this installation accepts. The app shortens the report\'s stack to fit before it sends; a report still larger is dropped.';
 
@@ -53636,6 +53658,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelStockWeighedGoods => 'Goods are sold by weight';
+
+  @override
+  String get settingLabelTakeOnKeepDays =>
+      'Days the values of such a file are kept';
+
+  @override
+  String get settingLabelTakeOnMaxRows => 'Lines in a file from another system';
 
   @override
   String get settingLabelTraceReportMaxBytes => 'Largest error report';

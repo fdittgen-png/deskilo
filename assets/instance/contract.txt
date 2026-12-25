@@ -648,7 +648,7 @@ constraint closure_days.closure_days_workspace_id_day_key UNIQUE (workspace_id, 
 constraint closure_days.closure_days_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint closure_days.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint closure_days.system_company_present CHECK ((company_id IS NOT NULL))
-constraint command_request.command_request_command_check CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text])))
+constraint command_request.command_request_command_check CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text])))
 constraint command_request.command_request_pkey PRIMARY KEY (workspace_id, request_id)
 constraint command_request.command_request_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint command_request.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -4430,6 +4430,33 @@ constraint suppliers.suppliers_workspace_id_fkey FOREIGN KEY (workspace_id) REFE
 constraint suppliers.suppliers_workspace_id_supplier_number_key UNIQUE (workspace_id, supplier_number)
 constraint suppliers.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint suppliers.system_company_present CHECK ((company_id IS NOT NULL))
+constraint take_on_batches.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint take_on_batches.system_company_present CHECK ((company_id IS NOT NULL))
+constraint take_on_batches.take_on_batches_counts_check CHECK ((jsonb_typeof(counts) = 'object'::text))
+constraint take_on_batches.take_on_batches_file_name_check CHECK (((char_length(file_name) >= 1) AND (char_length(file_name) <= 255)))
+constraint take_on_batches.take_on_batches_kind_check CHECK ((kind = ANY (ARRAY['customers'::text, 'suppliers'::text, 'items'::text, 'stock'::text])))
+constraint take_on_batches.take_on_batches_pkey PRIMARY KEY (id)
+constraint take_on_batches.take_on_batches_sha256_check CHECK ((sha256 ~ '^[0-9a-f]{64}$'::text))
+constraint take_on_batches.take_on_batches_state_check CHECK ((state = ANY (ARRAY['staged'::text, 'applying'::text, 'applied'::text, 'undone'::text])))
+constraint take_on_batches.take_on_batches_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint take_on_batches.take_on_batches_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint take_on_batches.take_on_batches_workspace_id_kind_sha256_key UNIQUE (workspace_id, kind, sha256)
+constraint take_on_rows.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint take_on_rows.system_company_present CHECK ((company_id IS NOT NULL))
+constraint take_on_rows.take_on_rows_applied_record CHECK (((applied_at IS NULL) OR (record_id IS NOT NULL)))
+constraint take_on_rows.take_on_rows_batch_id_line_key UNIQUE (batch_id, line)
+constraint take_on_rows.take_on_rows_data_check CHECK ((jsonb_typeof(data) = 'object'::text))
+constraint take_on_rows.take_on_rows_key_check CHECK ((char_length(key) <= 1000))
+constraint take_on_rows.take_on_rows_known_record CHECK (((verdict IS DISTINCT FROM 'known'::text) OR (record_id IS NOT NULL)))
+constraint take_on_rows.take_on_rows_line_check CHECK ((line >= 1))
+constraint take_on_rows.take_on_rows_pkey PRIMARY KEY (id)
+constraint take_on_rows.take_on_rows_record_of_verdict CHECK (((record_id IS NULL) OR ((verdict IS NOT NULL) AND (verdict <> 'refused'::text))))
+constraint take_on_rows.take_on_rows_refusal_check CHECK ((jsonb_typeof(refusal) = 'object'::text))
+constraint take_on_rows.take_on_rows_refusal_given CHECK (((NOT (verdict IS DISTINCT FROM 'refused'::text)) = (refusal IS NOT NULL)))
+constraint take_on_rows.take_on_rows_remarks_check CHECK ((jsonb_typeof(remarks) = 'array'::text))
+constraint take_on_rows.take_on_rows_verdict_check CHECK ((verdict = ANY (ARRAY['accepted'::text, 'refused'::text, 'known'::text])))
+constraint take_on_rows.take_on_rows_workspace_id_batch_id_fkey FOREIGN KEY (workspace_id, batch_id) REFERENCES take_on_batches(workspace_id, id) ON DELETE CASCADE
+constraint take_on_rows.take_on_rows_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint tax_exemption_certificates.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint tax_exemption_certificates.system_company_present CHECK ((company_id IS NOT NULL))
 constraint tax_exemption_certificates.tax_exemption_certificates_kind_check CHECK ((kind = ANY (ARRAY['resale'::text, 'nonprofit'::text, 'government'::text, 'other'::text])))
@@ -7734,6 +7761,19 @@ routine public.system_column_names() -> text[] | function | invoker | immutable 
 routine public.system_columns_stamp() -> trigger | function | invoker | volatile | exec:authenticated,service_role | body:300c2d072fc0
 routine public.take_bank_line_payment_v1(p_line_id uuid, p_member_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:52179c5c8f1b
 routine public.take_invoice_payment_v1(p_workspace_id uuid, p_invoice_id uuid, p_amount_cents integer, p_method text, p_paid_on date, p_note text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2340647571a8
+routine public.take_on_alike(p_name text) -> text | function | invoker | immutable | exec:service_role | body:546f4a399d76
+routine public.take_on_answer(p_batch uuid) -> jsonb | function | definer | volatile | exec:service_role | body:6ec306138eee
+routine public.take_on_check_v1(p_workspace uuid, p_batch uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5aab04d75738
+routine public.take_on_columns_v1(p_kind text) -> text[] | function | invoker | stable | exec:authenticated,service_role | body:2a0a815d0fb0
+routine public.take_on_file_guard(p_workspace uuid, p_kind text, p_rows jsonb) -> void | function | definer | volatile | exec:service_role | body:54878e5f1e8c
+routine public.take_on_guard(p_workspace uuid, p_kind text) -> void | function | definer | volatile | exec:service_role | body:294ea11ff721
+routine public.take_on_may(p_workspace uuid, p_kind text) -> boolean | function | definer | stable | exec:authenticated,service_role | body:e7ae1d0a274a
+routine public.take_on_refusal(p_code text, p_message text, p_detail text) -> jsonb | function | invoker | immutable | exec:service_role | body:a0c3dc2f87e3
+routine public.take_on_remark(p_workspace uuid, p_kind text, p_rows uuid[]) -> void | function | definer | volatile | exec:service_role | body:0f13e2f7d0c1
+routine public.take_on_rows_store(p_batch take_on_batches, p_rows jsonb) -> void | function | definer | volatile | exec:service_role | body:defb84811d72
+routine public.take_on_stage_v1(p_workspace uuid, p_request_id uuid, p_kind text, p_file_name text, p_sha256 text, p_rows jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0a1e32877407
+routine public.take_on_try(p_row take_on_rows) -> jsonb | function | definer | volatile | exec:service_role | body:6d9160cdb2a8
+routine public.take_on_write(p_row take_on_rows) -> uuid | function | definer | volatile | exec:service_role | body:049014d9d6cf
 routine public.tax_reference(p_domain text, p_country text, p_on date) -> TABLE(id uuid, domain text, country text, key text, valid_from date, valid_to date, value jsonb, source text, confirmed boolean) | function | definer | stable | exec:authenticated,service_role | body:7a175f70fb39
 routine public.tax_reference_code_refusal(p_domain text, p_value jsonb, p_stored jsonb) -> text | function | invoker | stable | exec:service_role | body:7994378ada0a
 routine public.tax_reference_history(p_domain text, p_country text, p_key text) -> TABLE(id uuid, domain text, country text, key text, valid_from date, valid_to date, value jsonb, source text, confirmed boolean) | function | definer | stable | exec:authenticated,service_role | body:6d2fb6df5d0a
@@ -8892,6 +8932,8 @@ trigger suppliers.master_references_known CREATE TRIGGER master_references_known
 trigger suppliers.suppliers_payment_term_profile_follow CREATE TRIGGER suppliers_payment_term_profile_follow BEFORE INSERT OR UPDATE OF payment_term_days, payment_term_profile_id ON public.suppliers FOR EACH ROW EXECUTE FUNCTION suppliers_payment_term_profile_follow()
 trigger suppliers.suppliers_person_by_command CREATE TRIGGER suppliers_person_by_command BEFORE INSERT OR UPDATE OF person_id ON public.suppliers FOR EACH ROW EXECUTE FUNCTION suppliers_person_by_command()
 trigger suppliers.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.suppliers FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger take_on_batches.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.take_on_batches FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger take_on_rows.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.take_on_rows FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger tax_exemption_certificates.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.tax_exemption_certificates FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger tax_reference.rate_component_one_split CREATE TRIGGER rate_component_one_split BEFORE INSERT OR UPDATE OF valid_to, value ON public.tax_reference FOR EACH ROW WHEN ((new.domain = 'rate_component'::text)) EXECUTE FUNCTION rate_component_one_split()
 trigger tax_reference.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.tax_reference FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()

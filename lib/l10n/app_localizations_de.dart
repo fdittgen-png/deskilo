@@ -19022,6 +19022,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get exportSheetNameSettingValues => 'Einstellungen';
 
   @override
+  String get exportSheetNameTakeOnBatches => 'Übernommene Dateien';
+
+  @override
+  String get exportSheetNameTakeOnRows => 'Übernommene Zeilen';
+
+  @override
   String get exportSheetNameTaxExemptionCertificates =>
       'Freistellungsbescheinigungen';
 
@@ -49229,6 +49235,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'waage, abwiegen, lose ware';
 
   @override
+  String get searchWordsSettingTakeOnKeepDays =>
+      'Import, CSV, Umzug, Übernahme, alte Daten, löschen, Datenschutz, Aufbewahrung';
+
+  @override
+  String get searchWordsSettingTakeOnMaxRows =>
+      'Import, CSV, Excel, Tabelle, Dateigröße, Umzug, Umstieg, Übernahme, Softwarewechsel';
+
+  @override
   String get seatDayAhead => 'Später';
 
   @override
@@ -53431,6 +53445,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'An: Ein neuer Lagerartikel wird in Kilogramm statt in Stück vorgeschlagen (Metzgerei, Bäckerei, Theke). Jeder Artikel kann weiterhin eine andere Einheit erhalten.';
 
   @override
+  String get settingHintTakeOnKeepDays =>
+      'Wie viele Tage die Werte jeder Zeile einer Datei aus einem anderen System aufbewahrt werden. Danach werden sie geleert; der Schlüssel im alten System, das Ergebnis und der daraus entstandene Datensatz bleiben.';
+
+  @override
+  String get settingHintTakeOnMaxRows =>
+      'Wie viele Zeilen eine Datei mit Kunden, Lieferanten, Artikeln oder Anfangsbestand aus einem anderen System haben darf. Eine längere Datei wird nicht angenommen; teilen Sie sie vorher auf.';
+
+  @override
   String get settingHintTraceReportMaxBytes =>
       'Der größte Fehlerbericht, den diese Installation annimmt. Die App kürzt den Stack des Berichts vor dem Senden; ein Bericht, der dann noch größer ist, wird verworfen.';
 
@@ -54203,6 +54225,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingLabelStockWeighedGoods => 'Ware wird nach Gewicht verkauft';
+
+  @override
+  String get settingLabelTakeOnKeepDays =>
+      'Tage, die die Werte einer solchen Datei bleiben';
+
+  @override
+  String get settingLabelTakeOnMaxRows =>
+      'Zeilen einer Datei aus einem anderen System';
 
   @override
   String get settingLabelTraceReportMaxBytes => 'Größter Fehlerbericht';

@@ -63,6 +63,8 @@
   "exportSheetNameVatDeclarations": "Dichiarazioni IVA",
   "exportSheetNameEinvoiceInbox": "Fatture elettroniche ricevute",
   "exportSheetNameEinvoiceDeliveries": "Consegne della piattaforma",
+  "exportSheetNameTakeOnBatches": "File importati",
+  "exportSheetNameTakeOnRows": "Righe importate",
   "exportSheetNameGuestParticipations": "Visite di ospiti",
   "exportSheetNameRightsRequests": "Richieste privacy",
   "exportSheetNameOverview": "Panoramica",
