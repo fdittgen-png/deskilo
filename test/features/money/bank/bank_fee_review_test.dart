@@ -2,9 +2,12 @@
 //
 // A card payout of 245.00 for invoices of 250.00: the fee the bank kept is ticked beside the invoices, booked with them
 // by one press, never twice, and taken back when the invoices are not paid.
+import 'dart:async';
+
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/expense_category.dart';
+import 'package:deskilo/features/money/presentation/widgets/bank_review_sending.dart' show bankAnswerWait;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -145,6 +148,77 @@ void main() {
     expect(spreadKey('bank-review'), findsNothing);
   });
 
+  for (final late in [false, true]) {
+    testWidgets(
+      'no answer while the fee is booked: checked, it stands, and the invoices are paid by a press of their own'
+      '${late ? ', also when the answer comes late' : ''}',
+      (tester) async {
+        final page = await review(tester);
+        await page.press('bank-review-fee');
+        final answer = Completer<void>();
+        page.fees.holdFee = answer;
+        await tester.tap(spreadKey('bank-match-confirm'));
+        await tester.pump(bankAnswerWait - const Duration(seconds: 1));
+        expect(spreadKey('bank-review-silent'), findsNothing);
+        await tester.pump(const Duration(seconds: 2));
+        expect(find.text('No answer yet.'), findsOneWidget);
+        expect(button(tester), 'Check again');
+        await page.press('bank-match-confirm');
+        expect(problem(tester), startsWith('The fee is booked. The invoices are not paid yet.'));
+        if (late) {
+          answer.complete();
+          await tester.pumpAndSettle();
+          expect(problem(tester), startsWith('The fee is booked. The invoices are not paid yet.'));
+        }
+        expect((await page.booked(), page.fees.invoiceRequests.length), ('500', 0));
+        expect(button(tester), 'Confirm €250.00 for 3 invoices');
+        await page.press('bank-match-confirm');
+        if (!late) answer.complete();
+        await tester.pumpAndSettle();
+        expect((await page.booked(), (await page.line()).allocatedCents), ('500', 25000));
+        expect((page.fees.feeRequests.length, page.fees.invoiceRequests.length), (1, 1));
+        expect(spreadKey('bank-review'), findsNothing);
+      },
+    );
+  }
+
+  testWidgets('the fee is booked and the movement cannot be read after it: nothing is paid before the fee was seen, then once', (tester) async {
+    final page = await review(tester);
+    await page.press('bank-review-fee');
+    page.fees.failReadAfterFee = true;
+    await tester.tap(spreadKey('bank-match-confirm'));
+    // The page reads again by itself for a while before it says anything.
+    await tester.pump(bankAnswerWait);
+    await tester.pump();
+    expect(find.text('No answer yet.'), findsOneWidget);
+    expect(button(tester), 'Check again');
+    expect(page.fees.invoiceRequests, isEmpty, reason: 'nothing is paid on a fee nobody saw');
+    page.fees.failReadAfterFee = false;
+    await page.press('bank-match-confirm');
+    expect(spreadKey('bank-review'), findsNothing, reason: 'read at last, the press goes on to the invoices');
+    expect((await page.booked(), (await page.line()).allocatedCents), ('500', 25000));
+    expect((page.fees.feeRequests.length, page.fees.invoiceRequests.length), (1, 1));
+  });
+
+  testWidgets('the answer of taking the fee back gets lost: it is gone after a check, and booked once when wanted again', (tester) async {
+    final page = await review(tester);
+    await page.press('bank-review-fee');
+    page.fees.refuseInvoices = Exception('no way');
+    await page.press('bank-match-confirm');
+    page.fees.loseTakingBack = true;
+    await page.press('bank-review-fee-back');
+    expect(await page.booked(), isEmpty);
+    expect(spreadKey('bank-review-problem'), findsNothing, reason: 'it is done, only the answer was lost');
+    expect(find.text('Bank charges · €5.00'), findsNothing);
+    expect(tester.widget<CheckboxListTile>(tick).value, isFalse);
+    expect(button(tester), 'Confirm €245.00 for 3 invoices');
+    expect(page.fees.takingBackRequests, hasLength(1));
+    await page.press('bank-review-fee');
+    await page.press('bank-match-confirm');
+    expect((await page.booked(), (await page.line()).allocatedCents), ('500', 25000));
+    expect(page.fees.feeRequests.toSet(), hasLength(2), reason: 'one fee, and the one booked anew');
+  });
+
   testWidgets('a lost fee is found before the invoices are paid without the tick', (tester) async {
     final page = await review(tester);
     await page.press('bank-review-fee');
@@ -194,7 +268,13 @@ void main() {
     page.fees.refuseInvoices = Exception('no way');
     await page.press('bank-match-confirm');
     await page.press('bank-match-cancel');
-    await page.choose(all);
+    // What the movement carries is seen first; what is left of it goes on to the invoices.
+    await page.openLine();
+    await page.press('bank-entries-go-on');
+    for (final (i, number) in all.indexed) {
+      if (i > 0) await page.press('bank-review-add');
+      await page.press('bank-match-invoice-id-$number');
+    }
     expect(find.text('Bank charges · €5.00'), findsOneWidget);
     expect(tick, findsNothing, reason: 'the invoices are exactly the movement and its fee');
     await page.press('bank-review-fee-back');

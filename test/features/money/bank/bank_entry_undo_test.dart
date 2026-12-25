@@ -108,6 +108,27 @@ void main() {
     expect((await page.line(3)).booked.entries, hasLength(1));
   });
 
+  testWidgets('a fee no invoice needs is undone by its own press, and the invoice beside it stays paid', (tester) async {
+    page.addInvoice('A1', 16000);
+    await page.book(3, fee: 500, note: 'As the provider says');
+    await page.bank.allocateLine(
+      (await page.line(3)).id,
+      parts: [(invoiceId: 'A1', amountCents: 16000, dueCents: 16000)],
+      note: '',
+      requestId: 'pay',
+    );
+    await page.pump(tester);
+    await page.open(tester, 3);
+    expect(find.byKey(const ValueKey('bank-allocation-undo-A1')), findsOneWidget);
+    expect(find.text('Bank charges · €5.00'), findsOneWidget);
+    expect(find.textContaining('As the provider says'), findsOneWidget);
+    await page.press(tester, await undoKey(3));
+    await tester.enterText(find.byKey(const ValueKey('bank-entry-undo-reason')), 'wrong');
+    await page.press(tester, 'bank-entry-undo-confirm');
+    final line = await page.line(3);
+    expect((line.booked.entries.length, line.allocatedCents), (0, 16000));
+  });
+
   testWidgets('a charge of a closed month says so, and is undone once the month is open again', (tester) async {
     await page.book(1);
     page.bank.booksClosedThrough = DateTime.utc(2026, 10, 31);

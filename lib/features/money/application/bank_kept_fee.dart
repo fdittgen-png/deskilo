@@ -3,6 +3,7 @@
 // The fee the bank kept of money in, booked before the invoices it is missing for are paid, and taken back when they are
 // not. The movement is read before and after, so a fee whose answer got lost is found and never booked again.
 import '../../../core/ids/request_id.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/bank/bank_records.dart';
 import '../domain/bank/bank_split_plan.dart';
 import 'bank_import_commands.dart';
@@ -34,7 +35,8 @@ class BankKeptFee {
   String _id(String what) => _ids.putIfAbsent(what, newRequestId);
 
   /// Books [cents] of [seen], the movement as the person has it before them, under [categoryId]. Answers the movement
-  /// with the fee on it; null when it was [changed] meanwhile and nothing was booked. A refusal propagates.
+  /// with the fee on it; null when it was [changed] meanwhile and nothing was booked, or when the fee was found before
+  /// the answer came. A refusal propagates.
   Future<StoredBankLine?> book(StoredBankLine seen, {required int cents, required String categoryId}) async {
     changed = false;
     final now = await readLine();
@@ -48,6 +50,8 @@ class BankKeptFee {
       if (bankNeedsSecondPerson(e)) _sent = null;
       Error.throwWithStackTrace(e, st);
     }
+    // The review looked after a silence and found it: this answer is late and tells nothing new.
+    if (!isUnsettled) return null;
     answered = true;
     final after = await readLine();
     return arrivedOn(after) ? after : _changed();
@@ -68,12 +72,30 @@ class BankKeptFee {
     return stands;
   }
 
-  /// Takes [fee] of [line] back for [reason]; the same again is done once. Answers the movement without it.
+  /// Takes [fee] of [line] back for [reason]; the same again is done once. Answers the movement without it, also when
+  /// only the answer got lost.
   Future<StoredBankLine?> takeBack(StoredBankLine line, BankLineEntry fee, {required String reason}) async {
-    await bank.unbook(line, fee, reason: reason, requestId: _id('back ${fee.id}'));
-    final after = await readLine();
+    StoredBankLine? after;
+    try {
+      await bank.unbook(line, fee, reason: reason, requestId: _id('back ${fee.id}'));
+    } on Object catch (e, st) {
+      after = await _without(fee);
+      if (after == null) Error.throwWithStackTrace(e, st);
+    }
+    after ??= await readLine();
     _forget();
     return after;
+  }
+
+  /// The movement when [fee] is gone from it; null while it stands, or when the movement cannot be read either.
+  Future<StoredBankLine?> _without(BankLineEntry fee) async {
+    try {
+      final now = await readLine();
+      return now != null && now.booked.entries.every((e) => e.id != fee.id) ? now : null;
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the movement was not read after its fee went back', error: e, stackTrace: st);
+      return null;
+    }
   }
 
   /// Whether [now] is as [seen]: the same is free on it, and the same was booked from it.

@@ -21,6 +21,15 @@ class FeeBank extends FakeBankStatementRepository {
   /// The fee is booked and its answer does not come.
   bool loseFee = false;
 
+  /// The fee is booked and its answer comes once this is completed.
+  Completer<void>? holdFee;
+
+  /// The movements cannot be read once the fee was booked, until this is taken back.
+  bool failReadAfterFee = false;
+
+  /// The fee is taken back and the answer does not come.
+  bool loseTakingBack = false;
+
   /// Thrown instead of booking the fee.
   Exception? refuseFee;
 
@@ -32,6 +41,7 @@ class FeeBank extends FakeBankStatementRepository {
 
   final feeRequests = <String>[];
   final invoiceRequests = <String>[];
+  final takingBackRequests = <String>[];
 
   @override
   Future<BankLineStatus?> bookLine(
@@ -49,8 +59,34 @@ class FeeBank extends FakeBankStatementRepository {
     }
     final status = await super.bookLine(
       lineId, note: note, requestId: requestId, categoryId: categoryId, vatRateId: vatRateId, feeCents: feeCents);
+    if (holdFee case final answer?) {
+      holdFee = null;
+      await answer.future;
+    }
     if (loseFee) {
       loseFee = false;
+      throw TimeoutException('no answer');
+    }
+    return status;
+  }
+
+  @override
+  Future<List<StoredBankLine>> fetchLines(String statementId) async {
+    if (failReadAfterFee && feeRequests.isNotEmpty) throw Exception('not read');
+    return super.fetchLines(statementId);
+  }
+
+  @override
+  Future<BankLineStatus?> unbookLine(
+    String lineId, {
+    required String reason,
+    required String requestId,
+    String? entryId,
+  }) async {
+    takingBackRequests.add(requestId);
+    final status = await super.unbookLine(lineId, reason: reason, requestId: requestId, entryId: entryId);
+    if (loseTakingBack) {
+      loseTakingBack = false;
       throw TimeoutException('no answer');
     }
     return status;
