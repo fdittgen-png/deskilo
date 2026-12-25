@@ -49423,7 +49423,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBankImport =>
-      'reconciliation, incoming payments';
+      'reconciliation, incoming payments, bank charges, bank fee, account fee, card fee, card terminal, interest, to clarify, unclear payment';
 
   @override
   String get searchWordsFunctionBillingCustomers => 'client, address book';

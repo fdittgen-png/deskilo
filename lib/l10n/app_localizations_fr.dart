@@ -49978,7 +49978,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchWordsFunctionBadgeSignIn => 'carte, clé, accès';
 
   @override
-  String get searchWordsFunctionBankImport => 'compte bancaire, virement';
+  String get searchWordsFunctionBankImport =>
+      'compte bancaire, virement, frais bancaires, commission bancaire, agios, frais de carte, terminal de paiement, intérêts, à éclaircir, paiement non identifié';
 
   @override
   String get searchWordsFunctionBillingCustomers =>

@@ -49755,7 +49755,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchWordsFunctionBadgeSignIn => 'tarjeta, llave, acceso';
 
   @override
-  String get searchWordsFunctionBankImport => 'cuenta bancaria, transferencia';
+  String get searchWordsFunctionBankImport =>
+      'cuenta bancaria, transferencia, comisión bancaria, gastos bancarios, comisión de la tarjeta, datáfono, intereses, por aclarar, pago sin identificar';
 
   @override
   String get searchWordsFunctionBillingCustomers =>

@@ -76229,7 +76229,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Bank statements"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'reconciliation, incoming payments'**
+  /// **'reconciliation, incoming payments, bank charges, bank fee, account fee, card fee, card terminal, interest, to clarify, unclear payment'**
   String get searchWordsFunctionBankImport;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Billing customers"; words a person would type, not a translation

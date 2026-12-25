@@ -49923,7 +49923,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBankImport =>
-      'bankabgleich, zahlungseingang, umsätze';
+      'bankabgleich, zahlungseingang, umsätze, bankspesen, bankgebühr, kontoführung, kartengebühr, kartenterminal, zinsen, zu klären, unklare zahlung';
 
   @override
   String get searchWordsFunctionBillingCustomers =>

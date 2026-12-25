@@ -65215,7 +65215,7 @@
   "@searchWordsFunctionBadgeSignIn": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Sign in with a badge\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionBankImport": "reconciliation, incoming payments",
+  "searchWordsFunctionBankImport": "reconciliation, incoming payments, bank charges, bank fee, account fee, card fee, card terminal, interest, to clarify, unclear payment",
   "@searchWordsFunctionBankImport": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bank statements\"; words a person would type, not a translation"
   },

@@ -49846,7 +49846,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBankImport =>
-      'riconciliazione, conto bancario, bonifico';
+      'riconciliazione, conto bancario, bonifico, spese bancarie, commissione bancaria, commissione carta, commissioni pos, interessi, da chiarire, pagamento non identificato';
 
   @override
   String get searchWordsFunctionBillingCustomers =>
