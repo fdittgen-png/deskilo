@@ -56,6 +56,9 @@ class DirectoryWorkspace {
   final String networkId;
   final String? name;
 
+  /// Its id where it lives: what its colour in Me comes from, on every page.
+  String get workspaceId => networkId.split(':').last;
+
   /// Whether it is the test side of a business, listed because I do not share its live side. A server that does not say
   /// the side yet, and a business of another installation, leave it unmarked.
   final bool testSide;

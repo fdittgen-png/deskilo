@@ -57,6 +57,10 @@ enum RowMenuButton {
   /// phone sees no button; the long press opens the same menu.
   onHover,
 
+  /// Like [onHover], but over the end of the row: nothing in the row moves when it comes. What stands there makes room for
+  /// it by [RowMenuShown].
+  over,
+
   /// Never: the row draws its own ⋯, sized to the row, and calls
   /// [RowMenuState.open] (a dense desk table, whose rows are 36 high with a
   /// mouse). Every other way into the menu stays.
@@ -77,6 +81,7 @@ class RowMenu extends StatefulWidget {
     this.focusable = false,
     this.tooltip,
     this.fullTarget = false,
+    this.opens,
   });
 
   /// The row's actions, in menu order.
@@ -111,8 +116,25 @@ class RowMenu extends StatefulWidget {
   /// The button's tooltip; the platform's "More options" when null.
   final String? tooltip;
 
+  /// What the button, a press and the keys open in place of the menu: a page's own, richer one. [actions] stay what a
+  /// screen reader offers.
+  final VoidCallback? opens;
+
   @override
   State<RowMenu> createState() => RowMenuState();
+}
+
+/// Whether the button of a [RowMenu] stands over the end of its row now ([RowMenuButton.over]).
+class RowMenuShown extends InheritedWidget {
+  const RowMenuShown({super.key, required this.shown, required super.child});
+
+  final bool shown;
+
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<RowMenuShown>()?.shown ?? false;
+
+  @override
+  bool updateShouldNotify(RowMenuShown old) => shown != old.shown;
 }
 
 class RowMenuState extends State<RowMenu> {
@@ -123,7 +145,7 @@ class RowMenuState extends State<RowMenu> {
   final GlobalKey _row = GlobalKey();
 
   void _hover(bool hovered) {
-    if (widget.button != RowMenuButton.onHover || _hovered == hovered) return;
+    if (widget.button != RowMenuButton.onHover && widget.button != RowMenuButton.over || _hovered == hovered) return;
     setState(() => _hovered = hovered);
   }
 
@@ -131,6 +153,7 @@ class RowMenuState extends State<RowMenu> {
   /// press, over [anchor] for the button or a key. Asked twice at once it
   /// opens once, and the chosen action runs once.
   Future<void> open({Offset? at, BuildContext? anchor}) async {
+    if (widget.opens case final opens?) return opens();
     if (widget.actions.isEmpty) return;
     final navigator = Navigator.of(context);
     final overlay = navigator.overlay!.context.findRenderObject()! as RenderBox;
@@ -269,9 +292,17 @@ class RowMenuState extends State<RowMenu> {
       builder: (context, mouse, _) {
         final show = switch (widget.button) {
           RowMenuButton.always => true,
-          RowMenuButton.onHover => (mouse && _hovered) || _focused,
+          RowMenuButton.onHover || RowMenuButton.over => (mouse && _hovered) || _focused,
           RowMenuButton.none => false,
         };
+        if (widget.button == RowMenuButton.over) {
+          return Stack(
+            children: [
+              RowMenuShown(shown: show, child: kept),
+              if (show) PositionedDirectional(top: 0, end: RowMenuMetrics.overEnd, child: _moreButton()),
+            ],
+          );
+        }
         if (!show) return kept;
         final body = widget.expand
             ? Expanded(child: kept)
@@ -306,4 +337,7 @@ abstract final class RowMenuMetrics {
 
   /// The ⋯ glyph: smaller than a toolbar icon, it sits beside content.
   static const double buttonIcon = 18;
+
+  /// Between the end of the row and a button that stands over it.
+  static const double overEnd = 8;
 }

@@ -61,6 +61,44 @@ class MeChoice<T extends Object> extends StatelessWidget {
   );
 }
 
+/// What a page is narrowed by: its [choice] of views, then its [line] of businesses; under one another in a window that
+/// has no room for both.
+class MeNarrowing extends StatelessWidget {
+  const MeNarrowing({super.key, required this.choice, this.line});
+
+  final Widget choice;
+  final Widget? line;
+
+  /// The room from which on both stand on one line.
+  static const double _together = 720;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, room) {
+      final line = this.line;
+      final views = Padding(
+        padding: const EdgeInsetsDirectional.only(start: MeSpace.s4, end: MeSpace.s2),
+        child: choice,
+      );
+      if (line == null) return Align(alignment: AlignmentDirectional.centerStart, child: views);
+      if (room.maxWidth < _together) {
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [views, line]);
+      }
+      return Row(
+        children: [
+          // no wider than its views: the businesses have the rest
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: room.maxWidth / 2),
+            child: IntrinsicWidth(child: views),
+          ),
+          const SizedBox(height: MeSpace.s6, child: VerticalDivider(width: 1)),
+          Expanded(child: line),
+        ],
+      );
+    },
+  );
+}
+
 /// The businesses a page is narrowed by, on one line that scrolls sideways, with [more] choices after them.
 class MeBusinessLine extends StatelessWidget {
   const MeBusinessLine({
@@ -69,7 +107,6 @@ class MeBusinessLine extends StatelessWidget {
     required this.businesses,
     required this.chosen,
     required this.onChosen,
-    this.before,
     this.more = const [],
   });
 
@@ -82,15 +119,11 @@ class MeBusinessLine extends StatelessWidget {
   /// The business the page is narrowed to; null for all of them.
   final String? chosen;
   final ValueChanged<String?> onChosen;
-
-  /// A choice that comes before the businesses, on the same line.
-  final Widget? before;
   final List<Widget> more;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n, t = MeTokens.of(context);
-    const line = SizedBox(height: MeLayout.minTarget, child: VerticalDivider(width: 1));
     return Semantics(
       label: l10n.meCalendarBusinessFilter,
       container: true,
@@ -100,7 +133,6 @@ class MeBusinessLine extends StatelessWidget {
           child: Row(
             spacing: MeSpace.s2,
             children: [
-              if (before case final before?) ...[before, line],
               MeSourceChip(
                 chipKey: ValueKey('$keys-all'),
                 label: l10n.meCalendarAllBusinesses,
@@ -116,7 +148,7 @@ class MeBusinessLine extends StatelessWidget {
                   selected: chosen == id,
                   onSelected: () => onChosen(id),
                 ),
-              if (more.isNotEmpty) line,
+              if (more.isNotEmpty) const SizedBox(height: MeSpace.s6, child: VerticalDivider(width: 1)),
               ...more,
             ],
           ),

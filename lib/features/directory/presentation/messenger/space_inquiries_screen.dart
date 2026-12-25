@@ -4,10 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/me_kit/me_entry.dart';
+import '../../../../core/ui/me_kit/me_face.dart';
+import '../../../../core/ui/me_kit/me_page.dart';
+import '../../../../core/ui/me_kit/me_says.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/messenger.dart';
@@ -66,47 +69,38 @@ class SpaceInquiriesScreen extends ConsumerWidget {
     final format = ref.watch(appFormatProvider);
     final provider = workspaceInquiriesProvider(workspaceId);
     final inquiries = ref.watch(provider);
-    return Scaffold(
+    return MePage(
       key: const ValueKey('space-inquiries'),
-      appBar: pageBar(context, title: l10n.messengerInquiriesTitle),
-      body: switch (inquiries) {
-        AsyncData(value: final list) when list.isEmpty => Center(
-          child: Padding(
-            padding: AppSpacing.lgAll,
-            child: Text(
-              l10n.messengerInquiriesEmpty,
-              key: const ValueKey('space-inquiries-empty'),
-            ),
-          ),
+      title: l10n.messengerInquiriesTitle,
+      about: Text(workspaceName),
+      child: switch (inquiries) {
+        AsyncData(value: final list) when list.isEmpty => MeNothing(
+          key: const ValueKey('space-inquiries-empty'),
+          icon: Icons.support_agent_outlined,
+          text: l10n.messengerInquiriesEmpty,
         ),
         AsyncData(value: final list) => RefreshIndicator(
           onRefresh: () async => ref.invalidate(provider),
           child: ListView(
+            padding: const EdgeInsets.only(bottom: MeSpace.s6),
             children: [
               for (final inquiry in list)
-                ListTile(
+                MeEntry(
                   key: ValueKey('space-inquiry-${inquiry.id}'),
-                  leading: const Icon(Icons.support_agent_outlined),
-                  title: Text(
-                    l10n.messengerInquiryFrom(inquiry.requesterName),
-                  ),
-                  subtitle: Text(
-                    inquiry.lastBody,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  trailing: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        format.date(inquiry.lastAt),
-                        style: Theme.of(context).textTheme.labelSmall,
-                      ),
-                      if (inquiry.unread > 0)
-                        Badge.count(count: inquiry.unread),
-                    ],
-                  ),
+                  hue: MeTokens.of(context).sourceHueOf(workspaceId),
+                  strong: inquiry.unread > 0,
+                  face: MeFace.person(inquiry.requesterName),
+                  title: l10n.messengerInquiryFrom(inquiry.requesterName),
+                  corner: Text(format.date(inquiry.lastAt), style: Theme.of(context).textTheme.bodySmall),
+                  lines: [
+                    Row(
+                      spacing: MeSpace.s2,
+                      children: [
+                        Expanded(child: Text(inquiry.lastBody, maxLines: 2, overflow: TextOverflow.ellipsis)),
+                        if (inquiry.unread > 0) Badge.count(count: inquiry.unread),
+                      ],
+                    ),
+                  ],
                   onTap: () async {
                     await contextThreadPage.open<void>(
                       context,
@@ -114,6 +108,7 @@ class SpaceInquiriesScreen extends ConsumerWidget {
                         kind: MessageContextKind.inquiryIn,
                         contextId: inquiry.id,
                         workspaceId: workspaceId,
+                        business: workspaceId,
                         title: inquiry.requesterName,
                         subtitle: l10n.messengerContextInquiryIn(workspaceName),
                       ),
@@ -124,7 +119,8 @@ class SpaceInquiriesScreen extends ConsumerWidget {
             ],
           ),
         ),
-        AsyncError(:final error) => Center(
+        AsyncError(:final error) => Align(
+          alignment: Alignment.topCenter,
           child: ReadFailureBanner(
             error: error,
             retryKey: const ValueKey('space-inquiries-retry'),

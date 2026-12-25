@@ -23967,6 +23967,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get inboxChatsTab => 'Chats';
 
   @override
+  String get inboxEarlier => 'Antes';
+
+  @override
   String get inboxFilterAll => 'Todos';
 
   @override
@@ -23986,6 +23989,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get inboxNoUnread => 'Nada sin leer — está al día.';
+
+  @override
+  String get inboxPinned => 'Fijadas';
 
   @override
   String inboxRequestsCount(int count) {

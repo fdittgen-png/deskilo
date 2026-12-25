@@ -12,6 +12,7 @@ import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/time/clock.dart';
 import '../../../domain/member_note.dart';
 import '../conversation_day_separator.dart';
+import '../message_tile.dart' show followsMessage;
 
 class ConversationMessageList extends ConsumerWidget {
   const ConversationMessageList({
@@ -30,7 +31,9 @@ class ConversationMessageList extends ConsumerWidget {
 
   /// "Load earlier" (or its progress) above the oldest message; null when none is offered.
   final Widget? earlierRow;
-  final Widget Function(MemberNote note) bubbleOf;
+
+  /// The bubble of a message, which [follows] another one of the same person or not.
+  final Widget Function(MemberNote note, {required bool follows}) bubbleOf;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -55,13 +58,31 @@ class ConversationMessageList extends ConsumerWidget {
   /// The message at [i], behind a date separator where the day changes.
   Widget _messageAt(BuildContext context, WidgetRef ref, int i) {
     final note = messages[i];
-    final bubble = bubbleOf(note);
     final previous = i > 0 ? messages[i - 1] : null;
     final format = appFormatOf(context);
-    if (!hub || (previous != null && sameLocalDay(format, previous.createdAt, note.createdAt))) return bubble;
-    return Column(children: [
-      ConversationDaySeparator(day: format.wall(note.createdAt), today: ref.read(clockProvider).now()),
-      bubble,
-    ]);
+    final sameDay = previous != null && sameLocalDay(format, previous.createdAt, note.createdAt);
+    final bubble = bubbleOf(
+      note,
+      follows:
+          sameDay &&
+          previous.notice == null &&
+          followsMessage(
+            author: note.fromMemberId,
+            at: note.createdAt,
+            before: previous.fromMemberId,
+            beforeAt: previous.createdAt,
+          ),
+    );
+    if (!hub || sameDay) return bubble;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ConversationDaySeparator(
+          day: format.wall(note.createdAt),
+          today: format.wall(ref.read(clockProvider).now()),
+        ),
+        bubble,
+      ],
+    );
   }
 }

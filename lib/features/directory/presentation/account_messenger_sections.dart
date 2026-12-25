@@ -5,6 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_columns.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_face.dart';
 import '../domain/account_rows_from_json.dart';
 import '../providers/directory_providers.dart';
 
@@ -31,16 +34,12 @@ class _ContactResultsState extends ConsumerState<ContactResults> {
   final _pages = <String>[];
 
   Widget _person(BuildContext context, AccountPersonRow person) {
-    final l = context.l10n;
-    final id = person.id;
-    final name = person.name;
-    return ListTile(
+    final (:id, :name) = (id: person.id, name: person.name);
+    return MeEntry(
       key: ValueKey('account-messenger-person-$id'),
-      title: Text(name),
-      subtitle: widget.host.isEmpty
-          ? null
-          : Text(l.messengerOnServer(widget.host)),
-      trailing: const Icon(Icons.chat_outlined),
+      face: MeFace.person(name),
+      title: name,
+      lines: [if (widget.host.isNotEmpty) Text(context.l10n.messengerOnServer(widget.host))],
       onTap: () => widget.onOpen(id, name),
     );
   }
@@ -55,7 +54,7 @@ class _ContactResultsState extends ConsumerState<ContactResults> {
     return switch (ref.watch(provider)) {
       AsyncData(value: final people) => Column(
         children: [
-          for (final person in people) _person(context, person),
+          MeColumns(children: [for (final person in people) _person(context, person)]),
           if (people.length == 50)
             TextButton(
               key: const ValueKey('account-messenger-sections-text-button'),
@@ -105,26 +104,16 @@ class _AccountConversationListState
 
   /// One conversation: its unread count, and its server when not this one.
   Widget _row(BuildContext context, AccountConversationRow conversation) {
-    final l = context.l10n;
-    final id = conversation.id;
-    final name = conversation.name;
+    final id = conversation.id, name = conversation.name, unread = conversation.unread;
     final recipient = conversation.recipient;
-    final unread = conversation.unread;
-    return ListTile(
+    return MeEntry(
       key: ValueKey('account-conversation-$id'),
-      title: Text(name),
-      subtitle: widget.host.isEmpty
-          ? null
-          : Text(l.messengerOnServer(widget.host)),
-      trailing: unread > 0
-          ? Badge.count(
-              key: ValueKey('account-conversation-unread-$id'),
-              count: unread,
-            )
-          : null,
-      onTap: recipient == null
-          ? null
-          : () => widget.onOpen(recipient, name, id),
+      face: MeFace.person(name),
+      title: name,
+      strong: unread > 0,
+      corner: unread > 0 ? Badge.count(key: ValueKey('account-conversation-unread-$id'), count: unread) : null,
+      lines: [if (widget.host.isNotEmpty) Text(context.l10n.messengerOnServer(widget.host))],
+      onTap: recipient == null ? null : () => widget.onOpen(recipient, name, id),
     );
   }
 
@@ -139,7 +128,7 @@ class _AccountConversationListState
     return switch (ref.watch(provider)) {
       AsyncData(value: final conversations) => Column(
         children: [
-          for (final conversation in conversations) _row(context, conversation),
+          MeColumns(children: [for (final conversation in conversations) _row(context, conversation)]),
           if (_pages.isNotEmpty || conversations.length >= 50)
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

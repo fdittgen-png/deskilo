@@ -68,6 +68,25 @@ ThemeData meThemeFrom(ThemeData base) {
         (states) => BorderSide(color: states.contains(WidgetState.selected) ? t.accent : t.interactiveBorder),
       ),
     ),
+    // a field is a frame on the surface; a search, which says so itself, is a filled pill
+    inputDecorationTheme: derived.inputDecorationTheme.copyWith(
+      filled: true,
+      fillColor: t.surface,
+      border: WidgetStateInputBorder.resolveWith((states) {
+        final focused = states.contains(WidgetState.focused);
+        return OutlineInputBorder(
+          borderRadius: MeRadius.controlAll,
+          borderSide: BorderSide(
+            color: states.contains(WidgetState.error)
+                ? derived.colorScheme.error
+                : states.contains(WidgetState.disabled)
+                ? t.decorativeBorder
+                : (focused ? t.accent : t.interactiveBorder),
+            width: focused ? MeSpace.hair : 1,
+          ),
+        );
+      }),
+    ),
     badgeTheme: derived.badgeTheme.copyWith(backgroundColor: t.accent, textColor: t.onAccent),
     progressIndicatorTheme: derived.progressIndicatorTheme.copyWith(
       color: t.accent,

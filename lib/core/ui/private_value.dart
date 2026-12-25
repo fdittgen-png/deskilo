@@ -10,8 +10,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../l10n/context_l10n.dart';
 import '../privacy/private_values.dart';
+import 'tap_room.dart';
 
 class PrivateValue extends ConsumerStatefulWidget {
   const PrivateValue({
@@ -23,6 +25,7 @@ class PrivateValue extends ConsumerStatefulWidget {
     this.hideLabel,
     this.revealKey,
     this.onlyWhereOffered = false,
+    this.inLine = false,
   });
 
   /// The value, built only while it is shown.
@@ -48,6 +51,10 @@ class PrivateValue extends ConsumerStatefulWidget {
   /// value masked even where the choice is not offered (an amount).
   final bool onlyWhereOffered;
 
+  /// A value that is one line of a row: hidden or shown, it begins where the line begins and the row keeps its height.
+  /// The reveal is reached within a full target around it ([TapRoom]).
+  final bool inLine;
+
   @override
   ConsumerState<PrivateValue> createState() => _PrivateValueState();
 }
@@ -68,8 +75,21 @@ class _PrivateValueState extends ConsumerState<PrivateValue> {
       return widget.child;
     }
     if (!ref.watch(privateValuesMaskedProvider)) return widget.child;
-    final l10n = context.l10n;
-    final style = TextButton.styleFrom(minimumSize: const Size(48, 48));
+    final l10n = context.l10n, inLine = widget.inLine;
+    final style = inLine
+        ? TextButton.styleFrom(
+            minimumSize: Size.zero,
+            padding: EdgeInsets.zero,
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            visualDensity: VisualDensity.standard,
+          )
+        : TextButton.styleFrom(minimumSize: const Size(48, 48));
+    final button = _button(l10n, style);
+    if (!inLine) return button;
+    return Align(alignment: AlignmentDirectional.centerStart, heightFactor: 1, child: TapRoom(child: button));
+  }
+
+  Widget _button(AppLocalizations l10n, ButtonStyle style) {
     if (_shown) {
       final hide = widget.hideLabel ?? l10n.privateValueHide;
       return Tooltip(

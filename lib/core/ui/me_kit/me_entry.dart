@@ -75,7 +75,11 @@ class MeEntry extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = MeTokens.of(context), color = hue ?? t.accent, settled = standing == MeStanding.settled;
     final button = this.button;
-    final words = InkWell(
+    final words = Semantics(
+      container: true,
+      button: onTap == null ? null : true,
+      selected: open ? true : null,
+      child: InkWell(
       onTap: onTap,
       borderRadius: MeRadius.entryAll,
       child: ConstrainedBox(
@@ -93,6 +97,7 @@ class MeEntry extends StatelessWidget {
             ],
           ),
         ),
+      ),
       ),
     );
     return Padding(

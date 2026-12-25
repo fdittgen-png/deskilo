@@ -52,8 +52,12 @@ class MePage extends StatelessWidget {
     super.key,
     required this.title,
     required this.child,
-    this.subtitle,
+    this.about,
+    this.face,
+    this.onTitle,
+    this.titleKey,
     this.back,
+    this.inPanel = false,
     this.search,
     this.tools = const [],
     this.moreKey = const ValueKey('me-page-more'),
@@ -64,11 +68,21 @@ class MePage extends StatelessWidget {
 
   final String title;
 
-  /// One quiet line under the name: the day, how many there are.
-  final String? subtitle;
+  /// What is said quietly under the name: the day, how many there are, where a conversation takes place.
+  final Widget? about;
 
-  /// The way back from a page that stands over another; null for one of Me's destinations.
+  /// Whom or what the page is about, before its name.
+  final Widget? face;
+
+  /// What the name opens: the person, who is in a group.
+  final VoidCallback? onTitle;
+  final Key? titleKey;
+
+  /// The way back from a page that stands over another. A page that was opened over another one has it without saying so.
   final Widget? back;
+
+  /// Whether it stands in a [MePanel] beside a list, which keeps the way to the other pages.
+  final bool inPanel;
   final MeSearch? search;
   final List<BoardTool> tools;
 
@@ -86,19 +100,51 @@ class MePage extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: MeTokens.of(context).canvas,
-    body: SafeArea(
-      bottom: false,
-      child: UnderTools(
-        stays: said.isNotEmpty,
-        tools: _Head(page: this),
-        said: [...narrowing, ...said],
-        reading: reading,
-        child: child,
+  Widget build(BuildContext context) {
+    final t = MeTokens.of(context);
+    return Scaffold(
+      backgroundColor: inPanel ? t.surface : t.canvas,
+      body: SafeArea(
+        bottom: false,
+        child: UnderTools(
+          stays: said.isNotEmpty,
+          tools: _Head(page: this),
+          said: [...narrowing, ...said],
+          reading: reading,
+          child: child,
+        ),
       ),
-    ),
-  );
+    );
+  }
+}
+
+/// What stands beside a list, on the white of the dock: the conversation that is open.
+class MePanel extends StatelessWidget {
+  const MePanel({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = MeTokens.of(context);
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(
+        start: MeSpace.s2,
+        top: MeSpace.s2,
+        end: MeLayout.dockInset,
+        bottom: MeLayout.dockInset,
+      ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: t.surface,
+          borderRadius: MeRadius.panelAll,
+          boxShadow: MeElevation.e1(t),
+          border: t.isDark ? Border.all(color: t.decorativeBorder) : null,
+        ),
+        child: ClipRRect(borderRadius: MeRadius.panelAll, child: child),
+      ),
+    );
+  }
 }
 
 /// The line that names [page] and holds its tools.
@@ -131,8 +177,8 @@ class _HeadState extends State<_Head> {
 
   @override
   Widget build(BuildContext context) {
-    final page = widget.page, scope = MePageScope.maybeOf(context);
-    final start = page.back ?? scope?.start, end = page.back == null ? scope?.end : null;
+    final page = widget.page, back = _back(context), scope = _scope(context);
+    final start = back ?? scope?.start, end = back == null ? scope?.end : null;
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: MeLayout.headHeight),
       child: Padding(
@@ -156,6 +202,17 @@ class _HeadState extends State<_Head> {
     );
   }
 
+  /// The shell's own controls, which a page in a panel leaves to the page beside it.
+  MePageScope? _scope(BuildContext context) => widget.page.inPanel ? null : MePageScope.maybeOf(context);
+
+  Widget? _back(BuildContext context) {
+    final page = widget.page;
+    if (page.back != null || page.inPanel) return page.back;
+    return ModalRoute.of(context)?.impliesAppBarDismissal ?? false
+        ? const BackButton(key: ValueKey('me-page-back'))
+        : null;
+  }
+
   Widget _line(BuildContext context, ToolbarRoom room) {
     final page = widget.page, search = page.search;
     if (search != null && _searching && room != ToolbarRoom.names) {
@@ -173,7 +230,9 @@ class _HeadState extends State<_Head> {
     }
     return Row(
       children: [
-        Expanded(child: _Name(page: page, scope: MePageScope.maybeOf(context))),
+        Expanded(
+          child: _Name(page: page, scope: _scope(context), over: page.inPanel || _back(context) != null),
+        ),
         if (search != null)
           if (room == ToolbarRoom.names)
             Padding(
@@ -205,19 +264,22 @@ class _HeadState extends State<_Head> {
 }
 
 class _Name extends StatelessWidget {
-  const _Name({required this.page, required this.scope});
+  const _Name({required this.page, required this.scope, required this.over});
 
   final MePage page;
   final MePageScope? scope;
+
+  /// Whether the page stands over another one, or beside it: that one has the larger letters.
+  final bool over;
 
   @override
   Widget build(BuildContext context) {
     final scope = this.scope;
     if (scope != null && !scope.titled) return const SizedBox.shrink();
-    final t = MeTokens.of(context), text = Theme.of(context).textTheme, above = page.back == null ? scope?.above : null;
-    // a page that stands over another, and one on a phone, leaves the larger letters to the window that has the room
-    final style = page.back != null || above != null ? text.titleLarge : text.headlineSmall;
-    return Column(
+    final t = MeTokens.of(context), text = Theme.of(context).textTheme, above = over ? null : scope?.above;
+    // under the badge of a phone there is no room for the larger letters
+    final style = over || above != null ? text.titleLarge : text.headlineSmall;
+    final words = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -231,14 +293,25 @@ class _Name extends StatelessWidget {
             style: style?.copyWith(color: t.text).meDisplay,
           ),
         ),
-        if (page.subtitle case final subtitle?)
-          Text(
-            subtitle,
+        if (page.about case final about?)
+          DefaultTextStyle.merge(
+            style: text.bodySmall?.copyWith(color: t.secondaryText),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: text.bodyMedium?.copyWith(color: t.secondaryText),
+            child: about,
           ),
       ],
     );
+    final face = page.face;
+    final name = Padding(
+      padding: const EdgeInsets.symmetric(vertical: MeSpace.s1),
+      child: face == null
+          ? words
+          : Row(children: [face, const SizedBox(width: MeSpace.s3), Expanded(child: words)]),
+    );
+    final onTitle = page.onTitle;
+    return onTitle == null
+        ? name
+        : InkWell(key: page.titleKey, onTap: onTitle, borderRadius: MeRadius.entryAll, child: name);
   }
 }

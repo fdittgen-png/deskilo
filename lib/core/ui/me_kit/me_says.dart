@@ -9,10 +9,16 @@ import 'me_tokens.dart';
 
 /// The heading over the things of one day, or of one kind; [now] for today's.
 class MeHeading extends StatelessWidget {
-  const MeHeading(this.text, {super.key, this.now = false, this.end});
+  const MeHeading(this.text, {super.key, this.now = false, this.hue, this.words, this.end});
 
   final String text;
   final bool now;
+
+  /// The colour of the business whose things stand under it.
+  final Color? hue;
+
+  /// Drawn in place of [text] where the words carry a mark of their own.
+  final Widget? words;
 
   /// At the end of its line: how many there are, the way to all of them.
   final Widget? end;
@@ -24,12 +30,18 @@ class MeHeading extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s4, MeSpace.s4, MeSpace.s1),
       child: Row(
         children: [
+          if (hue case final hue?) ...[
+            Icon(Icons.circle, size: MeSpace.s3, color: hue),
+            const SizedBox(width: MeSpace.s2),
+          ],
           Expanded(
             child: Semantics(
               header: true,
-              child: Text(
-                text,
-                style: Theme.of(context).textTheme.labelLarge?.meSelected.copyWith(color: now ? t.accent : t.secondaryText),
+              child: DefaultTextStyle.merge(
+                style: Theme.of(context).textTheme.labelLarge?.meSelected.copyWith(
+                  color: now ? t.accent : t.secondaryText,
+                ),
+                child: words ?? Text(text),
               ),
             ),
           ),
@@ -38,6 +50,49 @@ class MeHeading extends StatelessWidget {
       ),
     );
   }
+}
+
+/// What stands under a heading that puts it away and brings it back, for a list that is long because one business has many.
+class MeFold extends StatefulWidget {
+  const MeFold(this.text, {super.key, this.hue, this.words, required this.child});
+
+  final String text;
+  final Color? hue;
+  final Widget? words;
+  final Widget child;
+
+  @override
+  State<MeFold> createState() => _MeFoldState();
+}
+
+class _MeFoldState extends State<MeFold> {
+  bool _open = true;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Semantics(
+        button: true,
+        expanded: _open,
+        child: InkWell(
+          borderRadius: MeRadius.entryAll,
+          onTap: () => setState(() => _open = !_open),
+          child: MeHeading(
+            widget.text,
+            hue: widget.hue,
+            words: widget.words,
+            end: Icon(
+              _open ? Icons.expand_less_rounded : Icons.expand_more_rounded,
+              size: MeSpace.s5,
+              color: MeTokens.of(context).secondaryText,
+            ),
+          ),
+        ),
+      ),
+      if (_open) widget.child,
+    ],
+  );
 }
 
 /// Something a person has to know before they read on, over the things it is about: which business did not answer, that a

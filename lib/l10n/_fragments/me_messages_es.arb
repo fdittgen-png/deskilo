@@ -1,4 +1,6 @@
 {
   "@@locale": "es",
-  "meThreadShared": "En común"
+  "meThreadShared": "En común",
+  "inboxPinned": "Fijadas",
+  "inboxEarlier": "Antes"
 }

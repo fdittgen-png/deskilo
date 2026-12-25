@@ -31596,6 +31596,10 @@
   "@inboxChatsTab": {
     "description": "#702 - the inbox tab that holds conversations"
   },
+  "inboxEarlier": "Earlier",
+  "@inboxEarlier": {
+    "description": "#5540 Me › Messages: the heading over the conversations whose last message is older than yesterday. Short: it stands where Today and Yesterday stand."
+  },
   "inboxFilterAll": "All",
   "@inboxFilterAll": {
     "description": "Shown as a text in inbox header (directory)."
@@ -31623,6 +31627,10 @@
   "inboxNoUnread": "Nothing unread — you are up to date.",
   "@inboxNoUnread": {
     "description": "Shown as a text in unified inbox view (directory)."
+  },
+  "inboxPinned": "Pinned",
+  "@inboxPinned": {
+    "description": "#5540 Me › Messages: the heading over the conversations the person pinned to the top of the list."
   },
   "inboxRequestsCount": "Requests: {count}",
   "@inboxRequestsCount": {

@@ -116,7 +116,7 @@ class _ContextThreadComposerState extends ConsumerState<ContextThreadComposer> {
       return SafeArea(
         top: false,
         child: Padding(
-          padding: AppSpacing.mdAll,
+          padding: kComposerRoom,
           child: Text(
             l10n.groupPostingClosed,
             key: const ValueKey('group-posting-closed'),
@@ -147,7 +147,7 @@ class _ContextThreadComposerState extends ConsumerState<ContextThreadComposer> {
               active: active,
               onChoose: (id) => unawaited(_chooseWorkspace(id)),
             ),
-          KeyedSubtree(key: ValueKey(widget.seed.gen), child: MemberNoteComposer(
+          Padding(padding: kComposerRoom, child: KeyedSubtree(key: ValueKey(widget.seed.gen), child: MemberNoteComposer(
             key: const ValueKey('context-composer'),
             compact: true,
             autofocus: false,
@@ -162,7 +162,7 @@ class _ContextThreadComposerState extends ConsumerState<ContextThreadComposer> {
               await widget.onSend();
               return widget.body.text.isEmpty;
             },
-          )),
+          ))),
         ],
       ),
     );

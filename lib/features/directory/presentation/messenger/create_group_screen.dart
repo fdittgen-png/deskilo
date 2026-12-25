@@ -4,9 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/page_measures.dart';
-import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/me_kit/me_card.dart';
+import '../../../../core/ui/me_kit/me_entry.dart';
+import '../../../../core/ui/me_kit/me_face.dart';
+import '../../../../core/ui/me_kit/me_page.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../domain/account_rows_from_json.dart';
 import '../../domain/messenger.dart';
 import '../../providers/directory_providers.dart';
@@ -68,86 +71,87 @@ class _CreateGroupState extends ConsumerState<CreateGroupScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
+    final l10n = context.l10n, t = MeTokens.of(context), text = Theme.of(context).textTheme;
     final results = _query.isEmpty
         ? const AsyncData<List<AccountPersonRow>>([])
         : ref.watch(accountContactsProvider(_query));
     final ready = _title.text.trim().isNotEmpty && _people.isNotEmpty && !_busy;
-    return Scaffold(
+    return MePage(
       key: const ValueKey('create-group'),
-      appBar: pageBar(context, title: l10n.meGroupAdd),
-      body: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
-          child: ListView(
-            padding: AppSpacing.mdAll,
-            children: [
-              TextField(
-                key: const ValueKey('create-group-name'),
-                controller: _title,
-                maxLength: TextLimits.conversationGroupTitle,
-                onChanged: (_) => setState(() {}),
-                decoration: InputDecoration(
-                  labelText: l10n.groupRenameTitle,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(l10n.groupPeople,
-                  style: theme.textTheme.titleSmall),
-              if (_people.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-                  child: Text(
-                    l10n.groupNeedsPeople,
-                    style: theme.textTheme.bodySmall,
-                  ),
-                )
-              else
-                Wrap(
-                  spacing: AppSpacing.sm,
+      title: l10n.meGroupAdd,
+      face: const MeFace.group(),
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s2, MeSpace.s4, MeSpace.s6),
+        children: [
+          Align(
+            alignment: AlignmentDirectional.topStart,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
+              child: MeCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (final e in _people.entries)
-                      InputChip(
-                        key: ValueKey('create-group-chip-${e.key}'),
-                        label: Text(e.value),
-                        onDeleted: () => setState(() => _people.remove(e.key)),
+                    TextField(
+                      key: const ValueKey('create-group-name'),
+                      controller: _title,
+                      maxLength: TextLimits.conversationGroupTitle,
+                      onChanged: (_) => setState(() {}),
+                      decoration: InputDecoration(labelText: l10n.groupRenameTitle),
+                    ),
+                    const SizedBox(height: MeSpace.s2),
+                    MeCardLabel(l10n.groupPeople),
+                    const SizedBox(height: MeSpace.s2),
+                    if (_people.isEmpty)
+                      Text(l10n.groupNeedsPeople, style: text.bodySmall?.copyWith(color: t.secondaryText))
+                    else
+                      Wrap(
+                        spacing: MeSpace.s2,
+                        runSpacing: MeSpace.s1,
+                        children: [
+                          for (final e in _people.entries)
+                            InputChip(
+                              key: ValueKey('create-group-chip-${e.key}'),
+                              label: Text(e.value),
+                              onDeleted: () => setState(() => _people.remove(e.key)),
+                            ),
+                        ],
                       ),
+                    const SizedBox(height: MeSpace.s4),
+                    TextField(
+                      key: const ValueKey('create-group-search'),
+                      controller: _search,
+                      decoration: InputDecoration(
+                        labelText: l10n.groupPickPeople,
+                        suffixIcon: IconButton(
+                          key: const ValueKey('create-group-go'),
+                          tooltip: l10n.portalFindPeople,
+                          icon: const Icon(Icons.search_rounded),
+                          onPressed: () => setState(() => _query = _search.text.trim()),
+                        ),
+                      ),
+                      onSubmitted: (v) => setState(() => _query = v.trim()),
+                    ),
+                    for (final p in results.value ?? const <AccountPersonRow>[])
+                      if (!_people.containsKey(p.id))
+                        MeEntry(
+                          key: ValueKey('create-group-person-${p.id}'),
+                          face: MeFace.person(p.name),
+                          title: p.name,
+                          corner: Icon(Icons.person_add_alt_outlined, size: MeSpace.s5, color: t.accent),
+                          onTap: () => setState(() => _people[p.id] = p.name),
+                        ),
+                    const SizedBox(height: MeSpace.s6),
+                    FilledButton(
+                      key: const ValueKey('create-group-submit'),
+                      onPressed: ready ? _create : null,
+                      child: Text(l10n.groupCreate),
+                    ),
                   ],
                 ),
-              TextField(
-                key: const ValueKey('create-group-search'),
-                controller: _search,
-                decoration: InputDecoration(
-                  labelText: l10n.groupPickPeople,
-                  suffixIcon: IconButton(
-                    key: const ValueKey('create-group-go'),
-                    tooltip: l10n.portalFindPeople,
-                    icon: const Icon(Icons.search),
-                    onPressed: () => setState(() => _query = _search.text.trim()),
-                  ),
-                ),
-                onSubmitted: (v) => setState(() => _query = v.trim()),
               ),
-              if (results.hasValue)
-                for (final p in results.value!)
-                  if (!_people.containsKey(p.id))
-                    ListTile(
-                      key: ValueKey('create-group-person-${p.id}'),
-                      leading: const Icon(Icons.person_add_alt_outlined),
-                      title: Text(p.name),
-                      onTap: () => setState(() => _people[p.id] = p.name),
-                    ),
-              const SizedBox(height: AppSpacing.lg),
-              FilledButton(
-                key: const ValueKey('create-group-submit'),
-                onPressed: ready ? _create : null,
-                child: Text(l10n.groupCreate),
-              ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

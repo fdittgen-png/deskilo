@@ -103,6 +103,15 @@ class ConversationThreadPage extends ConsumerWidget {
       );
 }
 
+/// The page around a thread: its [title], the conversation once it is read, and what the title opens.
+typedef ConversationFrame =
+    Widget Function({
+      required String title,
+      required Conversation? conversation,
+      required VoidCallback? onOpen,
+      required Widget child,
+    });
+
 class ConversationThread extends ConsumerStatefulWidget {
   const ConversationThread({
     super.key,
@@ -112,6 +121,8 @@ class ConversationThread extends ConsumerStatefulWidget {
     this.inPane = false,
     this.onBack,
     this.composerFrame,
+    this.frame,
+    this.color,
   });
 
   final String conversationId;
@@ -130,6 +141,12 @@ class ConversationThread extends ConsumerStatefulWidget {
 
   /// The messenger's draft and delivery rules around the composer (#2556).
   final ComposerFrame? composerFrame;
+
+  /// The page that holds the thread draws its own head around it, in place of the thread's (Me's messenger).
+  final ConversationFrame? frame;
+
+  /// The colour of its business, where the page around it gives each one its own.
+  final Color? color;
 
   @override
   ConsumerState<ConversationThread> createState() => _ConversationThreadState();
@@ -316,8 +333,9 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
     MemberNote note,
     Member? me,
     Map<String, String> names,
-    Conversation? conversation,
-  ) {
+    Conversation? conversation, {
+    required bool follows,
+  }) {
     final hub = _hub;
     // #1824 — a forward or a screenshot is a system line of the
     // thread, never a bubble anybody could act on.
@@ -329,6 +347,8 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
                   : ConversationBubble(
                 key: hub ? _keyFor(note.id) : null,
                 note: note,
+                color: widget.color,
+                follows: follows,
                 mine: note.fromMemberId == me?.id,
                 timeOnly: hub,
                 onQuoteTap: hub ? _scrollToQuote : null,
@@ -370,7 +390,7 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
       earlierRow: more || _pages.loading || _pages.failure != null
           ? EarlierPageRow(pages: _pages, onLoad: () => _loadEarlier(newest))
           : null,
-      bubbleOf: (note) => _bubble(note, me, names, conversation),
+      bubbleOf: (note, {required follows}) => _bubble(note, me, names, conversation, follows: follows),
     );
   }
 
@@ -420,12 +440,7 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
         .where((c) => c.id == conversationId)
         .firstOrNull;
 
-    final header = ConversationHeader(
-      title: _title(conversation, names),
-      conversation: conversation,
-      asPage: widget.asPage, onBack: _back,
-      onOpen: _openFromHeader(conversation),
-    );
+    final title = _title(conversation, names), onOpen = _openFromHeader(conversation), frame = widget.frame;
     final list = _messageList(newest, me, names, conversation);
     final composer = _composerFor(conversation, me, names);
 
@@ -437,12 +452,25 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
           .contains(WorkspaceFeature.captureProtection),
       onScreenshot: _recordCapture,
       child: Column(children: [
-        header,
+        if (frame == null)
+          ConversationHeader(
+            title: title,
+            conversation: conversation,
+            asPage: widget.asPage,
+            onBack: _back,
+            onOpen: onOpen,
+          ),
         Expanded(child: list),
         composer,
       ]),
     );
 
+    if (frame != null) {
+      return KeyedSubtree(
+        key: const ValueKey('conversation-thread'),
+        child: frame(title: title, conversation: conversation, onOpen: onOpen, child: body),
+      );
+    }
     if (widget.asPage) {
       return SizedBox(key: const ValueKey('conversation-thread'), child: body);
     }

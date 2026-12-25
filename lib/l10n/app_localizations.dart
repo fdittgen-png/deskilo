@@ -36906,6 +36906,12 @@ abstract class AppLocalizations {
   /// **'Chats'**
   String get inboxChatsTab;
 
+  /// #5540 Me › Messages: the heading over the conversations whose last message is older than yesterday. Short: it stands where Today and Yesterday stand.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get inboxEarlier;
+
   /// Shown as a text in inbox header (directory).
   ///
   /// In en, this message translates to:
@@ -36947,6 +36953,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing unread — you are up to date.'**
   String get inboxNoUnread;
+
+  /// #5540 Me › Messages: the heading over the conversations the person pinned to the top of the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get inboxPinned;
 
   /// #2556 inbox header: The labelled count of message requests waiting; tapping it shows them. The number is not a count: it is a figure after a label and a colon or in brackets, read as a value; the sentence has no noun to agree with. [not a count: count]
   ///

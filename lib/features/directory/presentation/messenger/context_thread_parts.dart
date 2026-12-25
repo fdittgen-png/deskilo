@@ -8,6 +8,9 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/composer_send_keys.dart';
+import '../../../../core/ui/kit/filled_sign_button.dart';
+import '../../../../core/ui/me_kit/me_says.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../workspace/domain/workspace.dart';
 import '../../application/messenger_actions.dart';
 import '../../domain/conversation_delivery.dart';
@@ -101,33 +104,17 @@ class DeliveryNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final style = Theme.of(context).textTheme.bodySmall;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-      child: switch (phase) {
-        SendPhase.inFlight => Text(
-          l10n.conversationSendInFlight,
-          key: const ValueKey('context-send-in-flight'),
-          style: style,
-        ),
-        SendPhase.unconfirmed => Row(
-          children: [
-            Expanded(
-              child: Text(
-                l10n.conversationSendUnconfirmed,
-                key: const ValueKey('context-send-unconfirmed'),
-                style: style,
-              ),
-            ),
-            TextButton(
-              key: const ValueKey('context-send-review'),
-              onPressed: onReview,
-              child: Text(l10n.conversationSendReview),
-            ),
-          ],
-        ),
-      },
-    );
+    return switch (phase) {
+      SendPhase.inFlight => ComposerNote(l10n.conversationSendInFlight, key: const ValueKey('context-send-in-flight')),
+      SendPhase.unconfirmed => MeNotice(
+        key: const ValueKey('context-send-unconfirmed'),
+        icon: Icons.sync_problem_rounded,
+        text: l10n.conversationSendUnconfirmed,
+        action: l10n.conversationSendReview,
+        actionKey: const ValueKey('context-send-review'),
+        onAction: onReview,
+      ),
+    };
   }
 }
 
@@ -148,12 +135,7 @@ class ThreadRefsWorkspacePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(
-      AppSpacing.md,
-      AppSpacing.xs,
-      AppSpacing.md,
-      0,
-    ),
+    padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s1, MeSpace.s4, 0),
     child: Row(
       children: [
         Icon(
@@ -191,25 +173,6 @@ class ThreadRefsWorkspacePicker extends StatelessWidget {
         ),
       ],
     ),
-  );
-}
-
-/// A thread's header title: who or what it is about, and where; marked when that is a test side.
-class ThreadTitle extends StatelessWidget {
-  const ThreadTitle(this.title, this.subtitle, {this.workspaceId, super.key});
-  final String title, subtitle;
-
-  /// The business of the conversation; null for one between two people, or on another server.
-  final String? workspaceId;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(title, overflow: TextOverflow.ellipsis),
-      if (subtitle.isNotEmpty)
-        ConversationPlace(subtitle, workspaceId: workspaceId, style: Theme.of(context).textTheme.bodySmall),
-    ],
   );
 }
 
@@ -253,15 +216,31 @@ class DraftSessionNote extends StatelessWidget {
   const DraftSessionNote({super.key});
 
   @override
+  Widget build(BuildContext context) =>
+      ComposerNote(context.l10n.conversationDraftSessionOnly, key: const ValueKey('context-draft-session-only'));
+}
+
+/// What is said quietly over a composer.
+class ComposerNote extends StatelessWidget {
+  const ComposerNote(this.text, {super.key});
+
+  final String text;
+
+  @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-    child: Text(
-      context.l10n.conversationDraftSessionOnly,
-      key: const ValueKey('context-draft-session-only'),
-      style: Theme.of(context).textTheme.bodySmall,
+    padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4),
+    child: Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: Text(
+        text,
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText),
+      ),
     ),
   );
 }
+
+/// The room around a thread's composer: off the edge of the panel, and close to the messages it follows.
+const EdgeInsets kComposerRoom = EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s2, MeSpace.s4, MeSpace.s4);
 
 /// The composer of a conversation on another server: the field (Return a
 /// newline, Ctrl/Cmd+Enter sends) and Send, both locked while one goes out.
@@ -283,7 +262,7 @@ class PlainComposer extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: AppSpacing.mdAll,
+        padding: kComposerRoom,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
@@ -303,11 +282,12 @@ class PlainComposer extends StatelessWidget {
                 ),
               ),
             ),
-            IconButton(
+            const SizedBox(width: MeSpace.s2),
+            FilledSignButton(
               key: const ValueKey('context-send'),
+              icon: Icons.send,
               tooltip: l10n.memberNoteSend,
               onPressed: busy ? null : onSend,
-              icon: const Icon(Icons.send_outlined),
             ),
           ],
         ),

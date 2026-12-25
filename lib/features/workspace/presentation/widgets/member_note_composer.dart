@@ -257,10 +257,9 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
       onMention: pickMention,
       onRecord: pickRecord,
     );
-    // #4060 — at desk width the attach menu, the field and send are one row.
+    // #4060 — the attach menu, the field and send are one row in the messaging hub, and everywhere at desk width.
     final oneRow =
-        widget.referencesAllowed &&
-        WindowClass.of(context).atLeast(WindowClass.expanded);
+        widget.referencesAllowed && (widget.compact || WindowClass.of(context).atLeast(WindowClass.expanded));
     final field = AppComposerField(
           key: const ValueKey('member-note-body'),
           controller: _body,
@@ -346,15 +345,9 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
             _sendControl(l10n),
           ])
         else if (oneRow)
-          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.end, spacing: AppSpacing.xs, children: [
             attach,
             Expanded(child: field),
-            _sendControl(l10n),
-          ])
-        else if (widget.compact)
-          Row(children: [
-            attach,
-            const Spacer(),
             _sendControl(l10n),
           ])
         else

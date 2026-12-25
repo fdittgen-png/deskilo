@@ -12965,6 +12965,7 @@
   "@inboxChatsTab": {
     "description": "#702 - the inbox tab that holds conversations"
   },
+  "inboxEarlier": "Früher",
   "inboxFilterAll": "Alle",
   "inboxFilterArchived": "Archiviert",
   "inboxFilterUnread": "Ungelesen",
@@ -12975,6 +12976,7 @@
   "inboxMoreActions": "Weitere Aktionen",
   "inboxNoArchived": "Keine archivierten Unterhaltungen.",
   "inboxNoUnread": "Nichts Ungelesenes — Sie sind auf dem Laufenden.",
+  "inboxPinned": "Angeheftet",
   "inboxRequestsCount": "Anfragen: {count}",
   "inboxShowOlder": "Ältere Unterhaltungen anzeigen",
   "inboxSourceFailed": "{source} konnte nicht gelesen werden. Der Rest des Posteingangs wird angezeigt.",

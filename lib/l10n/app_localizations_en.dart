@@ -23800,6 +23800,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inboxChatsTab => 'Chats';
 
   @override
+  String get inboxEarlier => 'Earlier';
+
+  @override
   String get inboxFilterAll => 'All';
 
   @override
@@ -23819,6 +23822,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inboxNoUnread => 'Nothing unread — you are up to date.';
+
+  @override
+  String get inboxPinned => 'Pinned';
 
   @override
   String inboxRequestsCount(int count) {
