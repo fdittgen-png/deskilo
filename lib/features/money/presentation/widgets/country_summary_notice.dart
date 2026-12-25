@@ -14,7 +14,7 @@ import '../../domain/country_summary.dart';
 import 'country_coverage_notice.dart';
 
 /// The sentence of [summary] for the country named [country].
-String countrySummaryText(AppLocalizations l10n, CountrySummary summary, String country) => switch (summary) {
+String _summaryText(AppLocalizations l10n, CountrySummary summary, String country) => switch (summary) {
   CountrySummary.ready => l10n.countrySummaryReady(country),
   CountrySummary.ownReturn => l10n.countrySummaryOwnReturn(country),
   CountrySummary.noVatReturn => l10n.countrySummaryNoVatReturn(country),
@@ -50,7 +50,7 @@ class _CountrySummaryNoticeState extends ConsumerState<CountrySummaryNotice> {
           key: ValueKey('country-summary-${summary.name}'),
           icon: Icons.info_outline,
           severity: InlineBannerSeverity.info,
-          text: countrySummaryText(l10n, summary, localizedCountryName(l10n, coverage.country)),
+          text: _summaryText(l10n, summary, localizedCountryName(l10n, coverage.country)),
           actionLabel: _open ? l10n.featureLess : l10n.featureMore,
           actionKey: const ValueKey('country-summary-toggle'),
           onAction: () => setState(() => _open = !_open),
