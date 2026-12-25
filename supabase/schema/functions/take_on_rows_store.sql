@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.take_on_rows_store(p_batch take_on_batches, p_
  SET search_path TO 'public'
 AS $function$
   with entered as (
-    select t.n::int line, t.e data,
+    select coalesce((t.e ->> 'line')::int, t.n::int) line, t.e - 'line' data,
            btrim(coalesce(t.e ->> case when p_batch.kind = 'stock' then 'item' else 'key' end, '')) name,
            btrim(coalesce(t.e ->> 'place', '')) place,
            -- "FR 40 303 265 045" and "fr40303265045" are one number; "n/a" on two lines is none

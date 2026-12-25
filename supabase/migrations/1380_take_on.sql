@@ -279,7 +279,9 @@ revoke execute on function public.take_on_values_guard(uuid) from public, anon, 
 -- ── a file is taken in ───────────────────────────────────────────────────────────────────────────────────
 
 -- Refuses a file that cannot be read as one of its kind: no lines or too many, a line that is not an object of texts,
--- or columns nobody knows, all of them named at once.
+-- or columns nobody knows, all of them named at once. Beside its columns a line may say in "line" where it stands in the
+-- person's own table, so that a refusal names the row they see there: every line of the file or none, and each number
+-- above the one before.
 create function public.take_on_file_guard(p_workspace uuid, p_kind text, p_rows jsonb)
 returns void language plpgsql security definer set search_path = public as $fn$
 declare
@@ -305,9 +307,18 @@ begin
     perform public.refuse('DKG11', jsonb_build_object('field', 'rows', 'reason', 'malformed', 'line', v_line),
       format('line %s is not a line of texts', v_line));
   end if;
+  select min(n) into v_line
+    from (select n, e ->> 'line' line, lag(e ->> 'line') over (order by n) line_before, bool_or(e ? 'line') over () numbered
+            from jsonb_array_elements(p_rows) with ordinality t(e, n)) x
+   where numbered and case when line !~ '^[1-9][0-9]{0,6}$' or line is null then true
+                           when line_before ~ '^[1-9][0-9]{0,6}$' then line::int <= line_before::int else false end;
+  if v_line is not null then
+    perform public.refuse('DKG11', jsonb_build_object('field', 'rows', 'reason', 'malformed', 'line', v_line),
+      format('line %s has no number above the one before', v_line));
+  end if;
   select jsonb_agg(k order by k collate "C") into v_unknown
     from (select distinct k from jsonb_array_elements(p_rows) e, jsonb_object_keys(e) k
-           where k <> all (public.take_on_columns_v1(p_kind))) x;
+           where k <> 'line' and k <> all (public.take_on_columns_v1(p_kind))) x;
   if v_unknown is not null then
     perform public.refuse('DKG11', jsonb_build_object('field', 'rows', 'reason', 'unknown_columns', 'columns', v_unknown),
       'the file has columns that are not known: ' || (select string_agg(c, ', ') from jsonb_array_elements_text(v_unknown) c));
@@ -323,7 +334,7 @@ revoke execute on function public.take_on_file_guard(uuid, text, jsonb) from pub
 create function public.take_on_rows_store(p_batch public.take_on_batches, p_rows jsonb)
 returns void language sql security definer set search_path = public as $fn$
   with entered as (
-    select t.n::int line, t.e data,
+    select coalesce((t.e ->> 'line')::int, t.n::int) line, t.e - 'line' data,
            btrim(coalesce(t.e ->> case when p_batch.kind = 'stock' then 'item' else 'key' end, '')) name,
            btrim(coalesce(t.e ->> 'place', '')) place,
            -- "FR 40 303 265 045" and "fr40303265045" are one number; "n/a" on two lines is none

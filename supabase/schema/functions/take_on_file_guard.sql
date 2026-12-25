@@ -29,9 +29,18 @@ begin
     perform public.refuse('DKG11', jsonb_build_object('field', 'rows', 'reason', 'malformed', 'line', v_line),
       format('line %s is not a line of texts', v_line));
   end if;
+  select min(n) into v_line
+    from (select n, e ->> 'line' line, lag(e ->> 'line') over (order by n) line_before, bool_or(e ? 'line') over () numbered
+            from jsonb_array_elements(p_rows) with ordinality t(e, n)) x
+   where numbered and case when line !~ '^[1-9][0-9]{0,6}$' or line is null then true
+                           when line_before ~ '^[1-9][0-9]{0,6}$' then line::int <= line_before::int else false end;
+  if v_line is not null then
+    perform public.refuse('DKG11', jsonb_build_object('field', 'rows', 'reason', 'malformed', 'line', v_line),
+      format('line %s has no number above the one before', v_line));
+  end if;
   select jsonb_agg(k order by k collate "C") into v_unknown
     from (select distinct k from jsonb_array_elements(p_rows) e, jsonb_object_keys(e) k
-           where k <> all (public.take_on_columns_v1(p_kind))) x;
+           where k <> 'line' and k <> all (public.take_on_columns_v1(p_kind))) x;
   if v_unknown is not null then
     perform public.refuse('DKG11', jsonb_build_object('field', 'rows', 'reason', 'unknown_columns', 'columns', v_unknown),
       'the file has columns that are not known: ' || (select string_agg(c, ', ') from jsonb_array_elements_text(v_unknown) c));

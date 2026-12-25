@@ -4,7 +4,7 @@
 -- verdicts; a key brought before is known; what resembles an existing record is a remark. Whoever may not write what a
 -- file brings neither brings it nor reads it, an assistant never. Rolled back.
 begin;
-select plan(69);
+select plan(73);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-1380%s', lpad(n::text, 8, '0'))::uuid $f$;
@@ -199,6 +199,17 @@ select is(pg_temp.brief(pg_temp.stage(1, 10, 'stock', 'a', (select rows from fil
 do $d$ begin perform pg_temp.checks(1, pg_temp.batch('items', 'a')); perform pg_temp.checks(1, pg_temp.batch('stock', 'a')); end $d$;
 select is(pg_temp.verdict(pg_temp.batch('items', 'a'), 1), 'refused DKG11 inventory_unit unit_unknown', 'an item is tried by its writer');
 select is(pg_temp.verdict(pg_temp.batch('stock', 'a'), 1), 'refused DKG11 item unknown', 'and stock needs an item that was written before');
+
+-- ── a line says where it stands in the person's own table ──
+do $d$ begin perform pg_temp.stage(1, 12, 'customers', '8', '[{"line": "4", "key": "N-1", "company": "x"}, {"line": "7", "key": "N-1", "company": "y"}]'); end $d$;
+select is((select string_agg(concat_ws(' ', line, refusal ->> 'line', data::text), ', ' order by line) from public.take_on_rows where batch_id = pg_temp.batch('customers', '8')),
+  '4 {"key": "N-1", "company": "x"}, 7 4 {"key": "N-1", "company": "y"}', 'a line keeps the number it has there, a refusal names the other line by it, and the values do not repeat it');
+select is(pg_temp.stage(1, 13, 'customers', '7', '[{"line": "4", "key": "1"}, {"line": "4", "key": "2"}]') || ', ' || pg_temp.stage(1, 13, 'customers', '7', '[{"line": "4", "key": "1"}, {"line": "3", "key": "2"}]'),
+  'ERR DKG11 rows/malformed, ERR DKG11 rows/malformed', 'each number is above the one before');
+select is(pg_temp.stage(1, 13, 'customers', '7', '[{"line": "4", "key": "1"}, {"key": "2"}]') || ', ' || pg_temp.stage(1, 13, 'customers', '7', '[{"key": "1"}, {"line": "4", "key": "2"}]'),
+  'ERR DKG11 rows/malformed, ERR DKG11 rows/malformed', 'every line has a number or none has');
+select is(pg_temp.stage(1, 13, 'customers', '7', '[{"line": "0", "key": "1"}]') || ', ' || pg_temp.stage(1, 13, 'customers', '7', '[{"line": "B4", "key": "1"}]')
+  || ', ' || pg_temp.stage(1, 13, 'customers', '7', '[{"line": "10000000", "key": "1"}]'), 'ERR DKG11 rows/malformed, ERR DKG11 rows/malformed, ERR DKG11 rows/malformed', 'and it is a number a table can have');
 
 -- ── who may ──
 select is(pg_temp.stage(2, 20, 'suppliers', 'b', '[{"key": "1", "name": "x"}]') || ', ' || pg_temp.stage(3, 20, 'customers', 'b', '[{"key": "1", "company": "x"}]')
