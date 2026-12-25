@@ -4,6 +4,6 @@
 # place, the leaders written with a class); against them the change is the activity and the engagement a session is held
 # to and, in the timetable, the words of a refused date. The pgTAP files of the free times, the leaders, the shared rooms
 # and the timetable run all three.
-session_free_times_core@1390
-sessions_rules@1390
-session_generate@1390
+session_free_times_core@1393
+sessions_rules@1393
+session_generate@1393

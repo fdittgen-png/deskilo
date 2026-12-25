@@ -41,7 +41,7 @@ enum ServiceCategoryProblem {
 const _taken = 'label_taken';
 const _required = 'label_required';
 
-// what it names of an activity (1390)
+// what it names of an activity (1393)
 const _activityReasons = {
   'variant_unknown': ServiceCategoryProblem.variantUnknown,
   'words_malformed': ServiceCategoryProblem.wordsMalformed,
