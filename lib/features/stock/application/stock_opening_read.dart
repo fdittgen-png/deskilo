@@ -75,7 +75,7 @@ final stockOpeningProvider = FutureProvider.autoDispose.family<StockOpeningData,
     ]..sort((a, b) => a.code.compareTo(b.code)),
     openingPlaceId: all.where((p) => p.placePart == StockPlacePart.opening).firstOrNull?.id,
   );
-}, retry: (_, _) => null);
+}, name: 'stockOpeningProvider', retry: (_, _) => null);
 
 /// The line of [never], from its settings, its name and the homes that were read.
 StockOpeningItem _itemOf(
