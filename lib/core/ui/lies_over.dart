@@ -30,7 +30,10 @@ bool isPageInFront(ModalRoute<Object?> route) {
 void closeOver(NavigatorState navigator) {
   final top = _topRouteOf(navigator);
   if (top == null || _isPage(top)) return;
-  WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_closeFrom(top, navigator)));
+  WidgetsBinding.instance
+    ..addPostFrameCallback((_) => unawaited(_closeFrom(top, navigator)))
+    // asked for between two frames of a page that stands still, no other frame would come
+    ..ensureVisualUpdate();
 }
 
 /// Whether [route] is a page of the router, or the one everything began with.
