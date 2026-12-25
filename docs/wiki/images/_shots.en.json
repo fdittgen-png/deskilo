@@ -826,6 +826,34 @@
    "shows": "user-invoicing-accounting-export"
   },
   {
+   "id": "user-invoicing-bi",
+   "lang": "en",
+   "file": "user-invoicing-bi.en.b7eabd466.jpg",
+   "parts": [
+    "user-invoicing-bi--week.en.b7eabd466.jpg"
+   ],
+   "persona": "owner",
+   "view": "phone",
+   "build": "7eabd466",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "A studio's analytics for one week, Monday to Sunday: the period and the first figures."
+  },
+  {
+   "id": "user-invoicing-bi-classes",
+   "lang": "en",
+   "file": "user-invoicing-bi-classes.en.b7eabd466.jpg",
+   "parts": [
+    "user-invoicing-bi-classes--rows.en.b7eabd466.jpg"
+   ],
+   "persona": "owner",
+   "view": "phone",
+   "build": "7eabd466",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "The rows behind the worth of a teacher's classes: the places of a class and, once behind them, its fee."
+  },
+  {
    "id": "user-invoicing-customer",
    "lang": "en",
    "file": "user-invoicing-customer.en.b37e2c0fb.jpg",
@@ -1188,6 +1216,62 @@
    "version": "1.0.2+3",
    "taken": "2026-10-10",
    "shows": "user-money-alerts"
+  },
+  {
+   "id": "user-money-bank-clarify",
+   "lang": "en",
+   "file": "user-money-bank-clarify.en.b7eabd466.jpg",
+   "parts": [
+    "user-money-bank-clarify--f.en.b7eabd466.jpg"
+   ],
+   "persona": "owner",
+   "view": "phone",
+   "build": "7eabd466",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "A movement to clarify on top of the list, with its note."
+  },
+  {
+   "id": "user-money-bank-cost",
+   "lang": "en",
+   "file": "user-money-bank-cost.en.b7eabd466.jpg",
+   "parts": [
+    "user-money-bank-cost--f.en.b7eabd466.jpg"
+   ],
+   "persona": "owner",
+   "view": "phone",
+   "build": "7eabd466",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "Not an invoice: the bank's charge of the month as a cost, its category already chosen."
+  },
+  {
+   "id": "user-money-bank-fee",
+   "lang": "en",
+   "file": "user-money-bank-fee.en.b7eabd466.jpg",
+   "parts": [
+    "user-money-bank-fee--f.en.b7eabd466.jpg"
+   ],
+   "persona": "owner",
+   "view": "phone",
+   "build": "7eabd466",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "A payout for invoices of a higher amount: the difference ticked as the fee the bank kept."
+  },
+  {
+   "id": "user-money-bank-list",
+   "lang": "en",
+   "file": "user-money-bank-list.en.b7eabd466.jpg",
+   "parts": [
+    "user-money-bank-list--f.en.b7eabd466.jpg"
+   ],
+   "persona": "owner",
+   "view": "phone",
+   "build": "7eabd466",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "A movement like last month's, with the button that books it the same way."
   },
   {
    "id": "user-money-billing-fee-bands",

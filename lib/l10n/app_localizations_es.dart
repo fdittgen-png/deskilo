@@ -30509,7 +30509,82 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lexiconWordAppointments => 'Citas';
 
   @override
+  String get lexiconWordBarber => 'Barbero';
+
+  @override
+  String get lexiconWordBarbers => 'Barberos';
+
+  @override
+  String get lexiconWordBeautician => 'Esteticista';
+
+  @override
+  String get lexiconWordBeauticians => 'Esteticistas';
+
+  @override
+  String get lexiconWordClient => 'Cliente';
+
+  @override
   String get lexiconWordClients => 'Clientes';
+
+  @override
+  String get lexiconWordCoach => 'Coach';
+
+  @override
+  String get lexiconWordCoaches => 'Coaches';
+
+  @override
+  String get lexiconWordInstructor => 'Instructor';
+
+  @override
+  String get lexiconWordInstructors => 'Instructores';
+
+  @override
+  String get lexiconWordLesson => 'Clase';
+
+  @override
+  String get lexiconWordLessons => 'Clases';
+
+  @override
+  String get lexiconWordNailTechnician => 'Manicurista';
+
+  @override
+  String get lexiconWordNailTechnicians => 'Manicuristas';
+
+  @override
+  String get lexiconWordNutritionist => 'Nutricionista';
+
+  @override
+  String get lexiconWordNutritionists => 'Nutricionistas';
+
+  @override
+  String get lexiconWordOsteopath => 'Osteópata';
+
+  @override
+  String get lexiconWordOsteopaths => 'Osteópatas';
+
+  @override
+  String get lexiconWordPatient => 'Paciente';
+
+  @override
+  String get lexiconWordPatients => 'Pacientes';
+
+  @override
+  String get lexiconWordPhysiotherapist => 'Fisioterapeuta';
+
+  @override
+  String get lexiconWordPhysiotherapists => 'Fisioterapeutas';
+
+  @override
+  String get lexiconWordSpeechTherapist => 'Logopeda';
+
+  @override
+  String get lexiconWordSpeechTherapists => 'Logopedas';
+
+  @override
+  String get lexiconWordStudent => 'Estudiante';
+
+  @override
+  String get lexiconWordStudents => 'Estudiantes';
 
   @override
   String get lexiconWordStylist => 'Estilista';
@@ -30528,6 +30603,24 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get lexiconWordTherapists => 'Terapeutas';
+
+  @override
+  String get lexiconWordTrainer => 'Entrenador';
+
+  @override
+  String get lexiconWordTrainers => 'Entrenadores';
+
+  @override
+  String get lexiconWordTutor => 'Profesor particular';
+
+  @override
+  String get lexiconWordTutors => 'Profesores particulares';
+
+  @override
+  String get lexiconWordWorkshop => 'Taller';
+
+  @override
+  String get lexiconWordWorkshops => 'Talleres';
 
   @override
   String libraryAppliedChanges(int count) {
@@ -52186,6 +52279,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los clientes no reciben aviso: los avisos están desactivados.';
 
   @override
+  String get sessionPlannerBookedNotNotifiedPatients =>
+      'Los pacientes no reciben aviso: los avisos están desactivados.';
+
+  @override
+  String get sessionPlannerBookedNotNotifiedStudents =>
+      'Los estudiantes no reciben aviso: los avisos están desactivados.';
+
+  @override
   String get sessionPlannerBookedQuestion =>
       'Alguien reservó esta clase. ¿Qué pasa con su reserva?';
 
@@ -53295,6 +53396,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionRowsCourse => 'Curso';
+
+  @override
+  String get sessionRowsFee => 'Honorarios de la clase';
 
   @override
   String get sessionRowsMembership => 'Membresía';

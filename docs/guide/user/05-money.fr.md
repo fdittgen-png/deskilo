@@ -887,6 +887,22 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 18. Argent sorti pour une facture qui ne peut pas encore être payée : touchez le mouvement. DesKilo nomme la facture de ce fournisseur pour le même montant et dit pourquoi elle attend, par exemple *FN-9, 49,90 €, est bloquée : elle diffère des marchandises acceptées*. Touchez **Ouvrir la facture** pour la lire. Débloquez-la, approuvez-la ou complétez-la dans [Achats](app:/money/purchases), puis confirmez le paiement ici. **Saisir la facture du fournisseur** sert pour une facture que vous n'avez pas encore saisie.
 19. Argent sorti pour une facture juste et payée : enregistrez-la depuis le mouvement avec **Saisir la facture du fournisseur**, ou ouvrez le mouvement depuis lequel elle a été saisie, puis touchez **La facture est juste et payée · 793,43 €**. La facture est approuvée et le mouvement en est rapproché. Le bouton est là quand vous pouvez approuver cette facture et que la facture a sa date, la devise du mouvement et exactement le montant qui en reste. Sinon, DesKilo dit pourquoi, par exemple *La facture est plus élevée de 10,00 €.* ou *En attente de : Marc, pour approuver la facture*. Si quelqu'un modifie la facture entre-temps, rien n'est approuvé et vous voyez la facture telle qu'elle est maintenant.
 
+Des frais bancaires, la catégorie est déjà choisie :
+
+<p><img src="images/user-money-bank-cost--f.fr.jpg" width="280"></p>
+
+Un mouvement comme celui du mois dernier, avec le bouton qui le comptabilise de la même façon :
+
+<p><img src="images/user-money-bank-list--f.fr.jpg" width="280"></p>
+
+Un mouvement encore à éclaircir, en haut de la liste :
+
+<p><img src="images/user-money-bank-clarify--f.fr.jpg" width="280"></p>
+
+Un versement de cartes avec les frais que la banque a retenus :
+
+<p><img src="images/user-money-bank-fee--f.fr.jpg" width="280"></p>
+
 **Bon à savoir**
 
 - Au-dessus de chaque relevé, une ligne dit s'il est complet : *Début 100,00 € + mouvements 40,00 € = fin 140,00 € · Le compte est juste*. En dessous figure **Fait suite au dernier relevé** ou combien il manque, par exemple *50,00 € manquent entre deux relevés* : importez alors le relevé entre les deux. *5 expliqués sur 6* compte les mouvements qui n'attendent plus personne. L'aperçu dit la même chose avant l'import d'un fichier.

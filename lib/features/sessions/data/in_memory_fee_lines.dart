@@ -91,7 +91,7 @@ List<_Found> _sessionsOf(
     if (!own && !earlier.any((x) => x.holds(g.day))) continue;
     if (_paid(g, s, all, ownPeriod: own)) continue;
     final under = engagements.where((e) => e.id == g.engagementId).firstOrNull;
-    if (_foundUnder(books, rules, s, g, under) case final one?) found.add(one);
+    if (_foundUnder(books, rules, s.supplierId, g, under) case final one?) found.add(one);
   }
   return found..sort((a, b) => a.session.startsAt.compareTo(b.session.startsAt));
 }
@@ -105,21 +105,21 @@ bool _paid(GivenSession g, KeptFeeStatement s, List<KeptFeeStatement> all, {requ
       ),
 );
 
-/// What [g], given under the engagement [under], is for the supplier of [s]; null when it is none of its sessions.
+/// What [g], given under the engagement [under], is for [supplierId]; null when it is none of its sessions.
 _Found? _foundUnder(
   FeeBooks books,
   List<SessionFeeRule> rules,
-  KeptFeeStatement s,
+  String supplierId,
   GivenSession g,
   PractitionerEngagement? under,
 ) {
   final off = g.state == GivenSessionState.calledOff;
   if (under == null || !under.kind.stated) {
-    return off || !books.teachersOf(s.supplierId).contains(g.practitionerId)
+    return off || !books.teachersOf(supplierId).contains(g.practitionerId)
         ? null
         : (session: g, rule: null, settle: FeeSettleReason.noEngagement, worth: null);
   }
-  if (!under.kind.namesSupplier || under.supplierId != s.supplierId) return null;
+  if (!under.kind.namesSupplier || under.supplierId != supplierId) return null;
   if (off) return (session: g, rule: null, settle: null, worth: null);
   final rule = _ruleFor(rules, under.id, g);
   // the worth is read for a class that is closed and paid by share alone
@@ -136,6 +136,50 @@ _Found? _foundUnder(
         ? FeeSettleReason.worthOpen
         : null,
   );
+}
+
+/// What [found] earns once nothing is missing: an hour's rate is rounded once, half a unit up.
+int _earnedBy(_Found found) => switch (found.rule) {
+  null => 0,
+  SessionFeeRule(basis: FeeBasis.share, :final sharePoints) => feeShareOf(found.worth!.minor, sharePoints!),
+  SessionFeeRule(basis: FeeBasis.hour, :final amountMinor) => (amountMinor * found.session.minutes + 30) ~/ 60,
+  SessionFeeRule(:final amountMinor) => amountMinor,
+};
+
+/// What the teachers of the session [sessionId] earn for it together: for each what a confirmed statement of [all] says,
+/// with its confirmed corrections, else what is reckoned now. Null when nobody has an agreed fee, and as long as the fee of
+/// one of them is not known.
+({int minor, String currency})? feeOfClass(
+  FeeBooks books,
+  List<SessionFeeRule> rules,
+  List<KeptFeeStatement> all,
+  String sessionId,
+) {
+  final confirmed = [for (final s in all) if (s.confirmed) ...s.lines];
+  final engagements = books.engagements();
+  int? sum;
+  for (final g in books.sessions().where((g) => g.id == sessionId)) {
+    final line = confirmed
+        .where((l) => l.kind == FeeLineKind.session && l.sessionId == g.id && l.practitionerId == g.practitionerId)
+        .firstOrNull;
+    if (line != null) {
+      sum = (sum ?? 0) + line.feeMinor;
+      for (final l in confirmed) {
+        if (l.correctsLineId == line.id) sum = sum! + l.feeMinor;
+      }
+      continue;
+    }
+    final under = engagements.where((e) => e.id == g.engagementId).firstOrNull;
+    final found = [
+      for (final e in engagements)
+        if ((e.practitionerId, e.supplierId) case (final teacher, final supplier?) when teacher == g.practitionerId)
+          ?_foundUnder(books, rules, supplier, g, under),
+    ].firstOrNull;
+    if (found == null) continue;
+    if (found.settle != null) return null;
+    sum = (sum ?? 0) + _earnedBy(found);
+  }
+  return sum == null ? null : (minor: sum, currency: books.currency);
 }
 
 /// The rule in force under [engagementId] on the day of [g]: the one for its service goes before the one for every service.
@@ -194,7 +238,8 @@ bool refreshFeeLines(
 }) {
   final fresh = <SessionFeeLine>[];
   final ruleOf = <String, String>{};
-  for (final (session: g, :rule, :settle, :worth) in _sessionsOf(books, rules, s, all)) {
+  for (final found in _sessionsOf(books, rules, s, all)) {
+    final (session: g, :rule, :settle, :worth) = found;
     if (settle != null) continue;
     final id = 'fee-line-${g.id}-${g.practitionerId}';
     if (rule != null) ruleOf[id] = rule.id;
@@ -220,13 +265,7 @@ bool refreshFeeLines(
         sharePoints: rule?.sharePoints,
         worthMinor: worth?.minor,
         worthMissing: worth?.missing ?? const [],
-        // an hour's rate is rounded once, on the line, half a unit up
-        feeMinor: switch (rule) {
-          null => 0,
-          SessionFeeRule(basis: FeeBasis.share, :final sharePoints) => feeShareOf(worth!.minor, sharePoints!),
-          SessionFeeRule(basis: FeeBasis.hour, :final amountMinor) => (amountMinor * g.minutes + 30) ~/ 60,
-          SessionFeeRule(:final amountMinor) => amountMinor,
-        },
+        feeMinor: _earnedBy(found),
       ),
     );
   }

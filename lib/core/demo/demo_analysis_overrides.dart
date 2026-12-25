@@ -23,6 +23,7 @@ import 'data/demo_cost_allocation_repository.dart';
 import 'data/demo_cost_kpi_repository.dart';
 import 'data/demo_overview_kpi_repository.dart';
 import 'data/demo_session_analysis.dart';
+import 'data/demo_session_fees.dart' show demoClassFeesOf;
 import 'data/demo_session_kpi.dart';
 import 'data/demo_session_sales.dart';
 import 'data/demo_sessions.dart' show demoCountedClassesOf, demoSightOf;
@@ -126,6 +127,7 @@ DemoSessionMoney _moneyOf(Ref ref, DemoFixture fixture, String Function(String) 
     mayPeople: () async => (await demoSightOf(ref)).people,
     now: money.clock,
     timezoneOf: timezoneOf,
+    fees: () => demoClassFeesOf(ref),
   );
 }
 

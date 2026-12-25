@@ -3537,6 +3537,22 @@ Each movement of an imported statement waits until a person says what it is. A s
 18. Money out for a bill that is not ready to be paid: tap the movement. DesKilo names the bill of that supplier for the same amount and says why it waits, such as *FN-9, €49.90, is on hold: it differs from the goods accepted*. Tap **Open the bill** to read it. Release, approve or complete it in [Purchases](https://fdittgen-png.github.io/deskilo/#/money/purchases), then confirm the payment here. **Record the supplier's bill** is for a bill you have not recorded yet.
 19. Money out for a bill that is right and paid: record it from the movement with **Record the supplier's bill**, or open the movement it was recorded from, then tap **The bill is right and paid · €793.43**. The bill is approved and the movement is matched to it. The button is there when you may approve that bill and the bill has its date, the currency of the movement and exactly the amount that is left of it. Otherwise DesKilo says why, such as *The bill is €10.00 higher.* or *Waiting for: Marc to approve the bill*. If somebody changes the bill in the meantime, nothing is approved and you see the bill as it is now.
 
+A bank charge, its category already chosen:
+
+<p><img src="images/user-money-bank-cost--f.en.b7eabd466.jpg" width="280"></p>
+
+A movement like last month's, with the button that books it the same way:
+
+<p><img src="images/user-money-bank-list--f.en.b7eabd466.jpg" width="280"></p>
+
+A movement still to clarify, at the top of the list:
+
+<p><img src="images/user-money-bank-clarify--f.en.b7eabd466.jpg" width="280"></p>
+
+A card payout with the fee the bank kept:
+
+<p><img src="images/user-money-bank-fee--f.en.b7eabd466.jpg" width="280"></p>
+
 **Good to know**
 
 - On top of each statement one line says whether it is complete: *Opening €100.00 + movements €40.00 = closing €140.00 · It adds up*. Below it stands **Follows the last statement**, or how much is missing, such as *€50.00 missing between two statements*: then import the statement between the two. *5 of 6 explained* counts the movements that wait for nobody any more. The preview says the same before you import a file.
@@ -9344,6 +9360,8 @@ You look at how the workspace performs.
 3. Read the analyses by area, such as **Finance** (**Invoiced**, **Collected**) and **Space and capacity**.
 4. Save a view under **Views**, or tap **Export as PDF**.
 
+<p><img src="images/user-invoicing-bi--week.en.b7eabd466.jpg" width="280"></p>
+
 **Analyses shown** chooses which analyses the page shows and in what order: tick the ones you want and drag the handle of a row to move it (the arrows beside it do the same from the keyboard). Your choice is remembered for you in this workspace, on any device, and opens again next time; an address that names analyses, or a view you open, wins for that visit. **Back to the standard** clears it.
 
 **Good to know**
@@ -9368,9 +9386,11 @@ You want to know how full your classes were, what they brought in and how long e
 1. Open [Business analytics](https://fdittgen-png.github.io/deskilo/#/bi) and choose the period. **Week** shows Monday to Sunday.
 2. Under **Space and capacity**, read **How full the classes were**, **Who came**, **Did not come**, **Cancelled late** and **Still waiting at the start**.
 3. Under **Finance**, read **Invoiced for classes**, **Received for classes** and **Worth of the classes**.
-4. Tap a figure, or **Show the rows behind it**, to see the classes, documents, payments or places it is made of. A row with an arrow opens its class.
+4. Tap a figure, or **Show the rows behind it**, to see the classes, documents, payments or places it is made of. A row with an arrow opens its class. If you agreed fees with freelance teachers, **Fee of the class** stands beside the worth of a class; it is not taken off it.
 5. Choose **Teacher** under **Group by** to compare teachers.
 6. Under **How full the classes were**, tap **Hours given per teacher** for the hours of each teacher in the period.
+
+<p><img src="images/user-invoicing-bi-classes--rows.en.b7eabd466.jpg" width="280"></p>
 
 **Good to know**
 
