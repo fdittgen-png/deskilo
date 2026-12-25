@@ -80,8 +80,9 @@ class CreationShapeSelector extends StatelessWidget {
   }
 }
 
-/// #1636 — the facts Create commits to: how many workspaces, on which
-/// server, and whether any of them bills for real.
+/// The facts Create commits to: what it makes, on which server, and
+/// whether it bills for real. One workspace is one row; a pair says first
+/// how many there are.
 class CreationSummary extends ConsumerWidget {
   const CreationSummary({super.key, required this.shape});
 
@@ -93,36 +94,34 @@ class CreationSummary extends ConsumerWidget {
     // the usual server says nothing; one the person chose is named
     final backend = ref.watch(activeBackendProvider).value;
     final host = backend == null || ActiveBackend.isDefault(backend) ? null : backend.host;
-    final count = shape.workspaceCount;
+    final billing = shape.realBilling
+        ? l10n.onboardingSummaryBillingOn
+        : l10n.onboardingSummaryBillingOff;
+    final single = switch (shape) {
+      CreationShape.test => l10n.onboardingShapeTest,
+      CreationShape.real => l10n.onboardingShapeReal,
+      CreationShape.pair => null,
+    };
     return Column(
       key: const ValueKey('onboarding-summary'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ListTile(
-          key: const ValueKey('onboarding-summary-count'),
-          contentPadding: EdgeInsets.zero,
-          leading: Icon(shape == CreationShape.pair
-              ? Icons.copy_all_outlined
-              : Icons.business_outlined),
-          title: Text(l10n.onboardingSummaryCount(count)),
-          subtitle: Text(switch (shape) {
-            CreationShape.test =>
-              l10n.onboardingShapeTest,
-            CreationShape.real =>
-              l10n.onboardingShapeReal,
-            CreationShape.pair =>
-              l10n.onboardingShapePair,
-          }),
-        ),
+        if (single == null)
+          ListTile(
+            key: const ValueKey('onboarding-summary-count'),
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.copy_all_outlined),
+            title: Text(l10n.onboardingSummaryCount(shape.workspaceCount)),
+            subtitle: Text(l10n.onboardingShapePair),
+          ),
         ListTile(
           key: const ValueKey('onboarding-summary-billing'),
           contentPadding: EdgeInsets.zero,
           leading: Icon(shape.realBilling
               ? Icons.receipt_long_outlined
               : Icons.science_outlined),
-          title: Text(shape.realBilling
-              ? (l10n.onboardingSummaryBillingOn)
-              : (l10n.onboardingSummaryBillingOff)),
+          title: Text(single ?? billing),
+          subtitle: single == null ? null : Text(billing),
         ),
         if (host != null)
           ListTile(

@@ -36,8 +36,9 @@ class OnboardingWorkStep extends StatelessWidget {
   final List<VatRate> rates;
   final ValueChanged<BusinessStartDraft> onDraft;
 
-  /// "usual for a studio", while the person has not answered [q] by hand.
-  String? _usual(AppLocalizations l10n, SetupQuestion q) => draft.given.containsKey(q.id)
+  /// "usual for a studio" under a yes to [q] the person has not given by hand. Under a no it would read as if yes were the
+  /// usual answer.
+  String? _usual(AppLocalizations l10n, SetupQuestion q, {required bool yes}) => !yes || draft.given.containsKey(q.id)
       ? null
       : l10n.onboardingUsualFor(draft.kinds.firstWhere(q.firstAskedOf.contains, orElse: () => draft.kind!).code);
 
@@ -51,7 +52,7 @@ class OnboardingWorkStep extends StatelessWidget {
     // One answer: a box in a list, a switch alone; under it what is usual, or the example.
     Widget answer(SetupQuestion q, {required bool box}) {
       void change({required bool on}) => onDraft(draft.withAnswer(q.id, yes: on));
-      final usual = _usual(l10n, q);
+      final usual = _usual(l10n, q, yes: yes.contains(q.id));
       final under = Text(
         usual ?? l10n.businessExample(q.id),
         key: ValueKey('setup-question-${q.id}-${usual == null ? 'example' : 'source'}'),

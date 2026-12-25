@@ -148,11 +148,11 @@ class OnboardingConfirmStep extends StatelessWidget {
         ),
       if (plan.comesOn.isNotEmpty)
         OnboardingFunctionList(
-          id: 'on', title: l10n.businessKindComesOn, icon: Icons.check, features: plan.comesOn),
+          id: 'on', title: l10n.businessKindComesOn, icon: Icons.check, features: plan.comesOn, answered: plan.answered),
       const SizedBox(height: AppSpacing.lg),
       if (plan.staysOff.isNotEmpty)
         OnboardingFunctionList(
-          id: 'off', title: l10n.onboardingStaysOff, icon: Icons.remove, features: plan.staysOff),
+          id: 'off', title: l10n.onboardingStaysOff, icon: Icons.remove, features: plan.staysOff, answered: plan.answered),
       const SizedBox(height: AppSpacing.md),
     ];
   }

@@ -84,4 +84,16 @@ void main() {
       WorkspaceFeature.placeBooking,
     );
   });
+
+  test('the functions that come from an answer are told from the ones the kind brings along', () {
+    final shop = _plan(const BusinessStartDraft(kind: KnownBusinessKind.shop).withAnswer('makes_quotes', yes: true));
+    expect(shop.comesOn.takeWhile(shop.answered.contains), [
+      WorkspaceFeature.invoicing,
+      WorkspaceFeature.counterReceipts,
+      WorkspaceFeature.customerQuotes,
+      WorkspaceFeature.stockManagement,
+    ]);
+    expect(shop.staysOff.takeWhile(shop.answered.contains), [WorkspaceFeature.salesOrders]);
+    expect(shop.answered, hasLength(5));
+  });
 }

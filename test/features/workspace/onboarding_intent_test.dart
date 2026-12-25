@@ -136,7 +136,7 @@ void main() {
     final repo = await pump(tester);
     await tester.enterText(find.byType(TextFormField).first, 'Kraftwerk');
     await goTo(tester, 'Confirm');
-    expect(find.text('Creates one workspace'), findsOneWidget);
+    expect(find.text('One test workspace'), findsOneWidget);
     expect(find.textContaining('No real billing'), findsOneWidget);
     expect(find.byKey(const ValueKey('onboarding-summary-server')), findsNothing,
         reason: 'the usual server is not named');
