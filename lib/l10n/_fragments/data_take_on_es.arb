@@ -1,6 +1,6 @@
 {
   "@@locale": "es",
-  "featureDataTakeOnTitle": "Traer datos de un archivo",
+  "featureDataTakeOnTitle": "Importar datos de un archivo",
   "featureDataTakeOnDesc": "Los clientes, los proveedores, los artículos y las existencias iniciales vienen de archivos de otro sistema. Cada línea se comprueba primero, y se ve lo que se rechazaría antes de que se escriba nada.",
   "searchWordsFunctionDataTakeOn": "importar, importación, csv, excel, hoja de cálculo, traspaso, migración, cambiar de programa",
   "@searchWordsFunctionDataTakeOn": {

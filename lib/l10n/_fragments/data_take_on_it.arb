@@ -1,6 +1,6 @@
 {
   "@@locale": "it",
-  "featureDataTakeOnTitle": "Portare dati da un file",
+  "featureDataTakeOnTitle": "Importare dati da un file",
   "featureDataTakeOnDesc": "Clienti, fornitori, articoli e giacenze iniziali arrivano dai file di un altro sistema. Ogni riga viene prima controllata, e si vede che cosa sarebbe rifiutato prima che venga scritto qualcosa.",
   "searchWordsFunctionDataTakeOn": "importare, importazione, csv, excel, foglio di calcolo, passaggio, migrazione, cambiare programma",
   "@searchWordsFunctionDataTakeOn": {

@@ -1,9 +1,10 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Bringing a file is a function of the business (1382): on where nobody decided, off it refuses the four calls before it
--- looks at the person, the kind or the file, and what was brought before is still read by whoever has the right for it;
--- on again, the same file goes on. A signed-out caller and a stranger learn nothing else. Rolled back.
+-- Bringing a file is a function of the business (1382): on where nobody decided, off it refuses the four calls of whoever
+-- has the right, before it looks at the kind or the file, and what was brought before is still read by that person; on
+-- again, the same file goes on. Whoever has no right, a stranger and a signed-out caller hear of the right alone and
+-- never of what is off. Rolled back.
 begin;
-select plan(23);
+select plan(24);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-1382%s', lpad(n::text, 8, '0'))::uuid $f$;
@@ -62,9 +63,10 @@ select is(pg_temp.stage(1, 3, 'suppliers', 'c'), 'DKN01 bringing files is switch
 select is(pg_temp.asks(1, 'check'), 'DKN01 bringing files is switched off here', 'off: none is checked');
 select is(pg_temp.asks(1, 'apply'), 'DKN01 bringing files is switched off here', 'off: none is added');
 select is(pg_temp.asks(1, 'undo'), 'DKN01 bringing files is switched off here', 'off: none is taken back');
-select is(pg_temp.stage(2, 4, 'suppliers', 'c'), 'DKN01 bringing files is switched off here', 'the function is asked for before the right');
-select is(pg_temp.stage(1, 5, 'invoices', 'c'), 'DKN01 bringing files is switched off here', 'and before the kind');
+select is(pg_temp.stage(1, 5, 'invoices', 'c'), 'DKN01 bringing files is switched off here', 'off is said before a kind nobody knows');
 select is(pg_temp.asks(1, 'check', pg_temp.u(999)), 'DKN01 bringing files is switched off here', 'and before a file nobody knows');
+select is(pg_temp.stage(2, 4, 'suppliers', 'c'), 'DKN01 not allowed to manage suppliers', 'somebody without the right does not hear what is off');
+select is(pg_temp.stage(3, 7, 'suppliers', 'c') like '%switched off%', false, 'nor does a stranger');
 select is(pg_temp.stage(null, 6, 'suppliers', 'c') like 'DKN01 %signed in', true, 'signed out, one is told to sign in and not what is off');
 select is(pg_temp.reads(1), '1 1', 'what was brought before is still read by whoever has the right');
 select is(pg_temp.reads(2), '0 0', 'and by nobody else');

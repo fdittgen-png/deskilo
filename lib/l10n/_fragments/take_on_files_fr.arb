@@ -23,8 +23,8 @@
   "takeOnReasonOpeningExists": "Cet article a déjà son stock initial à cet emplacement.",
   "takeOnReasonOtherColumn": "« {column} » a été refusé, et cette version de l'application ne peut pas dire pourquoi.",
   "takeOnReasonOtherLine": "Cette ligne a été refusée, et cette version de l'application ne peut pas dire pourquoi.",
-  "takeOnFileKindUnknown": "Un fichier apporte des clients, des fournisseurs, des articles ou le stock initial.",
-  "takeOnFileLinesMalformed": "Les lignes de ce fichier n'ont pas pu être reprises. Enregistrez-le à nouveau et importez-le encore une fois.",
+  "takeOnFileKindUnknown": "Un fichier contient des clients, des fournisseurs, des articles ou le stock initial.",
+  "takeOnFileLinesMalformed": "Les lignes de ce fichier n'ont pas pu être lues. Enregistrez-le à nouveau et importez-le encore une fois.",
   "takeOnFileEmpty": "Le fichier ne contient aucune ligne.",
   "takeOnFileTooMany": "Le fichier a plus de lignes qu'il n'en est accepté en une fois. Divisez-le.",
   "takeOnFileUnknownColumns": "Le fichier a des colonnes inconnues ici. Utilisez le modèle.",
@@ -32,8 +32,8 @@
   "takeOnFileFingerprint": "Le fichier n'a pas pu être identifié. Choisissez-le à nouveau.",
   "takeOnFileName": "Le fichier doit avoir un nom de 255 caractères au plus.",
   "takeOnFileUnknown": "Ce fichier n'est pas connu ici.",
-  "takeOnFileUndone": "Ce fichier a été repris. Importez-le à nouveau pour continuer.",
+  "takeOnFileUndone": "L'import de ce fichier a été annulé. Importez-le à nouveau pour continuer.",
   "takeOnFileValuesGone": "Les valeurs de ce fichier ne sont plus conservées. Importez à nouveau le fichier.",
   "takeOnFileUnchecked": "Certaines lignes de ce fichier ne sont pas encore vérifiées.",
-  "takeOnFileNothingWritten": "Rien de ce fichier n'a été ajouté : il n'y a rien à reprendre."
+  "takeOnFileNothingWritten": "Rien de ce fichier n'a été ajouté : il n'y a rien à annuler."
 }

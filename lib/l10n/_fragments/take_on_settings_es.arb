@@ -3,7 +3,7 @@
   "@settingLabelTakeOnMaxRows": {
     "description": "the name of the setting for how many lines a file brought from another system may have"
   },
-  "settingHintTakeOnMaxRows": "Cuántas líneas puede tener un archivo con clientes, proveedores, artículos o existencias iniciales de otro sistema. Un archivo más largo no se acepta; divídalo antes de traerlo.",
+  "settingHintTakeOnMaxRows": "Cuántas líneas puede tener un archivo con clientes, proveedores, artículos o existencias iniciales de otro sistema. Un archivo más largo no se acepta; divídalo antes de importarlo.",
   "@settingHintTakeOnMaxRows": {
     "description": "what the setting for the lines of a file brought from another system does"
   },
@@ -27,7 +27,7 @@
   "@settingLabelTakeOnMaxBytes": {
     "description": "The name of the setting that bounds the size of a file from another system"
   },
-  "settingHintTakeOnMaxBytes": "Qué tamaño puede tener un archivo con clientes, proveedores, artículos o existencias iniciales de otro sistema. Un archivo más grande no se abre; divídalo antes de traerlo.",
+  "settingHintTakeOnMaxBytes": "Qué tamaño puede tener un archivo con clientes, proveedores, artículos o existencias iniciales de otro sistema. Un archivo más grande no se abre; divídalo antes de importarlo.",
   "@settingHintTakeOnMaxBytes": {
     "description": "What the setting of the size of a file from another system does"
   },

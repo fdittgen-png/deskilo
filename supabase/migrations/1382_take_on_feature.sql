@@ -5,9 +5,9 @@
 -- Bringing a file from another system is a function of the business: dataTakeOn, on unless somebody switches it off.
 --   * Its registry row, its field in the settings file of a business, and its place in the setup catalogue.
 --   * The setting take_on.max_bytes says how large such a file may be. The app asks for it before it opens one.
---   * Switched off, nobody hands over, checks, adds or takes back a file, and whoever tries is told that before anything
---     else. What was brought before is still read by whoever has the right for its kind: take_on_may, which the read
---     policies ask, asks for the right alone.
+--   * Switched off, nobody hands over, checks, adds or takes back a file: whoever has the right for it is told so, and
+--     anybody else hears of the right alone. What was brought before is still read by whoever has the right for its
+--     kind: take_on_may, which the read policies ask, asks for the right alone.
 
 -- ── settings ─────────────────────────────────────────────────────────────────────────────────────────────
 -- BEGIN GENERATED SEED (dart run tool/build_settings_seed.dart)
@@ -21,14 +21,10 @@ on conflict (key) do nothing;
 
 -- ── the function is asked for first ──────────────────────────────────────────────────────────────────────
 
--- Refuses a business that does not bring files. A signed-out caller is told to sign in and learns nothing of the
--- business.
+-- Refuses a business that does not bring files. Asked after the right, so that nobody else learns what is off here.
 create function public.take_on_function_guard(p_workspace uuid)
 returns void language plpgsql stable security definer set search_path = public as $fn$
 begin
-  if auth.uid() is null then
-    perform public.refuse('DKN01', null, 'whoever brings a file is signed in');
-  end if;
   if not public.feature_effective(p_workspace, 'dataTakeOn') then
     perform public.refuse('DKN01', null, 'bringing files is switched off here');
   end if;
@@ -65,12 +61,12 @@ end;
 $fn$;
 revoke execute on function public.take_on_right_guard(uuid, text) from public, anon, authenticated;
 
--- Refuses whoever may not bring a file of this kind: first a business that brings none, then who has not the right.
+-- Refuses whoever may not bring a file of this kind: first who has not the right, then a business that brings none.
 create or replace function public.take_on_guard(p_workspace uuid, p_kind text)
 returns void language plpgsql security definer set search_path = public as $fn$
 begin
-  perform public.take_on_function_guard(p_workspace);
   perform public.take_on_right_guard(p_workspace, p_kind);
+  perform public.take_on_function_guard(p_workspace);
 end;
 $fn$;
 revoke execute on function public.take_on_guard(uuid, text) from public, anon, authenticated;
@@ -89,15 +85,15 @@ $fn$;
 revoke execute on function public.take_on_may(uuid, text) from public, anon;
 grant execute on function public.take_on_may(uuid, text) to authenticated;
 
--- Refuses a business that brings no files, then whoever may bring none of the four kinds here. A kind or a file that is
+-- Refuses whoever may bring none of the four kinds here, then a business that brings no files. A kind or a file that is
 -- not known is said only to somebody who may bring one.
 create or replace function public.take_on_any_guard(p_workspace uuid)
 returns void language plpgsql stable security definer set search_path = public as $fn$
 begin
-  perform public.take_on_function_guard(p_workspace);
   if not exists (select 1 from unnest(array['customers', 'suppliers', 'items', 'stock']) k where public.take_on_may(p_workspace, k)) then
     perform public.refuse('DKN01', null, 'not allowed to bring a file here');
   end if;
+  perform public.take_on_function_guard(p_workspace);
 end;
 $fn$;
 revoke execute on function public.take_on_any_guard(uuid) from public, anon, authenticated;
