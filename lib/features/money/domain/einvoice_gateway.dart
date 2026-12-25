@@ -3,7 +3,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'einvoice_providers.dart';
 
-export 'einvoice_providers.dart' show EInvoiceProvider;
+export 'einvoice_providers.dart' show EInvoiceField, EInvoiceProvider;
+export 'einvoice_receiving.dart';
 export 'einvoice_resolution.dart';
 
 /// Whether this workspace can SEND an e-invoice, and what it still needs
@@ -202,6 +203,24 @@ class InvoiceTransmission {
     }
     return '';
   }
+
+  /// Whether the platform finished its own checks and took the document: no word of the customer yet.
+  bool get takenByPlatform => switch (receipt) {
+    {'acknowledgement': {'status': 'Ok'}} => documentVerdict.isEmpty,
+    _ => false,
+  };
+
+  /// Why the platform refused the document, in its own words; empty where it did not or gave no reason.
+  List<String> get platformRefusals => switch (receipt) {
+    {'acknowledgement': {'status': 'Error', 'reasons': final List<Object?> reasons}} => [
+      for (final reason in reasons)
+        if (reason case {'reasonMessage': final String message} when message.trim().isNotEmpty)
+          message.trim()
+        else if (reason case {'reasonCode': final String code} when code.trim().isNotEmpty)
+          code.trim(),
+    ],
+    _ => const [],
+  };
 
   /// The same row after it was settled by hand (#3335).
   InvoiceTransmission copyWithStatus(EInvoiceSubmissionStatus value) =>

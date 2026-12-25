@@ -12,11 +12,12 @@ import '../domain/purchase_match.dart';
 import '../domain/purchase_refusal_from_json.dart';
 import 'own_decision_words.dart';
 
-/// Registers the bank's and the accounting connection's words; those of a supplier's refund come first, as they say more
+/// Registers the words of the bank, of the accounting connection and of receiving suppliers' invoices; those of a supplier's refund come first, as they say more
 /// of a code the bank's other decisions share.
 void registerMoneyRefusals() {
   FeatureRefusals.register(_supplierRefundWords);
   FeatureRefusals.register(_moneyWords, filmed: _filmedMoneyWords);
+  FeatureRefusals.register(_receivingWords);
 }
 
 /// The one refusal of a purchase that names people, as a filmed page says it; null for every other.
@@ -112,4 +113,18 @@ String _receiptLineWords(AppLocalizations l10n, PurchaseRefusalDetail d) => swit
   ReceiptLineProblem.scale => l10n.refusalQuantityDecimals(d.lineNo),
   ReceiptLineProblem.duplicate => l10n.refusalReceiptLineTwice(d.lineNo),
   _ => l10n.refusalReceiptQuantities(d.lineNo),
+};
+
+/// Why receiving suppliers' invoices is not turned on, or one of them is not taken into the inbox, by the reason the
+/// server names in [details];
+/// null for every other code.
+String? _receivingWords(AppLocalizations l10n, String code, String? details) => switch ((code, details)) {
+  (DkCode.dki14, 'feature_off') => l10n.refusalReceivingFeatureOff(l10n.featureEinvoiceCustomerDeliveryTitle),
+  (DkCode.dki14, 'provider') => l10n.refusalReceivingProvider,
+  (DkCode.dki14, 'incomplete') => l10n.refusalReceivingIncomplete,
+  (DkCode.dki14, _) => l10n.refusalReceivingNotReady,
+  (DkCode.dki16, 'already_here') => l10n.refusalInboxAlreadyHere,
+  (DkCode.dki16, 'totals_differ') => l10n.eInvoiceArrivedTotalsDiffer,
+  (DkCode.dki16, _) => l10n.eInvoiceInboxUnreadable,
+  _ => null,
 };

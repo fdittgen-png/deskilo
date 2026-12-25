@@ -79,6 +79,7 @@ final stockOnHandWalkProvider = NotifierProvider.autoDispose
           );
         },
       ),
+      name: 'stockOnHandWalkProvider',
     );
 
 /// The movements, newest first, a page at a time, for the filters chosen.
@@ -95,6 +96,7 @@ final stockMovementsWalkProvider = NotifierProvider.autoDispose
           );
         },
       ),
+      name: 'stockMovementsWalkProvider',
     );
 
 /// #4293 -- the character shown between the levels of a place address
@@ -125,6 +127,7 @@ final stockPlacesProvider = FutureProvider.autoDispose
 final stockItemsProvider = FutureProvider.autoDispose
     .family<List<StockItem>, String>(
       (ref, workspaceId) => ref.watch(stockQueriesProvider).items(workspaceId),
+      name: 'stockItemsProvider',
       retry: (_, _) => null,
     );
 
@@ -164,6 +167,7 @@ final stockRegistryWalkProvider = NotifierProvider.autoDispose
           return (after) => registry.page(filter.workspaceId, placeId: filter.placeId, noHome: filter.noHome, after: after);
         },
       ),
+      name: 'stockRegistryWalkProvider',
     );
 
 /// #4294 -- what is low and what to order, for the selected business. The Demo and the tests
@@ -313,6 +317,7 @@ final stockTraceProvider = FutureProvider.autoDispose.family<StockTraceAnswer, (
 /// #4173 -- the operational value on hand now, for a reader who may see what goods cost.
 final stockValuationProvider = FutureProvider.autoDispose.family<StockValuation, String>(
   (ref, workspaceId) => ref.watch(stockTraceReaderProvider).valuation(workspaceId),
+  name: 'stockValuationProvider',
   retry: (_, _) => null,
 );
 

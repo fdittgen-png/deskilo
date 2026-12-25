@@ -90,6 +90,10 @@
   "@moneyExpensePending": {
     "description": "Snackbar after submitting an expense (another admin approves)"
   },
+  "expenseCategoryBankCharges": "Bank charges",
+  "@expenseCategoryBankCharges": {
+    "description": "Expense category option: what the bank takes for the account and for payments"
+  },
   "expenseCategoryCoffee": "Coffee & kitchen",
   "@expenseCategoryCoffee": {
     "description": "Expense category option"

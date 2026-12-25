@@ -13,7 +13,6 @@
   "stockCostUnknown": "Coût non enregistré",
   "stockEmpty": "Rien n’est encore en stock.",
   "stockEmptyFiltered": "Rien ne correspond à ces filtres.",
-  "stockEmptyCount": "Saisir ce qui est sur vos étagères",
   "stockEmptyOrder": "Nouveau bon de commande",
   "stockMovementsEmpty": "Chaque livraison, transfert, vente et correction de vos marchandises apparaîtra ici.",
   "stockReadFailed": "Le stock n’a pas pu être lu. Rien n’est affiché comme vide : réessayez.",

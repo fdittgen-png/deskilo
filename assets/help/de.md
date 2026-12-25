@@ -3868,7 +3868,13 @@ Wird ein Schritt abgelehnt, weil sich der Auftrag inzwischen geändert hat, wird
 - **Lagerorte** enthält die Standorte, Zonen, Regale und Fächer mit ihren Adressen.
 - **Lagereinstellungen** hält jeden Lagerparameter auf einer Seite: die Lagerfunktionen mit ihren Schaltern und die Lagerregeln. Eine Lagereinstellung, die Sie anderswo finden, verweist hierher. Jede Regel ändert, wer ihr eigenes Recht hat (die meisten **Workspace-Einstellungen bearbeiten**, die Zähl- und Ablaufregeln **Waren ein- und auslagern**); eine Regel, die Sie nicht ändern dürfen, zeigt ihren Wert und nennt das Recht, das sie ändert.
 
-**Wenn noch nichts auf Lager ist.** Ohne Ort oder ohne Artikel bietet die Seite **Lager** an: **Ersten Ort hinzufügen** und **Ersten Artikel hinzufügen**. Gibt es beides, sagt sie *Es ist noch nichts auf Lager.* und bietet zwei Wege für den Anfang. **Eingeben, was in Ihren Regalen liegt** öffnet eine neue Bestandszählung: Wählen Sie Artikel und Ort, geben Sie ein, wie viel dort liegt, und erfassen Sie es. Sobald die Zählung angewendet ist, ist die Ware auf Lager. Ein Artikel, der nach Chargen geführt wird oder Varianten hat, kommt stattdessen mit einer Lieferung herein. **Neue Bestellung** bestellt Ware bei einem Lieferanten. Jede Schaltfläche erscheint nur, wo ihre Funktion eingeschaltet ist (*Bestandszählungen*, *Bei Lieferanten bestellen*) und Ihre Rolle es erlaubt. Der leere Reiter **Bewegungen** sagt *Hier steht künftig jede Lieferung, jede Umlagerung, jeder Verkauf und jede Korrektur Ihrer Ware.*
+**Wenn noch nichts auf Lager ist.** Ohne Ort oder ohne Artikel bietet die Seite **Lager** an: **Ersten Ort hinzufügen** und **Ersten Artikel hinzufügen**. Gibt es beides, sagt sie *Es ist noch nichts auf Lager.* und bietet zwei Wege für den Anfang: **Eingeben, was in Ihren Regalen liegt** für die Ware, die Sie schon haben, und **Neue Bestellung**, um Ware bei einem Lieferanten zu bestellen. Jede Schaltfläche erscheint nur, wo Ihre Rolle es erlaubt, die Bestellung nur, wo *Bei Lieferanten bestellen* eingeschaltet ist. Der leere Reiter **Bewegungen** sagt *Hier steht künftig jede Lieferung, jede Umlagerung, jeder Verkauf und jede Korrektur Ihrer Ware.*
+
+**Was am ersten Tag in Ihren Regalen liegt.** **Eingeben, was in Ihren Regalen liegt** zeigt jeden Artikel, der noch nie bewegt wurde, in einer eigenen Zeile. Tragen Sie ein, an welchem Ort er liegt, wie viel davon da ist und was eine Einheit vor MwSt. gekostet hat. Lassen Sie die Kosten leer, wenn niemand sie kennt: Die Ware ist trotzdem auf Lager, und der Lagerwert nennt sie unter *Kosten unbekannt*. Ein Artikel, der nach Charge oder Ablaufdatum geführt wird oder an jedem Stück einen Tag trägt, fragt in seiner Zeile danach, und jede Variante hat eine eigene Zeile. **Bestätigen** bucht, was Sie eingetragen haben; eine Zeile, die sich nicht buchen lässt, bleibt stehen und sagt, warum. Ein Artikel, den Sie später hinzufügen, bietet unter **Artikel** den **Anfangsbestand** an, solange er noch nie bewegt wurde.
+
+![](assets/help/images/user-stock-opening.de.b4cc9279a.jpg)
+
+Für den Anfangsbestand brauchen Sie zwei Rechte, **Waren ein- und auslagern** und **Bestandskorrekturen genehmigen**. Haben Sie nur das erste, öffnet die Schaltfläche eine neue Bestandszählung, wo *Bestandszählungen* eingeschaltet ist: Wählen Sie Artikel und Ort, geben Sie ein, wie viel dort liegt, und erfassen Sie es. Sobald die Zählung angewendet ist, ist die Ware auf Lager. Eine Zählung fragt nicht nach den Kosten, und ein Artikel, der nach Chargen geführt wird oder Varianten hat, kommt stattdessen mit einer Lieferung herein.
 
 **Ware umlagern.** Unter **Umlagerungen** nimmt **Ware umlagern** einen Artikel von einem Platz und legt ihn auf einen anderen. Zwei Plätze desselben Standorts bewegen die Ware sofort; Plätze verschiedener Standorte verladen sie auf den Weg, und sie bleibt dort, sichtbar unter **Umlagerungen**, bis der andere Standort sie empfängt. **Empfangen** bei einer Ladung nimmt alles oder einen Teil davon auf einen Platz des Zielstandorts; was Sie auslassen, bleibt unterwegs. Eine Menge gilt genau so, wie Sie sie eingeben, und eine Anfrage über mehr als vorrätig ist, wird ganz abgelehnt: nichts bewegt sich.
 
@@ -7888,7 +7894,7 @@ Sie sagen DesKilo, wohin es Ihre Rechnungen als maschinenlesbare Dateien senden 
 - Die Datei zu übermitteln ist der zweite von drei Schritten: siehe [Was die App ausstellt und was bei Ihrer Steuerberatung bleibt](help:user.invoicing.scope).
 - In Italien, Spanien, Polen und Rumänien wird keine echte Rechnung ausgestellt, bevor der Betreiber der Installation die Produktivzulassung der nationalen Plattform (in Italien das SdI) erfasst hat: ihre Referenz und ihren Tag, unter **Nationale E-Rechnungskanäle** auf seiner Seite **Meine Bereiche**. Prüfen Sie zuerst die Verbindung: **Testdokument senden** im Schritt E-Rechnung des Einrichtungsleitfadens: Die Proforma des laufenden Monats eines Mitglieds geht mit einer Testnummer an die Testumgebung der Plattform, mit deren Test-Zugangsdaten. Nichts wird ausgestellt, nummeriert oder gebucht. Sobald die Plattform es annimmt, sagt der Schritt, dass der Test angenommen ist; die echte Ausstellung öffnet er nicht. Neue Zugangsdaten oder eine andere Identität des Verkäufers verlangen einen neuen Test und eine neue Erfassung. Ein Bereich, der schon auf einen Test hin ausstellte, stellt weiter aus, bis der Betreiber seine Zulassung erfasst.
 
-**Siehe auch:** [Eine E-Rechnung senden](help:user.money.einvoice.send) · [Rechtliche Identität](help:user.money.legal.identity)
+**Siehe auch:** [Eine E-Rechnung senden](help:user.money.einvoice.send) · [E-Rechnungen Ihrer Lieferanten empfangen](help:user.money.einvoice.receive) · [Rechtliche Identität](help:user.money.legal.identity)
 
 ### Upload-URL
 
@@ -8052,6 +8058,50 @@ Sie möchten eine ausgestellte Rechnung in ihrer maschinenlesbaren Form übergeb
 - Geht die Antwort der Plattform verloren, nachdem das Dokument möglicherweise gesendet wurde, zeigt die Rechnung **Ergebnis unbekannt** und **Senden** wird nicht mehr angeboten. Prüfen Sie den Eintrag der Plattform, tippen Sie dann auf **Festhalten, was passiert ist** und geben Sie an, was Sie gefunden haben, woher Sie sicher sind und was Sie geprüft haben. Wer Rechnungen ausstellen darf, kann das einmal tun; dabei wird nichts gesendet.
 
 **Siehe auch:** [Die E-Rechnungs-Plattform](help:user.money.einvoice.overview) · [Der Bildschirm Rechnungsstellung](help:user.invoicing.hub)
+
+### E-Rechnungen Ihrer Lieferanten empfangen
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Sie verbinden Ihre französische Plattform einmal. Danach kommen die elektronischen Rechnungen Ihrer Lieferanten von selbst in DesKilo an.
+
+**Schritte**
+
+1. Öffnen Sie die [E-Rechnungs-Plattform](app:/einvoice-config) und wählen Sie unter **Kanal** die **Französische zugelassene Plattform (PA)**.
+2. Wählen Sie unter **Französische Plattform** SUPER PDP und geben Sie **Client-ID** und **Client-Geheimnis** aus Ihrem Konto dort ein. **Konto bei SUPER PDP eröffnen** führt Sie auf deren Seite. Bei **Eine andere Plattform mit der Standardschnittstelle** geben Sie auch deren Adressen ein.
+3. Tippen Sie auf **Speichern** und dann auf **Verbindung prüfen**. Sie lesen, welchem Unternehmen das Konto gehört und ob es ein echtes Konto oder ein Testkonto ist.
+4. Sehen Sie nach **Rechnungen von Lieferanten empfangen**. Die erste gute Prüfung Ihres eigenen echten Kontos schaltet es ein. Bei einem Testkonto schalten Sie es selbst ein.
+
+**Gut zu wissen**
+
+- Solange es eingeschaltet ist, fragt DesKilo die Plattform jede Stunde nach neuen Rechnungen. Unter dem Schalter lesen Sie, wann zuletzt gefragt wurde und was gegebenenfalls schiefging.
+- Schalten Sie den Schalter aus, bleibt er aus: Eine spätere Prüfung schaltet ihn nicht wieder ein. Auf der Testseite eines Unternehmens ist er aus, bis Sie ihn dort einschalten.
+- Sagt die Prüfung, dass die Unternehmensnummer nicht Ihre ist, nehmen Sie das Konto Ihres eigenen Unternehmens oder berichtigen Sie die Nummer in Ihrer rechtlichen Identität.
+- Der Empfang funktioniert, sobald der Server Ihres Unternehmens diese Funktion hat; bis dahin sagt die Prüfung, dass die Verbindung noch nicht geprüft werden kann. **E-Rechnungszustellung an Kunden** muss eingeschaltet sein, und nur wer die Berechtigung **Integrationen verwalten** hat, kann die Plattform verbinden.
+
+**Siehe auch:** [Empfangene E-Rechnungen](help:user.money.einvoice.received) · [Die E-Rechnungs-Plattform](help:user.money.einvoice.overview)
+
+### Empfangene E-Rechnungen
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Sie finden die elektronischen Rechnungen Ihrer Lieferanten an einem Ort und entscheiden über jede.
+
+**Schritte**
+
+1. Öffnen Sie **Empfangene E-Rechnungen** über [Buchhaltung & MwSt](app:/money/accounting) oder tippen Sie in **Was auf Sie wartet** auf die Zeile zu den E-Rechnungen der Lieferanten. Kümmern Sie sich auch um die Verbindungen, heißt die Seite **E-Rechnungs-Plattform** und die Rechnungen stehen unter den Einstellungen.
+2. Sehen Sie unter **Lieferantenrechnungen** nach. Was Ihre Plattform übergeben hat, wird beim Öffnen der Seite gelesen und steht dort als **Zu entscheiden**. Genehmigt oder bezahlt wird dadurch nichts.
+3. Tippen Sie auf **Einer Ausgabe zuordnen**, wenn die Ausgabe schon eingereicht ist, oder auf **Ablehnen** und nennen Sie einen Grund.
+4. Sehen Sie auch unter **Von Ihrer Plattform angekommen** nach: Was dort steht, ist noch nicht unter Ihren Rechnungen, und der Grund steht dabei. Tippen Sie auf **Datei speichern**, um es anzusehen, und auf **Trotzdem ablegen**, wenn die Rechnung doch für Sie ist.
+
+**Gut zu wissen**
+
+- Eine Rechnung an ein anderes Unternehmen wird beiseitegelegt, ebenso eine, die schon da ist: derselbe Lieferant, dieselbe Nummer. Sie wartet dort, bis jemand entscheidet.
+- Eine Datei, die sich nicht lesen lässt, bleibt mit ihrem Grund dort: ein PDF ohne Rechnungsdaten, eine beschädigte Datei, Summen, die nicht stimmen. Speichern Sie die Datei und geben Sie die Rechnung von Hand ein.
+- Ihr Lieferant erfährt nicht durch DesKilo, dass Sie eine Rechnung abgelehnt haben. Lehnen Sie sie auch auf Ihrer Plattform ab.
+- Wer die Finanzen sieht, kann diese Seite lesen, ohne sich um die Verbindungen zu kümmern. Zum Ablegen, Zuordnen und Ablehnen braucht es auch die Berechtigung **Ausgaben genehmigen**: Was angekommen ist, wartet, bis jemand mit beiden die Seite öffnet.
+
+**Siehe auch:** [E-Rechnungen Ihrer Lieferanten empfangen](help:user.money.einvoice.receive) · [Die E-Rechnungs-Plattform](help:user.money.einvoice.overview)
 
 ### Die PDF-Vorlage der Rechnung
 
@@ -10570,7 +10620,7 @@ Sie möchten einen Ort, der für die wichtigsten Funktionen sagt, was Mitglieder
 | **Aufgabenrekorder** | Die Schritte einer Aufgabe aufzeichnen und wiedergeben. | | Niemand |
 | **Push-Benachrichtigungen** | Ausstehende Bestätigungen auf dem Telefon. | Der Push-Dienst der Installation | Betreiber:in |
 | **WhatsApp-Integration** | Ein Chat mit einem Mitglied mit einem Tipp, der Gruppenlink. | **Mitgliederverzeichnis** | Inhaber |
-| **E-Rechnungszustellung an Kunden** | Versand an die eigene Plattform des Kunden (Beta). | **Rechnungen**, ein Konto | Abrechnungsadministrator:in |
+| **E-Rechnungszustellung an Kunden** | Versand an die eigene Plattform des Kunden und Empfang der E-Rechnungen Ihrer Lieferanten (Beta). | **Rechnungen**, ein Konto | Abrechnungsadministrator:in |
 | **MCP-Schnittstelle** | Ein Assistent kann angebunden werden. | Eine Freigabe je Person, von der Installation genehmigt | Inhaber, dann Betreiber:in |
 
 **Gut zu wissen**
@@ -11153,6 +11203,34 @@ Der Bildschirm heißt [Rechtliche Identität & E-Rechnung](app:/legal-identity).
 - Wer die Einstellungen des Unternehmens nicht ändern darf, liest, was fehlt und wer es eintragen kann.
 
 **Siehe auch:** [Steuerregime](help:user.money.vat.regime) · [Die E-Rechnungs-Plattform](help:user.money.einvoice.overview) · [Art der Organisation](help:user.money.legal.seller-kind)
+
+### E-Rechnungen Ihrer Lieferanten empfangen (Frankreich)
+
+**Zielgruppe:** Inhaber
+
+Seit September 2026 muss ein Unternehmen in Frankreich elektronische Rechnungen empfangen können. Sie wählen einmal eine Plattform, und die Rechnungen kommen von selbst in DesKilo an.
+
+**Bevor Sie beginnen**
+
+Halten Sie bereit:
+
+- ein Konto Ihres eigenen Unternehmens bei einer französischen Plattform, mit **Client-ID** und **Client-Geheimnis**;
+- Ihre **Registernummer** in Ihrer [rechtlichen Identität](app:/legal-identity): An ihr ist zu erkennen, ob eine Rechnung an Sie gerichtet ist.
+
+**Schritte**
+
+1. Schalten Sie **E-Rechnungszustellung an Kunden** in den [Funktionen](app:/features) ein.
+2. Öffnen Sie die [E-Rechnungs-Plattform](app:/einvoice-config), verbinden Sie Ihre Plattform und tippen Sie auf **Verbindung prüfen** (siehe [E-Rechnungen Ihrer Lieferanten empfangen](help:user.money.einvoice.receive)).
+3. Vergewissern Sie sich, dass **Rechnungen von Lieferanten empfangen** eingeschaltet ist. Eine Stunde später sagt die Zeile darunter, wann die Plattform zuletzt gefragt wurde.
+4. Entscheiden Sie, wer die ankommenden Rechnungen ansieht: Diese Person braucht die Berechtigungen **Ausgaben genehmigen** und **Workspace-Finanzen einsehen**.
+
+**Gut zu wissen**
+
+- Empfangen hängt nicht vom Senden ab: Sie können E-Rechnungen empfangen, bevor Sie Ihre erste senden.
+- Ein Testkonto ist zum Ausprobieren da: Echte Rechnungen kommen darüber nicht an.
+- Der Empfang funktioniert, sobald der Server Ihres Unternehmens diese Funktion hat.
+
+**Siehe auch:** [Empfangene E-Rechnungen](help:user.money.einvoice.received) · [E-Rechnungen Ihrer Lieferanten empfangen](help:user.money.einvoice.receive)
 
 ### Rechnungen von Hand oder automatisch
 

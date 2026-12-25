@@ -486,6 +486,12 @@
    "steps": [
     {
      "hash": "#/einvoice-config"
+    },
+    {
+     "click": "@eInvoiceProviderFrPa"
+    },
+    {
+     "click": "@eInvoiceProviderGeneric"
     }
    ],
    "parts": [
@@ -509,6 +515,12 @@
    "steps": [
     {
      "hash": "#/einvoice-config"
+    },
+    {
+     "click": "@eInvoiceProviderFrPa"
+    },
+    {
+     "click": "@eInvoiceProviderGeneric"
     }
    ],
    "parts": [
@@ -532,6 +544,12 @@
    "steps": [
     {
      "hash": "#/einvoice-config"
+    },
+    {
+     "click": "@eInvoiceProviderFrPa"
+    },
+    {
+     "click": "@eInvoiceProviderGeneric"
     }
    ],
    "parts": [
@@ -555,6 +573,12 @@
    "steps": [
     {
      "hash": "#/einvoice-config"
+    },
+    {
+     "click": "@eInvoiceProviderFrPa"
+    },
+    {
+     "click": "@eInvoiceProviderGeneric"
     }
    ],
    "parts": [
@@ -578,6 +602,12 @@
    "steps": [
     {
      "hash": "#/einvoice-config"
+    },
+    {
+     "click": "@eInvoiceProviderFrPa"
+    },
+    {
+     "click": "@eInvoiceProviderGeneric"
     }
    ],
    "parts": [
@@ -624,6 +654,12 @@
    "steps": [
     {
      "hash": "#/einvoice-config"
+    },
+    {
+     "click": "@eInvoiceProviderFrPa"
+    },
+    {
+     "click": "@eInvoiceProviderGeneric"
     }
    ],
    "parts": [
@@ -647,6 +683,12 @@
    "steps": [
     {
      "hash": "#/einvoice-config"
+    },
+    {
+     "click": "@eInvoiceProviderFrPa"
+    },
+    {
+     "click": "@eInvoiceProviderGeneric"
     }
    ],
    "parts": [

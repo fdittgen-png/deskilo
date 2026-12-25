@@ -225,7 +225,7 @@ void main() {
     final choices = allocationCategoryChoices(l10n, all, null);
     expect(
       choices.map((c) => c.$1),
-      ['coffee', 'equipment', 'rent', 'subscriptions', 'other', 'Cleaning'],
+      ['coffee', 'equipment', 'rent', 'subscriptions', 'bank_charges', 'other', 'Cleaning'],
       reason:
           'a built-in one never renamed files under its code, one choice '
           'per text, a retired one not offered',

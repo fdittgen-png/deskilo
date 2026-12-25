@@ -231,4 +231,25 @@ void main() {
     expect(_text(tester, 'setup-einvoicing-platform'), contains('does not know'));
     expect(_text(tester, 'setup-einvoicing-platform'), isNot(contains('Generic upload')));
   });
+
+  testWidgets('a French business without a platform reads that it must be able to receive; with one, or elsewhere, not', (tester) async {
+    final line = find.byKey(const ValueKey('receiving-duty-line'));
+    await _pump(tester, _overrides(status: const EInvoiceProviderStatus(configured: false)));
+    expect(line, findsOneWidget);
+    expect(
+      find.text('Since September 2026 you must be able to receive electronic invoices. Choose a platform.'),
+      findsOneWidget,
+    );
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await _pump(
+      tester,
+      _overrides(status: const EInvoiceProviderStatus(configured: true, provider: EInvoiceProvider.frPa)),
+    );
+    expect(line, findsNothing);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await _pump(tester, _overrides(country: 'DE', status: const EInvoiceProviderStatus(configured: false)));
+    expect(line, findsNothing);
+  });
 }

@@ -3868,7 +3868,13 @@ Aprite **Magazzino** nel menu, subito sotto **Acquisti e fornitori**. Tutto ciò
 - **Ubicazioni** raccoglie i siti, le zone, gli scaffali e i contenitori con i loro indirizzi.
 - **Impostazioni del magazzino** tiene ogni parametro del magazzino in una pagina: le funzioni del magazzino con i loro interruttori e le regole del magazzino. Un'impostazione del magazzino trovata altrove rimanda qui. Ogni regola la cambia chi ha il suo diritto (la maggior parte **Modificare le impostazioni dello spazio**, le regole di conteggio e di scadenza **Movimentare la merce in entrata e in uscita**); una regola che non può cambiare mostra il suo valore e dice quale diritto la cambia.
 
-**Quando non c’è ancora nulla in magazzino.** Senza una posizione o senza un articolo, la pagina **Magazzino** offre **Aggiungi la sua prima posizione** e **Aggiungi il suo primo articolo**. Con entrambi dice *Non c’è ancora nulla in magazzino.* e offre due modi per cominciare. **Inserisci ciò che è sui suoi scaffali** apre un nuovo conteggio di magazzino: scelga l’articolo e la posizione, scriva quanto c’è e lo registri. Una volta applicato il conteggio, la merce è in magazzino. Un articolo tenuto per lotti o con varianti entra invece con una consegna. **Nuovo ordine di acquisto** ordina merce a un fornitore. Ogni pulsante compare solo dove la sua funzione è attiva (*Conteggi di magazzino*, *Ordinare ai fornitori*) e il Suo ruolo lo consente. La scheda **Movimenti**, vuota, dice *Qui comparirà ogni consegna, trasferimento, vendita e correzione della sua merce.*
+**Quando non c’è ancora nulla in magazzino.** Senza una posizione o senza un articolo, la pagina **Magazzino** offre **Aggiungi la sua prima posizione** e **Aggiungi il suo primo articolo**. Con entrambi dice *Non c’è ancora nulla in magazzino.* e offre due modi per cominciare: **Inserire ciò che c’è sui Suoi scaffali**, per la merce che ha già, e **Nuovo ordine di acquisto**, per ordinarne a un fornitore. Ogni pulsante compare solo se il Suo ruolo lo consente, e l’ordine solo dove *Ordinare ai fornitori* è attivo. La scheda **Movimenti**, vuota, dice *Qui comparirà ogni consegna, trasferimento, vendita e correzione della sua merce.*
+
+**Ciò che c’è sui Suoi scaffali il primo giorno.** **Inserire ciò che c’è sui Suoi scaffali** mostra ogni articolo che non si è mai mosso, una riga per ciascuno. Inserisca la posizione, quanti ce ne sono e quanto è costata un’unità, IVA esclusa. Lasci vuoto il costo se nessuno lo conosce: la merce è comunque in magazzino, e il valore del magazzino la nomina sotto *Costo ignoto*. Un articolo tenuto per lotti, per data di scadenza o con un tag su ogni pezzo lo chiede nella sua riga, e ogni variante ha una riga propria. **Confermare** registra ciò che ha inserito; una riga che non può essere registrata resta e dice perché. Un articolo aggiunto più tardi offre **Giacenza iniziale** in **Articoli** finché non si è mai mosso.
+
+![](assets/help/images/user-stock-opening.it.b4cc9279a.jpg)
+
+Inserire la giacenza iniziale richiede due diritti, **Movimentare la merce in entrata e in uscita** e **Approvare le rettifiche di magazzino**. Con il solo primo, il pulsante apre un nuovo conteggio di magazzino, dove *Conteggi di magazzino* è attivo: scelga l’articolo e la posizione, scriva quanto c’è e lo registri. Una volta applicato il conteggio, la merce è in magazzino. Un conteggio non chiede quanto è costata, e un articolo tenuto per lotti o con varianti entra invece con una consegna.
 
 **Spostare merce.** In **Trasferimenti**, **Spostare merce** porta un articolo da un luogo a un altro. Due luoghi della stessa sede spostano la merce subito; luoghi di sedi diverse la caricano «in viaggio», dove resta, visibile in **Trasferimenti**, finché l'altra sede non la riceve. **Ricevere** su un carico ne prende tutto o una parte su un luogo della sede di destinazione; ciò che si lascia da parte resta in viaggio. Una quantità è esatta come la si digita, e una richiesta di più di quanto disponibile viene rifiutata per intero: nulla si sposta.
 
@@ -7888,7 +7894,7 @@ Indica a DesKilo dove inviare le Sue fatture come file leggibili dalle macchine.
 - Inviare il file è il secondo di tre passi: veda [Che cosa emette l'app e che cosa resta al Suo commercialista](help:user.invoicing.scope).
 - In Italia, Spagna, Polonia e Romania nessuna fattura reale viene emessa prima che l'operatore dell'installazione abbia registrato l'autorizzazione di produzione della piattaforma nazionale (in Italia lo SdI): il suo riferimento e il suo giorno, in **Canali nazionali di fatturazione elettronica** nella sua pagina **I miei spazi**. Verifichi prima la connessione: **Inviare un documento di prova** nel passo fatturazione elettronica della guida di configurazione: la proforma del mese in corso di un membro, con un numero di prova, va all'ambiente di prova della piattaforma con le sue credenziali di prova. Nulla viene emesso, numerato o registrato. Quando la piattaforma lo accetta, il passo dice che la prova è accettata; non apre l'emissione reale. Nuove credenziali o un'altra identità del venditore richiedono una nuova prova e una nuova registrazione. Uno spazio che già emetteva su una prova continua a emettere finché l'operatore non registra la sua autorizzazione.
 
-**Vedi anche:** [Inviare una fattura elettronica](help:user.money.einvoice.send) · [Identità legale](help:user.money.legal.identity)
+**Vedi anche:** [Inviare una fattura elettronica](help:user.money.einvoice.send) · [Ricevere le fatture elettroniche dei Suoi fornitori](help:user.money.einvoice.receive) · [Identità legale](help:user.money.legal.identity)
 
 ### URL di caricamento
 
@@ -8052,6 +8058,50 @@ Vuole consegnare una fattura emessa nella sua forma leggibile dalle macchine.
 - Se la risposta della piattaforma si perde quando il documento potrebbe essere partito, la fattura mostra **esito sconosciuto** e **Invia** non viene più proposto. Verifichi la registrazione della piattaforma, poi tocchi **Registrare cosa è successo** e indichi ciò che ha trovato, perché ne è sicuro e cosa ha verificato. Chi può emettere fatture può farlo una volta; con questo non viene inviato nulla.
 
 **Vedi anche:** [La piattaforma di fatturazione elettronica](help:user.money.einvoice.overview) · [La schermata Fatturazione](help:user.invoicing.hub)
+
+### Ricevere le fatture elettroniche dei Suoi fornitori
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Collega la Sua piattaforma francese una sola volta. Da quel momento le fatture elettroniche dei Suoi fornitori arrivano da sole in DesKilo.
+
+**Passaggi**
+
+1. Apra [Piattaforma di fatturazione elettronica](app:/einvoice-config) e scelga **Piattaforma accreditata francese (PA)** in **Canale**.
+2. In **Piattaforma francese**, scelga SUPER PDP e inserisca l'**ID client** e il **Segreto client** del Suo conto. **Apri un conto presso SUPER PDP** La porta alla sua pagina. Con **Un’altra piattaforma con l’interfaccia standard**, inserisca anche i suoi indirizzi.
+3. Tocchi **Salva**, poi **Controlla la connessione**. Legge a quale azienda appartiene il conto e se è un conto reale o di prova.
+4. Guardi **Ricevi le fatture dei fornitori**. Il primo controllo riuscito del Suo conto reale lo attiva. Con un conto di prova, lo attivi Lei.
+
+**Da sapere**
+
+- Finché è attivo, DesKilo chiede ogni ora alla piattaforma se ci sono nuove fatture. Sotto l'interruttore legge quando ha chiesto l'ultima volta e, se qualcosa è andato storto, che cosa.
+- Se disattiva l'interruttore, resta disattivato: un controllo successivo non lo riattiva. Dal lato di prova di un'azienda è disattivato finché non lo attiva lì.
+- Se il controllo dice che il numero dell'azienda non è il Suo, usi il conto della Sua azienda o corregga il numero nella Sua identità legale.
+- La ricezione funziona non appena il server della Sua azienda ha questa funzione; fino ad allora il controllo dice che la connessione non si può ancora controllare. **Recapito delle fatture al cliente** deve essere attivo, e solo chi ha il permesso **Gestire le integrazioni** può collegare la piattaforma.
+
+**Vedi anche:** [Fatture elettroniche ricevute](help:user.money.einvoice.received) · [La piattaforma di fatturazione elettronica](help:user.money.einvoice.overview)
+
+### Fatture elettroniche ricevute
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Trova le fatture elettroniche dei Suoi fornitori in un solo posto e decide su ognuna.
+
+**Passaggi**
+
+1. Apra **Fatture elettroniche ricevute** da [Contabilità e IVA](app:/money/accounting), o tocchi la riga sulle fatture elettroniche dei fornitori in **Cosa la aspetta**. Se si occupa anche delle connessioni, la pagina si chiama **Piattaforma di fatturazione elettronica** e le fatture stanno sotto le impostazioni.
+2. Guardi sotto **Fatture dei fornitori**. Ciò che la Sua piattaforma ha consegnato viene letto all'apertura della pagina e sta lì come **Da decidere**. Con questo nulla viene approvato o pagato.
+3. Tocchi **Abbina a una spesa** se la spesa è già stata presentata, oppure **Respingi** e indichi un motivo.
+4. Guardi anche sotto **Arrivate dalla sua piattaforma**: ciò che sta lì non è ancora tra le Sue fatture, e dice perché. Tocchi **Salva il file** per guardarlo, e **Archivia comunque** se la fattura è davvero per Lei.
+
+**Da sapere**
+
+- Una fattura indirizzata a un'altra azienda viene messa da parte, come una già presente: lo stesso fornitore, lo stesso numero. Aspetta lì finché una persona non decide.
+- Un file che non si può leggere resta lì con il suo motivo: un PDF senza dati di fattura, un file danneggiato, totali che non tornano. Salvi il file e inserisca la fattura a mano.
+- Il Suo fornitore non viene a sapere da DesKilo che ha respinto una fattura. La rifiuti anche sulla Sua piattaforma.
+- Chi vede le finanze può leggere questa pagina senza occuparsi delle connessioni. Per archiviare, abbinare e respingere serve anche il permesso **Approvare le spese**: ciò che è arrivato aspetta finché qualcuno con entrambi non apre la pagina.
+
+**Vedi anche:** [Ricevere le fatture elettroniche dei Suoi fornitori](help:user.money.einvoice.receive) · [La piattaforma di fatturazione elettronica](help:user.money.einvoice.overview)
 
 ### Il modello PDF della fattura
 
@@ -10570,7 +10620,7 @@ Vuole un unico punto che dica, per le funzionalità principali, che cosa ricevon
 | **Registratore di attività** | Registrare e riprodurre i passaggi di un’attività. | | Nessuno |
 | **Notifiche push** | Conferme in sospeso sul telefono. | Il servizio push dell’installazione | Operatore |
 | **Integrazione WhatsApp** | Una chat con un membro con un tocco, il link del gruppo. | **Elenco dei membri** | Proprietario |
-| **Recapito delle fatture al cliente** | Invio alla piattaforma del cliente (Beta). | **Fatture**, un account | Amministratore fatturazione |
+| **Recapito delle fatture al cliente** | Invio alla piattaforma del cliente e ricezione delle fatture elettroniche dei Suoi fornitori (Beta). | **Fatture**, un account | Amministratore fatturazione |
 | **Interfaccia MCP** | Si può collegare un assistente. | Un’autorizzazione per persona, approvata dall’installazione | Proprietario, poi Operatore |
 
 **Da sapere**
@@ -11153,6 +11203,34 @@ La schermata è [Identità legale e fatturazione elettronica](app:/legal-identit
 - Chi non può modificare le impostazioni dell'impresa legge che cosa manca e chi può inserirlo.
 
 **Vedi anche:** [Regime IVA](help:user.money.vat.regime) · [La piattaforma di fatturazione elettronica](help:user.money.einvoice.overview) · [Tipo di organizzazione](help:user.money.legal.seller-kind)
+
+### Ricevere fatture elettroniche dai Suoi fornitori (Francia)
+
+**Destinatari:** Proprietario
+
+Da settembre 2026 un'azienda in Francia deve poter ricevere fatture elettroniche. Sceglie una piattaforma una sola volta, e le fatture arrivano da sole in DesKilo.
+
+**Prima di iniziare**
+
+Tenga pronti:
+
+- un conto della Sua azienda presso una piattaforma francese, con **ID client** e **Segreto client**;
+- il Suo **Numero di registrazione** nella Sua [identità legale](app:/legal-identity): dice se una fattura è indirizzata a Lei.
+
+**Passaggi**
+
+1. Attivi **Recapito delle fatture al cliente** in [Funzionalità](app:/features).
+2. Apra [Piattaforma di fatturazione elettronica](app:/einvoice-config), colleghi la Sua piattaforma e tocchi **Controlla la connessione** (veda [Ricevere le fatture elettroniche dei Suoi fornitori](help:user.money.einvoice.receive)).
+3. Verifichi che **Ricevi le fatture dei fornitori** sia attivo. Un'ora dopo, la riga sotto dice quando è stata interrogata la piattaforma l'ultima volta.
+4. Decida chi guarda le fatture che arrivano: quella persona ha bisogno dei permessi **Approvare le spese** e **Consultare le finanze dello spazio**.
+
+**Da sapere**
+
+- Ricevere non dipende dall'inviare: può ricevere fatture elettroniche prima di inviare la prima.
+- Un conto di prova serve per provare: da lì non arrivano fatture vere.
+- La ricezione funziona non appena il server della Sua azienda ha questa funzione.
+
+**Vedi anche:** [Fatture elettroniche ricevute](help:user.money.einvoice.received) · [Ricevere le fatture elettroniche dei Suoi fornitori](help:user.money.einvoice.receive)
 
 ### Fatturare a mano o in automatico
 

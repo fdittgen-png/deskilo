@@ -21,5 +21,7 @@ String postingKindLabel(AppLocalizations l10n, PostingKind kind) =>
       PostingKind.vatRelease => l10n.acctKindVatRelease,
       PostingKind.memberReceipt => l10n.acctKindMemberReceipt,
       PostingKind.acquisitionTax => l10n.acctKindAcquisitionTax,
+      PostingKind.bankCost => l10n.acctKindBankCost,
+      PostingKind.bankIncome => l10n.acctKindBankIncome,
       PostingKind.reimbursement => l10n.acctKindReimbursement,
     };

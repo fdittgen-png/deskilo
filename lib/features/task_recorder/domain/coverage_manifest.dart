@@ -214,6 +214,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/stock/where/:itemId', CoverageStatus.planned, owner: '#1884', record: RecordKind.item, list: '/stock/items'),
   RouteCoverage('/stock/cycle-counts', CoverageStatus.planned, owner: '#1884', title: 'stockCycleTitle'),
   RouteCoverage('/stock/cycle-counts/:taskId', CoverageStatus.planned, owner: '#1884', record: RecordKind.count),
+  RouteCoverage('/stock/opening', CoverageStatus.planned, owner: '#1884', title: 'stockOpeningTitle'),
   RouteCoverage('/stock/expiry', CoverageStatus.planned, owner: '#1884', title: 'stockExpiryTitle'),
   RouteCoverage('/stock/units', CoverageStatus.planned, owner: '#1884', title: 'stockUnitsTitle'),
   // #4442, #4485 -- Settings > Units of measure, and Master data.

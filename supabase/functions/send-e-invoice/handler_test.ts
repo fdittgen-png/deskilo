@@ -76,6 +76,10 @@ class FakeStore implements TransmissionStore {
   credentials() {
     return Promise.resolve({ provider: this.provider, config: this.config });
   }
+  /** No action of these tests uploads a supplier's invoice (upload_pdf_test.ts does). */
+  storeUpload() {
+    return Promise.reject(new Error("not asked in these tests"));
+  }
   ownCompany() {
     return Promise.resolve(null);
   }

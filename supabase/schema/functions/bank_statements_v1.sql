@@ -16,14 +16,10 @@ begin
       'period_from', s.period_from, 'period_to', s.period_to,
       'opening_cents', s.opening_cents, 'closing_cents', s.closing_cents,
       'imported_at', s.imported_at,
-      'lines', (select count(*) from public.bank_statement_lines l where l.statement_id = s.id),
-      -- #5136 decision 7: a customer's payment with no invoice ('recorded') waits in /invoices "To do".
-      'open', (select count(*) from public.bank_statement_lines l
-                where l.statement_id = s.id
-                  and (public.bank_line_status(l) in ('open', 'review')
-                       -- what several customers left over of a movement is nobody's: it is still to do here
-                       or (l.payment_ledger_id is not null and public.bank_line_left_cents(l) > 0))))
+      -- A customer's payment without an invoice waits in the list of the invoices, not here.
+      'lines', coalesce(c.lines, 0), 'open', coalesce(c.open, 0))
       order by s.period_to desc, s.imported_at desc)
-      from public.bank_statements s where s.workspace_id = p_workspace_id), '[]'::jsonb);
+      from public.bank_statements s left join public.bank_statement_counts(p_workspace_id) c on c.statement_id = s.id
+     where s.workspace_id = p_workspace_id), '[]'::jsonb);
 end;
 $function$
