@@ -3488,8 +3488,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String bankBatchLineRefused(String invoice) {
-    return '$invoice: not confirmed. Match this movement by itself.';
+  String bankBatchLineNotSaved(String invoice, String reason) {
+    return '$invoice: not confirmed. $reason';
   }
 
   @override
@@ -3518,10 +3518,110 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String bankBillApprovedNotMatched(String why) {
+    return 'The bill is approved. The movement is not matched to it yet. $why';
+  }
+
+  @override
   String get bankBillBasisIban => 'suggested: the supplier\'s IBAN';
 
   @override
   String get bankBillBasisName => 'suggested: the supplier\'s name';
+
+  @override
+  String get bankBillChanged =>
+      'The bill was changed meanwhile. Look at it again.';
+
+  @override
+  String bankBillHigher(String amount) {
+    return 'The bill is $amount higher.';
+  }
+
+  @override
+  String bankBillLower(String amount) {
+    return 'The bill is $amount lower.';
+  }
+
+  @override
+  String bankBillMatchNow(String amount) {
+    return 'Match the movement · $amount';
+  }
+
+  @override
+  String get bankBillOtherCurrency =>
+      'The bill is in another currency than the movement.';
+
+  @override
+  String bankBillRightAndPaid(String amount) {
+    return 'The bill is right and paid · $amount';
+  }
+
+  @override
+  String bankBillWaitsFor(String who) {
+    return 'Waiting for: $who to approve the bill';
+  }
+
+  @override
+  String get bankCheckAddsUp => 'It adds up';
+
+  @override
+  String bankCheckDiffers(String amount) {
+    return 'It does not add up: $amount apart';
+  }
+
+  @override
+  String bankCheckExplained(int explained, int movements) {
+    String _temp0 = intl.Intl.pluralLogic(
+      explained,
+      locale: localeName,
+      other: '$explained',
+      one: '$explained',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      movements,
+      locale: localeName,
+      other: '$movements',
+      one: '$movements',
+    );
+    return '$_temp0 of $_temp1 explained';
+  }
+
+  @override
+  String get bankCheckFirst => 'The first statement of this account';
+
+  @override
+  String get bankCheckFollows => 'Follows the last statement';
+
+  @override
+  String bankCheckMissing(String amount) {
+    return '$amount missing between two statements';
+  }
+
+  @override
+  String get bankCheckOverlaps =>
+      'Shares days with the last statement: whether one is missing is not known.';
+
+  @override
+  String bankCheckSum(String opening, String movements, String closing) {
+    return 'Opening $opening + movements $movements = closing $closing';
+  }
+
+  @override
+  String get bankCheckSumShared =>
+      'Another statement holds some of the same days, so the sum cannot be checked.';
+
+  @override
+  String bankCheckSumUnknown(String movements) {
+    return 'Movements $movements. The bank does not state both balances, so the sum cannot be checked.';
+  }
+
+  @override
+  String get bankCheckUnknown =>
+      'Whether a statement is missing before it is not known: the bank does not state both balances.';
+
+  @override
+  String get bankCheckWorkedOut =>
+      'The opening balance is worked out from the closing balance.';
 
   @override
   String get bankChooseMovement =>
@@ -3529,17 +3629,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankChooseOtherEnd => 'Not an invoice: other choices';
-
-  @override
-  String bankConfirmReferences(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Confirm $count matches by reference',
-      one: 'Confirm 1 match by reference',
-    );
-    return '$_temp0';
-  }
 
   @override
   String bankConfirmedReferences(int count) {
@@ -4224,26 +4313,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankReconArithmeticDifference =>
-      'Statement file arithmetic difference (supported booked movements)';
-
-  @override
-  String get bankReconBookingDate =>
-      'Stored booking date (may default to value date)';
+      'The original file does not add up by itself; difference';
 
   @override
   String get bankReconBooksUnavailable =>
-      'Difference against books unavailable: account-linked booked opening and complete ledger facts are missing.';
+      'The report does not compare the bank balance with the books: the books hold no opening balance of this account.';
 
   @override
   String get bankReconClearingUnavailable =>
-      'Provider clearing unavailable: clearing opening and complete settlement facts are missing.';
+      'What a payment provider still holds is not in this report.';
 
   @override
   String get bankReconClosing => 'Closing balance stated by bank';
 
   @override
   String get bankReconCoverage =>
-      'Partial coverage: the bank-reported period and complete account coverage are not established.';
+      'Whether every movement of the account is here is not known: only the statements that were imported count.';
 
   @override
   String get bankReconCsvMappingUnavailable =>
@@ -4251,7 +4336,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankReconFileArithmeticScope =>
-      'Statement-file arithmetic compares the file balances with supported booked movements accepted by the import parser; it is not reconciliation with the books.';
+      'The original file holds other movements than the ones kept here.';
 
   @override
   String get bankReconFormatUnavailable =>
@@ -4266,7 +4351,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Bank reconciliation reports are unavailable for this export.';
 
   @override
-  String get bankReconObservedDates => 'Stored movement dates';
+  String get bankReconObservedDates => 'Movements';
 
   @override
   String get bankReconOpening => 'Opening balance stated by bank';
@@ -4284,7 +4369,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankReconSeparateReads =>
-      'Statements, movements and source are separate reads; this is not a frozen snapshot.';
+      'The report shows the statement as it stood when the report was made.';
 
   @override
   String get bankReconSourceNotRetained =>
@@ -4310,8 +4395,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This version cannot read some movements of this statement, so no report is made. Update the app, then open the statement again.';
 
   @override
-  String get bankReconValueDate =>
-      'Stored value date (may default to booking date)';
+  String get bankReconValueDate => 'value date';
 
   @override
   String bankRecordedBody(String amount, String name) {
@@ -4391,6 +4475,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankReopenTitle => 'Reopen this movement?';
+
+  @override
+  String bankReportMatched(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'Matched ($_temp0)';
+  }
+
+  @override
+  String bankReportOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'Open ($_temp0)';
+  }
+
+  @override
+  String bankReportSetAside(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'Set aside ($_temp0)';
+  }
 
   @override
   String get bankReturnBody =>
@@ -4663,6 +4780,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankSupplierRefundUndo => 'Undo the refund';
+
+  @override
+  String bankSureConfirm(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Confirm the $count sure matches · $total',
+      one: 'Confirm the sure match · $total',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get bankTakeBackBody =>
@@ -32337,6 +32465,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meMeetingChange => 'Change the meeting';
 
   @override
+  String get meMeetingChangedMeanwhile =>
+      'This meeting was changed on another device since you opened it. Read it again, then make your change once more.';
+
+  @override
   String get meMeetingDay => 'Day';
 
   @override
@@ -32430,6 +32562,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meMeetingPlace => 'Where';
+
+  @override
+  String get meMeetingReadAgain => 'Read again';
 
   @override
   String get meMeetingSaveFailed =>

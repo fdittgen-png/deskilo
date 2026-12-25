@@ -12,6 +12,7 @@
 
 import {
   Config,
+  ConnectionCheck,
   Connector,
   ConnectorDocument,
   Fetch,
@@ -138,7 +139,13 @@ export function buildRegistry(list: readonly Connector[]) {
     }
   }
 
+  /** Whether the stored access opens [provider]'s account, with nothing sent; null when the provider has no check. */
+  async function check(provider: string, cfg: Config, fetchImpl: Fetch): Promise<ConnectionCheck | null> {
+    return await list.find((c) => c.id === provider)?.check?.(cfg, fetchImpl) ?? null;
+  }
+
   return {
+    check,
     providers,
     requiredFields,
     acceptedFormats,
@@ -175,6 +182,8 @@ export const acceptedFormats = installed.acceptedFormats;
  * national channel's issuing gate. */
 export const takesTestDocument = installed.takesTestDocument;
 
+/** Checks a provider's connection; null when it has no check. */
+export const check = installed.check;
 export const submit = installed.submit;
 export const status = installed.status;
 

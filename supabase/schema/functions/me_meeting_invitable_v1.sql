@@ -20,7 +20,7 @@ begin
        and b.status in ('active', 'paused') and not b.is_kiosk
        and b.user_id is not null and b.user_id <> v_me
        and public.me_meeting_may_invite(v_me, b.user_id)
-       and public.me_meeting_name(b.user_id) ilike '%' || coalesce(btrim(p_query), '') || '%'
+       and strpos(lower(public.me_meeting_name(b.user_id)), lower(coalesce(btrim(p_query), ''))) > 0
      group by b.user_id
      order by 2, 1
      limit 50) x), '[]'::jsonb);

@@ -2,6 +2,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/backend/connection_outcome.dart';
 import '../../../core/data/retry.dart';
 import '../domain/member_account_commands.dart';
 import '../domain/payment_claims.dart';
@@ -19,9 +20,12 @@ class SupabaseMemberAccountCommands implements MemberAccountCommands {
   /// was lost is sent again under the id of its first attempt, so the
   /// server answers the one declaration it made. The id is forgotten once
   /// the server has answered, accepted or refused: the next confirmation
-  /// of the same words is a new payment.
+  /// of the same words is a new payment. The error page of a gateway is no
+  /// answer of the server's.
   final Map<String, String> _attempts = {};
 
+  /// Sends one declaration under the request id of [key], its content as one
+  /// text, and keeps that id until the server itself has answered.
   Future<String> _declared(
     String key,
     Map<String, Object?> params, {
@@ -35,10 +39,10 @@ class SupabaseMemberAccountCommands implements MemberAccountCommands {
       );
       _attempts.remove(key);
       return result! as String;
-    } on PostgrestException {
-      // trace-exempt: the server answered; the caller reads its refusal
-      _attempts.remove(key);
-      rethrow;
+    } on PostgrestException catch (e, st) {
+      // trace-exempt: carried on with its stack; the caller reads its refusal
+      if (!leftOutcomeUnknown(e)) _attempts.remove(key);
+      Error.throwWithStackTrace(e, st);
     }
     // Any other failure is a lost answer: the id stays for the next try.
   }

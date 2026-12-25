@@ -217,7 +217,7 @@ async function bePaid(owner, t) {
   await startOver(owner, t); // the page of the bank does not know the invoices of the desk yet
   await readStatement(owner, t, lines);
   await owner.step('confirms that the four payments settle the four invoices', async (app) => {
-    const confirm = t('bankConfirmReferences', { count: 4 });
+    const confirm = t('bankSureConfirm', { count: 4, total: '€405.00' });
     await app.tap(confirm);
     await app.see(t('bankBatchTitle'));
     await app.tap(confirm); // the question's own button says the same

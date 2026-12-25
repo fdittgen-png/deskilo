@@ -57,6 +57,8 @@ class InboundEInvoice {
     this.documentType = '380',
     this.supplierVatId = '',
     this.supplierEndpoint = '',
+    this.buyerVatId = '',
+    this.buyerLegalId = '',
   });
 
   final InboundEInvoiceSyntax syntax;
@@ -85,6 +87,12 @@ class InboundEInvoice {
   /// BT-34 (the seller's electronic address).
   final String supplierEndpoint;
 
+  /// BT-48, or empty: with [buyerLegalId] the server tells whether the document is this business's.
+  final String buyerVatId;
+
+  /// BT-47, the buyer's number in its company register (in France the SIREN or a SIRET), or empty.
+  final String buyerLegalId;
+
   /// BT-109, BT-110, BT-112 in minor units.
   final int netCents;
   final int taxCents;
@@ -92,7 +100,7 @@ class InboundEInvoice {
 
   bool get isCreditNote => documentType == '381' || documentType == '384';
 
-  /// The payload `ingest_einvoice` takes.
+  /// The payload `ingest_einvoice` and `einvoice_delivery_file_into_inbox_v1` take; only the second compares the buyer.
   Map<String, Object?> toRpc() => {
     'number': number,
     'issue_date': issueDate,
@@ -102,6 +110,8 @@ class InboundEInvoice {
     'supplier_name': supplierName,
     'supplier_vat_id': supplierVatId,
     'supplier_endpoint': supplierEndpoint,
+    'buyer_vat_id': buyerVatId,
+    'buyer_legal_id': buyerLegalId,
     'net_cents': netCents,
     'tax_cents': taxCents,
     'gross_cents': grossCents,
@@ -154,6 +164,20 @@ String _required(String value, String field) {
   return value;
 }
 
+/// The number of a company register in [id], or empty when its scheme says that it is none: a location (GLN, 0088) or a
+/// credit agency's number (DUNS, 0060) says nothing that a business's own register number could be compared with.
+String _registerNumber(XmlElement? id) =>
+    const {'0088', '0060'}.contains(id?.getAttribute('schemeID')) ? '' : _text(id);
+
+/// The VAT number among [registrations] of a buyer, each given as its scheme and its number, or empty. Unlike the
+/// supplier's it never falls back to another tax number, which would look like another company's.
+String _buyerVat(Iterable<(String scheme, String number)> registrations) {
+  for (final (scheme, number) in registrations) {
+    if (const {'', 'VA', 'VAT'}.contains(scheme.toUpperCase()) && number.isNotEmpty) return number;
+  }
+  return '';
+}
+
 /// `2026-09-01` or `20260901` (CII format 102) to `2026-09-01`.
 String _date(String raw, String field) {
   final s = raw.trim();
@@ -197,6 +221,7 @@ int _cents(String raw, String field, String currency) {
 
 // ── UBL ─────────────────────────────────────────────────────────────────
 
+/// Reads a UBL Invoice or CreditNote.
 InboundEInvoice _ubl(XmlElement root) {
   final isCredit = root.name.local == 'CreditNote';
   final party = _path(root, ['AccountingSupplierParty', 'Party']);
@@ -204,6 +229,7 @@ InboundEInvoice _ubl(XmlElement root) {
   final supplier = name.isNotEmpty
       ? name
       : _text(_path(party, ['PartyName', 'Name']));
+  final buyer = _path(root, ['AccountingCustomerParty', 'Party']);
   final totals = _child(root, 'LegalMonetaryTotal');
   final currency = _currency(_text(_child(root, 'DocumentCurrencyCode')));
   final net = _cents(_text(_child(totals, 'TaxExclusiveAmount')), 'BT-109', currency);
@@ -223,6 +249,11 @@ InboundEInvoice _ubl(XmlElement root) {
     supplierName: _required(supplier, 'BT-27'),
     supplierVatId: _text(_path(party, ['PartyTaxScheme', 'CompanyID'])),
     supplierEndpoint: _text(_child(party, 'EndpointID')),
+    buyerVatId: _buyerVat([
+      for (final r in buyer?.childElements ?? const <XmlElement>[])
+        if (r.name.local == 'PartyTaxScheme') (_text(_path(r, ['TaxScheme', 'ID'])), _text(_child(r, 'CompanyID'))),
+    ]),
+    buyerLegalId: _registerNumber(_path(buyer, ['PartyLegalEntity', 'CompanyID'])),
     netCents: net,
     taxCents: taxText.isEmpty ? gross - net : _cents(taxText, 'BT-110', currency),
     grossCents: gross,
@@ -231,6 +262,7 @@ InboundEInvoice _ubl(XmlElement root) {
 
 // ── CII ─────────────────────────────────────────────────────────────────
 
+/// Reads a CII CrossIndustryInvoice.
 InboundEInvoice _cii(XmlElement root) {
   final doc = _child(root, 'ExchangedDocument');
   final trade = _child(root, 'SupplyChainTradeTransaction');
@@ -238,6 +270,7 @@ InboundEInvoice _cii(XmlElement root) {
     'ApplicableHeaderTradeAgreement',
     'SellerTradeParty',
   ]);
+  final buyer = _path(trade, ['ApplicableHeaderTradeAgreement', 'BuyerTradeParty']);
   final settlement = _child(trade, 'ApplicableHeaderTradeSettlement');
   final sums = _child(
     settlement,
@@ -279,6 +312,12 @@ InboundEInvoice _cii(XmlElement root) {
     supplierEndpoint: _text(
       _path(seller, ['URIUniversalCommunication', 'URIID']),
     ),
+    buyerVatId: _buyerVat([
+      for (final r in buyer?.childElements ?? const <XmlElement>[])
+        if (r.name.local == 'SpecifiedTaxRegistration')
+          (_child(r, 'ID')?.getAttribute('schemeID') ?? '', _text(_child(r, 'ID'))),
+    ]),
+    buyerLegalId: _registerNumber(_path(buyer, ['SpecifiedLegalOrganization', 'ID'])),
     netCents: net,
     taxCents: taxText.isEmpty ? gross - net : _cents(taxText, 'BT-110', currency),
     grossCents: gross,

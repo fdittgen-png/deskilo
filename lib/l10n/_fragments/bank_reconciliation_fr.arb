@@ -6,9 +6,6 @@
   "@bankReconArithmeticDifference": {
     "description": "#2380 statement-file arithmetic limitation: bankReconArithmeticDifference."
   },
-  "@bankReconBookingDate": {
-    "description": "#2380 partial bank reconciliation report: bankReconBookingDate."
-  },
   "@bankReconBooksUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconBooksUnavailable."
   },
@@ -73,27 +70,26 @@
     "description": "#2380 partial bank reconciliation report: bankReconValueDate."
   },
   "bankReconAccount": "Compte",
-  "bankReconArithmeticDifference": "Écart arithmétique du fichier (mouvements comptabilisés pris en charge)",
-  "bankReconBookingDate": "Date comptable enregistrée (par défaut, date de valeur)",
-  "bankReconBooksUnavailable": "Écart avec les livres indisponible : solde comptable initial lié au compte et écritures complètes manquants.",
-  "bankReconClearingUnavailable": "Compte de compensation indisponible : solde initial et données complètes de règlement manquants.",
+  "bankReconArithmeticDifference": "Le fichier original ne tombe pas juste par lui-même ; écart",
+  "bankReconBooksUnavailable": "Le rapport ne compare pas le solde de la banque avec la comptabilité : elle ne contient pas le solde initial de ce compte.",
+  "bankReconClearingUnavailable": "Ce qu’un prestataire de paiement détient encore ne figure pas dans ce rapport.",
   "bankReconClosing": "Solde final indiqué par la banque",
-  "bankReconCoverage": "Couverture partielle : la période déclarée par la banque et la couverture complète du compte ne sont pas établies.",
+  "bankReconCoverage": "On ne sait pas si tous les mouvements du compte sont ici : seuls comptent les relevés importés.",
   "bankReconCsvMappingUnavailable": "Correspondance des colonnes CSV non conservée",
-  "bankReconFileArithmeticScope": "Le calcul du fichier compare ses soldes aux mouvements comptabilisés pris en charge et acceptés par l’analyseur d’import ; ce n’est pas un rapprochement avec les comptes.",
+  "bankReconFileArithmeticScope": "Le fichier original contient d’autres mouvements que ceux conservés ici.",
   "bankReconFormatUnavailable": "Format ou limites de source ne permettant pas de vérifier le calcul",
   "bankReconIdentityAmbiguous": "Identifiant de mouvement source manquant ou dupliqué",
   "bankReconNotIncluded": "Les rapports de rapprochement bancaire ne sont pas disponibles pour cet export.",
-  "bankReconObservedDates": "Dates des mouvements enregistrés",
+  "bankReconObservedDates": "Mouvements",
   "bankReconOpening": "Solde initial indiqué par la banque",
   "bankReconOriginalUnavailable": "Source originale indisponible ou inaccessible",
   "bankReconReadUnavailable": "Source originale indisponible ou inaccessible ; absence et refus ne peuvent être distingués",
   "bankReconRequestedPeriod": "Période demandée",
-  "bankReconSeparateReads": "Les relevés, mouvements et sources sont lus séparément ; ce n’est pas un instantané figé.",
+  "bankReconSeparateReads": "Le rapport montre le relevé tel qu’il était au moment où le rapport a été établi.",
   "bankReconSourceNotRetained": "Source originale non conservée ou empreinte indisponible",
   "bankReconSourceUnassociated": "Certains mouvements de la source ne sont pas associés à une ligne conservée vérifiée ; leur statut est indisponible.",
   "bankReconSourceVerificationFailed": "Empreinte, analyse, statut ou montants des mouvements, compte, devise ou soldes de la source non vérifiables.",
   "bankReconTitle": "Rapport de rapprochement bancaire",
   "bankReconUnmappedCount": "Mouvements source sans association vérifiée à une ligne conservée",
-  "bankReconValueDate": "Date de valeur enregistrée (par défaut, date comptable)"
+  "bankReconValueDate": "date de valeur"
 }

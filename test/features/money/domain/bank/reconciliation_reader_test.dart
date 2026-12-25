@@ -191,7 +191,7 @@ void main() {
       expect(result.sourceIssue, BankSourceIssue.notRetained);
       expect(result.statementDifferenceCents, isNull);
       expect(result.lines.single, same(line));
-      expect(result.unresolved.single.remittance, 'Named unmatched');
+      expect(result.linesOf(BankReportSection.open).single.remittance, 'Named unmatched');
       expect(bank.originalReads, 0);
     },
   );

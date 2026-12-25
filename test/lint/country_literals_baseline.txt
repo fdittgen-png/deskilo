@@ -45,7 +45,7 @@ lib/features/money/domain/accounting_targets_xero.dart :: 6 :: the accounting-so
 lib/features/money/domain/address_window.dart :: 2 :: a postal layout standard, not a jurisdiction rule (coordinator decision, #3403)
 lib/features/money/domain/e_invoice_routing.dart :: 10 :: which national e-invoicing channel the app has code for (a capability: data cannot add a channel, epic #2476 non-goal)
 lib/features/money/domain/einvoice_channel_check.dart :: 1 :: which national e-invoicing channel the app has code for (a capability: data cannot add a channel, epic #2476 non-goal)
-lib/features/money/domain/inbound_einvoice.dart :: 4 :: scheme and country identifiers read from received e-invoices (EAS scheme ids such as VA), not a country decision
+lib/features/money/domain/inbound_einvoice.dart :: 9 :: scheme and country identifiers read from received e-invoices (EAS scheme ids such as VA, for the supplier and for the buyer) and the element name ID, not a country decision
 lib/features/money/domain/invoice_national_mentions.dart :: 1 :: the UNCL5305 category 'AE' (reverse charge), not a country
 lib/features/money/domain/recapitulative_statement.dart :: 3 :: the Union's VAT-number prefix spelling (Greece is EL) and the AE category: standards, not a rule
 lib/features/money/providers/line_unit_offer.dart :: 1 :: the UN/ECE unit code LS (lump sum) of the flat rate, a standard's code, not Lesotho

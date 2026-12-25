@@ -45,7 +45,6 @@
   "bankBasisCreditorReference": "référence RF",
   "bankBasisInvoiceNumber": "numéro de facture dans le libellé",
   "bankBasisAmount": "même montant et même payeur",
-  "bankConfirmReferences": "{count, plural, one{Confirmer {count} rapprochement par référence} other{Confirmer {count} rapprochements par référence}}",
   "bankConfirmedReferences": "{count, plural, one{{count} paiement rapproché.} other{{count} paiements rapprochés.}}",
   "bankMatchTitle": "Rapprocher {amount}",
   "bankMatchPick": "La facture que règle ce paiement",

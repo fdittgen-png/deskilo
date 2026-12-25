@@ -19,6 +19,9 @@ typedef _Share = ({String memberId, List<BankSplitPart> parts, List<({String id,
 mixin DemoBankLineSplit on DemoBankLineReceipts {
   Map<String, DemoUnmatch> get unmatches;
   bool Function() get mayUnmatch;
+
+  /// False for a movement someone else settled meanwhile: a test sets it.
+  bool Function(String lineId) get mayMatch;
   String Function() get actingMemberId;
 
   /// The requests answered: what each asked and the status it answered.
@@ -47,6 +50,7 @@ mixin DemoBankLineSplit on DemoBankLineReceipts {
     final content = 'split $lineId $parts $said';
     if (_answered(requestId, content) case final status?) return status;
     final line = lineOf(lineId);
+    if (!mayMatch(lineId)) throw StateError('this movement already settles an invoice');
     _requireFree(line);
     final credits = creditsOf(line);
     _judge(line, parts, credits);

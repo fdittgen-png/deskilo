@@ -100,13 +100,19 @@ class PurchaseBillEntry extends ChangeNotifier {
     if (saved != null) return;
     if (order != null) takeOrder(order);
     follow();
-    if (proposal case final p?) reads(_findSupplier(p));
+    if (proposal case final p?) reads(_takeNames(p));
   }
 
-  /// Picks the one supplier the payee of [p] names.
-  Future<void> _findSupplier(BankBillProposal p) async {
+  /// Picks what the movement of [p] names: the one supplier its payee is, and the one order whose number it carries. The
+  /// amount stays what the bank paid: the lines of that order are not copied.
+  Future<void> _takeNames(BankBillProposal p) async {
     final id = await supplierOfPayee(_ref, workspaceId, p);
     if (!_disposed && id != null && supplierId == null) pickSupplier(id);
+    final order = await orderNamedBy(_ref, workspaceId, p);
+    if (_disposed || order == null || orderId != null) return;
+    if (supplierId != null && supplierId != order.supplierId) return;
+    orderId = order.id;
+    supplierId == null ? pickSupplier(order.supplierId) : notifyListeners();
   }
 
   /// Keeps [read] among what a save waits for.
@@ -137,8 +143,11 @@ class PurchaseBillEntry extends ChangeNotifier {
   /// Nobody said the date of the bill yet; a date that cannot be read is said under its field instead.
   bool get isUndated => invoiceDate.date == null && invoiceDate.problem == null;
 
-  /// The bill is sent on with its save, to be matched to its period: that needs its date.
-  bool get isSentOn => periods.isNotEmpty;
+  /// The person says that the bill is right and paid: it is approved once it is saved.
+  bool rightAndPaid = false;
+
+  /// The bill is sent on with its save, to be matched to its period or approved: that needs its date.
+  bool get isSentOn => periods.isNotEmpty || rightAndPaid;
 
   /// Whether the form asks the day the bill came in: without a date the lists place it there. A draft keeps the day it has.
   bool get asksReceived => isUndated || saved?.draft.receivedOn != null;

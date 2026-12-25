@@ -119,6 +119,10 @@ class SpreadBank {
 
   /// Presses the widget with the key [k].
   Future<void> press(String k) async {
+    if (spreadKey(k).evaluate().isEmpty) {
+      // Under what the statement says about itself, a movement is built once it is scrolled to.
+      await tester.scrollUntilVisible(spreadKey(k), 200, scrollable: find.byType(Scrollable).first);
+    }
     await tester.ensureVisible(spreadKey(k));
     await tester.pump();
     await tester.tap(spreadKey(k));

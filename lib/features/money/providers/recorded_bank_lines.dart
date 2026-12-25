@@ -302,11 +302,11 @@ BankWorkList recordingBankWork(
     return BankWorkItem(
       _recordedLine(item.line, people),
       [for (final s in item.suggestions) ?_recordedSuggestion(s)],
-      _recordedSuggestion(item.referenceMatch),
+      _recordedSuggestion(item.sureMatch),
       suggestedBill: bill == null ? null : (bill: _recordedBill(bill.bill, people), basis: bill.basis),
       billProposal: proposal == null
           ? null
-          : BankBillProposal(lineId: proposal.lineId, grossCents: proposal.grossCents, day: proposal.day),
+          : BankBillProposal(lineId: proposal.lineId, grossCents: proposal.grossCents, day: proposal.day, currency: proposal.currency),
     );
   }
 
@@ -322,6 +322,7 @@ BankImportPreview recordingBankPreview(BankImportPreview preview, {Map<String, S
   return BankImportPreview(
     statement: preview.statement,
     account: preview.account,
+    check: preview.check,
     lines: [
       for (final l in preview.lines)
         BankPreviewLine(

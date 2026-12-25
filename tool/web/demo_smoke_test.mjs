@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {
-  answerOf, atOnce, isOwnFault, isThere, lineOf, linkAddress, loadsOf, readLinks, sizes, verdict, wordsFrom,
+  answerOf, atOnce, isOwnFault, isThere, languageFault, languageFiles, lineOf, linkAddress, loadsOf, readLinks, sizes, verdict, wordsFrom,
 } from './demo_smoke.mjs';
 
 const link = (space, persona, to = '/calendar') => ({space, business: 'The ' + space, persona, to});
@@ -116,6 +116,27 @@ test('as many run at a time as asked, and each item once', async () => {
   });
   assert.equal(most, 3);
   assert.deepEqual(done.sort(), [1, 2, 3, 4, 5, 6, 7]);
+});
+
+// As the compiler writes it: each deferred import with the numbers of its files.
+const program = 'x.deferredLibraryParts[a];y={deferredLibraryParts:{runtime:[0,1],in_de:[2],in_fr:[3],seed:[4]},' +
+  'deferredPartUris:["main.dart.js_32.part.js","main.dart.js_31.part.js","main.dart.js_1.part.js","main.dart.js_2.part.js","main.dart.js_12.part.js"],z:1}';
+
+test('the files of the languages are read from the program, and a program without them is refused', () => {
+  assert.deepEqual(languageFiles(program), {de: ['main.dart.js_1.part.js'], fr: ['main.dart.js_2.part.js']});
+  for (const other of ['', program.replace('in_fr:[3],', ''), program.replace('in_fr:[3]', 'in_fr:[9]')]) {
+    assert.throws(() => languageFiles(other), /does not list the files/);
+  }
+});
+
+test('a visit fetches its own language and no other; the fault names the file', () => {
+  const files = languageFiles(program);
+  const at = (...names) => names.map((name) => 'http://x/deskilo/b/1/main.dart.js' + name);
+  assert.equal(languageFault('fr', files, at('', '_2.part.js', '_12.part.js')), null);
+  assert.equal(languageFault('en', files, at('', '_12.part.js')), null);
+  assert.equal(languageFault('fr', files, at('', '_12.part.js')), "the file of the language 'fr' did not arrive: main.dart.js_2.part.js");
+  assert.equal(languageFault('en', files, at('', '_1.part.js')), "a visit in 'en' fetched another language: main.dart.js_1.part.js (de)");
+  assert.match(languageFault('fr', files, at('_1.part.js', '_2.part.js')), /main\.dart\.js_1\.part\.js \(de\)$/);
 });
 
 test('the words come from the app, without what it fills in; a key it lost is said', () => {
