@@ -14,6 +14,7 @@ import 'package:deskilo/features/money/providers/business_day_provider.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
+import 'package:deskilo/features/stock/presentation/delivery_scan_field.dart' show deliveryCodesFromStock, deliveryScannerFromStock;
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -30,6 +31,15 @@ import '../../helpers/pump_app.dart';
 
 final _en = AppLocalizationsEn();
 Finder _key(String key) => find.byKey(ValueKey(key));
+
+/// What the app puts behind the seams of the sheets; this test answers in their place.
+final _seams = [goodsLeaveFromApp, goodsInStockApp, deliveryScannerFromStock, deliveryCodesFromStock];
+
+/// A scan field that takes every code for a piece of the caps.
+Widget _scanner(ValueChanged<ScannedGoods> onGoods, {String? error}) => TextField(
+  key: const ValueKey('scan'),
+  onSubmitted: (code) => onGoods(ScannedGoods(kind: ScannedGoodsKind.piece, code: code, itemId: 'cap')),
+);
 
 /// Lets the futures and frames of one step finish.
 Future<void> _settle(WidgetTester tester) async {
@@ -58,7 +68,7 @@ Future<(AtOnceDesk, GoRouter)> _open(WidgetTester tester, {String mugs = '25'}) 
     router: router,
     overrides: [
       for (final o in standardTestOverrides())
-        if (!identical(o, goodsLeaveFromApp) && !identical(o, goodsInStockApp)) o,
+        if (!_seams.any((s) => identical(s, o))) o,
       goodsLeaveFromProvider.overrideWithValue('MAIN'),
       goodsInStockProvider.overrideWith(
         (ref, item) async => <PlaceStock>[
@@ -66,6 +76,8 @@ Future<(AtOnceDesk, GoRouter)> _open(WidgetTester tester, {String mugs = '25'}) 
         ],
       ),
       goodsDeliveryPortProvider.overrideWithValue(desk.port),
+      deliveryCodesReadableProvider.overrideWith((ref) => true),
+      deliveryScannerProvider.overrideWith((ref) => _scanner),
       businessDayProvider.overrideWithValue(AtOnceDesk.day),
       customerQuoteRepositoryProvider.overrideWithValue(desk.quotes),
       customerOrderRepositoryProvider.overrideWithValue(desk.orders),
@@ -169,6 +181,41 @@ void main() {
     expect((await _order(desk, tester)).status, OrderStatus.invoiced);
     expect(_key('order-all-at-once'), findsNothing);
   });
+
+  for (final delivered in [true, false]) {
+    testWidgets('caps kept piece by piece: the delivery sheet opens; ${delivered ? 'delivered, the invoice follows' : 'closed, it says what is missing'}', (
+      tester,
+    ) async {
+      final (desk, _) = await _open(tester);
+      desk.port.tracked = const {'l3': LineTracking(itemId: 'cap', byPiece: true)};
+      await tester.tap(_key('quote-all-at-once'));
+      await _settle(tester);
+      await tester.tap(_key('at-once-submit'));
+      await _settle(tester);
+      expect(_key('goods-deliver-submit'), findsOneWidget);
+      expect(desk.port.made, isEmpty);
+      if (delivered) {
+        for (final code in ['A', 'B']) {
+          await tester.enterText(_key('scan'), code);
+          await tester.testTextInput.receiveAction(TextInputAction.done);
+          await _settle(tester);
+        }
+        await tester.tap(_key('goods-deliver-submit'));
+        await _settle(tester);
+        await _settle(tester);
+        desk.expectOnce();
+        expect((await _order(desk, tester)).status, OrderStatus.invoiced);
+        expect(find.byType(CustomerOrderScreen), findsOneWidget);
+      } else {
+        Navigator.of(tester.element(_key('goods-deliver-submit'))).pop(false);
+        await _settle(tester);
+        expect((await _order(desk, tester)).status, OrderStatus.confirmed);
+        expect(find.textContaining(_en.salesAtOncePieces), findsOneWidget);
+        expect(desk.port.made, isEmpty);
+        expect(_key('at-once-submit'), findsOneWidget);
+      }
+    });
+  }
 
   testWidgets('the invoice comes to another total: its check opens with both, and nothing is invoiced yet', (tester) async {
     final (desk, _) = await _open(tester);

@@ -33,8 +33,8 @@ import 'orders/partial_delivery_field.dart' show partialDeliverySourceText;
 import 'widgets/document_handover_lines.dart' show handoverAddressText, shownHandoverAddress;
 
 /// Opens the sheet over the lines [open] of [document]; [delivery] is what the server says of an order's lines (null for an
-/// invoice and a quote); [destinations] is the address each line goes to.
-Future<void> showGoodsDeliverySheet(
+/// invoice and a quote); [destinations] is the address each line goes to. True when the delivery was made.
+Future<bool> showGoodsDeliverySheet(
   BuildContext context, {
   required ({String workspaceId, GoodsDeliverySource source, String sourceId}) document,
   required List<DeliverableLine> open,
@@ -65,6 +65,7 @@ Future<void> showGoodsDeliverySheet(
     ),
   );
   if (done && context.mounted) AppSnack.success(context, l10n.goodsDeliverDone);
+  return done;
 }
 
 /// The state of one open sheet: a quantity per line, the stopped lines left for a later delivery, and the addresses whose
@@ -216,7 +217,7 @@ class _DeliveryForm {
       ),
       const FormGap(),
       if (!ref.watch(deliveryCodesReadableProvider)) ...[
-        if (tracked.entries.any((e) => e.value.byPiece && !e.value.named && _leaving.contains(e.key))) ...[
+        if (facts.needsPieces(tracked.keys.where(_leaving.contains))) ...[
           Text(l10n.goodsDeliverPiecesNeedStock, key: const ValueKey('goods-deliver-need-stock')),
           const FormGap(),
         ],

@@ -141,6 +141,12 @@ class DeliveryFacts {
     return choices.length > 1 && !choices.any(_isUsual);
   }
 
+  /// Whether a person has to name pieces before [lineIds] can leave: one is kept piece by piece and names none itself.
+  bool needsPieces(Iterable<String> lineIds) => lineIds.any((id) => switch (lines[id]) {
+    final line? => line.byPiece && !line.named,
+    null => false,
+  });
+
   /// Whether [place] is the one goods leave from without a choice.
   bool _isUsual(DeliveryPlace place) => place.id == salePlace?.id;
 

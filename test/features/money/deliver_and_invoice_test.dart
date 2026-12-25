@@ -4,6 +4,10 @@
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/application/deliver_and_invoice.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
+import 'package:deskilo/features/money/domain/delivery_facts.dart';
+import 'package:deskilo/features/money/domain/delivery_picks.dart';
+import 'package:deskilo/features/money/domain/goods_delivery.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/at_once_desk.dart';
@@ -49,6 +53,75 @@ void main() {
     desk.orders.readsFailAfterInvoice = false;
     expect(await run.go(), isA<AtOnceDone>());
     desk.expectOnce();
+  });
+
+  group('a line kept piece by piece', () {
+    const cap = LineTracking(itemId: 'cap', byPiece: true);
+    const pieces = DeliveryExtras(
+      picks: {
+        'l3': [
+          DeliveryPick(lineId: 'l3', goods: ScannedGoods(kind: ScannedGoodsKind.piece, code: 'A'), byPiece: true),
+          DeliveryPick(lineId: 'l3', goods: ScannedGoods(kind: ScannedGoodsKind.piece, code: 'B'), byPiece: true),
+        ],
+      },
+    );
+
+    /// Delivers [quantities] of [orderId] by hand, the pieces named.
+    Future<void> byHand(String orderId, Map<String, String> quantities) => desk.port.deliver(
+      AtOnceDesk.workspaceId,
+      GoodsDeliverySource.order,
+      orderId,
+      lines: {for (final e in quantities.entries) e.key: ExactQuantity.parse(e.value)},
+      requestId: 'by-hand',
+      extras: pieces,
+    );
+
+    test('stops the run before the delivery; delivered by hand, the same run invoices and makes nothing twice', () async {
+      desk.port.tracked = const {'l3': cap};
+      final run = desk.run();
+      final stopped = await run.go();
+      expect(stopped, isA<AtOnceNamesPieces>());
+      expect((stopped as AtOnceNamesPieces).missing, AtOnceStep.deliver);
+      expect(stopped.order.status, OrderStatus.confirmed);
+      expect(desk.port.made, isEmpty);
+      await byHand(stopped.orderId!, const {'l1': '20', 'l2': '5', 'l3': '2'});
+      expect(await run.go(delivers: false), isA<AtOnceDone>());
+      desk.expectOnce();
+    });
+
+    test('part of it delivered by hand: the rest is not sent unasked, only by the next press', () async {
+      desk.port.tracked = const {'l3': cap};
+      final run = desk.run();
+      final stopped = await run.go();
+      await byHand(stopped.orderId!, const {'l1': '20', 'l3': '2'});
+      final rest = await run.go(delivers: false);
+      expect((rest as AtOnceStopped).rest, isTrue);
+      expect(rest.missing, AtOnceStep.deliver);
+      expect(desk.port.made, hasLength(1));
+      expect(desk.orders.done, isNot(contains('invoice')));
+      expect(await run.go(), isA<AtOnceDone>());
+    });
+
+    test('that names its pieces itself, or is kept by lots, stops nothing', () async {
+      desk.port.tracked = const {
+        'l1': LineTracking(itemId: 'mug'),
+        'l3': LineTracking(itemId: 'cap', byPiece: true, named: true),
+      };
+      expect(await desk.run().go(), isA<AtOnceDone>());
+      desk.expectOnce();
+    });
+
+    test('is not guessed: without the facts nothing is sent, and the next press goes on', () async {
+      desk.port.factsLost = true;
+      final run = desk.run();
+      final answer = await run.go();
+      expect((answer as AtOnceStopped).missing, AtOnceStep.deliver);
+      expect(answer, isNot(isA<AtOnceNamesPieces>()));
+      expect(desk.port.made, isEmpty);
+      desk.port.factsLost = false;
+      expect(await run.go(), isA<AtOnceDone>());
+      desk.expectOnce();
+    });
   });
 
   test('pressed twice while it works is one run', () async {
