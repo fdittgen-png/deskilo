@@ -213,6 +213,10 @@ enum EventType {
   sessionRoomReserved('session_room_reserved'),
   sessionRoomMoved('session_room_moved'),
 
+  /// What a person is told when a colleague links them to a teacher of the business, or takes the link back, in their own
+  /// account only: the payload names the teacher and whether the link stands. Nobody decides it.
+  sessionTeacherAccount('session_teacher_account'),
+
   /// The decision audit of a request to join a class: who accepted or declined it, or that it lapsed unanswered. Written
   /// decided; read by the person it is about, who decided and whoever books for anyone.
   sessionJoinRequest('session_join_request'),

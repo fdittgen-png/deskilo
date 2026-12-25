@@ -6,12 +6,19 @@
 // chosen, and another pick offers to confirm it.
 import 'package:deskilo/core/settings/settings.dart';
 import 'package:deskilo/features/workspace/application/settings_commands.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/presentation/screens/settings_values_screen.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/kept_deposit_card.dart';
+import 'package:deskilo/features/workspace/providers/service_deposits_provider.dart';
 import 'package:deskilo/features/workspace/providers/settings_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/mock_providers.dart';
 
 const _key = 'sessions.kept_deposit_treatment';
 
@@ -58,7 +65,90 @@ Future<void> _pump(WidgetTester tester, _Admin admin, {String stored = '', Strin
 
 ChoiceChip _chip(WidgetTester tester, String t) => tester.widget<ChoiceChip>(find.byKey(ValueKey('kept-deposit-$t')));
 
+/// The settings of the classes and appointments with the deposit's share [percent], and whether a service asks a deposit
+/// of its own.
+Future<void> _pumpSettings(WidgetTester tester, {required int percent, required Future<bool> Function() ofService, double width = 800}) async {
+  tester.view.physicalSize = Size(width, 1600);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final share = SettingDefinition(
+    key: 'sessions.appointment_deposit_percent',
+    type: SettingType.integer,
+    defaultValue: 0,
+    min: 0,
+    max: 100,
+    group: 'business',
+    scopes: {SettingScope.workspace},
+    editPermission: 'workspaceSettings',
+  );
+  final set = SettingsSet({..._settings('').definitions, share.key: share}, {_key: '', share.key: percent}, revision: 'r');
+  await tester.pumpWidget(ProviderScope(
+    retry: (_, _) => null,
+    overrides: [
+      ...standardTestOverrides(),
+      enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+      myPermissionsProvider.overrideWithValue(WorkspacePermission.values.toSet()),
+      settingsSetProvider('ws-1').overrideWith((ref) async => set),
+      serviceDepositsProvider.overrideWith((ref) => ofService()),
+    ],
+    child: const MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: SettingsValuesScreen(),
+    ),
+  ));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const ValueKey('setting-values-section-sessions')));
+  await tester.pumpAndSettle();
+}
+
+/// Types [text] in the filter over all sections.
+Future<void> _filter(WidgetTester tester, String text) async {
+  await tester.enterText(find.byKey(const ValueKey('setting-values-filter')), text);
+  await tester.pumpAndSettle();
+}
+
 void main() {
+  for (final width in [390.0, 768.0, 1440.0]) {
+    testWidgets('the choice stands once among the settings while the business asks a deposit, at ${width.toInt()} px', (tester) async {
+      await _pumpSettings(tester, percent: 30, ofService: () async => false, width: width);
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const ValueKey('kept-deposit-card')), findsOneWidget);
+      expect(find.text('Deposits kept on a late cancellation'), findsOneWidget, reason: 'the setting has no second row');
+      final share = find.byKey(const ValueKey('setting-sessions.appointment_deposit_percent'));
+      expect(
+        tester.getTopLeft(find.byKey(const ValueKey('kept-deposit-card'))).dy,
+        greaterThanOrEqualTo(tester.getBottomLeft(share).dy),
+        reason: 'after the settings that ask for a deposit',
+      );
+    });
+  }
+
+  testWidgets('the filter finds the choice while a deposit is asked, and nothing of it otherwise', (tester) async {
+    await _pumpSettings(tester, percent: 30, ofService: () async => false);
+    await _filter(tester, 'kept on a late');
+    expect(find.byKey(const ValueKey('kept-deposit-card')), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await _pumpSettings(tester, percent: 0, ofService: () async => false);
+    await _filter(tester, 'kept on a late');
+    expect(find.byKey(const ValueKey('kept-deposit-card')), findsNothing);
+    expect(find.byKey(const ValueKey('setting-values-none')), findsOneWidget);
+  });
+
+  testWidgets('without a deposit nothing asks what happens to a kept one', (tester) async {
+    await _pumpSettings(tester, percent: 0, ofService: () async => false);
+    expect(find.byKey(const ValueKey('kept-deposit-card')), findsNothing);
+    expect(find.textContaining('late cancellation'), findsNothing);
+  });
+
+  testWidgets('a deposit of one service is enough, and services that could not be read hide nothing', (tester) async {
+    await _pumpSettings(tester, percent: 0, ofService: () async => true);
+    expect(find.byKey(const ValueKey('kept-deposit-card')), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await _pumpSettings(tester, percent: 0, ofService: () async => throw StateError('unreachable'));
+    expect(find.byKey(const ValueKey('kept-deposit-card')), findsOneWidget);
+  });
+
   testWidgets('the suggestion is preselected, nothing is chosen yet, and confirming saves it', (tester) async {
     final admin = _Admin();
     await _pump(tester, admin);

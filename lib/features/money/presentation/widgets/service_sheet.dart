@@ -353,6 +353,13 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
     final goods = widget.goods;
     final rates = ref.watch(vatRatesProvider);
     final features = ref.watch(enabledFeaturesSyncProvider);
+    final first = ServiceOffer.of(ref.watch(kindFirstSessionOfferProvider(widget.workspaceId)));
+    // a new service is proposed as its kind of business offers most; the kind may be read after the sheet opened
+    if (widget.service == null && features.contains(WorkspaceFeature.sessions)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _sessionDraft.propose(first);
+      });
+    }
     return Padding(
       padding: EdgeInsets.only(
         left: AppSpacing.xl,
@@ -400,9 +407,10 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
               ServiceSessionFields(
                 key: const ValueKey('services-session-fields'),
                 draft: _sessionDraft,
+                workspaceId: widget.workspaceId,
                 capacityProblem: _problems.contains(ServiceProblem.usualCapacity),
                 // #3641 -- the business kind's way of offering a session comes first
-                first: ServiceOffer.of(ref.watch(kindFirstSessionOfferProvider(widget.workspaceId))),
+                first: first,
                 appointmentTimes: features.contains(WorkspaceFeature.sessionAppointments),
                 joinModes: features.contains(WorkspaceFeature.sessionRequests),
                 timesProblem: _problems.contains(ServiceProblem.appointmentTimes),
@@ -429,13 +437,14 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
                 feesProblem: _problems.contains(ServiceProblem.offerTerms),
               ),
             if (!goods) ...[
+              const FormGap(),
               // The price stays what the member pays; the rate only decides
               // how much of it is tax.
               _vat(rates),
               // #2354 — the place of supply: a desk is taxed where it stands.
               const FormGap(),
-              SupplyClassField(
-                key: const ValueKey('services-supply-class-field'),
+              SupplyClassMore(
+                key: const ValueKey('services-supply-more'),
                 value: _supplyClass,
                 onChanged: (supply) => setState(() => _supplyClass = supply),
               ),

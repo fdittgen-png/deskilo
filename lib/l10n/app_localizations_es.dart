@@ -17749,6 +17749,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String eventSessionTeacherLinked(String name) {
+    return 'Ahora usted es el profesional $name: estas clases figuran entre las suyas';
+  }
+
+  @override
+  String eventSessionTeacherUnlinked(String name) {
+    return 'Ya no está vinculado al profesional $name';
+  }
+
+  @override
   String eventSettlementReview(String settlement, String reason) {
     String _temp0 = intl.Intl.selectLogic(reason, {
       'costs_changed': 'el proveedor cambió sus costes después de registrarse',
@@ -17972,6 +17982,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventTypeSessionSubstitute => 'Sustituto para una sesión';
+
+  @override
+  String get eventTypeSessionTeacherAccount => 'Su cuenta como profesional';
 
   @override
   String get eventTypeSettlementReview => 'Liquidación por revisar';
@@ -47699,6 +47712,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get rolesYourRole => 'Su rol';
 
   @override
+  String get roomKindAny => 'Cualquier sala';
+
+  @override
+  String get roomKindNew => 'Nuevo tipo';
+
+  @override
+  String get roomKindNone => 'Ningún tipo';
+
+  @override
   String roomOfferFee(String amount, String unit) {
     return '$amount por $unit';
   }
@@ -48814,7 +48836,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'alquilar una sala, alquilar, estudio';
 
   @override
-  String get searchWordsFunctionSessions => 'horario, yoga, taller';
+  String get searchWordsFunctionSessions =>
+      'horario, yoga, taller, profesor, maestra';
 
   @override
   String get searchWordsFunctionSpaceRental =>
@@ -48945,7 +48968,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsSettingSessionsAppointmentDepositPercent =>
-      'señal, depósito, adelanto';
+      'señal, depósito, adelanto, anticipo retenido';
 
   @override
   String get searchWordsSettingSessionsBookingOpensDays =>
@@ -49208,6 +49231,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get serviceLevelNew => 'Nuevo nivel';
+
+  @override
+  String get serviceLevelNone => 'Ningún nivel';
+
+  @override
   String get serviceOfferEligibility => 'Quién puede contratarlo';
 
   @override
@@ -49306,8 +49335,24 @@ class AppLocalizationsEs extends AppLocalizations {
       'El fin es el mismo día del inicio o posterior.';
 
   @override
+  String get serviceRoomKindChoose => 'Elegir un tipo de sala';
+
+  @override
+  String get serviceRoomKindUnmetAppointment =>
+      'No hay ninguna sala de este tipo: esta cita no se puede reservar.';
+
+  @override
+  String get serviceRoomKindUnmetClass =>
+      'Todavía no hay ninguna sala de este tipo.';
+
+  @override
   String serviceStockCount(int count) {
     return '$count en stock';
+  }
+
+  @override
+  String serviceSupplyLine(String place) {
+    return 'Lugar de prestación: $place';
   }
 
   @override
@@ -51890,6 +51935,38 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sessionSubstituteSent =>
       'Su solicitud de un sustituto se ha enviado. Usted sigue siendo quien imparte esta sesión hasta que la planificación lo cambie.';
+
+  @override
+  String get sessionTeacherAccount => 'Cuenta';
+
+  @override
+  String get sessionTeacherAccountChange => 'Cambiar';
+
+  @override
+  String get sessionTeacherAccountChoose => 'Elegir un miembro';
+
+  @override
+  String get sessionTeacherAccountHint =>
+      'Con una cuenta, la persona encuentra las clases que da entre sus propias clases.';
+
+  @override
+  String get sessionTeacherAccountNobody =>
+      'No hay ningún miembro activo que no sea ya profesional.';
+
+  @override
+  String get sessionTeacherAccountNone => 'Sin cuenta';
+
+  @override
+  String get sessionTeacherAccountTakeBack => 'Retirar el vínculo';
+
+  @override
+  String sessionTeacherAccountTakeBackAsk(String name) {
+    return '$name ya no ve estas clases entre las suyas. Las liquidaciones confirmadas para esta persona siguen siendo suyas.';
+  }
+
+  @override
+  String get sessionTeacherAccountUnknown =>
+      'Esta persona ya no es un miembro activo. Elija a otra.';
 
   @override
   String get sessionTeacherNameShown => 'Los clientes ven ahora su nombre.';

@@ -7,7 +7,7 @@ import 'workspace_export_sources.dart';
 /// The rooms, practitioners, classes and bookings of a studio, what pays for them, and its timetable.
 const List<ExportSource> workspaceSessionExportSources = [
   // #3630 -- the studio's session model: rooms, practitioners with their services and hours, courses, sessions, enrolments, bookings
-  ExportSource.everyColumn('session_rooms'), ExportSource.everyColumn('session_practitioners'),
+  ExportSource.everyColumn('session_rooms'), ExportSource.everyColumn('session_room_kinds'), ExportSource.everyColumn('session_practitioners'),
   ExportSource.everyColumn('session_practitioner_services'), ExportSource.everyColumn('session_practitioner_hours'), ExportSource.everyColumn('session_practitioner_engagements'), ExportSource.everyColumn('session_practitioner_engagement_members'), ExportSource.everyColumn('session_practitioner_engagement_suppliers'), ExportSource.everyColumn('session_practitioner_engagement_services'), // #4352
   ExportSource.everyColumn('session_practitioner_travel'),
   ExportSource.everyColumn('session_course_series'), ExportSource.everyColumn('sessions'),

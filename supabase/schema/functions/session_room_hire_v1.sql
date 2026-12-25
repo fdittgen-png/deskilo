@@ -15,7 +15,7 @@ begin
   end if;
   select * into v_r from public.session_room_reservations x where x.workspace_id = p_workspace_id and x.id = p_reservation_id;
   if v_r.id is null
-     or not public.session_room_hire_reads(p_workspace_id, v_r.practitioner_id) then
+     or not public.session_room_hire_reads(p_workspace_id, v_r.practitioner_id, v_r.created_datetime) then
     perform public.refuse('DKO17', '{"reason": "unknown"}'::jsonb, 'no such reservation');
   end if;
   return jsonb_build_object(

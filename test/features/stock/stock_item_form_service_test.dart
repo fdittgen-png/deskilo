@@ -130,7 +130,7 @@ void main() {
   testWidgets('from Services, a service opens its own sheet', (tester) async {
     await _open(tester, service: _wine.copyWith(stockable: false));
     expect(_key('services-duration'), findsOneWidget);
-    expect(_key('services-supply-class-field'), findsOneWidget);
+    expect(_key('services-more'), findsOneWidget);
     expect(_key('stock-new-item-price'), findsNothing);
   });
 
@@ -217,6 +217,14 @@ void main() {
         ('services-sale-unit-field', 'services-category-field', _en.servicesSaleUnit),
         ('services-supply-class-field', 'services-vat-rate-field', _en.supplyClassLabel),
       ]) {
+        if (field == 'services-supply-class-field') {
+          // it stands behind "More"
+          await tester.ensureVisible(_key('services-more'));
+          await tester.pump();
+          await tester.tap(find.descendant(of: _key('services-more'), matching: find.text(_en.featureMore)));
+          await tester.pump();
+          await tester.pump(const Duration(seconds: 1));
+        }
         await tester.ensureVisible(_key(field));
         await tester.pump();
         final text = find.descendant(of: _key(field), matching: find.text(label));

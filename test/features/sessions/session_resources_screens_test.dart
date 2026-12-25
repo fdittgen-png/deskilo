@@ -8,8 +8,10 @@ import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/devices/device_board.dart' show TillBoardPlace;
+import 'package:deskilo/core/ui/ask_text_dialog.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
+import 'package:deskilo/features/sessions/presentation/widgets/session_room_kind_field.dart';
 import 'package:deskilo/features/sessions/presentation/widgets/session_room_place_field.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -81,7 +83,67 @@ Future<String> _offeredService(DemoMoney money, String name) async {
   return made.id;
 }
 
+/// Makes the kind [name] in the open sheet of a room: the last choice of the list, and its name.
+Future<void> _newKind(WidgetTester tester, String name) async {
+  await _tap(tester, _key('session-room-kind'));
+  await tester.tap(_key('session-room-kind-new').last);
+  await _frames(tester);
+  expect(find.byType(AskTextDialog), findsOneWidget);
+  await tester.enterText(_key('ask-text-field'), name);
+  await tester.pump();
+  await tester.tap(_key('ask-text-save'));
+  await _frames(tester);
+}
+
 void main() {
+  for (final width in [390.0, 768.0, 1440.0]) {
+    testWidgets('a room takes its kind from the list, at ${width.toInt()} px', (tester) async {
+      final (_, resources) = await _pump(tester, '/sessions/rooms', size: Size(width, 900));
+      await resources.saveRoom('ws-1', (name: 'Studio A', kind: 'Studio', capacity: 14, place: null));
+      await _tap(tester, _key('session-room-add'));
+      await tester.enterText(_key('session-room-name'), 'Studio B');
+      expect(find.text('No kind'), findsWidgets, reason: 'a room has no kind until one is chosen');
+      await _tap(tester, _key('session-room-kind'));
+      await tester.tap(find.text('Studio').last);
+      await _frames(tester);
+      await _tap(tester, _key('session-room-save'));
+      expect(tester.takeException(), isNull);
+      expect([for (final r in await resources.rooms('ws-1')) r.kind], ['Studio', 'Studio']);
+    });
+  }
+
+  testWidgets('a new kind written in another way is the one there is', (tester) async {
+    final (_, resources) = await _pump(tester, '/sessions/rooms');
+    await resources.saveRoom('ws-1', (name: 'Studio A', kind: 'Studio', capacity: 14, place: null));
+    await _tap(tester, _key('session-room-add'));
+    await tester.enterText(_key('session-room-name'), 'Studio B');
+    await _newKind(tester, 'studio ');
+    await _tap(tester, _key('session-room-save'));
+    expect((await resources.rooms('ws-1')).last.kind, 'Studio');
+    expect(await resources.roomKinds('ws-1'), ['Studio']);
+  });
+
+  testWidgets('a failed read of the kinds is said with Try again, and the room keeps its kind', (tester) async {
+    var fail = true;
+    final (_, resources) = await _pump(tester, '/sessions/rooms', retry: false, extra: [
+      sessionRoomKindsProvider.overrideWith((ref, ws) async => fail ? throw StateError('kinds unreachable') : const ['Studio', 'Pool']),
+    ]);
+    final held = await resources.saveRoom('ws-1', (name: 'Studio A', kind: 'Studio', capacity: 8, place: null));
+    ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).invalidate(sessionRoomsProvider('ws-1'));
+    await _frames(tester);
+    await _tap(tester, _key('session-room-open-${held.id}'));
+    expect(find.byType(SessionRoomKindField), findsOneWidget);
+    expect(_key('session-room-kinds-retry'), findsOneWidget);
+    expect(_key('session-room-kind'), findsNothing);
+    await _tap(tester, _key('session-room-save'));
+    expect((await resources.rooms('ws-1')).single.kind, 'Studio', reason: 'a read that failed changes nothing of the room');
+
+    await _tap(tester, _key('session-room-open-${held.id}'));
+    fail = false;
+    await _tap(tester, _key('session-room-kinds-retry'));
+    expect(_key('session-room-kind'), findsOneWidget);
+  });
+
   testWidgets('rooms reflow from a phone list to a desk grid and back', (tester) async {
     await _pump(tester, '/sessions/rooms', size: _phone);
     for (final name in ['North studio', 'South studio']) {
@@ -113,7 +175,7 @@ void main() {
     await tester.tap(_key('session-room-add'));
     await tester.pumpAndSettle();
     await tester.enterText(_key('session-room-name'), 'Studio A');
-    await tester.enterText(_key('session-room-kind'), 'Studio');
+    await _newKind(tester, 'Studio');
     await tester.enterText(_key('session-room-capacity'), '14');
     await _tap(tester, _key('session-room-save'));
     final rooms = await resources.rooms('ws-1');
