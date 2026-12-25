@@ -3383,6 +3383,22 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 18. Dinero pagado por una factura que aún no se puede pagar: toque el movimiento. DesKilo nombra la factura de ese proveedor por el mismo importe y dice por qué espera, por ejemplo *FN-9, 49,90 €, está retenida: difiere de la mercancía aceptada*. Toque **Abrir la factura** para leerla. Libérela, apruébela o complétela en [Compras](app:/money/purchases) y después confirme aquí el pago. **Registrar la factura del proveedor** sirve para una factura que usted aún no ha registrado.
 19. Dinero salido por una factura que es correcta y está pagada: regístrela desde el movimiento con **Registrar la factura del proveedor**, o abra el movimiento desde el que se registró, y toque **La factura es correcta y está pagada · 793,43 €**. La factura queda aprobada y el movimiento conciliado con ella. El botón aparece cuando usted puede aprobar esa factura y la factura tiene su fecha, la moneda del movimiento y exactamente el importe que queda de él. Si no, DesKilo dice por qué, por ejemplo *La factura es 10,00 € más alta.* o *A la espera de: Marc, para aprobar la factura*. Si alguien modifica la factura entretanto, no se aprueba nada y usted ve la factura como está ahora.
 
+Una comisión bancaria, con la categoría ya elegida:
+
+![](assets/help/images/user-money-bank-cost--f.es.b7eabd466.jpg)
+
+Un movimiento como el del mes pasado, con el botón que lo contabiliza igual:
+
+![](assets/help/images/user-money-bank-list--f.es.b7eabd466.jpg)
+
+Un movimiento aún por aclarar, al principio de la lista:
+
+![](assets/help/images/user-money-bank-clarify--f.es.b7eabd466.jpg)
+
+Un abono de tarjetas con la comisión que el banco retuvo:
+
+![](assets/help/images/user-money-bank-fee--f.es.b7eabd466.jpg)
+
 **Conviene saber**
 
 - Encima de cada extracto una línea dice si está completo: *Inicial 100,00 € + movimientos 40,00 € = final 140,00 € · La suma cuadra*. Debajo aparece **Continúa el último extracto** o cuánto falta, por ejemplo *Faltan 50,00 € entre dos extractos*: importe entonces el extracto intermedio. *5 explicados de 6* cuenta los movimientos que ya no esperan a nadie. La vista previa dice lo mismo antes de importar un archivo.
@@ -8856,6 +8872,8 @@ Observa cómo rinde el espacio.
 3. Lea los análisis por área, como **Finanzas** (**Facturado**, **Cobrado**) y **Espacios y capacidad**.
 4. Guarde una vista en **Vistas**, o pulse **Exportar a PDF**.
 
+![](assets/help/images/user-invoicing-bi--week.es.b7eabd466.jpg)
+
 **Análisis mostrados** elige qué análisis muestra la página y en qué orden: marque los que quiera y arrastre el asa de una fila para moverla (las flechas junto a ella hacen lo mismo con el teclado). Su elección se recuerda para usted en este espacio, en cualquier dispositivo, y se abre de nuevo la próxima vez; una dirección que nombra análisis, o una vista que abra, prevalece en esa visita. **Volver al estándar** la borra.
 
 **Conviene saber**
@@ -8879,9 +8897,11 @@ Quiere saber si sus clases estaban llenas, qué ingresaron y cuánto tiempo dio 
 1. Abra [Análisis de negocio](app:/bi) y elija el periodo. **Semana** va de lunes a domingo.
 2. En el área de espacio y capacidad, lea **Ocupación de las clases**, **Asistencia**, **No vinieron**, **Cancelaciones tardías** y **Aún en espera al empezar**.
 3. En el área de finanzas, lea **Facturado por las clases**, **Cobrado por las clases** y **Valor de las clases**.
-4. Toque una cifra, o **Mostrar las filas de detrás**, para ver las clases, documentos, pagos o plazas que la forman. Una fila con flecha abre su clase.
+4. Toque una cifra, o **Mostrar las filas de detrás**, para ver las clases, documentos, pagos o plazas que la forman. Una fila con flecha abre su clase. Si acordó honorarios con profesores autónomos, **Honorarios de la clase** figura junto al valor de una clase; no se le restan.
 5. Elija **Profesor** en **Agrupar por** para comparar profesores.
 6. En **Ocupación de las clases**, toque **Horas impartidas por profesor** para ver las horas de cada profesor en el periodo.
+
+![](assets/help/images/user-invoicing-bi-classes--rows.es.b7eabd466.jpg)
 
 **Conviene saber**
 

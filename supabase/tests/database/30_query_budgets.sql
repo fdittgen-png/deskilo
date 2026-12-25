@@ -26,7 +26,7 @@
 -- the budget is 400. Its job is to catch a 5x regression on a shared
 -- runner, not to measure the runner.
 begin;
-select plan(36);
+select plan(40);
 
 -- ------------------------------------------------------- the indexes
 select has_index('public', 'reservations', 'reservations_workspace_time_idx',
@@ -583,6 +583,61 @@ select cmp_ok(current_setting('deskilo.scale.years_ms')::int, '<', 1000,
 select is(current_setting('deskilo.scale.figures'), '10000 24', 'the bank figures of 24 months count the same 10 000 movements');
 select cmp_ok(current_setting('deskilo.scale.figures_ms')::int, '<', 1000,
   'and are worked out from sums as well (the ceiling is loose on purpose)');
+
+-- ------------------------------------------- years of equal payments
+-- The movements above get their account, and 2 400 debits of one and the same amount stand beside them. Three statements are
+-- read: 200 open movements out, 200 open movements in, and 40 open movements in of the amount of those debits, each of which
+-- any of the 2 400 could have come back as.
+create or replace function pg_temp.seed_equal() returns void language plpgsql as $equal$
+declare
+  ws uuid := current_setting('deskilo.scale.ws')::uuid;
+  acc uuid;
+begin
+  update public.workspaces set feature_flags = feature_flags || '{"purchases": true, "scheduledExpenses": true, "premisesLease": true}'::jsonb where id = ws;
+  insert into public.bank_accounts (workspace_id, name, currency) values (ws, 'Current', 'EUR') returning id into acc;
+  set local session_replication_role = replica;
+  update public.bank_statement_lines set bank_account_id = acc where workspace_id = ws;
+  insert into public.bank_statements (id, workspace_id, bank_account_id, format, account, currency, source_sha256, period_from, period_to)
+  select md5('equal ' || k)::uuid, ws, acc, 'camt053', 'Current', 'EUR', repeat(md5('equal ' || k), 2), d, d + 27
+    from (values ('old', date '2026-01-01'), ('out', date '2027-01-01'), ('in', date '2027-01-01'), ('same', date '2027-01-01')) x(k, d);
+  insert into public.bank_statement_lines (id, statement_id, workspace_id, bank_account_id, account, position, booking_date, value_date,
+                                           amount_cents, currency, transaction_id, reference, line_hash, movement_hash)
+  select md5('equal ' || k || i)::uuid, md5('equal ' || k)::uuid, ws, acc, 'Current', i, d + i % 28, d + i % 28,
+         case k when 'old' then -7777 when 'out' then -200000 - i when 'in' then 300000 + i else 7777 end,
+         'EUR', 'EQ' || k || i, '', repeat(md5(k || i), 2), repeat(md5(k || i), 2)
+    from (values ('old', date '2026-01-01', 2400), ('out', date '2027-01-01', 200), ('in', date '2027-01-01', 200),
+                 ('same', date '2027-01-01', 40)) x(k, d, n)
+   cross join lateral generate_series(1, n) i;
+  set local session_replication_role = origin;
+  analyze public.bank_statements;
+  analyze public.bank_statement_lines;
+end;
+$equal$;
+do $s$ begin perform pg_temp.seed_equal(); end $s$;
+do $equal$
+declare
+  t0 timestamptz;
+  v jsonb;
+  k text;
+begin
+  foreach k in array array['out', 'in', 'same'] loop
+    t0 := clock_timestamp();
+    v := public.bank_statement_lines_v1(md5('equal ' || k)::uuid);
+    perform set_config('deskilo.scale.equal_' || k || '_ms', round(extract(epoch from clock_timestamp() - t0) * 1000)::text, false);
+    perform set_config('deskilo.scale.equal_' || k, (select count(*) || ' ' || sum(jsonb_array_length(x -> 'return_candidates'))
+      from jsonb_array_elements(v) x), false);
+  end loop;
+end;
+$equal$;
+select is(concat_ws(', ', current_setting('deskilo.scale.equal_out'), current_setting('deskilo.scale.equal_in'), current_setting('deskilo.scale.equal_same')),
+  '200 0, 200 0, 40 96000', 'the three statements are read whole, each of the 40 with all 2 400 debits it could bring back');
+-- 0.35 seconds for the first two and 0.8 for the third on a machine of ours, three times that on a hosted runner; looked for
+-- one movement after the other they took 2.6, 3.2 and seven seconds here. Most of the third is its answer: 96 000 debits.
+select cmp_ok(current_setting('deskilo.scale.equal_out_ms')::int, '<', 2500,
+  'a statement of 200 open movements out opens beside 10 000 older ones as in the first month');
+select cmp_ok(current_setting('deskilo.scale.equal_in_ms')::int, '<', 2500, 'and one of 200 open movements in');
+select cmp_ok(current_setting('deskilo.scale.equal_same_ms')::int, '<', 2500,
+  'and one of 40 movements in beside 2 400 debits of the very same amount');
 
 -- ------------------------------------------- a period of 2 000 customers
 -- The month before it is handed to the accountant: every customer owes an invoice of September, pays it on some day of

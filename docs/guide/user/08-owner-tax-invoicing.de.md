@@ -1688,6 +1688,8 @@ Sie sehen sich an, wie der Workspace abschneidet.
 3. Lesen Sie die Analysen nach Bereich, etwa **Finanzen** (**Fakturiert**, **Eingenommen**) und **Flächen und Kapazität**.
 4. Speichern Sie unter **Ansichten** eine Ansicht oder tippen Sie auf **Als PDF exportieren**.
 
+<p><img src="images/user-invoicing-bi--week.de.jpg" width="280"></p>
+
 **Angezeigte Analysen** wählt, welche Analysen die Seite zeigt und in welcher Reihenfolge: Haken Sie die gewünschten an und ziehen Sie den Griff einer Zeile, um sie zu verschieben (die Pfeile daneben tun dasselbe über die Tastatur). Ihre Auswahl wird für Sie in diesem Arbeitsbereich auf jedem Gerät gemerkt und beim nächsten Mal wieder geöffnet; eine Adresse, die Analysen nennt, oder eine geöffnete Ansicht hat für diesen Besuch Vorrang. **Zurück zum Standard** löscht sie.
 
 **Gut zu wissen**
@@ -1712,9 +1714,11 @@ Sie möchten wissen, wie voll Ihre Kurse waren, was sie eingebracht haben und wi
 1. Öffnen Sie die [Business-Analysen](app:/bi) und wählen Sie den Zeitraum. **Woche** reicht von Montag bis Sonntag.
 2. Lesen Sie im Bereich Raum und Kapazität **Auslastung der Kurse**, **Anwesenheit**, **Nicht erschienen**, **Spät abgesagt** und **Bei Beginn noch auf der Warteliste**.
 3. Lesen Sie im Bereich Finanzen **Für Kurse berechnet**, **Für Kurse erhalten** und **Wert der Kurse**.
-4. Tippen Sie auf eine Zahl oder auf **Zeilen dahinter zeigen**, um die Kurse, Belege, Zahlungen oder Plätze zu sehen, aus denen sie besteht. Eine Zeile mit Pfeil öffnet ihren Kurs.
+4. Tippen Sie auf eine Zahl oder auf **Zeilen dahinter zeigen**, um die Kurse, Belege, Zahlungen oder Plätze zu sehen, aus denen sie besteht. Eine Zeile mit Pfeil öffnet ihren Kurs. Haben Sie mit freien Lehrkräften Honorare vereinbart, steht **Honorar für den Kurs** neben dem Wert eines Kurses; es wird nicht davon abgezogen.
 5. Wählen Sie **Lehrkraft** unter **Gruppieren nach**, um Lehrkräfte zu vergleichen.
 6. Tippen Sie unter **Auslastung der Kurse** auf **Gegebene Stunden je Lehrkraft**, um die Stunden jeder Lehrkraft im Zeitraum zu sehen.
+
+<p><img src="images/user-invoicing-bi-classes--rows.de.jpg" width="280"></p>
 
 **Gut zu wissen**
 
