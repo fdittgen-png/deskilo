@@ -14,6 +14,8 @@
 --   * the worth, the share and the fee are kept with the confirmation. When the worth changes after it, the supplier's next open
 --     statement names the class, and a person takes the difference over as a correction.
 
+-- whoever reads the finances reads the rows of both tables, and with them the new columns
+-- audience: all row readers
 alter table public.session_fee_rules drop constraint session_fee_rules_basis_check;
 alter table public.session_fee_rules add constraint session_fee_rules_basis_check check (basis in ('session', 'hour', 'share'));
 alter table public.session_fee_rules add column share_points int check (share_points between 0 and 10000);
