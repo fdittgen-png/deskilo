@@ -12443,6 +12443,7 @@
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalDay": "Il giorno di una consegna non è nel futuro né prima della conferma dell’ordine, dell’accettazione del preventivo o dell’emissione della fattura.",
   "goodsDeliveryRefusalLineWhole": "Una riga di questo ordine non si può consegnare in parte: consegnate tutto ciò che resta.",
   "goodsDeliveryRefusalMoreThanLeft": "Più di quanto resta da consegnare su una riga, forse consegnato nel frattempo: rilegga le righe.",
   "@goodsDeliveryRefusalMoreThanLeft": {
@@ -12457,10 +12458,14 @@
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
   "goodsDeliveryRefusalOrderWhole": "Questo ordine si consegna in una sola volta: manca una riga ancora da consegnare.",
+  "goodsDeliveryRefusalPickCount": "Indichi esattamente tanti pezzi o lotti quanti ne consegna questa riga.",
+  "goodsDeliveryRefusalPickNoPieces": "Questo articolo non è gestito pezzo per pezzo, quindi non si può indicare un singolo pezzo. Indichi invece il suo lotto.",
+  "goodsDeliveryRefusalPickRefused": "Un lotto o un pezzo indicato qui non può uscire su questa riga. Verifichi che sia di questo articolo, in magazzino e nel luogo da cui parte la merce.",
   "goodsDeliveryRefusalPiecesWhole": "Una riga i cui pezzi sono nominati si consegna per intero.",
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalPlace": "Non si può vendere merce da questo luogo. Scelga uno dei suoi luoghi di magazzino in uso.",
   "goodsDeliveryRefusalSeveralAddresses": "Queste righe vanno a indirizzi diversi, e una consegna va a un solo indirizzo. Consegna separatamente le righe di ogni indirizzo.",
   "goodsDeliveryRefusalTracking": "Il nome del corriere o il codice di tracciamento è troppo lungo o contiene un’interruzione di riga.",
   "goodsDeliveryRefusalUnknownDelivery": "Questa consegna non esiste più. Apri di nuovo la pagina.",

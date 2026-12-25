@@ -32,6 +32,18 @@ enum GoodsDeliveryRefusal {
   /// The delivery is none of this business.
   unknownDelivery(DkCode.dkj09),
 
+  /// A lot, piece or tag named for a line cannot leave on it.
+  pickRefused(DkCode.dkj10),
+
+  /// What is named is not as much as the line delivers; an item kept piece by piece names every piece.
+  pickCount(DkCode.dkj11),
+
+  /// The day is in the future, or before the document was binding.
+  day(DkCode.dkj12),
+
+  /// The place is none the business sells from.
+  place(DkCode.dkj13),
+
   unknown('');
 
   const GoodsDeliveryRefusal(this.code);
@@ -45,3 +57,12 @@ enum GoodsDeliveryRefusal {
     orElse: () => unknown,
   );
 }
+
+/// The reason of a refused pick when the item is not kept piece by piece and a piece was named.
+const pickReasonNoPieces = 'no_pieces';
+
+/// The reason the server gives with a refused pick, from the refusal's [details]; null when they say none.
+String? pickRefusalReason(String? details) => _reason.firstMatch(details ?? '')?.group(1);
+
+/// The key `reason` of a refusal's facts: one of the server's own words, never free text.
+final _reason = RegExp(r'"reason":\s*"([a-z_]+)"');

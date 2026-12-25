@@ -25,5 +25,12 @@ String? _goodsDeliveryWords(
   GoodsDeliveryRefusal.severalAddresses => l10n.goodsDeliveryRefusalSeveralAddresses,
   GoodsDeliveryRefusal.trackingWords => l10n.goodsDeliveryRefusalTracking,
   GoodsDeliveryRefusal.unknownDelivery => l10n.goodsDeliveryRefusalUnknownDelivery,
+  GoodsDeliveryRefusal.pickRefused =>
+    pickRefusalReason(details) == pickReasonNoPieces
+        ? l10n.goodsDeliveryRefusalPickNoPieces
+        : l10n.goodsDeliveryRefusalPickRefused,
+  GoodsDeliveryRefusal.pickCount => l10n.goodsDeliveryRefusalPickCount,
+  GoodsDeliveryRefusal.day => l10n.goodsDeliveryRefusalDay,
+  GoodsDeliveryRefusal.place => l10n.goodsDeliveryRefusalPlace,
   GoodsDeliveryRefusal.unknown => null,
 };
