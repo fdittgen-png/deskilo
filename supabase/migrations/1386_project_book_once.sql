@@ -232,4 +232,4 @@ revoke execute on function public.project_work_v1(uuid, text, jsonb) from public
 comment on function public.project_work_v1(uuid, text, jsonb) is
  'The one door of the project book: reads it, and files, changes, bills and removes projects and entries. A request sent again after a lost answer is answered as replayed and changes nothing.';
 
-select public.set_deskilo_schema_version(1385);
+select public.set_deskilo_schema_version(1386);
