@@ -5,7 +5,6 @@
   "publicProfileRegularHours": "Regular hours in the business’s timezone; exceptions and live availability may differ.",
   "publicProfileTakesInquiries": "Accepts inquiries",
   "publicProfileContacts": "Contact options",
-  "publicProfileRefreshing": "Refreshing published information…",
   "@publicProfileOverview": {
     "description": "Public profile: Overview."
   },
@@ -23,8 +22,5 @@
   },
   "@publicProfileContacts": {
     "description": "Public profile: Contacts."
-  },
-  "@publicProfileRefreshing": {
-    "description": "Public profile: Refreshing."
   }
 }

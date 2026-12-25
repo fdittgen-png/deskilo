@@ -77,7 +77,7 @@
       }
     }
   },
-  "financesDueCalendarUnknown": "Fällig am {date} · Kalender des Unternehmens unbekannt",
+  "financesDueCalendarUnknown": "Fällig am {date} · Kalender des Betriebs unbekannt",
   "@financesDueCalendarUnknown": {
     "description": "Me › Finances: the due line when the business's time zone is unknown, so lateness cannot be judged (#3659)",
     "placeholders": {
@@ -113,7 +113,7 @@
       }
     }
   },
-  "financesSourceUnavailable": "Die Dokumente von {host} konnten gerade nicht gelesen werden; angezeigt wird, was aus Ihren anderen Räumen stammt.",
+  "financesSourceUnavailable": "Die Dokumente von {host} konnten gerade nicht gelesen werden; angezeigt wird, was aus den anderen Betrieben stammt.",
   "@financesSourceUnavailable": {
     "description": "Me › Finances: a connected host whose documents could not be read is named above the lists; the rest is complete",
     "placeholders": {

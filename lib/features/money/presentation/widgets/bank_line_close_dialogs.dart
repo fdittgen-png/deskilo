@@ -12,8 +12,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/radio_row.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../providers/bank_statement_providers.dart';
@@ -22,7 +25,7 @@ import '../bank_labels.dart';
 
 /// #5136 L6 -- the payout [line] is the arrival of; null when none is chosen.
 Future<PayoutCandidate?> showBankPayoutDialog(BuildContext context, StoredBankLine line) =>
-    showAppDialog<PayoutCandidate>(context: context, builder: (_) => _BankPayoutDialog(line: line));
+    showTask<PayoutCandidate>(context, size: TaskSize.beside, builder: (_) => _BankPayoutDialog(line: line));
 
 class _BankPayoutDialog extends ConsumerStatefulWidget {
   const _BankPayoutDialog({required this.line});
@@ -55,37 +58,34 @@ class _BankPayoutDialogState extends ConsumerState<_BankPayoutDialog> {
       return identical(p, _suggested) ? '$line · ${l10n.bankPayoutSuggested(_window)}' : line;
     }
 
-    return AlertDialog(
-      title: Text(l10n.bankPayoutTitle),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l10n.bankPayoutBody),
-            const FormGap.small(),
-            RadioGroup<String>(
-              key: const ValueKey('bank-payout-group'),
-              groupValue: _id,
-              onChanged: (v) => setState(() => _id = v),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (final p in widget.line.payoutCandidates)
-                    RadioListTile<String>(
-                      key: ValueKey('bank-payout-${p.id}'),
-                      value: p.id,
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(
-                        '${bankPayoutProviderLabel(p.provider)} · ${money.formatMinor(p.amountCents)}',
-                      ),
-                      subtitle: Text(what(p)),
+    return TaskChoice(
+      title: l10n.bankPayoutTitle,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.bankPayoutBody),
+          const FormGap.small(),
+          RadioGroup<String>(
+            key: const ValueKey('bank-payout-group'),
+            groupValue: _id,
+            onChanged: (v) => setState(() => _id = v),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final p in widget.line.payoutCandidates)
+                  RadioRow<String>(
+                    key: ValueKey('bank-payout-${p.id}'),
+                    value: p.id,
+                    title: Text(
+                      '${bankPayoutProviderLabel(p.provider)} · ${money.formatMinor(p.amountCents)}',
                     ),
-                ],
-              ),
+                    subtitle: Text(what(p)),
+                  ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
       actions: [
         TextButton(
@@ -106,25 +106,30 @@ class _BankPayoutDialogState extends ConsumerState<_BankPayoutDialog> {
 /// #5136 L8 -- what a movement set aside is, and its note.
 typedef BankSetAsideChoice = ({BankSetAsideKind kind, String note});
 
-/// #5136 L8 -- asks what a movement set aside is; null when the person keeps it.
-Future<BankSetAsideChoice?> showBankSetAsideDialog(BuildContext context) =>
-    showAppDialog<BankSetAsideChoice>(context: context, builder: (_) => const _BankSetAsideDialog());
+/// Asks what a movement set aside is; null when the person keeps it. [note]: what was typed about it so far, which the
+/// dialog goes on writing in.
+Future<BankSetAsideChoice?> showBankSetAsideDialog(BuildContext context, {TextEditingController? note}) =>
+    showTask<BankSetAsideChoice>(context, size: TaskSize.beside, builder: (_) => _BankSetAsideDialog(note: note));
 
 class _BankSetAsideDialog extends StatefulWidget {
-  const _BankSetAsideDialog();
+  const _BankSetAsideDialog({this.note});
+
+  /// The note of the page the dialog opens over; null for one of its own.
+  final TextEditingController? note;
 
   @override
   State<_BankSetAsideDialog> createState() => _BankSetAsideDialogState();
 }
 
 class _BankSetAsideDialogState extends State<_BankSetAsideDialog> {
-  final _note = TextEditingController();
-  BankSetAsideKind _kind = BankSetAsideKind.bankFee;
+  late final _note = widget.note ?? TextEditingController();
+  // It keeps the movement in the list of what is to do: whoever confirms without a look loses nothing.
+  BankSetAsideKind _kind = BankSetAsideKind.toClarify;
   String? _error;
 
   @override
   void dispose() {
-    _note.dispose();
+    if (widget.note == null) _note.dispose();
     super.dispose();
   }
 
@@ -140,36 +145,34 @@ class _BankSetAsideDialogState extends State<_BankSetAsideDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return AlertDialog(
-      title: Text(l10n.bankSetAsideTitle),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(l10n.bankSetAsideBody),
-            const FormGap.small(),
-            AppDropdownField<BankSetAsideKind>(
-              key: const ValueKey('bank-set-aside-kind'),
-              label: l10n.bankSetAsideKindLabel,
-              value: _kind,
-              items: [for (final k in BankSetAsideKind.chosen) (k, bankSetAsideKindLabel(l10n, k))],
-              onChanged: (k) => setState(() {
-                _kind = k ?? _kind;
-                _error = null;
-              }),
-            ),
-            const FormGap.small(),
-            AppTextField(
-              key: const ValueKey('bank-set-aside-note'),
-              controller: _note,
-              label: l10n.bankSetAsideNoteLabel,
-              error: _error,
-              maxLines: 2,
-              maxLength: bankSetAsideNoteWidth,
-            ),
-          ],
-        ),
+    return TaskChoice(
+      title: l10n.bankSetAsideTitle,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.bankSetAsideBody),
+          const FormGap.small(),
+          AppDropdownField<BankSetAsideKind>(
+            key: const ValueKey('bank-set-aside-kind'),
+            label: l10n.bankSetAsideKindLabel,
+            value: _kind,
+            items: [for (final k in BankSetAsideKind.chosen) (k, bankSetAsideKindLabel(l10n, k))],
+            onChanged: (k) => setState(() {
+              _kind = k ?? _kind;
+              _error = null;
+            }),
+          ),
+          const FormGap.small(),
+          AppTextField(
+            key: const ValueKey('bank-set-aside-note'),
+            controller: _note,
+            label: l10n.bankSetAsideNoteLabel,
+            error: _error,
+            maxLines: 2,
+            maxLength: bankSetAsideNoteWidth,
+          ),
+        ],
       ),
       actions: [
         TextButton(
@@ -232,10 +235,9 @@ class _BankPairDialogState extends State<_BankPairDialog> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   for (final p in widget.line.pairCandidates)
-                    RadioListTile<String>(
+                    RadioRow<String>(
                       key: ValueKey('bank-pair-${p.id}'),
                       value: p.id,
-                      contentPadding: EdgeInsets.zero,
                       title: Text(l10n.bankPairLine(p.account, day.format(p.valueDate))),
                       subtitle: Text(
                         [money.formatMinor(p.amountCents), ...BankMovementWords.ofPair(p)]

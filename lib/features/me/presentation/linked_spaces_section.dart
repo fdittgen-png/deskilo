@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #1823 — my spaces on the other servers this account is linked to, in
-// the same list, the server named only as a quiet subtitle.
+// #1823 — my places on the other servers this account is linked to, under
+// each server's name.
 //
 // Reading them uses each server's own linked session. #2562 -- OPENING one
 // uses it too: the member's workspaces there are read through that
@@ -15,6 +15,8 @@
 // server's own sign-in, its verified binding, the new session adopted into
 // the connection pool, then the space is entered once more. No second
 // registration, and this app's own session is never touched.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -24,12 +26,15 @@ import '../../../core/backend/connected_installation_providers.dart';
 import '../../../core/backend/connection_outcome.dart';
 import '../../../core/backend/secondary_federation.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/refusal_action.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/app_snack.dart';
-import '../../../core/ui/inline_banner.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_face.dart';
+import '../../../core/ui/me_kit/me_peek.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/server_label.dart';
 import '../../directory/presentation/connect_with_identity_sheet.dart';
 import '../../directory/presentation/connection_outcome_text.dart';
@@ -37,10 +42,12 @@ import '../../workspace/providers/connected_space_providers.dart';
 import '../domain/my_spaces.dart';
 import '../domain/space_pairs.dart';
 import '../providers/me_providers.dart';
-import 'me_workspace_row.dart';
 
 class LinkedSpacesSection extends ConsumerWidget {
-  const LinkedSpacesSection({super.key});
+  const LinkedSpacesSection({super.key, this.servers});
+
+  /// The servers with what is shown of each; all of them, with all they hold, where none is given.
+  final List<LinkedServerSpaces>? servers;
 
   Future<void> _open(
     BuildContext context,
@@ -52,32 +59,18 @@ class LinkedSpacesSection extends ConsumerWidget {
     final label = serverLabel(l10n, server.source);
     final go = await showAppSheet<bool>(
       context: context,
-      builder: (sheetContext) => SafeArea(
+      builder: (sheetContext) => MeSheet(
+        title: space.name,
+        about: Text(label),
+        button: FilledButton.icon(
+          key: const ValueKey('linked-space-open'),
+          icon: const Icon(Icons.swap_horiz),
+          label: Text(l10n.meLinkedOpen(label)),
+          onPressed: () => Navigator.of(sheetContext).pop(true),
+        ),
         child: Padding(
-          padding: AppSpacing.gutterAll,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                space.name,
-                style: Theme.of(sheetContext).textTheme.titleLarge,
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                l10n.meLinkedOpenBody(label),
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              FilledButton.icon(
-                key: const ValueKey('linked-space-open'),
-                icon: const Icon(Icons.swap_horiz),
-                label: Text(
-                  l10n.meLinkedOpen(label),
-                ),
-                onPressed: () => Navigator.of(sheetContext).pop(true),
-              ),
-            ],
-          ),
+          padding: const EdgeInsets.only(left: MeSpace.s4, right: MeSpace.s4, bottom: MeSpace.s2),
+          child: Text(l10n.meLinkedOpenBody(label)),
         ),
       ),
     );
@@ -145,12 +138,11 @@ class LinkedSpacesSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final servers = ref.watch(linkedServerSpacesProvider).value ?? const [];
+    final shown = servers ?? ref.watch(linkedServerSpacesProvider).value ?? const []; // empty-ok: a server that did not answer says so
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final server in servers)
-          ..._server(context, ref, server),
+        for (final server in shown) ..._server(context, ref, server),
       ],
     );
   }
@@ -164,44 +156,73 @@ class LinkedSpacesSection extends ConsumerWidget {
     final host = serverHost(server.source);
     final label = serverLabel(l10n, server.source);
     return [
+      MeHeading(label),
       if (server.unavailable)
-        InlineBanner(
+        MeNotice(
           key: ValueKey('linked-unavailable-$host'),
-          icon: Icons.cloud_off_outlined,
-          severity: InlineBannerSeverity.info,
-          text:
-              l10n.meLinkedUnavailable(label),
-          actionLabel: l10n.commonRetry,
+          text: l10n.meLinkedUnavailable(label),
+          action: l10n.commonRetry,
           onAction: () => ref.invalidate(linkedServerSpacesProvider),
         ),
-      for (final group in pairSides(server.spaces))
-        MeWorkspaceRow(
-          environmentHint: group.any((s) => s.env.isDevelopment)
-              ? l10n.meTestBusinessHint : null,
-          avatar: const CircleAvatar(child: Icon(Icons.dns_outlined)),
-          name: group.first.name,
-          detail: group.any((s) => s.standing == MySpaceStanding.pending)
-              ? (l10n.meLinkedPendingOn(label))
-              : label,
-          actions: [
-            for (final space in group)
-              Tooltip(
-                message: space.standing == MySpaceStanding.pending
-                    ? (l10n.meLinkedPendingOn(label))
-                    : space.name,
-                child: Padding(
-                  padding: const EdgeInsets.only(right: AppSpacing.sm),
-                  child: OutlinedButton(
-                    key: ValueKey('linked-space-$host-${space.id}'),
-                    onPressed: () => _open(context, ref, server, space),
-                    child: Text(space.env.isProduction
-                        ? l10n.uxOpenWorkspace
-                        : l10n.meTestBusiness),
-                  ),
-                ),
-              ),
-          ],
+      for (final sides in pairSides(server.spaces))
+        _LinkedPlace(
+          host: host,
+          sides: sides,
+          onOpen: (side) => unawaited(_open(context, ref, server, side)),
         ),
     ];
+  }
+}
+
+/// A place on another server: [sides] are the business and, where it has one, its test side.
+class _LinkedPlace extends StatelessWidget {
+  const _LinkedPlace({required this.host, required this.sides, required this.onOpen});
+
+  final String host;
+  final List<LinkedSpace> sides;
+  final ValueChanged<LinkedSpace> onOpen;
+
+  static bool _isOpen(LinkedSpace side) => side.standing == MySpaceStanding.member;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n, main = sides.first, hue = MeTokens.of(context).sourceHueOf('$host:${main.id}');
+    Key keyOf(LinkedSpace side) => ValueKey('linked-space-$host-${side.id}');
+    return MeEntry(
+      key: ValueKey('linked-place-$host-${main.id}'),
+      title: main.name,
+      hue: hue,
+      face: MeFace.business(main.name, hue: hue),
+      standing: switch (main.standing) {
+        MySpaceStanding.member => MeStanding.settled,
+        MySpaceStanding.pending => MeStanding.waiting,
+        MySpaceStanding.left => MeStanding.past,
+      },
+      lines: [
+        Text(
+          [
+            switch (main.standing) {
+              MySpaceStanding.member when main.isOwner => l10n.memberRoleOwner,
+              MySpaceStanding.member when main.isAdmin => l10n.memberRoleAdmin,
+              MySpaceStanding.member => l10n.mePlaceMember,
+              MySpaceStanding.pending => l10n.mePlaceRequestSent,
+              MySpaceStanding.left => l10n.memberStatusExited,
+            },
+            if (main.env.isDevelopment) l10n.mySpacesTestSpace,
+          ].join(' · '),
+        ),
+        for (final side in sides.skip(1))
+          if (_isOpen(side)) MeLineAct(l10n.mySpacesOpenTest, key: keyOf(side), onPressed: () => onOpen(side)),
+      ],
+      button: _isOpen(main)
+          ? FilledButton.tonal(
+              key: keyOf(main),
+              onPressed: () => onOpen(main),
+              child: Text(main.env.isDevelopment ? l10n.mySpacesOpenTest : l10n.mySpacesOpen),
+            )
+          : null,
+      buttonOpens: true,
+      onTap: _isOpen(main) ? () => onOpen(main) : null,
+    );
   }
 }

@@ -1,5 +1,6 @@
 {
   "discoveryKindAll": "Tous les types",
+  "discoveryKindsLabel": "Type d’entreprise",
   "discoveryKindCoworking": "Coworking",
   "discoveryKindStudios": "Studios",
   "discoveryKindPractices": "Cabinets",

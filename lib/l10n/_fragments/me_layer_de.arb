@@ -19,7 +19,7 @@
   "meSpaceNotifications": "{count, plural, one{1 Benachrichtigung wartet hier} other{{count} Benachrichtigungen warten hier}}",
   "meSpaceLastUsed": "Zuletzt genutzt",
   "meLeaveAction": "Diesen Ort verlassen",
-  "meLeaveOwner": "Eigentümer übergeben den Betrieb, bevor sie ihn verlassen",
+  "meLeaveOwner": "Inhaber übergeben den Betrieb, bevor sie ihn verlassen",
   "meLeaveTitle": "{name} verlassen?",
   "meLeaveBody": "Sie sind dann kein Mitglied mehr. Ihre Buchungen, Rechnungen und Nachrichten bleiben beim Betrieb. Um auch Ihre Daten zu löschen, nutzen Sie Datenschutz.",
   "meLeaveFailed": "Der Ort konnte nicht verlassen werden. Bitte versuchen Sie es erneut.",
@@ -27,7 +27,6 @@
   "meLinkedOpenBody": "Dieser Ort liegt auf {host}. Er öffnet sich hier über die eigene Verbindung zu diesem Server; nichts wird umgeschaltet und Ihr eigener Server wird dafür nicht verwendet.",
   "meLinkedOpen": "Auf {host} öffnen",
   "meLinkedUnavailable": "{host} hat nicht geantwortet: Diese Liste ist womöglich unvollständig.",
-  "meLinkedPendingOn": "Wartet auf Freigabe · {host}",
   "meSectionMine": "Mein Verlauf und meine Daten",
   "meWhereSpacesLive": "Wo meine Orte liegen",
   "meAccountInMe": "Mein Konto ist unter Ich",
@@ -56,7 +55,6 @@
   "visibilityPreviewCannotWrite": "Kann kein Gespräch mit Ihnen beginnen",
   "visibilityChosenCount": "{count, plural, one{Mitglieder von 1 ausgewähltem Ort} other{Mitglieder von {count} ausgewählten Orten}}",
   "portalVisibilityLink": "Wer mich finden und mir schreiben darf",
-  "portalVisibilityLinkBody": "Festgelegt unter Ich › Wer mich sieht.",
   "portalEnterSpace": "Eintreten",
   "portalCopyEmail": "E-Mail kopieren",
   "portalEmailCopied": "E-Mail kopiert",
@@ -87,6 +85,6 @@
   "meNeedsBusinessesYesterday": "seit gestern",
   "meNeedsBusinessesSince": "seit {date}",
   "meNeedsVerbOpen": "Öffnen",
-  "meNeedsBusinessesPartial": "{count, plural, one{Nicht alles, was in {business} wartet, konnte gelesen werden.} other{In {count} Ihrer Unternehmen konnte nicht alles gelesen werden, was wartet.}}",
-  "meNeedsBusinessesUnavailable": "Was in Ihren Unternehmen wartet, konnte nicht gelesen werden."
+  "meNeedsBusinessesPartial": "{count, plural, one{Nicht alles, was in {business} wartet, konnte gelesen werden.} other{In {count} Ihrer Betriebe konnte nicht alles gelesen werden, was wartet.}}",
+  "meNeedsBusinessesUnavailable": "Was in Ihren Betrieben wartet, konnte nicht gelesen werden."
 }

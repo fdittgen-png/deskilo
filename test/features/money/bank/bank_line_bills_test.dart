@@ -214,7 +214,17 @@ void main() {
       // The line stays in hand: the same dialog again, saying what is left.
       expect(find.byKey(const ValueKey('bank-out-left')), findsOneWidget);
       expect(find.textContaining('40.00'), findsWidgets);
-      expect(find.byKey(const ValueKey('bank-out-set-aside')), findsNothing, reason: 'a line partly paid is not set aside');
+      await tester.tap(find.byKey(const ValueKey('bank-not-invoice')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byKey(const ValueKey('bank-ends-book')), findsOneWidget, reason: 'the rest may still be a cost');
+      expect(find.byKey(const ValueKey('bank-match-set-aside')), findsNothing, reason: 'a line partly paid is not set aside');
+      await tester.tap(find.byKey(const ValueKey('bank-ends-cancel')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.byKey(ValueKey('bank-line-tile-${(await lineAt(1)).id}')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
       await tester.tap(find.byKey(const ValueKey('bank-out-bill-bill-40')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('bank-out-confirm')));

@@ -4,8 +4,10 @@
 // it has open time or sales; the tap puts the recorded time (its hours at the hourly net) and the sales (one piece at
 // their net), each named after the project, into one sales draft, and the invoice editor opens over it with those
 // lines. Every entry billed names the draft, so Invoice is offered no more; a refusal is said and nothing opens.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
+import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/time/business_day_providers.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
@@ -136,7 +138,7 @@ void main() {
     await pumpProjects(tester, door, at: '${Routes.moneyProjects}/p-1', size: const Size(1280, 1600));
     await tester.tap(find.byKey(const ValueKey('project-invoice')));
     await settle(tester);
-    expect(door.callsOf('invoice').single.$2, {'project': 'p-1'});
+    expect(door.callsOf('invoice').single.$2, {'project': 'p-1', 'request_id': isNotEmpty});
     expect(find.text(en.projectsChangeRefused), findsOneWidget);
     expect(find.byType(StandaloneInvoiceScreen), findsNothing);
   });
@@ -146,5 +148,35 @@ void main() {
     await pumpProjects(tester, door, at: '${Routes.moneyProjects}/p-1', size: const Size(1280, 1600));
     expect(find.byKey(const ValueKey('project-entry-invoice-t-1')), findsOneWidget);
     expect(find.byKey(const ValueKey('project-invoice')), findsNothing);
+  });
+
+  test('the invoice asked for again under its id is the same draft; for another project the id is refused', () async {
+    final container = ProviderContainer(overrides: [
+      ...demoOverrides(DemoFixture.build()),
+      dayBoundarySchedulerProvider.overrideWithValue(const PinnedDayBoundaries()),
+    ])..listen(currentWorkspaceProvider, (_, _) {});
+    addTearDown(container.dispose);
+    final w = (await container.read(currentWorkspaceProvider.future))!.id;
+    final members = await container.read(workspaceMembersProvider.future);
+    final customer = members.firstWhere((m) => m.status == MemberStatus.active && !m.isKiosk).id;
+    final door = container.read(projectCommandProvider);
+    for (final id in ['p-1', 'p-2']) {
+      await door(w, 'create', {
+        'id': id, 'title': 'Website', 'category': null, 'category_id': null, 'customer': customer,
+        'starts': '2026-11-01', 'ends': null, 'hours': null, 'budget': null, //
+      });
+    }
+    await door(w, 'add', {
+      'id': 's-1', 'project': 'p-1', 'kind': 'Sale', 'label': 'Hosting', 'day': '2026-11-03', 'minutes': 1, 'sell': '120', //
+    });
+    final first = await door(w, 'invoice', {'project': 'p-1', 'request_id': 'r-1'});
+    final again = await door(w, 'invoice', {'project': 'p-1', 'request_id': 'r-1'});
+    expect(first['replayed'], isNull);
+    expect(again['replayed'], isTrue);
+    expect(again['draft_id'], first['draft_id']);
+    await expectLater(
+      door(w, 'invoice', {'project': 'p-2', 'request_id': 'r-1'}),
+      throwsA(isA<Refusal>().having((r) => r.code, 'code', DkCode.dkg30)),
+    );
   });
 }

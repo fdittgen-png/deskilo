@@ -74,8 +74,6 @@
     "lib/features/money/presentation/widgets/asset_valuation_dialogs.dart::showTask>_ImportDialog": 1,
     "lib/features/money/presentation/widgets/asset_valuation_manual.dart::showAppDialog>_ManualDialog": 1,
     "lib/features/money/presentation/widgets/asset_valuations_sheet.dart::showAppSheet>_RowsView": 1,
-    "lib/features/money/presentation/widgets/bank_batch_dialog.dart::showAppDialog>_BankBatchDialog": 1,
-    "lib/features/money/presentation/widgets/bank_batch_dialog.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/widgets/bank_import_flow.dart::showAppDialog>_BankAccountDialog": 1,
     "lib/features/money/presentation/widgets/bank_import_flow.dart::showAppDialog>_BankFormatDialog": 1,
     "lib/features/money/presentation/widgets/bank_import_preview_flow.dart::showScopedFormSheet>inline": 1,
@@ -83,7 +81,6 @@
     "lib/features/money/presentation/widgets/bank_line_dialogs.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/widgets/bank_statements_sheet.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/widgets/bank_statements_sheet.dart::showAppSheet>inline": 1,
-    "lib/features/money/presentation/widgets/billing_access_accept_dialog.dart::showAppDialog>_AcceptDialog": 1,
     "lib/features/money/presentation/widgets/billing_access_dialog.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/widgets/billing_access_dialog.dart::showTask>_BillingAccessDialog": 1,
     "lib/features/money/presentation/widgets/billing_bands_table.dart::showTask>inline": 1,
@@ -114,9 +111,9 @@
     "lib/features/money/presentation/widgets/guest_pass_sale_section.dart::showAppDatePicker>inline": 1,
     "lib/features/money/presentation/widgets/guest_pass_sale_section.dart::showAppTimePicker>inline": 1,
     "lib/features/money/presentation/widgets/invoice_form_sheet.dart::showTask>_InvoiceForm": 1,
+    "lib/features/money/presentation/widgets/invoice_group_header.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/widgets/invoice_group_rename.dart::showAppDialog>_RenameDialog": 1,
     "lib/features/money/presentation/widgets/invoice_group_sheet.dart::showTask>_InvoiceGroupSheet": 1,
-    "lib/features/money/presentation/widgets/invoice_groups_bar.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/widgets/invoice_process_sheet.dart::showAppSheet>_ProcessBody": 1,
     "lib/features/money/presentation/widgets/lease_commitments_sheet.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/widgets/line_unit_picker.dart::showAppDialog>inline": 1,
@@ -158,6 +155,7 @@
   "excluded": {
     "lib/features/money/presentation/invoicing/invoice_credit_note_sheet.dart::showScopedFormSheet>inline": "both steps are opened from the invoice's More menu and walked in test/features/money/invoice_credit_note_sheet_test.dart",
     "lib/features/money/presentation/invoicing/invoice_payment_sheet.dart::showScopedFormSheet>inline": "opened from the invoice's main button Payment received and walked in test/features/money/invoice_payment_received_test.dart",
+    "lib/features/money/presentation/widgets/billing_access_accept_sheet.dart::showTask>_AcceptSheet": "opened from the menu of My finances: test/features/money/billing_access_screens_test.dart checks a code there and accepts it",
     "lib/features/money/presentation/widgets/period_check_panel.dart::showAppDateRangePicker>inline": "private to the panel and opened by its button: test/features/money/period_check_test.dart opens it, reads the period and the days it offers, closes it and runs the check",
     "lib/features/money/presentation/widgets/price_negotiation_sheet.dart::showChoiceMenu>inline": "both menus that bring a row are opened by their buttons and chosen from in test/features/money/price_negotiations_test.dart"
   }

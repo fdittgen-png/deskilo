@@ -2,11 +2,12 @@
 //
 // #4921 S7 -- Me › Discover: Le Quai Numérique opens in Me's peek (a panel beside the list at 1440, a tall sheet at
 // 390), the list stays where it was, Esc closes the panel, and Write to the hosts opens the inquiry sheet from the
-// peek. Classes are one of Discover's pills, and their directory opens in the same peek (#4921 S9). Every fake is set
+// peek. Classes are Discover's main button, and their directory opens in the same peek (#4921 S9). Every fake is set
 // here. A link to a place opens it in a fresh app, read from its source; one no longer listed says so (#4992).
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
+import 'package:deskilo/core/ui/me_kit/me_tokens.dart';
 import 'package:deskilo/features/directory/domain/public_workspace.dart';
-import 'package:deskilo/features/me/presentation/kit/me_tokens.dart';
+import 'package:deskilo/features/directory/presentation/public_workspace_view.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/sessions/providers/class_directory_provider.dart';
@@ -89,10 +90,11 @@ void main() {
           reason: 'Discover stays under the peek, not replaced by a page',
         );
         if (panel) {
-          expect(tester.getSize(_key('me-peek')).width, MeLayout.peekWidth);
+          final page = tester.getRect(_inPeek(find.byType(PublicWorkspaceView)));
+          expect(page.width, MeLayout.peekWidth);
           expect(
-            tester.getTopLeft(_key('me-peek')).dx,
-            greaterThan(size.width / 2),
+            page.right,
+            size.width - MeLayout.dockInset,
             reason: 'the panel stands at the end edge',
           );
         }
@@ -119,7 +121,7 @@ void main() {
   });
 
   for (final (name, size) in [('a desk (1440)', _desk), ('a phone (390)', _phone)]) {
-    testWidgets('on $name, the Classes pill opens the class directory in the peek', (tester) async {
+    testWidgets('on $name, Classes opens the class directory in the peek', (tester) async {
       final router = await pumpMeApp(
         tester,
         workspace: FakeWorkspaceRepository(workspaces: []),

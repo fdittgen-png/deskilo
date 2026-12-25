@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #1823 — Me › Me: who I am, who sees it, how the app speaks to me, and
-// the doors to my own history — none of it any space's to decide.
+// #1823 — Me › Me under the four-tab shell: who I am, who sees it, how the
+// app speaks to me, and the doors to my own history — none of it any
+// space's to decide. The personal shell has a page of its own for it
+// (me_account_page.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -13,13 +15,11 @@ import '../../../core/theme/app_spacing.dart';
 import '../../auth/providers/sign_out.dart';
 import '../../profile/presentation/screens/settings_screen.dart';
 import '../../profile/presentation/widgets/settings_section_header.dart';
-import '../providers/personal_shell_providers.dart';
 import 'blocked_people_card.dart';
 import 'known_businesses_list.dart';
 import 'linked_visibility_card.dart';
 import 'me_calendar_entry.dart';
 import 'me_functions_card.dart';
-import 'me_who_sees_me.dart';
 import 'task_wizard_entry.dart';
 import 'visibility_card.dart';
 
@@ -81,6 +81,7 @@ class _MeAccountTabState extends ConsumerState<MeAccountTab> {
       ]),
       _Section(2, l10n.uxPreferencesSection, [
         ...accountSettingsTiles(context, ref, only: AccountTileGroup.account),
+        ...accountSettingsTiles(context, ref, only: AccountTileGroup.identity),
         _Door('me-activity', Icons.account_balance_wallet_outlined,
             l10n.tabMoney, '/account-activity'),
         // #4758 -- what the person's own Me space shows
@@ -109,11 +110,7 @@ class _MeAccountTabState extends ConsumerState<MeAccountTab> {
         ),
       ]),
       _Section(1, l10n.uxPrivacySection, [
-        // #4921 S5 -- Me's own "Who sees me" in the personal shell; the workspace card elsewhere.
-        if (ref.watch(personalShellEnabledProvider))
-          const MeWhoSeesMe()
-        else
-          const VisibilityCard(),
+        const VisibilityCard(),
         const LinkedVisibilityCard(),
         const KnownBusinessesList(),
         const BlockedPeopleCard(),
@@ -162,9 +159,9 @@ class _MeAccountTabState extends ConsumerState<MeAccountTab> {
           for (final (index, section) in sections.indexed) ...[
             _narrow(_header(section, index)),
             // #2558 — only who sees me uses a wide window: its saved
-            // preview (#4921 S5: Me's public card) sits beside the editor there.
+            // preview sits beside the editor there.
             for (final child in section.children)
-              if (child is VisibilityCard || child is MeWhoSeesMe) child else _narrow(child),
+              if (child is VisibilityCard) child else _narrow(child),
           ],
         ]),
       ),

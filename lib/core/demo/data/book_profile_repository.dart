@@ -18,6 +18,7 @@ import '../../time/calendar_days.dart';
 import '../../time/workspace_time.dart';
 import '../../vat/retention.dart';
 import '../../vat/tax_reference_active.dart';
+import 'demo_bank_domain.dart' show bankEntryPostingsOf;
 import 'demo_money.dart';
 import 'money/demo_book_matches.dart' show demoBooksOf;
 import 'purchase_exchange_rates.dart';
@@ -268,8 +269,14 @@ class FakeBookProfileRepository implements BookProfileRepository {
       groupOf: (percent) => ActiveTaxReference.current
           .groupOfRate(country, percent.toDouble(), 'S'),
     );
+    // The costs and the income booked from the bank, each on its own day.
+    final banked = bankEntryPostingsOf(
+      entries: [for (final e in m.bankEntries) if (inPeriod(e.day)) e],
+      book: book,
+      groupOf: (percent) => ActiveTaxReference.current.groupOfRate(country, percent.toDouble(), 'S'),
+    );
     return PostingSet(
-      [...sold, ...bought, ...acquired]..sort(comparePostings),
+      [...sold, ...bought, ...acquired, ...banked]..sort(comparePostings),
       book.blockers,
     );
   }

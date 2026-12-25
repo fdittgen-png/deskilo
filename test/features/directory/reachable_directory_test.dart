@@ -8,6 +8,8 @@
 import 'package:deskilo/core/demo/data/personal_message_directory_repository.dart';
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
 import 'package:deskilo/core/links/link_launcher.dart';
+import 'package:deskilo/core/ui/me_kit/me_entry.dart';
+import 'package:deskilo/core/ui/me_kit/me_says.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
 import 'package:deskilo/features/directory/domain/personal_message_directory.dart';
 import 'package:deskilo/features/directory/domain/public_workspace.dart';
@@ -73,10 +75,10 @@ FakeMessengerRepository _withGroup() => FakeMessengerRepository()
   });
 
 Iterable<String> _suggested(WidgetTester tester) => tester
-    .widgetList<ListTile>(
-      find.descendant(of: find.byKey(_suggestions), matching: find.byType(ListTile)),
+    .widgetList<MeEntry>(
+      find.descendant(of: find.byKey(_suggestions), matching: find.byType(MeEntry)),
     )
-    .map((t) => (t.title! as Text).data!);
+    .map((t) => t.title);
 
 /// What a server answers that lists a business once: Atelier by its live side, Halle by its test side alone.
 class _TwoSides extends FakePersonalMessageDirectoryRepository {
@@ -190,7 +192,7 @@ void main() {
       expect(find.text('Halle (1)'), findsOneWidget);
       expect(_testMark, findsOneWidget);
       expect(
-        find.descendant(of: find.widgetWithText(ExpansionTile, 'Halle (1)'), matching: _testMark),
+        find.descendant(of: find.widgetWithText(MeFold, 'Halle (1)'), matching: _testMark),
         findsOneWidget,
         reason: 'the live side carries no mark',
       );

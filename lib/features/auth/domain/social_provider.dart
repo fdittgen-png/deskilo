@@ -25,6 +25,22 @@ enum SocialProvider {
       values.where((p) => p.wireName == provider).firstOrNull;
 }
 
+/// How an identity that is no social one signs in, by the word the auth server names it with.
+enum IdentityKind {
+  /// E-mail and password.
+  email('email'),
+
+  /// A word this version of the app does not know; it is shown as it came.
+  unknown('');
+
+  const IdentityKind(this.wire);
+
+  final String wire;
+
+  /// The kind the server calls [provider].
+  static IdentityKind fromWire(String provider) => values.firstWhere((kind) => kind.wire == provider, orElse: () => unknown);
+}
+
 /// One identity attached to the signed-in account (e-mail or a social
 /// provider), as listed on the linked-accounts screen.
 typedef LinkedIdentity = ({String id, String provider});

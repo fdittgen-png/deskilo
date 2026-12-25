@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'kit/me_tokens.dart';
+
+import '../../../core/ui/me_kit/me_tokens.dart';
 
 /// How long a finger rests on a space before it lifts and can be moved.
 const Duration _kHoldToMove = MeMotion.holdToMove;

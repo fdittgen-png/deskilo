@@ -80,6 +80,9 @@ void main() {
       late List<String> orderedFor;
       late FakeAccountActivityRepository activity;
 
+      /// What the card's button says: what is paid at the desk; on a phone, read where others can see it, only the verb.
+      final verb = size.width < 840 ? _en.meNeedsVerbPay : _en.financesPayAmount('€150.00');
+
       Future<DemoMoney> pump(WidgetTester tester, {PaymentGatewayRepository? gateway}) async {
         tester.view.physicalSize = size;
         tester.view.devicePixelRatio = 1;
@@ -117,13 +120,16 @@ void main() {
         await tester.ensureVisible(button);
         await tester.tap(button);
         await tester.pumpAndSettle();
-        await tester.tap(find.byKey(const ValueKey('finances-confirm-send')));
+        // at every width the amount is named before anything is ordered
+        final send = find.byKey(const ValueKey('finances-confirm-send'));
+        expect(find.descendant(of: send, matching: find.text(_en.financesPayAmount('€150.00'))), findsOneWidget);
+        await tester.tap(send);
         await tester.pumpAndSettle();
       }
 
       testWidgets('one checkout of what the open invoices owe, for the customer', (tester) async {
         final money = await pump(tester);
-        expect(find.text(_en.financesPayAmount('€150.00')), findsOneWidget);
+        expect(find.descendant(of: find.byKey(const ValueKey(_pay)), matching: find.text(verb)), findsOneWidget);
         await pay(tester);
         expect(approved, hasLength(1));
         expect(orderedFor, [_subject]);

@@ -869,43 +869,51 @@ Each movement of an imported statement waits until a person says what it is. A s
 
 1. Open [Bank statements](app:/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**.
 2. Money in: tap the movement and pick the invoice it pays. The likely ones come first, each with its reason: *Amount equal, number in the text, 2 days apart*. **Review the payment** opens and shows, for each invoice, what is open, what this payment covers and what is still due. Check it and tap the button that names the amount, such as **Confirm €150.00 for 2 invoices**. When some invoices add up to exactly the amount received, they are already chosen. When DesKilo is sure of some movements, one button names them with their total, such as **Confirm the 3 sure matches · €1,234.00**. Sure means: the bank's text names one open invoice, by its number or its reference, and the amount is exactly what it still owes. The list opens before anything is written; take the tick off what you do not want and confirm. A match that fails is named with its reason, the others stay done, and **Try again** sends only what is left.
-3. Money in from a customer with no invoice yet: tap **No invoice yet: a customer's payment**, choose the **Customer** and tap **Record the payment**. The movement then reads as that customer's payment, to assign in Invoices.
+3. Money in from a customer with no invoice yet: tap the movement, then **Not an invoice** and **No invoice yet: a customer's payment**, choose the **Customer** and tap **Record the payment**. The movement then reads as that customer's payment, to assign in Invoices.
 4. A customer's payment waiting to be assigned: tap it, then **Open Invoices** to assign it under **To do** to one invoice or several, **Match to an invoice** to settle one invoice here, or **Take back** when it is not this customer's money.
 5. Money out: tap the movement. Pick the payment already recorded as made, or under **Open bills it pays** the supplier's bill it paid. DesKilo shows what the bill owes, what this movement pays and what is still due. Tap the button that names the amount, such as **Confirm €300.00 for bill F-2041**. A bill is suggested when the movement went to the supplier's IBAN, or names the supplier, and pays exactly what remains of it.
 6. A movement that looks like one of another statement: tap it and say **It is a duplicate** or **Keep it**.
-7. Money in from a payment provider: tap the movement, then **A provider's payout arrived**. Pick the payout and tap **Mark it arrived**. A payout of the same amount is suggested when it alone is expected within the days of the matching window.
-8. A bank fee, a tax, a transfer between own accounts or a private movement: tap the movement, then **Set aside**. Choose **What it is**, add a **Note** (needed for **Other**) and tap **Set aside**.
-9. Money in a customer already declared, and you accepted: tap the movement. Under **Payments the customer declared** the payment of the same amount is shown first, with the day they said they paid and how many invoices it settled; it is chosen for you when it is the only one. Tap **Confirm**.
-10. Money out that paid back a refunded credit note: tap the movement, pick the credit note under **Refunds paid on credit notes** and tap the button that names the amount. A credit note paid back in several parts is listed once for each part: every movement pays back one part, and DesKilo shows what is still to pay back.
-11. A transfer between your own accounts: tap the movement that left one account. **A transfer between your own accounts?** proposes the movements of your other accounts of the same amount within the days of the matching window, the bank's transfers first, the first one chosen. Tap **Pair them**, or **Decide otherwise** to go on to the other choices.
-12. Money that came back: tap the movement in. **A payment that came back?** proposes the payments out of the same account of the same amount, the nearest day first, and comes first when the bank's label says a direct debit was returned. Fill in **Why it came back** and tap **Confirm the return**, or **Decide otherwise** to go on to the other choices.
-13. Money in that a supplier pays back: tap the movement. **Money a supplier pays back?** lists what your suppliers still owe from their credit notes, the payer's first, each with its amount: *Refund of Fibre Nord, credit note GS-7*. Tap the one it pays back and the movement is matched, or **Decide otherwise** to go on to the other choices. On a wide window the same credit notes stand beside the movement, above the invoices.
-14. Money out for a bill that is not ready to be paid: tap the movement. DesKilo names the bill of that supplier for the same amount and says why it waits, such as *FN-9, €49.90, is on hold: it differs from the goods accepted*. Tap **Open the bill** to read it. Release, approve or complete it in [Purchases](app:/money/purchases), then confirm the payment here. **Record the supplier's bill** is for a bill you have not recorded yet.
-15. Money out for a bill that is right and paid: record it from the movement with **Record the supplier's bill**, or open the movement it was recorded from, then tap **The bill is right and paid · €793.43**. The bill is approved and the movement is matched to it. The button is there when you may approve that bill and the bill has its date, the currency of the movement and exactly the amount that is left of it. Otherwise DesKilo says why, such as *The bill is €10.00 higher.* or *Waiting for: Marc to approve the bill*. If somebody changes the bill in the meantime, nothing is approved and you see the bill as it is now.
+7. Money in from a payment provider: tap the movement, then **Not an invoice** and **A provider's payout arrived**. Pick the payout and tap **Mark it arrived**. A payout of the same amount is suggested when it alone is expected within the days of the matching window.
+8. Money out that is no invoice, such as a bank charge: tap the movement, then **Not an invoice**. Under **Bank charge or other cost** the category **Bank charges** and **No VAT** are already chosen. Tap the button that names the amount, such as **Book €18.90 as Bank charges**: the cost is in the books on the bank's day. For another cost choose its **Category** first, and add a **Note** if you like.
+9. Interest, or other money in that pays no invoice: tap the movement, then **Not an invoice**. Under **Interest or other income** tap the button that names the amount, such as **Book €4.20 as Interest or other income**. An income with VAT needs an invoice: **Open Invoices** takes you there.
+10. A movement like an earlier one: below it stands *As last time*, with the day and what it was then, and a button that does the same again, such as **Book €18.90 as Bank charges**. One press is enough, and nothing is booked without it. A cost is booked this way without VAT. A category that is no longer in use is only named: choose another one.
+11. A movement you cannot explain yet: tap it, then **Not an invoice** and **Set aside**. **What it is** already says **To clarify**. Write in the **Note** what you have to find out and tap **Set aside**. The movement stays to do and stands with its note at the top of the list. When you know what it is, tap it and decide it like any other.
+12. A tax, a transfer between own accounts or a private movement: tap the movement, then **Not an invoice** and **Set aside**. Under **What it is** choose **Tax**, **Transfer between own accounts**, **Private** or **Other**, add a **Note** (needed for **Other**) and tap **Set aside**. A note you typed one step before is already there.
+13. Money in a customer already declared, and you accepted: tap the movement. Under **Payments the customer declared** the payment of the same amount is shown first, with the day they said they paid and how many invoices it settled; it is chosen for you when it is the only one. Tap **Confirm**.
+14. Money out that paid back a refunded credit note: tap the movement, pick the credit note under **Refunds paid on credit notes** and tap the button that names the amount. A credit note paid back in several parts is listed once for each part: every movement pays back one part, and DesKilo shows what is still to pay back.
+15. A transfer between your own accounts: tap the movement that left one account. **A transfer between your own accounts?** proposes the movements of your other accounts of the same amount within the days of the matching window, the bank's transfers first, the first one chosen. Tap **Pair them**, or **Decide otherwise** to go on to the other choices.
+16. Money that came back: tap the movement in. **A payment that came back?** proposes the payments out of the same account of the same amount, the nearest day first, and comes first when the bank's label says a direct debit was returned. Fill in **Why it came back** and tap **Confirm the return**, or **Decide otherwise** to go on to the other choices.
+17. Money in that a supplier pays back: tap the movement. **Money a supplier pays back?** lists what your suppliers still owe from their credit notes, the payer's first, each with its amount: *Refund of Fibre Nord, credit note GS-7*. Tap the one it pays back and the movement is matched, or **Decide otherwise** to go on to the other choices. On a wide window the same credit notes stand beside the movement, above the invoices.
+18. Money out for a bill that is not ready to be paid: tap the movement. DesKilo names the bill of that supplier for the same amount and says why it waits, such as *FN-9, €49.90, is on hold: it differs from the goods accepted*. Tap **Open the bill** to read it. Release, approve or complete it in [Purchases](app:/money/purchases), then confirm the payment here. **Record the supplier's bill** is for a bill you have not recorded yet.
+19. Money out for a bill that is right and paid: record it from the movement with **Record the supplier's bill**, or open the movement it was recorded from, then tap **The bill is right and paid · €793.43**. The bill is approved and the movement is matched to it. The button is there when you may approve that bill and the bill has its date, the currency of the movement and exactly the amount that is left of it. Otherwise DesKilo says why, such as *The bill is €10.00 higher.* or *Waiting for: Marc to approve the bill*. If somebody changes the bill in the meantime, nothing is approved and you see the bill as it is now.
 
 **Good to know**
 
 - On top of each statement one line says whether it is complete: *Opening €100.00 + movements €40.00 = closing €140.00 · It adds up*. Below it stands **Follows the last statement**, or how much is missing, such as *€50.00 missing between two statements*: then import the statement between the two. *5 of 6 explained* counts the movements that wait for nobody any more. The preview says the same before you import a file.
-- **Bank reconciliation report** begins with that line and then lists the movements under **Matched**, **Set aside** and **Open**, each list with its total. What the report cannot know stands once, at its end.
+- **Bank reconciliation report** begins with that line and then lists the movements under **Matched**, **Set aside**, **To clarify** and **Open**, each list with its total. A cost or an income you booked stands under **Matched**. What the report cannot know stands once, at its end.
 - While you review a payment you can change an amount, remove an invoice or tap **Add another invoice**. **Change invoice** goes back to the list, and **Change customer** starts again with another customer.
 - A payment that covers less than the invoice leaves the rest open; no note is asked. What is paid beyond the invoices stays as credit of the customer. For a single invoice you can instead create a credit note for the excess, or accept the payment anyway with a note.
 - When saving fails, the review stays open with everything as you entered it: tap **Try again**, and the payment is still booked only once. After **No answer yet**, tap **Check again**: DesKilo reads the movement and tells you whether the payment is booked.
 - A movement in that paid several invoices, or left a credit, says so: *2 invoices · €150.00 allocated · €0.00 credit*. Tap a mapped movement to see each invoice it paid, also through a credit note, with its amount and what is still due; tap an invoice to open it. **Undo** is a separate button there and asks for a reason.
 - **One payment for several customers.** The payout of a card terminal, for example €245.00, often holds the money of several customers. When the invoices of that day or the day before add up exactly in one way only, the movement proposes them with every name: check them and confirm once. Without a proposal, choose the first invoice and add the others with **Add another invoice**; search by name, number or amount. What is left stays free on the movement: the list says *2 invoices · €235.00 allocated · €10.00 free* and still counts it as to do. Tap it to add the next invoice, or to undo the part of one customer. A movement recorded as the payment of one customer has to be taken back before another customer can use it.
+- **The fee the bank kept of a card payout.** The customers paid €250.00 by card and the bank pays out €245.00. Choose the invoices of €250.00 and tick **The bank kept a fee of €5.00**: the amount is the difference, you do not type it. The button then names both, such as **Pay 3 invoices · book €5.00 as Bank charges**. The invoices are paid in full and the fee is a cost. Without the tick a part of the invoices stays open. If only the fee went through, the page says so: try the invoices again, or tap **Take the fee back**.
 - One invoice of several is undone alone: tap the movement, then the undo symbol beside the invoice, and say why. That invoice owes the amount again, the other invoices stay paid, and the money is free for another invoice of the same customer: **Allocate remaining**, with the amount, gives it to one. A match that made a credit note is not undone this way.
 - Every decision is undone from the movement, with a reason that stays on record: **Undo** reopens the invoice or the payment out. Undoing a bill paid from a movement leaves the bill paid unless you also switch on **Also reverse the payment of the bill: the bill is open again**.
+- What you booked as a cost, a fee or an income is undone from the movement too: tap it, then the undo symbol beside the entry, and say why. A counter-entry of the same day takes it out of the books, the reason stays on record, and the movement is to do again. A fee that the payments of the movement need can only be undone after them. Nothing is booked or undone inside a closed period of the books.
 - **Take back** reverses a customer's payment by a correction on their account and opens the movement again. A payment already assigned to an invoice is first undone there.
+- **VAT on a cost, and when a bill is better.** When the bank's paper shows VAT and your business works with VAT, choose the rate under **VAT** before you book: the part you may deduct counts as input tax. When a supplier sends you a bill for the money, use **Record the supplier's bill** instead of booking a cost, so that the bill itself is in the books.
+- **A second person for a cost.** From the amount in the setting **One person may approve a bill below** another person must approve a cost or a fee, unless you are the only one who can; at 0 that is every cost. DesKilo then books nothing and says so. Tap **Record the supplier's bill**: a bill can wait for its approval. Without the fee the invoices of a card payout can still be paid in part.
 - A bill is paid from a movement on the bank's value day, by bank transfer, and only for an amount the bill still owes.
 - The count of movements still to map leaves out a customer's payment: it is counted in Invoices, **To do**, until it is assigned.
 - A payout marked arrived records nothing in the books: the payments it carries and the payout itself are recorded from the provider's report. A payout arrives by one movement only.
-- A movement set aside records nothing either: no expense, no transfer between accounts. It only leaves the movements still to map.
+- A movement set aside records nothing either: no expense, no transfer between accounts. It only leaves the movements still to map. **To clarify** is the exception: the movement stays to do. A bank charge is booked as a cost and not set aside. One you set aside earlier as **Bank fee** keeps that name; to have it in the books, open it again with **Reopen** and book the cost.
 - **Reopen** opens a payout's arrival or a movement set aside again, with a reason that stays on record.
 - Two movements paired as a transfer between your own accounts record nothing in the books: both are set aside as such and name each other. Pairing needs both **Issue invoices & match payments** and **Record payments to members**. Reopening either one reopens both.
 - A return undoes each payment the movement out made, with your reason, and a bill it paid is due again; both movements are set aside as a payment that came back and name each other. Reopening either one reopens both; the payments stay undone.
 - A movement attached to a declared payment records nothing new: the payment already settled its invoices. Two declared payments of the same amount are both shown and none is chosen for you. **Detach** opens the movement again, with a reason that stays on record, and the payment keeps its invoices.
 - A bill or a refund whose number stands in the bank's text is already chosen when you open the movement: check the amount before you confirm. One that only fits by its amount is marked **Proposed** and is left for you to pick.
 - A refund's movement records nothing new either: the refund is already recorded on the credit note, and it, or one of its parts, must be confirmed for that amount. Undoing it opens the movement again with a reason; the refund stays.
-- Paying a bill or undoing that payment needs **Record payments to members**; matching money in or taking a customer's payment needs **Issue invoices & match payments**.
+- Paying a bill or undoing that payment needs **Record payments to members**; matching money in or taking a customer's payment needs **Issue invoices & match payments**. Booking or undoing a cost needs **Record payments to members** too; an income and the fee kept of a payout need **Issue invoices & match payments**. Only a movement in the currency of your business can be booked as a cost or an income.
 - A supplier's refund takes the smaller of what is left of the movement and what is left of the credit note. A larger movement stays open with the rest, for another credit note of the same supplier. It books no cost and no VAT: the credit note already did. To take it back, tap the movement, tap **Undo the refund** if part of it is still open, and say why: the supplier owes the amount again. Neither is possible inside a closed period of the books. Both need **Record payments to members**.
 
 <!-- anchor: user.money.use.catalogue -->
@@ -936,7 +944,7 @@ Everything a customer buys to use the business is listed on one page: the member
 
 **Audience:** Administrator · Owner
 
-The categories an expense, a receipt or a supplier bill is filed under are the business's own list, in its own words. A business starts with four: Coffee & kitchen, Supplies, Equipment and Other.
+The categories an expense, a receipt or a supplier bill is filed under are the business's own list, in its own words. A business starts with seven: Coffee & kitchen, Supplies, Equipment, Rent, Subscriptions, Bank charges and Other.
 
 **Steps**
 
@@ -1140,6 +1148,31 @@ When a customer, a supplier or a teacher of yours is a business that also uses D
 - Either side ends the link with **End the link**. Their details, writing from the record and the list of what is rented then stop. Your records and documents stay.
 
 **See also:** [Billing customers](help:user.money.customers.billing) · [Account access for a billing customer](help:user.money.customers.access)
+
+<!-- anchor: user.money.invoices.linked -->
+### Send an invoice straight to a linked business
+
+**Audience:** Administrator · Owner
+
+When your customer is a linked business, you want your invoice to arrive there without a PDF in between. You need the right to issue invoices, and the link must be confirmed.
+
+**Steps**
+
+1. Prepare the invoice or the credit note as always, up to the last step before you issue it.
+2. Look at the ticked line **Goes straight to** with the name of the business. Leave it ticked to deliver the invoice; take the tick away to send it yourself.
+3. Issue. The invoice is delivered right after it was issued, and the app says **Delivered to** with the name of the business.
+4. Open the invoice later to see where it stands: **Delivered to** with the name and the day, or **Not delivered** with **Send again**.
+
+**Good to know**
+
+- **Not delivered.** The invoice is issued and stays as it is; only the way to the other business did not work out, or the tick was taken away. **Send again** delivers it; however often you send it, the other business has it once.
+- **No invoices taken there.** If the other business does not keep its purchases in DesKilo, the app says that it does not take invoices here. Send the PDF as before.
+- **An older invoice.** An invoice issued before the link was confirmed is not sent by itself. Open it, choose **More** and then **Send to** with the name of the business.
+- **Several invoices at once.** Each customer has a line of its own, and the invoices are delivered one after the other. Those that were not delivered are named.
+- You see that the invoice was delivered and nothing else: whether the other business has read, approved or paid it, it tells you itself.
+- The line is missing while the link waits for its answer, and for a customer linked to more than one business. A cancelled invoice cannot be sent.
+
+**See also:** [Work with a linked business](help:user.money.customers.link) · [A customer invoice without a month](help:user.money.invoices.standalone)
 
 <!-- anchor: user.money.invoices.standalone -->
 ### A customer invoice without a month
@@ -2001,13 +2034,14 @@ You belong to several spaces and want all your invoices, payments and reminders 
 
 **Steps**
 
-1. Open [My finances](app:/money), choose **Payments** or **Invoices**, and tap **Open for** your space on the card **Your finances across spaces**.
-2. Choose a tab: **Outstanding**, **Paid**, **Payments** or **Reminders**.
-3. If you belong to several spaces, filter by space at the top.
+1. Open [My finances](app:/me/data?view=finances) in Me: they stand in **My data**, behind your picture. From a space's own finances, the card **Your finances across spaces** leads there too.
+2. Choose **Outstanding**, **Paid**, **Payments** or **Reminders**.
+3. If you belong to several businesses, tap one on the same line to see only its documents. The period and the kind of document stand above it, at the end of the line.
+4. Tap an invoice to open it in its business. **Pay** pays it online; behind its three dots, **I have paid** says that you paid it another way.
 
 **Good to know**
 
-- **Outstanding** shows "Nothing to pay — you are up to date" when you owe nothing.
+- **Outstanding** puts what is overdue first, then what is to be paid. It says "Nothing to pay — you are up to date" when you owe nothing.
 - **Reminders** lists the reminders you have received, with their level.
 - Full history, usage and other servers are reachable from the same screen.
 - An invoice still to pay shows **Reference to quote**: the reference printed on the invoice, fixed when it was issued. Copy it with the copy button and quote it with your bank transfer, so the business finds your payment on its statement. An older invoice, or one from a server that does not say it, shows none.
@@ -2024,18 +2058,18 @@ A business that invoices you can give you a code, so you read what it invoices y
 
 **Steps**
 
-1. Open [My finances](app:/money) and, under **Outstanding**, choose **Use a billing code**.
+1. Open [My finances](app:/me/data?view=finances), tap the three dots at the top and choose **Use a billing code**.
 2. Enter the code and choose **Check the code**. You see which business invites you and in whose name its invoices are made out.
 3. Choose **Accept**. The invoices appear under **Billed to you as a customer**.
 
 **Good to know**
 
-- One card per business and per debtor: a person buying personally and for a company has two cards, and two debtors of one business are never added together. Amounts of different currencies are never added either.
+- They are listed by business and by debtor: a person buying personally and for a company has two lists, and two debtors of one business are never added together. Amounts of different currencies are never added either.
 - These invoices are not counted with what you owe as a member, and they are not in your member lists or exports.
 - A code that cannot be used (wrong, expired, withdrawn, or already taken by another account) always gets the same answer: ask the business for a new one.
 - Accepting makes you no member of the business. The business can end the access, and so can you; nothing is erased when it ends.
-- If you have paid, choose **Declare as paid** on the card and confirm: its open invoices are declared paid for that debtor, and the business confirms the payment. If the business refuses, the reason is shown and nothing is recorded; if the answer is lost, declare again.
-- To pay online, choose **Pay** on the card and confirm: the payment opens for that debtor at what its open invoices still owe, with the business's payment provider. If the business does not take online payments, you are told so; a payment interrupted can be continued from the same invoices.
+- If you have paid, choose **Declare as paid** at the debtor and confirm: the open invoices are declared paid for that debtor, and the business confirms the payment. If the business refuses, the reason is shown and nothing is recorded; if the answer is lost, declare again.
+- To pay online, choose **Pay** at the debtor and confirm: the payment opens for that debtor at what its open invoices still owe, with the business's payment provider. If the business does not take online payments, you are told so; a payment interrupted can be continued from the same invoices.
 
 **See also:** [Your finances across spaces](help:user.money.finances)
 
@@ -2044,12 +2078,12 @@ A business that invoices you can give you a code, so you read what it invoices y
 
 **Audience:** Member
 
-A business issued you invoices that belong to no month. They are paid together, on their own.
+A business issued you invoices that belong to no month. Each is paid with its own **Pay**, or several of them together.
 
 **Steps**
 
-1. Open [My finances](app:/money) and tick the invoices without a month you want to pay. They belong to one business and one currency.
-2. A bar shows how many you ticked and their total. Choose **Pay** to pay online, or **I have paid** if you already paid another way.
+1. Open [My finances](app:/me/data?view=finances) and tick the invoices without a month you want to pay together. They belong to one business and one currency.
+2. The page says how many you ticked and their total: beside the list on a wide screen, below it on a phone. Choose **Pay** to pay online, or **I have paid** if you already paid another way.
 3. The confirmation lists the invoices and one total. Confirm: one checkout opens, or one declaration is sent.
 
 **Good to know**
@@ -2071,8 +2105,8 @@ You run or manage one or more businesses and want to see, from Me, what each is 
 
 **Steps**
 
-1. Open [My finances](app:/money). If you may read the finances of a business, a switch at the top offers **Personal** and **My businesses**.
-2. Choose **My businesses**. Each business has a card with one block per currency: **To collect**, **Declared, awaiting confirmation**, **Received, not yet matched** and **Awaiting approval**.
+1. Open [My finances](app:/me/data?view=finances) in Me.
+2. Choose **My businesses**, beside **Reminders**. It is there if you may read the finances of a business. Each business has a card with one block per currency: **To collect**, **Declared, awaiting confirmation**, **Received, not yet matched** and **Awaiting approval**.
 3. Tap a figure to see the invoices behind it, **Show more** when there are more, and tap an invoice to open it in its business.
 4. Under **To pay**, **Suppliers** and **Expenses owed to members** are listed apart; tap either to see the obligations behind it.
 

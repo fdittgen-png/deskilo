@@ -134,6 +134,29 @@ void main() {
     expect(controller.period, BoardPeriod.month);
   });
 
+  testWidgets('that menu answers the keyboard: the arrows walk it, Esc closes it', (tester) async {
+    final controller = week();
+    await pumpBoard(tester, _line(controller), size: const Size(390, 400));
+    Future<void> press(LogicalKeyboardKey key) async {
+      await tester.sendKeyEvent(key);
+      await tester.pumpAndSettle();
+    }
+
+    await tester.tap(find.byTooltip('View'));
+    await tester.pumpAndSettle();
+    await press(LogicalKeyboardKey.escape);
+    expect(find.text('Month'), findsNothing);
+    expect(controller.period, BoardPeriod.week);
+
+    await tester.tap(find.byTooltip('View'));
+    await tester.pumpAndSettle();
+    for (var i = 0; i < BoardPeriod.values.indexOf(BoardPeriod.month); i++) {
+      await press(LogicalKeyboardKey.arrowDown);
+    }
+    await press(LogicalKeyboardKey.enter);
+    expect(controller.period, BoardPeriod.month);
+  });
+
   testWidgets('a week that stands for every week offers no other days', (tester) async {
     final controller = BoardController.everyWeek();
     await pumpBoard(tester, _line(controller), size: const Size(1200, 400));

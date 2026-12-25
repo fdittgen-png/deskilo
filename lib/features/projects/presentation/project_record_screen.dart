@@ -12,7 +12,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/backend/write_may_be_saved.dart';
 import '../../../core/cache/read_failure.dart';
+import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/list_detail_route.dart';
 import '../../../core/navigation/routes.dart';
@@ -22,6 +24,9 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/business_calendar.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/trace/refusal_action.dart';
+import '../../../core/trace/refusal_text.dart';
+import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/kit/record_pane_bar.dart';
@@ -29,6 +34,7 @@ import '../../../core/ui/open_modal.dart';
 import '../../money/presentation/screens/purchases_desk.dart' show purchaseDocPath;
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
+import '../application/project_refusal.dart';
 import '../domain/project.dart';
 import '../domain/project_draft.dart';
 import '../domain/project_rules.dart';
@@ -54,6 +60,10 @@ class ProjectRecordScreen extends ConsumerStatefulWidget {
 class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
   bool _busy = false;
 
+  /// The request for an invoice whose answer did not come yet, and the project it was for: the next press asks for the
+  /// same draft.
+  ({String project, String id})? _invoiceAsked;
+
   /// The workspace shown now.
   String? get _space => ref.read(currentWorkspaceProvider).value?.id;
 
@@ -69,13 +79,24 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
     }
   }
 
-  Future<bool> _guarded(String what, Future<void> Function() action) => runGuarded(
-    context,
-    domain: 'projects',
-    message: 'project $what failed',
-    errorText: context.l10n.projectsChangeRefused,
-    action: action,
-  );
+  /// Runs the write [action]; true when it is done. A failure is said, a lost answer as not known to be saved, and handed
+  /// to [onFailure].
+  Future<bool> _guarded(String what, Future<void> Function() action, {void Function(Object error)? onFailure}) async {
+    final l10n = context.l10n;
+    RefusalAction? wayOut;
+    final problem = await guardSave(
+      domain: 'projects',
+      message: 'project $what failed',
+      action: action,
+      problem: (e) {
+        onFailure?.call(e);
+        if (!writeMayBeSaved(e)) wayOut = refusalLinkOf(l10n, e);
+        return projectDraftGone(e) ? l10n.projectsDraftUnavailable : projectFailureText(l10n, e);
+      },
+    );
+    if (problem != null && mounted) AppSnack.error(context, problem, wayOut: wayOut);
+    return problem == null;
+  }
 
   /// Files the bill of the purchase [entry] and reads the project and the purchases again.
   Future<void> _bill(String w, ProjectEntry entry) => _busyWith(w, () async {
@@ -133,7 +154,18 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
   Future<void> _invoice(String w, Project project) => _busyWith(w, () async {
     final repo = ref.read(projectActionsProvider);
     ProjectDraftOpening? draft;
-    if (!await _guarded('invoice', () async => draft = await repo.invoice(w, project.id))) return;
+    final kept = _invoiceAsked;
+    final asked = kept != null && kept.project == project.id ? kept : (project: project.id, id: newRequestId());
+    _invoiceAsked = asked;
+    final done = await _guarded(
+      'invoice',
+      () async => draft = await repo.invoice(w, project.id, requestId: asked.id),
+      onFailure: (e) {
+        if (!writeMayBeSaved(e)) _invoiceAsked = null;
+      },
+    );
+    if (!done) return;
+    _invoiceAsked = null;
     final opening = draft;
     if (opening == null || !mounted) return;
     unawaited(savedTo(ref, const ['project_entries', 'purchase_documents']));

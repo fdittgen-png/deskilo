@@ -47,15 +47,15 @@ Quiere abrir un espacio por la cara que necesita. Su cuenta ve las dos caras de 
 
 **Pasos**
 
-1. Abra [Yo](app:/me) y busque el espacio en **Mis espacios**.
-2. Pulse **Abrir espacio** para la cara real, o **Espacio de prueba** para la cara donde practicar.
+1. Abra [Mis lugares](app:/me/spaces) y busque el negocio.
+2. Pulse **Abrir** para la cara real, o **Abrir el negocio de prueba** para la cara donde practicar.
 3. O abra [Perfiles](app:/profiles): la pareja es una sola tarjeta. Púlsela y después **Elegir un entorno** entre **DEV** y **PROD**.
 
 **Conviene saber**
 
 - Una cara a la que no puede entrar aparece atenuada y no hace nada.
 - Quien es miembro de la cara real lo es siempre también de la cara de pruebas.
-- El botón de pruebas lleva la indicación «Espacio de prueba: reservas y facturas de ensayo»; el real, «Reservas y facturas reales».
+- Las reservas y las facturas de la cara de pruebas son para practicar. **Yo** señala cada negocio con datos de prueba y nunca suma sus facturas a lo que usted debe.
 
 **Véase también:** [Quién puede desplegar](help:user.advanced.deploy-permissions)
 
@@ -68,7 +68,7 @@ Está a punto de cambiar precios, reglas o el plano y quiere ver antes el efecto
 
 **Pasos**
 
-1. Entre en la cara de pruebas con **Espacio de prueba**.
+1. Entre en la cara de pruebas con **Abrir el negocio de prueba**, en [Mis lugares](app:/me/spaces).
 2. Configure, importe un archivo de espacio, invite a un colega, emita una factura de ensayo, mueva puestos, imprima.
 3. Cuando esté bien, [despliéguelo en la cara real](help:user.advanced.deploy).
 
@@ -162,11 +162,11 @@ Quiere los datos de su comunidad en un servidor que usted controle, o pertenece 
 
 1. Lea cómo se configura un servidor en [Cómo gestionar el suyo](help:user.backend.how).
 2. En cada dispositivo, apunte la aplicación hacia él: [Su propio servidor](help:user.backend.server).
-3. Compruebe en [Yo](app:/me) → **Dónde están mis espacios**: enumera los servidores que usa esta cuenta.
+3. Compruebe en [Privacidad y cuenta](app:/me/account) → **Servidores conectados**: enumera los servidores que usa esta cuenta.
 
 **Conviene saber**
 
-- La aplicación apunta a un solo servidor para iniciar sesión; **Este dispositivo usa** indica cuál. Los demás servidores a los que pertenece aparecen en **Dónde están mis espacios**.
+- La aplicación apunta a un solo servidor para iniciar sesión; **Este dispositivo usa** indica cuál. Los demás servidores a los que pertenece aparecen en **Servidores conectados**.
 - Una invitación solo se comprueba en su propio servidor, así que únase a un espacio mientras la aplicación apunte al servidor que la emitió.
 - Un operador puede activar los asistentes para toda la instalación; véase [Aprobaciones](help:user.advanced.assistants-approve).
 
@@ -396,7 +396,7 @@ Quiere mostrar a alguien cómo se hace una tarea, o que se lo muestren. Grabe la
 
 **Pasos**
 
-1. Abra el [Asistente de tareas](app:/task-wizard): en el menú en una pantalla ancha, o bajo **Avanzado** en [Yo](app:/me).
+1. Abra el [Asistente de tareas](app:/task-wizard): en el menú en una pantalla ancha, o bajo **Ayuda** en [Privacidad y cuenta](app:/me/account).
 2. **Guías** contiene sus propias guías y las que vienen con la aplicación, como **Reservar un puesto**.
 3. **Grabaciones** enumera las tareas que ha grabado, y **Grabar una tarea** inicia una nueva.
 4. **Herramientas** abre un archivo de tarea sin necesidad de cuenta.
@@ -682,7 +682,7 @@ Algo parece ir mal. Pruebe esto, por orden.
 **Pasos**
 
 1. Busque un mensaje en la pantalla; la mayoría dice qué hacer. «Algo salió mal. Inténtalo de nuevo.» merece un reintento.
-2. Compruebe que está en la cara que cree: **Espacio de prueba** o **Abrir espacio** en [Yo](app:/me).
+2. Compruebe que está en la cara que cree: **Abrir** o **Abrir el negocio de prueba** en [Mis lugares](app:/me/spaces).
 3. Compruebe [Funciones](app:/features): una función que falta en el menú suele ser una función desactivada. Solo un propietario puede cambiarla.
 4. Compruebe el servidor en [Su propio servidor](help:user.backend.server): **Este dispositivo usa** lo nombra.
 5. Prepare los [Detalles de soporte](help:user.advanced.support) y envíelos.

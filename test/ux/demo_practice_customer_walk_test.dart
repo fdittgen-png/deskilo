@@ -12,6 +12,7 @@ import 'package:deskilo/features/directory/domain/public_workspace.dart';
 import 'package:deskilo/features/directory/providers/directory_providers.dart';
 import 'package:deskilo/features/directory/providers/messenger_providers.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
+import 'package:deskilo/features/money/presentation/widgets/finances_lists.dart';
 import 'package:deskilo/features/money/providers/finance_overview_provider.dart';
 import 'package:deskilo/features/money/providers/finance_selection_provider.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -24,6 +25,19 @@ import '../helpers/screens/desk_calendar.dart' show goTo;
 
 Future<void> _tap(WidgetTester tester, String key) async {
   final target = find.byKey(ValueKey(key));
+  // The list builds its entries as they come near: one that is not there is
+  // looked for from the top.
+  if (target.evaluate().isEmpty) {
+    final list = find.byType(FinancesList);
+    tester
+        .state<ScrollableState>(
+          find.descendant(of: list, matching: find.byType(Scrollable)).first,
+        )
+        .position
+        .jumpTo(0);
+    await tester.pump();
+    await tester.dragUntilVisible(target, list, const Offset(0, -200));
+  }
   // Mid-view, as the pay-selection walk does: a row brought to the top edge
   // sits under the page's header, and the selection bar covers the bottom.
   await Scrollable.ensureVisible(tester.element(target), alignment: 0.3);

@@ -99,7 +99,7 @@
   "@fieldProblemNotAUrl": {
     "description": "#1288 custom fields: fieldProblemNotAUrl"
   },
-  "workspaceFieldsSaveFailed": "Sus respuestas a las preguntas de este espacio no se han guardado. El resto de sus datos sí.",
+  "workspaceFieldsSaveFailed": "Sus respuestas a las preguntas de este negocio no se han guardado. El resto de sus datos sí.",
   "@workspaceFieldsSaveFailed": {
     "description": "#1288 custom fields: workspaceFieldsSaveFailed"
   },

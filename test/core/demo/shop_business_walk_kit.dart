@@ -16,7 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/screens/demo_journeys.dart' show pumpDemo;
+import '../../helpers/screens/demo_journeys.dart' show enterFromMyPlaces, pumpDemo;
 
 Future<void> _frames(WidgetTester tester) async {
   await tester.pump();
@@ -43,9 +43,7 @@ Future<void> walkShopBusiness(WidgetTester tester, Size size) async {
   final router = GoRouter.of(tester.element(find.byType(Scaffold).first))..go('/me');
   await _frames(tester);
   final homeBefore = (await ProviderScope.containerOf(tester.element(find.byType(DeskiloApp))).read(stockQueriesProvider).movementsPage(demoFirstSpaceId, limit: 200)).rows.length;
-  final space = find.byKey(const ValueKey('me-space-ws-11'));
-  await tester.scrollUntilVisible(space, 300, scrollable: find.byType(Scrollable).first);
-  await _tap(tester, space);
+  await enterFromMyPlaces(tester, 'ws-11');
   final container = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
 
   router.go('/stock');
@@ -75,11 +73,7 @@ Future<void> walkShopBusiness(WidgetTester tester, Size size) async {
   expect(trace, isNotNull, reason: 'a movement of the shop traces in the shop');
 
   // the reference business is untouched, also after switching back to it
-  router.go('/me');
-  await _frames(tester);
-  final home = find.byKey(const ValueKey('me-space-$demoFirstSpaceId'));
-  await tester.scrollUntilVisible(home, 300, scrollable: find.byType(Scrollable).first);
-  await _tap(tester, home);
+  await enterFromMyPlaces(tester, demoFirstSpaceId);
   final homeAfter = (await container.read(stockQueriesProvider).movementsPage(demoFirstSpaceId, limit: 200)).rows.length;
   expect(homeAfter, homeBefore, reason: 'a move in the shop leaves the reference business\'s ledger as it was');
 }

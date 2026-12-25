@@ -1,7 +1,7 @@
 {
   "@@locale": "fr",
   "personalBirthday": "Date de naissance",
-  "personalBirthdayHelp": "Seuls vous, les personnes autorisées à voir les données personnelles des membres et l'administrateur des données personnelles de l'espace peuvent la lire. Une personne qui ne fait que facturer ne le peut pas.",
+  "personalBirthdayHelp": "Seuls vous, les personnes autorisées à voir les données personnelles des membres et l'administrateur des données personnelles de l'entreprise peuvent la lire. Une personne qui ne fait que facturer ne le peut pas.",
   "personalBirthdayClear": "Effacer la date de naissance",
   "personalBirthdaySaveFailed": "Vos informations sont enregistrées, mais pas la date de naissance.",
   "privacyAdminTitle": "Données personnelles et demandes de droits",

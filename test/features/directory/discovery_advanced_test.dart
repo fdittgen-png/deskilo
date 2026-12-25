@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4072 -- registering a directory server is an operator's action: Discover's
-// bar keeps the list/map switch and carries no icon for it; the action is
-// behind "Advanced" with its full label and still opens the same dialog.
+// head carries no sign for it; the action is behind the three dots with its
+// full label and still opens the same dialog.
 import 'package:deskilo/core/backend/personal_home_providers.dart';
 import 'package:deskilo/core/backend/reference_backend.dart';
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
@@ -38,12 +38,13 @@ Finder _key(String k) => find.byKey(ValueKey(k));
 void main() {
   final en = AppLocalizationsEn();
 
-  testWidgets('the bar has no register-server icon; Advanced holds the action '
-      'with its full label', (tester) async {
+  testWidgets('the head has no register-server sign; the three dots hold the '
+      'action with its full label', (tester) async {
     await _pump(tester);
     expect(find.byIcon(Icons.add_business_outlined), findsNothing);
+    expect(find.byIcon(Icons.dns_outlined), findsNothing);
     expect(_key('directory-portal-register-directory'), findsNothing);
-    expect(find.byTooltip(en.settingsSectionAdvanced), findsOneWidget);
+    expect(find.byTooltip('More'), findsOneWidget);
 
     await tester.tap(_key('directory-advanced'));
     await tester.pump(const Duration(milliseconds: 300));
@@ -64,7 +65,7 @@ void main() {
     expect(find.byType(DirectoryLinkDialog), findsOneWidget);
   });
 
-  testWidgets('signed out, the bar offers no Advanced menu', (tester) async {
+  testWidgets('signed out, there are no three dots', (tester) async {
     await _pump(tester, signedIn: false);
     expect(_key('directory-advanced'), findsNothing);
   });

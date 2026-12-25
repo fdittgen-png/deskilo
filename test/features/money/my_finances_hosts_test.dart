@@ -5,19 +5,21 @@
 // its documents and is named in the coverage, one that does not is named
 // with its own Try again while the others stay, the reads are bounded by
 // the personal limits, and an answer that arrives after the account
-// changed never lands. Compact cards hide their amount until asked, and
-// the Outstanding face is newest first with the qualified id breaking a
-// tie.
+// changed never lands. On a phone an amount hides until asked, and
+// Outstanding is newest first under each of its headings, with the
+// qualified id breaking a tie.
 import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
 import 'package:deskilo/core/session/session_source.dart';
+import 'package:deskilo/core/ui/me_kit/me_says.dart' show MeHeading;
 import 'package:deskilo/features/money/domain/account_activity.dart';
 import 'package:deskilo/features/money/domain/finance_hosts.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/domain/own_finance_csv.dart';
 import 'package:deskilo/features/money/presentation/screens/my_finances_screen.dart';
+import 'package:deskilo/features/money/presentation/widgets/finances_lists.dart' show FinancesList;
 import 'package:deskilo/features/money/providers/finance_host_providers.dart';
 import 'package:deskilo/features/money/providers/finance_overview_provider.dart';
 import 'package:flutter/material.dart';
@@ -412,8 +414,8 @@ void main() {
     );
   });
 
-  testWidgets('a compact card hides its amount until asked, and hides it '
-      'again', (tester) async {
+  testWidgets('on a phone an invoice hides its amount until asked, and hides '
+      'it again', (tester) async {
     await _pump(
       tester,
       _homeWith([invoice('p1', total: 12345)]),
@@ -455,18 +457,16 @@ void main() {
     );
   });
 
-  testWidgets('Outstanding is newest first; the qualified id breaks a tie', (
-    tester,
-  ) async {
-    FinanceInvoice dated(String id, String ws, DateTime at) => FinanceInvoice(
+  testWidgets('Outstanding is what is late before what is still to pay, each '
+      'newest first; the qualified id breaks a tie', (tester) async {
+    FinanceInvoice dated(String id, String ws, DateTime at, {DateTime? due}) => FinanceInvoice(
       timezone: 'Europe/Paris',
       id: id,
       workspaceId: 'ws-$ws',
       workspaceName: ws,
       number: 'INV-$id',
       issuedAt: at,
-      // An earlier due date does not move a document up.
-      dueOn: id == 'old' ? DateTime(2026, 1, 2) : null,
+      dueOn: due,
       totalCents: 100,
       paidCents: 0,
       currency: 'EUR',
@@ -475,41 +475,53 @@ void main() {
     await _pump(
       tester,
       _homeWith([
-        dated('old', 'Office A', DateTime.utc(2026, 1, 5)),
+        // An earlier due date does not move a document up, unless it is late.
+        dated('old', 'Office A', DateTime.utc(2026, 1, 5), due: DateTime(2026, 6, 2)),
+        dated('late-old', 'Office A', DateTime.utc(2025, 11, 5), due: DateTime(2026, 1, 2)),
         dated('2', 'Office A', DateTime.utc(2026, 9)),
         dated('2', 'Lyon', DateTime.utc(2026, 9)),
+        dated('late-new', 'Office A', DateTime.utc(2026, 2, 5), due: DateTime(2026, 3, 2)),
         dated('new', 'Office A', DateTime.utc(2026, 10)),
       ]),
       _Reader(),
     );
-    final cards = find.byWidgetPredicate((w) {
-      final key = w.key;
-      return w is Card &&
-          key is ValueKey<String> &&
-          key.value.startsWith('finances-invoice-');
-    });
+    // What stands in the list from top to bottom: its headings and its documents.
+    final things = find
+        .descendant(
+          of: find.byType(FinancesList),
+          matching: find.byWidgetPredicate((w) {
+            final key = w.key;
+            return w is MeHeading || key is ValueKey<String> && key.value.startsWith('finances-invoice-');
+          }),
+        )
+        .evaluate();
+    bool says(Element thing, Finder text) =>
+        find.descendant(of: find.byWidget(thing.widget), matching: text).evaluate().isNotEmpty;
     final order = [
-      for (final card in cards.evaluate())
-        tester
-            .widget<Text>(
-              find
-                  .descendant(
-                    of: find.byWidget(card.widget),
-                    matching: find.textContaining('INV-'),
-                  )
-                  .first,
-            )
-            .data,
+      for (final thing in things)
+        if (thing.widget case MeHeading(:final text))
+          text
+        else
+          tester
+              .widget<Text>(
+                find.descendant(of: find.byWidget(thing.widget), matching: find.textContaining('INV-')),
+              )
+              .data,
     ];
-    expect(order, ['INV-new', 'INV-2', 'INV-2', 'INV-old']);
-    bool has(Element card, String text) => find
-        .descendant(of: find.byWidget(card.widget), matching: find.text(text))
-        .evaluate()
-        .isNotEmpty;
+    expect(order, [
+      'Overdue',
+      'INV-late-new',
+      'INV-late-old',
+      'To pay',
+      'INV-new',
+      'INV-2',
+      'INV-2',
+      'INV-old',
+    ]);
     final workspaces = [
-      for (final card in cards.evaluate())
-        if (has(card, 'INV-2'))
-          if (has(card, 'Lyon')) 'Lyon' else 'Office A',
+      for (final thing in things)
+        if (says(thing, find.text('INV-2')))
+          if (says(thing, find.textContaining(RegExp('^Lyon · ')))) 'Lyon' else 'Office A',
     ];
     expect(workspaces, ['Lyon', 'Office A'],
         reason: 'ws-Lyon sorts before ws-Office A on the same day');
@@ -697,12 +709,12 @@ void main() {
   });
 }
 
-/// Opens the tab [key]: its slide is done within a second.
+/// Shows the view of the chip [key].
 Future<void> _tab(WidgetTester tester, String key) async {
   await tester.tap(_key(key));
   await tester.pump();
   await tester.pump(const Duration(seconds: 1));
-  // The tab's own read answers; its rows are the next frame.
+  // The view's own read answers; its entries are the next frame.
   await tester.pump();
 }
 

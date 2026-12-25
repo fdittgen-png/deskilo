@@ -15,12 +15,13 @@
   "bankPayoutSuggested": "sugerida: mismo importe, prevista con {days, plural, one{{days} día} other{{days} días}} de margen",
   "bankPayoutConfirm": "Marcarla como recibida",
   "bankSetAsideTitle": "¿Apartar este movimiento?",
-  "bankSetAsideBody": "Un movimiento apartado no necesita conciliarse. No se registra nada: ni gasto, ni traspaso entre cuentas, nada en los libros.",
+  "bankSetAsideBody": "Un movimiento apartado no necesita conciliarse; uno por aclarar sigue pendiente. No se registra nada: ni gasto, ni traspaso entre cuentas, nada en los libros.",
   "bankSetAsideKindLabel": "Qué es",
   "bankSetAsideNoteLabel": "Nota",
   "bankSetAsideNoteRequired": "Diga qué es este movimiento.",
   "bankReopenTitle": "¿Reabrir este movimiento?",
   "bankReopenBody": "El movimiento vuelve a estar abierto y espera su conciliación. Lo que era queda registrado con su motivo.",
   "bankReopenConfirm": "Reabrir",
-  "bankChooseOtherEnd": "No es una factura: otras opciones"
+  "bankChooseOtherEnd": "No es una factura: otras opciones",
+  "bankSetAsideKindToClarify": "Por aclarar"
 }

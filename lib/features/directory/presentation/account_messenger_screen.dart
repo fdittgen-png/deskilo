@@ -6,9 +6,12 @@ import 'package:go_router/go_router.dart';
 import '../../../core/backend/connected_installation_providers.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
-import '../../../core/ui/kit/page_bar.dart';
+import '../../../core/ui/adaptive/page_measures.dart';
+import '../../../core/ui/board/board_tools.dart';
+import '../../../core/ui/me_kit/me_page.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../domain/conversation_target.dart';
 import '../domain/messenger.dart';
@@ -117,50 +120,49 @@ class _MessengerState extends ConsumerState<AccountMessengerScreen> {
       ),
     );
     void submit(String value) => setState(() => _query = value);
-    return Scaffold(
-      appBar: pageBar(context,
-        title: l.portalMessenger,
-        actions: [
-          IconButton(
-            key: const ValueKey('account-messenger-portal-connections'),
-            tooltip: l.portalConnections,
-            onPressed: () => context.push(Routes.connections),
-            icon: const Icon(Icons.dns_outlined),
+    return MePage(
+      key: const ValueKey('account-messenger'),
+      title: handOffTo == null ? l.portalMessenger : l.newConversationTitle,
+      moreKey: const ValueKey('account-messenger-more'),
+      tools: [
+        // who may find and write to me HERE is chosen per audience in Me › Who sees me, with a live preview; a linked
+        // server keeps its own switch below, since that page speaks for this server only
+        BoardTool.keyed(
+          key: const ValueKey('portal-visibility-link'),
+          icon: Icons.visibility_outlined,
+          label: l.portalVisibilityLink,
+          onPressed: () => context.go(Routes.meTabMe),
+        ),
+        BoardTool.keyed(
+          key: const ValueKey('account-messenger-portal-connections'),
+          icon: Icons.dns_outlined,
+          label: l.portalConnections,
+          onPressed: () => context.push(Routes.connections),
+        ),
+      ],
+      narrowing: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s2, MeSpace.s4, MeSpace.s2),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
+              child: RecipientTypeahead(
+                controller: _search,
+                servers: servers,
+                self: account,
+                onOpen: open,
+                onOpenGroup: handOffTo == null ? null : openGroup,
+                onSearch: submit,
+              ),
+            ),
           ),
-        ],
-      ),
-      body: ListView(
-        padding: AppSpacing.mdAll,
+        ),
+      ],
+      child: ListView(
+        padding: MePage.listPadding(context),
         children: [
-          // #1823 — who may find and write to me HERE is chosen per
-          // audience in Me › Who sees me, with a live preview; a linked
-          // server keeps its own switch below, since the card speaks for
-          // this server only.
-          ListTile(
-            key: const ValueKey('portal-visibility-link'),
-            leading: const Icon(Icons.visibility_outlined),
-            title: Text(l.portalVisibilityLink),
-            subtitle: Text(l.portalVisibilityLinkBody),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.go(Routes.meTabMe),
-          ),
-          for (final server in servers.entries)
-            if (server.key.isNotEmpty)
-              _AvailabilitySwitch(source: server.key, host: server.value),
-          RecipientTypeahead(
-            controller: _search,
-            servers: servers,
-            self: account,
-            onOpen: open,
-            onOpenGroup: handOffTo == null ? null : openGroup,
-            onSearch: submit,
-          ),
-          ReachableSection(
-            servers: servers,
-            self: account,
-            onOpen: open,
-            onOpenGroup: handOffTo == null ? null : openGroup,
-          ),
+          // whoever was searched for stands before everybody one could write to
           if (_query.isNotEmpty)
             for (final server in servers.entries)
               ContactResults(
@@ -170,18 +172,31 @@ class _MessengerState extends ConsumerState<AccountMessengerScreen> {
                 query: _query,
                 onOpen: (id, name) => open(server.key, id, name),
               ),
-          for (final server in servers.entries)
-            AccountConversationList(
-              key: ValueKey(('conversations', server.key)),
-              source: server.key,
-              host: server.value,
-              onOpen: (recipient, name, conversation) => open(
-                server.key,
-                recipient,
-                name,
-                conversation: conversation,
+          ReachableSection(
+            servers: servers,
+            self: account,
+            onOpen: open,
+            onOpenGroup: handOffTo == null ? null : openGroup,
+          ),
+          // opened from the messenger, the conversations there are stand beside this page or one step back
+          if (handOffTo == null) ...[
+            MeHeading(l.messengerContextAccount),
+            for (final server in servers.entries)
+              AccountConversationList(
+                key: ValueKey(('conversations', server.key)),
+                source: server.key,
+                host: server.value,
+                onOpen: (recipient, name, conversation) => open(
+                  server.key,
+                  recipient,
+                  name,
+                  conversation: conversation,
+                ),
               ),
-            ),
+          ],
+          for (final server in servers.entries)
+            if (server.key.isNotEmpty)
+              _AvailabilitySwitch(source: server.key, host: server.value),
         ],
       ),
     );

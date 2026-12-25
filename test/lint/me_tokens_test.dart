@@ -2,7 +2,7 @@
 //
 // #3545 step 0 -- Me wears the personal theme and nothing else: no literal
 // colour, font size or radius in lib/features/me/presentation. Counted at
-// today's number, which only falls (the kit in presentation/kit adds none).
+// today's number, which only falls (the kit in core/ui/me_kit adds none).
 import 'package:flutter_test/flutter_test.dart';
 
 import 'lint_sources.dart';
@@ -20,10 +20,11 @@ const Map<String, int> _ceilings = {
 
 void main() {
   test('Me presentation uses theme tokens, not literals (only falls)', () {
-    // #4921 -- the Me tokens are defined in kit/me_tokens.dart: the one file that holds Me's literal values.
+    // #4921 -- the Me tokens are defined in me_kit/me_tokens.dart: the one file that holds Me's literal values.
     final files = [
-      for (final f in handWrittenDartFiles('lib/features/me/presentation'))
-        if (!f.path.endsWith('kit/me_tokens.dart')) f,
+      ...handWrittenDartFiles('lib/features/me/presentation'),
+      for (final f in handWrittenDartFiles('lib/core/ui/me_kit'))
+        if (!f.path.endsWith('me_tokens.dart')) f,
     ];
     final kinds = [
       LiteralKind('Color(0x', RegExp(r'\bColor\(0x')),

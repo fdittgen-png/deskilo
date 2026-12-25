@@ -22,6 +22,7 @@ import 'package:deskilo/features/me/providers/me_providers.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -87,6 +88,11 @@ Future<GoRouter> _pump(
     );
 
 Finder _key(String key) => find.byKey(ValueKey(key));
+
+Future<void> _tap(WidgetTester tester, String key) async {
+  await tester.tap(_key(key));
+  await tester.pumpAndSettle();
+}
 
 /// Answers for the account signed in when each read starts; while
 /// [holding], each read waits until the test lets it go.
@@ -191,7 +197,8 @@ void main() {
       );
       expect(
         tester.widget<Text>(_key('my-space-state-$_home:$_one')).data,
-        'Membership verified · Active',
+        'Owner',
+        reason: 'a membership this server confirms is said as the role it gives',
       );
       expect(
         tester.widget<Text>(_key('my-space-host-$_away:$_one')).data,
@@ -210,10 +217,12 @@ void main() {
         ),
         findsOneWidget,
       );
+      await _tap(tester, 'my-spaces-more');
       expect(_key('my-spaces-manage'), findsOneWidget);
-
-      await tester.tap(_key('my-space-open-$_home:$_one'));
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
       await tester.pumpAndSettle();
+
+      await _tap(tester, 'my-space-open-$_home:$_one');
       expect(router.state.uri.path, '/calendar', reason: 'their start page there');
       final container = ProviderScope.containerOf(
           tester.element(find.byType(ShellScreen)));
@@ -276,6 +285,7 @@ void main() {
       expect(tester.widget(_key('my-spaces-join')), isA<FilledButton>());
       expect(tester.widget(_key('my-spaces-create')), isA<TextButton>());
       expect(_key('my-spaces-manage'), findsNothing);
+      expect(_key('my-spaces-more'), findsNothing, reason: 'nor behind the three dots');
       await tester.tap(_key('my-spaces-discover'));
       await tester.pumpAndSettle();
       expect(router.state.uri.path, '/me/discover');
@@ -292,10 +302,18 @@ void main() {
         ]);
       final router = await _pump(tester, me: me);
       await goTo(tester, router, '/me/spaces');
+      expect(find.text('2 places'), findsOneWidget);
+      // the search stands behind its sign here, and takes the line of the name
+      await _tap(tester, 'my-spaces-search-open');
       await tester.enterText(_key('my-spaces-search'), 'second');
       await tester.pumpAndSettle();
       expect(_key('my-space-$_home:$_one'), findsNothing);
       expect(_key('my-space-$_home:$_two'), findsOneWidget);
+      // at the desk it stands beside the name, with what was typed
+      tester.view.physicalSize = const Size(1440, 1600);
+      await tester.pumpAndSettle();
+      expect(find.text('second'), findsOneWidget);
+      expect(_key('my-space-$_home:$_one'), findsNothing);
       expect(find.text('2 places'), findsOneWidget,
           reason: 'the count is of the loaded spaces, not the matches');
       await tester.enterText(_key('my-spaces-search'), 'zeta');
@@ -312,10 +330,12 @@ void main() {
         ]);
       final router = await _pump(tester, me: me);
       await goTo(tester, router, '/me/spaces');
-      await tester.tap(_key('my-spaces-manage'));
-      await tester.pumpAndSettle();
+      await _tap(tester, 'my-spaces-more');
+      await _tap(tester, 'my-spaces-manage');
       expect(router.state.uri.path, '/me/spaces/manage');
-      expect(_key('profiles-add'), findsOneWidget);
+      expect(find.text('Manage businesses on this server'), findsOneWidget);
+      expect(_key('profile-default-ws-1'), findsOneWidget);
+      expect(_key('profiles-add'), findsNothing, reason: 'the ways to another place stand on My places');
     });
 
     testWidgets('with the shell off, the manage address is the legacy one',

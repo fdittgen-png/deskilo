@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
 
+import 'me_kit/me_says.dart';
+import 'me_kit/me_tokens.dart';
+
 /// Layout constants of [EmptyState] — pinned by test, not free-floating
 /// magic numbers.
 abstract final class EmptyStateMetrics {
@@ -42,6 +45,7 @@ class EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    if (theme.extension<MeTokens>() != null) return MeNothing(icon: icon, text: title, hint: subtitle);
     final muted = theme.colorScheme.onSurfaceVariant;
     return Center(
       // #1339 — at twice the text size this block outgrew a short

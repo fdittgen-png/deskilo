@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+import '../../ux/experience_guards.dart' show loadSheetFonts;
 
 const _place = PublicWorkspace('atelier', 'https://host.example', '', {
   'name': 'Atelier du Marché',
@@ -34,8 +35,15 @@ const _place = PublicWorkspace('atelier', 'https://host.example', '', {
 });
 
 void main() {
-  for (final locale in ['en', 'fr', 'de', 'es', 'it']) {
-    testWidgets('card and page fit narrow large text in $locale', (
+  // the room of a narrow page is measured in the letters of the app: those of
+  // a test are twice as wide
+  setUpAll(() => loadSheetFonts(always: true));
+
+  for (final (locale, textScale) in [
+    for (final locale in ['en', 'fr', 'de', 'es', 'it'])
+      for (final textScale in [1.8, 2.0]) (locale, textScale),
+  ]) {
+    testWidgets('card and page fit narrow large text in $locale at $textScale', (
       tester,
     ) async {
       var viewed = false;
@@ -56,7 +64,7 @@ void main() {
         ),
         locale: Locale(locale),
         size: const Size(320, 800),
-        textScale: 1.8,
+        textScale: textScale,
         overrides: standardTestOverrides(),
       );
       await tester.pumpAndSettle();
@@ -75,7 +83,7 @@ void main() {
         ),
         locale: Locale(locale),
         size: const Size(320, 800),
-        textScale: 1.8,
+        textScale: textScale,
         overrides: standardTestOverrides(),
       );
       await tester.pumpAndSettle();

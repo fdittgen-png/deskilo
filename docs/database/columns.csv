@@ -351,6 +351,30 @@ public,bank_line_customer_payments,table,11,company_id,uuid,false,,,,false,,
 public,bank_line_customer_payments,table,12,site_id,uuid,false,,,,false,,
 public,bank_line_customer_payments,table,13,created_by_user,uuid,false,,,,false,,
 public,bank_line_customer_payments,table,14,modified_by_user,uuid,false,,,,false,,
+public,bank_line_entries,table,1,id,uuid,true,gen_random_uuid(),,,true,,
+public,bank_line_entries,table,2,workspace_id,uuid,true,,,,false,public.members.workspace_id; public.workspaces.id; public.bank_line_entries.workspace_id,
+public,bank_line_entries,table,3,line_id,uuid,true,,,,false,public.bank_statement_lines.id,
+public,bank_line_entries,table,4,direction,text,true,,,,false,,
+public,bank_line_entries,table,5,amount_cents,bigint,true,,,,false,,
+public,bank_line_entries,table,6,category_id,uuid,false,,,,false,public.expense_categories.id,
+public,bank_line_entries,table,7,category,text,true,''::text,,,false,,
+public,bank_line_entries,table,8,vat_rate_id,uuid,false,,,,false,public.vat_rates.id,
+public,bank_line_entries,table,9,vat_percent,numeric,false,,,,false,,
+public,bank_line_entries,table,10,net_cents,bigint,true,,,,false,,
+public,bank_line_entries,table,11,tax_cents,bigint,true,0,,,false,,
+public,bank_line_entries,table,12,deductible_cents,bigint,true,0,,,false,,
+public,bank_line_entries,table,13,entry_day,date,true,,,,false,,
+public,bank_line_entries,table,14,note,text,true,''::text,,,false,,
+public,bank_line_entries,table,15,undoes_entry_id,uuid,false,,,,false,public.bank_line_entries.id,
+public,bank_line_entries,table,16,reason,text,true,''::text,,,false,,
+public,bank_line_entries,table,17,request_id,uuid,true,,,,false,,
+public,bank_line_entries,table,18,actor_member_id,uuid,true,,,,false,public.members.id,
+public,bank_line_entries,table,19,created_datetime,timestamp with time zone,true,now(),,,false,,
+public,bank_line_entries,table,20,modified_datetime,timestamp with time zone,true,now(),,,false,,
+public,bank_line_entries,table,21,company_id,uuid,false,,,,false,,
+public,bank_line_entries,table,22,site_id,uuid,false,,,,false,,
+public,bank_line_entries,table,23,created_by_user,uuid,false,,,,false,,
+public,bank_line_entries,table,24,modified_by_user,uuid,false,,,,false,,
 public,bank_line_links,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,bank_line_links,table,2,workspace_id,uuid,true,,,,false,public.members.workspace_id; public.workspaces.id,
 public,bank_line_links,table,3,line_id,uuid,true,,,,false,public.bank_statement_lines.id,
@@ -521,6 +545,7 @@ public,bank_statement_lines,table,35,payout_id,uuid,false,,,,false,public.provid
 public,bank_statement_lines,table,36,kind,text,false,,,,false,,
 public,bank_statement_lines,table,37,paired_line_id,uuid,false,,,,false,public.bank_statement_lines.id,
 public,bank_statement_lines,table,38,refund_id,uuid,false,,,,false,public.credit_note_refunds.id,
+public,bank_statement_lines,table,39,clarify_id,uuid,false,,,,false,public.bank_line_closures.id,
 public,bank_statements,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,bank_statements,table,2,workspace_id,uuid,true,,,,false,public.bank_accounts.workspace_id; public.workspaces.id,
 public,bank_statements,table,3,format,text,true,,,,false,,
@@ -1904,13 +1929,13 @@ public,einvoice_credentials,table,9,created_by_user,uuid,false,,,,false,,
 public,einvoice_credentials,table,10,modified_by_user,uuid,false,,,,false,,
 public,einvoice_deliveries,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,einvoice_deliveries,table,2,workspace_id,uuid,true,,,,false,public.workspaces.id,
-public,einvoice_deliveries,table,3,provider,text,true,,,,false,,
-public,einvoice_deliveries,table,4,account_hash,text,true,,,,false,,"SHA-256 of the base URL and the client id of the account the flow id belongs to, as in einvoice_receive_states."
-public,einvoice_deliveries,table,5,flow_id,text,true,,,,false,,
+public,einvoice_deliveries,table,3,provider,text,true,,,,false,,"The way in: 'fr_pa' for the platform with the standard interface, 'upload' for a PDF a person uploaded."
+public,einvoice_deliveries,table,4,account_hash,text,true,,,,false,,"SHA-256 of the base URL and the client id of the account the flow id belongs to, as in einvoice_receive_states; zeros for an upload, which has no account."
+public,einvoice_deliveries,table,5,flow_id,text,true,,,,false,,The platform's id of the document; of an upload its document_hash.
 public,einvoice_deliveries,table,6,document_hash,text,false,,,,false,,
 public,einvoice_deliveries,table,7,file_name,text,true,''::text,,,false,,
 public,einvoice_deliveries,table,8,file_type,text,false,,,,false,,
-public,einvoice_deliveries,table,9,source_bytes,bytea,false,,,,false,,The original as received; read through einvoice_delivery_file_v1. Null where nothing usable came: the state is then unreadable.
+public,einvoice_deliveries,table,9,source_bytes,bytea,false,,,,false,,"The original as received; read through einvoice_delivery_file_v1, listed by einvoice_originals_v1. Null where nothing usable came: the state is then unreadable."
 public,einvoice_deliveries,table,10,source_xml,text,false,,,,false,,"The invoice's XML of a PDF: attached to it, or made of it by the platform; read through einvoice_delivery_file_v1. Null for an XML, whose bytes are the invoice."
 public,einvoice_deliveries,table,11,arrived_at,timestamp with time zone,true,now(),,,false,,
 public,einvoice_deliveries,table,12,flow_updated_at,timestamp with time zone,false,,,,false,,"When the platform last changed the flow, by its own clock."
@@ -6725,6 +6750,42 @@ public,suppliers,table,24,payment_term_days,integer,false,,,,false,,
 public,suppliers,table,25,order_lead_days,integer,false,,,,false,,
 public,suppliers,table,26,payment_term_profile_id,uuid,false,,,,false,public.payment_term_profiles.id,
 public,suppliers,table,27,person_id,uuid,false,,,,false,public.directory_people.id,
+public,take_on_batches,table,1,id,uuid,true,gen_random_uuid(),,,true,,
+public,take_on_batches,table,2,workspace_id,uuid,true,,,,false,public.workspaces.id,
+public,take_on_batches,table,3,kind,text,true,,,,false,,
+public,take_on_batches,table,4,file_name,text,true,,,,false,,
+public,take_on_batches,table,5,sha256,text,true,,,,false,,
+public,take_on_batches,table,6,state,text,true,'staged'::text,,,false,,
+public,take_on_batches,table,7,counts,jsonb,true,'{}'::jsonb,,,false,,
+public,take_on_batches,table,8,brought_at,timestamp with time zone,true,now(),,,false,,"When the values of the lines came in: the day the file was brought, or brought again after they were emptied. take_on.keep_days counts from here."
+public,take_on_batches,table,9,emptied_at,timestamp with time zone,false,,,,false,,When the values of the lines were emptied after their days; empty as long as they are kept.
+public,take_on_batches,table,10,created_datetime,timestamp with time zone,true,now(),,,false,,
+public,take_on_batches,table,11,modified_datetime,timestamp with time zone,true,now(),,,false,,
+public,take_on_batches,table,12,company_id,uuid,false,,,,false,,
+public,take_on_batches,table,13,site_id,uuid,false,,,,false,,
+public,take_on_batches,table,14,created_by_user,uuid,false,,,,false,,
+public,take_on_batches,table,15,modified_by_user,uuid,false,,,,false,,
+public,take_on_rows,table,1,id,uuid,true,gen_random_uuid(),,,true,,
+public,take_on_rows,table,2,workspace_id,uuid,true,,,,false,public.take_on_batches.workspace_id; public.workspaces.id,
+public,take_on_rows,table,3,batch_id,uuid,true,,,,false,public.take_on_batches.id,
+public,take_on_rows,table,4,line,integer,true,,,,false,,
+public,take_on_rows,table,5,key,text,true,''::text,,,false,,"The number or name of the record in the old system. For stock the JSON array [item, place], which are its key together. Empty when the line has none."
+public,take_on_rows,table,6,data,jsonb,false,'{}'::jsonb,,,false,,"The values of the line as the file has them, each a text. Null once they are emptied: after take_on.keep_days, or with the customer they describe."
+public,take_on_rows,table,7,verdict,text,false,,,,false,,
+public,take_on_rows,table,8,refusal,jsonb,false,,,,false,,"Why the line is refused: code, message and, where they are known, field, reason and the earlier line it repeats. The message goes with the values."
+public,take_on_rows,table,9,remarks,jsonb,false,'[]'::jsonb,,,false,,"What the line resembles: [{alike: name | email, record_id}], at most five. Never a refusal. Null once the values are emptied."
+public,take_on_rows,table,10,record_id,uuid,false,,,,false,,The record made of the line; of a known line the record its key was brought as before.
+public,take_on_rows,table,11,applied_at,timestamp with time zone,false,,,,false,,
+public,take_on_rows,table,12,created_datetime,timestamp with time zone,true,now(),,,false,,
+public,take_on_rows,table,13,modified_datetime,timestamp with time zone,true,now(),,,false,,
+public,take_on_rows,table,14,company_id,uuid,false,,,,false,,
+public,take_on_rows,table,15,site_id,uuid,false,,,,false,,
+public,take_on_rows,table,16,created_by_user,uuid,false,,,,false,,
+public,take_on_rows,table,17,modified_by_user,uuid,false,,,,false,,
+public,take_on_rows,table,18,former_id,uuid,false,,,,false,,"The record the line made before its file was taken back, the latest one. It stands in the archive until a line with its key brings it back."
+public,take_on_rows,table,19,taken_back_at,timestamp with time zone,false,,,,false,,When the record in former_id was taken back.
+public,take_on_rows,table,20,counter_id,uuid,false,,,,false,,The stock movement that took the opening in former_id out again.
+public,take_on_rows,table,21,undone_ids,uuid[],true,'{}'::uuid[],,,false,,"Every opening this line made and took back, each with its counter movement. A file may come and go several times; none of these movements is a use of the item."
 public,tax_exemption_certificates,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,tax_exemption_certificates,table,2,workspace_id,uuid,true,,,,false,public.workspaces.id,
 public,tax_exemption_certificates,table,3,member_id,uuid,true,,,,false,public.members.id,

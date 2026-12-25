@@ -4,7 +4,7 @@
   "@personalBirthday": {
     "description": "Shown as the text in birthday field (profile), and 2 other places."
   },
-  "personalBirthdayHelp": "Only you, people allowed to see members' personal data and the workspace's privacy admin can read it. Someone who only issues invoices cannot.",
+  "personalBirthdayHelp": "Only you, people allowed to see members' personal data and the business's privacy admin can read it. Someone who only issues invoices cannot.",
   "@personalBirthdayHelp": {
     "description": "Shown as the helper text of a field in birthday field (profile)."
   },

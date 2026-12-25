@@ -302,7 +302,7 @@
   "@regionalDeviceZone": {
     "description": "#711 - globalization"
   },
-  "regionalDeviceZoneHint": "Desactivado: las horas se muestran en la zona del espacio, en la que se reserva. Activado: la de su dispositivo, señalada cuando difiere.",
+  "regionalDeviceZoneHint": "Desactivado: las horas se muestran en la zona del negocio, en la que se reserva. Activado: la de su dispositivo, señalada cuando difiere.",
   "@regionalDeviceZoneHint": {
     "description": "#711 - globalization"
   },

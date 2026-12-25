@@ -6,6 +6,7 @@
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/presentation/screens/my_finances_screen.dart';
+import 'package:deskilo/features/money/providers/finance_overview_provider.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -31,7 +32,7 @@ void main() {
   });
 
   testWidgets('outstanding leads: the total to pay, the overdue count and '
-      'one card per invoice', (tester) async {
+      'one entry per invoice', (tester) async {
     await show(
       tester,
       FinanceOverview(invoices: [
@@ -98,5 +99,38 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('finances-retry')), findsOneWidget);
     expect(find.byKey(const ValueKey('finances-outstanding-empty')), findsNothing);
+  });
+
+  testWidgets('documents that could not be read again stay, and the failure is said over them', (tester) async {
+    tester.view.physicalSize = const Size(800, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final activity = FakeAccountActivityRepository()..financeOverview = FinanceOverview(invoices: [invoice('1')]);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: standardTestOverrides(auth: FakeAuthRepository.signedIn(), accountActivity: activity),
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: MyFinancesScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final entry = find.byKey(const ValueKey('finances-invoice-1')), retry = find.byKey(const ValueKey('finances-retry'));
+    expect(entry, findsOneWidget);
+    expect(retry, findsNothing);
+
+    activity.unavailable = true;
+    ProviderScope.containerOf(tester.element(find.byType(MyFinancesScreen))).invalidate(financeOverviewProvider);
+    await tester.pumpAndSettle();
+    expect(entry, findsOneWidget);
+    expect(retry, findsOneWidget);
+
+    activity.unavailable = false;
+    await tester.tap(retry);
+    await tester.pumpAndSettle();
+    expect(retry, findsNothing);
+    expect(entry, findsOneWidget);
   });
 }

@@ -869,43 +869,51 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 
 1. Ouvrez [Relevés bancaires](app:/money/bank) et touchez un relevé : ses mouvements sont listés sous **2 · Affecter les mouvements**.
 2. Argent reçu : touchez le mouvement et choisissez la facture qu'il règle. Les plus probables viennent d'abord, chacune avec sa raison : *Montant égal, numéro dans le texte, 2 jours d'écart*. **Vérifier le paiement** s'ouvre et montre, pour chaque facture, ce qui est dû, ce que ce paiement couvre et ce qui reste dû. Vérifiez et touchez le bouton qui nomme le montant, par exemple **Confirmer 150,00 € pour 2 factures**. Si des factures font ensemble exactement le montant reçu, elles sont déjà choisies. Quand DesKilo est sûr de certains mouvements, un bouton les nomme avec leur total, par exemple **Confirmer les 3 rapprochements sûrs · 1 234,00 €**. Sûr veut dire : le texte de la banque nomme une seule facture ouverte, par son numéro ou sa référence, et le montant est exactement ce qu'elle doit encore. La liste s'ouvre avant que rien ne soit écrit ; décochez ce que vous ne voulez pas et confirmez. Un rapprochement qui échoue est nommé avec sa raison, les autres restent faits, et **Réessayer** n'envoie que ce qui reste.
-3. Argent reçu d'un client sans facture pour l'instant : touchez **Pas encore de facture : paiement d'un client**, choisissez le **Client** et touchez **Enregistrer le paiement**. Le mouvement se lit alors comme le paiement de ce client, à affecter dans Factures.
+3. Argent reçu d'un client sans facture pour l'instant : touchez le mouvement, puis **Pas une facture** et **Pas encore de facture : paiement d'un client**, choisissez le **Client** et touchez **Enregistrer le paiement**. Le mouvement se lit alors comme le paiement de ce client, à affecter dans Factures.
 4. Un paiement de client en attente d'affectation : touchez-le, puis **Ouvrir Factures** pour l'affecter sous **À faire** à une ou plusieurs factures, **Rapprocher d'une facture** pour régler ici une facture, ou **Reprendre** si ce n'est pas l'argent de ce client.
 5. Argent sorti : touchez le mouvement. Choisissez le paiement déjà enregistré comme effectué ou, sous **Factures ouvertes qu'il règle**, la facture du fournisseur. DesKilo montre ce que la facture doit, ce que ce mouvement paie et ce qui reste dû. Touchez le bouton qui nomme le montant, par exemple **Confirmer 300,00 € pour la facture F-2041**. Une facture est suggérée quand l'argent est allé à l'IBAN du fournisseur, ou que le mouvement nomme le fournisseur, et qu'il paie exactement ce qui reste dû.
 6. Un mouvement qui ressemble à celui d'un autre relevé : touchez-le et dites **C'est un doublon** ou **Le conserver**.
-7. Argent reçu d'un prestataire de paiement : touchez le mouvement, puis **Un versement d'un prestataire est arrivé**. Choisissez le versement et touchez **Le marquer arrivé**. Un versement du même montant est suggéré quand lui seul est attendu dans les jours de la fenêtre de rapprochement.
-8. Des frais bancaires, un impôt, un virement entre comptes propres ou un mouvement privé : touchez le mouvement, puis **Mettre de côté**. Choisissez **Ce que c'est**, ajoutez une **Remarque** (nécessaire pour **Autre**) et touchez **Mettre de côté**.
-9. Un encaissement déjà déclaré par un client, et que vous avez accepté : touchez le mouvement. Sous **Paiements déclarés par le client**, le paiement du même montant apparaît en premier, avec le jour où il dit avoir payé et le nombre de factures qu'il a réglées ; il est déjà choisi s'il est le seul. Touchez **Confirmer**.
-10. Un décaissement qui a remboursé un avoir : touchez le mouvement, choisissez l'avoir sous **Remboursements d'avoirs** et touchez le bouton qui nomme le montant. Un avoir remboursé en plusieurs parts figure une fois pour chaque part : chaque mouvement rembourse une part, et DesKilo montre ce qui reste à rembourser.
-11. Un virement entre vos propres comptes : touchez le mouvement qui a quitté un compte. **Un virement entre vos propres comptes ?** propose les mouvements de vos autres comptes du même montant dans les jours de la fenêtre de rapprochement, les virements de la banque d'abord, le premier choisi. Touchez **Les apparier**, ou **Décider autrement** pour passer aux autres choix.
-12. De l'argent revenu : touchez le mouvement entrant. **Un paiement revenu ?** propose les paiements sortis du même compte du même montant, le jour le plus proche d'abord, et vient en premier quand le libellé de la banque indique un prélèvement retourné. Remplissez **Pourquoi il est revenu** et touchez **Confirmer le retour**, ou **Décider autrement** pour passer aux autres choix.
-13. Argent reçu qu'un fournisseur vous rembourse : touchez le mouvement. **Un fournisseur vous rembourse ?** liste ce que vos fournisseurs doivent encore à la suite de leurs avoirs, ceux du payeur d'abord, chacun avec son montant : *Remboursement de Fibre Nord, avoir GS-7*. Touchez celui qui est remboursé et le mouvement est rapproché, ou **Décider autrement** pour passer aux autres choix. Dans une fenêtre large, les mêmes avoirs figurent à côté du mouvement, au-dessus des factures.
-14. Argent sorti pour une facture qui ne peut pas encore être payée : touchez le mouvement. DesKilo nomme la facture de ce fournisseur pour le même montant et dit pourquoi elle attend, par exemple *FN-9, 49,90 €, est bloquée : elle diffère des marchandises acceptées*. Touchez **Ouvrir la facture** pour la lire. Débloquez-la, approuvez-la ou complétez-la dans [Achats](app:/money/purchases), puis confirmez le paiement ici. **Saisir la facture du fournisseur** sert pour une facture que vous n'avez pas encore saisie.
-15. Argent sorti pour une facture juste et payée : enregistrez-la depuis le mouvement avec **Saisir la facture du fournisseur**, ou ouvrez le mouvement depuis lequel elle a été saisie, puis touchez **La facture est juste et payée · 793,43 €**. La facture est approuvée et le mouvement en est rapproché. Le bouton est là quand vous pouvez approuver cette facture et que la facture a sa date, la devise du mouvement et exactement le montant qui en reste. Sinon, DesKilo dit pourquoi, par exemple *La facture est plus élevée de 10,00 €.* ou *En attente de : Marc, pour approuver la facture*. Si quelqu'un modifie la facture entre-temps, rien n'est approuvé et vous voyez la facture telle qu'elle est maintenant.
+7. Argent reçu d'un prestataire de paiement : touchez le mouvement, puis **Pas une facture** et **Un versement d'un prestataire est arrivé**. Choisissez le versement et touchez **Le marquer arrivé**. Un versement du même montant est suggéré quand lui seul est attendu dans les jours de la fenêtre de rapprochement.
+8. Une sortie d'argent sans facture, comme des frais bancaires : touchez le mouvement, puis **Pas une facture**. Sous **Frais bancaires ou autre charge**, la catégorie **Frais bancaires** et **Sans TVA** sont déjà choisies. Touchez le bouton qui indique le montant, par exemple **Comptabiliser 18,90 € en Frais bancaires** : la charge est dans les livres à la date de la banque. Pour une autre charge, choisissez d'abord sa **Catégorie** ; ajoutez une **Remarque** si vous le souhaitez.
+9. Des intérêts, ou un autre encaissement qui ne paie aucune facture : touchez le mouvement, puis **Pas une facture**. Sous **Intérêts ou autre produit**, touchez le bouton qui indique le montant, par exemple **Comptabiliser 4,20 € en Intérêts ou autre produit**. Un produit avec TVA demande une facture : **Ouvrir Factures** vous y mène.
+10. Un mouvement semblable à un précédent : en dessous figure *Comme la dernière fois*, avec le jour et ce qu'il était alors, et un bouton qui refait la même chose, par exemple **Comptabiliser 18,90 € en Frais bancaires**. Une seule pression suffit, et rien n'est comptabilisé sans elle. Une charge est ainsi comptabilisée sans TVA. Une catégorie qui n'est plus utilisée est seulement nommée : choisissez-en une autre.
+11. Un mouvement que vous ne pouvez pas encore expliquer : touchez-le, puis **Pas une facture** et **Mettre de côté**. **Ce que c'est** indique déjà **À éclaircir**. Écrivez dans la **Remarque** ce que vous devez trouver et touchez **Mettre de côté**. Le mouvement reste à faire et figure avec sa remarque en haut de la liste. Quand vous savez ce que c'est, touchez-le et décidez comme pour tout autre.
+12. Un impôt, un virement entre comptes propres ou un mouvement privé : touchez le mouvement, puis **Pas une facture** et **Mettre de côté**. Sous **Ce que c'est**, choisissez **Impôt ou taxe**, **Virement entre comptes propres**, **Privé** ou **Autre**, ajoutez une **Remarque** (nécessaire pour **Autre**) et touchez **Mettre de côté**. La remarque saisie à l'étape précédente est déjà là.
+13. Un encaissement déjà déclaré par un client, et que vous avez accepté : touchez le mouvement. Sous **Paiements déclarés par le client**, le paiement du même montant apparaît en premier, avec le jour où il dit avoir payé et le nombre de factures qu'il a réglées ; il est déjà choisi s'il est le seul. Touchez **Confirmer**.
+14. Un décaissement qui a remboursé un avoir : touchez le mouvement, choisissez l'avoir sous **Remboursements d'avoirs** et touchez le bouton qui nomme le montant. Un avoir remboursé en plusieurs parts figure une fois pour chaque part : chaque mouvement rembourse une part, et DesKilo montre ce qui reste à rembourser.
+15. Un virement entre vos propres comptes : touchez le mouvement qui a quitté un compte. **Un virement entre vos propres comptes ?** propose les mouvements de vos autres comptes du même montant dans les jours de la fenêtre de rapprochement, les virements de la banque d'abord, le premier choisi. Touchez **Les apparier**, ou **Décider autrement** pour passer aux autres choix.
+16. De l'argent revenu : touchez le mouvement entrant. **Un paiement revenu ?** propose les paiements sortis du même compte du même montant, le jour le plus proche d'abord, et vient en premier quand le libellé de la banque indique un prélèvement retourné. Remplissez **Pourquoi il est revenu** et touchez **Confirmer le retour**, ou **Décider autrement** pour passer aux autres choix.
+17. Argent reçu qu'un fournisseur vous rembourse : touchez le mouvement. **Un fournisseur vous rembourse ?** liste ce que vos fournisseurs doivent encore à la suite de leurs avoirs, ceux du payeur d'abord, chacun avec son montant : *Remboursement de Fibre Nord, avoir GS-7*. Touchez celui qui est remboursé et le mouvement est rapproché, ou **Décider autrement** pour passer aux autres choix. Dans une fenêtre large, les mêmes avoirs figurent à côté du mouvement, au-dessus des factures.
+18. Argent sorti pour une facture qui ne peut pas encore être payée : touchez le mouvement. DesKilo nomme la facture de ce fournisseur pour le même montant et dit pourquoi elle attend, par exemple *FN-9, 49,90 €, est bloquée : elle diffère des marchandises acceptées*. Touchez **Ouvrir la facture** pour la lire. Débloquez-la, approuvez-la ou complétez-la dans [Achats](app:/money/purchases), puis confirmez le paiement ici. **Saisir la facture du fournisseur** sert pour une facture que vous n'avez pas encore saisie.
+19. Argent sorti pour une facture juste et payée : enregistrez-la depuis le mouvement avec **Saisir la facture du fournisseur**, ou ouvrez le mouvement depuis lequel elle a été saisie, puis touchez **La facture est juste et payée · 793,43 €**. La facture est approuvée et le mouvement en est rapproché. Le bouton est là quand vous pouvez approuver cette facture et que la facture a sa date, la devise du mouvement et exactement le montant qui en reste. Sinon, DesKilo dit pourquoi, par exemple *La facture est plus élevée de 10,00 €.* ou *En attente de : Marc, pour approuver la facture*. Si quelqu'un modifie la facture entre-temps, rien n'est approuvé et vous voyez la facture telle qu'elle est maintenant.
 
 **Bon à savoir**
 
 - Au-dessus de chaque relevé, une ligne dit s'il est complet : *Début 100,00 € + mouvements 40,00 € = fin 140,00 € · Le compte est juste*. En dessous figure **Fait suite au dernier relevé** ou combien il manque, par exemple *50,00 € manquent entre deux relevés* : importez alors le relevé entre les deux. *5 expliqués sur 6* compte les mouvements qui n'attendent plus personne. L'aperçu dit la même chose avant l'import d'un fichier.
-- Le **Rapport de rapprochement bancaire** commence par cette ligne, puis liste les mouvements sous **Rapprochés**, **Mis de côté** et **Ouverts**, chaque liste avec son total. Ce que le rapport ne peut pas savoir figure une seule fois, à la fin.
+- Le **Rapport de rapprochement bancaire** commence par cette ligne, puis liste les mouvements sous **Rapprochés**, **Mis de côté**, **À éclaircir** et **Ouverts**, chaque liste avec son total. Une charge ou un produit comptabilisé figure sous **Rapprochés**. Ce que le rapport ne peut pas savoir figure une seule fois, à la fin.
 - Pendant la vérification d'un paiement, vous pouvez modifier un montant, retirer une facture ou toucher **Ajouter une autre facture**. **Changer de facture** revient à la liste, **Changer de client** recommence avec un autre client.
 - Un paiement qui couvre moins que la facture laisse le reste dû, sans demander de remarque. Ce qui est payé au-delà des factures reste en avoir du client. Pour une seule facture, vous pouvez aussi créer un avoir pour l'excédent, ou accepter quand même le paiement en le justifiant.
 - Si l'enregistrement échoue, la vérification reste ouverte avec tout ce que vous avez saisi : touchez **Réessayer**, le paiement n'est tout de même enregistré qu'une fois. Après **Pas encore de réponse**, touchez **Vérifier à nouveau** : DesKilo relit le mouvement et dit si le paiement est enregistré.
 - Un encaissement qui a payé plusieurs factures, ou laissé un avoir, l'indique : *2 factures · 150,00 € affectés · 0,00 € en avoir*. Touchez un mouvement affecté pour voir chaque facture qu'il a payée, y compris par un avoir, avec son montant et ce qui reste dû ; touchez une facture pour l'ouvrir. **Annuler le rapprochement** y est un bouton à part et demande une raison.
 - **Un paiement pour plusieurs clients.** Le versement d'un terminal de carte, par exemple 245,00 €, contient souvent l'argent de plusieurs clients. Quand les factures de ce jour ou de la veille donnent le montant exact d'une seule façon, le mouvement les propose avec tous les noms : vérifiez-les et confirmez une fois. Sans proposition, choisissez la première facture et ajoutez les autres avec **Ajouter une autre facture** ; cherchez par nom, numéro ou montant. Ce qui reste est libre sur le mouvement : la liste indique *2 factures · 235,00 € affectés · 10,00 € libres* et le compte toujours comme à faire. Touchez-le pour ajouter la facture suivante ou annuler la part d'un client. Un mouvement enregistré comme paiement d'un client doit être repris avant de servir à un autre.
+- **Les frais que la banque a retenus d'un versement de cartes.** Les clients ont payé 250,00 € par carte et la banque verse 245,00 €. Choisissez les factures de 250,00 € et cochez **La banque a retenu des frais de 5,00 €** : le montant est la différence, vous ne le saisissez pas. Le bouton indique alors les deux, par exemple **Régler 3 factures · comptabiliser 5,00 € en Frais bancaires**. Les factures sont payées en entier et les frais sont une charge. Sans la coche, une partie des factures reste ouverte. Si seuls les frais sont passés, la page le dit : réessayez avec les factures, ou touchez **Annuler les frais**.
 - Une facture parmi plusieurs s'annule seule : touchez le mouvement, puis le symbole d'annulation à côté de la facture, et dites pourquoi. Cette facture doit de nouveau le montant, les autres restent payées, et l'argent est libre pour une autre facture du même client : **Affecter les … restants**, avec le montant, le lui affecte. Un rapprochement qui a créé un avoir ne s'annule pas ainsi.
 - Chaque décision s'annule depuis le mouvement, avec une raison qui reste consignée : **Annuler le rapprochement** rouvre la facture ou le paiement sortant. Annuler une facture payée depuis un mouvement la laisse payée, sauf si vous activez aussi **Annuler aussi le paiement de la facture : la facture est de nouveau ouverte**.
+- Ce que vous avez comptabilisé en charge, en frais ou en produit s'annule aussi depuis le mouvement : touchez-le, puis le symbole d'annulation à côté de l'écriture, et dites pourquoi. Une contre-écriture du même jour le retire des livres, la raison reste consignée et le mouvement est de nouveau à faire. Des frais dont les paiements du mouvement ont besoin ne s'annulent qu'après eux. Rien n'est comptabilisé ni annulé dans une période close des livres.
 - **Reprendre** annule le paiement d'un client par une correction sur son compte et rouvre le mouvement. Un paiement déjà affecté à une facture s'annule d'abord là-bas.
+- **La TVA d'une charge, et quand une facture vaut mieux.** Si le document de la banque porte de la TVA et que votre entreprise travaille avec la TVA, choisissez le taux sous **TVA** avant de comptabiliser : la part récupérable compte comme TVA déductible. Si un fournisseur vous envoie une facture pour cet argent, utilisez **Saisir la facture du fournisseur** au lieu de comptabiliser une charge, afin que la facture elle-même soit dans les livres.
+- **Une deuxième personne pour une charge.** À partir du montant du réglage **Une seule personne peut approuver une facture de moins de**, une autre personne doit approuver une charge ou des frais, sauf si vous êtes la seule à pouvoir le faire ; à 0, ce sont toutes les charges. DesKilo ne comptabilise alors rien et le dit. Touchez **Saisir la facture du fournisseur** : une facture peut attendre son approbation. Sans les frais, les factures d'un versement de cartes peuvent tout de même être payées en partie.
 - Une facture est payée depuis un mouvement à la date de valeur de la banque, par virement, et seulement pour un montant qu'elle doit encore.
 - Le nombre de mouvements à affecter ne compte pas le paiement d'un client : il compte dans Factures, **À faire**, jusqu'à son affectation.
 - Un versement marqué arrivé n'inscrit rien dans les livres : les paiements qu'il porte et le versement lui-même sont enregistrés depuis le relevé du prestataire. Un versement arrive par un seul mouvement.
-- Un mouvement mis de côté n'inscrit rien non plus : ni dépense, ni virement entre comptes. Il quitte seulement les mouvements à affecter.
+- Un mouvement mis de côté n'inscrit rien non plus : ni dépense, ni virement entre comptes. Il quitte seulement les mouvements à affecter. **À éclaircir** est l'exception : le mouvement reste à faire. Des frais bancaires sont comptabilisés en charge et non mis de côté. Ceux que vous avez mis de côté auparavant comme **Frais bancaires** gardent ce nom ; pour les avoir dans les livres, rouvrez-les avec **Rouvrir** et comptabilisez la charge.
 - **Rouvrir** rouvre l'arrivée d'un versement ou un mouvement mis de côté, avec une raison qui reste consignée.
 - Deux mouvements appariés comme virement entre vos propres comptes n'enregistrent rien en comptabilité : les deux sont mis de côté comme tel et se nomment l'un l'autre. Les apparier demande à la fois **Émettre les factures et rapprocher les paiements** et **Enregistrer les paiements aux membres**. Rouvrir l'un rouvre les deux.
 - Un retour annule chaque paiement fait par le mouvement sortant, avec votre motif, et une facture qu'il a payée est de nouveau due ; les deux mouvements sont mis de côté comme paiement revenu et se nomment l'un l'autre. Rouvrir l'un rouvre les deux ; les paiements restent annulés.
 - Un mouvement rattaché à un paiement déclaré n'enregistre rien de nouveau : le paiement a déjà réglé ses factures. Deux paiements déclarés du même montant sont tous deux affichés et aucun n'est choisi pour vous. **Détacher** rouvre le mouvement, avec une raison qui reste enregistrée ; le paiement garde ses factures.
 - Une facture ou un remboursement dont le numéro figure dans le libellé de la banque est déjà choisi à l'ouverture du mouvement : vérifiez le montant avant de confirmer. Si seul le montant correspond, la mention **Proposé** l'indique et le choix vous revient.
 - Le mouvement d'un remboursement n'enregistre rien de nouveau non plus : le remboursement est déjà enregistré sur l'avoir, et lui-même, ou l'une de ses parts, doit être confirmé pour ce montant. L'annulation rouvre le mouvement avec une raison ; le remboursement reste.
-- Payer une facture ou annuler ce paiement demande **Enregistrer les paiements aux membres** ; rapprocher l'argent reçu ou enregistrer le paiement d'un client demande **Émettre les factures et rapprocher les paiements**.
+- Payer une facture ou annuler ce paiement demande **Enregistrer les paiements aux membres** ; rapprocher l'argent reçu ou enregistrer le paiement d'un client demande **Émettre les factures et rapprocher les paiements**. Comptabiliser ou annuler une charge demande aussi **Enregistrer les paiements aux membres** ; un produit et les frais retenus d'un versement demandent **Émettre les factures et rapprocher les paiements**. Seul un mouvement dans la monnaie de votre entreprise peut être comptabilisé en charge ou en produit.
 - Le remboursement d'un fournisseur prend le plus petit des deux montants : ce qui reste du mouvement ou ce qui reste de l'avoir. Un mouvement plus grand reste ouvert avec le reste, pour un autre avoir du même fournisseur. Aucune charge ni TVA n'est comptabilisée : l'avoir l'a déjà fait. Pour revenir en arrière, touchez le mouvement, puis **Annuler le remboursement** si une partie est encore ouverte, et dites pourquoi : le fournisseur doit de nouveau le montant. Dans une période comptable clôturée, ni l'un ni l'autre n'est possible. Les deux demandent **Enregistrer les paiements aux membres**.
 
 <!-- anchor: user.money.use.catalogue -->
@@ -936,7 +944,7 @@ Tout ce qu'un client achète pour utiliser l'entreprise figure sur une seule pag
 
 **Public:** Administrateur·rice · Propriétaire
 
-Les catégories sous lesquelles une dépense, un justificatif ou une facture fournisseur est classé forment la liste propre de l’entreprise, avec ses propres mots. Une entreprise commence avec quatre : Café et cuisine, Fournitures, Équipement et Autre.
+Les catégories sous lesquelles une dépense, un justificatif ou une facture fournisseur est classé forment la liste propre de l’entreprise, avec ses propres mots. Une entreprise commence avec sept : Café et cuisine, Fournitures, Équipement, Loyer, Abonnements, Frais bancaires et Autre.
 
 **Étapes**
 
@@ -1140,6 +1148,31 @@ Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utili
 - Chaque partie met fin au lien avec **Mettre fin au lien**. Ses données, les messages depuis la fiche et la liste de ce qui est loué s’arrêtent alors. Vos fiches et vos documents restent.
 
 **Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Accès par compte d'un client facturé](help:user.money.customers.access)
+
+<!-- anchor: user.money.invoices.linked -->
+### Envoyer une facture directement à une entreprise liée
+
+**Public:** Administrateur·rice · Propriétaire
+
+Votre client est une entreprise liée, et votre facture doit y arriver sans passer par un PDF. Il vous faut le droit d'émettre des factures, et le lien doit être confirmé.
+
+**Étapes**
+
+1. Préparez la facture ou l'avoir comme d'habitude, jusqu'à la dernière étape avant l'émission.
+2. Regardez la ligne cochée **Va directement à** avec le nom de l'entreprise. Laissez-la cochée pour remettre la facture ; décochez-la pour l'envoyer vous-même.
+3. Émettez la facture. Elle est remise aussitôt après, et l'application affiche **Remise à** avec le nom de l'entreprise.
+4. Ouvrez la facture plus tard pour savoir où elle en est : **Remise à** avec le nom et le jour, ou **Non remise** avec **Renvoyer**.
+
+**Bon à savoir**
+
+- **Non remise.** La facture est émise et reste telle quelle ; seul le chemin vers l'autre entreprise n'a pas abouti, ou la ligne a été décochée. **Renvoyer** la remet ; quel que soit le nombre d'envois, l'autre entreprise ne l'a qu'une fois.
+- **Pas de factures reçues là-bas.** Si l'autre entreprise ne tient pas ses achats dans DesKilo, l'application dit qu'elle ne reçoit pas de factures ici. Envoyez le PDF comme avant.
+- **Une facture plus ancienne.** Une facture émise avant la confirmation du lien ne part pas d'elle-même. Ouvrez-la, choisissez **Plus**, puis **Envoyer à** avec le nom de l'entreprise.
+- **Plusieurs factures à la fois.** Chaque client a sa propre ligne, et les factures sont remises l'une après l'autre. Celles qui n'ont pas été remises sont nommées.
+- Vous voyez que la facture a été remise, et rien d'autre : si l'autre entreprise l'a lue, approuvée ou payée, c'est elle qui vous le dit.
+- La ligne manque tant que le lien attend sa réponse, et pour un client lié à plus d'une entreprise. Une facture annulée ne peut pas être envoyée.
+
+**Voir aussi:** [Travailler avec une entreprise liée](help:user.money.customers.link) · [Une facture client sans mois](help:user.money.invoices.standalone)
 
 <!-- anchor: user.money.invoices.standalone -->
 ### Une facture client sans mois
@@ -2001,13 +2034,14 @@ Vous appartenez à plusieurs espaces et vous voulez toutes vos factures, vos pai
 
 **Étapes**
 
-1. Ouvrez [Mes finances](app:/money), choisissez **Paiements** ou **Factures**, et touchez **Ouvrir pour** votre espace sur la carte **Vos finances dans tous vos espaces**.
-2. Choisissez un onglet : **À payer**, **Payées**, **Paiements** ou **Rappels**.
-3. Si vous appartenez à plusieurs espaces, filtrez par espace en haut.
+1. Ouvrez [Mes finances](app:/me/data?view=finances) dans Moi : elles se trouvent sur la page **Mes données**, qui s'ouvre depuis votre photo. Depuis les finances d'un espace, la carte **Vos finances dans tous vos espaces** y mène aussi.
+2. Choisissez **À payer**, **Payées**, **Paiements** ou **Rappels**.
+3. Si vous appartenez à plusieurs entreprises, touchez-en une sur la même ligne pour ne voir que ses documents. La période et le type de document se trouvent au-dessus, au bout de la ligne.
+4. Touchez une facture pour l'ouvrir dans son entreprise. **Payer** sert à la régler en ligne ; dans son menu à trois points, **J’ai payé** signale que vous l'avez payée autrement.
 
 **Bon à savoir**
 
-- **À payer** affiche « Rien à payer — vous êtes à jour » quand vous ne devez rien.
+- **À payer** met en premier ce qui est en retard, puis ce qui reste à payer. « Rien à payer — vous êtes à jour » s'affiche quand vous ne devez rien.
 - **Rappels** liste les rappels que vous avez reçus, avec leur niveau.
 - L'historique complet, l'usage et les autres serveurs sont accessibles depuis le même écran.
 - Une facture encore à payer affiche **Référence à indiquer** : la référence imprimée sur la facture, fixée à son émission. Copiez-la avec le bouton de copie et indiquez-la dans votre virement, pour que l'entreprise retrouve votre paiement sur son relevé. Une facture plus ancienne, ou venant d'un serveur qui ne la donne pas, n'en affiche aucune.
@@ -2024,18 +2058,18 @@ Une entreprise qui vous facture peut vous remettre un code, pour que vous lisiez
 
 **Étapes**
 
-1. Ouvrez [Mes finances](app:/money) et, sous **À payer**, choisissez **Utiliser un code de facturation**.
+1. Ouvrez [Mes finances](app:/me/data?view=finances), touchez les trois points en haut et choisissez **Utiliser un code de facturation**.
 2. Saisissez le code et choisissez **Vérifier le code**. Vous voyez quelle entreprise vous invite et à quel nom ses factures sont établies.
 3. Choisissez **Accepter**. Les factures apparaissent sous **Facturé en tant que client**.
 
 **Bon à savoir**
 
-- Une carte par entreprise et par débiteur : une personne qui achète pour elle-même et pour une entreprise a deux cartes, et deux débiteurs d'une même entreprise ne sont jamais additionnés. Les montants de devises différentes ne le sont pas non plus.
+- Les factures sont listées par entreprise et par débiteur : une personne qui achète pour elle-même et pour une entreprise a deux listes, et deux débiteurs d'une même entreprise ne sont jamais additionnés. Les montants de devises différentes ne le sont pas non plus.
 - Ces factures ne sont pas comptées avec ce que vous devez en tant que membre, et ne figurent ni dans vos listes de membre ni dans vos exports.
 - Un code inutilisable (erroné, expiré, retiré ou déjà pris par un autre compte) reçoit toujours la même réponse : demandez-en un nouveau à l'entreprise.
 - Accepter ne fait pas de vous un membre de l'entreprise. L'entreprise peut mettre fin à l'accès, et vous aussi ; rien n'est effacé à la fin.
-- Si vous avez payé, choisissez **Déclarer comme payé** sur la carte et confirmez : ses factures ouvertes sont déclarées payées pour ce débiteur, et l'entreprise confirme le paiement. Si l'entreprise refuse, la raison s'affiche et rien n'est enregistré ; si la réponse se perd, déclarez à nouveau.
-- Pour payer en ligne, choisissez **Payer** sur la carte et confirmez : le paiement s'ouvre pour ce débiteur au montant que ses factures ouvertes doivent encore, chez le prestataire de paiement de l'entreprise. Si l'entreprise ne prend pas de paiements en ligne, cela vous est dit ; un paiement interrompu peut être repris depuis les mêmes factures.
+- Si vous avez payé, choisissez **Déclarer comme payé** à côté du débiteur et confirmez : les factures ouvertes sont déclarées payées pour ce débiteur, et l'entreprise confirme le paiement. Si l'entreprise refuse, la raison s'affiche et rien n'est enregistré ; si la réponse se perd, déclarez à nouveau.
+- Pour payer en ligne, choisissez **Payer** à côté du débiteur et confirmez : le paiement s'ouvre pour ce débiteur au montant que ses factures ouvertes doivent encore, chez le prestataire de paiement de l'entreprise. Si l'entreprise ne prend pas de paiements en ligne, cela vous est dit ; un paiement interrompu peut être repris depuis les mêmes factures.
 
 **Voir aussi:** [Vos finances dans tous vos espaces](help:user.money.finances)
 
@@ -2044,12 +2078,12 @@ Une entreprise qui vous facture peut vous remettre un code, pour que vous lisiez
 
 **Public:** Membre
 
-Une entreprise vous a émis des factures qui n'appartiennent à aucun mois. Elles se règlent ensemble, à part.
+Une entreprise vous a émis des factures qui n'appartiennent à aucun mois. Réglez chacune avec son propre bouton **Payer**, ou plusieurs ensemble.
 
 **Étapes**
 
-1. Ouvrez [Mes finances](app:/money) et cochez les factures sans mois à payer. Elles relèvent d'une seule entreprise et d'une seule devise.
-2. Une barre indique combien vous en avez cochées et leur total. Choisissez **Payer** pour payer en ligne, ou **J’ai payé** si vous avez déjà payé autrement.
+1. Ouvrez [Mes finances](app:/me/data?view=finances) et cochez les factures sans mois que vous voulez payer ensemble. Elles relèvent d'une seule entreprise et d'une seule devise.
+2. La page indique combien vous en avez cochées et leur total : à côté de la liste sur un grand écran, en dessous sur un téléphone. Choisissez **Payer** pour payer en ligne, ou **J’ai payé** si vous avez déjà payé autrement.
 3. La confirmation liste les factures et un seul total. Confirmez : un paiement en ligne s'ouvre, ou une seule déclaration est envoyée.
 
 **Bon à savoir**
@@ -2063,25 +2097,25 @@ Une entreprise vous a émis des factures qui n'appartiennent à aucun mois. Elle
 **Voir aussi:** [Vos finances entre espaces](help:user.money.finances)
 
 <!-- anchor: user.money.businesses -->
-### Vos activités en un coup d'œil
+### Vos entreprises en un coup d'œil
 
 **Public:** Administrateur·rice · Propriétaire
 
-Vous dirigez ou gérez une ou plusieurs activités et vous voulez voir, depuis Moi, ce que chacune doit encore recevoir et ce que chacune doit payer.
+Vous dirigez ou gérez une ou plusieurs entreprises et vous voulez voir, depuis Moi, ce que chacune doit encore recevoir et ce que chacune doit payer.
 
 **Étapes**
 
-1. Ouvrez [Mes finances](app:/money). Si vous pouvez lire les finances d'une activité, un sélecteur en haut propose **Personnel** et **Mes activités**.
-2. Choisissez **Mes activités**. Chaque activité a une carte avec un bloc par devise : **À encaisser**, **Déclaré, en attente de confirmation**, **Reçu, pas encore rapproché** et **En attente d'approbation**.
-3. Touchez un montant pour voir les factures qui le composent, **Afficher plus** s'il y en a davantage, et touchez une facture pour l'ouvrir dans son activité.
+1. Ouvrez [Mes finances](app:/me/data?view=finances) dans Moi.
+2. Choisissez **Mes entreprises**, à côté de **Rappels**. Ce choix apparaît si vous pouvez lire les finances d'une entreprise. Chaque entreprise a une carte avec un bloc par devise : **À encaisser**, **Déclaré, en attente de confirmation**, **Reçu, pas encore rapproché** et **En attente d'approbation**.
+3. Touchez un montant pour voir les factures qui le composent, **Afficher plus** s'il y en a davantage, et touchez une facture pour l'ouvrir dans son entreprise.
 4. Sous **À payer**, **Fournisseurs** et **Notes de frais dues aux membres** sont listés à part ; touchez l'un ou l'autre pour voir les obligations qui le composent.
 
 **Bon à savoir**
 
-- Les devises ne sont jamais additionnées, et rien n'est compensé avec ce que l'activité doit. Un remboursement dû aux clients (**Remboursements dus aux clients**) est une ligne à part.
+- Les devises ne sont jamais additionnées, et rien n'est compensé avec ce que l'entreprise doit. Un remboursement dû aux clients (**Remboursements dus aux clients**) est une ligne à part.
 - Un montant à payer mis en attente fait partie de ce qui reste, il ne s'y ajoute pas.
-- Une activité qui n'a pas pu être lue le dit, avec **Réessayer** ; cela ne veut pas dire que rien n'est dû. Une activité dont vous ne pouvez pas lire les finances n'apparaît pas.
-- Être client d'une activité ne donne aucun accès à ses chiffres. Ouvrir une ligne vous amène seulement à l'activité : ce que vous pouvez y faire dépend de votre rôle.
+- Une entreprise qui n'a pas pu être lue le dit, avec **Réessayer** ; cela ne veut pas dire que rien n'est dû. Une entreprise dont vous ne pouvez pas lire les finances n'apparaît pas.
+- Être client d'une entreprise ne donne aucun accès à ses chiffres. Ouvrir une ligne vous amène seulement à l'entreprise : ce que vous pouvez y faire dépend de votre rôle.
 
 **Voir aussi:** [Vos finances dans tous vos espaces](help:user.money.finances)
 

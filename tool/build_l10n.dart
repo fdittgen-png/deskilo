@@ -51,7 +51,8 @@ Future<void> main() async {
 /// it is when that is not 0.
 Future<int> buildL10n(File file, {required Future<int> Function() generate}) async {
   final code = await generate();
-  if (code == 0) file.writeAsStringSync(withLoadingPart(file.readAsStringSync()));
+  // on Windows the generator ends its lines as Windows does
+  if (code == 0) file.writeAsStringSync(withLoadingPart(file.readAsStringSync().replaceAll('\r\n', '\n')));
   return code;
 }
 

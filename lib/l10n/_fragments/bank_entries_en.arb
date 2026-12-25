@@ -1,0 +1,130 @@
+{
+  "@@locale": "en",
+  "bankLineBookedAs": "Booked as {what}",
+  "@bankLineBookedAs": {
+    "description": "Where a bank movement stands that was booked without a bill or an invoice; {what} is the name of its category, or that it is an income.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankEntryIncome": "Interest or other income",
+  "@bankEntryIncome": {
+    "description": "What money received on the bank account is that no customer owed: interest, for example."
+  },
+  "bankLineToClarify": "To clarify: {note}",
+  "@bankLineToClarify": {
+    "description": "An open bank movement nobody can explain yet, in the list, with the note a person typed.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "bankNotInvoice": "Not an invoice",
+  "@bankNotInvoice": {
+    "description": "Under a bank movement: opens what else it can be, such as a cost of the bank, interest, a payment without an invoice, or set aside. Also the title of that page."
+  },
+  "bankEndsCost": "Bank charge or other cost",
+  "@bankEndsCost": {
+    "description": "What money out of the bank account was that no bill stands for."
+  },
+  "bankEndsBook": "Book {amount} as {what}",
+  "@bankEndsBook": {
+    "description": "The button that books what is left of a bank movement; {amount} arrives formatted, {what} is the name of its category, or that it is an income.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankEndsIncomeVat": "An income with VAT needs an invoice.",
+  "@bankEndsIncomeVat": {
+    "description": "Beside interest booked from the bank: this way takes no VAT."
+  },
+  "bankEndsOther": "Or it is something else",
+  "@bankEndsOther": {
+    "description": "Heading over the other things a bank movement can be."
+  },
+  "bankEndsSecondPerson": "A second person must approve a cost of this amount. Nothing was booked. Record it as a bill: a bill can wait for its approval.",
+  "@bankEndsSecondPerson": {
+    "description": "Why a cost was not booked from the bank movement, and what to do instead."
+  },
+  "bankEntryUndoTooltip": "Undo {what}",
+  "@bankEntryUndoTooltip": {
+    "description": "Tooltip of the undo button beside what was booked from a bank movement; {what} is the name of its category, or that it is an income.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankEntryUndoTitle": "Undo {amount} as {what}?",
+  "@bankEntryUndoTitle": {
+    "description": "Title of the page that asks why a cost or an income booked from a bank movement is undone; {amount} arrives formatted, {what} is the name of its category, or that it is an income.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankEntryUndoBody": "A counter-entry of the same day takes it out of the books, and the movement is to do again. Both entries and the reason stay on record.",
+  "@bankEntryUndoBody": {
+    "description": "What undoing a cost or an income booked from a bank movement does."
+  },
+  "bankEntryUndoReasonRequired": "Say why it is undone.",
+  "@bankEntryUndoReasonRequired": {
+    "description": "Under the reason when none was given for undoing what was booked from a bank movement."
+  },
+  "bankEntryUndone": "Undone. The movement is to do again.",
+  "@bankEntryUndone": {
+    "description": "Said after what was booked from a bank movement was undone."
+  },
+  "refusalBankFeeNeeded": "The payments or the income of this movement need this fee: undo one of them first. Nothing was changed.",
+  "@refusalBankFeeNeeded": {
+    "description": "Refusal DKB04 when the fee the bank kept of money in is undone while payments or an income of the same movement use its amount."
+  },
+  "bankLastTime": "As last time ({day}): {what}",
+  "@bankLastTime": {
+    "description": "On an open bank movement: what an equal one was booked or set aside as; {day} arrives formatted, {what} is its category, that it was an income, or the kind it was set aside as.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankLastTimeRetired": "Last time ({day}): {what}. This category is no longer in use: choose another one.",
+  "@bankLastTimeRetired": {
+    "description": "On an open bank movement when the category of the equal one is retired; {day} arrives formatted, {what} is the name of the category.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankLastTimeSetAside": "Set aside {amount} as {what}",
+  "@bankLastTimeSetAside": {
+    "description": "The button that sets a bank movement aside as an equal one was last time; {amount} arrives formatted, {what} is the kind, such as Tax or Private.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  }
+}

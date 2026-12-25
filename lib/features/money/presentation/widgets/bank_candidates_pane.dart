@@ -25,8 +25,8 @@ class BankCandidatesPane extends StatelessWidget {
   /// The open invoices of the business.
   final List<OpenInvoice> open;
 
-  /// Opens the review with what was pressed; null while a decision is sent.
-  final void Function({String? proposed, SupplierRefund? credit})? onDecide;
+  /// Opens the review with what was pressed, or with [ends] the ends that are no invoice; null while a decision is sent.
+  final void Function({String? proposed, SupplierRefund? credit, bool ends})? onDecide;
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +53,7 @@ class BankCandidatesPane extends StatelessWidget {
             key: const ValueKey('bank-other-end'),
             leading: const Icon(Icons.more_horiz),
             title: Text(l10n.bankChooseOtherEnd),
-            onTap: decide,
+            onTap: decide == null ? null : () => decide(ends: true),
           ),
         // The payments customers declared of its amount, before any invoice.
         for (final p in item.line.declaredCandidates)

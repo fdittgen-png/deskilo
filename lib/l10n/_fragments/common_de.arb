@@ -1,5 +1,4 @@
 {
-  "titleAndBody": "{title}. {body}",
   "commaPair": "{first}, {second}",
   "valueInParens": "{value} ({note})",
   "titleDashDetail": "{first} — {second}",

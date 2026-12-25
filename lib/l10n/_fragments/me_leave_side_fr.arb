@@ -6,5 +6,27 @@
         "type": "String"
       }
     }
+  },
+  "meLeavePlace": "{sides, plural, =0{Quitter {name}} one{Quitter ce lieu} other{Quitter {name}}}",
+  "@meLeavePlace": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meLeaveTestPlace": "{sides, plural, =0{Quitter {name} (Entreprise de test)} one{Quitter ce lieu} other{Quitter {name} (Entreprise de test)}}",
+  "@meLeaveTestPlace": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

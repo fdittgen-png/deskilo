@@ -1,28 +1,22 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #2557 C4 — Me › Finances, one document at a time. A wide window reads
-// the documents as rows: document and period, issuing workspace, document
-// state and payment state, amount, Open and Export. A phone reads compact
-// cards: the document and its date, then workspace, state and amount, with
-// Open dominant and Export beside it. Never a horizontally scrolling
-// accounting table. Document state and payment state are separate facts:
-// an issued invoice can be unpaid, a credit note can be refunded. Export
-// writes that one document's line to a CSV file — never a payment and
-// never a delivery confirmation. C5: a compact card hides its amount (the
-// currency stays) until its reveal action shows it.
+// #2557 C4 — one document of mine as an entry of Me: its number and its amount, the business it comes from and when it is
+// due, then what it is and where it stands. Document state and payment state are separate facts: an issued invoice can be
+// unpaid, a credit note can be refunded. A tap opens it in its business; what can be paid has a box to select it by and,
+// where there is room, its Pay. Export writes that one document's line to a CSV file — never a payment and never a delivery
+// confirmation. C5: on a phone its amount waits (the currency stays) until its reveal action shows it.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_radius.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/status_colors.dart';
 import '../../../../core/time/business_day.dart';
-import '../../../../core/ui/adaptive/window_class.dart';
-import '../../../../core/ui/kit/read_only_chip.dart';
+import '../../../../core/ui/me_kit/me_entry.dart';
+import '../../../../core/ui/me_kit/me_face.dart';
+import '../../../../core/ui/me_kit/me_menu.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../../core/ui/private_value.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/finance_overview.dart';
@@ -33,7 +27,6 @@ import 'dev_label.dart';
 import 'finance_claim_state.dart';
 import 'finance_reference_row.dart';
 import 'invoice_group_sheet.dart';
-import 'own_finance_export_menu.dart';
 
 /// The payment state, as the server derived it. A credit note nothing was
 /// matched to is not an unpaid debt of mine: it is a credit not used yet.
@@ -49,383 +42,255 @@ String financePaymentStateText(AppLocalizations l10n, FinanceInvoice invoice) =>
       FinanceState.closed => l10n.financesStateClosed,
     };
 
-/// The amount a document shows: what remains while owed, else its face.
-int _shownAmount(FinanceInvoice i) =>
-    i.state.owed ? i.remainingCents : i.totalCents;
+/// What the page does when one of its documents asks for it.
+typedef FinanceActs = ({
+  ValueChanged<FinanceInvoice> open,
+  ValueChanged<FinanceInvoice> export,
+  ValueChanged<FinanceSelection> pay,
+  ValueChanged<FinanceSelection> declare,
 
-/// The documents of one list, as rows or as cards by the width they get.
-class FinanceDocumentList extends StatelessWidget {
-  const FinanceDocumentList({
-    super.key,
-    required this.invoices,
-    required this.documents,
-    required this.now,
-    required this.onOpen,
-    this.isDev = false,
-  });
+  /// Whether a payment is on its way: no other is started meanwhile.
+  bool busy,
+});
 
-  final List<FinanceInvoice> invoices;
-
-  /// Opens a document in its own workspace (the screen decides how).
-  final ValueChanged<FinanceInvoice> onOpen;
-
-  /// The overview the documents come from: a document's Export carries its
-  /// coverage (a host that did not answer is noted inside the file).
-  final FinanceOverview documents;
-  final DateTime now;
-
-  /// Development documents: tinted and labelled DEV.
-  final bool isDev;
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) {
-      final wide = WindowClass.ofWidth(box.maxWidth).atLeast(WindowClass.expanded);
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (wide && invoices.isNotEmpty) const _RowsHeader(),
-          // Keyed by the qualified id: two hosts' equal local ids in
-          // different workspaces are two documents (#2557 C5).
-          for (final invoice in invoices)
-            KeyedSubtree(
-              key: ValueKey((invoice.networkId, invoice.id)),
-              child: _FinanceDocument(
-                invoice: invoice,
-                documents: documents,
-                now: now,
-                isDev: isDev,
-                wide: wide,
-                onOpen: onOpen,
-              ),
-            ),
-        ],
-      );
-    },
-  );
+/// The day something happened, for the time column of an entry under the heading of its month: its number, its weekday.
+({String from, String to}) financeDayOf(AppFormat format, DateTime at) {
+  final day = format.wall(at);
+  return (from: format.dates(DateShape.day).format(day), to: format.dates(DateShape.weekday).format(day));
 }
 
-class _RowsHeader extends StatelessWidget {
-  const _RowsHeader();
+/// The amount of an entry. On a phone, which is read where others can see it, it waits until it is asked for, with its
+/// currency in sight.
+class FinanceAmount extends StatelessWidget {
+  const FinanceAmount(this.cents, {super.key, required this.currency, required this.id, required this.hides});
+
+  final int cents;
+  final String currency;
+
+  /// What the key of its reveal ends with.
+  final String id;
+  final bool hides;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final style = theme.textTheme.labelMedium?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-    );
-    return Padding(
-      key: const ValueKey('finances-rows-header'),
-      padding: const EdgeInsets.only(
-        left: AppSpacing.md,
-        right: AppSpacing.md,
-        bottom: AppSpacing.sm,
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            flex: 3,
-            child: Text(l10n.financesColumnDocument, style: style),
-          ),
-          Expanded(
-            flex: 3,
-            child: Text(l10n.financesColumnWorkspace, style: style),
-          ),
-          Expanded(
-            flex: 4,
-            child: Text(l10n.financesColumnState, style: style),
-          ),
-          Expanded(
-            flex: 2,
-            child: Text(
-              l10n.financesColumnAmount,
-              textAlign: TextAlign.end,
-              style: style,
-            ),
-          ),
-          const SizedBox(width: _actionsWidth),
-        ],
-      ),
-    );
-  }
-}
-
-/// The room Open, Export and Add to a group take at the end of a row.
-const double _actionsWidth = 240;
-
-class _FinanceDocument extends ConsumerWidget {
-  const _FinanceDocument({
-    required this.invoice,
-    required this.documents,
-    required this.now,
-    required this.isDev,
-    required this.wide,
-    required this.onOpen,
-  });
-
-  final FinanceInvoice invoice;
-  final FinanceOverview documents;
-  final DateTime now;
-  final bool isDev;
-  final bool wide;
-  final ValueChanged<FinanceInvoice> onOpen;
-
-  /// When it is due (or how late), while owed; else the day it was issued.
-  Widget _period(
-    BuildContext context, {
-    required bool overdue,
-    required TextStyle? muted,
-  }) {
-    final theme = Theme.of(context);
-    final format = personalFormatOf(context).dates(DateShape.date);
-    final due = invoice.dueOn;
-    return invoice.state.owed && due != null
-        ? Text(
-            financeDueText(context.l10n, invoice, format.format(due), now),
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: overdue
-                  ? theme.colorScheme.error
-                  : theme.colorScheme.onSurfaceVariant,
-            ),
-          )
-        : Text(
-            format.format(personalFormatOf(context).wall(invoice.issuedAt)),
-            style: muted,
-          );
-  }
-
-  Future<void> _export(BuildContext context, WidgetRef ref) =>
-      OwnFinanceExportMenu.export(
-        context,
-        ref,
-        documents: documents.where(
-          (i) => i.id == invoice.id && i.networkId == invoice.networkId,
-        ),
-        label: '${invoice.workspaceName} ${invoice.number}',
-      );
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final overdue = invoice.overdueAt(now);
-    final devTone = AppEnvironmentColors.developmentOf(theme.brightness);
-    final muted = theme.textTheme.bodySmall?.copyWith(
-      color: scheme.onSurfaceVariant,
-    );
-    final period = _period(context, overdue: overdue, muted: muted);
-    final workspace = isDev
-        ? DevLabel(name: invoice.workspaceName, small: true)
-        : Text(
-            invoice.workspaceName,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: muted,
-          );
-    final states = Wrap(
-      spacing: 6,
-      runSpacing: 4,
-      children: [
-        _StateChip(
-          invoice.isCreditNote
-              ? l10n.financesTypeCreditNote
-              : l10n.invoicePdfTitle,
-        ),
-        _StateChip(financePaymentStateText(l10n, invoice)),
-        if (invoice.reminderCount > 0 && invoice.state.owed)
-          _StateChip(l10n.financesRemindedTimes(invoice.reminderCount)),
-        FinanceClaimState(invoice),
-      ],
-    );
     final amount = Text(
-      personalFormatOf(context)
-          .moneyNamed(invoice.currency)
-          .formatMinor(_shownAmount(invoice)),
-      textAlign: TextAlign.end,
-      style: theme.textTheme.titleSmall?.strong.copyWith(
-        color: overdue ? scheme.error : null,
+      personalFormatOf(context).moneyNamed(currency).formatMinor(cents),
+      style: Theme.of(context).textTheme.titleMedium
+          ?.copyWith(color: MeTokens.of(context).text, fontFeatures: const [FontFeature.tabularFigures()])
+          .meSelected,
+    );
+    return hides
+        ? PrivateValue(
+            revealKey: ValueKey('finances-amount-$id'),
+            maskedText: l10n.financesAmountMasked(currency),
+            hiddenLabel: l10n.financesAmountHidden,
+            showLabel: l10n.financesShowAmount,
+            hideLabel: l10n.financesHideAmount,
+            inLine: true,
+            child: amount,
+          )
+        : amount;
+  }
+}
+
+/// The colour of a business of mine; a development space's documents wear that of test data, never one of a business.
+Color financeHueOf(BuildContext context, String workspaceId, {required bool isTest}) => isTest
+    ? AppEnvironmentColors.developmentOf(Theme.of(context).brightness)
+    : MeTokens.of(context).sourceHueOf(workspaceId);
+
+class FinanceDocumentEntry extends ConsumerWidget {
+  const FinanceDocumentEntry({
+    super.key,
+    required this.invoice,
+    required this.now,
+    required this.acts,
+    required this.roomy,
+    this.isTest = false,
+    this.dated = false,
+  });
+
+  final FinanceInvoice invoice;
+  final DateTime now;
+  final FinanceActs acts;
+
+  /// Whether the window has room for what a phone keeps in the menu, and is not read over a shoulder.
+  final bool roomy;
+
+  /// A development space's document: labelled DEV.
+  final bool isTest;
+
+  /// Whether it stands under its month, with its day before it.
+  final bool dated;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n, hue = financeHueOf(context, invoice.workspaceId, isTest: isTest);
+    final selection = ref.watch(financeSelectionControllerProvider);
+    final selectable = FinanceSelection.selectable(invoice), held = selectable && selection.holds(invoice);
+    final day = dated ? financeDayOf(personalFormatOf(context), invoice.issuedAt) : null;
+    final waits = invoice.inPayment || invoice.paymentReceived || (invoice.state.owed && !invoice.toPay && !invoice.isCreditNote);
+    return KeyedSubtree(
+      key: ValueKey('finances-invoice-${invoice.id}'),
+      child: MeEntry(
+        key: ValueKey('finances-open-${invoice.id}'),
+        title: invoice.number,
+        hue: hue,
+        standing: waits ? MeStanding.waiting : MeStanding.settled,
+        open: held,
+        from: day?.from,
+        to: day?.to,
+        face: day != null
+            ? null
+            : SizedBox.square(
+                dimension: MeLayout.minTarget,
+                child: selectable
+                    ? _tick(ref, held: held, joins: held || selection.accepts(invoice), l10n: l10n)
+                    : Center(child: MeFace.sign(_sign(waits), hue: hue)),
+              ),
+        // what remains while it is owed, else its face
+        corner: FinanceAmount(
+          invoice.state.owed ? invoice.remainingCents : invoice.totalCents,
+          currency: invoice.currency,
+          id: invoice.id,
+          hides: !roomy,
+        ),
+        lines: [
+          _whereAndWhen(context),
+          Text(
+            [
+              if (invoice.isCreditNote) l10n.financesTypeCreditNote else l10n.invoicePdfTitle,
+              financePaymentStateText(l10n, invoice),
+              if (invoice.reminderCount > 0 && invoice.state.owed) l10n.financesRemindedTimes(invoice.reminderCount),
+            ].join(' · '),
+          ),
+          FinanceClaimState(invoice),
+          FinanceReferenceRow(invoice),
+        ],
+        button: _acts(context, ref, selectable: selectable),
+        onTap: invoice.target == null ? null : () => acts.open(invoice),
       ),
     );
-    final number = Text(
-      invoice.number,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      style: theme.textTheme.titleSmall,
-    );
-    final export = IconButton(
-      key: ValueKey('finances-export-${invoice.id}'),
-      tooltip: l10n.financesExportDocument,
-      icon: const Icon(Icons.download_outlined),
-      onPressed: invoice.target == null ? null : () => _export(context, ref),
-    );
-    final Widget body = wide
-        ? Row(
-            children: [
-              _SelectBox(invoice),
-              Expanded(
-                flex: 3,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [number, period, FinanceReferenceRow(invoice)],
-                ),
-              ),
-              Expanded(flex: 3, child: workspace),
-              Expanded(flex: 4, child: states),
-              Expanded(flex: 2, child: amount),
-              SizedBox(
-                width: _actionsWidth,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    FilledButton.tonal(
-                      key: ValueKey('finances-open-${invoice.id}'),
-                      onPressed: invoice.target == null ? null : () => onOpen(invoice),
-                      child: Text(l10n.financesOpenDocument),
-                    ),
-                    export,
-                    _GroupButton(invoice),
-                  ],
-                ),
-              ),
-            ],
-          )
-        : InkWell(
-            key: ValueKey('finances-open-${invoice.id}'),
-            onTap: invoice.target == null ? null : () => onOpen(invoice),
-            child: Padding(
-              padding: const EdgeInsets.only(
-                left: AppSpacing.md,
-                top: AppSpacing.md,
-                bottom: AppSpacing.md,
-              ),
-              child: Row(
-                children: [
-                  _SelectBox(invoice),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        number,
-                        period,
-                        Padding(
-                          padding: const EdgeInsets.only(
-                            top: AppSpacing.xxs,
-                            bottom: AppSpacing.xs,
-                          ),
-                          child: workspace,
-                        ),
-                        states,
-                        FinanceReferenceRow(invoice),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  _CardAmount(invoice, amount),
-                  export,
-                  _GroupButton(invoice),
-                ],
-              ),
-            ),
-          );
-    return Card(
-      key: ValueKey('finances-invoice-${invoice.id}'),
-      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
-      clipBehavior: Clip.antiAlias,
-      color: isDev ? devTone.withValues(alpha: .10) : null,
-      shape: isDev
-          ? RoundedRectangleBorder(
-              borderRadius: AppRadius.lgAll,
-              side: BorderSide(color: devTone.withValues(alpha: .55)),
-            )
-          : null,
-      child: wide
-          ? Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md,
-                vertical: AppSpacing.sm,
-              ),
-              child: body,
-            )
-          : body,
-    );
   }
-}
 
-/// #3556 (1b) — a payable invoice is selected for a payment; one of
-/// another business or currency than the selection cannot join it.
-class _SelectBox extends ConsumerWidget {
-  const _SelectBox(this.invoice);
-
-  final FinanceInvoice invoice;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    if (!FinanceSelection.selectable(invoice)) return const SizedBox.shrink();
-    final selection = ref.watch(financeSelectionControllerProvider);
-    final held = selection.holds(invoice);
-    return Checkbox(
+  /// The box that puts the invoice into the selection. One of another business or currency than the selection cannot join
+  /// it: a tap says so, and does not open the invoice.
+  Widget _tick(WidgetRef ref, {required bool held, required bool joins, required AppLocalizations l10n}) {
+    final box = Checkbox(
       key: ValueKey('finances-select-${invoice.id}'),
-      semanticLabel: context.l10n.financesSelectInvoice(invoice.number),
+      semanticLabel: l10n.financesSelectInvoice(invoice.number),
       value: held,
-      onChanged: held || selection.accepts(invoice)
-          ? (_) => ref
-                .read(financeSelectionControllerProvider.notifier)
-                .toggle(invoice)
-          : null,
+      onChanged: joins ? (_) => ref.read(financeSelectionControllerProvider.notifier).toggle(invoice) : null,
+    );
+    if (joins) return box;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      excludeFromSemantics: true,
+      // recorder-key-exempt: nothing happens here, the tap is only kept from the entry around it
+      onTap: () {},
+      child: Tooltip(message: l10n.financesSelectionHint, triggerMode: TooltipTriggerMode.tap, child: box),
     );
   }
-}
 
-/// #3556 — files the document in my own groups, where its installation can
-/// be told; nothing otherwise.
-class _GroupButton extends ConsumerWidget {
-  const _GroupButton(this.invoice);
+  IconData _sign(bool waits) => invoice.isCreditNote
+      ? Icons.undo_rounded
+      : waits
+      ? MeStanding.waiting.sign!
+      : Icons.receipt_long_outlined;
 
-  final FinanceInvoice invoice;
+  /// Its business, then when it is due, or how late it is, while it is owed; the day it was issued where it has no other.
+  Widget _whereAndWhen(BuildContext context) {
+    final states = MeTokens.of(context).states, format = personalFormatOf(context);
+    final date = format.dates(DateShape.date), due = invoice.dueOn;
+    final when = invoice.state.owed && due != null
+        ? TextSpan(
+            text: financeDueText(context.l10n, invoice, date.format(due), now),
+            style: invoice.overdueAt(now)
+                ? TextStyle(color: states.danger).meSelected
+                : invoice.dueTodayAt(now)
+                ? TextStyle(color: states.warning).meSelected
+                : null,
+          )
+        : dated
+        ? null
+        : TextSpan(text: date.format(format.wall(invoice.issuedAt)));
+    if (isTest) {
+      return Wrap(
+        spacing: MeSpace.s2,
+        children: [
+          DevLabel(name: invoice.workspaceName, small: true),
+          if (when != null) Text.rich(when),
+        ],
+      );
+    }
+    return Text.rich(
+      TextSpan(
+        text: invoice.workspaceName,
+        children: [
+          if (when != null) ...[const TextSpan(text: ' · '), when],
+        ],
+      ),
+    );
+  }
 
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  /// Pay, and behind the three dots what is asked for less often; on a phone all of it.
+  Widget? _acts(BuildContext context, WidgetRef ref, {required bool selectable}) {
+    final l10n = context.l10n, id = invoice.id, alone = FinanceSelection([invoice]);
     final groupRef = ref.watch(invoiceRefResolverProvider)(invoice);
-    if (groupRef == null) return const SizedBox.shrink();
-    return IconButton(
-      key: ValueKey('finances-group-${invoice.id}'),
-      tooltip: context.l10n.financesGroupAdd,
-      icon: const Icon(Icons.create_new_folder_outlined),
-      onPressed: () => showInvoiceGroupSheet(context, invoice, groupRef),
-    );
-  }
-}
-
-class _StateChip extends StatelessWidget {
-  const _StateChip(this.label);
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) =>
-      ReadOnlyChip(label: label, compact: true);
-}
-
-/// #2557 C5 / #2552 XPRIV-01 — a phone is read where others can see it: a
-/// compact card's amount waits to be revealed (the currency stays).
-class _CardAmount extends StatelessWidget {
-  const _CardAmount(this.invoice, this.amount);
-
-  final FinanceInvoice invoice;
-  final Widget amount;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return PrivateValue(
-      revealKey: ValueKey('finances-amount-${invoice.id}'),
-      maskedText: l10n.financesAmountMasked(invoice.currency),
-      hiddenLabel: l10n.financesAmountHidden,
-      showLabel: l10n.financesShowAmount,
-      hideLabel: l10n.financesHideAmount,
-      child: amount,
+    final menu = [
+      if (selectable) ...[
+        if (!roomy)
+          MeMenuEntry<VoidCallback>(
+            key: ValueKey('finances-pay-$id'),
+            value: () => acts.pay(alone),
+            icon: Icons.payments_outlined,
+            enabled: !acts.busy,
+            child: Text(l10n.meNeedsVerbPay),
+          ),
+        MeMenuEntry<VoidCallback>(
+          key: ValueKey('finances-declare-$id'),
+          value: () => acts.declare(alone),
+          icon: Icons.check_circle_outline,
+          enabled: !acts.busy,
+          child: Text(l10n.financesIHavePaid),
+        ),
+      ],
+      // #3556 — files the document in my own groups, where its installation can be told
+      if (groupRef != null)
+        MeMenuEntry<VoidCallback>(
+          key: ValueKey('finances-group-$id'),
+          value: () => showInvoiceGroupSheet(context, invoice, groupRef),
+          icon: Icons.folder_outlined,
+          startsGroup: selectable,
+          child: Text(l10n.financesGroupAdd),
+        ),
+      if (invoice.target != null)
+        MeMenuEntry<VoidCallback>(
+          key: ValueKey('finances-export-$id'),
+          value: () => acts.export(invoice),
+          icon: Icons.download_outlined,
+          startsGroup: selectable && groupRef == null,
+          child: Text(l10n.financesExportDocument),
+        ),
+    ];
+    if (menu.isEmpty) return null;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (roomy && selectable)
+          FilledButton.tonal(
+            key: ValueKey('finances-pay-$id'),
+            onPressed: acts.busy ? null : () => acts.pay(alone),
+            child: Text(l10n.meNeedsVerbPay),
+          ),
+        MeMenuButton<VoidCallback>(
+          key: ValueKey('finances-more-$id'),
+          tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
+          icon: Icons.more_horiz_rounded,
+          entries: menu,
+          onSelected: (act) => act(),
+        ),
+      ],
     );
   }
 }

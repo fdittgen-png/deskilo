@@ -42,7 +42,7 @@ void main() {
     await pumpForm(tester, managed: false);
     expect(find.text('Company (optional)'), findsOneWidget);
     expect(
-      find.text('Applies to your whole account, not to one workspace.'),
+      find.text('Applies to your whole account, not to one business.'),
       findsOneWidget,
     );
     await pumpForm(tester, managed: true);

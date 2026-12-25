@@ -165,8 +165,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Server: own.example'), findsOneWidget);
       // a fact above the entries: none of them, and a tap on it leaves the menu open
+      expect(tester.widget(_key('space-menu-r-favorite')), isA<MenuItemButton>());
       expect(
-        find.ancestor(of: _key('space-menu-r-host'), matching: find.byType(ListTile)),
+        find.ancestor(of: _key('space-menu-r-host'), matching: find.byType(MenuItemButton)),
         findsNothing,
       );
       await tester.tap(_key('space-menu-r-host'), warnIfMissed: false);

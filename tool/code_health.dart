@@ -445,7 +445,7 @@ bool isMeasured(String path) =>
 List<FileHealth> measureTree(String root) {
   final paths = [
     for (final f in Directory(root).listSync(recursive: true).whereType<File>())
-      if (isMeasured(f.path)) f.path.replaceAll(r'\', '/'),
+      if (f.path.replaceAll(r'\', '/') case final path when isMeasured(path)) path,
   ]..sort();
   return [for (final p in paths) measureSource(p, File(p).readAsStringSync())];
 }

@@ -11,8 +11,8 @@ En este capítulo:
 - [Unirse a un espacio](help:user.start.join)
 - [Crear un espacio](help:user.start.create)
 - [Buscar un espacio](help:user.start.find)
-- [Yo: su inicio y sus espacios](help:user.me.home)
-- [Mantener sus espacios en orden](help:user.me.organise)
+- [Yo: su día y sus lugares](help:user.me.home)
+- [Mantener sus lugares en orden](help:user.me.organise)
 - [Perfiles: una cuenta, varios espacios](help:user.profile.profiles)
 - [Orientarse en la app](help:user.start.navigation)
 - [La tarjeta Primeros pasos y los consejos](help:user.start.get-started)
@@ -121,7 +121,7 @@ Quiere saber qué le acompaña de un espacio a otro y por qué la aplicación a 
 - Un espacio guardado en otro servidor necesita una cuenta en ese servidor. Abrirlo cambia de servidor y le pide que inicie sesión allí; su cuenta en el primer servidor queda como está.
 - Cambiar de servidor cierra su sesión, porque su cuenta reside en el servidor que deja.
 
-**Véase también:** [Crear una cuenta o iniciar sesión](help:user.start.account) · [Yo: su inicio y sus espacios](help:user.me.home) · [Su propio servidor](help:user.backend.server)
+**Véase también:** [Crear una cuenta o iniciar sesión](help:user.start.account) · [Yo: su día y sus lugares](help:user.me.home) · [Su propio servidor](help:user.backend.server)
 
 <!-- anchor: user.start.forgot-password -->
 ### Restablecer una contraseña olvidada
@@ -186,7 +186,7 @@ Le han dado un identificador de espacio, un código QR o un mensaje de invitaci�
 
 **Pasos**
 
-1. Inicie sesión y toque **Unirse con un código** en [Yo](app:/me). Desde la pantalla de inicio de sesión, **Unirse con invitación** le lleva allí en cuanto tenga una cuenta.
+1. Inicie sesión, abra [Mis lugares](app:/me/spaces) y elija **Unirse con un código**. Con una cuenta nueva, encontrará **Tengo un código de invitación** en la primera página. Desde la pantalla de inicio de sesión, **Unirse con invitación** le lleva allí en cuanto tenga una cuenta.
 2. En **Bienvenido a DesKilo**, deje seleccionado **Unirse a un espacio**.
 3. Escriba el identificador del espacio en **Código de invitación**, o pegue el mensaje de invitación completo: el identificador se encuentra solo. **Pegar** lo lee del portapapeles y **Escanear código QR** abre la cámara ante un código impreso.
 4. Toque **Revisar invitación**. La tarjeta **Revise antes de unirse** indica el espacio, su servidor, el rol que se ofrece y si un administrador debe aprobar.
@@ -200,7 +200,7 @@ Le han dado un identificador de espacio, un código QR o un mensaje de invitaci�
 - En un navegador la cámara no puede escanear: escriba el identificador o pegue el mensaje.
 - Si la tarjeta indica otro servidor, **Usar este servidor** cambia este dispositivo a ese servidor.
 
-**Véase también:** [El ID del espacio](help:user.workspace.code) · [Yo: su inicio y sus espacios](help:user.me.home)
+**Véase también:** [El ID del espacio](help:user.workspace.code) · [Yo: su día y sus lugares](help:user.me.home)
 
 <!-- anchor: user.start.create -->
 ### Crear un espacio
@@ -213,7 +213,7 @@ Usted lleva un pequeño negocio o dirige una comunidad y quiere un espacio propi
 
 **Pasos**
 
-1. Abra [Crear un espacio](app:/onboarding) desde **Crear un negocio** en [Yo](app:/me).
+1. Abra [Crear un espacio](app:/onboarding), o elija **Crear un negocio** en el menú de los tres puntos de [Mis lugares](app:/me/spaces).
 2. Responda a cada pantalla y toque **Siguiente**. Las partes de abajo dicen qué pregunta cada una; **Atrás** conserva lo que ha introducido.
 3. En la última pantalla, lea lo que se va a crear y toque **Crear espacio**.
 
@@ -286,84 +286,83 @@ Lea el nombre, el lugar, la actividad, su respuesta sobre el IVA, el plano y las
 
 **Público:** Todos
 
-Usted no tiene ningún código pero quisiera encontrar un espacio cercano. Los espacios que publican una página aparecen en un directorio público.
+Usted no tiene ningún código pero quisiera encontrar un lugar cercano. Los negocios que publican una página aparecen en un directorio público.
 
 <p><img src="images/user-start-find.es.jpg" width="280"></p>
 
 **Pasos**
 
-1. Toque **Buscar un espacio de trabajo** en la pantalla de inicio de sesión, o abra **Descubrir** en [Yo](app:/me).
-2. Escriba un nombre o un lugar en **Buscar espacios**.
-3. Alterne entre el **Mapa** y la **Lista** con el botón de la parte superior.
-4. Seleccione **Ver** en una tarjeta para leer su página pública. Las acciones disponibles dependen de lo que admita el negocio; **Pedir unirme** solicita la adhesión y **Entrar** abre un negocio al que ya pertenece.
+1. Toque **Buscar un lugar** en la pantalla de inicio de sesión, o abra [Descubrir](app:/me/discover) en Yo.
+2. Escriba una ciudad, un servicio o un nombre en el campo de búsqueda de arriba.
+3. Elija un tipo de negocio en la línea de debajo, o deje **Todos los tipos**. Al final de la línea de encima, **Guardados** muestra solo los lugares que ha guardado, y **Filtros** acota por instalaciones y accesibilidad.
+4. Alterne entre **Lista** y **Mapa**.
+5. Toque un lugar para leer su página pública. En una pantalla ancha se abre junto a la lista. Las acciones disponibles dependen de lo que admita el negocio; **Pedir unirme** solicita la adhesión y **Entrar** abre un negocio al que ya pertenece.
 
-Las tarjetas muestran equipamientos, accesibilidad y horarios habituales publicados, junto a la imagen, el lugar y el tipo de negocio. La página agrupa esos mismos datos, el resumen, la información adicional y las opciones de contacto. **No publicado** significa desconocido: no indica que falte un equipamiento ni que el lugar sea inaccesible. Los horarios usan la zona horaria del negocio y no garantizan disponibilidad actual. Si falla la actualización, un aviso identifica los datos conservados y **Reintentar** consulta de nuevo la misma fuente.
+Un lugar muestra su imagen, su ubicación y su tipo de negocio. Su página agrupa los datos publicados: el resumen, los equipamientos, la accesibilidad, los horarios habituales, la información adicional y las opciones de contacto. **No publicado** significa desconocido: no indica que falte un equipamiento ni que el lugar sea inaccesible. Los horarios usan la zona horaria del negocio y no garantizan disponibilidad actual. Si falla la actualización, un aviso identifica los datos conservados y **Reintentar** consulta de nuevo la misma fuente.
 
-**Filtros** acota Discover según lo que publican las empresas: instalaciones y accesibilidad, junto con el tipo de empresa y las palabras escritas. Elija los datos que necesita; una empresa solo aparece si los publica todos. Una empresa que no publica nada sobre un dato no aparece para él, porque lo no publicado es desconocido. Si un directorio no puede filtrar por estos datos, un aviso dice que no se le ha preguntado: sus empresas faltan en el resultado, no están ausentes de él. Su búsqueda, sus filtros y su selección se conservan al abrir una página y volver, o al cambiar de pestaña y regresar.
+**Filtros** acota Descubrir según lo que publican los negocios: instalaciones y accesibilidad, junto con el tipo de negocio y las palabras escritas. Elija los datos que necesita; un negocio solo aparece si los publica todos. Un negocio que no publica nada sobre un dato no aparece para él, porque lo no publicado es desconocido. Si un directorio no puede filtrar por estos datos, un aviso dice que no se le ha preguntado: sus negocios faltan en el resultado, no están ausentes de él. Su búsqueda, sus filtros y su selección se conservan al abrir una página y volver, o al pasar a otra página de Yo y regresar.
 
 **Conviene saber**
 
-- Solo se muestran los espacios que han decidido ser visibles. En la demo, el mapa muestra el espacio de demostración y dos vecinos inventados; sus páginas, una solicitud para unirse y un mensaje a sus anfitriones se quedan dentro de la demo.
+- Solo se muestran los negocios que han decidido ser visibles. En la demo, el mapa muestra el espacio de demostración y dos vecinos inventados; sus páginas, una solicitud para unirse y un mensaje a sus anfitriones se quedan dentro de la demo.
 - Puede mirar sin una cuenta; para unirse hace falta una.
 
 **Véase también:** [Unirse a un espacio](help:user.start.join)
 
 <!-- anchor: user.me.home -->
-### Yo: su inicio y sus espacios
+### Yo: su día y sus lugares
 
 **Público:** Todos
 
-Usted quiere un único lugar que muestre quién es y todos los espacios a los que pertenece. **Yo** es solo suyo y nunca adopta los colores de un espacio. Bajo su nombre, **Mis espacios** muestra cada espacio como una tarjeta.
+Usted quiere ver en un solo sitio qué viene después, qué le espera y qué debe, en todos los negocios a los que pertenece. **Yo** es solo suyo. Nunca adopta el aspecto de un negocio; cada negocio conserva el mismo color en todas las páginas de Yo.
 
 <p><img src="images/user-me-home.es.jpg" width="280"></p>
 
 **Pasos**
 
-1. Abra [Yo](app:/me). Si debe dinero en algún sitio, una tarjeta en la parte superior dice **Por pagar** y abre sus finanzas.
-2. Busque su espacio en **Mis espacios**. Un espacio real tiene un botón **Abrir espacio**; un espacio con gemelo de prueba tiene además **Espacio de prueba**.
-3. Toque el botón para entrar. La pantalla se llena con el color, el motivo y el logotipo del espacio, y después el espacio se abre.
-4. Toque **Unirse con un código** o **Crear un negocio**, debajo de la lista, para añadir otro.
+1. Abra [Yo](app:/me). Empieza en **Hoy**. **A continuación** muestra la reserva o la clase que viene primero, con el color del negocio, y debajo las clases en las que está en lista de espera.
+2. Lea **Le espera**: las facturas por pagar, las solicitudes pendientes y los mensajes sin leer, cada uno con el botón que lo resuelve. **Dinero** suma lo que tiene que pagar, con un total por moneda; **Mis finanzas** lo detalla.
+3. Abra [Mis lugares](app:/me/spaces) para entrar en un negocio. Toque **Abrir**, o **Abrir el negocio de prueba** para practicar en su lado de prueba. La pantalla se llena con el color, el motivo y el logotipo del negocio, y después el negocio se abre.
+4. Para añadir un lugar, elija **Unirse con un código** arriba, o **Crear un negocio** en el menú de los tres puntos.
 
 <p><img src="images/user-me-home--card.es.jpg" width="280"></p>
 
+**Yo** tiene cinco páginas: **Hoy**, **Calendario**, **Mis lugares**, **Mensajes** y **Descubrir**. Lo que le concierne como persona está detrás de su foto, en **Su cuenta**: **Mis datos**, **Privacidad y cuenta**, y **Ayuda y asistente**. Todas las páginas están hechas igual: arriba, el nombre de la página y sus botones; debajo, una o dos líneas que acotan lo que ve; y después, las entradas. Toque una entrada para leerla. En una pantalla ancha se abre junto a la página; en un teléfono, encima de ella.
+
 **Conviene saber**
 
-- El pequeño reloj de un botón marca el lado que usó por última vez.
-- El pequeño número de un botón cuenta lo que le espera allí, sumando el espacio real y su gemelo de prueba. Mantenga pulsado el botón para leer la frase completa.
-- El motivo del borde izquierdo de la tarjeta es la identidad propia del espacio. Si las animaciones están desactivadas, el espacio simplemente se abre.
-- Un espacio que sigue **Pendiente de aprobación** muestra eso en lugar de su rol.
-- Un espacio que vive en otro servidor muestra **Abrir en** ese servidor; al abrirlo se cambia de servidor y se le pide iniciar sesión allí.
-- **A continuación** muestra también una clase reservada, no solo una plaza. Mientras el negocio abre el registro, **Registrarse** registra su llegada a la clase; si lo rechaza (demasiado pronto, o el equipo le marcó como no presentado), el mensaje dice por qué.
+- Mientras un negocio tiene abierto el registro, **Registrarse** aparece junto a la reserva o la clase en **A continuación**. Si el negocio lo rechaza (demasiado pronto, o el equipo le marcó como no presentado), el mensaje dice por qué.
 - Si pertenece a varios negocios, **Le espera** nombra también cada uno en el que algo le espera: cuántas cosas hay por decidir y desde cuándo. **Abrir** lleva a la lista de ese negocio. Un negocio de prueba lo indica y va al final.
+- El número junto a un lugar cuenta lo que le espera allí. Un lugar donde su solicitud sigue abierta muestra **Solicitud enviada · esperando respuesta** en vez de su rol.
+- Un lugar que está en otro servidor aparece bajo el nombre de ese servidor y se abre allí, con la cuenta que usted tiene en él.
 
-**Véase también:** [Mantener sus espacios en orden](help:user.me.organise) · [Perfiles: una cuenta, varios espacios](help:user.profile.profiles)
+**Véase también:** [Mantener sus lugares en orden](help:user.me.organise) · [Perfiles: una cuenta, varios espacios](help:user.profile.profiles)
 
 <!-- anchor: user.me.organise -->
-### Mantener sus espacios en orden
+### Mantener sus lugares en orden
 
 **Público:** Todos
 
-Usted pertenece a varios espacios y quiere su propio orden. Los corazones, los grupos, las estrellas y el orden son suyos y se quedan en este dispositivo.
+Usted pertenece a varios negocios y quiere su propio orden. Los corazones, los grupos, las estrellas y el orden son solo suyos: ningún negocio los ve.
 
 <p><img src="images/user-me-organise.es.jpg" width="280"></p>
 
 **Pasos**
 
-1. En [Yo](app:/me), toque los tres puntos de la tarjeta de un espacio.
-2. Elija **Añadir a favoritos**: el espacio pasa a **Favoritos** y muestra un corazón.
-3. Elija **Mover a un grupo…** para archivarlo en otro grupo, o toque el botón de la carpeta sobre la lista para **Nuevo grupo**.
-4. Toque una de las cinco estrellas para valorar el espacio, o **Sin valoración** para borrarla.
-5. Escriba en **Buscar mis espacios** para filtrar y use el botón de orden para elegir **Mi orden**, **Usados recientemente**, **Mejor valorados** o **A–Z**.
+1. Abra [Mis lugares](app:/me/spaces) y toque los tres puntos de un lugar.
+2. Elija **Añadir a favoritos**: el lugar pasa a **Favoritos**, al principio de la lista.
+3. Elija **Mover a un grupo…** para archivarlo en otro grupo. **Nuevo grupo** también está ahí, y en el menú de los tres puntos de la parte superior de la página.
+4. Elija **Mi valoración** y dé de una a cinco estrellas, o **Sin valoración** para borrarlas.
+5. Escriba en **Buscar mis lugares** para encontrar uno. El botón de orden ofrece **Mi orden**, **Usados recientemente**, **Mejor valorados** y **A–Z**; con **Todos**, **Activos**, **Solicitudes y visitas** y **Pasados** elige cuáles ve.
 
 <p><img src="images/user-me-organise--favourite.es.jpg" width="280"></p>
 
 **Conviene saber**
 
-- Mientras no haya movido ninguna tarjeta, los espacios usados en último lugar van primero. Su primer movimiento conserva el orden que ve y lo convierte en **Mi orden**.
-- En **Mi orden**, mantenga pulsada una tarjeta durante un segundo para arrastrarla, o use **Subir** y **Bajar**.
+- Mientras no mueva usted ningún lugar, la lista muestra primero los que usó más recientemente. Su primer movimiento conserva el orden que ve y lo convierte en **Mi orden**.
+- En **Mi orden**, mantenga pulsado un lugar durante un segundo para arrastrarlo, o use **Subir** y **Bajar** en su menú.
 - Toque el nombre de un grupo para plegarlo. Los grupos que haya creado pueden renombrarse o eliminarse desde su menú; **Favoritos** y **Otros** siempre están ahí.
-- **Salir de este espacio** está en el mismo menú. Usted deja de ser miembro; las reservas, las facturas y los mensajes se quedan en el espacio. Los propietarios transmiten antes el espacio.
-- **Gestionar mis espacios**, al final, abre la lista de perfiles.
+- **Salir de este lugar** está al final del menú de cada lugar. Usted deja de ser miembro; las reservas, las facturas y los mensajes se quedan en el negocio. Los propietarios transmiten antes el negocio.
 
 **Véase también:** [Perfiles: una cuenta, varios espacios](help:user.profile.profiles) · [Borrar mis datos](help:user.privacy.erase)
 
@@ -372,29 +371,29 @@ Usted pertenece a varios espacios y quiere su propio orden. Los corazones, los g
 
 **Público:** Todos
 
-Un solo calendario reúne las fechas de todas las empresas con las que está vinculado: sus reservas y las clases a las que asiste o que imparte, las solicitudes pendientes y las decisiones tomadas, y las facturas y recordatorios que una empresa le ha enviado, aunque no sea miembro. Siempre está ahí. Si no lo usa, ocúltelo para usted en **Yo** → **Preferencias**: en el mismo lugar se ocultan **Reuniones compartidas**, **Exportación y suscripción del calendario**, **Descubrir** y **Mensajes**. Una función oculta desaparece de su menú y sus páginas en todos sus dispositivos y vuelve tal como estaba cuando la muestra de nuevo. **Inicio**, sus espacios y **Mis datos**, donde están las facturas recibidas, siempre permanecen.
+Un solo calendario reúne las fechas de todas las empresas con las que está vinculado: sus reservas y las clases a las que asiste o que imparte, las solicitudes pendientes y las decisiones tomadas, y las facturas y recordatorios que una empresa le ha enviado, aunque no sea miembro. Siempre está ahí. Si no lo usa, ocúltelo para usted en [Privacidad y cuenta](app:/me/account), en **Lo que muestra Yo**: en el mismo lugar se ocultan **Reuniones compartidas**, **Exportación y suscripción del calendario**, **Descubrir** y **Mensajes**. Una función oculta desaparece de su menú y sus páginas en todos sus dispositivos y vuelve tal como estaba cuando la muestra de nuevo. **Hoy**, **Mis lugares** y **Mis datos**, donde están las facturas recibidas, siempre permanecen.
 
 [Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-calendar) · Sam reserva un escritorio a las 9:00 e imparte yoga a las 18:00. Compara su calendario con la reserva que ve North Desk.
 
 **Pasos**
 
-1. En Yo, abra el menú y elija **Calendario** (también en **Avanzado** en Yo › Yo).
+1. En Yo, abra el [Calendario](app:/me/calendar).
 2. Elija **Día**, **3 días**, **Semana** o **Mes**, como **Calendario** o como **Lista**, y avance con las flechas o **Hoy**.
 3. Cada fecha nombra su empresa, con el color de esta. Una reunión que usted aún no ha respondido lleva **Aún sin confirmar**, una anulada **Cancelado**.
-4. Afine con **Empresa** (o **Todas las empresas**) y con **Reservas y presencia**, **Avisos y mensajes** o **Finanzas**.
+4. Acote las fechas a un negocio (o **Todos los negocios**) y con **Reservas y presencia**, **Avisos y mensajes** o **Finanzas**.
 5. Toque una fecha para leer su empresa, su hora y, para un documento recibido, su número y su importe, y ábrala desde allí: en su empresa, o en **Mis finanzas** cuando se la envió otra empresa.
 
 Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase que organiza**. En una empresa cuyos proyectos puede leer, aparecen también sus fechas: el trabajo con hora, a esa hora; el demás trabajo y el primer y el último día de un proyecto, al principio del día, como **Todo el día**, **Primer día** o **Último día**. Cada una indica el título y la empresa, nunca un importe ni un cliente. **Proyectos** limita el calendario a ellas, y al abrir una se llega al proyecto en su empresa. La dirección de su calendario transmite esos días como fechas sin hora, y los omite mientras solo muestra cuándo está ocupado.
 
 **Mover una reunión.** Arrastre una reunión que usted organiza a su nueva hora, o tire de su final; se pregunta de nuevo a cada invitado. En el teléfono, manténgala pulsada hasta que se levante y muévala después. Cualquier otra fecha se mueve en su empresa. Con el teclado, T va a hoy, D, W y M eligen el día, la semana y el mes, y A la lista; las flechas van de fecha en fecha e Intro abre una.
 
-**Su calendario en otro lugar.** El botón de descarga de arriba guarda las fechas en pantalla como un archivo de calendario (.ics) que Outlook, Calendario de Apple o Google Calendar importan, cada fecha completa. Para mantener otro calendario al día, toque **Suscribirse desde otro calendario** y **Crear mi dirección**: muestra **Solo horas ocupadas** (cuándo está ocupado, con la palabra «Ocupado», y nada más), salvo que elija **Cada fecha completa**. La dirección se muestra una sola vez: **Copiar la dirección** y añádala como suscripción en su otro calendario. Sigue lo que cambia aquí. **Nueva dirección** la sustituye (la actual deja de funcionar) y **Eliminar la dirección** la termina. Pasar una dirección en uso a todos los detalles, crear una dirección nueva o eliminarla pide confirmación antes, diciendo qué cambia.
+**Su calendario en otro lugar.** **Guardar como archivo de calendario**, en el menú de los tres puntos de arriba, guarda las fechas en pantalla como un archivo de calendario (.ics) que Outlook, Calendario de Apple o Google Calendar importan, cada fecha completa. Para mantener otro calendario al día, elija allí **Suscribirse desde otro calendario** y toque **Crear mi dirección**: muestra **Solo horas ocupadas** (cuándo está ocupado, con la palabra «Ocupado», y nada más), salvo que elija **Cada fecha completa**. La dirección se muestra una sola vez: **Copiar la dirección** y añádala como suscripción en su otro calendario. Sigue lo que cambia aquí. **Nueva dirección** la sustituye (la actual deja de funcionar) y **Eliminar la dirección** la termina. Pasar una dirección en uso a todos los detalles, crear una dirección nueva o eliminarla pide confirmación antes, diciendo qué cambia.
 
-**Reuniones.** Para reunirse con personas fuera de cualquier negocio, toque **Nueva reunión** (el icono de personas arriba): indique **Qué**, el **Día**, cuándo **Empieza** y **Termina**, **Dónde** o un **Enlace para unirse** (una dirección que empieza por https://), una **Nota**, e **Invitar a personas**. Puede invitar a las personas con quienes comparte un negocio y que lo permiten. La reunión entra en el calendario de cada invitado, que la abre para **Aceptar** o **Rechazar**; una reunión rechazada sale de su calendario. Abra una reunión que organiza para ver la respuesta de cada invitado, para **Cambiar la reunión** (una nueva hora pregunta de nuevo a cada invitado) o para **Cancelarla**: sigue en el calendario de cada invitado, marcada **Cancelada**, hasta que el invitado la rechace. Un invitado ve a los demás invitados cuyo nombre puede ver, y solo el número de los demás. Su dirección de suscripción lleva las reuniones que organiza o ha aceptado. Una reunión que pasa de medianoche o dura varios días termina el día elegido en **Termina el**, una semana como máximo.
+**Reuniones.** Para reunirse con personas fuera de cualquier negocio, toque **Nueva reunión** arriba: indique **Qué**, el **Día**, cuándo **Empieza** y **Termina**, **Dónde** o un **Enlace para unirse** (una dirección que empieza por https://), una **Nota**, e **Invitar a personas**. Puede invitar a las personas con quienes comparte un negocio y que lo permiten. La reunión entra en el calendario de cada invitado, que la abre para **Aceptar** o **Rechazar**; una reunión rechazada sale de su calendario. Abra una reunión que organiza para ver la respuesta de cada invitado, para **Cambiar la reunión** (una nueva hora pregunta de nuevo a cada invitado) o para **Cancelarla**: sigue en el calendario de cada invitado, marcada **Cancelada**, hasta que el invitado la rechace. Un invitado ve a los demás invitados cuyo nombre puede ver, y solo el número de los demás. Su dirección de suscripción lleva las reuniones que organiza o ha aceptado. Una reunión que pasa de medianoche o dura varios días termina el día elegido en **Termina el**, una semana como máximo.
 
 **Clases.** En Yo › **Descubrir**, **Clases** muestra las clases que puede reservar, una semana cada vez, como **Lista** o como **Calendario**. **Filtros** las reduce a una clase, un profesional o un nivel, cuando hay donde elegir. **Reservar** reserva su plaza al instante; la confirmación nombra el negocio, la hora en la zona horaria de ese negocio y hasta cuándo la cancelación es gratuita, y **Añadir a mi calendario** guarda la clase como archivo de calendario. Toque una clase para leerlo todo sobre ella y para guardarla de nuevo. **Cancelar la reserva** dice primero qué clase, en qué negocio y cuándo.
 
-**Sus clases en su lista.** En **Mis datos** › **Reservas**, sus clases aparecen bajo sus reservas de plazas, en **Clases**, con las mismas pestañas **Próximas**, **Pasadas** y **Canceladas**, el mismo periodo y el mismo filtro por negocio. Cada clase muestra su día y sus horas en la zona horaria de su negocio, quién la imparte, dónde, y en qué punto está usted: reservada (con hasta cuándo la cancelación es gratuita), su número en la lista de espera, una plaza guardada para usted hasta una hora, **Asistida** o **Perdida**. **Cancelar la reserva**, **Renunciar** y **Aceptar la plaza** actúan en el negocio del que se leyó la clase, tras decir qué clase, en qué negocio y cuándo; **Mantener mi plaza** no cambia nada. Si el negocio lo rechaza, la clase dice por qué con **Reintentar**; si la respuesta no llegó, **Enviar de nuevo** envía la misma solicitud, nunca una segunda reserva. Un negocio cuyas clases no se han podido leer lo dice con **Reintentar**. Con un lector de pantalla, cada botón nombra su clase, su día, su hora y su negocio.
+**Sus clases en su lista.** En [Mis datos](app:/me/data?view=reservations) › **Reservas**, sus clases aparecen bajo sus reservas de plazas, en **Clases**. **Próximas**, **Pasadas** y **Canceladas**, el periodo y el negocio acotan unas y otras. Cada clase muestra su día y sus horas en la zona horaria de su negocio, quién la imparte, dónde, y en qué punto está usted: reservada (con hasta cuándo la cancelación es gratuita), su número en la lista de espera, una plaza guardada para usted hasta una hora, **Asistida** o **Perdida**. Toque una clase para leerla y para usar **Cancelar la reserva** o **Renunciar**; **Aceptar la plaza** está en la propia clase. Cada uno de estos botones actúa en el negocio del que se leyó la clase, tras decir qué clase, en qué negocio y cuándo; **Mantener mi plaza** no cambia nada. Si el negocio lo rechaza, la clase dice por qué con **Reintentar**; si la respuesta no llegó, **Enviar de nuevo** envía la misma solicitud, nunca una segunda reserva. Un negocio cuyas clases no se han podido leer lo dice con **Reintentar**. Con un lector de pantalla, cada botón nombra su clase, su día, su hora y su negocio.
 
 **Conviene saber**
 
@@ -403,7 +402,7 @@ Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase
 - Un asistente que actúa por usted no puede crear, cambiar ni responder a una reunión.
 - Si las fechas no pueden leerse, el calendario lo dice y ofrece **Reintentar**.
 
-**Véase también:** [Mantener sus espacios en orden](help:user.me.organise)
+**Véase también:** [Mantener sus lugares en orden](help:user.me.organise)
 
 <!-- anchor: user.sessions.absences -->
 ### Ausencias
@@ -412,7 +411,7 @@ Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase
 
 **Pasos**
 
-1. En **Yo**, abra el **Calendario** y toque **Ausencias** arriba. Quien da clases encuentra lo mismo en la semana de la página de asistencia.
+1. En **Yo**, abra el [Calendario](app:/me/calendar), toque los tres puntos de arriba y elija **Ausencias**. Quien da clases encuentra lo mismo en la semana de la página de asistencia.
 2. Toque **Pedir una ausencia**, elija los días, o la mañana o la tarde de un día, y un motivo. Envíe la petición.
 3. Si no puede venir ahora, toque **Avisar de que falto desde ahora**. Vale enseguida y no tiene final hasta que toque **He vuelto**.
 4. Lea cómo está cada petición. **Prolongar la ausencia** pide más días, **Retirar** anula lo que no ha empezado.
@@ -433,7 +432,7 @@ Un profesional independiente lee aquí lo que le han reportado sus sesiones de u
 
 **Pasos**
 
-1. En **Yo**, abra el **Calendario** y toque **Mis honorarios** arriba. El botón aparece cuando se confirma una liquidación con sus sesiones.
+1. En **Yo**, abra el [Calendario](app:/me/calendar), toque los tres puntos de arriba y elija **Mis honorarios**. La opción aparece cuando se confirma una liquidación con sus sesiones.
 2. Lea cada mes, el más reciente primero: cada sesión con su día, servicio, minutos, asistencia, tarifa y honorarios, y el total. Una sesión anulada figura a 0. Los ajustes y las correcciones indican a qué se deben.
 
 **Conviene saber**
@@ -452,11 +451,11 @@ Una cuenta puede pertenecer a muchos espacios. Cada espacio le da allí un perfi
 
 **Pasos**
 
-1. Abra [Perfiles](app:/profiles), o toque **Gestionar mis espacios** en [Yo](app:/me).
+1. Abra [Perfiles](app:/profiles), o elija **Gestionar los negocios de este servidor** en el menú de los tres puntos de [Mis lugares](app:/me/spaces).
 2. Lea cada fila: el nombre del espacio, su rol allí y el entorno en el que está.
 3. Toque una fila para cambiar a ese perfil. La marca de verificación indica el **Perfil activo**. La próxima vez la app se abrirá con él, en todos sus dispositivos.
 4. Para fijar un perfil como predeterminado sin cambiar a él, toque la estrella (**Usar como predeterminado al iniciar**); un segundo toque lo quita.
-5. Toque **Añadir un perfil** para unirse a un espacio más o crear uno.
+5. Para añadir otro, únase a un negocio o cree uno desde [Mis lugares](app:/me/spaces).
 
 **Conviene saber**
 
@@ -464,7 +463,7 @@ Una cuenta puede pertenecer a muchos espacios. Cada espacio le da allí un perfi
 - Todo lo que ve en la app pertenece al espacio activo.
 - Su cuenta, su foto y su idioma no forman parte de un perfil: están en Yo y son los mismos en todas partes.
 
-**Véase también:** [Yo: su inicio y sus espacios](help:user.me.home) · [Unirse a un espacio](help:user.start.join)
+**Véase también:** [Yo: su día y sus lugares](help:user.me.home) · [Unirse a un espacio](help:user.start.join)
 
 <!-- anchor: user.start.navigation -->
 ### Orientarse en la app
@@ -489,7 +488,7 @@ Usted está en un espacio y quiere llegar a una pantalla. Todo está en un únic
 
 - Los destinos aparecen y desaparecen según las funciones que el propietario haya activado y según su rol. Un miembro sin más no ve ninguno de los grupos de administración.
 - El menú y la barra empiezan por sus actividades principales, en el orden en que trabaja su rol: un miembro empieza por **Reservar**, luego el **Calendario** y las clases; el equipo empieza por el **Calendario**, luego **Reservar**, las clases y la caja; los propietarios empiezan por el resumen. Donde el menú muestra también **Clases y citas**, las clases que se reservan se llaman **Reservar una clase**: la página lleva ese nombre y es la primera página del grupo, así que su ruta se lee **Clases y citas › Reservar una clase**. Con **Actividad principal primero** activada, la empresa elige en la configuración cuál va primero para su equipo y para sus miembros.
-- Un negocio se abre en la primera de estas actividades, entre por donde entre: desde **Me**, desde **Mis negocios**, después de crearlo o de unirse a él, o al iniciar la aplicación. Quien dirige un negocio con el resumen activado empieza por el resumen; sin él, por la siguiente actividad que tenga el negocio. Un enlace que usted abre va primero, igual que la última página que dejó en este dispositivo.
+- Un negocio se abre en la primera de estas actividades, entre por donde entre: desde **Yo**, desde **Mis negocios**, después de crearlo o de unirse a él, o al iniciar la aplicación. Quien dirige un negocio con el resumen activado empieza por el resumen; sin él, por la siguiente actividad que tenga el negocio. Un enlace que usted abre va primero, igual que la última página que dejó en este dispositivo.
 - Si su espacio tiene activados los Eventos, **Eventos**, arriba a la derecha (el icono de bandeja con un contador), reúne lo ocurrido y lo que espera su decisión; cuando el Calendario contiene las alertas, use su vista **Alertas**. **Escanear un código de espacio** y **Editar espacio** aparecen en la pantalla Reservar cuando puede usarlos.
 - En una ventana ancha, el menú permanece abierto como barra lateral. Una ventana estrecha o un texto ampliado usan el menú ☰.
 - En las apps para teléfonos y ordenadores, [Estilo de navegación](help:user.profile.settings.navigation) en Ajustes le permite elegir la barra inferior clásica con el botón redondo **Reservar**. Deslice esa barra hacia abajo para una vista de pantalla completa; deslice hacia arriba, o mantenga pulsado el botón **Reservar**, para recuperarla. Un navegador usa siempre el menú.
@@ -498,7 +497,7 @@ Usted está en un espacio y quiere llegar a una pantalla. Todo está en un únic
 
 <p><img src="images/user-start-navigation--sidebar.es.jpg" width="560"></p>
 
-**Véase también:** [Estilo de navegación](help:user.profile.settings.navigation) · [Yo: su inicio y sus espacios](help:user.me.home)
+**Véase también:** [Estilo de navegación](help:user.profile.settings.navigation) · [Yo: su día y sus lugares](help:user.me.home)
 
 <!-- anchor: user.start.workspace-overview -->
 ### El resumen del espacio
@@ -520,7 +519,7 @@ Abre el espacio y quiere ver primero lo que le espera, y después las cifras que
 
 **Conviene saber**
 
-- En un negocio sin lugares, la página empieza por **Su negocio**: **Facturar a un cliente**, **Presupuestos**, **Clientes**, **Facturas** y **Me**, cada uno solo cuando su función está activada y su rol puede usarla.
+- En un negocio sin lugares, la página empieza por **Su negocio**: **Facturar a un cliente**, **Presupuestos**, **Clientes**, **Facturas** y **Yo**, cada uno solo cuando su función está activada y su rol puede usarla.
 - Solo ve las cifras que su rol puede leer. Una cifra que no se pudo leer lo dice y ofrece **Reintentar**; una que el espacio no puede conocer muestra **No disponible**. Ninguna de las dos es nunca cero.
 - Las cuatro primeras dependen del tipo de negocio elegido:
   - Estudio: **Plazas reservadas en los próximos días**, **Bonos que terminan pronto**, **Facturado**, **Pendiente de cobro**.

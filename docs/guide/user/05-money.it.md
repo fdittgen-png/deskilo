@@ -869,43 +869,51 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 
 1. Apri [Estratti conto](app:/money/bank) e tocca un estratto: i suoi movimenti sono elencati sotto **2 · Assegnare i movimenti**.
 2. Denaro in entrata: tocca il movimento e scegli la fattura che paga. Le più probabili sono in cima, ognuna con il suo motivo: *Importo uguale, numero nel testo, 2 giorni di distanza*. Si apre **Controlla il pagamento**, che mostra per ogni fattura quanto è aperto, quanto copre questo pagamento e quanto resta. Controlla e tocca il pulsante che indica l'importo, per esempio quello per 150,00 € e 2 fatture. Se alcune fatture danno insieme esattamente l'importo ricevuto, sono già scelte. Quando DesKilo è sicuro di alcuni movimenti, un pulsante li indica con il loro totale, per esempio **Confermi i 3 abbinamenti sicuri · 1.234,00 €**. Sicuro vuol dire: il testo della banca indica una sola fattura aperta, con il suo numero o il suo riferimento, e l'importo è esattamente quanto deve ancora. L'elenco si apre prima che si scriva qualcosa; tolga la spunta a ciò che non vuole e confermi. Un abbinamento che non riesce è indicato con il suo motivo, gli altri restano fatti e **Riprova** invia solo ciò che resta.
-3. Denaro in entrata da un cliente ancora senza fattura: tocca **Ancora nessuna fattura: pagamento di un cliente**, scegli il **Cliente** e tocca **Registra il pagamento**. Il movimento si legge allora come pagamento di quel cliente, da assegnare in Fatture.
+3. Denaro in entrata da un cliente ancora senza fattura: tocchi il movimento, poi **Non è una fattura** e **Ancora nessuna fattura: pagamento di un cliente**, scelga il **Cliente** e tocchi **Registra il pagamento**. Il movimento si legge allora come pagamento di quel cliente, da assegnare in Fatture.
 4. Un pagamento di un cliente in attesa di assegnazione: toccalo, poi **Apri Fatture** per assegnarlo in **Da fare** a una o più fatture, **Abbina a una fattura** per saldare qui una fattura, oppure **Ritira** se non è denaro di quel cliente.
 5. Denaro in uscita: tocca il movimento. Scegli il pagamento già registrato come eseguito oppure, sotto **Fatture aperte che paga**, la fattura del fornitore. DesKilo mostra quanto la fattura deve, quanto paga questo movimento e quanto resta da pagare. Tocca il pulsante che indica l'importo, per esempio **Confermi 300,00 € per la fattura F-2041**. Una fattura è suggerita quando il denaro è andato all'IBAN del fornitore, o il movimento nomina il fornitore, e paga esattamente quanto resta.
 6. Un movimento simile a uno di un altro estratto: toccalo e scegli **È un duplicato** o **Conservarlo**.
-7. Denaro in entrata da un fornitore di pagamenti: tocca il movimento, poi **È arrivato un versamento di un fornitore di pagamenti**. Scegli il versamento e tocca **Segnalo come arrivato**. Un versamento dello stesso importo è suggerito quando solo lui è previsto entro i giorni della finestra di abbinamento.
-8. Una commissione bancaria, un'imposta, un giroconto tra conti propri o un movimento privato: tocca il movimento, poi **Metti da parte**. Scegli **Che cos'è**, aggiungi una **Nota** (necessaria per **Altro**) e tocca **Metti da parte**.
-9. Un incasso che un cliente ha già dichiarato e che avete accettato: toccate il movimento. In **Pagamenti dichiarati dal cliente** il pagamento dello stesso importo compare per primo, con il giorno in cui dice di aver pagato e quante fatture ha saldato; se è l'unico, è già scelto. Toccate **Confermi**.
-10. Un'uscita che ha rimborsato una nota di credito: toccate il movimento, scegliete la nota di credito in **Rimborsi su note di credito** e toccate il pulsante che indica l'importo. Una nota di credito rimborsata in più parti compare una volta per ogni parte: ogni movimento rimborsa una parte, e DesKilo mostra quanto resta da rimborsare.
-11. Un giroconto tra i vostri conti: toccate il movimento che ha lasciato un conto. **Un giroconto tra i Suoi conti?** propone i movimenti degli altri conti dello stesso importo entro i giorni della finestra di abbinamento, prima i bonifici della banca, il primo scelto. Toccate **Abbinarli**, oppure **Decidere diversamente** per passare alle altre scelte.
-12. Denaro tornato: toccate il movimento in entrata. **Un pagamento tornato?** propone i pagamenti usciti dallo stesso conto dello stesso importo, il giorno più vicino per primo, e viene per primo quando l'etichetta della banca indica un addebito diretto respinto. Compilate **Perché è tornato** e toccate **Conferma il ritorno**, oppure **Decidere diversamente** per passare alle altre scelte.
-13. Denaro in entrata che un fornitore Le restituisce: tocchi il movimento. **Un fornitore Le restituisce denaro?** elenca quanto i Suoi fornitori devono ancora per le loro note di credito, prima quelle di chi paga, ognuna con il suo importo: *Rimborso di Fibre Nord, nota di credito GS-7*. Tocchi quella rimborsata e il movimento è abbinato, oppure **Decidere diversamente** per passare alle altre scelte. In una finestra larga le stesse note di credito stanno accanto al movimento, sopra le fatture.
-14. Denaro in uscita per una fattura che non si può ancora pagare: tocchi il movimento. DesKilo indica la fattura di quel fornitore dello stesso importo e dice perché attende, per esempio *FN-9, 49,90 €, è bloccata: differisce dalla merce accettata*. Tocchi **Aprire la fattura** per leggerla. La sblocchi, la approvi o la completi in [Acquisti](app:/money/purchases), poi confermi qui il pagamento. **Registrare la fattura del fornitore** serve per una fattura che non ha ancora registrato.
-15. Denaro in uscita per una fattura corretta e pagata: la registri dal movimento con **Registrare la fattura del fornitore**, oppure apra il movimento da cui è stata registrata, poi tocchi **La fattura è corretta e pagata · 793,43 €**. La fattura è approvata e il movimento le è abbinato. Il pulsante c'è quando Lei può approvare quella fattura e la fattura ha la sua data, la valuta del movimento ed esattamente l'importo che ne resta. Altrimenti DesKilo dice perché, per esempio *La fattura è più alta di 10,00 €.* o *In attesa di: Marc, per approvare la fattura*. Se qualcuno modifica la fattura nel frattempo, nulla è approvato e Lei vede la fattura com'è ora.
+7. Denaro in entrata da un fornitore di pagamenti: tocchi il movimento, poi **Non è una fattura** e **È arrivato un versamento di un fornitore di pagamenti**. Scelga il versamento e tocchi **Segnalo come arrivato**. Un versamento dello stesso importo è suggerito quando solo lui è previsto entro i giorni della finestra di abbinamento.
+8. Denaro in uscita senza fattura, come una commissione bancaria: tocchi il movimento, poi **Non è una fattura**. Sotto **Commissione bancaria o altro costo** la categoria **Spese bancarie** e **Senza IVA** sono già scelte. Tocchi il pulsante che indica l'importo, per esempio **Registrare 18,90 € come Spese bancarie**: il costo è nei libri con la data della banca. Per un altro costo scelga prima la **Categoria**; se vuole, aggiunga una **Nota**.
+9. Interessi, o altro denaro in entrata che non paga una fattura: tocchi il movimento, poi **Non è una fattura**. Sotto **Interessi o altro ricavo** tocchi il pulsante che indica l'importo, per esempio **Registrare 4,20 € come Interessi o altro ricavo**. Un ricavo con IVA richiede una fattura: **Apri Fatture** La porta lì.
+10. Un movimento come uno precedente: sotto compare *Come l’ultima volta*, con il giorno e ciò che era allora, e un pulsante che fa la stessa cosa, per esempio **Registrare 18,90 € come Spese bancarie**. Basta toccarlo una volta, e senza quel tocco non si registra nulla. Un costo è registrato così senza IVA. Una categoria non più in uso è solo nominata: ne scelga un'altra.
+11. Un movimento che non sa ancora spiegare: lo tocchi, poi **Non è una fattura** e **Metti da parte**. In **Che cos'è** è già indicato **Da chiarire**. Scriva nella **Nota** che cosa deve scoprire e tocchi **Metti da parte**. Il movimento resta da fare e sta con la sua nota in cima all'elenco. Quando sa che cos'è, lo tocchi e decida come per ogni altro.
+12. Un'imposta, un giroconto tra conti propri o un movimento privato: tocchi il movimento, poi **Non è una fattura** e **Metti da parte**. In **Che cos'è** scelga **Imposta**, **Giroconto tra conti propri**, **Privato** o **Altro**, aggiunga una **Nota** (necessaria per **Altro**) e tocchi **Metti da parte**. La nota scritta un passo prima è già lì.
+13. Un incasso che un cliente ha già dichiarato e che avete accettato: toccate il movimento. In **Pagamenti dichiarati dal cliente** il pagamento dello stesso importo compare per primo, con il giorno in cui dice di aver pagato e quante fatture ha saldato; se è l'unico, è già scelto. Toccate **Confermi**.
+14. Un'uscita che ha rimborsato una nota di credito: toccate il movimento, scegliete la nota di credito in **Rimborsi su note di credito** e toccate il pulsante che indica l'importo. Una nota di credito rimborsata in più parti compare una volta per ogni parte: ogni movimento rimborsa una parte, e DesKilo mostra quanto resta da rimborsare.
+15. Un giroconto tra i vostri conti: toccate il movimento che ha lasciato un conto. **Un giroconto tra i Suoi conti?** propone i movimenti degli altri conti dello stesso importo entro i giorni della finestra di abbinamento, prima i bonifici della banca, il primo scelto. Toccate **Abbinarli**, oppure **Decidere diversamente** per passare alle altre scelte.
+16. Denaro tornato: toccate il movimento in entrata. **Un pagamento tornato?** propone i pagamenti usciti dallo stesso conto dello stesso importo, il giorno più vicino per primo, e viene per primo quando l'etichetta della banca indica un addebito diretto respinto. Compilate **Perché è tornato** e toccate **Conferma il ritorno**, oppure **Decidere diversamente** per passare alle altre scelte.
+17. Denaro in entrata che un fornitore Le restituisce: tocchi il movimento. **Un fornitore Le restituisce denaro?** elenca quanto i Suoi fornitori devono ancora per le loro note di credito, prima quelle di chi paga, ognuna con il suo importo: *Rimborso di Fibre Nord, nota di credito GS-7*. Tocchi quella rimborsata e il movimento è abbinato, oppure **Decidere diversamente** per passare alle altre scelte. In una finestra larga le stesse note di credito stanno accanto al movimento, sopra le fatture.
+18. Denaro in uscita per una fattura che non si può ancora pagare: tocchi il movimento. DesKilo indica la fattura di quel fornitore dello stesso importo e dice perché attende, per esempio *FN-9, 49,90 €, è bloccata: differisce dalla merce accettata*. Tocchi **Aprire la fattura** per leggerla. La sblocchi, la approvi o la completi in [Acquisti](app:/money/purchases), poi confermi qui il pagamento. **Registrare la fattura del fornitore** serve per una fattura che non ha ancora registrato.
+19. Denaro in uscita per una fattura corretta e pagata: la registri dal movimento con **Registrare la fattura del fornitore**, oppure apra il movimento da cui è stata registrata, poi tocchi **La fattura è corretta e pagata · 793,43 €**. La fattura è approvata e il movimento le è abbinato. Il pulsante c'è quando Lei può approvare quella fattura e la fattura ha la sua data, la valuta del movimento ed esattamente l'importo che ne resta. Altrimenti DesKilo dice perché, per esempio *La fattura è più alta di 10,00 €.* o *In attesa di: Marc, per approvare la fattura*. Se qualcuno modifica la fattura nel frattempo, nulla è approvato e Lei vede la fattura com'è ora.
 
 **Da sapere**
 
 - Sopra ogni estratto una riga dice se è completo: *Iniziale 100,00 € + movimenti 40,00 € = finale 140,00 € · I conti tornano*. Sotto si legge **Segue l’ultimo estratto** oppure quanto manca, per esempio *Mancano 50,00 € tra due estratti*: importi allora l'estratto intermedio. *5 spiegati su 6* conta i movimenti che non attendono più nessuno. L'anteprima dice lo stesso prima di importare un file.
-- Il **Rapporto di riconciliazione bancaria** comincia con quella riga ed elenca poi i movimenti sotto **Abbinati**, **Messi da parte** e **Aperti**, ogni elenco con il suo totale. Ciò che il rapporto non può sapere sta una sola volta, alla fine.
+- Il **Rapporto di riconciliazione bancaria** comincia con quella riga ed elenca poi i movimenti sotto **Abbinati**, **Messi da parte**, **Da chiarire** e **Aperti**, ogni elenco con il suo totale. Un costo o un ricavo registrato sta sotto **Abbinati**. Ciò che il rapporto non può sapere sta una sola volta, alla fine.
 - Mentre controlli un pagamento puoi cambiare un importo, togliere una fattura o toccare **Aggiungi un'altra fattura**. **Cambia fattura** torna all'elenco, **Cambia cliente** ricomincia con un altro cliente.
 - Un pagamento che copre meno della fattura lascia aperto il resto, senza chiedere una nota. Quanto è pagato oltre le fatture resta come credito del cliente. Con una sola fattura puoi invece creare una nota di credito per l'eccedenza, o accettare comunque il pagamento con una motivazione.
 - Se il salvataggio non riesce, il controllo resta aperto con tutto ciò che hai inserito: tocca **Riprova**; il pagamento è comunque registrato una sola volta. Dopo **Ancora nessuna risposta**, tocca **Controlla di nuovo**: DesKilo rilegge il movimento e dice se il pagamento è registrato.
 - Un'entrata che ha pagato più fatture, o ha lasciato un credito, lo indica: *2 fatture · 150,00 € assegnati · 0,00 € a credito*. Tocca un movimento assegnato per vedere ogni fattura che ha pagato, anche tramite una nota di credito, con il suo importo e quanto resta da pagare; tocca una fattura per aprirla. **Annulla l'abbinamento** è lì un pulsante a parte e chiede un motivo.
 - **Un pagamento di più clienti.** L'accredito di un terminale per carte, per esempio 245,00 €, contiene spesso il denaro di più clienti. Se le fatture di quel giorno o del giorno prima danno l'importo esatto in un solo modo, il movimento le propone con tutti i nomi: basta controllarle e confermare una volta. Senza proposta si sceglie la prima fattura e si aggiungono le altre con **Aggiungi un'altra fattura**, cercando per nome, numero o importo. Ciò che resta è libero sul movimento: l'elenco indica *2 fatture · 235,00 € assegnati · 10,00 € liberi* e lo conta ancora tra le cose da fare. Toccando il movimento si aggiunge la fattura successiva o si annulla la parte di un cliente. Un movimento registrato come pagamento di un cliente va ripreso prima di usarlo per un altro.
+- **La commissione che la banca ha trattenuto da un accredito di carte.** I clienti hanno pagato 250,00 € con carta e la banca accredita 245,00 €. Scelga le fatture per 250,00 € e metta la spunta a **La banca ha trattenuto una commissione di 5,00 €**: l'importo è la differenza, non si scrive. Il pulsante indica allora entrambe le cose, per esempio **Pagare 3 fatture · registrare 5,00 € come Spese bancarie**. Le fatture sono pagate per intero e la commissione è un costo. Senza la spunta resta aperta una parte delle fatture. Se è passata solo la commissione, la pagina lo dice: riprovi con le fatture o tocchi **Annullare la commissione**.
 - Una fra più fatture si annulla da sola: tocca il movimento, poi il simbolo di annullamento accanto alla fattura, e di' perché. Quella fattura deve di nuovo l'importo, le altre restano pagate e il denaro è libero per un'altra fattura dello stesso cliente: **Assegna i restanti**, con l'importo, glielo assegna. Un abbinamento che ha creato una nota di credito non si annulla così.
 - Ogni decisione si annulla dal movimento, con un motivo che resta registrato: l'annullamento riapre la fattura o il pagamento in uscita. Annullare una fattura pagata da un movimento la lascia pagata, a meno che tu non attivi anche **Annulla anche il pagamento della fattura: la fattura torna aperta**.
+- Anche ciò che ha registrato come costo, commissione o ricavo si annulla dal movimento: lo tocchi, poi il simbolo di annullamento accanto alla registrazione, e dica perché. Una scrittura contraria dello stesso giorno lo toglie dai libri, il motivo resta registrato e il movimento è di nuovo da fare. Una commissione di cui i pagamenti del movimento hanno bisogno si annulla solo dopo di loro. In un periodo chiuso dei libri non si registra e non si annulla nulla.
 - **Ritira** annulla il pagamento di un cliente con una correzione sul suo conto e riapre il movimento. Un pagamento già assegnato a una fattura si annulla prima lì.
+- **L'IVA di un costo, e quando è meglio una fattura.** Se il documento della banca riporta l'IVA e la Sua attività lavora con l'IVA, scelga l'aliquota in **IVA** prima di registrare: la parte detraibile conta come IVA a credito. Se un fornitore Le invia una fattura per quel denaro, usi **Registrare la fattura del fornitore** invece di registrare un costo, così la fattura stessa è nei libri.
+- **Una seconda persona per un costo.** Dall'importo dell'impostazione **Una sola persona può approvare una fattura sotto** un'altra persona deve approvare un costo o una commissione, a meno che Lei non sia l'unica a poterlo fare; con 0 sono tutti i costi. DesKilo allora non registra nulla e lo dice. Tocchi **Registrare la fattura del fornitore**: una fattura può attendere la sua approvazione. Senza la commissione le fatture di un accredito di carte si possono comunque pagare in parte.
 - Una fattura è pagata da un movimento alla data valuta della banca, con bonifico, e solo per un importo che la fattura deve ancora.
 - Il numero di movimenti da assegnare non conta il pagamento di un cliente: è contato in Fatture, **Da fare**, finché non è assegnato.
 - Un versamento segnato come arrivato non registra nulla nei libri: i pagamenti che contiene e il versamento stesso sono registrati dal resoconto del fornitore. Un versamento arriva con un solo movimento.
-- Anche un movimento messo da parte non registra nulla: né spesa, né giroconto. Esce soltanto dai movimenti da assegnare.
+- Anche un movimento messo da parte non registra nulla: né spesa, né giroconto. Esce soltanto dai movimenti da assegnare. **Da chiarire** è l'eccezione: il movimento resta da fare. Una commissione bancaria si registra come costo e non si mette da parte. Quella messa da parte in precedenza come **Commissione bancaria** mantiene quel nome; per averla nei libri, la apra di nuovo con **Riapri** e registri il costo.
 - **Riapri** riapre l'arrivo di un versamento o un movimento messo da parte, con un motivo che resta registrato.
 - Due movimenti abbinati come giroconto tra i vostri conti non registrano nulla in contabilità: entrambi sono messi da parte come tale e si nominano a vicenda. Abbinarli richiede sia **Emettere fatture e riconciliare pagamenti** sia **Registrare i pagamenti ai soci**. Riaprirne uno li riapre entrambi.
 - Un ritorno annulla ogni pagamento fatto dal movimento in uscita, con il vostro motivo, e una fattura che ha pagato torna da pagare; i due movimenti sono messi da parte come pagamento tornato e si nominano a vicenda. Riaprirne uno li riapre entrambi; i pagamenti restano annullati.
 - Un movimento collegato a un pagamento dichiarato non registra nulla di nuovo: il pagamento ha già saldato le sue fatture. Due pagamenti dichiarati dello stesso importo sono mostrati entrambi e nessuno è scelto per voi. **Stacca** riapre il movimento, con un motivo che resta registrato; il pagamento conserva le sue fatture.
 - Una fattura o un rimborso il cui numero si trova nel testo della banca è già scelto quando apri il movimento: controlla l'importo prima di confermare. Se corrisponde solo l'importo, è indicato come **Proposto** e scegli tu.
 - Anche il movimento di un rimborso non registra nulla di nuovo: il rimborso è già registrato sulla nota di credito, e il rimborso stesso, o una sua parte, deve essere confermato per quell'importo. L'annullamento riapre il movimento con un motivo; il rimborso resta.
-- Pagare una fattura o annullare quel pagamento richiede **Registrare i pagamenti ai soci**; abbinare denaro in entrata o registrare il pagamento di un cliente richiede **Emettere fatture e riconciliare pagamenti**.
+- Pagare una fattura o annullare quel pagamento richiede **Registrare i pagamenti ai soci**; abbinare denaro in entrata o registrare il pagamento di un cliente richiede **Emettere fatture e riconciliare pagamenti**. Anche registrare o annullare un costo richiede **Registrare i pagamenti ai soci**; un ricavo e la commissione trattenuta da un accredito richiedono **Emettere fatture e riconciliare pagamenti**. Solo un movimento nella valuta della Sua attività si può registrare come costo o ricavo.
 - Il rimborso di un fornitore prende il minore dei due importi: quanto resta del movimento o quanto resta della nota di credito. Un movimento più grande resta aperto con il resto, per un'altra nota di credito dello stesso fornitore. Non viene registrato alcun costo né IVA: lo ha già fatto la nota di credito. Per tornare indietro, tocchi il movimento, poi **Annulla il rimborso** se una parte è ancora aperta, e dica perché: il fornitore deve di nuovo l'importo. In un periodo contabile chiuso non è possibile né l'una né l'altra cosa. Entrambe richiedono **Registrare i pagamenti ai soci**.
 
 <!-- anchor: user.money.use.catalogue -->
@@ -936,7 +944,7 @@ Tutto ciò che un cliente acquista per usare l'azienda è su una sola pagina: gl
 
 **Destinatari:** Amministratore · Proprietario
 
-Le categorie sotto cui si registra una spesa, un giustificativo o una fattura fornitore sono l’elenco proprio dell’attività, con parole proprie. Un’attività inizia con quattro: Caffè e cucina, Materiale, Attrezzatura e Altro.
+Le categorie sotto cui si registra una spesa, un giustificativo o una fattura fornitore sono l’elenco proprio dell’attività, con parole proprie. Un’attività inizia con sette: Caffè e cucina, Materiale, Attrezzatura, Affitto, Abbonamenti, Spese bancarie e Altro.
 
 **Passaggi**
 
@@ -1140,6 +1148,31 @@ Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’ess
 - Ciascuna parte termina il collegamento con **Termina il collegamento**. Cessano allora i suoi dati, i messaggi dalla scheda e l’elenco di ciò che si noleggia. Le Sue schede e i Suoi documenti restano.
 
 **Vedere anche:** [Clienti fatturati](help:user.money.customers.billing) · [Accesso con account per un cliente fatturato](help:user.money.customers.access)
+
+<!-- anchor: user.money.invoices.linked -->
+### Inviare una fattura direttamente a un’azienda collegata
+
+**Destinatari:** Amministratore · Proprietario
+
+Il suo cliente è un’azienda collegata e la sua fattura deve arrivarci senza passare da un PDF. Le serve il diritto di emettere fatture, e il collegamento deve essere confermato.
+
+**Passaggi**
+
+1. Prepari la fattura o la nota di credito come sempre, fino all’ultimo passaggio prima dell’emissione.
+2. Guardi la riga spuntata **Va direttamente a** con il nome dell’azienda. La lasci spuntata per consegnare la fattura; tolga la spunta per inviarla da sé.
+3. Emetta la fattura. Viene consegnata subito dopo, e l’app dice **Consegnata a** con il nome dell’azienda.
+4. Apra la fattura più tardi per vedere a che punto è: **Consegnata a** con il nome e il giorno, oppure **Non consegnata** con **Invia di nuovo**.
+
+**Da sapere**
+
+- **Non consegnata.** La fattura è emessa e resta com’è; solo la strada verso l’altra azienda non ha funzionato, oppure la spunta è stata tolta. **Invia di nuovo** la consegna; per quante volte la invii, l’altra azienda la ha una volta sola.
+- **Lì non si ricevono fatture.** Se l’altra azienda non tiene i suoi acquisti in DesKilo, l’app dice che non riceve fatture qui. Invii il PDF come prima.
+- **Una fattura precedente.** Una fattura emessa prima della conferma del collegamento non parte da sola. La apra, scelga **Altro** e poi **Invia a** con il nome dell’azienda.
+- **Più fatture insieme.** Ogni cliente ha la sua riga, e le fatture vengono consegnate una dopo l’altra. Quelle non consegnate vengono nominate.
+- Lei vede che la fattura è stata consegnata e nient’altro: se l’altra azienda l’ha letta, approvata o pagata, glielo dice lei stessa.
+- La riga manca finché il collegamento attende la sua risposta, e per un cliente collegato a più di un’azienda. Una fattura annullata non si può inviare.
+
+**Vedere anche:** [Lavorare con un’azienda collegata](help:user.money.customers.link) · [Una fattura cliente senza mese](help:user.money.invoices.standalone)
 
 <!-- anchor: user.money.invoices.standalone -->
 ### Una fattura cliente senza mese
@@ -2001,13 +2034,14 @@ Appartiene a più spazi e vuole tutte le Sue fatture, i Suoi pagamenti e i Suoi 
 
 **Passaggi**
 
-1. Apra [Le mie finanze](app:/money), scelga **Pagamenti** o **Fatture** e tocchi **Apri per** il Suo spazio sulla scheda **Le sue finanze in tutti gli spazi**.
-2. Scelga una scheda: **Da pagare**, **Pagate**, **Pagamenti** o **Solleciti**.
-3. Se appartiene a più spazi, filtri per spazio in alto.
+1. Apra [Le mie finanze](app:/me/data?view=finances) in Io: si trovano nella pagina **I miei dati**, che si apre dalla Sua foto. Dalle finanze di uno spazio vi porta anche la scheda **Le sue finanze in tutti gli spazi**.
+2. Scelga **Da pagare**, **Pagate**, **Pagamenti** o **Solleciti**.
+3. Se appartiene a più attività, ne tocchi una sulla stessa riga per vedere solo i suoi documenti. Il periodo e il tipo di documento stanno sopra, in fondo alla riga.
+4. Tocchi una fattura per aprirla nella sua attività. **Paga** serve a pagarla online; nel suo menu a tre puntini, **Ho pagato** segnala che l'ha pagata in altro modo.
 
 **Da sapere**
 
-- **Da pagare** mostra «Niente da pagare — sei in regola» quando non deve nulla.
+- **Da pagare** mette per primo ciò che è scaduto, poi ciò che resta da pagare. Mostra «Niente da pagare — è in regola» quando non deve nulla.
 - **Solleciti** elenca i solleciti ricevuti, con il loro livello.
 - Cronologia completa, utilizzo e altri server sono raggiungibili dalla stessa schermata.
 - Una fattura ancora da pagare mostra **Riferimento da indicare**: il riferimento stampato sulla fattura, fissato alla sua emissione. Lo copi con il pulsante di copia e lo indichi nel bonifico, perché l'azienda trovi il Suo pagamento sul proprio estratto conto. Una fattura più vecchia, o di un server che non lo indica, non ne mostra nessuno.
@@ -2024,18 +2058,18 @@ Un'azienda che Le fattura può darLe un codice, così che legga ciò che Le fatt
 
 **Passaggi**
 
-1. Apra [Le mie finanze](app:/money) e, sotto **Da pagare**, scelga **Usare un codice di fatturazione**.
+1. Apra [Le mie finanze](app:/me/data?view=finances), tocchi i tre puntini in alto e scelga **Usare un codice di fatturazione**.
 2. Inserisca il codice e scelga **Verificare il codice**. Vede quale azienda La invita e a nome di chi emette le fatture.
 3. Scelga **Accettare**. Le fatture compaiono sotto **Fatturato come cliente**.
 
 **Da sapere**
 
-- Una scheda per azienda e per debitore: chi acquista a titolo personale e per un'azienda ha due schede, e due debitori di una stessa azienda non vengono mai sommati. Gli importi di valute diverse non vengono sommati nemmeno.
+- Le fatture sono elencate per azienda e per debitore: chi acquista a titolo personale e per un'azienda ha due elenchi, e due debitori di una stessa azienda non vengono mai sommati. Gli importi di valute diverse non vengono sommati nemmeno.
 - Queste fatture non sono conteggiate con ciò che deve come membro e non compaiono nei Suoi elenchi di membro né nelle esportazioni.
 - Un codice che non può essere usato (errato, scaduto, ritirato o già preso da un altro account) riceve sempre la stessa risposta: ne chieda uno nuovo all'azienda.
 - Accettare non La rende membro dell'azienda. L'azienda può terminare l'accesso, e anche Lei; alla fine non viene cancellato nulla.
-- Se ha pagato, scelga **Dichiari come pagato** sulla scheda e confermi: le fatture aperte vengono dichiarate pagate per quel debitore, e l'azienda conferma il pagamento. Se l'azienda rifiuta, viene mostrato il motivo e non viene registrato nulla; se la risposta va persa, dichiari di nuovo.
-- Per pagare online, scelga **Pagare** sulla scheda e confermi: il pagamento si apre per quel debitore per quanto le sue fatture aperte devono ancora, presso il fornitore di pagamenti dell'azienda. Se l'azienda non accetta pagamenti online, Le viene detto; un pagamento interrotto può essere ripreso dalle stesse fatture.
+- Se ha pagato, scelga **Dichiari come pagato** accanto al debitore e confermi: le fatture aperte vengono dichiarate pagate per quel debitore, e l'azienda conferma il pagamento. Se l'azienda rifiuta, viene mostrato il motivo e non viene registrato nulla; se la risposta va persa, dichiari di nuovo.
+- Per pagare online, scelga **Paga** accanto al debitore e confermi: il pagamento si apre per quel debitore per quanto le sue fatture aperte devono ancora, presso il fornitore di pagamenti dell'azienda. Se l'azienda non accetta pagamenti online, Le viene detto; un pagamento interrotto può essere ripreso dalle stesse fatture.
 
 **Vedere anche:** [Le Sue finanze in tutti gli spazi](help:user.money.finances)
 
@@ -2044,12 +2078,12 @@ Un'azienda che Le fattura può darLe un codice, così che legga ciò che Le fatt
 
 **Destinatari:** Membro
 
-Un'azienda Le ha emesso fatture che non appartengono ad alcun mese. Si pagano insieme, a parte.
+Un'azienda Le ha emesso fatture che non appartengono ad alcun mese. Paghi ciascuna con il proprio pulsante **Paga**, oppure più d'una insieme.
 
 **Passaggi**
 
-1. Apra [Le mie finanze](app:/money) e spunti le fatture senza mese da pagare. Appartengono a un'azienda e a una valuta.
-2. Una barra indica quante ne ha spuntate e il loro totale. Scelga **Paga** per pagare online, oppure **Ho pagato** se ha già pagato in altro modo.
+1. Apra [Le mie finanze](app:/me/data?view=finances) e spunti le fatture senza mese che vuole pagare insieme. Appartengono a un'azienda e a una valuta.
+2. La pagina indica quante ne ha spuntate e il loro totale: accanto all'elenco su uno schermo largo, sotto su un telefono. Scelga **Paga** per pagare online, oppure **Ho pagato** se ha già pagato in altro modo.
 3. La conferma elenca le fatture e un solo totale. Confermi: si apre un pagamento oppure viene inviata una sola dichiarazione.
 
 **Da sapere**
@@ -2071,8 +2105,8 @@ Si dirigono o si gestiscono una o più attività e si vuole vedere, da Io, ciò 
 
 **Passaggi**
 
-1. Aprire [Le mie finanze](app:/money). Se è consentito leggere le finanze di un'attività, un selettore in alto offre **Personale** e **Le mie attività**.
-2. Scegliere **Le mie attività**. Ogni attività ha una scheda con un blocco per valuta: **Da incassare**, **Dichiarato, in attesa di conferma**, **Ricevuto, non ancora abbinato** e **In attesa di approvazione**.
+1. Aprire [Le mie finanze](app:/me/data?view=finances) in Io.
+2. Scegliere **Le mie attività**, accanto a **Solleciti**. La scelta compare se è consentito leggere le finanze di un'attività. Ogni attività ha una scheda con un blocco per valuta: **Da incassare**, **Dichiarato, in attesa di conferma**, **Ricevuto, non ancora abbinato** e **In attesa di approvazione**.
 3. Toccare un importo per vedere le fatture che lo compongono, **Mostra altro** se ce ne sono altre, e toccare una fattura per aprirla nella sua attività.
 4. Sotto **Da pagare**, **Fornitori** e **Spese dovute ai membri** sono elencati a parte; toccarne uno per vedere gli obblighi che lo compongono.
 

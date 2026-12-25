@@ -98,16 +98,18 @@ void main() {
       expect((link.kind, link.lag), (LinkKind.startToStart, 2));
     });
 
-    test('a kind of link this app does not know is an error, never a plan without it', () async {
+    test('a kind of link this app does not know is left out and told of', () async {
       answer = {
         'title': 'Website',
         'starts': '2026-05-18',
         'tasks': <ProjectRow>[],
         'links': [
           {'from': 'a', 'to': 'b', 'kind': 'someday'},
+          {'from': 'b', 'to': 'c', 'kind': 'finish_start'},
         ],
       };
-      await expectLater(repository.read('ws', 'p'), throwsFormatException);
+      final read = await repository.read('ws', 'p');
+      expect((read.links.map((l) => l.kind).toList().toString(), read.linksUnread), ('[LinkKind.finishToStart]', true));
     });
 
     test('a changed task is sent whole over the state it was read in, and its way back over the new one', () async {

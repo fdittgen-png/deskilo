@@ -149,7 +149,7 @@ class _ProjectScheduleScreenState extends ConsumerState<ProjectScheduleScreen> {
       compact: board.compact,
       child: Padding(
         padding: const EdgeInsets.only(top: AppSpacing.sm),
-        child: PlanChart<ScheduleTask>(
+        child: _chartWithNotice(schedule, PlanChart<ScheduleTask>(
           key: const ValueKey('project-schedule-chart'),
           controller: controller,
           draft: _drawn!.draft,
@@ -159,10 +159,24 @@ class _ProjectScheduleScreenState extends ConsumerState<ProjectScheduleScreen> {
           promised: {for (final task in schedule.tasks) task.id: ?task.promised},
           editing: _editing,
           onOpen: _open,
-        ),
+        )),
       ),
     );
   }
+
+  /// [chart], and over it the word that some links of [schedule] are not counted, where there are such.
+  Widget _chartWithNotice(ProjectSchedule schedule, Widget chart) => schedule.linksUnread
+      ? Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(left: AppSpacing.md, right: AppSpacing.md, bottom: AppSpacing.sm),
+              child: Text(context.l10n.projectScheduleLinksUnread, key: const ValueKey('project-schedule-links-unread')),
+            ),
+            Expanded(child: chart),
+          ],
+        )
+      : chart;
 
   /// A finished task stays on the days it took; it is changed in its form.
   static BoardItem<ScheduleTask> _item(ScheduleTask task, Placement placement, {String detail = ''}) => BoardItem(

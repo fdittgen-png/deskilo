@@ -1,6 +1,6 @@
 {
   "instanceOwnerTitle": "Proprietario dell'istanza",
-  "instanceOwnerHelp": "Questa installazione è condivisa da tutti i suoi spazi. Il proprietario dell'istanza ne risponde: lo contatti per tutto ciò che riguarda l'intera installazione, come gli assistenti.",
+  "instanceOwnerHelp": "Questa installazione è condivisa da tutte le sue attività. Il proprietario dell'istanza ne risponde: lo contatti per tutto ciò che riguarda l'intera installazione, come gli assistenti.",
   "instanceOwnerNone": "Non è ancora stato definito un proprietario dell'istanza.",
   "instanceOwnerCopyEmail": "Copia l'indirizzo e-mail",
   "instanceOwnerCopied": "Indirizzo e-mail copiato.",
@@ -8,7 +8,7 @@
   "instanceYouAreDelegate": "È un delegato del proprietario dell'istanza.",
   "instanceDelegatesTitle": "Delegati",
   "instanceDelegatesNone": "Nessun delegato.",
-  "instanceDelegatesHelp": "Un delegato può eseguire la configurazione degli assistenti per l'intera installazione. Non può delegare a sua volta e non vede altri spazi.",
+  "instanceDelegatesHelp": "Un delegato può eseguire la configurazione degli assistenti per l'intera installazione. Non può delegare a sua volta e non vede altre attività.",
   "instanceDelegateFieldLabel": "Indirizzo e-mail di un account",
   "instanceDelegateAdd": "Delega il ruolo",
   "instanceDelegateWithdraw": "Revoca la delega",

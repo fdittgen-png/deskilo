@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/ui/open_modal.dart';
+import '../../../../core/ui/settings_dialog.dart';
 import '../../domain/member.dart';
 import '../../domain/site.dart';
 import '../../providers/member_admin_providers.dart';
@@ -52,25 +52,28 @@ Future<void> _pickHomeSiteAmong(
   List<Site> sites,
 ) async {
   final l10n = context.l10n;
-  final chosen = await showAppDialog<String>(
-    context: context,
-    builder: (context) => SimpleDialog(
-      title: Text(l10n.memberHomeSiteLabel),
-      children: [
-        for (final site in sites)
-          ListTile(
-            key: ValueKey('home-site-${site.id}'),
-            leading: Icon(
-              (member.homeSiteId ?? '') == (site.isDefault ? '' : site.id)
-                  ? Icons.radio_button_checked
-                  : Icons.radio_button_off,
+  final chosen = await showSettingsDialog<String>(
+    context,
+    builder: (context) => SettingsDialog.choice(
+      title: l10n.memberHomeSiteLabel,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final site in sites)
+            ListTile(
+              key: ValueKey('home-site-${site.id}'),
+              leading: Icon(
+                (member.homeSiteId ?? '') == (site.isDefault ? '' : site.id)
+                    ? Icons.radio_button_checked
+                    : Icons.radio_button_off,
+              ),
+              title: Text(site.name),
+              subtitle: site.hasAddress ? Text(site.postalBlock) : null,
+              onTap: () =>
+                  Navigator.of(context).pop(site.isDefault ? '' : site.id),
             ),
-            title: Text(site.name),
-            subtitle: site.hasAddress ? Text(site.postalBlock) : null,
-            onTap: () =>
-                Navigator.of(context).pop(site.isDefault ? '' : site.id),
-          ),
-      ],
+        ],
+      ),
     ),
   );
   if (chosen == null || !context.mounted) return;

@@ -11,9 +11,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/debouncer.dart';
+import '../../../../core/ui/me_kit/me_entry.dart';
+import '../../../../core/ui/me_kit/me_face.dart';
+import '../../../../core/ui/me_kit/me_says.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../workspace/domain/member_note.dart';
 import '../../../workspace/domain/member_note_refs.dart';
 import '../../../workspace/providers/conversation_providers.dart';
@@ -82,46 +85,43 @@ class _InboxMessageMatchesState extends ConsumerState<InboxMessageMatches> {
   }
 
   Widget _found(BuildContext context, List<MemberNote> found) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
+    final l10n = context.l10n, t = MeTokens.of(context), text = Theme.of(context).textTheme;
     if (found.isEmpty) {
       return widget.conversationsMatched
           ? const SizedBox.shrink()
-          : Padding(
-              padding: AppSpacing.lgAll,
-              child: Text(
-                l10n.messageSearchNothing,
-                key: const ValueKey('inbox-message-matches-none'),
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodySmall,
-              ),
+          : MeNothing(
+              key: const ValueKey('inbox-message-matches-none'),
+              icon: Icons.search_off_rounded,
+              text: l10n.messageSearchNothing,
             );
     }
     // Names are labels: one not read yet is left blank.
-    final names = ref.watch(memberNamesProvider).value;
-    final format = appFormatOf(context);
+    final names = ref.watch(memberNamesProvider).value, format = appFormatOf(context);
+    final business = ref.watch(currentWorkspaceProvider).value?.id;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.xs),
-          child: Text(
-            l10n.messagesTitle,
-            style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.primary),
-          ),
-        ),
+        MeHeading(l10n.messagesTitle),
         for (final note in found)
-          ListTile(
+          MeEntry(
             key: ValueKey('inbox-message-match-${note.id}'),
-            leading: const Icon(Icons.chat_bubble_outline),
-            // #821 -- labels, never raw reference tokens.
-            title: Text(notePlainText(note.body, words: ref.watch(noteWordsShownProvider)), maxLines: 2, overflow: TextOverflow.ellipsis),
-            subtitle: Text(
-              '${names?[note.fromMemberId] ?? ''} · '
-              '${format.dates(DateShape.date).format(format.wall(note.createdAt))}',
+            hue: business == null ? null : t.sourceHueOf(business),
+            face: MeFace.person(names?[note.fromMemberId] ?? ''),
+            title: names?[note.fromMemberId] ?? '',
+            corner: Text(
+              format.dates(DateShape.date).format(format.wall(note.createdAt)),
+              style: text.bodySmall?.copyWith(color: t.secondaryText),
             ),
+            lines: [
+              // #821 -- labels, never raw reference tokens.
+              Text(
+                notePlainText(note.body, words: ref.watch(noteWordsShownProvider)),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: text.bodyMedium?.copyWith(color: t.text),
+              ),
+            ],
             // A note without a conversation (an admin broadcast) has no thread to open.
-            enabled: note.conversationId != null,
             onTap: switch (note.conversationId) {
               final id? => () => widget.onOpen(id),
               null => null,

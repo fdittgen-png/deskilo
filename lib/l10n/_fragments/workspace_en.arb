@@ -613,7 +613,7 @@
   "@regionalDeviceZone": {
     "description": "#711 - globalization"
   },
-  "regionalDeviceZoneHint": "Off: times show in the workspace's zone, the one bookings are made in. On: your device's, labelled where it differs.",
+  "regionalDeviceZoneHint": "Off: times show in the business's zone, the one bookings are made in. On: your device's, labelled where it differs.",
   "@regionalDeviceZoneHint": {
     "description": "#711 - globalization"
   },

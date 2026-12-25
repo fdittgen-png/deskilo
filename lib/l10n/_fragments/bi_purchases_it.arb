@@ -110,7 +110,7 @@
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
-  "biContributionNotProfit": "Non è un utile: non comprende ammortamenti, stipendi né spese bancarie.",
+  "biContributionNotProfit": "Non è un utile: non comprende ammortamenti né stipendi, e solo le spese bancarie che ha registrato.",
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },

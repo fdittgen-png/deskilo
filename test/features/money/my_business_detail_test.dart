@@ -8,6 +8,7 @@ import 'package:deskilo/core/backend/operation_context.dart';
 import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/features/money/domain/business_payables.dart';
 import 'package:deskilo/features/money/domain/business_receivables.dart';
+import 'package:deskilo/features/money/domain/purchase_obligation.dart';
 import 'package:deskilo/features/money/domain/supplier_balance.dart';
 import 'package:deskilo/features/money/domain/supplier_payables_page.dart';
 import 'package:deskilo/features/money/presentation/widgets/business_detail_sheet.dart';
@@ -104,6 +105,12 @@ void main() {
       size: const Size(800, 1200),
     );
     await tester.pumpAndSettle();
+    expect(find.text('Studio A'), findsOneWidget);
+    expect(
+      find.text('To collect · EUR'),
+      findsOneWidget,
+      reason: 'the head says which figure of the page the rows stand behind',
+    );
     expect(find.byKey(const ValueKey('business-detail-row-a')), findsOneWidget);
     expect(find.byKey(const ValueKey('business-detail-row-b')), findsOneWidget);
     expect(find.byKey(const ValueKey('business-detail-row-c')), findsNothing);
@@ -183,13 +190,14 @@ void main() {
     await pumpApp(
       tester,
       Scaffold(
-        body: BusinessDetailSheet(detail: PayablesDetail(_target, 'Studio A', 'EUR', 'member')),
+        body: BusinessDetailSheet(detail: PayablesDetail(_target, 'Studio A', 'EUR', CreditorKind.member)),
       ),
       overrides: [businessPayablesRepositoryProvider.overrideWithValue(repo)],
       size: const Size(800, 1200),
     );
     await tester.pumpAndSettle();
     expect(repo.kind, 'member');
+    expect(find.text('Expenses owed to members · EUR'), findsOneWidget);
     // an answered empty page is "no rows", not a failure
     expect(find.byKey(const ValueKey('business-detail-failed')), findsNothing);
     expect(find.text('No rows.'), findsOneWidget);

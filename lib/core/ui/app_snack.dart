@@ -12,6 +12,7 @@ import 'adaptive/window_class.dart';
 import 'app_durations.dart';
 import 'kit/bottom_action_bar.dart' show BottomActionBarInset;
 import 'kit/kit_metrics.dart';
+import 'me_kit/me_tokens.dart';
 
 /// The colours of a notice, the mark before its message, and its width where
 /// it does not take the window's; without one, a notice has the theme's
@@ -32,6 +33,8 @@ typedef _Look = ({
 ///  - [info]: neutral notices (occupied-by, closure info) — the theme's
 ///    default inverse-surface look.
 ///
+/// On a wide window of Me a notice is as wide as a sentence, as everything Me says is.
+///
 /// All variants float (Material 3 recommendation) and keep the message as
 /// a plain [Text] — tests keep asserting on the exact text. State is never
 /// conveyed by color alone (spec §11): the message itself carries the
@@ -39,11 +42,19 @@ typedef _Look = ({
 ///
 /// A notice closes by itself, with one exception: a refusal that carries its
 /// way out (`wayOut`) waits until the person follows it, closes it, or the
-/// next notice takes its place.
+/// next notice takes its place. A bar that comes in at the end of the page
+/// while a notice stands there goes under it: the notice moves up.
 abstract final class AppSnack {
   /// The notice of each messenger that waits for the person, so that the next
   /// one replaces it instead of queuing behind it for ever.
   static final _waiting = Expando<Object>();
+
+  /// The notices that have not closed yet, in the order they were raised.
+  static final _open = <_Notice>[];
+
+  /// Whether the bars at the end of a page are listened to; from the first
+  /// notice on.
+  static bool _follows = false;
 
   /// The width of a notice that is one line of a short sentence, on a wide
   /// window; null where it takes the window's. Above a page's action bar a
@@ -158,25 +169,60 @@ abstract final class AppSnack {
     final said = _content(text, look);
     // what the bar's one slot cannot hold, or cannot wrap, stands with the sentence
     final buttons = waits ? [_button(context, wayOut, look?.foreground)] : [if (actions.length > 1) ...actions];
-    final shown = messenger.showSnackBar(
-      SnackBar(
-        persist: waits,
-        duration: assisted ? AppDurations.assistedNotice : AppDurations.notice,
-        showCloseIcon: assisted || waits,
-        closeIconColor: waits ? look?.foreground : null,
-        behavior: SnackBarBehavior.floating,
-        // #4646 -- above a page's action bar, never over the buttons it reports on
-        margin: switch (BottomActionBarInset.height.value) {
-          final bar when bar > 0 => EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md + bar),
-          _ => null,
-        },
-        width: look?.width,
-        backgroundColor: look?.background,
-        action: buttons.isEmpty ? actions.firstOrNull : null,
-        content: buttons.isEmpty ? said : _WithButtons(said, buttons),
+    final width = look?.width ?? (Theme.of(context).extension<MeTokens>() == null ? null : _narrowOn(context));
+    if (!_follows) {
+      _follows = true;
+      BottomActionBarInset.height.addListener(_rise);
+    }
+    _raise(
+      _Notice(
+        messenger,
+        waits: waits,
+        above: (bar) => SnackBar(
+          persist: waits,
+          duration: assisted ? AppDurations.assistedNotice : AppDurations.notice,
+          showCloseIcon: assisted || waits,
+          closeIconColor: waits ? look?.foreground : null,
+          behavior: SnackBarBehavior.floating,
+          // #4646 -- above a page's action bar, never over the buttons it reports on
+          margin: bar > 0 ? EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md + bar) : null,
+          width: bar > 0 ? null : width,
+          backgroundColor: look?.background,
+          action: buttons.isEmpty ? actions.firstOrNull : null,
+          content: buttons.isEmpty ? said : _WithButtons(said, buttons),
+        ),
       ),
     );
-    if (waits) _hold(messenger, shown);
+  }
+
+  /// Gives [notice] to its messenger, above the bar that is there now.
+  static void _raise(_Notice notice) {
+    final bar = BottomActionBarInset.height.value;
+    final shown = notice.messenger.showSnackBar(notice.above(bar));
+    notice
+      ..bar = bar
+      ..shown = shown;
+    if (!_open.contains(notice)) _open.add(notice);
+    if (notice.waits) _waiting[notice.messenger] = shown;
+    unawaited(shown.closed.then((_) {
+      if (identical(_waiting[notice.messenger], shown)) _waiting[notice.messenger] = null;
+      // raised again meanwhile: it is still open
+      if (identical(notice.shown, shown)) _open.remove(notice);
+    }));
+  }
+
+  /// A bar has come in, or grown: the notices it would lie under are raised
+  /// again above it.
+  static void _rise() {
+    _open.removeWhere((notice) => !notice.messenger.mounted);
+    final bar = BottomActionBarInset.height.value;
+    for (final messenger in {for (final n in _open) if (n.bar < bar) n.messenger}) {
+      final again = [for (final n in _open) if (n.messenger == messenger) n];
+      messenger
+        ..clearSnackBars()
+        ..removeCurrentSnackBar();
+      again.forEach(_raise);
+    }
   }
 
   /// The message with what [look] puts before it. The message stays a plain
@@ -187,17 +233,6 @@ abstract final class AppSnack {
     final leading = look.leading;
     if (leading == null) return message;
     return Row(children: [leading, const SizedBox(width: 12), Expanded(child: message)]);
-  }
-
-  /// Notes that [shown] waits for the person, until it is closed.
-  static void _hold(
-    ScaffoldMessengerState messenger,
-    ScaffoldFeatureController<SnackBar, SnackBarClosedReason> shown,
-  ) {
-    _waiting[messenger] = shown;
-    unawaited(shown.closed.then((_) {
-      if (identical(_waiting[messenger], shown)) _waiting[messenger] = null;
-    }));
   }
 
   /// The button of [wayOut]. The router is taken now: the notice may outlive
@@ -219,6 +254,23 @@ abstract final class AppSnack {
       },
     );
   }
+}
+
+/// A notice from when it is raised until it closes.
+class _Notice {
+  _Notice(this.messenger, {required this.waits, required this.above});
+
+  final ScaffoldMessengerState messenger;
+
+  /// Whether it stays until the person closes it.
+  final bool waits;
+
+  /// The notice as it stands above a bar of this height; 0 without one.
+  final SnackBar Function(double bar) above;
+
+  /// The height of the bar it was raised above.
+  double bar = 0;
+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? shown;
 }
 
 /// What a notice says, with its buttons: beside the sentence in a notice across a wide window, under it on a phone and in

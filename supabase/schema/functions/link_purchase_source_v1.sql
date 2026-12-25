@@ -40,7 +40,7 @@ begin
     raise exception 'only a received supplier invoice can be linked by hand';
   end if;
   select * into v_inbox from public.einvoice_inbox
-   where id = p_source_id and workspace_id = p_workspace_id;
+   where id = p_source_id and workspace_id = p_workspace_id for update;
   if v_inbox.id is null then raise exception 'unknown supplier invoice'; end if;
   if v_inbox.status = 'rejected' then raise exception 'that supplier invoice was rejected'; end if;
   if v_inbox.currency <> v_doc.currency then
@@ -66,7 +66,7 @@ begin
   insert into public.purchase_sources
     (workspace_id, purchase_id, source_kind, source_id, role, original_hash,
      original_reference, linked_by)
-  values (p_workspace_id, v_doc.id, 'inbox', v_inbox.id, 'evidence', v_inbox.document_hash,
+  values (p_workspace_id, v_doc.id, 'inbox', v_inbox.id, 'evidence', coalesce(v_inbox.document_hash, ''),
           left(v_inbox.invoice_number, 200), v_me)
   on conflict (workspace_id, source_kind, source_id) do nothing;
   v_result := jsonb_build_object('purchase_id', v_doc.id, 'source_kind', 'inbox',

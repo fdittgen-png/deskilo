@@ -73,7 +73,7 @@ const List<RouteCoverage> routeCoverage = [
   // #2552 — the personal shell's branches: the person's own pages, covered
   // as `/me` is; its messenger pages excluded as every messenger is.
   RouteCoverage('/me/spaces', CoverageStatus.planned, owner: '#1881 B', title: 'meMySpaces'),
-  RouteCoverage('/me/spaces/manage', CoverageStatus.planned, owner: '#1881 B', title: 'profilesTitle'),
+  RouteCoverage('/me/spaces/manage', CoverageStatus.planned, owner: '#1881 B', title: 'mySpacesManage'),
   RouteCoverage('/me/discover', CoverageStatus.planned, owner: '#1881 B', title: 'meTabDiscover'),
   RouteCoverage('/me/calendar', CoverageStatus.planned, owner: '#1881 B', title: 'tabCalendar'),
   RouteCoverage.excluded('/me/messages', ProtectedSurface.messenger, title: 'messagesTitle'),
@@ -81,6 +81,9 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/me/formats', CoverageStatus.planned, owner: '#1881 B', title: 'regionalFormatsTitle'),
   RouteCoverage('/me/account', CoverageStatus.planned, owner: '#1881 B', title: 'meUtilityAccount'),
   RouteCoverage.excluded('/me/account/connections', ProtectedSurface.provider, title: 'portalConnections'),
+  RouteCoverage.excluded('/me/account/linked', ProtectedSurface.authentication, title: 'linkedAccountsTitle'),
+  RouteCoverage.excluded('/me/account/privacy', ProtectedSurface.identity, title: 'privacyTitle'),
+  RouteCoverage.excluded('/me/account/personal', ProtectedSurface.identity, title: 'personalInfoTitle'),
   RouteCoverage('/discover', CoverageStatus.planned, owner: '#1881 B', title: 'meTabDiscover'),
   RouteCoverage('/discover-availability', CoverageStatus.planned, owner: '#1881 B', title: 'meFindPlaceTitle'),
   RouteCoverage('/p/:id', CoverageStatus.planned, owner: '#1881 B', record: RecordKind.place, list: '/discover'),

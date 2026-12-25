@@ -18,14 +18,20 @@ import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
-import '../../../core/theme/personal_theme.dart';
 import '../../../core/ui/kit/copy_value.dart';
-import '../../../core/ui/kit/kit_metrics.dart';
-import '../../../core/ui/kit/status_chip.dart';
-import '../../../core/ui/kit/tile_row.dart';
+import '../../../core/ui/me_kit/me_card.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_face.dart';
+import '../../../core/ui/me_kit/me_item_keys.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_stagger.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/private_value.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../directory/domain/inbox_composition.dart';
 import '../../directory/domain/inbox_sources.dart';
+import '../../directory/domain/messenger.dart';
+import '../../directory/presentation/messenger/conversation_face.dart';
 import '../../directory/presentation/messenger/open_inbox_entry.dart';
 import '../../directory/providers/messenger_providers.dart';
 import '../../money/presentation/my_finances_route.dart';
@@ -34,34 +40,14 @@ import '../application/personal_overview.dart';
 import '../domain/personal_workspace_refs.dart';
 import '../providers/me_providers.dart';
 import '../providers/me_snooze_provider.dart' show meSnoozeProvider;
-import 'kit/me_card.dart';
-import 'kit/me_item_keys.dart';
-import 'kit/me_stagger.dart';
 import 'me_money_card.dart';
 import 'me_needs_actions.dart';
 import 'me_needs_businesses.dart';
 import 'personal_overview_sections.dart';
 
-/// How many items Needs attention lists before it says how many more wait:
+/// How many items Needs attention lists before it offers the others:
 /// a composition choice of this page, not a limit on what is read.
 const int _attentionPreview = 5;
-
-/// A note on what an answer covers.
-class _CoverageNote extends StatelessWidget {
-  const _CoverageNote({super.key, required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-    child: Text(
-      text,
-      style: Theme.of(context).textTheme.bodySmall
-          ?.copyWith(color: PersonalTheme.of(context).warning),
-    ),
-  );
-}
 
 /// What waits for me, or null while a source is not read yet: the first visit
 /// decides "nothing here" from the same sources the section shows.
@@ -69,35 +55,35 @@ List<AttentionItem>? attentionItemsOf(
   WidgetRef ref,
   PersonalWorkspaceRefs? refs,
 ) {
-  // #3659 — each invoice is late on its own business's day.
-  final now = ref.watch(financeNowProvider);
-  final documents = ref.watch(financeOverviewProvider);
-  final inbox = ref.watch(messengerInboxProvider);
+  final documents = ref.watch(financeOverviewProvider).value;
+  final inbox = ref.watch(messengerInboxProvider).value;
   // #3682 — a host still reading or that did not answer leaves the
   // documents unread: nothing is decided from part of them.
-  final read = documents.value;
-  final owed = read == null || read.notAnswered.isNotEmpty
+  if (documents == null || documents.notAnswered.isNotEmpty || inbox == null || refs == null) return null;
+  return attentionItems(documents: _owedDocuments(ref), refs: refs, inbox: inbox);
+}
+
+/// What I owe, each invoice late on its own business's day (#3659); null before it is read. Me is production: the test
+/// documents of a development space never count.
+List<OwedDocument>? _owedDocuments(WidgetRef ref) {
+  final now = ref.watch(financeNowProvider);
+  final read = ref.watch(financeOverviewProvider).value;
+  return read == null
       ? null
-      : read.production(ref.watch(financeDevelopmentWorkspaceIdsProvider)).payable;
-  if (owed == null || inbox.value == null || refs == null) return null;
-  return attentionItems(
-    documents: [
-      for (final d in owed)
-        OwedDocument(
-          id: d.id,
-          workspaceId: d.networkId,
-          workspaceName: d.workspaceName,
-          number: d.number,
-          remainingCents: d.remainingCents,
-          currency: d.currency,
-          dueOn: d.dueOn,
-          overdue: d.overdueAt(now),
-          dueToday: d.dueTodayAt(now),
-        ),
-    ],
-    refs: refs,
-    inbox: inbox.value,
-  );
+      : [
+          for (final d in read.production(ref.watch(financeDevelopmentWorkspaceIdsProvider)).payable)
+            OwedDocument(
+              id: d.id,
+              workspaceId: d.networkId,
+              workspaceName: d.workspaceName,
+              number: d.number,
+              remainingCents: d.remainingCents,
+              currency: d.currency,
+              dueOn: d.dueOn,
+              overdue: d.overdueAt(now),
+              dueToday: d.dueTodayAt(now),
+            ),
+        ];
 }
 
 /// #3682 — whether a connected host is still being read, and whether, once
@@ -112,54 +98,77 @@ List<AttentionItem>? attentionItemsOf(
 
 /// My own unpaid documents, undecided requests and unread conversations,
 /// each read on its own; each record once.
-class NeedsAttentionSection extends ConsumerWidget {
-  const NeedsAttentionSection({super.key, required this.expanded});
-
-  final bool expanded;
+class NeedsAttentionSection extends ConsumerStatefulWidget {
+  const NeedsAttentionSection({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<NeedsAttentionSection> createState() => _NeedsAttentionSectionState();
+}
+
+class _NeedsAttentionSectionState extends ConsumerState<NeedsAttentionSection> {
+  /// Whether the person asked for all of them.
+  bool _all = false;
+
+  // #4414 kept: each source's failure is named in _unread (SourceUnavailable)
+  static bool _failed(AsyncValue<Object?> a) => a.hasError && !a.isLoading;
+
+  /// The sources that did not answer, each with its own Try again, and those that answered in part.
+  List<Widget> _unread({required bool partialDocuments, required bool partialInbox}) {
+    final l10n = context.l10n;
+    return [
+      if (_failed(ref.watch(financeOverviewProvider)))
+        SourceUnavailable(
+          key: const ValueKey('me-overview-documents-unavailable'),
+          text: l10n.meOverviewAttentionDocumentsUnavailable,
+          onRetry: () => ref.invalidate(financeOverviewProvider),
+        )
+      else if (partialDocuments)
+        MeNotice(
+          key: const ValueKey('me-overview-documents-partial'),
+          text: l10n.meOverviewAttentionDocumentsPartial,
+        ),
+      if (_failed(ref.watch(personalWorkspaceRefsProvider)))
+        SourceUnavailable(
+          key: const ValueKey('me-overview-applications-unavailable'),
+          text: l10n.meOverviewAttentionApplicationsUnavailable,
+          onRetry: () => ref.invalidate(personalWorkspaceRefsProvider),
+        ),
+      if (_failed(ref.watch(messengerInboxProvider)))
+        SourceUnavailable(
+          key: const ValueKey('me-overview-messages-unavailable'),
+          text: l10n.meOverviewAttentionMessagesUnavailable,
+          onRetry: () => ref.invalidate(messengerInboxProvider),
+        )
+      else if (partialInbox)
+        MeNotice(
+          key: const ValueKey('me-overview-messages-partial'),
+          text: l10n.meOverviewAttentionMessagesPartial,
+        ),
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final documents = ref.watch(financeOverviewProvider);
     final refs = ref.watch(personalWorkspaceRefsProvider);
     final inbox = ref.watch(messengerInboxProvider);
-    final now = ref.watch(financeNowProvider);
-    // Me is production: a development space's test documents never count.
-    final owed = documents.value
-        ?.production(ref.watch(financeDevelopmentWorkspaceIdsProvider))
-        .payable;
     // A refresh keeps what was read before; a failure says so beside it.
     final all = attentionItems(
-      documents: owed == null
-          ? null
-          : [
-              for (final d in owed)
-                OwedDocument(
-                  id: d.id,
-                  workspaceId: d.networkId,
-                  workspaceName: d.workspaceName,
-                  number: d.number,
-                  remainingCents: d.remainingCents,
-                  currency: d.currency,
-                  dueOn: d.dueOn,
-                  overdue: d.overdueAt(now),
-                  dueToday: d.dueTodayAt(now),
-                ),
-            ],
+      documents: _owedDocuments(ref),
       refs: refsOfCurrentAccount(refs),
       inbox: inbox.value,
     );
     // #4921 -- what the person moved to tomorrow leaves Today until then; it still waits where it lives.
     final items = _notSnoozed(ref, all);
-    // #4414 kept: each source's failure is named below (SourceUnavailable)
-    bool failed(AsyncValue<Object?> a) => a.hasError && !a.isLoading;
     final businesses = meNeedsBusinessesOf(context, ref);
-    final businessLines = businesses.lines(items.take(_attentionPreview).length);
+    final shown = items.take(_all ? items.length : _attentionPreview), more = items.length - shown.length;
+    final businessLines = businesses.lines(shown.length);
     final sources = [documents, refs, inbox, ?businesses.read];
     final (hostsReading, partialDocuments) = _hostsCoverage(ref);
     final reading =
-        hostsReading || sources.any((a) => !a.hasValue && !failed(a));
-    final settled = sources.every((a) => a.hasValue && !failed(a));
+        hostsReading || sources.any((a) => !a.hasValue && !_failed(a));
+    final settled = sources.every((a) => a.hasValue && !_failed(a));
     final read = inbox.value;
     // #2556 — a source that failed or cannot be reached is said beside the
     // others, never counted as nothing waiting.
@@ -171,61 +180,38 @@ class NeedsAttentionSection extends ConsumerWidget {
     return OverviewSection(
       sectionKey: 'me-overview-attention',
       title: l10n.meOverviewAttentionTitle,
-      expanded: expanded,
       children: [
-        if (failed(documents))
-          SourceUnavailable(
-            key: const ValueKey('me-overview-documents-unavailable'),
-            text: l10n.meOverviewAttentionDocumentsUnavailable,
-            onRetry: () => ref.invalidate(financeOverviewProvider),
-          )
-        else if (partialDocuments)
-          _CoverageNote(
-            key: const ValueKey('me-overview-documents-partial'),
-            text: l10n.meOverviewAttentionDocumentsPartial,
-          ),
-        if (failed(refs))
-          SourceUnavailable(
-            key: const ValueKey('me-overview-applications-unavailable'),
-            text: l10n.meOverviewAttentionApplicationsUnavailable,
-            onRetry: () => ref.invalidate(personalWorkspaceRefsProvider),
-          ),
-        if (failed(inbox))
-          SourceUnavailable(
-            key: const ValueKey('me-overview-messages-unavailable'),
-            text: l10n.meOverviewAttentionMessagesUnavailable,
-            onRetry: () => ref.invalidate(messengerInboxProvider),
-          )
-        else if (partialInbox)
-          _CoverageNote(
-            key: const ValueKey('me-overview-messages-partial'),
-            text: l10n.meOverviewAttentionMessagesPartial,
-          ),
+        ..._unread(partialDocuments: partialDocuments, partialInbox: partialInbox),
         // #4921 S9 -- the rows arrive one after the other the first time
-        for (final (i, item) in items.take(_attentionPreview).indexed)
+        for (final (i, item) in shown.indexed)
           MeStagger(key: ValueKey('me-stagger-${item.key}'), index: i, child: _AttentionRow(item: item)),
-        if (items.length > _attentionPreview)
-          Text(
-            l10n.meOverviewAttentionMore(items.length - _attentionPreview),
-            key: const ValueKey('me-overview-attention-more'),
+        if (more > 0)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
+              key: const ValueKey('me-overview-attention-more'),
+              onPressed: () => setState(() => _all = true),
+              child: Text(l10n.meOverviewAttentionMore(more)),
+            ),
           ),
         // the businesses in which something waits for me, after my own things and never cut from the list
         ...businessLines,
         if (reading)
           const SectionLoading(key: ValueKey('me-overview-attention-loading'))
         else if (settled && items.isEmpty && businessLines.isEmpty && !partialDocuments && !partialInbox)
-          MeAllClear(
-            l10n.meOverviewAttentionNone,
-            key: const ValueKey('me-overview-attention-none'),
+          OverviewWords(
+            child: MeAllClear(
+              l10n.meOverviewAttentionNone,
+              key: const ValueKey('me-overview-attention-none'),
+            ),
           ),
       ],
     );
   }
 }
 
-/// One thing that waits: a row of Me whose whole text is the one button that
-/// leads to it, named by what and where. The amount of a document is private:
-/// masked until revealed, its own target beside the row's button.
+/// One thing that waits: an entry in the colour of its business that leads to it, with what it asks of the person as its
+/// button. The amount of a document is private: masked until revealed, a target of its own under the words.
 class _AttentionRow extends ConsumerWidget {
   const _AttentionRow({required this.item});
 
@@ -233,98 +219,111 @@ class _AttentionRow extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final d = item.document;
-    final (icon, title, detail, chip, onTap, verb) = switch (item.kind) {
-      PersonalAttentionKind.document => (
-        Icons.receipt_long_outlined,
-        l10n.meOverviewAttentionDocumentTitle(d!.number, d.workspaceName),
-        d.dueOn == null
-            ? null
-            : l10n.meOverviewAttentionDue(
-                ref.watch(personalFormatProvider).date(d.dueOn!),
-              ),
-        StatusChip(
-          tone: d.overdue
-              ? StatusTone.due
-              : d.dueToday
-              ? StatusTone.neutral
-              : StatusTone.warn,
-          label: d.overdue
-              ? l10n.meOverviewAttentionOverdue
-              : d.dueToday
-              ? l10n.invoicingStatusDueToday
-              : l10n.meOverviewAttentionToPay,
-        ),
-        () => context.push(myFinancesRoute(workspaceId: d.workspaceId)),
-        l10n.meNeedsVerbPay,
-      ),
-      PersonalAttentionKind.application => (
-        Icons.hourglass_top_outlined,
-        item.application!.label ?? l10n.meRefUnnamed,
-        l10n.meOverviewAttentionApplication(
-          item.application!.label ?? l10n.meRefUnnamed,
-        ),
-        null,
-        () => context.push(Routes.applications),
-        l10n.meNeedsVerbView,
-      ),
-      PersonalAttentionKind.conversation => (
-        Icons.forum_outlined,
-        item.conversation!.title.isNotEmpty
-            ? item.conversation!.title
-            : item.conversation!.workspaceName,
-        l10n.meOverviewAttentionConversation(item.conversation!.unread),
-        null,
-        () => unawaited(openInboxEntry(context, ref, item.conversation!)),
-        l10n.meNeedsVerbReply,
-      ),
+    final l10n = context.l10n, t = MeTokens.of(context);
+    final (entry, onTap, verb) = switch (item.kind) {
+      PersonalAttentionKind.document => _document(context, ref, item),
+      PersonalAttentionKind.application => _application(context, item.application!),
+      PersonalAttentionKind.conversation => _conversation(context, ref, item.conversation!),
     };
-    final row = TileRow(
-      key: ValueKey('me-overview-action-${item.key}'),
-      leading: Icon(icon),
-      title: title,
-      subtitle: detail,
-      semanticLabel: [title, ?detail].join('. '),
-      // #4921 -- every row names what it asks of the person, as its own button.
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          MeNeedsVerb(buttonKey: ValueKey('me-overview-verb-${item.key}'), label: verb, onPressed: onTap),
-          MeSnoozeButton(itemKey: item.key),
+    void snooze() => MeSnoozeButton.snooze(context, ref, item.key);
+    return KeyedSubtree(
+      key: ValueKey('me-overview-${item.key}'),
+      // E does what the entry asks, S reminds tomorrow, wherever the keyboard is in it
+      child: MeItemKeys(
+        acts: {MeItemAct.main: onTap, MeItemAct.snooze: snooze},
+        child: MeEntry(
+          key: ValueKey('me-overview-action-${item.key}'),
+          title: entry.title,
+          said: entry.said,
+          hue: entry.business == null ? null : t.sourceHueOf(entry.business!),
+          standing: item.kind == PersonalAttentionKind.application ? MeStanding.waiting : MeStanding.settled,
+          face: entry.face,
+          lines: entry.lines,
+          button: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              MeSnoozeButton(itemKey: item.key),
+              MeNeedsVerb(
+                buttonKey: ValueKey('me-overview-verb-${item.key}'),
+                label: verb(l10n),
+                onPressed: onTap,
+              ),
+            ],
+          ),
+          onTap: onTap,
+        ),
+      ),
+    );
+  }
+
+  static _Waiting _document(BuildContext context, WidgetRef ref, AttentionItem item) {
+    final l10n = context.l10n, t = MeTokens.of(context), states = t.states, d = item.document!;
+    final due = d.dueOn == null ? null : l10n.meOverviewAttentionDue(ref.watch(personalFormatProvider).date(d.dueOn!));
+    final (state, color) = d.overdue
+        ? (l10n.meOverviewAttentionOverdue, states.danger)
+        : d.dueToday
+        ? (l10n.invoicingStatusDueToday, states.warning)
+        : (l10n.meOverviewAttentionToPay, states.warning);
+    return (
+      (
+        title: l10n.invoicePageTitle(d.number),
+        said: [l10n.meOverviewAttentionDocumentTitle(d.number, d.workspaceName), state, ?due].join('. '),
+        business: d.workspaceId,
+        face: MeFace.sign(Icons.receipt_long_outlined, hue: t.sourceHueOf(d.workspaceId)),
+        lines: [
+          Text(d.workspaceName),
+          Wrap(
+            spacing: MeSpace.s2,
+            children: [
+              Text(state, style: TextStyle(color: color).meSelected),
+              if (due != null) Text(due),
+            ],
+          ),
+          _Amount(item: item, document: d),
         ],
       ),
-      onTap: onTap,
+      () => context.push(myFinancesRoute(workspaceId: d.workspaceId)),
+      (l10n) => l10n.meNeedsVerbPay,
     );
-    // #4921 S8 -- E does what the row asks, S reminds tomorrow, wherever the keyboard is in the row
-    final keyed = MeItemKeys(acts: {
-      MeItemAct.main: onTap,
-      MeItemAct.snooze: () => MeSnoozeButton.snooze(context, ref, item.key),
-    }, child: row);
-    return Padding(
-      key: ValueKey('me-overview-${item.key}'),
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: d == null
-          ? keyed
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                keyed,
-                // The document's state beside its amount, under the row.
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(start: KitMetrics.tile + KitMetrics.gap),
-                  child: Wrap(
-                    spacing: AppSpacing.sm,
-                    runSpacing: AppSpacing.xs,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [?chip, _Amount(item: item, document: d)],
-                  ),
-                ),
-              ],
-            ),
+  }
+
+  static _Waiting _application(BuildContext context, PersonalWorkspaceRef ref) {
+    final l10n = context.l10n, name = ref.label ?? l10n.meRefUnnamed, words = l10n.meOverviewAttentionApplication(name);
+    return (
+      (
+        title: name,
+        said: null,
+        business: ref.networkId,
+        face: MeFace.sign(Icons.hourglass_top_outlined, hue: MeTokens.of(context).sourceHueOf(ref.networkId)),
+        lines: [Text(words)],
+      ),
+      () => context.push(Routes.applications),
+      (l10n) => l10n.meNeedsVerbView,
+    );
+  }
+
+  static _Waiting _conversation(BuildContext context, WidgetRef ref, InboxEntry entry) {
+    final title = entry.title.isNotEmpty ? entry.title : entry.workspaceName;
+    return (
+      (
+        title: title,
+        said: null,
+        business: entry.workspaceId,
+        face: ConversationFace(kind: entry.kind, title: title, business: entry.workspaceId),
+        lines: [Text(context.l10n.meOverviewAttentionConversation(entry.unread))],
+      ),
+      () => unawaited(openInboxEntry(context, ref, entry)),
+      (l10n) => l10n.meNeedsVerbReply,
     );
   }
 }
+
+/// What an entry of "Needs you" shows, what it opens, and the word on its button.
+typedef _Waiting = (
+  ({String title, String? said, String? business, Widget face, List<Widget> lines}),
+  VoidCallback,
+  String Function(AppLocalizations l10n),
+);
 
 /// [all] without what the person moved to tomorrow.
 List<AttentionItem> _notSnoozed(WidgetRef ref, List<AttentionItem> all) {
@@ -335,16 +334,13 @@ List<AttentionItem> _notSnoozed(WidgetRef ref, List<AttentionItem> all) {
 /// #4921 S2b -- Money on Me › Today, read from the same documents as Needs you: Me is production, so a development
 /// space's test documents never count.
 class MeMoneyCard extends ConsumerWidget {
-  const MeMoneyCard({super.key, required this.expanded});
-
-  final bool expanded;
+  const MeMoneyCard({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final read = ref.watch(financeOverviewProvider);
     final data = read.value?.production(ref.watch(financeDevelopmentWorkspaceIdsProvider));
     return MeMoneyView(
-      expanded: expanded,
       read: data == null
           ? null
           : (
@@ -362,7 +358,7 @@ class MeMoneyCard extends ConsumerWidget {
 }
 
 /// A document's amount in its own currency, masked until revealed.
-class _Amount extends ConsumerWidget {
+class _Amount extends ConsumerWidget implements MeEntryControl {
   const _Amount({required this.item, required this.document});
 
   final AttentionItem item;
@@ -377,6 +373,7 @@ class _Amount extends ConsumerWidget {
         .moneyNamed(d.currency)
         .formatMinor(d.remainingCents);
     return PrivateValue(
+      inLine: true,
       revealKey: ValueKey('me-overview-amount-${item.key}'),
       maskedText: l10n.financesAmountMasked(d.currency),
       hiddenLabel: l10n.financesAmountHidden,

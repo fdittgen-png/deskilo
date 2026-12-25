@@ -1,5 +1,5 @@
 {
-  "meFunctionsIntro": "What Me shows. Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.",
+  "meFunctionsIntro": "Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.",
   "meFunctionCalendar": "Calendar",
   "meFunctionMeetings": "Shared meetings",
   "meFunctionCalendarFeed": "Calendar export and subscription",
@@ -9,6 +9,14 @@
   "meFunctionsFailed": "Your choice could not be saved. Try again.",
   "@meFunctionsIntro": {
     "description": "#4758 the Me functions card: what it is for"
+  },
+  "meFunctionsTitle": "What Me shows",
+  "@meFunctionsTitle": {
+    "description": "#4758 heading over the switches of what the person's own Me shows"
+  },
+  "meAccountParts": "Parts of this page",
+  "@meAccountParts": {
+    "description": "Name of the line of chips that lead to the parts of the page Privacy and account, for a screen reader."
   },
   "@meFunctionCalendar": {
     "description": "#4758 the calendar"

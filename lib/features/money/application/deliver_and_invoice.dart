@@ -90,6 +90,9 @@ class DeliverAndInvoice {
   AtOnceStep _next;
   Future<AtOnceAnswer>? _running;
 
+  /// The order the run works on, once it is known.
+  String? get orderId => _orderId;
+
   /// The first step that is still missing, as far as the run knows.
   AtOnceStep get next => _next;
 

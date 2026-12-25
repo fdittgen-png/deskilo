@@ -13,6 +13,11 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_face.dart';
+import '../../../core/ui/me_kit/me_peek.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/scoped_messenger.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -23,7 +28,6 @@ import '../providers/business_capacities_provider.dart';
 import '../providers/me_providers.dart';
 import 'business_capacity_words.dart';
 import 'ending_acts.dart';
-import 'kit/me_tokens.dart';
 import 'visibility_labels.dart';
 
 /// The detail of [business], closed by its own button, Esc or a tap beside it.
@@ -36,39 +40,25 @@ class KnownBusinessPeek extends StatelessWidget {
   /// Draws the name over the body. The peek has a messenger of its own: what an act answers is said in the peek, where
   /// the page's own notice would lie under it.
   @override
-  Widget build(BuildContext context) => ScopedMessenger(
-    child: Scaffold(
-      key: const ValueKey('known-business-peek'),
-      backgroundColor: MeTokens.of(context).surface,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(MeSpace.s5),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      business.name ?? context.l10n.meRefUnnamed,
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                  ),
-                  IconButton(
-                    key: const ValueKey('known-business-peek-close'),
-                    tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                    icon: const Icon(Icons.close),
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                ],
-              ),
-              _PeekBody(id: business.workspaceId),
-            ],
+  Widget build(BuildContext context) {
+    final name = business.name ?? context.l10n.meRefUnnamed;
+    return ScopedMessenger(
+      child: Scaffold(
+        key: const ValueKey('known-business-peek'),
+        backgroundColor: MeTokens.none,
+        body: MeSheet(
+          title: name,
+          face: MeFace.business(name, hue: MeTokens.of(context).sourceHueOf(business.workspaceId)),
+          closeKey: const ValueKey('known-business-peek-close'),
+          fills: true,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.only(bottom: MeSpace.s5),
+            child: _PeekBody(id: business.workspaceId),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// What the present read of the list says of the business [id].
@@ -96,62 +86,51 @@ class _PeekBody extends ConsumerWidget {
       );
     }
     if (!read.hasValue) return const LoadingView();
-    final plain = text.bodyMedium?.copyWith(color: t.secondaryText);
+    Widget quiet(String words, [String? key]) => Padding(
+      padding: const EdgeInsets.only(left: MeSpace.s4, right: MeSpace.s4, bottom: MeSpace.s2),
+      child: Text(
+        words,
+        key: key == null ? null : ValueKey(key),
+        style: text.bodySmall?.copyWith(color: t.secondaryText),
+      ),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (business?.testSide ?? false) Text(l10n.meTestBusiness, style: plain),
-        _heading(context, l10n.meKnownAs),
+        if (business?.testSide ?? false) quiet(l10n.meTestBusiness),
+        MeHeading(l10n.meKnownAs),
         if (business == null)
-          Text(l10n.meKnownNoCapacity, style: plain)
+          quiet(l10n.meKnownNoCapacity)
         else
           // An act waits for the read after the last one: a button never acts on what the list said before.
           _Capacities(business: business, current: read.isCurrent),
-        _heading(context, l10n.meKnownParts),
-        if (business?.parts.isEmpty ?? true) Text(l10n.meKnownNoParts, style: plain),
+        MeHeading(l10n.meKnownParts),
+        if (business?.parts.isEmpty ?? true) quiet(l10n.meKnownNoParts),
         for (final part in business?.parts ?? const <VisibilityField?>[])
           if (part == null)
-            _line(context, Icons.help_outline, l10n.meKnownOtherPart)
+            _line(Icons.help_outline, l10n.meKnownOtherPart)
           else
-            _line(context, visibilityFieldIcon(part), visibilityFieldLabel(l10n, part)),
+            _line(visibilityFieldIcon(part), visibilityFieldLabel(l10n, part)),
         if (business != null) _ChosenFor(business: business),
         const SizedBox(height: MeSpace.s5),
-        Text(l10n.meKnownEndsHere, key: const ValueKey('known-business-ends-here'), style: plain),
-        const SizedBox(height: MeSpace.s2),
-        Text(l10n.meKnownKeeps, key: const ValueKey('known-business-keeps'), style: plain),
+        quiet(l10n.meKnownEndsHere, 'known-business-ends-here'),
+        quiet(l10n.meKnownKeeps, 'known-business-keeps'),
       ],
     );
   }
 }
 
-/// A heading of the detail.
-Widget _heading(BuildContext context, String words) => Padding(
-  padding: const EdgeInsets.only(top: MeSpace.s5, bottom: MeSpace.s2),
-  child: Text(
-    words,
-    style: Theme.of(context).textTheme.titleSmall?.copyWith(color: MeTokens.of(context).text),
-  ),
-);
-
-/// One line of the detail: its glyph, its words, what is said under them, and its act below.
-Widget _line(BuildContext context, IconData icon, String words, {List<String> notes = const [], Widget? act}) =>
-    Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: Icon(icon, color: MeTokens.of(context).secondaryText),
-          title: Text(words),
-          subtitle: notes.isEmpty
-              ? null
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [for (final note in notes) Text(note)],
-                ),
+/// One line of the detail: its sign, its words, what is said under them, and under those the act that ends it.
+Widget _line(IconData sign, String words, {List<String> notes = const [], Widget? act}) => ListTile(
+  leading: MeFace.sign(sign),
+  title: Text(words),
+  subtitle: notes.isEmpty && act == null
+      ? null
+      : Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [for (final note in notes) Text(note), ?act],
         ),
-        ?act,
-      ],
-    );
+);
 
 /// The capacities of [business], each with its act or with who ends it.
 class _Capacities extends ConsumerWidget {
@@ -177,7 +156,6 @@ class _Capacities extends ConsumerWidget {
       children: [
         for (final c in business.capacities)
           _line(
-            context,
             _icon(c.kind),
             businessCapacityWord(l10n, c.kind),
             notes: [businessCapacityDays(l10n, format, c), ?_whoEnds(l10n, c, isOwner: isOwner)],
@@ -226,7 +204,8 @@ class _LeaveAct extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    return TextButton(
+    return MeLineAct(
+      l10n.meLeaveAction,
       key: const ValueKey('known-business-leave'),
       onPressed: current
           ? () => unawaited(
@@ -240,7 +219,6 @@ class _LeaveAct extends ConsumerWidget {
               ),
             )
           : null,
-      child: Text(l10n.meLeaveAction),
     );
   }
 }
@@ -276,12 +254,12 @@ class _EndBillingAct extends ConsumerWidget {
     // Both lists come in the order the accesses were accepted. While they do not match, one of them is older than the
     // other: no access is ended by guess.
     final grant = grants.length == standing.length ? grants[index] : null;
-    return TextButton(
+    return MeLineAct(
+      context.l10n.meEndBillingAction,
       key: ValueKey('known-business-end-billing-$index'),
       onPressed: current && refs.isCurrent && grant != null
           ? () => unawaited(EndingActs(ref).endBilling(context, business: business, grant: grant))
           : null,
-      child: Text(context.l10n.meEndBillingAction),
     );
   }
 }
@@ -319,13 +297,13 @@ class _ChosenFor extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _heading(context, l10n.meKnownChosenFor),
+        MeHeading(l10n.meKnownChosenFor),
         for (final (field, place) in chosen)
           _line(
-            context,
             visibilityFieldIcon(field),
             visibilityFieldLabel(l10n, field),
-            act: TextButton(
+            act: MeLineAct(
+              l10n.meTakeOutAction,
               key: ValueKey('known-business-take-out-${field.wire}'),
               onPressed: read.isCurrent
                   ? () => unawaited(
@@ -337,7 +315,6 @@ class _ChosenFor extends ConsumerWidget {
                       ),
                     )
                   : null,
-              child: Text(l10n.meTakeOutAction),
             ),
           ),
       ],
