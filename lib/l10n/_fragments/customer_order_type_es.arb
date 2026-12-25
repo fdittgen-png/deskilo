@@ -21,5 +21,6 @@
   "orderProjectNotFor": "Para ningún proyecto",
   "orderProjectProposed": "El único proyecto en curso de este cliente. Elija «Para ningún proyecto» si el pedido no es para ninguno.",
   "orderProjectUnread": "No se han podido leer los proyectos, por lo que no se propone ninguno.",
-  "orderMoreAbout": "Más sobre este pedido"
+  "orderMoreAbout": "Más sobre este pedido",
+  "orderProjectClosed": "Este proyecto está cerrado. El pedido lo conserva."
 }

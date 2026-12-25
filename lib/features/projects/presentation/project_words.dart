@@ -73,10 +73,12 @@ String projectProblemText(AppLocalizations l10n, ProjectFieldProblem problem, {i
     };
 
 /// What to say of a write that failed with [error]: that it is not known to be saved when no answer came, else that it
-/// was refused.
-String projectFailureText(AppLocalizations l10n, Object error) => writeMayBeSaved(error)
-    ? l10n.projectsNoAnswer
-    : guardedFailureText(l10n, error, otherwise: l10n.projectsChangeRefused);
+/// was refused, by its reason when somebody closed the project.
+String projectFailureText(AppLocalizations l10n, Object error) => switch (error) {
+  _ when writeMayBeSaved(error) => l10n.projectsNoAnswer,
+  _ when projectClosed(error) => l10n.projectsClosedNow,
+  _ => guardedFailureText(l10n, error, otherwise: l10n.projectsChangeRefused),
+};
 
 /// What to say of an act on an event that failed with [error] because somebody was faster: it was taken out, logged as
 /// time or done. Null for any other reason.
@@ -120,15 +122,23 @@ String projectWhoText(AppLocalizations l10n, Project project, ProjectContacts co
   project.category,
 ].where((part) => part.isNotEmpty).join(' · ');
 
-/// One line about [project]: its customer, its category when it has one, and its period.
+/// One line about [project]: its customer, its category when it has one, its period, and that it is closed.
 String projectSummary(AppLocalizations l10n, AppFormat format, Project project, ProjectContacts contacts) => [
   projectWhoText(l10n, project, contacts),
   projectPeriodText(l10n, format, project),
+  ?projectClosedText(l10n, format, project),
 ].where((part) => part.isNotEmpty).join(' · ');
 
+/// The day [project] was closed: "Closed on 21 Dec 2026"; null while it is open.
+String? projectClosedText(AppLocalizations l10n, AppFormat format, Project project) => switch (project.closedOn) {
+  final day? => l10n.projectsClosedOn(format.isoDay(day)),
+  null => null,
+};
+
 /// Where [project] stands in time on the day [today]: "Starts on 3 Feb 2027", "Runs until 23 Feb 2027", "Runs, open
-/// end", "Ended on 30 Jun 2026".
+/// end", "Ended on 30 Jun 2026". A closed one says only that: "Closed on 21 Dec 2026".
 String projectStateText(AppLocalizations l10n, AppFormat format, Project project, String today) {
+  if (projectClosedText(l10n, format, project) case final closed?) return closed;
   if (project.starts.compareTo(today) > 0) return l10n.projectsStartsOn(format.isoDay(project.starts));
   return switch (project.ends) {
     null => l10n.projectsRunsOpen,

@@ -37199,6 +37199,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get orderPaymentVoid => 'Fattura annullata';
 
   @override
+  String get orderProjectClosed =>
+      'Questo progetto è chiuso. L\'ordine lo mantiene.';
+
+  @override
   String orderProjectLine(String title) {
     return 'Progetto: $title';
   }
@@ -42009,8 +42013,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get projectsChooseSupplier => 'Selezioni un fornitore';
 
   @override
+  String get projectsClose => 'Chiudi progetto';
+
+  @override
+  String get projectsCloseBody =>
+      'Non si potrà più aggiungere alcuna voce né fatturare altro. Tutto resta leggibile, e può riaprire il progetto in qualsiasi momento.';
+
+  @override
+  String get projectsCloseTitle => 'Chiudere questo progetto?';
+
+  @override
   String get projectsClosedNow =>
       'Questo progetto è chiuso. Non accetta nuovo lavoro né fatture finché non viene riaperto.';
+
+  @override
+  String projectsClosedOn(String day) {
+    return 'Chiuso il $day';
+  }
 
   @override
   String get projectsColPeriod => 'Periodo';
@@ -42316,6 +42335,25 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String projectsOpenWork(int ready, int inReview) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ready,
+      locale: localeName,
+      other: '$ready voci sono ancora da fatturare. ',
+      one: '1 voce è ancora da fatturare. ',
+      zero: '',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      inReview,
+      locale: localeName,
+      other: '$inReview voci sono su una bozza o in verifica. ',
+      one: '1 voce è su una bozza o in verifica. ',
+      zero: '',
+    );
+    return '$_temp0${_temp1}Fatturi questo lavoro o lo segni come non fatturabile, poi chiuda il progetto.';
+  }
+
+  @override
   String get projectsOwnWork => 'Lavoro proprio';
 
   @override
@@ -42389,6 +42427,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String projectsStartsOn(String day) {
     return 'Inizia il $day';
   }
+
+  @override
+  String get projectsStaysOpen => 'Il progetto resta aperto';
 
   @override
   String get projectsSuppliersLoading => 'Caricamento dei fornitori…';

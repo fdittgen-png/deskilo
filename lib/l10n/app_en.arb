@@ -49051,6 +49051,10 @@
   "@orderPaymentVoid": {
     "description": "the chip of an invoiced order whose invoice was cancelled: it counts for nothing and nothing is owed on it"
   },
+  "orderProjectClosed": "This project is closed. The order keeps it.",
+  "@orderProjectClosed": {
+    "description": "Under the project of an order when that project was closed since."
+  },
   "orderProjectLine": "Project: {title}",
   "@orderProjectLine": {
     "description": "on a project order's page: the project it is for",
@@ -55280,9 +55284,30 @@
   "@projectsChooseSupplier": {
     "description": "Shown under the supplier picker of a purchase or partner when none is chosen."
   },
+  "projectsClose": "Close project",
+  "@projectsClose": {
+    "description": "Button in the head of a project: nothing new can be added or invoiced afterwards."
+  },
+  "projectsCloseBody": "No new entry can be added and nothing more can be invoiced. Everything stays readable, and you can reopen the project at any time.",
+  "@projectsCloseBody": {
+    "description": "What closing a project means, under the question."
+  },
+  "projectsCloseTitle": "Close this project?",
+  "@projectsCloseTitle": {
+    "description": "Title of the question before a project is closed."
+  },
   "projectsClosedNow": "This project is closed. It takes no new work and no invoice until it is opened again.",
   "@projectsClosedNow": {
     "description": "Said when something was to be done on a project that somebody closed."
+  },
+  "projectsClosedOn": "Closed on {day}",
+  "@projectsClosedOn": {
+    "description": "State of a project that was closed, on its page and in the list.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "projectsColPeriod": "Period",
   "@projectsColPeriod": {
@@ -55737,6 +55762,18 @@
       }
     }
   },
+  "projectsOpenWork": "{ready, plural, =0{} one{1 entry is still to be invoiced. } other{{ready} entries are still to be invoiced. }}{inReview, plural, =0{} one{1 entry is on a draft or in review. } other{{inReview} entries are on a draft or in review. }}Invoice this work or mark it as not billable, then close the project.",
+  "@projectsOpenWork": {
+    "description": "Why a project was not closed: how many entries are ready to invoice and how many are on a draft or in review. One of the two may be 0 and is then left out.",
+    "placeholders": {
+      "ready": {
+        "type": "int"
+      },
+      "inReview": {
+        "type": "int"
+      }
+    }
+  },
   "projectsOwnWork": "Own work",
   "@projectsOwnWork": {
     "description": "Choice of the supplier picker meaning no supplier: the person's own work."
@@ -55850,6 +55887,10 @@
         "type": "String"
       }
     }
+  },
+  "projectsStaysOpen": "The project stays open",
+  "@projectsStaysOpen": {
+    "description": "Title of the notice that a project was not closed because work is left."
   },
   "projectsSuppliersLoading": "Loading suppliers…",
   "@projectsSuppliersLoading": {

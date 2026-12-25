@@ -104,6 +104,7 @@ Widget _rates(AppLocalizations l10n, AppFormat format, ProjectEditorState editor
   ],
 );
 
+/// The project the entry is on: one of those that take new work.
 Widget _projectPicker(
   AppLocalizations l10n,
   ProjectEditorState editor,
@@ -113,7 +114,7 @@ Widget _projectPicker(
   fieldKey: ProjectField.project,
   label: l10n.projectsKindProject,
   value: editor.project,
-  items: [for (final p in editor.request.scope.book.projects) (p.id, p.title)],
+  items: [for (final p in editor.request.scope.book.openProjects) (p.id, p.title)],
   onChanged: (v) {
     editor.project = v;
     refresh();

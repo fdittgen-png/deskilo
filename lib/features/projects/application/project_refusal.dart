@@ -163,8 +163,11 @@ List<String> projectRateDays(Object error) => switch (projectRefusalOf(error)) {
   _ => const [],
 };
 
+/// The work that keeps a project open: how many entries are ready, and how many on a draft or in review.
+typedef ProjectOpenWork = ({int ready, int inReview});
+
 /// How many entries are ready and how many on a draft, when [error] refused to close a project because of them; else null.
-({int ready, int inReview})? projectOpenWork(Object error) => switch (projectRefusalOf(error)) {
+ProjectOpenWork? projectOpenWork(Object error) => switch (projectRefusalOf(error)) {
   (field: RefusedField.project, reason: 'open_work', digits: _, entries: _) => switch (_detailOf(error)!) {
     final r => (ready: r.intOrNull('ready') ?? 0, inReview: r.intOrNull('in_review') ?? 0),
   },
@@ -222,9 +225,14 @@ bool projectEventLogged(Object error) => switch (projectRefusalOf(error)) {
 /// Whether [error] says that the entry an action is about was taken out.
 bool projectEntryGone(Object error) => serverErrorCode(error) == PgCode.noDataFound;
 
-/// Whether [error] refused an act on an event because somebody was faster: what the app shows of it is not so any more.
+/// Whether [error] refused an act on an entry because somebody was faster, with the entry or by closing its project: what
+/// the app shows of it is not so any more.
 bool projectEventOvertaken(Object error) =>
-    projectEventChanged(error) || projectEventDone(error) || projectEventLogged(error) || projectEntryGone(error);
+    projectEventChanged(error) ||
+    projectEventDone(error) ||
+    projectEventLogged(error) ||
+    projectEntryGone(error) ||
+    projectClosed(error);
 
 /// Whether [error] refused who was to do an entry, because they are no active member any more.
 bool projectWorkerGone(Object error) => switch (projectRefusalOf(error)) {

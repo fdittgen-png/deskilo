@@ -39,16 +39,36 @@ import 'project_form_fields.dart';
 import 'project_words.dart';
 
 /// The fields of what a sale is of; [onChanged] redraws the form.
-class ProjectGoodsFields extends ConsumerWidget {
+class ProjectGoodsFields extends ConsumerStatefulWidget {
   const ProjectGoodsFields({super.key, required this.editor, required this.onChanged});
 
   final ProjectEditorState editor;
   final VoidCallback onChanged;
 
+  @override
+  ConsumerState<ProjectGoodsFields> createState() => _ProjectGoodsFieldsState();
+}
+
+/// Draws the fields, and asks for the configured price whenever something it depends on is another one.
+class _ProjectGoodsFieldsState extends ConsumerState<ProjectGoodsFields> {
+  ProjectEditorState get editor => widget.editor;
+  VoidCallback get onChanged => widget.onChanged;
   String get _workspace => editor.request.workspaceId;
 
+  /// The day the form was drawn with last: a price is configured for a day.
+  late DateTime _day = editor.day;
+
+  /// Asks for the price again when the sale is on another day.
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  void didUpdateWidget(ProjectGoodsFields before) {
+    super.didUpdateWidget(before);
+    if (editor.day == _day) return;
+    _day = editor.day;
+    unawaited(_askPrice(ref));
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final goods = editor.goods;
     final keepsStock = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockManagement);

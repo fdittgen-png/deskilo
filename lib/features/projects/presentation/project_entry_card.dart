@@ -119,22 +119,7 @@ class ProjectEntryCard extends ConsumerWidget {
                     child: Text(l10n.stockEmptyOrder),
                   ),
               ..._eventActions(l10n),
-              if (e.loggable)
-                TextButton(
-                  key: ValueKey('project-entry-log-${e.id}'),
-                  onPressed: () => actions.logTime(e),
-                  child: Text(l10n.projectsLogTime),
-                ),
-              if (e.draftable)
-                FilledButton.tonal(
-                  key: ValueKey('project-entry-draft-${e.id}'),
-                  onPressed: () => actions.bill(e),
-                  child: Text(
-                    e.makesBothDrafts
-                        ? l10n.projectsCreateBothDrafts
-                        : l10n.projectsCreateDraft,
-                  ),
-                ),
+              ..._newWork(l10n),
               ..._billableAction(l10n),
               if (e.removable)
                 IconButton(
@@ -156,6 +141,22 @@ class ProjectEntryCard extends ConsumerWidget {
     ProjectEntryState.invoiced => StatusTone.ok,
     ProjectEntryState.inReview || ProjectEntryState.notBillable || ProjectEntryState.unknown => StatusTone.info,
   };
+
+  /// What makes something new of the entry: time of an event, and the draft documents. None on a closed project.
+  List<Widget> _newWork(AppLocalizations l10n) => [
+    if (actions.logTime case final logTime? when entry.loggable)
+      TextButton(
+        key: ValueKey('project-entry-log-${entry.id}'),
+        onPressed: () => logTime(entry),
+        child: Text(l10n.projectsLogTime),
+      ),
+    if (actions.bill case final bill? when entry.draftable)
+      FilledButton.tonal(
+        key: ValueKey('project-entry-draft-${entry.id}'),
+        onPressed: () => bill(entry),
+        child: Text(entry.makesBothDrafts ? l10n.projectsCreateBothDrafts : l10n.projectsCreateDraft),
+      ),
+  ];
 
   /// That nobody is billed for a time or a sale that is ready, or that somebody is again.
   List<Widget> _billableAction(AppLocalizations l10n) {

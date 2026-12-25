@@ -101,6 +101,7 @@ class Project {
     this.costBudget,
     this.revision,
     this.closedOn,
+    this.knowsClosing = false,
   });
 
   final String id, title, starts;
@@ -138,6 +139,9 @@ class Project {
 
   /// The day it was closed, `yyyy-mm-dd`; null while it is open.
   final String? closedOn;
+
+  /// Whether the server says if the project is closed: one of before does not, and closes none.
+  final bool knowsClosing;
 
   /// It takes no new work and no invoice until it is opened again.
   bool get closed => closedOn != null;
@@ -275,6 +279,9 @@ class ProjectBook {
   bool get knowsStates => entries
       .where((e) => e.kind == ProjectKind.time || e.kind == ProjectKind.sale)
       .every((e) => e.state != null);
+
+  /// The projects that take new work.
+  Iterable<Project> get openProjects => projects.where((p) => !p.closed);
 
   Project? project(String? id) =>
       id == null ? null : projects.where((p) => p.id == id).firstOrNull;

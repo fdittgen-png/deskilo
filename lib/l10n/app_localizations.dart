@@ -57186,6 +57186,12 @@ abstract class AppLocalizations {
   /// **'Invoice cancelled'**
   String get orderPaymentVoid;
 
+  /// Under the project of an order when that project was closed since.
+  ///
+  /// In en, this message translates to:
+  /// **'This project is closed. The order keeps it.'**
+  String get orderProjectClosed;
+
   /// on a project order's page: the project it is for
   ///
   /// In en, this message translates to:
@@ -64323,11 +64329,35 @@ abstract class AppLocalizations {
   /// **'Select a supplier'**
   String get projectsChooseSupplier;
 
+  /// Button in the head of a project: nothing new can be added or invoiced afterwards.
+  ///
+  /// In en, this message translates to:
+  /// **'Close project'**
+  String get projectsClose;
+
+  /// What closing a project means, under the question.
+  ///
+  /// In en, this message translates to:
+  /// **'No new entry can be added and nothing more can be invoiced. Everything stays readable, and you can reopen the project at any time.'**
+  String get projectsCloseBody;
+
+  /// Title of the question before a project is closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Close this project?'**
+  String get projectsCloseTitle;
+
   /// Said when something was to be done on a project that somebody closed.
   ///
   /// In en, this message translates to:
   /// **'This project is closed. It takes no new work and no invoice until it is opened again.'**
   String get projectsClosedNow;
+
+  /// State of a project that was closed, on its page and in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed on {day}'**
+  String projectsClosedOn(String day);
 
   /// Column of the projects table: the project's start and end.
   ///
@@ -64796,6 +64826,12 @@ abstract class AppLocalizations {
   /// **'{starts}, open end'**
   String projectsOpenEnd(String starts);
 
+  /// Why a project was not closed: how many entries are ready to invoice and how many are on a draft or in review. One of the two may be 0 and is then left out.
+  ///
+  /// In en, this message translates to:
+  /// **'{ready, plural, =0{} one{1 entry is still to be invoiced. } other{{ready} entries are still to be invoiced. }}{inReview, plural, =0{} one{1 entry is on a draft or in review. } other{{inReview} entries are on a draft or in review. }}Invoice this work or mark it as not billable, then close the project.'**
+  String projectsOpenWork(int ready, int inReview);
+
   /// Choice of the supplier picker meaning no supplier: the person's own work.
   ///
   /// In en, this message translates to:
@@ -64927,6 +64963,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Starts on {day}'**
   String projectsStartsOn(String day);
+
+  /// Title of the notice that a project was not closed because work is left.
+  ///
+  /// In en, this message translates to:
+  /// **'The project stays open'**
+  String get projectsStaysOpen;
 
   /// Under the supplier list while it is read
   ///

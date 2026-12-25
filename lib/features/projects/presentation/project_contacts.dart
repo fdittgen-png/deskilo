@@ -83,11 +83,11 @@ class ProjectEntryActions {
     this.setBillable,
   });
 
-  /// Turns a scheduled event into billable time.
-  final ValueChanged<ProjectEntry> logTime;
+  /// Turns a scheduled event into billable time; null on a closed project, which takes no new work.
+  final ValueChanged<ProjectEntry>? logTime;
 
-  /// Makes the entry's draft documents.
-  final ValueChanged<ProjectEntry> bill;
+  /// Makes the entry's draft documents; null on a closed project, which takes no invoice and no bill.
+  final ValueChanged<ProjectEntry>? bill;
 
   /// Removes the entry, after asking.
   final ValueChanged<ProjectEntry> remove;

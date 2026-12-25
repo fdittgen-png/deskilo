@@ -37249,6 +37249,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderPaymentVoid => 'Rechnung storniert';
 
   @override
+  String get orderProjectClosed =>
+      'Dieses Projekt ist abgeschlossen. Der Auftrag behält es.';
+
+  @override
   String orderProjectLine(String title) {
     return 'Projekt: $title';
   }
@@ -42065,8 +42069,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsChooseSupplier => 'Wählen Sie einen Lieferanten';
 
   @override
+  String get projectsClose => 'Projekt abschließen';
+
+  @override
+  String get projectsCloseBody =>
+      'Danach kann nichts Neues erfasst und nichts mehr abgerechnet werden. Alles bleibt lesbar, und Sie können das Projekt jederzeit wieder öffnen.';
+
+  @override
+  String get projectsCloseTitle => 'Dieses Projekt abschließen?';
+
+  @override
   String get projectsClosedNow =>
       'Dieses Projekt ist abgeschlossen. Es nimmt keine neue Arbeit und keine Rechnung an, bis es wieder geöffnet wird.';
+
+  @override
+  String projectsClosedOn(String day) {
+    return 'Abgeschlossen am $day';
+  }
 
   @override
   String get projectsColPeriod => 'Zeitraum';
@@ -42375,6 +42394,25 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String projectsOpenWork(int ready, int inReview) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ready,
+      locale: localeName,
+      other: '$ready Einträge sind noch zu berechnen. ',
+      one: '1 Eintrag ist noch zu berechnen. ',
+      zero: '',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      inReview,
+      locale: localeName,
+      other: '$inReview Einträge stehen auf einem Entwurf oder in Prüfung. ',
+      one: '1 Eintrag steht auf einem Entwurf oder in Prüfung. ',
+      zero: '',
+    );
+    return '$_temp0${_temp1}Rechnen Sie diese Arbeit ab oder markieren Sie sie als nicht berechenbar, und schließen Sie dann das Projekt ab.';
+  }
+
+  @override
   String get projectsOwnWork => 'Eigene Arbeit';
 
   @override
@@ -42448,6 +42486,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String projectsStartsOn(String day) {
     return 'Beginnt am $day';
   }
+
+  @override
+  String get projectsStaysOpen => 'Das Projekt bleibt offen';
 
   @override
   String get projectsSuppliersLoading => 'Lieferanten werden geladen…';

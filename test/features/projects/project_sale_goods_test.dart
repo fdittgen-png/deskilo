@@ -50,18 +50,21 @@ class _Config extends Fake implements StockConfigCommands {
   ];
 }
 
-/// The configured price of everything: 144.00 with its VAT; with [fails], none can be read.
+/// The configured price of everything: [price], 144.00 at first; with [fails], none can be read.
 class _Prices implements LinePriceReader {
   _Prices({this.fails = false});
 
   final bool fails;
   final asked = <LinePriceQuestion>[];
 
+  /// The price of one, with its VAT.
+  String price = '144.00';
+
   @override
   Future<ConfiguredLinePrice> linePrice(String workspaceId, LinePriceQuestion question) async {
     asked.add(question);
     if (fails) throw Exception('SocketException: Connection reset by peer');
-    return const ConfiguredLinePrice(price: LinePrice.none, unitPrice: '144.00');
+    return ConfiguredLinePrice(price: LinePrice.none, unitPrice: price);
   }
 }
 
@@ -162,6 +165,20 @@ void main() {
     await _type(tester, 'sell', '99');
     await _pick(tester, 'project-field-item', 'Lamp');
     expect([_held(tester, 'label'), _held(tester, 'sell')], ['My chair', '99']);
+  });
+
+  testWidgets('another day asks for the price of that day, and a typed one stays', (tester) async {
+    final prices = _Prices();
+    await _open(tester, FakeProjectDoor(), prices: prices);
+    await _pick(tester, 'project-field-item', 'Oak chair');
+    final first = prices.asked.length;
+    prices.price = '168.00';
+    await _type(tester, 'day', '01/15/2027');
+    expect(prices.asked.skip(first).map((q) => q.onDate), [DateTime(2027, 1, 15)]);
+    expect(_held(tester, 'sell'), '140', reason: '168.00 with 20 % VAT');
+    await _type(tester, 'sell', '99');
+    await _type(tester, 'day', '01/16/2027');
+    expect(_held(tester, 'sell'), '99');
   });
 
   testWidgets('an item with variants needs one, and the refusal stands at the field', (tester) async {

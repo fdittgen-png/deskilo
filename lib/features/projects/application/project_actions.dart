@@ -9,6 +9,7 @@ import '../domain/project.dart';
 import '../domain/project_draft.dart';
 import 'project_change.dart';
 import 'project_filing.dart';
+import 'project_refusal.dart';
 
 /// The projects' acts in one workspace, over [_repository].
 class ProjectActions {
@@ -66,8 +67,17 @@ class ProjectActions {
   Future<void> setBillable(String workspace, ProjectEntry entry, {required bool billable}) =>
       _repository.setBillable(workspace, entry, billable: billable);
 
-  /// Closes [project], once none of its work is left to invoice.
-  Future<void> close(String workspace, String project) => _repository.close(workspace, project);
+  /// Closes [project]. Null once it is closed; else nothing was changed, and this is the work that is left to invoice.
+  Future<ProjectOpenWork?> close(String workspace, String project) async {
+    try {
+      await _repository.close(workspace, project);
+      return null;
+    } on Object catch (e, st) {
+      // what is left is an answer the page leads on from; anything else is a failure
+      if (projectOpenWork(e) case final open?) return open;
+      Error.throwWithStackTrace(e, st);
+    }
+  }
 
   /// Opens the closed [project] again.
   Future<void> reopenProject(String workspace, String project) => _repository.reopenProject(workspace, project);

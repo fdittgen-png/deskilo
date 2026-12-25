@@ -36881,6 +36881,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderPaymentVoid => 'Invoice cancelled';
 
   @override
+  String get orderProjectClosed =>
+      'This project is closed. The order keeps it.';
+
+  @override
   String orderProjectLine(String title) {
     return 'Project: $title';
   }
@@ -41651,8 +41655,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsChooseSupplier => 'Select a supplier';
 
   @override
+  String get projectsClose => 'Close project';
+
+  @override
+  String get projectsCloseBody =>
+      'No new entry can be added and nothing more can be invoiced. Everything stays readable, and you can reopen the project at any time.';
+
+  @override
+  String get projectsCloseTitle => 'Close this project?';
+
+  @override
   String get projectsClosedNow =>
       'This project is closed. It takes no new work and no invoice until it is opened again.';
+
+  @override
+  String projectsClosedOn(String day) {
+    return 'Closed on $day';
+  }
 
   @override
   String get projectsColPeriod => 'Period';
@@ -41958,6 +41977,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String projectsOpenWork(int ready, int inReview) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ready,
+      locale: localeName,
+      other: '$ready entries are still to be invoiced. ',
+      one: '1 entry is still to be invoiced. ',
+      zero: '',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      inReview,
+      locale: localeName,
+      other: '$inReview entries are on a draft or in review. ',
+      one: '1 entry is on a draft or in review. ',
+      zero: '',
+    );
+    return '$_temp0${_temp1}Invoice this work or mark it as not billable, then close the project.';
+  }
+
+  @override
   String get projectsOwnWork => 'Own work';
 
   @override
@@ -42031,6 +42069,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String projectsStartsOn(String day) {
     return 'Starts on $day';
   }
+
+  @override
+  String get projectsStaysOpen => 'The project stays open';
 
   @override
   String get projectsSuppliersLoading => 'Loading suppliers…';

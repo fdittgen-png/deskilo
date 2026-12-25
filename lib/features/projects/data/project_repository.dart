@@ -189,6 +189,8 @@ class ProjectRepository {
     costBudget: _amount(r, ProjectFact.costBudget.wire),
     revision: r.intOrNull('revision'),
     closedOn: r.stringOrNull('closed_on'),
+    // the server names the day of an open project too, as empty
+    knowsClosing: r.json.containsKey('closed_on'),
   );
 
   /// The figures as the door answers them. A figure every server gives has to be there: without it the read fails, so that

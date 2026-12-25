@@ -152,5 +152,11 @@
   "projectsChoiceOnDraft": "{count, plural, one{Inzwischen hat jemand 1 Eintrag auf einen Entwurf gesetzt.} other{Inzwischen hat jemand {count} Einträge auf einen Entwurf gesetzt.}} Es wurde nichts angelegt. Prüfen Sie die Zeilen und legen Sie dann den Entwurf an.",
   "projectsChoiceNotReady": "{count, plural, one{1 Eintrag kann nicht mehr berechnet werden und hat kein Häkchen mehr.} other{{count} Einträge können nicht mehr berechnet werden und haben kein Häkchen mehr.}} Prüfen Sie die Zeilen.",
   "projectsChoiceRates": "Ab dem {day} gilt ein anderer MwSt.-Satz. Machen Sie zwei Rechnungen: eine für die Arbeit vor diesem Tag, eine für die Arbeit ab diesem Tag.",
-  "projectsClosedNow": "Dieses Projekt ist abgeschlossen. Es nimmt keine neue Arbeit und keine Rechnung an, bis es wieder geöffnet wird."
+  "projectsClosedNow": "Dieses Projekt ist abgeschlossen. Es nimmt keine neue Arbeit und keine Rechnung an, bis es wieder geöffnet wird.",
+  "projectsClose": "Projekt abschließen",
+  "projectsCloseTitle": "Dieses Projekt abschließen?",
+  "projectsCloseBody": "Danach kann nichts Neues erfasst und nichts mehr abgerechnet werden. Alles bleibt lesbar, und Sie können das Projekt jederzeit wieder öffnen.",
+  "projectsClosedOn": "Abgeschlossen am {day}",
+  "projectsStaysOpen": "Das Projekt bleibt offen",
+  "projectsOpenWork": "{ready, plural, =0{} one{1 Eintrag ist noch zu berechnen. } other{{ready} Einträge sind noch zu berechnen. }}{inReview, plural, =0{} one{1 Eintrag steht auf einem Entwurf oder in Prüfung. } other{{inReview} Einträge stehen auf einem Entwurf oder in Prüfung. }}Rechnen Sie diese Arbeit ab oder markieren Sie sie als nicht berechenbar, und schließen Sie dann das Projekt ab."
 }

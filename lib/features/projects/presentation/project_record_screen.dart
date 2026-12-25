@@ -168,10 +168,12 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
     return problem == null;
   }
 
-  /// Files the bill of the purchase [entry] and reads the project and the purchases again.
+  /// Files the bill of the purchase [entry] and reads the project and the purchases again, also when somebody closed it.
   Future<void> _bill(String w, ProjectEntry entry) => _busyWith(w, () async {
     final repo = ref.read(projectActionsProvider);
-    if (!await _guarded('bill', () => repo.bill(w, entry)) || !mounted) return;
+    var closed = false;
+    final done = await _guarded('bill', () => repo.bill(w, entry), onFailure: (e) => closed = projectClosed(e));
+    if (!(done || closed) || !mounted) return;
     await savedTo(ref, const ['project_entries', 'purchase_documents']);
   });
 
@@ -468,8 +470,8 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
       edit: current && !_busy ? () => _edit(w, ProjectKind.project, scope, project, change: true) : null,
       openWork: () => _tabs.animateTo(ProjectTab.work.index),
       entry: ProjectEntryActions(
-        logTime: (e) => add(ProjectKind.time, event: e),
-        bill: (e) => _bill(w, e),
+        logTime: project.closed ? null : (e) => add(ProjectKind.time, event: e),
+        bill: project.closed ? null : (e) => _bill(w, e),
         remove: (e) => _remove(w, e),
         openDraft: (e) => _openDraft(w, e),
         openBill: (e) => openRecordFrom(context, '$purchaseDocPath/${e.bill}'),
