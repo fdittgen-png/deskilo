@@ -2,10 +2,11 @@
 //
 // A design consultancy runs a project for a customer: its dates and its budget, two days of a freelancer that are sold
 // on, a workshop at a fixed price and the proofs of a printer. It reads the budget, invoices the project and compares
-// the bills it expects from the two suppliers. Nothing asks it about VAT before the invoice, and there it answers.
+// the bills it expects from the two suppliers. It charges VAT, as it said when it was created; its VAT number
+// and its address are asked for by the first invoice.
 import { fixedWords } from '../guard.mjs';
 import {
-  addCustomer, addSupplier, clock, createBusiness, open, registerWhileInvoicing, SAVE, signIn, switchOn, typeCustomer,
+  addCustomer, addSupplier, clock, createBusiness, open, registerWhileInvoicing, SAVE, signIn, typeCustomer,
   typedDate, typeSupplier,
 } from '../ways.mjs';
 
@@ -30,8 +31,8 @@ const BUDGET_USED = '1,730.00 / 2000';
 const NET = 173000;
 const VAT = 34600;
 const INVOICE = 207600;
-// 16 × 52.50 = 840.00 for the freelancer; the printer's 80.00. Both bills are drafted before the business has a VAT rate,
-// so neither states a VAT.
+// 16 × 52.50 = 840.00 for the freelancer; the printer's 80.00. A bill drafted from a project carries the cost alone, so neither
+// states a VAT.
 const FREELANCER_BILL = 84000;
 const PRINTER_BILL = 8000;
 
@@ -42,14 +43,11 @@ const dayFromNow = (days) => clock(new Date(Date.now() + days * 86400000)).date;
 const entry = (t, kind, { label }) => t('projectsEntryTitle', { kind: t(kind), label });
 
 /**
- * What the consultancy needs before its first project: a customer, a category and two suppliers. It has no VAT rates
- * yet: prices are recorded before VAT, and the rate of a line is settled only when the invoice is checked.
+ * What the consultancy needs before its first project: a customer, a category and two suppliers. Prices are recorded
+ * before VAT, and the rate of a line is settled only when the invoice is checked.
  */
 async function prepare(owner, t) {
-  await switchOn(owner, t, [
-    'featureBillingCustomersTitle', 'featureStandaloneInvoicingTitle', 'featureServiceCategoriesTitle',
-    'featurePurchasesTitle', 'featureSupplyExpensesTitle',
-  ]);
+  // With the freelancer came customers, invoices, categories, projects and purchases.
   const customer = { name: CUSTOMER, street: '8 quai des Bateliers', postalCode: '67000', city: 'Strasbourg' };
   await owner.measure('Customer', { fill: (app) => typeCustomer(app, t, customer), button: t('commonSave') });
   await addCustomer(owner, t, customer);
@@ -194,7 +192,9 @@ export default {
   people: ['owner'],
   async run({ owner, t }) {
     await signIn(owner, t);
-    await createBusiness(owner, t, 'Numa Conseil', { country: t('countryNameFR') });
+    await createBusiness(owner, t, 'Numa Conseil', {
+      country: 'countryNameFR', kind: 'businessKindDescFreelancer', answers: { 'setupQuestionVatRegistered': true },
+    });
     await prepare(owner, t);
     await startProject(owner, t);
     await recordWork(owner, t);

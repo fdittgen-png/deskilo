@@ -3,7 +3,7 @@
 -- answers, the place in VAT and the default rate. Whatever is refused leaves nothing behind, and the same request again
 -- answers with the same business and writes nothing. Rolled back.
 begin;
-select plan(31);
+select plan(33);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009931' || lpad(n::text, 4, '0'))::uuid;
@@ -52,7 +52,7 @@ grant execute on all functions in schema pg_temp to authenticated;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'one-request-' || n || '@example.test', '', now(), now(), now()
-  from generate_series(1, 4) n;
+  from generate_series(1, 5) n;
 
 -- ── the business and its twin ──
 insert into made values ('service', pg_temp.creates(1, 11, pg_temp.kind('service'), pg_temp.tax()));
@@ -82,14 +82,17 @@ select is((select jsonb_agg(to_jsonb(r) order by r.id) from pair p join public.v
 select is((select count(*) from public.configuration_choice_events c join pair p on p.id = c.workspace_id), (select b.e from before b), 'nor what was chosen');
 
 -- ── the request id of another person is their own ──
-insert into made values ('other', pg_temp.creates(2, 11, pg_temp.kind('coworking'), '{"regime": "not_subject"}', 'FR', false, null));
+insert into made values ('other', pg_temp.creates(2, 11, pg_temp.kind('coworking'), '{"regime": "exempt"}', 'FR', false, null));
 select is((select (answer ->> 'replayed')::boolean from made where name = 'other'), false, 'another person with the same request id makes a business of their own');
 select isnt((select answer ->> 'workspace_id' from made where name = 'other'), (select answer ->> 'workspace_id' from made where name = 'service'), 'and is not told of the first one');
 create temp view theirs as select w.* from public.workspaces w where w.created_by = pg_temp.u(2);
-select is((select string_agg(vat_regime || ' ' || (vat_regime_confirmed_at is not null), ',') from theirs), 'not_subject true', 'not registered is an answer too, confirmed');
+select is((select string_agg(vat_regime || ' ' || (vat_regime_confirmed_at is not null), ',') from theirs), 'exempt true', 'a small business without VAT is an answer too, confirmed');
 select is((select count(*)::int from theirs t join public.vat_rates r on r.workspace_id = t.id), 0, 'and brings no rate');
 select is((select count(*)::int from theirs t join public.fee_bands b on b.workspace_id = t.id), 3, 'with places the shares stay');
 select is((select count(*)::int from theirs t join public.workspace_setup_journeys j on j.workspace_id = t.id), 0, 'no answers sent, none stored');
+
+insert into made values ('club', pg_temp.creates(5, 51, pg_temp.kind('association'), '{"regime": "not_subject"}', 'FR', false, null));
+select is((select vat_regime || ' ' || (vat_regime_confirmed_at is not null) from public.workspaces where created_by = pg_temp.u(5)), 'not_subject true', 'and so is an association outside VAT');
 
 -- ── a refusal leaves nothing behind ──
 select is(pg_temp.creates(3, 31, pg_temp.kind('service') || '{"profile_digest": "older"}') ->> 'refused', 'DKX11', 'a profile that changed since it was read is refused');
@@ -108,5 +111,13 @@ select is((select answer -> 'left_off' from made where name = 'shop'), '["counte
 select is(pg_temp.creates(4, 42, pg_temp.kind('shop'), null, 'PT', false) -> 'left_off', '["counterReceipts", "counterTillSessions"]'::jsonb, 'and again when the request is sent again');
 select is((select string_agg(concat_ws(' ', public.feature_raw(w.feature_flags, 'counterReceipts'), w.vat_regime_confirmed_at is null, public.setting_value(w.id, 'business.shop_type') #>> '{}'), ',')
              from public.workspaces w where w.created_by = pg_temp.u(4)), 'f t bakery', 'the till is off, the type of shop is kept, VAT was not asked');
+
+-- ── the plans the app ships ──
+select is((select bool_and((s.value ->> 'x')::int >= (d.value ->> 'x')::int
+                       and (s.value ->> 'x')::int + case when s.value ->> 'orientation' in ('n', 's') then 6 else 4 end
+                           <= (d.value ->> 'x')::int + (d.value ->> 'w')::int)
+             from public.workspace_templates t, jsonb_array_elements(t.floor_plan) l, jsonb_array_elements(l.value -> 'offices') o,
+                  jsonb_array_elements(o.value -> 'desks') d, jsonb_array_elements(d.value -> 'seats') s
+            where t.owner_workspace_id is null), true, 'every seat of a plan the app ships stands on its desk');
 select * from finish();
 rollback;

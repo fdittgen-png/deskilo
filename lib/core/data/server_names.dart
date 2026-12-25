@@ -20,6 +20,7 @@ abstract final class ServerRpc {
 /// Tables read or written from more than one file.
 abstract final class ServerTable {
   static const desks = 'desks';
+  static const events = 'events';
   static const installationIdentity = 'installation_identity';
   static const levels = 'levels';
   static const memberNotes = 'member_notes';

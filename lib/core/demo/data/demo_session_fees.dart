@@ -65,6 +65,7 @@ class _DemoFeeBills implements FeeBills {
       PurchaseBillDraft.withLines(
         supplierId: supplierId,
         originalDate: from,
+        receivedOn: from,
         currency: currency,
         lines: [
           PurchaseLineDraft(

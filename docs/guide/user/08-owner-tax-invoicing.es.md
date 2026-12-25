@@ -24,10 +24,9 @@ Quiere saber, antes de confiar en ella, qué facturas emite DesKilo por sí mism
 
 | Situación | En la aplicación | Fuera de la aplicación |
 |---|---|---|
-| Un espacio en la Unión Europea, el Reino Unido, Suiza o Canadá, sujeto al IVA o fuera del ámbito del IVA | Facturas emitidas, numeradas, enviadas y seguidas | — |
+| Un espacio en la Unión Europea, el Reino Unido, Suiza o Canadá, cobre IVA o no | Facturas emitidas, numeradas, enviadas y seguidas | — |
 | Un puesto, una oficina o una sala, sea quien sea el cliente, también en el extranjero | Emitidas con su IVA: el lugar de la prestación es el edificio | — |
 | Un espacio en otro país | Reservas, extractos y pagos | Las facturas, con su gestor |
-| El régimen exento de IVA | — | Las facturas, con su gestor |
 | Inversión del sujeto pasivo, exportación, comprador exento | Registrado en el miembro | Las facturas, con su gestor |
 | Factura electrónica | El archivo EN 16931, enviado a la plataforma que usted configura | La elección de la plataforma y lo que le exige el sistema nacional |
 | Contabilidad | Exportaciones reconstruidas a partir de facturas y pagos | El libro mayor, el cierre y las cuentas |
@@ -442,7 +441,7 @@ Su número de identificación de IVA aparece en sus facturas y facturas electró
 
 **Conviene saber**
 
-- El campo aparece para los regímenes exento y sujeto. Fuera del ámbito del IVA se sustituye por el número de registro.
+- El campo está junto al número de registro, responda lo que responda sobre el IVA. Fuera del IVA, le identifica el número de registro.
 - Sus miembros tienen su propio número de IVA en sus ajustes, para sus documentos.
 
 **Véase también:** [Número de registro](help:user.money.legal.legal-id)
@@ -459,13 +458,14 @@ Cuando no se cobra IVA, la ley suele exigir que el motivo figure impreso en la f
 **Pasos**
 
 1. Abra [Identidad legal y facturación electrónica](app:/legal-identity).
-2. Escriba el fundamento legal en **Motivo por el que no se cobra IVA**, por ejemplo «TVA non applicable, art. 293 B du CGI».
-3. Pulse **Guardar**.
+2. En **¿Cobra IVA?**, lea la frase que imprimen sus facturas. La aplicación la toma de su respuesta y de su país.
+3. Para otro motivo, pulse **Usar otro texto** y escríbalo en **Motivo por el que no se cobra IVA**.
+4. Pulse **Guardar**.
 
 **Conviene saber**
 
-- La aplicación no puede saber qué fundamento le corresponde. Pida a su gestor la redacción exacta.
-- La redacción se imprime en la factura. Por ahora la aplicación no emite por sí misma facturas bajo el régimen exento: se emiten fuera de la aplicación con su gestor.
+- La aplicación propone la frase habitual. Su gestor confirma que es la que le corresponde.
+- La frase se imprime en cada factura sin IVA, también en las de una pequeña empresa. La aplicación emite por sí misma estas facturas.
 
 **Véase también:** [Régimen de IVA](help:user.money.vat.regime)
 
@@ -480,13 +480,13 @@ Si está fuera del ámbito del IVA, su número de registro le identifica en las 
 
 **Pasos**
 
-1. Ponga el **Régimen de IVA** en **Fuera del ámbito del IVA**.
+1. En **¿Cobra IVA?**, elija **Nuestra actividad está fuera del IVA (asociación, organismo público)**.
 2. Escriba el número en **Número de registro**.
 3. Pulse **Guardar**.
 
 **Conviene saber**
 
-- Con los demás regímenes, este campo se sustituye por el número de IVA.
+- El campo está junto al número de IVA, responda lo que responda sobre el IVA.
 - Una asociación suele usar su registro (por ejemplo, el RNA, o el SIRET si se le ha asignado).
 
 **Véase también:** [Registro mercantil](help:user.money.legal.registration)

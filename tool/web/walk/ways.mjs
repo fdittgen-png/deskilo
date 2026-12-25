@@ -61,31 +61,48 @@ export async function nameBusiness(app, t, business) {
   await app.fill(t('workspaceNameLabel'), business);
 }
 
-/** Goes on to the next page of that form and types the country. */
-export async function nameCountry(app, t, country) {
-  await app.tap(t('wizardNext'));
-  await app.fill(t('workspaceCountryLabel'), country);
-  // the field takes the typed name as it is; the currency and the time zone follow it
-  await app.idle();
+/**
+ * Fills in the creation of [business], screen after screen, as far as [says] goes: without an answer to a screen it stops
+ * on the one before it. Everything is named by the key of its text: the [country] by its name, the [kind] by its
+ * description, because its name stands on the page twice, the questions of [answers] with a yes or a no each, the [plan]
+ * by its name. An empty {} takes the usual answers. Only a business with places is asked for its plan.
+ */
+export async function describeBusiness(app, t, business, says) {
+  await nameBusiness(app, t, business);
+  const screens = {
+    country: async (country) => {
+      await app.fill(t('workspaceCountryLabel'), t(country));
+      // the field takes the typed name as it is; the currency and the time zone follow it
+      await app.idle();
+    },
+    kind: (kind) => app.tap(t(kind)),
+    answers: async (answers) => {
+      await app.see(t('onboardingWorkIntro'));
+      for (const [question, yes] of Object.entries(answers)) await app.set(t(question), yes);
+    },
+    plan: async (plan) => {
+      await app.see(t('onboardingStartFrom'));
+      await app.tap(t(plan));
+    },
+  };
+  for (const [screen, fill] of Object.entries(screens)) {
+    if (says[screen] === undefined) return;
+    await app.tap(t('wizardNext'));
+    await fill(says[screen]);
+  }
 }
 
-/**
- * Creates [business] with what the app suggests, or in [country], a name as the app writes it. The app suggests the
- * country of the browser, which is the United States here.
- */
-export async function createBusiness(person, t, business, { country } = {}) {
+/** Goes on to the last screen of the creation, which says what is about to be made. */
+export async function checkBusiness(app, t) {
+  await app.tap(t('wizardNext'));
+  await app.see(t('onboardingConfirmIntro'));
+}
+
+/** Creates [business]; the options, each by the key of its text: describeBusiness. The [answers] are the unusual ones. */
+export async function createBusiness(person, t, business, { country, kind, answers = {}, plan }) {
   await person.step('creates a business', async (app) => {
-    await nameBusiness(app, t, business);
-    if (country) {
-      await nameCountry(app, t, country);
-      await app.tap(t('wizardNext'));
-      await app.see(t('onboardingStartFrom'));
-      await app.idle();
-      await app.tap(t('wizardNext'));
-    } else {
-      await app.tap(t('onboardingUseSuggested'));
-    }
-    await app.see(t('onboardingConfirmIntro'));
+    await describeBusiness(app, t, business, { country, kind, answers, plan });
+    await checkBusiness(app, t);
     await app.tap(t('onboardingCreateButton'));
     await app.see(business, { timeout: 40000 });
   });
@@ -183,18 +200,22 @@ export async function typeIdentity(app, t) {
   await fillIdentity(app, t);
 }
 
-/** Answers that the business charges VAT and fills in its number and its address, on the page or the sheet that asks. */
+/**
+ * Fills in the VAT number and the address, on the page or the sheet that asks. That the business charges VAT was said when
+ * it was created; the answer is tapped all the same, so that this works for a business that said no.
+ */
 async function fillIdentity(app, t) {
   await app.tap(t('vatAnswerCharges'));
-  await app.fill(t('legalIdentityVatId'), IDENTITY.vatId); // the sheet asks for it only after that answer
+  await app.fill(t('legalIdentityVatId'), IDENTITY.vatId); // asked for only under that answer
   await app.fill(t('siteStreet'), IDENTITY.street);
   await app.fill(t('legalIdentityPostalCode'), IDENTITY.postalCode);
   await app.fill(t('legalIdentityCity'), IDENTITY.city);
 }
 
 /**
- * States that a French business charges VAT, with its number and its address, before it invoices anything. The app
- * gives it the usual VAT rates along with that: standard 20 % comes first and so is the rate of a line that names none.
+ * States the VAT number and the address of a French business before it invoices anything. That it charges VAT was said
+ * when it was created, and the usual VAT rates came along: standard 20 % comes first and so is the rate of a line that
+ * names none.
  */
 export async function registerForVat(person, t) {
   const money = [t('uxNavFinance'), t('navLevelSetup')];

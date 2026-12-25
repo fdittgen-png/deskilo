@@ -15,6 +15,7 @@ import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/screens/onboarding_flow.dart';
 
 const _withdrawn = PostgrestException(
   message: 'the currency BGN was withdrawn on 2026-01-01',
@@ -74,7 +75,7 @@ void main() {
       addTearDown(router.dispose);
       await tester.pumpWidget(
         ProviderScope(
-          overrides: standardTestOverrides(workspace: repo),
+          overrides: [...standardTestOverrides(workspace: repo), kindsOfServer],
           child: MaterialApp.router(
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -92,6 +93,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('onboarding-use-suggested')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
+  await goToConfirm(tester);
 
       final create = find.byKey(const ValueKey('onboarding-create'));
       await tester.tap(create);

@@ -1,7 +1,8 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- (one new kind row and its profile, and one new function; no workspace's stored flags or settings move, and the profiles
--- of the seven kinds before it are stated again as they are, so their versions and digests do not change)
+-- of the seven kinds before it are stated again as they are, so their versions and digests do not change; the seats of the
+-- two plans the app ships move onto their desks, no plan of a business does)
 --
 -- An association is a kind of business of its own: a club, an association or a cooperative with members who pay a fee and
 -- a board that decides. It keeps the places off, and proposes what a service company needs for its invoices, the
@@ -55,8 +56,8 @@ begin
   if p_client_request_id is null then
     perform public.refuse('DKN02', '{"field": "request_id"}'::jsonb, 'a creation needs a request id');
   end if;
-  if p_tax is not null and coalesce(v_regime, '') not in ('vat_registered', 'not_subject') then
-    perform public.refuse('DKN02', '{"field": "vat_regime"}'::jsonb, 'a new business is registered for VAT or not subject to it');
+  if p_tax is not null and coalesce(v_regime, '') not in ('vat_registered', 'exempt', 'not_subject') then
+    perform public.refuse('DKN02', '{"field": "vat_regime"}'::jsonb, 'a new business charges VAT, is exempt as a small one, or is outside it');
   end if;
   -- two of the same request at once: the second waits here, then reads what the first one made
   perform pg_advisory_xact_lock(hashtextextended('create_business:' || auth.uid() || ':' || p_client_request_id, 0));
@@ -108,6 +109,16 @@ end;
 $fn$;
 revoke execute on function public.create_business_v1(uuid, text, text, text, text, text, boolean, uuid, jsonb, jsonb, jsonb, jsonb) from public, anon;
 grant execute on function public.create_business_v1(uuid, text, text, text, text, text, boolean, uuid, jsonb, jsonb, jsonb, jsonb) to authenticated;
+
+-- ── the chairs of the two plans the app ships ──
+-- A seat is six cells wide and four deep. The second seat of each desk stood two cells over the edge, and the plan editor
+-- refused to move a desk like that. Both stand on it now, side by side, as in supabase/templates.
+update public.workspace_templates t set floor_plan = v.plan
+  from (values
+  ('tiny', $tpl$[{"name": "Ground floor", "sort_order": 0, "bookable_as_whole": false, "price_cents": 0, "background_path": "", "site": null, "images": [], "offices": [{"name": "Main room", "color": 0, "bookable_as_whole": true, "price_cents": 0, "x": 0, "y": 0, "w": 40, "h": 24, "desks": [{"name": "Desk 1", "x": 2, "y": 2, "w": 14, "h": 8, "bookable_as_whole": true, "price_cents": 0, "seats": [{"name": "A1", "x": 3, "y": 4, "orientation": "n", "chair": "standard", "amenities": [], "accessories": []}, {"name": "A2", "x": 9, "y": 4, "orientation": "n", "chair": "standard", "amenities": [], "accessories": []}]}, {"name": "Desk 2", "x": 22, "y": 2, "w": 14, "h": 8, "bookable_as_whole": true, "price_cents": 0, "seats": [{"name": "B1", "x": 23, "y": 4, "orientation": "n", "chair": "standard", "amenities": [], "accessories": []}, {"name": "B2", "x": 29, "y": 4, "orientation": "n", "chair": "standard", "amenities": [], "accessories": []}]}]}]}, {"name": "First floor", "sort_order": 1, "bookable_as_whole": false, "price_cents": 0, "background_path": "", "site": null, "images": [], "offices": [{"name": "Upper room", "color": 0, "bookable_as_whole": true, "price_cents": 0, "x": 0, "y": 0, "w": 40, "h": 24, "desks": [{"name": "Desk 3", "x": 2, "y": 2, "w": 14, "h": 8, "bookable_as_whole": true, "price_cents": 0, "seats": [{"name": "C1", "x": 3, "y": 4, "orientation": "n", "chair": "standard", "amenities": [], "accessories": []}, {"name": "C2", "x": 9, "y": 4, "orientation": "n", "chair": "standard", "amenities": [], "accessories": []}]}, {"name": "Desk 4", "x": 22, "y": 2, "w": 14, "h": 8, "bookable_as_whole": true, "price_cents": 0, "seats": [{"name": "D1", "x": 23, "y": 4, "orientation": "n", "chair": "standard", "amenities": [], "accessories": []}, {"name": "D2", "x": 29, "y": 4, "orientation": "n", "chair": "standard", "amenities": [], "accessories": []}]}]}]}]$tpl$::jsonb),
+  ('association_fr', $tpl$[{"name": "Rez-de-chaussée", "sort_order": 0, "bookable_as_whole": false, "price_cents": 0, "background_path": "", "site": null, "images": [], "offices": [{"name": "Salle principale", "color": 0, "bookable_as_whole": true, "price_cents": 0, "x": 0, "y": 0, "w": 40, "h": 24, "desks": [{"name": "Table 1", "x": 2, "y": 2, "w": 14, "h": 8, "bookable_as_whole": true, "price_cents": 0, "seats": [{"name": "A1", "x": 3, "y": 4, "orientation": "n", "chair": "standard", "amenities": [], "accessories": []}, {"name": "A2", "x": 9, "y": 4, "orientation": "n", "chair": "standard", "amenities": [], "accessories": []}]}, {"name": "Table 2", "x": 22, "y": 2, "w": 14, "h": 8, "bookable_as_whole": true, "price_cents": 0, "seats": [{"name": "B1", "x": 23, "y": 4, "orientation": "n", "chair": "standard", "amenities": [], "accessories": []}, {"name": "B2", "x": 29, "y": 4, "orientation": "n", "chair": "standard", "amenities": [], "accessories": []}]}]}]}, {"name": "Étage", "sort_order": 1, "bookable_as_whole": false, "price_cents": 0, "background_path": "", "site": null, "images": [], "offices": [{"name": "Salle du haut", "color": 0, "bookable_as_whole": true, "price_cents": 0, "x": 0, "y": 0, "w": 40, "h": 24, "desks": [{"name": "Table 3", "x": 2, "y": 2, "w": 14, "h": 8, "bookable_as_whole": true, "price_cents": 0, "seats": [{"name": "C1", "x": 3, "y": 4, "orientation": "n", "chair": "standard", "amenities": [], "accessories": []}, {"name": "C2", "x": 9, "y": 4, "orientation": "n", "chair": "standard", "amenities": [], "accessories": []}]}, {"name": "Table 4", "x": 22, "y": 2, "w": 14, "h": 8, "bookable_as_whole": true, "price_cents": 0, "seats": [{"name": "D1", "x": 23, "y": 4, "orientation": "n", "chair": "standard", "amenities": [], "accessories": []}, {"name": "D2", "x": 29, "y": 4, "orientation": "n", "chair": "standard", "amenities": [], "accessories": []}]}]}]}]$tpl$::jsonb)
+  ) v (key, plan)
+ where t.key = v.key and t.owner_workspace_id is null;
 
 notify pgrst, 'reload schema';
 select public.set_deskilo_schema_version(1373);

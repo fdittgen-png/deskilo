@@ -36,7 +36,7 @@ insert into listed (sig, reason) values
    'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on (records the sample batch)'),
   ('counter_invoice_part_confirm(uuid,uuid)',
    'callable by the service role only'),
-  ('counter_invoice_payment_reverse_v1(uuid,uuid,uuid,uuid)',
+  ('counter_invoice_payment_reverse_v1(uuid,uuid,uuid,uuid,uuid)',
    'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on'),
   ('decide_workspace_application(uuid,boolean,text,uuid)',
    'hands the decision to respond_to_event, which applies its own checks; returns nothing'),

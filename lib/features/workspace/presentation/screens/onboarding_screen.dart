@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:async';
 
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,13 +11,9 @@ import '../../../../core/country/country_catalog.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/locale/device_locale.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/adaptive/page_measure.dart';
 import '../../../../core/ui/inline_banner.dart';
-import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/wizard_form_layout.dart';
 import '../../../../core/ui/wizard_navigation.dart';
-import '../../../../core/ui/wizard_progress.dart';
 import '../../../../core/ui/wizard_scaffold.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/providers/sign_out.dart';
@@ -24,22 +21,35 @@ import '../../../directory/presentation/account_portal_entry.dart';
 import '../../application/creation_intent.dart';
 import '../../application/pending_invitation.dart';
 import '../../application/start_workspace.dart';
-import '../../domain/new_workspace.dart';
+import '../../domain/business_kind.dart';
+import '../../domain/business_start.dart';
+import '../../domain/business_start_draft.dart';
+import '../../domain/business_start_plan.dart';
 import '../../domain/template_outline.dart';
 import '../../domain/workspace_template.dart';
+import '../../providers/business_kind_providers.dart';
+import '../../providers/usual_vat_rates.dart';
 import '../../providers/workspace_providers.dart';
+import '../../providers/workspace_tax_reference.dart';
 import '../onboarding_handoff.dart';
 import '../widgets/application_requests_entry.dart';
-import '../widgets/invitation_join_panel.dart';
 import '../widgets/onboarding_creation.dart';
 import '../widgets/template_picker.dart';
 import 'onboarding/onboarding_confirm_step.dart';
+import 'onboarding/onboarding_enter.dart';
+import 'onboarding/onboarding_failure.dart';
+import 'onboarding/onboarding_join_page.dart';
 import 'onboarding/onboarding_kept_invitation.dart';
+import 'onboarding/onboarding_kind_step.dart';
 import 'onboarding/onboarding_mode_switch.dart';
 import 'onboarding/onboarding_name_step.dart';
+import 'onboarding/onboarding_screen_label.dart';
+import 'onboarding/onboarding_screens.dart';
 import 'onboarding/onboarding_steps.dart';
 import 'onboarding/onboarding_template_outline.dart';
+import 'onboarding/onboarding_way.dart';
 import 'onboarding/onboarding_where_step.dart';
+import 'onboarding/onboarding_work_step.dart';
 
 /// First-run screen for a signed-in user without a workspace: create one
 /// (become owner) or join via invite code (spec §11 onboarding).
@@ -62,8 +72,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final _createFormKey = GlobalKey<FormState>();
   final _name = TextEditingController();
   final _nameFocus = FocusNode();
-  final _currencyFocus = FocusNode();
-  final _timezoneFocus = FocusNode();
+  final _countryFocus = FocusNode(), _currencyFocus = FocusNode(), _timezoneFocus = FocusNode();
   final _currency = TextEditingController();
   final _timezone = TextEditingController();
   // #917/#1636 — one test workspace until its owner chooses otherwise.
@@ -87,9 +96,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   String? _failure;
   final _feedbackKey = GlobalKey();
 
-  int _step = 0;
-  final _completed = <int>{};
-  final _skipped = <int>{};
+  final _way = OnboardingWay();
+
+  /// What the person said the business is and does.
+  BusinessStartDraft _start = const BusinessStartDraft();
+
+  /// Whether "Next" was pressed without a kind.
+  bool _kindMissing = false;
 
   bool _failedWithTemplate = false;
 
@@ -99,11 +112,28 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Future<TemplateOutline> _outlineOf(String templateId) =>
       _outlines.of(templateId, onArrived: () { if (mounted) setState(() {}); });
 
-  bool get _templateRefused => _outlines.refuses(_templateId);
+  bool get _templateRefused => _outlines.refuses(_plannedTemplate);
 
-  static const _nameStep = onboardingNameStep;
-  static const _whereStep = onboardingWhereStep;
-  static const _confirmStep = onboardingConfirmStep;
+  bool get _hosted => widget.hostLabel != null;
+
+  /// The usual VAT rates of the country chosen.
+  List<VatRate> get _rates => ref.read(usualVatRatesProvider)(ref, _countryCode);
+
+  /// The country, and whether it has VAT.
+  StartPlace get _place => (country: _countryCode, hasVat: _rates.isNotEmpty);
+
+  /// The screens for what was said so far.
+  List<OnboardingScreenId> get _screens => onboardingScreensOf(_start, _place, hosted: _hosted);
+
+  /// The template that is sent: none where no places are booked, whatever was chosen before.
+  String? get _plannedTemplate => _screens.contains(OnboardingScreenId.plan) ? _templateId : null;
+
+  /// What the kind and the answers come to; null on an enrolled host, without a kind, and until the kinds are read.
+  BusinessStartPlan? get _plan {
+    final kinds = _hosted ? null : ref.read(businessKindsProvider).value;
+    if (kinds == null || !kinds.any((k) => k.code == _start.kind?.code)) return null;
+    return planBusinessStart(_start, place: _place, kinds: kinds, rates: _rates);
+  }
 
   @override
   void initState() {
@@ -114,9 +144,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     _currency.text = _derivedCurrency = country?.currencyCode ?? '';
     _timezone.text = _derivedTimezone = country?.defaultTimezone ?? '';
     // #1652 — the person came to join: Join is selected, not Create.
-    _joinMode = widget.hostLabel == null && (widget.joinFirst ||
+    _joinMode = !_hosted && (widget.joinFirst ||
         ref.read(entryIntentsProvider)?.purpose == EntryPurpose.join);
-    if (widget.hostLabel != null) _skipped.add(onboardingStartStep); // the host's templates are not this server's
     unawaited(_resume());
     _takeArrivedInvitation();
     unawaited(_offerKeptInvitation());
@@ -152,15 +181,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   /// #1636 — a creation sent before a restart, by THIS account, whose
   /// answer never arrived: its fields and its request id come back, and
-  /// the confirm step says so.
+  /// the confirm step says so. A draft without a kind goes on where the kind is asked: nothing can be sent as it was, and the
+  /// same request id still makes one business.
   Future<void> _resume() async {
     final draft = await ref.read(creationDraftsProvider).pending();
     if (draft == null || !mounted) return;
     setState(() {
       _restore(draft.intent);
-      _uncertain = true;
-      _completed.addAll([_nameStep, _whereStep, 2]);
-      _step = _confirmStep;
+      _uncertain = _start.kind != null;
+      if (!_uncertain) _sent = null;
+      _way.resumeAt(_uncertain ? OnboardingScreenId.confirm : OnboardingScreenId.kind, _screens);
     });
   }
 
@@ -173,6 +203,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     _timezone.text = intent.timezone;
     _shape = intent.shape;
     _templateId = intent.templateId;
+    _start = intent.start;
     _intentChanged = false;
   }
 
@@ -183,12 +214,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         currencyCode: _currency.text,
         timezone: _timezone.text,
         shape: _shape,
-        templateId: _templateId,
+        templateId: _plannedTemplate,
+        start: _start,
       );
 
   @override
   void dispose() {
-    for (final owned in <ChangeNotifier>[_nameFocus, _currencyFocus, _timezoneFocus, _name, _currency, _timezone, _inviteCode]) {
+    for (final owned in <ChangeNotifier>[_nameFocus, _countryFocus, _currencyFocus, _timezoneFocus, _name, _currency, _timezone, _inviteCode]) {
       owned.dispose();
     }
     super.dispose();
@@ -217,11 +249,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       });
     if (!succeeded) {
       if (mounted) {
-        final failure = _failureOf(l10n, error);
+        final failure = onboardingFailureOf(l10n, error);
+        if (error is BusinessStartProfileChanged) ref.invalidate(businessKindsProvider);
         setState(() {
           _busy = false;
-          _failure = failure.text;
-          _failedWithTemplate = _templateId != null && failure.template;
+          _failure = _joinMode ? l10n.workspaceGenericError : failure.text;
+          _failedWithTemplate = _plannedTemplate != null && failure.template;
           if (!_joinMode && error != null) _uncertain = !failure.nothingMade;
         });
         WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -232,18 +265,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       return;
     }
     if (mounted) setState(() => _busy = false);
-  }
-
-  /// What the banner says after a failed action, and what the server's refusal means. #1636 — only the server refusing
-  /// the template means nothing was made; #5287 — so does a withdrawn currency, and every typed value stays for another
-  /// currency. Any other failure may have created the workspace.
-  ({String text, bool template, bool nothingMade}) _failureOf(AppLocalizations l10n, Object? error) {
-    final template = error != null && isTemplateRefusal(error);
-    final withdrawn = error != null && isCurrencyWithdrawnRefusal(error);
-    final text = _joinMode
-        ? l10n.workspaceGenericError
-        : withdrawn ? l10n.refusalCurrencyWithdrawn : l10n.onboardingUnconfirmed;
-    return (text: text, template: template, nothingMade: template || withdrawn);
   }
 
   // #1656 — the person chose the template's region; each value only when
@@ -260,40 +281,51 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         timezone: _timezone.text,
       );
 
+  /// The screens where something is missing.
+  Set<OnboardingScreenId> get _incomplete => {
+        if (!_nameValid) OnboardingScreenId.name,
+        if (!_whereValid) OnboardingScreenId.where,
+        if (!_hosted && _start.kind == null) OnboardingScreenId.kind,
+      };
+
+  /// On to the next screen, or what this one misses.
   void _next() {
-    final valid = switch (_step) {
-      _nameStep => _nameValid,
-      _whereStep => _whereValid,
-      _ => true,
-    };
-    if (!valid) {
-      _createFormKey.currentState?.validate();
-      (_step == _nameStep ? _nameFocus : _currency.text.trim().length != 3
-          ? _currencyFocus : _timezoneFocus).requestFocus();
-      return;
-    }
-    _completed.add(_step);
-    _skipped.remove(_step);
-    _goTo(onboardingStepAfter(_step, hosted: widget.hostLabel != null));
+    if (!_incomplete.contains(_way.current)) return _move(() => _way.next(_screens));
+    if (_way.current == OnboardingScreenId.kind) return _move(() => _kindMissing = true);
+    _createFormKey.currentState?.validate();
+    (_way.current == OnboardingScreenId.name ? _nameFocus : !CountryCatalog.isKnown(_countryCode) ? _countryFocus
+        : _currency.text.trim().length != 3 ? _currencyFocus : _timezoneFocus).requestFocus();
   }
 
-  void _goTo(int step) {
-    if (_busy || step == _step || !onboardingStepOpens(step, hosted: widget.hostLabel != null)) return;
-    _skipped.remove(step);
+  /// Moves to another screen with [move], to its top, and the focus to its first field.
+  void _move(VoidCallback move) {
+    if (_busy) return;
     FocusManager.instance.primaryFocus?.unfocus();
-    setState(() => _step = step);
+    setState(move);
+    final shown = _way.current;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || _step != step || _busy) return;
-      if (step == _nameStep) _nameFocus.requestFocus();
-      if (step == _whereStep) _currencyFocus.requestFocus();
+      if (!mounted || _way.current != shown || _busy) return;
+      // the screens share one scroll view: each opens at its top
+      if (_createFormKey.currentContext case final form?) Scrollable.maybeOf(form)?.position.jumpTo(0);
+      if (shown == OnboardingScreenId.name) _nameFocus.requestFocus();
+      if (shown == OnboardingScreenId.where) _countryFocus.requestFocus();
     });
   }
 
-  WizardStepState _stateOf(int step) => onboardingStepState(step, current: _step,
-      passed: (completed: _completed, skipped: _skipped), nameValid: _nameValid, whereValid: _whereValid);
+  /// Opens the step tapped, where it can be opened.
+  void _open(OnboardingScreenId screen) {
+    if (_way.opens(screen, incomplete: _incomplete)) _move(() => _way.open(screen));
+  }
+
+  /// Keeps what was said about the business.
+  void _setStart(BusinessStartDraft start) => setState(() {
+        _start = start;
+        _kindMissing = false;
+      });
 
   Future<void> _create() async {
-    final intent = _intent, start = ref.read(workspaceStartProvider);
+    final intent = _intent, start = ref.read(workspaceStartProvider), plan = _plan;
+    if (!_hosted && plan == null) return; // the kinds are still being read, or the screen says they could not be
     final sent = _sent;
     if (_uncertain && sent != null && !intent.sameMaterial(sent)) {
       setState(() => _intentChanged = true);
@@ -302,19 +334,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     await _run(() async {
       _sent = intent;
       await ref.read(creationDraftsProvider).sent(intent);
-      final result = await start.create(
-        NewWorkspace(
-          name: intent.name,
-          countryCode: intent.countryCode,
-          currencyCode: intent.currencyCode,
-          timezone: intent.timezone,
-          requestId: intent.requestId,
-          environment: intent.shape.environment,
-          withTwin: intent.shape.withTwin,
-          templateId: intent.templateId,
-        ),
-        outline: _outlines.valueFor(_templateId),
-      );
+      final result = await start.create(intent.toCreate(plan?.start),
+          outline: _outlines.valueFor(intent.templateId));
       return result.outcome == StartOutcome.created ? result.workspaceId : null;
     });
   }
@@ -339,88 +360,87 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         // recorder-key-exempt: a section, not a control; its segmented button is the control
         onChanged: _busy ? null : (join) => setState(() => _joinMode = join));
     if (_joinMode) {
-      return Scaffold(
-        appBar: pageBar(context, title: l10n.onboardingTitle,
-          actions: [const ApplicationRequestsEntry(), const AccountPortalEntry(), signOut]),
-        body: _centered(Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [modeSwitch, const SizedBox(height: AppSpacing.xl),
-            InvitationJoinPanel(code: _inviteCode, navigation: widget.navigation)],
-        )),
-      );
+      return OnboardingJoinPage(
+        actions: [const ApplicationRequestsEntry(), const AccountPortalEntry(), signOut],
+        modeSwitch: modeSwitch, code: _inviteCode, navigation: widget.navigation);
     }
+    // the rates of a country arrive with the reference: the questions follow them
+    watchWorkspaceTaxReference(ref);
+    final kinds = _hosted ? const AsyncData(<BusinessKind>[]) : ref.watch(businessKindsProvider);
+    final screens = _screens, index = _way.indexIn(screens);
     return WizardNavigation(controller: widget.navigation,
-      busy: _busy, hasDraft: _name.text.isNotEmpty || _completed.isNotEmpty,
+      busy: _busy, hasDraft: _name.text.isNotEmpty || _way.isUnderWay,
       discardMessage: l10n.onboardingDiscardDraft,
-      onStepBack: _step == 0 ? null : () => _goTo(_step - 1),
+      onStepBack: index == 0 ? null : () => _move(() => _way.back(screens)),
       builder: (back) => WizardScaffold(
       leading: Navigator.of(context).canPop() ? BackButton(key: const ValueKey('onboarding-back-button'), onPressed: back) : null,
       scrollForm: true,
       busy: _busy,
       status: _failure == null ? null : _feedback,
       animateStep: true,
-      stepStates: [for (var i = 0; i <= _confirmStep; i++) _stateOf(i)],
-      formMaxWidth: _step == 2 ? double.infinity : WizardFormLayout.shortFormWidth,
+      stepStates: [for (final s in screens) _way.stateOf(s, incomplete: _incomplete)],
+      stepsCounted: onboardingScreensCounted(_start, hosted: _hosted),
+      formMaxWidth: _way.current == OnboardingScreenId.plan ? double.infinity : WizardFormLayout.shortFormWidth,
       title: l10n.onboardingTitle,
       actions: [const ApplicationRequestsEntry(), const AccountPortalEntry(), signOut],
-      steps: [
-        (name: 'name', label: l10n.onboardingStepName),
-        (name: 'where', label: l10n.onboardingStepWhere),
-        (name: 'start', label: l10n.onboardingStartFrom),
-        (name: 'confirm', label: l10n.onboardingStepConfirm),
-      ],
-      index: _step,
-      onStepTap: _busy
-          ? null
-          : (i) {
-              if (onboardingStepReachable(i, current: _step, valid: _nameValid && _whereValid)) _goTo(i);
-            },
-      onBack: _step == 0 || _busy ? null : back,
+      steps: [for (final s in screens) (name: s.name, label: onboardingScreenLabel(l10n, s))],
+      index: index,
+      onStepTap: _busy ? null : (i) => _open(screens[i]),
+      onBack: index == 0 || _busy ? null : back,
       onNext: _busy ? null : _next,
       onFinish: _create,
-      finishEnabled: !_busy && !_templateRefused,
+      finishEnabled: _canCreate(kinds),
       finishKey: const ValueKey('onboarding-create'),
       finishLabel: l10n.onboardingCreateButton,
       body: Form(
         key: _createFormKey,
-        child: switch (_step) {
-          _nameStep => _nameStepBody(l10n, modeSwitch),
-          _whereStep => _whereStepBody(),
-          _confirmStep => _confirmStepBody(l10n),
-          _ => _startFromStepBody(),
-        },
+        child: OnboardingEnter(
+          onEnter: _incomplete.contains(_way.current) ? null : _next,
+          child: _screenBody(l10n, kinds, modeSwitch),
+        ),
       ),
     ));
   }
+
+  /// [builder] once the kinds are read.
+  Widget _withKinds(AsyncValue<List<BusinessKind>> kinds, Widget Function(List<BusinessKind>) builder) =>
+      OnboardingKinds(kinds: kinds, onRetry: () => ref.invalidate(businessKindsProvider), builder: builder);
+
+  /// Whether everything the creation needs is there.
+  bool _canCreate(AsyncValue<List<BusinessKind>> kinds) =>
+      !_busy && !_templateRefused && (_hosted || (_plan != null && !kinds.isLoading));
+
+  /// The screen shown.
+  Widget _screenBody(AppLocalizations l10n, AsyncValue<List<BusinessKind>> kinds, Widget modeSwitch) =>
+      switch (_way.current) {
+        OnboardingScreenId.name => _nameStepBody(l10n, modeSwitch),
+        OnboardingScreenId.where => _whereStepBody(),
+        OnboardingScreenId.kind => _withKinds(kinds, (known) =>
+            OnboardingKindStep(kinds: known, draft: _start, onDraft: _setStart, missing: _kindMissing)),
+        OnboardingScreenId.work =>
+          OnboardingWorkStep(draft: _start, place: _place, rates: _rates, onDraft: _setStart),
+        OnboardingScreenId.plan => TemplatePicker(key: const ValueKey('onboarding-template-picker'),
+            selectedId: _templateId, onChanged: _setTemplate),
+        OnboardingScreenId.confirm =>
+          _hosted ? _confirmStepBody(l10n) : _withKinds(kinds, (_) => _confirmStepBody(l10n)),
+      };
 
   Widget get _feedback => Semantics(key: _feedbackKey, liveRegion: true,
     child: InlineBanner(key: const ValueKey('onboarding-error'),
       icon: Icons.error_outline, text: _failure!));
 
-  Widget _centered(Widget child) => Center(
-        child: SingleChildScrollView(
-          padding: AppSpacing.xlAll,
-          child: FormColumn(child: child),
-        ),
-      );
-
   Widget _nameStepBody(AppLocalizations l10n, Widget modeSwitch) => OnboardingNameStep(
         header: switch (widget.hostLabel) { final host? => OnboardingHostLine(host), _ => modeSwitch },
         name: (controller: _name, focus: _nameFocus),
         onEdited: () => setState(() {}),
-        onUseSuggested: _busy || !_nameValid || !_whereValid ? null : _useSuggested,
+        onUseSuggested: _busy || !_nameValid || !_whereValid
+            ? null
+            : () => _move(() => _way.useSuggested(_screens)),
       );
-
-  /// "Use the suggested settings": the name is enough, the place and the template keep their defaults.
-  void _useSuggested() {
-    _completed.add(_nameStep);
-    _skipped.addAll([_whereStep, onboardingStartStep]);
-    _goTo(_confirmStep);
-  }
 
   Widget _whereStepBody() => OnboardingWhereStep(
         countryCode: _countryCode,
-        onCountry: _setCountry,
+        onCountry: _setCountry, countryFocus: _countryFocus,
         place: (currency: _currency, currencyFocus: _currencyFocus, timezone: _timezone, timezoneFocus: _timezoneFocus),
         shape: _shape,
         onShape: _busy ? null : (shape) => setState(() => _shape = shape),
@@ -442,31 +462,22 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     });
   }
 
-  /// The plans to start from.
-  Widget _startFromStepBody() => TemplatePicker(
-          key: const ValueKey('onboarding-template-picker'),
-          selectedId: _templateId,
-          onChanged: (id) => setState(() {
-            _templateId = id;
-            _failedWithTemplate = false;
-          }),
-        );
-
   Widget _confirmStepBody(AppLocalizations l10n) =>
       Consumer(builder: (context, ref, _) {
         final templates = ref.watch(workspaceTemplatesProvider).value ?? const [];
-        final template =
-            templates.where((t) => t.id == _templateId).firstOrNull;
+        final template = templates.where((t) => t.id == _plannedTemplate).firstOrNull;
         final sent = _sent;
         return OnboardingConfirmStep(
           intent: _intent,
           template: template,
+          plan: _plan,
           view: (
             busy: _busy,
             pendingChanged: _uncertain && sent != null ? _intentChanged || !_intent.sameMaterial(sent) : null,
             offerWithoutTemplate: _failedWithTemplate || _templateRefused,
           ),
           actions: (
+            change: (screen) => _move(() => _way.change(screen)),
             retryAsSent: _retryAsSent,
             useRegion: (regional) => setState(() => _useRegion(regional)),
             createWithoutTemplate: _createWithoutTemplate,
@@ -476,10 +487,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       });
 
   void _createWithoutTemplate() {
-    setState(() {
-      _templateId = null;
-      _failedWithTemplate = false;
-    });
+    _setTemplate(null);
     unawaited(_create());
   }
+
+  /// Starts from the plan [id], or from the empty one.
+  void _setTemplate(String? id) => setState(() {
+        _templateId = id;
+        _failedWithTemplate = false;
+      });
 }

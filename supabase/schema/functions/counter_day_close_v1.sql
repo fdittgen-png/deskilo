@@ -71,7 +71,10 @@ begin
         'difference_minor', s.difference_minor::text, 'difference_reason', s.difference_reason, 'banked_minor', s.banked_minor::text,
         'unresolved_card_minor', s.unresolved_card_minor::text)
         || case when s.closed_with_unsent then jsonb_build_object('closed_with_unsent', true,
-             'unsent_count', s.unsent_count::text, 'unsent_minor', s.unsent_minor::text) else '{}'::jsonb end order by s.closed_at)
+             'unsent_count', s.unsent_count::text, 'unsent_minor', s.unsent_minor::text) else '{}'::jsonb end
+        || public.counter_second_person_told(case when s.difference_approved_by_member_id is not null
+             then jsonb_build_object('approved_by', s.difference_approved_by_member_id)
+             when s.difference_decided_alone then '{"decided_alone": true}'::jsonb else '{}'::jsonb end) order by s.closed_at)
         from public.counter_till_sessions s join public.counter_tills t on t.id = s.till_id where s.id = any (v_sessions)),
     'differences_minor', (select coalesce(sum(s.difference_minor), 0)::text from public.counter_till_sessions s where s.id = any (v_sessions)),
     'sales_by_rate', (select coalesce(jsonb_agg(jsonb_build_object('percent', g.pct, 'category', g.cat, 'gross_minor', g.gross::text, 'net_minor', g.net::text, 'tax_minor', g.tax::text) order by g.pct desc, g.cat), '[]'::jsonb)

@@ -13,19 +13,23 @@ import '../../../core/failure/app_failure.dart';
 import 'business_kind.dart';
 import 'setup_journey.dart';
 
-/// Whether a new business is registered for VAT, as its owner answered.
+/// Whether a new business charges VAT, as its owner answered.
 @immutable
 class BusinessStartTax {
-  /// Registered for VAT, with the [rates] it charges; exactly one of them is the default.
+  /// Charges VAT at the [rates]; exactly one of them is the default.
   const BusinessStartTax.registered(this.rates) : regime = VatRegime.vatRegistered;
 
-  /// Not registered: no rate anywhere.
-  const BusinessStartTax.notRegistered() : regime = VatRegime.notSubject, rates = const [];
+  /// Charges none, because it is a small business under its country's limit. Its invoices print the sentence of that
+  /// scheme; the step for the legal details shows it before the first invoice, where another reason can be given.
+  const BusinessStartTax.smallBusiness() : regime = VatRegime.exempt, rates = const [];
+
+  /// Charges none, because what it does is outside VAT, as an association usually is.
+  const BusinessStartTax.outsideVat() : regime = VatRegime.notSubject, rates = const [];
 
   /// The place in VAT that is stored, confirmed by its owner.
   final VatRegime regime;
 
-  /// The rates, empty for a business that is not registered.
+  /// The rates, empty for a business that charges no VAT.
   final List<VatRate> rates;
 
   /// The answer as the server takes it.

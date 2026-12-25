@@ -11,6 +11,7 @@ import 'business_kind.dart';
 import 'business_kind_choice.dart';
 import 'business_start.dart';
 import 'business_start_draft.dart';
+import 'known_business_kind.dart';
 import 'setup_answer_plan.dart';
 import 'setup_journey.dart';
 import 'setup_levels.dart';
@@ -21,7 +22,12 @@ import 'workspace_feature.dart';
 /// What will be created from a draft.
 @immutable
 class BusinessStartPlan {
-  const BusinessStartPlan({required this.start, required this.comesOn, required this.staysOff});
+  const BusinessStartPlan({
+    required this.start,
+    required this.comesOn,
+    required this.staysOff,
+    required this.answered,
+  });
 
   /// The value the creation sends.
   final BusinessStart start;
@@ -33,6 +39,10 @@ class BusinessStartPlan {
   /// The functions a business usually has or was asked about and this one goes without: what was answered no first, then
   /// each function before the ones that only go with it.
   final List<WorkspaceFeature> staysOff;
+
+  /// The functions of both lists that come from an answer: what "How do you work?" asked, or the kind decided there. Each
+  /// list begins with them; every other function is there because these or the kind bring it, and nobody spoke about it.
+  final Set<WorkspaceFeature> answered;
 }
 
 /// What [draft] comes to in [place], by the [kinds] as the server knows them now. The [rates] are the country's usual
@@ -70,6 +80,9 @@ BusinessStartPlan planBusinessStart(
   final flags = {...choice.flags, ...plan.change.flags};
   final works = effectiveFeatures(resolveEnabledFeatures(flags), country: country);
   final chosen = choice.chosen;
+  final yes = plan.answers.yes;
+  final worksAnswered = _functionsOf(yes).where(works.contains).toSet();
+  final restsAnswered = _functionsOf(asked.difference(yes)).toSet().difference(works);
   return BusinessStartPlan(
     start: BusinessStart(
       kind: ReviewedKind(
@@ -85,20 +98,26 @@ BusinessStartPlan planBusinessStart(
         levels: plan.vector,
         provenance: _sourcesOf(ofKind, byOwner: asked.intersection(draft.given.keys.toSet())),
       ),
-      tax: asked.contains('vat_registered') ? _taxOf(rates, registered: answers.yes.contains('vat_registered')) : null,
+      tax: asked.contains('vat_registered') ? _taxOf(draft.kind!, rates, charges: answers.yes.contains('vat_registered')) : null,
     ),
     comesOn: _comesOn(
       works,
-      yes: plan.answers.yes,
+      answered: worksAnswered,
+      yes: yes,
       kinds: kinds.where((k) => draft.kinds.any((of) => of.code == k.code)),
     ),
-    staysOff: _staysOff(works, asked: asked),
+    staysOff: _staysOff(works, answered: restsAnswered),
+    answered: {...worksAnswered, ...restsAnswered},
   );
 }
 
-/// The place in VAT of a business that said whether it is [registered], with the [rates] it then charges.
-BusinessStartTax _taxOf(List<VatRate> rates, {required bool registered}) =>
-    registered ? BusinessStartTax.registered(rates) : const BusinessStartTax.notRegistered();
+/// The place in VAT of a business of [kind] that said whether it [charges] VAT, with the [rates] it then charges. Nobody
+/// is asked for the reason here: without VAT the usual one of its kind stands until the step for the legal details.
+BusinessStartTax _taxOf(KnownBusinessKind kind, List<VatRate> rates, {required bool charges}) => switch (kind) {
+  _ when charges => BusinessStartTax.registered(rates),
+  KnownBusinessKind.association => const BusinessStartTax.outsideVat(),
+  _ => const BusinessStartTax.smallBusiness(),
+};
 
 /// Who said each answer: the owner those in [byOwner], the kind the other ones of [questions].
 SetupProvenance _sourcesOf(Set<String> questions, {required Set<String> byOwner}) => SetupProvenance(
@@ -112,14 +131,24 @@ SetupProvenance _sourcesOf(Set<String> questions, {required Set<String> byOwner}
 /// What every business has before it says anything.
 final Set<WorkspaceFeature> _usual = effectiveFeatures(resolveEnabledFeatures(const {}));
 
-/// The functions of [works] that are there because of the answers [yes] and the [kinds], in the order they are named.
+/// The functions the [questions] stand for, in the order "How do you work?" asks them; one that page never asks has none.
+Iterable<WorkspaceFeature> _functionsOf(Set<String> questions) => [
+  for (final topic in StartTopic.values)
+    for (final id in topic.questions)
+      if (questions.contains(id)) ?setupQuestionOf(id)?.standsFor,
+];
+
+/// The functions of [works] that are there because of the answers [yes] and the [kinds]: the [answered] ones first, the
+/// others in the order they are named.
 List<WorkspaceFeature> _comesOn(
   Set<WorkspaceFeature> works, {
+  required Set<WorkspaceFeature> answered,
   required Set<String> yes,
   required Iterable<BusinessKind> kinds,
 }) {
   final byKey = WorkspaceFeature.values.asNameMap();
   final named = [
+    ...answered,
     for (final id in yes) ?setupQuestionOf(id)?.standsFor,
     for (final k in kinds)
       for (final key in k.profile.keys)
@@ -129,12 +158,12 @@ List<WorkspaceFeature> _comesOn(
   return named.where(works.contains).toSet().toList();
 }
 
-/// The functions that are not in [works] although a business usually has them or was [asked] about them, in the order
-/// they are named.
-List<WorkspaceFeature> _staysOff(Set<WorkspaceFeature> works, {required Set<String> asked}) {
+/// The functions that are not in [works] although a business usually has them or was asked about them: the [answered] ones
+/// first, the others in the order they are named.
+List<WorkspaceFeature> _staysOff(Set<WorkspaceFeature> works, {required Set<WorkspaceFeature> answered}) {
   final without = _usual.difference(works);
   final named = [
-    for (final id in asked) ?setupQuestionOf(id)?.standsFor,
+    ...answered,
     ...without.where((f) => !requirementChain(f).any(without.contains)),
     ...without,
   ];

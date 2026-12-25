@@ -6,6 +6,7 @@
 import '../../demo_names.dart';
 import '../demo_stock_ids.dart';
 import '../demo_tse_signer.dart';
+import 'demo_second_person.dart';
 import 'demo_till_domain.dart';
 
 class DemoDrawerSetup {
@@ -29,6 +30,9 @@ class DemoDrawerSetup {
     byDenomination: false,
     paidOutLimitMinor: 0,
   );
+
+  /// The second person this business's till and drawer ask.
+  final second = DemoSecondPerson();
 
   /// Whether the signed-in person may see the finances (and so the expected cash of a blind count).
   bool Function() canSeeFinances = () => false;

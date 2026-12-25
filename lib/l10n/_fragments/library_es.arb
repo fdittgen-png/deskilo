@@ -6,6 +6,7 @@
   "libraryStartFrom": "Partir de la biblioteca",
   "libraryYours": "Sus plantillas",
   "libraryEmpty": "Nada aquí todavía. Guarde este espacio como plantilla o espere a que alguien comparta una con usted.",
+  "libraryNoFloorPlan": "Sin plano",
   "libraryCounts": "{levels, plural, one{1 planta} other{{levels} plantas}}, {desks, plural, one{1 mesa} other{{desks} mesas}}, {seats, plural, one{1 plaza} other{{seats} plazas}}",
   "@libraryCounts": {
     "placeholders": {

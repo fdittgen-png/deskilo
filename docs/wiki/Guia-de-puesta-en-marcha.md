@@ -141,7 +141,7 @@ Quiere ver una configuración entera para un negocio sin plazas, desde el tipo h
 1. **¿Qué tipo de negocio es?** Elija **Consulta**. La propuesta desactiva las plazas y deja activadas la facturación, el pago en línea, los mensajes y la página pública. Pulse **Usar esto**.
 2. **Nombre, país y zona horaria.** Llámela *Lindner Beratung*, país Alemania, moneda EUR, zona horaria Europe/Berlin (véase [País, moneda, zona horaria e idioma](#país-moneda-zona-horaria-e-idioma)).
 3. **Horario de apertura** y **Qué pueden hacer los miembros.** Los clientes de la consulta son sus miembros: fije los días de apertura y lo que un cliente ve de su propia cuenta. No hay un paso **Puestos en el plano**.
-4. **Servicios.** Liste lo que vende la consulta, cada uno con nombre, precio y tipo de IVA (véase [Un servicio](Guia-de-usuario#un-servicio)). No hay un paso **Precios y planes**: un servicio tiene su propio precio.
+4. **Servicios.** Liste lo que vende la consulta, cada uno con nombre, precio y, si cobra IVA, el tipo de IVA (véase [Un servicio](Guia-de-usuario#un-servicio)). No hay un paso **Precios y planes**: un servicio tiene su propio precio.
 5. **Identidad legal.** Elija el régimen de IVA **Sujeto a IVA (cobra IVA)**, introduzca el número de registro y la dirección, Kastanienallee 12, 10435 Berlín (véase [Su identidad legal y qué preguntar a su gestor](#su-identidad-legal-y-qué-preguntar-a-su-gestor)).
 6. **IVA** y **Numeración de facturas.** La consulta cobra el IVA alemán del 19 % y conserva la numeración de facturas que propone la aplicación (véase [El IVA a grandes rasgos](#el-iva-a-grandes-rasgos)).
 7. **La primera factura.** Abra [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices), pulse **Nueva**, elija al cliente y el mes y pulse **Emitir factura** (véase [Emitir una factura](Guia-de-usuario#emitir-una-factura)).
@@ -264,7 +264,7 @@ Usted quiere probar sin consecuencias y después llevar el espacio real. Un espa
 
 **Público:** Propietario
 
-Usted quiere una ventaja inicial sin quedar atado a las decisiones de otros. Al crear un espacio, **Partir de** ofrece **Espacio vacío** o una plantilla lista para usar, y viene preseleccionada *A tiny space*; elija *Espacio vacío* si prefiere un lienzo en blanco.
+Usted quiere una ventaja inicial sin quedar atado a las decisiones de otros. Donde se reservan plazas, la pantalla **Su plano** muestra cada plano como una imagen. **Plano vacío** va primero y es el que está elegido: consérvelo para dibujar sus propias salas, o toque un plano ya preparado como *Un pequeño espacio de coworking*. A un negocio sin plazas no se le pide ningún plano.
 
 <p><img src="images/setup-before-template.es.b8fa17aa9.jpg" width="280"></p>
 
@@ -272,7 +272,7 @@ Usted quiere una ventaja inicial sin quedar atado a las decisiones de otros. Al 
 
 | Plantilla | Qué configura |
 |---|---|
-| A tiny space | Dos plantas, cuatro mesas, ocho asientos y nada más: lo justo para reservar, escanear y explorar desde el primer minuto. |
+| Un pequeño espacio de coworking | Dos plantas, cuatro mesas, ocho asientos y nada más: lo justo para reservar, escanear y explorar desde el primer minuto. |
 | Association de coworking (France) | Medias jornadas de 7:00 a 13:00 y de 13:00 a 19:00, de lunes a viernes, días festivos, membresías al 50 % y al 100 %, dos bonos prepago de medias jornadas (10 y 20), roles de junta (tesorero, secretario, responsable de sala), un calendario para las validaciones y dos plantas listas para reservar. También fija el idioma del espacio en francés y el régimen de IVA en *no sujeto al IVA*; solo se renombran tres palabras (Place, Étage, Réservations). El nombre de la plantilla es francés en todos los idiomas de la aplicación. |
 
 **Conviene saber**
@@ -758,7 +758,7 @@ Un nivel es un paso dentro de un proceso; un complemento es una capacidad que ac
 
 **Público:** Propietario
 
-Usted gestiona un puñado de mesas o salas que la gente reserva, y nada más por ahora. Cree el espacio con **Espacio vacío** o con la plantilla «A tiny space» en **Partir de**: dos plantas, cuatro mesas y ocho asientos, lo justo para reservar, escanear y explorar.
+Usted gestiona un puñado de mesas o salas que la gente reserva, y nada más por ahora. Cree el espacio y, en **Su plano**, conserve **Plano vacío** o elija «Un pequeño espacio de coworking»: dos plantas, cuatro mesas y ocho asientos, lo justo para reservar, escanear y explorar.
 
 La plantilla no fija ninguna función, de modo que el espacio tiene exactamente las 45 funciones Esenciales de [Esencial y Plataforma](#esencial-y-plataforma-lo-que-tiene-un-espacio-nuevo). No se activa nada más. Para este perfil, deje el resto como está:
 
@@ -1540,6 +1540,7 @@ Tenga presente el modelo. Se lee de izquierda a derecha, y cada paso alimenta al
 
 **Conviene saber**
 
+- Si con usted no se reservan plazas, no hay nada que diseñar: fije una sola [Cuota mensual](Guia-de-usuario#tramos-de-tarifas), lo que paga un miembro cada mes.
 - La aritmética queda congelada en cada documento emitido. Cambiar un precio cambia el mes siguiente, nunca un mes ya facturado.
 - El horario de apertura y los días de cierre determinan cuántos días abiertos tiene un mes, y por tanto el tamaño del derecho. Defínalos primero.
 - Un miembro sin suscripción es para visitantes que compran bonos; no puede estar en pago por uso.
@@ -1648,7 +1649,7 @@ La pantalla es [Identidad legal y facturación electrónica](https://fdittgen-pn
 - su respuesta a **¿Cobra IVA?**: **Nuestra actividad está fuera del IVA (asociación, organismo público)**, **Estamos por debajo del límite de las pequeñas empresas** o **Cobramos IVA**. DesKilo emite facturas en los tres casos;
 - su número de registro y, si lo tiene, su número de IVA;
 - su dirección postal, tal como figura en su registro;
-- el motivo por el que no se cobra IVA, si no cobra ninguno.
+- el motivo por el que no se cobra IVA, si no cobra ninguno: la aplicación propone la frase y usted puede dar otra.
 
 > **Atención** Elegir el régimen es una decisión fiscal, no un ajuste del programa. Una asociación sin actividad comercial normalmente está fuera del IVA, y la pantalla le avisa si elige «exento» para una. Confirme la elección antes de emitir la primera factura.
 
@@ -1756,6 +1757,29 @@ Quiere saber qué le pedirá el IVA antes de activarlo.
 - En el tipo de IVA, un tipo del 0 % indica si es **Tipo cero**, **Exento** o **No sujeto al IVA**; un tipo exento o no sujeto elige su **Motivo de exención** de una lista; cada servicio elige uno de los tipos, y dos tipos nunca llevan el mismo nombre.
 
 **Véase también:** [Régimen de IVA](Guia-de-usuario#régimen-de-iva) · [Cuándo se devenga el IVA](Guia-de-usuario#cuándo-se-devenga-el-iva)
+
+<!-- anchor: setup.money.till-second-person -->
+### Una segunda persona en la caja
+
+**Público:** Propietario
+
+Usted decide cuándo el dinero sale de la caja, o falta en ella, solo con un segundo par de ojos.
+
+**Pasos**
+
+1. Abra los ajustes y busque **Segunda persona**.
+2. Elija **Nunca**, **Siempre** o **Por encima del límite** para **Segunda persona para un reembolso** y para **Segunda persona para una diferencia de caja**.
+3. Para **Por encima del límite**, introduzca **Límite de reembolso sin segunda persona** y **Límite de diferencia de caja sin segunda persona**, en céntimos.
+4. Dé el PIN y el permiso al menos a dos personas: quien puede registrar pagos salientes aprueba un reembolso, quien puede ver las finanzas aprueba una diferencia.
+
+**Conviene saber**
+
+- Ambos están en **Nunca** hasta que elija otra cosa: la caja funciona entonces como antes.
+- Un importe igual al límite no necesita a nadie.
+- El pago de una factura devuelto en la caja cuenta como un reembolso.
+- El efectivo sacado a mano no forma parte de esto: tiene su propio límite, **Mayor salida sin autorización**.
+- Si solo una persona tiene el permiso, continúa a solas, y cada caso consta en el registro de actividad y en la pista de auditoría.
+- Así se ve en la caja: [Diferencia de recuento](Guia-de-usuario#diferencia-de-recuento)
 
 <!-- anchor: setup.money.permanent -->
 ### Lo que no tiene vuelta atrás

@@ -12,6 +12,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'bi_windowed_figure.dart';
 import 'kpi_classes.dart';
 import 'kpi_contract.dart';
+import 'kpi_session_sales.dart';
 import 'kpi_sessions.dart';
 
 /// One figure asked for. A capacity figure has a window `[from, to)` and an
@@ -60,6 +61,19 @@ class BiBatchRequest {
     required DateTime this.to,
     SessionKpiQuery query = const SessionKpiQuery(),
   }) : metricId = fillRateKpiId,
+       sessions = query,
+       figure = null,
+       levelId = null,
+       fromMonth = null,
+       toMonth = null;
+
+  /// The three amounts of the classes in `[from, to)`, in one answer per currency.
+  const BiBatchRequest.sessionSales({
+    required this.key,
+    required DateTime this.from,
+    required DateTime this.to,
+    SessionKpiQuery query = const SessionKpiQuery(),
+  }) : metricId = sessionsValueKpiId,
        sessions = query,
        figure = null,
        levelId = null,
@@ -127,7 +141,7 @@ class BiBatchRequest {
     // server answers a metric without it as it always did, so an older app
     // is never handed an answer it would misread.
     if (figure case final f?) 'function': f.function,
-    if (sessions case final s?) ...{'function': SessionKpiQuery.function, ...s.toJson()},
+    if (sessions case final s?) ...{'function': isSessionSalesKpi(metricId) ? sessionSalesFunction : SessionKpiQuery.function, ...s.toJson()},
     // The version this client reads; the server answers its own beside it.
     if (kpiDefinitionOf(metricId) case final d?) 'metric_version': d.version,
     if (from != null) 'from': from!.toUtc().toIso8601String(),
@@ -250,7 +264,10 @@ BiBatchEntry biBatchEntryFromJson(
     return BiBatchEntry.windowed(request.key, figure.parse(result.json));
   }
   if (request.sessions != null) {
-    return BiBatchEntry.windowed(request.key, sessionsHeldFromJson(result.json));
+    return BiBatchEntry.windowed(
+      request.key,
+      isSessionSalesKpi(request.metricId) ? sessionSalesFromJson(result.json) : sessionsHeldFromJson(result.json),
+    );
   }
   return request.metricId == 'capacity.seat_utilisation'
       ? BiBatchEntry.seat(request.key, seatCapacityFromJson(result.json))

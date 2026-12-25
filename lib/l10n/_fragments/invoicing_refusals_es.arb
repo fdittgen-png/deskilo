@@ -24,5 +24,9 @@
         "type": "String"
       }
     }
+  },
+  "refusalEinvoiceAccountTaken": "Otra empresa de esta instalación ya está conectada con esta cuenta. Una cuenta sirve a una sola empresa: desconéctela primero allí o introduzca la cuenta propia de esta empresa.",
+  "@refusalEinvoiceAccountTaken": {
+    "description": "Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one"
   }
 }

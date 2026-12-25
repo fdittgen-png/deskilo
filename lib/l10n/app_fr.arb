@@ -10298,6 +10298,7 @@
   "exportSheetNameCreditProducts": "Carnets proposés",
   "exportSheetNameDecisions": "Décisions",
   "exportSheetNameDesks": "Bureaux",
+  "exportSheetNameEinvoiceDeliveries": "Réceptions de la plateforme",
   "exportSheetNameEinvoiceInbox": "Factures électroniques reçues",
   "exportSheetNameEvents": "Demandes",
   "exportSheetNameExpenseOccurrences": "Échéances de dépenses",
@@ -12445,7 +12446,7 @@
   },
   "guideHostNotOnScreen": "Ouvrez la page de l’étape, puis suivez les étapes précédentes pour afficher ce contrôle.",
   "guideHostOpenLabel": "Ouvrez « {label} ».",
-  "guideHostOpenRecord": "{kind, select, absence{Ouvrez l’absence voulue.} bill{Ouvrez la facture voulue.} booking{Ouvrez la réservation voulue.} conversation{Ouvrez la conversation voulue.} count{Ouvrez le comptage voulu.} customer{Ouvrez le client voulu.} engagement{Ouvrez la prestation voulue.} invoice{Ouvrez la facture voulue.} item{Ouvrez l’article voulu.} level{Ouvrez l’étage voulu.} member{Ouvrez le membre voulu.} movement{Ouvrez le mouvement voulu.} order{Ouvrez la commande voulue.} organisation{Ouvrez l’organisation voulue.} place{Ouvrez la place voulue.} plan{Ouvrez la formule voulue.} project{Ouvrez le projet voulu.} purchaseOrder{Ouvrez le bon de commande voulu.} quote{Ouvrez le devis voulu.} report{Ouvrez le rapport voulu.} request{Ouvrez la demande voulue.} session{Ouvrez la séance voulue.} step{Ouvrez l’étape voulue.} supplier{Ouvrez le fournisseur voulu.} till{Ouvrez la caisse voulue.} vatReturn{Ouvrez la déclaration de TVA voulue.} other{Ouvrez l’élément voulu.}}",
+  "guideHostOpenRecord": "{kind, select, absence{Ouvrez l’absence voulue.} bill{Ouvrez la facture voulue.} booking{Ouvrez la réservation voulue.} conversation{Ouvrez la conversation voulue.} count{Ouvrez le comptage voulu.} customer{Ouvrez le client voulu.} engagement{Ouvrez la prestation voulue.} invoice{Ouvrez la facture voulue.} item{Ouvrez l’article voulu.} level{Ouvrez l’étage voulu.} member{Ouvrez le membre voulu.} movement{Ouvrez le mouvement voulu.} order{Ouvrez la commande voulue.} organisation{Ouvrez l’organisation voulue.} place{Ouvrez la place voulue.} plan{Ouvrez la formule voulue.} project{Ouvrez le projet voulu.} purchaseOrder{Ouvrez le bon de commande voulu.} quote{Ouvrez le devis voulu.} recurringCost{Ouvrez le coût récurrent voulu.} report{Ouvrez le rapport voulu.} request{Ouvrez la demande voulue.} session{Ouvrez la séance voulue.} step{Ouvrez l’étape voulue.} supplier{Ouvrez le fournisseur voulu.} till{Ouvrez la caisse voulue.} vatReturn{Ouvrez la déclaration de TVA voulue.} other{Ouvrez l’élément voulu.}}",
   "@guideHostOpenRecord": {
     "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
     "placeholders": {
@@ -12511,7 +12512,7 @@
   "guideHostUncertain": "La réponse n'est pas arrivée. Vérifiez si l'action a eu lieu avant de réessayer.",
   "guideHostWaiting": "En attente du résultat…",
   "guidePageUnnamed": "une autre page",
-  "guideRecordKind": "{kind, select, absence{Absence} bill{Facture} booking{Réservation} conversation{Conversation} count{Comptage} customer{Client} engagement{Prestation} invoice{Facture} item{Article} level{Étage} member{Membre} movement{Mouvement} order{Commande} organisation{Organisation} place{Place} plan{Formule} project{Projet} purchaseOrder{Bon de commande} quote{Devis} report{Rapport} request{Demande} session{Séance} step{Étape} supplier{Fournisseur} till{Caisse} vatReturn{Déclaration de TVA} other{Élément}}",
+  "guideRecordKind": "{kind, select, absence{Absence} bill{Facture} booking{Réservation} conversation{Conversation} count{Comptage} customer{Client} engagement{Prestation} invoice{Facture} item{Article} level{Étage} member{Membre} movement{Mouvement} order{Commande} organisation{Organisation} place{Place} plan{Formule} project{Projet} purchaseOrder{Bon de commande} quote{Devis} recurringCost{Coût récurrent} report{Rapport} request{Demande} session{Séance} step{Étape} supplier{Fournisseur} till{Caisse} vatReturn{Déclaration de TVA} other{Élément}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
     "placeholders": {
@@ -16786,6 +16787,7 @@
   "libraryNeverPayment": "Coordonnées bancaires",
   "libraryNeverPublished": "Jamais publié",
   "libraryNeverSites": "Les sites et leurs adresses",
+  "libraryNoFloorPlan": "Sans plan",
   "libraryNotSupported": "Ce modèle ne peut pas être appliqué ici.",
   "libraryNothingToApply": "Tout ce que porte ce modèle est déjà là.",
   "libraryPartial": "Une partie de ce modèle ne peut pas être appliquée ici et est laissée de côté.",
@@ -19487,6 +19489,8 @@
   "occurrenceScheduledAmount": "Validé : {amount}",
   "occurrenceSentForValidation": "Envoyé aux validateurs — ça comptera une fois confirmé.",
   "officeSupplementLabel": "Réservations de bureau",
+  "onboardingChange": "Modifier",
+  "onboardingChangeNamed": "Modifier : {what}",
   "onboardingConfirmIntro": "Voici ce qui sera créé :",
   "onboardingCreateButton": "Créer l'espace",
   "onboardingCreateTab": "Créer un espace",
@@ -19497,7 +19501,14 @@
   "onboardingIntentResumed": "Une création précédente a peut-être abouti. Relancez pour vérifier la même demande.",
   "onboardingJoinButton": "Rejoindre",
   "onboardingJoinTab": "Rejoindre un espace",
+  "onboardingKindMissing": "Choisissez ce que vous faites pour continuer.",
+  "onboardingKindsChanged": "Les genres d'activité ont été mis à jour entre-temps et relus. Vérifiez ce qui s'active, puis créez l'espace.",
+  "onboardingKindsUnread": "Les genres d'activité n'ont pas pu être lus.",
+  "onboardingMoreKinds": "Nous faisons aussi …",
+  "onboardingNoVat": "Vous ne facturez pas la TVA",
+  "onboardingOrdersProjects": "Devis, commandes, projets",
   "onboardingPlansLoading": "Chargement des plans…",
+  "onboardingRateBecomesUsual": "{rate} devient votre taux habituel.",
   "onboardingRetryAsSent": "Relancer telle quelle",
   "onboardingScanButton": "Scanner un QR code",
   "onboardingShapeLabel": "Que créer",
@@ -19506,13 +19517,18 @@
   "onboardingShapeRealHint": "Pour l'exploitation réelle : les factures émises sont dues.",
   "onboardingShapeTest": "Un espace de test",
   "onboardingShapeTestHint": "Idéal pour essayer : chaque écran et chaque document indique qu'il s'agit d'un test. Aucune facturation réelle.",
+  "onboardingShowAllFunctions": "{count, plural, one{Tout afficher ({count})} other{Tout afficher ({count})}}",
   "onboardingShowAllPlans": "{count, plural, one{Afficher tous les plans ({count})} other{Afficher tous les plans ({count})}}",
   "onboardingStartEmpty": "Plan vide",
   "onboardingStartEmptyDesc": "Vous dessinez vos salles et vos tables vous-même, ou vous les ajoutez plus tard.",
   "onboardingStartFrom": "Partir de",
+  "onboardingStaysOff": "Reste désactivé",
   "onboardingStepConfirm": "Confirmer",
+  "onboardingStepKind": "Que faites-vous ?",
   "onboardingStepName": "Nom",
+  "onboardingStepPlan": "Votre plan",
   "onboardingStepWhere": "Où",
+  "onboardingStepWork": "Comment travaillez-vous ?",
   "onboardingSummaryBillingOff": "Aucune facturation réelle : les documents sont marqués comme test.",
   "onboardingSummaryBillingOn": "La facturation réelle est possible : ses factures sont dues.",
   "onboardingSummaryCount": "{count, plural, =0{Crée {count} espaces} one{Crée un espace} other{Crée {count} espaces}}",
@@ -19521,6 +19537,9 @@
   "onboardingTitle": "Bienvenue sur DesKilo",
   "onboardingUnconfirmed": "Le résultat n’a pas pu être confirmé. Votre saisie est conservée. Réessayez pour vérifier la même demande.",
   "onboardingUseSuggested": "Utiliser les réglages proposés",
+  "onboardingUsualFor": "{kind, select, coworking{habituel pour un espace de coworking} studio{habituel pour un studio} practice{habituel pour un cabinet} salon{habituel pour un salon} freelancer{habituel pour un indépendant} shop{habituel pour un commerce} service{habituel pour une entreprise de services} association{habituel pour une association} other{habituel pour votre activité}}",
+  "onboardingUsualVatRate": "Votre taux de TVA habituel : {rate}",
+  "onboardingWhoBuys": "Qui achète chez vous",
   "onboardingWithTwin": "Créer la paire développement et production",
   "@onboardingWithTwin": {
     "description": "#987/#989 environment pairs: onboardingWithTwin"
@@ -19529,6 +19548,7 @@
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
+  "onboardingWorkIntro": "Rempli comme d'habitude. Changez ce qui est différent chez vous.",
   "orderAddressRefused": "La marchandise est livrée, mais la commande n’a pas d’adresse de livraison. Choisissez-en une dans la commande, ou un autre mode de remise.",
   "orderAdvanceHint": "Une fois confirmé, ce paiement est un crédit sur le compte du client, que vous affectez plus tard à la facture. Selon le droit applicable à votre entreprise, un acompte peut nécessiter sa propre facture.",
   "orderAdvancePending": "{amount} enregistrés d'avance, en attente de confirmation",
@@ -21953,6 +21973,9 @@
   "purchaseBillDateMissing": "Cette facture n'a pas encore de date. Il lui faut la date inscrite sur le papier avant de pouvoir être envoyée.",
   "purchaseBillEditTitle": "Modifier la facture du fournisseur",
   "purchaseBillForOrder": "Bon de commande {reference}",
+  "purchaseBillForPeriod": "Pour {period}, prévu le {day}",
+  "purchaseBillForPeriodDrop": "Ne pas rapprocher de cette échéance",
+  "purchaseBillForPeriodHint": "Une fois enregistrée, la facture part en approbation et est rapprochée de cette échéance.",
   "purchaseBillLinesKept": "Les lignes que vous avez saisies restent à côté de celles de la commande. Supprimez ce qui serait compté deux fois.",
   "@purchaseBillLinesKept": {
     "description": "The form of a supplier's bill"
@@ -21965,10 +21988,14 @@
   "purchaseBillNoCategory": "Sans catégorie",
   "purchaseBillNoDraft": "Cette facture a été envoyée entre-temps et n'est plus un brouillon. Vos saisies n'ont pas été enregistrées.",
   "purchaseBillNoOrder": "Aucune commande",
+  "purchaseBillNotMatched": "La facture est enregistrée, mais elle n’a pas été rapprochée de son échéance : seule une facture d’une ligne, du fournisseur du contrat, l’est automatiquement. Si la facture est encore un brouillon, envoyez-la en approbation. Ouvrez ensuite le contrat et choisissez la facture à son échéance.",
   "purchaseBillOptional": "{label} (facultatif)",
   "purchaseBillOrder": "Bon de commande",
   "purchaseBillOrderHint": "La commande que cette facture règle : ses montants sont repris et restent modifiables",
+  "purchaseBillPaidByBank": "Payée le {day}, par la banque",
   "purchaseBillReadFailed": "Le brouillon n'a pas pu être lu. Rien n'a été modifié ; réessayez.",
+  "purchaseBillReceivedOn": "Reçue le",
+  "purchaseBillSameDate": "La facture porte la même date",
   "purchaseBillSectionAccounting": "Comptabilité",
   "purchaseBillSectionAmount": "Montant et taxe",
   "purchaseBillSectionDescription": "Description et article",
@@ -21989,6 +22016,7 @@
       }
     }
   },
+  "purchaseBillUndatedHint": "Sans sa date, la facture reste un brouillon. Il lui faut sa date avant l’envoi.",
   "purchaseBillVatLine": "TVA {rate} · {tax} · déductible {deductible}",
   "@purchaseBillVatLine": {
     "description": "The form of a supplier's bill",
@@ -22057,6 +22085,7 @@
   "purchaseOrderColumnInStock": "En stock",
   "purchaseOrderColumnOrdered": "Commandé",
   "purchaseOrderColumnPrice": "Prix hors TVA",
+  "purchaseOrderColumnPriceWithTax": "Prix TTC",
   "purchaseOrderColumnReceived": "Reçu",
   "purchaseOrderColumnTotal": "Total hors TVA",
   "purchaseOrderDescription": "Ce qui est commandé",
@@ -23311,6 +23340,51 @@
   "recordsTotalOfSelection": "Total de la sélection",
   "recordsTotalOfShown": "Total des lignes affichées",
   "recordsTryAgain": "Réessayer",
+  "recurringCostAllMatched": "Chaque échéance de {title} jusqu’ici a déjà sa facture.",
+  "recurringCostAmountRefused": "Saisissez un montant supérieur à zéro et différent du prix actuel.",
+  "recurringCostAnotherOne": "Un autre",
+  "recurringCostColNext": "Prochaine échéance",
+  "recurringCostColWhat": "Pour quoi",
+  "recurringCostComesBack": "Cela revient régulièrement",
+  "recurringCostEnd": "Terminer",
+  "recurringCostEndHint": "Ce qui est attendu après le dernier jour disparaît. Les échéances rapprochées d’une facture restent.",
+  "recurringCostEndReason": "Motif (facultatif)",
+  "recurringCostEndSaved": "Le dernier jour est enregistré.",
+  "recurringCostEndTitle": "Terminer ce coût récurrent",
+  "recurringCostEndedChip": "Terminés",
+  "recurringCostEndedOn": "Terminé le {day}",
+  "recurringCostEndsDay": "À une date",
+  "recurringCostEndsLabel": "Fin",
+  "recurringCostEndsNever": "Quand vous y mettez fin",
+  "recurringCostEndsOn": "Se termine le {day}",
+  "recurringCostEndsTimes": "Après un nombre de fois",
+  "recurringCostFromRefused": "Une échéance à cette date ou après est déjà rapprochée d’une facture ou a son propre prix. Choisissez un jour plus tardif.",
+  "recurringCostMatchFirst": "Ce fournisseur a déjà un contrat en cours. Est-ce que cela en fait partie ?",
+  "recurringCostMatchTo": "Rapprocher de {title}, {amount}",
+  "recurringCostNew": "Nouveau coût récurrent",
+  "recurringCostNewPrice": "Nouveau prix",
+  "recurringCostNewPriceCounts": "Le nouveau prix s’applique à partir de l’échéance du {day}.",
+  "recurringCostNewPriceFrom": "Valable à partir du",
+  "recurringCostNext": "Prochaine échéance le {day}",
+  "recurringCostNoPeriodLeft": "Plus rien n’est attendu à partir de ce jour.",
+  "recurringCostNotSaved": "L’enregistrement a échoué. Votre saisie est conservée : réessayez.",
+  "recurringCostPastPeriods": "{count, plural, one{{count} échéance passée sera attendue après l’enregistrement : {first}.} other{{count} échéances passées seront attendues après l’enregistrement : du {first} au {last}.}}",
+  "recurringCostPeriodsUnread": "Les échéances de ce contrat n’ont pas pu être lues. Réessayez.",
+  "recurringCostPriceFrom": "{amount} à partir du {day}",
+  "recurringCostPriceSave": "Enregistrer le nouveau prix",
+  "recurringCostPriceSaved": "Le nouveau prix s’applique à partir du {day}.",
+  "recurringCostPrices": "Prix",
+  "recurringCostReasonTooLong": "{max, plural, one{{max} caractère au plus.} other{{max} caractères au plus.}}",
+  "recurringCostRefused": "Ce contrat ne peut pas être modifié ici. Rien n’a été changé.",
+  "recurringCostRunning": "En cours",
+  "recurringCostRunningUnread": "Les contrats en cours n’ont pas pu être lus. Réessayez.",
+  "recurringCostSamePriceLive": "Un autre contrat en cours de ce fournisseur a déjà ce montant et ce rythme.",
+  "recurringCostSince": "Depuis le {day}",
+  "recurringCostTimesLabel": "Nombre de fois",
+  "recurringCostsIntro": "Saisissez ici ce que l’entreprise paie régulièrement à ses fournisseurs, comme l’internet ou une assurance, et voyez ce qui est attendu à chaque période.",
+  "recurringCostsOff": "Pour saisir ce que l’entreprise paie régulièrement, activez « {feature} ».",
+  "recurringCostsRentElsewhere": "Les loyers ne figurent pas ici. Vous les trouvez sous « {lease} » et avec les pièces louées.",
+  "recurringCostsTitle": "Coûts récurrents",
   "refFacetPerson": "Personne",
   "refFacetStatus": "Statut",
   "refFacetType": "Type",
@@ -23431,6 +23505,7 @@
     "description": "#4373 refusal"
   },
   "refusalCounterPaymentNotReversible": "Ce paiement ne peut pas être annulé ici : ce n'est pas le paiement d'une facture, il est déjà annulé, il attend sa validation, un paiement plus récent de la facture le suit, ou il est daté dans une période comptable clôturée. Rien n'a été remboursé.",
+  "refusalCounterSecondPerson": "Une deuxième personne doit approuver cela avec son code PIN.",
   "refusalCounterTenderState": "Cette autorisation par carte est encore ouverte, inconnue ou déjà réglée : interrogez le prestataire au lieu de redemander.",
   "refusalCounterTenders": "Les règlements ne soldent pas exactement cette vente, ou l'un d'eux n'est pas pris en charge ici.",
   "refusalCounterTill": "La caisse n'est pas prête pour cela : ouvrez-la d'abord, ou elle est déjà ouverte ou fermée.",
@@ -23470,6 +23545,10 @@
   },
   "refusalDecideOwn": "Une autre personne doit le faire : le document ou le remboursement est à vous, ou vous l'avez approuvé vous-même.",
   "refusalDecideOwnWho": "Une autre personne doit le faire : le document ou le remboursement est à vous, ou vous l'avez approuvé vous-même. Qui le peut : {who}.",
+  "refusalEinvoiceAccountTaken": "Une autre entreprise de cette installation est déjà connectée à ce compte. Un compte sert une seule entreprise : déconnectez-le d'abord là-bas, ou saisissez le compte propre à cette entreprise.",
+  "@refusalEinvoiceAccountTaken": {
+    "description": "Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one"
+  },
   "refusalExpenseCategory": "Cette catégorie de dépenses ne peut pas être utilisée : choisissez-en une que l’entreprise propose, ou demandez au propriétaire de la rétablir.",
   "@refusalExpenseCategory": {
     "description": "#4512 expense categories: refusalExpenseCategory"
@@ -26671,6 +26750,7 @@
   "searchWordsActionNewPurchase": "dépense, reçu, ticket",
   "searchWordsActionNewPurchaseOrder": "acheter, réapprovisionner, commander",
   "searchWordsActionNewQuote": "offre, estimation, proposition",
+  "searchWordsActionNewRecurringCost": "abonnement, internet, téléphone, assurance, contrat",
   "searchWordsActionNewSupplier": "vendeur, prestataire, créancier",
   "searchWordsFunctionAccountingBook": "grand livre, expert-comptable",
   "searchWordsFunctionAccountingExportProfiles": "expert-comptable, comptabilité, fec",
@@ -26698,6 +26778,7 @@
   "searchWordsFunctionPurchaseOrders": "acheter, achat",
   "searchWordsFunctionRoleManagement": "droits, autorisations, qui peut",
   "searchWordsFunctionSalesOrders": "bon de commande, confirmation, précommande",
+  "searchWordsFunctionScheduledExpenses": "abonnement, internet, téléphone, assurance, facture récurrente",
   "searchWordsFunctionSessionAppointments": "consultation, soin, massage",
   "searchWordsFunctionSessionPasses": "carnet, dix cours, forfait, crédits",
   "searchWordsFunctionSessionRoomHire": "louer une salle, louer un studio, sous-louer",
@@ -26715,9 +26796,11 @@
   "searchWordsSettingClientRecordsAccessWindowMonths": "notes, santé, fiche, patient",
   "searchWordsSettingCounterBlindCount": "fermer la caisse, faire la caisse, fin de journée",
   "searchWordsSettingCounterCustomerlessSales": "client de passage, anonyme, vente au comptant",
+  "searchWordsSettingCounterDifferenceSecondPerson": "double contrôle, responsable, code pin, comptage de caisse",
   "searchWordsSettingCounterFiscalYearStartMonth": "année fiscale, année comptable, exercice comptable",
   "searchWordsSettingCounterMaxDiscountPercent": "réduction, rabais, caisse enregistreuse",
   "searchWordsSettingCounterPaidOutLimitMinor": "petite caisse, sortie de caisse, espèces",
+  "searchWordsSettingCounterRefundSecondPerson": "double contrôle, responsable, code pin, rendre l’argent",
   "searchWordsSettingDunningFirstAfterDays": "impayé, en retard, retard de paiement, relancer",
   "searchWordsSettingLocaleDefaultCurrency": "euro, franc suisse, livre sterling, dollar, monnaie",
   "searchWordsSettingMenuMemberFirstActivity": "accueil, page de départ, première page",
@@ -28005,6 +28088,30 @@
   "sessionSaleInvoicesOff": "Une vente établit une facture, et les factures aux clients sont désactivées.",
   "sessionSaleNewClientNote": "Une nouvelle personne devient cliente avec sa première réservation. Vous pouvez ensuite lui vendre une carte.",
   "sessionSaleOpenFeatures": "Ouvrir Fonctionnalités pour les activer",
+  "sessionSalesInvoicedCounted": "Ce qui a été facturé sur la période pour les places, les cycles, les rendez-vous et les cartes, moins ce qui a été crédité, à la date de chaque document. La TVA est comprise.",
+  "@sessionSalesInvoicedCounted": {
+    "description": "How the figure sessionSalesInvoicedTitle is counted"
+  },
+  "sessionSalesInvoicedTitle": "Facturé pour les cours",
+  "@sessionSalesInvoicedTitle": {
+    "description": "Name of a figure: what was invoiced for classes less what was credited. Never a word for revenue or turnover"
+  },
+  "sessionSalesReceivedCounted": "Les paiements rapprochés de ces factures sur la période et ce qui a été payé au comptoir, moins l'argent remboursé. Un montant gardé pour une facture suivante y reste.",
+  "@sessionSalesReceivedCounted": {
+    "description": "How the figure sessionSalesReceivedTitle is counted"
+  },
+  "sessionSalesReceivedTitle": "Encaissé pour les cours",
+  "@sessionSalesReceivedTitle": {
+    "description": "Name of a figure: the money received for classes less the money paid back. Never a word for revenue or turnover"
+  },
+  "sessionSalesWorthCounted": "Pour chaque place, sa part de la vente qui l'a payée, le jour du cours. Une correction ultérieure compte le jour où elle est faite. Une visite d'un abonnement n'a pas de part.",
+  "@sessionSalesWorthCounted": {
+    "description": "How the figure sessionSalesWorthTitle is counted"
+  },
+  "sessionSalesWorthTitle": "Valeur des cours",
+  "@sessionSalesWorthTitle": {
+    "description": "Name of a figure: what the classes held were worth, from the sales that paid for the places. Never a word for revenue or turnover"
+  },
   "sessionSaveFailed": "L'enregistrement a échoué.",
   "sessionSubscriptionCancelledFrom": "Résilié à partir du {date}",
   "@sessionSubscriptionCancelledFrom": {
@@ -28165,6 +28272,7 @@
   "settingChoiceCounterDocumentChannelShare": "Partagé",
   "settingChoiceCounterFiscalObligationNone": "Aucune obligation de caisse fiscale",
   "settingChoiceCounterFiscalObligationRegister": "Caisse fiscale obligatoire",
+  "settingChoiceCounterSecondPersonAbove": "Au-dessus de la limite",
   "settingChoicePurchaseItemCostMethodAverage": "La moyenne de ses achats",
   "settingChoicePurchaseItemCostMethodLast": "Celui de son dernier achat",
   "settingChoiceSessionsCostCredit": "La séance utilisée",
@@ -28357,6 +28465,8 @@
   "settingHintCounterCommissioningMode": "Avertir : une caisse non mise en service continue d'ouvrir et de vendre, le signale, et chaque session et ticket l'enregistre. Imposer : une caisse n'ouvre et ne vend que mise en service. Seul le propriétaire bascule, depuis la mise en service de la caisse, une fois les preuves ou une exemption en place.",
   "settingHintCounterCountByDenomination": "Le fond de caisse et le tiroir compté sont donnés par coupures (combien de chaque billet et pièce) plutôt qu'en total. Les nombres doivent correspondre au montant.",
   "settingHintCounterCustomerlessSales": "Autorisées : une vente peut se faire sans nommer de client. Refusées : chaque vente en nomme un. Une vente sans client ne crée jamais de compte, de membre ni d'abonnement.",
+  "settingHintCounterDifferenceSecondPerson": "Indique si la clôture d’une caisse avec un écart demande une deuxième personne qui saisit son code PIN : jamais, toujours, ou quand l’écart dépasse la limite, en plus ou en moins. La deuxième personne peut voir les finances.",
+  "settingHintCounterDifferenceSecondPersonLimit": "En sous-unités de la devise de l’entreprise (centimes). S’applique quand une deuxième personne est demandée au-dessus de la limite : un écart de ce montant exact n’en demande pas.",
   "settingHintCounterDocumentChannel": "Partagé (message ou courriel), imprimé, ou les deux. Le ticket est le même document immuable dans tous les cas.",
   "settingHintCounterFiscalObligation": "Ce que vous déclarez sur les règles fiscales d'une vente au comptoir : aucune signifie qu'aucune obligation fiscale de caisse ne s'applique à votre entreprise (votre propre déclaration, inscrite sur chaque ticket) ; caisse requise signifie qu'une obligation s'applique. Un ticket n'est émis que là où l'opération de votre pays est prise en charge dans le cas que vous déclarez.",
   "settingHintCounterFiscalYearStartMonth": "Le journal de caisse ferme un exercice sur douze mois à partir du premier jour de ce mois (1 = janvier), nommé par l'année où il commence. Un changement s'applique à partir du prochain exercice non clôturé : un exercice qui en chevauche un déjà clôturé est refusé.",
@@ -28379,6 +28489,8 @@
     "description": "#4373 setting hint"
   },
   "settingHintCounterPaidOutLimit": "Le plus grand montant, en unités mineures de la devise de l'entreprise (centimes), d'un retrait du tiroir sans une personne pouvant enregistrer des paiements sortants. 0 signifie aucune limite.",
+  "settingHintCounterRefundSecondPerson": "Indique si un remboursement à la caisse demande une deuxième personne qui saisit son code PIN : jamais, toujours, ou dès que plus que la limite est rendu pour une vente, toutes corrections comprises. Le paiement d’une facture repris à la caisse compte aussi. La deuxième personne peut enregistrer des paiements sortants.",
+  "settingHintCounterRefundSecondPersonLimit": "En sous-unités de la devise de l’entreprise (centimes). S’applique quand une deuxième personne est demandée au-dessus de la limite : un remboursement de ce montant exact n’en demande pas.",
   "settingHintCounterSellingPlace": "Le code d’un lieu de l’entreprise qui détient du stock, par exemple MAIN. Une vente en caisse prend les marchandises dans ce lieu et dans tous les lieux qui en dépendent ; une caisse peut nommer son propre lieu.",
   "settingHintCounterTerminalOperatorMinutes": "Combien de temps un caissier qui a autorisé un terminal de caisse y vend avant de l'autoriser à nouveau ; jamais plus longtemps que sa propre connexion.",
   "settingHintCounterTerminalPairAttempts": "Combien de fois un code peut être présenté avec un mauvais appareil ou une mauvaise preuve avant d'être épuisé.",
@@ -28542,6 +28654,7 @@
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
   },
+  "settingHintSecurityTillApprovalMinutes": "Pendant combien de minutes l’approbation d’une deuxième personne pour un remboursement ou un écart de caisse peut servir.",
   "settingHintSessionsAppointmentBufferAfterMinutes": "Combien de minutes un rendez-vous garde son praticien et sa salle libres après sa fin, pour ranger. Une prestation peut fixer les siennes.",
   "settingHintSessionsAppointmentBufferBeforeMinutes": "Combien de minutes un rendez-vous garde son praticien et sa salle libres avant de commencer, pour préparer. Une prestation peut fixer les siennes.",
   "settingHintSessionsAppointmentDepositPercent": "La part du prix d’un rendez-vous payée en acompte à la réservation ; 0 n’en demande aucun. Un acompte n’est demandé que là où le pays de l’entreprise le facture (aujourd’hui la France et le Royaume-Uni) ; ailleurs, une prestation qui en demande un ne peut pas être réservée. Une prestation peut fixer la sienne.",
@@ -28747,6 +28860,8 @@
   "settingLabelCounterCommissioningMode": "Mise en service des caisses",
   "settingLabelCounterCountByDenomination": "Compter par coupures",
   "settingLabelCounterCustomerlessSales": "Ventes sans client nommé",
+  "settingLabelCounterDifferenceSecondPerson": "Deuxième personne pour un écart de caisse",
+  "settingLabelCounterDifferenceSecondPersonLimit": "Limite d’écart de caisse sans deuxième personne",
   "settingLabelCounterDocumentChannel": "Comment le ticket quitte le comptoir",
   "settingLabelCounterFiscalObligation": "Règles fiscales des ventes au comptoir",
   "settingLabelCounterFiscalYearStartMonth": "Mois de début de l'exercice",
@@ -28769,6 +28884,8 @@
     "description": "#4373 setting label"
   },
   "settingLabelCounterPaidOutLimit": "Plus grand retrait sans autorisation",
+  "settingLabelCounterRefundSecondPerson": "Deuxième personne pour un remboursement",
+  "settingLabelCounterRefundSecondPersonLimit": "Limite de remboursement sans deuxième personne",
   "settingLabelCounterSellingPlace": "Lieu d’où la caisse vend",
   "settingLabelCounterTerminalOperatorMinutes": "Un caissier reste connecté à un terminal de caisse pendant",
   "settingLabelCounterTerminalPairAttempts": "Code de connexion d'un appareil : essais",
@@ -28932,6 +29049,7 @@
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
+  "settingLabelSecurityTillApprovalMinutes": "Durée d’une approbation à la caisse, en minutes",
   "settingLabelSessionsAppointmentBufferAfterMinutes": "Rendez-vous : temps gardé libre après",
   "settingLabelSessionsAppointmentBufferBeforeMinutes": "Rendez-vous : temps gardé libre avant",
   "settingLabelSessionsAppointmentDepositPercent": "Rendez-vous : acompte, en part du prix",
@@ -29882,7 +30000,7 @@
   "setupQuestionSeveralSites": "Vous travaillez à plusieurs adresses",
   "setupQuestionTakesOrders": "Vous prenez des commandes",
   "setupQuestionTracksPurchases": "Vous suivez vos achats",
-  "setupQuestionVatRegistered": "L’entreprise est assujettie à la TVA",
+  "setupQuestionVatRegistered": "Vous facturez la TVA",
   "setupReasonApproveBookings": "Parce que les réservations attendent une validation",
   "setupReasonAssociation": "Parce qu’une association décide ensemble, avec son bureau",
   "setupReasonBooksNoPlaces": "Parce que cette activité ne réserve pas de places",
@@ -29906,7 +30024,7 @@
   "setupReasonSmallCommunity": "Parce qu’il n’y a ni comités ni validations à plusieurs",
   "setupReasonStartSimple": "Parce que vous voulez commencer simplement",
   "setupReasonTracksPurchases": "Parce que vous suivez vos achats",
-  "setupReasonVatRegistered": "Parce que l’entreprise est assujettie à la TVA",
+  "setupReasonVatRegistered": "Parce que vous facturez la TVA",
   "setupRightsApplied": "Les membres ont déjà ces droits.",
   "setupRightsApplyFailed": "Les droits n’ont pas pu être modifiés. Réessayez.",
   "setupRightsNeedsManageRoles": "Seule une personne qui gère les rôles peut changer ce que les membres peuvent faire.",
@@ -30183,7 +30301,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Facture approuvée} billRejected{Facture refusée} holdReleased{Facture débloquée} creditApplied{Avoir appliqué} claimOffset{Propre remboursement compensé} claimPaid{Propre remboursement payé} paymentReversed{Paiement de son propre remboursement annulé} billPaid{Facture payée} billTaxStated{TVA de la facture indiquée} requestAccepted{Propre demande acceptée} requestDeclined{Propre demande refusée} other{Décidé}}",
+  "soleDecisionWhat": "{what, select, billApproved{Facture approuvée} billRejected{Facture refusée} holdReleased{Facture débloquée} creditApplied{Avoir appliqué} claimOffset{Propre remboursement compensé} claimPaid{Propre remboursement payé} paymentReversed{Paiement de son propre remboursement annulé} billPaid{Facture payée} billTaxStated{TVA de la facture indiquée} requestAccepted{Propre demande acceptée} requestDeclined{Propre demande refusée} tillRefund{Argent rendu à la caisse} cashDifference{Caisse clôturée avec un écart} other{Décidé}}",
   "spaceAlreadyCheckedInHere": "Vous êtes déjà pointé ici. Choisissez « Pointer la sortie » pour libérer la place.",
   "spaceBackToMe": "Retour à Moi",
   "spaceBlockedByYou": "Vous détenez déjà cet espace pour cette période.",
@@ -31496,6 +31614,15 @@
       "price": {
         "type": "String"
       },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingPriceWithTax": "Prix TTC par {unit}",
+  "@stockMappingPriceWithTax": {
+    "description": "the price of a supplier article in a business that is not registered for VAT, tax included, for one of the unit it is bought in",
+    "placeholders": {
       "unit": {
         "type": "String"
       }
@@ -34325,7 +34452,7 @@
   "templateClearFilters": "Effacer la recherche",
   "templateDetailNone": "Aucun réglage ne correspond.",
   "templateDetailSearch": "Chercher un réglage dans ce modèle",
-  "templateDetails": "Ce qu’il contient",
+  "templateDetails": "Voir le contenu",
   "templateExportResults": "Exporter ces résultats ({count})",
   "templateExportTooMany": "Au plus {max} modèles par classeur. Affinez d’abord la recherche.",
   "templateNoMatch": "Aucun modèle ne correspond. Changez les mots, une étiquette ou une exigence.",
@@ -35520,6 +35647,17 @@
       }
     }
   },
+  "tillSecondPersonAlone": "Décidé seul, car personne d’autre ne peut l’approuver",
+  "tillSecondPersonApprovedBy": "Approuvé par {name}",
+  "tillSecondPersonDifferenceTitle": "Une deuxième personne approuve la clôture de cette caisse",
+  "tillSecondPersonDifferenceWhy": "Les espèces comptées, {amount}, diffèrent des espèces attendues. Cette entreprise demande une deuxième personne.",
+  "tillSecondPersonLocked": "Trop de codes PIN erronés pour cette personne : réessayez plus tard. Rien n’a été enregistré.",
+  "tillSecondPersonNobody": "Personne d’autre ici ne peut approuver cela.",
+  "tillSecondPersonNotAllowed": "Cette personne ne peut pas approuver cela. Rien n’a été enregistré.",
+  "tillSecondPersonRefundTitle": "Une deuxième personne approuve le remboursement de {amount}",
+  "tillSecondPersonRefundWhy": "Cette entreprise demande une deuxième personne avant de rendre autant pour une vente.",
+  "tillSecondPersonWho": "Deuxième personne",
+  "tillSecondPersonWrongPin": "Ce code PIN n’est pas celui de cette personne. Rien n’a été enregistré.",
   "tillSoldTitle": "Vendu",
   "tillTaxIncluded": "dont taxe {amount}",
   "tillTitle": "Caisse",
@@ -37501,9 +37639,12 @@
   "wizardStepClose": "Clôturer",
   "wizardStepCompleted": "terminée",
   "wizardStepIssue": "Émettre",
+  "wizardStepNumber": "Étape {number}",
+  "wizardStepNumberOf": "Étape {number} sur {total}",
   "wizardStepOpen": "ouverte maintenant",
   "wizardStepOpensAfter": "s'ouvre après l'étape {number}",
   "wizardStepPlace": "{step}, étape {number} sur {total}",
+  "wizardStepPlaceSoFar": "{step}, étape {number}",
   "wizardStepRemind": "Relancer",
   "wizardStepReview": "Revue",
   "wizardStepSend": "Envoyer",

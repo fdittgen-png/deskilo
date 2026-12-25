@@ -402,7 +402,8 @@ abstract interface class CounterBookPort {
   Future<String> correct(String workspaceId, {required String requestId, required String originalId, required List<CounterBookQuantity> lines, required String reason});
 
   /// Money given back against correction [correctionId].
-  Future<void> refund(String workspaceId, {required String requestId, required String correctionId, required List<CounterRefundPart> parts});
+  /// [approvalId] is the approval of a second person, where the business asked for one.
+  Future<void> refund(String workspaceId, {required String requestId, required String correctionId, required List<CounterRefundPart> parts, String? approvalId});
 
   /// Goods of correction [correctionId] taken back into stock.
   Future<void> returnGoods(String workspaceId, {required String requestId, required String correctionId, required List<CounterBookQuantity> lines});

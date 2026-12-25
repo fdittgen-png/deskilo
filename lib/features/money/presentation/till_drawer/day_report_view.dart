@@ -14,6 +14,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/cash_reason.dart';
 import '../../domain/counter_book.dart' show TenderKind;
 import '../../domain/till_day.dart';
+import '../till_second_person_dialog.dart';
 import 'cash_reason_text.dart';
 import 'day_report_print.dart';
 
@@ -78,6 +79,7 @@ class _DayReportView extends StatelessWidget {
                     children: [
                       Text(l10n.tillDaySessionLine(s.till, m(s.expectedMinor), m(s.countedMinor), m(s.differenceMinor)), key: ValueKey('day-session-${s.till}')),
                       if (s.differenceReason.isNotEmpty) Text(l10n.tillDaySessionReason(cashReasonText(l10n, s.differenceReason, reasons))),
+                      if (tillSecondPersonText(l10n, approvedBy: s.approvedBy, decidedAlone: s.decidedAlone) case final said?) Text(said),
                       if (s.bankedMinor > 0) Text(l10n.tillDrawerClosedBanked(m(s.bankedMinor))),
                       if (dayUnsentLine(l10n, m, s) case final unsent?) Text(unsent, key: ValueKey('day-session-unsent-${s.till}')),
                     ],

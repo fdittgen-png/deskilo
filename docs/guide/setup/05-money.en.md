@@ -80,6 +80,7 @@ Keep the model in mind. It reads from left to right, and each step feeds the nex
 
 **Good to know**
 
+- If people book no places with you, there is nothing to design: set one [Monthly fee](help:user.money.billing.fee-bands), what a member pays each month.
 - The arithmetic is frozen on every issued document. Changing a price changes next month, never a month already invoiced.
 - Opening hours and closure days decide how many open days a month has, and so the size of the allowance. Set them first.
 - A member with no subscription is for visitors who buy carnets; they cannot be on pay-as-you-go.
@@ -188,7 +189,7 @@ The screen is [Legal identity & e-invoicing](app:/legal-identity). Have these re
 - your answer to **Do you charge VAT?**: **Our activity is outside VAT (association, public body)**, **We are below the limit for small businesses** or **We charge VAT**. DesKilo issues invoices for all three;
 - your registration number, and your VAT number if you have one;
 - your postal address, as it appears on your registration;
-- the reason no VAT is charged, if you charge none.
+- the reason no VAT is charged, if you charge none: the app proposes the sentence, and you can give another.
 
 > **Careful** Choosing the regime is a tax decision, not a software setting. An association with no trading activity is normally outside VAT, and the screen warns you if you pick "exempt" for one. Confirm the choice before you issue the first invoice.
 
@@ -296,6 +297,29 @@ You want to know what VAT will ask of you before you switch it on.
 - On the VAT rate, a 0 % rate says whether it is **Zero-rated**, **Exempt** or **Outside the scope of VAT**; an exempt or out-of-scope rate names its **Exemption reason** from a list; each service picks one of the rates, and two rates never share a name.
 
 **See also:** [VAT regime](help:user.money.vat.regime) · [When VAT falls due](help:user.money.vat.due)
+
+<!-- anchor: setup.money.till-second-person -->
+### A second person at the till
+
+**Audience:** Owner
+
+You decide when money leaves the till, or goes missing in it, only with a second pair of eyes.
+
+**Steps**
+
+1. Open the settings and look for **Second person**.
+2. Choose **Never**, **Always** or **Above the limit** for **Second person for a refund** and for **Second person for a cash difference**.
+3. For **Above the limit**, enter **Refund limit without a second person** and **Cash difference limit without a second person**, in cents.
+4. Give the PIN and the right to at least two people: who may record outgoing payments approves a refund, who may see the finances approves a difference.
+
+**Good to know**
+
+- Both are **Never** until you choose otherwise: the till then works as before.
+- An amount that is exactly the limit needs nobody.
+- A payment of an invoice taken back at the till counts like a refund.
+- Cash taken out by hand is not part of this: it has its own limit, **Largest paid-out without approval**.
+- If only one person holds the right, that person goes on alone, and each such case stands in the activity log and in the audit trail.
+- How it looks at the till: [Count difference](help:user.money.till-drawer.difference)
 
 <!-- anchor: setup.money.permanent -->
 ### What cannot be undone

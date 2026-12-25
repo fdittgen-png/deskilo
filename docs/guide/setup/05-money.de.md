@@ -80,6 +80,7 @@ Behalten Sie das Modell im Kopf. Es liest sich von links nach rechts, und jeder 
 
 **Gut zu wissen**
 
+- Werden bei Ihnen keine Plätze gebucht, gibt es nichts zu entwerfen: Legen Sie eine [Monatsgebühr](help:user.money.billing.fee-bands) fest, also was ein Mitglied jeden Monat zahlt.
 - Die Rechenweise wird auf jedem ausgestellten Dokument eingefroren. Ein geänderter Preis gilt ab dem nächsten Monat, nie für einen bereits abgerechneten.
 - Öffnungszeiten und Schließtage bestimmen, wie viele Öffnungstage ein Monat hat, und damit die Größe des Kontingents. Legen Sie sie zuerst fest.
 - Ein Mitglied ohne Abo ist für Besucher gedacht, die Zehnerkarten kaufen; sie können nicht nach Verbrauch abgerechnet werden.
@@ -188,7 +189,7 @@ Der Bildschirm heißt [Rechtliche Identität & E-Rechnung](app:/legal-identity).
 - Ihre Antwort auf **Berechnen Sie Umsatzsteuer?**: **Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)**, **Wir liegen unter der Grenze für Kleinunternehmer** oder **Wir berechnen Umsatzsteuer**. DesKilo stellt in allen drei Fällen Rechnungen aus;
 - Ihre Registernummer und, falls vorhanden, Ihre Umsatzsteuer-Identifikationsnummer;
 - Ihre Postanschrift, wie sie in Ihrer Eintragung steht;
-- den Grund, warum keine Umsatzsteuer berechnet wird, falls Sie keine berechnen.
+- den Grund, warum keine Umsatzsteuer berechnet wird, falls Sie keine berechnen: Die App schlägt den Satz vor, und Sie können einen anderen angeben.
 
 > **Achtung** Das Steuerregime zu wählen ist eine steuerliche Entscheidung, keine Software-Einstellung. Ein Verein ohne wirtschaftliche Tätigkeit liegt normalerweise außerhalb der Umsatzsteuer, und der Bildschirm warnt Sie, wenn Sie für ihn „steuerfrei“ wählen. Bestätigen Sie die Wahl, bevor Sie die erste Rechnung ausstellen.
 
@@ -296,6 +297,29 @@ Sie möchten wissen, was die Umsatzsteuer von Ihnen verlangt, bevor Sie sie eins
 - Beim MwSt.-Satz sagt ein Satz von 0 %, ob er **Nullsatz**, **Steuerbefreit** oder **Nicht steuerbar** ist; ein befreiter oder nicht steuerbarer Satz wählt seinen **Befreiungsgrund** aus einer Liste; jede Leistung wählt einen der Sätze, und zwei Sätze tragen nie denselben Namen.
 
 **Siehe auch:** [Steuerregime](help:user.money.vat.regime) · [Wann die Umsatzsteuer fällig wird](help:user.money.vat.due)
+
+<!-- anchor: setup.money.till-second-person -->
+### Eine zweite Person an der Kasse
+
+**Zielgruppe:** Inhaber
+
+Sie entscheiden, wann Geld die Kasse nur mit einem zweiten Augenpaar verlässt oder in ihr fehlen darf.
+
+**Schritte**
+
+1. Öffnen Sie die Einstellungen und suchen Sie **Zweite Person**.
+2. Wählen Sie **Nie**, **Immer** oder **Über der Grenze** für **Zweite Person bei einer Rückzahlung** und für **Zweite Person bei einer Kassendifferenz**.
+3. Für **Über der Grenze** geben Sie **Rückzahlungsgrenze ohne zweite Person** und **Grenze der Kassendifferenz ohne zweite Person** in Cent ein.
+4. Geben Sie mindestens zwei Personen die PIN und das Recht: Eine Rückzahlung gibt frei, wer ausgehende Zahlungen erfassen darf, eine Differenz, wer die Finanzen sehen darf.
+
+**Gut zu wissen**
+
+- Beide stehen auf **Nie**, bis Sie etwas anderes wählen: Die Kasse arbeitet dann wie bisher.
+- Ein Betrag genau in Höhe der Grenze braucht niemanden.
+- Eine an der Kasse zurückgenommene Rechnungszahlung zählt wie eine Rückzahlung.
+- Von Hand entnommenes Bargeld gehört nicht dazu: Es hat eine eigene Grenze, **Größte Entnahme ohne Freigabe**.
+- Hat nur eine Person das Recht, fährt sie allein fort, und jeder solche Fall steht im Aktivitätsprotokoll und im Prüfpfad.
+- So sieht es an der Kasse aus: [Zähldifferenz](help:user.money.till-drawer.difference)
 
 <!-- anchor: setup.money.permanent -->
 ### Was sich nicht rückgängig machen lässt

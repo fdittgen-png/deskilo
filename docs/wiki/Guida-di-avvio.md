@@ -141,7 +141,7 @@ Vuole vedere una configurazione intera per un’attività senza posti, dal tipo 
 1. **Che tipo di attività è?** Scelga **Ambulatorio**. La proposta disattiva i posti e lascia attive la fatturazione, il pagamento online, i messaggi e la pagina pubblica. Tocchi **Usa questo**.
 2. **Nome, paese e fuso orario.** Lo chiami *Lindner Beratung*, paese Germania, valuta EUR, fuso orario Europe/Berlin (vedi [Paese, valuta, fuso orario e lingua](#paese-valuta-fuso-orario-e-lingua)).
 3. **Orari di apertura** e **Cosa possono fare i membri.** I clienti dell’ambulatorio sono i suoi membri: stabilisca i giorni di apertura e che cosa un cliente vede del proprio conto. Non c’è un passo **Posti sulla pianta**.
-4. **Servizi.** Elenchi ciò che l’ambulatorio vende, ciascuno con nome, prezzo e aliquota IVA (vedi [Un servizio](Guida-utente#un-servizio)). Non c’è un passo **Prezzi e piani**: un servizio ha il proprio prezzo.
+4. **Servizi.** Elenchi ciò che l’ambulatorio vende, ciascuno con nome, prezzo e, se addebita l’IVA, l’aliquota IVA (vedi [Un servizio](Guida-utente#un-servizio)). Non c’è un passo **Prezzi e piani**: un servizio ha il proprio prezzo.
 5. **Identità legale.** Scelga il regime IVA **Soggetto IVA (applica IVA)**, inserisca il numero di registro e l’indirizzo, Kastanienallee 12, 10435 Berlino (vedi [La Sua identità legale e che cosa chiedere al commercialista](#la-sua-identità-legale-e-che-cosa-chiedere-al-commercialista)).
 6. **IVA** e **Numerazione delle fatture.** L’ambulatorio applica l’IVA tedesca del 19 % e mantiene la numerazione delle fatture proposta dall’app (vedi [L’IVA in breve](#liva-in-breve)).
 7. **La prima fattura.** Apra [Fatturazione](https://fdittgen-png.github.io/deskilo/#/invoices), tocchi **Nuova**, scelga il cliente e il mese, poi tocchi **Emetti fattura** (vedi [Emettere una fattura](Guida-utente#emettere-una-fattura)).
@@ -264,7 +264,7 @@ Vuole provare senza conseguenze e poi gestire lo spazio reale. Uno spazio può e
 
 **Destinatari:** Proprietario
 
-Vuole un vantaggio iniziale senza essere vincolato alle scelte di altri. Quando crea uno spazio, **Partire da** propone **Spazio vuoto** oppure un modello pronto, ed è preselezionato su *A tiny space*; scelga *Spazio vuoto* se preferisce una tela bianca.
+Vuole un vantaggio iniziale senza essere vincolato alle scelte di altri. Dove si prenotano posti, la schermata **La Sua planimetria** mostra ogni pianta come immagine. **Pianta vuota** viene per prima ed è quella scelta: la tenga per disegnare le Sue sale, oppure tocchi una pianta pronta come *Un piccolo spazio di coworking*. A un'attività senza posti non si chiede alcuna pianta.
 
 <p><img src="images/setup-before-template.it.b8fa17aa9.jpg" width="280"></p>
 
@@ -272,7 +272,7 @@ Vuole un vantaggio iniziale senza essere vincolato alle scelte di altri. Quando 
 
 | Modello | Che cosa configura |
 |---|---|
-| A tiny space | Due piani, quattro scrivanie, otto posti, nient’altro: abbastanza per prenotare, scansionare ed esplorare fin dal primo minuto. |
+| Un piccolo spazio di coworking | Due piani, quattro scrivanie, otto posti, nient’altro: abbastanza per prenotare, scansionare ed esplorare fin dal primo minuto. |
 | Association de coworking (France) | Mezze giornate 7:00–13:00 e 13:00–19:00, dal lunedì al venerdì, giorni festivi, iscrizioni al 50 % e al 100 %, due carnet prepagati di mezze giornate (10 e 20), ruoli del consiglio (tesoriere, segretario, responsabile della sala), un calendario per le convalide e due piani pronti per le prenotazioni. Imposta inoltre la lingua dello spazio sul francese e il regime IVA su *non soggetto a IVA*; vengono rinominate solo tre parole (Place, Étage, Réservations). Il nome del modello è in francese in tutte le lingue dell’app. |
 
 **Da sapere**
@@ -758,7 +758,7 @@ Un livello è un passo dentro un processo; un'aggiunta è una capacità che si a
 
 **Destinatari:** Proprietario
 
-Gestisce una manciata di scrivanie o di sale che le persone prenotano, e per ora nient’altro. Crei lo spazio con **Spazio vuoto** oppure con il modello «A tiny space» sotto **Partire da**: due piani, quattro scrivanie e otto posti, abbastanza per prenotare, scansionare ed esplorare.
+Gestisce una manciata di scrivanie o di sale che le persone prenotano, e per ora nient’altro. Crei lo spazio e, sotto **La Sua planimetria**, tenga **Pianta vuota** oppure scelga «Un piccolo spazio di coworking»: due piani, quattro scrivanie e otto posti, abbastanza per prenotare, scansionare ed esplorare.
 
 Il modello non imposta alcuna funzionalità, quindi lo spazio ha esattamente le 45 funzionalità Essenziali descritte in [Essenziale e Piattaforma](#essenziale-e-piattaforma-che-cosa-ha-un-nuovo-spazio). Nulla è attivato oltre a questo. Per questo profilo, lasci stare il resto:
 
@@ -1540,6 +1540,7 @@ Tenga a mente il modello. Si legge da sinistra a destra e ogni passo alimenta il
 
 **Da sapere**
 
+- Se da Lei non si prenotano posti, non c'è nulla da progettare: fissi un solo [Canone mensile](Guida-utente#fasce-tariffarie), quanto paga un membro ogni mese.
 - Il calcolo è congelato su ogni documento emesso. Cambiare un prezzo cambia il mese successivo, mai un mese già fatturato.
 - Gli orari di apertura e i giorni di chiusura decidono quanti giorni di apertura ha un mese, e quindi la dimensione della quota. Li imposti per primi.
 - Un membro senza abbonamento è pensato per i visitatori che acquistano carnet; non può essere a consumo.
@@ -1648,7 +1649,7 @@ La schermata è [Identità legale e fatturazione elettronica](https://fdittgen-p
 - la Sua risposta a **Addebita l’IVA?**: **La nostra attività è fuori campo IVA (associazione, ente pubblico)**, **Siamo sotto il limite delle piccole imprese** oppure **Addebitiamo l’IVA**. DesKilo emette fatture in tutti e tre i casi;
 - il numero di registrazione e, se ne ha uno, il numero di partita IVA;
 - il Suo indirizzo postale, come figura nella registrazione;
-- il motivo per cui non viene applicata l'IVA, se non ne applica.
+- il motivo per cui non viene applicata l'IVA, se non ne applica: l'app propone la frase e Lei può indicarne un'altra.
 
 > **Attenzione** Scegliere il regime è una decisione fiscale, non un'impostazione del software. Un'associazione senza attività commerciale è normalmente fuori campo IVA, e la schermata Le segnala se sceglie «esente» per una di esse. Confermi la scelta prima di emettere la prima fattura.
 
@@ -1756,6 +1757,29 @@ Vuole sapere che cosa l'IVA Le chiederà prima di attivarla.
 - Sull'aliquota IVA, un'aliquota dello 0 % dice se è **Aliquota zero**, **Esente** o **Fuori campo IVA**; un'aliquota esente o fuori campo sceglie il suo **Motivo dell'esenzione** da un elenco; ogni servizio sceglie una delle aliquote, e due aliquote non hanno mai lo stesso nome.
 
 **Vedi anche:** [Regime IVA](Guida-utente#regime-iva) · [Quando l'IVA diventa esigibile](Guida-utente#quando-liva-diventa-esigibile)
+
+<!-- anchor: setup.money.till-second-person -->
+### Una seconda persona alla cassa
+
+**Destinatari:** Proprietario
+
+Lei decide quando il denaro esce dalla cassa, o vi manca, solo con un secondo paio d'occhi.
+
+**Passaggi**
+
+1. Apra le impostazioni e cerchi **Seconda persona**.
+2. Scelga **Mai**, **Sempre** oppure **Oltre il limite** per **Seconda persona per un rimborso** e per **Seconda persona per una differenza di cassa**.
+3. Per **Oltre il limite**, inserisca **Limite di rimborso senza seconda persona** e **Limite di differenza di cassa senza seconda persona**, in centesimi.
+4. Dia il PIN e il diritto ad almeno due persone: chi può registrare pagamenti in uscita approva un rimborso, chi può vedere le finanze approva una differenza.
+
+**Da sapere**
+
+- Entrambi sono su **Mai** finché non sceglie altro: la cassa funziona allora come prima.
+- Un importo pari al limite non richiede nessuno.
+- Il pagamento di una fattura restituito alla cassa conta come un rimborso.
+- Il contante prelevato a mano non ne fa parte: ha un limite proprio, **Prelievo massimo senza autorizzazione**.
+- Se una sola persona ha il diritto, prosegue da sola, e ogni caso compare nel registro delle attività e nella traccia di controllo.
+- Alla cassa: [Differenza di conteggio](Guida-utente#differenza-di-conteggio)
 
 <!-- anchor: setup.money.permanent -->
 ### Ciò che non si può annullare

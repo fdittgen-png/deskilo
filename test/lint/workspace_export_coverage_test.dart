@@ -86,6 +86,7 @@ const Map<String, String> _notExported = {
   'class_teacher_opt_ins': 'a teacher\'s consent to be listed in the class directory (#4993): it names a sign-in account of this installation, which a workbook of one business does not carry; the teacher\'s own export (export_my_data, #4997) returns it to them',
   'class_guest_keys': 'the key that links a sign-in account to a guest\'s roster entry (#4993): an account id of this installation, private by design and never part of a workbook; the guest\'s member record and bookings are exported, and their own export says a key exists (#4997)',
   'session_teacher_placements': 'who put the teacher of an appointment there, and when: an account id of this installation, kept for the server\'s own rule on client records; the appointment and its leaders are exported (sessions, session_leaders)',
+  'session_sale_allocations': 'which share of a sale each place in a class took: worked out by the server from the invoices, the counter sales and the uses of passes, which are exported themselves; read as the amounts of the classes',
   'session_practitioner_accounts': 'who linked a teacher to their account, and when: an account id of this installation, kept for the server\'s own rule on client records; the teacher and the member they are linked to are exported (session_practitioners)',
   'public_availability_reads': 'how often the business was asked whether it has room, per minute (#2833): counters the availability read keeps two minutes to limit itself, nothing the business stated or decided',
   'space_rental_fees': 'a place\'s rental prices (#4690): a few prices the business sets again on the office or level, or on Master data; every rental booked is exported as a booking with its frozen charge (reservation_charges) and the customer\'s ledger entry',
@@ -298,6 +299,9 @@ const Map<String, String> _notExported = {
   'payment_reconciliation_state':
       '#4126 -- the reconciliation schedule\'s lease per business: operating state of a job, '
           'nothing a business owns or exports',
+  'einvoice_receive_states':
+      'how receiving suppliers\' invoices stands (the switch, how far the platform was read, the lease, the '
+          'failures and the next attempt): operating state of a job; the documents it received are exported',
   'provider_settlement_polls':
       '#3510 -- the settlement schedule\'s own state (where a read continues, its lease, '
           'failures and next attempt): operating state of a job, nothing a business owns or exports',
@@ -852,6 +856,10 @@ const Map<String, Set<String>> _notExportedColumns = {
     // The received document itself: it travels as a file of its own, not
     // as one cell of a sheet (0540).
     'source_xml',
+  },
+  'einvoice_deliveries': {
+    // The original as received: a file, not one cell of a sheet, as above.
+    'source_bytes',
   },
   'ledger_entries': {
     // A description as frozen facts (#3809): what a document prints in its

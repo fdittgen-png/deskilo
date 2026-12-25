@@ -37,6 +37,20 @@ class ExpectedOccurrence {
     this.partner,
   });
 
+  /// A period a person chose for a bill, instead of one a debit proposes: [label] names its contract.
+  const ExpectedOccurrence.chosen({
+    required this.id,
+    required this.dueOn,
+    required this.amountCents,
+    required this.supplierId,
+    required this.supplier,
+    required this.label,
+  }) : termKind = null,
+       namedBy = ExpectedNamedBy.name,
+       fit = ExpectedFit.differs,
+       differenceCents = 0,
+       partner = null;
+
   /// A row of 'expected_candidates'; null when it says a fit or a naming this build does not know. Its partner
   /// is of the same supplier, named and fitting as it does.
   static ExpectedOccurrence? fromJson(Object? json, {ExpectedOccurrence? of}) {

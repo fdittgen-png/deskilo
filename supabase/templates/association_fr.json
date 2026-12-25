@@ -422,7 +422,7 @@
               "seats": [
                 {
                   "name": "A1",
-                  "x": 4,
+                  "x": 3,
                   "y": 4,
                   "orientation": "n",
                   "chair": "standard",
@@ -431,7 +431,7 @@
                 },
                 {
                   "name": "A2",
-                  "x": 12,
+                  "x": 9,
                   "y": 4,
                   "orientation": "n",
                   "chair": "standard",
@@ -451,7 +451,7 @@
               "seats": [
                 {
                   "name": "B1",
-                  "x": 24,
+                  "x": 23,
                   "y": 4,
                   "orientation": "n",
                   "chair": "standard",
@@ -460,7 +460,7 @@
                 },
                 {
                   "name": "B2",
-                  "x": 32,
+                  "x": 29,
                   "y": 4,
                   "orientation": "n",
                   "chair": "standard",
@@ -503,7 +503,7 @@
               "seats": [
                 {
                   "name": "C1",
-                  "x": 4,
+                  "x": 3,
                   "y": 4,
                   "orientation": "n",
                   "chair": "standard",
@@ -512,7 +512,7 @@
                 },
                 {
                   "name": "C2",
-                  "x": 12,
+                  "x": 9,
                   "y": 4,
                   "orientation": "n",
                   "chair": "standard",
@@ -532,7 +532,7 @@
               "seats": [
                 {
                   "name": "D1",
-                  "x": 24,
+                  "x": 23,
                   "y": 4,
                   "orientation": "n",
                   "chair": "standard",
@@ -541,7 +541,7 @@
                 },
                 {
                   "name": "D2",
-                  "x": 32,
+                  "x": 29,
                   "y": 4,
                   "orientation": "n",
                   "chair": "standard",

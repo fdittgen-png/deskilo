@@ -10,6 +10,8 @@
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/features/workspace/application/creation_intent.dart';
 import 'package:deskilo/features/workspace/application/start_workspace.dart';
+import 'package:deskilo/features/workspace/domain/business_start_draft.dart';
+import 'package:deskilo/features/workspace/domain/known_business_kind.dart';
 import 'package:deskilo/features/workspace/domain/workspace_template.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/country_lookup.dart';
 import '../../helpers/mock_providers.dart';
+import '../../helpers/screens/onboarding_flow.dart';
 
 Future<FakeWorkspaceRepository> pump(
   WidgetTester tester, {
@@ -30,7 +33,7 @@ Future<FakeWorkspaceRepository> pump(
   await tester.pumpWidget(ProviderScope(
     // A seeded failure must stay a failure, not be retried away.
     retry: workspace == null ? null : (_, _) => null,
-    overrides: standardTestOverrides(workspace: repo, creationDraft: drafts),
+    overrides: [...standardTestOverrides(workspace: repo, creationDraft: drafts), kindsOfServer],
     child: const DeskiloApp(),
   ));
   await tester.pumpAndSettle();
@@ -41,7 +44,12 @@ Future<FakeWorkspaceRepository> pump(
 
 Future<void> goTo(WidgetTester tester, String label) async {
   await tester.pump();
-  await tester.tap(find.text(label));
+  if (label == 'Confirm') {
+    await goToConfirm(tester);
+    return;
+  }
+  // the steps ahead are not listed before the kind is chosen
+  await tester.tap(find.text(label).evaluate().isEmpty ? find.byKey(const ValueKey('wizard-next')) : find.text(label));
   await tester.pumpAndSettle();
 }
 
@@ -67,6 +75,7 @@ const intent = CreationIntent(
   timezone: 'Europe/Berlin',
   shape: CreationShape.test,
   templateId: null,
+    start: BusinessStartDraft(kind: KnownBusinessKind.coworking),
 );
 
 /// #1660 — a library that could not be read.
@@ -127,10 +136,10 @@ void main() {
     final repo = await pump(tester);
     await tester.enterText(find.byType(TextFormField).first, 'Kraftwerk');
     await goTo(tester, 'Confirm');
-    expect(find.text('Creates one workspace'), findsOneWidget);
+    expect(find.text('One test workspace'), findsOneWidget);
     expect(find.textContaining('No real billing'), findsOneWidget);
-    expect(find.byKey(const ValueKey('onboarding-summary-server')),
-        findsOneWidget);
+    expect(find.byKey(const ValueKey('onboarding-summary-server')), findsNothing,
+        reason: 'the usual server is not named');
     await pressCreate(tester);
     expect(repo.createRequests.single.withTwin, isFalse);
     expect(repo.workspaces.single.environment, 'dev');
@@ -141,7 +150,7 @@ void main() {
     await pump(tester, workspace: repo);
     await tester.enterText(find.byType(TextFormField).first, 'Kraftwerk');
     await goTo(tester, 'Confirm');
-    expect(find.text('Empty plan'), findsOneWidget);
+    expect(find.byKey(const ValueKey('onboarding-confirm-template')), findsNothing);
     await pressCreate(tester);
     expect(repo.createRequests.single.templateId, isNull);
   });

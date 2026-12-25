@@ -49,11 +49,13 @@ class SupabaseTillInvoicePayment implements TillInvoicePaymentPort {
     required String requestId,
     required String? sessionId,
     required String receiptId,
+    String? approvalId,
   }) async =>
       TillInvoicePaid.fromJson(await _client.rpc<Object?>('counter_invoice_payment_reverse_v1', params: {
         'p_workspace_id': workspaceId,
         'p_request_id': requestId,
         'p_till_session_id': sessionId,
         'p_receipt_id': receiptId,
+        'p_approval_id': ?approvalId,
       }));
 }

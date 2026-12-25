@@ -9,7 +9,7 @@ In diesem Kapitel:
 - [Vergessenes Passwort zurücksetzen](help:user.start.forgot-password)
 - [Den Demobereich erkunden](help:user.start.demo)
 - [Einem Workspace beitreten](help:user.start.join)
-- [Einen Workspace erstellen](help:user.start.create)
+- [Arbeitsbereich erstellen](help:user.start.create)
 - [Einen Workspace finden](help:user.start.find)
 - [Ich: Ihr Zuhause und Ihre Spaces](help:user.me.home)
 - [Ihre Spaces ordnen](help:user.me.organise)
@@ -203,33 +203,83 @@ Sie haben eine Workspace-ID, einen QR-Code oder eine Einladungsnachricht erhalte
 **Siehe auch:** [Die Workspace-ID](help:user.workspace.code) · [Ich: Ihr Zuhause und Ihre Spaces](help:user.me.home)
 
 <!-- anchor: user.start.create -->
-### Einen Workspace erstellen
+### Arbeitsbereich erstellen
 
 **Zielgruppe:** Alle
 
-Sie leiten eine Gemeinschaft und möchten einen eigenen Space. Sie werden sofort dessen Inhaber.
+Sie führen ein kleines Unternehmen oder leiten eine Gemeinschaft und möchten einen eigenen Arbeitsbereich. Sie werden sofort dessen Inhaber. Die App fragt auf jedem Bildschirm eine Sache: den Namen, den Ort, was Sie machen, wie Sie arbeiten, Ihren Raumplan, falls bei Ihnen Plätze gebucht werden, und zeigt alles noch einmal, bevor etwas entsteht.
 
 <p><img src="images/user-start-create.de.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie [Einen Workspace erstellen](app:/onboarding) über **Space gründen** auf [Ich](app:/me).
-2. Tragen Sie einen **Name des Workspace** ein und tippen Sie auf **Weiter**. **Vorgeschlagene Einstellungen verwenden** springt direkt zum letzten Schritt.
-3. Wählen Sie bei **Wo** das **Land**; **Währung** und **Zeitzone** folgen daraus, und Sie können sie ändern.
-4. Wählen Sie auf demselben Bildschirm unter **Was erstellt wird** zwischen **Ein Test-Arbeitsbereich**, **Ein echter Arbeitsbereich** und **Ein verknüpftes Test- und Echt-Paar**.
-5. Wählen Sie bei **Beginnen mit** **Leerer Raum**, um Ihren eigenen Plan zu zeichnen, oder eine fertige Vorlage.
-6. Lesen Sie bei **Bestätigen**, was erstellt wird, und tippen Sie auf **Workspace erstellen**.
-
-<p><img src="images/user-start-create--where.de.jpg" width="280"></p>
+1. Öffnen Sie [Arbeitsbereich erstellen](app:/onboarding) über **Betrieb gründen** auf [Ich](app:/me).
+2. Beantworten Sie jeden Bildschirm und tippen Sie auf **Weiter**. Die Teile unten sagen, was jeder fragt; **Zurück** behält Ihre Eingaben.
+3. Lesen Sie auf dem letzten Bildschirm, was erstellt wird, und tippen Sie auf **Arbeitsbereich erstellen**.
 
 **Gut zu wissen**
 
-- Die Auswahl beginnt bei **Ein Test-Arbeitsbereich**, der zum Ausprobieren sicher ist: Jeder Bildschirm und jedes Dokument weist darauf hin, und es gibt keine echte Abrechnung. Ein echter Workspace stellt Rechnungen aus, die geschuldet sind.
+- Die Auswahl beginnt bei **Ein Test-Arbeitsbereich**, der zum Ausprobieren sicher ist: Jeder Bildschirm und jedes Dokument weist darauf hin, und es gibt keine echte Abrechnung. Ein echter Arbeitsbereich stellt Rechnungen aus, die geschuldet sind.
 - Das Paar gibt Ihnen zwei Spaces mit demselben Namen, einen zum Ausprobieren und einen echten. Beide gehören Ihnen.
 - Geht die Antwort unterwegs verloren, behält die App Ihre Eingaben und bietet **Wie gesendet wiederholen** an, damit Sie den Space nie doppelt anlegen.
 - Der neue Space öffnet sich, sobald er existiert. Seine Einrichtung behandeln die Kapitel für Inhaber.
 
 **Siehe auch:** [Ein Unternehmen mit der Einrichtungsführung der App einrichten](help:user.start.questionnaire) · [Die Workspace-ID](help:user.workspace.code)
+
+<!-- anchor: user.start.create.name -->
+#### Name
+
+Geben Sie bei **Name des Arbeitsbereichs** einen Namen ein. **Vorgeschlagene Einstellungen verwenden** behält Land, Währung und Zeitzone, die die App vorschlägt, und führt direkt zu **Was machen Sie?**: Das können nur Sie beantworten.
+
+<!-- anchor: user.start.create.where -->
+#### Wo
+
+Wählen Sie das **Land**; **Währung** und **Zeitzone** folgen daraus, und Sie können sie ändern. Wählen Sie unter **Was erstellt wird** zwischen **Ein Test-Arbeitsbereich**, **Ein echter Arbeitsbereich** und **Ein verknüpftes Test- und Echt-Paar**.
+
+<p><img src="images/user-start-create--where.de.jpg" width="280"></p>
+
+<!-- anchor: user.start.create.kind -->
+#### Was machen Sie?
+
+Wählen Sie die Art, die Sie am besten beschreibt. Ein Laden gibt auch an, was für ein Laden er ist. Machen Sie mehr als eines, öffnen Sie **Wir machen auch …** und haken Sie die anderen an: Jede Art bringt ihre eigenen Fragen mit.
+
+<!-- image: user-start-kind -->
+
+<!-- anchor: user.start.create.work -->
+#### Wie arbeiten Sie?
+
+Die Fragen sind so ausgefüllt, wie es für Ihre Art üblich ist. Ändern Sie, was bei Ihnen anders ist. Die Tabelle nennt, was jede Art gefragt wird; **Sie berechnen Umsatzsteuer** wird jede Art gefragt, in einem Land mit Umsatzsteuer.
+
+<!-- image: user-start-work -->
+
+| Art | Was sie neben der Umsatzsteuer gefragt wird |
+|---|---|
+| Coworking-Space | Sie bieten Kurse oder Termine an · Sie stellen Rechnungen · Mitglieder schulden Ihnen Geld (Miete, Karten, Extras) · Sie verkaufen an der Kasse |
+| Studio | Bei Ihnen werden Plätze gebucht · Sie stellen Rechnungen · Mitglieder schulden Ihnen Geld (Miete, Karten, Extras) · Sie verkaufen an der Kasse |
+| Praxis | Sonst nichts |
+| Salon | Sie stellen Rechnungen · Sie verkaufen an der Kasse · Sie haben Waren auf Lager |
+| Freiberufler:in | Sie bieten Kurse oder Termine an · Sie schreiben Angebote · Sie nehmen Aufträge an · Sie führen Projekte für Kunden durch |
+| Laden | Sie stellen Rechnungen · Sie verkaufen an der Kasse · Sie schreiben Angebote · Sie nehmen Aufträge an · Sie haben Waren auf Lager |
+| Dienstleistungsunternehmen | Sie bieten Kurse oder Termine an · Sie schreiben Angebote · Sie nehmen Aufträge an · Sie führen Projekte für Kunden durch · Sie haben Waren auf Lager |
+| Verein | Sie bieten Kurse oder Termine an · Sie stellen Rechnungen · Mitglieder schulden Ihnen Geld (Miete, Karten, Extras) · Sie verkaufen an der Kasse |
+
+**Sie verkaufen an der Kasse** wird nur in einem Land gefragt, dessen Kassenregeln die App kennt. Bleibt nichts zu fragen, entfällt dieser Bildschirm.
+
+Antworten Sie bei **Sie berechnen Umsatzsteuer** mit Ja, wird der übliche Satz Ihres Landes Ihr Satz. Antworten Sie mit Nein, beginnen Sie als kleines Unternehmen unter der Grenze Ihres Landes, ein Verein als außerhalb der Umsatzsteuer, und Ihre Rechnungen drucken den Satz zu diesem Grund. Der Schritt **Rechtliche Angaben** der [Einrichtungsführung](help:user.start.questionnaire) zeigt Ihnen diesen Satz vor der ersten Rechnung und lässt Sie einen anderen Grund angeben.
+
+<!-- anchor: user.start.create.plan -->
+#### Ihr Raumplan
+
+Diesen Bildschirm sehen Sie nur, wo Plätze gebucht werden: in einem Coworking-Space und in einem Unternehmen, das **Bei Ihnen werden Plätze gebucht** bejaht. Jeder Plan steht als Bild da. **Leerer Plan** kommt zuerst und ist gewählt; tippen Sie auf einen anderen Plan, um mit ihm zu beginnen. **Inhalt ansehen** zeigt, was ein Plan mitbringt.
+
+<!-- image: user-start-plan -->
+
+<!-- anchor: user.start.create.confirm -->
+#### Bestätigen
+
+Lesen Sie den Namen, den Ort, die Art, Ihre Antwort zur Umsatzsteuer, den Plan und die Listen **Kommt dazu** und **Bleibt aus**. **Ändern** neben dem Namen, dem Ort oder der Art führt zu diesem Bildschirm zurück, und **Weiter** bringt Sie wieder hierher. Nichts entsteht, bevor Sie auf **Arbeitsbereich erstellen** tippen.
+
+<!-- image: user-start-confirm -->
 
 <!-- anchor: user.start.find -->
 ### Einen Workspace finden
@@ -272,7 +322,7 @@ Sie möchten einen Ort, der zeigt, wer Sie sind und welchen Spaces Sie angehöre
 1. Öffnen Sie [Ich](app:/me). Schulden Sie irgendwo Geld, steht oben eine Karte mit **Zu zahlen**, die Ihre Finanzen öffnet.
 2. Suchen Sie Ihren Space unter **Meine Spaces**. Ein echter Space hat die Schaltfläche **Arbeitsbereich öffnen**; ein Space mit Testzwilling hat zusätzlich **Testbereich**.
 3. Tippen Sie auf die Schaltfläche, um einzutreten. Der Bildschirm füllt sich mit Farbe, Muster und Logo des Spaces, dann öffnet sich der Space.
-4. Tippen Sie unter der Liste auf **Mit Code beitreten** oder **Space gründen**, um einen weiteren hinzuzufügen.
+4. Tippen Sie unter der Liste auf **Mit Code beitreten** oder **Betrieb gründen**, um einen weiteren hinzuzufügen.
 
 <p><img src="images/user-me-home--card.de.jpg" width="280"></p>
 
@@ -535,4 +585,4 @@ Richten Sie Ihr Unternehmen direkt in DesKilo ein. Die Einrichtungsführung pass
 - Die Aufgaben hängen von der Art des Unternehmens, den aktivierten Prozessen und den Berechtigungen ab.
 - Die Online-Einrichtungsanleitung ist Dokumentation, kein eigenes Konfigurationsformular.
 
-**Siehe auch:** [Einen Workspace erstellen](help:user.start.create) · [Den Space importieren (XML)](help:user.workspace.export.space-import)
+**Siehe auch:** [Arbeitsbereich erstellen](help:user.start.create) · [Den Space importieren (XML)](help:user.workspace.export.space-import)

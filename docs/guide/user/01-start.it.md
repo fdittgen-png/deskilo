@@ -207,20 +207,15 @@ Ha ricevuto un ID dello spazio, un codice QR o un messaggio di invito e vuole en
 
 **Destinatari:** Tutti
 
-Dirige una comunità e vuole uno spazio tutto suo. Ne diventa subito il proprietario.
+Gestisce una piccola attività o dirige una comunità e vuole uno spazio tutto Suo. Ne diventa subito il proprietario. L'app chiede una cosa per schermata: il nome, il luogo, di cosa si occupa, come lavora, la Sua planimetria se da Lei si prenotano posti, e mostra tutto un'ultima volta prima di creare qualcosa.
 
 <p><img src="images/user-start-create.it.jpg" width="280"></p>
 
 **Passaggi**
 
-1. Apra [Crea uno spazio](app:/onboarding) da **Crea uno spazio** su [Io](app:/me).
-2. Digiti un **Nome dello spazio**, poi tocchi **Avanti**. **Usa le impostazioni proposte** salta direttamente all'ultimo passaggio.
-3. In **Dove**, scelga il **Paese**; la **Valuta** e il **Fuso orario** ne conseguono e può modificarli.
-4. Nella stessa schermata, sotto **Cosa creare**, scelga **Uno spazio di prova**, **Uno spazio reale** o **Una coppia collegata di prova e reale**.
-5. In **Partire da**, scelga **Spazio vuoto** per disegnare la sua piantina, oppure un modello già pronto.
-6. In **Conferma**, legga ciò che verrà creato e tocchi **Crea spazio**.
-
-<p><img src="images/user-start-create--where.it.jpg" width="280"></p>
+1. Apra [Crea uno spazio](app:/onboarding) da **Crea un'attività** su [Io](app:/me).
+2. Risponda a ogni schermata e tocchi **Avanti**. Le parti qui sotto dicono che cosa chiede ciascuna; **Indietro** conserva ciò che ha inserito.
+3. Nell'ultima schermata, legga ciò che verrà creato e tocchi **Crea spazio**.
 
 **Da sapere**
 
@@ -230,6 +225,61 @@ Dirige una comunità e vuole uno spazio tutto suo. Ne diventa subito il propriet
 - Il nuovo spazio si apre non appena esiste. La sua configurazione è trattata nei capitoli per i proprietari.
 
 **Vedi anche:** [Configurare un'attività con la configurazione guidata dell'app](help:user.start.questionnaire) · [L'ID dello spazio](help:user.workspace.code)
+
+<!-- anchor: user.start.create.name -->
+#### Nome
+
+Digiti il **Nome dello spazio**. **Usa le impostazioni proposte** mantiene il paese, la valuta e il fuso orario proposti dall'app e porta direttamente a **Di cosa si occupa?**: a questo può rispondere solo Lei.
+
+<!-- anchor: user.start.create.where -->
+#### Dove
+
+Scelga il **Paese**; la **Valuta** e il **Fuso orario** ne conseguono e può modificarli. Sotto **Cosa creare**, scelga **Uno spazio di prova**, **Uno spazio reale** o **Una coppia collegata di prova e reale**.
+
+<p><img src="images/user-start-create--where.it.jpg" width="280"></p>
+
+<!-- anchor: user.start.create.kind -->
+#### Di cosa si occupa?
+
+Scelga l'attività che La descrive meglio. Un negozio indica anche di che tipo è. Se fa più di una cosa, apra **Facciamo anche …** e spunti le altre: ognuna porta le proprie domande.
+
+<!-- image: user-start-kind -->
+
+<!-- anchor: user.start.create.work -->
+#### Come lavora?
+
+Le domande sono compilate con ciò che è consueto per la Sua attività. Modifichi ciò che per Lei è diverso. La tabella dice che cosa si chiede a ogni attività; **Addebita l’IVA** si chiede a tutte, in un paese che ha l'IVA.
+
+<!-- image: user-start-work -->
+
+| Attività | Che cosa le si chiede, oltre all'IVA |
+|---|---|
+| Spazio di coworking | Offre lezioni o appuntamenti · Emette fatture · I membri Le devono denaro (affitto, carnet, extra) · Vende al banco |
+| Studio | Da Lei si prenotano posti · Emette fatture · I membri Le devono denaro (affitto, carnet, extra) · Vende al banco |
+| Ambulatorio | Nient’altro |
+| Salone | Emette fatture · Vende al banco · Tiene merce in magazzino |
+| Libero professionista | Offre lezioni o appuntamenti · Fa preventivi · Riceve ordini · Segue progetti per i clienti |
+| Negozio | Emette fatture · Vende al banco · Fa preventivi · Riceve ordini · Tiene merce in magazzino |
+| Impresa di servizi | Offre lezioni o appuntamenti · Fa preventivi · Riceve ordini · Segue progetti per i clienti · Tiene merce in magazzino |
+| Associazione | Offre lezioni o appuntamenti · Emette fatture · I membri Le devono denaro (affitto, carnet, extra) · Vende al banco |
+
+**Vende al banco** si chiede solo in un paese di cui l'app conosce le regole di cassa. Quando non resta nulla da chiedere, questa schermata non compare.
+
+Se risponde sì a **Addebita l’IVA**, l'aliquota abituale del Suo paese diventa la Sua. Se risponde no, inizia come piccola impresa sotto il limite del Suo paese, un'associazione come fuori campo IVA, e le Sue fatture stampano la frase di quel motivo. Il passaggio **Identità legale** della [configurazione guidata](help:user.start.questionnaire) Le mostra la frase prima della prima fattura e Le permette di indicare un altro motivo.
+
+<!-- anchor: user.start.create.plan -->
+#### La Sua planimetria
+
+Vede questa schermata solo dove si prenotano posti: in uno spazio di coworking e in un'attività che risponde sì a **Da Lei si prenotano posti**. Ogni pianta è un'immagine. **Pianta vuota** viene per prima ed è quella scelta; tocchi un'altra pianta per partire da quella. **Vedere il contenuto** mostra che cosa porta una pianta.
+
+<!-- image: user-start-plan -->
+
+<!-- anchor: user.start.create.confirm -->
+#### Conferma
+
+Legga il nome, il luogo, l'attività, la Sua risposta sull'IVA, la pianta e gli elenchi **Si attiva** e **Resta disattivato**. **Modifica**, accanto al nome, al luogo o all'attività, La riporta a quella schermata, e **Avanti** La fa tornare qui. Non si crea nulla finché non tocca **Crea spazio**.
+
+<!-- image: user-start-confirm -->
 
 <!-- anchor: user.start.find -->
 ### Trovare uno spazio
@@ -272,7 +322,7 @@ Vuole un solo posto che mostri chi è e tutti gli spazi a cui appartiene. **Io**
 1. Apra [Io](app:/me). Se deve del denaro da qualche parte, una scheda in alto indica **Da pagare** e apre le sue finanze.
 2. Trovi il suo spazio sotto **I miei spazi**. Uno spazio reale ha un pulsante **Apri spazio**; uno spazio con un gemello di prova ha anche **Spazio di prova**.
 3. Tocchi il pulsante per entrare. Lo schermo si riempie del colore, del motivo e del logo dello spazio, poi lo spazio si apre.
-4. Tocchi **Entra con un codice** o **Crea uno spazio** sotto l'elenco per aggiungerne un altro.
+4. Tocchi **Entra con un codice** o **Crea un'attività** sotto l'elenco per aggiungerne un altro.
 
 <p><img src="images/user-me-home--card.it.jpg" width="280"></p>
 

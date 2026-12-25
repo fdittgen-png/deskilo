@@ -73,7 +73,11 @@ class _TemplatePickerState extends ConsumerState<TemplatePicker> {
           explicitChildNodes: true,
           label: l10n.onboardingStartFrom,
           child: _PlanGrid([
-            StartPlanCard(selected: widget.selectedId == null, onChosen: () => widget.onChanged(null)),
+            StartPlanCard(
+              selected: widget.selectedId == null,
+              autofocus: widget.selectedId == null,
+              onChosen: () => widget.onChanged(null),
+            ),
             for (final plan in all ? plans : plans.take(TemplatePicker.firstPlans)) _card(plan),
           ]),
         ),
@@ -107,6 +111,7 @@ class _TemplatePickerState extends ConsumerState<TemplatePicker> {
   Widget _card(WorkspaceTemplate plan) => StartPlanCard(
     template: plan,
     selected: plan.id == widget.selectedId,
+    autofocus: plan.id == widget.selectedId,
     onChosen: () => widget.onChanged(plan.id),
     onDetails: () => templateDetailPage.open<void>(context, TemplateDetailScreen(template: plan)),
   );

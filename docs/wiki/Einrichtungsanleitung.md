@@ -141,7 +141,7 @@ Sie möchten eine ganze Einrichtung für ein Unternehmen ohne Plätze sehen, von
 1. **Was für ein Unternehmen ist es?** Wählen Sie **Praxis**. Der Vorschlag schaltet Plätze aus und lässt Rechnungsstellung, Online-Zahlung, Nachrichten und die öffentliche Seite eingeschaltet. Tippen Sie auf **Das nehmen**.
 2. **Name, Land und Zeitzone.** Nennen Sie sie *Lindner Beratung*, Land Deutschland, Währung EUR, Zeitzone Europe/Berlin (siehe [Land, Währung, Zeitzone und Sprache](#land-währung-zeitzone-und-sprache)).
 3. **Öffnungszeiten** und **Was Mitglieder dürfen.** Die Kunden der Praxis sind ihre Mitglieder: Legen Sie die Öffnungstage fest und was ein Kunde von seinem eigenen Konto sieht. Einen Schritt **Plätze auf dem Plan** gibt es nicht.
-4. **Leistungen.** Listen Sie auf, was die Praxis verkauft, jeweils mit Name, Preis und Steuersatz (siehe [Eine Leistung](Benutzerhandbuch#eine-leistung)). Einen Schritt **Preise und Tarife** gibt es nicht: Eine Leistung hat ihren eigenen Preis.
+4. **Leistungen.** Listen Sie auf, was die Praxis verkauft, jeweils mit Name, Preis und, wenn Sie Umsatzsteuer berechnen, dem Steuersatz (siehe [Eine Leistung](Benutzerhandbuch#eine-leistung)). Einen Schritt **Preise und Tarife** gibt es nicht: Eine Leistung hat ihren eigenen Preis.
 5. **Rechtliche Angaben.** Wählen Sie das Steuerregime **Umsatzsteuerpflichtig (berechnet USt.)**, tragen Sie die Registernummer und die Adresse Kastanienallee 12, 10435 Berlin ein (siehe [Ihre rechtliche Identität, und was Sie Ihren Steuerberater fragen](#ihre-rechtliche-identität-und-was-sie-ihren-steuerberater-fragen)).
 6. **Umsatzsteuer** und **Rechnungsnummern.** Die Praxis erhebt die deutsche Umsatzsteuer von 19 % und behält die Rechnungsnummern, die die App vorschlägt (siehe [Umsatzsteuer im Überblick](#umsatzsteuer-im-überblick)).
 7. **Die erste Rechnung.** Öffnen Sie [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices), tippen Sie auf **Neu**, wählen Sie den Kunden und den Monat und tippen Sie dann auf **Rechnung ausstellen** (siehe [Eine Rechnung ausstellen](Benutzerhandbuch#eine-rechnung-ausstellen)).
@@ -257,14 +257,14 @@ Sie möchten Dinge ohne Folgen ausprobieren und danach den echten Space betreibe
 - Die Umgebung ist eine Erklärung des Inhabers; jede Person mit der Berechtigung zur Konfiguration (der Inhaber immer) kann sie später ändern, und bereits ausgestellte Rechnungen behalten das Wasserzeichen, das sie trugen. Beginnen Sie daher mit einem Test-Space, wenn Sie unsicher sind.
 - Um ohne eigenen Space zu üben, nutzen Sie den Demobereich.
 
-**Siehe auch:** [Ein Space hat zwei Seiten](Benutzerhandbuch#ein-space-hat-zwei-seiten) · [Einen Workspace erstellen](Benutzerhandbuch#einen-workspace-erstellen) · [Ein Test-Space](Benutzerhandbuch#wofür-ein-testspace-da-ist)
+**Siehe auch:** [Ein Space hat zwei Seiten](Benutzerhandbuch#ein-space-hat-zwei-seiten) · [Arbeitsbereich erstellen](Benutzerhandbuch#arbeitsbereich-erstellen) · [Ein Test-Space](Benutzerhandbuch#wofür-ein-testspace-da-ist)
 
 <!-- anchor: setup.before.template -->
 ### Mit einer Vorlage oder bei null beginnen
 
 **Zielgruppe:** Inhaber
 
-Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Beim Erstellen eines Spaces bietet **Beginnen mit** die Auswahl **Leerer Raum** oder eine fertige Vorlage an und ist auf *A tiny space* voreingestellt; wählen Sie *Leerer Raum*, wenn Sie eine leere Fläche möchten.
+Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Wo Plätze gebucht werden, zeigt der Bildschirm **Ihr Raumplan** jeden Plan als Bild. **Leerer Plan** kommt zuerst und ist gewählt: Behalten Sie ihn, um Ihre Räume selbst zu zeichnen, oder tippen Sie auf einen fertigen Plan wie *Ein kleiner Coworking-Raum*. Ein Unternehmen ohne Plätze wird nicht nach einem Plan gefragt.
 
 <p><img src="images/setup-before-template.de.b8fa17aa9.jpg" width="280"></p>
 
@@ -272,7 +272,7 @@ Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Be
 
 | Vorlage | Was sie einrichtet |
 |---|---|
-| A tiny space | Zwei Etagen, vier Tische, acht Plätze, sonst nichts: genug, um vom ersten Moment an zu buchen, zu scannen und zu stöbern. |
+| Ein kleiner Coworking-Raum | Zwei Etagen, vier Tische, acht Plätze, sonst nichts: genug, um vom ersten Moment an zu buchen, zu scannen und zu stöbern. |
 | Association de coworking (France) | Halbe Tage 7:00–13:00 und 13:00–19:00 Uhr, Montag bis Freitag, Feiertage, Mitgliedschaften zu 50 % und 100 %, zwei Vorauszahlungsblöcke mit halben Tagen (10 und 20), Vorstandsrollen (Schatzmeister, Schriftführer, Raumwart), ein Kalender für Bestätigungen und zwei buchungsbereite Etagen. Sie stellt außerdem die Sprache des Arbeitsbereichs auf Französisch und die Umsatzsteuerregelung auf *nicht umsatzsteuerpflichtig*; nur drei Wörter werden umbenannt (Place, Étage, Réservations). Der Name der Vorlage ist in jeder App-Sprache französisch. |
 
 **Gut zu wissen**
@@ -281,7 +281,7 @@ Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Be
 - In einem aus einer Vorlage erstellten Space können Rechnungen eingeschaltet sein, ohne dass Sie etwas ausstellen können, solange die Identität fehlt.
 - Wenden Sie eine Vorlage auf einen Space an, der schon Tarife hat, ersetzt sie dessen Gebührenstufen: Nutzen Sie sie für einen neuen Space.
 
-**Siehe auch:** [Einen Workspace erstellen](Benutzerhandbuch#einen-workspace-erstellen)
+**Siehe auch:** [Arbeitsbereich erstellen](Benutzerhandbuch#arbeitsbereich-erstellen)
 
 <!-- anchor: setup.before.prepare -->
 ### Was Sie vorbereiten sollten
@@ -758,7 +758,7 @@ Eine Stufe ist ein Schritt innerhalb eines Prozesses; eine Ergänzung ist eine F
 
 **Zielgruppe:** Inhaber
 
-Sie betreiben eine Handvoll Tische oder Räume, die gebucht werden, und sonst noch nichts. Erstellen Sie den Space unter **Beginnen mit** mit **Leerer Raum** oder mit der Vorlage „A tiny space“: zwei Etagen, vier Tische und acht Plätze, genug zum Buchen, Scannen und Stöbern.
+Sie betreiben eine Handvoll Tische oder Räume, die gebucht werden, und sonst noch nichts. Erstellen Sie den Space und behalten Sie unter **Ihr Raumplan** **Leerer Plan** oder wählen Sie „Ein kleiner Coworking-Raum“: zwei Etagen, vier Tische und acht Plätze, genug zum Buchen, Scannen und Stöbern.
 
 Die Vorlage schaltet keine Funktionen, der Space hat also genau die 45 Kernfunktionen aus [Kern und Plattform](#kern-und-plattform-was-ein-neuer-space-hat). Darüber hinaus ist nichts eingeschaltet. Lassen Sie für dieses Profil den Rest in Ruhe:
 
@@ -1540,6 +1540,7 @@ Behalten Sie das Modell im Kopf. Es liest sich von links nach rechts, und jeder 
 
 **Gut zu wissen**
 
+- Werden bei Ihnen keine Plätze gebucht, gibt es nichts zu entwerfen: Legen Sie eine [Monatsgebühr](Benutzerhandbuch#gebührenbänder) fest, also was ein Mitglied jeden Monat zahlt.
 - Die Rechenweise wird auf jedem ausgestellten Dokument eingefroren. Ein geänderter Preis gilt ab dem nächsten Monat, nie für einen bereits abgerechneten.
 - Öffnungszeiten und Schließtage bestimmen, wie viele Öffnungstage ein Monat hat, und damit die Größe des Kontingents. Legen Sie sie zuerst fest.
 - Ein Mitglied ohne Abo ist für Besucher gedacht, die Zehnerkarten kaufen; sie können nicht nach Verbrauch abgerechnet werden.
@@ -1648,7 +1649,7 @@ Der Bildschirm heißt [Rechtliche Identität & E-Rechnung](https://fdittgen-png.
 - Ihre Antwort auf **Berechnen Sie Umsatzsteuer?**: **Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)**, **Wir liegen unter der Grenze für Kleinunternehmer** oder **Wir berechnen Umsatzsteuer**. DesKilo stellt in allen drei Fällen Rechnungen aus;
 - Ihre Registernummer und, falls vorhanden, Ihre Umsatzsteuer-Identifikationsnummer;
 - Ihre Postanschrift, wie sie in Ihrer Eintragung steht;
-- den Grund, warum keine Umsatzsteuer berechnet wird, falls Sie keine berechnen.
+- den Grund, warum keine Umsatzsteuer berechnet wird, falls Sie keine berechnen: Die App schlägt den Satz vor, und Sie können einen anderen angeben.
 
 > **Achtung** Das Steuerregime zu wählen ist eine steuerliche Entscheidung, keine Software-Einstellung. Ein Verein ohne wirtschaftliche Tätigkeit liegt normalerweise außerhalb der Umsatzsteuer, und der Bildschirm warnt Sie, wenn Sie für ihn „steuerfrei“ wählen. Bestätigen Sie die Wahl, bevor Sie die erste Rechnung ausstellen.
 
@@ -1756,6 +1757,29 @@ Sie möchten wissen, was die Umsatzsteuer von Ihnen verlangt, bevor Sie sie eins
 - Beim MwSt.-Satz sagt ein Satz von 0 %, ob er **Nullsatz**, **Steuerbefreit** oder **Nicht steuerbar** ist; ein befreiter oder nicht steuerbarer Satz wählt seinen **Befreiungsgrund** aus einer Liste; jede Leistung wählt einen der Sätze, und zwei Sätze tragen nie denselben Namen.
 
 **Siehe auch:** [Steuerregime](Benutzerhandbuch#steuerregime) · [Wann die Umsatzsteuer fällig wird](Benutzerhandbuch#wann-die-umsatzsteuer-entsteht)
+
+<!-- anchor: setup.money.till-second-person -->
+### Eine zweite Person an der Kasse
+
+**Zielgruppe:** Inhaber
+
+Sie entscheiden, wann Geld die Kasse nur mit einem zweiten Augenpaar verlässt oder in ihr fehlen darf.
+
+**Schritte**
+
+1. Öffnen Sie die Einstellungen und suchen Sie **Zweite Person**.
+2. Wählen Sie **Nie**, **Immer** oder **Über der Grenze** für **Zweite Person bei einer Rückzahlung** und für **Zweite Person bei einer Kassendifferenz**.
+3. Für **Über der Grenze** geben Sie **Rückzahlungsgrenze ohne zweite Person** und **Grenze der Kassendifferenz ohne zweite Person** in Cent ein.
+4. Geben Sie mindestens zwei Personen die PIN und das Recht: Eine Rückzahlung gibt frei, wer ausgehende Zahlungen erfassen darf, eine Differenz, wer die Finanzen sehen darf.
+
+**Gut zu wissen**
+
+- Beide stehen auf **Nie**, bis Sie etwas anderes wählen: Die Kasse arbeitet dann wie bisher.
+- Ein Betrag genau in Höhe der Grenze braucht niemanden.
+- Eine an der Kasse zurückgenommene Rechnungszahlung zählt wie eine Rückzahlung.
+- Von Hand entnommenes Bargeld gehört nicht dazu: Es hat eine eigene Grenze, **Größte Entnahme ohne Freigabe**.
+- Hat nur eine Person das Recht, fährt sie allein fort, und jeder solche Fall steht im Aktivitätsprotokoll und im Prüfpfad.
+- So sieht es an der Kasse aus: [Zähldifferenz](Benutzerhandbuch#zähldifferenz)
 
 <!-- anchor: setup.money.permanent -->
 ### Was sich nicht rückgängig machen lässt
@@ -2567,7 +2591,7 @@ Sie bauen den Ort und seine Öffnungszeiten in einem Test-Space auf, sodass ein 
 
 **Schritte**
 
-1. Legen Sie einen eigenen Test-Space an oder betreten Sie die Testseite Ihres Space. Siehe [Einen Workspace erstellen](Benutzerhandbuch#einen-workspace-erstellen) und [Wofür ein Test-Space da ist](Benutzerhandbuch#wofür-ein-testspace-da-ist).
+1. Legen Sie einen eigenen Test-Space an oder betreten Sie die Testseite Ihres Space. Siehe [Arbeitsbereich erstellen](Benutzerhandbuch#arbeitsbereich-erstellen) und [Wofür ein Test-Space da ist](Benutzerhandbuch#wofür-ein-testspace-da-ist).
 2. Legen Sie Land, Währung, Zeitzone und Sprache fest. Siehe [Land](Benutzerhandbuch#land).
 3. Zeichnen Sie im [Space-Editor](https://fdittgen-png.github.io/deskilo/#/editor) eine Ebene mit einem Raum und drei Plätzen. Siehe [Der Grundriss-Editor](Benutzerhandbuch#ihr-space-von-ihnen-eingerichtet-workspace-einstellungen).
 4. Wählen Sie die Öffnungstage, die Granularität und die Arbeitszeiten. Siehe [Öffnungstage](Benutzerhandbuch#geöffnete-wochentage).

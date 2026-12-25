@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/screens/onboarding_flow.dart';
 
 class HeldCreation extends FakeWorkspaceRepository {
   Completer<void> gate = Completer<void>();
@@ -34,7 +35,7 @@ Future<GoRouter> ready(WidgetTester tester, HeldCreation repo) async {
     GoRoute(path: '/done', builder: (_, _) => const SizedBox())]);
   addTearDown(router.dispose);
   await tester.pumpWidget(ProviderScope(
-    overrides: standardTestOverrides(workspace: repo),
+    overrides: [...standardTestOverrides(workspace: repo), kindsOfServer],
     child: MaterialApp.router(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -46,6 +47,7 @@ Future<GoRouter> ready(WidgetTester tester, HeldCreation repo) async {
   await tester.tap(find.byKey(const ValueKey('onboarding-use-suggested')));
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 200));
+  await goToConfirm(tester);
   return router;
 }
 

@@ -12,7 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
-import '../../helpers/screens/onboarding_flow.dart' show confirmWithTinyPlan, pumpWithoutWorkspace;
+import '../../helpers/screens/onboarding_flow.dart';
 
 
 /// #1652 — the review, then the explicit Join.
@@ -30,6 +30,7 @@ Future<void> useSuggested(WidgetTester tester) async {
   await tester.pump();
   await tester.tap(find.byKey(const ValueKey('onboarding-use-suggested')));
   await tester.pumpAndSettle();
+  await goToConfirm(tester);
 }
 
 void main() {
@@ -115,8 +116,8 @@ void main() {
       'currency and time zone, not in Germany', (tester) async {
     final repo = FakeWorkspaceRepository();
     await tester.pumpWidget(ProviderScope(
-      overrides: standardTestOverrides(
-          workspace: repo, deviceLocale: const Locale('fr', 'FR')),
+      overrides: [...standardTestOverrides(
+          workspace: repo, deviceLocale: const Locale('fr', 'FR')), kindsOfServer],
       child: const DeskiloApp(),
     ));
     await tester.pumpAndSettle();
@@ -184,7 +185,7 @@ void main() {
       (tester) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(),
+        overrides: [...standardTestOverrides(), kindsOfServer],
         child: const DeskiloApp(),
       ),
     );
@@ -206,7 +207,7 @@ void main() {
     final scanner = FakeQrScanner();
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(workspace: repo, qrScan: scanner),
+        overrides: [...standardTestOverrides(workspace: repo, qrScan: scanner), kindsOfServer],
         child: const DeskiloApp(),
       ),
     );
@@ -239,10 +240,10 @@ void main() {
     final scanner = FakeQrScanner();
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(
+        overrides: [...standardTestOverrides(
           workspace: FakeWorkspaceRepository(),
           qrScan: scanner,
-        ),
+        ), kindsOfServer],
         child: const DeskiloApp(),
       ),
     );
@@ -292,19 +293,12 @@ void main() {
         findsOneWidget,
         reason: 'the where step kept it',
       );
-      await tester.tap(find.text('Next'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Next'));
-      await tester.pumpAndSettle();
+      await goToConfirm(tester);
 
       expect(find.byKey(const ValueKey('onboarding-confirm')), findsOneWidget);
       expect(find.text('Kraftwerk'), findsOneWidget);
       expect(find.textContaining('CHF'), findsOneWidget);
-      expect(
-          find.descendant(
-              of: find.byKey(const ValueKey('onboarding-confirm-template')),
-              matching: find.text('Empty plan')),
-          findsOneWidget);
+      expect(find.byKey(const ValueKey('onboarding-confirm-template')), findsNothing);
 
       await tester.tap(find.text('Create workspace'));
       await tester.pumpAndSettle();
@@ -399,6 +393,9 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Next'));
       await tester.pumpAndSettle();
+      await pressKey(tester, 'business-kind-coworking');
+      await pressKey(tester, 'wizard-next');
+      await pressKey(tester, 'wizard-next');
       for (final plan in ['template-tiny', 'template-empty']) {
         await tester.ensureVisible(find.byKey(ValueKey(plan)));
         await tester.tap(find.byKey(ValueKey(plan)));
@@ -414,5 +411,22 @@ void main() {
       await tester.pumpAndSettle();
       expect(repo.createRequests.last.templateId, isNull);
     });
+  });
+
+  testWidgets('a freelancer never sees a floor plan', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final repo = await pumpWithoutWorkspace(tester, deviceLocale: const Locale('fr', 'FR'));
+    await tester.enterText(find.byKey(const ValueKey('onboarding-name')), 'Atelier');
+
+    final passed = await goToConfirm(tester, kind: 'freelancer');
+
+    expect(passed, ['name', 'where', 'kind', 'work', 'confirm']);
+    await pressKey(tester, 'onboarding-create');
+    final start = repo.businessStarts[repo.workspaces.single.id]!;
+    expect(start.kind.kind, 'freelancer');
+    expect(start.flags['placeBooking'], isNot(true));
+    expect(repo.createRequests.single.templateId, isNull);
   });
 }

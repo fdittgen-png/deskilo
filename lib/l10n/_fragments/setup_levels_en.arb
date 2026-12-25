@@ -19,7 +19,7 @@
   "@setupQuestionPayOnline": {
     "description": "#3485 setupQuestion: the label for case 'pay_online'."
   },
-  "setupQuestionVatRegistered": "The business is registered for VAT",
+  "setupQuestionVatRegistered": "You charge VAT",
   "@setupQuestionVatRegistered": {
     "description": "#3485 setupQuestion: the label for case 'vat_registered'."
   },
@@ -287,7 +287,7 @@
   "@setupReasonTracksPurchases": {
     "description": "#3485 setupReason: the label for case 'tracks_purchases'."
   },
-  "setupReasonVatRegistered": "Because the business is registered for VAT",
+  "setupReasonVatRegistered": "Because you charge VAT",
   "@setupReasonVatRegistered": {
     "description": "#3485 setupReason: the label for case 'vat_registered'."
   },

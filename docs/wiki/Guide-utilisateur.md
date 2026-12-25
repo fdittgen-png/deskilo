@@ -268,20 +268,15 @@ On vous a donné un identifiant d'espace, un QR code ou un message d'invitation,
 
 **Public:** Tout le monde
 
-Vous animez une communauté et voulez un espace bien à vous. Vous en devenez aussitôt le propriétaire.
+Vous dirigez une petite entreprise ou animez une communauté et voulez un espace bien à vous. Vous en devenez aussitôt le propriétaire. L'application demande une chose par écran : le nom, le lieu, ce que vous faites, comment vous travaillez, votre plan si l'on réserve des places chez vous, puis montre tout une dernière fois avant de créer quoi que ce soit.
 
 <p><img src="images/user-start-create.fr.b8fa17aa9.jpg" width="280"></p>
 
 **Étapes**
 
-1. Ouvrez [Créer un espace](https://fdittgen-png.github.io/deskilo/#/onboarding) depuis **Créer un espace** sur [Moi](https://fdittgen-png.github.io/deskilo/#/me).
-2. Saisissez un **Nom de l'espace**, puis touchez **Suivant**. **Utiliser les réglages proposés** passe directement à la dernière étape.
-3. À l'étape **Où**, choisissez le **Pays** ; la **Devise** et le **Fuseau horaire** s'y adaptent, et vous pouvez les modifier.
-4. Sur le même écran, sous **Que créer**, choisissez **Un espace de test**, **Un espace réel** ou **Une paire liée test et réel**.
-5. À l'étape **Partir de**, choisissez **Espace vide** pour dessiner votre propre plan, ou un modèle prêt à l'emploi.
-6. À l'étape **Confirmer**, lisez ce qui va être créé et touchez **Créer l'espace**.
-
-<p><img src="images/user-start-create--where.fr.b8fa17aa9.jpg" width="280"></p>
+1. Ouvrez [Créer un espace](https://fdittgen-png.github.io/deskilo/#/onboarding) depuis **Créer une entreprise** sur [Moi](https://fdittgen-png.github.io/deskilo/#/me).
+2. Répondez à chaque écran et touchez **Suivant**. Les parties ci-dessous disent ce que chacun demande ; **Retour** garde votre saisie.
+3. Sur le dernier écran, lisez ce qui va être créé et touchez **Créer l'espace**.
 
 **Bon à savoir**
 
@@ -291,6 +286,61 @@ Vous animez une communauté et voulez un espace bien à vous. Vous en devenez au
 - Le nouvel espace s'ouvre dès qu'il existe. Sa mise en place est détaillée dans les chapitres destinés aux propriétaires.
 
 **Voir aussi:** [Configurer une entreprise avec le guide de configuration de l'application](#configurer-une-entreprise-avec-le-guide-de-configuration-de-lapplication) · [L'identifiant de l'espace](#lid-de-lespace)
+
+<!-- anchor: user.start.create.name -->
+#### Nom
+
+Saisissez le **Nom de l'espace**. **Utiliser les réglages proposés** garde le pays, la devise et le fuseau horaire proposés par l'application et mène directement à **Que faites-vous ?** : vous seul pouvez y répondre.
+
+<!-- anchor: user.start.create.where -->
+#### Où
+
+Choisissez le **Pays** ; la **Devise** et le **Fuseau horaire** s'y adaptent, et vous pouvez les modifier. Sous **Que créer**, choisissez **Un espace de test**, **Un espace réel** ou **Une paire liée test et réel**.
+
+<p><img src="images/user-start-create--where.fr.b8fa17aa9.jpg" width="280"></p>
+
+<!-- anchor: user.start.create.kind -->
+#### Que faites-vous ?
+
+Choisissez l'activité qui vous décrit le mieux. Un commerce indique aussi son type. Si vous faites plusieurs choses, ouvrez **Nous faisons aussi …** et cochez les autres : chacune apporte ses propres questions.
+
+<!-- image: user-start-kind -->
+
+<!-- anchor: user.start.create.work -->
+#### Comment travaillez-vous ?
+
+Les questions sont remplies avec ce qui est habituel pour votre activité. Changez ce qui est différent chez vous. Le tableau dit ce que l'on demande à chaque activité ; **Vous facturez la TVA** est demandé à toutes, dans un pays qui a la TVA.
+
+<!-- image: user-start-work -->
+
+| Activité | Ce qui lui est demandé, en plus de la TVA |
+|---|---|
+| Espace de coworking | Vous donnez des cours ou des rendez-vous · Vous émettez des factures · Les membres vous doivent de l’argent (loyer, carnets, extras) · Vous vendez au comptoir |
+| Studio | On réserve une place chez vous · Vous émettez des factures · Les membres vous doivent de l’argent (loyer, carnets, extras) · Vous vendez au comptoir |
+| Cabinet | Rien d’autre |
+| Salon | Vous émettez des factures · Vous vendez au comptoir · Vous gardez des marchandises en stock |
+| Indépendant·e | Vous donnez des cours ou des rendez-vous · Vous faites des devis · Vous prenez des commandes · Vous menez des projets pour des clients |
+| Commerce | Vous émettez des factures · Vous vendez au comptoir · Vous faites des devis · Vous prenez des commandes · Vous gardez des marchandises en stock |
+| Entreprise de services | Vous donnez des cours ou des rendez-vous · Vous faites des devis · Vous prenez des commandes · Vous menez des projets pour des clients · Vous gardez des marchandises en stock |
+| Association | Vous donnez des cours ou des rendez-vous · Vous émettez des factures · Les membres vous doivent de l’argent (loyer, carnets, extras) · Vous vendez au comptoir |
+
+**Vous vendez au comptoir** n'est demandé que dans un pays dont l'application connaît les règles de caisse. Quand il ne reste rien à demander, cet écran n'apparaît pas.
+
+Si vous répondez oui à **Vous facturez la TVA**, le taux habituel de votre pays devient le vôtre. Si vous répondez non, vous commencez comme petite entreprise sous le seuil de votre pays, une association comme hors du champ de la TVA, et vos factures impriment la phrase de ce motif. L'étape **Identité légale** du [guide de configuration](#configurer-une-entreprise-avec-le-guide-de-configuration-de-lapplication) vous montre cette phrase avant la première facture et vous laisse donner un autre motif.
+
+<!-- anchor: user.start.create.plan -->
+#### Votre plan
+
+Vous ne voyez cet écran que là où l'on réserve des places : dans un espace de coworking, et dans une entreprise qui répond oui à **On réserve une place chez vous**. Chaque plan est une image. **Plan vide** vient en premier et c'est lui qui est choisi ; touchez un autre plan pour partir de celui-ci. **Voir le contenu** montre ce qu'un plan apporte.
+
+<!-- image: user-start-plan -->
+
+<!-- anchor: user.start.create.confirm -->
+#### Confirmer
+
+Lisez le nom, le lieu, l'activité, votre réponse sur la TVA, le plan, et les listes **S’active** et **Reste désactivé**. **Modifier**, à côté du nom, du lieu ou de l'activité, vous ramène à cet écran, et **Suivant** vous fait revenir ici. Rien n'est créé avant que vous touchiez **Créer l'espace**.
+
+<!-- image: user-start-confirm -->
 
 <!-- anchor: user.start.find -->
 ### Trouver un espace
@@ -333,7 +383,7 @@ Vous voulez un endroit unique qui montre qui vous êtes et tous les espaces dont
 1. Ouvrez [Moi](https://fdittgen-png.github.io/deskilo/#/me). Si vous devez de l'argent quelque part, une carte en haut indique **À payer** et ouvre vos finances.
 2. Repérez votre espace sous **Mes espaces**. Un espace réel a un bouton **Ouvrir l’espace** ; un espace qui a un jumeau de test a aussi **Espace de test**.
 3. Touchez le bouton pour entrer. L'écran se remplit de la couleur, du motif et du logo de l'espace, puis l'espace s'ouvre.
-4. Touchez **Rejoindre avec un code** ou **Créer un espace** sous la liste pour en ajouter un autre.
+4. Touchez **Rejoindre avec un code** ou **Créer une entreprise** sous la liste pour en ajouter un autre.
 
 <p><img src="images/user-me-home--card.fr.b8fa17aa9.jpg" width="280"></p>
 
@@ -2591,6 +2641,7 @@ Dans ce chapitre :
 - [Les alertes financières](#les-alertes-financières), [les rapports](#les-rapports--aperçu-rapide-téléchargement-partage) et [vos conditions négociées](#vos-conditions-négociées)
 - [Ouvrir un document](#ouvrir-un-document-de-la-bibliothèque) de la bibliothèque
 - [Soumettre une dépense](#soumettre-une-dépense) et [l'approuver ou la refuser](#approuver-ou-refuser-une-dépense)
+- [Coûts récurrents](#coûts-récurrents) : ce que l'entreprise paie régulièrement à ses fournisseurs
 - [Comment les montants sont affichés](#comment-les-montants-sont-affichés) et [vos finances dans tous vos espaces](#vos-finances-dans-tous-vos-espaces)
 - Pour les administrateurs facturation : [La facturation en un coup d'œil](#la-facturation-en-un-coup-dœil)
 
@@ -2865,7 +2916,7 @@ Vous avez payé quelque chose pour l'espace et vous voulez que l'espace vous rem
 - Vous voyez « Dépense soumise — en attente d'approbation ». La dépense ne compte qu'une fois confirmée.
 - Une fourniture confirmée est mise en rayon comme un service : les membres qui l'utilisent la paient.
 - Dans un espace assujetti à la TVA où **TVA déductible** est activée, choisissez la **TVA sur cette dépense** et la **Part déductible (%)** — 100 % sauf si une partie de la dépense est privée ou sert une activité exonérée. Une fois la dépense approuvée, sa TVA déductible est retranchée sur la déclaration de TVA du mois de l'approbation. Activez **Une immobilisation** pour un équipement que l'espace garde et amortit : sa TVA est déclarée sur sa propre ligne (ligne 19 de la CA3). Une dépense programmée pose la même question une fois, et chaque échéance la reprend.
-- Les coûts récurrents ont leur propre entrée, **Dépenses programmées**, à côté de ce bouton.
+- Ce que vous avancez régulièrement a sa propre entrée, **Dépenses programmées**, à côté de ce bouton. Ce que l'entreprise paie régulièrement à un fournisseur se saisit sous [Coûts récurrents](#coûts-récurrents).
 
 **Voir aussi:** [Approuver ou refuser une dépense](#approuver-ou-refuser-une-dépense)
 
@@ -2997,7 +3048,7 @@ Vous avez acheté quelque chose pour l'espace, ou un fournisseur a envoyé une f
 **Bon à savoir**
 
 - Sans le droit de saisir les factures fournisseur, la question est sautée et le formulaire de dépense s'ouvre.
-- Les autres boutons de la page ouvrent **Fournisseurs**, **Achats** (la liste des pièces d'achat), le bail, l'équipement et les salles louées, chacun quand l'espace s'en sert.
+- Les autres boutons de la page ouvrent **Fournisseurs**, **Achats** (la liste des pièces d'achat), les [coûts récurrents](#coûts-récurrents), le bail, l'équipement et les salles louées, chacun quand l'espace s'en sert.
 - **Achats** liste les factures fournisseur et les justificatifs que les membres ont payés pour l'espace, une pièce chacun. Les onglets sont **Documents** et **À payer**.
 
 **Voir aussi:** [Soumettre une dépense](#soumettre-une-dépense) · [Une facture fournisseur, de la saisie à l'approbation](#une-facture-fournisseur-de-la-saisie-à-lapprobation)
@@ -3093,6 +3144,8 @@ Vous avez le papier du fournisseur devant vous et vous voulez enregistrer ce qu'
 - **La commande.** Les montants partent de ce que la marchandise acceptée laisse à facturer, factures précédentes déduites ; tant que rien n'est accepté, du total de la commande. Corrigez-les d'après le papier. Les lignes que vous aviez saisies restent à côté de celles de la commande : supprimez ce qui serait compté deux fois. Sous **Comparaison avec la commande**, une ligne qui facture plus que l'accepté propose **Reprendre la quantité acceptée**.
 - **L'échéance** est calculée d'après la date de la facture et le délai de paiement du fournisseur, sinon le délai habituel de l'entreprise. Un jour que vous saisissez vous-même reste.
 - Une entreprise sans TVA ne voit ni taux, ni part, ni total de TVA.
+- **Les jours d'une facture.** Depuis un prélèvement, le formulaire dit quand la banque a payé, par exemple **Payée le 3 janvier 2027, par la banque**. Ce n'est pas encore la date de la facture : saisissez la **Date de la facture**, ou touchez **La facture porte la même date**. Sans sa date, la facture reste un brouillon ; en attendant, vous pouvez noter son arrivée sous **Reçue le**.
+- **Cela revient régulièrement** fait d'une facture un coût récurrent de son fournisseur : voir [Coûts récurrents](#coûts-récurrents).
 
 **Voir aussi:** [La catégorie d'une facture fournisseur](#la-catégorie-dune-facture-fournisseur) · [Catégories de dépenses](#catégories-de-dépenses) · [Enregistrer une livraison](#enregistrer-une-livraison)
 
@@ -3136,13 +3189,13 @@ Les marchandises d’une commande sont arrivées ; vous voulez dire ce qui est a
 
 - **Des marchandises achetées et rapportées par vous-même** ne demandent pas de commande préalable : sous **Nouvelle commande**, choisissez le fournisseur, les articles et les quantités, puis touchez **Déjà là**. La commande est enregistrée et marquée comme envoyée, sans e-mail, et ce formulaire s’ouvre. Si vous le fermez, la commande attend sa livraison.
 - **Une commande que vous avez déjà passée**, par téléphone ou dans la boutique du fournisseur : terminez le formulaire par **Enregistrer et marquer comme envoyée**. La commande est enregistrée et marquée comme envoyée en une seule étape, sans e-mail, et sa page s’ouvre. Si le marquage échoue, le brouillon est conservé et la page dit pourquoi : touchez-y **Marquer comme envoyée**.
-- Une ligne d’une nouvelle commande commence avec l’unité, le prix et la TVA d’achat de l’article ; pour un fournisseur à l’étranger, vous choisissez la TVA. **Dernier prix payé** montre le prix de la dernière facture. Si vous changez le prix, **Retenir pour ce fournisseur** le garde pour la prochaine commande dès que celle-ci est envoyée.
+- Une ligne d’une nouvelle commande commence avec l’unité, le prix et la TVA d’achat de l’article ; pour un fournisseur à l’étranger, vous choisissez la TVA. **Dernier prix payé** montre le prix de la dernière facture. Si vous changez le prix, **Retenir pour ce fournisseur** le garde pour la prochaine commande dès que celle-ci est envoyée. Une entreprise non assujettie à la TVA ne se voit demander aucun taux : le prix d’une ligne est ce qu’elle paie, taxe comprise.
 - Est accepté ce qui est arrivé, moins ce qui est refusé. Les marchandises refusées n’entrent jamais en stock.
 - **Mettre les marchandises en stock** est activé quand l’entreprise tient en stock un article de la commande. Les marchandises vont à l’emplacement habituel de chaque article, au prix de la commande. Désactivez-le pour n’enregistrer que la livraison.
 - **Emplacement pour toute la livraison** envoie chaque ligne au même emplacement. Avec un seul emplacement, le champ n’apparaît pas.
 - Une commande dans une autre devise n’a pas de coût connu : saisissez le total dans votre devise, ou laissez-le.
 - Si la connexion se coupe pendant l’enregistrement, le formulaire dit que la livraison est peut-être enregistrée. Touchez **Vérifier** : la commande est relue.
-- La page de la commande montre chaque article une fois : ce qui est commandé, reçu, refusé et en stock, son prix et son total hors TVA. Touchez la quantité en stock pour voir où sont allées les marchandises.
+- La page de la commande montre chaque article une fois : ce qui est commandé, reçu, refusé et en stock, son prix et son total hors TVA, ou taxe comprise si l’entreprise n’est pas assujettie à la TVA. Touchez la quantité en stock pour voir où sont allées les marchandises.
 - Un brouillon n’a pas encore de numéro. Il indique le jour où il a été commencé, ses lignes et son total, pour distinguer deux brouillons.
 - Dès que des marchandises sont acceptées et qu’aucune facture ne nomme la commande, **Saisir la facture du fournisseur** ouvre la facture avec le fournisseur et la commande choisis.
 - Une facture enregistrée pour la commande figure sur sa page avec son numéro, son état et son montant, tout comme un avoir. Touchez-la pour l’ouvrir ; **Retour** ramène à la commande. Une facture retirée n’est pas nommée.
@@ -3221,6 +3274,75 @@ Vous voulez voir ce que l'espace doit encore, et enregistrer ce qui a été pay�
 - Enregistrer un paiement demande **Enregistrer les paiements aux membres** ; une compensation demande **Émettre les factures et rapprocher les paiements**.
 
 **Voir aussi:** [La page Trésorerie](#la-page-trésorerie)
+
+<!-- anchor: user.money.purchases.recurring -->
+### Coûts récurrents
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+L'entreprise paie régulièrement un fournisseur, pour l'internet ou une assurance, et vous voulez voir ce qui est attendu à chaque fois.
+
+**Étapes**
+
+1. Ouvrez [Achats](https://fdittgen-png.github.io/deskilo/#/money/purchases) et touchez [Coûts récurrents](https://fdittgen-png.github.io/deskilo/#/money/recurring-costs). La liste montre chaque contrat en cours avec son fournisseur, son prix et la prochaine date attendue. **Terminés** montre ceux qui sont finis.
+2. Touchez **Nouveau coût récurrent**. Aucune facture n'est nécessaire.
+3. Choisissez le **Fournisseur**, dites de quoi il s'agit, puis saisissez le **Montant** et le jour du premier paiement.
+4. Réglez la fréquence sous **Tous les**. Sous **Fin**, dites quand cela s'arrête : **Quand vous y mettez fin**, **Après un nombre de fois** ou **À une date**.
+5. Touchez **Programmer**.
+
+**Bon à savoir**
+
+- **Depuis l'endroit où vous êtes.** **Cela revient régulièrement** ouvre le même formulaire avec ce qui y est connu : sur la page d'un fournisseur, dans une facture fournisseur et sur une sortie d'argent de la banque. Une facture approuvée qu'un prélèvement a payée propose **Cela revient chaque mois**.
+- **Un premier jour dans le passé.** Le formulaire dit combien d'échéances passées seront attendues une fois enregistré. Vous rapprochez leurs factures ensuite.
+- **Un fournisseur avec un contrat en cours.** Depuis une facture, un prélèvement ou le fournisseur, DesKilo demande d'abord s'il s'agit de l'une de ses factures. Touchez le contrat pour la rapprocher, par exemple **Rapprocher de Internet, 24,99 €**, ou **Un autre** pour saisir un second contrat.
+- Les loyers ne figurent pas ici : voir [Le bail des locaux](#le-bail-des-locaux) et [Salles louées](#salles-louées). Ce que vous avancez vous-même et qui vous est remboursé est autre chose : voir [Dépenses programmées](#dépenses-programmées).
+- Il faut **Saisir les factures fournisseur**, et **Dépenses programmées** activé dans [Fonctionnalités](#un-interrupteur-de-fonctionnalité).
+
+**Voir aussi:** [Rapprocher les factures d'un coût récurrent](#rapprocher-les-factures-dun-coût-récurrent) · [Changer le prix d'un coût récurrent, ou y mettre fin](#changer-le-prix-dun-coût-récurrent-ou-y-mettre-fin)
+
+<!-- anchor: user.money.purchases.recurring-bills -->
+### Rapprocher les factures d'un coût récurrent
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Une facture ou un prélèvement est arrivé, et vous voulez qu'il prenne la place de ce que le contrat attendait.
+
+**Étapes**
+
+1. Ouvrez [Coûts récurrents](https://fdittgen-png.github.io/deskilo/#/money/recurring-costs) et touchez le contrat. Sous **Échéances**, chaque échéance est **Attendu**, **En partie rapproché** ou **Rapproché**.
+2. Touchez **Rapprocher une facture** sur une échéance. Choisissez la **Facture** et la **Ligne de la facture**, puis saisissez le **Montant couvert**.
+3. Si seul le prélèvement est là, ouvrez son mouvement dans [Relevés bancaires](https://fdittgen-png.github.io/deskilo/#/money/bank). Sous **Attendu par un contrat**, choisissez l'échéance qu'il paie, puis touchez **Saisir la facture du fournisseur**.
+4. Le formulaire nomme l'échéance. Une fois enregistrée, la facture part en approbation et est rapprochée de cette échéance.
+
+**Bon à savoir**
+
+- Une facture rapprochée remplace ce qui était attendu ; elle n'ajoute jamais un second coût.
+- **Ne pas rapprocher de cette échéance** dans le formulaire en fait une facture comme les autres.
+- Si la facture a été enregistrée sans être rapprochée, DesKilo le dit. Rapprochez-la sur la page du contrat.
+- Une facture qui diffère du prix et un rapprochement erroné se traitent comme pour un loyer : voir [Les échéances de loyer et les factures qui les règlent](#les-échéances-de-loyer-et-les-factures-qui-les-règlent).
+
+**Voir aussi:** [Remplir une facture fournisseur](#remplir-une-facture-fournisseur) · [Affecter les mouvements bancaires](#affecter-les-mouvements-bancaires)
+
+<!-- anchor: user.money.purchases.recurring-change -->
+### Changer le prix d'un coût récurrent, ou y mettre fin
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Le fournisseur facture un nouveau prix, ou le contrat est terminé.
+
+**Étapes**
+
+1. Ouvrez [Coûts récurrents](https://fdittgen-png.github.io/deskilo/#/money/recurring-costs) et touchez le contrat.
+2. Pour un autre prix, touchez **Nouveau prix**. Saisissez le **Montant** et, sous **Valable à partir du**, le premier jour. Le formulaire dit à partir de quelle échéance le prix compte. Touchez **Enregistrer le nouveau prix**.
+3. Pour arrêter le contrat, touchez **Terminer**, choisissez le **Dernier jour** et, si vous le souhaitez, un motif. Touchez de nouveau **Terminer**.
+
+**Bon à savoir**
+
+- Les échéances précédentes gardent leur prix. La page du contrat liste tous les prix sous **Prix**.
+- Une échéance déjà rapprochée d'une facture, ou qui a son propre prix, le garde : choisissez un jour plus tardif pour le nouveau prix.
+- Ce qui est attendu après le dernier jour disparaît. Les échéances rapprochées d'une facture restent.
+
+**Voir aussi:** [Coûts récurrents](#coûts-récurrents)
 
 <!-- anchor: user.money.purchases.lease -->
 ### Le bail des locaux
@@ -4212,6 +4334,8 @@ Appuyez sur **Ouvrir la caisse**, saisissez le **Fond de caisse** (ou, si votre 
 
 Un comptage qui diffère des espèces attendues ne se ferme qu'avec son motif, que la caisse demande : un des motifs de l'entreprise pour un **Écart de comptage**. Après la fermeture, la caisse indique ce qui était attendu, ce qui a été compté et l'écart. Les paiements par carte sans réponse sont listés à part et jamais comptés comme espèces. Un comptage fermé ne change jamais : l'argent retrouvé plus tard s'enregistre par **Entrée ou sortie d'espèces** dans la session suivante de la caisse.
 
+**Une deuxième personne pour un écart.** Sous **Deuxième personne pour un écart de caisse** dans les réglages, l'entreprise choisit **Jamais**, **Toujours** ou **Au-dessus de la limite**, avec le montant dans **Limite d’écart de caisse sans deuxième personne** ; le trop compte comme le manque. Une clôture qui en demande une est refusée, et rien n'en est gardé, jusqu'à ce qu'une autre personne qui peut voir les finances saisisse son code PIN ; le comptage et son motif restent tels que vous les avez saisis. La clôture et le rapport du jour nomment ensuite qui a approuvé, ou indiquent que la décision a été prise seul parce que personne d'autre ne le pouvait. L'argent retiré à la main avec **Entrée ou sortie d'espèces** a sa propre limite, **Plus grand retrait sans autorisation** : au-delà, seule une personne qui peut enregistrer des paiements sortants l'enregistre.
+
 **Ventes pas encore envoyées**. Les espèces que cet appareil a vendues hors ligne dans la session et pas encore envoyées ne sont pas dans les espèces attendues. La fermeture dit combien de ventes et combien d'espèces attendent sur cet appareil, et qu'un écart qu'elles expliquent est cet argent ; **Les envoyer maintenant** les envoie et relit les espèces attendues. Tant qu'elles attendent, seul un responsable ferme, avec **Clôturer quand même : les ventes restent sur cet appareil pour un responsable**. La fermeture ne parle que de cet appareil : un autre appareil de la session garde ses propres ventes et les envoie lui-même.
 
 **Motifs d'espèces**. Les motifs se gèrent dans **Données de base** › **Motifs d'espèces**, où une personne qui peut configurer les caisses les modifie. Chaque entreprise a **Monnaie**, **Dépense**, **Erreur de comptage** et **Autre**, nommés par l'application dans chaque langue. **Ajouter un motif** en crée un à vous avec son **Nom** (tel que vous le tapez) et ce pour quoi il est **Utilisé pour** : **Entrée**, **Sortie** ou un **Écart de comptage**. Un motif **Archivé** n'est plus proposé ; les mouvements enregistrés avec lui le gardent. Les motifs qu'une entreprise tapait en une liste sont devenus ses motifs une fois, ses propres mots tels qu'elle les avait tapés. Fonction **Motifs d'espèces** désactivée, la caisse propose les motifs tels quels, et aucun n'est modifié. Un motif peut aussi servir à un **Prix modifié** ou à un **Écart de comptage de stock** : **Geste commercial** et **Abîmé** viennent pour un prix modifié, et **Erreur de comptage** et **Autre** servent aussi au comptage de stock. Avec **Motifs de comptage de stock** activé, un comptage qui diffère en nomme un dans **Motif** à côté de ses mots.
@@ -4336,6 +4460,8 @@ Vous encaissez par carte au comptoir, ou une vente doit être corrigée après c
 **Encaisser par carte** demande le total au terminal ; la réponse du terminal décide de la vente : **Acceptée** la conclut, **Refusée** laisse le panier à payer autrement, et **Pas de réponse** laisse la vente sous **En attente d'une réponse de carte** dans les **Tickets de caisse** (ouverts par **Tickets** depuis la caisse), où la carte n'est jamais redemandée. Qui peut voir les finances enregistre ce que le terminal a affiché, et la vente est conclue une seule fois.
 
 Les **Tickets de caisse** listent ce que la caisse a fait. **Corriger cette vente** émet une correction comme un nouveau ticket qui cite l'original, pour la quantité de chaque ligne indiquée (au plus ce qu'il reste à la ligne) avec un **Motif**. **Rembourser** rend le montant d'une correction (au plus ce qu'elle crédite) et les articles repris sont enregistrés contre elle ; rien n'est jamais rendu deux fois.
+
+**Une deuxième personne pour un remboursement.** Votre entreprise peut demander que quelqu'un d'autre approuve l'argent rendu : sous **Deuxième personne pour un remboursement** dans les réglages, c'est **Jamais** (tant que personne ne choisit autre chose), **Toujours** ou **Au-dessus de la limite**, avec le montant dans **Limite de remboursement sans deuxième personne**. Compte tout ce qui a été rendu pour la même vente, toutes corrections comprises, et pour le paiement d'une facture repris, tout ce qui a été rendu à la caisse pour cette facture. La caisse ouvre alors l'approbation : choisissez qui approuve, et cette personne saisit son code PIN sur cet appareil. Le remboursement se poursuit aussitôt. **Annuler** laisse le remboursement ouvert avec tout ce que vous avez saisi. Seules les personnes qui peuvent enregistrer des paiements sortants sont proposées, et jamais vous-même ; après plusieurs codes PIN erronés, leurs approbations sont bloquées un moment. Si personne d'autre ne peut approuver, vous poursuivez seul, et le journal d'activité et la piste d'audit l'indiquent. Une caisse sans connexion ne rend pas d'argent : le remboursement attend qu'elle soit de nouveau en ligne.
 
 <!-- anchor: user.money.till-tags -->
 ### Les pièces étiquetées en caisse
@@ -7101,6 +7227,8 @@ Vous voulez que quelqu'un partage la propriété avec vous, ou la reprenne si vo
 
 Vous voulez fixer le prix de vos formules : ce que coûte un mois pour chaque part des jours, et ce que coûte une demi-journée en plus.
 
+**Sans places**, la page demande un seul montant : **Tarif mensuel**, ce qu'un membre paie chaque mois. Il n'y a alors ni parts ni niveaux d'abonnement. **Forfaits de jours** et le prix d'une demi-journée supplémentaire n'apparaissent que là où l'on réserve des places. Une entreprise qui a déjà plusieurs paliers garde son tableau.
+
 <p><img src="images/user-money-billing-fee-bands--bands.fr.b8fa17aa9.jpg" width="280"></p>
 
 **Étapes**
@@ -7108,7 +7236,7 @@ Vous voulez fixer le prix de vos formules : ce que coûte un mois pour chaque pa
 1. Ouvrez [Facturation](https://fdittgen-png.github.io/deskilo/#/billing) depuis le menu.
 2. Sous **Paliers tarifaires**, le tableau montre la plage, l'abonnement mensuel et le dépassement de chaque palier. Touchez un palier pour régler **Jusqu'à %**, **Abonnement mensuel** et **Dépassement** à côté du tableau, puis touchez **Appliquer**.
 3. Touchez **Ajouter un palier** pour scinder le dernier palier. Pour retirer un palier, ouvrez-le et touchez **Supprimer le palier**.
-4. Choisissez le **Taux de TVA** auquel le tarif est taxé. Il est enregistré avec la page.
+4. Si vous facturez la TVA, choisissez le **Taux de TVA** auquel le tarif est taxé. Il est enregistré avec la page. Une entreprise non assujettie à la TVA n'est interrogée sur aucun taux, nulle part.
 5. Touchez **Enregistrer** pour enregistrer les paliers.
 
 **Bon à savoir**
@@ -7152,6 +7280,7 @@ Vous voulez choisir les pourcentages que vous proposez quand vous donnez une for
 
 **Bon à savoir**
 
+- Une entreprise sans places, où tout le monde paie la même chose, n'a pas de niveaux : elle fixe un seul [Tarif mensuel](#paliers-tarifaires).
 - Les niveaux que vous retenez sont ceux proposés dans l'[Abonnement](#labonnement-dun-membre) d'un membre.
 - Pour retirer un niveau que vous avez ajouté, ouvrez-le et touchez **Retirer le niveau**.
 
@@ -7184,6 +7313,7 @@ Vous voulez vendre des blocs de jours aux membres qui épuisent leur quota.
 
 **Bon à savoir**
 
+- **Forfaits de jours** n'apparaît que là où l'on réserve des places.
 - Les membres dont la règle est **Exiger l'achat d'un forfait** achètent ceux-ci quand leurs jours sont épuisés.
 - Un forfait déjà vendu conserve son prix, ses jours et son taux. Pour les changer, désactivez-le et ajoutez-en un nouveau.
 
@@ -7201,7 +7331,7 @@ Vous voulez ajouter un bloc de jours à votre grille de prix.
 **Étapes**
 
 1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/billing), sous **Forfaits de jours**, touchez **Ajouter un forfait**. Saisissez le nom, les jours et le prix.
-2. Choisissez son **Taux de TVA**.
+2. Si vous facturez la TVA, choisissez son **Taux de TVA**.
 3. Touchez **Ajouter un forfait** pour l'ajouter.
 
 **Bon à savoir**
@@ -7417,7 +7547,7 @@ Vous payez quelque chose qui revient, comme internet ou l'électricité. Vous la
 - Une nouvelle programmation est **En attente de validation** jusqu'à ce que les validateurs la confirment, puis **Active**. Elle peut aussi finir **Rejetée** ou **Terminée**.
 - Chaque échéance vous est ensuite présentée avant de compter : confirmez-la au montant validé, ou à un autre montant avec une explication, qui est validé à nouveau.
 - Touchez **Terminer cette programmation** pour en arrêter une. Les programmations terminées sont listées sous **Terminées et refusées**.
-- Une facture que l'entreprise a payée par un prélèvement bancaire, une fois approuvée, propose **Cela revient chaque mois** dans son détail : ce formulaire s'ouvre avec **L'entreprise paie le fournisseur** choisi, et le fournisseur, le montant et le jour proposés, chaque mois à partir d'un mois après le prélèvement. L'offre n'est plus montrée dès que ce fournisseur a un contrat de ce montant.
+- Si vous pouvez saisir les factures fournisseur, le formulaire demande **Qui paie**. **Je l'avance et suis remboursé** est la programmation décrite ici. **L'entreprise paie le fournisseur** crée à la place un contrat de l'entreprise, que personne ne valide et dont les factures sont approuvées : voir [Coûts récurrents](#coûts-récurrents).
 - La fonctionnalité doit être activée dans [Fonctionnalités](#un-interrupteur-de-fonctionnalité).
 
 **Voir aussi:** [Règles de validation](#règles-de-validation-domaine-par-domaine)
@@ -7485,10 +7615,9 @@ Vous voulez savoir, avant de vous y fier, quelles factures DesKilo émet lui-mê
 
 | Situation | Dans l'application | Hors de l'application |
 |---|---|---|
-| Un espace dans l'Union européenne, au Royaume-Uni, en Suisse ou au Canada, assujetti à la TVA ou hors du champ de la TVA | Factures émises, numérotées, envoyées et suivies | — |
+| Un espace dans l'Union européenne, au Royaume-Uni, en Suisse ou au Canada, qu'il facture la TVA ou non | Factures émises, numérotées, envoyées et suivies | — |
 | Un poste, un bureau ou une salle, quel que soit le client, même à l'étranger | Émis avec votre TVA : le lieu de la prestation est le bâtiment | — |
 | Un espace dans un autre pays | Réservations, relevés et paiements | Les factures, avec votre comptable |
-| Le régime d'exonération de TVA | — | Les factures, avec votre comptable |
 | Autoliquidation, export, acheteur exonéré | Enregistré sur le membre | Les factures, avec votre comptable |
 | Facturation électronique | Le fichier EN 16931, déposé sur la plateforme que vous configurez | Le choix de la plateforme et ce que le dispositif national vous demande |
 | Comptabilité | Des exports reconstruits à partir des factures et des paiements | Le grand livre, la clôture et les comptes |
@@ -7903,7 +8032,7 @@ Votre numéro d'identification à la TVA figure sur vos factures et vos factures
 
 **Bon à savoir**
 
-- Le champ apparaît pour les régimes exonéré et assujetti. Hors du champ de la TVA, il est remplacé par le numéro d'immatriculation.
+- Le champ se trouve à côté du numéro d'immatriculation, quelle que soit votre réponse sur la TVA. Hors du champ de la TVA, c'est le numéro d'immatriculation qui vous identifie.
 - Vos membres ont leur propre numéro de TVA dans leurs réglages, pour leurs documents.
 
 **Voir aussi:** [Numéro d'immatriculation](#numéro-dimmatriculation)
@@ -7920,13 +8049,14 @@ Quand aucune TVA n'est facturée, la loi exige généralement que le motif soit 
 **Étapes**
 
 1. Ouvrez [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity).
-2. Saisissez le fondement juridique dans **Motif de non-application de la TVA**, par exemple « TVA non applicable, art. 293 B du CGI ».
-3. Touchez **Enregistrer**.
+2. Sous **Facturez-vous la TVA ?**, lisez la phrase que vos factures impriment. L'app la tire de votre réponse et de votre pays.
+3. Pour un autre motif, touchez **Utiliser un autre texte** et saisissez-le dans **Motif de non-application de la TVA**.
+4. Touchez **Enregistrer**.
 
 **Bon à savoir**
 
-- L'app ne peut pas savoir quel fondement s'applique à vous. Prenez la formulation exacte auprès de votre comptable.
-- La formulation est imprimée sur la facture. Pour l'instant, l'app n'émet pas elle-même de factures sous le régime d'exonération : elles sont émises hors de l'app avec votre comptable.
+- L'app propose la phrase habituelle. Votre comptable confirme que c'est bien celle qui s'applique à vous.
+- La phrase est imprimée sur chaque facture sans TVA, y compris celles d'une petite entreprise. L'app émet elle-même ces factures.
 
 **Voir aussi:** [Régime de TVA](#régime-de-tva)
 
@@ -7941,13 +8071,13 @@ Si vous êtes hors du champ de la TVA, votre numéro d'immatriculation vous iden
 
 **Étapes**
 
-1. Réglez **Régime de TVA** sur **Hors du champ de la TVA**.
+1. Sous **Facturez-vous la TVA ?**, choisissez **Notre activité est hors du champ de la TVA (association, organisme public)**.
 2. Saisissez le numéro dans **Numéro d'immatriculation**.
 3. Touchez **Enregistrer**.
 
 **Bon à savoir**
 
-- Sous les autres régimes, ce champ est remplacé par le numéro de TVA.
+- Le champ se trouve à côté du numéro de TVA, quelle que soit votre réponse sur la TVA.
 - Une association utilise en général son immatriculation (par exemple le RNA, ou le SIRET s'il est attribué).
 
 **Voir aussi:** [Registre du commerce](#registre-du-commerce-rcs)

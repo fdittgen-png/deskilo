@@ -42,6 +42,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/mock_providers.dart';
 import '../helpers/reserve_view.dart';
+import '../helpers/screens/onboarding_flow.dart';
 
 /// Every workspace id reads the same sources: the one clean space under test.
 class _OneSpace extends MapBase<String, DemoSetupSources> {
@@ -101,7 +102,7 @@ class _Space {
 
   /// The app, started over this space's repositories.
   Widget app() => ProviderScope(
-    overrides: standardTestOverrides(
+    overrides: [...standardTestOverrides(
       workspace: workspace,
       floorPlan: plan,
       reservations: reservations,
@@ -110,7 +111,7 @@ class _Space {
       localSetup: setup,
       activeWorkspace: activeWorkspace,
       defaultWorkspace: defaultWorkspace,
-    ),
+    ), kindsOfServer],
     child: const DeskiloApp(),
   );
 }
@@ -159,6 +160,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('onboarding-use-suggested')));
     await tester.pumpAndSettle();
+    await goToConfirm(tester);
     await tester.ensureVisible(find.text('Create workspace'));
     await tester.tap(find.text('Create workspace'));
     await tester.pumpAndSettle();

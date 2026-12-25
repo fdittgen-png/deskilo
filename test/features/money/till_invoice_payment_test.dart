@@ -55,7 +55,7 @@ class _Port implements TillInvoicePaymentPort {
   }
 
   @override
-  Future<TillInvoicePaid> reverse(String workspaceId, {required String requestId, required String? sessionId, required String receiptId}) async {
+  Future<TillInvoicePaid> reverse(String workspaceId, {required String requestId, required String? sessionId, required String receiptId, String? approvalId}) async {
     calls.add({'ws': workspaceId, 'req': requestId, 'session': sessionId, 'reverse': receiptId});
     if (error case final e?) throw e;
     return const TillInvoicePaid(receiptId: 'r2', number: 'T-8', dueAfterMinor: 3000);

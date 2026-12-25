@@ -268,20 +268,15 @@ Le han dado un identificador de espacio, un código QR o un mensaje de invitaci�
 
 **Público:** Todos
 
-Usted dirige una comunidad y quiere un espacio propio. Se convierte en su propietario de inmediato.
+Usted lleva un pequeño negocio o dirige una comunidad y quiere un espacio propio. Se convierte en su propietario de inmediato. La aplicación pregunta una cosa por pantalla: el nombre, el lugar, a qué se dedica, cómo trabaja, su plano si se reservan plazas con usted, y lo muestra todo una última vez antes de crear nada.
 
 <p><img src="images/user-start-create.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
-1. Abra [Crear un espacio](https://fdittgen-png.github.io/deskilo/#/onboarding) desde **Crear un espacio** en [Yo](https://fdittgen-png.github.io/deskilo/#/me).
-2. Escriba un **Nombre del espacio** y toque **Siguiente**. **Usar los ajustes propuestos** salta directamente al último paso.
-3. En **Dónde**, elija el **País**; la **Moneda** y la **Zona horaria** lo siguen, y usted puede cambiarlas.
-4. En la misma pantalla, en **Qué crear**, elija **Un espacio de prueba**, **Un espacio real** o **Un par vinculado de prueba y real**.
-5. En **Partir de**, elija **Espacio vacío** para dibujar su propio plano, o una plantilla ya preparada.
-6. En **Confirmar**, lea lo que se va a crear y toque **Crear espacio**.
-
-<p><img src="images/user-start-create--where.es.b8fa17aa9.jpg" width="280"></p>
+1. Abra [Crear un espacio](https://fdittgen-png.github.io/deskilo/#/onboarding) desde **Crear un negocio** en [Yo](https://fdittgen-png.github.io/deskilo/#/me).
+2. Responda a cada pantalla y toque **Siguiente**. Las partes de abajo dicen qué pregunta cada una; **Atrás** conserva lo que ha introducido.
+3. En la última pantalla, lea lo que se va a crear y toque **Crear espacio**.
 
 **Conviene saber**
 
@@ -291,6 +286,61 @@ Usted dirige una comunidad y quiere un espacio propio. Se convierte en su propie
 - El nuevo espacio se abre en cuanto existe. Su configuración se explica en los capítulos para propietarios.
 
 **Véase también:** [Configurar un negocio con la guía de configuración de la aplicación](#configurar-un-negocio-con-la-guía-de-configuración-de-la-aplicación) · [El ID del espacio](#el-id-del-espacio)
+
+<!-- anchor: user.start.create.name -->
+#### Nombre
+
+Escriba el **Nombre del espacio**. **Usar los ajustes propuestos** conserva el país, la moneda y la zona horaria que propone la aplicación y lleva directamente a **¿A qué se dedica?**: eso solo puede responderlo usted.
+
+<!-- anchor: user.start.create.where -->
+#### Dónde
+
+Elija el **País**; la **Moneda** y la **Zona horaria** lo siguen, y usted puede cambiarlas. En **Qué crear**, elija **Un espacio de prueba**, **Un espacio real** o **Un par vinculado de prueba y real**.
+
+<p><img src="images/user-start-create--where.es.b8fa17aa9.jpg" width="280"></p>
+
+<!-- anchor: user.start.create.kind -->
+#### ¿A qué se dedica?
+
+Elija la actividad que mejor le describe. Una tienda indica también de qué tipo es. Si hace más de una cosa, abra **También hacemos …** y marque las demás: cada una trae sus propias preguntas.
+
+<!-- image: user-start-kind -->
+
+<!-- anchor: user.start.create.work -->
+#### ¿Cómo trabaja?
+
+Las preguntas vienen rellenadas con lo habitual para su actividad. Cambie lo que sea diferente. La tabla dice qué se pregunta a cada actividad; **Cobra IVA** se pregunta a todas, en un país que tiene IVA.
+
+<!-- image: user-start-work -->
+
+| Actividad | Qué se le pregunta, además del IVA |
+|---|---|
+| Espacio de coworking | Ofrece clases o citas · Emite facturas · Los miembros le deben dinero (alquiler, bonos, extras) · Vende en el mostrador |
+| Estudio | Se reservan plazas con usted · Emite facturas · Los miembros le deben dinero (alquiler, bonos, extras) · Vende en el mostrador |
+| Consulta | Nada más |
+| Salón | Emite facturas · Vende en el mostrador · Tiene mercancía en existencias |
+| Profesional independiente | Ofrece clases o citas · Hace presupuestos · Recibe pedidos · Lleva proyectos para clientes |
+| Tienda | Emite facturas · Vende en el mostrador · Hace presupuestos · Recibe pedidos · Tiene mercancía en existencias |
+| Empresa de servicios | Ofrece clases o citas · Hace presupuestos · Recibe pedidos · Lleva proyectos para clientes · Tiene mercancía en existencias |
+| Asociación | Ofrece clases o citas · Emite facturas · Los miembros le deben dinero (alquiler, bonos, extras) · Vende en el mostrador |
+
+**Vende en el mostrador** solo se pregunta en un país cuyas normas de caja conoce la aplicación. Cuando no queda nada que preguntar, esta pantalla no aparece.
+
+Si responde que sí a **Cobra IVA**, el tipo habitual de su país pasa a ser el suyo. Si responde que no, empieza como pequeña empresa por debajo del límite de su país, una asociación como fuera del IVA, y sus facturas imprimen la frase de ese motivo. El paso **Identidad legal** de la [guía de configuración](#configurar-un-negocio-con-la-guía-de-configuración-de-la-aplicación) le muestra la frase antes de la primera factura y le permite dar otro motivo.
+
+<!-- anchor: user.start.create.plan -->
+#### Su plano
+
+Esta pantalla solo aparece donde se reservan plazas: en un espacio de coworking y en un negocio que responde que sí a **Se reservan plazas con usted**. Cada plano es una imagen. **Plano vacío** va primero y es el que está elegido; toque otro plano para partir de él. **Ver el contenido** muestra lo que trae un plano.
+
+<!-- image: user-start-plan -->
+
+<!-- anchor: user.start.create.confirm -->
+#### Confirmar
+
+Lea el nombre, el lugar, la actividad, su respuesta sobre el IVA, el plano y las listas **Se activa** y **Sigue desactivado**. **Cambiar**, junto al nombre, el lugar o la actividad, le lleva de vuelta a esa pantalla, y **Siguiente** le trae de nuevo aquí. No se crea nada hasta que toque **Crear espacio**.
+
+<!-- image: user-start-confirm -->
 
 <!-- anchor: user.start.find -->
 ### Buscar un espacio
@@ -333,7 +383,7 @@ Usted quiere un único lugar que muestre quién es y todos los espacios a los qu
 1. Abra [Yo](https://fdittgen-png.github.io/deskilo/#/me). Si debe dinero en algún sitio, una tarjeta en la parte superior dice **Por pagar** y abre sus finanzas.
 2. Busque su espacio en **Mis espacios**. Un espacio real tiene un botón **Abrir espacio**; un espacio con gemelo de prueba tiene además **Espacio de prueba**.
 3. Toque el botón para entrar. La pantalla se llena con el color, el motivo y el logotipo del espacio, y después el espacio se abre.
-4. Toque **Unirse con un código** o **Crear un espacio**, debajo de la lista, para añadir otro.
+4. Toque **Unirse con un código** o **Crear un negocio**, debajo de la lista, para añadir otro.
 
 <p><img src="images/user-me-home--card.es.b8fa17aa9.jpg" width="280"></p>
 
@@ -2591,6 +2641,7 @@ En este capítulo:
 - [Avisos financieros](#avisos-financieros), [informes](#informes-vista-rápida-descarga-compartir) y [sus precios negociados](#sus-precios-negociados)
 - [Abra un documento](#abra-un-documento-de-la-biblioteca) de la biblioteca
 - [Envíe un gasto](#envíe-un-gasto) y [apruebe o rechace uno](#apruebe-o-rechace-un-gasto)
+- [Costes recurrentes](#costes-recurrentes): lo que la empresa paga con regularidad a sus proveedores
 - [Cómo se muestran los importes](#cómo-se-muestran-los-importes) y [sus finanzas en todos sus espacios](#sus-finanzas-en-todos-sus-espacios)
 - Para administradores de facturación: [La facturación de un vistazo](#la-facturación-de-un-vistazo)
 
@@ -2865,7 +2916,7 @@ Ha pagado algo para el espacio y quiere que el espacio se lo reembolse.
 - Verá «Gasto enviado — a la espera de aprobación». El gasto solo cuenta una vez confirmado.
 - Un suministro confirmado pasa al catálogo como servicio: los miembros que lo usan lo pagan.
 - En un espacio sujeto a IVA con **IVA soportado** activado, elija el **IVA de este gasto** y la **Parte deducible (%)** — 100 % salvo que parte del gasto sea privada o sirva a una actividad exenta. Una vez aprobado el gasto, su IVA deducible se resta en la declaración del IVA del mes de la aprobación. Active **Un bien de inversión** para un equipo que el espacio conserva y amortiza: su IVA se declara en su propia línea (casillas 30/31 del Modelo 303). Un gasto programado pregunta lo mismo una vez, y cada vencimiento lo lleva.
-- Los costes recurrentes tienen su propia puerta, **Gastos programados**, junto a este botón.
+- Lo que usted adelanta con regularidad tiene su propia puerta, **Gastos programados**, junto a este botón. Lo que la empresa paga con regularidad a un proveedor se introduce en [Costes recurrentes](#costes-recurrentes).
 
 **Véase también:** [Apruebe o rechace un gasto](#apruebe-o-rechace-un-gasto)
 
@@ -2997,7 +3048,7 @@ Compró algo para el espacio, o un proveedor envió una factura, y quiere regist
 **Conviene saber**
 
 - Sin el derecho a registrar facturas de proveedor, la pregunta se omite y se abre el formulario de gasto.
-- Los demás botones de la página abren **Proveedores**, **Compras** (la lista de documentos de compra), el arrendamiento, el equipamiento y las salas alquiladas, cada uno cuando el espacio lo usa.
+- Los demás botones de la página abren **Proveedores**, **Compras** (la lista de documentos de compra), los [costes recurrentes](#costes-recurrentes), el arrendamiento, el equipamiento y las salas alquiladas, cada uno cuando el espacio lo usa.
 - **Compras** lista las facturas de proveedor y los justificantes que los miembros pagaron para el espacio, un documento cada uno. Las pestañas son **Documentos** y **Por pagar**.
 
 **Véase también:** [Envíe un gasto](#envíe-un-gasto) · [Una factura de proveedor, del registro a la aprobación](#una-factura-de-proveedor-del-registro-a-la-aprobación)
@@ -3093,6 +3144,8 @@ Tiene delante el papel del proveedor y quiere registrar lo que cobra y el IVA qu
 - **El pedido.** Los importes parten de lo que la mercancía aceptada deja por facturar, descontadas las facturas anteriores; mientras no se haya aceptado nada, del total del pedido. Corríjalos según el papel. Las líneas que usted ya había escrito siguen junto a las del pedido: elimine lo que se cobraría dos veces. En **Comparación con el pedido**, una línea que factura más de lo aceptado ofrece **Tomar la cantidad aceptada**.
 - **El vencimiento** se calcula con la fecha de la factura y el plazo de pago del proveedor o, si no lo hay, el plazo habitual de la empresa. Un día que introduzca usted se queda.
 - Una empresa sin IVA no ve tipo, ni parte, ni total de IVA.
+- **Los días de una factura.** Desde un cargo bancario, el formulario dice cuándo pagó el banco, por ejemplo **Pagada el 3 de enero de 2027, por el banco**. Esa no es todavía la fecha de la factura: introduzca la **Fecha de la factura** o toque **La factura tiene la misma fecha**. Sin su fecha, la factura queda como borrador; mientras tanto puede anotar cuándo llegó en **Recibida el**.
+- **Esto se repite regularmente** convierte una factura en un coste recurrente de su proveedor: véase [Costes recurrentes](#costes-recurrentes).
 
 **Véase también:** [La categoría de una factura de proveedor](#la-categoría-de-una-factura-de-proveedor) · [Categorías de gastos](#categorías-de-gastos) · [Registrar una entrega](#registrar-una-entrega)
 
@@ -3136,13 +3189,13 @@ La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en
 
 - **La mercancía que usted mismo compró y trajo** no necesita un pedido previo: en **Nuevo pedido** elija el proveedor, los artículos y las cantidades, y toque **Ya está aquí**. El pedido se guarda y se marca como enviado, sin correo, y se abre este formulario. Si lo cierra, el pedido espera su entrega.
 - **Un pedido que usted ya ha hecho**, por teléfono o en la tienda del proveedor: termine el formulario con **Guardar y marcar como enviado**. El pedido se guarda y se marca como enviado en un solo paso, sin correo, y se abre su página. Si no se puede marcar, el borrador se conserva y la página dice por qué: toque allí **Marcar como enviado**.
-- Una línea de un pedido nuevo empieza con la unidad, el precio y el IVA con que se compra el artículo; con un proveedor extranjero, el IVA lo elige usted. **Último pago** muestra el precio de la última factura. Si cambia el precio, **Recordar para este proveedor** lo guarda para el próximo pedido en cuanto este se envía.
+- Una línea de un pedido nuevo empieza con la unidad, el precio y el IVA con que se compra el artículo; con un proveedor extranjero, el IVA lo elige usted. **Último pago** muestra el precio de la última factura. Si cambia el precio, **Recordar para este proveedor** lo guarda para el próximo pedido en cuanto este se envía. A una empresa no registrada a efectos del IVA no se le pide ningún tipo: el precio de una línea es lo que paga, impuestos incluidos.
 - Se acepta lo que llegó menos lo rechazado. La mercancía rechazada nunca entra en existencias.
 - **Poner la mercancía en existencias** está activado cuando el negocio lleva en existencias un artículo del pedido. La mercancía va al lugar habitual de cada artículo, al precio del pedido. Desactívelo para registrar solo la entrega.
 - **Lugar para toda la entrega** envía cada línea a un mismo lugar. Con un solo lugar, el campo no aparece.
 - Un pedido en otra moneda no tiene coste conocido: introduzca el total en su moneda, o déjelo.
 - Si se corta la conexión al guardar, el formulario dice que la entrega puede estar guardada. Toque **Comprobar**: el pedido se lee de nuevo.
-- La página del pedido muestra cada artículo una vez: lo pedido, lo recibido, lo rechazado y lo que está en existencias, su precio y su total sin IVA. Toque la cantidad en existencias para ver adónde fue la mercancía.
+- La página del pedido muestra cada artículo una vez: lo pedido, lo recibido, lo rechazado y lo que está en existencias, su precio y su total sin IVA, o con impuestos si la empresa no está registrada a efectos del IVA. Toque la cantidad en existencias para ver adónde fue la mercancía.
 - Un borrador aún no tiene número. Indica el día en que se empezó, sus líneas y su total, para distinguir dos borradores.
 - Cuando se ha aceptado mercancía y ninguna factura nombra el pedido, **Registrar la factura del proveedor** abre la factura con el proveedor y el pedido elegidos.
 - Una factura registrada para el pedido figura en su página con su número, su estado y su importe, igual que un abono. Tóquela para abrirla; **Atrás** vuelve al pedido. Una factura retirada no se nombra.
@@ -3221,6 +3274,75 @@ Quiere ver lo que el espacio todavía debe y registrar lo que se pagó.
 - Registrar un pago requiere **Registrar pagos a miembros**; una compensación requiere **Emitir facturas y conciliar pagos**.
 
 **Véase también:** [La página Tesorería](#la-página-tesorería)
+
+<!-- anchor: user.money.purchases.recurring -->
+### Costes recurrentes
+
+**Público:** Propietario · Administrador/a con el permiso
+
+La empresa paga con regularidad a un proveedor, por internet o un seguro, y usted quiere ver qué se espera cada vez.
+
+**Pasos**
+
+1. Abra [Compras](https://fdittgen-png.github.io/deskilo/#/money/purchases) y toque [Costes recurrentes](https://fdittgen-png.github.io/deskilo/#/money/recurring-costs). La lista muestra cada contrato en curso con su proveedor, su precio y el próximo día previsto. **Terminados** muestra los que ya acabaron.
+2. Toque **Nuevo coste recurrente**. No necesita ninguna factura.
+3. Elija el **Proveedor**, diga de qué se trata e introduzca el **Importe** y el día del primer pago.
+4. Indique cada cuánto se repite en **Cada**. En **Termina** diga cuándo acaba: **Cuando lo termine**, **Tras un número de veces** o **En un día concreto**.
+5. Toque **Programar**.
+
+**Conviene saber**
+
+- **Desde donde esté.** **Esto se repite regularmente** abre el mismo formulario con lo que allí se sabe: en la página de un proveedor, en una factura de proveedor y en una salida de dinero del banco. Una factura aprobada que pagó un cargo bancario ofrece **Esto se repite cada mes**.
+- **Un primer día en el pasado.** El formulario dice cuántos periodos pasados se esperarán al guardar. Sus facturas las asigna después.
+- **Un proveedor con un contrato en curso.** Desde una factura, un cargo o el proveedor, DesKilo pregunta primero si es una de sus facturas. Toque el contrato para asignarla, por ejemplo **Asignar a Internet, 24,99 €**, u **Otro distinto** para introducir un segundo contrato.
+- Los alquileres no figuran aquí: véase [El contrato de alquiler del local](#el-contrato-de-alquiler-del-local) y [Salas alquiladas](#salas-alquiladas). Lo que usted adelanta y le reembolsan es otra cosa: véase [Gastos programados](#gastos-programados).
+- Hace falta **Registrar facturas de proveedor**, y **Gastos programados** activado en [Funciones](#un-interruptor-de-función).
+
+**Véase también:** [Asignar las facturas de un coste recurrente](#asignar-las-facturas-de-un-coste-recurrente) · [Cambiar el precio de un coste recurrente o terminarlo](#cambiar-el-precio-de-un-coste-recurrente-o-terminarlo)
+
+<!-- anchor: user.money.purchases.recurring-bills -->
+### Asignar las facturas de un coste recurrente
+
+**Público:** Propietario · Administrador/a con el permiso
+
+Ha llegado una factura o un cargo bancario y quiere que ocupe el lugar de lo que el contrato esperaba.
+
+**Pasos**
+
+1. Abra [Costes recurrentes](https://fdittgen-png.github.io/deskilo/#/money/recurring-costs) y toque el contrato. En **Vencimientos** cada periodo está **Esperado**, **Parcialmente conciliado** o **Conciliado**.
+2. Toque **Conciliar una factura** en un periodo. Elija la **Factura** y la **Línea de la factura**, e introduzca el **Importe cubierto**.
+3. Si solo está el cargo bancario, abra su movimiento en [Extractos bancarios](https://fdittgen-png.github.io/deskilo/#/money/bank). En **Previsto por un contrato** elija el periodo que paga y toque **Registrar la factura del proveedor**.
+4. El formulario nombra el periodo. Al guardarla, la factura pasa a aprobación y se asigna a ese periodo.
+
+**Conviene saber**
+
+- Una factura asignada sustituye lo que se esperaba; nunca añade un segundo coste.
+- **No asignar a este periodo** en el formulario la convierte en una factura como las demás.
+- Si la factura se guardó pero no se asignó, DesKilo lo dice. Asígnela en la página del contrato.
+- Una factura que difiere del precio y una asignación errónea se tratan como en un alquiler: véase [Los vencimientos de renta y las facturas que los cubren](#los-vencimientos-de-renta-y-las-facturas-que-los-cubren).
+
+**Véase también:** [Rellenar una factura de proveedor](#rellenar-una-factura-de-proveedor) · [Asignar los movimientos bancarios](#asignar-los-movimientos-bancarios)
+
+<!-- anchor: user.money.purchases.recurring-change -->
+### Cambiar el precio de un coste recurrente o terminarlo
+
+**Público:** Propietario · Administrador/a con el permiso
+
+El proveedor cobra un precio nuevo, o el contrato ha acabado.
+
+**Pasos**
+
+1. Abra [Costes recurrentes](https://fdittgen-png.github.io/deskilo/#/money/recurring-costs) y toque el contrato.
+2. Para otro precio, toque **Nuevo precio**. Introduzca el **Importe** y, en **Válido desde**, el primer día. El formulario dice desde qué periodo cuenta el precio. Toque **Guardar el nuevo precio**.
+3. Para acabar el contrato, toque **Terminar**, elija el **Último día** y, si quiere, un motivo. Toque **Terminar** otra vez.
+
+**Conviene saber**
+
+- Los periodos anteriores conservan su precio. La página del contrato muestra todos los precios en **Precios**.
+- Un periodo ya asignado a una factura, o con un precio propio, lo conserva: elija un día posterior para el nuevo precio.
+- Lo que se espera después del último día desaparece. Los periodos asignados a una factura se quedan.
+
+**Véase también:** [Costes recurrentes](#costes-recurrentes)
 
 <!-- anchor: user.money.purchases.lease -->
 ### El contrato de alquiler del local
@@ -4212,6 +4334,8 @@ Pulse **Abrir la caja**, escriba el **Fondo del cajón** (o, si su negocio cuent
 
 Un recuento que difiere del efectivo esperado solo se cierra con su motivo, que la caja pide: uno de los motivos del negocio para una **Diferencia de recuento**. Tras el cierre, la caja dice lo esperado, lo contado y la diferencia. Los pagos con tarjeta sin respuesta se listan aparte y nunca cuentan como efectivo. Un recuento cerrado nunca cambia: el dinero encontrado después se registra con **Entrada o salida de efectivo** en la siguiente sesión de la caja.
 
+**Una segunda persona para una diferencia.** En **Segunda persona para una diferencia de caja**, en los ajustes, el negocio elige **Nunca**, **Siempre** o **Por encima del límite**, con el importe en **Límite de diferencia de caja sin segunda persona**; de más cuenta igual que de menos. Un cierre que la necesita se rechaza, y no se guarda nada de él, hasta que otra persona que puede ver las finanzas introduce su PIN; el recuento y su motivo quedan como los introdujo. El cierre y el informe del día indican después quién aprobó, o que se decidió a solas porque nadie más podía. El efectivo sacado a mano con **Entrada o salida de efectivo** tiene su propio límite, **Mayor salida sin autorización**: por encima, solo lo registra quien puede registrar pagos salientes.
+
 **Ventas aún no enviadas**. El efectivo que este dispositivo vendió sin conexión en la sesión y aún no envió no está en el efectivo esperado. El cierre dice cuántas ventas y cuánto efectivo esperan en este dispositivo, y que una diferencia que explican es ese dinero; **Enviarlas ahora** las envía y vuelve a leer el efectivo esperado. Mientras esperan, solo un responsable cierra, con **Cerrar de todos modos: las ventas quedan en este dispositivo para un responsable**. El cierre habla solo de este dispositivo: otro dispositivo de la sesión guarda sus propias ventas y las envía él mismo.
 
 **Motivos de efectivo**. Los motivos se gestionan en **Datos maestros** › **Motivos de efectivo**, donde los edita quien puede configurar las cajas. Cada negocio tiene **Cambio**, **Gasto**, **Error de recuento** y **Otro**, nombrados por la aplicación en cada idioma. **Añadir un motivo** crea uno propio con su **Nombre** (tal como lo escribe) y para qué **Se usa para**: **Entrada**, **Salida** o una **Diferencia de recuento**. Un motivo **Archivado** ya no se ofrece; los movimientos registrados con él lo conservan. Los motivos que un negocio escribía como una lista pasaron a ser sus motivos una vez, sus propias palabras tal como las escribió. Con la función **Motivos de efectivo** desactivada, la caja sigue ofreciendo los motivos tal como están, y ninguno se edita. Un motivo también puede servir para un **Precio cambiado** o una **Diferencia de recuento de stock**: **Gesto comercial** y **Dañado** vienen para un precio cambiado, y **Error de recuento** y **Otro** sirven también al recuento de stock. Con **Motivos de recuento de stock** activado, un recuento que difiere nombra uno en **Motivo** junto a sus palabras.
@@ -4336,6 +4460,8 @@ Cobra con tarjeta en el mostrador, o una venta debe corregirse después, y quier
 **Cobrar con tarjeta** pide el total al terminal; la respuesta del terminal decide la venta: **Aceptada** la completa, **Rechazada** deja la cesta para pagarla de otro modo y **Sin respuesta** deja la venta en **A la espera de una respuesta de tarjeta** dentro de **Tickets de caja** (se abre con **Tickets** desde la caja), donde la tarjeta no se vuelve a pedir. Quien puede ver las finanzas registra lo que mostró el terminal y la venta se completa una sola vez.
 
 **Tickets de caja** lista lo que hizo la caja. **Corregir esta venta** emite una corrección como un ticket nuevo que cita el original, por la cantidad de cada línea indicada (como máximo lo que le queda a la línea) con un **Motivo**. **Devolver dinero** devuelve el importe de una corrección (como máximo lo que abona) y los artículos devueltos se registran contra ella; nada se devuelve dos veces.
+
+**Una segunda persona para un reembolso.** Su negocio puede pedir que otra persona apruebe el dinero devuelto: en **Segunda persona para un reembolso**, en los ajustes, está **Nunca** (mientras nadie elija otra cosa), **Siempre** o **Por encima del límite**, con el importe en **Límite de reembolso sin segunda persona**. Cuenta todo lo devuelto por la misma venta, con todas sus correcciones, y para el pago de una factura devuelto, todo lo devuelto en la caja por esa factura. La caja abre entonces la aprobación: elija quién aprueba, y esa persona introduce su PIN en este dispositivo. El reembolso continúa enseguida. **Cancelar** deja el reembolso abierto con todo lo que introdujo. Solo se ofrecen personas que pueden registrar pagos salientes, y nunca usted; tras varios PIN erróneos, sus aprobaciones quedan bloqueadas un tiempo. Si nadie más puede aprobar, usted continúa a solas, y el registro de actividad y la pista de auditoría lo indican. Una caja sin conexión no devuelve dinero: el reembolso espera a que vuelva a estar en línea.
 
 <!-- anchor: user.money.till-tags -->
 ### Piezas etiquetadas en caja
@@ -7101,6 +7227,8 @@ Quiere que alguien comparta la propiedad con usted, o que le sustituya si se va.
 
 Quiere fijar el precio de sus planes: lo que cuesta un mes para cada parte de los días y lo que cuesta una media jornada extra.
 
+**Sin plazas**, la página pide un solo importe: **Cuota mensual**, lo que paga un miembro cada mes. Entonces no hay partes ni niveles de suscripción. **Paquetes de días** y el precio de una media jornada extra solo aparecen donde se reservan plazas. Un negocio que ya tiene varios tramos conserva su tabla.
+
 <p><img src="images/user-money-billing-fee-bands--bands.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
@@ -7108,7 +7236,7 @@ Quiere fijar el precio de sus planes: lo que cuesta un mes para cada parte de lo
 1. Abra [Facturación](https://fdittgen-png.github.io/deskilo/#/billing) desde el menú.
 2. Bajo **Tramos de tarifas**, la tabla muestra el rango, la cuota mensual y el exceso de cada tramo. Pulse un tramo para definir **Hasta %**, **Cuota mensual** y **Exceso** junto a la tabla, y pulse **Aplicar**.
 3. Pulse **Añadir tramo** para dividir el último tramo. Para quitar un tramo, ábralo y pulse **Eliminar tramo**.
-4. Elija el **Tipo de IVA** con el que se grava la tarifa. Se guarda con la página.
+4. Si cobra IVA, elija el **Tipo de IVA** con el que se grava la tarifa. Se guarda con la página. A un negocio que no está registrado a efectos del IVA no se le pide ningún tipo en ninguna parte.
 5. Pulse **Guardar** para guardar los tramos.
 
 **Conviene saber**
@@ -7152,6 +7280,7 @@ Quiere elegir qué porcentajes ofrece cuando asigna un plan a alguien.
 
 **Conviene saber**
 
+- Un negocio sin plazas, donde todos pagan lo mismo, no tiene niveles: fija una sola [Cuota mensual](#tramos-de-tarifas).
 - Los niveles que elija son los que se ofrecen en la [Suscripción](#la-suscripción-de-un-miembro) de un miembro.
 - Para quitar un nivel que haya añadido, ábralo y pulse **Quitar el nivel**.
 
@@ -7184,6 +7313,7 @@ Quiere vender bloques de días a los miembros que agotan su cupo.
 
 **Conviene saber**
 
+- **Paquetes de días** solo aparece donde se reservan plazas.
 - Los miembros cuya política es **Exigir comprar un paquete** compran estos cuando se les acaban los días.
 - Un paquete que ya se ha vendido conserva su precio, sus días y su tipo. Para cambiarlos, desactívelo y añada uno nuevo.
 
@@ -7201,7 +7331,7 @@ Quiere añadir un bloque de días a su lista de precios.
 **Pasos**
 
 1. En [Facturación](https://fdittgen-png.github.io/deskilo/#/billing), bajo **Paquetes de días**, pulse **Añadir paquete**. Escriba el nombre, los días y el precio.
-2. Elija su **Tipo de IVA**.
+2. Si cobra IVA, elija su **Tipo de IVA**.
 3. Pulse **Añadir paquete** para añadirlo.
 
 **Conviene saber**
@@ -7417,7 +7547,7 @@ Paga algo que se repite, como internet o la electricidad. Lo describe una sola v
 - Una programación nueva está **Pendiente de validación** hasta que los validadores la confirman, y después **Activa**. También puede acabar **Rechazada** o **Terminada**.
 - Cada vencimiento se le presenta después, antes de que cuente: confírmelo con el importe validado, o con otro importe y una explicación, que se valida de nuevo.
 - Pulse **Terminar esta programación** para detener una. Las finalizadas figuran en **Finalizadas y rechazadas**.
-- Una factura que la empresa pagó con un cargo bancario, una vez aprobada, ofrece **Esto se repite cada mes** en su detalle: abre este formulario con **La empresa paga al proveedor** elegido y el proveedor, el importe y el día propuestos, cada mes desde un mes después del cargo. La oferta deja de mostrarse en cuanto ese proveedor tiene un contrato de ese importe.
+- Si puede registrar facturas de proveedor, el formulario pregunta **Quién paga**. **Lo adelanto y me lo reembolsan** es la programación que se describe aquí. **La empresa paga al proveedor** crea en su lugar un contrato de la empresa, que nadie valida y cuyas facturas se aprueban: véase [Costes recurrentes](#costes-recurrentes).
 - La función debe estar activada en [Funciones](#un-interruptor-de-función).
 
 **Véase también:** [Reglas de validación](#reglas-de-validación-dominio-por-dominio)
@@ -7485,10 +7615,9 @@ Quiere saber, antes de confiar en ella, qué facturas emite DesKilo por sí mism
 
 | Situación | En la aplicación | Fuera de la aplicación |
 |---|---|---|
-| Un espacio en la Unión Europea, el Reino Unido, Suiza o Canadá, sujeto al IVA o fuera del ámbito del IVA | Facturas emitidas, numeradas, enviadas y seguidas | — |
+| Un espacio en la Unión Europea, el Reino Unido, Suiza o Canadá, cobre IVA o no | Facturas emitidas, numeradas, enviadas y seguidas | — |
 | Un puesto, una oficina o una sala, sea quien sea el cliente, también en el extranjero | Emitidas con su IVA: el lugar de la prestación es el edificio | — |
 | Un espacio en otro país | Reservas, extractos y pagos | Las facturas, con su gestor |
-| El régimen exento de IVA | — | Las facturas, con su gestor |
 | Inversión del sujeto pasivo, exportación, comprador exento | Registrado en el miembro | Las facturas, con su gestor |
 | Factura electrónica | El archivo EN 16931, enviado a la plataforma que usted configura | La elección de la plataforma y lo que le exige el sistema nacional |
 | Contabilidad | Exportaciones reconstruidas a partir de facturas y pagos | El libro mayor, el cierre y las cuentas |
@@ -7903,7 +8032,7 @@ Su número de identificación de IVA aparece en sus facturas y facturas electró
 
 **Conviene saber**
 
-- El campo aparece para los regímenes exento y sujeto. Fuera del ámbito del IVA se sustituye por el número de registro.
+- El campo está junto al número de registro, responda lo que responda sobre el IVA. Fuera del IVA, le identifica el número de registro.
 - Sus miembros tienen su propio número de IVA en sus ajustes, para sus documentos.
 
 **Véase también:** [Número de registro](#número-de-registro)
@@ -7920,13 +8049,14 @@ Cuando no se cobra IVA, la ley suele exigir que el motivo figure impreso en la f
 **Pasos**
 
 1. Abra [Identidad legal y facturación electrónica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
-2. Escriba el fundamento legal en **Motivo por el que no se cobra IVA**, por ejemplo «TVA non applicable, art. 293 B du CGI».
-3. Pulse **Guardar**.
+2. En **¿Cobra IVA?**, lea la frase que imprimen sus facturas. La aplicación la toma de su respuesta y de su país.
+3. Para otro motivo, pulse **Usar otro texto** y escríbalo en **Motivo por el que no se cobra IVA**.
+4. Pulse **Guardar**.
 
 **Conviene saber**
 
-- La aplicación no puede saber qué fundamento le corresponde. Pida a su gestor la redacción exacta.
-- La redacción se imprime en la factura. Por ahora la aplicación no emite por sí misma facturas bajo el régimen exento: se emiten fuera de la aplicación con su gestor.
+- La aplicación propone la frase habitual. Su gestor confirma que es la que le corresponde.
+- La frase se imprime en cada factura sin IVA, también en las de una pequeña empresa. La aplicación emite por sí misma estas facturas.
 
 **Véase también:** [Régimen de IVA](#régimen-de-iva)
 
@@ -7941,13 +8071,13 @@ Si está fuera del ámbito del IVA, su número de registro le identifica en las 
 
 **Pasos**
 
-1. Ponga el **Régimen de IVA** en **Fuera del ámbito del IVA**.
+1. En **¿Cobra IVA?**, elija **Nuestra actividad está fuera del IVA (asociación, organismo público)**.
 2. Escriba el número en **Número de registro**.
 3. Pulse **Guardar**.
 
 **Conviene saber**
 
-- Con los demás regímenes, este campo se sustituye por el número de IVA.
+- El campo está junto al número de IVA, responda lo que responda sobre el IVA.
 - Una asociación suele usar su registro (por ejemplo, el RNA, o el SIRET si se le ha asignado).
 
 **Véase también:** [Registro mercantil](#registro-mercantil)

@@ -13,6 +13,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/screens/onboarding_flow.dart';
 
 void main() {
   testWidgets('disposing an older frame preserves the active guard', (tester) async {
@@ -32,7 +33,7 @@ void main() {
         builder: (_, _) => OnboardingScreen(navigation: navigation)),
     ]);
     addTearDown(router.dispose);
-    await tester.pumpWidget(ProviderScope(overrides: standardTestOverrides(),
+    await tester.pumpWidget(ProviderScope(overrides: [...standardTestOverrides(), kindsOfServer],
       child: MaterialApp.router(routerConfig: router,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales)));
@@ -61,7 +62,7 @@ void main() {
     final repo = FakeWorkspaceRepository();
     await pumpApp(tester, Builder(builder: (context) => Scaffold(body: TextButton(
           onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
-            builder: (_) => const OnboardingScreen())), child: const Text('Open')))), overrides: standardTestOverrides(workspace: repo));
+            builder: (_) => const OnboardingScreen())), child: const Text('Open')))), overrides: [...standardTestOverrides(workspace: repo), kindsOfServer]);
     await tester.tap(find.text('Open'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));

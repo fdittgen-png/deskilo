@@ -150,13 +150,11 @@ export default {
   people: ['owner'],
   async run({ owner, t }) {
     await signIn(owner, t);
-    await createBusiness(owner, t, BUSINESS, { country: t('countryNameFR') });
+    await createBusiness(owner, t, BUSINESS, { country: 'countryNameFR', kind: 'businessKindDescService' });
     // each feature is switched on in the list itself, so this page has no button that ends it
     await owner.measure('Features', { fill: (app) => findFeature(app, t, t('featureInputVatTitle')) });
-    // The quotes bring "Standalone invoices" along, which makes the invoice of an accepted quote.
-    await switchOn(owner, t, ['featureBillingCustomersTitle', 'featureCustomerQuotesTitle', 'featureInputVatTitle',
-      'featureAccountingBookTitle', 'featureBankImportTitle', 'featurePurchasesTitle', 'featureSupplyExpensesTitle',
-      'featureWorkspaceOverviewTitle']);
+    // With the service business came customers, quotes and their invoices, purchases, VAT on both sides and the Overview.
+    await switchOn(owner, t, ['featureAccountingBookTitle', 'featureBankImportTitle']);
     await owner.measure('Legal identity', { fill: (app) => typeIdentity(app, t), button: t('commonSave') });
     await registerForVat(owner, t);
     await addCustomer(owner, t, {

@@ -3,7 +3,7 @@
 // A server that is away and one that is slow, on purpose. A customer is typed in; the first attempt to save them is
 // refused with 503: the page says so and keeps what was typed. The second is answered after 30 seconds: until then the
 // page shows that it is saving and keeps what was typed, then the customer is in the list.
-import { createBusiness, open, signIn, switchOn } from '../ways.mjs';
+import { createBusiness, open, signIn } from '../ways.mjs';
 
 const SAVING = /\/rpc\/billing_customer_create_once$/;
 const LATE = 30000;
@@ -22,8 +22,8 @@ export default {
   people: ['seller'],
   async run({ seller, t }) {
     await signIn(seller, t);
-    await createBusiness(seller, t, 'Atelier des Bateliers', { country: t('countryNameFR') });
-    await switchOn(seller, t, ['featureBillingCustomersTitle']);
+    await createBusiness(seller, t, 'Atelier des Bateliers', { country: 'countryNameFR', kind: 'businessKindDescService' });
+    // With the service business came its customers.
     await seller.step('types a customer', async (app) => {
       await open(app, [t('uxNavSales')], t('billingCustomersTitle'));
       await app.tap(t('billingCustomersAdd'));

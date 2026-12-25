@@ -28879,6 +28879,12 @@ abstract class AppLocalizations {
   /// **'Desks'**
   String get exportSheetNameDesks;
 
+  /// exportSheetName: the label for case 'einvoice_deliveries', the documents the e-invoicing platform handed over.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform deliveries'**
+  String get exportSheetNameEinvoiceDeliveries;
+
   /// #3485 exportSheetName: the label for case 'einvoice_inbox'.
   ///
   /// In en, this message translates to:
@@ -35085,7 +35091,7 @@ abstract class AppLocalizations {
   /// A guide step on the page of one record, while none is open; the kind comes from the page.
   ///
   /// In en, this message translates to:
-  /// **'Open the {kind, select, absence{absence} bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.'**
+  /// **'Open the {kind, select, absence{absence} bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} recurringCost{recurring cost} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.'**
   String guideHostOpenRecord(String kind);
 
   /// #1867 live guide host
@@ -35253,7 +35259,7 @@ abstract class AppLocalizations {
   /// The page of one record, named after the kind of record it shows.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, absence{Absence} bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}'**
+  /// **'{kind, select, absence{Absence} bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} recurringCost{Recurring cost} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}'**
   String guideRecordKind(String kind);
 
   /// The guides and their editor: guideSecondBody
@@ -45800,6 +45806,12 @@ abstract class AppLocalizations {
   /// **'Sites and their addresses'**
   String get libraryNeverSites;
 
+  /// Shown in place of the floors, desks and seats of a template that holds no floor plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a floor plan'**
+  String get libraryNoFloorPlan;
+
   /// Template apply preview (#1280): libraryNotSupported
   ///
   /// In en, this message translates to:
@@ -54746,6 +54758,18 @@ abstract class AppLocalizations {
   /// **'Office reservations'**
   String get officeSupplementLabel;
 
+  /// Leads back to the screen of a row on the last screen
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get onboardingChange;
+
+  /// What a screen reader says of Change; what is the name of the screen
+  ///
+  /// In en, this message translates to:
+  /// **'Change: {what}'**
+  String onboardingChangeNamed(String what);
+
   /// #1303 staged onboarding: onboardingConfirmIntro
   ///
   /// In en, this message translates to:
@@ -54806,11 +54830,53 @@ abstract class AppLocalizations {
   /// **'Join a workspace'**
   String get onboardingJoinTab;
 
+  /// Next was pressed without a kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what you do to go on.'**
+  String get onboardingKindMissing;
+
+  /// The creation was refused because a kind changed on the server; nothing was made
+  ///
+  /// In en, this message translates to:
+  /// **'The kinds of business were updated meanwhile and have been read again. Check what comes on, then create the workspace.'**
+  String get onboardingKindsChanged;
+
+  /// The kinds of business did not load; a button reads them again
+  ///
+  /// In en, this message translates to:
+  /// **'The kinds of business could not be read.'**
+  String get onboardingKindsUnread;
+
+  /// Opens the further kinds of a new business
+  ///
+  /// In en, this message translates to:
+  /// **'We also do …'**
+  String get onboardingMoreKinds;
+
+  /// On the last screen of the creation
+  ///
+  /// In en, this message translates to:
+  /// **'You charge no VAT'**
+  String get onboardingNoVat;
+
+  /// Heading over the boxes for quotes, orders and projects
+  ///
+  /// In en, this message translates to:
+  /// **'Quotes, orders, projects'**
+  String get onboardingOrdersProjects;
+
   /// Spoken while the plans of the creation wizard load
   ///
   /// In en, this message translates to:
   /// **'Loading the plans…'**
   String get onboardingPlansLoading;
+
+  /// Under a yes to being registered for VAT; rate is written with its percent sign
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} becomes your usual rate.'**
+  String onboardingRateBecomesUsual(String rate);
 
   /// #1636 onboarding_creation
   ///
@@ -54860,6 +54926,12 @@ abstract class AppLocalizations {
   /// **'Safe for trying things out: every screen and document says it is a test. No real billing.'**
   String get onboardingShapeTestHint;
 
+  /// Shows every function of a list
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Show all (1)} other{Show all ({count})}}'**
+  String onboardingShowAllFunctions(int count);
+
   /// Button under the first nine plans of the creation wizard; opens the rest in place
   ///
   /// In en, this message translates to:
@@ -54884,11 +54956,23 @@ abstract class AppLocalizations {
   /// **'Start from'**
   String get onboardingStartFrom;
 
+  /// The functions a new business goes without
+  ///
+  /// In en, this message translates to:
+  /// **'Stays off'**
+  String get onboardingStaysOff;
+
   /// #1303 staged onboarding: onboardingStepConfirm
   ///
   /// In en, this message translates to:
   /// **'Confirm'**
   String get onboardingStepConfirm;
+
+  /// The screen of the kinds of business in the creation
+  ///
+  /// In en, this message translates to:
+  /// **'What do you do?'**
+  String get onboardingStepKind;
 
   /// #1303 staged onboarding: onboardingStepName
   ///
@@ -54896,11 +54980,23 @@ abstract class AppLocalizations {
   /// **'Name'**
   String get onboardingStepName;
 
+  /// The screen of the floor plans in the creation
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get onboardingStepPlan;
+
   /// #1303 staged onboarding: onboardingStepWhere
   ///
   /// In en, this message translates to:
   /// **'Where'**
   String get onboardingStepWhere;
+
+  /// The screen of the questions about the way of working in the creation
+  ///
+  /// In en, this message translates to:
+  /// **'How do you work?'**
+  String get onboardingStepWork;
 
   /// #1636 onboarding_creation
   ///
@@ -54950,6 +55046,24 @@ abstract class AppLocalizations {
   /// **'Use the suggested settings'**
   String get onboardingUseSuggested;
 
+  /// Under an answer the person has not changed
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, coworking{usual for a coworking space} studio{usual for a studio} practice{usual for a practice} salon{usual for a salon} freelancer{usual for a freelancer} shop{usual for a shop} service{usual for a service business} association{usual for an association} other{usual for your business}}'**
+  String onboardingUsualFor(String kind);
+
+  /// On the last screen of the creation; rate is written with its percent sign
+  ///
+  /// In en, this message translates to:
+  /// **'Your usual VAT rate: {rate}'**
+  String onboardingUsualVatRate(String rate);
+
+  /// Heading over the boxes for members, invoices and the counter
+  ///
+  /// In en, this message translates to:
+  /// **'Who buys from you'**
+  String get onboardingWhoBuys;
+
   /// #987/#989 environment pairs: onboardingWithTwin
   ///
   /// In en, this message translates to:
@@ -54961,6 +55075,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Two workspaces with the same name: one to try things out, one that is real. You own both.'**
   String get onboardingWithTwinHint;
+
+  /// Above the questions about the way of working
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in as usual for you. Change what is different.'**
+  String get onboardingWorkIntro;
 
   /// The confirmation of an order was refused: its goods are delivered and it has no address.
   ///
@@ -63268,6 +63388,24 @@ abstract class AppLocalizations {
   /// **'Purchase order {reference}'**
   String purchaseBillForOrder(String reference);
 
+  /// In the form of a bill: the period of a contract it is for, as "Rent of January", and the day it was expected.
+  ///
+  /// In en, this message translates to:
+  /// **'For {period}, expected on {day}'**
+  String purchaseBillForPeriod(String period, String day);
+
+  /// Button beside the period: the bill is recorded without matching it.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not match to this period'**
+  String get purchaseBillForPeriodDrop;
+
+  /// Under the period: what follows the save.
+  ///
+  /// In en, this message translates to:
+  /// **'Once saved, the bill goes to approval and is matched to this period.'**
+  String get purchaseBillForPeriodHint;
+
   /// The form of a supplier's bill
   ///
   /// In en, this message translates to:
@@ -63304,6 +63442,12 @@ abstract class AppLocalizations {
   /// **'No order'**
   String get purchaseBillNoOrder;
 
+  /// Said after the save when the bill could not be matched to the period by itself.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is saved, but it was not matched to its period: only a bill with one line, from the supplier of the contract, is matched by itself. If the bill is still a draft, send it to approval. Then open the contract and choose the bill at its period.'**
+  String get purchaseBillNotMatched;
+
   /// #4065 — a field's label, marked as one that may stay empty.
   ///
   /// In en, this message translates to:
@@ -63322,11 +63466,29 @@ abstract class AppLocalizations {
   /// **'The order this bill charges: its amounts are taken and stay editable'**
   String get purchaseBillOrderHint;
 
+  /// In the form of a bill recorded from a debit: the day the bank paid it, as a fact.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on {day}, by the bank'**
+  String purchaseBillPaidByBank(String day);
+
   /// A saved draft bill could not be read to be edited or loaded again.
   ///
   /// In en, this message translates to:
   /// **'The draft could not be read. Nothing was changed; try again.'**
   String get purchaseBillReadFailed;
+
+  /// Date field: the day the bill came to the business. Asked when the bill has no date.
+  ///
+  /// In en, this message translates to:
+  /// **'Received on'**
+  String get purchaseBillReceivedOn;
+
+  /// Button beside the empty invoice date: the bill carries the day the bank paid it.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill has the same date'**
+  String get purchaseBillSameDate;
 
   /// #4065 — a heading of the supplier-bill form.
   ///
@@ -63363,6 +63525,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'At this rate the VAT is between {low} and {high}.'**
   String purchaseBillTaxRange(String low, String high);
+
+  /// Under an empty invoice date, when the bill is kept as a draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Without its date the bill stays a draft. It needs the date before it is sent.'**
+  String get purchaseBillUndatedHint;
 
   /// The form of a supplier's bill
   ///
@@ -63656,6 +63824,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Price before VAT'**
   String get purchaseOrderColumnPrice;
+
+  /// The price of one unit of an order in a business that is not registered for VAT: what it pays, tax included
+  ///
+  /// In en, this message translates to:
+  /// **'Price including tax'**
+  String get purchaseOrderColumnPriceWithTax;
 
   /// Column of an order's lines: the quantity accepted so far
   ///
@@ -67289,6 +67463,276 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get recordsTryAgain;
 
+  /// Said when the chosen contract has no period left without a bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Every period of {title} so far already has its bill.'**
+  String recurringCostAllMatched(String title);
+
+  /// Refusal under the amount of a new price.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above zero that differs from the price it has.'**
+  String get recurringCostAmountRefused;
+
+  /// Choice: none of the running contracts, go on to the form of a new one.
+  ///
+  /// In en, this message translates to:
+  /// **'Another one'**
+  String get recurringCostAnotherOne;
+
+  /// Column of the list: the day of the next expected period.
+  ///
+  /// In en, this message translates to:
+  /// **'Next expected'**
+  String get recurringCostColNext;
+
+  /// Column of the list: the title of the recurring cost.
+  ///
+  /// In en, this message translates to:
+  /// **'What for'**
+  String get recurringCostColWhat;
+
+  /// Button at a supplier, a bill and an open debit: opens the form of a recurring cost with the known facts filled in.
+  ///
+  /// In en, this message translates to:
+  /// **'This comes back regularly'**
+  String get recurringCostComesBack;
+
+  /// Button: ends a recurring cost.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get recurringCostEnd;
+
+  /// What ending does, said before it is confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'What is expected after the last day goes away. Periods matched to a bill stay.'**
+  String get recurringCostEndHint;
+
+  /// Field: why the recurring cost ends; may stay empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get recurringCostEndReason;
+
+  /// Confirmation of an end.
+  ///
+  /// In en, this message translates to:
+  /// **'The last day is saved.'**
+  String get recurringCostEndSaved;
+
+  /// Title of the form that ends a recurring cost.
+  ///
+  /// In en, this message translates to:
+  /// **'End this recurring cost'**
+  String get recurringCostEndTitle;
+
+  /// State and filter: the recurring cost has ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get recurringCostEndedChip;
+
+  /// State: the recurring cost ended on that day.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended on {day}'**
+  String recurringCostEndedOn(String day);
+
+  /// Choice of the end: a last day.
+  ///
+  /// In en, this message translates to:
+  /// **'On a day'**
+  String get recurringCostEndsDay;
+
+  /// Choice in the form: how the recurring cost ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get recurringCostEndsLabel;
+
+  /// Choice of the end: it goes on until somebody ends it.
+  ///
+  /// In en, this message translates to:
+  /// **'When you end it'**
+  String get recurringCostEndsNever;
+
+  /// State: the recurring cost still runs and its last day is known.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends on {day}'**
+  String recurringCostEndsOn(String day);
+
+  /// Choice of the end: a counted number of periods.
+  ///
+  /// In en, this message translates to:
+  /// **'After a number of times'**
+  String get recurringCostEndsTimes;
+
+  /// Refusal under the day of a new price.
+  ///
+  /// In en, this message translates to:
+  /// **'A period on or after this day is already matched to a bill or has its own price. Choose a later day.'**
+  String get recurringCostFromRefused;
+
+  /// Asked before the form of a new recurring cost opens for a supplier with a running contract.
+  ///
+  /// In en, this message translates to:
+  /// **'This supplier already has a running contract. Is this one of its bills?'**
+  String get recurringCostMatchFirst;
+
+  /// Choice: match to this running contract, named by its title; {amount} arrives formatted with its currency and rhythm.
+  ///
+  /// In en, this message translates to:
+  /// **'Match to {title}, {amount}'**
+  String recurringCostMatchTo(String title, String amount);
+
+  /// Button and form title: enters a cost the business pays regularly.
+  ///
+  /// In en, this message translates to:
+  /// **'New recurring cost'**
+  String get recurringCostNew;
+
+  /// Button and form title: gives a recurring cost another price from a day on.
+  ///
+  /// In en, this message translates to:
+  /// **'New price'**
+  String get recurringCostNewPrice;
+
+  /// Under the date: the first period that will have the new price.
+  ///
+  /// In en, this message translates to:
+  /// **'The new price counts from the period of {day}.'**
+  String recurringCostNewPriceCounts(String day);
+
+  /// Date field: the first day the new price counts from.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts from'**
+  String get recurringCostNewPriceFrom;
+
+  /// The day of the next expected period.
+  ///
+  /// In en, this message translates to:
+  /// **'Next expected on {day}'**
+  String recurringCostNext(String day);
+
+  /// Under the date of a new price: the contract ends before.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is expected any more from this day on.'**
+  String get recurringCostNoPeriodLeft;
+
+  /// Said when the server was not reached; the form stays open.
+  ///
+  /// In en, this message translates to:
+  /// **'This could not be saved. What you typed is still here: try again.'**
+  String get recurringCostNotSaved;
+
+  /// In the form before saving: how many periods up to today will be expected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One past period will be expected once you save: {first}.} other{{count} past periods will be expected once you save: {first} to {last}.}}'**
+  String recurringCostPastPeriods(int count, String first, String last);
+
+  /// Said when the periods of the chosen contract could not be read; nothing opened.
+  ///
+  /// In en, this message translates to:
+  /// **'The periods of this contract could not be read. Try again.'**
+  String get recurringCostPeriodsUnread;
+
+  /// One price and the first day it counts from; {amount} arrives formatted with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} from {day}'**
+  String recurringCostPriceFrom(String amount, String day);
+
+  /// Button that saves a new price.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the new price'**
+  String get recurringCostPriceSave;
+
+  /// Confirmation of a new price.
+  ///
+  /// In en, this message translates to:
+  /// **'The new price counts from {day}.'**
+  String recurringCostPriceSaved(String day);
+
+  /// Heading over the prices a recurring cost had.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices'**
+  String get recurringCostPrices;
+
+  /// Refusal under the reason of an end.
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, one{At most one character.} other{At most {max} characters.}}'**
+  String recurringCostReasonTooLong(int max);
+
+  /// Refusal of a new price or an end that is about no single field.
+  ///
+  /// In en, this message translates to:
+  /// **'This contract cannot be changed here. Nothing was changed.'**
+  String get recurringCostRefused;
+
+  /// State and filter: the recurring cost goes on.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get recurringCostRunning;
+
+  /// Said when the running contracts of the supplier could not be read; nothing opened.
+  ///
+  /// In en, this message translates to:
+  /// **'The running contracts could not be read. Try again.'**
+  String get recurringCostRunningUnread;
+
+  /// Refusal under the amount of a new price: it would repeat another contract.
+  ///
+  /// In en, this message translates to:
+  /// **'Another running contract of this supplier already has this amount and rhythm.'**
+  String get recurringCostSamePriceLive;
+
+  /// The first day of the recurring cost.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {day}'**
+  String recurringCostSince(String day);
+
+  /// Field shown after the choice "After a number of times": how many times the cost comes back.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of times'**
+  String get recurringCostTimesLabel;
+
+  /// Said on the page while it lists nothing: what the page is for.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter here what the business pays its suppliers regularly, such as the internet or an insurance, and see what is expected each period.'**
+  String get recurringCostsIntro;
+
+  /// Shown to an owner among the purchases while the function is off. {feature} is the name of the function.
+  ///
+  /// In en, this message translates to:
+  /// **'To enter what the business pays regularly, switch on \"{feature}\".'**
+  String recurringCostsOff(String feature);
+
+  /// Under the list when the business rents: where the rents are. {lease} is the name of the lease page.
+  ///
+  /// In en, this message translates to:
+  /// **'Rents are not listed here. You find them under \"{lease}\" and with the rented rooms.'**
+  String recurringCostsRentElsewhere(String lease);
+
+  /// Name of the page, of its menu entry and of its button: what the business pays its suppliers again and again.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring costs'**
+  String get recurringCostsTitle;
+
   /// Shown as the text in note record choices (workspace), and 1 other place.
   ///
   /// In en, this message translates to:
@@ -67763,6 +68207,12 @@ abstract class AppLocalizations {
   /// **'This payment cannot be reversed here: it is not a payment of an invoice, is already reversed, awaits its validation, is followed by a later payment of the invoice, or is dated inside a closed period of the books. Nothing was paid back.'**
   String get refusalCounterPaymentNotReversible;
 
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'A second person must approve this with their PIN.'**
+  String get refusalCounterSecondPerson;
+
   /// #4185 refusal
   ///
   /// In en, this message translates to:
@@ -67912,6 +68362,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Another person has to do this: the document or the reimbursement is your own, or you approved it yourself. Who can: {who}.'**
   String refusalDecideOwnWho(String who);
+
+  /// Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one
+  ///
+  /// In en, this message translates to:
+  /// **'Another business on this installation is already connected with this account. An account serves one business: disconnect it there first, or enter this business\'s own account.'**
+  String get refusalEinvoiceAccountTaken;
 
   /// #4512 expense categories: refusalExpenseCategory
   ///
@@ -74883,6 +75339,12 @@ abstract class AppLocalizations {
   /// **'offer, estimate, proposal'**
   String get searchWordsActionNewQuote;
 
+  /// Everyday words that find the action that enters a recurring cost of the business.
+  ///
+  /// In en, this message translates to:
+  /// **'subscription, internet, phone, insurance, contract'**
+  String get searchWordsActionNewRecurringCost;
+
   /// never shown: everyday words, separated by commas, that lead the search to the action "New supplier"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -75045,6 +75507,12 @@ abstract class AppLocalizations {
   /// **'order confirmation'**
   String get searchWordsFunctionSalesOrders;
 
+  /// Everyday words that find the function of recurring costs.
+  ///
+  /// In en, this message translates to:
+  /// **'subscription, internet, phone, insurance, recurring bill'**
+  String get searchWordsFunctionScheduledExpenses;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Appointments"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -75147,6 +75615,12 @@ abstract class AppLocalizations {
   /// **'walk-in, anonymous'**
   String get searchWordsSettingCounterCustomerlessSales;
 
+  /// other words a setting of the second person at the till is found by, comma separated
+  ///
+  /// In en, this message translates to:
+  /// **'four eyes, supervisor, pin, till count, cash up'**
+  String get searchWordsSettingCounterDifferenceSecondPerson;
+
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Month the fiscal year starts in"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -75164,6 +75638,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'petty cash, money out of the drawer'**
   String get searchWordsSettingCounterPaidOutLimitMinor;
+
+  /// other words a setting of the second person at the till is found by, comma separated
+  ///
+  /// In en, this message translates to:
+  /// **'four eyes, supervisor, pin, money back'**
+  String get searchWordsSettingCounterRefundSecondPerson;
 
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Days to pay before the first reminder"; words a person would type, not a translation
   ///
@@ -79503,6 +79983,42 @@ abstract class AppLocalizations {
   /// **'Open Features to switch them on'**
   String get sessionSaleOpenFeatures;
 
+  /// How the figure sessionSalesInvoicedTitle is counted
+  ///
+  /// In en, this message translates to:
+  /// **'What was invoiced in this period for places, courses, appointments and passes, less what was credited, on the day of each document. VAT is included.'**
+  String get sessionSalesInvoicedCounted;
+
+  /// Name of a figure: what was invoiced for classes less what was credited. Never a word for revenue or turnover
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced for classes'**
+  String get sessionSalesInvoicedTitle;
+
+  /// How the figure sessionSalesReceivedTitle is counted
+  ///
+  /// In en, this message translates to:
+  /// **'The payments matched with those invoices in this period and what was paid at the counter, less the money that was paid back. An amount kept for a later invoice stays in it.'**
+  String get sessionSalesReceivedCounted;
+
+  /// Name of a figure: the money received for classes less the money paid back. Never a word for revenue or turnover
+  ///
+  /// In en, this message translates to:
+  /// **'Received for classes'**
+  String get sessionSalesReceivedTitle;
+
+  /// How the figure sessionSalesWorthTitle is counted
+  ///
+  /// In en, this message translates to:
+  /// **'For each place its share of the sale that paid for it, on the day of the class. A later correction counts on the day it is made. A visit of a membership has no share.'**
+  String get sessionSalesWorthCounted;
+
+  /// Name of a figure: what the classes held were worth, from the sales that paid for the places. Never a word for revenue or turnover
+  ///
+  /// In en, this message translates to:
+  /// **'Worth of the classes'**
+  String get sessionSalesWorthTitle;
+
   /// #3630 the rooms and practitioners editors: sessionSaveFailed
   ///
   /// In en, this message translates to:
@@ -80055,6 +80571,12 @@ abstract class AppLocalizations {
   /// **'Fiscal register required'**
   String get settingChoiceCounterFiscalObligationRegister;
 
+  /// a choice of the settings of the second person at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Above the limit'**
+  String get settingChoiceCounterSecondPersonAbove;
+
   /// a choice of the setting "The cost of an item in the margins is", in a list of settings and in its form; it goes on from the name of the setting
   ///
   /// In en, this message translates to:
@@ -80589,6 +81111,18 @@ abstract class AppLocalizations {
   /// **'Allowed: a sale may be made without naming a customer. Refused: every sale names one. A sale without a customer never creates an account, a member or a subscription.'**
   String get settingHintCounterCustomerlessSales;
 
+  /// what a setting of the second person at the till does
+  ///
+  /// In en, this message translates to:
+  /// **'Whether closing a till with a cash difference needs a second person who enters their PIN: never, always, or when the difference is larger than the limit, too much or too little. The second person may see the finances.'**
+  String get settingHintCounterDifferenceSecondPerson;
+
+  /// what a setting of the second person at the till does
+  ///
+  /// In en, this message translates to:
+  /// **'In minor units of the business currency (cents). Applies when a second person is asked for above the limit: a difference of exactly this amount needs none.'**
+  String get settingHintCounterDifferenceSecondPersonLimit;
+
   /// #4184 setting label/hint
   ///
   /// In en, this message translates to:
@@ -80648,6 +81182,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The largest amount, in minor units of the business currency (cents), that a paid-out from the drawer may be without someone who may record outgoing payments. 0 means no limit.'**
   String get settingHintCounterPaidOutLimit;
+
+  /// what a setting of the second person at the till does
+  ///
+  /// In en, this message translates to:
+  /// **'Whether a refund at the till needs a second person who enters their PIN: never, always, or once more than the limit is given back for one sale, over all its corrections. A payment of an invoice taken back at the till counts too. The second person may record outgoing payments.'**
+  String get settingHintCounterRefundSecondPerson;
+
+  /// what a setting of the second person at the till does
+  ///
+  /// In en, this message translates to:
+  /// **'In minor units of the business currency (cents). Applies when a second person is asked for above the limit: a refund of exactly this amount needs none.'**
+  String get settingHintCounterRefundSecondPersonLimit;
 
   /// #4492 the place a till sells from: the setting counter.selling_place
   ///
@@ -81104,6 +81650,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Days a personal invitation can be redeemed after it is created. Invitations already sent keep their date. Can only be shortened.'**
   String get settingHintSecurityInvitationExpiryDays;
+
+  /// what the setting for how long an approval at the till lasts does
+  ///
+  /// In en, this message translates to:
+  /// **'How many minutes the approval of a second person for a refund or a cash difference at the till may be used.'**
+  String get settingHintSecurityTillApprovalMinutes;
 
   /// #3637 the setting's hint
   ///
@@ -81813,6 +82365,18 @@ abstract class AppLocalizations {
   /// **'Sales without a named customer'**
   String get settingLabelCounterCustomerlessSales;
 
+  /// the name of a setting of the second person at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Second person for a cash difference'**
+  String get settingLabelCounterDifferenceSecondPerson;
+
+  /// the name of a setting of the second person at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Cash difference limit without a second person'**
+  String get settingLabelCounterDifferenceSecondPersonLimit;
+
   /// #4184 setting label/hint
   ///
   /// In en, this message translates to:
@@ -81872,6 +82436,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Largest paid-out without approval'**
   String get settingLabelCounterPaidOutLimit;
+
+  /// the name of a setting of the second person at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Second person for a refund'**
+  String get settingLabelCounterRefundSecondPerson;
+
+  /// the name of a setting of the second person at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Refund limit without a second person'**
+  String get settingLabelCounterRefundSecondPersonLimit;
 
   /// #4492 the place a till sells from: the setting counter.selling_place
   ///
@@ -82328,6 +82904,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An invitation is valid for'**
   String get settingLabelSecurityInvitationExpiryDays;
+
+  /// the name of the setting for how long an approval at the till lasts
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes an approval at the till lasts'**
+  String get settingLabelSecurityTillApprovalMinutes;
 
   /// #3637 the setting: the buffer after an appointment
   ///
@@ -85823,7 +86405,7 @@ abstract class AppLocalizations {
   /// #3485 setupQuestion: the label for case 'vat_registered'.
   ///
   /// In en, this message translates to:
-  /// **'The business is registered for VAT'**
+  /// **'You charge VAT'**
   String get setupQuestionVatRegistered;
 
   /// #3485 setupReason: the label for case 'approve_bookings'.
@@ -85967,7 +86549,7 @@ abstract class AppLocalizations {
   /// #3485 setupReason: the label for case 'vat_registered'.
   ///
   /// In en, this message translates to:
-  /// **'Because the business is registered for VAT'**
+  /// **'Because you charge VAT'**
   String get setupReasonVatRegistered;
 
   /// #2870 setup steps: setupRightsApplied
@@ -87077,7 +87659,7 @@ abstract class AppLocalizations {
   /// What was decided alone
   ///
   /// In en, this message translates to:
-  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} other{Decided}}'**
+  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} tillRefund{Money given back at the till} cashDifference{Till closed with a difference} other{Decided}}'**
   String soleDecisionWhat(String what);
 
   /// Shown as the text in space act sheet (reservations), and 1 other place.
@@ -90510,6 +91092,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{price} per {unit}'**
   String stockMappingPriceOf(String price, String unit);
+
+  /// the price of a supplier article in a business that is not registered for VAT, tax included, for one of the unit it is bought in
+  ///
+  /// In en, this message translates to:
+  /// **'Price including tax per {unit}'**
+  String stockMappingPriceWithTax(String unit);
 
   /// the button under a supplier article that is not to be bought any more
   ///
@@ -98107,7 +98695,7 @@ abstract class AppLocalizations {
   /// #1660 template_why_match
   ///
   /// In en, this message translates to:
-  /// **'What it holds'**
+  /// **'See what is in it'**
   String get templateDetails;
 
   /// #1661 template_workbook
@@ -101668,6 +102256,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The code {code} names no item. Nothing was added.'**
   String tillScanUnknown(String code);
+
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Decided alone, because nobody else may approve it'**
+  String get tillSecondPersonAlone;
+
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Approved by {name}'**
+  String tillSecondPersonApprovedBy(String name);
+
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'A second person approves closing this till'**
+  String get tillSecondPersonDifferenceTitle;
+
+  /// a second person approves a refund or a cash difference at the till; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The counted cash of {amount} differs from the expected cash. This business asks for a second person.'**
+  String tillSecondPersonDifferenceWhy(String amount);
+
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong PINs for this person: try again later. Nothing was recorded.'**
+  String get tillSecondPersonLocked;
+
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody else here may approve this.'**
+  String get tillSecondPersonNobody;
+
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'This person may not approve this. Nothing was recorded.'**
+  String get tillSecondPersonNotAllowed;
+
+  /// a second person approves a refund or a cash difference at the till; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'A second person approves the refund of {amount}'**
+  String tillSecondPersonRefundTitle(String amount);
+
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'This business asks for a second person before this much is given back for a sale.'**
+  String get tillSecondPersonRefundWhy;
+
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Second person'**
+  String get tillSecondPersonWho;
+
+  /// a second person approves a refund or a cash difference at the till
+  ///
+  /// In en, this message translates to:
+  /// **'This PIN is not right for this person. Nothing was recorded.'**
+  String get tillSecondPersonWrongPin;
 
   /// #4366 the till
   ///
@@ -106432,6 +107086,18 @@ abstract class AppLocalizations {
   /// **'Issue'**
   String get wizardStepIssue;
 
+  /// The place in a flow whose number of steps is not known yet. The number arrives formatted: a place in the row, not a count.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number}'**
+  String wizardStepNumber(String number);
+
+  /// The place in a flow of several steps. Both numbers arrive formatted: places in the row, not counts.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number} of {total}'**
+  String wizardStepNumberOf(String number, String total);
+
   /// Said by a screen reader after the name and the place of the step of a wizard that is on the screen.
   ///
   /// In en, this message translates to:
@@ -106449,6 +107115,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{step}, step {number} of {total}'**
   String wizardStepPlace(String step, String number, String total);
+
+  /// What a screen reader says of a step while the number of steps is not known yet. The number arrives formatted: a place in the row, not a count.
+  ///
+  /// In en, this message translates to:
+  /// **'{step}, step {number}'**
+  String wizardStepPlaceSoFar(String step, String number);
 
   /// Shown as a text in wizard context (money).
   ///
