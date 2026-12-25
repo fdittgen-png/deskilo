@@ -474,6 +474,8 @@ void main() {
     await tester.enterText(_field('stock-opening-2-cost'), '120');
     await tester.pump();
     if (find.byKey(const ValueKey('stock-opening-2-place')).evaluate().isNotEmpty) {
+      await tester.ensureVisible(find.byKey(const ValueKey('stock-opening-2-place')));
+      await _settle(tester);
       await tester.tap(find.byKey(const ValueKey('stock-opening-2-place')));
       await _settle(tester);
       await tester.tap(find.textContaining('MAIN').last);
