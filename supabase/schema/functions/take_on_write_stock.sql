@@ -29,7 +29,7 @@ begin
     perform public.refuse('DKG11', '{"field": "place", "reason": "opening_exists"}'::jsonb,
       'this item has its opening at this place already');
   end if;
-  return (public.stock_move_v1(w, p_row.id, jsonb_build_array(jsonb_strip_nulls(jsonb_build_object(
+  return (public.stock_move_v1(w, public.take_on_request(p_row), jsonb_build_array(jsonb_strip_nulls(jsonb_build_object(
     'item_id', v_item.item_id, 'variant_id', v_item.variant_id, 'quantity', v_quantity::text,
     'unit', nullif(btrim(d ->> 'unit'), ''), 'from', public.stock_place(w, 'opening'), 'to', v_place,
     'new_lot', jsonb_build_object('code', nullif(btrim(d ->> 'lot'), '')) || case

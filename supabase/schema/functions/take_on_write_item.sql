@@ -10,7 +10,7 @@ declare
   d jsonb := p_row.data;
   v_digits int := public.take_on_money_digits(p_row.workspace_id);
 begin
-  return (public.create_stock_item_v1(p_row.workspace_id, p_row.id, jsonb_strip_nulls(jsonb_build_object(
+  return (public.create_stock_item_v1(p_row.workspace_id, public.take_on_request(p_row), jsonb_strip_nulls(jsonb_build_object(
     'name', d ->> 'name',
     'inventory_unit', d ->> 'unit',
     'price_cents', (public.take_on_decimal(d ->> 'price', 'price', v_digits) * 10::numeric ^ v_digits)::bigint,

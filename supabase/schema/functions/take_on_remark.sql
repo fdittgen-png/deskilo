@@ -21,11 +21,13 @@ AS $function$
                                  ('name', public.take_on_alike(concat(p.first_name, p.last_name))),
                                  ('email', lower(btrim(p.email)))) n(alike, value)
      where p_kind = 'customers' and p.workspace_id = p_workspace
+       and p.member_id not in (select public.take_on_withdrawn(p_workspace, 'customers'))
     union all
     select s.id, n.alike, n.value
       from public.suppliers s
       cross join lateral (values ('name', public.take_on_alike(s.name)), ('email', lower(btrim(s.contact)))) n(alike, value)
      where p_kind = 'suppliers' and s.workspace_id = p_workspace
+       and s.id not in (select public.take_on_withdrawn(p_workspace, 'suppliers'))
   ), found as (
     select f.id, f.alike, f.record_id, row_number() over (partition by f.id order by f.alike, f.record_id) n
       from (select distinct e.id, h.alike, h.record_id from entered e join held h on h.alike = e.alike and h.value = e.value

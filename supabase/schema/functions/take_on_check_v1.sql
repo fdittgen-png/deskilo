@@ -7,11 +7,14 @@ CREATE OR REPLACE FUNCTION public.take_on_check_v1(p_workspace uuid, p_batch uui
  SET search_path TO 'public'
 AS $function$
 declare
-  b public.take_on_batches := public.take_on_batch_held(p_workspace, p_batch, false);
+  b public.take_on_batches := public.take_on_batch_held(p_workspace, p_batch, true);
   v_rows uuid[];
   r public.take_on_rows;
   v_refusal jsonb;
 begin
+  if b.state in ('undoing', 'undone') then
+    perform public.refuse('DKG11', '{"field": "batch", "reason": "undone"}'::jsonb, 'this file was taken back');
+  end if;
   perform public.take_on_values_guard(b.id);
   select array_agg(x.id) into v_rows
     from (select id from public.take_on_rows where batch_id = b.id and verdict is null order by line limit 200) x;

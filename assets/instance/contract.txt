@@ -4437,7 +4437,7 @@ constraint take_on_batches.take_on_batches_file_name_check CHECK (((char_length(
 constraint take_on_batches.take_on_batches_kind_check CHECK ((kind = ANY (ARRAY['customers'::text, 'suppliers'::text, 'items'::text, 'stock'::text])))
 constraint take_on_batches.take_on_batches_pkey PRIMARY KEY (id)
 constraint take_on_batches.take_on_batches_sha256_check CHECK ((sha256 ~ '^[0-9a-f]{64}$'::text))
-constraint take_on_batches.take_on_batches_state_check CHECK ((state = ANY (ARRAY['staged'::text, 'applying'::text, 'applied'::text, 'undone'::text])))
+constraint take_on_batches.take_on_batches_state_check CHECK ((state = ANY (ARRAY['staged'::text, 'applying'::text, 'applied'::text, 'undoing'::text, 'undone'::text])))
 constraint take_on_batches.take_on_batches_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint take_on_batches.take_on_batches_workspace_id_id_key UNIQUE (workspace_id, id)
 constraint take_on_batches.take_on_batches_workspace_id_kind_sha256_key UNIQUE (workspace_id, kind, sha256)
@@ -4446,6 +4446,7 @@ constraint take_on_rows.system_company_present CHECK ((company_id IS NOT NULL))
 constraint take_on_rows.take_on_rows_applied_record CHECK (((applied_at IS NULL) OR (record_id IS NOT NULL)))
 constraint take_on_rows.take_on_rows_batch_id_line_key UNIQUE (batch_id, line)
 constraint take_on_rows.take_on_rows_data_check CHECK ((jsonb_typeof(data) = 'object'::text))
+constraint take_on_rows.take_on_rows_former_dated CHECK (((former_id IS NULL) = (taken_back_at IS NULL)))
 constraint take_on_rows.take_on_rows_key_check CHECK ((char_length(key) <= 1000))
 constraint take_on_rows.take_on_rows_known_record CHECK (((verdict IS DISTINCT FROM 'known'::text) OR (record_id IS NOT NULL)))
 constraint take_on_rows.take_on_rows_line_check CHECK ((line >= 1))
@@ -7763,33 +7764,48 @@ routine public.take_bank_line_payment_v1(p_line_id uuid, p_member_id uuid, p_req
 routine public.take_invoice_payment_v1(p_workspace_id uuid, p_invoice_id uuid, p_amount_cents integer, p_method text, p_paid_on date, p_note text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2340647571a8
 routine public.take_on_alike(p_name text) -> text | function | invoker | immutable | exec:service_role | body:546f4a399d76
 routine public.take_on_alone(p_workspace uuid) -> void | function | definer | volatile | exec:service_role | body:cd979a0694ea
-routine public.take_on_answer(p_batch uuid) -> jsonb | function | definer | volatile | exec:service_role | body:40ce4d04ab8e
+routine public.take_on_answer(p_batch uuid) -> jsonb | function | definer | volatile | exec:service_role | body:3bd22ec20e33
 routine public.take_on_any_guard(p_workspace uuid) -> void | function | definer | stable | exec:service_role | body:c1a38d87199b
-routine public.take_on_apply_v1(p_workspace uuid, p_batch uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bb73ff637595
+routine public.take_on_apply_v1(p_workspace uuid, p_batch uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:589c5613229b
 routine public.take_on_batch_held(p_workspace uuid, p_batch uuid, p_alone boolean) -> take_on_batches | function | definer | volatile | exec:service_role | body:05a62d4497fd
-routine public.take_on_check_v1(p_workspace uuid, p_batch uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:60ee66e6c699
+routine public.take_on_bring_customer(p_row take_on_rows, p_member uuid) -> uuid | function | definer | volatile | exec:service_role | body:d32501972661
+routine public.take_on_bring_item(p_row take_on_rows, p_item uuid) -> uuid | function | definer | volatile | exec:service_role | body:56b16eea9940
+routine public.take_on_check_v1(p_workspace uuid, p_batch uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7853411b5dbc
 routine public.take_on_columns_v1(p_kind text) -> text[] | function | invoker | stable | exec:authenticated,service_role | body:2a0a815d0fb0
+routine public.take_on_counter(p_row take_on_rows) -> uuid | function | definer | volatile | exec:service_role | body:80debc937508
 routine public.take_on_decimal(p_text text, p_field text, p_decimals integer) -> numeric | function | invoker | immutable | exec:service_role | body:559d6273b14a
+routine public.take_on_describing(p_kind text) -> text[] | function | invoker | immutable | exec:service_role | body:8cb6d82c4fd5
 routine public.take_on_file_guard(p_workspace uuid, p_kind text, p_rows jsonb) -> void | function | definer | volatile | exec:service_role | body:d7e8e71030a5
+routine public.take_on_former(p_workspace uuid, p_kind text, p_keys text[]) -> TABLE(key text, record_id uuid, archived boolean) | function | definer | stable | exec:service_role | body:d0bd04184204
+routine public.take_on_give_free(p_row take_on_rows, p_kind text, p_keep uuid) -> void | function | definer | volatile | exec:service_role | body:7b415ea2ae59
 routine public.take_on_guard(p_workspace uuid, p_kind text) -> void | function | definer | volatile | exec:service_role | body:52a43e7cb605
-routine public.take_on_item(p_workspace uuid, p_text text, OUT item_id uuid, OUT variant_id uuid) -> record | function | definer | stable | exec:service_role | body:108bde149c47
-routine public.take_on_known(p_batch take_on_batches, p_rows uuid[]) -> void | function | definer | volatile | exec:service_role | body:a50ea4e70b5c
+routine public.take_on_hold(p_kind text, p_ids uuid[]) -> void | function | definer | volatile | exec:service_role | body:bd0a2b3cb3d4
+routine public.take_on_in_use(p_batch take_on_batches, p_rows uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:d2cdf3b5fec7
+routine public.take_on_item(p_workspace uuid, p_text text, OUT item_id uuid, OUT variant_id uuid) -> record | function | definer | stable | exec:service_role | body:f8170cd03f15
+routine public.take_on_known(p_batch take_on_batches, p_rows uuid[]) -> void | function | definer | volatile | exec:service_role | body:7852dc38257f
 routine public.take_on_may(p_workspace uuid, p_kind text) -> boolean | function | definer | stable | exec:authenticated,service_role | body:e7ae1d0a274a
 routine public.take_on_money_digits(p_workspace uuid) -> integer | function | definer | stable | exec:service_role | body:f55f3507480d
 routine public.take_on_place(p_workspace uuid, p_text text, p_field text) -> uuid | function | definer | stable | exec:service_role | body:61e3541a22c9
 routine public.take_on_refusal(p_code text, p_message text, p_detail text) -> jsonb | function | invoker | immutable | exec:service_role | body:a0c3dc2f87e3
-routine public.take_on_remark(p_workspace uuid, p_kind text, p_rows uuid[]) -> void | function | definer | volatile | exec:service_role | body:0f13e2f7d0c1
-routine public.take_on_rows_refill(p_batch take_on_batches, p_rows jsonb) -> void | function | definer | volatile | exec:service_role | body:d8687266da8d
+routine public.take_on_remark(p_workspace uuid, p_kind text, p_rows uuid[]) -> void | function | definer | volatile | exec:service_role | body:7f82b91ad4e4
+routine public.take_on_request(p_row take_on_rows, p_step text) -> uuid | function | invoker | immutable | exec:service_role | body:46c986721954
+routine public.take_on_rows_refill(p_batch take_on_batches, p_rows jsonb) -> void | function | definer | volatile | exec:service_role | body:92cd82ce5b7c
 routine public.take_on_rows_store(p_batch take_on_batches, p_rows jsonb) -> void | function | definer | volatile | exec:service_role | body:0fd49db74a85
 routine public.take_on_run(p_row take_on_rows, p_keep boolean, OUT made uuid, OUT refusal jsonb) -> record | function | definer | volatile | exec:service_role | body:4baeb5f8f7b0
 routine public.take_on_stage_v1(p_workspace uuid, p_request_id uuid, p_kind text, p_file_name text, p_sha256 text, p_rows jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a7db55949ae0
-routine public.take_on_values_erase(p_workspace_id uuid, p_member uuid) -> void | function | definer | volatile | exec:service_role | body:eaea8596765b
+routine public.take_on_standing(p_kind text, p_ids uuid[]) -> TABLE(id uuid, archived boolean) | function | definer | stable | exec:service_role | body:a036d59410db
+routine public.take_on_take_back(p_batch take_on_batches, p_rows uuid[]) -> void | function | definer | volatile | exec:service_role | body:2a7d6a6d5602
+routine public.take_on_undo_v1(p_workspace uuid, p_batch uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c3203b06c40e
+routine public.take_on_use_word(p_table text) -> text | function | invoker | immutable | exec:service_role | body:62730dc001e6
+routine public.take_on_uses(p_workspace uuid, p_kind text, p_ids uuid[]) -> TABLE(record_id uuid, used_by text) | function | definer | stable | exec:service_role | body:90acca82c8ad
+routine public.take_on_values_erase(p_workspace_id uuid, p_member uuid) -> void | function | definer | volatile | exec:service_role | body:d98ed1ec9e39
 routine public.take_on_values_guard(p_batch uuid) -> void | function | definer | volatile | exec:service_role | body:c2db551646d3
 routine public.take_on_values_purge() -> integer | function | definer | volatile | exec:service_role | body:5afaee87766d
 routine public.take_on_vat_rate(p_workspace uuid, p_text text) -> uuid | function | definer | stable | exec:service_role | body:29a30c3dc193
-routine public.take_on_write(p_row take_on_rows) -> uuid | function | definer | volatile | exec:service_role | body:ad0265576d67
-routine public.take_on_write_item(p_row take_on_rows) -> uuid | function | definer | volatile | exec:service_role | body:e277157f1d74
-routine public.take_on_write_stock(p_row take_on_rows) -> uuid | function | definer | volatile | exec:service_role | body:8e3e4c0452ba
+routine public.take_on_withdrawn(p_workspace uuid, p_kind text, p_ids uuid[]) -> SETOF uuid | function | definer | stable | exec:service_role | body:1385e150649f
+routine public.take_on_write(p_row take_on_rows) -> uuid | function | definer | volatile | exec:service_role | body:14f8685c7906
+routine public.take_on_write_item(p_row take_on_rows) -> uuid | function | definer | volatile | exec:service_role | body:4356afeb690a
+routine public.take_on_write_stock(p_row take_on_rows) -> uuid | function | definer | volatile | exec:service_role | body:99c252f85cee
 routine public.tax_reference(p_domain text, p_country text, p_on date) -> TABLE(id uuid, domain text, country text, key text, valid_from date, valid_to date, value jsonb, source text, confirmed boolean) | function | definer | stable | exec:authenticated,service_role | body:7a175f70fb39
 routine public.tax_reference_code_refusal(p_domain text, p_value jsonb, p_stored jsonb) -> text | function | invoker | stable | exec:service_role | body:7994378ada0a
 routine public.tax_reference_history(p_domain text, p_country text, p_key text) -> TABLE(id uuid, domain text, country text, key text, valid_from date, valid_to date, value jsonb, source text, confirmed boolean) | function | definer | stable | exec:authenticated,service_role | body:6d2fb6df5d0a

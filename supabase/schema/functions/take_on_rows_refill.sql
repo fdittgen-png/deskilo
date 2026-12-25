@@ -7,6 +7,10 @@ CREATE OR REPLACE FUNCTION public.take_on_rows_refill(p_batch take_on_batches, p
  SET search_path TO 'public'
 AS $function$
 begin
+  if p_batch.state in ('undoing', 'undone') then
+    update public.take_on_rows set data = null where batch_id = p_batch.id and record_id is null;
+    update public.take_on_batches set state = 'staged' where id = p_batch.id;
+  end if;
   if not exists (select 1 from public.take_on_rows where batch_id = p_batch.id and data is null and record_id is null) then
     return;
   end if;
