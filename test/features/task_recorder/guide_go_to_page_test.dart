@@ -26,6 +26,14 @@ GuideStep _step(String id, String action, {String? target}) => GuideStep(
   target: target,
 );
 
+/// Lets a page open and the guide look for its control: three bounded frames,
+/// because the ring keeps moving and there is no rest to wait for.
+Future<void> _frames(WidgetTester tester) async {
+  for (var i = 0; i < 3; i++) {
+    await tester.pump(const Duration(milliseconds: 400));
+  }
+}
+
 void main() {
   group('the page of a step', () {
     test('a screen seam names its page', () {
@@ -265,7 +273,7 @@ void main() {
           ),
         ),
       );
-      await tester.pumpAndSettle();
+      await _frames(tester);
       c
           .read(guideSessionProvider.notifier)
           .start(
@@ -283,13 +291,11 @@ void main() {
               ],
             ),
           );
-      await tester.pump(const Duration(milliseconds: 600));
-      await tester.pumpAndSettle();
+      await _frames(tester);
       final ring = find.byKey(const ValueKey('guide-host-ring'));
       expect(ring, findsNothing, reason: 'another page is open');
       await tester.tap(find.byKey(const ValueKey('guide-host-go-to-page')));
-      await tester.pump(const Duration(milliseconds: 700));
-      await tester.pumpAndSettle();
+      await _frames(tester);
       expect(router.state.uri.toString(), stands);
       expect(ring, findsOneWidget);
       expect(
@@ -300,8 +306,7 @@ void main() {
       );
       // Another tab of Me is not that page.
       router.go('/me?tab=messages');
-      await tester.pump(const Duration(milliseconds: 700));
-      await tester.pumpAndSettle();
+      await _frames(tester);
       expect(ring, findsNothing);
       c.read(guideSessionProvider.notifier).close();
       await tester.pumpWidget(const SizedBox());
