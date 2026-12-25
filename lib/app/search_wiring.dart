@@ -83,6 +83,7 @@ void _openFound(BuildContext context, GoRouter router, String route) {
 /// What [ref]'s person may find now: the lines the window holds itself and
 /// the sources it asks. [router] opens a page, [later] and [appRef] a sheet
 /// once the window has closed.
+@visibleForTesting
 SearchOffers searchOffers(
   BuildContext context,
   WidgetRef ref,
