@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
-import '../../../core/i18n/money_format.dart';
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/state/policy_read.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -54,6 +53,7 @@ class BankReconciliationActions {
       report = await reader.read(
         workspaceId: workspaceId,
         statementId: statementId,
+        accounts: await ref.read(bankAccountsProvider(workspaceId).future),
         sourceLimits: ref.read(bankImportSettingsProvider).limits,
       );
     } on BankRowsUnreadable catch (caught, caughtStack) {
@@ -77,24 +77,16 @@ class BankReconciliationActions {
     if (!sameScope() || workspace == null) {
       throw StateError('workspace changed while reading bank statement');
     }
-    final locale = Localizations.localeOf(context).toString();
-    final date = DateFormat.yMMMd(locale);
+    final content = bankReconciliationContent(report, words, appFormatOf(context));
     final data = <String, Object?>{
       'workspace': workspace.name,
       'workspace_address': sellerAddressOf(workspace: workspace),
-      ...bankReconciliationReportData(
-        report,
-        words: words,
-        money: (minor, currency) =>
-            moneyFormat(currency, locale: locale).formatMinor(minor),
-        date: date.format,
-      ),
+      ...content.data,
     };
-    final notices = bankReconciliationNotices(words, report);
     final letter = prepareLetter(
       context,
       ref,
-      letter: PrintedLetter(kind: 'bank_reconciliation', title: title, mandatoryNotices: notices),
+      letter: PrintedLetter(kind: 'bank_reconciliation', title: title, mandatoryNotices: content.notices),
       data: data,
     );
     await runReportActions(

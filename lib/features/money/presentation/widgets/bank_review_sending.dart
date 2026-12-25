@@ -173,12 +173,13 @@ mixin BankReviewSending<W extends StatefulWidget> on State<W> {
       ),
   ];
 
-  /// The one next act: [act] by its [label], the wait, the check after a silence, or the same act tried again.
-  Widget sendingButton({required String key, required String label, required VoidCallback? act}) {
+  /// The one next act: [act] by its [label], the wait, the check after a silence, or the same act tried again, named by
+  /// [retry] when "Try again" would not say what is left to do.
+  Widget sendingButton({required String key, required String label, required VoidCallback? act, String? retry}) {
     final l10n = context.l10n;
     final waits = sending == BankSending.yes;
     final retries = problem != null && !dueChanged;
-    final said = sending == BankSending.unanswered ? l10n.invoiceMonthCheckAgain : (retries && !waits ? l10n.commonRetry : label);
+    final said = sending == BankSending.unanswered ? l10n.invoiceMonthCheckAgain : (retries && !waits ? retry ?? l10n.commonRetry : label);
     return FilledButton(
       key: ValueKey(key),
       onPressed: switch (sending) {

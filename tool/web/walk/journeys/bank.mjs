@@ -81,7 +81,7 @@ async function takePayments(owner, t) {
   });
   await readStatement(owner, t, statement);
   await owner.step('confirms the payment that names its invoice and has its amount', async (app) => {
-    const confirm = t('bankConfirmReferences', { count: 1 }); // the other three wait for a decision of their own
+    const confirm = t('bankSureConfirm', { count: 1, total: euros(INVOICES[0].total) }); // the other three wait for a decision of their own
     await app.tap(confirm);
     await app.see(t('bankBatchTitle'));
     await app.tap(confirm); // the question's own button says the same

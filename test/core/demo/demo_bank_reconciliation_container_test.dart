@@ -98,7 +98,7 @@ void main() {
       sourceLimits: limits,
     );
     expect(baseline.statementDifferenceCents, 0);
-    expect(baseline.unresolved, isEmpty);
+    expect(baseline.linesOf(BankReportSection.open), isEmpty);
     final pendingXml = baselineXml
         .replaceFirst('DEMO-REPORT-BASE', 'DEMO-REPORT-PENDING')
         .replaceFirst('DEMO-REPORT-1', 'DEMO-PENDING-BOOKED')
@@ -125,7 +125,7 @@ void main() {
       sourceLimits: limits,
     );
     expect(after.statementDifferenceCents, 0);
-    expect(after.unresolved.single.remittance, 'Named unmatched stationery');
+    expect(after.linesOf(BankReportSection.open).single.remittance, 'Named unmatched stationery');
 
     // A later overlapping file repeats both bank IDs. Without a persisted
     // source-to-canonical association, statuses stay unknown. The verified
@@ -163,7 +163,9 @@ void main() {
     );
     await settle();
     expect(find.textContaining('Named unmatched stationery'), findsWidgets);
-    expect(find.textContaining('Partial coverage'), findsWidgets);
+    // The overlapping file holds its days too: the report says so on top, and at its foot what follows from it.
+    expect(find.textContaining('Shares days with the last statement'), findsWidgets);
+    expect(find.textContaining('Whether every movement of the account'), findsWidgets);
 
     // Build the same archive members used by the export, in the Demo scope.
     Map<String, List<int>>? archive;
@@ -214,9 +216,7 @@ void main() {
         for (final notice in [
           l10n.bankReconCoverage,
           l10n.bankReconSeparateReads,
-          l10n.bankReconFileArithmeticScope,
           l10n.bankReconBooksUnavailable,
-          l10n.bankReconClearingUnavailable,
         ]) {
           expect(text, contains(notice));
         }

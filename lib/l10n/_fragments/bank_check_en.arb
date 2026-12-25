@@ -1,0 +1,84 @@
+{
+  "bankCheckSum": "Opening {opening} + movements {movements} = closing {closing}",
+  "@bankCheckSum": {
+    "description": "The figures of a bank statement: opening balance, the sum of its movements, closing balance.",
+    "placeholders": {
+      "opening": {
+        "type": "String"
+      },
+      "movements": {
+        "type": "String"
+      },
+      "closing": {
+        "type": "String"
+      }
+    }
+  },
+  "bankCheckSumUnknown": "Movements {movements}. The bank does not state both balances, so the sum cannot be checked.",
+  "@bankCheckSumUnknown": {
+    "description": "The bank stated no opening or closing balance; the sum of the movements.",
+    "placeholders": {
+      "movements": {
+        "type": "String"
+      }
+    }
+  },
+  "bankCheckAddsUp": "It adds up",
+  "@bankCheckAddsUp": {
+    "description": "The figures of the statement add up."
+  },
+  "bankCheckDiffers": "It does not add up: {amount} apart",
+  "@bankCheckDiffers": {
+    "description": "The closing balance differs from opening plus movements by {amount}. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankCheckSumShared": "Another statement holds some of the same days, so the sum cannot be checked.",
+  "@bankCheckSumShared": {
+    "description": "The sum cannot be checked because an earlier statement holds some of the same days."
+  },
+  "bankCheckWorkedOut": "The opening balance is worked out from the closing balance.",
+  "@bankCheckWorkedOut": {
+    "description": "The bank stated no opening balance; the app worked it out."
+  },
+  "bankCheckFollows": "Follows the last statement",
+  "@bankCheckFollows": {
+    "description": "The statement opens with the closing balance of the one before."
+  },
+  "bankCheckFirst": "The first statement of this account",
+  "@bankCheckFirst": {
+    "description": "No earlier statement of this account was imported."
+  },
+  "bankCheckMissing": "{amount} missing between two statements",
+  "@bankCheckMissing": {
+    "description": "The closing balance of the last statement and the opening balance of this one differ by {amount}. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankCheckOverlaps": "Shares days with the last statement: whether one is missing is not known.",
+  "@bankCheckOverlaps": {
+    "description": "The statement shares days with the one before, so the balances are not compared."
+  },
+  "bankCheckUnknown": "Whether a statement is missing before it is not known: the bank does not state both balances.",
+  "@bankCheckUnknown": {
+    "description": "One balance is not stated by the bank, so a gap between two statements cannot be seen."
+  },
+  "bankCheckExplained": "{explained, plural, one{{explained}} other{{explained}}} of {movements, plural, one{{movements}} other{{movements}}} explained",
+  "@bankCheckExplained": {
+    "description": "How many movements of the statement wait for nobody any more.",
+    "placeholders": {
+      "explained": {
+        "type": "int"
+      },
+      "movements": {
+        "type": "int"
+      }
+    }
+  }
+}

@@ -18,6 +18,7 @@ import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_statement.dart';
 import '../../providers/recorded_bank_lines.dart' show BankMovementWords;
 import '../bank_labels.dart';
+import 'bank_statement_check_note.dart';
 
 /// The preview of [preview] as a form sheet: [onImport] imports into the chosen target and answers null when done or
 /// the sentence of its refusal; [accounts] are the business's active accounts a file without a known one may go to.
@@ -65,6 +66,8 @@ AppFormSheet bankImportPreviewSheet(
       ],
       const FormGap(),
       ..._balances(context, preview.statement),
+      const FormGap.small(),
+      BankStatementCheckNote(check: preview.check, currency: preview.statement.currency, explained: false),
       const FormGap(),
       for (final l in preview.lines) _PreviewLine(line: l),
     ],

@@ -3528,8 +3528,8 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String bankBatchLineRefused(String invoice) {
-    return '$invoice: non confermata. Abbini questo movimento da solo.';
+  String bankBatchLineNotSaved(String invoice, String reason) {
+    return '$invoice: non confermata. $reason';
   }
 
   @override
@@ -3558,10 +3558,110 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String bankBillApprovedNotMatched(String why) {
+    return 'La fattura è approvata. Il movimento non è ancora abbinato alla fattura. $why';
+  }
+
+  @override
   String get bankBillBasisIban => 'suggerita: IBAN del fornitore';
 
   @override
   String get bankBillBasisName => 'suggerita: nome del fornitore';
+
+  @override
+  String get bankBillChanged =>
+      'La fattura è stata modificata nel frattempo. La ricontrolli.';
+
+  @override
+  String bankBillHigher(String amount) {
+    return 'La fattura è più alta di $amount.';
+  }
+
+  @override
+  String bankBillLower(String amount) {
+    return 'La fattura è più bassa di $amount.';
+  }
+
+  @override
+  String bankBillMatchNow(String amount) {
+    return 'Abbinare il movimento · $amount';
+  }
+
+  @override
+  String get bankBillOtherCurrency =>
+      'La fattura è in una valuta diversa da quella del movimento.';
+
+  @override
+  String bankBillRightAndPaid(String amount) {
+    return 'La fattura è corretta e pagata · $amount';
+  }
+
+  @override
+  String bankBillWaitsFor(String who) {
+    return 'In attesa di: $who, per approvare la fattura';
+  }
+
+  @override
+  String get bankCheckAddsUp => 'I conti tornano';
+
+  @override
+  String bankCheckDiffers(String amount) {
+    return 'I conti non tornano: $amount di differenza';
+  }
+
+  @override
+  String bankCheckExplained(int explained, int movements) {
+    String _temp0 = intl.Intl.pluralLogic(
+      explained,
+      locale: localeName,
+      other: '$explained spiegati',
+      one: '$explained spiegato',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      movements,
+      locale: localeName,
+      other: '$movements',
+      one: '$movements',
+    );
+    return '$_temp0 su $_temp1';
+  }
+
+  @override
+  String get bankCheckFirst => 'Il primo estratto di questo conto';
+
+  @override
+  String get bankCheckFollows => 'Segue l’ultimo estratto';
+
+  @override
+  String bankCheckMissing(String amount) {
+    return 'Mancano $amount tra due estratti';
+  }
+
+  @override
+  String get bankCheckOverlaps =>
+      'Ha giorni in comune con l’ultimo estratto: non si sa se ne manca uno.';
+
+  @override
+  String bankCheckSum(String opening, String movements, String closing) {
+    return 'Iniziale $opening + movimenti $movements = finale $closing';
+  }
+
+  @override
+  String get bankCheckSumShared =>
+      'Un altro estratto contiene alcuni degli stessi giorni: la somma non si può verificare.';
+
+  @override
+  String bankCheckSumUnknown(String movements) {
+    return 'Movimenti $movements. La banca non indica entrambi i saldi: la somma non si può verificare.';
+  }
+
+  @override
+  String get bankCheckUnknown =>
+      'Non si sa se manca un estratto prima: la banca non indica entrambi i saldi.';
+
+  @override
+  String get bankCheckWorkedOut =>
+      'Il saldo iniziale è calcolato dal saldo finale.';
 
   @override
   String get bankChooseMovement =>
@@ -3569,17 +3669,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankChooseOtherEnd => 'Non è una fattura: altre scelte';
-
-  @override
-  String bankConfirmReferences(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Confermi $count abbinamenti per riferimento',
-      one: 'Confermi 1 abbinamento per riferimento',
-    );
-    return '$_temp0';
-  }
 
   @override
   String bankConfirmedReferences(int count) {
@@ -4269,26 +4358,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankReconArithmeticDifference =>
-      'Differenza aritmetica del file (movimenti contabilizzati supportati)';
-
-  @override
-  String get bankReconBookingDate =>
-      'Data contabile registrata (può usare la data valuta)';
+      'Il file originale da solo non torna; differenza';
 
   @override
   String get bankReconBooksUnavailable =>
-      'Differenza con i libri non disponibile: mancano il saldo contabile iniziale del conto e le registrazioni complete.';
+      'Il rapporto non confronta il saldo della banca con la contabilità: lì manca il saldo iniziale di questo conto.';
 
   @override
   String get bankReconClearingUnavailable =>
-      'Saldo di compensazione non disponibile: mancano saldo iniziale e dati completi di regolamento.';
+      'Ciò che un fornitore di pagamenti trattiene ancora non è in questo rapporto.';
 
   @override
   String get bankReconClosing => 'Saldo finale indicato dalla banca';
 
   @override
   String get bankReconCoverage =>
-      'Copertura parziale: il periodo dichiarato dalla banca e la copertura completa del conto non sono accertati.';
+      'Non si sa se qui ci sono tutti i movimenti del conto: contano solo gli estratti importati.';
 
   @override
   String get bankReconCsvMappingUnavailable =>
@@ -4296,7 +4381,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankReconFileArithmeticScope =>
-      'Il calcolo del file confronta i suoi saldi con i movimenti contabilizzati supportati e accettati dall’analizzatore di importazione; non è una riconciliazione con la contabilità.';
+      'Il file originale contiene movimenti diversi da quelli conservati qui.';
 
   @override
   String get bankReconFormatUnavailable =>
@@ -4311,7 +4396,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'I rapporti di riconciliazione bancaria non sono disponibili per questa esportazione.';
 
   @override
-  String get bankReconObservedDates => 'Date dei movimenti registrati';
+  String get bankReconObservedDates => 'Movimenti';
 
   @override
   String get bankReconOpening => 'Saldo iniziale indicato dalla banca';
@@ -4329,7 +4414,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankReconSeparateReads =>
-      'Estratti, movimenti e fonte sono letti separatamente; non costituiscono una fotografia fissa.';
+      'Il rapporto mostra l’estratto com’era quando il rapporto è stato fatto.';
 
   @override
   String get bankReconSourceNotRetained =>
@@ -4355,8 +4440,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa versione non riesce a leggere alcuni movimenti di questo estratto, quindi il resoconto non viene creato. Aggiorna l\'app, poi riapri l\'estratto.';
 
   @override
-  String get bankReconValueDate =>
-      'Data valuta registrata (può usare la data contabile)';
+  String get bankReconValueDate => 'data valuta';
 
   @override
   String bankRecordedBody(String amount, String name) {
@@ -4436,6 +4520,39 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankReopenTitle => 'Riaprire questo movimento?';
+
+  @override
+  String bankReportMatched(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'Abbinati ($_temp0)';
+  }
+
+  @override
+  String bankReportOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'Aperti ($_temp0)';
+  }
+
+  @override
+  String bankReportSetAside(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'Messi da parte ($_temp0)';
+  }
 
   @override
   String get bankReturnBody =>
@@ -4683,6 +4800,17 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankSupplierRefundUndo => 'Annulla il rimborso';
+
+  @override
+  String bankSureConfirm(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Confermi i $count abbinamenti sicuri · $total',
+      one: 'Confermi l’abbinamento sicuro · $total',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get bankTakeBackBody =>

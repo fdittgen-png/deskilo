@@ -113,6 +113,11 @@ void main() {
     expect(find.textContaining('Instant transfer'), findsNWidgets(2));
     expect(find.textContaining('Returned direct debit'), findsOneWidget);
     expect(find.textContaining('Proposed: invoice F-2026-0042, Atelier Lumi'), findsOneWidget);
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('bank-check')), matching: find.text('The first statement of this account')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('bank-check-explained')), findsNothing, reason: 'nothing is matched before the import');
     expect(find.text('Import 9 movements'), findsOneWidget);
 
     await importIt(tester);
