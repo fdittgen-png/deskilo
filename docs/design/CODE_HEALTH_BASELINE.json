@@ -5,7 +5,6 @@
     "fileLength": {
       "lib/features/auth/presentation/screens/auth_screen.dart": 525,
 
-      "lib/features/directory/data/supabase_messenger_repository.dart": 507,
 
       "lib/features/kiosk/presentation/screens/kiosk_screen.dart": 586,
 

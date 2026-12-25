@@ -50294,6 +50294,12 @@ abstract class AppLocalizations {
   /// **'Change the meeting'**
   String get meMeetingChange;
 
+  /// A meeting saved or moved from an older version than the one that stands: nothing was saved.
+  ///
+  /// In en, this message translates to:
+  /// **'This meeting was changed on another device since you opened it. Read it again, then make your change once more.'**
+  String get meMeetingChangedMeanwhile;
+
   /// #4735 M3 the meeting form: its day
   ///
   /// In en, this message translates to:
@@ -50431,6 +50437,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Where'**
   String get meMeetingPlace;
+
+  /// Button beside meMeetingChangedMeanwhile: loads the meeting as it stands into the form.
+  ///
+  /// In en, this message translates to:
+  /// **'Read again'**
+  String get meMeetingReadAgain;
 
   /// #4735 M3 the meeting form: the save failed
   ///

@@ -32,6 +32,12 @@ export interface Submission {
   verdict?: "accepted" | "rejected";
 }
 
+/** What a check of the connection found: the account's company, as far as the platform says it, or why there is no
+ * connection. `register` says that the number is of a company register, and not one a test account made up. */
+export type ConnectionCheck =
+  | { ok: true; companyName: string | null; companyNumber: string | null; register: boolean; live: boolean | null }
+  | { ok: false; reason: "access_refused" | "not_reachable" | "unexpected_answer"; httpStatus?: number };
+
 /** One provider, declared where it is implemented (#3337). The registry in
  * connectors.ts is the only list of them: removing a provider is deleting its
  * file and its line there, and no switch elsewhere names it. */
@@ -52,6 +58,8 @@ export interface Connector {
     doc: ConnectorDocument,
     fetchImpl: Fetch,
   ): Promise<Submission>;
+  /** Whether the stored access opens the account, with nothing sent; absent = the provider has no check. */
+  check?(cfg: Config, fetchImpl: Fetch): Promise<ConnectionCheck>;
   /** What became of an earlier submission; absent = no read-back. */
   status?(
     cfg: Config,
@@ -79,6 +87,10 @@ export interface ConnectorDocument {
 
 /** A provider's own words, cut to what a log row can hold. */
 export const clip = (text: string, max = 500): string => text.slice(0, max);
+
+/** A word or sentence of a platform as one line of plain text of at most [max] characters; "" for anything else. */
+export const plain = (said: unknown, max: number): string =>
+  typeof said === "string" ? clip(said.slice(0, 4 * max).replace(/[\p{Cc}\s]+/gu, " ").trim(), max) : "";
 
 /** Text with what can carry a credential taken out: a URL (its query can
  * carry a key) and a `key=value` pair of a secret's name. */

@@ -104,7 +104,10 @@ abstract interface class MessengerRepository {
     DateTime? beforeAt,
     String? beforeId,
   });
-  Future<String> sendGroupMessage(String group, String body);
+
+  /// Sends [body] into [group] and answers the group. [requestId] is the send's own: repeated with it after a lost
+  /// answer, the message is there once.
+  Future<String> sendGroupMessage(String group, String body, {required String requestId});
   Future<void> markGroupRead(String group);
   Future<void> deleteGroupMessage(String message);
   Future<GroupReach> groupReach(String message);
@@ -144,7 +147,10 @@ abstract interface class MessengerRepository {
     DateTime? beforeAt,
     String? beforeId,
   });
-  Future<String> sendAccountMessage(String recipient, String body);
+
+  /// Sends [body] to [recipient] and answers the conversation it landed in. [requestId] is the send's own: repeated
+  /// with it after a lost answer, the message is there once.
+  Future<String> sendAccountMessage(String recipient, String body, {required String requestId});
   Future<void> markAccountConversationRead(String conversation);
   Future<void> deleteAccountMessage(String message);
 
