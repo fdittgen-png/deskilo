@@ -491,7 +491,8 @@ jobs:
     runs-on: ubuntu-latest
     needs: [tested]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
-    timeout-minutes: 30
+    # 60 when every file runs alone: on a slow day (25 December 2026) the limit cut it off before its last files.
+    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.bundle == 'off') && 60 || 30 }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -653,7 +654,8 @@ jobs:
     # and 22.7 min (other); after it 809-1157 s per job over three green
     # runs (largest 19.3 min). 30 minutes leaves 55 % headroom.
     # Bundled it takes 15; the nightly runs every file alone, 28 on 25 December.
-    timeout-minutes: 45
+    # 60 when every file runs alone: on a slow day (25 December 2026) the limit cut it off before its last files.
+    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.bundle == 'off') && 60 || 45 }}
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
@@ -1028,7 +1030,8 @@ jobs:
     # and 22.7 min (other); after it 809-1157 s per job over three green
     # runs (largest 19.3 min). 30 minutes leaves 55 % headroom.
     # #4746 — run 48358988855 (9 Dec 2026): 27:00 of 30 min. 40 stops the cuts at no runner cost; past 35, split it.
-    timeout-minutes: 40
+    # 60 when every file runs alone: on a slow day (25 December 2026) the limit cut it off before its last files.
+    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.bundle == 'off') && 60 || 40 }}
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
