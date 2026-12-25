@@ -12249,6 +12249,26 @@ class AppLocalizationsIt extends AppLocalizations {
   String get countryNameUS => 'Stati Uniti';
 
   @override
+  String countrySummaryInvoicesOnly(String country) {
+    return '$country: le fatture sono pronte qui. Chieda al Suo consulente fiscale della dichiarazione IVA e delle fatture elettroniche; per questo paese l\'app non prepara ancora né l\'una né le altre.';
+  }
+
+  @override
+  String countrySummaryNoVatReturn(String country) {
+    return '$country: le fatture e le fatture elettroniche sono pronte qui. Non c\'è una dichiarazione IVA.';
+  }
+
+  @override
+  String countrySummaryOwnReturn(String country) {
+    return '$country: le fatture e le fatture elettroniche sono pronte qui. La dichiarazione IVA la compila Lei sul sito dell\'amministrazione fiscale.';
+  }
+
+  @override
+  String countrySummaryReady(String country) {
+    return '$country: le fatture, le fatture elettroniche e la dichiarazione IVA sono pronte qui. La dichiarazione la presenta Lei all\'amministrazione fiscale.';
+  }
+
+  @override
   String countryUnknownRecovery(String code) {
     return 'Il paese di questo spazio ($code) non è nell\'elenco dell\'app. I dati che ne dipendono non sono proposti: scelga il paese nelle impostazioni dello spazio.';
   }
@@ -12444,17 +12464,17 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String coverageCatalogueOnly(String operation, String country) {
-    return '$operation: solo a catalogo. $country è a catalogo, ma nessun suo modulo è installato. Verifichi ogni obbligo con il Suo consulente fiscale.';
+    return '$operation: l\'app non lo fa ancora per questo paese ($country). Chieda al Suo consulente fiscale che cosa deve fare.';
   }
 
   @override
   String coverageNeedsSetup(String operation, String subject) {
-    return '$operation: da configurare. $subject è installato e non configurato in questo spazio. Inserisca i suoi dati nelle impostazioni della piattaforma di fatturazione elettronica.';
+    return '$operation: l\'app può farlo ($subject), ma mancano i dati necessari. Li inserisca nelle impostazioni della piattaforma di fatturazione elettronica.';
   }
 
   @override
   String coverageNotApplicable(String operation, String country) {
-    return '$operation: non applicabile. La regola non si applica in $country.';
+    return '$operation: in questo paese ($country) non si applica. Non deve fare nulla.';
   }
 
   @override
@@ -12473,11 +12493,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get coverageOpDocumentFormat => 'Formato della fattura';
 
   @override
-  String get coverageOpEinvoiceGeneration => 'File della fattura elettronica';
+  String get coverageOpEinvoiceGeneration => 'Fattura elettronica';
 
   @override
   String get coverageOpEinvoiceTransmission =>
-      'Trasmissione della fattura elettronica';
+      'Invio delle fatture elettroniche';
 
   @override
   String get coverageOpFiscalCounterSale =>
@@ -12491,68 +12511,68 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String coverageQualified(String operation, String subject) {
-    return '$operation: qualificato. Segue $subject e la sua accettazione è registrata.';
+    return '$operation: l\'app può farlo ($subject), ed è confermato.';
   }
 
   @override
   String coverageStale(String operation, String subject) {
-    return '$operation: superato. La prova registrata non corrisponde più a $subject. Controlli il risultato prima di farvi affidamento.';
+    return '$operation: l\'app può farlo ($subject). Era confermato, ma da allora è cambiato; controlli il risultato prima di farvi affidamento.';
   }
 
   @override
   String get coverageSubjectCounterRegistry =>
-      'il registro delle casse del server';
+      'le regole di cassa del Suo paese';
 
   @override
   String coverageTestOnly(String operation, String subject) {
-    return '$operation: solo in prova. Segue $subject; è testato qui e non è registrata alcuna accettazione. Controlli il risultato prima di farvi affidamento.';
+    return '$operation: l\'app può farlo ($subject). Non c\'è ancora una conferma ufficiale; controlli il risultato prima di farvi affidamento.';
   }
 
   @override
   String coverageUnavailable(String operation, String country) {
-    return '$operation: non disponibile. $country lo richiede e nulla di installato qui lo copre. Usi il servizio dell\'amministrazione o di un fornitore.';
+    return '$operation: questo paese ($country) ha regole che l\'app non rispetta ancora. Usi il servizio dell\'amministrazione fiscale o di un altro fornitore.';
   }
 
   @override
   String coverageUnknown(String operation, String country) {
-    return '$operation: sconosciuto. Nulla qui indica se $country lo richiede, il che non lo rende facoltativo. Verifichi l\'obbligo con il Suo consulente fiscale.';
+    return '$operation: nulla qui indica se questo paese ($country) lo richiede. Chieda al Suo consulente fiscale; non lo consideri facoltativo.';
   }
 
   @override
   String coverageVatFilingCatalogueOnly(String country) {
-    return 'File della dichiarazione IVA: solo a catalogo. $country è nel catalogo, ma nessun suo modulo è installato: non viene scritto nulla di specifico del paese. Verifichi ogni obbligo con il Suo consulente fiscale.';
+    return 'Dichiarazione IVA: l\'app non ne prepara per questo paese ($country). Chieda al Suo consulente fiscale che cosa deve presentare.';
   }
 
   @override
   String coverageVatFilingNeedsSetup(String country) {
-    return 'File della dichiarazione IVA: da configurare. Completi l\'identità legale che il file di dichiarazione di $country richiede.';
+    return 'Dichiarazione IVA: l\'app la prepara non appena i dati legali della Sua azienda sono completi. Completi ciò che questo paese ($country) richiede.';
   }
 
   @override
   String coverageVatFilingNotApplicable(String country) {
-    return 'File della dichiarazione IVA: non applicabile. $country tassa le vendite, non il valore aggiunto: nessun file di dichiarazione IVA si applica.';
+    return 'Dichiarazione IVA: non esiste. Questo paese ($country) tassa le vendite, non il valore aggiunto. Chieda al Suo consulente fiscale quali dichiarazioni dell\'imposta sulle vendite deve presentare.';
   }
 
   @override
   String get coverageVatFilingQualified =>
-      'File della dichiarazione IVA: qualificato. La sua accettazione da parte dell\'amministrazione è registrata.';
+      'Dichiarazione IVA: l\'app la prepara, e l\'amministrazione fiscale ne ha già accettata una fatta con questa app. La invia Lei.';
 
   @override
   String get coverageVatFilingStale =>
-      'File della dichiarazione IVA: prova scaduta. La prova registrata non corrisponde più al file scritto qui. Controlli il file prima di presentarlo.';
+      'Dichiarazione IVA: l\'app la prepara. L\'amministrazione fiscale ne ha accettata una fatta con questa app, ma da allora la dichiarazione è cambiata; la rilegga prima di inviarla.';
 
   @override
   String get coverageVatFilingTestOnly =>
-      'File della dichiarazione IVA: solo in prova. È testato qui e non è registrata alcuna accettazione da parte dell\'amministrazione. Controlli il file prima di presentarlo.';
+      'Dichiarazione IVA: l\'app la prepara. L\'amministrazione fiscale non ne ha ancora confermata una fatta con questa app; la rilegga prima di inviarla.';
 
   @override
   String coverageVatFilingUnavailable(String country) {
-    return 'File della dichiarazione IVA: non disponibile. Nessun modulo installato scrive il file di dichiarazione di $country, anche se le sue aliquote IVA sono note. Prepari la dichiarazione qui sotto e la presenti sul portale dell\'amministrazione.';
+    return 'Dichiarazione IVA: l\'app calcola gli importi; Lei compila il modello ufficiale ($country) sul sito dell\'amministrazione fiscale.';
   }
 
   @override
   String coverageVatFilingUnknown(String country) {
-    return 'File della dichiarazione IVA: sconosciuto. Il riferimento fiscale non indica alcuna regola IVA per $country, quindi qui non si sa se una dichiarazione è dovuta. Verifichi l\'obbligo con il Suo consulente fiscale.';
+    return 'Dichiarazione IVA: nulla qui indica se questo paese ($country) la richiede. Chieda al Suo consulente fiscale; non la consideri facoltativa.';
   }
 
   @override
@@ -35665,7 +35685,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get onboardingStartEmptyDesc =>
-      'Lei disegna le sue sale e le sue scrivanie, oppure le aggiunge più tardi.';
+      'Lei disegna le Sue sale e le Sue scrivanie, oppure le aggiunge più tardi.';
 
   @override
   String get onboardingStartFrom => 'Partire da';
@@ -64452,7 +64472,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quanto basta per prenotare, scansionare ed esplorare fin dal primo minuto.';
 
   @override
-  String get templateTinyName => 'Un piccolo spazio di coworking';
+  String get templateTinyName => 'Un piccolo spazio';
 
   @override
   String templateValidatorsToChoose(String types) {

@@ -12283,6 +12283,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get countryNameUS => 'États-Unis';
 
   @override
+  String countrySummaryInvoicesOnly(String country) {
+    return '$country : les factures sont prêtes ici. Interrogez votre conseiller fiscal sur la déclaration de TVA et les factures électroniques ; l\'application n\'établit encore ni l\'une ni les autres pour ce pays.';
+  }
+
+  @override
+  String countrySummaryNoVatReturn(String country) {
+    return '$country : les factures et les factures électroniques sont prêtes ici. Il n\'y a pas de déclaration de TVA.';
+  }
+
+  @override
+  String countrySummaryOwnReturn(String country) {
+    return '$country : les factures et les factures électroniques sont prêtes ici. Vous remplissez la déclaration de TVA sur le site de l\'administration fiscale.';
+  }
+
+  @override
+  String countrySummaryReady(String country) {
+    return '$country : les factures, les factures électroniques et la déclaration de TVA sont prêtes ici. Vous déposez vous-même la déclaration auprès de l\'administration fiscale.';
+  }
+
+  @override
   String countryUnknownRecovery(String code) {
     return 'Le pays de cet espace ($code) ne figure pas dans la liste de l\'application. Les informations qui en dépendent ne sont pas proposées : choisissez le pays dans les réglages de l\'espace.';
   }
@@ -12477,17 +12497,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String coverageCatalogueOnly(String operation, String country) {
-    return '$operation : catalogue seulement. $country figure au catalogue, mais aucun de ses modules n\'est installé. Vérifiez chaque obligation avec votre conseiller fiscal.';
+    return '$operation : l\'application ne le fait pas encore pour ce pays ($country). Demandez à votre conseiller fiscal ce que vous devez faire.';
   }
 
   @override
   String coverageNeedsSetup(String operation, String subject) {
-    return '$operation : à configurer. $subject est installé et n\'est pas configuré dans cet espace. Saisissez ses données dans les réglages de la plateforme de facturation électronique.';
+    return '$operation : l\'application sait le faire ($subject), mais il manque les données nécessaires. Saisissez-les dans les réglages de la plateforme de facturation électronique.';
   }
 
   @override
   String coverageNotApplicable(String operation, String country) {
-    return '$operation : sans objet. La règle ne s\'applique pas en $country.';
+    return '$operation : cela ne s\'applique pas dans ce pays ($country). Vous n\'avez rien à faire.';
   }
 
   @override
@@ -12506,11 +12526,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coverageOpDocumentFormat => 'Format de la facture';
 
   @override
-  String get coverageOpEinvoiceGeneration => 'Fichier de facture électronique';
+  String get coverageOpEinvoiceGeneration => 'Facture électronique';
 
   @override
   String get coverageOpEinvoiceTransmission =>
-      'Transmission de la facture électronique';
+      'Envoi des factures électroniques';
 
   @override
   String get coverageOpFiscalCounterSale =>
@@ -12524,68 +12544,68 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String coverageQualified(String operation, String subject) {
-    return '$operation : qualifié. Il suit $subject, et son acceptation est enregistrée.';
+    return '$operation : l\'application sait le faire ($subject), et c\'est confirmé.';
   }
 
   @override
   String coverageStale(String operation, String subject) {
-    return '$operation : périmé. La preuve enregistrée ne correspond plus à $subject. Vérifiez le résultat avant de vous y fier.';
+    return '$operation : l\'application sait le faire ($subject). C\'était confirmé, mais cela a changé depuis : vérifiez le résultat avant de vous y fier.';
   }
 
   @override
   String get coverageSubjectCounterRegistry =>
-      'le registre des caisses du serveur';
+      'les règles de caisse de votre pays';
 
   @override
   String coverageTestOnly(String operation, String subject) {
-    return '$operation : en test seulement. Il suit $subject ; il est testé ici, et aucune acceptation n\'est enregistrée. Vérifiez le résultat avant de vous y fier.';
+    return '$operation : l\'application sait le faire ($subject). Rien d\'officiel ne le confirme encore : vérifiez le résultat avant de vous y fier.';
   }
 
   @override
   String coverageUnavailable(String operation, String country) {
-    return '$operation : indisponible. $country l\'exige, et rien d\'installé ici ne le prend en charge. Passez par le service de l\'administration ou d\'un prestataire.';
+    return '$operation : ce pays ($country) a des règles que l\'application ne respecte pas encore. Passez par le service de l\'administration fiscale ou d\'un autre prestataire.';
   }
 
   @override
   String coverageUnknown(String operation, String country) {
-    return '$operation : inconnu. Rien ici ne dit si $country l\'exige, ce qui ne le rend pas facultatif. Vérifiez l\'obligation avec votre conseiller fiscal.';
+    return '$operation : rien ici ne dit si ce pays ($country) l\'exige. Interrogez votre conseiller fiscal ; ne le considérez pas comme facultatif.';
   }
 
   @override
   String coverageVatFilingCatalogueOnly(String country) {
-    return 'Fichier de déclaration de TVA : catalogue seulement. $country figure au catalogue, mais aucun de ses modules n\'est installé : rien de propre au pays n\'est écrit. Vérifiez chaque obligation avec votre conseiller fiscal.';
+    return 'Déclaration de TVA : l\'application n\'en établit pas pour ce pays ($country). Demandez à votre conseiller fiscal ce que vous devez déposer.';
   }
 
   @override
   String coverageVatFilingNeedsSetup(String country) {
-    return 'Fichier de déclaration de TVA : à configurer. Complétez l\'identité légale que demande le fichier de déclaration de $country.';
+    return 'Déclaration de TVA : l\'application l\'établit dès que les informations légales de votre entreprise sont complètes. Complétez ce que ce pays ($country) demande.';
   }
 
   @override
   String coverageVatFilingNotApplicable(String country) {
-    return 'Fichier de déclaration de TVA : sans objet. $country taxe les ventes, pas la valeur ajoutée : aucun fichier de déclaration de TVA ne s\'applique.';
+    return 'Déclaration de TVA : il n\'y en a pas. Ce pays ($country) taxe les ventes, pas la valeur ajoutée. Demandez à votre conseiller fiscal quelles déclarations de taxe sur les ventes vous devez déposer.';
   }
 
   @override
   String get coverageVatFilingQualified =>
-      'Fichier de déclaration de TVA : qualifié. Son acceptation par l\'administration est enregistrée.';
+      'Déclaration de TVA : l\'application l\'établit, et l\'administration fiscale en a déjà accepté une venant de cette application. Vous l\'envoyez vous-même.';
 
   @override
   String get coverageVatFilingStale =>
-      'Fichier de déclaration de TVA : preuve périmée. La preuve enregistrée ne correspond plus au fichier écrit ici. Vérifiez le fichier avant de le déposer.';
+      'Déclaration de TVA : l\'application l\'établit. L\'administration fiscale en a accepté une venant de cette application, mais la déclaration a changé depuis : relisez-la avant de l\'envoyer.';
 
   @override
   String get coverageVatFilingTestOnly =>
-      'Fichier de déclaration de TVA : en test seulement. Il est testé ici, et aucune acceptation par l\'administration n\'est enregistrée. Vérifiez le fichier avant de le déposer.';
+      'Déclaration de TVA : l\'application l\'établit. L\'administration fiscale n\'en a pas encore confirmé une venant de cette application : relisez-la avant de l\'envoyer.';
 
   @override
   String coverageVatFilingUnavailable(String country) {
-    return 'Fichier de déclaration de TVA : indisponible. Aucun module installé n\'écrit le fichier de déclaration de $country, bien que ses taux de TVA soient connus. Préparez la déclaration ci-dessous et déposez-la sur le portail de l\'administration.';
+    return 'Déclaration de TVA : l\'application calcule les montants ; vous remplissez le formulaire officiel ($country) sur le site de l\'administration fiscale.';
   }
 
   @override
   String coverageVatFilingUnknown(String country) {
-    return 'Fichier de déclaration de TVA : inconnu. La référence fiscale ne pose aucune règle de TVA pour $country : on ne sait pas ici si une déclaration est due. Vérifiez l\'obligation avec votre conseiller fiscal.';
+    return 'Déclaration de TVA : rien ici ne dit si ce pays ($country) en exige une. Interrogez votre conseiller fiscal ; ne la considérez pas comme facultative.';
   }
 
   @override
@@ -64640,7 +64660,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'De quoi réserver, scanner et tout découvrir dès la première minute.';
 
   @override
-  String get templateTinyName => 'Un petit espace de coworking';
+  String get templateTinyName => 'Un petit espace';
 
   @override
   String templateValidatorsToChoose(String types) {
