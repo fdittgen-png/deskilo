@@ -9,6 +9,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -50,21 +51,18 @@ class _DiscoveryKindChipsState extends State<DiscoveryKindChips> {
     if (old.selected != widget.selected) _reveal();
   }
 
-  /// Brings the chosen kind into the visible part of the row, as an address
-  /// may name one further right; a chip in sight does not move. Only this row
-  /// is moved, not what it stands in.
+  /// Brings the chosen kind to the middle of the row, as an address may name
+  /// one further right; a chip that is wholly in sight does not move. Only this
+  /// row is moved, not what it stands in.
   void _reveal() => WidgetsBinding.instance.addPostFrameCallback((_) {
-    if (!mounted) return;
-    final chip = _places[widget.selected]?.currentContext;
+    final chip = mounted ? _places[widget.selected]?.currentContext : null;
     final box = chip?.findRenderObject();
     if (chip == null || box == null) return;
     final row = Scrollable.of(chip).position;
-    for (final edge in const [
-      ScrollPositionAlignmentPolicy.keepVisibleAtStart,
-      ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
-    ]) {
-      unawaited(row.ensureVisible(box, alignmentPolicy: edge));
-    }
+    final view = RenderAbstractViewport.of(box);
+    final inSight =
+        row.pixels >= view.getOffsetToReveal(box, 1).offset && row.pixels <= view.getOffsetToReveal(box, 0).offset;
+    if (!inSight) unawaited(row.ensureVisible(box, alignment: 0.5));
   });
 
   @override
