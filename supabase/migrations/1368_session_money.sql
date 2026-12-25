@@ -404,8 +404,8 @@ end;
 $earlier$;
 
 -- ── the classes under one filter ────────────────────────────────────────────────────────────────────────
--- Teachers are counted under the filter that is asked: a service, a room, a day or an hour is applied to the classes, and
--- then the teachers with too few customers among them stand together. A filter by teacher is applied after that.
+-- A teacher is named when they have customers enough in the whole period and under the filter that is asked, a service, a
+-- room, a day or an hour. The others stand together. A filter by teacher is applied after that.
 -- restates 1367
 create or replace function public.session_kpi_scope(p_workspace_id uuid, p_from timestamptz, p_to timestamptz, p_filter_by text, p_filter_value text)
 returns table (session_id uuid, service_id uuid, room_id uuid, starts_at timestamptz, ends_at timestamptz, weekday int, hour int,
@@ -413,33 +413,40 @@ returns table (session_id uuid, service_id uuid, room_id uuid, starts_at timesta
                late_not_refilled int, waiting int)
 language sql stable security definer set search_path = public as $$
   with f as materialized (
-    -- the classes the question is about come first: the customers of a teacher are counted among them
-    select x.* from public.session_kpi_facts(p_workspace_id, p_from, p_to) x
-     where p_filter_by is null or p_filter_by = 'practitioner'
-        or p_filter_value = case p_filter_by when 'service' then x.service_id::text
-                                             when 'room' then coalesce(x.room_id::text, 'none')
-                                             when 'weekday' then x.weekday::text
-                                             when 'hour' then x.hour::text end
+    select x.*, p_filter_by is null or p_filter_by = 'practitioner'
+             or p_filter_value is not distinct from case p_filter_by when 'service' then x.service_id::text
+                                                                     when 'room' then coalesce(x.room_id::text, 'none')
+                                                                     when 'weekday' then x.weekday::text
+                                                                     when 'hour' then x.hour::text end as asked
+      from public.session_kpi_facts(p_workspace_id, p_from, p_to) x
   ), rule as (
     select (public.kpi_registry() #>> '{sessions.fill_rate,min_cohort}')::int as smallest
   ), customers as (
-    select t.id as teacher, p.id as person from f cross join unnest(f.teachers) t(id) left join lateral unnest(f.people) p(id) on true
+    -- one ranking for two groups of classes: all of the period, and those under the filter
+    select g.asked, t.id as teacher, p.id as person
+      from (values (false), (true)) g(asked) join f on f.asked or not g.asked
+      cross join unnest(f.teachers) t(id) left join lateral unnest(f.people) p(id) on true
   ), ranked as (
-    select c.teacher, count(distinct c.person) as people, row_number() over (order by count(distinct c.person), c.teacher) as n
-      from customers c group by c.teacher
+    select c.asked, c.teacher, count(distinct c.person) as people,
+           row_number() over (partition by c.asked order by count(distinct c.person), c.teacher) as n
+      from customers c group by c.asked, c.teacher
   ), few as (
-    select count(*) filter (where r.people < rule.smallest) as n, count(*) as teachers from rule left join ranked r on true
+    select r.asked, count(*) filter (where r.people < rule.smallest) as n, count(*) as teachers from rule cross join ranked r group by r.asked
   ), together as (
     -- how many of the smallest stand as "others": none, or at least two with enough customers between them, or everybody
-    select case when few.n = 0 then 0 else coalesce((
-             select min(r.n) from ranked r where r.n >= few.n
-                and (select count(distinct c.person) from customers c join ranked q on q.teacher = c.teacher where q.n <= r.n) >= rule.smallest),
+    select few.asked, case when few.n = 0 then 0 else coalesce((
+             select min(r.n) from ranked r where r.asked = few.asked and r.n >= few.n
+                and (select count(distinct c.person) from customers c join ranked q on q.asked = c.asked and q.teacher = c.teacher
+                      where c.asked = few.asked and q.n <= r.n) >= rule.smallest),
              few.teachers) end as n
       from few cross join rule
+  ), others as (
+    -- a teacher is named only where both groups allow it
+    select distinct r.teacher from ranked r join together t on t.asked = r.asked where r.n <= t.n
   ), named as (
-    select f.*, coalesce((select array_agg(distinct case when r.n > together.n then r.teacher::text else 'others' end)
-                            from ranked r cross join together where r.teacher = any (f.teachers)), array['none']) as teacher_keys
-      from f
+    select f.*, coalesce((select array_agg(distinct case when o.teacher is null then t.id::text else 'others' end)
+                            from unnest(f.teachers) t(id) left join others o on o.teacher = t.id), array['none']) as teacher_keys
+      from f where f.asked
   )
   select n.session_id, n.service_id, n.room_id, n.starts_at, n.ends_at, n.weekday, n.hour, n.teachers, n.teacher_keys,
          n.offered, n.taken, n.came, n.not_come, n.attendance_open, n.late_not_refilled, n.waiting
@@ -705,9 +712,10 @@ revoke execute on function public.kpi_session_sales(uuid, timestamptz, timestamp
 grant execute on function public.kpi_session_sales(uuid, timestamptz, timestamptz, text, text, text) to authenticated;
 
 -- ── the rows behind an amount ───────────────────────────────────────────────────────────────────────────
--- Page by page, and no customer in them. The rows name the class, and of its worth the exact time, for whoever may read
--- the people, while the teachers of the period may be told apart. For everybody else a row has the service and the day,
--- and the rows of one day stand in no order of time: days_only says so.
+-- Page by page, and no customer in them. What the classes were worth is read class by class by whoever may read the people;
+-- a class of a teacher who stands among the others has its service, its day and its amount (day_only), after the named
+-- classes of its day. Documents and payments have their number for whoever reads the finances, and the class for whoever
+-- may read the people.
 create or replace function public.kpi_session_sale_rows_v1(p_workspace_id uuid, p_from timestamptz, p_to timestamptz, p_measure text,
                                                            p_filter_by text default null, p_filter_value text default null,
                                                            p_after int default 0, p_limit int default 100)
@@ -715,31 +723,34 @@ returns jsonb language plpgsql stable security definer set search_path = public 
 declare
   v_limit int := least(greatest(coalesce(p_limit, 100), 1), 200);
   v_after int := greatest(coalesce(p_after, 0), 0);
-  v_withheld boolean;
-  v_named boolean;
+  v_people boolean;
   v_zone text := (select coalesce(nullif(w.timezone, ''), 'UTC') from public.workspaces w where w.id = p_workspace_id);
 begin
   perform public.require_session_sales(p_workspace_id, p_from, p_to, null, p_filter_by, p_filter_value);
   if coalesce(p_measure, '') not in ('invoiced', 'received', 'value') then
     perform public.refuse('DKO14', '{"reason": "unknown"}'::jsonb, 'the rows are of what was invoiced, received or worth');
   end if;
-  v_withheld := public.session_sale_withheld(p_workspace_id, p_from, p_to, p_filter_by, p_filter_value);
-  if p_filter_by is not distinct from 'practitioner' and v_withheld then
+  v_people := coalesce(public.has_permission(p_workspace_id, 'viewPersonalData'), false);
+  if p_measure = 'value' and not v_people then
+    perform public.refuse('DKN01', null, 'what each class was worth asks for the right to the people');
+  end if;
+  if p_filter_by is not distinct from 'practitioner' and public.session_sale_withheld(p_workspace_id, p_from, p_to, p_filter_by, p_filter_value) then
     return '{"rows": [], "next": null, "withheld": true}'::jsonb;
   end if;
-  v_named := coalesce(public.has_permission(p_workspace_id, 'viewPersonalData'), false) and not v_withheld;
   return (
     with page as (
-      select s.*, d.shown, row_number() over (order by d.shown, s.ref, s.kind) as n
-        from public.session_sale_scope(p_workspace_id, p_from, p_to, null, p_filter_by, p_filter_value) s
-        cross join lateral (select case when v_named or p_measure <> 'value' then s.at
-                                        else date_trunc('day', s.at at time zone v_zone) at time zone v_zone end as shown) d
+      select s.*, o.among, d.shown, row_number() over (order by d.sorted, o.among, d.shown, s.ref, s.kind) as n
+        from public.session_sale_scope(p_workspace_id, p_from, p_to, case when v_people then 'practitioner' end, p_filter_by, p_filter_value) s
+        cross join lateral (select 'others' = any (coalesce(s.keys, '{}')) as among) o
+        cross join lateral (select date_trunc('day', s.at at time zone v_zone) at time zone v_zone as day) l
+        cross join lateral (select case when p_measure = 'value' then l.day else s.at end as sorted,
+                                   case when p_measure = 'value' and o.among then l.day else s.at end as shown) d
        where s.measure = p_measure
-       order by d.shown, s.ref, s.kind offset v_after limit v_limit + 1
+       order by d.sorted, o.among, d.shown, s.ref, s.kind offset v_after limit v_limit + 1
     )
-    select jsonb_build_object('withheld', false, 'days_only', not v_named, 'next', case when count(*) > v_limit then v_after + v_limit end,
+    select jsonb_build_object('withheld', false, 'next', case when count(*) > v_limit then v_after + v_limit end,
       'rows', coalesce(jsonb_agg(jsonb_build_object('at', p.shown, 'kind', p.kind, 'amount_minor', p.amount_minor, 'currency', p.currency,
-                'number', p.number, 'open', p.open, 'session_id', case when v_named then x.id end, 'service', coalesce(v.name, '')) order by p.n)
+                'number', p.number, 'open', p.open, 'day_only', p_measure = 'value' and p.among, 'session_id', case when v_people and not p.among then x.id end, 'service', coalesce(v.name, '')) order by p.n)
                 filter (where p.n <= v_after + v_limit), '[]'::jsonb))
       from page p
       left join public.sessions x on x.workspace_id = p_workspace_id and cardinality(p.session_ids) = 1 and x.id = p.session_ids[1]

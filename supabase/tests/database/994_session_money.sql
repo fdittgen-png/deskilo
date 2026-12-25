@@ -10,7 +10,7 @@
 --   (69.00), three places given freely (0.00): worth 149.00.
 --   The week of 9 November: 33 places at 20.00 (660.00) and a membership of 59.00: invoices 719.00.
 begin;
-select plan(42);
+select plan(48);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000994' || lpad(n::text, 5, '0'))::uuid $$;
@@ -228,6 +228,25 @@ select is(pg_temp.sales('2026-12-07', '2026-12-14', 'practitioner', 'hour', '11'
 select is((select count(*) from jsonb_array_elements(pg_temp.behind() -> 'rows') r
             where r ->> 'session_id' = pg_temp.u(742)::text and (r ->> 'at')::timestamptz = pg_temp.at('2026-12-08 11:00')), 1::bigint,
           'who may read the people reads the class and its time');
+
+-- ── two weeks: the third teacher has two customers and stands with the next smallest ──
+create function pg_temp.weeks(p_by text default null, p_value text default null) returns jsonb language sql stable as $$
+  select public.kpi_sessions(pg_temp.u(101), pg_temp.at('2026-12-01'), pg_temp.at('2026-12-14'), 'practitioner', p_by, p_value) $$;
+create function pg_temp.worth(p_after int default 0, p_limit int default 100) returns jsonb language sql stable as $$
+  select public.kpi_session_sale_rows_v1(pg_temp.u(101), pg_temp.at('2026-12-01'), pg_temp.at('2026-12-14'), 'value', null, null, p_after, p_limit) $$;
+select is(pg_temp.teachers(pg_temp.weeks()), jsonb_build_array(pg_temp.u(502)), 'one teacher is named, two are the others');
+select is(pg_temp.teachers(pg_temp.weeks('service', pg_temp.u(301)::text)), null, 'in Yoga one of them has six customers and stays among the others');
+select is((select bool_or(pg_temp.teachers(pg_temp.weeks('weekday', d::text)) ? pg_temp.u(501)::text) from generate_series(1, 7) d), false,
+          'and on every day of the week');
+select is(pg_temp.teachers(pg_temp.sales('2026-12-01', '2026-12-14', 'practitioner', 'service', pg_temp.u(301)::text)), '["others"]'::jsonb, 'and so for the amounts');
+select is((select jsonb_agg(distinct r -> 'session_id') from jsonb_array_elements(pg_temp.worth() -> 'rows') r where not (r ->> 'day_only')::boolean),
+          jsonb_build_array(pg_temp.u(743)), 'the rows name the class of the teacher who is named');
+select ok((select bool_and(r ->> 'session_id' is null and (r ->> 'at')::timestamptz = date_trunc('day', (r ->> 'at')::timestamptz at time zone 'Europe/Paris') at time zone 'Europe/Paris'
+                           and r ->> 'service' <> '' and (r ->> 'amount_minor')::int > 0)
+             from jsonb_array_elements(pg_temp.worth() -> 'rows') r where (r ->> 'day_only')::boolean),
+          'a class of the others has its service, its day and its amount');
+select is((select jsonb_agg(r order by n) from generate_series(0, 20) n, jsonb_array_elements(pg_temp.worth(n, 1) -> 'rows') r), pg_temp.worth() -> 'rows',
+          'and the pages follow one another');
 select is((pg_temp.sales('2026-11-20', '2026-11-21') #> '{currencies,0}') - 'parts' - 'not_used_minor',
           '{"currency": "EUR", "invoiced_minor": 8000, "received_minor": 8000, "value_minor": 14900, "not_allocated_minor": 0}'::jsonb,
           'the day of ten people: 80.00 invoiced and received, worth 149.00');
@@ -256,12 +275,9 @@ select throws_ok($$ select public.kpi_session_sale_rows_v1(pg_temp.u(101), pg_te
 select pg_temp.login(4);
 select throws_ok($$ select pg_temp.sales('2026-11-20', '2026-11-21', 'practitioner') $$, 'DKN01', null, 'without viewPersonalData no teacher');
 select is(pg_temp.sales('2026-11-20', '2026-11-21') #>> '{currencies,0,value_minor}', '14900', 'the finances alone read the amounts');
-select ok(not exists (select 1 from jsonb_array_elements(pg_temp.behind() -> 'rows') r
-                      where r ->> 'session_id' is not null or (r ->> 'at')::timestamptz not in (pg_temp.at('2026-12-07'), pg_temp.at('2026-12-08'))),
-          'without viewPersonalData a row has its service and its day, no class and no time');
-select is((select jsonb_agg(r order by n) from generate_series(0, 12) n, jsonb_array_elements(pg_temp.behind('value', n, 1) -> 'rows') r), pg_temp.behind() -> 'rows',
-          'and the pages follow one another');
-select is((select count(r ->> 'session_id') from jsonb_array_elements(pg_temp.behind('invoiced') -> 'rows') r), 0::bigint, 'nor is the class named beside an invoice');
+select throws_ok($$ select pg_temp.behind() $$, 'DKN01', null, 'without viewPersonalData what each class was worth is refused');
+select is((select jsonb_build_array(count(*), count(r ->> 'number'), count(r ->> 'session_id')) from jsonb_array_elements(pg_temp.behind('invoiced') -> 'rows') r),
+          '[14, 14, 0]'::jsonb, 'the documents have their number, and no class');
 reset role;
 select * from finish();
 rollback;
