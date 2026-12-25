@@ -16,6 +16,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/realtime/saved_to.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/me_kit/me_columns.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
 import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_says.dart';
@@ -28,12 +29,15 @@ import '../../workspace/providers/organisation_providers.dart';
 /// The houses of [organisationId] the person may ask to join; nothing while
 /// they are read, when they cannot be, or when there is none.
 class MeOtherHouses extends ConsumerWidget {
-  const MeOtherHouses({super.key, required this.organisationId, this.shown = const {}});
+  const MeOtherHouses({super.key, required this.organisationId, this.shown = const {}, this.beside = false});
 
   final String organisationId;
 
   /// The houses that stand above as places of the person's already: one they have asked is one of them.
   final Set<String> shown;
+
+  /// Whether they stand in the columns of the places above them, where there is room for two.
+  final bool beside;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -48,33 +52,36 @@ class MeOtherHouses extends ConsumerWidget {
     ];
     if (houses.isEmpty) return const SizedBox.shrink();
     final t = MeTokens.of(context);
+    final entries = [
+      for (final house in houses)
+        MeEntry(
+          key: ValueKey('me-other-house-${house.workspaceId}'),
+          title: house.name,
+          hue: t.sourceHueOf(house.workspaceId),
+          face: MeFace.business(house.name, hue: t.sourceHueOf(house.workspaceId)),
+          standing: house.asked ? MeStanding.waiting : MeStanding.settled,
+          lines: [
+            Text(l10n.houseJoinWhere(localizedCountryName(l10n, house.countryCode), house.currencyCode)),
+            if (house.asked)
+              Text(l10n.houseJoinAsked(house.name), key: ValueKey('house-join-asked-${house.workspaceId}'))
+            else if (house.welcome)
+              Text(l10n.houseJoinWelcomes),
+          ],
+          button: house.asked
+              ? null
+              : OutlinedButton(
+                  key: ValueKey('house-join-${house.workspaceId}'),
+                  onPressed: () => _askToJoin(context, ref, house),
+                  child: Text(l10n.houseJoinAsk),
+                ),
+        ),
+    ];
     return Column(
       key: ValueKey('me-other-houses-$organisationId'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         MeHeading(l10n.houseJoinOthers(houses.first.organisationName)),
-        for (final house in houses)
-          MeEntry(
-            key: ValueKey('me-other-house-${house.workspaceId}'),
-            title: house.name,
-            hue: t.sourceHueOf(house.workspaceId),
-            face: MeFace.business(house.name, hue: t.sourceHueOf(house.workspaceId)),
-            standing: house.asked ? MeStanding.waiting : MeStanding.settled,
-            lines: [
-              Text(l10n.houseJoinWhere(localizedCountryName(l10n, house.countryCode), house.currencyCode)),
-              if (house.asked)
-                Text(l10n.houseJoinAsked(house.name), key: ValueKey('house-join-asked-${house.workspaceId}'))
-              else if (house.welcome)
-                Text(l10n.houseJoinWelcomes),
-            ],
-            button: house.asked
-                ? null
-                : OutlinedButton(
-                    key: ValueKey('house-join-${house.workspaceId}'),
-                    onPressed: () => _askToJoin(context, ref, house),
-                    child: Text(l10n.houseJoinAsk),
-                  ),
-          ),
+        if (beside) MeColumns(least: MeColumns.wide, children: entries) else ...entries,
       ],
     );
   }

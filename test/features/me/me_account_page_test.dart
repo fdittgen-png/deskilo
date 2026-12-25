@@ -248,7 +248,7 @@ void main() {
 
       await _tap(tester, _key('connections-none-connect'));
       expect(_in(place, _key('connection-dialog-url')), findsOneWidget);
-      await _tap(tester, _key('connection-dialog-text-button'));
+      await _tap(tester, _key('connection-dialog-close'));
       expect(_key(place), findsNothing);
       expect(router.state.uri.path, '/me/account/connections');
     });
@@ -266,7 +266,7 @@ void main() {
       if (_key('me-page-more').evaluate().isNotEmpty) await _tap(tester, _key('me-page-more'));
       await _tap(tester, _key('connections-portal-connect'));
       expect(_in(place, _key('connection-dialog-url')), findsOneWidget);
-      await _tap(tester, _key('connection-dialog-text-button'));
+      await _tap(tester, _key('connection-dialog-close'));
       expect(_key(place), findsNothing);
       expect(router.state.uri.path, '/me/account/connections');
     });

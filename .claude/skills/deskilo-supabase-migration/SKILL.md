@@ -92,6 +92,9 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
   `CI · Dictionary refresh` regenerates it after the merge. Do not chase it.
 - After a rebase onto the int tip, run `dart run tool/build_instance.dart`
   yourself (preflight did not) and check `bundle.json` names every migration.
+- A migration that restates a ready-made template (`workspace_templates`, for a new function in `association_fr`) carries
+  the text of `supabase/templates/<key>.json` as it is after every take-in of the int tip: the older text would undo what
+  another branch repaired in it. `993_create_business.sql` finds an older floor plan; nothing finds the rest.
 - An MCP catalogue change: the latest migration defining `mcp_operation_catalogue()`
   carries `renderMcpCatalogueSql` verbatim (`mcp_contract_test`).
 

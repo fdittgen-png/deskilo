@@ -2661,6 +2661,7 @@ En este capítulo:
 - [Abra un documento](#abra-un-documento-de-la-biblioteca) de la biblioteca
 - [Envíe un gasto](#envíe-un-gasto) y [apruebe o rechace uno](#apruebe-o-rechace-un-gasto)
 - [Costes recurrentes](#costes-recurrentes): lo que la empresa paga con regularidad a sus proveedores
+- [Importar datos de un archivo](#importar-datos-de-un-archivo): clientes, proveedores, artículos y existencias iniciales de otro programa
 - [Cómo se muestran los importes](#cómo-se-muestran-los-importes) y [sus finanzas en todos sus espacios](#sus-finanzas-en-todos-sus-espacios)
 - Para administradores de facturación: [La facturación de un vistazo](#la-facturación-de-un-vistazo)
 
@@ -4122,6 +4123,51 @@ El presupuesto, la factura y los pagos quedan exactamente como están: el servic
 Un servicio comprometido directamente se factura desde su página. **Facturarlo** abre una nueva factura con el cliente y la línea del servicio ya escritos: indique el precio, revísela y **Emitir la factura**; la línea emitida queda vinculada al servicio, que se abre de nuevo con la factura en **Facturado en**. Si lo facturó de otro modo, **Vincular una factura** lista las líneas de las facturas emitidas a ese cliente: elija la que lo facturó. Una línea ya vinculada a otro servicio, o la de otro cliente, se rechaza y no se vincula nada.
 
 Si un paso se rechaza porque el servicio ha cambiado entretanto, se vuelve a leer y lo intenta de nuevo; si no llegó respuesta, se reenvía la misma solicitud y el servidor la atiende una sola vez.
+
+<!-- anchor: user.money.from-file -->
+### Importar datos de un archivo
+
+**Público:** Propietario · Administrador/a con el permiso
+
+Viene de otro programa y quiere tener aquí sus clientes, sus proveedores y sus mercancías sin escribirlos uno a uno.
+
+<p><img src="images/user-money-from-file.es.b4b5360e5.jpg" width="280"></p>
+
+**Pasos**
+
+1. Abra **Datos maestros** y toque [Importar datos de un archivo](https://fdittgen-png.github.io/deskilo/#/settings/master-data/files).
+2. En la tarjeta de lo que importa, toque **Obtener la plantilla**.
+3. Escriba una línea por ficha y guarde la tabla como libro de Excel (.xlsx) o como CSV.
+4. En la misma tarjeta, toque **Elegir un archivo** y tome su tabla.
+5. Toque el botón que dice cuántas líneas se han leído, por ejemplo **Comprobar 8 líneas**.
+6. Lea el resultado: lo que se puede importar, lo que ya existe y las líneas que se rechazan. Todavía no se ha escrito nada.
+7. Toque el botón que dice cuántas fichas se importan, por ejemplo **Importar 6 clientes** o **Pasar 5 artículos a existencias**.
+
+<p><img src="images/user-money-from-file-checked.es.b4b5360e5.jpg" width="280"></p>
+
+<p><img src="images/user-money-from-file-checked--wide.es.b4b5360e5.jpg" width="560"></p>
+
+**El orden.** La página muestra cuatro clases de datos en el orden en que se importan: **Clientes**, **Proveedores**, **Artículos**, **Existencias iniciales**. Los artículos van antes que las existencias, porque una línea de existencias nombra su artículo por su número en el sistema anterior.
+
+**La plantilla.** Su primera fila nombra las columnas; déjela como está. Las dos filas siguientes empiezan por # y no se leen: los títulos en su idioma y un ejemplo. Escriba sus propias líneas debajo.
+
+**Las líneas rechazadas.** Cada una dice por qué, por ejemplo porque falta un nombre o porque un número aparece dos veces. Las demás líneas se pueden importar sin ella. **Guardar las líneas rechazadas** le da una tabla solo con esas líneas, cada una con su fila en el archivo y el motivo. Corríjalas en esa tabla e impórtela como cualquier otra.
+
+**Números antiguos y nuevos.** Cuando se han importado clientes, proveedores o artículos, **Guardar los números antiguos y nuevos** le da una tabla con el número en el sistema anterior junto al número actual. En un artículo es el código de barras.
+
+**Anular la importación de un archivo.** Abra el archivo en **Archivos importados hasta ahora** y elija **Más** → **Anular la importación de este archivo**. La aplicación pregunta **¿Anular la importación de este archivo?** y dice qué ocurre. Elija **Anular la importación** o **Dejarlo como está**. Los clientes y los proveedores quedan archivados, los artículos quedan desactivados y las cantidades vuelven a salir de las existencias con un movimiento propio. No se elimina nada, y el mismo archivo se puede importar de nuevo. Mientras una de las fichas esté en uso, por ejemplo un cliente que tiene una factura, la importación no se anula, y la página enumera lo que lo impide.
+
+**Conviene saber**
+
+- Ve las tarjetas de lo que también puede crear a mano: los clientes con **Gestionar clientes facturados**, los proveedores con **Registrar facturas de proveedor**, los artículos con **Entrar y sacar mercancías del almacén**, las existencias iniciales con este derecho y **Aprobar ajustes de existencias**.
+- Los miembros, las reservas, las facturas y las listas de precios no se importan de un archivo, y las columnas son las de la plantilla.
+- Un archivo suele tener como máximo 10.000 líneas; divida uno más largo. El contenido de las líneas suele quedarse 30 días en el servidor; después solo quedan el número en el sistema anterior, el resultado y la ficha. Quien tiene **Editar la configuración del espacio** cambia ambos en [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business): **Líneas de un archivo de otro sistema** y **Días que se guardan los valores de ese archivo**.
+- Si se corta la conexión, no se pierde nada: **Continuar** sigue donde se detuvo, y nada se importa dos veces.
+
+> **Consejo** En la Demo, **Tomar un ejemplo** en cada tarjeta trae una tabla ya rellenada.
+
+**Véase también:** [Datos maestros](#datos-maestros) · [Existencias](#existencias)
+
 <!-- anchor: user.money.stock -->
 ### Existencias
 
@@ -5495,6 +5541,8 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 
 - Solo ve una tarjeta si puede abrir su pantalla: su función está activada y tiene su permiso.
 - Un número que no se puede leer lo dice, con **Reintentar**; nunca se muestra como 0.
+
+**Véase también:** [Importar datos de un archivo](#importar-datos-de-un-archivo)
 
 <!-- anchor: user.workspace.master-data.measures -->
 #### Medidas e impuestos
@@ -8823,7 +8871,7 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 **Conviene saber**
 
-- **La página de un proyecto tiene tres pestañas.** **Resumen**: cómo va el proyecto. **Trabajo**: todo lo registrado, con los botones para añadir. **Equipo**: el cliente, quién dirige el proyecto y quién colabora en él. En una pantalla ancha, la página se abre junto a la lista.
+- **La página de un proyecto tiene tres pestañas.** **Resumen**: cómo va el proyecto. **Trabajo**: todo lo registrado, con los botones para añadir. **Equipo**: el cliente, quién dirige el proyecto, los miembros y los proveedores. En una pantalla ancha, la página se abre junto a la lista.
 
 <p><img src="images/user-invoicing-project-overview.es.b74cb7135.jpg" width="280"></p>
 
@@ -8832,6 +8880,9 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 - Una entrada cuya factura se anuló o se abonó por completo no cuenta como venta. La página dice cuántas hay.
 - La **Cronología** muestra lo que viene después y lo último que se hizo. **Todo el trabajo** abre la pestaña **Trabajo**.
 - En la pestaña **Trabajo**, toque **+ Tiempo**, **+ Venta**, **+ Compra**, **+ Persona** o **+ Evento**. El proyecto ya está elegido. En mitad de su jornada, toque un trabajo en el [Calendario](https://fdittgen-png.github.io/deskilo/#/calendar): su proyecto se abre en esta pestaña, donde está ese trabajo.
+- **Quién hace qué.** En cuanto la empresa tiene varios miembros activos, un evento y un tiempo dicen quién lo hace. Un evento abierto que no hace nadie dice **nadie todavía**. En el formulario, el campo se llama **Quién lo hace**; con **Asignar** usted da un evento a otra persona.
+- **Hecho** guarda en un evento el día en que se hizo; **Reabrir** lo deshace.
+- En la pestaña **Equipo**, **Añadir al equipo** incorpora a un miembro o a un proveedor, con lo que hace. Un proveedor no recibe una cuenta por ello. Quien puede hacer pedidos abre un **Nuevo pedido de compra** desde la ficha de un proveedor del equipo; el proveedor ya está elegido.
 - Para facturar un proyecto, toque **Facturar tiempo y ventas** en la parte superior del resumen. El tiempo y las ventas aún sin facturar van a un solo borrador, también los de fecha posterior a hoy; un evento programado no. Revise y emita el borrador como cualquier factura. Nada se factura dos veces.
 - Escriba un tiempo como lo dice: «2 d», «7,5 h», «1:30» o «90 min». Un día son ocho horas, y el campo muestra cómo lo leyó, por ejemplo «2 días = 16 h». Un número solo son horas.
 - Cuando el trabajo lo hace un autónomo, elija el proveedor y escriba el **Coste sin IVA / h** junto a su precio. Empieza con lo último que pidió ese proveedor en este proyecto o, si no, en otro.

@@ -9,9 +9,16 @@ import '../../demo_space_routing.dart' show kDemoInstallationId;
 import '../me_repository.dart';
 import 'demo_business_capacities.dart';
 
+/// The accounts of each Demo that runs.
+final _accountsOf = Expando<FakeMeRepository>('accounts of the Demo');
+
+/// The accounts at the fictional installation of [fixture], the same ones however often they are asked for: what a visitor
+/// chose about who sees them holds after they signed out, until the Demo is started anew.
+FakeMeRepository demoMe(DemoFixture fixture) => _accountsOf[fixture] ??= _openAccounts(fixture);
+
 /// The persona's personal home at the fictional installation: its chosen spaces are named by network reference. Everybody of
 /// the Demo has an account there, under the name their profile bears.
-FakeMeRepository demoMe(DemoFixture fixture) {
+FakeMeRepository _openAccounts(DemoFixture fixture) {
   // Whoever is looked through leaves for themself: the next person is still a member.
   final left = <(String person, String business)>{};
   Set<String> leftByMe() => {

@@ -34,6 +34,9 @@ const List<DeskWalkPage> deskWalkPages = [
   ('/settings/sites', PageKind.document, 'settings', 'sites'),
   // #4485 — every kind of master data as cards, in the Demo with its counts.
   ('/settings/master-data', PageKind.dashboard, 'settings', 'master-data'),
+  ('/settings/master-data/files', PageKind.dashboard, 'settings', 'take-on'),
+  // the file the Demo's practice brought, as the walk's own business has it
+  ('/settings/master-data/files/00000000-0000-4000-8000-000000000001', PageKind.document, 'settings', 'take-on-file'),
   // #3948 — the invoicing wizard: its words wrap inside the reading measure.
   ('/invoicing/wizard', PageKind.task, 'money', 'invoicing-wizard'),
   // #3949 — a record page opened at its address, with its record.

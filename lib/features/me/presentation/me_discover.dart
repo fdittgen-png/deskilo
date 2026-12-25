@@ -16,6 +16,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/board/board_tools.dart';
+import '../../../core/ui/lies_over.dart';
 import '../../../core/ui/me_kit/me_peek.dart';
 import '../../../core/ui/me_kit/me_says.dart';
 import '../../directory/application/place_at_address.dart';
@@ -84,7 +85,8 @@ class _MeDiscoverState extends ConsumerState<MeDiscover> {
     if (_shown != null) {
       _shown = null;
       _peekContext = null;
-      if (open != null && open.mounted) Navigator.of(open).pop();
+      // with what was opened from it; words typed there are asked about first
+      if (open != null && open.mounted) closeOver(Navigator.of(open));
     }
     final peek = widget.peek;
     if (peek == null || !peek.startsWith(MeDiscover.placePeek)) return;
@@ -128,7 +130,8 @@ class _MeDiscoverState extends ConsumerState<MeDiscover> {
     if (mounted && _shown == peek) {
       _shown = null;
       _peekContext = null;
-      _address(null);
+      // closed because another page came below it: that page's address stays
+      if (GoRouter.of(context).state.uri.path == GoRouterState.of(context).uri.path) _address(null);
     }
     if (mounted && place != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _refocus(place));
@@ -183,7 +186,9 @@ class _MeDiscoverState extends ConsumerState<MeDiscover> {
   void _open(PublicWorkspace place) {
     final address = '${place.source}/${place.id}';
     ref.read(_peekedPlacesProvider)[address] = place;
-    _address('${MeDiscover.placePeek}$address');
+    final peek = '${MeDiscover.placePeek}$address';
+    // the address still names it where the person left by another page while it was open
+    widget.peek == peek ? _follow() : _address(peek);
   }
 
   /// The classes the person may book, in the peek; what they booked shows in their calendar after.

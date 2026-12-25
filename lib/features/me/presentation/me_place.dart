@@ -141,8 +141,10 @@ class _MePlaceState extends ConsumerState<MePlace> {
             ),
           if (test != null) _TestSide(entry: test, member: mine(test.local)),
         ],
-        button: Row(
-          mainAxisSize: MainAxisSize.min,
+        // with large words in a narrow window the button stands under the sign for more
+        button: Wrap(
+          alignment: WrapAlignment.end,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Builder(
               builder: (button) => IconButton(

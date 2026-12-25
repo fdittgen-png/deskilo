@@ -12,10 +12,7 @@
 // in-transit place, and nothing is invented twice. Quantities are exact. A
 // source that holds less than asked refuses the whole command and moves
 // nothing, as the server does. Another Demo business keeps no ledger.
-import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_ledger.dart';
-import 'package:deskilo/features/stock/domain/stock_operations.dart';
-import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/domain/unit_conversions.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show LineTrack, LineTrackKind;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -24,6 +21,7 @@ import '../../trace/trace_logger.dart';
 import '../demo_names.dart';
 import 'demo_stock_candidates.dart';
 import 'demo_stock_config_commands.dart';
+import 'demo_stock_domain.dart';
 import 'demo_stock_ids.dart';
 import 'demo_unit_conversions.dart';
 import 'money/demo_standalone_invoice_commands.dart' show DemoInvoiceGoods;

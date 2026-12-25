@@ -2548,6 +2548,7 @@ In this chapter:
 - [Open a document](help:user.money.documents.library) from the library
 - [Submit an expense](help:user.money.expense) and [approve or decline one](help:user.money.expense.approve)
 - [Recurring costs](help:user.money.purchases.recurring): what the business pays its suppliers regularly
+- [Bring data from a file](help:user.money.from-file): customers, suppliers, items and opening stock from another program
 - [How amounts are shown](help:user.money.amounts) and [your finances across spaces](help:user.money.finances)
 - For billing administrators: [Invoicing at a glance](help:user.money.invoicing)
 
@@ -3947,6 +3948,49 @@ An engagement you committed directly is billed from its page. **Invoice it** ope
 
 If a step is refused because the engagement moved on meanwhile, it is read again and you try once more; if no answer came, the same request is tried again and the server answers it only once.
 
+### Bring data from a file
+
+**Audience:** Owner · Administrator with the permission
+
+You come from another program and want your customers, suppliers and goods here without typing them one by one.
+
+![](assets/help/images/user-money-from-file.en.b4b5360e5.jpg)
+
+**Steps**
+
+1. Open **Master data** and tap [Bring data from a file](app:/settings/master-data/files).
+2. On the card of what you bring, tap **Get the template**.
+3. Write one line for each record and save the table as an Excel workbook (.xlsx) or as CSV.
+4. On the same card, tap **Choose a file** and pick your table.
+5. Tap the button that says how many lines were read, for example **Check 8 lines**.
+6. Read the result: what can be added, what is there already and which lines are refused. Nothing has been written yet.
+7. Tap the button that says how many records are added, for example **Add 6 customers** or **Put 5 items in stock**.
+
+![](assets/help/images/user-money-from-file-checked.en.b4b5360e5.jpg)
+
+![](assets/help/images/user-money-from-file-checked--wide.en.b4b5360e5.jpg)
+
+**The order.** The page shows four kinds in the order in which you bring them: **Customers**, **Suppliers**, **Items**, **Opening stock**. The items come before the stock, because a line of stock names its item by its number in the old system.
+
+**The template.** Its first row names the columns; leave it as it is. The two rows below it begin with # and are not read: the titles in your language, and an example. Write your own lines below them.
+
+**Refused lines.** Each one says why, for example that a name is missing or that a number is there twice. The other lines can be added without it. **Save the refused lines** gives you a table with only these lines, each with its row in your file and the reason. Correct them there and bring that table like any other.
+
+**Old and new numbers.** When customers, suppliers or items have been added, **Save old and new numbers** gives you a table with the number in the old system beside the number now. For an item it is the barcode.
+
+**Take a file back.** Open the file under **Files brought so far**, then choose **More** → **Take this file back**. The app asks **Take this file back?** and says what happens. Choose **Take back**, or **Leave it as it is**. Customers and suppliers go to the archive, items are switched off, and quantities leave the shelves again by a movement of their own. Nothing is deleted, and the same file can be brought again. While one of the records is in use, for example a customer who has an invoice, the file is not taken back, and the page lists what is in the way.
+
+**Good to know**
+
+- You see the cards of what you may also create by hand: customers with **Manage billing customers**, suppliers with **Capture supplier bills**, items with **Move goods in and out of stock**, the opening stock with this right and **Approve stock adjustments**.
+- Members, bookings, invoices and price lists are not brought by a file, and the columns are those of the template.
+- A file usually has at most 10,000 lines; split a longer one. What the lines say usually stays on the server for 30 days; after that only the number in the old system, the result and the record stay. Whoever holds **Edit workspace settings** changes both in [Workspace](app:/workspace-settings?section=business): **Lines in a file from another system** and **Days the values of such a file are kept**.
+- If the connection drops, nothing is lost: **Go on** continues where it stopped, and nothing is added twice.
+
+> **Tip** In the Demo, **Take an example** on each card brings a table that is already filled in.
+
+**See also:** [Master data](help:user.workspace.settings.master-data) · [Stock](help:user.money.stock)
+
 ### Stock
 
 **Audience:** Administrator · Owner
@@ -5241,6 +5285,8 @@ Master data is the lists your business is set up with and that its pickers read:
 
 - You see a card only when you may open its screen: its feature is on and you hold its permission.
 - A count that cannot be read says so, with **Try again**; it is never shown as 0.
+
+**See also:** [Bring data from a file](help:user.money.from-file)
 
 #### Measures and taxes
 
@@ -8390,7 +8436,7 @@ You make a project for a customer, record the work done on it, and see what it s
 
 **Good to know**
 
-- **The page of a project has three tabs.** **Overview**: where the project stands. **Work**: everything recorded, with the buttons to add. **Team**: the customer, who leads the project and the partners. On a wide screen the page opens beside the list.
+- **The page of a project has three tabs.** **Overview**: where the project stands. **Work**: everything recorded, with the buttons to add. **Team**: the customer, who leads the project, the members and the suppliers. On a wide screen the page opens beside the list.
 
 ![](assets/help/images/user-invoicing-project-overview.en.b74cb7135.jpg)
 
@@ -8399,6 +8445,9 @@ You make a project for a customer, record the work done on it, and see what it s
 - An entry whose invoice was voided or credited in full counts as no sale. The page says how many there are.
 - The **Timeline** shows what comes next and what was done last. **All work** opens the tab **Work**.
 - On the tab **Work**, tap **+ Time**, **+ Sale**, **+ Purchase**, **+ Person** or **+ Event**. The project is already chosen. In the middle of your day, tap a piece of work in the [Calendar](app:/calendar): its project opens on this tab, where that work stands.
+- **Who does what.** Once the business has several active members, an event and a time say who does it. An open event without anyone says **nobody yet**. In the form the field is called **Who does it**; with **Assign** you give an event to somebody else.
+- **Done** on an event keeps the day it was done; **Reopen** takes that back.
+- On the tab **Team**, **Add to team** takes in a member or a supplier, with what they do. A supplier gets no account by it. Whoever may order starts a **New purchase order** from a supplier's card; the supplier is already chosen.
 - To invoice a project, tap **Invoice time and sales** at the top of the overview. Its time and sales not yet invoiced go into one draft, also those dated after today; a scheduled event does not. Check and issue the draft like any invoice. Nothing is invoiced twice.
 - Type a time as you say it: "2 d", "7.5 h", "1:30" or "90 min". A day is eight hours, and the field shows how it was read, for example "2 days = 16 h". A number alone is hours.
 - When a freelancer does the work, pick the supplier and enter the **Cost before VAT / h** beside your price. It starts at what this supplier asked last on this project, else on any.
@@ -9791,6 +9840,8 @@ You want the app to match your business before you set anything up. The app asks
 1. Open [Workspace](app:/workspace-settings?section=business), or the step **Name, country and time zone** of the setup guide.
 2. Tap **What kind of business is it?** and choose a kind. If the business is several things, tick further kinds under **It is also… (optional)**.
 3. Read the two lists, **Comes on** and **Goes off**. Every line is ticked: untick what you do not want. What a line needs, or what falls with it, is named under it. A **Shop** also chooses its type here. Then tap **Use this**.
+
+**Lists from another program?** The setup guide asks this at its foot when you may bring something. It leads to [Bring data from a file](app:/settings/master-data/files): your customers, suppliers and goods come from tables, and every line is checked before anything is written ([how it works](help:user.money.from-file)). Invoices your customers have not paid yet are not brought. Collect them in the old system until they are paid; in DesKilo you start with an empty list of invoices.
 
 **Good to know**
 

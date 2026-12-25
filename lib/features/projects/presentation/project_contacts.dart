@@ -76,6 +76,10 @@ class ProjectEntryActions {
     required this.remove,
     required this.openDraft,
     required this.openBill,
+    required this.done,
+    required this.reopen,
+    required this.assign,
+    this.order,
   });
 
   /// Turns a scheduled event into billable time.
@@ -92,4 +96,13 @@ class ProjectEntryActions {
 
   /// Opens the entry's supplier bill.
   final ValueChanged<ProjectEntry> openBill;
+
+  /// Says that an event was done today, and that it is open again.
+  final ValueChanged<ProjectEntry> done, reopen;
+
+  /// Asks who is to do an event.
+  final ValueChanged<ProjectEntry> assign;
+
+  /// Opens a new purchase order to the supplier on the team; null for a person who may not order.
+  final ValueChanged<ProjectEntry>? order;
 }

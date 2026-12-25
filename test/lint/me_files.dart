@@ -20,6 +20,7 @@ const List<String> meHanded = [
   'lib/features/directory/presentation/reachable_directory.dart',
   // the installations a person is connected to
   'lib/features/directory/presentation/connect_with_identity_sheet.dart',
+  'lib/features/directory/presentation/connection_dialog.dart',
   'lib/features/directory/presentation/connections_screen.dart',
   // Discover, and the page of a business there
   'lib/features/directory/presentation/availability_answers.dart',

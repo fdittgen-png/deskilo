@@ -5,8 +5,13 @@
 // (what the person has: a populated Demo, nothing, one source failed). A new
 // Me screen is added here in the PR that adds it; `me_scaffold_table_test`
 // fails when a Scaffold under lib/features/me/presentation is not listed.
+import 'package:deskilo/core/backend/connected_installations.dart';
+import 'package:deskilo/core/backend/secondary_federation.dart';
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
+import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
+import 'package:deskilo/core/i18n/format_prefs.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/directory/domain/messenger_kinds.dart';
 import 'package:deskilo/features/directory/domain/public_workspace.dart';
 import 'package:deskilo/features/directory/presentation/messenger/context_thread_screen.dart';
@@ -20,9 +25,12 @@ import 'package:deskilo/features/money/providers/finance_selection_provider.dart
 import 'package:deskilo/features/reservations/domain/my_reservations.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
 
 import '../features/me/me_app.dart';
+import '../helpers/fake_profile_repository.dart';
 import '../helpers/mock_providers.dart';
 import '../helpers/no_my_sessions.dart';
 import '../helpers/screens/my_finances_screen.dart' show invoice;
@@ -37,6 +45,12 @@ class MeScenario {
     this.documents,
     this.messenger,
     this.directory,
+    this.linkedMe,
+    this.connectedSources = const [],
+    this.organisations,
+    this.identityConnector,
+    this.profile,
+    this.reach,
   });
 
   final FakeWorkspaceRepository workspace;
@@ -47,6 +61,49 @@ class MeScenario {
 
   /// #3554 — the public directory Discover reads; the empty one by default.
   final FakeDirectoryRepository? directory;
+
+  /// What the servers the person linked answer, and which those are.
+  final FakeLinkedMeRepository? linkedMe;
+  final List<ConnectedInstallation> connectedSources;
+
+  /// The organisations of the person's places, and the houses they may ask to join.
+  final FakeOrganisationRepository? organisations;
+
+  /// How another server answers the person's identity.
+  final IdentityConnector? identityConnector;
+
+  /// The person's own name and picture; the usual ones by default.
+  final FakeProfileRepository? profile;
+
+  /// What the person presses once the page stands, for a state behind a menu, a panel or a question.
+  final Future<void> Function(WidgetTester tester)? reach;
+}
+
+/// Shows [screen] with [scenario] in a window of [size] and presses what leads to the state; answers the address the app
+/// is at when the page stands.
+Future<String> pumpMeScreen(WidgetTester tester, MeScreen screen, MeScenario scenario, {required Size size}) async {
+  // the app of the state before goes first: a scope that stays would keep what that person's sources answered
+  await tester.pumpWidget(const SizedBox.shrink());
+  final router = await pumpMeApp(
+    tester,
+    workspace: scenario.workspace,
+    me: scenario.me,
+    linkedMe: scenario.linkedMe,
+    connectedSources: scenario.connectedSources,
+    organisations: scenario.organisations,
+    identityConnector: scenario.identityConnector,
+    profile: scenario.profile,
+    accountActivity: scenario.documents,
+    messenger: scenario.messenger,
+    directory: scenario.directory,
+    timeZoneMode: TimeZoneMode.workspace,
+    clock: FixedClock(meGuardNow),
+    size: size,
+    extraOverrides: scenario.overrides,
+  );
+  final at = await goTo(tester, router, screen.route, extra: screen.extra?.call());
+  await scenario.reach?.call(tester);
+  return at;
 }
 
 /// The instant every Me guard and sheet runs at (UTC, so no zone moves it).
@@ -63,6 +120,7 @@ class MeScreen {
     required this.sources,
     required this.states,
     this.extra,
+    this.inShell = true,
   });
 
   final String id;
@@ -72,13 +130,17 @@ class MeScreen {
   /// PageSpec's extra); null for a page reached by its address alone.
   final Object? Function()? extra;
 
+  /// Whether the page stands in the personal shell; the old Me has a shell of its own.
+  final bool inShell;
+
   /// The files of Me (test/lint/me_files.dart) that build its page.
   final List<String> sources;
   final Map<String, MeStateBuilder> states;
 }
 
-class _Hosts implements MyReservationsRepository {
-  _Hosts({this.items = const [], this.failing = false});
+/// The person's reservations, answering [items] (or failing).
+class MeHosts implements MyReservationsRepository {
+  MeHosts({this.items = const [], this.failing = false});
 
   final List<MyReservationItem> items;
   final bool failing;
@@ -143,16 +205,17 @@ FakeAccountActivityRepository twoCurrencies() => FakeAccountActivityRepository()
 /// The amounts of [twoCurrencies] (cents): 100.00 EUR and 80.00 CHF.
 const List<int> twoCurrencyCents = [10000, 8000];
 
-List<Override> _shell({_Hosts? hosts}) => [
+/// The personal shell over [hosts], the answers of the places the person books at.
+List<Override> meShellOverrides({MeHosts? hosts}) => [
   personalShellEnabledProvider.overrideWithValue(true),
   noMySessions,
-  myReservationsRepositoryProvider.overrideWithValue(hosts ?? _Hosts()),
+  myReservationsRepositoryProvider.overrideWithValue(hosts ?? MeHosts()),
   myReservationsSourcesProvider.overrideWith((ref) async => const [_host]),
 ];
 
 /// #4735 — the person's calendar, answering [items] (or failing).
-class _Calendar implements MeCalendarRepository {
-  const _Calendar(this.items, {this.failing = false});
+class MeCalendarOf implements MeCalendarRepository {
+  const MeCalendarOf(this.items, {this.failing = false});
 
   final List<MeCalendarItem> items;
   final bool failing;
@@ -164,16 +227,17 @@ class _Calendar implements MeCalendarRepository {
   }
 }
 
-List<Override> _calendar(_Calendar calendar) => [
-  ..._shell(),
+/// The personal shell with [calendar] as the person's dates.
+List<Override> meCalendarOverrides(MeCalendarOf calendar) => [
+  ...meShellOverrides(),
   meCalendarEnabledProvider.overrideWithValue(true),
   meCalendarRepositoryProvider.overrideWithValue(calendar),
 ];
 
 MeScenario _calendarPopulated() => MeScenario(
   workspace: twoSpaces(),
-  overrides: _calendar(
-    _Calendar([
+  overrides: meCalendarOverrides(
+    MeCalendarOf([
       MeCalendarItem(
         kind: MeCalendarKind.booking,
         id: 'b1',
@@ -201,30 +265,30 @@ MeScenario _calendarPopulated() => MeScenario(
   ),
 );
 
-MeScenario _calendarEmpty() => MeScenario(workspace: twoSpaces(), overrides: _calendar(const _Calendar([])));
+MeScenario _calendarEmpty() => MeScenario(workspace: twoSpaces(), overrides: meCalendarOverrides(const MeCalendarOf([])));
 
 MeScenario _calendarFailed() =>
-    MeScenario(workspace: twoSpaces(), overrides: _calendar(const _Calendar([], failing: true)));
+    MeScenario(workspace: twoSpaces(), overrides: meCalendarOverrides(const MeCalendarOf([], failing: true)));
 
 MeScenario _populated() => MeScenario(
   workspace: twoSpaces(),
-  overrides: _shell(hosts: _Hosts(items: [_booking()])),
+  overrides: meShellOverrides(hosts: MeHosts(items: [_booking()])),
   documents: twoCurrencies(),
 );
 
 MeScenario _empty() => MeScenario(
   workspace: FakeWorkspaceRepository(workspaces: []),
-  overrides: _shell(),
+  overrides: meShellOverrides(),
 );
 
 MeScenario _oneSourceFailed() => MeScenario(
   workspace: twoSpaces(),
-  overrides: _shell(hosts: _Hosts(failing: true)),
+  overrides: meShellOverrides(hosts: MeHosts(failing: true)),
   documents: twoCurrencies(),
 );
 
 /// #3556 (1b) — one of my invoices, as the overview answers it about paying.
-FinanceInvoice _mine(
+FinanceInvoice meInvoice(
   String id, {
   String period = '2026-04',
   int due = 12000,
@@ -274,7 +338,7 @@ MeScenario _payingScenario(
 }) => MeScenario(
   workspace: twoSpaces(),
   overrides: [
-    ..._shell(),
+    ...meShellOverrides(),
     financeSelectionControllerProvider.overrideWith(
       () => _Preselected(FinanceSelection(selected)),
     ),
@@ -283,32 +347,32 @@ MeScenario _payingScenario(
 );
 
 MeScenario _nothingPayable() => _payingScenario([
-  _mine('1', payable: false, received: true),
+  meInvoice('1', payable: false, received: true),
 ]);
 
 MeScenario _aSelection() {
-  final a = _mine('1');
-  return _payingScenario([a, _mine('2', due: 4000)], selected: [a]);
+  final a = meInvoice('1');
+  return _payingScenario([a, meInvoice('2', due: 4000)], selected: [a]);
 }
 
 MeScenario _aSelectionAcrossMonths() {
-  final a = _mine('1');
-  final b = _mine('2', period: '2026-05', due: 5900);
+  final a = meInvoice('1');
+  final b = meInvoice('2', period: '2026-05', due: 5900);
   return _payingScenario([a, b], selected: [a, b]);
 }
 
 MeScenario _inPayment() => _payingScenario([
-  _mine('1', payable: false, inPayment: true, claimPaymentId: 'order-1'),
-  _mine('2', payable: false, inPayment: true),
+  meInvoice('1', payable: false, inPayment: true, claimPaymentId: 'order-1'),
+  meInvoice('2', payable: false, inPayment: true),
 ]);
 
 MeScenario _paymentReceived() => _payingScenario([
-  _mine('1', payable: false, received: true),
-  _mine('2'),
+  meInvoice('1', payable: false, received: true),
+  meInvoice('2'),
 ]);
 
 MeScenario _payableBesideUnavailable() => _payingScenario(
-  [_mine('1')],
+  [meInvoice('1')],
   unavailable: ['https://elsewhere.example'],
 );
 
@@ -317,7 +381,7 @@ MeScenario _payableBesideUnavailable() => _payingScenario(
 /// the chip stays chosen.
 MeScenario _discoverSourceFailed() => MeScenario(
   workspace: twoSpaces(),
-  overrides: _shell(),
+  overrides: meShellOverrides(),
   directory: FakeDirectoryRepository()
     ..cards.addAll(const [
       PublicWorkspace('p1', 'https://a.example', 'k', {
@@ -347,7 +411,7 @@ MeScenario _discoverSourceFailed() => MeScenario(
 MeScenario _spacesSourceFailed() => MeScenario(
   workspace: twoSpaces(),
   overrides: [
-    ..._shell(hosts: _Hosts()),
+    ...meShellOverrides(hosts: MeHosts()),
     personalWorkspaceRefsProvider.overrideWith(
       (ref) async => throw StateError('the account references are unreadable'),
     ),

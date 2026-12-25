@@ -4032,6 +4032,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
       note: 'How many days the values of the lines of such a file are kept. After that they are emptied; the key in the old system, the outcome and the record made stay.',
     ),
   ),
+  (
+    since: 'take_on_feature',
+    row: (
+      key: 'take_on.max_bytes',
+      type: 'int',
+      defaultValue: 10000000,
+      min: 100000,
+      max: 50000000,
+      unit: 'bytes',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'data from another system',
+      note: 'How large a file with customers, suppliers, items or opening stock from another system may be. A larger file is not opened; it is split before it is brought.',
+    ),
+  ),
 ];
 
 /// #4514 -- a setting a later migration removed: its row stays above for the block of the migration that created it,

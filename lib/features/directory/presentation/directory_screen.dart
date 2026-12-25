@@ -264,12 +264,15 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
           );
   }
 
-  /// With the map chosen: the split where it fits, and otherwise the map alone.
+  /// With the map chosen: the split where it fits, and otherwise the map alone. With no place to show, the reason stands in
+  /// place of the map.
   Widget _found(DiscoveryResults result) {
     final places = [...result.workspaces.where(discoverSaved(ref).shows)];
     return LayoutBuilder(
       builder: (context, room) => DiscoverySplit.fits(room.maxWidth)
-          ? _split(result, places)
+          ? places.isEmpty
+                ? _list(result, beside: false)
+                : _split(result, places)
           : DiscoveryMapView(
               map: _map(places),
               results: result,

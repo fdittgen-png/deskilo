@@ -238,7 +238,7 @@ select is((select count(*) from pg_proc p where p.pronamespace = 'public'::regna
 
 -- ── the two settings, and the end ──
 select is((select string_agg(concat_ws(' ', key, default_value, min_value::int, max_value::int), ', ' order by key collate "C") from public.setting_definitions where key like 'take\_on.%'),
-  'take_on.keep_days 30 1 90, take_on.max_rows 10000 1 50000', 'the lines of a file and the days of its values have their limits');
+  'take_on.keep_days 30 1 90, take_on.max_bytes 10000000 100000 50000000, take_on.max_rows 10000 1 50000', 'the size and the lines of a file and the days of its values have their limits');
 insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'take_on.max_rows', '1'::jsonb);
 select is(pg_temp.stage(1, 22, 'customers', '2', '[{"key": "1", "company": "x"}, {"key": "2", "company": "y"}]'), 'ERR DKG11 rows/too_many', 'a file longer than the setting allows is refused as a whole');
 do $d$ begin perform pg_temp.stage(5, 23, 'customers', 'a', '[{"key": "C-1", "company": "Elsewhere"}]', 102); end $d$;
