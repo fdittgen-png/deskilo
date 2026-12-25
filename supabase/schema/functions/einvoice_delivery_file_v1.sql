@@ -10,7 +10,7 @@ declare
   v_doc public.einvoice_deliveries;
 begin
   select * into v_doc from public.einvoice_deliveries where id = p_delivery_id;
-  if v_doc.id is null or public.mcp_is_delegated() or not public.has_permission(v_doc.workspace_id, 'viewFinances') then
+  if v_doc.id is null or not public.einvoice_may_read_original(v_doc.workspace_id) then
     raise exception 'unknown document' using errcode = 'DKN01';
   end if;
   -- encode breaks its lines, and a strict base64 reader refuses a line break

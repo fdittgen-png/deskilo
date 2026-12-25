@@ -5614,13 +5614,16 @@ routine public.einvoice_company_keys(p_vat_ids text[], p_legal_ids text[]) -> te
 routine public.einvoice_config_is_secret(p_key text) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:7b9035a41e2d
 routine public.einvoice_credentials_resolved(p_workspace_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:77e05a44c17e
 routine public.einvoice_delivery_file_into_inbox_v1(p_delivery_id uuid, p_syntax text, p_parsed jsonb, p_all_the_same boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3f6f61cf6068
-routine public.einvoice_delivery_file_v1(p_delivery_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:bef02a2e133c
+routine public.einvoice_delivery_file_v1(p_delivery_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:683ad8904afc
 routine public.einvoice_delivery_open_to_file(p_delivery_id uuid) -> einvoice_deliveries | function | definer | volatile | exec:service_role | body:5d74993f93da
 routine public.einvoice_delivery_unreadable_v1(p_delivery_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b08ecbfefeda
 routine public.einvoice_delivery_xml(p_delivery einvoice_deliveries) -> text | function | invoker | stable | exec:service_role | body:db226bb8a62a
 routine public.einvoice_document_accepted(p_phase text, p_verdict jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:eafb190010a5
+routine public.einvoice_inbox_file_v1(p_inbox_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ec3611eb37c9
 routine public.einvoice_inbox_take(p_workspace_id uuid, p_syntax text, p_xml text, p_parsed jsonb, p_compare boolean, OUT inbox_id uuid, OUT outcome text) -> record | function | definer | volatile | exec:service_role | body:6767b692863d
 routine public.einvoice_match_candidates(p_inbox_id uuid) -> TABLE(event_id uuid, filed_on date, category text, note text, amount_cents bigint, status text) | function | definer | stable | exec:authenticated,service_role | body:6bb909710ea4
+routine public.einvoice_may_read_original(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:ed9d35aacbbc
+routine public.einvoice_originals_v1(p_workspace_id uuid, p_after_table text, p_after_id uuid, p_limit integer) -> TABLE(record_table text, record_id uuid, kind text) | function | definer | stable | exec:authenticated,service_role | body:1f2dbff01399
 routine public.einvoice_own_company_v1(p_workspace_id uuid, p_vat_id text, p_legal_id text) -> boolean | function | definer | stable | exec:service_role | body:19708a170d21
 routine public.einvoice_read_by_another(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:b29f6a264fc3
 routine public.einvoice_receive_claim_v1(p_run uuid, p_lease_seconds integer) -> TABLE(workspace_id uuid, lease_token uuid, config jsonb, read_position timestamp with time zone, search_cursor text, undelivered jsonb, server_now timestamp with time zone) | function | definer | volatile | exec:service_role | body:97311ce91e99
@@ -5632,7 +5635,7 @@ routine public.einvoice_receive_opening_v1(p_workspace_id uuid, p_lease_token uu
 routine public.einvoice_receive_page_v1(p_workspace_id uuid, p_lease_token uuid, p_step text, p_cursor text, p_highest timestamp with time zone) -> boolean | function | definer | volatile | exec:service_role | body:40da1b4254f4
 routine public.einvoice_receive_store_v1(p_workspace_id uuid, p_lease_token uuid, p_flow_id text, p_file_name text, p_file_type text, p_content text, p_source_xml text, p_reason text, p_flow_updated_at timestamp with time zone) -> text | function | definer | volatile | exec:service_role | body:a4dcd12a6ac0
 routine public.einvoice_receive_tick() -> text | function | definer | volatile | exec:service_role | body:f798b91a45fd
-routine public.einvoice_receiving_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a8330cce5be9
+routine public.einvoice_receiving_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3c283c7e288e
 routine public.einvoice_require_own_account(p_workspace_id uuid, p_provider text, p_config jsonb) -> void | function | definer | volatile | exec:service_role | body:46d59875ba53
 routine public.einvoice_same_account(p_workspace_id uuid, p_base_url text, p_client_id text, p_client_secret text) -> SETOF uuid | function | definer | stable | exec:service_role | body:6f95dd5e0ffe
 routine public.einvoice_scheme_pattern(p_scheme text) -> text | function | invoker | immutable | exec:service_role | body:ea9c1b256995
