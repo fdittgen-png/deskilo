@@ -466,14 +466,26 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository, Fake
 /// The Demo's deliveries to linked businesses: the server's rules over the visitor's own invoices and links.
 class FakeLinkedInvoices implements LinkedInvoiceRepository {
   /// Reads the open business with [workspaceId], its invoices with [invoicesOf] and its customers' links with [linksOf].
-  FakeLinkedInvoices({required this.workspaceId, required this.invoicesOf, required this.linksOf, required this.now});
+  /// [arrive] hands an invoice to the business linked; [delivered] keeps what was sent for the whole visit.
+  FakeLinkedInvoices({
+    required this.workspaceId,
+    required this.invoicesOf,
+    required this.linksOf,
+    required this.now,
+    this.arrive,
+    Map<String, Map<String, DateTime>>? delivered,
+  }) : _delivered = delivered ?? {};
 
   final String? Function() workspaceId;
   final Future<List<Invoice>> Function(String workspaceId) invoicesOf;
   final Future<List<BillingPartyLink>> Function(String workspaceId) linksOf;
   final DateTime Function() now;
 
-  final Map<String, Map<String, DateTime>> _delivered = {};
+  /// Puts an invoice into the inbox of the business behind its link, and answers what the server would; null: it always gets there.
+  final Future<LinkedDeliveryState> Function(Invoice invoice, BillingPartyLink link)? arrive;
+
+  /// When each invoice was sent, by the business that sent it.
+  final Map<String, Map<String, DateTime>> _delivered;
 
   /// Notes that the invoice [invoiceId] of [workspaceId] was delivered [at] that moment, before the visitor came.
   void seedDelivered(String workspaceId, String invoiceId, DateTime at) =>
@@ -484,9 +496,13 @@ class FakeLinkedInvoices implements LinkedInvoiceRepository {
     final space = workspaceId();
     final invoice = space == null ? null : (await invoicesOf(space)).where((i) => i.id == invoiceId).firstOrNull;
     if (space == null || invoice == null || invoice.isVoided) throw StateError('unknown invoice');
-    if (!confirmedLinks(await linksOf(space)).containsKey(invoice.memberId)) return LinkedDeliveryState.noLink;
-    (_delivered[space] ??= {}).putIfAbsent(invoiceId, now);
-    return LinkedDeliveryState.delivered;
+    final link = confirmedLinks(await linksOf(space))[invoice.memberId];
+    if (link == null) return LinkedDeliveryState.noLink;
+    // said once, it stays said, and arrives once
+    if (_delivered[space]?.containsKey(invoiceId) ?? false) return LinkedDeliveryState.delivered;
+    final answer = await arrive?.call(invoice, link) ?? LinkedDeliveryState.delivered;
+    if (answer == LinkedDeliveryState.delivered) (_delivered[space] ??= {})[invoiceId] = now();
+    return answer;
   }
 
   @override

@@ -3246,6 +3246,31 @@ Un proveedor devuelve parte de una factura, por ejemplo por mercancía que usted
 
 **Véase también:** [Una factura de proveedor, del registro a la aprobación](#una-factura-de-proveedor-del-registro-a-la-aprobación) · [Registrar una entrega](#registrar-una-entrega)
 
+<!-- anchor: user.money.purchases.linked -->
+### Una factura de una empresa vinculada
+
+**Público:** Administrador/a · Propietario
+
+Una empresa vinculada que le suministra le envía su factura directamente. Nadie la teclea: usted la mira, la registra, y es un borrador en sus compras.
+
+**Pasos**
+
+1. La factura está en [Lo que le espera](https://fdittgen-png.github.io/deskilo/#/attention), con su número, la empresa y el importe. Varias aparecen allí en una sola línea. En [Compras](https://fdittgen-png.github.io/deskilo/#/money/purchases) esperan en **Facturas de empresas vinculadas**.
+2. Toque la factura. La página está rellena con las líneas, el IVA y el vencimiento tal como los indica el vendedor, y el proveedor es su propia ficha de esa empresa.
+3. Lea lo que se dice arriba: **Por comprobar** y **Cuenta nueva**, cuando hay algo.
+4. Elija **Registrar**. La factura es ahora un borrador de compra, y se abre su página. Desde allí se envía a aprobación y se paga como cualquier otra factura.
+
+**Conviene saber**
+
+- **Por comprobar** nombra lo que hay que mirar: ya hay otra factura con este número, el número fiscal no es el que tiene registrado, o la factura llegó dos veces con cuentas de pago distintas. Aun así puede registrar la factura.
+- **Cuenta nueva.** La aplicación dice **Cuenta nueva. Pregunte a … antes de pagar** con el nombre de la empresa cuando todavía no ha decidido sobre ninguna factura de esta empresa con esta cuenta. Pregunte por un medio que ya conozca, no con los datos de la factura. **Escribir** envía un mensaje a la empresa: la factura sigue abierta como la dejó, y **Abrir la conversación** le lleva allí. La ficha del proveedor no se modifica. El aviso está también en la página de la compra hasta que se aprueba o se rechaza.
+- **Una nota de abono** se abre con la factura que corrige. Si la aplicación no encuentra ninguna factura suya aprobada, elíjala en **¿Qué factura corrige?**. Guárdela después como en [Registrar el abono de un proveedor](#registrar-el-abono-de-un-proveedor).
+- **Se registra una vez.** Si alguien fue más rápido, la aplicación lo dice y abre ese borrador.
+- **Sin el derecho a registrar compras** (**Registrar facturas de proveedor**) puede leer la factura, y la registra quien gestiona las compras. Para verla necesita **Ver las finanzas del espacio**.
+- Nada se aprueba, se contabiliza ni se paga solo, y el vendedor no se entera de lo que usted hace con la factura.
+
+**Véase también:** [Enviar una factura directamente a una empresa vinculada](#enviar-una-factura-directamente-a-una-empresa-vinculada) · [Trabajar con una empresa vinculada](#trabajar-con-una-empresa-vinculada) · [Una factura de proveedor, del registro a la aprobación](#una-factura-de-proveedor-del-registro-a-la-aprobación)
+
 <!-- anchor: user.money.purchases.category -->
 ### La categoría de una factura de proveedor
 
@@ -3813,7 +3838,7 @@ Cuando un cliente, un proveedor o un profesor suyo es una empresa que también u
 - Un código mal escrito, usado, caducado o revocado se rechaza con las mismas palabras. Repetir la solicitud tras una respuesta perdida pregunta una sola vez; después de un rechazo, use un código nuevo.
 - Cualquiera de las partes termina el vínculo con **Terminar el vínculo**. Entonces dejan de estar disponibles sus datos, los mensajes desde la ficha y la lista de lo alquilado. Sus fichas y documentos se conservan.
 
-**Véase también:** [Clientes facturados](#clientes-facturados) · [Acceso por cuenta de un cliente facturado](#acceso-por-cuenta-de-un-cliente-facturado)
+**Véase también:** [Clientes facturados](#clientes-facturados) · [Acceso por cuenta de un cliente facturado](#acceso-por-cuenta-de-un-cliente-facturado) · [Una factura de una empresa vinculada](#una-factura-de-una-empresa-vinculada)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Enviar una factura directamente a una empresa vinculada
@@ -3838,7 +3863,7 @@ Su cliente es una empresa vinculada y quiere que su factura llegue allí sin pas
 - Usted ve que la factura se entregó y nada más: si la otra empresa la ha leído, aprobado o pagado, se lo dice ella misma.
 - La línea falta mientras el vínculo espera su respuesta, y para un cliente vinculado a más de una empresa. Una factura anulada no se puede enviar.
 
-**Véase también:** [Trabajar con una empresa vinculada](#trabajar-con-una-empresa-vinculada) · [Una factura de cliente sin mes](#una-factura-de-cliente-sin-mes)
+**Véase también:** [Trabajar con una empresa vinculada](#trabajar-con-una-empresa-vinculada) · [Una factura de cliente sin mes](#una-factura-de-cliente-sin-mes) · [Una factura de una empresa vinculada](#una-factura-de-una-empresa-vinculada)
 
 <!-- anchor: user.money.invoices.standalone -->
 ### Una factura de cliente sin mes

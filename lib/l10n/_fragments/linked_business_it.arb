@@ -50,6 +50,8 @@
   "linkedWriteAbout": "{document}:",
   "linkedWriteField": "Il Suo messaggio",
   "linkedWriteSend": "Inviare",
+  "linkedWriteSent": "Il Suo messaggio è stato inviato.",
+  "linkedWriteConversation": "Apri la conversazione",
   "linkedWriteEmpty": "Scriva prima un messaggio.",
   "linkedWriteEnded": "Il collegamento con questa azienda è terminato. Non è stato inviato nulla.",
   "linkedWriteLeft": "La persona che ha accettato il collegamento non fa più parte di questa azienda. Non è stato inviato nulla.",

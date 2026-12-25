@@ -2305,6 +2305,37 @@ class AppLocalizationsEs extends AppLocalizations {
   String get attentionKindYours => 'Para usted';
 
   @override
+  String attentionLinkedCredit(String number, String seller, String amount) {
+    return 'Nota de abono $number de $seller · $amount';
+  }
+
+  @override
+  String attentionLinkedInvoice(String number, String seller, String amount) {
+    return 'Factura $number de $seller · $amount';
+  }
+
+  @override
+  String attentionLinkedInvoiceDue(
+    String number,
+    String seller,
+    String amount,
+    String day,
+  ) {
+    return 'Factura $number de $seller · $amount · vence el $day';
+  }
+
+  @override
+  String attentionLinkedInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Registrar $count facturas de empresas vinculadas',
+      one: 'Registrar 1 factura de una empresa vinculada',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionMakeStockCounts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2546,6 +2577,8 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String attentionUnreadMoney(String part) {
     String _temp0 = intl.Intl.selectLogic(part, {
+      'linkedInvoices':
+          'No se han podido leer las facturas de empresas vinculadas',
       'purchaseApprovals':
           'No se han podido leer los documentos de compra por decidir',
       'settlementReviews':
@@ -16230,6 +16263,21 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get eInvoiceCheckOther =>
+      'Mire bien esta factura antes de registrarla.';
+
+  @override
+  String get eInvoiceCheckPayTo =>
+      'Esta factura llegó dos veces, con cuentas de pago distintas.';
+
+  @override
+  String get eInvoiceCheckSameNumber => 'Ya hay otra factura con este número.';
+
+  @override
+  String get eInvoiceCheckTaxNumber =>
+      'El número fiscal de esta factura no es el que tiene registrado para este proveedor.';
+
+  @override
   String get eInvoiceContactEmailField => 'Correo del contacto de facturación';
 
   @override
@@ -16485,6 +16533,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'Obligaciones de facturación electrónica en su país:';
 
   @override
+  String get eInvoiceOriginBoth => 'De la empresa vinculada y como archivo';
+
+  @override
+  String get eInvoiceOriginFile => 'Como archivo';
+
+  @override
+  String get eInvoiceOriginLinked => 'De la empresa vinculada';
+
+  @override
   String get eInvoiceProviderEsVerifactu => 'Verifactu (AEAT)';
 
   @override
@@ -16632,6 +16689,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eInvoiceTestFieldsTitle => 'Entorno de prueba (UAT)';
+
+  @override
+  String get eInvoiceToCheck => 'Por comprobar';
 
   @override
   String get eInvoiceUploadFailed =>
@@ -31355,9 +31415,93 @@ class AppLocalizationsEs extends AppLocalizations {
   String get linkedDetailsYours => 'Los suyos';
 
   @override
+  String linkedInvoiceCreditBillMissing(String number) {
+    return 'Corrige la factura $number y ninguna factura aprobada de este vendedor lleva ese número. Elija la factura.';
+  }
+
+  @override
+  String get linkedInvoiceCreditNoBill =>
+      'No cita ninguna factura. Elija la factura que corrige.';
+
+  @override
+  String linkedInvoiceCreditTitle(String number, String seller) {
+    return 'Nota de abono $number de $seller';
+  }
+
+  @override
+  String linkedInvoiceNewAccount(String seller) {
+    return 'Cuenta nueva. Pregunte a $seller antes de pagar.';
+  }
+
+  @override
+  String get linkedInvoiceNotRead =>
+      'No se ha podido abrir la factura. Inténtelo de nuevo.';
+
+  @override
+  String get linkedInvoiceNotTaken => 'La factura no se ha registrado.';
+
+  @override
+  String linkedInvoiceRateUnknown(String line, String rate) {
+    return '$line: su empresa no tiene un tipo de IVA del $rate. Los importes del vendedor no cambian; revise esta línea.';
+  }
+
+  @override
+  String get linkedInvoiceReadOnly =>
+      'Puede leer esta factura. La registra quien gestiona las compras.';
+
+  @override
+  String get linkedInvoiceRefusedBusy =>
+      'Esta solicitud ya se ha usado para otra cosa. Cierre la página y vuelva a abrir la factura.';
+
+  @override
+  String get linkedInvoiceRefusedDecided =>
+      'Ya se ha decidido sobre esta factura.';
+
+  @override
+  String get linkedInvoiceRefusedGone =>
+      'Esta factura ya no está aquí o usted no puede gestionar las compras.';
+
+  @override
+  String get linkedInvoiceRefusedPurchasesOff =>
+      'Las compras están desactivadas en esta empresa. Actívelas para registrar la factura.';
+
+  @override
+  String get linkedInvoiceRefusedRecorded =>
+      'Ya hay registrada una compra de este proveedor con este número. Búsquela en las compras.';
+
+  @override
+  String get linkedInvoiceRefusedSupplier =>
+      'Esta factura es de otro proveedor.';
+
+  @override
   String linkedInvoiceSendTo(String business) {
     return 'Enviar a $business';
   }
+
+  @override
+  String get linkedInvoiceTakeOver => 'Registrar';
+
+  @override
+  String linkedInvoiceTaken(String number) {
+    return 'La factura $number ya es un borrador de compra.';
+  }
+
+  @override
+  String get linkedInvoiceTakenAlready =>
+      'Alguien ya ha registrado esta factura. Este es el borrador.';
+
+  @override
+  String linkedInvoiceTaxWithoutRate(String line, String tax) {
+    return '$line: el vendedor indica $tax de IVA sin los tipos. Se conserva tal cual.';
+  }
+
+  @override
+  String linkedInvoiceTitle(String number, String seller) {
+    return 'Factura $number de $seller';
+  }
+
+  @override
+  String get linkedInvoicesTitle => 'Facturas de empresas vinculadas';
 
   @override
   String get linkedRentalsNoCharge => 'aún sin cargo';
@@ -31374,6 +31518,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String linkedWriteAbout(String document) {
     return '$document:';
   }
+
+  @override
+  String get linkedWriteConversation => 'Abrir la conversación';
 
   @override
   String get linkedWriteDoor => 'Escribir';
@@ -31405,6 +31552,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get linkedWriteSend => 'Enviar';
+
+  @override
+  String get linkedWriteSent => 'Su mensaje se ha enviado.';
 
   @override
   String linkedWriteTo(String business) {

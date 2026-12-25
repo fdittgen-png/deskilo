@@ -50,6 +50,8 @@
   "linkedWriteAbout": "{document}:",
   "linkedWriteField": "Ihre Nachricht",
   "linkedWriteSend": "Senden",
+  "linkedWriteSent": "Ihre Nachricht wurde gesendet.",
+  "linkedWriteConversation": "Zur Unterhaltung",
   "linkedWriteEmpty": "Bitte schreiben Sie zuerst eine Nachricht.",
   "linkedWriteEnded": "Die Verknüpfung mit diesem Unternehmen ist beendet. Es wurde nichts gesendet.",
   "linkedWriteLeft": "Die Person, die der Verknüpfung zugestimmt hat, gehört nicht mehr zu diesem Unternehmen. Es wurde nichts gesendet.",

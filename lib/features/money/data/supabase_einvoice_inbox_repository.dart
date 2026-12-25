@@ -5,6 +5,9 @@ import 'dart:typed_data';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/codes/pg_code.dart';
+import '../../../core/data/server_error.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/einvoice_inbox.dart';
 import '../domain/inbound_einvoice.dart';
 import 'einvoice_upload_answer.dart';
@@ -20,16 +23,7 @@ class SupabaseEInvoiceInboxRepository implements EInvoiceInboxRepository {
 
   @override
   Future<List<InboxDocument>> fetchInbox(String workspaceId) async {
-    final rows = await _client
-        .from('einvoice_inbox')
-        .select(
-          'id, invoice_number, issue_date, currency, supplier_name, '
-          'gross_cents, status, document_type, reject_reason, supplier_id, '
-          'net_cents, tax_cents, due_date, suppliers(supplier_number)',
-        )
-        .eq('workspace_id', workspaceId)
-        .order('issue_date', ascending: false)
-        .limit(100);
+    final rows = await _inboxRows(workspaceId);
     final documents = [for (final r in rows) InboxDocument.fromRow(r)];
     if (documents.isEmpty) return documents;
     // #5207 -- the purchase each document is the evidence of, read under
@@ -42,6 +36,49 @@ class SupabaseEInvoiceInboxRepository implements EInvoiceInboxRepository {
     return [
       for (final d in documents) d.copyWith(purchaseId: funded[d.id]),
     ];
+  }
+
+  /// The newest rows of the inbox. A server without the linked channel lacks its columns: it is asked again without them.
+  Future<List<Object?>> _inboxRows(String workspaceId) async {
+    const known =
+        'id, invoice_number, issue_date, currency, supplier_name, '
+        'gross_cents, status, document_type, reject_reason, supplier_id, '
+        'net_cents, tax_cents, due_date, suppliers(supplier_number)';
+    Future<List<Object?>> read(String columns) => _client
+        .from('einvoice_inbox')
+        .select(columns)
+        .eq('workspace_id', workspaceId)
+        .order('issue_date', ascending: false)
+        .limit(100);
+    try {
+      return await read('$known, origin, source_invoice_id, syntax, check_reasons');
+    } on Object catch (e, st) {
+      if (serverErrorCode(e) != PgCode.undefinedColumn) rethrow;
+      TraceLogger.instance.warn('money', 'this server delivers no invoices of linked businesses', error: e, stackTrace: st);
+      return read(known);
+    }
+  }
+
+  @override
+  Future<LinkedInvoiceEntry> fetchEntry(String documentId) async => LinkedInvoiceEntry.of(
+    await _client.rpc<Object?>('einvoice_inbox_entry_v1', params: {'p_inbox_id': documentId}),
+  );
+
+  @override
+  Future<TakenOver> takeOver(String workspaceId, String documentId, PurchaseDraft draft, String requestId) async {
+    final r = JsonReader.of(
+      await _client.rpc<Object?>(
+        'take_over_einvoice_v1',
+        params: {
+          'p_workspace_id': workspaceId,
+          'p_inbox_id': documentId,
+          'p_payload': draft.toPayload(),
+          'p_request_id': requestId,
+        },
+      ),
+      context: 'take_over_einvoice_v1',
+    );
+    return (purchaseId: r.string('purchase_id'), created: r.boolOr('created', fallback: true));
   }
 
   @override

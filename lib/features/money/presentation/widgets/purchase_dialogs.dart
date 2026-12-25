@@ -23,6 +23,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/progress_mark.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/bank_bill_paid.dart';
+import '../../application/linked_invoice_take_over.dart';
 import '../../application/purchase_order_commands.dart';
 import '../../application/saved_bill.dart';
 import '../../domain/bank/bank_records.dart' show BankBillProposal;
@@ -33,6 +34,9 @@ import '../../providers/credit_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart';
+import 'linked_invoice_notes.dart';
+import 'linked_invoice_parts.dart';
+import 'linked_invoice_words.dart';
 import 'purchase_bill_category_field.dart';
 import 'purchase_bill_days.dart';
 import 'purchase_bill_entry.dart';
@@ -71,12 +75,22 @@ Future<bool?> showPurchaseBillDialog(
       builder: (_) => _BillDialog(workspaceId: workspaceId, proposal: proposal, order: order, saved: saved, onRightAndPaid: onRightAndPaid),
     );
 
+/// The same page filled from an invoice a linked business sent; its save takes the invoice over, and [delivered] then says the draft.
+Future<bool?> showDeliveredBillDialog(BuildContext context, LinkedInvoiceTakeOver delivered) => showTask<bool>(
+  context,
+  size: TaskSize.wide,
+  builder: (_) => _BillDialog(workspaceId: delivered.workspaceId, delivered: delivered),
+);
+
 class _BillDialog extends ConsumerStatefulWidget {
-  const _BillDialog({required this.workspaceId, this.proposal, this.order, this.saved, this.onRightAndPaid});
+  const _BillDialog({required this.workspaceId, this.proposal, this.order, this.saved, this.onRightAndPaid, this.delivered});
 
   final String workspaceId;
   final BankBillProposal? proposal;
   final PurchaseOrder? order;
+
+  /// The invoice of a linked business the form is filled from.
+  final LinkedInvoiceTakeOver? delivered;
 
   /// The draft to be changed; null for a new bill.
   final SavedBill? saved;
@@ -102,6 +116,9 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
   /// Somebody changed the draft since it was opened: nothing was saved.
   bool _stale = false;
 
+  /// Why the delivered invoice was not taken over, in words.
+  String? _refusal;
+
   // The entries of the last attempt and the id they were sent under.
   PurchaseBillDraft? _attempted;
   String _requestId = newRequestId();
@@ -118,6 +135,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     orderText: (order) => context.l10n.purchaseBillForOrder(purchaseOrderNumberText(context.l10n, order)),
     proposal: widget.proposal,
     saved: saved,
+    delivered: widget.delivered,
   )..addListener(_show);
 
   /// Shows [change], or what the entries tell.
@@ -160,7 +178,10 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
       });
       return;
     }
-    _show(() => _invalid = false);
+    _show(() {
+      _invalid = false;
+      _refusal = null;
+    });
     final draft = _entry.draft(format);
     // Same entries: same id (a lost answer is replayed, not doubled); changed entries: a new request.
     if (_attempted == null || !_same(_attempted!, draft)) {
@@ -178,7 +199,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
       action: () async {
         final String? id;
         try {
-          id = await ref.read(purchaseCommandProvider).saveBill(widget.workspaceId, _requestId, draft);
+          id = await _send(draft);
         } on Object catch (e, st) {
           final why = _entry.saved == null ? null : knownRefusalOf(e);
           if (why != KnownRefusal.changedMeanwhile && why != KnownRefusal.alreadyDecided) rethrow;
@@ -187,19 +208,13 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
           (stale, sent) = (why == KnownRefusal.changedMeanwhile, why == KnownRefusal.alreadyDecided);
           return;
         }
-        if (id != null && _entry.orderChanged) {
-          await afterFirstWrite(
-            () => ref
-                .read(purchaseOrderCommandsProvider)
-                .linkBill(widget.workspaceId, id!, _entry.orderId),
-          );
-        }
-        if (id != null) matched = await _entry.matchSaved(id);
-        if (id != null && paid) widget.onRightAndPaid?.call(BillAsSeen.entered(id, draft));
+        if (id == null) return;
+        matched = await _follow(id);
+        if (paid) widget.onRightAndPaid?.call(BillAsSeen.entered(id, draft));
       },
     );
     if (sent && mounted) return _closeSent();
-    if (ok && !stale && mounted) {
+    if (ok && !stale && _refusal == null && mounted) {
       navigator.pop(true);
       if (!matched) await tellBillNotMatched(navigator.context);
       return;
@@ -208,6 +223,35 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
       _busy = false;
       _stale = stale;
     });
+  }
+
+  /// Sends [draft] and answers the id it is saved under. A delivered invoice is taken over with it; where that was refused, or
+  /// somebody else did it before, there is nothing more to do: null.
+  Future<String?> _send(PurchaseBillDraft draft) async {
+    final delivered = widget.delivered;
+    if (delivered == null) return ref.read(purchaseCommandProvider).saveBill(widget.workspaceId, _requestId, draft);
+    try {
+      final taken = await delivered.send(draft);
+      return taken.created ? taken.purchaseId : null;
+    } on Object catch (e, st) {
+      if (!serverAnswered(e)) rethrow;
+      _refuse(e, st);
+      return null;
+    }
+  }
+
+  /// Links the saved bill [id] to the order chosen and matches it to its periods; false when that match failed.
+  Future<bool> _follow(String id) async {
+    if (_entry.orderChanged) {
+      await afterFirstWrite(() => ref.read(purchaseOrderCommandsProvider).linkBill(widget.workspaceId, id, _entry.orderId));
+    }
+    return _entry.matchSaved(id);
+  }
+
+  /// Keeps in words why the invoice was not taken over; everything entered stays.
+  void _refuse(Object error, StackTrace stack) {
+    TraceLogger.instance.warn('money', 'a delivered invoice was not taken over', error: error, stackTrace: stack);
+    if (mounted) _refusal = linkedInvoiceRefusal(context.l10n, error);
   }
 
   /// Records the bill for the open period of [cost] nearest its day. Nothing is saved by that: false.
@@ -249,23 +293,14 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     });
   }
 
-  /// Says that somebody changed the draft, and offers to load it again.
-  Widget _changedMeanwhile(AppLocalizations l10n) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(
-        l10n.purchaseBillChanged,
-        key: const ValueKey('purchase-changed-meanwhile'),
-        style: TextStyle(color: Theme.of(context).colorScheme.error),
-      ),
-      TextButton.icon(
-        key: const ValueKey('purchase-load-again'),
-        onPressed: _busy ? null : _loadAgain,
-        icon: const Icon(Icons.refresh),
-        label: Text(l10n.purchaseBillLoadAgain),
-      ),
-    ],
-  );
+  /// What the page is: a new bill, a draft to change, or the invoice a linked business sent.
+  String _title(AppLocalizations l10n) => switch (widget.delivered) {
+    final d? => linkedInvoiceTitle(l10n, d.shown),
+    null => _entry.saved == null ? l10n.purchasesAddBill : l10n.purchaseBillEditTitle,
+  };
+
+  /// The word on the button that saves.
+  String _saveWord(AppLocalizations l10n) => widget.delivered == null ? l10n.purchasesSave : l10n.linkedInvoiceTakeOver;
 
   /// The same entries: what the server would be sent is the same.
   static bool _same(PurchaseBillDraft a, PurchaseBillDraft b) => jsonEncode(a.toPayload()) == jsonEncode(b.toPayload());
@@ -312,6 +347,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
                   onChanged: _entry.follow,
                   onRemove: _entry.lines.all.length < 2 ? null : () => _entry.removeLine(i),
                 ),
+              if (widget.delivered != null) LinkedInvoiceUnknownRates(lines: _entry.lines.all, currency: _entry.currencyIn(space)),
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: TextButton.icon(
@@ -349,7 +385,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     ];
     final optional = l10n.purchaseBillOptional;
     return TaskChoice(
-      title: _entry.saved == null ? l10n.purchasesAddBill : l10n.purchaseBillEditTitle,
+      title: _title(l10n),
       content: FormErrorsScope(
         errors: const {},
         onEdit: (_) {},
@@ -359,10 +395,14 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (_stale) _changedMeanwhile(l10n),
+            if (_stale) PurchaseBillChanged(onLoadAgain: _busy ? null : _loadAgain),
+            if (_refusal case final why?) LinkedInvoiceRefusalText(why),
+            if (widget.delivered case final d?)
+              LinkedInvoiceNotes(workspaceId: widget.workspaceId, entry: d.shown),
             if (_invalid) PurchaseBillProblems(problems: _entry.problems(l10n, format), onGo: (field) => _nodeFor(field).requestFocus()),
             _section(l10n.purchaseBillSectionSupplier, [
-              PurchaseBillSupplierField(
+              // the seller is the linked supplier: nobody else's invoice is taken over
+              if (widget.delivered case final d?) Text(l10n.labelWithValue(l10n.purchasesSupplier, d.shown.seller)) else PurchaseBillSupplierField(
                 key: ValueKey('purchase-supplier-of-${_entry.supplierId ?? ''}'), // an order picked below sets it: rebuilt with it
                 suppliers: suppliers,
                 supplierId: _entry.supplierId,
@@ -442,10 +482,10 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
                   spacing: AppSpacing.sm,
                   children: [
                     const ProgressMark(key: ValueKey('purchase-save-working')),
-                    Flexible(child: Text(l10n.purchasesSave)),
+                    Flexible(child: Text(_saveWord(l10n))),
                   ],
                 )
-              : Text(l10n.purchasesSave),
+              : Text(_saveWord(l10n)),
         ),
         if (widget.onRightAndPaid != null)
           PurchaseBillPaidAction(

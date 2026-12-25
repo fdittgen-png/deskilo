@@ -67,15 +67,35 @@ String _doorWords(AppLocalizations l10n, WidgetRef ref, _WritableLink link) =>
     ref.watch(recordingPrivacyProvider) || link.business.isEmpty ? l10n.linkedWriteDoor : l10n.linkedWriteTo(link.business);
 
 /// Opens the task that writes over [link], starting with [document] when it is written about one, and then the
-/// conversation the message went to.
-Future<void> _writeToLinkedBusiness(BuildContext context, _WritableLink link, {String? document}) async {
+/// conversation the message went to; [onSent] gets that conversation instead, for a page the person is not done with.
+Future<void> _writeToLinkedBusiness(
+  BuildContext context,
+  _WritableLink link, {
+  String? document,
+  ValueChanged<String>? onSent,
+}) async {
   final conversation = await showTask<String>(
     context,
     size: TaskSize.short,
     sessionKey: ('linked-write', link.linkId, document),
     builder: (_) => LinkedWriteTask(linkId: link.linkId, business: link.business, document: document),
   );
-  if (conversation != null && context.mounted) context.go(accountConversationAddress(conversation));
+  if (conversation == null || !context.mounted) return;
+  if (onSent != null) return onSent(conversation);
+  GoRouter.of(context).go(accountConversationAddress(conversation));
+}
+
+/// Writes about [document] to the linked business of [party] and tells [onSent] the conversation it went to; null where
+/// there is no door.
+VoidCallback? linkedWriteAction(
+  BuildContext context,
+  WidgetRef ref,
+  LinkedParty party, {
+  required String document,
+  required ValueChanged<String> onSent,
+}) {
+  final link = _writableLinkOf(ref, party);
+  return link == null ? null : () => _writeToLinkedBusiness(context, link, document: document, onSent: onSent);
 }
 
 /// The button on the card of a linked business; nothing where there is no door.

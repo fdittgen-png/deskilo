@@ -27,6 +27,7 @@ import 'purchase_exchange_rate.dart';
 import 'purchase_labels.dart';
 import 'purchase_line_match_section.dart';
 import 'purchase_link_inbox.dart';
+import 'purchase_new_account.dart';
 import 'purchase_recurring_offer.dart';
 import 'purchase_status_chips.dart';
 import 'supplier_credit_note_links.dart';
@@ -213,6 +214,7 @@ class PurchaseDetailView extends ConsumerWidget {
           const PurchaseApprovalEvidenceNote(), // #5002
           ApprovalExchangeRateTile(fx: scoped.fx),
         ],
+        PurchaseNewAccount(workspaceId: workspaceId, purchaseId: purchaseId),
         PurchaseDecisionSection(workspaceId: workspaceId, detail: detail, canCapture: canCapture, canDecide: canDecide, closeOnDecision: approval != null),
         if (isBill)
           for (final o in detail.obligations)

@@ -49,8 +49,10 @@ import 'seed/demo_city_purchase_seed.dart';
 import 'seed/demo_freelancer_seed.dart';
 import 'seed/demo_house_seed.dart' show demoHouseCountry;
 import 'seed/demo_lease_seed.dart';
+import 'seed/demo_linked_invoice_seed.dart';
 import 'seed/demo_london_seed.dart';
 import 'seed/demo_main_books_seed.dart';
+import 'seed/demo_party_link_seed.dart' show demoPracticeKesslerSupplier;
 import 'seed/demo_pilates_seed.dart';
 import 'seed/demo_practice_seed.dart' show demoPracticeCountry;
 import 'seed/demo_purchase_order_seed.dart';
@@ -89,14 +91,18 @@ class DemoSpaceStores {
       billingCustomers.of(key.id).where((p) => p.subjectId == id).map((p) => p.displayName).firstOrNull ?? '';
 
   /// The inbox tells whose an arrived invoice is by the numbers the business holds when it is filed; the reference
-  /// business's platform has handed two over.
+  /// business's platform has handed two over, and a linked business sent one to the practice.
   void _receiveEInvoices() {
     ({String vatId, String legalId}) own() {
       final row = fixture.workspaces.workspaces.where((w) => w.id == key.id).firstOrNull;
       return (vatId: row?.vatId ?? '', legalId: row?.legalId ?? '');
     }
 
-    buying.inbox.ownNumbers = own;
+    buying.inbox
+      ..ownNumbers = own
+      ..gates = (() => demoInboxGates(fixture, key.id))
+      ..orderNamed = ((supplier, said) => demoOrderNamed(orders.orders, supplier, said));
+    if (key == DemoSpaceKey.practice) seedDemoLindnerDelivery(fixture, buying.inbox);
     if (key != DemoSpaceKey.home) return;
     seedDemoArrivedEInvoices(buying.inbox, fixture.seededAt, legalId: own().legalId);
   }
@@ -215,11 +221,11 @@ DemoSpaceStores _leipzig(DemoFixture fixture) {
   );
 }
 
-/// #3863 — the practice's own purchases and books, empty: it buys nothing
-/// in the Demo yet.
+/// #3863 — the practice's own purchases and books: it recorded no purchase
+/// yet, and its one supplier is the linked business Kessler Conseil.
 DemoSpaceStores _practice(DemoFixture fixture) {
   final buying = DemoPurchasing(
-    suppliers: FakeSupplierRepository(),
+    suppliers: FakeSupplierRepository()..suppliers.add(demoPracticeKesslerSupplier()),
     inbox: FakeEInvoiceInboxRepository(),
     purchases: FakePurchaseRepository(
       actor: () => fixture.activeMemberId,

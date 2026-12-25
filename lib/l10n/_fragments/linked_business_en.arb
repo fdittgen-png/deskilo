@@ -286,6 +286,14 @@
   "@linkedWriteSend": {
     "description": "Sends the message to the linked business."
   },
+  "linkedWriteSent": "Your message was sent.",
+  "@linkedWriteSent": {
+    "description": "Said on an invoice of a linked business after a message about it was sent; the invoice stays open."
+  },
+  "linkedWriteConversation": "Open the conversation",
+  "@linkedWriteConversation": {
+    "description": "The button that leaves the invoice for the conversation the message went to."
+  },
   "linkedWriteEmpty": "Please write a message first.",
   "@linkedWriteEmpty": {
     "description": "Send was pressed while nothing was written."
