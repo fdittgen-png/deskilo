@@ -1,8 +1,8 @@
 # restates kpi_bank_movements (1211, patched since) from its live definition (pg_get_functiondef of the replayed schema),
 # which carries the patches; against it the change is one figure for what a movement has left, and that figure counted as
 # open instead of as recorded. pgTAP 861 runs it.
-kpi_bank_movements@1376
+kpi_bank_movements@1377
 # restates unmatch_bank_line_in_v1 (0660, patched by 1202, 1207 and 1281) from its live definition; against it the change is
 # the coded refusals and the taking back, moved into bank_line_take_back and open to every payment that pays nothing.
-# pgTAP 337, 343, 344, 853, 858 and 1375 run it.
-unmatch_bank_line_in_v1@1376
+# pgTAP 337, 343, 344, 853, 858 and 1377 run it.
+unmatch_bank_line_in_v1@1377

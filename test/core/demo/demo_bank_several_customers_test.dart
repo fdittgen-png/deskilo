@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The Demo's bank gives one movement to invoices of several customers by the rules of the server (pgTAP
-// 1376_bank_line_several_customers.sql): 245.00 of a card terminal are 160.00, 75.00 and 10.00 of three customers, each
+// 1377_bank_line_several_customers.sql): 245.00 of a card terminal are 160.00, 75.00 and 10.00 of three customers, each
 // with a credit of exactly their parts; what the parts leave over is nobody's and stays free on the movement; undoing one
 // part leaves the others. A movement recorded whole for one customer refuses another until that payment is taken back.
 import 'dart:convert';
