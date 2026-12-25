@@ -84,5 +84,6 @@
   "searchWordsActionNewSupplier": "kreditor, verkäufer, händler",
   "searchWordsActionNewItem": "produkt, ware, gegenstand",
   "searchWordsActionNewProject": "vorhaben, mandat, einsatz",
-  "searchWordsActionInvite": "neue person, kollege, team"
+  "searchWordsActionInvite": "neue person, kollege, team",
+  "searchWordsFunctionEinvoiceCustomerDelivery": "rechnungen empfangen, lieferantenrechnung, eingangsrechnung, elektronische rechnung, plattform"
 }

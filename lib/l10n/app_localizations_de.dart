@@ -16476,6 +16476,52 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Token ist gespeichert (neues eingeben, um es zu ersetzen).';
 
   @override
+  String get einvoiceConnectionAccessRefused =>
+      'Die Plattform hat den Zugang abgelehnt. Kopieren Sie Client-ID und Client-Geheimnis noch einmal aus Ihrem Konto dort, speichern Sie und prüfen Sie erneut.';
+
+  @override
+  String einvoiceConnectionAs(String company) {
+    return 'Verbunden als $company.';
+  }
+
+  @override
+  String get einvoiceConnectionCheck => 'Verbindung prüfen';
+
+  @override
+  String get einvoiceConnectionCheckFailed =>
+      'Die Verbindung wurde nicht geprüft. Versuchen Sie es noch einmal.';
+
+  @override
+  String get einvoiceConnectionConnected => 'Verbunden.';
+
+  @override
+  String get einvoiceConnectionLive => 'Echtes Konto.';
+
+  @override
+  String get einvoiceConnectionNotReachable =>
+      'Die Plattform antwortet nicht. Versuchen Sie es in einigen Minuten noch einmal; bleibt es so, fragen Sie die Plattform.';
+
+  @override
+  String get einvoiceConnectionNotYet =>
+      'Die Verbindung kann noch nicht geprüft werden.';
+
+  @override
+  String get einvoiceConnectionOtherCompany =>
+      'Die Unternehmensnummer dieses Kontos ist nicht die Ihres Unternehmens. Verwenden Sie das Konto Ihres eigenen Unternehmens oder berichtigen Sie die Nummer in Ihren Unternehmensdaten.';
+
+  @override
+  String get einvoiceConnectionSaveFirst =>
+      'Speichern Sie zuerst: Geprüft wird der gespeicherte Zugang.';
+
+  @override
+  String get einvoiceConnectionTest =>
+      'Testkonto: nur zum Ausprobieren, keine echten Rechnungen.';
+
+  @override
+  String get einvoiceConnectionUnexpected =>
+      'Die Antwort kommt nicht von einer Plattform mit der Standardschnittstelle. Prüfen Sie die Adressen, die Sie von Ihrer Plattform haben, speichern Sie und prüfen Sie erneut.';
+
+  @override
   String get einvoiceCustomerSectionHelp =>
       'Wohin Rechnungen für den Kunden gehen: sein Peppol-Zugangspunkt, Portal oder die vereinbarte Upload-API — getrennt von der staatlichen Plattform.';
 
@@ -16506,6 +16552,57 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get einvoiceEnvUat => 'UAT (Testplattform)';
+
+  @override
+  String get einvoiceReceivingCopy =>
+      'Dies ist die Testseite Ihres Unternehmens. Der Empfang kommt nicht von der echten Seite mit: Er ist hier aus, bis Sie ihn einschalten.';
+
+  @override
+  String einvoiceReceivingLastAsked(String when) {
+    return 'Zuletzt gefragt: $when';
+  }
+
+  @override
+  String get einvoiceReceivingNoRight =>
+      'Nur wer die Anbindungen verwalten darf, kann die Verbindung prüfen oder dies ändern.';
+
+  @override
+  String get einvoiceReceivingNotAskedYet =>
+      'Noch nicht gefragt: Das erste Mal ist innerhalb einer Stunde.';
+
+  @override
+  String get einvoiceReceivingNotChanged =>
+      'Der Schalter wurde nicht geändert. Versuchen Sie es noch einmal.';
+
+  @override
+  String get einvoiceReceivingProblemAccess =>
+      'Beim letzten Mal hat die Plattform den Zugang abgelehnt. Prüfen Sie die Verbindung oben.';
+
+  @override
+  String get einvoiceReceivingProblemAddress =>
+      'DesKilo kann die Adresse der Plattform nicht verwenden. Fragen Sie die Plattform nach der richtigen Adresse, speichern Sie sie und prüfen Sie die Verbindung.';
+
+  @override
+  String get einvoiceReceivingProblemReach =>
+      'Beim letzten Mal hat die Plattform nicht geantwortet. DesKilo versucht es von selbst wieder.';
+
+  @override
+  String get einvoiceReceivingProblemUnfinished =>
+      'Beim letzten Mal konnte nicht alles geholt werden. DesKilo versucht es von selbst wieder.';
+
+  @override
+  String get einvoiceReceivingSwitch => 'Rechnungen von Lieferanten empfangen';
+
+  @override
+  String get einvoiceReceivingSwitchHelp =>
+      'DesKilo fragt Ihre Plattform jede Stunde nach neuen Rechnungen.';
+
+  @override
+  String get einvoiceReceivingTitle => 'Verbindung und Empfang';
+
+  @override
+  String get einvoiceReceivingTurnedOn =>
+      'Der Empfang von Lieferantenrechnungen ist jetzt eingeschaltet. Mit dem Schalter unten schalten Sie ihn wieder aus.';
 
   @override
   String get einvoiceTestAccepted =>
@@ -21945,9 +22042,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get frenchPlatformStepSave =>
       'Tragen Sie beides unten ein und speichern Sie. Die Adressen kennt DesKilo schon.';
-
-  @override
-  String get frenchPlatformSuperPdp => 'SUPER PDP';
 
   @override
   String get gebuevProcedureAccessBody =>
@@ -49271,6 +49365,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsFunctionDunning =>
       'überfällig, unbezahlt, zahlungsverzug';
+
+  @override
+  String get searchWordsFunctionEinvoiceCustomerDelivery =>
+      'rechnungen empfangen, lieferantenrechnung, eingangsrechnung, elektronische rechnung, plattform';
 
   @override
   String get searchWordsFunctionEmployees =>

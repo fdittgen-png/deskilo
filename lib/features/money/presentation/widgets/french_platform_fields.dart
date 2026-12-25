@@ -23,10 +23,10 @@ String frenchPlatformProblemText(AppLocalizations l10n, FrenchPlatformProblem pr
 
 /// Asks which French platform the business uses, and for SUPER PDP says how to get an account and what it costs.
 class FrenchPlatformChoice extends StatelessWidget {
-  const FrenchPlatformChoice({super.key, required this.platform, required this.onChanged});
+  const FrenchPlatformChoice({super.key, required this.platform, required this.onChosen});
 
   final FrenchPlatform platform;
-  final ValueChanged<FrenchPlatform> onChanged;
+  final ValueChanged<FrenchPlatform> onChosen;
 
   @override
   Widget build(BuildContext context) {
@@ -40,11 +40,11 @@ class FrenchPlatformChoice extends StatelessWidget {
           value: platform,
           label: l10n.frenchPlatformLabel,
           items: [
-            (FrenchPlatform.superPdp, l10n.frenchPlatformSuperPdp),
+            (FrenchPlatform.superPdp, superPdpName),
             (FrenchPlatform.other, l10n.frenchPlatformOther),
           ],
           onChanged: (chosen) {
-            if (chosen != null) onChanged(chosen);
+            if (chosen != null) onChosen(chosen);
           },
         ),
         if (platform == FrenchPlatform.superPdp) const _SuperPdpAccount(),

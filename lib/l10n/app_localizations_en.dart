@@ -16307,6 +16307,52 @@ class AppLocalizationsEn extends AppLocalizations {
       'A token is stored (type a new one to replace it).';
 
   @override
+  String get einvoiceConnectionAccessRefused =>
+      'The platform refused the access. Copy the client id and the client secret again from your account there, save, and check again.';
+
+  @override
+  String einvoiceConnectionAs(String company) {
+    return 'Connected as $company.';
+  }
+
+  @override
+  String get einvoiceConnectionCheck => 'Check the connection';
+
+  @override
+  String get einvoiceConnectionCheckFailed =>
+      'The connection was not checked. Try again.';
+
+  @override
+  String get einvoiceConnectionConnected => 'Connected.';
+
+  @override
+  String get einvoiceConnectionLive => 'Live account.';
+
+  @override
+  String get einvoiceConnectionNotReachable =>
+      'The platform does not answer. Try again in a few minutes; if it stays like this, ask the platform.';
+
+  @override
+  String get einvoiceConnectionNotYet =>
+      'The connection cannot be checked yet.';
+
+  @override
+  String get einvoiceConnectionOtherCompany =>
+      'The company number of this account is not the one of your business. Use the account of your own business, or correct the number in your business details.';
+
+  @override
+  String get einvoiceConnectionSaveFirst =>
+      'Save first: the check uses the access that is saved.';
+
+  @override
+  String get einvoiceConnectionTest =>
+      'Test account: for trying out only, no real invoices.';
+
+  @override
+  String get einvoiceConnectionUnexpected =>
+      'The answer does not come from a platform with the standard interface. Check the addresses you got from your platform, save, and check again.';
+
+  @override
   String get einvoiceCustomerSectionHelp =>
       'Where invoices go for the customer: their Peppol access point, portal or agreed upload API — separate from the government platform.';
 
@@ -16336,6 +16382,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get einvoiceEnvUat => 'UAT (test platform)';
+
+  @override
+  String get einvoiceReceivingCopy =>
+      'This is the test side of your business. Receiving does not come along from the live side: it is off here until you turn it on.';
+
+  @override
+  String einvoiceReceivingLastAsked(String when) {
+    return 'Last asked: $when';
+  }
+
+  @override
+  String get einvoiceReceivingNoRight =>
+      'Only someone who may manage the integrations can check the connection or change this.';
+
+  @override
+  String get einvoiceReceivingNotAskedYet =>
+      'Not asked yet: the first time is within the hour.';
+
+  @override
+  String get einvoiceReceivingNotChanged =>
+      'The switch was not changed. Try again.';
+
+  @override
+  String get einvoiceReceivingProblemAccess =>
+      'The last time, the platform refused the access. Check the connection above.';
+
+  @override
+  String get einvoiceReceivingProblemAddress =>
+      'DesKilo cannot use the address of the platform. Ask the platform for the right address, save it, and check the connection.';
+
+  @override
+  String get einvoiceReceivingProblemReach =>
+      'The last time, the platform did not answer. DesKilo tries again by itself.';
+
+  @override
+  String get einvoiceReceivingProblemUnfinished =>
+      'The last time, not everything could be fetched. DesKilo tries again by itself.';
+
+  @override
+  String get einvoiceReceivingSwitch => 'Receive suppliers’ invoices';
+
+  @override
+  String get einvoiceReceivingSwitchHelp =>
+      'DesKilo asks your platform for new invoices every hour.';
+
+  @override
+  String get einvoiceReceivingTitle => 'Connection and receiving';
+
+  @override
+  String get einvoiceReceivingTurnedOn =>
+      'Receiving suppliers’ invoices is on now. You can turn it off again with the switch below.';
 
   @override
   String get einvoiceTestAccepted =>
@@ -21722,9 +21819,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get frenchPlatformStepSave =>
       'Enter both below and save. DesKilo already knows the addresses.';
-
-  @override
-  String get frenchPlatformSuperPdp => 'SUPER PDP';
 
   @override
   String get gebuevProcedureAccessBody =>
@@ -48772,6 +48866,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionDunning => 'unpaid, overdue, chase';
+
+  @override
+  String get searchWordsFunctionEinvoiceCustomerDelivery =>
+      'receive invoices, supplier invoices, incoming bills, electronic invoice, platform';
 
   @override
   String get searchWordsFunctionEmployees =>

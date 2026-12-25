@@ -80,6 +80,16 @@ abstract interface class EInvoiceTransmissions {
   /// Owner-only: forget the platform entirely.
   Future<void> clearEInvoiceCredentials(String workspaceId);
 
+  /// Asks whether the stored access opens the platform's account, and whose account it is. Nothing is sent or stored.
+  Future<EInvoiceConnection> checkEInvoiceConnection(String workspaceId);
+
+  /// How receiving suppliers' invoices stands for the business.
+  Future<EInvoiceReceiving> fetchEInvoiceReceiving(String workspaceId);
+
+  /// Turns receiving suppliers' invoices on or off; the server refuses with DKI14 what is not ready and with DKI15 an
+  /// account that serves another business.
+  Future<void> setEInvoiceReceiving(String workspaceId, {required bool on});
+
   /// #3883 — the latest sandbox test document of the national channel, for
   /// whoever manages the integrations; [EInvoiceTestState.unavailable] when
   /// the function is not deployed.

@@ -7,7 +7,6 @@ import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/einvoice_gateway.dart';
-import '../../domain/einvoice_providers.dart';
 import '../../domain/french_platform.dart';
 import 'french_platform_fields.dart';
 
@@ -50,6 +49,10 @@ class EInvoiceProviderForm {
   }
 
   bool get _isSuperPdp => provider == EInvoiceProvider.frPa && _frenchPlatform == FrenchPlatform.superPdp;
+
+  /// Whether a French platform is stored, by [status], and still the one chosen.
+  bool keepsFrench(EInvoiceProviderStatus status) =>
+      status.configured && status.provider == EInvoiceProvider.frPa && provider == EInvoiceProvider.frPa;
 
   /// The fields a person fills in for the chosen connector.
   List<EInvoiceField> get askedFields =>
@@ -236,7 +239,7 @@ class EInvoiceProviderSection extends StatelessWidget {
         if (provider == EInvoiceProvider.frPa)
           FrenchPlatformChoice(
             platform: form.frenchPlatform,
-            onChanged: (platform) {
+            onChosen: (platform) {
               form.frenchPlatform = platform;
               onChanged(provider);
             },

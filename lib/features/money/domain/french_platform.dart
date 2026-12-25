@@ -48,7 +48,10 @@ String platformAddress(String address) {
 /// Whether a business of [countryCode] still lacks what France asks of it since September 2026: a platform its
 /// suppliers' electronic invoices can reach it through.
 bool receivingDutyUnmet({required String countryCode, required bool platformConfigured}) =>
-    countryCode.trim().toUpperCase() == 'FR' && !platformConfigured;
+    EInvoiceProvider.nationalOf(countryCode.trim().toUpperCase()) == EInvoiceProvider.frPa && !platformConfigured;
+
+/// The name of SUPER PDP, the same in every language.
+const superPdpName = 'SUPER PDP';
 
 /// Where a business opens its account at SUPER PDP.
 final superPdpSite = Uri.parse('https://www.superpdp.tech/');

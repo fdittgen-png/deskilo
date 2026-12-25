@@ -16495,6 +16495,52 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un jeton est enregistré (saisissez-en un nouveau pour le remplacer).';
 
   @override
+  String get einvoiceConnectionAccessRefused =>
+      'La plateforme a refusé l’accès. Copiez à nouveau l’identifiant client et le secret client depuis votre compte, enregistrez, puis vérifiez encore.';
+
+  @override
+  String einvoiceConnectionAs(String company) {
+    return 'Connecté en tant que $company.';
+  }
+
+  @override
+  String get einvoiceConnectionCheck => 'Vérifier la connexion';
+
+  @override
+  String get einvoiceConnectionCheckFailed =>
+      'La connexion n’a pas été vérifiée. Réessayez.';
+
+  @override
+  String get einvoiceConnectionConnected => 'Connecté.';
+
+  @override
+  String get einvoiceConnectionLive => 'Compte réel.';
+
+  @override
+  String get einvoiceConnectionNotReachable =>
+      'La plateforme ne répond pas. Réessayez dans quelques minutes ; si cela continue, demandez à la plateforme.';
+
+  @override
+  String get einvoiceConnectionNotYet =>
+      'La connexion ne peut pas encore être vérifiée.';
+
+  @override
+  String get einvoiceConnectionOtherCompany =>
+      'Le numéro d’entreprise de ce compte n’est pas celui de votre entreprise. Utilisez le compte de votre propre entreprise ou corrigez le numéro dans les données de votre entreprise.';
+
+  @override
+  String get einvoiceConnectionSaveFirst =>
+      'Enregistrez d’abord : la vérification utilise l’accès enregistré.';
+
+  @override
+  String get einvoiceConnectionTest =>
+      'Compte de test : pour essayer seulement, sans vraies factures.';
+
+  @override
+  String get einvoiceConnectionUnexpected =>
+      'La réponse ne vient pas d’une plateforme avec l’interface standard. Vérifiez les adresses données par votre plateforme, enregistrez, puis vérifiez encore.';
+
+  @override
   String get einvoiceCustomerSectionHelp =>
       'Où partent les factures destinées au client : son point d’accès Peppol, son portail ou l’API convenue — distinct de la plateforme gouvernementale.';
 
@@ -16525,6 +16571,58 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get einvoiceEnvUat => 'UAT (plateforme de test)';
+
+  @override
+  String get einvoiceReceivingCopy =>
+      'Ceci est le côté test de votre entreprise. La réception ne suit pas depuis le côté réel : elle est désactivée ici jusqu’à ce que vous l’activiez.';
+
+  @override
+  String einvoiceReceivingLastAsked(String when) {
+    return 'Dernière demande : $when';
+  }
+
+  @override
+  String get einvoiceReceivingNoRight =>
+      'Seule une personne autorisée à gérer les intégrations peut vérifier la connexion ou modifier ceci.';
+
+  @override
+  String get einvoiceReceivingNotAskedYet =>
+      'Pas encore demandé : la première fois sera dans l’heure.';
+
+  @override
+  String get einvoiceReceivingNotChanged =>
+      'L’interrupteur n’a pas été modifié. Réessayez.';
+
+  @override
+  String get einvoiceReceivingProblemAccess =>
+      'La dernière fois, la plateforme a refusé l’accès. Vérifiez la connexion ci-dessus.';
+
+  @override
+  String get einvoiceReceivingProblemAddress =>
+      'DesKilo ne peut pas utiliser l’adresse de la plateforme. Demandez la bonne adresse à la plateforme, enregistrez-la et vérifiez la connexion.';
+
+  @override
+  String get einvoiceReceivingProblemReach =>
+      'La dernière fois, la plateforme n’a pas répondu. DesKilo réessaie tout seul.';
+
+  @override
+  String get einvoiceReceivingProblemUnfinished =>
+      'La dernière fois, tout n’a pas pu être récupéré. DesKilo réessaie tout seul.';
+
+  @override
+  String get einvoiceReceivingSwitch =>
+      'Recevoir les factures des fournisseurs';
+
+  @override
+  String get einvoiceReceivingSwitchHelp =>
+      'DesKilo demande chaque heure à votre plateforme s’il y a de nouvelles factures.';
+
+  @override
+  String get einvoiceReceivingTitle => 'Connexion et réception';
+
+  @override
+  String get einvoiceReceivingTurnedOn =>
+      'La réception des factures des fournisseurs est maintenant activée. Vous pouvez la désactiver avec l’interrupteur ci-dessous.';
 
   @override
   String get einvoiceTestAccepted =>
@@ -21976,9 +22074,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get frenchPlatformStepSave =>
       'Saisissez les deux ci-dessous et enregistrez. DesKilo connaît déjà les adresses.';
-
-  @override
-  String get frenchPlatformSuperPdp => 'SUPER PDP';
 
   @override
   String get gebuevProcedureAccessBody =>
@@ -49327,6 +49422,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionDunning => 'impayé, relancer';
+
+  @override
+  String get searchWordsFunctionEinvoiceCustomerDelivery =>
+      'recevoir factures, facture fournisseur, facture reçue, facture électronique, plateforme agréée';
 
   @override
   String get searchWordsFunctionEmployees =>

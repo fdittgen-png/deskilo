@@ -139,6 +139,7 @@ import '../storage/help_hint_store.dart';
 import '../storage/note_seen_store.dart';
 import '../storage/notification_filter_store.dart';
 import '../storage/pane_width_store.dart';
+import '../storage/receiving_seen_store.dart';
 import '../storage/space_prefs_store.dart';
 import '../theme/theme_controller.dart';
 import '../time/clock.dart';
@@ -407,11 +408,11 @@ List<Override> demoOverrides(DemoFixture fixture) {
           .overrideWithValue(fixture.prefs.defaultWorkspace),
       defaultLevelStoreProvider.overrideWithValue(fixture.prefs.defaultLevel),
       defaultPeriodStoreProvider.overrideWithValue(fixture.prefs.defaultPeriod),
-      notificationFilterStoreProvider
-          .overrideWithValue(fixture.prefs.notificationFilters),
+      notificationFilterStoreProvider.overrideWithValue(fixture.prefs.notificationFilters),
       helpHintStoreProvider.overrideWithValue(fixture.prefs.helpHints),
       spacePrefsStoreProvider.overrideWithValue(fixture.prefs.spacePrefs),
       noteSeenStoreProvider.overrideWithValue(fixture.prefs.noteSeen),
+      receivingSeenStoreProvider.overrideWithValue(fixture.prefs.receivingSeen),
       backendSettingsStoreProvider.overrideWithValue(fixture.prefs.backend),
       // #1650 — the resumable errand is device state too.
       entryIntentStoreProvider.overrideWithValue(fixture.prefs.entryIntent),

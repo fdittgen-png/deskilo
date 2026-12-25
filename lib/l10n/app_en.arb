@@ -21735,6 +21735,59 @@
   "@einvoiceConfigTokenSet": {
     "description": "Shown instead of the stored token"
   },
+  "einvoiceConnectionAccessRefused": "The platform refused the access. Copy the client id and the client secret again from your account there, save, and check again.",
+  "@einvoiceConnectionAccessRefused": {
+    "description": "failure of the check with what to do"
+  },
+  "einvoiceConnectionAs": "Connected as {company}.",
+  "@einvoiceConnectionAs": {
+    "description": "result of the check; company is the name the platform gives the account",
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "einvoiceConnectionCheck": "Check the connection",
+  "@einvoiceConnectionCheck": {
+    "description": "button that asks the platform whether the stored access works"
+  },
+  "einvoiceConnectionCheckFailed": "The connection was not checked. Try again.",
+  "@einvoiceConnectionCheckFailed": {
+    "description": "the check itself did not run, for instance without a network"
+  },
+  "einvoiceConnectionConnected": "Connected.",
+  "@einvoiceConnectionConnected": {
+    "description": "result of the check where the platform does not say whose account it is"
+  },
+  "einvoiceConnectionLive": "Live account.",
+  "@einvoiceConnectionLive": {
+    "description": "result of the check: the account is a real one"
+  },
+  "einvoiceConnectionNotReachable": "The platform does not answer. Try again in a few minutes; if it stays like this, ask the platform.",
+  "@einvoiceConnectionNotReachable": {
+    "description": "failure of the check with what to do"
+  },
+  "einvoiceConnectionNotYet": "The connection cannot be checked yet.",
+  "@einvoiceConnectionNotYet": {
+    "description": "the check is not available; it says nothing about the access"
+  },
+  "einvoiceConnectionOtherCompany": "The company number of this account is not the one of your business. Use the account of your own business, or correct the number in your business details.",
+  "@einvoiceConnectionOtherCompany": {
+    "description": "warning of the check: the account has another company number than the business"
+  },
+  "einvoiceConnectionSaveFirst": "Save first: the check uses the access that is saved.",
+  "@einvoiceConnectionSaveFirst": {
+    "description": "the check is off while the form holds unsaved values"
+  },
+  "einvoiceConnectionTest": "Test account: for trying out only, no real invoices.",
+  "@einvoiceConnectionTest": {
+    "description": "result of the check: the account is for trying out"
+  },
+  "einvoiceConnectionUnexpected": "The answer does not come from a platform with the standard interface. Check the addresses you got from your platform, save, and check again.",
+  "@einvoiceConnectionUnexpected": {
+    "description": "failure of the check with what to do"
+  },
   "einvoiceCustomerSectionHelp": "Where invoices go for the customer: their Peppol access point, portal or agreed upload API — separate from the government platform.",
   "@einvoiceCustomerSectionHelp": {
     "description": "E-invoicing config: customer delivery section help (#568)"
@@ -21774,6 +21827,63 @@
   "einvoiceEnvUat": "UAT (test platform)",
   "@einvoiceEnvUat": {
     "description": "Environment label: the UAT endpoint."
+  },
+  "einvoiceReceivingCopy": "This is the test side of your business. Receiving does not come along from the live side: it is off here until you turn it on.",
+  "@einvoiceReceivingCopy": {
+    "description": "in the test side of a business, above the switch"
+  },
+  "einvoiceReceivingLastAsked": "Last asked: {when}",
+  "@einvoiceReceivingLastAsked": {
+    "description": "when the platform last answered to the end; when is a date with a time",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "einvoiceReceivingNoRight": "Only someone who may manage the integrations can check the connection or change this.",
+  "@einvoiceReceivingNoRight": {
+    "description": "shown to a person without the right to manage the integrations"
+  },
+  "einvoiceReceivingNotAskedYet": "Not asked yet: the first time is within the hour.",
+  "@einvoiceReceivingNotAskedYet": {
+    "description": "receiving is on and the platform was not read yet"
+  },
+  "einvoiceReceivingNotChanged": "The switch was not changed. Try again.",
+  "@einvoiceReceivingNotChanged": {
+    "description": "turning the switch of receiving did not work"
+  },
+  "einvoiceReceivingProblemAccess": "The last time, the platform refused the access. Check the connection above.",
+  "@einvoiceReceivingProblemAccess": {
+    "description": "what went wrong when the platform was last asked"
+  },
+  "einvoiceReceivingProblemAddress": "DesKilo cannot use the address of the platform. Ask the platform for the right address, save it, and check the connection.",
+  "@einvoiceReceivingProblemAddress": {
+    "description": "what went wrong when the platform was last asked"
+  },
+  "einvoiceReceivingProblemReach": "The last time, the platform did not answer. DesKilo tries again by itself.",
+  "@einvoiceReceivingProblemReach": {
+    "description": "what went wrong when the platform was last asked"
+  },
+  "einvoiceReceivingProblemUnfinished": "The last time, not everything could be fetched. DesKilo tries again by itself.",
+  "@einvoiceReceivingProblemUnfinished": {
+    "description": "what went wrong when the platform was last asked"
+  },
+  "einvoiceReceivingSwitch": "Receive suppliers’ invoices",
+  "@einvoiceReceivingSwitch": {
+    "description": "switch: DesKilo fetches the invoices suppliers send through the platform"
+  },
+  "einvoiceReceivingSwitchHelp": "DesKilo asks your platform for new invoices every hour.",
+  "@einvoiceReceivingSwitchHelp": {
+    "description": "under the switch: what it does"
+  },
+  "einvoiceReceivingTitle": "Connection and receiving",
+  "@einvoiceReceivingTitle": {
+    "description": "title over the check of the e-invoicing connection and the switch that receives suppliers’ invoices"
+  },
+  "einvoiceReceivingTurnedOn": "Receiving suppliers’ invoices is on now. You can turn it off again with the switch below.",
+  "@einvoiceReceivingTurnedOn": {
+    "description": "a good check turned the switch on; how to go back"
   },
   "einvoiceTestAccepted": "The platform accepted the test document: this workspace is ready to go live. Live invoices wait for the production authorisation.",
   "@einvoiceTestAccepted": {
@@ -28984,10 +29094,6 @@
   "frenchPlatformStepSave": "Enter both below and save. DesKilo already knows the addresses.",
   "@frenchPlatformStepSave": {
     "description": "third of three steps to connect SUPER PDP"
-  },
-  "frenchPlatformSuperPdp": "SUPER PDP",
-  "@frenchPlatformSuperPdp": {
-    "description": "the name of the French platform SUPER PDP, never translated"
   },
   "gebuevProcedureAccessBody": "Each accounting export and each archive download is written to the export log: who made it, when, which file and its digest. The audit trail lists these accesses beside the documents.",
   "@gebuevProcedureAccessBody": {
@@ -64361,6 +64467,10 @@
   "searchWordsFunctionDunning": "unpaid, overdue, chase",
   "@searchWordsFunctionDunning": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Payment reminders\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionEinvoiceCustomerDelivery": "receive invoices, supplier invoices, incoming bills, electronic invoice, platform",
+  "@searchWordsFunctionEinvoiceCustomerDelivery": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to e-invoices sent to customers and received from suppliers; words a person would type, not a translation"
   },
   "searchWordsFunctionEmployees": "staff, salary, wages, payroll, work contract",
   "@searchWordsFunctionEmployees": {

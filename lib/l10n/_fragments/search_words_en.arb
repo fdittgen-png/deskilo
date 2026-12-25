@@ -342,5 +342,9 @@
   "searchWordsActionInvite": "add person, colleague, team",
   "@searchWordsActionInvite": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the action \"Invite a member\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionEinvoiceCustomerDelivery": "receive invoices, supplier invoices, incoming bills, electronic invoice, platform",
+  "@searchWordsFunctionEinvoiceCustomerDelivery": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to e-invoices sent to customers and received from suppliers; words a person would type, not a translation"
   }
 }

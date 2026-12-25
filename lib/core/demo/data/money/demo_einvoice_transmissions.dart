@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
-import 'package:deskilo/features/money/domain/einvoice_providers.dart' show EInvoiceField;
 import 'package:deskilo/features/money/domain/einvoice_transmissions.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart'
     show EInvoiceFormat;
@@ -174,12 +173,41 @@ class DemoEInvoiceTransmissions implements EInvoiceTransmissions {
   ) async {
     if (credentialsRefusal case final refusal?) throw refusal;
     // Mirrors the RPC: a stored secret stays only while the connection stays at its addresses.
-    final moved = _addressKeys.any((k) => (config[k] ?? '').trim().isNotEmpty && config[k]!.trim() != _m.einvoiceConfig[k]);
+    final moved = _addressKeys.any((k) {
+      final next = (config[k] ?? '').trim();
+      return next.isNotEmpty && next != _m.einvoiceConfig[k];
+    });
     if (moved) _m.einvoiceConfig.remove(EInvoiceField.clientSecret.wire);
     // Mirrors the RPC: blank fields keep their stored value.
     config.forEach((key, value) {
       if (value.trim().isNotEmpty) _m.einvoiceConfig[key] = value.trim();
     });
+  }
+
+  /// What the demo platform says of the access: a test account, as nothing leaves the Demo. A test sets another answer.
+  EInvoiceConnection connection = const EInvoiceConnection(live: false);
+
+  /// How receiving stands in the Demo.
+  EInvoiceReceiving receiving = const EInvoiceReceiving();
+
+  /// Why the demo server does not turn receiving on, or null where it does; a test sets it.
+  Exception? receivingRefusal;
+
+  @override
+  Future<EInvoiceConnection> checkEInvoiceConnection(String workspaceId) async => connection;
+
+  @override
+  Future<EInvoiceReceiving> fetchEInvoiceReceiving(String workspaceId) async => receiving;
+
+  /// Mirrors the RPC: turning on forgets the last problem, turning off keeps when the platform was read.
+  @override
+  Future<void> setEInvoiceReceiving(String workspaceId, {required bool on}) async {
+    if (receivingRefusal case final refusal? when on) throw refusal;
+    receiving = EInvoiceReceiving(
+      receiving: on,
+      lastAskedAt: receiving.lastAskedAt,
+      problem: on ? null : receiving.problem,
+    );
   }
 
   @override

@@ -3,7 +3,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'einvoice_providers.dart';
 
-export 'einvoice_providers.dart' show EInvoiceProvider;
+export 'einvoice_providers.dart' show EInvoiceField, EInvoiceProvider;
+export 'einvoice_receiving.dart';
 export 'einvoice_resolution.dart';
 
 /// Whether this workspace can SEND an e-invoice, and what it still needs

@@ -93,6 +93,7 @@ import 'package:deskilo/core/storage/help_hint_store.dart';
 import 'package:deskilo/core/storage/note_seen_store.dart';
 import 'package:deskilo/core/storage/notification_filter_store.dart';
 import 'package:deskilo/core/storage/pane_width_store.dart';
+import 'package:deskilo/core/storage/receiving_seen_store.dart';
 import 'package:deskilo/core/storage/resume_place_store.dart';
 import 'package:deskilo/core/storage/space_prefs_store.dart';
 import 'package:deskilo/core/storage/start_page_store.dart';
@@ -837,6 +838,8 @@ List<Override> standardTestOverrides({
     // every test has a store that answers.
     spacePrefsStoreProvider
         .overrideWithValue(spacePrefs ?? InMemorySpacePrefsStore()),
+    // Whether receiving suppliers' invoices was on before: in memory, per test.
+    receivingSeenStoreProvider.overrideWithValue(InMemoryReceivingSeenStore()),
     // #4621 — where a person who runs several businesses opens: in memory, per test.
     startPageStoreProvider.overrideWithValue(InMemoryStartPageStore()),
     // #1636 — the pending creation draft: in memory, per test.

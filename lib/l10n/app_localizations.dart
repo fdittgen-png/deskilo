@@ -25014,6 +25014,78 @@ abstract class AppLocalizations {
   /// **'A token is stored (type a new one to replace it).'**
   String get einvoiceConfigTokenSet;
 
+  /// failure of the check with what to do
+  ///
+  /// In en, this message translates to:
+  /// **'The platform refused the access. Copy the client id and the client secret again from your account there, save, and check again.'**
+  String get einvoiceConnectionAccessRefused;
+
+  /// result of the check; company is the name the platform gives the account
+  ///
+  /// In en, this message translates to:
+  /// **'Connected as {company}.'**
+  String einvoiceConnectionAs(String company);
+
+  /// button that asks the platform whether the stored access works
+  ///
+  /// In en, this message translates to:
+  /// **'Check the connection'**
+  String get einvoiceConnectionCheck;
+
+  /// the check itself did not run, for instance without a network
+  ///
+  /// In en, this message translates to:
+  /// **'The connection was not checked. Try again.'**
+  String get einvoiceConnectionCheckFailed;
+
+  /// result of the check where the platform does not say whose account it is
+  ///
+  /// In en, this message translates to:
+  /// **'Connected.'**
+  String get einvoiceConnectionConnected;
+
+  /// result of the check: the account is a real one
+  ///
+  /// In en, this message translates to:
+  /// **'Live account.'**
+  String get einvoiceConnectionLive;
+
+  /// failure of the check with what to do
+  ///
+  /// In en, this message translates to:
+  /// **'The platform does not answer. Try again in a few minutes; if it stays like this, ask the platform.'**
+  String get einvoiceConnectionNotReachable;
+
+  /// the check is not available; it says nothing about the access
+  ///
+  /// In en, this message translates to:
+  /// **'The connection cannot be checked yet.'**
+  String get einvoiceConnectionNotYet;
+
+  /// warning of the check: the account has another company number than the business
+  ///
+  /// In en, this message translates to:
+  /// **'The company number of this account is not the one of your business. Use the account of your own business, or correct the number in your business details.'**
+  String get einvoiceConnectionOtherCompany;
+
+  /// the check is off while the form holds unsaved values
+  ///
+  /// In en, this message translates to:
+  /// **'Save first: the check uses the access that is saved.'**
+  String get einvoiceConnectionSaveFirst;
+
+  /// result of the check: the account is for trying out
+  ///
+  /// In en, this message translates to:
+  /// **'Test account: for trying out only, no real invoices.'**
+  String get einvoiceConnectionTest;
+
+  /// failure of the check with what to do
+  ///
+  /// In en, this message translates to:
+  /// **'The answer does not come from a platform with the standard interface. Check the addresses you got from your platform, save, and check again.'**
+  String get einvoiceConnectionUnexpected;
+
   /// E-invoicing config: customer delivery section help (#568)
   ///
   /// In en, this message translates to:
@@ -25073,6 +25145,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'UAT (test platform)'**
   String get einvoiceEnvUat;
+
+  /// in the test side of a business, above the switch
+  ///
+  /// In en, this message translates to:
+  /// **'This is the test side of your business. Receiving does not come along from the live side: it is off here until you turn it on.'**
+  String get einvoiceReceivingCopy;
+
+  /// when the platform last answered to the end; when is a date with a time
+  ///
+  /// In en, this message translates to:
+  /// **'Last asked: {when}'**
+  String einvoiceReceivingLastAsked(String when);
+
+  /// shown to a person without the right to manage the integrations
+  ///
+  /// In en, this message translates to:
+  /// **'Only someone who may manage the integrations can check the connection or change this.'**
+  String get einvoiceReceivingNoRight;
+
+  /// receiving is on and the platform was not read yet
+  ///
+  /// In en, this message translates to:
+  /// **'Not asked yet: the first time is within the hour.'**
+  String get einvoiceReceivingNotAskedYet;
+
+  /// turning the switch of receiving did not work
+  ///
+  /// In en, this message translates to:
+  /// **'The switch was not changed. Try again.'**
+  String get einvoiceReceivingNotChanged;
+
+  /// what went wrong when the platform was last asked
+  ///
+  /// In en, this message translates to:
+  /// **'The last time, the platform refused the access. Check the connection above.'**
+  String get einvoiceReceivingProblemAccess;
+
+  /// what went wrong when the platform was last asked
+  ///
+  /// In en, this message translates to:
+  /// **'DesKilo cannot use the address of the platform. Ask the platform for the right address, save it, and check the connection.'**
+  String get einvoiceReceivingProblemAddress;
+
+  /// what went wrong when the platform was last asked
+  ///
+  /// In en, this message translates to:
+  /// **'The last time, the platform did not answer. DesKilo tries again by itself.'**
+  String get einvoiceReceivingProblemReach;
+
+  /// what went wrong when the platform was last asked
+  ///
+  /// In en, this message translates to:
+  /// **'The last time, not everything could be fetched. DesKilo tries again by itself.'**
+  String get einvoiceReceivingProblemUnfinished;
+
+  /// switch: DesKilo fetches the invoices suppliers send through the platform
+  ///
+  /// In en, this message translates to:
+  /// **'Receive suppliers’ invoices'**
+  String get einvoiceReceivingSwitch;
+
+  /// under the switch: what it does
+  ///
+  /// In en, this message translates to:
+  /// **'DesKilo asks your platform for new invoices every hour.'**
+  String get einvoiceReceivingSwitchHelp;
+
+  /// title over the check of the e-invoicing connection and the switch that receives suppliers’ invoices
+  ///
+  /// In en, this message translates to:
+  /// **'Connection and receiving'**
+  String get einvoiceReceivingTitle;
+
+  /// a good check turned the switch on; how to go back
+  ///
+  /// In en, this message translates to:
+  /// **'Receiving suppliers’ invoices is on now. You can turn it off again with the switch below.'**
+  String get einvoiceReceivingTurnedOn;
 
   /// #3883 the sandbox test document that opens a national channel's issuing gate
   ///
@@ -33869,12 +34019,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter both below and save. DesKilo already knows the addresses.'**
   String get frenchPlatformStepSave;
-
-  /// the name of the French platform SUPER PDP, never translated
-  ///
-  /// In en, this message translates to:
-  /// **'SUPER PDP'**
-  String get frenchPlatformSuperPdp;
 
   /// #2377 The Swiss archive's procedures document: access logging (GeBüV art. 8).
   ///
@@ -75361,6 +75505,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'unpaid, overdue, chase'**
   String get searchWordsFunctionDunning;
+
+  /// never shown: everyday words, separated by commas, that lead the search to e-invoices sent to customers and received from suppliers; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'receive invoices, supplier invoices, incoming bills, electronic invoice, platform'**
+  String get searchWordsFunctionEinvoiceCustomerDelivery;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Employees"; words a person would type, not a translation
   ///

@@ -23,6 +23,7 @@ import '../../providers/money_providers.dart';
 import '../widgets/country_coverage_notice.dart';
 import '../widgets/einvoice_inbox_section.dart';
 import '../widgets/einvoice_provider_section.dart';
+import '../widgets/einvoice_receiving_section.dart';
 import '../widgets/french_platform_fields.dart';
 
 /// Where the workspace's invoices are POSTED (0073) — owner-only.
@@ -62,6 +63,9 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
   final _customerHeader = TextEditingController();
   final _customerField = TextEditingController();
   bool _saving = false;
+
+  /// How often the platform was saved or removed here: what was checked before is not said of what is stored now.
+  int _saves = 0;
   bool _loaded = false;
 
   /// #5148 — what the form held when it was read or last saved; Back asks only over a change to it.
@@ -144,6 +148,7 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
     _devToken.clear();
     _customerToken.clear();
     _providerForm.saved();
+    _saves++;
     _stored = _values();
     ref
       ..invalidate(eInvoiceStatusProvider)
@@ -208,6 +213,16 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
     _customerHeader.text = status.fields['customer_auth_header'] ?? '';
     _customerField.text = status.fields['customer_field_name'] ?? '';
     _stored = _values();
+  }
+
+  /// The check of the connection and the switch of receiving; null unless a French platform is stored and chosen.
+  Widget? _receivingPart(EInvoiceProviderStatus status) {
+    final workspace = ref.watch(currentWorkspaceProvider).value;
+    if (workspace == null || !_providerForm.keepsFrench(status)) return null;
+    return ListenableBuilder(
+      listenable: _changes,
+      builder: (_, _) => EInvoiceReceivingSection(key: ValueKey('receiving-$_saves'), workspace: workspace, unsaved: _dirty),
+    );
   }
 
   /// The generic connector's endpoint and credential fields.
@@ -465,6 +480,7 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
                     ),
                   ),
                 ],
+                ?_receivingPart(status),
                 // #2358 — the supplier invoices that reached the space.
                 if (ref
                         .watch(enabledFeaturesSyncProvider)

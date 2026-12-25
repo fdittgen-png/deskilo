@@ -16445,6 +16445,52 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un token è salvato (digitane uno nuovo per sostituirlo).';
 
   @override
+  String get einvoiceConnectionAccessRefused =>
+      'La piattaforma ha rifiutato l’accesso. Copi di nuovo l’ID client e il segreto client dal suo conto, salvi e controlli ancora.';
+
+  @override
+  String einvoiceConnectionAs(String company) {
+    return 'Connesso come $company.';
+  }
+
+  @override
+  String get einvoiceConnectionCheck => 'Controlla la connessione';
+
+  @override
+  String get einvoiceConnectionCheckFailed =>
+      'La connessione non è stata controllata. Riprovi.';
+
+  @override
+  String get einvoiceConnectionConnected => 'Connesso.';
+
+  @override
+  String get einvoiceConnectionLive => 'Conto reale.';
+
+  @override
+  String get einvoiceConnectionNotReachable =>
+      'La piattaforma non risponde. Riprovi tra qualche minuto; se continua, chieda alla piattaforma.';
+
+  @override
+  String get einvoiceConnectionNotYet =>
+      'La connessione non si può ancora controllare.';
+
+  @override
+  String get einvoiceConnectionOtherCompany =>
+      'Il numero d’impresa di questo conto non è quello della sua azienda. Usi il conto della sua azienda oppure corregga il numero nei dati della sua azienda.';
+
+  @override
+  String get einvoiceConnectionSaveFirst =>
+      'Salvi prima: si controlla l’accesso salvato.';
+
+  @override
+  String get einvoiceConnectionTest =>
+      'Conto di prova: solo per provare, senza fatture vere.';
+
+  @override
+  String get einvoiceConnectionUnexpected =>
+      'La risposta non viene da una piattaforma con l’interfaccia standard. Controlli gli indirizzi avuti dalla sua piattaforma, salvi e controlli ancora.';
+
+  @override
   String get einvoiceCustomerSectionHelp =>
       'Dove vanno le fatture per il cliente: il suo punto di accesso Peppol, il portale o l’API concordata — separato dalla piattaforma governativa.';
 
@@ -16475,6 +16521,57 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get einvoiceEnvUat => 'UAT (piattaforma di prova)';
+
+  @override
+  String get einvoiceReceivingCopy =>
+      'Questo è il lato di prova della sua azienda. La ricezione non arriva dal lato reale: qui è spenta finché non la attiva.';
+
+  @override
+  String einvoiceReceivingLastAsked(String when) {
+    return 'Ultima richiesta: $when';
+  }
+
+  @override
+  String get einvoiceReceivingNoRight =>
+      'Solo chi può gestire le integrazioni può controllare la connessione o cambiare questo.';
+
+  @override
+  String get einvoiceReceivingNotAskedYet =>
+      'Non ancora richiesto: la prima volta sarà entro un’ora.';
+
+  @override
+  String get einvoiceReceivingNotChanged =>
+      'L’interruttore non è stato cambiato. Riprovi.';
+
+  @override
+  String get einvoiceReceivingProblemAccess =>
+      'L’ultima volta la piattaforma ha rifiutato l’accesso. Controlli la connessione qui sopra.';
+
+  @override
+  String get einvoiceReceivingProblemAddress =>
+      'DesKilo non può usare l’indirizzo della piattaforma. Chieda alla piattaforma l’indirizzo giusto, lo salvi e controlli la connessione.';
+
+  @override
+  String get einvoiceReceivingProblemReach =>
+      'L’ultima volta la piattaforma non ha risposto. DesKilo riprova da solo.';
+
+  @override
+  String get einvoiceReceivingProblemUnfinished =>
+      'L’ultima volta non è stato possibile prendere tutto. DesKilo riprova da solo.';
+
+  @override
+  String get einvoiceReceivingSwitch => 'Ricevi le fatture dei fornitori';
+
+  @override
+  String get einvoiceReceivingSwitchHelp =>
+      'DesKilo chiede ogni ora alla sua piattaforma se ci sono nuove fatture.';
+
+  @override
+  String get einvoiceReceivingTitle => 'Connessione e ricezione';
+
+  @override
+  String get einvoiceReceivingTurnedOn =>
+      'La ricezione delle fatture dei fornitori è ora attiva. Può disattivarla con l’interruttore qui sotto.';
 
   @override
   String get einvoiceTestAccepted =>
@@ -21910,9 +22007,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get frenchPlatformStepSave =>
       'Inserisca entrambi qui sotto e salvi. DesKilo conosce già gli indirizzi.';
-
-  @override
-  String get frenchPlatformSuperPdp => 'SUPER PDP';
 
   @override
   String get gebuevProcedureAccessBody =>
@@ -49197,6 +49291,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionDunning => 'scaduto, non pagato, insoluto';
+
+  @override
+  String get searchWordsFunctionEinvoiceCustomerDelivery =>
+      'ricevere fatture, fattura fornitore, fattura ricevuta, fattura elettronica, piattaforma';
 
   @override
   String get searchWordsFunctionEmployees =>
