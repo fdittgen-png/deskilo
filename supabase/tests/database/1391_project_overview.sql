@@ -65,14 +65,14 @@ $f$;
 create temporary table made (what text primary key, id uuid, n bigint, facts jsonb);
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
-select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'overview1389-' || n || '@example.test', '', now(), now(), now()
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'overview1391-' || n || '@example.test', '', now(), now(), now()
   from generate_series(1, 6) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address) values
-  (pg_temp.u(101), 'Overview 1389', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"invoicing": true, "standaloneInvoicing": true, "purchases": true, "invoiceCreditNotes": true}',
+  (pg_temp.u(101), 'Overview 1391', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"invoicing": true, "standaloneInvoicing": true, "purchases": true, "invoiceCreditNotes": true}',
    '{"co_owner": ["issueInvoices"], "admin": ["viewFinances"]}', 'vat_registered', 'FR40303265045', '30326504500014',
    '4 avenue de Castelnau', 'Pézenas', '34120', '4 avenue de Castelnau, 34120 Pézenas'),
-  (pg_temp.u(102), 'Overview 1389 yen', 'FR', 'JPY', 'Asia/Tokyo', pg_temp.u(5), '{"standaloneInvoicing": true}', '{}',
+  (pg_temp.u(102), 'Overview 1391 yen', 'FR', 'JPY', 'Asia/Tokyo', pg_temp.u(5), '{"standaloneInvoicing": true}', '{}',
    'not_subject', '', '', '', '', '', '');
 update public.workspaces set vat_regime_confirmed_at = now() where id = pg_temp.u(101);
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, co_owner, status, joined_at) values
