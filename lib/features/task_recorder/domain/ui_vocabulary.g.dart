@@ -1868,6 +1868,7 @@ const Set<String> uiKeys = {
   'demo-studio-engagement-emil',
   'demo-studio-fee-bill-emil',
   'demo-studio-fee-emil',
+  'demo-studio-fee-emil-mat',
   'demo-studio-pilates-mat',
   'demo-studio-private-lesson',
   'demo-studio-product-ten',

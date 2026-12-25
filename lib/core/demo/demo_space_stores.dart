@@ -152,7 +152,11 @@ DemoSpaceStores _storesOf(DemoFixture fixture, DemoSpaceKey key) =>
       DemoSpaceKey.freelancer => _freelancer(fixture),
       DemoSpaceKey.shop => _shop(fixture), // #4954
       // #4352 -- the supplier Emil's own studio is, whom his engagement names
-      DemoSpaceKey.studio => _withPurchases(fixture, key, seed: (bought) => seedStudioFeeBill(bought, demoStudioHistoryOf(fixture.space(key).money)!))
+      DemoSpaceKey.studio => _withPurchases(
+        fixture,
+        key,
+        seed: (bought) => seedStudioFeeBill(bought, demoStudioHistoryOf(fixture.space(key).money)!),
+      )
         ..buying.suppliers.suppliers.addAll([demoStudioEmilSupplier, demoStudioDaliaSupplier]),
       DemoSpaceKey.pilates => _withPurchases(
         fixture,

@@ -6,6 +6,8 @@
 // is left; a use given back puts its amount back. So the shares of a sale and what is left of it always make its price.
 //
 // A teacher's fee by share reads it, and so may every figure about the worth of a class: a history is worked out once.
+import 'package:meta/meta.dart' show visibleForTesting;
+
 import 'demo_course_features.dart' show FeeWorth, FeeWorthGap;
 import 'demo_studio_history_seed.dart';
 
@@ -15,6 +17,7 @@ FeeWorth demoStudioClassWorth(DemoStudioHistory history, String classId) =>
     demoStudioSalesShared(history).worthOf(classId);
 
 /// The sales of [history] shared out over its classes.
+@visibleForTesting
 DemoStudioSalesShared demoStudioSalesShared(DemoStudioHistory history) =>
     _shared[history] ??= DemoStudioSalesShared._(history);
 

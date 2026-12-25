@@ -5,9 +5,16 @@
 // 60 % of what that class was worth. His statement holds them all, confirmed and owed by one approved bill of its total:
 // both are reckoned here from the same sessions. Dalia gave two private lessons under her contract, and nobody has said yet
 // what a lesson earns her: her statement is the visitor's to make. Every date follows the day the Demo starts on.
+import 'package:meta/meta.dart' show visibleForTesting;
+
 import '../../time/calendar_days.dart';
 import '../data/demo_money.dart'
-    show demoBrightonAppointments, demoBrightonClasses, demoBrightonDeepTissueId, demoBrightonPrivateLessonId, demoStudioPilatesMatId;
+    show
+        demoBrightonAppointments,
+        demoBrightonClasses,
+        demoBrightonDeepTissueId,
+        demoBrightonPrivateLessonId,
+        demoStudioPilatesMatId;
 import '../data/purchase_repository.dart';
 import '../demo_space_ids.dart' show demoStudioSpaceId;
 import 'demo_course_features.dart';
@@ -27,6 +34,7 @@ const _standInShare = 6000;
 const _emilsEngagement = 'demo-studio-engagement-emil';
 
 /// The bill his confirmed statement is owed by, among the studio's purchases.
+@visibleForTesting
 const demoStudioFeeBillId = 'demo-studio-fee-bill-emil';
 
 /// The fees Emil's engagement starts with, from the first day of last month on: for a massage by the session, and for a
@@ -95,7 +103,7 @@ GivenSession _stoodInAt(DemoStudioHistory history, DemoStudioHeldClass held) {
   final came = places(DemoStudioOutcome.came), missed = places(DemoStudioOutcome.missed);
   return GivenSession(
     id: held.id,
-    practitionerId: demoStudioEmilId,
+    practitionerId: demoStudioTeacherOf(history, held.id),
     engagementId: _emilsEngagement,
     serviceId: held.serviceId,
     startsAt: demoStudioStartOf(held),
