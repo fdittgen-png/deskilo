@@ -391,7 +391,7 @@ Vous voulez écrire à quelqu'un de nouveau, ou à plusieurs personnes à la foi
 
 **Bon à savoir**
 
-- Vous trouvez les personnes qui ont choisi d'être joignables : chacune décide sous **Qui peut démarrer une conversation avec moi**.
+- Vous trouvez les personnes qui ont choisi d'être joignables : chacune décide sous **Qui peut m’écrire ?**.
 - Dans un groupe, touchez son nom pour voir les membres ; un administrateur peut ajouter ou retirer des personnes, le renommer ou n'autoriser que les administrateurs à écrire (**Seuls les admins peuvent écrire**). Chacun peut **Quitter le groupe**.
 - Un long message est limité à 4 000 caractères.
 - Un espace n'est listé qu'une fois. Si vous ne partagez que son côté test, son nom porte la marque **DEV**, comme chaque conversation qui s'y tient.
@@ -415,7 +415,7 @@ Quelqu'un dont vous n'aviez pas choisi de recevoir des nouvelles vous a écrit, 
 **Bon à savoir**
 
 - La page le dit clairement : ces personnes ne font pas partie de celles par qui vous avez choisi d'être joignable, et elles ne sont pas informées de votre décision.
-- Qui peut vous écrire en premier se règle dans [Confidentialité et compte](app:/me/account), sous **Qui peut démarrer une conversation avec moi**.
+- Qui peut vous écrire en premier se règle dans [Confidentialité et compte](app:/me/account), sous **Qui peut m’écrire ?**.
 
 **Voir aussi:** [Bloquer quelqu'un](help:user.collaborate.block) · [Qui peut voir mes données](help:user.privacy.visibility)
 
@@ -531,7 +531,7 @@ Vous voulez que des personnes extérieures à vos espaces puissent lire quelques
 
 **Bon à savoir**
 
-- Toute personne qui a le lien, connectée ou non, lit votre nom. Votre métier et votre présentation n'y figurent que tant que **À propos de moi** est montré à **Toute personne connectée**. Les coordonnées, la présence et les espaces restent privés.
+- Toute personne qui a le lien, connectée ou non, lit votre nom. Votre métier et votre présentation n'y figurent que tant que **Métier et présentation** est montré à **Toute personne connectée**. Les coordonnées, la présence et les espaces restent privés.
 - Le lien vers un profil retiré ou inconnu indique **Ce profil n'est pas public.**
 - **Comment les autres me voient** donne un aperçu de ce que voit chaque public.
 

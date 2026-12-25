@@ -4084,10 +4084,27 @@ const List<SettingRevision> settingRevisions = [
   ),
 ];
 
-/// [r] as its newest revision leaves it.
+/// A setting that was seeded before anything read it, so nobody could change it, and that a later migration opens: its
+/// key -> the migration that opens it and what the setting is from then on. The row above keeps what its creating
+/// migration wrote.
+const Map<String, ({String since, String note})> openedSettings = {
+  'sales.delivery_charges': (
+    since: 'delivery_charges',
+    note: 'Whether an order is charged for its delivery. Off: no delivery charge is added and none may be typed, unless the group, the customer or the order says otherwise.',
+  ),
+};
+
+/// The statement by which the migration that opens [key] does it.
+String settingOpeningSql(String key) =>
+    'update public.setting_definitions\n'
+    '   set editable = true, note = ${_q(openedSettings[key]!.note)}\n'
+    ' where key = ${_q(key)};';
+
+/// [r] as its newest revision and its opening leave it.
 SettingSeed _revised(SettingSeed r) {
   final revisions = settingRevisions.where((v) => v.key == r.key);
-  if (revisions.isEmpty) return r;
+  final opened = openedSettings[r.key];
+  if (revisions.isEmpty && opened == null) return r;
   return (
     key: r.key,
     type: r.type,
@@ -4099,10 +4116,10 @@ SettingSeed _revised(SettingSeed r) {
     scopes: r.scopes,
     editPermission: r.editPermission,
     floor: r.floor,
-    editable: r.editable,
-    choices: revisions.last.choices,
+    editable: opened != null || r.editable,
+    choices: revisions.lastOrNull?.choices ?? r.choices,
     source: r.source,
-    note: r.note,
+    note: opened?.note ?? r.note,
   );
 }
 

@@ -4,12 +4,21 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/dashboard_grid.dart';
+import 'pass_group_heading.dart';
+
+/// Cards that stand together, under a heading or, with null, under none.
+typedef SetupGroup = ({String? heading, List<Widget> cards});
 
 /// Variable-height cards keep linked booking conflicts directly under their room.
 class SessionSetupGrid extends StatelessWidget {
-  const SessionSetupGrid({required this.active, required this.retired, super.key});
+  /// The cards in use as one list.
+  SessionSetupGrid({required List<Widget> active, required this.retired, super.key})
+    : groups = [(heading: null, cards: active)];
 
-  final List<Widget> active;
+  /// The cards in use in [groups], one under the other.
+  const SessionSetupGrid.grouped({required this.groups, required this.retired, super.key});
+
+  final List<SetupGroup> groups;
   final List<Widget> retired;
 
   // content-fit: space for a name, terms and the archive action at normal text size.
@@ -24,12 +33,17 @@ class SessionSetupGrid extends StatelessWidget {
       minTileWidth: scale > 1 ? _cardWidth * scale : _cardWidth,
       children: cards,
     );
+    final shown = [for (final group in groups) if (group.cards.isNotEmpty) group];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (active.isNotEmpty) grid(active),
+        for (final (i, group) in shown.indexed) ...[
+          if (i > 0) const FormGap.large(),
+          if (group.heading case final heading?) ...[PassGroupHeading(heading), const FormGap.small()],
+          grid(group.cards),
+        ],
         if (retired.isNotEmpty) ...[
-          if (active.isNotEmpty) const FormGap.large(),
+          if (shown.isNotEmpty) const FormGap.large(),
           Text(context.l10n.sessionRetiredSection, style: theme.textTheme.titleSmall),
           const FormGap.small(),
           grid(retired),

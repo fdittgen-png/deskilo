@@ -391,7 +391,7 @@ Vuole scrivere a qualcuno di nuovo, o a più persone insieme.
 
 **Da sapere**
 
-- Trova le persone che hanno scelto di essere raggiungibili: ciascuna decide sotto **Chi può iniziare una conversazione con me**.
+- Trova le persone che hanno scelto di essere raggiungibili: ciascuna decide sotto **Chi può scrivermi?**.
 - In un gruppo, tocchi il suo nome per vedere i membri; un amministratore può aggiungere o rimuovere persone, rinominarlo o consentire di scrivere solo agli amministratori (**Solo gli admin possono scrivere**). Chiunque può **Esci dal gruppo**.
 - Un messaggio lungo è limitato a 4000 caratteri.
 - Uno spazio compare una sola volta. Se Lei ne condivide solo il lato di prova, il suo nome porta il segno **DEV**, come ogni conversazione al suo interno.
@@ -415,7 +415,7 @@ Qualcuno da cui non aveva scelto di ricevere messaggi Le ha scritto, e Lei decid
 **Da sapere**
 
 - La pagina lo dice chiaramente: queste persone sono al di fuori di quelle da cui ha scelto di essere raggiungibile e non vengono informate di ciò che decide.
-- Chi può scriverle per primo si imposta in [Privacy e account](app:/me/account), sotto **Chi può iniziare una conversazione con me**.
+- Chi può scriverle per primo si imposta in [Privacy e account](app:/me/account), sotto **Chi può scrivermi?**.
 
 **Vedi anche:** [Bloccare qualcuno](help:user.collaborate.block) · [Chi può vedere i miei dati](help:user.privacy.visibility)
 
@@ -531,7 +531,7 @@ Vuole che le persone esterne ai suoi spazi possano leggere qualche parola su di 
 
 **Da sapere**
 
-- Chiunque abbia il link, connesso o no, legge il suo nome. La sua professione e la sua presentazione compaiono solo finché **Su di me** è mostrato a **Chiunque abbia effettuato l'accesso**. I recapiti, la presenza e gli spazi restano privati.
+- Chiunque abbia il link, connesso o no, legge il suo nome. La sua professione e la sua presentazione compaiono solo finché **Professione e biografia** è mostrato a **Chiunque abbia effettuato l'accesso**. I recapiti, la presenza e gli spazi restano privati.
 - Un link a un profilo ritirato o sconosciuto indica **Questo profilo non è pubblico.**
 - **Come mi vedono gli altri** mostra in anteprima ciò che vede ciascun pubblico.
 

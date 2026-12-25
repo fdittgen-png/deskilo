@@ -192,7 +192,7 @@ You want colleagues to reach you on WhatsApp, or to stop sharing the number.
 **Good to know**
 
 - It reads **Not shared** until you set it.
-- Who sees the number is under **WhatsApp and e-mail** in [Who sees me](help:user.privacy.audiences).
+- Who sees the number is under **Who can see my contact details?** in [Who sees me](help:user.privacy.audiences).
 - The row only appears when your workspace uses WhatsApp.
 
 **See also:** [Who sees me](help:user.privacy.audiences)
@@ -513,8 +513,8 @@ You want to decide, one item at a time, who sees your name, bio, contact details
 **Steps**
 
 1. Open [Privacy and account](app:/me/account) and go to **Who sees me**.
-2. Tap an item: **About me**, **Name and photo**, **Profession and bio**, **WhatsApp and e-mail**, **At the place today** or **Who can start a conversation with me**.
-3. Choose an audience, for example **Nobody**, **Members of my places** or **Members of chosen places**, tick places if you chose some, and tap **Save**.
+2. Every item stands with its audiences under it: **Name and photo**, **Profession and bio**, **Who can see my contact details?**, **At the place today**, **Who can write to me?** and **My busy times**.
+3. Tap an audience, for example **Nobody** or **Members of my places**: it holds at once. **Members of chosen places** opens the list of your places; tick some and tap **Save**.
 4. Check **How others see me**: it shows your profile as each of them reads it.
 
 **Good to know**
@@ -522,7 +522,7 @@ You want to decide, one item at a time, who sees your name, bio, contact details
 - Nothing is public unless you choose it.
 - Widening an audience asks you to confirm first.
 - **Blocked people** below them lists whoever you blocked; they cannot see or reach you and you cannot reach them. Tap **Unblock** to undo it.
-- **Anyone signed in** is offered only for some items, such as **Name and photo** and **Profession and bio**. **WhatsApp and e-mail** and **At the place today** never go wider than your own places.
+- **Anyone signed in** is offered only for some items, such as **Name and photo** and **Profession and bio**. **Who can see my contact details?** and **At the place today** never go wider than your own places.
 
 **See also:** [Public profile](help:user.privacy.public-profile) · [Who can see my data](help:user.privacy.visibility)
 

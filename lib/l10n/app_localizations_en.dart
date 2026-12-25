@@ -1688,6 +1688,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get appointmentReassignMissingActivity => 'Choose who gives it.';
+
+  @override
   String appointmentReassignNoRoom(String time) {
     return 'No room is free at $time';
   }
@@ -1708,6 +1711,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String appointmentReassignNote(String service, String day, String time) {
     return '$service on $day at $time goes to another practitioner, at the same time. The client keeps their booking.';
+  }
+
+  @override
+  String appointmentReassignNoteActivity(
+    String service,
+    String day,
+    String time,
+  ) {
+    return '$service on $day at $time goes to somebody else, at the same time. The booking stays.';
   }
 
   @override
@@ -15764,6 +15776,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentBuyerNoAddress => 'No address yet';
 
   @override
+  String documentChargeStopped(String number, String source) {
+    return 'line $number: delivery charges are stopped ($source)';
+  }
+
+  @override
+  String documentChargesOff(String number) {
+    return 'line $number: delivery charges are switched off';
+  }
+
+  @override
   String get documentCustomerNew => 'New customer';
 
   @override
@@ -20225,6 +20247,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get featureDeletionRequestsDesc =>
       'Members may REQUEST deletion of a past or checked-in booking; an owner/admin validates. Off, such bookings cannot be deleted at all.';
+
+  @override
+  String get featureDeliveryChargesDesc =>
+      'Freight, packing and handling come onto quotes and orders with the right VAT: by themselves where you set it so, or typed by hand. A line, an order, a customer or a group can do without.';
+
+  @override
+  String get featureDeliveryChargesTitle => 'Delivery charges';
 
   @override
   String get featureDemoMode => 'The demo workspace';
@@ -45752,6 +45781,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This appointment asks a deposit, and no deposit can be invoiced here. Book a service without a deposit, or ask the business.';
 
   @override
+  String get refusalSessionDoesNotFit =>
+      'The time, the room or the practitioner does not fit here. Choose another.';
+
+  @override
   String get refusalSessionEmployeeWithoutTerms =>
       'This person has no terms of employment on the first day of the engagement';
 
@@ -45764,6 +45797,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A completed session keeps the engagement it was given under';
 
   @override
+  String get refusalSessionEngagementHours =>
+      'The hours of this engagement overlap or end before they start.';
+
+  @override
   String get refusalSessionEngagementLink =>
       'An employee is linked to a member, a contractor or a supplied practitioner to a supplier';
 
@@ -45774,6 +45811,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionEngagementOverlap =>
       'This practitioner already has an engagement of this kind on those dates';
+
+  @override
+  String get refusalSessionEngagementRooms =>
+      'A room of this engagement is no longer in use here. Choose its rooms again.';
 
   @override
   String get refusalSessionEntryChanged =>
@@ -45885,6 +45926,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A class is led by a teacher. Put a teacher first.';
 
   @override
+  String get refusalSessionLeaderActivity =>
+      'One of the teachers does not teach in this activity. Name them as an organiser, or add them to the activity.';
+
+  @override
   String get refusalSessionLeaderAppointment =>
       'An appointment is given by one person.';
 
@@ -45979,6 +46024,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get refusalSessionPractitionerActivity =>
+      'This practitioner does not teach in this activity.';
+
+  @override
   String get refusalSessionPractitionerBusy =>
       'This practitioner is not free at that time.';
 
@@ -46070,8 +46119,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get refusalSessionRoomActivity =>
+      'This room is not one of the rooms of this activity.';
+
+  @override
   String get refusalSessionRoomCustomerUnknown =>
       'This customer cannot be invoiced here';
+
+  @override
+  String get refusalSessionRoomEngagement =>
+      'This practitioner’s engagement is not for this room.';
 
   @override
   String get refusalSessionRoomHireNotDue =>
@@ -50232,6 +50289,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'import, csv, excel, spreadsheet, upload, move, migration, switch software';
 
   @override
+  String get searchWordsFunctionDeliveryCharges =>
+      'shipping, postage, freight, packing, handling, surcharge';
+
+  @override
   String get searchWordsFunctionDocuments => 'files, contracts, folder';
 
   @override
@@ -50639,6 +50700,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String serverReferenceLabel(String host) {
     return 'reference server ($host)';
   }
+
+  @override
+  String get serviceActivityAllRooms => 'All rooms';
+
+  @override
+  String get serviceActivityEverybody => 'Everybody who gives its services';
+
+  @override
+  String get serviceActivityKind => 'Kind of activity';
+
+  @override
+  String get serviceActivityKindNone => 'None: a category like any other';
+
+  @override
+  String get serviceActivityKindUnknown => 'A kind this version does not know';
+
+  @override
+  String get serviceActivityNotRead =>
+      'The rooms and teachers of this category could not be read. They stay as they are.';
+
+  @override
+  String get serviceActivityPersonRefused =>
+      'One of these people no longer gives sessions here. Choose them again.';
+
+  @override
+  String get serviceActivityPlaces => 'Rooms and teachers';
+
+  @override
+  String get serviceActivityRoomRefused =>
+      'One of these rooms is no longer in use. Choose the rooms again.';
+
+  @override
+  String serviceActivityRuleBusiness(String value) {
+    return 'As the business: $value';
+  }
+
+  @override
+  String get serviceActivityRulesHint =>
+      'Set only what is different here. An empty rule is the rule of the business.';
+
+  @override
+  String get serviceActivityRulesRefused =>
+      'One of these rules was not accepted. Check the numbers.';
+
+  @override
+  String get serviceActivitySessionsOff =>
+      'The business does not give classes or appointments at the moment, so the category was not saved as an activity.';
+
+  @override
+  String get serviceActivityVariantRefused =>
+      'This kind of activity is no longer offered. Choose another one.';
+
+  @override
+  String get serviceActivityWords => 'Own words';
+
+  @override
+  String get serviceActivityWordsHint =>
+      'What this activity calls its classes, who gives them and who comes. An empty field keeps the word shown in it.';
+
+  @override
+  String get serviceActivityWordsRefused =>
+      'One of these words was not accepted. Write a short word, without braces.';
 
   @override
   String get serviceCategoriesEmpty => 'No category yet.';
@@ -51376,6 +51499,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sessionEngagementHoursNone =>
+      'No hours of its own: the hours of the practitioner count.';
+
+  @override
   String get sessionEngagementKind => 'How they work here';
 
   @override
@@ -51409,6 +51536,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sessionEngagementOverlap =>
       'It meets another engagement of the same kind';
+
+  @override
+  String get sessionEngagementOwnHours => 'own hours';
+
+  @override
+  String get sessionEngagementOwnRooms => 'own rooms';
+
+  @override
+  String get sessionEngagementPlace => 'Rooms and hours';
 
   @override
   String get sessionEngagementServices => 'Services under this engagement';
@@ -52103,6 +52239,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionJoinModeSession => 'Way to join this class';
 
   @override
+  String sessionLeaderNotNamed(String role) {
+    return '$role: name not given';
+  }
+
+  @override
+  String sessionLeaderSaid(String role, String names) {
+    return '$role: $names';
+  }
+
+  @override
   String sessionLeadersAsOrganiser(String name) {
     return '$name as organiser';
   }
@@ -52260,6 +52406,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionNoticesTitle => 'Notices I get';
+
+  @override
+  String get sessionPassesAllActivities => 'All activities';
+
+  @override
+  String get sessionPassesSeveralActivities => 'Several activities';
 
   @override
   String get sessionPlannerAddToDraft => 'Add to the draft';
@@ -53547,6 +53699,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String sessionSubstituteLeadActivity(String service, String when) {
+    return 'Those who plan sessions receive your request for $service on $when and decide on it. Until a planner changes it, the session stays with you.';
+  }
+
+  @override
   String get sessionSubstituteLost =>
       'The answer did not arrive. Sending it again is safe: the request is sent only once.';
 
@@ -53563,6 +53720,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sessionSubstituteSent =>
       'Your request for a substitute was sent. You remain the practitioner of this session until a planner changes it.';
+
+  @override
+  String get sessionSubstituteSentActivity =>
+      'Your request for a substitute was sent. The session stays with you until a planner changes it.';
 
   @override
   String get sessionTeacherAccount => 'Account';
@@ -53796,6 +53957,66 @@ class AppLocalizationsEn extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'From $min to $max weeks.';
   }
+
+  @override
+  String get sessionVariantNameArtCraft => 'Art and craft workshop';
+
+  @override
+  String get sessionVariantNameBarber => 'Barber shop';
+
+  @override
+  String get sessionVariantNameBeauty => 'Beauty salon';
+
+  @override
+  String get sessionVariantNameCoaching => 'Coaching';
+
+  @override
+  String get sessionVariantNameCooking => 'Cooking school';
+
+  @override
+  String get sessionVariantNameDance => 'Dance school';
+
+  @override
+  String get sessionVariantNameDrivingTheory => 'Driving theory lessons';
+
+  @override
+  String get sessionVariantNameFitness => 'Fitness and personal training';
+
+  @override
+  String get sessionVariantNameHair => 'Hair salon';
+
+  @override
+  String get sessionVariantNameLanguages => 'Language school';
+
+  @override
+  String get sessionVariantNameMartialArts => 'Martial arts school';
+
+  @override
+  String get sessionVariantNameMassage => 'Massage studio';
+
+  @override
+  String get sessionVariantNameMusic => 'Music school';
+
+  @override
+  String get sessionVariantNameNails => 'Nail studio';
+
+  @override
+  String get sessionVariantNameNutrition => 'Nutrition advice';
+
+  @override
+  String get sessionVariantNameOsteopathy => 'Osteopathy practice';
+
+  @override
+  String get sessionVariantNamePhysiotherapy => 'Physiotherapy practice';
+
+  @override
+  String get sessionVariantNameSpeechTherapy => 'Speech therapy practice';
+
+  @override
+  String get sessionVariantNameTherapy => 'Therapy practice';
+
+  @override
+  String get sessionVariantNameTutoring => 'Tutoring';
 
   @override
   String sessionWalkInDone(String name) {
@@ -54522,7 +54743,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Taken by a new quote or order that does not say it itself. A retail order is handed over at the counter.';
 
   @override
-  String get settingHintSalesDeliveryCharges => 'Nothing is charged by it yet.';
+  String get settingHintSalesDeliveryCharges =>
+      'Off: no delivery charge is added, unless the customer group, the customer or the order says otherwise.';
 
   @override
   String get settingHintSalesMaxOrderDiscount =>

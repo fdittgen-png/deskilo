@@ -1,0 +1,9 @@
+# restates session_free_times_core (1263, patched by 1267), sessions_rules (1263, patched by 1331 and 1364) and
+# session_generate (1322, patched by 1323 and 1331) from their snapshots (supabase/schema/functions, pg_get_functiondef of
+# the replayed schema), which carry the patches (the room's reservations, the leaders' lock, the room asked apart from its
+# place, the leaders written with a class); against them the change is the activity and the engagement a session is held
+# to and, in the timetable, the words of a refused date. The pgTAP files of the free times, the leaders, the shared rooms
+# and the timetable run all three.
+session_free_times_core@1394
+sessions_rules@1394
+session_generate@1394

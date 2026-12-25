@@ -32,6 +32,10 @@ begin
     end if;
     update public.sessions set revision = revision + 1 where id = v_s.id returning * into v_s;
   end if;
+  -- chosen by a person, it is for the room the session stands in; the rooms of the activity are not asked again
+  if v_s.room_id is not null and not public.session_engagement_takes_room(p_engagement_id, v_s.room_id) then
+    raise exception 'the room is not one of the practitioner''s engagement' using errcode = 'DKO02', detail = 'room_engagement';
+  end if;
   return jsonb_build_object('session_id', v_s.id, 'engagement_id', p_engagement_id, 'revision', v_s.revision,
                             'practitioner_id', coalesce(p_practitioner_id, v_s.practitioner_id));
 end;

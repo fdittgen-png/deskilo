@@ -21,7 +21,9 @@ begin
   end if;
   -- how the goods change hands and where they go
   p_header := public.document_handover_clean(p_header);
-  for v_key in select jsonb_object_keys(p_header - 'requested_on' - 'delivery_mode' - 'addresses') loop
+  -- the automatic charges this quote does without
+  p_header := public.document_charges_declined_clean(p_header);
+  for v_key in select jsonb_object_keys(p_header - 'requested_on' - 'delivery_mode' - 'addresses' - 'charges_declined') loop
     raise exception 'this quote header field is unknown' using errcode = 'DKQ06', detail = 'header.' || v_key;
   end loop;
   if coalesce(p_header -> 'requested_on', 'null'::jsonb) <> 'null'::jsonb then

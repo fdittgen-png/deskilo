@@ -4,11 +4,13 @@
 // those it called off for them, and the dates it could not give because the room is taken then. Each is named by its class,
 // its day and its time; nothing is shown when there is none.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/l10n/context_l10n.dart';
 import '../../core/l10n/lexicon.dart';
 import '../../core/time/workspace_calendar.dart';
 import '../../core/ui/open_modal.dart';
+import '../../features/money/providers/activity_words_provider.dart';
 import '../../features/sessions/domain/session_change_set.dart';
 import 'class_words.dart';
 
@@ -17,6 +19,7 @@ Future<void> showPublished(
   required PlanPublished published,
   required WorkspaceCalendar calendar,
   required ClassWords words,
+  String? workspaceId,
 }) async {
   final PlanPublished(:kept, :moved, :calledOff, :notGiven, :notified) = published;
   if (kept.isEmpty && moved.isEmpty && calledOff.isEmpty && notGiven.isEmpty) return;
@@ -50,10 +53,22 @@ Future<void> showPublished(
         children: [
           // with the notices of the classes off, nobody was told
           if (!notified)
-            Text(
-              Lexicon.kindWord(l10n, 'sessionPlannerBookedNotNotified') ?? l10n.sessionPlannerBookedNotNotified,
-              key: const ValueKey('planner-not-notified'),
-              style: TextStyle(color: Theme.of(dialog).colorScheme.error),
+            Consumer(
+              builder: (context, ref, _) => Text(
+                kindSentence(
+                  l10n,
+                  key: 'sessionPlannerBookedNotNotified',
+                  fallback: l10n.sessionPlannerBookedNotNotified,
+                  // classes of several activities are told in the words of the business
+                  activity: workspaceId == null
+                      ? null
+                      : ref.watch(serviceActivityWordsProvider(workspaceId)).ofAll([
+                          for (final session in [...kept, ...moved, ...calledOff]) session.serviceId,
+                        ]),
+                ),
+                key: const ValueKey('planner-not-notified'),
+                style: TextStyle(color: Theme.of(dialog).colorScheme.error),
+              ),
             ),
           ...listed('not-given', l10n.classNotGiven, Icons.event_busy_outlined, [
             for (final date in notGiven) '${words.services[date.serviceId] ?? ''} · ${words.date(date.day)}',

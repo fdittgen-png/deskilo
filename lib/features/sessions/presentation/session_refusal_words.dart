@@ -81,15 +81,13 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
   _ => null,
 };
 
-/// The change leaves too little time to come from another place and carries no reason.
-const _travelShort = 'travel_short';
-
-/// The room, the practitioner, or someone else who leads the class is occupied or away at that time, or has too short a way.
-String _takenWords(AppLocalizations l10n, String? details) => details == _roomTaken
-    ? l10n.refusalSessionRoomTaken
-    : details == _travelShort
-    ? l10n.sessionPlannerTravelShort
-    : absenceMeetsClassWords(l10n, details) ?? sessionLeaderRefusalWords(l10n, details) ?? l10n.refusalSessionPractitionerTaken;
+/// The room, the practitioner, or someone else who leads the class is occupied or away at that time, has too short a way,
+/// or is not for this activity or engagement. A reason nobody knows here says only that it does not fit then.
+String _takenWords(AppLocalizations l10n, String? details) =>
+    takenRefusalWords(l10n, details) ??
+    absenceMeetsClassWords(l10n, details) ??
+    sessionLeaderRefusalWords(l10n, details) ??
+    l10n.refusalSessionDoesNotFit;
 
 /// A change of what a person holds refused (1073, 1250): a freeze, or the desk's give-back of a session.
 String _holdingWords(AppLocalizations l10n, String? details) => switch (_reasonOf(details)) {
@@ -279,6 +277,8 @@ String? _engagementWords(AppLocalizations l10n, String? details) => switch (deta
   _engagementDates => l10n.refusalSessionEngagementDates,
   _engagementNotInForce => l10n.refusalSessionEngagementNotInForce,
   _engagementFrozen => l10n.refusalSessionEngagementFrozen,
+  _engagementRooms => l10n.refusalSessionEngagementRooms,
+  _engagementHours => l10n.refusalSessionEngagementHours,
   _ => null,
 };
 
@@ -294,7 +294,6 @@ String? _dateWords(AppLocalizations l10n, String? details) => switch (details) {
 String? _reasonOf(String? details) => RegExp(r'"reason":\s*"(\w+)"').firstMatch(details ?? '')?.group(1);
 
 // the details 1065 raises, as the server writes them
-const _roomTaken = 'room_taken';
 // a session on a room reserved then
 const _roomReserved = 'room_reserved';
 const _roomRequired = 'room_required';
@@ -343,3 +342,6 @@ const _engagementDates = 'engagement_dates';
 // and a session's engagement: one ended by its day or of another practitioner, or a completed session's changed
 const _engagementNotInForce = 'engagement_not_in_force';
 const _engagementFrozen = 'engagement_frozen';
+// and its own rooms or hours: a room that is not in use here, or hours that meet or end before they start
+const _engagementRooms = 'engagement_rooms';
+const _engagementHours = 'engagement_hours';

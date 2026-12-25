@@ -391,7 +391,7 @@ You want to write to someone new, or to several people at once.
 
 **Good to know**
 
-- You find people who chose to be reachable: each person decides under **Who can start a conversation with me**.
+- You find people who chose to be reachable: each person decides under **Who can write to me?**.
 - In a group, tap its name to see the members; an administrator can add or remove people, rename it or allow only administrators to post (**Only admins can post**). Anyone can **Leave group**.
 - A long message is limited to 4000 characters.
 - A space is listed once. When you share only its test side, its name carries the mark **DEV**, and so does every conversation inside it.
@@ -415,7 +415,7 @@ Someone you did not choose to hear from wrote to you, and you decide what happen
 **Good to know**
 
 - The page says it plainly: these people are outside the ones you chose to be reachable by, and they are not told what you decide.
-- Who may write to you first is set in [Privacy and account](app:/me/account), at **Who can start a conversation with me**.
+- Who may write to you first is set in [Privacy and account](app:/me/account), at **Who can write to me?**.
 
 **See also:** [Block someone](help:user.collaborate.block) · [Who can see my data](help:user.privacy.visibility)
 
@@ -531,7 +531,7 @@ You want people outside your spaces to be able to read a few words about you.
 
 **Good to know**
 
-- Anyone with the link, signed in or not, reads your name. Your profession and bio appear too only while **About me** is shown to **Anyone signed in**. Contact details, presence and spaces stay private.
+- Anyone with the link, signed in or not, reads your name. Your profession and bio appear too only while **Profession and bio** is shown to **Anyone signed in**. Contact details, presence and spaces stay private.
 - A link to a profile that is withdrawn or unknown says **This profile is not public.**
 - **How others see me** previews what each audience sees.
 
