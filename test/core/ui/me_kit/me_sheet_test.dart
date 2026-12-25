@@ -216,7 +216,7 @@ void main() {
     ('a task', (BuildContext context) => showTask<int>(context, size: TaskSize.standard, builder: (_) => _content)),
   ]) {
     testWidgets('$name on a phone stands on the keyboard, once, with its act in sight', (tester) async {
-      await pumpInMe(tester, width: 390, height: 844, opener('ask', show));
+      await pumpInMe(tester, height: 844, opener('ask', show));
       await _ask(tester);
       final before = tester.getBottomLeft(find.text('Check in')).dy;
       tester.view.viewInsets = const FakeViewPadding(bottom: 300);
