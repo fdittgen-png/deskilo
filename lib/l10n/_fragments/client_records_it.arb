@@ -76,5 +76,5 @@
   "clientRecordExportKept": "Il motivo è conservato con l’esportazione, e il cliente può leggerlo nell’esportazione dei propri dati.",
   "clientRecordExportNotReached": "Nessun file creato: la risposta non è arrivata. Esporti di nuovo: resta una sola esportazione.",
   "clientRecordExportNotDelivered": "Il file non è stato salvato né consegnato. Esporti di nuovo per ottenerlo: resta una sola esportazione.",
-  "erasureStoreClientRecords": "Lo spazio conserva ciò che deve conservare per obbligo proprio"
+  "erasureStoreClientRecords": "L’attività conserva ciò che deve conservare per obbligo proprio"
 }

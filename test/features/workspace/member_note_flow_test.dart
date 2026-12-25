@@ -7,9 +7,11 @@
 // (swipe OR button) always asks for confirmation first. The composer
 // attaches references from pickers.
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/app/theme.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/i18n/format_controller.dart';
 import 'package:deskilo/core/i18n/format_prefs.dart';
+import 'package:deskilo/core/theme/contrast.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/workspace/domain/conversation.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -17,6 +19,7 @@ import 'package:deskilo/features/workspace/domain/member_note.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:schedule_board/schedule_board.dart' show TileShape;
 
 import '../../helpers/fake_floor_plan_repository.dart';
 import '../../helpers/fake_reservation_repository.dart';
@@ -271,10 +274,11 @@ void main() {
             matching: find.byKey(const ValueKey('note-check-note-mine'))),
         findsOneWidget);
 
-    // CONTRAST (field report): my bubble paints primaryContainer —
-    // which stays LIGHT in the dark theme — so its body, links and
-    // timestamp must carry onPrimaryContainer, never the theme's
-    // surface ink. Structural pin: the style is the on-color.
+    // CONTRAST (field report): my words were once unreadable in the
+    // dark theme, light ink on a ground that stayed light. Both sides
+    // stand on a tint of their colour over the surface and carry the
+    // surface's own ink. Structural pin: the ink of the words, the
+    // colour of the ground, and the contrast of the two in both themes.
     final bubbleContext =
         tester.element(find.byKey(const ValueKey('bubble-note-mine')));
     final scheme = Theme.of(bubbleContext).colorScheme;
@@ -299,9 +303,25 @@ void main() {
       return firstInk(rich.text);
     }
 
-    expect(bodyInk('bubble-note-mine'), scheme.onPrimaryContainer);
-    // Ana's bubble sits on surfaceContainerHighest and keeps onSurface.
+    Color ground(String bubbleKey) => tester
+        .widget<TileShape>(find.descendant(
+            of: find.byKey(ValueKey(bubbleKey)),
+            matching: find.byType(TileShape)))
+        .color;
+    expect(bodyInk('bubble-note-mine'), scheme.onSurface);
+    expect(ground('bubble-note-mine'), scheme.primary);
     expect(bodyInk('bubble-note-in'), scheme.onSurface);
+    expect(ground('bubble-note-in'), scheme.outline);
+    for (final theme in [DeskiloTheme.light(), DeskiloTheme.dark()]) {
+      final colors = theme.colorScheme;
+      for (final tint in [colors.primary, colors.outline]) {
+        final paper = TileShape.groundOf(tint, colors.surface);
+        expect(Contrast.ratio(colors.onSurface, paper), greaterThanOrEqualTo(4.5),
+            reason: 'the words, ${colors.brightness}');
+        expect(Contrast.ratio(colors.onSurfaceVariant, paper), greaterThanOrEqualTo(4.5),
+            reason: 'the time, ${colors.brightness}');
+      }
+    }
 
     // Long-press my message → confirm → gone everywhere.
     await tester.longPress(find.byKey(const ValueKey('bubble-note-mine')));

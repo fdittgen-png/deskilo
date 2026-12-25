@@ -17,6 +17,10 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
+import '../../../../core/ui/me_kit/me_entry.dart';
+import '../../../../core/ui/me_kit/me_face.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
+import '../../../../core/ui/row_sign.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../directory/presentation/account_portal_entry.dart';
 import '../../../workspace/domain/member.dart';
@@ -52,6 +56,39 @@ class ProfilesScreen extends ConsumerWidget {
             .where((m) => m.workspaceId == workspace.id)
             .firstOrNull;
         final isActive = workspace.id == activeId;
+        final star = _star(context, ref, workspace, isDefault: workspace.id == defaultId);
+        final active = isActive
+            ? Icon(
+                Icons.check_circle,
+                color: Theme.of(context).colorScheme.primary,
+                semanticLabel: l10n.profilesActive,
+              )
+            : null;
+        final select = isActive
+            ? null
+            : () => ref.read(activeWorkspaceIdProvider.notifier).select(workspace.id);
+        final sites = member != null &&
+            effectiveFeatures(resolveEnabledFeatures(workspace.featureFlags))
+                .contains(WorkspaceFeature.multiSite);
+        if (Theme.of(context).extension<MeTokens>() case final t?) {
+          final hue = t.sourceHueOf(workspace.id);
+          return MeEntry(
+            key: ValueKey('profiles-environment-dev-${workspace.id}'),
+            title: workspace.name,
+            hue: hue,
+            open: isActive,
+            face: MeFace.business(workspace.name, hue: hue),
+            lines: [
+              Text([
+                if (member != null) memberRoleLabel(l10n, member),
+                if (workspace.isDevelopment) l10n.meTestBusiness,
+              ].join(' · ')),
+              if (sites) _HomeSiteLine(member: member),
+            ],
+            button: Row(mainAxisSize: MainAxisSize.min, children: [?active, star]),
+            onTap: select,
+          );
+        }
         return Card(
           margin: const EdgeInsets.only(bottom: AppSpacing.md),
           color: isActive ? Theme.of(context).colorScheme.surfaceContainer : null,
@@ -88,63 +125,37 @@ class ProfilesScreen extends ConsumerWidget {
                     ? labels.environmentDev : labels.environmentProd),
                 // #974 — the home site, and a tap to change it,
                 // once the workspace has more than one.
-                if (member != null &&
-                    effectiveFeatures(resolveEnabledFeatures(
-                            workspace.featureFlags))
-                        .contains(WorkspaceFeature.multiSite))
-                  _HomeSiteLine(member: member),
+                if (sites) _HomeSiteLine(member: member),
               ],
             ),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
-              children: [
-                // Default-at-startup star (#322): radio
-                // semantics — checking one replaces the
-                // previous; tapping the checked star clears it
-                // (last-active behavior returns).
-                IconButton(
-                  key: ValueKey('profile-default-${workspace.id}'),
-                  tooltip: workspace.id == defaultId
-                      ? (l10n.profilesDefault)
-                      : (l10n.profilesMakeDefault),
-                  icon: Icon(
-                    workspace.id == defaultId
-                        ? Icons.star
-                        : Icons.star_border,
-                    color: workspace.id == defaultId
-                        ? Theme.of(context).colorScheme.primary
-                        : null,
-                  ),
-                  onPressed: () => ref
-                      .read(defaultWorkspaceIdProvider.notifier)
-                      .toggle(workspace.id),
-                ),
-                if (isActive)
-                  Icon(
-                    Icons.check_circle,
-                    color: Theme.of(context).colorScheme.primary,
-                    semanticLabel:
-                        l10n.profilesActive,
-                  ),
-              ],
+              children: [star, ?active],
             ),
-            onTap: isActive
-                ? null
-                : () async {
-                    await ref
-                        .read(activeWorkspaceIdProvider.notifier)
-                        .select(workspace.id);
-                  },
+            onTap: select,
           ),
         );
   }
 
+  /// Default-at-startup star (#322): radio semantics — checking one replaces the previous; tapping the checked star
+  /// clears it (last-active behavior returns).
+  Widget _star(BuildContext context, WidgetRef ref, Workspace workspace, {required bool isDefault}) => IconButton(
+    key: ValueKey('profile-default-${workspace.id}'),
+    tooltip: isDefault ? context.l10n.profilesDefault : context.l10n.profilesMakeDefault,
+    icon: Icon(
+      isDefault ? Icons.star : Icons.star_border,
+      color: isDefault ? Theme.of(context).colorScheme.primary : null,
+    ),
+    onPressed: () => ref.read(defaultWorkspaceIdProvider.notifier).toggle(workspace.id),
+  );
+
   Widget _platformSection(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    return Card(child: ExpansionTile(
+    final inMe = Theme.of(context).extension<MeTokens>() != null;
+    final tools = ExpansionTile(
     key: const ValueKey('profiles-platform-section'),
-    shape: const Border(), collapsedShape: const Border(),
-    leading: const Icon(Icons.admin_panel_settings_outlined),
+    shape: inMe ? null : const Border(), collapsedShape: inMe ? null : const Border(),
+    leading: const RowSign(Icons.admin_panel_settings_outlined),
     title: Text(l10n.profilesAllWorkspaces),
     children: [const PlatformToolsEntries(),
   // #987 — a twin pair is ONE space with two sides, and the
@@ -161,7 +172,7 @@ class ProfilesScreen extends ConsumerWidget {
   ))
         ListTile(
           key: ValueKey('platform-workspace-${group.first.id}'),
-          leading: const Icon(Icons.lock_outline),
+          leading: const RowSign(Icons.lock_outline),
           title: Text(group.first.name),
           subtitle: Text(
             '${_environmentsLabel(l10n, group)}'
@@ -171,10 +182,11 @@ class ProfilesScreen extends ConsumerWidget {
           // one set of owners — the dev side is the one that
           // always exists (prod ⊆ dev, 0185).
           onTap: () =>
-              showWorkspaceOwnersSheet(context, ref, group.first),
+              showWorkspaceOwnersSheet(context, group.first),
         ),
     ],
-  ));
+  );
+    return inMe ? tools : Card(child: tools);
   }
 
   @override
@@ -190,19 +202,21 @@ class ProfilesScreen extends ConsumerWidget {
     final memberships = ref.watch(myMembershipsProvider).value ?? const [];
     final active = ref.watch(currentWorkspaceProvider).value;
     final defaultId = ref.watch(defaultWorkspaceIdProvider).value;
+    final inMe = Theme.of(context).extension<MeTokens>() != null;
 
     return Scaffold(
       // #4795 slice 9 -- the page's bar, its worded "Add a profile" beside the entries
       appBar: pageBar(context, leading: PageBackButton.fallback(context),
-        title: l10n.profilesTitle,
+        title: inMe ? l10n.mySpacesManage : l10n.profilesTitle,
         actions: [
-          const ApplicationRequestsEntry(), const AccountPortalEntry(),
+          // Me has these doors in its own menu, and the ways to another place on the page this one was opened from
+          if (!inMe) ...const [ApplicationRequestsEntry(), AccountPortalEntry()],
           // the portal's menu reaches the account's activity too: no second door beside it
           // #763 — one dot for the whole switcher, in the app bar.
           HelpDot(l10n.helpTopicSettings,
             anchor: HelpAnchor.profileProfiles,
           ),
-          if (!unavailable)
+          if (!unavailable && !inMe)
             pageBarAction(
               key: const ValueKey('profiles-add'),
               label: l10n.profilesAdd,
@@ -298,8 +312,7 @@ class _HomeSiteLine extends ConsumerWidget {
       avatar: const Icon(Icons.location_city_outlined, size: 16),
       label: Text(l10n.profilesSiteLine(home.name)),
       tooltip: l10n.profilesSitePick,
-      visualDensity: VisualDensity.compact,
-      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      materialTapTargetSize: MaterialTapTargetSize.padded,
       onPressed: () => pickOwnHomeSite(context, ref, member),
     );
   }

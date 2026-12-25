@@ -954,7 +954,7 @@ Your passes, trials, single sessions and memberships in the business you are in:
 
 **Steps**
 
-1. Open **Classes** and tap **What I hold**, or tap it in **My finances**.
+1. Open **Classes** and tap **What I hold**, or choose it behind the three dots of [My finances](app:/me/data?view=finances).
 2. Each pass shows the sessions left of those it was sold with, and the day it is valid until; a membership with a quota shows the sessions used this week or this month.
 3. Under **Monthly subscriptions**, each shows its price a month, the next month billed, and the day a pause, a cancellation or an end takes effect.
 
@@ -1489,8 +1489,8 @@ Your business has sites abroad, in another country or another currency. Each of 
 **Good to know**
 
 - Each house shows its country, its currency and your own role there. Who else owns a house is shown inside that house.
-- A member of one house sees the organisation's other houses on Me, under **Other houses of** the organisation, and taps **Ask to join**. One question first says what joining means: their profile becomes visible to that house, which is a business of its own with its own terms, prices and currency.
-- On Me, the houses are listed together under the organisation's name: the head first, then by country.
+- A member of one house sees the organisation's other houses in [My places](app:/me/spaces), under **Other houses of** the organisation, and taps **Ask to join**. One question first says what joining means: their profile becomes visible to that house, which is a business of its own with its own terms, prices and currency.
+- In My places, the houses are listed together under the organisation's name: the head first, then by country.
 - Inside a house, tap the business's name at the top to move to another house of the organisation.
 - Amounts in different currencies are shown side by side and never added up.
 - The head leaves last: take the other houses out first.
@@ -1699,7 +1699,7 @@ You want your space easy to tell apart from the others a person belongs to.
 
 **Good to know**
 
-- The pattern draws your colour on this space's card in Me, on its chip and while the space opens.
+- The pattern draws your colour on this space's chip and while the space opens. In Me, each business stands in one of a few fixed colours instead, so that a person can tell their dates apart.
 - It saves as soon as you tap it.
 
 **See also:** [Colours](help:user.workspace.settings.colours)
@@ -2132,6 +2132,7 @@ You want your figures in a spreadsheet for your own analysis.
 **Good to know**
 
 - It arrives as one ZIP: a workbook with a tab for bookings, payments, invoices, members and the floor plan, a manifest that counts the rows, and the space's stored files.
+- The original of every e-invoice you received is in the folder **e-invoices-received** of the ZIP, unchanged, as XML or PDF. If one could not be read, the file **manifest.json** names it and says why.
 - It needs the **Data export (Excel)** feature and the permission to export data. It is an export only: nothing reads it back.
 
 **See also:** [Export the space (XML)](help:user.workspace.export.space-xml)

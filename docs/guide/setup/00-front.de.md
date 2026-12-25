@@ -35,7 +35,7 @@ Nur die Stufe *Öffnen* ist zum Start nötig. Sie können nach jeder Stufe aufh�
 
 *Zwei Begleiter*
 
-- **Die Einrichtungsführung der App** lässt Sie Ihr Unternehmen direkt in DesKilo einrichten. Folgen Sie den empfohlenen Aufgaben und prüfen Sie die Bereitschaft anhand der gespeicherten Einstellungen. Siehe [Ein Unternehmen mit der Einrichtungsführung der App einrichten](help:user.start.questionnaire).
+- **Der Einrichtungsassistent der App** führt Ihr Unternehmen in höchstens zwei Schritten zu seinem ersten Ziel und hebt den Rest für später auf. Siehe [Ein Unternehmen mit der Einrichtungsführung der App einrichten](help:user.start.questionnaire).
 
 - **Der Demobereich** lässt Sie zuerst üben, ohne dass etwas Echtes auf dem Spiel steht. Siehe [Der Demobereich](help:user.advanced.demo).
 

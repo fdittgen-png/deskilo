@@ -86,9 +86,11 @@ Future<void> pumpThread(
   await tester.pumpAndSettle();
 }
 
+/// A finger holds the message; with a mouse the same sheet opens from its ⋯.
 Future<void> openActions(WidgetTester tester, String id) async {
-  await tester.tap(find.byKey(ValueKey('context-actions-$id')));
+  await tester.longPress(find.byKey(ValueKey('context-bubble-$id')));
   await tester.pumpAndSettle();
+  expect(find.byKey(const ValueKey('message-actions-sheet')), findsOneWidget, reason: id);
 }
 
 void main() {

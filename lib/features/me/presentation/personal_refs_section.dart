@@ -24,23 +24,17 @@ import '../providers/me_providers.dart';
 class PersonalRefsSection extends ConsumerWidget {
   const PersonalRefsSection({super.key});
 
-  static String detail(AppLocalizations l10n, PersonalWorkspaceRef ref) {
-    final status = ref.status;
-    final parts = [
-      if (ref.freshness == RefFreshness.unavailable)
-        l10n.meRefUnverified
-      else if (ref.freshness == RefFreshness.stale)
-        l10n.meRefStale
-      else if (ref.statusUnknown)
-        l10n.meRefStatusUnknown
-      else if (status == null)
-        l10n.meRefNoRelationship
-      else
-        memberStatusLabel(l10n, MemberStatus.values.byName(status.name)),
-      if (ref.isDefault) l10n.meRefDefault,
-    ];
-    return parts.join(' · ');
-  }
+  static String detail(AppLocalizations l10n, PersonalWorkspaceRef ref) =>
+      [standing(l10n, ref), if (ref.isDefault) l10n.meRefDefault].join(' · ');
+
+  /// The person's standing at the business of [ref], or why it is not known.
+  static String standing(AppLocalizations l10n, PersonalWorkspaceRef ref) => switch (ref.status) {
+    _ when ref.freshness == RefFreshness.unavailable => l10n.meRefUnverified,
+    _ when ref.freshness == RefFreshness.stale => l10n.meRefStale,
+    _ when ref.statusUnknown => l10n.meRefStatusUnknown,
+    null => l10n.meRefNoRelationship,
+    final status => memberStatusLabel(l10n, MemberStatus.values.byName(status.name)),
+  };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

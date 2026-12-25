@@ -55,6 +55,12 @@ defined,public.bank_line_customer_payments,payment_ledger_id,public.ledger_entri
 defined,public.bank_line_customer_payments,workspace_id,public.workspaces,id,bank_line_customer_payments_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.bank_line_customer_payments,workspace_id actor_member_id,public.members,workspace_id id,bank_line_customer_payments_workspace_id_actor_member_id_fkey,NO ACTION,NO ACTION,true
 defined,public.bank_line_customer_payments,workspace_id member_id,public.members,workspace_id id,bank_line_customer_payments_workspace_id_member_id_fkey,NO ACTION,NO ACTION,true
+defined,public.bank_line_entries,category_id,public.expense_categories,id,bank_line_entries_category_id_fkey,NO ACTION,NO ACTION,true
+defined,public.bank_line_entries,line_id,public.bank_statement_lines,id,bank_line_entries_line_id_fkey,CASCADE,NO ACTION,true
+defined,public.bank_line_entries,vat_rate_id,public.vat_rates,id,bank_line_entries_vat_rate_id_fkey,SET NULL,NO ACTION,true
+defined,public.bank_line_entries,workspace_id,public.workspaces,id,bank_line_entries_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.bank_line_entries,workspace_id actor_member_id,public.members,workspace_id id,bank_line_entries_workspace_id_actor_member_id_fkey,NO ACTION,NO ACTION,true
+defined,public.bank_line_entries,workspace_id undoes_entry_id,public.bank_line_entries,workspace_id id,bank_line_entries_workspace_id_undoes_entry_id_fkey,NO ACTION,NO ACTION,true
 defined,public.bank_line_links,invoice_id,public.invoices,id,bank_line_links_invoice_id_fkey,NO ACTION,NO ACTION,true
 defined,public.bank_line_links,line_id,public.bank_statement_lines,id,bank_line_links_line_id_fkey,CASCADE,NO ACTION,true
 defined,public.bank_line_links,payment_ledger_id,public.ledger_entries,id,bank_line_links_payment_ledger_id_fkey,NO ACTION,NO ACTION,true
@@ -101,6 +107,7 @@ defined,public.bank_line_unreconciliations,reconciled_by_member_id,public.member
 defined,public.bank_line_unreconciliations,workspace_id,public.workspaces,id,bank_line_unreconciliations_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.bank_line_unreconciliations,workspace_id actor_member_id,public.members,workspace_id id,bank_line_unreconciliations_workspace_id_actor_member_id_fkey,NO ACTION,NO ACTION,true
 defined,public.bank_line_unreconciliations,workspace_id outgoing_payment_id,public.outgoing_payments,workspace_id id,bank_line_unreconciliations_workspace_id_outgoing_payment__fkey,NO ACTION,NO ACTION,true
+defined,public.bank_statement_lines,clarify_id,public.bank_line_closures,id,bank_statement_lines_clarify_id_fkey,NO ACTION,NO ACTION,true
 defined,public.bank_statement_lines,closure_id,public.bank_line_closures,id,bank_statement_lines_closure_id_fkey,NO ACTION,NO ACTION,true
 defined,public.bank_statement_lines,invoice_id,public.invoices,id,bank_statement_lines_invoice_id_fkey,SET NULL,NO ACTION,true
 defined,public.bank_statement_lines,matched_by_member_id,public.members,id,bank_statement_lines_matched_by_member_id_fkey,SET NULL,NO ACTION,true
@@ -1184,6 +1191,9 @@ defined,public.suppliers,created_by,public.members,id,suppliers_created_by_fkey,
 defined,public.suppliers,payment_term_profile_id,public.payment_term_profiles,id,suppliers_payment_term_profile_id_fkey,NO ACTION,NO ACTION,true
 defined,public.suppliers,person_id,public.directory_people,id,suppliers_person_id_fkey,SET NULL,NO ACTION,true
 defined,public.suppliers,workspace_id,public.workspaces,id,suppliers_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.take_on_batches,workspace_id,public.workspaces,id,take_on_batches_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.take_on_rows,workspace_id,public.workspaces,id,take_on_rows_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.take_on_rows,workspace_id batch_id,public.take_on_batches,workspace_id id,take_on_rows_workspace_id_batch_id_fkey,CASCADE,NO ACTION,true
 defined,public.tax_exemption_certificates,member_id,public.members,id,tax_exemption_certificates_member_id_fkey,CASCADE,NO ACTION,true
 defined,public.tax_exemption_certificates,workspace_id,public.workspaces,id,tax_exemption_certificates_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.till_categories,workspace_id,public.workspaces,id,till_categories_workspace_id_fkey,CASCADE,NO ACTION,true

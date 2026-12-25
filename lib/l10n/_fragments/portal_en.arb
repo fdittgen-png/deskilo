@@ -23,6 +23,14 @@
   "@portalConnectionsHint": {
     "description": "Shown as the text in connections screen (directory)."
   },
+  "portalConnectionsNone": "No other server is connected.",
+  "@portalConnectionsNone": {
+    "description": "Connected servers: said where the person has connected no server but this one."
+  },
+  "portalConnectionsNoneHint": "A place on another server appears in Me once you connect that server.",
+  "@portalConnectionsNoneHint": {
+    "description": "Connected servers: under portalConnectionsNone, what connecting one is for."
+  },
   "portalEmailCode": "Email sign-in code",
   "@portalEmailCode": {
     "description": "Shown as the text in connection dialog (directory)."
@@ -331,14 +339,44 @@
   "portalOfferInquiriesYes": "Visitors can write to you",
   "portalOfferInquiriesNo": "You take no inquiries",
   "portalOfferEdit": "Choose the public services",
-  "@portalOfferTitle": {"description": "#3553 — the public page editor: the read-only preview of the kinds and public services the page publishes."},
-  "@portalOfferKinds": {"description": "#3553 — the business's kinds as the page publishes them, the primary first.", "placeholders": {"kinds": {"type": "String"}}},
-  "@portalOfferNoServices": {"description": "#3553 — no service is published yet."},
-  "@portalOfferMinutes": {"description": "#3553 — a published service's duration.", "placeholders": {"minutes": {"type": "int"}}},
-  "@portalOfferTaxIncluded": {"description": "#3553 — the listed price contains the tax."},
-  "@portalOfferTaxExcluded": {"description": "#3553 — a tax is added to the listed price at the sale."},
-  "@portalOfferTaxNone": {"description": "#3553 — no tax applies to the listed price."},
-  "@portalOfferInquiriesYes": {"description": "#3553 — the page says the business takes inquiries."},
-  "@portalOfferInquiriesNo": {"description": "#3553 — the page says the business takes no inquiries."},
-  "@portalOfferEdit": {"description": "#3553 — opens Services, where a service is marked public."}
+  "@portalOfferTitle": {
+    "description": "#3553 — the public page editor: the read-only preview of the kinds and public services the page publishes."
+  },
+  "@portalOfferKinds": {
+    "description": "#3553 — the business's kinds as the page publishes them, the primary first.",
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      }
+    }
+  },
+  "@portalOfferNoServices": {
+    "description": "#3553 — no service is published yet."
+  },
+  "@portalOfferMinutes": {
+    "description": "#3553 — a published service's duration.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@portalOfferTaxIncluded": {
+    "description": "#3553 — the listed price contains the tax."
+  },
+  "@portalOfferTaxExcluded": {
+    "description": "#3553 — a tax is added to the listed price at the sale."
+  },
+  "@portalOfferTaxNone": {
+    "description": "#3553 — no tax applies to the listed price."
+  },
+  "@portalOfferInquiriesYes": {
+    "description": "#3553 — the page says the business takes inquiries."
+  },
+  "@portalOfferInquiriesNo": {
+    "description": "#3553 — the page says the business takes no inquiries."
+  },
+  "@portalOfferEdit": {
+    "description": "#3553 — opens Services, where a service is marked public."
+  }
 }

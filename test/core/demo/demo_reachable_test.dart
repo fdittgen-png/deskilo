@@ -10,6 +10,7 @@ import 'package:deskilo/core/demo/presentation/demo_workspace.dart';
 import 'package:deskilo/core/demo/seed/demo_people_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_reachable_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_second_space_seed.dart';
+import 'package:deskilo/core/ui/me_kit/me_entry.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -83,13 +84,13 @@ void main() {
     );
     await tester.pump();
     final suggested = tester
-        .widgetList<ListTile>(
+        .widgetList<MeEntry>(
           find.descendant(
             of: find.byKey(const ValueKey('recipient-suggestions')),
-            matching: find.byType(ListTile),
+            matching: find.byType(MeEntry),
           ),
         )
-        .map((t) => (t.title! as Text).data);
+        .map((t) => t.title);
     expect(suggested, ['Bruno Kessler', 'Jonas Becker']);
     expect(find.text('$demoSpaceName, $demoSecondSpaceName'), findsOneWidget);
   });

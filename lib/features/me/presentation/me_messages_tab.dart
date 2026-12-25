@@ -10,7 +10,6 @@ import '../../../core/shortcuts/shortcut_scope.dart';
 import '../../directory/domain/messenger.dart';
 import '../../directory/presentation/messenger/conversation_link_following.dart';
 import '../../directory/presentation/messenger/conversation_pane.dart';
-import '../../directory/presentation/messenger/message_requests_card.dart';
 import '../../directory/presentation/messenger/open_inbox_entry.dart';
 import '../../directory/presentation/messenger/unified_inbox_view.dart';
 import '../providers/personal_shell_providers.dart';
@@ -81,10 +80,5 @@ class _LegacyMessagesState extends ConsumerState<_LegacyMessages>
       unawaited(openInboxEntry(context, ref, entry));
 
   @override
-  Widget build(BuildContext context) => const Column(
-    children: [
-      MessageRequestsCard(),
-      Expanded(child: UnifiedInboxView()),
-    ],
-  );
+  Widget build(BuildContext context) => const UnifiedInboxView();
 }

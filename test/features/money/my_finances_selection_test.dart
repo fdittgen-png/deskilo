@@ -186,9 +186,23 @@ Future<void> _select(WidgetTester tester, String id) async {
   await tester.pumpAndSettle();
 }
 
-String _summary(WidgetTester tester) => tester
-    .widget<Text>(find.byKey(const ValueKey('finances-selection-summary')))
-    .data!;
+/// What is selected, in words. In a narrow window its amount waits until it is asked for; once shown it stays.
+Future<String> _summary(WidgetTester tester) async {
+  final summary = find.byKey(const ValueKey('finances-selection-summary'));
+  if (summary.evaluate().isEmpty) {
+    await tester.tap(find.byKey(const ValueKey('finances-selection-reveal')));
+    await tester.pumpAndSettle();
+  }
+  return tester.widget<Text>(summary).data!;
+}
+
+/// The words and the amount of one line of the confirmation.
+List<String> _line(WidgetTester tester, String key) => [
+  for (final text in tester.widgetList<Text>(
+    find.descendant(of: find.byKey(ValueKey(key)), matching: find.byType(Text)),
+  ))
+    text.data!,
+];
 
 void main() {
   testWidgets('a selection is of one business in one currency: another '
@@ -197,7 +211,12 @@ void main() {
     expect(find.byKey(const ValueKey('finances-selection-bar')), findsNothing);
     await _select(tester, 'a1');
     expect(
-      _summary(tester),
+      find.text('1 invoice selected · EUR ••••'),
+      findsOneWidget,
+      reason: 'in a narrow window the amount waits, its currency said',
+    );
+    expect(
+      await _summary(tester),
       allOf(startsWith('1 invoice selected · '), contains('120.00')),
     );
     expect(
@@ -210,9 +229,18 @@ void main() {
       find.text('A payment is for one business in one currency: Atelier.'),
       findsOneWidget,
     );
+    // a tap on the box that cannot join says why too, and opens nothing
+    await tester.tap(find.byKey(const ValueKey('finances-select-b1')));
+    await tester.pump();
+    expect(
+      find.text('Tick invoices of one business to pay them together.'),
+      findsOneWidget,
+    );
+    expect(find.byType(SnackBar), findsNothing, reason: 'the invoice behind the box is not opened');
+    await tester.pumpAndSettle(const Duration(seconds: 2));
     await _select(tester, 'a2');
     expect(
-      _summary(tester),
+      await _summary(tester),
       allOf(startsWith('2 invoices selected · '), contains('179.00')),
     );
     expect(
@@ -234,12 +262,8 @@ void main() {
     await _select(tester, 'a2');
     await tester.tap(find.byKey(const ValueKey('finances-selection-declare')));
     await tester.pumpAndSettle();
-    final months = [
-      for (final k in ['finances-confirm-month-0', 'finances-confirm-month-1'])
-        tester.widget<Text>(find.byKey(ValueKey(k))).data!,
-    ];
-    expect(months.first, allOf(startsWith('October 2026'), contains('120.00')));
-    expect(months.last, allOf(startsWith('November 2026'), contains('59.00')));
+    expect(_line(tester, 'finances-confirm-month-0'), ['October 2026', contains('120.00')]);
+    expect(_line(tester, 'finances-confirm-month-1'), ['November 2026', contains('59.00')]);
     expect(
       money.recordedPayments,
       isEmpty,
@@ -318,7 +342,7 @@ void main() {
       findsOneWidget,
     );
     expect(_box(tester, 'a1').value, isTrue, reason: 'the selection stays');
-    expect(_summary(tester), startsWith('1 invoice selected'));
+    expect(await _summary(tester), startsWith('1 invoice selected'));
   });
 
   testWidgets('a payment being processed is withdrawn after its confirmation; '
@@ -376,7 +400,7 @@ void main() {
     expect(_approved, hasLength(1), reason: 'one checkout');
     expect(money.claims['order-1'], ['a1']);
     expect(_box(tester, 'a2').value, isTrue, reason: 'November stays selected');
-    expect(_summary(tester), startsWith('1 invoice selected'));
+    expect(await _summary(tester), startsWith('1 invoice selected'));
   });
 
   testWidgets('a provider that cannot be reached leaves the selection as it '

@@ -336,7 +336,7 @@
    "id": "user-me-home",
    "persona": "owner",
    "view": "phone",
-   "shows": "Me home with My spaces",
+   "shows": "Me: Today, then a place on My places",
    "full": false,
    "steps": [
     {
@@ -346,9 +346,18 @@
    "parts": [
     {
      "id": "card",
-     "from": "@meGroupOther",
-     "to": "@meJoinSpace",
-     "pad": 6
+     "steps": [
+      {
+       "hash": "#/me/spaces",
+       "wait": 2500
+      }
+     ],
+     "clip": [
+      0,
+      0,
+      390,
+      460
+     ]
     }
    ]
   },
@@ -356,11 +365,12 @@
    "id": "user-me-organise",
    "persona": "owner",
    "view": "phone",
-   "shows": "the options menu of a space, then the heart",
+   "shows": "the options menu of a place, then the heart",
    "full": false,
    "steps": [
     {
-     "hash": "#/me"
+     "hash": "#/me/spaces",
+     "wait": 2500
     },
     {
      "click": "@spaceOptions|name=Atelier du Marché"
@@ -495,6 +505,30 @@
     }
    ],
    "keepTips": true
+  },
+  {
+   "id": "user-start-guide-goal",
+   "fresh": true,
+   "link": "space=practice&persona=owner&to=/setup",
+   "persona": "owner",
+   "view": "phone",
+   "shows": "the setup guide of a practice at its start: the first goal, its next step and the one after it",
+   "full": false,
+   "steps": [
+    {"wait": 3000}
+   ]
+  },
+  {
+   "id": "user-start-guide-goal--wide",
+   "fresh": true,
+   "link": "space=practice&persona=owner&to=/setup/step/hours",
+   "persona": "owner",
+   "view": "desktop",
+   "shows": "the same guide in a wide window: the list beside the page of a step, here the opening hours",
+   "full": false,
+   "steps": [
+    {"wait": 3000}
+   ]
   }
  ]
 }

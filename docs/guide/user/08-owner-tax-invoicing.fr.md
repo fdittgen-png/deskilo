@@ -689,7 +689,7 @@ Vous indiquez à DesKilo où déposer vos factures sous forme de fichiers lisibl
 - Le jeton est stocké sur le serveur et n'est plus jamais affiché.
 - Le fichier valide est une facture EN 16931. Savoir si votre pays impose une plateforme, et laquelle, est à confirmer avec votre comptable.
 - Déposer le fichier est la deuxième de trois étapes : voir [Ce que l'application émet, et ce qui reste chez votre comptable](help:user.invoicing.scope).
-- En Italie, en Espagne, en Pologne et en Roumanie, aucune facture réelle n'est émise avant que l'opérateur de l'installation ait enregistré l'autorisation de production de la plateforme nationale (en Italie le SdI) : sa référence et son jour, sous **Canaux nationaux de facturation électronique** sur sa page **Mes espaces**. Vérifiez d'abord la connexion : **Envoyer un document de test** dans l'étape facturation électronique du guide de configuration : la facture pro forma du mois en cours d'un membre, avec un numéro de test, part vers l'environnement de test de la plateforme avec ses identifiants de test. Rien n'est émis, numéroté ni comptabilisé. Une fois la plateforme d'accord, l'étape dit que le test est accepté ; il n'ouvre pas l'émission réelle. De nouveaux identifiants ou une autre identité du vendeur demandent un nouveau test et un nouvel enregistrement. Un espace qui émettait déjà sur un test continue d'émettre jusqu'à ce que l'opérateur enregistre son autorisation.
+- En Italie, en Espagne, en Pologne et en Roumanie, aucune facture réelle n'est émise avant que l'opérateur de l'installation ait enregistré l'autorisation de production de la plateforme nationale (en Italie le SdI) : sa référence et son jour, sous **Canaux nationaux de facturation électronique**, que l'opérateur trouve derrière les trois points de [Mes lieux](app:/me/spaces). Vérifiez d'abord la connexion : **Envoyer un document de test** dans l'étape facturation électronique du guide de configuration : la facture pro forma du mois en cours d'un membre, avec un numéro de test, part vers l'environnement de test de la plateforme avec ses identifiants de test. Rien n'est émis, numéroté ni comptabilisé. Une fois la plateforme d'accord, l'étape dit que le test est accepté ; il n'ouvre pas l'émission réelle. De nouveaux identifiants ou une autre identité du vendeur demandent un nouveau test et un nouvel enregistrement. Un espace qui émettait déjà sur un test continue d'émettre jusqu'à ce que l'opérateur enregistre son autorisation.
 
 **Voir aussi:** [Envoyer une facture électronique](help:user.money.einvoice.send) · [Recevoir les factures électroniques de vos fournisseurs](help:user.money.einvoice.receive) · [Identité légale](help:user.money.legal.identity)
 
@@ -871,6 +871,8 @@ Vous voulez remettre une facture émise sous sa forme lisible par une machine.
 
 Vous connectez votre plateforme française une seule fois. Ensuite, les factures électroniques de vos fournisseurs arrivent d'elles-mêmes dans DesKilo.
 
+<p><img src="images/user-money-einvoice-receive--f.fr.jpg" width="280"></p>
+
 **Étapes**
 
 1. Ouvrez [Plateforme de facturation électronique](app:/einvoice-config) et choisissez **Plateforme agréée (PA)** sous **Canal**.
@@ -894,17 +896,21 @@ Vous connectez votre plateforme française une seule fois. Ensuite, les factures
 
 Vous trouvez les factures électroniques de vos fournisseurs au même endroit et décidez de chacune.
 
+<p><img src="images/user-money-einvoice-received--f.fr.jpg" width="280"></p>
+
 **Étapes**
 
 1. Ouvrez **Factures électroniques reçues** depuis [Comptabilité et TVA](app:/money/accounting), ou touchez la ligne sur les factures électroniques des fournisseurs dans **Ce qui vous attend**. Si vous vous occupez aussi des connexions, la page s'appelle **Plateforme de facturation électronique** et les factures se trouvent sous les réglages.
 2. Regardez sous **Factures fournisseurs**. Ce que votre plateforme a remis est lu à l'ouverture de la page et s'y trouve avec la mention **À traiter**. Rien n'est approuvé ni payé pour autant.
-3. Touchez **Rapprocher d’une dépense** si la dépense a déjà été déposée, ou **Rejeter** et donnez un motif.
-4. Regardez aussi sous **Arrivées de votre plateforme** : ce qui s'y trouve n'est pas encore parmi vos factures, et la raison est indiquée. Touchez **Enregistrer le fichier** pour le regarder, et **Classer quand même** si la facture est bien pour vous.
+3. Pour ajouter une facture que vous avez reçue vous-même, touchez **Ajouter une facture fournisseur (XML ou PDF)** ou déposez le fichier sur la page. DesKilo lit un fichier XML aussitôt ; dans un PDF, il cherche les données de facture qui l'accompagnent. Il dit ensuite si la facture est dans votre boîte, y était déjà ou a été mise de côté.
+4. Touchez **Rapprocher d’une dépense** si la dépense a déjà été déposée, ou **Rejeter** et donnez un motif.
+5. Regardez aussi sous **Arrivées, hors de votre boîte** : ce qui s'y trouve n'est pas encore parmi vos factures, et la raison est indiquée. Touchez **Enregistrer le fichier** pour le regarder, et **Classer quand même** si la facture est bien pour vous.
 
 **Bon à savoir**
 
 - Une facture adressée à une autre entreprise est mise de côté, tout comme une facture déjà présente : même fournisseur, même numéro. Elle y attend qu'une personne décide.
 - Un fichier illisible y reste avec sa raison : un PDF sans données de facture, un fichier endommagé, des totaux qui ne concordent pas. Enregistrez le fichier et saisissez la facture à la main.
+- Un PDF peut peser 10 Mo au plus. Si vous ajoutez à nouveau le même PDF, il n'est pas gardé deux fois.
 - Votre fournisseur n'apprend pas par DesKilo que vous avez rejeté une facture. Refusez-la aussi sur votre plateforme.
 - Qui voit les finances peut lire cette page sans s'occuper des connexions. Pour classer, rapprocher et rejeter, il faut aussi l'autorisation **Approuver les dépenses** : ce qui est arrivé attend qu'une personne ayant les deux ouvre la page.
 
@@ -1738,7 +1744,7 @@ Vous voulez le côté achats de l'analyse : ce que l'espace a dépensé, doit en
 
 **Bon à savoir**
 
-- Les chiffres disent ce qu'ils comptent. **Facturé moins charges d'exploitation enregistrées** n'est pas un bénéfice : ni amortissements, ni salaires, ni frais bancaires. **Payé (enregistré)** reprend les paiements enregistrés, pas un solde bancaire rapproché. En dessous, la carte dit combien en a confirmé la banque : la part de ces paiements que portent les lignes bancaires importées, comptée dans le mois où chaque paiement a été déclaré, même si la banque l'a comptabilisé plus tard. Un paiement revenu n'est pas confirmé.
+- Les chiffres disent ce qu'ils comptent. **Facturé moins charges d'exploitation enregistrées** n'est pas un bénéfice : ni amortissements, ni salaires, et seulement les frais bancaires que vous avez enregistrés. **Payé (enregistré)** reprend les paiements enregistrés, pas un solde bancaire rapproché. En dessous, la carte dit combien en a confirmé la banque : la part de ces paiements que portent les lignes bancaires importées, comptée dans le mois où chaque paiement a été déclaré, même si la banque l'a comptabilisé plus tard. Un paiement revenu n'est pas confirmé.
 - Les amortissements ne sont connus que si les valeurs comptables confirmées par votre expert-comptable couvrent exactement les mois choisis ; sinon ils sont inconnus, jamais 0.
 - Une charge qu'aucune règle ne répartit reste non affectée, jamais partagée à parts égales. La répartition est une analyse : aucun membre n'est facturé et aucun document ne change.
 - Chaque ligne de coût est répartie une seule fois : un trimestre est donc, au centime près, la somme de ses mois. Une ligne d'achat qui nomme son poste, son bureau ou son étage y est comptée avant toute règle de catégorie ; une ligne qui ne nomme que son site et qu'aucune règle ne répartit est comptée sur le site. **Lignes derrière les montants** ouvre, pour chaque ressource et chaque site, les lignes de coût qui font son montant, avec la règle et la révision qui ont réparti chacune.

@@ -23,6 +23,7 @@ import '../../app/me_money_wiring.dart';
 import '../../app/member_roles_wiring.dart';
 import '../../app/overview_today_wiring.dart';
 import '../../app/private_values_wiring.dart';
+import '../../app/setup_step_values_wiring.dart';
 import '../storage/resume_place_store.dart';
 import 'data/bank_statement_repository.dart';
 import 'data/demo_booking_prices.dart';
@@ -42,6 +43,7 @@ import 'demo_fixture.dart';
 import 'demo_space_ids.dart';
 import 'demo_space_pick.dart';
 import 'demo_space_rentals.dart';
+import 'routing/demo_bank_entry_facts.dart';
 import 'routing/demo_routing_features.dart';
 import 'routing/demo_space_money_ports.dart';
 import 'routing/demo_space_routing_rules.dart';
@@ -164,8 +166,8 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     myReservationsRepositoryProvider.overrideWithValue(myReservations),
     // #3634 — the visitor's own classes, beside their bookings, for Me.
     ..._mySessions(fixture),
-    // Where the visitor was last stays inside the demonstration.
-    resumePlaceStoreProvider.overrideWithValue(fixture.prefs.resumePlaces),
+    // Where the visitor was last stays in the Demo and with the person they look through: the next has been nowhere yet.
+    resumePlaceStoreProvider.overrideWith((ref) => InMemoryResumePlaceStore()),
     // #2553 C3 — View, Check in and Cancel on the fixture's own spaces.
     myReservationActionsProvider.overrideWithValue(
       DemoMyReservationActions(myReservations, invoiceNumberOf: (space, id) => demoRentInvoiceOf(fixture, space, id)),
@@ -178,7 +180,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     financeHostsFromMe, financeHomeFromMe, demoFinanceCommands(fixture), demoBilledFinanceCommands(fixture),
     ...memberRolesFromFeatures, ...overviewTodayFromFeatures, // #4690 #4935
     ...attentionFromFeatures, // what needs you, from the features that own the work
-    countryChoiceNoticeFromMoney, usualVatRatesFromMoney, // the coverage beside a country choice, and its rates
+    countryChoiceNoticeFromMoney, usualVatRatesFromMoney, setupStepValuesFromFeatures, // the guide's values
     // #4167 — My businesses names the person's production spaces.
     businessWorkspacesFromApp,
     // #4426 — the money screens offer the business's day.
@@ -197,7 +199,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     // space's one in-memory store; no provider serves the whole facade.
     // #2380 — the main space's last bank statement; the second has none yet.
     bankStatementRepositoryProvider.overrideWith((ref) {
-      return demoPickSpace<FakeBankStatementRepository>(ref, banks)
+      return demoBankWithEntries(ref, demoPickSpace(ref, banks), demoOpenPurchases(ref, fixture))
         ..actingMemberId = (() => fixture.activeMemberId)
         ..mayPaySuppliers = (() => _may(ref, WorkspacePermission.recordOutgoingPayments))
         ..mayOpenBills = (() =>

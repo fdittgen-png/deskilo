@@ -19,6 +19,14 @@
   "@spaceMoveDown": {
     "description": "Shown as the text in space row controls (me), and 1 other place."
   },
+  "spaceMoveFirst": "It is the first already",
+  "@spaceMoveFirst": {
+    "description": "Why a place cannot be moved up in the menu of a place (me)."
+  },
+  "spaceMoveLast": "It is the last already",
+  "@spaceMoveLast": {
+    "description": "Why a place cannot be moved down in the menu of a place (me)."
+  },
   "spaceOptions": "Options for {name}",
   "@spaceOptions": {
     "description": "Shown as the tooltip in space row controls (me). Placeholders: {name} (String).",

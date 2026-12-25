@@ -306,14 +306,14 @@ abstract class _$MyPastReservationsWindowController
   }
 }
 
-/// #2553 C3 -- the tab and source chosen; kept while the view is shown,
+/// #2553 C3 -- the tab and business chosen; kept while the view is shown,
 /// through a load-more or a retry.
 
 @ProviderFor(MyReservationsFilterController)
 final myReservationsFilterControllerProvider =
     MyReservationsFilterControllerProvider._();
 
-/// #2553 C3 -- the tab and source chosen; kept while the view is shown,
+/// #2553 C3 -- the tab and business chosen; kept while the view is shown,
 /// through a load-more or a retry.
 final class MyReservationsFilterControllerProvider
     extends
@@ -321,7 +321,7 @@ final class MyReservationsFilterControllerProvider
           MyReservationsFilterController,
           MyReservationsFilter
         > {
-  /// #2553 C3 -- the tab and source chosen; kept while the view is shown,
+  /// #2553 C3 -- the tab and business chosen; kept while the view is shown,
   /// through a load-more or a retry.
   MyReservationsFilterControllerProvider._()
     : super(
@@ -351,9 +351,9 @@ final class MyReservationsFilterControllerProvider
 }
 
 String _$myReservationsFilterControllerHash() =>
-    r'71ea342713e4987c051d2d8cd73f11577d2fd47c';
+    r'44e64c4ffb9459ecaa656b9749d38558018bd384';
 
-/// #2553 C3 -- the tab and source chosen; kept while the view is shown,
+/// #2553 C3 -- the tab and business chosen; kept while the view is shown,
 /// through a load-more or a retry.
 
 abstract class _$MyReservationsFilterController

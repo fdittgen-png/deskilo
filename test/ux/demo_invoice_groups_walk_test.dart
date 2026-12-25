@@ -25,18 +25,18 @@ void _closeSheet(WidgetTester tester) => Navigator.of(
   tester.element(find.byKey(const ValueKey('invoice-group-sheet'))),
 ).pop();
 
-/// My finances' tabs: Outstanding, Paid, Payments, Reminders.
-TabController _tabs(WidgetTester tester) => DefaultTabController.of(
-  tester.element(
-    find.byWidgetPredicate((w) => w is TabBarView, skipOffstage: false).first,
-  ),
-);
-
-Future<void> _file(WidgetTester tester, FinanceInvoice invoice) async {
-  final button = find.byKey(ValueKey('finances-group-${invoice.id}'));
+Future<void> _tap(WidgetTester tester, String key) async {
+  final button = find.byKey(ValueKey(key));
   await tester.ensureVisible(button);
+  await tester.pump();
   await tester.tap(button);
   await _pumps(tester, 5);
+}
+
+/// My groups stand behind the three dots of a document.
+Future<void> _file(WidgetTester tester, FinanceInvoice invoice) async {
+  await _tap(tester, 'finances-more-${invoice.id}');
+  await _tap(tester, 'finances-group-${invoice.id}');
 }
 
 void main() {
@@ -66,15 +66,9 @@ void main() {
     await _pumps(tester, 5);
 
     // only the Zurich business's documents, as a person narrows the list
-    final zurich = find.byKey(ValueKey('finances-filter-${chf.networkId}'));
-    await tester.ensureVisible(zurich);
-    await tester.tap(zurich);
-    await _pumps(tester, 5);
-    // the francs invoice is paid: on the Paid tab (the second)
-    if (!chf.state.owed) {
-      _tabs(tester).animateTo(1);
-      await _pumps(tester, 5);
-    }
+    await _tap(tester, 'finances-filter-${chf.networkId}');
+    // the francs invoice is paid: in the view of what is paid
+    if (!chf.state.owed) await _tap(tester, 'finances-tab-paid');
     await _file(tester, chf);
     await tester.tap(
       find.byKey(const ValueKey('invoice-group-toggle-group-1')),
@@ -82,26 +76,21 @@ void main() {
     await _pumps(tester, 5);
     _closeSheet(tester);
     await _pumps(tester, 5);
-    final all = find.byKey(const ValueKey('finances-filter-all'));
-    await tester.ensureVisible(all);
-    await tester.tap(all);
-    await _pumps(tester, 5);
+    await _tap(tester, 'finances-filter-all');
 
     final stored = (await journey.fixture.invoiceGroups.groups()).single;
     expect(stored.name, 'To reimburse');
     expect(stored.items.map((i) => i.ref.invoiceId), [eur.id, chf.id]);
 
-    await tester.tap(
-      find.byKey(const ValueKey('finances-group-filter-group-1')),
-    );
-    await _pumps(tester, 5);
-    _tabs(tester).animateTo(0);
-    await _pumps(tester, 5);
+    await _tap(tester, 'finances-group-filter-group-1');
+    await _tap(tester, 'finances-tab-outstanding');
     final header = find.byKey(const ValueKey('finances-group-header'));
     expect(
       find.descendant(of: header, matching: find.text('2 invoices')),
       findsOneWidget,
     );
+    // on a window narrower than a desk the amounts wait until they are asked for
+    await _tap(tester, 'finances-group-totals-reveal');
     final totals = tester
         .widget<Text>(find.byKey(const ValueKey('finances-group-totals')))
         .data!;

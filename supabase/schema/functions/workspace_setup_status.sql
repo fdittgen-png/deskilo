@@ -23,6 +23,10 @@ declare
   v_required boolean;
   v_milestones jsonb := '[]'::jsonb;
   v_m text;
+  v_kept boolean;
+  v_usual text[] := public.setup_usual_steps(p_workspace_id);
+  v_priced boolean := public.setup_price_stored(p_workspace_id);
+  v_kind text := public.setup_main_kind(p_workspace_id);
   v_order text[] := array['bookable', 'money', 'invoice', 'live'];
   v_rank int;
 begin
@@ -111,17 +115,30 @@ begin
     v_applies := (v_step->>'feature' is null
                   or public.feature_effective(p_workspace_id, v_step->>'feature'))
                  and (v_step->>'also_needs' is null
-                  or public.feature_effective(p_workspace_id, v_step->>'also_needs'));
+                  or public.feature_effective(p_workspace_id, v_step->>'also_needs')
+                  or case when v_step->'also_for'->>'kind' = v_kind
+                          then public.feature_effective(p_workspace_id, v_step->'also_for'->>'needs') else false end);
     v_acknowledged := exists (
       select 1 from public.readiness_acknowledgements a
        where a.installation_id = public.installation_id()
          and a.workspace_id = p_workspace_id
          and a.user_id = auth.uid()
          and a.section = v_step->>'id');
+    -- the yes of any person who configures the business stands for all of them
+    v_kept := exists (
+      select 1 from public.readiness_acknowledgements a
+       where a.installation_id = public.installation_id()
+         and a.workspace_id = p_workspace_id
+         and a.section = v_step->>'id'
+         and a.material_revision = public.setup_step_kept_revision(a.section));
     v_ready := case when v_step->>'evidence' = 'manual' then v_acknowledged
                     else coalesce((v_evidence->>(v_step->>'evidence'))::boolean, false) end;
     v_state := v_state || jsonb_build_object(v_step->>'id',
-      jsonb_build_object('applies', v_applies, 'ready', v_ready, 'acknowledged', v_acknowledged));
+      jsonb_build_object('applies', v_applies, 'ready', v_ready, 'acknowledged', v_acknowledged,
+        'value', case when not v_applies then null
+                      when not v_ready or (v_step->>'id' = 'pricing' and not v_priced) then 'missing'
+                      when v_step->>'id' = any (v_usual) and not v_kept then 'usual'
+                      else 'set' end));
   end loop;
 
   -- Second pass: the state each step shows, with what blocks it.
@@ -151,6 +168,7 @@ begin
       'milestone', v_step->>'milestone',
       'required', v_required,
       'state', v_status,
+      'value', v_state->(v_step->>'id')->'value',
       'reason', v_reason,
       'blocked_by', v_blocked,
       'route', v_step->>'route',
@@ -176,6 +194,7 @@ begin
        where array_position(v_order, s->>'milestone') <= v_rank));
   end loop;
 
-  return jsonb_build_object('version', 8, 'steps', v_steps, 'milestones', v_milestones);
+  return jsonb_build_object('version', 9, 'steps', v_steps, 'milestones', v_milestones,
+    'first_goal', public.setup_first_goal(p_workspace_id, v_steps));
 end;
 $function$

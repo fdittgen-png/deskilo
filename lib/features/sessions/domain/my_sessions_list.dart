@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3634 (studio S5) -- the person's classes in Me's own list, beside their place bookings: the same tabs (upcoming,
-// past, cancelled), the same period and the same one source shown alone. A class is upcoming while the person holds or
+// past, cancelled), the same period and the same one business shown alone. A class is upcoming while the person holds or
 // waits for a place in it and it has not ended; past once it ended or was attended or missed; cancelled when the
 // booking was cancelled. A state this build does not know stays readable in the tab its time gives it, with no
 // action. A host of an older release (no such read) is not a failure. Pure Dart.
@@ -62,23 +62,34 @@ enum MySessionAct {
   }
 }
 
-/// What one tab shows of the person's classes, for every source or the one [source] names.
+/// What one tab shows of the person's classes: of every source or of [source] alone, and there of [workspaceId] alone.
 @immutable
 class MySessionsSelection {
-  MySessionsSelection(MySessionsComposition composition, {required this.tab, required DateTime now, this.source})
-    : slots = List.unmodifiable([
+  MySessionsSelection(
+    MySessionsComposition composition, {
+    required this.tab,
+    required DateTime now,
+    this.source,
+    this.workspaceId,
+  }) : slots = List.unmodifiable([
         for (final s in composition.slots)
           if (source == null || s.installationId == source) s,
       ]),
       entries = List.unmodifiable([
         for (final e in composition.visible)
-          if ((source == null || e.source == source) && MySessionsTab.of(e.item, now) == tab) e,
+          if ((source == null || e.source == source) &&
+              (workspaceId == null || e.item.workspaceId == workspaceId) &&
+              MySessionsTab.of(e.item, now) == tab)
+            e,
       ]);
 
   final MySessionsTab tab;
 
   /// The installation shown alone; null for every source.
   final String? source;
+
+  /// The business of [source] shown alone; null for every one.
+  final String? workspaceId;
 
   final List<HostSlot<PersonalSource, MySessionItem, HostCursor>> slots;
 

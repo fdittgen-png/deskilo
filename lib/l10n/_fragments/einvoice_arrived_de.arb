@@ -1,5 +1,5 @@
 {
-  "eInvoiceArrivedTitle": "Von Ihrer Plattform angekommen",
+  "eInvoiceArrivedTitle": "Angekommen, nicht in Ihrem Eingang",
   "eInvoiceArrivedReading": "Die angekommenen Rechnungen werden gelesen…",
   "eInvoiceArrivedWaiting": "Noch nicht gelesen. Beim nächsten Öffnen dieser Seite wird es noch einmal versucht.",
   "eInvoiceArrivedWaitingForOthers": "Noch nicht gelesen. Wer Ausgaben genehmigt und die Finanzen sieht, legt sie durch Öffnen dieser Seite ab.",

@@ -142,11 +142,13 @@ void main() {
       expect(_key('my-session-card-inst-a-b-d0'), findsNothing);
       await tester.tap(find.text('3 dates to come'));
       await tester.pumpAndSettle();
-      expect(_key('my-session-card-inst-a-b-d0'), findsOneWidget);
-      final cancel = _key('my-session-cancel-inst-a-b-d0');
-      await tester.ensureVisible(cancel);
+      final date = _key('my-session-card-inst-a-b-d0');
+      expect(date, findsOneWidget);
+      await tester.ensureVisible(date);
       await tester.pumpAndSettle();
-      await tester.tap(cancel);
+      await tester.tap(date);
+      await tester.pumpAndSettle();
+      await tester.tap(_key('my-session-cancel-inst-a-b-d0'));
       await tester.pumpAndSettle();
       final question = textAt(tester, 'my-session-question')!;
       expect(question, contains('The amount of the course does not change.'));

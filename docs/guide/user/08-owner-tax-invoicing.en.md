@@ -689,7 +689,7 @@ You tell DesKilo where to post your invoices as machine-readable files.
 - The token is stored on the server and never shown again.
 - The valid file is an EN 16931 invoice. Whether your country requires a platform, and which, is something to confirm with your accountant.
 - Posting the file is the second of three steps: see [What the app issues, and what stays with your accountant](help:user.invoicing.scope).
-- In Italy, Spain, Poland and Romania no live invoice is issued before the installation's operator has recorded the production authorisation of the national platform (in Italy the SdI): its reference and its day, under **National e-invoicing channels** on the operator's **My spaces** page. Check the connection first: **Send a test document** in the setup guide's e-invoicing step: the proforma of a member's current month, with a test number, goes to the platform's test environment with its test credentials. Nothing is issued, numbered or booked. Once the platform accepts it, the setup step says the test is accepted; it does not open live issuing. New credentials or another seller identity ask for a new test and a new record. A workspace that already issued on a test keeps issuing until the operator records its authorisation.
+- In Italy, Spain, Poland and Romania no live invoice is issued before the installation's operator has recorded the production authorisation of the national platform (in Italy the SdI): its reference and its day, under **National e-invoicing channels**, which the operator finds behind the three dots of [My places](app:/me/spaces). Check the connection first: **Send a test document** in the setup guide's e-invoicing step: the proforma of a member's current month, with a test number, goes to the platform's test environment with its test credentials. Nothing is issued, numbered or booked. Once the platform accepts it, the setup step says the test is accepted; it does not open live issuing. New credentials or another seller identity ask for a new test and a new record. A workspace that already issued on a test keeps issuing until the operator records its authorisation.
 
 **See also:** [Sending an e-invoice](help:user.money.einvoice.send) · [Receive your suppliers' e-invoices](help:user.money.einvoice.receive) · [Legal identity](help:user.money.legal.identity)
 
@@ -871,6 +871,8 @@ You want to hand an issued invoice over in its machine-readable form.
 
 You connect your French platform once. From then on your suppliers' electronic invoices arrive in DesKilo by themselves.
 
+<p><img src="images/user-money-einvoice-receive--f.en.jpg" width="280"></p>
+
 **Steps**
 
 1. Open [E-invoicing platform](app:/einvoice-config) and choose **French accredited platform (PA)** under **Channel**.
@@ -894,17 +896,21 @@ You connect your French platform once. From then on your suppliers' electronic i
 
 You find the electronic invoices of your suppliers in one place and decide about each of them.
 
+<p><img src="images/user-money-einvoice-received--f.en.jpg" width="280"></p>
+
 **Steps**
 
 1. Open **Received e-invoices** from [Accounting & VAT](app:/money/accounting), or tap the line about supplier e-invoices in **What needs you**. If you also look after the connections, the page is called **E-invoicing platform** and the invoices stand below the settings.
 2. Look under **Supplier invoices**. What your platform handed over is read while the page opens and stands there as **To decide**. Nothing is approved or paid by that.
-3. Tap **Match to an expense** if the expense was filed already, or **Reject** and give a reason.
-4. Look under **Arrived from your platform** too: what stands there is not among your invoices yet, and says why. Tap **Save the file** to look at it, and **File it all the same** if it is yours after all.
+3. To add an invoice you received yourself, tap **Add a supplier invoice (XML or PDF)**, or drop the file on the page. DesKilo reads an XML file at once; in a PDF it looks for the invoice data that comes with it. It then says whether the invoice is in your inbox, was there already, or was set aside.
+4. Tap **Match to an expense** if the expense was filed already, or **Reject** and give a reason.
+5. Look under **Arrived, not in your inbox** too: what stands there is not among your invoices yet, and says why. Tap **Save the file** to look at it, and **File it all the same** if it is yours after all.
 
 **Good to know**
 
 - An invoice addressed to another company is set aside, and so is one that is already here: the same supplier, the same number. It waits there until a person decides.
 - A file that cannot be read stays there with its reason: a PDF without invoice data, a damaged file, totals that do not add up. Save the file and enter the invoice by hand.
+- A PDF may be 10 MB at the most. If you add the same PDF again, it is not stored twice.
 - Your supplier does not learn from DesKilo that you rejected an invoice. Refuse it on your platform too.
 - Whoever sees the finances can read this page without looking after the connections. Filing, matching and rejecting also needs the permission **Approve expenses**: what arrived waits until someone who has both opens the page.
 
@@ -1738,7 +1744,7 @@ You want the purchase side of the analytics: what the space spent, still owes an
 
 **Good to know**
 
-- Figures say what they count. **Invoiced less recorded operating costs** is not a profit: no depreciation, payroll or bank charges are in it. **Paid out (recorded)** is recorded payments, not a reconciled bank balance. Beneath it the card says how much of it the bank confirmed: the part of those payments that imported bank lines carry, counted in the month each payment was reported, even when the bank booked it later. A payment that came back is not confirmed.
+- Figures say what they count. **Invoiced less recorded operating costs** is not a profit: no depreciation or payroll is in it, and only the bank charges you recorded are. **Paid out (recorded)** is recorded payments, not a reconciled bank balance. Beneath it the card says how much of it the bank confirmed: the part of those payments that imported bank lines carry, counted in the month each payment was reported, even when the bank booked it later. A payment that came back is not confirmed.
 - Depreciation is known only when your accountant's confirmed book values cover exactly the chosen months; otherwise it is unknown, never 0.
 - A cost no rule spreads stays unallocated, never split evenly. The allocation is an analysis: no member is billed and no document changes.
 - Each cost line is spread once, so a quarter is the sum of its months, to the cent. A purchase line that names its desk, office or level is counted there before any category rule; one that names only its site and that no rule spreads is counted on the site. **Lines behind the amounts** opens, for each resource and site, the cost lines that make its amount, with the rule and revision that spread each one.

@@ -1,16 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #2557 C4 — Me › Finances: rows on a wide window and compact cards on a
-// phone, each with Open and Export; the period and type filters the
-// documents' own facts support; the coverage above the results, naming
-// each host that answered with each of its workspaces, and a host that did
-// not; and the CSV saying inside the file that a host was unavailable.
+// #2557 C4 — Me › Finances: the sums beside the documents in a wide window
+// and over them on a phone, each document with Open and, behind its three
+// dots, Export; the period and type filters the documents' own facts
+// support; the coverage at the end of the results, naming each host that
+// answered with each of its workspaces, and over them a host that did not;
+// and the CSV saying inside the file that a host was unavailable.
 import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:deskilo/core/backend/context_client_providers.dart';
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
 import 'package:deskilo/core/files/file_saver.dart';
+import 'package:deskilo/core/ui/me_kit/me_page.dart' show MePanel;
 import 'package:deskilo/features/money/domain/finance_filter.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/domain/own_finance_csv.dart';
@@ -22,7 +24,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
-import '../../helpers/screens/my_finances_screen.dart' show invoice;
+import '../../helpers/screens/my_finances_screen.dart' show invoice, openMenuOf;
 
 const _remote = 'https://two.example';
 
@@ -179,8 +181,8 @@ void main() {
     });
   });
 
-  testWidgets('a wide window reads rows with a header, Open and Export; '
-      'Export writes that one document', (tester) async {
+  testWidgets('a wide window has the sums in a panel beside the documents, '
+      'each with Open and Export; Export writes that one document', (tester) async {
     final hosts = await _pump(
       tester,
       size: const Size(1440, 1000),
@@ -191,16 +193,21 @@ void main() {
         ],
       ),
     );
-    expect(find.byKey(const ValueKey('finances-rows-header')), findsOneWidget);
-    expect(find.text('Issued by'), findsOneWidget);
-    // Document state and payment state are two facts, side by side.
     final row = find.byKey(const ValueKey('finances-invoice-1'));
+    final sums = find.descendant(
+      of: find.byType(MePanel),
+      matching: find.byKey(const ValueKey('finances-summary')),
+    );
+    expect(sums, findsOneWidget);
+    expect(tester.getTopLeft(sums).dx, greaterThan(tester.getTopRight(row).dx));
+    // Who issued it, first in the line of its day.
     expect(
-      find.descendant(of: row, matching: find.text('Invoice')),
+      find.descendant(of: row, matching: find.textContaining(RegExp('^Office A · '))),
       findsOneWidget,
     );
+    // Document state and payment state are two facts, side by side.
     expect(
-      find.descendant(of: row, matching: find.text('Unpaid')),
+      find.descendant(of: row, matching: find.text('Invoice · Unpaid')),
       findsOneWidget,
     );
     expect(
@@ -210,6 +217,7 @@ void main() {
       ),
       findsOneWidget,
     );
+    await openMenuOf(tester, '2');
     await tester.tap(find.byKey(const ValueKey('finances-export-2')));
     await tester.pumpAndSettle();
     final file = hosts.saver.files.entries.single;
@@ -219,22 +227,28 @@ void main() {
     expect(rows[1], startsWith('"INV-2","Office B"'));
   });
 
-  testWidgets('a phone reads compact cards: no header, Open and Export on '
-      'each card', (tester) async {
+  testWidgets('a phone has one column: the sums over the documents, Open and '
+      'Export on each document', (tester) async {
     await _pump(
       tester,
       size: const Size(390, 844),
       home: FinanceOverview(invoices: [invoice('1')]),
     );
-    expect(find.byKey(const ValueKey('finances-rows-header')), findsNothing);
-    final card = find.byKey(const ValueKey('finances-invoice-1'));
+    expect(find.byType(MePanel), findsNothing);
+    final row = find.byKey(const ValueKey('finances-invoice-1'));
+    expect(
+      tester.getBottomLeft(find.byKey(const ValueKey('finances-summary'))).dy,
+      lessThan(tester.getTopLeft(row).dy),
+    );
     expect(
       find.descendant(
-        of: card,
-        matching: find.byKey(const ValueKey('finances-export-1')),
+        of: row,
+        matching: find.byKey(const ValueKey('finances-open-1')),
       ),
       findsOneWidget,
     );
+    await openMenuOf(tester, '1');
+    expect(find.byKey(const ValueKey('finances-export-1')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -251,16 +265,28 @@ void main() {
         ],
       ),
     );
-    // The credit note is settled: it is on the Paid face.
+    Future<void> only(String type) async {
+      await tester.tap(find.byKey(const ValueKey('finances-period')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(ValueKey('finances-type-$type')));
+      await tester.pumpAndSettle();
+    }
+
+    // The credit note is settled: it is among the paid documents.
     await tester.tap(find.byKey(const ValueKey('finances-tab-paid')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('finances-invoice-cn')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('finances-type')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Invoice').last);
-    await tester.pumpAndSettle();
+    await only('invoice');
     expect(find.byKey(const ValueKey('finances-invoice-cn')), findsNothing);
     expect(find.byKey(const ValueKey('finances-paid-empty')), findsOneWidget);
+    await only('creditNote');
+    expect(find.byKey(const ValueKey('finances-invoice-cn')), findsOneWidget);
+    expect(find.byKey(const ValueKey('finances-invoice-1')), findsNothing);
+    await only('all');
+    expect(find.byKey(const ValueKey('finances-invoice-cn')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('finances-tab-outstanding')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('finances-invoice-1')), findsOneWidget);
   });
 
   testWidgets('coverage names each host that answered with each of its '

@@ -954,7 +954,7 @@ I suoi carnet, lezioni di prova, lezioni singole e abbonamenti nell'attività in
 
 **Passaggi**
 
-1. Apra **Lezioni** e tocchi **I miei carnet e abbonamenti**, oppure lo tocchi in **Le mie finanze**.
+1. Apra **Lezioni** e tocchi **I miei carnet e abbonamenti**, oppure lo scelga nel menu a tre puntini di [Le mie finanze](app:/me/data?view=finances).
 2. Ogni carnet mostra le lezioni rimaste su quelle vendute e il giorno fino al quale è valido; un abbonamento con una quota mostra le lezioni usate questa settimana o questo mese.
 3. In **Abbonamenti mensili**, ciascuno mostra il prezzo al mese, il prossimo mese fatturato e il giorno in cui una sospensione, una disdetta o una fine ha effetto.
 
@@ -1489,8 +1489,8 @@ La Sua attività ha sedi all'estero, in un altro paese o in un'altra valuta. Ogn
 **Da sapere**
 
 - Ogni casa mostra il suo paese, la sua valuta e il Suo ruolo. Chi altro ne è titolare si legge dentro la casa stessa.
-- Un membro di una casa vede le altre case dell'organizzazione su Io, sotto **Altre case di** l'organizzazione, e tocca **Chiedi di entrare**. Una domanda dice prima cosa significa: il suo profilo diventa visibile a quella casa, che è un'attività a sé con condizioni, prezzi e valuta propri.
-- In Io, le case sono raggruppate sotto il nome dell'organizzazione: prima la sede, poi per paese.
+- Un membro di una casa vede le altre case dell'organizzazione in [I miei posti](app:/me/spaces), sotto **Altre case di** l'organizzazione, e tocca **Chiedi di entrare**. Una domanda dice prima cosa significa: il suo profilo diventa visibile a quella casa, che è un'attività a sé con condizioni, prezzi e valuta propri.
+- Nella pagina I miei posti, le case sono raggruppate sotto il nome dell'organizzazione: prima la sede, poi per paese.
 - Dentro una casa, tocchi il nome dell'attività in alto per passare a un'altra casa dell'organizzazione.
 - Gli importi in valute diverse sono mostrati uno accanto all'altro e mai sommati.
 - La sede esce per ultima: tolga prima le altre case.
@@ -1699,7 +1699,7 @@ Vuole che il suo spazio si distingua facilmente dagli altri a cui una persona ap
 
 **Da sapere**
 
-- Il motivo disegna il suo colore sulla scheda di questo spazio in Io, sul suo chip e mentre lo spazio si apre.
+- Il motivo disegna il suo colore sul chip di questo spazio e mentre lo spazio si apre. In Io, invece, ogni attività ha uno tra pochi colori fissi, così una persona distingue le date dell'una da quelle dell'altra.
 - Si salva non appena lo tocca.
 
 **Vedi anche:** [Colori](help:user.workspace.settings.colours)
@@ -2132,6 +2132,7 @@ Vuole i suoi numeri in un foglio di calcolo per le sue analisi.
 **Da sapere**
 
 - Arriva come un unico ZIP: una cartella di lavoro con una scheda per prenotazioni, pagamenti, fatture, membri e piantina, un manifesto che conta le righe e i file conservati dello spazio.
+- L'originale di ogni fattura elettronica ricevuta è, invariato, come XML o PDF, nella cartella **e-invoices-received** dello ZIP. Se uno non si è potuto leggere, il file **manifest.json** lo nomina e dice perché.
 - Richiede la funzionalità **Esportazione dati (Excel)** e il permesso di esportare i dati. È solo un'esportazione: nulla la rilegge.
 
 **Vedi anche:** [Esportare lo spazio (XML)](help:user.workspace.export.space-xml)

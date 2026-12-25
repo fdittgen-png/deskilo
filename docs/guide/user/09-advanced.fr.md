@@ -47,15 +47,15 @@ Vous voulez ouvrir un espace du côté dont vous avez besoin. Votre compte voit 
 
 **Étapes**
 
-1. Ouvrez [Moi](app:/me) et repérez l'espace sous **Mes espaces**.
-2. Touchez **Ouvrir l’espace** pour le côté réel, ou **Espace de test** pour le côté où s'entraîner.
+1. Ouvrez [Mes lieux](app:/me/spaces) et repérez l'entreprise.
+2. Touchez **Ouvrir** pour le côté réel, ou **Ouvrir l'entreprise de test** pour le côté où s'entraîner.
 3. Ou ouvrez [Profils](app:/profiles) : la paire forme une seule carte. Touchez-la, puis **Choisir un environnement** entre **DEV** et **PROD**.
 
 **Bon à savoir**
 
 - Un côté où vous n'avez pas le droit d'entrer est grisé et ne fait rien.
 - Une personne membre du côté réel est toujours membre du côté test aussi.
-- Le bouton de test porte l'indication « Espace de test : réservations et factures d’essai » ; le bouton réel « Réservations et factures réelles ».
+- Les réservations et les factures du côté test sont des essais. **Moi** signale chaque entreprise qui contient des données de test et ne compte jamais ses factures dans ce que vous devez.
 
 **Voir aussi:** [Qui peut déployer](help:user.advanced.deploy-permissions)
 
@@ -68,7 +68,7 @@ Vous allez changer des prix, des règles ou le plan et vous voulez d'abord voir 
 
 **Étapes**
 
-1. Entrez côté test avec **Espace de test**.
+1. Entrez côté test avec **Ouvrir l'entreprise de test**, dans [Mes lieux](app:/me/spaces).
 2. Configurez, importez un fichier d'espace, invitez un collègue, émettez une facture d'essai, déplacez des places, imprimez.
 3. Quand c'est bon, [déployez-le côté réel](help:user.advanced.deploy).
 
@@ -162,11 +162,11 @@ Vous voulez les données de votre communauté sur un serveur que vous maîtrisez
 
 1. Lisez comment un serveur est installé dans [Comment faire tourner le vôtre](help:user.backend.how).
 2. Sur chaque appareil, pointez l'app vers lui : [Votre propre serveur](help:user.backend.server).
-3. Vérifiez dans [Moi](app:/me) → **Où vivent mes espaces** : la liste indique les serveurs que ce compte utilise.
+3. Vérifiez dans [Confidentialité et compte](app:/me/account) → **Serveurs connectés** : la liste indique les serveurs que ce compte utilise.
 
 **Bon à savoir**
 
-- L'app pointe vers un seul serveur pour la connexion ; **Cet appareil utilise** indique lequel. Les autres serveurs auxquels vous appartenez apparaissent sous **Où vivent mes espaces**.
+- L'app pointe vers un seul serveur pour la connexion ; **Cet appareil utilise** indique lequel. Les autres serveurs auxquels vous appartenez apparaissent sous **Serveurs connectés**.
 - Une invitation n'est vérifiée que sur son propre serveur : rejoignez donc un espace pendant que l'app pointe vers le serveur qui l'a émise.
 - Un opérateur peut activer les assistants pour toute l'installation — voir [Les autorisations](help:user.advanced.assistants-approve).
 
@@ -396,7 +396,7 @@ Vous voulez montrer à quelqu'un comment se fait une tâche, ou qu'on vous la mo
 
 **Étapes**
 
-1. Ouvrez l'[Assistant de tâches](app:/task-wizard) : dans le menu sur un grand écran, ou sous **Avancé** dans [Moi](app:/me).
+1. Ouvrez l'[Assistant de tâches](app:/task-wizard) : dans le menu sur un grand écran, ou sous **Aide** dans [Confidentialité et compte](app:/me/account).
 2. **Guides** contient vos propres guides et ceux qui viennent avec l'app, comme **Réserver une place**.
 3. **Enregistrements** liste les tâches que vous avez enregistrées, et **Enregistrer une tâche** en commence une nouvelle.
 4. **Outils** ouvre un fichier de tâche sans compte.
@@ -682,7 +682,7 @@ Quelque chose semble anormal. Essayez ceci, dans l'ordre.
 **Étapes**
 
 1. Cherchez un message à l'écran ; la plupart disent quoi faire. « Une erreur est survenue. Veuillez réessayer. » mérite un nouvel essai.
-2. Vérifiez que vous êtes du côté que vous croyez : **Espace de test** ou **Ouvrir l’espace** dans [Moi](app:/me).
+2. Vérifiez que vous êtes du côté que vous croyez : **Ouvrir** ou **Ouvrir l'entreprise de test** dans [Mes lieux](app:/me/spaces).
 3. Vérifiez [Fonctionnalités](app:/features) : une fonction absente du menu est généralement une fonctionnalité désactivée. Seul un propriétaire peut la changer.
 4. Vérifiez le serveur sous [Votre propre serveur](help:user.backend.server) : **Cet appareil utilise** le nomme.
 5. Préparez les [Détails pour l'assistance](help:user.advanced.support) et envoyez-les.

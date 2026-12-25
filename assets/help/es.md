@@ -67,8 +67,8 @@ En este capítulo:
 - [Unirse a un espacio](help:user.start.join)
 - [Crear un espacio](help:user.start.create)
 - [Buscar un espacio](help:user.start.find)
-- [Yo: su inicio y sus espacios](help:user.me.home)
-- [Mantener sus espacios en orden](help:user.me.organise)
+- [Yo: su día y sus lugares](help:user.me.home)
+- [Mantener sus lugares en orden](help:user.me.organise)
 - [Perfiles: una cuenta, varios espacios](help:user.profile.profiles)
 - [Orientarse en la app](help:user.start.navigation)
 - [La tarjeta Primeros pasos y los consejos](help:user.start.get-started)
@@ -173,7 +173,7 @@ Quiere saber qué le acompaña de un espacio a otro y por qué la aplicación a 
 - Un espacio guardado en otro servidor necesita una cuenta en ese servidor. Abrirlo cambia de servidor y le pide que inicie sesión allí; su cuenta en el primer servidor queda como está.
 - Cambiar de servidor cierra su sesión, porque su cuenta reside en el servidor que deja.
 
-**Véase también:** [Crear una cuenta o iniciar sesión](help:user.start.account) · [Yo: su inicio y sus espacios](help:user.me.home) · [Su propio servidor](help:user.backend.server)
+**Véase también:** [Crear una cuenta o iniciar sesión](help:user.start.account) · [Yo: su día y sus lugares](help:user.me.home) · [Su propio servidor](help:user.backend.server)
 
 ### Restablecer una contraseña olvidada
 
@@ -235,7 +235,7 @@ Le han dado un identificador de espacio, un código QR o un mensaje de invitaci�
 
 **Pasos**
 
-1. Inicie sesión y toque **Unirse con un código** en [Yo](app:/me). Desde la pantalla de inicio de sesión, **Unirse con invitación** le lleva allí en cuanto tenga una cuenta.
+1. Inicie sesión, abra [Mis lugares](app:/me/spaces) y elija **Unirse con un código**. Con una cuenta nueva, encontrará **Tengo un código de invitación** en la primera página. Desde la pantalla de inicio de sesión, **Unirse con invitación** le lleva allí en cuanto tenga una cuenta.
 2. En **Bienvenido a DesKilo**, deje seleccionado **Unirse a un espacio**.
 3. Escriba el identificador del espacio en **Código de invitación**, o pegue el mensaje de invitación completo: el identificador se encuentra solo. **Pegar** lo lee del portapapeles y **Escanear código QR** abre la cámara ante un código impreso.
 4. Toque **Revisar invitación**. La tarjeta **Revise antes de unirse** indica el espacio, su servidor, el rol que se ofrece y si un administrador debe aprobar.
@@ -249,7 +249,7 @@ Le han dado un identificador de espacio, un código QR o un mensaje de invitaci�
 - En un navegador la cámara no puede escanear: escriba el identificador o pegue el mensaje.
 - Si la tarjeta indica otro servidor, **Usar este servidor** cambia este dispositivo a ese servidor.
 
-**Véase también:** [El ID del espacio](help:user.workspace.code) · [Yo: su inicio y sus espacios](help:user.me.home)
+**Véase también:** [El ID del espacio](help:user.workspace.code) · [Yo: su día y sus lugares](help:user.me.home)
 
 ### Crear un espacio
 
@@ -261,7 +261,7 @@ Usted lleva un pequeño negocio o dirige una comunidad y quiere un espacio propi
 
 **Pasos**
 
-1. Abra [Crear un espacio](app:/onboarding) desde **Crear un negocio** en [Yo](app:/me).
+1. Abra [Crear un espacio](app:/onboarding), o elija **Crear un negocio** en el menú de los tres puntos de [Mis lugares](app:/me/spaces).
 2. Responda a cada pantalla y toque **Siguiente**. Las partes de abajo dicen qué pregunta cada una; **Atrás** conserva lo que ha introducido.
 3. En la última pantalla, lea lo que se va a crear y toque **Crear espacio**.
 
@@ -327,82 +327,81 @@ Lea el nombre, el lugar, la actividad, su respuesta sobre el IVA, el plano y las
 
 **Público:** Todos
 
-Usted no tiene ningún código pero quisiera encontrar un espacio cercano. Los espacios que publican una página aparecen en un directorio público.
+Usted no tiene ningún código pero quisiera encontrar un lugar cercano. Los negocios que publican una página aparecen en un directorio público.
 
-![](assets/help/images/user-start-find.es.b8fa17aa9.jpg)
+![](assets/help/images/user-start-find.es.b13625c10.jpg)
 
 **Pasos**
 
-1. Toque **Buscar un espacio de trabajo** en la pantalla de inicio de sesión, o abra **Descubrir** en [Yo](app:/me).
-2. Escriba un nombre o un lugar en **Buscar espacios**.
-3. Alterne entre el **Mapa** y la **Lista** con el botón de la parte superior.
-4. Seleccione **Ver** en una tarjeta para leer su página pública. Las acciones disponibles dependen de lo que admita el negocio; **Pedir unirme** solicita la adhesión y **Entrar** abre un negocio al que ya pertenece.
+1. Toque **Buscar un lugar** en la pantalla de inicio de sesión, o abra [Descubrir](app:/me/discover) en Yo.
+2. Escriba una ciudad, un servicio o un nombre en el campo de búsqueda de arriba.
+3. Elija un tipo de negocio en la línea de debajo, o deje **Todos los tipos**. Al final de la línea de encima, **Guardados** muestra solo los lugares que ha guardado, y **Filtros** acota por instalaciones y accesibilidad.
+4. Alterne entre **Lista** y **Mapa**.
+5. Toque un lugar para leer su página pública. En una pantalla ancha se abre junto a la lista. Las acciones disponibles dependen de lo que admita el negocio; **Pedir unirme** solicita la adhesión y **Entrar** abre un negocio al que ya pertenece.
 
-Las tarjetas muestran equipamientos, accesibilidad y horarios habituales publicados, junto a la imagen, el lugar y el tipo de negocio. La página agrupa esos mismos datos, el resumen, la información adicional y las opciones de contacto. **No publicado** significa desconocido: no indica que falte un equipamiento ni que el lugar sea inaccesible. Los horarios usan la zona horaria del negocio y no garantizan disponibilidad actual. Si falla la actualización, un aviso identifica los datos conservados y **Reintentar** consulta de nuevo la misma fuente.
+Un lugar muestra su imagen, su ubicación y su tipo de negocio. Su página agrupa los datos publicados: el resumen, los equipamientos, la accesibilidad, los horarios habituales, la información adicional y las opciones de contacto. **No publicado** significa desconocido: no indica que falte un equipamiento ni que el lugar sea inaccesible. Los horarios usan la zona horaria del negocio y no garantizan disponibilidad actual. Si falla la actualización, un aviso identifica los datos conservados y **Reintentar** consulta de nuevo la misma fuente.
 
-**Filtros** acota Discover según lo que publican las empresas: instalaciones y accesibilidad, junto con el tipo de empresa y las palabras escritas. Elija los datos que necesita; una empresa solo aparece si los publica todos. Una empresa que no publica nada sobre un dato no aparece para él, porque lo no publicado es desconocido. Si un directorio no puede filtrar por estos datos, un aviso dice que no se le ha preguntado: sus empresas faltan en el resultado, no están ausentes de él. Su búsqueda, sus filtros y su selección se conservan al abrir una página y volver, o al cambiar de pestaña y regresar.
+**Filtros** acota Descubrir según lo que publican los negocios: instalaciones y accesibilidad, junto con el tipo de negocio y las palabras escritas. Elija los datos que necesita; un negocio solo aparece si los publica todos. Un negocio que no publica nada sobre un dato no aparece para él, porque lo no publicado es desconocido. Si un directorio no puede filtrar por estos datos, un aviso dice que no se le ha preguntado: sus negocios faltan en el resultado, no están ausentes de él. Su búsqueda, sus filtros y su selección se conservan al abrir una página y volver, o al pasar a otra página de Yo y regresar.
 
 **Conviene saber**
 
-- Solo se muestran los espacios que han decidido ser visibles. En la demo, el mapa muestra el espacio de demostración y dos vecinos inventados; sus páginas, una solicitud para unirse y un mensaje a sus anfitriones se quedan dentro de la demo.
+- Solo se muestran los negocios que han decidido ser visibles. En la demo, el mapa muestra el espacio de demostración y dos vecinos inventados; sus páginas, una solicitud para unirse y un mensaje a sus anfitriones se quedan dentro de la demo.
 - Puede mirar sin una cuenta; para unirse hace falta una.
 
 **Véase también:** [Unirse a un espacio](help:user.start.join)
 
-### Yo: su inicio y sus espacios
+### Yo: su día y sus lugares
 
 **Público:** Todos
 
-Usted quiere un único lugar que muestre quién es y todos los espacios a los que pertenece. **Yo** es solo suyo y nunca adopta los colores de un espacio. Bajo su nombre, **Mis espacios** muestra cada espacio como una tarjeta.
+Usted quiere ver en un solo sitio qué viene después, qué le espera y qué debe, en todos los negocios a los que pertenece. **Yo** es solo suyo. Nunca adopta el aspecto de un negocio; cada negocio conserva el mismo color en todas las páginas de Yo.
 
 ![](assets/help/images/user-me-home.es.b8fa17aa9.jpg)
 
 **Pasos**
 
-1. Abra [Yo](app:/me). Si debe dinero en algún sitio, una tarjeta en la parte superior dice **Por pagar** y abre sus finanzas.
-2. Busque su espacio en **Mis espacios**. Un espacio real tiene un botón **Abrir espacio**; un espacio con gemelo de prueba tiene además **Espacio de prueba**.
-3. Toque el botón para entrar. La pantalla se llena con el color, el motivo y el logotipo del espacio, y después el espacio se abre.
-4. Toque **Unirse con un código** o **Crear un negocio**, debajo de la lista, para añadir otro.
+1. Abra [Yo](app:/me). Empieza en **Hoy**. **A continuación** muestra la reserva o la clase que viene primero, con el color del negocio, y debajo las clases en las que está en lista de espera.
+2. Lea **Le espera**: las facturas por pagar, las solicitudes pendientes y los mensajes sin leer, cada uno con el botón que lo resuelve. **Dinero** suma lo que tiene que pagar, con un total por moneda; **Mis finanzas** lo detalla.
+3. Abra [Mis lugares](app:/me/spaces) para entrar en un negocio. Toque **Abrir**, o **Abrir el negocio de prueba** para practicar en su lado de prueba. La pantalla se llena con el color, el motivo y el logotipo del negocio, y después el negocio se abre.
+4. Para añadir un lugar, elija **Unirse con un código** arriba, o **Crear un negocio** en el menú de los tres puntos.
 
 ![](assets/help/images/user-me-home--card.es.b8fa17aa9.jpg)
 
+**Yo** tiene cinco páginas: **Hoy**, **Calendario**, **Mis lugares**, **Mensajes** y **Descubrir**. Lo que le concierne como persona está detrás de su foto, en **Su cuenta**: **Mis datos**, **Privacidad y cuenta**, y **Ayuda y asistente**. Todas las páginas están hechas igual: arriba, el nombre de la página y sus botones; debajo, una o dos líneas que acotan lo que ve; y después, las entradas. Toque una entrada para leerla. En una pantalla ancha se abre junto a la página; en un teléfono, encima de ella.
+
 **Conviene saber**
 
-- El pequeño reloj de un botón marca el lado que usó por última vez.
-- El pequeño número de un botón cuenta lo que le espera allí, sumando el espacio real y su gemelo de prueba. Mantenga pulsado el botón para leer la frase completa.
-- El motivo del borde izquierdo de la tarjeta es la identidad propia del espacio. Si las animaciones están desactivadas, el espacio simplemente se abre.
-- Un espacio que sigue **Pendiente de aprobación** muestra eso en lugar de su rol.
-- Un espacio que vive en otro servidor muestra **Abrir en** ese servidor; al abrirlo se cambia de servidor y se le pide iniciar sesión allí.
-- **A continuación** muestra también una clase reservada, no solo una plaza. Mientras el negocio abre el registro, **Registrarse** registra su llegada a la clase; si lo rechaza (demasiado pronto, o el equipo le marcó como no presentado), el mensaje dice por qué.
+- Mientras un negocio tiene abierto el registro, **Registrarse** aparece junto a la reserva o la clase en **A continuación**. Si el negocio lo rechaza (demasiado pronto, o el equipo le marcó como no presentado), el mensaje dice por qué.
 - Si pertenece a varios negocios, **Le espera** nombra también cada uno en el que algo le espera: cuántas cosas hay por decidir y desde cuándo. **Abrir** lleva a la lista de ese negocio. Un negocio de prueba lo indica y va al final.
+- El número junto a un lugar cuenta lo que le espera allí. Un lugar donde su solicitud sigue abierta muestra **Solicitud enviada · esperando respuesta** en vez de su rol.
+- Un lugar que está en otro servidor aparece bajo el nombre de ese servidor y se abre allí, con la cuenta que usted tiene en él.
 
-**Véase también:** [Mantener sus espacios en orden](help:user.me.organise) · [Perfiles: una cuenta, varios espacios](help:user.profile.profiles)
+**Véase también:** [Mantener sus lugares en orden](help:user.me.organise) · [Perfiles: una cuenta, varios espacios](help:user.profile.profiles)
 
-### Mantener sus espacios en orden
+### Mantener sus lugares en orden
 
 **Público:** Todos
 
-Usted pertenece a varios espacios y quiere su propio orden. Los corazones, los grupos, las estrellas y el orden son suyos y se quedan en este dispositivo.
+Usted pertenece a varios negocios y quiere su propio orden. Los corazones, los grupos, las estrellas y el orden son solo suyos: ningún negocio los ve.
 
 ![](assets/help/images/user-me-organise.es.b8fa17aa9.jpg)
 
 **Pasos**
 
-1. En [Yo](app:/me), toque los tres puntos de la tarjeta de un espacio.
-2. Elija **Añadir a favoritos**: el espacio pasa a **Favoritos** y muestra un corazón.
-3. Elija **Mover a un grupo…** para archivarlo en otro grupo, o toque el botón de la carpeta sobre la lista para **Nuevo grupo**.
-4. Toque una de las cinco estrellas para valorar el espacio, o **Sin valoración** para borrarla.
-5. Escriba en **Buscar mis espacios** para filtrar y use el botón de orden para elegir **Mi orden**, **Usados recientemente**, **Mejor valorados** o **A–Z**.
+1. Abra [Mis lugares](app:/me/spaces) y toque los tres puntos de un lugar.
+2. Elija **Añadir a favoritos**: el lugar pasa a **Favoritos**, al principio de la lista.
+3. Elija **Mover a un grupo…** para archivarlo en otro grupo. **Nuevo grupo** también está ahí, y en el menú de los tres puntos de la parte superior de la página.
+4. Elija **Mi valoración** y dé de una a cinco estrellas, o **Sin valoración** para borrarlas.
+5. Escriba en **Buscar mis lugares** para encontrar uno. El botón de orden ofrece **Mi orden**, **Usados recientemente**, **Mejor valorados** y **A–Z**; con **Todos**, **Activos**, **Solicitudes y visitas** y **Pasados** elige cuáles ve.
 
 ![](assets/help/images/user-me-organise--favourite.es.b8fa17aa9.jpg)
 
 **Conviene saber**
 
-- Mientras no haya movido ninguna tarjeta, los espacios usados en último lugar van primero. Su primer movimiento conserva el orden que ve y lo convierte en **Mi orden**.
-- En **Mi orden**, mantenga pulsada una tarjeta durante un segundo para arrastrarla, o use **Subir** y **Bajar**.
+- Mientras no mueva usted ningún lugar, la lista muestra primero los que usó más recientemente. Su primer movimiento conserva el orden que ve y lo convierte en **Mi orden**.
+- En **Mi orden**, mantenga pulsado un lugar durante un segundo para arrastrarlo, o use **Subir** y **Bajar** en su menú.
 - Toque el nombre de un grupo para plegarlo. Los grupos que haya creado pueden renombrarse o eliminarse desde su menú; **Favoritos** y **Otros** siempre están ahí.
-- **Salir de este espacio** está en el mismo menú. Usted deja de ser miembro; las reservas, las facturas y los mensajes se quedan en el espacio. Los propietarios transmiten antes el espacio.
-- **Gestionar mis espacios**, al final, abre la lista de perfiles.
+- **Salir de este lugar** está al final del menú de cada lugar. Usted deja de ser miembro; las reservas, las facturas y los mensajes se quedan en el negocio. Los propietarios transmiten antes el negocio.
 
 **Véase también:** [Perfiles: una cuenta, varios espacios](help:user.profile.profiles) · [Borrar mis datos](help:user.privacy.erase)
 
@@ -410,29 +409,29 @@ Usted pertenece a varios espacios y quiere su propio orden. Los corazones, los g
 
 **Público:** Todos
 
-Un solo calendario reúne las fechas de todas las empresas con las que está vinculado: sus reservas y las clases a las que asiste o que imparte, las solicitudes pendientes y las decisiones tomadas, y las facturas y recordatorios que una empresa le ha enviado, aunque no sea miembro. Siempre está ahí. Si no lo usa, ocúltelo para usted en **Yo** → **Preferencias**: en el mismo lugar se ocultan **Reuniones compartidas**, **Exportación y suscripción del calendario**, **Descubrir** y **Mensajes**. Una función oculta desaparece de su menú y sus páginas en todos sus dispositivos y vuelve tal como estaba cuando la muestra de nuevo. **Inicio**, sus espacios y **Mis datos**, donde están las facturas recibidas, siempre permanecen.
+Un solo calendario reúne las fechas de todas las empresas con las que está vinculado: sus reservas y las clases a las que asiste o que imparte, las solicitudes pendientes y las decisiones tomadas, y las facturas y recordatorios que una empresa le ha enviado, aunque no sea miembro. Siempre está ahí. Si no lo usa, ocúltelo para usted en [Privacidad y cuenta](app:/me/account), en **Lo que muestra Yo**: en el mismo lugar se ocultan **Reuniones compartidas**, **Exportación y suscripción del calendario**, **Descubrir** y **Mensajes**. Una función oculta desaparece de su menú y sus páginas en todos sus dispositivos y vuelve tal como estaba cuando la muestra de nuevo. **Hoy**, **Mis lugares** y **Mis datos**, donde están las facturas recibidas, siempre permanecen.
 
 [Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-calendar) · Sam reserva un escritorio a las 9:00 e imparte yoga a las 18:00. Compara su calendario con la reserva que ve North Desk.
 
 **Pasos**
 
-1. En Yo, abra el menú y elija **Calendario** (también en **Avanzado** en Yo › Yo).
+1. En Yo, abra el [Calendario](app:/me/calendar).
 2. Elija **Día**, **3 días**, **Semana** o **Mes**, como **Calendario** o como **Lista**, y avance con las flechas o **Hoy**.
 3. Cada fecha nombra su empresa, con el color de esta. Una reunión que usted aún no ha respondido lleva **Aún sin confirmar**, una anulada **Cancelado**.
-4. Afine con **Empresa** (o **Todas las empresas**) y con **Reservas y presencia**, **Avisos y mensajes** o **Finanzas**.
+4. Acote las fechas a un negocio (o **Todos los negocios**) y con **Reservas y presencia**, **Avisos y mensajes** o **Finanzas**.
 5. Toque una fecha para leer su empresa, su hora y, para un documento recibido, su número y su importe, y ábrala desde allí: en su empresa, o en **Mis finanzas** cuando se la envió otra empresa.
 
 Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase que organiza**. En una empresa cuyos proyectos puede leer, aparecen también sus fechas: el trabajo con hora, a esa hora; el demás trabajo y el primer y el último día de un proyecto, al principio del día, como **Todo el día**, **Primer día** o **Último día**. Cada una indica el título y la empresa, nunca un importe ni un cliente. **Proyectos** limita el calendario a ellas, y al abrir una se llega al proyecto en su empresa. La dirección de su calendario transmite esos días como fechas sin hora, y los omite mientras solo muestra cuándo está ocupado.
 
 **Mover una reunión.** Arrastre una reunión que usted organiza a su nueva hora, o tire de su final; se pregunta de nuevo a cada invitado. En el teléfono, manténgala pulsada hasta que se levante y muévala después. Cualquier otra fecha se mueve en su empresa. Con el teclado, T va a hoy, D, W y M eligen el día, la semana y el mes, y A la lista; las flechas van de fecha en fecha e Intro abre una.
 
-**Su calendario en otro lugar.** El botón de descarga de arriba guarda las fechas en pantalla como un archivo de calendario (.ics) que Outlook, Calendario de Apple o Google Calendar importan, cada fecha completa. Para mantener otro calendario al día, toque **Suscribirse desde otro calendario** y **Crear mi dirección**: muestra **Solo horas ocupadas** (cuándo está ocupado, con la palabra «Ocupado», y nada más), salvo que elija **Cada fecha completa**. La dirección se muestra una sola vez: **Copiar la dirección** y añádala como suscripción en su otro calendario. Sigue lo que cambia aquí. **Nueva dirección** la sustituye (la actual deja de funcionar) y **Eliminar la dirección** la termina. Pasar una dirección en uso a todos los detalles, crear una dirección nueva o eliminarla pide confirmación antes, diciendo qué cambia.
+**Su calendario en otro lugar.** **Guardar como archivo de calendario**, en el menú de los tres puntos de arriba, guarda las fechas en pantalla como un archivo de calendario (.ics) que Outlook, Calendario de Apple o Google Calendar importan, cada fecha completa. Para mantener otro calendario al día, elija allí **Suscribirse desde otro calendario** y toque **Crear mi dirección**: muestra **Solo horas ocupadas** (cuándo está ocupado, con la palabra «Ocupado», y nada más), salvo que elija **Cada fecha completa**. La dirección se muestra una sola vez: **Copiar la dirección** y añádala como suscripción en su otro calendario. Sigue lo que cambia aquí. **Nueva dirección** la sustituye (la actual deja de funcionar) y **Eliminar la dirección** la termina. Pasar una dirección en uso a todos los detalles, crear una dirección nueva o eliminarla pide confirmación antes, diciendo qué cambia.
 
-**Reuniones.** Para reunirse con personas fuera de cualquier negocio, toque **Nueva reunión** (el icono de personas arriba): indique **Qué**, el **Día**, cuándo **Empieza** y **Termina**, **Dónde** o un **Enlace para unirse** (una dirección que empieza por https://), una **Nota**, e **Invitar a personas**. Puede invitar a las personas con quienes comparte un negocio y que lo permiten. La reunión entra en el calendario de cada invitado, que la abre para **Aceptar** o **Rechazar**; una reunión rechazada sale de su calendario. Abra una reunión que organiza para ver la respuesta de cada invitado, para **Cambiar la reunión** (una nueva hora pregunta de nuevo a cada invitado) o para **Cancelarla**: sigue en el calendario de cada invitado, marcada **Cancelada**, hasta que el invitado la rechace. Un invitado ve a los demás invitados cuyo nombre puede ver, y solo el número de los demás. Su dirección de suscripción lleva las reuniones que organiza o ha aceptado. Una reunión que pasa de medianoche o dura varios días termina el día elegido en **Termina el**, una semana como máximo.
+**Reuniones.** Para reunirse con personas fuera de cualquier negocio, toque **Nueva reunión** arriba: indique **Qué**, el **Día**, cuándo **Empieza** y **Termina**, **Dónde** o un **Enlace para unirse** (una dirección que empieza por https://), una **Nota**, e **Invitar a personas**. Puede invitar a las personas con quienes comparte un negocio y que lo permiten. La reunión entra en el calendario de cada invitado, que la abre para **Aceptar** o **Rechazar**; una reunión rechazada sale de su calendario. Abra una reunión que organiza para ver la respuesta de cada invitado, para **Cambiar la reunión** (una nueva hora pregunta de nuevo a cada invitado) o para **Cancelarla**: sigue en el calendario de cada invitado, marcada **Cancelada**, hasta que el invitado la rechace. Un invitado ve a los demás invitados cuyo nombre puede ver, y solo el número de los demás. Su dirección de suscripción lleva las reuniones que organiza o ha aceptado. Una reunión que pasa de medianoche o dura varios días termina el día elegido en **Termina el**, una semana como máximo.
 
 **Clases.** En Yo › **Descubrir**, **Clases** muestra las clases que puede reservar, una semana cada vez, como **Lista** o como **Calendario**. **Filtros** las reduce a una clase, un profesional o un nivel, cuando hay donde elegir. **Reservar** reserva su plaza al instante; la confirmación nombra el negocio, la hora en la zona horaria de ese negocio y hasta cuándo la cancelación es gratuita, y **Añadir a mi calendario** guarda la clase como archivo de calendario. Toque una clase para leerlo todo sobre ella y para guardarla de nuevo. **Cancelar la reserva** dice primero qué clase, en qué negocio y cuándo.
 
-**Sus clases en su lista.** En **Mis datos** › **Reservas**, sus clases aparecen bajo sus reservas de plazas, en **Clases**, con las mismas pestañas **Próximas**, **Pasadas** y **Canceladas**, el mismo periodo y el mismo filtro por negocio. Cada clase muestra su día y sus horas en la zona horaria de su negocio, quién la imparte, dónde, y en qué punto está usted: reservada (con hasta cuándo la cancelación es gratuita), su número en la lista de espera, una plaza guardada para usted hasta una hora, **Asistida** o **Perdida**. **Cancelar la reserva**, **Renunciar** y **Aceptar la plaza** actúan en el negocio del que se leyó la clase, tras decir qué clase, en qué negocio y cuándo; **Mantener mi plaza** no cambia nada. Si el negocio lo rechaza, la clase dice por qué con **Reintentar**; si la respuesta no llegó, **Enviar de nuevo** envía la misma solicitud, nunca una segunda reserva. Un negocio cuyas clases no se han podido leer lo dice con **Reintentar**. Con un lector de pantalla, cada botón nombra su clase, su día, su hora y su negocio.
+**Sus clases en su lista.** En [Mis datos](app:/me/data?view=reservations) › **Reservas**, sus clases aparecen bajo sus reservas de plazas, en **Clases**. **Próximas**, **Pasadas** y **Canceladas**, el periodo y el negocio acotan unas y otras. Cada clase muestra su día y sus horas en la zona horaria de su negocio, quién la imparte, dónde, y en qué punto está usted: reservada (con hasta cuándo la cancelación es gratuita), su número en la lista de espera, una plaza guardada para usted hasta una hora, **Asistida** o **Perdida**. Toque una clase para leerla y para usar **Cancelar la reserva** o **Renunciar**; **Aceptar la plaza** está en la propia clase. Cada uno de estos botones actúa en el negocio del que se leyó la clase, tras decir qué clase, en qué negocio y cuándo; **Mantener mi plaza** no cambia nada. Si el negocio lo rechaza, la clase dice por qué con **Reintentar**; si la respuesta no llegó, **Enviar de nuevo** envía la misma solicitud, nunca una segunda reserva. Un negocio cuyas clases no se han podido leer lo dice con **Reintentar**. Con un lector de pantalla, cada botón nombra su clase, su día, su hora y su negocio.
 
 **Conviene saber**
 
@@ -441,7 +440,7 @@ Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase
 - Un asistente que actúa por usted no puede crear, cambiar ni responder a una reunión.
 - Si las fechas no pueden leerse, el calendario lo dice y ofrece **Reintentar**.
 
-**Véase también:** [Mantener sus espacios en orden](help:user.me.organise)
+**Véase también:** [Mantener sus lugares en orden](help:user.me.organise)
 
 ### Ausencias
 
@@ -449,7 +448,7 @@ Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase
 
 **Pasos**
 
-1. En **Yo**, abra el **Calendario** y toque **Ausencias** arriba. Quien da clases encuentra lo mismo en la semana de la página de asistencia.
+1. En **Yo**, abra el [Calendario](app:/me/calendar), toque los tres puntos de arriba y elija **Ausencias**. Quien da clases encuentra lo mismo en la semana de la página de asistencia.
 2. Toque **Pedir una ausencia**, elija los días, o la mañana o la tarde de un día, y un motivo. Envíe la petición.
 3. Si no puede venir ahora, toque **Avisar de que falto desde ahora**. Vale enseguida y no tiene final hasta que toque **He vuelto**.
 4. Lea cómo está cada petición. **Prolongar la ausencia** pide más días, **Retirar** anula lo que no ha empezado.
@@ -469,7 +468,7 @@ Un profesional independiente lee aquí lo que le han reportado sus sesiones de u
 
 **Pasos**
 
-1. En **Yo**, abra el **Calendario** y toque **Mis honorarios** arriba. El botón aparece cuando se confirma una liquidación con sus sesiones.
+1. En **Yo**, abra el [Calendario](app:/me/calendar), toque los tres puntos de arriba y elija **Mis honorarios**. La opción aparece cuando se confirma una liquidación con sus sesiones.
 2. Lea cada mes, el más reciente primero: cada sesión con su día, servicio, minutos, asistencia, tarifa y honorarios, y el total. Una sesión anulada figura a 0. Los ajustes y las correcciones indican a qué se deben.
 
 **Conviene saber**
@@ -487,11 +486,11 @@ Una cuenta puede pertenecer a muchos espacios. Cada espacio le da allí un perfi
 
 **Pasos**
 
-1. Abra [Perfiles](app:/profiles), o toque **Gestionar mis espacios** en [Yo](app:/me).
+1. Abra [Perfiles](app:/profiles), o elija **Gestionar los negocios de este servidor** en el menú de los tres puntos de [Mis lugares](app:/me/spaces).
 2. Lea cada fila: el nombre del espacio, su rol allí y el entorno en el que está.
 3. Toque una fila para cambiar a ese perfil. La marca de verificación indica el **Perfil activo**. La próxima vez la app se abrirá con él, en todos sus dispositivos.
 4. Para fijar un perfil como predeterminado sin cambiar a él, toque la estrella (**Usar como predeterminado al iniciar**); un segundo toque lo quita.
-5. Toque **Añadir un perfil** para unirse a un espacio más o crear uno.
+5. Para añadir otro, únase a un negocio o cree uno desde [Mis lugares](app:/me/spaces).
 
 **Conviene saber**
 
@@ -499,7 +498,7 @@ Una cuenta puede pertenecer a muchos espacios. Cada espacio le da allí un perfi
 - Todo lo que ve en la app pertenece al espacio activo.
 - Su cuenta, su foto y su idioma no forman parte de un perfil: están en Yo y son los mismos en todas partes.
 
-**Véase también:** [Yo: su inicio y sus espacios](help:user.me.home) · [Unirse a un espacio](help:user.start.join)
+**Véase también:** [Yo: su día y sus lugares](help:user.me.home) · [Unirse a un espacio](help:user.start.join)
 
 ### Orientarse en la app
 
@@ -523,7 +522,7 @@ Usted está en un espacio y quiere llegar a una pantalla. Todo está en un únic
 
 - Los destinos aparecen y desaparecen según las funciones que el propietario haya activado y según su rol. Un miembro sin más no ve ninguno de los grupos de administración.
 - El menú y la barra empiezan por sus actividades principales, en el orden en que trabaja su rol: un miembro empieza por **Reservar**, luego el **Calendario** y las clases; el equipo empieza por el **Calendario**, luego **Reservar**, las clases y la caja; los propietarios empiezan por el resumen. Donde el menú muestra también **Clases y citas**, las clases que se reservan se llaman **Reservar una clase**: la página lleva ese nombre y es la primera página del grupo, así que su ruta se lee **Clases y citas › Reservar una clase**. Con **Actividad principal primero** activada, la empresa elige en la configuración cuál va primero para su equipo y para sus miembros.
-- Un negocio se abre en la primera de estas actividades, entre por donde entre: desde **Me**, desde **Mis negocios**, después de crearlo o de unirse a él, o al iniciar la aplicación. Quien dirige un negocio con el resumen activado empieza por el resumen; sin él, por la siguiente actividad que tenga el negocio. Un enlace que usted abre va primero, igual que la última página que dejó en este dispositivo.
+- Un negocio se abre en la primera de estas actividades, entre por donde entre: desde **Yo**, desde **Mis negocios**, después de crearlo o de unirse a él, o al iniciar la aplicación. Quien dirige un negocio con el resumen activado empieza por el resumen; sin él, por la siguiente actividad que tenga el negocio. Un enlace que usted abre va primero, igual que la última página que dejó en este dispositivo.
 - Si su espacio tiene activados los Eventos, **Eventos**, arriba a la derecha (el icono de bandeja con un contador), reúne lo ocurrido y lo que espera su decisión; cuando el Calendario contiene las alertas, use su vista **Alertas**. **Escanear un código de espacio** y **Editar espacio** aparecen en la pantalla Reservar cuando puede usarlos.
 - En una ventana ancha, el menú permanece abierto como barra lateral. Una ventana estrecha o un texto ampliado usan el menú ☰.
 - En las apps para teléfonos y ordenadores, [Estilo de navegación](help:user.profile.settings.navigation) en Ajustes le permite elegir la barra inferior clásica con el botón redondo **Reservar**. Deslice esa barra hacia abajo para una vista de pantalla completa; deslice hacia arriba, o mantenga pulsado el botón **Reservar**, para recuperarla. Un navegador usa siempre el menú.
@@ -532,7 +531,7 @@ Usted está en un espacio y quiere llegar a una pantalla. Todo está en un únic
 
 ![](assets/help/images/user-start-navigation--sidebar.es.b5d6c3db6.jpg)
 
-**Véase también:** [Estilo de navegación](help:user.profile.settings.navigation) · [Yo: su inicio y sus espacios](help:user.me.home)
+**Véase también:** [Estilo de navegación](help:user.profile.settings.navigation) · [Yo: su día y sus lugares](help:user.me.home)
 
 ### El resumen del espacio
 
@@ -553,7 +552,7 @@ Abre el espacio y quiere ver primero lo que le espera, y después las cifras que
 
 **Conviene saber**
 
-- En un negocio sin lugares, la página empieza por **Su negocio**: **Facturar a un cliente**, **Presupuestos**, **Clientes**, **Facturas** y **Me**, cada uno solo cuando su función está activada y su rol puede usarla.
+- En un negocio sin lugares, la página empieza por **Su negocio**: **Facturar a un cliente**, **Presupuestos**, **Clientes**, **Facturas** y **Yo**, cada uno solo cuando su función está activada y su rol puede usarla.
 - Solo ve las cifras que su rol puede leer. Una cifra que no se pudo leer lo dice y ofrece **Reintentar**; una que el espacio no puede conocer muestra **No disponible**. Ninguna de las dos es nunca cero.
 - Las cuatro primeras dependen del tipo de negocio elegido:
   - Estudio: **Plazas reservadas en los próximos días**, **Bonos que terminan pronto**, **Facturado**, **Pendiente de cobro**.
@@ -600,20 +599,41 @@ Usted abre un espacio y no sabe por dónde empezar. La tarjeta **Primeros pasos*
 
 **Público:** Propietario
 
-Configure su negocio directamente en DesKilo. La guía de configuración se adapta al tipo de negocio, a las funciones elegidas y a los ajustes guardados.
+La guía de configuración lleva su empresa a su primer objetivo: la primera factura, la primera reserva o la primera cuota de socio. Antes hay dos pasos como máximo. Todo lo demás puede esperar.
+
+![](assets/help/images/user-start-guide-goal.es.b52c27427.jpg)
+
+![](assets/help/images/user-start-guide-goal--wide.es.b52c27427.jpg)
 
 **Pasos**
 
-1. Cree o abra su espacio en la aplicación.
-2. Abra la guía de configuración desde el menú del espacio.
-3. Elija el objetivo que le corresponde y revise las tareas necesarias.
-4. Siga la acción recomendada para configurar los ajustes correspondientes y guárdelos.
-5. Revise el estado de preparación y resuelva las tareas bloqueadas o sin verificar antes de empezar a operar de verdad.
+1. Cree o abra su empresa en la aplicación.
+2. Abra **Configurar el espacio** > **Configurar el espacio**. El título nombra su primer objetivo y debajo se lee hasta dónde ha llegado: «0 de 2 hechos».
+3. El siguiente paso está en una tarjeta. Toque **Continuar**, rellene la página y guarde.
+4. Donde la tarjeta muestra **Valores habituales**, la aplicación ha elegido lo que toma la mayoría de las empresas de su tipo. Toque **Conservar** para aceptar o **Cambiar** para poner los suyos.
+5. Haga el otro paso del objetivo. La línea dice ahora «1 de 2 hechos».
+6. Cuando la tarjeta diga **Todo está listo**, toque su botón: abre una factura nueva, el calendario, el plano o las cuotas.
+
+*El primer objetivo de cada tipo de negocio*
+
+| Tipo de negocio | Primer objetivo | Sus pasos |
+|---|---|---|
+| **Espacio de coworking** | Reciba la primera reserva | **Puestos en el plano** · **Precios y planes** |
+| **Estudio** | Reciba la primera reserva | **Clases y citas** · **Horario semanal** |
+| **Consulta** · **Salón** | Reciba la primera reserva | **Clases y citas** · **Profesores y horarios** |
+| **Tienda** · **Profesional independiente** · **Empresa de servicios** | Envíe su primera factura | **Identidad legal** · **Cómo le pagan** |
+| **Asociación** | Cobre la primera cuota de socio | **Precios y planes** · **Invitar a miembros** |
 
 **Conviene saber**
 
-- El progreso refleja la configuración guardada, no la simple visita a una tarea.
-- Las tareas dependen del tipo de negocio, los procesos activados y los permisos.
+- Un paso que espera a otro dice a cuál. Si una función está desactivada, sus pasos desaparecen y ocupa su lugar el siguiente objetivo que encaja con su empresa.
+- **Más tarde** contiene los pasos que pueden esperar y **Hecho**, los terminados. Ambos están plegados; el número tras el nombre dice cuántos hay.
+- Después de **Conservar**, **Deshacer** retira su sí hasta que cierre la aplicación.
+- Una vez alcanzado el objetivo, el título desaparece. Los pasos de **Más tarde** siguen ahí para cuando los necesite.
+- Abrir un paso no lo termina. Lo que usted guarda, sí.
+- Debajo de la lista, **Lo que hace su empresa** cambia las funciones que usa, y **Revisar y abrir** muestra qué está listo, qué queda por hacer y qué es público. **Ajustes avanzados** está plegado debajo.
+- En un teléfono, una barra al pie lleva de vuelta a la guía y al paso siguiente. En una ventana ancha, la lista permanece junto a la página del paso.
+- Cuando elige el país, en **Nombre, país y zona horaria** o para otra empresa, una frase dice si las facturas, las facturas electrónicas y la declaración de IVA están listas allí. **Más** abre los detalles.
 - La guía de puesta en marcha en línea es documentación, no un formulario de configuración aparte.
 
 **Véase también:** [Crear un espacio](help:user.start.create) · [Importar el espacio (XML)](help:user.workspace.export.space-import)
@@ -1587,24 +1607,24 @@ Usted quiere que los administradores eliminen sus propias reservas sin esperar.
 
 **Público:** Todos
 
-Usted quiere todas sus conversaciones en una sola lista, sea cual sea el espacio o el servidor al que pertenezcan.
+Usted quiere todas sus conversaciones en una sola lista, sea cual sea el negocio o el servidor al que pertenezcan.
 
 ![](assets/help/images/user-collaborate-messages.es.b8fa17aa9.jpg)
 
 **Pasos**
 
-1. Abra [Mensajes](app:/me?tab=messages) en Yo.
-2. Lea cada fila: el título, el contexto (por ejemplo «En» un espacio, «De persona a persona», «Grupo»), el último mensaje y el contador de no leídos.
-3. Filtre con **Todos**, **No leídos** o **Archivados**, abra **Destacados** para los mensajes que ha destacado, o toque la lupa para buscar.
-4. Mantenga pulsada una fila para **Fijar arriba**, **Silenciar notificaciones**, **Marcar como no leído** o **Archivar**.
-5. Toque una fila para abrir la conversación.
+1. Abra [Mensajes](app:/me/messages) en Yo.
+2. Lea cada línea: con quién habla, a qué pertenece la conversación (un negocio con su color, «De persona a persona» o «Grupo»), el último mensaje y el contador de no leídos. Primero va lo que ha fijado; después, **Hoy**, **Ayer** y **Antes**.
+3. Acote la lista con **Todos**, **No leídos** o **Archivados**, a un solo negocio o a **De persona a persona**. Escriba en **Buscar** para encontrar una conversación o palabras de un mensaje.
+4. Mantenga pulsada una línea, o haga clic en ella con el botón derecho del ratón, para **Fijar arriba**, **Silenciar notificaciones**, **Marcar como no leído** o **Archivar**.
+5. Toque una línea para abrir la conversación. En una pantalla ancha se abre junto a la lista. Mantenga pulsado un mensaje para **Destacar**, **Reenviar** o copiarlo, y para **Editar** o eliminar los suyos.
 
 **Conviene saber**
 
+- **Destacados**, en el menú de los tres puntos de arriba, enumera los mensajes que ha destacado.
 - Las conversaciones de sus otros servidores conectados aparecen en la misma lista, con el servidor indicado.
-- Solo las personas de una conversación pueden abrirla; los propietarios y administradores de un espacio no pueden leerla. Los mensajes no están cifrados de extremo a extremo: quien gestiona el servidor donde vive una conversación puede acceder a ella técnicamente. Vea [Sus datos, sus derechos](help:user.privacy.consent).
-- Un mensaje que ha escrito muestra una marca cuando se entrega y una doble marca azul cuando se lee.
-- Una conversación archivada conserva su historial. Una silenciada permanece callada, pero se sigue contando.
+- Solo las personas de una conversación pueden abrirla; los propietarios y administradores de un negocio no pueden leerla. Los mensajes no están cifrados de extremo a extremo: quien gestiona el servidor donde vive una conversación puede acceder a ella técnicamente. Vea [Sus datos, sus derechos](help:user.privacy.consent).
+- Un mensaje que ha escrito muestra una marca cuando se entrega y una doble marca de color cuando se lee. Una conversación archivada conserva su historial. Una silenciada permanece callada, pero se sigue contando.
 - Desde el espacio, **Abrir mi mensajería** (en Avisos) conduce hasta aquí.
 
 **Véase también:** [Escribir a un miembro](help:user.collaborate.contact) · [Iniciar una conversación o un grupo](help:user.collaborate.messages-new)
@@ -1619,10 +1639,10 @@ Usted quiere escribir a alguien nuevo, o a varias personas a la vez.
 
 **Pasos**
 
-1. En [Mensajes](app:/me?tab=messages), toque **Nueva conversación**.
-2. Escriba un nombre bajo **Buscar personas disponibles** y toque la lupa.
-3. Toque a la persona; se abre el chat.
-4. Para un grupo, toque en su lugar **Nuevo grupo**, póngale un **Nombre del grupo**, **Añadir personas** y toque **Crear grupo**.
+1. En [Mensajes](app:/me/messages), toque **Nueva conversación**.
+2. Escriba un nombre: las personas aparecen desde la primera letra.
+3. Toque a la persona; se abre la conversación.
+4. Para un grupo, elija **Nuevo grupo** en el menú de los tres puntos de arriba, póngale un **Nombre del grupo**, **Añadir personas** y toque **Crear grupo**.
 
 ![](assets/help/images/user-collaborate-messages-group.es.b8fa17aa9.jpg)
 
@@ -1644,14 +1664,14 @@ Alguien de quien usted no eligió recibir noticias le ha escrito, y usted decide
 
 **Pasos**
 
-1. Abra [Mensajes](app:/me?tab=messages). Una tarjeta **Solicitudes de mensaje** aparece sobre sus conversaciones cuando hay alguna.
+1. Abra [Mensajes](app:/me/messages). **Solicitudes de mensaje** aparece sobre sus conversaciones cuando hay alguna.
 2. Lea el primer mensaje.
 3. Toque **Aceptar** para convertirlo en una conversación, **Ignorar** para ocultarlo o **Bloquear** para cortar todo contacto.
 
 **Conviene saber**
 
-- La tarjeta lo dice claramente: estas personas están fuera de aquellas por las que usted eligió ser localizable, y no se les informa de lo que usted decida.
-- Quién puede escribirle primero se fija en Yo, en **Quién puede iniciar una conversación conmigo**.
+- La página lo dice claramente: estas personas están fuera de aquellas por las que usted eligió ser localizable, y no se les informa de lo que usted decida.
+- Quién puede escribirle primero se fija en [Privacidad y cuenta](app:/me/account), en **Quién puede iniciar una conversación conmigo**.
 
 **Véase también:** [Bloquear a alguien](help:user.collaborate.block) · [Quién puede ver mis datos](help:user.privacy.visibility)
 
@@ -1667,7 +1687,7 @@ Usted quiere que una persona deje de verle y de escribirle.
 
 1. Toque **Bloquear** en una solicitud de mensaje, o **Bloquear a esta persona** en una conversación.
 2. Confirme.
-3. Para deshacerlo, abra Yo, después **Personas bloqueadas**, y toque **Desbloquear** junto al nombre.
+3. Para deshacerlo, abra [Privacidad y cuenta](app:/me/account), vaya a **Personas bloqueadas** y toque **Desbloquear** junto al nombre.
 
 **Conviene saber**
 
@@ -1688,13 +1708,13 @@ Usted quiere saber qué le avisa y, si lo prefiere, desactivar los avisos en est
 
 1. Abra [Privacidad y datos](app:/privacy).
 2. Use el interruptor **Notificaciones push en este dispositivo** para activar o desactivar las notificaciones push.
-3. Para silenciar una conversación, manténgala pulsada en [Mensajes](app:/me?tab=messages) y elija **Silenciar notificaciones**.
+3. Para silenciar una conversación, manténgala pulsada en [Mensajes](app:/me/messages) y elija **Silenciar notificaciones**.
 
 **Conviene saber**
 
 - Se le avisa de las solicitudes que esperan su confirmación y de los mensajes: en el feed y en la campana, por push cuando su instalación tiene el push configurado y, en la app instalada (no en el navegador), con un recordatorio en su dispositivo 15 minutos antes de una reserva en la que aún no ha registrado su entrada.
 - DesKilo no envía correos electrónicos propios: los únicos son los de su cuenta (confirmación de alta, restablecimiento de contraseña).
-- La campana y el icono de la app muestran el mismo número: sus confirmaciones pendientes, las novedades que aún no ha abierto y los mensajes sin leer dirigidos a todo el espacio. Los mensajes directos se cuentan en [Mensajes](app:/me?tab=messages).
+- La campana y el icono de la app muestran el mismo número: sus confirmaciones pendientes, las novedades que aún no ha abierto y los mensajes sin leer dirigidos a todo el espacio. Los mensajes directos se cuentan en [Mensajes](app:/me/messages).
 - Desactivado, la app sigue funcionando; no se envía nada a este dispositivo. No hay interruptores distintos por categoría. Si su sistema bloquea las notificaciones de la app, permítalas en los ajustes del sistema. Un navegador que recibió un no ya no vuelve a preguntar: permítalas en los ajustes de la página, junto a su dirección.
 
 **Véase también:** [Eventos y confirmaciones](help:user.collaborate.events) · [Tus datos, tus derechos](help:user.privacy.consent)
@@ -1703,27 +1723,26 @@ Usted quiere saber qué le avisa y, si lo prefiere, desactivar los avisos en est
 
 **Público:** Todos
 
-Usted quiere encontrar espacios que se publican a sí mismos y escribir a sus anfitriones.
+Usted quiere encontrar negocios que se publican a sí mismos y escribir a sus anfitriones.
 
-![](assets/help/images/user-collaborate-discover.es.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-discover.es.b52c27427.jpg)
 
 **Pasos**
 
-1. Abra [Descubrir](app:/me?tab=discover) en Yo. Se abre en el mapa.
-2. Escriba en **Buscar espacios** y toque la lupa.
-3. Deslice las tarjetas bajo el mapa, o toque el símbolo de la chincheta de una tarjeta para **Localizar en el mapa**.
-4. Toque el botón de lista para pasar a **Lista**, y el botón de mapa para volver a **Mapa**.
-5. Toque un espacio para leer su página pública: descripción, dirección, contactos, sitio web, plano público.
-6. Use **Escribir a los anfitriones**, el botón de chat junto a un anfitrión, **Entrar** o **Solicitar un perfil en este espacio**, según lo que ofrezca el espacio.
+1. Abra [Descubrir](app:/me/discover) en Yo.
+2. Escriba una ciudad, un servicio o un nombre en el campo de búsqueda de arriba, o elija un tipo de negocio en la línea de debajo.
+3. Alterne entre **Lista** y **Mapa**. En el mapa, toque una chincheta o deslice las tarjetas para ir de un lugar a otro.
+4. Toque un lugar para leer su página pública: descripción, dirección, contactos, sitio web, plano público. En una pantalla ancha se abre junto a la lista.
+5. Use **Enviar un mensaje**, el botón de chat junto a un anfitrión, **Pedir unirme** o **Entrar**, según lo que ofrezca el negocio. El marcador guarda un lugar para más tarde: **Guardados** muestra solo esos.
 
 **Conviene saber**
 
-- Solo aparecen los espacios cuyo propietario eligió **Visible en el directorio público**. Si ninguno coincide, la pantalla dice **No se encontraron espacios publicados.**
-- Escribir a alguien o pedir unirse le conecta primero con el servidor de ese espacio, y se lo consulta antes de enviar nada.
-- Sus mensajes con personas de otros servidores aparecen en [Mensajes](help:user.collaborate.messages); gestione esos servidores en **Servidores conectados**.
+- Solo aparecen los negocios cuyo propietario eligió **Visible en el directorio público**. Si ninguno coincide, la página lo dice y ofrece el camino de vuelta.
+- Escribir a alguien o pedir unirse le conecta primero con el servidor de ese negocio, y se lo consulta antes de enviar nada.
+- Sus mensajes con personas de otros servidores aparecen en [Mensajes](help:user.collaborate.messages); gestione esos servidores en **Servidores conectados**, dentro de [Privacidad y cuenta](app:/me/account).
 - Los propietarios publican su página desde sus ajustes.
 
-**Véase también:** [Iniciar una conversación o un grupo](help:user.collaborate.messages-new)
+**Véase también:** [Buscar un espacio](help:user.start.find) · [Iniciar una conversación o un grupo](help:user.collaborate.messages-new)
 
 ### Buscar disponibilidad
 
@@ -1733,11 +1752,11 @@ Quiere saber cuáles de los negocios que lista Descubrir tienen un puesto, una s
 
 **Pasos**
 
-1. Busque en [Descubrir](app:/discover) los negocios a los que quiere preguntar.
-2. Toque **Buscar disponibilidad en estos negocios** arriba.
+1. Busque en [Descubrir](app:/me/discover) los negocios a los que quiere preguntar.
+2. Toque los tres puntos de arriba y elija **Buscar disponibilidad en estos negocios**.
 3. Elija **Qué**, **Para cuántas personas** y las fechas (mañana si no las cambia), y toque **Buscar**. Toque **Detener** para quedarse solo con lo que ya ha llegado.
 4. Lea la respuesta de cada negocio bajo su nombre: **Disponible**, **Disponible, precio de lista**, **Sin sitio en esas fechas**, **No responde a esta búsqueda**, **No respondió** o **Respuesta caducada: busque de nuevo**.
-5. Toque **Abrir** junto a una oferta para leer la página del negocio y reservar allí.
+5. Toque **Abrir** junto a una oferta para leer la página del negocio y reservar allí. Las respuestas siguen abiertas detrás.
 
 **Conviene saber**
 
@@ -1756,7 +1775,7 @@ Usted quiere que las personas ajenas a sus espacios puedan leer unas palabras so
 
 **Pasos**
 
-1. Abra Yo y después la sección **Privacidad**.
+1. Abra [Privacidad y cuenta](app:/me/account) y vaya a **Quién me ve**.
 2. Active **Perfil público** y confirme **Publicar**.
 3. Toque **Copiar el enlace** y compártalo.
 4. Desactívelo en cualquier momento para retirarlo.
@@ -1777,9 +1796,9 @@ Usted pidió visitar un espacio sin hacerse miembro y quiere seguir esa visita.
 
 **Pasos**
 
-1. Abra Yo y después Inicio.
-2. Busque **Mis visitas**: cada visita muestra el espacio, la hora y un estado (**Solicitada**, **Confirmada**, **Rechazada**, **Cancelada** o **Caducada**).
-3. Para retirar una que todavía está por llegar, toque **Cancelar esta visita**.
+1. Abra [Mis lugares](app:/me/spaces) y vaya a **Mis visitas**. **Solicitudes y visitas** las muestra sin los lugares.
+2. Lea cada visita: el negocio, el día, las horas y su estado (**Solicitada**, **Confirmada**, **Rechazada**, **Cancelada** o **Caducada**).
+3. Para retirar una que todavía está por llegar, tóquela, elija **Cancelar esta visita** y confirme.
 
 **Conviene saber**
 
@@ -1790,7 +1809,7 @@ Usted pidió visitar un espacio sin hacerse miembro y quiere seguir esa visita.
 
 ## Ajustes y perfil, y sus datos
 
-Todo lo personal de DesKilo vive en dos lugares: **Yo**, que es suyo en todos los espacios, y **Ajustes**, donde cada espacio guarda lo que es específico de su membresía en él. Este capítulo recorre ambos y después explica sus derechos de privacidad y la opción de usar su propio servidor.
+Todo lo personal de DesKilo vive en dos lugares: **Yo**, que es suyo en todos los espacios, y **Ajustes**, donde cada espacio guarda lo que es específico de su membresía en él. Lo que es suyo está en una sola página de Yo, [Privacidad y cuenta](app:/me/account), detrás de su foto. Este capítulo recorre ambos y después explica sus derechos de privacidad y la opción de usar su propio servidor.
 
 En este capítulo:
 - [Cómo se organizan los Ajustes](help:user.settings.organisation) y [el interruptor solo para este espacio](help:user.settings.scope)
@@ -1859,7 +1878,7 @@ Usted quiere que le reconozcan en el directorio, en el plano y en los mensajes.
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me). Su cuenta son los bloques **Perfil**, **Preferencias**, **Avanzado** y **Privacidad** de esa página.
+1. Abra [Privacidad y cuenta](app:/me/account) en Yo. Tiene cinco partes: **Perfil**, **Quién me ve**, **Preferencias**, **Conexiones** y **Ayuda**. La línea de arriba lleva a cada una.
 2. Toque **Foto**.
 3. Elija **Elegir una foto** y seleccione una imagen, o elija **Quitar foto**.
 
@@ -1881,7 +1900,7 @@ Usted quiere que sus facturas y cartas lleven correctamente su nombre y sus dato
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y toque **Datos personales**.
+1. Abra [Privacidad y cuenta](app:/me/account) y toque **Datos personales**.
 2. Elija un **Tratamiento** si quiere que se imprima uno antes de su nombre y después rellene **Nombre**, **Apellidos**, **Empresa (opcional)**, la dirección, **Teléfono** y **E-mail para documentos**.
 3. Compruebe **En sus documentos**, que muestra cómo se imprimirá.
 4. Responda a las preguntas que su espacio añada bajo su propio título y después toque **Guardar**.
@@ -1904,13 +1923,13 @@ Usted quiere que las facturas se envíen al lugar correcto.
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y toque **Datos personales**.
+1. Abra [Privacidad y cuenta](app:/me/account) y toque **Datos personales**.
 2. Rellene **Calle y número**, **Código postal** y **Ciudad**.
 3. Elija su **País** y después toque **Guardar**.
 
 **Conviene saber**
 
-- Donde su espacio no usa el formulario de datos personales, Yo muestra en su lugar una fila **Dirección** más sencilla con una opción de **País**.
+- Donde su espacio no usa el formulario de datos personales, la página muestra en su lugar una fila **Dirección** más sencilla con una opción de **País**.
 - La dirección se imprime en sus facturas.
 
 **Véase también:** [Datos personales](help:user.profile.settings.personal-info)
@@ -1925,7 +1944,7 @@ Usted recibe facturas como empresa y quiere que la factura muestre su número de
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y toque **Datos personales**.
+1. Abra [Privacidad y cuenta](app:/me/account) y toque **Datos personales**.
 2. Escriba su número en **NIF-IVA (opcional)**.
 3. Añada su **Identificador de empresa (opcional)** si tiene uno y después toque **Guardar**.
 
@@ -1967,7 +1986,7 @@ Usted quiere que sus compañeros puedan localizarle por WhatsApp, o dejar de com
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y toque **WhatsApp**.
+1. Abra [Privacidad y cuenta](app:/me/account) y toque **WhatsApp**.
 2. Escriba su número en **Número de WhatsApp**, con el prefijo del país.
 3. Toque **Guardar**. Para dejar de compartirlo, vacíe el campo y guarde.
 
@@ -2075,7 +2094,7 @@ Usted quiere la app en su propio idioma.
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y toque **Idioma**.
+1. Abra [Privacidad y cuenta](app:/me/account) y toque **Idioma**.
 2. Elija un idioma, o **Predeterminado del sistema** para seguir el de su teléfono.
 
 **Conviene saber**
@@ -2095,7 +2114,7 @@ Usted quiere la app más clara o más oscura.
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y toque **Tema**.
+1. Abra [Privacidad y cuenta](app:/me/account) y toque **Tema**.
 2. Elija **Predeterminado del sistema**, **Claro** u **Oscuro**.
 
 **Conviene saber**
@@ -2113,7 +2132,7 @@ Usted prefiere la barra inferior, o el menú que conoce de la web.
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y toque **Navegación**.
+1. Abra [Privacidad y cuenta](app:/me/account) y toque **Navegación**.
 2. Elija **Por defecto para este dispositivo**, **Clásica: la barra inferior y el botón redondo** o **Menú: la hamburguesa, como en la web**.
 
 **Conviene saber**
@@ -2197,7 +2216,7 @@ Usted ocultó los consejos de ayuda y ahora quiere recuperarlos.
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me).
+1. Abra [Privacidad y cuenta](app:/me/account) y vaya a **Preferencias**.
 2. Toque **Volver a mostrar los consejos de ayuda**.
 
 **Conviene saber**
@@ -2237,7 +2256,7 @@ Usted quiere iniciar sesión con otra identidad, como una cuenta de Google, adem
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y toque **Cuentas vinculadas**.
+1. Abra [Privacidad y cuenta](app:/me/account) y toque **Cuentas vinculadas**.
 2. Toque **Vincular** junto a un proveedor y termine en el navegador.
 3. Para quitar una, toque **Desvincular**.
 
@@ -2280,17 +2299,17 @@ Usted quiere decidir, elemento por elemento, quién ve su nombre, su biografía,
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y baje hasta **Privacidad**, a la tarjeta **Quién me ve**.
-2. Toque un elemento: **Sobre mí**, **Nombre y foto**, **Profesión y biografía**, **WhatsApp y correo**, **Hoy en el espacio** o **Quién puede iniciar una conversación conmigo**.
-3. Elija un público, por ejemplo **Nadie**, **Miembros de mis espacios** o **Miembros de espacios elegidos**, marque los espacios si eligió algunos y toque **Guardar**.
-4. Compruebe **Cómo me ven los demás** al pie de la tarjeta.
+1. Abra [Privacidad y cuenta](app:/me/account) y vaya a **Quién me ve**.
+2. Toque un elemento: **Sobre mí**, **Nombre y foto**, **Profesión y biografía**, **WhatsApp y correo**, **Hoy en el lugar** o **Quién puede iniciar una conversación conmigo**.
+3. Elija un público, por ejemplo **Nadie**, **Miembros de mis lugares** o **Miembros de lugares elegidos**, marque los lugares si eligió algunos y toque **Guardar**.
+4. Compruebe **Cómo me ven los demás**: muestra su perfil tal como lo lee cada uno de ellos.
 
 **Conviene saber**
 
 - Nada es público a menos que usted lo elija.
 - Ampliar un público le pide confirmar antes.
-- **Personas bloqueadas**, bajo la tarjeta, enumera a quienes ha bloqueado; no pueden verle ni localizarle y usted no puede localizarlos a ellos. Toque **Desbloquear** para deshacerlo.
-- **Cualquiera con sesión iniciada** solo se ofrece para algunos elementos, como **Nombre y foto** y **Profesión y biografía**. **WhatsApp y correo** y **Hoy en el espacio** nunca van más allá de sus propios espacios.
+- **Personas bloqueadas**, debajo de estos elementos, enumera a quienes ha bloqueado; no pueden verle ni localizarle y usted no puede localizarlos a ellos. Toque **Desbloquear** para deshacerlo.
+- **Cualquiera con sesión iniciada** solo se ofrece para algunos elementos, como **Nombre y foto** y **Profesión y biografía**. **WhatsApp y correo** y **Hoy en el lugar** nunca van más allá de sus propios lugares.
 
 **Véase también:** [Perfil público](help:user.privacy.public-profile) · [Quién puede ver mis datos](help:user.privacy.visibility)
 
@@ -2302,7 +2321,7 @@ Quiere saber qué negocios le conocen, en qué calidad y desde cuándo, y qué p
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y baje hasta **Privacidad**.
+1. Abra [Privacidad y cuenta](app:/me/account) y vaya a **Quién me ve**.
 2. Vaya a **Negocios que me conocen**. Cada negocio aparece una vez, con lo que usted es para él: **Miembro**, **Solicitud para unirse**, **Profesional**, **Acceso a facturas** o **Invitado en una clase**.
 3. Toque un negocio. **Cómo le conoce** da los días de cada calidad; **Lo que le llega de su perfil**, las partes que puede leer.
 4. Termine lo que le corresponde: **Salir de este lugar** en una membresía, **Terminar este acceso** en un acceso a facturas, **Quitar** en una parte para la que eligió el negocio. La pregunta indica los lugares que reservó allí y las facturas pendientes, o dice que no se conocen. Si da clases allí, al dejar el lugar también termina el vínculo con su ficha de docente, que se queda en el negocio. Confirme.
@@ -2333,7 +2352,7 @@ Usted quiere una página con su nombre y unas pocas palabras que la gente pueda 
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y busque **Perfil público** en la tarjeta **Quién me ve**.
+1. Abra [Privacidad y cuenta](app:/me/account), vaya a **Quién me ve** y busque **Perfil público**.
 2. Actívelo y confirme con **Publicar**.
 3. Toque **Copiar el enlace** para compartirlo.
 
@@ -3346,43 +3365,51 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 
 1. Abra [Extractos bancarios](app:/money/bank) y toque un extracto: sus movimientos aparecen bajo **2 · Asignar los movimientos**.
 2. Dinero recibido: toque el movimiento y elija la factura que paga. Las probables aparecen primero, cada una con su motivo: *Importe igual, número en el texto, 2 días de diferencia*. Se abre **Revisar el pago**, que muestra para cada factura lo que está pendiente, lo que cubre este pago y lo que queda. Compruébelo y toque el botón que nombra el importe, por ejemplo **Confirmar 150,00 € para 2 facturas**. Si varias facturas suman exactamente el importe recibido, ya están elegidas. Cuando DesKilo está seguro de algunos movimientos, un botón los nombra con su total, por ejemplo **Confirmar las 3 conciliaciones seguras · 1.234,00 €**. Seguro quiere decir: el texto del banco nombra una sola factura abierta, por su número o su referencia, y el importe es exactamente lo que aún debe. La lista se abre antes de escribir nada; quite la marca de lo que no quiera y confirme. Una conciliación que falla se nombra con su motivo, las demás quedan hechas y **Reintentar** envía solo lo que falta.
-3. Dinero recibido de un cliente aún sin factura: toque **Aún sin factura: pago de un cliente**, elija el **Cliente** y toque **Registrar el pago**. El movimiento se lee entonces como el pago de ese cliente, por asignar en Facturas.
+3. Dinero recibido de un cliente aún sin factura: toque el movimiento, luego **No es una factura** y **Aún sin factura: pago de un cliente**, elija el **Cliente** y toque **Registrar el pago**. El movimiento se lee entonces como el pago de ese cliente, por asignar en Facturas.
 4. Un pago de cliente pendiente de asignar: tóquelo y luego **Abrir Facturas** para asignarlo en **Pendiente** a una o varias facturas, **Conciliar con una factura** para saldar aquí una factura, o **Retirar** si no es dinero de ese cliente.
 5. Dinero salido: toque el movimiento. Elija el pago ya registrado como hecho o, en **Facturas abiertas que paga**, la factura del proveedor. DesKilo muestra lo que la factura debe, lo que paga este movimiento y lo que queda por pagar. Toque el botón que indica el importe, por ejemplo **Confirmar 300,00 € para la factura F-2041**. Se sugiere una factura cuando el dinero fue al IBAN del proveedor, o el movimiento nombra al proveedor, y paga exactamente lo que queda.
 6. Un movimiento que se parece a uno de otro extracto: tóquelo y diga **Es un duplicado** o **Conservarlo**.
-7. Dinero recibido de un proveedor de pagos: toque el movimiento y luego **Ha llegado una liquidación de un proveedor**. Elija la liquidación y toque **Marcarla como recibida**. Se sugiere una liquidación del mismo importe cuando solo ella se espera dentro de los días de la ventana de conciliación.
-8. Una comisión bancaria, un impuesto, un traspaso entre cuentas propias o un movimiento privado: toque el movimiento y luego **Apartar**. Elija **Qué es**, añada una **Nota** (necesaria para **Otro**) y toque **Apartar**.
-9. Un cobro que un cliente ya declaró y usted aceptó: toque el movimiento. En **Pagos declarados por el cliente** aparece primero el pago del mismo importe, con el día en que dice haber pagado y cuántas facturas saldó; si es el único, ya está elegido. Toque **Confirmar**.
-10. Un pago saliente que devolvió una factura rectificativa reembolsada: toque el movimiento, elija la rectificativa en **Reembolsos de facturas rectificativas** y toque el botón que indica el importe. Una rectificativa reembolsada en varias partes aparece una vez por cada parte: cada movimiento reembolsa una parte, y DesKilo muestra lo que queda por reembolsar.
-11. Una transferencia entre sus propias cuentas: toque el movimiento que salió de una cuenta. **¿Una transferencia entre sus propias cuentas?** propone los movimientos de sus otras cuentas del mismo importe dentro de los días de la ventana de conciliación, las transferencias del banco primero, la primera elegida. Toque **Emparejarlos**, o **Decidir de otro modo** para pasar a las demás opciones.
-12. Dinero devuelto: toque el movimiento de entrada. **¿Un pago devuelto?** propone los pagos salidos de la misma cuenta del mismo importe, el día más cercano primero, y aparece primero cuando la etiqueta del banco indica un adeudo devuelto. Rellene **Por qué se devolvió** y toque **Confirmar la devolución**, o **Decidir de otro modo** para pasar a las demás opciones.
-13. Dinero recibido que un proveedor le devuelve: toque el movimiento. **¿Le devuelve dinero un proveedor?** muestra lo que sus proveedores aún deben por sus abonos, primero las de quien paga, cada una con su importe: *Reembolso de Fibre Nord, abono GS-7*. Toque la que se devuelve y el movimiento queda conciliado, o **Decidir de otro modo** para pasar a las demás opciones. En una ventana ancha, los mismos abonos aparecen junto al movimiento, encima de las facturas.
-14. Dinero pagado por una factura que aún no se puede pagar: toque el movimiento. DesKilo nombra la factura de ese proveedor por el mismo importe y dice por qué espera, por ejemplo *FN-9, 49,90 €, está retenida: difiere de la mercancía aceptada*. Toque **Abrir la factura** para leerla. Libérela, apruébela o complétela en [Compras](app:/money/purchases) y después confirme aquí el pago. **Registrar la factura del proveedor** sirve para una factura que usted aún no ha registrado.
-15. Dinero salido por una factura que es correcta y está pagada: regístrela desde el movimiento con **Registrar la factura del proveedor**, o abra el movimiento desde el que se registró, y toque **La factura es correcta y está pagada · 793,43 €**. La factura queda aprobada y el movimiento conciliado con ella. El botón aparece cuando usted puede aprobar esa factura y la factura tiene su fecha, la moneda del movimiento y exactamente el importe que queda de él. Si no, DesKilo dice por qué, por ejemplo *La factura es 10,00 € más alta.* o *A la espera de: Marc, para aprobar la factura*. Si alguien modifica la factura entretanto, no se aprueba nada y usted ve la factura como está ahora.
+7. Dinero recibido de un proveedor de pagos: toque el movimiento, luego **No es una factura** y **Ha llegado una liquidación de un proveedor**. Elija la liquidación y toque **Marcarla como recibida**. Se sugiere una liquidación del mismo importe cuando solo ella se espera dentro de los días de la ventana de conciliación.
+8. Dinero que sale sin factura, como una comisión bancaria: toque el movimiento y luego **No es una factura**. En **Comisión bancaria u otro gasto** ya están elegidas la categoría **Comisiones bancarias** y **Sin IVA**. Toque el botón que indica el importe, por ejemplo **Contabilizar 18,90 € como Comisiones bancarias**: el gasto queda en los libros con la fecha del banco. Para otro gasto elija antes su **Categoría**; si quiere, añada una **Nota**.
+9. Intereses u otro dinero recibido que no paga ninguna factura: toque el movimiento y luego **No es una factura**. En **Intereses u otro ingreso** toque el botón que indica el importe, por ejemplo **Contabilizar 4,20 € como Intereses u otro ingreso**. Un ingreso con IVA necesita una factura: **Abrir Facturas** le lleva allí.
+10. Un movimiento como otro anterior: debajo aparece *Como la última vez*, con el día y lo que fue entonces, y un botón que hace lo mismo, por ejemplo **Contabilizar 18,90 € como Comisiones bancarias**. Basta con tocarlo una vez, y sin ello no se contabiliza nada. Un gasto se contabiliza así sin IVA. Una categoría que ya no se usa solo se nombra: elija otra.
+11. Un movimiento que aún no puede explicar: tóquelo, luego **No es una factura** y **Apartar**. En **Qué es** ya figura **Por aclarar**. Escriba en la **Nota** lo que tiene que averiguar y toque **Apartar**. El movimiento sigue pendiente y aparece con su nota al principio de la lista. Cuando sepa qué es, tóquelo y decídalo como cualquier otro.
+12. Un impuesto, un traspaso entre cuentas propias o un movimiento privado: toque el movimiento, luego **No es una factura** y **Apartar**. En **Qué es** elija **Impuesto**, **Traspaso entre cuentas propias**, **Privado** u **Otro**, añada una **Nota** (necesaria para **Otro**) y toque **Apartar**. La nota que escribió un paso antes ya está ahí.
+13. Un cobro que un cliente ya declaró y usted aceptó: toque el movimiento. En **Pagos declarados por el cliente** aparece primero el pago del mismo importe, con el día en que dice haber pagado y cuántas facturas saldó; si es el único, ya está elegido. Toque **Confirmar**.
+14. Un pago saliente que devolvió una factura rectificativa reembolsada: toque el movimiento, elija la rectificativa en **Reembolsos de facturas rectificativas** y toque el botón que indica el importe. Una rectificativa reembolsada en varias partes aparece una vez por cada parte: cada movimiento reembolsa una parte, y DesKilo muestra lo que queda por reembolsar.
+15. Una transferencia entre sus propias cuentas: toque el movimiento que salió de una cuenta. **¿Una transferencia entre sus propias cuentas?** propone los movimientos de sus otras cuentas del mismo importe dentro de los días de la ventana de conciliación, las transferencias del banco primero, la primera elegida. Toque **Emparejarlos**, o **Decidir de otro modo** para pasar a las demás opciones.
+16. Dinero devuelto: toque el movimiento de entrada. **¿Un pago devuelto?** propone los pagos salidos de la misma cuenta del mismo importe, el día más cercano primero, y aparece primero cuando la etiqueta del banco indica un adeudo devuelto. Rellene **Por qué se devolvió** y toque **Confirmar la devolución**, o **Decidir de otro modo** para pasar a las demás opciones.
+17. Dinero recibido que un proveedor le devuelve: toque el movimiento. **¿Le devuelve dinero un proveedor?** muestra lo que sus proveedores aún deben por sus abonos, primero las de quien paga, cada una con su importe: *Reembolso de Fibre Nord, abono GS-7*. Toque la que se devuelve y el movimiento queda conciliado, o **Decidir de otro modo** para pasar a las demás opciones. En una ventana ancha, los mismos abonos aparecen junto al movimiento, encima de las facturas.
+18. Dinero pagado por una factura que aún no se puede pagar: toque el movimiento. DesKilo nombra la factura de ese proveedor por el mismo importe y dice por qué espera, por ejemplo *FN-9, 49,90 €, está retenida: difiere de la mercancía aceptada*. Toque **Abrir la factura** para leerla. Libérela, apruébela o complétela en [Compras](app:/money/purchases) y después confirme aquí el pago. **Registrar la factura del proveedor** sirve para una factura que usted aún no ha registrado.
+19. Dinero salido por una factura que es correcta y está pagada: regístrela desde el movimiento con **Registrar la factura del proveedor**, o abra el movimiento desde el que se registró, y toque **La factura es correcta y está pagada · 793,43 €**. La factura queda aprobada y el movimiento conciliado con ella. El botón aparece cuando usted puede aprobar esa factura y la factura tiene su fecha, la moneda del movimiento y exactamente el importe que queda de él. Si no, DesKilo dice por qué, por ejemplo *La factura es 10,00 € más alta.* o *A la espera de: Marc, para aprobar la factura*. Si alguien modifica la factura entretanto, no se aprueba nada y usted ve la factura como está ahora.
 
 **Conviene saber**
 
 - Encima de cada extracto una línea dice si está completo: *Inicial 100,00 € + movimientos 40,00 € = final 140,00 € · La suma cuadra*. Debajo aparece **Continúa el último extracto** o cuánto falta, por ejemplo *Faltan 50,00 € entre dos extractos*: importe entonces el extracto intermedio. *5 explicados de 6* cuenta los movimientos que ya no esperan a nadie. La vista previa dice lo mismo antes de importar un archivo.
-- El **Informe de conciliación bancaria** empieza con esa línea y enumera después los movimientos en **Conciliados**, **Apartados** y **Abiertos**, cada lista con su total. Lo que el informe no puede saber aparece una sola vez, al final.
+- El **Informe de conciliación bancaria** empieza con esa línea y enumera después los movimientos en **Conciliados**, **Apartados**, **Por aclarar** y **Abiertos**, cada lista con su total. Un gasto o un ingreso contabilizado está en **Conciliados**. Lo que el informe no puede saber aparece una sola vez, al final.
 - Al revisar un pago puede cambiar un importe, quitar una factura o tocar **Añadir otra factura**. **Cambiar factura** vuelve a la lista y **Cambiar cliente** empieza de nuevo con otro cliente.
 - Un pago que cubre menos que la factura deja el resto pendiente, sin pedir ninguna nota. Lo pagado por encima de las facturas queda como saldo a favor del cliente. Con una sola factura puede, en cambio, crear una nota de crédito por el exceso o aceptar el pago de todos modos con una justificación.
 - Si no se puede guardar, la revisión sigue abierta con todo lo que introdujo: toque **Reintentar**; el pago se registra una sola vez. Después de **Aún no hay respuesta**, toque **Comprobar de nuevo**: DesKilo lee el movimiento y dice si el pago está registrado.
 - Un cobro que pagó varias facturas, o dejó un saldo a favor, lo indica: *2 facturas · 150,00 € asignados · 0,00 € a favor*. Toque un movimiento asignado para ver cada factura que pagó, también mediante un abono, con su importe y lo que queda pendiente; toque una factura para abrirla. **Deshacer** es allí un botón aparte y pide un motivo.
 - **Un pago de varios clientes.** El abono de un terminal de tarjetas, por ejemplo 245,00 €, suele contener el dinero de varios clientes. Si las facturas de ese día o del día anterior suman el importe exacto de una sola manera, el movimiento las propone con todos los nombres: compruébelas y confirme una vez. Sin propuesta, elija la primera factura y añada las demás con **Añadir otra factura**; busque por nombre, número o importe. Lo que sobra queda libre en el movimiento: la lista indica *2 facturas · 235,00 € asignados · 10,00 € libres* y lo sigue contando como pendiente. Tóquelo para añadir la factura siguiente o deshacer la parte de un cliente. Un movimiento registrado como pago de un cliente debe retirarse antes de usarlo para otro.
+- **La comisión que el banco retuvo de un abono de tarjetas.** Los clientes pagaron 250,00 € con tarjeta y el banco abona 245,00 €. Elija las facturas de 250,00 € y marque **El banco retuvo una comisión de 5,00 €**: el importe es la diferencia, no se escribe. El botón indica entonces ambas cosas, por ejemplo **Pagar 3 facturas · contabilizar 5,00 € como Comisiones bancarias**. Las facturas quedan pagadas por completo y la comisión es un gasto. Sin la marca queda abierta una parte de las facturas. Si solo se registró la comisión, la página lo dice: vuelva a intentarlo con las facturas o toque **Anular la comisión**.
 - Una de varias facturas se deshace sola: toque el movimiento, luego el símbolo de deshacer junto a la factura, y diga por qué. Esa factura vuelve a deber el importe, las demás siguen pagadas y el dinero queda libre para otra factura del mismo cliente: **Asignar los … restantes**, con el importe, se lo asigna. Una conciliación que creó un abono no se deshace así.
 - Cada decisión se deshace desde el movimiento, con un motivo que queda registrado: **Deshacer** reabre la factura o el pago saliente. Deshacer una factura pagada desde un movimiento la deja pagada, salvo que active también **Anular también el pago de la factura: la factura vuelve a estar abierta**.
+- Lo que contabilizó como gasto, comisión o ingreso también se deshace desde el movimiento: tóquelo, luego el símbolo de deshacer junto al apunte, y diga por qué. Un contraasiento del mismo día lo saca de los libros, el motivo queda registrado y el movimiento vuelve a estar pendiente. Una comisión que necesitan los pagos del movimiento solo se deshace después de ellos. En un período cerrado de los libros no se contabiliza ni se deshace nada.
 - **Retirar** anula el pago de un cliente con una corrección en su cuenta y reabre el movimiento. Un pago ya asignado a una factura se deshace primero allí.
+- **El IVA de un gasto, y cuándo es mejor una factura.** Si el documento del banco lleva IVA y su negocio trabaja con IVA, elija el tipo en **IVA** antes de contabilizar: la parte deducible cuenta como IVA soportado. Si un proveedor le envía una factura por ese dinero, use **Registrar la factura del proveedor** en lugar de contabilizar un gasto, para que la propia factura esté en los libros.
+- **Una segunda persona para un gasto.** A partir del importe del ajuste **Una sola persona puede aprobar una factura de menos de** otra persona debe aprobar un gasto o una comisión, salvo que usted sea la única que puede hacerlo; con 0 son todos los gastos. DesKilo no contabiliza nada y lo dice. Toque **Registrar la factura del proveedor**: una factura puede esperar su aprobación. Sin la comisión, las facturas de un abono de tarjetas se pueden pagar en parte.
 - Una factura se paga desde un movimiento en la fecha valor del banco, por transferencia, y solo por un importe que la factura aún debe.
 - El número de movimientos por asignar no cuenta el pago de un cliente: cuenta en Facturas, **Pendiente**, hasta que se asigna.
 - Una liquidación marcada como recibida no registra nada en los libros: los pagos que contiene y la propia liquidación se registran desde el informe del proveedor. Una liquidación llega por un solo movimiento.
-- Un movimiento apartado tampoco registra nada: ni gasto, ni traspaso entre cuentas. Solo sale de los movimientos por asignar.
+- Un movimiento apartado tampoco registra nada: ni gasto, ni traspaso entre cuentas. Solo sale de los movimientos por asignar. **Por aclarar** es la excepción: el movimiento sigue pendiente. Una comisión bancaria se contabiliza como gasto y no se aparta. La que apartó antes como **Comisión bancaria** conserva ese nombre; para llevarla a los libros, ábrala de nuevo con **Reabrir** y contabilice el gasto.
 - **Reabrir** vuelve a abrir la llegada de una liquidación o un movimiento apartado, con un motivo que queda registrado.
 - Dos movimientos emparejados como transferencia entre sus propias cuentas no registran nada en la contabilidad: ambos se apartan como tal y se nombran entre sí. Emparejarlos requiere **Emitir facturas y conciliar pagos** y **Registrar pagos a miembros**. Reabrir uno reabre ambos.
 - Una devolución anula cada pago hecho por el movimiento de salida, con su motivo, y una factura que pagó vuelve a estar pendiente; ambos movimientos se apartan como pago devuelto y se nombran entre sí. Reabrir uno reabre ambos; los pagos siguen anulados.
 - Un movimiento unido a un pago declarado no registra nada nuevo: el pago ya saldó sus facturas. Dos pagos declarados del mismo importe se muestran ambos y ninguno se elige por usted. **Separar** vuelve a abrir el movimiento, con un motivo que queda registrado; el pago conserva sus facturas.
 - Una factura o un reembolso cuyo número figura en el texto del banco ya está elegido al abrir el movimiento: compruebe el importe antes de confirmar. Si solo coincide el importe, aparece como **Propuesto** y elige usted.
 - El movimiento de un reembolso tampoco registra nada nuevo: el reembolso ya está registrado en la rectificativa, y él, o una de sus partes, debe estar confirmado por ese importe. Deshacerlo vuelve a abrir el movimiento con un motivo; el reembolso queda.
-- Pagar una factura o deshacer ese pago requiere **Registrar pagos a miembros**; conciliar dinero recibido o registrar el pago de un cliente requiere **Emitir facturas y conciliar pagos**.
+- Pagar una factura o deshacer ese pago requiere **Registrar pagos a miembros**; conciliar dinero recibido o registrar el pago de un cliente requiere **Emitir facturas y conciliar pagos**. Contabilizar o deshacer un gasto requiere también **Registrar pagos a miembros**; un ingreso y la comisión retenida de un abono requieren **Emitir facturas y conciliar pagos**. Solo un movimiento en la moneda de su negocio se puede contabilizar como gasto o ingreso.
 - El reembolso de un proveedor toma el menor de los dos importes: lo que queda del movimiento o lo que queda del abono. Un movimiento mayor sigue abierto con el resto, para otro abono del mismo proveedor. No se registra ningún gasto ni IVA: ya lo hizo el abono. Para deshacerlo, toque el movimiento, luego **Deshacer el reembolso** si una parte sigue abierta, y diga por qué: el proveedor vuelve a deber el importe. Dentro de un periodo contable cerrado no es posible ninguna de las dos cosas. Ambas requieren **Registrar pagos a miembros**.
 
 ### Catálogo de abonos y bonos
@@ -3411,7 +3438,7 @@ Todo lo que un cliente compra para usar la empresa aparece en una sola página: 
 
 **Público:** Administrador/a · Propietario
 
-Las categorías bajo las que se registra un gasto, un justificante o una factura de proveedor son la lista propia del negocio, con sus propias palabras. Un negocio empieza con cuatro: Café y cocina, Material, Equipamiento y Otro.
+Las categorías bajo las que se registra un gasto, un justificante o una factura de proveedor son la lista propia del negocio, con sus propias palabras. Un negocio empieza con siete: Café y cocina, Material, Equipamiento, Alquiler, Suscripciones, Comisiones bancarias y Otro.
 
 **Pasos**
 
@@ -4419,13 +4446,14 @@ Pertenece a varios espacios y quiere ver todas sus facturas, pagos y recordatori
 
 **Pasos**
 
-1. Abra [Mis finanzas](app:/money), elija **Pagos** o **Facturas**, y pulse **Abrir para** su espacio en la tarjeta **Sus finanzas en todos sus espacios**.
-2. Elija una pestaña: **Pendiente**, **Pagadas**, **Pagos** o **Recordatorios**.
-3. Si pertenece a varios espacios, filtre por espacio en la parte superior.
+1. Abra [Mis finanzas](app:/me/data?view=finances) en Yo: están en **Mis datos**, detrás de su foto. Desde las finanzas de un espacio, la tarjeta **Sus finanzas en todos sus espacios** también lleva allí.
+2. Elija **Pendiente**, **Pagadas**, **Pagos** o **Recordatorios**.
+3. Si pertenece a varios negocios, pulse uno en la misma línea para ver solo sus documentos. El periodo y el tipo de documento están encima, al final de la línea.
+4. Pulse una factura para abrirla en el negocio que la emitió. **Pagar** la paga en línea; **He pagado**, en su menú de los tres puntos, indica que la pagó de otra manera.
 
 **Conviene saber**
 
-- **Pendiente** muestra «Nada que pagar — está al día» cuando no debe nada.
+- **Pendiente** pone primero lo vencido y después lo que está por pagar. Dice «Nada que pagar — está al día» cuando no debe nada.
 - **Recordatorios** enumera los recordatorios que ha recibido, con su nivel.
 - Desde la misma pantalla se accede al historial completo, al uso y a otros servidores.
 - Una factura aún por pagar muestra **Referencia que indicar**: la referencia impresa en la factura, fijada al emitirla. Cópiela con el botón de copiar e indíquela en su transferencia, para que la empresa encuentre su pago en su extracto. Una factura más antigua, o de un servidor que no la indica, no muestra ninguna.
@@ -4441,18 +4469,18 @@ Una empresa que le factura puede darle un código para que lea lo que le factura
 
 **Pasos**
 
-1. Abra [Mis finanzas](app:/money) y, en **Pendiente**, elija **Usar un código de facturación**.
+1. Abra [Mis finanzas](app:/me/data?view=finances), toque los tres puntos de arriba y elija **Usar un código de facturación**.
 2. Introduzca el código y elija **Comprobar el código**. Verá qué empresa le invita y a nombre de quién emite sus facturas.
 3. Elija **Aceptar**. Las facturas aparecen en **Facturado como cliente**.
 
 **Conviene saber**
 
-- Una tarjeta por empresa y por deudor: quien compra a título personal y para una empresa tiene dos tarjetas, y dos deudores de una misma empresa nunca se suman. Los importes de monedas distintas tampoco se suman.
+- Las facturas se enumeran por empresa y por deudor: quien compra a título personal y para una empresa tiene dos listas, y dos deudores de una misma empresa nunca se suman. Los importes de monedas distintas tampoco se suman.
 - Estas facturas no se cuentan con lo que debe como miembro y no figuran en sus listas de miembro ni en sus exportaciones.
 - Un código que no puede usarse (erróneo, caducado, retirado o ya tomado por otra cuenta) recibe siempre la misma respuesta: pida uno nuevo a la empresa.
 - Aceptar no le hace miembro de la empresa. La empresa puede terminar el acceso, y usted también; al terminar no se borra nada.
-- Si ya pagó, elija **Declarar como pagado** en la tarjeta y confirme: sus facturas abiertas se declaran pagadas para ese deudor, y la empresa confirma el pago. Si la empresa lo rechaza, se muestra el motivo y no se registra nada; si la respuesta se pierde, declare de nuevo.
-- Para pagar en línea, elija **Pagar** en la tarjeta y confirme: el pago se abre para ese deudor por lo que aún deben sus facturas abiertas, con el proveedor de pagos de la empresa. Si la empresa no acepta pagos en línea, se le indica; un pago interrumpido puede continuarse desde las mismas facturas.
+- Si ya pagó, elija **Declarar como pagado** junto al deudor y confirme: las facturas abiertas se declaran pagadas para ese deudor, y la empresa confirma el pago. Si la empresa lo rechaza, se muestra el motivo y no se registra nada; si la respuesta se pierde, declare de nuevo.
+- Para pagar en línea, elija **Pagar** junto al deudor y confirme: el pago se abre para ese deudor por lo que aún deben sus facturas abiertas, con el proveedor de pagos de la empresa. Si la empresa no acepta pagos en línea, se le indica; un pago interrumpido puede continuarse desde las mismas facturas.
 
 **Véase también:** [Sus finanzas en todos sus espacios](help:user.money.finances)
 
@@ -4460,12 +4488,12 @@ Una empresa que le factura puede darle un código para que lea lo que le factura
 
 **Público:** Miembro
 
-Una empresa le ha emitido facturas que no pertenecen a ningún mes. Se pagan juntas, aparte.
+Una empresa le ha emitido facturas que no pertenecen a ningún mes. Cada una se paga con su propio **Pagar**, o varias juntas.
 
 **Pasos**
 
-1. Abra [Mis finanzas](app:/money) y marque las facturas sin mes que quiere pagar. Son de una empresa y una moneda.
-2. Una barra indica cuántas ha marcado y su total. Elija **Pagar** para pagar en línea, o **He pagado** si ya pagó de otra manera.
+1. Abra [Mis finanzas](app:/me/data?view=finances) y marque las facturas sin mes que quiere pagar juntas. Son de una empresa y una moneda.
+2. La página indica cuántas ha marcado y su total: junto a la lista en una pantalla ancha, debajo de ella en un teléfono. Elija **Pagar** para pagar en línea, o **He pagado** si ya pagó de otra manera.
 3. La confirmación enumera las facturas y un único total. Confirme: se abre un pago o se envía una sola declaración.
 
 **Conviene saber**
@@ -4486,8 +4514,8 @@ Usted dirige o gestiona uno o varios negocios y quiere ver, desde Yo, lo que cad
 
 **Pasos**
 
-1. Abra [Mis finanzas](app:/money). Si puede leer las finanzas de un negocio, un selector arriba ofrece **Personal** y **Mis negocios**.
-2. Elija **Mis negocios**. Cada negocio tiene una tarjeta con un bloque por moneda: **Por cobrar**, **Declarado, pendiente de confirmación**, **Recibido, aún sin conciliar** y **Pendiente de aprobación**.
+1. Abra [Mis finanzas](app:/me/data?view=finances) en Yo.
+2. Elija **Mis negocios**, junto a **Recordatorios**. Esta opción aparece si puede leer las finanzas de un negocio. Cada negocio tiene una tarjeta con un bloque por moneda: **Por cobrar**, **Declarado, pendiente de confirmación**, **Recibido, aún sin conciliar** y **Pendiente de aprobación**.
 3. Toque una cifra para ver las facturas que la forman, **Mostrar más** si hay más, y toque una factura para abrirla en su negocio.
 4. Bajo **Por pagar**, **Proveedores** y **Gastos debidos a miembros** se listan por separado; toque cualquiera para ver las obligaciones que lo forman.
 
@@ -5432,7 +5460,7 @@ Sus bonos, clases de prueba, sesiones sueltas y abonos en el negocio en el que e
 
 **Pasos**
 
-1. Abra **Clases** y toque **Mis bonos y abonos**, o tóquelo en **Mis finanzas**.
+1. Abra **Clases** y toque **Mis bonos y abonos**, o elíjalo en el menú de los tres puntos de [Mis finanzas](app:/me/data?view=finances).
 2. Cada bono muestra las sesiones que quedan de las vendidas y el día hasta el que es válido; un abono con cupo muestra las sesiones usadas esta semana o este mes.
 3. En **Abonos mensuales**, cada uno muestra su precio al mes, el próximo mes facturado y el día en que una pausa, una cancelación o un fin tiene efecto.
 
@@ -5948,8 +5976,8 @@ Su negocio tiene sedes en el extranjero, en otro país o en otra moneda. Cada un
 **Conviene saber**
 
 - Cada casa muestra su país, su moneda y su propio rol en ella. Quién más es propietario de una casa se ve dentro de esa casa.
-- Un miembro de una casa ve las otras casas de la organización en Yo, bajo **Otras casas de** la organización, y toca **Pedir unirse**. Una pregunta dice antes lo que significa: su perfil se vuelve visible para esa casa, que es un negocio propio con sus propias condiciones, precios y moneda.
-- En Yo, las casas aparecen juntas bajo el nombre de la organización: primero la sede y después por país.
+- Un miembro de una casa ve las otras casas de la organización en [Mis lugares](app:/me/spaces), bajo **Otras casas de** la organización, y toca **Pedir unirse**. Una pregunta dice antes lo que significa: su perfil se vuelve visible para esa casa, que es un negocio propio con sus propias condiciones, precios y moneda.
+- En Mis lugares, las casas aparecen juntas bajo el nombre de la organización: primero la sede y después por país.
 - Dentro de una casa, toque el nombre del negocio arriba para pasar a otra casa de la organización.
 - Los importes en monedas distintas se muestran uno al lado del otro y nunca se suman.
 - La sede sale la última: saque primero las demás casas.
@@ -6149,7 +6177,7 @@ Usted quiere que su espacio se distinga fácilmente de los demás a los que pert
 
 **Conviene saber**
 
-- El motivo dibuja su color en la tarjeta de este espacio en Yo, en su etiqueta y mientras el espacio se abre.
+- El motivo dibuja su color en la etiqueta de este espacio y mientras el espacio se abre. En Yo, en cambio, cada negocio aparece con uno de unos pocos colores fijos, para que una persona distinga sus fechas.
 - Se guarda en cuanto lo toca.
 
 **Véase también:** [Colores](help:user.workspace.settings.colours)
@@ -6561,6 +6589,7 @@ Usted quiere sus cifras en una hoja de cálculo para su propio análisis.
 **Conviene saber**
 
 - Llega como un único ZIP: un libro con una pestaña para reservas, pagos, facturas, miembros y el plano, un manifiesto que cuenta las filas y los archivos guardados del espacio.
+- El original de cada factura electrónica recibida está sin cambios, como XML o PDF, en la carpeta **e-invoices-received** del ZIP. Si alguno no se pudo leer, el archivo **manifest.json** lo nombra y dice por qué.
 - Necesita la función **Exportación de datos (Excel)** y el permiso de exportar datos. Es solo una exportación: nada la vuelve a leer.
 
 **Véase también:** [Exportar el espacio (XML)](help:user.workspace.export.space-xml)
@@ -7878,7 +7907,7 @@ Quiere que cada factura de proveedor aprobada cuente en la declaración de IVA. 
 
 Indica a DesKilo dónde enviar sus facturas como archivos legibles por máquina.
 
-![](assets/help/images/user-money-einvoice-overview--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-overview--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -7892,7 +7921,7 @@ Indica a DesKilo dónde enviar sus facturas como archivos legibles por máquina.
 - El token se guarda en el servidor y no vuelve a mostrarse.
 - El archivo válido es una factura EN 16931. Si su país exige una plataforma, y cuál, es algo que debe confirmar con su gestor.
 - Enviar el archivo es el segundo de tres pasos: véase [Lo que emite la aplicación y lo que queda en manos de su gestor](help:user.invoicing.scope).
-- En Italia, España, Polonia y Rumanía no se emite ninguna factura real antes de que el operador de la instalación haya registrado la autorización de producción de la plataforma nacional (en Italia el SdI): su referencia y su día, en **Canales nacionales de factura electrónica** de su página **Mis espacios**. Compruebe antes la conexión: **Enviar un documento de prueba** en el paso de facturación electrónica de la guía de configuración: la proforma del mes en curso de un miembro, con un número de prueba, va al entorno de pruebas de la plataforma con sus credenciales de prueba. Nada se emite, numera ni contabiliza. Cuando la plataforma lo acepta, el paso dice que la prueba está aceptada; no abre la emisión real. Unas credenciales nuevas u otra identidad del vendedor piden una nueva prueba y un nuevo registro. Un espacio que ya emitía con una prueba sigue emitiendo hasta que el operador registre su autorización.
+- En Italia, España, Polonia y Rumanía no se emite ninguna factura real antes de que el operador de la instalación haya registrado la autorización de producción de la plataforma nacional (en Italia el SdI): su referencia y su día, en **Canales nacionales de factura electrónica**, que el operador encuentra en los tres puntos de [Mis lugares](app:/me/spaces). Compruebe antes la conexión: **Enviar un documento de prueba** en el paso de facturación electrónica de la guía de configuración: la proforma del mes en curso de un miembro, con un número de prueba, va al entorno de pruebas de la plataforma con sus credenciales de prueba. Nada se emite, numera ni contabiliza. Cuando la plataforma lo acepta, el paso dice que la prueba está aceptada; no abre la emisión real. Unas credenciales nuevas u otra identidad del vendedor piden una nueva prueba y un nuevo registro. Un espacio que ya emitía con una prueba sigue emitiendo hasta que el operador registre su autorización.
 
 **Véase también:** [Enviar una factura electrónica](help:user.money.einvoice.send) · [Recibir las facturas electrónicas de sus proveedores](help:user.money.einvoice.receive) · [Identidad legal](help:user.money.legal.identity)
 
@@ -7902,7 +7931,7 @@ Indica a DesKilo dónde enviar sus facturas como archivos legibles por máquina.
 
 La dirección en la que su plataforma recibe las facturas.
 
-![](assets/help/images/user-money-einvoice-endpoint--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-endpoint--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -7922,7 +7951,7 @@ La dirección en la que su plataforma recibe las facturas.
 
 El secreto que demuestra a la plataforma que la subida es suya.
 
-![](assets/help/images/user-money-einvoice-token--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-token--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -7943,7 +7972,7 @@ El secreto que demuestra a la plataforma que la subida es suya.
 
 El nombre de la cabecera que lleva el token.
 
-![](assets/help/images/user-money-einvoice-auth-header--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-auth-header--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -7963,7 +7992,7 @@ El nombre de la cabecera que lleva el token.
 
 El nombre del campo del formulario que lleva el archivo de la factura.
 
-![](assets/help/images/user-money-einvoice-file-field--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-file-field--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -7983,7 +8012,7 @@ El nombre del campo del formulario que lleva el archivo de la factura.
 
 Es posible que su cliente reciba sus facturas en otro lugar que no sea una plataforma gubernamental: su propio punto de acceso Peppol, un portal o un servicio de subida acordado.
 
-![](assets/help/images/user-money-einvoice-customer-delivery--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-customer-delivery--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -8003,7 +8032,7 @@ Es posible que su cliente reciba sus facturas en otro lugar que no sea una plata
 
 Quiere hacer un ensayo antes de enviar facturas reales.
 
-![](assets/help/images/user-money-einvoice-uat--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-uat--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -8024,7 +8053,7 @@ Quiere hacer un ensayo antes de enviar facturas reales.
 
 Un segundo endpoint de prueba, para desarrollo.
 
-![](assets/help/images/user-money-einvoice-dev--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-dev--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -8065,6 +8094,8 @@ Quiere entregar una factura emitida en su forma legible por máquina.
 
 Conecta su plataforma francesa una sola vez. A partir de ahí, las facturas electrónicas de sus proveedores llegan solas a DesKilo.
 
+![](assets/help/images/user-money-einvoice-receive--f.es.bf4131303.jpg)
+
 **Pasos**
 
 1. Abra [Plataforma de facturación electrónica](app:/einvoice-config) y elija **Plataforma acreditada francesa (PA)** en **Canal**.
@@ -8087,17 +8118,21 @@ Conecta su plataforma francesa una sola vez. A partir de ahí, las facturas elec
 
 Encuentra las facturas electrónicas de sus proveedores en un solo lugar y decide sobre cada una.
 
+![](assets/help/images/user-money-einvoice-received--f.es.bf4131303.jpg)
+
 **Pasos**
 
 1. Abra **Facturas electrónicas recibidas** desde [Contabilidad e IVA](app:/money/accounting), o pulse la línea sobre las facturas electrónicas de proveedores en **Lo que le espera**. Si también se ocupa de las conexiones, la página se llama **Plataforma de facturación electrónica** y las facturas están debajo de los ajustes.
 2. Mire en **Facturas de proveedores**. Lo que su plataforma ha entregado se lee al abrir la página y aparece ahí como **Por decidir**. Con eso no se aprueba ni se paga nada.
-3. Pulse **Conciliar con un gasto** si el gasto ya se presentó, o **Rechazar** e indique un motivo.
-4. Mire también en **Llegadas de su plataforma**: lo que hay ahí aún no está entre sus facturas, y dice por qué. Pulse **Guardar el archivo** para verlo, y **Archivar de todos modos** si la factura es para usted.
+3. Para añadir una factura que ha recibido usted, pulse **Añadir una factura de proveedor (XML o PDF)** o suelte el archivo sobre la página. DesKilo lee un archivo XML al momento; en un PDF busca los datos de factura que lleva dentro. Después dice si la factura está en su bandeja, si ya estaba o si se ha apartado.
+4. Pulse **Conciliar con un gasto** si el gasto ya se presentó, o **Rechazar** e indique un motivo.
+5. Mire también en **Llegadas, fuera de su bandeja**: lo que hay ahí aún no está entre sus facturas, y dice por qué. Pulse **Guardar el archivo** para verlo, y **Archivar de todos modos** si la factura es para usted.
 
 **Conviene saber**
 
 - Una factura dirigida a otra empresa se aparta, igual que una que ya está aquí: el mismo proveedor, el mismo número. Espera ahí hasta que una persona decida.
 - Un archivo que no se puede leer se queda ahí con su motivo: un PDF sin datos de factura, un archivo dañado, totales que no cuadran. Guarde el archivo e introduzca la factura a mano.
+- Un PDF puede ocupar 10 MB como máximo. Si añade otra vez el mismo PDF, no se guarda dos veces.
 - Su proveedor no sabe por DesKilo que usted ha rechazado una factura. Rechácela también en su plataforma.
 - Quien ve las finanzas puede leer esta página sin ocuparse de las conexiones. Para archivar, conciliar y rechazar hace falta también el permiso **Aprobar gastos**: lo que ha llegado espera hasta que alguien con los dos abra la página.
 
@@ -8851,7 +8886,7 @@ Quiere el lado de compras del análisis: lo que el espacio gastó, todavía debe
 
 **Conviene saber**
 
-- Las cifras dicen lo que cuentan. **Facturado menos gastos de explotación registrados** no es un beneficio: no incluye amortizaciones, nóminas ni comisiones bancarias. **Pagado (registrado)** son pagos registrados, no un saldo bancario conciliado. Debajo, la tarjeta dice cuánto confirmó el banco: la parte de esos pagos que llevan las líneas bancarias importadas, contada en el mes en que se declaró cada pago, aunque el banco lo haya contabilizado después. Un pago devuelto no está confirmado.
+- Las cifras dicen lo que cuentan. **Facturado menos gastos de explotación registrados** no es un beneficio: no incluye amortizaciones ni nóminas, y de las comisiones bancarias solo las que registró. **Pagado (registrado)** son pagos registrados, no un saldo bancario conciliado. Debajo, la tarjeta dice cuánto confirmó el banco: la parte de esos pagos que llevan las líneas bancarias importadas, contada en el mes en que se declaró cada pago, aunque el banco lo haya contabilizado después. Un pago devuelto no está confirmado.
 - La amortización solo se conoce si los valores contables confirmados por su asesor cubren exactamente los meses elegidos; si no, es desconocida, nunca 0.
 - Un coste que ninguna regla reparte queda sin asignar, nunca dividido a partes iguales. El reparto es un análisis: no se factura a ningún miembro ni cambia ningún documento.
 - Cada línea de coste se reparte una sola vez: un trimestre es, al céntimo, la suma de sus meses. Una línea de compra que nombra su mesa, su despacho o su planta cuenta allí antes de cualquier regla de categoría; una que solo nombra su sede y que ninguna regla reparte cuenta en la sede. **Líneas detrás de los importes** abre, para cada recurso y cada sede, las líneas de coste que forman su importe, con la regla y la revisión que repartieron cada una.
@@ -8905,15 +8940,15 @@ Quiere abrir un espacio por la cara que necesita. Su cuenta ve las dos caras de 
 
 **Pasos**
 
-1. Abra [Yo](app:/me) y busque el espacio en **Mis espacios**.
-2. Pulse **Abrir espacio** para la cara real, o **Espacio de prueba** para la cara donde practicar.
+1. Abra [Mis lugares](app:/me/spaces) y busque el negocio.
+2. Pulse **Abrir** para la cara real, o **Abrir el negocio de prueba** para la cara donde practicar.
 3. O abra [Perfiles](app:/profiles): la pareja es una sola tarjeta. Púlsela y después **Elegir un entorno** entre **DEV** y **PROD**.
 
 **Conviene saber**
 
 - Una cara a la que no puede entrar aparece atenuada y no hace nada.
 - Quien es miembro de la cara real lo es siempre también de la cara de pruebas.
-- El botón de pruebas lleva la indicación «Espacio de prueba: reservas y facturas de ensayo»; el real, «Reservas y facturas reales».
+- Las reservas y las facturas de la cara de pruebas son para practicar. **Yo** señala cada negocio con datos de prueba y nunca suma sus facturas a lo que usted debe.
 
 **Véase también:** [Quién puede desplegar](help:user.advanced.deploy-permissions)
 
@@ -8925,7 +8960,7 @@ Está a punto de cambiar precios, reglas o el plano y quiere ver antes el efecto
 
 **Pasos**
 
-1. Entre en la cara de pruebas con **Espacio de prueba**.
+1. Entre en la cara de pruebas con **Abrir el negocio de prueba**, en [Mis lugares](app:/me/spaces).
 2. Configure, importe un archivo de espacio, invite a un colega, emita una factura de ensayo, mueva puestos, imprima.
 3. Cuando esté bien, [despliéguelo en la cara real](help:user.advanced.deploy).
 
@@ -9015,11 +9050,11 @@ Quiere los datos de su comunidad en un servidor que usted controle, o pertenece 
 
 1. Lea cómo se configura un servidor en [Cómo gestionar el suyo](help:user.backend.how).
 2. En cada dispositivo, apunte la aplicación hacia él: [Su propio servidor](help:user.backend.server).
-3. Compruebe en [Yo](app:/me) → **Dónde están mis espacios**: enumera los servidores que usa esta cuenta.
+3. Compruebe en [Privacidad y cuenta](app:/me/account) → **Servidores conectados**: enumera los servidores que usa esta cuenta.
 
 **Conviene saber**
 
-- La aplicación apunta a un solo servidor para iniciar sesión; **Este dispositivo usa** indica cuál. Los demás servidores a los que pertenece aparecen en **Dónde están mis espacios**.
+- La aplicación apunta a un solo servidor para iniciar sesión; **Este dispositivo usa** indica cuál. Los demás servidores a los que pertenece aparecen en **Servidores conectados**.
 - Una invitación solo se comprueba en su propio servidor, así que únase a un espacio mientras la aplicación apunte al servidor que la emitió.
 - Un operador puede activar los asistentes para toda la instalación; véase [Aprobaciones](help:user.advanced.assistants-approve).
 
@@ -9239,7 +9274,7 @@ Quiere mostrar a alguien cómo se hace una tarea, o que se lo muestren. Grabe la
 
 **Pasos**
 
-1. Abra el [Asistente de tareas](app:/task-wizard): en el menú en una pantalla ancha, o bajo **Avanzado** en [Yo](app:/me).
+1. Abra el [Asistente de tareas](app:/task-wizard): en el menú en una pantalla ancha, o bajo **Ayuda** en [Privacidad y cuenta](app:/me/account).
 2. **Guías** contiene sus propias guías y las que vienen con la aplicación, como **Reservar un puesto**.
 3. **Grabaciones** enumera las tareas que ha grabado, y **Grabar una tarea** inicia una nueva.
 4. **Herramientas** abre un archivo de tarea sin necesidad de cuenta.
@@ -9513,7 +9548,7 @@ Algo parece ir mal. Pruebe esto, por orden.
 **Pasos**
 
 1. Busque un mensaje en la pantalla; la mayoría dice qué hacer. «Algo salió mal. Inténtalo de nuevo.» merece un reintento.
-2. Compruebe que está en la cara que cree: **Espacio de prueba** o **Abrir espacio** en [Yo](app:/me).
+2. Compruebe que está en la cara que cree: **Abrir** o **Abrir el negocio de prueba** en [Mis lugares](app:/me/spaces).
 3. Compruebe [Funciones](app:/features): una función que falta en el menú suele ser una función desactivada. Solo un propietario puede cambiarla.
 4. Compruebe el servidor en [Su propio servidor](help:user.backend.server): **Este dispositivo usa** lo nombra.
 5. Prepare los [Detalles de soporte](help:user.advanced.support) y envíelos.
@@ -9635,7 +9670,7 @@ Solo *Abrir* es obligatorio para empezar. Puede detenerse tras cualquier nivel: 
 
 *Dos compañeros de viaje*
 
-- **La guía de configuración de la aplicación** le permite configurar su negocio directamente en DesKilo. Siga las tareas recomendadas y compruebe el estado de preparación a partir de los ajustes guardados. Véase [Configurar un negocio con la guía de configuración de la aplicación](help:user.start.questionnaire).
+- **La guía de configuración de la aplicación** lleva su empresa a su primer objetivo en dos pasos como máximo y deja el resto para más tarde. Véase [Configurar un negocio con la guía de configuración de la aplicación](help:user.start.questionnaire).
 
 - El *espacio de demostración* le permite practicar primero, sin nada real en juego. Véase [El espacio de demostración](help:user.advanced.demo).
 
@@ -9658,7 +9693,7 @@ En este capítulo:
 
 **Público:** Propietario · Copropietario
 
-Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El primer paso de la guía en la aplicación, **Nombre, país y zona horaria**, se abre con esta pregunta.
+Quiere que la aplicación se ajuste a su negocio antes de configurar nada. La aplicación hace esta pregunta cuando crea la empresa. Después está en el paso **Nombre, país y zona horaria** de la guía de configuración. La respuesta decide también su [primer objetivo](help:user.start.questionnaire).
 
 <!-- image: setup-kind-choose -->
 
@@ -9677,7 +9712,7 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El pr
 
 **Pasos**
 
-1. Abra [Espacio](app:/workspace-settings?section=business), o dé el primer paso de la guía de configuración.
+1. Abra [Espacio](app:/workspace-settings?section=business) o el paso **Nombre, país y zona horaria** de la guía de configuración.
 2. Pulse **¿Qué tipo de negocio es?** y elija un tipo. Si el negocio es varias cosas, marque otros tipos en **También es… (opcional)**.
 3. Lea las dos listas, **Se activa** y **Se desactiva**. Todas las líneas están marcadas: desmarque lo que no quiera. Lo que una línea necesita, o lo que cae con ella, se indica debajo. Una **Tienda** elige aquí también su tipo. Después pulse **Usar esto**.
 
@@ -9706,7 +9741,7 @@ Lleva una consulta, un estudio, un salón, un negocio de profesional independien
 | Paso | Por qué no está |
 |---|---|
 | **Puestos en el plano** | No hay salas, mesas ni asientos que dibujar. |
-| **Precios y planes** | Ponen precio a la presencia en un lugar, así que necesitan las plazas además de la facturación. |
+| **Precios y planes** | Sin plazas no hay presencia a la que poner precio. El paso solo se queda donde los miembros pagan una cuota, como en una **Asociación**: pide ese único importe. |
 | **Límites de reserva** | Acotan con cuánta antelación, durante cuánto tiempo y cuántas plazas a la vez reservan los miembros. |
 | **Quiosco y tarjetas** | Una tableta en la puerta y las tarjetas de miembro pertenecen a un lugar. |
 | **Una primera reserva** | No hay ninguna plaza que reservar. |
@@ -9716,7 +9751,7 @@ Lleva una consulta, un estudio, un salón, un negocio de profesional independien
 *Los pasos que no tratan de plazas se quedan, por ejemplo*
 
 - **Nombre, país y zona horaria**, **Horario de apertura** y **Qué pueden hacer los miembros**.
-- **Invitar a miembros**, **Servicios**, **Cómo pagan los miembros** y **Pagos en línea**.
+- **Invitar a miembros**, **Servicios**, **Cómo le pagan** y **Pagos en línea**.
 - Los pasos de facturación: **Identidad legal**, **IVA**, **Numeración de facturas**, **Aspecto de las facturas**, **Facturación electrónica**, **Contabilidad** y **Recordatorios de pago**.
 
 **Conviene saber**
@@ -9797,7 +9832,7 @@ Usted quiere ver el conjunto antes de elegir nada. DesKilo agrupa sus funciones 
 
 **Público:** Propietario · Copropietario · Administrador/a
 
-La guía de configuración sigue disponible en el menú del espacio después de configurarlo. El resumen muestra el espacio, el objetivo elegido y el número de tareas obligatorias pendientes. Abra los detalles de los resultados para ver cada hito. La acción recomendada lleva a una tarea que puede realizar ahora; las que esperan otro paso o al operador lo indican. Una comprobación no disponible no significa que la tarea esté terminada. El progreso depende de los ajustes guardados: abrir una tarea no la completa. Cada tarea mantiene visibles el espacio, el objetivo y su estado, y nombra el siguiente destino.
+La guía de configuración sigue en el menú, en **Configurar el espacio** > **Configurar el espacio**. Nombra el primer objetivo de su empresa y los pasos previos, dos como máximo, con una línea como «1 de 2 hechos». Solo estos hacen falta para empezar. Lo que puede esperar está en **Más tarde** y lo terminado, en **Hecho**. Una vez alcanzado el objetivo, su título desaparece. **Revisar y abrir** muestra qué está listo y qué queda por hacer. Véase [el primer objetivo de cada tipo de negocio](help:user.start.questionnaire).
 
 Usted quiere conocer el camino más corto hacia un espacio que se pueda reservar. La aplicación mantiene una lista de preparación llamada **Configuración de este espacio** y, en la pantalla Reservar, dice a los propietarios **Antes de que alguien pueda reservar aquí** qué falta.
 
@@ -11235,6 +11270,8 @@ La pantalla es [Identidad legal y facturación electrónica](app:/legal-identity
 **Público:** Propietario
 
 Desde septiembre de 2026, una empresa en Francia debe poder recibir facturas electrónicas. Elige una plataforma una sola vez y las facturas llegan solas a DesKilo.
+
+![](assets/help/images/setup-money-einvoice-receive--f.es.bf4131303.jpg)
 
 **Antes de empezar**
 

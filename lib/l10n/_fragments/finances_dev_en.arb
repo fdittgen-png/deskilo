@@ -1,5 +1,5 @@
 {
-  "financesDevSection": "Development spaces — test data, not counted above",
+  "financesDevSection": "Test businesses — test data, not counted above",
   "@financesDevSection": {
     "description": "Shown as a text in my finances parts (money)."
   }

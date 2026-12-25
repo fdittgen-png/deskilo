@@ -6,8 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/backend/context_client_providers.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/me_kit/me_page.dart';
+import '../../../../core/ui/me_kit/me_says.dart';
 import '../../../auth/providers/auth_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/conversation_target.dart';
@@ -26,8 +27,7 @@ import 'workspace_conversation_pane.dart';
 @visibleForTesting
 abstract final class MessengerMetrics {
   /// The conversation list beside an open thread.
-  // content-fit: the conversation list keeps names and previews readable
-  static const double listWidth = 360;
+  static const double listWidth = UnifiedInboxView.listWidth;
 
   /// The narrowest thread worth laying beside the list.
   // content-fit: a thread needs room for a message bubble and its time
@@ -42,8 +42,8 @@ bool messengerSplits(double width) =>
 /// Me › Messages in the personal shell: the inbox and the conversation it
 /// opens, laid out for the width it has.
 ///
-/// Wide, the list keeps its 360 beside the thread, and no conversation is
-/// chosen for the person (Choose a conversation). Narrow, an opened
+/// Wide, the list keeps its 360 beside the thread, both under one head, and no
+/// conversation is chosen for the person (Choose a conversation). Narrow, an opened
 /// conversation fills the page with its own Back, and the list waits
 /// under it — hidden, not rebuilt — so Back finds its filters, search and
 /// scroll as they were. A resize moves the same list and the same thread
@@ -69,7 +69,6 @@ class AdaptiveMessenger extends ConsumerStatefulWidget {
 
 class _AdaptiveMessengerState extends ConsumerState<AdaptiveMessenger>
     with ConversationLinkFollowing {
-  final _listKey = GlobalKey(debugLabel: 'messenger-list');
   GlobalKey? _threadKey;
   String? _threadOf;
 
@@ -199,55 +198,40 @@ class _AdaptiveMessengerState extends ConsumerState<AdaptiveMessenger>
     return LayoutBuilder(
       builder: (context, constraints) {
         final split = messengerSplits(constraints.maxWidth);
-        final list = KeyedSubtree(
-          key: _listKey,
-          // The message requests are behind the list header's count.
-          child: UnifiedInboxView(
-            onOpen: (entry) => unawaited(_openEntry(entry)),
-            selected: target is InboxTarget ? target.entry.key : null,
-            requestsInHeader: true,
-          ),
-        );
         final thread = target == null || account == null
             ? null
             : KeyedSubtree(
                 key: _keyOf(target),
-                child: _thread(
-                  context,
-                  target,
-                  account,
-                  onBack: split ? null : _close,
-                ),
+                child: _thread(context, target, account, onBack: split ? null : _close),
               );
+        final covered = !split && thread != null;
         return PopScope(
           // Narrow, Back closes the focused conversation first.
-          canPop: split || thread == null,
+          canPop: !covered,
           onPopInvokedWithResult: (didPop, _) {
             if (!didPop) _close();
           },
-          child: split
-              ? Row(
-                  key: const ValueKey('messenger-split'),
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SizedBox(width: MessengerMetrics.listWidth, child: list),
-                    const VerticalDivider(width: 1),
-                    Expanded(child: thread ?? const _ChooseConversation()),
-                  ],
-                )
-              : Stack(
-                  key: const ValueKey('messenger-focused'),
-                  fit: StackFit.expand,
-                  children: [
-                    // Under a focused thread the list is kept, not shown:
-                    // its tickers and its poll stop with it.
-                    Offstage(
-                      offstage: thread != null,
-                      child: TickerMode(enabled: thread == null, child: list),
-                    ),
-                    ?thread,
-                  ],
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              // Under a focused thread the list is kept, not shown: its tickers and its poll stop with it.
+              Offstage(
+                offstage: covered,
+                child: TickerMode(
+                  enabled: !covered,
+                  child: UnifiedInboxView(
+                    onOpen: (entry) => unawaited(_openEntry(entry)),
+                    selected: target is InboxTarget ? target.entry.key : null,
+                    beside: split
+                        ? MePanel(key: const ValueKey('messenger-split'), child: thread ?? const _ChooseConversation())
+                        : null,
+                  ),
                 ),
+              ),
+              if (!split)
+                KeyedSubtree(key: const ValueKey('messenger-focused'), child: thread ?? const SizedBox.shrink()),
+            ],
+          ),
         );
       },
     );
@@ -271,6 +255,7 @@ class _AdaptiveMessengerState extends ConsumerState<AdaptiveMessenger>
           subtitle: contextSubtitle(context.l10n, entry, servers),
           source: entry.source,
           workspaceId: entry.isRemote ? null : entry.workspaceId,
+          business: entry.workspaceId,
           peer: peer,
           onBack: onBack,
           onClose: _close,
@@ -296,15 +281,9 @@ class _ChooseConversation extends StatelessWidget {
   const _ChooseConversation();
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: AppSpacing.lgAll,
-      child: Text(
-        context.l10n.conversationChoose,
-        key: const ValueKey('messenger-choose'),
-        textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.bodyLarge,
-      ),
-    ),
+  Widget build(BuildContext context) => MeNothing(
+    key: const ValueKey('messenger-choose'),
+    icon: Icons.forum_outlined,
+    text: context.l10n.conversationChoose,
   );
 }

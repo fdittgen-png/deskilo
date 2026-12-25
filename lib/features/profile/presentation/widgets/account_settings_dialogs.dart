@@ -37,41 +37,38 @@ class _LanguageDialog extends ConsumerWidget {
     // The language a device in an unlisted language is shown in: the
     // first the app supports, as MaterialApp resolves it.
     final fallback = AppLocalizations.supportedLocales.first.languageCode;
-    return SimpleDialog(
-      title: Text(l10n.languageTitle),
-      children: [
-        Padding(
-          key: const ValueKey('language-available-hint'),
-          padding: AppSpacing.xlH,
-          child: Text(l10n.languageAvailableHint(_endonyms[fallback] ?? fallback)),
-        ),
-        RadioGroup<String>(
-          key: const ValueKey('account-settings-dialogs-preferences-save-failed'),
-          groupValue: current,
-          onChanged: (code) async {
-            await runGuarded(context, domain: 'profile', message: 'save language failed',
-              errorText: l10n.preferencesSaveFailed,
-              action: () => savePersonalLanguage(ref, code == null || code == _systemDefault ? null : Locale(code),
-                  workspaceOnly: defaultsOnly ? false : null));
-            if (context.mounted) Navigator.of(context).pop();
-          },
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
+    return SettingsDialog.choice(
+      title: l10n.languageTitle,
+      about: Text(
+        l10n.languageAvailableHint(_endonyms[fallback] ?? fallback),
+        key: const ValueKey('language-available-hint'),
+      ),
+      child: RadioGroup<String>(
+        key: const ValueKey('account-settings-dialogs-preferences-save-failed'),
+        groupValue: current,
+        onChanged: (code) async {
+          await runGuarded(context, domain: 'profile', message: 'save language failed',
+            errorText: l10n.preferencesSaveFailed,
+            action: () => savePersonalLanguage(ref, code == null || code == _systemDefault ? null : Locale(code),
+                workspaceOnly: defaultsOnly ? false : null));
+          if (context.mounted) Navigator.of(context).pop();
+        },
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            RadioListTile<String>(
+              value: _systemDefault,
+              title: Text(l10n.languageSystemDefault),
+            ),
+            for (final entry in _endonyms.entries)
               RadioListTile<String>(
-                value: _systemDefault,
-                title: Text(l10n.languageSystemDefault),
+                value: entry.key,
+                // Render each endonym under its own locale.
+                title: Text(entry.value, locale: Locale(entry.key)),
               ),
-              for (final entry in _endonyms.entries)
-                RadioListTile<String>(
-                  value: entry.key,
-                  // Render each endonym under its own locale.
-                  title: Text(entry.value, locale: Locale(entry.key)),
-                ),
-            ],
-          ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }
@@ -161,62 +158,55 @@ class _AddressDialogState extends ConsumerState<_AddressDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return AlertDialog(
-      title: Text(l10n.addressTitle),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AppTextField(
-              key: const ValueKey('address-field'),
-              controller: _controller,
-              maxLines: 3,
-              maxLength: TextLimits.profileAddress,
-              autofillHints: const [AutofillHints.fullStreetAddress],
-              label: l10n.addressTitle,
-            ),
-            // 0069 — what the e-invoice needs beyond the street: the
-            // country, and the VAT id of a member who invoices as a
-            // business.
-            const FormGap(),
-            // An address names any country of the postal list; a stored
-            // country the list does not offer is shown and saved unchanged.
-            ValueListenableBuilder<String?>(
-              valueListenable: _countryError,
-              builder: (context, error, _) => CountryField(
-                controller: _country,
-                textKey: const ValueKey('address-country'),
-                list: CountryList.postal,
-                error: error,
-                onChanged: (_) => _countryError.value = null,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            AppTextField(
-              key: const ValueKey('address-vat-id'),
-              controller: _vatId,
-              textCapitalization: TextCapitalization.characters,
-              label: l10n.addressVatIdLabel,
-              help: HelpDot(
-                l10n.helpTopicSettings,
-                anchor: HelpAnchor.profileVatId,
-              ),
-            ),
-          ],
-        ),
+    return SettingsDialog.fields(
+      title: l10n.addressTitle,
+      busy: _saving,
+      cancelKey: const ValueKey('account-settings-dialogs-cancel'),
+      save: FilledButton(
+        key: const ValueKey('address-save'),
+        onPressed: _saving ? null : _save,
+        child: Text(l10n.commonSave),
       ),
-      actions: [
-        TextButton(
-          key: const ValueKey('account-settings-dialogs-cancel'),
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.commonCancel),
-        ),
-        FilledButton(
-          key: const ValueKey('address-save'),
-          onPressed: _saving ? null : _save,
-          child: Text(l10n.commonSave),
-        ),
-      ],
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AppTextField(
+            key: const ValueKey('address-field'),
+            controller: _controller,
+            maxLines: 3,
+            maxLength: TextLimits.profileAddress,
+            autofillHints: const [AutofillHints.fullStreetAddress],
+            label: l10n.addressTitle,
+          ),
+          // 0069 — what the e-invoice needs beyond the street: the
+          // country, and the VAT id of a member who invoices as a
+          // business.
+          const FormGap(),
+          // An address names any country of the postal list; a stored
+          // country the list does not offer is shown and saved unchanged.
+          ValueListenableBuilder<String?>(
+            valueListenable: _countryError,
+            builder: (context, error, _) => CountryField(
+              controller: _country,
+              textKey: const ValueKey('address-country'),
+              list: CountryList.postal,
+              error: error,
+              onChanged: (_) => _countryError.value = null,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          AppTextField(
+            key: const ValueKey('address-vat-id'),
+            controller: _vatId,
+            textCapitalization: TextCapitalization.characters,
+            label: l10n.addressVatIdLabel,
+            help: HelpDot(
+              l10n.helpTopicSettings,
+              anchor: HelpAnchor.profileVatId,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -236,38 +226,36 @@ class _ThemeDialog extends ConsumerWidget {
     final l10n = context.l10n;
     final current =
         ref.watch(personalThemeProvider) ?? ThemeMode.system;
-    return SimpleDialog(
-      title: Text(l10n.themeTitle),
-      children: [
-        RadioGroup<ThemeMode>(
-          key: const ValueKey('account-settings-dialogs-preferences-save-failed-2'),
-          groupValue: current,
-          onChanged: (mode) async {
-            await runGuarded(context, domain: 'profile', message: 'save theme failed',
-              errorText: l10n.preferencesSaveFailed,
-              action: () => savePersonalTheme(ref, mode == null || mode == ThemeMode.system ? null : mode,
-                  workspaceOnly: defaultsOnly ? false : null));
-            if (context.mounted) Navigator.of(context).pop();
-          },
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              RadioListTile<ThemeMode>(
-                value: ThemeMode.system,
-                title: Text(l10n.themeSystem),
-              ),
-              RadioListTile<ThemeMode>(
-                value: ThemeMode.light,
-                title: Text(l10n.themeLight),
-              ),
-              RadioListTile<ThemeMode>(
-                value: ThemeMode.dark,
-                title: Text(l10n.themeDark),
-              ),
-            ],
-          ),
+    return SettingsDialog.choice(
+      title: l10n.themeTitle,
+      child: RadioGroup<ThemeMode>(
+        key: const ValueKey('account-settings-dialogs-preferences-save-failed-2'),
+        groupValue: current,
+        onChanged: (mode) async {
+          await runGuarded(context, domain: 'profile', message: 'save theme failed',
+            errorText: l10n.preferencesSaveFailed,
+            action: () => savePersonalTheme(ref, mode == null || mode == ThemeMode.system ? null : mode,
+                workspaceOnly: defaultsOnly ? false : null));
+          if (context.mounted) Navigator.of(context).pop();
+        },
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            RadioListTile<ThemeMode>(
+              value: ThemeMode.system,
+              title: Text(l10n.themeSystem),
+            ),
+            RadioListTile<ThemeMode>(
+              value: ThemeMode.light,
+              title: Text(l10n.themeLight),
+            ),
+            RadioListTile<ThemeMode>(
+              value: ThemeMode.dark,
+              title: Text(l10n.themeDark),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }
@@ -293,39 +281,37 @@ class _NavigationDialog extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final current = ref.watch(navigationStyleControllerProvider).value;
-    return SimpleDialog(
-      title: Text(l10n.navigationTitle),
-      children: [
-        RadioGroup<NavigationStyle?>(
-          key: const ValueKey('account-settings-dialogs-navigation-default'),
-          groupValue: current,
-          onChanged: (style) {
-            unawaited(ref.read(navigationStyleControllerProvider.notifier).set(style));
-            if (context.mounted) Navigator.of(context).pop();
-          },
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              RadioListTile<NavigationStyle?>(
-                key: const ValueKey('navigation-default'),
-                value: null,
-                title: Text(
-                    l10n.navigationDefault),
-              ),
-              RadioListTile<NavigationStyle?>(
-                key: const ValueKey('navigation-classic'),
-                value: NavigationStyle.classic,
-                title: Text(l10n.navigationClassic),
-              ),
-              RadioListTile<NavigationStyle?>(
-                key: const ValueKey('navigation-menu'),
-                value: NavigationStyle.menu,
-                title: Text(l10n.navigationMenu),
-              ),
-            ],
-          ),
+    return SettingsDialog.choice(
+      title: l10n.navigationTitle,
+      child: RadioGroup<NavigationStyle?>(
+        key: const ValueKey('account-settings-dialogs-navigation-default'),
+        groupValue: current,
+        onChanged: (style) {
+          unawaited(ref.read(navigationStyleControllerProvider.notifier).set(style));
+          if (context.mounted) Navigator.of(context).pop();
+        },
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            RadioListTile<NavigationStyle?>(
+              key: const ValueKey('navigation-default'),
+              value: null,
+              title: Text(
+                  l10n.navigationDefault),
+            ),
+            RadioListTile<NavigationStyle?>(
+              key: const ValueKey('navigation-classic'),
+              value: NavigationStyle.classic,
+              title: Text(l10n.navigationClassic),
+            ),
+            RadioListTile<NavigationStyle?>(
+              key: const ValueKey('navigation-menu'),
+              value: NavigationStyle.menu,
+              title: Text(l10n.navigationMenu),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }

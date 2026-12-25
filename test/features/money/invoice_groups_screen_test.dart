@@ -19,7 +19,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
-import '../../helpers/screens/my_finances_screen.dart' show invoice;
+import '../../helpers/screens/my_finances_screen.dart' show invoice, openMenuOf;
 
 const _home = '11111111-1111-4111-8111-111111111111';
 
@@ -58,6 +58,25 @@ Future<FakeInvoiceGroupRepository> _show(
   );
   await tester.pumpAndSettle();
   return repo;
+}
+
+/// Taps the chip of [group]: it stands last on a line that scrolls sideways.
+Future<void> _choose(WidgetTester tester, String group) async {
+  final chip = find.byKey(ValueKey('finances-group-filter-$group'));
+  await tester.ensureVisible(chip);
+  await tester.pumpAndSettle();
+  await tester.tap(chip);
+  await tester.pumpAndSettle();
+}
+
+/// The totals of the chosen group. On a window narrower than a desk they wait until they are asked for, as every amount of
+/// the person does there.
+Future<String> _totals(WidgetTester tester) async {
+  final totals = find.byKey(const ValueKey('finances-group-totals'));
+  expect(totals, findsNothing);
+  await tester.tap(find.byKey(const ValueKey('finances-group-totals-reveal')));
+  await tester.pumpAndSettle();
+  return tester.widget<Text>(totals).data!;
 }
 
 Future<void> _closeSheet(WidgetTester tester) async {
@@ -113,8 +132,7 @@ void main() {
         await tester.pump(const Duration(seconds: 1));
       }
 
-      await tester.tap(find.byKey(const ValueKey('finances-group-filter-g1')));
-      await settle();
+      await _choose(tester, 'g1');
       await ask(tester, find.byKey(const ValueKey('finances-group-delete')));
       await settle();
       expect(find.byKey(const ValueKey('finances-group-delete-confirm')), findsOneWidget);
@@ -133,6 +151,7 @@ void main() {
       reason: 'no group yet',
     );
 
+    await openMenuOf(tester, 'a');
     await tester.tap(find.byKey(const ValueKey('finances-group-a')));
     await tester.pumpAndSettle();
     expect(find.text('Groups of INV-a'), findsOneWidget);
@@ -150,6 +169,7 @@ void main() {
     );
     await _closeSheet(tester);
 
+    await openMenuOf(tester, 'b');
     await tester.tap(find.byKey(const ValueKey('finances-group-b')));
     await tester.pumpAndSettle();
     await tester.tap(
@@ -164,14 +184,9 @@ void main() {
       ('$_home:ws-Limmat', 'INV-b'),
     ]);
 
-    await tester.tap(
-      find.byKey(const ValueKey('finances-group-filter-group-1')),
-    );
-    await tester.pumpAndSettle();
+    await _choose(tester, 'group-1');
     expect(_inHeader(find.text('2 invoices')), findsOneWidget);
-    final totals = tester
-        .widget<Text>(find.byKey(const ValueKey('finances-group-totals')))
-        .data!;
+    final totals = await _totals(tester);
     expect(totals.split(' · '), hasLength(2), reason: 'one total per currency');
     expect(
       totals,
@@ -186,10 +201,7 @@ void main() {
     expect(find.byKey(const ValueKey('finances-invoice-b')), findsOneWidget);
     expect(find.byKey(const ValueKey('finances-invoice-c')), findsNothing);
 
-    await tester.tap(
-      find.byKey(const ValueKey('finances-group-filter-group-1')),
-    );
-    await tester.pumpAndSettle();
+    await _choose(tester, 'group-1');
     expect(
       find.byKey(const ValueKey('finances-invoice-c')),
       findsOneWidget,
@@ -215,8 +227,7 @@ void main() {
       ],
     );
     await _show(tester, groups: repo);
-    await tester.tap(find.byKey(const ValueKey('finances-group-filter-g1')));
-    await tester.pumpAndSettle();
+    await _choose(tester, 'g1');
     expect(_inHeader(find.text('2 invoices')), findsOneWidget);
     expect(
       _inHeader(
@@ -228,10 +239,7 @@ void main() {
       _inHeader(find.text("F-2025-117 · can't be read now")),
       findsOneWidget,
     );
-    final totals = tester
-        .widget<Text>(find.byKey(const ValueKey('finances-group-totals')))
-        .data!;
-    expect(totals, allOf(contains('120.00'), isNot(contains(' · '))));
+    expect(await _totals(tester), allOf(contains('120.00'), isNot(contains(' · '))));
 
     await tester.tap(
       find.byKey(const ValueKey('finances-group-unreadable-remove-0')),
@@ -259,8 +267,7 @@ void main() {
       ],
     );
     await _show(tester, groups: repo);
-    await tester.tap(find.byKey(const ValueKey('finances-group-filter-g1')));
-    await tester.pumpAndSettle();
+    await _choose(tester, 'g1');
 
     await tester.tap(find.byKey(const ValueKey('finances-group-rename')));
     await tester.pumpAndSettle();
@@ -300,5 +307,10 @@ void main() {
     await _show(tester, home: null);
     expect(find.byKey(const ValueKey('finances-invoice-a')), findsOneWidget);
     expect(find.byKey(const ValueKey('finances-group-a')), findsNothing);
+    expect(
+      find.byKey(const ValueKey('finances-more-a')),
+      findsNothing,
+      reason: 'the group stands behind the three dots: with nothing to offer there are none',
+    );
   });
 }

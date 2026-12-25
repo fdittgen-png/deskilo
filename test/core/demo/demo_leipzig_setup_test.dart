@@ -16,7 +16,7 @@ import 'package:deskilo/core/demo/seed/demo_second_space_seed.dart';
 import 'package:deskilo/features/reservations/application/getting_started_hint.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/getting_started_card.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
-import 'package:deskilo/features/workspace/presentation/screens/setup_guide_screen.dart';
+import 'package:deskilo/features/workspace/domain/setup_status.dart';
 import 'package:deskilo/features/workspace/providers/local_setup_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -83,7 +83,7 @@ GettingStartedFacts _facts(WidgetTester tester) =>
     tester.widget<ReserveHelpHost>(find.byType(ReserveHelpHost)).facts;
 
 void main() {
-  testWidgets('Leipzig owner facts show the setup banner and resume pricing', (
+  testWidgets('Leipzig has its first booking: its owner sees no setup banner, and the guide keeps pricing', (
     tester,
   ) async {
     final container = await _openLeipzig(tester, DemoPersona.owner);
@@ -92,8 +92,9 @@ void main() {
     expect(member.coOwner, CoOwnerStatus.active);
     expect(_facts(tester).membership.value, MembershipStanding.owner);
     expect(_facts(tester).membership.known, isTrue);
-    expect(find.byKey(_banner), findsOneWidget);
-    expect(find.byKey(_card), findsNothing);
+    expect(find.byKey(_banner), findsNothing);
+    expect(find.byKey(_card), findsOneWidget);
+    expect(find.byKey(const ValueKey('getting-started-primary')), findsOneWidget);
 
     final status = await container.read(
       workspaceSetupStatusProvider(demoSecondSpaceId).future,
@@ -101,17 +102,16 @@ void main() {
     expect(status.nextMilestone?.milestone, 'money');
     expect(status.nextStep?.step, 'pricing');
     final l10n = lookupAppLocalizations(const Locale('fr'));
-    expect(find.textContaining(l10n.setupStepTitle('pricing')), findsOneWidget);
-    await tester.ensureVisible(find.byKey(const ValueKey('setup-resume-open')));
-    await tester.tap(find.byKey(const ValueKey('setup-resume-open')));
+    expect(find.textContaining(l10n.setupStepTitle('pricing')), findsNothing, reason: 'the card names no step');
+    container.read(routerProvider).go('/setup');
     await tester.pumpAndSettle();
-    expect(find.byType(SetupGuideScreen), findsOneWidget);
+    expect(find.byKey(const ValueKey('setup-guide-list')), findsOneWidget);
     expect(
       container.read(routerProvider).routeInformationProvider.value.uri.path,
       '/setup',
     );
     expect(
-      find.byKey(const ValueKey('setup-guide-next-pricing')),
+      find.byKey(const ValueKey('setup-step-pricing')),
       findsOneWidget,
     );
   });
@@ -131,9 +131,19 @@ void main() {
     final fixture = DemoFixture.build();
     final demo = ProviderContainer(overrides: demoOverrides(fixture));
     addTearDown(demo.dispose);
-    final status = await demo
+    final read = await demo
         .read(localSetupRepositoryProvider)
         .setupStatus(demoSecondSpaceId);
+    // the same space before its first booking
+    final status = SetupStatus(
+      steps: read.steps,
+      milestones: read.milestones,
+      firstGoal: SetupFirstGoal(
+        goal: SetupGoal.placeBooking,
+        steps: [...read.steps.where((s) => s.step == 'pricing')],
+        reached: false,
+      ),
+    );
     final workspace = _PendingMembership();
     await pumpCard(
       tester,

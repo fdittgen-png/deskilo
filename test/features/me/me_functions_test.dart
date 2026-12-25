@@ -193,24 +193,48 @@ void main() {
           ),
         ],
       );
-      await pumpApp(
-        tester,
-        null,
-        router: router,
-        size: const Size(420, 1400),
-        overrides: [
-          ..._signedIn(_Choice({MeFunction.meetings, MeFunction.calendarFeed})),
-          clockProvider.overrideWithValue(FixedClock(_now)),
-          meCalendarRepositoryProvider.overrideWithValue(_Calendar()),
-        ],
+      Future<void> show(Set<MeFunction> hidden) async {
+        await tester.pumpWidget(const SizedBox.shrink());
+        await pumpApp(
+          tester,
+          null,
+          router: router,
+          size: const Size(420, 1400),
+          overrides: [
+            ..._signedIn(_Choice(hidden)),
+            clockProvider.overrideWithValue(FixedClock(_now)),
+            meCalendarRepositoryProvider.overrideWithValue(_Calendar()),
+          ],
+        );
+        await _settle(tester);
+      }
+
+      // nothing hidden: a new meeting in sight, the export behind the three dots
+      await show(const {});
+      expect(
+        find.byKey(const ValueKey('me-calendar-new-meeting')),
+        findsOneWidget,
       );
-      await _settle(tester);
+      expect(boardEntry('Coffee and planning'), findsOneWidget);
+      await press(tester, find.byKey(const ValueKey('me-calendar-more')));
+      expect(find.byKey(const ValueKey('me-calendar-download')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('me-calendar-subscribe')),
+        findsOneWidget,
+      );
+
+      await show(const {MeFunction.meetings, MeFunction.calendarFeed});
       expect(
         find.byKey(const ValueKey('me-calendar-new-meeting')),
         findsNothing,
       );
       expect(find.byKey(const ValueKey('me-calendar-download')), findsNothing);
       expect(find.byKey(const ValueKey('me-calendar-subscribe')), findsNothing);
+      expect(
+        find.byKey(const ValueKey('me-calendar-more')),
+        findsNothing,
+        reason: 'nothing is left to stand behind the three dots',
+      );
       expect(
         boardEntry('Coffee and planning'),
         findsNothing,

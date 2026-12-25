@@ -25,13 +25,13 @@ import '../../providers/einvoice_arrival_providers.dart';
 import '../../providers/einvoice_inbox_providers.dart';
 import '../../providers/expense_schedule_providers.dart';
 import 'arrived_einvoices.dart';
+import 'einvoice_pdf_upload.dart';
 import 'einvoice_purchase_draft_dialog.dart';
 import 'reject_on_platform_note.dart';
 
-/// #2358 — the supplier invoices that reached the space: add a UBL or CII
-/// file, then match each to an expense that was filed, or reject it with a
-/// reason. Whoever may not decide on them reads them, without the buttons; the server asks for the same rights and keeps
-/// the file.
+/// The supplier invoices that reached the space: add a UBL or CII file, or the PDF that carries one, then match each to an
+/// expense that was filed, or reject it with a reason. Whoever may not decide on them reads them, without the buttons; the
+/// server asks for the same rights and keeps the file.
 class EInvoiceInboxSection extends ConsumerWidget {
   const EInvoiceInboxSection({required this.workspaceId, super.key});
 
@@ -39,9 +39,9 @@ class EInvoiceInboxSection extends ConsumerWidget {
 
   /// What the place takes: the picker's filter and the drop zone's.
   static XTypeGroup _typeGroup(BuildContext context) => XTypeGroup(
-    label: context.l10n.workspaceXmlFileTypeLabel,
-    extensions: const ['xml'],
-    mimeTypes: const ['application/xml', 'text/xml'],
+    label: context.l10n.eInvoiceUploadFileTypes,
+    extensions: const ['xml', 'pdf'],
+    mimeTypes: const ['application/xml', 'text/xml', 'application/pdf'],
   );
 
   Future<void> _add(BuildContext context, WidgetRef ref) async {
@@ -50,14 +50,29 @@ class EInvoiceInboxSection extends ConsumerWidget {
     await _receive(context, ref, file);
   }
 
-  /// Receives [file] — picked or dropped alike (#3623).
+  /// Receives [file], picked or dropped alike: its first bytes say whether it is a PDF, which the server reads, or an XML.
   Future<void> _receive(BuildContext context, WidgetRef ref, XFile file) async {
-    final l10n = context.l10n;
+    if (ref.read(eInvoiceUploadRunningProvider(workspaceId))) {
+      AppSnack.error(context, context.l10n.fileDropBusy);
+      return;
+    }
     final maxBytes =
         ref.read(pickedFileLimitProvider(PickedFileKind.supplierEInvoice));
-    final xml =
-        await contentOrSay(context, readPickedText(file, maxBytes: maxBytes));
+    final bytes =
+        await contentOrSay(context, readPickedBytes(file, maxBytes: maxBytes));
+    if (bytes == null || !context.mounted) return;
+    if (isPdfFile(bytes)) {
+      await EInvoicePdfUpload(workspaceId: workspaceId, fileName: file.name, bytes: bytes).send(context, ref);
+      return;
+    }
+    final xml = await contentOrSay(context, Future.value(pickedTextOf(bytes)));
     if (xml == null || !context.mounted) return;
+    await _receiveXml(context, ref, xml);
+  }
+
+  /// Reads the invoice [xml] and stores it in the inbox.
+  Future<void> _receiveXml(BuildContext context, WidgetRef ref, String xml) async {
+    final l10n = context.l10n;
     ReceivedEInvoice? received;
     final ok = await runGuarded(
       context,
@@ -215,6 +230,7 @@ class EInvoiceInboxSection extends ConsumerWidget {
     final drafts = ref.watch(mayCapturePurchasesProvider);
     // adding, matching and rejecting ask the server for one and the same right
     final works = ref.watch(mayFileArrivedEInvoicesProvider);
+    final uploading = ref.watch(eInvoiceUploadRunningProvider(workspaceId));
     final column = Column(
       key: const ValueKey('einvoice-inbox'),
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -231,11 +247,24 @@ class EInvoiceInboxSection extends ConsumerWidget {
         if (works) ...[
           OutlinedButton.icon(
             key: const ValueKey('inbox-add'),
-            onPressed: () => _add(context, ref),
+            onPressed: uploading ? null : () => _add(context, ref),
             icon: const Icon(Icons.upload_file_outlined),
             label: Text(l10n.eInvoiceInboxAdd),
           ),
           const SizedBox(height: AppSpacing.sm),
+          if (uploading) ...[
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                l10n.eInvoiceUploadReading,
+                key: const ValueKey('inbox-uploading'),
+                style: theme.textTheme.bodySmall,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            const LinearProgressIndicator(),
+            const SizedBox(height: AppSpacing.sm),
+          ],
         ],
         ArrivedEInvoices(workspaceId: workspaceId),
         switch (inbox) {
@@ -300,11 +329,9 @@ class EInvoiceInboxSection extends ConsumerWidget {
       ],
     );
     if (!works) return column;
-    // #3623 — a UBL or CII file dropped onto the inbox is received as a
-    // picked one; another kind says what the picker would have refused.
+    // a file dropped onto the inbox is received as a picked one; another kind hears which files the inbox takes
     return FileDropZone(
       typeGroup: _typeGroup(context),
-      wrongKindMessage: l10n.eInvoiceInboxUnreadable,
       onFile: (file) => _receive(context, ref, file),
       child: column,
     );

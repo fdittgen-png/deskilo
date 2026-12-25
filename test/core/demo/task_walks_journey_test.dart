@@ -374,9 +374,9 @@ void main() {
     final reply = notes.singleWhere((n) => n.body == 'Perfect, see you Thursday.');
     expect((reply.conversationId, reply.toMemberId), ('demo-conv-bruno', 'member-2'), reason: 'sent to Bruno');
 
-    // Back from the conversation to the messages, and back again to the alerts it was opened from (#4737).
-    await tester.tap(find.byKey(const ValueKey('conversation-back')));
-    await _settle(tester);
+    // At a desk window the conversation stands beside the messages, which stay in sight: one way back leads to the
+    // alerts they were opened from (#4737).
+    expect(find.byKey(const ValueKey('inbox-entry-demo-conv-bruno')), findsOneWidget);
     await tester.tap(find.byType(BackButton));
     await _settle(tester);
     expect(container.read(routerProvider).routeInformationProvider.value.uri.toString(), '/calendar?view=alerts');

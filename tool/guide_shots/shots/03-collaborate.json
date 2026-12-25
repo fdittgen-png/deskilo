@@ -108,7 +108,7 @@
    "shows": "Me, Messages: filters and the way to start a conversation",
    "steps": [
     {
-     "hash": "#/me?tab=messages",
+     "hash": "#/me/messages",
      "wait": 5000
     }
    ],
@@ -122,7 +122,7 @@
    "shows": "New conversation: find people",
    "steps": [
     {
-     "hash": "#/me?tab=messages",
+     "hash": "#/me/messages",
      "wait": 5000
     },
     {
@@ -140,12 +140,8 @@
    "shows": "New group",
    "steps": [
     {
-     "hash": "#/me?tab=messages",
+     "hash": "#/me/messages/new-group",
      "wait": 5000
-    },
-    {
-     "click": "@groupNew",
-     "wait": 3500
     }
    ],
    "full": false
@@ -155,10 +151,10 @@
    "persona": "owner",
    "fresh": true,
    "view": "phone",
-   "shows": "Discover: map",
+   "shows": "Discover",
    "steps": [
     {
-     "hash": "#/me?tab=discover",
+     "hash": "#/me/discover",
      "wait": 6000
     }
    ],
@@ -309,7 +305,7 @@
    "shows": "Me: who sees me, public profile and blocked people",
    "steps": [
     {
-     "hash": "#/me?tab=me",
+     "hash": "#/me/account",
      "wait": 5000
     }
    ],

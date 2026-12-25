@@ -257,10 +257,9 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
       onMention: pickMention,
       onRecord: pickRecord,
     );
-    // #4060 — at desk width the attach menu, the field and send are one row.
+    // #4060 — the attach menu, the field and send are one row in the messaging hub, and everywhere at desk width.
     final oneRow =
-        widget.referencesAllowed &&
-        WindowClass.of(context).atLeast(WindowClass.expanded);
+        widget.referencesAllowed && (widget.compact || WindowClass.of(context).atLeast(WindowClass.expanded));
     final field = AppComposerField(
           key: const ValueKey('member-note-body'),
           controller: _body,
@@ -318,9 +317,9 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
               ),
             ]),
           ),
-        if (!oneRow) field,
-        if (!widget.referencesAllowed)
-          Row(children: [
+        if (!oneRow && widget.referencesAllowed) field,
+        if (!widget.referencesAllowed) ...[
+          Row(crossAxisAlignment: CrossAxisAlignment.end, spacing: AppSpacing.xs, children: [
             if (widget.mentionCandidates.isNotEmpty)
               IconButton(
                 key: const ValueKey('member-note-mention'),
@@ -328,33 +327,24 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
                 onPressed: pickMention,
                 icon: const Icon(Icons.alternate_email),
               ),
-            Tooltip(
-              message: widget.referencesHint ?? '',
-              child: IconButton(
-                key: const ValueKey('composer-attach-locked'),
-                tooltip: widget.referencesHint,
-                onPressed: null,
-                icon: const Icon(Icons.link_off),
-              ),
-            ),
-            Expanded(
-              child: Text(
-                widget.referencesHint ?? '',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ),
-            _sendControl(l10n),
-          ])
-        else if (oneRow)
-          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            attach,
             Expanded(child: field),
             _sendControl(l10n),
-          ])
-        else if (widget.compact)
-          Row(children: [
+          ]),
+          if (widget.referencesHint case final hint?)
+            Padding(
+              key: const ValueKey('composer-attach-locked'),
+              padding: const EdgeInsets.only(top: AppSpacing.xs),
+              child: Text(
+                hint,
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+              ),
+            ),
+        ] else if (oneRow)
+          Row(crossAxisAlignment: CrossAxisAlignment.end, spacing: AppSpacing.xs, children: [
             attach,
-            const Spacer(),
+            Expanded(child: field),
             _sendControl(l10n),
           ])
         else

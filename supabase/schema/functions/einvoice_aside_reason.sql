@@ -14,8 +14,11 @@ begin
     return 'other_company';
   end if;
   if exists (select 1 from public.einvoice_inbox i
-              where i.workspace_id = p_workspace_id and upper(regexp_replace(i.invoice_number, '\s', '', 'g')) = v_number
-                and public.einvoice_company_keys(array[i.supplier_vat_id], '{}') && v_supplier)
+              left join public.suppliers r on r.id = i.supplier_id
+              where i.workspace_id = p_workspace_id and i.source_xml is not null
+                and upper(regexp_replace(i.invoice_number, '\s', '', 'g')) = v_number
+                and public.einvoice_company_keys(case when i.origin = 'linked' then array[r.tax_id_entered, r.tax_identifier]
+                                                      else array[i.supplier_vat_id] end, '{}') && v_supplier)
      or exists (select 1 from public.purchase_documents d
                   join public.suppliers s on s.workspace_id = d.workspace_id and s.id = d.supplier_id
                  where d.workspace_id = p_workspace_id and upper(regexp_replace(d.original_reference, '\s', '', 'g')) = v_number

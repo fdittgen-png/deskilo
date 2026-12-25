@@ -126,6 +126,9 @@ void main() {
     // Matched again through the real Match action: the same payment.
     await tester.tap(find.byKey(ValueKey('bank-line-tile-${line.id}')));
     await _settle(tester);
+    // Beside the movements, as wide as this page is, stands what the chosen one may settle.
+    await tester.tap(find.byKey(ValueKey('bank-candidate-$invoiceId')));
+    await _settle(tester);
     expect(find.byKey(ValueKey('bank-review-part-$invoiceId')), findsOneWidget, reason: 'it adds up exactly, so it is proposed');
     await tester.tap(find.byKey(const ValueKey('bank-match-confirm')));
     await _settle(tester);

@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- The project book never doubles (1385). The same request sent again answers {"replayed": true} and changes nothing, also
+-- The project book never doubles (1386). The same request sent again answers {"replayed": true} and changes nothing, also
 -- after the project was changed or the entry was billed; other content under the same id, and an id that a row without a
 -- request already has, are refused. An invoice asked for twice with one request id is one draft, answered as it stands now.
 -- An amount has at most the decimals of the business's currency, and what cannot be filed is refused by its name. Read as
@@ -54,12 +54,12 @@ $f$;
 create temporary table answers (step text primary key, got text);
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at) values
-  (pg_temp.u(1), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'book1385@example.test', '', now(), now(), now());
+  (pg_temp.u(1), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'book1386@example.test', '', now(), now(), now());
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags) values
-  (pg_temp.u(101), 'Book 1385 euro', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"standaloneInvoicing": true, "purchases": true, "serviceCategories": true}'),
-  (pg_temp.u(102), 'Book 1385 yen', 'FR', 'JPY', 'Asia/Tokyo', pg_temp.u(1), '{"standaloneInvoicing": true}'),
-  (pg_temp.u(103), 'Book 1385 dinar', 'FR', 'TND', 'Africa/Tunis', pg_temp.u(1), '{"standaloneInvoicing": true, "serviceCategories": true}'),
-  (pg_temp.u(104), 'Book 1385 off', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"standaloneInvoicing": false}');
+  (pg_temp.u(101), 'Book 1386 euro', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"standaloneInvoicing": true, "purchases": true, "serviceCategories": true}'),
+  (pg_temp.u(102), 'Book 1386 yen', 'FR', 'JPY', 'Asia/Tokyo', pg_temp.u(1), '{"standaloneInvoicing": true}'),
+  (pg_temp.u(103), 'Book 1386 dinar', 'FR', 'TND', 'Africa/Tunis', pg_temp.u(1), '{"standaloneInvoicing": true, "serviceCategories": true}'),
+  (pg_temp.u(104), 'Book 1386 off', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"standaloneInvoicing": false}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
 select pg_temp.u(200 + n), pg_temp.u(100 + n), pg_temp.u(1), true, true, 'active', '2026-01-01' from generate_series(1, 4) n;
 insert into public.service_categories (id, workspace_id, code, label, sort_order) values

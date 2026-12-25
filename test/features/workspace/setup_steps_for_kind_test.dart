@@ -4,6 +4,7 @@
 // `placeBooking` or needs it (or governs bookings); a business whose kind keeps
 // places off is not offered them, in the list or under "Add more", and every
 // other step stays. Nothing is written.
+import 'package:deskilo/features/workspace/domain/known_business_kind.dart';
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
 import 'package:deskilo/features/workspace/domain/setup_steps.dart';
 import 'package:deskilo/features/workspace/domain/setup_steps_for_kind.dart';
@@ -36,6 +37,20 @@ void main() {
           .map((s) => s.id),
       everyElement(isNot(isIn(setupStepsNeedingPlaces))),
     );
+  });
+
+  test('an association has the step for its fee without places, while it charges its members', () {
+    final pricing = setupSteps.firstWhere((s) => s.id == 'pricing');
+    const charges = {WorkspaceFeature.moneyTab, WorkspaceFeature.subscriptionInvoices};
+    expect(pricing.appliesTo(KnownBusinessKind.association.code, charges), isTrue);
+    expect(pricing.appliesTo(KnownBusinessKind.association.code, {WorkspaceFeature.moneyTab}), isFalse);
+    expect(pricing.appliesTo(KnownBusinessKind.practice.code, charges), isFalse);
+    expect(pricing.appliesTo(null, charges), isFalse);
+    expect(pricing.appliesTo(null, {WorkspaceFeature.moneyTab, WorkspaceFeature.placeBooking}), isTrue);
+
+    expect(setupStepsHiddenWithoutPlaces(KnownBusinessKind.association), setupStepsNeedingPlaces.difference({'pricing'}));
+    expect(setupStepsHiddenWithoutPlaces(KnownBusinessKind.practice), setupStepsNeedingPlaces);
+    expect(setupStepsHiddenWithoutPlaces(null), setupStepsNeedingPlaces);
   });
 
   test('a status without those steps keeps every other step and the server\'s '

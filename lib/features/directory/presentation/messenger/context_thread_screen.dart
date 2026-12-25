@@ -12,6 +12,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/me_kit/me_page.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../auth/providers/auth_providers.dart';
 import '../../domain/conversation_delivery.dart';
@@ -27,7 +28,10 @@ import 'block_person.dart';
 import 'context_thread/context_thread_composer.dart';
 import 'context_thread/context_thread_list.dart';
 import 'context_thread/context_thread_rules.dart';
+import 'context_thread/context_thread_tools.dart';
 import 'context_thread_parts.dart';
+import 'conversation_face.dart';
+import 'environment_pill.dart';
 import 'foreground_poll.dart';
 import 'message_actions_sheet.dart';
 import 'refusal_text.dart';
@@ -50,6 +54,7 @@ class ContextThreadScreen extends ConsumerStatefulWidget {
     this.subtitle = '',
     this.source = '',
     this.workspaceId,
+    this.business,
     this.peer,
     this.onBack,
     this.onClose,
@@ -67,6 +72,9 @@ class ContextThreadScreen extends ConsumerStatefulWidget {
 
   /// The business the conversation belongs to, on this server; its test side is marked in the title.
   final String? workspaceId;
+
+  /// The business the conversation is about, on whichever server: its messages wear its colour.
+  final String? business;
 
   /// The other person of an account conversation — who a reply goes to.
   final String? peer;
@@ -99,7 +107,6 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
   late String _seed = _draft.restored;
   int _seedGen = 0;
 
-  bool get _isInquiry => widget.kind.isInquiry;
   bool get _isGroup => widget.kind == MessageContextKind.accountGroup;
 
   late final _draft = ThreadDraft(
@@ -282,6 +289,12 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
     if (done && mounted) _leave();
   }
 
+  /// Who is in the group; a group the person left has no thread.
+  Future<void> _openGroup() async {
+    final left = await showAccountGroupSheet(context, _contextId);
+    if (left == true && mounted) _leave();
+  }
+
   /// The thread ended: its pane closes, or its route pops.
   void _leave() {
     final close = widget.onClose;
@@ -414,45 +427,31 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
         if (messagesLanded(before: before, after: after)) unawaited(_markRead());
       });
     }
-    final note = _deliveryNote();
-    return Scaffold(
+    final note = _deliveryNote(), onBack = widget.onBack;
+    final openGroup = _isGroup && _contextId.isNotEmpty ? () => unawaited(_openGroup()) : null;
+    return MePage(
       key: const ValueKey('context-thread'),
-      appBar: AppBar(
-        automaticallyImplyLeading: widget.onClose == null,
-        leading: widget.onBack == null ? null : ThreadBack(widget.onBack!),
-        title: ThreadTitle(widget.title, widget.subtitle, workspaceId: widget.workspaceId),
-        actions: [
-          if (_isGroup && _contextId.isNotEmpty)
-            IconButton(
-              key: const ValueKey('agroup-info'),
-              tooltip: l10n.taxRefGroup,
-              icon: const Icon(Icons.groups_outlined),
-              onPressed: () async {
-                final left = await showAccountGroupSheet(context, _contextId);
-                if (left == true && context.mounted) _leave();
-              },
-            ),
-          if (widget.kind == MessageContextKind.account && widget.peer != null)
-            IconButton(
-              key: const ValueKey('account-block'),
-              tooltip: l10n.blockPersonAction,
-              icon: const Icon(Icons.block_outlined),
-              onPressed: _block,
-            ),
-          if (_isInquiry && _contextId.isNotEmpty)
-            IconButton(
-              key: const ValueKey('inquiry-close'),
-              tooltip: l10n.messengerInquiryClose,
-              onPressed: _close,
-              icon: const Icon(Icons.task_alt),
-            ),
-        ],
+      title: widget.title,
+      about: widget.subtitle.isEmpty ? null : ConversationPlace(widget.subtitle, workspaceId: widget.workspaceId),
+      face: ConversationFace(kind: widget.kind, title: widget.title, business: widget.business),
+      onTitle: openGroup,
+      titleKey: const ValueKey('agroup-title'),
+      back: onBack == null ? null : ThreadBack(onBack),
+      inPanel: onBack == null && widget.onClose != null,
+      moreKey: const ValueKey('context-thread-more'),
+      tools: contextThreadTools(
+        l10n,
+        kind: widget.kind,
+        exists: _contextId.isNotEmpty,
+        close: _close,
+        openGroup: openGroup,
+        block: widget.kind == MessageContextKind.account && widget.peer != null ? _block : null,
       ),
-      body: CaptureShield(
+      said: [?widget.banner],
+      child: CaptureShield(
         onScreenshot: _recordCapture,
         child: Column(
           children: [
-            ?widget.banner,
             Expanded(
               child: switch (messages) {
                 AsyncData(value: final newest) => _list([...newest, ..._earlier],
@@ -481,6 +480,9 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
           loadingEarlier: _loadingEarlier,
           marks: ref.watch(messageMarksProvider(_marksKey)).value ?? MessageMarks.none,
           selfId: ref.watch(myAccountIdProvider),
+          color: conversationHue(context, widget.business),
+          // with one person, the head says who
+          named: widget.kind != MessageContextKind.account,
         ),
         actions: (loadEarlier: _loadEarlier, open: _actions, react: _react),
       );

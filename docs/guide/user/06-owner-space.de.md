@@ -954,7 +954,7 @@ Ihre Karten, Probestunden, Einzelstunden und Mitgliedschaften im Betrieb, in dem
 
 **Schritte**
 
-1. Öffnen Sie **Kurse** und tippen Sie auf **Meine Karten und Mitgliedschaften**, oder tippen Sie es in **Meine Finanzen** an.
+1. Öffnen Sie **Kurse** und tippen Sie auf **Meine Karten und Mitgliedschaften** oder wählen Sie es in [Meine Finanzen](app:/me/data?view=finances) hinter den drei Punkten.
 2. Jede Karte zeigt die übrigen von den verkauften Einheiten und den Tag, bis zu dem sie gilt; eine Mitgliedschaft mit Kontingent zeigt die in dieser Woche oder diesem Monat genutzten Einheiten.
 3. Unter **Monatliche Abonnements** zeigt jedes seinen Preis pro Monat, den nächsten abgerechneten Monat und den Tag, an dem eine Pause, eine Kündigung oder ein Ende wirkt.
 
@@ -1489,8 +1489,8 @@ Ihr Unternehmen hat Standorte im Ausland, in einem anderen Land oder einer ander
 **Gut zu wissen**
 
 - Jedes Haus zeigt sein Land, seine Währung und Ihre eigene Rolle dort. Wer ein Haus sonst noch besitzt, steht im Haus selbst.
-- Ein Mitglied eines Hauses sieht die anderen Häuser der Organisation auf Ich unter **Weitere Häuser von** der Organisation und tippt auf **Um Aufnahme bitten**. Eine Frage sagt zuerst, was das bedeutet: Sein Profil wird für dieses Haus sichtbar, ein eigenes Unternehmen mit eigenen Bedingungen, Preisen und eigener Währung.
-- Unter Ich stehen die Häuser zusammen unter dem Namen der Organisation: zuerst der Hauptsitz, dann nach Land.
+- Ein Mitglied eines Hauses sieht die anderen Häuser der Organisation in [Meine Orte](app:/me/spaces) unter **Weitere Häuser von** der Organisation und tippt auf **Um Aufnahme bitten**. Eine Frage sagt zuerst, was das bedeutet: Sein Profil wird für dieses Haus sichtbar, ein eigenes Unternehmen mit eigenen Bedingungen, Preisen und eigener Währung.
+- In Meine Orte stehen die Häuser zusammen unter dem Namen der Organisation: zuerst der Hauptsitz, dann nach Land.
 - In einem Haus tippen Sie oben auf den Namen des Unternehmens, um in ein anderes Haus der Organisation zu wechseln.
 - Beträge in verschiedenen Währungen stehen nebeneinander und werden nie addiert.
 - Der Hauptsitz geht zuletzt: Nehmen Sie zuerst die anderen Häuser heraus.
@@ -1699,7 +1699,7 @@ Sie möchten, dass sich Ihr Space leicht von den anderen unterscheiden lässt, d
 
 **Gut zu wissen**
 
-- Das Muster zeichnet Ihre Farbe auf die Karte dieses Spaces in Ich, auf seinen Chip und während der Space sich öffnet.
+- Das Muster zeichnet Ihre Farbe auf den Chip dieses Spaces und während der Space sich öffnet. In Ich steht jeder Betrieb stattdessen in einer von wenigen festen Farben, damit eine Person ihre Termine auseinanderhalten kann.
 - Es wird gespeichert, sobald Sie es antippen.
 
 **Siehe auch:** [Farben](help:user.workspace.settings.colours)
@@ -2132,6 +2132,7 @@ Sie möchten Ihre Zahlen für eigene Auswertungen in einer Tabelle.
 **Gut zu wissen**
 
 - Sie kommt als eine ZIP-Datei: eine Arbeitsmappe mit einem Tab für Buchungen, Zahlungen, Rechnungen, Mitglieder und Etagenplan, ein Verzeichnis, das die Zeilen zählt, und die gespeicherten Dateien des Spaces.
+- Das Original jeder empfangenen E-Rechnung liegt unverändert als XML oder PDF im Ordner **e-invoices-received** der ZIP-Datei. Konnte eines nicht gelesen werden, nennt die Datei **manifest.json** es mit dem Grund.
 - Es braucht die Funktion **Datenexport (Excel)** und die Berechtigung, Daten zu exportieren. Es ist nur ein Export: Nichts liest ihn wieder ein.
 
 **Siehe auch:** [Den Space exportieren (XML)](help:user.workspace.export.space-xml)

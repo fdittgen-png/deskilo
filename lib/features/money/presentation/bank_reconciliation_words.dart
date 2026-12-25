@@ -30,10 +30,12 @@ BankReconciliationWords bankReconciliationWordsOf(AppLocalizations l10n) =>
       section: (section, count) => switch (section) {
         BankReportSection.matched => l10n.bankReportMatched(count),
         BankReportSection.setAside => l10n.bankReportSetAside(count),
+        BankReportSection.toClarify => l10n.bankReportToClarify(count),
         BankReportSection.open => l10n.bankReportOpen(count),
       },
       total: l10n.bookReportTotal,
-      status: (line, money, date) => bankLineStatusLabel(l10n, line, money: money, date: date),
+      status: (line, money, date) =>
+          bankToClarifyLabel(l10n, line) ?? bankLineStatusLabel(l10n, line, money: money, date: date),
       unmappedLabel: l10n.bankReconUnmappedCount,
       fileArithmeticScope: l10n.bankReconFileArithmeticScope,
       sourceIssueText: (issue) => switch (issue) {

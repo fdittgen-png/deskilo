@@ -45,7 +45,7 @@ import '../../features/workspace/presentation/screens/workspace_applications_scr
 import '../../features/workspace/presentation/screens/workspace_code_screen.dart';
 import '../../features/workspace/presentation/screens/workspace_library_screen.dart';
 import '../../features/workspace/presentation/screens/workspace_settings_screen.dart';
-import '../../features/workspace/presentation/widgets/conversation_thread.dart';
+import '../../features/workspace/presentation/widgets/conversation_thread_page.dart';
 import '../../features/workspace/presentation/widgets/onboarding_host_gate.dart';
 import '../../features/workspace/presentation/widgets/setup_desk.dart';
 import '../../features/workspace/presentation/widgets/workspace_reports.dart';
@@ -384,6 +384,8 @@ List<RouteBase> _peopleRoutes(RouteEnv env) {
     // draws them beside its steps, elsewhere each is a page of its own.
     GoRoute(
       path: '/setup',
+      // on a wide window the guide's own address shows a step as well
+      onExit: (_, _) => leaveSetupStep(env),
       redirect: env.guard(
         const RouteAccess(
           features: [WorkspaceFeature.setupGuide],
@@ -392,7 +394,7 @@ List<RouteBase> _peopleRoutes(RouteEnv env) {
         ),
       ),
       builder: (context, state) =>
-          const SetupGuidePage(pageFor: setupPageFor),
+          SetupGuidePage(pageFor: setupPageFor, mayLeave: setupStepNavigation.requestExit),
       routes: [
         // #2868 — what the space does: a level per process from plain answers.
         GoRoute(
@@ -410,9 +412,7 @@ List<RouteBase> _peopleRoutes(RouteEnv env) {
         // see. Every way out of it asks the step first (#3629).
         GoRoute(
           path: 'step/:id',
-          onExit: (_, _) => env.ref.read(authStateProvider).value == null
-              ? true
-              : setupStepNavigation.requestExit(),
+          onExit: (_, _) => leaveSetupStep(env),
           // The screen is built here (the feature audit reads which screens
           // a route builds) and in `setupPageFor` for the desk: the same.
           pageBuilder: (context, state) => setupPage(

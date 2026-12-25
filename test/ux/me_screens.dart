@@ -72,7 +72,7 @@ class MeScreen {
   /// PageSpec's extra); null for a page reached by its address alone.
   final Object? Function()? extra;
 
-  /// The files under lib/features/me/presentation that build its Scaffold.
+  /// The files of Me (test/lint/me_files.dart) that build its page.
   final List<String> sources;
   final Map<String, MeStateBuilder> states;
 }
@@ -403,7 +403,7 @@ final List<MeScreen> meScreens = [
   const MeScreen(
     id: 'discover',
     route: '/me/discover',
-    sources: [],
+    sources: ['directory_screen.dart'],
     states: {'populated': _populated, 'empty': _empty},
   ),
   // #3554 — Discover narrowed to a kind: the chips stay with nothing found
@@ -420,33 +420,33 @@ final List<MeScreen> meScreens = [
   const MeScreen(
     id: 'messages',
     route: '/me/messages',
-    sources: [],
+    sources: ['unified_inbox_view.dart'],
     states: {'populated': _populated, 'empty': _empty},
   ),
   // #4795 slice 9c -- the pages Messages opens, beside the dock.
   const MeScreen(
     id: 'messages · new',
     route: '/me/messages/new',
-    sources: [],
+    sources: ['account_messenger_screen.dart'],
     states: {'populated': _populated},
   ),
   const MeScreen(
     id: 'messages · a person',
     route: '/me/messages/user-2?name=Ana',
-    sources: [],
+    sources: ['account_thread.dart'],
     states: {'populated': _populated},
   ),
   const MeScreen(
     id: 'messages · a thread',
     route: '/me/messages/thread',
-    sources: [],
+    sources: ['context_thread_screen.dart'],
     states: {'populated': _populated},
     extra: _inquiryThread,
   ),
   const MeScreen(
     id: 'messages · inquiries',
     route: '/me/messages/inquiries',
-    sources: [],
+    sources: ['space_inquiries_screen.dart'],
     states: {'populated': _populated},
     extra: _spaceInquiries,
   ),
@@ -454,26 +454,26 @@ final List<MeScreen> meScreens = [
   const MeScreen(
     id: 'messages · starred',
     route: '/me/messages/starred',
-    sources: [],
+    sources: ['starred_messages_screen.dart'],
     states: {'populated': _populated},
   ),
   const MeScreen(
     id: 'messages · new group',
     route: '/me/messages/new-group',
-    sources: [],
+    sources: ['create_group_screen.dart'],
     states: {'populated': _populated},
   ),
   // #4795 slice 9c -- the spaces this server manages, opened from Places.
   const MeScreen(
     id: 'spaces · manage',
     route: '/me/spaces/manage',
-    sources: [],
+    sources: ['profiles_screen.dart'],
     states: {'populated': _populated},
   ),
   const MeScreen(
     id: 'data',
     route: '/me/data',
-    sources: [],
+    sources: ['me_data_tab.dart'],
     states: {'populated': _populated, 'empty': _empty},
   ),
   // #3556 (1b) -- paying what I select: the states the selection, the
@@ -481,7 +481,7 @@ final List<MeScreen> meScreens = [
   const MeScreen(
     id: 'data · paying a selection',
     route: '/me/data?view=finances',
-    sources: [],
+    sources: ['my_finances_screen.dart'],
     states: {
       'nothing payable': _nothingPayable,
       'a selection': _aSelection,
@@ -495,31 +495,75 @@ final List<MeScreen> meScreens = [
   const MeScreen(
     id: 'data · my reservations',
     route: '/me/data?view=reservations',
-    sources: [],
+    sources: ['my_reservations_body.dart'],
     states: {'populated': _populated, 'empty': _empty},
   ),
   const MeScreen(
     id: 'account',
     route: '/me/account',
-    sources: ['me_account_tab.dart'],
+    sources: ['me_account_page.dart', 'me_account_tab.dart'],
     states: {'populated': _populated, 'empty': _empty},
   ),
   // #4795 slice 9c -- the connected installations, from the avatar menu.
   const MeScreen(
     id: 'account · connections',
     route: '/me/account/connections',
+    sources: ['connections_screen.dart'],
+    states: {'populated': _populated},
+  ),
+  // #5540 -- what the account opens inside Me: how I sign in, what others may do with my data, what is written on my
+  // documents, how I read dates and amounts, and the third view of my data.
+  const MeScreen(
+    id: 'account · linked accounts',
+    route: '/me/account/linked',
     sources: [],
     states: {'populated': _populated},
   ),
+  const MeScreen(
+    id: 'account · privacy',
+    route: '/me/account/privacy',
+    sources: [],
+    states: {'populated': _populated},
+  ),
+  const MeScreen(
+    id: 'account · personal information',
+    route: '/me/account/personal',
+    sources: ['personal_info_screen.dart'],
+    states: {'populated': _populated},
+  ),
+  const MeScreen(
+    id: 'formats',
+    route: '/me/formats',
+    sources: ['regional_formats_section.dart'],
+    states: {'populated': _populated},
+  ),
+  const MeScreen(
+    id: 'data · personal information',
+    route: '/me/data?view=profile',
+    sources: [],
+    states: {'populated': _populated, 'empty': _empty},
+  ),
 ];
 
-/// The files holding a Scaffold the guards cover without a table row of their
-/// own: the shell around every screen, the screen of another person, and the
-/// detail of a business, which opens in the peek and has no address: its own
-/// test (me_who_sees_me_test) opens it at both widths and with large text.
+/// The files that build a page the guards cover without a table row of their
+/// own, each with the test that walks it.
 const List<String> meShellScaffolds = [
+  // the shell around every screen
   'me_personal_shell.dart',
   'me_shell.dart',
+  // the page of another person (public_profile_test)
   'public_person_screen.dart',
+  // the detail of a business, which opens in the peek and has no address (me_who_sees_me_test, at both widths and with
+  // large text)
   'known_business_peek.dart',
+  // the page of a business in Discover: in the peek, or public (public_space_page_test)
+  'public_workspace_view.dart',
+  // free places, reached from Discover and public (availability_search_screen_test)
+  'availability_search_screen.dart',
+  // the classes offered nearby, which open in the peek (class_directory_panel_test)
+  'class_directory_panel.dart',
+  // a conversation with a business, in the pane beside the list (conversation_pane_test)
+  'workspace_conversation_pane.dart',
+  // the settings of a business, whose rows about the person Me shows too (settings_sections_test, walked_routes)
+  'settings_screen.dart',
 ];

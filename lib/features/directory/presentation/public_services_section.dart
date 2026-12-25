@@ -9,7 +9,9 @@ import 'package:flutter/material.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_spacing.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../domain/public_workspace.dart';
 import 'public_service_line.dart';
 
@@ -34,9 +36,12 @@ publicServiceGroups(List<PublicService> services) {
 }
 
 class PublicServicesSection extends StatelessWidget {
-  const PublicServicesSection({super.key, required this.services, this.onAsk});
+  const PublicServicesSection({super.key, required this.services, required this.hue, this.onAsk});
 
   final List<PublicService> services;
+
+  /// The colour of the business whose services they are.
+  final Color hue;
 
   /// Opens an inquiry naming the service; null where none can be sent.
   final void Function(PublicService service)? onAsk;
@@ -44,42 +49,38 @@ class PublicServicesSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (services.isEmpty) return const SizedBox.shrink();
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final format = personalFormatOf(context);
+    final l10n = context.l10n, format = personalFormatOf(context);
     final groups = publicServiceGroups(services);
     final onAsk = this.onAsk;
-    return Padding(
+    return Column(
       key: const ValueKey('public-workspace-services'),
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(l10n.placeServicesTitle, style: theme.textTheme.titleMedium),
-          for (final group in groups) ...[
-            if (groups.length > 1 || group.category != null)
-              Padding(
-                padding: const EdgeInsets.only(top: AppSpacing.sm),
-                child: Text(
-                  group.category ?? l10n.placeServicesOther,
-                  style: theme.textTheme.titleSmall,
-                ),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        MeHeading(l10n.placeServicesTitle),
+        for (final group in groups) ...[
+          if (groups.length > 1 || group.category != null)
+            Padding(
+              padding: const EdgeInsets.only(left: MeSpace.s4, top: MeSpace.s2, right: MeSpace.s4),
+              child: Text(
+                group.category ?? l10n.placeServicesOther,
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(color: MeTokens.of(context).secondaryText),
               ),
-            for (final (i, s) in group.services)
-              _ServiceRow(
-                key: ValueKey('public-workspace-service-$i'),
-                index: i,
-                service: s,
-                terms: publicServiceTerms(
-                  l10n,
-                  s,
-                  format.moneyNamed(s.currency).formatMinor(s.priceMinor),
-                ),
-                onAsk: onAsk == null ? null : () => onAsk(s),
+            ),
+          for (final (i, s) in group.services)
+            _ServiceRow(
+              key: ValueKey('public-workspace-service-$i'),
+              index: i,
+              service: s,
+              hue: hue,
+              terms: publicServiceTerms(
+                l10n,
+                s,
+                format.moneyNamed(s.currency).formatMinor(s.priceMinor),
               ),
-          ],
+              onAsk: onAsk == null ? null : () => onAsk(s),
+            ),
         ],
-      ),
+      ],
     );
   }
 }
@@ -92,33 +93,30 @@ class _ServiceRow extends StatelessWidget {
     super.key,
     required this.index,
     required this.service,
+    required this.hue,
     required this.terms,
     this.onAsk,
   });
 
   final int index;
   final PublicService service;
+  final Color hue;
   final String terms;
   final VoidCallback? onAsk;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final onAsk = this.onAsk;
-    final tile = ListTile(
+    final l10n = context.l10n, onAsk = this.onAsk;
+    final tile = MeEntry(
       key: ValueKey('public-workspace-service-ask-$index'),
-      contentPadding: EdgeInsets.zero,
-      minTileHeight: 48,
-      title: Text(service.name),
-      subtitle: Text(terms),
-      trailing: onAsk == null
+      title: service.name,
+      hue: hue,
+      lines: [Text(terms)],
+      corner: onAsk == null
           ? null
           : Text(
               l10n.placeServiceAskShort,
-              style: theme.textTheme.labelLarge?.copyWith(
-                color: theme.colorScheme.primary,
-              ),
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(color: MeTokens.of(context).accent),
             ),
       onTap: onAsk,
     );

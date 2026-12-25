@@ -147,15 +147,6 @@
       }
     }
   },
-  "meLinkedPendingOn": "Waiting for approval · {host}",
-  "@meLinkedPendingOn": {
-    "description": "Subtitle of a pending space on another server.",
-    "placeholders": {
-      "host": {
-        "type": "String"
-      }
-    }
-  },
   "meSectionMine": "My history and data",
   "@meSectionMine": {
     "description": "Section heading in Me: the person's own history and data."
@@ -272,10 +263,6 @@
   "portalVisibilityLink": "Who can find and message me",
   "@portalVisibilityLink": {
     "description": "Row in the account messenger leading to the visibility card in Me."
-  },
-  "portalVisibilityLinkBody": "Chosen in Me, under Who sees me.",
-  "@portalVisibilityLinkBody": {
-    "description": "Subtitle: where that choice is made."
   },
   "portalEnterSpace": "Enter",
   "@portalEnterSpace": {

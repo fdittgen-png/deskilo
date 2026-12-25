@@ -11,5 +11,9 @@
   "meGroupInstallations": "Connected installations",
   "@meGroupInstallations": {
     "description": "#1846 Me groups: meGroupInstallations"
+  },
+  "meGroupConnections": "Connections",
+  "@meGroupConnections": {
+    "description": "Heading of the account page: the servers the person is connected to, and the assistants that may act for them"
   }
 }

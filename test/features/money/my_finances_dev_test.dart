@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
-import '../../helpers/screens/my_finances_screen.dart' show invoice, show;
+import '../../helpers/screens/my_finances_screen.dart' show invoice, show, showSums;
 
 FakeWorkspaceRepository _spaces() {
   final repo = FakeWorkspaceRepository.withWorkspace();
@@ -61,6 +61,7 @@ void main() {
       ),
       workspace: _spaces(),
     );
+    await showSums(tester);
     // The total is production only.
     final summary = find.byKey(const ValueKey('finances-summary'));
     expect(

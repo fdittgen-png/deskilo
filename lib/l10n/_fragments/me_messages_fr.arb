@@ -1,4 +1,6 @@
 {
   "@@locale": "fr",
-  "meThreadShared": "En commun"
+  "meThreadShared": "En commun",
+  "inboxPinned": "Épinglées",
+  "inboxEarlier": "Plus tôt"
 }

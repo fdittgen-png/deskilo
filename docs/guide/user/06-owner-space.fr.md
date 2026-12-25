@@ -954,7 +954,7 @@ Vos cartes, cours d'essai, séances à l'unité et abonnements dans l'entreprise
 
 **Étapes**
 
-1. Ouvrez **Cours** et touchez **Mes cartes et abonnements**, ou touchez-le dans **Mes finances**.
+1. Ouvrez **Cours** et touchez **Mes cartes et abonnements**, ou choisissez-le dans le menu à trois points de [Mes finances](app:/me/data?view=finances).
 2. Chaque carte montre les séances restantes sur celles vendues, et le jour jusqu'auquel elle est valable ; un abonnement avec un quota montre les séances utilisées cette semaine ou ce mois-ci.
 3. Sous **Abonnements mensuels**, chacun montre son prix par mois, le prochain mois facturé, et le jour où une suspension, une résiliation ou une fin prend effet.
 
@@ -1489,8 +1489,8 @@ Votre entreprise a des sites à l'étranger, dans un autre pays ou une autre dev
 **Bon à savoir**
 
 - Chaque maison indique son pays, sa devise et votre propre rôle. Qui d'autre en est propriétaire se lit dans la maison elle-même.
-- Un membre d'une maison voit les autres maisons de l'organisation sur Moi, sous **Autres maisons de** l'organisation, et touche **Demander à rejoindre**. Une question dit d'abord ce que cela implique : son profil devient visible pour cette maison, qui est une activité à part entière avec ses propres conditions, prix et devise.
-- Dans Moi, les maisons sont regroupées sous le nom de l'organisation : la tête d'abord, puis par pays.
+- Un membre d'une maison voit les autres maisons de l'organisation dans [Mes lieux](app:/me/spaces), sous **Autres maisons de** l'organisation, et touche **Demander à rejoindre**. Une question dit d'abord ce que cela implique : son profil devient visible pour cette maison, qui est une activité à part entière avec ses propres conditions, prix et devise.
+- Dans Mes lieux, les maisons sont regroupées sous le nom de l'organisation : la tête d'abord, puis par pays.
 - Dans une maison, touchez le nom de l'entreprise en haut pour passer à une autre maison de l'organisation.
 - Les montants dans des devises différentes sont affichés côte à côte et jamais additionnés.
 - La tête part en dernier : retirez d'abord les autres maisons.
@@ -1699,7 +1699,7 @@ Vous voulez que votre espace se distingue facilement des autres auxquels une per
 
 **Bon à savoir**
 
-- Le motif dessine votre couleur sur la carte de cet espace dans Moi, sur sa pastille et pendant l'ouverture de l'espace.
+- Le motif dessine votre couleur sur la pastille de cet espace et pendant l'ouverture de l'espace. Dans Moi, en revanche, chaque entreprise porte l'une de quelques couleurs fixes, pour que l'on distingue les dates des unes et des autres.
 - Il s'enregistre dès que vous le touchez.
 
 **Voir aussi:** [Couleurs](help:user.workspace.settings.colours)
@@ -2132,6 +2132,7 @@ Vous voulez vos chiffres dans un tableur pour votre propre analyse.
 **Bon à savoir**
 
 - Il arrive sous forme d'un seul ZIP : un classeur avec un onglet pour les réservations, les paiements, les factures, les membres et le plan, un manifeste qui compte les lignes, et les fichiers stockés de l'espace.
+- L'original de chaque facture électronique reçue se trouve inchangé, en XML ou en PDF, dans le dossier **e-invoices-received** du ZIP. Si l'un d'eux n'a pas pu être lu, le fichier **manifest.json** le nomme et dit pourquoi.
 - Il faut la fonctionnalité **Export des données (Excel)** et l'autorisation d'exporter les données. C'est un export seulement : rien ne le relit.
 
 **Voir aussi:** [Exporter l'espace (XML)](help:user.workspace.export.space-xml)

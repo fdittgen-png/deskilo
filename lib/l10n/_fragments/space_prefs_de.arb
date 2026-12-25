@@ -4,6 +4,8 @@
   "spaceRatingClear": "Keine Bewertung",
   "spaceMoveUp": "Nach oben",
   "spaceMoveDown": "Nach unten",
+  "spaceMoveFirst": "Steht schon an erster Stelle",
+  "spaceMoveLast": "Steht schon an letzter Stelle",
   "spaceOptions": "Optionen für {name}",
   "@spaceOptions": {
     "placeholders": {

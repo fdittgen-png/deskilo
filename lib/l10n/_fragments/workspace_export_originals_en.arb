@@ -1,0 +1,27 @@
+{
+  "@@locale": "en",
+  "workspaceExportOriginalsMissing": "Not every received e-invoice is in the export. The file manifest.json in it says which one is missing and why.",
+  "@workspaceExportOriginalsMissing": {
+    "description": "said after the export was saved, when an original of a received e-invoice is not in it; manifest.json is the name of a file"
+  },
+  "workspaceExportOriginalsNotRead": "The file could not be read. Make the export again.",
+  "@workspaceExportOriginalsNotRead": {
+    "description": "in the list inside the export: why the original of a received e-invoice is missing"
+  },
+  "workspaceExportOriginalsGone": "The file is no longer there, or you may not read it.",
+  "@workspaceExportOriginalsGone": {
+    "description": "in the list inside the export: why the original of a received e-invoice is missing"
+  },
+  "workspaceExportOriginalsEmpty": "DesKilo holds no file for this document.",
+  "@workspaceExportOriginalsEmpty": {
+    "description": "in the list inside the export: why the original of a received e-invoice is missing"
+  },
+  "workspaceExportOriginalsListNotRead": "The list of the received e-invoices could not be read to its end. More of them may be missing. Make the export again.",
+  "@workspaceExportOriginalsListNotRead": {
+    "description": "in the list inside the export: the received e-invoices could not all be listed"
+  },
+  "workspaceExportOriginalsNotYet": "Reading the received e-invoices for an export is not yet possible here.",
+  "@workspaceExportOriginalsNotYet": {
+    "description": "in the list inside the export: the server does not hand out the received e-invoices yet"
+  }
+}

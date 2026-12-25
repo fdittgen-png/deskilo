@@ -90,6 +90,13 @@ Future<BankWorkList> bankWorkList(Ref ref, String statementId) async {
       : work;
 }
 
+/// What an equal movement ended as last time, for each open movement of a statement: read once for all of them.
+final bankLastTimeProvider = FutureProvider.autoDispose.family<Map<String, BankLastTime>, String>(
+  (ref, statementId) => ref.watch(bankStatementRepositoryProvider).fetchLastTime(statementId),
+  retry: (_, _) => null,
+  name: 'bankLastTimeProvider',
+);
+
 /// What the invented name of each supplier of a business is made from while the app is being filmed, by the name the bank
 /// writes. Suppliers that cannot be read, as by whoever may not see them, leave each movement its own invented name.
 final recordedSupplierPartiesProvider = FutureProvider.autoDispose.family<Map<String, String>, String>((ref, workspaceId) async {

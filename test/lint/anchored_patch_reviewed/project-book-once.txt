@@ -1,6 +1,6 @@
 # restates project_work_v1 from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema),
 # which carries 1295's patch and 1318's body; against that body the change is one record per request for create, add,
 # convert and invoice, the rights asked by command_actor before every write, typed values refused by name, and prices
-# written with the currency's decimals. pgTAP 763 was green on the body before and is unchanged on this one, 1385 reads
+# written with the currency's decimals. pgTAP 763 was green on the body before and is unchanged on this one, 1386 reads
 # every branch that changed.
-project_work_v1@1385
+project_work_v1@1386

@@ -3617,6 +3617,10 @@
   "@availabilitySearchAction": {
     "description": "#2833 Discover action that opens the availability search over the listed businesses."
   },
+  "availabilitySearchAnswers": "What each business answered",
+  "@availabilitySearchAnswers": {
+    "description": "Heading over what each business that was asked answered."
+  },
   "availabilitySearchCheapest": "Cheapest",
   "@availabilitySearchCheapest": {
     "description": "#2833 marks the cheapest quoted current offer of a comparable group."
@@ -4784,6 +4788,125 @@
   "@bankDetachTitle": {
     "description": "BK1 #5213 Title of the dialog that detaches a movement from the payment a customer declared."
   },
+  "bankEndsBook": "Book {amount} as {what}",
+  "@bankEndsBook": {
+    "description": "The button that books what is left of a bank movement; {amount} arrives formatted, {what} is the name of its category, or that it is an income.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankEndsCost": "Bank charge or other cost",
+  "@bankEndsCost": {
+    "description": "What money out of the bank account was that no bill stands for."
+  },
+  "bankEndsIncomeVat": "An income with VAT needs an invoice.",
+  "@bankEndsIncomeVat": {
+    "description": "Beside interest booked from the bank: this way takes no VAT."
+  },
+  "bankEndsOther": "Or it is something else",
+  "@bankEndsOther": {
+    "description": "Heading over the other things a bank movement can be."
+  },
+  "bankEndsSecondPerson": "A second person must approve a cost of this amount. Nothing was booked. Record it as a bill: a bill can wait for its approval.",
+  "@bankEndsSecondPerson": {
+    "description": "Why a cost was not booked from the bank movement, and what to do instead."
+  },
+  "bankEntryIncome": "Interest or other income",
+  "@bankEntryIncome": {
+    "description": "What money received on the bank account is that no customer owed: interest, for example."
+  },
+  "bankEntryUndoBody": "A counter-entry of the same day takes it out of the books, and the movement is to do again. Both entries and the reason stay on record.",
+  "@bankEntryUndoBody": {
+    "description": "What undoing a cost or an income booked from a bank movement does."
+  },
+  "bankEntryUndoReasonRequired": "Say why it is undone.",
+  "@bankEntryUndoReasonRequired": {
+    "description": "Under the reason when none was given for undoing what was booked from a bank movement."
+  },
+  "bankEntryUndoTitle": "Undo {amount} as {what}?",
+  "@bankEntryUndoTitle": {
+    "description": "Title of the page that asks why a cost or an income booked from a bank movement is undone; {amount} arrives formatted, {what} is the name of its category, or that it is an income.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankEntryUndoTooltip": "Undo {what}",
+  "@bankEntryUndoTooltip": {
+    "description": "Tooltip of the undo button beside what was booked from a bank movement; {what} is the name of its category, or that it is an income.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankEntryUndone": "Undone. The movement is to do again.",
+  "@bankEntryUndone": {
+    "description": "Said after what was booked from a bank movement was undone."
+  },
+  "bankFeeBookedNotPaid": "The fee is booked. The invoices are not paid yet. {why}",
+  "@bankFeeBookedNotPaid": {
+    "description": "Only the first of two steps went through; why says what went wrong with the second.",
+    "placeholders": {
+      "why": {
+        "type": "String",
+        "example": "Not saved: no connection"
+      }
+    }
+  },
+  "bankFeeKept": "The bank kept a fee of {amount}",
+  "@bankFeeKept": {
+    "description": "Tick in the review of a card payout: the difference between the invoices and the money that arrived is the fee of the bank. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€5.00"
+      }
+    }
+  },
+  "bankFeeLineChanged": "The movement has changed meanwhile. Review it again as it is now.",
+  "@bankFeeLineChanged": {
+    "description": "Somebody changed the bank movement after the person opened its review."
+  },
+  "bankFeeNotPaidReason": "The invoices were not paid",
+  "@bankFeeNotPaidReason": {
+    "description": "Reason kept on record when the fee is taken back in the review."
+  },
+  "bankFeePay": "{count, plural, one{Pay {count} invoice · book {fee} as {what}} other{Pay {count} invoices · book {fee} as {what}}}",
+  "@bankFeePay": {
+    "description": "Button of the review with the fee ticked: pays the invoices and books the fee under its category.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      },
+      "fee": {
+        "type": "String",
+        "example": "€5.00"
+      },
+      "what": {
+        "type": "String",
+        "example": "Bank charges"
+      }
+    }
+  },
+  "bankFeeSecondPerson": "A second person must approve a fee of this amount. Nothing was booked or paid. Without the fee the invoices can be paid in part.",
+  "@bankFeeSecondPerson": {
+    "description": "The fee is above what one person may approve alone."
+  },
+  "bankFeeTakeBack": "Take the fee back",
+  "@bankFeeTakeBack": {
+    "description": "Button: undoes the booked fee while no invoice needs it."
+  },
   "bankFileSaid": "{file}: {message}",
   "@bankFileSaid": {
     "description": "#5136 A result of a bank file import, said with the name of the file it is about. The placeholder message is a whole sentence with its full stop.",
@@ -4900,6 +5023,42 @@
       }
     }
   },
+  "bankLastTime": "As last time ({day}): {what}",
+  "@bankLastTime": {
+    "description": "On an open bank movement: what an equal one was booked or set aside as; {day} arrives formatted, {what} is its category, that it was an income, or the kind it was set aside as.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankLastTimeRetired": "Last time ({day}): {what}. This category is no longer in use: choose another one.",
+  "@bankLastTimeRetired": {
+    "description": "On an open bank movement when the category of the equal one is retired; {day} arrives formatted, {what} is the name of the category.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankLastTimeSetAside": "Set aside {amount} as {what}",
+  "@bankLastTimeSetAside": {
+    "description": "The button that sets a bank movement aside as an equal one was last time; {amount} arrives formatted, {what} is the kind, such as Tax or Private.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
   "bankLineAllocated": "{count, plural, one{{count} invoice} other{{count} invoices}} · {allocated} allocated · {credit} credit",
   "@bankLineAllocated": {
     "description": "Movement status: money in that paid several invoices, or left a credit. count is the number of invoices, allocated what they took together, credit what is still credit; both are formatted amounts.",
@@ -4931,6 +5090,15 @@
   "bankLineBillAwaiting": "Bill awaiting approval",
   "@bankLineBillAwaiting": {
     "description": "#5201 Movement status: a supplier's bill was recorded from this debit and waits for its approval."
+  },
+  "bankLineBookedAs": "Booked as {what}",
+  "@bankLineBookedAs": {
+    "description": "Where a bank movement stands that was booked without a bill or an invoice; {what} is the name of its category, or that it is an income.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
   },
   "bankLineCameBack": "Came back on {day}",
   "@bankLineCameBack": {
@@ -5114,6 +5282,15 @@
       }
     }
   },
+  "bankLineToClarify": "To clarify: {note}",
+  "@bankLineToClarify": {
+    "description": "An open bank movement nobody can explain yet, in the list, with the note a person typed.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
   "bankMarkAmount": "amount equal",
   "@bankMarkAmount": {
     "description": "Why an invoice fits, inside a list of reasons."
@@ -5187,6 +5364,10 @@
         "type": "String"
       }
     }
+  },
+  "bankNotInvoice": "Not an invoice",
+  "@bankNotInvoice": {
+    "description": "Under a bank movement: opens what else it can be, such as a cost of the bank, interest, a payment without an invoice, or set aside. Also the title of that page."
   },
   "bankNoticeMap": "Map its movements",
   "@bankNoticeMap": {
@@ -5875,6 +6056,15 @@
       }
     }
   },
+  "bankReportToClarify": "To clarify ({count, plural, one{{count}} other{{count}}})",
+  "@bankReportToClarify": {
+    "description": "Heading in the report of a bank statement and in the list of its movements: the open movements nobody can explain yet, with their number.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "bankReturnBody": "This money in may bring back a payment out of the same account. Confirmed, each payment the movement out made is undone with your reason, a bill it paid is due again, and both movements name each other. Reopening either one reopens both; the payments stay undone.",
   "@bankReturnBody": {
     "description": "#5286 Dialog text: what confirming a returned payment does."
@@ -6113,7 +6303,7 @@
   "@bankSetAsideAction": {
     "description": "#5136 4b Match task and money-out dialog: the button that sets a movement aside (it needs no match)."
   },
-  "bankSetAsideBody": "A movement set aside needs no match. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.",
+  "bankSetAsideBody": "A movement set aside needs no match; one to clarify stays to do. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.",
   "@bankSetAsideBody": {
     "description": "#5136 4b Dialog text: what setting a movement aside does and does not do."
   },
@@ -6144,6 +6334,10 @@
   "bankSetAsideKindTax": "Tax",
   "@bankSetAsideKindTax": {
     "description": "#5136 4b Kind of a movement set aside: a tax paid or refunded."
+  },
+  "bankSetAsideKindToClarify": "To clarify",
+  "@bankSetAsideKindToClarify": {
+    "description": "A choice for a bank movement nobody can explain yet: it stays in the list of what is to do, with a note. Also the name of that part of the list."
   },
   "bankSetAsideNoteLabel": "Note",
   "@bankSetAsideNoteLabel": {
@@ -6947,7 +7141,7 @@
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
-  "biContributionNotProfit": "Not a profit: no depreciation, payroll or bank charges are in it.",
+  "biContributionNotProfit": "Not a profit: no depreciation or payroll is in it, and only the bank charges you recorded are.",
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },
@@ -20646,6 +20840,10 @@
       }
     }
   },
+  "discoveryKindsLabel": "Kind of business",
+  "@discoveryKindsLabel": {
+    "description": "What the line of kinds in Discover is, for a screen reader."
+  },
   "discoveryLoadedCount": "Places loaded: {loaded} · shown: {shown} · directories answering: {answered} of {sources}",
   "@discoveryLoadedCount": {
     "description": "Shown as a text in discovery list view (directory). Placeholders: {loaded} (int), {shown} (int), {answered} (int), {sources} (int). The number is not a count: it is a figure after a label and a colon or in brackets, read as a value; the sentence has no noun to agree with. [not a count: loaded, shown, answered, sources]",
@@ -21265,9 +21463,9 @@
   "@eInvoiceArrivedRejectThere": {
     "description": "in the reject dialog, for an invoice that arrived through the platform"
   },
-  "eInvoiceArrivedTitle": "Arrived from your platform",
+  "eInvoiceArrivedTitle": "Arrived, not in your inbox",
   "@eInvoiceArrivedTitle": {
-    "description": "heading above the documents the platform handed over that are not in the inbox"
+    "description": "heading above the documents, handed over by the platform or uploaded, that are not in the inbox"
   },
   "eInvoiceArrivedTooLarge": "The file is too large to be read.",
   "@eInvoiceArrivedTooLarge": {
@@ -21518,7 +21716,7 @@
   "@eInvoiceIdentityTitle": {
     "description": "#2358 legal identity: the e-invoicing address section"
   },
-  "eInvoiceInboxAdd": "Add a supplier invoice (XML)",
+  "eInvoiceInboxAdd": "Add a supplier invoice (XML or PDF)",
   "@eInvoiceInboxAdd": {
     "description": "#2358 supplier e-invoice inbox"
   },
@@ -21538,7 +21736,7 @@
   "@eInvoiceInboxEmpty": {
     "description": "#2358 supplier e-invoice inbox"
   },
-  "eInvoiceInboxIntro": "E-invoices your suppliers send you. Add the XML file (UBL or CII), then match it to an expense that was filed, or reject it.",
+  "eInvoiceInboxIntro": "E-invoices your suppliers send you. Add the XML file (UBL or CII) or the PDF with the invoice in it, then match it to an expense that was filed, or reject it.",
   "@eInvoiceInboxIntro": {
     "description": "#2358 supplier e-invoice inbox"
   },
@@ -21867,6 +22065,55 @@
   "eInvoiceTestFieldsTitle": "Test environment (UAT)",
   "@eInvoiceTestFieldsTitle": {
     "description": "#3882 e-invoice config: the test-environment fields of the chosen connector"
+  },
+  "eInvoiceUploadFailed": "The PDF could not be added. Try again.",
+  "@eInvoiceUploadFailed": {
+    "description": "the server could not store an uploaded PDF"
+  },
+  "eInvoiceUploadFeatureOff": "E-invoicing is switched off here. Nothing was added.",
+  "@eInvoiceUploadFeatureOff": {
+    "description": "a PDF was uploaded while e-invoicing is off"
+  },
+  "eInvoiceUploadFileTypes": "E-invoice (XML or PDF)",
+  "@eInvoiceUploadFileTypes": {
+    "description": "the kinds of file the inbox takes, in the file dialog"
+  },
+  "eInvoiceUploadNotAPdf": "This file is not a PDF. Nothing was added.",
+  "@eInvoiceUploadNotAPdf": {
+    "description": "an uploaded file is no PDF"
+  },
+  "eInvoiceUploadNotAllowed": "You may not add supplier invoices here. Someone who approves expenses and sees the finances can.",
+  "@eInvoiceUploadNotAllowed": {
+    "description": "whoever uploads a PDF has not the rights"
+  },
+  "eInvoiceUploadNotProcessed": "Reading this PDF took too long. Nothing was added, and you can send it again.",
+  "@eInvoiceUploadNotProcessed": {
+    "description": "the server ran out of time while it read an uploaded PDF"
+  },
+  "eInvoiceUploadNotYet": "Adding a PDF is not yet possible here. Nothing was added; an XML file can be.",
+  "@eInvoiceUploadNotYet": {
+    "description": "the server does not know the upload of a PDF yet"
+  },
+  "eInvoiceUploadReading": "Reading the PDF…",
+  "@eInvoiceUploadReading": {
+    "description": "shown while an uploaded PDF is sent and read"
+  },
+  "eInvoiceUploadSendAgain": "Send again",
+  "@eInvoiceUploadSendAgain": {
+    "description": "button: sends the same PDF once more"
+  },
+  "eInvoiceUploadToDecide": "The invoice is in your inbox, to decide.",
+  "@eInvoiceUploadToDecide": {
+    "description": "said after an uploaded PDF was filed in the inbox"
+  },
+  "eInvoiceUploadTooLarge": "This PDF is larger than {megabytes} MB. Nothing was added.",
+  "@eInvoiceUploadTooLarge": {
+    "description": "an uploaded PDF is larger than the server takes [not a count: megabytes]",
+    "placeholders": {
+      "megabytes": {
+        "type": "int"
+      }
+    }
   },
   "editorAddLevel": "Add level",
   "@editorAddLevel": {
@@ -23558,7 +23805,7 @@
   "@erasureStoreAccounts": {
     "description": "#1915 rights requests: erasureStoreAccounts"
   },
-  "erasureStoreAnswers": "Your answers to the space's questions",
+  "erasureStoreAnswers": "Your answers to the business's questions",
   "@erasureStoreAnswers": {
     "description": "#1915 rights requests: erasureStoreAnswers"
   },
@@ -23566,7 +23813,7 @@
   "@erasureStoreBackups": {
     "description": "#1915 rights requests: erasureStoreBackups"
   },
-  "erasureStoreClientRecords": "The space keeps what it must keep by its own duty",
+  "erasureStoreClientRecords": "The business keeps what it must keep by its own duty",
   "@erasureStoreClientRecords": {
     "description": "an erasure preview, under what is kept: one fixed sentence, said to everyone, whether or not the space keeps a client record of the person"
   },
@@ -23582,7 +23829,7 @@
   "@erasureStoreEmploymentTerms": {
     "description": "the erasure preview: kept by the business"
   },
-  "erasureStoreHeldAnswers": "Answers under a retention hold the space documented",
+  "erasureStoreHeldAnswers": "Answers under a retention hold the business documented",
   "@erasureStoreHeldAnswers": {
     "description": "#1915 rights requests: erasureStoreHeldAnswers"
   },
@@ -23602,11 +23849,11 @@
   "@erasureStoreOtherInstallations": {
     "description": "#1915 rights requests: erasureStoreOtherInstallations"
   },
-  "erasureStorePastBookings": "Past bookings — the space's occupancy record",
+  "erasureStorePastBookings": "Past bookings — the business's occupancy record",
   "@erasureStorePastBookings": {
     "description": "#1915 rights requests: erasureStorePastBookings"
   },
-  "erasureStoreProfile": "Your profile (when this is your last space)",
+  "erasureStoreProfile": "Your profile (when this is your last business)",
   "@erasureStoreProfile": {
     "description": "#1915 rights requests: erasureStoreProfile"
   },
@@ -25937,6 +26184,10 @@
   "exportSheetNameInvoiceLines": "Invoice lines",
   "@exportSheetNameInvoiceLines": {
     "description": "#3485 exportSheetName: the label for case 'invoice_lines'."
+  },
+  "exportSheetNameInvoiceLinkDeliveries": "Delivered to linked customers",
+  "@exportSheetNameInvoiceLinkDeliveries": {
+    "description": "exportSheetName: the label for case 'invoice_link_deliveries', which invoices reached a linked customer."
   },
   "exportSheetNameInvoiceMatches": "Invoice settlements",
   "@exportSheetNameInvoiceMatches": {
@@ -28866,10 +29117,6 @@
   "@fileShowInFolder": {
     "description": "Notice action after a desktop save to a chosen place: open the folder that holds the file"
   },
-  "financesAllSpaces": "All spaces",
-  "@financesAllSpaces": {
-    "description": "Shown as a button or chip label in my finances parts (money)."
-  },
   "financesAmountHidden": "Amount hidden",
   "@financesAmountHidden": {
     "description": "#2557 C5 Me › Finances: what a screen reader says for a hidden amount on a compact card."
@@ -28916,18 +29163,6 @@
   "financesColumnAmount": "Amount",
   "@financesColumnAmount": {
     "description": "#2557 C4 Me › Finances: the rows header, the amount in its own currency."
-  },
-  "financesColumnDocument": "Document and period",
-  "@financesColumnDocument": {
-    "description": "#2557 C4 Me › Finances: the rows header, document and period."
-  },
-  "financesColumnState": "Document and payment",
-  "@financesColumnState": {
-    "description": "#2557 C4 Me › Finances: the rows header, document and payment state."
-  },
-  "financesColumnWorkspace": "Issued by",
-  "@financesColumnWorkspace": {
-    "description": "#2557 C4 Me › Finances: the rows header, the issuing workspace."
   },
   "financesContinueFailed": "The payment could not be continued. Try again.",
   "@financesContinueFailed": {
@@ -29032,7 +29267,7 @@
       }
     }
   },
-  "financesDevSection": "Development spaces — test data, not counted above",
+  "financesDevSection": "Test businesses — test data, not counted above",
   "@financesDevSection": {
     "description": "Shown as a text in my finances parts (money)."
   },
@@ -29364,17 +29599,9 @@
   "@financesSelectionClear": {
     "description": "#3556 Selection bar: clears the selection (tooltip)"
   },
-  "financesSelectionInvoiceAmount": "{number} · {amount}",
-  "@financesSelectionInvoiceAmount": {
-    "description": "#3556 Confirmation: one invoice and what it still owes",
-    "placeholders": {
-      "number": {
-        "type": "String"
-      },
-      "amount": {
-        "type": "String"
-      }
-    }
+  "financesSelectionHint": "Tick invoices of one business to pay them together.",
+  "@financesSelectionHint": {
+    "description": "Beside my open invoices, while none is selected: what the boxes before them are for."
   },
   "financesSelectionMonthAmount": "{month}: {amount}",
   "@financesSelectionMonthAmount": {
@@ -29421,7 +29648,7 @@
   "@financesShowAmount": {
     "description": "#2557 C5 Me › Finances: reveals one compact card's amount."
   },
-  "financesSourceUnavailable": "The documents of {host} could not be read right now; what is shown comes from your other spaces.",
+  "financesSourceUnavailable": "The documents of {host} could not be read right now; what is shown comes from the other businesses.",
   "@financesSourceUnavailable": {
     "description": "Me › Finances: a connected host whose documents could not be read is named above the lists; the rest is complete",
     "placeholders": {
@@ -32514,6 +32741,10 @@
   "@inboxChatsTab": {
     "description": "#702 - the inbox tab that holds conversations"
   },
+  "inboxEarlier": "Earlier",
+  "@inboxEarlier": {
+    "description": "#5540 Me › Messages: the heading over the conversations whose last message is older than yesterday. Short: it stands where Today and Yesterday stand."
+  },
   "inboxFilterAll": "All",
   "@inboxFilterAll": {
     "description": "Shown as a text in inbox header (directory)."
@@ -32530,10 +32761,6 @@
   "@inboxMessengerDoor": {
     "description": "workspace inbox: door to the Me messenger"
   },
-  "inboxMoreActions": "More actions",
-  "@inboxMoreActions": {
-    "description": "#2556 inbox header: Tooltip of the secondary menu holding New group and Starred."
-  },
   "inboxNoArchived": "No archived conversations.",
   "@inboxNoArchived": {
     "description": "Shown as a text in unified inbox view (directory)."
@@ -32542,14 +32769,9 @@
   "@inboxNoUnread": {
     "description": "Shown as a text in unified inbox view (directory)."
   },
-  "inboxRequestsCount": "Requests: {count}",
-  "@inboxRequestsCount": {
-    "description": "#2556 inbox header: The labelled count of message requests waiting; tapping it shows them. The number is not a count: it is a figure after a label and a colon or in brackets, read as a value; the sentence has no noun to agree with. [not a count: count]",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
+  "inboxPinned": "Pinned",
+  "@inboxPinned": {
+    "description": "#5540 Me › Messages: the heading over the conversations the person pinned to the top of the list."
   },
   "inboxShowOlder": "Show older conversations",
   "@inboxShowOlder": {
@@ -32808,7 +33030,7 @@
   "@instanceDelegated": {
     "description": "#1829 instance owner"
   },
-  "instanceDelegatesHelp": "A delegate can run the installation-wide setup for assistants. Delegates cannot delegate further and see no other workspace.",
+  "instanceDelegatesHelp": "A delegate can run the installation-wide setup for assistants. Delegates cannot delegate further and see no other business.",
   "@instanceDelegatesHelp": {
     "description": "#1829 instance owner"
   },
@@ -33531,7 +33753,7 @@
   "@instanceOwnerCopyEmail": {
     "description": "#1829 instance owner"
   },
-  "instanceOwnerHelp": "This installation is shared by all its workspaces. The instance owner answers for it: contact them about anything that concerns the whole installation, such as assistants.",
+  "instanceOwnerHelp": "This installation is shared by all its businesses. The instance owner answers for it: contact them about anything that concerns the whole installation, such as assistants.",
   "@instanceOwnerHelp": {
     "description": "#1829 instance owner"
   },
@@ -37804,6 +38026,18 @@
   "journeyHowConfirmationWorkspace": "Another admin confirms the declared payment; the issuer then matches the registered payment to the invoice (Mark as paid) — a validation rule may hand the match to the validators. Paid more? A credit note. Paid less? Partially paid, the rest owed until paid or written off.",
   "@journeyHowConfirmationWorkspace": {
     "description": "Shown as a text in invoice process sheet (money)."
+  },
+  "journeyHowInMeBusiness": "Business",
+  "@journeyHowInMeBusiness": {
+    "description": "Label of the side that issues the invoice, in the explanation of invoicing opened in Me."
+  },
+  "journeyHowInMeConfirmation": "Nothing to do — unless the business recorded the payment for them: then they confirm it in Events, if they have an account.",
+  "@journeyHowInMeConfirmation": {
+    "description": "What the member does at the confirmation step, in the explanation of invoicing opened in Me."
+  },
+  "journeyHowInMePayment": "Pays online (settled at once) or by transfer, then records the payment so the business knows.",
+  "@journeyHowInMePayment": {
+    "description": "What the member does at the payment step, in the explanation of invoicing opened in Me."
   },
   "journeyHowIntro": "Four steps, the same for every invoice. Each one says whose move it is.",
   "@journeyHowIntro": {
@@ -42907,6 +43141,10 @@
   "@meAccountInMeBody": {
     "description": "Subtitle: the account settings are the person's in every space."
   },
+  "meAccountParts": "Parts of this page",
+  "@meAccountParts": {
+    "description": "Name of the line of chips that lead to the parts of the page Privacy and account, for a screen reader."
+  },
   "meAddressSaveFailed": "Could not save your address. Please try again.",
   "@meAddressSaveFailed": {
     "description": "Error when saving the postal address from My account failed."
@@ -43276,7 +43514,7 @@
   "@meDataWorkspacesEmpty": {
     "description": "#2557 C3 no workspace to export from."
   },
-  "meDataWorkspacesScope": "Each business exports what it holds about you — membership, reservations, ledger and invoices — from its own server, one file per business. Your personal account's part is the card above.",
+  "meDataWorkspacesScope": "Each business exports what it holds about you — membership, reservations, ledger and invoices — from its own server, one file per business. Your personal account's part is above.",
   "@meDataWorkspacesScope": {
     "description": "#2557 C3 what each workspace's export covers."
   },
@@ -43384,9 +43622,13 @@
   "@meFunctionsFailed": {
     "description": "#4758 the switch could not be saved"
   },
-  "meFunctionsIntro": "What Me shows. Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.",
+  "meFunctionsIntro": "Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.",
   "@meFunctionsIntro": {
     "description": "#4758 the Me functions card: what it is for"
+  },
+  "meFunctionsTitle": "What Me shows",
+  "@meFunctionsTitle": {
+    "description": "#4758 heading over the switches of what the person's own Me shows"
   },
   "meGreetingAfternoon": "Good afternoon, {name}",
   "@meGreetingAfternoon": {
@@ -43423,6 +43665,10 @@
   "@meGroupAdd": {
     "description": "Shown as a title in me spaces list (me), and 1 other place."
   },
+  "meGroupConnections": "Connections",
+  "@meGroupConnections": {
+    "description": "Heading of the account page: the servers the person is connected to, and the assistants that may act for them"
+  },
   "meGroupDelete": "Delete group",
   "@meGroupDelete": {
     "description": "Shown as a text in me spaces chrome (me)."
@@ -43442,6 +43688,10 @@
   "meGroupMove": "Move to group…",
   "@meGroupMove": {
     "description": "Shown as a text in space row controls (me)."
+  },
+  "meGroupMoveTitle": "Move to a group",
+  "@meGroupMoveTitle": {
+    "description": "The title over the groups a place can be moved to (me)."
   },
   "meGroupOther": "Other",
   "@meGroupOther": {
@@ -43690,6 +43940,18 @@
   "@meLeaveOwner": {
     "description": "Disabled menu item for an owner, who must hand the space over first."
   },
+  "meLeavePlace": "{sides, plural, one{Leave this place} other{Leave {name}}}",
+  "@meLeavePlace": {
+    "description": "The entry of a place's menu that leaves it. A place is one business, or a business with its side for test data (sides = 2); where there are two, the entry names the one that is left. Placeholders: {sides} (int), {name} (String).",
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "meLeaveSide": "Leave {side}",
   "@meLeaveSide": {
     "description": "Shown as a text in me spaces list (me). Placeholders: {side} (String).",
@@ -43702,6 +43964,18 @@
   "meLeaveTeacher": "If you teach there, your teacher's record stays with the business and is no longer linked to you.",
   "@meLeaveTeacher": {
     "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
+  },
+  "meLeaveTestPlace": "{sides, plural, one{Leave this place} other{Leave {name} (Test business)}}",
+  "@meLeaveTestPlace": {
+    "description": "The same entry for the side for test data: where the business itself stands beside it, both have one name and the words in brackets tell them apart. Placeholders: {sides} (int), {name} (String).",
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "meLeaveTitle": "Leave {name}?",
   "@meLeaveTitle": {
@@ -43724,15 +43998,6 @@
   "meLinkedOpenBody": "This place lives on {host}. It opens here, on that server's own connection; nothing is switched and your own server is not used for it.",
   "@meLinkedOpenBody": {
     "description": "Explains that a space on another server opens by switching this app to that server.",
-    "placeholders": {
-      "host": {
-        "type": "String"
-      }
-    }
-  },
-  "meLinkedPendingOn": "Waiting for approval · {host}",
-  "@meLinkedPendingOn": {
-    "description": "Subtitle of a pending space on another server.",
     "placeholders": {
       "host": {
         "type": "String"
@@ -46472,10 +46737,6 @@
   "@myBusinessesFaceBusinesses": {
     "description": "Me › My businesses: the receivables of each business (#4167)"
   },
-  "myBusinessesFacePersonal": "Personal",
-  "@myBusinessesFacePersonal": {
-    "description": "Me › My businesses: the receivables of each business (#4167)"
-  },
   "myBusinessesIntro": "What each of your businesses is still owed. The figures are kept per business and per currency: they are never added together and never set against what the business owes.",
   "@myBusinessesIntro": {
     "description": "Me › My businesses: the receivables of each business (#4167)"
@@ -46529,7 +46790,7 @@
   "@myReservationsCancel": {
     "description": "#2553 C3 My reservations: cancels the booking on its own server."
   },
-  "myReservationsCancelBody": "The server of its space cancels it. The place is free again for others.",
+  "myReservationsCancelBody": "The place becomes free for others again.",
   "@myReservationsCancelBody": {
     "description": "#2553 C3 My reservations: what cancelling does: the server of the booking's own space is asked."
   },
@@ -46579,17 +46840,9 @@
   "@myReservationsColumnKind": {
     "description": "#2553 C4 My reservations: the wide table's column of what was booked (seat, desk, office, level)."
   },
-  "myReservationsColumnStatus": "Status",
-  "@myReservationsColumnStatus": {
-    "description": "#2553 C4 My reservations: the wide table's column of where the booking stands."
-  },
   "myReservationsColumnWhen": "Date and time",
   "@myReservationsColumnWhen": {
     "description": "#2553 C4 My reservations: the wide table's column of a booking's day and times."
-  },
-  "myReservationsColumnWorkspace": "Workspace",
-  "@myReservationsColumnWorkspace": {
-    "description": "#2553 C4 My reservations: the wide table's column of the booking's workspace and place."
   },
   "myReservationsEmpty": "No reservations in this period.",
   "@myReservationsEmpty": {
@@ -46651,7 +46904,7 @@
   "@myReservationsMisconfigured": {
     "description": "#2553 My reservations: the registry lacks the personal rows."
   },
-  "myReservationsNoWorkspace": "Choose a space to see your reservations on its server.",
+  "myReservationsNoWorkspace": "Choose a business to see your reservations on its server.",
   "@myReservationsNoWorkspace": {
     "description": "#2553 My reservations: no workspace context to read on."
   },
@@ -46663,10 +46916,6 @@
         "type": "int"
       }
     }
-  },
-  "myReservationsSourceAll": "All servers",
-  "@myReservationsSourceAll": {
-    "description": "#2553 C3 My reservations: the source filter that shows every workspace server."
   },
   "myReservationsSourceProblem": "{source}: {problem}",
   "@myReservationsSourceProblem": {
@@ -46693,7 +46942,7 @@
   "@myReservationsSourceStale": {
     "description": "#2553 C4 My reservations: a server did not answer a read again; its bookings stay on screen as they were last read."
   },
-  "myReservationsSourceUnnamed": "A workspace server",
+  "myReservationsSourceUnnamed": "A business's server",
   "@myReservationsSourceUnnamed": {
     "description": "#2553 C2 My reservations: a workspace host whose spaces have no name the person may read."
   },
@@ -46746,13 +46995,9 @@
   "@myReservationsUnnamedPlace": {
     "description": "#2553 My reservations: a booked place without a name."
   },
-  "myReservationsUnsupported": "This server does not list reservations for the personal space yet.",
+  "myReservationsUnsupported": "This server does not list your own reservations yet.",
   "@myReservationsUnsupported": {
     "description": "#2553 My reservations: an older host without the read."
-  },
-  "myReservationsView": "View",
-  "@myReservationsView": {
-    "description": "#2553 C3 My reservations: reads one booking again from its own server and shows it."
   },
   "mySessionFeesIntro": "The statements confirmed for the sessions you gave, the latest month first.",
   "@mySessionFeesIntro": {
@@ -46876,10 +47121,6 @@
   "mySpacesUnavailable": "Your places could not be read.",
   "@mySpacesUnavailable": {
     "description": "#2554 My spaces: the spaces could not be read"
-  },
-  "mySpacesVerified": "Membership verified",
-  "@mySpacesVerified": {
-    "description": "#2554 My spaces: the membership was read from the space's own server"
   },
   "myVisitsHelp": "Visits you asked for or were admitted to, as a guest. A visit is not a membership.",
   "@myVisitsHelp": {
@@ -51976,7 +52217,7 @@
   "@personalBirthdayClear": {
     "description": "Shown as the tooltip in birthday field (profile)."
   },
-  "personalBirthdayHelp": "Only you, people allowed to see members' personal data and the workspace's privacy admin can read it. Someone who only issues invoices cannot.",
+  "personalBirthdayHelp": "Only you, people allowed to see members' personal data and the business's privacy admin can read it. Someone who only issues invoices cannot.",
   "@personalBirthdayHelp": {
     "description": "Shown as the helper text of a field in birthday field (profile)."
   },
@@ -51992,7 +52233,7 @@
   "@personalInfoCompany": {
     "description": "#886 personal-information form / feature: personalInfoCompany"
   },
-  "personalInfoCompanyScope": "Applies to your whole account, not to one workspace.",
+  "personalInfoCompanyScope": "Applies to your whole account, not to one business.",
   "@personalInfoCompanyScope": {
     "description": "#3281 personalInfoCompanyScope"
   },
@@ -52834,6 +53075,14 @@
   "@portalConnectionsHint": {
     "description": "Shown as the text in connections screen (directory)."
   },
+  "portalConnectionsNone": "No other server is connected.",
+  "@portalConnectionsNone": {
+    "description": "Connected servers: said where the person has connected no server but this one."
+  },
+  "portalConnectionsNoneHint": "A place on another server appears in Me once you connect that server.",
+  "@portalConnectionsNoneHint": {
+    "description": "Connected servers: under portalConnectionsNone, what connecting one is for."
+  },
   "portalCopyEmail": "Copy the e-mail",
   "@portalCopyEmail": {
     "description": "Button on a public space page: copy its e-mail address."
@@ -53148,10 +53397,6 @@
   "portalVisibilityLink": "Who can find and message me",
   "@portalVisibilityLink": {
     "description": "Row in the account messenger leading to the visibility card in Me."
-  },
-  "portalVisibilityLinkBody": "Chosen in Me, under Who sees me.",
-  "@portalVisibilityLinkBody": {
-    "description": "Subtitle: where that choice is made."
   },
   "portalWebsite": "Website",
   "@portalWebsite": {
@@ -53511,7 +53756,7 @@
   "@privacyAdminTitle": {
     "description": "Shown as the title in privacy admin screen (members)."
   },
-  "privacyErase": "Leave this workspace and erase my data",
+  "privacyErase": "Leave this business and erase my data",
   "@privacyErase": {
     "description": "#719 - privacy & data"
   },
@@ -53536,7 +53781,7 @@
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
-  "privacyEraseOwner": "An owner hands the workspace over first (Members & plans → Co-ownership).",
+  "privacyEraseOwner": "An owner hands the business over first (Members & plans → Co-ownership).",
   "@privacyEraseOwner": {
     "description": "#719 - privacy & data"
   },
@@ -53544,7 +53789,7 @@
   "@privacyErasePhraseLabel": {
     "description": "#4661 privacy: the label of the field where the erase phrase is typed."
   },
-  "privacyEraseTarget": "This erases your data in {space} only. Your other spaces and other installations keep their own records.",
+  "privacyEraseTarget": "This erases your data in {space} only. Other businesses and other installations keep their own records.",
   "@privacyEraseTarget": {
     "description": "#2558 account rights: exact target and retention honesty",
     "placeholders": {
@@ -53553,7 +53798,7 @@
       }
     }
   },
-  "privacyErasedIn": "Your data in {space} is erased. What the space must keep stays for its retention period; other installations are not affected.",
+  "privacyErasedIn": "Your data in {space} is erased. What the business must keep stays for its retention period; other installations are not affected.",
   "@privacyErasedIn": {
     "description": "#2558 account rights: exact target and retention honesty",
     "placeholders": {
@@ -53618,7 +53863,7 @@
       }
     }
   },
-  "privacyNoticeEssential": "Needed to run the account and the space",
+  "privacyNoticeEssential": "Needed to run the account and the business",
   "@privacyNoticeEssential": {
     "description": "#1914 privacy notice: privacyNoticeEssential"
   },
@@ -53805,7 +54050,7 @@
   "@privacySelfServiceOff": {
     "description": "Shown as the text in refusal text (core), and 3 other places."
   },
-  "privacySpaceNotice": "This space's privacy notice",
+  "privacySpaceNotice": "This business's privacy notice",
   "@privacySpaceNotice": {
     "description": "#1914 privacy notice: privacySpaceNotice"
   },
@@ -54254,7 +54499,7 @@
   "@profilesAdd": {
     "description": "FAB opening create/join to add another membership"
   },
-  "profilesAllWorkspaces": "Every workspace (platform owner)",
+  "profilesAllWorkspaces": "Every business (platform owner)",
   "@profilesAllWorkspaces": {
     "description": "#937 platform owner: profilesAllWorkspaces"
   },
@@ -54304,7 +54549,7 @@
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
-  "profilesSectionMine": "Your workspaces",
+  "profilesSectionMine": "Your places",
   "@profilesSectionMine": {
     "description": "The name of the profiles page's section listing the workspaces the person belongs to (#4795)."
   },
@@ -55091,10 +55336,6 @@
   "publicProfilePublishedInfo": "Information published by this business. Missing information does not mean that a facility is absent.",
   "@publicProfilePublishedInfo": {
     "description": "Public profile: PublishedInfo."
-  },
-  "publicProfileRefreshing": "Refreshing published information…",
-  "@publicProfileRefreshing": {
-    "description": "Public profile: Refreshing."
   },
   "publicProfileRegularHours": "Regular hours in the business’s timezone; exceptions and live availability may differ.",
   "@publicProfileRegularHours": {
@@ -59112,6 +59353,10 @@
   "@refusalAppReceiptKept": {
     "description": "#3732 Refusal DKY02: an availability receipt is append-only"
   },
+  "refusalBankFeeNeeded": "The payments or the income of this movement need this fee: undo one of them first. Nothing was changed.",
+  "@refusalBankFeeNeeded": {
+    "description": "Refusal DKB04 when the fee the bank kept of money in is undone while payments or an income of the same movement use its amount."
+  },
   "refusalBankFileRefused": "The server refused the statement whole (too large, too many movements, or several currencies). Nothing was imported.",
   "@refusalBankFileRefused": {
     "description": "#2380 Refusal DKB03: the server refused the statement whole."
@@ -60531,7 +60776,7 @@
   "@regionalDeviceZone": {
     "description": "#711 - globalization"
   },
-  "regionalDeviceZoneHint": "Off: times show in the workspace's zone, the one bookings are made in. On: your device's, labelled where it differs.",
+  "regionalDeviceZoneHint": "Off: times show in the business's zone, the one bookings are made in. On: your device's, labelled where it differs.",
   "@regionalDeviceZoneHint": {
     "description": "#711 - globalization"
   },
@@ -63604,7 +63849,7 @@
       }
     }
   },
-  "rightsRequestTargetUnknown": "To a space no longer in your list",
+  "rightsRequestTargetUnknown": "To a business no longer in your list",
   "@rightsRequestTargetUnknown": {
     "description": "#2558 account rights: exact target and retention honesty"
   },
@@ -63612,7 +63857,7 @@
   "@rightsRequestsEmpty": {
     "description": "#1915 rights requests: rightsRequestsEmpty"
   },
-  "rightsRequestsHint": "Ask the space for a copy, a correction, a restriction or erasure — answered within one calendar month.",
+  "rightsRequestsHint": "Ask the business for a copy, a correction, a restriction or erasure — answered within one calendar month.",
   "@rightsRequestsHint": {
     "description": "#1915 rights requests: rightsRequestsHint"
   },
@@ -63620,7 +63865,7 @@
   "@rightsRequestsTitle": {
     "description": "#1915 rights requests: rightsRequestsTitle"
   },
-  "rightsStatusCompleted": "Answered — the space recorded what it did",
+  "rightsStatusCompleted": "Answered — the business recorded what it did",
   "@rightsStatusCompleted": {
     "description": "#1915 rights requests: rightsStatusCompleted"
   },
@@ -65327,7 +65572,7 @@
   "@searchWordsFunctionBadgeSignIn": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Sign in with a badge\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionBankImport": "reconciliation, incoming payments",
+  "searchWordsFunctionBankImport": "reconciliation, incoming payments, bank charges, bank fee, account fee, card fee, card terminal, interest, to clarify, unclear payment",
   "@searchWordsFunctionBankImport": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bank statements\"; words a person would type, not a translation"
   },
@@ -72732,22 +72977,6 @@
   "@setupAdvancedSettings": {
     "description": "#3282 the collapsed section of the setup guide with the workspace settings, the feature switches and the plan editor."
   },
-  "setupAllSteps": "All steps: {done} of {total}",
-  "@setupAllSteps": {
-    "description": "#4074 the setup head's count of every step the space uses, named as all steps. The numbers are figures after a label and a colon, read as values. [not a count: done, total]",
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "setupAllStepsNote": "Includes steps for later",
-  "@setupAllStepsNote": {
-    "description": "#4074 the line under the all-steps count: it includes steps for later."
-  },
   "setupAnswerSourceEarlier": "Answered before answers said where they came from: confirm or change it.",
   "@setupAnswerSourceEarlier": {
     "description": "#3703 the setup questions: an answer saved before sources were kept, until the owner confirms it"
@@ -72945,6 +73174,10 @@
   "@setupBasicsSaveFailed": {
     "description": "#2870 setup steps: setupBasicsSaveFailed"
   },
+  "setupCheckAndGoLive": "Check and go live",
+  "@setupCheckAndGoLive": {
+    "description": "Link of the setup guide to the page that reviews the answers and opens the business."
+  },
   "setupChoicesAdvanced": "Adjust each area",
   "@setupChoicesAdvanced": {
     "description": "Workspace configuration guidance and status."
@@ -73003,18 +73236,6 @@
   "@setupChoicesUnsaved": {
     "description": "Workspace configuration guidance and status."
   },
-  "setupDeskProgress": "{total, plural, one{{total} step} other{{total} steps}}, {done, plural, =0{none done} one{{done} done} other{{done} done}}",
-  "@setupDeskProgress": {
-    "description": "#3629 the setup guide's steps beside a step on a large window: how many of the steps the space uses are done.",
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "setupDraftChanged": "Changed by someone else while you were editing.",
   "@setupDraftChanged": {
     "description": "#2869 setup drafts: another configurer changed the setup step's draft meanwhile"
@@ -73059,6 +73280,57 @@
   "@setupEmployeesRoles": {
     "description": "the button of the setup step to the page where a role gets a right"
   },
+  "setupFirstGoalBooking": "Take the first booking",
+  "@setupFirstGoalBooking": {
+    "description": "Heading of the setup guide while nobody has booked a place, a class or an appointment yet."
+  },
+  "setupFirstGoalCount": "{done} of {total} done",
+  "@setupFirstGoalCount": {
+    "description": "The one counter of the setup guide, under its heading: how many of the one or two steps before the first goal are done. Both numbers are figures read as values. [not a count: done, total]",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "setupFirstGoalFee": "Charge the first membership fee",
+  "@setupFirstGoalFee": {
+    "description": "Heading of the setup guide of an association that has not charged a membership fee yet."
+  },
+  "setupFirstGoalInvoice": "Send your first invoice",
+  "@setupFirstGoalInvoice": {
+    "description": "Heading of the setup guide while a business has not issued an invoice yet."
+  },
+  "setupGoalBannerLine": "{goal}: {progress}",
+  "@setupGoalBannerLine": {
+    "description": "The setup banner as one text, where it has no title: the first goal, such as Send your first invoice, then how far the business is, such as 1 of 2 done and the next step.",
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      },
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "setupGoalBannerNext": "{done} of {total} done · Next: {step}",
+  "@setupGoalBannerNext": {
+    "description": "Line of the setup banner on the overview, What needs you and Reserve: how many of the one or two steps before the first goal are done, and the step to do now. Both numbers are figures read as values. [not a count: done, total]",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "step": {
+        "type": "String"
+      }
+    }
+  },
   "setupGoalBecause": "Because your goal is {milestone}.",
   "@setupGoalBecause": {
     "description": "#3076 — the check page says which goal decides what stops opening.",
@@ -73072,26 +73344,21 @@
   "@setupGoalChange": {
     "description": "#3076 — opens the screen where the space's levels, and so its goal, are chosen."
   },
-  "setupGoalChecks": "{required, plural, one{This goal: {ready} of {required} check done} other{This goal: {ready} of {required} checks done}}",
-  "@setupGoalChecks": {
-    "description": "#4074 the setup head's count of the chosen goal's checks, named as the goal's. The count is of the checks (required); how many are done is a figure read as a value. [not a count: ready]",
-    "placeholders": {
-      "ready": {
-        "type": "int"
-      },
-      "required": {
-        "type": "int"
-      }
-    }
+  "setupGoalChargeFees": "Charge the fees",
+  "@setupGoalChargeFees": {
+    "description": "Button of the ready card: opens the page where the members' fees are charged."
   },
-  "setupGoalLine": "Your goal: {milestone}",
-  "@setupGoalLine": {
-    "description": "#3076 — the hub states the goal the space chose, derived from the last milestone that applies.",
-    "placeholders": {
-      "milestone": {
-        "type": "String"
-      }
-    }
+  "setupGoalOpenCalendar": "Open the calendar",
+  "@setupGoalOpenCalendar": {
+    "description": "Button of the ready card: opens the calendar, where a class or an appointment is booked."
+  },
+  "setupGoalOpenPlan": "Open the plan",
+  "@setupGoalOpenPlan": {
+    "description": "Button of the ready card: opens the plan, where a place is booked."
+  },
+  "setupGoalReady": "Everything is ready",
+  "@setupGoalReady": {
+    "description": "Card of the setup guide once the steps before the first goal are done."
   },
   "setupGrowBooksAccrual": "Income counts when it is invoiced.",
   "@setupGrowBooksAccrual": {
@@ -73242,7 +73509,7 @@
   "@setupGrowLegalAskNumber": {
     "description": "#2875 setup grow steps: setupGrowLegalAskNumber"
   },
-  "setupGrowLegalAskRegime": "Which VAT regime applies to the space.",
+  "setupGrowLegalAskRegime": "Which VAT regime applies to the business.",
   "@setupGrowLegalAskRegime": {
     "description": "#2875 setup grow steps: setupGrowLegalAskRegime"
   },
@@ -73332,6 +73599,14 @@
   "@setupGrowSampleBadge": {
     "description": "#2875 setup grow steps: setupGrowSampleBadge"
   },
+  "setupGrowSampleCustomer": "A customer",
+  "@setupGrowSampleCustomer": {
+    "description": "Buyer on the sample invoice of the setup guide, for a business that charges no membership fees."
+  },
+  "setupGrowSampleItem": "Example line",
+  "@setupGrowSampleItem": {
+    "description": "The one line of the sample invoice of the setup guide, for a business that charges no membership fees."
+  },
   "setupGrowSampleLine": "Membership",
   "@setupGrowSampleLine": {
     "description": "#2875 setup grow steps: setupGrowSampleLine"
@@ -73399,59 +73674,13 @@
   "@setupGuidanceTitle": {
     "description": "Workspace configuration guidance and status."
   },
-  "setupGuideAddIt": "Add it",
-  "@setupGuideAddIt": {
-    "description": "#2869 setup guide: opens the levels screen to add the step's part of the space"
-  },
-  "setupGuideAddMore": "Add more to your space",
-  "@setupGuideAddMore": {
-    "description": "#2869 setup guide: the folded group of steps whose feature is outside the levels the owner chose"
-  },
-  "setupGuideAllDone": "Your space has everything you chose.",
-  "@setupGuideAllDone": {
-    "description": "#2869 setup guide: setupGuideAllDone"
-  },
-  "setupGuideBanner": "{milestone}: {ready} of {required} done · Next: {step}",
-  "@setupGuideBanner": {
-    "description": "#2869 setup guide: setupGuideBanner. The number is not a count: it is a ratio or progress fraction of two numerals (a position). [not a count: ready, required]",
-    "placeholders": {
-      "milestone": {
-        "type": "String"
-      },
-      "ready": {
-        "type": "int"
-      },
-      "required": {
-        "type": "int"
-      },
-      "step": {
-        "type": "String"
-      }
-    }
-  },
-  "setupGuideDeferred": "Set aside",
-  "@setupGuideDeferred": {
-    "description": "#2869 setup guide: setupGuideDeferred"
+  "setupGuideAfterGoal": "Later",
+  "@setupGuideAfterGoal": {
+    "description": "Folded group of the setup guide: every step that can wait until after the first goal."
   },
   "setupGuideDone": "Done",
   "@setupGuideDone": {
     "description": "#2869 setup guide: setupGuideDone"
-  },
-  "setupGuideEstimate": "about {low}–{high} min",
-  "@setupGuideEstimate": {
-    "description": "#2869 setup guide: a step's time as a range (the catalogue estimate to twice it), never a promise. The number is not a count: it is a duration or size shown with an invariant unit symbol (h, min, s, MB). [not a count: low, high]",
-    "placeholders": {
-      "low": {
-        "type": "int"
-      },
-      "high": {
-        "type": "int"
-      }
-    }
-  },
-  "setupGuideLater": "For a later milestone",
-  "@setupGuideLater": {
-    "description": "#2869 setup guide: setupGuideLater"
   },
   "setupGuideLevelsLink": "Choose what your business does",
   "@setupGuideLevelsLink": {
@@ -73461,10 +73690,6 @@
   "@setupGuideMarkDone": {
     "description": "#2869 — marks a setup step the server cannot verify as done."
   },
-  "setupGuideNext": "Next",
-  "@setupGuideNext": {
-    "description": "#2869 setup guide: setupGuideNext"
-  },
   "setupGuideNoInvoicing": "{money, select, statements{Invoicing is not chosen: members get statements of what they owe and pay against them. No VAT, numbering or e-invoicing is needed, so the guide does not ask for them.} other{Invoicing is not chosen: no VAT, numbering or e-invoicing is needed, so the guide does not ask for them.}}",
   "@setupGuideNoInvoicing": {
     "description": "#2875 setup guide locks: setupGuideNoInvoicing",
@@ -73473,14 +73698,6 @@
         "type": "String"
       }
     }
-  },
-  "setupGuideNotInSetup": "Not in your setup",
-  "@setupGuideNotInSetup": {
-    "description": "#2869 setup guide: the state of a step outside the chosen levels"
-  },
-  "setupGuideOptional": "More for your space",
-  "@setupGuideOptional": {
-    "description": "#2869 setup guide: setupGuideOptional"
   },
   "setupGuideProgress": "{ready} of {required} done",
   "@setupGuideProgress": {
@@ -73506,10 +73723,6 @@
   "@setupGuideTitle": {
     "description": "#2869 setup guide: setupGuideTitle"
   },
-  "setupGuideToDo": "What it still needs",
-  "@setupGuideToDo": {
-    "description": "#2869 setup guide: setupGuideToDo"
-  },
   "setupGuideTryDemo": "Try it in the demo",
   "@setupGuideTryDemo": {
     "description": "#2872 — opens the public demo at the screen where this step is done, in a space where it is already set up."
@@ -73517,25 +73730,6 @@
   "setupGuideUnavailable": "The setup status could not be read. Try again in a moment.",
   "@setupGuideUnavailable": {
     "description": "#2869 setup guide: setupGuideUnavailable"
-  },
-  "setupGuideUntil": "About {low}–{high} min until: {milestone}",
-  "@setupGuideUntil": {
-    "description": "#2869 — the time the next milestone still needs, as a range summed from its open steps' estimates. The number is not a count: it is a duration or size shown with an invariant unit symbol (h, min, s, MB). [not a count: low, high]",
-    "placeholders": {
-      "low": {
-        "type": "int"
-      },
-      "high": {
-        "type": "int"
-      },
-      "milestone": {
-        "type": "String"
-      }
-    }
-  },
-  "setupGuideWaiting": "Waiting",
-  "@setupGuideWaiting": {
-    "description": "#2869 setup guide: setupGuideWaiting"
   },
   "setupGuideWaitsFor": "Waits for: {steps}",
   "@setupGuideWaitsFor": {
@@ -73640,7 +73834,7 @@
   "@setupLaunchBlockers": {
     "description": "#2876 setup launch: setupLaunchBlockers"
   },
-  "setupLaunchCannot": "Go live becomes possible once every milestone is reached.",
+  "setupLaunchCannot": "You can go live once everything under “What is ready” is done.",
   "@setupLaunchCannot": {
     "description": "#2876 setup launch: setupLaunchCannot"
   },
@@ -73664,7 +73858,7 @@
   "@setupLaunchGoLive": {
     "description": "#2876 setup launch: setupLaunchGoLive"
   },
-  "setupLaunchGoLiveBody": "Your configuration is copied to the real space of this pair, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. On the next screen you choose what to copy.",
+  "setupLaunchGoLiveBody": "Your configuration is copied to your real business, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. On the next screen you choose what to copy.",
   "@setupLaunchGoLiveBody": {
     "description": "#2876 setup launch: setupLaunchGoLiveBody"
   },
@@ -73692,15 +73886,15 @@
   "@setupLaunchGroupRun": {
     "description": "#3485 setupLaunchGroup: the label for case 'run'."
   },
-  "setupLaunchIsLive": "This is the real space: it is live.",
+  "setupLaunchIsLive": "This business is live.",
   "@setupLaunchIsLive": {
     "description": "#2876 setup launch: setupLaunchIsLive"
   },
-  "setupLaunchLink": "Check your answers and go live",
-  "@setupLaunchLink": {
-    "description": "#2876 setup launch: setupLaunchLink"
+  "setupLaunchLiveOpen": "This business is live. Still open:",
+  "@setupLaunchLiveOpen": {
+    "description": "The check page of a real business that has steps left; the steps follow below, each with its way to fix it"
   },
-  "setupLaunchMilestones": "Milestones",
+  "setupLaunchMilestones": "What is ready",
   "@setupLaunchMilestones": {
     "description": "#2876 setup launch: setupLaunchMilestones"
   },
@@ -73717,17 +73911,13 @@
   "@setupLaunchOperator": {
     "description": "#2876 setup launch: setupLaunchOperator"
   },
-  "setupLaunchPublicOff": "Nothing about your space is public yet.",
+  "setupLaunchPublicOff": "Nothing about your business is public yet.",
   "@setupLaunchPublicOff": {
     "description": "#2876 setup launch: setupLaunchPublicOff"
   },
   "setupLaunchPublicOn": "Your public page is visible to everyone.",
   "@setupLaunchPublicOn": {
     "description": "#2876 setup launch: setupLaunchPublicOn"
-  },
-  "setupLaunchReached": "Reached",
-  "@setupLaunchReached": {
-    "description": "#2876 setup launch: setupLaunchReached"
   },
   "setupLaunchReport": "Copy the readiness report",
   "@setupLaunchReport": {
@@ -74174,10 +74364,6 @@
   "@setupNewMembersSaveFailed": {
     "description": "#2871 setup run steps: setupNewMembersSaveFailed"
   },
-  "setupNextIndependent": "You can do this while the earlier milestone is waiting.",
-  "@setupNextIndependent": {
-    "description": "Workspace configuration guidance and status."
-  },
   "setupNextNamed": "Next: {step}",
   "@setupNextNamed": {
     "description": "Workspace configuration guidance and status.",
@@ -74395,18 +74581,6 @@
   "@setupOnlineTestUnverified": {
     "description": "#2871 setup run steps: setupOnlineTestUnverified"
   },
-  "setupOutcomeProgress": "Progress by outcome",
-  "@setupOutcomeProgress": {
-    "description": "Workspace configuration guidance and status."
-  },
-  "setupOverviewChoose": "Choose what your workspace needs to see its setup plan.",
-  "@setupOverviewChoose": {
-    "description": "Workspace configuration guidance and status."
-  },
-  "setupOverviewReady": "Your chosen goal is configured. You can review or change it here at any time.",
-  "@setupOverviewReady": {
-    "description": "Workspace configuration guidance and status."
-  },
   "setupOverviewRemaining": "Required tasks remaining: {count}",
   "@setupOverviewRemaining": {
     "description": "Workspace configuration guidance and status. The number is not a count: it is a figure after a label and a colon or in brackets, read as a value; the sentence has no noun to agree with. [not a count: count]",
@@ -74416,16 +74590,8 @@
       }
     }
   },
-  "setupOverviewTitle": "Workspace status",
-  "@setupOverviewTitle": {
-    "description": "Workspace configuration guidance and status."
-  },
   "setupOverviewUnchecked": "Some checks are unavailable. Refresh the status before considering setup complete.",
   "@setupOverviewUnchecked": {
-    "description": "Workspace configuration guidance and status."
-  },
-  "setupOverviewWaiting": "This milestone is waiting. The tasks below explain who can unblock it.",
-  "@setupOverviewWaiting": {
     "description": "Workspace configuration guidance and status."
   },
   "setupPaymentsPreviewEmpty": "Members see no payment instructions until you fill one in.",
@@ -74888,14 +75054,6 @@
   "@setupServicesSaveFailed": {
     "description": "#2871 setup run steps: setupServicesSaveFailed"
   },
-  "setupStateEnabled": "Switched on, still to configure",
-  "@setupStateEnabled": {
-    "description": "#3282 a setup step whose feature is on but not configured yet."
-  },
-  "setupStateMarkedDone": "Configured, marked done by you",
-  "@setupStateMarkedDone": {
-    "description": "#3282 a setup step the server cannot verify, which the owner marked done."
-  },
   "setupStateNameBlocked": "Waits for another step",
   "@setupStateNameBlocked": {
     "description": "#3485 setupStateName: the label for case 'blocked'."
@@ -74920,13 +75078,9 @@
   "@setupStateNameReady": {
     "description": "#3485 setupStateName: the label for case 'ready'."
   },
-  "setupStateNeedsDecision": "Needs your decision",
-  "@setupStateNeedsDecision": {
-    "description": "#3282 a setup step the server cannot verify, still open: the owner decides."
-  },
-  "setupStateVerified": "Configured and checked",
-  "@setupStateVerified": {
-    "description": "#3282 a setup step the server checked and found configured."
+  "setupStepContinue": "Continue",
+  "@setupStepContinue": {
+    "description": "The one button of the next step in the setup guide: opens it."
   },
   "setupStepDone": "Done",
   "@setupStepDone": {
@@ -75108,6 +75262,15 @@
   "@setupStepLeaveTitle": {
     "description": "#3629 asked when leaving a setup step whose answers are a draft not applied yet."
   },
+  "setupStepNeededFor": "Needed for: {step}",
+  "@setupStepNeededFor": {
+    "description": "Under a step of the setup guide that another step waits for: names that step.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
   "setupStepNext": "Next step",
   "@setupStepNext": {
     "description": "#3076 — on a step page of the guide: goes on to the next step still to do."
@@ -75115,21 +75278,6 @@
   "setupStepOpenScreen": "Open it",
   "@setupStepOpenScreen": {
     "description": "#2870 setup steps: setupStepOpenScreen"
-  },
-  "setupStepPosition": "Step {number} of {total} · {name}",
-  "@setupStepPosition": {
-    "description": "#4074 where a step stands in the guide and its name, beside its number. The numbers are positions, not a quantity. [not a count: number, total]",
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      },
-      "name": {
-        "type": "String"
-      }
-    }
   },
   "setupStepPreviewTitle": "What your members will see",
   "@setupStepPreviewTitle": {
@@ -75219,7 +75367,7 @@
   "@setupStepTitleOnlinePayments": {
     "description": "#3485 setupStepTitle: the label for case 'online_payments'."
   },
-  "setupStepTitlePaymentMethods": "How members pay",
+  "setupStepTitlePaymentMethods": "How you get paid",
   "@setupStepTitlePaymentMethods": {
     "description": "#3485 setupStepTitle: the label for case 'payment_methods'."
   },
@@ -75291,21 +75439,176 @@
   "@setupStepTitleVat": {
     "description": "#3485 setupStepTitle: the label for case 'vat'."
   },
-  "setupTaskBreadcrumb": "{workspace} › Configure workspace › {task}",
-  "@setupTaskBreadcrumb": {
-    "description": "#3282 the breadcrumb on a setup task: the workspace, the configuration home, the task.",
+  "setupValueApprovals": "{count, plural, one{{count} kind of request needs an approval} other{{count} kinds of request need an approval}}",
+  "@setupValueApprovals": {
+    "description": "Value of the step Approvals: for how many kinds of request a rule asks for an approval.",
     "placeholders": {
-      "workspace": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setupValueBasics": "{country}, {currency}, {city} time",
+  "@setupValueBasics": {
+    "description": "Value of the first setup step: the country, the currency code and the city of the time zone.",
+    "placeholders": {
+      "country": {
         "type": "String"
       },
-      "task": {
+      "currency": {
+        "type": "String"
+      },
+      "city": {
         "type": "String"
       }
     }
   },
-  "setupTaskSaved": "Status is based on saved settings. Opening a task does not complete it.",
-  "@setupTaskSaved": {
-    "description": "Workspace configuration guidance and status."
+  "setupValueChange": "Change",
+  "@setupValueChange": {
+    "description": "Button: opens a step that holds the usual values, to change them."
+  },
+  "setupValueDays": "{from} to {to}",
+  "@setupValueDays": {
+    "description": "Several open days in a row, by the names of the first and the last, for example: Monday to Friday.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "setupValueEveryDay": "every day",
+  "@setupValueEveryDay": {
+    "description": "Value of the step Opening hours: open on all seven days. Starts with a small letter; it can stand after a colon."
+  },
+  "setupValueFees": "{count, plural, one{{count} fee} other{{count} fees}}, from {low} to {high} a month",
+  "@setupValueFees": {
+    "description": "Value of the step Prices with several monthly fees: how many, the lowest and the highest amount.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "setupValueHours": "{days}, {from}–{to}",
+  "@setupValueHours": {
+    "description": "Value of the step Opening hours: the open days, then from when to when.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "setupValueKeep": "Keep",
+  "@setupValueKeep": {
+    "description": "Button: the usual values of this step are right for the business; the step counts as done."
+  },
+  "setupValueNoApprovals": "no approvals",
+  "@setupValueNoApprovals": {
+    "description": "Value of the step Approvals: no request needs one. Starts with a small letter; it can stand after a colon."
+  },
+  "setupValueNoVat": "you charge no VAT",
+  "@setupValueNoVat": {
+    "description": "Value of the step VAT for a business that charges none. Starts with a small letter; it can stand after a colon."
+  },
+  "setupValueUsual": "Usual values",
+  "@setupValueUsual": {
+    "description": "Under a step of the setup guide that still holds what every new business starts with."
+  },
+  "setupValueUsualWith": "Usual values: {value}",
+  "@setupValueUsualWith": {
+    "description": "A step of the setup guide that still holds what every new business starts with, and what that is, for example: Usual values: France, EUR, Paris time. The value starts with a small letter where the language allows it.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "setupZoneCityAmsterdam": "Amsterdam",
+  "@setupZoneCityAmsterdam": {
+    "description": "The city of the time zone Europe/Amsterdam, as the person's language writes it."
+  },
+  "setupZoneCityAthens": "Athens",
+  "@setupZoneCityAthens": {
+    "description": "The city of the time zone Europe/Athens, as the person's language writes it."
+  },
+  "setupZoneCityBerlin": "Berlin",
+  "@setupZoneCityBerlin": {
+    "description": "The city of the time zone Europe/Berlin, as the person's language writes it."
+  },
+  "setupZoneCityBrussels": "Brussels",
+  "@setupZoneCityBrussels": {
+    "description": "The city of the time zone Europe/Brussels, as the person's language writes it."
+  },
+  "setupZoneCityBucharest": "Bucharest",
+  "@setupZoneCityBucharest": {
+    "description": "The city of the time zone Europe/Bucharest, as the person's language writes it."
+  },
+  "setupZoneCityCopenhagen": "Copenhagen",
+  "@setupZoneCityCopenhagen": {
+    "description": "The city of the time zone Europe/Copenhagen, as the person's language writes it."
+  },
+  "setupZoneCityDublin": "Dublin",
+  "@setupZoneCityDublin": {
+    "description": "The city of the time zone Europe/Dublin, as the person's language writes it."
+  },
+  "setupZoneCityLisbon": "Lisbon",
+  "@setupZoneCityLisbon": {
+    "description": "The city of the time zone Europe/Lisbon, as the person's language writes it."
+  },
+  "setupZoneCityLondon": "London",
+  "@setupZoneCityLondon": {
+    "description": "The city of the time zone Europe/London, as the person's language writes it."
+  },
+  "setupZoneCityLuxembourg": "Luxembourg",
+  "@setupZoneCityLuxembourg": {
+    "description": "The city of the time zone Europe/Luxembourg, as the person's language writes it."
+  },
+  "setupZoneCityParis": "Paris",
+  "@setupZoneCityParis": {
+    "description": "The city of the time zone Europe/Paris, as the person's language writes it."
+  },
+  "setupZoneCityPrague": "Prague",
+  "@setupZoneCityPrague": {
+    "description": "The city of the time zone Europe/Prague, as the person's language writes it."
+  },
+  "setupZoneCityRome": "Rome",
+  "@setupZoneCityRome": {
+    "description": "The city of the time zone Europe/Rome, as the person's language writes it."
+  },
+  "setupZoneCityStockholm": "Stockholm",
+  "@setupZoneCityStockholm": {
+    "description": "The city of the time zone Europe/Stockholm, as the person's language writes it."
+  },
+  "setupZoneCityTokyo": "Tokyo",
+  "@setupZoneCityTokyo": {
+    "description": "The city of the time zone Asia/Tokyo, as the person's language writes it."
+  },
+  "setupZoneCityVienna": "Vienna",
+  "@setupZoneCityVienna": {
+    "description": "The city of the time zone Europe/Vienna, as the person's language writes it."
+  },
+  "setupZoneCityWarsaw": "Warsaw",
+  "@setupZoneCityWarsaw": {
+    "description": "The city of the time zone Europe/Warsaw, as the person's language writes it."
+  },
+  "setupZoneCityZurich": "Zurich",
+  "@setupZoneCityZurich": {
+    "description": "The city of the time zone Europe/Zurich, as the person's language writes it."
   },
   "shellBarHiddenAnnounce": "Navigation bar hidden",
   "@shellBarHiddenAnnounce": {
@@ -75728,6 +76031,14 @@
   "spaceMoveDown": "Move down",
   "@spaceMoveDown": {
     "description": "Shown as the text in space row controls (me), and 1 other place."
+  },
+  "spaceMoveFirst": "It is the first already",
+  "@spaceMoveFirst": {
+    "description": "Why a place cannot be moved up in the menu of a place (me)."
+  },
+  "spaceMoveLast": "It is the last already",
+  "@spaceMoveLast": {
+    "description": "Why a place cannot be moved down in the menu of a place (me)."
   },
   "spaceMoveUp": "Move up",
   "@spaceMoveUp": {
@@ -88585,18 +88896,6 @@
   "@tipWorkspaceSettingsWording": {
     "description": "Tip (#2313) on the workspaceSettings surface: a scenario \"To …: …\". Links to /settings/wording."
   },
-  "titleAndBody": "{title}. {body}",
-  "@titleAndBody": {
-    "description": "#3652 A title and its body read as two sentences, e.g. for a screen reader.",
-    "placeholders": {
-      "title": {
-        "type": "String"
-      },
-      "body": {
-        "type": "String"
-      }
-    }
-  },
   "titleDashDetail": "{first} — {second}",
   "@titleDashDetail": {
     "description": "#3652 Two parts of one title joined by a dash, e.g. \"Desk 4 — Desk reservations\".",
@@ -91297,9 +91596,17 @@
   "@visitCancel": {
     "description": "#1835 a visit row: the guest withdraws or cancels"
   },
+  "visitCancelDone": "Visit cancelled.",
+  "@visitCancelDone": {
+    "description": "The notice once a guest visit has been called off."
+  },
   "visitCancelFailed": "Could not cancel the visit. Nothing changed; try again.",
   "@visitCancelFailed": {
     "description": "#1835 a visit row: the cancel failed"
+  },
+  "visitCancelTitle": "Cancel this visit?",
+  "@visitCancelTitle": {
+    "description": "The question before a guest visit is called off."
   },
   "visitGuestNote": "Guest visit — not a membership",
   "@visitGuestNote": {
@@ -91338,7 +91645,7 @@
   "@webMcpDeviceSwitch": {
     "description": "#2504 Me > Account: the per-device switch for in-browser assistants (WebMCP)"
   },
-  "webMcpDeviceSwitchHint": "Off by default. On, an AI assistant built into this browser can read your bookings, invoices and pending requests in this space while the page is open. The choice stays on this device.",
+  "webMcpDeviceSwitchHint": "Off by default. On, an AI assistant built into this browser can read your bookings, invoices and pending requests at the business you are in, while the page is open. The choice stays on this device.",
   "@webMcpDeviceSwitchHint": {
     "description": "#2504 Me > Account: what the WebMCP device switch does"
   },
@@ -91414,7 +91721,7 @@
   "@whatsappFieldLabel": {
     "description": "Label of the WhatsApp number input"
   },
-  "whatsappHelper": "Optional. Visible to members of your workspaces so they can reach you on WhatsApp. Leave empty to stop sharing it.",
+  "whatsappHelper": "Optional. Visible to members of your places so they can reach you on WhatsApp. Leave empty to stop sharing it.",
   "@whatsappHelper": {
     "description": "Helper text under the WhatsApp input explaining opt-in visibility and how to clear"
   },
@@ -92397,6 +92704,30 @@
   "@workspaceExcelExportSubtitle": {
     "description": "Subtitle under the Excel export tile (#395)."
   },
+  "workspaceExportOriginalsEmpty": "DesKilo holds no file for this document.",
+  "@workspaceExportOriginalsEmpty": {
+    "description": "in the list inside the export: why the original of a received e-invoice is missing"
+  },
+  "workspaceExportOriginalsGone": "The file is no longer there, or you may not read it.",
+  "@workspaceExportOriginalsGone": {
+    "description": "in the list inside the export: why the original of a received e-invoice is missing"
+  },
+  "workspaceExportOriginalsListNotRead": "The list of the received e-invoices could not be read to its end. More of them may be missing. Make the export again.",
+  "@workspaceExportOriginalsListNotRead": {
+    "description": "in the list inside the export: the received e-invoices could not all be listed"
+  },
+  "workspaceExportOriginalsMissing": "Not every received e-invoice is in the export. The file manifest.json in it says which one is missing and why.",
+  "@workspaceExportOriginalsMissing": {
+    "description": "said after the export was saved, when an original of a received e-invoice is not in it; manifest.json is the name of a file"
+  },
+  "workspaceExportOriginalsNotRead": "The file could not be read. Make the export again.",
+  "@workspaceExportOriginalsNotRead": {
+    "description": "in the list inside the export: why the original of a received e-invoice is missing"
+  },
+  "workspaceExportOriginalsNotYet": "Reading the received e-invoices for an export is not yet possible here.",
+  "@workspaceExportOriginalsNotYet": {
+    "description": "in the list inside the export: the server does not hand out the received e-invoices yet"
+  },
   "workspaceExportUnreadableBookings": "{count, plural, one{1 booking could not be read by this version of the app and is not in this file.} other{{count} bookings could not be read by this version of the app and are not in this file.}}",
   "@workspaceExportUnreadableBookings": {
     "description": "#3884 Note written on the Reservations sheet of the workspace export: bookings with a status this app version does not know are not in the file.",
@@ -92423,7 +92754,7 @@
   "@workspaceFieldsPersonalNote": {
     "description": "#1912 custom fields: every answer is personal data"
   },
-  "workspaceFieldsSaveFailed": "Your answers to this space's questions were not saved. Your other details were.",
+  "workspaceFieldsSaveFailed": "Your answers to this business's questions were not saved. Your other details were.",
   "@workspaceFieldsSaveFailed": {
     "description": "#1288 custom fields: workspaceFieldsSaveFailed"
   },

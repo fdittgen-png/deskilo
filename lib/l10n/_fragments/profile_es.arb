@@ -4,7 +4,7 @@
   "whatsappNotShared": "No compartido",
   "whatsappFieldLabel": "Número de WhatsApp",
   "whatsappHint": "+34 612 34 56 78",
-  "whatsappHelper": "Opcional. Visible para los miembros de sus espacios para que puedan contactarle por WhatsApp. Déjelo vacío para dejar de compartirlo.",
+  "whatsappHelper": "Opcional. Visible para los miembros de sus lugares para que puedan contactarle por WhatsApp. Déjelo vacío para dejar de compartirlo.",
   "whatsappSaved": "Número de WhatsApp guardado",
   "whatsappSaveFailed": "No se pudo guardar el número de WhatsApp",
   "profileStatusTitle": "Estado",
@@ -54,7 +54,7 @@
   "@privacyExportShareText": {
     "description": "#719 - privacy & data"
   },
-  "privacyErase": "Abandonar este espacio y borrar mis datos",
+  "privacyErase": "Abandonar este negocio y borrar mis datos",
   "@privacyErase": {
     "description": "#719 - privacy & data"
   },
@@ -62,7 +62,7 @@
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
-  "privacyEraseOwner": "Un propietario transfiere primero el espacio (Miembros y planes → Copropiedad).",
+  "privacyEraseOwner": "Un propietario transfiere primero el negocio (Miembros y planes → Copropiedad).",
   "@privacyEraseOwner": {
     "description": "#719 - privacy & data"
   },
@@ -188,7 +188,7 @@
   "backendPendingBody": "Esta sesión sigue en {active}. {saved} tomará el relevo cuando cierre y vuelva a abrir la app.",
   "backendPendingUndo": "Deshacer",
   "backendPendingUndone": "Deshecho — el servidor anterior ha vuelto.",
-  "privacyEraseTarget": "Esto borra sus datos solo en {space}. Sus otros espacios y las demás instalaciones conservan sus propios datos.",
+  "privacyEraseTarget": "Esto borra sus datos solo en {space}. Los demás negocios y las demás instalaciones conservan sus propios datos.",
   "@privacyEraseTarget": {
     "description": "#2558 account rights: exact target and retention honesty",
     "placeholders": {
@@ -197,7 +197,7 @@
       }
     }
   },
-  "privacyErasedIn": "Sus datos en {space} se han borrado. Lo que el espacio debe conservar se mantiene durante su plazo de conservación; las demás instalaciones no se ven afectadas.",
+  "privacyErasedIn": "Sus datos en {space} se han borrado. Lo que el negocio debe conservar se mantiene durante su plazo de conservación; las demás instalaciones no se ven afectadas.",
   "@privacyErasedIn": {
     "description": "#2558 account rights: exact target and retention honesty",
     "placeholders": {

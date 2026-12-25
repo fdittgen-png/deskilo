@@ -15,6 +15,7 @@ import 'package:deskilo/features/directory/domain/public_workspace.dart';
 import 'package:deskilo/features/directory/presentation/directory_screen.dart';
 import 'package:deskilo/features/directory/providers/discovery_listing_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -78,7 +79,7 @@ Future<void> _pumpDiscover(
 }
 
 bool _chosen(WidgetTester tester, String key) =>
-    tester.widget<ChoiceChip>(find.byKey(ValueKey(key))).selected;
+    tester.widget<RawChip>(find.byKey(ValueKey(key))).selected;
 
 void main() {
   test('page 1 holds coworking only; choosing Practices starts a new listing '
@@ -124,7 +125,9 @@ void main() {
     expect(find.text('Cabinet Garrigue'), findsNothing);
     expect(find.textContaining('found'), findsNothing, reason: 'no counts');
 
+    // the kinds stand on one line, which a finger moves sideways
     await tester.ensureVisible(find.byKey(const ValueKey('directory-kind-practice')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('directory-kind-practice')));
     await tester.pumpAndSettle();
     expect(find.text('Cabinet Garrigue'), findsOneWidget);
@@ -132,12 +135,25 @@ void main() {
     expect(_chosen(tester, 'directory-kind-practice'), isTrue);
   });
 
+  testWidgets('the name of the page stands whole in its head, on a phone as at the desk', (tester) async {
+    final semantics = tester.ensureSemantics();
+    // the head every page of Me has gives the name its room; what else there is to do stands behind the dots
+    for (final size in const [Size(1200, 900), Size(390, 844)]) {
+      await _pumpDiscover(tester, _paged(), size: size);
+      final name = find.text('Discover');
+      expect(name, findsOneWidget, reason: 'at ${size.width}');
+      expect(tester.renderObject<RenderParagraph>(name).didExceedMaxLines, isFalse, reason: 'cut at ${size.width}');
+      expect(find.bySemanticsLabel('Discover'), findsOneWidget, reason: 'the name a screen reader hears');
+    }
+    semantics.dispose();
+  });
+
   testWidgets('the kinds are one row, and the one an address names is in '
       'sight', (tester) async {
     await _pumpDiscover(tester, _paged(), kind: 'association');
     final row = tester.getRect(find.byKey(const ValueKey('directory-kind-chips')));
     final chip = tester.getRect(find.byKey(const ValueKey('directory-kind-association')));
-    expect(row.height, chip.height, reason: 'one more kind takes nothing from the results');
+    expect(row.height, lessThan(2 * chip.height), reason: 'one more kind takes nothing from the results');
     expect(chip.left, greaterThanOrEqualTo(0));
     expect(chip.right, lessThanOrEqualTo(390));
     expect(tester.getRect(find.byKey(const ValueKey('directory-kind-all'))).right, lessThan(0));

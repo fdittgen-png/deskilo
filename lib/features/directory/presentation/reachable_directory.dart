@@ -5,10 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/text/initials.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_columns.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_face.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../workspace/presentation/widgets/people_without_account.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/messenger.dart';
@@ -57,16 +60,9 @@ class ReachableSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final directory = ref.watch(personalDirectoryControllerProvider);
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsets.only(top: AppSpacing.md),
-          child: Text(
-            context.l10n.portalReachableHeading,
-            key: const ValueKey('reachable-heading'),
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-        ),
+        MeHeading(context.l10n.portalReachableHeading, key: const ValueKey('reachable-heading')),
         ...switch (directory) {
           AsyncData(:final value) => [
             _PersonalDirectorySections(
@@ -131,51 +127,19 @@ class _PersonalDirectorySections extends ConsumerWidget {
               RelationshipStatus.unavailable,
     );
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (directory.status != RelationshipStatus.ready)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-            child: Text(
-              l.portalDirectoryPartial,
-              key: const ValueKey('reachable-partial'),
-            ),
-          ),
-        if (listed.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-            child: Text(
-              l.portalReachableEmpty,
-              key: const ValueKey('reachable-empty-personal'),
-            ),
-          ),
+          MeNotice(key: const ValueKey('reachable-partial'), text: l.portalDirectoryPartial),
+        if (listed.isEmpty) const _Nobody(key: ValueKey('reachable-empty-personal')),
         for (final w in listed) _workspace(context, ref, w, isOpen: isOpen(w)),
         if (directory.groups.isNotEmpty)
-          ExpansionTile(
-            key: const ValueKey('reachable-groups-heading'),
-            initiallyExpanded: true,
-            tilePadding: EdgeInsets.zero,
-            title: Text(
-              l.portalDirectoryCount(
-                l.portalGroupsHeading,
-                directory.groups.length,
-              ),
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-            children: [
+          _Groups(
+            [
               for (final g in directory.groups)
-                ListTile(
-                  key: ValueKey('reachable-group-${g.id}'),
-                  leading: RecipientAvatar(name: g.title, group: true),
-                  title: Text(g.title),
-                  subtitle: g.canWrite ? null : Text(l.groupAnnounceOnly),
-                  onTap: () => onOpenGroup != null
-                      ? onOpenGroup!(personalGroupEntry(g))
-                      : unawaited(
-                          openInboxEntry(context, ref, personalGroupEntry(g)),
-                        ),
-                ),
+                (entry: personalGroupEntry(g), note: g.canWrite ? null : l.groupAnnounceOnly),
             ],
+            onOpenGroup: onOpenGroup,
           ),
       ],
     );
@@ -192,65 +156,105 @@ class _PersonalDirectorySections extends ConsumerWidget {
     final page = directory.people[workspace.networkId];
     final people = page?.items ?? const <DirectoryPerson>[];
     final title = l.portalDirectoryCount(workspace.name ?? l.meRefUnnamed, people.length);
-    final style = Theme.of(context).textTheme.titleSmall;
-    return ExpansionTile(
+    final hue = MeTokens.of(context).sourceHueOf(workspace.workspaceId);
+    return MeFold(
       key: ValueKey('reachable-workspace-p-${workspace.networkId}'),
-      initiallyExpanded: true,
-      tilePadding: EdgeInsets.zero,
-      title: workspace.testSide
-          ? DefaultTextStyle.merge(style: style, child: EnvironmentLabel(title, isProd: false))
-          : Text(title, style: style),
-      children: [
-        if (page?.status == RelationshipStatus.unavailable)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-            child: Text(
-              l.portalDirectoryUnverified,
+      title,
+      hue: hue,
+      words: workspace.testSide ? EnvironmentLabel(title, isProd: false) : null,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (page?.status == RelationshipStatus.unavailable)
+            MeNotice(
               key: ValueKey('reachable-unverified-${workspace.networkId}'),
+              text: l.portalDirectoryUnverified,
             ),
+          MeColumns(
+            children: [
+              for (final person in people)
+                _Person(
+                  entryKey: ValueKey('reachable-person-p-${workspace.networkId}-${person.id}'),
+                  name: person.name ?? l.portalPersonHidden,
+                  hue: hue,
+                  onOpen: (name) => onOpen(person.id, name),
+                ),
+            ],
           ),
-        for (final person in people)
-          ListTile(
-            key: ValueKey(
-              'reachable-person-p-${workspace.networkId}-${person.id}',
+          if (page?.hasMore ?? false)
+            Center(
+              child: TextButton(
+                key: ValueKey('reachable-more-${workspace.networkId}'),
+                onPressed: () => ref.read(personalDirectoryControllerProvider.notifier).more(workspace.networkId),
+                child: Text(l.portalDirectoryShowMore),
+              ),
             ),
-            leading: RecipientAvatar(
-              name: person.name ?? l.portalPersonHidden,
+          if (isOpen)
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: MeSpace.s4),
+              child: PeopleWithoutAccountLine(),
             ),
-            title: Text(person.name ?? l.portalPersonHidden),
-            trailing: const Icon(Icons.chat_outlined),
-            onTap: () =>
-                onOpen(person.id, person.name ?? l.portalPersonHidden),
-          ),
-        if (page?.hasMore ?? false)
-          TextButton(
-            key: ValueKey('reachable-more-${workspace.networkId}'),
-            onPressed: () => ref
-                .read(personalDirectoryControllerProvider.notifier)
-                .more(workspace.networkId),
-            child: Text(l.portalDirectoryShowMore),
-          ),
-        if (isOpen) const PeopleWithoutAccountLine(),
-      ],
+        ],
+      ),
     );
   }
 }
 
-/// A row's avatar: the initials of [name], or a group's icon.
-class RecipientAvatar extends StatelessWidget {
-  const RecipientAvatar({super.key, required this.name, this.group = false});
+/// One person the reader can write to, in the colour of the business they share.
+class _Person extends StatelessWidget {
+  const _Person({required this.entryKey, required this.name, required this.hue, required this.onOpen});
+
+  /// Names the entry a tap falls on, by where the person is known from and who they are.
+  final Key entryKey;
   final String name;
-  final bool group;
+  final Color hue;
+  final ValueChanged<String> onOpen;
 
   @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: CircleAvatar(
-      radius: 18,
-      child: group
-          ? const Icon(Icons.group_outlined, size: 20)
-          : Text(initialsOf(name)),
-    ),
-  );
+  Widget build(BuildContext context) =>
+      MeEntry(key: entryKey, title: name, hue: hue, face: MeFace.person(name), onTap: () => onOpen(name));
+}
+
+/// The groups the reader is in; a tap opens the group's thread. A [note] says who may write there.
+class _Groups extends ConsumerWidget {
+  const _Groups(this.groups, {required this.onOpenGroup});
+
+  final List<({InboxEntry entry, String? note})> groups;
+  final ValueChanged<InboxEntry>? onOpenGroup;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    void open(InboxEntry group) => switch (onOpenGroup) {
+      final open? => open(group),
+      null => unawaited(openInboxEntry(context, ref, group)),
+    };
+    return MeFold(
+      key: const ValueKey('reachable-groups-heading'),
+      l.portalDirectoryCount(l.portalGroupsHeading, groups.length),
+      child: MeColumns(
+        children: [
+          for (final (:entry, :note) in groups)
+            MeEntry(
+              key: ValueKey('reachable-group-${entry.contextId}'),
+              title: entry.title,
+              face: const MeFace.group(),
+              lines: [if (note != null) Text(note)],
+              onTap: () => open(entry),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// That nobody can be written to yet, and how to find somebody.
+class _Nobody extends StatelessWidget {
+  const _Nobody({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      MeNothing(icon: Icons.person_search_outlined, text: context.l10n.portalReachableEmpty);
 }
 
 /// The people one server lists, grouped by the workspace I share with them.
@@ -281,22 +285,14 @@ class _ReachableDirectory extends ConsumerWidget {
   }
 
   Widget _sections(BuildContext context, List<ReachablePerson> rows) {
-    final l = context.l10n;
     final byWorkspace = <String, List<ReachablePerson>>{};
     for (final r in rows) {
       if (r.id == self) continue;
       byWorkspace.putIfAbsent(r.workspaceId, () => []).add(r);
     }
-    if (byWorkspace.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-        child: Text(
-          l.portalReachableEmpty,
-          key: ValueKey('reachable-empty-$source'),
-        ),
-      );
-    }
+    if (byWorkspace.isEmpty) return _Nobody(key: ValueKey('reachable-empty-$source'));
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final entry in byWorkspace.entries)
           _section(context, entry.key, entry.value),
@@ -309,28 +305,22 @@ class _ReachableDirectory extends ConsumerWidget {
     String workspaceId,
     List<ReachablePerson> people,
   ) {
-    final name = people.first.workspaceName;
-    return ExpansionTile(
+    final name = people.first.workspaceName, hue = MeTokens.of(context).sourceHueOf(workspaceId);
+    return MeFold(
       key: ValueKey('reachable-workspace-$source-$workspaceId'),
-      initiallyExpanded: true,
-      tilePadding: EdgeInsets.zero,
-      title: Text(
-        context.l10n.portalDirectoryCount(
-          host.isEmpty ? name : '$name · $host',
-          people.length,
-        ),
-        style: Theme.of(context).textTheme.titleSmall,
+      context.l10n.portalDirectoryCount(host.isEmpty ? name : '$name · $host', people.length),
+      hue: hue,
+      child: MeColumns(
+        children: [
+          for (final person in people)
+            _Person(
+              entryKey: ValueKey('reachable-person-$source-$workspaceId-${person.id}'),
+              name: person.name,
+              hue: hue,
+              onOpen: (name) => onOpen(person.id, name),
+            ),
+        ],
       ),
-      children: [
-        for (final person in people)
-          ListTile(
-            key: ValueKey('reachable-person-$source-$workspaceId-${person.id}'),
-            leading: RecipientAvatar(name: person.name),
-            title: Text(person.name),
-            trailing: const Icon(Icons.chat_outlined),
-            onTap: () => onOpen(person.id, person.name),
-          ),
-      ],
     );
   }
 }
@@ -344,32 +334,11 @@ class _ReachableGroups extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l10n;
     final entries = ref.watch(messengerInboxProvider).value?.entries ?? const [];
     final groups = [
-      for (final e in entries)
-        if (e.kind == MessageContextKind.accountGroup) e,
+      for (final entry in entries)
+        if (entry.kind == MessageContextKind.accountGroup) (entry: entry, note: null),
     ];
-    if (groups.isEmpty) return const SizedBox.shrink();
-    return ExpansionTile(
-      key: const ValueKey('reachable-groups-heading'),
-      initiallyExpanded: true,
-      tilePadding: EdgeInsets.zero,
-      title: Text(
-        l.portalDirectoryCount(l.portalGroupsHeading, groups.length),
-        style: Theme.of(context).textTheme.titleSmall,
-      ),
-      children: [
-        for (final g in groups)
-          ListTile(
-            key: ValueKey('reachable-group-${g.contextId}'),
-            leading: RecipientAvatar(name: g.title, group: true),
-            title: Text(g.title),
-            onTap: () => onOpenGroup != null
-                ? onOpenGroup!(g)
-                : unawaited(openInboxEntry(context, ref, g)),
-          ),
-      ],
-    );
+    return groups.isEmpty ? const SizedBox.shrink() : _Groups(groups, onOpenGroup: onOpenGroup);
   }
 }

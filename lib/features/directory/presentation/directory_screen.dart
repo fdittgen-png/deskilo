@@ -7,19 +7,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/backend/personal_home.dart';
 import '../../../core/backend/personal_home_providers.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_radius.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
-import '../../../core/ui/empty_state.dart';
-import '../../../core/ui/kit/filled_field.dart';
-import '../../../core/ui/kit/page_back_button.dart';
-import '../../../core/ui/kit/page_title.dart';
-import '../../../core/ui/kit/search_field.dart';
-import '../../../core/ui/loading_view.dart';
-import '../../../core/ui/view_toggle.dart';
+import '../../../core/ui/board/board_tools.dart';
+import '../../../core/ui/me_kit/me_page.dart';
+import '../../../core/ui/me_kit/me_says.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../../workspace/presentation/business_kind_names.dart';
 import '../domain/discovery_paging.dart';
@@ -29,13 +23,14 @@ import '../providers/discovery_search_providers.dart';
 import '../providers/discovery_view_providers.dart';
 import '../providers/saved_places_providers.dart';
 import 'availability_search_action.dart';
-import 'directory_carousel.dart';
 import 'directory_link_dialog.dart';
 import 'directory_map.dart';
 import 'directory_pages.dart';
-import 'discovery_facet_filters.dart';
-import 'discovery_kind_chips.dart';
 import 'discovery_list_view.dart';
+import 'discovery_map_view.dart';
+import 'discovery_narrowing.dart';
+import 'discovery_nothing.dart';
+import 'discovery_notices.dart';
 import 'discovery_split.dart';
 import 'map_disclosure_dialog.dart';
 import 'public_workspace_view.dart';
@@ -43,13 +38,15 @@ import 'public_workspace_view.dart';
 class DirectoryScreen extends ConsumerStatefulWidget {
   const DirectoryScreen({
     super.key,
-    this.embedded = false,
     this.focusSearch = false,
     this.initialKind,
     this.onOpenPlace,
+    this.tools = const [],
   });
 
-  final bool embedded;
+  /// What else there is to find here beside the places: Me's classes.
+  final List<BoardTool> tools;
+
   /// #4921 S7 -- opens a place the holder's way (Me: in the peek); null pushes its page.
   final void Function(BuildContext context, PublicWorkspace place)? onOpenPlace;
 
@@ -94,6 +91,7 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
 
   /// The list keeps its scroll when the map opens beside it or closes.
   final _listKey = GlobalKey(debugLabel: 'discovery-list');
+
   @override
   void dispose() {
     _search.dispose();
@@ -148,32 +146,6 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
     AppSnack.error(context, context.l10n.directoryMapOpenFailed);
   }
 
-  /// The labelled List | Map switch: the map side asks first, as the
-  /// card's Locate does.
-  Widget _viewSwitch(bool map) {
-    final l = context.l10n;
-    return Padding(
-      padding: AppSpacing.smH,
-      child: ViewToggle<bool>(
-        key: const ValueKey('directory-view-switch'),
-        selected: map,
-        onChanged: (toMap) => unawaited(
-          toMap
-              ? _openMap()
-              : ref.read(discoveryViewProvider.notifier).show(map: false),
-        ),
-        options: [
-          ViewToggleOption(value: false, icon: Icons.list, label: l.portalList),
-          ViewToggleOption(
-            value: true,
-            icon: Icons.map_outlined,
-            label: l.portalMap,
-          ),
-        ],
-      ),
-    );
-  }
-
   void _locate(PublicWorkspace w) {
     _select(w);
     unawaited(_openMap());
@@ -185,30 +157,7 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
     unawaited(
       publicWorkspacePage.open<void>(
         context,
-        PublicWorkspaceView(workspace: w, personal: widget.embedded),
-      ),
-    );
-  }
-
-  Widget _searchField() {
-    final l = context.l10n;
-    return Padding(
-      padding: AppSpacing.mdAll,
-      child: FilledField(
-        child: NamedByHint(controller: _search, name: l.meFindPlaceHint, child: TextField(
-          key: const ValueKey('directory-portal-search-2'),
-          controller: _search,
-          autofocus: widget.focusSearch,
-          decoration: InputDecoration(
-            hintText: l.meFindPlaceHint,
-            suffixIcon: IconButton(
-              key: const ValueKey('directory-portal-search'),
-              tooltip: l.portalSearch,
-              icon: const Icon(Icons.search),
-              onPressed: () => _submit(_search.text),
-            ),
-          ),
-          onSubmitted: _submit)),
+        PublicWorkspaceView(workspace: w),
       ),
     );
   }
@@ -240,9 +189,9 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
     });
   }
 
-  Widget _map(DiscoveryResults result) => DirectoryMap(
+  Widget _map(List<PublicWorkspace> places) => DirectoryMap(
     key: _mapKey,
-    workspaces: result.workspaces,
+    workspaces: places,
     selected: _selected == null
         ? null
         : '${_selected!.source}/${_selected!.id}',
@@ -257,15 +206,21 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
         selected: _selected,
         onView: _open,
         onLocate: _locate,
-        onClear: _clear,
-        onAllKinds: () => _chooseKind(null),
-        onClearFacets: () => _chooseFacets(const [], const []),
+        nothing: _nothing(),
         revealSelected: beside,
       );
 
+  Widget _nothing() => DiscoveryNothing(
+    filter: _filter,
+    savedOnly: discoverSaved(ref).only,
+    onClear: _clear,
+    onAllKinds: () => _chooseKind(null),
+    onClearFacets: () => _chooseFacets(const [], const []),
+  );
+
   /// Wide enough for both: the whole loaded list beside the map, 53:47.
   /// A place selected in either pane is the selection of both.
-  Widget _split(DiscoveryResults result) => Row(
+  Widget _split(DiscoveryResults result, List<PublicWorkspace> places) => Row(
     key: const ValueKey('directory-split'),
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
@@ -273,228 +228,132 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
         flex: DiscoverySplit.listFlex,
         child: _list(result, beside: true),
       ),
-      const VerticalDivider(width: 1),
-      Expanded(flex: DiscoverySplit.mapFlex, child: _map(result)),
+      Expanded(
+        key: const ValueKey('directory-map-pane'),
+        flex: DiscoverySplit.mapFlex,
+        child: MePanel(child: _map(places)),
+      ),
     ],
   );
 
-  /// The map alone, on a screen too narrow for the split: the workspaces
-  /// are cards to swipe through under it. The pin and the card in front
-  /// are the same selection.
-  Widget _mapView(DiscoveryResults result) {
-    final l = context.l10n;
-    return Stack(children: [
-      Positioned.fill(child: _map(result)),
-      Positioned(
-        left: 0,
-        right: 0,
-        bottom: 0,
-        child: SafeArea(
-          top: false,
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            if (result.unavailable.isNotEmpty || result.incompatible.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.md, vertical: AppSpacing.xs),
-                child: Material(
-                  elevation: 2,
-                  borderRadius: AppRadius.mdAll,
-                  child: Padding(
-                    padding: AppSpacing.smAll,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (result.unavailable.isNotEmpty)
-                          Text(
-                            '${l.discoveryDirectoriesDidNotAnswer(result.unavailable.length)}\n${result.unavailable.join('\n')}',
-                            style: Theme.of(context).textTheme.bodySmall,
-                          ),
-                        if (result.incompatible.isNotEmpty)
-                          Text(
-                            key: const ValueKey('directory-incompatible'),
-                            '${l.portalDirectoryIncompatible}\n${result.incompatible.join('\n')}',
-                            style: Theme.of(context).textTheme.bodySmall,
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            if (result.workspaces.isEmpty)
-              Padding(
-                padding: AppSpacing.mdAll,
-                child: Material(
-                  elevation: 2,
-                  borderRadius: AppRadius.lgAll,
-                  child: Padding(
-                    padding: AppSpacing.mdAll,
-                    child: Text(l.discoveryStartTitle),
-                  ),
-                ),
-              )
-            else
-              DirectoryCarousel(
-                workspaces: result.workspaces,
-                selected: _selected,
-                onSelect: _select,
-                onOpen: _open,
-              ),
-          ]),
-        ),
-      ),
-    ]);
-  }
+  void _askAgain() => ref.invalidate(_provider);
 
-  /// The directory could not be listed. A server that names no usable
-  /// personal home says so (#2555): no other server is asked instead. A
-  /// retry reads the declaration again, so a corrected one is seen.
+  /// The directory could not be listed: one line with its Retry over the
+  /// start of Discover, never a message on a blank page. A server that names
+  /// no usable personal home says so (#2555): no other server is asked
+  /// instead. A retry reads the declaration again, so a corrected one is seen.
   Widget _failure(Object error) {
-    final l = context.l10n;
-    void retry() => ref
-      ..invalidate(directoryHomeProvider)
-      ..invalidate(_provider);
-    if (error is PersonalHomeUnavailable) {
-      return Center(
-        child: Padding(
-          padding: AppSpacing.mdAll,
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text(
-              l.directoryHomeUnavailable,
-              key: const ValueKey('directory-home-unavailable'),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            TextButton(
-              key: const ValueKey('directory-home-retry'),
-              onPressed: retry,
-              child: Text(l.commonRetry),
-            ),
-          ]),
-        ),
-      );
+    final l10n = context.l10n;
+    void retry() {
+      ref.invalidate(directoryHomeProvider);
+      _askAgain();
     }
-    // A listing that could not be read is one line with its Retry above the
-    // start state, never a centred message; in a low window both scroll.
-    return ListView(
-      children: [
-        Padding(
-          padding: AppSpacing.mdAll,
-          child: ReadFailureBanner(
+
+    return error is PersonalHomeUnavailable
+        ? MeNotice(
+            key: const ValueKey('directory-home-unavailable'),
+            text: l10n.directoryHomeUnavailable,
+            action: l10n.commonRetry,
+            actionKey: const ValueKey('directory-home-retry'),
+            onAction: retry,
+          )
+        : ReadFailureBanner(
             key: const ValueKey('directory-portal-directory-unavailable-2'),
             error: error,
             onRetry: retry,
-          ),
-        ),
-        EmptyState(
-          icon: Icons.travel_explore_outlined,
-          title: l.discoveryStartTitle,
-          subtitle: l.discoveryStartBody,
-        ),
-      ],
+          );
+  }
+
+  /// With the map chosen: the split where it fits, and otherwise the map alone.
+  Widget _found(DiscoveryResults result) {
+    final places = [...result.workspaces.where(discoverSaved(ref).shows)];
+    return LayoutBuilder(
+      builder: (context, room) => DiscoverySplit.fits(room.maxWidth)
+          ? _split(result, places)
+          : DiscoveryMapView(
+              map: _map(places),
+              results: result,
+              places: places,
+              selected: _selected,
+              onSelect: _select,
+              onOpen: _open,
+              onRetry: _askAgain,
+              nothing: _nothing(),
+            ),
     );
   }
 
-  /// The list alone; or, with the map chosen, the split where it fits and
-  /// otherwise the map alone. The search stays above either, never over
-  /// the map's own controls.
-  Widget _body(
-    AsyncValue<DiscoveryResults> rows,
-    Widget searchField, {
-    required bool map,
-    required bool split,
-  }) => Column(children: [
-    searchField,
-    // Above the results: the chosen kind survives a listing that loads,
-    // finds nothing or fails.
-    DiscoveryKindChips(
-      key: const ValueKey('directory-kind-chips'),
-      selected: _filter.kind,
-      onChanged: _chooseKind,
-    ),
-    // #2832 — what businesses publish: facilities and accessibility.
-    DiscoveryFacetFilters(
-      key: const ValueKey('directory-facet-filters'),
-      amenities: _filter.amenities,
-      accessibility: _filter.accessibility,
-      onChanged: _chooseFacets,
-    ),
-    const SizedBox(height: AppSpacing.sm),
-    Expanded(
-      child: switch (rows) {
-        AsyncData(value: final result) => split
-            ? _split(result)
-            : map
-                ? _mapView(result)
-                : _list(result, beside: false),
-        // #4414 kept: _failure words the typed home refusal, else ReadFailureBanner
-        AsyncError(:final error) => _failure(error),
-        _ => const LoadingView(),
-      },
-    ),
-  ]);
-
-  /// #4072 — registering a directory server is an operator's action: it lives
-  /// behind the bar's "Advanced" menu with its full label, not as an
-  /// icon of its own in a visitor's bar.
-  /// #2343 — the dialog opens on this device's own server: the one an
-  /// operator most often wants listed. #2555 — as the personal client names
+  /// #4072 -- registering a directory server is an operator's action: it
+  /// stands behind the three dots with its full label, not as a sign of its
+  /// own in a visitor's head of the page.
+  /// #2343 -- the dialog opens on this device's own server: the one an
+  /// operator most often wants listed. #2555 -- as the personal client names
   /// it, never the selected workspace's host.
-  Widget _advancedMenu() {
-    final l = context.l10n;
-    return PopupMenuButton<bool>(
-      key: const ValueKey('directory-advanced'),
-      tooltip: l.settingsSectionAdvanced,
-      icon: const Icon(Icons.more_vert),
-      onSelected: (_) => showTask<void>(
-        context,
-        size: TaskSize.standard,
-        builder: (_) =>
-            DirectoryLinkDialog(initial: ref.read(personalEndpointProvider)),
+  void _register() => unawaited(
+    showTask<void>(
+      context,
+      size: TaskSize.standard,
+      builder: (_) =>
+          DirectoryLinkDialog(initial: ref.read(personalEndpointProvider)),
+    ),
+  );
+
+  List<BoardTool> _tools(List<PublicWorkspace> listed) => [
+    ...widget.tools,
+    ?availabilitySearchTool(context, ref, listed: listed),
+    if (ref.watch(authStateProvider).value != null)
+      BoardTool.keyed(
+        key: const ValueKey('directory-portal-register-directory'),
+        icon: Icons.dns_outlined,
+        label: context.l10n.portalRegisterDirectory,
+        onPressed: _register,
       ),
-      itemBuilder: (_) => [
-        PopupMenuItem<bool>(
-          key: const ValueKey('directory-portal-register-directory'),
-          value: true,
-          child: Text(l.portalRegisterDirectory),
-        ),
-      ],
-    );
-  }
+  ];
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l10n;
-    final rows = ref.watch(_provider);
-    final services = ref.watch(mapServicesProvider);
-    final map = ref.watch(discoveryViewProvider).value?.opensMap(
-          services.identity,
-        ) ??
-        false;
-    final searchField = _searchField();
-    return Scaffold(
-      appBar: AppBar(
-        // #4618 -- a page reached by a link has a way back
-        leading: widget.embedded ? null : PageBackButton.fallback(context),
-        automaticallyImplyLeading: !widget.embedded,
-        title: widget.embedded
-            ? null
-            : PageTitle(l.meTabDiscover),
-        actions: [
-          AvailabilitySearchAction(listed: rows.value?.workspaces ?? const []),
-          _viewSwitch(map),
-          if (ref.watch(authStateProvider).value != null)
-            _advancedMenu(),
-        ],
+    final l10n = context.l10n, rows = ref.watch(_provider), services = ref.watch(mapServicesProvider);
+    final map = ref.watch(discoveryViewProvider).value?.opensMap(services.identity) ?? false;
+    // #4414 kept: _failure words the typed home refusal, else ReadFailureBanner
+    final failed = rows.hasError && !rows.isLoading, result = failed ? null : rows.value;
+    return MePage(
+      title: l10n.meTabDiscover,
+      search: MeSearch(
+        typed: _search,
+        leads: true,
+        autofocus: widget.focusSearch,
+        hint: l10n.meFindPlaceHint,
+        fieldKey: const ValueKey('directory-portal-search-2'),
+        clearKey: const ValueKey('directory-portal-search-clear'),
+        // every directory answers a search, so it is sent and does not follow the letters
+        ask: (label: l10n.portalSearch, key: const ValueKey('directory-portal-search'), send: _submit),
+        onChanged: (typed) {
+          if (typed.isEmpty && _filter.query.isNotEmpty) _submit('');
+        },
       ),
-      body: LayoutBuilder(
-        builder: (context, constraints) => _body(
-          rows,
-          searchField,
+      tools: _tools(result?.workspaces ?? const []),
+      moreKey: const ValueKey('directory-advanced'),
+      // over what is found: it stays chosen while a listing loads, finds nothing or fails
+      narrowing: [
+        DiscoveryNarrowing(
+          filter: _filter,
           map: map,
-          split: map && DiscoverySplit.fits(constraints.maxWidth),
+          // the map asks first, as the Locate of a place does
+          onMap: (toMap) => unawaited(toMap ? _openMap() : ref.read(discoveryViewProvider.notifier).show(map: false)),
+          onKind: _chooseKind,
+          onFacts: _chooseFacets,
         ),
-      ),
+      ],
+      said: [
+        if (failed) _failure(rows.error!),
+        if (result != null) ...discoveryNotices(context, results: result, filter: _filter, onRetry: _askAgain),
+      ],
+      reading: rows.isLoading,
+      child: result != null
+          ? (map ? _found(result) : _list(result, beside: false))
+          : failed
+          ? MeNothing(icon: Icons.travel_explore_outlined, text: l10n.discoveryStartTitle, hint: l10n.discoveryStartBody)
+          : const SizedBox.expand(),
     );
   }
 }

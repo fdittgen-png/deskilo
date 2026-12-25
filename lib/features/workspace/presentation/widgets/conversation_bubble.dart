@@ -1,15 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'dart:math' show min;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:schedule_board/schedule_board.dart' show TileShape;
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart' show clockProvider;
-import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/row_menu.dart';
 import '../../../directory/domain/message_marks.dart';
@@ -21,6 +18,7 @@ import '../../domain/workspace_feature.dart';
 import '../../providers/workspace_providers.dart';
 import 'member_note_actions.dart';
 import 'member_note_body.dart';
+import 'message_tile.dart';
 import 'note_check.dart';
 
 /// One chat bubble (#687), lifted out of conversation_sheet.dart so the
@@ -51,7 +49,15 @@ class ConversationBubble extends ConsumerWidget {
     this.onReact,
     this.mentions = const {},
     this.selfIds = const {},
+    this.color,
+    this.follows = false,
   });
+
+  /// The colour of its business, where the page around the thread knows one (Me's messenger).
+  final Color? color;
+
+  /// Whether it follows another message of the same person.
+  final bool follows;
 
   /// #2216 — my member id, so a mention of me stands out.
   final Set<String> selfIds;
@@ -133,14 +139,17 @@ class ConversationBubble extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context, WidgetRef ref) =>
+      LayoutBuilder(builder: (context, room) => _line(context, ref, room.maxWidth));
+
+  Widget _line(BuildContext context, WidgetRef ref, double room) {
     final theme = Theme.of(context);
     final l10n = context.l10n;
     final gestures = ref
         .watch(enabledFeaturesSyncProvider)
         .contains(WorkspaceFeature.messageGestures);
     final actions = _actions(context, ref, gestures: gestures);
-    final bubble = _withMenu(context, actions, _bubble(context, ref, theme));
+    final bubble = _withMenu(context, actions, _bubble(context, ref, room));
     if (!gestures) return bubble;
     RowAction? action(String id) =>
         actions.where((a) => a.id == id).firstOrNull;
@@ -211,158 +220,70 @@ class ConversationBubble extends ConsumerWidget {
         child: Icon(icon, color: color),
       );
 
-  /// #1824 — the ⋯ sits BESIDE the bubble, never inside it: the bubble's
-  /// long press must not land on a button's tooltip. It shows at rest
-  /// where the forward/lock sheet is offered, on hover and focus otherwise.
-  Widget _withMenu(
-          BuildContext context, List<RowAction> actions, Widget core) =>
-      Align(
-        alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
-        child: RowMenu(
-          actions: actions,
-          keyPrefix: 'bubble-menu-${note.id}',
-          buttonKey: ValueKey('bubble-actions-${note.id}'),
-          tooltip: context.l10n.messengerMessageActions,
-          button: onActions != null
-              ? RowMenuButton.always
-              : RowMenuButton.onHover,
-          buttonFirst: mine,
-          expand: false,
-          focusable: true,
-          fullTarget: true,
-          child: core,
-        ),
-      );
-
-  /// The widest the bubble is drawn: 78 % of the room its thread gives it,
-  /// at most [kReadingColumnWidth] (#4060).
-  double _maxWidth(BuildContext context) => min(
-    MediaQuery.sizeOf(context).width * 0.78,
-    kReadingColumnWidth,
+  /// #1824 — the ⋯ stands BESIDE the bubble, never inside it: the bubble's long press must not land on a button's
+  /// tooltip. It comes with a mouse and with the keyboard; a finger holds the message.
+  Widget _withMenu(BuildContext context, List<RowAction> actions, Widget core) => Align(
+    alignment: mine ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
+    child: RowMenu(
+      actions: actions,
+      keyPrefix: 'bubble-menu-${note.id}',
+      buttonKey: ValueKey('bubble-actions-${note.id}'),
+      tooltip: context.l10n.messengerMessageActions,
+      button: RowMenuButton.onHover,
+      buttonFirst: mine,
+      expand: false,
+      focusable: true,
+      child: core,
+    ),
   );
 
-  Widget _bubble(BuildContext context, WidgetRef ref, ThemeData theme) {
-    final l10n = context.l10n;
-    final when = timeOnly
-        ? ref.watch(appFormatProvider).time(note.createdAt)
-        : appFormatOf(context).stamp(
-            note.createdAt,
-            now: ProviderScope.containerOf(context, listen: false).read(clockProvider).now(),
-          );
-    final split = splitLeadingQuote(note.body);
-    return KeyedSubtree(
-        key: ValueKey('bubble-${note.id}'),
-        child: Container(
-          margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.md,
-            vertical: AppSpacing.sm,
+  Widget _bubble(BuildContext context, WidgetRef ref, double room) {
+    final l10n = context.l10n, theme = Theme.of(context), ink = theme.colorScheme.onSurface;
+    final quiet = MessageTile.quietOf(context), id = note.id, origin = note.forwardedFrom, onQuoteTap = this.onQuoteTap;
+    final split = splitLeadingQuote(note.body), quote = split.quote;
+    return MessageTile(
+      key: ValueKey('bubble-$id'),
+      mine: mine,
+      widest: MessageTile.widestIn(room),
+      color: color,
+      follows: follows,
+      author: senderName,
+      before: [
+        if (quote != null)
+          _QuotedBlock(
+            key: const ValueKey('conversation-bubble-quoted-block'),
+            quote: quote,
+            foreground: ink,
+            onTap: onQuoteTap == null ? null : () => onQuoteTap(quote.id),
           ),
-          // #4060 — at most 78 % of the column the thread is drawn in, and
-          // never past the reading measure: a line stays readable.
-          constraints: BoxConstraints(maxWidth: _maxWidth(context)),
-          decoration: BoxDecoration(
-            color: mine
-                ? theme.colorScheme.primaryContainer
-                : theme.colorScheme.surfaceContainerHighest,
-            borderRadius: AppRadius.lgAll,
-          ),
-          // Field report: the DARK theme keeps a LIGHT primaryContainer,
-          // so my bubble must use its on-color for EVERYTHING inside —
-          // body, links, timestamp and the delivery check. Inheriting
-          // the theme's light body color made my own texts unreadable.
-          child: Builder(
-            builder: (context) {
-              final fg = mine
-                  ? theme.colorScheme.onPrimaryContainer
-                  : theme.colorScheme.onSurface;
-              final fgMuted = mine
-                  ? fg.withValues(alpha: .7)
-                  : theme.colorScheme.onSurfaceVariant;
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (split.quote != null)
-                    _QuotedBlock(
-                      key: const ValueKey('conversation-bubble-quoted-block'),
-                      quote: split.quote!,
-                      foreground: fg,
-                      onTap: onQuoteTap == null
-                          ? null
-                          : () => onQuoteTap!(split.quote!.id),
-                    ),
-                  if (note.forwardedFrom != null)
-                    ForwardOriginLine(
-                      key: ValueKey('forward-origin-${note.id}'),
-                      origin: note.forwardedFrom!,
-                      color: fgMuted,
-                    ),
-                  MemberNoteBody(
-                    body: split.rest,
-                    style: theme.textTheme.bodyMedium?.copyWith(color: fg),
-                    linkColor: mine ? fg : null,
-                    mentions: mentions,
-                    selfIds: selfIds,
-                  ),
-                  ReactionStrip(
-                    messageId: note.id,
-                    reactions: marks.reactions[note.id] ?? const [],
-                    onReact: onReact,
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (marks.starred.contains(note.id))
-                        Padding(
-                          padding: const EdgeInsets.only(right: AppSpacing.xs),
-                          child: Icon(Icons.star,
-                              key: ValueKey('note-starred-${note.id}'),
-                              size: 12,
-                              color: fgMuted),
-                        ),
-                      if (marks.edited.contains(note.id))
-                        Padding(
-                          padding: const EdgeInsets.only(right: AppSpacing.xs),
-                          child: Text(
-                            l10n.messengerEdited,
-                            key: ValueKey('note-edited-${note.id}'),
-                            style: theme.textTheme.labelSmall
-                                ?.copyWith(color: fgMuted),
-                          ),
-                        ),
-                      if (note.noForward)
-                        Padding(
-                          padding: const EdgeInsets.only(right: AppSpacing.xs),
-                          child: Icon(Icons.lock_outline,
-                              key: ValueKey('note-locked-${note.id}'),
-                              size: 12,
-                              color: fgMuted),
-                        ),
-                      Text(
-                        when,
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          color: fgMuted,
-                        ),
-                      ),
-                      if (mine) ...[
-                        const SizedBox(width: AppSpacing.xs),
-                        NoteCheck(note: note, unreadColor: fgMuted),
-                      ],
-                    ],
-                  ),
-                ],
-              );
-            },
-          ),
-        ),
-      );
+        if (origin != null) ForwardOriginLine(key: ValueKey('forward-origin-$id'), origin: origin, color: quiet),
+      ],
+      words: MemberNoteBody(
+        body: split.rest,
+        style: theme.textTheme.bodyMedium?.copyWith(color: ink),
+        linkColor: mine ? ink : null,
+        mentions: mentions,
+        selfIds: selfIds,
+      ),
+      after: [ReactionStrip(messageId: id, reactions: marks.reactions[id] ?? const [], onReact: onReact)],
+      signs: [
+        if (marks.starred.contains(id)) MessageSign(key: ValueKey('note-starred-$id'), Icons.star),
+        if (marks.edited.contains(id)) MessageEdited(key: ValueKey('note-edited-$id'), l10n.messengerEdited),
+        if (note.noForward) MessageSign(key: ValueKey('note-locked-$id'), Icons.lock_outline),
+      ],
+      time: timeOnly
+          ? ref.watch(appFormatProvider).time(note.createdAt)
+          : appFormatOf(context).stamp(
+              note.createdAt,
+              now: ProviderScope.containerOf(context, listen: false).read(clockProvider).now(),
+            ),
+      receipt: mine ? NoteCheck(note: note, unreadColor: quiet) : null,
+    );
   }
 }
 
-/// The quoted message above a reply — a tinted block with the accent bar
-/// every chat app uses, so a reply reads as a reply at a glance.
+/// The quoted message above a reply: a block in the block, pale and with a
+/// quiet band, so a reply reads as a reply at a glance.
 class _QuotedBlock extends ConsumerWidget {
   const _QuotedBlock({
     super.key,
@@ -377,34 +298,31 @@ class _QuotedBlock extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
     return GestureDetector(
       key: const ValueKey('conversation-bubble-gesture-detector'),
       onTap: onTap,
-      child: Container(
-      key: ValueKey('quote-${quote.id}'),
-      margin: const EdgeInsets.only(bottom: AppSpacing.xs),
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: foreground.withValues(alpha: .08),
-        borderRadius: AppRadius.smAll,
-        border: Border(
-          left: BorderSide(color: foreground.withValues(alpha: .5), width: 3),
+      child: Padding(
+        key: ValueKey('quote-${quote.id}'),
+        padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+        child: TileShape(
+          color: foreground,
+          stands: false,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              AppSpacing.md,
+              AppSpacing.xs,
+              AppSpacing.sm,
+              AppSpacing.xs,
+            ),
+            child: Text(
+              (ref.watch(noteWordsShownProvider) ?? storedNoteWords)(quote),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: foreground),
+            ),
+          ),
         ),
       ),
-      child: Text(
-        (ref.watch(noteWordsShownProvider) ?? storedNoteWords)(quote),
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-        style: theme.textTheme.bodySmall?.copyWith(
-          color: foreground.withValues(alpha: .8),
-          fontStyle: FontStyle.italic,
-        ),
-      ),
-    ),
     );
   }
 }

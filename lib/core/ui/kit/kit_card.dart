@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3587 R1-a -- the kit's card: the surface on the canvas, a hairline
-// border, no shadow. #3674: Me's card too — the hero tone is the primary
-// colour with its own text and icons; the colours come from the ambient
-// scheme, which under the personal theme is the personal tokens.
+// border, no shadow. The hero tone is the primary colour with its own text
+// and icons; the colours come from the ambient scheme.
 import 'package:flutter/material.dart';
 
 import '../../theme/app_radius.dart';

@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 463,
-            "columns": 7466,
+            "tables": 466,
+            "columns": 7527,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1278
+            "foreignKeys": 1288
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "db2f7ae67cea025dca57861c28b91379adbfea1a973ed6b6d02f39b4d2cec36e",
+        "checksum": "525f744a4521c36b82d7f19c4aa26624d80ce368ad02f4f090d6e05ded0a18d9",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1377,
+        "schemaMarker": 1383,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -5565,7 +5565,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((kind = ANY (ARRAY['bank_fee'::text, 'tax'::text, 'own_transfer'::text, 'private'::text, 'other'::text, 'returned'::text])))"
+                    "definition": "CHECK ((kind = ANY (ARRAY['bank_fee'::text, 'tax'::text, 'own_transfer'::text, 'private'::text, 'other'::text, 'returned'::text, 'to_clarify'::text])))"
                 },
                 {
                     "name": "bank_line_closures_line_id_fkey",
@@ -5981,6 +5981,527 @@
                     "definition": "FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id)",
                     "references": {
                         "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "bank_line_entries",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "line_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "direction",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "amount_cents",
+                    "type": "bigint",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "category_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "category",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "vat_rate_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "vat_percent",
+                    "type": "numeric",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "net_cents",
+                    "type": "bigint",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "tax_cents",
+                    "type": "bigint",
+                    "default": "0",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "deductible_cents",
+                    "type": "bigint",
+                    "default": "0",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "entry_day",
+                    "type": "date",
+                    "notNull": true,
+                    "position": 13
+                },
+                {
+                    "name": "note",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 14
+                },
+                {
+                    "name": "undoes_entry_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "reason",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 16
+                },
+                {
+                    "name": "request_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 17
+                },
+                {
+                    "name": "actor_member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 18
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 19
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 20
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 21
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 22
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 23
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 24
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "bank_line_entries_day",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX bank_line_entries_day ON public.bank_line_entries USING btree (workspace_id, entry_day)"
+                },
+                {
+                    "name": "bank_line_entries_line",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX bank_line_entries_line ON public.bank_line_entries USING btree (line_id)"
+                },
+                {
+                    "name": "bank_line_entries_once",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX bank_line_entries_once ON public.bank_line_entries USING btree (undoes_entry_id)"
+                },
+                {
+                    "name": "bank_line_entries_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX bank_line_entries_pkey ON public.bank_line_entries USING btree (id)"
+                },
+                {
+                    "name": "bank_line_entries_request",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX bank_line_entries_request ON public.bank_line_entries USING btree (workspace_id, request_id)"
+                },
+                {
+                    "name": "bank_line_entries_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX bank_line_entries_workspace_id_id_key ON public.bank_line_entries USING btree (workspace_id, id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "bank_line_entries_amount_cents_check",
+                    "type": "check",
+                    "columns": [
+                        "amount_cents"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((amount_cents > 0))"
+                },
+                {
+                    "name": "bank_line_entries_category_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "category_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (category_id) REFERENCES expense_categories(id)",
+                    "references": {
+                        "table": "expense_categories",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "bank_line_entries_check",
+                    "type": "check",
+                    "columns": [
+                        "direction",
+                        "category_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((direction = 'cost'::text) = (category_id IS NOT NULL)))"
+                },
+                {
+                    "name": "bank_line_entries_check1",
+                    "type": "check",
+                    "columns": [
+                        "net_cents",
+                        "tax_cents",
+                        "amount_cents",
+                        "deductible_cents"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((net_cents + tax_cents) = amount_cents) AND ((deductible_cents >= 0) AND (deductible_cents <= tax_cents))))"
+                },
+                {
+                    "name": "bank_line_entries_check2",
+                    "type": "check",
+                    "columns": [
+                        "direction",
+                        "tax_cents"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((direction = 'cost'::text) OR (tax_cents = 0)))"
+                },
+                {
+                    "name": "bank_line_entries_check3",
+                    "type": "check",
+                    "columns": [
+                        "undoes_entry_id",
+                        "reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((undoes_entry_id IS NULL) = (reason = ''::text)))"
+                },
+                {
+                    "name": "bank_line_entries_direction_check",
+                    "type": "check",
+                    "columns": [
+                        "direction"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((direction = ANY (ARRAY['cost'::text, 'income'::text])))"
+                },
+                {
+                    "name": "bank_line_entries_line_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "line_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (line_id) REFERENCES bank_statement_lines(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "bank_statement_lines",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "bank_line_entries_note_check",
+                    "type": "check",
+                    "columns": [
+                        "note"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(note) <= 300))"
+                },
+                {
+                    "name": "bank_line_entries_once",
+                    "type": "unique",
+                    "columns": [
+                        "undoes_entry_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (undoes_entry_id)"
+                },
+                {
+                    "name": "bank_line_entries_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "bank_line_entries_reason_check",
+                    "type": "check",
+                    "columns": [
+                        "reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(reason) <= 300))"
+                },
+                {
+                    "name": "bank_line_entries_request",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "request_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, request_id)"
+                },
+                {
+                    "name": "bank_line_entries_vat_percent_check",
+                    "type": "check",
+                    "columns": [
+                        "vat_percent"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((vat_percent > (0)::numeric))"
+                },
+                {
+                    "name": "bank_line_entries_vat_rate_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "vat_rate_id"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (vat_rate_id) REFERENCES vat_rates(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "vat_rates",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "bank_line_entries_workspace_id_actor_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "actor_member_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, actor_member_id) REFERENCES members(workspace_id, id)",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "bank_line_entries_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "bank_line_entries_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
+                },
+                {
+                    "name": "bank_line_entries_workspace_id_undoes_entry_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "undoes_entry_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, undoes_entry_id) REFERENCES bank_line_entries(workspace_id, id)",
+                    "references": {
+                        "table": "bank_line_entries",
                         "schema": "public",
                         "columns": [
                             "workspace_id",
@@ -9096,6 +9617,12 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 38
+                },
+                {
+                    "name": "clarify_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 39
                 }
             ],
             "indexes": [
@@ -9274,6 +9801,29 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((outgoing_payment_id IS NULL) OR (amount_cents < 0)))"
+                },
+                {
+                    "name": "bank_statement_lines_clarify_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "clarify_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (clarify_id) REFERENCES bank_line_closures(id)",
+                    "references": {
+                        "table": "bank_line_closures",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "bank_statement_lines_closed",
@@ -13575,7 +14125,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((role ~ '^(customers|suppliers|revenue|revenue_goods|bank|vat_output|vat_input|vat_pending|expenses|purchases_goods|write_off|cash_discount|clearing|fees|fixed_assets|stock|prepayments|deposits)(:[A-Za-z0-9_.-]{1,40})?$'::text))"
+                    "definition": "CHECK ((role ~ '^(customers|suppliers|revenue|revenue_goods|other_income|bank|vat_output|vat_input|vat_pending|expenses|purchases_goods|write_off|cash_discount|clearing|fees|fixed_assets|stock|prepayments|deposits)(:[A-Za-z0-9_.-]{1,40})?$'::text))"
                 },
                 {
                     "name": "book_mappings_workspace_id_fkey",
@@ -18111,7 +18661,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text])))"
+                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text])))"
                 },
                 {
                     "name": "command_request_pkey",
@@ -34081,19 +34631,21 @@
                 {
                     "name": "provider",
                     "type": "text",
+                    "comment": "The way in: 'fr_pa' for the platform with the standard interface, 'upload' for a PDF a person uploaded.",
                     "notNull": true,
                     "position": 3
                 },
                 {
                     "name": "account_hash",
                     "type": "text",
-                    "comment": "SHA-256 of the base URL and the client id of the account the flow id belongs to, as in einvoice_receive_states.",
+                    "comment": "SHA-256 of the base URL and the client id of the account the flow id belongs to, as in einvoice_receive_states; zeros for an upload, which has no account.",
                     "notNull": true,
                     "position": 4
                 },
                 {
                     "name": "flow_id",
                     "type": "text",
+                    "comment": "The platform's id of the document; of an upload its document_hash.",
                     "notNull": true,
                     "position": 5
                 },
@@ -34119,7 +34671,7 @@
                 {
                     "name": "source_bytes",
                     "type": "bytea",
-                    "comment": "The original as received; read through einvoice_delivery_file_v1. Null where nothing usable came: the state is then unreadable.",
+                    "comment": "The original as received; read through einvoice_delivery_file_v1, listed by einvoice_originals_v1. Null where nothing usable came: the state is then unreadable.",
                     "notNull": false,
                     "position": 9
                 },
@@ -34203,7 +34755,7 @@
                     "position": 21
                 }
             ],
-            "comment": "The documents a business's e-invoicing platform handed over, each once, with the original as received. Written by the service role only.",
+            "comment": "The suppliers' invoices that a business's e-invoicing platform handed over or a person uploaded as a PDF, each with the original as received. Written by the service role only.",
             "indexes": [
                 {
                     "name": "einvoice_deliveries_inbox",
@@ -34394,7 +34946,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((provider = 'fr_pa'::text))"
+                    "definition": "CHECK ((provider = ANY (ARRAY['fr_pa'::text, 'upload'::text])))"
                 },
                 {
                     "name": "einvoice_deliveries_reason_check",
@@ -34451,6 +35003,20 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((state = ANY (ARRAY['waiting'::text, 'filed'::text, 'set_aside'::text, 'unreadable'::text])))"
+                },
+                {
+                    "name": "einvoice_deliveries_upload_by_hash",
+                    "type": "check",
+                    "columns": [
+                        "provider",
+                        "account_hash",
+                        "flow_id",
+                        "document_hash"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((provider <> 'upload'::text) OR ((account_hash = repeat('0'::text, 64)) AND (NOT (flow_id IS DISTINCT FROM document_hash)))))"
                 },
                 {
                     "name": "einvoice_deliveries_workspace_id_fkey",
@@ -120318,6 +120884,704 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "take_on_batches",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "kind",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "file_name",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "sha256",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "state",
+                    "type": "text",
+                    "default": "'staged'::text",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "counts",
+                    "type": "jsonb",
+                    "default": "'{}'::jsonb",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "brought_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When the values of the lines came in: the day the file was brought, or brought again after they were emptied. take_on.keep_days counts from here.",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "emptied_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When the values of the lines were emptied after their days; empty as long as they are kept.",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                }
+            ],
+            "comment": "The files a business brings from another system, each once per kind. Written by the take_on functions only.",
+            "indexes": [
+                {
+                    "name": "take_on_batches_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX take_on_batches_pkey ON public.take_on_batches USING btree (id)"
+                },
+                {
+                    "name": "take_on_batches_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX take_on_batches_workspace_id_id_key ON public.take_on_batches USING btree (workspace_id, id)"
+                },
+                {
+                    "name": "take_on_batches_workspace_id_kind_sha256_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX take_on_batches_workspace_id_kind_sha256_key ON public.take_on_batches USING btree (workspace_id, kind, sha256)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                },
+                {
+                    "name": "take_on_batches_counts_check",
+                    "type": "check",
+                    "columns": [
+                        "counts"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(counts) = 'object'::text))"
+                },
+                {
+                    "name": "take_on_batches_file_name_check",
+                    "type": "check",
+                    "columns": [
+                        "file_name"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((char_length(file_name) >= 1) AND (char_length(file_name) <= 255)))"
+                },
+                {
+                    "name": "take_on_batches_kind_check",
+                    "type": "check",
+                    "columns": [
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((kind = ANY (ARRAY['customers'::text, 'suppliers'::text, 'items'::text, 'stock'::text])))"
+                },
+                {
+                    "name": "take_on_batches_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "take_on_batches_sha256_check",
+                    "type": "check",
+                    "columns": [
+                        "sha256"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((sha256 ~ '^[0-9a-f]{64}$'::text))"
+                },
+                {
+                    "name": "take_on_batches_state_check",
+                    "type": "check",
+                    "columns": [
+                        "state"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((state = ANY (ARRAY['staged'::text, 'applying'::text, 'applied'::text, 'undoing'::text, 'undone'::text])))"
+                },
+                {
+                    "name": "take_on_batches_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "take_on_batches_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
+                },
+                {
+                    "name": "take_on_batches_workspace_id_kind_sha256_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "kind",
+                        "sha256"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, kind, sha256)"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "take_on_rows",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "batch_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "line",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "key",
+                    "type": "text",
+                    "comment": "The number or name of the record in the old system. For stock the JSON array [item, place], which are its key together. Empty when the line has none.",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "data",
+                    "type": "jsonb",
+                    "comment": "The values of the line as the file has them, each a text. Null once they are emptied: after take_on.keep_days, or with the customer they describe.",
+                    "default": "'{}'::jsonb",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "verdict",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "refusal",
+                    "type": "jsonb",
+                    "comment": "Why the line is refused: code, message and, where they are known, field, reason and the earlier line it repeats. The message goes with the values.",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "remarks",
+                    "type": "jsonb",
+                    "comment": "What the line resembles: [{alike: name | email, record_id}], at most five. Never a refusal. Null once the values are emptied.",
+                    "default": "'[]'::jsonb",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "record_id",
+                    "type": "uuid",
+                    "comment": "The record made of the line; of a known line the record its key was brought as before.",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "applied_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 13
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "former_id",
+                    "type": "uuid",
+                    "comment": "The record the line made before its file was taken back, the latest one. It stands in the archive until a line with its key brings it back.",
+                    "notNull": false,
+                    "position": 18
+                },
+                {
+                    "name": "taken_back_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When the record in former_id was taken back.",
+                    "notNull": false,
+                    "position": 19
+                },
+                {
+                    "name": "counter_id",
+                    "type": "uuid",
+                    "comment": "The stock movement that took the opening in former_id out again.",
+                    "notNull": false,
+                    "position": 20
+                },
+                {
+                    "name": "undone_ids",
+                    "type": "uuid[]",
+                    "comment": "Every opening this line made and took back, each with its counter movement. A file may come and go several times; none of these movements is a use of the item.",
+                    "default": "'{}'::uuid[]",
+                    "notNull": true,
+                    "position": 21
+                }
+            ],
+            "comment": "The lines of a file brought from another system, with the verdict on each and the record made of it. Written by the take_on functions only.",
+            "indexes": [
+                {
+                    "name": "take_on_rows_batch_id_line_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX take_on_rows_batch_id_line_key ON public.take_on_rows USING btree (batch_id, line)"
+                },
+                {
+                    "name": "take_on_rows_brought",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX take_on_rows_brought ON public.take_on_rows USING btree (workspace_id, key) WHERE ((verdict = 'accepted'::text) AND (record_id IS NOT NULL))"
+                },
+                {
+                    "name": "take_on_rows_former",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX take_on_rows_former ON public.take_on_rows USING btree (former_id) WHERE (former_id IS NOT NULL)"
+                },
+                {
+                    "name": "take_on_rows_former_key",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX take_on_rows_former_key ON public.take_on_rows USING btree (workspace_id, key) WHERE (former_id IS NOT NULL)"
+                },
+                {
+                    "name": "take_on_rows_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX take_on_rows_pkey ON public.take_on_rows USING btree (id)"
+                },
+                {
+                    "name": "take_on_rows_record",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX take_on_rows_record ON public.take_on_rows USING btree (record_id) WHERE (record_id IS NOT NULL)"
+                },
+                {
+                    "name": "take_on_rows_unchecked",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX take_on_rows_unchecked ON public.take_on_rows USING btree (batch_id, line) WHERE (verdict IS NULL)"
+                },
+                {
+                    "name": "take_on_rows_undone",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX take_on_rows_undone ON public.take_on_rows USING btree (workspace_id) WHERE (undone_ids <> '{}'::uuid[])"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                },
+                {
+                    "name": "take_on_rows_applied_record",
+                    "type": "check",
+                    "columns": [
+                        "applied_at",
+                        "record_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((applied_at IS NULL) OR (record_id IS NOT NULL)))"
+                },
+                {
+                    "name": "take_on_rows_batch_id_line_key",
+                    "type": "unique",
+                    "columns": [
+                        "batch_id",
+                        "line"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (batch_id, line)"
+                },
+                {
+                    "name": "take_on_rows_data_check",
+                    "type": "check",
+                    "columns": [
+                        "data"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(data) = 'object'::text))"
+                },
+                {
+                    "name": "take_on_rows_former_dated",
+                    "type": "check",
+                    "columns": [
+                        "former_id",
+                        "taken_back_at"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((former_id IS NULL) = (taken_back_at IS NULL)))"
+                },
+                {
+                    "name": "take_on_rows_key_check",
+                    "type": "check",
+                    "columns": [
+                        "key"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(key) <= 1000))"
+                },
+                {
+                    "name": "take_on_rows_known_record",
+                    "type": "check",
+                    "columns": [
+                        "verdict",
+                        "record_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((verdict IS DISTINCT FROM 'known'::text) OR (record_id IS NOT NULL)))"
+                },
+                {
+                    "name": "take_on_rows_line_check",
+                    "type": "check",
+                    "columns": [
+                        "line"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((line >= 1))"
+                },
+                {
+                    "name": "take_on_rows_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "take_on_rows_record_of_verdict",
+                    "type": "check",
+                    "columns": [
+                        "record_id",
+                        "verdict"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((record_id IS NULL) OR ((verdict IS NOT NULL) AND (verdict <> 'refused'::text))))"
+                },
+                {
+                    "name": "take_on_rows_refusal_check",
+                    "type": "check",
+                    "columns": [
+                        "refusal"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(refusal) = 'object'::text))"
+                },
+                {
+                    "name": "take_on_rows_refusal_given",
+                    "type": "check",
+                    "columns": [
+                        "verdict",
+                        "refusal"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((NOT (verdict IS DISTINCT FROM 'refused'::text)) = (refusal IS NOT NULL)))"
+                },
+                {
+                    "name": "take_on_rows_remarks_check",
+                    "type": "check",
+                    "columns": [
+                        "remarks"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(remarks) = 'array'::text))"
+                },
+                {
+                    "name": "take_on_rows_verdict_check",
+                    "type": "check",
+                    "columns": [
+                        "verdict"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((verdict = ANY (ARRAY['accepted'::text, 'refused'::text, 'known'::text])))"
+                },
+                {
+                    "name": "take_on_rows_workspace_id_batch_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "batch_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, batch_id) REFERENCES take_on_batches(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "take_on_batches",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "take_on_rows_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 }
             ]
         },

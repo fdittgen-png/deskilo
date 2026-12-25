@@ -11,8 +11,8 @@
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
 import 'package:deskilo/core/privacy/private_values.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
-import 'package:deskilo/features/directory/presentation/messenger/inbox_header.dart';
-import 'package:deskilo/features/directory/presentation/messenger/message_requests_card.dart';
+import 'package:deskilo/features/directory/presentation/messenger/inbox_list_row.dart';
+import 'package:deskilo/features/directory/presentation/messenger/message_requests.dart';
 import 'package:deskilo/features/me/domain/visibility.dart';
 import 'package:deskilo/features/me/presentation/visibility_preview.dart';
 import 'package:deskilo/features/me/providers/me_providers.dart';
@@ -67,7 +67,8 @@ Future<void> _maskedThenRevealed(
 }) async {
   expect(find.textContaining(needle), findsNothing);
   expect(_saying(needle), findsNothing);
-  expect(tester.getSemantics(_key(reveal)).label, contains(hiddenLabel));
+  // as a screen reader hears it: the room around a small control speaks for the control in it
+  expect(tester.getSemantics(_key(reveal)).getSemanticsData().label, contains(hiddenLabel));
   await tester.ensureVisible(_key(reveal));
   await tester.tap(_key(reveal));
   await tester.pumpAndSettle();
@@ -173,7 +174,7 @@ Future<void> _pumpRequests(
     );
   await pumpApp(
     tester,
-    const Scaffold(body: SingleChildScrollView(child: MessageRequestsCard())),
+    const Scaffold(body: SingleChildScrollView(child: MessageRequests())),
     overrides: [
       ...standardTestOverrides(messenger: messenger),
       ..._privacy(policy, device: device),
@@ -371,7 +372,11 @@ void main() {
       expect(find.descendant(of: _key('me-overview-attention'), matching: find.text('EUR ••••')), findsOneWidget);
       // #4921 -- the Money card follows the same choice: masked, its currency said
       expect(find.descendant(of: _key('me-money-pay-EUR'), matching: find.text('EUR ••••')), findsOneWidget);
-      expect(find.text('Invoice INV-eur · One'), findsOneWidget);
+      // the document is named with its business, to the eye under one another, to a screen reader in one sentence
+      for (final words in ['Invoice INV-eur', 'One']) {
+        expect(find.descendant(of: _key('me-overview-document|ws-One|eur'), matching: find.text(words)), findsOneWidget);
+      }
+      expect(_saying('Invoice INV-eur · One'), findsOneWidget);
       await _maskedThenRevealed(
         tester,
         needle: '4,711',

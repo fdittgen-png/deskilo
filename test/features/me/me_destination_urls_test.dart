@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Me destination actions update the real route, direct links restore the
 // selected destination, and history changes retain visited inbox state.
+import 'package:deskilo/features/directory/domain/inbox_order.dart';
 import 'package:deskilo/features/me/presentation/me_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -34,11 +35,14 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         tester
-            .widget<FilterChip>(
-              find.byKey(const ValueKey('unified-inbox-unread')),
+            .widget<SegmentedButton<InboxView>>(
+              find.ancestor(
+                of: find.byKey(const ValueKey('unified-inbox-unread')),
+                matching: find.byType(SegmentedButton<InboxView>),
+              ),
             )
             .selected,
-        isTrue,
+        {InboxView.unread},
       );
       await router.routeInformationProvider.didPushRouteInformation(
         RouteInformation(uri: profile),

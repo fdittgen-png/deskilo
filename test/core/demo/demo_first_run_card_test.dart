@@ -52,6 +52,16 @@ Future<void> _expand(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// Presses the way into a business of the card, scrolled into view first: beside
+/// a step the card is narrow, so its last lines stand far down.
+Future<void> _enter(WidgetTester tester, String key) async {
+  final way = find.byKey(ValueKey(key));
+  await tester.ensureVisible(way);
+  await tester.pumpAndSettle();
+  await tester.tap(way);
+  await tester.pumpAndSettle();
+}
+
 List<String> _houseIds(WidgetTester tester) => [
   for (final w in tester.widgetList(
     find.byWidgetPredicate(
@@ -118,14 +128,12 @@ void main() {
   testWidgets('a tap on London enters London, and a tap on the practice '
       'enters the practice', (tester) async {
     final demo = await _open(tester, const Size(900, 3200));
-    await tester.tap(find.byKey(const ValueKey('demo-house-ws-3')));
-    await tester.pumpAndSettle();
+    await _enter(tester, 'demo-house-ws-3');
     expect(demo.read(currentWorkspaceProvider).value?.id, 'ws-3');
     demo.read(routerProvider).go('/setup');
     await tester.pumpAndSettle();
     await _expand(tester);
-    await tester.tap(find.byKey(const ValueKey('demo-organisation-outside')));
-    await tester.pumpAndSettle();
+    await _enter(tester, 'demo-organisation-outside');
     expect(demo.read(currentWorkspaceProvider).value?.id, 'ws-7');
   });
 

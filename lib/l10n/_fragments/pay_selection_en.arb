@@ -81,6 +81,10 @@
       }
     }
   },
+  "financesSelectionHint": "Tick invoices of one business to pay them together.",
+  "@financesSelectionHint": {
+    "description": "Beside my open invoices, while none is selected: what the boxes before them are for."
+  },
   "financesPayAmount": "Pay {amount}",
   "@financesPayAmount": {
     "description": "#3556 The button paying online; {amount} names its currency",
@@ -117,18 +121,6 @@
     "description": "#3556 Confirmation: one month of the selection and what its invoices still owe",
     "placeholders": {
       "month": {
-        "type": "String"
-      },
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "financesSelectionInvoiceAmount": "{number} · {amount}",
-  "@financesSelectionInvoiceAmount": {
-    "description": "#3556 Confirmation: one invoice and what it still owes",
-    "placeholders": {
-      "number": {
         "type": "String"
       },
       "amount": {
@@ -210,7 +202,9 @@
   },
   "claimRefusedOther": "Nothing was charged or changed.",
   "claimRefusedInput": "The business could not take this payment as it was entered. Check the date and the way you paid, then try again.",
-  "@claimRefusedInput": {"description": "#4165 (1042, DKC17): a payment the business refused for its input (online payments off, a date in the future, a method too long, no request id)."},
+  "@claimRefusedInput": {
+    "description": "#4165 (1042, DKC17): a payment the business refused for its input (online payments off, a date in the future, a method too long, no request id)."
+  },
   "@claimRefusedOther": {
     "description": "A payment's invoices were refused for a reason this version does not know. Followed by the sentence that the cause is not known."
   },

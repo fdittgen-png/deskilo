@@ -1,8 +1,4 @@
 {
-  "setupOverviewTitle": "Workspace status",
-  "@setupOverviewTitle": {
-    "description": "Workspace configuration guidance and status."
-  },
   "setupOverviewRemaining": "Required tasks remaining: {count}",
   "@setupOverviewRemaining": {
     "description": "Workspace configuration guidance and status. The number is not a count: it is a figure after a label and a colon or in brackets, read as a value; the sentence has no noun to agree with. [not a count: count]",
@@ -12,32 +8,8 @@
       }
     }
   },
-  "setupOverviewWaiting": "This milestone is waiting. The tasks below explain who can unblock it.",
-  "@setupOverviewWaiting": {
-    "description": "Workspace configuration guidance and status."
-  },
   "setupOverviewUnchecked": "Some checks are unavailable. Refresh the status before considering setup complete.",
   "@setupOverviewUnchecked": {
-    "description": "Workspace configuration guidance and status."
-  },
-  "setupOverviewReady": "Your chosen goal is configured. You can review or change it here at any time.",
-  "@setupOverviewReady": {
-    "description": "Workspace configuration guidance and status."
-  },
-  "setupOverviewChoose": "Choose what your workspace needs to see its setup plan.",
-  "@setupOverviewChoose": {
-    "description": "Workspace configuration guidance and status."
-  },
-  "setupOutcomeProgress": "Progress by outcome",
-  "@setupOutcomeProgress": {
-    "description": "Workspace configuration guidance and status."
-  },
-  "setupNextIndependent": "You can do this while the earlier milestone is waiting.",
-  "@setupNextIndependent": {
-    "description": "Workspace configuration guidance and status."
-  },
-  "setupTaskSaved": "Status is based on saved settings. Opening a task does not complete it.",
-  "@setupTaskSaved": {
     "description": "Workspace configuration guidance and status."
   },
   "setupNextNamed": "Next: {step}",
@@ -118,34 +90,6 @@
   "setupAdvancedSettings": "Advanced settings",
   "@setupAdvancedSettings": {
     "description": "#3282 the collapsed section of the setup guide with the workspace settings, the feature switches and the plan editor."
-  },
-  "setupStateVerified": "Configured and checked",
-  "@setupStateVerified": {
-    "description": "#3282 a setup step the server checked and found configured."
-  },
-  "setupStateMarkedDone": "Configured, marked done by you",
-  "@setupStateMarkedDone": {
-    "description": "#3282 a setup step the server cannot verify, which the owner marked done."
-  },
-  "setupStateEnabled": "Switched on, still to configure",
-  "@setupStateEnabled": {
-    "description": "#3282 a setup step whose feature is on but not configured yet."
-  },
-  "setupStateNeedsDecision": "Needs your decision",
-  "@setupStateNeedsDecision": {
-    "description": "#3282 a setup step the server cannot verify, still open: the owner decides."
-  },
-  "setupTaskBreadcrumb": "{workspace} › Configure workspace › {task}",
-  "@setupTaskBreadcrumb": {
-    "description": "#3282 the breadcrumb on a setup task: the workspace, the configuration home, the task.",
-    "placeholders": {
-      "workspace": {
-        "type": "String"
-      },
-      "task": {
-        "type": "String"
-      }
-    }
   },
   "businessExampleApproveBookings": "For example: somebody asks for Thursday at 10:00 and the manager confirms it.",
   "@businessExampleApproveBookings": {
@@ -238,48 +182,5 @@
   "setupLevelsApplyFailed": "The choices could not be saved. Try again.",
   "@setupLevelsApplyFailed": {
     "description": "#3283 the setup choices could not be saved."
-  },
-  "setupGoalChecks": "{required, plural, one{This goal: {ready} of {required} check done} other{This goal: {ready} of {required} checks done}}",
-  "@setupGoalChecks": {
-    "description": "#4074 the setup head's count of the chosen goal's checks, named as the goal's. The count is of the checks (required); how many are done is a figure read as a value. [not a count: ready]",
-    "placeholders": {
-      "ready": {
-        "type": "int"
-      },
-      "required": {
-        "type": "int"
-      }
-    }
-  },
-  "setupAllSteps": "All steps: {done} of {total}",
-  "@setupAllSteps": {
-    "description": "#4074 the setup head's count of every step the space uses, named as all steps. The numbers are figures after a label and a colon, read as values. [not a count: done, total]",
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "setupAllStepsNote": "Includes steps for later",
-  "@setupAllStepsNote": {
-    "description": "#4074 the line under the all-steps count: it includes steps for later."
-  },
-  "setupStepPosition": "Step {number} of {total} · {name}",
-  "@setupStepPosition": {
-    "description": "#4074 where a step stands in the guide and its name, beside its number. The numbers are positions, not a quantity. [not a count: number, total]",
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      },
-      "name": {
-        "type": "String"
-      }
-    }
   }
 }

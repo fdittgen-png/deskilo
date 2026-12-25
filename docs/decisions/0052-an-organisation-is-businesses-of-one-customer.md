@@ -81,6 +81,9 @@ Grouping businesses leaves every money rule where it is.
   as a site (the seller's country and the place of supply follow it), under
   the business's country rules; a customer who needs that country's rules
   makes it a house.
+- One function writes into another business: an invoice issued to a linked
+  customer is put into that business's inbox, and a person there decides
+  what becomes of it.
 - New definers read across businesses (the overview, the list of houses).
   Each checks the caller's right house by house; none trusts the
   organisation as a right.

@@ -7,19 +7,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/status_colors.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
-import '../../../core/ui/open_modal.dart';
+import '../../../core/ui/me_kit/me_face.dart';
+import '../../../core/ui/me_kit/me_peek.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
+import '../../../core/ui/row_sign.dart';
 import '../../../core/ui/server_label.dart';
+import '../../workspace/providers/workspace_directory_providers.dart';
 import '../domain/audience_space.dart';
 import '../domain/visibility.dart';
 import '../domain/visibility_write.dart';
 import '../providers/audience_spaces_provider.dart';
 import '../providers/me_providers.dart';
 import '../providers/visibility_epoch_provider.dart';
-import 'about_dialog.dart';
+import 'about_sheet.dart';
 import 'visibility_labels.dart';
 
 /// The commands of a "who sees me" editor that holds [ref].
@@ -42,10 +48,10 @@ class VisibilityEditing {
   /// Profession and bio, written by set_my_about; the card rereads what it changed.
   Future<void> editAbout(BuildContext context, MyVisibility current) async {
     final l10n = context.l10n;
-    final about = await showAppDialog<(String, String)>(
-      context: context,
-      builder: (_) =>
-          AboutMeDialog(profession: current.profession, bio: current.bio),
+    final about = await showTask<(String, String)>(
+      context,
+      size: TaskSize.standard,
+      builder: (_) => AboutMeSheet(profession: current.profession, bio: current.bio),
     );
     if (about == null || !context.mounted) return;
     final ok = await runGuarded(
@@ -101,13 +107,22 @@ class _AudienceSheetState extends ConsumerState<AudienceSheet> {
 
   FieldAudience get _choice => FieldAudience(_audience, {..._chosen});
 
+  /// Whether [space] is one of my businesses of test data; which of another installation's are is not known here.
+  bool _isTest(AudienceSpace space) =>
+      space.hostedHere && ref.watch(myDevelopmentWorkspaceIdsProvider).contains(space.id.split(':').last);
+
   /// One space: its name, and when it needs it where it lives (a name
   /// another space shares) and whether the home can verify it. A space on
   /// another installation is chosen while its membership fact is in force.
   Widget _space(String id, AudienceSpace? space, {bool ambiguous = false}) {
     final l10n = context.l10n;
     final chosen = _chosen.contains(id);
+    final test = space != null && _isTest(space);
+    final hue = test
+        ? AppEnvironmentColors.developmentOf(Theme.of(context).brightness)
+        : MeTokens.of(context).sourceHueOf(id);
     final notes = [
+      if (test) l10n.mySpacesTestSpace,
       if (space != null && !space.verified) l10n.visibilitySpaceUnverified,
       if (space != null && ambiguous)
         l10n.visibilitySpaceAmbiguous(audienceSpaceSource(l10n, space)),
@@ -118,6 +133,9 @@ class _AudienceSheetState extends ConsumerState<AudienceSheet> {
     return CheckboxListTile(
       key: ValueKey('visibility-space-$id'),
       value: chosen,
+      secondary: test
+          ? MeFace.sign(Icons.science_outlined, hue: hue)
+          : MeFace.business(audienceSpaceLabel(l10n, space), hue: hue),
       title: Text(audienceSpaceLabel(l10n, space)),
       subtitle: notes.isEmpty ? null : Text(notes.join(' · ')),
       enabled: enabled,
@@ -156,7 +174,9 @@ class _AudienceSheetState extends ConsumerState<AudienceSheet> {
             !space.hostedHere && _elsewhere)
           space,
     ];
-    final ambiguous = ambiguousNames(shown);
+    // a business and its side for test data share a name; that word tells them apart
+    final (tests, real) = (shown.where(_isTest).toList(), shown.where((space) => !_isTest(space)).toList());
+    final ambiguous = {...ambiguousNames(real), ...ambiguousNames(tests)};
     final unlisted = unlistedChoices(_chosen, spaces);
     return [
       if (!shown.any((space) => space.selectable) && _chosen.isEmpty)
@@ -173,50 +193,35 @@ class _AudienceSheetState extends ConsumerState<AudienceSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ListTile(
-            title: Text(visibilityFieldLabel(l10n, widget.field),
-                style: Theme.of(context).textTheme.titleMedium),
-          ),
-          Flexible(
-            child: ListView(
-              shrinkWrap: true,
-              children: [
-                RadioGroup<VisibilityAudience>(
-                  key: const ValueKey('visibility-card-radio-group'),
-                  groupValue: _audience,
-                  onChanged: (a) => setState(() => _audience = a ?? _audience),
-                  child: Column(
-                    children: [
-                      for (final audience in widget.field.allowedAudiences)
-                        RadioListTile<VisibilityAudience>(
-                          key: ValueKey('visibility-audience-${audience.wire}'),
-                          value: audience,
-                          title: Text(audienceLabel(l10n, audience)),
-                        ),
-                    ],
-                  ),
-                ),
-                if (_audience == VisibilityAudience.chosenSpaces)
-                  ..._spaces(context),
-              ],
+    return MeSheet(
+      title: visibilityFieldLabel(l10n, widget.field),
+      button: FilledButton(
+        key: const ValueKey('visibility-save'),
+        onPressed: _choice.incomplete ? null : () => Navigator.of(context).pop(_choice),
+        child: Text(l10n.commonSave),
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            RadioGroup<VisibilityAudience>(
+              key: const ValueKey('visibility-card-radio-group'),
+              groupValue: _audience,
+              onChanged: (a) => setState(() => _audience = a ?? _audience),
+              child: Column(
+                children: [
+                  for (final audience in widget.field.allowedAudiences)
+                    RadioListTile<VisibilityAudience>(
+                      key: ValueKey('visibility-audience-${audience.wire}'),
+                      value: audience,
+                      title: Text(audienceLabel(l10n, audience)),
+                    ),
+                ],
+              ),
             ),
-          ),
-          Padding(
-            padding: AppSpacing.gutterAll,
-            child: FilledButton(
-              key: const ValueKey('visibility-save'),
-              onPressed: _choice.incomplete
-                  ? null
-                  : () => Navigator.of(context).pop(_choice),
-              child: Text(l10n.commonSave),
-            ),
-          ),
-        ],
+            if (_audience == VisibilityAudience.chosenSpaces) ...[MeHeading(l10n.meMySpaces), ..._spaces(context)],
+          ],
+        ),
       ),
     );
   }
@@ -233,13 +238,21 @@ class VisibilityHomeTile extends StatelessWidget {
     final l10n = context.l10n;
     return ExpansionTile(
       key: const ValueKey('visibility-home'),
-      leading: const Icon(Icons.home_outlined),
+      leading: const RowSign(Icons.home_outlined),
       title: Text(l10n.visibilityHomePlain),
-      subtitle: Text(l10n.visibilityHomeDetails),
+      subtitle: Text(l10n.visibilityHomeDetails, style: ListTileTheme.of(context).subtitleTextStyle),
+      // under the words of the line, and as quiet as what is said there
+      expandedAlignment: AlignmentDirectional.centerStart,
+      childrenPadding: const EdgeInsetsDirectional.only(
+        start: MeSpace.s4 + MeLayout.faceSize + MeSpace.s3,
+        end: MeSpace.s4,
+        bottom: MeSpace.s2,
+      ),
       children: [
-        ListTile(
+        Text(
+          l10n.visibilityHomeHeader(serverLabel(l10n, home)),
           key: const ValueKey('visibility-home-detail'),
-          title: Text(l10n.visibilityHomeHeader(serverLabel(l10n, home))),
+          style: ListTileTheme.of(context).subtitleTextStyle,
         ),
       ],
     );

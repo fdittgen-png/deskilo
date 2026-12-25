@@ -2,10 +2,13 @@
 //
 // #2833 slice 4 -- the availability search as the person sees it, on the Demo's answers: two comparable quoted offers
 // with the cheaper named, a list price, an expired answer, a business that does not answer this search, and an
-// incomplete search said as such.
+// incomplete search said as such. The page of a business opens over the answers, which are there on the way back.
 import 'package:deskilo/core/demo/data/demo_availability.dart';
+import 'package:deskilo/core/demo/data/public_directory_repository.dart';
+import 'package:deskilo/core/ui/me_kit/me_entry.dart';
 import 'package:deskilo/features/directory/domain/availability_answer.dart';
 import 'package:deskilo/features/directory/presentation/availability_search_screen.dart';
+import 'package:deskilo/features/directory/presentation/public_workspace_view.dart';
 import 'package:deskilo/features/directory/providers/availability_search_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -34,7 +37,7 @@ Future<void> _pump(WidgetTester tester, {AvailabilityAsk? ask}) async {
   final container = ProviderContainer(
     retry: (_, _) => null,
     overrides: [
-      ...standardTestOverrides(),
+      ...standardTestOverrides(directory: FakeDirectoryRepository()..cards.addAll(_hosts)),
       availabilityAskProvider.overrideWithValue(
         ask ?? demoAvailabilityAsk(() => kTestNow),
       ),
@@ -74,7 +77,7 @@ void main() {
         find.descendant(
           of: find.ancestor(
             of: find.textContaining('Cheapest'),
-            matching: find.byType(ListTile),
+            matching: find.byType(MeEntry),
           ),
           matching: find.text('Le Quai'),
         ),
@@ -136,6 +139,19 @@ void main() {
       );
     },
   );
+
+  testWidgets('Open shows the page of the business over the answers, which are there on the way back', (tester) async {
+    await _pump(tester);
+    await _searchTwoDays(tester);
+    await tester.tap(find.byKey(const ValueKey('availability-open-demo-quai')));
+    await tester.pumpAndSettle();
+    expect(tester.widget<PublicWorkspaceView>(find.byType(PublicWorkspaceView)).workspace.id, 'demo-quai');
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(PublicWorkspaceView), findsNothing);
+    expect(find.textContaining('Cheapest'), findsOneWidget, reason: 'nothing has to be searched again to compare');
+  });
 
   testWidgets(
     'with no business listed, the page says to search the directory first',

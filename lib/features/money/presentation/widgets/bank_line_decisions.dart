@@ -22,7 +22,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/trace/trace_logger.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../application/bank_bill_paid.dart' show BillAsSeen;
 import '../../application/bank_import_commands.dart';
 import '../../domain/bank/bank_match.dart';
@@ -30,12 +29,16 @@ import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_statement.dart' show BankLineKind;
 import '../bank_labels.dart' show bankPayerName;
 import 'bank_allocations_dialog.dart';
+import 'bank_entry_undo.dart' show BankEntryUndoing;
 import 'bank_line_close_dialogs.dart';
 import 'bank_line_dialogs.dart';
+import 'bank_line_ends.dart';
+import 'bank_line_entries.dart';
 import 'bank_line_return_dialog.dart';
 import 'bank_out_expected.dart' show recordExpectedBill;
 import 'bank_out_review.dart';
 import 'bank_payer_dialog.dart';
+import 'bank_recorded_dialog.dart';
 import 'bank_review_sending.dart';
 import 'bank_split_review.dart';
 import 'bank_split_review_parts.dart' show BankOtherEnd;
@@ -59,7 +62,9 @@ class BankLineAsk {
     this.bills,
     this.canMatch = true,
     this.credit,
+    this.ends = false,
     this.recurring,
+    this.before,
   });
 
   final BankImportCommands commands;
@@ -75,10 +80,19 @@ class BankLineAsk {
   /// The supplier's credit chosen beside the movement at the desk: matched at once.
   final SupplierRefund? credit;
 
+  /// Beside the movement at the desk the person said that it is no invoice: the review is left out.
+  final bool ends;
+
   /// The way to a new recurring cost; null when the person may not enter one.
   final RecurringCostFlow? recurring;
 
+  /// What an equal movement ended as last time; null when nothing is offered.
+  final BankEndBefore? before;
+
   StoredBankLine get line => item.line;
+
+  /// What the undoing of an entry of the movement needs.
+  BankEntryUndoing get undoing => (commands: commands, page: page);
 
   /// The same question about [now], the movement as it was read again.
   BankLineAsk about(BankWorkItem now) => BankLineAsk(
@@ -89,6 +103,7 @@ class BankLineAsk {
     bills: bills,
     canMatch: canMatch,
     recurring: recurring,
+    before: before,
   );
 }
 
@@ -96,12 +111,29 @@ class BankLineAsk {
 /// decided nothing (or went to Invoices).
 Future<Future<void> Function()?> askBankLineDecision(BuildContext context, BankLineAsk ask) async {
   final line = ask.line;
+  if (ask.before?.pressed ?? false) return _askEnds(context, ask);
+  if (!await _goesOnFromEntries(context, ask) || !context.mounted) return null;
   final refund = await _askSupplierRefund(context, ask);
   if (refund.decided || !context.mounted) return refund.write;
   final proposed = await _askProposals(context, ask);
   if (proposed.decided || !context.mounted) return proposed.write;
+  if (ask.ends) return _askEnds(context, ask);
   // An invoice chosen beside the movement at the desk is matched at once.
   if (_showsAllocations(line) && ask.proposed == null) return _askAllocated(context, ask);
+  return _askByStatus(context, ask);
+}
+
+/// Whether the decision goes on: what was booked from the movement is seen first, and undone there. Where it paid
+/// invoices too, their breakdown shows both.
+Future<bool> _goesOnFromEntries(BuildContext context, BankLineAsk ask) async =>
+    ask.line.booked.entries.isEmpty ||
+    ask.proposed != null ||
+    _showsAllocations(ask.line) ||
+    await showBankLineEntries(context, line: ask.line, undoing: ask.undoing);
+
+/// What is decided for the line of [ask] where it stands, once nothing else was proposed or shown for it.
+Future<Future<void> Function()?> _askByStatus(BuildContext context, BankLineAsk ask) async {
+  final line = ask.line;
   switch (line.status) {
     case BankLineStatus.review:
       final duplicate = await showBankReviewDialog(context);
@@ -139,11 +171,8 @@ bool _showsAllocations(StoredBankLine line) =>
 /// Where the money of the line of [ask] went, then what the person chose: an invoice opened over the statement, an
 /// undo, which asks its reason, or the match of what is still free.
 Future<Future<void> Function()?> _askAllocated(BuildContext context, BankLineAsk ask) async {
-  final next = await showBankAllocationsDialog(
-    context,
-    ask.line,
-    canUndo: ask.line.status != BankLineStatus.pending,
-  );
+  final canUndo = ask.line.status != BankLineStatus.pending;
+  final next = await showBankAllocationsDialog(context, ask.line, canUndo: canUndo, undoing: ask.undoing);
   if (next == null || !context.mounted) return null;
   switch (next) {
     case (step: BankAllocationsStep.openInvoice, invoiceId: final id?):
@@ -332,17 +361,7 @@ Future<Future<void> Function()?> _askOut(BuildContext context, BankLineAsk ask, 
   }
   switch (answer.next) {
     case BankOutNext.recordBill:
-      BillAsSeen? rightAndPaid;
-      final saved = await showPurchaseBillDialog(
-        context,
-        workspaceId,
-        proposal: ask.item.billProposal,
-        onRightAndPaid: (bill) => rightAndPaid = bill,
-      );
-      // approved and matched in the review, which says where the bill stands when a step does not go through
-      if (rightAndPaid != null && context.mounted) return _askAgain(context, ask, paid: rightAndPaid);
-      // The bill is saved by its own dialog: the list is read again.
-      return saved == true ? () async {} : null;
+      return _recordBill(context, ask);
     case BankOutNext.openBill:
       final bill = line.lineBill;
       return bill == null ? null : _openBill(context, ask, bill.purchaseId);
@@ -356,11 +375,26 @@ Future<Future<void> Function()?> _askOut(BuildContext context, BankLineAsk ask, 
       return started == true ? () async {} : null;
     case BankOutNext.undo:
       return _askUndoOut(context, ask.commands, line);
-    case BankOutNext.setAside:
-      return _askSetAside(context, ask.commands, line);
+    case BankOutNext.notInvoice:
+      return _askEnds(context, ask);
     case null:
       return null;
   }
+}
+
+/// Records the supplier's bill of the movement of [ask]; one typed as right and paid goes on in its review.
+Future<Future<void> Function()?> _recordBill(BuildContext context, BankLineAsk ask) async {
+  BillAsSeen? rightAndPaid;
+  final saved = await showPurchaseBillDialog(
+    context,
+    ask.bills?.workspaceId ?? '',
+    proposal: ask.item.billProposal,
+    onRightAndPaid: (bill) => rightAndPaid = bill,
+  );
+  // approved and matched in the review, which says where the bill stands when a step does not go through
+  if (rightAndPaid != null && context.mounted) return _askAgain(context, ask, paid: rightAndPaid);
+  // The bill is saved by its own dialog: the list is read again.
+  return saved == true ? () async {} : null;
 }
 
 /// Opens the page of the bill [purchaseId]. Back returns to the movement: its review opens again on what it reads now,
@@ -385,38 +419,43 @@ Future<Future<void> Function()?> _askAgain(BuildContext context, BankLineAsk ask
   return _askOut(context, ask.about(now), paid: paid);
 }
 
-/// #5136 -- money in that settles no invoice: a customer's payment (L3), a payout's arrival (L6) or set aside (L8).
-Future<Future<void> Function()?> _askOther(BuildContext context, BankLineAsk ask, BankOtherEnd other) async {
-  final (commands, line) = (ask.commands, ask.line);
-  switch (other) {
-    case BankOtherEnd.payment:
-      final memberId = await showBankPayerDialog(context, workspaceId: ask.bills?.workspaceId ?? '');
-      if (memberId == null) return null;
-      final requestId = newRequestId();
-      return () => commands.takeAsPayment(line, memberId: memberId, requestId: requestId);
-    case BankOtherEnd.payout:
-      final payout = await showBankPayoutDialog(context, line);
-      if (payout == null) return null;
-      final requestId = newRequestId();
-      return () => commands.linkPayout(line, payout: payout, requestId: requestId);
-    case BankOtherEnd.setAside:
-      return _askSetAside(context, commands, line);
-    case BankOtherEnd.takeBack:
-      // Where it paid invoices the breakdown has the undo of each; else the payment itself goes.
-      return line.allocations.isEmpty ? _undoIn(context, ask, takeBack: true) : _askAllocated(context, ask);
-  }
-}
+/// What the review of money in left for: the ends that are no invoice, or the payment it is taken back.
+Future<Future<void> Function()?> _askOther(BuildContext context, BankLineAsk ask, BankOtherEnd other) async => switch (other) {
+  BankOtherEnd.notInvoice => _askEnds(context, ask),
+  // Where it paid invoices the breakdown has the undo of each; else the payment itself goes.
+  BankOtherEnd.takeBack =>
+    ask.line.allocations.isEmpty ? _undoIn(context, ask, takeBack: true) : _askAllocated(context, ask),
+};
 
-/// #5136 L8 -- any open movement set aside, with its kind and note.
-Future<Future<void> Function()?> _askSetAside(
-  BuildContext context,
-  BankImportCommands commands,
-  StoredBankLine line,
-) async {
-  final aside = await showBankSetAsideDialog(context);
-  if (aside == null) return null;
+/// The ends of a movement that is no invoice. What is left of it is booked on their page; a customer's payment (L3), a
+/// payout's arrival (L6) and set aside (L8) are written from here.
+Future<Future<void> Function()?> _askEnds(BuildContext context, BankLineAsk ask) async {
+  final (commands, line, workspaceId) = (ask.commands, ask.line, ask.bills?.workspaceId ?? '');
+  final chosen = await showBankLineEnds(
+    context,
+    line: line,
+    commands: commands,
+    page: ask.page,
+    business: (workspaceId: workspaceId, canRecordBill: (ask.bills?.canRecordBill ?? false) && workspaceId.isNotEmpty),
+    before: ask.before,
+  );
+  if (chosen == null || !context.mounted) return null;
   final requestId = newRequestId();
-  return () => commands.setAside(line, kind: aside.kind, note: aside.note, requestId: requestId);
+  switch (chosen.end) {
+    case BankEnd.payment:
+      final memberId = await showBankPayerDialog(context, workspaceId: workspaceId);
+      return memberId == null ? null : () => commands.takeAsPayment(line, memberId: memberId, requestId: requestId);
+    case BankEnd.payout:
+      final payout = await showBankPayoutDialog(context, line);
+      return payout == null ? null : () => commands.linkPayout(line, payout: payout, requestId: requestId);
+    case BankEnd.recordBill:
+      return _recordBill(context, ask);
+    case BankEnd.invoices:
+      return _goToInvoices(context);
+    case BankEnd.setAside:
+      final aside = chosen.aside;
+      return aside == null ? null : () => commands.setAside(line, kind: aside.kind, note: aside.note, requestId: requestId);
+  }
 }
 
 /// A reconciled movement out undone: the link alone, or with the bill's payment it made.
@@ -443,43 +482,3 @@ Future<Future<void> Function()?> _askUndoOut(
       ? () => commands.reverseBillPayment(line, reason: undo.reason, requestId: requestId, paymentId: payment)
       : () => commands.unreconcileOut(line, reason: undo.reason, requestId: requestId, paymentId: payment);
 }
-
-/// #5136 L3 -- where a customer's payment with no invoice goes next.
-@visibleForTesting
-enum BankRecordedNext { openInvoices, match, takeBack }
-
-/// #5136 L3 -- a customer's payment with no invoice: assigned in Invoices,
-/// matched here, or taken back. Null when the person leaves it.
-@visibleForTesting
-Future<BankRecordedNext?> showBankRecordedDialog(
-  BuildContext context, {
-  required StoredBankLine line,
-  required String name,
-}) => showAppDialog<BankRecordedNext>(
-  context: context,
-  builder: (context) {
-    final l10n = context.l10n;
-    final money = appFormatOf(context).moneyIn(line.currency);
-    return AlertDialog(
-      title: Text(l10n.bankLineCustomerPayment(name)),
-      content: Text(l10n.bankRecordedBody(money.formatMinor(line.amountCents), name)),
-      actions: [
-        TextButton(
-          key: const ValueKey('bank-recorded-take-back'),
-          onPressed: () => Navigator.of(context).pop(BankRecordedNext.takeBack),
-          child: Text(l10n.bankRecordedTakeBack),
-        ),
-        TextButton(
-          key: const ValueKey('bank-recorded-match'),
-          onPressed: () => Navigator.of(context).pop(BankRecordedNext.match),
-          child: Text(l10n.bankRecordedMatch),
-        ),
-        FilledButton(
-          key: const ValueKey('bank-recorded-invoices'),
-          onPressed: () => Navigator.of(context).pop(BankRecordedNext.openInvoices),
-          child: Text(l10n.bankRecordedOpenInvoices),
-        ),
-      ],
-    );
-  },
-);

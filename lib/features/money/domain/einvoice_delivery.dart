@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// A document the e-invoicing platform handed over (`einvoice_deliveries`): how it stands, why it is not in the inbox,
-// and what can be done with it.
+// A document the e-invoicing platform handed over or a person uploaded as a PDF (`einvoice_deliveries`): how it stands,
+// why it is not in the inbox, and what can be done with it.
 import 'dart:typed_data';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'einvoice_upload.dart';
 import 'inbound_einvoice.dart';
+
+export 'einvoice_upload.dart';
 
 /// How an arrived document stands.
 enum DeliveryState {
@@ -155,10 +158,14 @@ class EInvoiceDeliveryFile {
 /// How a document stands after an attempt to file it, and why.
 typedef DeliveryOutcome = ({DeliveryState state, DeliveryReason? reason});
 
-/// What the platform handed over for a business, and the way of each document into the inbox.
+/// The documents that arrived for a business, from its platform or uploaded as a PDF, and the way of each into the inbox.
 abstract interface class EInvoiceDeliveryRepository {
   /// The documents that are not in the inbox, the newest first; none for whoever may not see the finances.
   Future<List<EInvoiceDelivery>> fetchDeliveries(String workspaceId);
+
+  /// Hands over a PDF a person uploads for the business; the server reads the invoice inside and stores it once. What it
+  /// refuses is an answer; without an answer it throws.
+  Future<EInvoiceUploadAnswer> uploadPdf(String workspaceId, {required String fileName, required Uint8List bytes});
 
   /// Whether the entry [documentId] of the business's inbox came from the platform and not from an upload.
   Future<bool> arrivedByPlatform(String workspaceId, String documentId);

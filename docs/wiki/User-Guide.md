@@ -72,8 +72,8 @@ In this chapter:
 - [Join a workspace](#join-a-workspace)
 - [Create a workspace](#create-a-workspace)
 - [Find a workspace](#find-a-workspace)
-- [Me: your home and your spaces](#me-your-home-and-your-spaces)
-- [Keep your spaces in order](#keep-your-spaces-in-order)
+- [Me: your day and your places](#me-your-day-and-your-places)
+- [Keep your places in order](#keep-your-places-in-order)
 - [Profiles: one account, several spaces](#profiles-one-account-several-spaces)
 - [Find your way around](#find-your-way-around)
 - [The Get started card and the tips](#the-get-started-card-and-the-tips)
@@ -182,7 +182,7 @@ You want to know what follows you from one space to the next, and why the app so
 - A space kept on another server needs an account on that server. Opening it switches server and asks you to sign in there; your account on the first server stays as it is.
 - Changing server signs you out, because your account lives on the server you leave.
 
-**See also:** [Create an account or sign in](#create-an-account-or-sign-in) · [Me: your home and your spaces](#me-your-home-and-your-spaces) · [Your own server](#your-own-server)
+**See also:** [Create an account or sign in](#create-an-account-or-sign-in) · [Me: your day and your places](#me-your-day-and-your-places) · [Your own server](#your-own-server)
 
 <!-- anchor: user.start.forgot-password -->
 ### Reset a forgotten password
@@ -247,7 +247,7 @@ You were given a workspace ID, a QR code or an invitation message, and you want 
 
 **Steps**
 
-1. Sign in, then tap **Join with a code** on [Me](https://fdittgen-png.github.io/deskilo/#/me). From the sign-in screen, **Join by invitation** takes you there once you have an account.
+1. Sign in and open [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces), then choose **Join with a code**. A new account finds **I have an invitation code** on its first page. From the sign-in screen, **Join by invitation** takes you there once you have an account.
 2. On **Welcome to DesKilo**, keep **Join a workspace** selected.
 3. Type the workspace ID into **Invite code**, or paste the whole invitation message: the ID is found automatically. **Paste** reads it from the clipboard, and **Scan QR code** opens the camera on a printed code.
 4. Tap **Review invitation**. The card **Check before you join** names the workspace, its server, the role offered and whether an administrator must approve.
@@ -261,7 +261,7 @@ You were given a workspace ID, a QR code or an invitation message, and you want 
 - In a browser the camera cannot scan: type the ID or paste the message instead.
 - If the card names another server, **Use this server** switches this device to it.
 
-**See also:** [The workspace ID](#the-workspace-id) · [Me: your home and your spaces](#me-your-home-and-your-spaces)
+**See also:** [The workspace ID](#the-workspace-id) · [Me: your day and your places](#me-your-day-and-your-places)
 
 <!-- anchor: user.start.create -->
 ### Create a workspace
@@ -274,7 +274,7 @@ You run a small business or community and want a workspace of your own. You beco
 
 **Steps**
 
-1. Open [Create a workspace](https://fdittgen-png.github.io/deskilo/#/onboarding) from **Create a business** on [Me](https://fdittgen-png.github.io/deskilo/#/me).
+1. Open [Create a workspace](https://fdittgen-png.github.io/deskilo/#/onboarding), or choose **Create a business** behind the three dots of [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 2. Answer each screen and tap **Next**. The parts below say what each one asks; **Back** keeps what you entered.
 3. On the last screen, read what will be created and tap **Create workspace**.
 
@@ -347,84 +347,83 @@ Read the name, the place, the kind, your answer about VAT, the plan, and what **
 
 **Audience:** Everyone
 
-You do not have a code but you would like to find a space near you. Spaces that publish a page appear in a public directory.
+You do not have a code but you would like to find a place near you. Businesses that publish a page appear in a public directory.
 
-<p><img src="images/user-start-find.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-find.en.b13625c10.jpg" width="280"></p>
 
 **Steps**
 
-1. Tap **Find a workspace** on the sign-in screen, or open **Discover** on [Me](https://fdittgen-png.github.io/deskilo/#/me).
-2. Type a name or a place into **Search workspaces**.
-3. Switch between the **Map** and the **List** with the button at the top.
-4. Choose **View** on a card to read its public page. The available actions depend on what the business supports; **Ask to join** requests membership and **Enter** opens a business you already belong to.
+1. Tap **Find a place** on the sign-in screen, or open [Discover](https://fdittgen-png.github.io/deskilo/#/me/discover) in Me.
+2. Type a city, a service or a name into the search field at the top.
+3. Choose a kind of business on the line below it, or keep **All kinds**. At the end of the line above, **Saved** shows only the places you kept, and **Filters** asks for facilities and accessibility.
+4. Switch between **List** and **Map**.
+5. Tap a place to read its public page. On a wide screen it opens beside the list. The available actions depend on what the business supports; **Ask to join** requests membership and **Enter** opens a business you already belong to.
 
-Cards show published facilities, accessibility and regular hours alongside the picture, location and business kind. The page groups the same facts, the overview, additional information and contact options. **Not published** means unknown: it does not mean a facility is absent or the place is inaccessible. Regular hours use the business’s timezone and do not promise live availability. If refreshing fails, a notice identifies the retained information and **Try again** asks the same source again.
+A place shows its picture, its location and its kind of business. Its page groups the published facts: the overview, facilities, accessibility, regular hours, additional information and contact options. **Not published** means unknown: it does not mean a facility is absent or the place is inaccessible. Regular hours use the business’s timezone and do not promise live availability. If refreshing fails, a notice identifies the retained information and **Try again** asks the same source again.
 
-**Filters** narrows Discover by what businesses publish: facilities and accessibility, together with the kind of business and the words you typed. Choose the facts you need; a business is shown only if it publishes all of them. A business that publishes nothing about a fact is not shown for it, because what is unpublished is unknown. If a directory cannot filter by these facts, a notice says it was not asked, so its businesses are missing from the result and not absent from it. Your search, filters and selection stay when you open a page and go back, or switch to another tab and return.
+**Filters** narrows Discover by what businesses publish: facilities and accessibility, together with the kind of business and the words you typed. Choose the facts you need; a business is shown only if it publishes all of them. A business that publishes nothing about a fact is not shown for it, because what is unpublished is unknown. If a directory cannot filter by these facts, a notice says it was not asked, so its businesses are missing from the result and not absent from it. Your search, filters and selection stay when you open a page and go back, or switch to another page of Me and return.
 
 **Good to know**
 
-- Only spaces that chose to be visible are listed. In the demo, the map shows the demo space and two invented neighbours; their pages, a request to join and a message to their hosts all stay inside the demo.
+- Only businesses that chose to be visible are listed. In the demo, the map shows the demo space and two invented neighbours; their pages, a request to join and a message to their hosts all stay inside the demo.
 - You can look without an account; joining needs one.
 
 **See also:** [Join a workspace](#join-a-workspace)
 
 <!-- anchor: user.me.home -->
-### Me: your home and your spaces
+### Me: your day and your places
 
 **Audience:** Everyone
 
-You want one place that shows who you are and every space you belong to. **Me** is yours alone and never takes a space's colours. Under your name, **My spaces** lists each space as one card.
+You want one place that shows what comes next, what waits for you and what you owe, across every business you belong to. **Me** is yours alone. It never takes the look of a business; each business keeps one colour on all its pages.
 
 <p><img src="images/user-me-home.en.b8fa17aa9.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me). If you owe money somewhere, a card at the top says **To pay** and opens your finances.
-2. Find your space under **My spaces**. A real space has an **Open workspace** button; a space with a test twin also has **Test space**.
-3. Tap the button to enter. The screen fills with the space's colour, pattern and logo, then the space opens.
-4. Tap **Join with a code** or **Create a business** below the list to add another.
+1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me). It starts on **Today**. **Next up** shows the booking or class that comes first, in the colour of its business, and below it the classes for which you are on a waiting list.
+2. Read **Needs you**: invoices to pay, requests that wait and unread messages, each with the button that settles it. **Money** adds up what you have to pay, one sum per currency; **My finances** lists it.
+3. Open [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces) to go into a business. Tap **Open**, or **Open test business** for its practice side. The screen fills with the business's colour, pattern and logo, then the business opens.
+4. To add a place, choose **Join with a code** at the top, or **Create a business** behind the three dots.
 
 <p><img src="images/user-me-home--card.en.b8fa17aa9.jpg" width="280"></p>
 
+Me has five pages: **Today**, **Calendar**, **My places**, **Messages** and **Discover**. What concerns you as a person stands behind your picture, under **Your account**: **My data**, **Privacy and account**, and **Help and assistant**. Every page is built the same way: its name and its buttons at the top, below them one or two lines that narrow what you see, then the entries. Tap an entry to read it. On a wide screen it opens beside the page, on a phone over it.
+
 **Good to know**
 
-- The small clock on a button marks the side you used last.
-- The small number on a button counts what waits for you there, side by side for the real space and its test twin. Press and hold the button to read the full sentence.
-- The pattern on the card's left edge is the space's own identity. If animations are switched off, the space simply opens.
-- A space that is still **Waiting for approval** shows that instead of your role.
-- A space that lives on another server shows **Open on** that server; opening it switches server and asks you to sign in there.
-- **Next up** shows a class you booked as well as a place. While the business opens its check-in, **Check in** checks you in to the class there; if the business refuses (too early, or staff marked you as not come), the message says why.
+- While a business opens its check-in, **Check in** stands at the booking or the class in **Next up**. If the business refuses (too early, or staff marked you as not come), the message says why.
 - If you belong to several businesses, **Needs you** also names each one in which something waits for you: how many things there are to decide and since when. **Open** takes you to that business's own list. A test business says so and comes last.
+- The number at a place counts what waits for you there. A place where your request is still open says **Request sent · waiting for an answer** instead of your role.
+- A place that lives on another server stands under the name of that server and opens there, with your account on it.
 
-**See also:** [Keep your spaces in order](#keep-your-spaces-in-order) · [Profiles: one account, several spaces](#profiles-one-account-several-spaces)
+**See also:** [Keep your places in order](#keep-your-places-in-order) · [Profiles: one account, several spaces](#profiles-one-account-several-spaces)
 
 <!-- anchor: user.me.organise -->
-### Keep your spaces in order
+### Keep your places in order
 
 **Audience:** Everyone
 
-You belong to several spaces and want your own order. Hearts, groups, stars and the order are yours and stay on this device.
+You belong to several businesses and want your own order. Hearts, groups, stars and the order are yours alone: no business sees them.
 
 <p><img src="images/user-me-organise.en.b8fa17aa9.jpg" width="280"></p>
 
 **Steps**
 
-1. On [Me](https://fdittgen-png.github.io/deskilo/#/me), tap the three dots on a space's card.
-2. Choose **Add to favorites**: the space moves to **Favorites** and shows a heart.
-3. Choose **Move to group…** to file it in another group, or tap the folder button above the list for **New group**.
-4. Tap one of the five stars to rate the space, or **No rating** to clear it.
-5. Type in **Search my spaces** to filter, and use the sort button to choose **My order**, **Recently used**, **Best rated** or **A–Z**.
+1. Open [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces) and tap the three dots at a place.
+2. Choose **Add to favorites**: the place moves to **Favorites**, at the top of the list.
+3. Choose **Move to group…** to file it in another group. **New group** is there too, and behind the three dots at the top of the page.
+4. Choose **My review** and give one to five stars, or **No rating** to clear them.
+5. Type in **Search my places** to find one. The sort button offers **My order**, **Recently used**, **Best rated** and **A–Z**; **All**, **Active**, **Requests and visits** and **Past** show only some of them.
 
 <p><img src="images/user-me-organise--favourite.en.b8fa17aa9.jpg" width="280"></p>
 
 **Good to know**
 
-- Until you move a card yourself, the list shows the spaces you used last first. Your first move keeps the order you see and turns it into **My order**.
-- In **My order**, hold a card for a second to drag it, or use **Move up** and **Move down**.
+- Until you move a place yourself, the list shows the places you used last first. Your first move keeps the order you see and turns it into **My order**.
+- In **My order**, hold a place for a second to drag it, or use **Move up** and **Move down** in its menu.
 - Tap a group's name to fold it. Groups you made can be renamed or deleted from their menu; **Favorites** and **Other** are always there.
-- **Leave this space** is in the same menu. You stop being a member; bookings, invoices and messages stay with the space. Owners hand the space over first.
-- **Manage my spaces** at the bottom opens the profiles list.
+- **Leave this place** stands at the end of its menu. You stop being a member; bookings, invoices and messages stay with the business. Owners hand the business over first.
 
 **See also:** [Profiles: one account, several spaces](#profiles-one-account-several-spaces) · [Erase my data](#erase-my-data)
 
@@ -433,29 +432,29 @@ You belong to several spaces and want your own order. Hearts, groups, stars and 
 
 **Audience:** Everyone
 
-One calendar holds the dates of every business you are connected to: your bookings and the classes you attend or teach, the requests you are waiting on and the decisions taken on them, and the invoices and reminders a business sent you even where you are not a member. It is always there. If you do not use it, hide it for yourself in **Me** → **Preferences**: the same place hides **Shared meetings**, **Calendar export and subscription**, **Discover** and **Messages**. A hidden function leaves your menu and pages on every device, and comes back as it was when you show it again. **Home**, your spaces and **My data**, where the invoices you received are, always stay.
+One calendar holds the dates of every business you are connected to: your bookings and the classes you attend or teach, the requests you are waiting on and the decisions taken on them, and the invoices and reminders a business sent you even where you are not a member. It is always there. If you do not use it, hide it for yourself in [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account), under **What Me shows**: the same place hides **Shared meetings**, **Calendar export and subscription**, **Discover** and **Messages**. A hidden function leaves your menu and pages on every device, and comes back as it was when you show it again. **Today**, **My places** and **My data**, where the invoices you received are, always stay.
 
 [Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-calendar) · Sam books a desk at 09:00 and teaches yoga at 18:00. Compare Sam’s calendar with the reservation North Desk sees.
 
 **Steps**
 
-1. In Me, open the menu and choose **Calendar** (also under **Advanced** in Me › Me).
+1. In Me, open [Calendar](https://fdittgen-png.github.io/deskilo/#/me/calendar).
 2. Choose **Day**, **3 days**, **Week** or **Month**, as a **Calendar** or as a **List**, and move with the arrows or **Today**.
 3. Each date names its business, in that business's colour. A meeting you have not answered reads **Not confirmed yet**, one that was called off **Cancelled**.
-4. Narrow the dates with **Business** (or **All businesses**) and with **Bookings & presence**, **Alerts & messages** or **Money**.
+4. Narrow the dates to one business (or **All businesses**), and with **Bookings & presence**, **Alerts & messages** or **Money**.
 5. Tap a date to read its business, its time and, for a document received, its number and amount, and open it from there: in its business, or in **My finances** when another business sent it to you.
 
 A class you lead shows once, as **Class you teach** or **Class you organise**. In a business whose projects you may read, the dates of its projects show too: work with an hour at that hour, other work and the first and last day of a project as **All day**, **First day** or **Last day** at the head of the day. Each gives the title and the business, never an amount or a customer. **Projects** narrows the calendar to them, and opening one leads to the project in its business. Your calendar address passes on such days as dates without an hour, and leaves them out while it shows only when you are busy.
 
 **Moving a meeting.** Drag a meeting you organise to its new time, or pull its end; every guest is asked again. On a phone, hold it until it lifts, then move it. Every other date is moved in its business. With a keyboard, T goes to today, D, W and M choose the day, the week and the month, and A the list; the arrow keys go from date to date, and Enter opens one.
 
-**Your calendar elsewhere.** The download button at the top saves the dates on screen as a calendar file (.ics) that Outlook, Apple Calendar or Google Calendar imports, every date in full. To keep another calendar up to date instead, tap **Subscribe from another calendar** and **Make my address**: it shows **Busy times only** (when you are taken, called "Busy", and nothing else) unless you choose **Every date in full**. The address is shown once: **Copy the address** and add it to your other calendar as a subscription. It follows what changes here. **New address** replaces it (the current one stops working), and **Remove the address** ends it. Switching an address in use to **Every date in full**, **New address** and **Remove the address** each ask first, saying what changes.
+**Your calendar elsewhere.** **Save as calendar file**, behind the three dots at the top, saves the dates on screen as a calendar file (.ics) that Outlook, Apple Calendar or Google Calendar imports, every date in full. To keep another calendar up to date instead, choose **Subscribe from another calendar** there and tap **Make my address**: it shows **Busy times only** (when you are taken, called "Busy", and nothing else) unless you choose **Every date in full**. The address is shown once: **Copy the address** and add it to your other calendar as a subscription. It follows what changes here. **New address** replaces it (the current one stops working), and **Remove the address** ends it. Switching an address in use to **Every date in full**, **New address** and **Remove the address** each ask first, saying what changes.
 
-**Meetings.** To meet people outside any business, tap **New meeting** (the people icon at the top): say **What**, the **Day**, when it **Starts** and **Ends**, **Where** or a **Link to join** (an address starting with https://), a **Note**, and **Invite people**. You can invite the people you share a business with who allow it. The meeting enters each guest's calendar, who opens it to **Accept** or **Decline** it; a declined meeting leaves their calendar. Open a meeting you organise to see each guest's answer, to **Change the meeting** (a new time asks every guest again) or to **Call it off**: it stays in every guest's calendar, marked **Called off**, until the guest declines it. A guest sees the other guests whose name they may see, and only the number of the others. Your subscription address carries the meetings you organise or accepted. A meeting past midnight or over several days ends on the day you choose in **Ends on**, a week at most.
+**Meetings.** To meet people outside any business, tap **New meeting** at the top: say **What**, the **Day**, when it **Starts** and **Ends**, **Where** or a **Link to join** (an address starting with https://), a **Note**, and **Invite people**. You can invite the people you share a business with who allow it. The meeting enters each guest's calendar, who opens it to **Accept** or **Decline** it; a declined meeting leaves their calendar. Open a meeting you organise to see each guest's answer, to **Change the meeting** (a new time asks every guest again) or to **Call it off**: it stays in every guest's calendar, marked **Called off**, until the guest declines it. A guest sees the other guests whose name they may see, and only the number of the others. Your subscription address carries the meetings you organise or accepted. A meeting past midnight or over several days ends on the day you choose in **Ends on**, a week at most.
 
 **Classes.** In Me › **Discover**, **Classes** shows the classes you may book, one week at a time, as a **List** or as a **Calendar**. **Filters** narrows them to a class, a practitioner or a level, when there is a choice. **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to my calendar** saves the class as a calendar file. Tap a class to read everything about it and to save it again. **Cancel booking** first says which class, in which business and when.
 
-**Your classes in your list.** In **My data** › **Reservations**, your classes stand under your place bookings, in **Classes**, with the same **Upcoming**, **Past** and **Cancelled** tabs, period and business filter. Each class shows its day and hours in its business's time zone, who gives it, where, and where you stand: booked (with until when cancelling is free), your number on the waiting list, a place held for you until a time, **Attended** or **Missed**. **Cancel booking**, **Give up** and **Take the place** act in the business the class was read from, after saying which class, in which business and when; **Keep my place** changes nothing. If the business refuses, the class says why with **Try again**; if the answer did not arrive, **Send again** sends the same request, never a second booking. A business whose classes could not be read says so with **Try again**. With a screen reader, each button names its class, day, time and business.
+**Your classes in your list.** In [My data](https://fdittgen-png.github.io/deskilo/#/me/data?view=reservations) › **Reservations**, your classes stand under your place bookings, in **Classes**. **Upcoming**, **Past** and **Cancelled**, the period and the business narrow both. Each class shows its day and hours in its business's time zone, who gives it, where, and where you stand: booked (with until when cancelling is free), your number on the waiting list, a place held for you until a time, **Attended** or **Missed**. Tap a class to read it and to use **Cancel booking** or **Give up**; **Take the place** stands at the class itself. Each acts in the business the class was read from, after saying which class, in which business and when; **Keep my place** changes nothing. If the business refuses, the class says why with **Try again**; if the answer did not arrive, **Send again** sends the same request, never a second booking. A business whose classes could not be read says so with **Try again**. With a screen reader, each button names its class, day, time and business.
 
 **Good to know**
 
@@ -464,7 +463,7 @@ A class you lead shows once, as **Class you teach** or **Class you organise**. I
 - An assistant acting for you cannot set, change or answer a meeting.
 - If the dates cannot be read, the calendar says so and offers **Try again**.
 
-**See also:** [Keep your spaces in order](#keep-your-spaces-in-order)
+**See also:** [Keep your places in order](#keep-your-places-in-order)
 
 <!-- anchor: user.sessions.absences -->
 ### Time away
@@ -473,7 +472,7 @@ A class you lead shows once, as **Class you teach** or **Class you organise**. I
 
 **Steps**
 
-1. In **Me**, open the **Calendar** and tap **Time away** at the top. Whoever gives classes finds the same in the week of the attendance page.
+1. In **Me**, open the [Calendar](https://fdittgen-png.github.io/deskilo/#/me/calendar), tap the three dots at the top and choose **Time away**. Whoever gives classes finds the same in the week of the attendance page.
 2. Tap **Ask for time away**, choose the days, or the morning or afternoon of one day, and a reason. Send it.
 3. If you cannot come now, tap **Report that I am away now**. It counts at once and has no end until you tap **I am back**.
 4. Read where each request stands. **Stay away longer** asks for more days, **Withdraw** takes back what has not begun.
@@ -494,7 +493,7 @@ A freelance teacher reads here what their sessions of a month earned them, as so
 
 **Steps**
 
-1. In **Me**, open the **Calendar** and tap **My fees** at the top. The button is there once a statement with your sessions is confirmed.
+1. In **Me**, open the [Calendar](https://fdittgen-png.github.io/deskilo/#/me/calendar), tap the three dots at the top and choose **My fees**. It is there once a statement with your sessions is confirmed.
 2. Read each month, the latest first: every session with its day, service, minutes, attendance, rate and fee, and the total. A session called off stands at 0. Adjustments and corrections stand with what they are for.
 
 **Good to know**
@@ -513,11 +512,11 @@ One account can belong to many spaces. Each space gives you a profile there: you
 
 **Steps**
 
-1. Open [Profiles](https://fdittgen-png.github.io/deskilo/#/profiles), or tap **Manage my spaces** on [Me](https://fdittgen-png.github.io/deskilo/#/me).
+1. Open [Profiles](https://fdittgen-png.github.io/deskilo/#/profiles), or choose **Manage businesses on this server** behind the three dots of [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 2. Read each row: the space's name, your role there and the environment it is in.
 3. Tap a row to switch to that profile. The check mark shows the **Active profile**. The app opens with it next time, on every device.
 4. To make a profile the default without switching to it, tap the star (**Use as default at startup**); tap it again to clear it.
-5. Tap **Add a profile** to join or create one more space.
+5. To add one more, join or create it from [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 
 **Good to know**
 
@@ -525,7 +524,7 @@ One account can belong to many spaces. Each space gives you a profile there: you
 - Everything you see in the app belongs to the active space.
 - Your account, photo and language are not part of a profile: they are in Me and the same everywhere.
 
-**See also:** [Me: your home and your spaces](#me-your-home-and-your-spaces) · [Join a workspace](#join-a-workspace)
+**See also:** [Me: your day and your places](#me-your-day-and-your-places) · [Join a workspace](#join-a-workspace)
 
 <!-- anchor: user.start.navigation -->
 ### Find your way around
@@ -559,7 +558,7 @@ You are in a space and want to reach a screen. Everything is in one menu, and a 
 
 <p><img src="images/user-start-navigation--sidebar.en.b5d6c3db6.jpg" width="560"></p>
 
-**See also:** [Navigation style](#navigation-style) · [Me: your home and your spaces](#me-your-home-and-your-spaces)
+**See also:** [Navigation style](#navigation-style) · [Me: your day and your places](#me-your-day-and-your-places)
 
 <!-- anchor: user.start.workspace-overview -->
 ### The workspace overview
@@ -630,20 +629,41 @@ You open a space and are not sure what to do first. The **Get started** card nam
 
 **Audience:** Owner
 
-Configure your business directly in DesKilo. The setup guide adapts to the business kind, selected features and saved settings.
+The setup guide leads your business to its first goal: the first invoice, the first booking or the first membership fee. At most two steps stand before it. Everything else can wait.
+
+<p><img src="images/user-start-guide-goal.en.b52c27427.jpg" width="280"></p>
+
+<p><img src="images/user-start-guide-goal--wide.en.b52c27427.jpg" width="560"></p>
 
 **Steps**
 
-1. Create or open your workspace in the app.
-2. Open the setup guide from the workspace menu.
-3. Choose the relevant business goal and review the required tasks.
-4. Follow the recommended action to configure the relevant settings and save them.
-5. Review readiness and resolve blocked or unverified tasks before starting real operations.
+1. Create or open your business in the app.
+2. Open **Workspace setup** > **Configure workspace**. The heading names your first goal, and under it stands how far you are: "0 of 2 done".
+3. The next step stands on a card. Tap **Continue**, fill in the page and save.
+4. Where the card shows **Usual values**, the app has chosen what most businesses of your kind take. Tap **Keep** to say yes, or **Change** to set your own.
+5. Do the other step of the goal. The line now says "1 of 2 done".
+6. When the card says **Everything is ready**, tap its button: it opens a new invoice, the calendar, the plan or the fees.
+
+*The first goal of each kind of business*
+
+| Kind of business | First goal | Its steps |
+|---|---|---|
+| **Coworking space** | Take the first booking | **Places on the plan** · **Prices and plans** |
+| **Studio** | Take the first booking | **Classes and appointments** · **Weekly timetable** |
+| **Practice** · **Salon** | Take the first booking | **Classes and appointments** · **Teachers and their hours** |
+| **Shop** · **Freelancer** · **Service business** | Send your first invoice | **Legal identity** · **How you get paid** |
+| **Association** | Charge the first membership fee | **Prices and plans** · **Invite members** |
 
 **Good to know**
 
-- Progress reflects saved configuration, not merely visiting a task.
-- Tasks depend on the business kind, enabled processes and permissions.
+- A step that waits for another one says which. If a function is off, its steps fall away and the next goal that fits your business takes its place.
+- **Later** holds the steps that can wait, **Done** the ones that are finished. Both are folded; the number behind the name says how many there are.
+- After **Keep**, **Undo** takes your yes back until you close the app.
+- Once the goal is reached, the heading goes. The steps under **Later** stay for whenever you need them.
+- Opening a step does not finish it. What you save does.
+- Below the list, **What your business does** changes the functions you use, and **Check and go live** shows what is ready, what is still open and what is public. **Advanced settings** is folded under them.
+- On a phone, a bar at the foot leads back to the guide and on to the next step. In a wide window, the list stays beside the page of the step.
+- When you choose the country, in **Name, country and time zone** or for a further business, one sentence says whether invoices, e-invoices and the VAT return are ready there. **More** opens the details.
 - The online Setup Guide is documentation, not a separate configuration form.
 
 **See also:** [Create a workspace](#create-a-workspace) · [Import the space (XML)](#import-the-space-xml)
@@ -1659,24 +1679,24 @@ You want administrators to delete their own bookings without waiting.
 
 **Audience:** Everyone
 
-You want all your conversations in one list, whichever space or server they belong to.
+You want all your conversations in one list, whichever business or server they belong to.
 
 <p><img src="images/user-collaborate-messages.en.b8fa17aa9.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Messages](https://fdittgen-png.github.io/deskilo/#/me?tab=messages) in Me.
-2. Read each row: the title, the context (for example "In" a space, "Person to person", "Group"), the last message and the unread count.
-3. Filter with **All**, **Unread** or **Archived**, open **Starred** for the messages you starred, or tap the magnifier to search.
-4. Press and hold a row to **Pin to top**, **Mute notifications**, **Mark as unread** or **Archive**.
-5. Tap a row to open the conversation.
+1. Open [Messages](https://fdittgen-png.github.io/deskilo/#/me/messages) in Me.
+2. Read each line: who it is with, where it belongs (a business in its colour, "Person to person" or "Group"), the last message and the unread count. What you pinned comes first, then **Today**, **Yesterday** and **Earlier**.
+3. Narrow the list with **All**, **Unread** or **Archived**, with one business, or with **Person to person**. Type in **Search** to find a conversation or words in a message.
+4. Press and hold a line, or click it with the right mouse button, to **Pin to top**, **Mute notifications**, **Mark as unread** or **Archive**.
+5. Tap a line to open the conversation. On a wide screen it opens beside the list. Press and hold a message to **Star**, **Forward** or copy it, and to **Edit** or delete your own.
 
 **Good to know**
 
+- **Starred**, behind the three dots at the top, lists the messages you starred.
 - Conversations from your other connected servers appear in the same list, with the server named.
-- Only the people in a conversation can open it; a space's owners and administrators cannot read it. Messages are not end-to-end encrypted: whoever runs the server a conversation lives on can technically reach it. See [Your data, your rights](#your-data-your-rights).
-- A message you wrote shows a tick when delivered and a blue double tick once read.
-- An archived conversation keeps its history. A muted one stays silent but is still counted.
+- Only the people in a conversation can open it; a business's owners and administrators cannot read it. Messages are not end-to-end encrypted: whoever runs the server a conversation lives on can technically reach it. See [Your data, your rights](#your-data-your-rights).
+- A message you wrote shows a tick when delivered and a coloured double tick once read. An archived conversation keeps its history. A muted one stays silent but is still counted.
 - From the workspace, **Open my messenger** (in Alerts) leads here.
 
 **See also:** [Writing to a member](#writing-to-a-member) · [Start a conversation or a group](#start-a-conversation-or-a-group)
@@ -1692,10 +1712,10 @@ You want to write to someone new, or to several people at once.
 
 **Steps**
 
-1. In [Messages](https://fdittgen-png.github.io/deskilo/#/me?tab=messages), tap **New conversation**.
-2. Type a name under **Find available people** and tap the magnifier.
-3. Tap the person; the chat opens.
-4. For a group, tap **New group** instead, give it a **Group name**, **Add people** and tap **Create group**.
+1. In [Messages](https://fdittgen-png.github.io/deskilo/#/me/messages), tap **New conversation**.
+2. Type a name: people appear from the first letter.
+3. Tap the person; the conversation opens.
+4. For a group, choose **New group** behind the three dots at the top, give it a **Group name**, **Add people** and tap **Create group**.
 
 <p><img src="images/user-collaborate-messages-group.en.b8fa17aa9.jpg" width="280"></p>
 
@@ -1718,14 +1738,14 @@ Someone you did not choose to hear from wrote to you, and you decide what happen
 
 **Steps**
 
-1. Open [Messages](https://fdittgen-png.github.io/deskilo/#/me?tab=messages). A card **Message requests** appears above your conversations when there is one.
+1. Open [Messages](https://fdittgen-png.github.io/deskilo/#/me/messages). **Message requests** stands above your conversations when there is one.
 2. Read the first message.
 3. Tap **Accept** to turn it into a conversation, **Ignore** to hide it, or **Block** to end all contact.
 
 **Good to know**
 
-- The card says it plainly: these people are outside the ones you chose to be reachable by, and they are not told what you decide.
-- Who may write to you first is set in Me, under **Who can start a conversation with me**.
+- The page says it plainly: these people are outside the ones you chose to be reachable by, and they are not told what you decide.
+- Who may write to you first is set in [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account), at **Who can start a conversation with me**.
 
 **See also:** [Block someone](#block-someone) · [Who can see my data](#privacy-who-can-see-my-data)
 
@@ -1742,7 +1762,7 @@ You want a person to stop seeing you and writing to you.
 
 1. Tap **Block** on a message request, or **Block this person** in a conversation.
 2. Confirm.
-3. To undo it, open Me, then **Blocked people**, and tap **Unblock** beside the name.
+3. To undo it, open [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account), go to **Blocked people** and tap **Unblock** beside the name.
 
 **Good to know**
 
@@ -1764,13 +1784,13 @@ You want to know what alerts you, and to switch alerts off on this device if you
 
 1. Open [Privacy & data](https://fdittgen-png.github.io/deskilo/#/privacy).
 2. Use the switch **Push notifications on this device** to turn push on or off.
-3. To silence one conversation, press and hold it in [Messages](https://fdittgen-png.github.io/deskilo/#/me?tab=messages) and choose **Mute notifications**.
+3. To silence one conversation, press and hold it in [Messages](https://fdittgen-png.github.io/deskilo/#/me/messages) and choose **Mute notifications**.
 
 **Good to know**
 
 - You are alerted to requests waiting for your confirmation and to messages: in the feed and on the bell, by push when your installation has push set up, and, in the installed app (not in the browser), by a reminder on your device 15 minutes before a booking you have not checked in to yet.
 - DesKilo sends no e-mail of its own: the only e-mails are your account's (sign-up confirmation, password reset).
-- The bell and the app icon show the same number: your pending confirmations, the updates you have not opened yet and unread messages to the whole space. Direct messages are counted in [Messages](https://fdittgen-png.github.io/deskilo/#/me?tab=messages).
+- The bell and the app icon show the same number: your pending confirmations, the updates you have not opened yet and unread messages to the whole space. Direct messages are counted in [Messages](https://fdittgen-png.github.io/deskilo/#/me/messages).
 - Off, the app keeps working; nothing is sent to this device. There are no separate switches per category. If your system blocks the app's notifications, allow them in the system settings. A browser that was told no does not ask again: allow them in the settings of the page, beside its address.
 
 **See also:** [Events & confirmations](#events--confirmations) · [Your data, your rights](#your-data-your-rights)
@@ -1780,27 +1800,26 @@ You want to know what alerts you, and to switch alerts off on this device if you
 
 **Audience:** Everyone
 
-You want to find workspaces that publish themselves, and write to their hosts.
+You want to find businesses that publish themselves, and write to their hosts.
 
-<p><img src="images/user-collaborate-discover.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-discover.en.b52c27427.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Discover](https://fdittgen-png.github.io/deskilo/#/me?tab=discover) in Me. It opens on the map.
-2. Type in **Search workspaces** and tap the magnifier.
-3. Swipe the cards under the map, or tap the pin symbol on a card to **Locate on map**.
-4. Tap the list button to switch to **List**, and the map button to come back to **Map**.
-5. Tap a workspace to read its public page: description, address, contacts, website, public floor plan.
-6. Use **Write to the hosts**, the chat button beside a host, **Enter** or **Request a workspace profile**, as the workspace offers.
+1. Open [Discover](https://fdittgen-png.github.io/deskilo/#/me/discover) in Me.
+2. Type a city, a service or a name into the search field at the top, or choose a kind of business on the line below it.
+3. Switch between **List** and **Map**. On the map, tap a pin or swipe the cards to go from place to place.
+4. Tap a place to read its public page: description, address, contacts, website, public floor plan. On a wide screen it opens beside the list.
+5. Use **Send a message**, the chat button beside a host, **Ask to join** or **Enter**, as the business offers. The bookmark keeps a place for later: **Saved** shows only those.
 
 **Good to know**
 
-- Only workspaces whose owner chose **Visible in the public directory** appear. If none match, the screen says **No published workspaces found.**
-- Writing to someone or asking to join connects you to that workspace's server first, and asks you before anything is sent.
-- Your messages with people on other servers appear in [Messages](#messages); manage those servers under **Connected servers**.
+- Only businesses whose owner chose **Visible in the public directory** appear. If none match, the page says so and offers the way back.
+- Writing to someone or asking to join connects you to that business's server first, and asks you before anything is sent.
+- Your messages with people on other servers appear in [Messages](#messages); manage those servers under **Connected servers** in [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account).
 - Owners publish their page from their settings.
 
-**See also:** [Start a conversation or a group](#start-a-conversation-or-a-group)
+**See also:** [Find a workspace](#find-a-workspace) · [Start a conversation or a group](#start-a-conversation-or-a-group)
 
 <!-- anchor: user.collaborate.availability-search -->
 ### Search for availability
@@ -1811,11 +1830,11 @@ You want to know which of the businesses Discover lists has a desk, a meeting ro
 
 **Steps**
 
-1. Search in [Discover](https://fdittgen-png.github.io/deskilo/#/discover) for the businesses you want to ask.
-2. Tap **Search these businesses for availability** at the top.
+1. Search in [Discover](https://fdittgen-png.github.io/deskilo/#/me/discover) for the businesses you want to ask.
+2. Tap the three dots at the top and choose **Search these businesses for availability**.
 3. Choose **What**, **For how many people** and the dates (tomorrow unless you change them), then tap **Search**. Tap **Stop** to keep only what has come back so far.
 4. Read each business's answer under its name: **Available**, **Available, list price**, **No room for these dates**, **Does not answer this search**, **Did not answer** or **Answer expired: search again**.
-5. Tap **Open** beside an offer to read that business's page and book there.
+5. Tap **Open** beside an offer to read that business's page and book there. The answers stay behind it.
 
 **Good to know**
 
@@ -1835,7 +1854,7 @@ You want people outside your spaces to be able to read a few words about you.
 
 **Steps**
 
-1. Open Me, then the **Privacy** section.
+1. Open [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account) and go to **Who sees me**.
 2. Switch on **Public profile** and confirm **Publish**.
 3. Tap **Copy the link** and share it.
 4. Switch it off at any time to withdraw it.
@@ -1857,9 +1876,9 @@ You asked to visit a space without becoming a member, and want to follow it.
 
 **Steps**
 
-1. Open Me, then Home.
-2. Find **My visits**: each visit shows the space, the time and a status (**Requested**, **Confirmed**, **Declined**, **Cancelled** or **Expired**).
-3. To withdraw one that is still ahead, tap **Cancel this visit**.
+1. Open [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces) and go to **My visits**. **Requests and visits** shows them without the places.
+2. Read each visit: the business, the day and the hours, and where it stands (**Requested**, **Confirmed**, **Declined**, **Cancelled** or **Expired**).
+3. To withdraw one that is still ahead, tap it, choose **Cancel this visit** and confirm.
 
 **Good to know**
 
@@ -1871,7 +1890,7 @@ You asked to visit a space without becoming a member, and want to follow it.
 <!-- anchor: user.settings.overview -->
 ## Settings & profile, and your data
 
-Everything personal about DesKilo lives in two places: **Me**, which is yours in every workspace, and **Settings**, which is where a single workspace keeps what is specific to your membership there. This chapter walks through both, then your privacy rights and the option to run your own server.
+Everything personal about DesKilo lives in two places: **Me**, which is yours in every workspace, and **Settings**, which is where a single workspace keeps what is specific to your membership there. What is yours stands on one page of Me, [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account), behind your picture. This chapter walks through both, then your privacy rights and the option to run your own server.
 
 In this chapter:
 - [How Settings is organised](#how-settings-is-organised) and the [workspace-only switch](#choose-a-setting-only-for-this-workspace)
@@ -1942,7 +1961,7 @@ You want people to recognise you in the directory, on the plan and in messages.
 
 **Steps**
 
-1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me?tab=me). Your account is the **Profile**, **Preferences**, **Advanced** and **Privacy** blocks of that page.
+1. Open [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account) in Me. It has five parts: **Profile**, **Who sees me**, **Preferences**, **Connections** and **Help**. The line at the top leads to each.
 2. Tap **Photo**.
 3. Choose **Choose a photo** and pick an image, or choose **Remove photo**.
 
@@ -1965,7 +1984,7 @@ You want your invoices and letters to carry your name and details correctly.
 
 **Steps**
 
-1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me?tab=me) and tap **Personal information**.
+1. Open [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account) and tap **Personal information**.
 2. Choose a **Form of address** if you want one printed before your name, then fill in **First name**, **Family name**, **Company (optional)**, the address, **Telephone** and **E-mail for documents**.
 3. Check **On your documents**, which shows how it will print.
 4. Answer any questions your workspace adds under its own heading, then tap **Save**.
@@ -1989,13 +2008,13 @@ You want invoices sent to the right place.
 
 **Steps**
 
-1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me?tab=me) and tap **Personal information**.
+1. Open [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account) and tap **Personal information**.
 2. Fill in **Street and number**, **Postal code** and **City**.
 3. Pick your **Country**, then tap **Save**.
 
 **Good to know**
 
-- Where your workspace does not use the personal information form, Me shows a simpler **Address** row with a **Country** choice instead.
+- Where your workspace does not use the personal information form, the page shows a simpler **Address** row with a **Country** choice instead.
 - The address is printed on your invoices.
 
 **See also:** [Personal information](#personal-information)
@@ -2011,7 +2030,7 @@ You are invoiced as a business and want the invoice to show your VAT number.
 
 **Steps**
 
-1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me?tab=me) and tap **Personal information**.
+1. Open [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account) and tap **Personal information**.
 2. Type your number in **VAT number (optional)**.
 3. Add your **Company / registration id (optional)** if you have one, then tap **Save**.
 
@@ -2055,7 +2074,7 @@ You want colleagues to reach you on WhatsApp, or to stop sharing the number.
 
 **Steps**
 
-1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me?tab=me) and tap **WhatsApp**.
+1. Open [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account) and tap **WhatsApp**.
 2. Type your number in **WhatsApp number**, with the country code.
 3. Tap **Save**. To stop sharing, empty the field and save.
 
@@ -2168,7 +2187,7 @@ You want the app in your own language.
 
 **Steps**
 
-1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me?tab=me) and tap **Language**.
+1. Open [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account) and tap **Language**.
 2. Pick a language, or **System default** to follow your phone.
 
 **Good to know**
@@ -2189,7 +2208,7 @@ You want the app lighter or darker.
 
 **Steps**
 
-1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me?tab=me) and tap **Theme**.
+1. Open [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account) and tap **Theme**.
 2. Pick **System default**, **Light** or **Dark**.
 
 **Good to know**
@@ -2208,7 +2227,7 @@ You prefer the bottom bar, or the menu you know from the web.
 
 **Steps**
 
-1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me?tab=me) and tap **Navigation**.
+1. Open [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account) and tap **Navigation**.
 2. Choose **Default for this device**, **Classic: the bottom bar and the round button** or **Menu: the hamburger, like the web**.
 
 **Good to know**
@@ -2296,7 +2315,7 @@ You dismissed the help hints and now want them back.
 
 **Steps**
 
-1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me?tab=me).
+1. Open [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account) and go to **Preferences**.
 2. Tap **Show help hints again**.
 
 **Good to know**
@@ -2338,7 +2357,7 @@ You want to sign in with another identity, such as a Google account, as well as 
 
 **Steps**
 
-1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me?tab=me) and tap **Linked accounts**.
+1. Open [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account) and tap **Linked accounts**.
 2. Tap **Link** beside a provider and finish in the browser.
 3. To remove one, tap **Unlink**.
 
@@ -2382,17 +2401,17 @@ You want to decide, one item at a time, who sees your name, bio, contact details
 
 **Steps**
 
-1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me?tab=me) and scroll to **Privacy**, to the **Who sees me** card.
-2. Tap an item: **About me**, **Name and photo**, **Profession and bio**, **WhatsApp and e-mail**, **In the space today** or **Who can start a conversation with me**.
-3. Choose an audience, for example **Nobody**, **Members of my spaces** or **Members of chosen spaces**, tick spaces if you chose some, and tap **Save**.
-4. Check **How others see me** at the foot of the card.
+1. Open [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account) and go to **Who sees me**.
+2. Tap an item: **About me**, **Name and photo**, **Profession and bio**, **WhatsApp and e-mail**, **At the place today** or **Who can start a conversation with me**.
+3. Choose an audience, for example **Nobody**, **Members of my places** or **Members of chosen places**, tick places if you chose some, and tap **Save**.
+4. Check **How others see me**: it shows your profile as each of them reads it.
 
 **Good to know**
 
 - Nothing is public unless you choose it.
 - Widening an audience asks you to confirm first.
-- **Blocked people** below the card lists whoever you blocked; they cannot see or reach you and you cannot reach them. Tap **Unblock** to undo it.
-- **Anyone signed in** is offered only for some items, such as **Name and photo** and **Profession and bio**. **WhatsApp and e-mail** and **In the space today** never go wider than your own spaces.
+- **Blocked people** below them lists whoever you blocked; they cannot see or reach you and you cannot reach them. Tap **Unblock** to undo it.
+- **Anyone signed in** is offered only for some items, such as **Name and photo** and **Profession and bio**. **WhatsApp and e-mail** and **At the place today** never go wider than your own places.
 
 **See also:** [Public profile](#publish-a-public-profile) · [Who can see my data](#privacy-who-can-see-my-data)
 
@@ -2405,7 +2424,7 @@ You want to know which businesses know you, in what capacity and since when, and
 
 **Steps**
 
-1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me?tab=me) and scroll to **Privacy**.
+1. Open [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account) and go to **Who sees me**.
 2. Go to **Businesses that know me**. Each business stands there once, with what you are to it: **Member**, **Asked to join**, **Practitioner**, **Invoice access** or **Class guest**.
 3. Tap a business. **How it knows you** gives the days of each capacity, **What reaches it from your profile** the parts it can read.
 4. End what is yours to end: **Leave this place** at a membership, **End this access** at an invoice access, **Take out** at a part for which you chose the business. The question names the places you booked there and the open invoices, or says that they are not known. If you teach there, leaving also ends the link to your teacher's record, which stays with the business. Confirm.
@@ -2437,7 +2456,7 @@ You want a page with your name and a few words that people can read without an a
 
 **Steps**
 
-1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me?tab=me) and find **Public profile** in the **Who sees me** card.
+1. Open [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account), go to **Who sees me** and find **Public profile**.
 2. Switch it on and confirm with **Publish**.
 3. Tap **Copy the link** to share it.
 
@@ -3500,43 +3519,51 @@ Each movement of an imported statement waits until a person says what it is. A s
 
 1. Open [Bank statements](https://fdittgen-png.github.io/deskilo/#/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**.
 2. Money in: tap the movement and pick the invoice it pays. The likely ones come first, each with its reason: *Amount equal, number in the text, 2 days apart*. **Review the payment** opens and shows, for each invoice, what is open, what this payment covers and what is still due. Check it and tap the button that names the amount, such as **Confirm €150.00 for 2 invoices**. When some invoices add up to exactly the amount received, they are already chosen. When DesKilo is sure of some movements, one button names them with their total, such as **Confirm the 3 sure matches · €1,234.00**. Sure means: the bank's text names one open invoice, by its number or its reference, and the amount is exactly what it still owes. The list opens before anything is written; take the tick off what you do not want and confirm. A match that fails is named with its reason, the others stay done, and **Try again** sends only what is left.
-3. Money in from a customer with no invoice yet: tap **No invoice yet: a customer's payment**, choose the **Customer** and tap **Record the payment**. The movement then reads as that customer's payment, to assign in Invoices.
+3. Money in from a customer with no invoice yet: tap the movement, then **Not an invoice** and **No invoice yet: a customer's payment**, choose the **Customer** and tap **Record the payment**. The movement then reads as that customer's payment, to assign in Invoices.
 4. A customer's payment waiting to be assigned: tap it, then **Open Invoices** to assign it under **To do** to one invoice or several, **Match to an invoice** to settle one invoice here, or **Take back** when it is not this customer's money.
 5. Money out: tap the movement. Pick the payment already recorded as made, or under **Open bills it pays** the supplier's bill it paid. DesKilo shows what the bill owes, what this movement pays and what is still due. Tap the button that names the amount, such as **Confirm €300.00 for bill F-2041**. A bill is suggested when the movement went to the supplier's IBAN, or names the supplier, and pays exactly what remains of it.
 6. A movement that looks like one of another statement: tap it and say **It is a duplicate** or **Keep it**.
-7. Money in from a payment provider: tap the movement, then **A provider's payout arrived**. Pick the payout and tap **Mark it arrived**. A payout of the same amount is suggested when it alone is expected within the days of the matching window.
-8. A bank fee, a tax, a transfer between own accounts or a private movement: tap the movement, then **Set aside**. Choose **What it is**, add a **Note** (needed for **Other**) and tap **Set aside**.
-9. Money in a customer already declared, and you accepted: tap the movement. Under **Payments the customer declared** the payment of the same amount is shown first, with the day they said they paid and how many invoices it settled; it is chosen for you when it is the only one. Tap **Confirm**.
-10. Money out that paid back a refunded credit note: tap the movement, pick the credit note under **Refunds paid on credit notes** and tap the button that names the amount. A credit note paid back in several parts is listed once for each part: every movement pays back one part, and DesKilo shows what is still to pay back.
-11. A transfer between your own accounts: tap the movement that left one account. **A transfer between your own accounts?** proposes the movements of your other accounts of the same amount within the days of the matching window, the bank's transfers first, the first one chosen. Tap **Pair them**, or **Decide otherwise** to go on to the other choices.
-12. Money that came back: tap the movement in. **A payment that came back?** proposes the payments out of the same account of the same amount, the nearest day first, and comes first when the bank's label says a direct debit was returned. Fill in **Why it came back** and tap **Confirm the return**, or **Decide otherwise** to go on to the other choices.
-13. Money in that a supplier pays back: tap the movement. **Money a supplier pays back?** lists what your suppliers still owe from their credit notes, the payer's first, each with its amount: *Refund of Fibre Nord, credit note GS-7*. Tap the one it pays back and the movement is matched, or **Decide otherwise** to go on to the other choices. On a wide window the same credit notes stand beside the movement, above the invoices.
-14. Money out for a bill that is not ready to be paid: tap the movement. DesKilo names the bill of that supplier for the same amount and says why it waits, such as *FN-9, €49.90, is on hold: it differs from the goods accepted*. Tap **Open the bill** to read it. Release, approve or complete it in [Purchases](https://fdittgen-png.github.io/deskilo/#/money/purchases), then confirm the payment here. **Record the supplier's bill** is for a bill you have not recorded yet.
-15. Money out for a bill that is right and paid: record it from the movement with **Record the supplier's bill**, or open the movement it was recorded from, then tap **The bill is right and paid · €793.43**. The bill is approved and the movement is matched to it. The button is there when you may approve that bill and the bill has its date, the currency of the movement and exactly the amount that is left of it. Otherwise DesKilo says why, such as *The bill is €10.00 higher.* or *Waiting for: Marc to approve the bill*. If somebody changes the bill in the meantime, nothing is approved and you see the bill as it is now.
+7. Money in from a payment provider: tap the movement, then **Not an invoice** and **A provider's payout arrived**. Pick the payout and tap **Mark it arrived**. A payout of the same amount is suggested when it alone is expected within the days of the matching window.
+8. Money out that is no invoice, such as a bank charge: tap the movement, then **Not an invoice**. Under **Bank charge or other cost** the category **Bank charges** and **No VAT** are already chosen. Tap the button that names the amount, such as **Book €18.90 as Bank charges**: the cost is in the books on the bank's day. For another cost choose its **Category** first, and add a **Note** if you like.
+9. Interest, or other money in that pays no invoice: tap the movement, then **Not an invoice**. Under **Interest or other income** tap the button that names the amount, such as **Book €4.20 as Interest or other income**. An income with VAT needs an invoice: **Open Invoices** takes you there.
+10. A movement like an earlier one: below it stands *As last time*, with the day and what it was then, and a button that does the same again, such as **Book €18.90 as Bank charges**. One press is enough, and nothing is booked without it. A cost is booked this way without VAT. A category that is no longer in use is only named: choose another one.
+11. A movement you cannot explain yet: tap it, then **Not an invoice** and **Set aside**. **What it is** already says **To clarify**. Write in the **Note** what you have to find out and tap **Set aside**. The movement stays to do and stands with its note at the top of the list. When you know what it is, tap it and decide it like any other.
+12. A tax, a transfer between own accounts or a private movement: tap the movement, then **Not an invoice** and **Set aside**. Under **What it is** choose **Tax**, **Transfer between own accounts**, **Private** or **Other**, add a **Note** (needed for **Other**) and tap **Set aside**. A note you typed one step before is already there.
+13. Money in a customer already declared, and you accepted: tap the movement. Under **Payments the customer declared** the payment of the same amount is shown first, with the day they said they paid and how many invoices it settled; it is chosen for you when it is the only one. Tap **Confirm**.
+14. Money out that paid back a refunded credit note: tap the movement, pick the credit note under **Refunds paid on credit notes** and tap the button that names the amount. A credit note paid back in several parts is listed once for each part: every movement pays back one part, and DesKilo shows what is still to pay back.
+15. A transfer between your own accounts: tap the movement that left one account. **A transfer between your own accounts?** proposes the movements of your other accounts of the same amount within the days of the matching window, the bank's transfers first, the first one chosen. Tap **Pair them**, or **Decide otherwise** to go on to the other choices.
+16. Money that came back: tap the movement in. **A payment that came back?** proposes the payments out of the same account of the same amount, the nearest day first, and comes first when the bank's label says a direct debit was returned. Fill in **Why it came back** and tap **Confirm the return**, or **Decide otherwise** to go on to the other choices.
+17. Money in that a supplier pays back: tap the movement. **Money a supplier pays back?** lists what your suppliers still owe from their credit notes, the payer's first, each with its amount: *Refund of Fibre Nord, credit note GS-7*. Tap the one it pays back and the movement is matched, or **Decide otherwise** to go on to the other choices. On a wide window the same credit notes stand beside the movement, above the invoices.
+18. Money out for a bill that is not ready to be paid: tap the movement. DesKilo names the bill of that supplier for the same amount and says why it waits, such as *FN-9, €49.90, is on hold: it differs from the goods accepted*. Tap **Open the bill** to read it. Release, approve or complete it in [Purchases](https://fdittgen-png.github.io/deskilo/#/money/purchases), then confirm the payment here. **Record the supplier's bill** is for a bill you have not recorded yet.
+19. Money out for a bill that is right and paid: record it from the movement with **Record the supplier's bill**, or open the movement it was recorded from, then tap **The bill is right and paid · €793.43**. The bill is approved and the movement is matched to it. The button is there when you may approve that bill and the bill has its date, the currency of the movement and exactly the amount that is left of it. Otherwise DesKilo says why, such as *The bill is €10.00 higher.* or *Waiting for: Marc to approve the bill*. If somebody changes the bill in the meantime, nothing is approved and you see the bill as it is now.
 
 **Good to know**
 
 - On top of each statement one line says whether it is complete: *Opening €100.00 + movements €40.00 = closing €140.00 · It adds up*. Below it stands **Follows the last statement**, or how much is missing, such as *€50.00 missing between two statements*: then import the statement between the two. *5 of 6 explained* counts the movements that wait for nobody any more. The preview says the same before you import a file.
-- **Bank reconciliation report** begins with that line and then lists the movements under **Matched**, **Set aside** and **Open**, each list with its total. What the report cannot know stands once, at its end.
+- **Bank reconciliation report** begins with that line and then lists the movements under **Matched**, **Set aside**, **To clarify** and **Open**, each list with its total. A cost or an income you booked stands under **Matched**. What the report cannot know stands once, at its end.
 - While you review a payment you can change an amount, remove an invoice or tap **Add another invoice**. **Change invoice** goes back to the list, and **Change customer** starts again with another customer.
 - A payment that covers less than the invoice leaves the rest open; no note is asked. What is paid beyond the invoices stays as credit of the customer. For a single invoice you can instead create a credit note for the excess, or accept the payment anyway with a note.
 - When saving fails, the review stays open with everything as you entered it: tap **Try again**, and the payment is still booked only once. After **No answer yet**, tap **Check again**: DesKilo reads the movement and tells you whether the payment is booked.
 - A movement in that paid several invoices, or left a credit, says so: *2 invoices · €150.00 allocated · €0.00 credit*. Tap a mapped movement to see each invoice it paid, also through a credit note, with its amount and what is still due; tap an invoice to open it. **Undo** is a separate button there and asks for a reason.
 - **One payment for several customers.** The payout of a card terminal, for example €245.00, often holds the money of several customers. When the invoices of that day or the day before add up exactly in one way only, the movement proposes them with every name: check them and confirm once. Without a proposal, choose the first invoice and add the others with **Add another invoice**; search by name, number or amount. What is left stays free on the movement: the list says *2 invoices · €235.00 allocated · €10.00 free* and still counts it as to do. Tap it to add the next invoice, or to undo the part of one customer. A movement recorded as the payment of one customer has to be taken back before another customer can use it.
+- **The fee the bank kept of a card payout.** The customers paid €250.00 by card and the bank pays out €245.00. Choose the invoices of €250.00 and tick **The bank kept a fee of €5.00**: the amount is the difference, you do not type it. The button then names both, such as **Pay 3 invoices · book €5.00 as Bank charges**. The invoices are paid in full and the fee is a cost. Without the tick a part of the invoices stays open. If only the fee went through, the page says so: try the invoices again, or tap **Take the fee back**.
 - One invoice of several is undone alone: tap the movement, then the undo symbol beside the invoice, and say why. That invoice owes the amount again, the other invoices stay paid, and the money is free for another invoice of the same customer: **Allocate remaining**, with the amount, gives it to one. A match that made a credit note is not undone this way.
 - Every decision is undone from the movement, with a reason that stays on record: **Undo** reopens the invoice or the payment out. Undoing a bill paid from a movement leaves the bill paid unless you also switch on **Also reverse the payment of the bill: the bill is open again**.
+- What you booked as a cost, a fee or an income is undone from the movement too: tap it, then the undo symbol beside the entry, and say why. A counter-entry of the same day takes it out of the books, the reason stays on record, and the movement is to do again. A fee that the payments of the movement need can only be undone after them. Nothing is booked or undone inside a closed period of the books.
 - **Take back** reverses a customer's payment by a correction on their account and opens the movement again. A payment already assigned to an invoice is first undone there.
+- **VAT on a cost, and when a bill is better.** When the bank's paper shows VAT and your business works with VAT, choose the rate under **VAT** before you book: the part you may deduct counts as input tax. When a supplier sends you a bill for the money, use **Record the supplier's bill** instead of booking a cost, so that the bill itself is in the books.
+- **A second person for a cost.** From the amount in the setting **One person may approve a bill below** another person must approve a cost or a fee, unless you are the only one who can; at 0 that is every cost. DesKilo then books nothing and says so. Tap **Record the supplier's bill**: a bill can wait for its approval. Without the fee the invoices of a card payout can still be paid in part.
 - A bill is paid from a movement on the bank's value day, by bank transfer, and only for an amount the bill still owes.
 - The count of movements still to map leaves out a customer's payment: it is counted in Invoices, **To do**, until it is assigned.
 - A payout marked arrived records nothing in the books: the payments it carries and the payout itself are recorded from the provider's report. A payout arrives by one movement only.
-- A movement set aside records nothing either: no expense, no transfer between accounts. It only leaves the movements still to map.
+- A movement set aside records nothing either: no expense, no transfer between accounts. It only leaves the movements still to map. **To clarify** is the exception: the movement stays to do. A bank charge is booked as a cost and not set aside. One you set aside earlier as **Bank fee** keeps that name; to have it in the books, open it again with **Reopen** and book the cost.
 - **Reopen** opens a payout's arrival or a movement set aside again, with a reason that stays on record.
 - Two movements paired as a transfer between your own accounts record nothing in the books: both are set aside as such and name each other. Pairing needs both **Issue invoices & match payments** and **Record payments to members**. Reopening either one reopens both.
 - A return undoes each payment the movement out made, with your reason, and a bill it paid is due again; both movements are set aside as a payment that came back and name each other. Reopening either one reopens both; the payments stay undone.
 - A movement attached to a declared payment records nothing new: the payment already settled its invoices. Two declared payments of the same amount are both shown and none is chosen for you. **Detach** opens the movement again, with a reason that stays on record, and the payment keeps its invoices.
 - A bill or a refund whose number stands in the bank's text is already chosen when you open the movement: check the amount before you confirm. One that only fits by its amount is marked **Proposed** and is left for you to pick.
 - A refund's movement records nothing new either: the refund is already recorded on the credit note, and it, or one of its parts, must be confirmed for that amount. Undoing it opens the movement again with a reason; the refund stays.
-- Paying a bill or undoing that payment needs **Record payments to members**; matching money in or taking a customer's payment needs **Issue invoices & match payments**.
+- Paying a bill or undoing that payment needs **Record payments to members**; matching money in or taking a customer's payment needs **Issue invoices & match payments**. Booking or undoing a cost needs **Record payments to members** too; an income and the fee kept of a payout need **Issue invoices & match payments**. Only a movement in the currency of your business can be booked as a cost or an income.
 - A supplier's refund takes the smaller of what is left of the movement and what is left of the credit note. A larger movement stays open with the rest, for another credit note of the same supplier. It books no cost and no VAT: the credit note already did. To take it back, tap the movement, tap **Undo the refund** if part of it is still open, and say why: the supplier owes the amount again. Neither is possible inside a closed period of the books. Both need **Record payments to members**.
 
 <!-- anchor: user.money.use.catalogue -->
@@ -3567,7 +3594,7 @@ Everything a customer buys to use the business is listed on one page: the member
 
 **Audience:** Administrator · Owner
 
-The categories an expense, a receipt or a supplier bill is filed under are the business's own list, in its own words. A business starts with four: Coffee & kitchen, Supplies, Equipment and Other.
+The categories an expense, a receipt or a supplier bill is filed under are the business's own list, in its own words. A business starts with seven: Coffee & kitchen, Supplies, Equipment, Rent, Subscriptions, Bank charges and Other.
 
 **Steps**
 
@@ -4632,13 +4659,14 @@ You belong to several spaces and want all your invoices, payments and reminders 
 
 **Steps**
 
-1. Open [My finances](https://fdittgen-png.github.io/deskilo/#/money), choose **Payments** or **Invoices**, and tap **Open for** your space on the card **Your finances across spaces**.
-2. Choose a tab: **Outstanding**, **Paid**, **Payments** or **Reminders**.
-3. If you belong to several spaces, filter by space at the top.
+1. Open [My finances](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances) in Me: they stand in **My data**, behind your picture. From a space's own finances, the card **Your finances across spaces** leads there too.
+2. Choose **Outstanding**, **Paid**, **Payments** or **Reminders**.
+3. If you belong to several businesses, tap one on the same line to see only its documents. The period and the kind of document stand above it, at the end of the line.
+4. Tap an invoice to open it in its business. **Pay** pays it online; behind its three dots, **I have paid** says that you paid it another way.
 
 **Good to know**
 
-- **Outstanding** shows "Nothing to pay — you are up to date" when you owe nothing.
+- **Outstanding** puts what is overdue first, then what is to be paid. It says "Nothing to pay — you are up to date" when you owe nothing.
 - **Reminders** lists the reminders you have received, with their level.
 - Full history, usage and other servers are reachable from the same screen.
 - An invoice still to pay shows **Reference to quote**: the reference printed on the invoice, fixed when it was issued. Copy it with the copy button and quote it with your bank transfer, so the business finds your payment on its statement. An older invoice, or one from a server that does not say it, shows none.
@@ -4655,18 +4683,18 @@ A business that invoices you can give you a code, so you read what it invoices y
 
 **Steps**
 
-1. Open [My finances](https://fdittgen-png.github.io/deskilo/#/money) and, under **Outstanding**, choose **Use a billing code**.
+1. Open [My finances](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances), tap the three dots at the top and choose **Use a billing code**.
 2. Enter the code and choose **Check the code**. You see which business invites you and in whose name its invoices are made out.
 3. Choose **Accept**. The invoices appear under **Billed to you as a customer**.
 
 **Good to know**
 
-- One card per business and per debtor: a person buying personally and for a company has two cards, and two debtors of one business are never added together. Amounts of different currencies are never added either.
+- They are listed by business and by debtor: a person buying personally and for a company has two lists, and two debtors of one business are never added together. Amounts of different currencies are never added either.
 - These invoices are not counted with what you owe as a member, and they are not in your member lists or exports.
 - A code that cannot be used (wrong, expired, withdrawn, or already taken by another account) always gets the same answer: ask the business for a new one.
 - Accepting makes you no member of the business. The business can end the access, and so can you; nothing is erased when it ends.
-- If you have paid, choose **Declare as paid** on the card and confirm: its open invoices are declared paid for that debtor, and the business confirms the payment. If the business refuses, the reason is shown and nothing is recorded; if the answer is lost, declare again.
-- To pay online, choose **Pay** on the card and confirm: the payment opens for that debtor at what its open invoices still owe, with the business's payment provider. If the business does not take online payments, you are told so; a payment interrupted can be continued from the same invoices.
+- If you have paid, choose **Declare as paid** at the debtor and confirm: the open invoices are declared paid for that debtor, and the business confirms the payment. If the business refuses, the reason is shown and nothing is recorded; if the answer is lost, declare again.
+- To pay online, choose **Pay** at the debtor and confirm: the payment opens for that debtor at what its open invoices still owe, with the business's payment provider. If the business does not take online payments, you are told so; a payment interrupted can be continued from the same invoices.
 
 **See also:** [Your finances across spaces](#your-finances-across-spaces)
 
@@ -4675,12 +4703,12 @@ A business that invoices you can give you a code, so you read what it invoices y
 
 **Audience:** Member
 
-A business issued you invoices that belong to no month. They are paid together, on their own.
+A business issued you invoices that belong to no month. Each is paid with its own **Pay**, or several of them together.
 
 **Steps**
 
-1. Open [My finances](https://fdittgen-png.github.io/deskilo/#/money) and tick the invoices without a month you want to pay. They belong to one business and one currency.
-2. A bar shows how many you ticked and their total. Choose **Pay** to pay online, or **I have paid** if you already paid another way.
+1. Open [My finances](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances) and tick the invoices without a month you want to pay together. They belong to one business and one currency.
+2. The page says how many you ticked and their total: beside the list on a wide screen, below it on a phone. Choose **Pay** to pay online, or **I have paid** if you already paid another way.
 3. The confirmation lists the invoices and one total. Confirm: one checkout opens, or one declaration is sent.
 
 **Good to know**
@@ -4702,8 +4730,8 @@ You run or manage one or more businesses and want to see, from Me, what each is 
 
 **Steps**
 
-1. Open [My finances](https://fdittgen-png.github.io/deskilo/#/money). If you may read the finances of a business, a switch at the top offers **Personal** and **My businesses**.
-2. Choose **My businesses**. Each business has a card with one block per currency: **To collect**, **Declared, awaiting confirmation**, **Received, not yet matched** and **Awaiting approval**.
+1. Open [My finances](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances) in Me.
+2. Choose **My businesses**, beside **Reminders**. It is there if you may read the finances of a business. Each business has a card with one block per currency: **To collect**, **Declared, awaiting confirmation**, **Received, not yet matched** and **Awaiting approval**.
 3. Tap a figure to see the invoices behind it, **Show more** when there are more, and tap an invoice to open it in its business.
 4. Under **To pay**, **Suppliers** and **Expenses owed to members** are listed apart; tap either to see the obligations behind it.
 
@@ -5704,7 +5732,7 @@ Your passes, trials, single sessions and memberships in the business you are in:
 
 **Steps**
 
-1. Open **Classes** and tap **What I hold**, or tap it in **My finances**.
+1. Open **Classes** and tap **What I hold**, or choose it behind the three dots of [My finances](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances).
 2. Each pass shows the sessions left of those it was sold with, and the day it is valid until; a membership with a quota shows the sessions used this week or this month.
 3. Under **Monthly subscriptions**, each shows its price a month, the next month billed, and the day a pause, a cancellation or an end takes effect.
 
@@ -6239,8 +6267,8 @@ Your business has sites abroad, in another country or another currency. Each of 
 **Good to know**
 
 - Each house shows its country, its currency and your own role there. Who else owns a house is shown inside that house.
-- A member of one house sees the organisation's other houses on Me, under **Other houses of** the organisation, and taps **Ask to join**. One question first says what joining means: their profile becomes visible to that house, which is a business of its own with its own terms, prices and currency.
-- On Me, the houses are listed together under the organisation's name: the head first, then by country.
+- A member of one house sees the organisation's other houses in [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces), under **Other houses of** the organisation, and taps **Ask to join**. One question first says what joining means: their profile becomes visible to that house, which is a business of its own with its own terms, prices and currency.
+- In My places, the houses are listed together under the organisation's name: the head first, then by country.
 - Inside a house, tap the business's name at the top to move to another house of the organisation.
 - Amounts in different currencies are shown side by side and never added up.
 - The head leaves last: take the other houses out first.
@@ -6449,7 +6477,7 @@ You want your space easy to tell apart from the others a person belongs to.
 
 **Good to know**
 
-- The pattern draws your colour on this space's card in Me, on its chip and while the space opens.
+- The pattern draws your colour on this space's chip and while the space opens. In Me, each business stands in one of a few fixed colours instead, so that a person can tell their dates apart.
 - It saves as soon as you tap it.
 
 **See also:** [Colours](#colours)
@@ -6882,6 +6910,7 @@ You want your figures in a spreadsheet for your own analysis.
 **Good to know**
 
 - It arrives as one ZIP: a workbook with a tab for bookings, payments, invoices, members and the floor plan, a manifest that counts the rows, and the space's stored files.
+- The original of every e-invoice you received is in the folder **e-invoices-received** of the ZIP, unchanged, as XML or PDF. If one could not be read, the file **manifest.json** names it and says why.
 - It needs the **Data export (Excel)** feature and the permission to export data. It is an export only: nothing reads it back.
 
 **See also:** [Export the space (XML)](#export-the-space-xml)
@@ -8277,7 +8306,7 @@ You want every approved supplier bill to count in the VAT return. DesKilo leaves
 
 You tell DesKilo where to post your invoices as machine-readable files.
 
-<p><img src="images/user-money-einvoice-overview--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-overview--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8291,7 +8320,7 @@ You tell DesKilo where to post your invoices as machine-readable files.
 - The token is stored on the server and never shown again.
 - The valid file is an EN 16931 invoice. Whether your country requires a platform, and which, is something to confirm with your accountant.
 - Posting the file is the second of three steps: see [What the app issues, and what stays with your accountant](#what-the-app-issues-and-what-stays-with-your-accountant).
-- In Italy, Spain, Poland and Romania no live invoice is issued before the installation's operator has recorded the production authorisation of the national platform (in Italy the SdI): its reference and its day, under **National e-invoicing channels** on the operator's **My spaces** page. Check the connection first: **Send a test document** in the setup guide's e-invoicing step: the proforma of a member's current month, with a test number, goes to the platform's test environment with its test credentials. Nothing is issued, numbered or booked. Once the platform accepts it, the setup step says the test is accepted; it does not open live issuing. New credentials or another seller identity ask for a new test and a new record. A workspace that already issued on a test keeps issuing until the operator records its authorisation.
+- In Italy, Spain, Poland and Romania no live invoice is issued before the installation's operator has recorded the production authorisation of the national platform (in Italy the SdI): its reference and its day, under **National e-invoicing channels**, which the operator finds behind the three dots of [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces). Check the connection first: **Send a test document** in the setup guide's e-invoicing step: the proforma of a member's current month, with a test number, goes to the platform's test environment with its test credentials. Nothing is issued, numbered or booked. Once the platform accepts it, the setup step says the test is accepted; it does not open live issuing. New credentials or another seller identity ask for a new test and a new record. A workspace that already issued on a test keeps issuing until the operator records its authorisation.
 
 **See also:** [Sending an e-invoice](#sending-an-e-invoice) · [Receive your suppliers' e-invoices](#receive-your-suppliers-e-invoices) · [Legal identity](#your-legal-identity)
 
@@ -8302,7 +8331,7 @@ You tell DesKilo where to post your invoices as machine-readable files.
 
 The address at which your platform receives invoices.
 
-<p><img src="images/user-money-einvoice-endpoint--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-endpoint--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8323,7 +8352,7 @@ The address at which your platform receives invoices.
 
 The secret that proves to the platform that the upload is yours.
 
-<p><img src="images/user-money-einvoice-token--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-token--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8345,7 +8374,7 @@ The secret that proves to the platform that the upload is yours.
 
 The name of the header that carries the token.
 
-<p><img src="images/user-money-einvoice-auth-header--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-auth-header--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8366,7 +8395,7 @@ The name of the header that carries the token.
 
 The name of the form field that carries the invoice file.
 
-<p><img src="images/user-money-einvoice-file-field--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-file-field--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8387,7 +8416,7 @@ The name of the form field that carries the invoice file.
 
 Your customer may receive its invoices elsewhere than a government platform: its own Peppol access point, portal or agreed upload service.
 
-<p><img src="images/user-money-einvoice-customer-delivery--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-customer-delivery--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8408,7 +8437,7 @@ Your customer may receive its invoices elsewhere than a government platform: its
 
 You want to rehearse before sending real invoices.
 
-<p><img src="images/user-money-einvoice-uat--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-uat--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8430,7 +8459,7 @@ You want to rehearse before sending real invoices.
 
 A second test endpoint, for development.
 
-<p><img src="images/user-money-einvoice-dev--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-dev--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8473,6 +8502,8 @@ You want to hand an issued invoice over in its machine-readable form.
 
 You connect your French platform once. From then on your suppliers' electronic invoices arrive in DesKilo by themselves.
 
+<p><img src="images/user-money-einvoice-receive--f.en.bf4131303.jpg" width="280"></p>
+
 **Steps**
 
 1. Open [E-invoicing platform](https://fdittgen-png.github.io/deskilo/#/einvoice-config) and choose **French accredited platform (PA)** under **Channel**.
@@ -8496,17 +8527,21 @@ You connect your French platform once. From then on your suppliers' electronic i
 
 You find the electronic invoices of your suppliers in one place and decide about each of them.
 
+<p><img src="images/user-money-einvoice-received--f.en.bf4131303.jpg" width="280"></p>
+
 **Steps**
 
 1. Open **Received e-invoices** from [Accounting & VAT](https://fdittgen-png.github.io/deskilo/#/money/accounting), or tap the line about supplier e-invoices in **What needs you**. If you also look after the connections, the page is called **E-invoicing platform** and the invoices stand below the settings.
 2. Look under **Supplier invoices**. What your platform handed over is read while the page opens and stands there as **To decide**. Nothing is approved or paid by that.
-3. Tap **Match to an expense** if the expense was filed already, or **Reject** and give a reason.
-4. Look under **Arrived from your platform** too: what stands there is not among your invoices yet, and says why. Tap **Save the file** to look at it, and **File it all the same** if it is yours after all.
+3. To add an invoice you received yourself, tap **Add a supplier invoice (XML or PDF)**, or drop the file on the page. DesKilo reads an XML file at once; in a PDF it looks for the invoice data that comes with it. It then says whether the invoice is in your inbox, was there already, or was set aside.
+4. Tap **Match to an expense** if the expense was filed already, or **Reject** and give a reason.
+5. Look under **Arrived, not in your inbox** too: what stands there is not among your invoices yet, and says why. Tap **Save the file** to look at it, and **File it all the same** if it is yours after all.
 
 **Good to know**
 
 - An invoice addressed to another company is set aside, and so is one that is already here: the same supplier, the same number. It waits there until a person decides.
 - A file that cannot be read stays there with its reason: a PDF without invoice data, a damaged file, totals that do not add up. Save the file and enter the invoice by hand.
+- A PDF may be 10 MB at the most. If you add the same PDF again, it is not stored twice.
 - Your supplier does not learn from DesKilo that you rejected an invoice. Refuse it on your platform too.
 - Whoever sees the finances can read this page without looking after the connections. Filing, matching and rejecting also needs the permission **Approve expenses**: what arrived waits until someone who has both opens the page.
 
@@ -9340,7 +9375,7 @@ You want the purchase side of the analytics: what the space spent, still owes an
 
 **Good to know**
 
-- Figures say what they count. **Invoiced less recorded operating costs** is not a profit: no depreciation, payroll or bank charges are in it. **Paid out (recorded)** is recorded payments, not a reconciled bank balance. Beneath it the card says how much of it the bank confirmed: the part of those payments that imported bank lines carry, counted in the month each payment was reported, even when the bank booked it later. A payment that came back is not confirmed.
+- Figures say what they count. **Invoiced less recorded operating costs** is not a profit: no depreciation or payroll is in it, and only the bank charges you recorded are. **Paid out (recorded)** is recorded payments, not a reconciled bank balance. Beneath it the card says how much of it the bank confirmed: the part of those payments that imported bank lines carry, counted in the month each payment was reported, even when the bank booked it later. A payment that came back is not confirmed.
 - Depreciation is known only when your accountant's confirmed book values cover exactly the chosen months; otherwise it is unknown, never 0.
 - A cost no rule spreads stays unallocated, never split evenly. The allocation is an analysis: no member is billed and no document changes.
 - Each cost line is spread once, so a quarter is the sum of its months, to the cent. A purchase line that names its desk, office or level is counted there before any category rule; one that names only its site and that no rule spreads is counted on the site. **Lines behind the amounts** opens, for each resource and site, the cost lines that make its amount, with the rule and revision that spread each one.
@@ -9397,15 +9432,15 @@ You want to open a space on the side you need. Your account sees both sides of a
 
 **Steps**
 
-1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me) and find the space under **My spaces**.
-2. Tap **Open workspace** for the real side, or **Test space** for the side to practise on.
+1. Open [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces) and find the business.
+2. Tap **Open** for the real side, or **Open test business** for the side to practise on.
 3. Or open [Profiles](https://fdittgen-png.github.io/deskilo/#/profiles): the pair is one card. Tap it, then **Choose an environment** between **DEV** and **PROD**.
 
 **Good to know**
 
 - A side you may not enter is greyed out and does nothing.
 - A person who is a member of the real side is always a member of the test side too.
-- The test button carries the hint "Test space: practice bookings and invoices"; the real one "Real bookings and invoices".
+- Bookings and invoices on the test side are for practice. **Me** marks each business that holds test data and never counts its invoices in what you owe.
 
 **See also:** [Who may deploy](#who-may-deploy-and-enter-production)
 
@@ -9418,7 +9453,7 @@ You are about to change prices, rules or the plan and want to see the effect fir
 
 **Steps**
 
-1. Enter the test side with **Test space**.
+1. Enter the test side with **Open test business**, on [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 2. Configure, import a space file, invite a colleague, issue a trial invoice, move seats, print.
 3. When it is right, [deploy it to the real side](#deploy-between-the-two-sides).
 
@@ -9512,11 +9547,11 @@ You want your community's data on a server you control, or you belong to an orga
 
 1. Read how a server is set up in [How to run your own](#how-to-run-your-own).
 2. On each device, point the app at it: [Your own server](#your-own-server).
-3. Check [Me](https://fdittgen-png.github.io/deskilo/#/me) → **Where my spaces live**: it lists the servers this account uses.
+3. Check [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account) → **Connected servers**: it lists the servers this account uses.
 
 **Good to know**
 
-- The app points at one server for sign-in; **This device uses** shows which. The other servers you belong to appear under **Where my spaces live**.
+- The app points at one server for sign-in; **This device uses** shows which. The other servers you belong to appear under **Connected servers**.
 - An invitation is only checked on its own server, so join a space while the app points at the server that issued it.
 - An operator can switch assistants on for the whole installation — see [Approvals](#approvals-and-confirmations-for-assistants).
 
@@ -9746,7 +9781,7 @@ You want to show someone how a task is done, or be shown. Record the task once, 
 
 **Steps**
 
-1. Open the [Task wizard](https://fdittgen-png.github.io/deskilo/#/task-wizard): in the menu on a wide screen, or under **Advanced** in [Me](https://fdittgen-png.github.io/deskilo/#/me).
+1. Open the [Task wizard](https://fdittgen-png.github.io/deskilo/#/task-wizard): in the menu on a wide screen, or under **Help** in [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account).
 2. **Guides** holds your own guides and the ones that come with the app, such as **Book a place**.
 3. **Recordings** lists the tasks you recorded, and **Record a task** starts a new one.
 4. **Tools** opens a task file without an account.
@@ -10032,7 +10067,7 @@ Something looks wrong. Try these, in order.
 **Steps**
 
 1. Look for a message on the screen; most say what to do. "Something went wrong. Please try again." is worth one retry.
-2. Check you are on the side you think: **Test space** or **Open workspace** in [Me](https://fdittgen-png.github.io/deskilo/#/me).
+2. Check you are on the side you think: **Open** or **Open test business** in [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 3. Check [Features](https://fdittgen-png.github.io/deskilo/#/features): a function missing from the menu is usually a feature that is off. Only an owner can change it.
 4. Check the server under [Your own server](#your-own-server): **This device uses** names it.
 5. Prepare [Support details](#support-details) and send them.
