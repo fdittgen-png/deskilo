@@ -481,6 +481,21 @@ await test('a form that is still opening is waited for before the choice', async
   assert.deepEqual(clicked, [middle(nodesOf.form[0]), middle(nodesOf.list[0])]);
 });
 
+await test('a control is reached in a list that stands at its end while the page still says it stands at the top', async () => {
+  let [list, told] = [88, 0]; // where the list stands, and what the page says of it: it hears of a change only
+  const clicked = [];
+  const page = {
+    evaluate: async () => [node('Features', 912 - told, { height: 48, shown: 936 - told <= 900, pane: { x: 856, y: 539 } })],
+    waitForTimeout: async () => {}, viewportSize: () => ({ width: 1440, height: 900 }),
+    mouse: {
+      move: async () => {}, click: async (x, y) => { clicked.push(y); },
+      wheel: async (x, y) => { const to = Math.min(88, Math.max(0, list + y)); if (to !== list) list = told = to; },
+    },
+  };
+  await appDriver(() => page).tap('Features', { timeout: 500 });
+  assert.deepEqual(clicked, [848]);
+});
+
 await test('a button at work is known by what turns beside "Cancel", and a page that stands still is not at work', async () => {
   const clips = [];
   const page = (turns) => {
