@@ -169,6 +169,30 @@ void main() {
     expect((await line(3)).leftOnLineCents, 1000);
   });
 
+  test('the costs of one movement count together, and one of several fees is named to be undone', () async {
+    final asked = <int>[];
+    bank.requireCostAlone = (cents) async => asked.add(cents);
+    await book(3, fee: 500);
+    await book(3, fee: 300);
+    expect(asked, [500, 800], reason: 'a second person is asked for what all of them come to');
+    await expectLater(bank.unbookLine(ids[3], reason: 'which?', requestId: next()), _refused(DkCode.dkb02));
+    final second = (await line(3)).booked.entries.last;
+    await bank.unbookLine(ids[3], reason: 'this one', requestId: next(), entryId: second.id);
+    expect((await line(3)).booked.feeCents, 500);
+  });
+
+  test('a note that is too long and a day in a closed period leave the books as they are', () async {
+    await expectLater(
+      bank.bookLine(ids[1], note: 'n' * 301, requestId: next(), categoryId: 'c1'),
+      _refused(DkCode.dkb02),
+    );
+    expect(money.bankEntries, isEmpty);
+    await book(1);
+    bank.booksClosedThrough = DateTime.utc(2026, 10, 31);
+    await expectLater(bank.unbookLine(ids[1], reason: 'late', requestId: next()), _refused(DkCode.dkb06));
+    expect(money.bankEntries, hasLength(1));
+  });
+
   test('a movement to clarify stays open with its note, and loses it with its end', () async {
     final status = await bank.setAside(ids[1], kind: BankSetAsideKind.toClarify, note: 'whose?', requestId: next());
     expect(status, BankLineStatus.open);
