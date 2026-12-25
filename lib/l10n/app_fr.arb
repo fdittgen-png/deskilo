@@ -23424,6 +23424,7 @@
     "description": "#4373 refusal"
   },
   "refusalCounterPaymentNotReversible": "Ce paiement ne peut pas être annulé ici : ce n'est pas le paiement d'une facture, il est déjà annulé, il attend sa validation, un paiement plus récent de la facture le suit, ou il est daté dans une période comptable clôturée. Rien n'a été remboursé.",
+  "refusalCounterSecondPerson": "Une deuxième personne doit approuver cela avec son code PIN.",
   "refusalCounterTenderState": "Cette autorisation par carte est encore ouverte, inconnue ou déjà réglée : interrogez le prestataire au lieu de redemander.",
   "refusalCounterTenders": "Les règlements ne soldent pas exactement cette vente, ou l'un d'eux n'est pas pris en charge ici.",
   "refusalCounterTill": "La caisse n'est pas prête pour cela : ouvrez-la d'abord, ou elle est déjà ouverte ou fermée.",
@@ -26712,9 +26713,11 @@
   "searchWordsSettingClientRecordsAccessWindowMonths": "notes, santé, fiche, patient",
   "searchWordsSettingCounterBlindCount": "fermer la caisse, faire la caisse, fin de journée",
   "searchWordsSettingCounterCustomerlessSales": "client de passage, anonyme, vente au comptant",
+  "searchWordsSettingCounterDifferenceSecondPerson": "double contrôle, responsable, code pin, comptage de caisse",
   "searchWordsSettingCounterFiscalYearStartMonth": "année fiscale, année comptable, exercice comptable",
   "searchWordsSettingCounterMaxDiscountPercent": "réduction, rabais, caisse enregistreuse",
   "searchWordsSettingCounterPaidOutLimitMinor": "petite caisse, sortie de caisse, espèces",
+  "searchWordsSettingCounterRefundSecondPerson": "double contrôle, responsable, code pin, rendre l’argent",
   "searchWordsSettingDunningFirstAfterDays": "impayé, en retard, retard de paiement, relancer",
   "searchWordsSettingLocaleDefaultCurrency": "euro, franc suisse, livre sterling, dollar, monnaie",
   "searchWordsSettingMenuMemberFirstActivity": "accueil, page de départ, première page",
@@ -28186,6 +28189,7 @@
   "settingChoiceCounterDocumentChannelShare": "Partagé",
   "settingChoiceCounterFiscalObligationNone": "Aucune obligation de caisse fiscale",
   "settingChoiceCounterFiscalObligationRegister": "Caisse fiscale obligatoire",
+  "settingChoiceCounterSecondPersonAbove": "Au-dessus de la limite",
   "settingChoicePurchaseItemCostMethodAverage": "La moyenne de ses achats",
   "settingChoicePurchaseItemCostMethodLast": "Celui de son dernier achat",
   "settingChoiceSessionsCostCredit": "La séance utilisée",
@@ -28378,6 +28382,8 @@
   "settingHintCounterCommissioningMode": "Avertir : une caisse non mise en service continue d'ouvrir et de vendre, le signale, et chaque session et ticket l'enregistre. Imposer : une caisse n'ouvre et ne vend que mise en service. Seul le propriétaire bascule, depuis la mise en service de la caisse, une fois les preuves ou une exemption en place.",
   "settingHintCounterCountByDenomination": "Le fond de caisse et le tiroir compté sont donnés par coupures (combien de chaque billet et pièce) plutôt qu'en total. Les nombres doivent correspondre au montant.",
   "settingHintCounterCustomerlessSales": "Autorisées : une vente peut se faire sans nommer de client. Refusées : chaque vente en nomme un. Une vente sans client ne crée jamais de compte, de membre ni d'abonnement.",
+  "settingHintCounterDifferenceSecondPerson": "Indique si la clôture d’une caisse avec un écart demande une deuxième personne qui saisit son code PIN : jamais, toujours, ou quand l’écart dépasse la limite, en plus ou en moins. La deuxième personne peut voir les finances.",
+  "settingHintCounterDifferenceSecondPersonLimit": "En sous-unités de la devise de l’entreprise (centimes). S’applique quand une deuxième personne est demandée au-dessus de la limite : un écart de ce montant exact n’en demande pas.",
   "settingHintCounterDocumentChannel": "Partagé (message ou courriel), imprimé, ou les deux. Le ticket est le même document immuable dans tous les cas.",
   "settingHintCounterFiscalObligation": "Ce que vous déclarez sur les règles fiscales d'une vente au comptoir : aucune signifie qu'aucune obligation fiscale de caisse ne s'applique à votre entreprise (votre propre déclaration, inscrite sur chaque ticket) ; caisse requise signifie qu'une obligation s'applique. Un ticket n'est émis que là où l'opération de votre pays est prise en charge dans le cas que vous déclarez.",
   "settingHintCounterFiscalYearStartMonth": "Le journal de caisse ferme un exercice sur douze mois à partir du premier jour de ce mois (1 = janvier), nommé par l'année où il commence. Un changement s'applique à partir du prochain exercice non clôturé : un exercice qui en chevauche un déjà clôturé est refusé.",
@@ -28400,6 +28406,8 @@
     "description": "#4373 setting hint"
   },
   "settingHintCounterPaidOutLimit": "Le plus grand montant, en unités mineures de la devise de l'entreprise (centimes), d'un retrait du tiroir sans une personne pouvant enregistrer des paiements sortants. 0 signifie aucune limite.",
+  "settingHintCounterRefundSecondPerson": "Indique si un remboursement à la caisse demande une deuxième personne qui saisit son code PIN : jamais, toujours, ou dès que plus que la limite est rendu pour une vente, toutes corrections comprises. Le paiement d’une facture repris à la caisse compte aussi. La deuxième personne peut enregistrer des paiements sortants.",
+  "settingHintCounterRefundSecondPersonLimit": "En sous-unités de la devise de l’entreprise (centimes). S’applique quand une deuxième personne est demandée au-dessus de la limite : un remboursement de ce montant exact n’en demande pas.",
   "settingHintCounterSellingPlace": "Le code d’un lieu de l’entreprise qui détient du stock, par exemple MAIN. Une vente en caisse prend les marchandises dans ce lieu et dans tous les lieux qui en dépendent ; une caisse peut nommer son propre lieu.",
   "settingHintCounterTerminalOperatorMinutes": "Combien de temps un caissier qui a autorisé un terminal de caisse y vend avant de l'autoriser à nouveau ; jamais plus longtemps que sa propre connexion.",
   "settingHintCounterTerminalPairAttempts": "Combien de fois un code peut être présenté avec un mauvais appareil ou une mauvaise preuve avant d'être épuisé.",
@@ -28563,6 +28571,7 @@
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
   },
+  "settingHintSecurityTillApprovalMinutes": "Pendant combien de minutes l’approbation d’une deuxième personne pour un remboursement ou un écart de caisse peut servir.",
   "settingHintSessionsAppointmentBufferAfterMinutes": "Combien de minutes un rendez-vous garde son praticien et sa salle libres après sa fin, pour ranger. Une prestation peut fixer les siennes.",
   "settingHintSessionsAppointmentBufferBeforeMinutes": "Combien de minutes un rendez-vous garde son praticien et sa salle libres avant de commencer, pour préparer. Une prestation peut fixer les siennes.",
   "settingHintSessionsAppointmentDepositPercent": "La part du prix d’un rendez-vous payée en acompte à la réservation ; 0 n’en demande aucun. Un acompte n’est demandé que là où le pays de l’entreprise le facture (aujourd’hui la France et le Royaume-Uni) ; ailleurs, une prestation qui en demande un ne peut pas être réservée. Une prestation peut fixer la sienne.",
@@ -28768,6 +28777,8 @@
   "settingLabelCounterCommissioningMode": "Mise en service des caisses",
   "settingLabelCounterCountByDenomination": "Compter par coupures",
   "settingLabelCounterCustomerlessSales": "Ventes sans client nommé",
+  "settingLabelCounterDifferenceSecondPerson": "Deuxième personne pour un écart de caisse",
+  "settingLabelCounterDifferenceSecondPersonLimit": "Limite d’écart de caisse sans deuxième personne",
   "settingLabelCounterDocumentChannel": "Comment le ticket quitte le comptoir",
   "settingLabelCounterFiscalObligation": "Règles fiscales des ventes au comptoir",
   "settingLabelCounterFiscalYearStartMonth": "Mois de début de l'exercice",
@@ -28790,6 +28801,8 @@
     "description": "#4373 setting label"
   },
   "settingLabelCounterPaidOutLimit": "Plus grand retrait sans autorisation",
+  "settingLabelCounterRefundSecondPerson": "Deuxième personne pour un remboursement",
+  "settingLabelCounterRefundSecondPersonLimit": "Limite de remboursement sans deuxième personne",
   "settingLabelCounterSellingPlace": "Lieu d’où la caisse vend",
   "settingLabelCounterTerminalOperatorMinutes": "Un caissier reste connecté à un terminal de caisse pendant",
   "settingLabelCounterTerminalPairAttempts": "Code de connexion d'un appareil : essais",
@@ -28953,6 +28966,7 @@
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
+  "settingLabelSecurityTillApprovalMinutes": "Durée d’une approbation à la caisse, en minutes",
   "settingLabelSessionsAppointmentBufferAfterMinutes": "Rendez-vous : temps gardé libre après",
   "settingLabelSessionsAppointmentBufferBeforeMinutes": "Rendez-vous : temps gardé libre avant",
   "settingLabelSessionsAppointmentDepositPercent": "Rendez-vous : acompte, en part du prix",
@@ -30226,7 +30240,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Facture approuvée} billRejected{Facture refusée} holdReleased{Facture débloquée} creditApplied{Avoir appliqué} claimOffset{Propre remboursement compensé} claimPaid{Propre remboursement payé} paymentReversed{Paiement de son propre remboursement annulé} billPaid{Facture payée} billTaxStated{TVA de la facture indiquée} requestAccepted{Propre demande acceptée} requestDeclined{Propre demande refusée} other{Décidé}}",
+  "soleDecisionWhat": "{what, select, billApproved{Facture approuvée} billRejected{Facture refusée} holdReleased{Facture débloquée} creditApplied{Avoir appliqué} claimOffset{Propre remboursement compensé} claimPaid{Propre remboursement payé} paymentReversed{Paiement de son propre remboursement annulé} billPaid{Facture payée} billTaxStated{TVA de la facture indiquée} requestAccepted{Propre demande acceptée} requestDeclined{Propre demande refusée} tillRefund{Argent rendu à la caisse} cashDifference{Caisse clôturée avec un écart} other{Décidé}}",
   "spaceAlreadyCheckedInHere": "Vous êtes déjà pointé ici. Choisissez « Pointer la sortie » pour libérer la place.",
   "spaceBackToMe": "Retour à Moi",
   "spaceBlockedByYou": "Vous détenez déjà cet espace pour cette période.",
@@ -35558,6 +35572,17 @@
       }
     }
   },
+  "tillSecondPersonAlone": "Décidé seul, car personne d’autre ne peut l’approuver",
+  "tillSecondPersonApprovedBy": "Approuvé par {name}",
+  "tillSecondPersonDifferenceTitle": "Une deuxième personne approuve la clôture de cette caisse",
+  "tillSecondPersonDifferenceWhy": "Les espèces comptées, {amount}, diffèrent des espèces attendues. Cette entreprise demande une deuxième personne.",
+  "tillSecondPersonLocked": "Trop de codes PIN erronés pour cette personne : réessayez plus tard. Rien n’a été enregistré.",
+  "tillSecondPersonNobody": "Personne d’autre ici ne peut approuver cela.",
+  "tillSecondPersonNotAllowed": "Cette personne ne peut pas approuver cela. Rien n’a été enregistré.",
+  "tillSecondPersonRefundTitle": "Une deuxième personne approuve le remboursement de {amount}",
+  "tillSecondPersonRefundWhy": "Cette entreprise demande une deuxième personne avant de rendre autant pour une vente.",
+  "tillSecondPersonWho": "Deuxième personne",
+  "tillSecondPersonWrongPin": "Ce code PIN n’est pas celui de cette personne. Rien n’a été enregistré.",
   "tillSoldTitle": "Vendu",
   "tillTaxIncluded": "dont taxe {amount}",
   "tillTitle": "Caisse",

@@ -62,8 +62,8 @@ class TillDrawerCommands {
     return made;
   }
 
-  Future<DrawerClosed> closeSession({required String requestId, required String sessionId, required DrawerCount count}) async {
-    final closed = await sentRequests.send(requestId, () => _port.closeSession(workspaceId, requestId: requestId, sessionId: sessionId, count: count));
+  Future<DrawerClosed> closeSession({required String requestId, required String sessionId, required DrawerCount count, String? approvalId}) async {
+    final closed = await sentRequests.send(requestId, () => _port.closeSession(workspaceId, requestId: requestId, sessionId: sessionId, count: count, approvalId: approvalId));
     _ref
       ..invalidate(drawerExpectedProvider)
       ..invalidate(tillDrawerProvider(workspaceId));

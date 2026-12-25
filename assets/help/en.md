@@ -4028,6 +4028,8 @@ Press **Open the till**, type the **Float in the drawer** (or, when your busines
 
 A count that differs from the expected cash is closed only with its reason, which the till asks for: one of the business's reasons for a **Count difference**. After the close the till says what was expected, what was counted and the difference. Card payments still unanswered are listed apart and never counted as cash. A closed count is never changed: money found later is recorded with **Paid in or out** in the till's next session.
 
+**A second person for a difference.** Under **Second person for a cash difference** in the settings the business chooses **Never**, **Always** or **Above the limit**, with the amount in **Cash difference limit without a second person**; too much counts like too little. A close that needs one is refused, and nothing of it is kept, until somebody else who may see the finances types their PIN; the count and its reason stay as you entered them. The close and the day's report then name who approved, or say that it was decided alone because nobody else could. Cash taken out by hand with **Paid in or out** has a limit of its own, **Largest paid-out without approval**: above it, only someone who may record outgoing payments records it.
+
 **Sales not sent yet**. Cash this device sold offline in the session and has not sent yet is not in the expected cash. The close says how many sales and how much cash wait on this device, and that a difference they explain is that cash; **Send them now** sends them and reads the expected cash again. While they wait, only a manager closes, with **Close anyway: the sales stay on this device for a manager**. The close speaks of this device only: another device of the session keeps its own sales and sends them itself.
 
 **Cash reasons**. The reasons are kept on **Master data** › **Cash reasons**, where someone who may configure the tills edits them. Every business has **Change**, **Expense**, **Counting error** and **Other**, named by the app in every language. **Add a reason** gives one of your own with its **Name** (as you type it) and what it is **Used for**: **Paid in**, **Paid out** or a **Count difference**. A reason marked **Archived** is no longer offered; the entries recorded with it keep it. The reasons a business used to type as one list became its reasons once, its own words as it typed them. With the **Cash reasons** feature off, the till still offers the reasons as they are, and none is edited. A reason may also be used for a **Changed price** or a **Stock count difference**: **Goodwill** and **Damaged** come for a changed price, and **Counting error** and **Other** serve a stock count too. With **Stock count reasons** on, a count that differs names one in **Reason** beside its words.
@@ -4141,6 +4143,8 @@ You take a card at the counter, or a sale needs to be corrected afterwards, and 
 **Take card** asks the terminal for the total; the terminal's answer decides the sale: **Accepted** makes it, **Declined** leaves the basket to be paid another way, and **No answer** leaves the sale under **Waiting for a card answer** in **Counter receipts** (opened with **Receipts** from the till), where it is never asked again. Someone who may see the finances records what the terminal showed, and the sale is completed once.
 
 **Counter receipts** lists what the till made. **Correct this sale** issues a correction as a new receipt that cites the original, for the quantity of each line you name (at most what the line has left) with a **Reason**. **Give money back** gives back the amount of a correction (at most what it credits) and the goods taken back are recorded against it; nothing is ever given back twice.
+
+**A second person for a refund.** Your business can ask that somebody else approves money given back: under **Second person for a refund** in the settings it is **Never** (as long as nobody chooses otherwise), **Always** or **Above the limit**, with the amount in **Refund limit without a second person**. What counts is everything given back for the same sale, over all its corrections, and for a payment of an invoice taken back everything given back at the till for that invoice. The till then asks for the approval: choose who approves, and they type their PIN on this device. The refund goes on at once. **Cancel** keeps the refund open with everything you entered. Only people who may record outgoing payments are offered, and never yourself; after several wrong PINs their approvals are locked for a while. Where nobody else may approve, you go on alone, and the activity log and the audit trail say so. A till without a connection gives no money back: the refund waits until it is online again.
 
 ### Tagged pieces at the till
 
@@ -11094,6 +11098,28 @@ You want to know what VAT will ask of you before you switch it on.
 - On the VAT rate, a 0 % rate says whether it is **Zero-rated**, **Exempt** or **Outside the scope of VAT**; an exempt or out-of-scope rate names its **Exemption reason** from a list; each service picks one of the rates, and two rates never share a name.
 
 **See also:** [VAT regime](help:user.money.vat.regime) · [When VAT falls due](help:user.money.vat.due)
+
+### A second person at the till
+
+**Audience:** Owner
+
+You decide when money leaves the till, or goes missing in it, only with a second pair of eyes.
+
+**Steps**
+
+1. Open the settings and look for **Second person**.
+2. Choose **Never**, **Always** or **Above the limit** for **Second person for a refund** and for **Second person for a cash difference**.
+3. For **Above the limit**, enter **Refund limit without a second person** and **Cash difference limit without a second person**, in cents.
+4. Give the PIN and the right to at least two people: who may record outgoing payments approves a refund, who may see the finances approves a difference.
+
+**Good to know**
+
+- Both are **Never** until you choose otherwise: the till then works as before.
+- An amount that is exactly the limit needs nobody.
+- A payment of an invoice taken back at the till counts like a refund.
+- Cash taken out by hand is not part of this: it has its own limit, **Largest paid-out without approval**.
+- If only one person holds the right, that person goes on alone, and each such case stands in the activity log and in the audit trail.
+- How it looks at the till: [Count difference](help:user.money.till-drawer.difference)
 
 ### What cannot be undone
 

@@ -507,6 +507,7 @@
   "setup.money.invoicing": "Facturar a mano o automáticamente",
   "setup.money.reminders": "Recordatorios de pago",
   "setup.money.vat": "El IVA a grandes rasgos",
+  "setup.money.till-second-person": "Una segunda persona en la caja",
   "setup.money.permanent": "Lo que no tiene vuelta atrás",
   "setup.money.dry-run": "Un ensayo seguro en un espacio de prueba",
   "setup.notify.overview": "Avisar a las personas",

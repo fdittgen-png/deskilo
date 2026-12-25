@@ -21,10 +21,13 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/open_modal.dart';
 import '../domain/counter_book.dart';
 import '../domain/till_invoice_payment.dart';
+import '../domain/till_second_person.dart';
 import '../providers/counter_book_providers.dart';
 import '../providers/till_invoice_payment_providers.dart';
+import '../providers/till_second_person_providers.dart';
 import 'counter_receipt_sheets.dart';
 import 'till_invoice_payment_task.dart' show tillOpenSessionId;
+import 'till_second_person_dialog.dart';
 import 'till_text.dart';
 
 /// The request id of each one-tap act, per receipt revision, for as long as the app runs.
@@ -63,10 +66,31 @@ class CounterReceiptActs extends ConsumerWidget {
       correction: receipt,
       tillId: sale?.tillId,
       paidByCard: sale?.tenders.any((t) => t.kind == TenderKind.card.wire) ?? false,
-      refund: (id, part) => sentRequests.send(id, () => _port(ref).refund(workspaceId, requestId: id, correctionId: receipt.id, parts: [part])),
+      refund: (id, part) => sentRequests.send(
+        id,
+        () => _giveBack(
+          context,
+          ref,
+          id,
+          part.amountMinor,
+          (approval) => _port(ref).refund(workspaceId, requestId: id, correctionId: receipt.id, parts: [part], approvalId: approval),
+        ),
+      ),
     );
     if (ok && context.mounted) _done(context, ref, context.l10n.counterSaleRefundDone);
   }
+
+  /// Money given back on this receipt with [send] under the request [id]: a second person is asked where the business
+  /// wants one, and the same request goes again with their approval.
+  Future<T> _giveBack<T>(BuildContext context, WidgetRef ref, String id, int amountMinor, Future<T> Function(String? approvalId) send) =>
+      sendWithSecondPerson(
+        context,
+        port: ref.read(tillSecondPersonPortProvider),
+        workspaceId: workspaceId,
+        ask: TillSecondPersonAsk(requestId: id, action: TillSecondPersonAction.refund, subjectId: receipt.id, amountMinor: amountMinor),
+        currency: receipt.currency,
+        send: send,
+      );
 
   Future<void> _return(BuildContext context, WidgetRef ref) async {
     final ok = await showCounterReturnSheet(
@@ -128,7 +152,14 @@ class CounterReceiptActs extends ConsumerWidget {
     );
     if (agreed != true || !context.mounted) return;
     await _act(context, ref, 'reverse', (id) async {
-      final reversed = await port.reverse(workspaceId, requestId: id, sessionId: tillOpenSessionId(ref, workspaceId), receiptId: receipt.id);
+      final session = tillOpenSessionId(ref, workspaceId);
+      final reversed = await _giveBack(
+        context,
+        ref,
+        id,
+        receipt.totalMinor,
+        (approval) => port.reverse(workspaceId, requestId: id, sessionId: session, receiptId: receipt.id, approvalId: approval),
+      );
       return l10n.counterPaymentReversed(reversed.number);
     });
   }

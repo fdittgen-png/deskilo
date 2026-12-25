@@ -27,6 +27,7 @@ import '../features/money/data/supabase_till_drawer.dart';
 import '../features/money/data/supabase_till_invoice_payment.dart';
 import '../features/money/data/supabase_till_journal.dart';
 import '../features/money/data/supabase_till_layouts.dart';
+import '../features/money/data/supabase_till_second_person.dart';
 import '../features/money/data/supabase_tse_connection.dart';
 import '../features/money/domain/counter_till.dart' show TillCustomer, TillKey;
 import '../features/money/domain/till_drawer.dart';
@@ -38,6 +39,7 @@ import '../features/money/providers/till_journal_providers.dart';
 import '../features/money/providers/till_layout_providers.dart';
 import '../features/money/providers/till_printer_providers.dart';
 import '../features/money/providers/till_providers.dart';
+import '../features/money/providers/till_second_person_providers.dart';
 import '../features/money/providers/usb_link_providers.dart';
 import '../features/plan/providers/floor_plan_providers.dart' show floorPlanProvider, levelsProvider;
 import '../features/sessions/providers/session_product_providers.dart' show sessionProductsProvider;
@@ -276,6 +278,11 @@ final Override tillLayoutPortFromApp = tillLayoutPortProvider.overrideWith((ref)
 /// #4970 -- the till takes the payment of an invoice on the same server.
 final Override tillInvoicePaymentFromApp = tillInvoicePaymentPortProvider.overrideWith(
   (ref) => SupabaseTillInvoicePayment(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// The till asks a second person on the same server.
+final Override tillSecondPersonFromApp = tillSecondPersonPortProvider.overrideWith(
+  (ref) => SupabaseTillSecondPerson(ref.watch(selectedWorkspaceClientProvider)),
 );
 
 final Override counterBookPortFromApp = counterBookPortProvider.overrideWith(
