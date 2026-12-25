@@ -164,36 +164,7 @@ GoRouter router(Ref ref) {
     redirect: (context, state) => appRedirect(env, state),
     // #4695 -- an address no route knows names itself and leads back, in the business's chrome
     errorBuilder: (context, state) => NotFoundPage(address: state.uri.toString()),
-    routes: [
-      ...authRoutes(env),
-      for (final page in openedPages) page.route(), // #2388
-      ...meRoutes(env),
-      ...kioskRoutes(env),
-      ...workspaceRoutes(env),
-      shellRoute(env),
-      ...profileRoutes(env),
-      ...helpRoutes(env),
-      ...eventsRoutes(env),
-      ...reservationsRoutes(env),
-      ...planRoutes(env),
-      ...directoryRoutes(env),
-      ...membersRoutes(env),
-      ...editorRoutes(env),
-      ...mcpRoutes(env),
-      ...taskRecorderRoutes(env),
-      ...moneyRoutes(env),
-      ...billingCustomerRoutes(env),
-      ...accountingExportProfileRoutes(env),
-      ...privacyRecordRoutes(env),
-      ...takeOnRoutes(env),
-      ...vatFilingProfileRoutes(env),
-      ...sessionRoutes(env), // #3630
-      ...stockRoutes(env),
-      ...customerQuoteRoutes(env),
-      ...customerOrderRoutes(env), // #4623
-      ...projectRoutes(env), // #5012
-      ...serviceFulfilmentRoutes(env),
-    ],
+    routes: _pages(env),
   );
   ref.onDispose(() {
     gone = true;
@@ -216,3 +187,36 @@ GoRouter router(Ref ref) {
   keeper.opens(router.routeInformationProvider.value);
   return router;
 }
+
+/// The pages of the app, each list from the feature that owns them. The order counts: of two patterns that fit an
+/// address, the first one opens.
+List<RouteBase> _pages(RouteEnv env) => [
+  ...authRoutes(env),
+  for (final page in openedPages) page.route(), // #2388
+  ...meRoutes(env),
+  ...kioskRoutes(env),
+  ...workspaceRoutes(env),
+  shellRoute(env),
+  ...profileRoutes(env),
+  ...helpRoutes(env),
+  ...eventsRoutes(env),
+  ...reservationsRoutes(env),
+  ...planRoutes(env),
+  ...directoryRoutes(env),
+  ...membersRoutes(env),
+  ...editorRoutes(env),
+  ...mcpRoutes(env),
+  ...taskRecorderRoutes(env),
+  ...moneyRoutes(env),
+  ...billingCustomerRoutes(env),
+  ...accountingExportProfileRoutes(env),
+  ...privacyRecordRoutes(env),
+  ...takeOnRoutes(env),
+  ...vatFilingProfileRoutes(env),
+  ...sessionRoutes(env), // #3630
+  ...stockRoutes(env),
+  ...customerQuoteRoutes(env),
+  ...customerOrderRoutes(env), // #4623
+  ...projectRoutes(env), // #5012
+  ...serviceFulfilmentRoutes(env),
+];
