@@ -8,14 +8,14 @@ part of 'session_rows_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Where the rows come from: the server that answers the figures. Where another source does (the Demo), nobody has them
-/// yet and every question says so.
+/// Where the rows come from: the server that answers the figures. The Demo puts its own here; any other source of figures
+/// has no rows, and every question says so.
 
 @ProviderFor(sessionRowsRepository)
 final sessionRowsRepositoryProvider = SessionRowsRepositoryProvider._();
 
-/// Where the rows come from: the server that answers the figures. Where another source does (the Demo), nobody has them
-/// yet and every question says so.
+/// Where the rows come from: the server that answers the figures. The Demo puts its own here; any other source of figures
+/// has no rows, and every question says so.
 
 final class SessionRowsRepositoryProvider
     extends
@@ -25,8 +25,8 @@ final class SessionRowsRepositoryProvider
           SessionRowsRepository
         >
     with $Provider<SessionRowsRepository> {
-  /// Where the rows come from: the server that answers the figures. Where another source does (the Demo), nobody has them
-  /// yet and every question says so.
+  /// Where the rows come from: the server that answers the figures. The Demo puts its own here; any other source of figures
+  /// has no rows, and every question says so.
   SessionRowsRepositoryProvider._()
     : super(
         from: null,

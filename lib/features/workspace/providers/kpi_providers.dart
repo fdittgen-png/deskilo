@@ -34,6 +34,10 @@ KpiRepository kpiRepository(Ref ref) =>
 @Riverpod(keepAlive: true)
 SessionFiguresReader? sessionFiguresReader(Ref ref) => null;
 
+/// Reads the three amounts of the classes where no server batch does: the Demo's reader; null everywhere else.
+@Riverpod(keepAlive: true)
+SessionSalesReader? sessionSalesReader(Ref ref) => null;
+
 /// #2578 — many figures in one read. The server's batch when the KPI
 /// repository is the server's; otherwise (tests, the demonstration) each
 /// figure is asked of the repository on its own.
@@ -48,6 +52,7 @@ KpiBatchReader biBatchReader(Ref ref) {
             ref.watch(financeKpiRepositoryProvider),
             windowedFigureReader(ref),
             ref.watch(sessionFiguresReaderProvider),
+            ref.watch(sessionSalesReaderProvider),
           ),
     // #2578 — the workspace's bound, read per batch (never watched: a
     // settings change must not drop the batches in flight).

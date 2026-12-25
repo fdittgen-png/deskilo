@@ -15,11 +15,21 @@
 //     the purchases page lists for it, per currency.
 import 'package:deskilo/core/calendar/calendar_item.dart';
 import 'package:deskilo/core/demo/data/demo_class_week.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart' show demoStudioPilatesMatId;
+import 'package:deskilo/core/demo/data/demo_session_kpi.dart';
+import 'package:deskilo/core/demo/data/demo_session_sales.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/core/demo/seed/demo_pass_invoice.dart';
+import 'package:deskilo/core/demo/seed/demo_session_facts.dart';
+import 'package:deskilo/core/demo/seed/demo_studio_class_worth.dart';
+import 'package:deskilo/core/demo/seed/demo_studio_fees.dart';
+import 'package:deskilo/core/demo/seed/demo_studio_given_by.dart';
 import 'package:deskilo/core/demo/seed/demo_studio_history_money.dart';
+import 'package:deskilo/core/demo/seed/demo_studio_history_seed.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
@@ -50,14 +60,17 @@ import 'package:deskilo/features/workspace/domain/bi_result.dart';
 import 'package:deskilo/features/workspace/domain/kpi_contract.dart';
 import 'package:deskilo/features/workspace/domain/kpi_overview.dart';
 import 'package:deskilo/features/workspace/domain/kpi_purchases.dart';
+import 'package:deskilo/features/workspace/domain/kpi_session_sales.dart';
 import 'package:deskilo/features/workspace/domain/kpi_sessions.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/domain/session_kpi_rows.dart';
 import 'package:deskilo/features/workspace/domain/session_measure.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/bi_providers.dart';
 import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/overview_kpi_providers.dart';
+import 'package:deskilo/features/workspace/providers/session_rows_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -72,11 +85,12 @@ const _londonDueItems = 5;
 /// Every space of the Demo's one list: their name and id (#3867).
 final _spaces = [for (final key in DemoSpaceKey.listedAtStart) (key.label, key.id)];
 
-/// A container on the Demo looking at space [id], its overview on.
+/// A container on the Demo looking at space [id], its overview on; as the member [as] of it, if one is named.
 Future<(ProviderContainer, Workspace)> _open(
   DemoFixture fixture,
-  String id,
-) async {
+  String id, {
+  Member? as,
+}) async {
   final all = fixture.workspaces.workspaces;
   final i = all.indexWhere((w) => w.id == id);
   all[i] = all[i].copyWith(
@@ -87,6 +101,7 @@ Future<(ProviderContainer, Workspace)> _open(
     overrides: [
       ...demoOverrides(fixture),
       currentWorkspaceProvider.overrideWith((ref) async => workspace),
+      if (as != null) myMemberProvider.overrideWith((ref) async => as),
     ],
   );
   addTearDown(container.dispose);
@@ -795,5 +810,163 @@ void main() {
     final inVain = waits.where((w) => !w.placed && w.held.day.year == 2025).length;
     expect(inVain, isPositive);
     expect(year.countOf(waitingLengthKpiId), inVain);
+  });
+
+  group('Studio Brighton: the money of its classes', () {
+    late DemoFixture visit;
+    late ProviderContainer container;
+    setUp(() async {
+      visit = DemoFixture.build()
+        ..revealStudio()
+        ..becomePersona(DemoPersona.owner);
+      (container, _) = await _open(visit, demoStudioSpaceId, as: visit.space(DemoSpaceKey.studio).workspaces.myMember);
+      await container.read(myMemberProvider.future);
+    });
+
+    /// What the page of the figure [id] reads for [at], narrowed to [filter].
+    Future<BiResult> read(String id, BiGrain grain, String at, {BiFigureFilter? filter}) {
+      final asked = biModuleResultProvider(
+        demoStudioSpaceId,
+        id,
+        BiQueryContext(
+          grain: grain,
+          period: BiPeriodRef.fixed(BiPeriod.parse(grain, at)!),
+          filter: filter,
+        ),
+      );
+      container.listen(asked, (_, _) {});
+      return container.read(asked.future);
+    }
+
+    DemoStudioHistory years() => demoStudioHistoryOf(visit.space(DemoSpaceKey.studio).money)!;
+
+    test('a year reads as its invoices, its payments and the shares of the sales that paid for its classes', () async {
+      final facts = years();
+      Future<int?> of(String id) async => (await read(id, BiGrain.year, '2025')).total.current.value(KpiAggregation.sum)?.toInt();
+      final invoiced = [for (final i in facts.invoices) if (i.issuedOn.year == 2025) i.totalMinor];
+      final received = [for (final i in facts.invoices) if (i.paidOn?.year == 2025) i.totalMinor];
+      final held = {for (final c in facts.classes) c.id: c.day.year};
+      final worth = [for (final s in demoStudioSalesShared(facts).shares) if (held[s.classId] == 2025) s.minor];
+      int sum(List<int> all) => all.fold(0, (a, b) => a + b);
+      expect(sum(invoiced), isPositive);
+      expect(await of(salesInvoicedKpiId), sum(invoiced));
+      expect(await of(salesReceivedKpiId), sum(received));
+      expect(await of(sessionsValueKpiId), sum(worth));
+    });
+
+    test("the class Emil gave in Dalia's place is his in the timetable, in how full it was and in its worth", () async {
+      final facts = years();
+      final his = demoStudioStandIn(facts)!;
+      final roster = container.read(sessionRosterPortProvider) as DemoSessionRoster;
+      expect(roster.sessions.singleWhere((s) => s.sessionId == his.id).practitioner, 'Emil Brandt');
+      final month = yearMonth(his.day.year, his.day.month);
+      final places = [for (final b in facts.bookings) if (b.held.id == his.id && !b.outcome.isCancelled) b];
+      expect(places.length, greaterThanOrEqualTo(5), reason: 'fewer would be withheld');
+      const filter = (by: biTeacherDimension, value: demoStudioEmilId);
+      final full = await read(fillRateKpiId, BiGrain.month, month, filter: filter);
+      expect((full.total.current.detail! as SessionMeasure).figures!.sessions, 1);
+      final worth = await read(sessionsValueKpiId, BiGrain.month, month, filter: filter);
+      expect(worth.total.current.value(KpiAggregation.sum), demoStudioClassWorth(facts, his.id).minor);
+    });
+
+    test('a pass sold at the desk is invoiced that day, received when it is paid and worth nothing yet', () async {
+      final money = visit.space(DemoSpaceKey.studio).money;
+      List<DemoSaleFact> now() => demoSaleFactsOf(money, const {}, now: visit.seededAt);
+      final before = now().length;
+      final id = await issueDemoPassInvoice(
+        money,
+        demoStudioSpaceId,
+        requestId: 'sold-now',
+        holderId: demoBrightonCustomerId,
+        sold: (name: 'Ten classes', priceMinor: 12000, currency: 'GBP', serviceId: ''),
+      );
+      expect(now().length, before, reason: 'an invoice nobody says is for classes is not one of theirs');
+      noteDemoPassSale(money, id, counted: true);
+      final sold = now().where((f) => f.sale == id).single;
+      expect((sold.metricId, sold.minor, sold.kind, sold.classId), (salesInvoicedKpiId, 12000, SessionSaleKind.pass, null));
+    });
+
+    test('the rows of each amount add up to it, page after page', () async {
+      const from = '2025';
+      for (final id in [salesInvoicedKpiId, salesReceivedKpiId, sessionsValueKpiId]) {
+        final figure = await read(id, BiGrain.year, from);
+        final asked = sessionRowsProvider((
+          workspaceId: demoStudioSpaceId,
+          metricId: id,
+          period: BiPeriod.parse(BiGrain.year, from)!,
+          filter: null,
+          currency: 'GBP',
+        ));
+        container.listen(asked, (_, _) {});
+        var rows = await container.read(asked.future);
+        expect(rows.next, isNotNull, reason: 'a year of $id is more than one page');
+        while (rows.next != null) {
+          await container.read(asked.notifier).more();
+          rows = container.read(asked).value!;
+          expect(rows.failure, isNull);
+        }
+        expect(rows.rows.cast<SessionSaleRow>().fold(0, (sum, r) => sum + r.amountMinor), figure.total.current.value(KpiAggregation.sum));
+      }
+    });
+
+    test('the day of ten people: 80.00 received, 69.00 from earlier sales, worth 149.00, and the fee is a line of its own', () {
+      // Tuesday 7 April 2026: four places at 20.00 paid that day, three uses of passes of 230.00 for ten and three of
+      // passes given freely, all six from March. Emil stood in: no massage of his is on a Tuesday.
+      final day = DateTime(2026, 4, 7), march = DateTime(2026, 3, 2);
+      final held = DemoStudioHeldClass(
+        id: 'ten-people', entryId: 'entry', serviceId: demoStudioPilatesMatId, day: day, startMinute: 12 * 60,
+        minutes: 60, places: 12,
+      );
+      DemoStudioSale sold(int n, int minor, {int? sessions}) => DemoStudioSale(
+        id: 'sale-$n', customerId: 'person-$n', kind: sessions == null ? DemoStudioSaleKind.single : DemoStudioSaleKind.pass,
+        day: sessions == null ? day : march, validUntil: DateTime(2026, 6), priceMinor: minor,
+        serviceId: sessions == null ? held.serviceId : null, sessions: sessions,
+      );
+      final sales = [
+        for (var n = 5; n <= 7; n++) sold(n, 23000, sessions: 10),
+        for (var n = 8; n <= 10; n++) sold(n, 0, sessions: 5),
+        for (var n = 1; n <= 4; n++) sold(n, 2000),
+      ];
+      final facts = DemoStudioHistory(
+        today: DateTime(2026, 5, 2),
+        customers: [for (var n = 1; n <= 10; n++) (id: 'person-$n', name: 'Person $n', joined: march, left: null)],
+        classes: [held],
+        bookings: [
+          for (final s in sales)
+            DemoStudioBooking(
+              held: held, customerId: s.customerId, booked: (day: s.day, minute: 540), placed: (day: s.day, minute: 540),
+              outcome: DemoStudioOutcome.came, paidBy: s,
+            ),
+        ],
+        waits: const [],
+        sales: sales,
+        invoices: demoStudioInvoicesOf(sales, {for (final s in sales) s: s.day}),
+      );
+      // its books hold these sales alone
+      final money = visit.space(DemoSpaceKey.studio).money..invoices.clear();
+      seedStudioHistoryMoney(money, facts);
+      final start = DateTime.utc(2026, 4, 7, 11), now = DateTime.utc(2026, 5, 2);
+      final classes = {
+        held.id: DemoCountedClass(
+          id: held.id, service: (id: held.serviceId, name: 'Pilates Mat'), room: 'Studio A', startsAt: start,
+          endsAt: start.add(const Duration(hours: 1)), teachers: const [(id: demoStudioEmilId, name: 'Emil Brandt')],
+          offered: 12, came: 10, notCome: 0, attendanceOpen: 0, cancelledLate: 0, waiting: 0,
+          people: {for (final s in sales) s.customerId},
+        ),
+      };
+      final question = DemoSalesQuestion(
+        facts: demoSaleFactsOf(money, classes, now: now), classes: classes, from: DateTime.utc(2026, 4, 6, 23),
+        to: DateTime.utc(2026, 4, 7, 23), query: const SessionKpiQuery(), now: now, timezone: 'Europe/London',
+      );
+      final answer = question.answer().currencies.single;
+      expect(answer.whole, (invoiced: 8000, received: 8000, value: 14900));
+      final rows = question.saleRows(sessionsValueKpiId, after: 0, people: true).rows.cast<SessionSaleRow>();
+      int of(SessionSaleKind kind) => rows.where((r) => r.kind == kind).fold(0, (n, r) => n + r.amountMinor);
+      expect((rows.length, of(SessionSaleKind.place), of(SessionSaleKind.pass)), (10, 8000, 6900));
+      // 60 % of 149.00 is 89.40, once: a line of his statement, and the worth beside it stays whole
+      final fee = demoStudioFees(facts).statements.single.lines.where((l) => l.sessionId == held.id).single;
+      expect((fee.worthMinor, fee.feeMinor), (14900, 8940));
+      expect(question.answer().currencies.single.whole.value, 14900);
+    });
   });
 }

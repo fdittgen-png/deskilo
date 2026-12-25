@@ -10,9 +10,9 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/money/domain/purchase.dart';
-import '../../../features/workspace/domain/kpi_contract.dart';
 import '../../../features/workspace/domain/kpi_vendors.dart';
 import '../../text/collation.dart';
+import 'demo_kpi_domain.dart';
 import 'purchase_order_repository.dart';
 import 'purchase_repository.dart';
 import 'vendor_delivery_figure.dart';

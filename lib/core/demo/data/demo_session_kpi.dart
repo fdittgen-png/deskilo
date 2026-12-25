@@ -27,7 +27,12 @@ class DemoCountedClass {
     required this.cancelledLate,
     required this.waiting,
     required this.people,
-  });
+    this.id = '',
+    Set<String>? holders,
+  }) : holders = holders ?? people;
+
+  /// The class's own id; empty where nobody asks for its rows.
+  final String id;
 
   final ({String id, String name}) service;
 
@@ -53,6 +58,9 @@ class DemoCountedClass {
 
   /// The customers behind these numbers, by id: teachers are ranked by how many different ones they have.
   final Set<String> people;
+
+  /// Those of [people] who have a place, which is who the amounts of a teacher are counted by; everybody when not told.
+  final Set<String> holders;
 
   /// The places somebody holds at the start.
   int get _standing => came + notCome + attendanceOpen;
@@ -116,29 +124,24 @@ SessionsHeldKpi demoSessionsHeld(
   required SessionKpiQuery query,
   required DateTime now,
   required String timezone,
-}) => _Question(
-  held: [
-    for (final c in classes)
-      if (!c.startsAt.isBefore(from) && c.startsAt.isBefore(to) && !c.endsAt.isAfter(now)) c,
-  ],
-  from: from,
-  to: to,
-  query: query,
-  now: now,
-  zone: workspaceLocationOf(timezone),
-).answer();
+}) => DemoHeldQuestion.of(classes, from: from, to: to, query: query, now: now, timezone: timezone).answer();
 
 /// One question on the classes held in a period, answered step by step as the server does: who is asked for, which
 /// teachers may be named, then the whole and its parts.
-class _Question {
-  _Question({
-    required this.held,
+class DemoHeldQuestion {
+  /// Asks [query] of those of [classes] that start in `[from, to)` and are over at [now].
+  DemoHeldQuestion.of(
+    Iterable<DemoCountedClass> classes, {
     required this.from,
     required this.to,
     required this.query,
     required this.now,
-    required this.zone,
-  });
+    required String timezone,
+  }) : zone = workspaceLocationOf(timezone),
+       held = [
+         for (final c in classes)
+           if (!c.startsAt.isBefore(from) && c.startsAt.isBefore(to) && !c.endsAt.isAfter(now)) c,
+       ];
 
   /// The classes that start in the period and are over.
   final List<DemoCountedClass> held;
@@ -153,16 +156,16 @@ class _Question {
   bool get _byTeacher => query.filterBy == SessionKpiDimension.practitioner;
 
   /// The classes under a filter other than the teacher's.
-  late final _asked = [
+  late final asked = [
     for (final c in held)
-      if (query.filterBy == null || _byTeacher || _keyOf(c, query.filterBy!) == query.filterValue) c,
+      if (query.filterBy == null || _byTeacher || keyOf(c, query.filterBy!) == query.filterValue) c,
   ];
 
   /// The teachers nobody names: one is named only where both the whole period and what is asked allow it.
-  late final _hidden = {..._together(held), ..._together(_asked)};
+  late final _hidden = {..._together(held), ..._together(asked)};
 
   /// The part [c] belongs to under [d], any dimension but the teacher's.
-  String _keyOf(DemoCountedClass c, SessionKpiDimension d) {
+  String keyOf(DemoCountedClass c, SessionKpiDimension d) {
     final local = tz.TZDateTime.from(c.startsAt, zone);
     return switch (d) {
       SessionKpiDimension.service => c.service.id,
@@ -174,38 +177,41 @@ class _Question {
   }
 
   /// The parts [c] belongs to by who gave it.
-  Set<String> _teacherKeys(DemoCountedClass c) => c.teachers.isEmpty
+  Set<String> teacherKeys(DemoCountedClass c) => c.teachers.isEmpty
       ? const {SessionKpiQuery.noRoom}
       : {
           for (final t in c.teachers)
             if (_hidden.contains(t.id)) SessionKpiQuery.others else t.id,
         };
 
+  /// The teachers who may be named in the period, with those who stand together under one key.
+  late final Set<String> named = {for (final c in asked) ...teacherKeys(c)};
+
   /// Whether the teacher asked for has too few customers to be answered.
-  bool get _withheld {
+  bool get withheld {
     if (!_byTeacher) return false;
     const unnamed = {SessionKpiQuery.others, SessionKpiQuery.noRoom};
     if (query.filterValue == SessionKpiQuery.others) {
-      return _asked.isNotEmpty && _asked.every((c) => unnamed.containsAll(_teacherKeys(c)));
+      return asked.isNotEmpty && asked.every((c) => unnamed.containsAll(teacherKeys(c)));
     }
-    return _asked.any(
-      (c) => c.teachers.any((t) => t.id == query.filterValue) && !_teacherKeys(c).contains(query.filterValue),
+    return asked.any(
+      (c) => c.teachers.any((t) => t.id == query.filterValue) && !teacherKeys(c).contains(query.filterValue),
     );
   }
 
   /// The classes the figures are made of.
-  late final _scope = [
-    for (final c in _asked)
-      if (!_byTeacher || _teacherKeys(c).contains(query.filterValue)) c,
+  late final scope = [
+    for (final c in asked)
+      if (!_byTeacher || teacherKeys(c).contains(query.filterValue)) c,
   ];
 
-  /// The classes of [_scope] by the part of the cut they belong to; nothing without a cut.
+  /// The classes of [scope] by the part of the cut they belong to; nothing without a cut.
   Map<String, List<DemoCountedClass>> _placed() {
     final cut = query.cut;
     final out = <String, List<DemoCountedClass>>{};
     if (cut == null) return out;
-    for (final c in _scope) {
-      for (final key in cut == SessionKpiDimension.practitioner ? _teacherKeys(c) : {_keyOf(c, cut)}) {
+    for (final c in scope) {
+      for (final key in cut == SessionKpiDimension.practitioner ? teacherKeys(c) : {keyOf(c, cut)}) {
         (out[key] ??= []).add(c);
       }
     }
@@ -214,7 +220,7 @@ class _Question {
 
   /// The names of the parts that have one, by key.
   Map<String, String> _names() => {
-    for (final c in _scope)
+    for (final c in scope)
       ...switch (query.cut) {
         SessionKpiDimension.service => {c.service.id: c.service.name},
         SessionKpiDimension.room when c.room.isNotEmpty => {c.room: c.room},
@@ -225,7 +231,7 @@ class _Question {
 
   /// The whole answer.
   SessionsHeldKpi answer() {
-    if (_withheld) return _answer(quality: const {KpiQuality.unavailable}, reasons: const ['group_too_small']);
+    if (withheld) return _answer(quality: const {KpiQuality.unavailable}, reasons: const ['group_too_small']);
     final placed = _placed();
     final others = placed.remove(SessionKpiQuery.others);
     final names = _names();
@@ -235,15 +241,15 @@ class _Question {
     ]..sort((a, b) => _order(a, b, query.cut));
     // everybody among the others would be one small group under another name
     final named = parts.any((p) => p.key != SessionKpiQuery.noRoom);
-    final open = _scope.any((c) => c.attendanceOpen > 0), running = to.isAfter(now);
+    final open = scope.any((c) => c.attendanceOpen > 0), running = to.isAfter(now);
     return _answer(
-      whole: _figuresOf(_scope),
+      whole: _figuresOf(scope),
       parts: parts,
       others: others == null || !named ? null : _figuresOf(others),
-      overlap: query.cut == SessionKpiDimension.practitioner && _scope.any((c) => _teacherKeys(c).length > 1),
-      quality: {if (_scope.isEmpty) KpiQuality.notApplicable, if (open || running) KpiQuality.partial},
+      overlap: query.cut == SessionKpiDimension.practitioner && scope.any((c) => teacherKeys(c).length > 1),
+      quality: {if (scope.isEmpty) KpiQuality.notApplicable, if (open || running) KpiQuality.partial},
       reasons: [
-        if (_scope.isEmpty) 'nothing_offered',
+        if (scope.isEmpty) 'nothing_offered',
         if (open) 'attendance_open',
         if (running) 'period_not_over',
         if (others != null) 'group_too_small',

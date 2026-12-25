@@ -13,9 +13,10 @@ import 'package:crypto/crypto.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../features/workspace/domain/bi_batch.dart';
 import '../../../features/workspace/domain/bi_report_snapshot.dart';
-import '../../../features/workspace/domain/kpi_contract.dart';
 import '../../codes/pg_code.dart';
+import 'demo_kpi_domain.dart';
 import 'demo_session_kpi.dart' show demoSessionsHeldJson;
+import 'demo_session_sales.dart' show demoSessionSalesJson;
 
 class DemoBiExportRepository implements BiExportRepository {
   DemoBiExportRepository({
@@ -76,7 +77,10 @@ class DemoBiExportRepository implements BiExportRepository {
       }
       if (r.sessions != null) {
         final entries = await classes?.read(workspaceId, [r]);
-        if (demoSessionsHeldJson(entries?.single.figure) case final held?) return {...base, 'ok': true, 'result': held};
+        final figure = entries?.single.figure;
+        if (demoSessionsHeldJson(figure) ?? demoSessionSalesJson(figure) case final json?) {
+          return {...base, 'ok': true, 'result': json};
+        }
       }
       if (r.metricId.startsWith('finance.')) {
         final k = await finance.summary(

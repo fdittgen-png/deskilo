@@ -19,8 +19,8 @@ import 'workspace_providers.dart';
 
 part 'session_rows_providers.g.dart';
 
-/// Where the rows come from: the server that answers the figures. Where another source does (the Demo), nobody has them
-/// yet and every question says so.
+/// Where the rows come from: the server that answers the figures. The Demo puts its own here; any other source of figures
+/// has no rows, and every question says so.
 @Riverpod(keepAlive: true)
 SessionRowsRepository sessionRowsRepository(Ref ref) => switch (ref.watch(kpiRepositoryProvider)) {
   final SupabaseKpiRepository server => SupabaseSessionRowsRepository(server.client),

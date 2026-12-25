@@ -7519,6 +7519,8 @@ const List<String> uiKeyPatterns = [
   'availability-host-{}',
   'availability-open-{}',
   'availability-{}',
+  'back-{}-put-back',
+  'back-{}-use',
   'backend-candidate-form-paste-{}',
   'badge-auth-{}',
   'badge-dismiss-{}',

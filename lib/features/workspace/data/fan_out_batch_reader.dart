@@ -23,16 +23,25 @@ typedef SessionFiguresReader = Future<SessionsHeldKpi> Function(
   required SessionKpiQuery query,
 });
 
+/// Reads the three amounts of the classes in `[from, to)`, on their own.
+typedef SessionSalesReader = Future<SessionSalesKpi> Function(
+  String workspaceId, {
+  required DateTime from,
+  required DateTime to,
+  required SessionKpiQuery query,
+});
+
 /// The batch for readers that only know one figure at a time: each request
 /// is asked on its own, a failure is that request's alone, a refusal refuses
 /// the batch. No snapshot guarantee — only the server's batch has one.
 class FanOutBatchReader implements KpiBatchReader {
-  const FanOutBatchReader(this._seat, [this._finance, this._windowed, this._sessions]);
+  const FanOutBatchReader(this._seat, [this._finance, this._windowed, this._sessions, this._sales]);
 
   final KpiRepository _seat;
   final FinanceKpiRepository? _finance;
   final WindowedFigureReader? _windowed;
   final SessionFiguresReader? _sessions;
+  final SessionSalesReader? _sales;
 
   @override
   Future<List<BiBatchEntry>> read(
@@ -52,11 +61,10 @@ class FanOutBatchReader implements KpiBatchReader {
         return BiBatchEntry.seat(r.key, k);
       }
       if (r.sessions case final query?) {
-        final sessions = _sessions;
-        if (sessions != null && !isSessionSalesKpi(r.metricId)) {
-          return BiBatchEntry.windowed(r.key, await sessions(workspaceId, from: r.from!, to: r.to!, query: query));
+        final read = isSessionSalesKpi(r.metricId) ? _sales : _sessions;
+        if (read != null) {
+          return BiBatchEntry.windowed(r.key, await read(workspaceId, from: r.from!, to: r.to!, query: query));
         }
-        // the amounts of the classes have no reader here
         return BiBatchEntry.failed(r.key, code: PgCode.featureNotSupported, message: 'not available here yet');
       }
       if ((r.figure, _windowed) case (final figure?, final windowed?)) {
