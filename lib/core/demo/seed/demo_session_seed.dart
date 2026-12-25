@@ -26,6 +26,7 @@ import 'demo_class_bookings.dart';
 import 'demo_course_features.dart';
 import 'demo_session_facts.dart';
 import 'demo_space_seed.dart' show DemoSpace;
+import 'demo_studio_activities.dart';
 import 'demo_studio_course.dart';
 import 'demo_studio_history_seed.dart';
 import 'demo_studio_leaders.dart';
@@ -50,6 +51,7 @@ const demoSessionRooms = <String, List<SessionRoom>>{
     SessionRoom(id: demoStudioARoomId, name: 'Studio A', kind: 'Studio', capacity: 12),
     // #5348 -- where Emil gives his massages
     SessionRoom(id: demoTreatmentRoomId, name: 'Treatment room', kind: 'Treatment'),
+    demoStudioLanguageRoom,
   ],
 };
 
@@ -140,6 +142,7 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
       ],
     ),
     demoStudioOrganiser,
+    demoStudioTutor,
   ],
 };
 
@@ -197,6 +200,7 @@ final demoPractitionerEngagements = <String, List<PractitionerEngagement>>{
       supplierId: demoStudioEmilSupplier.id,
       supplierName: demoStudioEmilSupplier.name,
     ),
+    demoStudioTutorEngagement(),
   ],
 };
 
@@ -277,6 +281,7 @@ Map<String, List<TimetableEntry>> demoSessionTimetable(DateTime today, {DateTime
       _studioClass(demoInversionsServiceId, DateTime.saturday, (startMinute: 11 * 60 + 30, minutes: 60, places: 6),
           DateTime(today.year, today.month - 1)),
       demoStudioCourseEntry(today),
+      demoStudioFrenchEntry(today),
     ],
   };
 }
@@ -382,6 +387,7 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
       priceMinor: 1500,
       currency: 'GBP',
     ),
+    ...demoStudioActivityPasses,
   ],
 };
 
