@@ -403,6 +403,66 @@ begin
 end;
 $earlier$;
 
+-- ── the classes under one filter ────────────────────────────────────────────────────────────────────────
+-- Teachers are counted under the filter that is asked: a service, a room, a day or an hour is applied to the classes, and
+-- then the teachers with too few customers among them stand together. A filter by teacher is applied after that.
+-- restates 1367
+create or replace function public.session_kpi_scope(p_workspace_id uuid, p_from timestamptz, p_to timestamptz, p_filter_by text, p_filter_value text)
+returns table (session_id uuid, service_id uuid, room_id uuid, starts_at timestamptz, ends_at timestamptz, weekday int, hour int,
+               teachers uuid[], teacher_keys text[], offered int, taken int, came int, not_come int, attendance_open int,
+               late_not_refilled int, waiting int)
+language sql stable security definer set search_path = public as $$
+  with f as materialized (
+    -- the classes the question is about come first: the customers of a teacher are counted among them
+    select x.* from public.session_kpi_facts(p_workspace_id, p_from, p_to) x
+     where p_filter_by is null or p_filter_by = 'practitioner'
+        or p_filter_value = case p_filter_by when 'service' then x.service_id::text
+                                             when 'room' then coalesce(x.room_id::text, 'none')
+                                             when 'weekday' then x.weekday::text
+                                             when 'hour' then x.hour::text end
+  ), rule as (
+    select (public.kpi_registry() #>> '{sessions.fill_rate,min_cohort}')::int as smallest
+  ), customers as (
+    select t.id as teacher, p.id as person from f cross join unnest(f.teachers) t(id) left join lateral unnest(f.people) p(id) on true
+  ), ranked as (
+    select c.teacher, count(distinct c.person) as people, row_number() over (order by count(distinct c.person), c.teacher) as n
+      from customers c group by c.teacher
+  ), few as (
+    select count(*) filter (where r.people < rule.smallest) as n, count(*) as teachers from rule left join ranked r on true
+  ), together as (
+    -- how many of the smallest stand as "others": none, or at least two with enough customers between them, or everybody
+    select case when few.n = 0 then 0 else coalesce((
+             select min(r.n) from ranked r where r.n >= few.n
+                and (select count(distinct c.person) from customers c join ranked q on q.teacher = c.teacher where q.n <= r.n) >= rule.smallest),
+             few.teachers) end as n
+      from few cross join rule
+  ), named as (
+    select f.*, coalesce((select array_agg(distinct case when r.n > together.n then r.teacher::text else 'others' end)
+                            from ranked r cross join together where r.teacher = any (f.teachers)), array['none']) as teacher_keys
+      from f
+  )
+  select n.session_id, n.service_id, n.room_id, n.starts_at, n.ends_at, n.weekday, n.hour, n.teachers, n.teacher_keys,
+         n.offered, n.taken, n.came, n.not_come, n.attendance_open, n.late_not_refilled, n.waiting
+    from named n
+   where p_filter_by is distinct from 'practitioner' or p_filter_value = any (n.teacher_keys)
+$$;
+comment on function public.session_kpi_scope(uuid, timestamptz, timestamptz, text, text) is
+  'The classes held in the period under one filter; teachers with too few customers among them stand together as "others".';
+revoke execute on function public.session_kpi_scope(uuid, timestamptz, timestamptz, text, text) from public, anon, authenticated;
+
+-- kpi_sessions asks whether everybody stands among the others of the answer it has made, under the filter it was given.
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.kpi_sessions(uuid, timestamptz, timestamptz, text, text, text)'::regprocedure),
+    $o$if public.session_kpi_withheld(p_workspace_id, p_from, p_to, 'practitioner', 'others') then$o$,
+    $n$if not exists (select 1 from jsonb_array_elements(v_parts) p where p ->> 'key' <> 'none') then$n$);
+  if v_def is null then raise exception 'kpi_sessions is not as expected' using errcode = 'P0001'; end if;
+  execute v_def;
+end;
+$patch$;
+
 -- ── one row per amount ──────────────────────────────────────────────────────────────────────────────────
 -- Every figure and every list reads this and nothing else. session_ids are the classes the amount is for, where the sale
 -- names them; a pass and a membership name none. open: the amount could not be worked out.
@@ -465,36 +525,59 @@ comment on function public.session_sale_facts(uuid, timestamptz, timestamptz) is
   'What was invoiced and received for classes and what those held were worth, one row per amount.';
 revoke execute on function public.session_sale_facts(uuid, timestamptz, timestamptz) from public, anon, authenticated;
 
--- The same under one cut or filter: the key each amount stands under. An amount for several classes has a key only where
--- they all share it. Teachers are named as session_kpi_scope names them for the period; every other one is "others".
-create or replace function public.session_sale_scope(p_workspace_id uuid, p_from timestamptz, p_to timestamptz, p_by text)
+-- What a class stands under, by its service, its room, its day of the week or its hour.
+create or replace function public.session_class_key(p_by text, p_service_id uuid, p_room_id uuid, p_local_start timestamp)
+returns text language sql immutable set search_path = public as $$
+  select case p_by when 'service' then p_service_id::text
+                   when 'room' then coalesce(p_room_id::text, 'none')
+                   when 'weekday' then extract(isodow from p_local_start)::int::text
+                   when 'hour' then extract(hour from p_local_start)::int::text end
+$$;
+comment on function public.session_class_key(text, uuid, uuid, timestamp) is 'The key of a class under a cut or a filter that is not the teacher.';
+revoke execute on function public.session_class_key(text, uuid, uuid, timestamp) from public, anon, authenticated;
+
+-- The amounts under one filter, with the key each stands under in one cut. An amount for several classes has a key only
+-- where they all share it. Teachers are named as session_kpi_scope names them under the same filter; every other one is
+-- "others". A filter by teacher is applied to these names.
+create or replace function public.session_sale_scope(p_workspace_id uuid, p_from timestamptz, p_to timestamptz, p_by text,
+                                                     p_filter_by text default null, p_filter_value text default null)
 returns table (measure text, ref uuid, at timestamptz, kind text, amount_minor bigint, currency text, session_ids uuid[], number text, open boolean, keys text[])
 language sql stable security definer set search_path = public as $$
   with named as materialized (
-    select distinct k.key from public.session_kpi_scope(p_workspace_id, p_from, p_to, null, null) s
-     cross join unnest(s.teacher_keys) k(key) where p_by = 'practitioner'
+    select distinct k.key
+      from public.session_kpi_scope(p_workspace_id, p_from, p_to, nullif(p_filter_by, 'practitioner'),
+                                    case when p_filter_by <> 'practitioner' then p_filter_value end) s
+     cross join unnest(s.teacher_keys) k(key) where 'practitioner' in (p_by, p_filter_by)
   ), facts as materialized (
     select * from public.session_sale_facts(p_workspace_id, p_from, p_to)
   ), classes as materialized (
-    select s.id, case p_by
-             when 'service' then array[s.service_id::text]
-             when 'room' then array[coalesce(s.room_id::text, 'none')]
-             when 'weekday' then array[extract(isodow from l.at)::int::text]
-             when 'hour' then array[extract(hour from l.at)::int::text]
-             when 'practitioner' then (select coalesce(array_agg(distinct case when n.key is null then 'others' else n.key end), array['none'])
-                                         from public.session_given_by(s.id) g left join named n on n.key = g.practitioner_id::text) end as keys
+    select s.id, t.keys as teachers, public.session_class_key(p_by, s.service_id, s.room_id, l.at) as cut_key,
+           public.session_class_key(p_filter_by, s.service_id, s.room_id, l.at) as filter_key
       from public.sessions s join public.workspaces w on w.id = s.workspace_id
       cross join lateral (select s.starts_at at time zone coalesce(nullif(w.timezone, ''), 'UTC') as at) l
-     where p_by is not null and s.workspace_id = p_workspace_id and s.id in (select unnest(f.session_ids) from facts f)
+      cross join lateral (select coalesce(array_agg(distinct coalesce(n.key, 'others')), array['none']) as keys
+                            from public.session_given_by(s.id) g left join named n on n.key = g.practitioner_id::text
+                           where 'practitioner' in (p_by, p_filter_by)) t
+     where (p_by is not null or p_filter_by is not null)
+       and s.workspace_id = p_workspace_id and s.id in (select unnest(f.session_ids) from facts f)
+  ), keyed as (
+    select f.*, coalesce(k.teachers, array['not_allocated']) as teachers, coalesce(k.cut_key, 'not_allocated') as cut_key,
+           coalesce(k.filter_key, 'not_allocated') as filter_key
+      from facts f cross join lateral (
+        select case when count(distinct c.teachers) = 1 then min(c.teachers) end as teachers,
+               case when count(distinct c.cut_key) = 1 then min(c.cut_key) end as cut_key,
+               case when count(distinct c.filter_key) = 1 then min(c.filter_key) end as filter_key
+          from classes c where c.id = any (f.session_ids)) k
   )
-  select f.*, case when p_by is null then null else coalesce(
-           (select case when count(distinct c.keys) = 1 then min(c.keys) end from classes c where c.id = any (f.session_ids)),
-           array['not_allocated']) end
-    from facts f
+  select k.measure, k.ref, k.at, k.kind, k.amount_minor, k.currency, k.session_ids, k.number, k.open,
+         case when p_by = 'practitioner' then k.teachers when p_by is not null then array[k.cut_key] end
+    from keyed k
+   where p_filter_by is null
+      or case when p_filter_by = 'practitioner' then p_filter_value = any (k.teachers) else p_filter_value = k.filter_key end
 $$;
-comment on function public.session_sale_scope(uuid, timestamptz, timestamptz, text) is
-  'The amounts of the classes with what each stands under: a service, a room, a day, an hour, a teacher, or not allocated.';
-revoke execute on function public.session_sale_scope(uuid, timestamptz, timestamptz, text) from public, anon, authenticated;
+comment on function public.session_sale_scope(uuid, timestamptz, timestamptz, text, text, text) is
+  'The amounts of the classes under one filter, with what each stands under: a service, a room, a day, an hour, a teacher, or not allocated.';
+revoke execute on function public.session_sale_scope(uuid, timestamptz, timestamptz, text, text, text) from public, anon, authenticated;
 
 -- ── who may ask ─────────────────────────────────────────────────────────────────────────────────────────
 create or replace function public.require_session_sales(p_workspace_id uuid, p_from timestamptz, p_to timestamptz, p_cut text, p_filter_by text, p_filter_value text)
@@ -524,22 +607,26 @@ comment on function public.require_session_sales(uuid, timestamptz, timestamptz,
   'Refuses a question on the amounts of the classes: the reader''s rights, the functions of the business, the period, the cut and the filter.';
 revoke execute on function public.require_session_sales(uuid, timestamptz, timestamptz, text, text, text) from public, anon, authenticated;
 
--- Whether the teachers may be told apart in this period: those put together as "others" need as many customers as the
--- registry says, or what they earned could be worked out from the whole. A filter names a teacher only then.
-create or replace function public.session_sale_withheld(p_workspace_id uuid, p_from timestamptz, p_to timestamptz, p_filter_value text)
+-- Whether the teachers may be told apart under the filter that is asked: those put together as "others" need as many
+-- customers as the registry says, and so does a teacher or the others when the filter names them.
+create or replace function public.session_sale_withheld(p_workspace_id uuid, p_from timestamptz, p_to timestamptz, p_filter_by text, p_filter_value text)
 returns boolean language sql stable security definer set search_path = public as $$
   with others as (
-    select s.session_ids from public.session_sale_scope(p_workspace_id, p_from, p_to, 'practitioner') s where 'others' = any (s.keys)
+    select s.session_ids
+      from public.session_sale_scope(p_workspace_id, p_from, p_to, 'practitioner', nullif(p_filter_by, 'practitioner'),
+                                     case when p_filter_by <> 'practitioner' then p_filter_value end) s
+     where 'others' = any (s.keys)
   )
   select (exists (select 1 from others) and (
             select count(distinct b.member_id) from public.session_bookings b
              where b.workspace_id = p_workspace_id and b.session_id in (select unnest(o.session_ids) from others o)
                and b.state in ('booked', 'attended', 'no_show')) < (public.kpi_registry() #>> '{sessions.value,min_cohort}')::int)
-      or public.session_kpi_withheld(p_workspace_id, p_from, p_to, 'practitioner', coalesce(p_filter_value, 'none'))
+      or (p_filter_by is not distinct from 'practitioner'
+          and public.session_kpi_withheld(p_workspace_id, p_from, p_to, p_filter_by, p_filter_value))
 $$;
-comment on function public.session_sale_withheld(uuid, timestamptz, timestamptz, text) is
-  'Whether the amounts of single teachers are withheld in a period because a group is too small.';
-revoke execute on function public.session_sale_withheld(uuid, timestamptz, timestamptz, text) from public, anon, authenticated;
+comment on function public.session_sale_withheld(uuid, timestamptz, timestamptz, text, text) is
+  'Whether the amounts of single teachers are withheld under a filter because a group is too small.';
+revoke execute on function public.session_sale_withheld(uuid, timestamptz, timestamptz, text, text) from public, anon, authenticated;
 
 -- ── the figures ─────────────────────────────────────────────────────────────────────────────────────────
 -- One answer per currency. not_used: what is left of the sales invoiced in the period; not_allocated: invoiced for
@@ -560,14 +647,11 @@ begin
     'timezone', (select coalesce(nullif(w.timezone, ''), 'UTC') from public.workspaces w where w.id = p_workspace_id),
     'cut', p_cut, 'filter_by', p_filter_by, 'filter_value', p_filter_value, 'computed_at', now());
   if 'practitioner' in (coalesce(p_cut, ''), coalesce(p_filter_by, ''))
-     and public.session_sale_withheld(p_workspace_id, p_from, p_to, p_filter_value) then
+     and public.session_sale_withheld(p_workspace_id, p_from, p_to, p_filter_by, p_filter_value) then
     return v_answer || '{"currencies": [], "parts_overlap": false, "quality": ["unavailable"], "reasons": ["group_too_small"]}'::jsonb;
   end if;
   with f as materialized (
-    select s.*, c.keys as cut_keys from public.session_sale_scope(p_workspace_id, p_from, p_to, p_filter_by) s
-      left join public.session_sale_scope(p_workspace_id, p_from, p_to, p_cut) c
-        on p_cut is not null and c.measure = s.measure and c.ref = s.ref and c.kind = s.kind and c.session_ids is not distinct from s.session_ids
-     where p_filter_by is null or p_filter_value = any (s.keys)
+    select s.*, s.keys as cut_keys from public.session_sale_scope(p_workspace_id, p_from, p_to, p_cut, p_filter_by, p_filter_value) s
   ), parts as (
     select f.currency, k.key,
            coalesce(sum(f.amount_minor) filter (where f.measure = 'invoiced'), 0) as invoiced,
@@ -621,7 +705,9 @@ revoke execute on function public.kpi_session_sales(uuid, timestamptz, timestamp
 grant execute on function public.kpi_session_sales(uuid, timestamptz, timestamptz, text, text, text) to authenticated;
 
 -- ── the rows behind an amount ───────────────────────────────────────────────────────────────────────────
--- In the order of time, page by page. No customer stands in it, and no teacher.
+-- Page by page, and no customer in them. The rows name the class, and of its worth the exact time, for whoever may read
+-- the people, while the teachers of the period may be told apart. For everybody else a row has the service and the day,
+-- and the rows of one day stand in no order of time: days_only says so.
 create or replace function public.kpi_session_sale_rows_v1(p_workspace_id uuid, p_from timestamptz, p_to timestamptz, p_measure text,
                                                            p_filter_by text default null, p_filter_value text default null,
                                                            p_after int default 0, p_limit int default 100)
@@ -629,24 +715,31 @@ returns jsonb language plpgsql stable security definer set search_path = public 
 declare
   v_limit int := least(greatest(coalesce(p_limit, 100), 1), 200);
   v_after int := greatest(coalesce(p_after, 0), 0);
+  v_withheld boolean;
+  v_named boolean;
+  v_zone text := (select coalesce(nullif(w.timezone, ''), 'UTC') from public.workspaces w where w.id = p_workspace_id);
 begin
   perform public.require_session_sales(p_workspace_id, p_from, p_to, null, p_filter_by, p_filter_value);
   if coalesce(p_measure, '') not in ('invoiced', 'received', 'value') then
     perform public.refuse('DKO14', '{"reason": "unknown"}'::jsonb, 'the rows are of what was invoiced, received or worth');
   end if;
-  if p_filter_by is not distinct from 'practitioner' and public.session_sale_withheld(p_workspace_id, p_from, p_to, p_filter_value) then
+  v_withheld := public.session_sale_withheld(p_workspace_id, p_from, p_to, p_filter_by, p_filter_value);
+  if p_filter_by is not distinct from 'practitioner' and v_withheld then
     return '{"rows": [], "next": null, "withheld": true}'::jsonb;
   end if;
+  v_named := coalesce(public.has_permission(p_workspace_id, 'viewPersonalData'), false) and not v_withheld;
   return (
     with page as (
-      select s.*, row_number() over (order by s.at, s.ref, s.kind) as n
-        from public.session_sale_scope(p_workspace_id, p_from, p_to, p_filter_by) s
-       where s.measure = p_measure and (p_filter_by is null or p_filter_value = any (s.keys))
-       order by s.at, s.ref, s.kind offset v_after limit v_limit + 1
+      select s.*, d.shown, row_number() over (order by d.shown, s.ref, s.kind) as n
+        from public.session_sale_scope(p_workspace_id, p_from, p_to, null, p_filter_by, p_filter_value) s
+        cross join lateral (select case when v_named or p_measure <> 'value' then s.at
+                                        else date_trunc('day', s.at at time zone v_zone) at time zone v_zone end as shown) d
+       where s.measure = p_measure
+       order by d.shown, s.ref, s.kind offset v_after limit v_limit + 1
     )
-    select jsonb_build_object('withheld', false, 'next', case when count(*) > v_limit then v_after + v_limit end,
-      'rows', coalesce(jsonb_agg(jsonb_build_object('at', p.at, 'kind', p.kind, 'amount_minor', p.amount_minor, 'currency', p.currency,
-                'number', p.number, 'open', p.open, 'session_id', x.id, 'service', coalesce(v.name, '')) order by p.n)
+    select jsonb_build_object('withheld', false, 'days_only', not v_named, 'next', case when count(*) > v_limit then v_after + v_limit end,
+      'rows', coalesce(jsonb_agg(jsonb_build_object('at', p.shown, 'kind', p.kind, 'amount_minor', p.amount_minor, 'currency', p.currency,
+                'number', p.number, 'open', p.open, 'session_id', case when v_named then x.id end, 'service', coalesce(v.name, '')) order by p.n)
                 filter (where p.n <= v_after + v_limit), '[]'::jsonb))
       from page p
       left join public.sessions x on x.workspace_id = p_workspace_id and cardinality(p.session_ids) = 1 and x.id = p.session_ids[1]

@@ -7,7 +7,13 @@ CREATE OR REPLACE FUNCTION public.session_kpi_scope(p_workspace_id uuid, p_from 
  SET search_path TO 'public'
 AS $function$
   with f as materialized (
-    select * from public.session_kpi_facts(p_workspace_id, p_from, p_to)
+    -- the classes the question is about come first: the customers of a teacher are counted among them
+    select x.* from public.session_kpi_facts(p_workspace_id, p_from, p_to) x
+     where p_filter_by is null or p_filter_by = 'practitioner'
+        or p_filter_value = case p_filter_by when 'service' then x.service_id::text
+                                             when 'room' then coalesce(x.room_id::text, 'none')
+                                             when 'weekday' then x.weekday::text
+                                             when 'hour' then x.hour::text end
   ), rule as (
     select (public.kpi_registry() #>> '{sessions.fill_rate,min_cohort}')::int as smallest
   ), customers as (
@@ -32,10 +38,5 @@ AS $function$
   select n.session_id, n.service_id, n.room_id, n.starts_at, n.ends_at, n.weekday, n.hour, n.teachers, n.teacher_keys,
          n.offered, n.taken, n.came, n.not_come, n.attendance_open, n.late_not_refilled, n.waiting
     from named n
-   where p_filter_by is null
-      or p_filter_value = any (case p_filter_by when 'service' then array[n.service_id::text]
-                                                when 'room' then array[coalesce(n.room_id::text, 'none')]
-                                                when 'weekday' then array[n.weekday::text]
-                                                when 'hour' then array[n.hour::text]
-                                                when 'practitioner' then n.teacher_keys end)
+   where p_filter_by is distinct from 'practitioner' or p_filter_value = any (n.teacher_keys)
 $function$

@@ -19,14 +19,11 @@ begin
     'timezone', (select coalesce(nullif(w.timezone, ''), 'UTC') from public.workspaces w where w.id = p_workspace_id),
     'cut', p_cut, 'filter_by', p_filter_by, 'filter_value', p_filter_value, 'computed_at', now());
   if 'practitioner' in (coalesce(p_cut, ''), coalesce(p_filter_by, ''))
-     and public.session_sale_withheld(p_workspace_id, p_from, p_to, p_filter_value) then
+     and public.session_sale_withheld(p_workspace_id, p_from, p_to, p_filter_by, p_filter_value) then
     return v_answer || '{"currencies": [], "parts_overlap": false, "quality": ["unavailable"], "reasons": ["group_too_small"]}'::jsonb;
   end if;
   with f as materialized (
-    select s.*, c.keys as cut_keys from public.session_sale_scope(p_workspace_id, p_from, p_to, p_filter_by) s
-      left join public.session_sale_scope(p_workspace_id, p_from, p_to, p_cut) c
-        on p_cut is not null and c.measure = s.measure and c.ref = s.ref and c.kind = s.kind and c.session_ids is not distinct from s.session_ids
-     where p_filter_by is null or p_filter_value = any (s.keys)
+    select s.*, s.keys as cut_keys from public.session_sale_scope(p_workspace_id, p_from, p_to, p_cut, p_filter_by, p_filter_value) s
   ), parts as (
     select f.currency, k.key,
            coalesce(sum(f.amount_minor) filter (where f.measure = 'invoiced'), 0) as invoiced,

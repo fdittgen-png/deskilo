@@ -10,7 +10,7 @@
 --   (69.00), three places given freely (0.00): worth 149.00.
 --   The week of 9 November: 33 places at 20.00 (660.00) and a membership of 59.00: invoices 719.00.
 begin;
-select plan(32);
+select plan(42);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000994' || lpad(n::text, 5, '0'))::uuid $$;
@@ -89,6 +89,10 @@ do $$ begin
   perform pg_temp.class(713, '2026-11-11 09:00', 302, 402, '{502}', 12); perform pg_temp.people(713, 1, 11, 'attended');
   perform pg_temp.class(721, '2026-11-20 10:00', 301, 401, '{501}', 12); perform pg_temp.people(721, 1, 10, 'attended');
   perform pg_temp.class(731, '2026-12-01 10:00', 301, 401, '{501}', 12); perform pg_temp.people(731, 1, 6, 'attended');
+  -- one teacher has seven places in the week, one of them in Pilates; the other six people, all in Pilates
+  perform pg_temp.class(741, '2026-12-07 09:00', 301, 401, '{501}', 12); perform pg_temp.people(741, 1, 6, 'attended');
+  perform pg_temp.class(742, '2026-12-08 11:00', 302, 402, '{501}', 12); perform pg_temp.people(742, 1, 1, 'attended');
+  perform pg_temp.class(743, '2026-12-08 09:00', 302, 402, '{502}', 12); perform pg_temp.people(743, 1, 6, 'attended');
   perform pg_temp.class(732, '2026-12-02 10:00', 302, 402, '{503}', 12); perform pg_temp.people(732, 1, 2, 'attended');
 end $$;
 
@@ -195,8 +199,35 @@ update public.session_bookings b set paid_ref = b.paid_ref where b.session_id in
 select pg_temp.settle(731, n, 2300 + n, 1500, '2026-12-01 09:00', case n when 6 then 'USD' else 'EUR' end) from generate_series(1, 6) n;
 select pg_temp.settle(732, n, 2320 + n, 1000, '2026-12-02 09:00') from generate_series(1, 2) n;
 
+select pg_temp.settle(741, n, 2340 + n, 1000, '2026-12-07 09:00') from generate_series(1, 6) n;
+select pg_temp.settle(742, 1, 2351, 1100, '2026-12-08 09:00');
+select pg_temp.settle(743, n, 2360 + n, 1000, '2026-12-08 09:00') from generate_series(1, 6) n;
+create function pg_temp.teachers(p_answer jsonb) returns jsonb language sql stable as $$
+  select jsonb_agg(p ->> 'key' order by p ->> 'key') from jsonb_array_elements(coalesce(p_answer -> 'parts', p_answer #> '{currencies,0,parts}')) p $$;
+create function pg_temp.held(p_by text default null, p_value text default null) returns jsonb language sql stable as $$
+  select public.kpi_sessions(pg_temp.u(101), pg_temp.at('2026-12-07'), pg_temp.at('2026-12-14'), 'practitioner', p_by, p_value) $$;
+create function pg_temp.behind(p_measure text default 'value', p_after int default 0, p_limit int default 100) returns jsonb language sql stable as $$
+  select public.kpi_session_sale_rows_v1(pg_temp.u(101), pg_temp.at('2026-12-07'), pg_temp.at('2026-12-14'), p_measure, null, null, p_after, p_limit) $$;
+grant execute on all functions in schema pg_temp to authenticated;
+
 select pg_temp.login(1);
 set local role authenticated;
+
+-- ── teachers are counted under the filter that is asked ──
+select is(pg_temp.teachers(pg_temp.held()), jsonb_build_array(pg_temp.u(501), pg_temp.u(502)), 'over the week both teachers have customers enough');
+select is(pg_temp.teachers(pg_temp.sales('2026-12-07', '2026-12-14', 'practitioner')), jsonb_build_array(pg_temp.u(501), pg_temp.u(502), 'not_allocated'),
+          'and so for the amounts, beside a credit of no single class');
+select is(pg_temp.held('service', pg_temp.u(302)::text) -> 'parts', '[]'::jsonb, 'in Pilates one has a single customer: neither teacher is told apart');
+select is(pg_temp.held('service', pg_temp.u(302)::text) -> 'others', 'null'::jsonb, 'and everybody together is no part of its own');
+select is(pg_temp.teachers(pg_temp.sales('2026-12-07', '2026-12-14', 'practitioner', 'service', pg_temp.u(302)::text)), '["others"]'::jsonb,
+          'the amounts in Pilates stand among the others');
+select is(pg_temp.sales('2026-12-07', '2026-12-14', 'practitioner', 'hour', '11') -> 'reasons', '["group_too_small"]'::jsonb,
+          'at eleven there is one customer: the teachers are withheld');
+
+-- ── the rows name the class for whoever may read the people ──
+select is((select count(*) from jsonb_array_elements(pg_temp.behind() -> 'rows') r
+            where r ->> 'session_id' = pg_temp.u(742)::text and (r ->> 'at')::timestamptz = pg_temp.at('2026-12-08 11:00')), 1::bigint,
+          'who may read the people reads the class and its time');
 select is((pg_temp.sales('2026-11-20', '2026-11-21') #> '{currencies,0}') - 'parts' - 'not_used_minor',
           '{"currency": "EUR", "invoiced_minor": 8000, "received_minor": 8000, "value_minor": 14900, "not_allocated_minor": 0}'::jsonb,
           'the day of ten people: 80.00 invoiced and received, worth 149.00');
@@ -225,6 +256,12 @@ select throws_ok($$ select public.kpi_session_sale_rows_v1(pg_temp.u(101), pg_te
 select pg_temp.login(4);
 select throws_ok($$ select pg_temp.sales('2026-11-20', '2026-11-21', 'practitioner') $$, 'DKN01', null, 'without viewPersonalData no teacher');
 select is(pg_temp.sales('2026-11-20', '2026-11-21') #>> '{currencies,0,value_minor}', '14900', 'the finances alone read the amounts');
+select ok(not exists (select 1 from jsonb_array_elements(pg_temp.behind() -> 'rows') r
+                      where r ->> 'session_id' is not null or (r ->> 'at')::timestamptz not in (pg_temp.at('2026-12-07'), pg_temp.at('2026-12-08'))),
+          'without viewPersonalData a row has its service and its day, no class and no time');
+select is((select jsonb_agg(r order by n) from generate_series(0, 12) n, jsonb_array_elements(pg_temp.behind('value', n, 1) -> 'rows') r), pg_temp.behind() -> 'rows',
+          'and the pages follow one another');
+select is((select count(r ->> 'session_id') from jsonb_array_elements(pg_temp.behind('invoiced') -> 'rows') r), 0::bigint, 'nor is the class named beside an invoice');
 reset role;
 select * from finish();
 rollback;
