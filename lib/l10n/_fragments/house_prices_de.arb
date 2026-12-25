@@ -18,5 +18,6 @@
   "houseDone": "Fertig",
   "houseLater": "Ich mache später weiter",
   "houseKindService": "Leistung",
-  "houseKindPackage": "Paket"
+  "houseKindPackage": "Paket",
+  "houseNotRegistered": "Dieser Betrieb ist nicht umsatzsteuerpflichtig: Hier ist nichts festzulegen."
 }

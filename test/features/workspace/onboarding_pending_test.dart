@@ -3,7 +3,7 @@
 import 'dart:async';
 
 import 'package:deskilo/core/ui/wizard_navigation.dart';
-import 'package:deskilo/features/workspace/domain/workspace.dart';
+import 'package:deskilo/features/workspace/domain/new_workspace.dart';
 import 'package:deskilo/features/workspace/presentation/screens/onboarding_screen.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -13,20 +13,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/screens/onboarding_flow.dart';
 
 class HeldCreation extends FakeWorkspaceRepository {
   Completer<void> gate = Completer<void>();
   final requests = <String?>[];
   @override
-  Future<String> createWorkspace({required String name, required String countryCode,
-    required String currencyCode, required String timezone,
-    WorkspaceEnvironment environment = WorkspaceEnvironment.development,
-    bool withTwin = true, String? requestId, String? templateId}) async {
-    requests.add(requestId);
+  Future<String> createWorkspace(NewWorkspace creation) async {
+    requests.add(creation.requestId);
     await gate.future;
-    return super.createWorkspace(name: name, countryCode: countryCode,
-      currencyCode: currencyCode, timezone: timezone, environment: environment,
-      withTwin: withTwin, requestId: requestId, templateId: templateId);
+    return super.createWorkspace(creation);
   }
 }
 
@@ -39,7 +35,7 @@ Future<GoRouter> ready(WidgetTester tester, HeldCreation repo) async {
     GoRoute(path: '/done', builder: (_, _) => const SizedBox())]);
   addTearDown(router.dispose);
   await tester.pumpWidget(ProviderScope(
-    overrides: standardTestOverrides(workspace: repo),
+    overrides: [...standardTestOverrides(workspace: repo), kindsOfServer],
     child: MaterialApp.router(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -51,6 +47,7 @@ Future<GoRouter> ready(WidgetTester tester, HeldCreation repo) async {
   await tester.tap(find.byKey(const ValueKey('onboarding-use-suggested')));
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 200));
+  await goToConfirm(tester);
   return router;
 }
 

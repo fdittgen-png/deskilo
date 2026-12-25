@@ -80,6 +80,7 @@ Tenga presente el modelo. Se lee de izquierda a derecha, y cada paso alimenta al
 
 **Conviene saber**
 
+- Si con usted no se reservan plazas, no hay nada que diseñar: fije una sola [Cuota mensual](help:user.money.billing.fee-bands), lo que paga un miembro cada mes.
 - La aritmética queda congelada en cada documento emitido. Cambiar un precio cambia el mes siguiente, nunca un mes ya facturado.
 - El horario de apertura y los días de cierre determinan cuántos días abiertos tiene un mes, y por tanto el tamaño del derecho. Defínalos primero.
 - Un miembro sin suscripción es para visitantes que compran bonos; no puede estar en pago por uso.
@@ -188,7 +189,7 @@ La pantalla es [Identidad legal y facturación electrónica](app:/legal-identity
 - su respuesta a **¿Cobra IVA?**: **Nuestra actividad está fuera del IVA (asociación, organismo público)**, **Estamos por debajo del límite de las pequeñas empresas** o **Cobramos IVA**. DesKilo emite facturas en los tres casos;
 - su número de registro y, si lo tiene, su número de IVA;
 - su dirección postal, tal como figura en su registro;
-- el motivo por el que no se cobra IVA, si no cobra ninguno.
+- el motivo por el que no se cobra IVA, si no cobra ninguno: la aplicación propone la frase y usted puede dar otra.
 
 > **Atención** Elegir el régimen es una decisión fiscal, no un ajuste del programa. Una asociación sin actividad comercial normalmente está fuera del IVA, y la pantalla le avisa si elige «exento» para una. Confirme la elección antes de emitir la primera factura.
 

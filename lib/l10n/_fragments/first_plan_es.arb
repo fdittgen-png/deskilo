@@ -7,6 +7,8 @@
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"
   },
+  "firstPlanFee": "{amount} al mes",
+  "firstPlanFeeVat": "{amount} al mes, IVA incluido",
   "planLevelMonth": "{share} · {amount} al mes",
   "@planLevelMonth": {
     "description": "a plan level with its share and its price a month; amount arrives formatted",

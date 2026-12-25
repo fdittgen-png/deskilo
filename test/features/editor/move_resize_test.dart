@@ -9,9 +9,11 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/fake_floor_plan_repository.dart';
 import '../../helpers/screens/level_canvas.dart' show cellCenter, dragCells, pumpCanvas, seedOffice;
 
+/// The editor on one level with one desk and one seat on it, whose first column is [seatX].
 Future<FakeFloorPlanRepository> pumpWithDeskAndSeat(
-  WidgetTester tester,
-) async {
+  WidgetTester tester, {
+  int seatX = 4,
+}) async {
   return pumpCanvas(
     tester,
     seed: (plans, levelId) async {
@@ -26,7 +28,7 @@ Future<FakeFloorPlanRepository> pumpWithDeskAndSeat(
         workspaceId: 'ws-1',
         deskId: desk.id,
         name: 'A1',
-        x: 4,
+        x: seatX,
         y: 4,
         orientation: SeatOrientation.n,
       );
@@ -47,6 +49,18 @@ void main() {
 
     expect(plans.desks.single.rect, const GridRect(x: 4, y: 9, w: 12, h: 4));
     expect(plans.seats.single.y, 9);
+  });
+
+  testWidgets('a desk whose seat stands over its edge can be moved', (tester) async {
+    // The plans the app shipped until December 2026 held such seats, and many businesses began with one.
+    final plans = await pumpWithDeskAndSeat(tester, seatX: 12);
+
+    await tester.tapAt(cellCenter(tester, 5, 5));
+    await tester.pumpAndSettle();
+    await dragCells(tester, (x: 8, y: 5), (x: 8, y: 10));
+
+    expect(plans.desks.single.rect, const GridRect(x: 4, y: 9, w: 12, h: 4));
+    expect((plans.seats.single.x, plans.seats.single.y), (12, 9));
   });
 
   testWidgets('drag on the right edge stretches the desk', (tester) async {

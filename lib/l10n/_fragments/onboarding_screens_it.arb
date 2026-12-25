@@ -1,0 +1,23 @@
+{
+  "wizardStepNumber": "Passaggio {number}",
+  "wizardStepNumberOf": "Passaggio {number} di {total}",
+  "wizardStepPlaceSoFar": "{step}, passaggio {number}",
+  "onboardingStepKind": "Di cosa si occupa?",
+  "onboardingStepWork": "Come lavora?",
+  "onboardingStepPlan": "La Sua planimetria",
+  "onboardingKindMissing": "Scelga di cosa si occupa per continuare.",
+  "onboardingMoreKinds": "Facciamo anche …",
+  "onboardingKindsUnread": "Non è stato possibile leggere i tipi di attività.",
+  "onboardingKindsChanged": "I tipi di attività sono stati aggiornati nel frattempo e riletti. Controlli che cosa si attiva, poi crei lo spazio.",
+  "onboardingWorkIntro": "Compilato come di consueto. Modifichi ciò che per Lei è diverso.",
+  "onboardingUsualFor": "{kind, select, coworking{consueto per uno spazio di coworking} studio{consueto per uno studio} practice{consueto per uno studio professionale} salon{consueto per un salone} freelancer{consueto per un libero professionista} shop{consueto per un negozio} service{consueto per un’impresa di servizi} association{consueto per un’associazione} other{consueto per la Sua attività}}",
+  "onboardingWhoBuys": "Chi acquista da Lei",
+  "onboardingOrdersProjects": "Preventivi, ordini, progetti",
+  "onboardingRateBecomesUsual": "{rate} diventa la Sua aliquota abituale.",
+  "onboardingUsualVatRate": "La Sua aliquota IVA abituale: {rate}",
+  "onboardingNoVat": "Non addebita l’IVA",
+  "onboardingStaysOff": "Resta disattivato",
+  "onboardingShowAllFunctions": "{count, plural, one{Mostra tutto (1)} other{Mostra tutto ({count})}}",
+  "onboardingChange": "Modifica",
+  "onboardingChangeNamed": "Modifica: {what}"
+}

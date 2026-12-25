@@ -40,6 +40,7 @@ class WizardScaffold extends StatelessWidget {
     this.leading,
     this.scrollForm = false,
     this.stepStates,
+    this.stepsCounted,
     this.animateStep = false,
     this.busy = false,
     this.status,
@@ -69,6 +70,9 @@ class WizardScaffold extends StatelessWidget {
   /// Opt-in: the frame owns scrolling/insets for a non-scrollable form.
   final bool scrollForm;
   final List<WizardStepState>? stepStates;
+
+  /// Whether the number of steps is known, where the answers decide it; null in a flow of fixed steps ([wizardPlaceText]).
+  final bool? stepsCounted;
   final bool animateStep;
   final bool busy;
   final Widget? status;
@@ -84,7 +88,7 @@ class WizardScaffold extends StatelessWidget {
             duration: AppMotion.viewSwitch, child: body) : body;
     final header = stepStates != null
         ? WizardProgress(steps: steps, states: stepStates!, index: index,
-            onStepTap: onStepTap)
+            onStepTap: onStepTap, stepsCounted: stepsCounted)
         : LayoutBuilder(builder: (context, box) {
       if (scrollForm && (WindowClass.ofWidth(box.maxWidth) == WindowClass.compact ||
           MediaQuery.textScalerOf(context).scale(1) > 1.3)) {
@@ -150,7 +154,7 @@ class WizardScaffold extends StatelessWidget {
                   label: Text(l10n.wizardBack),
                   onPressed: index == 0 ? null : onBack,
                 ),
-                Text([index + 1, steps.length].join(' / '),
+                Text(wizardPlaceText(l10n, index, steps.length, counted: stepsCounted),
                     style: theme.textTheme.labelMedium),
                 if (!last)
                   FilledButton.icon(

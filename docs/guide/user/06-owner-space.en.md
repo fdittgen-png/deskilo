@@ -536,6 +536,7 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 - **Freelancer** is for one person who sells services to customers: it keeps places off and switches on invoicing, billing customers, quotes and purchases, and never a provider, messages or a public page.
 - **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist, corner shop, wholesale or another shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till; RFID tags are offered, never proposed.
+- **Association** is for a club, an association or a cooperative. It keeps places off and proposes a fee for each member, invoices, purchases, messages, documents and events. An expense or a payment waits for a decision; whoever is alone decides alone.
 - Me names the kind each of your businesses set, beside its country and currency.
 
 **See also:** [Features](help:user.features.processes)

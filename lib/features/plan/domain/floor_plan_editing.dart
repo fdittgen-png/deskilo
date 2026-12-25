@@ -79,12 +79,15 @@ FloorPlan applyImageRect(FloorPlan plan, String imageId, GridRect rect) {
 }
 
 /// Full validation of one element inside [plan] after a move/resize:
-/// sibling overlap plus every child still fully contained.
+/// sibling overlap plus every child still fully contained. A child that
+/// stood over the edge already in [before], the plan the drag began with,
+/// refuses nothing: its desk or room could never be moved again.
 PlacementProblem? validateElement(
   FloorPlan plan,
   ElementKind kind,
-  String id,
-) {
+  String id, {
+  FloorPlan? before,
+}) {
   switch (kind) {
     case ElementKind.office:
       final office = plan.offices.firstWhere((o) => o.id == id);
@@ -95,7 +98,7 @@ PlacementProblem? validateElement(
       );
       if (problem != null) return problem;
       for (final desk in plan.desksOf(id)) {
-        if (!office.rect.containsRect(desk.rect)) {
+        if (!office.rect.containsRect(desk.rect) && !_deskStoodOut(before, desk.id)) {
           return PlacementProblem.outsideParent;
         }
       }
@@ -113,7 +116,7 @@ PlacementProblem? validateElement(
       );
       if (problem != null) return problem;
       for (final seat in plan.seatsOf(id)) {
-        if (!desk.rect.containsRect(seat.footprint)) {
+        if (!desk.rect.containsRect(seat.footprint) && !_seatStoodOut(before, seat.id)) {
           return PlacementProblem.outsideParent;
         }
       }
@@ -126,6 +129,20 @@ PlacementProblem? validateElement(
       // grid (dragRect already clamps to bounds), so nothing to reject.
       return null;
   }
+}
+
+/// Whether the desk [id] stood over the edge of its room in [before].
+bool _deskStoodOut(FloorPlan? before, String id) {
+  final desk = before?.desks.where((d) => d.id == id).firstOrNull;
+  final office = before?.offices.where((o) => o.id == desk?.officeId).firstOrNull;
+  return desk != null && office != null && !office.rect.containsRect(desk.rect);
+}
+
+/// Whether the seat [id] stood over the edge of its desk in [before].
+bool _seatStoodOut(FloorPlan? before, String id) {
+  final seat = before?.seats.where((s) => s.id == id).firstOrNull;
+  final desk = before?.desks.where((d) => d.id == seat?.deskId).firstOrNull;
+  return seat != null && desk != null && !desk.rect.containsRect(seat.footprint);
 }
 
 /// Resize edges being dragged. Empty set = move.

@@ -329,6 +329,8 @@ You want someone to share ownership with you, or to take over if you leave.
 
 You want to price your plans: what a month costs for each share of the days, and what an extra half-day costs.
 
+**Without places**, the page asks for one amount instead: **Monthly fee**, what a member pays each month. There are no shares and no subscription levels. **Day packages** and the price of an extra half-day are there only where places are booked. A business that already has several bands keeps its table.
+
 <p><img src="images/user-money-billing-fee-bands--bands.en.jpg" width="280"></p>
 
 **Steps**
@@ -336,7 +338,7 @@ You want to price your plans: what a month costs for each share of the days, and
 1. Open [Billing](app:/billing) from the menu.
 2. Under **Fee bands**, the table shows each band's range, monthly fee and overage. Tap a band to set its **To %**, **Monthly fee** and **Overage** beside the table, then tap **Apply**.
 3. Tap **Add band** to split the last band. To remove a band, open it and tap **Remove band**.
-4. Choose the **VAT rate** the tariff is taxed at. It is saved with the page.
+4. If you charge VAT, choose the **VAT rate** the tariff is taxed at. It is saved with the page. A business that is not registered for VAT is asked for no rate anywhere.
 5. Tap **Save** to store the bands.
 
 **Good to know**
@@ -380,6 +382,7 @@ You want to choose which percentages you offer when you give someone a plan.
 
 **Good to know**
 
+- A business without places, where everybody pays the same, has no levels: it sets one [Monthly fee](help:user.money.billing.fee-bands).
 - The levels you pick are the ones offered in a member's [Subscription](help:user.members.subscription).
 - To remove a level you added, open it and tap **Remove level**.
 
@@ -412,6 +415,7 @@ You want to sell blocks of days to members who run out of their allowance.
 
 **Good to know**
 
+- **Day packages** is there only where places are booked.
 - Members whose policy is **Require buying a package** buy these when their days run out.
 - A package that has been sold keeps its price, days and rate. To change them, switch it off and add a new one.
 
@@ -429,7 +433,7 @@ You want to add a block of days to your price list.
 **Steps**
 
 1. In [Billing](app:/billing), under **Day packages**, tap **Add package**. Type the name, the days and the price.
-2. Choose its **VAT rate**.
+2. If you charge VAT, choose its **VAT rate**.
 3. Tap **Add package** to add it.
 
 **Good to know**

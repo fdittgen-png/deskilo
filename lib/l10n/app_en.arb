@@ -10406,6 +10406,10 @@
   "@billingOnColumn": {
     "description": "#4689 the pricing page at the desk"
   },
+  "billingOneFeeHint": "What a member pays each month.",
+  "@billingOneFeeHint": {
+    "description": "Line under the one monthly fee of a business that books no places and asks everybody the same"
+  },
   "billingPackageDays": "Days",
   "@billingPackageDays": {
     "description": "Label of the new-package day-count field"
@@ -12679,6 +12683,10 @@
   "@businessKindConsentTitle": {
     "description": "#3550 the heading over features in beta that are switched on only when ticked"
   },
+  "businessKindDescAssociation": "A club, an association or a cooperative with members who pay a fee and a board that decides.",
+  "@businessKindDescAssociation": {
+    "description": "The line under the name of the business kind Association"
+  },
   "businessKindDescCoworking": "Members book seats, desks and rooms on a floor plan.",
   "@businessKindDescCoworking": {
     "description": "#3550 the one-line description of the business kind 'coworking'"
@@ -12776,6 +12784,10 @@
   "businessKindMoreTitle": "It is also… (optional)",
   "@businessKindMoreTitle": {
     "description": "#3550 the optional further kinds below the primary one"
+  },
+  "businessKindNameAssociation": "Association",
+  "@businessKindNameAssociation": {
+    "description": "The business kind of a club, an association or a cooperative: its name"
   },
   "businessKindNameCoworking": "Coworking space",
   "@businessKindNameCoworking": {
@@ -20339,6 +20351,10 @@
   "discoveryKindAll": "All kinds",
   "@discoveryKindAll": {
     "description": "#3554 Discover: the chip that shows businesses of every kind; also the way back from a kind with no result"
+  },
+  "discoveryKindAssociations": "Associations",
+  "@discoveryKindAssociations": {
+    "description": "The chip in Discover that narrows to associations (plural)"
   },
   "discoveryKindCoworking": "Coworking",
   "@discoveryKindCoworking": {
@@ -29003,6 +29019,24 @@
   "@financesYourCredit": {
     "description": "#3599 Me › Finances, the summary of the Outstanding tab: the heading above what businesses still hold for me, per currency — credit notes not used yet, beyond what I owe the business that issued them."
   },
+  "firstPlanFee": "{amount} a month",
+  "@firstPlanFee": {
+    "description": "the one plan of a business with one fee for everybody: its price a month; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "firstPlanFeeVat": "{amount} a month incl. VAT",
+  "@firstPlanFeeVat": {
+    "description": "the one plan of a business with one fee for everybody: its price a month, tax included; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "firstPlanHelper": "The person starts with this plan. You can change it later.",
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"
@@ -31656,6 +31690,10 @@
         "type": "String"
       }
     }
+  },
+  "houseNotRegistered": "This business is not registered for VAT: nothing to set here.",
+  "@houseNotRegistered": {
+    "description": "The house's first task: instead of the line about tax rates, where somebody said that the business is not registered for VAT."
   },
   "houseOwnFeeBands": "The fee bands",
   "@houseOwnFeeBands": {
@@ -39470,7 +39508,7 @@
       }
     }
   },
-  "libraryCounts": "{levels, plural, one{1 level} other{{levels} levels}} · {desks, plural, one{1 desk} other{{desks} desks}} · {seats, plural, one{1 seat} other{{seats} seats}}",
+  "libraryCounts": "{levels, plural, one{1 floor} other{{levels} floors}}, {desks, plural, one{1 desk} other{{desks} desks}}, {seats, plural, one{1 seat} other{{seats} seats}}",
   "@libraryCounts": {
     "description": "Shown as the line under a title in onboarding screen (workspace), and 1 other place. Placeholders: {levels} (int), {desks} (int), {seats} (int).",
     "placeholders": {
@@ -39611,6 +39649,10 @@
   "libraryNeverSites": "Sites and their addresses",
   "@libraryNeverSites": {
     "description": "Template publish flow (#1280): libraryNeverSites"
+  },
+  "libraryNoFloorPlan": "Without a floor plan",
+  "@libraryNoFloorPlan": {
+    "description": "Shown in place of the floors, desks and seats of a template that holds no floor plan."
   },
   "libraryNotSupported": "This template cannot be applied here.",
   "@libraryNotSupported": {
@@ -47007,6 +47049,19 @@
   "@officeSupplementLabel": {
     "description": "Bill line: sum of whole-office reservation prices this period (0057)"
   },
+  "onboardingChange": "Change",
+  "@onboardingChange": {
+    "description": "Leads back to the screen of a row on the last screen"
+  },
+  "onboardingChangeNamed": "Change: {what}",
+  "@onboardingChangeNamed": {
+    "description": "What a screen reader says of Change; what is the name of the screen",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
   "onboardingConfirmIntro": "This is what will be created:",
   "@onboardingConfirmIntro": {
     "description": "#1303 staged onboarding: onboardingConfirmIntro"
@@ -47047,6 +47102,43 @@
   "@onboardingJoinTab": {
     "description": "Segmented-button label switching onboarding to join mode"
   },
+  "onboardingKindMissing": "Choose what you do to go on.",
+  "@onboardingKindMissing": {
+    "description": "Next was pressed without a kind of business"
+  },
+  "onboardingKindsChanged": "The kinds of business were updated meanwhile and have been read again. Check what comes on, then create the workspace.",
+  "@onboardingKindsChanged": {
+    "description": "The creation was refused because a kind changed on the server; nothing was made"
+  },
+  "onboardingKindsUnread": "The kinds of business could not be read.",
+  "@onboardingKindsUnread": {
+    "description": "The kinds of business did not load; a button reads them again"
+  },
+  "onboardingMoreKinds": "We also do …",
+  "@onboardingMoreKinds": {
+    "description": "Opens the further kinds of a new business"
+  },
+  "onboardingNoVat": "You charge no VAT",
+  "@onboardingNoVat": {
+    "description": "On the last screen of the creation"
+  },
+  "onboardingOrdersProjects": "Quotes, orders, projects",
+  "@onboardingOrdersProjects": {
+    "description": "Heading over the boxes for quotes, orders and projects"
+  },
+  "onboardingPlansLoading": "Loading the plans…",
+  "@onboardingPlansLoading": {
+    "description": "Spoken while the plans of the creation wizard load"
+  },
+  "onboardingRateBecomesUsual": "{rate} becomes your usual rate.",
+  "@onboardingRateBecomesUsual": {
+    "description": "Under a yes to being registered for VAT; rate is written with its percent sign",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "onboardingRetryAsSent": "Retry as sent",
   "@onboardingRetryAsSent": {
     "description": "#1636 onboarding_creation"
@@ -47079,11 +47171,29 @@
   "@onboardingShapeTestHint": {
     "description": "#1636 onboarding_creation"
   },
-  "onboardingStartEmpty": "Empty space",
+  "onboardingShowAllFunctions": "{count, plural, one{Show all (1)} other{Show all ({count})}}",
+  "@onboardingShowAllFunctions": {
+    "description": "Shows every function of a list",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingShowAllPlans": "{count, plural, one{Show all plans (1)} other{Show all plans ({count})}}",
+  "@onboardingShowAllPlans": {
+    "description": "Button under the first nine plans of the creation wizard; opens the rest in place",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingStartEmpty": "Empty plan",
   "@onboardingStartEmpty": {
     "description": "Shown as a title in onboarding screen (workspace), and 1 other place."
   },
-  "onboardingStartEmptyDesc": "Draw your own plan from a blank canvas.",
+  "onboardingStartEmptyDesc": "You draw your rooms and desks yourself, or add them later.",
   "@onboardingStartEmptyDesc": {
     "description": "Shown as the line under a title in template empty space (workspace)."
   },
@@ -47091,17 +47201,33 @@
   "@onboardingStartFrom": {
     "description": "Shown as a button or chip label in onboarding screen (workspace), and 2 other places."
   },
+  "onboardingStaysOff": "Stays off",
+  "@onboardingStaysOff": {
+    "description": "The functions a new business goes without"
+  },
   "onboardingStepConfirm": "Confirm",
   "@onboardingStepConfirm": {
     "description": "#1303 staged onboarding: onboardingStepConfirm"
+  },
+  "onboardingStepKind": "What do you do?",
+  "@onboardingStepKind": {
+    "description": "The screen of the kinds of business in the creation"
   },
   "onboardingStepName": "Name",
   "@onboardingStepName": {
     "description": "#1303 staged onboarding: onboardingStepName"
   },
+  "onboardingStepPlan": "Your plan",
+  "@onboardingStepPlan": {
+    "description": "The screen of the floor plans in the creation"
+  },
   "onboardingStepWhere": "Where",
   "@onboardingStepWhere": {
     "description": "#1303 staged onboarding: onboardingStepWhere"
+  },
+  "onboardingStepWork": "How do you work?",
+  "@onboardingStepWork": {
+    "description": "The screen of the questions about the way of working in the creation"
   },
   "onboardingSummaryBillingOff": "No real billing: documents are marked as a test.",
   "@onboardingSummaryBillingOff": {
@@ -47138,10 +47264,6 @@
       }
     }
   },
-  "onboardingTemplatesFailedEmpty": "The templates could not be loaded, so this space would start empty. Go back to try again.",
-  "@onboardingTemplatesFailedEmpty": {
-    "description": "#1660 library"
-  },
   "onboardingTitle": "Welcome to DesKilo",
   "@onboardingTitle": {
     "description": "App-bar title of the first-run onboarding screen"
@@ -47154,6 +47276,28 @@
   "@onboardingUseSuggested": {
     "description": "#1303 staged onboarding: onboardingUseSuggested"
   },
+  "onboardingUsualFor": "{kind, select, coworking{usual for a coworking space} studio{usual for a studio} practice{usual for a practice} salon{usual for a salon} freelancer{usual for a freelancer} shop{usual for a shop} service{usual for a service business} association{usual for an association} other{usual for your business}}",
+  "@onboardingUsualFor": {
+    "description": "Under an answer the person has not changed",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingUsualVatRate": "Your usual VAT rate: {rate}",
+  "@onboardingUsualVatRate": {
+    "description": "On the last screen of the creation; rate is written with its percent sign",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingWhoBuys": "Who buys from you",
+  "@onboardingWhoBuys": {
+    "description": "Heading over the boxes for members, invoices and the counter"
+  },
   "onboardingWithTwin": "Create the development and production pair",
   "@onboardingWithTwin": {
     "description": "#987/#989 environment pairs: onboardingWithTwin"
@@ -47161,6 +47305,10 @@
   "onboardingWithTwinHint": "Two workspaces with the same name: one to try things out, one that is real. You own both.",
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
+  },
+  "onboardingWorkIntro": "Filled in as usual for you. Change what is different.",
+  "@onboardingWorkIntro": {
+    "description": "Above the questions about the way of working"
   },
   "orderAddressRefused": "The goods are delivered, but the order has no delivery address. Choose one in the order, or another way to hand the goods over.",
   "@orderAddressRefused": {
@@ -73761,7 +73909,7 @@
   "@setupQuestionTracksPurchases": {
     "description": "#3485 setupQuestion: the label for case 'tracks_purchases'."
   },
-  "setupQuestionVatRegistered": "The business is registered for VAT",
+  "setupQuestionVatRegistered": "You charge VAT",
   "@setupQuestionVatRegistered": {
     "description": "#3485 setupQuestion: the label for case 'vat_registered'."
   },
@@ -73857,7 +74005,7 @@
   "@setupReasonTracksPurchases": {
     "description": "#3485 setupReason: the label for case 'tracks_purchases'."
   },
-  "setupReasonVatRegistered": "Because the business is registered for VAT",
+  "setupReasonVatRegistered": "Because you charge VAT",
   "@setupReasonVatRegistered": {
     "description": "#3485 setupReason: the label for case 'vat_registered'."
   },
@@ -83621,6 +83769,14 @@
   "@templateApplyConflict": {
     "description": "#1658 template_exact_apply"
   },
+  "templateAssociationFrDescription": "For a coworking association in France: half-days Monday to Friday, public holidays, fees at 50% and 100%, two carnets for those who pay no fee, the roles of the board and two floors ready to book.",
+  "@templateAssociationFrDescription": {
+    "description": "What the built-in plan of a French coworking association brings"
+  },
+  "templateAssociationFrName": "Coworking association (France)",
+  "@templateAssociationFrName": {
+    "description": "The name of the built-in plan of a French coworking association"
+  },
   "templateChangedSinceReview": "This template changed since you reviewed it. Nothing was applied; open it again to review the new version.",
   "@templateChangedSinceReview": {
     "description": "#1658 template_exact_apply"
@@ -83637,7 +83793,7 @@
   "@templateDetailSearch": {
     "description": "#1660 template_why_match"
   },
-  "templateDetails": "What it holds",
+  "templateDetails": "See what is in it",
   "@templateDetails": {
     "description": "#1660 template_why_match"
   },
@@ -83662,6 +83818,18 @@
   "templateNoMatch": "No template matches. Change the words, a tag or a requirement.",
   "@templateNoMatch": {
     "description": "#1660 template_why_match"
+  },
+  "templatePlanPictureLabel": "Plan of {name}: {contents}",
+  "@templatePlanPictureLabel": {
+    "description": "Spoken for the drawn plan of a template: its name and what it holds, as in 'A tiny space: 2 floors, 4 desks, 8 seats'",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "contents": {
+        "type": "String"
+      }
+    }
   },
   "templatePrefer": "Prefer: {capability}",
   "@templatePrefer": {
@@ -83743,6 +83911,14 @@
         "type": "int"
       }
     }
+  },
+  "templateTinyDescription": "Enough to book, scan and look around from the first minute.",
+  "@templateTinyDescription": {
+    "description": "What the smallest built-in plan is for, one line on its card"
+  },
+  "templateTinyName": "A tiny space",
+  "@templateTinyName": {
+    "description": "The name of the smallest built-in plan"
   },
   "templateValidatorsToChoose": "Choose who validates {types} in the validation settings; those rules were left as they were.",
   "@templateValidatorsToChoose": {
@@ -90795,6 +90971,27 @@
   "@wizardStepIssue": {
     "description": "Shown as a text in wizard context (money)."
   },
+  "wizardStepNumber": "Step {number}",
+  "@wizardStepNumber": {
+    "description": "The place in a flow whose number of steps is not known yet. The number arrives formatted: a place in the row, not a count.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardStepNumberOf": "Step {number} of {total}",
+  "@wizardStepNumberOf": {
+    "description": "The place in a flow of several steps. Both numbers arrive formatted: places in the row, not counts.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "wizardStepOpen": "open now",
   "@wizardStepOpen": {
     "description": "Said by a screen reader after the name and the place of the step of a wizard that is on the screen."
@@ -90819,6 +91016,18 @@
         "type": "String"
       },
       "total": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardStepPlaceSoFar": "{step}, step {number}",
+  "@wizardStepPlaceSoFar": {
+    "description": "What a screen reader says of a step while the number of steps is not known yet. The number arrives formatted: a place in the row, not a count.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "number": {
         "type": "String"
       }
     }

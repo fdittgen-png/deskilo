@@ -8,6 +8,24 @@
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"
   },
+  "firstPlanFee": "{amount} a month",
+  "@firstPlanFee": {
+    "description": "the one plan of a business with one fee for everybody: its price a month; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "firstPlanFeeVat": "{amount} a month incl. VAT",
+  "@firstPlanFeeVat": {
+    "description": "the one plan of a business with one fee for everybody: its price a month, tax included; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "planLevelMonth": "{share} · {amount} a month",
   "@planLevelMonth": {
     "description": "a plan level with its share and its price a month; amount arrives formatted",

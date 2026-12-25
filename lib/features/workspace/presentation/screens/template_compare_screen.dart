@@ -17,6 +17,7 @@ import '../../application/template_compare.dart';
 import '../../domain/template_capabilities.dart';
 import '../../domain/template_inspection.dart';
 import '../../domain/workspace_template.dart';
+import '../template_words.dart';
 import '../widgets/workbook_export_dialog.dart';
 import '../workbook_labels.dart';
 
@@ -207,7 +208,7 @@ class _TemplateCompareScreenState extends ConsumerState<TemplateCompareScreen> {
     key: ValueKey(key),
     expanded: true,
     value: value,
-    items: [for (var i = 0; i < widget.templates.length; i++) (i, widget.templates[i].name)],
+    items: [for (var i = 0; i < widget.templates.length; i++) (i, templateName(context.l10n, widget.templates[i]))],
     onChanged: onChanged,
   );
 
@@ -223,7 +224,7 @@ class _TemplateCompareScreenState extends ConsumerState<TemplateCompareScreen> {
           Expanded(
             flex: 2,
             child: Text(
-              widget.templates[c].name,
+              templateName(context.l10n, widget.templates[c]),
               style: Theme.of(context).textTheme.titleSmall,
               overflow: TextOverflow.ellipsis,
             ),

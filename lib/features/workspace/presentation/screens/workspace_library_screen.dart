@@ -23,6 +23,7 @@ import '../../../../core/ui/open_modal.dart';
 import '../../domain/template_inspection.dart';
 import '../../domain/workspace_template.dart';
 import '../../providers/workspace_providers.dart';
+import '../template_words.dart';
 import '../widgets/save_template_sheet.dart';
 import '../widgets/template_apply_sheet.dart';
 import '../widgets/template_gallery.dart';
@@ -158,7 +159,7 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
           context: context,
           builder: (ctx) => AlertDialog(
             title: Text(l10n.libraryDelete),
-            content: Text(l10n.libraryDeleteConfirm(t.name)),
+            content: Text(l10n.libraryDeleteConfirm(templateName(l10n, t))),
             actions: [
               TextButton(
                   key: ValueKey('workspace-library-text-button-${action.name}'),

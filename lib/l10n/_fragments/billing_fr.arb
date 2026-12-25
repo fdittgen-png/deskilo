@@ -5,6 +5,7 @@
   "billingBandFrom": "dès {from}",
   "billingBandTo": "Jusqu'à %",
   "billingBandFee": "Tarif mensuel",
+  "billingOneFeeHint": "Ce qu’un membre paie chaque mois.",
   "billingBandOverage": "Dépassement",
   "billingAddBand": "Ajouter un palier",
   "billingRemoveBand": "Supprimer le palier",
