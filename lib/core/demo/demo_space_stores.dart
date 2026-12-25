@@ -59,6 +59,7 @@ import 'seed/demo_room_seed.dart';
 import 'seed/demo_session_seed.dart' show demoStudioDaliaSupplier, demoStudioEmilSupplier;
 import 'seed/demo_shop_seed.dart' show seedShopBillingCustomers;
 import 'seed/demo_studio_fees.dart' show seedStudioFeeBill;
+import 'seed/demo_studio_history_money.dart' show demoStudioHistoryOf;
 import 'seed/demo_trade_city_seed.dart';
 import 'seed/demo_valuation_seed.dart';
 
@@ -151,7 +152,7 @@ DemoSpaceStores _storesOf(DemoFixture fixture, DemoSpaceKey key) =>
       DemoSpaceKey.freelancer => _freelancer(fixture),
       DemoSpaceKey.shop => _shop(fixture), // #4954
       // #4352 -- the supplier Emil's own studio is, whom his engagement names
-      DemoSpaceKey.studio => _withPurchases(fixture, key, seed: (bought) => seedStudioFeeBill(bought, fixture.seededAt))
+      DemoSpaceKey.studio => _withPurchases(fixture, key, seed: (bought) => seedStudioFeeBill(bought, demoStudioHistoryOf(fixture.space(key).money)!))
         ..buying.suppliers.suppliers.addAll([demoStudioEmilSupplier, demoStudioDaliaSupplier]),
       DemoSpaceKey.pilates => _withPurchases(
         fixture,
