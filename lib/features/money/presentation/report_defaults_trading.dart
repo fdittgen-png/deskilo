@@ -35,7 +35,7 @@ ReportBands purchaseOrderBands(AppLocalizations l10n) {
     body:
         '{% for line in lines %}{{ line.label }} · {{ line.qty }} × '
         '{{ line.unit_price }} | {{ line.amount }}\n{% endfor %}'
-        '---\n${l10n.vatPdfNet} | {{ net_total }}\n'
+        '---\n{% if net_total != "" %}${l10n.vatPdfNet} | {{ net_total }}\n{% endif %}'
         '{% if has_vat %}${l10n.vatPdfVat} | {{ vat_total }}\n{% endif %}'
         '= ${l10n.reportColTotal} | {{ total }}\n'
         '{% if note != "" %}\n{{ note }}\n{% endif %}',

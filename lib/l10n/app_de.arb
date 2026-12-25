@@ -12440,7 +12440,7 @@
   },
   "guideHostNotOnScreen": "Öffnen Sie die Seite des Schritts und folgen Sie den vorherigen Schritten, um dieses Bedienelement anzuzeigen.",
   "guideHostOpenLabel": "Öffnen Sie „{label}“.",
-  "guideHostOpenRecord": "{kind, select, absence{Öffnen Sie die gemeinte Abwesenheit.} bill{Öffnen Sie die gemeinte Rechnung.} booking{Öffnen Sie die gemeinte Buchung.} conversation{Öffnen Sie die gemeinte Unterhaltung.} count{Öffnen Sie die gemeinte Zählung.} customer{Öffnen Sie den gemeinten Kunden.} engagement{Öffnen Sie den gemeinten Auftrag.} invoice{Öffnen Sie die gemeinte Rechnung.} item{Öffnen Sie den gemeinten Artikel.} level{Öffnen Sie die gemeinte Etage.} member{Öffnen Sie das gemeinte Mitglied.} movement{Öffnen Sie die gemeinte Bewegung.} order{Öffnen Sie die gemeinte Bestellung.} organisation{Öffnen Sie die gemeinte Organisation.} place{Öffnen Sie den gemeinten Platz.} plan{Öffnen Sie den gemeinten Tarif.} project{Öffnen Sie das gemeinte Projekt.} purchaseOrder{Öffnen Sie die gemeinte Bestellung.} quote{Öffnen Sie das gemeinte Angebot.} report{Öffnen Sie den gemeinten Bericht.} request{Öffnen Sie die gemeinte Anfrage.} session{Öffnen Sie den gemeinten Termin.} step{Öffnen Sie den gemeinten Schritt.} supplier{Öffnen Sie den gemeinten Lieferanten.} till{Öffnen Sie die gemeinte Kasse.} vatReturn{Öffnen Sie die gemeinte Umsatzsteuererklärung.} other{Öffnen Sie den gemeinten Eintrag.}}",
+  "guideHostOpenRecord": "{kind, select, absence{Öffnen Sie die gemeinte Abwesenheit.} bill{Öffnen Sie die gemeinte Rechnung.} booking{Öffnen Sie die gemeinte Buchung.} conversation{Öffnen Sie die gemeinte Unterhaltung.} count{Öffnen Sie die gemeinte Zählung.} customer{Öffnen Sie den gemeinten Kunden.} engagement{Öffnen Sie den gemeinten Auftrag.} invoice{Öffnen Sie die gemeinte Rechnung.} item{Öffnen Sie den gemeinten Artikel.} level{Öffnen Sie die gemeinte Etage.} member{Öffnen Sie das gemeinte Mitglied.} movement{Öffnen Sie die gemeinte Bewegung.} order{Öffnen Sie die gemeinte Bestellung.} organisation{Öffnen Sie die gemeinte Organisation.} place{Öffnen Sie den gemeinten Platz.} plan{Öffnen Sie den gemeinten Tarif.} project{Öffnen Sie das gemeinte Projekt.} purchaseOrder{Öffnen Sie die gemeinte Bestellung.} quote{Öffnen Sie das gemeinte Angebot.} recurringCost{Öffnen Sie die gemeinten wiederkehrenden Kosten.} report{Öffnen Sie den gemeinten Bericht.} request{Öffnen Sie die gemeinte Anfrage.} session{Öffnen Sie den gemeinten Termin.} step{Öffnen Sie den gemeinten Schritt.} supplier{Öffnen Sie den gemeinten Lieferanten.} till{Öffnen Sie die gemeinte Kasse.} vatReturn{Öffnen Sie die gemeinte Umsatzsteuererklärung.} other{Öffnen Sie den gemeinten Eintrag.}}",
   "@guideHostOpenRecord": {
     "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
     "placeholders": {
@@ -12506,7 +12506,7 @@
   "guideHostUncertain": "Die Antwort kam nicht an. Prüfen Sie, ob es geklappt hat, bevor Sie es erneut versuchen.",
   "guideHostWaiting": "Auf das Ergebnis wird gewartet …",
   "guidePageUnnamed": "eine andere Seite",
-  "guideRecordKind": "{kind, select, absence{Abwesenheit} bill{Rechnung} booking{Buchung} conversation{Unterhaltung} count{Zählung} customer{Kunde} engagement{Auftrag} invoice{Rechnung} item{Artikel} level{Etage} member{Mitglied} movement{Bewegung} order{Bestellung} organisation{Organisation} place{Platz} plan{Tarif} project{Projekt} purchaseOrder{Bestellung} quote{Angebot} report{Bericht} request{Anfrage} session{Termin} step{Schritt} supplier{Lieferant} till{Kasse} vatReturn{Umsatzsteuererklärung} other{Eintrag}}",
+  "guideRecordKind": "{kind, select, absence{Abwesenheit} bill{Rechnung} booking{Buchung} conversation{Unterhaltung} count{Zählung} customer{Kunde} engagement{Auftrag} invoice{Rechnung} item{Artikel} level{Etage} member{Mitglied} movement{Bewegung} order{Bestellung} organisation{Organisation} place{Platz} plan{Tarif} project{Projekt} purchaseOrder{Bestellung} quote{Angebot} recurringCost{Wiederkehrende Kosten} report{Bericht} request{Anfrage} session{Termin} step{Schritt} supplier{Lieferant} till{Kasse} vatReturn{Umsatzsteuererklärung} other{Eintrag}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
     "placeholders": {
@@ -21946,6 +21946,9 @@
   "purchaseBillDateMissing": "Diese Rechnung hat noch kein Datum. Sie braucht das Datum, das auf dem Papier steht, bevor sie gesendet werden kann.",
   "purchaseBillEditTitle": "Lieferantenrechnung bearbeiten",
   "purchaseBillForOrder": "Bestellung {reference}",
+  "purchaseBillForPeriod": "Für {period}, erwartet am {day}",
+  "purchaseBillForPeriodDrop": "Diesem Termin nicht zuordnen",
+  "purchaseBillForPeriodHint": "Nach dem Speichern geht die Rechnung zur Freigabe und wird diesem Termin zugeordnet.",
   "purchaseBillLinesKept": "Ihre eingegebenen Zeilen stehen weiter neben denen der Bestellung. Entfernen Sie, was doppelt berechnet würde.",
   "@purchaseBillLinesKept": {
     "description": "The form of a supplier's bill"
@@ -21958,10 +21961,14 @@
   "purchaseBillNoCategory": "Keine Kategorie",
   "purchaseBillNoDraft": "Diese Rechnung wurde inzwischen eingereicht und ist kein Entwurf mehr. Ihre Eingaben wurden nicht gespeichert.",
   "purchaseBillNoOrder": "Keine Bestellung",
+  "purchaseBillNotMatched": "Die Rechnung ist gespeichert, wurde ihrem Termin aber nicht zugeordnet: Von selbst wird nur eine Rechnung mit einer Zeile vom Lieferanten des Vertrags zugeordnet. Ist die Rechnung noch ein Entwurf, senden Sie sie zur Freigabe. Öffnen Sie dann den Vertrag und wählen Sie die Rechnung bei ihrem Termin.",
   "purchaseBillOptional": "{label} (optional)",
   "purchaseBillOrder": "Bestellung",
   "purchaseBillOrderHint": "Die Bestellung, die diese Rechnung abrechnet: ihre Beträge werden übernommen und bleiben änderbar",
+  "purchaseBillPaidByBank": "Bezahlt am {day}, durch die Bank",
   "purchaseBillReadFailed": "Der Entwurf konnte nicht gelesen werden. Es wurde nichts geändert; versuchen Sie es noch einmal.",
+  "purchaseBillReceivedOn": "Eingegangen am",
+  "purchaseBillSameDate": "Die Rechnung hat dasselbe Datum",
   "purchaseBillSectionAccounting": "Buchhaltung",
   "purchaseBillSectionAmount": "Betrag und Steuer",
   "purchaseBillSectionDescription": "Beschreibung und Artikel",
@@ -21982,6 +21989,7 @@
       }
     }
   },
+  "purchaseBillUndatedHint": "Ohne ihr Datum bleibt die Rechnung ein Entwurf. Sie braucht das Datum, bevor sie gesendet wird.",
   "purchaseBillVatLine": "USt. {rate} · {tax} · abziehbar {deductible}",
   "@purchaseBillVatLine": {
     "description": "The form of a supplier's bill",
@@ -22050,6 +22058,7 @@
   "purchaseOrderColumnInStock": "Im Lager",
   "purchaseOrderColumnOrdered": "Bestellt",
   "purchaseOrderColumnPrice": "Preis vor MwSt.",
+  "purchaseOrderColumnPriceWithTax": "Preis inkl. Steuer",
   "purchaseOrderColumnReceived": "Erhalten",
   "purchaseOrderColumnTotal": "Summe vor MwSt.",
   "purchaseOrderDescription": "Was bestellt wird",
@@ -23304,6 +23313,51 @@
   "recordsTotalOfSelection": "Summe der Auswahl",
   "recordsTotalOfShown": "Summe der angezeigten Zeilen",
   "recordsTryAgain": "Erneut versuchen",
+  "recurringCostAllMatched": "Jeder bisherige Termin von {title} hat schon seine Rechnung.",
+  "recurringCostAmountRefused": "Geben Sie einen Betrag über null ein, der vom jetzigen Preis abweicht.",
+  "recurringCostAnotherOne": "Ein anderer",
+  "recurringCostColNext": "Nächster Termin",
+  "recurringCostColWhat": "Wofür",
+  "recurringCostComesBack": "Das kommt regelmäßig wieder",
+  "recurringCostEnd": "Beenden",
+  "recurringCostEndHint": "Was nach dem letzten Tag erwartet wird, entfällt. Termine mit zugeordneter Rechnung bleiben.",
+  "recurringCostEndReason": "Grund (freiwillig)",
+  "recurringCostEndSaved": "Der letzte Tag ist gespeichert.",
+  "recurringCostEndTitle": "Wiederkehrende Kosten beenden",
+  "recurringCostEndedChip": "Beendet",
+  "recurringCostEndedOn": "Beendet am {day}",
+  "recurringCostEndsDay": "An einem Tag",
+  "recurringCostEndsLabel": "Ende",
+  "recurringCostEndsNever": "Wenn Sie es beenden",
+  "recurringCostEndsOn": "Endet am {day}",
+  "recurringCostEndsTimes": "Nach einer Anzahl von Malen",
+  "recurringCostFromRefused": "Ein Termin an oder nach diesem Tag ist schon einer Rechnung zugeordnet oder hat einen eigenen Preis. Wählen Sie einen späteren Tag.",
+  "recurringCostMatchFirst": "Dieser Lieferant hat schon einen laufenden Vertrag. Gehört das zu ihm?",
+  "recurringCostMatchTo": "{title}, {amount} zuordnen",
+  "recurringCostNew": "Neue wiederkehrende Kosten",
+  "recurringCostNewPrice": "Neuer Preis",
+  "recurringCostNewPriceCounts": "Der neue Preis gilt ab dem Termin vom {day}.",
+  "recurringCostNewPriceFrom": "Gilt ab",
+  "recurringCostNext": "Nächster Termin am {day}",
+  "recurringCostNoPeriodLeft": "Ab diesem Tag wird nichts mehr erwartet.",
+  "recurringCostNotSaved": "Das konnte nicht gespeichert werden. Ihre Eingaben sind noch da: Versuchen Sie es erneut.",
+  "recurringCostPastPeriods": "{count, plural, one{Nach dem Speichern wird ein vergangener Termin erwartet: {first}.} other{Nach dem Speichern werden {count} vergangene Termine erwartet: {first} bis {last}.}}",
+  "recurringCostPeriodsUnread": "Die Termine dieses Vertrags konnten nicht gelesen werden. Versuchen Sie es noch einmal.",
+  "recurringCostPriceFrom": "{amount} ab {day}",
+  "recurringCostPriceSave": "Neuen Preis speichern",
+  "recurringCostPriceSaved": "Der neue Preis gilt ab {day}.",
+  "recurringCostPrices": "Preise",
+  "recurringCostReasonTooLong": "{max, plural, one{Höchstens ein Zeichen.} other{Höchstens {max} Zeichen.}}",
+  "recurringCostRefused": "Dieser Vertrag kann hier nicht geändert werden. Es wurde nichts geändert.",
+  "recurringCostRunning": "Läuft",
+  "recurringCostRunningUnread": "Die laufenden Verträge konnten nicht gelesen werden. Versuchen Sie es noch einmal.",
+  "recurringCostSamePriceLive": "Ein anderer laufender Vertrag dieses Lieferanten hat schon diesen Betrag und Rhythmus.",
+  "recurringCostSince": "Seit {day}",
+  "recurringCostTimesLabel": "Anzahl",
+  "recurringCostsIntro": "Tragen Sie hier ein, was das Unternehmen seinen Lieferanten regelmäßig zahlt, etwa das Internet oder eine Versicherung, und sehen Sie, was jeweils erwartet wird.",
+  "recurringCostsOff": "Um einzutragen, was das Unternehmen regelmäßig zahlt, schalten Sie „{feature}“ ein.",
+  "recurringCostsRentElsewhere": "Mieten stehen nicht hier. Sie finden sie unter „{lease}“ und bei den gemieteten Räumen.",
+  "recurringCostsTitle": "Wiederkehrende Kosten",
   "refFacetPerson": "Person",
   "refFacetStatus": "Status",
   "refFacetType": "Art",
@@ -26669,6 +26723,7 @@
   "searchWordsActionNewPurchase": "ausgabe, beleg, eingangsrechnung",
   "searchWordsActionNewPurchaseOrder": "einkaufen, nachbestellen, ware",
   "searchWordsActionNewQuote": "offerte, kostenvoranschlag, preisvorschlag",
+  "searchWordsActionNewRecurringCost": "abo, internet, telefon, versicherung, vertrag",
   "searchWordsActionNewSupplier": "kreditor, verkäufer, händler",
   "searchWordsFunctionAccountingBook": "steuerberater, hauptbuch",
   "searchWordsFunctionAccountingExportProfiles": "buchhalter, fec",
@@ -26696,6 +26751,7 @@
   "searchWordsFunctionPurchaseOrders": "einkaufen, einkauf, nachbestellen",
   "searchWordsFunctionRoleManagement": "rechte, berechtigungen, wer darf",
   "searchWordsFunctionSalesOrders": "auftragsbestätigung, bestellung, vorbestellung",
+  "searchWordsFunctionScheduledExpenses": "abo, internet, telefon, versicherung, wiederkehrende rechnung",
   "searchWordsFunctionSessionAppointments": "behandlung, beratung, sprechstunde",
   "searchWordsFunctionSessionPasses": "zehnerkarte, mehrfachkarte, guthaben",
   "searchWordsFunctionSessionRoomHire": "raum mieten, kursraum, studio mieten",
@@ -31553,6 +31609,15 @@
       "price": {
         "type": "String"
       },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingPriceWithTax": "Preis inkl. Steuer je {unit}",
+  "@stockMappingPriceWithTax": {
+    "description": "the price of a supplier article in a business that is not registered for VAT, tax included, for one of the unit it is bought in",
+    "placeholders": {
       "unit": {
         "type": "String"
       }

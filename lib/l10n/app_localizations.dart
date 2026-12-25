@@ -35055,7 +35055,7 @@ abstract class AppLocalizations {
   /// A guide step on the page of one record, while none is open; the kind comes from the page.
   ///
   /// In en, this message translates to:
-  /// **'Open the {kind, select, absence{absence} bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.'**
+  /// **'Open the {kind, select, absence{absence} bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} recurringCost{recurring cost} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.'**
   String guideHostOpenRecord(String kind);
 
   /// #1867 live guide host
@@ -35223,7 +35223,7 @@ abstract class AppLocalizations {
   /// The page of one record, named after the kind of record it shows.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, absence{Absence} bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}'**
+  /// **'{kind, select, absence{Absence} bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} recurringCost{Recurring cost} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}'**
   String guideRecordKind(String kind);
 
   /// The guides and their editor: guideSecondBody
@@ -63226,6 +63226,24 @@ abstract class AppLocalizations {
   /// **'Purchase order {reference}'**
   String purchaseBillForOrder(String reference);
 
+  /// In the form of a bill: the period of a contract it is for, as "Rent of January", and the day it was expected.
+  ///
+  /// In en, this message translates to:
+  /// **'For {period}, expected on {day}'**
+  String purchaseBillForPeriod(String period, String day);
+
+  /// Button beside the period: the bill is recorded without matching it.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not match to this period'**
+  String get purchaseBillForPeriodDrop;
+
+  /// Under the period: what follows the save.
+  ///
+  /// In en, this message translates to:
+  /// **'Once saved, the bill goes to approval and is matched to this period.'**
+  String get purchaseBillForPeriodHint;
+
   /// The form of a supplier's bill
   ///
   /// In en, this message translates to:
@@ -63262,6 +63280,12 @@ abstract class AppLocalizations {
   /// **'No order'**
   String get purchaseBillNoOrder;
 
+  /// Said after the save when the bill could not be matched to the period by itself.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is saved, but it was not matched to its period: only a bill with one line, from the supplier of the contract, is matched by itself. If the bill is still a draft, send it to approval. Then open the contract and choose the bill at its period.'**
+  String get purchaseBillNotMatched;
+
   /// #4065 — a field's label, marked as one that may stay empty.
   ///
   /// In en, this message translates to:
@@ -63280,11 +63304,29 @@ abstract class AppLocalizations {
   /// **'The order this bill charges: its amounts are taken and stay editable'**
   String get purchaseBillOrderHint;
 
+  /// In the form of a bill recorded from a debit: the day the bank paid it, as a fact.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on {day}, by the bank'**
+  String purchaseBillPaidByBank(String day);
+
   /// A saved draft bill could not be read to be edited or loaded again.
   ///
   /// In en, this message translates to:
   /// **'The draft could not be read. Nothing was changed; try again.'**
   String get purchaseBillReadFailed;
+
+  /// Date field: the day the bill came to the business. Asked when the bill has no date.
+  ///
+  /// In en, this message translates to:
+  /// **'Received on'**
+  String get purchaseBillReceivedOn;
+
+  /// Button beside the empty invoice date: the bill carries the day the bank paid it.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill has the same date'**
+  String get purchaseBillSameDate;
 
   /// #4065 — a heading of the supplier-bill form.
   ///
@@ -63321,6 +63363,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'At this rate the VAT is between {low} and {high}.'**
   String purchaseBillTaxRange(String low, String high);
+
+  /// Under an empty invoice date, when the bill is kept as a draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Without its date the bill stays a draft. It needs the date before it is sent.'**
+  String get purchaseBillUndatedHint;
 
   /// The form of a supplier's bill
   ///
@@ -63614,6 +63662,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Price before VAT'**
   String get purchaseOrderColumnPrice;
+
+  /// The price of one unit of an order in a business that is not registered for VAT: what it pays, tax included
+  ///
+  /// In en, this message translates to:
+  /// **'Price including tax'**
+  String get purchaseOrderColumnPriceWithTax;
 
   /// Column of an order's lines: the quantity accepted so far
   ///
@@ -67246,6 +67300,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get recordsTryAgain;
+
+  /// Said when the chosen contract has no period left without a bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Every period of {title} so far already has its bill.'**
+  String recurringCostAllMatched(String title);
+
+  /// Refusal under the amount of a new price.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above zero that differs from the price it has.'**
+  String get recurringCostAmountRefused;
+
+  /// Choice: none of the running contracts, go on to the form of a new one.
+  ///
+  /// In en, this message translates to:
+  /// **'Another one'**
+  String get recurringCostAnotherOne;
+
+  /// Column of the list: the day of the next expected period.
+  ///
+  /// In en, this message translates to:
+  /// **'Next expected'**
+  String get recurringCostColNext;
+
+  /// Column of the list: the title of the recurring cost.
+  ///
+  /// In en, this message translates to:
+  /// **'What for'**
+  String get recurringCostColWhat;
+
+  /// Button at a supplier, a bill and an open debit: opens the form of a recurring cost with the known facts filled in.
+  ///
+  /// In en, this message translates to:
+  /// **'This comes back regularly'**
+  String get recurringCostComesBack;
+
+  /// Button: ends a recurring cost.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get recurringCostEnd;
+
+  /// What ending does, said before it is confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'What is expected after the last day goes away. Periods matched to a bill stay.'**
+  String get recurringCostEndHint;
+
+  /// Field: why the recurring cost ends; may stay empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get recurringCostEndReason;
+
+  /// Confirmation of an end.
+  ///
+  /// In en, this message translates to:
+  /// **'The last day is saved.'**
+  String get recurringCostEndSaved;
+
+  /// Title of the form that ends a recurring cost.
+  ///
+  /// In en, this message translates to:
+  /// **'End this recurring cost'**
+  String get recurringCostEndTitle;
+
+  /// State and filter: the recurring cost has ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get recurringCostEndedChip;
+
+  /// State: the recurring cost ended on that day.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended on {day}'**
+  String recurringCostEndedOn(String day);
+
+  /// Choice of the end: a last day.
+  ///
+  /// In en, this message translates to:
+  /// **'On a day'**
+  String get recurringCostEndsDay;
+
+  /// Choice in the form: how the recurring cost ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get recurringCostEndsLabel;
+
+  /// Choice of the end: it goes on until somebody ends it.
+  ///
+  /// In en, this message translates to:
+  /// **'When you end it'**
+  String get recurringCostEndsNever;
+
+  /// State: the recurring cost still runs and its last day is known.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends on {day}'**
+  String recurringCostEndsOn(String day);
+
+  /// Choice of the end: a counted number of periods.
+  ///
+  /// In en, this message translates to:
+  /// **'After a number of times'**
+  String get recurringCostEndsTimes;
+
+  /// Refusal under the day of a new price.
+  ///
+  /// In en, this message translates to:
+  /// **'A period on or after this day is already matched to a bill or has its own price. Choose a later day.'**
+  String get recurringCostFromRefused;
+
+  /// Asked before the form of a new recurring cost opens for a supplier with a running contract.
+  ///
+  /// In en, this message translates to:
+  /// **'This supplier already has a running contract. Is this one of its bills?'**
+  String get recurringCostMatchFirst;
+
+  /// Choice: match to this running contract, named by its title; {amount} arrives formatted with its currency and rhythm.
+  ///
+  /// In en, this message translates to:
+  /// **'Match to {title}, {amount}'**
+  String recurringCostMatchTo(String title, String amount);
+
+  /// Button and form title: enters a cost the business pays regularly.
+  ///
+  /// In en, this message translates to:
+  /// **'New recurring cost'**
+  String get recurringCostNew;
+
+  /// Button and form title: gives a recurring cost another price from a day on.
+  ///
+  /// In en, this message translates to:
+  /// **'New price'**
+  String get recurringCostNewPrice;
+
+  /// Under the date: the first period that will have the new price.
+  ///
+  /// In en, this message translates to:
+  /// **'The new price counts from the period of {day}.'**
+  String recurringCostNewPriceCounts(String day);
+
+  /// Date field: the first day the new price counts from.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts from'**
+  String get recurringCostNewPriceFrom;
+
+  /// The day of the next expected period.
+  ///
+  /// In en, this message translates to:
+  /// **'Next expected on {day}'**
+  String recurringCostNext(String day);
+
+  /// Under the date of a new price: the contract ends before.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is expected any more from this day on.'**
+  String get recurringCostNoPeriodLeft;
+
+  /// Said when the server was not reached; the form stays open.
+  ///
+  /// In en, this message translates to:
+  /// **'This could not be saved. What you typed is still here: try again.'**
+  String get recurringCostNotSaved;
+
+  /// In the form before saving: how many periods up to today will be expected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One past period will be expected once you save: {first}.} other{{count} past periods will be expected once you save: {first} to {last}.}}'**
+  String recurringCostPastPeriods(int count, String first, String last);
+
+  /// Said when the periods of the chosen contract could not be read; nothing opened.
+  ///
+  /// In en, this message translates to:
+  /// **'The periods of this contract could not be read. Try again.'**
+  String get recurringCostPeriodsUnread;
+
+  /// One price and the first day it counts from; {amount} arrives formatted with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} from {day}'**
+  String recurringCostPriceFrom(String amount, String day);
+
+  /// Button that saves a new price.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the new price'**
+  String get recurringCostPriceSave;
+
+  /// Confirmation of a new price.
+  ///
+  /// In en, this message translates to:
+  /// **'The new price counts from {day}.'**
+  String recurringCostPriceSaved(String day);
+
+  /// Heading over the prices a recurring cost had.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices'**
+  String get recurringCostPrices;
+
+  /// Refusal under the reason of an end.
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, one{At most one character.} other{At most {max} characters.}}'**
+  String recurringCostReasonTooLong(int max);
+
+  /// Refusal of a new price or an end that is about no single field.
+  ///
+  /// In en, this message translates to:
+  /// **'This contract cannot be changed here. Nothing was changed.'**
+  String get recurringCostRefused;
+
+  /// State and filter: the recurring cost goes on.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get recurringCostRunning;
+
+  /// Said when the running contracts of the supplier could not be read; nothing opened.
+  ///
+  /// In en, this message translates to:
+  /// **'The running contracts could not be read. Try again.'**
+  String get recurringCostRunningUnread;
+
+  /// Refusal under the amount of a new price: it would repeat another contract.
+  ///
+  /// In en, this message translates to:
+  /// **'Another running contract of this supplier already has this amount and rhythm.'**
+  String get recurringCostSamePriceLive;
+
+  /// The first day of the recurring cost.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {day}'**
+  String recurringCostSince(String day);
+
+  /// Field shown after the choice "After a number of times": how many times the cost comes back.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of times'**
+  String get recurringCostTimesLabel;
+
+  /// Said on the page while it lists nothing: what the page is for.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter here what the business pays its suppliers regularly, such as the internet or an insurance, and see what is expected each period.'**
+  String get recurringCostsIntro;
+
+  /// Shown to an owner among the purchases while the function is off. {feature} is the name of the function.
+  ///
+  /// In en, this message translates to:
+  /// **'To enter what the business pays regularly, switch on \"{feature}\".'**
+  String recurringCostsOff(String feature);
+
+  /// Under the list when the business rents: where the rents are. {lease} is the name of the lease page.
+  ///
+  /// In en, this message translates to:
+  /// **'Rents are not listed here. You find them under \"{lease}\" and with the rented rooms.'**
+  String recurringCostsRentElsewhere(String lease);
+
+  /// Name of the page, of its menu entry and of its button: what the business pays its suppliers again and again.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring costs'**
+  String get recurringCostsTitle;
 
   /// Shown as the text in note record choices (workspace), and 1 other place.
   ///
@@ -74853,6 +75177,12 @@ abstract class AppLocalizations {
   /// **'offer, estimate, proposal'**
   String get searchWordsActionNewQuote;
 
+  /// Everyday words that find the action that enters a recurring cost of the business.
+  ///
+  /// In en, this message translates to:
+  /// **'subscription, internet, phone, insurance, contract'**
+  String get searchWordsActionNewRecurringCost;
+
   /// never shown: everyday words, separated by commas, that lead the search to the action "New supplier"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -75014,6 +75344,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'order confirmation'**
   String get searchWordsFunctionSalesOrders;
+
+  /// Everyday words that find the function of recurring costs.
+  ///
+  /// In en, this message translates to:
+  /// **'subscription, internet, phone, insurance, recurring bill'**
+  String get searchWordsFunctionScheduledExpenses;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Appointments"; words a person would type, not a translation
   ///
@@ -90660,6 +90996,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{price} per {unit}'**
   String stockMappingPriceOf(String price, String unit);
+
+  /// the price of a supplier article in a business that is not registered for VAT, tax included, for one of the unit it is bought in
+  ///
+  /// In en, this message translates to:
+  /// **'Price including tax per {unit}'**
+  String stockMappingPriceWithTax(String unit);
 
   /// the button under a supplier article that is not to be bought any more
   ///

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What a purchase order comes to as it is typed: the number of its lines, the total before VAT, the VAT and the total. Beside the
-// form on a wide page, after the fields on a narrow one.
+// What a purchase order comes to as it is typed: the number of its lines, the total before VAT, the VAT and the total; the
+// total alone where no line has a rate to pick. Beside the form on a wide page, after the fields on a narrow one.
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/format_controller.dart';
@@ -42,9 +42,11 @@ class PurchaseOrderTotals extends StatelessWidget {
           const FormGap.small(),
           Text(l10n.purchaseOrderSummaryLines(draft.lines.length)),
           const FormGap.small(),
-          row(l10n.purchaseOrderSummaryNet, draft.netCents, texts.bodyLarge),
-          row(l10n.purchaseOrderSummaryVat, draft.vatCents, texts.bodyLarge),
-          const Divider(),
+          if (form.asksAnyVat) ...[
+            row(l10n.purchaseOrderSummaryNet, draft.netCents, texts.bodyLarge),
+            row(l10n.purchaseOrderSummaryVat, draft.vatCents, texts.bodyLarge),
+            const Divider(),
+          ],
           row(l10n.purchasesTotal, draft.totalCents, texts.titleMedium),
         ],
       );

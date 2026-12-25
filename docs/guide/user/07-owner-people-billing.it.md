@@ -645,7 +645,7 @@ Paga qualcosa che si ripresenta, come internet o l'elettricità. La descrive una
 - Una nuova programmazione è **In attesa di validazione** finché i validatori non la confermano, poi **Attiva**. Può anche finire **Rifiutata** o **Terminata**.
 - Ogni scadenza Le viene poi presentata prima di essere conteggiata: la confermi all'importo convalidato, oppure a un altro importo con una spiegazione, che viene convalidata di nuovo.
 - Tocchi **Termina questa programmazione** per fermarne una. Quelle concluse sono elencate sotto **Terminate e rifiutate**.
-- Una fattura che l'azienda ha pagato con un addebito bancario, una volta approvata, offre **Questo torna ogni mese** nel suo dettaglio: apre questo modulo con **L'azienda paga il fornitore** scelto e il fornitore, l'importo e il giorno proposti, ogni mese da un mese dopo l'addebito. L'offerta non compare più non appena quel fornitore ha un contratto di quell'importo.
+- Se può registrare le fatture dei fornitori, il modulo chiede **Chi paga**. **Lo anticipo e mi viene rimborsato** è la programmazione descritta qui. **L'azienda paga il fornitore** crea invece un contratto dell'azienda, che nessuno convalida e le cui fatture vengono approvate: veda [Costi ricorrenti](help:user.money.purchases.recurring).
 - La funzione deve essere attiva in [Funzionalità](help:user.features.switch).
 
 **Vedi anche:** [Regole di convalida](help:user.validation.overview)

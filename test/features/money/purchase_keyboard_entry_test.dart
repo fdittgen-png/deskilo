@@ -140,7 +140,7 @@ void main() {
     expect(find.byKey(const ValueKey('purchase-save')), findsNothing);
   });
 
-  testWidgets('the invoice date starts today, and an empty one is said at its field', (tester) async {
+  testWidgets('the invoice date starts today, and without it the bill is kept as a draft with the day it came in', (tester) async {
     tester.view.physicalSize = const Size(1440, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -151,6 +151,7 @@ void main() {
         overrides: [
           purchaseRepositoryProvider.overrideWithValue(repo),
           clockProvider.overrideWithValue(FixedClock(today)),
+          vatRatesProvider.overrideWith((ref) async => billRates), // the bill is complete but for its date
         ],
         child: const MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -175,9 +176,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('purchase-save')));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(repo.saved, isNull);
-    final l10n = AppLocalizations.of(tester.element(invoice))!;
-    expect(find.descendant(of: invoice, matching: find.text(l10n.dateFieldRequired)), findsOneWidget);
+    final kept = repo.saved! as PurchaseBillDraft;
+    expect((kept.originalDate, kept.receivedOn), (null, today));
   });
 
   testWidgets('an unreadable date or amount keeps the dialog, saying why', (

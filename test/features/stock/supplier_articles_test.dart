@@ -123,6 +123,13 @@ void main() {
       expect(find.text(_en.stockMappingPrice('piece')), findsOneWidget);
     });
 
+    testWidgets('is what the business pays, and named so, where it charges no VAT', (tester) async {
+      await openArticles(tester, RecordedArticles(), chargesVat: false);
+      await tapArticle(tester, 'stock-mapping-demo-map-1');
+      expect(find.text('Price including tax per box'), findsOneWidget);
+      expect(find.text(_en.stockMappingPrice('box')), findsNothing);
+    });
+
     testWidgets('and "Other currency" are as high as a finger needs', (tester) async {
       await openArticles(tester, RecordedArticles());
       await tapArticle(tester, 'stock-mapping-add');

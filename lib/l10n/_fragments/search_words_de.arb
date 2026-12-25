@@ -77,6 +77,8 @@
   "searchWordsActionNewQuote": "offerte, kostenvoranschlag, preisvorschlag",
   "searchWordsActionNewOrder": "verkauf, bestellung",
   "searchWordsActionNewPurchase": "ausgabe, beleg, eingangsrechnung",
+  "searchWordsActionNewRecurringCost": "abo, internet, telefon, versicherung, vertrag",
+  "searchWordsFunctionScheduledExpenses": "abo, internet, telefon, versicherung, wiederkehrende rechnung",
   "searchWordsActionNewPurchaseOrder": "einkaufen, nachbestellen, ware",
   "searchWordsActionNewCustomer": "klient, auftraggeber, käufer",
   "searchWordsActionNewSupplier": "kreditor, verkäufer, händler",

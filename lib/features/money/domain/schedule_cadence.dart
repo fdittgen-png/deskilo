@@ -118,6 +118,39 @@ List<DateTime> scheduleFirstDates({
   return dates;
 }
 
+/// What a rhythm is made of: its first day, its interval, and what stops it.
+typedef ScheduleRhythm = ({DateTime startsOn, ScheduleUnit unit, int every, int? repeatCount, DateTime? endsOn});
+
+/// Periods that are due already: how many, the first and the last of them.
+typedef PastPeriods = ({int count, DateTime first, DateTime last});
+
+/// The periods of [rhythm] up to and with [today], which a contract of the business is written with when it is saved;
+/// null when none is due yet.
+PastPeriods? schedulePastPeriods(ScheduleRhythm rhythm, {required DateTime today}) {
+  final count = _periodsUntil(rhythm, today);
+  return count < 1 ? null : (count: count, first: _dueOf(rhythm, 0), last: _dueOf(rhythm, count - 1));
+}
+
+/// The first [count] due dates of [rhythm] later than [today]; fewer when it stops before.
+List<DateTime> scheduleDatesAfter(ScheduleRhythm rhythm, {required DateTime today, int count = 3}) {
+  final from = _periodsUntil(rhythm, today);
+  final left = [for (var k = from; k < from + count; k++) if (rhythm.repeatCount == null || k < rhythm.repeatCount!) _dueOf(rhythm, k)];
+  final last = rhythm.endsOn;
+  return [for (final due in left) if (last == null || !due.isAfter(last)) due];
+}
+
+/// How many periods of [rhythm] are due up to and with [day].
+int _periodsUntil(ScheduleRhythm rhythm, DateTime day) {
+  final (:startsOn, :unit, :every, :repeatCount, :endsOn) = rhythm;
+  final last = endsOn != null && endsOn.isBefore(day) ? endsOn : day;
+  final due = scheduleIndexOn(anchor: startsOn, unit: unit, every: every, from: DateTime(last.year, last.month, last.day + 1));
+  return repeatCount != null && repeatCount < due ? repeatCount : due;
+}
+
+/// The [k]-th due date of [rhythm].
+DateTime _dueOf(ScheduleRhythm rhythm, int k) =>
+    scheduleDueOn(anchor: rhythm.startsOn, unit: rhythm.unit, every: rhythm.every, k: k);
+
 /// [due] moved by [months], its day kept or brought back to the last day of a shorter month (Postgres's
 /// `date + interval 'n month'`).
 DateTime _plusMonths(DateTime due, int months) {

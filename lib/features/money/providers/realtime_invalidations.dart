@@ -8,10 +8,12 @@ import 'bank_statement_providers.dart';
 import 'billing_customer_providers.dart';
 import 'customer_order_providers.dart';
 import 'customer_quote_providers.dart';
+import 'expense_schedule_providers.dart';
 import 'goods_delivery_providers.dart';
 import 'money_providers.dart';
 import 'month_bills_provider.dart';
 import 'pickable_units_provider.dart';
+import 'premises_lease_providers.dart';
 import 'purchase_approval_provider.dart';
 import 'purchase_order_providers.dart';
 import 'purchase_providers.dart';
@@ -77,6 +79,8 @@ final moneyInvalidations = [
   ),
   // The tables below are not on the change feed: they serve this app's own writes (savedTo).
   InvalidationContribution(const ['suppliers'], [suppliersProvider, supplierReviewsProvider, supplierBankHistoryProvider]),
+  // A contract of the business shows its price, its state and its periods with the bills matched to them.
+  InvalidationContribution(const ['expense_schedules'], [expenseSchedulesProvider, leaseCommitmentsProvider]),
   // What a supplier asks for an item and the units it is bought in stand in its articles.
   InvalidationContribution(const ['supplier_item_mappings'], [supplierItemTermsProvider, itemOrderUnitsProvider]),
   // A bill changes what is owed, what waits for a decision and what an order has been billed.
