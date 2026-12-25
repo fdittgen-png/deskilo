@@ -886,6 +886,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get acctKindAcquisitionTax => 'Impuesto sobre adquisiciones';
 
   @override
+  String get acctKindBankCost => 'Gasto de un movimiento bancario';
+
+  @override
+  String get acctKindBankIncome => 'Ingreso de un movimiento bancario';
+
+  @override
   String get acctKindCreditNote => 'Factura rectificativa';
 
   @override
@@ -9058,6 +9064,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get bookRoleMappedUnreadable =>
       'Asignado a una cuenta que esta versión de la aplicación no puede leer.';
+
+  @override
+  String get bookRoleOtherIncome => 'Otros ingresos';
 
   @override
   String get bookRolePrepayments => 'Gastos anticipados';
@@ -18351,6 +18360,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get expenseCategoryBadVatRate => 'Introduzca un tipo entre 0 y 100.';
 
   @override
+  String get expenseCategoryBankCharges => 'Comisiones bancarias';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Integrada';
 
   @override
@@ -18971,6 +18983,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get exportSheetNameAssetValuationRows => 'Líneas de valoración';
+
+  @override
+  String get exportSheetNameBankLineEntries => 'Gastos e ingresos bancarios';
 
   @override
   String get exportSheetNameBookAccounts => 'Plan de cuentas';

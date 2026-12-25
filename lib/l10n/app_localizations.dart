@@ -1520,6 +1520,18 @@ abstract class AppLocalizations {
   /// **'Acquisition tax'**
   String get acctKindAcquisitionTax;
 
+  /// Accounting: the posting kind of a cost booked from a movement of the bank, without a bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost from a bank movement'**
+  String get acctKindBankCost;
+
+  /// Accounting: the posting kind of an income booked from a movement of the bank, without an invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Income from a bank movement'**
+  String get acctKindBankIncome;
+
   /// #2370 Transfers list: the kind of document event a line carried.
   ///
   /// In en, this message translates to:
@@ -13449,6 +13461,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mapped to an account this version of the app cannot read.'**
   String get bookRoleMappedUnreadable;
+
+  /// Accounting: the booking role of an income without an invoice, such as the interest of the bank.
+  ///
+  /// In en, this message translates to:
+  /// **'Other income'**
+  String get bookRoleOtherIncome;
 
   /// #2573 posting role of a purchase line that is not an operating cost
   ///
@@ -27859,6 +27877,12 @@ abstract class AppLocalizations {
   /// **'Enter a rate between 0 and 100.'**
   String get expenseCategoryBadVatRate;
 
+  /// Expense category option: what the bank takes for the account and for payments
+  ///
+  /// In en, this message translates to:
+  /// **'Bank charges'**
+  String get expenseCategoryBankCharges;
+
   /// #4512 expense categories: expenseCategoryBuiltInMark
   ///
   /// In en, this message translates to:
@@ -29016,6 +29040,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Asset valuation lines'**
   String get exportSheetNameAssetValuationRows;
+
+  /// exportSheetName: the label for case 'bank_line_entries'.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank costs and income'**
+  String get exportSheetNameBankLineEntries;
 
   /// #3485 exportSheetName: the label for case 'book_accounts'.
   ///

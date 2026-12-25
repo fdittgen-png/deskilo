@@ -9,7 +9,7 @@
 -- allocate nothing. Only manageBilling may edit, a stale revision is
 -- refused, a request id replays, and no edit touches a member's ledger.
 begin;
-select plan(17);
+select plan(18);
 
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
 select ('00000000-0000-4000-8000-0000025821'||suffix)::uuid,'00000000-0000-0000-0000-000000000000',
@@ -164,6 +164,25 @@ select pg_temp.save('a1', null, 0, jsonb_build_object(
   'weights', pg_temp.offices(1, 1, 1)));
 select is((pg_temp.march() ->> 'conflicting_lines')::int, 1, 'two rules claiming one line conflict');
 select is(pg_temp.march() ->> 'unallocated_minor', '10001', 'and allocate nothing');
+
+-- A cost booked from the bank counts in the cost figure and in the allocation alike.
+reset role;
+do $bank$
+declare st uuid; l uuid;
+begin
+  insert into public.bank_statements (workspace_id, format, account, currency, source_sha256, period_from, period_to)
+  values (pg_temp.u('b1'), 'camt053', 'FR7630006000011234567890189', 'EUR', repeat('b', 64), '2026-03-01', '2026-03-31') returning id into st;
+  insert into public.bank_statement_lines (statement_id, workspace_id, account, position, booking_date, value_date, amount_cents, currency, transaction_id, reference, line_hash)
+  values (st, pg_temp.u('b1'), 'FR7630006000011234567890189', 1, '2026-03-20', '2026-03-20', -1890, 'EUR', 'F1', '', repeat('b', 64)) returning id into l;
+  insert into public.bank_line_entries (workspace_id, line_id, direction, amount_cents, category_id, category, net_cents, entry_day, request_id, actor_member_id)
+  select pg_temp.u('b1'), l, 'cost', 1890, c.id, 'bank_charges', 1890, '2026-03-20', gen_random_uuid(), pg_temp.u('c1')
+    from public.expense_categories c where c.workspace_id = pg_temp.u('b1') and c.code = 'bank_charges';
+end
+$bank$;
+set local role authenticated;
+select is(jsonb_build_array(pg_temp.march() -> 'operating_costs_minor', pg_temp.march() -> 'unallocated_minor',
+    pg_temp.call(pg_temp.u('a1'), format('select public.kpi_costs_summary(%L, %L, %L)', pg_temp.u('b1'), '2026-03', '2026-03')) -> 'operating_costs_minor'),
+  '["12391", "11891", "12391"]'::jsonb, 'a bank charge is in the cost figure and in the allocation, which agree');
 
 select is((select count(*) from public.ledger_entries where workspace_id = pg_temp.u('b1'))::text,
   current_setting('t.ledger'), 'no rule edit wrote to a member''s ledger');

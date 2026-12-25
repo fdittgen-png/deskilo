@@ -879,6 +879,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acctKindAcquisitionTax => 'Acquisition tax';
 
   @override
+  String get acctKindBankCost => 'Cost from a bank movement';
+
+  @override
+  String get acctKindBankIncome => 'Income from a bank movement';
+
+  @override
   String get acctKindCreditNote => 'Credit note';
 
   @override
@@ -9001,6 +9007,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bookRoleMappedUnreadable =>
       'Mapped to an account this version of the app cannot read.';
+
+  @override
+  String get bookRoleOtherIncome => 'Other income';
 
   @override
   String get bookRolePrepayments => 'Prepaid expenses';
@@ -18229,6 +18238,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseCategoryBadVatRate => 'Enter a rate between 0 and 100.';
 
   @override
+  String get expenseCategoryBankCharges => 'Bank charges';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Built in';
 
   @override
@@ -18844,6 +18856,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportSheetNameAssetValuationRows => 'Asset valuation lines';
+
+  @override
+  String get exportSheetNameBankLineEntries => 'Bank costs and income';
 
   @override
   String get exportSheetNameBookAccounts => 'Chart of accounts';

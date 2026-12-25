@@ -886,6 +886,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get acctKindAcquisitionTax => 'Bezugsteuer';
 
   @override
+  String get acctKindBankCost => 'Kosten aus einer Bankbewegung';
+
+  @override
+  String get acctKindBankIncome => 'Ertrag aus einer Bankbewegung';
+
+  @override
   String get acctKindCreditNote => 'Gutschrift';
 
   @override
@@ -9091,6 +9097,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get bookRoleMappedUnreadable =>
       'Einem Konto zugeordnet, das diese Version der App nicht lesen kann.';
+
+  @override
+  String get bookRoleOtherIncome => 'Übrige Erträge';
 
   @override
   String get bookRolePrepayments => 'Aktive Rechnungsabgrenzung';
@@ -18423,6 +18432,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Geben Sie einen Satz zwischen 0 und 100 ein.';
 
   @override
+  String get expenseCategoryBankCharges => 'Bankspesen';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Vorgegeben';
 
   @override
@@ -19044,6 +19056,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get exportSheetNameAssetValuationRows => 'Bewertungszeilen';
+
+  @override
+  String get exportSheetNameBankLineEntries => 'Bankkosten und -erträge';
 
   @override
   String get exportSheetNameBookAccounts => 'Kontenrahmen';

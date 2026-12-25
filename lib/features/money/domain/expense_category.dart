@@ -12,10 +12,11 @@ abstract final class BuiltInExpenseCategory {
   static const equipment = 'equipment';
   static const rent = 'rent';
   static const subscriptions = 'subscriptions';
+  static const bankCharges = 'bank_charges';
   static const scheduled = 'scheduled';
 
   /// All of them, in the order a new business shows them.
-  static const codes = [coffee, supplies, equipment, rent, subscriptions, 'other', scheduled];
+  static const codes = [coffee, supplies, equipment, rent, subscriptions, bankCharges, 'other', scheduled];
 }
 
 /// One category of a business.
