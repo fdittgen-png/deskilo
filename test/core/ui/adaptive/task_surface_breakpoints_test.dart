@@ -35,10 +35,10 @@ void _window(WidgetTester tester, double width) {
 }
 
 /// The container a task of [size] takes in a window of [width]: a sheet on a phone, a dialog on a tablet, a dialog
-/// (short) or a side panel (standard) from expanded on.
+/// (short) or a side panel (standard) from expanded on; beside its list a side panel from the tablet on.
 Finder _expected(TaskSize size, double width) => switch (WindowClass.ofWidth(width)) {
   WindowClass.compact => _sheet,
-  WindowClass.medium => _dialog,
+  WindowClass.medium => size == TaskSize.beside ? _panel : _dialog,
   _ => size == TaskSize.short ? _dialog : _panel,
 };
 
@@ -97,7 +97,7 @@ void main() {
   group('one pixel either side of each edge', () {
     for (final edge in _edges) {
       for (final width in [edge - 1, edge]) {
-        for (final size in [TaskSize.short, TaskSize.standard]) {
+        for (final size in [TaskSize.short, TaskSize.standard, TaskSize.beside]) {
           testWidgets('${size.name} at ${width.toInt()}', (tester) async {
             _window(tester, width);
             await _open(tester, size);

@@ -285,6 +285,43 @@ class SupabaseBankStatementRepository implements BankStatementRepository {
   });
 
   @override
+  Future<BankLineStatus?> bookLine(
+    String lineId, {
+    required String note,
+    required String requestId,
+    String? categoryId,
+    String? vatRateId,
+    int? feeCents,
+  }) => _status('book_bank_line_v1', {
+    'p_line_id': lineId,
+    'p_category_id': categoryId,
+    'p_vat_rate_id': vatRateId,
+    'p_note': note,
+    'p_request_id': requestId,
+    'p_fee_cents': feeCents,
+  });
+
+  @override
+  Future<BankLineStatus?> unbookLine(
+    String lineId, {
+    required String reason,
+    required String requestId,
+    String? entryId,
+  }) => _status('unbook_bank_line_v1', {
+    'p_line_id': lineId,
+    'p_reason': reason,
+    'p_request_id': requestId,
+    'p_entry_id': entryId,
+  });
+
+  @override
+  Future<Map<String, BankLastTime>> fetchLastTime(String statementId) async {
+    final rows = await _client.rpc<Object?>('bank_line_last_time_v1', params: {'p_statement_id': statementId});
+    final known = [for (final row in rows is List ? rows : const <Object?>[]) ?BankLastTime.fromJson(row)];
+    return {for (final last in known) last.lineId: last};
+  }
+
+  @override
   Future<BankLineStatus?> setAside(
     String lineId, {
     required BankSetAsideKind kind,

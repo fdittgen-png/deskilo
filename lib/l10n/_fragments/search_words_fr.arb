@@ -51,7 +51,7 @@
   "searchWordsFunctionCounterReceipts": "boutique, magasin, vendre, caisse enregistreuse",
   "searchWordsFunctionCounterTillSessions": "fermer la caisse, compter la caisse, fin de journée",
   "searchWordsFunctionBillingCustomers": "carnet, répertoire, fichier client",
-  "searchWordsFunctionBankImport": "compte bancaire, virement",
+  "searchWordsFunctionBankImport": "compte bancaire, virement, frais bancaires, commission bancaire, agios, frais de carte, terminal de paiement, intérêts, à éclaircir, paiement non identifié",
   "searchWordsFunctionAccountingBook": "grand livre, expert-comptable",
   "searchWordsFunctionAccountingExportProfiles": "expert-comptable, comptabilité, fec",
   "searchWordsFunctionSessionPasses": "carnet, dix cours, forfait, crédits",

@@ -110,7 +110,7 @@
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
-  "biContributionNotProfit": "Pas un bénéfice : ni amortissements, ni salaires, ni frais bancaires n'y figurent.",
+  "biContributionNotProfit": "Pas un bénéfice : ni amortissements ni salaires n'y figurent, et les frais bancaires seulement si vous les avez enregistrés.",
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },

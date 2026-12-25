@@ -16,6 +16,7 @@ import 'package:deskilo/features/money/application/bank_import_commands.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
 import 'package:deskilo/features/money/domain/bank/reconciliation_report.dart';
+import 'package:deskilo/features/money/domain/expense_category.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_line_close_dialogs.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_lines_sheet.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
@@ -228,6 +229,9 @@ void main() {
     testWidgets('money in is the suggested payout\'s arrival, then is reopened', (tester) async {
       await pump(tester);
       await tapLine(tester, 1);
+      await tester.tap(find.byKey(const ValueKey('bank-not-invoice')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
       await tester.tap(find.byKey(const ValueKey('bank-match-as-payout')));
       await tester.pumpAndSettle();
       expect(find.textContaining('nothing is recorded here'), findsOneWidget);
@@ -248,10 +252,13 @@ void main() {
       expect((await lineAt(1)).status, BankLineStatus.open);
     });
 
-    testWidgets('money out is set aside as a bank fee; "other" asks for a note', (tester) async {
+    testWidgets('money out is set aside as private; "other" asks for a note', (tester) async {
       await pump(tester);
       await tapLine(tester, 3);
-      await tester.tap(find.byKey(const ValueKey('bank-out-set-aside')));
+      await tester.tap(find.byKey(const ValueKey('bank-not-invoice')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.byKey(const ValueKey('bank-match-set-aside')));
       await tester.pumpAndSettle();
       expect(find.textContaining('Nothing is recorded: no expense'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('bank-set-aside-kind')));
@@ -263,12 +270,38 @@ void main() {
       expect(find.text('Say what this movement is.'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('bank-set-aside-kind')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Bank fee').last);
+      expect(find.text('Bank fee'), findsNothing, reason: 'a charge of the bank is a cost');
+      await tester.tap(find.text('Private').last);
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('bank-set-aside-confirm')));
       await tester.pumpAndSettle();
-      expect((await lineAt(3)).setAside?.kind, BankSetAsideKind.bankFee);
-      expect(find.textContaining('Set aside: Bank fee'), findsOneWidget);
+      expect((await lineAt(3)).setAside?.kind, BankSetAsideKind.private);
+      expect(find.textContaining('Set aside: Private'), findsOneWidget);
+    });
+
+    testWidgets('a movement put to clarify stays in the list with its note', (tester) async {
+      await pump(tester);
+      await tapLine(tester, 3);
+      await tester.tap(find.byKey(const ValueKey('bank-not-invoice')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.byKey(const ValueKey('bank-match-set-aside')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.enterText(find.byKey(const ValueKey('bank-set-aside-note')), 'whose card?');
+      await tester.tap(find.byKey(const ValueKey('bank-set-aside-confirm')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect((await lineAt(3)).isToDo, isTrue);
+      expect(find.textContaining('To clarify: whose card?'), findsOneWidget);
+    });
+
+    testWidgets('a movement booked as a cost says its category, never an invoice', (tester) async {
+      const charges = ExpenseCategory(
+        id: 'c1', code: 'bank_charges', label: '', sortOrder: 1, builtIn: true, retired: false);
+      bank.seedCost((await lineAt(3)).id, charges);
+      await pump(tester);
+      expect(find.textContaining('Booked as Bank charges'), findsOneWidget);
     });
 
     testWidgets('a line set aside is reopened only by the right of its direction', (tester) async {
@@ -283,6 +316,9 @@ void main() {
       await pump(tester);
       await bank.linkPayout((await lineAt(2)).id, payoutId: 'p1', requestId: 'elsewhere');
       await tapLine(tester, 1);
+      await tester.tap(find.byKey(const ValueKey('bank-not-invoice')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
       await tester.tap(find.byKey(const ValueKey('bank-match-as-payout')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('bank-payout-confirm')));
@@ -337,7 +373,7 @@ void main() {
       await tester.enterText(find.byKey(const ValueKey('bank-set-aside-note')), ' October fee ');
       await tester.tap(find.byKey(const ValueKey('bank-set-aside-confirm')));
       await tester.pumpAndSettle();
-      expect(answers, [(kind: BankSetAsideKind.bankFee, note: 'October fee')]);
+      expect(answers, [(kind: BankSetAsideKind.toClarify, note: 'October fee')]);
     });
   });
 }

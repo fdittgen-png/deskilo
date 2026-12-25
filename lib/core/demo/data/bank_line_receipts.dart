@@ -120,25 +120,29 @@ mixin DemoBankLineReceipts implements BankStatementRepository {
   /// The amount of the ledger entry [id]; null when the ledger has none.
   int? _amountOf(String id) => money.ledger.where((e) => e.id == id).firstOrNull?.amountCents;
 
-  /// Whether [line] is spread: its first payment is less than the movement, so what is left is nobody's credit.
+  /// Whether [line] is spread: its first payment is less than the movement, or an entry stands beside it, so what is
+  /// left is nobody's credit.
   bool isSpread(StoredBankLine line) {
+    if (line.isMoneyIn && line.booked.entries.isNotEmpty) return true;
     final first = receiptsOf(line).firstOrNull;
     final amount = first == null ? null : _amountOf(first);
     return line.isMoneyIn && amount != null && amount < line.amountCents;
   }
 
-  /// What no customer's payment took of [line]: it is free for anybody.
+  /// What neither a customer's payment nor an income took of [line], with the fee the bank kept: it is free for
+  /// anybody.
   int leftOnLine(StoredBankLine line) {
     if (!line.isMoneyIn) return 0;
     final receipts = receiptsOf(line);
+    final whole = line.amountCents - line.booked.takenCents;
     if (receipts.isEmpty) {
       if (line.status != BankLineStatus.open) return 0;
       final int refunded = line.supplierMoney.refunds.fold(0, (sum, r) => sum + r.amountCents);
-      return line.amountCents - refunded;
+      return whole - refunded;
     }
     if (!isSpread(line)) return 0;
     final int taken = receipts.fold(0, (sum, id) => sum + (_amountOf(id) ?? 0));
-    return taken < line.amountCents ? line.amountCents - taken : 0;
+    return taken < whole ? whole - taken : 0;
   }
 
   /// Where a movement with payments stands: pending while a part of any of them waits, matched once the parts of all
@@ -147,12 +151,22 @@ mixin DemoBankLineReceipts implements BankStatementRepository {
     final parts = [for (final id in receiptsOf(line)) ...demoPartsOf(money, id)];
     if (parts.any((p) => p.row.pending)) return BankLineStatus.pending;
     final paid = parts.fold(0, (sum, p) => sum + p.row.paidCents);
-    return paid >= line.amountCents ? BankLineStatus.matched : BankLineStatus.recorded;
+    return paid >= line.amountCents - line.booked.takenCents ? BankLineStatus.matched : BankLineStatus.recorded;
   }
 
-  /// [line] with the status its payments give it now: a decision on a part changes it without a word to the bank.
-  StoredBankLine withStanding(StoredBankLine line) =>
-      paymentsByLine.containsKey(line.id) ? line.copyWith(status: standingOf(line)) : line;
+  /// [line] with the status its payments and entries give it now: a decision on a part changes it without a word to the
+  /// bank. The reason to wait is told of an open movement alone.
+  StoredBankLine withStanding(StoredBankLine line) {
+    final booked = line.isMoneyIn && line.booked.entries.isNotEmpty;
+    final now = paymentsByLine.containsKey(line.id) || (booked && receiptsOf(line).isNotEmpty)
+        ? line.copyWith(status: standingOf(line))
+        : booked && line.status == BankLineStatus.open && leftOnLine(line) <= 0
+        ? line.copyWith(status: BankLineStatus.matched)
+        : line;
+    return now.status == BankLineStatus.open || now.booked.toClarify == null
+        ? now
+        : now.copyWith(booked: now.booked.waitingFor(null));
+  }
 
   /// [line] with where its money went: the parts of its payments and of the credits those made, what of them all is
   /// still credit, and what is free on the movement.
@@ -307,15 +321,17 @@ mixin DemoBankLineReceipts implements BankStatementRepository {
 
   /// Takes back those of [payments], whose parts were just undone or refused, that pay nothing any more, so their
   /// amount is free on the spread movement [lineId]. Another payment that pays nothing stays: it is a credit for a
-  /// reason of its own. Does nothing on a movement recorded whole for one customer.
+  /// reason of its own, and so does the payment a customer declared: it is theirs whatever it pays. Does nothing on a
+  /// movement recorded whole for one customer.
   void takeBackIdle(String lineId, Iterable<String> payments, String reason, String requestId) {
     final line = lineOf(lineId);
     if (!isSpread(line)) return;
     final receipts = receiptsOf(line);
+    final declared = line.declaredPayment == null ? null : _whereNow(line.declaredPayment!.id);
     final idle = [
       // the first payment last, so that the ones that go never take its place
       for (final id in [...receipts.skip(1), receipts.first])
-        if (payments.contains(id) && demoPartsOf(money, id).isEmpty) id,
+        if (payments.contains(id) && id != declared && demoPartsOf(money, id).isEmpty) id,
     ]..forEach(_requireIdle);
     for (final id in idle) {
       _forget(lineId, id, reason, '$requestId/$id/back');

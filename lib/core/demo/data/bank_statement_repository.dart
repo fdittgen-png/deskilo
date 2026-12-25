@@ -5,16 +5,17 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
-import '../../../features/money/domain/bank/bank_records.dart';
 import '../../../features/money/domain/bank/bank_statement.dart';
 import '../../codes/dk_code.dart';
 import 'bank_accounts_and_returns.dart';
 import 'bank_line_ends.dart';
+import 'bank_line_entries.dart';
 import 'bank_line_receipts.dart';
 import 'bank_line_split.dart';
 import 'bank_statement_demo_seed.dart' show DemoBankLinePairs;
 import 'bank_supplier_refunds.dart';
 import 'bank_unmatch_in.dart';
+import 'demo_bank_domain.dart';
 import 'demo_money.dart';
 
 // #4496 -- the Demo's bank accounts are seeded with its statements.
@@ -30,7 +31,8 @@ export 'bank_accounts_and_returns.dart' show FakeBankAccountRepository, demoBank
 /// once, with a reason, giving the payment back to the candidates.
 class FakeBankStatementRepository
     with DemoBankLineParts, DemoBankLineEnds, DemoBankLineCloses, DemoBankLineLinks, DemoBankLinePairs,
-        DemoBankLineReturns, DemoBankLineExpected, DemoBankLineReceipts, DemoBankLineSplit, DemoBankSupplierRefunds
+        DemoBankLineReturns, DemoBankLineExpected, DemoBankLineReceipts, DemoBankLineSplit, DemoBankSupplierRefunds,
+        DemoBankLineEntries
     implements BankStatementRepository {
   FakeBankStatementRepository({required this.money, required this.today}) {
     money.onPartNotApproved = partNotApproved;
@@ -110,6 +112,11 @@ class FakeBankStatementRepository
       else
         // BK1 (#5204) -- a refund only for a movement that carries nothing yet.
         _withCandidates(l).copyWith(refundCandidates: l.payments.isEmpty ? refundCandidatesOf(l) : const []),
+  ];
+
+  /// The ids of the lines of [statementId], in their order.
+  List<String> allLinesOf(String statementId) => [
+    for (final l in _lines[statementId] ?? const <StoredBankLine>[]) l.id,
   ];
 
   @override

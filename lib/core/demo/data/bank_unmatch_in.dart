@@ -9,9 +9,9 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../features/events/domain/workspace_event.dart';
-import '../../../features/money/domain/bank/bank_records.dart';
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
+import 'demo_bank_domain.dart';
 import 'demo_money.dart';
 import 'money/demo_payment_apply.dart';
 
@@ -265,6 +265,7 @@ Never _reused() => throw _refusal(DkCode.dkg30, 'this request id was already use
 /// The commands of BK1 over the Demo's bank repository.
 mixin DemoBankLineLinks implements BankStatementRepository {
   DemoMoney get money;
+  Map<String, List<String>> get furtherPayments;
   StoredBankLine lineOf(String lineId);
   bool Function() get mayUnmatch;
   Iterable<StoredBankLine> get allLines;
@@ -364,7 +365,9 @@ mixin DemoBankLineLinks implements BankStatementRepository {
     if (line.status == BankLineStatus.review || line.status == BankLineStatus.duplicate) {
       throw _refusal(DkCode.dkb02, 'review this movement first');
     }
-    if (line.status != BankLineStatus.open) throw _refusal(DkCode.dkb01, 'this movement is not open');
+    if (line.status != BankLineStatus.open || line.booked.entries.isNotEmpty) {
+      throw _refusal(DkCode.dkb01, 'this movement is not open');
+    }
   }
 
   @override
@@ -399,6 +402,9 @@ mixin DemoBankLineLinks implements BankStatementRepository {
     }
     if (reason.trim().isEmpty) throw _refusal(DkCode.dkb02, 'state why the movement is detached');
     if (lineOf(lineId).declaredPayment == null) throw _refusal(DkCode.dkb01, 'this movement is attached to nothing');
+    if (furtherPayments[lineId]?.isNotEmpty ?? false) {
+      throw _refusal(DkCode.dkb04, 'another customer\'s payment stands beside this one: undo that first');
+    }
     unlinks[requestId] = (lineId: lineId, reason: reason.trim());
     return changeLine(lineId, (l) => l.copyWith(status: BankLineStatus.open, declared: (payment: null)));
   }
@@ -517,15 +523,17 @@ mixin DemoBankLineParts {
     return refreshParts(lineId);
   }
 
-  /// [lineId] as its payments make it: reconciled once nothing is left.
+  /// [lineId] as its payments and its cost make it: reconciled once nothing is left.
   BankLineStatus refreshParts(String lineId) {
     final parts = lineParts[lineId] ?? const <DemoLinePart>[];
     final line = lineOf(lineId);
-    final left = -line.amountCents - parts.fold<int>(0, (sum, p) => sum + p.payment.amountCents);
+    final paid = parts.fold<int>(0, (sum, p) => sum + p.payment.amountCents);
+    final left = -line.amountCents - line.booked.takenCents - paid;
+    final carries = parts.isNotEmpty || line.booked.entries.isNotEmpty;
     return changeLine(
       lineId,
       (l) => l.copyWith(
-        status: parts.isNotEmpty && left == 0 ? BankLineStatus.reconciled : BankLineStatus.open,
+        status: carries && left == 0 ? BankLineStatus.reconciled : BankLineStatus.open,
         billPayment: parts.firstOrNull?.payment.billPayment ?? false,
         outgoingCandidates: const [],
         billCandidates: const [],

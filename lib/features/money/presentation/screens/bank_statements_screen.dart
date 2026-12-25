@@ -37,6 +37,9 @@ const double _besideFrom = 840;
 /// movements, and the open invoices of the chosen one) beside the statements.
 const double _panesFrom = 1240;
 
+/// The narrowest page on which the movements, taking it alone, keep those two panes: a tablet held upright.
+const double _panesAloneFrom = 600;
+
 class BankStatementsScreen extends ConsumerStatefulWidget {
   const BankStatementsScreen({super.key});
 
@@ -107,8 +110,8 @@ class _BankStatementsScreenState extends ConsumerState<BankStatementsScreen> {
                     canMatch: canMatch,
                     canReconcile: canReconcile,
                     canRecordBill: canRecordBill,
-                    // content-fit: the movements' own two panes beside the statements
-                    panes: room.maxWidth >= _panesFrom,
+                    // content-fit: the movements' own two panes, alone or beside the statements
+                    panes: room.maxWidth >= (beside ? _panesFrom : _panesAloneFrom),
                     onClose: () => _choose(null),
                   );
             if (beside) {
