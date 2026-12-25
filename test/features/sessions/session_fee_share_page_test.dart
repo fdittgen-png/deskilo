@@ -9,7 +9,6 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/sessions/application/session_fee_commands.dart';
-import 'package:deskilo/features/sessions/domain/session_fee_worth.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
