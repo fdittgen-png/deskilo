@@ -32718,6 +32718,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meMeetingChange => 'Modifier la réunion';
 
   @override
+  String get meMeetingChangedMeanwhile =>
+      'Cette réunion a été modifiée sur un autre appareil depuis que vous l’avez ouverte. Rechargez-la, puis refaites votre modification.';
+
+  @override
   String get meMeetingDay => 'Jour';
 
   @override
@@ -32811,6 +32815,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get meMeetingPlace => 'Où';
+
+  @override
+  String get meMeetingReadAgain => 'Recharger';
 
   @override
   String get meMeetingSaveFailed =>

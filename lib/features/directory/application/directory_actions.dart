@@ -104,11 +104,4 @@ class AccountContactActions {
       repository.employment(member, employed: employed);
   Future<String?> conversationWith(String recipient) =>
       repository.conversationWith(recipient);
-  Future<String> send(String recipient, String body) {
-    final message = body.trim();
-    if (recipient.isEmpty || message.isEmpty || message.length > 4000) {
-      throw ArgumentError('invalid message');
-    }
-    return repository.send(recipient, message);
-  }
 }
