@@ -1,0 +1,7 @@
+# restates deliver_goods_v1 (1275, patched by 1283 and 1293) from its snapshot (supabase/schema/functions,
+# pg_get_functiondef of the replayed schema), which carries both patches (the stopped line, the one address); the change is
+# the picks, the day, the place and what a request is recognised by. pgTAP 859, 670, 726, 895 and 961 run it.
+deliver_goods_v1@1397
+# restates confirm_customer_order_v1 (1271 and its later patches) from the snapshot of the replayed schema; the change is
+# the frozen key line_tracking. pgTAP 859 and the order files run it.
+confirm_customer_order_v1@1397
