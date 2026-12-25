@@ -11,18 +11,17 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../workspace/domain/workspace_permission.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/billing_party_link.dart';
 import '../../providers/credit_providers.dart' show invoicingBusinessProvider;
 import '../../providers/linked_invoice_providers.dart';
+import '../screens/money_view_data.dart';
 import 'billing_party_link_texts.dart';
 import 'linked_delivery.dart';
 
 /// Where [invoice] stands with the business its customer is, that business's name, and the moment it was delivered. Null
 /// without the right to issue invoices, for a customer without a link, and on a server that delivers nothing.
-({LinkedStanding standing, String business, DateTime? deliveredAt})? watchLinkedStanding(WidgetRef ref, Invoice invoice) {
-  if (!ref.watch(myPermissionsProvider).contains(WorkspacePermission.issueInvoices)) return null;
+({LinkedStanding standing, String business, DateTime? deliveredAt})? _watchStanding(WidgetRef ref, Invoice invoice) {
+  if (!MoneyViewData.mayIssueInvoices(ref)) return null;
   // links or deliveries that cannot be read say nothing here: the page never claims "not delivered" on a guess
   final links = ref.watch(linkedCustomersProvider(invoice.workspaceId)).settled;
   final deliveries = ref.watch(linkedInvoiceDeliveriesProvider(invoice.workspaceId)).settled;
@@ -43,19 +42,19 @@ import 'linked_delivery.dart';
 
 /// Sends the invoice [invoiceId] to [business] and says what became of it; again under the same request while no answer
 /// came.
-Future<void> sendLinkedInvoice(BuildContext context, String invoiceId, String business) {
+Future<void> _sendInvoice(BuildContext context, String invoiceId, String business) {
   final sending = LinkedSending(context);
   return sending.send([sending.commands.parcelOf(invoiceId, business)]);
 }
 
 /// "Send to ..." for the More menu of [invoice], when it was issued before the link; nothing for any other.
 List<(String, String?, VoidCallback?)> linkedSendEntries(BuildContext context, WidgetRef ref, Invoice invoice) =>
-    switch (watchLinkedStanding(ref, invoice)) {
+    switch (_watchStanding(ref, invoice)) {
       (standing: LinkedStanding.older, :final business, deliveredAt: _) => [
         (
           'invoice-more-linked-send',
           context.l10n.linkedInvoiceSendTo(business),
-          () => sendLinkedInvoice(context, invoice.id, business),
+          () => _sendInvoice(context, invoice.id, business),
         ),
       ],
       _ => const [],
@@ -85,7 +84,7 @@ class _LinkedInvoiceStandingState extends ConsumerState<LinkedInvoiceStanding> {
   Future<void> _send(String business) async {
     if (_busy) return;
     setState(() => _busy = true);
-    final sending = sendLinkedInvoice(context, widget.invoice.id, business);
+    final sending = _sendInvoice(context, widget.invoice.id, business);
     widget.onSend?.call();
     await sending;
     if (mounted) setState(() => _busy = false);
@@ -98,7 +97,7 @@ class _LinkedInvoiceStandingState extends ConsumerState<LinkedInvoiceStanding> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final now = watchLinkedStanding(ref, widget.invoice);
+    final now = _watchStanding(ref, widget.invoice);
     if (now == null) return const SizedBox.shrink();
     final (:standing, :business, :deliveredAt) = now;
     final dayOf = ref.watch(invoicingBusinessProvider).dayOf;

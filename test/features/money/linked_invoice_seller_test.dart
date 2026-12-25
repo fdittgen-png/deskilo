@@ -3,6 +3,12 @@
 // What the seller sees of an invoice that goes straight to a linked business: the ticked line, the delivery after the
 // issue, and its result in words.
 import 'package:deskilo/core/demo/data/fake_billing_party_links.dart';
+import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/demo/demo_persona.dart';
+import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/core/demo/seed/demo_freelancer_seed.dart'
+    show demoBillingPartyLinks, demoLinkedInvoices;
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_month_flow.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_page.dart';
@@ -378,6 +384,26 @@ void main() {
         dayOf: (t) => DateTime(t.year, t.month, t.day),
       ),
       isNull,
+    );
+  });
+
+  test("the Demo has Kessler Conseil's invoice delivered to the practice, a customer linked to it", () async {
+    final fixture = DemoFixture.build()..becomePersona(DemoPersona.member);
+    final deliveries = await demoLinkedInvoices(
+      fixture,
+      workspaceId: () => demoFreelancerSpaceId,
+      now: () => fixture.seededAt,
+    ).deliveriesOf(demoFreelancerSpaceId);
+    final money = fixture.space(DemoSpaceKey.freelancer).money;
+    final invoice = (await money.invoiceQueries.fetchInvoices(demoFreelancerSpaceId)).singleWhere(
+      (i) => i.number == 'KC-2026-0003',
+    );
+    final links = confirmedLinks(await demoBillingPartyLinks(fixture).linksOf(demoFreelancerSpaceId));
+    expect(links[invoice.memberId]?.targetWorkspaceId, demoPracticeSpaceId);
+    expect(links[invoice.memberId]!.decidedAt!.isBefore(invoice.issuedAt), isTrue);
+    expect(
+      linkedStandingOf(invoice, links: links, deliveries: deliveries!, dayOf: (t) => DateTime(t.year, t.month, t.day)),
+      LinkedStanding.delivered,
     );
   });
 

@@ -475,6 +475,10 @@ class FakeLinkedInvoices implements LinkedInvoiceRepository {
 
   final Map<String, Map<String, DateTime>> _delivered = {};
 
+  /// Notes that the invoice [invoiceId] of [workspaceId] was delivered [at] that moment, before the visitor came.
+  void seedDelivered(String workspaceId, String invoiceId, DateTime at) =>
+      (_delivered[workspaceId] ??= {})[invoiceId] = at;
+
   @override
   Future<LinkedDeliveryState> deliver(String invoiceId, String requestId) async {
     final space = workspaceId();

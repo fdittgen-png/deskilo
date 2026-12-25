@@ -125,7 +125,7 @@ class LinkedDeliveryRun {
     if (customer != null) _choice.sent(customer, document: _document);
     final links = ref.read(linkedCustomersProvider(_workspaceId));
     // links that could not be read are no links here: the form showed no line, and the invoice is issued as ever
-    _links = links.hasError && !links.isLoading ? const {} : links.settled;
+    _links = links.settled ?? (links.isLoading ? null : const {});
     if (_links?.isNotEmpty ?? false) _sending.commands;
   }
 
