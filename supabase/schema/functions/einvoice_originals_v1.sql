@@ -15,7 +15,7 @@ begin
     from (select 'einvoice_deliveries' collate "C" as t, d.id, d.file_type as k from public.einvoice_deliveries d
            where d.workspace_id = p_workspace_id and d.source_bytes is not null
           union all
-          select 'einvoice_inbox' collate "C", i.id, 'xml' from public.einvoice_inbox i where i.workspace_id = p_workspace_id) o
+          select 'einvoice_inbox' collate "C", i.id, 'xml' from public.einvoice_inbox i where i.workspace_id = p_workspace_id and i.source_xml is not null) o
    where p_after_table is null or p_after_id is null or (o.t, o.id) > (p_after_table, p_after_id)
    order by o.t, o.id
    limit least(greatest(coalesce(p_limit, 500), 1), 1000);

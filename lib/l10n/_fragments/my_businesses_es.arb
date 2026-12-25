@@ -1,6 +1,5 @@
 {
   "@@locale": "es",
-  "myBusinessesFacePersonal": "Personal",
   "myBusinessesFaceBusinesses": "Mis negocios",
   "myBusinessesIntro": "Lo que cada uno de sus negocios aún tiene por cobrar. Los importes se llevan por negocio y por moneda: nunca se suman entre sí ni se compensan con lo que el negocio debe.",
   "myBusinessNothingOwed": "A este negocio no se le debe nada.",

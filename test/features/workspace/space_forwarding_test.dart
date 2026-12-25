@@ -80,15 +80,19 @@ pumpSpaceThread(
   return (messenger, calls, protection);
 }
 
+/// A finger holds the message, a mouse has its ⋯: either opens the message menu, whose last entry is the sheet (#3611).
+Future<void> openActions(WidgetTester tester, String id) async {
+  await tester.longPress(find.byKey(ValueKey('bubble-$id')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(ValueKey('bubble-menu-$id-actions')));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets('with forwarding on, a space message is forwarded as a '
       'member note into another conversation', (tester) async {
     final (messenger, _, _) = await pumpSpaceThread(tester);
-    await tester.tap(find.byKey(const ValueKey('bubble-actions-n1')));
-    await tester.pumpAndSettle();
-    // #3611 — the ⋯ opens the message menu; its last entry is the sheet.
-    await tester.tap(find.byKey(const ValueKey('bubble-menu-n1-actions')));
-    await tester.pumpAndSettle();
+    await openActions(tester, 'n1');
     await tester.tap(find.byKey(const ValueKey('message-action-forward')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('forward-target-c1')), findsNothing);
@@ -103,11 +107,7 @@ void main() {
   ) async {
     await pumpSpaceThread(tester, flags: const {'messageForwarding': false});
     expect(find.byKey(const ValueKey('bubble-n1')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('bubble-actions-n1')));
-    await tester.pumpAndSettle();
-    // #3611 — the ⋯ opens the message menu; its last entry is the sheet.
-    await tester.tap(find.byKey(const ValueKey('bubble-menu-n1-actions')));
-    await tester.pumpAndSettle();
+    await openActions(tester, 'n1');
     expect(find.byKey(const ValueKey('message-action-star')), findsOneWidget);
     expect(find.byKey(const ValueKey('message-action-forward')), findsNothing);
   });

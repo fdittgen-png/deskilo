@@ -8,10 +8,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/open_modal.dart';
 import '../domain/open_at_business.dart';
 import '../providers/open_at_business_provider.dart';
-import 'kit/me_tokens.dart';
 
 /// Asks [title] about the business [businessId]; true once the person confirmed. The buttons carry the keys
 /// `<id>-cancel` and `<id>-confirm`.

@@ -1,20 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #2553 -- My reservations: a person's own bookings on every workspace
-// host their account names (C2), in the window they chose, merged by
-// start, grouped by each workspace's own day, one more page at a time;
-// a host that fails is said beside the others with its own Try again. The
-// body of the personal data hub's reservations view; the hub mounts it.
+// Me › My data › Reservations: a person's own bookings on every host their account names, in the period they chose, each day
+// under its heading as in the list of the calendar, one more page at a time. Upcoming, Past (its own period, newest first)
+// and Cancelled follow the bookings' actual status, and one business can be shown alone. The guest visits, which need no
+// membership, stand before them as their own kind; the classes after them.
 //
-// C3: Upcoming, Past (its own period, newest first) and Cancelled by the
-// bookings' actual status; one source shown alone; each row's View, Check
-// in and Cancel go to the host the row was read from (my_reservation_card).
-//
-// C4: the guest visits, their own kind, in the tab and period they belong
-// to, beside the bookings and without any membership; the #2551 cards and,
-// on a wide window, a table; pull to read again, each host keeping what
-// it showed (stale) through an outage. A composition read for another
-// account is never shown.
+// A host that fails is said over the list with its own Try again and never hides the others; what it showed before stays,
+// and is said to be old. A composition read for another account is never shown.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -24,14 +16,15 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/session/session_source.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/refusal_text.dart';
-import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/empty_state.dart';
-import '../../../../core/ui/inline_banner.dart';
+import '../../../../core/ui/inline_banner.dart' show UnreadableRowsNotice;
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/me_kit/me_narrow.dart';
+import '../../../../core/ui/me_kit/me_page.dart';
+import '../../../../core/ui/me_kit/me_says.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../visits/domain/guest_participation.dart';
 import '../../../visits/presentation/my_visits_section.dart';
@@ -41,39 +34,158 @@ import '../../domain/my_reservations.dart';
 import '../../domain/my_reservations_composition.dart';
 import '../../providers/reservation_providers.dart';
 import 'my_reservation_card.dart';
-import 'my_reservations_layout.dart';
+import 'my_reservations_narrowing.dart';
 
-/// How far either way the period picker lets a person browse, in years:
-/// a navigation bound of the dialog, not a limit on what the host answers.
-const int _pickerYears = 10;
+/// #3634 -- what Me shows under a tab's place bookings: the classes.
+typedef MyReservationsBeside = ({
+  /// The businesses it has something from.
+  Map<MyReservationsBusiness, String> Function(WidgetRef ref, MyReservationsQuery query) businesses,
 
-/// #3634 -- what Me shows under a tab's place bookings (the classes); [orElse] when the places hold nothing either.
-typedef MyReservationsBeside = Widget Function(
-    MyReservationsQuery query, MyReservationsTab tab, String? source, Widget? orElse);
+  /// Its part of a tab; `orElse` when the places hold nothing either.
+  Widget Function(MyReservationsQuery query, MyReservationsFilter filter, Widget? orElse) list,
+});
 
-class MyReservationsBody extends ConsumerWidget {
-  const MyReservationsBody({super.key, this.beside});
+class MyReservationsBody extends ConsumerStatefulWidget {
+  const MyReservationsBody({super.key, this.viewOf, this.beside, this.tests});
 
+  /// The name and the choice of the views it is one of; it has a name of its own where it stands alone.
+  final MeViewOf? viewOf;
   final MyReservationsBeside? beside;
 
+  /// The ids of the businesses of this installation that hold test data.
+  final Set<String> Function(WidgetRef ref)? tests;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MyReservationsBody> createState() => _MyReservationsBodyState();
+}
+
+class _MyReservationsBodyState extends ConsumerState<MyReservationsBody> {
+  /// The businesses met while the page is open: a chip stays while its business has nothing in the days shown.
+  final _met = <MyReservationsBusiness, String>{};
+
+  /// Whose they are: with another account none of them stays.
+  String? _metBy;
+
+  Map<MyReservationsBusiness, String> _businesses(MyReservationsQuery? query, MyReservationsComposition? read) {
+    if (query == null || read == null) return _met;
+    if (_metBy != read.principal) _met.clear();
+    _metBy = read.principal;
+    return _met
+      ..addAll(myReservationsBusinesses(read, nameOf: (row) => row.workspaceName))
+      ..addAll(widget.beside?.businesses(ref, query) ?? const {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final MyReservationsBody(:viewOf, :beside) = widget;
     final filter = ref.watch(myReservationsFilterControllerProvider);
     final past = filter.tab == MyReservationsTab.past;
     final window = past
         ? ref.watch(myPastReservationsWindowControllerProvider)
         : ref.watch(myReservationsWindowControllerProvider);
-    return switch (window) {
-      AsyncData(:final value) => _Feed(window: value, filter: filter, beside: beside),
-      // #4414 kept: _Problem is the shared read failure (ReadFailureBanner)
-      AsyncError(:final error) => _Problem(
+    final period = switch (window) {
+      AsyncData(:final value) => value,
+      _ => null,
+    };
+    final query = period == null
+        ? null
+        : MyReservationsQuery(from: period.from, to: period.to, direction: filter.tab.direction);
+    final composed = query == null ? null : ref.watch(myReservationsComposerProvider(query));
+    // C4 -- a composition is shown only to the account it was read for:
+    // while another account's is rebuilt, nothing of it shows.
+    final principal = ref.watch(sessionStateProvider.select((s) => s.value));
+    final read = composed?.value, loaded = read != null && read.principal == principal ? read : null;
+    final sources = _sources();
+    final shown = loaded == null
+        ? null
+        : MyReservationsSelection(
+            loaded,
+            tab: filter.tab,
+            business: filter.business,
+            now: ref.watch(clockProvider).now(),
+          );
+    return MePage(
+      title: viewOf?.title ?? context.l10n.meDataViewReservations,
+      reading: shown?.slots.any((s) => s.state == MyReservationsSlotState.reading) ?? false,
+      narrowing: [
+        MyReservationsNarrowing(
+          views: viewOf?.choice,
+          filter: filter,
+          period: period,
+          businesses: _businesses(query, loaded),
+          tests: _tests(sources),
+        ),
+      ],
+      said: shown == null || query == null ? const [] : _failures(shown, query),
+      child: switch (window) {
+        // #4414 kept: _Problem is the shared read failure (ReadFailureBanner)
+        AsyncError(:final error) => _Problem(
           error: error,
           onRetry: () => past
               ? ref.invalidate(myPastReservationsWindowControllerProvider)
               : ref.invalidate(myReservationsWindowControllerProvider),
         ),
-      _ => const LoadingView(),
-    };
+        _ when shown != null && query != null && period != null => _List(
+          query: query,
+          loadingMore: loaded!.loadingMore,
+          shown: shown,
+          visits: _visits(filter, period, sources),
+          beside: beside == null ? null : (orElse) => beside.list(query, filter, orElse),
+        ),
+        // #4414 kept: shown by _Problem, as above
+        _ when query != null && composed != null && composed.hasError => _Problem(
+          error: composed.error!,
+          onRetry: () => ref.invalidate(myReservationsComposerProvider(query)),
+        ),
+        _ => const LoadingView(),
+      },
+    );
+  }
+
+  List<MyReservationsSource> _sources() => switch (ref.watch(myReservationsSourcesProvider)) {
+    AsyncData(:final value) => value,
+    _ => const [],
+  };
+
+  /// The businesses that hold test data.
+  Set<MyReservationsBusiness> _tests(List<MyReservationsSource> sources) => {
+    for (final source in sources)
+      if (source.hostedHere)
+        for (final id in widget.tests?.call(ref) ?? const <String>{}) (source: source.installationId, id: id),
+  };
+
+  /// The hosts that did not answer, each with its own Try again.
+  List<Widget> _failures(MyReservationsSelection shown, MyReservationsQuery query) => [
+    for (final slot in shown.slots)
+      if (slot.state == MyReservationsSlotState.failed)
+        if (slot.failure case final failure?)
+          _Failed(
+            slot: slot,
+            business: shown.business,
+            failure: failure,
+            onRetry: () => ref.read(myReservationsComposerProvider(query).notifier).retry(slot.installationId),
+          ),
+  ];
+
+  /// C4 -- the guest visits of the tab and the period. They are read from the personal home: under one business alone they
+  /// show where that is one of the home's own.
+  List<GuestParticipation> _visits(
+    MyReservationsFilter filter,
+    MyReservationsWindow period,
+    List<MyReservationsSource> sources,
+  ) {
+    final business = filter.business;
+    if (business != null && !sources.any((s) => s.hostedHere && s.installationId == business.source)) return const [];
+    return [
+      for (final visit in myVisitsShown(
+        ref.watch(myGuestVisitsProvider).value ?? const [],
+        tab: filter.tab,
+        from: period.from,
+        to: period.to,
+        now: ref.watch(clockProvider).now(),
+      ))
+        if (business == null || visit.workspaceId == business.id) visit,
+    ];
   }
 }
 
@@ -98,207 +210,10 @@ String problemWords(AppLocalizations l10n, Object error) => switch (error) {
       _ => knownRefusalText(l10n, error) ?? l10n.myReservationsFailed,
     };
 
-class _Feed extends ConsumerWidget {
-  const _Feed({required this.window, required this.filter, this.beside});
+/// What a host is called: by the one business of it that is shown, else by all of them.
+String _sourceName(AppLocalizations l10n, MyReservationsSlot slot, MyReservationsBusiness? shown) =>
+    slot.source.named(shown?.id) ?? l10n.myReservationsSourceUnnamed;
 
-  final MyReservationsWindow window;
-  final MyReservationsFilter filter;
-  final MyReservationsBeside? beside;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final query = MyReservationsQuery(
-      from: window.from,
-      to: window.to,
-      direction: filter.tab.direction,
-    );
-    final composed = ref.watch(myReservationsComposerProvider(query));
-    final now = ref.watch(clockProvider).now();
-    // C4 -- a composition is shown only to the account it was read for:
-    // while another account's is rebuilt, nothing of it shows.
-    final principal = ref.watch(sessionStateProvider.select((s) => s.value));
-    final read = composed.value;
-    final loaded = read != null && read.principal == principal ? read : null;
-    // C4 -- the guest visits are the personal home's, not a host's: shown
-    // with every source, never under one host alone.
-    final visits = filter.source == null
-        ? myVisitsShown(
-            ref.watch(myGuestVisitsProvider).value ?? const [],
-            tab: filter.tab,
-            from: window.from,
-            to: window.to,
-            now: now,
-          )
-        : const <GuestParticipation>[];
-    final Widget body;
-    if (loaded != null) {
-      final shown = MyReservationsSelection(
-        loaded,
-        tab: filter.tab,
-        source: filter.source,
-        now: now,
-      );
-      final empty = EmptyState(key: const ValueKey('my-reservations-empty'),
-          icon: Icons.event_busy_outlined, title: l10n.myReservationsEmpty);
-      final nothing = shown.empty && visits.isEmpty;
-      body = nothing && beside == null
-          ? empty
-          : _List(query: query, composition: loaded, shown: shown, visits: visits,
-              beside: beside == null ? null : beside!(query, filter.tab, filter.source, nothing ? empty : null));
-    } else if (composed.hasError) { // #4414 kept: shown by _Problem below
-      body = _Problem(
-        error: composed.error!,
-        onRetry: () =>
-            ref.invalidate(myReservationsComposerProvider(query)),
-      );
-    } else {
-      body = const LoadingView();
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _WindowHeader(window: window, past: filter.tab == MyReservationsTab.past),
-        _Filters(filter: filter, sources: loaded?.slots ?? const []),
-        // #3884 -- bookings this version could not read, said in one line.
-        const UnreadableRowsNotice(areas: [myReservationsArea]),
-        Expanded(child: body),
-      ],
-    );
-  }
-}
-
-/// The period shown, the way to change it and its ceiling in words.
-class _WindowHeader extends ConsumerWidget {
-  const _WindowHeader({required this.window, required this.past});
-
-  final MyReservationsWindow window;
-
-  /// The Past tab's own period is the one shown and changed.
-  final bool past;
-
-  Future<void> _pick(BuildContext context, WidgetRef ref) async {
-    final picked = await showAppDateRangePicker(
-      context: context,
-      firstDate: DateTime(window.from.year - _pickerYears),
-      lastDate: DateTime(window.from.year + _pickerYears, 12, 31),
-      initialDateRange: DateTimeRange(start: window.from, end: window.lastDay),
-    );
-    if (picked == null || !context.mounted) return;
-    if (past) {
-      ref
-          .read(myPastReservationsWindowControllerProvider.notifier)
-          .cover(picked.start, picked.end);
-    } else {
-      ref
-          .read(myReservationsWindowControllerProvider.notifier)
-          .cover(picked.start, picked.end);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final format = ref.watch(appFormatProvider);
-    final theme = Theme.of(context);
-    return Padding(
-      padding: AppSpacing.gutterH,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: AppSpacing.sm,
-            children: [
-              Text(
-                '${format.date(window.from)} – ${format.date(window.lastDay)}',
-                style: theme.textTheme.titleMedium,
-              ),
-              TextButton.icon(
-                key: const ValueKey('my-reservations-window'),
-                onPressed: () => _pick(context, ref),
-                icon: const Icon(Icons.date_range_outlined),
-                label: Text(l10n.myReservationsChangePeriod),
-              ),
-            ],
-          ),
-          Text(
-            l10n.myReservationsPeriodLimit(window.maxDays),
-            style: theme.textTheme.bodySmall,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// The tabs, and the sources to show one alone when there are several.
-class _Filters extends ConsumerWidget {
-  const _Filters({required this.filter, required this.sources});
-
-  final MyReservationsFilter filter;
-  final List<MyReservationsSlot> sources;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final controller = ref.read(myReservationsFilterControllerProvider.notifier);
-    return Padding(
-      padding: AppSpacing.gutterH,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Wrap(
-            spacing: AppSpacing.sm,
-            children: [
-              for (final tab in MyReservationsTab.values)
-                ChoiceChip(
-                  key: ValueKey('my-reservations-tab-${tab.name}'),
-                  label: Text(_tabWords(l10n, tab)),
-                  selected: filter.tab == tab,
-                  onSelected: (_) => controller.showTab(tab),
-                ),
-            ],
-          ),
-          if (sources.length > 1)
-            Wrap(
-              spacing: AppSpacing.sm,
-              children: [
-                ChoiceChip(
-                  key: const ValueKey('my-reservations-source-all'),
-                  label: Text(l10n.myReservationsSourceAll),
-                  selected: filter.source == null,
-                  onSelected: (_) => controller.showSource(null),
-                ),
-                for (final slot in sources)
-                  ChoiceChip(
-                    key: ValueKey('my-reservations-source-${slot.installationId}'),
-                    label: Text(_sourceName(l10n, slot)),
-                    selected: filter.source == slot.installationId,
-                    onSelected: (_) => controller.showSource(slot.installationId),
-                  ),
-              ],
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-String _sourceName(AppLocalizations l10n, MyReservationsSlot slot) {
-  final labels = slot.source.labels;
-  return labels.isEmpty ? l10n.myReservationsSourceUnnamed : labels.join(', ');
-}
-
-/// A tab's name.
-String _tabWords(AppLocalizations l10n, MyReservationsTab tab) =>
-    switch (tab) {
-      MyReservationsTab.upcoming => l10n.myReservationsTabUpcoming,
-      MyReservationsTab.past => l10n.myReservationsTabPast,
-      MyReservationsTab.cancelled => l10n.myReservationsTabCancelled,
-    };
-
-/// A failure with the way to try again, in words.
 /// A failed read of the bookings: the shared read failure, a typed refusal
 /// (a host that does not answer this, a timeout) in its own words.
 class _Problem extends StatelessWidget {
@@ -315,7 +230,6 @@ class _Problem extends StatelessWidget {
       _ => knownRefusalText(l10n, error),
     };
     return ListView(
-      padding: AppSpacing.gutterAll,
       children: [
         ReadFailureBanner(
           error: error,
@@ -328,26 +242,73 @@ class _Problem extends StatelessWidget {
   }
 }
 
-/// The bookings of every host that answered, merged by start and grouped
-/// by each workspace's own calendar day; beside them, each host that is
-/// still read, failed or cannot be reached, with its own Try again; and
-/// the next page's button while a host says there is more.
+/// One host that did not answer: its name, why, and the way to ask it again. The other hosts' bookings stay.
+class _Failed extends StatelessWidget {
+  const _Failed({required this.slot, required this.business, required this.failure, required this.onRetry});
+
+  final MyReservationsSlot slot;
+
+  /// The one business that is shown; null for all of them.
+  final MyReservationsBusiness? business;
+  final Object failure;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n, id = slot.installationId;
+    return Column(
+      key: ValueKey('my-reservations-source-failed-$id'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        MeNotice(
+          text: l10n.myReservationsSourceProblem(_sourceName(l10n, slot, business), problemWords(l10n, failure)),
+          action: l10n.commonRetry,
+          actionKey: ValueKey('my-reservations-source-retry-$id'),
+          onAction: onRetry,
+        ),
+        // C4 -- an outage: what the host showed before stays below.
+        if (slot.stale) _Quiet(l10n.myReservationsSourceStale, key: ValueKey('my-reservations-source-stale-$id')),
+      ],
+    );
+  }
+}
+
+/// What is said quietly beside the list.
+class _Quiet extends StatelessWidget {
+  const _Quiet(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4, vertical: MeSpace.s1),
+    child: Text(
+      text,
+      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText),
+    ),
+  );
+}
+
+/// The bookings of every host that answered, merged by start, each under its business's own calendar day; at the end the
+/// hosts that are still read, and the button for the next page while a host says there is more.
 class _List extends ConsumerWidget {
   const _List({
     required this.query,
-    required this.composition,
+    required this.loadingMore,
     required this.shown,
     required this.visits,
     this.beside,
   });
 
   final MyReservationsQuery query;
-  final MyReservationsComposition composition;
+  final bool loadingMore;
   final MyReservationsSelection shown;
 
   /// C4 -- the guest visits of the tab and period, their own kind.
   final List<GuestParticipation> visits;
-  final Widget? beside;
+
+  /// #3634 -- the classes of the tab; given what to show where they hold nothing either.
+  final Widget Function(Widget? orElse)? beside;
 
   /// C4 -- every host read again, each keeping what it showed until it
   /// answers; the visits too.
@@ -358,140 +319,66 @@ class _List extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) =>
-      LayoutBuilder(builder: (context, constraints) => RefreshIndicator(
-            onRefresh: () => _refresh(ref),
-            child: _rows(context, ref, MyReservationsLayout.of(constraints.maxWidth)),
-          ));
-
-  Widget _rows(BuildContext context, WidgetRef ref, MyReservationsLayout layout) {
-    final l10n = context.l10n;
-    final format = ref.watch(appFormatProvider);
-    final entries = shown.entries;
-    final composer = ref.read(myReservationsComposerProvider(query).notifier);
-    final table = layout == MyReservationsLayout.table;
-    return ListView(
-      key: const ValueKey('my-reservations-list'),
-      padding: AppSpacing.gutterAll,
-      physics: const AlwaysScrollableScrollPhysics(),
-      children: [
-        for (final slot in shown.slots)
-          if (slot.state != MyReservationsSlotState.read)
-            _SlotNotice(slot: slot, onRetry: () => composer.retry(slot.installationId)),
-        if (visits.isNotEmpty) ...[
-          Semantics(
-            header: true,
-            child: Padding(
-              key: const ValueKey('my-reservations-visits'),
-              padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-              child: Text(l10n.myVisitsTitle, style: Theme.of(context).textTheme.titleSmall),
-            ),
-          ),
-          for (final v in visits)
-            GuestVisitCard(
-              key: ValueKey('my-reservations-visit-${v.id}'),
-              visit: v,
-              shape: myReservationsCardShape(context),
-              padding: layout.cardPadding,
-            ),
-        ],
-        if (table && entries.isNotEmpty) const MyReservationsTableHeader(),
-        for (final (i, e) in entries.indexed) ...[
-          if (!table && (i == 0 || entries[i - 1].day != e.day))
-            Padding(
-              padding: const EdgeInsets.only(
-                top: AppSpacing.md,
-                bottom: AppSpacing.xs,
-              ),
-              child: Text(
-                format.dates(DateShape.weekdayDate).format(e.day),
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-            ),
-          MyReservationCard(
-            key: ValueKey('my-reservation-row-${e.source}-${e.item.id}'),
-            entry: e,
-            query: query,
-            layout: layout,
-          ),
-        ],
-        ?beside, // #3634 -- the classes of the tab, under the places
-        for (final slot in shown.slots)
-          if (slot.state == MyReservationsSlotState.read && slot.failure != null) ...[
-            const SizedBox(height: AppSpacing.sm),
-            InlineBanner(
-              key: ValueKey('my-reservations-more-failed-${slot.installationId}'),
-              icon: Icons.error_outline,
-              text: problemWords(l10n, slot.failure!),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n, days = ref.watch(appFormatProvider).dates(DateShape.weekdayDate);
+    final now = ref.watch(clockProvider).now(), entries = shown.entries;
+    final nothing = shown.empty && visits.isEmpty
+        ? MeNothing(
+            key: const ValueKey('my-reservations-empty'),
+            icon: Icons.event_busy_outlined,
+            text: l10n.myReservationsEmpty,
+          )
+        : null;
+    return RefreshIndicator(
+      onRefresh: () => _refresh(ref),
+      child: ListView(
+        key: const ValueKey('my-reservations-list'),
+        padding: MePage.listPadding(context),
+        physics: const AlwaysScrollableScrollPhysics(),
+        children: [
+          // #3884 -- bookings this version could not read, said in one line.
+          const UnreadableRowsNotice(areas: [myReservationsArea]),
+          if (visits.isNotEmpty) ...[
+            const MyVisitsHeading(key: ValueKey('my-reservations-visits')),
+            for (final v in visits) GuestVisitEntry(key: ValueKey('my-reservations-visit-${v.id}'), visit: v),
+          ],
+          for (final (i, e) in entries.indexed) ...[
+            if (i == 0 || entries[i - 1].day != e.day)
+              MeHeading(days.format(e.day), now: DateUtils.isSameDay(e.day, e.wall(now))),
+            MyReservationCard(
+              key: ValueKey('my-reservation-row-${e.source}-${e.item.id}'),
+              entry: e,
+              query: query,
             ),
           ],
-        if (shown.hasMore)
-          Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.md),
-            child: Center(
-              child: FilledButton.tonal(
-                key: const ValueKey('my-reservations-load-more'),
-                onPressed: composition.loadingMore
-                    ? null
-                    : () => composer.loadMore(only: shown.source),
-                child: Text(
-                  composition.loadingMore
-                      ? l10n.myReservationsLoadingMore
-                      : l10n.myReservationsLoadMore,
+          for (final slot in shown.slots)
+            if (slot.state == MyReservationsSlotState.read && slot.failure != null)
+              MeNotice(
+                key: ValueKey('my-reservations-more-failed-${slot.installationId}'),
+                icon: Icons.error_outline,
+                text: problemWords(l10n, slot.failure!),
+              )
+            else if (slot.state == MyReservationsSlotState.reading)
+              _Quiet(
+                l10n.myReservationsSourceReading(_sourceName(l10n, slot, shown.business)),
+                key: ValueKey('my-reservations-source-reading-${slot.installationId}'),
+              ),
+          if (shown.hasMore)
+            Padding(
+              padding: const EdgeInsets.only(top: MeSpace.s2),
+              child: Center(
+                child: TextButton(
+                  key: const ValueKey('my-reservations-load-more'),
+                  onPressed: loadingMore
+                      ? null
+                      : () => ref
+                            .read(myReservationsComposerProvider(query).notifier)
+                            .loadMore(only: shown.business?.source),
+                  child: Text(loadingMore ? l10n.myReservationsLoadingMore : l10n.myReservationsLoadMore),
                 ),
               ),
             ),
-          ),
-      ],
-    );
-  }
-}
-
-/// One host that has not answered yet, or did not: its name, why, and the
-/// way to ask it again. The other hosts' bookings stay beside it.
-class _SlotNotice extends StatelessWidget {
-  const _SlotNotice({required this.slot, required this.onRetry});
-
-  final MyReservationsSlot slot;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final name = _sourceName(l10n, slot);
-    final failure = slot.failure;
-    if (slot.state == MyReservationsSlotState.reading || failure == null) {
-      return Padding(
-        key: ValueKey('my-reservations-source-reading-${slot.installationId}'),
-        padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-        child: Text(
-          l10n.myReservationsSourceReading(name),
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-      );
-    }
-    return Padding(
-      key: ValueKey('my-reservations-source-failed-${slot.installationId}'),
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          InlineBanner(
-            icon: Icons.cloud_off_outlined,
-            text: l10n.myReservationsSourceProblem(name, problemWords(l10n, failure)),
-          ),
-          // C4 -- an outage: what the host showed before stays below.
-          if (slot.stale)
-            Text(
-              l10n.myReservationsSourceStale,
-              key: ValueKey('my-reservations-source-stale-${slot.installationId}'),
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          TextButton(
-            key: ValueKey('my-reservations-source-retry-${slot.installationId}'),
-            onPressed: onRetry,
-            child: Text(l10n.commonRetry),
-          ),
+          ?(beside == null ? nothing : beside!(nothing)),
         ],
       ),
     );

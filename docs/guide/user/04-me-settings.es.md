@@ -1,7 +1,7 @@
 <!-- anchor: user.settings.overview -->
 ## Ajustes y perfil, y sus datos
 
-Todo lo personal de DesKilo vive en dos lugares: **Yo**, que es suyo en todos los espacios, y **Ajustes**, donde cada espacio guarda lo que es específico de su membresía en él. Este capítulo recorre ambos y después explica sus derechos de privacidad y la opción de usar su propio servidor.
+Todo lo personal de DesKilo vive en dos lugares: **Yo**, que es suyo en todos los espacios, y **Ajustes**, donde cada espacio guarda lo que es específico de su membresía en él. Lo que es suyo está en una sola página de Yo, [Privacidad y cuenta](app:/me/account), detrás de su foto. Este capítulo recorre ambos y después explica sus derechos de privacidad y la opción de usar su propio servidor.
 
 En este capítulo:
 - [Cómo se organizan los Ajustes](help:user.settings.organisation) y [el interruptor solo para este espacio](help:user.settings.scope)
@@ -72,7 +72,7 @@ Usted quiere que le reconozcan en el directorio, en el plano y en los mensajes.
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me). Su cuenta son los bloques **Perfil**, **Preferencias**, **Avanzado** y **Privacidad** de esa página.
+1. Abra [Privacidad y cuenta](app:/me/account) en Yo. Tiene cinco partes: **Perfil**, **Quién me ve**, **Preferencias**, **Conexiones** y **Ayuda**. La línea de arriba lleva a cada una.
 2. Toque **Foto**.
 3. Elija **Elegir una foto** y seleccione una imagen, o elija **Quitar foto**.
 
@@ -95,7 +95,7 @@ Usted quiere que sus facturas y cartas lleven correctamente su nombre y sus dato
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y toque **Datos personales**.
+1. Abra [Privacidad y cuenta](app:/me/account) y toque **Datos personales**.
 2. Elija un **Tratamiento** si quiere que se imprima uno antes de su nombre y después rellene **Nombre**, **Apellidos**, **Empresa (opcional)**, la dirección, **Teléfono** y **E-mail para documentos**.
 3. Compruebe **En sus documentos**, que muestra cómo se imprimirá.
 4. Responda a las preguntas que su espacio añada bajo su propio título y después toque **Guardar**.
@@ -119,13 +119,13 @@ Usted quiere que las facturas se envíen al lugar correcto.
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y toque **Datos personales**.
+1. Abra [Privacidad y cuenta](app:/me/account) y toque **Datos personales**.
 2. Rellene **Calle y número**, **Código postal** y **Ciudad**.
 3. Elija su **País** y después toque **Guardar**.
 
 **Conviene saber**
 
-- Donde su espacio no usa el formulario de datos personales, Yo muestra en su lugar una fila **Dirección** más sencilla con una opción de **País**.
+- Donde su espacio no usa el formulario de datos personales, la página muestra en su lugar una fila **Dirección** más sencilla con una opción de **País**.
 - La dirección se imprime en sus facturas.
 
 **Véase también:** [Datos personales](help:user.profile.settings.personal-info)
@@ -141,7 +141,7 @@ Usted recibe facturas como empresa y quiere que la factura muestre su número de
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y toque **Datos personales**.
+1. Abra [Privacidad y cuenta](app:/me/account) y toque **Datos personales**.
 2. Escriba su número en **NIF-IVA (opcional)**.
 3. Añada su **Identificador de empresa (opcional)** si tiene uno y después toque **Guardar**.
 
@@ -185,7 +185,7 @@ Usted quiere que sus compañeros puedan localizarle por WhatsApp, o dejar de com
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y toque **WhatsApp**.
+1. Abra [Privacidad y cuenta](app:/me/account) y toque **WhatsApp**.
 2. Escriba su número en **Número de WhatsApp**, con el prefijo del país.
 3. Toque **Guardar**. Para dejar de compartirlo, vacíe el campo y guarde.
 
@@ -298,7 +298,7 @@ Usted quiere la app en su propio idioma.
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y toque **Idioma**.
+1. Abra [Privacidad y cuenta](app:/me/account) y toque **Idioma**.
 2. Elija un idioma, o **Predeterminado del sistema** para seguir el de su teléfono.
 
 **Conviene saber**
@@ -319,7 +319,7 @@ Usted quiere la app más clara o más oscura.
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y toque **Tema**.
+1. Abra [Privacidad y cuenta](app:/me/account) y toque **Tema**.
 2. Elija **Predeterminado del sistema**, **Claro** u **Oscuro**.
 
 **Conviene saber**
@@ -338,7 +338,7 @@ Usted prefiere la barra inferior, o el menú que conoce de la web.
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y toque **Navegación**.
+1. Abra [Privacidad y cuenta](app:/me/account) y toque **Navegación**.
 2. Elija **Por defecto para este dispositivo**, **Clásica: la barra inferior y el botón redondo** o **Menú: la hamburguesa, como en la web**.
 
 **Conviene saber**
@@ -426,7 +426,7 @@ Usted ocultó los consejos de ayuda y ahora quiere recuperarlos.
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me).
+1. Abra [Privacidad y cuenta](app:/me/account) y vaya a **Preferencias**.
 2. Toque **Volver a mostrar los consejos de ayuda**.
 
 **Conviene saber**
@@ -468,7 +468,7 @@ Usted quiere iniciar sesión con otra identidad, como una cuenta de Google, adem
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y toque **Cuentas vinculadas**.
+1. Abra [Privacidad y cuenta](app:/me/account) y toque **Cuentas vinculadas**.
 2. Toque **Vincular** junto a un proveedor y termine en el navegador.
 3. Para quitar una, toque **Desvincular**.
 
@@ -512,17 +512,17 @@ Usted quiere decidir, elemento por elemento, quién ve su nombre, su biografía,
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y baje hasta **Privacidad**, a la tarjeta **Quién me ve**.
-2. Toque un elemento: **Sobre mí**, **Nombre y foto**, **Profesión y biografía**, **WhatsApp y correo**, **Hoy en el espacio** o **Quién puede iniciar una conversación conmigo**.
-3. Elija un público, por ejemplo **Nadie**, **Miembros de mis espacios** o **Miembros de espacios elegidos**, marque los espacios si eligió algunos y toque **Guardar**.
-4. Compruebe **Cómo me ven los demás** al pie de la tarjeta.
+1. Abra [Privacidad y cuenta](app:/me/account) y vaya a **Quién me ve**.
+2. Toque un elemento: **Sobre mí**, **Nombre y foto**, **Profesión y biografía**, **WhatsApp y correo**, **Hoy en el lugar** o **Quién puede iniciar una conversación conmigo**.
+3. Elija un público, por ejemplo **Nadie**, **Miembros de mis lugares** o **Miembros de lugares elegidos**, marque los lugares si eligió algunos y toque **Guardar**.
+4. Compruebe **Cómo me ven los demás**: muestra su perfil tal como lo lee cada uno de ellos.
 
 **Conviene saber**
 
 - Nada es público a menos que usted lo elija.
 - Ampliar un público le pide confirmar antes.
-- **Personas bloqueadas**, bajo la tarjeta, enumera a quienes ha bloqueado; no pueden verle ni localizarle y usted no puede localizarlos a ellos. Toque **Desbloquear** para deshacerlo.
-- **Cualquiera con sesión iniciada** solo se ofrece para algunos elementos, como **Nombre y foto** y **Profesión y biografía**. **WhatsApp y correo** y **Hoy en el espacio** nunca van más allá de sus propios espacios.
+- **Personas bloqueadas**, debajo de estos elementos, enumera a quienes ha bloqueado; no pueden verle ni localizarle y usted no puede localizarlos a ellos. Toque **Desbloquear** para deshacerlo.
+- **Cualquiera con sesión iniciada** solo se ofrece para algunos elementos, como **Nombre y foto** y **Profesión y biografía**. **WhatsApp y correo** y **Hoy en el lugar** nunca van más allá de sus propios lugares.
 
 **Véase también:** [Perfil público](help:user.privacy.public-profile) · [Quién puede ver mis datos](help:user.privacy.visibility)
 
@@ -535,7 +535,7 @@ Quiere saber qué negocios le conocen, en qué calidad y desde cuándo, y qué p
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y baje hasta **Privacidad**.
+1. Abra [Privacidad y cuenta](app:/me/account) y vaya a **Quién me ve**.
 2. Vaya a **Negocios que me conocen**. Cada negocio aparece una vez, con lo que usted es para él: **Miembro**, **Solicitud para unirse**, **Profesional**, **Acceso a facturas** o **Invitado en una clase**.
 3. Toque un negocio. **Cómo le conoce** da los días de cada calidad; **Lo que le llega de su perfil**, las partes que puede leer.
 4. Termine lo que le corresponde: **Salir de este lugar** en una membresía, **Terminar este acceso** en un acceso a facturas, **Quitar** en una parte para la que eligió el negocio. La pregunta indica los lugares que reservó allí y las facturas pendientes, o dice que no se conocen. Si da clases allí, al dejar el lugar también termina el vínculo con su ficha de docente, que se queda en el negocio. Confirme.
@@ -567,7 +567,7 @@ Usted quiere una página con su nombre y unas pocas palabras que la gente pueda 
 
 **Pasos**
 
-1. Abra [Yo](app:/me?tab=me) y busque **Perfil público** en la tarjeta **Quién me ve**.
+1. Abra [Privacidad y cuenta](app:/me/account), vaya a **Quién me ve** y busque **Perfil público**.
 2. Actívelo y confirme con **Publicar**.
 3. Toque **Copiar el enlace** para compartirlo.
 

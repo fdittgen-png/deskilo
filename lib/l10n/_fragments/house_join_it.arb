@@ -4,7 +4,7 @@
   "organisationRefusedNoHouse": "Questa attività non è una casa di un'organizzazione.",
   "houseJoinOthers": "Altre case di {organisation}",
   "houseJoinWhere": "{country}, in {currency}",
-  "houseJoinAsk": "Chieda di entrare",
+  "houseJoinAsk": "Chiedi di entrare",
   "houseJoinAsked": "Richiesto, in attesa di {house}",
   "houseJoinWelcomes": "Sarà subito membro",
   "houseJoinSheetTitle": "Entrare in {house}?",

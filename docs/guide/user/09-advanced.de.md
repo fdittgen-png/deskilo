@@ -47,15 +47,15 @@ Sie möchten einen Space auf der Seite öffnen, die Sie brauchen. Ihr Konto sieh
 
 **Schritte**
 
-1. Öffnen Sie [Ich](app:/me) und suchen Sie den Space unter **Meine Spaces**.
-2. Tippen Sie auf **Arbeitsbereich öffnen** für die echte Seite oder auf **Testbereich** für die Seite zum Üben.
+1. Öffnen Sie [Meine Orte](app:/me/spaces) und suchen Sie den Betrieb.
+2. Tippen Sie auf **Öffnen** für die echte Seite oder auf **Testbetrieb öffnen** für die Seite zum Üben.
 3. Oder öffnen Sie die [Profile](app:/profiles): Das Paar ist eine Karte. Tippen Sie darauf, dann auf **Umgebung wählen** zwischen **DEV** und **PROD**.
 
 **Gut zu wissen**
 
 - Eine Seite, die Sie nicht betreten dürfen, ist ausgegraut und tut nichts.
 - Wer Mitglied der echten Seite ist, ist immer auch Mitglied der Testseite.
-- Die Test-Schaltfläche trägt den Hinweis „Testbereich: Übungsbuchungen und -rechnungen“; die echte „Echte Buchungen und Rechnungen“.
+- Buchungen und Rechnungen auf der Testseite sind zum Ausprobieren. **Ich** kennzeichnet jeden Betrieb mit Testdaten und zählt dessen Rechnungen nie zu dem, was Sie schulden.
 
 **Siehe auch:** [Wer ausrollen darf](help:user.advanced.deploy-permissions)
 
@@ -68,7 +68,7 @@ Sie wollen Preise, Regeln oder den Plan ändern und zuerst die Wirkung sehen. Tu
 
 **Schritte**
 
-1. Betreten Sie die Testseite mit **Testbereich**.
+1. Betreten Sie die Testseite mit **Testbetrieb öffnen**, unter [Meine Orte](app:/me/spaces).
 2. Konfigurieren Sie, importieren Sie eine Space-Datei, laden Sie eine Kollegin oder einen Kollegen ein, stellen Sie eine Probe-Rechnung aus, verschieben Sie Plätze, drucken Sie.
 3. Wenn alles stimmt, [rollen Sie es auf die echte Seite aus](help:user.advanced.deploy).
 
@@ -162,11 +162,11 @@ Sie möchten die Daten Ihrer Gemeinschaft auf einem Server, den Sie kontrolliere
 
 1. Lesen Sie unter [So betreiben Sie Ihren eigenen](help:user.backend.how), wie ein Server eingerichtet wird.
 2. Richten Sie die App auf jedem Gerät darauf aus: [Ihr eigener Server](help:user.backend.server).
-3. Prüfen Sie [Ich](app:/me) → **Wo meine Spaces liegen**: Dort stehen die Server, die dieses Konto nutzt.
+3. Prüfen Sie [Privatsphäre und Konto](app:/me/account) → **Verbundene Server**: Dort stehen die Server, die dieses Konto nutzt.
 
 **Gut zu wissen**
 
-- Die App zeigt für die Anmeldung auf einen Server; **Dieses Gerät nutzt** zeigt, auf welchen. Die weiteren Server, denen Sie angehören, erscheinen unter **Wo meine Spaces liegen**.
+- Die App zeigt für die Anmeldung auf einen Server; **Dieses Gerät nutzt** zeigt, auf welchen. Die weiteren Server, denen Sie angehören, erscheinen unter **Verbundene Server**.
 - Eine Einladung wird nur auf ihrem eigenen Server geprüft, treten Sie einem Space also bei, während die App auf den Server zeigt, der sie ausgestellt hat.
 - Ein Betreiber kann Assistenten für die ganze Installation einschalten — siehe [Freigaben](help:user.advanced.assistants-approve).
 
@@ -396,7 +396,7 @@ Sie möchten jemandem zeigen, wie eine Aufgabe geht, oder es selbst gezeigt beko
 
 **Schritte**
 
-1. Öffnen Sie den [Aufgaben-Assistenten](app:/task-wizard): im Menü auf einem breiten Bildschirm oder unter **Erweitert** in [Ich](app:/me).
+1. Öffnen Sie den [Aufgaben-Assistenten](app:/task-wizard): im Menü auf einem breiten Bildschirm oder unter **Hilfe** in [Privatsphäre und Konto](app:/me/account).
 2. **Anleitungen** enthält Ihre eigenen Anleitungen und die mitgelieferten, etwa **Einen Platz buchen**.
 3. **Aufzeichnungen** listet die Aufgaben, die Sie aufgezeichnet haben, und **Eine Aufgabe aufzeichnen** startet eine neue.
 4. **Werkzeuge** öffnet eine Aufgabendatei ohne Konto.
@@ -682,7 +682,7 @@ Etwas sieht falsch aus. Versuchen Sie dies, der Reihe nach.
 **Schritte**
 
 1. Suchen Sie eine Meldung auf dem Bildschirm; die meisten sagen, was zu tun ist. „Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.“ ist einen neuen Versuch wert.
-2. Prüfen Sie, ob Sie auf der Seite sind, auf der Sie sich glauben: **Testbereich** oder **Arbeitsbereich öffnen** in [Ich](app:/me).
+2. Prüfen Sie, ob Sie auf der Seite sind, auf der Sie sich glauben: **Öffnen** oder **Testbetrieb öffnen** in [Meine Orte](app:/me/spaces).
 3. Prüfen Sie die [Funktionen](app:/features): Eine im Menü fehlende Funktion ist meist eine ausgeschaltete. Nur ein Inhaber kann das ändern.
 4. Prüfen Sie den Server unter [Ihr eigener Server](help:user.backend.server): **Dieses Gerät nutzt** nennt ihn.
 5. Bereiten Sie die [Supportdetails](help:user.advanced.support) vor und senden Sie sie.

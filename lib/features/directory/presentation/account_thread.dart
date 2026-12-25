@@ -6,14 +6,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/guarded.dart';
-import '../../../core/ui/kit/page_title.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_page.dart';
+import '../../../core/ui/me_kit/me_says.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../domain/messenger.dart';
 import '../providers/directory_providers.dart';
 import '../providers/messenger_providers.dart';
 import 'messenger/context_labels.dart';
 import 'messenger/context_thread_screen.dart';
+import 'messenger/conversation_face.dart';
 
 /// An account conversation with one person, found by who they are.
 ///
@@ -98,21 +100,18 @@ class _ThreadState extends ConsumerState<AccountThread> {
     }
     final l = context.l10n;
     if (_loading || _failed) {
-      return Scaffold(
-        appBar: AppBar(
-          automaticallyImplyLeading: widget.onClose == null,
-          leading: widget.onBack == null
-              ? null
-              : BackButton(
-                  key: const ValueKey('account-thread-back'),
-                  onPressed: widget.onBack,
-                ),
-          title: PageTitle(widget.name),
-        ),
-        body: _loading
+      final onBack = widget.onBack;
+      return MePage(
+        title: widget.name,
+        face: ConversationFace(kind: MessageContextKind.account, title: widget.name),
+        back: onBack == null ? null : BackButton(key: const ValueKey('account-thread-back'), onPressed: onBack),
+        inPanel: onBack == null && widget.onClose != null,
+        child: _loading
             ? const LoadingView()
-            : Center(
-                child: TextButton(
+            : MeNothing(
+                icon: Icons.cloud_off_outlined,
+                text: l.portalActionFailed,
+                button: OutlinedButton(
                   key: const ValueKey('account-thread-retry'),
                   onPressed: _lookup,
                   child: Text(l.commonRetry),

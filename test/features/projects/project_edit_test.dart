@@ -4,8 +4,7 @@
 // that form filled with the project's values, and saving files the change
 // under the project's id. A refusal of the server keeps the sheet open with
 // what was typed; dates that leave entries outside say how many. A category text kept from before that names no service
-// category is said as not a category until one is picked, and is filed
-// again as it was when none is. On a desk and on a phone.
+// category stays in the field, which asks for a category, and is filed again as it was when none is picked. On a desk and on a phone.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:flutter/material.dart';
@@ -51,7 +50,7 @@ void main() {
       expect(tester.widget<TextField>(_field('label')).controller!.text, 'Website');
       expect(tester.widget<TextField>(_field('budget')).controller!.text, '1000');
       expect(tester.widget<TextField>(_field('hours')).controller!.text, '10');
-      expect(find.text(en.projectsCategoryNotListed('Design')), findsNothing);
+      expect(find.text('Choose a category'), findsNothing);
 
       await tester.enterText(_field('label'), 'Website relaunch');
       door.refused.add('update');
@@ -97,18 +96,25 @@ void main() {
     expect(find.byKey(const ValueKey('project-editor-save')), findsOneWidget);
   });
 
-  testWidgets('a kept text that names no category is said as not a category '
-      'and filed again as it was when none is picked', (tester) async {
+  testWidgets('a kept text that names no category stays in the field, which asks for a category, '
+      'and is filed again as it was when none is picked', (tester) async {
     final door = FakeProjectDoor(
       projects: [project(category: 'Mentoring', categoryId: null)],
     );
     await _openEdit(tester, door);
 
-    final said = find.descendant(
+    Finder said(String text) => find.descendant(
       of: find.byKey(const ValueKey('project-field-category')),
-      matching: find.text(en.projectsCategoryNotListed('Mentoring')),
+      matching: find.text(text),
     );
-    expect(said, findsOneWidget);
+    expect(said('Mentoring'), findsOneWidget);
+    expect(said('Choose a category'), findsOneWidget);
+
+    // tapping the name itself chooses nothing
+    await _tap(tester, 'project-field-category');
+    await tester.tap(find.text('Mentoring').last);
+    await settle(tester);
+    expect(said('Mentoring'), findsOneWidget);
 
     await _tap(tester, 'project-editor-save');
     final filed = door.callsOf('update').single.$2;
@@ -125,7 +131,8 @@ void main() {
     await _tap(tester, 'project-field-category');
     await tester.tap(find.text('Review').last);
     await settle(tester);
-    expect(find.text(en.projectsCategoryNotListed('Mentoring')), findsNothing);
+    expect(find.text('Mentoring'), findsNothing);
+    expect(find.text('Choose a category'), findsNothing);
 
     await _tap(tester, 'project-editor-save');
     final filed = door.callsOf('update').single.$2;

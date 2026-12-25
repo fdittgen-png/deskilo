@@ -16,6 +16,7 @@ import 'dart:async';
 import 'package:deskilo/core/backend/backend_settings.dart';
 import 'package:deskilo/core/backend/connected_installations.dart';
 import 'package:deskilo/core/settings/setting_defaults.g.dart';
+import 'package:deskilo/core/ui/me_kit/me_entry.dart';
 import 'package:deskilo/features/directory/domain/conversation_target.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
 import 'package:deskilo/features/directory/domain/personal_message_directory.dart';
@@ -293,14 +294,14 @@ void main() {
     await _pump(tester, home: home, remote: remote);
     expect(_key('messenger-split'), findsOneWidget);
     expect(_key('messenger-choose'), findsOneWidget);
-    expect(tester.getSize(_key('unified-inbox')).width, 360);
+    expect(tester.getSize(_key('unified-inbox-list')).width, 360);
     expect(home.reads, isEmpty, reason: 'the first read marks nothing');
     expect(remote.reads, isEmpty);
     expect(home.threadReads, 0, reason: 'no conversation is chosen for me');
 
     await _tap(tester, _key('inbox-entry-c-ana'));
     expect(_key('context-thread'), findsOneWidget);
-    expect(_key('unified-inbox'), findsOneWidget, reason: 'the list stays');
+    expect(tester.getSize(_key('unified-inbox-list')).width, 360, reason: 'the list stays');
     expect(_key('messenger-choose'), findsNothing);
     expect(
       _key('context-thread-back'),
@@ -309,7 +310,8 @@ void main() {
     );
     expect(find.text('Are you in tomorrow?'), findsOneWidget);
     expect(home.reads, ['c-ana']);
-    expect(tester.widget<ListTile>(_key('inbox-entry-c-ana')).selected, isTrue);
+    expect(tester.widget<MeEntry>(_key('inbox-entry-c-ana')).open, isTrue);
+    expect(tester.widget<MeEntry>(_key('inbox-entry-c-bo')).open, isFalse);
   });
 
   testWidgets('narrow: an opened conversation is the focused page; Back '
@@ -332,7 +334,11 @@ void main() {
       findsNothing,
       reason: 'narrow, the list is the page',
     );
+    // a phone has no room for the three views: the chosen one stands there, the others behind it
+    final chosen = _key('me-choice-menu');
+    await _tap(tester, chosen);
     await _tap(tester, _key('unified-inbox-unread'));
+    expect(_key('inbox-entry-c-bo'), findsNothing, reason: 'nothing of Bo is unread');
     final list = find
         .descendant(
           of: _key('unified-inbox-list'),
@@ -347,7 +353,7 @@ void main() {
     final row = find
         .byWidgetPredicate(
           (w) =>
-              w is ListTile &&
+              w is MeEntry &&
               w.key is ValueKey<String> &&
               (w.key! as ValueKey<String>).value.startsWith('inbox-entry-c-'),
         )
@@ -360,8 +366,8 @@ void main() {
     await _tap(tester, _key('context-thread-back'));
     expect(_key('context-thread'), findsNothing);
     expect(
-      tester.widget<FilterChip>(_key('unified-inbox-unread')).selected,
-      isTrue,
+      find.descendant(of: chosen, matching: find.textContaining('Unread · ')),
+      findsOneWidget,
     );
     expect(tester.state<ScrollableState>(list).position.pixels, offset);
   });
@@ -554,9 +560,13 @@ void main() {
     await tester.scrollUntilVisible(
       _key('reachable-group-g1'),
       200,
+      // the page's own list: the head over it scrolls by itself where the window is low
       scrollable: find
           .descendant(
-            of: find.byType(AccountMessengerScreen),
+            of: find.descendant(
+              of: find.byType(AccountMessengerScreen),
+              matching: find.byType(ListView),
+            ),
             matching: find.byType(Scrollable),
           )
           .first,

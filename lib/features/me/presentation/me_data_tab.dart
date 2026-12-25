@@ -14,8 +14,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/adaptive/window_class.dart';
+import '../../../core/ui/me_kit/me_narrow.dart';
+import '../../../core/ui/me_kit/me_page.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../profile/presentation/screens/settings_screen.dart';
 import 'me_shell.dart';
@@ -40,12 +42,6 @@ enum MeDataView {
         reservations => l10n.meDataViewReservations,
         profile => l10n.personalInfoTitle,
       };
-
-  IconData get icon => switch (this) {
-        finances => Icons.account_balance_wallet_outlined,
-        reservations => Icons.event_note_outlined,
-        profile => Icons.badge_outlined,
-      };
 }
 
 /// The address of My data on [view], narrowed to [workspaceId] when given.
@@ -58,7 +54,7 @@ String meDataRoute({
       if (workspaceId != null && workspaceId.isNotEmpty) 'workspace': workspaceId,
     }).toString();
 
-class MeDataTab extends ConsumerWidget {
+class MeDataTab extends StatelessWidget {
   const MeDataTab({
     super.key,
     required this.view,
@@ -69,91 +65,82 @@ class MeDataTab extends ConsumerWidget {
 
   final MeDataView view;
 
-  /// The finances view: the person's own finances screen, handed in by the
-  /// route so the hub owes the money feature nothing.
-  final Widget finances;
-
-  /// The reservations body (#2553): the person's own bookings on the
-  /// selected workspace's host, handed in by the route likewise.
-  final Widget reservations;
+  /// The person's own finances and reservations, each a page of its own that is given the name and the choice the views share.
+  /// The route hands them in, so the hub owes those features nothing.
+  final Widget Function(MeViewOf viewOf) finances;
+  final Widget Function(MeViewOf viewOf) reservations;
 
   /// Narrows the finances to one space, as a space's own screens link.
   final String? workspaceId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-              AppSpacing.lg, AppSpacing.md, AppSpacing.lg, AppSpacing.sm),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final labelled =
-                  WindowClass.ofWidth(constraints.maxWidth).atLeast(WindowClass.medium);
-              return SegmentedButton<MeDataView>(
-                key: const ValueKey('me-data-views'),
-                showSelectedIcon: false,
-                segments: [
-                  for (final v in MeDataView.values)
-                    ButtonSegment(
-                      value: v,
-                      // Icon only on a phone: the icon carries the view's name
-                      // for a screen reader (the tooltip is for the pointer).
-                      icon: Semantics(
-                        label: labelled ? null : v.label(l10n),
-                        child: Icon(
-                          v.icon,
-                          key: ValueKey('me-data-view-${v.wire}'),
-                        ),
-                      ),
-                      label: labelled ? Text(v.label(l10n)) : null,
-                      tooltip: labelled ? null : v.label(l10n),
-                    ),
-                ],
-                selected: {view},
-                onSelectionChanged: (chosen) => context.go(
-                    meDataRoute(view: chosen.single, workspaceId: workspaceId)),
-              );
-            },
-          ),
-        ),
-        Expanded(
-          child: switch (view) {
-            MeDataView.finances => finances,
-            MeDataView.reservations => _ReservationsView(body: reservations),
-            MeDataView.profile => ListView(
-                key: const ValueKey('me-data-profile'),
-                children: [
-                  const PersonalDataCard(),
-                  ...accountSettingsTiles(context, ref,
-                      only: AccountTileGroup.profile),
-                  ...accountSettingsTiles(context, ref,
-                      only: AccountTileGroup.account),
-                  // #2557 C3 — each workspace's own records, on its host.
-                  const WorkspaceExportsCard(),
-                ],
-              ),
-          },
-        ),
-      ],
+    final MeViewOf viewOf = (
+      title: l10n.meTabData,
+      choice: MeChoice<MeDataView>(
+        key: const ValueKey('me-data-views'),
+        views: [
+          for (final v in MeDataView.values) (value: v, label: v.label(l10n), key: ValueKey('me-data-view-${v.wire}')),
+        ],
+        chosen: view,
+        onChosen: (to) => context.go(meDataRoute(view: to, workspaceId: workspaceId)),
+      ),
     );
+    return switch (view) {
+      MeDataView.finances => finances(viewOf),
+      MeDataView.reservations => KeyedSubtree(
+        key: const ValueKey('me-data-reservations'),
+        child: reservations(viewOf),
+      ),
+      MeDataView.profile => _Personal(viewOf: viewOf),
+    };
   }
 }
 
-/// The person's own reservations on every host the account names, in the
-/// body that pages and names its own refusals; #2553 C4 -- the guest
-/// visits are inside it, their own kind.
-class _ReservationsView extends StatelessWidget {
-  const _ReservationsView({required this.body});
+/// What the person's account says of them, and a file of what is held about them: by their own account, then by each
+/// business. At the desk the files stand beside the rest, on the white of the calendar's panels.
+class _Personal extends ConsumerWidget {
+  const _Personal({required this.viewOf});
 
-  final Widget body;
+  final MeViewOf viewOf;
+
+  static const _files = [PersonalDataCard(), WorkspaceExportsCard()];
 
   @override
-  Widget build(BuildContext context) => KeyedSubtree(
-        key: const ValueKey('me-data-reservations'),
-        child: body,
-      );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final about = [
+      ...accountSettingsTiles(context, ref, only: AccountTileGroup.profile),
+      ...accountSettingsTiles(context, ref, only: AccountTileGroup.identity),
+    ];
+    Widget list(List<Widget> children) => ListView(
+      key: const ValueKey('me-data-profile'),
+      padding: MePage.listPadding(context),
+      children: children,
+    );
+    return MePage(
+      title: viewOf.title,
+      narrowing: [MeNarrowing(choice: viewOf.choice, apart: true)],
+      child: LayoutBuilder(
+        builder: (context, room) {
+          if (!WindowClass.ofWidth(room.maxWidth).atLeast(WindowClass.expanded)) return list([...about, ..._files]);
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(flex: 3, child: list(about)),
+              const Expanded(
+                flex: 2,
+                child: MePanel(
+                  child: SingleChildScrollView(
+                    padding: EdgeInsets.symmetric(vertical: MeSpace.s2),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: _files),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
 }

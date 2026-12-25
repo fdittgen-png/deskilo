@@ -10,6 +10,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/row_sign.dart';
 import '../../directory/providers/blocks_providers.dart';
 import '../../directory/providers/messenger_providers.dart';
 
@@ -52,10 +53,13 @@ class _BlockedPeopleCardState extends ConsumerState<BlockedPeopleCard> {
     final blocks = read.value ?? const [];
     return ExpansionTile(
       key: const ValueKey('me-blocked-people'),
-      leading: const Icon(Icons.block_outlined),
+      leading: const RowSign(Icons.block_outlined),
       title: Text(l10n.blockedPeopleTitle),
       subtitle: read.hasValue
-          ? Text(blocks.isEmpty ? l10n.blockedPeopleEmpty : '${blocks.length}')
+          ? Text(
+              blocks.isEmpty ? l10n.blockedPeopleEmpty : '${blocks.length}',
+              style: ListTileTheme.of(context).subtitleTextStyle,
+            )
           : null,
       children: [
         Padding(

@@ -68,7 +68,7 @@ begin
   insert into public.purchase_sources
     (workspace_id, purchase_id, source_kind, source_id, role, original_hash,
      original_reference, linked_by)
-  select i.workspace_id, v_id, 'inbox', i.id, 'evidence', i.document_hash,
+  select i.workspace_id, v_id, 'inbox', i.id, 'evidence', coalesce(i.document_hash, ''),
          left(i.invoice_number, 200), p_event.actor_member_id
     from public.einvoice_inbox i
    where i.workspace_id = p_event.workspace_id and i.matched_event_id = p_event.id

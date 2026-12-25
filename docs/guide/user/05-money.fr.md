@@ -2025,13 +2025,14 @@ Vous appartenez à plusieurs espaces et vous voulez toutes vos factures, vos pai
 
 **Étapes**
 
-1. Ouvrez [Mes finances](app:/money), choisissez **Paiements** ou **Factures**, et touchez **Ouvrir pour** votre espace sur la carte **Vos finances dans tous vos espaces**.
-2. Choisissez un onglet : **À payer**, **Payées**, **Paiements** ou **Rappels**.
-3. Si vous appartenez à plusieurs espaces, filtrez par espace en haut.
+1. Ouvrez [Mes finances](app:/me/data?view=finances) dans Moi : elles se trouvent sur la page **Mes données**, qui s'ouvre depuis votre photo. Depuis les finances d'un espace, la carte **Vos finances dans tous vos espaces** y mène aussi.
+2. Choisissez **À payer**, **Payées**, **Paiements** ou **Rappels**.
+3. Si vous appartenez à plusieurs entreprises, touchez-en une sur la même ligne pour ne voir que ses documents. La période et le type de document se trouvent au-dessus, au bout de la ligne.
+4. Touchez une facture pour l'ouvrir dans son entreprise. **Payer** sert à la régler en ligne ; dans son menu à trois points, **J’ai payé** signale que vous l'avez payée autrement.
 
 **Bon à savoir**
 
-- **À payer** affiche « Rien à payer — vous êtes à jour » quand vous ne devez rien.
+- **À payer** met en premier ce qui est en retard, puis ce qui reste à payer. « Rien à payer — vous êtes à jour » s'affiche quand vous ne devez rien.
 - **Rappels** liste les rappels que vous avez reçus, avec leur niveau.
 - L'historique complet, l'usage et les autres serveurs sont accessibles depuis le même écran.
 - Une facture encore à payer affiche **Référence à indiquer** : la référence imprimée sur la facture, fixée à son émission. Copiez-la avec le bouton de copie et indiquez-la dans votre virement, pour que l'entreprise retrouve votre paiement sur son relevé. Une facture plus ancienne, ou venant d'un serveur qui ne la donne pas, n'en affiche aucune.
@@ -2048,18 +2049,18 @@ Une entreprise qui vous facture peut vous remettre un code, pour que vous lisiez
 
 **Étapes**
 
-1. Ouvrez [Mes finances](app:/money) et, sous **À payer**, choisissez **Utiliser un code de facturation**.
+1. Ouvrez [Mes finances](app:/me/data?view=finances), touchez les trois points en haut et choisissez **Utiliser un code de facturation**.
 2. Saisissez le code et choisissez **Vérifier le code**. Vous voyez quelle entreprise vous invite et à quel nom ses factures sont établies.
 3. Choisissez **Accepter**. Les factures apparaissent sous **Facturé en tant que client**.
 
 **Bon à savoir**
 
-- Une carte par entreprise et par débiteur : une personne qui achète pour elle-même et pour une entreprise a deux cartes, et deux débiteurs d'une même entreprise ne sont jamais additionnés. Les montants de devises différentes ne le sont pas non plus.
+- Les factures sont listées par entreprise et par débiteur : une personne qui achète pour elle-même et pour une entreprise a deux listes, et deux débiteurs d'une même entreprise ne sont jamais additionnés. Les montants de devises différentes ne le sont pas non plus.
 - Ces factures ne sont pas comptées avec ce que vous devez en tant que membre, et ne figurent ni dans vos listes de membre ni dans vos exports.
 - Un code inutilisable (erroné, expiré, retiré ou déjà pris par un autre compte) reçoit toujours la même réponse : demandez-en un nouveau à l'entreprise.
 - Accepter ne fait pas de vous un membre de l'entreprise. L'entreprise peut mettre fin à l'accès, et vous aussi ; rien n'est effacé à la fin.
-- Si vous avez payé, choisissez **Déclarer comme payé** sur la carte et confirmez : ses factures ouvertes sont déclarées payées pour ce débiteur, et l'entreprise confirme le paiement. Si l'entreprise refuse, la raison s'affiche et rien n'est enregistré ; si la réponse se perd, déclarez à nouveau.
-- Pour payer en ligne, choisissez **Payer** sur la carte et confirmez : le paiement s'ouvre pour ce débiteur au montant que ses factures ouvertes doivent encore, chez le prestataire de paiement de l'entreprise. Si l'entreprise ne prend pas de paiements en ligne, cela vous est dit ; un paiement interrompu peut être repris depuis les mêmes factures.
+- Si vous avez payé, choisissez **Déclarer comme payé** à côté du débiteur et confirmez : les factures ouvertes sont déclarées payées pour ce débiteur, et l'entreprise confirme le paiement. Si l'entreprise refuse, la raison s'affiche et rien n'est enregistré ; si la réponse se perd, déclarez à nouveau.
+- Pour payer en ligne, choisissez **Payer** à côté du débiteur et confirmez : le paiement s'ouvre pour ce débiteur au montant que ses factures ouvertes doivent encore, chez le prestataire de paiement de l'entreprise. Si l'entreprise ne prend pas de paiements en ligne, cela vous est dit ; un paiement interrompu peut être repris depuis les mêmes factures.
 
 **Voir aussi:** [Vos finances dans tous vos espaces](help:user.money.finances)
 
@@ -2068,12 +2069,12 @@ Une entreprise qui vous facture peut vous remettre un code, pour que vous lisiez
 
 **Public:** Membre
 
-Une entreprise vous a émis des factures qui n'appartiennent à aucun mois. Elles se règlent ensemble, à part.
+Une entreprise vous a émis des factures qui n'appartiennent à aucun mois. Réglez chacune avec son propre bouton **Payer**, ou plusieurs ensemble.
 
 **Étapes**
 
-1. Ouvrez [Mes finances](app:/money) et cochez les factures sans mois à payer. Elles relèvent d'une seule entreprise et d'une seule devise.
-2. Une barre indique combien vous en avez cochées et leur total. Choisissez **Payer** pour payer en ligne, ou **J’ai payé** si vous avez déjà payé autrement.
+1. Ouvrez [Mes finances](app:/me/data?view=finances) et cochez les factures sans mois que vous voulez payer ensemble. Elles relèvent d'une seule entreprise et d'une seule devise.
+2. La page indique combien vous en avez cochées et leur total : à côté de la liste sur un grand écran, en dessous sur un téléphone. Choisissez **Payer** pour payer en ligne, ou **J’ai payé** si vous avez déjà payé autrement.
 3. La confirmation liste les factures et un seul total. Confirmez : un paiement en ligne s'ouvre, ou une seule déclaration est envoyée.
 
 **Bon à savoir**
@@ -2087,25 +2088,25 @@ Une entreprise vous a émis des factures qui n'appartiennent à aucun mois. Elle
 **Voir aussi:** [Vos finances entre espaces](help:user.money.finances)
 
 <!-- anchor: user.money.businesses -->
-### Vos activités en un coup d'œil
+### Vos entreprises en un coup d'œil
 
 **Public:** Administrateur·rice · Propriétaire
 
-Vous dirigez ou gérez une ou plusieurs activités et vous voulez voir, depuis Moi, ce que chacune doit encore recevoir et ce que chacune doit payer.
+Vous dirigez ou gérez une ou plusieurs entreprises et vous voulez voir, depuis Moi, ce que chacune doit encore recevoir et ce que chacune doit payer.
 
 **Étapes**
 
-1. Ouvrez [Mes finances](app:/money). Si vous pouvez lire les finances d'une activité, un sélecteur en haut propose **Personnel** et **Mes activités**.
-2. Choisissez **Mes activités**. Chaque activité a une carte avec un bloc par devise : **À encaisser**, **Déclaré, en attente de confirmation**, **Reçu, pas encore rapproché** et **En attente d'approbation**.
-3. Touchez un montant pour voir les factures qui le composent, **Afficher plus** s'il y en a davantage, et touchez une facture pour l'ouvrir dans son activité.
+1. Ouvrez [Mes finances](app:/me/data?view=finances) dans Moi.
+2. Choisissez **Mes entreprises**, à côté de **Rappels**. Ce choix apparaît si vous pouvez lire les finances d'une entreprise. Chaque entreprise a une carte avec un bloc par devise : **À encaisser**, **Déclaré, en attente de confirmation**, **Reçu, pas encore rapproché** et **En attente d'approbation**.
+3. Touchez un montant pour voir les factures qui le composent, **Afficher plus** s'il y en a davantage, et touchez une facture pour l'ouvrir dans son entreprise.
 4. Sous **À payer**, **Fournisseurs** et **Notes de frais dues aux membres** sont listés à part ; touchez l'un ou l'autre pour voir les obligations qui le composent.
 
 **Bon à savoir**
 
-- Les devises ne sont jamais additionnées, et rien n'est compensé avec ce que l'activité doit. Un remboursement dû aux clients (**Remboursements dus aux clients**) est une ligne à part.
+- Les devises ne sont jamais additionnées, et rien n'est compensé avec ce que l'entreprise doit. Un remboursement dû aux clients (**Remboursements dus aux clients**) est une ligne à part.
 - Un montant à payer mis en attente fait partie de ce qui reste, il ne s'y ajoute pas.
-- Une activité qui n'a pas pu être lue le dit, avec **Réessayer** ; cela ne veut pas dire que rien n'est dû. Une activité dont vous ne pouvez pas lire les finances n'apparaît pas.
-- Être client d'une activité ne donne aucun accès à ses chiffres. Ouvrir une ligne vous amène seulement à l'activité : ce que vous pouvez y faire dépend de votre rôle.
+- Une entreprise qui n'a pas pu être lue le dit, avec **Réessayer** ; cela ne veut pas dire que rien n'est dû. Une entreprise dont vous ne pouvez pas lire les finances n'apparaît pas.
+- Être client d'une entreprise ne donne aucun accès à ses chiffres. Ouvrir une ligne vous amène seulement à l'entreprise : ce que vous pouvez y faire dépend de votre rôle.
 
 **Voir aussi:** [Vos finances dans tous vos espaces](help:user.money.finances)
 

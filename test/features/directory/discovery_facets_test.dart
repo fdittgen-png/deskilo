@@ -19,6 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+import '../../ux/experience_guards.dart' show loadSheetFonts;
 
 const _a = 'https://a.example';
 const _b = 'https://b.example';
@@ -94,7 +95,19 @@ Future<void> _choose(WidgetTester tester, List<String> ids) async {
   await tester.pumpAndSettle();
 }
 
+/// Taps a chip or a button of the line of kinds, which a finger moves sideways.
+Future<void> _tapInLine(WidgetTester tester, String key) async {
+  await tester.ensureVisible(find.byKey(ValueKey(key)));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(ValueKey(key)));
+  await tester.pumpAndSettle();
+}
+
 void main() {
+  // what has room on the line of a phone is measured in the letters of the
+  // app: those of a test are twice as wide
+  setUpAll(() => loadSheetFonts(always: true));
+
   test('the same facts in another order are the same filter; a fact makes the '
       'listing narrowed', () {
     const a = DiscoveryFilter('', amenities: ['wifi', 'kitchen']);
@@ -194,8 +207,7 @@ void main() {
         findsOneWidget,
       );
 
-      await tester.tap(find.byKey(const ValueKey('directory-filters-clear')));
-      await tester.pumpAndSettle();
+      await _tapInLine(tester, 'directory-filters-clear');
       expect(find.text('La Fabrique'), findsOneWidget);
       expect(find.text('Filters'), findsOneWidget);
     },
@@ -245,8 +257,7 @@ void main() {
       'words are there when it comes back', (tester) async {
     await _pumpDiscover(tester, _directory(), home: const _Toggle());
     await _choose(tester, ['wifi']);
-    await tester.tap(find.byKey(const ValueKey('directory-kind-coworking')));
-    await tester.pumpAndSettle();
+    await _tapInLine(tester, 'directory-kind-coworking');
     await tester.enterText(
       find.byKey(const ValueKey('directory-portal-search-2')),
       'Quai',
@@ -269,7 +280,7 @@ void main() {
     );
     expect(
       tester
-          .widget<ChoiceChip>(
+          .widget<RawChip>(
             find.byKey(const ValueKey('directory-kind-coworking')),
           )
           .selected,

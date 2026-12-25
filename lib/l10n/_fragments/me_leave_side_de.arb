@@ -6,5 +6,27 @@
         "type": "String"
       }
     }
+  },
+  "meLeavePlace": "{sides, plural, one{Diesen Ort verlassen} other{{name} verlassen}}",
+  "@meLeavePlace": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meLeaveTestPlace": "{sides, plural, one{Diesen Ort verlassen} other{{name} (Testbetrieb) verlassen}}",
+  "@meLeaveTestPlace": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

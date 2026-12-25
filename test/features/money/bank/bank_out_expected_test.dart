@@ -15,6 +15,7 @@ import 'package:deskilo/core/demo/data/lease_commitment_repository.dart';
 import 'package:deskilo/core/demo/data/premises_lease_repository.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/format/cents.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/application/commitment_commands.dart';
 import 'package:deskilo/features/money/application/expected_bill_match.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
@@ -219,6 +220,8 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            // The page names the year of a period when it is not the current one: today is a day of the statement's month.
+            clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 1, 5))),
             vatRatesProvider.overrideWith((ref) async => const [VatRate(id: 'r-20', label: 'Standard', percent: 20, isDefault: true)]),
             bankStatementRepositoryProvider.overrideWithValue(bank),
             purchaseRepositoryProvider.overrideWithValue(purchases),

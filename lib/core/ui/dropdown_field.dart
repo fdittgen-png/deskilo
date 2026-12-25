@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 
 import 'form_kit.dart' show FormErrorsScope;
 import 'kit/headed_field.dart';
+import 'me_kit/me_tokens.dart';
 
 /// One value of [T] chosen from [items], with a [hint] while none is and an
 /// [error] under the field (or, with [fieldKey], the form's error for it).
@@ -75,6 +76,8 @@ class AppDropdownField<T> extends StatelessWidget {
     final headed = HeadedField.of(context);
     return HeadedField.named(context, label: label, child: DropdownButtonFormField<T>(
       isExpanded: true,
+      // in Me the value is written as in every other field of it; elsewhere as the platform does
+      style: Theme.of(context).extension<MeTokens>() == null ? null : Theme.of(context).textTheme.bodyLarge,
       initialValue: value,
       focusNode: fieldKey == null ? null : scope?.focusNodeFor?.call(fieldKey!),
       decoration: InputDecoration(

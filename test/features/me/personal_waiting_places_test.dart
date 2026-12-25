@@ -7,6 +7,7 @@
 import 'package:deskilo/core/data/host_composition.dart';
 import 'package:deskilo/core/data/host_read.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/me/application/personal_commitments.dart';
 import 'package:deskilo/features/me/domain/personal_commitment.dart';
 import 'package:deskilo/features/me/presentation/personal_waiting_places.dart';
@@ -79,6 +80,7 @@ Future<(_Port, List<String>)> _pump(WidgetTester tester, List<PersonalWaitingPla
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        clockProvider.overrideWithValue(FixedClock(_now)),
         mySessionBookingPortProvider.overrideWith((ref, source) {
           hosts.add(source.installationId);
           return port;
@@ -133,13 +135,21 @@ void main() {
       expect(find.text('Yoga Flow'), findsOneWidget);
       expect(find.textContaining('Studio Brighton'), findsOneWidget);
       expect(find.text('No. 3 on the waiting list'), findsOneWidget);
+      // its day stands before it, the weekday and the hour beside the business
+      for (final text in ['11', 'Dec', 'Fri, ${_format.wallTime(DateTime(2026, 12, 11, 15))} · Studio Brighton']) {
+        expect(
+          find.descendant(of: find.byKey(const ValueKey('me-waiting-inst-studio-w1')), matching: find.text(text)),
+          findsOneWidget,
+          reason: text,
+        );
+      }
       expect(find.byKey(const ValueKey('me-waiting-give-up-inst-studio-w1')), findsOneWidget);
       expect(find.byKey(const ValueKey('me-waiting-take-inst-studio-w1')), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }
 
-  testWidgets('giving up asks first, naming the class and the business, then gives it back on its own host', (
+  testWidgets('giving up asks first, naming the class, the business and the day, then gives it back on its own host', (
     tester,
   ) async {
     final (port, hosts) =
@@ -149,6 +159,7 @@ void main() {
     final question = tester.widget<Text>(find.byKey(const ValueKey('me-waiting-give-up-question'))).data!;
     expect(question, contains('Yoga Flow'));
     expect(question, contains('Studio Brighton'));
+    expect(question, contains('Fri, Dec 11 ${_format.wallTime(DateTime(2026, 12, 11, 15))}'));
     expect(port.calls, isEmpty, reason: 'nothing is given back before the person says so');
     await tester.tap(find.byKey(const ValueKey('me-waiting-give-up-confirm')));
     await tester.pumpAndSettle();
@@ -165,11 +176,31 @@ void main() {
         _now,
       ),
     );
-    expect(find.textContaining('A place is held for you until'), findsOneWidget);
+    expect(
+      find.text('A place is held for you until ${_format.wallTime(DateTime(2026, 12, 10, 10))}'),
+      findsOneWidget,
+      reason: 'today, the hour is enough',
+    );
     await tester.tap(find.byKey(const ValueKey('me-waiting-take-inst-studio-o1')));
     await tester.pumpAndSettle();
     expect(port.calls, ['book ws-studio session-o1 member-bruno']);
     expect(find.text('Booked: Yoga Flow at Studio Brighton'), findsOneWidget);
+  });
+
+  testWidgets('a place held until another day says that day too', (tester) async {
+    await _pump(
+      tester,
+      waitingPlacesOf(
+        _composed([
+          _row('o1', SessionBookingState.offered, offeredUntil: _now.add(const Duration(hours: 24)), inHours: 54),
+        ]),
+        _now,
+      ),
+    );
+    expect(
+      find.text('A place is held for you until Fri, Dec 11 ${_format.wallTime(DateTime(2026, 12, 11, 9))}'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('each act names its class, day and business to a screen reader; two places of one class are apart', (

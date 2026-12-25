@@ -20,6 +20,7 @@ import 'package:deskilo/features/me/domain/me_calendar.dart';
 import 'package:deskilo/features/me/presentation/me_calendar_screen.dart';
 import 'package:deskilo/features/me/providers/me_calendar_providers.dart';
 import 'package:deskilo/features/projects/domain/project.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecimal;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -176,8 +177,8 @@ void main() {
   testWidgets('the calendar file writes an all-day item as its own date', (tester) async {
     final saved = <String, Uint8List>{};
     await _pump(tester, _phone, saved: saved);
-    await tester.tap(find.byKey(const ValueKey('me-calendar-download')));
-    await tester.pumpAndSettle();
+    await press(tester, find.byKey(const ValueKey('me-calendar-more')));
+    await press(tester, find.byKey(const ValueKey('me-calendar-download')));
     final text = utf8.decode(saved.values.single);
     expect(text, contains('DTSTART;VALUE=DATE:20260513'));
     expect(text, contains('DTEND;VALUE=DATE:20260514'));
@@ -240,12 +241,22 @@ void main() {
   });
 
   test('a project book gives its work and its two days, by title, and an open-ended one its first day', () {
-    const book = ProjectBook(
-      projects: [
+    final book = ProjectBook(
+      projects: const [
         Project(id: 'p-1', title: 'Fair', category: 'Design', customer: 'c-1', starts: '2026-05-13', ends: '2026-05-15'),
         Project(id: 'p-2', title: 'Audit', category: 'Design', customer: 'c-1', starts: '2026-05-14'),
       ],
-      entries: [ProjectEntry(id: 'e-2', project: 'p-1', kind: ProjectKind.sale, label: 'Posters', day: '2026-05-14', minutes: 1, sell: 120)],
+      entries: [
+        ProjectEntry(
+          id: 'e-2',
+          project: 'p-1',
+          kind: ProjectKind.sale,
+          label: 'Posters',
+          day: '2026-05-14',
+          minutes: 1,
+          sell: ExactDecimal.parse('120'),
+        ),
+      ],
     );
     final items = meProjectItems(book, 'ws-1', 'Studio', DateTime(2026, 5, 11), DateTime(2026, 5, 18));
     expect(

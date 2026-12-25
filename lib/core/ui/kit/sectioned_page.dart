@@ -21,10 +21,15 @@ import 'package:flutter/material.dart';
 import '../../theme/app_radius.dart';
 import '../../theme/app_spacing.dart';
 import '../adaptive/page_measures.dart';
+import '../me_kit/me_sections.dart';
+import '../me_kit/me_tokens.dart';
 import 'bottom_action_bar.dart';
 import 'form_scroll.dart';
 import 'kit_card.dart';
 import 'kit_metrics.dart';
+
+//
+// In Me the sections stand on the page itself, as everything of the person's own does: a quiet name over its lines.
 
 /// The measures of a sectioned page.
 abstract final class SectionedPageMetrics {
@@ -140,6 +145,7 @@ class SectionedPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
+      final inMe = Theme.of(context).extension<MeTokens>() != null;
       final cards = layout == SectionLayout.cards;
       final beside = SectionedPageMetrics.beside(box.maxWidth);
       final gutter = beside ? AppSpacing.xl : AppSpacing.screenGutter;
@@ -157,14 +163,16 @@ class SectionedPage extends StatelessWidget {
             child: FormScroll(
               key: ValueKey('$id-sections'),
               controller: controller,
-              padding: EdgeInsets.fromLTRB(
+              padding: inMe
+                  ? const EdgeInsets.only(bottom: MeSpace.s6)
+                  : EdgeInsets.fromLTRB(
                 gutter,
                 AppSpacing.lg,
                 gutter,
                 AppSpacing.xl,
               ),
               children: [
-                Align(
+                if (inMe) _inMe() else Align(
                   alignment: Alignment.topCenter,
                   child: SizedBox(
                     width: width,
@@ -202,6 +210,16 @@ class SectionedPage extends StatelessWidget {
         ],
       );
     },
+  );
+
+  /// The sections as Me draws them: under their headings, without a card.
+  Widget _inMe() => MeSections(
+    id: id,
+    header: header,
+    sections: [
+      for (final PageSection(:id, :title, :description, :help, :action, :padded, :children) in sections)
+        (id: id, title: title, about: description, ends: [?help, ?action], padded: padded, children: children),
+    ],
   );
 }
 

@@ -349,24 +349,24 @@ You want administrators to delete their own bookings without waiting.
 
 **Audience:** Everyone
 
-You want all your conversations in one list, whichever space or server they belong to.
+You want all your conversations in one list, whichever business or server they belong to.
 
 <p><img src="images/user-collaborate-messages.en.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Messages](app:/me?tab=messages) in Me.
-2. Read each row: the title, the context (for example "In" a space, "Person to person", "Group"), the last message and the unread count.
-3. Filter with **All**, **Unread** or **Archived**, open **Starred** for the messages you starred, or tap the magnifier to search.
-4. Press and hold a row to **Pin to top**, **Mute notifications**, **Mark as unread** or **Archive**.
-5. Tap a row to open the conversation.
+1. Open [Messages](app:/me/messages) in Me.
+2. Read each line: who it is with, where it belongs (a business in its colour, "Person to person" or "Group"), the last message and the unread count. What you pinned comes first, then **Today**, **Yesterday** and **Earlier**.
+3. Narrow the list with **All**, **Unread** or **Archived**, with one business, or with **Person to person**. Type in **Search** to find a conversation or words in a message.
+4. Press and hold a line, or click it with the right mouse button, to **Pin to top**, **Mute notifications**, **Mark as unread** or **Archive**.
+5. Tap a line to open the conversation. On a wide screen it opens beside the list. Press and hold a message to **Star**, **Forward** or copy it, and to **Edit** or delete your own.
 
 **Good to know**
 
+- **Starred**, behind the three dots at the top, lists the messages you starred.
 - Conversations from your other connected servers appear in the same list, with the server named.
-- Only the people in a conversation can open it; a space's owners and administrators cannot read it. Messages are not end-to-end encrypted: whoever runs the server a conversation lives on can technically reach it. See [Your data, your rights](help:user.privacy.consent).
-- A message you wrote shows a tick when delivered and a blue double tick once read.
-- An archived conversation keeps its history. A muted one stays silent but is still counted.
+- Only the people in a conversation can open it; a business's owners and administrators cannot read it. Messages are not end-to-end encrypted: whoever runs the server a conversation lives on can technically reach it. See [Your data, your rights](help:user.privacy.consent).
+- A message you wrote shows a tick when delivered and a coloured double tick once read. An archived conversation keeps its history. A muted one stays silent but is still counted.
 - From the workspace, **Open my messenger** (in Alerts) leads here.
 
 **See also:** [Writing to a member](help:user.collaborate.contact) · [Start a conversation or a group](help:user.collaborate.messages-new)
@@ -382,10 +382,10 @@ You want to write to someone new, or to several people at once.
 
 **Steps**
 
-1. In [Messages](app:/me?tab=messages), tap **New conversation**.
-2. Type a name under **Find available people** and tap the magnifier.
-3. Tap the person; the chat opens.
-4. For a group, tap **New group** instead, give it a **Group name**, **Add people** and tap **Create group**.
+1. In [Messages](app:/me/messages), tap **New conversation**.
+2. Type a name: people appear from the first letter.
+3. Tap the person; the conversation opens.
+4. For a group, choose **New group** behind the three dots at the top, give it a **Group name**, **Add people** and tap **Create group**.
 
 <p><img src="images/user-collaborate-messages-group.en.jpg" width="280"></p>
 
@@ -408,14 +408,14 @@ Someone you did not choose to hear from wrote to you, and you decide what happen
 
 **Steps**
 
-1. Open [Messages](app:/me?tab=messages). A card **Message requests** appears above your conversations when there is one.
+1. Open [Messages](app:/me/messages). **Message requests** stands above your conversations when there is one.
 2. Read the first message.
 3. Tap **Accept** to turn it into a conversation, **Ignore** to hide it, or **Block** to end all contact.
 
 **Good to know**
 
-- The card says it plainly: these people are outside the ones you chose to be reachable by, and they are not told what you decide.
-- Who may write to you first is set in Me, under **Who can start a conversation with me**.
+- The page says it plainly: these people are outside the ones you chose to be reachable by, and they are not told what you decide.
+- Who may write to you first is set in [Privacy and account](app:/me/account), at **Who can start a conversation with me**.
 
 **See also:** [Block someone](help:user.collaborate.block) · [Who can see my data](help:user.privacy.visibility)
 
@@ -432,7 +432,7 @@ You want a person to stop seeing you and writing to you.
 
 1. Tap **Block** on a message request, or **Block this person** in a conversation.
 2. Confirm.
-3. To undo it, open Me, then **Blocked people**, and tap **Unblock** beside the name.
+3. To undo it, open [Privacy and account](app:/me/account), go to **Blocked people** and tap **Unblock** beside the name.
 
 **Good to know**
 
@@ -454,13 +454,13 @@ You want to know what alerts you, and to switch alerts off on this device if you
 
 1. Open [Privacy & data](app:/privacy).
 2. Use the switch **Push notifications on this device** to turn push on or off.
-3. To silence one conversation, press and hold it in [Messages](app:/me?tab=messages) and choose **Mute notifications**.
+3. To silence one conversation, press and hold it in [Messages](app:/me/messages) and choose **Mute notifications**.
 
 **Good to know**
 
 - You are alerted to requests waiting for your confirmation and to messages: in the feed and on the bell, by push when your installation has push set up, and, in the installed app (not in the browser), by a reminder on your device 15 minutes before a booking you have not checked in to yet.
 - DesKilo sends no e-mail of its own: the only e-mails are your account's (sign-up confirmation, password reset).
-- The bell and the app icon show the same number: your pending confirmations, the updates you have not opened yet and unread messages to the whole space. Direct messages are counted in [Messages](app:/me?tab=messages).
+- The bell and the app icon show the same number: your pending confirmations, the updates you have not opened yet and unread messages to the whole space. Direct messages are counted in [Messages](app:/me/messages).
 - Off, the app keeps working; nothing is sent to this device. There are no separate switches per category. If your system blocks the app's notifications, allow them in the system settings. A browser that was told no does not ask again: allow them in the settings of the page, beside its address.
 
 **See also:** [Events & confirmations](help:user.collaborate.events) · [Your data, your rights](help:user.privacy.consent)
@@ -470,27 +470,26 @@ You want to know what alerts you, and to switch alerts off on this device if you
 
 **Audience:** Everyone
 
-You want to find workspaces that publish themselves, and write to their hosts.
+You want to find businesses that publish themselves, and write to their hosts.
 
 <p><img src="images/user-collaborate-discover.en.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Discover](app:/me?tab=discover) in Me. It opens on the map.
-2. Type in **Search workspaces** and tap the magnifier.
-3. Swipe the cards under the map, or tap the pin symbol on a card to **Locate on map**.
-4. Tap the list button to switch to **List**, and the map button to come back to **Map**.
-5. Tap a workspace to read its public page: description, address, contacts, website, public floor plan.
-6. Use **Write to the hosts**, the chat button beside a host, **Enter** or **Request a workspace profile**, as the workspace offers.
+1. Open [Discover](app:/me/discover) in Me.
+2. Type a city, a service or a name into the search field at the top, or choose a kind of business on the line below it.
+3. Switch between **List** and **Map**. On the map, tap a pin or swipe the cards to go from place to place.
+4. Tap a place to read its public page: description, address, contacts, website, public floor plan. On a wide screen it opens beside the list.
+5. Use **Send a message**, the chat button beside a host, **Ask to join** or **Enter**, as the business offers. The bookmark keeps a place for later: **Saved** shows only those.
 
 **Good to know**
 
-- Only workspaces whose owner chose **Visible in the public directory** appear. If none match, the screen says **No published workspaces found.**
-- Writing to someone or asking to join connects you to that workspace's server first, and asks you before anything is sent.
-- Your messages with people on other servers appear in [Messages](help:user.collaborate.messages); manage those servers under **Connected servers**.
+- Only businesses whose owner chose **Visible in the public directory** appear. If none match, the page says so and offers the way back.
+- Writing to someone or asking to join connects you to that business's server first, and asks you before anything is sent.
+- Your messages with people on other servers appear in [Messages](help:user.collaborate.messages); manage those servers under **Connected servers** in [Privacy and account](app:/me/account).
 - Owners publish their page from their settings.
 
-**See also:** [Start a conversation or a group](help:user.collaborate.messages-new)
+**See also:** [Find a workspace](help:user.start.find) · [Start a conversation or a group](help:user.collaborate.messages-new)
 
 <!-- anchor: user.collaborate.availability-search -->
 ### Search for availability
@@ -501,11 +500,11 @@ You want to know which of the businesses Discover lists has a desk, a meeting ro
 
 **Steps**
 
-1. Search in [Discover](app:/discover) for the businesses you want to ask.
-2. Tap **Search these businesses for availability** at the top.
+1. Search in [Discover](app:/me/discover) for the businesses you want to ask.
+2. Tap the three dots at the top and choose **Search these businesses for availability**.
 3. Choose **What**, **For how many people** and the dates (tomorrow unless you change them), then tap **Search**. Tap **Stop** to keep only what has come back so far.
 4. Read each business's answer under its name: **Available**, **Available, list price**, **No room for these dates**, **Does not answer this search**, **Did not answer** or **Answer expired: search again**.
-5. Tap **Open** beside an offer to read that business's page and book there.
+5. Tap **Open** beside an offer to read that business's page and book there. The answers stay behind it.
 
 **Good to know**
 
@@ -525,7 +524,7 @@ You want people outside your spaces to be able to read a few words about you.
 
 **Steps**
 
-1. Open Me, then the **Privacy** section.
+1. Open [Privacy and account](app:/me/account) and go to **Who sees me**.
 2. Switch on **Public profile** and confirm **Publish**.
 3. Tap **Copy the link** and share it.
 4. Switch it off at any time to withdraw it.
@@ -547,9 +546,9 @@ You asked to visit a space without becoming a member, and want to follow it.
 
 **Steps**
 
-1. Open Me, then Home.
-2. Find **My visits**: each visit shows the space, the time and a status (**Requested**, **Confirmed**, **Declined**, **Cancelled** or **Expired**).
-3. To withdraw one that is still ahead, tap **Cancel this visit**.
+1. Open [My places](app:/me/spaces) and go to **My visits**. **Requests and visits** shows them without the places.
+2. Read each visit: the business, the day and the hours, and where it stands (**Requested**, **Confirmed**, **Declined**, **Cancelled** or **Expired**).
+3. To withdraw one that is still ahead, tap it, choose **Cancel this visit** and confirm.
 
 **Good to know**
 

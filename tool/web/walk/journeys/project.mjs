@@ -23,10 +23,10 @@ const SALE = { label: 'Workshop day', price: '450.00' };
 // Before VAT, like every price and cost the form asks.
 const PURCHASE = { label: 'Proof prints', cost: '80.00' };
 
-// 16 hours of the 24.
-const HOURS_USED = '16.00 / 24';
+/** "Time: 16 h of 24 h". */
+const hoursUsed = (t) => t('projectsTimeOf', { time: t('projectsHours', { hours: '16' }), planned: t('projectsHours', { hours: '24' }) });
 // 16 × 80.00 = 1,280.00 and the workshop, 450.00: 1,730.00 of the 2,000. The purchase is not sold on, so not in it.
-const BUDGET_USED = '1,730.00 / 2000';
+const budgetUsed = (t) => t('projectsSalesOf', { sales: '€1,730.00', budget: '€2,000.00' });
 // 20 % of 1,730.00 is 346.00, so the invoice is 2,076.00.
 const NET = 173000;
 const VAT = 34600;
@@ -37,6 +37,10 @@ const PRINTER_BILL = 9600;
 
 /** The date that lies [days] from today in Paris, "2026-12-22". */
 const dayFromNow = (days) => clock(new Date(Date.now() + days * 86400000)).date;
+
+/** [date], such as "2026-12-22", as the app shows it in English: "22 Dec 2026". */
+const shownDate = (date) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' })
+  .format(new Date(date + 'T00:00:00Z'));
 
 /** The title of an entry on the page of the project: "Time · Illustration". */
 const entry = (t, kind, { label }) => t('projectsEntryTitle', { kind: t(kind), label });
@@ -93,7 +97,7 @@ async function startProject(owner, t) {
   await owner.step('makes a project with a budget', async (app) => {
     await typeProject(app);
     await app.tap(t('commonSave'));
-    await app.see([CUSTOMER, CATEGORY, t('projectsPeriod', { starts, ends })].join(' · '));
+    await app.see([CUSTOMER, CATEGORY, t('projectsPeriod', { starts: shownDate(starts), ends: shownDate(ends) })].join(' · '));
   });
 }
 
@@ -138,8 +142,8 @@ async function recordWork(owner, t) {
   }
   // The page shows hours and sales against what was planned; it has no total of the costs.
   await owner.step('reads the hours and the budget against what was used', async (app) => {
-    await app.see(HOURS_USED);
-    await app.see(BUDGET_USED);
+    await app.see(hoursUsed(t));
+    await app.see(budgetUsed(t));
   });
 }
 

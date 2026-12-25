@@ -3,25 +3,22 @@ import 'package:flutter/material.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_radius.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/ui/kit/kit_card.dart';
-import '../../workspace/presentation/business_kind_names.dart';
-import '../domain/place_summary.dart';
+import '../../../core/ui/adaptive/window_class.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../domain/public_workspace.dart';
+import 'place_look.dart';
 import 'public_profile_facts.dart';
-import 'public_profile_image.dart';
 import 'public_service_line.dart';
 import 'saved_place_button.dart';
 
-/// How many published services a card names; the page lists them all.
+/// How many published services an entry names; the page lists them all.
 const int _servicesShown = 3;
 
-/// One listed space: its name, its place, what it offers, and three
-/// separate actions (Bookmark, View, Locate on map). The card itself is
-/// not tappable: no interactive surface encloses the buttons, so the
-/// keyboard and a screen reader walk the text and then the actions, row
-/// after row, in the order the list shows them.
+/// One listed place: its name, where and what it is, what it published to be compared by, and three separate actions
+/// (Bookmark, Locate on map, View). A tap on its words views it too; the buttons stand beside the words and never inside
+/// another control, so the keyboard and a screen reader walk the text and then the actions, place after place, in the order
+/// the list shows them.
 class DirectoryRow extends StatelessWidget {
   const DirectoryRow({
     super.key,
@@ -40,101 +37,49 @@ class DirectoryRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l10n;
-    final theme = Theme.of(context);
-    final w = workspace;
-    final id = '${w.source}/${w.id}';
-    // The town and the kind, when the space published them -- never the host
-    // it is served from. #3554 — the business's kind (its primary one this
-    // app can name); the legal form only from an installation that
-    // publishes no kind.
-    final kind =
-        w.kinds.map((code) => businessKindLabel(l, code)).nonNulls.firstOrNull ??
-        switch (PublicHostType.fromWire(w.text('host_type'))) {
-          PublicHostType.association => l.portalAssociation,
-          PublicHostType.company => l.portalCompany,
-          PublicHostType.person => '',
-        };
-    final place = [
-      cityOfAddress(w.text('address')),
-      kind,
-    ].where((part) => part.isNotEmpty).join(' · ');
-    // #3554 — up to three published services, each in its own currency,
-    // named, with its tax word: never a "from" price across them.
+    final l10n = context.l10n, place = workspace, id = '${place.source}/${place.id}';
+    final where = placeTownAndKind(l10n, place), description = place.text('description');
+    // #3554 -- up to three published services, each in its own currency, named, with its tax word: never a "from" price
+    // across them
     final format = personalFormatOf(context);
-    final services = [
-      for (final s in w.services.take(_servicesShown))
-        publicServiceLine(
-          l,
-          s,
-          format.moneyNamed(s.currency).formatMinor(s.priceMinor),
-        ),
-    ];
-    final description = w.text('description');
-    final muted = theme.textTheme.bodyMedium?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-    );
-    return Padding(
+    return MeEntry(
       key: ValueKey('directory-row-$id'),
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: DecoratedBox(
-        position: DecorationPosition.foreground,
-        decoration: BoxDecoration(
-          borderRadius: AppRadius.xlAll,
-          border: selected
-              ? Border.all(color: theme.colorScheme.primary, width: 2)
-              : null,
-        ),
-        child: KitCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              MergeSemantics(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    PublicProfileImage(workspace: w, compact: true),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(w.name, style: theme.textTheme.titleMedium),
-                          if (place.isNotEmpty) Text(place, style: muted),
-                          for (final line in services) Text(line),
-                          if (description.isNotEmpty)
-                            Text(description, maxLines: 2, overflow: TextOverflow.ellipsis),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              PublicProfileFacts(workspace: w, compact: true),
-              const SizedBox(height: AppSpacing.sm),
-              Wrap(
-                spacing: AppSpacing.sm,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  SavedPlaceButton(workspace: w, iconOnly: true),
-                  FilledButton.tonalIcon(
-                    key: ValueKey('directory-view-$id'),
-                    icon: const Icon(Icons.arrow_forward),
-                    label: Text(l.discoveryView),
-                    onPressed: onView,
-                  ),
-                  IconButton(
-                    key: ValueKey('directory-locate-$id'),
-                    tooltip: l.directoryLocate,
-                    icon: const Icon(Icons.location_on_outlined),
-                    onPressed: onLocate,
-                  ),
-                ],
-              ),
-            ],
+      title: place.name,
+      hue: placeHueOf(context, place),
+      open: selected,
+      face: PlaceFace(
+        place,
+        keys: 'directory-picture-$id',
+        // a phone keeps the room for the words
+        size: WindowClass.of(context).atLeast(WindowClass.medium) ? MeSpace.s14 : MeLayout.faceSize,
+      ),
+      lines: [
+        if (where.isNotEmpty) Text(where),
+        if (description.isNotEmpty) Text(description, maxLines: 2, overflow: TextOverflow.ellipsis),
+        for (final service in place.services.take(_servicesShown))
+          Text(
+            publicServiceLine(l10n, service, format.moneyNamed(service.currency).formatMinor(service.priceMinor)),
           ),
-        ),
+        PublicProfileSigns(workspace: place),
+      ],
+      buttonOpens: true,
+      onTap: onView,
+      button: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SavedPlaceButton(workspace: place, iconOnly: true),
+          IconButton(
+            key: ValueKey('directory-locate-$id'),
+            tooltip: l10n.directoryLocate,
+            icon: const Icon(Icons.location_on_outlined),
+            onPressed: onLocate,
+          ),
+          FilledButton.tonal(
+            key: ValueKey('directory-view-$id'),
+            onPressed: onView,
+            child: Text(l10n.discoveryView),
+          ),
+        ],
       ),
     );
   }

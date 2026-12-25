@@ -227,6 +227,11 @@ void main() {
     testWidgets('no document read, no export entry', (tester) async {
       await _show(tester, const FinanceOverview(), _Saver());
       expect(find.byKey(const ValueKey('my-finances-export')), findsNothing);
+      // nor behind the three dots, where the tools stand that have no room
+      await tester.tap(find.byKey(const ValueKey('finances-page-more')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('personal-invoice-process')), findsOneWidget);
+      expect(find.byKey(const ValueKey('my-finances-export')), findsNothing);
     });
   });
 }

@@ -35,7 +35,10 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/help_row.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../../core/ui/open_modal.dart';
+import '../../../../core/ui/row_sign.dart';
+import '../../../../core/ui/settings_dialog.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/widgets/badge_pin_tile.dart';
 import '../../../mcp/presentation/widgets/mcp_settings_tiles.dart';
@@ -67,7 +70,6 @@ import '../widgets/whatsapp_dialog.dart';
 
 part '../widgets/account_settings_dialogs.dart';
 part '../widgets/account_settings_tiles.dart';
-
 
 /// App settings. Sign-out lives here; more sections arrive with their Epics.
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -400,8 +402,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ]),
       ];
 }
-
-
 
 /// #4795 -- the membership card's line at the desk: the reader's role here.
 String? _roleWord(AppLocalizations l10n, Member? me) => switch (me) {

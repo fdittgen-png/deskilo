@@ -1,7 +1,7 @@
 <!-- anchor: user.settings.overview -->
 ## Einstellungen & Profil und Ihre Daten
 
-Alles Persönliche an DesKilo liegt an zwei Orten: in **Ich**, das in jedem Workspace Ihnen gehört, und in den **Einstellungen**, wo ein einzelner Workspace aufbewahrt, was zu Ihrer Mitgliedschaft dort gehört. Dieses Kapitel führt durch beides, dann durch Ihre Datenschutzrechte und die Möglichkeit, einen eigenen Server zu betreiben.
+Alles Persönliche an DesKilo liegt an zwei Orten: in **Ich**, das in jedem Workspace Ihnen gehört, und in den **Einstellungen**, wo ein einzelner Workspace aufbewahrt, was zu Ihrer Mitgliedschaft dort gehört. Was Ihnen gehört, steht auf einer Seite von Ich: [Privatsphäre und Konto](app:/me/account), hinter Ihrem Bild. Dieses Kapitel führt durch beides, dann durch Ihre Datenschutzrechte und die Möglichkeit, einen eigenen Server zu betreiben.
 
 In diesem Kapitel:
 - [Wie die Einstellungen aufgebaut sind](help:user.settings.organisation) und [der Schalter nur für diesen Workspace](help:user.settings.scope)
@@ -72,7 +72,7 @@ Sie möchten, dass Menschen Sie im Verzeichnis, auf dem Plan und in Nachrichten 
 
 **Schritte**
 
-1. Öffnen Sie [Ich](app:/me?tab=me). Ihr Konto sind die Blöcke **Profil**, **Einstellungen**, **Erweitert** und **Datenschutz** dieser Seite.
+1. Öffnen Sie in Ich [Privatsphäre und Konto](app:/me/account). Die Seite hat fünf Teile: **Profil**, **Wer mich sieht**, **Einstellungen**, **Verbindungen** und **Hilfe**. Die Zeile oben führt zu jedem davon.
 2. Tippen Sie auf **Foto**.
 3. Wählen Sie **Foto auswählen** und suchen Sie ein Bild aus, oder wählen Sie **Foto entfernen**.
 
@@ -95,7 +95,7 @@ Sie möchten, dass Ihre Rechnungen und Briefe Ihren Namen und Ihre Angaben richt
 
 **Schritte**
 
-1. Öffnen Sie [Ich](app:/me?tab=me) und tippen Sie auf **Persönliche Angaben**.
+1. Öffnen Sie [Privatsphäre und Konto](app:/me/account) und tippen Sie auf **Persönliche Angaben**.
 2. Wählen Sie eine **Anrede**, wenn Sie eine vor Ihrem Namen gedruckt haben möchten, und füllen Sie dann **Vorname**, **Nachname**, **Firma (optional)**, die Adresse, **Telefon** und **E-Mail für Dokumente** aus.
 3. Prüfen Sie **Auf Ihren Dokumenten**, das zeigt, wie es gedruckt wird.
 4. Beantworten Sie die Fragen, die Ihr Workspace unter einer eigenen Überschrift ergänzt, und tippen Sie dann auf **Speichern**.
@@ -119,13 +119,13 @@ Sie möchten, dass Rechnungen an die richtige Stelle gehen.
 
 **Schritte**
 
-1. Öffnen Sie [Ich](app:/me?tab=me) und tippen Sie auf **Persönliche Angaben**.
+1. Öffnen Sie [Privatsphäre und Konto](app:/me/account) und tippen Sie auf **Persönliche Angaben**.
 2. Füllen Sie **Straße und Hausnummer**, **Postleitzahl** und **Ort** aus.
 3. Wählen Sie Ihr **Land** und tippen Sie dann auf **Speichern**.
 
 **Gut zu wissen**
 
-- Nutzt Ihr Workspace das Formular für persönliche Angaben nicht, zeigt Ich stattdessen eine einfachere Zeile **Adresse** mit einer Auswahl **Land**.
+- Nutzt Ihr Workspace das Formular für persönliche Angaben nicht, zeigt die Seite stattdessen eine einfachere Zeile **Adresse** mit einer Auswahl **Land**.
 - Die Adresse wird auf Ihren Rechnungen gedruckt.
 
 **Siehe auch:** [Persönliche Angaben](help:user.profile.settings.personal-info)
@@ -141,7 +141,7 @@ Sie werden als Unternehmen abgerechnet und möchten, dass die Rechnung Ihre Umsa
 
 **Schritte**
 
-1. Öffnen Sie [Ich](app:/me?tab=me) und tippen Sie auf **Persönliche Angaben**.
+1. Öffnen Sie [Privatsphäre und Konto](app:/me/account) und tippen Sie auf **Persönliche Angaben**.
 2. Tragen Sie Ihre Nummer bei **USt-IdNr. (optional)** ein.
 3. Ergänzen Sie Ihr **Handelsregister / Kennung (optional)**, falls Sie eines haben, und tippen Sie dann auf **Speichern**.
 
@@ -185,7 +185,7 @@ Sie möchten, dass Kolleginnen und Kollegen Sie auf WhatsApp erreichen, oder die
 
 **Schritte**
 
-1. Öffnen Sie [Ich](app:/me?tab=me) und tippen Sie auf **WhatsApp**.
+1. Öffnen Sie [Privatsphäre und Konto](app:/me/account) und tippen Sie auf **WhatsApp**.
 2. Tragen Sie Ihre Nummer bei **WhatsApp-Nummer** ein, mit der Landesvorwahl.
 3. Tippen Sie auf **Speichern**. Um nichts mehr zu teilen, leeren Sie das Feld und speichern.
 
@@ -298,7 +298,7 @@ Sie möchten die App in Ihrer eigenen Sprache.
 
 **Schritte**
 
-1. Öffnen Sie [Ich](app:/me?tab=me) und tippen Sie auf **Sprache**.
+1. Öffnen Sie [Privatsphäre und Konto](app:/me/account) und tippen Sie auf **Sprache**.
 2. Wählen Sie eine Sprache oder **Systemstandard**, um Ihrem Smartphone zu folgen.
 
 **Gut zu wissen**
@@ -319,7 +319,7 @@ Sie möchten die App heller oder dunkler.
 
 **Schritte**
 
-1. Öffnen Sie [Ich](app:/me?tab=me) und tippen Sie auf **Design**.
+1. Öffnen Sie [Privatsphäre und Konto](app:/me/account) und tippen Sie auf **Design**.
 2. Wählen Sie **Systemstandard**, **Hell** oder **Dunkel**.
 
 **Gut zu wissen**
@@ -338,7 +338,7 @@ Sie bevorzugen die untere Leiste oder das Menü, das Sie vom Web kennen.
 
 **Schritte**
 
-1. Öffnen Sie [Ich](app:/me?tab=me) und tippen Sie auf **Navigation**.
+1. Öffnen Sie [Privatsphäre und Konto](app:/me/account) und tippen Sie auf **Navigation**.
 2. Wählen Sie **Standard für dieses Gerät**, **Klassisch: die untere Leiste und der runde Knopf** oder **Menü: das Hamburger-Menü wie im Web**.
 
 **Gut zu wissen**
@@ -426,7 +426,7 @@ Sie haben die Hilfe-Hinweise ausgeblendet und möchten sie nun zurück.
 
 **Schritte**
 
-1. Öffnen Sie [Ich](app:/me?tab=me).
+1. Öffnen Sie [Privatsphäre und Konto](app:/me/account) und gehen Sie zu **Einstellungen**.
 2. Tippen Sie auf **Hilfe-Hinweise wieder anzeigen**.
 
 **Gut zu wissen**
@@ -468,7 +468,7 @@ Sie möchten sich außer mit Ihrer E-Mail auch mit einer anderen Identität anme
 
 **Schritte**
 
-1. Öffnen Sie [Ich](app:/me?tab=me) und tippen Sie auf **Verknüpfte Konten**.
+1. Öffnen Sie [Privatsphäre und Konto](app:/me/account) und tippen Sie auf **Verknüpfte Konten**.
 2. Tippen Sie neben einem Anbieter auf **Verknüpfen** und schließen Sie den Vorgang im Browser ab.
 3. Um eines zu entfernen, tippen Sie auf **Trennen**.
 
@@ -512,17 +512,17 @@ Sie möchten Punkt für Punkt entscheiden, wer Ihren Namen, Ihre Kurzbiografie, 
 
 **Schritte**
 
-1. Öffnen Sie [Ich](app:/me?tab=me) und scrollen Sie zu **Datenschutz**, zur Karte **Wer mich sieht**.
-2. Tippen Sie auf einen Punkt: **Über mich**, **Name und Foto**, **Beruf und Kurzprofil**, **WhatsApp und E-Mail**, **Heute im Space** oder **Wer ein Gespräch mit mir beginnen darf**.
-3. Wählen Sie ein Publikum, zum Beispiel **Niemand**, **Mitglieder meiner Spaces** oder **Mitglieder ausgewählter Spaces**, haken Sie Spaces an, wenn Sie welche gewählt haben, und tippen Sie auf **Speichern**.
-4. Prüfen Sie **Wie andere mich sehen** am Fuß der Karte.
+1. Öffnen Sie [Privatsphäre und Konto](app:/me/account) und gehen Sie zu **Wer mich sieht**.
+2. Tippen Sie auf einen Punkt: **Über mich**, **Name und Foto**, **Beruf und Kurzprofil**, **WhatsApp und E-Mail**, **Heute am Ort** oder **Wer ein Gespräch mit mir beginnen darf**.
+3. Wählen Sie ein Publikum, zum Beispiel **Niemand**, **Mitglieder meiner Orte** oder **Mitglieder ausgewählter Orte**, haken Sie Orte an, wenn Sie welche gewählt haben, und tippen Sie auf **Speichern**.
+4. Prüfen Sie **Wie andere mich sehen**: Dort steht Ihr Profil so, wie es jeder von ihnen liest.
 
 **Gut zu wissen**
 
 - Nichts ist öffentlich, es sei denn, Sie wählen es.
 - Wenn Sie ein Publikum erweitern, werden Sie zuerst um Bestätigung gebeten.
-- **Blockierte Personen** unter der Karte listet, wen Sie blockiert haben; diese Personen können Sie weder sehen noch erreichen, und Sie können sie nicht erreichen. Tippen Sie auf **Blockierung aufheben**, um es rückgängig zu machen.
-- **Alle Angemeldeten** wird nur für manche Einträge angeboten, etwa **Name und Foto** und **Beruf und Kurzprofil**. **WhatsApp und E-Mail** und **Heute im Space** gehen nie über Ihre eigenen Spaces hinaus.
+- **Blockierte Personen** unter diesen Einträgen listet, wen Sie blockiert haben; diese Personen können Sie weder sehen noch erreichen, und Sie können sie nicht erreichen. Tippen Sie auf **Blockierung aufheben**, um es rückgängig zu machen.
+- **Alle Angemeldeten** wird nur für manche Einträge angeboten, etwa **Name und Foto** und **Beruf und Kurzprofil**. **WhatsApp und E-Mail** und **Heute am Ort** gehen nie über Ihre eigenen Orte hinaus.
 
 **Siehe auch:** [Öffentliches Profil](help:user.privacy.public-profile) · [Wer meine Daten sehen kann](help:user.privacy.visibility)
 
@@ -535,7 +535,7 @@ Sie möchten wissen, welche Betriebe Sie kennen, in welcher Eigenschaft und seit
 
 **Schritte**
 
-1. Öffnen Sie [Ich](app:/me?tab=me) und scrollen Sie zu **Datenschutz**.
+1. Öffnen Sie [Privatsphäre und Konto](app:/me/account) und gehen Sie zu **Wer mich sieht**.
 2. Gehen Sie zu **Betriebe, die mich kennen**. Jeder Betrieb steht dort einmal, mit dem, was Sie für ihn sind: **Mitglied**, **Beitritt angefragt**, **Fachkraft**, **Zugang zu Rechnungen** oder **Gast in einem Kurs**.
 3. Tippen Sie auf einen Betrieb. **Woher er Sie kennt** nennt die Tage jeder Eigenschaft, **Was ihn aus Ihrem Profil erreicht** die Teile, die er lesen kann.
 4. Beenden Sie, was Sie beenden können: **Diesen Ort verlassen** bei einer Mitgliedschaft, **Diesen Zugang beenden** bei einem Zugang zu Rechnungen, **Herausnehmen** bei einem Teil, für den Sie den Betrieb gewählt haben. Die Frage nennt Ihre dort gebuchten Plätze und die offenen Rechnungen oder sagt, dass sie nicht bekannt sind. Wenn Sie dort unterrichten, endet mit dem Verlassen auch die Verknüpfung mit Ihrem Lehrereintrag; der Eintrag bleibt beim Betrieb. Bestätigen Sie.
@@ -567,7 +567,7 @@ Sie möchten eine Seite mit Ihrem Namen und ein paar Worten, die Menschen ohne K
 
 **Schritte**
 
-1. Öffnen Sie [Ich](app:/me?tab=me) und suchen Sie **Öffentliches Profil** in der Karte **Wer mich sieht**.
+1. Öffnen Sie [Privatsphäre und Konto](app:/me/account), gehen Sie zu **Wer mich sieht** und suchen Sie **Öffentliches Profil**.
 2. Schalten Sie es ein und bestätigen Sie mit **Veröffentlichen**.
 3. Tippen Sie auf **Link kopieren**, um ihn zu teilen.
 

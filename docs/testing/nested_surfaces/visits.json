@@ -1,0 +1,6 @@
+{
+  "debt": {},
+  "excluded": {
+    "lib/features/visits/presentation/my_visit_sheet.dart::showAppDialog>inline": "asked before a visit is called off: test/features/visits/my_visits_section_test.dart keeps it and calls it off"
+  }
+}

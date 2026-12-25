@@ -441,6 +441,7 @@ void main() {
   testWidgets('time away is reached from the calendar in Me and from the own week', (tester) async {
     final studio = _Studio(_dalia);
     await _open(tester, studio.absences, '/me/calendar');
+    await _tap(tester, 'me-calendar-more');
     await _tap(tester, 'me-calendar-absences');
     expect(find.byKey(const ValueKey('absence-report')), findsOneWidget);
     unawaited(_router(tester).push(Routes.sessionRoster));

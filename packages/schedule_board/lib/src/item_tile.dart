@@ -6,6 +6,7 @@ import 'package:schedule_board_core/schedule_board_core.dart';
 
 import 'kept_in_sight.dart';
 import 'look.dart';
+import 'tile_shape.dart';
 
 /// How an item looks, whatever the view: a band in its colour, its title, and as much of its time and detail as [size]
 /// holds. Text keeps the text colours of the theme, and a state shows by a sign beside its colour.
@@ -68,10 +69,7 @@ class ItemTile extends StatelessWidget {
       );
 
   /// The height of one line, for a view that has to leave room for it.
-  static double lineHeight(BuildContext context) {
-    final style = _style(context);
-    return MediaQuery.textScalerOf(context).scale(style.fontSize ?? 12) * (style.height ?? 1.35);
-  }
+  static double lineHeight(BuildContext context) => BoardLook.lineOf(context, _style(context));
 
   /// The height of a tile with one line, and the space under it.
   static double lineExtent(BuildContext context) => lineHeight(context) + 8;
@@ -80,30 +78,19 @@ class ItemTile extends StatelessWidget {
   static double barExtent(BuildContext context) => math.max(BoardLook.of(context).barExtent, lineExtent(context));
 
   @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme, direction = Directionality.of(context);
-    final round = Radius.circular(BoardLook.of(context).radius);
-    final down = along == Axis.vertical, stands = status == ItemStatus.confirmed;
-    return CustomPaint(
-      painter: _TilePainter(
-        corners: BorderRadiusDirectional.only(
-          topStart: startsHere ? round : Radius.zero,
-          topEnd: (down ? startsHere : endsHere) ? round : Radius.zero,
-          bottomStart: (down ? endsHere : startsHere) ? round : Radius.zero,
-          bottomEnd: endsHere ? round : Radius.zero,
-        ).resolve(direction),
-        fill: _shade(Color.alphaBlend(color.withValues(alpha: stands ? 0.2 : 0.06), scheme.surface)),
-        band: startsHere ? _shade(stands ? color : scheme.outline) : null,
-        line: outline ?? _shade(stands ? color.withValues(alpha: 0.35) : scheme.outline),
-        width: outline == null ? 1 : 2,
-        shadow: lifted ? scheme.shadow : null,
-        direction: direction,
-      ),
-      child: _TileWords(this),
-    );
-  }
+  Widget build(BuildContext context) => TileShape(
+    color: color,
+    stands: status == ItemStatus.confirmed,
+    startsHere: startsHere,
+    endsHere: endsHere,
+    along: along,
+    lifted: lifted,
+    faint: faint,
+    outline: outline,
+    child: _TileWords(this),
+  );
 
-  Color _shade(Color color) => faint ? color.withValues(alpha: color.a * 0.4) : color;
+  Color _shade(Color color) => TileShape.shaded(color, faint: faint);
 }
 
 /// What [tile] says, as far as whole lines have room: its title, then its time, then its detail.
@@ -197,58 +184,4 @@ class _TileWords extends StatelessWidget {
     ItemStatus.waiting => Icons.hourglass_top_rounded,
     ItemStatus.cancelled => Icons.block_rounded,
   };
-}
-
-class _TilePainter extends CustomPainter {
-  const _TilePainter({
-    required this.corners,
-    required this.fill,
-    required this.band,
-    required this.line,
-    required this.width,
-    required this.shadow,
-    required this.direction,
-  });
-
-  final BorderRadius corners;
-  final Color fill;
-  final Color? band;
-  final Color line;
-  final double width;
-  final Color? shadow;
-  final TextDirection direction;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final shape = corners.toRRect(Offset.zero & size);
-    if (shadow case final shadow?) canvas.drawShadow(Path()..addRRect(shape), shadow, 6, false);
-    canvas.drawRRect(shape, Paint()..color = fill);
-    if (band case final band?) {
-      canvas
-        ..save()
-        ..clipRRect(shape)
-        ..drawRect(
-          Rect.fromLTWH(direction == TextDirection.rtl ? size.width - 4 : 0, 0, 4, size.height),
-          Paint()..color = band,
-        )
-        ..restore();
-    }
-    canvas.drawRRect(
-      shape.deflate(width / 2),
-      Paint()
-        ..color = line
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = width,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_TilePainter old) =>
-      old.fill != fill ||
-      old.band != band ||
-      old.line != line ||
-      old.width != width ||
-      old.shadow != shadow ||
-      old.corners != corners ||
-      old.direction != direction;
 }

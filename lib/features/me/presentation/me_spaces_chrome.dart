@@ -7,11 +7,11 @@ import 'package:flutter/material.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/motion/motion.dart';
 import '../../../core/storage/space_prefs_store.dart';
-import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_typography.dart';
 import '../../../core/ui/kit/search_field.dart';
-import 'kit/me_menu.dart';
+import '../../../core/ui/me_kit/me_menu.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 
 /// Search, sort and a new group, on one line.
 class MeSpacesToolbar extends StatelessWidget {
@@ -58,12 +58,15 @@ class MeSpacesToolbar extends StatelessWidget {
   }
 }
 
-/// #4921 S4 -- the sort of the person's places: by hand, recent, rating, A to Z. Kept on this device.
+/// The sort of the person's places: by hand, recent, rating, A to Z. Kept on this device.
 class MeSpacesSortMenu extends StatelessWidget {
-  const MeSpacesSortMenu({super.key, required this.sort, required this.onSort});
+  const MeSpacesSortMenu({super.key, required this.sort, required this.onSort, this.named = false});
 
   final SpaceSort sort;
   final ValueChanged<SpaceSort> onSort;
+
+  /// Whether the sort that holds is said on the button, where its line has room for the words.
+  final bool named;
 
   @override
   Widget build(BuildContext context) {
@@ -76,7 +79,6 @@ class MeSpacesSortMenu extends StatelessWidget {
     };
     return MeMenuButton<SpaceSort>(
       key: const ValueKey('me-spaces-sort'),
-      title: l10n.meSortTooltip,
       tooltip: l10n.meSortTooltip,
       icon: Icons.sort,
       onSelected: onSort,
@@ -89,11 +91,13 @@ class MeSpacesSortMenu extends StatelessWidget {
             child: Text(label(s)),
           ),
       ],
+      words: named ? label(sort) : null,
     );
   }
 }
 
-/// A group's header: fold it, see its count, rename or remove my own.
+/// A group's heading: a tap puts its places away or brings them back; it says how many they are, and my own group can be
+/// renamed or removed.
 class MeGroupHeader extends StatelessWidget {
   const MeGroupHeader({
     super.key,
@@ -117,75 +121,62 @@ class MeGroupHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: Row(
-        children: [
-          Expanded(
+    final l10n = context.l10n, t = MeTokens.of(context);
+    // a heading's words stand a little under its middle: what stands beside them goes down with them
+    Widget beside(Widget button) => Padding(padding: const EdgeInsets.only(top: MeSpace.s1), child: button);
+    return Row(
+      children: [
+        Expanded(
+          child: Semantics(
+            button: true,
+            expanded: !folded,
             child: InkWell(
               key: ValueKey('me-group-$id'),
-              borderRadius: AppRadius.mdAll,
+              borderRadius: MeRadius.entryAll,
               onTap: onToggle,
-              // #3605 — the header is a control: 48 high at least.
               child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  minHeight: kMinInteractiveDimension,
-                ),
-                child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: AppSpacing.sm,
-                  horizontal: AppSpacing.xs,
-                ),
-                child: Row(
-                  children: [
-                    AnimatedRotation(
-                      turns: folded ? -0.25 : 0,
-                      duration: MotionTokens.quick,
-                      child: const Icon(Icons.expand_more),
-                    ),
-                    const SizedBox(width: AppSpacing.xs),
-                    if (id == SpaceGroup.favoritesGroup) ...[
-                      Icon(
-                        Icons.favorite,
-                        size: 16,
-                        color: theme.colorScheme.error,
+                constraints: const BoxConstraints(minHeight: MeLayout.minTarget),
+                child: MeHeading(
+                  title,
+                  words: Row(
+                    spacing: MeSpace.s2,
+                    children: [
+                      if (id == SpaceGroup.favoritesGroup)
+                        Icon(Icons.favorite_rounded, size: MeSpace.s4, color: t.states.danger),
+                      Flexible(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                      Text(
+                        '$count',
+                        key: ValueKey('me-group-count-$id'),
+                        style: Theme.of(context).textTheme.labelMedium?.copyWith(color: t.secondaryText),
                       ),
-                      const SizedBox(width: AppSpacing.xs),
                     ],
-                    Flexible(
-                      child: Text(
-                        title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.titleSmall?.strong,
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Text(
-                      '$count',
-                      key: ValueKey('me-group-count-$id'),
-                      style: theme.textTheme.labelMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
+                  ),
+                  end: count == 0
+                      ? null
+                      : AnimatedRotation(
+                          turns: folded ? 0 : 0.5,
+                          duration: MotionTokens.quick,
+                          child: Icon(Icons.expand_more_rounded, size: MeSpace.s5, color: t.secondaryText),
+                        ),
                 ),
-              ),
               ),
             ),
           ),
-          if (onOverview case final open?)
+        ),
+        if (onOverview case final open?)
+          beside(
             TextButton(
               key: ValueKey('me-group-overview-$id'),
               onPressed: open,
               child: Text(l10n.organisationOverviewTitle),
             ),
-          if (own)
+          ),
+        if (own)
+          beside(
             MeMenuButton<_GroupAction>(
               key: ValueKey('me-group-menu-$id'),
-              title: title,
+              tooltip: l10n.spaceOptions(title),
+              icon: Icons.more_horiz_rounded,
               onSelected: (v) => switch (v) {
                 _GroupAction.rename => onRename(),
                 _GroupAction.delete => onDelete(),
@@ -194,17 +185,19 @@ class MeGroupHeader extends StatelessWidget {
                 MeMenuEntry(
                   key: ValueKey('me-group-rename-$id'),
                   value: _GroupAction.rename,
+                  icon: Icons.edit_outlined,
                   child: Text(l10n.meGroupRename),
                 ),
                 MeMenuEntry(
                   key: ValueKey('me-group-delete-$id'),
                   value: _GroupAction.delete,
+                  icon: Icons.delete_outline,
                   child: Text(l10n.meGroupDelete),
                 ),
               ],
             ),
-        ],
-      ),
+          ),
+      ],
     );
   }
 }

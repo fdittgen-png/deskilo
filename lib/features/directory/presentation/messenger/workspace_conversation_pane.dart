@@ -4,14 +4,20 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/me_kit/me_page.dart';
+import '../../../workspace/domain/conversation.dart';
 import '../../../workspace/presentation/widgets/conversation_thread.dart';
 import '../../../workspace/providers/conversation_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/conversation_target.dart';
 import '../../domain/messenger.dart';
 import '../../providers/messenger_providers.dart';
+import 'context_labels.dart';
+import 'conversation_face.dart';
+import 'environment_pill.dart';
 import 'guarded_composer.dart';
 
 /// A conversation of one of my workspaces on this server, in the
@@ -79,35 +85,51 @@ class _PaneState extends ConsumerState<WorkspaceConversationPane> {
           }
         });
       }
-      return const Scaffold(body: LoadingView());
+      return _page(child: const LoadingView());
     }
-    if (ref.watch(currentWorkspaceProvider).value?.id != workspace) {
-      return const Scaffold(body: LoadingView());
-    }
-    return Scaffold(
+    if (ref.watch(currentWorkspaceProvider).value?.id != workspace) return _page(child: const LoadingView());
+    return KeyedSubtree(
       key: const ValueKey('workspace-thread-pane'),
-      body: SafeArea(
-        child: ConversationThread(
-          conversationId: widget.entry.contextId,
-          asPage: true,
-          inPane: true,
-          onBack: widget.onBack,
-          // The account thread's rules: one send at a time, also across
-          // a thread opened again; no answer in time is "Delivery not
-          // confirmed", never resent on its own.
-          composerFrame: (attempt, build) => GuardedComposer(
-            draftKey: conversationDraftKey(
-              source: '',
-              kind: MessageContextKind.space,
-              contextId: widget.entry.contextId,
-            ),
-            attempt: attempt,
-            build: build,
-            onReview: () => ref.invalidate(
-                conversationMessagesProvider(widget.entry.contextId)),
+      child: ConversationThread(
+        conversationId: widget.entry.contextId,
+        asPage: true,
+        inPane: true,
+        onBack: widget.onBack,
+        color: conversationHue(context, workspace),
+        frame: _page,
+        // The account thread's rules: one send at a time, also across a thread opened again; no answer in time is
+        // "Delivery not confirmed", never resent on its own.
+        composerFrame: (attempt, build) => GuardedComposer(
+          draftKey: conversationDraftKey(
+            source: '',
+            kind: MessageContextKind.space,
+            contextId: widget.entry.contextId,
           ),
+          attempt: attempt,
+          build: build,
+          onReview: () => ref.invalidate(conversationMessagesProvider(widget.entry.contextId)),
         ),
       ),
+    );
+  }
+
+  /// The frame of every thread in the messenger. Before the conversation is read the list has said what it is called.
+  Widget _page({String title = '', Conversation? conversation, VoidCallback? onOpen, required Widget child}) {
+    final entry = widget.entry, onBack = widget.onBack, name = title.isEmpty ? entry.title : title;
+    return MePage(
+      title: name,
+      about: ConversationPlace(contextLabel(context.l10n, entry), workspaceId: entry.workspaceId),
+      face: ConversationFace(
+        kind: entry.kind,
+        title: name,
+        business: entry.workspaceId,
+        group: conversation?.isGroup ?? false,
+      ),
+      onTitle: onOpen,
+      titleKey: const ValueKey('conversation-header'),
+      back: onBack == null ? null : BackButton(key: const ValueKey('conversation-back'), onPressed: onBack),
+      inPanel: onBack == null,
+      child: child,
     );
   }
 }

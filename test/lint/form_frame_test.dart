@@ -19,7 +19,6 @@ import 'lint_sources.dart';
 
 /// The dialogs with two input fields or more, by file. Remove a line when its form opens as a task; never add one.
 const _today = <String, int>{
-  'lib/features/me/presentation/about_dialog.dart': 1,
   'lib/features/money/presentation/vat_filing_facts_dialogs.dart': 1,
   'lib/features/money/presentation/widgets/asset_valuation_manual.dart': 1,
   'lib/features/money/presentation/widgets/dunning_rules_dialog.dart': 1,
@@ -30,7 +29,6 @@ const _today = <String, int>{
   'lib/features/money/presentation/widgets/purchase_payment_dialogs.dart': 1,
   'lib/features/money/presentation/widgets/saft_standard_accounts_dialog.dart': 1,
   'lib/features/money/presentation/widgets/supplier_lookup_dialog.dart': 1,
-  'lib/features/profile/presentation/widgets/account_settings_dialogs.dart': 1,
   'lib/features/sessions/presentation/practitioner_engagement_dialog.dart': 1,
   'lib/features/stock/presentation/item_group_assign_dialog.dart': 1,
   'lib/features/workspace/presentation/member_einvoice_address_tile.dart': 1,

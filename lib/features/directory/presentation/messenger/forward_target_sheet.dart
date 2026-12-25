@@ -3,13 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/me_kit/me_entry.dart';
+import '../../../../core/ui/me_kit/me_peek.dart';
+import '../../../../core/ui/me_kit/me_says.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../domain/messenger.dart';
 import '../../providers/messenger_providers.dart';
 import 'context_labels.dart';
+import 'conversation_face.dart';
 
 /// #1824 — where a message may be forwarded: the conversations the
 /// forwarder takes part in on the same server, across contexts, each
@@ -46,78 +50,58 @@ class _ForwardTargetSheet extends ConsumerWidget {
     final l10n = context.l10n;
     final inbox = ref.watch(messengerInboxProvider);
     final servers = ref.watch(serverLabelsProvider).value ?? const {};
-    return SafeArea(
+    return MeSheet(
       key: const ValueKey('forward-target-sheet'),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxHeight: MediaQuery.of(context).size.height * .85,
+      title: l10n.messengerForwardTitle,
+      about: Text(l10n.messengerForwardExplain),
+      child: switch (inbox) {
+        AsyncData(value: final value) => _targets(context, value, servers),
+        AsyncError(:final error) => Align(
+          alignment: Alignment.topCenter,
+          heightFactor: 1,
+          child: ReadFailureBanner(
+            error: error,
+            retryKey: const ValueKey('forward-target-sheet-retry'),
+            onRetry: () => ref.invalidate(messengerInboxProvider),
+          ),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: AppSpacing.lgAll,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.messengerForwardTitle,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    l10n.messengerForwardExplain,
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ],
-              ),
-            ),
-            Flexible(
-              child: switch (inbox) {
-                AsyncData(value: final value) => () {
-                  final targets = forwardTargets(
-                    value.entries,
-                    source: source,
-                    fromKind: fromKind,
-                    fromContextId: fromContextId,
-                  );
-                  if (targets.isEmpty) {
-                    return Padding(
-                      padding: AppSpacing.lgAll,
-                      child: Text(
-                        l10n.messengerForwardNoTargets,
-                        key: const ValueKey('forward-no-targets'),
-                      ),
-                    );
-                  }
-                  return ListView(
-                    shrinkWrap: true,
-                    children: [
-                      for (final t in targets)
-                        ListTile(
-                          key: ValueKey('forward-target-${t.contextId}'),
-                          leading: Icon(contextIcon(t.kind)),
-                          title: Text(t.title),
-                          subtitle: Text(contextSubtitle(l10n, t, servers)),
-                          onTap: () => Navigator.of(context).pop(t),
-                        ),
-                    ],
-                  );
-                }(),
-                AsyncError(:final error) => Center(
-                  child: ReadFailureBanner(
-                    error: error,
-                    retryKey: const ValueKey('forward-target-sheet-retry'),
-                    onRetry: () => ref.invalidate(messengerInboxProvider),
-                  ),
-                ),
-                _ => const LoadingView(),
-              },
-            ),
-          ],
-        ),
-      ),
+        _ => const LoadingView(),
+      },
+    );
+  }
+
+  Widget _targets(BuildContext context, UnifiedInbox inbox, Map<String, String> servers) {
+    final l10n = context.l10n, t = MeTokens.of(context);
+    final targets = forwardTargets(
+      inbox.entries,
+      source: source,
+      fromKind: fromKind,
+      fromContextId: fromContextId,
+    );
+    if (targets.isEmpty) {
+      return MeNothing(
+        key: const ValueKey('forward-no-targets'),
+        icon: Icons.shortcut_rounded,
+        text: l10n.messengerForwardNoTargets,
+      );
+    }
+    return ListView(
+      shrinkWrap: true,
+      padding: const EdgeInsets.only(bottom: MeSpace.s4),
+      children: [
+        for (final target in targets)
+          MeEntry(
+            key: ValueKey('forward-target-${target.contextId}'),
+            hue: switch (target.workspaceId) {
+              final business? => t.sourceHueOf(business),
+              null => null,
+            },
+            face: ConversationFace(kind: target.kind, title: target.title, business: target.workspaceId),
+            title: target.title,
+            lines: [Text(contextSubtitle(l10n, target, servers))],
+            onTap: () => Navigator.of(context).pop(target),
+          ),
+      ],
     );
   }
 }

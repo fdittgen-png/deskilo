@@ -2025,13 +2025,14 @@ You belong to several spaces and want all your invoices, payments and reminders 
 
 **Steps**
 
-1. Open [My finances](app:/money), choose **Payments** or **Invoices**, and tap **Open for** your space on the card **Your finances across spaces**.
-2. Choose a tab: **Outstanding**, **Paid**, **Payments** or **Reminders**.
-3. If you belong to several spaces, filter by space at the top.
+1. Open [My finances](app:/me/data?view=finances) in Me: they stand in **My data**, behind your picture. From a space's own finances, the card **Your finances across spaces** leads there too.
+2. Choose **Outstanding**, **Paid**, **Payments** or **Reminders**.
+3. If you belong to several businesses, tap one on the same line to see only its documents. The period and the kind of document stand above it, at the end of the line.
+4. Tap an invoice to open it in its business. **Pay** pays it online; behind its three dots, **I have paid** says that you paid it another way.
 
 **Good to know**
 
-- **Outstanding** shows "Nothing to pay — you are up to date" when you owe nothing.
+- **Outstanding** puts what is overdue first, then what is to be paid. It says "Nothing to pay — you are up to date" when you owe nothing.
 - **Reminders** lists the reminders you have received, with their level.
 - Full history, usage and other servers are reachable from the same screen.
 - An invoice still to pay shows **Reference to quote**: the reference printed on the invoice, fixed when it was issued. Copy it with the copy button and quote it with your bank transfer, so the business finds your payment on its statement. An older invoice, or one from a server that does not say it, shows none.
@@ -2048,18 +2049,18 @@ A business that invoices you can give you a code, so you read what it invoices y
 
 **Steps**
 
-1. Open [My finances](app:/money) and, under **Outstanding**, choose **Use a billing code**.
+1. Open [My finances](app:/me/data?view=finances), tap the three dots at the top and choose **Use a billing code**.
 2. Enter the code and choose **Check the code**. You see which business invites you and in whose name its invoices are made out.
 3. Choose **Accept**. The invoices appear under **Billed to you as a customer**.
 
 **Good to know**
 
-- One card per business and per debtor: a person buying personally and for a company has two cards, and two debtors of one business are never added together. Amounts of different currencies are never added either.
+- They are listed by business and by debtor: a person buying personally and for a company has two lists, and two debtors of one business are never added together. Amounts of different currencies are never added either.
 - These invoices are not counted with what you owe as a member, and they are not in your member lists or exports.
 - A code that cannot be used (wrong, expired, withdrawn, or already taken by another account) always gets the same answer: ask the business for a new one.
 - Accepting makes you no member of the business. The business can end the access, and so can you; nothing is erased when it ends.
-- If you have paid, choose **Declare as paid** on the card and confirm: its open invoices are declared paid for that debtor, and the business confirms the payment. If the business refuses, the reason is shown and nothing is recorded; if the answer is lost, declare again.
-- To pay online, choose **Pay** on the card and confirm: the payment opens for that debtor at what its open invoices still owe, with the business's payment provider. If the business does not take online payments, you are told so; a payment interrupted can be continued from the same invoices.
+- If you have paid, choose **Declare as paid** at the debtor and confirm: the open invoices are declared paid for that debtor, and the business confirms the payment. If the business refuses, the reason is shown and nothing is recorded; if the answer is lost, declare again.
+- To pay online, choose **Pay** at the debtor and confirm: the payment opens for that debtor at what its open invoices still owe, with the business's payment provider. If the business does not take online payments, you are told so; a payment interrupted can be continued from the same invoices.
 
 **See also:** [Your finances across spaces](help:user.money.finances)
 
@@ -2068,12 +2069,12 @@ A business that invoices you can give you a code, so you read what it invoices y
 
 **Audience:** Member
 
-A business issued you invoices that belong to no month. They are paid together, on their own.
+A business issued you invoices that belong to no month. Each is paid with its own **Pay**, or several of them together.
 
 **Steps**
 
-1. Open [My finances](app:/money) and tick the invoices without a month you want to pay. They belong to one business and one currency.
-2. A bar shows how many you ticked and their total. Choose **Pay** to pay online, or **I have paid** if you already paid another way.
+1. Open [My finances](app:/me/data?view=finances) and tick the invoices without a month you want to pay together. They belong to one business and one currency.
+2. The page says how many you ticked and their total: beside the list on a wide screen, below it on a phone. Choose **Pay** to pay online, or **I have paid** if you already paid another way.
 3. The confirmation lists the invoices and one total. Confirm: one checkout opens, or one declaration is sent.
 
 **Good to know**
@@ -2095,8 +2096,8 @@ You run or manage one or more businesses and want to see, from Me, what each is 
 
 **Steps**
 
-1. Open [My finances](app:/money). If you may read the finances of a business, a switch at the top offers **Personal** and **My businesses**.
-2. Choose **My businesses**. Each business has a card with one block per currency: **To collect**, **Declared, awaiting confirmation**, **Received, not yet matched** and **Awaiting approval**.
+1. Open [My finances](app:/me/data?view=finances) in Me.
+2. Choose **My businesses**, beside **Reminders**. It is there if you may read the finances of a business. Each business has a card with one block per currency: **To collect**, **Declared, awaiting confirmation**, **Received, not yet matched** and **Awaiting approval**.
 3. Tap a figure to see the invoices behind it, **Show more** when there are more, and tap an invoice to open it in its business.
 4. Under **To pay**, **Suppliers** and **Expenses owed to members** are listed apart; tap either to see the obligations behind it.
 

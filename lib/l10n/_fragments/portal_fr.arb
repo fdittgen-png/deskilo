@@ -5,6 +5,8 @@
   "portalDisconnect": "Déconnecter",
   "portalConnectionFailed": "Connexion impossible. Vérifiez le serveur et vos identifiants.",
   "portalConnectionsHint": "Chaque serveur utilise sa propre connexion. Le déconnecter supprime son accès enregistré pour ce compte sur cet appareil.",
+  "portalConnectionsNone": "Aucun autre serveur n'est connecté.",
+  "portalConnectionsNoneHint": "Un lieu sur un autre serveur apparaît dans Moi une fois ce serveur connecté.",
   "portalEmailCode": "Code de connexion par e-mail",
   "portalUseCode": "Utiliser un code par e-mail",
   "portalSendCode": "Envoyer le code de connexion",

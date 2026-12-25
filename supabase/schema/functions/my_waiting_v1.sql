@@ -78,7 +78,13 @@ begin
     select coalesce(jsonb_object_agg(x.ws, x.said), '{}'::jsonb) into v_invoices
       from (select i.workspace_id as ws, jsonb_build_object('count', count(*), 'since', min(i.created_datetime)) as said
               from public.members me
+              cross join lateral public.einvoice_inbox_rights(me.workspace_id) r
               join public.einvoice_inbox i on i.workspace_id = me.workspace_id and i.status = 'received'
+                   and (i.origin = 'file' and r.files
+                        or i.source_invoice_id is not null and r.linked and not exists (
+                             select 1 from public.purchase_sources s join public.purchase_documents d on d.id = s.purchase_id
+                              where s.workspace_id = i.workspace_id and s.source_kind = 'inbox' and s.source_id = i.id
+                                and d.state in ('draft', 'pending')))
              where me.user_id = auth.uid() and me.status = 'active'
              group by 1) x;
   exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then
@@ -90,10 +96,7 @@ begin
     with b as materialized (
       select me.workspace_id as id,
              (me.is_admin or me.is_owner) and public.has_permission(me.workspace_id, 'manageMembers') as links,
-             public.feature_effective(me.workspace_id, 'invoicing')
-               and public.feature_effective(me.workspace_id, 'einvoiceCustomerDelivery')
-               and public.has_permission(me.workspace_id, 'manageIntegrations')
-               and public.has_permission(me.workspace_id, 'viewFinances') as invoices
+             (select r.files or r.linked from public.einvoice_inbox_rights(me.workspace_id) r) as invoices
         from public.members me
        where me.user_id = auth.uid() and me.status = 'active')
     select jsonb_agg(jsonb_build_object('workspace_id', b.id, 'failed', (

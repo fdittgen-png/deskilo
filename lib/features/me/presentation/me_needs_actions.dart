@@ -7,8 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/personal_theme.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../providers/me_snooze_provider.dart';
 
 /// The verb of a Needs-you row: a quiet tonal pill, the same way in as the row itself.
@@ -22,10 +22,6 @@ class MeNeedsVerb extends StatelessWidget {
   @override
   Widget build(BuildContext context) => FilledButton.tonal(
         key: buttonKey,
-        style: FilledButton.styleFrom(
-          minimumSize: const Size(0, PersonalShellMetrics.minTarget),
-          shape: const StadiumBorder(),
-        ),
         onPressed: onPressed,
         child: Text(label),
       );
@@ -41,6 +37,7 @@ class MeSnoozeButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => IconButton(
         key: ValueKey('me-overview-snooze-$itemKey'),
         tooltip: context.l10n.meSnoozeTomorrow,
+        iconSize: MeSpace.s5,
         icon: const Icon(Icons.snooze_outlined),
         onPressed: () => snooze(context, ref, itemKey),
       );

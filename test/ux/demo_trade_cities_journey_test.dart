@@ -17,7 +17,9 @@
 // Ada's (i = 0, full-time) April invoice is paid:
 //   4*250 + 1*200 + 4*150 + 0 + 1*400 + 4*15 + 4*50 + 4*20 + 0 = 2540,
 //   plus 36000 = 38540 at the base prices: Zurich 48182, Milan 32766.
+import 'package:deskilo/core/demo/demo_space_routing.dart' show kDemoInstallationId;
 import 'package:deskilo/core/i18n/money_format.dart';
+import 'package:deskilo/features/money/presentation/widgets/finances_lists.dart' show FinancesList;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -42,12 +44,15 @@ String _money(String currency, int minor) =>
     MoneyFormat(currency, locale: null, spaceAlphabetic: true, distinct: true)
         .formatMinor(minor);
 
+/// A place on My spaces, or the button that enters it, by the reference the person's account gives it.
+Finder _place(String id, {String key = 'my-space'}) => find.byKey(ValueKey('$key-$kDemoInstallationId:$id'));
+
 void main() {
   testWidgets('the Demo user enters Leipzig, Zurich and Milan from My spaces',
       (tester) async {
     await pumpDemo(tester);
     final router = GoRouter.of(tester.element(find.byType(Scaffold).first))
-      ..go('/me');
+      ..go('/me/spaces');
     await _settle(tester);
 
     const spaces = [
@@ -56,21 +61,19 @@ void main() {
       ('ws-6', 'Navigli Coworking Milano', 'EUR', 'Europe/Rome', '/workspace-overview'),
     ];
     for (final (id, name, _, _, _) in spaces) {
-      expect(find.text(name, skipOffstage: false), findsOneWidget, reason: name);
-      expect(find.byKey(ValueKey('me-space-$id'), skipOffstage: false),
-          findsOneWidget);
+      expect(find.text(name), findsOneWidget, reason: name);
+      expect(find.descendant(of: _place(id), matching: find.text(name)), findsOneWidget, reason: name);
     }
 
     for (final (id, name, currency, zone, start) in spaces) {
-      router.go('/me');
+      router.go('/me/spaces');
       await _settle(tester);
-      final tile = find.byKey(ValueKey('me-space-$id'));
-      await tester.scrollUntilVisible(tile, 300,
-          scrollable: find.byType(Scrollable).first);
+      final open = _place(id, key: 'my-space-open');
+      await tester.ensureVisible(open);
       await tester.pump();
-      await tester.tap(tile);
+      await tester.tap(open);
       await _settle(tester);
-      // No refusal: the shell is in the space the tile names.
+      // No refusal: the shell is in the space the entry names.
       expect(router.routeInformationProvider.value.uri.path, start,
           reason: '$name: its first main activity');
       router.go('/reserve');
@@ -104,7 +107,7 @@ void main() {
     ]) {
       final amount = find.byKey(ValueKey('finances-amount-$id'));
       await tester.scrollUntilVisible(amount, 300,
-          scrollable: find.byType(Scrollable).first);
+          scrollable: find.descendant(of: find.byType(FinancesList), matching: find.byType(Scrollable)));
       await tester.tap(amount);
       await tester.pump();
       expect(_text(_money(currency, _adaApril[currency]!)), isTrue, reason: id);
@@ -113,7 +116,8 @@ void main() {
     final both = find
         .byType(Text, skipOffstage: false)
         .evaluate()
-        .map((e) => (e.widget as Text).data ?? '')
+        .map((e) => e.widget as Text)
+        .map((t) => t.data ?? t.textSpan!.toPlainText())
         .where((t) => t.contains('CHF') && (t.contains('€') || t.contains('EUR')));
     expect(both, isEmpty);
   });

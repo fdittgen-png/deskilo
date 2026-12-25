@@ -1,19 +1,18 @@
 {
   "debt": {
-    "lib/features/me/presentation/kit/me_command_bar.dart::showAppDialog>_Bar": 1,
     "lib/features/me/presentation/linked_spaces_section.dart::showAppSheet>inline": 1,
-    "lib/features/me/presentation/linked_visibility_card.dart::showAppDialog>inline": 2,
+    "lib/features/me/presentation/linked_visibility_card.dart::showAppDialog>inline": 1,
     "lib/features/me/presentation/me_calendar_feed_sheet.dart::showAppDialog>inline": 1,
     "lib/features/me/presentation/me_meeting_form.dart::showAppTimePicker>inline": 1,
     "lib/features/me/presentation/me_meeting_sheet.dart::showAppDialog>inline": 1,
     "lib/features/me/presentation/me_other_houses.dart::showAppDialog>inline": 1,
-    "lib/features/me/presentation/me_space_group_actions.dart::showAppSheet>_ExistingGroup": 1,
     "lib/features/me/presentation/me_who_sees_me.dart::showAppSheet>AudienceSheet": 1,
     "lib/features/me/presentation/personal_waiting_places.dart::showAppDialog>inline": 1,
     "lib/features/me/presentation/public_profile_tile.dart::showAppDialog>inline": 1,
     "lib/features/me/presentation/visibility_card.dart::showAppSheet>AudienceSheet": 1,
-    "lib/features/me/presentation/visibility_editing.dart::showAppDialog>AboutMeDialog": 1,
     "lib/features/me/presentation/visibility_flow.dart::showAppDialog>inline": 2
   },
-  "excluded": {}
+  "excluded": {
+    "lib/features/me/presentation/visibility_editing.dart::showTask>AboutMeSheet": "opened from the line of the profession: test/features/me/visibility_card_test.dart writes both lines and saves them"
+  }
 }

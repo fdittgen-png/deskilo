@@ -2025,13 +2025,14 @@ Appartiene a più spazi e vuole tutte le Sue fatture, i Suoi pagamenti e i Suoi 
 
 **Passaggi**
 
-1. Apra [Le mie finanze](app:/money), scelga **Pagamenti** o **Fatture** e tocchi **Apri per** il Suo spazio sulla scheda **Le sue finanze in tutti gli spazi**.
-2. Scelga una scheda: **Da pagare**, **Pagate**, **Pagamenti** o **Solleciti**.
-3. Se appartiene a più spazi, filtri per spazio in alto.
+1. Apra [Le mie finanze](app:/me/data?view=finances) in Io: si trovano nella pagina **I miei dati**, che si apre dalla Sua foto. Dalle finanze di uno spazio vi porta anche la scheda **Le sue finanze in tutti gli spazi**.
+2. Scelga **Da pagare**, **Pagate**, **Pagamenti** o **Solleciti**.
+3. Se appartiene a più attività, ne tocchi una sulla stessa riga per vedere solo i suoi documenti. Il periodo e il tipo di documento stanno sopra, in fondo alla riga.
+4. Tocchi una fattura per aprirla nella sua attività. **Paga** serve a pagarla online; nel suo menu a tre puntini, **Ho pagato** segnala che l'ha pagata in altro modo.
 
 **Da sapere**
 
-- **Da pagare** mostra «Niente da pagare — sei in regola» quando non deve nulla.
+- **Da pagare** mette per primo ciò che è scaduto, poi ciò che resta da pagare. Mostra «Niente da pagare — è in regola» quando non deve nulla.
 - **Solleciti** elenca i solleciti ricevuti, con il loro livello.
 - Cronologia completa, utilizzo e altri server sono raggiungibili dalla stessa schermata.
 - Una fattura ancora da pagare mostra **Riferimento da indicare**: il riferimento stampato sulla fattura, fissato alla sua emissione. Lo copi con il pulsante di copia e lo indichi nel bonifico, perché l'azienda trovi il Suo pagamento sul proprio estratto conto. Una fattura più vecchia, o di un server che non lo indica, non ne mostra nessuno.
@@ -2048,18 +2049,18 @@ Un'azienda che Le fattura può darLe un codice, così che legga ciò che Le fatt
 
 **Passaggi**
 
-1. Apra [Le mie finanze](app:/money) e, sotto **Da pagare**, scelga **Usare un codice di fatturazione**.
+1. Apra [Le mie finanze](app:/me/data?view=finances), tocchi i tre puntini in alto e scelga **Usare un codice di fatturazione**.
 2. Inserisca il codice e scelga **Verificare il codice**. Vede quale azienda La invita e a nome di chi emette le fatture.
 3. Scelga **Accettare**. Le fatture compaiono sotto **Fatturato come cliente**.
 
 **Da sapere**
 
-- Una scheda per azienda e per debitore: chi acquista a titolo personale e per un'azienda ha due schede, e due debitori di una stessa azienda non vengono mai sommati. Gli importi di valute diverse non vengono sommati nemmeno.
+- Le fatture sono elencate per azienda e per debitore: chi acquista a titolo personale e per un'azienda ha due elenchi, e due debitori di una stessa azienda non vengono mai sommati. Gli importi di valute diverse non vengono sommati nemmeno.
 - Queste fatture non sono conteggiate con ciò che deve come membro e non compaiono nei Suoi elenchi di membro né nelle esportazioni.
 - Un codice che non può essere usato (errato, scaduto, ritirato o già preso da un altro account) riceve sempre la stessa risposta: ne chieda uno nuovo all'azienda.
 - Accettare non La rende membro dell'azienda. L'azienda può terminare l'accesso, e anche Lei; alla fine non viene cancellato nulla.
-- Se ha pagato, scelga **Dichiari come pagato** sulla scheda e confermi: le fatture aperte vengono dichiarate pagate per quel debitore, e l'azienda conferma il pagamento. Se l'azienda rifiuta, viene mostrato il motivo e non viene registrato nulla; se la risposta va persa, dichiari di nuovo.
-- Per pagare online, scelga **Pagare** sulla scheda e confermi: il pagamento si apre per quel debitore per quanto le sue fatture aperte devono ancora, presso il fornitore di pagamenti dell'azienda. Se l'azienda non accetta pagamenti online, Le viene detto; un pagamento interrotto può essere ripreso dalle stesse fatture.
+- Se ha pagato, scelga **Dichiari come pagato** accanto al debitore e confermi: le fatture aperte vengono dichiarate pagate per quel debitore, e l'azienda conferma il pagamento. Se l'azienda rifiuta, viene mostrato il motivo e non viene registrato nulla; se la risposta va persa, dichiari di nuovo.
+- Per pagare online, scelga **Paga** accanto al debitore e confermi: il pagamento si apre per quel debitore per quanto le sue fatture aperte devono ancora, presso il fornitore di pagamenti dell'azienda. Se l'azienda non accetta pagamenti online, Le viene detto; un pagamento interrotto può essere ripreso dalle stesse fatture.
 
 **Vedere anche:** [Le Sue finanze in tutti gli spazi](help:user.money.finances)
 
@@ -2068,12 +2069,12 @@ Un'azienda che Le fattura può darLe un codice, così che legga ciò che Le fatt
 
 **Destinatari:** Membro
 
-Un'azienda Le ha emesso fatture che non appartengono ad alcun mese. Si pagano insieme, a parte.
+Un'azienda Le ha emesso fatture che non appartengono ad alcun mese. Paghi ciascuna con il proprio pulsante **Paga**, oppure più d'una insieme.
 
 **Passaggi**
 
-1. Apra [Le mie finanze](app:/money) e spunti le fatture senza mese da pagare. Appartengono a un'azienda e a una valuta.
-2. Una barra indica quante ne ha spuntate e il loro totale. Scelga **Paga** per pagare online, oppure **Ho pagato** se ha già pagato in altro modo.
+1. Apra [Le mie finanze](app:/me/data?view=finances) e spunti le fatture senza mese che vuole pagare insieme. Appartengono a un'azienda e a una valuta.
+2. La pagina indica quante ne ha spuntate e il loro totale: accanto all'elenco su uno schermo largo, sotto su un telefono. Scelga **Paga** per pagare online, oppure **Ho pagato** se ha già pagato in altro modo.
 3. La conferma elenca le fatture e un solo totale. Confermi: si apre un pagamento oppure viene inviata una sola dichiarazione.
 
 **Da sapere**
@@ -2095,8 +2096,8 @@ Si dirigono o si gestiscono una o più attività e si vuole vedere, da Io, ciò 
 
 **Passaggi**
 
-1. Aprire [Le mie finanze](app:/money). Se è consentito leggere le finanze di un'attività, un selettore in alto offre **Personale** e **Le mie attività**.
-2. Scegliere **Le mie attività**. Ogni attività ha una scheda con un blocco per valuta: **Da incassare**, **Dichiarato, in attesa di conferma**, **Ricevuto, non ancora abbinato** e **In attesa di approvazione**.
+1. Aprire [Le mie finanze](app:/me/data?view=finances) in Io.
+2. Scegliere **Le mie attività**, accanto a **Solleciti**. La scelta compare se è consentito leggere le finanze di un'attività. Ogni attività ha una scheda con un blocco per valuta: **Da incassare**, **Dichiarato, in attesa di conferma**, **Ricevuto, non ancora abbinato** e **In attesa di approvazione**.
 3. Toccare un importo per vedere le fatture che lo compongono, **Mostra altro** se ce ne sono altre, e toccare una fattura per aprirla nella sua attività.
 4. Sotto **Da pagare**, **Fornitori** e **Spese dovute ai membri** sono elencati a parte; toccarne uno per vedere gli obblighi che lo compongono.
 

@@ -302,7 +302,7 @@
   "@regionalDeviceZone": {
     "description": "#711 - globalization"
   },
-  "regionalDeviceZoneHint": "Aus: Zeiten in der Zone des Bereichs, in der gebucht wird. An: die Ihres Geräts, gekennzeichnet, wo sie abweicht.",
+  "regionalDeviceZoneHint": "Aus: Zeiten in der Zone des Betriebs, in der gebucht wird. An: die Ihres Geräts, gekennzeichnet, wo sie abweicht.",
   "@regionalDeviceZoneHint": {
     "description": "#711 - globalization"
   },

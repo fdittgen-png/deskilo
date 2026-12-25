@@ -1,22 +1,30 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3634 (studio S5) -- one class of the person's own list: its day and hours on its business's wall clock (the zone
-// named when it is not the device's), the class, who gives it, where and with whom it is booked, where it stands and
-// until when it is cancelled free. Its acts -- cancel a booked place, give up a place waited for or offered, take an
-// offered place -- go to the host the row was read from, each after a question that names the class, the business
-// and the time. A refusal is said on the row with Try again; a lost answer offers Send again (the same request, never
+// #3634 (studio S5) -- one class of the person's own list, an entry of Me in the colour of its business: its day and hours on
+// its business's wall clock (the zone named when it is not the device's), the class, who gives it, where and with whom it is
+// booked, where it stands and until when it is cancelled free. An offered place is taken on its line; a tap opens the class
+// in a sheet, where a booked place is cancelled and one waited for or offered is given up.
+//
+// An act goes to the host the row was read from, and what gives a place away asks first, naming the class, the business and
+// the time. A refusal is said where it was asked, with Try again; a lost answer offers Send again (the same request, never
 // a second booking). #4951 -- each act names its class to a screen reader and is keyed by its host and booking, so two
 // rows of equal booking ids on two installations stay apart.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/app_snack.dart';
-import '../../../core/ui/inline_banner.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_face.dart';
+import '../../../core/ui/me_kit/me_peek.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/session_booking_commands.dart';
@@ -27,24 +35,150 @@ import '../providers/my_sessions_providers.dart';
 import 'roster_refusal_text.dart';
 import 'session_leader_words.dart';
 
-/// Where the person stands in the class of [item].
-String _stateWords(AppLocalizations l10n, AppFormat format, HostEntry<MySessionItem> entry) {
-  final item = entry.item;
-  return switch (item.state) {
+/// What a class of the person's says of itself at [now], on its business's clock.
+class _Facts {
+  _Facts(this.l10n, this.format, this.now, this.entry);
+
+  /// Read for a build, which follows what changes in it.
+  _Facts.watch(BuildContext context, WidgetRef ref, HostEntry<MySessionItem> entry)
+    : this(context.l10n, ref.watch(appFormatProvider), ref.watch(clockProvider).now(), entry);
+
+  final AppLocalizations l10n;
+  final AppFormat format;
+  final DateTime now;
+  final HostEntry<MySessionItem> entry;
+
+  MySessionItem get item => entry.item;
+
+  /// What the keys of its row end with.
+  String get id => '${entry.source}-${item.id}';
+
+  String _at(DateTime instant) => format.wallTime(entry.wall(instant));
+
+  /// A moment, with its day where that is not today.
+  String _until(DateTime instant) {
+    final at = entry.wall(instant);
+    final time = format.wallTime(at);
+    return DateUtils.isSameDay(at, entry.wall(now)) ? time : '${format.dates(DateShape.weekdayMonthDay).format(at)} $time';
+  }
+
+  String get when =>
+      '${format.dates(DateShape.weekdayDate).format(entry.day)}, ${_at(item.startsAt)}–${_at(item.endsAt)}';
+
+  /// The same beside the column of its day: the weekday and the hours, the whole date where the year is another one.
+  String get hours =>
+      '${format.dates(entry.day.year == entry.wall(now).year ? DateShape.weekday : DateShape.weekdayDate).format(entry.day)}, '
+      '${_at(item.startsAt)} – ${_at(item.endsAt)}';
+
+  String get leaders => leaderNamesJoined(l10n, item.leaderNames);
+
+  /// The class as a screen reader names it: what, when, where, who and with whom.
+  String get spoken =>
+      [item.serviceName, when, item.roomName, leaders, item.workspaceName].where((part) => part.isNotEmpty).join(', ');
+
+  /// Where the person stands in it.
+  String get stands => switch (item.state) {
     SessionBookingState.booked => l10n.meCommitmentBooked,
     SessionBookingState.held => l10n.sessionRosterStateHeld,
     SessionBookingState.waiting => switch (item.waitingPosition) {
       final int at when at > 0 => l10n.sessionBookingWaitingAt(at),
       _ => l10n.sessionBookingWaitingUnnumbered,
     },
-    SessionBookingState.offered => l10n.meWaitingOfferedUntil(
-      format.wallTime(entry.wall(item.offeredUntil ?? item.startsAt)),
-    ),
+    SessionBookingState.offered => l10n.meWaitingOfferedUntil(_until(item.offeredUntil ?? item.startsAt)),
     SessionBookingState.cancelled => l10n.myReservationsStatusCancelled,
     SessionBookingState.attended => l10n.mySessionsStateAttended,
     SessionBookingState.noShow => l10n.mySessionsStateMissed,
     SessionBookingState.unknown => l10n.mySessionsStateUnknown,
   };
+
+  MeStanding get standing => switch (item.state) {
+    SessionBookingState.cancelled => MeStanding.over,
+    _ when !item.endsAt.isAfter(now) => MeStanding.past,
+    SessionBookingState.attended || SessionBookingState.noShow => MeStanding.past,
+    SessionBookingState.held || SessionBookingState.waiting || SessionBookingState.offered => MeStanding.waiting,
+    SessionBookingState.booked || SessionBookingState.unknown => MeStanding.settled,
+  };
+
+  /// Until when it is cancelled free; null where that has passed or does not concern it.
+  String? get cancelBy => switch (item.cancelDeadline) {
+    final by? when item.state == SessionBookingState.booked && by.isAfter(now) => l10n.meCommitmentCancelBy(_until(by)),
+    _ => null,
+  };
+
+  /// Whether a cancellation would come too late to be free.
+  bool get late => item.cancelDeadline?.isBefore(now) ?? false;
+}
+
+/// Sends an act on a class to the host its row was read from. What did not get through stays in sight where it was asked.
+mixin _Acting<W extends ConsumerStatefulWidget> on ConsumerState<W> {
+  HostEntry<MySessionItem> get entry;
+  PersonalSource get host;
+  bool get inCourse;
+  VoidCallback get afterChange;
+
+  bool busy = false;
+
+  /// The act that did not get through, and how it ended.
+  (MySessionAct, SessionCommandOutcome)? ended;
+
+  Future<bool> _asks(MySessionAct act) async {
+    if (act == MySessionAct.take) return true;
+    final l10n = context.l10n;
+    final facts = _Facts(l10n, ref.read(appFormatProvider), ref.read(clockProvider).now(), entry), item = facts.item;
+    final late = act == MySessionAct.cancel && !inCourse && facts.late;
+    final question = act == MySessionAct.giveUp
+        ? l10n.meWaitingGiveUpConfirm(item.serviceName, item.workspaceName, facts.when)
+        : [if (late) l10n.sessionBookingLateBody, '${item.serviceName} · ${item.workspaceName}', facts.when,
+            if (inCourse) l10n.courseEvening].join('\n');
+    final agreed = await showAppDialog<bool>(
+      context: context,
+      builder: (_) => MySessionQuestion(
+        title: act == MySessionAct.cancel ? (late ? l10n.sessionBookingLateTitle : l10n.sessionBookingCancel) : null,
+        question: question,
+        confirm: _word(l10n, act),
+      ),
+    );
+    return agreed ?? false;
+  }
+
+  /// Whether [act] was done; it asks first unless the person was [asked] already.
+  Future<bool> run(MySessionAct act, {bool asked = false}) async {
+    if (busy || (!asked && !await _asks(act)) || !mounted) return false;
+    final l10n = context.l10n, item = entry.item;
+    // the class may have left the list when the answer comes
+    final page = AppSnack.pageOf(context);
+    setState(() => busy = true);
+    final commands = ref.read(mySessionCommandsProvider(host));
+    final outcome = await switch (act) {
+      MySessionAct.take => commands.book(item.workspaceId, sessionId: item.sessionId, memberId: item.memberId!),
+      MySessionAct.cancel || MySessionAct.giveUp => commands.cancel(item.workspaceId, bookingId: item.id),
+    };
+    final done = outcome is SessionCommandDone;
+    if (mounted) {
+      setState(() {
+        busy = false;
+        ended = done ? null : (act, outcome);
+      });
+    }
+    if (!done) return false;
+    if (page.mounted) {
+      AppSnack.success(page, switch (act) {
+        MySessionAct.take => l10n.meWaitingTaken(item.serviceName, item.workspaceName),
+        MySessionAct.giveUp => l10n.meWaitingGivenUp(item.serviceName),
+        MySessionAct.cancel => outcome.answer.late ? l10n.sessionBookingCancelledLate : l10n.sessionBookingCancelled,
+      });
+    }
+    return true;
+  }
+
+  String endedWords(SessionCommandOutcome outcome) => switch (outcome) {
+    SessionCommandLost() => context.l10n.sessionBookingLost,
+    SessionCommandRefused(:final error) => rosterRefusalText(context, error) ?? context.l10n.sessionBookingFailed,
+    SessionCommandDone() => context.l10n.sessionBookingFailed,
+  };
+
+  String againWords(SessionCommandOutcome outcome) =>
+      outcome is SessionCommandLost ? context.l10n.sessionBookingSendAgain : context.l10n.commonRetry;
 }
 
 class MySessionListRow extends ConsumerStatefulWidget {
@@ -65,168 +199,145 @@ class MySessionListRow extends ConsumerStatefulWidget {
   ConsumerState<MySessionListRow> createState() => _MySessionListRowState();
 }
 
-class _MySessionListRowState extends ConsumerState<MySessionListRow> {
-  MySessionAct? _busy;
-  MySessionAct? _failed;
-  SessionCommandOutcome? _outcome;
+class _MySessionListRowState extends ConsumerState<MySessionListRow> with _Acting {
+  @override
+  HostEntry<MySessionItem> get entry => widget.entry;
+  @override
+  PersonalSource get host => widget.host;
+  @override
+  bool get inCourse => widget.inCourse;
+  @override
+  VoidCallback get afterChange => widget.afterChange;
 
-  MySessionItem get _item => widget.entry.item;
-
-  AppFormat get _format => ref.read(appFormatProvider);
-
-  String get _when {
-    final e = widget.entry;
-    return '${_format.dates(DateShape.weekdayDate).format(e.day)}, '
-        '${_format.wallTime(e.wall(_item.startsAt))}–${_format.wallTime(e.wall(_item.endsAt))}';
+  Future<void> _do(MySessionAct act, {bool asked = false}) async {
+    if (await run(act, asked: asked)) afterChange();
   }
 
-  /// The class as a screen reader names it: what, when, where, who and with whom.
-  String get _spoken => [
-    _item.serviceName,
-    _when,
-    _item.roomName,
-    leaderNamesJoined(context.l10n, _item.leaderNames),
-    _item.workspaceName,
-  ].where((part) => part.isNotEmpty).join(', ');
+  Future<void> _open() => showAppSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (_) => _SessionSheet(row: widget),
+  );
 
-  bool get _late {
-    final deadline = _item.cancelDeadline;
-    return deadline != null && ref.read(clockProvider).now().isAfter(deadline);
-  }
-
-  Future<bool> _ask(MySessionAct act) async {
-    if (act == MySessionAct.take) return true;
-    final l10n = context.l10n;
-    final late = act == MySessionAct.cancel && !widget.inCourse && _late;
-    final question = act == MySessionAct.giveUp
-        ? l10n.meWaitingGiveUpConfirm(_item.serviceName, _item.workspaceName, _when)
-        : [if (late) l10n.sessionBookingLateBody, '${_item.serviceName} · ${_item.workspaceName}', _when,
-            if (widget.inCourse) l10n.courseEvening].join('\n');
-    final agreed = await showAppDialog<bool>(
-      context: context,
-      builder: (_) => MySessionQuestion(
-        title: act == MySessionAct.cancel ? (late ? l10n.sessionBookingLateTitle : l10n.sessionBookingCancel) : null,
-        question: question,
-        confirm: _word(l10n, act),
-      ),
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n, facts = _Facts.watch(context, ref, entry), item = facts.item, id = facts.id;
+    final cancelBy = inCourse ? null : facts.cancelBy;
+    final (:from, :to) = meDayColumn(facts.format, entry.day);
+    return MeEntry(
+      key: ValueKey('my-session-card-$id'),
+      title: item.serviceName,
+      hue: MeTokens.of(context).sourceHueOf(item.workspaceId),
+      standing: facts.standing,
+      from: from,
+      to: to,
+      said: [facts.spoken, facts.stands, ?cancelBy].join(', '),
+      lines: [
+        Text(facts.hours, key: ValueKey('my-session-times-$id')),
+        if (entry.foreignZone case final zone?) Text(l10n.myReservationsTimesIn(zone)),
+        Text([facts.leaders, item.roomName, item.workspaceName].where((part) => part.isNotEmpty).join(' · ')),
+        MeStandingWords(facts.stands, key: ValueKey('my-session-state-$id'), standing: facts.standing),
+        if (cancelBy != null) Text(cancelBy, key: ValueKey('my-session-cancel-by-$id')),
+        if (ended case (final act, final outcome))
+          MeLineProblem(
+            endedWords(outcome),
+            key: ValueKey('my-session-failed-$id'),
+            action: againWords(outcome),
+            onAction: () => _do(act, asked: true),
+          ),
+      ],
+      button: MySessionAct.of(item, facts.now).contains(MySessionAct.take)
+          ? FilledButton.tonal(
+              key: ValueKey('my-session-take-$id'),
+              onPressed: busy ? null : () => _do(MySessionAct.take),
+              child: Text(l10n.meWaitingTake, semanticsLabel: l10n.sessionActOn(l10n.meWaitingTake, facts.spoken)),
+            )
+          : null,
+      onTap: _open,
     );
-    return agreed ?? false;
   }
+}
 
-  Future<void> _act(MySessionAct act, {bool asked = false}) async {
-    if (_busy != null || (!asked && !await _ask(act)) || !mounted) return;
-    final l10n = context.l10n;
-    final item = _item;
-    setState(() => _busy = act);
-    final commands = ref.read(mySessionCommandsProvider(widget.host));
-    final outcome = await switch (act) {
-      MySessionAct.take => commands.book(item.workspaceId, sessionId: item.sessionId, memberId: item.memberId!),
-      MySessionAct.cancel || MySessionAct.giveUp => commands.cancel(item.workspaceId, bookingId: item.id),
-    };
-    if (outcome is SessionCommandDone) {
-      final done = switch (act) {
-        MySessionAct.take => l10n.meWaitingTaken(item.serviceName, item.workspaceName),
-        MySessionAct.giveUp => l10n.meWaitingGivenUp(item.serviceName),
-        MySessionAct.cancel => outcome.answer.late ? l10n.sessionBookingCancelledLate : l10n.sessionBookingCancelled,
-      };
-      if (mounted) {
-        AppSnack.success(context, done);
-        setState(() => _busy = _failed = _outcome = null);
-      }
-      widget.afterChange();
-      return;
-    }
-    if (mounted) {
-      setState(() {
-        _busy = null;
-        _failed = act;
-        _outcome = outcome;
-      });
-    }
+/// One class of the person's, with what can be done about it.
+class _SessionSheet extends ConsumerStatefulWidget {
+  const _SessionSheet({required this.row});
+
+  final MySessionListRow row;
+
+  @override
+  ConsumerState<_SessionSheet> createState() => _SessionSheetState();
+}
+
+class _SessionSheetState extends ConsumerState<_SessionSheet> with _Acting {
+  @override
+  HostEntry<MySessionItem> get entry => widget.row.entry;
+  @override
+  PersonalSource get host => widget.row.host;
+  @override
+  bool get inCourse => widget.row.inCourse;
+  @override
+  VoidCallback get afterChange => widget.row.afterChange;
+
+  /// Does [act] and puts the sheet away: the list says where the person stands now.
+  Future<void> _do(MySessionAct act, {bool asked = false}) async {
+    if (!await run(act, asked: asked)) return;
+    if (mounted) Navigator.of(context).pop();
+    afterChange();
   }
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final format = ref.watch(appFormatProvider);
-    final now = ref.watch(clockProvider).now();
-    final e = widget.entry;
-    final item = e.item;
-    final key = '${e.source}-${item.id}';
-    final zone = e.foreignZone;
-    final deadline = item.cancelDeadline;
-    final failed = _failed;
-    final outcome = _outcome;
-    return Card(
-      key: ValueKey('my-session-card-$key'),
-      elevation: 0,
-      margin: const EdgeInsets.only(bottom: AppSpacing.md),
-      child: Padding(
-        padding: AppSpacing.smAll,
+    final l10n = context.l10n, facts = _Facts.watch(context, ref, entry), item = facts.item;
+    final acts = MySessionAct.of(item, facts.now);
+    return MeSheet(
+      key: const ValueKey('my-session-sheet'),
+      title: item.serviceName,
+      face: MeFace.sign(Icons.event_available_outlined, hue: MeTokens.of(context).sourceHueOf(item.workspaceId)),
+      closeKey: const ValueKey('my-session-sheet-close'),
+      button: acts.isEmpty
+          ? null
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: MeSpace.s2,
+              // what gives the person a place first
+              children: [for (final act in acts.reversed) _button(l10n, act, facts)],
+            ),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(vertical: MeSpace.s2),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(_when, key: ValueKey('my-session-times-$key'), style: theme.textTheme.bodyLarge),
-            if (zone != null) Text(l10n.myReservationsTimesIn(zone), style: theme.textTheme.bodySmall),
-            const SizedBox(height: AppSpacing.xs),
-            Row(children: [
-              const Icon(Icons.event_available_outlined),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(child: Text(item.serviceName, style: theme.textTheme.titleMedium)),
-              Flexible(
-                child: Text(
-                  _stateWords(l10n, format, e),
-                  key: ValueKey('my-session-state-$key'),
-                  style: theme.textTheme.labelLarge,
-                  textAlign: TextAlign.end,
-                ),
-              ),
-            ]),
-            Text(
-              [leaderNamesJoined(l10n, item.leaderNames), item.roomName, item.workspaceName].where((p) => p.isNotEmpty).join(' · '),
-              style: theme.textTheme.bodySmall,
-            ),
-            if (!widget.inCourse && item.state == SessionBookingState.booked && deadline != null && deadline.isAfter(now))
-              Text(
-                l10n.meCommitmentCancelBy(format.wallTime(e.wall(deadline))),
-                key: ValueKey('my-session-cancel-by-$key'),
-                style: theme.textTheme.bodySmall,
-              ),
-            if (failed != null && outcome != null) ...[
-              const SizedBox(height: AppSpacing.sm),
-              InlineBanner(
-                key: ValueKey('my-session-failed-$key'),
+            MeFact(Icons.schedule, facts.when),
+            if (entry.foreignZone case final zone?) MeFact(Icons.public, l10n.myReservationsTimesIn(zone)),
+            if (facts.leaders.isNotEmpty) MeFact(Icons.person_outline, facts.leaders),
+            if (item.roomName.isNotEmpty) MeFact(Icons.meeting_room_outlined, item.roomName),
+            MeFact(Icons.storefront_outlined, item.workspaceName),
+            MeFact(facts.standing.sign ?? Icons.event_available_outlined, facts.stands),
+            if (facts.cancelBy case final by? when !inCourse) MeFact(Icons.undo_rounded, by),
+            if (ended case (final act, final outcome))
+              MeNotice(
+                key: ValueKey('my-session-failed-${facts.id}'),
                 icon: Icons.error_outline,
-                text: switch (outcome) {
-                  SessionCommandLost() => l10n.sessionBookingLost,
-                  SessionCommandRefused(:final error) => rosterRefusalText(context, error) ?? l10n.sessionBookingFailed,
-                  SessionCommandDone() => l10n.sessionBookingFailed,
-                },
-                actionLabel: outcome is SessionCommandLost ? l10n.sessionBookingSendAgain : l10n.commonRetry,
-                onAction: () => _act(failed, asked: true),
+                text: endedWords(outcome),
+                action: againWords(outcome),
+                onAction: () => unawaited(_do(act, asked: true)),
               ),
-            ],
-            Wrap(
-              spacing: AppSpacing.sm,
-              children: [
-                for (final act in MySessionAct.of(item, now))
-                  _button(l10n, act, key: key, onPressed: _busy == null ? () => _act(act) : null),
-              ],
-            ),
           ],
         ),
       ),
     );
   }
 
-  Widget _button(AppLocalizations l10n, MySessionAct act, {required String key, required VoidCallback? onPressed}) {
-    final word = _word(l10n, act);
+  Widget _button(AppLocalizations l10n, MySessionAct act, _Facts facts) {
+    final word = _word(l10n, act), key = ValueKey('my-session-${act.name}-${facts.id}');
+    final onPressed = busy ? null : () => unawaited(_do(act));
     // the short word on the button, the class it acts on for a screen reader
-    final label = Text(word, semanticsLabel: l10n.sessionActOn(word, _spoken));
+    final label = Text(word, semanticsLabel: l10n.sessionActOn(word, facts.spoken));
     return act == MySessionAct.take
-        ? FilledButton(key: ValueKey('my-session-${act.name}-$key'), onPressed: onPressed, child: label)
-        : TextButton(key: ValueKey('my-session-${act.name}-$key'), onPressed: onPressed, child: label);
+        ? FilledButton(key: key, onPressed: onPressed, child: label)
+        : OutlinedButton(key: key, onPressed: onPressed, child: label);
   }
 }
 

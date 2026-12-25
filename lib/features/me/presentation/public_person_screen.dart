@@ -7,12 +7,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_typography.dart';
-import '../../../core/ui/empty_state.dart';
-import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_card.dart';
+import '../../../core/ui/me_kit/me_columns.dart';
+import '../../../core/ui/me_kit/me_page.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../providers/public_profile_providers.dart';
+import 'me_public_card.dart';
 
 class PublicPersonScreen extends ConsumerWidget {
   const PublicPersonScreen({super.key, required this.userId});
@@ -21,52 +23,31 @@ class PublicPersonScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final person = ref.watch(publicPersonProvider(userId));
-    final theme = Theme.of(context);
-    final gone = EmptyState(
-      key: const ValueKey('public-person-unavailable'),
-      icon: Icons.person_off_outlined,
-      title: l10n.publicPersonUnavailable,
-    );
-    return Scaffold(
-      appBar: pageBar(context, title: l10n.publicProfileTitle),
-      body: switch (person) {
-        AsyncData(
-          value: final p?,
-        ) => // #4795 slice 9 -- its route's reading measure sets the width
-          ListView(
-            key: const ValueKey('public-person'),
-            padding: AppSpacing.gutterAll,
-            children: [
-              CircleAvatar(
-                radius: 40,
-                child: Text(
-                  p.name.isEmpty ? '?' : p.name.characters.first.toUpperCase(),
-                  style: theme.textTheme.headlineMedium,
+    return MePage(
+      title: l10n.publicProfileTitle,
+      child: switch (ref.watch(publicPersonProvider(userId))) {
+        AsyncData(value: final person?) => ListView(
+          key: const ValueKey('public-person'),
+          padding: const EdgeInsets.all(MeSpace.s4),
+          children: [
+            MeReadingColumn(
+              child: MeCard(
+                child: MeWhoIs(
+                  keys: 'public-person',
+                  name: person.name,
+                  profession: person.profession.isEmpty ? null : person.profession,
+                  bio: person.bio.isEmpty ? null : person.bio,
                 ),
               ),
-              const SizedBox(height: AppSpacing.lg),
-              Text(
-                p.name,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.headlineSmall?.strong,
-              ),
-              if (p.profession.isNotEmpty)
-                Text(
-                  p.profession,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              if (p.bio.isNotEmpty) ...[
-                const SizedBox(height: AppSpacing.lg),
-                Text(p.bio, style: theme.textTheme.bodyLarge),
-              ],
-            ],
-          ),
+            ),
+          ],
+        ),
         // #4414 kept: an unreadable public profile reads as gone, never probed
-        AsyncData() || AsyncError() => gone,
+        AsyncData() || AsyncError() => MeNothing(
+          key: const ValueKey('public-person-unavailable'),
+          icon: Icons.person_off_outlined,
+          text: l10n.publicPersonUnavailable,
+        ),
         _ => const LoadingView(),
       },
     );

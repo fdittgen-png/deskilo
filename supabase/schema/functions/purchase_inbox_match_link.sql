@@ -10,7 +10,7 @@ begin
   insert into public.purchase_sources
     (workspace_id, purchase_id, source_kind, source_id, role, original_hash, original_reference)
   select new.workspace_id, s.purchase_id, 'inbox', new.id, 'evidence',
-         new.document_hash, left(new.invoice_number, 200)
+         coalesce(new.document_hash, ''), left(new.invoice_number, 200)
     from public.purchase_sources s
    where s.workspace_id = new.workspace_id
      and s.source_kind = 'expense_event' and s.source_id = new.matched_event_id

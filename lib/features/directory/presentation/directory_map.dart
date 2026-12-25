@@ -17,6 +17,7 @@ import '../providers/directory_location_providers.dart';
 import '../providers/discovery_view_providers.dart';
 import 'directory_map_notices.dart';
 import 'directory_map_pins.dart';
+import 'place_look.dart';
 
 typedef _Point = ({PublicWorkspace workspace, DirectoryLocation location});
 
@@ -67,6 +68,22 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
   /// A line over the map keeps clear of the camera buttons on its right:
   /// their 48 dp column and its margins.
   static const _clearOfControls = 64.0;
+
+  /// How wide a place is on the map, and the selected one.
+  static const _pinWidth = 132.0, _targetWidth = 168.0;
+
+  /// How much of the lower edge something else lies over: the cards of a
+  /// phone, its bar. What is brought into sight stays clear of it.
+  double get _covered => MediaQuery.paddingOf(context).bottom;
+
+  /// Room around all the places in view: a pin stands over its place with
+  /// half of its width on either side, and never under the camera buttons.
+  EdgeInsets get _around => EdgeInsets.fromLTRB(
+    _pinWidth / 2,
+    DirectoryMapPin.heightOf(context) + AppSpacing.sm,
+    _pinWidth / 2 + _clearOfControls,
+    _covered + 32,
+  );
 
   int _tileFailures = 0;
   bool _tilesFailed = false;
@@ -142,13 +159,20 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
       ..forward();
   }
 
+  /// The middle of the map that puts [at] in the middle of what of the map
+  /// can be seen.
+  LatLng _middleFor(LatLng at, double zoom) {
+    final camera = _controller.camera;
+    return camera.unprojectAtZoom(camera.projectAtZoom(at, zoom) + Offset(0, _covered / 2), zoom);
+  }
+
   void _focus(List<_Point> points, PublicWorkspace? target,
       {bool animate = true}) {
     if (!_ready || points.isEmpty) return;
     final selected = points.where((p) => p.workspace == target).firstOrNull;
     if (selected != null || points.length == 1) {
       final point = (selected ?? points.first).location;
-      final at = LatLng(point.latitude, point.longitude);
+      final at = _middleFor(LatLng(point.latitude, point.longitude), _detailZoom);
       if (animate) {
         _glideTo(at, _detailZoom);
       } else {
@@ -158,7 +182,7 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
       final fit = CameraFit.bounds(
         bounds: LatLngBounds.fromPoints([
           for (final p in points) LatLng(p.location.latitude, p.location.longitude),
-        ]), padding: const EdgeInsets.all(64), maxZoom: _detailZoom,
+        ]), padding: _around, maxZoom: _detailZoom,
       );
       if (animate) {
         final next = fit.fit(_controller.camera);
@@ -201,8 +225,11 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
         located.where((p) => p.workspace == target).firstOrNull?.location;
     if (!_ready || point == null) return;
     final at = LatLng(point.latitude, point.longitude);
-    final camera = _controller.camera;
-    if (!camera.visibleBounds.contains(at)) _glideTo(at, camera.zoom);
+    final camera = _controller.camera, size = camera.size;
+    final seen = Offset.zero & Size(size.width, size.height - _covered);
+    if (!seen.contains(camera.latLngToScreenOffset(at))) {
+      _glideTo(_middleFor(at, camera.zoom), camera.zoom);
+    }
   }
 
   /// A gesture of the person's own: the camera is theirs from now on, and
@@ -213,61 +240,9 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
     _glide.stop();
   }
 
-  /// Back to the selection, or every loaded place fitted in view: the two
-  /// explicit ways out of a manual camera.
-  Widget _controls(List<_Point> located, PublicWorkspace? target) {
-    final l = context.l10n;
-    void follow(_Camera camera) {
-      _camera = camera;
-      _focus(located, camera == _Camera.all ? null : target);
-    }
-    final none = located.isEmpty;
-    return Positioned(top: 8, right: 8, child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        IconButton.filledTonal(
-          key: const ValueKey('directory-map-recenter'),
-          tooltip: l.directoryLocate,
-          onPressed: none ? null : () => follow(_Camera.selection),
-          icon: const Icon(Icons.center_focus_strong),
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        IconButton.filledTonal(
-          key: const ValueKey('directory-map-show-all'),
-          tooltip: l.discoveryShowAllLoaded,
-          onPressed: none ? null : () => follow(_Camera.all),
-          icon: const Icon(Icons.zoom_out_map),
-        ),
-      ],
-    ));
-  }
-
-  /// Says how many cards have no pin and why: no address, or a lookup
-  /// that failed, with Try again for every failed one. A place still being
-  /// looked up is not counted yet, nor the selected place: unplaced, it
-  /// has its own status line. Nothing when all are placed.
-  Widget _pinsMissing(_Pins pins) {
-    final l = context.l10n;
-    if (pins.unplaced == 0) return const SizedBox.shrink();
-    final failed = pins.failed;
-    return DirectoryMapNotice(
-      icon: Icons.location_off_outlined,
-      lines: [
-        (const ValueKey('directory-pins-missing'), l.directoryPinsMissing(pins.unplaced)),
-        if (pins.noAddress > 0)
-          (const ValueKey('directory-pins-no-address'), l.directoryPinsNoAddress(pins.noAddress)),
-        if (failed.isNotEmpty)
-          (const ValueKey('directory-pins-failed'), l.directoryPinsLookupFailed(failed.length)),
-      ],
-      retryKey: const ValueKey('directory-pins-retry'),
-      onRetry: failed.isEmpty
-          ? null
-          : () {
-              for (final address in failed) {
-                ref.invalidate(directoryAddressLocationProvider(address));
-              }
-            },
-    );
+  void _show(_Camera camera, List<_Point> located, PublicWorkspace? target) {
+    _camera = camera;
+    _focus(located, camera == _Camera.all ? null : target);
   }
 
   /// Where each loaded place stands: placed, still being looked up, or
@@ -328,7 +303,7 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
                   for (final p in located)
                     LatLng(p.location.latitude, p.location.longitude),
                 ]),
-                padding: const EdgeInsets.all(64),
+                padding: _around,
                 maxZoom: _detailZoom,
               ),
       );
@@ -388,7 +363,7 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
                 tooltip: l.commonRetry, icon: const Icon(Icons.refresh)),
           ]),
         ),
-      _pinsMissing(pins),
+      DirectoryPinsMissing(unplaced: pins.unplaced, noAddress: pins.noAddress, failed: pins.failed),
       Expanded(
         child: show
             ? _map(located, target)
@@ -421,17 +396,19 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
           options: MarkerClusterLayerOptions(
             // The pill is ~130 px wide: cluster before two of them overlap.
             maxClusterRadius: 120,
+            padding: _around,
             size: const Size(48, 48),
             markers: [
               for (final p in located)
                 Marker(
                   point: LatLng(p.location.latitude, p.location.longitude),
-                  width: p.workspace == target ? 168 : 132,
-                  height: p.workspace == target ? 66 : 56,
+                  width: p.workspace == target ? _targetWidth : _pinWidth,
+                  height: DirectoryMapPin.heightOf(context),
                   alignment: Alignment.topCenter,
                   child: DirectoryMapPin(
                     key: ValueKey('directory-pin-${p.workspace.source}/${p.workspace.id}'),
                     name: p.workspace.name,
+                    hue: placeHueOf(context, p.workspace),
                     selected: p.workspace == target,
                     onTap: () => widget.onSelect(p.workspace),
                   ),
@@ -454,7 +431,14 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
         ),
       ],
     ),
-    _controls(located, target),
+    Positioned(
+      top: AppSpacing.sm,
+      right: AppSpacing.sm,
+      child: DirectoryMapControls(
+        onRecenter: located.isEmpty ? null : () => _show(_Camera.selection, located, target),
+        onShowAll: located.isEmpty ? null : () => _show(_Camera.all, located, target),
+      ),
+    ),
     if (_tilesFailed)
       Positioned(
         top: AppSpacing.sm,

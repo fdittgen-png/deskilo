@@ -6,6 +6,10 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_commit_controls.dart';
+import '../../../../core/ui/me_kit/me_entry.dart';
+import '../../../../core/ui/me_kit/me_face.dart';
+import '../../../../core/ui/me_kit/me_peek.dart';
+import '../../../../core/ui/me_kit/me_says.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../auth/providers/auth_providers.dart';
 import '../../domain/account_group.dart';
@@ -116,156 +120,132 @@ class _GroupSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final info = ref.watch(accountGroupInfoProvider(groupId)).value;
     final members = ref.watch(accountGroupMembersProvider(groupId)).value ?? const [];
     final admin = info?.iAmAdmin ?? false;
     final actions = ref.read(messengerActionsProvider());
-    return SafeArea(
-      child: SizedBox(
-        height: MediaQuery.of(context).size.height * 0.75,
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.xl, AppSpacing.lg, AppSpacing.md, AppSpacing.sm),
-              child: Row(children: [
-                const CircleAvatar(child: Icon(Icons.groups_outlined)),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(info?.title ?? '', style: theme.textTheme.titleMedium),
-                      Text(l10n.conversationMemberCount(members.length),
-                          style: theme.textTheme.bodySmall),
+    return MeSheet(
+      title: info?.title ?? '',
+      face: const MeFace.group(),
+      about: Text(l10n.conversationMemberCount(members.length)),
+      closeKey: const ValueKey('agroup-close'),
+      fills: true,
+      tools: [
+        if (admin)
+          IconButton(
+            key: const ValueKey('agroup-rename'),
+            tooltip: l10n.groupRename,
+            icon: const Icon(Icons.edit_outlined),
+            onPressed: () async {
+              final t = await _ask(context, l10n.groupRenameTitle,
+                  info?.title ?? '', 60, const ValueKey('agroup-rename-field'));
+              if (t == null || t.trim().isEmpty || !context.mounted) return;
+              await _run(context, ref, 'rename group failed',
+                  () => actions.setGroupMeta(groupId, title: t));
+            },
+          ),
+      ],
+      child: Column(
+        children: [
+          if ((info?.description.isNotEmpty ?? false) || admin)
+            ListTile(
+              key: const ValueKey('agroup-description'),
+              leading: const Icon(Icons.notes_outlined),
+              title: Text((info?.description.isNotEmpty ?? false)
+                  ? info!.description
+                  : (l10n.groupDescriptionAdd)),
+              onTap: admin
+                  ? () async {
+                      final t = await _ask(
+                          context,
+                          l10n.groupDescriptionTitle,
+                          info?.description ?? '',
+                          500,
+                          const ValueKey('agroup-description-field'),
+                          maxLines: 5);
+                      if (t == null || !context.mounted) return;
+                      await _run(context, ref, 'group description failed',
+                          () => actions.setGroupMeta(groupId, description: t));
+                    }
+                  : null,
+            ),
+          if (admin)
+            _announceOnly(context, ref, info?.announceOnly ?? false),
+          if (admin)
+            ListTile(
+              key: const ValueKey('agroup-add-people'),
+              leading: const Icon(Icons.person_add_outlined),
+              title: Text(l10n.conversationAddPeople),
+              onTap: () => _addPeople(context, ref),
+            ),
+          MeHeading(l10n.groupPeople),
+          Expanded(
+            child: ListView(
+              children: [
+                for (final m in members)
+                  MeEntry(
+                    key: ValueKey('agroup-member-${m.userId}'),
+                    face: MeFace.person(m.name),
+                    title: m.name,
+                    lines: [if (m.isAdmin) Text(l10n.conversationAdmin)],
+                    button: admin && !_isMe(ref, m)
+                        ? Row(mainAxisSize: MainAxisSize.min, children: [
+                            IconButton(
+                              key: ValueKey('agroup-admin-${m.userId}'),
+                              tooltip: m.isAdmin
+                                  ? (l10n.groupRemoveAdmin)
+                                  : (l10n.groupMakeAdmin),
+                              icon: Icon(m.isAdmin ? Icons.shield : Icons.shield_outlined),
+                              onPressed: () => _run(context, ref, 'group admin failed',
+                                  () => actions.setGroupAdmin(groupId, m.userId, admin: !m.isAdmin)),
+                            ),
+                            TextButton(
+                              key: ValueKey('agroup-remove-${m.userId}'),
+                              onPressed: () => _run(context, ref, 'remove group member failed',
+                                  () => actions.removeGroupMember(groupId, m.userId)),
+                              child: Text(l10n.conversationRemove),
+                            ),
+                          ])
+                        : null,
+                  ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: AppSpacing.lgAll,
+            child: TextButton.icon(
+              key: const ValueKey('agroup-leave'),
+              style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
+              icon: const Icon(Icons.logout),
+              label: Text(l10n.conversationLeave),
+              onPressed: () async {
+                final go = await showAppDialog<bool>(
+                  context: context,
+                  builder: (dialog) => AlertDialog(
+                    title: Text(l10n.conversationLeave),
+                    content: Text(l10n.conversationLeaveConfirm),
+                    actions: [
+                      TextButton(
+                        key: const ValueKey('agroup-leave-cancel'),
+                        onPressed: () => Navigator.of(dialog).pop(false),
+                        child: Text(l10n.commonCancel),
+                      ),
+                      FilledButton(
+                        key: const ValueKey('agroup-leave-confirm'),
+                        onPressed: () => Navigator.of(dialog).pop(true),
+                        child: Text(l10n.conversationLeave),
+                      ),
                     ],
                   ),
-                ),
-                if (admin)
-                  IconButton(
-                    key: const ValueKey('agroup-rename'),
-                    tooltip: l10n.groupRename,
-                    icon: const Icon(Icons.edit_outlined),
-                    onPressed: () async {
-                      final t = await _ask(context, l10n.groupRenameTitle,
-                          info?.title ?? '', 60, const ValueKey('agroup-rename-field'));
-                      if (t == null || t.trim().isEmpty || !context.mounted) return;
-                      await _run(context, ref, 'rename group failed',
-                          () => actions.setGroupMeta(groupId, title: t));
-                    },
-                  ),
-                IconButton(
-                  key: const ValueKey('agroup-close'),
-                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  icon: const Icon(Icons.close),
-                  onPressed: () => Navigator.of(context).pop(false),
-                ),
-              ]),
+                );
+                if (go != true || !context.mounted) return;
+                await _run(context, ref, 'leave group failed',
+                    () => actions.leaveGroup(groupId));
+                if (context.mounted) Navigator.of(context).pop(true);
+              },
             ),
-            if ((info?.description.isNotEmpty ?? false) || admin)
-              ListTile(
-                key: const ValueKey('agroup-description'),
-                leading: const Icon(Icons.notes_outlined),
-                title: Text((info?.description.isNotEmpty ?? false)
-                    ? info!.description
-                    : (l10n.groupDescriptionAdd)),
-                onTap: admin
-                    ? () async {
-                        final t = await _ask(
-                            context,
-                            l10n.groupDescriptionTitle,
-                            info?.description ?? '',
-                            500,
-                            const ValueKey('agroup-description-field'),
-                            maxLines: 5);
-                        if (t == null || !context.mounted) return;
-                        await _run(context, ref, 'group description failed',
-                            () => actions.setGroupMeta(groupId, description: t));
-                      }
-                    : null,
-              ),
-            if (admin)
-              _announceOnly(context, ref, info?.announceOnly ?? false),
-            if (admin)
-              ListTile(
-                key: const ValueKey('agroup-add-people'),
-                leading: const Icon(Icons.person_add_outlined),
-                title: Text(l10n.conversationAddPeople),
-                onTap: () => _addPeople(context, ref),
-              ),
-            const Divider(height: 1),
-            Expanded(
-              child: ListView(
-                children: [
-                  for (final m in members)
-                    ListTile(
-                      key: ValueKey('agroup-member-${m.userId}'),
-                      leading: CircleAvatar(
-                        child: Text(m.name.isEmpty ? '?' : m.name.characters.first.toUpperCase()),
-                      ),
-                      title: Text(m.name),
-                      subtitle: m.isAdmin ? Text(l10n.conversationAdmin) : null,
-                      trailing: admin && !_isMe(ref, m)
-                          ? Row(mainAxisSize: MainAxisSize.min, children: [
-                              IconButton(
-                                key: ValueKey('agroup-admin-${m.userId}'),
-                                tooltip: m.isAdmin
-                                    ? (l10n.groupRemoveAdmin)
-                                    : (l10n.groupMakeAdmin),
-                                icon: Icon(m.isAdmin ? Icons.shield : Icons.shield_outlined),
-                                onPressed: () => _run(context, ref, 'group admin failed',
-                                    () => actions.setGroupAdmin(groupId, m.userId, admin: !m.isAdmin)),
-                              ),
-                              TextButton(
-                                key: ValueKey('agroup-remove-${m.userId}'),
-                                onPressed: () => _run(context, ref, 'remove group member failed',
-                                    () => actions.removeGroupMember(groupId, m.userId)),
-                                child: Text(l10n.conversationRemove),
-                              ),
-                            ])
-                          : null,
-                    ),
-                ],
-              ),
-            ),
-            const Divider(height: 1),
-            Padding(
-              padding: AppSpacing.lgAll,
-              child: TextButton.icon(
-                key: const ValueKey('agroup-leave'),
-                icon: Icon(Icons.logout, color: theme.colorScheme.error),
-                label: Text(l10n.conversationLeave,
-                    style: TextStyle(color: theme.colorScheme.error)),
-                onPressed: () async {
-                  final go = await showAppDialog<bool>(
-                    context: context,
-                    builder: (dialog) => AlertDialog(
-                      title: Text(l10n.conversationLeave),
-                      content: Text(l10n.conversationLeaveConfirm),
-                      actions: [
-                        TextButton(
-                          key: const ValueKey('agroup-leave-cancel'),
-                          onPressed: () => Navigator.of(dialog).pop(false),
-                          child: Text(l10n.commonCancel),
-                        ),
-                        FilledButton(
-                          key: const ValueKey('agroup-leave-confirm'),
-                          onPressed: () => Navigator.of(dialog).pop(true),
-                          child: Text(l10n.conversationLeave),
-                        ),
-                      ],
-                    ),
-                  );
-                  if (go != true || !context.mounted) return;
-                  await _run(context, ref, 'leave group failed',
-                      () => actions.leaveGroup(groupId));
-                  if (context.mounted) Navigator.of(context).pop(true);
-                },
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -331,10 +311,10 @@ class _PeoplePickerState extends ConsumerState<_PeoplePicker> {
                     shrinkWrap: true,
                     children: [
                       for (final p in people)
-                        ListTile(
+                        MeEntry(
                           key: ValueKey('people-picker-${p.id}'),
-                          leading: const Icon(Icons.person_outline),
-                          title: Text(p.name),
+                          face: MeFace.person(p.name),
+                          title: p.name,
                           onTap: () => Navigator.of(context).pop(p.id),
                         ),
                     ],

@@ -41,7 +41,6 @@ const Map<String, String> _bareCountAllowed = {
   'compareOpen': 'in brackets',
   'eventLineRepeated': 'a multiplier mark',
   'financesRemindedTimes': 'a multiplier mark',
-  'inboxRequestsCount': 'after a colon',
   'instanceDeployFunctions': 'in brackets',
   'instanceInstallSchema': 'in brackets',
   'invoiceRemindedBadge': 'a multiplier mark',

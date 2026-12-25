@@ -20,10 +20,12 @@ Future<void> _openMenu(WidgetTester tester, String id) async {
   await tester.pumpAndSettle();
 }
 
-/// Lets the page's reads finish (a bounded pump, not a settle).
+/// Lets the page's reads finish (bounded pumps, not a settle): an entry of the menu acts in the frame after the tap, and
+/// the question it opens can be answered once what is still open there has been read.
 Future<void> _settle(WidgetTester tester) async {
-  await tester.pump();
-  await tester.pump(const Duration(seconds: 1));
+  for (var i = 0; i < 4; i++) {
+    await tester.pump(const Duration(milliseconds: 250));
+  }
 }
 
 /// The way out of [id], in the options menu of its row.
@@ -58,7 +60,7 @@ void main() {
     final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me);
     await goTo(tester, router, '/me');
     await _openMenu(tester, 'ws-1');
-    final item = tester.widget<ListTile>(_leave('ws-1'));
+    final item = tester.widget<MenuItemButton>(_leave('ws-1'));
     expect(item.enabled, isFalse);
     expect(find.text('Owners hand the business over before leaving'), findsOneWidget);
     await tester.tap(_leave('ws-1'), warnIfMissed: false);

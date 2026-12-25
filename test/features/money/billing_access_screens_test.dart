@@ -26,6 +26,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/screens/my_finances_screen.dart' show showSums;
 
 final _en = AppLocalizationsEn();
 
@@ -305,11 +306,18 @@ void main() {
         return access;
       }
 
+      /// The door for a code a business handed out stands behind the page's three dots.
+      Future<void> enter(WidgetTester tester) async {
+        await tester.tap(find.byKey(const ValueKey('finances-page-more')));
+        await _settle(tester);
+        await tester.tap(find.byKey(const ValueKey('billing-access-enter')));
+        await _settle(tester);
+      }
+
       testWidgets('a code is previewed, then accepted', (tester) async {
         final access = await open(tester);
         final code = (await access.invite('ws-1', 'c-1', 'r-1')).code;
-        await tester.tap(find.byKey(const ValueKey('billing-access-enter')));
-        await _settle(tester);
+        await enter(tester);
         await tester.enterText(
           find.descendant(
             of: find.byKey(const ValueKey('billing-access-code-field')),
@@ -339,11 +347,41 @@ void main() {
         expect(access.heldSubjects, {'c-1'});
       });
 
+      testWidgets('a typed code is asked for before it is lost, and once it '
+          'is accepted nothing is asked any more', (tester) async {
+        final access = await open(tester);
+        final code = (await access.invite('ws-1', 'c-1', 'r-1')).code;
+        final field = find.descendant(
+          of: find.byKey(const ValueKey('billing-access-code-field')),
+          matching: find.byType(EditableText),
+        );
+        final close = find.byKey(const ValueKey('billing-access-cancel'));
+        final question = find.byKey(const ValueKey('unsaved-changes-dialog'));
+        await enter(tester);
+        await tester.enterText(field, code);
+        await tester.pump();
+        await tester.tap(close);
+        await _settle(tester);
+        expect(question, findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('unsaved-changes-keep')));
+        await _settle(tester);
+        expect(tester.widget<EditableText>(field).controller.text, code);
+
+        await tester.tap(find.byKey(const ValueKey('billing-access-check')));
+        await _settle(tester);
+        await tester.tap(find.byKey(const ValueKey('billing-access-accept')));
+        await _settle(tester);
+        await tester.tap(close);
+        await _settle(tester);
+        expect(question, findsNothing, reason: 'the code has done its work');
+        expect(close, findsNothing);
+        expect(access.heldSubjects, {'c-1'});
+      });
+
       testWidgets('an unusable code is told in words, one answer, and '
           'nothing is held', (tester) async {
         final access = await open(tester);
-        await tester.tap(find.byKey(const ValueKey('billing-access-enter')));
-        await _settle(tester);
+        await enter(tester);
         await tester.enterText(
           find.descendant(
             of: find.byKey(const ValueKey('billing-access-code-field')),
@@ -365,8 +403,7 @@ void main() {
           'again', (tester) async {
         final access = await open(tester);
         final code = (await access.invite('ws-1', 'c-1', 'r-1')).code;
-        await tester.tap(find.byKey(const ValueKey('billing-access-enter')));
-        await _settle(tester);
+        await enter(tester);
         await tester.enterText(
           find.descendant(
             of: find.byKey(const ValueKey('billing-access-code-field')),
@@ -447,7 +484,8 @@ void main() {
         expect(find.text(_en.billingAccessGroupTitle('Atelier du Marché', '1')), findsOneWidget);
         expect(find.textContaining('111111'), findsNothing);
         expect(find.textContaining('222222'), findsNothing);
-        // What I owe as a member is the member document alone.
+        // What I owe as a member is the member document alone; on a phone it waits for the eye.
+        if (size.width < 840) await showSums(tester);
         expect(
           find.byKey(const ValueKey('finances-to-pay-EUR')),
           findsOneWidget,

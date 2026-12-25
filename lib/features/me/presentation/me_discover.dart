@@ -15,8 +15,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/async_read_body.dart';
-import '../../../core/ui/empty_state.dart';
-import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/board/board_tools.dart';
+import '../../../core/ui/me_kit/me_peek.dart';
+import '../../../core/ui/me_kit/me_says.dart';
 import '../../directory/application/place_at_address.dart';
 import '../../directory/domain/public_workspace.dart';
 import '../../directory/presentation/directory_screen.dart';
@@ -24,8 +25,6 @@ import '../../directory/presentation/public_workspace_view.dart';
 import '../../directory/providers/directory_providers.dart';
 import '../../sessions/presentation/class_directory_panel.dart';
 import '../providers/me_calendar_providers.dart';
-import 'kit/me_peek.dart';
-import 'kit/me_tokens.dart';
 
 /// The places this session opened in the peek, by `<source>/<id>`: shown at once when the address names one again.
 final _peekedPlacesProvider = Provider<Map<String, PublicWorkspace>>(
@@ -95,7 +94,7 @@ class _MeDiscoverState extends ConsumerState<MeDiscover> {
       unawaited(
         _show(
           peek,
-          PublicWorkspaceView(workspace: place, personal: true),
+          PublicWorkspaceView(workspace: place, inPeek: true),
           place,
         ),
       );
@@ -197,41 +196,18 @@ class _MeDiscoverState extends ConsumerState<MeDiscover> {
   }
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      // #4921 S9 -- classes are one of Discover's own pills, and their directory opens in the peek, as a place does
-      Padding(
-        padding: const EdgeInsetsDirectional.only(
-          start: MeSpace.s4,
-          top: MeSpace.s3,
-          end: MeSpace.s4,
-        ),
-        child: Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: FilledButton.tonalIcon(
-            key: const ValueKey('me-discover-classes'),
-            style: FilledButton.styleFrom(
-              backgroundColor: MeTokens.of(context).accentTint,
-              foregroundColor: MeTokens.of(context).accent,
-              shape: const RoundedRectangleBorder(
-                borderRadius: MeRadius.pillAll,
-              ),
-              minimumSize: const Size(0, MeLayout.minTarget),
-            ),
-            icon: const Icon(Icons.self_improvement),
-            label: Text(context.l10n.sessionBookingTitle),
-            onPressed: () => unawaited(_classes()),
-          ),
-        ),
-      ),
-      Expanded(
-        child: DirectoryScreen(
-          embedded: true,
-          focusSearch: widget.focusSearch,
-          initialKind: widget.initialKind,
-          onOpenPlace: (context, place) => _open(place),
-        ),
+  Widget build(BuildContext context) => DirectoryScreen(
+    focusSearch: widget.focusSearch,
+    initialKind: widget.initialKind,
+    onOpenPlace: (context, place) => _open(place),
+    tools: [
+      // #4921 S9 -- beside the places there are classes to book, and their directory opens in the peek, as a place does
+      BoardTool.keyed(
+        key: const ValueKey('me-discover-classes'),
+        icon: Icons.self_improvement,
+        label: context.l10n.sessionBookingTitle,
+        place: BoardToolPlace.primary,
+        onPressed: () => unawaited(_classes()),
       ),
     ],
   );
@@ -250,18 +226,31 @@ class _PlaceAtAddress extends ConsumerWidget {
     final read = placeAtAddressProvider(source, id);
     return switch (ref.watch(read)) {
       AsyncValue(value: PlaceAtAddress(place: final place?)) =>
-        PublicWorkspaceView(workspace: place, personal: true),
-      AsyncValue(hasValue: true) => EmptyState(
-        key: const ValueKey('me-peek-place-gone'),
-        icon: Icons.location_off_outlined,
-        title: context.l10n.portalNoLongerPublished,
+        PublicWorkspaceView(workspace: place, inPeek: true),
+      AsyncValue(hasValue: true) => _sheet(
+        context,
+        MeNothing(
+          key: const ValueKey('me-peek-place-gone'),
+          icon: Icons.location_off_outlined,
+          text: context.l10n.portalNoLongerPublished,
+        ),
       ),
-      AsyncValue(:final error?) => ReadFailureBanner(
-        error: error,
-        onRetry: () => ref.invalidate(read),
-        retryKey: const ValueKey('me-peek-place-retry'),
+      AsyncValue(:final error?) => _sheet(
+        context,
+        Align(
+          alignment: Alignment.topCenter,
+          child: ReadFailureBanner(
+            error: error,
+            onRetry: () => ref.invalidate(read),
+            retryKey: const ValueKey('me-peek-place-retry'),
+          ),
+        ),
       ),
-      _ => const LoadingView(),
+      _ => _sheet(context, const SizedBox.expand(), reading: true),
     };
   }
+
+  /// While there is no place to show, the peek still says where it belongs and how it is put away.
+  Widget _sheet(BuildContext context, Widget child, {bool reading = false}) =>
+      MeSheet(title: context.l10n.meTabDiscover, fills: true, reading: reading, child: child);
 }

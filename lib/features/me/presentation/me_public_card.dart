@@ -10,11 +10,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_dial.dart';
+import '../../../core/ui/me_kit/me_face.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/private_value.dart';
 import '../domain/visibility.dart';
 import '../providers/me_providers.dart';
-import 'kit/me_dial.dart';
-import 'kit/me_tokens.dart';
 import 'visibility_labels.dart';
 
 class MePublicCard extends ConsumerStatefulWidget {
@@ -50,20 +51,17 @@ class _MePublicCardState extends ConsumerState<MePublicCard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l10n.visibilityPreviewTitle,
-          style: text.titleMedium?.meDisplay.copyWith(color: t.text),
+        Semantics(
+          header: true,
+          child: Text(l10n.visibilityPreviewTitle, style: text.titleLarge?.meDisplay.copyWith(color: t.text)),
         ),
         // #2558 -- what is saved, never a change still being made.
         Text(
           l10n.visibilitySavedPreview,
           key: const ValueKey('visibility-preview-saved'),
-          style: text.labelMedium?.copyWith(color: t.secondaryText),
+          style: text.bodySmall?.meSelected.copyWith(color: t.secondaryText),
         ),
-        Text(
-          l10n.visibilitySavedPreviewHint,
-          style: text.bodySmall?.copyWith(color: t.secondaryText),
-        ),
+        Text(l10n.visibilitySavedPreviewHint, style: text.bodySmall?.copyWith(color: t.secondaryText)),
         const SizedBox(height: MeSpace.s3),
         MeDial<PreviewAudience>(
           key: const ValueKey('me-public-card-viewer'),
@@ -111,7 +109,6 @@ class _Card extends StatelessWidget {
     final l10n = context.l10n;
     final t = MeTokens.of(context);
     final text = Theme.of(context).textTheme;
-    final name = view.name;
     Widget line(String key, IconData icon, Widget child) => Padding(
       key: ValueKey(key),
       padding: const EdgeInsets.only(top: MeSpace.s3),
@@ -138,62 +135,17 @@ class _Card extends StatelessWidget {
     return Container(
       key: const ValueKey('visibility-preview'),
       padding: const EdgeInsets.all(MeSpace.s5),
-      decoration: BoxDecoration(
-        color: t.surface,
-        borderRadius: MeRadius.panelAll,
-        border: Border.all(color: t.decorativeBorder),
-        boxShadow: MeElevation.e2(t),
-      ),
+      decoration: BoxDecoration(color: t.canvas, borderRadius: MeRadius.cardAll),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              _Avatar(
-                initial: name == null || name.isEmpty
-                    ? null
-                    : name.characters.first.toUpperCase(),
-              ),
-              const SizedBox(width: MeSpace.s4),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (name != null)
-                      Text(
-                        name,
-                        key: const ValueKey('visibility-preview-name'),
-                        style: text.titleLarge?.meDisplay.copyWith(
-                          color: t.text,
-                        ),
-                      )
-                    else if (view.isEmpty)
-                      Text(
-                        l10n.visibilityPreviewNothing,
-                        key: const ValueKey('visibility-preview-nothing'),
-                        style: text.titleSmall?.copyWith(
-                          color: t.secondaryText,
-                        ),
-                      ),
-                    if (view.profession case final profession?)
-                      Text(
-                        profession,
-                        key: const ValueKey('visibility-preview-profession'),
-                        style: text.bodyMedium?.copyWith(
-                          color: t.secondaryText,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ],
+          MeWhoIs(
+            keys: 'visibility-preview',
+            name: view.name,
+            nothing: view.isEmpty ? l10n.visibilityPreviewNothing : null,
+            profession: view.profession,
+            bio: view.bio,
           ),
-          if (view.bio case final bio?)
-            Padding(
-              key: const ValueKey('visibility-preview-bio'),
-              padding: const EdgeInsets.only(top: MeSpace.s4),
-              child: Text(bio, style: text.bodyMedium?.copyWith(color: t.text)),
-            ),
           if (view.whatsapp case final whatsapp?)
             contact(
               'visibility-preview-whatsapp',
@@ -229,33 +181,62 @@ class _Card extends StatelessWidget {
   }
 }
 
-/// The person's initial on the accent gradient, the one place Me's gradient rings the person; a lock when the
-/// viewer does not see the name.
-class _Avatar extends StatelessWidget {
-  const _Avatar({required this.initial});
+/// Who somebody is, as others read it: their face, their name and what they do, then what they say of themselves.
+class MeWhoIs extends StatelessWidget {
+  const MeWhoIs({super.key, required this.keys, this.name, this.nothing, this.profession, this.bio});
 
-  final String? initial;
+  /// What the keys of its parts begin with.
+  final String keys;
+
+  /// Null where it is not shown to who reads; [nothing] is said in its place.
+  final String? name;
+  final String? nothing;
+  final String? profession;
+  final String? bio;
 
   @override
   Widget build(BuildContext context) {
-    final t = MeTokens.of(context);
-    final shown = initial;
-    return Container(
-      width: MeSpace.s14,
-      height: MeSpace.s14,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: shown == null ? null : t.gradient,
-        color: shown == null ? t.subtle : null,
-      ),
-      child: shown == null
-          ? Icon(Icons.lock_outline, color: t.secondaryText)
-          : Text(
-              shown,
-              style: Theme.of(context).textTheme.titleLarge?.meDisplay
-                  .copyWith(color: t.onAccent),
+    final t = MeTokens.of(context), text = Theme.of(context).textTheme, name = this.name;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            if (name == null || name.isEmpty)
+              const MeFace.sign(Icons.lock_outline, size: MeSpace.s14)
+            else
+              MeFace.person(name, size: MeSpace.s14),
+            const SizedBox(width: MeSpace.s4),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (name != null)
+                    Text(name, key: ValueKey('$keys-name'), style: text.titleLarge?.meDisplay.copyWith(color: t.text))
+                  else if (nothing case final nothing?)
+                    Text(
+                      nothing,
+                      key: ValueKey('$keys-nothing'),
+                      style: text.titleSmall?.copyWith(color: t.secondaryText),
+                    ),
+                  if (profession case final profession?)
+                    Text(
+                      profession,
+                      key: ValueKey('$keys-profession'),
+                      style: text.bodyMedium?.copyWith(color: t.secondaryText),
+                    ),
+                ],
+              ),
             ),
+          ],
+        ),
+        if (bio case final bio?)
+          Padding(
+            key: ValueKey('$keys-bio'),
+            padding: const EdgeInsets.only(top: MeSpace.s4),
+            child: Text(bio, style: text.bodyMedium?.copyWith(color: t.text)),
+          ),
+      ],
     );
   }
 }

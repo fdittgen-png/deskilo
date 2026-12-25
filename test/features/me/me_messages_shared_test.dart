@@ -100,7 +100,7 @@ void main() {
         );
         if (split) {
           expect(
-            _key('unified-inbox'),
+            _key('unified-inbox-list'),
             findsOneWidget,
             reason: 'the list stays beside the thread',
           );
