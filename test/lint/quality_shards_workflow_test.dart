@@ -47,9 +47,16 @@ const _timeouts = {
   coreShard: '40',
 };
 
-/// The cap of the three longest shards when every file runs alone (the nightly, or a dispatch with bundle=off): on a
-/// slow day (25 December 2026) their caps above cut them off before their last files. Every other run keeps [_timeouts].
-const _aloneTimeouts = {gateShard: '60', moneyShard: '60', money2Shard: '60'};
+/// The cap of the five longest shards when every file runs alone (the nightly, or a dispatch with bundle=off): on a
+/// slow day (25 December 2026) the caps above cut three of them off before their last files, and the other two came
+/// close. Every other run keeps [_timeouts].
+const _aloneTimeouts = {
+  gateShard: '60',
+  moneyShard: '60',
+  money2Shard: '60',
+  restShard: '60',
+  coreShard: '60',
+};
 
 /// What the workflow says for the cap of [shard]: one number, or one for files that run alone and one for bundles.
 String _timeoutOf(String shard) {
