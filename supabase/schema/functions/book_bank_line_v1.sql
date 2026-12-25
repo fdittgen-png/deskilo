@@ -40,7 +40,7 @@ begin
     return v_done.result || jsonb_build_object('replayed', true);
   end if;
   if char_length(v_note) > 300 then
-    raise exception 'the note is longer than 300 characters' using errcode = 'DKB02';
+    raise exception 'a note has at most 300 characters' using errcode = 'DKB02';
   end if;
   if v_line.state in ('review', 'duplicate') then
     raise exception 'this movement is to review, or a duplicate: nothing is booked from it' using errcode = 'DKB02';

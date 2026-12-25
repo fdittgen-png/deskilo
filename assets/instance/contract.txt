@@ -518,7 +518,7 @@ constraint book_mappings.book_mappings_issuer_role_version UNIQUE (issuer_site_i
 constraint book_mappings.book_mappings_issuer_site_id_fkey FOREIGN KEY (issuer_site_id) REFERENCES sites(id) ON DELETE RESTRICT
 constraint book_mappings.book_mappings_pkey PRIMARY KEY (id)
 constraint book_mappings.book_mappings_revision_check CHECK ((revision >= 1))
-constraint book_mappings.book_mappings_role_check CHECK ((role ~ '^(customers|suppliers|revenue|revenue_goods|bank|vat_output|vat_input|vat_pending|expenses|purchases_goods|write_off|cash_discount|clearing|fees|fixed_assets|stock|prepayments|deposits)(:[A-Za-z0-9_.-]{1,40})?$'::text))
+constraint book_mappings.book_mappings_role_check CHECK ((role ~ '^(customers|suppliers|revenue|revenue_goods|other_income|bank|vat_output|vat_input|vat_pending|expenses|purchases_goods|write_off|cash_discount|clearing|fees|fixed_assets|stock|prepayments|deposits)(:[A-Za-z0-9_.-]{1,40})?$'::text))
 constraint book_mappings.book_mappings_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint book_mappings.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint book_mappings.system_company_present CHECK ((company_id IS NOT NULL))
@@ -5140,7 +5140,7 @@ routine public.billing_party_save_v1(p_workspace uuid, p_subject uuid, p_party j
 routine public.block_account(p_user uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:2c1298a0c4c0
 routine public.book_actor(p_workspace_id uuid, p_owner boolean) -> uuid | function | definer | stable | exec:service_role | body:dfbffead3f5e
 routine public.book_appointment_once(p_workspace_id uuid, p_request_id uuid, p_service_id uuid, p_practitioner_id uuid, p_starts_at timestamp with time zone, p_member_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4c754294eb38
-routine public.book_bank_line_v1(p_line_id uuid, p_category_id uuid, p_vat_rate_id uuid, p_note text, p_request_id uuid, p_fee_cents bigint) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:92fd5331d2d4
+routine public.book_bank_line_v1(p_line_id uuid, p_category_id uuid, p_vat_rate_id uuid, p_note text, p_request_id uuid, p_fee_cents bigint) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:53adbb85c828
 routine public.book_chart(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b41fc3441b69
 routine public.book_course_once(p_workspace_id uuid, p_request_id uuid, p_series_id uuid, p_member_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:54c34df599b2
 routine public.book_local_day(p_workspace_id uuid, p_at timestamp with time zone) -> date | function | definer | stable | exec:service_role | body:331853c631d1
@@ -5152,7 +5152,7 @@ routine public.book_period_vat_close() -> trigger | function | definer | volatil
 routine public.book_period_void_guard() -> trigger | function | definer | volatile | exec:service_role | body:3433704ee819
 routine public.book_periods_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e4ac451a0495
 routine public.book_profiles(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f5fb693f89e2
-routine public.book_role_account_type(p_role text) -> text | function | invoker | immutable | exec:authenticated,service_role | body:362aad9bd8ba
+routine public.book_role_account_type(p_role text) -> text | function | invoker | immutable | exec:authenticated,service_role | body:46fe363a6499
 routine public.book_session_once(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_member_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1638132e865e
 routine public.book_write_gate(p_workspace_id uuid, p_issuer_site_id uuid) -> void | function | definer | stable | exec:service_role | body:8f1d77f94f98
 routine public.booking_change_grant(p_reservation_id uuid, OUT acting_member_id uuid) -> uuid | function | definer | stable | exec:service_role | body:235586f7293c
@@ -5285,7 +5285,7 @@ routine public.commitment_variance_write(p_workspace_id uuid, p_occurrence_id uu
 routine public.community_field_shown(p_owner uuid, p_field text, p_viewer uuid) -> boolean | function | definer | stable | exec:service_role | body:c139d3230798
 routine public.complete_check_out(p_reservation_id uuid) -> void | function | definer | volatile | exec:service_role | body:bce60bfd206c
 routine public.complete_rights_request(p_request_id uuid, p_outcome jsonb, p_refusal_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c774bc970470
-routine public.compute_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:167d108e9717
+routine public.compute_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:bac0922e8b0a
 routine public.compute_vat_return(p_workspace uuid, p_start date, p_end date) -> TABLE(direction text, percent numeric, category text, tax_point date, credit_note boolean, correction boolean, corrects uuid, gross_cents bigint, net_cents bigint, vat_cents bigint, invoice_count integer) | function | definer | stable | exec:authenticated,service_role | body:aa24ffac9871
 routine public.configuration_change_set(p_to uuid, p_snapshot jsonb, p_entities text[], p_mode text) -> jsonb | function | definer | stable | exec:service_role | body:20f005547b90
 routine public.configuration_choice_events_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:e2335e838288
@@ -7959,7 +7959,7 @@ routine public.vat_filing_profile_at(p_workspace_id uuid, p_country text, p_day 
 routine public.vat_filing_profile_retire_v1(p_workspace_id uuid, p_request_id uuid, p_id uuid, p_retired boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:82de2de39760
 routine public.vat_filing_profile_save_v1(p_workspace_id uuid, p_request_id uuid, p_profile jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e742e80b280c
 routine public.vat_filing_profiles_guard() -> trigger | function | invoker | volatile | exec:service_role | body:520f1f82a905
-routine public.vat_input_amounts(p_workspace_id uuid, p_start date, p_end date) -> TABLE(expense_id uuid, tax_point date, percent numeric, category text, gross_cents bigint, net_cents bigint) | function | definer | stable | exec:service_role | body:89b3f65ae2cf
+routine public.vat_input_amounts(p_workspace_id uuid, p_start date, p_end date) -> TABLE(expense_id uuid, tax_point date, percent numeric, category text, gross_cents bigint, net_cents bigint) | function | definer | stable | exec:service_role | body:236579142bcf
 routine public.vat_input_left_out_v1(p_workspace_id uuid, p_start date, p_end date) -> TABLE(purchase_id uuid, reason text, kind text, number text, supplier text, day date, tax_cents bigint, currency text) | function | definer | stable | exec:authenticated,service_role | body:1059d47f29b6
 routine public.vat_input_split(p_gross bigint, p_percent numeric, p_share numeric) -> TABLE(net_cents bigint, deductible_cents bigint) | function | invoker | immutable | exec:service_role | body:95597107b5ee
 routine public.vat_percent_components(p_country text, p_percent numeric) -> jsonb | function | definer | stable | exec:service_role | body:6cecb7e04f44

@@ -226,7 +226,7 @@ begin
     return v_done.result || jsonb_build_object('replayed', true);
   end if;
   if char_length(v_note) > 300 then
-    raise exception 'the note is longer than 300 characters' using errcode = 'DKB02';
+    raise exception 'a note has at most 300 characters' using errcode = 'DKB02';
   end if;
   if v_line.state in ('review', 'duplicate') then
     raise exception 'this movement is to review, or a duplicate: nothing is booked from it' using errcode = 'DKB02';
@@ -448,6 +448,78 @@ $a$, $b$      'status', public.bank_line_status(l),
       'entries', public.bank_line_entries_json(l.id),
       'to_clarify', public.bank_line_to_clarify(l),
 $b$)) x(fn, old_text, new_text)
+  loop
+    v := pg_temp.anchor_replace(pg_get_functiondef(k.fn::regprocedure), k.old_text, k.new_text);
+    if v is null then raise exception '% is not as expected: %', k.fn, left(k.old_text, 60) using errcode = 'P0001'; end if;
+    execute v;
+  end loop;
+end
+$patch$;
+
+-- ── The books, the return of the input tax ───────────────────────────────────
+-- An income without an invoice has an account of its own where the book maps the role other_income.
+alter table public.book_mappings drop constraint book_mappings_role_check;
+alter table public.book_mappings add constraint book_mappings_role_check check (role ~
+  '^(customers|suppliers|revenue|revenue_goods|other_income|bank|vat_output|vat_input|vat_pending|expenses|purchases_goods|write_off|cash_discount|clearing|fees|fixed_assets|stock|prepayments|deposits)(:[A-Za-z0-9_.-]{1,40})?$');
+do $patch$
+declare
+  k record;
+  v text;
+begin
+  for k in select * from (values
+    ('public.book_role_account_type(text)', $a$      when 'revenue_goods' then 'income'
+$a$, $b$      when 'revenue_goods' then 'income'
+      when 'other_income' then 'income'
+$b$),
+    -- Cost: the cost and its deductible tax against the bank. Income: the bank against the income. A row that takes an
+    -- entry back posts the reverse on the entry's day.
+    ('public.compute_postings(uuid, uuid, date, date)', $a$    -- ── the tax of bought services released as the bill is settled ──────
+$a$, $b$    -- ── a cost or an income booked from a movement, and its taking-back ──
+    for pay in
+      select e.id, e.direction, e.entry_day as paid_on, e.net_cents, e.deductible_cents, bl.currency, bl.reference, c.code,
+             case when e.undoes_entry_id is null then e.amount_cents else -e.amount_cents end as amount,
+             case when e.undoes_entry_id is null then e.deductible_cents else -e.deductible_cents end as vat,
+             case when e.deductible_cents > 0 then
+               nullif(public.posting_rate_group(v_country, e.vat_percent, 'S', e.entry_day), '') end as grp
+        from public.bank_line_entries e
+        join public.bank_statement_lines bl on bl.id = e.line_id
+        left join public.expense_categories c on c.id = e.category_id
+       where e.workspace_id = p_workspace_id and e.entry_day between p_from and p_to
+       order by e.entry_day, e.created_datetime, e.undoes_entry_id is not null, e.id
+    loop
+      if pay.direction = 'income' then
+        v_lines := public.posting_line(p_issuer_site_id, 'bank', null, pay.paid_on, pay.amount, true)
+          || public.posting_line(p_issuer_site_id,
+               public.posting_goods_role(p_issuer_site_id, 'other_income', 'revenue', null, pay.paid_on), null, pay.paid_on, pay.amount, false);
+      else
+        -- bank charges have the account of the fees of the bank where the book maps it
+        v_lines := case when pay.code = 'bank_charges'
+              and public.posting_goods_role(p_issuer_site_id, 'fees', 'expenses', 'bank', pay.paid_on) = 'fees'
+            then public.posting_line(p_issuer_site_id, 'fees', 'bank', pay.paid_on, pay.amount - pay.vat, true)
+            else public.posting_line(p_issuer_site_id, 'expenses', null, pay.paid_on, pay.amount - pay.vat, true) end
+          || public.posting_line(p_issuer_site_id, 'vat_input', pay.grp, pay.paid_on, pay.vat, true)
+          || public.posting_line(p_issuer_site_id, 'bank', null, pay.paid_on, pay.amount, false);
+      end if;
+      v_postings := array_append(v_postings, (public.posting_entry('bank', case when pay.direction = 'income' then 'bank_income' else 'bank_cost' end,
+        pay.paid_on, pay.id, pay.reference, pay.currency, v_lines) -> 0)
+        || jsonb_build_object('value_date', pay.paid_on)
+        || case when pay.reference <> '' then jsonb_build_object('bank_reference', pay.reference) else '{}'::jsonb end);
+    end loop;
+
+    -- ── the tax of bought services released as the bill is settled ──────
+$b$),
+    ('public.vat_input_amounts(uuid, date, date)', $a$  union all
+  -- The approved bills and credit notes of suppliers$a$, $b$  union all
+  -- The costs booked from the bank with a rate, on the bank's day; one taken back counts to zero.
+  -- expense_id is the id of the entry here.
+  select b.id, b.entry_day, trim_scale(b.vat_percent), 'S',
+         case when b.undoes_entry_id is null then 1 else -1 end * (b.net_cents + b.deductible_cents),
+         case when b.undoes_entry_id is null then 1 else -1 end * b.net_cents
+    from public.bank_line_entries b
+   where b.workspace_id = p_workspace_id and b.tax_cents > 0 and b.entry_day between p_start and p_end
+     and public.feature_effective(p_workspace_id, 'inputVat')
+  union all
+  -- The approved bills and credit notes of suppliers$b$)) x(fn, old_text, new_text)
   loop
     v := pg_temp.anchor_replace(pg_get_functiondef(k.fn::regprocedure), k.old_text, k.new_text);
     if v is null then raise exception '% is not as expected: %', k.fn, left(k.old_text, 60) using errcode = 'P0001'; end if;

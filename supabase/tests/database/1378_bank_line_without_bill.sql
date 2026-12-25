@@ -5,7 +5,7 @@
 -- 250.00. The limit of the business for one person, the same request twice, rights, another business's category, every
 -- function that writes on a movement on one that carries an entry, a movement to clarify, and what happened last time.
 begin;
-select plan(80);
+select plan(100);
 
 create or replace function pg_temp.v(p_key text) returns text language sql as $v$ select current_setting('be.' || p_key) $v$;
 create or replace function pg_temp.keep(p_key text, p_value text) returns void language sql as $k$ select set_config('be.' || p_key, p_value, false) $k$;
@@ -232,6 +232,70 @@ select is((select jsonb_build_array(x -> 'ended_as', x -> 'reason') from pg_temp
 select is(pg_temp.last('none'), null, 'a movement like no other proposes nothing');
 select is(pg_temp.ask('stranger', format('select public.bank_line_last_time_v1(%L)', pg_temp.v('st'))) ->> 'refused', '42501', 'another business reads nothing');
 select is((select count(*)::int from public.bank_line_entries_of(pg_temp.v('line_iban')::uuid)), 0, 'nothing is booked by reading');
+
+-- ── the books and the return ──
+-- What the entries of a kind come to in the postings of the day: "role debit/credit" per line, the undoings included.
+create or replace function pg_temp.posted(p_kind text) returns text language sql as $p$
+  select set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.v('owner'), 'role', 'authenticated')::text, true);
+  select coalesce(string_agg(x.role || ' ' || x.d || '/' || x.c, ', ' order by x.role), 'nothing') from (
+    select split_part(l ->> 'role', ':', 1) as role, sum((l ->> 'debit_cents')::bigint) as d, sum((l ->> 'credit_cents')::bigint) as c
+      from jsonb_array_elements(coalesce(public.compute_postings(pg_temp.v('ws')::uuid, pg_temp.v('site')::uuid, pg_temp.v('day')::date, pg_temp.v('day')::date) -> 'postings',
+             public.compute_postings(pg_temp.v('ws')::uuid, pg_temp.v('site')::uuid, pg_temp.v('day')::date, pg_temp.v('day')::date))) p, jsonb_array_elements(p -> 'lines') l
+     where p ->> 'kind' = p_kind group by 1) x
+$p$;
+select is(pg_temp.unbook('payer', 'charge') ->> 'status', 'open', 'the books start clean');
+select is(pg_temp.unbook('payer', 'vat') ->> 'status', 'open', 'of what stood before');
+create or replace function pg_temp.map(p_role text, p_type text) returns void language sql as $m$
+  with a as (insert into public.book_accounts (workspace_id, issuer_site_id, code, name, account_type)
+    values (pg_temp.v('ws')::uuid, pg_temp.v('site')::uuid, 'T' || upper(left(md5(p_role), 5)), p_role, p_type) returning id)
+  insert into public.book_mappings (workspace_id, issuer_site_id, role, account_id, effective_from)
+  select pg_temp.v('ws')::uuid, pg_temp.v('site')::uuid, p_role, a.id, '2020-01-01' from a
+$m$;
+do $map$ begin
+  perform pg_temp.map('bank', 'asset'), pg_temp.map('expenses', 'expense'), pg_temp.map('vat_input', 'asset'), pg_temp.map('revenue', 'income');
+end $map$;
+delete from public.bank_line_entries where undoes_entry_id is not null and workspace_id = pg_temp.v('ws')::uuid;
+delete from public.bank_line_entries where workspace_id = pg_temp.v('ws')::uuid;
+select is(pg_temp.posted('bank_cost'), 'nothing', 'nothing is posted');
+select is(pg_temp.book('payer', 'charge', 'cat') ->> 'status', 'reconciled', '18.90 booked');
+select is(pg_temp.posted('bank_cost'), 'bank 0/1890, expenses 1890/0', '18.90 are in the postings of their day');
+select is(pg_temp.unbook('payer', 'charge') ->> 'status', 'open', 'undone');
+select is(pg_temp.posted('bank_cost'), 'bank 1890/1890, expenses 1890/1890', 'the undoing posts the reverse on the same day');
+select is(pg_temp.book('payer', 'vat', 'cat', 'rate') ->> 'status', 'reconciled', '108.10 with their tax');
+select is(pg_temp.posted('bank_cost'), 'bank 1890/12700, expenses 11890/1890, vat_input 810/0', 'the tax is apart from the cost');
+select is((select row(count(*), sum(gross_cents), sum(net_cents))::text from public.vat_input_amounts(pg_temp.v('ws')::uuid, pg_temp.v('day')::date, pg_temp.v('day')::date)), '(1,10810,10000)', 'the return counts the tax');
+select is(pg_temp.unbook('payer', 'vat') ->> 'status', 'open', 'undone');
+select is((select row(sum(gross_cents), sum(net_cents))::text from public.vat_input_amounts(pg_temp.v('ws')::uuid, pg_temp.v('day')::date, pg_temp.v('day')::date)), '(0,0)', 'the return counts nothing');
+select is(pg_temp.book('biller', 'interest') ->> 'status', 'matched', 'interest booked');
+select is(pg_temp.posted('bank_income'), 'bank 1240/0, revenue 0/1240', 'interest is an income of its day');
+do $map$ begin
+  perform pg_temp.map('fees:bank', 'expense'), pg_temp.map('other_income', 'income');
+end $map$;
+select is(pg_temp.posted('bank_income'), 'bank 1240/0, other_income 0/1240', 'other income has its own account where the book maps it');
+select is(pg_temp.posted('bank_cost'), 'bank 12700/12700, fees 11890/11890, vat_input 810/810', 'and so have bank charges');
+
+-- ── an entry taken back after its period was filed ──
+select is(pg_temp.book('payer', 'vat', 'cat', 'rate') ->> 'status', 'reconciled', 'the cost with tax again');
+create or replace function pg_temp.next_return() returns text language sql as $r$
+  select coalesce(string_agg(x.correction || ' ' || x.g || '/' || x.n, ', '), 'nothing') from (
+    select correction, sum(gross_cents) as g, sum(net_cents) as n
+      from public.vat_return_lines(pg_temp.v('ws')::uuid, pg_temp.v('day')::date + 1, pg_temp.v('day')::date + 30) where direction = 'input' group by 1) x
+$r$;
+do $filed$
+declare d uuid;
+begin
+  set local session_replication_role = replica;
+  insert into public.vat_declarations (workspace_id, company_id, period_start, period_end, status, lines, total_net_cents, total_vat_cents, currency, invoice_count, submitted_at)
+  select pg_temp.v('ws')::uuid, s.company_id, pg_temp.v('day')::date - 5, pg_temp.v('day')::date, 'filed', '[]', 0, 0, 'CHF', 0, now() from public.sites s where s.id = pg_temp.v('site')::uuid returning id into d;
+  insert into public.vat_return_entries (workspace_id, company_id, declaration_id, direction, invoice_id, tax_point, percent, category, gross_cents, net_cents)
+  select pg_temp.v('ws')::uuid, (select company_id from public.vat_declarations where id = d), d, 'input', a.expense_id, a.tax_point, a.percent, a.category, sum(a.gross_cents), sum(a.net_cents)
+    from public.vat_input_amounts(pg_temp.v('ws')::uuid, pg_temp.v('day')::date - 5, pg_temp.v('day')::date) a group by a.expense_id, a.tax_point, a.percent, a.category;
+  set local session_replication_role = origin;
+end
+$filed$;
+select is(pg_temp.next_return(), 'nothing', 'a filed period asks for no correction');
+select is(pg_temp.unbook('payer', 'vat') ->> 'status', 'open', 'undone after the filing');
+select is(pg_temp.next_return(), 'true -10810/-10000', 'the next return corrects the filed one');
 
 select * from finish();
 rollback;

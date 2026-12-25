@@ -70,6 +70,15 @@ AS $function$
    group by ev.id, ev.tax_point, trim_scale(l.tax_rate_percent),
             case when l.recognition_kind = 'asset' then 'asset' else 'S' end
   union all
+  -- The costs booked from the bank with a rate, on the bank's day; one taken back counts to zero.
+  -- expense_id is the id of the entry here.
+  select b.id, b.entry_day, trim_scale(b.vat_percent), 'S',
+         case when b.undoes_entry_id is null then 1 else -1 end * (b.net_cents + b.deductible_cents),
+         case when b.undoes_entry_id is null then 1 else -1 end * b.net_cents
+    from public.bank_line_entries b
+   where b.workspace_id = p_workspace_id and b.tax_cents > 0 and b.entry_day between p_start and p_end
+     and public.feature_effective(p_workspace_id, 'inputVat')
+  union all
   -- The approved bills and credit notes of suppliers, a credit note negative,
   -- on the day each part of their tax counts (`purchase_tax_points`).
   -- expense_id is the id of the purchase document here.
