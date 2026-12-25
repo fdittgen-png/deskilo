@@ -3472,7 +3472,7 @@ constraint session_entry_leaders.system_columns_order CHECK ((modified_datetime 
 constraint session_entry_leaders.system_company_present CHECK ((company_id IS NOT NULL))
 constraint session_fee_lines.session_fee_lines_adjustment CHECK (((kind <> 'adjustment'::text) OR (session_id IS NULL)))
 constraint session_fee_lines.session_fee_lines_attended_check CHECK ((attended >= 0))
-constraint session_fee_lines.session_fee_lines_basis_check CHECK ((basis = ANY (ARRAY['session'::text, 'hour'::text])))
+constraint session_fee_lines.session_fee_lines_basis_check CHECK ((basis = ANY (ARRAY['session'::text, 'hour'::text, 'share'::text])))
 constraint session_fee_lines.session_fee_lines_booked_check CHECK ((booked >= 0))
 constraint session_fee_lines.session_fee_lines_correction CHECK (((kind = 'correction'::text) = (corrects_line_id IS NOT NULL)))
 constraint session_fee_lines.session_fee_lines_fee_minor_check CHECK (((fee_minor >= '-2147483647'::integer) AND (fee_minor <= 2147483647)))
@@ -3486,6 +3486,8 @@ constraint session_fee_lines.session_fee_lines_outcome_check CHECK ((outcome = A
 constraint session_fee_lines.session_fee_lines_pkey PRIMARY KEY (id)
 constraint session_fee_lines.session_fee_lines_rate_minor_check CHECK ((rate_minor >= 0))
 constraint session_fee_lines.session_fee_lines_session CHECK (((kind <> 'session'::text) OR ((fee_minor >= 0) AND (corrects_line_id IS NULL) AND (num_nonnulls(session_id, practitioner_id, engagement_id, service_id, day, starts_at, minutes, outcome, booked, attended, no_shows, late_cancelled) = 12) AND ((outcome = 'held'::text) = (rate_minor IS NOT NULL)) AND ((basis IS NULL) = (rate_minor IS NULL)))))
+constraint session_fee_lines.session_fee_lines_share CHECK ((((NOT (basis IS DISTINCT FROM 'share'::text)) = (share_points IS NOT NULL)) AND ((share_points IS NOT NULL) = (worth_missing IS NOT NULL)) AND ((share_points IS NULL) OR ((worth_minor IS NOT NULL) AND (rate_minor = 0))) AND ((worth_minor IS NULL) OR (share_points IS NOT NULL) OR (kind = 'correction'::text))))
+constraint session_fee_lines.session_fee_lines_share_points_check CHECK (((share_points >= 0) AND (share_points <= 10000)))
 constraint session_fee_lines.session_fee_lines_workspace_id_corrects_line_id_fkey FOREIGN KEY (workspace_id, corrects_line_id) REFERENCES session_fee_lines(workspace_id, id)
 constraint session_fee_lines.session_fee_lines_workspace_id_engagement_id_fkey FOREIGN KEY (workspace_id, engagement_id) REFERENCES session_practitioner_engagements(workspace_id, id)
 constraint session_fee_lines.session_fee_lines_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
@@ -3496,14 +3498,17 @@ constraint session_fee_lines.session_fee_lines_workspace_id_rule_id_fkey FOREIGN
 constraint session_fee_lines.session_fee_lines_workspace_id_service_id_fkey FOREIGN KEY (workspace_id, service_id) REFERENCES services(workspace_id, id)
 constraint session_fee_lines.session_fee_lines_workspace_id_session_id_fkey FOREIGN KEY (workspace_id, session_id) REFERENCES sessions(workspace_id, id)
 constraint session_fee_lines.session_fee_lines_workspace_id_statement_id_fkey FOREIGN KEY (workspace_id, statement_id) REFERENCES session_fee_statements(workspace_id, id) ON DELETE CASCADE
+constraint session_fee_lines.session_fee_lines_worth_missing_check CHECK ((worth_missing <@ ARRAY['membership'::text, 'other_currency'::text, 'unreadable'::text]))
 constraint session_fee_lines.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint session_fee_lines.system_company_present CHECK ((company_id IS NOT NULL))
 constraint session_fee_rules.session_fee_rules_amount_minor_check CHECK (((amount_minor >= 0) AND (amount_minor <= 2147483647)))
-constraint session_fee_rules.session_fee_rules_basis_check CHECK ((basis = ANY (ARRAY['session'::text, 'hour'::text])))
+constraint session_fee_rules.session_fee_rules_basis_check CHECK ((basis = ANY (ARRAY['session'::text, 'hour'::text, 'share'::text])))
 constraint session_fee_rules.session_fee_rules_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
 constraint session_fee_rules.session_fee_rules_dates CHECK (((valid_until IS NULL) OR (valid_from < valid_until)))
 constraint session_fee_rules.session_fee_rules_no_overlap EXCLUDE USING gist (engagement_id WITH =, COALESCE(service_id, '00000000-0000-0000-0000-000000000000'::uuid) WITH =, daterange(valid_from, valid_until, '[)'::text) WITH &&)
 constraint session_fee_rules.session_fee_rules_pkey PRIMARY KEY (id)
+constraint session_fee_rules.session_fee_rules_share CHECK ((((basis = 'share'::text) = (share_points IS NOT NULL)) AND ((basis <> 'share'::text) OR (amount_minor = 0))))
+constraint session_fee_rules.session_fee_rules_share_points_check CHECK (((share_points >= 0) AND (share_points <= 10000)))
 constraint session_fee_rules.session_fee_rules_workspace_id_engagement_id_fkey FOREIGN KEY (workspace_id, engagement_id) REFERENCES session_practitioner_engagements(workspace_id, id) ON DELETE CASCADE
 constraint session_fee_rules.session_fee_rules_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint session_fee_rules.session_fee_rules_workspace_id_id_key UNIQUE (workspace_id, id)
@@ -7133,24 +7138,28 @@ routine public.session_fee_actor(p_workspace_id uuid) -> uuid | function | defin
 routine public.session_fee_answer(p_statement_id uuid, p_answer text) -> jsonb | function | definer | stable | exec:service_role | body:f3974a141ef4
 routine public.session_fee_bill(p_purchase_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:81b689b369c3
 routine public.session_fee_document_make(t session_fee_statements) -> uuid | function | definer | volatile | exec:service_role | body:e57f7af5a26a
-routine public.session_fee_line_json(l session_fee_lines) -> jsonb | function | definer | stable | exec:service_role | body:02e23ce3e92b
+routine public.session_fee_line_json(l session_fee_lines) -> jsonb | function | definer | stable | exec:service_role | body:e4ec8e28fb6a
 routine public.session_fee_lines_guard() -> trigger | function | definer | volatile | exec:service_role | body:e01765cc5459
 routine public.session_fee_lock(p_workspace_id uuid) -> void | function | definer | volatile | exec:service_role | body:e3870c95d1f1
 routine public.session_fee_my_statements_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e762947ac75c
-routine public.session_fee_refresh(p_id uuid) -> boolean | function | definer | volatile | exec:service_role | body:0b22311afa54
-routine public.session_fee_rule_json(r session_fee_rules) -> jsonb | function | definer | stable | exec:service_role | body:b8192ebf5ea2
-routine public.session_fee_rule_save_v1(p_workspace_id uuid, p_request_id uuid, p_rule jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2195e7a2e264
+routine public.session_fee_refresh(p_id uuid) -> boolean | function | definer | volatile | exec:service_role | body:48291dea3c68
+routine public.session_fee_rule_json(r session_fee_rules) -> jsonb | function | definer | stable | exec:service_role | body:269bcf497e9f
+routine public.session_fee_rule_save_v1(p_workspace_id uuid, p_request_id uuid, p_rule jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:62796e80bbac
 routine public.session_fee_rules_v1(p_workspace_id uuid, p_practitioner_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:665b6c19d616
-routine public.session_fee_sessions(p_statement session_fee_statements) -> TABLE(session_id uuid, practitioner_id uuid, engagement_id uuid, service_id uuid, day date, starts_at timestamp with time zone, minutes integer, outcome text, booked integer, attended integer, no_shows integer, late_cancelled integer, rule_id uuid, basis text, rate_minor bigint, fee_minor bigint, settle text, revision integer) | function | definer | stable | exec:service_role | body:3446fb4a484d
+routine public.session_fee_sessions(p_statement session_fee_statements) -> TABLE(session_id uuid, practitioner_id uuid, engagement_id uuid, service_id uuid, day date, starts_at timestamp with time zone, minutes integer, outcome text, booked integer, attended integer, no_shows integer, late_cancelled integer, rule_id uuid, basis text, rate_minor bigint, fee_minor bigint, settle text, revision integer, share_points integer, worth_minor bigint, worth_missing text[]) | function | definer | stable | exec:service_role | body:230654b660d8
+routine public.session_fee_share(p_worth_minor bigint, p_share_points integer) -> bigint | function | invoker | immutable | exec:service_role | body:c9b532cd8be3
 routine public.session_fee_statement_confirm_v1(p_workspace_id uuid, p_statement_id uuid, p_revision integer, p_request_id uuid, p_leave_open boolean, p_accept_difference_minor bigint, p_replace_rejected boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1931b5c42130
 routine public.session_fee_statement_hold(p_workspace_id uuid, p_statement_id uuid) -> session_fee_statements | function | definer | volatile | exec:service_role | body:32ab4923fa9e
-routine public.session_fee_statement_json(t session_fee_statements) -> jsonb | function | definer | stable | exec:service_role | body:d30ea7808d64
-routine public.session_fee_statement_line_v1(p_workspace_id uuid, p_statement_id uuid, p_revision integer, p_request_id uuid, p_line jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:cf8668602266
+routine public.session_fee_statement_json(t session_fee_statements) -> jsonb | function | definer | stable | exec:service_role | body:526344b34bae
+routine public.session_fee_statement_line_v1(p_workspace_id uuid, p_statement_id uuid, p_revision integer, p_request_id uuid, p_line jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a487caa12dfb
 routine public.session_fee_statement_link_invoice_v1(p_workspace_id uuid, p_statement_id uuid, p_purchase_id uuid, p_request_id uuid, p_accept_difference_minor bigint) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bbeccd37fbf8
 routine public.session_fee_statement_propose_v1(p_workspace_id uuid, p_supplier_id uuid, p_day date, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:defcf2109752
 routine public.session_fee_statements_guard() -> trigger | function | definer | volatile | exec:service_role | body:8e7dad008691
 routine public.session_fee_statements_v1(p_workspace_id uuid, p_day date, p_supplier_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:cf6ff7bc2040
 routine public.session_fee_total(p_statement_id uuid) -> bigint | function | definer | stable | exec:service_role | body:daed3183b068
+routine public.session_fee_worth(p_session_id uuid, p_currency text) -> bigint | function | definer | stable | exec:service_role | body:ba22a0dec073
+routine public.session_fee_worth_changed(t session_fee_statements) -> jsonb | function | definer | stable | exec:service_role | body:e051f2971e1d
+routine public.session_fee_worth_missing(p_session_id uuid, p_currency text) -> text[] | function | definer | stable | exec:service_role | body:a83eee1925ce
 routine public.session_first_class_v1(p_workspace_id uuid, p_request_id uuid, p_class jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:851e82b664ba
 routine public.session_free_times_core(p_workspace_id uuid, p_service_id uuid, p_practitioner_id uuid, p_day date) -> TABLE(practitioner_id uuid, starts_at timestamp with time zone, ends_at timestamp with time zone, rank integer) | function | definer | stable | exec:service_role | body:dbedbc4a3c3d
 routine public.session_free_times_v1(p_workspace_id uuid, p_service_id uuid, p_practitioner_id uuid, p_day date) -> TABLE(practitioner_id uuid, starts_at timestamp with time zone, ends_at timestamp with time zone) | function | definer | stable | exec:authenticated,service_role | body:df2f6064f5d6
